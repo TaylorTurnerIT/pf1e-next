@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Targeted Bomb Admixture
 system:
   actions:
-    - _id: 8yakx0zfsovovip9
+    8yakx0zfsovovip9:
+      _id: 8yakx0zfsovovip9
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

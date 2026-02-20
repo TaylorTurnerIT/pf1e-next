@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Life Pact
 system:
   actions:
-    - _id: pz2cb4u65ae2l3bm
+    pz2cb4u65ae2l3bm:
+      _id: pz2cb4u65ae2l3bm
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: >-
           one willing living creature/level, no two of which can be more than 30

@@ -7,7 +7,8 @@ img: icons/skills/targeting/target-glowing-yellow.webp
 name: Magic Circle against Good
 system:
   actions:
-    - _id: fn0634rlqr41f79y
+    fn0634rlqr41f79y:
+      _id: fn0634rlqr41f79y
       actionType: spellsave
       activation:
         type: standard
@@ -31,6 +32,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
   components:
     divineFocus: 2
     material: true

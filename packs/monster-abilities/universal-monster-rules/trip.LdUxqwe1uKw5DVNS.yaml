@@ -8,7 +8,8 @@ name: Trip
 system:
   abilityType: ex
   actions:
-    - _id: C2nGMdHfD2zy4x0z
+    C2nGMdHfD2zy4x0z:
+      _id: C2nGMdHfD2zy4x0z
       ability:
         attack: str
         critMult: 2
@@ -21,6 +22,7 @@ system:
       duration:
         units: inst
       name: Trip
+      sort: 0
   description:
     value: >-
       <p>A creature with the trip special attack can attempt to trip its

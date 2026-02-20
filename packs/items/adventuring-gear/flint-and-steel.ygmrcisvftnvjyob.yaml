@@ -7,13 +7,15 @@ img: icons/commodities/stone/rock-chunk-grey.webp
 name: Flint And Steel
 system:
   actions:
-    - _id: nOah5FBBvcEip0El
+    nOah5FBBvcEip0El:
+      _id: nOah5FBBvcEip0El
       activation:
         type: full
         unchained:
           cost: 3
           type: action
       name: Light any fire
+      sort: 0
   description:
     value: >-
       <p>Lighting a <em>torch</em> with a <em>flint and steel</em> is a

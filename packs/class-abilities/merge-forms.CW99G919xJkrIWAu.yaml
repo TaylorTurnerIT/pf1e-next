@@ -7,7 +7,8 @@ name: Merge Forms
 system:
   abilityType: su
   actions:
-    - _id: y9ae4lcl4jjkuhca
+    y9ae4lcl4jjkuhca:
+      _id: y9ae4lcl4jjkuhca
       activation:
         type: full
         unchained:
@@ -17,6 +18,7 @@ system:
         units: round
         value: '1'
       name: Use
+      sort: 0
   associations:
     classes:
       - Summoner

@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Night of Blades
 system:
   actions:
-    - _id: syxu4fnl8tmgt62r
+    syxu4fnl8tmgt62r:
+      _id: syxu4fnl8tmgt62r
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
       save:
         description: Reflex half
         type: ref
+      sort: 0
   components:
     somatic: true
     verbal: true

@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Guards and Wards
 system:
   actions:
-    - _id: 8enbnpw8slqiwe5i
+    8enbnpw8slqiwe5i:
+      _id: 8enbnpw8slqiwe5i
       actionType: spellsave
       activation:
         cost: 30
@@ -25,6 +26,7 @@ system:
         value: anywhere within the area to be warded
       save:
         description: see text
+      sort: 0
   components:
     focus: true
     material: true

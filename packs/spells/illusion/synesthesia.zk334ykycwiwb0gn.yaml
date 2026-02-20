@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Synesthesia
 system:
   actions:
-    - _id: less7ogf5jh1rytu
+    less7ogf5jh1rytu:
+      _id: less7ogf5jh1rytu
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one living creature
   components:

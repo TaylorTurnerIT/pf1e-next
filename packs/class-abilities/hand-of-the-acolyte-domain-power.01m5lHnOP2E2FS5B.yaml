@@ -7,7 +7,8 @@ name: Hand of the Acolyte (Domain Power)
 system:
   abilityType: su
   actions:
-    - _id: afnz5qdr435iv4to
+    afnz5qdr435iv4to:
+      _id: afnz5qdr435iv4to
       ability:
         attack: wis
         critMult: 2
@@ -24,6 +25,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: single creature
   associations:

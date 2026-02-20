@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Lash of the Astradaemon
 system:
   actions:
-    - _id: 6cslz1z5exopaz3y
+    6cslz1z5exopaz3y:
+      _id: 6cslz1z5exopaz3y
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Fortitude negates (see text)
         type: fort
+      sort: 0
   components:
     somatic: true
     verbal: true

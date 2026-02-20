@@ -7,21 +7,25 @@ name: Quick Clear
 system:
   abilityType: ex
   actions:
-    - _id: 2aa8anfVFcZIA9xV
+    2aa8anfVFcZIA9xV:
+      _id: 2aa8anfVFcZIA9xV
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
       name: Normal clear
+      sort: 0
       uses:
         cost: '0'
-    - _id: q70szqsvZ2VyUQDW
+    q70szqsvZ2VyUQDW:
+      _id: q70szqsvZ2VyUQDW
       activation:
         type: move
         unchained:
           type: action
       name: Quick clear
+      sort: 100000
   associations:
     classes:
       - Gunslinger

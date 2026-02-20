@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Triggered Hallucination
 system:
   actions:
-    - _id: iy7muc8kmidxkyu4
+    iy7muc8kmidxkyu4:
+      _id: iy7muc8kmidxkyu4
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will disbelief
         type: will
+      sort: 0
       target:
         value: one creature
   components:

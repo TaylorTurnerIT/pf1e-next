@@ -8,47 +8,8 @@ name: Explosion Infusion
 system:
   abilityType: sp
   actions:
-    - _id: Ynns2hOPYSGgEfNh
-      actionType: spellsave
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      measureTemplate:
-        area: spread
-        size: '5'
-        type: circle
-      name: Tier I Radius
-      range:
-        units: ft
-        value: '120'
-      save:
-        dc: 10[Base] + 7[Level] + @abilities.dex.mod[Dex]
-        description: Reflex halves
-        type: ref
-      uses:
-        cost: '4'
-    - _id: bGHVfB5oVsagz6Eg
-      actionType: spellsave
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      measureTemplate:
-        area: spread
-        size: '10'
-        type: circle
-      name: Tier II Radius
-      range:
-        units: ft
-        value: '120'
-      save:
-        dc: 10[Base] + 7[Level] + @abilities.dex.mod[Dex]
-        description: Reflex halves
-        type: ref
-      uses:
-        cost: '4'
-    - _id: PZUEZzUtIMEDwnQJ
+    PZUEZzUtIMEDwnQJ:
+      _id: PZUEZzUtIMEDwnQJ
       actionType: spellsave
       activation:
         type: nonaction
@@ -66,9 +27,55 @@ system:
         dc: 10[Base] + 7[Level] + @abilities.dex.mod[Dex]
         description: Reflex halves
         type: ref
+      sort: 200000
       uses:
         cost: '4'
-    - _id: flrqMBw7BuWKbVNX
+    Ynns2hOPYSGgEfNh:
+      _id: Ynns2hOPYSGgEfNh
+      actionType: spellsave
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      measureTemplate:
+        area: spread
+        size: '5'
+        type: circle
+      name: Tier I Radius
+      range:
+        units: ft
+        value: '120'
+      save:
+        dc: 10[Base] + 7[Level] + @abilities.dex.mod[Dex]
+        description: Reflex halves
+        type: ref
+      sort: 0
+      uses:
+        cost: '4'
+    bGHVfB5oVsagz6Eg:
+      _id: bGHVfB5oVsagz6Eg
+      actionType: spellsave
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      measureTemplate:
+        area: spread
+        size: '10'
+        type: circle
+      name: Tier II Radius
+      range:
+        units: ft
+        value: '120'
+      save:
+        dc: 10[Base] + 7[Level] + @abilities.dex.mod[Dex]
+        description: Reflex halves
+        type: ref
+      sort: 100000
+      uses:
+        cost: '4'
+    flrqMBw7BuWKbVNX:
+      _id: flrqMBw7BuWKbVNX
       actionType: spellsave
       activation:
         type: nonaction
@@ -86,6 +93,7 @@ system:
         dc: 10[Base] + 7[Level] + @abilities.dex.mod[Dex]
         description: Reflex halves
         type: ref
+      sort: 300000
       uses:
         cost: '4'
   associations:

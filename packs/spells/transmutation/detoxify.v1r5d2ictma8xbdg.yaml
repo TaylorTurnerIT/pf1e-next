@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Detoxify
 system:
   actions:
-    - _id: 6ov6q0hhn0jwnw5m
+    6ov6q0hhn0jwnw5m:
+      _id: 6ov6q0hhn0jwnw5m
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: one creature
   components:

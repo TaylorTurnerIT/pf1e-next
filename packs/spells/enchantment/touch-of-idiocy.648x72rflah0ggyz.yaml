@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Touch of Idiocy
 system:
   actions:
-    - _id: w58z24nvetduh7q2
+    w58z24nvetduh7q2:
+      _id: w58z24nvetduh7q2
       ability:
         attack: str
         critMult: 2
@@ -29,10 +30,9 @@ system:
           - '[[1d6]] Cha Penalty'
       range:
         units: touch
+      sort: 0
       target:
         value: living creature touched
-      targets:
-        limit: '1'
       touch: true
   components:
     somatic: true

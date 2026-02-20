@@ -7,13 +7,15 @@ name: Fascinate (SOR)
 system:
   abilityType: ex
   actions:
-    - _id: r7w4kv7poamme2fo
+    r7w4kv7poamme2fo:
+      _id: r7w4kv7poamme2fo
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
       name: Use
+      sort: 0
   description:
     value: >-
       <p>At 3rd level, you gain the ability to use a <em>Perform</em> skill to

@@ -8,7 +8,8 @@ name: Infernal Bargain
 system:
   abilityType: sp
   actions:
-    - _id: Ee2Pen6LDlFnf04C
+    Ee2Pen6LDlFnf04C:
+      _id: Ee2Pen6LDlFnf04C
       activation:
         type: swift
         unchained:
@@ -19,6 +20,7 @@ system:
           - >-
             SR: [[/r 1d20[Base] + @class.level[Caster Level] +
             @abilities.con.mod[Casting Modifier]]]
+      sort: 0
       target:
         value: willing target
       uses:

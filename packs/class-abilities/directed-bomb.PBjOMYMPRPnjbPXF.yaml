@@ -6,7 +6,8 @@ img: icons/magic/fire/projectile-wave-arrow.webp
 name: Directed Bomb
 system:
   actions:
-    - _id: FnECmofQqxirhPZZ
+    FnECmofQqxirhPZZ:
+      _id: FnECmofQqxirhPZZ
       ability:
         attack: dex
         critMult: 2
@@ -48,6 +49,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex halves splash damage
         type: ref
+      sort: 0
       splash: true
       touch: true
   associations:

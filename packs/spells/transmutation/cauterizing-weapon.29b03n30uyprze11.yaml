@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Cauterizing Weapon
 system:
   actions:
-    - _id: w8fytanwu0oft3lv
+    w8fytanwu0oft3lv:
+      _id: w8fytanwu0oft3lv
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates (object)
         harmless: true
         type: will
+      sort: 0
       target:
         value: >-
           one weapon or 50 projectiles, all of which must be together at the

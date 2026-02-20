@@ -7,12 +7,14 @@ img: systems/pf1/icons/items/inventory/meat.jpg
 name: Trail Rations
 system:
   actions:
-    - _id: VdYbDgVtRRoWmGoA
+    VdYbDgVtRRoWmGoA:
+      _id: VdYbDgVtRRoWmGoA
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Use
+      sort: 0
   description:
     value: >-
       <p>The listed price is for a day's worth of food. This bland food is

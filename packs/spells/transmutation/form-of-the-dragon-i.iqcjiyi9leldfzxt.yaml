@@ -7,7 +7,8 @@ img: icons/creatures/abilities/dragon-fire-breath-orange.webp
 name: Form of the Dragon I
 system:
   actions:
-    - _id: xui6snix44sezpr6
+    xui6snix44sezpr6:
+      _id: xui6snix44sezpr6
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
         units: personal
       save:
         description: see below
+      sort: 0
       target:
         value: you
   components:

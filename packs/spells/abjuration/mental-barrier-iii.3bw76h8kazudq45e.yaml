@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Mental Barrier III
 system:
   actions:
-    - _id: 56fon8zj1m61eob3
+    56fon8zj1m61eob3:
+      _id: 56fon8zj1m61eob3
       activation:
         type: immediate
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

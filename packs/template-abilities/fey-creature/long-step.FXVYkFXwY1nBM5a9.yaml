@@ -8,7 +8,8 @@ name: Long Step
 system:
   abilityType: su
   actions:
-    - _id: GDj8Kd7Sv4tQd095
+    GDj8Kd7Sv4tQd095:
+      _id: GDj8Kd7Sv4tQd095
       activation:
         type: move
         unchained:
@@ -17,6 +18,7 @@ system:
       range:
         units: ft
         value: 10 * @attributes.hd.total
+      sort: 0
   description:
     value: >-
       <p>A fey creature can teleport up to 10 feet per Hit Die as a move action.

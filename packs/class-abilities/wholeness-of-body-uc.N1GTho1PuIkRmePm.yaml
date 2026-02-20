@@ -7,7 +7,8 @@ name: Wholeness of Body (UC)
 system:
   abilityType: su
   actions:
-    - _id: vfwew1zla5ec4md0
+    vfwew1zla5ec4md0:
+      _id: vfwew1zla5ec4md0
       actionType: heal
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
       uses:

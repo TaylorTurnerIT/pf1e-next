@@ -7,18 +7,22 @@ name: Lightning Reload
 system:
   abilityType: ex
   actions:
-    - _id: RpIc8aR0cgWiU8yu
+    RpIc8aR0cgWiU8yu:
+      _id: RpIc8aR0cgWiU8yu
       activation:
         type: swift
         unchained:
           type: action
       name: Use
-    - _id: sRHthmeVeo7r7tSq
+      sort: 0
+    sRHthmeVeo7r7tSq:
+      _id: sRHthmeVeo7r7tSq
       activation:
         type: free
         unchained:
           type: free
       name: Rapid Reload / Alchemical Cartridge
+      sort: 100000
   associations:
     classes:
       - Gunslinger

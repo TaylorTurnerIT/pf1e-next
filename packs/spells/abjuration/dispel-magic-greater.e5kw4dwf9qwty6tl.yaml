@@ -7,7 +7,8 @@ img: icons/magic/symbols/runes-star-pentagon-orange-purple.webp
 name: Dispel Magic, Greater
 system:
   actions:
-    - _id: 4u5mti9cxt8rhog1
+    4u5mti9cxt8rhog1:
+      _id: 4u5mti9cxt8rhog1
       activation:
         type: standard
         unchained:
@@ -19,9 +20,11 @@ system:
       name: Targeted Dispel
       range:
         units: medium
+      sort: 0
       target:
         value: one spellcaster, creature, or object
-    - _id: MwYQib6xAM4ycwCU
+    MwYQib6xAM4ycwCU:
+      _id: MwYQib6xAM4ycwCU
       activation:
         type: standard
         unchained:
@@ -37,7 +40,9 @@ system:
       name: Area Dispel
       range:
         units: medium
-    - _id: kw4qTXXLmEPSXvHm
+      sort: 100000
+    kw4qTXXLmEPSXvHm:
+      _id: kw4qTXXLmEPSXvHm
       activation:
         type: standard
         unchained:
@@ -51,6 +56,7 @@ system:
           - +[[4]] on Caster Level check to dispel
       range:
         units: medium
+      sort: 200000
       target:
         value: one spellcaster
   clCheck: true

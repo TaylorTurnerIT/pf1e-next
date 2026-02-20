@@ -7,13 +7,15 @@ name: Blizzard
 system:
   abilityType: sp
   actions:
-    - _id: ficdy259hpaokmda
+    ficdy259hpaokmda:
+      _id: ficdy259hpaokmda
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Sorcerer

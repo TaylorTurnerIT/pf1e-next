@@ -7,7 +7,8 @@ img: icons/weapons/guns/gun-worn-steel.webp
 name: X-laser
 system:
   actions:
-    - _id: yedprs49a8nduymp
+    yedprs49a8nduymp:
+      _id: yedprs49a8nduymp
       ability:
         attack: _default
         critMult: 4
@@ -32,6 +33,7 @@ system:
         maxIncrements: 10
         units: ft
         value: '200'
+      sort: 0
       touch: true
   baseTypes:
     - X-laser

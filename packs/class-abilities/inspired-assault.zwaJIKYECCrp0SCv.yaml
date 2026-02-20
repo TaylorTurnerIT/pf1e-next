@@ -7,7 +7,8 @@ name: Inspired Assault
 system:
   abilityType: sp
   actions:
-    - _id: sg1hezehaojnjc7d
+    sg1hezehaojnjc7d:
+      _id: sg1hezehaojnjc7d
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
   associations:

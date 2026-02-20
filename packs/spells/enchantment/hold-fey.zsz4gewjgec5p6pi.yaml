@@ -7,7 +7,8 @@ img: icons/creatures/magical/fae-fairy-winged-glowing-green.webp
 name: Hold Fey
 system:
   actions:
-    - _id: 6i6h05ga0ycbl7bu
+    6i6h05ga0ycbl7bu:
+      _id: 6i6h05ga0ycbl7bu
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates; see text
         type: will
+      sort: 0
       target:
         value: one fey creature
   components:

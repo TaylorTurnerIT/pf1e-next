@@ -7,7 +7,8 @@ name: Augury
 system:
   abilityType: sp
   actions:
-    - _id: 313j2omnm3ef0oex
+    313j2omnm3ef0oex:
+      _id: 313j2omnm3ef0oex
       activation:
         type: minute
         unchained:
@@ -17,6 +18,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

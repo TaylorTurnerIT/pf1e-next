@@ -7,7 +7,8 @@ img: icons/commodities/tech/blueprint.webp
 name: Technomancy
 system:
   actions:
-    - _id: josrys9awaatg19h
+    josrys9awaatg19h:
+      _id: josrys9awaatg19h
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       range:
         units: ft
         value: '60'
+      sort: 0
       target:
         value: cone-shaped emanation
   components:

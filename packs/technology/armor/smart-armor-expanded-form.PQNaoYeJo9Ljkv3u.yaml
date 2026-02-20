@@ -7,12 +7,14 @@ img: icons/equipment/chest/breastplate-banded-steel-grey.webp
 name: Smart armor (expanded form)
 system:
   actions:
-    - _id: z8xyyyzvyv9s73k9
+    z8xyyyzvyv9s73k9:
+      _id: z8xyyyzvyv9s73k9
       activation:
         type: passive
         unchained:
           type: passive
       name: Use
+      sort: 0
   armor:
     acp: 5
     dex: 1

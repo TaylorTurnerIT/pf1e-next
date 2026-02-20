@@ -7,7 +7,8 @@ img: icons/magic/defensive/barrier-shield-dome-deflect-teal.webp
 name: Protection from Law, Communal
 system:
   actions:
-    - _id: 1p14oifbqklved45
+    1p14oifbqklved45:
+      _id: 1p14oifbqklved45
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creatures touched
   components:

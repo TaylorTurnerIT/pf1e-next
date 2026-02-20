@@ -7,7 +7,33 @@ img: icons/weapons/artillery/trebuchet-simple.webp
 name: Light Trebuchet
 system:
   actions:
-    - _id: ijzxrcroromx4w2r
+    diiWDfOrzcghARh3:
+      _id: diiWDfOrzcghARh3
+      actionType: save
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      ammo:
+        type: none
+      area: creatures and objects within 5 feet of the target square
+      duration:
+        units: inst
+      measureTemplate:
+        area: burst
+        origin:
+          center: true
+        size: '5'
+        type: circle
+      name: Scatter
+      save:
+        dc: '15'
+        description: Reflex half
+        type: ref
+      sort: 100000
+      tag: scatter
+    ijzxrcroromx4w2r:
+      _id: ijzxrcroromx4w2r
       ability:
         attack: _default
         critMult: 2
@@ -36,29 +62,7 @@ system:
         minValue: '150'
         units: ft
         value: '200'
-    - _id: diiWDfOrzcghARh3
-      actionType: save
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      ammo:
-        type: none
-      area: creatures and objects within 5 feet of the target square
-      duration:
-        units: inst
-      measureTemplate:
-        area: burst
-        origin:
-          center: true
-        size: '5'
-        type: circle
-      name: Scatter
-      save:
-        dc: '15'
-        description: Reflex half
-        type: ref
-      tag: scatter
+      sort: 0
   ammo:
     type: siege
   baseTypes:

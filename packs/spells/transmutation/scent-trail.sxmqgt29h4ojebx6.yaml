@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Scent Trail
 system:
   actions:
-    - _id: em84uoo9y93syhra
+    em84uoo9y93syhra:
+      _id: em84uoo9y93syhra
       actionType: spellsave
       activation:
         type: standard
@@ -27,6 +28,7 @@ system:
         description: Fortitude negates
         harmless: true
         type: fort
+      sort: 0
       target:
         value: one creature/level, no two of which can be more than 30 ft. apart
   components:

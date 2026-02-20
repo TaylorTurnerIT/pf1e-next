@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Plague Bearer
 system:
   actions:
-    - _id: z3dmuixlqyjgtrpg
+    z3dmuixlqyjgtrpg:
+      _id: z3dmuixlqyjgtrpg
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Fortitude negates; see text
         type: fort
+      sort: 0
       target:
         value: one living creature
   components:

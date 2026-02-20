@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Spellcrash, Lesser
 system:
   actions:
-    - _id: 5mp59e4eaqpwm8fb
+    5mp59e4eaqpwm8fb:
+      _id: 5mp59e4eaqpwm8fb
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates; see text
         type: will
+      sort: 0
       target:
         value: one creature
   components:

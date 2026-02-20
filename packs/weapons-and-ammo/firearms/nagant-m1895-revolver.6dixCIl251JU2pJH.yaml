@@ -7,7 +7,8 @@ img: icons/weapons/guns/gun-pistol-brass.webp
 name: Nagant M1895 Revolver
 system:
   actions:
-    - _id: 9h1aer0gs8qzd958
+    9h1aer0gs8qzd958:
+      _id: 9h1aer0gs8qzd958
       ability:
         attack: _default
         critMult: 4
@@ -34,6 +35,7 @@ system:
         maxIncrements: 10
         units: ft
         value: '80'
+      sort: 0
   ammo:
     capacity: 7
     misfire: 1

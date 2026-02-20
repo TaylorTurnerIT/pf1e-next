@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/gnome-ripsaw-glaive.png
 name: Gnome Ripsaw Glaive
 system:
   actions:
-    - _id: modlqs0566gkjaok
+    modlqs0566gkjaok:
+      _id: modlqs0566gkjaok
       ability:
         attack: _default
         critMult: 3
@@ -31,6 +32,7 @@ system:
       range:
         units: reach
         value: '0'
+      sort: 0
   baseTypes:
     - Gnome Ripsaw Glaive
   description:

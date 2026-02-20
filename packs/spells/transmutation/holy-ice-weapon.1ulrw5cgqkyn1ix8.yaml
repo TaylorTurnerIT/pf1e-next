@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Holy Ice Weapon
 system:
   actions:
-    - _id: tzd7z2vrgfswowl2
+    tzd7z2vrgfswowl2:
+      _id: tzd7z2vrgfswowl2
       activation:
         type: standard
         unchained:
@@ -22,6 +23,7 @@ system:
       range:
         units: ft
         value: '0'
+      sort: 0
   components:
     material: true
     somatic: true

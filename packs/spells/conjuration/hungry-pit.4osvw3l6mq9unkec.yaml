@@ -7,7 +7,8 @@ img: icons/creatures/abilities/mouth-teeth-rows-white.webp
 name: Hungry Pit
 system:
   actions:
-    - _id: 5vmdhglvxt882ixu
+    5vmdhglvxt882ixu:
+      _id: 5vmdhglvxt882ixu
       actionType: spellsave
       activation:
         type: standard
@@ -35,7 +36,9 @@ system:
       save:
         description: Reflex negates; Reflex half; see text
         type: ref
-    - _id: P8HdEWMnXskpnkgl
+      sort: 0
+    P8HdEWMnXskpnkgl:
+      _id: P8HdEWMnXskpnkgl
       activation:
         type: nonaction
         unchained:
@@ -49,6 +52,7 @@ system:
       save:
         description: Reflex halves
         type: ref
+      sort: 100000
       tag: contraction
       uses:
         cost: '0'

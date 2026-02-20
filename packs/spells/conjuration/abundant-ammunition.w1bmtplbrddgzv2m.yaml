@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Abundant Ammunition
 system:
   actions:
-    - _id: rd9vv5y0nwljmg86
+    rd9vv5y0nwljmg86:
+      _id: rd9vv5y0nwljmg86
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: one container touched
   components:

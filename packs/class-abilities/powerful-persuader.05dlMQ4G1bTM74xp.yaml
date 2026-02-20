@@ -7,20 +7,24 @@ name: Powerful Persuader
 system:
   abilityType: su
   actions:
-    - _id: gw9vq4bo8t6e7cyc
-      activation:
-        type: free
-        unchained:
-          type: free
-      name: Diplomacy
-      tag: diplomacy
-    - _id: NG9tzgMnIQBhYqTS
+    NG9tzgMnIQBhYqTS:
+      _id: NG9tzgMnIQBhYqTS
       activation:
         type: free
         unchained:
           type: free
       name: Intimidate
+      sort: 100000
       tag: intimidate
+    gw9vq4bo8t6e7cyc:
+      _id: gw9vq4bo8t6e7cyc
+      activation:
+        type: free
+        unchained:
+          type: free
+      name: Diplomacy
+      sort: 0
+      tag: diplomacy
   associations:
     classes:
       - Cleric

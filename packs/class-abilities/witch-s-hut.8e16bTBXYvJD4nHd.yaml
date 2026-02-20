@@ -7,7 +7,8 @@ name: Witch's Hut
 system:
   abilityType: su
   actions:
-    - _id: o8IKdCstgMvoOZ8Q
+    o8IKdCstgMvoOZ8Q:
+      _id: o8IKdCstgMvoOZ8Q
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: one hut, small house, wagon, tent or similar
   associations:

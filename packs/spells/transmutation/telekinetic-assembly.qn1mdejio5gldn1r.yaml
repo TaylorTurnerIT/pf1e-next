@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Telekinetic Assembly
 system:
   actions:
-    - _id: 5zVfhv4o3KSekX44
+    5zVfhv4o3KSekX44:
+      _id: 5zVfhv4o3KSekX44
       activation:
         type: standard
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: one disassembled siege engine
   components:

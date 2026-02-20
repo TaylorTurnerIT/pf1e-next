@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Transmute Rock to Mud
 system:
   actions:
-    - _id: vrpj26ci83cb5opq
+    vrpj26ci83cb5opq:
+      _id: vrpj26ci83cb5opq
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
         units: medium
       save:
         description: see text
+      sort: 0
   components:
     divineFocus: 2
     material: true

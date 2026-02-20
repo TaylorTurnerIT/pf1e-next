@@ -7,7 +7,8 @@ name: Occulted Soul
 system:
   abilityType: su
   actions:
-    - _id: 39ohqjkdw3u1tv9j
+    39ohqjkdw3u1tv9j:
+      _id: 39ohqjkdw3u1tv9j
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

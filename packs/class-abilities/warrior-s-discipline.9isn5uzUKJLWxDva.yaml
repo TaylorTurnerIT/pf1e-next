@@ -7,7 +7,8 @@ name: Warrior's Discipline
 system:
   abilityType: su
   actions:
-    - _id: z69f1kig8wruzeb2
+    z69f1kig8wruzeb2:
+      _id: z69f1kig8wruzeb2
       activation:
         type: swift
         unchained:
@@ -16,6 +17,7 @@ system:
         units: round
         value: '1'
       name: Use
+      sort: 0
   associations:
     classes:
       - Bloodrager

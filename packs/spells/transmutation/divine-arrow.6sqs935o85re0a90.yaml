@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Divine Arrow
 system:
   actions:
-    - _id: 9cyx9xplqjkximqb
+    9cyx9xplqjkximqb:
+      _id: 9cyx9xplqjkximqb
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: one projectile
   components:

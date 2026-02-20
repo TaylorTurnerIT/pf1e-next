@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/crossbow-hand.PNG
 name: Hand Crossbow
 system:
   actions:
-    - _id: oqtqk2srl1oe2bc0
+    oqtqk2srl1oe2bc0:
+      _id: oqtqk2srl1oe2bc0
       ability:
         attack: _default
         critMult: 2
@@ -33,6 +34,7 @@ system:
         maxIncrements: 10
         units: ft
         value: '30'
+      sort: 0
   ammo:
     type: bolt
   baseTypes:

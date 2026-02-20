@@ -7,7 +7,8 @@ name: Ward Against Death
 system:
   abilityType: su
   actions:
-    - _id: q1m31dn4wtloexk6
+    q1m31dn4wtloexk6:
+      _id: q1m31dn4wtloexk6
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: creatures within range
   associations:

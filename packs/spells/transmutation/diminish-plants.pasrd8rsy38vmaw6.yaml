@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Diminish Plants
 system:
   actions:
-    - _id: bjk9w03rr8kabh4r
+    bjk9w03rr8kabh4r:
+      _id: bjk9w03rr8kabh4r
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: seeText
+      sort: 0
       target:
         value: see text
   components:

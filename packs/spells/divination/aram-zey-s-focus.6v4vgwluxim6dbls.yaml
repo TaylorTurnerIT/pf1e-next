@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Aram Zey's Focus
 system:
   actions:
-    - _id: sgapz4sc9vfykpc0
+    sgapz4sc9vfykpc0:
+      _id: sgapz4sc9vfykpc0
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

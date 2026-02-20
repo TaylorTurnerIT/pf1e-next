@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Bouncing Bomb Admixture
 system:
   actions:
-    - _id: i1ic8a36vzmg6ucx
+    i1ic8a36vzmg6ucx:
+      _id: i1ic8a36vzmg6ucx
       actionType: spellsave
       activation:
         type: swift
@@ -23,6 +24,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: you
   components:

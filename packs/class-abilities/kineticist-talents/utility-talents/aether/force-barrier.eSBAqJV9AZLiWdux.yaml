@@ -8,21 +8,25 @@ name: Force Barrier
 system:
   abilityType: sp
   actions:
-    - _id: RYPxQYJ3wwyq2nnx
+    0QjnC6m3CbDvMvVn:
+      _id: 0QjnC6m3CbDvMvVn
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Extend Duration
+      sort: 100000
+    RYPxQYJ3wwyq2nnx:
+      _id: RYPxQYJ3wwyq2nnx
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
       name: Initial Use
+      sort: 0
       uses:
         cost: '0'
-    - _id: 0QjnC6m3CbDvMvVn
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      name: Extend Duration
   associations:
     classes:
       - Kineticist

@@ -7,12 +7,14 @@ img: icons/consumables/drinks/alcohol-spirits-bottle-green.webp
 name: Absinthe (bottle)
 system:
   actions:
-    - _id: t2YbVIVJdftZcZeL
+    t2YbVIVJdftZcZeL:
+      _id: t2YbVIVJdftZcZeL
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Use
+      sort: 0
   description:
     value: >-
       <p>This green alcoholic drink, made from wormwood, is rumored to enhance

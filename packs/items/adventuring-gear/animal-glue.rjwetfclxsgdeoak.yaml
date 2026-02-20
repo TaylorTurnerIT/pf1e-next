@@ -7,7 +7,8 @@ img: icons/commodities/materials/slime-white.webp
 name: Animal Glue
 system:
   actions:
-    - _id: QKDyAE6mpYsvlMEl
+    QKDyAE6mpYsvlMEl:
+      _id: QKDyAE6mpYsvlMEl
       activation:
         type: special
         unchained:
@@ -19,9 +20,11 @@ system:
         size: '5'
         type: rect
       name: Glue large area
+      sort: 0
       uses:
         cost: '40'
-    - _id: oHFr5nhfqDvV3MHV
+    oHFr5nhfqDvV3MHV:
+      _id: oHFr5nhfqDvV3MHV
       activation:
         type: special
         unchained:
@@ -30,6 +33,7 @@ system:
         units: minute
         value: '1'
       name: Glue small area
+      sort: 100000
   description:
     value: >-
       <p>This simple glue is created by extensively boiling animal skin, bones,

@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Vomit Twin
 system:
   actions:
-    - _id: ulk7miemqi81h15k
+    ulk7miemqi81h15k:
+      _id: ulk7miemqi81h15k
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
   components:
     somatic: true
     verbal: true

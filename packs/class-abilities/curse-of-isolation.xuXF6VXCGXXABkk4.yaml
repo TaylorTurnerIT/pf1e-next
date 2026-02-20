@@ -7,7 +7,8 @@ name: Curse of Isolation
 system:
   abilityType: ex
   actions:
-    - _id: sxbal2v1u1rldw2h
+    sxbal2v1u1rldw2h:
+      _id: sxbal2v1u1rldw2h
       actionType: save
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.wis.mod
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   associations:

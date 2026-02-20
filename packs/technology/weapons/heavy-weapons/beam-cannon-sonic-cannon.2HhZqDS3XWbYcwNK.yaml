@@ -7,7 +7,8 @@ img: icons/skills/ranged/cannon-barrel-firing-orange.webp
 name: Beam cannon (sonic cannon)
 system:
   actions:
-    - _id: gx653tandoh0cqmx
+    gx653tandoh0cqmx:
+      _id: gx653tandoh0cqmx
       ability:
         attack: _default
         critMult: 2
@@ -36,10 +37,12 @@ system:
         maxIncrements: 10
         units: ft
         value: '300'
+      sort: 0
       touch: true
       uses:
         perAttack: true
-    - _id: w8NuX5IIvJ1IS0KY
+    w8NuX5IIvJ1IS0KY:
+      _id: w8NuX5IIvJ1IS0KY
       activation:
         type: full
         unchained:
@@ -71,6 +74,7 @@ system:
         dc: '14'
         description: Reflex half
         type: ref
+      sort: 100000
       uses:
         cost: '10'
   baseTypes:

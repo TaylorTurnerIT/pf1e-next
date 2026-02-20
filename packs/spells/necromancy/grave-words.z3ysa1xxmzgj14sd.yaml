@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Grave Words
 system:
   actions:
-    - _id: 6nz5lsuen84x1rpu
+    6nz5lsuen84x1rpu:
+      _id: 6nz5lsuen84x1rpu
       activation:
         type: minute
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: one dead creature
   components:

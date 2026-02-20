@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/piston-maul-gnome.png
 name: Gnome Piston Maul
 system:
   actions:
-    - _id: 6dyl4difvrf48q9c
+    6dyl4difvrf48q9c:
+      _id: 6dyl4difvrf48q9c
       ability:
         attack: _default
         critMult: 2
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Gnome Piston Maul
   description:

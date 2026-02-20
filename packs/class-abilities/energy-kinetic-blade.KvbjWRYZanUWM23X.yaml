@@ -7,7 +7,8 @@ name: Energy Kinetic Blade
 system:
   abilityType: su
   actions:
-    - _id: yjpvdg0m5ph1nfo2
+    yjpvdg0m5ph1nfo2:
+      _id: yjpvdg0m5ph1nfo2
       ability:
         attack: str
         critMult: 2
@@ -25,6 +26,7 @@ system:
       duration:
         units: inst
       name: Use
+      sort: 0
   associations:
     classes:
       - Kineticist

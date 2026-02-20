@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Reprobation
 system:
   actions:
-    - _id: xootzv6gm5azixfi
+    xootzv6gm5azixfi:
+      _id: xootzv6gm5azixfi
       activation:
         type: minute
         unchained:
@@ -17,6 +18,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: one creature of your faith
   components:

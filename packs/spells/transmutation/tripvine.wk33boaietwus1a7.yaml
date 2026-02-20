@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Tripvine
 system:
   actions:
-    - _id: 2bazn9l2hgrd888m
+    2bazn9l2hgrd888m:
+      _id: 2bazn9l2hgrd888m
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Reflex negates
         type: ref
+      sort: 0
       target:
         value: 10-foot-long rope or vine
   components:

@@ -7,7 +7,8 @@ name: Evil Eye (SHA)
 system:
   abilityType: su
   actions:
-    - _id: tfxdv1hiavgoqlb1
+    tfxdv1hiavgoqlb1:
+      _id: tfxdv1hiavgoqlb1
       actionType: save
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.wis.mod
         description: Will reduces duration to 1 round
         type: will
+      sort: 0
       target:
         value: one creature
   associations:

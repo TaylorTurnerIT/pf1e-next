@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Blood Tentacles
 system:
   actions:
-    - _id: fkuzuc80wybbaic2
+    fkuzuc80wybbaic2:
+      _id: fkuzuc80wybbaic2
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: you
   components:

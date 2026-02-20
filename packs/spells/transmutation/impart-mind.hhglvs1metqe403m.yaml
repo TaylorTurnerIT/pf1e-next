@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Impart Mind
 system:
   actions:
-    - _id: dhjqkunhum70gfmi
+    dhjqkunhum70gfmi:
+      _id: dhjqkunhum70gfmi
       activation:
         cost: 2
         type: round
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: permanent nonintelligent magic item touched
   components:

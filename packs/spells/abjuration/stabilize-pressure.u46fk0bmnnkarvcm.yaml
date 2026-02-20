@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Stabilize Pressure
 system:
   actions:
-    - _id: m16cz170xagrihdc
+    m16cz170xagrihdc:
+      _id: m16cz170xagrihdc
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
         description: Fortitude negates
         harmless: true
         type: fort
+      sort: 0
       target:
         value: creature touched
   components:

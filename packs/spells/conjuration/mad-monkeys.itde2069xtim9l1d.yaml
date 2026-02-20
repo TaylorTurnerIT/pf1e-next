@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Mad Monkeys
 system:
   actions:
-    - _id: iot99xkj5m90rc5s
+    iot99xkj5m90rc5s:
+      _id: iot99xkj5m90rc5s
       activation:
         type: round
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     divineFocus: 1
     somatic: true

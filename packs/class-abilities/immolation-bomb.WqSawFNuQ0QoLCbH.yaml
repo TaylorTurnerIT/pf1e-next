@@ -6,7 +6,8 @@ img: icons/magic/fire/flame-burning-skeleton-explosion.webp
 name: Immolation Bomb
 system:
   actions:
-    - _id: dhxeSRoGyXtR2mdd
+    dhxeSRoGyXtR2mdd:
+      _id: dhxeSRoGyXtR2mdd
       ability:
         attack: dex
         critMult: 2
@@ -42,9 +43,11 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex halves splash damage
         type: ref
+      sort: 0
       splash: true
       touch: true
-    - _id: frWLvfjhYnW9VQWv
+    frWLvfjhYnW9VQWv:
+      _id: frWLvfjhYnW9VQWv
       ability:
         damage: int
         damageMult: 1
@@ -71,6 +74,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex halves splash damage
         type: ref
+      sort: 100000
       splash: true
       uses:
         cost: '0'

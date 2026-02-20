@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Watchful Animal
 system:
   actions:
-    - _id: 0z51qenpya7oc7j5
+    0z51qenpya7oc7j5:
+      _id: 0z51qenpya7oc7j5
       activation:
         cost: 10
         type: minute
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: medium
+      sort: 0
   components:
     divineFocus: 2
     material: true

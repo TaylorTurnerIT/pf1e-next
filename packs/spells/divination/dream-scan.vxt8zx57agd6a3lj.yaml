@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Dream Scan
 system:
   actions:
-    - _id: dhobs1t5u1njrbb1
+    dhobs1t5u1njrbb1:
+      _id: dhobs1t5u1njrbb1
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one living creature
   components:

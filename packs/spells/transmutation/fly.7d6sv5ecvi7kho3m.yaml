@@ -7,7 +7,8 @@ img: icons/creatures/abilities/wings-birdlike-blue.webp
 name: Fly
 system:
   actions:
-    - _id: yeqn7hgdcj4whaqj
+    yeqn7hgdcj4whaqj:
+      _id: yeqn7hgdcj4whaqj
       actionType: spellsave
       activation:
         type: standard
@@ -24,10 +25,9 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature touched
-      targets:
-        limit: '1'
   components:
     focus: true
     somatic: true

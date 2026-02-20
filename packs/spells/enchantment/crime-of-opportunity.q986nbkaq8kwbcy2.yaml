@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Crime of Opportunity
 system:
   actions:
-    - _id: bpm0zr48nth0g5nc
+    bpm0zr48nth0g5nc:
+      _id: bpm0zr48nth0g5nc
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

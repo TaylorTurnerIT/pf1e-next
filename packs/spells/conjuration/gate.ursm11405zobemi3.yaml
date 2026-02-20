@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Gate
 system:
   actions:
-    - _id: rough7t66lbdx4ic
+    rough7t66lbdx4ic:
+      _id: rough7t66lbdx4ic
       activation:
         type: standard
         unchained:
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: medium
+      sort: 0
   components:
     material: true
     somatic: true

@@ -7,7 +7,8 @@ name: Grave Sight
 system:
   abilityType: su
   actions:
-    - _id: 7y4x9d8v07kr2t76
+    7y4x9d8v07kr2t76:
+      _id: 7y4x9d8v07kr2t76
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

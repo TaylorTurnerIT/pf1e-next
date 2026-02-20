@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Invisibility Bubble
 system:
   actions:
-    - _id: e2o689jtkgzfni4s
+    e2o689jtkgzfni4s:
+      _id: e2o689jtkgzfni4s
       actionType: spellsave
       activation:
         type: standard
@@ -29,6 +30,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
   components:
     material: true
     somatic: true

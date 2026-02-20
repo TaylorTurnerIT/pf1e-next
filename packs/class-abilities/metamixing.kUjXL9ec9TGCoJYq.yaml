@@ -7,12 +7,14 @@ name: Metamixing
 system:
   abilityType: su
   actions:
-    - _id: 7bx9gis8yy5he3ci
+    7bx9gis8yy5he3ci:
+      _id: 7bx9gis8yy5he3ci
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Arcanist

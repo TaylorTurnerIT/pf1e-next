@@ -6,7 +6,8 @@ img: systems/pf1/icons/skills/violet_02.jpg
 name: Cursed Wound
 system:
   actions:
-    - _id: oelb5s38540m3rtk
+    oelb5s38540m3rtk:
+      _id: oelb5s38540m3rtk
       activation:
         type: standard
         unchained:
@@ -16,6 +17,7 @@ system:
         units: day
         value: 3 + @abilities.int.mod
       name: Use
+      sort: 0
       target:
         value: one creature
   associations:

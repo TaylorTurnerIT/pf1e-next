@@ -7,7 +7,8 @@ img: icons/tools/instruments/lute-gold-brown.webp
 name: Summon Instrument
 system:
   actions:
-    - _id: s3c5u4ww9rolr5fk
+    s3c5u4ww9rolr5fk:
+      _id: s3c5u4ww9rolr5fk
       activation:
         type: round
         unchained:
@@ -22,6 +23,7 @@ system:
       range:
         units: ft
         value: '0'
+      sort: 0
   components:
     somatic: true
     verbal: true

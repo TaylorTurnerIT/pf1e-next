@@ -7,7 +7,8 @@ img: icons/magic/light/beam-strike-orange-gold.webp
 name: Revealing Light
 system:
   actions:
-    - _id: EmnjNrsvi7AHI8nY
+    EmnjNrsvi7AHI8nY:
+      _id: EmnjNrsvi7AHI8nY
       ability:
         attack: str
         critMult: 2
@@ -27,6 +28,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: object touched
       touch: true

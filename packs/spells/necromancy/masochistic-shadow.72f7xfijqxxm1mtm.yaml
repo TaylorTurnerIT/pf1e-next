@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Masochistic Shadow
 system:
   actions:
-    - _id: pfd13l7t15h1pn6h
+    pfd13l7t15h1pn6h:
+      _id: pfd13l7t15h1pn6h
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates, then Reflex partial; see text
         type: ref
+      sort: 0
       target:
         value: one creature
   components:

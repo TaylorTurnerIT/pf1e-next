@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Residual Tracking
 system:
   actions:
-    - _id: af7lz4yiu0rzwp6m
+    af7lz4yiu0rzwp6m:
+      _id: af7lz4yiu0rzwp6m
       activation:
         type: minute
         unchained:
@@ -17,6 +18,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: footprint touched
   components:

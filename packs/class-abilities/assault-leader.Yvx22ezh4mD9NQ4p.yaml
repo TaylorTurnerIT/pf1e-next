@@ -7,12 +7,14 @@ name: Assault Leader
 system:
   abilityType: ex
   actions:
-    - _id: 0DXZuF1hYXRrC04f
+    0DXZuF1hYXRrC04f:
+      _id: 0DXZuF1hYXRrC04f
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Use
+      sort: 0
   associations:
     classes:
       - Rogue

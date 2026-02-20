@@ -8,7 +8,8 @@ name: Frightful Presence
 system:
   abilityType: ex
   actions:
-    - _id: ZKYNAsSGRYLNzjrS
+    ZKYNAsSGRYLNzjrS:
+      _id: ZKYNAsSGRYLNzjrS
       actionType: save
       activation:
         type: free
@@ -31,6 +32,7 @@ system:
         dc: 10 + floor(@attributes.hd.total / 2) + @abilities.cha.mod
         description: Will negates
         type: will
+      sort: 0
       target:
         value: opponents within range
   description:

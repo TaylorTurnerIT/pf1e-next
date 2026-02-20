@@ -7,7 +7,8 @@ name: A Thousand Faces
 system:
   abilityType: su
   actions:
-    - _id: z9wh0ov1bfi5v52q
+    z9wh0ov1bfi5v52q:
+      _id: z9wh0ov1bfi5v52q
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: Self
   associations:

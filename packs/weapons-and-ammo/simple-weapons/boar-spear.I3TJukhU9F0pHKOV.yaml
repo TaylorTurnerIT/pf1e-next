@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/boar-spear.png
 name: Boar Spear
 system:
   actions:
-    - _id: 0pa2awx87xkdb6z1
+    0pa2awx87xkdb6z1:
+      _id: 0pa2awx87xkdb6z1
       ability:
         attack: _default
         critMult: 2
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Boar Spear
   description:

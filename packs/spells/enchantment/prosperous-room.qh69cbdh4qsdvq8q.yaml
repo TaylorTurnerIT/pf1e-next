@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Prosperous Room
 system:
   actions:
-    - _id: JV7zRSoFOx7iWbpH
+    JV7zRSoFOx7iWbpH:
+      _id: JV7zRSoFOx7iWbpH
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: room you own; see text
   components:

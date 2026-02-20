@@ -7,12 +7,14 @@ name: Ki Pool (NIN)
 system:
   abilityType: su
   actions:
-    - _id: dgahkijy1qhz9y5d
+    dgahkijy1qhz9y5d:
+      _id: dgahkijy1qhz9y5d
       activation:
         type: special
         unchained:
           type: special
       name: Use
+      sort: 0
   associations:
     classes:
       - Ninja

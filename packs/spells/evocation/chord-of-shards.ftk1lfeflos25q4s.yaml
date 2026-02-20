@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Chord of Shards
 system:
   actions:
-    - _id: 7n6az7127p62qmxf
+    7n6az7127p62qmxf:
+      _id: 7n6az7127p62qmxf
       actionType: spellsave
       activation:
         type: standard
@@ -36,6 +37,7 @@ system:
       save:
         description: Reflex negates
         type: ref
+      sort: 0
   components:
     somatic: true
     verbal: true

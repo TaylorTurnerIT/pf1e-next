@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Forbiddance
 system:
   actions:
-    - _id: 4fj07dltaje0e2zf
+    4fj07dltaje0e2zf:
+      _id: 4fj07dltaje0e2zf
       actionType: spellsave
       activation:
         cost: 6
@@ -23,6 +24,7 @@ system:
         units: medium
       save:
         description: see text
+      sort: 0
   components:
     divineFocus: 1
     material: true

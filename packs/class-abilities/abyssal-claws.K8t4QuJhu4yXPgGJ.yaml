@@ -7,12 +7,14 @@ name: Abyssal Claws
 system:
   abilityType: su
   actions:
-    - _id: yx3go0z1g8axcr1j
+    yx3go0z1g8axcr1j:
+      _id: yx3go0z1g8axcr1j
       activation:
         type: free
         unchained:
           type: passive
       name: Use
+      sort: 0
   associations:
     classes:
       - Sorcerer

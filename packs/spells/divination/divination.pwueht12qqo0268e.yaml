@@ -7,7 +7,8 @@ img: icons/magic/perception/orb-eye-scrying.webp
 name: Divination
 system:
   actions:
-    - _id: 3lxuo28ln3n7ax2i
+    3lxuo28ln3n7ax2i:
+      _id: 3lxuo28ln3n7ax2i
       activation:
         cost: 10
         type: minute
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

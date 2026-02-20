@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/fauchard.PNG
 name: Fauchard
 system:
   actions:
-    - _id: glin68d0wed6zqpb
+    glin68d0wed6zqpb:
+      _id: glin68d0wed6zqpb
       ability:
         attack: _default
         critMult: 2
@@ -31,6 +32,7 @@ system:
       range:
         units: reach
         value: '0'
+      sort: 0
   baseTypes:
     - Fauchard
   description:

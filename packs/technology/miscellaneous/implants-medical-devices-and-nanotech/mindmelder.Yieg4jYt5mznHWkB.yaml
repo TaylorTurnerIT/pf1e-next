@@ -7,7 +7,8 @@ img: icons/equipment/head/greathelm-slotted-steel.webp
 name: Mindmelder
 system:
   actions:
-    - _id: r2cqnp06wrsjkwkc
+    r2cqnp06wrsjkwkc:
+      _id: r2cqnp06wrsjkwkc
       activation:
         type: move
         unchained:
@@ -16,6 +17,7 @@ system:
         units: hour
         value: '1'
       name: Use
+      sort: 0
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>

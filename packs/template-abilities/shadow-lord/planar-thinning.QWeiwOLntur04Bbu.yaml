@@ -8,7 +8,8 @@ name: Planar Thinning
 system:
   abilityType: su
   actions:
-    - _id: dmQT9IzVPc0KGnod
+    dmQT9IzVPc0KGnod:
+      _id: dmQT9IzVPc0KGnod
       activation:
         type: full
         unchained:
@@ -22,6 +23,7 @@ system:
       name: Use
       range:
         units: medium
+      sort: 0
   description:
     value: >-
       <p>Once per day as a full-round action, a shadow lord can thin the

@@ -7,7 +7,8 @@ name: Resolve
 system:
   abilityType: ex
   actions:
-    - _id: 5ut5v038phvpkrgo
+    5ut5v038phvpkrgo:
+      _id: 5ut5v038phvpkrgo
       activation:
         type: standard
         unchained:
@@ -18,7 +19,9 @@ system:
       name: Determined
       range:
         units: personal
-    - _id: 6BPQcZcrX7MU7E1T
+      sort: 0
+    6BPQcZcrX7MU7E1T:
+      _id: 6BPQcZcrX7MU7E1T
       activation:
         type: immediate
         unchained:
@@ -28,7 +31,9 @@ system:
       name: Resolute
       range:
         units: personal
-    - _id: hCTiPva7CuD0P8C7
+      sort: 100000
+    hCTiPva7CuD0P8C7:
+      _id: hCTiPva7CuD0P8C7
       activation:
         type: immediate
         unchained:
@@ -38,6 +43,7 @@ system:
       name: Unstoppable
       range:
         units: personal
+      sort: 200000
   associations:
     classes:
       - Samurai

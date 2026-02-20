@@ -7,7 +7,8 @@ img: icons/weapons/clubs/club-barbed-square-black.webp
 name: Great Terbutje
 system:
   actions:
-    - _id: vhsdbegmzggjt4sh
+    vhsdbegmzggjt4sh:
+      _id: vhsdbegmzggjt4sh
       ability:
         attack: _default
         critMult: 2
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Great Terbutje
   description:

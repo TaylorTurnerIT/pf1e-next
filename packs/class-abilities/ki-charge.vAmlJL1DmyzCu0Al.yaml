@@ -7,13 +7,15 @@ name: Ki Charge
 system:
   abilityType: su
   actions:
-    - _id: jw6zeoklb9hys2dx
+    jw6zeoklb9hys2dx:
+      _id: jw6zeoklb9hys2dx
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Ninja

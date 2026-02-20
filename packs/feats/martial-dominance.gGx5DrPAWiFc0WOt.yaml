@@ -6,12 +6,14 @@ img: systems/pf1/icons/feats/iron-will.jpg
 name: Martial Dominance
 system:
   actions:
-    - _id: tWaueGp7rZxo2aP1
+    tWaueGp7rZxo2aP1:
+      _id: tWaueGp7rZxo2aP1
       activation:
         type: immediate
         unchained:
           type: reaction
       name: Use
+      sort: 0
   changes:
     - _id: r62xJKCs
       formula: max(@attributes.bab.total - @skill.int.rank, 0)

@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Phantasmal Revenge
 system:
   actions:
-    - _id: ed6iectj47avpzhn
+    ed6iectj47avpzhn:
+      _id: ed6iectj47avpzhn
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Will disbelief then Fortitude partial; see text
         type: fort
+      sort: 0
       target:
         value: dead body touched
   components:

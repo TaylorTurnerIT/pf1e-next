@@ -7,7 +7,8 @@ img: systems/pf1/icons/spells/fire-arrows-2.jpg
 name: Volcanic Storm
 system:
   actions:
-    - _id: 4lt5ud0m8c04b3gv
+    4lt5ud0m8c04b3gv:
+      _id: 4lt5ud0m8c04b3gv
       actionType: spellsave
       activation:
         type: standard
@@ -33,6 +34,7 @@ system:
       name: Use
       range:
         units: long
+      sort: 0
   components:
     divineFocus: 2
     material: true

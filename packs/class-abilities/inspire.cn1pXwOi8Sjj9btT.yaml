@@ -7,13 +7,15 @@ name: Inspire
 system:
   abilityType: sp
   actions:
-    - _id: qmo2nffz1qfz8mdx
+    qmo2nffz1qfz8mdx:
+      _id: qmo2nffz1qfz8mdx
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Sorcerer

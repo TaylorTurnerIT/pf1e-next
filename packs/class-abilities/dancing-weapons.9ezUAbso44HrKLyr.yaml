@@ -7,7 +7,8 @@ name: Dancing Weapons
 system:
   abilityType: su
   actions:
-    - _id: o0iml0gax9ug5krh
+    o0iml0gax9ug5krh:
+      _id: o0iml0gax9ug5krh
       activation:
         type: standard
         unchained:
@@ -34,6 +35,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: weapon touched
   associations:

@@ -7,7 +7,8 @@ img: icons/magic/perception/silhouette-stealth-shadow.webp
 name: Blessing of the Mole
 system:
   actions:
-    - _id: 7k4cvb5rjx9bnmgo
+    7k4cvb5rjx9bnmgo:
+      _id: 7k4cvb5rjx9bnmgo
       activation:
         type: round
         unchained:
@@ -21,6 +22,7 @@ system:
         units: close
       save:
         harmless: true
+      sort: 0
       target:
         value: 1 creature/level
   components:

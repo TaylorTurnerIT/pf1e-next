@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Aphasia
 system:
   actions:
-    - _id: 3zr9xd8x305jqlfi
+    3zr9xd8x305jqlfi:
+      _id: 3zr9xd8x305jqlfi
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates (see text)
         type: will
+      sort: 0
       target:
         value: one creature
   components:

@@ -7,7 +7,8 @@ name: Beast Ride
 system:
   abilityType: su
   actions:
-    - _id: mvcbtfb397pvcy4t
+    mvcbtfb397pvcy4t:
+      _id: mvcbtfb397pvcy4t
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: one animal
   associations:

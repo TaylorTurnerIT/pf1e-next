@@ -7,7 +7,17 @@ img: icons/sundries/lights/lantern-bullseye-signal-copper.webp
 name: Dusk lantern
 system:
   actions:
-    - _id: ZYS9AbexStDFF0x6
+    NFOtBwZottNCSOiI:
+      _id: NFOtBwZottNCSOiI
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Extinguish
+      sort: 100000
+      tag: extinguish
+    ZYS9AbexStDFF0x6:
+      _id: ZYS9AbexStDFF0x6
       activation:
         type: nonaction
         unchained:
@@ -16,14 +26,8 @@ system:
         units: hour
         value: '6'
       name: Ignite
+      sort: 0
       tag: ignite
-    - _id: NFOtBwZottNCSOiI
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      name: Extinguish
-      tag: extinguish
   description:
     value: >-
       <p>This specialized

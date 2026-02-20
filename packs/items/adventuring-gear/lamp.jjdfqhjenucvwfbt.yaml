@@ -7,7 +7,19 @@ img: icons/sundries/lights/candle-lit-yellow.webp
 name: Lamp
 system:
   actions:
-    - _id: CAonmDBTFP5JnInn
+    AW1h3jpFLT17F6Zx:
+      _id: AW1h3jpFLT17F6Zx
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Extinguish
+      sort: 100000
+      tag: extinguish
+      uses:
+        cost: '0'
+    CAonmDBTFP5JnInn:
+      _id: CAonmDBTFP5JnInn
       activation:
         type: special
         unchained:
@@ -16,16 +28,8 @@ system:
         units: hour
         value: '6'
       name: Ignite
+      sort: 0
       tag: ignite
-    - _id: AW1h3jpFLT17F6Zx
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      name: Extinguish
-      tag: extinguish
-      uses:
-        cost: '0'
   description:
     value: >-
       <p>A common lamp illuminates a small area, providing normal light in a

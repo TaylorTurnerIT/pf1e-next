@@ -7,15 +7,8 @@ img: systems/pf1/icons/skills/water_10.jpg
 name: Universal Serum
 system:
   actions:
-    - _id: wthytyHzoWQNnvl5
-      activation:
-        type: swift
-        unchained:
-          type: action
-      name: Selecting a color
-      range:
-        units: personal
-    - _id: 84FUmWVqkEkOxyBX
+    84FUmWVqkEkOxyBX:
+      _id: 84FUmWVqkEkOxyBX
       activation:
         type: standard
         unchained:
@@ -24,6 +17,17 @@ system:
       name: Injecting
       range:
         units: melee
+      sort: 100000
+    wthytyHzoWQNnvl5:
+      _id: wthytyHzoWQNnvl5
+      activation:
+        type: swift
+        unchained:
+          type: action
+      name: Selecting a color
+      range:
+        units: personal
+      sort: 0
   description:
     value: >-
       <p>A viscous, blue serum fills the receptacle attached behind the nozzle

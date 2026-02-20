@@ -8,7 +8,8 @@ name: Telekinesis
 system:
   abilityType: su
   actions:
-    - _id: JIM8BTp74mkmYMz4
+    JIM8BTp74mkmYMz4:
+      _id: JIM8BTp74mkmYMz4
       actionType: save
       activation:
         type: standard
@@ -24,11 +25,13 @@ system:
         dc: 10 + 5 + @abilities.cha.mod
         description: Will negates
         type: will
+      sort: 0
       target:
         value: >-
           an object weighing no more than 25 pounds per caster level (maximum
           375 pounds)
-    - _id: XIEJ9Z3Xh1hk8RbZ
+    XIEJ9Z3Xh1hk8RbZ:
+      _id: XIEJ9Z3Xh1hk8RbZ
       ability:
         attack: cha
         critMult: 2
@@ -45,7 +48,9 @@ system:
         units: round
         value: max(12, @attributes.hd.total)
       name: Combat Maneuver
-    - _id: wEh9DnYwDYEU8Dkk
+      sort: 100000
+    wEh9DnYwDYEU8Dkk:
+      _id: wEh9DnYwDYEU8Dkk
       ability:
         attack: cha
         critMult: 2
@@ -67,6 +72,7 @@ system:
         dc: 10 + 5 + @abilities.cha.mod
         description: Will negates
         type: will
+      sort: 200000
       target:
         value: one object or creature per caster level (maximum 15)
   description:

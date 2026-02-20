@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Call Construct
 system:
   actions:
-    - _id: yy431rdcepsfyoyf
+    yy431rdcepsfyoyf:
+      _id: yy431rdcepsfyoyf
       activation:
         cost: 10
         type: minute
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: construct touched
   components:

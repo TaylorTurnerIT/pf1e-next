@@ -7,7 +7,8 @@ img: icons/equipment/chest/robe-collared-blue.webp
 name: Magic Vestment
 system:
   actions:
-    - _id: 5s7kdguqrsxp5jvd
+    5s7kdguqrsxp5jvd:
+      _id: 5s7kdguqrsxp5jvd
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates (object)
         harmless: true
         type: will
+      sort: 0
       target:
         value: armor or shield touched
   components:

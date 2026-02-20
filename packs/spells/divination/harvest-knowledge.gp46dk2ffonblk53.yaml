@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Harvest Knowledge
 system:
   actions:
-    - _id: 1nw87yjuf4np9z4v
+    1nw87yjuf4np9z4v:
+      _id: 1nw87yjuf4np9z4v
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates; see text
         type: will
+      sort: 0
       target:
         value: one creature or object; see text
   components:

@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Hallucinatory Terrain
 system:
   actions:
-    - _id: vxpnika50divv7bo
+    vxpnika50divv7bo:
+      _id: vxpnika50divv7bo
       actionType: spellsave
       activation:
         cost: 10
@@ -25,6 +26,7 @@ system:
       save:
         description: Will disbelief (if interacted with)
         type: will
+      sort: 0
   components:
     material: true
     somatic: true

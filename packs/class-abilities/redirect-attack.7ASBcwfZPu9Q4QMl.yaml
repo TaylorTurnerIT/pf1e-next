@@ -7,12 +7,14 @@ name: Redirect Attack
 system:
   abilityType: ex
   actions:
-    - _id: 7nwqqoudl0egkx18
+    7nwqqoudl0egkx18:
+      _id: 7nwqqoudl0egkx18
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Rogue

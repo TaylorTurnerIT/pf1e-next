@@ -7,7 +7,8 @@ img: icons/weapons/polearms/trident-ice-blue.webp
 name: Gozreh's Trident
 system:
   actions:
-    - _id: 2z2iug1q6xutc39n
+    2z2iug1q6xutc39n:
+      _id: 2z2iug1q6xutc39n
       activation:
         type: standard
         unchained:
@@ -22,6 +23,7 @@ system:
       range:
         units: ft
         value: '0'
+      sort: 0
   components:
     divineFocus: 1
     somatic: true

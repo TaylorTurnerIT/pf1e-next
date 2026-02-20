@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Slough
 system:
   actions:
-    - _id: gj36a4uj9ypdwas2
+    gj36a4uj9ypdwas2:
+      _id: gj36a4uj9ypdwas2
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: one living creature
   components:

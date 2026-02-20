@@ -7,7 +7,8 @@ img: icons/creatures/magical/humanoid-silhouette-glowing-pink.webp
 name: Summon Monster V
 system:
   actions:
-    - _id: oxwf157345hm0zsl
+    oxwf157345hm0zsl:
+      _id: oxwf157345hm0zsl
       activation:
         type: round
         unchained:
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     divineFocus: 3
     focus: true

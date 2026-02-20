@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Atonement
 system:
   actions:
-    - _id: ojdcra3jmb8kx53n
+    ojdcra3jmb8kx53n:
+      _id: ojdcra3jmb8kx53n
       activation:
         type: hour
         unchained:
@@ -17,10 +18,9 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: living creature touched
-      targets:
-        limit: '1'
   components:
     divineFocus: 1
     focus: true

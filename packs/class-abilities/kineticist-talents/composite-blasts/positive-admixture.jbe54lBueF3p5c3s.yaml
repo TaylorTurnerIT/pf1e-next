@@ -8,7 +8,8 @@ name: Positive Admixture
 system:
   abilityType: sp
   actions:
-    - _id: F3uWbHinUVf34rJt
+    F3uWbHinUVf34rJt:
+      _id: F3uWbHinUVf34rJt
       ability:
         attack: dex
         critMult: 2
@@ -47,6 +48,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       uses:
         cost: '2'
   associations:

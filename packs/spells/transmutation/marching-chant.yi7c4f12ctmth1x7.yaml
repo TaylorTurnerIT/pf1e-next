@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Marching Chant
 system:
   actions:
-    - _id: rp1w5n9ip8cj8wz8
+    rp1w5n9ip8cj8wz8:
+      _id: rp1w5n9ip8cj8wz8
       actionType: spellsave
       activation:
         type: minute
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: one creature/level
   components:

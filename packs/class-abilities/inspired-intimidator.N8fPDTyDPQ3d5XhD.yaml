@@ -7,7 +7,8 @@ name: Inspired Intimidator
 system:
   abilityType: ex
   actions:
-    - _id: Bmi0zGLuSxTUrI7M
+    Bmi0zGLuSxTUrI7M:
+      _id: Bmi0zGLuSxTUrI7M
       activation:
         type: nonaction
         unchained:
@@ -15,6 +16,7 @@ system:
       duration:
         units: inst
       name: Increase demoralize result by 5
+      sort: 0
   associations:
     classes:
       - Investigator

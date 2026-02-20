@@ -7,12 +7,14 @@ name: Think On It
 system:
   abilityType: ex
   actions:
-    - _id: mov4moxkt3edx9l3
+    mov4moxkt3edx9l3:
+      _id: mov4moxkt3edx9l3
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Oracle

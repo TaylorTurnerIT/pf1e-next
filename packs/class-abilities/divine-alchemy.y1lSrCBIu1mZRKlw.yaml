@@ -7,7 +7,8 @@ name: Divine Alchemy
 system:
   abilityType: su
   actions:
-    - _id: 7nymdar9p2kjoff5
+    7nymdar9p2kjoff5:
+      _id: 7nymdar9p2kjoff5
       activation:
         type: minute
         unchained:
@@ -17,6 +18,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: flask of water
   associations:

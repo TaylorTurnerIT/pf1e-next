@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Retribution
 system:
   actions:
-    - _id: gcz8rimabx7bdqtc
+    gcz8rimabx7bdqtc:
+      _id: gcz8rimabx7bdqtc
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Fortitude partial
         type: fort
+      sort: 0
       target:
         value: one creature who has just struck you with an attack
   components:

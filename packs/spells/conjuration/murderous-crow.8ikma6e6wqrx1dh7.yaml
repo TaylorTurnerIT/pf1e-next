@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Murderous Crow
 system:
   actions:
-    - _id: lwnln7tsb4vtljt1
+    lwnln7tsb4vtljt1:
+      _id: lwnln7tsb4vtljt1
       activation:
         type: round
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: medium
+      sort: 0
   components:
     focus: true
     somatic: true

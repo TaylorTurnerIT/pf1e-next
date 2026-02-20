@@ -7,7 +7,8 @@ img: icons/creatures/fish/fish-shark-swimming.webp
 name: Walk the Plank
 system:
   actions:
-    - _id: dw9w48sdg6k3uc7y
+    dw9w48sdg6k3uc7y:
+      _id: dw9w48sdg6k3uc7y
       actionType: spellsave
       activation:
         type: standard
@@ -27,6 +28,7 @@ system:
       save:
         description: Reflex negates (see text)
         type: ref
+      sort: 0
   components:
     material: true
     somatic: true

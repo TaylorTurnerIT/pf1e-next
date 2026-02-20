@@ -7,7 +7,8 @@ img: icons/skills/ranged/shuriken-thrown-orange.webp
 name: Earthfire Shuriken
 system:
   actions:
-    - _id: JhmV8F7KSy2rPTpa
+    JhmV8F7KSy2rPTpa:
+      _id: JhmV8F7KSy2rPTpa
       ability:
         attack: _default
         critMult: 2
@@ -54,6 +55,7 @@ system:
         dc: '15'
         description: Reflex prevent burning condition
         type: ref
+      sort: 0
   aura:
     custom: true
     school: evocation [fire]

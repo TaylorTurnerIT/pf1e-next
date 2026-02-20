@@ -7,7 +7,8 @@ name: Jury-Rigged Bomb
 system:
   abilityType: su
   actions:
-    - _id: oXzxIow2mWnnGk9P
+    oXzxIow2mWnnGk9P:
+      _id: oXzxIow2mWnnGk9P
       ability:
         attack: dex
         critMult: 2
@@ -46,6 +47,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex halves splash damage
         type: ref
+      sort: 0
       splash: true
       touch: true
   associations:

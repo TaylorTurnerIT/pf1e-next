@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Revelation
 system:
   actions:
-    - _id: m71ofjsqqip0tz53
+    m71ofjsqqip0tz53:
+      _id: m71ofjsqqip0tz53
       activation:
         type: round
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

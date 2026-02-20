@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Suffocation
 system:
   actions:
-    - _id: lxyp90djq6kkz3t8
+    lxyp90djq6kkz3t8:
+      _id: lxyp90djq6kkz3t8
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Fortitude partial
         type: fort
+      sort: 0
       target:
         value: one living creature
   components:

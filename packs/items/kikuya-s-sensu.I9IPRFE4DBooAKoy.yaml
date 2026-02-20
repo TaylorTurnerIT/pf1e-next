@@ -6,7 +6,45 @@ img: icons/sundries/documents/document-symbol-person-brown.webp
 name: Kikuya's Sensu
 system:
   actions:
-    - _id: qdCoViEXGg76q5zf
+    W3N21R1cS4PY2m2x:
+      _id: W3N21R1cS4PY2m2x
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      description: <p>@Embed[Compendium.pf1.spells.Item.aoov6nqfm195txdb inline=true]</p>
+      duration:
+        units: round
+        value: '@item.cl'
+      img: icons/magic/unholy/hand-claw-fire-blue.webp
+      name: Use Forceful Hand
+      range:
+        units: medium
+      sort: 100000
+      uses:
+        self:
+          maxFormula: '1'
+          per: day
+          value: 1
+    YKQiOmrsvPeXmfGY:
+      _id: YKQiOmrsvPeXmfGY
+      activation:
+        type: move
+        unchained:
+          type: action
+      duration:
+        units: inst
+      img: icons/magic/unholy/hand-claw-fire-blue.webp
+      name: Redirect Hand
+      sort: 300000
+      target:
+        value: One Creature
+      uses:
+        cost: '0'
+        spellPointCost: '0'
+    qdCoViEXGg76q5zf:
+      _id: qdCoViEXGg76q5zf
       actionType: spellsave
       activation:
         type: standard
@@ -31,31 +69,37 @@ system:
         dc: 10 + 2[Spell Level] + 1[Spellcasting Ability]
         description: Will negates
         type: will
+      sort: 0
       uses:
         self:
           maxFormula: '1'
           per: day
           value: 1
-    - _id: W3N21R1cS4PY2m2x
+    uBUtuKXdfjxD7tWI:
+      _id: uBUtuKXdfjxD7tWI
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
-      description: <p>@Embed[Compendium.pf1.spells.Item.aoov6nqfm195txdb inline=true]</p>
+      area: 10-ft.-radius spread
+      description: <p>@Embed[Compendium.pf1.spells.Item.v8czhud6wpmc9esu inline=true]</p>
       duration:
-        units: round
-        value: '@item.cl'
-      img: icons/magic/unholy/hand-claw-fire-blue.webp
-      name: Use Forceful Hand
+        units: spec
+        value: no more than 1 hour/level or until discharged (destination is reached)
+      img: icons/skills/trades/music-notes-sound-blue.webp
+      name: Use Whispering Wind
       range:
-        units: medium
+        units: mi
+        value: '@item.cl'
+      sort: 400000
       uses:
         self:
           maxFormula: '1'
           per: day
           value: 1
-    - _id: v23ngIpdJv1cLWrx
+    v23ngIpdJv1cLWrx:
+      _id: v23ngIpdJv1cLWrx
       ability:
         critMult: 2
         critRange: 20
@@ -73,43 +117,9 @@ system:
       name: Bull Rush
       range:
         units: melee
+      sort: 200000
       target:
         value: One Creature
-    - _id: YKQiOmrsvPeXmfGY
-      activation:
-        type: move
-        unchained:
-          type: action
-      duration:
-        units: inst
-      img: icons/magic/unholy/hand-claw-fire-blue.webp
-      name: Redirect Hand
-      target:
-        value: One Creature
-      uses:
-        cost: '0'
-        spellPointCost: '0'
-    - _id: uBUtuKXdfjxD7tWI
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      area: 10-ft.-radius spread
-      description: <p>@Embed[Compendium.pf1.spells.Item.v8czhud6wpmc9esu inline=true]</p>
-      duration:
-        units: spec
-        value: no more than 1 hour/level or until discharged (destination is reached)
-      img: icons/skills/trades/music-notes-sound-blue.webp
-      name: Use Whispering Wind
-      range:
-        units: mi
-        value: '@item.cl'
-      uses:
-        self:
-          maxFormula: '1'
-          per: day
-          value: 1
   aura:
     school: evo
   changes:

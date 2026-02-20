@@ -7,7 +7,8 @@ name: Physical Kinetic Blade
 system:
   abilityType: su
   actions:
-    - _id: 084qy58h4edozmn0
+    084qy58h4edozmn0:
+      _id: 084qy58h4edozmn0
       ability:
         attack: str
         critMult: 2
@@ -25,6 +26,7 @@ system:
       duration:
         units: inst
       name: Use
+      sort: 0
   associations:
     classes:
       - Kineticist

@@ -6,7 +6,8 @@ img: systems/pf1/icons/spells/runes-blue-2.jpg
 name: Bloodline Development
 system:
   actions:
-    - _id: sbkamojtaskz6053
+    sbkamojtaskz6053:
+      _id: sbkamojtaskz6053
       activation:
         type: swift
         unchained:
@@ -17,6 +18,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

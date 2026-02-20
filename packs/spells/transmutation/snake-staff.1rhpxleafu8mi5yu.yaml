@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Snake Staff
 system:
   actions:
-    - _id: i2ou3j58z2gpeovj
+    i2ou3j58z2gpeovj:
+      _id: i2ou3j58z2gpeovj
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates (object)
         type: will
+      sort: 0
       target:
         value: >-
           1 or more pieces of wood, no two of which can be more than 30 ft.

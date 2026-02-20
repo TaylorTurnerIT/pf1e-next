@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Signifer's Rally
 system:
   actions:
-    - _id: r4lw728dwa5dh2c6
+    r4lw728dwa5dh2c6:
+      _id: r4lw728dwa5dh2c6
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: one willing ally/5 levels
   components:

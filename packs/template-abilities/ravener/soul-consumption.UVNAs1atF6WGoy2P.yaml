@@ -8,7 +8,8 @@ name: Soul Consumption
 system:
   abilityType: su
   actions:
-    - _id: 8aTAmBCPf00YFkaY
+    8aTAmBCPf00YFkaY:
+      _id: 8aTAmBCPf00YFkaY
       actionType: save
       activation:
         type: standard
@@ -28,6 +29,7 @@ system:
         dc: 10 + floor(@attributes.hd.total) + @abilities.cha.mod
         description: Will negates
         type: will
+      sort: 0
       target:
         value: dying creature
   description:

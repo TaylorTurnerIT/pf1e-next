@@ -7,7 +7,8 @@ name: Bone Lock
 system:
   abilityType: su
   actions:
-    - _id: 82fugf770z5mqwvw
+    82fugf770z5mqwvw:
+      _id: 82fugf770z5mqwvw
       actionType: save
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.wis.mod
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: one creature
   associations:

@@ -7,7 +7,8 @@ img: icons/weapons/guns/rifle-brown.webp
 name: Lawrence 1917 Flamethrower
 system:
   actions:
-    - _id: 03yvslso5qvafx7z
+    03yvslso5qvafx7z:
+      _id: 03yvslso5qvafx7z
       ability:
         attack: dex
         critMult: 2
@@ -38,6 +39,7 @@ system:
         dc: '20'
         description: Reflex to avoid catching fire (see text)
         type: ref
+      sort: 0
   baseTypes:
     - Lawrence 1917 Flamethrower
   description:

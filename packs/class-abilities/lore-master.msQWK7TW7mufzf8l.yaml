@@ -7,13 +7,15 @@ name: Lore Master
 system:
   abilityType: ex
   actions:
-    - _id: vdpeu8pfvgw0werj
+    vdpeu8pfvgw0werj:
+      _id: vdpeu8pfvgw0werj
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
       name: Take 20
+      sort: 0
   associations:
     classes:
       - Bard

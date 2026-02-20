@@ -7,12 +7,14 @@ name: Book-Bound
 system:
   abilityType: su
   actions:
-    - _id: 3ln529nrgumdvetd
+    3ln529nrgumdvetd:
+      _id: 3ln529nrgumdvetd
       activation:
         type: immediate
         unchained:
           type: reaction
       name: Use
+      sort: 0
   associations:
     classes:
       - Magus

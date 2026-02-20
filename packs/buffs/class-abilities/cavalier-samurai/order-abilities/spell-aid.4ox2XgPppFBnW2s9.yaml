@@ -7,12 +7,14 @@ img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Spell Aid
 system:
   actions:
-    - _id: Va3DXemFlTYJ2mb0
+    Va3DXemFlTYJ2mb0:
+      _id: Va3DXemFlTYJ2mb0
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Use
+      sort: 0
   changes:
     - _id: 38jZtJom
       formula: '1'

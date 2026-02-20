@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/scorpion-whip.png
 name: Scorpion Whip
 system:
   actions:
-    - _id: 6z20hb7q7lod6vvm
+    6z20hb7q7lod6vvm:
+      _id: 6z20hb7q7lod6vvm
       ability:
         attack: _default
         critMult: 2
@@ -31,6 +32,7 @@ system:
       range:
         units: ft
         value: '15'
+      sort: 0
   baseTypes:
     - Scorpion Whip
   description:

@@ -8,7 +8,8 @@ name: Flame Jet, Greater
 system:
   abilityType: sp
   actions:
-    - _id: ushvzgfunxouefzb
+    ushvzgfunxouefzb:
+      _id: ushvzgfunxouefzb
       activation:
         type: move
         unchained:
@@ -16,6 +17,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
       uses:

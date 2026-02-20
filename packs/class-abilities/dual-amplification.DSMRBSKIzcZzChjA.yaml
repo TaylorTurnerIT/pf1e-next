@@ -7,12 +7,14 @@ name: Dual Amplification
 system:
   abilityType: ex
   actions:
-    - _id: uhveuk2gain4fpq2
+    uhveuk2gain4fpq2:
+      _id: uhveuk2gain4fpq2
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Psychic

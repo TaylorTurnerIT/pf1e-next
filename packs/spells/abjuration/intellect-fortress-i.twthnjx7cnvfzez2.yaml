@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Intellect Fortress I
 system:
   actions:
-    - _id: dz29bpcqpb5r4un1
+    dz29bpcqpb5r4un1:
+      _id: dz29bpcqpb5r4un1
       activation:
         type: immediate
         unchained:
@@ -27,6 +28,7 @@ system:
       range:
         units: ft
         value: '20'
+      sort: 0
   components:
     verbal: true
   description:

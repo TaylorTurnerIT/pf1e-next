@@ -7,7 +7,8 @@ img: icons/consumables/food/plate-fish-bowl-bones-brown.webp
 name: Putrefy Food and Drink
 system:
   actions:
-    - _id: i48ux7psovqy3n6p
+    i48ux7psovqy3n6p:
+      _id: i48ux7psovqy3n6p
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates (object)
         type: will
+      sort: 0
       target:
         value: 1 cu. ft./level of food and water or one potion; see text
   components:

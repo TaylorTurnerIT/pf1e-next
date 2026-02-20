@@ -7,7 +7,8 @@ img: icons/weapons/guns/gun-topbarrel.webp
 name: Radium Rifle
 system:
   actions:
-    - _id: j9dzqcywjpe61ap1
+    j9dzqcywjpe61ap1:
+      _id: j9dzqcywjpe61ap1
       ability:
         attack: _default
         critMult: 4
@@ -32,6 +33,7 @@ system:
         maxIncrements: 10
         units: ft
         value: '100'
+      sort: 0
   ammo:
     capacity: 1
     misfire: 1

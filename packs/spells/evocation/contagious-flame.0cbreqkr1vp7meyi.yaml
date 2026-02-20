@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Contagious Flame
 system:
   actions:
-    - _id: mqsfv9er7rpkf85n
+    mqsfv9er7rpkf85n:
+      _id: mqsfv9er7rpkf85n
       ability:
         critMult: 2
         critRange: 20
@@ -34,6 +35,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: three or more rays
       touch: true

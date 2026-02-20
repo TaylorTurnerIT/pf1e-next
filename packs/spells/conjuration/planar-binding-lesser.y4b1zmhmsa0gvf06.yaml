@@ -7,7 +7,8 @@ img: icons/magic/control/sihouette-hold-beam-green.webp
 name: Planar Binding, Lesser
 system:
   actions:
-    - _id: jbgij5gk4xopv3w6
+    jbgij5gk4xopv3w6:
+      _id: jbgij5gk4xopv3w6
       actionType: spellsave
       activation:
         cost: 10
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one elemental or outsider with 6 HD or less
   components:

@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Parasitic Soul
 system:
   actions:
-    - _id: 8rc1a7cuo5t0czcq
+    8rc1a7cuo5t0czcq:
+      _id: 8rc1a7cuo5t0czcq
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

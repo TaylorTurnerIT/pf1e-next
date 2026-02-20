@@ -7,7 +7,8 @@ img: icons/skills/melee/sword-damaged-broken-orange.webp
 name: Break
 system:
   actions:
-    - _id: ulwcyup5popfiixu
+    ulwcyup5popfiixu:
+      _id: ulwcyup5popfiixu
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Fortitude negates (object)
         type: fort
+      sort: 0
       target:
         value: one Medium or smaller object
   components:

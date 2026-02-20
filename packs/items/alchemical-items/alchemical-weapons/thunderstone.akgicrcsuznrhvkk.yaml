@@ -7,7 +7,8 @@ img: icons/commodities/stone/stone-chunk-teal.webp
 name: Thunderstone
 system:
   actions:
-    - _id: v182fnmjiq8tnvbm
+    v182fnmjiq8tnvbm:
+      _id: v182fnmjiq8tnvbm
       ability:
         attack: dex
         critMult: 2
@@ -38,6 +39,7 @@ system:
         dc: '15'
         description: Fortitude negates
         type: fort
+      sort: 0
   description:
     value: >-
       <p>You can throw this stone as a ranged attack with a range increment of

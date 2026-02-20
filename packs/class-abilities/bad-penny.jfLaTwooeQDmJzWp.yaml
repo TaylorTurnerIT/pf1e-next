@@ -7,13 +7,15 @@ name: Bad Penny
 system:
   abilityType: su
   actions:
-    - _id: kzhphzvdcsqpnho5
+    kzhphzvdcsqpnho5:
+      _id: kzhphzvdcsqpnho5
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Shaman

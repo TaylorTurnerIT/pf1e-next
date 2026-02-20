@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Phantasmal Affliction
 system:
   actions:
-    - _id: d32k52qp48g58wpq
+    d32k52qp48g58wpq:
+      _id: d32k52qp48g58wpq
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Will disbelief, then Fortitude or Will negates (see text)
         type: fort
+      sort: 0
       target:
         value: living creature
   components:

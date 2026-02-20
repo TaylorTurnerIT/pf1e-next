@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Arcane Reinforcement
 system:
   actions:
-    - _id: bm23wxyt94cdenkr
+    bm23wxyt94cdenkr:
+      _id: bm23wxyt94cdenkr
       activation:
         type: round
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

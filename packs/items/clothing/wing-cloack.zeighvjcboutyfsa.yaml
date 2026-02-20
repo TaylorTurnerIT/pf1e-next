@@ -7,7 +7,8 @@ img: icons/equipment/back/cloak-layered-white.webp
 name: Wing Cloack
 system:
   actions:
-    - _id: 4kbIg8VkbXZoMe2U
+    4kbIg8VkbXZoMe2U:
+      _id: 4kbIg8VkbXZoMe2U
       activation:
         type: move
         unchained:
@@ -15,6 +16,7 @@ system:
       duration:
         units: inst
       name: Arrange wings
+      sort: 0
   contextNotes:
     z9T8qPV7pJdn8LqR:
       target: skill.fly

@@ -6,7 +6,8 @@ img: systems/pf1/icons/feats/dazzling-display.jpg
 name: Dazzling Display
 system:
   actions:
-    - _id: ihr743dvwocso29l
+    ihr743dvwocso29l:
+      _id: ihr743dvwocso29l
       activation:
         type: full
         unchained:
@@ -16,6 +17,7 @@ system:
         size: '30'
         type: circle
       name: Use
+      sort: 0
   description:
     summary: Intimidate all foes within 30 feet
     value: >-

@@ -8,7 +8,8 @@ name: Change Shape
 system:
   abilityType: su
   actions:
-    - _id: PSpyG67XcNZDU2Hp
+    PSpyG67XcNZDU2Hp:
+      _id: PSpyG67XcNZDU2Hp
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   description:

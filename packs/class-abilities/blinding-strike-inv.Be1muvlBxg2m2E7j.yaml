@@ -7,7 +7,8 @@ name: Blinding Strike (INV)
 system:
   abilityType: ex
   actions:
-    - _id: i9l3a6qdtojyz89s
+    i9l3a6qdtojyz89s:
+      _id: i9l3a6qdtojyz89s
       actionType: save
       activation:
         type: nonaction
@@ -20,6 +21,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Fortitude reduces condition to [[1d4]] rounds of dazzled
         type: fort
+      sort: 0
   associations:
     classes:
       - Investigator

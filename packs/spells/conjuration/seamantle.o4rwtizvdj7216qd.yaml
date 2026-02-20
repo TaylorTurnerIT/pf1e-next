@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Seamantle
 system:
   actions:
-    - _id: 9lhrredzmckjg64o
+    9lhrredzmckjg64o:
+      _id: 9lhrredzmckjg64o
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

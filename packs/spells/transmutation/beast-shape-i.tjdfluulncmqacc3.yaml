@@ -7,7 +7,8 @@ img: icons/creatures/mammals/beast-horned-scaled-glowing-orange.webp
 name: Beast Shape I
 system:
   actions:
-    - _id: i61xq05e6nh8fhp5
+    i61xq05e6nh8fhp5:
+      _id: i61xq05e6nh8fhp5
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

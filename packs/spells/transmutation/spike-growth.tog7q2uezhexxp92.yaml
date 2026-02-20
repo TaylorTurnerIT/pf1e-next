@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Spike Growth
 system:
   actions:
-    - _id: 5o58l5l9mklfzvy3
+    5o58l5l9mklfzvy3:
+      _id: 5o58l5l9mklfzvy3
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Reflex partial
         type: ref
+      sort: 0
   components:
     divineFocus: 1
     somatic: true

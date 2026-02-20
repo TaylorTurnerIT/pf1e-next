@@ -7,7 +7,8 @@ img: icons/magic/control/buff-strength-muscle-damage-orange.webp
 name: Heroism
 system:
   actions:
-    - _id: twv4kuszh08zzbw2
+    twv4kuszh08zzbw2:
+      _id: twv4kuszh08zzbw2
       actionType: spellsave
       activation:
         type: standard
@@ -24,10 +25,9 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature touched
-      targets:
-        limit: '1'
   components:
     somatic: true
     verbal: true

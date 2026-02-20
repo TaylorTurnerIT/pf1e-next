@@ -7,7 +7,8 @@ img: icons/sundries/survival/soap.webp
 name: Fastidiousness
 system:
   actions:
-    - _id: qv5n5ivqdn4hn24j
+    qv5n5ivqdn4hn24j:
+      _id: qv5n5ivqdn4hn24j
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

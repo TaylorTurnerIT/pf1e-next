@@ -7,7 +7,8 @@ img: icons/magic/nature/leaf-juggle-humanoid-green.webp
 name: Waft
 system:
   actions:
-    - _id: QL8oyJAGXJkOcjOh
+    QL8oyJAGXJkOcjOh:
+      _id: QL8oyJAGXJkOcjOh
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: >-
           up to one creature per 2 levels, no two of which can be more than 30

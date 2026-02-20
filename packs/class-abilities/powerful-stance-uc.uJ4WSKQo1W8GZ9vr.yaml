@@ -7,22 +7,26 @@ name: Powerful Stance (UC)
 system:
   abilityType: ex
   actions:
-    - _id: qbzl9mpaec79k05v
-      activation:
-        type: move
-        unchained:
-          type: action
-      img: systems/pf1/icons/feats/deafening-critical.jpg
-      name: Activate
-      uses:
-        cost: '0'
-    - _id: R2i0RbTfuNr4dSGF
+    R2i0RbTfuNr4dSGF:
+      _id: R2i0RbTfuNr4dSGF
       activation:
         type: free
         unchained:
           type: free
       img: systems/pf1/icons/feats/deafening-critical.jpg
       name: End
+      sort: 100000
+    qbzl9mpaec79k05v:
+      _id: qbzl9mpaec79k05v
+      activation:
+        type: move
+        unchained:
+          type: action
+      img: systems/pf1/icons/feats/deafening-critical.jpg
+      name: Activate
+      sort: 0
+      uses:
+        cost: '0'
   associations:
     classes:
       - Barbarian (Unchained)

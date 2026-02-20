@@ -7,7 +7,8 @@ name: Touch of Darkness
 system:
   abilityType: sp
   actions:
-    - _id: giee9ut2pinugn5h
+    giee9ut2pinugn5h:
+      _id: giee9ut2pinugn5h
       ability:
         critMult: 2
         critRange: 20
@@ -23,6 +24,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
       touch: true

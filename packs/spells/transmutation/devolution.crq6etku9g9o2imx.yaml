@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Devolution
 system:
   actions:
-    - _id: b4pfif8kbg9y3n0v
+    b4pfif8kbg9y3n0v:
+      _id: b4pfif8kbg9y3n0v
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one eidolon
   components:

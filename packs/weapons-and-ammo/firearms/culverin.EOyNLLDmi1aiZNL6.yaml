@@ -7,7 +7,8 @@ img: icons/weapons/guns/gun-wood.webp
 name: Culverin
 system:
   actions:
-    - _id: s2ou3d1gyje2a96e
+    s2ou3d1gyje2a96e:
+      _id: s2ou3d1gyje2a96e
       ability:
         attack: _default
         critMult: 4
@@ -34,6 +35,7 @@ system:
         maxIncrements: 10
         units: ft
         value: '30'
+      sort: 0
   ammo:
     capacity: 1
     explode: 10

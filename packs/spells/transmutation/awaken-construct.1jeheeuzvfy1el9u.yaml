@@ -7,7 +7,8 @@ img: icons/creatures/magical/construct-stone-earth-gray.webp
 name: Awaken Construct
 system:
   actions:
-    - _id: hbitz9c3fu5n5g2z
+    hbitz9c3fu5n5g2z:
+      _id: hbitz9c3fu5n5g2z
       actionType: spellsave
       activation:
         cost: 24
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: mindless construct touched
   components:

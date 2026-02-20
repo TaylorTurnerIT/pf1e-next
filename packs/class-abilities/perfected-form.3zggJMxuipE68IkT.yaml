@@ -7,7 +7,8 @@ name: Perfected Form
 system:
   abilityType: su
   actions:
-    - _id: 8td188oq7wa4ao4l
+    8td188oq7wa4ao4l:
+      _id: 8td188oq7wa4ao4l
       activation:
         type: immediate
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Surge of self-confidence
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

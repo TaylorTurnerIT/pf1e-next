@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/flail-heavy.png
 name: Heavy Flail
 system:
   actions:
-    - _id: fyf26nkh1gdrf5h9
+    fyf26nkh1gdrf5h9:
+      _id: fyf26nkh1gdrf5h9
       ability:
         attack: _default
         critMult: 2
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Heavy Flail
   description:

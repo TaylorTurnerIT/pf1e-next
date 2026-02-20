@@ -7,7 +7,8 @@ name: Dweller in Darkness
 system:
   abilityType: sp
   actions:
-    - _id: exyd161erpd6ehhy
+    exyd161erpd6ehhy:
+      _id: exyd161erpd6ehhy
       activation:
         type: standard
         unchained:
@@ -29,6 +30,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
         description: Will disbelief, then Fortitude partial; see text
         type: will
+      sort: 0
       target:
         value: one or more creatures (see text)
   associations:

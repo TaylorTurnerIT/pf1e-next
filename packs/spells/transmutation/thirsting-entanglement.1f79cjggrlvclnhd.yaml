@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Thirsting Entanglement
 system:
   actions:
-    - _id: qpe4gs9u3zh8u40w
+    qpe4gs9u3zh8u40w:
+      _id: qpe4gs9u3zh8u40w
       actionType: spellsave
       activation:
         type: standard
@@ -29,6 +30,7 @@ system:
       save:
         description: Reflex partial; see text
         type: ref
+      sort: 0
   components:
     divineFocus: 1
     somatic: true

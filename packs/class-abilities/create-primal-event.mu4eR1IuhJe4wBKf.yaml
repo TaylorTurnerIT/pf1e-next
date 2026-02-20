@@ -7,13 +7,15 @@ name: Create Primal Event
 system:
   abilityType: su
   actions:
-    - _id: wyj0q8pe3fb4zyls
+    wyj0q8pe3fb4zyls:
+      _id: wyj0q8pe3fb4zyls
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
       name: Use
+      sort: 0
       uses:
         cost: '2'
   associations:

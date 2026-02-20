@@ -7,7 +7,8 @@ img: icons/tools/smithing/furnace-fire-metal-orange.webp
 name: Laser torch
 system:
   actions:
-    - _id: 708g631s2fjqs96l
+    708g631s2fjqs96l:
+      _id: 708g631s2fjqs96l
       ability:
         attack: _default
         critMult: 3
@@ -28,6 +29,7 @@ system:
       range:
         units: melee
         value: '5'
+      sort: 0
       touch: true
   baseTypes:
     - Laser torch

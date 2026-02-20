@@ -7,22 +7,26 @@ name: Calm Stance (UC)
 system:
   abilityType: ex
   actions:
-    - _id: 3hamq72t497oyv4n
+    3hamq72t497oyv4n:
+      _id: 3hamq72t497oyv4n
       activation:
         type: move
         unchained:
           type: action
       img: systems/pf1/icons/feats/deafening-critical.jpg
       name: Activate
+      sort: 0
       uses:
         cost: '0'
-    - _id: abbWaXuA8QqBZLtX
+    abbWaXuA8QqBZLtX:
+      _id: abbWaXuA8QqBZLtX
       activation:
         type: free
         unchained:
           type: free
       img: systems/pf1/icons/feats/deafening-critical.jpg
       name: End
+      sort: 100000
   associations:
     classes:
       - Barbarian (Unchained)

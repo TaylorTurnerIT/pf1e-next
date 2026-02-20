@@ -7,33 +7,8 @@ img: systems/pf1/icons/spells/heal-sky-1.jpg
 name: Cure Moderate Wounds
 system:
   actions:
-    - _id: qizpdq7v2afbmqtx
-      actionType: heal
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      damage:
-        parts:
-          - formula: 2d8 + min(10, @cl)
-            types:
-              - positive
-      duration:
-        units: inst
-      name: Heal Living
-      range:
-        units: touch
-      save:
-        description: Will half; see text
-        harmless: true
-        type: will
-      target:
-        value: living creature touched
-      targets:
-        limit: '1'
-      touch: true
-    - _id: pRNgvDFRV72jM5MH
+    pRNgvDFRV72jM5MH:
+      _id: pRNgvDFRV72jM5MH
       ability:
         attack: str
         critMult: 2
@@ -59,10 +34,35 @@ system:
         description: Will half; see text
         harmless: true
         type: will
+      sort: 100000
       target:
         value: undead creature touched
-      targets:
-        limit: '1'
+      touch: true
+    qizpdq7v2afbmqtx:
+      _id: qizpdq7v2afbmqtx
+      actionType: heal
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      damage:
+        parts:
+          - formula: 2d8 + min(10, @cl)
+            types:
+              - positive
+      duration:
+        units: inst
+      name: Heal Living
+      range:
+        units: touch
+      save:
+        description: Will half; see text
+        harmless: true
+        type: will
+      sort: 0
+      target:
+        value: living creature touched
       touch: true
   components:
     somatic: true

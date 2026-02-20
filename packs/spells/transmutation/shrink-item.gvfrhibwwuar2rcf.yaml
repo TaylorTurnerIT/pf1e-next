@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Shrink Item
 system:
   actions:
-    - _id: wwnlp0m60bcbl1cp
+    wwnlp0m60bcbl1cp:
+      _id: wwnlp0m60bcbl1cp
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates (object)
         type: will
+      sort: 0
       target:
         value: one touched object of up to 2 cu. ft./level
   components:

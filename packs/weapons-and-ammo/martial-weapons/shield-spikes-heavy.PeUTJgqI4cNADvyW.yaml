@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/shield-spikes.PNG
 name: Shield Spikes (Heavy)
 system:
   actions:
-    - _id: exggsyy29pbhxdlw
+    exggsyy29pbhxdlw:
+      _id: exggsyy29pbhxdlw
       ability:
         attack: _default
         critMult: 2
@@ -30,6 +31,7 @@ system:
       name: Attack
       range:
         units: melee
+      sort: 0
   baseTypes:
     - Shield Spikes (Heavy)
   description:

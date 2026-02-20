@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Drain Construct
 system:
   actions:
-    - _id: f1qeavrmbh7lndpi
+    f1qeavrmbh7lndpi:
+      _id: f1qeavrmbh7lndpi
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one construct
   components:

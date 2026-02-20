@@ -6,7 +6,8 @@ img: icons/consumables/potions/potion-bottle-skull-label-poison-teal.webp
 name: Defoliant Bomb
 system:
   actions:
-    - _id: GxjH8q5eGMmSPxny
+    GxjH8q5eGMmSPxny:
+      _id: GxjH8q5eGMmSPxny
       ability:
         attack: dex
         critMult: 2
@@ -45,6 +46,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex halves splash damage
         type: ref
+      sort: 0
       splash: true
       target:
         value: Plants

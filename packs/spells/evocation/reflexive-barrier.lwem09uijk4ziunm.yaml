@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Reflexive Barrier
 system:
   actions:
-    - _id: vp9zh289toj0a4ea
+    vp9zh289toj0a4ea:
+      _id: vp9zh289toj0a4ea
       actionType: spellsave
       activation:
         type: immediate
@@ -22,6 +23,7 @@ system:
       save:
         description: none
         harmless: true
+      sort: 0
       target:
         value: one creature
   components:

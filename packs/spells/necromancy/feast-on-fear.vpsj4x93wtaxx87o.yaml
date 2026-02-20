@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Feast on Fear
 system:
   actions:
-    - _id: eedqhdyls7apgc6v
+    eedqhdyls7apgc6v:
+      _id: eedqhdyls7apgc6v
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: one or more living creatures (see text)
   components:

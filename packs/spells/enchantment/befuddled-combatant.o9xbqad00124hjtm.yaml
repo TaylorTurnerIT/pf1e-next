@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Befuddled Combatant
 system:
   actions:
-    - _id: u4c8u54id1q27bz9
+    u4c8u54id1q27bz9:
+      _id: u4c8u54id1q27bz9
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

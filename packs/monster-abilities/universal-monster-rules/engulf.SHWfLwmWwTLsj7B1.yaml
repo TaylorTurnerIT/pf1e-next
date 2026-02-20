@@ -8,7 +8,8 @@ name: Engulf
 system:
   abilityType: ex
   actions:
-    - _id: JY43u8cAn89rGdED
+    JY43u8cAn89rGdED:
+      _id: JY43u8cAn89rGdED
       actionType: save
       activation:
         type: nonaction
@@ -21,6 +22,7 @@ system:
         dc: 10 + floor(@attributes.hd.total / 2) + @abilities.str.mod
         description: Reflex partial
         type: ref
+      sort: 0
   description:
     value: >-
       <p>The creature can engulf creatures in its path as part of a standard

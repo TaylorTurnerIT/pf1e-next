@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Apparent Master
 system:
   actions:
-    - _id: kkgqnvmb637ikx62
+    kkgqnvmb637ikx62:
+      _id: kkgqnvmb637ikx62
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one construct; see text
   components:

@@ -7,7 +7,8 @@ img: icons/commodities/tech/frame-copper.webp
 name: Wall of Iron
 system:
   actions:
-    - _id: 3w0o16wlsgyjgqfj
+    3w0o16wlsgyjgqfj:
+      _id: 3w0o16wlsgyjgqfj
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
         units: medium
       save:
         description: see text
+      sort: 0
   components:
     material: true
     somatic: true

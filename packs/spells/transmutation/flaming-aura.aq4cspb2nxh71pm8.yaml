@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Flaming Aura
 system:
   actions:
-    - _id: a1bq1c13d5a1tbck
+    a1bq1c13d5a1tbck:
+      _id: a1bq1c13d5a1tbck
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: none (see text)
         harmless: true
+      sort: 0
       target:
         value: you (see text)
   components:

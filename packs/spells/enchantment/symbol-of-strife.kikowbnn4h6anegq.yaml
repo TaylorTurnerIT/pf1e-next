@@ -7,7 +7,8 @@ img: icons/magic/symbols/rune-sigil-green-purple.webp
 name: Symbol of Strife
 system:
   actions:
-    - _id: r3qc2cc2e5lfeoyj
+    r3qc2cc2e5lfeoyj:
+      _id: r3qc2cc2e5lfeoyj
       actionType: spellsave
       activation:
         cost: 10
@@ -25,6 +26,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
   components:
     material: true
     somatic: true

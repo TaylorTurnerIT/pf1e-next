@@ -7,7 +7,8 @@ img: systems/pf1/icons/spells/heal-sky-3.jpg
 name: Cure Critical Wounds, Mass
 system:
   actions:
-    - _id: 3qdv862ypoug39x9
+    3qdv862ypoug39x9:
+      _id: 3qdv862ypoug39x9
       actionType: heal
       activation:
         type: standard
@@ -31,10 +32,9 @@ system:
         description: Will half or Will half; see text
         harmless: true
         type: will
+      sort: 0
       target:
         value: one creature/level, no two of which can be more than 30 ft. apart
-      targets:
-        limit: '@cl'
   components:
     somatic: true
     verbal: true

@@ -7,7 +7,8 @@ img: icons/magic/control/buff-luck-fortune-rainbow.webp
 name: Prismatic Sphere
 system:
   actions:
-    - _id: f5disnyayz7rytoy
+    f5disnyayz7rytoy:
+      _id: f5disnyayz7rytoy
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         value: '10'
       save:
         description: see text
+      sort: 0
   components:
     verbal: true
   description:

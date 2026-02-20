@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Ablative Sphere
 system:
   actions:
-    - _id: 1yz6pjkvc9mv4ota
+    1yz6pjkvc9mv4ota:
+      _id: 1yz6pjkvc9mv4ota
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

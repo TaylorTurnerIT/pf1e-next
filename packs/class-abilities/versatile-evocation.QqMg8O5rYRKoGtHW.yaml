@@ -7,12 +7,14 @@ name: Versatile Evocation
 system:
   abilityType: su
   actions:
-    - _id: 7r2mfr0hky9z02gc
+    7r2mfr0hky9z02gc:
+      _id: 7r2mfr0hky9z02gc
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Wizard

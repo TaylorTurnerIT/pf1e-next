@@ -7,20 +7,24 @@ name: Lasting Poison (UC)
 system:
   abilityType: ex
   actions:
-    - _id: xqOg3ntOeMTo0CIr
-      activation:
-        type: full
-        unchained:
-          cost: 3
-          type: action
-      name: Use
-    - _id: fGYUmcqHMYlyOZE4
+    fGYUmcqHMYlyOZE4:
+      _id: fGYUmcqHMYlyOZE4
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
       name: Swift poison use
+      sort: 100000
+    xqOg3ntOeMTo0CIr:
+      _id: xqOg3ntOeMTo0CIr
+      activation:
+        type: full
+        unchained:
+          cost: 3
+          type: action
+      name: Use
+      sort: 0
   associations:
     classes:
       - Rogue (Unchained)

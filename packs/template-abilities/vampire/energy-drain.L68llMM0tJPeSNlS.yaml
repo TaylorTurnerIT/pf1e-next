@@ -8,7 +8,8 @@ name: Energy Drain
 system:
   abilityType: su
   actions:
-    - _id: NqItMLfopb1DjMtX
+    NqItMLfopb1DjMtX:
+      _id: NqItMLfopb1DjMtX
       activation:
         type: passive
         unchained:
@@ -16,6 +17,7 @@ system:
       name: Use
       range:
         units: melee
+      sort: 0
   description:
     value: >-
       <p>A creature hit by a vampire's slam (or other natural weapon) gains two

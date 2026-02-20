@@ -7,22 +7,8 @@ name: Major Ameliorating
 system:
   abilityType: su
   actions:
-    - _id: 5brv4ndiiyhn7z53
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      duration:
-        units: minute
-        value: '@class.level'
-      name: Suppress
-      range:
-        units: touch
-      target:
-        value: creature touched
-      touch: true
-    - _id: 4RkHOIJGelqODxL9
+    4RkHOIJGelqODxL9:
+      _id: 4RkHOIJGelqODxL9
       activation:
         type: standard
         unchained:
@@ -34,8 +20,26 @@ system:
       name: Resist
       range:
         units: touch
+      sort: 100000
       target:
         value: touched creature
+      touch: true
+    5brv4ndiiyhn7z53:
+      _id: 5brv4ndiiyhn7z53
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: minute
+        value: '@class.level'
+      name: Suppress
+      range:
+        units: touch
+      sort: 0
+      target:
+        value: creature touched
       touch: true
   associations:
     classes:

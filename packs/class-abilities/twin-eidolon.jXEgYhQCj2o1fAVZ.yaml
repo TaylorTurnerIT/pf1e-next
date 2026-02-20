@@ -7,7 +7,8 @@ name: Twin Eidolon
 system:
   abilityType: su
   actions:
-    - _id: 787l8l0p8b5u8jce
+    787l8l0p8b5u8jce:
+      _id: 787l8l0p8b5u8jce
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

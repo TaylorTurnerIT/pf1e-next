@@ -7,32 +7,8 @@ img: icons/weapons/staves/staff-ornate-cross.webp
 name: Staff of Healing
 system:
   actions:
-    - _id: XpZ0ZnWkfmNsq5FP
-      actionType: heal
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      damage:
-        parts:
-          - formula: 3d8 + min(15, @cl)
-            types:
-              - positive
-      duration:
-        units: inst
-      img: systems/pf1/icons/spells/heal-sky-2.jpg
-      name: Cure Serious Wounds (1 charge)
-      range:
-        units: touch
-      save:
-        dc: 10 + 3[SL] + 1[Casting Ability]
-        description: Will half; see text
-        harmless: true
-        type: will
-      target:
-        value: creature touched
-    - _id: FoiXx7CAjp8voIZx
+    FoiXx7CAjp8voIZx:
+      _id: FoiXx7CAjp8voIZx
       actionType: heal
       activation:
         cost: 3
@@ -56,30 +32,11 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 100000
       target:
         value: creature touched
-    - _id: bpXCBA9Ig19O0naE
-      actionType: heal
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      duration:
-        units: inst
-      img: icons/creatures/eyes/human-single-blue.webp
-      name: Remove Blindness/Deafness (2 charges)
-      range:
-        units: touch
-      save:
-        dc: 10 + 3[SL] + 1[Casting Ability]
-        description: Fortitude negates
-        type: fort
-      target:
-        value: creature touched
-      uses:
-        cost: '2'
-    - _id: WoKem5DGGT5YaGTU
+    WoKem5DGGT5YaGTU:
+      _id: WoKem5DGGT5YaGTU
       actionType: heal
       activation:
         type: standard
@@ -97,10 +54,61 @@ system:
         description: Fortitude negates
         harmless: true
         type: fort
+      sort: 300000
       target:
         value: creature touched
       uses:
         cost: '3'
+    XpZ0ZnWkfmNsq5FP:
+      _id: XpZ0ZnWkfmNsq5FP
+      actionType: heal
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      damage:
+        parts:
+          - formula: 3d8 + min(15, @cl)
+            types:
+              - positive
+      duration:
+        units: inst
+      img: systems/pf1/icons/spells/heal-sky-2.jpg
+      name: Cure Serious Wounds (1 charge)
+      range:
+        units: touch
+      save:
+        dc: 10 + 3[SL] + 1[Casting Ability]
+        description: Will half; see text
+        harmless: true
+        type: will
+      sort: 0
+      target:
+        value: creature touched
+    bpXCBA9Ig19O0naE:
+      _id: bpXCBA9Ig19O0naE
+      actionType: heal
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: inst
+      img: icons/creatures/eyes/human-single-blue.webp
+      name: Remove Blindness/Deafness (2 charges)
+      range:
+        units: touch
+      save:
+        dc: 10 + 3[SL] + 1[Casting Ability]
+        description: Fortitude negates
+        type: fort
+      sort: 200000
+      target:
+        value: creature touched
+      uses:
+        cost: '2'
   aura:
     school: con
   cl: 8

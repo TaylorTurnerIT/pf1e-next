@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Project Weakness
 system:
   actions:
-    - _id: fonjpxoe0enu5vru
+    fonjpxoe0enu5vru:
+      _id: fonjpxoe0enu5vru
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: living creature touched
   components:

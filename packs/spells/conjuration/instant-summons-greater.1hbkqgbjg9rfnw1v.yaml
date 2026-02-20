@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Instant Summons, Greater
 system:
   actions:
-    - _id: fu1jg7ll7vrdo3v5
+    fu1jg7ll7vrdo3v5:
+      _id: fu1jg7ll7vrdo3v5
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: seeText
+      sort: 0
       target:
         value: >-
           up to one object per 3 caster levels, each weighing 10 lbs. or less

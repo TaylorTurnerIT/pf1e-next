@@ -7,12 +7,14 @@ name: Undermine Authority
 system:
   abilityType: sp
   actions:
-    - _id: p35n0x72zqrcar3g
+    p35n0x72zqrcar3g:
+      _id: p35n0x72zqrcar3g
       activation:
         type: minute
         unchained:
           type: minute
       name: Use
+      sort: 0
   associations:
     classes:
       - Inquisitor

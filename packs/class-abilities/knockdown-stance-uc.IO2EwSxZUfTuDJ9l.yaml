@@ -7,22 +7,26 @@ name: Knockdown Stance (UC)
 system:
   abilityType: ex
   actions:
-    - _id: ic1va0aua2r8hsfl
-      activation:
-        type: move
-        unchained:
-          type: action
-      img: systems/pf1/icons/feats/deafening-critical.jpg
-      name: Activate
-      uses:
-        cost: '0'
-    - _id: RscKRNwDml7QiOtf
+    RscKRNwDml7QiOtf:
+      _id: RscKRNwDml7QiOtf
       activation:
         type: free
         unchained:
           type: free
       img: systems/pf1/icons/feats/deafening-critical.jpg
       name: End
+      sort: 100000
+    ic1va0aua2r8hsfl:
+      _id: ic1va0aua2r8hsfl
+      activation:
+        type: move
+        unchained:
+          type: action
+      img: systems/pf1/icons/feats/deafening-critical.jpg
+      name: Activate
+      sort: 0
+      uses:
+        cost: '0'
   associations:
     classes:
       - Barbarian (Unchained)

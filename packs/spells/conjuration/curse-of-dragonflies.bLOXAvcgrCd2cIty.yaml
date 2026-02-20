@@ -7,7 +7,8 @@ img: icons/creatures/invertebrates/dragonfly-teal.webp
 name: Curse of Dragonflies
 system:
   actions:
-    - _id: 5objqdlcl1tumf8g
+    5objqdlcl1tumf8g:
+      _id: 5objqdlcl1tumf8g
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Denounce
 system:
   actions:
-    - _id: 43kvpbjcmbeifnkp
+    43kvpbjcmbeifnkp:
+      _id: 43kvpbjcmbeifnkp
       actionType: spellsave
       activation:
         type: standard
@@ -27,6 +28,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
   components:
     verbal: true
   description:

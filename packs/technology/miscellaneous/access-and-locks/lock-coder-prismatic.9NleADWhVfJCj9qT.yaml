@@ -7,12 +7,14 @@ img: systems/pf1/icons/items/inventory/lock.jpg
 name: Lock coder (prismatic)
 system:
   actions:
-    - _id: 2zuyk9bavth9gi2j
+    2zuyk9bavth9gi2j:
+      _id: 2zuyk9bavth9gi2j
       activation:
         type: move
         unchained:
           type: action
       name: Use
+      sort: 0
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>

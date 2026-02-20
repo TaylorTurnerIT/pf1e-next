@@ -7,7 +7,8 @@ name: Shadow Projection
 system:
   abilityType: su
   actions:
-    - _id: chknc1o5ce6g7hdp
+    chknc1o5ce6g7hdp:
+      _id: chknc1o5ce6g7hdp
       activation:
         type: standard
         unchained:
@@ -17,6 +18,7 @@ system:
         units: hour
         value: '1'
       name: Use
+      sort: 0
   associations:
     classes:
       - Oracle

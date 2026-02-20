@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Symbol of Striking
 system:
   actions:
-    - _id: kckilv0v2rgq27ue
+    kckilv0v2rgq27ue:
+      _id: kckilv0v2rgq27ue
       actionType: spellsave
       activation:
         cost: 10
@@ -25,6 +26,7 @@ system:
       save:
         description: Will half, see text
         type: will
+      sort: 0
   components:
     material: true
     somatic: true

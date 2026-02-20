@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Absurdity
 system:
   actions:
-    - _id: id4aubpyy4blqqz7
+    id4aubpyy4blqqz7:
+      _id: id4aubpyy4blqqz7
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: >-
           up to one creature/level, no two of which can be more than 30 ft.

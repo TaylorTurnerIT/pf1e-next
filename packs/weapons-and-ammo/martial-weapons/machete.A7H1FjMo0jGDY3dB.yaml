@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/machete.PNG
 name: Machete
 system:
   actions:
-    - _id: mf0bs92ttdtccwn8
+    mf0bs92ttdtccwn8:
+      _id: mf0bs92ttdtccwn8
       ability:
         attack: _default
         critMult: 2
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Machete
   description:

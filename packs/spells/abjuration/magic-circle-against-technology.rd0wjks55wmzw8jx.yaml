@@ -7,7 +7,8 @@ img: icons/skills/targeting/target-glowing-yellow.webp
 name: Magic Circle Against Technology
 system:
   actions:
-    - _id: b2vcm5n059h7t5yq
+    b2vcm5n059h7t5yq:
+      _id: b2vcm5n059h7t5yq
       actionType: spellsave
       activation:
         type: standard
@@ -31,6 +32,7 @@ system:
         description: Will negates, see text
         harmless: true
         type: will
+      sort: 0
   components:
     divineFocus: 2
     material: true

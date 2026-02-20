@@ -7,13 +7,15 @@ name: Fey Enchantments
 system:
   abilityType: sp
   actions:
-    - _id: y2dtdglwnlwmp15h
+    y2dtdglwnlwmp15h:
+      _id: y2dtdglwnlwmp15h
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Cavalier

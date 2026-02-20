@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Massacre
 system:
   actions:
-    - _id: xth0jpm6cdezl85p
+    xth0jpm6cdezl85p:
+      _id: xth0jpm6cdezl85p
       actionType: spellsave
       activation:
         type: standard
@@ -27,6 +28,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
   components:
     material: true
     somatic: true

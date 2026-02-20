@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/armor/shield-heavy-metal.png
 name: Heavy Steel Shield
 system:
   actions:
-    - _id: 6JirvCBGQLj1EafK
+    6JirvCBGQLj1EafK:
+      _id: 6JirvCBGQLj1EafK
       ability:
         attack: str
         critMult: 2
@@ -30,6 +31,7 @@ system:
       name: Bash
       range:
         units: melee
+      sort: 0
   armor:
     acp: 2
     material:

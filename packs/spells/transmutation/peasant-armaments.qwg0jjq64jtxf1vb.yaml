@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Peasant Armaments
 system:
   actions:
-    - _id: hpm3mk7b8mwpn9oj
+    hpm3mk7b8mwpn9oj:
+      _id: hpm3mk7b8mwpn9oj
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         description: Will negates (object)
         harmless: true
         type: will
+      sort: 0
       target:
         value: 1 improvised weapon/level
   components:

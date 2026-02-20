@@ -6,12 +6,14 @@ img: systems/pf1/icons/feats/improved-feint.jpg
 name: Passing Trick
 system:
   actions:
-    - _id: p7xAYHNPGiEXti6m
+    p7xAYHNPGiEXti6m:
+      _id: p7xAYHNPGiEXti6m
       activation:
         type: swift
         unchained:
           type: action
       name: Use
+      sort: 0
       target:
         value: One opponent
   contextNotes:

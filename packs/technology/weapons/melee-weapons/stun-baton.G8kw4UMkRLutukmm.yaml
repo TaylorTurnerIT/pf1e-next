@@ -7,7 +7,8 @@ img: icons/weapons/staves/staff-ornate-engraved-blue.webp
 name: Stun baton
 system:
   actions:
-    - _id: 5qmvcdrb0iyaywyb
+    5qmvcdrb0iyaywyb:
+      _id: 5qmvcdrb0iyaywyb
       ability:
         attack: _default
         critMult: 2
@@ -31,10 +32,12 @@ system:
       range:
         units: melee
         value: '5'
+      sort: 0
       touch: true
       uses:
         cost: '0'
-    - _id: XyunErwMddvDhIpL
+    XyunErwMddvDhIpL:
+      _id: XyunErwMddvDhIpL
       ability:
         attack: _default
         critMult: 2
@@ -58,9 +61,11 @@ system:
       range:
         units: melee
         value: '5'
+      sort: 100000
       uses:
         cost: '1'
-    - _id: votdDCkHt3OEvIAn
+    votdDCkHt3OEvIAn:
+      _id: votdDCkHt3OEvIAn
       activation:
         type: swift
         unchained:
@@ -68,6 +73,7 @@ system:
       name: Switch lethal / non leathal
       range:
         units: personal
+      sort: 200000
       uses:
         cost: '0'
   baseTypes:

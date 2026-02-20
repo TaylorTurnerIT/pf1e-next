@@ -7,12 +7,14 @@ name: Camouflage (UC)
 system:
   abilityType: ex
   actions:
-    - _id: nojyias5cxmv4dx2
+    nojyias5cxmv4dx2:
+      _id: nojyias5cxmv4dx2
       activation:
         type: minute
         unchained:
           type: minute
       name: Use
+      sort: 0
       uses:
         cost: '0'
   associations:

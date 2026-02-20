@@ -7,7 +7,8 @@ name: Air Barrier
 system:
   abilityType: ex
   actions:
-    - _id: flp846mce9jiapcl
+    flp846mce9jiapcl:
+      _id: flp846mce9jiapcl
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

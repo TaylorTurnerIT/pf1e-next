@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Stone Throwing
 system:
   actions:
-    - _id: 5l8ksbh3j5ermk3e
+    5l8ksbh3j5ermk3e:
+      _id: 5l8ksbh3j5ermk3e
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Fortitude negates
         harmless: true
         type: fort
+      sort: 0
       target:
         value: creature touched
   components:

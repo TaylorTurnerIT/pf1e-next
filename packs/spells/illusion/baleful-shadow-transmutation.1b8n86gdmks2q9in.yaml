@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Baleful Shadow Transmutation
 system:
   actions:
-    - _id: ugx120q0jexyv0cm
+    ugx120q0jexyv0cm:
+      _id: ugx120q0jexyv0cm
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Will disbelief, then Fortitude negates
         type: fort
+      sort: 0
       target:
         value: one creature
   components:

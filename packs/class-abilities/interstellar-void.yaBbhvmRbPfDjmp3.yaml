@@ -7,7 +7,8 @@ name: Interstellar Void
 system:
   abilityType: su
   actions:
-    - _id: qx6qi8yzbeq8f4mv
+    qx6qi8yzbeq8f4mv:
+      _id: qx6qi8yzbeq8f4mv
       actionType: spellsave
       activation:
         type: standard
@@ -29,6 +30,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
         description: Fortitude halves
         type: fort
+      sort: 0
       target:
         value: one creature
   associations:

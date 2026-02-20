@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Effortless Armor
 system:
   actions:
-    - _id: v9ibzn91rkonpq9i
+    v9ibzn91rkonpq9i:
+      _id: v9ibzn91rkonpq9i
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

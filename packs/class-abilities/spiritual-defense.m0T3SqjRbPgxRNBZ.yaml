@@ -7,7 +7,8 @@ name: Spiritual Defense
 system:
   abilityType: sp
   actions:
-    - _id: mweiz0p98ioqqm68
+    mweiz0p98ioqqm68:
+      _id: mweiz0p98ioqqm68
       activation:
         type: move
         unchained:
@@ -17,6 +18,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

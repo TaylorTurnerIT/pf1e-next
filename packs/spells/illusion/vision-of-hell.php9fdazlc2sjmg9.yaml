@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Vision of Hell
 system:
   actions:
-    - _id: 27hfm05oh6504gnz
+    27hfm05oh6504gnz:
+      _id: 27hfm05oh6504gnz
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
   components:
     material: true
     verbal: true

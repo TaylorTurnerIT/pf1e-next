@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Heart of the Mammoth
 system:
   actions:
-    - _id: ixdho0kk9goaj0oj
+    ixdho0kk9goaj0oj:
+      _id: ixdho0kk9goaj0oj
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature touched
   components:

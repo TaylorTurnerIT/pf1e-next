@@ -7,7 +7,8 @@ name: Disorienting Touch
 system:
   abilityType: sp
   actions:
-    - _id: m854dg7cynqc071y
+    m854dg7cynqc071y:
+      _id: m854dg7cynqc071y
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
       touch: true

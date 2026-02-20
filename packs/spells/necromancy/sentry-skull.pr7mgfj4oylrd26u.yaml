@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Sentry Skull
 system:
   actions:
-    - _id: f1oy806asjgnwb2f
+    f1oy806asjgnwb2f:
+      _id: f1oy806asjgnwb2f
       activation:
         type: hour
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: severed head touched
   components:

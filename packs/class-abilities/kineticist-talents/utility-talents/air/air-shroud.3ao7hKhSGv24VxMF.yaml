@@ -8,7 +8,8 @@ name: Air Shroud
 system:
   abilityType: sp
   actions:
-    - _id: wdpft52sqwf85ics
+    wdpft52sqwf85ics:
+      _id: wdpft52sqwf85ics
       actionType: spellsave
       activation:
         type: standard
@@ -29,6 +30,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: a number of creatures equal to your CON modifier
   associations:

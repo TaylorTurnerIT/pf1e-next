@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Defensive Shock
 system:
   actions:
-    - _id: gcegkz8fdemk9bxf
+    gcegkz8fdemk9bxf:
+      _id: gcegkz8fdemk9bxf
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

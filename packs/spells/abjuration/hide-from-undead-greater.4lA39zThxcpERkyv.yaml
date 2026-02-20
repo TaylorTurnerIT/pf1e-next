@@ -7,7 +7,8 @@ img: icons/magic/death/skull-energy-light-white.webp
 name: Hide from Undead, Greater
 system:
   actions:
-    - _id: u39zpdhepiwcxi7r
+    u39zpdhepiwcxi7r:
+      _id: u39zpdhepiwcxi7r
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         description: Will negates (object)
         harmless: true
         type: will
+      sort: 0
       target:
         value: one touched creature/level
   components:

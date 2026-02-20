@@ -7,7 +7,8 @@ img: icons/weapons/guns/gun-red.webp
 name: Dragon Pistol
 system:
   actions:
-    - _id: s11t1p4k1pggrqea
+    s11t1p4k1pggrqea:
+      _id: s11t1p4k1pggrqea
       ability:
         attack: _default
         critMult: 4
@@ -34,6 +35,7 @@ system:
         maxIncrements: 10
         units: ft
         value: '20'
+      sort: 0
   ammo:
     capacity: 1
     explode: 5

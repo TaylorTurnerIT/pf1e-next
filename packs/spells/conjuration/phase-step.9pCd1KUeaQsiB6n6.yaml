@@ -7,7 +7,8 @@ img: systems/pf1/icons/skills/armor_01.jpg
 name: Phase Step
 system:
   actions:
-    - _id: pqwl0WgVzg2eHMIr
+    pqwl0WgVzg2eHMIr:
+      _id: pqwl0WgVzg2eHMIr
       activation:
         type: standard
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: one willing creature touched
       touch: true

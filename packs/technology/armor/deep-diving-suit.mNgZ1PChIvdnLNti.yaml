@@ -7,12 +7,14 @@ img: icons/equipment/chest/breastplate-layered-leather-blue.webp
 name: Deep diving suit
 system:
   actions:
-    - _id: nu5pwb6a2vfurfyz
+    nu5pwb6a2vfurfyz:
+      _id: nu5pwb6a2vfurfyz
       activation:
         type: passive
         unchained:
           type: passive
       name: Use
+      sort: 0
   armor:
     acp: 2
     dex: 5

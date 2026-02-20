@@ -334,7 +334,8 @@ items:
     system:
       abilityType: su
       actions:
-        - _id: pf6f5msnqitrhl47
+        pf6f5msnqitrhl47:
+          _id: pf6f5msnqitrhl47
           ability:
             attack: dex
             critMult: 2
@@ -373,6 +374,7 @@ items:
             dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
             description: Reflex halves splash damage
             type: ref
+          sort: 0
           splash: true
           touch: true
       associations:
@@ -479,7 +481,18 @@ items:
     system:
       abilityType: su
       actions:
-        - _id: P9tmWMNjLZV9UqGN
+        JnknM7auKkzZHGHh:
+          _id: JnknM7auKkzZHGHh
+          activation:
+            type: hour
+            unchained:
+              type: hour
+          name: Brew
+          sort: 100000
+          uses:
+            cost: '-1'
+        P9tmWMNjLZV9UqGN:
+          _id: P9tmWMNjLZV9UqGN
           activation:
             type: standard
             unchained:
@@ -495,14 +508,7 @@ items:
             dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
             description: Fortitude negates
             type: fort
-        - _id: JnknM7auKkzZHGHh
-          activation:
-            type: hour
-            unchained:
-              type: hour
-          name: Brew
-          uses:
-            cost: '-1'
+          sort: 0
       associations:
         classes:
           - Alchemist
@@ -711,7 +717,8 @@ items:
     name: Light Crossbow
     system:
       actions:
-        - _id: 3qt3osag8ctlzjve
+        3qt3osag8ctlzjve:
+          _id: 3qt3osag8ctlzjve
           ability:
             attack: _default
             critMult: 2
@@ -737,6 +744,7 @@ items:
             maxIncrements: 10
             units: ft
             value: '80'
+          sort: 0
       ammo:
         default: LAbTx5lWIMrCu0WU
         type: bolt
@@ -819,7 +827,8 @@ items:
     name: Dagger
     system:
       actions:
-        - _id: 3d5k15aepyp5sclw
+        3d5k15aepyp5sclw:
+          _id: 3d5k15aepyp5sclw
           ability:
             attack: _default
             critMult: 2
@@ -844,9 +853,11 @@ items:
           range:
             units: melee
             value: '10'
+          sort: 0
           uses:
             cost: '0'
-        - _id: BKWFiAgRhYnG51Zr
+        BKWFiAgRhYnG51Zr:
+          _id: BKWFiAgRhYnG51Zr
           ability:
             attack: _default
             critMult: 2
@@ -870,6 +881,7 @@ items:
             maxIncrements: 5
             units: ft
             value: '10'
+          sort: 100000
       baseTypes:
         - Dagger
       description:
@@ -918,7 +930,8 @@ items:
     name: Cure Light Wounds
     system:
       actions:
-        - _id: 9p8s460qd2jgearg
+        9p8s460qd2jgearg:
+          _id: 9p8s460qd2jgearg
           actionType: heal
           activation:
             type: standard
@@ -939,10 +952,12 @@ items:
             description: Will half; see text
             harmless: true
             type: will
+          sort: 0
           target:
             value: living creature touched
           touch: true
-        - _id: itHfD2oUI9RzRn6D
+        itHfD2oUI9RzRn6D:
+          _id: itHfD2oUI9RzRn6D
           ability:
             attack: str
             critMult: 2
@@ -968,6 +983,7 @@ items:
             description: Will half; see text
             harmless: true
             type: will
+          sort: 100000
           target:
             value: undead creature touched
           touch: true
@@ -1021,7 +1037,8 @@ items:
     name: Enlarge Person
     system:
       actions:
-        - _id: b7wnnac30bhh9ypv
+        b7wnnac30bhh9ypv:
+          _id: b7wnnac30bhh9ypv
           actionType: spellsave
           activation:
             type: round
@@ -1038,6 +1055,7 @@ items:
           save:
             description: Fortitude negates
             type: fort
+          sort: 0
           target:
             value: one humanoid creature
       components:
@@ -1147,7 +1165,8 @@ items:
     name: Potion of Cure Light Wounds
     system:
       actions:
-        - _id: 9p8s460qd2jgearg
+        9p8s460qd2jgearg:
+          _id: 9p8s460qd2jgearg
           actionType: heal
           activation:
             type: standard
@@ -1169,6 +1188,7 @@ items:
             description: Will half; see text
             harmless: true
             type: will
+          sort: 0
           target:
             value: creature touched
       aura:
@@ -1219,7 +1239,8 @@ items:
     name: Acid
     system:
       actions:
-        - _id: g2rblzzkmv43el5f
+        g2rblzzkmv43el5f:
+          _id: g2rblzzkmv43el5f
           ability:
             attack: dex
             critMult: 2
@@ -1245,6 +1266,7 @@ items:
             maxIncrements: 5
             units: ft
             value: '10'
+          sort: 0
           touch: true
       baseTypes:
         - Acid
@@ -1323,7 +1345,8 @@ items:
     name: Alchemist's Fire
     system:
       actions:
-        - _id: 0sbs7lavoyzvoeth
+        0sbs7lavoyzvoeth:
+          _id: 0sbs7lavoyzvoeth
           ability:
             attack: dex
             critMult: 2
@@ -1349,6 +1372,7 @@ items:
             maxIncrements: 5
             units: ft
             value: '10'
+          sort: 0
           touch: true
       baseTypes:
         - Alchemist's Fire
@@ -1439,7 +1463,8 @@ items:
     name: Smokestick
     system:
       actions:
-        - _id: OZlB2AeJiR1bN0uu
+        OZlB2AeJiR1bN0uu:
+          _id: OZlB2AeJiR1bN0uu
           activation:
             type: round
             unchained:
@@ -1453,6 +1478,7 @@ items:
             size: '10'
             type: rect
           name: Use
+          sort: 0
       description:
         value: >-
           <p>This alchemically treated wooden stick instantly creates thick,
@@ -1505,7 +1531,8 @@ items:
     name: True Strike
     system:
       actions:
-        - _id: rddtltbv62rp24to
+        rddtltbv62rp24to:
+          _id: rddtltbv62rp24to
           activation:
             type: standard
             unchained:
@@ -1516,6 +1543,7 @@ items:
           name: Use
           range:
             units: personal
+          sort: 0
           target:
             value: you
       components:
@@ -1569,7 +1597,8 @@ items:
     name: Firebelly
     system:
       actions:
-        - _id: 9l0pfzv50rvr607b
+        9l0pfzv50rvr607b:
+          _id: 9l0pfzv50rvr607b
           actionType: spellsave
           activation:
             type: standard
@@ -1585,6 +1614,7 @@ items:
           save:
             description: Reflex half; see text
             type: ref
+          sort: 0
           target:
             value: you
       components:
@@ -1662,7 +1692,34 @@ items:
     name: Dagger
     system:
       actions:
-        - _id: dALRr3AQ7BaJzAwX
+        Th9REp02iXkb2L1h:
+          _id: Th9REp02iXkb2L1h
+          ability:
+            attack: dex
+            critMult: 2
+            critRange: 20
+            damage: str
+          actionType: twak
+          activation:
+            type: attack
+            unchained:
+              type: attack
+          damage:
+            parts:
+              - formula: sizeRoll(1, 4, @size)
+                types:
+                  - piercing
+                  - slashing
+          duration:
+            units: inst
+          name: Throw
+          range:
+            maxIncrements: 5
+            units: ft
+            value: '10'
+          sort: 100000
+        dALRr3AQ7BaJzAwX:
+          _id: dALRr3AQ7BaJzAwX
           ability:
             attack: str
             critMult: 2
@@ -1687,32 +1744,9 @@ items:
           range:
             units: melee
             value: '10'
+          sort: 0
           uses:
             cost: '0'
-        - _id: Th9REp02iXkb2L1h
-          ability:
-            attack: dex
-            critMult: 2
-            critRange: 20
-            damage: str
-          actionType: twak
-          activation:
-            type: attack
-            unchained:
-              type: attack
-          damage:
-            parts:
-              - formula: sizeRoll(1, 4, @size)
-                types:
-                  - piercing
-                  - slashing
-          duration:
-            units: inst
-          name: Throw
-          range:
-            maxIncrements: 5
-            units: ft
-            value: '10'
       baseTypes:
         - Dagger
       proficient: true
@@ -1730,7 +1764,8 @@ items:
     name: Light Crossbow
     system:
       actions:
-        - _id: Io2aWH2oC6CorbzQ
+        Io2aWH2oC6CorbzQ:
+          _id: Io2aWH2oC6CorbzQ
           ability:
             attack: dex
             critMult: 2
@@ -1756,6 +1791,7 @@ items:
             maxIncrements: 10
             units: ft
             value: '80'
+          sort: 0
       ammo:
         default: LAbTx5lWIMrCu0WU
         type: bolt

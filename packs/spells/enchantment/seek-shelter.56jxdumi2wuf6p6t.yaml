@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Seek Shelter
 system:
   actions:
-    - _id: 0i15aj595l5zn8eq
+    0i15aj595l5zn8eq:
+      _id: 0i15aj595l5zn8eq
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: all non-hostile creatures with 4 or fewer HD in a 30-ft. spread
   components:

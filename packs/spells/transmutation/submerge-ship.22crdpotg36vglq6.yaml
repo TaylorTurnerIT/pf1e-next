@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Submerge Ship
 system:
   actions:
-    - _id: fr7s52trljpc42kr
+    fr7s52trljpc42kr:
+      _id: fr7s52trljpc42kr
       actionType: spellsave
       activation:
         type: minute
@@ -23,6 +24,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: 1 sailing vessel
   components:

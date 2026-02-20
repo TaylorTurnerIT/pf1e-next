@@ -7,7 +7,8 @@ img: icons/skills/wounds/injury-eyes-blood-red.webp
 name: Mind Thrust III
 system:
   actions:
-    - _id: 1xlomlexaexpy54w
+    1xlomlexaexpy54w:
+      _id: 1xlomlexaexpy54w
       actionType: spellsave
       activation:
         type: standard
@@ -27,6 +28,7 @@ system:
       save:
         description: Will half
         type: will
+      sort: 0
       target:
         value: one creature
   components:

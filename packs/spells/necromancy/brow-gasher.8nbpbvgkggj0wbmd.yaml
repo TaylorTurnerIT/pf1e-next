@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Brow Gasher
 system:
   actions:
-    - _id: oyvwnnt418qp4w87
+    oyvwnnt418qp4w87:
+      _id: oyvwnnt418qp4w87
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates (object)
         harmless: true
         type: will
+      sort: 0
       target:
         value: one slashing melee weapon touched
   components:

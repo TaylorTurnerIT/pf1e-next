@@ -8,12 +8,14 @@ name: Self Telekinesis, Greater
 system:
   abilityType: sp
   actions:
-    - _id: awyxrc3sv8gde83p
+    awyxrc3sv8gde83p:
+      _id: awyxrc3sv8gde83p
       activation:
         type: move
         unchained:
           type: action
       name: Use
+      sort: 0
       target:
         value: self
       uses:

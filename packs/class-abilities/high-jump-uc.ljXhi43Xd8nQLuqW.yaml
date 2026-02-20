@@ -7,12 +7,14 @@ name: High Jump (UC)
 system:
   abilityType: ex
   actions:
-    - _id: k0rdxehbsjlmrod4
+    k0rdxehbsjlmrod4:
+      _id: k0rdxehbsjlmrod4
       activation:
         type: swift
         unchained:
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Monk (Unchained)

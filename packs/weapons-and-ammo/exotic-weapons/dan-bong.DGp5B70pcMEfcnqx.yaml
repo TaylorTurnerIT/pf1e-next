@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/blowgun.PNG
 name: Dan Bong
 system:
   actions:
-    - _id: 275gqs6cmlr44ken
+    275gqs6cmlr44ken:
+      _id: 275gqs6cmlr44ken
       ability:
         attack: _default
         critMult: 2
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '10'
+      sort: 0
   baseTypes:
     - Dan Bong
   description:

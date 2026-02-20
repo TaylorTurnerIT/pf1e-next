@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Silver Darts
 system:
   actions:
-    - _id: jrnpv1uxnupl3m21
+    jrnpv1uxnupl3m21:
+      _id: jrnpv1uxnupl3m21
       actionType: spellsave
       activation:
         type: standard
@@ -31,6 +32,7 @@ system:
       save:
         description: Reflex half
         type: ref
+      sort: 0
   components:
     material: true
     somatic: true

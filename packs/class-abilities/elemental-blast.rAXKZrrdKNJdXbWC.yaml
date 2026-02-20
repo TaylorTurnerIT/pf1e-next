@@ -7,7 +7,8 @@ name: Elemental Blast
 system:
   abilityType: sp
   actions:
-    - _id: uvvkgxcfu6i2ee4y
+    uvvkgxcfu6i2ee4y:
+      _id: uvvkgxcfu6i2ee4y
       activation:
         type: standard
         unchained:
@@ -25,6 +26,7 @@ system:
       range:
         units: spec
         value: '20'
+      sort: 0
   associations:
     classes:
       - Sorcerer

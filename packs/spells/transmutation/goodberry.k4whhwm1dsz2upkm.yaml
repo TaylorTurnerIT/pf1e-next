@@ -7,7 +7,8 @@ img: icons/consumables/fruit/berry-leaf-purple-teal.webp
 name: Goodberry
 system:
   actions:
-    - _id: 4ok81ot6tznwcys7
+    4ok81ot6tznwcys7:
+      _id: 4ok81ot6tznwcys7
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: 2d4 fresh berries touched
   components:

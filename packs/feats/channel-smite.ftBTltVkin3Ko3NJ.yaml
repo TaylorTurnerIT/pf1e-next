@@ -6,7 +6,8 @@ img: systems/pf1/icons/feats/channel-smite.jpg
 name: Channel Smite
 system:
   actions:
-    - _id: aHKic0qtnquFLUMf
+    aHKic0qtnquFLUMf:
+      _id: aHKic0qtnquFLUMf
       activation:
         type: swift
         unchained:
@@ -25,9 +26,11 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
         description: Will halves
         type: will
+      sort: 0
       target:
         value: Undead hit
-    - _id: aoeltlNzK9zLVT63
+    aoeltlNzK9zLVT63:
+      _id: aoeltlNzK9zLVT63
       activation:
         type: swift
         unchained:
@@ -47,6 +50,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
         description: Will halves
         type: will
+      sort: 100000
       target:
         value: Living creature hit
   description:

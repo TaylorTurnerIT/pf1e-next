@@ -7,7 +7,8 @@ img: icons/commodities/treasure/doll-voodoo.webp
 name: Ganji Doll
 system:
   actions:
-    - _id: NVBrj13WCxQl0NGP
+    NVBrj13WCxQl0NGP:
+      _id: NVBrj13WCxQl0NGP
       actionType: save
       activation:
         type: standard
@@ -18,9 +19,21 @@ system:
         dc: '16'
         description: Will negates
         type: will
+      sort: 0
       target:
         value: Bound target
-    - _id: aDPzDQq7lwuRZyIT
+    QnhGnPZssPxj4JJx:
+      _id: QnhGnPZssPxj4JJx
+      activation:
+        type: standard
+        unchained:
+          type: nonaction
+      name: Touch Spell
+      sort: 200000
+      target:
+        value: Bound target
+    aDPzDQq7lwuRZyIT:
+      _id: aDPzDQq7lwuRZyIT
       actionType: save
       activation:
         type: standard
@@ -34,14 +47,7 @@ system:
         dc: '16'
         description: Fortitude halves
         type: fort
-      target:
-        value: Bound target
-    - _id: QnhGnPZssPxj4JJx
-      activation:
-        type: standard
-        unchained:
-          type: nonaction
-      name: Touch Spell
+      sort: 100000
       target:
         value: Bound target
   aura:

@@ -7,7 +7,8 @@ img: systems/pf1/icons/misc/magic-swirl.png
 name: Arcane Sight, Greater
 system:
   actions:
-    - _id: 6pqaltyjmspdyl2l
+    6pqaltyjmspdyl2l:
+      _id: 6pqaltyjmspdyl2l
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

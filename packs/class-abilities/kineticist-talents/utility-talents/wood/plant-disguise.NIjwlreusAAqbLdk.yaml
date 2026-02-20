@@ -8,13 +8,15 @@ name: Plant Disguise
 system:
   abilityType: sp
   actions:
-    - _id: 6zO0pkOMFDUbNDWz
+    6zO0pkOMFDUbNDWz:
+      _id: 6zO0pkOMFDUbNDWz
       activation:
         type: nonaction
         unchained:
           cost: 2
           type: action
       name: Use
+      sort: 0
       uses:
         cost: '0'
   associations:

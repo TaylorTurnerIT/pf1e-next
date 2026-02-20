@@ -8,7 +8,8 @@ name: Create Spawn
 system:
   abilityType: su
   actions:
-    - _id: ja82dyjR7q399Cwp
+    ja82dyjR7q399Cwp:
+      _id: ja82dyjR7q399Cwp
       activation:
         type: standard
         unchained:
@@ -18,6 +19,7 @@ system:
         units: day
         value: 1d4
       name: Use
+      sort: 0
   description:
     value: >-
       <p>A vampire can create spawn out of those it slays with blood drain or

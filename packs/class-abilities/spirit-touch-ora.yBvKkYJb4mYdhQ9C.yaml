@@ -7,17 +7,8 @@ name: Spirit Touch (ORA)
 system:
   abilityType: su
   actions:
-    - _id: thqX1va9j9BRLfxJ
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      name: Ghost Touch
-      range:
-        units: touch
-      touch: true
-    - _id: HmTVlhZbSieMCFE6
+    HmTVlhZbSieMCFE6:
+      _id: HmTVlhZbSieMCFE6
       activation:
         type: standard
         unchained:
@@ -26,9 +17,22 @@ system:
       name: Ghost Touch + Undead Bane
       range:
         units: touch
+      sort: 100000
       touch: true
       uses:
         cost: '2'
+    thqX1va9j9BRLfxJ:
+      _id: thqX1va9j9BRLfxJ
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      name: Ghost Touch
+      range:
+        units: touch
+      sort: 0
+      touch: true
   associations:
     classes:
       - Oracle

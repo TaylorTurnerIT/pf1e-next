@@ -7,7 +7,8 @@ img: icons/commodities/materials/bowl-powder-yellow.webp
 name: Alchemical Cement
 system:
   actions:
-    - _id: 1ArJginffzqMZT8x
+    1ArJginffzqMZT8x:
+      _id: 1ArJginffzqMZT8x
       activation:
         type: special
         unchained:
@@ -15,6 +16,7 @@ system:
       duration:
         units: seeText
       name: Use
+      sort: 0
   description:
     value: >-
       <p>You mix this fine gray powder with water and a cubic foot of sand or

@@ -7,7 +7,8 @@ img: icons/magic/unholy/strike-beam-blood-large-red-teal.webp
 name: Inflict Serious Wounds, Mass
 system:
   actions:
-    - _id: mzjtu6ti2hlz50f5
+    mzjtu6ti2hlz50f5:
+      _id: mzjtu6ti2hlz50f5
       actionType: spellsave
       activation:
         type: standard
@@ -30,10 +31,9 @@ system:
       save:
         description: Will half
         type: will
+      sort: 0
       target:
         value: one creature/level, no two of which can be more than 30 ft. apart
-      targets:
-        limit: '@cl'
   components:
     somatic: true
     verbal: true

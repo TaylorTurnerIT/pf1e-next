@@ -7,7 +7,8 @@ name: Death Curse
 system:
   abilityType: su
   actions:
-    - _id: 0kbn67bzxverz7iw
+    0kbn67bzxverz7iw:
+      _id: 0kbn67bzxverz7iw
       actionType: save
       activation:
         type: standard
@@ -24,9 +25,11 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one living creature
-    - _id: IwPZ4JN79aCOXCrP
+    IwPZ4JN79aCOXCrP:
+      _id: IwPZ4JN79aCOXCrP
       activation:
         type: nonaction
         unchained:
@@ -39,6 +42,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Fortitude partial
         type: fort
+      sort: 100000
   associations:
     classes:
       - Witch

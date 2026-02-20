@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Rune of Durability
 system:
   actions:
-    - _id: 5hthneo9pxj7cmsc
+    5hthneo9pxj7cmsc:
+      _id: 5hthneo9pxj7cmsc
       activation:
         type: minute
         unchained:
@@ -17,6 +18,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: weapon touched
   components:

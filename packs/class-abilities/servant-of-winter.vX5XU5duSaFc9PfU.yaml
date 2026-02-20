@@ -7,7 +7,8 @@ name: Servant of Winter
 system:
   abilityType: sp
   actions:
-    - _id: lkqwcz9pezi0wnmb
+    lkqwcz9pezi0wnmb:
+      _id: lkqwcz9pezi0wnmb
       activation:
         type: full
         unchained:
@@ -17,6 +18,7 @@ system:
         units: round
         value: '@class.level'
       name: Use
+      sort: 0
   associations:
     classes:
       - Oracle

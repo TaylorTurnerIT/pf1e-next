@@ -7,7 +7,8 @@ img: systems/pf1/icons/spells/horror-red-2.jpg
 name: Infernal Healing, Greater
 system:
   actions:
-    - _id: unio0gy2xwcyl99p
+    unio0gy2xwcyl99p:
+      _id: unio0gy2xwcyl99p
       actionType: heal
       activation:
         type: round
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature touched
   components:

@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Skeleton Crew
 system:
   actions:
-    - _id: gsf5sg8lvvltm50f
+    gsf5sg8lvvltm50f:
+      _id: gsf5sg8lvvltm50f
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: one or more humanoid corpses touched
   components:

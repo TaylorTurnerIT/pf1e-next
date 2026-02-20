@@ -7,7 +7,8 @@ img: icons/skills/social/diplomacy-unity-alliance.webp
 name: Cultural Adaptation (Taldan)
 system:
   actions:
-    - _id: 98E2zlvZ3QDTDjvG
+    98E2zlvZ3QDTDjvG:
+      _id: 98E2zlvZ3QDTDjvG
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

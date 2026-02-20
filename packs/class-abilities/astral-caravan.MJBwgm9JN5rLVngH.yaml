@@ -7,7 +7,8 @@ name: Astral Caravan
 system:
   abilityType: su
   actions:
-    - _id: 6k5dzwppx7h8dh1c
+    6k5dzwppx7h8dh1c:
+      _id: 6k5dzwppx7h8dh1c
       activation:
         type: full
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: seeText
+      sort: 0
       target:
         value: self and one other person per level
   associations:

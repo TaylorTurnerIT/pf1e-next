@@ -7,12 +7,14 @@ name: Speak in Dreams
 system:
   abilityType: sp
   actions:
-    - _id: dn9pqtxixzte5qv8
+    dn9pqtxixzte5qv8:
+      _id: dn9pqtxixzte5qv8
       activation:
         type: minute
         unchained:
           type: minute
       name: Use
+      sort: 0
       target:
         value: one creature
   associations:

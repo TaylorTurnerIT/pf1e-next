@@ -7,7 +7,8 @@ name: Taboo (Domain Power)
 system:
   abilityType: su
   actions:
-    - _id: ywegvdsd2e9k78i7
+    ywegvdsd2e9k78i7:
+      _id: ywegvdsd2e9k78i7
       activation:
         type: immediate
         unchained:
@@ -22,6 +23,7 @@ system:
             @Apply[Compendium.pf1.buffs.Item.Bw3S5PgpZWRrUqRD;level=@class.unlevel]
       range:
         units: touch
+      sort: 0
       target:
         value: attacking creature
   associations:

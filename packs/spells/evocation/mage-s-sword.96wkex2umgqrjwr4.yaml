@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Mage's Sword
 system:
   actions:
-    - _id: 37dn7skixf5fmd04
+    37dn7skixf5fmd04:
+      _id: 37dn7skixf5fmd04
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     focus: true
     somatic: true

@@ -7,7 +7,8 @@ name: Artificer's Touch
 system:
   abilityType: sp
   actions:
-    - _id: iic5rot6ntiyw170
+    iic5rot6ntiyw170:
+      _id: iic5rot6ntiyw170
       ability:
         attack: str
         critMult: 2
@@ -31,10 +32,12 @@ system:
           - Bypasses [[@class.level]] points of damage reduction and hardness.
       range:
         units: touch
+      sort: 0
       target:
         value: object or constructs touched
       touch: true
-    - _id: u6ePYPQPvm7aTxbO
+    u6ePYPQPvm7aTxbO:
+      _id: u6ePYPQPvm7aTxbO
       actionType: spellsave
       activation:
         cost: 10
@@ -54,6 +57,7 @@ system:
         description: Will negates (object)
         harmless: true
         type: will
+      sort: 100000
       target:
         value: one object of up to 1 lb./level
       uses:

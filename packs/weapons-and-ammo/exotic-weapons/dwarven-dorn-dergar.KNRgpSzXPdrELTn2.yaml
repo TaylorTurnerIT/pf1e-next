@@ -7,7 +7,8 @@ img: icons/weapons/thrown/bolas-steel.webp
 name: Dwarven Dorn-Dergar
 system:
   actions:
-    - _id: usdfuyii8chwtxu2
+    usdfuyii8chwtxu2:
+      _id: usdfuyii8chwtxu2
       ability:
         attack: _default
         critMult: 2
@@ -31,6 +32,7 @@ system:
       range:
         units: reach
         value: '0'
+      sort: 0
   baseTypes:
     - Dwarven Dorn-Dergar
   description:

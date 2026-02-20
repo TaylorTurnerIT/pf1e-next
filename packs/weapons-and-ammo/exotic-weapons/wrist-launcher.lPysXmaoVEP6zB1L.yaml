@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/wrist-launcher.PNG
 name: Wrist Launcher
 system:
   actions:
-    - _id: w79vsh70gc8g3qxx
+    w79vsh70gc8g3qxx:
+      _id: w79vsh70gc8g3qxx
       ability:
         attack: _default
         critMult: 2
@@ -26,6 +27,7 @@ system:
         maxIncrements: 10
         units: ft
         value: '20'
+      sort: 0
   ammo:
     type: dart
   baseTypes:

@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Prehensile Pilfer
 system:
   actions:
-    - _id: ejzkti5srdktpqna
+    ejzkti5srdktpqna:
+      _id: ejzkti5srdktpqna
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         description: Fortitude negates
         harmless: true
         type: fort
+      sort: 0
       target:
         value: creature touched
   components:

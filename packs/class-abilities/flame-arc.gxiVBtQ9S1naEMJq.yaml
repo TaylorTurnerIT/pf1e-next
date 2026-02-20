@@ -7,7 +7,8 @@ name: Flame Arc
 system:
   abilityType: su
   actions:
-    - _id: kk0jltyvq2jiq3xz
+    kk0jltyvq2jiq3xz:
+      _id: kk0jltyvq2jiq3xz
       actionType: spellsave
       activation:
         type: standard
@@ -34,6 +35,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex half
         type: ref
+      sort: 0
       target:
         value: Creatures in the area
   associations:

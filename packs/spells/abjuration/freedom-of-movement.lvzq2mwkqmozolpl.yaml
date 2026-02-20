@@ -7,7 +7,8 @@ img: icons/skills/movement/figure-running-gray.webp
 name: Freedom of Movement
 system:
   actions:
-    - _id: 0jxsacsc58cvn3ql
+    0jxsacsc58cvn3ql:
+      _id: 0jxsacsc58cvn3ql
       actionType: spellsave
       activation:
         type: standard
@@ -24,10 +25,9 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: you or creature touched
-      targets:
-        limit: '1'
   components:
     divineFocus: 1
     material: true

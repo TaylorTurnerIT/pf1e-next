@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/inventory/drum.jpg
 name: Thundering Drums
 system:
   actions:
-    - _id: 0dzvmcwnn0c5qt5v
+    0dzvmcwnn0c5qt5v:
+      _id: 0dzvmcwnn0c5qt5v
       actionType: spellsave
       activation:
         type: standard
@@ -36,6 +37,7 @@ system:
       save:
         description: Fortitude partial
         type: fort
+      sort: 0
   components:
     somatic: true
     verbal: true

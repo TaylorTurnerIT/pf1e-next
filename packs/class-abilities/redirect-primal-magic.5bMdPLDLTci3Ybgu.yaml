@@ -7,12 +7,14 @@ name: Redirect Primal Magic
 system:
   abilityType: su
   actions:
-    - _id: 5lhv6mw8km95cneb
+    5lhv6mw8km95cneb:
+      _id: 5lhv6mw8km95cneb
       activation:
         type: immediate
         unchained:
           type: reaction
       name: Use
+      sort: 0
   associations:
     classes:
       - Arcanist

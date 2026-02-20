@@ -7,7 +7,8 @@ img: icons/magic/life/cross-explosion-burst-green.webp
 name: Nanite hypogun (orange)
 system:
   actions:
-    - _id: eyawdm93dcp97pxh
+    eyawdm93dcp97pxh:
+      _id: eyawdm93dcp97pxh
       actionType: heal
       activation:
         type: standard
@@ -22,10 +23,12 @@ system:
       name: Primary Effect
       range:
         units: touch
+      sort: 0
       target:
         value: one living creature
       touch: true
-    - _id: qQlmS6tQLivt0RNq
+    qQlmS6tQLivt0RNq:
+      _id: qQlmS6tQLivt0RNq
       actionType: heal
       activation:
         type: standard
@@ -52,6 +55,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 100000
       target:
         value: one living creature
       touch: true

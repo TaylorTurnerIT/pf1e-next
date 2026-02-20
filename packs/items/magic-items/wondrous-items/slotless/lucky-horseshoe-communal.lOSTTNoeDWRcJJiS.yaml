@@ -7,12 +7,14 @@ img: icons/tools/smithing/horseshoe-steel-grey.webp
 name: Lucky Horseshoe, Communal
 system:
   actions:
-    - _id: NtMQUg2NaaM66XDK
+    NtMQUg2NaaM66XDK:
+      _id: NtMQUg2NaaM66XDK
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Use
+      sort: 0
   aura:
     school: evo
   changes:

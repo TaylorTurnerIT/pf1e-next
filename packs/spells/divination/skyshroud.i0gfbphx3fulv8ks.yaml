@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Skyshroud
 system:
   actions:
-    - _id: twyrmwm7fqx9rqmx
+    twyrmwm7fqx9rqmx:
+      _id: twyrmwm7fqx9rqmx
       activation:
         type: minute
         unchained:
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: long
+      sort: 0
   components:
     focus: true
     somatic: true

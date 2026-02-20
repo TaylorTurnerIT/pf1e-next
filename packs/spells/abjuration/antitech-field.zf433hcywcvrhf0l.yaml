@@ -7,7 +7,8 @@ img: icons/skills/targeting/target-strike-triple-blue.webp
 name: Antitech Field
 system:
   actions:
-    - _id: luh3sekadfrpru6w
+    luh3sekadfrpru6w:
+      _id: luh3sekadfrpru6w
       actionType: spellsave
       activation:
         type: standard
@@ -28,6 +29,7 @@ system:
       save:
         description: Fortitude partial (see text)
         type: fort
+      sort: 0
       target:
         value: 10-ft.-radius emanation centered on you
   components:

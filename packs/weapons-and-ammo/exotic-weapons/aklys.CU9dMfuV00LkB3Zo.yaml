@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/aklys.png
 name: Aklys
 system:
   actions:
-    - _id: 2vr622ax6hn78dab
+    2vr622ax6hn78dab:
+      _id: 2vr622ax6hn78dab
       ability:
         attack: _default
         critMult: 2
@@ -31,9 +32,11 @@ system:
       range:
         units: melee
         value: '20'
+      sort: 0
       uses:
         cost: '0'
-    - _id: rB0MWkXSio9ntqBL
+    rB0MWkXSio9ntqBL:
+      _id: rB0MWkXSio9ntqBL
       ability:
         attack: _default
         critMult: 2
@@ -56,6 +59,7 @@ system:
         maxIncrements: 5
         units: ft
         value: '20'
+      sort: 100000
   baseTypes:
     - Aklys
   description:

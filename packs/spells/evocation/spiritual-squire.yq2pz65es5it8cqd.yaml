@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Spiritual Squire
 system:
   actions:
-    - _id: z8zy76gs5scowj2q
+    z8zy76gs5scowj2q:
+      _id: z8zy76gs5scowj2q
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: medium
+      sort: 0
   components:
     divineFocus: 1
     somatic: true

@@ -7,7 +7,8 @@ img: icons/commodities/tech/detonator-timer.webp
 name: Radiation detector
 system:
   actions:
-    - _id: 1uaulpx5xpihllh7
+    1uaulpx5xpihllh7:
+      _id: 1uaulpx5xpihllh7
       activation:
         type: move
         unchained:
@@ -23,6 +24,7 @@ system:
       range:
         units: ft
         value: '120'
+      sort: 0
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>

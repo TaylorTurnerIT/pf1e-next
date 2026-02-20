@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Funereal Weapon
 system:
   actions:
-    - _id: tz7ceigmp0ltbw4i
+    tz7ceigmp0ltbw4i:
+      _id: tz7ceigmp0ltbw4i
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates (object)
         harmless: true
         type: will
+      sort: 0
       target:
         value: >-
           weapon touched or 50 projectiles (all of which must be together at the

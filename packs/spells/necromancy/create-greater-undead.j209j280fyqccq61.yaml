@@ -7,7 +7,8 @@ img: systems/pf1/icons/misc/magic-swirl.png
 name: Create Greater Undead
 system:
   actions:
-    - _id: mbk37ksa6hrr4k4b
+    mbk37ksa6hrr4k4b:
+      _id: mbk37ksa6hrr4k4b
       activation:
         type: hour
         unchained:
@@ -17,6 +18,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: one corpse
   components:

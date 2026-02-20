@@ -6,7 +6,8 @@ img: icons/commodities/gems/pearl-glass-purple.webp
 name: Crystal Ball (Normal)
 system:
   actions:
-    - _id: xm91s5lks48aksup
+    xm91s5lks48aksup:
+      _id: xm91s5lks48aksup
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
         dc: 10[Base] + 4[SL] + 2[CAM]
         description: Will negates
         type: will
+      sort: 0
   aura:
     school: div
   cl: 10

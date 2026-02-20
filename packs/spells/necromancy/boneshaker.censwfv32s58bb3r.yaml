@@ -7,7 +7,8 @@ img: icons/skills/wounds/anatomy-bone-joint.webp
 name: Boneshaker
 system:
   actions:
-    - _id: qn4xq15ivah12htl
+    qn4xq15ivah12htl:
+      _id: qn4xq15ivah12htl
       actionType: spellsave
       activation:
         type: standard
@@ -27,6 +28,7 @@ system:
       save:
         description: Fortitude partial or negates (see text)
         type: fort
+      sort: 0
       target:
         value: one living creature or undead creature with a skeleton
   components:

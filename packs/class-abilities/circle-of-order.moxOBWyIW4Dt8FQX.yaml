@@ -7,12 +7,14 @@ name: Circle of Order
 system:
   abilityType: su
   actions:
-    - _id: zjubew0kf69sgw4a
+    zjubew0kf69sgw4a:
+      _id: zjubew0kf69sgw4a
       activation:
         type: swift
         unchained:
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Magus

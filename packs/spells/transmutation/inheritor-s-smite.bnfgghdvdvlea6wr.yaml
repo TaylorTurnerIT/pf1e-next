@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Inheritor's Smite
 system:
   actions:
-    - _id: c593e3e6yh3njwku
+    c593e3e6yh3njwku:
+      _id: c593e3e6yh3njwku
       activation:
         type: swift
         unchained:
@@ -17,6 +18,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

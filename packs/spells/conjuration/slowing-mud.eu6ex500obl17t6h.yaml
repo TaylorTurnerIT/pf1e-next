@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Slowing Mud
 system:
   actions:
-    - _id: 1ufo7g34ty31b42e
+    1ufo7g34ty31b42e:
+      _id: 1ufo7g34ty31b42e
       actionType: spellsave
       activation:
         type: standard
@@ -26,6 +27,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: one creature/level, no two of which can be more than 30 ft. apart
   components:

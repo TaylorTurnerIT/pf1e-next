@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Calm Spirit
 system:
   actions:
-    - _id: uvzfdjfd7wdl4oqw
+    uvzfdjfd7wdl4oqw:
+      _id: uvzfdjfd7wdl4oqw
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates or none; see text
         type: will
+      sort: 0
       target:
         value: one incorporeal undead creature or haunt
   components:

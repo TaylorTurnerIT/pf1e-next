@@ -7,7 +7,8 @@ name: Honor Bound
 system:
   abilityType: su
   actions:
-    - _id: hl3h9k4puq2ndqiv
+    hl3h9k4puq2ndqiv:
+      _id: hl3h9k4puq2ndqiv
       activation:
         type: standard
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
   associations:

@@ -7,7 +7,8 @@ name: Tundra Dweller
 system:
   abilityType: su
   actions:
-    - _id: oayepjzvmhn0bhsf
+    oayepjzvmhn0bhsf:
+      _id: oayepjzvmhn0bhsf
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
   associations:

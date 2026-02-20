@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Badger's Ferocity
 system:
   actions:
-    - _id: cri980zlf0jwmg7y
+    cri980zlf0jwmg7y:
+      _id: cri980zlf0jwmg7y
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: one weapon/3 levels
   components:

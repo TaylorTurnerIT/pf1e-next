@@ -8,13 +8,15 @@ name: Basic Hydrokinesis
 system:
   abilityType: sp
   actions:
-    - _id: 9dj4uxjodocrxqoq
+    9dj4uxjodocrxqoq:
+      _id: 9dj4uxjodocrxqoq
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
       name: Use
+      sort: 0
       uses:
         cost: '0'
   associations:

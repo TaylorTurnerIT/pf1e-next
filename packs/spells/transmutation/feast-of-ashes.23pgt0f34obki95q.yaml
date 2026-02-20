@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Feast of Ashes
 system:
   actions:
-    - _id: 9l73ag9ik21hn0ti
+    9l73ag9ik21hn0ti:
+      _id: 9l73ag9ik21hn0ti
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: one creature
   components:

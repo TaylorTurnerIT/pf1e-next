@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Zone of Silence
 system:
   actions:
-    - _id: pd6tcgh7ezz8py6q
+    pd6tcgh7ezz8py6q:
+      _id: pd6tcgh7ezz8py6q
       activation:
         type: round
         unchained:
@@ -27,6 +28,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
   components:
     somatic: true
     verbal: true

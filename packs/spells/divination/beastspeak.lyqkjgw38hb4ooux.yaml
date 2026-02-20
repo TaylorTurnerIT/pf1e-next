@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Beastspeak
 system:
   actions:
-    - _id: vm7i7liyntgch2i4
+    vm7i7liyntgch2i4:
+      _id: vm7i7liyntgch2i4
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

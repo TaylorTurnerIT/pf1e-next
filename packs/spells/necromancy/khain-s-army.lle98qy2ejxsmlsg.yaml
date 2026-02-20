@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Khain's Army
 system:
   actions:
-    - _id: 1fe8pjx5es53x0ss
+    1fe8pjx5es53x0ss:
+      _id: 1fe8pjx5es53x0ss
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
       save:
         description: Fortitude half (see text)
         type: fort
+      sort: 0
   components:
     divineFocus: 2
     material: true

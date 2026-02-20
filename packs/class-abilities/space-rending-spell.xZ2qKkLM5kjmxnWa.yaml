@@ -7,12 +7,14 @@ name: Space-rending Spell
 system:
   abilityType: su
   actions:
-    - _id: jxxr6nfrrn8p7kxk
+    jxxr6nfrrn8p7kxk:
+      _id: jxxr6nfrrn8p7kxk
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Psychic

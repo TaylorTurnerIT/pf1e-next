@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Lighten Object
 system:
   actions:
-    - _id: rytc9eallpfqy1jk
+    rytc9eallpfqy1jk:
+      _id: rytc9eallpfqy1jk
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates (object)
         type: will
+      sort: 0
       target:
         value: 1 object of up to 1 cubic ft./level
   components:

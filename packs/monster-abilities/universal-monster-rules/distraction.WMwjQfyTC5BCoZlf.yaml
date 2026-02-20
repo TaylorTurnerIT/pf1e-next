@@ -8,7 +8,8 @@ name: Distraction
 system:
   abilityType: ex
   actions:
-    - _id: DRdZAz8xlCa6bsVl
+    DRdZAz8xlCa6bsVl:
+      _id: DRdZAz8xlCa6bsVl
       actionType: save
       activation:
         type: nonaction
@@ -19,6 +20,7 @@ system:
         dc: 10 + floor(@attributes.hd.total / 2) + @abilities.con.mod
         description: Fortitude negates
         type: fort
+      sort: 0
   description:
     value: >-
       <p>A creature with this ability can nauseate creatures it damages. Any

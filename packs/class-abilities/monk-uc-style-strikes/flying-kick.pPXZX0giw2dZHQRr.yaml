@@ -8,7 +8,8 @@ name: Flying Kick
 system:
   abilityType: ex
   actions:
-    - _id: brGXVxJzD1xA0N22
+    brGXVxJzD1xA0N22:
+      _id: brGXVxJzD1xA0N22
       activation:
         type: nonaction
         unchained:
@@ -16,6 +17,7 @@ system:
       ammo:
         type: none
       name: Use
+      sort: 0
   associations:
     classes:
       - Monk (Unchained)

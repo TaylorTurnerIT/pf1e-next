@@ -7,7 +7,8 @@ img: icons/magic/water/beam-ice-impact.webp
 name: Polar Ray
 system:
   actions:
-    - _id: 97nvnmjz1hveboeb
+    97nvnmjz1hveboeb:
+      _id: 97nvnmjz1hveboeb
       ability:
         attack: dex
         critMult: 2
@@ -32,6 +33,7 @@ system:
           - '[[1d4]] Dexterity Drain'
       range:
         units: medium
+      sort: 0
       touch: true
   components:
     focus: true

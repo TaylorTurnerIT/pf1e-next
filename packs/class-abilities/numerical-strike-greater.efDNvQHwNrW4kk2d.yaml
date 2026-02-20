@@ -7,12 +7,14 @@ name: Numerical Strike, Greater
 system:
   abilityType: ex
   actions:
-    - _id: 913bmhweyen5nmjt
+    913bmhweyen5nmjt:
+      _id: 913bmhweyen5nmjt
       activation:
         type: special
         unchained:
           type: special
       name: Use
+      sort: 0
   associations:
     classes:
       - Investigator

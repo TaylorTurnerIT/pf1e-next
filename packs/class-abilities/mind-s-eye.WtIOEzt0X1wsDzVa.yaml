@@ -7,12 +7,14 @@ name: Mind's Eye
 system:
   abilityType: su
   actions:
-    - _id: qftxukwuaemqnlly
+    qftxukwuaemqnlly:
+      _id: qftxukwuaemqnlly
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Psychic

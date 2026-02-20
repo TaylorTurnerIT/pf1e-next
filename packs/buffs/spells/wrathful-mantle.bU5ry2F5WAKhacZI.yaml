@@ -7,7 +7,8 @@ img: icons/equipment/back/mantle-collared-leather.webp
 name: Wrathful Mantle
 system:
   actions:
-    - _id: krjseDJqM3tsX87U
+    krjseDJqM3tsX87U:
+      _id: krjseDJqM3tsX87U
       activation:
         type: swift
         unchained:
@@ -22,6 +23,7 @@ system:
         size: '5'
         type: circle
       name: End effect
+      sort: 0
       target:
         value: all creatures within 5 feet (1.5 meters) of you
   changes:

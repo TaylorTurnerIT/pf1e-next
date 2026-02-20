@@ -8,7 +8,8 @@ name: Targeted Strike
 system:
   abilityType: ex
   actions:
-    - _id: Tw3LOMGnwoDXB450
+    Tw3LOMGnwoDXB450:
+      _id: Tw3LOMGnwoDXB450
       activation:
         type: full
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: melee
+      sort: 0
   associations:
     classes:
       - Swashbuckler

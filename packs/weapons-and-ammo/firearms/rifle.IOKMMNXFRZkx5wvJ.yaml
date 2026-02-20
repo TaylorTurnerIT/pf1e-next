@@ -7,7 +7,8 @@ img: icons/weapons/guns/gun-topbarrel.webp
 name: Rifle
 system:
   actions:
-    - _id: 983op1anm912l0g6
+    983op1anm912l0g6:
+      _id: 983op1anm912l0g6
       ability:
         attack: _default
         critMult: 4
@@ -34,6 +35,7 @@ system:
         maxIncrements: 10
         units: ft
         value: '80'
+      sort: 0
   ammo:
     capacity: 1
     misfire: 1

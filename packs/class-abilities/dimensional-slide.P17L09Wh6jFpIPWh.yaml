@@ -7,7 +7,8 @@ name: Dimensional Slide
 system:
   abilityType: su
   actions:
-    - _id: kj8g5v3er4gm8wb2
+    kj8g5v3er4gm8wb2:
+      _id: kj8g5v3er4gm8wb2
       activation:
         type: free
         unchained:
@@ -16,6 +17,7 @@ system:
       range:
         units: ft
         value: '@class.level*10'
+      sort: 0
   associations:
     classes:
       - Arcanist

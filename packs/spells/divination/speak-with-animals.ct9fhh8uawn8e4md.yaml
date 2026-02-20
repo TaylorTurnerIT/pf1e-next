@@ -7,7 +7,8 @@ img: icons/creatures/birds/corvid-call-sound-blue.webp
 name: Speak with Animals
 system:
   actions:
-    - _id: 7rqc3nlu9bg59ucs
+    7rqc3nlu9bg59ucs:
+      _id: 7rqc3nlu9bg59ucs
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

@@ -7,7 +7,8 @@ img: icons/weapons/polearms/spear-simple-crescent.webp
 name: Hooked Lance
 system:
   actions:
-    - _id: 7s4s4gfdfdmcb9il
+    7s4s4gfdfdmcb9il:
+      _id: 7s4s4gfdfdmcb9il
       ability:
         attack: _default
         critMult: 4
@@ -31,6 +32,7 @@ system:
       range:
         units: reach
         value: '0'
+      sort: 0
   baseTypes:
     - Hooked Lance
   description:

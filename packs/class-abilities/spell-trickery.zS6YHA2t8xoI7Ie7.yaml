@@ -7,12 +7,14 @@ name: Spell Trickery
 system:
   abilityType: ex
   actions:
-    - _id: sojjzwgi1g8t813q
+    sojjzwgi1g8t813q:
+      _id: sojjzwgi1g8t813q
       activation:
         type: special
         unchained:
           type: special
       name: Use
+      sort: 0
   associations:
     classes:
       - Magus

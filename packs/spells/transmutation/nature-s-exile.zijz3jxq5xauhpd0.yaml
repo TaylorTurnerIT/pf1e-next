@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Nature's Exile
 system:
   actions:
-    - _id: 92l70dg9iimojfob
+    92l70dg9iimojfob:
+      _id: 92l70dg9iimojfob
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: creature touched
   components:

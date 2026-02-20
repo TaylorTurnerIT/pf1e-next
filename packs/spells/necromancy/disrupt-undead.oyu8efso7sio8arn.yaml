@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-teal-small.webp
 name: Disrupt Undead
 system:
   actions:
-    - _id: 1ot9a0kkcwc001n9
+    1ot9a0kkcwc001n9:
+      _id: 1ot9a0kkcwc001n9
       ability:
         attack: dex
         critMult: 2
@@ -29,6 +30,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       touch: true
   components:
     somatic: true

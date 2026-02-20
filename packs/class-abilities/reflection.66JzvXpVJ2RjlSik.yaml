@@ -7,12 +7,14 @@ name: Reflection
 system:
   abilityType: su
   actions:
-    - _id: v13vxrnu5ihvxk69
+    v13vxrnu5ihvxk69:
+      _id: v13vxrnu5ihvxk69
       activation:
         type: immediate
         unchained:
           type: reaction
       name: Use
+      sort: 0
   associations:
     classes:
       - Magus

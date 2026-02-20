@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Haunting Choir
 system:
   actions:
-    - _id: e9t8tt3zwfro4uoc
+    e9t8tt3zwfro4uoc:
+      _id: e9t8tt3zwfro4uoc
       actionType: spellsave
       activation:
         type: standard
@@ -31,6 +32,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
   components:
     somatic: true
     verbal: true

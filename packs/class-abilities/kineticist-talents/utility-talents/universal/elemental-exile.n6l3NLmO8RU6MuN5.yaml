@@ -8,7 +8,8 @@ name: Elemental Exile
 system:
   abilityType: sp
   actions:
-    - _id: 0mexp1ucpr0rawwi
+    0mexp1ucpr0rawwi:
+      _id: 0mexp1ucpr0rawwi
       actionType: spellsave
       activation:
         type: standard
@@ -29,6 +30,7 @@ system:
         dc: 10[Base] + 8[Level] + @abilities.con.mod[Con]
         description: Will negates
         type: will
+      sort: 0
       target:
         value: creature touched
   associations:

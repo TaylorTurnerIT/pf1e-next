@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Sleepwalking Suggestion
 system:
   actions:
-    - _id: 51jh1fhzhf29d3yh
+    51jh1fhzhf29d3yh:
+      _id: 51jh1fhzhf29d3yh
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates or none (see text)
         type: will
+      sort: 0
       target:
         value: one creature
   components:

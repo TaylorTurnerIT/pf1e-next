@@ -8,7 +8,8 @@ name: Chain Infusion
 system:
   abilityType: su
   actions:
-    - _id: KL4JBYiHWQCcmpAl
+    KL4JBYiHWQCcmpAl:
+      _id: KL4JBYiHWQCcmpAl
       ability:
         attack: dex
         critMult: 2
@@ -43,6 +44,7 @@ system:
           - >-
             SR: [[/r 1d20[Base] + @class.level[Caster Level] +
             @abilities.con.mod[Casting Modifier]]]
+      sort: 0
   associations:
     classes:
       - Kineticist

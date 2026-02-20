@@ -7,7 +7,8 @@ img: icons/magic/air/air-wave-gust-blue.webp
 name: Wind Wall
 system:
   actions:
-    - _id: jwjziihwajv7rczu
+    jwjziihwajv7rczu:
+      _id: jwjziihwajv7rczu
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
         units: medium
       save:
         description: none; see text
+      sort: 0
   components:
     divineFocus: 2
     material: true

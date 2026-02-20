@@ -7,12 +7,14 @@ img: icons/weapons/staves/staff-ornate-purple.webp
 name: Hollow Rod
 system:
   actions:
-    - _id: 1In35ZZAT9MDFAqv
+    1In35ZZAT9MDFAqv:
+      _id: 1In35ZZAT9MDFAqv
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Use
+      sort: 0
   cl: 15
   description:
     value: >-

@@ -7,7 +7,8 @@ name: Poetic Inspiration
 system:
   abilityType: ex
   actions:
-    - _id: 0m2ys9kflokhkob4
+    0m2ys9kflokhkob4:
+      _id: 0m2ys9kflokhkob4
       activation:
         type: swift
         unchained:
@@ -19,6 +20,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: allies within range
   associations:

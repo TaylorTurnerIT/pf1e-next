@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Sealed Life
 system:
   actions:
-    - _id: 8osvysuzm3oro0ha
+    8osvysuzm3oro0ha:
+      _id: 8osvysuzm3oro0ha
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: one creature
   components:

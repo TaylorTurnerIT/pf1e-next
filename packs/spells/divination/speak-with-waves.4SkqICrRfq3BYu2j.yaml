@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Speak with Waves
 system:
   actions:
-    - _id: FzaWzTF8QuQ6Scpl
+    FzaWzTF8QuQ6Scpl:
+      _id: FzaWzTF8QuQ6Scpl
       activation:
         cost: 10
         type: minute
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

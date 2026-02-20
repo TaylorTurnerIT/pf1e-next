@@ -6,7 +6,8 @@ img: icons/magic/earth/orb-ringed-lava-black-orange.webp
 name: Hellfire Bomb
 system:
   actions:
-    - _id: PFbwIitTPIpjq6WC
+    PFbwIitTPIpjq6WC:
+      _id: PFbwIitTPIpjq6WC
       ability:
         attack: dex
         critMult: 2
@@ -46,9 +47,11 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex halves splash damage
         type: ref
+      sort: 0
       splash: true
       touch: true
-    - _id: Y7ubgNfo39dLcPbQ
+    Y7ubgNfo39dLcPbQ:
+      _id: Y7ubgNfo39dLcPbQ
       activation:
         type: nonaction
         unchained:
@@ -61,6 +64,7 @@ system:
               - Unholy
       img: icons/magic/fire/flame-burning-creature-skeleton.webp
       name: Burning Damage
+      sort: 100000
       uses:
         cost: '0'
   associations:

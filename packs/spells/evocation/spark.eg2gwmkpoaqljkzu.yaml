@@ -7,7 +7,8 @@ img: icons/magic/light/hand-sparks-glow-yellow.webp
 name: Spark
 system:
   actions:
-    - _id: h40h8vx5cvm3azet
+    h40h8vx5cvm3azet:
+      _id: h40h8vx5cvm3azet
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Fortitude negates (object)
         type: fort
+      sort: 0
       target:
         value: one Fine object
   components:

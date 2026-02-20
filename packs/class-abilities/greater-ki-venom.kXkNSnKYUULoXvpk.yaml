@@ -7,18 +7,22 @@ name: Greater Ki Venom
 system:
   abilityType: ex
   actions:
-    - _id: K5K6X5QryuCZLbDT
+    K5K6X5QryuCZLbDT:
+      _id: K5K6X5QryuCZLbDT
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Increase poison damage dice
-    - _id: aWaiMgMhI2zldXB4
+      sort: 0
+    aWaiMgMhI2zldXB4:
+      _id: aWaiMgMhI2zldXB4
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Change poison damage to constitution
+      sort: 100000
   associations:
     classes:
       - Ninja

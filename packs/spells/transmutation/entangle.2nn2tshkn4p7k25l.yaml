@@ -7,7 +7,8 @@ img: icons/magic/nature/root-vine-entangled-hands.webp
 name: Entangle
 system:
   actions:
-    - _id: 4o4tl11xzxxqeera
+    4o4tl11xzxxqeera:
+      _id: 4o4tl11xzxxqeera
       actionType: spellsave
       activation:
         type: standard
@@ -29,6 +30,7 @@ system:
       save:
         description: Reflex partial; see text
         type: ref
+      sort: 0
   components:
     divineFocus: 1
     somatic: true

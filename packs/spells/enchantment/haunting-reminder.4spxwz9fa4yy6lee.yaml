@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Haunting Reminder
 system:
   actions:
-    - _id: tenf09qj6ck02v3i
+    tenf09qj6ck02v3i:
+      _id: tenf09qj6ck02v3i
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

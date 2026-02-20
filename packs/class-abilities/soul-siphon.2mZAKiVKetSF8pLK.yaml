@@ -7,7 +7,30 @@ name: Soul Siphon
 system:
   abilityType: su
   actions:
-    - _id: g51olhnwaoq3v9vv
+    3hyFFmZhFByEad9J:
+      _id: 3hyFFmZhFByEad9J
+      actionType: heal
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      damage:
+        parts:
+          - formula: '@class.unlevel'
+            types:
+              - untyped
+      duration:
+        units: inst
+      name: Healing
+      range:
+        units: personal
+      sort: 100000
+      target:
+        value: self
+      uses:
+        cost: '0'
+    g51olhnwaoq3v9vv:
+      _id: g51olhnwaoq3v9vv
       ability:
         attack: dex
         critMult: 2
@@ -25,29 +48,10 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: one creature
       touch: true
-    - _id: 3hyFFmZhFByEad9J
-      actionType: heal
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      damage:
-        parts:
-          - formula: '@class.unlevel'
-            types:
-              - untyped
-      duration:
-        units: inst
-      name: Healing
-      range:
-        units: personal
-      target:
-        value: self
-      uses:
-        cost: '0'
   associations:
     classes:
       - Oracle

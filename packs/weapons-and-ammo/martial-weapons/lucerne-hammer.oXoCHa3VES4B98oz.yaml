@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/hammer-lucerne.PNG
 name: Lucerne Hammer
 system:
   actions:
-    - _id: oedqn3n666dneh82
+    oedqn3n666dneh82:
+      _id: oedqn3n666dneh82
       ability:
         attack: _default
         critMult: 2
@@ -32,6 +33,7 @@ system:
       range:
         units: reach
         value: '0'
+      sort: 0
   baseTypes:
     - Lucerne Hammer
   description:

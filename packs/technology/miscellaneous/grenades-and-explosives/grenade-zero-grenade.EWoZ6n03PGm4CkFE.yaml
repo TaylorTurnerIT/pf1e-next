@@ -7,37 +7,8 @@ img: icons/weapons/thrown/bomb-fuse-black-pink.webp
 name: Grenade (zero grenade)
 system:
   actions:
-    - _id: SOHyb3SbrN7ZQHup
-      activation:
-        type: free
-        unchained:
-          type: free
-      duration:
-        units: inst
-      name: Prime
-      uses:
-        cost: '0'
-        self:
-          per: single
-          value: 1
-    - _id: qjoafFU2mtoiQewY
-      ability:
-        attack: _default
-        critMult: 2
-        critRange: 20
-      actionType: twak
-      activation:
-        type: attack
-        unchained:
-          type: attack
-      duration:
-        units: seeText
-      name: Throw
-      range:
-        maxIncrements: 5
-        units: ft
-        value: '10'
-    - _id: 7ncgwgy09ajtro6u
+    7ncgwgy09ajtro6u:
+      _id: 7ncgwgy09ajtro6u
       activation:
         type: nonaction
         unchained:
@@ -61,7 +32,42 @@ system:
         dc: '15'
         description: Reflex half
         type: ref
+      sort: 200000
       splash: true
+    SOHyb3SbrN7ZQHup:
+      _id: SOHyb3SbrN7ZQHup
+      activation:
+        type: free
+        unchained:
+          type: free
+      duration:
+        units: inst
+      name: Prime
+      sort: 0
+      uses:
+        cost: '0'
+        self:
+          per: single
+          value: 1
+    qjoafFU2mtoiQewY:
+      _id: qjoafFU2mtoiQewY
+      ability:
+        attack: _default
+        critMult: 2
+        critRange: 20
+      actionType: twak
+      activation:
+        type: attack
+        unchained:
+          type: attack
+      duration:
+        units: seeText
+      name: Throw
+      range:
+        maxIncrements: 5
+        units: ft
+        value: '10'
+      sort: 100000
   description:
     unidentified: <p>A small cylindrical device.</p>
     value: >-

@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/flying-blade.png
 name: Flying Blade
 system:
   actions:
-    - _id: dupuie4anyxubics
+    dupuie4anyxubics:
+      _id: dupuie4anyxubics
       ability:
         attack: _default
         critMult: 3
@@ -31,6 +32,7 @@ system:
       range:
         units: reach
         value: '0'
+      sort: 0
   baseTypes:
     - Flying Blade
   description:

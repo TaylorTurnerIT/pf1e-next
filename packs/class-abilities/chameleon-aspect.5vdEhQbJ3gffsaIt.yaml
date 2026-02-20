@@ -7,7 +7,8 @@ name: Chameleon Aspect
 system:
   abilityType: su
   actions:
-    - _id: 7z8mqlosc4ea0idj
+    7z8mqlosc4ea0idj:
+      _id: 7z8mqlosc4ea0idj
       activation:
         type: swift
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

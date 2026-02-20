@@ -7,12 +7,14 @@ name: Shed Skin
 system:
   abilityType: su
   actions:
-    - _id: nla9eh1vydmaadew
+    nla9eh1vydmaadew:
+      _id: nla9eh1vydmaadew
       activation:
         type: immediate
         unchained:
           type: reaction
       name: Use
+      sort: 0
   associations:
     classes:
       - Bloodrager

@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/butterfly-knife.PNG
 name: Butterfly Knife
 system:
   actions:
-    - _id: 45kq9v73now95y2p
+    45kq9v73now95y2p:
+      _id: 45kq9v73now95y2p
       ability:
         attack: _default
         critMult: 2
@@ -32,6 +33,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Butterfly Knife
   description:

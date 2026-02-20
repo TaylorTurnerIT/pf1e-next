@@ -7,7 +7,8 @@ img: icons/weapons/swords/sword-flanged-lightning.webp
 name: Force Sword
 system:
   actions:
-    - _id: sije82sqv4omyjob
+    sije82sqv4omyjob:
+      _id: sije82sqv4omyjob
       activation:
         type: standard
         unchained:
@@ -21,6 +22,7 @@ system:
       range:
         units: ft
         value: '0'
+      sort: 0
   components:
     somatic: true
     verbal: true

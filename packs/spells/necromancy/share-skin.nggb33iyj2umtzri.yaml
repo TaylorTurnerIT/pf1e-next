@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Share Skin
 system:
   actions:
-    - _id: 4y00qik6kepajaxn
+    4y00qik6kepajaxn:
+      _id: 4y00qik6kepajaxn
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates; see text
         type: will
+      sort: 0
       target:
         value: one animal touched
   components:

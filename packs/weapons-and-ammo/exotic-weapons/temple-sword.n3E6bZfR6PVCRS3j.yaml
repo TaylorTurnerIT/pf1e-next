@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/shotel.png
 name: Temple Sword
 system:
   actions:
-    - _id: 57k1g170k7hhbcpj
+    57k1g170k7hhbcpj:
+      _id: 57k1g170k7hhbcpj
       ability:
         attack: _default
         critMult: 2
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Temple Sword
   description:

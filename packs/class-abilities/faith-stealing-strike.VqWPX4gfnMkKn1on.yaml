@@ -7,7 +7,8 @@ name: Faith-Stealing Strike
 system:
   abilityType: su
   actions:
-    - _id: qx3zw28gcthfzvj8
+    qx3zw28gcthfzvj8:
+      _id: qx3zw28gcthfzvj8
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature within melee range
   associations:

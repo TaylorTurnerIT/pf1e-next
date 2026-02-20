@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Channel the Gift
 system:
   actions:
-    - _id: m3g82tviv2f2rptz
+    m3g82tviv2f2rptz:
+      _id: m3g82tviv2f2rptz
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates or none
         harmless: true
         type: will
+      sort: 0
       target:
         value: ally spellcaster touched
   components:

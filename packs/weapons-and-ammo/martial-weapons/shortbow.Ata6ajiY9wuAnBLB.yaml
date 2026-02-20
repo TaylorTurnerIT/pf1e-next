@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/shortbow.PNG
 name: Shortbow
 system:
   actions:
-    - _id: v3teurqmkaib0rai
+    v3teurqmkaib0rai:
+      _id: v3teurqmkaib0rai
       ability:
         attack: _default
         critMult: 3
@@ -33,6 +34,7 @@ system:
         maxIncrements: 10
         units: ft
         value: '60'
+      sort: 0
   ammo:
     type: arrow
   baseTypes:

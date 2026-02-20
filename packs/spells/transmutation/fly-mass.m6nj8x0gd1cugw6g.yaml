@@ -7,7 +7,8 @@ img: icons/creatures/abilities/wings-birdlike-blue.webp
 name: Fly, Mass
 system:
   actions:
-    - _id: ljswimzsnir3orts
+    ljswimzsnir3orts:
+      _id: ljswimzsnir3orts
       actionType: spellsave
       activation:
         type: standard
@@ -27,6 +28,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: one creature/level, no two of which can be more than 30 ft. apart
   components:

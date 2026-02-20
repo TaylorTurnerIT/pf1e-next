@@ -7,7 +7,8 @@ name: Den of Vipers
 system:
   abilityType: sp
   actions:
-    - _id: uy73g44bsselmcc3
+    uy73g44bsselmcc3:
+      _id: uy73g44bsselmcc3
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   associations:
     classes:
       - Sorcerer

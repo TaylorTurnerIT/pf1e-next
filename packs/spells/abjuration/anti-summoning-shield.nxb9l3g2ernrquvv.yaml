@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Anti-Summoning Shield
 system:
   actions:
-    - _id: zdmqx30h8jprg41m
+    zdmqx30h8jprg41m:
+      _id: zdmqx30h8jprg41m
       actionType: spellsave
       activation:
         type: standard
@@ -28,6 +29,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
   components:
     verbal: true
   description:

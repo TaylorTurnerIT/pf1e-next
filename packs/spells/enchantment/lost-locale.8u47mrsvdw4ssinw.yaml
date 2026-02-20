@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Lost Locale
 system:
   actions:
-    - _id: 7ycsb14i2t2sgp8g
+    7ycsb14i2t2sgp8g:
+      _id: 7ycsb14i2t2sgp8g
       actionType: spellsave
       activation:
         cost: 24
@@ -27,6 +28,7 @@ system:
       save:
         description: Will partial
         type: will
+      sort: 0
   components:
     somatic: true
     verbal: true

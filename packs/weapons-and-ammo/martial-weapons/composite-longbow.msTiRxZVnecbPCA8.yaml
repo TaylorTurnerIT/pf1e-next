@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/longbow.PNG
 name: Composite Longbow
 system:
   actions:
-    - _id: sgqhw6omb7o38ryx
+    sgqhw6omb7o38ryx:
+      _id: sgqhw6omb7o38ryx
       ability:
         attack: _default
         critMult: 3
@@ -37,6 +38,7 @@ system:
         maxIncrements: 10
         units: ft
         value: '110'
+      sort: 0
   ammo:
     type: arrow
   baseTypes:

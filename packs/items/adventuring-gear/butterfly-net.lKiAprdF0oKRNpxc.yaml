@@ -7,7 +7,8 @@ img: icons/tools/fishing/net-hand-white.webp
 name: Butterfly net
 system:
   actions:
-    - _id: AVeVogcYhA2csQBG
+    AVeVogcYhA2csQBG:
+      _id: AVeVogcYhA2csQBG
       ability:
         attack: str
         critMult: 2
@@ -35,6 +36,7 @@ system:
       name: Catch
       range:
         units: melee
+      sort: 0
       touch: true
   description:
     value: >-

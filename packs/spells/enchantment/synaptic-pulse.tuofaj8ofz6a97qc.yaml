@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Synaptic Pulse
 system:
   actions:
-    - _id: 1pjwprp2jtnicoh5
+    1pjwprp2jtnicoh5:
+      _id: 1pjwprp2jtnicoh5
       actionType: spellsave
       activation:
         type: standard
@@ -29,6 +30,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
   components:
     verbal: true
   description:

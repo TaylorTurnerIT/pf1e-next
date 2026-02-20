@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Unliving Rage
 system:
   actions:
-    - _id: bksu85d7d0p1qguf
+    bksu85d7d0p1qguf:
+      _id: bksu85d7d0p1qguf
       activation:
         type: standard
         unchained:
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: medium
+      sort: 0
       target:
         value: >-
           one willing undead creature per 3 levels, no two of which can be more

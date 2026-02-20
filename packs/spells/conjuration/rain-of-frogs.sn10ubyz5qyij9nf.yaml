@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Rain of Frogs
 system:
   actions:
-    - _id: uo8pdti82kkklsls
+    uo8pdti82kkklsls:
+      _id: uo8pdti82kkklsls
       activation:
         type: round
         unchained:
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     divineFocus: 2
     material: true

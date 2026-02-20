@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Shadowfade
 system:
   actions:
-    - _id: 44prnmhuohotl1v7
+    44prnmhuohotl1v7:
+      _id: 44prnmhuohotl1v7
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature touched
   components:

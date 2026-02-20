@@ -7,7 +7,8 @@ img: icons/creatures/magical/construct-iron-stomping-yellow.webp
 name: Dominate Monster
 system:
   actions:
-    - _id: mc31nv0qmrqgdf26
+    mc31nv0qmrqgdf26:
+      _id: mc31nv0qmrqgdf26
       actionType: spellsave
       activation:
         type: round
@@ -23,10 +24,9 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
-      targets:
-        limit: '1'
   components:
     somatic: true
     verbal: true

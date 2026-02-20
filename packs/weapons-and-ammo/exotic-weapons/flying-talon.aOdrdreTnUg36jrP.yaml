@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/flying-talon.png
 name: Flying Talon
 system:
   actions:
-    - _id: cc9ud7pjwjt1gh2l
+    cc9ud7pjwjt1gh2l:
+      _id: cc9ud7pjwjt1gh2l
       ability:
         attack: _default
         critMult: 2
@@ -32,6 +33,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Flying Talon
   description:

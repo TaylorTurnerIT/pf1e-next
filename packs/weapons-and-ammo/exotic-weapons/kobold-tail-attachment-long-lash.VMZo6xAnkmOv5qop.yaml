@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/kobold-tail-attachment.png
 name: Kobold Tail Attachment (Long Lash)
 system:
   actions:
-    - _id: hqhkshv4ly7tgsbf
+    hqhkshv4ly7tgsbf:
+      _id: hqhkshv4ly7tgsbf
       ability:
         attack: _default
         critMult: 2
@@ -31,6 +32,7 @@ system:
       range:
         units: reach
         value: '0'
+      sort: 0
   baseTypes:
     - Kobold Tail Attachment (Long Lash)
     - Kobold Tail Attachment

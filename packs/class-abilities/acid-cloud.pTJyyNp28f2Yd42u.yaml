@@ -7,7 +7,8 @@ name: Acid Cloud
 system:
   abilityType: su
   actions:
-    - _id: ZEU5YMQE0dLiTZva
+    ZEU5YMQE0dLiTZva:
+      _id: ZEU5YMQE0dLiTZva
       actionType: save
       activation:
         type: standard
@@ -38,6 +39,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Fortitude halfes and negates sickend effect
         type: fort
+      sort: 0
   associations:
     classes:
       - Wizard

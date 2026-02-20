@@ -7,7 +7,8 @@ name: Heat Aura
 system:
   abilityType: su
   actions:
-    - _id: mmt4shq2rld18e5h
+    mmt4shq2rld18e5h:
+      _id: mmt4shq2rld18e5h
       actionType: save
       activation:
         type: swift
@@ -28,6 +29,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
         description: Reflex half
         type: ref
+      sort: 0
       target:
         value: all within range
   associations:

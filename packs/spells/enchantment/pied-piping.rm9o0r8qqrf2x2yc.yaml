@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Pied Piping
 system:
   actions:
-    - _id: 3a30u55c7atk0y1n
+    3a30u55c7atk0y1n:
+      _id: 3a30u55c7atk0y1n
       actionType: spellsave
       activation:
         type: standard
@@ -33,6 +34,7 @@ system:
       save:
         description: Will partial; see text
         type: will
+      sort: 0
   components:
     focus: true
   description:

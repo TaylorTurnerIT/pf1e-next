@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Sequester
 system:
   actions:
-    - _id: ojd71s4jj2so6eyl
+    ojd71s4jj2so6eyl:
+      _id: ojd71s4jj2so6eyl
       actionType: spellsave
       activation:
         type: standard
@@ -23,10 +24,9 @@ system:
       save:
         description: none or Will negates (object)
         type: will
+      sort: 0
       target:
         value: one willing creature or object (up to a 2-ft. cube/level) touched
-      targets:
-        limit: '1'
   components:
     material: true
     somatic: true

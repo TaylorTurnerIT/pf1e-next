@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
 name: Detect Desires
 system:
   actions:
-    - _id: ek6a4f0hlk2z6uyr
+    ek6a4f0hlk2z6uyr:
+      _id: ek6a4f0hlk2z6uyr
       actionType: spellsave
       activation:
         type: standard
@@ -34,6 +35,7 @@ system:
       save:
         description: Will negates (see text)
         type: will
+      sort: 0
   components:
     divineFocus: 3
     focus: true

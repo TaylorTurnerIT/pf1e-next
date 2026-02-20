@@ -8,7 +8,8 @@ name: Tremorsense
 system:
   abilityType: su
   actions:
-    - _id: mbnvBp3dVbdel9gh
+    mbnvBp3dVbdel9gh:
+      _id: mbnvBp3dVbdel9gh
       activation:
         type: move
         unchained:
@@ -19,11 +20,13 @@ system:
       name: 1 Round
       range:
         units: personal
+      sort: 0
       target:
         value: self
       uses:
         cost: '0'
-    - _id: o8ful7lto0i6crbh
+    o8ful7lto0i6crbh:
+      _id: o8ful7lto0i6crbh
       activation:
         type: move
         unchained:
@@ -34,6 +37,7 @@ system:
       name: Multiple Rounds
       range:
         units: personal
+      sort: 100000
       target:
         value: self
   associations:

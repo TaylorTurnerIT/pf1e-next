@@ -6,7 +6,8 @@ img: systems/pf1/icons/skills/blood_11.jpg
 name: Unarmed Strike
 system:
   actions:
-    - _id: KMDdPLA1fIyD16Qf
+    KMDdPLA1fIyD16Qf:
+      _id: KMDdPLA1fIyD16Qf
       ability:
         attack: str
         critMult: 2
@@ -28,6 +29,7 @@ system:
       name: Attack
       range:
         units: melee
+      sort: 0
       tag: unarmedStrike
   associations:
     classes:

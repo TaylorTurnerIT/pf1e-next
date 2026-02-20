@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Sadomasochism
 system:
   actions:
-    - _id: rr2daxblimaq9ztq
+    rr2daxblimaq9ztq:
+      _id: rr2daxblimaq9ztq
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates, see text
         type: will
+      sort: 0
       target:
         value: you
   components:

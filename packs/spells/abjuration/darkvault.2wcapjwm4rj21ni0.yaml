@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Darkvault
 system:
   actions:
-    - _id: 85mln7pcq318km5x
+    85mln7pcq318km5x:
+      _id: 85mln7pcq318km5x
       activation:
         type: standard
         unchained:
@@ -26,6 +27,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     material: true
     somatic: true

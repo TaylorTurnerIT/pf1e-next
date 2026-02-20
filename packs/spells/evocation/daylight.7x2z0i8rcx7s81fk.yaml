@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-yellow.webp
 name: Daylight
 system:
   actions:
-    - _id: df4t4azbjo8nfk1o
+    df4t4azbjo8nfk1o:
+      _id: df4t4azbjo8nfk1o
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: object touched
   components:

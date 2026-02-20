@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Wandering Trail
 system:
   actions:
-    - _id: 8o13hunx4b7kqu1l
+    8o13hunx4b7kqu1l:
+      _id: 8o13hunx4b7kqu1l
       activation:
         type: standard
         unchained:
@@ -21,6 +22,7 @@ system:
       range:
         units: mi
         value: '1'
+      sort: 0
       target:
         value: up to one creature/level within 180 feet
   components:

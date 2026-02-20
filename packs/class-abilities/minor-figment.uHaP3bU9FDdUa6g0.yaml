@@ -7,13 +7,15 @@ name: Minor Figment
 system:
   abilityType: sp
   actions:
-    - _id: m6aqdj6kenz5xize
+    m6aqdj6kenz5xize:
+      _id: m6aqdj6kenz5xize
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Occultist

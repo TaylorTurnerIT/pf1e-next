@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Open the Dead Roads
 system:
   actions:
-    - _id: 1kn9cyhn56qjkibv
+    1kn9cyhn56qjkibv:
+      _id: 1kn9cyhn56qjkibv
       actionType: spellsave
       activation:
         type: minute
@@ -23,6 +24,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: up to one touched creature/level
   components:

@@ -7,26 +7,8 @@ img: icons/commodities/currency/coins-assorted-mix-copper-silver-gold.webp
 name: Coin Shot
 system:
   actions:
-    - _id: pje30clkvisnsb5f
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      duration:
-        units: spec
-        value: 10 minutes or until discharged
-      name: Transmute up to 3 coins
-      notes:
-        effect:
-          - >-
-            You can make a single ranged attack with a coin as part of casting
-            this spell.
-      range:
-        units: touch
-      target:
-        value: up to three coins touched
-    - _id: oSOscxlS03yxxq2q
+    B8qhMe7woc9KKG8s:
+      _id: B8qhMe7woc9KKG8s
       ability:
         attack: dex
         critMult: 2
@@ -36,9 +18,10 @@ system:
         type: attack
         unchained:
           type: attack
+      attackBonus: 1[Masterwork]
       damage:
         parts:
-          - formula: 1d4 + min(floor(@cl / 2), 10)[CL/2]
+          - formula: 1d8 + min(floor(@cl / 2), 10)[CL/2]
             types:
               - bludgeoning
               - piercing
@@ -48,16 +31,18 @@ system:
           count: min(2, ceil(@attributes.bab.total / 5) - 1)
           label: 'Coin #{0}'
         type: custom
-      img: icons/commodities/currency/coins-wheat-stack-copper.webp
-      name: Throw Copper Coins
+      img: icons/commodities/currency/coins-crown-stack-gold.webp
+      name: Throw Gold Coins
       range:
         units: ft
         value: '20'
+      sort: 300000
       touch: true
       uses:
         cost: '0'
         spellPointCost: '0'
-    - _id: MMOOI9N4CI4US31p
+    MMOOI9N4CI4US31p:
+      _id: MMOOI9N4CI4US31p
       ability:
         attack: dex
         critMult: 2
@@ -89,43 +74,13 @@ system:
       range:
         units: ft
         value: '20'
+      sort: 200000
       touch: true
       uses:
         cost: '0'
         spellPointCost: '0'
-    - _id: B8qhMe7woc9KKG8s
-      ability:
-        attack: dex
-        critMult: 2
-        critRange: 20
-      actionType: twak
-      activation:
-        type: attack
-        unchained:
-          type: attack
-      attackBonus: 1[Masterwork]
-      damage:
-        parts:
-          - formula: 1d8 + min(floor(@cl / 2), 10)[CL/2]
-            types:
-              - bludgeoning
-              - piercing
-      extraAttacks:
-        formula:
-          bonus: '@formulaicAttack * -5'
-          count: min(2, ceil(@attributes.bab.total / 5) - 1)
-          label: 'Coin #{0}'
-        type: custom
-      img: icons/commodities/currency/coins-crown-stack-gold.webp
-      name: Throw Gold Coins
-      range:
-        units: ft
-        value: '20'
-      touch: true
-      uses:
-        cost: '0'
-        spellPointCost: '0'
-    - _id: maSVBmkyNyLGbmIU
+    maSVBmkyNyLGbmIU:
+      _id: maSVBmkyNyLGbmIU
       ability:
         attack: dex
         critMult: 2
@@ -150,7 +105,6 @@ system:
         type: custom
       img: icons/commodities/currency/coins-engraved-copper.webp
       material:
-        addon: []
         normal:
           value: adamantine
       name: Throw Platinum Coins
@@ -162,10 +116,65 @@ system:
       range:
         units: ft
         value: '20'
+      sort: 400000
       touch: true
       uses:
         cost: '0'
         spellPointCost: '0'
+    oSOscxlS03yxxq2q:
+      _id: oSOscxlS03yxxq2q
+      ability:
+        attack: dex
+        critMult: 2
+        critRange: 20
+      actionType: twak
+      activation:
+        type: attack
+        unchained:
+          type: attack
+      damage:
+        parts:
+          - formula: 1d4 + min(floor(@cl / 2), 10)[CL/2]
+            types:
+              - bludgeoning
+              - piercing
+      extraAttacks:
+        formula:
+          bonus: '@formulaicAttack * -5'
+          count: min(2, ceil(@attributes.bab.total / 5) - 1)
+          label: 'Coin #{0}'
+        type: custom
+      img: icons/commodities/currency/coins-wheat-stack-copper.webp
+      name: Throw Copper Coins
+      range:
+        units: ft
+        value: '20'
+      sort: 100000
+      touch: true
+      uses:
+        cost: '0'
+        spellPointCost: '0'
+    pje30clkvisnsb5f:
+      _id: pje30clkvisnsb5f
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: spec
+        value: 10 minutes or until discharged
+      name: Transmute up to 3 coins
+      notes:
+        effect:
+          - >-
+            You can make a single ranged attack with a coin as part of casting
+            this spell.
+      range:
+        units: touch
+      sort: 0
+      target:
+        value: up to three coins touched
   components:
     somatic: true
   description:

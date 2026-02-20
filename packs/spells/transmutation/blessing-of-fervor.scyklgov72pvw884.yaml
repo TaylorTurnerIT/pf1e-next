@@ -7,7 +7,8 @@ img: icons/magic/movement/trail-streak-zigzag-yellow.webp
 name: Blessing of Fervor
 system:
   actions:
-    - _id: yrbargwwtqtb9yw7
+    yrbargwwtqtb9yw7:
+      _id: yrbargwwtqtb9yw7
       actionType: spellsave
       activation:
         type: standard
@@ -27,6 +28,7 @@ system:
         description: Fortitude negates
         harmless: true
         type: fort
+      sort: 0
       target:
         value: one creature/level, no two of which can be more than 30 ft. apart
   components:

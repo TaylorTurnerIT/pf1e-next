@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Arcane Concordance
 system:
   actions:
-    - _id: 2ldr0fexx653d41q
+    2ldr0fexx653d41q:
+      _id: 2ldr0fexx653d41q
       activation:
         type: standard
         unchained:
@@ -27,6 +28,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Unholy Sword
 system:
   actions:
-    - _id: zqtknmm6ghd4zn1b
+    zqtknmm6ghd4zn1b:
+      _id: zqtknmm6ghd4zn1b
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: melee weapon touched
   components:

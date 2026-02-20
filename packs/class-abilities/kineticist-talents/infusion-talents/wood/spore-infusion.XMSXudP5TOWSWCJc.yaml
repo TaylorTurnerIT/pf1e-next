@@ -8,7 +8,8 @@ name: Spore Infusion
 system:
   abilityType: su
   actions:
-    - _id: mejobq3xt68jesyn
+    mejobq3xt68jesyn:
+      _id: mejobq3xt68jesyn
       actionType: save
       activation:
         type: nonaction
@@ -19,6 +20,7 @@ system:
         dc: 10[Base] + 5[Level] + @abilities.con.mod[Con]
         description: Fortitude negates
         type: fort
+      sort: 0
       uses:
         cost: '0'
   associations:

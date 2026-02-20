@@ -7,7 +7,8 @@ img: icons/commodities/materials/glass-cube.webp
 name: Forcecage
 system:
   actions:
-    - _id: 2u7un8r7i3m4kxag
+    2u7un8r7i3m4kxag:
+      _id: 2u7un8r7i3m4kxag
       actionType: spellsave
       activation:
         type: standard
@@ -27,7 +28,9 @@ system:
       save:
         description: Reflex negates
         type: ref
-    - _id: OTNS6g9ErwkdFZT1
+      sort: 0
+    OTNS6g9ErwkdFZT1:
+      _id: OTNS6g9ErwkdFZT1
       actionType: spellsave
       activation:
         type: standard
@@ -47,6 +50,7 @@ system:
       save:
         description: Reflex negates
         type: ref
+      sort: 100000
   components:
     material: true
     somatic: true

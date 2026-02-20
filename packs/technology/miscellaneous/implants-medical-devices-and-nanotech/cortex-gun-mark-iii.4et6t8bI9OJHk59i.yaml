@@ -7,7 +7,8 @@ img: icons/weapons/guns/rifle-brown.webp
 name: Cortex gun (mark III)
 system:
   actions:
-    - _id: s23m7qoe1hsr87d9
+    s23m7qoe1hsr87d9:
+      _id: s23m7qoe1hsr87d9
       activation:
         type: full
         unchained:
@@ -16,6 +17,7 @@ system:
       name: Use
       range:
         units: melee
+      sort: 0
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>

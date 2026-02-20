@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Groundswell
 system:
   actions:
-    - _id: i54f282sbxdoowt2
+    i54f282sbxdoowt2:
+      _id: i54f282sbxdoowt2
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Fortitude negates
         harmless: true
         type: fort
+      sort: 0
       target:
         value: creature touched
   components:

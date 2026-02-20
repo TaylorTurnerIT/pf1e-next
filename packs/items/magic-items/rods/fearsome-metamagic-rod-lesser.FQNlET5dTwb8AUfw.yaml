@@ -7,12 +7,14 @@ img: icons/weapons/staves/staff-animal-skull-bull.webp
 name: Fearsome Metamagic Rod, Lesser
 system:
   actions:
-    - _id: PSVAvXmvy0C2bj30
+    PSVAvXmvy0C2bj30:
+      _id: PSVAvXmvy0C2bj30
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Use
+      sort: 0
   cl: 17
   description:
     value: >-

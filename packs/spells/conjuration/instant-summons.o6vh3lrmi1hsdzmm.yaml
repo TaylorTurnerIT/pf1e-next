@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Instant Summons
 system:
   actions:
-    - _id: ukqgmeugemgh9n75
+    ukqgmeugemgh9n75:
+      _id: ukqgmeugemgh9n75
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: seeText
+      sort: 0
       target:
         value: >-
           one object weighing 10 lbs. or less whose longest dimension is 6 ft.

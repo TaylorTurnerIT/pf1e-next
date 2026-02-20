@@ -7,7 +7,8 @@ name: Dust Devil
 system:
   abilityType: su
   actions:
-    - _id: ihlfb65jb0lwvd47
+    ihlfb65jb0lwvd47:
+      _id: ihlfb65jb0lwvd47
       activation:
         type: swift
         unchained:
@@ -16,6 +17,7 @@ system:
         units: minute
         value: '1'
       name: Use
+      sort: 0
       target:
         value: foe struke
   associations:

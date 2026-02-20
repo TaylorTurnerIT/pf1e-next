@@ -7,7 +7,8 @@ name: Erosion Touch
 system:
   abilityType: su
   actions:
-    - _id: 740y7s5f1q83r56d
+    740y7s5f1q83r56d:
+      _id: 740y7s5f1q83r56d
       ability:
         attack: str
         critMult: 2
@@ -28,10 +29,12 @@ system:
       name: Touch object or construct
       range:
         units: touch
+      sort: 0
       target:
         value: object or construct touched
       touch: true
-    - _id: cgze6zM4XPMnodqp
+    cgze6zM4XPMnodqp:
+      _id: cgze6zM4XPMnodqp
       ability:
         attack: str
         critMult: 2
@@ -48,6 +51,7 @@ system:
       name: Touch object in another's possesion
       range:
         units: touch
+      sort: 100000
       target:
         value: object or construct touched
       touch: true

@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Placebo Effect
 system:
   actions:
-    - _id: 8h5l1r1qzf7jaxiy
+    8h5l1r1qzf7jaxiy:
+      _id: 8h5l1r1qzf7jaxiy
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will disbelief
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature touched
   components:

@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Kalistocrat's Nightmare
 system:
   actions:
-    - _id: fu8xy5y61upygbny
+    fu8xy5y61upygbny:
+      _id: fu8xy5y61upygbny
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: creature touched
   components:

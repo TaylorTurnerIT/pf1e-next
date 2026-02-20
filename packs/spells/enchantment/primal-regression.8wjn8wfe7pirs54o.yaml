@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Primal Regression
 system:
   actions:
-    - _id: rjqe7kcqk24yxo2d
+    rjqe7kcqk24yxo2d:
+      _id: rjqe7kcqk24yxo2d
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature/2 levels, no two of which can be more than 30 feet apart
   components:

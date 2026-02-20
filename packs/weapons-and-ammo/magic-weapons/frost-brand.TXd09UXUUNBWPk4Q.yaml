@@ -7,7 +7,22 @@ img: icons/weapons/swords/sword-flanged-lightning.webp
 name: Frost Brand
 system:
   actions:
-    - _id: iblr8sofw7u5g1b2
+    1eG0dpF9evQrxVoz:
+      _id: 1eG0dpF9evQrxVoz
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: inst
+      img: icons/magic/symbols/runes-star-orange-purple.webp
+      name: Dispel Fire
+      sort: 100000
+      target:
+        value: one lasting firespell
+    iblr8sofw7u5g1b2:
+      _id: iblr8sofw7u5g1b2
       ability:
         attack: _default
         critMult: 2
@@ -35,19 +50,8 @@ system:
       name: Attack
       range:
         units: melee
+      sort: 0
       tag: frostBrand
-    - _id: 1eG0dpF9evQrxVoz
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      duration:
-        units: inst
-      img: icons/magic/symbols/runes-star-orange-purple.webp
-      name: Dispel Fire
-      target:
-        value: one lasting firespell
   aura:
     school: evo
   baseTypes:

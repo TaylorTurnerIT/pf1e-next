@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Freedom
 system:
   actions:
-    - _id: zj2myjjarxa4bndo
+    zj2myjjarxa4bndo:
+      _id: zj2myjjarxa4bndo
       actionType: spellsave
       activation:
         type: standard
@@ -23,10 +24,9 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: one creature
-      targets:
-        limit: '1'
   components:
     somatic: true
     verbal: true

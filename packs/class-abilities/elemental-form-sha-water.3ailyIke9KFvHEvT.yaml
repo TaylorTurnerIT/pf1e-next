@@ -7,7 +7,8 @@ name: Elemental Form (SHA) (Water)
 system:
   abilityType: su
   actions:
-    - _id: 37r77y6v68veli7a
+    37r77y6v68veli7a:
+      _id: 37r77y6v68veli7a
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

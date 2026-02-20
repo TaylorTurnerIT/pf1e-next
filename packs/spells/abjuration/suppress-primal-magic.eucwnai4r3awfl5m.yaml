@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Suppress Primal Magic
 system:
   actions:
-    - _id: 2wwul6cyp9vyev3z
+    2wwul6cyp9vyev3z:
+      _id: 2wwul6cyp9vyev3z
       activation:
         type: standard
         unchained:
@@ -28,6 +29,7 @@ system:
       range:
         units: ft
         value: '10'
+      sort: 0
   components:
     material: true
     somatic: true

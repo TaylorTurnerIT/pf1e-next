@@ -7,7 +7,8 @@ img: icons/skills/targeting/target-glowing-yellow.webp
 name: Antimagic Field
 system:
   actions:
-    - _id: 18x76ifi7v7c0wyi
+    18x76ifi7v7c0wyi:
+      _id: 18x76ifi7v7c0wyi
       activation:
         type: standard
         unchained:
@@ -29,6 +30,7 @@ system:
       range:
         units: ft
         value: '10'
+      sort: 0
   components:
     divineFocus: 2
     material: true

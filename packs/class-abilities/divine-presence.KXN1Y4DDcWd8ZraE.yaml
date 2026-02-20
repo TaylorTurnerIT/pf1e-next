@@ -7,7 +7,8 @@ name: Divine Presence
 system:
   abilityType: su
   actions:
-    - _id: 9eyc92zdcmhsboet
+    9eyc92zdcmhsboet:
+      _id: 9eyc92zdcmhsboet
       activation:
         type: standard
         unchained:
@@ -36,6 +37,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.wis.mod
         description: Will negates
         type: will
+      sort: 0
       target:
         value: All allies within the aura
   associations:

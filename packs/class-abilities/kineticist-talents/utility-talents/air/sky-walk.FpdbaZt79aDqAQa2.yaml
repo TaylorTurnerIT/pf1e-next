@@ -8,7 +8,8 @@ name: Sky Walk
 system:
   abilityType: su
   actions:
-    - _id: DhAfSYrnRXsfhPaS
+    DhAfSYrnRXsfhPaS:
+      _id: DhAfSYrnRXsfhPaS
       actionType: spellsave
       activation:
         type: standard
@@ -29,6 +30,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: one ally per level
   associations:

@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Marid's Mastery
 system:
   actions:
-    - _id: xjyc2qq4haqexy0t
+    xjyc2qq4haqexy0t:
+      _id: xjyc2qq4haqexy0t
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: willing creature touched
   components:

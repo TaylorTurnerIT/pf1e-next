@@ -7,7 +7,8 @@ name: Inspired Alertness
 system:
   abilityType: ex
   actions:
-    - _id: py7fd8dn2xr9398b
+    py7fd8dn2xr9398b:
+      _id: py7fd8dn2xr9398b
       activation:
         type: nonaction
         unchained:
@@ -15,6 +16,7 @@ system:
       duration:
         units: inst
       name: Use
+      sort: 0
   associations:
     classes:
       - Investigator

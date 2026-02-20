@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Rend Body IV
 system:
   actions:
-    - _id: 5196q148gsdxbnjq
+    5196q148gsdxbnjq:
+      _id: 5196q148gsdxbnjq
       actionType: spellsave
       activation:
         type: full
@@ -22,6 +23,7 @@ system:
       save:
         description: Fortitude partial (see text)
         type: fort
+      sort: 0
       target:
         value: one creature
   components:

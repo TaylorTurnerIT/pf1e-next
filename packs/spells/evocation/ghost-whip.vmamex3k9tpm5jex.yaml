@@ -7,22 +7,8 @@ img: icons/magic/fire/beam-strike-whip-red.webp
 name: Ghost Whip
 system:
   actions:
-    - _id: bl8uumr56shts6s5
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      duration:
-        dismiss: true
-        units: round
-        value: '@cl'
-      effect: whip of flexible ectoplasm
-      name: Use
-      range:
-        units: ft
-        value: '0'
-    - _id: 4Rp55L1pbQ7cQ3A2
+    4Rp55L1pbQ7cQ3A2:
+      _id: 4Rp55L1pbQ7cQ3A2
       ability:
         attack: str
         critMult: 2
@@ -46,11 +32,30 @@ system:
       name: Ghost touch attack
       range:
         units: reach
+      sort: 100000
       touch: true
       uses:
         cost: '0'
         spellPointCost: '0'
-    - _id: wrIgu1Lyhz64OlSZ
+    bl8uumr56shts6s5:
+      _id: bl8uumr56shts6s5
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        dismiss: true
+        units: round
+        value: '@cl'
+      effect: whip of flexible ectoplasm
+      name: Use
+      range:
+        units: ft
+        value: '0'
+      sort: 0
+    wrIgu1Lyhz64OlSZ:
+      _id: wrIgu1Lyhz64OlSZ
       ability:
         attack: str
         critMult: 2
@@ -65,6 +70,7 @@ system:
       name: Combat Maneuver
       range:
         units: reach
+      sort: 200000
       touch: true
       uses:
         cost: '0'

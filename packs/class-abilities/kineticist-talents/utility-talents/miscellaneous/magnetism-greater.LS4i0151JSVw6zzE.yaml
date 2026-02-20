@@ -8,22 +8,26 @@ name: Magnetism, Greater
 system:
   abilityType: sp
   actions:
-    - _id: Z8pEsTKhRwoThU0p
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      name: 1 Round
-      uses:
-        cost: '0'
-    - _id: WLn1pHSQ5TAcouhU
+    WLn1pHSQ5TAcouhU:
+      _id: WLn1pHSQ5TAcouhU
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
       name: Multiple Rounds
+      sort: 100000
+    Z8pEsTKhRwoThU0p:
+      _id: Z8pEsTKhRwoThU0p
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      name: 1 Round
+      sort: 0
+      uses:
+        cost: '0'
   associations:
     classes:
       - Kineticist

@@ -7,12 +7,14 @@ name: Complex Countermeasures
 system:
   abilityType: ex
   actions:
-    - _id: drvmqivurvd5ao4e
+    drvmqivurvd5ao4e:
+      _id: drvmqivurvd5ao4e
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Psychic

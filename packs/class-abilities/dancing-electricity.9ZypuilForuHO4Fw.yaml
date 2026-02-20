@@ -7,12 +7,14 @@ name: Dancing Electricity
 system:
   abilityType: su
   actions:
-    - _id: 3bmxeu7gpaqoeo0p
+    3bmxeu7gpaqoeo0p:
+      _id: 3bmxeu7gpaqoeo0p
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Arcanist

@@ -8,23 +8,8 @@ name: Telekinetic Deflection
 system:
   abilityType: sp
   actions:
-    - _id: xbma5dmpmngu5v0i
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      duration:
-        units: round
-        value: '1'
-      name: 1 Round
-      range:
-        units: personal
-      target:
-        value: self
-      uses:
-        cost: '0'
-    - _id: EODuj71kC13BNrQM
+    EODuj71kC13BNrQM:
+      _id: EODuj71kC13BNrQM
       activation:
         type: standard
         unchained:
@@ -36,8 +21,27 @@ system:
       name: Rounds
       range:
         units: personal
+      sort: 100000
       target:
         value: self
+    xbma5dmpmngu5v0i:
+      _id: xbma5dmpmngu5v0i
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: round
+        value: '1'
+      name: 1 Round
+      range:
+        units: personal
+      sort: 0
+      target:
+        value: self
+      uses:
+        cost: '0'
   associations:
     classes:
       - Kineticist

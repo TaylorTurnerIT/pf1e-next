@@ -7,7 +7,8 @@ name: Trance of Three
 system:
   abilityType: su
   actions:
-    - _id: imkv4vnv2oqc47sf
+    imkv4vnv2oqc47sf:
+      _id: imkv4vnv2oqc47sf
       activation:
         type: swift
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
       uses:

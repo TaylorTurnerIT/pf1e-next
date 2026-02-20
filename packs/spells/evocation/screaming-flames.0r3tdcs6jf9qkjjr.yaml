@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Screaming Flames
 system:
   actions:
-    - _id: tta4if3wqzg70jg8
+    tta4if3wqzg70jg8:
+      _id: tta4if3wqzg70jg8
       actionType: spellsave
       activation:
         type: standard
@@ -33,6 +34,7 @@ system:
       save:
         description: Reflex half and Will negates (see text)
         type: ref
+      sort: 0
   components:
     divineFocus: 2
     material: true

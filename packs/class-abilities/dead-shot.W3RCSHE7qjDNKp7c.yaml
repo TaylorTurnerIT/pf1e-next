@@ -7,13 +7,15 @@ name: Dead Shot
 system:
   abilityType: ex
   actions:
-    - _id: UnDW7W7AromBUkU6
+    UnDW7W7AromBUkU6:
+      _id: UnDW7W7AromBUkU6
       activation:
         type: full
         unchained:
           cost: 3
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Gunslinger

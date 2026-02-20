@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/sanpkhang.png
 name: Sanpkhang
 system:
   actions:
-    - _id: u4ot9xgo5ikozzsi
+    u4ot9xgo5ikozzsi:
+      _id: u4ot9xgo5ikozzsi
       ability:
         attack: _default
         critMult: 2
@@ -32,6 +33,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Sanpkhang
   description:

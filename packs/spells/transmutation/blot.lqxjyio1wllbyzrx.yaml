@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Blot
 system:
   actions:
-    - _id: 153uaprxcwgws1gt
+    153uaprxcwgws1gt:
+      _id: 153uaprxcwgws1gt
       actionType: spellsave
       activation:
         type: standard
@@ -27,6 +28,7 @@ system:
       save:
         description: Will negates (object)
         type: will
+      sort: 0
   components:
     material: true
     somatic: true

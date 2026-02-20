@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Quintessence
 system:
   actions:
-    - _id: ae6yhh5pzgpa4xx2
+    ae6yhh5pzgpa4xx2:
+      _id: ae6yhh5pzgpa4xx2
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         description: Will negates and Will disbelief; see text
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature or object touched
   components:

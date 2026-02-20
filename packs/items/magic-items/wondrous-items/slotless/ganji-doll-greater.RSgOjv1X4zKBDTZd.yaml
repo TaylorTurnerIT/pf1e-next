@@ -7,20 +7,43 @@ img: icons/commodities/treasure/doll-voodoo.webp
 name: Ganji Doll, Greater
 system:
   actions:
-    - _id: xRJkac9rwq11WA4z
-      actionType: save
+    BzP0CcWuHVbyNf0P:
+      _id: BzP0CcWuHVbyNf0P
+      actionType: spellsave
       activation:
         type: standard
         unchained:
           type: nonaction
-      name: Blind
+      name: Suggestion
       save:
         dc: '16'
         description: Will negates
         type: will
+      sort: 400000
       target:
         value: Bound target
-    - _id: i8qQRqci4HZyTtwf
+    U9GinhWHcue5SHfk:
+      _id: U9GinhWHcue5SHfk
+      activation:
+        type: standard
+        unchained:
+          type: nonaction
+      name: Touch Spell
+      sort: 200000
+      target:
+        value: Bound target
+    d5w8tF6v6rnSZELQ:
+      _id: d5w8tF6v6rnSZELQ
+      activation:
+        type: standard
+        unchained:
+          type: nonaction
+      name: Locate Creature
+      sort: 300000
+      target:
+        value: Bound target
+    i8qQRqci4HZyTtwf:
+      _id: i8qQRqci4HZyTtwf
       actionType: save
       activation:
         type: standard
@@ -34,35 +57,22 @@ system:
         dc: '16'
         description: Fortitude halves
         type: fort
+      sort: 100000
       target:
         value: Bound target
-    - _id: U9GinhWHcue5SHfk
+    xRJkac9rwq11WA4z:
+      _id: xRJkac9rwq11WA4z
+      actionType: save
       activation:
         type: standard
         unchained:
           type: nonaction
-      name: Touch Spell
-      target:
-        value: Bound target
-    - _id: d5w8tF6v6rnSZELQ
-      activation:
-        type: standard
-        unchained:
-          type: nonaction
-      name: Locate Creature
-      target:
-        value: Bound target
-    - _id: BzP0CcWuHVbyNf0P
-      actionType: spellsave
-      activation:
-        type: standard
-        unchained:
-          type: nonaction
-      name: Suggestion
+      name: Blind
       save:
         dc: '16'
         description: Will negates
         type: will
+      sort: 0
       target:
         value: Bound target
   aura:

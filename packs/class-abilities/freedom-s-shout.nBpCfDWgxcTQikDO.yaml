@@ -7,7 +7,8 @@ name: Freedom's Shout
 system:
   abilityType: su
   actions:
-    - _id: 3eq257gliyi93zyq
+    3eq257gliyi93zyq:
+      _id: 3eq257gliyi93zyq
       activation:
         type: swift
         unchained:
@@ -19,6 +20,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: allies
   associations:

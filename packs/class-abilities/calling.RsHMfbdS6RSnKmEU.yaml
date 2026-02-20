@@ -7,7 +7,8 @@ name: Calling
 system:
   abilityType: ex
   actions:
-    - _id: 25r6wzukipw8v8xg
+    25r6wzukipw8v8xg:
+      _id: 25r6wzukipw8v8xg
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use on ability check
       range:
         units: personal
+      sort: 0
       target:
         value: self
       uses:
@@ -26,45 +28,8 @@ system:
           maxFormula: '1'
           per: day
           value: 1
-    - _id: Y8FDjlLY9JXeealt
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      duration:
-        units: minute
-        value: '1'
-      name: Use on attack roll
-      range:
-        units: personal
-      target:
-        value: self
-      uses:
-        self:
-          maxFormula: '1'
-          per: day
-          value: 1
-    - _id: r3ECrMYDmtymuKnS
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      duration:
-        units: minute
-        value: '1'
-      name: Use on saving throw
-      range:
-        units: personal
-      target:
-        value: self
-      uses:
-        self:
-          maxFormula: '1'
-          per: day
-          value: 1
-    - _id: CT76IrcglnnoqUDp
+    CT76IrcglnnoqUDp:
+      _id: CT76IrcglnnoqUDp
       activation:
         type: standard
         unchained:
@@ -76,6 +41,49 @@ system:
       name: Use on skill check
       range:
         units: personal
+      sort: 300000
+      target:
+        value: self
+      uses:
+        self:
+          maxFormula: '1'
+          per: day
+          value: 1
+    Y8FDjlLY9JXeealt:
+      _id: Y8FDjlLY9JXeealt
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: minute
+        value: '1'
+      name: Use on attack roll
+      range:
+        units: personal
+      sort: 100000
+      target:
+        value: self
+      uses:
+        self:
+          maxFormula: '1'
+          per: day
+          value: 1
+    r3ECrMYDmtymuKnS:
+      _id: r3ECrMYDmtymuKnS
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: minute
+        value: '1'
+      name: Use on saving throw
+      range:
+        units: personal
+      sort: 200000
       target:
         value: self
       uses:

@@ -7,7 +7,8 @@ img: icons/equipment/neck/necklace-eye-orange.webp
 name: Curse Item
 system:
   actions:
-    - _id: e1a7guyrtllfwo9p
+    e1a7guyrtllfwo9p:
+      _id: e1a7guyrtllfwo9p
       actionType: spellsave
       activation:
         type: minute
@@ -21,6 +22,7 @@ system:
       save:
         description: Will negates (object)
         type: will
+      sort: 0
       target:
         value: object touched
   components:

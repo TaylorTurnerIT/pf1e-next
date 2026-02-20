@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Strand of the Tangled Knot
 system:
   actions:
-    - _id: dtzm1qkcff9jyji2
+    dtzm1qkcff9jyji2:
+      _id: dtzm1qkcff9jyji2
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

@@ -7,21 +7,8 @@ img: icons/magic/fire/flame-burning-hand-orange.webp
 name: Produce Flame
 system:
   actions:
-    - _id: m67221q25eruums8
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      duration:
-        units: minute
-        value: '@cl'
-      effect: flame in your palm
-      name: Use
-      range:
-        units: ft
-        value: '0'
-    - _id: 2TkstciMEkUAQi4u
+    2TkstciMEkUAQi4u:
+      _id: 2TkstciMEkUAQi4u
       ability:
         attack: dex
         critMult: 2
@@ -40,11 +27,29 @@ system:
       range:
         units: ft
         value: '120'
+      sort: 100000
       touch: true
       uses:
         cost: '0'
         spellPointCost: '0'
-    - _id: nBZ475gd3ehmtQna
+    m67221q25eruums8:
+      _id: m67221q25eruums8
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: minute
+        value: '@cl'
+      effect: flame in your palm
+      name: Use
+      range:
+        units: ft
+        value: '0'
+      sort: 0
+    nBZ475gd3ehmtQna:
+      _id: nBZ475gd3ehmtQna
       ability:
         attack: dex
         critMult: 2
@@ -60,6 +65,7 @@ system:
             types:
               - fire
       name: Melee
+      sort: 200000
       touch: true
       uses:
         cost: '0'

@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Hairline Fractures
 system:
   actions:
-    - _id: sd7bnivhzyoulgqt
+    sd7bnivhzyoulgqt:
+      _id: sd7bnivhzyoulgqt
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Fortitude negates (object)
         type: fort
+      sort: 0
       target:
         value: 5-foot-square section of stone or a creature with the  earth subtype
   components:

@@ -7,13 +7,15 @@ name: Chant
 system:
   abilityType: su
   actions:
-    - _id: 72x3rvyktv7xmhgn
+    72x3rvyktv7xmhgn:
+      _id: 72x3rvyktv7xmhgn
       activation:
         type: move
         unchained:
           type: action
       img: systems/pf1/icons/skills/violet_02.jpg
       name: Use
+      sort: 0
   associations:
     classes:
       - Shaman

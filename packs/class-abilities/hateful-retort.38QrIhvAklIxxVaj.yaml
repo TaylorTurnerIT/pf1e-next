@@ -7,12 +7,14 @@ name: Hateful Retort
 system:
   abilityType: ex
   actions:
-    - _id: y0tgk9i7dtpu4z5u
+    y0tgk9i7dtpu4z5u:
+      _id: y0tgk9i7dtpu4z5u
       activation:
         type: immediate
         unchained:
           type: reaction
       name: Use
+      sort: 0
   associations:
     classes:
       - Inquisitor

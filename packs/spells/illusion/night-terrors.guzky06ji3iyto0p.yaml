@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Night Terrors
 system:
   actions:
-    - _id: 59q0tu5xkz64enc8
+    59q0tu5xkz64enc8:
+      _id: 59q0tu5xkz64enc8
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: intelligent creature touched
   components:

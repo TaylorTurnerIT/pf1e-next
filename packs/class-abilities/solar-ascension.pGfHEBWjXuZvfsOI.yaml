@@ -7,7 +7,8 @@ name: Solar Ascension
 system:
   abilityType: su
   actions:
-    - _id: oh0xsf998ijyveib
+    oh0xsf998ijyveib:
+      _id: oh0xsf998ijyveib
       activation:
         type: full
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

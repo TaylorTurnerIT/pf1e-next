@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Hallucinogenic Smoke
 system:
   actions:
-    - _id: dix1qz55mgcs3jzo
+    dix1qz55mgcs3jzo:
+      _id: dix1qz55mgcs3jzo
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Fortitude partial
         type: fort
+      sort: 0
       target:
         value: you
   components:

@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Blast Barrier
 system:
   actions:
-    - _id: 058sib0jo7n60nzi
+    058sib0jo7n60nzi:
+      _id: 058sib0jo7n60nzi
       activation:
         type: standard
         unchained:
@@ -23,7 +24,9 @@ system:
         units: close
       save:
         description: Reflex half (see below)
-    - _id: YYhdZhvUaDNj67lp
+      sort: 0
+    YYhdZhvUaDNj67lp:
+      _id: YYhdZhvUaDNj67lp
       actionType: spellsave
       activation:
         type: nonaction
@@ -47,6 +50,7 @@ system:
       save:
         description: Reflex half (see below)
         type: ref
+      sort: 100000
       uses:
         cost: '0'
         spellPointCost: '0'

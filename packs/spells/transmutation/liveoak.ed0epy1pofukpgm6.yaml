@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Liveoak
 system:
   actions:
-    - _id: 10pdpd1f109r0r1a
+    10pdpd1f109r0r1a:
+      _id: 10pdpd1f109r0r1a
       activation:
         cost: 10
         type: minute
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: tree touched
   components:

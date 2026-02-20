@@ -7,7 +7,8 @@ name: Back to the Grave (Blessing)
 system:
   abilityType: su
   actions:
-    - _id: yc8nletm3zevbwrw
+    yc8nletm3zevbwrw:
+      _id: yc8nletm3zevbwrw
       activation:
         type: swift
         unchained:
@@ -15,6 +16,7 @@ system:
       duration:
         units: inst
       name: Use
+      sort: 0
   associations:
     classes:
       - Warpriest

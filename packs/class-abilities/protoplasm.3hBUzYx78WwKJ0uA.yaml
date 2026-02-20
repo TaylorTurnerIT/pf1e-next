@@ -7,7 +7,8 @@ name: Protoplasm
 system:
   abilityType: sp
   actions:
-    - _id: 1qpmigmqn07ccnzq
+    1qpmigmqn07ccnzq:
+      _id: 1qpmigmqn07ccnzq
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       range:
         units: spec
         value: '30'
+      sort: 0
       target:
         value: one creature
   associations:

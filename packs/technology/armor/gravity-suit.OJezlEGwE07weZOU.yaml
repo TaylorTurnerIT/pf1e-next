@@ -7,12 +7,14 @@ img: icons/equipment/chest/breastplate-gorget-steel.webp
 name: Gravity suit
 system:
   actions:
-    - _id: v4164930plnms3vr
+    v4164930plnms3vr:
+      _id: v4164930plnms3vr
       activation:
         type: passive
         unchained:
           type: passive
       name: Use
+      sort: 0
   armor:
     dex: 8
   description:

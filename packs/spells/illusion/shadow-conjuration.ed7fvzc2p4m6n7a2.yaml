@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Shadow Conjuration
 system:
   actions:
-    - _id: mj8er3xpl4km4fk7
+    mj8er3xpl4km4fk7:
+      _id: mj8er3xpl4km4fk7
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will disbelief (if interacted with); varies; see text
         type: will
+      sort: 0
   components:
     somatic: true
     verbal: true

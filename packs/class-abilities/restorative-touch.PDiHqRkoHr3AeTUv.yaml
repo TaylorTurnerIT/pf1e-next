@@ -7,7 +7,8 @@ name: Restorative Touch
 system:
   abilityType: su
   actions:
-    - _id: j0jdzjljl3cjhlbt
+    j0jdzjljl3cjhlbt:
+      _id: j0jdzjljl3cjhlbt
       activation:
         type: standard
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
   associations:

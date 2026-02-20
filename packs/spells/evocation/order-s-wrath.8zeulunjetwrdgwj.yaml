@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Order's Wrath
 system:
   actions:
-    - _id: 29yy3sh3omhr3r7a
+    29yy3sh3omhr3r7a:
+      _id: 29yy3sh3omhr3r7a
       actionType: spellsave
       activation:
         type: standard
@@ -38,7 +39,9 @@ system:
       save:
         description: Will partial; see text
         type: will
-    - _id: VeCne8z1D1l9S1kn
+      sort: 0
+    VeCne8z1D1l9S1kn:
+      _id: VeCne8z1D1l9S1kn
       actionType: spellsave
       activation:
         type: nonaction
@@ -59,6 +62,7 @@ system:
       save:
         description: Will partial; see text
         type: will
+      sort: 100000
       uses:
         cost: '0'
         spellPointCost: '0'

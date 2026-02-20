@@ -7,7 +7,8 @@ img: icons/sundries/misc/lock-open-yellow.webp
 name: Knock
 system:
   actions:
-    - _id: 22583hgjghndqkrm
+    22583hgjghndqkrm:
+      _id: 22583hgjghndqkrm
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: medium
+      sort: 0
       target:
         value: one door, box, or chest with an area of up to 10 sq. ft./level
   clCheck: true

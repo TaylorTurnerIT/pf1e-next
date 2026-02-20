@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Source Severance
 system:
   actions:
-    - _id: jnir29m84kqbwj6x
+    jnir29m84kqbwj6x:
+      _id: jnir29m84kqbwj6x
       activation:
         type: standard
         unchained:
@@ -29,6 +30,7 @@ system:
       range:
         units: ft
         value: '5'
+      sort: 0
   components:
     material: true
     somatic: true

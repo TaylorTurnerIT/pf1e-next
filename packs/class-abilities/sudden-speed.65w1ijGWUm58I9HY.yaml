@@ -7,7 +7,8 @@ name: Sudden Speed
 system:
   abilityType: sp
   actions:
-    - _id: wknl5n589cmf177j
+    wknl5n589cmf177j:
+      _id: wknl5n589cmf177j
       activation:
         type: swift
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

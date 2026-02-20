@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Contingent Action
 system:
   actions:
-    - _id: yi77nxmqt2s9n7oc
+    yi77nxmqt2s9n7oc:
+      _id: yi77nxmqt2s9n7oc
       actionType: spellsave
       activation:
         type: minute
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: one willing creature
   components:

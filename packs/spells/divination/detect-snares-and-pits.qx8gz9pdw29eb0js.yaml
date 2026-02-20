@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
 name: Detect Snares and Pits
 system:
   actions:
-    - _id: vxynoeenszwmhslr
+    vxynoeenszwmhslr:
+      _id: vxynoeenszwmhslr
       activation:
         type: standard
         unchained:
@@ -29,6 +30,7 @@ system:
       range:
         units: ft
         value: '60'
+      sort: 0
   components:
     somatic: true
     verbal: true

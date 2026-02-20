@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Necrostasis
 system:
   actions:
-    - _id: ht2jt79q1gauvt8j
+    ht2jt79q1gauvt8j:
+      _id: ht2jt79q1gauvt8j
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one undead creature
   components:

@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Phasic Challenge
 system:
   actions:
-    - _id: zaz1x5tbxcp7xuwv
+    zaz1x5tbxcp7xuwv:
+      _id: zaz1x5tbxcp7xuwv
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates (see below)
         type: will
+      sort: 0
       target:
         value: two creatures within 60 feet of one another; see text
   components:

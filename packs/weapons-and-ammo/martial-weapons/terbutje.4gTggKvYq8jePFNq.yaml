@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/terbutje.PNG
 name: Terbutje
 system:
   actions:
-    - _id: tvfz4fpyt5u9goze
+    tvfz4fpyt5u9goze:
+      _id: tvfz4fpyt5u9goze
       ability:
         attack: _default
         critMult: 2
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Terbutje
   description:

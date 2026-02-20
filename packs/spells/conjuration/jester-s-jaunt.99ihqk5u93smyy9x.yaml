@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Jester's Jaunt
 system:
   actions:
-    - _id: x1xzeh1pmqifhlfe
+    x1xzeh1pmqifhlfe:
+      _id: x1xzeh1pmqifhlfe
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one living creature
   components:

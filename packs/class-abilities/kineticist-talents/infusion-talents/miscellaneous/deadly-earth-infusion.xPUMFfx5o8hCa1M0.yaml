@@ -8,7 +8,8 @@ name: Deadly Earth Infusion
 system:
   abilityType: su
   actions:
-    - _id: nfHBIgFLwUUPtY6L
+    nfHBIgFLwUUPtY6L:
+      _id: nfHBIgFLwUUPtY6L
       activation:
         type: nonaction
         unchained:
@@ -20,6 +21,7 @@ system:
       range:
         units: ft
         value: '120'
+      sort: 0
       uses:
         cost: '4'
   associations:

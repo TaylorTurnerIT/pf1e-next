@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Forced Quiet
 system:
   actions:
-    - _id: ex4tojp9j2h1q5jb
+    ex4tojp9j2h1q5jb:
+      _id: ex4tojp9j2h1q5jb
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

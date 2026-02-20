@@ -7,7 +7,8 @@ name: Protective Luck
 system:
   abilityType: su
   actions:
-    - _id: 0qhc085g9naj8dbj
+    0qhc085g9naj8dbj:
+      _id: 0qhc085g9naj8dbj
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: one creature
   associations:

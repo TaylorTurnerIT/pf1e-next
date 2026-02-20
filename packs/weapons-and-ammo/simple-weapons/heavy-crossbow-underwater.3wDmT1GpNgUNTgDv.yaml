@@ -7,33 +7,8 @@ img: systems/pf1/icons/items/weapons/crossbow-heavy.PNG
 name: Heavy Crossbow (Underwater)
 system:
   actions:
-    - _id: wdwvquezmqnpv9fh
-      ability:
-        attack: _default
-        critMult: 2
-        critRange: 19
-      actionType: rwak
-      activation:
-        type: attack
-        unchained:
-          type: attack
-      ammo:
-        type: bolt
-      damage:
-        parts:
-          - formula: sizeRoll(1, 10, @size)
-            types:
-              - piercing
-      duration:
-        units: inst
-      extraAttacks:
-        type: standard
-      name: Attack
-      range:
-        maxIncrements: 10
-        units: ft
-        value: '120'
-    - _id: 0C8iq73EFcI9MiGm
+    0C8iq73EFcI9MiGm:
+      _id: 0C8iq73EFcI9MiGm
       ability:
         attack: _default
         critMult: 2
@@ -59,6 +34,35 @@ system:
         maxIncrements: 10
         units: ft
         value: '20'
+      sort: 100000
+    wdwvquezmqnpv9fh:
+      _id: wdwvquezmqnpv9fh
+      ability:
+        attack: _default
+        critMult: 2
+        critRange: 19
+      actionType: rwak
+      activation:
+        type: attack
+        unchained:
+          type: attack
+      ammo:
+        type: bolt
+      damage:
+        parts:
+          - formula: sizeRoll(1, 10, @size)
+            types:
+              - piercing
+      duration:
+        units: inst
+      extraAttacks:
+        type: standard
+      name: Attack
+      range:
+        maxIncrements: 10
+        units: ft
+        value: '120'
+      sort: 0
   ammo:
     type: bolt
   baseTypes:

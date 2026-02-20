@@ -7,7 +7,8 @@ img: icons/weapons/polearms/trident-silver-red.webp
 name: Tiger Fork
 system:
   actions:
-    - _id: vufyk7b4n6lem5vc
+    vufyk7b4n6lem5vc:
+      _id: vufyk7b4n6lem5vc
       ability:
         attack: _default
         critMult: 2
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Tiger Fork
   description:

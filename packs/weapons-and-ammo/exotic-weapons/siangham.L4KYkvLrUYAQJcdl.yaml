@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/siangham.PNG
 name: Siangham
 system:
   actions:
-    - _id: 4sn521gugvwnyf5i
+    4sn521gugvwnyf5i:
+      _id: 4sn521gugvwnyf5i
       ability:
         attack: _default
         critMult: 2
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Siangham
   description:

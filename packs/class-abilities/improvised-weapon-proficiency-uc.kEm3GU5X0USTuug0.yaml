@@ -7,12 +7,14 @@ name: Improvised Weapon Proficiency (UC)
 system:
   abilityType: ex
   actions:
-    - _id: 4u108pz929b0klu7
+    4u108pz929b0klu7:
+      _id: 4u108pz929b0klu7
       activation:
         type: swift
         unchained:
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Monk (Unchained)

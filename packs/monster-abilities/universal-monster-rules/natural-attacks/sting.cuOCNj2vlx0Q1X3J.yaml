@@ -7,7 +7,8 @@ img: icons/commodities/biological/stinger-insect-grey.webp
 name: Sting
 system:
   actions:
-    - _id: z4v148zqm8otbmnh
+    z4v148zqm8otbmnh:
+      _id: z4v148zqm8otbmnh
       ability:
         attack: str
         critMult: 2
@@ -27,6 +28,7 @@ system:
       name: Attack
       range:
         units: melee
+      sort: 0
       tag: sting
   baseTypes:
     - Sting

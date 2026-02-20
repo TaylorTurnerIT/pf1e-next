@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Consecrate
 system:
   actions:
-    - _id: b436zf07mf47t7li
+    b436zf07mf47t7li:
+      _id: b436zf07mf47t7li
       activation:
         type: standard
         unchained:
@@ -26,6 +27,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     divineFocus: 1
     material: true

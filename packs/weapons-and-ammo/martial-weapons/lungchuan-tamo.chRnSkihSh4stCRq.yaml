@@ -7,7 +7,8 @@ img: icons/weapons/thrown/dagger-simple.webp
 name: Lungchuan Tamo
 system:
   actions:
-    - _id: s51yfrw3xzdlsdew
+    s51yfrw3xzdlsdew:
+      _id: s51yfrw3xzdlsdew
       ability:
         attack: _default
         critMult: 2
@@ -32,6 +33,7 @@ system:
       range:
         units: melee
         value: '10'
+      sort: 0
   baseTypes:
     - Lungchuan Tamo
   description:

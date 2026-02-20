@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Creeping Ice
 system:
   actions:
-    - _id: riwfnstyy4faw6g1
+    riwfnstyy4faw6g1:
+      _id: riwfnstyy4faw6g1
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Reflex negates (see text)
         type: ref
+      sort: 0
   components:
     somatic: true
     verbal: true

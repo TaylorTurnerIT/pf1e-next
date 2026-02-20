@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/axe-hooked.PNG
 name: Hooked Axe
 system:
   actions:
-    - _id: 384ew5nhj9a8fw7d
+    384ew5nhj9a8fw7d:
+      _id: 384ew5nhj9a8fw7d
       ability:
         attack: _default
         critMult: 3
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Hooked Axe
   description:

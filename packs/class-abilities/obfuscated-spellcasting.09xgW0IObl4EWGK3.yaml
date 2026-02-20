@@ -7,12 +7,14 @@ name: Obfuscated Spellcasting
 system:
   abilityType: su
   actions:
-    - _id: t260smrlrzog8bdu
+    t260smrlrzog8bdu:
+      _id: t260smrlrzog8bdu
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Arcanist

@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Arboreal Hammer
 system:
   actions:
-    - _id: 1q1yxqjekw9eg5gg
+    1q1yxqjekw9eg5gg:
+      _id: 1q1yxqjekw9eg5gg
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: medium
+      sort: 0
       target:
         value: one Huge or larger tree
   components:

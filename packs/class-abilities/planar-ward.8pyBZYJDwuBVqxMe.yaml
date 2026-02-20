@@ -7,13 +7,15 @@ name: Planar Ward
 system:
   abilityType: sp
   actions:
-    - _id: mwxhsunscqyxti2n
+    mwxhsunscqyxti2n:
+      _id: mwxhsunscqyxti2n
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
       name: Use
+      sort: 0
       uses:
         cost: '2'
   associations:

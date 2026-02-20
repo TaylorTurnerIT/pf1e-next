@@ -7,7 +7,8 @@ img: icons/weapons/thrown/bomb-fuse-black-pink.webp
 name: Grenade (bio grenade)
 system:
   actions:
-    - _id: NH0GY33kOgRQbBwq
+    NH0GY33kOgRQbBwq:
+      _id: NH0GY33kOgRQbBwq
       activation:
         type: free
         unchained:
@@ -15,12 +16,14 @@ system:
       duration:
         units: inst
       name: Prime
+      sort: 0
       uses:
         cost: '0'
         self:
           per: single
           value: 1
-    - _id: eBrS7OmyLK3V9XC4
+    eBrS7OmyLK3V9XC4:
+      _id: eBrS7OmyLK3V9XC4
       ability:
         attack: _default
         critMult: 2
@@ -37,7 +40,9 @@ system:
         maxIncrements: 5
         units: ft
         value: '10'
-    - _id: p1eu1hfdllxowiq7
+      sort: 100000
+    p1eu1hfdllxowiq7:
+      _id: p1eu1hfdllxowiq7
       activation:
         type: nonaction
         unchained:
@@ -58,6 +63,7 @@ system:
         dc: '15'
         description: Fortitude negates
         type: fort
+      sort: 200000
       splash: true
       uses:
         cost: '0'

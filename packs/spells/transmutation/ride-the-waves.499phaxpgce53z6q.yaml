@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Ride The Waves
 system:
   actions:
-    - _id: 03bxvc2sdklp47jd
+    03bxvc2sdklp47jd:
+      _id: 03bxvc2sdklp47jd
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature touched
   components:

@@ -7,12 +7,14 @@ name: Cheat Death
 system:
   abilityType: ex
   actions:
-    - _id: V2apRS56LvQu7xPK
+    V2apRS56LvQu7xPK:
+      _id: V2apRS56LvQu7xPK
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Use
+      sort: 0
   associations:
     classes:
       - Gunslinger

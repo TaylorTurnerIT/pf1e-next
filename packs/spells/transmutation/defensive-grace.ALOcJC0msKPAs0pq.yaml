@@ -7,7 +7,8 @@ img: icons/magic/defensive/barrier-shield-dome-deflect-blue.webp
 name: Defensive Grace
 system:
   actions:
-    - _id: 9oc4cw505idwq74a
+    9oc4cw505idwq74a:
+      _id: 9oc4cw505idwq74a
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Speak Local Language
 system:
   actions:
-    - _id: ftip6c2p4qu6b1a1
+    ftip6c2p4qu6b1a1:
+      _id: ftip6c2p4qu6b1a1
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature touched
   components:

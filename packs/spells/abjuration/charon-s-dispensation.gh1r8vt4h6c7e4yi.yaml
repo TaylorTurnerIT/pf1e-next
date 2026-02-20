@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Charon's Dispensation
 system:
   actions:
-    - _id: iusnm4404c9sl9go
+    iusnm4404c9sl9go:
+      _id: iusnm4404c9sl9go
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: one creature/level
   components:

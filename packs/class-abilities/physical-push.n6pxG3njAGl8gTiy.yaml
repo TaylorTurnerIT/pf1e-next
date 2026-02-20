@@ -7,7 +7,8 @@ name: Physical Push
 system:
   abilityType: su
   actions:
-    - _id: kmbn36qme8m6icfc
+    kmbn36qme8m6icfc:
+      _id: kmbn36qme8m6icfc
       activation:
         type: free
         unchained:
@@ -17,6 +18,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

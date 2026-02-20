@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/nunchaku.png
 name: Nunchaku
 system:
   actions:
-    - _id: q04ap8ecitbbnlwx
+    q04ap8ecitbbnlwx:
+      _id: q04ap8ecitbbnlwx
       ability:
         attack: _default
         critMult: 2
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Nunchaku
   description:

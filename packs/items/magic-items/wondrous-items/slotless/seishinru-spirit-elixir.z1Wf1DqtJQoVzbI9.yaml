@@ -7,7 +7,8 @@ img: icons/consumables/potions/potion-bottle-stopped-labeled-red.webp
 name: Seishinru, Spirit Elixir
 system:
   actions:
-    - _id: yAE9WywRt2I8sfFC
+    yAE9WywRt2I8sfFC:
+      _id: yAE9WywRt2I8sfFC
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Drink
       range:
         units: personal
+      sort: 0
   aura:
     school: evo
   cl: 10

@@ -7,7 +7,65 @@ img: icons/magic/symbols/elements-air-earth-fire-water.webp
 name: Elemental Assessor
 system:
   actions:
-    - _id: taraohmdtl3korrg
+    TxDJnPdX2kTNT0a9:
+      _id: TxDJnPdX2kTNT0a9
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      damage:
+        parts:
+          - formula: 4d6
+            types:
+              - fire
+      duration:
+        units: inst
+      img: icons/magic/fire/flame-burning-creature-skeleton.webp
+      name: Continuous Fire Damage
+      sort: 400000
+      uses:
+        cost: '0'
+        spellPointCost: '0'
+    dDHTpkOQgrL4Rb75:
+      _id: dDHTpkOQgrL4Rb75
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      damage:
+        parts:
+          - formula: 4d6
+            types:
+              - electric
+      duration:
+        units: inst
+      img: icons/magic/lightning/bolt-strike-creature-pink.webp
+      name: Continuous Electricity Damage
+      sort: 300000
+      uses:
+        cost: '0'
+        spellPointCost: '0'
+    djIsLwgPvHAkamaN:
+      _id: djIsLwgPvHAkamaN
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      damage:
+        parts:
+          - formula: 4d6
+            types:
+              - cold
+      duration:
+        units: inst
+      img: icons/magic/water/strike-ice-blade-axe.webp
+      name: Continuous Cold Damage
+      sort: 200000
+      uses:
+        cost: '0'
+        spellPointCost: '0'
+    taraohmdtl3korrg:
+      _id: taraohmdtl3korrg
       ability:
         attack: _default
         critMult: 2
@@ -39,8 +97,10 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       touch: true
-    - _id: th2eHP6eIHqoaBvm
+    th2eHP6eIHqoaBvm:
+      _id: th2eHP6eIHqoaBvm
       activation:
         type: nonaction
         unchained:
@@ -54,57 +114,7 @@ system:
         units: inst
       img: icons/magic/acid/dissolve-vomit-green-brown.webp
       name: Continuous Acid Damage
-      uses:
-        cost: '0'
-        spellPointCost: '0'
-    - _id: djIsLwgPvHAkamaN
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      damage:
-        parts:
-          - formula: 4d6
-            types:
-              - cold
-      duration:
-        units: inst
-      img: icons/magic/water/strike-ice-blade-axe.webp
-      name: Continuous Cold Damage
-      uses:
-        cost: '0'
-        spellPointCost: '0'
-    - _id: dDHTpkOQgrL4Rb75
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      damage:
-        parts:
-          - formula: 4d6
-            types:
-              - electric
-      duration:
-        units: inst
-      img: icons/magic/lightning/bolt-strike-creature-pink.webp
-      name: Continuous Electricity Damage
-      uses:
-        cost: '0'
-        spellPointCost: '0'
-    - _id: TxDJnPdX2kTNT0a9
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      damage:
-        parts:
-          - formula: 4d6
-            types:
-              - fire
-      duration:
-        units: inst
-      img: icons/magic/fire/flame-burning-creature-skeleton.webp
-      name: Continuous Fire Damage
+      sort: 100000
       uses:
         cost: '0'
         spellPointCost: '0'

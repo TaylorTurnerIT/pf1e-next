@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Damnation
 system:
   actions:
-    - _id: 61j0u8gxu2u269vk
+    61j0u8gxu2u269vk:
+      _id: 61j0u8gxu2u269vk
       actionType: spellsave
       activation:
         type: standard
@@ -27,6 +28,7 @@ system:
       save:
         description: Will half
         type: will
+      sort: 0
   components:
     divineFocus: 2
     material: true

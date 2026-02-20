@@ -7,7 +7,20 @@ img: icons/commodities/tech/sensor-yellow.webp
 name: Power Relay
 system:
   actions:
-    - _id: xzocdkwci3rzops0
+    YUpVnx3TEdcMh4wU:
+      _id: YUpVnx3TEdcMh4wU
+      activation:
+        type: minute
+        unchained:
+          type: minute
+      duration:
+        units: inst
+      name: Link to target
+      sort: 100000
+      uses:
+        cost: '10'
+    xzocdkwci3rzops0:
+      _id: xzocdkwci3rzops0
       activation:
         type: full
         unchained:
@@ -16,16 +29,7 @@ system:
       duration:
         units: inst
       name: Activate
-      uses:
-        cost: '10'
-    - _id: YUpVnx3TEdcMh4wU
-      activation:
-        type: minute
-        unchained:
-          type: minute
-      duration:
-        units: inst
-      name: Link to target
+      sort: 0
       uses:
         cost: '10'
   artifact: true

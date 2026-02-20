@@ -7,12 +7,14 @@ img: icons/equipment/neck/pendant-rough-gold-purple.webp
 name: Talisman of Warrior's Courage, Lesser
 system:
   actions:
-    - _id: oAju6e66TStJBeOH
+    oAju6e66TStJBeOH:
+      _id: oAju6e66TStJBeOH
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Use
+      sort: 0
   aura:
     school: abj
   cl: 1

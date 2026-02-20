@@ -7,7 +7,24 @@ name: Blight
 system:
   abilityType: su
   actions:
-    - _id: cdh8ngzbslaxzs12
+    4qEeyEw6dhGtiOFS:
+      _id: 4qEeyEw6dhGtiOFS
+      activation:
+        type: round
+        unchained:
+          cost: 3
+          type: action
+      area: radius of 10 ft per level
+      duration:
+        units: seeText
+      name: Area
+      range:
+        units: touch
+      sort: 100000
+      target:
+        value: area
+    cdh8ngzbslaxzs12:
+      _id: cdh8ngzbslaxzs12
       ability:
         critMult: 2
         critRange: 20
@@ -24,23 +41,10 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Will negates
         type: will
+      sort: 0
       target:
         value: creature touched
       touch: true
-    - _id: 4qEeyEw6dhGtiOFS
-      activation:
-        type: round
-        unchained:
-          cost: 3
-          type: action
-      area: radius of 10 ft per level
-      duration:
-        units: seeText
-      name: Area
-      range:
-        units: touch
-      target:
-        value: area
   associations:
     classes:
       - Witch

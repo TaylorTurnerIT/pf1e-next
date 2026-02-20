@@ -7,7 +7,25 @@ img: systems/pf1/icons/items/weapons/scythe.PNG
 name: Dancing Wasp
 system:
   actions:
-    - _id: pzgrwl5y8to2k3i9
+    e3e7gT8Te1RV3fEv:
+      _id: e3e7gT8Te1RV3fEv
+      activation:
+        type: full
+        unchained:
+          cost: 3
+          type: action
+      duration:
+        units: seeText
+      img: icons/creatures/invertebrates/wasp-swarm-attack.webp
+      name: Summon Giant Wasp
+      sort: 200000
+      uses:
+        self:
+          maxFormula: '1'
+          per: day
+          value: 1
+    pzgrwl5y8to2k3i9:
+      _id: pzgrwl5y8to2k3i9
       ability:
         attack: _default
         critMult: 2
@@ -30,8 +48,22 @@ system:
       name: Attack (Slashing)
       range:
         units: melee
+      sort: 0
       tag: dancingWasp
-    - _id: v9EMbjtwbh1N4R9C
+    tJeiB4fQy8a58U5i:
+      _id: tJeiB4fQy8a58U5i
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: inst
+      img: icons/creatures/invertebrates/wasp-swarm-attack.webp
+      name: Twirl Weapon
+      sort: 300000
+    v9EMbjtwbh1N4R9C:
+      _id: v9EMbjtwbh1N4R9C
       ability:
         attack: _default
         critMult: 2
@@ -54,32 +86,8 @@ system:
       name: Attack (Bludgeoning)
       range:
         units: reach
+      sort: 100000
       tag: dancingWasp
-    - _id: e3e7gT8Te1RV3fEv
-      activation:
-        type: full
-        unchained:
-          cost: 3
-          type: action
-      duration:
-        units: seeText
-      img: icons/creatures/invertebrates/wasp-swarm-attack.webp
-      name: Summon Giant Wasp
-      uses:
-        self:
-          maxFormula: '1'
-          per: day
-          value: 1
-    - _id: tJeiB4fQy8a58U5i
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      duration:
-        units: inst
-      img: icons/creatures/invertebrates/wasp-swarm-attack.webp
-      name: Twirl Weapon
   aura:
     school: con
   baseTypes:

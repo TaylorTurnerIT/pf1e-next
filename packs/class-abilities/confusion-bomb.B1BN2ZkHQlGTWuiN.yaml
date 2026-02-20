@@ -7,7 +7,8 @@ name: Confusion Bomb
 system:
   abilityType: su
   actions:
-    - _id: DaQKWm6ld4YlJut8
+    DaQKWm6ld4YlJut8:
+      _id: DaQKWm6ld4YlJut8
       ability:
         attack: dex
         critMult: 2
@@ -46,9 +47,11 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex halves splash damage
         type: ref
+      sort: 0
       splash: true
       touch: true
-    - _id: iS5LmbTN9J8yzpao
+    iS5LmbTN9J8yzpao:
+      _id: iS5LmbTN9J8yzpao
       actionType: spellsave
       activation:
         type: nonaction
@@ -65,6 +68,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Will negates
         type: will
+      sort: 100000
       target:
         value: Creature directly hit
       uses:

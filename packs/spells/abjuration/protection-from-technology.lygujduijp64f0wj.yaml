@@ -7,7 +7,8 @@ img: icons/magic/symbols/cog-shield-white-blue.webp
 name: Protection from Technology
 system:
   actions:
-    - _id: bux558qbifootvzv
+    bux558qbifootvzv:
+      _id: bux558qbifootvzv
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         description: Will negates, see text
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature touched
   components:

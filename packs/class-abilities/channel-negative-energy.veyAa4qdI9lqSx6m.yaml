@@ -7,7 +7,8 @@ name: Channel Negative Energy
 system:
   abilityType: su
   actions:
-    - _id: 88fpcie6kdn01ln5
+    88fpcie6kdn01ln5:
+      _id: 88fpcie6kdn01ln5
       actionType: save
       activation:
         type: standard
@@ -36,11 +37,13 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
         description: Will halves damage
         type: will
+      sort: 0
       target:
         value: Living creatures
       uses:
         cost: '2'
-    - _id: LxtNP9UMpEO80Oq3
+    LxtNP9UMpEO80Oq3:
+      _id: LxtNP9UMpEO80Oq3
       actionType: heal
       activation:
         type: standard
@@ -66,6 +69,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 100000
       target:
         value: Undead
       uses:

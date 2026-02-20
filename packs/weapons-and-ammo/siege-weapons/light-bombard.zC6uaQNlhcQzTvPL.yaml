@@ -7,7 +7,8 @@ img: icons/weapons/artillery/cannon-engraved-gold.webp
 name: Light Bombard
 system:
   actions:
-    - _id: 5znf05hy4zclk5fv
+    5znf05hy4zclk5fv:
+      _id: 5znf05hy4zclk5fv
       ability:
         attack: _default
         critMult: 4
@@ -34,6 +35,7 @@ system:
         minValue: '50'
         units: ft
         value: '100'
+      sort: 0
   ammo:
     explode: 10
     misfire: 2

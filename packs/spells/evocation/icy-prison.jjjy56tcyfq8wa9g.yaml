@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Icy Prison
 system:
   actions:
-    - _id: 9xuiqjql56fiu3hn
+    9xuiqjql56fiu3hn:
+      _id: 9xuiqjql56fiu3hn
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Reflex partial
         type: ref
+      sort: 0
       target:
         value: one creature
   components:

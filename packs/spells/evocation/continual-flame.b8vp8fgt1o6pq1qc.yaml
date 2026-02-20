@@ -7,7 +7,8 @@ img: icons/magic/fire/flame-burning-fence.webp
 name: Continual Flame
 system:
   actions:
-    - _id: jafgv1kzroceabyc
+    jafgv1kzroceabyc:
+      _id: jafgv1kzroceabyc
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: object touched
   components:

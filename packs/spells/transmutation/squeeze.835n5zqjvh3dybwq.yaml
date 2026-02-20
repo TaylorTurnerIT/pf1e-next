@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Squeeze
 system:
   actions:
-    - _id: bmjj2vmeqdg9ytd0
+    bmjj2vmeqdg9ytd0:
+      _id: bmjj2vmeqdg9ytd0
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Fortitude negates
         harmless: true
         type: fort
+      sort: 0
       target:
         value: creature touched
   components:

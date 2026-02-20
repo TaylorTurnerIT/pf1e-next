@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Flash Forward
 system:
   actions:
-    - _id: 4pw5enyuaxt6em1h
+    4pw5enyuaxt6em1h:
+      _id: 4pw5enyuaxt6em1h
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: none
         harmless: true
+      sort: 0
       target:
         value: you
   components:

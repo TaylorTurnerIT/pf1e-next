@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/javelin.PNG
 name: Javelin
 system:
   actions:
-    - _id: dfbbk80dpzhq1zsa
+    dfbbk80dpzhq1zsa:
+      _id: dfbbk80dpzhq1zsa
       ability:
         attack: _default
         critMult: 2
@@ -31,7 +32,9 @@ system:
         maxIncrements: 5
         units: ft
         value: '30'
-    - _id: oqVpFgwEIvU3gmBb
+      sort: 0
+    oqVpFgwEIvU3gmBb:
+      _id: oqVpFgwEIvU3gmBb
       ability:
         attack: _default
         critMult: 2
@@ -59,6 +62,7 @@ system:
       name: Melee
       range:
         units: melee
+      sort: 100000
       uses:
         cost: '0'
   baseTypes:

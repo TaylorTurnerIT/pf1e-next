@@ -8,7 +8,8 @@ name: Fire Blast
 system:
   abilityType: sp
   actions:
-    - _id: IcxBiDiQNCohXWK3
+    IcxBiDiQNCohXWK3:
+      _id: IcxBiDiQNCohXWK3
       ability:
         attack: dex
         critMult: 2
@@ -42,6 +43,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       touch: true
       uses:
         cost: '0'

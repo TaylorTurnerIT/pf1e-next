@@ -7,7 +7,8 @@ img: icons/weapons/staves/staff-ornate-wood.webp
 name: Rod of Wonder
 system:
   actions:
-    - _id: tsYijcZv3WtTb7es
+    tsYijcZv3WtTb7es:
+      _id: tsYijcZv3WtTb7es
       activation:
         type: standard
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
   aura:
     school: enc
   cl: 10

@@ -7,28 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Glyph of Warding
 system:
   actions:
-    - _id: xito5776habiio2g
-      actionType: spellsave
-      activation:
-        cost: 10
-        type: minute
-        unchained:
-          cost: 10
-          type: minute
-      area: object touched or up to 5 sq. ft./level
-      duration:
-        dismiss: true
-        units: spec
-        value: permanent until discharged
-      name: Object touched
-      range:
-        units: touch
-      save:
-        description: see text
-        type: ref
-      target:
-        value: object touched or up to 5 sq. ft./level
-    - _id: bn57QDqSNo7g5780
+    bn57QDqSNo7g5780:
+      _id: bn57QDqSNo7g5780
       actionType: spellsave
       activation:
         cost: 10
@@ -50,6 +30,30 @@ system:
       save:
         description: see text
         type: ref
+      sort: 100000
+      target:
+        value: object touched or up to 5 sq. ft./level
+    xito5776habiio2g:
+      _id: xito5776habiio2g
+      actionType: spellsave
+      activation:
+        cost: 10
+        type: minute
+        unchained:
+          cost: 10
+          type: minute
+      area: object touched or up to 5 sq. ft./level
+      duration:
+        dismiss: true
+        units: spec
+        value: permanent until discharged
+      name: Object touched
+      range:
+        units: touch
+      save:
+        description: see text
+        type: ref
+      sort: 0
       target:
         value: object touched or up to 5 sq. ft./level
   components:

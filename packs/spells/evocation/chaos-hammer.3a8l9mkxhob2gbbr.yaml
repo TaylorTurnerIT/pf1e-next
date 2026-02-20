@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Chaos Hammer
 system:
   actions:
-    - _id: cpaelpoqvmhwivz8
+    cpaelpoqvmhwivz8:
+      _id: cpaelpoqvmhwivz8
       actionType: spellsave
       activation:
         type: standard
@@ -38,7 +39,9 @@ system:
       save:
         description: Will partial; see text
         type: will
-    - _id: tcvXuPnRQgboggNI
+      sort: 0
+    tcvXuPnRQgboggNI:
+      _id: tcvXuPnRQgboggNI
       actionType: spellsave
       activation:
         type: nonaction
@@ -59,6 +62,7 @@ system:
       save:
         description: Will partial; see text
         type: will
+      sort: 100000
       uses:
         cost: '0'
         spellPointCost: '0'

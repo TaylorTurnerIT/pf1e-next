@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Shadow Bomb Admixture
 system:
   actions:
-    - _id: mxc6sc0u6hd4e55e
+    mxc6sc0u6hd4e55e:
+      _id: mxc6sc0u6hd4e55e
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
         units: personal
       save:
         description: special, see below
+      sort: 0
       target:
         value: you
   components:

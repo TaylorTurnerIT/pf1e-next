@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Sculpt Simulacrum
 system:
   actions:
-    - _id: e183krzjhsk1cpoc
+    e183krzjhsk1cpoc:
+      _id: e183krzjhsk1cpoc
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: simulacrum touched
   components:

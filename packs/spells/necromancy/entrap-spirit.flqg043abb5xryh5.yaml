@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Entrap Spirit
 system:
   actions:
-    - _id: up8gvw1831eho8ki
+    up8gvw1831eho8ki:
+      _id: up8gvw1831eho8ki
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: incorporeal creature or haunt
   components:

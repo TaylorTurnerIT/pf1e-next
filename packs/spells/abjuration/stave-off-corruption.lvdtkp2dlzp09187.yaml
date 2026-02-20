@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Stave Off Corruption
 system:
   actions:
-    - _id: jr60wtomopfcyiw0
+    jr60wtomopfcyiw0:
+      _id: jr60wtomopfcyiw0
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: one creature
   components:

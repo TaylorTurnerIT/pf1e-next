@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Beacon of Luck
 system:
   actions:
-    - _id: 0r0pvv8j1ip0viqu
+    0r0pvv8j1ip0viqu:
+      _id: 0r0pvv8j1ip0viqu
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

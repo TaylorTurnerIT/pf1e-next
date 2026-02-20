@@ -7,7 +7,8 @@ name: Irresistible Demand
 system:
   abilityType: sp
   actions:
-    - _id: 1sqbjl6m0kfgtbuc
+    1sqbjl6m0kfgtbuc:
+      _id: 1sqbjl6m0kfgtbuc
       activation:
         type: standard
         unchained:
@@ -17,6 +18,7 @@ system:
         units: round
         value: '1'
       name: Use
+      sort: 0
   associations:
     classes:
       - Wizard

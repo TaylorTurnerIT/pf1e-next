@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Unadulterated Loathing
 system:
   actions:
-    - _id: 049e469f5t4s2j7a
+    049e469f5t4s2j7a:
+      _id: 049e469f5t4s2j7a
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

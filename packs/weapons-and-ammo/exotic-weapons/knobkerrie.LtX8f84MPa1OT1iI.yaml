@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/knobkerry.png
 name: Knobkerrie
 system:
   actions:
-    - _id: 8kkhy9x6f6hkf5k6
+    8kkhy9x6f6hkf5k6:
+      _id: 8kkhy9x6f6hkf5k6
       ability:
         attack: _default
         critMult: 2
@@ -31,9 +32,11 @@ system:
       range:
         units: melee
         value: '20'
+      sort: 0
       uses:
         cost: '0'
-    - _id: sLUIVTDAEDzCiHIc
+    sLUIVTDAEDzCiHIc:
+      _id: sLUIVTDAEDzCiHIc
       ability:
         attack: _default
         critMult: 2
@@ -56,6 +59,7 @@ system:
         maxIncrements: 5
         units: ft
         value: '20'
+      sort: 100000
   baseTypes:
     - Knobkerrie
   description:

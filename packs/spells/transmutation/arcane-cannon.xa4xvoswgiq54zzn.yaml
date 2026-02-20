@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Arcane Cannon
 system:
   actions:
-    - _id: uidhrqd6r1pnkhnk
+    uidhrqd6r1pnkhnk:
+      _id: uidhrqd6r1pnkhnk
       activation:
         type: round
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     focus: true
     somatic: true

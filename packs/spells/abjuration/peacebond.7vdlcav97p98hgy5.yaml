@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Peacebond
 system:
   actions:
-    - _id: txy9gjkjtycfhrl5
+    txy9gjkjtycfhrl5:
+      _id: txy9gjkjtycfhrl5
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates (object)
         type: will
+      sort: 0
       target:
         value: one sheathed or slung weapon
   components:

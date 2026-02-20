@@ -8,7 +8,8 @@ name: Burning Infusion
 system:
   abilityType: sp
   actions:
-    - _id: 8845kjl429ugqybq
+    8845kjl429ugqybq:
+      _id: 8845kjl429ugqybq
       actionType: save
       activation:
         type: nonaction
@@ -19,6 +20,7 @@ system:
         dc: 10[Base] + 1[Level] + @abilities.con.mod[Con]
         description: Reflex negates
         type: ref
+      sort: 0
   associations:
     classes:
       - Kineticist

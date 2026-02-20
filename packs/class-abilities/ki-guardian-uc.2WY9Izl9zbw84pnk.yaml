@@ -7,12 +7,14 @@ name: Ki Guardian (UC)
 system:
   abilityType: su
   actions:
-    - _id: v5cdmijvk5t86ndk
+    v5cdmijvk5t86ndk:
+      _id: v5cdmijvk5t86ndk
       activation:
         type: immediate
         unchained:
           type: reaction
       name: Use
+      sort: 0
   associations:
     classes:
       - Monk (Unchained)

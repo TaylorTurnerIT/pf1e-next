@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Temporary Resurrection
 system:
   actions:
-    - _id: 36j1x5gcozthxte0
+    36j1x5gcozthxte0:
+      _id: 36j1x5gcozthxte0
       activation:
         cost: 10
         type: minute
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: dead creature touched
   components:

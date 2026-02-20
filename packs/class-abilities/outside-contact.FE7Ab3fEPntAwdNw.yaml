@@ -7,12 +7,14 @@ name: Outside Contact
 system:
   abilityType: su
   actions:
-    - _id: l2iz038zt4s0pdn7
+    l2iz038zt4s0pdn7:
+      _id: l2iz038zt4s0pdn7
       activation:
         type: special
         unchained:
           type: special
       name: Use
+      sort: 0
   associations:
     classes:
       - Occultist

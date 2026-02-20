@@ -7,7 +7,8 @@ img: icons/weapons/thrown/bomb-fuse-black-pink.webp
 name: Grenade (bang grenade)
 system:
   actions:
-    - _id: 18ZSvwRdW0ug69kQ
+    18ZSvwRdW0ug69kQ:
+      _id: 18ZSvwRdW0ug69kQ
       activation:
         type: free
         unchained:
@@ -15,12 +16,14 @@ system:
       duration:
         units: inst
       name: Prime
+      sort: 0
       uses:
         cost: '0'
         self:
           per: single
           value: 1
-    - _id: ctb6VylKNlnDO8Eb
+    ctb6VylKNlnDO8Eb:
+      _id: ctb6VylKNlnDO8Eb
       ability:
         attack: _default
         critMult: 2
@@ -37,7 +40,9 @@ system:
         maxIncrements: 5
         units: ft
         value: '10'
-    - _id: vu0l18dwg6ipkl6v
+      sort: 100000
+    vu0l18dwg6ipkl6v:
+      _id: vu0l18dwg6ipkl6v
       activation:
         type: nonaction
         unchained:
@@ -58,6 +63,7 @@ system:
         dc: '15'
         description: Fortitude negates
         type: fort
+      sort: 200000
       splash: true
       uses:
         cost: '0'

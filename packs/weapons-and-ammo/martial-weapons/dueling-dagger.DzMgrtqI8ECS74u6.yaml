@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/dagger-dueling.png
 name: Dueling Dagger
 system:
   actions:
-    - _id: a0j9urr2qwpuby2g
+    a0j9urr2qwpuby2g:
+      _id: a0j9urr2qwpuby2g
       ability:
         attack: _default
         critMult: 2
@@ -32,9 +33,11 @@ system:
       range:
         units: melee
         value: '10'
+      sort: 0
       uses:
         cost: '0'
-    - _id: scvblAz2j7mqLUtX
+    scvblAz2j7mqLUtX:
+      _id: scvblAz2j7mqLUtX
       ability:
         attack: _default
         critMult: 2
@@ -58,6 +61,7 @@ system:
         maxIncrements: 5
         units: ft
         value: '10'
+      sort: 100000
   baseTypes:
     - Dueling Dagger
     - Dagger

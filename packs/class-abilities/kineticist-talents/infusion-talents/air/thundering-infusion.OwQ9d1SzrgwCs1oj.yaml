@@ -7,7 +7,8 @@ img: systems/pf1/icons/spells/wind-sky-3.jpg
 name: Thundering Infusion
 system:
   actions:
-    - _id: 6rbx5bbjiuq3dx3r
+    6rbx5bbjiuq3dx3r:
+      _id: 6rbx5bbjiuq3dx3r
       actionType: spellsave
       activation:
         type: nonaction
@@ -18,6 +19,7 @@ system:
         dc: 10[Base] + 1[Level] + @abilities.con.mod[Con]
         description: Fortitude negates
         type: fort
+      sort: 0
   associations:
     classes:
       - Kineticist

@@ -8,7 +8,8 @@ name: Positive Blast
 system:
   abilityType: sp
   actions:
-    - _id: 1vWbpzGUuB9sUYtz
+    1vWbpzGUuB9sUYtz:
+      _id: 1vWbpzGUuB9sUYtz
       ability:
         attack: dex
         critMult: 2
@@ -42,6 +43,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       touch: true
       uses:
         cost: '0'

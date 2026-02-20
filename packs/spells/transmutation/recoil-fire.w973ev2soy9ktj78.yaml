@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Recoil Fire
 system:
   actions:
-    - _id: 3l0iwmhd0nn9781g
+    3l0iwmhd0nn9781g:
+      _id: 3l0iwmhd0nn9781g
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Will negates (object)
         type: will
+      sort: 0
       target:
         value: 1 firearm
   components:

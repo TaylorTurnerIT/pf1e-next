@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Breeze
 system:
   actions:
-    - _id: zjz3ucpn5kt281we
+    zjz3ucpn5kt281we:
+      _id: zjz3ucpn5kt281we
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: one creature or object
   components:

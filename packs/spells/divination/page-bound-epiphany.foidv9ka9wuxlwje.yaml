@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Page-Bound Epiphany
 system:
   actions:
-    - _id: d1p4wjw40amducec
+    d1p4wjw40amducec:
+      _id: d1p4wjw40amducec
       activation:
         type: round
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
   components:
     focus: true
     somatic: true

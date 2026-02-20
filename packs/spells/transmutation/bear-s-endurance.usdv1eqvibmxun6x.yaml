@@ -7,7 +7,8 @@ img: icons/creatures/abilities/bear-roar-bite-brown-green.webp
 name: Bear's Endurance
 system:
   actions:
-    - _id: zrjcmh5csronlz97
+    zrjcmh5csronlz97:
+      _id: zrjcmh5csronlz97
       actionType: spellsave
       activation:
         type: standard
@@ -24,10 +25,9 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature touched
-      targets:
-        limit: '1'
   components:
     divineFocus: 2
     material: true

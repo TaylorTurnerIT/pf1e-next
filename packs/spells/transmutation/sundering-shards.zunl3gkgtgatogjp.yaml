@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Sundering Shards
 system:
   actions:
-    - _id: oysu2osc0qae7vk1
+    oysu2osc0qae7vk1:
+      _id: oysu2osc0qae7vk1
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Reflex negates (see text)
         type: ref
+      sort: 0
       target:
         value: melee weapon touched
   components:

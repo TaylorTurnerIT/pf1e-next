@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Echean's Excellent Enclosure
 system:
   actions:
-    - _id: m8wp3d6kaqrnw5jv
+    m8wp3d6kaqrnw5jv:
+      _id: m8wp3d6kaqrnw5jv
       activation:
         type: standard
         unchained:
@@ -27,6 +28,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
   components:
     material: true
     somatic: true

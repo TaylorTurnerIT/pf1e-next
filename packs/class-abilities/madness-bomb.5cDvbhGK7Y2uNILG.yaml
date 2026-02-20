@@ -6,7 +6,8 @@ img: icons/magic/control/fear-fright-monster-grin-purple-blue.webp
 name: Madness Bomb
 system:
   actions:
-    - _id: E9HF94odK6pIG3J7
+    E9HF94odK6pIG3J7:
+      _id: E9HF94odK6pIG3J7
       ability:
         attack: dex
         critMult: 2
@@ -46,6 +47,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex halves splash damage
         type: ref
+      sort: 0
       splash: true
       touch: true
   associations:

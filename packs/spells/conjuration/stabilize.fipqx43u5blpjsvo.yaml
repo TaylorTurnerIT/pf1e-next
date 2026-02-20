@@ -7,7 +7,8 @@ img: icons/magic/life/heart-glowing-red.webp
 name: Stabilize
 system:
   actions:
-    - _id: ncboqe1l7g4pnjr2
+    ncboqe1l7g4pnjr2:
+      _id: ncboqe1l7g4pnjr2
       actionType: heal
       activation:
         type: standard
@@ -23,10 +24,9 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: one living creature
-      targets:
-        limit: '1'
   components:
     somatic: true
     verbal: true

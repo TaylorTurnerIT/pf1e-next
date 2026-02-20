@@ -7,7 +7,8 @@ img: icons/magic/control/fear-fright-monster-grin-green.webp
 name: Symbol of Insanity
 system:
   actions:
-    - _id: rha71epb5gdmpca7
+    rha71epb5gdmpca7:
+      _id: rha71epb5gdmpca7
       actionType: spellsave
       activation:
         cost: 10
@@ -25,6 +26,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
   components:
     material: true
     somatic: true

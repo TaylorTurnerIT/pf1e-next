@@ -7,13 +7,15 @@ name: Swamp Concoctions
 system:
   abilityType: ex
   actions:
-    - _id: 9upyjho1tj5qcbyx
+    9upyjho1tj5qcbyx:
+      _id: 9upyjho1tj5qcbyx
       activation:
         type: full
         unchained:
           cost: 3
           type: action
       name: Use
+      sort: 0
   description:
     value: >-
       <p>Twice per day as a full-round action, the vigilante can use the

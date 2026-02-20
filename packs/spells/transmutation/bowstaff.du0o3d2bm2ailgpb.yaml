@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Bowstaff
 system:
   actions:
-    - _id: camybmytwm32umg1
+    camybmytwm32umg1:
+      _id: camybmytwm32umg1
       actionType: spellsave
       activation:
         type: swift
@@ -24,6 +25,7 @@ system:
         description: Will negates (object)
         harmless: true
         type: will
+      sort: 0
       target:
         value: one weapon (bow)
   components:

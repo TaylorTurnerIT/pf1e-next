@@ -7,16 +7,49 @@ img: icons/weapons/guns/gun-worn-steel.webp
 name: Nuclear resonator
 system:
   actions:
-    - _id: 8VF61jncWh66ylhQ
+    8VF61jncWh66ylhQ:
+      _id: 8VF61jncWh66ylhQ
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
       name: Activate / Deactivate
+      sort: 0
       uses:
         cost: '0'
-    - _id: vnlh89v8086hzpbs
+    l0aqe9zYN7xtjnil:
+      _id: l0aqe9zYN7xtjnil
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      damage:
+        parts:
+          - formula: 3d6
+            types:
+              - sonic
+      name: Secondary Damage (Diff. Creature Type)
+      sort: 300000
+      uses:
+        cost: '0'
+    s0De4xBZ0DQCICjd:
+      _id: s0De4xBZ0DQCICjd
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      damage:
+        parts:
+          - formula: 5d6
+            types:
+              - sonic
+      name: Secondary Damage
+      sort: 200000
+      uses:
+        cost: '0'
+    vnlh89v8086hzpbs:
+      _id: vnlh89v8086hzpbs
       ability:
         attack: _default
         critMult: 2
@@ -46,33 +79,8 @@ system:
         dc: '18'
         description: Fortitude negates
         type: fort
+      sort: 100000
       touch: true
-    - _id: s0De4xBZ0DQCICjd
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      damage:
-        parts:
-          - formula: 5d6
-            types:
-              - sonic
-      name: Secondary Damage
-      uses:
-        cost: '0'
-    - _id: l0aqe9zYN7xtjnil
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      damage:
-        parts:
-          - formula: 3d6
-            types:
-              - sonic
-      name: Secondary Damage (Diff. Creature Type)
-      uses:
-        cost: '0'
   baseTypes:
     - Nuclear resonator
   description:

@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Pocketful of Vipers
 system:
   actions:
-    - _id: wm1v7pp2iicv50h0
+    wm1v7pp2iicv50h0:
+      _id: wm1v7pp2iicv50h0
       actionType: spellsave
       activation:
         type: round
@@ -24,6 +25,7 @@ system:
       save:
         description: Fortitude negates (object)
         type: fort
+      sort: 0
       target:
         value: object touched
   components:

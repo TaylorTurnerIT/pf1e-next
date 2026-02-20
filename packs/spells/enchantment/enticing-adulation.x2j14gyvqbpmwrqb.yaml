@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Enticing Adulation
 system:
   actions:
-    - _id: vc74ed8gzzlc4nmh
+    vc74ed8gzzlc4nmh:
+      _id: vc74ed8gzzlc4nmh
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

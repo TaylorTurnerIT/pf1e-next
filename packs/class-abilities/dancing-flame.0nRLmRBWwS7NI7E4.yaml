@@ -7,19 +7,23 @@ name: Dancing Flame
 system:
   abilityType: su
   actions:
-    - _id: LYc8L8vkh6gaXgYC
+    LYc8L8vkh6gaXgYC:
+      _id: LYc8L8vkh6gaXgYC
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
       name: Move Fire
-    - _id: l3XCeCHmAOsmLbCX
+      sort: 0
+    l3XCeCHmAOsmLbCX:
+      _id: l3XCeCHmAOsmLbCX
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Alter Fire Spell
+      sort: 100000
   associations:
     classes:
       - Wizard

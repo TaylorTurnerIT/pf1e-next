@@ -7,7 +7,8 @@ name: Ward of Stone
 system:
   abilityType: su
   actions:
-    - _id: wrh29ng6e64gtl3s
+    wrh29ng6e64gtl3s:
+      _id: wrh29ng6e64gtl3s
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: willing creature touched
   associations:

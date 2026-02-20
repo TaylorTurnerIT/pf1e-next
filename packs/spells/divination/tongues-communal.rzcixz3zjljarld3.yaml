@@ -7,7 +7,8 @@ img: icons/skills/trades/music-singing-voice-blue.webp
 name: Tongues, Communal
 system:
   actions:
-    - _id: hx7rrevhv6hrdmur
+    hx7rrevhv6hrdmur:
+      _id: hx7rrevhv6hrdmur
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creatures touched
   components:

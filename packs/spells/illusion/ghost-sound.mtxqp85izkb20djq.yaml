@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Ghost Sound
 system:
   actions:
-    - _id: ntjzkkur5i3jkn76
+    ntjzkkur5i3jkn76:
+      _id: ntjzkkur5i3jkn76
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will disbelief
         type: will
+      sort: 0
   components:
     material: true
     somatic: true

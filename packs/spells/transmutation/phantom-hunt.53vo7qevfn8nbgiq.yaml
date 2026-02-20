@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Phantom Hunt
 system:
   actions:
-    - _id: smzf17n9edeiefsd
+    smzf17n9edeiefsd:
+      _id: smzf17n9edeiefsd
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you and one animal companion within 30 ft.
   components:

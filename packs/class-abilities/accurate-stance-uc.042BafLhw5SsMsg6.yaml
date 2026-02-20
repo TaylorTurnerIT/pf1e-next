@@ -7,22 +7,26 @@ name: Accurate Stance (UC)
 system:
   abilityType: ex
   actions:
-    - _id: 39f0vxwbxgzq10s2
+    39f0vxwbxgzq10s2:
+      _id: 39f0vxwbxgzq10s2
       activation:
         type: move
         unchained:
           type: action
       img: systems/pf1/icons/feats/deafening-critical.jpg
       name: Activate
+      sort: 0
       uses:
         cost: '0'
-    - _id: CpFeIBph4yrPpyZx
+    CpFeIBph4yrPpyZx:
+      _id: CpFeIBph4yrPpyZx
       activation:
         type: free
         unchained:
           type: free
       img: systems/pf1/icons/feats/deafening-critical.jpg
       name: End
+      sort: 100000
   associations:
     classes:
       - Barbarian (Unchained)

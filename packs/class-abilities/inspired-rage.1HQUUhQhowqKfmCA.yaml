@@ -7,12 +7,14 @@ name: Inspired Rage
 system:
   abilityType: su
   actions:
-    - _id: gubwxwcrwz5ixjuz
+    gubwxwcrwz5ixjuz:
+      _id: gubwxwcrwz5ixjuz
       activation:
         type: special
         unchained:
           type: special
       name: Use
+      sort: 0
   associations:
     classes:
       - Skald

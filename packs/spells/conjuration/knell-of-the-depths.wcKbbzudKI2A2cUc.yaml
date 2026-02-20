@@ -7,7 +7,8 @@ img: icons/magic/water/waves-water-blue.webp
 name: Knell of the Depths
 system:
   actions:
-    - _id: RJIjR59ZSCWXvznu
+    RJIjR59ZSCWXvznu:
+      _id: RJIjR59ZSCWXvznu
       actionType: spellsave
       activation:
         type: round
@@ -22,6 +23,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       touch: true
   components:
     somatic: true

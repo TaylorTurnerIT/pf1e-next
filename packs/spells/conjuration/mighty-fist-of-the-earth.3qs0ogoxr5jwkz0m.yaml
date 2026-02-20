@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Mighty Fist of the Earth
 system:
   actions:
-    - _id: o7mj3x62d8iv4stt
+    o7mj3x62d8iv4stt:
+      _id: o7mj3x62d8iv4stt
       activation:
         type: standard
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: one creature
   components:

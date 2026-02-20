@@ -7,7 +7,8 @@ img: icons/magic/air/fog-gas-smoke-green.webp
 name: Stinking Cloud
 system:
   actions:
-    - _id: pt2uaa5onc9bwk56
+    pt2uaa5onc9bwk56:
+      _id: pt2uaa5onc9bwk56
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Fortitude negates; see text
         type: fort
+      sort: 0
   components:
     material: true
     somatic: true

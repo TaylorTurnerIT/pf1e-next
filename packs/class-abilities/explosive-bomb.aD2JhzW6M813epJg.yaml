@@ -6,7 +6,24 @@ img: icons/magic/fire/explosion-mushroom-nuke-orange.webp
 name: Explosive Bomb
 system:
   actions:
-    - _id: ct2T73ejCiFUX2Bn
+    1SkAjA946fjYXWWe:
+      _id: 1SkAjA946fjYXWWe
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      damage:
+        parts:
+          - formula: 1d6
+            types:
+              - fire
+      img: icons/magic/fire/flame-burning-creature-skeleton.webp
+      name: Burning Damage
+      sort: 100000
+      uses:
+        cost: '0'
+    ct2T73ejCiFUX2Bn:
+      _id: ct2T73ejCiFUX2Bn
       ability:
         attack: dex
         critMult: 2
@@ -44,22 +61,9 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex halves splash damage
         type: ref
+      sort: 0
       splash: true
       touch: true
-    - _id: 1SkAjA946fjYXWWe
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      damage:
-        parts:
-          - formula: 1d6
-            types:
-              - fire
-      img: icons/magic/fire/flame-burning-creature-skeleton.webp
-      name: Burning Damage
-      uses:
-        cost: '0'
   associations:
     classes:
       - Alchemist

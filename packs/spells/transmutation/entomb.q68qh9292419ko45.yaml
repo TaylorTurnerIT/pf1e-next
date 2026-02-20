@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Entomb
 system:
   actions:
-    - _id: vzw8cqnbgupu0ucm
+    vzw8cqnbgupu0ucm:
+      _id: vzw8cqnbgupu0ucm
       activation:
         type: minute
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: medium
+      sort: 0
   components:
     material: true
     somatic: true

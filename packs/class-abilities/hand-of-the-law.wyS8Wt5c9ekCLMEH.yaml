@@ -7,7 +7,8 @@ name: Hand of the Law
 system:
   abilityType: ex
   actions:
-    - _id: dib2r8ssfgjyfivd
+    dib2r8ssfgjyfivd:
+      _id: dib2r8ssfgjyfivd
       activation:
         type: swift
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

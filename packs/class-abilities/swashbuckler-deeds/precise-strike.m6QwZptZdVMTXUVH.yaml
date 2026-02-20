@@ -8,7 +8,8 @@ name: Precise Strike
 system:
   abilityType: ex
   actions:
-    - _id: LjvWTVRSHjr3Wtgf
+    LjvWTVRSHjr3Wtgf:
+      _id: LjvWTVRSHjr3Wtgf
       activation:
         type: nonaction
         unchained:
@@ -24,9 +25,11 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       uses:
         cost: '0'
-    - _id: cNSb88r8WmgL1Sb7
+    cNSb88r8WmgL1Sb7:
+      _id: cNSb88r8WmgL1Sb7
       activation:
         type: swift
         unchained:
@@ -37,6 +40,7 @@ system:
             types:
               - precision
       name: Double damage
+      sort: 100000
   associations:
     classes:
       - Swashbuckler

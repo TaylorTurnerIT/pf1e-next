@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Youthful Appearance
 system:
   actions:
-    - _id: 2qrp5s47kzfhxf3m
+    2qrp5s47kzfhxf3m:
+      _id: 2qrp5s47kzfhxf3m
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
   components:

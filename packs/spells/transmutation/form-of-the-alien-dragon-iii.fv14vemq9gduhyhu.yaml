@@ -7,7 +7,8 @@ img: icons/creatures/abilities/dragon-ice-breath-blue.webp
 name: Form of the Alien Dragon III
 system:
   actions:
-    - _id: agi8wvzsobmigmf3
+    agi8wvzsobmigmf3:
+      _id: agi8wvzsobmigmf3
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
         units: personal
       save:
         description: see text
+      sort: 0
       target:
         value: you
   components:

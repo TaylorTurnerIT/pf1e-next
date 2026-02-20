@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Getaway
 system:
   actions:
-    - _id: 3pbs6fis1fcwbg53
+    3pbs6fis1fcwbg53:
+      _id: 3pbs6fis1fcwbg53
       activation:
         type: minute
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: unlimited
+      sort: 0
       target:
         value: >-
           you and one willing creature/2 levels, all of which must be within 30

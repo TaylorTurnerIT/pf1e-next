@@ -7,7 +7,8 @@ img: icons/weapons/artillery/catapult-simple.webp
 name: Heavy Catapult
 system:
   actions:
-    - _id: thufxz0lxinzdph2
+    thufxz0lxinzdph2:
+      _id: thufxz0lxinzdph2
       ability:
         attack: _default
         critMult: 2
@@ -33,6 +34,7 @@ system:
         minValue: '100'
         units: ft
         value: '300'
+      sort: 0
   ammo:
     type: siege
   baseTypes:

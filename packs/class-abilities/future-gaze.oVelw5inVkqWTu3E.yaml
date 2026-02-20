@@ -7,13 +7,15 @@ name: Future Gaze
 system:
   abilityType: sp
   actions:
-    - _id: 1y976l7auh7poyym
+    1y976l7auh7poyym:
+      _id: 1y976l7auh7poyym
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Occultist

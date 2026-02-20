@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Itching Curse
 system:
   actions:
-    - _id: uwg805guut4t94eg
+    uwg805guut4t94eg:
+      _id: uwg805guut4t94eg
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one living creature with 5 HD or fewer
   components:

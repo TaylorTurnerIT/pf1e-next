@@ -7,7 +7,8 @@ img: icons/sundries/misc/lock-steel-blue.webp
 name: Open/Close
 system:
   actions:
-    - _id: 7o2z4n58m634lgen
+    7o2z4n58m634lgen:
+      _id: 7o2z4n58m634lgen
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Will negates (object)
         type: will
+      sort: 0
       target:
         value: object weighing up to 30 lbs. or portal that can be opened or closed
   components:

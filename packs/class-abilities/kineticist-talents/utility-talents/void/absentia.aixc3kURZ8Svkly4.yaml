@@ -8,7 +8,8 @@ name: Absentia
 system:
   abilityType: sp
   actions:
-    - _id: RdHOUUjK1LcHh8lW
+    RdHOUUjK1LcHh8lW:
+      _id: RdHOUUjK1LcHh8lW
       activation:
         type: standard
         unchained:
@@ -20,11 +21,13 @@ system:
       name: Self
       range:
         units: personal
+      sort: 0
       target:
         value: self
       uses:
         cost: '0'
-    - _id: ecxu8po6unlza928
+    ecxu8po6unlza928:
+      _id: ecxu8po6unlza928
       activation:
         type: standard
         unchained:
@@ -36,6 +39,7 @@ system:
       name: Other Creature
       range:
         units: touch
+      sort: 100000
       target:
         value: creature touched
   associations:

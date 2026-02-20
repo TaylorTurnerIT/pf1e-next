@@ -7,7 +7,8 @@ img: icons/commodities/wood/wood-carved-runes.webp
 name: Crushing Wheel
 system:
   actions:
-    - _id: 0ukbx5m4s1v7f327
+    0ukbx5m4s1v7f327:
+      _id: 0ukbx5m4s1v7f327
       ability:
         attack: _default
         critRange: null
@@ -34,6 +35,7 @@ system:
         dc: '15'
         description: Reflex half and not prone
         type: ref
+      sort: 0
   baseTypes:
     - Crushing Wheel
   description:

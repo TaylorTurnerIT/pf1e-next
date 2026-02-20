@@ -7,7 +7,8 @@ img: icons/skills/melee/sword-damaged-broken-orange.webp
 name: Break, Greater
 system:
   actions:
-    - _id: ti05g62shccew0ah
+    ti05g62shccew0ah:
+      _id: ti05g62shccew0ah
       activation:
         type: round
         unchained:
@@ -19,6 +20,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: all Medium or smaller objects in a 30-ft. burst centered on you
   components:

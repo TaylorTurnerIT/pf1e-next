@@ -7,7 +7,8 @@ name: Whirlwind
 system:
   abilityType: su
   actions:
-    - _id: wbmsfblaz5kegtcj
+    wbmsfblaz5kegtcj:
+      _id: wbmsfblaz5kegtcj
       activation:
         type: standard
         unchained:
@@ -17,6 +18,7 @@ system:
         units: round
         value: '@class.level'
       name: Use
+      sort: 0
   associations:
     classes:
       - Sorcerer

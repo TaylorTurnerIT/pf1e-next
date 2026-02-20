@@ -7,7 +7,8 @@ name: Prayer Aura
 system:
   abilityType: su
   actions:
-    - _id: dnx2gjv4fymmm6rf
+    dnx2gjv4fymmm6rf:
+      _id: dnx2gjv4fymmm6rf
       activation:
         type: swift
         unchained:
@@ -16,6 +17,7 @@ system:
         units: round
         value: '1'
       name: Use
+      sort: 0
   associations:
     classes:
       - Psychic

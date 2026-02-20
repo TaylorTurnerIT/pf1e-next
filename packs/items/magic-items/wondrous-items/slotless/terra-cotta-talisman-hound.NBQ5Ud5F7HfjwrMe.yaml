@@ -7,22 +7,8 @@ img: icons/equipment/neck/amulet-engraved-wood-red.webp
 name: Terra-Cotta Talisman, Hound
 system:
   actions:
-    - _id: s5UGi1bc9jc3PqpS
-      activation:
-        type: immediate
-        unchained:
-          type: reaction
-      duration:
-        units: inst
-      name: Reroll Attack
-      range:
-        units: personal
-      uses:
-        self:
-          maxFormula: '1'
-          per: day
-          value: 1
-    - _id: p7o73izN7wPYO2ZL
+    p7o73izN7wPYO2ZL:
+      _id: p7o73izN7wPYO2ZL
       activation:
         type: standard
         unchained:
@@ -33,6 +19,24 @@ system:
         value: '4'
       img: icons/creatures/mammals/humanoid-wolf-dog-blue.webp
       name: Summon Hound
+      sort: 100000
+      uses:
+        self:
+          maxFormula: '1'
+          per: day
+          value: 1
+    s5UGi1bc9jc3PqpS:
+      _id: s5UGi1bc9jc3PqpS
+      activation:
+        type: immediate
+        unchained:
+          type: reaction
+      duration:
+        units: inst
+      name: Reroll Attack
+      range:
+        units: personal
+      sort: 0
       uses:
         self:
           maxFormula: '1'

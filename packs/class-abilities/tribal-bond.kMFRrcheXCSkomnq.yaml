@@ -7,12 +7,14 @@ name: Tribal Bond
 system:
   abilityType: sp
   actions:
-    - _id: 0ppzijjcjqgtxz6w
+    0ppzijjcjqgtxz6w:
+      _id: 0ppzijjcjqgtxz6w
       activation:
         type: special
         unchained:
           type: special
       name: Use
+      sort: 0
   associations:
     classes:
       - Shaman

@@ -7,7 +7,8 @@ name: Racing Current (UC)
 system:
   abilityType: su
   actions:
-    - _id: 4vapxmq8uhv980nw
+    4vapxmq8uhv980nw:
+      _id: 4vapxmq8uhv980nw
       activation:
         type: move
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
       uses:

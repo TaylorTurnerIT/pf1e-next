@@ -7,7 +7,8 @@ img: icons/skills/movement/feet-winged-boots-brown.webp
 name: Jump
 system:
   actions:
-    - _id: cgdnz57phn91uadx
+    cgdnz57phn91uadx:
+      _id: cgdnz57phn91uadx
       actionType: spellsave
       activation:
         type: standard
@@ -24,10 +25,9 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature touched
-      targets:
-        limit: '1'
   components:
     material: true
     somatic: true

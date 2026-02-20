@@ -7,7 +7,8 @@ img: icons/magic/water/barrier-ice-wall-snow.webp
 name: Hydraulic Push
 system:
   actions:
-    - _id: 7bnreba5fcoe6n3t
+    7bnreba5fcoe6n3t:
+      _id: 7bnreba5fcoe6n3t
       ability:
         critMult: 2
         critRange: 20
@@ -24,6 +25,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: one creature or object
   components:

@@ -7,7 +7,8 @@ img: icons/equipment/finger/ring-cabochon-engraved-purple.webp
 name: Ring of Shooting Stars
 system:
   actions:
-    - _id: 5ZGFSSGnOQH5laZ7
+    5ZGFSSGnOQH5laZ7:
+      _id: 5ZGFSSGnOQH5laZ7
       activation:
         type: standard
         unchained:
@@ -19,55 +20,14 @@ system:
       effect: Up to four lights, all within a 10-ft.-radius area
       img: icons/magic/light/orbs-firefly-hand-yellow.webp
       name: Dancing Lights
+      sort: 0
       uses:
         self:
           maxFormula: '1'
           per: hour
           value: 1
-    - _id: ukDYIOqKVGg47Bqq
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      duration:
-        units: spec
-        value: 10 min./level
-      img: icons/magic/light/beam-explosion-orange.webp
-      name: Light
-      range:
-        units: touch
-      target:
-        value: object touched
-      uses:
-        self:
-          maxFormula: '2'
-          per: day
-          value: 2
-    - _id: FKRWYjc82S45Q5vL
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      duration:
-        units: round
-        value: '4'
-      effect: two or more 5-ft.-diameter spheres
-      img: icons/magic/lightning/orb-ball-blue.webp
-      measureTemplate:
-        size: '5'
-        type: circle
-      name: Ball Lightning, cast
-      range:
-        units: ft
-        value: '120'
-      uses:
-        self:
-          maxFormula: '1'
-          per: day
-          value: 1
-    - _id: 6UHJNOn6hzF4YAAD
+    6UHJNOn6hzF4YAAD:
+      _id: 6UHJNOn6hzF4YAAD
       actionType: save
       activation:
         type: nonaction
@@ -89,81 +49,11 @@ system:
         size: '3'
         type: circle
       name: Ball Lightning damage, 1 ball
+      sort: 300000
       target:
         value: any creature within 5 feet
-    - _id: cjuP3P5R2DFYTGOl
-      actionType: save
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      area: 5 feet radius
-      damage:
-        parts:
-          - formula: 3d6
-            types:
-              - electric
-      duration:
-        units: round
-        value: '4'
-      effect: two or more 5-ft.-diameter spheres
-      img: icons/magic/lightning/orb-ball-blue.webp
-      measureTemplate:
-        color: '#44c7ef'
-        size: '3'
-        type: circle
-      name: Ball Lightning damage, 2 balls
-      target:
-        value: any creature within 5 feet
-    - _id: XOYiAJRjdS4IiXIi
-      actionType: save
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      area: 5 feet radius
-      damage:
-        parts:
-          - formula: 2d6
-            types:
-              - electric
-      duration:
-        units: round
-        value: '4'
-      effect: two or more 5-ft.-diameter spheres
-      img: icons/magic/lightning/orb-ball-blue.webp
-      measureTemplate:
-        color: '#44c7ef'
-        size: '3'
-        type: circle
-      name: Ball Lightning damage, 3 balls
-      target:
-        value: any creature within 5 feet
-    - _id: ESplflYY7Sv42Qub
-      actionType: save
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      area: 5 feet radius
-      damage:
-        parts:
-          - formula: 1d6
-            types:
-              - electric
-      duration:
-        units: round
-        value: '4'
-      effect: two or more 5-ft.-diameter spheres
-      img: icons/magic/lightning/orb-ball-blue.webp
-      measureTemplate:
-        color: '#44c7ef'
-        size: '3'
-        type: circle
-      name: Ball Lightning damage, 4 balls
-      target:
-        value: any creature within 5 feet
-    - _id: 8wmKrxiYOxTObPN1
+    8wmKrxiYOxTObPN1:
+      _id: 8wmKrxiYOxTObPN1
       activation:
         type: standard
         unchained:
@@ -195,6 +85,7 @@ system:
         dc: '13'
         description: Reflex see text
         type: ref
+      sort: 700000
       target:
         value: One creature
       uses:
@@ -202,7 +93,8 @@ system:
           maxFormula: '3'
           per: week
           value: 3
-    - _id: 9S5CYQRimqIyfKpH
+    9S5CYQRimqIyfKpH:
+      _id: 9S5CYQRimqIyfKpH
       activation:
         type: standard
         unchained:
@@ -221,12 +113,65 @@ system:
       range:
         units: ft
         value: 400 + (@item.cl * 40)
+      sort: 800000
       uses:
         self:
           maxFormula: '1'
           per: day
           value: 1
-    - _id: GoUnwE2Aphltv3ti
+    ESplflYY7Sv42Qub:
+      _id: ESplflYY7Sv42Qub
+      actionType: save
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      area: 5 feet radius
+      damage:
+        parts:
+          - formula: 1d6
+            types:
+              - electric
+      duration:
+        units: round
+        value: '4'
+      effect: two or more 5-ft.-diameter spheres
+      img: icons/magic/lightning/orb-ball-blue.webp
+      measureTemplate:
+        color: '#44c7ef'
+        size: '3'
+        type: circle
+      name: Ball Lightning damage, 4 balls
+      sort: 600000
+      target:
+        value: any creature within 5 feet
+    FKRWYjc82S45Q5vL:
+      _id: FKRWYjc82S45Q5vL
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: round
+        value: '4'
+      effect: two or more 5-ft.-diameter spheres
+      img: icons/magic/lightning/orb-ball-blue.webp
+      measureTemplate:
+        size: '5'
+        type: circle
+      name: Ball Lightning, cast
+      range:
+        units: ft
+        value: '120'
+      sort: 200000
+      uses:
+        self:
+          maxFormula: '1'
+          per: day
+          value: 1
+    GoUnwE2Aphltv3ti:
+      _id: GoUnwE2Aphltv3ti
       activation:
         type: standard
         unchained:
@@ -250,11 +195,86 @@ system:
       range:
         units: ft
         value: '20'
+      sort: 900000
       uses:
         self:
           maxFormula: '1'
           per: day
           value: 1
+    XOYiAJRjdS4IiXIi:
+      _id: XOYiAJRjdS4IiXIi
+      actionType: save
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      area: 5 feet radius
+      damage:
+        parts:
+          - formula: 2d6
+            types:
+              - electric
+      duration:
+        units: round
+        value: '4'
+      effect: two or more 5-ft.-diameter spheres
+      img: icons/magic/lightning/orb-ball-blue.webp
+      measureTemplate:
+        color: '#44c7ef'
+        size: '3'
+        type: circle
+      name: Ball Lightning damage, 3 balls
+      sort: 500000
+      target:
+        value: any creature within 5 feet
+    cjuP3P5R2DFYTGOl:
+      _id: cjuP3P5R2DFYTGOl
+      actionType: save
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      area: 5 feet radius
+      damage:
+        parts:
+          - formula: 3d6
+            types:
+              - electric
+      duration:
+        units: round
+        value: '4'
+      effect: two or more 5-ft.-diameter spheres
+      img: icons/magic/lightning/orb-ball-blue.webp
+      measureTemplate:
+        color: '#44c7ef'
+        size: '3'
+        type: circle
+      name: Ball Lightning damage, 2 balls
+      sort: 400000
+      target:
+        value: any creature within 5 feet
+    ukDYIOqKVGg47Bqq:
+      _id: ukDYIOqKVGg47Bqq
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: spec
+        value: 10 min./level
+      img: icons/magic/light/beam-explosion-orange.webp
+      name: Light
+      range:
+        units: touch
+      sort: 100000
+      target:
+        value: object touched
+      uses:
+        self:
+          maxFormula: '2'
+          per: day
+          value: 2
   aura:
     school: evo
   cl: 12

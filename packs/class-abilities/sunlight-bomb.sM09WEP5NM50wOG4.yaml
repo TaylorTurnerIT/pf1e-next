@@ -7,7 +7,33 @@ name: Sunlight Bomb
 system:
   abilityType: su
   actions:
-    - _id: ZjQpMw9wpfRq7CKb
+    VBYjrQpDEF25gQMz:
+      _id: VBYjrQpDEF25gQMz
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      description: >-
+        <p>Creatures that take a direct hit from a sunlight bomb are blinded for
+        1 minute unless they succeed at a Fortitude save. Creatures in the
+        splash area that fail their saves against the bomb are dazzled for 1
+        minute. This is a light effect. Undead that are harmed by sunlight and
+        that fail their saves against the bomb are staggered for 1 round.</p>
+      duration:
+        units: minute
+        value: '1'
+      name: Sunlight effect
+      save:
+        dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
+        description: Fortutude negates
+        type: fort
+      sort: 100000
+      target:
+        value: Creatures in bomb radius
+      uses:
+        cost: '0'
+    ZjQpMw9wpfRq7CKb:
+      _id: ZjQpMw9wpfRq7CKb
       ability:
         attack: dex
         critMult: 2
@@ -48,35 +74,13 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex halves splash damage
         type: ref
+      sort: 0
       splash: true
       target:
         value: >-
           Undead, fungi, molds, oozes, slimes, and creatures to which sunlight
           is harmful or unnatural
       touch: true
-    - _id: VBYjrQpDEF25gQMz
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      description: >-
-        <p>Creatures that take a direct hit from a sunlight bomb are blinded for
-        1 minute unless they succeed at a Fortitude save. Creatures in the
-        splash area that fail their saves against the bomb are dazzled for 1
-        minute. This is a light effect. Undead that are harmed by sunlight and
-        that fail their saves against the bomb are staggered for 1 round.</p>
-      duration:
-        units: minute
-        value: '1'
-      name: Sunlight effect
-      save:
-        dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
-        description: Fortutude negates
-        type: fort
-      target:
-        value: Creatures in bomb radius
-      uses:
-        cost: '0'
   associations:
     classes:
       - Alchemist

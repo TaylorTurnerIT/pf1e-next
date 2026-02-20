@@ -7,7 +7,8 @@ name: Hoarfrost
 system:
   abilityType: su
   actions:
-    - _id: ge3mpiwwpfil6rfi
+    ge3mpiwwpfil6rfi:
+      _id: ge3mpiwwpfil6rfi
       actionType: save
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: one creature
   associations:

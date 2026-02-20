@@ -7,7 +7,8 @@ img: icons/magic/water/wave-water-blue.webp
 name: Flash Flood
 system:
   actions:
-    - _id: HmFR7z0KZ1vjYUjm
+    HmFR7z0KZ1vjYUjm:
+      _id: HmFR7z0KZ1vjYUjm
       actionType: spellsave
       activation:
         type: standard
@@ -37,6 +38,7 @@ system:
       save:
         description: Reflex partial, see text
         type: ref
+      sort: 0
   components:
     material: true
     somatic: true

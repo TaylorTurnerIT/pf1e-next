@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/mancatcher.png
 name: Mancatcher
 system:
   actions:
-    - _id: g555cwfk4pg9q0f4
+    g555cwfk4pg9q0f4:
+      _id: g555cwfk4pg9q0f4
       ability:
         attack: _default
         critMult: 2
@@ -31,6 +32,7 @@ system:
       range:
         units: reach
         value: '0'
+      sort: 0
   baseTypes:
     - Mancatcher
   description:

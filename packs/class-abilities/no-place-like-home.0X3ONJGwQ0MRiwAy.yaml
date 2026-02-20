@@ -7,7 +7,8 @@ name: No Place Like Home
 system:
   abilityType: su
   actions:
-    - _id: eroittvg81g1qbuw
+    eroittvg81g1qbuw:
+      _id: eroittvg81g1qbuw
       actionType: save
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   associations:

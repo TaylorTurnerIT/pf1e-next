@@ -7,7 +7,29 @@ img: icons/magic/unholy/beam-impact-green.webp
 name: Destruction
 system:
   actions:
-    - _id: 8grthh8nxv61vt42
+    7hlEVMQTK0VuFBjW:
+      _id: 7hlEVMQTK0VuFBjW
+      actionType: spellsave
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      damage:
+        parts:
+          - formula: 10d6
+            types:
+              - untyped
+      duration:
+        units: inst
+      name: Damage on Save
+      range:
+        units: close
+      sort: 100000
+      target:
+        value: one creature
+    8grthh8nxv61vt42:
+      _id: 8grthh8nxv61vt42
       actionType: spellsave
       activation:
         type: standard
@@ -30,31 +52,9 @@ system:
       save:
         description: Fortitude partial
         type: fort
+      sort: 0
       target:
         value: one creature
-      targets:
-        limit: '1'
-    - _id: 7hlEVMQTK0VuFBjW
-      actionType: spellsave
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      damage:
-        parts:
-          - formula: 10d6
-            types:
-              - untyped
-      duration:
-        units: inst
-      name: Damage on Save
-      range:
-        units: close
-      target:
-        value: one creature
-      targets:
-        limit: '1'
   components:
     focus: true
     somatic: true

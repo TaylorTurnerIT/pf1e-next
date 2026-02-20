@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Stunning Barrier, Greater
 system:
   actions:
-    - _id: cjqzhhfx0z9jlx7i
+    cjqzhhfx0z9jlx7i:
+      _id: cjqzhhfx0z9jlx7i
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: none and Will negates (see text)
         type: will
+      sort: 0
       target:
         value: you
   components:

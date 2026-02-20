@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: False Belief
 system:
   actions:
-    - _id: rohy674t1297vgpz
+    rohy674t1297vgpz:
+      _id: rohy674t1297vgpz
       activation:
         cost: 10
         type: minute
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: willing creature touched
   components:

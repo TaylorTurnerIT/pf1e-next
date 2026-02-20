@@ -7,7 +7,8 @@ name: Dream Walking
 system:
   abilityType: sp
   actions:
-    - _id: am2na3arg2kak2hw
+    am2na3arg2kak2hw:
+      _id: am2na3arg2kak2hw
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: Self
   associations:

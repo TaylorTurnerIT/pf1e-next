@@ -7,7 +7,8 @@ name: Grounding Goo
 system:
   abilityType: su
   actions:
-    - _id: wHITX6ZdG19d6Z9A
+    wHITX6ZdG19d6Z9A:
+      _id: wHITX6ZdG19d6Z9A
       ability:
         attack: dex
         critMult: 2
@@ -46,6 +47,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex halves splash damage
         type: ref
+      sort: 0
       splash: true
       touch: true
   associations:

@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Word of Beckoning
 system:
   actions:
-    - _id: grt46xwavzlvt3ao
+    grt46xwavzlvt3ao:
+      _id: grt46xwavzlvt3ao
       activation:
         cost: 10
         type: minute
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: seeText
+      sort: 0
       target:
         value: one creature
   components:

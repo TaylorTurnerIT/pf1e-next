@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Tears to Wine
 system:
   actions:
-    - _id: txhkqkejqm0h7bxh
+    txhkqkejqm0h7bxh:
+      _id: txhkqkejqm0h7bxh
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates (object)
         type: will
+      sort: 0
       target:
         value: 1 cu. ft./2 levels of liquid (see text)
   components:

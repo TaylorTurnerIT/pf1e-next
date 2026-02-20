@@ -7,12 +7,14 @@ name: Object Reading
 system:
   abilityType: su
   actions:
-    - _id: x83olky3n4ko4da3
+    x83olky3n4ko4da3:
+      _id: x83olky3n4ko4da3
       activation:
         type: minute
         unchained:
           type: minute
       name: Use
+      sort: 0
       uses:
         cost: '0'
   associations:

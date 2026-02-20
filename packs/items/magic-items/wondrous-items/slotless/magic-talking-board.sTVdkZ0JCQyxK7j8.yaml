@@ -7,7 +7,8 @@ img: icons/sundries/documents/document-symbol-eye.webp
 name: Magic Talking Board
 system:
   actions:
-    - _id: FMKFggpil17jJvBV
+    FMKFggpil17jJvBV:
+      _id: FMKFggpil17jJvBV
       actionType: save
       activation:
         type: nonaction
@@ -18,6 +19,7 @@ system:
         dc: '17'
         description: see text
         type: will
+      sort: 0
   aura:
     school: div
   cl: 9

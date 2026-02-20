@@ -7,7 +7,8 @@ img: icons/magic/nature/plant-sprout-hands-vines.webp
 name: Fey Boon
 system:
   actions:
-    - _id: knd5m1ecgybu75gc
+    knd5m1ecgybu75gc:
+      _id: knd5m1ecgybu75gc
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: one living non-fey creature
   components:

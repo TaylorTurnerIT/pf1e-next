@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Infernal Challenger
 system:
   actions:
-    - _id: 6m2lroq7nqmj2uyk
+    6m2lroq7nqmj2uyk:
+      _id: 6m2lroq7nqmj2uyk
       activation:
         type: round
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     divineFocus: 3
     focus: true

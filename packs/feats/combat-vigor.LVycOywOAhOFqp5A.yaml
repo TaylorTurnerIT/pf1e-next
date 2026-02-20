@@ -6,7 +6,8 @@ img: systems/pf1/icons/skills/blood_04.jpg
 name: Combat Vigor
 system:
   actions:
-    - _id: 0exZ5RBGzya9d8RU
+    0exZ5RBGzya9d8RU:
+      _id: 0exZ5RBGzya9d8RU
       actionType: heal
       activation:
         type: standard
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
   description:
     summary: Gain a vigor pool and heal yourself without magic
     value: >-

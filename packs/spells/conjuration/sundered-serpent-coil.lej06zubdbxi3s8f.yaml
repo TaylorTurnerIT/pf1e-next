@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Sundered Serpent Coil
 system:
   actions:
-    - _id: obsrahnm5hvsibac
+    obsrahnm5hvsibac:
+      _id: obsrahnm5hvsibac
       activation:
         type: standard
         unchained:
@@ -24,6 +25,7 @@ system:
       name: Use
       range:
         units: medium
+      sort: 0
   components:
     material: true
     somatic: true

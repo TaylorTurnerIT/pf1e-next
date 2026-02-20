@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Bless Army
 system:
   actions:
-    - _id: to4xq31q5ksbp1xm
+    to4xq31q5ksbp1xm:
+      _id: to4xq31q5ksbp1xm
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       range:
         units: spec
         value: 1 hex
+      sort: 0
       target:
         value: one army
   components:

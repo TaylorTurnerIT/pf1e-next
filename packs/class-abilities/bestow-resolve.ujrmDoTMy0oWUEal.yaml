@@ -7,7 +7,8 @@ name: Bestow Resolve
 system:
   abilityType: su
   actions:
-    - _id: v5kp1vo991m45vz0
+    v5kp1vo991m45vz0:
+      _id: v5kp1vo991m45vz0
       activation:
         type: swift
         unchained:
@@ -19,6 +20,7 @@ system:
       range:
         units: ft
         value: '20'
+      sort: 0
       target:
         value: allies in range
   associations:

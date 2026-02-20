@@ -8,7 +8,8 @@ name: Electric Blast
 system:
   abilityType: sp
   actions:
-    - _id: sEDNMmFYj4zSuIAf
+    sEDNMmFYj4zSuIAf:
+      _id: sEDNMmFYj4zSuIAf
       ability:
         attack: dex
         critMult: 2
@@ -42,6 +43,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       touch: true
       uses:
         cost: '0'

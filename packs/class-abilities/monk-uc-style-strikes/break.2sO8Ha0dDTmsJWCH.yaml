@@ -8,7 +8,8 @@ name: Break
 system:
   abilityType: ex
   actions:
-    - _id: UuyN11rccy8eukvF
+    UuyN11rccy8eukvF:
+      _id: UuyN11rccy8eukvF
       ability:
         attack: _default
         critMult: 2
@@ -30,7 +31,9 @@ system:
           - Add dealt damage as bonus for grapple roll.
       range:
         units: melee
-    - _id: moWvawAcozgiUwAd
+      sort: 0
+    moWvawAcozgiUwAd:
+      _id: moWvawAcozgiUwAd
       activation:
         type: nonaction
         unchained:
@@ -46,6 +49,7 @@ system:
           - Add dealt damage as bonus for escape artist roll.
       range:
         units: melee
+      sort: 100000
       tag: escapeArtist
   associations:
     classes:

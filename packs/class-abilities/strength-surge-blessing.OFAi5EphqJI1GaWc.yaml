@@ -7,7 +7,8 @@ name: Strength Surge (Blessing)
 system:
   abilityType: su
   actions:
-    - _id: rsywf3q3bjm4b4ch
+    rsywf3q3bjm4b4ch:
+      _id: rsywf3q3bjm4b4ch
       activation:
         type: swift
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

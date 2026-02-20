@@ -7,7 +7,8 @@ name: Martyr’s Sacrifice
 system:
   abilityType: su
   actions:
-    - _id: nC3BQ3bp0d4qIk8I
+    nC3BQ3bp0d4qIk8I:
+      _id: nC3BQ3bp0d4qIk8I
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       range:
         units: ft
         value: '50'
+      sort: 0
       target:
         value: One Ally
   associations:

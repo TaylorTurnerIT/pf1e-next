@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Litany of Duty
 system:
   actions:
-    - _id: lTcwa1a0UruhxOnD
+    lTcwa1a0UruhxOnD:
+      _id: lTcwa1a0UruhxOnD
       activation:
         type: immediate
         unchained:
@@ -17,6 +18,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

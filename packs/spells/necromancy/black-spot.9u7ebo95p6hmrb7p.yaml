@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Black Spot
 system:
   actions:
-    - _id: 7jmcefuh3fu8yr94
+    7jmcefuh3fu8yr94:
+      _id: 7jmcefuh3fu8yr94
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: creature touched
   components:

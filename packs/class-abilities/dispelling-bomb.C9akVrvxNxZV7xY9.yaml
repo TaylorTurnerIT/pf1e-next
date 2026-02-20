@@ -6,7 +6,8 @@ img: icons/magic/symbols/runes-star-orange-purple.webp
 name: Dispelling Bomb
 system:
   actions:
-    - _id: wsgGaE1zFmkTkrWq
+    wsgGaE1zFmkTkrWq:
+      _id: wsgGaE1zFmkTkrWq
       ability:
         attack: dex
         critMult: 2
@@ -27,6 +28,7 @@ system:
       range:
         units: ft
         value: '20'
+      sort: 0
       touch: true
   associations:
     classes:

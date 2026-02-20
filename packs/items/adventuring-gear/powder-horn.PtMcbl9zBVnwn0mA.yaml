@@ -7,13 +7,15 @@ img: icons/containers/ammunition/powder-horn-leather.webp
 name: Powder horn
 system:
   actions:
-    - _id: LTFIcpPw1pKiN4yt
+    LTFIcpPw1pKiN4yt:
+      _id: LTFIcpPw1pKiN4yt
       activation:
         type: nonaction
         unchained:
           type: nonaction
       img: systems/pf1/icons/items/inventory/horn-drinking.jpg
       name: Use
+      sort: 0
   description:
     value: >-
       <p>Typically crafted from hollowed-out animal horn, but increasingly

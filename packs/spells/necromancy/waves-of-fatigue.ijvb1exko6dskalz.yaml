@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Waves of Fatigue
 system:
   actions:
-    - _id: blzyv5p5qsemh219
+    blzyv5p5qsemh219:
+      _id: blzyv5p5qsemh219
       activation:
         type: standard
         unchained:
@@ -27,6 +28,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
   components:
     somatic: true
     verbal: true

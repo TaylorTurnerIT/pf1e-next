@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Flare Burst
 system:
   actions:
-    - _id: icsmx1539m0wgngk
+    icsmx1539m0wgngk:
+      _id: icsmx1539m0wgngk
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
   components:
     verbal: true
   description:

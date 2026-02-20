@@ -7,7 +7,8 @@ img: icons/commodities/materials/feather-white.webp
 name: Feather Fall
 system:
   actions:
-    - _id: jf1nmk51mmjucjvi
+    jf1nmk51mmjucjvi:
+      _id: jf1nmk51mmjucjvi
       actionType: spellsave
       activation:
         type: immediate
@@ -16,9 +17,6 @@ system:
       duration:
         units: spec
         value: until landing or 1 round/level
-      measureTemplate:
-        size: '10'
-        type: circle
       name: Use
       range:
         units: close
@@ -26,12 +24,11 @@ system:
         description: Will negates or Will negates (object)
         harmless: true
         type: will
+      sort: 0
       target:
         value: >-
           one Medium or smaller freefalling object or creature/level, no two of
           which may be more than 20 ft. apart
-      targets:
-        limit: '@cl'
   components:
     verbal: true
   description:

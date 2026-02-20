@@ -7,7 +7,8 @@ img: icons/magic/symbols/rune-sigil-red-orange.webp
 name: Explosive Runes
 system:
   actions:
-    - _id: vrdqsc4j58si3hvm
+    vrdqsc4j58si3hvm:
+      _id: vrdqsc4j58si3hvm
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
         units: touch
       save:
         description: see text
+      sort: 0
       target:
         value: one touched object weighing no more than 10 lbs.
   components:

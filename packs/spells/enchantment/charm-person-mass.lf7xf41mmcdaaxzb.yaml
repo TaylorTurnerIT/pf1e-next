@@ -7,7 +7,8 @@ img: icons/skills/social/diplomacy-handshake.webp
 name: Charm Person, Mass
 system:
   actions:
-    - _id: 23dj8xnmffr032ia
+    23dj8xnmffr032ia:
+      _id: 23dj8xnmffr032ia
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: >-
           one or more humanoid creatures, no two of which can be more than 30

@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Unravel Destiny
 system:
   actions:
-    - _id: ctxx0mpx7jrew09p
+    ctxx0mpx7jrew09p:
+      _id: ctxx0mpx7jrew09p
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

@@ -7,7 +7,8 @@ img: icons/weapons/hammers/hammer-double-glowing-yellow.webp
 name: Spiritual Weapon
 system:
   actions:
-    - _id: rpg166e9d8a2utgy
+    rpg166e9d8a2utgy:
+      _id: rpg166e9d8a2utgy
       activation:
         type: standard
         unchained:
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: medium
+      sort: 0
   components:
     divineFocus: 1
     somatic: true

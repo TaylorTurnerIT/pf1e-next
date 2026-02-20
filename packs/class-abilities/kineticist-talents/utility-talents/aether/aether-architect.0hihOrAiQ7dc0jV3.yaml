@@ -8,7 +8,8 @@ name: Aether Architect
 system:
   abilityType: su
   actions:
-    - _id: 6ue91msgq3szgz0t
+    6ue91msgq3szgz0t:
+      _id: 6ue91msgq3szgz0t
       activation:
         cost: 10
         type: minute
@@ -18,9 +19,11 @@ system:
       duration:
         units: seeText
       name: Concentration
+      sort: 0
       uses:
         cost: '0'
-    - _id: Mi6fmdpHJvUjdA22
+    Mi6fmdpHJvUjdA22:
+      _id: Mi6fmdpHJvUjdA22
       activation:
         cost: 10
         type: minute
@@ -30,6 +33,7 @@ system:
       duration:
         units: seeText
       name: Until Destroyed
+      sort: 100000
   associations:
     classes:
       - Kineticist

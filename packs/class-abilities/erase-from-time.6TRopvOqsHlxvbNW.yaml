@@ -7,7 +7,8 @@ name: Erase from Time
 system:
   abilityType: su
   actions:
-    - _id: 3fok40s4535zo7g6
+    3fok40s4535zo7g6:
+      _id: 3fok40s4535zo7g6
       ability:
         critMult: 2
         critRange: 20
@@ -27,6 +28,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: creature touched
       touch: true

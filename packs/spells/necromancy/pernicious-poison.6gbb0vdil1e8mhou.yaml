@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Pernicious Poison
 system:
   actions:
-    - _id: hg3g350s94a2y2fz
+    hg3g350s94a2y2fz:
+      _id: hg3g350s94a2y2fz
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
   components:

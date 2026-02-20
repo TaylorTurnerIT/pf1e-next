@@ -7,7 +7,8 @@ img: systems/pf1/icons/skills/light_04.jpg
 name: Bless
 system:
   actions:
-    - _id: f1mjszoarng3iehw
+    f1mjszoarng3iehw:
+      _id: f1mjszoarng3iehw
       activation:
         type: standard
         unchained:
@@ -18,18 +19,13 @@ system:
         units: minute
         value: '@cl'
       measureTemplate:
-        area: burst
-        origin:
-          center: true
-          self: true
         size: '50'
         type: circle
       name: Use
       range:
         units: ft
         value: '50'
-      targets:
-        disposition: friendly
+      sort: 0
   components:
     divineFocus: 1
     somatic: true

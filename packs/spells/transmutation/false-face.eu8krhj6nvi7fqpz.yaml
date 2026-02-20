@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: False Face
 system:
   actions:
-    - _id: 6dwh4ek6r4hdd3bj
+    6dwh4ek6r4hdd3bj:
+      _id: 6dwh4ek6r4hdd3bj
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

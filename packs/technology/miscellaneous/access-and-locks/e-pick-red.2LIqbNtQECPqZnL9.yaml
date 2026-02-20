@@ -7,12 +7,14 @@ img: icons/skills/trades/security-locksmith-key-gray.webp
 name: E-pick (red)
 system:
   actions:
-    - _id: 16dkt5bzxakif9oc
+    16dkt5bzxakif9oc:
+      _id: 16dkt5bzxakif9oc
       activation:
         type: move
         unchained:
           type: action
       name: Use
+      sort: 0
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>

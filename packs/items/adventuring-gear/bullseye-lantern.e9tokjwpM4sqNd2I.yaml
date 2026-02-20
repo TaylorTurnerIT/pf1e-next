@@ -7,7 +7,17 @@ img: icons/sundries/lights/lantern-bullseye-signal-copper.webp
 name: Bullseye lantern
 system:
   actions:
-    - _id: frUbQFGErV3v1P2V
+    7mmMvv1937gqih5b:
+      _id: 7mmMvv1937gqih5b
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Extinguish
+      sort: 100000
+      tag: extinguish
+    frUbQFGErV3v1P2V:
+      _id: frUbQFGErV3v1P2V
       activation:
         type: nonaction
         unchained:
@@ -16,14 +26,8 @@ system:
         units: hour
         value: '6'
       name: Ignite
+      sort: 0
       tag: ignite
-    - _id: 7mmMvv1937gqih5b
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      name: Extinguish
-      tag: extinguish
   description:
     value: >-
       <p>A bullseye lantern provides normal light in a 60-foot cone and

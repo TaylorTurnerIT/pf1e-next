@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Implanted Projection
 system:
   actions:
-    - _id: j5qarm8qf7crto81
+    j5qarm8qf7crto81:
+      _id: j5qarm8qf7crto81
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

@@ -6,12 +6,14 @@ img: icons/containers/chest/chest-simple-box-red.webp
 name: Healer's Kit
 system:
   actions:
-    - _id: 5NJDROOUPpWlCn1N
+    5NJDROOUPpWlCn1N:
+      _id: 5NJDROOUPpWlCn1N
       activation:
         type: hour
         unchained:
           type: hour
       name: Treat Deadly Wounds
+      sort: 0
       uses:
         cost: '2'
   changes:

@@ -6,7 +6,8 @@ img: icons/magic/air/fog-gas-smoke-swirling-gray.webp
 name: Smoke Bomb
 system:
   actions:
-    - _id: iaK2NvBWoi7yKaAm
+    iaK2NvBWoi7yKaAm:
+      _id: iaK2NvBWoi7yKaAm
       ability:
         attack: dex
         critMult: 2
@@ -45,9 +46,11 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex halves splash damage
         type: ref
+      sort: 0
       splash: true
       touch: true
-    - _id: kC73OEt81tnprIix
+    kC73OEt81tnprIix:
+      _id: kC73OEt81tnprIix
       actionType: save
       activation:
         type: nonaction
@@ -65,6 +68,7 @@ system:
         size: '10'
         type: circle
       name: Fog Cloud
+      sort: 100000
       uses:
         cost: '0'
   associations:

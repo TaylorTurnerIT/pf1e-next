@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Enshroud Thoughts
 system:
   actions:
-    - _id: ajo8dhbst342yvqa
+    ajo8dhbst342yvqa:
+      _id: ajo8dhbst342yvqa
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: you
   components:

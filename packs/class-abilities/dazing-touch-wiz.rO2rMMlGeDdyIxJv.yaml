@@ -7,7 +7,8 @@ name: Dazing Touch (WIZ)
 system:
   abilityType: sp
   actions:
-    - _id: 2yj12u668uu4iyr6
+    2yj12u668uu4iyr6:
+      _id: 2yj12u668uu4iyr6
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
       touch: true

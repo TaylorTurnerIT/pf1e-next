@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Ego Whip IV
 system:
   actions:
-    - _id: 8yzotvgwl381atft
+    8yzotvgwl381atft:
+      _id: 8yzotvgwl381atft
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will partial
         type: will
+      sort: 0
       target:
         value: one creature
   components:

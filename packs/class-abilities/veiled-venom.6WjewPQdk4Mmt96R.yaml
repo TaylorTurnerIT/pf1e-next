@@ -7,7 +7,8 @@ name: Veiled Venom
 system:
   abilityType: sp
   actions:
-    - _id: axcw95uv50eokjnh
+    axcw95uv50eokjnh:
+      _id: axcw95uv50eokjnh
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
   associations:

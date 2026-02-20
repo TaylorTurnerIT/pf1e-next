@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Fabricate
 system:
   actions:
-    - _id: eTM5wch2j5pg6vHS
+    eTM5wch2j5pg6vHS:
+      _id: eTM5wch2j5pg6vHS
       activation:
         type: standard
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: up to 10 cu. ft./level; see text
   components:

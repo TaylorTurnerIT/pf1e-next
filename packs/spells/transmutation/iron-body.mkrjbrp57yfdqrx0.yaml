@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Iron Body
 system:
   actions:
-    - _id: b43bdgia2am1833n
+    b43bdgia2am1833n:
+      _id: b43bdgia2am1833n
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

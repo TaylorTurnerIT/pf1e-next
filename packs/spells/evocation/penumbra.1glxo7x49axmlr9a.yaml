@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Penumbra
 system:
   actions:
-    - _id: vog1ccsfbggb4nst
+    vog1ccsfbggb4nst:
+      _id: vog1ccsfbggb4nst
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature or object touched
   components:

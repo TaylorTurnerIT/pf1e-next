@@ -7,12 +7,14 @@ name: Quick Shot (UC)
 system:
   abilityType: ex
   actions:
-    - _id: esqnh7e1ebmxudw8
+    esqnh7e1ebmxudw8:
+      _id: esqnh7e1ebmxudw8
       activation:
         type: swift
         unchained:
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Rogue (Unchained)

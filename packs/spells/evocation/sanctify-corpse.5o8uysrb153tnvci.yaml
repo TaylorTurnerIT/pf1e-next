@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Sanctify Corpse
 system:
   actions:
-    - _id: t3uv51sf4y13fcre
+    t3uv51sf4y13fcre:
+      _id: t3uv51sf4y13fcre
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: corpse touched
   components:

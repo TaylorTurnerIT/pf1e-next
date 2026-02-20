@@ -18,12 +18,14 @@ system:
       name: Piton
       system:
         actions:
-          - _id: 6TQ2nNUrWUZrU0Go
+          6TQ2nNUrWUZrU0Go:
+            _id: 6TQ2nNUrWUZrU0Go
             activation:
               type: nonaction
               unchained:
                 type: nonaction
             name: Use
+            sort: 0
         description:
           value: >-
             <p>A piton is an iron spike with a loop or ring on the end so you
@@ -51,12 +53,14 @@ system:
       name: Soap
       system:
         actions:
-          - _id: ootoocddr3l2eoat
+          ootoocddr3l2eoat:
+            _id: ootoocddr3l2eoat
             activation:
               type: special
               unchained:
                 type: special
             name: Use
+            sort: 0
         description:
           value: >-
             <p>You can use this thick block of soap to scrub clothes, pots,
@@ -117,13 +121,15 @@ system:
       name: Flint And Steel
       system:
         actions:
-          - _id: nOah5FBBvcEip0El
+          nOah5FBBvcEip0El:
+            _id: nOah5FBBvcEip0El
             activation:
               type: full
               unchained:
                 cost: 3
                 type: action
             name: Light any fire
+            sort: 0
         description:
           value: >-
             <p>Lighting a <em>torch</em> with a <em>flint and steel</em> is a
@@ -149,7 +155,20 @@ system:
       name: Caltrops
       system:
         actions:
-          - _id: fYunecqFrSBmcWnN
+          FbzhZuexuXZwf7h0:
+            _id: FbzhZuexuXZwf7h0
+            activation:
+              type: move
+              unchained:
+                cost: 2
+                type: action
+            measureTemplate:
+              size: '5'
+              type: rect
+            name: Use
+            sort: 100000
+          fYunecqFrSBmcWnN:
+            _id: fYunecqFrSBmcWnN
             actionType: mwak
             activation:
               type: nonaction
@@ -168,18 +187,9 @@ system:
                 - >-
                   If the creature is wearing shoes or other footwear, it gets a
                   +2 armor bonus to AC.
+            sort: 0
             uses:
               cost: '0'
-          - _id: FbzhZuexuXZwf7h0
-            activation:
-              type: move
-              unchained:
-                cost: 2
-                type: action
-            measureTemplate:
-              size: '5'
-              type: rect
-            name: Use
         description:
           value: >-
             <p>A caltrop is a four-pronged metal spike crafted so that one prong
@@ -226,12 +236,14 @@ system:
       name: Chalk
       system:
         actions:
-          - _id: 8uuJkzDw0m8gjycv
+          8uuJkzDw0m8gjycv:
+            _id: 8uuJkzDw0m8gjycv
             activation:
               type: move
               unchained:
                 type: action
             name: Use
+            sort: 0
         description:
           value: >-
             <p>This fat piece of white chalk easily marks wood, metal, or stone.
@@ -337,12 +349,14 @@ system:
       name: Trail Rations
       system:
         actions:
-          - _id: VdYbDgVtRRoWmGoA
+          VdYbDgVtRRoWmGoA:
+            _id: VdYbDgVtRRoWmGoA
             activation:
               type: nonaction
               unchained:
                 type: nonaction
             name: Use
+            sort: 0
         description:
           value: >-
             <p>The listed price is for a day's worth of food. This bland food is
@@ -505,15 +519,18 @@ system:
       name: Torch
       system:
         actions:
-          - _id: 7IkvstJGhp2Kfl21
+          7IkvstJGhp2Kfl21:
+            _id: 7IkvstJGhp2Kfl21
             activation:
               type: full
               unchained:
                 cost: 3
                 type: action
             name: Enlight (using flint and steal)
+            sort: 0
             tag: ignite
-          - _id: KNOoanyFVJlRjrdg
+          KNOoanyFVJlRjrdg:
+            _id: KNOoanyFVJlRjrdg
             ability:
               attack: str
               damage: str
@@ -535,14 +552,17 @@ system:
             extraAttacks:
               type: standard
             name: Attack
+            sort: 100000
             uses:
               cost: '0'
-          - _id: shc8HOmsOaDPbFKX
+          shc8HOmsOaDPbFKX:
+            _id: shc8HOmsOaDPbFKX
             activation:
               type: nonaction
               unchained:
                 type: nonaction
             name: Extinguish
+            sort: 200000
             tag: extinguish
         description:
           value: >-
@@ -707,7 +727,8 @@ system:
       name: Grappling hook, common
       system:
         actions:
-          - _id: Vl2OjpyOzAneEcmO
+          Vl2OjpyOzAneEcmO:
+            _id: Vl2OjpyOzAneEcmO
             actionType: twak
             activation:
               type: attack
@@ -718,6 +739,7 @@ system:
               maxIncrements: 5
               units: ft
               value: '10'
+            sort: 0
         description:
           value: >-
             <p>Throwing a grappling hook requires a ranged attack roll, treating

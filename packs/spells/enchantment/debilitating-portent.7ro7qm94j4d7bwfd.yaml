@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Debilitating Portent
 system:
   actions:
-    - _id: 8jqg0k5wo1svmbpk
+    8jqg0k5wo1svmbpk:
+      _id: 8jqg0k5wo1svmbpk
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: medium
+      sort: 0
       target:
         value: one creature
   components:

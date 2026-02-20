@@ -7,31 +7,8 @@ img: systems/pf1/icons/items/weapons/hunga-munga.PNG
 name: Hunga Munga
 system:
   actions:
-    - _id: xuxdao639omls9zc
-      ability:
-        attack: _default
-        critMult: 2
-        critRange: 20
-        damage: str
-        damageMult: 1
-      actionType: twak
-      activation:
-        type: attack
-        unchained:
-          type: attack
-      damage:
-        parts:
-          - formula: sizeRoll(1, 6, @size)
-            types:
-              - piercing
-      duration:
-        units: inst
-      name: Throw
-      range:
-        maxIncrements: 5
-        units: ft
-        value: '15'
-    - _id: SwmYBlvEK6I2Wq0X
+    SwmYBlvEK6I2Wq0X:
+      _id: SwmYBlvEK6I2Wq0X
       ability:
         attack: _default
         critMult: 2
@@ -59,8 +36,35 @@ system:
       range:
         units: ft
         value: '15'
+      sort: 100000
       uses:
         cost: '0'
+    xuxdao639omls9zc:
+      _id: xuxdao639omls9zc
+      ability:
+        attack: _default
+        critMult: 2
+        critRange: 20
+        damage: str
+        damageMult: 1
+      actionType: twak
+      activation:
+        type: attack
+        unchained:
+          type: attack
+      damage:
+        parts:
+          - formula: sizeRoll(1, 6, @size)
+            types:
+              - piercing
+      duration:
+        units: inst
+      name: Throw
+      range:
+        maxIncrements: 5
+        units: ft
+        value: '15'
+      sort: 0
   baseTypes:
     - Hunga Munga
   description:

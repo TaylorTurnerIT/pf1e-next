@@ -7,7 +7,8 @@ name: Heavenly Fire
 system:
   abilityType: sp
   actions:
-    - _id: tx77yrh1b7i5f1nf
+    tx77yrh1b7i5f1nf:
+      _id: tx77yrh1b7i5f1nf
       ability:
         critMult: 2
         critRange: 20
@@ -28,6 +29,7 @@ system:
       range:
         units: spec
         value: '30'
+      sort: 0
       touch: true
   associations:
     classes:

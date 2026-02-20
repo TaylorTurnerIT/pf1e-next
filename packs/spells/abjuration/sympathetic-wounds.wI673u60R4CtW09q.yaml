@@ -7,7 +7,8 @@ img: icons/skills/wounds/injury-eyes-blood-red.webp
 name: Sympathetic Wounds
 system:
   actions:
-    - _id: qPB6MJczn1Jp9e8n
+    qPB6MJczn1Jp9e8n:
+      _id: qPB6MJczn1Jp9e8n
       actionType: spellsave
       activation:
         type: standard
@@ -20,6 +21,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

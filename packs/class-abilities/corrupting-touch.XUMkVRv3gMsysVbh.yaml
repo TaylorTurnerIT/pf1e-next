@@ -7,7 +7,8 @@ name: Corrupting Touch
 system:
   abilityType: sp
   actions:
-    - _id: a1kiasrtdahpwuhs
+    a1kiasrtdahpwuhs:
+      _id: a1kiasrtdahpwuhs
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
       touch: true

@@ -7,12 +7,14 @@ img: icons/equipment/neck/pendant-rough-gold-purple.webp
 name: Talisman of Protection From Flames, Lesser
 system:
   actions:
-    - _id: gsrGVy9qN2i7eDKN
+    gsrGVy9qN2i7eDKN:
+      _id: gsrGVy9qN2i7eDKN
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Use
+      sort: 0
   aura:
     school: abj
   cl: 5

@@ -7,13 +7,15 @@ name: Executioner's Strike
 system:
   abilityType: su
   actions:
-    - _id: ilweaq9jj6hjhvtr
+    ilweaq9jj6hjhvtr:
+      _id: ilweaq9jj6hjhvtr
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Inquisitor

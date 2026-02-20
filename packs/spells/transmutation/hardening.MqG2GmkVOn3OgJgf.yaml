@@ -7,7 +7,8 @@ img: icons/commodities/metal/mail-scale-steel.webp
 name: Hardening
 system:
   actions:
-    - _id: u39zpdhepiwcxi7r
+    u39zpdhepiwcxi7r:
+      _id: u39zpdhepiwcxi7r
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
         description: Will negates (object)
         harmless: true
         type: will
+      sort: 0
       target:
         value: one item of a volume no greater than 10 cu. ft./level
   components:

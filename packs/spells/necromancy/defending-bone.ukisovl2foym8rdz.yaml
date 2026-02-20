@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Defending Bone
 system:
   actions:
-    - _id: 9qor0txlaeitygjt
+    9qor0txlaeitygjt:
+      _id: 9qor0txlaeitygjt
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

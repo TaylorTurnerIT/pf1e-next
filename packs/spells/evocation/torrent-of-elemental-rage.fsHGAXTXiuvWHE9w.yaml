@@ -7,7 +7,8 @@ img: icons/magic/air/wind-tornado-cyclone-purple-pink.webp
 name: Torrent of Elemental Rage
 system:
   actions:
-    - _id: OXGRm1t5Oxk7awqP
+    OXGRm1t5Oxk7awqP:
+      _id: OXGRm1t5Oxk7awqP
       actionType: spellsave
       activation:
         type: standard
@@ -44,6 +45,7 @@ system:
       save:
         description: Reflex half
         type: ref
+      sort: 0
   components:
     divineFocus: 2
     material: true

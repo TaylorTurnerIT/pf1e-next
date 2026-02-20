@@ -7,7 +7,8 @@ img: icons/creatures/invertebrates/spider-pink-purple.webp
 name: Spider Climb, Communal
 system:
   actions:
-    - _id: p4qxr9bx5tu9admx
+    p4qxr9bx5tu9admx:
+      _id: p4qxr9bx5tu9admx
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creatures touched
   components:

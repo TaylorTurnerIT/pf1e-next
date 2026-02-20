@@ -7,7 +7,8 @@ img: icons/weapons/staves/staff-vines-green.webp
 name: Shillelagh
 system:
   actions:
-    - _id: uvy6d3oxyhr1sn9f
+    uvy6d3oxyhr1sn9f:
+      _id: uvy6d3oxyhr1sn9f
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates (object)
         type: will
+      sort: 0
       target:
         value: one touched nonmagical oak club or quarterstaff
   components:

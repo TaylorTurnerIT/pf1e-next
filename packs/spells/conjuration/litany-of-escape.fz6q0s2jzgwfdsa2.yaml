@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Litany of Escape
 system:
   actions:
-    - _id: bjt4ccf2qvjl3aot
+    bjt4ccf2qvjl3aot:
+      _id: bjt4ccf2qvjl3aot
       activation:
         type: swift
         unchained:
@@ -17,6 +18,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: one willing creature that is grappled
   components:

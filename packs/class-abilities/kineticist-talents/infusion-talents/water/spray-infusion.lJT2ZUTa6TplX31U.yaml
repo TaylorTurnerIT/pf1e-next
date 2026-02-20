@@ -8,7 +8,8 @@ name: Spray Infusion
 system:
   abilityType: su
   actions:
-    - _id: ampxiyfvmftdzezo
+    ampxiyfvmftdzezo:
+      _id: ampxiyfvmftdzezo
       actionType: save
       activation:
         type: nonaction
@@ -22,6 +23,7 @@ system:
         dc: 10[Base] + 4[Level] + @abilities.dex.mod[Dex]
         description: Reflex half
         type: ref
+      sort: 0
       uses:
         cost: '3'
   associations:

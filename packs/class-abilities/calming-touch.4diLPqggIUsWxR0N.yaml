@@ -7,7 +7,8 @@ name: Calming Touch
 system:
   abilityType: sp
   actions:
-    - _id: qxs2f13i3f23ojuy
+    qxs2f13i3f23ojuy:
+      _id: qxs2f13i3f23ojuy
       actionType: heal
       activation:
         type: standard
@@ -27,6 +28,7 @@ system:
           - Removes the fatigued, shaken, and sickened.
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
       touch: true

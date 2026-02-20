@@ -7,7 +7,8 @@ name: Sacrificial Exchange
 system:
   abilityType: su
   actions:
-    - _id: 3iabj0cr4m3jotyc
+    3iabj0cr4m3jotyc:
+      _id: 3iabj0cr4m3jotyc
       activation:
         type: swift
         unchained:
@@ -16,6 +17,7 @@ system:
         units: hour
         value: '@class.level'
       name: Use
+      sort: 0
   associations:
     classes:
       - Sorcerer

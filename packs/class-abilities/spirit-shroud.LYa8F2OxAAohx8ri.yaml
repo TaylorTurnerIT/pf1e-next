@@ -7,7 +7,8 @@ name: Spirit Shroud
 system:
   abilityType: su
   actions:
-    - _id: 0wnd9qynt9uzp8ba
+    0wnd9qynt9uzp8ba:
+      _id: 0wnd9qynt9uzp8ba
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

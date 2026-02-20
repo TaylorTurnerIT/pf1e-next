@@ -7,7 +7,8 @@ img: icons/commodities/gems/gem-faceted-cushion-teal-black.webp
 name: Air Crystals
 system:
   actions:
-    - _id: Z1Vvudg5pFih8lEg
+    Z1Vvudg5pFih8lEg:
+      _id: Z1Vvudg5pFih8lEg
       activation:
         type: standard
         unchained:
@@ -17,6 +18,7 @@ system:
         units: minute
         value: '1'
       name: Use
+      sort: 0
   description:
     value: >-
       <p>These unpleasant-tasting, alchemically grown crystals release

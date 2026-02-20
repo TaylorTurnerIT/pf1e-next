@@ -7,7 +7,8 @@ img: icons/magic/control/sleep-bubble-purple.webp
 name: Dream
 system:
   actions:
-    - _id: q9l11l9hbmo0vqcc
+    q9l11l9hbmo0vqcc:
+      _id: q9l11l9hbmo0vqcc
       activation:
         type: minute
         unchained:
@@ -17,10 +18,9 @@ system:
       name: Use
       range:
         units: unlimited
+      sort: 0
       target:
         value: one living creature touched
-      targets:
-        limit: '1'
   components:
     somatic: true
     verbal: true

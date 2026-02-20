@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-orange.webp
 name: Bolt of Glory
 system:
   actions:
-    - _id: pd3r75n0a4gqqder
+    pd3r75n0a4gqqder:
+      _id: pd3r75n0a4gqqder
       ability:
         attack: dex
         critMult: 2
@@ -28,6 +29,7 @@ system:
           - 'High damage: [[(min(15, @cl))d6]]'
       range:
         units: close
+      sort: 0
   components:
     divineFocus: 1
     somatic: true

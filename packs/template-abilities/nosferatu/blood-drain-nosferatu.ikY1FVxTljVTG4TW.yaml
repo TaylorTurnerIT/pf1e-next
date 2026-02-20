@@ -8,7 +8,8 @@ name: Blood Drain (Nosferatu)
 system:
   abilityType: ex
   actions:
-    - _id: xLsGaaZVgU83q8Wf
+    xLsGaaZVgU83q8Wf:
+      _id: xLsGaaZVgU83q8Wf
       activation:
         type: attack
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: melee
+      sort: 0
   description:
     value: >-
       <p>A nosferatu can suck blood from a @Condition[helpless;info], willing,

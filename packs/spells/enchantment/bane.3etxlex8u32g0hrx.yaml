@@ -7,7 +7,8 @@ img: systems/pf1/icons/spells/evil-eye-eerie-1.jpg
 name: Bane
 system:
   actions:
-    - _id: o384kanadusi0ifq
+    o384kanadusi0ifq:
+      _id: o384kanadusi0ifq
       actionType: spellsave
       activation:
         type: standard
@@ -28,6 +29,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
   components:
     divineFocus: 1
     somatic: true

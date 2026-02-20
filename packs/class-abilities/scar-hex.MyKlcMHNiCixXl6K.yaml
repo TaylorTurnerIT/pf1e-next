@@ -7,7 +7,8 @@ name: Scar Hex
 system:
   abilityType: su
   actions:
-    - _id: lgumadlcailsn5zq
+    lgumadlcailsn5zq:
+      _id: lgumadlcailsn5zq
       actionType: save
       activation:
         type: standard
@@ -23,11 +24,13 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Will negates
         type: will
+      sort: 0
       target:
         value: creature touched
       uses:
         cost: '1'
-    - _id: pj8bx4ucZPgywv3F
+    pj8bx4ucZPgywv3F:
+      _id: pj8bx4ucZPgywv3F
       activation:
         type: move
         unchained:
@@ -37,6 +40,7 @@ system:
       name: Remove
       range:
         units: unlimited
+      sort: 100000
       uses:
         cost: '-1'
   associations:

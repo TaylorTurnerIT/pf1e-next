@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: What Grows Within
 system:
   actions:
-    - _id: hbxqjf2gif6i5fy6
+    hbxqjf2gif6i5fy6:
+      _id: hbxqjf2gif6i5fy6
       actionType: spellsave
       activation:
         type: swift
@@ -22,6 +23,7 @@ system:
         units: personal
       save:
         description: see text
+      sort: 0
   components:
     verbal: true
   description:

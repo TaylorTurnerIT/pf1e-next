@@ -7,7 +7,44 @@ img: icons/weapons/swords/greatsword-evil-green.webp
 name: Null blade
 system:
   actions:
-    - _id: j09spkb4mjkxcacj
+    57JxsjbRVHZf3M9D:
+      _id: 57JxsjbRVHZf3M9D
+      activation:
+        type: swift
+        unchained:
+          type: action
+      duration:
+        units: inst
+      name: Activate Blade
+      range:
+        units: personal
+      sort: 100000
+    6P6KLkafruEOsiYp:
+      _id: 6P6KLkafruEOsiYp
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      duration:
+        units: inst
+      name: Dispel Magic / Discharge
+      notes:
+        effect:
+          - >-
+            Roll d20+11 as
+            @UUID[Compendium.pf1.spells.Item.gmgwyjfpeuuc4t4o]{Dispel Magic}
+            check against the target.
+      range:
+        units: melee
+      save:
+        dc: '14'
+        description: Fortitude negates discharge
+        type: fort
+      sort: 200000
+      uses:
+        cost: '1'
+    j09spkb4mjkxcacj:
+      _id: j09spkb4mjkxcacj
       ability:
         attack: _default
         critMult: 2
@@ -69,38 +106,7 @@ system:
       range:
         units: melee
         value: '5'
-    - _id: 57JxsjbRVHZf3M9D
-      activation:
-        type: swift
-        unchained:
-          type: action
-      duration:
-        units: inst
-      name: Activate Blade
-      range:
-        units: personal
-    - _id: 6P6KLkafruEOsiYp
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      duration:
-        units: inst
-      name: Dispel Magic / Discharge
-      notes:
-        effect:
-          - >-
-            Roll d20+11 as
-            @UUID[Compendium.pf1.spells.Item.gmgwyjfpeuuc4t4o]{Dispel Magic}
-            check against the target.
-      range:
-        units: melee
-      save:
-        dc: '14'
-        description: Fortitude negates discharge
-        type: fort
-      uses:
-        cost: '1'
+      sort: 0
   aura:
     school: abj
   baseTypes:

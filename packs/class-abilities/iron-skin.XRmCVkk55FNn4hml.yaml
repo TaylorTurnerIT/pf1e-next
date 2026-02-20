@@ -7,7 +7,8 @@ name: Iron Skin
 system:
   abilityType: su
   actions:
-    - _id: 7wHGJeOwbzGFyaGU
+    7wHGJeOwbzGFyaGU:
+      _id: 7wHGJeOwbzGFyaGU
       activation:
         type: standard
         unchained:
@@ -17,6 +18,7 @@ system:
         units: minute
         value: '10'
       name: Use
+      sort: 0
   associations:
     classes:
       - Wizard

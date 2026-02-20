@@ -7,7 +7,8 @@ name: Shard Soul
 system:
   abilityType: su
   actions:
-    - _id: jej0bfkokz8q2xak
+    jej0bfkokz8q2xak:
+      _id: jej0bfkokz8q2xak
       actionType: save
       activation:
         type: standard
@@ -29,6 +30,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.wis.mod
         description: Reflex half
         type: ref
+      sort: 0
       target:
         value: 10-ft. radius burst
   associations:

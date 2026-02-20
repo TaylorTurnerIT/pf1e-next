@@ -7,7 +7,8 @@ name: Mud Missile
 system:
   abilityType: su
   actions:
-    - _id: Eo7cSrR8BNJM9Y6g
+    Eo7cSrR8BNJM9Y6g:
+      _id: Eo7cSrR8BNJM9Y6g
       ability:
         attack: dex
         critMult: 2
@@ -33,6 +34,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       touch: true
   associations:
     classes:

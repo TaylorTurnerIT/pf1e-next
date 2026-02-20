@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Dancing Lantern
 system:
   actions:
-    - _id: jt7ikysg3gds34sm
+    jt7ikysg3gds34sm:
+      _id: jt7ikysg3gds34sm
       activation:
         type: standard
         unchained:
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
   components:
     focus: true
     somatic: true

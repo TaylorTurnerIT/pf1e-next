@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Pain Strike, Mass
 system:
   actions:
-    - _id: rlywrj1fqo4jpysg
+    rlywrj1fqo4jpysg:
+      _id: rlywrj1fqo4jpysg
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: >-
           one living creature/level, no two of which can be more than 30 ft.

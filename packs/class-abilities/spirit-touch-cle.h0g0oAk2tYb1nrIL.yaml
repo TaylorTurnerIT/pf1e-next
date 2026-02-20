@@ -7,7 +7,8 @@ name: Spirit Touch (CLE)
 system:
   abilityType: su
   actions:
-    - _id: gdzm05de67dsypbs
+    gdzm05de67dsypbs:
+      _id: gdzm05de67dsypbs
       activation:
         type: swift
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: held weapon
   associations:

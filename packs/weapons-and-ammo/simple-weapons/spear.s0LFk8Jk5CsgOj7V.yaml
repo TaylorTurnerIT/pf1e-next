@@ -7,7 +7,33 @@ img: systems/pf1/icons/items/weapons/spear.png
 name: Spear
 system:
   actions:
-    - _id: af1masr66zv64208
+    MJUhc7sNk6f6Lr5m:
+      _id: MJUhc7sNk6f6Lr5m
+      ability:
+        attack: _default
+        critMult: 3
+        critRange: 20
+        damage: str
+      actionType: twak
+      activation:
+        type: attack
+        unchained:
+          type: attack
+      damage:
+        parts:
+          - formula: sizeRoll(1, 8, @size)
+            types:
+              - piercing
+      duration:
+        units: inst
+      name: Throw
+      range:
+        maxIncrements: 5
+        units: ft
+        value: '20'
+      sort: 100000
+    af1masr66zv64208:
+      _id: af1masr66zv64208
       ability:
         attack: _default
         critMult: 3
@@ -31,31 +57,9 @@ system:
       range:
         units: melee
         value: '20'
+      sort: 0
       uses:
         cost: '0'
-    - _id: MJUhc7sNk6f6Lr5m
-      ability:
-        attack: _default
-        critMult: 3
-        critRange: 20
-        damage: str
-      actionType: twak
-      activation:
-        type: attack
-        unchained:
-          type: attack
-      damage:
-        parts:
-          - formula: sizeRoll(1, 8, @size)
-            types:
-              - piercing
-      duration:
-        units: inst
-      name: Throw
-      range:
-        maxIncrements: 5
-        units: ft
-        value: '20'
   baseTypes:
     - Spear
   description:

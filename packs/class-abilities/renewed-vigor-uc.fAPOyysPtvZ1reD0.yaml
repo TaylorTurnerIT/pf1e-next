@@ -7,7 +7,8 @@ name: Renewed Vigor (UC)
 system:
   abilityType: ex
   actions:
-    - _id: 6k7ovkkg20lzer42
+    6k7ovkkg20lzer42:
+      _id: 6k7ovkkg20lzer42
       actionType: heal
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
       uses:

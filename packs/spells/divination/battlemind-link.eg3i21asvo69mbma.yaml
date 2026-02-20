@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Battlemind Link
 system:
   actions:
-    - _id: tuerp8n8kkq9asz6
+    tuerp8n8kkq9asz6:
+      _id: tuerp8n8kkq9asz6
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: you and 1 ally
   components:

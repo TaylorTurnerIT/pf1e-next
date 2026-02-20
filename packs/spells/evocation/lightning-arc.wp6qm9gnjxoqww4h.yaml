@@ -7,7 +7,8 @@ img: icons/magic/lightning/bolt-beam-strike-blue.webp
 name: Lightning Arc
 system:
   actions:
-    - _id: i2o3ypssklky4rvi
+    i2o3ypssklky4rvi:
+      _id: i2o3ypssklky4rvi
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Reflex half
         type: ref
+      sort: 0
       target:
         value: two creatures or objects which must be no more than 60 ft. apart
   components:

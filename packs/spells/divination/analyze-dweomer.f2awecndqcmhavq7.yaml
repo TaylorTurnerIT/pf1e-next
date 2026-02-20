@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Analyze Dweomer
 system:
   actions:
-    - _id: 7s0iek6eo9qvv93u
+    7s0iek6eo9qvv93u:
+      _id: 7s0iek6eo9qvv93u
       actionType: spellsave
       activation:
         type: standard
@@ -23,10 +24,9 @@ system:
       save:
         description: none or Will negates; see text
         type: will
+      sort: 0
       target:
         value: one object or creature per caster level
-      targets:
-        limit: '@cl'
   components:
     focus: true
     somatic: true

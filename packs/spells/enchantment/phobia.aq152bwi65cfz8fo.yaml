@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Phobia
 system:
   actions:
-    - _id: gd74u3y75lnj10g4
+    gd74u3y75lnj10g4:
+      _id: gd74u3y75lnj10g4
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one intelligent creature
   components:

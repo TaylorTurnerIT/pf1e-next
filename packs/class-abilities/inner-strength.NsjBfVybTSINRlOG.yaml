@@ -7,7 +7,8 @@ name: Inner Strength
 system:
   abilityType: su
   actions:
-    - _id: yr70596qqvkje6pj
+    yr70596qqvkje6pj:
+      _id: yr70596qqvkje6pj
       actionType: heal
       activation:
         type: swift
@@ -23,6 +24,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

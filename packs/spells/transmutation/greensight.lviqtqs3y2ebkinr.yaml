@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Greensight
 system:
   actions:
-    - _id: 2ztzkvjqjoymq38a
+    2ztzkvjqjoymq38a:
+      _id: 2ztzkvjqjoymq38a
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature touched
   components:

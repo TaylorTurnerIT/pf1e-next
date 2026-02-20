@@ -7,7 +7,8 @@ name: Powerful Smash
 system:
   abilityType: ex
   actions:
-    - _id: tl0el32fm3blhg97
+    tl0el32fm3blhg97:
+      _id: tl0el32fm3blhg97
       actionType: save
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
         description: Fortitude negates dazed
         type: fort
+      sort: 0
       target:
         value: one creature
   associations:

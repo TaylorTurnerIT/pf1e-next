@@ -6,20 +6,8 @@ img: systems/pf1/icons/skills/yellow_13.jpg
 name: Blazing Aura
 system:
   actions:
-    - _id: KM5VWlHrMmIK710y
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      duration:
-        units: turn
-      name: Activate
-      range:
-        units: personal
-      target:
-        value: Self
-    - _id: 0AepmqvPOZkE6ZBD
+    0AepmqvPOZkE6ZBD:
+      _id: 0AepmqvPOZkE6ZBD
       actionType: save
       activation:
         type: nonaction
@@ -35,8 +23,24 @@ system:
         dc: 10 + floor(@attributes.hd.total / 2) + @abilities.con.mod
         description: Reflex half
         type: ref
+      sort: 100000
       uses:
         cost: '0'
+    KM5VWlHrMmIK710y:
+      _id: KM5VWlHrMmIK710y
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: turn
+      name: Activate
+      range:
+        units: personal
+      sort: 0
+      target:
+        value: Self
   description:
     instructions: >-
       <p>Change activation cost to move at 9 ranks of Knowledge (planes) and to

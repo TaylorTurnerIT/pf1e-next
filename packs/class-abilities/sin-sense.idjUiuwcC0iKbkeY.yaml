@@ -7,13 +7,15 @@ name: Sin Sense
 system:
   abilityType: su
   actions:
-    - _id: o3agnqub3xg54j0w
+    o3agnqub3xg54j0w:
+      _id: o3agnqub3xg54j0w
       activation:
         type: full
         unchained:
           cost: 3
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Inquisitor

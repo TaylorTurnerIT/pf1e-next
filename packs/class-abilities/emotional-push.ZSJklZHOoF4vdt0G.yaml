@@ -7,12 +7,14 @@ name: Emotional Push
 system:
   abilityType: su
   actions:
-    - _id: w8smne7tojbvkbqo
+    w8smne7tojbvkbqo:
+      _id: w8smne7tojbvkbqo
       activation:
         type: immediate
         unchained:
           type: reaction
       name: Use
+      sort: 0
   associations:
     classes:
       - Psychic

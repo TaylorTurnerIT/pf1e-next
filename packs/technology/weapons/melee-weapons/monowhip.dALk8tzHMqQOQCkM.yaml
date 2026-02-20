@@ -7,7 +7,8 @@ img: icons/weapons/misc/whip-red-yellow.webp
 name: Monowhip
 system:
   actions:
-    - _id: jw8um3k4v1jhdd8p
+    jw8um3k4v1jhdd8p:
+      _id: jw8um3k4v1jhdd8p
       ability:
         attack: _default
         critMult: 3
@@ -28,6 +29,7 @@ system:
       range:
         units: ft
         value: '15'
+      sort: 0
       touch: true
   baseTypes:
     - Monowhip

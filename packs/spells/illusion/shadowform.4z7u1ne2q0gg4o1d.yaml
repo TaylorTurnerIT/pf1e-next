@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Shadowform
 system:
   actions:
-    - _id: 31txyf8j1ijzg2tx
+    31txyf8j1ijzg2tx:
+      _id: 31txyf8j1ijzg2tx
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates (see text)
         type: will
+      sort: 0
       target:
         value: creature touched
   components:

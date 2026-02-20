@@ -7,12 +7,14 @@ name: Side Step
 system:
   abilityType: sp
   actions:
-    - _id: yai72zd236b8g1ci
+    yai72zd236b8g1ci:
+      _id: yai72zd236b8g1ci
       activation:
         type: move
         unchained:
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Occultist

@@ -8,7 +8,8 @@ name: Smoke Storm
 system:
   abilityType: sp
   actions:
-    - _id: rhi0wm4k08m8ca4i
+    rhi0wm4k08m8ca4i:
+      _id: rhi0wm4k08m8ca4i
       actionType: save
       activation:
         type: standard
@@ -20,6 +21,7 @@ system:
         dc: 10[Base] + 3[Level] + @abilities.con.mod[Con]
         description: Fort negates; see text
         type: fort
+      sort: 0
       uses:
         cost: '0'
   associations:

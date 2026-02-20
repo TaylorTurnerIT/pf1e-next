@@ -7,12 +7,14 @@ name: Mental Placidity
 system:
   abilityType: su
   actions:
-    - _id: zyaw2vxzyvjsiuzz
+    zyaw2vxzyvjsiuzz:
+      _id: zyaw2vxzyvjsiuzz
       activation:
         type: immediate
         unchained:
           type: reaction
       name: Use
+      sort: 0
   associations:
     classes:
       - Psychic

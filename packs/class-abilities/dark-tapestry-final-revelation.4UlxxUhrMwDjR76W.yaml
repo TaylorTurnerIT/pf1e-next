@@ -6,7 +6,8 @@ img: systems/pf1/icons/spells/light-royal-1.jpg
 name: Dark Tapestry Final Revelation
 system:
   actions:
-    - _id: G4KnZVuZfI0ctC1k
+    G4KnZVuZfI0ctC1k:
+      _id: G4KnZVuZfI0ctC1k
       activation:
         type: standard
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Shapechange
       range:
         units: personal
+      sort: 0
       target:
         value: you
   associations:

@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Slave to Sin
 system:
   actions:
-    - _id: w85n3tm6tcnbq6gf
+    w85n3tm6tcnbq6gf:
+      _id: w85n3tm6tcnbq6gf
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates (see below)
         type: will
+      sort: 0
       target:
         value: one living creature
   components:

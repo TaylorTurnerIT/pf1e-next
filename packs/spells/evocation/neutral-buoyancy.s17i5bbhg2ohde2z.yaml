@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Neutral Buoyancy
 system:
   actions:
-    - _id: xd1i0h3a5ghvo0oz
+    xd1i0h3a5ghvo0oz:
+      _id: xd1i0h3a5ghvo0oz
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: creature touched
   components:

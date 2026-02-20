@@ -8,7 +8,16 @@ name: Paired Protectors
 system:
   abilityType: su
   actions:
-    - _id: TPOj7wzZUdM1Kd1s
+    I7reyd0sO6fc8vJL:
+      _id: I7reyd0sO6fc8vJL
+      activation:
+        type: swift
+        unchained:
+          type: action
+      name: Reactivate
+      sort: 100000
+    TPOj7wzZUdM1Kd1s:
+      _id: TPOj7wzZUdM1Kd1s
       activation:
         type: nonaction
         unchained:
@@ -17,12 +26,7 @@ system:
         size: '60'
         type: circle
       name: Use
-    - _id: I7reyd0sO6fc8vJL
-      activation:
-        type: swift
-        unchained:
-          type: action
-      name: Reactivate
+      sort: 0
   description:
     value: >-
       <p>When two or more foo creatures are within 30 feet of one another, they

@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Scouring Winds
 system:
   actions:
-    - _id: civutg2lv7vlow0l
+    civutg2lv7vlow0l:
+      _id: civutg2lv7vlow0l
       activation:
         type: standard
         unchained:
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: medium
+      sort: 0
   components:
     somatic: true
     verbal: true

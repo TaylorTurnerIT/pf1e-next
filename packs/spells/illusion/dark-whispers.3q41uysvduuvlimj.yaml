@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Dark Whispers
 system:
   actions:
-    - _id: nyvf05wl7v2q8j78
+    nyvf05wl7v2q8j78:
+      _id: nyvf05wl7v2q8j78
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: long
+      sort: 0
       target:
         value: one creature/level
   components:

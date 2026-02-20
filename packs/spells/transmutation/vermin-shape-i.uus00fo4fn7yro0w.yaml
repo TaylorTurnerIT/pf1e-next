@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Vermin Shape I
 system:
   actions:
-    - _id: i5gwrz9ohgc9sjl1
+    i5gwrz9ohgc9sjl1:
+      _id: i5gwrz9ohgc9sjl1
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

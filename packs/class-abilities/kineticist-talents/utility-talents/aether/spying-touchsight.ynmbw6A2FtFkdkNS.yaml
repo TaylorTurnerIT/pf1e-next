@@ -8,7 +8,8 @@ name: Spying Touchsight
 system:
   abilityType: sp
   actions:
-    - _id: I8admr9d935qBMvr
+    I8admr9d935qBMvr:
+      _id: I8admr9d935qBMvr
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
         units: seeText
         value: '1'
       name: Use
+      sort: 0
       uses:
         cost: '0'
   associations:

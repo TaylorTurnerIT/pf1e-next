@@ -7,7 +7,8 @@ name: Deflection Aura
 system:
   abilityType: su
   actions:
-    - _id: ifkxen2416u3hzsa
+    ifkxen2416u3hzsa:
+      _id: ifkxen2416u3hzsa
       activation:
         type: standard
         unchained:
@@ -25,6 +26,7 @@ system:
       range:
         units: ft
         value: '20'
+      sort: 0
       target:
         value: allies within range
   associations:

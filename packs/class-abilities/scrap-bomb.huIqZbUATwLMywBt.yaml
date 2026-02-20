@@ -7,7 +7,8 @@ name: Scrap Bomb
 system:
   abilityType: su
   actions:
-    - _id: yyqOKUi0oFSgoTfb
+    yyqOKUi0oFSgoTfb:
+      _id: yyqOKUi0oFSgoTfb
       ability:
         attack: dex
         critMult: 2
@@ -47,6 +48,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex halves splash damage and negates bleeding
         type: ref
+      sort: 0
       splash: true
       touch: true
   associations:

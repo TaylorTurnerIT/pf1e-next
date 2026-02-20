@@ -7,7 +7,8 @@ img: icons/magic/defensive/barrier-shield-dome-deflect-teal.webp
 name: Protection from Evil, Communal
 system:
   actions:
-    - _id: o3sr2xcdguevxcfk
+    o3sr2xcdguevxcfk:
+      _id: o3sr2xcdguevxcfk
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creatures touched
   components:

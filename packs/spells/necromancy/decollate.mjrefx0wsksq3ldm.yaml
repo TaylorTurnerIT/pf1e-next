@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Decollate
 system:
   actions:
-    - _id: hom4v54q8l8d73r7
+    hom4v54q8l8d73r7:
+      _id: hom4v54q8l8d73r7
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: one willing humanoid or monstrous humanoid creature
   components:

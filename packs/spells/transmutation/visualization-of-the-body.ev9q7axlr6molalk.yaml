@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Visualization of the Body
 system:
   actions:
-    - _id: pi3w8dqjn4n7rkwg
+    pi3w8dqjn4n7rkwg:
+      _id: pi3w8dqjn4n7rkwg
       activation:
         type: hour
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

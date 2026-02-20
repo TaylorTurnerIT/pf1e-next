@@ -7,7 +7,8 @@ img: systems/pf1/icons/spells/rock-orange-2.jpg
 name: Stone Discus
 system:
   actions:
-    - _id: xtmnh6omg1l4pyvf
+    xtmnh6omg1l4pyvf:
+      _id: xtmnh6omg1l4pyvf
       ability:
         attack: dex
         critMult: 2
@@ -36,6 +37,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     material: true
     somatic: true

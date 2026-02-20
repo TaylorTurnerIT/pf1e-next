@@ -7,7 +7,8 @@ name: Touch of Loyalty
 system:
   abilityType: su
   actions:
-    - _id: jouy906o7wc5etn6
+    jouy906o7wc5etn6:
+      _id: jouy906o7wc5etn6
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
   associations:

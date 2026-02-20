@@ -7,7 +7,8 @@ name: Glorious Presence (Blessing)
 system:
   abilityType: su
   actions:
-    - _id: e17wzihafkn78irg
+    e17wzihafkn78irg:
+      _id: e17wzihafkn78irg
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
   associations:

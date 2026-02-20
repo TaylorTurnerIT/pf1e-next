@@ -7,7 +7,8 @@ img: icons/weapons/guns/rifle-brown.webp
 name: Cortex gun (mark IV)
 system:
   actions:
-    - _id: b8b51tt75jlp6tyj
+    b8b51tt75jlp6tyj:
+      _id: b8b51tt75jlp6tyj
       activation:
         type: full
         unchained:
@@ -16,6 +17,7 @@ system:
       name: Use
       range:
         units: melee
+      sort: 0
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>

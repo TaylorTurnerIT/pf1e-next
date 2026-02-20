@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Summon Ancestral Guardian
 system:
   actions:
-    - _id: n294g65fhp24145x
+    n294g65fhp24145x:
+      _id: n294g65fhp24145x
       activation:
         type: standard
         unchained:
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: medium
+      sort: 0
   components:
     divineFocus: 3
     focus: true

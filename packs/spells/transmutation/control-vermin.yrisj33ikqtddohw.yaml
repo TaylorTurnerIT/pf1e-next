@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Control Vermin
 system:
   actions:
-    - _id: ccfvbbit2jk9vopc
+    ccfvbbit2jk9vopc:
+      _id: ccfvbbit2jk9vopc
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: >-
           up to 1 HD/level of vermin, no two of which can be more than 30 ft.

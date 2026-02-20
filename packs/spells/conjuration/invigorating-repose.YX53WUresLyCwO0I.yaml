@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Invigorating Repose
 system:
   actions:
-    - _id: JQSz4IO6GPILXwzG
+    JQSz4IO6GPILXwzG:
+      _id: JQSz4IO6GPILXwzG
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

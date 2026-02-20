@@ -7,7 +7,8 @@ name: Ancestral Strikes
 system:
   abilityType: su
   actions:
-    - _id: yhg56ou6zb899rc6
+    yhg56ou6zb899rc6:
+      _id: yhg56ou6zb899rc6
       activation:
         type: swift
         unchained:
@@ -16,6 +17,7 @@ system:
         units: round
         value: '1'
       name: Use
+      sort: 0
   associations:
     classes:
       - Bloodrager

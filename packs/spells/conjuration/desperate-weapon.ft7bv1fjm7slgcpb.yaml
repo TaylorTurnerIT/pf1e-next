@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Desperate Weapon
 system:
   actions:
-    - _id: uxs8nmenckrvzjbu
+    uxs8nmenckrvzjbu:
+      _id: uxs8nmenckrvzjbu
       activation:
         type: swift
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
   components:
     verbal: true
   description:

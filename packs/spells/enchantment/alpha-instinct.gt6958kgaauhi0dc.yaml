@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Alpha Instinct
 system:
   actions:
-    - _id: e1pfqhwzudixgyr6
+    e1pfqhwzudixgyr6:
+      _id: e1pfqhwzudixgyr6
       activation:
         cost: 10
         type: minute
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

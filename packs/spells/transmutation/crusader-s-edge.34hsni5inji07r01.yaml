@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Crusader's Edge
 system:
   actions:
-    - _id: v5gdufyetukgafxa
+    v5gdufyetukgafxa:
+      _id: v5gdufyetukgafxa
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: melee weapon touched
   components:

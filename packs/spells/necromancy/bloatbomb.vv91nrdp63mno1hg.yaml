@@ -7,25 +7,8 @@ img: icons/magic/acid/orb-bubble-smoke-drip.webp
 name: Bloatbomb
 system:
   actions:
-    - _id: wrcskh4czskg1s3u
-      actionType: spellsave
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      duration:
-        units: spec
-        value: instantaneous and 1 minute/level (see text)
-      name: Use
-      range:
-        units: touch
-      save:
-        description: Fortitude negates or Reflex half (see text)
-        type: ref
-      target:
-        value: living creature touched
-    - _id: Gfur8i4o0gPFcFdp
+    Gfur8i4o0gPFcFdp:
+      _id: Gfur8i4o0gPFcFdp
       actionType: spellsave
       activation:
         type: nonaction
@@ -47,9 +30,30 @@ system:
       save:
         description: Reflex halfes
         type: ref
+      sort: 100000
       uses:
         cost: '0'
         spellPointCost: '0'
+    wrcskh4czskg1s3u:
+      _id: wrcskh4czskg1s3u
+      actionType: spellsave
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: spec
+        value: instantaneous and 1 minute/level (see text)
+      name: Use
+      range:
+        units: touch
+      save:
+        description: Fortitude negates or Reflex half (see text)
+        type: ref
+      sort: 0
+      target:
+        value: living creature touched
   components:
     somatic: true
     verbal: true

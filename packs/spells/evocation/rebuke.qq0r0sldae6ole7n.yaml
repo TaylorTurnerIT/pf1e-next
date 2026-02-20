@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Rebuke
 system:
   actions:
-    - _id: 8tpb7aj533akr4if
+    8tpb7aj533akr4if:
+      _id: 8tpb7aj533akr4if
       actionType: spellsave
       activation:
         type: standard
@@ -27,6 +28,7 @@ system:
       save:
         description: Fortitude partial
         type: fort
+      sort: 0
   components:
     divineFocus: 1
     somatic: true

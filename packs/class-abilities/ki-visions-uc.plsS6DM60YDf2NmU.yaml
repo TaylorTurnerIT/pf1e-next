@@ -7,12 +7,14 @@ name: Ki Visions (UC)
 system:
   abilityType: su
   actions:
-    - _id: skwyjcf99nxjr5m5
+    skwyjcf99nxjr5m5:
+      _id: skwyjcf99nxjr5m5
       activation:
         type: special
         unchained:
           type: special
       name: Use
+      sort: 0
       uses:
         cost: '2'
   associations:

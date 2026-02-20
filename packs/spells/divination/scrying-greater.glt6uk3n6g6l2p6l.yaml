@@ -7,7 +7,8 @@ img: icons/magic/perception/orb-eye-scrying.webp
 name: Scrying, Greater
 system:
   actions:
-    - _id: 2w8h9m5e9wlqftq9
+    2w8h9m5e9wlqftq9:
+      _id: 2w8h9m5e9wlqftq9
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
   components:
     somatic: true
     verbal: true

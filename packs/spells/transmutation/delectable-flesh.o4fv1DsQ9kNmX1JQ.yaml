@@ -7,7 +7,8 @@ img: icons/consumables/meat/hock-leg-red-brown.webp
 name: Delectable Flesh
 system:
   actions:
-    - _id: knmyabmtxum5p0wd
+    knmyabmtxum5p0wd:
+      _id: knmyabmtxum5p0wd
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: >-
           all creatures in a 15-foot-radius burst centered on a single living

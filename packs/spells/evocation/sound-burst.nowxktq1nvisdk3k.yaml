@@ -7,7 +7,8 @@ img: icons/magic/sonic/explosion-shock-wave-teal.webp
 name: Sound Burst
 system:
   actions:
-    - _id: bl4acni7ycp0155v
+    bl4acni7ycp0155v:
+      _id: bl4acni7ycp0155v
       actionType: spellsave
       activation:
         type: standard
@@ -32,6 +33,7 @@ system:
       save:
         description: Fortitude partial
         type: fort
+      sort: 0
   components:
     divineFocus: 3
     focus: true

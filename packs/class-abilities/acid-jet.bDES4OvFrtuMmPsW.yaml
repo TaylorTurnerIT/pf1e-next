@@ -7,7 +7,8 @@ name: Acid Jet
 system:
   abilityType: su
   actions:
-    - _id: vtiozu77j6nj9nzu
+    vtiozu77j6nj9nzu:
+      _id: vtiozu77j6nj9nzu
       ability:
         attack: dex
         critMult: 2
@@ -33,6 +34,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Fortitude negates sickened
         type: fort
+      sort: 0
       target:
         value: one creature
       touch: true

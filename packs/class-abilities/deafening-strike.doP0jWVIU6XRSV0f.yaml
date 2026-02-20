@@ -7,7 +7,8 @@ name: Deafening Strike
 system:
   abilityType: ex
   actions:
-    - _id: kxbj77tspzw7ymma
+    kxbj77tspzw7ymma:
+      _id: kxbj77tspzw7ymma
       actionType: save
       activation:
         type: nonaction
@@ -20,6 +21,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Fortitude reduces duration to 1 round
         type: fort
+      sort: 0
   associations:
     classes:
       - Investigator

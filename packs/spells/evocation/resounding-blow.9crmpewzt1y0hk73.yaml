@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Resounding Blow
 system:
   actions:
-    - _id: 3bbvdr7jg9pp6qfx
+    3bbvdr7jg9pp6qfx:
+      _id: 3bbvdr7jg9pp6qfx
       actionType: spellsave
       activation:
         type: swift
@@ -22,6 +23,7 @@ system:
       save:
         description: Fortitude partial; see text
         type: fort
+      sort: 0
       target:
         value: you
   components:

@@ -7,7 +7,8 @@ img: icons/magic/perception/third-eye-blue-red.webp
 name: Clairaudience/Clairvoyance
 system:
   actions:
-    - _id: hqmuqba9l87dkquu
+    hqmuqba9l87dkquu:
+      _id: hqmuqba9l87dkquu
       activation:
         cost: 10
         type: minute
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: long
+      sort: 0
   components:
     divineFocus: 3
     focus: true

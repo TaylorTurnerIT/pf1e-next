@@ -7,7 +7,8 @@ img: systems/pf1/icons/skills/affliction_22.jpg
 name: Azonite Pellets
 system:
   actions:
-    - _id: UyjeoAVfXWJaggYq
+    UyjeoAVfXWJaggYq:
+      _id: UyjeoAVfXWJaggYq
       activation:
         type: standard
         unchained:
@@ -16,6 +17,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
   description:
     value: >-
       <p>The crew of the Divinity did their best to avoid exposure to radiation,

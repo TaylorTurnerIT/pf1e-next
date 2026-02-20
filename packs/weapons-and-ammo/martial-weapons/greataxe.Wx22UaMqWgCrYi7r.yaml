@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/greataxe.png
 name: Greataxe
 system:
   actions:
-    - _id: mqsu8ycqg6lbdbna
+    mqsu8ycqg6lbdbna:
+      _id: mqsu8ycqg6lbdbna
       ability:
         attack: _default
         critMult: 3
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Greataxe
   description:

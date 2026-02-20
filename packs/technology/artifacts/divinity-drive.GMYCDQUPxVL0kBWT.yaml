@@ -7,12 +7,14 @@ img: icons/commodities/tech/dial-meter-gauge-blue.webp
 name: Divinity Drive
 system:
   actions:
-    - _id: e0ijl93om9g5113f
+    e0ijl93om9g5113f:
+      _id: e0ijl93om9g5113f
       activation:
         type: passive
         unchained:
           type: passive
       name: Use
+      sort: 0
   artifact: true
   description:
     value: >-

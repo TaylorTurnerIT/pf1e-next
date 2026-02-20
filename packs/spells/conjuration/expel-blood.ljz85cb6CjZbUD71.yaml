@@ -7,7 +7,8 @@ img: icons/skills/wounds/blood-cells-red.webp
 name: Expel Blood
 system:
   actions:
-    - _id: 7raqomho36gtm2vu
+    7raqomho36gtm2vu:
+      _id: 7raqomho36gtm2vu
       actionType: spellsave
       activation:
         type: round
@@ -24,6 +25,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: one Small or larger living creature
   components:

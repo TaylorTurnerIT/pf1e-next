@@ -8,34 +8,8 @@ name: Bolt Infusion
 system:
   abilityType: su
   actions:
-    - _id: 7ibsfx6u1an7oxfs
-      ability:
-        attack: dex
-        critMult: 2
-        critRange: 20
-        damage: con
-        damageMult: 0.5
-      actionType: rsak
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      attackBonus: >-
-        (min(@resources.burn.value, floor(@class.unlevel / 3)))[Elemental
-        Overflow]
-      damage:
-        parts:
-          - formula: >-
-              (ceil(@class.unlevel / 2))d6 + (min(@resources.burn.value,
-              floor(@class.unlevel / 3)) * 2)[Elemental Overflow]
-            types:
-              - electric
-      name: Use
-      save:
-        dc: 10[Base] + 3[Level] + @abilities.dex.mod[Dex]
-        description: Reflex half
-        type: ref
-    - _id: 27WpyR0jyyxnLFJQ
+    27WpyR0jyyxnLFJQ:
+      _id: 27WpyR0jyyxnLFJQ
       ability:
         attack: dex
         critMult: 2
@@ -63,6 +37,36 @@ system:
         dc: 10[Base] + 3[Level] + @abilities.dex.mod[Dex]
         description: Reflex half
         type: ref
+      sort: 100000
+    7ibsfx6u1an7oxfs:
+      _id: 7ibsfx6u1an7oxfs
+      ability:
+        attack: dex
+        critMult: 2
+        critRange: 20
+        damage: con
+        damageMult: 0.5
+      actionType: rsak
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      attackBonus: >-
+        (min(@resources.burn.value, floor(@class.unlevel / 3)))[Elemental
+        Overflow]
+      damage:
+        parts:
+          - formula: >-
+              (ceil(@class.unlevel / 2))d6 + (min(@resources.burn.value,
+              floor(@class.unlevel / 3)) * 2)[Elemental Overflow]
+            types:
+              - electric
+      name: Use
+      save:
+        dc: 10[Base] + 3[Level] + @abilities.dex.mod[Dex]
+        description: Reflex half
+        type: ref
+      sort: 0
   associations:
     classes:
       - Kineticist

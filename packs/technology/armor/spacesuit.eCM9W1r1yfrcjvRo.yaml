@@ -7,12 +7,14 @@ img: icons/equipment/chest/breastplate-gorget-steel-white.webp
 name: Spacesuit
 system:
   actions:
-    - _id: 3g9o04qf90x594yf
+    3g9o04qf90x594yf:
+      _id: 3g9o04qf90x594yf
       activation:
         type: passive
         unchained:
           type: passive
       name: Use
+      sort: 0
   armor:
     acp: 8
     dex: 0

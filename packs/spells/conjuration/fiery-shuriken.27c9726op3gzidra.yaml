@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Fiery Shuriken
 system:
   actions:
-    - _id: q2a06rq9sda1mlw3
+    q2a06rq9sda1mlw3:
+      _id: q2a06rq9sda1mlw3
       activation:
         type: standard
         unchained:
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     material: true
     somatic: true

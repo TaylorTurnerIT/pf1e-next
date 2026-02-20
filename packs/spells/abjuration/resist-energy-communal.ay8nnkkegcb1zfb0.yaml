@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-shield-barrier-steel.webp
 name: Resist Energy, Communal
 system:
   actions:
-    - _id: 5zuj37m7zaoi73ql
+    5zuj37m7zaoi73ql:
+      _id: 5zuj37m7zaoi73ql
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Fortitude negates
         harmless: true
         type: fort
+      sort: 0
       target:
         value: creatures touched
   components:

@@ -7,22 +7,8 @@ img: icons/equipment/neck/amulet-engraved-wood-red.webp
 name: Terra-Cotta Talisman, Warrior
 system:
   actions:
-    - _id: wiviZDFYsICfCzr0
-      activation:
-        type: immediate
-        unchained:
-          type: reaction
-      duration:
-        units: inst
-      name: Reroll Attack
-      range:
-        units: personal
-      uses:
-        self:
-          maxFormula: '1'
-          per: day
-          value: 1
-    - _id: h8o34HWia4FAnttd
+    h8o34HWia4FAnttd:
+      _id: h8o34HWia4FAnttd
       activation:
         type: standard
         unchained:
@@ -33,6 +19,24 @@ system:
         value: '@item.cl'
       img: icons/creatures/magical/spirit-undead-horned-blue.webp
       name: Summon Spiritual Ally
+      sort: 100000
+      uses:
+        self:
+          maxFormula: '1'
+          per: day
+          value: 1
+    wiviZDFYsICfCzr0:
+      _id: wiviZDFYsICfCzr0
+      activation:
+        type: immediate
+        unchained:
+          type: reaction
+      duration:
+        units: inst
+      name: Reroll Attack
+      range:
+        units: personal
+      sort: 0
       uses:
         self:
           maxFormula: '1'

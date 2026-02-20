@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Summon Accuser
 system:
   actions:
-    - _id: m9pdzf1524h0skmb
+    m9pdzf1524h0skmb:
+      _id: m9pdzf1524h0skmb
       activation:
         type: round
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     divineFocus: 3
     focus: true

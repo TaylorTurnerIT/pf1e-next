@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Extreme Flexibility
 system:
   actions:
-    - _id: a07znh3my1foxtxt
+    a07znh3my1foxtxt:
+      _id: a07znh3my1foxtxt
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

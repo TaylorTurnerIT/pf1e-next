@@ -7,7 +7,8 @@ name: Sparking Aura
 system:
   abilityType: su
   actions:
-    - _id: 8adpxzvp4rwbt6pw
+    8adpxzvp4rwbt6pw:
+      _id: 8adpxzvp4rwbt6pw
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: one creature
   associations:

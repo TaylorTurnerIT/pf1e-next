@@ -7,12 +7,14 @@ img: icons/weapons/staves/staff-animal-skull-horn-brown.webp
 name: Scarring Metamagic Rod, Lesser
 system:
   actions:
-    - _id: k4qx2JCQt5WyORbC
+    k4qx2JCQt5WyORbC:
+      _id: k4qx2JCQt5WyORbC
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Use
+      sort: 0
   cl: 17
   description:
     value: >-

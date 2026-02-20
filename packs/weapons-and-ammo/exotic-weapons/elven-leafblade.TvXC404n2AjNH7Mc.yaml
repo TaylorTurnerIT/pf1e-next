@@ -7,7 +7,8 @@ img: icons/weapons/swords/greatsword-crossguard-curved.webp
 name: Elven Leafblade
 system:
   actions:
-    - _id: rvi3mg3y0hcpgtl8
+    rvi3mg3y0hcpgtl8:
+      _id: rvi3mg3y0hcpgtl8
       ability:
         attack: _default
         critMult: 2
@@ -32,6 +33,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Elven Leafblade
   description:

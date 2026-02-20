@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Foretell Failure
 system:
   actions:
-    - _id: 3xryazm2ychnewdi
+    3xryazm2ychnewdi:
+      _id: 3xryazm2ychnewdi
       activation:
         type: swift
         unchained:
@@ -17,6 +18,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

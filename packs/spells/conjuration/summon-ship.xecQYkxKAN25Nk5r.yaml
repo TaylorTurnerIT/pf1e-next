@@ -7,7 +7,8 @@ img: icons/environment/settlement/ship.webp
 name: Summon Ship
 system:
   actions:
-    - _id: 0630zBehVpkBTl8c
+    0630zBehVpkBTl8c:
+      _id: 0630zBehVpkBTl8c
       activation:
         cost: 10
         type: minute
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     focus: true
     somatic: true

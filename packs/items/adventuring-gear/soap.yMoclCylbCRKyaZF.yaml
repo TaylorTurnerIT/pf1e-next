@@ -7,12 +7,14 @@ img: systems/pf1/icons/items/inventory/soap.jpg
 name: Soap
 system:
   actions:
-    - _id: ootoocddr3l2eoat
+    ootoocddr3l2eoat:
+      _id: ootoocddr3l2eoat
       activation:
         type: special
         unchained:
           type: special
       name: Use
+      sort: 0
   description:
     value: >-
       <p>You can use this thick block of soap to scrub clothes, pots, linens, or

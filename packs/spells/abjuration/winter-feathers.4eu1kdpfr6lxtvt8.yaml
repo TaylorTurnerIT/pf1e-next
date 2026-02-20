@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Winter Feathers
 system:
   actions:
-    - _id: r4d0ea79iuorb8j9
+    r4d0ea79iuorb8j9:
+      _id: r4d0ea79iuorb8j9
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: feathered creature touched
   components:

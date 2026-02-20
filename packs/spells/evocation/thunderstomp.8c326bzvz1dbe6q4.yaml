@@ -7,7 +7,8 @@ img: systems/pf1/icons/spells/lightning-orange-1.jpg
 name: Thunderstomp
 system:
   actions:
-    - _id: zij76efglsmeeqdy
+    zij76efglsmeeqdy:
+      _id: zij76efglsmeeqdy
       ability:
         attack: _key
         critMult: 2
@@ -24,6 +25,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: one creature
   components:

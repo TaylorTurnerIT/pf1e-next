@@ -7,7 +7,8 @@ name: Many Forms
 system:
   abilityType: su
   actions:
-    - _id: y61d6ghwdy72hn3h
+    y61d6ghwdy72hn3h:
+      _id: y61d6ghwdy72hn3h
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

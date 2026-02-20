@@ -533,7 +533,8 @@ items:
     name: Potion of Cure Light Wounds
     system:
       actions:
-        - _id: 9p8s460qd2jgearg
+        9p8s460qd2jgearg:
+          _id: 9p8s460qd2jgearg
           actionType: heal
           activation:
             type: standard
@@ -555,6 +556,7 @@ items:
             description: Will half; see text
             harmless: true
             type: will
+          sort: 0
           target:
             value: creature touched
       aura:
@@ -605,7 +607,8 @@ items:
     name: Scroll of Disguise Self
     system:
       actions:
-        - _id: 7fwug283nuvicgj8
+        7fwug283nuvicgj8:
+          _id: 7fwug283nuvicgj8
           activation:
             type: standard
             unchained:
@@ -617,6 +620,7 @@ items:
           name: Use
           range:
             units: personal
+          sort: 0
           target:
             value: you
       aura:
@@ -671,7 +675,8 @@ items:
     name: Scroll of Expeditious Retreat
     system:
       actions:
-        - _id: ya3kwleafzjcs1az
+        ya3kwleafzjcs1az:
+          _id: ya3kwleafzjcs1az
           activation:
             type: standard
             unchained:
@@ -684,6 +689,7 @@ items:
           name: Use
           range:
             units: personal
+          sort: 0
           target:
             value: you
       aura:
@@ -732,7 +738,8 @@ items:
     name: Scroll of Invisibility
     system:
       actions:
-        - _id: qp6p99piwq1svpux
+        qp6p99piwq1svpux:
+          _id: qp6p99piwq1svpux
           actionType: spellsave
           activation:
             type: standard
@@ -751,6 +758,7 @@ items:
             description: Will negates or Will negates (object)
             harmless: true
             type: will
+          sort: 0
           target:
             value: you or a creature or object weighing no more than 100 lbs./level
       aura:
@@ -822,7 +830,8 @@ items:
     name: Scroll of Obscuring Mist
     system:
       actions:
-        - _id: a4vcgmz2kjmyx0f1
+        a4vcgmz2kjmyx0f1:
+          _id: a4vcgmz2kjmyx0f1
           activation:
             type: standard
             unchained:
@@ -836,6 +845,7 @@ items:
           range:
             units: ft
             value: '20'
+          sort: 0
       aura:
         school: con
       cl: 1
@@ -892,7 +902,8 @@ items:
     name: Alchemist's Fire
     system:
       actions:
-        - _id: 0sbs7lavoyzvoeth
+        0sbs7lavoyzvoeth:
+          _id: 0sbs7lavoyzvoeth
           ability:
             attack: dex
             critMult: 2
@@ -918,6 +929,7 @@ items:
             maxIncrements: 5
             units: ft
             value: '10'
+          sort: 0
           touch: true
       baseTypes:
         - Alchemist's Fire
@@ -1007,7 +1019,8 @@ items:
     name: Thunderstone
     system:
       actions:
-        - _id: v182fnmjiq8tnvbm
+        v182fnmjiq8tnvbm:
+          _id: v182fnmjiq8tnvbm
           ability:
             attack: dex
             critMult: 2
@@ -1037,6 +1050,7 @@ items:
             dc: '15'
             description: Fortitude negates
             type: fort
+          sort: 0
       description:
         value: >-
           <p>You can throw this stone as a ranged attack with a range increment
@@ -1100,7 +1114,8 @@ items:
     name: Dagger
     system:
       actions:
-        - _id: 3d5k15aepyp5sclw
+        3d5k15aepyp5sclw:
+          _id: 3d5k15aepyp5sclw
           ability:
             attack: _default
             critMult: 2
@@ -1125,9 +1140,11 @@ items:
           range:
             units: melee
             value: '10'
+          sort: 0
           uses:
             cost: '0'
-        - _id: BKWFiAgRhYnG51Zr
+        BKWFiAgRhYnG51Zr:
+          _id: BKWFiAgRhYnG51Zr
           ability:
             attack: _default
             critMult: 2
@@ -1151,6 +1168,7 @@ items:
             maxIncrements: 5
             units: ft
             value: '10'
+          sort: 100000
       baseTypes:
         - Dagger
       description:
@@ -1198,7 +1216,8 @@ items:
     name: Light Crossbow
     system:
       actions:
-        - _id: 3qt3osag8ctlzjve
+        3qt3osag8ctlzjve:
+          _id: 3qt3osag8ctlzjve
           ability:
             attack: _default
             critMult: 2
@@ -1224,6 +1243,7 @@ items:
             maxIncrements: 10
             units: ft
             value: '80'
+          sort: 0
       ammo:
         default: ubUUwGCkAmuoyjOH
         type: bolt
@@ -1306,7 +1326,8 @@ items:
     name: Smokestick
     system:
       actions:
-        - _id: OZlB2AeJiR1bN0uu
+        OZlB2AeJiR1bN0uu:
+          _id: OZlB2AeJiR1bN0uu
           activation:
             type: round
             unchained:
@@ -1320,6 +1341,7 @@ items:
             size: '10'
             type: rect
           name: Use
+          sort: 0
       description:
         value: >-
           <p>This alchemically treated wooden stick instantly creates thick,
@@ -1486,7 +1508,8 @@ items:
     system:
       abilityType: sp
       actions:
-        - _id: 2yj12u668uu4iyr6
+        2yj12u668uu4iyr6:
+          _id: 2yj12u668uu4iyr6
           activation:
             type: standard
             unchained:
@@ -1498,6 +1521,7 @@ items:
           name: Use
           range:
             units: touch
+          sort: 0
           target:
             value: creature touched
           touch: true
@@ -1533,7 +1557,8 @@ items:
     name: Charm Person
     system:
       actions:
-        - _id: cnjp9yv7c9cytysa
+        cnjp9yv7c9cytysa:
+          _id: cnjp9yv7c9cytysa
           actionType: spellsave
           activation:
             type: standard
@@ -1549,6 +1574,7 @@ items:
           save:
             description: Will negates
             type: will
+          sort: 0
           target:
             value: one humanoid creature
       components:
@@ -1612,7 +1638,8 @@ items:
     name: Color Spray
     system:
       actions:
-        - _id: 0je0o0ute92gjamc
+        0je0o0ute92gjamc:
+          _id: 0je0o0ute92gjamc
           actionType: spellsave
           activation:
             type: standard
@@ -1633,6 +1660,7 @@ items:
           save:
             description: Will negates
             type: will
+          sort: 0
       components:
         material: true
         somatic: true
@@ -1684,7 +1712,8 @@ items:
     name: Grease
     system:
       actions:
-        - _id: cyb5r8x93d97urfn
+        cyb5r8x93d97urfn:
+          _id: cyb5r8x93d97urfn
           actionType: spellsave
           activation:
             type: standard
@@ -1704,6 +1733,7 @@ items:
           save:
             description: see text
             type: ref
+          sort: 0
           target:
             value: one object or 10-ft. square
       components:
@@ -1767,7 +1797,8 @@ items:
     name: Sleep
     system:
       actions:
-        - _id: 2etzse13ptdz5qbg
+        2etzse13ptdz5qbg:
+          _id: 2etzse13ptdz5qbg
           actionType: spellsave
           activation:
             type: round
@@ -1787,6 +1818,7 @@ items:
           save:
             description: Will negates
             type: will
+          sort: 0
       components:
         material: true
         somatic: true
@@ -1845,7 +1877,8 @@ items:
     name: Dancing Lights
     system:
       actions:
-        - _id: tz934s2m7t1leilt
+        tz934s2m7t1leilt:
+          _id: tz934s2m7t1leilt
           activation:
             type: standard
             unchained:
@@ -1858,6 +1891,7 @@ items:
           name: Use
           range:
             units: medium
+          sort: 0
       components:
         somatic: true
         verbal: true
@@ -1915,7 +1949,8 @@ items:
     name: Ghost Sound
     system:
       actions:
-        - _id: ntjzkkur5i3jkn76
+        ntjzkkur5i3jkn76:
+          _id: ntjzkkur5i3jkn76
           actionType: spellsave
           activation:
             type: standard
@@ -1932,6 +1967,7 @@ items:
           save:
             description: Will disbelief
             type: will
+          sort: 0
       components:
         material: true
         somatic: true
@@ -1993,7 +2029,8 @@ items:
     name: Mage Hand
     system:
       actions:
-        - _id: 6yo42qha8w2oq8tj
+        6yo42qha8w2oq8tj:
+          _id: 6yo42qha8w2oq8tj
           activation:
             type: standard
             unchained:
@@ -2006,6 +2043,7 @@ items:
           name: Use
           range:
             units: close
+          sort: 0
           target:
             value: one nonmagical, unattended object weighing up to 5 lbs.
       components:
@@ -2054,7 +2092,8 @@ items:
     name: Speak with Animals
     system:
       actions:
-        - _id: 7rqc3nlu9bg59ucs
+        7rqc3nlu9bg59ucs:
+          _id: 7rqc3nlu9bg59ucs
           activation:
             type: standard
             unchained:
@@ -2066,6 +2105,7 @@ items:
           name: Use
           range:
             units: personal
+          sort: 0
           target:
             value: you
       components:
@@ -2106,7 +2146,8 @@ items:
     name: Dancing Lights
     system:
       actions:
-        - _id: tz934s2m7t1leilt
+        tz934s2m7t1leilt:
+          _id: tz934s2m7t1leilt
           activation:
             type: standard
             unchained:
@@ -2119,6 +2160,7 @@ items:
           name: Use
           range:
             units: medium
+          sort: 0
       components:
         somatic: true
         verbal: true
@@ -2174,7 +2216,8 @@ items:
     name: Ghost Sound
     system:
       actions:
-        - _id: ntjzkkur5i3jkn76
+        ntjzkkur5i3jkn76:
+          _id: ntjzkkur5i3jkn76
           actionType: spellsave
           activation:
             type: standard
@@ -2191,6 +2234,7 @@ items:
           save:
             description: Will disbelief
             type: will
+          sort: 0
       components:
         material: true
         somatic: true
@@ -2250,7 +2294,8 @@ items:
     name: Prestidigitation
     system:
       actions:
-        - _id: q3zwff89a0ekwedh
+        q3zwff89a0ekwedh:
+          _id: q3zwff89a0ekwedh
           actionType: spellsave
           activation:
             type: standard
@@ -2268,6 +2313,7 @@ items:
             value: '10'
           save:
             description: see text
+          sort: 0
           target:
             value: see text
       components:
@@ -2318,12 +2364,14 @@ items:
     name: Brooch of Shielding
     system:
       actions:
-        - _id: Q63Q6dxU4wXaa6kU
+        Q63Q6dxU4wXaa6kU:
+          _id: Q63Q6dxU4wXaa6kU
           activation:
             type: nonaction
             unchained:
               type: nonaction
           name: Absorb damage
+          sort: 0
       aura:
         school: abj
       cl: 1
@@ -2385,7 +2433,34 @@ items:
     name: Dagger
     system:
       actions:
-        - _id: tqkZBFBkRczg1MSn
+        PvvVVbG8L99Ragbw:
+          _id: PvvVVbG8L99Ragbw
+          ability:
+            attack: dex
+            critMult: 2
+            critRange: 20
+            damage: str
+          actionType: twak
+          activation:
+            type: attack
+            unchained:
+              type: attack
+          damage:
+            parts:
+              - formula: sizeRoll(1, 4, @size)
+                types:
+                  - piercing
+                  - slashing
+          duration:
+            units: inst
+          name: Throw
+          range:
+            maxIncrements: 5
+            units: ft
+            value: '10'
+          sort: 100000
+        tqkZBFBkRczg1MSn:
+          _id: tqkZBFBkRczg1MSn
           ability:
             attack: str
             critMult: 2
@@ -2410,32 +2485,9 @@ items:
           range:
             units: melee
             value: '10'
+          sort: 0
           uses:
             cost: '0'
-        - _id: PvvVVbG8L99Ragbw
-          ability:
-            attack: dex
-            critMult: 2
-            critRange: 20
-            damage: str
-          actionType: twak
-          activation:
-            type: attack
-            unchained:
-              type: attack
-          damage:
-            parts:
-              - formula: sizeRoll(1, 4, @size)
-                types:
-                  - piercing
-                  - slashing
-          duration:
-            units: inst
-          name: Throw
-          range:
-            maxIncrements: 5
-            units: ft
-            value: '10'
       baseTypes:
         - Dagger
       subType: weapon
@@ -2452,7 +2504,8 @@ items:
     name: Light Crossbow
     system:
       actions:
-        - _id: P5khawWmlu7DNEiG
+        P5khawWmlu7DNEiG:
+          _id: P5khawWmlu7DNEiG
           ability:
             attack: dex
             critMult: 2
@@ -2476,6 +2529,7 @@ items:
             maxIncrements: 10
             units: ft
             value: '80'
+          sort: 0
       ammo:
         default: ubUUwGCkAmuoyjOH
         type: bolt

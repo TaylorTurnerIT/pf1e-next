@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Conjuration Foil
 system:
   actions:
-    - _id: 1bb3oimoevncfey7
+    1bb3oimoevncfey7:
+      _id: 1bb3oimoevncfey7
       actionType: spellsave
       activation:
         type: immediate
@@ -27,6 +28,7 @@ system:
       save:
         description: Will partial (see text)
         type: will
+      sort: 0
   components:
     somatic: true
   description:

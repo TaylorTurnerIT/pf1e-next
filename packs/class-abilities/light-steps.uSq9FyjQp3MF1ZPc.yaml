@@ -7,7 +7,8 @@ name: Light Steps
 system:
   abilityType: ex
   actions:
-    - _id: pz42orxqejoukrf3
+    pz42orxqejoukrf3:
+      _id: pz42orxqejoukrf3
       activation:
         type: full
         unchained:
@@ -16,6 +17,7 @@ system:
       duration:
         units: inst
       name: Use
+      sort: 0
   associations:
     classes:
       - Ninja

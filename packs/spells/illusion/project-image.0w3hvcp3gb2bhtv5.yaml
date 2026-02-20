@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Project Image
 system:
   actions:
-    - _id: vyzbibiadqfk2gq1
+    vyzbibiadqfk2gq1:
+      _id: vyzbibiadqfk2gq1
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will disbelief (if interacted with)
         type: will
+      sort: 0
   components:
     material: true
     somatic: true

@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Summon Eidolon
 system:
   actions:
-    - _id: cccz4i1pbt70tda6
+    cccz4i1pbt70tda6:
+      _id: cccz4i1pbt70tda6
       activation:
         type: round
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: one eidolon
   components:

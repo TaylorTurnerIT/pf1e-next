@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Animal Purpose Training
 system:
   actions:
-    - _id: aofgbnea6r7x12qc
+    aofgbnea6r7x12qc:
+      _id: aofgbnea6r7x12qc
       activation:
         type: minute
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: one indifferent or friendly animal
   components:

@@ -7,7 +7,8 @@ name: Wilting Glare
 system:
   abilityType: su
   actions:
-    - _id: t2xj9nobrh8jb5k3
+    t2xj9nobrh8jb5k3:
+      _id: t2xj9nobrh8jb5k3
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: one creature
   associations:

@@ -7,7 +7,8 @@ img: icons/equipment/hand/glove-simple-leather-gem-blue.webp
 name: Glove of Storing
 system:
   actions:
-    - _id: HomDwxp00YocnChl
+    HomDwxp00YocnChl:
+      _id: HomDwxp00YocnChl
       activation:
         type: free
         unchained:
@@ -17,6 +18,7 @@ system:
       name: Store / release item
       range:
         units: personal
+      sort: 0
   aura:
     school: trs
   cl: 6

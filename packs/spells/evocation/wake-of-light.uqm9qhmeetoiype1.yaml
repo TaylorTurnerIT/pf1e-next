@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Wake of Light
 system:
   actions:
-    - _id: mbohby813gkbp3ig
+    mbohby813gkbp3ig:
+      _id: mbohby813gkbp3ig
       activation:
         type: standard
         unchained:
@@ -21,6 +22,7 @@ system:
       range:
         units: ft
         value: '120'
+      sort: 0
   components:
     divineFocus: 1
     somatic: true

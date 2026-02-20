@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Bestow Planar Infusion I
 system:
   actions:
-    - _id: 6ymz5239yu4fj25a
+    6ymz5239yu4fj25a:
+      _id: 6ymz5239yu4fj25a
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Fortitude negates
         harmless: true
         type: fort
+      sort: 0
       target:
         value: creature touched
   components:

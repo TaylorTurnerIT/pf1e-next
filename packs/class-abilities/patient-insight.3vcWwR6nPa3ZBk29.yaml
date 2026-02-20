@@ -7,12 +7,14 @@ name: Patient Insight
 system:
   abilityType: ex
   actions:
-    - _id: keruxdd9icjqaxk2
+    keruxdd9icjqaxk2:
+      _id: keruxdd9icjqaxk2
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Psychic

@@ -7,7 +7,8 @@ img: icons/creatures/eyes/humanoid-single-blind.webp
 name: Blindness/Deafness
 system:
   actions:
-    - _id: d83225w56iwkzunu
+    d83225w56iwkzunu:
+      _id: d83225w56iwkzunu
       actionType: spellsave
       activation:
         type: standard
@@ -23,10 +24,9 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: one living creature
-      targets:
-        limit: '1'
   components:
     verbal: true
   description:

@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Wracking Ray
 system:
   actions:
-    - _id: j0tfzrwl6dclft6o
+    j0tfzrwl6dclft6o:
+      _id: j0tfzrwl6dclft6o
       ability:
         attack: dex
         critMult: 2
@@ -27,6 +28,7 @@ system:
       save:
         description: Fortitude half
         type: fort
+      sort: 0
       touch: true
   components:
     material: true

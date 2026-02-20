@@ -7,7 +7,8 @@ img: icons/magic/defensive/barrier-shield-dome-deflect-blue.webp
 name: Emergency Force Sphere
 system:
   actions:
-    - _id: g4dz0n0nz3t69x34
+    g4dz0n0nz3t69x34:
+      _id: g4dz0n0nz3t69x34
       activation:
         type: immediate
         unchained:
@@ -20,6 +21,7 @@ system:
       range:
         units: ft
         value: '5'
+      sort: 0
   components:
     verbal: true
   description:

@@ -7,7 +7,8 @@ name: Reveal Weakness
 system:
   abilityType: su
   actions:
-    - _id: Arwy1FSWoGlcX5Hk
+    Arwy1FSWoGlcX5Hk:
+      _id: Arwy1FSWoGlcX5Hk
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: One selected creature
   associations:

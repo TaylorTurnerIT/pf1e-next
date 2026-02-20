@@ -7,7 +7,8 @@ img: icons/weapons/artillery/cannon-engraved-gold.webp
 name: Hotchkiss 6 Pounder
 system:
   actions:
-    - _id: dlfa3883plfrhgsa
+    dlfa3883plfrhgsa:
+      _id: dlfa3883plfrhgsa
       ability:
         attack: _default
         critMult: 3
@@ -41,6 +42,7 @@ system:
         dc: '20'
         description: Reflex half
         type: ref
+      sort: 0
   ammo:
     misfire: 1
     type: siege

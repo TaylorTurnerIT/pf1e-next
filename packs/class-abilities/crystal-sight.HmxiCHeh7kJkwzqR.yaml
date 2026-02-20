@@ -7,7 +7,8 @@ name: Crystal Sight
 system:
   abilityType: ex
   actions:
-    - _id: 6ztwbnmv0hiy88qr
+    6ztwbnmv0hiy88qr:
+      _id: 6ztwbnmv0hiy88qr
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

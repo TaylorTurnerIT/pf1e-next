@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Resonating Word
 system:
   actions:
-    - _id: sl8fb9bc47vm2f7a
+    sl8fb9bc47vm2f7a:
+      _id: sl8fb9bc47vm2f7a
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Fortitude partial
         type: fort
+      sort: 0
       target:
         value: one creature
   components:

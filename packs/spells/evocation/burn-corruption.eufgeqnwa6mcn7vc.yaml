@@ -7,7 +7,8 @@ img: icons/magic/fire/explosion-embers-evade-silhouette.webp
 name: Burn Corruption
 system:
   actions:
-    - _id: jskxgssmldlhkz6y
+    jskxgssmldlhkz6y:
+      _id: jskxgssmldlhkz6y
       actionType: spellsave
       activation:
         type: standard
@@ -31,6 +32,7 @@ system:
       save:
         description: Reflex half
         type: ref
+      sort: 0
   components:
     somatic: true
     verbal: true

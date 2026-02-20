@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Flesh Wall
 system:
   actions:
-    - _id: geymznfgja6458dx
+    geymznfgja6458dx:
+      _id: geymznfgja6458dx
       activation:
         type: standard
         unchained:
@@ -22,6 +23,7 @@ system:
       name: Use
       range:
         units: medium
+      sort: 0
   components:
     divineFocus: 1
     material: true

@@ -7,7 +7,8 @@ img: icons/magic/water/barrier-ice-shield.webp
 name: Force field (white)
 system:
   actions:
-    - _id: tP2XIFUrkaHvZnDu
+    tP2XIFUrkaHvZnDu:
+      _id: tP2XIFUrkaHvZnDu
       actionType: save
       activation:
         type: standard
@@ -27,6 +28,7 @@ system:
         dc: '15'
         description: Fortitude negates
         type: fort
+      sort: 0
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>

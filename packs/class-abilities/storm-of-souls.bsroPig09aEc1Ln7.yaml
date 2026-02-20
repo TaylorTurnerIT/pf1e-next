@@ -7,7 +7,8 @@ name: Storm of Souls
 system:
   abilityType: su
   actions:
-    - _id: clcikf23ztvfrckq
+    clcikf23ztvfrckq:
+      _id: clcikf23ztvfrckq
       actionType: spellsave
       activation:
         type: standard
@@ -32,6 +33,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
         description: Fortitude half
         type: fort
+      sort: 0
       target:
         value: 20-ft. radius burst
   associations:

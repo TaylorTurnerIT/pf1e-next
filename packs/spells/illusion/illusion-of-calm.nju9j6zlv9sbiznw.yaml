@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Illusion of Calm
 system:
   actions:
-    - _id: sm3ggxkmevcx0uqi
+    sm3ggxkmevcx0uqi:
+      _id: sm3ggxkmevcx0uqi
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will disbelieve (on hit; see below)
         type: will
+      sort: 0
       target:
         value: you
   components:

@@ -112,7 +112,8 @@ items:
     name: Touch
     system:
       actions:
-        - _id: UBemTuAhYInP1vCg
+        UBemTuAhYInP1vCg:
+          _id: UBemTuAhYInP1vCg
           ability:
             attack: dex
             critMult: 2
@@ -126,6 +127,7 @@ items:
           notes:
             effect:
               - '@Use[Attach;as=auto]'
+          sort: 0
           touch: true
       subType: natural
     type: attack
@@ -166,7 +168,8 @@ items:
     system:
       abilityType: ex
       actions:
-        - _id: DUaMTTqeScAK1qba
+        DUaMTTqeScAK1qba:
+          _id: DUaMTTqeScAK1qba
           activation:
             type: nonaction
             unchained:
@@ -175,6 +178,7 @@ items:
           notes:
             effect:
               - 1 point of Constitution damage.
+          sort: 0
       description:
         value: >-
           <p>A stirge drains blood at the end of its turn if it is attached to a

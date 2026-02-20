@@ -7,7 +7,8 @@ name: Irori's Boon
 system:
   abilityType: su
   actions:
-    - _id: oscbpxh6scd5gdjp
+    oscbpxh6scd5gdjp:
+      _id: oscbpxh6scd5gdjp
       activation:
         type: immediate
         unchained:
@@ -17,6 +18,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

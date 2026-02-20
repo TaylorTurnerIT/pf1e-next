@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Companion Transposition
 system:
   actions:
-    - _id: a156j9o7e87wmday
+    a156j9o7e87wmday:
+      _id: a156j9o7e87wmday
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
         units: long
       save:
         harmless: true
+      sort: 0
       target:
         value: >-
           yourself and one animal companion, familiar, or spirit animal within

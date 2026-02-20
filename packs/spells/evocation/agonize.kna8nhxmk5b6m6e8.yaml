@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Agonize
 system:
   actions:
-    - _id: 09u8f7dy90r437c4
+    09u8f7dy90r437c4:
+      _id: 09u8f7dy90r437c4
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: one conjured outsider or elemental (see text)
   components:

@@ -7,12 +7,14 @@ img: icons/sundries/survival/cuffs-shackles-steel.webp
 name: Manacles, quickcatch
 system:
   actions:
-    - _id: MEH31JDzkFfSP4x1
+    MEH31JDzkFfSP4x1:
+      _id: MEH31JDzkFfSP4x1
       activation:
         type: swift
         unchained:
           type: action
       name: Retrieve
+      sort: 0
   description:
     value: >-
       <p>These masterwork <em>manacles</em> are designed to swiftly secure a

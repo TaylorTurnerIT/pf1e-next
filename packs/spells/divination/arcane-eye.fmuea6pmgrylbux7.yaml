@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-tendrils-web-purple.webp
 name: Arcane Eye
 system:
   actions:
-    - _id: a24g84ztovk38v50
+    a24g84ztovk38v50:
+      _id: a24g84ztovk38v50
       activation:
         cost: 10
         type: minute
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: unlimited
+      sort: 0
   components:
     material: true
     somatic: true

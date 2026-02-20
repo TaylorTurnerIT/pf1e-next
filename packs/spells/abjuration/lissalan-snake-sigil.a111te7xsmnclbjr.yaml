@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Lissalan Snake Sigil
 system:
   actions:
-    - _id: ao9byeqsb7977aws
+    ao9byeqsb7977aws:
+      _id: ao9byeqsb7977aws
       actionType: spellsave
       activation:
         cost: 10
@@ -24,6 +25,7 @@ system:
       save:
         description: Reflex negates
         type: ref
+      sort: 0
       target:
         value: one touched book or written work
   components:

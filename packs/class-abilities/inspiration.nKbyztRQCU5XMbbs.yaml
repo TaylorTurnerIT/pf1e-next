@@ -7,25 +7,8 @@ name: Inspiration
 system:
   abilityType: ex
   actions:
-    - _id: didgk77lyb52bgl9
-      activation:
-        type: free
-        unchained:
-          type: free
-      duration:
-        units: inst
-      name: Use on skill
-    - _id: ceDWnadSRCZzG4Qi
-      activation:
-        type: free
-        unchained:
-          type: free
-      duration:
-        units: inst
-      name: Use on attack
-      uses:
-        cost: '2'
-    - _id: 22JN9wo6JryqvLX2
+    22JN9wo6JryqvLX2:
+      _id: 22JN9wo6JryqvLX2
       activation:
         type: immediate
         unchained:
@@ -33,8 +16,31 @@ system:
       duration:
         units: inst
       name: Use on saving throw
+      sort: 200000
       uses:
         cost: '2'
+    ceDWnadSRCZzG4Qi:
+      _id: ceDWnadSRCZzG4Qi
+      activation:
+        type: free
+        unchained:
+          type: free
+      duration:
+        units: inst
+      name: Use on attack
+      sort: 100000
+      uses:
+        cost: '2'
+    didgk77lyb52bgl9:
+      _id: didgk77lyb52bgl9
+      activation:
+        type: free
+        unchained:
+          type: free
+      duration:
+        units: inst
+      name: Use on skill
+      sort: 0
   associations:
     classes:
       - Investigator

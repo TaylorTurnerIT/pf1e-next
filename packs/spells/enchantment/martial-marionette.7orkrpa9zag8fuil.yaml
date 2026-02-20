@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Martial Marionette
 system:
   actions:
-    - _id: 2mh83mw31xifg57k
+    2mh83mw31xifg57k:
+      _id: 2mh83mw31xifg57k
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: 1 creature
   components:

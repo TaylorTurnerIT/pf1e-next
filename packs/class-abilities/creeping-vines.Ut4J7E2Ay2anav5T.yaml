@@ -7,7 +7,8 @@ name: Creeping Vines
 system:
   abilityType: su
   actions:
-    - _id: opssvz1d5fyh3212
+    opssvz1d5fyh3212:
+      _id: opssvz1d5fyh3212
       actionType: save
       activation:
         type: swift
@@ -23,6 +24,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.wis.mod
         description: Reflex negates
         type: ref
+      sort: 0
       target:
         value: creature struck
   associations:

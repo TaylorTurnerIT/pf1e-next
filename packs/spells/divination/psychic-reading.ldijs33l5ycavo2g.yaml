@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Psychic Reading
 system:
   actions:
-    - _id: pica2vmix6q4fhn5
+    pica2vmix6q4fhn5:
+      _id: pica2vmix6q4fhn5
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: one humanoid creature
   components:

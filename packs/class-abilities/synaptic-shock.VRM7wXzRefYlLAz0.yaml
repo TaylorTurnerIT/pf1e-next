@@ -7,12 +7,14 @@ name: Synaptic Shock
 system:
   abilityType: su
   actions:
-    - _id: ptw630s6vehij856
+    ptw630s6vehij856:
+      _id: ptw630s6vehij856
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Psychic

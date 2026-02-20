@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/sling-double.png
 name: Halfling Double Sling
 system:
   actions:
-    - _id: 3wrimg2yn272umyc
+    3wrimg2yn272umyc:
+      _id: 3wrimg2yn272umyc
       ability:
         attack: _default
         critMult: 2
@@ -33,6 +34,7 @@ system:
         maxIncrements: 5
         units: ft
         value: '50'
+      sort: 0
   ammo:
     type: slingBullet
   baseTypes:

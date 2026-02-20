@@ -7,7 +7,8 @@ img: icons/creatures/slimes/slime-face-skull-green.webp
 name: Ooze Form II
 system:
   actions:
-    - _id: nm5vy3w4emd01ofc
+    nm5vy3w4emd01ofc:
+      _id: nm5vy3w4emd01ofc
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

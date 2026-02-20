@@ -7,12 +7,14 @@ name: Numerical Alchemy, Greater
 system:
   abilityType: su
   actions:
-    - _id: lrrjnpzdymaka9re
+    lrrjnpzdymaka9re:
+      _id: lrrjnpzdymaka9re
       activation:
         type: special
         unchained:
           type: special
       name: Use
+      sort: 0
   associations:
     classes:
       - Investigator

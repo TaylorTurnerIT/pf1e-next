@@ -7,7 +7,8 @@ img: icons/magic/time/arrows-circling-green.webp
 name: Reincarnate
 system:
   actions:
-    - _id: nrhp2c6q1spex5gv
+    nrhp2c6q1spex5gv:
+      _id: nrhp2c6q1spex5gv
       actionType: spellsave
       activation:
         cost: 10
@@ -22,10 +23,9 @@ system:
         units: touch
       save:
         description: none; see text
+      sort: 0
       target:
         value: dead creature touched
-      targets:
-        limit: '1'
   components:
     divineFocus: 1
     material: true

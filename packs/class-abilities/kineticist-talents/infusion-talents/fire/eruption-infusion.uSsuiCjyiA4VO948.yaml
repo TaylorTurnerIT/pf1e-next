@@ -8,7 +8,8 @@ name: Eruption Infusion
 system:
   abilityType: sp
   actions:
-    - _id: uFlkxoeqjYbqXdPD
+    uFlkxoeqjYbqXdPD:
+      _id: uFlkxoeqjYbqXdPD
       actionType: spellsave
       activation:
         type: nonaction
@@ -22,6 +23,7 @@ system:
         dc: 10[Base] + 3[Level] + @abilities.dex.mod[Dex]
         description: Reflex halves
         type: ref
+      sort: 0
       uses:
         cost: '2'
   associations:

@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/falcata.png
 name: Falcata
 system:
   actions:
-    - _id: q36zt38qqelst4ya
+    q36zt38qqelst4ya:
+      _id: q36zt38qqelst4ya
       ability:
         attack: _default
         critMult: 3
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Falcata
   description:

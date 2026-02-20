@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Deja Vu
 system:
   actions:
-    - _id: 2x6vypw0l5nljmvg
+    2x6vypw0l5nljmvg:
+      _id: 2x6vypw0l5nljmvg
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: medium
+      sort: 0
       target:
         value: one creature
   components:

@@ -7,7 +7,8 @@ img: icons/equipment/hand/gauntlet-armored-red-gold.webp
 name: Rusting Grasp
 system:
   actions:
-    - _id: 3n15ka6kg7375iv0
+    3n15ka6kg7375iv0:
+      _id: 3n15ka6kg7375iv0
       ability:
         attack: str
         critMult: 2
@@ -23,12 +24,11 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: >-
           one nonmagical ferrous object (or the volume of the object within 3
           ft. of the touched point) or one ferrous creature
-      targets:
-        limit: '1'
       touch: true
   components:
     divineFocus: 1

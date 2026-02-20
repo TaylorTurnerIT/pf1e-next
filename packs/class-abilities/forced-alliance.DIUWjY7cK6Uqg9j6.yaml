@@ -7,7 +7,8 @@ name: Forced Alliance
 system:
   abilityType: sp
   actions:
-    - _id: cdz1akhyj4njm6mu
+    cdz1akhyj4njm6mu:
+      _id: cdz1akhyj4njm6mu
       actionType: save
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   associations:

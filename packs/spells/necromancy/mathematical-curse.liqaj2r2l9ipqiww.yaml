@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Mathematical Curse
 system:
   actions:
-    - _id: t5khiqdh12ovt757
+    t5khiqdh12ovt757:
+      _id: t5khiqdh12ovt757
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one living creature
   components:

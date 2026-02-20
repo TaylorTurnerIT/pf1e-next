@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Firebelly
 system:
   actions:
-    - _id: 9l0pfzv50rvr607b
+    9l0pfzv50rvr607b:
+      _id: 9l0pfzv50rvr607b
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Reflex half; see text
         type: ref
+      sort: 0
       target:
         value: you
   components:

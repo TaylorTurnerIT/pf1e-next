@@ -8,7 +8,8 @@ name: Slick
 system:
   abilityType: sp
   actions:
-    - _id: 4dimmj81ewsm5srj
+    4dimmj81ewsm5srj:
+      _id: 4dimmj81ewsm5srj
       actionType: spellsave
       activation:
         type: standard
@@ -25,11 +26,13 @@ system:
         dc: 10[Base] + 1[Level] + @abilities.con.mod[Con]
         description: Reflex negates
         type: ref
+      sort: 0
       target:
         value: self
       uses:
         cost: '0'
-    - _id: Nnkdoc06Huf1XukF
+    Nnkdoc06Huf1XukF:
+      _id: Nnkdoc06Huf1XukF
       activation:
         type: standard
         unchained:
@@ -40,6 +43,7 @@ system:
       name: Extend duration
       range:
         units: personal
+      sort: 100000
       target:
         value: self
   associations:

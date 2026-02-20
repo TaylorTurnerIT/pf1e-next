@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/warhammer.png
 name: Warhammer
 system:
   actions:
-    - _id: sc0l1rnnsr44o6a5
+    sc0l1rnnsr44o6a5:
+      _id: sc0l1rnnsr44o6a5
       ability:
         attack: _default
         critMult: 3
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Warhammer
   description:

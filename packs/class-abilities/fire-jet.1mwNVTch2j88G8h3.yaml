@@ -7,7 +7,8 @@ name: Fire Jet
 system:
   abilityType: su
   actions:
-    - _id: LYc8L8vkh6gaXgYC
+    LYc8L8vkh6gaXgYC:
+      _id: LYc8L8vkh6gaXgYC
       actionType: save
       activation:
         type: standard
@@ -33,6 +34,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex no ignition
         type: ref
+      sort: 0
   associations:
     classes:
       - Wizard

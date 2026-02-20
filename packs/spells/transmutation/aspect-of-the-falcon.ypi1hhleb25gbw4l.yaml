@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Aspect of the Falcon
 system:
   actions:
-    - _id: 3u0z28y3sfggck35
+    3u0z28y3sfggck35:
+      _id: 3u0z28y3sfggck35
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

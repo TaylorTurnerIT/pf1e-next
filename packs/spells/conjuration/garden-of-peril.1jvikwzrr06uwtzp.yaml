@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Garden of Peril
 system:
   actions:
-    - _id: g7o0jun77tkxwedb
+    g7o0jun77tkxwedb:
+      _id: g7o0jun77tkxwedb
       actionType: spellsave
       activation:
         type: standard
@@ -27,6 +28,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
   components:
     divineFocus: 2
     material: true

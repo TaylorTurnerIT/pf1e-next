@@ -7,7 +7,8 @@ name: Mother's Eye
 system:
   abilityType: su
   actions:
-    - _id: ccb5g1duriaa6c9x
+    ccb5g1duriaa6c9x:
+      _id: ccb5g1duriaa6c9x
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

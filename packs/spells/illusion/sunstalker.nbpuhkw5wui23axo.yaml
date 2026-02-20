@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Sunstalker
 system:
   actions:
-    - _id: 8bsnuk1u6o79gmk0
+    8bsnuk1u6o79gmk0:
+      _id: 8bsnuk1u6o79gmk0
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature touched
   components:

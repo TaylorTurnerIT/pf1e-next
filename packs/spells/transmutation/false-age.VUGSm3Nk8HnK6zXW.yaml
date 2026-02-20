@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-grow-shrink-tan.webp
 name: False Age
 system:
   actions:
-    - _id: dlnn2o4yx3g0sxx1
+    dlnn2o4yx3g0sxx1:
+      _id: dlnn2o4yx3g0sxx1
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

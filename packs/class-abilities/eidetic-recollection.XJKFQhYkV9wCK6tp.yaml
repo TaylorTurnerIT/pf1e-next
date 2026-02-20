@@ -7,12 +7,14 @@ name: Eidetic Recollection
 system:
   abilityType: su
   actions:
-    - _id: x8xfom87atn46lm9
+    x8xfom87atn46lm9:
+      _id: x8xfom87atn46lm9
       activation:
         type: special
         unchained:
           type: special
       name: Use
+      sort: 0
   associations:
     classes:
       - Investigator

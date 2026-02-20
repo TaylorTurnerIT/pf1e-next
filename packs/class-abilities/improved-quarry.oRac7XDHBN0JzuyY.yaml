@@ -7,12 +7,14 @@ name: Improved Quarry
 system:
   abilityType: ex
   actions:
-    - _id: 4xkesqu0gmbi5stq
+    4xkesqu0gmbi5stq:
+      _id: 4xkesqu0gmbi5stq
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Ranger

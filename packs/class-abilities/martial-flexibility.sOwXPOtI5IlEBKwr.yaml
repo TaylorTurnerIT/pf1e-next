@@ -7,12 +7,14 @@ name: Martial Flexibility
 system:
   abilityType: ex
   actions:
-    - _id: nh3affxtt0joew0s
+    nh3affxtt0joew0s:
+      _id: nh3affxtt0joew0s
       activation:
         type: special
         unchained:
           type: special
       name: Use
+      sort: 0
   associations:
     classes:
       - Brawler

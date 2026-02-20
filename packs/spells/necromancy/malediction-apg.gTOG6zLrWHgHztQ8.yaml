@@ -7,7 +7,8 @@ img: icons/magic/unholy/strike-body-life-soul-purple.webp
 name: Malediction (APG)
 system:
   actions:
-    - _id: Urd1zmxEYXRBNlHF
+    Urd1zmxEYXRBNlHF:
+      _id: Urd1zmxEYXRBNlHF
       ability:
         attack: str
         critMult: 2
@@ -27,6 +28,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: living creature touched
       touch: true

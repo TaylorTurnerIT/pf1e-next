@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Heavy Water
 system:
   actions:
-    - _id: r698axx7clof8r3o
+    r698axx7clof8r3o:
+      _id: r698axx7clof8r3o
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         units: medium
       save:
         description: none (see text)
+      sort: 0
   components:
     divineFocus: 1
     somatic: true

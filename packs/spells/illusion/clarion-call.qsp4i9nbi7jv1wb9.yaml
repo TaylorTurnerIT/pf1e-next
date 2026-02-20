@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Clarion Call
 system:
   actions:
-    - _id: rb3rsksmsdr4clvv
+    rb3rsksmsdr4clvv:
+      _id: rb3rsksmsdr4clvv
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Fortitude negates
         harmless: true
         type: fort
+      sort: 0
       target:
         value: creature touched
   components:

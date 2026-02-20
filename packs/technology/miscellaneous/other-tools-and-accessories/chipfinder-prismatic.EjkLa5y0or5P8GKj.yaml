@@ -7,7 +7,8 @@ img: icons/skills/targeting/crosshair-bars-yellow.webp
 name: Chipfinder (prismatic)
 system:
   actions:
-    - _id: a0r9vnfuazgxdg1d
+    a0r9vnfuazgxdg1d:
+      _id: a0r9vnfuazgxdg1d
       activation:
         type: move
         unchained:
@@ -19,6 +20,7 @@ system:
       range:
         units: mi
         value: '500'
+      sort: 0
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>

@@ -7,7 +7,8 @@ name: Healing Fire
 system:
   abilityType: su
   actions:
-    - _id: mrpcit5509g8i6l4
+    mrpcit5509g8i6l4:
+      _id: mrpcit5509g8i6l4
       actionType: heal
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       name: Use
       range:
         units: seeText
+      sort: 0
       target:
         value: 30-ft. redius burst
   associations:

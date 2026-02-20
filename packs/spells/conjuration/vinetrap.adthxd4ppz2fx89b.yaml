@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Vinetrap
 system:
   actions:
-    - _id: flkc2dca1aj3zsh7
+    flkc2dca1aj3zsh7:
+      _id: flkc2dca1aj3zsh7
       actionType: spellsave
       activation:
         cost: 10
@@ -26,6 +27,7 @@ system:
       save:
         description: Reflex negates (see text)
         type: ref
+      sort: 0
   components:
     divineFocus: 1
     somatic: true

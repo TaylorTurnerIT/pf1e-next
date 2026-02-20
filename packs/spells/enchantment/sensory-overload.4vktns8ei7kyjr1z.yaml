@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Sensory Overload
 system:
   actions:
-    - _id: qbzc9mq3va3u1h04
+    qbzc9mq3va3u1h04:
+      _id: qbzc9mq3va3u1h04
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates (see text)
         type: will
+      sort: 0
       target:
         value: 1 creature
   components:

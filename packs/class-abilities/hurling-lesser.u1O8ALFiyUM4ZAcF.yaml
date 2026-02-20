@@ -7,7 +7,8 @@ name: Hurling, Lesser
 system:
   abilityType: ex
   actions:
-    - _id: uCN9jkVFPJiAKBR6
+    uCN9jkVFPJiAKBR6:
+      _id: uCN9jkVFPJiAKBR6
       ability:
         attack: dex
         critMult: 2
@@ -31,6 +32,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.str.mod
         description: Reflex halfes
         type: ref
+      sort: 0
       target:
         value: One object
       touch: true

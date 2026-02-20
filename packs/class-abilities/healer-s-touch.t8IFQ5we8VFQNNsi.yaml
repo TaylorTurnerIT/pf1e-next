@@ -7,7 +7,8 @@ name: Healer's Touch
 system:
   abilityType: su
   actions:
-    - _id: h1auxmirem8nu6sp
+    h1auxmirem8nu6sp:
+      _id: h1auxmirem8nu6sp
       activation:
         type: standard
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

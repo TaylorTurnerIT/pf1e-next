@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Sun's Disdain
 system:
   actions:
-    - _id: orfio30xutkgxqga
+    orfio30xutkgxqga:
+      _id: orfio30xutkgxqga
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: creature touched
   components:

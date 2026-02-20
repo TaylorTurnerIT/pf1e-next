@@ -6,21 +6,44 @@ img: icons/consumables/potions/potion-flask-corked-yellow.webp
 name: Oil
 system:
   actions:
-    - _id: 7omQ8Bm1WdztO7XU
+    5v2JAzGzInlwpX9x:
+      _id: 5v2JAzGzInlwpX9x
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      measureTemplate:
+        color: '#ff9500'
+        size: '5'
+        type: rect
+      name: Pour
+      notes:
+        footer:
+          - If lit the oil burns 2 rounds and deals 1d3 points of fire damage.
+      range:
+        units: ft
+        value: '5'
+      sort: 300000
+    7omQ8Bm1WdztO7XU:
+      _id: 7omQ8Bm1WdztO7XU
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Refill light source
-    - _id: DpFQSudnSpcYM3Gz
+      sort: 0
+    DpFQSudnSpcYM3Gz:
+      _id: DpFQSudnSpcYM3Gz
       activation:
         type: full
         unchained:
           type: nonaction
       name: Prepare flask with fuse
+      sort: 100000
       uses:
         cost: '0'
-    - _id: QpAmPfIGw1c7lJuL
+    QpAmPfIGw1c7lJuL:
+      _id: QpAmPfIGw1c7lJuL
       ability:
         attack: dex
         critMult: 2
@@ -49,24 +72,9 @@ system:
         maxIncrements: 5
         units: ft
         value: '10'
+      sort: 200000
       splash: true
       touch: true
-    - _id: 5v2JAzGzInlwpX9x
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      measureTemplate:
-        color: '#ff9500'
-        size: '5'
-        type: rect
-      name: Pour
-      notes:
-        footer:
-          - If lit the oil burns 2 rounds and deals 1d3 points of fire damage.
-      range:
-        units: ft
-        value: '5'
   description:
     value: >-
       <p>A pint of lamp oil burns for 6 hours in a common lantern or lamp. You

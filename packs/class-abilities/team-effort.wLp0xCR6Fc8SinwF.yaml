@@ -7,7 +7,8 @@ name: Team Effort
 system:
   abilityType: su
   actions:
-    - _id: uQRhiXFArr27nDoG
+    uQRhiXFArr27nDoG:
+      _id: uQRhiXFArr27nDoG
       ability:
         attack: str
         critMult: 2
@@ -23,6 +24,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: one ally
       touch: true

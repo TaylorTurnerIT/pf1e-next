@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Ferment
 system:
   actions:
-    - _id: 2zkw0wo89o3a9vxd
+    2zkw0wo89o3a9vxd:
+      _id: 2zkw0wo89o3a9vxd
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Fortitude negates (object)
         type: fort
+      sort: 0
       target:
         value: object touched
   components:

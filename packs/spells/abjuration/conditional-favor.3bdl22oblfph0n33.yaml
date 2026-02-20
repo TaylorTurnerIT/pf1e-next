@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Conditional Favor
 system:
   actions:
-    - _id: qkmhhyqvsun36q6v
+    qkmhhyqvsun36q6v:
+      _id: qkmhhyqvsun36q6v
       activation:
         type: swift
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: seeText
+      sort: 0
       target:
         value: 1 creature
   components:

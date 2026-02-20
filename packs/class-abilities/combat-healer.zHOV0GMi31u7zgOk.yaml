@@ -7,12 +7,14 @@ name: Combat Healer
 system:
   abilityType: su
   actions:
-    - _id: ueimt1lc4wfh7mwq
+    ueimt1lc4wfh7mwq:
+      _id: ueimt1lc4wfh7mwq
       activation:
         type: swift
         unchained:
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Oracle

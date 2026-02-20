@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Channel Vigor
 system:
   actions:
-    - _id: jl3tkkx4caastbck
+    jl3tkkx4caastbck:
+      _id: jl3tkkx4caastbck
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

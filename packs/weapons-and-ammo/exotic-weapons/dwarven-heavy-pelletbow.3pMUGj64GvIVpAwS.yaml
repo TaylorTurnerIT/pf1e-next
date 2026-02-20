@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/dwarven-pelletbow.PNG
 name: Dwarven Heavy Pelletbow
 system:
   actions:
-    - _id: jmq0yzba8zcd2sdu
+    jmq0yzba8zcd2sdu:
+      _id: jmq0yzba8zcd2sdu
       ability:
         attack: _default
         critMult: 3
@@ -33,6 +34,7 @@ system:
         maxIncrements: 10
         units: ft
         value: '60'
+      sort: 0
   ammo:
     type: slingBullet
   baseTypes:

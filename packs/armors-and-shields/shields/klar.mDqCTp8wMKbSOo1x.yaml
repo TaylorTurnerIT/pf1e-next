@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/armor/klar.png
 name: Klar
 system:
   actions:
-    - _id: rP6yTmKvbzBPEkLe
+    rP6yTmKvbzBPEkLe:
+      _id: rP6yTmKvbzBPEkLe
       ability:
         attack: str
         critMult: 2
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   armor:
     acp: 1
     material:

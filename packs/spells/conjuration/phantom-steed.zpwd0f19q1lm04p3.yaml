@@ -7,7 +7,8 @@ img: icons/magic/fire/elemental-creature-horse.webp
 name: Phantom Steed
 system:
   actions:
-    - _id: 0ji09f33qsie8r2w
+    0ji09f33qsie8r2w:
+      _id: 0ji09f33qsie8r2w
       activation:
         cost: 10
         type: minute
@@ -23,6 +24,7 @@ system:
       range:
         units: ft
         value: '0'
+      sort: 0
   components:
     somatic: true
     verbal: true

@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Blood Ties
 system:
   actions:
-    - _id: sn58slcj5egtj0kj
+    sn58slcj5egtj0kj:
+      _id: sn58slcj5egtj0kj
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
       save:
         description: Will negates (see text)
         type: will
+      sort: 0
       target:
         value: two living creatures
   components:

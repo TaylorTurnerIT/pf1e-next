@@ -7,7 +7,8 @@ img: icons/weapons/guns/gun-blunderbuss-gold.webp
 name: EMP rifle
 system:
   actions:
-    - _id: belrhgozzz7skmm7
+    belrhgozzz7skmm7:
+      _id: belrhgozzz7skmm7
       ability:
         attack: _default
         critMult: 2
@@ -31,6 +32,7 @@ system:
         maxIncrements: 10
         units: ft
         value: '150'
+      sort: 0
       touch: true
       uses:
         perAttack: true

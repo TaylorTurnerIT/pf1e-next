@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Globe of Tranquil Water
 system:
   actions:
-    - _id: a3jikx51ijdk2pez
+    a3jikx51ijdk2pez:
+      _id: a3jikx51ijdk2pez
       activation:
         type: standard
         unchained:
@@ -29,6 +30,7 @@ system:
       range:
         units: ft
         value: '20'
+      sort: 0
   components:
     divineFocus: 2
     material: true

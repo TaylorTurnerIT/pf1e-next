@@ -7,7 +7,28 @@ img: icons/magic/acid/projectile-glowing-bubbles.webp
 name: Trial of Fire and Acid
 system:
   actions:
-    - _id: b5mw081lhidjxps6
+    KIWOgyzWpdPAuMZx:
+      _id: KIWOgyzWpdPAuMZx
+      actionType: spellsave
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      damage:
+        parts:
+          - formula: 1d6
+            types:
+              - acid
+          - formula: 1d6
+            types:
+              - fire
+      name: Continuous Damage
+      save:
+        description: Fortitude half
+        type: fort
+      sort: 100000
+    b5mw081lhidjxps6:
+      _id: b5mw081lhidjxps6
       ability:
         attack: _default
         critMult: 2
@@ -35,27 +56,10 @@ system:
       save:
         description: Fortitude half (see text)
         type: fort
+      sort: 0
       target:
         value: creature touched
       touch: true
-    - _id: KIWOgyzWpdPAuMZx
-      actionType: spellsave
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      damage:
-        parts:
-          - formula: 1d6
-            types:
-              - acid
-          - formula: 1d6
-            types:
-              - fire
-      name: Continuous Damage
-      save:
-        description: Fortitude half
-        type: fort
   components:
     somatic: true
     verbal: true

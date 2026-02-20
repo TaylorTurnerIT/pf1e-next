@@ -7,7 +7,8 @@ img: icons/weapons/swords/sword-katana-purple.webp
 name: Karusetsu, the Cutting Light
 system:
   actions:
-    - _id: R5wB65QC6YAfusZI
+    R5wB65QC6YAfusZI:
+      _id: R5wB65QC6YAfusZI
       ability:
         attack: _default
         critMult: 2
@@ -32,7 +33,9 @@ system:
       range:
         units: melee
         value: '0'
-    - _id: mDkI1mZi0flttz1a
+      sort: 0
+    mDkI1mZi0flttz1a:
+      _id: mDkI1mZi0flttz1a
       ability:
         attack: _default
         critMult: 2
@@ -63,6 +66,7 @@ system:
         dc: '14'
         description: Reflex negates blinded
         type: ref
+      sort: 100000
       uses:
         self:
           maxFormula: '3'

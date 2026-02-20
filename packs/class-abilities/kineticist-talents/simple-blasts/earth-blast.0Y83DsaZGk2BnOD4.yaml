@@ -8,7 +8,8 @@ name: Earth Blast
 system:
   abilityType: sp
   actions:
-    - _id: XqrfyESpPx7mewlK
+    XqrfyESpPx7mewlK:
+      _id: XqrfyESpPx7mewlK
       ability:
         attack: dex
         critMult: 2
@@ -38,9 +39,11 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       uses:
         cost: '0'
-    - _id: eZkGQyJf1WAXYRFq
+    eZkGQyJf1WAXYRFq:
+      _id: eZkGQyJf1WAXYRFq
       ability:
         attack: dex
         critMult: 2
@@ -70,9 +73,11 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 100000
       uses:
         cost: '0'
-    - _id: v9HqK7HQ6k1R09t5
+    v9HqK7HQ6k1R09t5:
+      _id: v9HqK7HQ6k1R09t5
       ability:
         attack: dex
         critMult: 2
@@ -102,6 +107,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 200000
       uses:
         cost: '0'
   associations:

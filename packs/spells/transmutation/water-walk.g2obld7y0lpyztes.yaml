@@ -7,7 +7,8 @@ img: icons/skills/movement/figure-running-gray.webp
 name: Water Walk
 system:
   actions:
-    - _id: 1aoge3vgx0pzz4xn
+    1aoge3vgx0pzz4xn:
+      _id: 1aoge3vgx0pzz4xn
       actionType: spellsave
       activation:
         type: standard
@@ -24,10 +25,9 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: one touched creature/level
-      targets:
-        limit: '@cl'
   components:
     divineFocus: 1
     somatic: true

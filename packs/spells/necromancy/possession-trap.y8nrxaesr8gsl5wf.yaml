@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Possession Trap
 system:
   actions:
-    - _id: litqq00ow6pbzfw1
+    litqq00ow6pbzfw1:
+      _id: litqq00ow6pbzfw1
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

@@ -8,7 +8,8 @@ name: Torrent Infusion
 system:
   abilityType: su
   actions:
-    - _id: n85udxi957lv3kdv
+    n85udxi957lv3kdv:
+      _id: n85udxi957lv3kdv
       actionType: save
       activation:
         type: nonaction
@@ -19,6 +20,7 @@ system:
         dc: 10[Base] + 2[Level] + @abilities.dex.mod[Dex]
         description: Reflex half
         type: ref
+      sort: 0
       uses:
         cost: '2'
   associations:

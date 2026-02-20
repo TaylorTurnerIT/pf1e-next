@@ -7,7 +7,8 @@ name: Lay on Hands
 system:
   abilityType: su
   actions:
-    - _id: 5khundxpgv4jz0o3
+    5khundxpgv4jz0o3:
+      _id: 5khundxpgv4jz0o3
       actionType: heal
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       touch: true
   associations:
     classes:

@@ -7,7 +7,8 @@ img: icons/magic/air/air-wave-gust-blue.webp
 name: Carrying Wind
 system:
   actions:
-    - _id: s90nimf39ym189rw
+    s90nimf39ym189rw:
+      _id: s90nimf39ym189rw
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

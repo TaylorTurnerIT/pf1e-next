@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Fire of Vengeance
 system:
   actions:
-    - _id: chfuzgnes5b8hp6f
+    chfuzgnes5b8hp6f:
+      _id: chfuzgnes5b8hp6f
       activation:
         type: swift
         unchained:
@@ -17,6 +18,7 @@ system:
       name: Use
       range:
         units: seeText
+      sort: 0
       target:
         value: one creature
   components:

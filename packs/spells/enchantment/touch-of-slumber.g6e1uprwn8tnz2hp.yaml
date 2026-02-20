@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Touch of Slumber
 system:
   actions:
-    - _id: ulb5chb8829ikcjr
+    ulb5chb8829ikcjr:
+      _id: ulb5chb8829ikcjr
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: nonhostile creature touched
   components:

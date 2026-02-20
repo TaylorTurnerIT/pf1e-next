@@ -7,7 +7,8 @@ img: icons/weapons/guns/gun-pistol-flintlock-metal.webp
 name: Revolver
 system:
   actions:
-    - _id: 0fzw8fe5lkgwuhlx
+    0fzw8fe5lkgwuhlx:
+      _id: 0fzw8fe5lkgwuhlx
       ability:
         attack: _default
         critMult: 4
@@ -32,6 +33,7 @@ system:
         maxIncrements: 10
         units: ft
         value: '20'
+      sort: 0
   ammo:
     capacity: 6
     misfire: 1

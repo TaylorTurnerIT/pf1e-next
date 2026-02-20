@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/potions/minor-blue.jpg
 name: Liquid Ice
 system:
   actions:
-    - _id: nGeKcaVkpiW0sIOX
+    nGeKcaVkpiW0sIOX:
+      _id: nGeKcaVkpiW0sIOX
       ability:
         attack: dex
         critMult: 2
@@ -33,8 +34,10 @@ system:
         maxIncrements: 5
         units: ft
         value: '10'
+      sort: 0
       touch: true
-    - _id: wKjf0zKqtfzvsl5M
+    wKjf0zKqtfzvsl5M:
+      _id: wKjf0zKqtfzvsl5M
       activation:
         type: move
         unchained:
@@ -45,6 +48,7 @@ system:
       name: Evaporate
       range:
         units: melee
+      sort: 100000
       target:
         value: Liquid or object
   baseTypes:

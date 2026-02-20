@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Retributive Reparations
 system:
   actions:
-    - _id: 21671flsg6ppfz0e
+    21671flsg6ppfz0e:
+      _id: 21671flsg6ppfz0e
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates (object) and Will negates; see text
         type: will
+      sort: 0
       target:
         value: one object
   components:

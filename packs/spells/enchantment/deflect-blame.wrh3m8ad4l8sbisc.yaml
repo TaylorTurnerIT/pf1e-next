@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Deflect Blame
 system:
   actions:
-    - _id: dgm1p1be237hja7f
+    dgm1p1be237hja7f:
+      _id: dgm1p1be237hja7f
       actionType: spellsave
       activation:
         type: immediate
@@ -21,6 +22,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

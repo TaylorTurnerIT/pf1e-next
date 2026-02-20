@@ -7,7 +7,8 @@ img: icons/magic/control/fear-fright-monster-grin-red-orange.webp
 name: Curse, Major
 system:
   actions:
-    - _id: dknzidw7bhfc9k85
+    dknzidw7bhfc9k85:
+      _id: dknzidw7bhfc9k85
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-fall-slip-prone.webp
 name: Grease, Greater
 system:
   actions:
-    - _id: 7uvqq9dconrksss9
+    7uvqq9dconrksss9:
+      _id: 7uvqq9dconrksss9
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: see text
         type: ref
+      sort: 0
       target:
         value: one object/2 levels or 1 10-ft. square/2 levels; see text
   components:

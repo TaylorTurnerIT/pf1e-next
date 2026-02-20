@@ -7,7 +7,8 @@ name: Diamond Resilience (UC)
 system:
   abilityType: ex
   actions:
-    - _id: 1j2wihyct9oh4i8b
+    1j2wihyct9oh4i8b:
+      _id: 1j2wihyct9oh4i8b
       activation:
         type: swift
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

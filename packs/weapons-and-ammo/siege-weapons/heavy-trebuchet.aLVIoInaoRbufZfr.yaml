@@ -7,7 +7,8 @@ img: icons/weapons/artillery/trebuchet-simple.webp
 name: Heavy Trebuchet
 system:
   actions:
-    - _id: 9qqew8zd9werv7yr
+    9qqew8zd9werv7yr:
+      _id: 9qqew8zd9werv7yr
       ability:
         attack: _default
         critMult: 2
@@ -36,7 +37,9 @@ system:
         minValue: '200'
         units: ft
         value: '400'
-    - _id: NXJhEc9reyVUQH0T
+      sort: 0
+    NXJhEc9reyVUQH0T:
+      _id: NXJhEc9reyVUQH0T
       actionType: save
       activation:
         type: nonaction
@@ -58,6 +61,7 @@ system:
         dc: '25'
         description: Reflex half
         type: ref
+      sort: 100000
       tag: scatter
   ammo:
     type: siege

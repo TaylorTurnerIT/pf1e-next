@@ -7,7 +7,8 @@ img: icons/consumables/potions/flask-corked-blue.webp
 name: Blue Whinnis
 system:
   actions:
-    - _id: bnrdmyasqdl8kckr
+    bnrdmyasqdl8kckr:
+      _id: bnrdmyasqdl8kckr
       actionType: save
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         dc: '14'
         description: Fortitude see text
         type: fort
+      sort: 0
       tag: blueWhinnis
       target:
         value: One Weapon or single ammunition

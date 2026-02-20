@@ -7,12 +7,14 @@ name: Mental Focus
 system:
   abilityType: su
   actions:
-    - _id: 3x4v74tgwbh6zqbk
+    3x4v74tgwbh6zqbk:
+      _id: 3x4v74tgwbh6zqbk
       activation:
         type: special
         unchained:
           type: special
       name: Use
+      sort: 0
   associations:
     classes:
       - Occultist

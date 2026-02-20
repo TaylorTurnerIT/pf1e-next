@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Repugnant Taste
 system:
   actions:
-    - _id: rz362v90408mgu8d
+    rz362v90408mgu8d:
+      _id: rz362v90408mgu8d
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Fortitude negates
         harmless: true
         type: fort
+      sort: 0
       target:
         value: creature touched
   components:

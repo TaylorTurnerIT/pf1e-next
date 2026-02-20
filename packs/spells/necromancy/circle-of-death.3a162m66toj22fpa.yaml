@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Circle of Death
 system:
   actions:
-    - _id: 6h2tpqkaqp4llthx
+    6h2tpqkaqp4llthx:
+      _id: 6h2tpqkaqp4llthx
       actionType: spellsave
       activation:
         type: standard
@@ -18,7 +19,6 @@ system:
       duration:
         units: inst
       measureTemplate:
-        area: burst
         size: '40'
         type: circle
       name: Use
@@ -30,6 +30,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
   components:
     material: true
     somatic: true

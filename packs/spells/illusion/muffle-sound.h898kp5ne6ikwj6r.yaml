@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Muffle Sound
 system:
   actions:
-    - _id: 7bzq7u9srdleqk32
+    7bzq7u9srdleqk32:
+      _id: 7bzq7u9srdleqk32
       actionType: spellsave
       activation:
         type: round
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: 1 ally/level
   components:

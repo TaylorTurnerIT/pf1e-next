@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Absolution
 system:
   actions:
-    - _id: am7vbzl1a5ayy17q
+    am7vbzl1a5ayy17q:
+      _id: am7vbzl1a5ayy17q
       activation:
         type: round
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: living creature touched
   components:

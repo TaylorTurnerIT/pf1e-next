@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Hidden Blades
 system:
   actions:
-    - _id: g51rhjbykkha0g2z
+    g51rhjbykkha0g2z:
+      _id: g51rhjbykkha0g2z
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates (object)
         harmless: true
         type: will
+      sort: 0
       target:
         value: weapon or ammunition touched; see text
   components:

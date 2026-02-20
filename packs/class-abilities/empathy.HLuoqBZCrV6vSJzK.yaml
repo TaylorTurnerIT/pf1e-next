@@ -7,7 +7,8 @@ name: Empathy
 system:
   abilityType: ex
   actions:
-    - _id: vs8fuzlnu12j9g46
+    vs8fuzlnu12j9g46:
+      _id: vs8fuzlnu12j9g46
       actionType: save
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Will negates
         type: will
+      sort: 0
       target:
         value: One visible creature
       uses:

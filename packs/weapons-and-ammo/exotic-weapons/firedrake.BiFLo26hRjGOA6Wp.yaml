@@ -7,34 +7,8 @@ img: icons/commodities/treasure/statue-carved-figurehead.webp
 name: Firedrake
 system:
   actions:
-    - _id: fvm8jqh37m4asjrn
-      actionType: save
-      activation:
-        type: attack
-        unchained:
-          type: attack
-      damage:
-        parts:
-          - formula: sizeRoll(6, 6, @item.size, 6)
-            types:
-              - fire
-      duration:
-        units: inst
-      measureTemplate:
-        origin:
-          center: true
-          self: true
-        size: '60'
-        type: ray
-      name: Line
-      range:
-        units: ft
-        value: '60'
-      save:
-        dc: '15'
-        description: Reflex half
-        type: ref
-    - _id: b6IvnHeQXBDRIaGI
+    b6IvnHeQXBDRIaGI:
+      _id: b6IvnHeQXBDRIaGI
       actionType: save
       activation:
         type: attack
@@ -62,7 +36,9 @@ system:
         dc: '15'
         description: Reflex half
         type: ref
-    - _id: ecL0dse7dRGzfvJZ
+      sort: 100000
+    ecL0dse7dRGzfvJZ:
+      _id: ecL0dse7dRGzfvJZ
       actionType: save
       activation:
         type: attack
@@ -91,8 +67,38 @@ system:
         dc: '15'
         description: Reflex half
         type: ref
+      sort: 200000
       target:
         value: all creatures
+    fvm8jqh37m4asjrn:
+      _id: fvm8jqh37m4asjrn
+      actionType: save
+      activation:
+        type: attack
+        unchained:
+          type: attack
+      damage:
+        parts:
+          - formula: sizeRoll(6, 6, @item.size, 6)
+            types:
+              - fire
+      duration:
+        units: inst
+      measureTemplate:
+        origin:
+          center: true
+          self: true
+        size: '60'
+        type: ray
+      name: Line
+      range:
+        units: ft
+        value: '60'
+      save:
+        dc: '15'
+        description: Reflex half
+        type: ref
+      sort: 0
   ammo:
     type: siege
   baseTypes:

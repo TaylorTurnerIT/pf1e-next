@@ -8,70 +8,8 @@ name: Flame Trap
 system:
   abilityType: sp
   actions:
-    - _id: m1wfqyyep3S0ru0P
-      activation:
-        type: standard
-        unchained:
-          cost: 10
-          type: minute
-      duration:
-        units: seeText
-      name: Initial Use (Normal)
-      target:
-        value: one container
-      uses:
-        cost: '0'
-    - _id: Mwb5GWSOKy4fI54x
-      activation:
-        type: standard
-        unchained:
-          cost: 10
-          type: minute
-      duration:
-        units: seeText
-      name: Initial Use (Keep traps)
-      target:
-        value: one container
-    - _id: s5Y6Anlre1clAQbG
-      ability:
-        damage: con
-        damageMult: 0.5
-      activation:
-        type: standard
-        unchained:
-          type: nonaction
-      attackBonus: >-
-        (min(@resources.burn.value, floor(@class.unlevel / 3)))[Elemental
-        Overflow]
-      damage:
-        parts:
-          - formula: >-
-              (ceil(@class.unlevel / 2))d6 + (min(@resources.burn.value,
-              floor(@class.unlevel / 3)) * 2)[Elemental Overflow]
-            types:
-              - fire
-      duration:
-        units: inst
-      name: Fire Blast Damage
-      notes:
-        effect:
-          - >-
-            SR: [[/r 1d20[Base] + @class.level[Caster Level] +
-            @abilities.con.mod[Casting Modifier]]]
-        footer:
-          - >-
-            Reflex save is only possible if container is opened from wtihin 30
-            feet without touching it.
-      range:
-        units: ft
-        value: '30'
-      save:
-        dc: 10[Base] + 2[Level] + @abilities.con.mod[Con]
-        description: Reflex halves
-        type: ref
-      uses:
-        cost: '0'
-    - _id: AjNS0fyCyxHsE58F
+    AjNS0fyCyxHsE58F:
+      _id: AjNS0fyCyxHsE58F
       ability:
         damage: con
         damageMult: 0.5
@@ -108,6 +46,76 @@ system:
         dc: 10[Base] + 2[Level] + @abilities.con.mod[Con]
         description: Reflex halves
         type: ref
+      sort: 300000
+      uses:
+        cost: '0'
+    Mwb5GWSOKy4fI54x:
+      _id: Mwb5GWSOKy4fI54x
+      activation:
+        type: standard
+        unchained:
+          cost: 10
+          type: minute
+      duration:
+        units: seeText
+      name: Initial Use (Keep traps)
+      sort: 100000
+      target:
+        value: one container
+    m1wfqyyep3S0ru0P:
+      _id: m1wfqyyep3S0ru0P
+      activation:
+        type: standard
+        unchained:
+          cost: 10
+          type: minute
+      duration:
+        units: seeText
+      name: Initial Use (Normal)
+      sort: 0
+      target:
+        value: one container
+      uses:
+        cost: '0'
+    s5Y6Anlre1clAQbG:
+      _id: s5Y6Anlre1clAQbG
+      ability:
+        damage: con
+        damageMult: 0.5
+      activation:
+        type: standard
+        unchained:
+          type: nonaction
+      attackBonus: >-
+        (min(@resources.burn.value, floor(@class.unlevel / 3)))[Elemental
+        Overflow]
+      damage:
+        parts:
+          - formula: >-
+              (ceil(@class.unlevel / 2))d6 + (min(@resources.burn.value,
+              floor(@class.unlevel / 3)) * 2)[Elemental Overflow]
+            types:
+              - fire
+      duration:
+        units: inst
+      name: Fire Blast Damage
+      notes:
+        effect:
+          - >-
+            SR: [[/r 1d20[Base] + @class.level[Caster Level] +
+            @abilities.con.mod[Casting Modifier]]]
+        footer:
+          - >-
+            Reflex save is only possible if container is opened from wtihin 30
+            feet without touching it.
+      range:
+        units: ft
+        value: '30'
+      save:
+        dc: 10[Base] + 2[Level] + @abilities.con.mod[Con]
+        description: Reflex halves
+        type: ref
+      sort: 200000
       uses:
         cost: '0'
   associations:

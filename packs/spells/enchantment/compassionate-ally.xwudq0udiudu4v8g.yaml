@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Compassionate Ally
 system:
   actions:
-    - _id: oflehv2ytk9r2b6x
+    oflehv2ytk9r2b6x:
+      _id: oflehv2ytk9r2b6x
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

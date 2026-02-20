@@ -7,7 +7,8 @@ name: Wave
 system:
   abilityType: su
   actions:
-    - _id: CtO0KwSC3xyDxbQm
+    CtO0KwSC3xyDxbQm:
+      _id: CtO0KwSC3xyDxbQm
       activation:
         type: standard
         unchained:
@@ -21,6 +22,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
   associations:
     classes:
       - Wizard

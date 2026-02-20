@@ -6,7 +6,8 @@ img: icons/magic/acid/dissolve-bone-skull.webp
 name: Poisoned Explosive
 system:
   actions:
-    - _id: zvgCrdrh83t1Inwq
+    zvgCrdrh83t1Inwq:
+      _id: zvgCrdrh83t1Inwq
       ability:
         attack: dex
         critMult: 2
@@ -45,6 +46,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex halves splash damage
         type: ref
+      sort: 0
       splash: true
       touch: true
   associations:

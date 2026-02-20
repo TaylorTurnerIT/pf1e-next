@@ -6,7 +6,8 @@ img: systems/pf1/icons/skills/light_01.jpg
 name: Blinding Critical
 system:
   actions:
-    - _id: r3uojfvY3tZlrXJK
+    r3uojfvY3tZlrXJK:
+      _id: r3uojfvY3tZlrXJK
       actionType: save
       activation:
         type: nonaction
@@ -22,6 +23,7 @@ system:
         dc: 10 + @attributes.bab.total
         description: Fortitude, dazzled
         type: fort
+      sort: 0
   contextNotes:
     qJu71Buvjhp3E1SP:
       target: critical

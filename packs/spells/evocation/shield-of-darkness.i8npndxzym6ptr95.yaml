@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Shield of Darkness
 system:
   actions:
-    - _id: uvtblsj6o2o8wefq
+    uvtblsj6o2o8wefq:
+      _id: uvtblsj6o2o8wefq
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

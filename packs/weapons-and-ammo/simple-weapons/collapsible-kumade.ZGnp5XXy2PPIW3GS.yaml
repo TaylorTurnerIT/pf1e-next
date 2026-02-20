@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/kumade.png
 name: Collapsible Kumade
 system:
   actions:
-    - _id: 512witdsr2tbbs3k
+    512witdsr2tbbs3k:
+      _id: 512witdsr2tbbs3k
       ability:
         attack: _default
         critMult: 3
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Collapsible Kumade
   description:

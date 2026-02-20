@@ -7,7 +7,8 @@ img: icons/magic/control/fear-fright-monster-grin-green.webp
 name: Paranoia
 system:
   actions:
-    - _id: er995twwodjnkzds
+    er995twwodjnkzds:
+      _id: er995twwodjnkzds
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

@@ -7,7 +7,8 @@ img: icons/magic/defensive/barrier-shield-dome-deflect-blue.webp
 name: Protection from Good
 system:
   actions:
-    - _id: 6kivsa6vv7s9is7m
+    6kivsa6vv7s9is7m:
+      _id: 6kivsa6vv7s9is7m
       actionType: spellsave
       activation:
         type: standard
@@ -25,10 +26,9 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature touched
-      targets:
-        limit: '1'
   components:
     somatic: true
     verbal: true

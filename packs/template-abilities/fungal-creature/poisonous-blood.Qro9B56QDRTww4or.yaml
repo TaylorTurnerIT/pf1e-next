@@ -8,7 +8,8 @@ name: Poisonous Blood
 system:
   abilityType: ex
   actions:
-    - _id: aV1Jeehmfhl9J7rP
+    aV1Jeehmfhl9J7rP:
+      _id: aV1Jeehmfhl9J7rP
       actionType: save
       activation:
         type: nonaction
@@ -19,6 +20,7 @@ system:
         dc: 10 + floor(@attributes.hd.total / 2) + @abilities.con.mod
         description: Fortitude negates
         type: fort
+      sort: 0
   description:
     value: >-
       <p>A fungal creature's blood and flesh are ingested poisons. Any creature

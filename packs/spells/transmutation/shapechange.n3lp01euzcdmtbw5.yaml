@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Shapechange
 system:
   actions:
-    - _id: vtn19hdvl2hfktc2
+    vtn19hdvl2hfktc2:
+      _id: vtn19hdvl2hfktc2
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

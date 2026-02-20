@@ -7,12 +7,14 @@ name: Invoke Primal Magic
 system:
   abilityType: su
   actions:
-    - _id: 82p8mnoavzobw0xz
+    82p8mnoavzobw0xz:
+      _id: 82p8mnoavzobw0xz
       activation:
         type: immediate
         unchained:
           type: reaction
       name: Use
+      sort: 0
   associations:
     classes:
       - Arcanist

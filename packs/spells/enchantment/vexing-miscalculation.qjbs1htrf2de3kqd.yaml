@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Vexing Miscalculation
 system:
   actions:
-    - _id: kyb0pcuxwymhhagx
+    kyb0pcuxwymhhagx:
+      _id: kyb0pcuxwymhhagx
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

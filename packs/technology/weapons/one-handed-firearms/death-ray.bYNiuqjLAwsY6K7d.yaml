@@ -7,7 +7,8 @@ img: icons/weapons/guns/gun-purple.webp
 name: Death ray
 system:
   actions:
-    - _id: kpcotfzpdkf77jjl
+    kpcotfzpdkf77jjl:
+      _id: kpcotfzpdkf77jjl
       ability:
         attack: _default
         critMult: 2
@@ -31,6 +32,7 @@ system:
       save:
         description: Fortitude; see text
         type: fort
+      sort: 0
       touch: true
   baseTypes:
     - Death ray

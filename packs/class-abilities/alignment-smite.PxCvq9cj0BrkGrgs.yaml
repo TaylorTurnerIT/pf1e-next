@@ -7,12 +7,14 @@ name: Alignment Smite
 system:
   abilityType: su
   actions:
-    - _id: 8ytpsg62ozu8if0w
+    8ytpsg62ozu8if0w:
+      _id: 8ytpsg62ozu8if0w
       activation:
         type: swift
         unchained:
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Eidolon

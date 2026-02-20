@@ -7,7 +7,8 @@ img: icons/equipment/head/helm-norman-leather-studded.webp
 name: Jingasa of the Fortunate Soldier
 system:
   actions:
-    - _id: GVbEs97kecxKfdqK
+    GVbEs97kecxKfdqK:
+      _id: GVbEs97kecxKfdqK
       activation:
         type: immediate
         unchained:
@@ -17,6 +18,7 @@ system:
       name: Negate critical hit or sneak
       range:
         units: personal
+      sort: 0
   aura:
     school: div
   changes:

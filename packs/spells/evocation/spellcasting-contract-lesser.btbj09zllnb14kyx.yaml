@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Spellcasting Contract, Lesser
 system:
   actions:
-    - _id: 1c45nw2pxvm5x99k
+    1c45nw2pxvm5x99k:
+      _id: 1c45nw2pxvm5x99k
       actionType: spellsave
       activation:
         cost: 10
@@ -25,6 +26,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: willing creature touched
   components:

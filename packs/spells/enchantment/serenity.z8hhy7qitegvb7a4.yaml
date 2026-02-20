@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Serenity
 system:
   actions:
-    - _id: g8gq92pp3omrgxkb
+    g8gq92pp3omrgxkb:
+      _id: g8gq92pp3omrgxkb
       actionType: spellsave
       activation:
         type: standard
@@ -26,6 +27,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature/level, no two of which can be more than 30 ft. apart
   components:

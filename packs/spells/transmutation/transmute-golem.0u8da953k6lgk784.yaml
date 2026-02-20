@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Transmute Golem
 system:
   actions:
-    - _id: oce2meo58a9gojgq
+    oce2meo58a9gojgq:
+      _id: oce2meo58a9gojgq
       activation:
         cost: 8
         type: hour
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: golem touched
   components:

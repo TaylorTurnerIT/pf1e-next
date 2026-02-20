@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Demanding Message, Mass
 system:
   actions:
-    - _id: 8ngogaknwict5aw5
+    8ngogaknwict5aw5:
+      _id: 8ngogaknwict5aw5
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates (see text)
         type: will
+      sort: 0
       target:
         value: one creature/level
   components:

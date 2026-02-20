@@ -7,7 +7,8 @@ name: Swift as Shadow
 system:
   abilityType: su
   actions:
-    - _id: nev0bmktishjmccg
+    nev0bmktishjmccg:
+      _id: nev0bmktishjmccg
       activation:
         type: swift
         unchained:
@@ -16,6 +17,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: one ally
   associations:

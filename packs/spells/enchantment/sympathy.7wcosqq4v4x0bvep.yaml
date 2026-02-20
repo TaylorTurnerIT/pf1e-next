@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Sympathy
 system:
   actions:
-    - _id: rus707btggeqrgs6
+    rus707btggeqrgs6:
+      _id: rus707btggeqrgs6
       actionType: spellsave
       activation:
         type: hour
@@ -22,6 +23,7 @@ system:
       save:
         description: Will negates; see text
         type: will
+      sort: 0
       target:
         value: one location (up to a 10-ft. cube/level) or one object
   components:

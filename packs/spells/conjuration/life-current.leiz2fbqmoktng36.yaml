@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Life Current
 system:
   actions:
-    - _id: q1u677vc9z9a822v
+    q1u677vc9z9a822v:
+      _id: q1u677vc9z9a822v
       actionType: heal
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will half
         type: will
+      sort: 0
   components:
     divineFocus: 1
     somatic: true

@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Strangling Hair
 system:
   actions:
-    - _id: ib2ygnm0mhgect1j
+    ib2ygnm0mhgect1j:
+      _id: ib2ygnm0mhgect1j
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: one creature
   components:

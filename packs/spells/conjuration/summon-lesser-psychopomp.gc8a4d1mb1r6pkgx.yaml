@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Summon Lesser Psychopomp
 system:
   actions:
-    - _id: ypdrlxjyt4n2mn8q
+    ypdrlxjyt4n2mn8q:
+      _id: ypdrlxjyt4n2mn8q
       activation:
         type: round
         unchained:
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     divineFocus: 3
     focus: true

@@ -7,7 +7,8 @@ name: Thunderburst
 system:
   abilityType: ex
   actions:
-    - _id: xrvk8ujh6f9xvpfs
+    xrvk8ujh6f9xvpfs:
+      _id: xrvk8ujh6f9xvpfs
       actionType: spellsave
       activation:
         type: standard
@@ -33,6 +34,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
         description: Fortidude half and no deafness
         type: fort
+      sort: 0
   associations:
     classes:
       - Oracle

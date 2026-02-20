@@ -7,7 +7,8 @@ name: Body of Earth
 system:
   abilityType: su
   actions:
-    - _id: 8mdza5kdb4mo5jbk
+    8mdza5kdb4mo5jbk:
+      _id: 8mdza5kdb4mo5jbk
       actionType: save
       activation:
         type: standard
@@ -29,6 +30,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.wis.mod
         description: Reflex half
         type: ref
+      sort: 0
       target:
         value: 10-ft. radius burst
   associations:

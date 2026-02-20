@@ -7,7 +7,8 @@ name: Body Snatch
 system:
   abilityType: sp
   actions:
-    - _id: 0pg5o5r3t16xydg9
+    0pg5o5r3t16xydg9:
+      _id: 0pg5o5r3t16xydg9
       activation:
         type: immediate
         unchained:
@@ -18,6 +19,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: one creature
   associations:

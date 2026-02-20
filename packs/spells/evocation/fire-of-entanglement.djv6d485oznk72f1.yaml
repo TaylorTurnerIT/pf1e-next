@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Fire of Entanglement
 system:
   actions:
-    - _id: 0gvmybxe3hojqk0t
+    0gvmybxe3hojqk0t:
+      _id: 0gvmybxe3hojqk0t
       actionType: spellsave
       activation:
         type: swift
@@ -22,6 +23,7 @@ system:
       save:
         description: Reflex partial
         type: ref
+      sort: 0
       target:
         value: one creature
   components:

@@ -7,7 +7,8 @@ img: icons/magic/nature/root-vine-entangled-hand.webp
 name: Vine Strike
 system:
   actions:
-    - _id: fpxtbykqfmevwp7e
+    fpxtbykqfmevwp7e:
+      _id: fpxtbykqfmevwp7e
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Reflex negates (see text)
         type: ref
+      sort: 0
       target:
         value: you
   components:

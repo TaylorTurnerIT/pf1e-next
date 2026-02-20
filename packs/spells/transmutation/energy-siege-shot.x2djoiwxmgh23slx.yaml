@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Energy Siege Shot
 system:
   actions:
-    - _id: opld4dk7uy7d0jzu
+    opld4dk7uy7d0jzu:
+      _id: opld4dk7uy7d0jzu
       actionType: spellsave
       activation:
         cost: 10
@@ -25,6 +26,7 @@ system:
         description: Fortitude negates (object)
         harmless: true
         type: fort
+      sort: 0
       target:
         value: one Large siege engine
   components:

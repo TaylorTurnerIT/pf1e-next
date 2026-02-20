@@ -7,7 +7,8 @@ img: icons/magic/symbols/question-stone-yellow.webp
 name: Amnesia
 system:
   actions:
-    - _id: 4jz8u7oqns4g4j3c
+    4jz8u7oqns4g4j3c:
+      _id: 4jz8u7oqns4g4j3c
       actionType: spellsave
       activation:
         type: round
@@ -22,6 +23,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one living creature
   components:

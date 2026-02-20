@@ -8,7 +8,8 @@ name: Void Blast
 system:
   abilityType: sp
   actions:
-    - _id: KHS8A7aKQk0lJqak
+    KHS8A7aKQk0lJqak:
+      _id: KHS8A7aKQk0lJqak
       ability:
         attack: dex
         critMult: 2
@@ -44,6 +45,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       uses:
         cost: '2'
   associations:

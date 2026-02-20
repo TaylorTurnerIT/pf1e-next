@@ -6,7 +6,8 @@ img: icons/commodities/bones/bone-fragments-grey.webp
 name: Boneshard Bomb
 system:
   actions:
-    - _id: jZfpltacLyneCmFh
+    jZfpltacLyneCmFh:
+      _id: jZfpltacLyneCmFh
       ability:
         attack: dex
         critMult: 2
@@ -45,9 +46,11 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex halves splash damage
         type: ref
+      sort: 0
       splash: true
       touch: true
-    - _id: urpVi7BVvIu4x17A
+    urpVi7BVvIu4x17A:
+      _id: urpVi7BVvIu4x17A
       actionType: save
       activation:
         type: nonaction
@@ -65,6 +68,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Fortitude negates
         type: fort
+      sort: 100000
       uses:
         cost: '0'
   associations:

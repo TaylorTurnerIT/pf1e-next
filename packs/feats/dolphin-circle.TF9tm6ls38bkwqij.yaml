@@ -6,13 +6,15 @@ img: icons/creatures/fish/fish-shark-swimming.webp
 name: Dolphin Circle
 system:
   actions:
-    - _id: EZo1Sp2bEoAsktdB
+    EZo1Sp2bEoAsktdB:
+      _id: EZo1Sp2bEoAsktdB
       activation:
         type: full
         unchained:
           cost: 3
           type: action
       name: Use
+      sort: 0
   description:
     summary: >-
       Be treated as though you are in mulitple squares for threatening squares,

@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Shambler
 system:
   actions:
-    - _id: a2mfu9f00nn7o6xw
+    a2mfu9f00nn7o6xw:
+      _id: a2mfu9f00nn7o6xw
       activation:
         type: standard
         unchained:
@@ -22,6 +23,7 @@ system:
       name: Use
       range:
         units: medium
+      sort: 0
   components:
     somatic: true
     verbal: true

@@ -8,7 +8,8 @@ name: Gravity Control, Greater
 system:
   abilityType: sp
   actions:
-    - _id: vul2a3rmn5rtyw5s
+    vul2a3rmn5rtyw5s:
+      _id: vul2a3rmn5rtyw5s
       activation:
         type: move
         unchained:
@@ -16,6 +17,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

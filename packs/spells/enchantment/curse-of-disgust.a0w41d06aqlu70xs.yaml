@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Curse of Disgust
 system:
   actions:
-    - _id: el1rvjv9acszcld3
+    el1rvjv9acszcld3:
+      _id: el1rvjv9acszcld3
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

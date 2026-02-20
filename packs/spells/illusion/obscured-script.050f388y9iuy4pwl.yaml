@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Obscured Script
 system:
   actions:
-    - _id: h9hkdwcaji728si4
+    h9hkdwcaji728si4:
+      _id: h9hkdwcaji728si4
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
         units: touch
       save:
         description: none; see text
+      sort: 0
       target:
         value: >-
           one touched page, scroll, inscription, book, or other document no more

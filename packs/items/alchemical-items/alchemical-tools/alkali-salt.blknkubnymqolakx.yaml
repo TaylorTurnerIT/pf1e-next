@@ -7,12 +7,14 @@ img: icons/commodities/materials/bowl-powder-grey.webp
 name: Alkali Salt
 system:
   actions:
-    - _id: FeU5jykMh6RUKfFE
+    FeU5jykMh6RUKfFE:
+      _id: FeU5jykMh6RUKfFE
       activation:
         type: special
         unchained:
           type: special
       name: Use
+      sort: 0
   description:
     value: >-
       <p>These tiny granules can be dissolved in water, creating a slimy

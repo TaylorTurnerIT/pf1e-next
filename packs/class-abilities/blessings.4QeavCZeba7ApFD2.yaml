@@ -7,12 +7,14 @@ name: Blessings
 system:
   abilityType: su
   actions:
-    - _id: du3q8wcreeplt353
+    du3q8wcreeplt353:
+      _id: du3q8wcreeplt353
       activation:
         type: special
         unchained:
           type: special
       name: Use
+      sort: 0
   associations:
     classes:
       - Warpriest

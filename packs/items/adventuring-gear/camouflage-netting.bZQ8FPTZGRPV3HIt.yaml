@@ -7,28 +7,8 @@ img: icons/magic/nature/stealth-hide-beast-eyes-green.webp
 name: Camouflage netting
 system:
   actions:
-    - _id: ft8hKJbmcazvTqzU
-      activation:
-        type: full
-        unchained:
-          cost: 3
-          type: action
-      duration:
-        units: inst
-      name: Cover up (self)
-      range:
-        units: personal
-    - _id: aUjadydJOOUOvpIn
-      activation:
-        type: minute
-        unchained:
-          type: minute
-      duration:
-        units: inst
-      name: Cover up (object)
-      target:
-        value: One object
-    - _id: YiFcPSQpv69KyRcr
+    YiFcPSQpv69KyRcr:
+      _id: YiFcPSQpv69KyRcr
       activation:
         type: move
         unchained:
@@ -41,6 +21,32 @@ system:
           - Swift action if combined with standing up from prone.
       range:
         units: personal
+      sort: 200000
+    aUjadydJOOUOvpIn:
+      _id: aUjadydJOOUOvpIn
+      activation:
+        type: minute
+        unchained:
+          type: minute
+      duration:
+        units: inst
+      name: Cover up (object)
+      sort: 100000
+      target:
+        value: One object
+    ft8hKJbmcazvTqzU:
+      _id: ft8hKJbmcazvTqzU
+      activation:
+        type: full
+        unchained:
+          cost: 3
+          type: action
+      duration:
+        units: inst
+      name: Cover up (self)
+      range:
+        units: personal
+      sort: 0
   description:
     value: >-
       <p>This loose mesh of twine and varicolored cloth is used to disguise the

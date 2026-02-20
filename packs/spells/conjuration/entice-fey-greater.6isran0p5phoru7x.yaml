@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Entice Fey, Greater
 system:
   actions:
-    - _id: qd9srysrr3m57pm9
+    qd9srysrr3m57pm9:
+      _id: qd9srysrr3m57pm9
       activation:
         cost: 10
         type: minute
@@ -22,6 +23,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     divineFocus: 1
     material: true

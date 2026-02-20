@@ -7,12 +7,14 @@ name: Better You Than me
 system:
   abilityType: ex
   actions:
-    - _id: moir94ew1ttwrogz
+    moir94ew1ttwrogz:
+      _id: moir94ew1ttwrogz
       activation:
         type: immediate
         unchained:
           type: reaction
       name: Use
+      sort: 0
   associations:
     classes:
       - Cavalier

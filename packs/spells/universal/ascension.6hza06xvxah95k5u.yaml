@@ -7,7 +7,8 @@ img: icons/magic/holy/angel-winged-humanoid-blue.webp
 name: Ascension
 system:
   actions:
-    - _id: p6p7w31i3khmhi3v
+    p6p7w31i3khmhi3v:
+      _id: p6p7w31i3khmhi3v
       actionType: spellsave
       activation:
         type: hour
@@ -23,6 +24,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: one non-mythic creature/3 levels
   components:

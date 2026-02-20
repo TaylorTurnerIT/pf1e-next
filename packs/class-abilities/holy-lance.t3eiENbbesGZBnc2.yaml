@@ -7,7 +7,8 @@ name: Holy Lance
 system:
   abilityType: su
   actions:
-    - _id: bqosjxhew5b7nmno
+    bqosjxhew5b7nmno:
+      _id: bqosjxhew5b7nmno
       activation:
         type: standard
         unchained:
@@ -28,6 +29,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: weapon touched
       touch: true

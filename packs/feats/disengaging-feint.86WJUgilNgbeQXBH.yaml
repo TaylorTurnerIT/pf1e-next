@@ -6,13 +6,15 @@ img: systems/pf1/icons/feats/improved-feint.jpg
 name: Disengaging Feint
 system:
   actions:
-    - _id: 8HOS8qXvSyc6ZyhS
+    8HOS8qXvSyc6ZyhS:
+      _id: 8HOS8qXvSyc6ZyhS
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
       name: Use
+      sort: 0
       target:
         value: One opponent
   description:

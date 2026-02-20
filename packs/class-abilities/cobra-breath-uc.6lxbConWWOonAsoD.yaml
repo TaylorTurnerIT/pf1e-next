@@ -7,7 +7,8 @@ name: Cobra Breath (UC)
 system:
   abilityType: su
   actions:
-    - _id: gel9n9ni7ysekjky
+    gel9n9ni7ysekjky:
+      _id: gel9n9ni7ysekjky
       ability:
         attack: dex
         critMult: 2
@@ -24,6 +25,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: one creature
       touch: true

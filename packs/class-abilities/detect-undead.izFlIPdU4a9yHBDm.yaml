@@ -7,7 +7,8 @@ name: Detect Undead
 system:
   abilityType: sp
   actions:
-    - _id: JDmUqQAyZGO4tByH
+    JDmUqQAyZGO4tByH:
+      _id: JDmUqQAyZGO4tByH
       activation:
         type: standard
         unchained:
@@ -30,6 +31,7 @@ system:
       range:
         units: ft
         value: '60'
+      sort: 0
   associations:
     classes:
       - Spiritualist

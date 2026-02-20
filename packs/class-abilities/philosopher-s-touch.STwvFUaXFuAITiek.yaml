@@ -7,7 +7,8 @@ name: Philosopher's Touch
 system:
   abilityType: su
   actions:
-    - _id: cw9vz4vlo9oo1iky
+    cw9vz4vlo9oo1iky:
+      _id: cw9vz4vlo9oo1iky
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: weapon touched
   associations:

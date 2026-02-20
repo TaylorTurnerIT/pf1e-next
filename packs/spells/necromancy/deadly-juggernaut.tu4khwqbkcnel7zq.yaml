@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Deadly Juggernaut
 system:
   actions:
-    - _id: psqa7dx2thccivt9
+    psqa7dx2thccivt9:
+      _id: psqa7dx2thccivt9
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

@@ -7,12 +7,14 @@ name: Shift Focus
 system:
   abilityType: su
   actions:
-    - _id: x15zvmrhfrt6ig6p
+    x15zvmrhfrt6ig6p:
+      _id: x15zvmrhfrt6ig6p
       activation:
         type: minute
         unchained:
           type: minute
       name: Use
+      sort: 0
   associations:
     classes:
       - Occultist

@@ -7,7 +7,8 @@ name: Laughing Touch
 system:
   abilityType: sp
   actions:
-    - _id: y6puvldn91be9p4d
+    y6puvldn91be9p4d:
+      _id: y6puvldn91be9p4d
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
       touch: true

@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Frosthammer
 system:
   actions:
-    - _id: n9je2hn3qqw07f9t
+    n9je2hn3qqw07f9t:
+      _id: n9je2hn3qqw07f9t
       activation:
         type: standard
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: medium
+      sort: 0
       target:
         value: one creature
   components:

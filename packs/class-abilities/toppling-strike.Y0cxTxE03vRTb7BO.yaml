@@ -7,12 +7,14 @@ name: Toppling Strike
 system:
   abilityType: ex
   actions:
-    - _id: 5pyf17mbmjx5gezv
+    5pyf17mbmjx5gezv:
+      _id: 5pyf17mbmjx5gezv
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Investigator

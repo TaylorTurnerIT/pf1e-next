@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Undeath to Death
 system:
   actions:
-    - _id: aogze6gu3gm5z66z
+    aogze6gu3gm5z66z:
+      _id: aogze6gu3gm5z66z
       actionType: spellsave
       activation:
         type: standard
@@ -26,6 +27,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
   components:
     divineFocus: 2
     material: true

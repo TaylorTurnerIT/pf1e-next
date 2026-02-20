@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Warp Wood
 system:
   actions:
-    - _id: t72t1q2j8fczuxko
+    t72t1q2j8fczuxko:
+      _id: t72t1q2j8fczuxko
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Will negates (object)
         type: will
+      sort: 0
       target:
         value: 1 Small wooden object/level, all within a 20-ft. radius
   components:

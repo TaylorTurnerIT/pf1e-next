@@ -7,7 +7,8 @@ name: Adoration
 system:
   abilityType: su
   actions:
-    - _id: 2id9za2l9xgazyvg
+    2id9za2l9xgazyvg:
+      _id: 2id9za2l9xgazyvg
       activation:
         type: immediate
         unchained:
@@ -17,6 +18,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

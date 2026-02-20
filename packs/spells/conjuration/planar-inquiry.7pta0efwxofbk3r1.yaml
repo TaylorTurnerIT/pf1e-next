@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Planar Inquiry
 system:
   actions:
-    - _id: mhy4hian3khm8dny
+    mhy4hian3khm8dny:
+      _id: mhy4hian3khm8dny
       activation:
         cost: 10
         type: minute
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     material: true
     somatic: true

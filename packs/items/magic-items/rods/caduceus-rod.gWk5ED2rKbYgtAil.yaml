@@ -7,7 +7,8 @@ img: icons/weapons/staves/staff-ornate-orb-steel-red.webp
 name: Caduceus Rod
 system:
   actions:
-    - _id: PcuHMlPehCIJN2xF
+    PcuHMlPehCIJN2xF:
+      _id: PcuHMlPehCIJN2xF
       activation:
         type: standard
         unchained:
@@ -18,16 +19,9 @@ system:
         size: '40'
         type: circle
       name: Awaken
-    - _id: vwQxpfsORlhtX271
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      name: Exchange
-      range:
-        units: personal
-    - _id: moCNsorAMcKCeIv2
+      sort: 0
+    moCNsorAMcKCeIv2:
+      _id: moCNsorAMcKCeIv2
       activation:
         type: standard
         unchained:
@@ -47,27 +41,11 @@ system:
         dc: '19'
         description: Fortitude negates death
         type: fort
+      sort: 200000
       target:
         value: All dying (-1 or few hit points) creatures in a 40-foot-radius
-    - _id: soaXbUx6ARM0UihI
-      actionType: heal
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      damage:
-        parts:
-          - formula: floor((5d8 + @item.cl) * 1.5)
-            types:
-              - positive
-      name: Revive
-      range:
-        units: ft
-        value: '40'
-      target:
-        value: One creature within 40 feet
-    - _id: oMFPZJkyFJdWFLUm
+    oMFPZJkyFJdWFLUm:
+      _id: oMFPZJkyFJdWFLUm
       actionType: spellsave
       activation:
         type: nonaction
@@ -83,8 +61,40 @@ system:
         dc: '19'
         description: Will negates
         type: will
+      sort: 400000
       target:
         value: creatures within a 20-foot-radius burst of the wielder, up to 20HD
+    soaXbUx6ARM0UihI:
+      _id: soaXbUx6ARM0UihI
+      actionType: heal
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      damage:
+        parts:
+          - formula: floor((5d8 + @item.cl) * 1.5)
+            types:
+              - positive
+      name: Revive
+      range:
+        units: ft
+        value: '40'
+      sort: 300000
+      target:
+        value: One creature within 40 feet
+    vwQxpfsORlhtX271:
+      _id: vwQxpfsORlhtX271
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      name: Exchange
+      range:
+        units: personal
+      sort: 100000
   aura:
     custom: true
     school: conjuration and transmutation

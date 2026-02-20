@@ -7,7 +7,8 @@ img: icons/weapons/staves/staff-mended.webp
 name: Mending
 system:
   actions:
-    - _id: 5csg4eo8ivrd6t9b
+    5csg4eo8ivrd6t9b:
+      _id: 5csg4eo8ivrd6t9b
       actionType: spellsave
       activation:
         cost: 10
@@ -25,6 +26,7 @@ system:
         description: Will negates (object)
         harmless: true
         type: will
+      sort: 0
       target:
         value: one object of up to 1 lb./level
   components:

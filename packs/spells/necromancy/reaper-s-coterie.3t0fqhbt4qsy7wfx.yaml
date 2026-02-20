@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Reaper's Coterie
 system:
   actions:
-    - _id: gmfwthu94k97xc6c
+    gmfwthu94k97xc6c:
+      _id: gmfwthu94k97xc6c
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: weapon touched
   components:

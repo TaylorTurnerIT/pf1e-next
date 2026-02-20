@@ -7,7 +7,8 @@ img: icons/commodities/materials/bowl-powder-gold.webp
 name: Sneezing Powder
 system:
   actions:
-    - _id: qzgRDQyinjdfyVOp
+    qzgRDQyinjdfyVOp:
+      _id: qzgRDQyinjdfyVOp
       ability:
         attack: dex
         critMult: 2
@@ -38,6 +39,7 @@ system:
         dc: '12'
         description: Fortitude negates
         type: fort
+      sort: 0
       touch: true
   baseTypes:
     - Sneezing Powder

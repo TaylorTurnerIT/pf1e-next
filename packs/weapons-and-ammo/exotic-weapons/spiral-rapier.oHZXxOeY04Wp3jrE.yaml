@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/rapier-spiral.png
 name: Spiral Rapier
 system:
   actions:
-    - _id: kemk0dg3blhdnz5o
+    kemk0dg3blhdnz5o:
+      _id: kemk0dg3blhdnz5o
       ability:
         attack: _default
         critMult: 2
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Spiral Rapier
     - Rapier

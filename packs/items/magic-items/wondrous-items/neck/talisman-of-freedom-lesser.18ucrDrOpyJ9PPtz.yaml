@@ -7,12 +7,14 @@ img: icons/equipment/neck/pendant-rough-gold-purple.webp
 name: Talisman of Freedom, Lesser
 system:
   actions:
-    - _id: oKB7dYVvUx479lBr
+    oKB7dYVvUx479lBr:
+      _id: oKB7dYVvUx479lBr
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Use
+      sort: 0
   aura:
     school: abj
   cl: 7

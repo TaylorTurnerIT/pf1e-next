@@ -8,7 +8,8 @@ name: Blizzard Blast
 system:
   abilityType: sp
   actions:
-    - _id: 0wGGUYkDtl7Ogug4
+    0wGGUYkDtl7Ogug4:
+      _id: 0wGGUYkDtl7Ogug4
       ability:
         attack: dex
         critMult: 2
@@ -44,6 +45,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       uses:
         cost: '2'
   associations:

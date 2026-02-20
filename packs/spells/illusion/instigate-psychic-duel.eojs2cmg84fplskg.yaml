@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Instigate Psychic Duel
 system:
   actions:
-    - _id: l4mjdro3lvc3m4tt
+    l4mjdro3lvc3m4tt:
+      _id: l4mjdro3lvc3m4tt
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

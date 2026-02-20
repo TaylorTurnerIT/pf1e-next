@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Polymorph Familiar
 system:
   actions:
-    - _id: sapv26tpvj8lcbts
+    sapv26tpvj8lcbts:
+      _id: sapv26tpvj8lcbts
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: your familiar
   components:

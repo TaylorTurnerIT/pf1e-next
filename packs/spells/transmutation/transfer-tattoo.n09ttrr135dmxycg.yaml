@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Transfer Tattoo
 system:
   actions:
-    - _id: 2y7hgymbf6mtjuyq
+    2y7hgymbf6mtjuyq:
+      _id: 2y7hgymbf6mtjuyq
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: one magic tattoo
   components:

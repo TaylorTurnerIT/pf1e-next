@@ -7,7 +7,8 @@ name: Storm Burst
 system:
   abilityType: sp
   actions:
-    - _id: 0yxindci1gh8v606
+    0yxindci1gh8v606:
+      _id: 0yxindci1gh8v606
       ability:
         attack: dex
         critMult: 2
@@ -29,6 +30,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: one creature
       touch: true

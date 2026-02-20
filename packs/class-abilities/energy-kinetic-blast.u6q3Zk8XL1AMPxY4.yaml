@@ -7,7 +7,8 @@ name: Energy Kinetic Blast
 system:
   abilityType: sp
   actions:
-    - _id: vq782ct9fmhew5gz
+    vq782ct9fmhew5gz:
+      _id: vq782ct9fmhew5gz
       ability:
         attack: dex
         critMult: 2
@@ -32,6 +33,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       touch: true
   associations:
     classes:

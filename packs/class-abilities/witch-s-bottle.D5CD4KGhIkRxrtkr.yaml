@@ -7,7 +7,8 @@ name: Witch's Bottle
 system:
   abilityType: su
   actions:
-    - _id: ds2r2nhqtba06yt9
+    ds2r2nhqtba06yt9:
+      _id: ds2r2nhqtba06yt9
       activation:
         cost: 10
         type: minute
@@ -15,7 +16,9 @@ system:
           cost: 10
           type: minute
       name: Create
-    - _id: wAf82aDcJXReteFC
+      sort: 0
+    wAf82aDcJXReteFC:
+      _id: wAf82aDcJXReteFC
       activation:
         type: free
         unchained:
@@ -25,6 +28,7 @@ system:
       name: Render Inert
       range:
         units: unlimited
+      sort: 100000
   associations:
     classes:
       - Witch

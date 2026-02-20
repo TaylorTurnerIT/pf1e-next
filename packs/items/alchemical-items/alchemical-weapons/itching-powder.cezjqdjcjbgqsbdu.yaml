@@ -7,7 +7,8 @@ img: icons/commodities/materials/bowl-powder-grey.webp
 name: Itching Powder
 system:
   actions:
-    - _id: qIYhuTL9or03uy80
+    qIYhuTL9or03uy80:
+      _id: qIYhuTL9or03uy80
       ability:
         attack: dex
         critMult: 2
@@ -36,6 +37,7 @@ system:
         dc: '12'
         description: Fortitude negates
         type: fort
+      sort: 0
       touch: true
   baseTypes:
     - Itching Powder

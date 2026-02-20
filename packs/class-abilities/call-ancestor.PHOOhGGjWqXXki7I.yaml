@@ -7,7 +7,8 @@ name: Call Ancestor
 system:
   abilityType: sp
   actions:
-    - _id: 9kr5m2mex1pelzjk
+    9kr5m2mex1pelzjk:
+      _id: 9kr5m2mex1pelzjk
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

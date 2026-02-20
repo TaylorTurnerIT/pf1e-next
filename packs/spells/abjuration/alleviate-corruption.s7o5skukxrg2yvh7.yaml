@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Alleviate Corruption
 system:
   actions:
-    - _id: fuh31t947uiq5iyw
+    fuh31t947uiq5iyw:
+      _id: fuh31t947uiq5iyw
       actionType: spellsave
       activation:
         type: minute
@@ -22,6 +23,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: one creature other than yourself
   components:

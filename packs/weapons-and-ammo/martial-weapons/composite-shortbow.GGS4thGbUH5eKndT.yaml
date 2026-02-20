@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/shortbow.PNG
 name: Composite Shortbow
 system:
   actions:
-    - _id: 7ommtz4oeq51ntex
+    7ommtz4oeq51ntex:
+      _id: 7ommtz4oeq51ntex
       ability:
         attack: _default
         critMult: 3
@@ -37,6 +38,7 @@ system:
         maxIncrements: 10
         units: ft
         value: '70'
+      sort: 0
   ammo:
     type: arrow
   baseTypes:

@@ -7,7 +7,8 @@ name: Lightning Flash
 system:
   abilityType: su
   actions:
-    - _id: y4cO8NZwyiksd3Sa
+    y4cO8NZwyiksd3Sa:
+      _id: y4cO8NZwyiksd3Sa
       actionType: save
       activation:
         type: standard
@@ -31,6 +32,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex half and not dazzled
         type: ref
+      sort: 0
       target:
         value: All
   associations:

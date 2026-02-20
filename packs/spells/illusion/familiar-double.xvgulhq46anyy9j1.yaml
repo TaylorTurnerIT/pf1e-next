@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Familiar Double
 system:
   actions:
-    - _id: o37tc0pj7si099tm
+    o37tc0pj7si099tm:
+      _id: o37tc0pj7si099tm
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
       save:
         description: Will disbelief (if interacted with)
         type: will
+      sort: 0
   components:
     material: true
     somatic: true

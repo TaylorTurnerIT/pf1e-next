@@ -7,12 +7,14 @@ name: Certainty (UC)
 system:
   abilityType: ex
   actions:
-    - _id: ejez24i3ogfsv2pw
+    ejez24i3ogfsv2pw:
+      _id: ejez24i3ogfsv2pw
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Rogue (Unchained)

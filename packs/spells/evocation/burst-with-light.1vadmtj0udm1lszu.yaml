@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Burst with Light
 system:
   actions:
-    - _id: 4ca7qp9wkzrbutc6
+    4ca7qp9wkzrbutc6:
+      _id: 4ca7qp9wkzrbutc6
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
         units: close
       save:
         description: see text
+      sort: 0
       target:
         value: one creature
   components:

@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Reincarnate Spy
 system:
   actions:
-    - _id: zr8poqsom0ddgwt0
+    zr8poqsom0ddgwt0:
+      _id: zr8poqsom0ddgwt0
       actionType: heal
       activation:
         cost: 10
@@ -22,6 +23,7 @@ system:
         units: touch
       save:
         description: none (see text)
+      sort: 0
       target:
         value: dead creature touched
   components:

@@ -7,21 +7,8 @@ name: Dominance Aura
 system:
   abilityType: su
   actions:
-    - _id: xd7kbg4svmfvre6d
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      duration:
-        units: minute
-        value: '1'
-      name: Activate
-      range:
-        units: personal
-      target:
-        value: self
-    - _id: wnK5xpPWA1ZhKuqR
+    wnK5xpPWA1ZhKuqR:
+      _id: wnK5xpPWA1ZhKuqR
       actionType: save
       activation:
         type: swift
@@ -37,8 +24,25 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.wis.mod
         description: Will negates
         type: will
+      sort: 100000
       target:
         value: One Target
+    xd7kbg4svmfvre6d:
+      _id: xd7kbg4svmfvre6d
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: minute
+        value: '1'
+      name: Activate
+      range:
+        units: personal
+      sort: 0
+      target:
+        value: self
   associations:
     classes:
       - Warpriest

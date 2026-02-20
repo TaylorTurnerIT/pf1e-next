@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Lily Pad Stride
 system:
   actions:
-    - _id: bze9wbgmyktglob7
+    bze9wbgmyktglob7:
+      _id: bze9wbgmyktglob7
       activation:
         type: standard
         unchained:
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: long
+      sort: 0
   components:
     material: true
     somatic: true

@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/boarding-pike.png
 name: Boarding Pike
 system:
   actions:
-    - _id: 6891q4uhjxo1hn9x
+    6891q4uhjxo1hn9x:
+      _id: 6891q4uhjxo1hn9x
       ability:
         attack: _default
         critMult: 3
@@ -31,6 +32,7 @@ system:
       range:
         units: reach
         value: '0'
+      sort: 0
   baseTypes:
     - Boarding Pike
   description:

@@ -7,12 +7,14 @@ name: Experience Across Ages
 system:
   abilityType: ex
   actions:
-    - _id: be2pgsiatnanlqb3
+    be2pgsiatnanlqb3:
+      _id: be2pgsiatnanlqb3
       activation:
         type: swift
         unchained:
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Slayer

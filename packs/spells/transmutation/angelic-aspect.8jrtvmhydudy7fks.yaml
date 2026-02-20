@@ -7,7 +7,8 @@ img: icons/magic/holy/angel-winged-humanoid-blue.webp
 name: Angelic Aspect
 system:
   actions:
-    - _id: frij8g0r2m9vn0so
+    frij8g0r2m9vn0so:
+      _id: frij8g0r2m9vn0so
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

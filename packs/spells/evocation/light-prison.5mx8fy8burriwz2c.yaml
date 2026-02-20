@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Light Prison
 system:
   actions:
-    - _id: n4ynnktfizrogasj
+    n4ynnktfizrogasj:
+      _id: n4ynnktfizrogasj
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Reflex negates
         type: ref
+      sort: 0
       target:
         value: one creature/2 levels
   components:

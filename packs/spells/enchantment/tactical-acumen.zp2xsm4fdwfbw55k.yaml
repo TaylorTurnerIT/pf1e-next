@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Tactical Acumen
 system:
   actions:
-    - _id: jtll5vrbhki7xrgp
+    jtll5vrbhki7xrgp:
+      _id: jtll5vrbhki7xrgp
       actionType: spellsave
       activation:
         type: standard
@@ -32,6 +33,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
   components:
     divineFocus: 2
     material: true

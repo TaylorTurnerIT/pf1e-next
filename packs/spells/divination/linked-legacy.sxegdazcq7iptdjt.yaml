@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Linked Legacy
 system:
   actions:
-    - _id: ix1lkc01zzifdfih
+    ix1lkc01zzifdfih:
+      _id: ix1lkc01zzifdfih
       activation:
         type: round
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: >-
           two willing creatures plus another creature per 6 levels, no two of

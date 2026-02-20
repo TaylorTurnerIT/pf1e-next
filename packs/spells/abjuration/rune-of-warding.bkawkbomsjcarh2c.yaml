@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Rune of Warding
 system:
   actions:
-    - _id: 683jnc5wtl6qdzx7
+    683jnc5wtl6qdzx7:
+      _id: 683jnc5wtl6qdzx7
       actionType: spellsave
       activation:
         type: hour
@@ -22,6 +23,7 @@ system:
       save:
         description: Reflex half
         type: ref
+      sort: 0
       target:
         value: doorway or portal touched
   components:

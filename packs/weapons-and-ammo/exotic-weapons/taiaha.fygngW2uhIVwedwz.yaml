@@ -7,7 +7,8 @@ img: icons/weapons/clubs/club-banded-steel.webp
 name: Taiaha
 system:
   actions:
-    - _id: gto4px1fhl7j18fn
+    gto4px1fhl7j18fn:
+      _id: gto4px1fhl7j18fn
       ability:
         attack: _default
         critMult: 2
@@ -32,6 +33,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Taiaha
   description:

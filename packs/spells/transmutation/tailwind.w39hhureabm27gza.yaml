@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Tailwind
 system:
   actions:
-    - _id: 7pjwt11u2nyj7sue
+    7pjwt11u2nyj7sue:
+      _id: 7pjwt11u2nyj7sue
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: one or more creatures, no two of which can be more than 120 feet apart
   components:

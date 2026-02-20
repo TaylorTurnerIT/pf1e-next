@@ -7,7 +7,8 @@ img: systems/pf1/icons/skills/green_29.jpg
 name: Toxic Blood
 system:
   actions:
-    - _id: sZA7UaNr7X79GpKG
+    sZA7UaNr7X79GpKG:
+      _id: sZA7UaNr7X79GpKG
       ability:
         attack: str
         critMult: 2
@@ -27,6 +28,7 @@ system:
       save:
         description: Fortitude negates; see text
         type: fort
+      sort: 0
       target:
         value: creature touched
       touch: true

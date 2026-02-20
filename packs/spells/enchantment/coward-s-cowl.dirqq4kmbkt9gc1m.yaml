@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Coward's Cowl
 system:
   actions:
-    - _id: rofe5uqmuecn8v42
+    rofe5uqmuecn8v42:
+      _id: rofe5uqmuecn8v42
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: one creature
   components:

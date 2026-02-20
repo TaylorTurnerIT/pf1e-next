@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Curse Terrain, Supreme
 system:
   actions:
-    - _id: 5y9acz2yssawkcii
+    5y9acz2yssawkcii:
+      _id: 5y9acz2yssawkcii
       activation:
         cost: 10
         type: minute
@@ -22,6 +23,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
   components:
     material: true
     somatic: true

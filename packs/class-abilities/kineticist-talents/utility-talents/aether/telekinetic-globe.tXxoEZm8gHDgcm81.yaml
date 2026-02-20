@@ -8,7 +8,8 @@ name: Telekinetic Globe
 system:
   abilityType: sp
   actions:
-    - _id: 4jfquoqymyov62wo
+    4jfquoqymyov62wo:
+      _id: 4jfquoqymyov62wo
       activation:
         type: standard
         unchained:
@@ -18,9 +19,11 @@ system:
         concentration: true
         units: seeText
       name: Concentrate
+      sort: 0
       uses:
         cost: '0'
-    - _id: 7dmcqdTqbscdSRlF
+    7dmcqdTqbscdSRlF:
+      _id: 7dmcqdTqbscdSRlF
       activation:
         type: standard
         unchained:
@@ -30,6 +33,7 @@ system:
         units: minute
         value: '@class.level'
       name: Minutes
+      sort: 100000
   associations:
     classes:
       - Kineticist

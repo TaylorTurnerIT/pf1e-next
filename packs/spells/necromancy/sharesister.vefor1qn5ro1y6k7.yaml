@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Sharesister
 system:
   actions:
-    - _id: 7f2ho5hfdb4arh3q
+    7f2ho5hfdb4arh3q:
+      _id: 7f2ho5hfdb4arh3q
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: you and one creature of your gender
   components:

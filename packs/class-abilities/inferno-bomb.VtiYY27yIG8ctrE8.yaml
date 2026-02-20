@@ -6,7 +6,8 @@ img: icons/magic/air/fog-gas-smoke-swirling-orange.webp
 name: Inferno Bomb
 system:
   actions:
-    - _id: 9VIHGKKsU0ZVEcO1
+    9VIHGKKsU0ZVEcO1:
+      _id: 9VIHGKKsU0ZVEcO1
       ability:
         attack: dex
         critMult: 2
@@ -45,9 +46,11 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex halves splash damage
         type: ref
+      sort: 0
       splash: true
       touch: true
-    - _id: VSIGcVxfm9rntOOY
+    VSIGcVxfm9rntOOY:
+      _id: VSIGcVxfm9rntOOY
       actionType: save
       activation:
         type: nonaction
@@ -72,6 +75,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex half
         type: ref
+      sort: 100000
       uses:
         cost: '0'
   associations:

@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Transplant Visage
 system:
   actions:
-    - _id: ify7g14o2bfb45xr
+    ify7g14o2bfb45xr:
+      _id: ify7g14o2bfb45xr
       activation:
         type: round
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

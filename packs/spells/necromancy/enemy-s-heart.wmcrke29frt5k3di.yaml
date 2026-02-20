@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Enemy's Heart
 system:
   actions:
-    - _id: b6kby9gfe6lz2tjh
+    b6kby9gfe6lz2tjh:
+      _id: b6kby9gfe6lz2tjh
       activation:
         type: full
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: living creature touched
   components:

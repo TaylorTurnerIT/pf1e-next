@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/sabre-sawtooth.png
 name: Sawtoothed Sabre
 system:
   actions:
-    - _id: 0l783edf0moj560w
+    0l783edf0moj560w:
+      _id: 0l783edf0moj560w
       ability:
         attack: _default
         critMult: 2
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Sawtoothed Sabre
   description:

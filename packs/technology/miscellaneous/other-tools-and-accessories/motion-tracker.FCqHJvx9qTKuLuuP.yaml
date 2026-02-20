@@ -7,7 +7,8 @@ img: icons/tools/scribal/lens-blue.webp
 name: Motion tracker
 system:
   actions:
-    - _id: bge8j3jy5aj6921p
+    bge8j3jy5aj6921p:
+      _id: bge8j3jy5aj6921p
       activation:
         type: move
         unchained:
@@ -16,6 +17,7 @@ system:
         size: '30'
         type: circle
       name: Use
+      sort: 0
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>

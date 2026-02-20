@@ -8,7 +8,8 @@ name: Jagged Flesh
 system:
   abilityType: sp
   actions:
-    - _id: jxts90pqt5hpvvtg
+    jxts90pqt5hpvvtg:
+      _id: jxts90pqt5hpvvtg
       activation:
         type: standard
         unchained:
@@ -19,9 +20,11 @@ system:
       name: Initial Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
-    - _id: xU7RsqAX7hpsydo4
+    xU7RsqAX7hpsydo4:
+      _id: xU7RsqAX7hpsydo4
       activation:
         type: nonaction
         unchained:
@@ -35,6 +38,7 @@ system:
         addon:
           - magic
       name: Damage
+      sort: 100000
       uses:
         cost: '0'
   associations:

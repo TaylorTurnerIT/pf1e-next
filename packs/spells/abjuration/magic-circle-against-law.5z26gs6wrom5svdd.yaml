@@ -7,7 +7,8 @@ img: icons/skills/targeting/target-glowing-yellow.webp
 name: Magic Circle against Law
 system:
   actions:
-    - _id: 2ntl0ejvm0a1s8sz
+    2ntl0ejvm0a1s8sz:
+      _id: 2ntl0ejvm0a1s8sz
       actionType: spellsave
       activation:
         type: standard
@@ -31,6 +32,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
   components:
     divineFocus: 2
     material: true

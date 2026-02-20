@@ -7,7 +7,8 @@ name: Gift of Life
 system:
   abilityType: su
   actions:
-    - _id: nofc9w3dnmovu3rd
+    nofc9w3dnmovu3rd:
+      _id: nofc9w3dnmovu3rd
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: recently dead creature
   associations:

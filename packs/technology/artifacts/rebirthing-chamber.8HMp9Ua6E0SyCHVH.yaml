@@ -7,12 +7,14 @@ img: icons/commodities/tech/tube-chamber-lightning.webp
 name: Rebirthing Chamber
 system:
   actions:
-    - _id: ww8htcvtayq1ysnn
+    ww8htcvtayq1ysnn:
+      _id: ww8htcvtayq1ysnn
       activation:
         type: passive
         unchained:
           type: passive
       name: Use
+      sort: 0
   artifact: true
   description:
     value: >-

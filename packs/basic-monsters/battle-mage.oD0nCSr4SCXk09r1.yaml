@@ -599,7 +599,8 @@ items:
     system:
       abilityType: su
       actions:
-        - _id: bjriyvow1255ohsw
+        bjriyvow1255ohsw:
+          _id: bjriyvow1255ohsw
           ability:
             attack: int
             critMult: 2
@@ -625,6 +626,7 @@ items:
           range:
             units: ft
             value: '30'
+          sort: 0
           target:
             value: one creature
       associations:
@@ -661,7 +663,8 @@ items:
     name: Masterwork Rapier
     system:
       actions:
-        - _id: 0d81rmzzhwlf6sfo
+        0d81rmzzhwlf6sfo:
+          _id: 0d81rmzzhwlf6sfo
           ability:
             attack: _default
             critMult: 2
@@ -685,6 +688,7 @@ items:
           range:
             units: melee
             value: '0'
+          sort: 0
       baseTypes:
         - Rapier
       description:
@@ -728,7 +732,8 @@ items:
     name: Masterwork Longbow
     system:
       actions:
-        - _id: ttojwk1puhibwtkx
+        ttojwk1puhibwtkx:
+          _id: ttojwk1puhibwtkx
           ability:
             attack: _default
             critMult: 3
@@ -757,6 +762,7 @@ items:
             maxIncrements: 10
             units: ft
             value: '100'
+          sort: 0
       ammo:
         default: YG7bfFTVW7zdJUxD
         type: arrow
@@ -832,7 +838,8 @@ items:
     name: Potion of Cure Moderate Wounds
     system:
       actions:
-        - _id: qizpdq7v2afbmqtx
+        qizpdq7v2afbmqtx:
+          _id: qizpdq7v2afbmqtx
           actionType: heal
           activation:
             type: standard
@@ -854,6 +861,7 @@ items:
             description: Will half; see text
             harmless: true
             type: will
+          sort: 0
           target:
             value: creature touched
       aura:
@@ -901,7 +909,8 @@ items:
     name: Scroll of Glitterdust
     system:
       actions:
-        - _id: 8usn2c2p0ymmcc8y
+        8usn2c2p0ymmcc8y:
+          _id: 8usn2c2p0ymmcc8y
           actionType: spellsave
           activation:
             type: standard
@@ -923,6 +932,7 @@ items:
             dc: 10 + 2[Spell Level] + 1[Spellcasting Ability]
             description: Will negates (blinding only)
             type: will
+          sort: 0
       aura:
         school: con
       cl: 3
@@ -974,7 +984,8 @@ items:
     name: Scroll of Invisibility
     system:
       actions:
-        - _id: qp6p99piwq1svpux
+        qp6p99piwq1svpux:
+          _id: qp6p99piwq1svpux
           actionType: spellsave
           activation:
             type: standard
@@ -993,6 +1004,7 @@ items:
             description: Will negates or Will negates (object)
             harmless: true
             type: will
+          sort: 0
           target:
             value: you or a creature or object weighing no more than 100 lbs./level
       aura:
@@ -1064,7 +1076,8 @@ items:
     name: Scroll of Magic Weapon
     system:
       actions:
-        - _id: g1k20srmb3mod0p8
+        g1k20srmb3mod0p8:
+          _id: g1k20srmb3mod0p8
           actionType: spellsave
           activation:
             type: standard
@@ -1082,6 +1095,7 @@ items:
             description: Will negates (object)
             harmless: true
             type: will
+          sort: 0
           target:
             value: weapon touched
       aura:
@@ -1133,7 +1147,8 @@ items:
     name: Scroll of Mirror Image
     system:
       actions:
-        - _id: y767mqou0anwagum
+        y767mqou0anwagum:
+          _id: y767mqou0anwagum
           activation:
             type: standard
             unchained:
@@ -1148,6 +1163,7 @@ items:
               - '[[min(8, (1d4 + floor(@item.cl / 3)))]] Images'
           range:
             units: personal
+          sort: 0
           target:
             value: you
       aura:
@@ -1210,7 +1226,8 @@ items:
     name: Scroll of Obscuring Mist
     system:
       actions:
-        - _id: a4vcgmz2kjmyx0f1
+        a4vcgmz2kjmyx0f1:
+          _id: a4vcgmz2kjmyx0f1
           activation:
             type: standard
             unchained:
@@ -1224,6 +1241,7 @@ items:
           range:
             units: ft
             value: '20'
+          sort: 0
       aura:
         school: con
       cl: 1
@@ -1278,7 +1296,8 @@ items:
     name: Scroll of Protection from Evil
     system:
       actions:
-        - _id: fkrs9cvf1rscuvzo
+        fkrs9cvf1rscuvzo:
+          _id: fkrs9cvf1rscuvzo
           actionType: spellsave
           activation:
             type: standard
@@ -1297,6 +1316,7 @@ items:
             description: Will negates
             harmless: true
             type: will
+          sort: 0
           target:
             value: creature touched
       aura:
@@ -1372,7 +1392,8 @@ items:
     name: Scroll of Scorching Ray
     system:
       actions:
-        - _id: 2mclfucp1e038m2n
+        2mclfucp1e038m2n:
+          _id: 2mclfucp1e038m2n
           ability:
             attack: dex
             critMult: 2
@@ -1401,6 +1422,7 @@ items:
           range:
             units: ft
             value: 30[Close]
+          sort: 0
           touch: true
       aura:
         school: evo
@@ -1451,7 +1473,8 @@ items:
     name: Wand of Mage Armor
     system:
       actions:
-        - _id: kgk7n92g1rhhzlu2
+        kgk7n92g1rhhzlu2:
+          _id: kgk7n92g1rhhzlu2
           actionType: spellsave
           activation:
             type: standard
@@ -1470,6 +1493,7 @@ items:
             description: Will negates
             harmless: true
             type: will
+          sort: 0
           target:
             value: creature touched
       aura:
@@ -1584,7 +1608,8 @@ items:
     name: Mirror Image
     system:
       actions:
-        - _id: y767mqou0anwagum
+        y767mqou0anwagum:
+          _id: y767mqou0anwagum
           activation:
             type: standard
             unchained:
@@ -1599,6 +1624,7 @@ items:
               - '[[min(8, (1d4 + floor(@cl / 3)))]] Images'
           range:
             units: personal
+          sort: 0
           target:
             value: you
       components:
@@ -1664,7 +1690,8 @@ items:
     name: Scorching Ray
     system:
       actions:
-        - _id: 2mclfucp1e038m2n
+        2mclfucp1e038m2n:
+          _id: 2mclfucp1e038m2n
           ability:
             attack: dex
             critMult: 2
@@ -1692,6 +1719,7 @@ items:
           name: Use
           range:
             units: close
+          sort: 0
           touch: true
       components:
         somatic: true
@@ -1739,7 +1767,8 @@ items:
     name: Magic Missile
     system:
       actions:
-        - _id: 9x7u6zogp4pmao3y
+        9x7u6zogp4pmao3y:
+          _id: 9x7u6zogp4pmao3y
           ability:
             critMult: 2
             critRange: 20
@@ -1766,6 +1795,7 @@ items:
           name: Use
           range:
             units: medium
+          sort: 0
           target:
             value: >-
               up to five creatures, no two of which can be more than 15 ft.
@@ -1817,7 +1847,8 @@ items:
     name: Shield
     system:
       actions:
-        - _id: h4ef48xdfqwm5yut
+        h4ef48xdfqwm5yut:
+          _id: h4ef48xdfqwm5yut
           activation:
             type: standard
             unchained:
@@ -1829,6 +1860,7 @@ items:
           name: Use
           range:
             units: personal
+          sort: 0
           target:
             value: you
       components:
@@ -1881,7 +1913,8 @@ items:
     name: Shocking Grasp
     system:
       actions:
-        - _id: leo1kqmkzelocqq4
+        leo1kqmkzelocqq4:
+          _id: leo1kqmkzelocqq4
           ability:
             attack: str
             critMult: 2
@@ -1902,6 +1935,7 @@ items:
           name: Use
           range:
             units: touch
+          sort: 0
           target:
             value: creature or object touched
           touch: true
@@ -1948,7 +1982,8 @@ items:
     name: Daze
     system:
       actions:
-        - _id: 43h4ghblo0pxgp98
+        43h4ghblo0pxgp98:
+          _id: 43h4ghblo0pxgp98
           actionType: spellsave
           activation:
             type: standard
@@ -1964,6 +1999,7 @@ items:
           save:
             description: Will negates
             type: will
+          sort: 0
           target:
             value: one humanoid creature of 4 HD or less
       components:
@@ -2022,7 +2058,8 @@ items:
     name: Detect Magic
     system:
       actions:
-        - _id: b9fblxel4232b8ll
+        b9fblxel4232b8ll:
+          _id: b9fblxel4232b8ll
           activation:
             type: standard
             unchained:
@@ -2040,6 +2077,7 @@ items:
           range:
             units: ft
             value: '60'
+          sort: 0
       components:
         somatic: true
         verbal: true
@@ -2132,7 +2170,8 @@ items:
     name: Light
     system:
       actions:
-        - _id: e97eb3l11nmlstsx
+        e97eb3l11nmlstsx:
+          _id: e97eb3l11nmlstsx
           activation:
             type: standard
             unchained:
@@ -2144,6 +2183,7 @@ items:
           name: Use
           range:
             units: touch
+          sort: 0
           target:
             value: object touched
       components:
@@ -2214,7 +2254,8 @@ items:
     name: Resistance
     system:
       actions:
-        - _id: 5ufh87xg8fh8h377
+        5ufh87xg8fh8h377:
+          _id: 5ufh87xg8fh8h377
           actionType: spellsave
           activation:
             type: standard
@@ -2231,6 +2272,7 @@ items:
             description: Will negates
             harmless: true
             type: will
+          sort: 0
           target:
             value: creature touched
       components:
@@ -2288,7 +2330,8 @@ items:
     name: Rapier
     system:
       actions:
-        - _id: 56kOXcoftH0BDJMe
+        56kOXcoftH0BDJMe:
+          _id: 56kOXcoftH0BDJMe
           ability:
             attack: str
             critMult: 2
@@ -2312,6 +2355,7 @@ items:
           range:
             units: melee
             value: '0'
+          sort: 0
       baseTypes:
         - Rapier
       masterwork: true
@@ -2327,7 +2371,8 @@ items:
     name: Longbow
     system:
       actions:
-        - _id: 3ULvv2PdhHVRr56u
+        3ULvv2PdhHVRr56u:
+          _id: 3ULvv2PdhHVRr56u
           ability:
             attack: dex
             critMult: 3
@@ -2354,6 +2399,7 @@ items:
             maxIncrements: 10
             units: ft
             value: '100'
+          sort: 0
       ammo:
         default: YG7bfFTVW7zdJUxD
         type: arrow

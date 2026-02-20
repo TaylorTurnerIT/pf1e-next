@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
 name: Detect Relations
 system:
   actions:
-    - _id: xxa877hupxru7ie4
+    xxa877hupxru7ie4:
+      _id: xxa877hupxru7ie4
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
       save:
         description: Will negates; see text
         type: will
+      sort: 0
       target:
         value: one creature per level, no two of which can be more than 30 ft. apart
   components:

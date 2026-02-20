@@ -6,7 +6,27 @@ img: icons/magic/light/explosion-star-blue-yellow.webp
 name: Holy Bombs
 system:
   actions:
-    - _id: bnOh8vX8yVKcpoUA
+    VZki5xlv8Nyo6ciz:
+      _id: VZki5xlv8Nyo6ciz
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      duration:
+        units: round
+        value: '1'
+      name: Staggered effect
+      save:
+        dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
+        description: Fortitude negates
+        type: fort
+      sort: 100000
+      target:
+        value: Evil creatures hit directly
+      uses:
+        cost: '0'
+    bnOh8vX8yVKcpoUA:
+      _id: bnOh8vX8yVKcpoUA
       ability:
         attack: dex
         critMult: 2
@@ -49,27 +69,11 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex halves splash damage
         type: ref
+      sort: 0
       splash: true
       target:
         value: Evil or neutral aligned creatures
       touch: true
-    - _id: VZki5xlv8Nyo6ciz
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      duration:
-        units: round
-        value: '1'
-      name: Staggered effect
-      save:
-        dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
-        description: Fortitude negates
-        type: fort
-      target:
-        value: Evil creatures hit directly
-      uses:
-        cost: '0'
   associations:
     classes:
       - Alchemist

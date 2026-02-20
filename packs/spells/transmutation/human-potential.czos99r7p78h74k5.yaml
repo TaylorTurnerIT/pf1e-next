@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Human Potential
 system:
   actions:
-    - _id: o7t4xeg5vcns4tl3
+    o7t4xeg5vcns4tl3:
+      _id: o7t4xeg5vcns4tl3
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature touched
   components:

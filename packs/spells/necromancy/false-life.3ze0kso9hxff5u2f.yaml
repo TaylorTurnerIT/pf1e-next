@@ -7,7 +7,8 @@ img: icons/magic/life/heart-shadow-red.webp
 name: False Life
 system:
   actions:
-    - _id: r7hedq5kywfyniuq
+    r7hedq5kywfyniuq:
+      _id: r7hedq5kywfyniuq
       actionType: heal
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

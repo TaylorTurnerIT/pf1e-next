@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Oracle's Burden
 system:
   actions:
-    - _id: rj5xgoy3c98x3p6a
+    rj5xgoy3c98x3p6a:
+      _id: rj5xgoy3c98x3p6a
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

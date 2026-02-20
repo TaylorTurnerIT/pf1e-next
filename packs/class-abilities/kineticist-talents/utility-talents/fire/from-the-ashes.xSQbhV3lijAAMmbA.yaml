@@ -8,19 +8,8 @@ name: From the Ashes
 system:
   abilityType: sp
   actions:
-    - _id: cl02q0a8k0n9vopi
-      activation:
-        type: immediate
-        unchained:
-          type: reaction
-      name: Initial Use
-      range:
-        units: personal
-      target:
-        value: self
-      uses:
-        cost: '2'
-    - _id: EO7BkuPJtUvaPcgs
+    EO7BkuPJtUvaPcgs:
+      _id: EO7BkuPJtUvaPcgs
       actionType: heal
       activation:
         type: nonaction
@@ -32,8 +21,23 @@ system:
             types:
               - untyped
       name: Healing
+      sort: 100000
       uses:
         cost: '0'
+    cl02q0a8k0n9vopi:
+      _id: cl02q0a8k0n9vopi
+      activation:
+        type: immediate
+        unchained:
+          type: reaction
+      name: Initial Use
+      range:
+        units: personal
+      sort: 0
+      target:
+        value: self
+      uses:
+        cost: '2'
   associations:
     classes:
       - Kineticist

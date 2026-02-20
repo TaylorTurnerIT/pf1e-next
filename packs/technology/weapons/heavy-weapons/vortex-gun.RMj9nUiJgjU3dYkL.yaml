@@ -7,7 +7,8 @@ img: icons/weapons/guns/gun-worn-steel.webp
 name: Vortex gun
 system:
   actions:
-    - _id: 8jme7rmxyhhel09q
+    8jme7rmxyhhel09q:
+      _id: 8jme7rmxyhhel09q
       ability:
         attack: _default
         critMult: 2
@@ -37,6 +38,7 @@ system:
         dc: '18'
         description: Fortitude negates nauseated effect
         type: fort
+      sort: 0
       touch: true
   baseTypes:
     - Vortex gun

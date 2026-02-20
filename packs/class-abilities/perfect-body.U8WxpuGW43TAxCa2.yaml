@@ -7,12 +7,14 @@ name: Perfect Body
 system:
   abilityType: ex
   actions:
-    - _id: noz4f1no8xf4n23x
+    noz4f1no8xf4n23x:
+      _id: noz4f1no8xf4n23x
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Psychic

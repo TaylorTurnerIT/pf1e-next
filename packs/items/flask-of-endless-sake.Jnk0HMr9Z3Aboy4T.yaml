@@ -6,13 +6,15 @@ img: icons/containers/kitchenware/jug-clay-brown-sealed.webp
 name: Flask of Endless Sake
 system:
   actions:
-    - _id: gpOkhClRCvOxeijF
+    gpOkhClRCvOxeijF:
+      _id: gpOkhClRCvOxeijF
       activation:
         type: nonaction
         unchained:
           type: nonaction
       description: <p>@Draw[Compendium.pf1.roll-tables.RollTable.zCE6WSUOWqVAXnlS]</p>
       name: Use
+      sort: 0
   aura:
     school: enc
   cl: 5

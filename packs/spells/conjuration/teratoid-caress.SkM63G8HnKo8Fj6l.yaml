@@ -7,7 +7,8 @@ img: icons/magic/death/blood-corruption-vomit-red.webp
 name: Teratoid Caress
 system:
   actions:
-    - _id: rS8NTwOP8KLRR3xB
+    rS8NTwOP8KLRR3xB:
+      _id: rS8NTwOP8KLRR3xB
       ability:
         attack: str
         critMult: 2
@@ -26,6 +27,7 @@ system:
       save:
         description: Fortitude partial
         type: fort
+      sort: 0
       target:
         value: 1 living non-evil creature
       touch: true

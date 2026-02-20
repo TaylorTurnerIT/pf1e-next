@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Talisman of Reprieve
 system:
   actions:
-    - _id: u2swchp5rwiw5ll4
+    u2swchp5rwiw5ll4:
+      _id: u2swchp5rwiw5ll4
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: 20-ft.-radius emanation centered on an item
   components:

@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Possession, Greater
 system:
   actions:
-    - _id: bwnj0hb38etzi7y0
+    bwnj0hb38etzi7y0:
+      _id: bwnj0hb38etzi7y0
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

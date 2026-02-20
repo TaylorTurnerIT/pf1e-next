@@ -7,7 +7,26 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Defoliate
 system:
   actions:
-    - _id: GfuHIBmyTtm4iKWq
+    BFYNaibAPLwWjfBv:
+      _id: BFYNaibAPLwWjfBv
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      area: 10 ft spread
+      duration:
+        units: inst
+      measureTemplate:
+        color: '#73623f'
+        size: '10'
+        type: circle
+      name: 10 Ft Spread
+      range:
+        units: close
+      sort: 200000
+    GfuHIBmyTtm4iKWq:
+      _id: GfuHIBmyTtm4iKWq
       ability:
         critMult: 2
         critRange: 20
@@ -31,10 +50,12 @@ system:
       name: Plant Creature
       range:
         units: close
+      sort: 0
       target:
         value: one plant creature
       touch: true
-    - _id: o3v3wsgjbto8ci7w
+    o3v3wsgjbto8ci7w:
+      _id: o3v3wsgjbto8ci7w
       activation:
         type: standard
         unchained:
@@ -50,24 +71,9 @@ system:
       range:
         units: ft
         value: '60'
+      sort: 100000
       target:
         value: see text
-    - _id: BFYNaibAPLwWjfBv
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      area: 10 ft spread
-      duration:
-        units: inst
-      measureTemplate:
-        color: '#73623f'
-        size: '10'
-        type: circle
-      name: 10 Ft Spread
-      range:
-        units: close
   components:
     material: true
     somatic: true

@@ -6,7 +6,8 @@ img: icons/magic/air/fog-gas-smoke-dense-brown.webp
 name: Poison Bomb
 system:
   actions:
-    - _id: H56FUnu0BW9cU1fv
+    H56FUnu0BW9cU1fv:
+      _id: H56FUnu0BW9cU1fv
       ability:
         attack: dex
         critMult: 2
@@ -45,9 +46,11 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex halves splash damage
         type: ref
+      sort: 0
       splash: true
       touch: true
-    - _id: VSku8SCM29hIqP9x
+    VSku8SCM29hIqP9x:
+      _id: VSku8SCM29hIqP9x
       actionType: save
       activation:
         type: nonaction
@@ -69,6 +72,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Fortitude negates; see text
         type: fort
+      sort: 100000
       uses:
         cost: '0'
   associations:

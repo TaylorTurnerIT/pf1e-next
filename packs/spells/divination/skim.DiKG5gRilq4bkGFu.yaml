@@ -7,7 +7,8 @@ img: icons/sundries/books/book-open-turquoise.webp
 name: Skim
 system:
   actions:
-    - _id: N3lRxpLQORoqFS8J
+    N3lRxpLQORoqFS8J:
+      _id: N3lRxpLQORoqFS8J
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

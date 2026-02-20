@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Alchemical Tinkering
 system:
   actions:
-    - _id: 9fyvxv2b8gqgh2yx
+    9fyvxv2b8gqgh2yx:
+      _id: 9fyvxv2b8gqgh2yx
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Fortitude negates (object)
         type: fort
+      sort: 0
       target:
         value: firearm or alchemical item touched
   components:

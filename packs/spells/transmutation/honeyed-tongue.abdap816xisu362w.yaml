@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Honeyed Tongue
 system:
   actions:
-    - _id: yl69i9tzcgdp1ip6
+    yl69i9tzcgdp1ip6:
+      _id: yl69i9tzcgdp1ip6
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

@@ -8,7 +8,8 @@ name: Chilling Infusion
 system:
   abilityType: su
   actions:
-    - _id: HMhyi3J086plK4TW
+    HMhyi3J086plK4TW:
+      _id: HMhyi3J086plK4TW
       actionType: save
       activation:
         type: nonaction
@@ -19,6 +20,7 @@ system:
         dc: 10[Base] + 5[Level] + @abilities.con.mod[Con]
         description: Fortitude negates
         type: fort
+      sort: 0
       uses:
         cost: '3'
   associations:

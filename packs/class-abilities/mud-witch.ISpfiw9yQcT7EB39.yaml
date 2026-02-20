@@ -7,7 +7,8 @@ name: Mud Witch
 system:
   abilityType: su
   actions:
-    - _id: x4i6nnzmu970zugw
+    x4i6nnzmu970zugw:
+      _id: x4i6nnzmu970zugw
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

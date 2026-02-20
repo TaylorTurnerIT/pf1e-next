@@ -7,7 +7,8 @@ name: Arcane Pool
 system:
   abilityType: su
   actions:
-    - _id: t72hyk24l7zc4o1m
+    t72hyk24l7zc4o1m:
+      _id: t72hyk24l7zc4o1m
       activation:
         type: swift
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

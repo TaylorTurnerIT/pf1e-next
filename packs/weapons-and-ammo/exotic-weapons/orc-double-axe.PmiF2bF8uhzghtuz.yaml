@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/axe-orc-double.png
 name: Orc Double Axe
 system:
   actions:
-    - _id: rk818kjoq6d3vkpb
+    rk818kjoq6d3vkpb:
+      _id: rk818kjoq6d3vkpb
       ability:
         attack: _default
         critMult: 3
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Orc Double Axe
   description:

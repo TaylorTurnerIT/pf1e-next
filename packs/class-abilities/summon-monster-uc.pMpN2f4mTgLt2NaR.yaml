@@ -7,7 +7,8 @@ name: Summon Monster (UC)
 system:
   abilityType: sp
   actions:
-    - _id: xv1x91cedw8evb6x
+    xv1x91cedw8evb6x:
+      _id: xv1x91cedw8evb6x
       activation:
         type: standard
         unchained:
@@ -17,6 +18,7 @@ system:
         units: minute
         value: '@class.level'
       name: Use
+      sort: 0
   associations:
     classes:
       - Summoner (Unchained)

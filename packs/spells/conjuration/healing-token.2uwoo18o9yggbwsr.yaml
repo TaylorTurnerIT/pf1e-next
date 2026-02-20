@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Healing Token
 system:
   actions:
-    - _id: vsu4dlputnvkqngc
+    vsu4dlputnvkqngc:
+      _id: vsu4dlputnvkqngc
       actionType: heal
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates (object)
         type: will
+      sort: 0
       target:
         value: one touched holy symbol per 3 caster levels
   components:

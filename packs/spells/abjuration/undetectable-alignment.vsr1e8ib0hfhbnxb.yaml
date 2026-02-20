@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Undetectable Alignment
 system:
   actions:
-    - _id: m5vrxag3szal2sbq
+    m5vrxag3szal2sbq:
+      _id: m5vrxag3szal2sbq
       actionType: spellsave
       activation:
         type: standard
@@ -23,10 +24,9 @@ system:
       save:
         description: Will negates (object)
         type: will
+      sort: 0
       target:
         value: one creature or object
-      targets:
-        limit: '1'
   components:
     somatic: true
     verbal: true

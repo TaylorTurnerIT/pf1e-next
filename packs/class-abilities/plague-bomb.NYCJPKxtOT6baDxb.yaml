@@ -7,7 +7,8 @@ name: Plague Bomb
 system:
   abilityType: su
   actions:
-    - _id: axbaQLcO6y7GkX5l
+    axbaQLcO6y7GkX5l:
+      _id: axbaQLcO6y7GkX5l
       ability:
         attack: dex
         critMult: 2
@@ -46,9 +47,11 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex halves splash damage
         type: ref
+      sort: 0
       splash: true
       touch: true
-    - _id: emSmSZ5RsVLlUwnt
+    emSmSZ5RsVLlUwnt:
+      _id: emSmSZ5RsVLlUwnt
       actionType: save
       activation:
         type: nonaction
@@ -75,6 +78,7 @@ system:
         dc: 10 + (@class.unlevel / 2) + @abiltiies.int.mod
         description: Fortitude negates; see text
         type: fort
+      sort: 100000
       uses:
         cost: '0'
   associations:

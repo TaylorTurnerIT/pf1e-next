@@ -7,7 +7,8 @@ name: Curse of Dampening
 system:
   abilityType: su
   actions:
-    - _id: d355oiile3ejywnl
+    d355oiile3ejywnl:
+      _id: d355oiile3ejywnl
       actionType: save
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   associations:

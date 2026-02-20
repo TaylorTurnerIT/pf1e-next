@@ -7,7 +7,8 @@ img: icons/skills/wounds/injury-eyes-blood-red.webp
 name: Mind Thrust IV
 system:
   actions:
-    - _id: cy548b8ck9512wcl
+    cy548b8ck9512wcl:
+      _id: cy548b8ck9512wcl
       actionType: spellsave
       activation:
         type: standard
@@ -27,6 +28,7 @@ system:
       save:
         description: Will half
         type: will
+      sort: 0
       target:
         value: one creature
   components:

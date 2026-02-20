@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Mirror Mantis
 system:
   actions:
-    - _id: 1y0emi41avcih060
+    1y0emi41avcih060:
+      _id: 1y0emi41avcih060
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one living creature
   components:

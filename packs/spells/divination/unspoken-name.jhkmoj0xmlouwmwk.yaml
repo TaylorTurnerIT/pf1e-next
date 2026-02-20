@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Unspoken Name
 system:
   actions:
-    - _id: dyytujuosja0q41z
+    dyytujuosja0q41z:
+      _id: dyytujuosja0q41z
       activation:
         type: minute
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

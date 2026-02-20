@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Lighten Object, Mass
 system:
   actions:
-    - _id: p3dz4ipkx7iav3xp
+    p3dz4ipkx7iav3xp:
+      _id: p3dz4ipkx7iav3xp
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates (object)
         type: will
+      sort: 0
       target:
         value: >-
           multiple objects totaling up to 1 cubic ft./level, no two of which can

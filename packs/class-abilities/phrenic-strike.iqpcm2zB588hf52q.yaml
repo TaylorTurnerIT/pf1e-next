@@ -7,12 +7,14 @@ name: Phrenic Strike
 system:
   abilityType: su
   actions:
-    - _id: fu4gz1hgq18dedli
+    fu4gz1hgq18dedli:
+      _id: fu4gz1hgq18dedli
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Psychic

@@ -7,7 +7,8 @@ name: Moonfire
 system:
   abilityType: su
   actions:
-    - _id: rf7ejza2neqm834o
+    rf7ejza2neqm834o:
+      _id: rf7ejza2neqm834o
       ability:
         attack: dex
         critMult: 2
@@ -29,6 +30,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: one creature
       touch: true

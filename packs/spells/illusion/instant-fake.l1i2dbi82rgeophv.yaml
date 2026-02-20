@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Instant Fake
 system:
   actions:
-    - _id: 78p81a85ieharvt2
+    78p81a85ieharvt2:
+      _id: 78p81a85ieharvt2
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will disbelief (if interacted with)
         type: will
+      sort: 0
       target:
         value: one object weighing no more than 1 lb./level
   components:

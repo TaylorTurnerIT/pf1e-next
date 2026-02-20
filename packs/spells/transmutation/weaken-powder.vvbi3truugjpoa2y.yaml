@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Weaken Powder
 system:
   actions:
-    - _id: llwa2bp8jeyxhfie
+    llwa2bp8jeyxhfie:
+      _id: llwa2bp8jeyxhfie
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Will negates (object)
         type: will
+      sort: 0
       target:
         value: 1 loaded firearm
   components:

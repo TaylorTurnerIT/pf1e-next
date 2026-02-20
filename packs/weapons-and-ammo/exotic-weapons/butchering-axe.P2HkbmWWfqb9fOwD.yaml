@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/axe-butchering.PNG
 name: Butchering Axe
 system:
   actions:
-    - _id: dx4gt9sdjg4908ss
+    dx4gt9sdjg4908ss:
+      _id: dx4gt9sdjg4908ss
       ability:
         attack: _default
         critMult: 3
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Butchering Axe
   description:

@@ -143,7 +143,8 @@ items:
     name: Swarm Attack
     system:
       actions:
-        - _id: RPbC0gO0bojimD6B
+        RPbC0gO0bojimD6B:
+          _id: RPbC0gO0bojimD6B
           activation:
             type: nonaction
             unchained:
@@ -154,6 +155,7 @@ items:
                 types:
                   - untyped
           name: Attack
+          sort: 0
       description:
         value: >-
           <p>Creatures with the swarm subtype don't make standard melee attacks.
@@ -199,7 +201,8 @@ items:
     system:
       abilityType: ex
       actions:
-        - _id: nWQEJMqSqeqKAevY
+        nWQEJMqSqeqKAevY:
+          _id: nWQEJMqSqeqKAevY
           actionType: save
           activation:
             type: nonaction
@@ -213,6 +216,7 @@ items:
             dc: 10 + floor(@attributes.hd.total / 2) + @abilities.con.mod
             description: Fortitude negates
             type: fort
+          sort: 0
       description:
         value: >-
           <section class="secret" id="secret-sCgoWOfowByja0kp"><p>Swarm -
@@ -245,7 +249,8 @@ items:
     system:
       abilityType: ex
       actions:
-        - _id: DRdZAz8xlCa6bsVl
+        DRdZAz8xlCa6bsVl:
+          _id: DRdZAz8xlCa6bsVl
           actionType: save
           activation:
             type: nonaction
@@ -256,6 +261,7 @@ items:
             dc: 10 + floor(@attributes.hd.total / 2) + @abilities.con.mod
             description: Fortitude negates
             type: fort
+          sort: 0
       description:
         value: >-
           <p>A creature with this ability can nauseate creatures it damages. Any

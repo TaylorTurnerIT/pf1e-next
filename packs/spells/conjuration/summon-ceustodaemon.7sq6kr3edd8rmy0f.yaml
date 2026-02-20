@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Summon Ceustodaemon
 system:
   actions:
-    - _id: b23s6o56vjorzvdk
+    b23s6o56vjorzvdk:
+      _id: b23s6o56vjorzvdk
       activation:
         type: round
         unchained:
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     focus: true
     somatic: true

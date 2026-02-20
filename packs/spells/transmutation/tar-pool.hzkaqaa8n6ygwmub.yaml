@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Tar Pool
 system:
   actions:
-    - _id: d28t69lskkap6tc1
+    d28t69lskkap6tc1:
+      _id: d28t69lskkap6tc1
       actionType: spellsave
       activation:
         type: standard
@@ -27,6 +28,7 @@ system:
       save:
         description: Reflex partial, see text
         type: ref
+      sort: 0
   components:
     divineFocus: 2
     material: true

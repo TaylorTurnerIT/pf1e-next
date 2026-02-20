@@ -6,12 +6,14 @@ img: systems/pf1/icons/skills/armor_01.jpg
 name: Sidestep
 system:
   actions:
-    - _id: RRywdxb1j0OiMvWk
+    RRywdxb1j0OiMvWk:
+      _id: RRywdxb1j0OiMvWk
       activation:
         type: immediate
         unchained:
           type: reaction
       name: Use
+      sort: 0
   contextNotes:
     AuBgIduiebrS26eL:
       target: ac

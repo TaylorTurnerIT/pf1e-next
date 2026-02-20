@@ -7,7 +7,8 @@ img: icons/commodities/tech/metal-panel.webp
 name: Memory Facet (Discipline)
 system:
   actions:
-    - _id: Yl1wRzT9xhMJa1zW
+    Yl1wRzT9xhMJa1zW:
+      _id: Yl1wRzT9xhMJa1zW
       activation:
         type: swift
         unchained:
@@ -19,6 +20,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
   artifact: true
   changes:
     - _id: XUbGtFhd

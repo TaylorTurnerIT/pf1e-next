@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Play Instrument
 system:
   actions:
-    - _id: 36i6ipzkdw3xh4xf
+    36i6ipzkdw3xh4xf:
+      _id: 36i6ipzkdw3xh4xf
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

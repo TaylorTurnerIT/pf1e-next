@@ -7,7 +7,8 @@ img: icons/commodities/biological/wing-lizard-brown.webp
 name: Wing
 system:
   actions:
-    - _id: 4z61o2ool2te0ork
+    4z61o2ool2te0ork:
+      _id: 4z61o2ool2te0ork
       ability:
         attack: str
         critMult: 2
@@ -29,6 +30,7 @@ system:
         primary: false
       range:
         units: melee
+      sort: 0
       tag: wing
   baseTypes:
     - Wing

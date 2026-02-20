@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-aura-energy.webp
 name: Telepathic Silence
 system:
   actions:
-    - _id: XhoynDPSyzbAGP4Q
+    XhoynDPSyzbAGP4Q:
+      _id: XhoynDPSyzbAGP4Q
       activation:
         type: round
         unchained:
@@ -27,6 +28,7 @@ system:
       name: Use
       range:
         units: long
+      sort: 0
   components:
     somatic: true
     verbal: true

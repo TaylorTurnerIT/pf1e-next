@@ -7,7 +7,8 @@ img: icons/weapons/staves/staff-animal-bird.webp
 name: Refocusing Rod
 system:
   actions:
-    - _id: ssa0pCkRkUQ9yurO
+    ssa0pCkRkUQ9yurO:
+      _id: ssa0pCkRkUQ9yurO
       activation:
         type: nonaction
         unchained:
@@ -16,6 +17,7 @@ system:
         units: minute
         value: '10'
       name: Use
+      sort: 0
   cl: 10
   description:
     value: >-

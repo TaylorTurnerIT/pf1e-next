@@ -7,7 +7,8 @@ name: Predator's Grace
 system:
   abilityType: su
   actions:
-    - _id: j1i9yvc9ces4xltq
+    j1i9yvc9ces4xltq:
+      _id: j1i9yvc9ces4xltq
       activation:
         type: swift
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

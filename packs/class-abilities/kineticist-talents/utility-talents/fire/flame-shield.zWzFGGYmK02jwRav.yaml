@@ -8,18 +8,8 @@ name: Flame Shield
 system:
   abilityType: sp
   actions:
-    - _id: XHdQdP1RLCfjH8dy
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      duration:
-        units: seeText
-      name: Initial Use
-      target:
-        value: self
-    - _id: 6uYbo2t37GOSWlwW
+    6uYbo2t37GOSWlwW:
+      _id: 6uYbo2t37GOSWlwW
       activation:
         type: nonaction
         unchained:
@@ -30,8 +20,22 @@ system:
             types:
               - fire
       name: Use
+      sort: 100000
       uses:
         cost: '0'
+    XHdQdP1RLCfjH8dy:
+      _id: XHdQdP1RLCfjH8dy
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: seeText
+      name: Initial Use
+      sort: 0
+      target:
+        value: self
   associations:
     classes:
       - Kineticist

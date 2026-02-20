@@ -6,7 +6,8 @@ img: systems/pf1/icons/skills/blue_27.jpg
 name: Awesome Blow
 system:
   actions:
-    - _id: 1XoNs8HGxM3vlAEk
+    1XoNs8HGxM3vlAEk:
+      _id: 1XoNs8HGxM3vlAEk
       ability:
         attack: str
         critMult: 2
@@ -32,9 +33,11 @@ system:
       name: Use
       range:
         units: melee
+      sort: 0
       target:
         value: corporeal smaller opponent
-    - _id: 3alfhVQ4pXCD6J4s
+    3alfhVQ4pXCD6J4s:
+      _id: 3alfhVQ4pXCD6J4s
       activation:
         type: nonaction
         unchained:
@@ -45,6 +48,7 @@ system:
             types:
               - bludgeoning
       name: Obstacle Damage
+      sort: 100000
   description:
     instructions: >-
       <p>Adjust the damage dice of the blow accordingly to the creature using

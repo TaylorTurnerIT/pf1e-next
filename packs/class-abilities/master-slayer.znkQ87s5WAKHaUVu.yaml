@@ -7,7 +7,8 @@ name: Master Slayer
 system:
   abilityType: ex
   actions:
-    - _id: 8kg4u8t2aalpsdrt
+    8kg4u8t2aalpsdrt:
+      _id: 8kg4u8t2aalpsdrt
       actionType: save
       activation:
         type: standard
@@ -19,6 +20,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Fortitude negates secondary effect
         type: fort
+      sort: 0
   associations:
     classes:
       - Slayer

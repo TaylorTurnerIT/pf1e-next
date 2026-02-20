@@ -7,12 +7,14 @@ name: Strike True
 system:
   abilityType: ex
   actions:
-    - _id: 86dGrDa3e3SEXcRH
+    86dGrDa3e3SEXcRH:
+      _id: 86dGrDa3e3SEXcRH
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Use
+      sort: 0
   associations:
     classes:
       - Samurai

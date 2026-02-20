@@ -7,12 +7,14 @@ img: systems/pf1/icons/items/inventory/meat.jpg
 name: Trail Rations, Gnome
 system:
   actions:
-    - _id: uUWyuRJJsiWGzElu
+    uUWyuRJJsiWGzElu:
+      _id: uUWyuRJJsiWGzElu
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Use
+      sort: 0
   description:
     value: >-
       <p>Almost any preserved food can be found in gnome trail rations, which

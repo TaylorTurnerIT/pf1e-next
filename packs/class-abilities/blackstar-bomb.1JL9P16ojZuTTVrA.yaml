@@ -7,7 +7,8 @@ name: Blackstar Bomb
 system:
   abilityType: su
   actions:
-    - _id: F52sJA742uPV6JR2
+    F52sJA742uPV6JR2:
+      _id: F52sJA742uPV6JR2
       ability:
         attack: dex
         critMult: 2
@@ -43,8 +44,10 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex half
         type: ref
+      sort: 0
       touch: true
-    - _id: Ymbts8Z5JgMW09Dt
+    Ymbts8Z5JgMW09Dt:
+      _id: Ymbts8Z5JgMW09Dt
       ability:
         attack: int
         critMult: 2
@@ -55,6 +58,7 @@ system:
         unchained:
           type: nonaction
       name: Bull Rush
+      sort: 100000
       uses:
         cost: '0'
   associations:

@@ -6,7 +6,24 @@ img: icons/magic/acid/projectile-smoke-glowing.webp
 name: Acid Bomb
 system:
   actions:
-    - _id: CkLRQWVN6yTjYXZQ
+    2n5fCZca32qnQGSB:
+      _id: 2n5fCZca32qnQGSB
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      damage:
+        parts:
+          - formula: 1d6
+            types:
+              - acid
+      img: icons/magic/acid/dissolve-arm-flesh.webp
+      name: Continuous damage
+      sort: 100000
+      uses:
+        cost: '0'
+    CkLRQWVN6yTjYXZQ:
+      _id: CkLRQWVN6yTjYXZQ
       ability:
         attack: dex
         critMult: 2
@@ -45,22 +62,9 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex halves splash damage
         type: ref
+      sort: 0
       splash: true
       touch: true
-    - _id: 2n5fCZca32qnQGSB
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      damage:
-        parts:
-          - formula: 1d6
-            types:
-              - acid
-      img: icons/magic/acid/dissolve-arm-flesh.webp
-      name: Continuous damage
-      uses:
-        cost: '0'
   associations:
     classes:
       - Alchemist

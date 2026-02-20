@@ -7,7 +7,8 @@ img: icons/magic/earth/barrier-stone-brown-green.webp
 name: Carve Passage
 system:
   actions:
-    - _id: 5tgcydqf80wj09jj
+    5tgcydqf80wj09jj:
+      _id: 5tgcydqf80wj09jj
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: see text
         type: ref
+      sort: 0
   components:
     focus: true
     somatic: true

@@ -7,7 +7,8 @@ img: icons/skills/movement/feet-winged-boots-brown.webp
 name: Air Walk
 system:
   actions:
-    - _id: mvqbav0olwq36vy6
+    mvqbav0olwq36vy6:
+      _id: mvqbav0olwq36vy6
       activation:
         type: standard
         unchained:
@@ -19,10 +20,9 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature (Gargantuan or smaller) touched
-      targets:
-        limit: '1'
   components:
     divineFocus: 1
     somatic: true

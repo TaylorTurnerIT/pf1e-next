@@ -7,12 +7,14 @@ name: Hard to Fool
 system:
   abilityType: ex
   actions:
-    - _id: BIXgmUFXNZ4PNDcY
+    BIXgmUFXNZ4PNDcY:
+      _id: BIXgmUFXNZ4PNDcY
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Use
+      sort: 0
   associations:
     classes:
       - Rogue

@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Greater Reversion
 system:
   actions:
-    - _id: xobdksjwsrlgi8bl
+    xobdksjwsrlgi8bl:
+      _id: xobdksjwsrlgi8bl
       actionType: heal
       activation:
         cost: 20
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   components:

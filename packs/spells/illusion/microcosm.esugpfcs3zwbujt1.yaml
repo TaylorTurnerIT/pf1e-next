@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Microcosm
 system:
   actions:
-    - _id: k4ilqe3olldxx5ge
+    k4ilqe3olldxx5ge:
+      _id: k4ilqe3olldxx5ge
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Will partial (see text)
         type: will
+      sort: 0
       target:
         value: one or more creatures
   components:

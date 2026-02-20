@@ -7,7 +7,8 @@ name: Tanglefoot Bomb
 system:
   abilityType: su
   actions:
-    - _id: voqwD8tlNaws7gFZ
+    voqwD8tlNaws7gFZ:
+      _id: voqwD8tlNaws7gFZ
       ability:
         attack: dex
         critMult: 2
@@ -46,6 +47,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex halves splash damage; see text
         type: ref
+      sort: 0
       splash: true
       touch: true
   associations:

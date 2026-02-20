@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Synapse Overload
 system:
   actions:
-    - _id: 3v52acem6a4tgj7s
+    3v52acem6a4tgj7s:
+      _id: 3v52acem6a4tgj7s
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Fortitude partial (see text)
         type: fort
+      sort: 0
       target:
         value: living creature touched
   components:

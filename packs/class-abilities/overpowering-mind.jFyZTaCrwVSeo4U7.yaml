@@ -7,12 +7,14 @@ name: Overpowering Mind
 system:
   abilityType: ex
   actions:
-    - _id: 4ov0ab890vt0ldy9
+    4ov0ab890vt0ldy9:
+      _id: 4ov0ab890vt0ldy9
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
       uses:
         cost: '2'
   associations:

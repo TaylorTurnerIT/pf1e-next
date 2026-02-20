@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Parchment Swarm
 system:
   actions:
-    - _id: lk4mo2e3mqh60ya0
+    lk4mo2e3mqh60ya0:
+      _id: lk4mo2e3mqh60ya0
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Reflex half; see text
         type: ref
+      sort: 0
       target:
         value: one creature
   components:

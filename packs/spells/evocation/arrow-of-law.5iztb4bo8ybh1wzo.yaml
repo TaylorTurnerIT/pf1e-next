@@ -7,7 +7,33 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Arrow of Law
 system:
   actions:
-    - _id: shbvja62nmgtfqf9
+    8uRbuSukgwgxfclD:
+      _id: 8uRbuSukgwgxfclD
+      actionType: spellsave
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      damage:
+        parts:
+          - formula: (min(10, @cl))d6
+            types:
+              - untyped
+      duration:
+        units: inst
+      measureTemplate:
+        size: '20'
+        type: circle
+      name: Damage against Chaotic Outsider
+      save:
+        description: Will partial; see text
+        type: will
+      sort: 100000
+      uses:
+        cost: '0'
+        spellPointCost: '0'
+    shbvja62nmgtfqf9:
+      _id: shbvja62nmgtfqf9
       actionType: spellsave
       activation:
         type: standard
@@ -34,29 +60,7 @@ system:
       save:
         description: Will partial (see text)
         type: will
-    - _id: 8uRbuSukgwgxfclD
-      actionType: spellsave
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      damage:
-        parts:
-          - formula: (min(10, @cl))d6
-            types:
-              - untyped
-      duration:
-        units: inst
-      measureTemplate:
-        size: '20'
-        type: circle
-      name: Damage against Chaotic Outsider
-      save:
-        description: Will partial; see text
-        type: will
-      uses:
-        cost: '0'
-        spellPointCost: '0'
+      sort: 0
   components:
     focus: true
     somatic: true

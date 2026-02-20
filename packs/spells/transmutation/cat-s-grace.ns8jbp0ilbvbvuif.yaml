@@ -7,7 +7,8 @@ img: icons/creatures/abilities/cougar-roar-rush-orange.webp
 name: Cat's Grace
 system:
   actions:
-    - _id: nychlkiop71r4ikk
+    nychlkiop71r4ikk:
+      _id: nychlkiop71r4ikk
       actionType: spellsave
       activation:
         type: standard
@@ -24,10 +25,9 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature touched
-      targets:
-        limit: '1'
   components:
     material: true
     somatic: true

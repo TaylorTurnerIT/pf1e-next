@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Stone to Flesh
 system:
   actions:
-    - _id: ragj40gex4hq0e3n
+    ragj40gex4hq0e3n:
+      _id: ragj40gex4hq0e3n
       actionType: spellsave
       activation:
         type: standard
@@ -22,12 +23,11 @@ system:
       save:
         description: Fortitude negates (object); see text
         type: fort
+      sort: 0
       target:
         value: >-
           one petrified creature or a cylinder of stone from 1 ft. to 3 ft. in
           diameter and up to 10 ft. long
-      targets:
-        limit: '1'
   components:
     material: true
     somatic: true

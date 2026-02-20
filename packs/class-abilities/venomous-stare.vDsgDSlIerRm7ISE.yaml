@@ -7,7 +7,8 @@ name: Venomous Stare
 system:
   abilityType: sp
   actions:
-    - _id: rl9rumjg9s25uq65
+    rl9rumjg9s25uq65:
+      _id: rl9rumjg9s25uq65
       activation:
         type: standard
         unchained:
@@ -29,6 +30,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.wis.mod
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   associations:

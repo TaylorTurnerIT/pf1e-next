@@ -7,12 +7,14 @@ name: Fight Response
 system:
   abilityType: ex
   actions:
-    - _id: TIzkcgKzi0Mmd7AG
+    TIzkcgKzi0Mmd7AG:
+      _id: TIzkcgKzi0Mmd7AG
       activation:
         type: immediate
         unchained:
           type: reaction
       name: Enter rage
+      sort: 0
   associations:
     classes:
       - Barbarian

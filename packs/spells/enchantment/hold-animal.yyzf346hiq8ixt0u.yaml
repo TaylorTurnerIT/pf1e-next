@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Hold Animal
 system:
   actions:
-    - _id: w863o4zndngqrnxk
+    w863o4zndngqrnxk:
+      _id: w863o4zndngqrnxk
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates; see text
         type: will
+      sort: 0
       target:
         value: one animal
   components:

@@ -7,7 +7,8 @@ name: Zealous Surge
 system:
   abilityType: sp
   actions:
-    - _id: wxcps7db43rb22h9
+    wxcps7db43rb22h9:
+      _id: wxcps7db43rb22h9
       actionType: heal
       activation:
         type: free
@@ -23,6 +24,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

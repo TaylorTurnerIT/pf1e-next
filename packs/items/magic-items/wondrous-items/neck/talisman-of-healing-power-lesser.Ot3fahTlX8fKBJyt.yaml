@@ -7,12 +7,14 @@ img: icons/equipment/neck/pendant-rough-gold-purple.webp
 name: Talisman of Healing Power, Lesser
 system:
   actions:
-    - _id: HNdO55LyXSn6zklE
+    HNdO55LyXSn6zklE:
+      _id: HNdO55LyXSn6zklE
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Use
+      sort: 0
   aura:
     school: con
   cl: 7

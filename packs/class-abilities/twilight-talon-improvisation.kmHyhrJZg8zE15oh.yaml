@@ -7,12 +7,14 @@ name: Twilight Talon Improvisation
 system:
   abilityType: ex
   actions:
-    - _id: wa8auyefncn8xhqr
+    wa8auyefncn8xhqr:
+      _id: wa8auyefncn8xhqr
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Investigator

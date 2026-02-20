@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Old Salt's Curse
 system:
   actions:
-    - _id: esoy26mg4gk4i2rc
+    esoy26mg4gk4i2rc:
+      _id: esoy26mg4gk4i2rc
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

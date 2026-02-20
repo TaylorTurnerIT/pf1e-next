@@ -7,32 +7,8 @@ img: systems/pf1/icons/items/weapons/spear-weighted.png
 name: Weighted Spear
 system:
   actions:
-    - _id: ew4lffe60yewawks
-      ability:
-        attack: _default
-        critMult: 3
-        critRange: 20
-        damage: str
-      actionType: mwak
-      activation:
-        type: attack
-        unchained:
-          type: attack
-      damage:
-        parts:
-          - formula: sizeRoll(1, 8, @size)
-            types:
-              - bludgeoning
-              - piercing
-      duration:
-        units: inst
-      extraAttacks:
-        type: standard
-      name: Spear Attack
-      range:
-        units: melee
-        value: '0'
-    - _id: JhPEWXpLI8BwSsNP
+    JhPEWXpLI8BwSsNP:
+      _id: JhPEWXpLI8BwSsNP
       ability:
         attack: _default
         critMult: 2
@@ -57,6 +33,34 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 100000
+    ew4lffe60yewawks:
+      _id: ew4lffe60yewawks
+      ability:
+        attack: _default
+        critMult: 3
+        critRange: 20
+        damage: str
+      actionType: mwak
+      activation:
+        type: attack
+        unchained:
+          type: attack
+      damage:
+        parts:
+          - formula: sizeRoll(1, 8, @size)
+            types:
+              - bludgeoning
+              - piercing
+      duration:
+        units: inst
+      extraAttacks:
+        type: standard
+      name: Spear Attack
+      range:
+        units: melee
+        value: '0'
+      sort: 0
   baseTypes:
     - Weighted Spear
     - Spear

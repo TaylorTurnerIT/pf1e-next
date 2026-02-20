@@ -7,7 +7,8 @@ name: Lead by Example
 system:
   abilityType: su
   actions:
-    - _id: 56c7pajkd873y9iq
+    56c7pajkd873y9iq:
+      _id: 56c7pajkd873y9iq
       activation:
         type: swift
         unchained:
@@ -19,6 +20,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: allies
   associations:

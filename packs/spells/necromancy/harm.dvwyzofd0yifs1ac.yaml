@@ -7,7 +7,8 @@ img: icons/magic/unholy/hand-claw-fog-green.webp
 name: Harm
 system:
   actions:
-    - _id: ftpjo5ucu3gr4v4w
+    ftpjo5ucu3gr4v4w:
+      _id: ftpjo5ucu3gr4v4w
       ability:
         attack: str
         critMult: 2
@@ -31,10 +32,9 @@ system:
       save:
         description: Will half; see text
         type: will
+      sort: 0
       target:
         value: creature touched
-      targets:
-        limit: '1'
       touch: true
   components:
     somatic: true

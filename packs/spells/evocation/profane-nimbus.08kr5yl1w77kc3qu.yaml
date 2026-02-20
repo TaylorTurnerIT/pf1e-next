@@ -7,22 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Profane Nimbus
 system:
   actions:
-    - _id: o0v2smdqpxlrr8d3
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      duration:
-        dismiss: true
-        units: round
-        value: '@cl'
-      name: Use
-      range:
-        units: personal
-      target:
-        value: you
-    - _id: UnbJIinc1xiJsSUw
+    UnbJIinc1xiJsSUw:
+      _id: UnbJIinc1xiJsSUw
       activation:
         type: nonaction
         unchained:
@@ -35,8 +21,26 @@ system:
       duration:
         units: inst
       name: Retaliate
+      sort: 100000
       target:
         value: good creature striking you
+    o0v2smdqpxlrr8d3:
+      _id: o0v2smdqpxlrr8d3
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        dismiss: true
+        units: round
+        value: '@cl'
+      name: Use
+      range:
+        units: personal
+      sort: 0
+      target:
+        value: you
   components:
     divineFocus: 1
     somatic: true

@@ -8,12 +8,14 @@ name: Vanish
 system:
   abilityType: su
   actions:
-    - _id: LyAYOP1Uc44OOryp
+    LyAYOP1Uc44OOryp:
+      _id: LyAYOP1Uc44OOryp
       activation:
         type: swift
         unchained:
           type: action
       name: Use
+      sort: 0
   description:
     value: >-
       <p>As a swift action, a fey creature can vanish for 1 round as if affected

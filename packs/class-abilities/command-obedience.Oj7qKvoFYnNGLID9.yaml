@@ -7,7 +7,8 @@ name: Command Obedience
 system:
   abilityType: su
   actions:
-    - _id: wcgzghor6tqqu8a2
+    wcgzghor6tqqu8a2:
+      _id: wcgzghor6tqqu8a2
       activation:
         type: standard
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: ally touched
   associations:

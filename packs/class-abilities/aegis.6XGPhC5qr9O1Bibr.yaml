@@ -7,13 +7,15 @@ name: Aegis
 system:
   abilityType: su
   actions:
-    - _id: 33ayvasok0xvqr9i
+    33ayvasok0xvqr9i:
+      _id: 33ayvasok0xvqr9i
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Occultist

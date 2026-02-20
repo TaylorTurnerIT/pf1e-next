@@ -7,12 +7,14 @@ name: Acrobatic Stunt
 system:
   abilityType: ex
   actions:
-    - _id: 5568cl7h9fhqo5hk
+    5568cl7h9fhqo5hk:
+      _id: 5568cl7h9fhqo5hk
       activation:
         type: immediate
         unchained:
           type: reaction
       name: Use
+      sort: 0
   associations:
     classes:
       - Rogue

@@ -8,20 +8,8 @@ name: Purifying Flames
 system:
   abilityType: sp
   actions:
-    - _id: tx1kw06pkymxtcsp
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      duration:
-        units: inst
-      name: Normal
-      range:
-        units: touch
-      target:
-        value: creature touched
-    - _id: Zp6X5mDCOG5LCDK1
+    Zp6X5mDCOG5LCDK1:
+      _id: Zp6X5mDCOG5LCDK1
       activation:
         type: standard
         unchained:
@@ -37,6 +25,22 @@ system:
       name: Reduce DC
       range:
         units: touch
+      sort: 100000
+      target:
+        value: creature touched
+    tx1kw06pkymxtcsp:
+      _id: tx1kw06pkymxtcsp
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: inst
+      name: Normal
+      range:
+        units: touch
+      sort: 0
       target:
         value: creature touched
   associations:

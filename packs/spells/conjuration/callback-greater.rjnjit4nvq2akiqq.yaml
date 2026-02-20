@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Callback, Greater
 system:
   actions:
-    - _id: png3cn534dpd48my
+    png3cn534dpd48my:
+      _id: png3cn534dpd48my
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         description: Fortitude negates
         harmless: true
         type: fort
+      sort: 0
       target:
         value: your familiar or spirit animal
   components:

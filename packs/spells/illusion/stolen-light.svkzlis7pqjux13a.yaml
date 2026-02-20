@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Stolen Light
 system:
   actions:
-    - _id: r90be1rm519usurk
+    r90be1rm519usurk:
+      _id: r90be1rm519usurk
       actionType: spellsave
       activation:
         type: full
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates (object)
         type: will
+      sort: 0
       target:
         value: transparent gem touched
   components:

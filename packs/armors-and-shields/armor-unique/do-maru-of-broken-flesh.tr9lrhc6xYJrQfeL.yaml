@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/armor/do-maru.PNG
 name: Do-Maru of Broken Flesh
 system:
   actions:
-    - _id: pPsZlJ0W9Zrs2Zrx
+    pPsZlJ0W9Zrs2Zrx:
+      _id: pPsZlJ0W9Zrs2Zrx
       actionType: heal
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
   armor:
     acp: 4
     dex: 4

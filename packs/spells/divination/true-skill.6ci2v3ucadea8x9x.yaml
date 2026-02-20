@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: True Skill
 system:
   actions:
-    - _id: ozriwllh0fsyxcld
+    ozriwllh0fsyxcld:
+      _id: ozriwllh0fsyxcld
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

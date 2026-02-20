@@ -7,7 +7,8 @@ name: Strategy
 system:
   abilityType: ex
   actions:
-    - _id: weuxlh65m2e12jy3
+    weuxlh65m2e12jy3:
+      _id: weuxlh65m2e12jy3
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: allies within range
   associations:

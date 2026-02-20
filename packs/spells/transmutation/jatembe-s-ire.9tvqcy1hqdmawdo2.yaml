@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Jatembe's Ire
 system:
   actions:
-    - _id: 80uwgwnkq0s2xvfy
+    80uwgwnkq0s2xvfy:
+      _id: 80uwgwnkq0s2xvfy
       activation:
         type: standard
         unchained:
@@ -25,6 +26,7 @@ system:
       name: Use
       range:
         units: medium
+      sort: 0
   components:
     material: true
     somatic: true

@@ -8,7 +8,21 @@ name: Earthmeld
 system:
   abilityType: sp
   actions:
-    - _id: iq1wr7p3geasvia1
+    iAw6A0vfkiwkIQkh:
+      _id: iAw6A0vfkiwkIQkh
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: seeText
+      name: Until burn is removed
+      sort: 100000
+      target:
+        value: one willing ally
+    iq1wr7p3geasvia1:
+      _id: iq1wr7p3geasvia1
       activation:
         type: standard
         unchained:
@@ -18,21 +32,11 @@ system:
         units: minute
         value: 10 * @class.level
       name: Minutes
+      sort: 0
       target:
         value: one willing ally
       uses:
         cost: '0'
-    - _id: iAw6A0vfkiwkIQkh
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      duration:
-        units: seeText
-      name: Until burn is removed
-      target:
-        value: one willing ally
   associations:
     classes:
       - Kineticist

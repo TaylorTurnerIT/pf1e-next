@@ -7,7 +7,8 @@ img: icons/commodities/metal/clasp-steel-green.webp
 name: Armor Truss
 system:
   actions:
-    - _id: TyWcWHnWr1t1UmSj
+    TyWcWHnWr1t1UmSj:
+      _id: TyWcWHnWr1t1UmSj
       activation:
         cost: 15
         type: minute
@@ -17,6 +18,7 @@ system:
       duration:
         units: inst
       name: Prepare armor
+      sort: 0
   description:
     value: >-
       <p>This collection of flexible strips of wood, durable shims, and thin

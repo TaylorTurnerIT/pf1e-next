@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Improve Trap
 system:
   actions:
-    - _id: elqx5df45dvmc253
+    elqx5df45dvmc253:
+      _id: elqx5df45dvmc253
       actionType: spellsave
       activation:
         type: minute
@@ -21,6 +22,7 @@ system:
       save:
         description: Will negates (object)
         type: will
+      sort: 0
       target:
         value: one trap
   components:

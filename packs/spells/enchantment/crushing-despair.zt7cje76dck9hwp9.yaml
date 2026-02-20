@@ -7,7 +7,8 @@ img: icons/magic/control/fear-fright-white.webp
 name: Crushing Despair
 system:
   actions:
-    - _id: 4e2smak9r3n0unzz
+    4e2smak9r3n0unzz:
+      _id: 4e2smak9r3n0unzz
       actionType: spellsave
       activation:
         type: standard
@@ -32,6 +33,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
   components:
     somatic: true
     verbal: true

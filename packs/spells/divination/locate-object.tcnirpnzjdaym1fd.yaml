@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Locate Object
 system:
   actions:
-    - _id: 55vfe4bpstpswm1s
+    55vfe4bpstpswm1s:
+      _id: 55vfe4bpstpswm1s
       activation:
         type: standard
         unchained:
@@ -23,6 +24,7 @@ system:
       name: Use
       range:
         units: long
+      sort: 0
   components:
     divineFocus: 3
     focus: true

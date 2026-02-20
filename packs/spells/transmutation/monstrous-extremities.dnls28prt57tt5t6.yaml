@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Monstrous Extremities
 system:
   actions:
-    - _id: nwsocskcya8wv3w4
+    nwsocskcya8wv3w4:
+      _id: nwsocskcya8wv3w4
       actionType: spellsave
       activation:
         type: minute
@@ -22,6 +23,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: creature touched
   components:

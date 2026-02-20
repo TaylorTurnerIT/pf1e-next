@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Glimpse of the Akashic
 system:
   actions:
-    - _id: pjfxt3jldvcz7bju
+    pjfxt3jldvcz7bju:
+      _id: pjfxt3jldvcz7bju
       activation:
         type: full
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

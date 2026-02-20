@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Sanctify Weapons
 system:
   actions:
-    - _id: 77cd6cah5ydri6zn
+    77cd6cah5ydri6zn:
+      _id: 77cd6cah5ydri6zn
       actionType: spellsave
       activation:
         type: standard
@@ -29,6 +30,7 @@ system:
         description: Will negates (object)
         harmless: true
         type: will
+      sort: 0
   components:
     divineFocus: 1
     somatic: true

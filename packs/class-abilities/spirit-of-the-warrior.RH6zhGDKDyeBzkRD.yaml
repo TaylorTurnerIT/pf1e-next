@@ -7,7 +7,8 @@ name: Spirit of the Warrior
 system:
   abilityType: su
   actions:
-    - _id: o8kzb7agiwst406v
+    o8kzb7agiwst406v:
+      _id: o8kzb7agiwst406v
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

@@ -7,22 +7,8 @@ img: icons/equipment/neck/amulet-engraved-wood-red.webp
 name: Terra-Cotta Talisman, Horse
 system:
   actions:
-    - _id: h9BViUJ7uUCiQKHX
-      activation:
-        type: immediate
-        unchained:
-          type: reaction
-      duration:
-        units: inst
-      name: Reroll Attack
-      range:
-        units: personal
-      uses:
-        self:
-          maxFormula: '1'
-          per: day
-          value: 1
-    - _id: SomjfOlQ6G6bLb5z
+    SomjfOlQ6G6bLb5z:
+      _id: SomjfOlQ6G6bLb5z
       activation:
         type: standard
         unchained:
@@ -33,6 +19,24 @@ system:
         value: '4'
       img: icons/magic/fire/elemental-creature-horse.webp
       name: Summon Phantom Steed
+      sort: 100000
+      uses:
+        self:
+          maxFormula: '1'
+          per: day
+          value: 1
+    h9BViUJ7uUCiQKHX:
+      _id: h9BViUJ7uUCiQKHX
+      activation:
+        type: immediate
+        unchained:
+          type: reaction
+      duration:
+        units: inst
+      name: Reroll Attack
+      range:
+        units: personal
+      sort: 0
       uses:
         self:
           maxFormula: '1'

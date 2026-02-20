@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Defile Armor
 system:
   actions:
-    - _id: 6s820csar73pf7a8
+    6s820csar73pf7a8:
+      _id: 6s820csar73pf7a8
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates (object)
         harmless: true
         type: will
+      sort: 0
       target:
         value: armor touched
   components:

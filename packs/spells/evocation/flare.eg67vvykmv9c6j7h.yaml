@@ -7,7 +7,8 @@ img: icons/magic/light/explosion-star-glow-yellow.webp
 name: Flare
 system:
   actions:
-    - _id: 0vecyskxe8y0agil
+    0vecyskxe8y0agil:
+      _id: 0vecyskxe8y0agil
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
   components:
     verbal: true
   description:

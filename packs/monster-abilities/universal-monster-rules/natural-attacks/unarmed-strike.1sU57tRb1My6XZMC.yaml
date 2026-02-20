@@ -7,7 +7,8 @@ img: icons/skills/melee/unarmed-punch-fist.webp
 name: Unarmed Strike
 system:
   actions:
-    - _id: h1prw1ahiomk0bs5
+    h1prw1ahiomk0bs5:
+      _id: h1prw1ahiomk0bs5
       ability:
         attack: str
         critMult: 2
@@ -28,6 +29,7 @@ system:
       nonlethal: true
       range:
         units: melee
+      sort: 0
       tag: unarmedStrike
   baseTypes:
     - Unarmed Strike

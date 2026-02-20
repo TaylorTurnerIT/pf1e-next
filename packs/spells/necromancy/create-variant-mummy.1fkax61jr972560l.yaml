@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Create Variant Mummy
 system:
   actions:
-    - _id: g32jxsin1rnrf28u
+    g32jxsin1rnrf28u:
+      _id: g32jxsin1rnrf28u
       activation:
         type: hour
         unchained:
@@ -17,6 +18,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: 1 corpse steeped in a peat bog for at least 24 hours
   components:

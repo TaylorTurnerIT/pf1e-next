@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Umbral Infusion, Mass
 system:
   actions:
-    - _id: n2qsnvfpw0crkp61
+    n2qsnvfpw0crkp61:
+      _id: n2qsnvfpw0crkp61
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: >-
           one mindless undead creature/level, no two of which can be more than

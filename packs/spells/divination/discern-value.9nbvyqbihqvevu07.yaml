@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Discern Value
 system:
   actions:
-    - _id: y0myzai5szod924s
+    y0myzai5szod924s:
+      _id: y0myzai5szod924s
       activation:
         type: standard
         unchained:
@@ -30,6 +31,7 @@ system:
       range:
         units: ft
         value: '60'
+      sort: 0
   components:
     focus: true
     somatic: true

@@ -7,7 +7,8 @@ img: icons/weapons/clubs/club-simple-barbed-grey.webp
 name: Greatclub
 system:
   actions:
-    - _id: 4rw5tqhefkc3fotw
+    4rw5tqhefkc3fotw:
+      _id: 4rw5tqhefkc3fotw
       ability:
         attack: _default
         critMult: 2
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Greatclub
   description:

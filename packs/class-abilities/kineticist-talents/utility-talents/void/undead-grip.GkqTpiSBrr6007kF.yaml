@@ -8,7 +8,16 @@ name: Undead Grip
 system:
   abilityType: sp
   actions:
-    - _id: m0eyUV9tmjB80asv
+    NcPrYmfcT5FfNXkn:
+      _id: NcPrYmfcT5FfNXkn
+      activation:
+        type: standard
+        unchained:
+          type: nonaction
+      name: Remove Concentration
+      sort: 100000
+    m0eyUV9tmjB80asv:
+      _id: m0eyUV9tmjB80asv
       actionType: spellsave
       activation:
         type: standard
@@ -31,16 +40,11 @@ system:
         dc: 10[Base] + 3[Level] + @abilities.con.mod[Con]
         description: Will negates
         type: will
+      sort: 0
       target:
         value: creature with matching element subtype
       uses:
         cost: '0'
-    - _id: NcPrYmfcT5FfNXkn
-      activation:
-        type: standard
-        unchained:
-          type: nonaction
-      name: Remove Concentration
   associations:
     classes:
       - Kineticist

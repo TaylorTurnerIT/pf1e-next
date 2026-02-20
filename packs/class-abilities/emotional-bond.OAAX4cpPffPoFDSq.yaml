@@ -7,7 +7,8 @@ name: Emotional Bond
 system:
   abilityType: su
   actions:
-    - _id: lskfdncuyk3ukzis
+    lskfdncuyk3ukzis:
+      _id: lskfdncuyk3ukzis
       activation:
         cost: 10
         type: minute
@@ -15,6 +16,7 @@ system:
           cost: 10
           type: minute
       name: Use
+      sort: 0
       uses:
         cost: '0'
   associations:

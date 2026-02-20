@@ -7,7 +7,23 @@ name: Flight Hex
 system:
   abilityType: su
   actions:
-    - _id: RiXoIrVUA6WlTxch
+    1DDufZkGHYbBC9JY:
+      _id: 1DDufZkGHYbBC9JY
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      duration:
+        units: minute
+        value: '1'
+      name: Fly
+      sort: 200000
+      uses:
+        self:
+          maxFormula: if(gt(@class.level, 4), @class.level)
+          per: day
+    RiXoIrVUA6WlTxch:
+      _id: RiXoIrVUA6WlTxch
       activation:
         type: immediate
         unchained:
@@ -18,28 +34,18 @@ system:
       name: Feather Fall
       range:
         units: personal
-    - _id: cTmoJ8MuNtrIp1BP
+      sort: 0
+    cTmoJ8MuNtrIp1BP:
+      _id: cTmoJ8MuNtrIp1BP
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Levitate
+      sort: 100000
       uses:
         self:
           maxFormula: min(1, floor(@class.unlevel / 3))
-          per: day
-    - _id: 1DDufZkGHYbBC9JY
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      duration:
-        units: minute
-        value: '1'
-      name: Fly
-      uses:
-        self:
-          maxFormula: if(gt(@class.level, 4), @class.level)
           per: day
   associations:
     classes:

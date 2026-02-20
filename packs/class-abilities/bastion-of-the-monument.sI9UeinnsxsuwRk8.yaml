@@ -7,7 +7,8 @@ name: Bastion of the Monument
 system:
   abilityType: ex
   actions:
-    - _id: ru575h0jo8mree12
+    ru575h0jo8mree12:
+      _id: ru575h0jo8mree12
       activation:
         type: swift
         unchained:
@@ -16,6 +17,7 @@ system:
         units: round
         value: '1'
       name: Use
+      sort: 0
   associations:
     classes:
       - Cavalier

@@ -7,7 +7,8 @@ name: Touch the Spirit World
 system:
   abilityType: su
   actions:
-    - _id: yxbxuvgw1v9mr2ga
+    yxbxuvgw1v9mr2ga:
+      _id: yxbxuvgw1v9mr2ga
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: weapon touched
   associations:

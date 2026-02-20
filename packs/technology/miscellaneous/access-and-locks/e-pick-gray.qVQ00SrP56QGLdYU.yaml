@@ -7,12 +7,14 @@ img: icons/skills/trades/security-locksmith-key-gray.webp
 name: E-pick (gray)
 system:
   actions:
-    - _id: s23fywb4mkn2a1h6
+    s23fywb4mkn2a1h6:
+      _id: s23fywb4mkn2a1h6
       activation:
         type: move
         unchained:
           type: action
       name: Use
+      sort: 0
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>

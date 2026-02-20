@@ -7,7 +7,8 @@ name: Bit of Luck
 system:
   abilityType: sp
   actions:
-    - _id: xbzg0n2zpyd7hc3b
+    xbzg0n2zpyd7hc3b:
+      _id: xbzg0n2zpyd7hc3b
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
       touch: true

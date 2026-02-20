@@ -7,7 +7,8 @@ img: systems/pf1/icons/skills/ice_15.jpg
 name: Shout, Greater
 system:
   actions:
-    - _id: mz39duvbuqrvw35n
+    mz39duvbuqrvw35n:
+      _id: mz39duvbuqrvw35n
       actionType: spellsave
       activation:
         type: standard
@@ -36,7 +37,9 @@ system:
       save:
         description: Fortitude partial or Reflex negates (object); see text
         type: fort
-    - _id: pUjVh1fUYtjPaZF3
+      sort: 0
+    pUjVh1fUYtjPaZF3:
+      _id: pUjVh1fUYtjPaZF3
       actionType: spellsave
       activation:
         type: standard
@@ -65,6 +68,7 @@ system:
       save:
         description: Fortitude partial or Reflex negates (object); see text
         type: ref
+      sort: 100000
   components:
     focus: true
     somatic: true

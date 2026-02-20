@@ -7,7 +7,8 @@ name: Poison Lore
 system:
   abilityType: ex
   actions:
-    - _id: C1h5azMC12yBZJP9
+    C1h5azMC12yBZJP9:
+      _id: C1h5azMC12yBZJP9
       activation:
         type: minute
         unchained:
@@ -15,9 +16,11 @@ system:
       duration:
         units: inst
       name: Identify poison
+      sort: 0
       target:
         value: Any natural or magical poison
-    - _id: dJdPwIpn5B5C268n
+    dJdPwIpn5B5C268n:
+      _id: dJdPwIpn5B5C268n
       activation:
         type: minute
         unchained:
@@ -25,6 +28,7 @@ system:
       duration:
         units: inst
       name: Neutralize poison
+      sort: 100000
       target:
         value: Any natural or magical poison
   associations:

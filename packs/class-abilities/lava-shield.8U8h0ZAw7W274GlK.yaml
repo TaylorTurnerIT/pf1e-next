@@ -7,7 +7,8 @@ name: Lava Shield
 system:
   abilityType: su
   actions:
-    - _id: hS3uDVHgQj4YpTuP
+    hS3uDVHgQj4YpTuP:
+      _id: hS3uDVHgQj4YpTuP
       activation:
         type: standard
         unchained:
@@ -17,6 +18,7 @@ system:
         units: round
         value: '1'
       name: Use
+      sort: 0
       target:
         value: One edge of your space
   associations:

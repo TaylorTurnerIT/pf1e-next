@@ -7,7 +7,8 @@ img: icons/tools/laboratory/mortar-liquid-pink.webp
 name: Soothe
 system:
   actions:
-    - _id: MaN0qxRnWuMJ2tgf
+    MaN0qxRnWuMJ2tgf:
+      _id: MaN0qxRnWuMJ2tgf
       activation:
         type: standard
         unchained:
@@ -16,6 +17,7 @@ system:
       name: Use
       range:
         units: melee
+      sort: 0
   description:
     value: >-
       <table><thead><tr><th colspan="2">Type contact</th><th

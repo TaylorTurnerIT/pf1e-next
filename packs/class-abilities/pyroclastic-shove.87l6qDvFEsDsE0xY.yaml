@@ -7,7 +7,8 @@ name: Pyroclastic Shove
 system:
   abilityType: su
   actions:
-    - _id: esqbazwo6emjg1t5
+    esqbazwo6emjg1t5:
+      _id: esqbazwo6emjg1t5
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: one creature
   associations:

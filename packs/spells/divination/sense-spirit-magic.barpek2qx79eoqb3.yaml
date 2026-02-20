@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Sense Spirit Magic
 system:
   actions:
-    - _id: khml624f9ebul6d8
+    khml624f9ebul6d8:
+      _id: khml624f9ebul6d8
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

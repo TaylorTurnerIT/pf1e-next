@@ -7,12 +7,14 @@ name: Cooperative Defense
 system:
   abilityType: su
   actions:
-    - _id: EWX575qPm4wkmlUH
+    EWX575qPm4wkmlUH:
+      _id: EWX575qPm4wkmlUH
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Use
+      sort: 0
   associations:
     classes:
       - Wizard

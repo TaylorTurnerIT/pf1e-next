@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Cloak of Shade
 system:
   actions:
-    - _id: d91jfpyhl1f5wpbi
+    d91jfpyhl1f5wpbi:
+      _id: d91jfpyhl1f5wpbi
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: one creature per level
   components:

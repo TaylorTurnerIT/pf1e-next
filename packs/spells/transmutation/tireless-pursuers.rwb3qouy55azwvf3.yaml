@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Tireless Pursuers
 system:
   actions:
-    - _id: unh2kcsa5xo0o3ih
+    unh2kcsa5xo0o3ih:
+      _id: unh2kcsa5xo0o3ih
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         description: Fortitude negates
         harmless: true
         type: fort
+      sort: 0
       target:
         value: you plus one touched creature/3 levels
   components:

@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Anchored Step
 system:
   actions:
-    - _id: ogmusnxqtj1x2nwo
+    ogmusnxqtj1x2nwo:
+      _id: ogmusnxqtj1x2nwo
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

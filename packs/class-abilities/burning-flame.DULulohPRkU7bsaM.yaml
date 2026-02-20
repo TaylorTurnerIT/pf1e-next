@@ -7,7 +7,8 @@ name: Burning Flame
 system:
   abilityType: su
   actions:
-    - _id: n606k5ocednkxul4
+    n606k5ocednkxul4:
+      _id: n606k5ocednkxul4
       actionType: spellsave
       activation:
         type: standard
@@ -34,6 +35,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex half and negates catching fire
         type: ref
+      sort: 0
       target:
         value: Creatures in the area
       uses:

@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Gravity Sphere
 system:
   actions:
-    - _id: k8n3k3b15n8aip87
+    k8n3k3b15n8aip87:
+      _id: k8n3k3b15n8aip87
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         units: medium
       save:
         description: none (see text)
+      sort: 0
   components:
     material: true
     somatic: true

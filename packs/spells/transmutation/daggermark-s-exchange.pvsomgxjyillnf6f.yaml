@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Daggermark's Exchange
 system:
   actions:
-    - _id: du43ktg5gitvav52
+    du43ktg5gitvav52:
+      _id: du43ktg5gitvav52
       activation:
         type: standard
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

@@ -7,12 +7,14 @@ name: Unrivaled Focus
 system:
   abilityType: su
   actions:
-    - _id: 69oka8v1nkq1sub4
+    69oka8v1nkq1sub4:
+      _id: 69oka8v1nkq1sub4
       activation:
         type: special
         unchained:
           type: special
       name: Use
+      sort: 0
   associations:
     classes:
       - Psychic

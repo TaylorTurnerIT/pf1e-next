@@ -7,7 +7,8 @@ name: Beast of Ill-Omen
 system:
   abilityType: su
   actions:
-    - _id: px5cytvrfurb8gpy
+    px5cytvrfurb8gpy:
+      _id: px5cytvrfurb8gpy
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       range:
         units: ft
         value: '60'
+      sort: 0
       target:
         value: familiar
   associations:

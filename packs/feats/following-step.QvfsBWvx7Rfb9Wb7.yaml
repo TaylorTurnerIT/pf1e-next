@@ -6,7 +6,8 @@ img: icons/skills/movement/figure-running-gray.webp
 name: Following Step
 system:
   actions:
-    - _id: YJjouffOlEO5MZuR
+    YJjouffOlEO5MZuR:
+      _id: YJjouffOlEO5MZuR
       activation:
         type: immediate
         unchained:
@@ -17,6 +18,7 @@ system:
       range:
         units: ft
         value: '10'
+      sort: 0
   description:
     summary: Move up to 10 feet as an immediate action
     value: >-

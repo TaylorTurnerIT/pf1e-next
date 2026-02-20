@@ -7,7 +7,8 @@ name: Dehydrating Touch
 system:
   abilityType: sp
   actions:
-    - _id: j9qlzf6pzzhx6g6s
+    j9qlzf6pzzhx6g6s:
+      _id: j9qlzf6pzzhx6g6s
       ability:
         critMult: 2
         critRange: 20
@@ -27,6 +28,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
       touch: true

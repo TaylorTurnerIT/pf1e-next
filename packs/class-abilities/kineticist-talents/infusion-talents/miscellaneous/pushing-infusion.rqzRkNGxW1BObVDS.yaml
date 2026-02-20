@@ -8,18 +8,8 @@ name: Pushing Infusion
 system:
   abilityType: su
   actions:
-    - _id: LIv59ev6Xo3fAyGM
-      ability:
-        attack: con
-        critMult: 2
-        critRange: 20
-      actionType: mcman
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      name: Melee
-    - _id: ErUeOySBbq9org5u
+    ErUeOySBbq9org5u:
+      _id: ErUeOySBbq9org5u
       ability:
         attack: con
         critMult: 2
@@ -30,6 +20,20 @@ system:
         unchained:
           type: nonaction
       name: Ranged
+      sort: 100000
+    LIv59ev6Xo3fAyGM:
+      _id: LIv59ev6Xo3fAyGM
+      ability:
+        attack: con
+        critMult: 2
+        critRange: 20
+      actionType: mcman
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Melee
+      sort: 0
   associations:
     classes:
       - Kineticist

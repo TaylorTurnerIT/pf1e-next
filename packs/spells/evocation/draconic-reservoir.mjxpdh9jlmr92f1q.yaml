@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Draconic Reservoir
 system:
   actions:
-    - _id: dpponqnf2drcl326
+    dpponqnf2drcl326:
+      _id: dpponqnf2drcl326
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Fortitude negates
         harmless: true
         type: fort
+      sort: 0
       target:
         value: creature touched
   components:

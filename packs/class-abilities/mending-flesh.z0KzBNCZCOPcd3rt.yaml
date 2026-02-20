@@ -7,7 +7,8 @@ name: Mending Flesh
 system:
   abilityType: su
   actions:
-    - _id: 322r6y70moufx2lq
+    322r6y70moufx2lq:
+      _id: 322r6y70moufx2lq
       activation:
         type: standard
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
       touch: true

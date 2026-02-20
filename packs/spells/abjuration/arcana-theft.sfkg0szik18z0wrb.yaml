@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Arcana Theft
 system:
   actions:
-    - _id: bfty1e3qt2c72gwy
+    bfty1e3qt2c72gwy:
+      _id: bfty1e3qt2c72gwy
       activation:
         type: standard
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
   components:

@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Unlife Current
 system:
   actions:
-    - _id: s05h1cgkrhthc83o
+    s05h1cgkrhthc83o:
+      _id: s05h1cgkrhthc83o
       actionType: heal
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will half
         type: will
+      sort: 0
   components:
     divineFocus: 1
     somatic: true

@@ -7,7 +7,8 @@ img: icons/weapons/polearms/glaive-simple.webp
 name: Rhomphaia
 system:
   actions:
-    - _id: jfjzfkyqumccnrx9
+    jfjzfkyqumccnrx9:
+      _id: jfjzfkyqumccnrx9
       ability:
         attack: _default
         critMult: 3
@@ -32,6 +33,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Rhomphaia
   description:

@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/falchion.PNG
 name: Falchion
 system:
   actions:
-    - _id: gntaanu0qgah9nhj
+    gntaanu0qgah9nhj:
+      _id: gntaanu0qgah9nhj
       ability:
         attack: _default
         critMult: 2
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Falchion
   description:

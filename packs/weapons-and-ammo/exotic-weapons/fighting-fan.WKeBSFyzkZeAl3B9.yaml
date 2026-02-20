@@ -7,7 +7,8 @@ img: icons/weapons/fist/glove-spiked.webp
 name: Fighting Fan
 system:
   actions:
-    - _id: jy7qxtnwj4yses5n
+    jy7qxtnwj4yses5n:
+      _id: jy7qxtnwj4yses5n
       ability:
         attack: _default
         critMult: 3
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Fighting Fan
   description:

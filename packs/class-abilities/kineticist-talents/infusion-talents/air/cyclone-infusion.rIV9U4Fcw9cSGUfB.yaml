@@ -7,7 +7,8 @@ img: systems/pf1/icons/spells/wind-sky-3.jpg
 name: Cyclone Infusion
 system:
   actions:
-    - _id: adrdkjbmtrqbvwd4
+    adrdkjbmtrqbvwd4:
+      _id: adrdkjbmtrqbvwd4
       actionType: save
       activation:
         type: nonaction
@@ -25,6 +26,7 @@ system:
         dc: 10[Base] + 4[Level] + @abilities.dex.mod[Dex]
         description: Reflex half
         type: ref
+      sort: 0
   associations:
     classes:
       - Kineticist

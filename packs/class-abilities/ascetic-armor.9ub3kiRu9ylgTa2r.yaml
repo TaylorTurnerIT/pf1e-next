@@ -7,7 +7,8 @@ name: Ascetic Armor
 system:
   abilityType: su
   actions:
-    - _id: djqvmj0e8mw7osmg
+    djqvmj0e8mw7osmg:
+      _id: djqvmj0e8mw7osmg
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

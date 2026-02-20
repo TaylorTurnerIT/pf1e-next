@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Rune of Ruin
 system:
   actions:
-    - _id: mglh2yshgr702p6o
+    mglh2yshgr702p6o:
+      _id: mglh2yshgr702p6o
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Fortitude negates (object)
         type: fort
+      sort: 0
       target:
         value: 1 object
   components:

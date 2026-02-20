@@ -8,7 +8,8 @@ name: Horrifying Ooze
 system:
   abilityType: su
   actions:
-    - _id: OQyDmHjW7Ou1plnz
+    OQyDmHjW7Ou1plnz:
+      _id: OQyDmHjW7Ou1plnz
       actionType: save
       activation:
         type: nonaction
@@ -19,6 +20,7 @@ system:
         dc: 10 + floor(@attributes.hd.total / 2) + @abilities.cha.mod
         description: Will negates
         type: will
+      sort: 0
   description:
     value: >-
       <p>Any creature struck by an ectoplasmic creature's slam attack must

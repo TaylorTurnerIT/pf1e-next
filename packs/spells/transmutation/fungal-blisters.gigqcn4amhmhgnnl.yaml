@@ -7,23 +7,8 @@ img: icons/magic/death/blood-corruption-vomit-red.webp
 name: Fungal Blisters
 system:
   actions:
-    - _id: pg48uo92mh9x5ch3
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      duration:
-        units: spec
-        value: 1 minute/level or until discharged (see text)
-      effect: Creates [[(floor(@cl / 2))d2 + floor(@cl / 2)]]
-      img: icons/magic/defensive/armor-stone-skin.webp
-      name: Use
-      range:
-        units: personal
-      target:
-        value: you
-    - _id: aXgxNdpBfTr4QcQo
+    aXgxNdpBfTr4QcQo:
+      _id: aXgxNdpBfTr4QcQo
       activation:
         type: nonaction
         unchained:
@@ -45,11 +30,30 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 100000
       uses:
         cost: '0'
         self:
           per: charges
         spellPointCost: '0'
+    pg48uo92mh9x5ch3:
+      _id: pg48uo92mh9x5ch3
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: spec
+        value: 1 minute/level or until discharged (see text)
+      effect: Creates [[(floor(@cl / 2))d2 + floor(@cl / 2)]]
+      img: icons/magic/defensive/armor-stone-skin.webp
+      name: Use
+      range:
+        units: personal
+      sort: 0
+      target:
+        value: you
   components:
     somatic: true
     verbal: true

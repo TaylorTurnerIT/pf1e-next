@@ -7,7 +7,8 @@ name: Blast Rune (Blessing)
 system:
   abilityType: su
   actions:
-    - _id: ky7zz869hzl17efx
+    ky7zz869hzl17efx:
+      _id: ky7zz869hzl17efx
       activation:
         type: standard
         unchained:
@@ -17,6 +18,7 @@ system:
         units: round
         value: '@class.level'
       name: Use
+      sort: 0
   associations:
     classes:
       - Warpriest

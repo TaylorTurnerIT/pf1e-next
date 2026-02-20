@@ -7,7 +7,8 @@ img: icons/magic/life/cross-explosion-burst-green.webp
 name: Neutralize Poison
 system:
   actions:
-    - _id: 9tesjpevzvg876ii
+    9tesjpevzvg876ii:
+      _id: 9tesjpevzvg876ii
       ability:
         attack: _default
         critMult: 2
@@ -29,10 +30,9 @@ system:
         description: Will negates (object)
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature or object of up to 1 cu. ft./level touched
-      targets:
-        limit: '1'
       touch: true
   clCheck: true
   components:

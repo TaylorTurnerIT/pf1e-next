@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Eldritch Conduit, Greater
 system:
   actions:
-    - _id: wb2zq6qh7kjvbrf3
+    wb2zq6qh7kjvbrf3:
+      _id: wb2zq6qh7kjvbrf3
       actionType: spellsave
       activation:
         type: standard
@@ -27,6 +28,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
   components:
     material: true
     somatic: true

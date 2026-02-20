@@ -7,12 +7,14 @@ name: Challenge (SAM)
 system:
   abilityType: ex
   actions:
-    - _id: y1p2lxmjey8oj25x
+    y1p2lxmjey8oj25x:
+      _id: y1p2lxmjey8oj25x
       activation:
         type: swift
         unchained:
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Samurai

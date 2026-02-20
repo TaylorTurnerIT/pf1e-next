@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Karmic Blessing
 system:
   actions:
-    - _id: zgofhls5kqew2bqx
+    zgofhls5kqew2bqx:
+      _id: zgofhls5kqew2bqx
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature touched
   components:

@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Alter Musical Instrument
 system:
   actions:
-    - _id: ndy2gvjdhneupvk5
+    ndy2gvjdhneupvk5:
+      _id: ndy2gvjdhneupvk5
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Fortitude negates (object)
         type: fort
+      sort: 0
       target:
         value: one musical instrument
   components:

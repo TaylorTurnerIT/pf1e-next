@@ -7,7 +7,8 @@ name: Witch's Bounty
 system:
   abilityType: su
   actions:
-    - _id: Ib1GDJfa8Q0wrmpP
+    Ib1GDJfa8Q0wrmpP:
+      _id: Ib1GDJfa8Q0wrmpP
       activation:
         type: hour
         unchained:
@@ -18,6 +19,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: one plant
   associations:

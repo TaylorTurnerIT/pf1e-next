@@ -18,15 +18,18 @@ system:
       name: Torch
       system:
         actions:
-          - _id: 7IkvstJGhp2Kfl21
+          7IkvstJGhp2Kfl21:
+            _id: 7IkvstJGhp2Kfl21
             activation:
               type: full
               unchained:
                 cost: 3
                 type: action
             name: Enlight (using flint and steal)
+            sort: 0
             tag: ignite
-          - _id: KNOoanyFVJlRjrdg
+          KNOoanyFVJlRjrdg:
+            _id: KNOoanyFVJlRjrdg
             ability:
               attack: str
               damage: str
@@ -48,14 +51,17 @@ system:
             extraAttacks:
               type: standard
             name: Attack
+            sort: 100000
             uses:
               cost: '0'
-          - _id: shc8HOmsOaDPbFKX
+          shc8HOmsOaDPbFKX:
+            _id: shc8HOmsOaDPbFKX
             activation:
               type: nonaction
               unchained:
                 type: nonaction
             name: Extinguish
+            sort: 200000
             tag: extinguish
         description:
           value: >-
@@ -202,12 +208,14 @@ system:
       name: Trail Rations
       system:
         actions:
-          - _id: VdYbDgVtRRoWmGoA
+          VdYbDgVtRRoWmGoA:
+            _id: VdYbDgVtRRoWmGoA
             activation:
               type: nonaction
               unchained:
                 type: nonaction
             name: Use
+            sort: 0
         description:
           value: >-
             <p>The listed price is for a day's worth of food. This bland food is
@@ -240,12 +248,14 @@ system:
       name: Soap
       system:
         actions:
-          - _id: ootoocddr3l2eoat
+          ootoocddr3l2eoat:
+            _id: ootoocddr3l2eoat
             activation:
               type: special
               unchained:
                 type: special
             name: Use
+            sort: 0
         description:
           value: >-
             <p>You can use this thick block of soap to scrub clothes, pots,

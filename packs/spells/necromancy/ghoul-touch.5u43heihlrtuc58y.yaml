@@ -7,7 +7,8 @@ img: icons/magic/death/hand-withered-gray.webp
 name: Ghoul Touch
 system:
   actions:
-    - _id: epkz0s26kaa5vs2r
+    epkz0s26kaa5vs2r:
+      _id: epkz0s26kaa5vs2r
       ability:
         attack: str
         critMult: 2
@@ -31,6 +32,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: living humanoid touched
       touch: true

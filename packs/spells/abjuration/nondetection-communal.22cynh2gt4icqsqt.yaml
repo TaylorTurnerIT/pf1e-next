@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Nondetection, Communal
 system:
   actions:
-    - _id: qewxolvtpbp9hogz
+    qewxolvtpbp9hogz:
+      _id: qewxolvtpbp9hogz
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates (object)
         harmless: true
         type: will
+      sort: 0
       target:
         value: creatures or objects touched
   components:

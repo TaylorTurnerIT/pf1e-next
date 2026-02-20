@@ -7,7 +7,8 @@ img: icons/weapons/guns/gun-double-barrel.webp
 name: Double-Barreled Pistol
 system:
   actions:
-    - _id: ezwf4zg3d8lg04co
+    ezwf4zg3d8lg04co:
+      _id: ezwf4zg3d8lg04co
       ability:
         attack: _default
         critMult: 4
@@ -43,6 +44,7 @@ system:
         maxIncrements: 10
         units: ft
         value: '20'
+      sort: 0
   ammo:
     capacity: 2
     explode: 5

@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/nunchaku.png
 name: Dragonmaw Nunchaku
 system:
   actions:
-    - _id: H3Br6Ql2wGcf8Mf5
+    H3Br6Ql2wGcf8Mf5:
+      _id: H3Br6Ql2wGcf8Mf5
       ability:
         attack: _default
         critMult: 2
@@ -31,7 +32,9 @@ system:
       range:
         units: melee
         value: '0'
-    - _id: Ydv3ORa4TqQKdYhp
+      sort: 0
+    Ydv3ORa4TqQKdYhp:
+      _id: Ydv3ORa4TqQKdYhp
       actionType: spellsave
       activation:
         type: free
@@ -55,6 +58,7 @@ system:
         dc: '16'
         description: Will negates
         type: will
+      sort: 100000
       target:
         value: One creature
       uses:
@@ -62,7 +66,8 @@ system:
           maxFormula: '1'
           per: day
           value: 1
-    - _id: neM4x03TN7Y8rsyd
+    neM4x03TN7Y8rsyd:
+      _id: neM4x03TN7Y8rsyd
       actionType: spellsave
       activation:
         type: standard
@@ -92,6 +97,7 @@ system:
         dc: '19'
         description: Reflex half or Reflex negates; see text
         type: ref
+      sort: 200000
       uses:
         self:
           maxFormula: '1'

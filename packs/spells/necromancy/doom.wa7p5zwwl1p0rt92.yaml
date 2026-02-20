@@ -7,7 +7,8 @@ img: icons/magic/control/fear-fright-monster-grin-green.webp
 name: Doom
 system:
   actions:
-    - _id: p9hvunobc7ef6g39
+    p9hvunobc7ef6g39:
+      _id: p9hvunobc7ef6g39
       actionType: spellsave
       activation:
         type: standard
@@ -23,10 +24,9 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one living creature
-      targets:
-        limit: '1'
   components:
     divineFocus: 1
     somatic: true

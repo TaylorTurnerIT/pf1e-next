@@ -7,12 +7,14 @@ name: Consume Spells
 system:
   abilityType: su
   actions:
-    - _id: 67gploqt7fmpf4uh
+    67gploqt7fmpf4uh:
+      _id: 67gploqt7fmpf4uh
       activation:
         type: move
         unchained:
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Arcanist

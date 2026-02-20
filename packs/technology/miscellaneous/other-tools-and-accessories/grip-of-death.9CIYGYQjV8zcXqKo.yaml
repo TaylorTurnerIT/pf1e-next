@@ -7,7 +7,8 @@ img: icons/weapons/wands/wand-carved-stone-shard.webp
 name: Grip of death
 system:
   actions:
-    - _id: 29jtp3s2m3yzmkdt
+    29jtp3s2m3yzmkdt:
+      _id: 29jtp3s2m3yzmkdt
       ability:
         critMult: 2
         critRange: 20
@@ -31,6 +32,7 @@ system:
       range:
         units: ft
         value: '400'
+      sort: 0
   aura:
     custom: true
     school: Necromancy and Transmutation

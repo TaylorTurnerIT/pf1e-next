@@ -7,7 +7,8 @@ name: Terrifying Howl (UC)
 system:
   abilityType: ex
   actions:
-    - _id: ez51ufw2va93gpug
+    ez51ufw2va93gpug:
+      _id: ez51ufw2va93gpug
       actionType: save
       activation:
         type: standard
@@ -26,6 +27,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.str.mod
         description: Will negates
         type: will
+      sort: 0
       target:
         value: foes
       uses:

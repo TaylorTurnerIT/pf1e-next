@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Drench
 system:
   actions:
-    - _id: q55ykd6xrmidb1gf
+    q55ykd6xrmidb1gf:
+      _id: q55ykd6xrmidb1gf
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Reflex negates (object)
         type: ref
+      sort: 0
       target:
         value: one creature or object of size Large or smaller
   components:

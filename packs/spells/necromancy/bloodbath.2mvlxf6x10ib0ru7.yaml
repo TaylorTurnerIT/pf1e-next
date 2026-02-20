@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Bloodbath
 system:
   actions:
-    - _id: o1mjwx2gr9eigvz4
+    o1mjwx2gr9eigvz4:
+      _id: o1mjwx2gr9eigvz4
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: >-
           up to one living creature/level, no two of which can be more than 30

@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Suppress Charms and Compulsions
 system:
   actions:
-    - _id: pmlggiozdprxpkrw
+    pmlggiozdprxpkrw:
+      _id: pmlggiozdprxpkrw
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: >-
           one creature plus one additional creature per 4 levels, no two of

@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Depilate
 system:
   actions:
-    - _id: ent4jh10y9u4lmv6
+    ent4jh10y9u4lmv6:
+      _id: ent4jh10y9u4lmv6
       actionType: spellsave
       activation:
         type: round
@@ -22,6 +23,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature with hair or fur
   components:

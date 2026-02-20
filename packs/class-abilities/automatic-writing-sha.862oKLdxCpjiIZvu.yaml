@@ -7,7 +7,8 @@ name: Automatic Writing (SHA)
 system:
   abilityType: su
   actions:
-    - _id: i3qo71scpuik49de
+    i3qo71scpuik49de:
+      _id: i3qo71scpuik49de
       activation:
         cost: 10
         type: minute
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Flashfire
 system:
   actions:
-    - _id: w68451ed64494kn6
+    w68451ed64494kn6:
+      _id: w68451ed64494kn6
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Reflex negates (object) and Fortitude negates
         type: ref
+      sort: 0
   components:
     somatic: true
     verbal: true

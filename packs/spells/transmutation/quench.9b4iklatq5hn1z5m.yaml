@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Quench
 system:
   actions:
-    - _id: xlfcnwwsp4dt1rii
+    xlfcnwwsp4dt1rii:
+      _id: xlfcnwwsp4dt1rii
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: none or Will negates (object)
         type: will
+      sort: 0
       target:
         value: one fire-based magic item
   components:

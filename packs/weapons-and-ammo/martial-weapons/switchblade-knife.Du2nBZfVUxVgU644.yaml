@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/knife-switchblade.png
 name: Switchblade Knife
 system:
   actions:
-    - _id: ygidw49wvm5hhlm8
+    ygidw49wvm5hhlm8:
+      _id: ygidw49wvm5hhlm8
       ability:
         attack: _default
         critMult: 2
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '10'
+      sort: 0
   baseTypes:
     - Dagger
   description:

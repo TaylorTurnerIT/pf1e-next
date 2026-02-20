@@ -6,12 +6,14 @@ img: systems/pf1/icons/spells/slice-spirit-3.jpg
 name: Divine Energy
 system:
   actions:
-    - _id: 96lxybak17cmvunh
+    96lxybak17cmvunh:
+      _id: 96lxybak17cmvunh
       activation:
         type: special
         unchained:
           type: special
       name: Use
+      sort: 0
   associations:
     classes:
       - Psychic

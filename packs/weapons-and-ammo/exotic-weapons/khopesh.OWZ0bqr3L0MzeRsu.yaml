@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/khopesh.png
 name: Khopesh
 system:
   actions:
-    - _id: 54e47j9d2kwdbaqi
+    54e47j9d2kwdbaqi:
+      _id: 54e47j9d2kwdbaqi
       ability:
         attack: _default
         critMult: 2
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Khopesh
   description:

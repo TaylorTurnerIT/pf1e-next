@@ -7,7 +7,8 @@ name: Rage
 system:
   abilityType: ex
   actions:
-    - _id: 5bvc8dz7vtyunhph
+    5bvc8dz7vtyunhph:
+      _id: 5bvc8dz7vtyunhph
       activation:
         type: free
         unchained:
@@ -17,6 +18,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: Self
   associations:

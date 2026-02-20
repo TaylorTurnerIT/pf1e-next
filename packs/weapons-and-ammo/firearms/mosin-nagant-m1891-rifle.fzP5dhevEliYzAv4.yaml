@@ -7,7 +7,8 @@ img: icons/weapons/guns/rifle-brown.webp
 name: Mosin-Nagant M1891 Rifle
 system:
   actions:
-    - _id: b6c624f2ceuwv1kj
+    b6c624f2ceuwv1kj:
+      _id: b6c624f2ceuwv1kj
       ability:
         attack: _default
         critMult: 4
@@ -32,6 +33,7 @@ system:
         maxIncrements: 10
         units: ft
         value: '80'
+      sort: 0
   ammo:
     capacity: 5
     misfire: 1

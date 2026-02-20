@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Planar Refuge
 system:
   actions:
-    - _id: brmcpk3a6jwh4guz
+    brmcpk3a6jwh4guz:
+      _id: brmcpk3a6jwh4guz
       activation:
         type: hour
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     material: true
     somatic: true

@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Blade of Bright Victory
 system:
   actions:
-    - _id: p7vh2o59gbpf4bua
+    p7vh2o59gbpf4bua:
+      _id: p7vh2o59gbpf4bua
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: your paladin bonded weapon
   components:

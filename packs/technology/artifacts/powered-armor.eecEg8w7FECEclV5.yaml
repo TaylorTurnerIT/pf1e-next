@@ -7,130 +7,8 @@ img: icons/commodities/tech/sensor-brown.webp
 name: Powered Armor
 system:
   actions:
-    - _id: IiCAFSGAoK39T58L
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      duration:
-        units: hour
-        value: '1'
-      img: icons/commodities/tech/tube-chamber-lightning.webp
-      name: Activate
-      range:
-        units: personal
-    - _id: kFKCwWMcIHCXECHh
-      activation:
-        type: free
-        unchained:
-          type: free
-      duration:
-        units: inst
-      img: icons/commodities/tech/bulb-vacuum.webp
-      name: Deactivate
-      range:
-        units: personal
-    - _id: si1vinsoag571dxy
-      actionType: heal
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      damage:
-        parts:
-          - formula: 2d6
-            types:
-              - untyped
-      duration:
-        units: inst
-      name: Selfrepair
-      notes:
-        effect:
-          - Repairs armor
-    - _id: gBWIUHk3mblfgMRj
-      ability:
-        attack: _default
-        critMult: 2
-        critRange: 20
-      actionType: rwak
-      activation:
-        type: attack
-        unchained:
-          type: attack
-      damage:
-        parts:
-          - formula: sizeRoll(1, 8, @size)
-            types:
-              - fire
-      duration:
-        units: inst
-      extraAttacks:
-        type: standard
-      img: icons/weapons/guns/gun-purple.webp
-      name: Shot Laser Pistol
-      range:
-        maxIncrements: 10
-        units: ft
-        value: '50'
-      touch: true
-      uses:
-        perAttack: true
-    - _id: NQwphPaB6wnjVnKs
-      ability:
-        attack: _default
-        critMult: 2
-        critRange: 20
-      actionType: mwak
-      activation:
-        type: immediate
-        unchained:
-          type: reaction
-      duration:
-        units: inst
-      img: icons/weapons/wands/wand-carved-stone-shard.webp
-      name: Use Medlance
-      range:
-        units: touch
-      target:
-        value: one willing target
-      touch: true
-    - _id: IolSFaQaw3zZbXdH
-      activation:
-        type: move
-        unchained:
-          type: action
-      duration:
-        units: hour
-        value: '1'
-      img: icons/commodities/tech/sensor-yellow.webp
-      name: Use Helm Camera
-    - _id: 35yXnIOTb733fRSI
-      activation:
-        type: move
-        unchained:
-          type: action
-      duration:
-        units: hour
-        value: '1'
-      img: icons/commodities/tech/antenna-powered-purple.webp
-      name: Use Commset
-      range:
-        units: mi
-        value: '1'
-    - _id: nmDiwsfkhCOozGaD
-      activation:
-        type: move
-        unchained:
-          type: action
-      area: 60-foot cone
-      duration:
-        units: hour
-        value: '8'
-      img: icons/magic/light/circle-window-clock-blue.webp
-      name: Use Flashlight
-    - _id: 0irUN2PcDZgvE3J0
+    0irUN2PcDZgvE3J0:
+      _id: 0irUN2PcDZgvE3J0
       activation:
         type: standard
         unchained:
@@ -159,7 +37,116 @@ system:
         dc: '15'
         description: Reflex halves
         type: ref
-    - _id: hJ9NjlPTLQ2Mq0Jk
+      sort: 800000
+    35yXnIOTb733fRSI:
+      _id: 35yXnIOTb733fRSI
+      activation:
+        type: move
+        unchained:
+          type: action
+      duration:
+        units: hour
+        value: '1'
+      img: icons/commodities/tech/antenna-powered-purple.webp
+      name: Use Commset
+      range:
+        units: mi
+        value: '1'
+      sort: 600000
+    IiCAFSGAoK39T58L:
+      _id: IiCAFSGAoK39T58L
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: hour
+        value: '1'
+      img: icons/commodities/tech/tube-chamber-lightning.webp
+      name: Activate
+      range:
+        units: personal
+      sort: 0
+    IolSFaQaw3zZbXdH:
+      _id: IolSFaQaw3zZbXdH
+      activation:
+        type: move
+        unchained:
+          type: action
+      duration:
+        units: hour
+        value: '1'
+      img: icons/commodities/tech/sensor-yellow.webp
+      name: Use Helm Camera
+      sort: 500000
+    NQwphPaB6wnjVnKs:
+      _id: NQwphPaB6wnjVnKs
+      ability:
+        attack: _default
+        critMult: 2
+        critRange: 20
+      actionType: mwak
+      activation:
+        type: immediate
+        unchained:
+          type: reaction
+      duration:
+        units: inst
+      img: icons/weapons/wands/wand-carved-stone-shard.webp
+      name: Use Medlance
+      range:
+        units: touch
+      sort: 400000
+      target:
+        value: one willing target
+      touch: true
+    fKlLc83M4ORDlIAp:
+      _id: fKlLc83M4ORDlIAp
+      activation:
+        type: move
+        unchained:
+          type: action
+      duration:
+        units: hour
+        value: '1'
+      img: icons/equipment/head/goggles-leather-blue.webp
+      name: Activate Veemod Googles
+      range:
+        units: seeText
+      sort: 1100000
+    gBWIUHk3mblfgMRj:
+      _id: gBWIUHk3mblfgMRj
+      ability:
+        attack: _default
+        critMult: 2
+        critRange: 20
+      actionType: rwak
+      activation:
+        type: attack
+        unchained:
+          type: attack
+      damage:
+        parts:
+          - formula: sizeRoll(1, 8, @size)
+            types:
+              - fire
+      duration:
+        units: inst
+      extraAttacks:
+        type: standard
+      img: icons/weapons/guns/gun-purple.webp
+      name: Shot Laser Pistol
+      range:
+        maxIncrements: 10
+        units: ft
+        value: '50'
+      sort: 300000
+      touch: true
+      uses:
+        perAttack: true
+    hJ9NjlPTLQ2Mq0Jk:
+      _id: hJ9NjlPTLQ2Mq0Jk
       actionType: save
       activation:
         type: standard
@@ -180,7 +167,22 @@ system:
         dc: '15'
         description: Fortitude negates daze
         type: fort
-    - _id: kgz5cnFyhyAA35ZV
+      sort: 900000
+    kFKCwWMcIHCXECHh:
+      _id: kFKCwWMcIHCXECHh
+      activation:
+        type: free
+        unchained:
+          type: free
+      duration:
+        units: inst
+      img: icons/commodities/tech/bulb-vacuum.webp
+      name: Deactivate
+      range:
+        units: personal
+      sort: 100000
+    kgz5cnFyhyAA35ZV:
+      _id: kgz5cnFyhyAA35ZV
       activation:
         type: move
         unchained:
@@ -196,18 +198,40 @@ system:
       range:
         units: ft
         value: '120'
-    - _id: fKlLc83M4ORDlIAp
+      sort: 1000000
+    nmDiwsfkhCOozGaD:
+      _id: nmDiwsfkhCOozGaD
       activation:
         type: move
         unchained:
           type: action
+      area: 60-foot cone
       duration:
         units: hour
-        value: '1'
-      img: icons/equipment/head/goggles-leather-blue.webp
-      name: Activate Veemod Googles
-      range:
-        units: seeText
+        value: '8'
+      img: icons/magic/light/circle-window-clock-blue.webp
+      name: Use Flashlight
+      sort: 700000
+    si1vinsoag571dxy:
+      _id: si1vinsoag571dxy
+      actionType: heal
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      damage:
+        parts:
+          - formula: 2d6
+            types:
+              - untyped
+      duration:
+        units: inst
+      name: Selfrepair
+      notes:
+        effect:
+          - Repairs armor
+      sort: 200000
   armor:
     acp: 2
     dex: 4

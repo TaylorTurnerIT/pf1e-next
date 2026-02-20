@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Charge Object
 system:
   actions:
-    - _id: 90j8bouoejbt0oj9
+    90j8bouoejbt0oj9:
+      _id: 90j8bouoejbt0oj9
       actionType: spellsave
       activation:
         cost: 10
@@ -22,6 +23,7 @@ system:
         units: touch
       save:
         description: none; see text
+      sort: 0
       target:
         value: object touched
   components:

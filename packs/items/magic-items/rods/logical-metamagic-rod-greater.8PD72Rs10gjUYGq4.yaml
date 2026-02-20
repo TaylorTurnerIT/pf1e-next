@@ -7,12 +7,14 @@ img: icons/weapons/staves/staff-ornate-jeweled-blue.webp
 name: Logical Metamagic Rod, Greater
 system:
   actions:
-    - _id: aF0pa2gW4Ubn56Fn
+    aF0pa2gW4Ubn56Fn:
+      _id: aF0pa2gW4Ubn56Fn
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Use
+      sort: 0
   cl: 17
   description:
     value: >-

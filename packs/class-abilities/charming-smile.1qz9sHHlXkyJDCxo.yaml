@@ -7,7 +7,18 @@ name: Charming Smile
 system:
   abilityType: sp
   actions:
-    - _id: yvkk3kakg9jmx3zu
+    9Dmeb35hAzleeYPG:
+      _id: 9Dmeb35hAzleeYPG
+      activation:
+        type: free
+        unchained:
+          type: free
+      name: Dismiss
+      sort: 100000
+      uses:
+        cost: '0'
+    yvkk3kakg9jmx3zu:
+      _id: yvkk3kakg9jmx3zu
       activation:
         type: swift
         unchained:
@@ -35,16 +46,9 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.wis.mod
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one humanoid creature
-    - _id: 9Dmeb35hAzleeYPG
-      activation:
-        type: free
-        unchained:
-          type: free
-      name: Dismiss
-      uses:
-        cost: '0'
   associations:
     classes:
       - Cleric

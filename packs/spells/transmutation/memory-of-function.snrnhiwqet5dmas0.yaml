@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Memory of Function
 system:
   actions:
-    - _id: 9mht3hzclbtrwo9x
+    9mht3hzclbtrwo9x:
+      _id: 9mht3hzclbtrwo9x
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: object or construct touched
   components:

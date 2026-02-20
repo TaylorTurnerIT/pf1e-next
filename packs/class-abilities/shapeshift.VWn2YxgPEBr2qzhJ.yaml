@@ -7,7 +7,8 @@ name: Shapeshift
 system:
   abilityType: su
   actions:
-    - _id: 743nfmjtxn7i950v
+    743nfmjtxn7i950v:
+      _id: 743nfmjtxn7i950v
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

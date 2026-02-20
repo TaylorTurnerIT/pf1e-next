@@ -7,7 +7,8 @@ name: Power of the Fallen
 system:
   abilityType: sp
   actions:
-    - _id: cl0hafr4s9i0nhvr
+    cl0hafr4s9i0nhvr:
+      _id: cl0hafr4s9i0nhvr
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
   associations:

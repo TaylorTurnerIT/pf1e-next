@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Permanent Image
 system:
   actions:
-    - _id: 0rmijtvqmg6oa90p
+    0rmijtvqmg6oa90p:
+      _id: 0rmijtvqmg6oa90p
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
       save:
         description: Will disbelief (if interacted with)
         type: will
+      sort: 0
   components:
     focus: true
     somatic: true

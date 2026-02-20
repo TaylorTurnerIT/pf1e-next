@@ -7,12 +7,14 @@ img: icons/consumables/potions/potion-bottle-corked-white.webp
 name: Nanite canister
 system:
   actions:
-    - _id: cCzru8sy7KZ5Grc7
+    cCzru8sy7KZ5Grc7:
+      _id: cCzru8sy7KZ5Grc7
       activation:
         type: move
         unchained:
           type: action
       name: Use
+      sort: 0
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>

@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Aggravate Affliction
 system:
   actions:
-    - _id: 832ptb9kabks4r9a
+    832ptb9kabks4r9a:
+      _id: 832ptb9kabks4r9a
       actionType: spellsave
       activation:
         type: standard
@@ -21,6 +22,7 @@ system:
         units: close
       save:
         description: see text
+      sort: 0
       target:
         value: one creature
   components:

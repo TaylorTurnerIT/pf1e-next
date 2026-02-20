@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Stone Tell
 system:
   actions:
-    - _id: ru9793hb5b6um8iq
+    ru9793hb5b6um8iq:
+      _id: ru9793hb5b6um8iq
       activation:
         cost: 10
         type: minute
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

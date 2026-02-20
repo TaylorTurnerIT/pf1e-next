@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Ethereal Envelope
 system:
   actions:
-    - _id: sed9sjnn1nqn5hfz
+    sed9sjnn1nqn5hfz:
+      _id: sed9sjnn1nqn5hfz
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

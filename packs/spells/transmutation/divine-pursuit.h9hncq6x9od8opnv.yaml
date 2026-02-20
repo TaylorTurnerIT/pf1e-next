@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Divine Pursuit
 system:
   actions:
-    - _id: 958kb3tfxzh0g1vn
+    958kb3tfxzh0g1vn:
+      _id: 958kb3tfxzh0g1vn
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

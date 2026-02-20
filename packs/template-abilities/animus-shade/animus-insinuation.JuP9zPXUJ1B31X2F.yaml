@@ -8,7 +8,8 @@ name: Animus Insinuation
 system:
   abilityType: sp
   actions:
-    - _id: W6ejtdtiRTMENPYx
+    W6ejtdtiRTMENPYx:
+      _id: W6ejtdtiRTMENPYx
       actionType: save
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         dc: 10 + floor(@attributes.hd.total / 2) + @abilities.cha.mod
         description: Will negates
         type: will
+      sort: 0
   description:
     value: >-
       <p>When an animus shade touches a creature, it inspires that creature's

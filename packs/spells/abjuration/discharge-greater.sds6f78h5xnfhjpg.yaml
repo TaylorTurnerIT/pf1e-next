@@ -7,7 +7,8 @@ img: icons/commodities/tech/bulb.webp
 name: Discharge, Greater
 system:
   actions:
-    - _id: 6muvpxlx1z359s5q
+    6muvpxlx1z359s5q:
+      _id: 6muvpxlx1z359s5q
       actionType: spellsave
       activation:
         type: standard
@@ -26,6 +27,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: one creature or technological object, or a 20-ft.-radius burst
   components:

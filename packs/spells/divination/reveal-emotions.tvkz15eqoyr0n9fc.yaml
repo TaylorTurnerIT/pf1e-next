@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Reveal Emotions
 system:
   actions:
-    - _id: gfczvvglvb7g5k72
+    gfczvvglvb7g5k72:
+      _id: gfczvvglvb7g5k72
       activation:
         type: minute
         unchained:
@@ -24,6 +25,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     somatic: true
     verbal: true

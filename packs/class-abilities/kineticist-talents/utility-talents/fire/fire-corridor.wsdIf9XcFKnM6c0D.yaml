@@ -8,7 +8,8 @@ name: Fire Corridor
 system:
   abilityType: sp
   actions:
-    - _id: 57w3jqnvwrd6o2w6
+    57w3jqnvwrd6o2w6:
+      _id: 57w3jqnvwrd6o2w6
       activation:
         type: standard
         unchained:
@@ -21,6 +22,7 @@ system:
         size: 10 + (5 * floor(@class.unlevel / 3))
         type: ray
       name: Use
+      sort: 0
   associations:
     classes:
       - Kineticist

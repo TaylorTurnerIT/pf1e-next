@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/chakram.png
 name: Crystal Chakram
 system:
   actions:
-    - _id: 95cyy0pjnhpjl9aq
+    95cyy0pjnhpjl9aq:
+      _id: 95cyy0pjnhpjl9aq
       ability:
         attack: _default
         critMult: 2
@@ -31,6 +32,7 @@ system:
         maxIncrements: 5
         units: ft
         value: '30'
+      sort: 0
   baseTypes:
     - Crystal Chakram
   description:

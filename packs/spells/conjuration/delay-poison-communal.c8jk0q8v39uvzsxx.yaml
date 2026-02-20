@@ -7,7 +7,8 @@ img: icons/magic/life/cross-worn-green.webp
 name: Delay Poison, Communal
 system:
   actions:
-    - _id: g3s1pdw6zy9bldsz
+    g3s1pdw6zy9bldsz:
+      _id: g3s1pdw6zy9bldsz
       actionType: heal
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Fortitude negates
         harmless: true
         type: fort
+      sort: 0
       target:
         value: creatures touched
   components:

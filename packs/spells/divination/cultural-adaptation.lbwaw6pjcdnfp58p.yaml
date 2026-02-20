@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Cultural Adaptation
 system:
   actions:
-    - _id: kklxduch04w527fh
+    kklxduch04w527fh:
+      _id: kklxduch04w527fh
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

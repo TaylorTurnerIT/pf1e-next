@@ -7,12 +7,14 @@ img: icons/equipment/chest/breastplate-banded-steel-studded.webp
 name: Nanite ablative armor
 system:
   actions:
-    - _id: 7gfbckj2n2bw2jhc
+    7gfbckj2n2bw2jhc:
+      _id: 7gfbckj2n2bw2jhc
       activation:
         type: passive
         unchained:
           type: passive
       name: Use
+      sort: 0
   armor:
     acp: 3
     dex: 4

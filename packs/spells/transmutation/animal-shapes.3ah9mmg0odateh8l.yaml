@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Animal Shapes
 system:
   actions:
-    - _id: moayonjr91vguvgn
+    moayonjr91vguvgn:
+      _id: moayonjr91vguvgn
       actionType: spellsave
       activation:
         type: standard
@@ -17,18 +18,14 @@ system:
       duration:
         units: hour
         value: '@cl'
-      measureTemplate:
-        size: '15'
-        type: circle
       name: Use
       range:
         units: close
       save:
         description: none; see text
+      sort: 0
       target:
         value: up to one willing creature per level, all within 30 ft. of each other.
-      targets:
-        limit: '@cl'
   components:
     divineFocus: 1
     somatic: true

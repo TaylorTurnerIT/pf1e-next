@@ -8,7 +8,8 @@ name: Rejuvenation
 system:
   abilityType: su
   actions:
-    - _id: JftRyiGsW0r5Gt44
+    JftRyiGsW0r5Gt44:
+      _id: JftRyiGsW0r5Gt44
       activation:
         type: nonaction
         unchained:
@@ -17,6 +18,7 @@ system:
         units: day
         value: 1d10
       name: Use
+      sort: 0
   description:
     value: >-
       <p>One day after a graveknight is destroyed, its armor begins to rebuild

@@ -8,7 +8,26 @@ name: Draining Touch
 system:
   abilityType: su
   actions:
-    - _id: P5J6ktaeQ8lwUWTO
+    L6y9ErCwwHOnu0Si:
+      _id: L6y9ErCwwHOnu0Si
+      actionType: heal
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      damage:
+        parts:
+          - formula: '5'
+            types:
+              - untyped
+      duration:
+        units: inst
+      name: Heal
+      range:
+        units: personal
+      sort: 100000
+    P5J6ktaeQ8lwUWTO:
+      _id: P5J6ktaeQ8lwUWTO
       ability:
         attack: dex
         critMult: 2
@@ -27,25 +46,10 @@ system:
           - '[[1d4]] drain to chosen ability.'
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
       touch: true
-    - _id: L6y9ErCwwHOnu0Si
-      actionType: heal
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      damage:
-        parts:
-          - formula: '5'
-            types:
-              - untyped
-      duration:
-        units: inst
-      name: Heal
-      range:
-        units: personal
   description:
     value: >-
       <p>The ghost died while insane or diseased. It gains a touch attack that

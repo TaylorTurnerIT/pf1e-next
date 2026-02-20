@@ -7,7 +7,8 @@ img: icons/magic/symbols/rune-sigil-hook-white-red.webp
 name: Symbol of Pain
 system:
   actions:
-    - _id: zdiomramsgcpu7fd
+    zdiomramsgcpu7fd:
+      _id: zdiomramsgcpu7fd
       actionType: spellsave
       activation:
         cost: 10
@@ -25,6 +26,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
   components:
     material: true
     somatic: true

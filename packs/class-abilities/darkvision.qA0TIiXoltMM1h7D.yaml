@@ -7,7 +7,8 @@ name: Darkvision
 system:
   abilityType: su
   actions:
-    - _id: ohc7l0d6wi97c4xu
+    ohc7l0d6wi97c4xu:
+      _id: ohc7l0d6wi97c4xu
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

@@ -7,7 +7,8 @@ name: Minute Meteors
 system:
   abilityType: sp
   actions:
-    - _id: fhbhbo4i63jrouz3
+    fhbhbo4i63jrouz3:
+      _id: fhbhbo4i63jrouz3
       actionType: spellsave
       activation:
         type: standard
@@ -29,6 +30,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
         description: Reflex negates
         type: ref
+      sort: 0
       target:
         value: 5-ft. wide, 30-ft. tall column
   associations:

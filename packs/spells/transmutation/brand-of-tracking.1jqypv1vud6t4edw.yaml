@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Brand of Tracking
 system:
   actions:
-    - _id: td1qp5kodun59e7e
+    td1qp5kodun59e7e:
+      _id: td1qp5kodun59e7e
       actionType: spellsave
       activation:
         type: round
@@ -22,6 +23,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: creature touched
   components:

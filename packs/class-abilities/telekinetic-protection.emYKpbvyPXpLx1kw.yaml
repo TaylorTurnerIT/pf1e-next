@@ -7,7 +7,8 @@ name: Telekinetic Protection
 system:
   abilityType: su
   actions:
-    - _id: yQhbG7pv6L89kOGG
+    yQhbG7pv6L89kOGG:
+      _id: yQhbG7pv6L89kOGG
       activation:
         type: swift
         unchained:
@@ -16,6 +17,7 @@ system:
         units: round
         value: '1'
       name: Use
+      sort: 0
   associations:
     classes:
       - Wizard

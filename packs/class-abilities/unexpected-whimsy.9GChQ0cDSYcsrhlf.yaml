@@ -7,7 +7,8 @@ name: Unexpected Whimsy
 system:
   abilityType: su
   actions:
-    - _id: liuogbd4tm9ewuyt
+    liuogbd4tm9ewuyt:
+      _id: liuogbd4tm9ewuyt
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: enemies in range
   associations:

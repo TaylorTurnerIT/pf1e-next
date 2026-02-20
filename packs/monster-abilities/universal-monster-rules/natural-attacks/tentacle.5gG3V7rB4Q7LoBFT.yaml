@@ -7,7 +7,8 @@ img: icons/commodities/biological/tentacle-purple-white.webp
 name: Tentacle
 system:
   actions:
-    - _id: f2ubtsgnwupcixhz
+    f2ubtsgnwupcixhz:
+      _id: f2ubtsgnwupcixhz
       ability:
         attack: str
         critMult: 2
@@ -29,6 +30,7 @@ system:
         primary: false
       range:
         units: melee
+      sort: 0
       tag: tentacle
   baseTypes:
     - Tentacle

@@ -6,12 +6,14 @@ img: systems/pf1/icons/feats/deflect-arrows.jpg
 name: Deflect Arrows
 system:
   actions:
-    - _id: q00cixwhykshnyq6
+    q00cixwhykshnyq6:
+      _id: q00cixwhykshnyq6
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   contextNotes:
     S2NArwgapkOeY3zv:
       target: ac

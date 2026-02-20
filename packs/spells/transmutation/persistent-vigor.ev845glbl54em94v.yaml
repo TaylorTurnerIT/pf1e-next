@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Persistent Vigor
 system:
   actions:
-    - _id: jjrwmr1dqk4tkxxi
+    jjrwmr1dqk4tkxxi:
+      _id: jjrwmr1dqk4tkxxi
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

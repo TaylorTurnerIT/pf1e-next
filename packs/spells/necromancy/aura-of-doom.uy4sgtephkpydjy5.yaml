@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Aura of Doom
 system:
   actions:
-    - _id: ps1ux0b9hni6ddvh
+    ps1ux0b9hni6ddvh:
+      _id: ps1ux0b9hni6ddvh
       actionType: spellsave
       activation:
         type: standard
@@ -31,6 +32,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
   components:
     divineFocus: 2
     material: true

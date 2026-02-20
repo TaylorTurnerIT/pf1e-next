@@ -8,7 +8,8 @@ name: Undead Mastery
 system:
   abilityType: su
   actions:
-    - _id: gj0h8CuiN5FsS0R9
+    gj0h8CuiN5FsS0R9:
+      _id: gj0h8CuiN5FsS0R9
       activation:
         type: standard
         unchained:
@@ -24,6 +25,7 @@ system:
         dc: 10 + floor(@attributes.hd.total / 2) + @abilities.cha.mod
         description: Will negates
         type: will
+      sort: 0
       target:
         value: any undead creature
   description:

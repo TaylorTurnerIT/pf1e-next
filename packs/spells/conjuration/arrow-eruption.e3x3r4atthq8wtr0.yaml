@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Arrow Eruption
 system:
   actions:
-    - _id: rapwerg3j9jix6cv
+    rapwerg3j9jix6cv:
+      _id: rapwerg3j9jix6cv
       activation:
         type: standard
         unchained:
@@ -23,6 +24,7 @@ system:
       name: Use
       range:
         units: long
+      sort: 0
   components:
     material: true
     somatic: true

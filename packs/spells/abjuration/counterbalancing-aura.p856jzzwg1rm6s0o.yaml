@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Counterbalancing Aura
 system:
   actions:
-    - _id: trxnlpp8q6c5gmn4
+    trxnlpp8q6c5gmn4:
+      _id: trxnlpp8q6c5gmn4
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
         value: '20'
       save:
         description: see text
+      sort: 0
       target:
         value: one creature/level in a 20-ft.-radius burst centered on you
   components:

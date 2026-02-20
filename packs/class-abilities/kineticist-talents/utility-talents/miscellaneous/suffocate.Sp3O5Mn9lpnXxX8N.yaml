@@ -8,7 +8,26 @@ name: Suffocate
 system:
   abilityType: sp
   actions:
-    - _id: dll7loznajksjkp9
+    KDLxxPB8jHQbEuxU:
+      _id: KDLxxPB8jHQbEuxU
+      actionType: spellsave
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Saving Throw
+      range:
+        units: ft
+        value: '120'
+      save:
+        dc: 10[Base] + 6[Level] + @abilities.con.mod[Con]
+        description: Fortitude partial
+        type: fort
+      sort: 200000
+      uses:
+        cost: '0'
+    dll7loznajksjkp9:
+      _id: dll7loznajksjkp9
       actionType: spellsave
       activation:
         type: standard
@@ -28,9 +47,11 @@ system:
         dc: 10[Base] + 6[Level] + @abilities.con.mod[Con]
         description: Fortitude partial
         type: fort
+      sort: 0
       uses:
         cost: '0'
-    - _id: gtJdwn976vOQet31
+    gtJdwn976vOQet31:
+      _id: gtJdwn976vOQet31
       actionType: spellsave
       activation:
         type: standard
@@ -50,24 +71,9 @@ system:
         dc: 10[Base] + 6[Level] + @abilities.con.mod[Con]
         description: Fortitude partial
         type: fort
+      sort: 100000
       uses:
         cost: '1'
-    - _id: KDLxxPB8jHQbEuxU
-      actionType: spellsave
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      name: Saving Throw
-      range:
-        units: ft
-        value: '120'
-      save:
-        dc: 10[Base] + 6[Level] + @abilities.con.mod[Con]
-        description: Fortitude partial
-        type: fort
-      uses:
-        cost: '0'
   associations:
     classes:
       - Kineticist

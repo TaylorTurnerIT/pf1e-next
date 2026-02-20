@@ -7,12 +7,14 @@ name: Critical Precision
 system:
   abilityType: ex
   actions:
-    - _id: sw6xqgku6eq8ku6v
+    sw6xqgku6eq8ku6v:
+      _id: sw6xqgku6eq8ku6v
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Inquisitor

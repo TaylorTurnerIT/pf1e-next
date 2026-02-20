@@ -7,7 +7,8 @@ name: Elemental Allies
 system:
   abilityType: su
   actions:
-    - _id: i68wu8q5g26ijk4m
+    i68wu8q5g26ijk4m:
+      _id: i68wu8q5g26ijk4m
       activation:
         type: free
         unchained:
@@ -15,6 +16,7 @@ system:
       duration:
         units: inst
       name: Use
+      sort: 0
       target:
         value: creature summoned
   associations:

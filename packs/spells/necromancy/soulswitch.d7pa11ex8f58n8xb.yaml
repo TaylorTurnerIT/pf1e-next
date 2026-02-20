@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Soulswitch
 system:
   actions:
-    - _id: r9gfg41scawm1ghu
+    r9gfg41scawm1ghu:
+      _id: r9gfg41scawm1ghu
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: you and your familiar
   components:

@@ -7,7 +7,8 @@ img: icons/skills/movement/feet-winged-boots-brown.webp
 name: Air Walk, Communal
 system:
   actions:
-    - _id: b0obykvp7aaew206
+    b0obykvp7aaew206:
+      _id: b0obykvp7aaew206
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creatures touched
   components:

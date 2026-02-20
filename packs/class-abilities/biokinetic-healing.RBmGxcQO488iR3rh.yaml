@@ -7,12 +7,14 @@ name: Biokinetic Healing
 system:
   abilityType: su
   actions:
-    - _id: 61tzr04o9mgyx4t2
+    61tzr04o9mgyx4t2:
+      _id: 61tzr04o9mgyx4t2
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Psychic

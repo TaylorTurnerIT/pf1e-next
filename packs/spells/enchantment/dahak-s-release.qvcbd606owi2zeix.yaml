@@ -7,7 +7,8 @@ img: icons/skills/social/intimidation-impressing.webp
 name: Dahak's Release
 system:
   actions:
-    - _id: zhqpgtzm398dbaiy
+    zhqpgtzm398dbaiy:
+      _id: zhqpgtzm398dbaiy
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: creature touched
   components:

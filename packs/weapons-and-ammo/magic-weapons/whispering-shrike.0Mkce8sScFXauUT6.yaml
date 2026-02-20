@@ -7,7 +7,31 @@ img: icons/weapons/swords/sword-katana.webp
 name: Whispering Shrike
 system:
   actions:
-    - _id: g9uhst9qzuawn878
+    e8Le0QQrsGe7FM5t:
+      _id: e8Le0QQrsGe7FM5t
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      description: <p>@Embed[Compendium.pf1.spells.Item.menqakfoa1ftvi3f inline=true]</p>
+      duration:
+        units: inst
+      img: icons/skills/melee/shield-block-bash-blue.webp
+      name: Shield Others
+      notes:
+        effect:
+          - '@Apply[Compendium.pf1.buffs.Item.DTQBBe9QaeqI4jFp]'
+      range:
+        units: touch
+      sort: 100000
+      uses:
+        self:
+          maxFormula: '1'
+          per: day
+          value: 1
+    g9uhst9qzuawn878:
+      _id: g9uhst9qzuawn878
       ability:
         attack: _default
         critMult: 2
@@ -41,28 +65,8 @@ system:
       name: Attack
       range:
         units: melee
+      sort: 0
       tag: whisperingShrike
-    - _id: e8Le0QQrsGe7FM5t
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      description: <p>@Embed[Compendium.pf1.spells.Item.menqakfoa1ftvi3f inline=true]</p>
-      duration:
-        units: inst
-      img: icons/skills/melee/shield-block-bash-blue.webp
-      name: Shield Others
-      notes:
-        effect:
-          - '@Apply[Compendium.pf1.buffs.Item.DTQBBe9QaeqI4jFp]'
-      range:
-        units: touch
-      uses:
-        self:
-          maxFormula: '1'
-          per: day
-          value: 1
   aura:
     school: abj
   baseTypes:

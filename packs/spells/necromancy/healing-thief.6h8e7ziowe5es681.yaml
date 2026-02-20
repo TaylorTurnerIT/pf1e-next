@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Healing Thief
 system:
   actions:
-    - _id: zk1he84knpiqcvdz
+    zk1he84knpiqcvdz:
+      _id: zk1he84knpiqcvdz
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
   components:

@@ -8,7 +8,8 @@ name: Feign Death
 system:
   abilityType: ex
   actions:
-    - _id: IxPyWk7Mt1c4hGoe
+    IxPyWk7Mt1c4hGoe:
+      _id: IxPyWk7Mt1c4hGoe
       actionType: save
       activation:
         type: swift
@@ -23,6 +24,7 @@ system:
           @abilities.int.mod)
         description: Will disbelief
         type: will
+      sort: 0
   description:
     value: >-
       <p>Whenever a nightmare creature is @Condition[unconscious;info], it

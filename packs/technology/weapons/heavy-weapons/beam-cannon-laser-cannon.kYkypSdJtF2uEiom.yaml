@@ -7,34 +7,8 @@ img: icons/skills/ranged/cannon-barrel-firing-orange.webp
 name: Beam cannon (laser cannon)
 system:
   actions:
-    - _id: mn3nalwzvua9fgwl
-      ability:
-        attack: _default
-        critMult: 2
-        critRange: 20
-      actionType: rwak
-      activation:
-        type: attack
-        unchained:
-          type: attack
-      damage:
-        parts:
-          - formula: sizeRoll(3, 6, @size)
-            types:
-              - fire
-      duration:
-        units: inst
-      extraAttacks:
-        type: standard
-      name: Attack
-      range:
-        maxIncrements: 10
-        units: ft
-        value: '300'
-      touch: true
-      uses:
-        perAttack: true
-    - _id: 9DVUwuxpu0mtkGZ4
+    9DVUwuxpu0mtkGZ4:
+      _id: 9DVUwuxpu0mtkGZ4
       activation:
         type: full
         unchained:
@@ -60,8 +34,38 @@ system:
         dc: '14'
         description: Reflex half
         type: ref
+      sort: 100000
       uses:
         cost: '10'
+    mn3nalwzvua9fgwl:
+      _id: mn3nalwzvua9fgwl
+      ability:
+        attack: _default
+        critMult: 2
+        critRange: 20
+      actionType: rwak
+      activation:
+        type: attack
+        unchained:
+          type: attack
+      damage:
+        parts:
+          - formula: sizeRoll(3, 6, @size)
+            types:
+              - fire
+      duration:
+        units: inst
+      extraAttacks:
+        type: standard
+      name: Attack
+      range:
+        maxIncrements: 10
+        units: ft
+        value: '300'
+      sort: 0
+      touch: true
+      uses:
+        perAttack: true
   baseTypes:
     - Beam cannon (laser cannon)
   description:

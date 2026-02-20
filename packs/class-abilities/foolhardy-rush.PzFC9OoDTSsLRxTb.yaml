@@ -6,7 +6,8 @@ img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Foolhardy Rush
 system:
   actions:
-    - _id: GgWnOU1cqzT6Daeo
+    GgWnOU1cqzT6Daeo:
+      _id: GgWnOU1cqzT6Daeo
       activation:
         type: immediate
         unchained:
@@ -16,6 +17,7 @@ system:
       name: Move on initiative
       range:
         units: personal
+      sort: 0
   associations:
     classes:
       - Cavalier

@@ -7,7 +7,8 @@ name: Wind Blast
 system:
   abilityType: su
   actions:
-    - _id: e9myfq5dyjktwu7v
+    e9myfq5dyjktwu7v:
+      _id: e9myfq5dyjktwu7v
       ability:
         attack: wis
         critMult: 2
@@ -28,6 +29,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: Each creature in line
   associations:

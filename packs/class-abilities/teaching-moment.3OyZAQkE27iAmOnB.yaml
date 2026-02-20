@@ -7,7 +7,8 @@ name: Teaching Moment
 system:
   abilityType: su
   actions:
-    - _id: mzw8ds0e5tnvgdut
+    mzw8ds0e5tnvgdut:
+      _id: mzw8ds0e5tnvgdut
       activation:
         type: immediate
         unchained:
@@ -19,6 +20,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: ally within 30 ft.
   associations:

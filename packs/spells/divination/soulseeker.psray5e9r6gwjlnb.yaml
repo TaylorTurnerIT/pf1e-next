@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Soulseeker
 system:
   actions:
-    - _id: x1lko216nw495y10
+    x1lko216nw495y10:
+      _id: x1lko216nw495y10
       actionType: spellsave
       activation:
         type: hour
@@ -22,6 +23,7 @@ system:
       save:
         description: Will negates (see text)
         type: will
+      sort: 0
       target:
         value: one soul
   components:

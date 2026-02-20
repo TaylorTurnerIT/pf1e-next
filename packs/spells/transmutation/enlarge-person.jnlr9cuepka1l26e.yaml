@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-grow-shrink-tan.webp
 name: Enlarge Person
 system:
   actions:
-    - _id: b7wnnac30bhh9ypv
+    b7wnnac30bhh9ypv:
+      _id: b7wnnac30bhh9ypv
       actionType: spellsave
       activation:
         type: round
@@ -24,10 +25,9 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: one humanoid creature
-      targets:
-        limit: '1'
   components:
     material: true
     somatic: true

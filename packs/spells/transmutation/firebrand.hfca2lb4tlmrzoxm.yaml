@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Firebrand
 system:
   actions:
-    - _id: maxa2pcfg2ci4001
+    maxa2pcfg2ci4001:
+      _id: maxa2pcfg2ci4001
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates, but see below
         harmless: true
         type: will
+      sort: 0
       target:
         value: one creature/4 levels, no two of which can be more than 30 ft. apart
   components:

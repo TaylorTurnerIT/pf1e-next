@@ -7,7 +7,8 @@ name: Touch of Agony
 system:
   abilityType: sp
   actions:
-    - _id: q7m270zvcw52zydu
+    q7m270zvcw52zydu:
+      _id: q7m270zvcw52zydu
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
       touch: true

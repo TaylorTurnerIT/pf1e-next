@@ -6,7 +6,8 @@ img: systems/pf1/icons/items/inventory/flute.jpg
 name: Bardic Performance
 system:
   actions:
-    - _id: ohyjhnb4bta2gy9g
+    ohyjhnb4bta2gy9g:
+      _id: ohyjhnb4bta2gy9g
       activation:
         type: standard
         unchained:
@@ -17,6 +18,7 @@ system:
       name: Use
       range:
         units: seeText
+      sort: 0
   associations:
     classes:
       - Bard

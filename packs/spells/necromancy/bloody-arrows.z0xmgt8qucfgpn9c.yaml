@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Bloody Arrows
 system:
   actions:
-    - _id: lp8y7h1wlexsgvgu
+    lp8y7h1wlexsgvgu:
+      _id: lp8y7h1wlexsgvgu
       activation:
         type: standard
         unchained:
@@ -21,6 +22,7 @@ system:
         units: close
       save:
         harmless: true
+      sort: 0
       target:
         value: one willing creature
   components:

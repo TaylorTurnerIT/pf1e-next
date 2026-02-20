@@ -7,7 +7,8 @@ img: icons/weapons/swords/sword-winged-pink.webp
 name: Align Weapon, Communal
 system:
   actions:
-    - _id: jyztvznlzyboz6mv
+    jyztvznlzyboz6mv:
+      _id: jyztvznlzyboz6mv
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates (object)
         harmless: true
         type: will
+      sort: 0
       target:
         value: weapons or projectiles touched
   components:

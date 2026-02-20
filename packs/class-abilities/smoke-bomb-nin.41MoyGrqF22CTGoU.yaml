@@ -7,13 +7,15 @@ name: Smoke Bomb (NIN)
 system:
   abilityType: ex
   actions:
-    - _id: 9c2vdad41jtxezin
+    9c2vdad41jtxezin:
+      _id: 9c2vdad41jtxezin
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
       name: Use
+      sort: 0
       touch: true
   associations:
     classes:

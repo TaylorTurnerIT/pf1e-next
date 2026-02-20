@@ -7,7 +7,8 @@ name: Live On
 system:
   abilityType: sp
   actions:
-    - _id: 6x9yiu50yqgtswnx
+    6x9yiu50yqgtswnx:
+      _id: 6x9yiu50yqgtswnx
       actionType: heal
       activation:
         type: swift
@@ -23,6 +24,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

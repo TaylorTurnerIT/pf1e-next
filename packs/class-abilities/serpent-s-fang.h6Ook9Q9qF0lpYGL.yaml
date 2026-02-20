@@ -7,7 +7,8 @@ name: Serpent's Fang
 system:
   abilityType: ex
   actions:
-    - _id: u4iuph4z1haet8ys
+    u4iuph4z1haet8ys:
+      _id: u4iuph4z1haet8ys
       activation:
         type: free
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

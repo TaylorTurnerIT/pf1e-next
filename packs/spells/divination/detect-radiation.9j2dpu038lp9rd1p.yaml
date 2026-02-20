@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
 name: Detect Radiation
 system:
   actions:
-    - _id: ldty4da0w8nlbhku
+    ldty4da0w8nlbhku:
+      _id: ldty4da0w8nlbhku
       activation:
         type: standard
         unchained:
@@ -28,6 +29,7 @@ system:
       range:
         units: ft
         value: '120'
+      sort: 0
   components:
     somatic: true
     verbal: true

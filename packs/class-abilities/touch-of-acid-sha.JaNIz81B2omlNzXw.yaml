@@ -7,7 +7,8 @@ name: Touch of Acid (SHA)
 system:
   abilityType: su
   actions:
-    - _id: t9vspwjlqblkd7b6
+    t9vspwjlqblkd7b6:
+      _id: t9vspwjlqblkd7b6
       ability:
         attack: str
         critMult: 2
@@ -28,6 +29,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
       touch: true

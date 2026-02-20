@@ -7,12 +7,14 @@ name: Guardian of the Tribe
 system:
   abilityType: su
   actions:
-    - _id: dynf0dw5vd5w8on3
+    dynf0dw5vd5w8on3:
+      _id: dynf0dw5vd5w8on3
       activation:
         type: special
         unchained:
           type: special
       name: Use
+      sort: 0
   associations:
     classes:
       - Shaman

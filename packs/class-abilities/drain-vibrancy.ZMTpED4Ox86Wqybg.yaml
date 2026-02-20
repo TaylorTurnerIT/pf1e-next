@@ -6,7 +6,8 @@ img: systems/pf1/icons/spells/slice-spirit-3.jpg
 name: Drain Vibrancy
 system:
   actions:
-    - _id: 381gfl6dno2flsz3
+    381gfl6dno2flsz3:
+      _id: 381gfl6dno2flsz3
       actionType: save
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.wis.mod
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: creatures within range
   associations:

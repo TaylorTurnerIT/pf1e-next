@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Twisted Space
 system:
   actions:
-    - _id: kjqnu6o34dnpcjpr
+    kjqnu6o34dnpcjpr:
+      _id: kjqnu6o34dnpcjpr
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

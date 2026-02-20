@@ -7,7 +7,8 @@ img: icons/magic/life/ankh-gold-blue.webp
 name: True Resurrection
 system:
   actions:
-    - _id: 5q9q9it912kjn151
+    5q9q9it912kjn151:
+      _id: 5q9q9it912kjn151
       actionType: heal
       activation:
         cost: 10
@@ -22,10 +23,9 @@ system:
         units: touch
       save:
         description: none; see text
+      sort: 0
       target:
         value: dead creature touched
-      targets:
-        limit: '1'
   components:
     divineFocus: 1
     material: true

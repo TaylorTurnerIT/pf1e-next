@@ -7,7 +7,8 @@ name: Staff of Order
 system:
   abilityType: su
   actions:
-    - _id: iiify8ozt0i4k0ui
+    iiify8ozt0i4k0ui:
+      _id: iiify8ozt0i4k0ui
       activation:
         type: standard
         unchained:
@@ -28,6 +29,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: weapon touched
       touch: true

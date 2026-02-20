@@ -7,7 +7,8 @@ img: icons/magic/lightning/bolt-strike-cloud-gray.webp
 name: Aggressive Thundercloud, Greater
 system:
   actions:
-    - _id: axefzza77jad5t8v
+    axefzza77jad5t8v:
+      _id: axefzza77jad5t8v
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Reflex negates and Fortitude negates (see text)
         type: ref
+      sort: 0
   components:
     divineFocus: 2
     material: true

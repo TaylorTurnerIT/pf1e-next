@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Fool's Teleport
 system:
   actions:
-    - _id: oyxxqkzj2x34d5eb
+    oyxxqkzj2x34d5eb:
+      _id: oyxxqkzj2x34d5eb
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates; see text
         harmless: true
         type: will
+      sort: 0
       target:
         value: you and other touched willing creatures
   components:

@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Sign of Wrath
 system:
   actions:
-    - _id: 1nlppa2nftqze1ex
+    1nlppa2nftqze1ex:
+      _id: 1nlppa2nftqze1ex
       actionType: spellsave
       activation:
         type: standard
@@ -26,6 +27,7 @@ system:
       save:
         description: Reflex half
         type: ref
+      sort: 0
   components:
     focus: true
     somatic: true

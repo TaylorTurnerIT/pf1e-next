@@ -7,7 +7,8 @@ name: Assume Control
 system:
   abilityType: su
   actions:
-    - _id: lp5ht6x91in3034v
+    lp5ht6x91in3034v:
+      _id: lp5ht6x91in3034v
       activation:
         type: free
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: seeText
+      sort: 0
       target:
         value: Summoned Creature
   associations:

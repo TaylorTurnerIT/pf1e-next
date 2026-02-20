@@ -7,7 +7,8 @@ img: icons/magic/light/orb-shadow-blue.webp
 name: Brightest Night
 system:
   actions:
-    - _id: 1xhzht3lulclj2tv
+    1xhzht3lulclj2tv:
+      _id: 1xhzht3lulclj2tv
       actionType: spellsave
       activation:
         type: standard
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: >-
           one willing creature plus one additional willing creature per 3

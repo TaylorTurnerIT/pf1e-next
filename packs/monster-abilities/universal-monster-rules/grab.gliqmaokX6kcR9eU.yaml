@@ -8,7 +8,8 @@ name: Grab
 system:
   abilityType: ex
   actions:
-    - _id: 8SrZCKVd8kWPYKsK
+    8SrZCKVd8kWPYKsK:
+      _id: 8SrZCKVd8kWPYKsK
       ability:
         attack: _default
         critMult: 2
@@ -29,7 +30,9 @@ system:
               type: untyped
           name: Partial Use
       name: Use
-    - _id: GV6pMKwFvm2L4ec2
+      sort: 0
+    GV6pMKwFvm2L4ec2:
+      _id: GV6pMKwFvm2L4ec2
       ability:
         attack: _default
         critMult: 2
@@ -51,6 +54,7 @@ system:
               type: untyped
           name: Partial Use
       name: Maintain
+      sort: 100000
   description:
     value: >-
       <p>If the creature hits with the indicated attack, it deals the normal

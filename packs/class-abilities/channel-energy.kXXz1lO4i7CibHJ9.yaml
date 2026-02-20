@@ -7,7 +7,8 @@ name: Channel Energy
 system:
   abilityType: su
   actions:
-    - _id: 1f2894xiyq8pweq5
+    1f2894xiyq8pweq5:
+      _id: 1f2894xiyq8pweq5
       actionType: heal
       activation:
         type: standard
@@ -32,69 +33,11 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: self; affects living
-    - _id: iPtvZlT6WRM4tLO4
-      actionType: save
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      damage:
-        parts:
-          - formula: (ceil(@class.unlevel / 2))d6
-            types:
-              - positive
-      duration:
-        units: inst
-      img: icons/magic/death/projectile-skull-fire-orange.webp
-      measureTemplate:
-        area: burst
-        origin:
-          center: true
-          self: true
-        size: '30'
-        type: circle
-      name: Positive - Harm undead
-      range:
-        units: ft
-        value: '30'
-      save:
-        dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
-        description: Will halves damage
-        type: will
-      target:
-        value: Undead
-    - _id: eUIoqEbx1rQqZbaG
-      actionType: heal
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      damage:
-        parts:
-          - formula: (ceil(@class.unlevel / 2))d6
-            types:
-              - negative
-      duration:
-        units: inst
-      img: icons/magic/death/undead-skeleton-fire-green.webp
-      measureTemplate:
-        area: burst
-        origin:
-          center: true
-          self: true
-        size: '30'
-        type: circle
-      name: Negative - Heal undead
-      range:
-        units: ft
-        value: '30'
-      target:
-        value: Undead
-    - _id: 3SRwcyD8hdoyiFe4
+    3SRwcyD8hdoyiFe4:
+      _id: 3SRwcyD8hdoyiFe4
       actionType: save
       activation:
         type: standard
@@ -124,6 +67,71 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
         description: Will halves damage
         type: will
+      sort: 300000
+      target:
+        value: Undead
+    eUIoqEbx1rQqZbaG:
+      _id: eUIoqEbx1rQqZbaG
+      actionType: heal
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      damage:
+        parts:
+          - formula: (ceil(@class.unlevel / 2))d6
+            types:
+              - negative
+      duration:
+        units: inst
+      img: icons/magic/death/undead-skeleton-fire-green.webp
+      measureTemplate:
+        area: burst
+        origin:
+          center: true
+          self: true
+        size: '30'
+        type: circle
+      name: Negative - Heal undead
+      range:
+        units: ft
+        value: '30'
+      sort: 200000
+      target:
+        value: Undead
+    iPtvZlT6WRM4tLO4:
+      _id: iPtvZlT6WRM4tLO4
+      actionType: save
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      damage:
+        parts:
+          - formula: (ceil(@class.unlevel / 2))d6
+            types:
+              - positive
+      duration:
+        units: inst
+      img: icons/magic/death/projectile-skull-fire-orange.webp
+      measureTemplate:
+        area: burst
+        origin:
+          center: true
+          self: true
+        size: '30'
+        type: circle
+      name: Positive - Harm undead
+      range:
+        units: ft
+        value: '30'
+      save:
+        dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
+        description: Will halves damage
+        type: will
+      sort: 100000
       target:
         value: Undead
   associations:

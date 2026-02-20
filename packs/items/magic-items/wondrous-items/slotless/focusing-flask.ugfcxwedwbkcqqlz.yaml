@@ -7,7 +7,8 @@ img: icons/consumables/potions/flask-corked-blue-glow.webp
 name: Focusing Flask
 system:
   actions:
-    - _id: WDtpOrhj30B9ismc
+    WDtpOrhj30B9ismc:
+      _id: WDtpOrhj30B9ismc
       ability:
         critMult: 2
         critRange: 20
@@ -23,6 +24,7 @@ system:
         maxIncrements: 5
         units: ft
         value: '10'
+      sort: 0
       splash: true
   aura:
     school: trs

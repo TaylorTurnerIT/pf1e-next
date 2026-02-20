@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/travelling-kettle.png
 name: Traveling Kettle
 system:
   actions:
-    - _id: he3xayj9zs9bbxzh
+    he3xayj9zs9bbxzh:
+      _id: he3xayj9zs9bbxzh
       ability:
         attack: _default
         critMult: 2
@@ -30,6 +31,7 @@ system:
       name: Attack
       range:
         units: melee
+      sort: 0
   baseTypes:
     - Traveling Kettle
   description:

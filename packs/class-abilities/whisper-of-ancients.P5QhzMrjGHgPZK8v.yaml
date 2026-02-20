@@ -7,12 +7,14 @@ name: Whisper of Ancients
 system:
   abilityType: ex
   actions:
-    - _id: vlcp1ia63vd604lv
+    vlcp1ia63vd604lv:
+      _id: vlcp1ia63vd604lv
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Psychic

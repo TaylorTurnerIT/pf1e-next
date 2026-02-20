@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Twin Form
 system:
   actions:
-    - _id: kmuq2i2fjiqtdknw
+    kmuq2i2fjiqtdknw:
+      _id: kmuq2i2fjiqtdknw
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

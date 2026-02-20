@@ -7,7 +7,8 @@ name: Master of the Veil
 system:
   abilityType: sp
   actions:
-    - _id: qpqi58b5z8fxpu8s
+    qpqi58b5z8fxpu8s:
+      _id: qpqi58b5z8fxpu8s
       activation:
         type: free
         unchained:
@@ -16,6 +17,7 @@ system:
         units: round
         value: '1'
       name: Use
+      sort: 0
   associations:
     classes:
       - Wizard

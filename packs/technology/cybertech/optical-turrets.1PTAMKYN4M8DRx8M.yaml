@@ -7,12 +7,14 @@ img: icons/commodities/tech/metal-insert.webp
 name: Optical Turrets
 system:
   actions:
-    - _id: aog6zyo4a3ti273b
+    aog6zyo4a3ti273b:
+      _id: aog6zyo4a3ti273b
       activation:
         type: swift
         unchained:
           type: action
       name: Switch / deactivate lense
+      sort: 0
   description:
     value: >-
       <p>These cybernetic implants replace the recipient's eyes with turrets

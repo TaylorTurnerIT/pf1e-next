@@ -8,19 +8,8 @@ name: Wind Manipulator
 system:
   abilityType: sp
   actions:
-    - _id: XG6CRN0HZfj0j8eu
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      duration:
-        concentration: true
-        units: seeText
-      name: Concentrate
-      uses:
-        cost: '0'
-    - _id: DLxA8jZV2HrWBR7z
+    DLxA8jZV2HrWBR7z:
+      _id: DLxA8jZV2HrWBR7z
       activation:
         type: standard
         unchained:
@@ -30,6 +19,21 @@ system:
         units: minute
         value: 10 * @class.level
       name: Minutes
+      sort: 100000
+    XG6CRN0HZfj0j8eu:
+      _id: XG6CRN0HZfj0j8eu
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        concentration: true
+        units: seeText
+      name: Concentrate
+      sort: 0
+      uses:
+        cost: '0'
   associations:
     classes:
       - Kineticist

@@ -8,7 +8,8 @@ name: Air Shroud, Greater
 system:
   abilityType: sp
   actions:
-    - _id: 82zbzwx16aekxou6
+    82zbzwx16aekxou6:
+      _id: 82zbzwx16aekxou6
       actionType: spellsave
       activation:
         type: standard
@@ -28,6 +29,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       uses:
         cost: '0'
   associations:

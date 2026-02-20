@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Claim Identity
 system:
   actions:
-    - _id: 13mygv18se76ks0j
+    13mygv18se76ks0j:
+      _id: 13mygv18se76ks0j
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: humanoid creature touched
   components:

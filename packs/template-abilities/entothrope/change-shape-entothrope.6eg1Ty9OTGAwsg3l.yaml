@@ -8,17 +8,8 @@ name: Change Shape (Entothrope)
 system:
   abilityType: su
   actions:
-    - _id: e9mLLCADPmhL8Hfa
-      activation:
-        type: move
-        unchained:
-          type: action
-      duration:
-        units: inst
-      name: Use
-      range:
-        units: personal
-    - _id: 0Ys0JohANb9OAmI9
+    0Ys0JohANb9OAmI9:
+      _id: 0Ys0JohANb9OAmI9
       activation:
         type: full
         unchained:
@@ -29,6 +20,19 @@ system:
       name: Afflicted
       range:
         units: personal
+      sort: 100000
+    e9mLLCADPmhL8Hfa:
+      _id: e9mLLCADPmhL8Hfa
+      activation:
+        type: move
+        unchained:
+          type: action
+      duration:
+        units: inst
+      name: Use
+      range:
+        units: personal
+      sort: 0
   contextNotes:
     7p5LodcDLfOv2G1L:
       target: conChecks

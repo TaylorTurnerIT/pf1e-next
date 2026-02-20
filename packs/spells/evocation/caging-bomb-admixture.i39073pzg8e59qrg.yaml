@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Caging Bomb Admixture
 system:
   actions:
-    - _id: 4z685l9dkhzxm4cj
+    4z685l9dkhzxm4cj:
+      _id: 4z685l9dkhzxm4cj
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

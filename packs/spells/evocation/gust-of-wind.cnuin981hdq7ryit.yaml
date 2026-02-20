@@ -7,7 +7,8 @@ img: icons/magic/air/air-burst-spiral-blue-gray.webp
 name: Gust of Wind
 system:
   actions:
-    - _id: 4zb9by4qyey7ewcq
+    4zb9by4qyey7ewcq:
+      _id: 4zb9by4qyey7ewcq
       actionType: spellsave
       activation:
         type: standard
@@ -27,6 +28,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
   components:
     somatic: true
     verbal: true

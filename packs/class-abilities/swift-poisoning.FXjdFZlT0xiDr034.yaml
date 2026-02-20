@@ -7,12 +7,14 @@ name: Swift Poisoning
 system:
   abilityType: ex
   actions:
-    - _id: j659khp9z2qtizdw
+    j659khp9z2qtizdw:
+      _id: j659khp9z2qtizdw
       activation:
         type: swift
         unchained:
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Alchemist

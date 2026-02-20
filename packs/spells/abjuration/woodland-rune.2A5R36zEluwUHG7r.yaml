@@ -7,7 +7,8 @@ img: icons/magic/nature/leaf-rune-glow-green.webp
 name: Woodland Rune
 system:
   actions:
-    - _id: uEzutsY5vv2mciuz
+    uEzutsY5vv2mciuz:
+      _id: uEzutsY5vv2mciuz
       actionType: spellsave
       activation:
         cost: 10
@@ -27,6 +28,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
   components:
     somatic: true
     verbal: true

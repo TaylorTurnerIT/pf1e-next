@@ -7,13 +7,15 @@ img: icons/equipment/feet/boots-plate-grey.webp
 name: Ice skates
 system:
   actions:
-    - _id: FQUZRap3BZMgalZg
+    FQUZRap3BZMgalZg:
+      _id: FQUZRap3BZMgalZg
       activation:
         type: full
         unchained:
           cost: 3
           type: action
       name: Don / remove
+      sort: 0
   description:
     value: >-
       <p>Each of these calf-high boots bears a vertical blade on the bottom,

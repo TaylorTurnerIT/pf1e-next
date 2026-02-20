@@ -7,7 +7,34 @@ img: systems/pf1/icons/items/weapons/kunai.png
 name: Kunai
 system:
   actions:
-    - _id: 6x7bosagry2otih2
+    2UPbc9sZO9D8Bdqa:
+      _id: 2UPbc9sZO9D8Bdqa
+      ability:
+        attack: _default
+        critMult: 2
+        critRange: 20
+        damage: str
+      actionType: twak
+      activation:
+        type: attack
+        unchained:
+          type: attack
+      damage:
+        parts:
+          - formula: sizeRoll(1, 4, @size)
+            types:
+              - bludgeoning
+              - piercing
+      duration:
+        units: inst
+      name: Throw
+      range:
+        maxIncrements: 5
+        units: ft
+        value: '10'
+      sort: 100000
+    6x7bosagry2otih2:
+      _id: 6x7bosagry2otih2
       ability:
         attack: _default
         critMult: 2
@@ -32,32 +59,9 @@ system:
       range:
         units: melee
         value: '10'
+      sort: 0
       uses:
         cost: '0'
-    - _id: 2UPbc9sZO9D8Bdqa
-      ability:
-        attack: _default
-        critMult: 2
-        critRange: 20
-        damage: str
-      actionType: twak
-      activation:
-        type: attack
-        unchained:
-          type: attack
-      damage:
-        parts:
-          - formula: sizeRoll(1, 4, @size)
-            types:
-              - bludgeoning
-              - piercing
-      duration:
-        units: inst
-      name: Throw
-      range:
-        maxIncrements: 5
-        units: ft
-        value: '10'
   baseTypes:
     - Kunai
   description:

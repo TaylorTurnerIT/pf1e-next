@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Hallow
 system:
   actions:
-    - _id: 8ie3256tjg3ba3nh
+    8ie3256tjg3ba3nh:
+      _id: 8ie3256tjg3ba3nh
       actionType: spellsave
       activation:
         cost: 24
@@ -26,6 +27,7 @@ system:
         units: touch
       save:
         description: see text
+      sort: 0
   components:
     divineFocus: 1
     material: true

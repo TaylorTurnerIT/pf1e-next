@@ -8,7 +8,8 @@ name: Autumn Blast
 system:
   abilityType: sp
   actions:
-    - _id: Az3wsgg4VQmus0RE
+    Az3wsgg4VQmus0RE:
+      _id: Az3wsgg4VQmus0RE
       ability:
         attack: dex
         critMult: 2
@@ -44,9 +45,11 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       uses:
         cost: '2'
-    - _id: W3La7MJsX9e4iTAw
+    W3La7MJsX9e4iTAw:
+      _id: W3La7MJsX9e4iTAw
       ability:
         attack: dex
         critMult: 2
@@ -82,9 +85,11 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 100000
       uses:
         cost: '2'
-    - _id: dBuPk4CcexYK9LDU
+    dBuPk4CcexYK9LDU:
+      _id: dBuPk4CcexYK9LDU
       ability:
         attack: dex
         critMult: 2
@@ -120,6 +125,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 200000
       uses:
         cost: '2'
   associations:

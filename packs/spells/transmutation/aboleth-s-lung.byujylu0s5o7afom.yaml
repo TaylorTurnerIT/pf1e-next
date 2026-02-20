@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Aboleth's Lung
 system:
   actions:
-    - _id: qolgu0kgzsci01r0
+    qolgu0kgzsci01r0:
+      _id: qolgu0kgzsci01r0
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: living creatures touched
   components:

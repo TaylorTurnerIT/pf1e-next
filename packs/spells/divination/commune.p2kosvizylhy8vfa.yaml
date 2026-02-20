@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Commune
 system:
   actions:
-    - _id: b0l08pii72iug65j
+    b0l08pii72iug65j:
+      _id: b0l08pii72iug65j
       activation:
         cost: 10
         type: minute
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

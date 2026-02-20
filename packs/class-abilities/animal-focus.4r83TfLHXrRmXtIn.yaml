@@ -7,7 +7,8 @@ name: Animal Focus
 system:
   abilityType: su
   actions:
-    - _id: m81zj2ycaf7ra9e3
+    m81zj2ycaf7ra9e3:
+      _id: m81zj2ycaf7ra9e3
       activation:
         type: swift
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

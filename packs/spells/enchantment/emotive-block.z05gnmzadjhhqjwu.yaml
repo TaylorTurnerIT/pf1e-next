@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Emotive Block
 system:
   actions:
-    - _id: 3dsxei9mxygzce4o
+    3dsxei9mxygzce4o:
+      _id: 3dsxei9mxygzce4o
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

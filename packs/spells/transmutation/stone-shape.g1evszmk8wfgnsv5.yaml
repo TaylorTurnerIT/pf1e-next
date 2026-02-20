@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Stone Shape
 system:
   actions:
-    - _id: hg4p9oib8ht73xfb
+    hg4p9oib8ht73xfb:
+      _id: hg4p9oib8ht73xfb
       activation:
         type: standard
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: stone or stone object touched, up to 10 cu. ft. + 1 cu. ft./level
   components:

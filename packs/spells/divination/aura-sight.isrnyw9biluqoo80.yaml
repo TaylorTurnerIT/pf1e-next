@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Aura Sight
 system:
   actions:
-    - _id: 9bvrt44ywl5gwl21
+    9bvrt44ywl5gwl21:
+      _id: 9bvrt44ywl5gwl21
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Explode Head
 system:
   actions:
-    - _id: qwmgc1tm3nfqwe1q
+    qwmgc1tm3nfqwe1q:
+      _id: qwmgc1tm3nfqwe1q
       actionType: spellsave
       activation:
         type: standard
@@ -21,6 +22,7 @@ system:
         units: close
       save:
         description: special; see text
+      sort: 0
       target:
         value: one living corporeal creature
   components:

@@ -7,12 +7,14 @@ img: icons/equipment/neck/pendant-rough-gold-purple.webp
 name: Talisman of Beneficial Winds, Lesser
 system:
   actions:
-    - _id: iVDCAmkCDZMzMkar
+    iVDCAmkCDZMzMkar:
+      _id: iVDCAmkCDZMzMkar
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Use
+      sort: 0
   aura:
     school: abj
   cl: 1

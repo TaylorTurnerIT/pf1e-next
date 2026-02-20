@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Shard of Chaos
 system:
   actions:
-    - _id: jih4iwcewoqkqt40
+    jih4iwcewoqkqt40:
+      _id: jih4iwcewoqkqt40
       actionType: spellsave
       activation:
         type: standard
@@ -34,7 +35,9 @@ system:
       save:
         description: Will partial (see text)
         type: will
-    - _id: oexELpRnnmoMbk0M
+      sort: 0
+    oexELpRnnmoMbk0M:
+      _id: oexELpRnnmoMbk0M
       actionType: spellsave
       activation:
         type: nonaction
@@ -54,6 +57,7 @@ system:
       save:
         description: Will partial; see text
         type: will
+      sort: 100000
       uses:
         cost: '0'
         spellPointCost: '0'

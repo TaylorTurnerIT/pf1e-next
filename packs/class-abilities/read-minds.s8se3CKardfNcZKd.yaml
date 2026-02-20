@@ -7,7 +7,8 @@ name: Read Minds
 system:
   abilityType: su
   actions:
-    - _id: pcgcrz6fg7zdsue2
+    pcgcrz6fg7zdsue2:
+      _id: pcgcrz6fg7zdsue2
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: all in range
   associations:

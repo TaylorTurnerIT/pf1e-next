@@ -7,20 +7,8 @@ img: icons/weapons/thrown/bomb-fuse-black-pink.webp
 name: Grenade (gas grenade)
 system:
   actions:
-    - _id: nWlpjbgnHlL4zJkK
-      activation:
-        type: free
-        unchained:
-          type: free
-      duration:
-        units: inst
-      name: Prime
-      uses:
-        cost: '0'
-        self:
-          per: single
-          value: 1
-    - _id: OzKBV68DJ0ddVhWb
+    OzKBV68DJ0ddVhWb:
+      _id: OzKBV68DJ0ddVhWb
       ability:
         attack: _default
         critMult: 2
@@ -37,7 +25,24 @@ system:
         maxIncrements: 5
         units: ft
         value: '10'
-    - _id: uvda3qqc1hfmgpsh
+      sort: 100000
+    nWlpjbgnHlL4zJkK:
+      _id: nWlpjbgnHlL4zJkK
+      activation:
+        type: free
+        unchained:
+          type: free
+      duration:
+        units: inst
+      name: Prime
+      sort: 0
+      uses:
+        cost: '0'
+        self:
+          per: single
+          value: 1
+    uvda3qqc1hfmgpsh:
+      _id: uvda3qqc1hfmgpsh
       activation:
         type: nonaction
         unchained:
@@ -65,6 +70,7 @@ system:
         dc: '14'
         description: Fortitude negates
         type: fort
+      sort: 200000
       splash: true
       uses:
         cost: '0'

@@ -7,7 +7,8 @@ name: Brain Drain
 system:
   abilityType: su
   actions:
-    - _id: augfhmh6ltobma0p
+    augfhmh6ltobma0p:
+      _id: augfhmh6ltobma0p
       actionType: spellsave
       activation:
         type: standard
@@ -29,9 +30,11 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one intelligent creature
-    - _id: hmbHFC4xZlx0yhGr
+    hmbHFC4xZlx0yhGr:
+      _id: hmbHFC4xZlx0yhGr
       activation:
         type: full
         unchained:
@@ -41,6 +44,7 @@ system:
         units: spec
         value: '@abilities.cha.mod'
       name: Search through memories
+      sort: 100000
   associations:
     classes:
       - Oracle

@@ -6,7 +6,8 @@ img: icons/magic/life/heart-hand-gold-green-light.webp
 name: Return of the Fallen
 system:
   actions:
-    - _id: BQhMBd2203oxZBzo
+    BQhMBd2203oxZBzo:
+      _id: BQhMBd2203oxZBzo
       ability:
         attack: str
         critMult: 2
@@ -23,6 +24,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       touch: true
   associations:
     classes:

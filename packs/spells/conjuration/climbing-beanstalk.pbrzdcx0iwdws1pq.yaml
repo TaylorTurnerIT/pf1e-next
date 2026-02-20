@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Climbing Beanstalk
 system:
   actions:
-    - _id: zwf64ei1b1lrguov
+    zwf64ei1b1lrguov:
+      _id: zwf64ei1b1lrguov
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     divineFocus: 1
     somatic: true

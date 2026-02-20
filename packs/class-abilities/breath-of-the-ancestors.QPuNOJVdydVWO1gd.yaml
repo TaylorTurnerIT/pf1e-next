@@ -7,7 +7,8 @@ name: Breath of the Ancestors
 system:
   abilityType: su
   actions:
-    - _id: MW2f1clbCZctLlg8
+    MW2f1clbCZctLlg8:
+      _id: MW2f1clbCZctLlg8
       activation:
         type: standard
         unchained:
@@ -21,6 +22,7 @@ system:
         size: '15'
         type: cone
       name: Use
+      sort: 0
   associations:
     classes:
       - Ninja

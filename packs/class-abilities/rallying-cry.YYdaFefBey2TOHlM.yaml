@@ -7,7 +7,8 @@ name: Rallying Cry
 system:
   abilityType: su
   actions:
-    - _id: 6jsmfhq0hcr0xspj
+    6jsmfhq0hcr0xspj:
+      _id: 6jsmfhq0hcr0xspj
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       range:
         units: spec
         value: '30'
+      sort: 0
       target:
         value: allies
   associations:

@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Command Plants
 system:
   actions:
-    - _id: vog6jqdnhwu6r9hr
+    vog6jqdnhwu6r9hr:
+      _id: vog6jqdnhwu6r9hr
       actionType: spellsave
       activation:
         type: standard
@@ -17,15 +18,13 @@ system:
       duration:
         units: day
         value: '@cl'
-      measureTemplate:
-        size: '15'
-        type: circle
       name: Use
       range:
         units: close
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: >-
           up to 2 HD/level of plant creatures, no two of which can be more than

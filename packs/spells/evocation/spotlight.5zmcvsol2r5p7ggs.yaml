@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Spotlight
 system:
   actions:
-    - _id: fouunp0nszanintf
+    fouunp0nszanintf:
+      _id: fouunp0nszanintf
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Reflex partial
         type: ref
+      sort: 0
       target:
         value: one creature
   components:

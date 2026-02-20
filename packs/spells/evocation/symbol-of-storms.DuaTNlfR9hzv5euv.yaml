@@ -7,7 +7,8 @@ img: icons/commodities/treasure/stone-cracked-lightning-blue.webp
 name: Symbol of Storms
 system:
   actions:
-    - _id: 9wWErlUG6rJOLG0F
+    9wWErlUG6rJOLG0F:
+      _id: 9wWErlUG6rJOLG0F
       actionType: spellsave
       activation:
         cost: 10
@@ -30,6 +31,7 @@ system:
       save:
         description: Reflex half; see text
         type: ref
+      sort: 0
   components:
     material: true
     somatic: true

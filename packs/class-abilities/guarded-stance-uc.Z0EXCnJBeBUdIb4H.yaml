@@ -7,22 +7,26 @@ name: Guarded Stance (UC)
 system:
   abilityType: ex
   actions:
-    - _id: ka6b5iocryndsvd3
+    ka6b5iocryndsvd3:
+      _id: ka6b5iocryndsvd3
       activation:
         type: move
         unchained:
           type: action
       img: systems/pf1/icons/feats/deafening-critical.jpg
       name: Activate
+      sort: 0
       uses:
         cost: '0'
-    - _id: xmA11AugPMtnqZd4
+    xmA11AugPMtnqZd4:
+      _id: xmA11AugPMtnqZd4
       activation:
         type: free
         unchained:
           type: free
       img: systems/pf1/icons/feats/deafening-critical.jpg
       name: End
+      sort: 100000
   associations:
     classes:
       - Barbarian (Unchained)

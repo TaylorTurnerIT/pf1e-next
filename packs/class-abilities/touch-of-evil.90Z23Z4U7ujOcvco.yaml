@@ -7,7 +7,8 @@ name: Touch of Evil
 system:
   abilityType: sp
   actions:
-    - _id: s1l4tg46xas7tdq3
+    s1l4tg46xas7tdq3:
+      _id: s1l4tg46xas7tdq3
       ability:
         critMult: 2
         critRange: 20
@@ -23,6 +24,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
       touch: true

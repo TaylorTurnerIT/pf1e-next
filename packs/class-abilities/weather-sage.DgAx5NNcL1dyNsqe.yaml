@@ -7,13 +7,15 @@ name: Weather Sage
 system:
   abilityType: su
   actions:
-    - _id: 7ul731vpgmyyfmob
+    7ul731vpgmyyfmob:
+      _id: 7ul731vpgmyyfmob
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Arcanist

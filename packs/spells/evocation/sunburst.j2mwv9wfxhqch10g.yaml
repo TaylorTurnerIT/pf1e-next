@@ -7,7 +7,8 @@ img: icons/magic/light/explosion-star-glow-orange.webp
 name: Sunburst
 system:
   actions:
-    - _id: 56tg9tvx8z49htmo
+    56tg9tvx8z49htmo:
+      _id: 56tg9tvx8z49htmo
       actionType: spellsave
       activation:
         type: standard
@@ -32,7 +33,9 @@ system:
       save:
         description: Reflex partial; see text
         type: ref
-    - _id: xCSNmN4nz9P2yRao
+      sort: 0
+    xCSNmN4nz9P2yRao:
+      _id: xCSNmN4nz9P2yRao
       actionType: spellsave
       activation:
         type: nonaction
@@ -52,6 +55,7 @@ system:
       save:
         description: Reflex partial; see text
         type: ref
+      sort: 100000
       target:
         value: Undead, fungi, mold, oozes, and slimes
   components:

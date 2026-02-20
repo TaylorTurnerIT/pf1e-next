@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Appearance of Life
 system:
   actions:
-    - _id: krb7dlob4s7a6uml
+    krb7dlob4s7a6uml:
+      _id: krb7dlob4s7a6uml
       actionType: spellsave
       activation:
         type: round
@@ -24,6 +25,7 @@ system:
       save:
         description: Will disbelief or Will negates (see text)
         type: will
+      sort: 0
       target:
         value: one or more undead creatures
   components:

@@ -7,7 +7,8 @@ img: icons/skills/toxins/poison-bottle-corked-fire-green.webp
 name: Overwhelming Poison
 system:
   actions:
-    - _id: afodyioewu5woeji
+    afodyioewu5woeji:
+      _id: afodyioewu5woeji
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: one creature or one dose of poison; see text
   components:

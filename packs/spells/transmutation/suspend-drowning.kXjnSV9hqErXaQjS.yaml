@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Suspend Drowning
 system:
   actions:
-    - _id: qfzWMhOAGlRxAc1n
+    qfzWMhOAGlRxAc1n:
+      _id: qfzWMhOAGlRxAc1n
       actionType: spellsave
       activation:
         type: immediate
@@ -22,6 +23,7 @@ system:
       save:
         description: Will negates
         harmless: true
+      sort: 0
       target:
         value: >-
           one Medium creatures or smaller drowning creature/level, no two of

@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Twilight Haze
 system:
   actions:
-    - _id: b2iwjn6tht68tq6d
+    b2iwjn6tht68tq6d:
+      _id: b2iwjn6tht68tq6d
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     somatic: true
     verbal: true

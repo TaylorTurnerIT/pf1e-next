@@ -7,7 +7,8 @@ img: icons/tools/hand/shovel-spade-steel-white.webp
 name: Shovel, common
 system:
   actions:
-    - _id: 9k1sAZyFFyFLdmpD
+    9k1sAZyFFyFLdmpD:
+      _id: 9k1sAZyFFyFLdmpD
       ability:
         attack: str
         critMult: 2
@@ -26,6 +27,7 @@ system:
             types:
               - bludgeoning
       name: Attack
+      sort: 0
   description:
     value: >-
       <p>This tool lets you dig a pit at a rate of 2 cubic feet per

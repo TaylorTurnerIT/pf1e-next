@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Accelerate Poison
 system:
   actions:
-    - _id: lceu8gjb9w42ic3r
+    lceu8gjb9w42ic3r:
+      _id: lceu8gjb9w42ic3r
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: creature touched
   components:

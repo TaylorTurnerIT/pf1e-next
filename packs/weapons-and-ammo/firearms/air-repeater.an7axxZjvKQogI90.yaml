@@ -7,7 +7,8 @@ img: icons/weapons/guns/gun-wood.webp
 name: Air Repeater
 system:
   actions:
-    - _id: xbo6y6q19i789cf4
+    xbo6y6q19i789cf4:
+      _id: xbo6y6q19i789cf4
       ability:
         attack: _default
         critMult: 4
@@ -34,6 +35,7 @@ system:
         maxIncrements: 10
         units: ft
         value: '50'
+      sort: 0
   ammo:
     capacity: 6
     explode: 0

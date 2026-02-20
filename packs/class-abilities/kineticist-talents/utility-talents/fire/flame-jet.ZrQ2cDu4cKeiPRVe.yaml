@@ -8,7 +8,8 @@ name: Flame Jet
 system:
   abilityType: sp
   actions:
-    - _id: 0kua5mig6fq8wyzh
+    0kua5mig6fq8wyzh:
+      _id: 0kua5mig6fq8wyzh
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
       uses:

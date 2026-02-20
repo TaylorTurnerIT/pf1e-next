@@ -7,7 +7,8 @@ img: icons/magic/perception/silhouette-stealth-shadow.webp
 name: Invisibility, Mass
 system:
   actions:
-    - _id: eh1m4b34m8kboro2
+    eh1m4b34m8kboro2:
+      _id: eh1m4b34m8kboro2
       actionType: spellsave
       activation:
         type: standard
@@ -17,9 +18,6 @@ system:
       duration:
         units: minute
         value: '@cl'
-      measureTemplate:
-        size: '90'
-        type: circle
       name: Use
       range:
         units: long
@@ -27,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: >-
           any number of creatures, no two of which can be more than 180 ft.

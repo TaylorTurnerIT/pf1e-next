@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Perceive Betrayal
 system:
   actions:
-    - _id: 9abnuprjdkoiq8ka
+    9abnuprjdkoiq8ka:
+      _id: 9abnuprjdkoiq8ka
       activation:
         type: minute
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

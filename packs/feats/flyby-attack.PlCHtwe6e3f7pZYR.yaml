@@ -6,7 +6,8 @@ img: icons/creatures/abilities/wing-batlike-purple-blue.webp
 name: Flyby Attack
 system:
   actions:
-    - _id: CVK9o4MhaI5XEA0o
+    CVK9o4MhaI5XEA0o:
+      _id: CVK9o4MhaI5XEA0o
       activation:
         type: special
         unchained:
@@ -16,6 +17,7 @@ system:
       name: Use
       range:
         units: seeText
+      sort: 0
   description:
     summary: Take a standard action during your move action while flying.
     value: >-

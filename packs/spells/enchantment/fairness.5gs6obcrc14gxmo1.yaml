@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Fairness
 system:
   actions:
-    - _id: qput119uvcfhdh02
+    qput119uvcfhdh02:
+      _id: qput119uvcfhdh02
       actionType: spellsave
       activation:
         type: round
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one humanoid creature per level
   components:

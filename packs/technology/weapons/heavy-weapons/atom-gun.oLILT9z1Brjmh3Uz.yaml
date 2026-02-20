@@ -7,7 +7,8 @@ img: icons/weapons/guns/gun-worn-steel.webp
 name: Atom gun
 system:
   actions:
-    - _id: m4fjdae0l2mof0yl
+    m4fjdae0l2mof0yl:
+      _id: m4fjdae0l2mof0yl
       ability:
         attack: _default
         critMult: 2
@@ -25,6 +26,7 @@ system:
         maxIncrements: 10
         units: ft
         value: '40'
+      sort: 0
       touch: true
   baseTypes:
     - Atom gun

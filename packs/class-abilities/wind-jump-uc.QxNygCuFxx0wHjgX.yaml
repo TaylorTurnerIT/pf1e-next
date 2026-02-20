@@ -7,7 +7,8 @@ name: Wind Jump (UC)
 system:
   abilityType: su
   actions:
-    - _id: d9bbujgszht9t2im
+    d9bbujgszht9t2im:
+      _id: d9bbujgszht9t2im
       activation:
         type: move
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

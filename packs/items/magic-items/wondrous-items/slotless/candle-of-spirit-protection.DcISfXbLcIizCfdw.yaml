@@ -7,7 +7,8 @@ img: icons/sundries/lights/candle-lit-yellow.webp
 name: Candle of Spirit Protection
 system:
   actions:
-    - _id: esxOrCMi6jiZXZHj
+    esxOrCMi6jiZXZHj:
+      _id: esxOrCMi6jiZXZHj
       activation:
         type: nonaction
         unchained:
@@ -20,6 +21,7 @@ system:
         size: '10'
         type: circle
       name: Use
+      sort: 0
       target:
         value: >-
           astrally projected creatures, ethereal creatures, haunts, incorporeal

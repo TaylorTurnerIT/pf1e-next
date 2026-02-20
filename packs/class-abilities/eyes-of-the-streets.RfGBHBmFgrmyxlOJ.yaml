@@ -7,13 +7,15 @@ name: Eyes of the Streets
 system:
   abilityType: su
   actions:
-    - _id: yf1dexo62axns7mh
+    yf1dexo62axns7mh:
+      _id: yf1dexo62axns7mh
       activation:
         type: full
         unchained:
           cost: 3
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Oracle

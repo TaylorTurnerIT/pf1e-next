@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/crossbow-crank.PNG
 name: Heavy Crank Crossbow
 system:
   actions:
-    - _id: 258bzy432g24o6bi
+    258bzy432g24o6bi:
+      _id: 258bzy432g24o6bi
       ability:
         attack: _default
         critMult: 2
@@ -33,6 +34,7 @@ system:
         maxIncrements: 10
         units: ft
         value: '120'
+      sort: 0
   ammo:
     type: bolt
   baseTypes:

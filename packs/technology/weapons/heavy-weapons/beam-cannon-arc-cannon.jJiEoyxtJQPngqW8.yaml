@@ -7,7 +7,8 @@ img: icons/skills/ranged/cannon-barrel-firing-orange.webp
 name: Beam cannon (arc cannon)
 system:
   actions:
-    - _id: 8sipovx2f7bvs3p5
+    8sipovx2f7bvs3p5:
+      _id: 8sipovx2f7bvs3p5
       ability:
         attack: _default
         critMult: 2
@@ -36,10 +37,12 @@ system:
         maxIncrements: 10
         units: ft
         value: '300'
+      sort: 0
       touch: true
       uses:
         perAttack: true
-    - _id: zRstpCWCL8IGF0CH
+    zRstpCWCL8IGF0CH:
+      _id: zRstpCWCL8IGF0CH
       activation:
         type: full
         unchained:
@@ -70,6 +73,7 @@ system:
         dc: '14'
         description: Reflex half
         type: ref
+      sort: 100000
       uses:
         cost: '10'
   baseTypes:

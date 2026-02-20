@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/dwarven-urgrosh.PNG
 name: Dwarven Urgrosh
 system:
   actions:
-    - _id: 90nl31kraar7k5bh
+    90nl31kraar7k5bh:
+      _id: 90nl31kraar7k5bh
       ability:
         attack: _default
         critMult: 3
@@ -32,6 +33,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Dwarven Urgrosh
   description:

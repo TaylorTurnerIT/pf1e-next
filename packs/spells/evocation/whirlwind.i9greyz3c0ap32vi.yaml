@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Whirlwind
 system:
   actions:
-    - _id: v0zcmgnz4oy0vdzn
+    v0zcmgnz4oy0vdzn:
+      _id: v0zcmgnz4oy0vdzn
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Reflex negates; see text
         type: ref
+      sort: 0
   components:
     divineFocus: 1
     somatic: true

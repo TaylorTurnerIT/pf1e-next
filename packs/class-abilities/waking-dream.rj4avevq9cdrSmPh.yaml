@@ -7,7 +7,8 @@ name: Waking Dream
 system:
   abilityType: sp
   actions:
-    - _id: y31pabzyla8knld1
+    y31pabzyla8knld1:
+      _id: y31pabzyla8knld1
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: sleeping creature
   associations:

@@ -7,21 +7,8 @@ img: icons/magic/unholy/hand-claw-fire-blue.webp
 name: Forceful Hand
 system:
   actions:
-    - _id: bvvvewijkupch9mq
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      duration:
-        units: round
-        value: '@cl'
-      effect: 10-ft. hand
-      img: icons/magic/unholy/hand-claw-fire-blue.webp
-      name: Use
-      range:
-        units: medium
-    - _id: BogZf3J9xicvsR2P
+    BogZf3J9xicvsR2P:
+      _id: BogZf3J9xicvsR2P
       ability:
         critMult: 2
         critRange: 20
@@ -39,12 +26,30 @@ system:
       name: Bull Rush
       range:
         units: melee
+      sort: 100000
       target:
         value: One Creature
       uses:
         cost: '0'
         spellPointCost: '0'
-    - _id: qDDvUpC9EetA2u5m
+    bvvvewijkupch9mq:
+      _id: bvvvewijkupch9mq
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: round
+        value: '@cl'
+      effect: 10-ft. hand
+      img: icons/magic/unholy/hand-claw-fire-blue.webp
+      name: Use
+      range:
+        units: medium
+      sort: 0
+    qDDvUpC9EetA2u5m:
+      _id: qDDvUpC9EetA2u5m
       activation:
         type: move
         unchained:
@@ -52,6 +57,7 @@ system:
       duration:
         units: inst
       name: Redirect Hand
+      sort: 200000
       target:
         value: One Creature
       uses:

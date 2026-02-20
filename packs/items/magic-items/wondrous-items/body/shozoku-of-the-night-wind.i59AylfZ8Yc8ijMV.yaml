@@ -7,7 +7,8 @@ img: icons/equipment/chest/robe-layered-purple.webp
 name: Shozoku of the Night Wind
 system:
   actions:
-    - _id: PBuRIsnId8JVuYcF
+    PBuRIsnId8JVuYcF:
+      _id: PBuRIsnId8JVuYcF
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use Invisibility
       range:
         units: personal
+      sort: 0
   armor:
     value: 2
   aura:

@@ -7,7 +7,8 @@ img: icons/weapons/guns/gun-purple.webp
 name: Dart gun
 system:
   actions:
-    - _id: 45arptpx51hq6tap
+    45arptpx51hq6tap:
+      _id: 45arptpx51hq6tap
       ability:
         attack: _default
         critMult: 2
@@ -29,6 +30,7 @@ system:
         maxIncrements: 10
         units: ft
         value: '30'
+      sort: 0
   baseTypes:
     - Dart gun
   description:

@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Prediction of Failure
 system:
   actions:
-    - _id: 5y3o8pahudc1ltzq
+    5y3o8pahudc1ltzq:
+      _id: 5y3o8pahudc1ltzq
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will partial
         type: will
+      sort: 0
       target:
         value: one creature
   components:

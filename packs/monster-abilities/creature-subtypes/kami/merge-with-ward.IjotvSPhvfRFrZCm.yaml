@@ -7,7 +7,8 @@ img: icons/magic/symbols/mask-yellow-orange.webp
 name: Merge with Ward
 system:
   actions:
-    - _id: ZwvO09umiToRdaCk
+    ZwvO09umiToRdaCk:
+      _id: ZwvO09umiToRdaCk
       activation:
         type: standard
         unchained:
@@ -18,7 +19,9 @@ system:
       name: Use
       range:
         units: personal
-    - _id: cnOrK0g332Lbf6b4
+      sort: 0
+    cnOrK0g332Lbf6b4:
+      _id: cnOrK0g332Lbf6b4
       activation:
         type: standard
         unchained:
@@ -29,6 +32,7 @@ system:
       name: Emerge
       range:
         units: personal
+      sort: 100000
   description:
     value: >-
       <p>As a standard action, a kami can merge its body and mind with its ward.

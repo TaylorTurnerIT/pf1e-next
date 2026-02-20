@@ -7,7 +7,8 @@ img: icons/creatures/mammals/beast-horned-scaled-glowing-orange.webp
 name: Beast Shape IV
 system:
   actions:
-    - _id: nyn5eg99k0bx3ypq
+    nyn5eg99k0bx3ypq:
+      _id: nyn5eg99k0bx3ypq
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

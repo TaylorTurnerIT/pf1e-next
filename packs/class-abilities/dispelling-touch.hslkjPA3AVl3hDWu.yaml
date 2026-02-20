@@ -7,7 +7,8 @@ name: Dispelling Touch
 system:
   abilityType: sp
   actions:
-    - _id: 4u1av326ifld7tgo
+    4u1av326ifld7tgo:
+      _id: 4u1av326ifld7tgo
       ability:
         attack: str
         critMult: 2
@@ -59,6 +60,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
       touch: true

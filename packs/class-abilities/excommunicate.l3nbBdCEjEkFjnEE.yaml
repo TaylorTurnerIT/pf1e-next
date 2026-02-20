@@ -7,7 +7,8 @@ name: Excommunicate
 system:
   abilityType: su
   actions:
-    - _id: 50kiacakr1v1xki3
+    50kiacakr1v1xki3:
+      _id: 50kiacakr1v1xki3
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: creature within range
   associations:

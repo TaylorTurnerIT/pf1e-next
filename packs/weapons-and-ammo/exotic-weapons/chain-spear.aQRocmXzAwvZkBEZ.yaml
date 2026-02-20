@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/spear.png
 name: Chain Spear
 system:
   actions:
-    - _id: z0s0y9wbuzznz47f
+    z0s0y9wbuzznz47f:
+      _id: z0s0y9wbuzznz47f
       ability:
         attack: _default
         critMult: 2
@@ -32,6 +33,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Chain Spear
   description:

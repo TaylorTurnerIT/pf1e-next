@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Spawn Calling
 system:
   actions:
-    - _id: BiaXVrFWBky2Bx4T
+    BiaXVrFWBky2Bx4T:
+      _id: BiaXVrFWBky2Bx4T
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: medium
+      sort: 0
   components:
     divineFocus: 2
     material: true

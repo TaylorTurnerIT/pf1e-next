@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Seeds of Influence
 system:
   actions:
-    - _id: xlmkj9oerl8it57q
+    xlmkj9oerl8it57q:
+      _id: xlmkj9oerl8it57q
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

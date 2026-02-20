@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Touch of Combustion
 system:
   actions:
-    - _id: 7anjonthis7vliyf
+    7anjonthis7vliyf:
+      _id: 7anjonthis7vliyf
       actionType: spellsave
       activation:
         type: standard
@@ -27,9 +28,11 @@ system:
       save:
         description: Reflex negates; see text
         type: ref
+      sort: 0
       target:
         value: creature or object touched
-    - _id: HqEEbuJDiJ8wZ1jk
+    HqEEbuJDiJ8wZ1jk:
+      _id: HqEEbuJDiJ8wZ1jk
       actionType: spellsave
       activation:
         type: nonaction
@@ -48,6 +51,7 @@ system:
       save:
         description: Reflex negates
         type: ref
+      sort: 100000
       target:
         value: creatures adjacent to target
       uses:

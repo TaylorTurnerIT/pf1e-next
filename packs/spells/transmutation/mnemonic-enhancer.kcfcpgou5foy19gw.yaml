@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Mnemonic Enhancer
 system:
   actions:
-    - _id: iynux9qsb3raxw5b
+    iynux9qsb3raxw5b:
+      _id: iynux9qsb3raxw5b
       activation:
         cost: 10
         type: minute
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

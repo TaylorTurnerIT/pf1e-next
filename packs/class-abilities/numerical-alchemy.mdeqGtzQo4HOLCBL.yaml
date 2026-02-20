@@ -7,12 +7,14 @@ name: Numerical Alchemy
 system:
   abilityType: su
   actions:
-    - _id: awjno83a1ll1g6p3
+    awjno83a1ll1g6p3:
+      _id: awjno83a1ll1g6p3
       activation:
         type: special
         unchained:
           type: special
       name: Use
+      sort: 0
   associations:
     classes:
       - Investigator

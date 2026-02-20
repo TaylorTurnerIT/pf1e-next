@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Transmute Wine to Blood
 system:
   actions:
-    - _id: autjv0b1ydch4inh
+    autjv0b1ydch4inh:
+      _id: autjv0b1ydch4inh
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Fortitude negates (object)
         type: fort
+      sort: 0
       target:
         value: bottle of wine worth at least 10 gp
   components:

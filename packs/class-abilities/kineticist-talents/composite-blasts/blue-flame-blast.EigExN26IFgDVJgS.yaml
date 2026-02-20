@@ -8,7 +8,8 @@ name: Blue Flame Blast
 system:
   abilityType: sp
   actions:
-    - _id: S63Nrcp8FORtlOMX
+    S63Nrcp8FORtlOMX:
+      _id: S63Nrcp8FORtlOMX
       ability:
         attack: dex
         critMult: 2
@@ -42,6 +43,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       touch: true
       uses:
         cost: '2'

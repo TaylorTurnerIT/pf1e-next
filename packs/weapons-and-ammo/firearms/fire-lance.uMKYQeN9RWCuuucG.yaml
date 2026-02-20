@@ -7,7 +7,8 @@ img: icons/weapons/guns/gun-wood.webp
 name: Fire Lance
 system:
   actions:
-    - _id: c6x5sphxnmrhy435
+    c6x5sphxnmrhy435:
+      _id: c6x5sphxnmrhy435
       ability:
         attack: _default
         critMult: 4
@@ -33,6 +34,7 @@ system:
         maxIncrements: 10
         units: ft
         value: '10'
+      sort: 0
   baseTypes:
     - Fire Lance
   description:

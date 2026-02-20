@@ -7,7 +7,8 @@ img: icons/magic/holy/prayer-hands-glowing-yellow-green.webp
 name: Remove Fear
 system:
   actions:
-    - _id: evp975olxxiuexpk
+    evp975olxxiuexpk:
+      _id: evp975olxxiuexpk
       actionType: spellsave
       activation:
         type: standard
@@ -17,9 +18,6 @@ system:
       duration:
         units: spec
         value: 10 minutes; see text
-      measureTemplate:
-        size: '15'
-        type: circle
       name: Use
       range:
         units: close
@@ -27,12 +25,11 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: >-
           one creature plus one additional creature per four levels, no two of
           which can be more than 30 ft. apart
-      targets:
-        limit: 1 + floor(@cl / 4)
   components:
     somatic: true
     verbal: true

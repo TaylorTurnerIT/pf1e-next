@@ -7,7 +7,8 @@ name: Punitive Transformation
 system:
   abilityType: su
   actions:
-    - _id: syouni5hqrh6wx48
+    syouni5hqrh6wx48:
+      _id: syouni5hqrh6wx48
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: one creature
   associations:

@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Mad Hallucination
 system:
   actions:
-    - _id: 7yf72aa0cw5xoeyu
+    7yf72aa0cw5xoeyu:
+      _id: 7yf72aa0cw5xoeyu
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one humanoid creature
   components:

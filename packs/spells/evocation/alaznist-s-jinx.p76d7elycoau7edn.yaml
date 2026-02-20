@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Alaznist's Jinx
 system:
   actions:
-    - _id: n568ej10j19x5ntm
+    n568ej10j19x5ntm:
+      _id: n568ej10j19x5ntm
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: creature touched
   components:

@@ -7,7 +7,8 @@ img: systems/pf1/icons/races/vanara.png
 name: Ape Walk
 system:
   actions:
-    - _id: tkwgfc72u8x04w50
+    tkwgfc72u8x04w50:
+      _id: tkwgfc72u8x04w50
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature touched
   components:

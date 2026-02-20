@@ -7,7 +7,8 @@ img: icons/creatures/magical/humanoid-silhouette-aliens-green.webp
 name: Leshy Swarm
 system:
   actions:
-    - _id: zdnrPY3r3BuYGSiN
+    zdnrPY3r3BuYGSiN:
+      _id: zdnrPY3r3BuYGSiN
       activation:
         type: round
         unchained:
@@ -23,6 +24,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     divineFocus: 2
     material: true

@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Awaken the Devoured
 system:
   actions:
-    - _id: ey0l9vmtqgwc4tds
+    ey0l9vmtqgwc4tds:
+      _id: ey0l9vmtqgwc4tds
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will partial (see text)
         type: will
+      sort: 0
       target:
         value: one daemon per 4 caster levels
   components:

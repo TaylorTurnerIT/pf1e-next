@@ -7,7 +7,8 @@ name: Cold Aura
 system:
   abilityType: su
   actions:
-    - _id: wfioc6qco4id9ig7
+    wfioc6qco4id9ig7:
+      _id: wfioc6qco4id9ig7
       actionType: spellsave
       activation:
         type: swift
@@ -28,6 +29,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
         description: Fortitude half
         type: fort
+      sort: 0
       target:
         value: 10 ft.
   associations:

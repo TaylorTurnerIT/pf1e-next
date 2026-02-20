@@ -7,7 +7,8 @@ img: icons/magic/nature/beam-hand-leaves-green.webp
 name: Antitoxin Touch
 system:
   actions:
-    - _id: md805i4mo1q20ah1
+    md805i4mo1q20ah1:
+      _id: md805i4mo1q20ah1
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Fortitude negates
         harmless: true
         type: fort
+      sort: 0
       target:
         value: creature touched
   components:

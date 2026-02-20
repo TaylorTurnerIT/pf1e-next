@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Temporal Stasis
 system:
   actions:
-    - _id: j1hxac6msxmtxtn9
+    j1hxac6msxmtxtn9:
+      _id: j1hxac6msxmtxtn9
       actionType: spellsave
       activation:
         type: standard
@@ -22,10 +23,9 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: creature touched
-      targets:
-        limit: '1'
   components:
     material: true
     somatic: true

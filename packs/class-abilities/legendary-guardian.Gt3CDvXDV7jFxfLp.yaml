@@ -7,7 +7,8 @@ name: Legendary Guardian
 system:
   abilityType: su
   actions:
-    - _id: 24482f74x72u80dj
+    24482f74x72u80dj:
+      _id: 24482f74x72u80dj
       activation:
         type: immediate
         unchained:
@@ -17,6 +18,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
       uses:

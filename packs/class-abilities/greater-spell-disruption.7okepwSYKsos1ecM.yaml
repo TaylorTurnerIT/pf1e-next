@@ -7,7 +7,8 @@ name: Greater Spell Disruption
 system:
   abilityType: su
   actions:
-    - _id: 0h432bwhdboe085j
+    0h432bwhdboe085j:
+      _id: 0h432bwhdboe085j
       ability:
         critMult: 2
         critRange: 20
@@ -27,6 +28,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
       touch: true

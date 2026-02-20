@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/net.png
 name: Net
 system:
   actions:
-    - _id: apr414c66hp6i8i7
+    apr414c66hp6i8i7:
+      _id: apr414c66hp6i8i7
       ability:
         attack: _default
         critMult: 2
@@ -23,6 +24,7 @@ system:
       range:
         units: ft
         value: '10'
+      sort: 0
       touch: true
   baseTypes:
     - Net

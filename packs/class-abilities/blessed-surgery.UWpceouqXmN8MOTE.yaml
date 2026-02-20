@@ -7,12 +7,14 @@ name: Blessed Surgery
 system:
   abilityType: su
   actions:
-    - _id: 1qm923fh08816w2l
+    1qm923fh08816w2l:
+      _id: 1qm923fh08816w2l
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Cleric

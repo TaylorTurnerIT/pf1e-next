@@ -7,7 +7,8 @@ img: icons/commodities/materials/slime-white.webp
 name: Alchemical Glue
 system:
   actions:
-    - _id: KW4BsLQq0ghR9Uo3
+    KW4BsLQq0ghR9Uo3:
+      _id: KW4BsLQq0ghR9Uo3
       activation:
         type: standard
         unchained:
@@ -19,9 +20,11 @@ system:
         size: '5'
         type: rect
       name: Glue large area
+      sort: 0
       uses:
         cost: '20'
-    - _id: mIMS126CbypVuCi6
+    mIMS126CbypVuCi6:
+      _id: mIMS126CbypVuCi6
       activation:
         type: standard
         unchained:
@@ -30,6 +33,7 @@ system:
       duration:
         units: seeText
       name: Glue small area
+      sort: 100000
   description:
     value: >-
       <p>This glue is stored as two flasks of syrupy liquid. When mixed together

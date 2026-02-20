@@ -7,7 +7,8 @@ name: Void Form
 system:
   abilityType: su
   actions:
-    - _id: l5a3rr230jbv20xz
+    l5a3rr230jbv20xz:
+      _id: l5a3rr230jbv20xz
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

@@ -7,7 +7,8 @@ img: icons/weapons/artillery/ballista-wood-green.webp
 name: Light Ballista
 system:
   actions:
-    - _id: qp3cqycht0kyp550
+    qp3cqycht0kyp550:
+      _id: qp3cqycht0kyp550
       ability:
         attack: _default
         critMult: 2
@@ -31,6 +32,7 @@ system:
         maxIncrements: 10
         units: ft
         value: '120'
+      sort: 0
   ammo:
     type: siege
   baseTypes:

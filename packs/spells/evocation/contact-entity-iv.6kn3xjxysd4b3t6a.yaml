@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Contact Entity IV
 system:
   actions:
-    - _id: gtkyn6pu9tvli98h
+    gtkyn6pu9tvli98h:
+      _id: gtkyn6pu9tvli98h
       activation:
         type: minute
         unchained:
@@ -18,6 +19,7 @@ system:
       range:
         units: mi
         value: '500'
+      sort: 0
       target:
         value: up to 20 entities of 24 HD or fewer
   components:

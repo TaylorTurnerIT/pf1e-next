@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Bouncy Body
 system:
   actions:
-    - _id: dmyrt9qluxs8gk86
+    dmyrt9qluxs8gk86:
+      _id: dmyrt9qluxs8gk86
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
   components:

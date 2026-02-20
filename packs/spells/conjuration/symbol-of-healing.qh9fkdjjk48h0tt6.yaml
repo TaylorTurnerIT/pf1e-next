@@ -7,7 +7,8 @@ img: icons/magic/life/cross-flared-green.webp
 name: Symbol of Healing
 system:
   actions:
-    - _id: sc52hihs989gkjxd
+    sc52hihs989gkjxd:
+      _id: sc52hihs989gkjxd
       actionType: heal
       activation:
         cost: 10
@@ -26,6 +27,7 @@ system:
         description: Will half (see text)
         harmless: true
         type: will
+      sort: 0
   components:
     material: true
     somatic: true

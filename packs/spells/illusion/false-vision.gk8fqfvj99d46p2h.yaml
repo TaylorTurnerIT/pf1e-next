@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: False Vision
 system:
   actions:
-    - _id: ir0l6e53lxp2ronm
+    ir0l6e53lxp2ronm:
+      _id: ir0l6e53lxp2ronm
       activation:
         type: standard
         unchained:
@@ -26,6 +27,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
   components:
     material: true
     somatic: true

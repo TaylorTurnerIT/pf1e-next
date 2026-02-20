@@ -7,39 +7,8 @@ img: icons/skills/ranged/cannon-barrel-firing-orange.webp
 name: Beam cannon (zero cannon)
 system:
   actions:
-    - _id: e04o4mt5hg9su67f
-      ability:
-        attack: _default
-        critMult: 2
-        critRange: 20
-      actionType: rwak
-      activation:
-        type: attack
-        unchained:
-          type: attack
-      damage:
-        parts:
-          - formula: sizeRoll(3, 6, @size)
-            types:
-              - cold
-      duration:
-        units: inst
-      extraAttacks:
-        type: standard
-      name: Attack
-      notes:
-        effect:
-          - >-
-            A creature that is critically hit by a zero cannon must succeed at a
-            DC 15 Fortitude saving throw or become staggered for 1 round
-      range:
-        maxIncrements: 10
-        units: ft
-        value: '300'
-      touch: true
-      uses:
-        perAttack: true
-    - _id: IExKFZCBzlOFKUPG
+    IExKFZCBzlOFKUPG:
+      _id: IExKFZCBzlOFKUPG
       activation:
         type: full
         unchained:
@@ -71,8 +40,43 @@ system:
         dc: '14'
         description: Reflex half
         type: ref
+      sort: 100000
       uses:
         cost: '10'
+    e04o4mt5hg9su67f:
+      _id: e04o4mt5hg9su67f
+      ability:
+        attack: _default
+        critMult: 2
+        critRange: 20
+      actionType: rwak
+      activation:
+        type: attack
+        unchained:
+          type: attack
+      damage:
+        parts:
+          - formula: sizeRoll(3, 6, @size)
+            types:
+              - cold
+      duration:
+        units: inst
+      extraAttacks:
+        type: standard
+      name: Attack
+      notes:
+        effect:
+          - >-
+            A creature that is critically hit by a zero cannon must succeed at a
+            DC 15 Fortitude saving throw or become staggered for 1 round
+      range:
+        maxIncrements: 10
+        units: ft
+        value: '300'
+      sort: 0
+      touch: true
+      uses:
+        perAttack: true
   baseTypes:
     - Beam cannon (zero cannon)
   description:

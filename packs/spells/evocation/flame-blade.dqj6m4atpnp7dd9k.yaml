@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Flame Blade
 system:
   actions:
-    - _id: c2f60q0o7ubcxiz3
+    c2f60q0o7ubcxiz3:
+      _id: c2f60q0o7ubcxiz3
       activation:
         type: standard
         unchained:
@@ -22,6 +23,7 @@ system:
       range:
         units: ft
         value: '0'
+      sort: 0
   components:
     divineFocus: 1
     somatic: true

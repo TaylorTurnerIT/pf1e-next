@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Magic Jar
 system:
   actions:
-    - _id: 09f7dorpkj9hb4fm
+    09f7dorpkj9hb4fm:
+      _id: 09f7dorpkj9hb4fm
       actionType: spellsave
       activation:
         type: standard
@@ -23,10 +24,9 @@ system:
       save:
         description: Will negates; see text
         type: will
+      sort: 0
       target:
         value: one creature
-      targets:
-        limit: '1'
   components:
     focus: true
     somatic: true

@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Flames of the Faithful
 system:
   actions:
-    - _id: zsh568idexq6b5om
+    zsh568idexq6b5om:
+      _id: zsh568idexq6b5om
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Fortitude negates (object,
         harmless: true
         type: fort
+      sort: 0
       target:
         value: weapon touched
   components:

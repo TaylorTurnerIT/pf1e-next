@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Bind Sage
 system:
   actions:
-    - _id: yhxmg4n0tunwsykz
+    yhxmg4n0tunwsykz:
+      _id: yhxmg4n0tunwsykz
       actionType: spellsave
       activation:
         cost: 10
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one caulborn (Pathfinder RPG Bestiary 3 48)
   components:

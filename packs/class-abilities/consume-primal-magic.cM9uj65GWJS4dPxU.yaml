@@ -7,12 +7,14 @@ name: Consume Primal Magic
 system:
   abilityType: su
   actions:
-    - _id: kwz75yhusge36z6p
+    kwz75yhusge36z6p:
+      _id: kwz75yhusge36z6p
       activation:
         type: immediate
         unchained:
           type: reaction
       name: Use
+      sort: 0
       uses:
         cost: '0'
   associations:

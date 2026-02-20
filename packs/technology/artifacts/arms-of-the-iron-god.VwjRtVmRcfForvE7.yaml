@@ -7,18 +7,22 @@ img: icons/commodities/tech/metal-claws.webp
 name: Arms of the Iron God
 system:
   actions:
-    - _id: x7xz0p7nz8nz7ncq
-      activation:
-        type: free
-        unchained:
-          type: free
-      name: Transform claw to battleaxe
-    - _id: Hx0IVfFYUaYgVpok
+    Hx0IVfFYUaYgVpok:
+      _id: Hx0IVfFYUaYgVpok
       activation:
         type: move
         unchained:
           type: action
       name: Return battleaxe to claw form
+      sort: 100000
+    x7xz0p7nz8nz7ncq:
+      _id: x7xz0p7nz8nz7ncq
+      activation:
+        type: free
+        unchained:
+          type: free
+      name: Transform claw to battleaxe
+      sort: 0
   artifact: true
   changes:
     - _id: cSF0l31i

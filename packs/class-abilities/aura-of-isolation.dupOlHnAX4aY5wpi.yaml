@@ -7,7 +7,8 @@ name: Aura of Isolation
 system:
   abilityType: su
   actions:
-    - _id: 6gt1ws3pnmdlb0f3
+    6gt1ws3pnmdlb0f3:
+      _id: 6gt1ws3pnmdlb0f3
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       range:
         units: ft
         value: '20'
+      sort: 0
       target:
         value: enemies in range
   associations:

@@ -7,7 +7,8 @@ img: icons/weapons/thrown/dagger-simple-wood.webp
 name: Tube Arrow Shooter
 system:
   actions:
-    - _id: 7egw5f3vnzwhmo3t
+    7egw5f3vnzwhmo3t:
+      _id: 7egw5f3vnzwhmo3t
       ability:
         attack: _default
         critMult: 2
@@ -31,6 +32,7 @@ system:
         maxIncrements: 10
         units: ft
         value: '40'
+      sort: 0
   ammo:
     type: arrow
   baseTypes:

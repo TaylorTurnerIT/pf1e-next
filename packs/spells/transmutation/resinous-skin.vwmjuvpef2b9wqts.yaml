@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Resinous Skin
 system:
   actions:
-    - _id: zpqmmahvx7x9268r
+    zpqmmahvx7x9268r:
+      _id: zpqmmahvx7x9268r
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
         units: personal
       save:
         description: see text
+      sort: 0
       target:
         value: you
   components:

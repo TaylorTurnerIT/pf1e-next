@@ -7,7 +7,8 @@ name: Body of Smoke
 system:
   abilityType: su
   actions:
-    - _id: Oq02dmTmkQgrgPYN
+    Oq02dmTmkQgrgPYN:
+      _id: Oq02dmTmkQgrgPYN
       activation:
         type: swift
         unchained:
@@ -16,6 +17,7 @@ system:
         units: minute
         value: '1'
       name: Use
+      sort: 0
   associations:
     classes:
       - Wizard

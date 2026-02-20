@@ -7,13 +7,15 @@ name: Trap Rune
 system:
   abilityType: sp
   actions:
-    - _id: l2xybb4ixsqfku58
+    l2xybb4ixsqfku58:
+      _id: l2xybb4ixsqfku58
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Sorcerer

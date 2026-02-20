@@ -7,7 +7,8 @@ name: Death's Touch (Blessing)
 system:
   abilityType: su
   actions:
-    - _id: eeab8sf1y6heq5tr
+    eeab8sf1y6heq5tr:
+      _id: eeab8sf1y6heq5tr
       activation:
         type: swift
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
       touch: true

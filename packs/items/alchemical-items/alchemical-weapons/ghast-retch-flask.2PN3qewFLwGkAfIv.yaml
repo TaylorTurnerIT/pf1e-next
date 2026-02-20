@@ -7,7 +7,8 @@ img: icons/consumables/potions/potion-jug-corked-skull-poison-brown-green.webp
 name: Ghast retch flask
 system:
   actions:
-    - _id: KnPhFRD4k5wpS8A7
+    KnPhFRD4k5wpS8A7:
+      _id: KnPhFRD4k5wpS8A7
       ability:
         attack: dex
         critMult: 2
@@ -31,6 +32,7 @@ system:
         dc: '12'
         description: Fortitude negates nauseated
         type: fort
+      sort: 0
       touch: true
   baseTypes:
     - Ghast retch flask

@@ -7,7 +7,8 @@ img: icons/weapons/guns/gun-pistol-wood.webp
 name: Pepperbox
 system:
   actions:
-    - _id: 7pp2xx0umlcl4qyr
+    7pp2xx0umlcl4qyr:
+      _id: 7pp2xx0umlcl4qyr
       ability:
         attack: _default
         critMult: 4
@@ -34,6 +35,7 @@ system:
         maxIncrements: 10
         units: ft
         value: '20'
+      sort: 0
   ammo:
     capacity: 6
     explode: 5

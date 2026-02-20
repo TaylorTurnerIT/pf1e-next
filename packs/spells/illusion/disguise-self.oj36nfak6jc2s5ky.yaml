@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Disguise Self
 system:
   actions:
-    - _id: 7fwug283nuvicgj8
+    7fwug283nuvicgj8:
+      _id: 7fwug283nuvicgj8
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

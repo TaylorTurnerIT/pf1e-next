@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Condensed Ether
 system:
   actions:
-    - _id: 0rqsh8ub635r9d7a
+    0rqsh8ub635r9d7a:
+      _id: 0rqsh8ub635r9d7a
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: medium
+      sort: 0
       target:
         value: 20-ft.-radius spread
   components:

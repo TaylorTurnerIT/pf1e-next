@@ -7,7 +7,8 @@ img: icons/skills/trades/smithing-anvil-silver-red.webp
 name: Crafter's Fortune
 system:
   actions:
-    - _id: kelgojzb5n0ls26y
+    kelgojzb5n0ls26y:
+      _id: kelgojzb5n0ls26y
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: one creature
   components:

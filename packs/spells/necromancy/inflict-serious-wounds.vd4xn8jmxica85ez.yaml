@@ -7,7 +7,34 @@ img: icons/magic/unholy/strike-beam-blood-large-red-teal.webp
 name: Inflict Serious Wounds
 system:
   actions:
-    - _id: vjwt4u9y7smmcdha
+    8aBcVbA3QXKR6ZkR:
+      _id: 8aBcVbA3QXKR6ZkR
+      actionType: heal
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      damage:
+        parts:
+          - formula: 3d8 + min(@cl, 15)
+            types:
+              - negative
+      duration:
+        units: inst
+      img: icons/magic/death/undead-skeleton-fire-green.webp
+      name: Heal Undead
+      range:
+        units: touch
+      save:
+        description: Will half
+        type: will
+      sort: 100000
+      target:
+        value: undead creature touched
+      touch: true
+    vjwt4u9y7smmcdha:
+      _id: vjwt4u9y7smmcdha
       ability:
         attack: str
         critMult: 2
@@ -31,36 +58,9 @@ system:
       save:
         description: Will half
         type: will
+      sort: 0
       target:
         value: living creature touched
-      targets:
-        limit: '1'
-      touch: true
-    - _id: 8aBcVbA3QXKR6ZkR
-      actionType: heal
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      damage:
-        parts:
-          - formula: 3d8 + min(@cl, 15)
-            types:
-              - negative
-      duration:
-        units: inst
-      img: icons/magic/death/undead-skeleton-fire-green.webp
-      name: Heal Undead
-      range:
-        units: touch
-      save:
-        description: Will half
-        type: will
-      target:
-        value: undead creature touched
-      targets:
-        limit: '1'
       touch: true
   components:
     somatic: true

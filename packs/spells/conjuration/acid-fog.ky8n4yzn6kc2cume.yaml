@@ -7,7 +7,30 @@ img: icons/magic/air/fog-gas-smoke-dense-green.webp
 name: Acid Fog
 system:
   actions:
-    - _id: x81ufq3tc616s6en
+    YpuQZrbI5FsKkuXj:
+      _id: YpuQZrbI5FsKkuXj
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      damage:
+        parts:
+          - formula: 2d6
+            types:
+              - acid
+      duration:
+        units: inst
+      measureTemplate:
+        size: '20'
+        type: circle
+      name: Continious Damage
+      sort: 100000
+      uses:
+        cost: '0'
+        spellPointCost: '0'
+    x81ufq3tc616s6en:
+      _id: x81ufq3tc616s6en
       activation:
         type: standard
         unchained:
@@ -28,26 +51,7 @@ system:
       name: Use
       range:
         units: medium
-    - _id: YpuQZrbI5FsKkuXj
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      damage:
-        parts:
-          - formula: 2d6
-            types:
-              - acid
-      duration:
-        units: inst
-      measureTemplate:
-        size: '20'
-        type: circle
-      name: Continious Damage
-      uses:
-        cost: '0'
-        spellPointCost: '0'
+      sort: 0
   components:
     material: true
     somatic: true

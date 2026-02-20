@@ -7,7 +7,8 @@ img: icons/creatures/eyes/humanoid-single-blind.webp
 name: Darkvision, Greater
 system:
   actions:
-    - _id: w36ac94rta3g6tmo
+    w36ac94rta3g6tmo:
+      _id: w36ac94rta3g6tmo
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature touched
   components:

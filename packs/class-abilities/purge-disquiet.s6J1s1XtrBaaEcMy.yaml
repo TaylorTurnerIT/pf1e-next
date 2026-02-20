@@ -7,7 +7,8 @@ name: Purge Disquiet
 system:
   abilityType: su
   actions:
-    - _id: 8i012yu1swheba49
+    8i012yu1swheba49:
+      _id: 8i012yu1swheba49
       activation:
         type: standard
         unchained:
@@ -17,6 +18,7 @@ system:
         units: round
         value: '@class.level'
       name: Use
+      sort: 0
       uses:
         cost: '0'
   associations:

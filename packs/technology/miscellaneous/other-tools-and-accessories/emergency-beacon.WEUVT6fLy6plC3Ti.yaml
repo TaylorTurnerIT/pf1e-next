@@ -7,7 +7,8 @@ img: icons/commodities/tech/antenna-powered-purple.webp
 name: Emergency beacon
 system:
   actions:
-    - _id: jmcum5c60v88c204
+    jmcum5c60v88c204:
+      _id: jmcum5c60v88c204
       activation:
         type: passive
         unchained:
@@ -16,6 +17,7 @@ system:
       range:
         units: mi
         value: '100'
+      sort: 0
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>

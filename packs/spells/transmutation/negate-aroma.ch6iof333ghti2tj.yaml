@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Negate Aroma
 system:
   actions:
-    - _id: 1s1m1z2gnky4igu3
+    1s1m1z2gnky4igu3:
+      _id: 1s1m1z2gnky4igu3
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: one creature or object/level touched
   components:

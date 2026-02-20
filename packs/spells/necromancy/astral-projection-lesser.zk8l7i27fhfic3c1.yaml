@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Astral Projection, Lesser
 system:
   actions:
-    - _id: zwgniqlya1pdpdtz
+    zwgniqlya1pdpdtz:
+      _id: zwgniqlya1pdpdtz
       activation:
         cost: 30
         type: minute
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: you plus one additional willing creature touched per two caster levels
   components:

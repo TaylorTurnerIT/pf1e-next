@@ -8,7 +8,8 @@ name: Spindle Infusion
 system:
   abilityType: su
   actions:
-    - _id: uqazodv1k2qrlvme
+    uqazodv1k2qrlvme:
+      _id: uqazodv1k2qrlvme
       actionType: save
       activation:
         type: nonaction
@@ -22,6 +23,7 @@ system:
         dc: 10[Base] + 2[Level] + @abilities.dex.mod[Dex]
         description: Reflex negates; see text
         type: ref
+      sort: 0
       uses:
         cost: '2'
   associations:

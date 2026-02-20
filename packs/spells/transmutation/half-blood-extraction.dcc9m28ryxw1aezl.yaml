@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Half-Blood Extraction
 system:
   actions:
-    - _id: 2nk6icwwg41lgho3
+    2nk6icwwg41lgho3:
+      _id: 2nk6icwwg41lgho3
       activation:
         type: hour
         unchained:
@@ -17,6 +18,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: willing half-orc touched
   components:

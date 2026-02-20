@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/longbow.PNG
 name: Daikyu of Commanding Presence
 system:
   actions:
-    - _id: FXTYJGN78PkCChMv
+    FXTYJGN78PkCChMv:
+      _id: FXTYJGN78PkCChMv
       ability:
         attack: _default
         critMult: 3
@@ -35,9 +36,11 @@ system:
         maxIncrements: 10
         units: ft
         value: '110'
+      sort: 0
       uses:
         cost: '0'
-    - _id: IfQWO0Pgi3USG7nf
+    IfQWO0Pgi3USG7nf:
+      _id: IfQWO0Pgi3USG7nf
       activation:
         type: standard
         unchained:
@@ -57,6 +60,7 @@ system:
       name: Use Daylight
       range:
         units: personal
+      sort: 100000
       target:
         value: One Arrow
       uses:

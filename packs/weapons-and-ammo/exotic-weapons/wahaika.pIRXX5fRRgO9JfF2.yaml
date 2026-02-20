@@ -7,7 +7,33 @@ img: icons/weapons/clubs/club-simple-barbed-black.webp
 name: Wahaika
 system:
   actions:
-    - _id: pwqpwbhrl3r4zlfv
+    mWldOL0TOzNk13qe:
+      _id: mWldOL0TOzNk13qe
+      ability:
+        attack: _default
+        critMult: 2
+        critRange: 20
+        damage: str
+      actionType: twak
+      activation:
+        type: attack
+        unchained:
+          type: attack
+      damage:
+        parts:
+          - formula: sizeRoll(1, 6, @size)
+            types:
+              - bludgeoning
+      duration:
+        units: inst
+      name: Throw
+      range:
+        maxIncrements: 5
+        units: ft
+        value: '10'
+      sort: 100000
+    pwqpwbhrl3r4zlfv:
+      _id: pwqpwbhrl3r4zlfv
       ability:
         attack: _default
         critMult: 2
@@ -31,31 +57,9 @@ system:
       range:
         units: melee
         value: '10'
+      sort: 0
       uses:
         cost: '0'
-    - _id: mWldOL0TOzNk13qe
-      ability:
-        attack: _default
-        critMult: 2
-        critRange: 20
-        damage: str
-      actionType: twak
-      activation:
-        type: attack
-        unchained:
-          type: attack
-      damage:
-        parts:
-          - formula: sizeRoll(1, 6, @size)
-            types:
-              - bludgeoning
-      duration:
-        units: inst
-      name: Throw
-      range:
-        maxIncrements: 5
-        units: ft
-        value: '10'
   baseTypes:
     - Wahaika
     - Club

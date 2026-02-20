@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/elven-branched-spear.png
 name: Elven Branched Spear
 system:
   actions:
-    - _id: gjd8h2q62oqiz8lp
+    gjd8h2q62oqiz8lp:
+      _id: gjd8h2q62oqiz8lp
       ability:
         attack: _default
         critMult: 3
@@ -31,6 +32,7 @@ system:
       range:
         units: reach
         value: '0'
+      sort: 0
   baseTypes:
     - Elven Branched Spear
   description:

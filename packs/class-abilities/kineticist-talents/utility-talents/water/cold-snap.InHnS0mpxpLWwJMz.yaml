@@ -8,12 +8,14 @@ name: Cold Snap
 system:
   abilityType: sp
   actions:
-    - _id: pbXAM5EAC843l3el
+    pbXAM5EAC843l3el:
+      _id: pbXAM5EAC843l3el
       activation:
         type: standard
         unchained:
           type: special
       name: Use
+      sort: 0
   associations:
     classes:
       - Kineticist

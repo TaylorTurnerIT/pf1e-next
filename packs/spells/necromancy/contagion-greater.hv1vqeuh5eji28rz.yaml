@@ -7,7 +7,8 @@ img: systems/pf1/icons/skills/blood_09.jpg
 name: Contagion, Greater
 system:
   actions:
-    - _id: sd6nyuqtbdk8szys
+    sd6nyuqtbdk8szys:
+      _id: sd6nyuqtbdk8szys
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: one living creature
   components:

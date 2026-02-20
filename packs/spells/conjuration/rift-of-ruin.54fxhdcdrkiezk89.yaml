@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Rift of Ruin
 system:
   actions:
-    - _id: i4ckrjff9a9jxuu6
+    i4ckrjff9a9jxuu6:
+      _id: i4ckrjff9a9jxuu6
       actionType: spellsave
       activation:
         type: standard
@@ -26,6 +27,7 @@ system:
       save:
         description: Reflex partial
         type: ref
+      sort: 0
   components:
     somatic: true
     verbal: true

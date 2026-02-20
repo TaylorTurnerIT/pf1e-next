@@ -7,7 +7,8 @@ img: icons/weapons/artillery/ballista-wood-green.webp
 name: Arrow Springal
 system:
   actions:
-    - _id: a3y30gozfacvbvbg
+    a3y30gozfacvbvbg:
+      _id: a3y30gozfacvbvbg
       ability:
         attack: _default
         critMult: 3
@@ -39,6 +40,7 @@ system:
         minValue: '50'
         units: ft
         value: '100'
+      sort: 0
   ammo:
     type: siege
   baseTypes:

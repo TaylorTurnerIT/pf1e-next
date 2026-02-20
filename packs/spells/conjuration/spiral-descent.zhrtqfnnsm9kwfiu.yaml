@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Spiral Descent
 system:
   actions:
-    - _id: dw2ogglt4sozd6uj
+    dw2ogglt4sozd6uj:
+      _id: dw2ogglt4sozd6uj
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Will negates (object)
         type: will
+      sort: 0
       target:
         value: you and touched objects
   components:

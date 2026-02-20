@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Wrath
 system:
   actions:
-    - _id: 7hix4d0l0zb5zh7c
+    7hix4d0l0zb5zh7c:
+      _id: 7hix4d0l0zb5zh7c
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

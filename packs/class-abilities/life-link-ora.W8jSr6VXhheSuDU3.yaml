@@ -7,7 +7,8 @@ name: Life Link (ORA)
 system:
   abilityType: su
   actions:
-    - _id: XHPDVMGjeGQ2k2sx
+    XHPDVMGjeGQ2k2sx:
+      _id: XHPDVMGjeGQ2k2sx
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       range:
         units: ft
         value: 100 + (10 * @class.level)
+      sort: 0
       target:
         value: One creature
   associations:

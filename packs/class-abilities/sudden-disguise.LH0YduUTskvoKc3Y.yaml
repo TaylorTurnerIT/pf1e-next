@@ -7,7 +7,8 @@ name: Sudden Disguise
 system:
   abilityType: su
   actions:
-    - _id: uy67rod1a6atvjhe
+    uy67rod1a6atvjhe:
+      _id: uy67rod1a6atvjhe
       activation:
         type: swift
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

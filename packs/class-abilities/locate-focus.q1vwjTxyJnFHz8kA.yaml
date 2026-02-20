@@ -7,7 +7,8 @@ name: Locate Focus
 system:
   abilityType: sp
   actions:
-    - _id: uhdkudt2f1aojubo
+    uhdkudt2f1aojubo:
+      _id: uhdkudt2f1aojubo
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       range:
         units: mi
         value: '1'
+      sort: 0
       target:
         value: focus object or person
   associations:

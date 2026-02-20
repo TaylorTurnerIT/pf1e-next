@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Trail of the Rose
 system:
   actions:
-    - _id: h0ynmoc1imt7g6u4
+    h0ynmoc1imt7g6u4:
+      _id: h0ynmoc1imt7g6u4
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: 1 rose touched
   components:

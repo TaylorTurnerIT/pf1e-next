@@ -7,12 +7,14 @@ img: icons/commodities/gems/gem-fragments-green.webp
 name: Lithomancy Stones
 system:
   actions:
-    - _id: TXdilgOYXYKkjNYN
+    TXdilgOYXYKkjNYN:
+      _id: TXdilgOYXYKkjNYN
       activation:
         type: minute
         unchained:
           type: minute
       name: Use
+      sort: 0
   aura:
     school: div
   cl: 7

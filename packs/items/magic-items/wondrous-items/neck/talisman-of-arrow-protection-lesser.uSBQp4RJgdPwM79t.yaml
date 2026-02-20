@@ -7,12 +7,14 @@ img: icons/equipment/neck/pendant-rough-gold-purple.webp
 name: Talisman of Arrow Protection, Lesser
 system:
   actions:
-    - _id: VsfvW0RRidEYxWtD
+    VsfvW0RRidEYxWtD:
+      _id: VsfvW0RRidEYxWtD
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Use
+      sort: 0
   aura:
     school: abj
   cl: 3

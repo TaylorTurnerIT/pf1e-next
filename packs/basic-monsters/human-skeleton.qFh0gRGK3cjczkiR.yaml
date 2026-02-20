@@ -128,7 +128,8 @@ items:
     name: Scimitar
     system:
       actions:
-        - _id: b8tvl2f6459mbgeg
+        b8tvl2f6459mbgeg:
+          _id: b8tvl2f6459mbgeg
           ability:
             attack: _default
             critMult: 2
@@ -152,6 +153,7 @@ items:
           range:
             units: melee
             value: '0'
+          sort: 0
       baseTypes:
         - Scimitar
       broken: true
@@ -191,7 +193,8 @@ items:
     name: Claw
     system:
       actions:
-        - _id: 4lo88d47gxkw8wts
+        4lo88d47gxkw8wts:
+          _id: 4lo88d47gxkw8wts
           ability:
             attack: str
             critMult: 2
@@ -218,7 +221,9 @@ items:
           name: Primary
           range:
             units: melee
-        - _id: 7gySqfue8DjEdFFm
+          sort: 0
+        7gySqfue8DjEdFFm:
+          _id: 7gySqfue8DjEdFFm
           ability:
             attack: str
             critMult: 2
@@ -240,6 +245,7 @@ items:
           name: Secondary
           naturalAttack:
             primary: false
+          sort: 100000
       baseTypes:
         - Claw
       description:
@@ -392,7 +398,8 @@ items:
     name: Scimitar
     system:
       actions:
-        - _id: 4wAj0ktEIiSyIiWM
+        4wAj0ktEIiSyIiWM:
+          _id: 4wAj0ktEIiSyIiWM
           ability:
             attack: str
             critMult: 2
@@ -416,6 +423,7 @@ items:
           range:
             units: melee
             value: '0'
+          sort: 0
       baseTypes:
         - Scimitar
       broken: true

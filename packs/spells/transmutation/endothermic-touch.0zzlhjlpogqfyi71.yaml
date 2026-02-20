@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Endothermic Touch
 system:
   actions:
-    - _id: fvri3qb1b7rnxj7a
+    fvri3qb1b7rnxj7a:
+      _id: fvri3qb1b7rnxj7a
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Fort negates
         type: fort
+      sort: 0
       target:
         value: one living creature that has the dragon type or the reptilian subtype
   components:

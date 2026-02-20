@@ -7,7 +7,8 @@ img: icons/sundries/misc/lock-steel-blue.webp
 name: Symbol of Sealing
 system:
   actions:
-    - _id: nxqsnhsj7830o38w
+    nxqsnhsj7830o38w:
+      _id: nxqsnhsj7830o38w
       activation:
         cost: 10
         type: minute
@@ -21,6 +22,7 @@ system:
       range:
         units: ft
         value: '0'
+      sort: 0
   components:
     material: true
     somatic: true

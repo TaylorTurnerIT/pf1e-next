@@ -7,7 +7,8 @@ name: Incorporeal Form
 system:
   abilityType: sp
   actions:
-    - _id: v1qdh93yy0p8jgzw
+    v1qdh93yy0p8jgzw:
+      _id: v1qdh93yy0p8jgzw
       activation:
         type: free
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

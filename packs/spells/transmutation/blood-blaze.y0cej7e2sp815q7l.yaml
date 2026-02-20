@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Blood Blaze
 system:
   actions:
-    - _id: 4fbr41hti7r1wc2c
+    4fbr41hti7r1wc2c:
+      _id: 4fbr41hti7r1wc2c
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         description: Fortitude negates
         harmless: true
         type: fort
+      sort: 0
       target:
         value: creature touched
   components:

@@ -7,12 +7,14 @@ name: Accurate Strike
 system:
   abilityType: ex
   actions:
-    - _id: bkizntg9m1tvfpvm
+    bkizntg9m1tvfpvm:
+      _id: bkizntg9m1tvfpvm
       activation:
         type: swift
         unchained:
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Magus

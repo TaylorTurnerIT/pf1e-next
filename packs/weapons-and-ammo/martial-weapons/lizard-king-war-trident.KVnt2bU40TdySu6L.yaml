@@ -7,7 +7,8 @@ img: icons/weapons/polearms/trident-silver-blue.webp
 name: Lizard King War Trident
 system:
   actions:
-    - _id: 4gghr0xjseu2iw4h
+    4gghr0xjseu2iw4h:
+      _id: 4gghr0xjseu2iw4h
       ability:
         attack: _default
         critMult: 3
@@ -31,9 +32,11 @@ system:
       range:
         units: melee
         value: '10'
+      sort: 0
       uses:
         cost: '0'
-    - _id: 6SHOqEdKMKkNixDJ
+    6SHOqEdKMKkNixDJ:
+      _id: 6SHOqEdKMKkNixDJ
       ability:
         attack: _default
         critMult: 3
@@ -55,6 +58,7 @@ system:
       range:
         units: ft
         value: '10'
+      sort: 100000
   baseTypes:
     - Lizard King War Trident
   description:

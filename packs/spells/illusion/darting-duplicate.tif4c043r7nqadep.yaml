@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Darting Duplicate
 system:
   actions:
-    - _id: lwzs4u1c1yd8vbwx
+    lwzs4u1c1yd8vbwx:
+      _id: lwzs4u1c1yd8vbwx
       actionType: spellsave
       activation:
         type: swift
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
   components:
     somatic: true
     verbal: true

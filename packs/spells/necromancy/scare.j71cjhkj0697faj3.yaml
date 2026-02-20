@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Scare
 system:
   actions:
-    - _id: yabw7nw34k6ycerg
+    yabw7nw34k6ycerg:
+      _id: yabw7nw34k6ycerg
       actionType: spellsave
       activation:
         type: standard
@@ -17,21 +18,17 @@ system:
       duration:
         units: spec
         value: 1 round/level or 1 round; see text for cause fear
-      measureTemplate:
-        size: '15'
-        type: circle
       name: Use
       range:
         units: medium
       save:
         description: Will partial
         type: will
+      sort: 0
       target:
         value: >-
           one living creature per three levels, no two of which can be more than
           30 ft. apart
-      targets:
-        limit: floor(@cl/ 3)
   components:
     material: true
     somatic: true

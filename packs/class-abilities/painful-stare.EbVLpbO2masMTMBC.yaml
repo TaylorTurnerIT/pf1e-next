@@ -7,7 +7,8 @@ name: Painful Stare
 system:
   abilityType: su
   actions:
-    - _id: n1o5fsqp4xdukz63
+    n1o5fsqp4xdukz63:
+      _id: n1o5fsqp4xdukz63
       activation:
         type: free
         unchained:
@@ -18,6 +19,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: target of Hypnotic Stare
       uses:

@@ -7,7 +7,8 @@ img: icons/equipment/head/goggles-leather-blue.webp
 name: Veemod goggles
 system:
   actions:
-    - _id: mZIJyg9NZmv7VZ3W
+    mZIJyg9NZmv7VZ3W:
+      _id: mZIJyg9NZmv7VZ3W
       activation:
         type: move
         unchained:
@@ -17,6 +18,7 @@ system:
       name: Activate
       range:
         units: seeText
+      sort: 0
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>

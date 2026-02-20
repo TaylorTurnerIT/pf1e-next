@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Probe History
 system:
   actions:
-    - _id: 3fhwly01n7jvpolg
+    3fhwly01n7jvpolg:
+      _id: 3fhwly01n7jvpolg
       actionType: spellsave
       activation:
         type: round
@@ -22,6 +23,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

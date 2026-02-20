@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Restore Mythic Power
 system:
   actions:
-    - _id: aux5lsa4a6brfh0i
+    aux5lsa4a6brfh0i:
+      _id: aux5lsa4a6brfh0i
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: you and one mythic creature
   components:

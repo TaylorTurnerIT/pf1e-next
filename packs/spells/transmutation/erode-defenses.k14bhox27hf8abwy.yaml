@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Erode Defenses
 system:
   actions:
-    - _id: jl5vykxj2litsqnl
+    jl5vykxj2litsqnl:
+      _id: jl5vykxj2litsqnl
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Fortitude negates (see below)
         type: fort
+      sort: 0
       target:
         value: one creature
   components:

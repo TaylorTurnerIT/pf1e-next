@@ -7,7 +7,8 @@ name: Tugging Strands
 system:
   abilityType: su
   actions:
-    - _id: n52t6yhh5jrjv2x9
+    n52t6yhh5jrjv2x9:
+      _id: n52t6yhh5jrjv2x9
       activation:
         type: immediate
         unchained:
@@ -17,6 +18,7 @@ system:
       name: Use
       range:
         units: seeText
+      sort: 0
       target:
         value: one creature
   associations:

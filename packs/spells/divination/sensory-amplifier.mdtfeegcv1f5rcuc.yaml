@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Sensory Amplifier
 system:
   actions:
-    - _id: d17utrmtpcwevpjk
+    d17utrmtpcwevpjk:
+      _id: d17utrmtpcwevpjk
       actionType: spellsave
       activation:
         type: standard
@@ -32,6 +33,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
   components:
     somatic: true
   description:

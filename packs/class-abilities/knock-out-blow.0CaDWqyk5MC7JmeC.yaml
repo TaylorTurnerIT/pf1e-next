@@ -7,12 +7,14 @@ name: Knock-Out Blow
 system:
   abilityType: ex
   actions:
-    - _id: 8e2304ssr7mij9f4
+    8e2304ssr7mij9f4:
+      _id: 8e2304ssr7mij9f4
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Rogue

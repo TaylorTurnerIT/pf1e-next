@@ -8,13 +8,15 @@ name: Self Telekinesis
 system:
   abilityType: sp
   actions:
-    - _id: ve0jrf3b2mglc2yq
+    ve0jrf3b2mglc2yq:
+      _id: ve0jrf3b2mglc2yq
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
       name: Use
+      sort: 0
       target:
         value: self
       uses:

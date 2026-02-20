@@ -7,7 +7,8 @@ name: Foretell
 system:
   abilityType: su
   actions:
-    - _id: rzf09tio6liyc0t1
+    rzf09tio6liyc0t1:
+      _id: rzf09tio6liyc0t1
       activation:
         type: free
         unchained:
@@ -19,6 +20,7 @@ system:
       range:
         units: spec
         value: '30'
+      sort: 0
   associations:
     classes:
       - Wizard

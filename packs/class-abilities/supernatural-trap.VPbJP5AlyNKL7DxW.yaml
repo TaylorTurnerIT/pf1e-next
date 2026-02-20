@@ -7,12 +7,14 @@ name: Supernatural Trap
 system:
   abilityType: su
   actions:
-    - _id: rw9ll990khhda7t6
+    rw9ll990khhda7t6:
+      _id: rw9ll990khhda7t6
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Cleric

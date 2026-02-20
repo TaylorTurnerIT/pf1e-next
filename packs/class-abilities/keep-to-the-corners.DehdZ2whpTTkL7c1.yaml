@@ -7,12 +7,14 @@ name: Keep to the Corners
 system:
   abilityType: su
   actions:
-    - _id: ofxb6z7uicrwyx7x
+    ofxb6z7uicrwyx7x:
+      _id: ofxb6z7uicrwyx7x
       activation:
         type: immediate
         unchained:
           type: reaction
       name: Use
+      sort: 0
   associations:
     classes:
       - Oracle

@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Ancestral Gift
 system:
   actions:
-    - _id: 54k5eiix4aqam45o
+    54k5eiix4aqam45o:
+      _id: 54k5eiix4aqam45o
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
   components:
     divineFocus: 3
     focus: true

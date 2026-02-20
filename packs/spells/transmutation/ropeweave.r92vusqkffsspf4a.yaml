@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Ropeweave
 system:
   actions:
-    - _id: dcx1ftg4sha3nupp
+    dcx1ftg4sha3nupp:
+      _id: dcx1ftg4sha3nupp
       activation:
         type: minute
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: one rope
   components:

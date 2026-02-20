@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Icy Prison, Mass
 system:
   actions:
-    - _id: vviwh8laaxmwee5e
+    vviwh8laaxmwee5e:
+      _id: vviwh8laaxmwee5e
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Reflex partial
         type: ref
+      sort: 0
       target:
         value: one creature/level, no two of which can be more than 30 ft. apart.
   components:

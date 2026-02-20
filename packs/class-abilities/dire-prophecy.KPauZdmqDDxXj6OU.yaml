@@ -7,7 +7,8 @@ name: Dire Prophecy
 system:
   abilityType: su
   actions:
-    - _id: ziwq5q1kmod7p4j4
+    ziwq5q1kmod7p4j4:
+      _id: ziwq5q1kmod7p4j4
       actionType: save
       activation:
         type: standard
@@ -27,6 +28,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   associations:

@@ -7,7 +7,8 @@ img: icons/magic/time/clock-spinning-gold-pink.webp
 name: Time Shudder
 system:
   actions:
-    - _id: e7qeuslof1ywrw63
+    e7qeuslof1ywrw63:
+      _id: e7qeuslof1ywrw63
       activation:
         type: standard
         unchained:
@@ -28,6 +29,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
   components:
     material: true
     somatic: true

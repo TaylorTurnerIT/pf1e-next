@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Eroding Ray
 system:
   actions:
-    - _id: n6qfluiwrfzfwv89
+    n6qfluiwrfzfwv89:
+      _id: n6qfluiwrfzfwv89
       ability:
         attack: dex
         critMult: 2
@@ -24,6 +25,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       touch: true
   components:
     somatic: true

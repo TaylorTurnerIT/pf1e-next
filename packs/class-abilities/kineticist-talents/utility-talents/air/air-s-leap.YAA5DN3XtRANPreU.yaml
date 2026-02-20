@@ -8,21 +8,8 @@ name: Air's Leap
 system:
   abilityType: su
   actions:
-    - _id: fkskqivvckbuhi2q
-      activation:
-        type: free
-        unchained:
-          type: free
-      duration:
-        units: inst
-      name: Use
-      range:
-        units: personal
-      target:
-        value: self
-      uses:
-        cost: '0'
-    - _id: dDh63ohiqSRntQVc
+    dDh63ohiqSRntQVc:
+      _id: dDh63ohiqSRntQVc
       activation:
         type: free
         unchained:
@@ -32,8 +19,25 @@ system:
       name: Double distance
       range:
         units: personal
+      sort: 100000
       target:
         value: self
+    fkskqivvckbuhi2q:
+      _id: fkskqivvckbuhi2q
+      activation:
+        type: free
+        unchained:
+          type: free
+      duration:
+        units: inst
+      name: Use
+      range:
+        units: personal
+      sort: 0
+      target:
+        value: self
+      uses:
+        cost: '0'
   associations:
     classes:
       - Kineticist

@@ -7,7 +7,8 @@ img: icons/weapons/guns/gun-purple.webp
 name: Mind burner
 system:
   actions:
-    - _id: eihjbivly3h093tj
+    eihjbivly3h093tj:
+      _id: eihjbivly3h093tj
       ability:
         attack: _default
         critMult: 2
@@ -40,6 +41,7 @@ system:
         dc: '14'
         description: Will no penalty
         type: will
+      sort: 0
       touch: true
   baseTypes:
     - Mind burner

@@ -7,7 +7,30 @@ name: Aging Touch
 system:
   abilityType: su
   actions:
-    - _id: b8o4u6coahvvfhoa
+    JSgDbMfjyqnnEP15:
+      _id: JSgDbMfjyqnnEP15
+      ability:
+        attack: str
+        critMult: 2
+        critRange: 20
+      actionType: mcman
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      attackName: Sunder
+      duration:
+        units: inst
+      name: Touch object in another's possesion
+      range:
+        units: touch
+      sort: 200000
+      target:
+        value: object in another creature's possession
+      touch: true
+    b8o4u6coahvvfhoa:
+      _id: b8o4u6coahvvfhoa
       ability:
         attack: str
         critMult: 2
@@ -23,10 +46,12 @@ system:
       name: Touch living creature
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
       touch: true
-    - _id: w3BVXcbk3mtd1G1v
+    w3BVXcbk3mtd1G1v:
+      _id: w3BVXcbk3mtd1G1v
       ability:
         attack: str
         critMult: 2
@@ -47,28 +72,9 @@ system:
       name: Touch object or construct
       range:
         units: touch
+      sort: 100000
       target:
         value: Object or construct touched
-      touch: true
-    - _id: JSgDbMfjyqnnEP15
-      ability:
-        attack: str
-        critMult: 2
-        critRange: 20
-      actionType: mcman
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      attackName: Sunder
-      duration:
-        units: inst
-      name: Touch object in another's possesion
-      range:
-        units: touch
-      target:
-        value: object in another creature's possession
       touch: true
   associations:
     classes:

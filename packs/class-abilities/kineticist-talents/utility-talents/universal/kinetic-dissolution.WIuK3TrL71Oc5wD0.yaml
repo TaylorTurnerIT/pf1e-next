@@ -8,12 +8,14 @@ name: Kinetic Dissolution
 system:
   abilityType: su
   actions:
-    - _id: nS8IwloHLOaXe2f9
+    nS8IwloHLOaXe2f9:
+      _id: nS8IwloHLOaXe2f9
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Use Racial Trait
+      sort: 0
   associations:
     classes:
       - Kineticist

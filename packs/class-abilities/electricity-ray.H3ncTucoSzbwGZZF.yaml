@@ -7,7 +7,8 @@ name: Electricity Ray
 system:
   abilityType: sp
   actions:
-    - _id: 5tp6gjob9k5h7ehe
+    5tp6gjob9k5h7ehe:
+      _id: 5tp6gjob9k5h7ehe
       ability:
         attack: dex
         critMult: 2
@@ -29,6 +30,7 @@ system:
       range:
         units: spec
         value: '30'
+      sort: 0
       target:
         value: one creature
       touch: true

@@ -7,7 +7,8 @@ img: icons/magic/unholy/strike-beam-blood-red-teal.webp
 name: Inflict Moderate Wounds, Mass
 system:
   actions:
-    - _id: 9hyeaj5w9njb2bhf
+    9hyeaj5w9njb2bhf:
+      _id: 9hyeaj5w9njb2bhf
       actionType: spellsave
       activation:
         type: standard
@@ -30,10 +31,9 @@ system:
       save:
         description: Will half
         type: will
+      sort: 0
       target:
         value: one creature/level, no two of which can be more than 30 ft. apart
-      targets:
-        limit: '@cl'
   components:
     somatic: true
     verbal: true

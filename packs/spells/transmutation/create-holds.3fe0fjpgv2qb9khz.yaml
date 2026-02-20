@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Create Holds
 system:
   actions:
-    - _id: wreztjfzt5iwwh9w
+    wreztjfzt5iwwh9w:
+      _id: wreztjfzt5iwwh9w
       activation:
         type: standard
         unchained:
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: medium
+      sort: 0
   components:
     material: true
     somatic: true

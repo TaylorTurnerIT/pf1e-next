@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/armor/shield-heavy-wood.png
 name: Heavy Wooden Shield
 system:
   actions:
-    - _id: zK6ZJX8WI56bdMNn
+    zK6ZJX8WI56bdMNn:
+      _id: zK6ZJX8WI56bdMNn
       ability:
         attack: str
         critMult: 2
@@ -30,6 +31,7 @@ system:
       name: Bash
       range:
         units: melee
+      sort: 0
   armor:
     acp: 2
     material:

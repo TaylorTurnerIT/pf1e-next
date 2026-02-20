@@ -6,7 +6,8 @@ img: systems/pf1/icons/feats/stunning-critical.jpg
 name: Stunning Critical
 system:
   actions:
-    - _id: hMSI3uFHzshuGA5D
+    hMSI3uFHzshuGA5D:
+      _id: hMSI3uFHzshuGA5D
       actionType: save
       activation:
         type: nonaction
@@ -23,6 +24,7 @@ system:
         dc: 10 + @attributes.bab.total
         description: Fortitude, staggered
         type: fort
+      sort: 0
   contextNotes:
     Ml7YRvjWgC3CflQ5:
       target: critical

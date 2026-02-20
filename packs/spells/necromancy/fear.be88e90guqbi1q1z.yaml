@@ -7,7 +7,8 @@ img: icons/magic/control/fear-fright-monster-grin-red-orange.webp
 name: Fear
 system:
   actions:
-    - _id: ig2u4ucczk8wfg5b
+    ig2u4ucczk8wfg5b:
+      _id: ig2u4ucczk8wfg5b
       actionType: spellsave
       activation:
         type: standard
@@ -32,6 +33,7 @@ system:
       save:
         description: Will partial
         type: will
+      sort: 0
   components:
     material: true
     somatic: true

@@ -7,7 +7,8 @@ img: icons/creatures/mammals/wolf-shadow-black.webp
 name: Dominate Animal
 system:
   actions:
-    - _id: 12voho289irbhxcu
+    12voho289irbhxcu:
+      _id: 12voho289irbhxcu
       actionType: spellsave
       activation:
         type: round
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one animal
   components:

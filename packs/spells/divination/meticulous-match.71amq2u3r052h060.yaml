@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Meticulous Match
 system:
   actions:
-    - _id: 8846f1zsxfofzktd
+    8846f1zsxfofzktd:
+      _id: 8846f1zsxfofzktd
       actionType: spellsave
       activation:
         cost: 10
@@ -23,6 +24,7 @@ system:
       save:
         description: Fort negates (object)
         type: fort
+      sort: 0
       target:
         value: two objects touched
   components:

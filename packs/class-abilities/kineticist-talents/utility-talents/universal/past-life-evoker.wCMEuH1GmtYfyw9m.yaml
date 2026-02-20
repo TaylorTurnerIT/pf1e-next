@@ -8,13 +8,15 @@ name: Past Life Evoker
 system:
   abilityType: su
   actions:
-    - _id: EYnP0pM43NF49UMf
+    EYnP0pM43NF49UMf:
+      _id: EYnP0pM43NF49UMf
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
       name: Use
+      sort: 0
       uses:
         self:
           maxFormula: '1'

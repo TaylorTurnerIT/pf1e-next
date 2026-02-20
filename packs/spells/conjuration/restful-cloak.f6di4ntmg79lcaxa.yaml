@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Restful Cloak
 system:
   actions:
-    - _id: sro59xfcnu2bk96k
+    sro59xfcnu2bk96k:
+      _id: sro59xfcnu2bk96k
       actionType: heal
       activation:
         type: standard
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

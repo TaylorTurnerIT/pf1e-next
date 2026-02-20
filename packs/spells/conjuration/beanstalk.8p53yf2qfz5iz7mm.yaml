@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Beanstalk
 system:
   actions:
-    - _id: spu3vk1g6hnqso7g
+    spu3vk1g6hnqso7g:
+      _id: spu3vk1g6hnqso7g
       activation:
         type: minute
         unchained:
@@ -20,6 +21,7 @@ system:
       range:
         units: ft
         value: '0'
+      sort: 0
   components:
     material: true
     somatic: true

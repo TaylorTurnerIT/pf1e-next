@@ -7,7 +7,8 @@ img: icons/magic/light/explosion-star-blue-yellow.webp
 name: Silverlight
 system:
   actions:
-    - _id: zKikI1HgWlPe2uRr
+    zKikI1HgWlPe2uRr:
+      _id: zKikI1HgWlPe2uRr
       ability:
         attack: str
         critMult: 2
@@ -30,6 +31,7 @@ system:
       save:
         description: Fortitude partial (see text)
         type: fort
+      sort: 0
       target:
         value: object touched
       touch: true

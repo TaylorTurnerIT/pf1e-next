@@ -7,7 +7,8 @@ name: Inspiring Word (Domain Power)
 system:
   abilityType: sp
   actions:
-    - _id: 90l4solfqdbjiaxf
+    90l4solfqdbjiaxf:
+      _id: 90l4solfqdbjiaxf
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: one creature
   associations:

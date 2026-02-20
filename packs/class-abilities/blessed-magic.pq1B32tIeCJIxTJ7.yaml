@@ -7,12 +7,14 @@ name: Blessed Magic
 system:
   abilityType: su
   actions:
-    - _id: 3wrk8aaict65u57o
+    3wrk8aaict65u57o:
+      _id: 3wrk8aaict65u57o
       activation:
         type: special
         unchained:
           type: special
       name: Use
+      sort: 0
   associations:
     classes:
       - Warpriest

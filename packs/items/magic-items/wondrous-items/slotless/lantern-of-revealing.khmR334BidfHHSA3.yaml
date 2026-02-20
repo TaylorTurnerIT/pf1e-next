@@ -7,7 +7,17 @@ img: icons/sundries/lights/lantern-iron-lit-yellow.webp
 name: Lantern of Revealing
 system:
   actions:
-    - _id: duSBHR0cCUYXhd2M
+    askmHMomLt5Jfy3Z:
+      _id: askmHMomLt5Jfy3Z
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Extinguish
+      sort: 100000
+      tag: extinguish
+    duSBHR0cCUYXhd2M:
+      _id: duSBHR0cCUYXhd2M
       activation:
         type: special
         unchained:
@@ -16,14 +26,8 @@ system:
         units: hour
         value: '6'
       name: Ignite
+      sort: 0
       tag: ignite
-    - _id: askmHMomLt5Jfy3Z
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      name: Extinguish
-      tag: extinguish
   aura:
     school: evo
   cl: 5

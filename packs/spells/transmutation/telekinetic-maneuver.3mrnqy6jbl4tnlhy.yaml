@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Telekinetic Maneuver
 system:
   actions:
-    - _id: twxketn6g7lveh49
+    twxketn6g7lveh49:
+      _id: twxketn6g7lveh49
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: one creature
   components:

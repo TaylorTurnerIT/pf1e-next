@@ -7,7 +7,8 @@ name: Silver-Tongued Haggler
 system:
   abilityType: su
   actions:
-    - _id: z73nnv17llxehcfo
+    z73nnv17llxehcfo:
+      _id: z73nnv17llxehcfo
       activation:
         type: free
         unchained:
@@ -17,6 +18,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

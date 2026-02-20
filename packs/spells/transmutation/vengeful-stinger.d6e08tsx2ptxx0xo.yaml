@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Vengeful Stinger
 system:
   actions:
-    - _id: 001ppzoar8dmc3v0
+    001ppzoar8dmc3v0:
+      _id: 001ppzoar8dmc3v0
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Fortitude negates; see text
         type: fort
+      sort: 0
       target:
         value: you
   components:

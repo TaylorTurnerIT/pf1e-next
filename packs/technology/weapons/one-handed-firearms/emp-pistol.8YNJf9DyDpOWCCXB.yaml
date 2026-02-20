@@ -7,7 +7,8 @@ img: icons/weapons/guns/gun-purple.webp
 name: EMP pistol
 system:
   actions:
-    - _id: 3ghbvfgo5bavnubc
+    3ghbvfgo5bavnubc:
+      _id: 3ghbvfgo5bavnubc
       ability:
         attack: _default
         critMult: 2
@@ -31,6 +32,7 @@ system:
         maxIncrements: 10
         units: ft
         value: '50'
+      sort: 0
       touch: true
       uses:
         perAttack: true

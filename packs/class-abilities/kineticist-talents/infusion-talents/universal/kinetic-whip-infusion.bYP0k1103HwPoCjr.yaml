@@ -8,13 +8,8 @@ name: Kinetic Whip Infusion
 system:
   abilityType: su
   actions:
-    - _id: yIW8JAj4VG0SRoI6
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      name: Initial Use
-    - _id: 63PiVdXm7VKg0ri0
+    63PiVdXm7VKg0ri0:
+      _id: 63PiVdXm7VKg0ri0
       ability:
         attack: dex
         critMult: 2
@@ -43,9 +38,11 @@ system:
       range:
         units: reach
         value: '30'
+      sort: 100000
       uses:
         cost: '0'
-    - _id: Mh4t9UHjM12LSeag
+    Mh4t9UHjM12LSeag:
+      _id: Mh4t9UHjM12LSeag
       ability:
         attack: dex
         critMult: 2
@@ -77,42 +74,12 @@ system:
       range:
         units: reach
         value: '30'
+      sort: 200000
       touch: true
       uses:
         cost: '0'
-    - _id: kxzxgeM2UgZB9U4z
-      ability:
-        attack: dex
-        critMult: 2
-        critRange: 20
-        damage: con
-        damageMult: 1
-      actionType: rsak
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      attackBonus: >-
-        (min(@resources.burn.value, floor(@class.unlevel / 3)))[Elemental
-        Overflow]
-      damage:
-        parts:
-          - formula: >-
-              (ceil(@class.unlevel / 2) * 2)d6 + (ceil(@class.unlevel / 2) *
-              2)[Level Bonus]
-      duration:
-        units: inst
-      extraAttacks:
-        type: standard
-      name: Physical Composite Blast
-      range:
-        units: reach
-        value: '30'
-      uses:
-        cost: '2'
-        perAttack: true
-    - _id: ZX1XHD8IRCfpRXkf
+    ZX1XHD8IRCfpRXkf:
+      _id: ZX1XHD8IRCfpRXkf
       ability:
         attack: dex
         critMult: 2
@@ -144,10 +111,53 @@ system:
       range:
         units: reach
         value: '30'
+      sort: 400000
       touch: true
       uses:
         cost: '2'
         perAttack: true
+    kxzxgeM2UgZB9U4z:
+      _id: kxzxgeM2UgZB9U4z
+      ability:
+        attack: dex
+        critMult: 2
+        critRange: 20
+        damage: con
+        damageMult: 1
+      actionType: rsak
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      attackBonus: >-
+        (min(@resources.burn.value, floor(@class.unlevel / 3)))[Elemental
+        Overflow]
+      damage:
+        parts:
+          - formula: >-
+              (ceil(@class.unlevel / 2) * 2)d6 + (ceil(@class.unlevel / 2) *
+              2)[Level Bonus]
+      duration:
+        units: inst
+      extraAttacks:
+        type: standard
+      name: Physical Composite Blast
+      range:
+        units: reach
+        value: '30'
+      sort: 300000
+      uses:
+        cost: '2'
+        perAttack: true
+    yIW8JAj4VG0SRoI6:
+      _id: yIW8JAj4VG0SRoI6
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Initial Use
+      sort: 0
   associations:
     classes:
       - Kineticist

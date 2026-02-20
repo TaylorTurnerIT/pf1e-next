@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Invisibility Bubble, Mass
 system:
   actions:
-    - _id: nq6m4p8r7a8x13gv
+    nq6m4p8r7a8x13gv:
+      _id: nq6m4p8r7a8x13gv
       actionType: spellsave
       activation:
         type: standard
@@ -32,6 +33,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: >-
           any number of creatures, no two of which can be more than 180 ft.

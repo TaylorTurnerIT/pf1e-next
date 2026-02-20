@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Abadar's Truthtelling
 system:
   actions:
-    - _id: s0p84jtouph2puyl
+    s0p84jtouph2puyl:
+      _id: s0p84jtouph2puyl
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: creature touched
   components:

@@ -8,7 +8,8 @@ name: Dodging Panache
 system:
   abilityType: ex
   actions:
-    - _id: WGr0jbpPXwsOpxhN
+    WGr0jbpPXwsOpxhN:
+      _id: WGr0jbpPXwsOpxhN
       activation:
         type: immediate
         unchained:
@@ -19,6 +20,7 @@ system:
       range:
         units: ft
         value: '5'
+      sort: 0
       target:
         value: Self
   associations:

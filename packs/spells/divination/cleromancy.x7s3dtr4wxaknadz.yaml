@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Cleromancy
 system:
   actions:
-    - _id: 5n40np4qf5q36ate
+    5n40np4qf5q36ate:
+      _id: 5n40np4qf5q36ate
       activation:
         type: full
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

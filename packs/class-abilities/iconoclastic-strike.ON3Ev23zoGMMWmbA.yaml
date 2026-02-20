@@ -7,12 +7,14 @@ name: Iconoclastic Strike
 system:
   abilityType: ex
   actions:
-    - _id: xw36iajsr1fkr8ko
+    xw36iajsr1fkr8ko:
+      _id: xw36iajsr1fkr8ko
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Investigator

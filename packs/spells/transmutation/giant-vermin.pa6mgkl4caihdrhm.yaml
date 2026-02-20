@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Giant Vermin
 system:
   actions:
-    - _id: v5kdgbnqgxlp9qz3
+    v5kdgbnqgxlp9qz3:
+      _id: v5kdgbnqgxlp9qz3
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: 1 or more vermin, no two of which can be more than 30 ft. apart
   components:

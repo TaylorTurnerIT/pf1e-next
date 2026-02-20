@@ -7,7 +7,8 @@ img: icons/magic/symbols/runes-star-pentagon-blue.webp
 name: Wish
 system:
   actions:
-    - _id: degg0fykrqd5mb69
+    degg0fykrqd5mb69:
+      _id: degg0fykrqd5mb69
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
         units: seeText
       save:
         description: none; see text
+      sort: 0
       target:
         value: see text
   components:

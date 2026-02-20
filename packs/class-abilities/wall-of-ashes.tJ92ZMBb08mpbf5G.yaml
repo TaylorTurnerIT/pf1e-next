@@ -7,7 +7,8 @@ name: Wall of Ashes
 system:
   abilityType: su
   actions:
-    - _id: wtbslas798417au1
+    wtbslas798417au1:
+      _id: wtbslas798417au1
       activation:
         type: swift
         unchained:
@@ -19,6 +20,7 @@ system:
       range:
         units: ft
         value: '100'
+      sort: 0
       target:
         value: see text
   associations:

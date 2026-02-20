@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Remarkable Legerdemain
 system:
   actions:
-    - _id: 25dvbflxgqzhwujo
+    25dvbflxgqzhwujo:
+      _id: 25dvbflxgqzhwujo
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

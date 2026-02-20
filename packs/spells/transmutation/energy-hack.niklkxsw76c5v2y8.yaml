@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Energy Hack
 system:
   actions:
-    - _id: 2ivmxfk1ebd8xy5y
+    2ivmxfk1ebd8xy5y:
+      _id: 2ivmxfk1ebd8xy5y
       activation:
         type: immediate
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

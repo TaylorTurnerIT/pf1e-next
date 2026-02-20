@@ -7,12 +7,14 @@ name: Arcane Reservoir
 system:
   abilityType: su
   actions:
-    - _id: 06yyya125bdn84cf
+    06yyya125bdn84cf:
+      _id: 06yyya125bdn84cf
       activation:
         type: special
         unchained:
           type: special
       name: Use
+      sort: 0
   associations:
     classes:
       - Arcanist

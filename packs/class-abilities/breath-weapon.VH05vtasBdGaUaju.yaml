@@ -7,7 +7,8 @@ name: Breath Weapon
 system:
   abilityType: su
   actions:
-    - _id: cfmg3wey7soohjqp
+    cfmg3wey7soohjqp:
+      _id: cfmg3wey7soohjqp
       activation:
         type: standard
         unchained:
@@ -25,6 +26,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
         description: Reflex half
         type: ref
+      sort: 0
   associations:
     classes:
       - Sorcerer

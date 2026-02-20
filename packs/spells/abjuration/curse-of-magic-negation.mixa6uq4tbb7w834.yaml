@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Curse of Magic Negation
 system:
   actions:
-    - _id: czb1dwtap17lmudj
+    czb1dwtap17lmudj:
+      _id: czb1dwtap17lmudj
       actionType: spellsave
       activation:
         type: round
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/club.PNG
 name: Club
 system:
   actions:
-    - _id: 6dmu5en9jjonxti9
+    6dmu5en9jjonxti9:
+      _id: 6dmu5en9jjonxti9
       ability:
         attack: _default
         critMult: 2
@@ -31,9 +32,11 @@ system:
       range:
         units: melee
         value: '10'
+      sort: 0
       uses:
         cost: '0'
-    - _id: EVonago9SP7q06HQ
+    EVonago9SP7q06HQ:
+      _id: EVonago9SP7q06HQ
       ability:
         attack: _default
         critMult: 2
@@ -56,6 +59,7 @@ system:
         maxIncrements: 5
         units: ft
         value: '10'
+      sort: 100000
   baseTypes:
     - Club
   description:

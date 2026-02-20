@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Dream Dalliance
 system:
   actions:
-    - _id: 5sievvrj7cdwj94v
+    5sievvrj7cdwj94v:
+      _id: 5sievvrj7cdwj94v
       actionType: spellsave
       activation:
         type: round
@@ -22,6 +23,7 @@ system:
       save:
         description: Will disbelief, then Will partial (see text)
         type: will
+      sort: 0
       target:
         value: one creature
   components:

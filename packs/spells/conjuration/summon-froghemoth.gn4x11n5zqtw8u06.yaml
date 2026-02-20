@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Summon Froghemoth
 system:
   actions:
-    - _id: 76tch7y8453m8hrh
+    76tch7y8453m8hrh:
+      _id: 76tch7y8453m8hrh
       activation:
         type: round
         unchained:
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     somatic: true
     verbal: true

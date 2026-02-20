@@ -7,21 +7,19 @@ img: icons/commodities/treasure/bust-carved-stone.webp
 name: Waxen Image
 system:
   actions:
-    - _id: J4J77H06yThor3Jy
-      actionType: save
+    2fjTxEuj0z4z2I14:
+      _id: 2fjTxEuj0z4z2I14
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
-      name: Blind
-      save:
-        dc: '16'
-        description: Will negates
-        type: will
+      name: Touch Spell
+      sort: 200000
       target:
         value: Bound target
-    - _id: 5e1qVFwKAg5HOo0P
+    5e1qVFwKAg5HOo0P:
+      _id: 5e1qVFwKAg5HOo0P
       actionType: save
       activation:
         type: standard
@@ -36,15 +34,23 @@ system:
         dc: '16'
         description: Fortitude halves
         type: fort
+      sort: 100000
       target:
         value: Bound target
-    - _id: 2fjTxEuj0z4z2I14
+    J4J77H06yThor3Jy:
+      _id: J4J77H06yThor3Jy
+      actionType: save
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
-      name: Touch Spell
+      name: Blind
+      save:
+        dc: '16'
+        description: Will negates
+        type: will
+      sort: 0
       target:
         value: Bound target
   aura:

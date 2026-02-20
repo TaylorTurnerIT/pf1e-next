@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Gallant Inspiration
 system:
   actions:
-    - _id: 6yv31cjo3uxbq79q
+    6yv31cjo3uxbq79q:
+      _id: 6yv31cjo3uxbq79q
       actionType: spellsave
       activation:
         type: immediate
@@ -22,6 +23,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: one living creature
   components:

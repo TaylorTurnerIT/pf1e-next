@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Irresistible Dance
 system:
   actions:
-    - _id: poho0kbpznccispx
+    poho0kbpznccispx:
+      _id: poho0kbpznccispx
       actionType: spellsave
       activation:
         type: standard
@@ -23,10 +24,9 @@ system:
       save:
         description: Will partial
         type: will
+      sort: 0
       target:
         value: living creature touched
-      targets:
-        limit: '1'
   components:
     verbal: true
   description:

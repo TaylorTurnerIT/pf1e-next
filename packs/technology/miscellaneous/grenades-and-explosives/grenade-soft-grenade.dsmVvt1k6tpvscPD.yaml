@@ -7,7 +7,8 @@ img: icons/weapons/thrown/bomb-fuse-black-pink.webp
 name: Grenade (soft grenade)
 system:
   actions:
-    - _id: EvcXk9B1RtUXSlUC
+    EvcXk9B1RtUXSlUC:
+      _id: EvcXk9B1RtUXSlUC
       activation:
         type: free
         unchained:
@@ -15,12 +16,14 @@ system:
       duration:
         units: inst
       name: Prime
+      sort: 0
       uses:
         cost: '0'
         self:
           per: single
           value: 1
-    - _id: HGg7lGWRn0X5DrD1
+    HGg7lGWRn0X5DrD1:
+      _id: HGg7lGWRn0X5DrD1
       ability:
         attack: _default
         critMult: 2
@@ -37,7 +40,9 @@ system:
         maxIncrements: 5
         units: ft
         value: '10'
-    - _id: hr4tldlnzxdn57u3
+      sort: 100000
+    hr4tldlnzxdn57u3:
+      _id: hr4tldlnzxdn57u3
       activation:
         type: attack
         unchained:
@@ -62,6 +67,7 @@ system:
         dc: '15'
         description: Reflex half
         type: ref
+      sort: 200000
       uses:
         cost: '0'
   description:

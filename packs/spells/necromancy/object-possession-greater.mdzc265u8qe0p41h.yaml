@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Object Possession, Greater
 system:
   actions:
-    - _id: wvxau9r7tbe6abhs
+    wvxau9r7tbe6abhs:
+      _id: wvxau9r7tbe6abhs
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: medium
+      sort: 0
       target:
         value: unattended Gargantuan or smaller object (minimum Tiny) or construct
   components:

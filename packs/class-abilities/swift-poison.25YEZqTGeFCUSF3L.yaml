@@ -7,12 +7,14 @@ name: Swift Poison
 system:
   abilityType: ex
   actions:
-    - _id: uUtkaig9O3dojRfV
+    uUtkaig9O3dojRfV:
+      _id: uUtkaig9O3dojRfV
       activation:
         type: move
         unchained:
           type: action
       name: Apply poison
+      sort: 0
   associations:
     classes:
       - Rogue

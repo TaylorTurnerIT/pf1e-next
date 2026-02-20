@@ -8,57 +8,8 @@ name: Kundalini Infusion
 system:
   abilityType: su
   actions:
-    - _id: Wu19gXmvbmu6naVS
-      actionType: save
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      name: Root
-      save:
-        dc: 10[Base] + 2[Level] + @abilities.con.mod[Con]
-        description: Fortitude partial
-        type: fort
-    - _id: Rd8ZgIC7Pqn960iP
-      actionType: save
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      name: Sacral
-      save:
-        dc: 10[Base] + 2[Level] + @abilities.con.mod[Con]
-        description: Fortitude partial
-        type: fort
-      uses:
-        cost: '2'
-    - _id: Z92A1uAlWLcahjyY
-      actionType: save
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      name: Navel
-      save:
-        dc: 10[Base] + 2[Level] + @abilities.con.mod[Con]
-        description: Fortitude partial
-        type: fort
-      uses:
-        cost: '3'
-    - _id: wkiNFVfkOF7T2t3t
-      actionType: save
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      name: Heart
-      save:
-        dc: 10[Base] + 2[Level] + @abilities.con.mod[Con]
-        description: Fortitude partial
-        type: fort
-      uses:
-        cost: '4'
-    - _id: 0aH227riSFLLXklH
+    0aH227riSFLLXklH:
+      _id: 0aH227riSFLLXklH
       actionType: save
       activation:
         type: nonaction
@@ -69,9 +20,11 @@ system:
         dc: 10[Base] + 2[Level] + @abilities.con.mod[Con]
         description: Fortitude partial
         type: fort
+      sort: 400000
       uses:
         cost: '5'
-    - _id: 4pxsK7IPmm9HzFja
+    4pxsK7IPmm9HzFja:
+      _id: 4pxsK7IPmm9HzFja
       actionType: save
       activation:
         type: nonaction
@@ -82,9 +35,11 @@ system:
         dc: 10[Base] + 2[Level] + @abilities.con.mod[Con]
         description: Fortitude partial
         type: fort
+      sort: 500000
       uses:
         cost: '6'
-    - _id: KJ9EQCtJgVH7jjyW
+    KJ9EQCtJgVH7jjyW:
+      _id: KJ9EQCtJgVH7jjyW
       actionType: save
       activation:
         type: nonaction
@@ -95,8 +50,67 @@ system:
         dc: 10[Base] + 2[Level] + @abilities.con.mod[Con]
         description: Fortitude partial
         type: fort
+      sort: 600000
       uses:
         cost: '7'
+    Rd8ZgIC7Pqn960iP:
+      _id: Rd8ZgIC7Pqn960iP
+      actionType: save
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Sacral
+      save:
+        dc: 10[Base] + 2[Level] + @abilities.con.mod[Con]
+        description: Fortitude partial
+        type: fort
+      sort: 100000
+      uses:
+        cost: '2'
+    Wu19gXmvbmu6naVS:
+      _id: Wu19gXmvbmu6naVS
+      actionType: save
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Root
+      save:
+        dc: 10[Base] + 2[Level] + @abilities.con.mod[Con]
+        description: Fortitude partial
+        type: fort
+      sort: 0
+    Z92A1uAlWLcahjyY:
+      _id: Z92A1uAlWLcahjyY
+      actionType: save
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Navel
+      save:
+        dc: 10[Base] + 2[Level] + @abilities.con.mod[Con]
+        description: Fortitude partial
+        type: fort
+      sort: 200000
+      uses:
+        cost: '3'
+    wkiNFVfkOF7T2t3t:
+      _id: wkiNFVfkOF7T2t3t
+      actionType: save
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Heart
+      save:
+        dc: 10[Base] + 2[Level] + @abilities.con.mod[Con]
+        description: Fortitude partial
+        type: fort
+      sort: 300000
+      uses:
+        cost: '4'
   associations:
     classes:
       - Kineticist

@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Sarzari Shadow Memory
 system:
   actions:
-    - _id: ih5s7gbwfhmgq5n2
+    ih5s7gbwfhmgq5n2:
+      _id: ih5s7gbwfhmgq5n2
       actionType: spellsave
       activation:
         type: hour
@@ -23,6 +24,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: you
   components:

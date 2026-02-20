@@ -7,7 +7,8 @@ img: icons/skills/trades/music-singing-voice-blue.webp
 name: Allegro
 system:
   actions:
-    - _id: ledehcrf0sq1t8bl
+    ledehcrf0sq1t8bl:
+      _id: ledehcrf0sq1t8bl
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

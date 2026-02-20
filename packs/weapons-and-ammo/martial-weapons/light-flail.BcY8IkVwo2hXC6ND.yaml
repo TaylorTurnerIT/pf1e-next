@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/flail-light.PNG
 name: Light Flail
 system:
   actions:
-    - _id: m60q0ncozi76ggnr
+    m60q0ncozi76ggnr:
+      _id: m60q0ncozi76ggnr
       ability:
         attack: _default
         critMult: 2
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Light Flail
   description:

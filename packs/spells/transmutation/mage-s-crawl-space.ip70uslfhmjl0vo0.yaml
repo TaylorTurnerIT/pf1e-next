@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Mage's Crawl Space
 system:
   actions:
-    - _id: 7py334s5kig1hdxf
+    7py334s5kig1hdxf:
+      _id: 7py334s5kig1hdxf
       activation:
         type: standard
         unchained:
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
   components:
     material: true
     somatic: true

@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Pup Shape
 system:
   actions:
-    - _id: 2jp8sbpum0mijky1
+    2jp8sbpum0mijky1:
+      _id: 2jp8sbpum0mijky1
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Fortitude negates (and Will special, see text)
         type: fort
+      sort: 0
       target:
         value: one animal
   components:

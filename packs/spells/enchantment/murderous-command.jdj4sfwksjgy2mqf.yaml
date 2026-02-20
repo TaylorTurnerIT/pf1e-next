@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Murderous Command
 system:
   actions:
-    - _id: 8we1jrwdw2mo504l
+    8we1jrwdw2mo504l:
+      _id: 8we1jrwdw2mo504l
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one living creature
   components:

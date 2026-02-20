@@ -7,12 +7,14 @@ img: icons/weapons/staves/staff-ornate-red.webp
 name: Furious Metamagic Rod, Greater
 system:
   actions:
-    - _id: 2vqHrzZLJr6Wqh2L
+    2vqHrzZLJr6Wqh2L:
+      _id: 2vqHrzZLJr6Wqh2L
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Use
+      sort: 0
   cl: 17
   description:
     value: >-

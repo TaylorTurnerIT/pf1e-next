@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Pick Your Poison
 system:
   actions:
-    - _id: vsm2y5zlvl8nfba3
+    vsm2y5zlvl8nfba3:
+      _id: vsm2y5zlvl8nfba3
       actionType: heal
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Fortitude negates
         harmless: true
         type: fort
+      sort: 0
       target:
         value: creature touched
   components:

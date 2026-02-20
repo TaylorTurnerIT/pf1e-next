@@ -7,12 +7,14 @@ name: Friend to Nature
 system:
   abilityType: su
   actions:
-    - _id: shwknhq1mva6ho7d
+    shwknhq1mva6ho7d:
+      _id: shwknhq1mva6ho7d
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
       touch: true
   associations:
     classes:

@@ -7,7 +7,8 @@ name: Squander
 system:
   abilityType: su
   actions:
-    - _id: ab95omvzv297uqxz
+    ab95omvzv297uqxz:
+      _id: ab95omvzv297uqxz
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       range:
         units: spec
         value: '30'
+      sort: 0
       target:
         value: One creature
   associations:

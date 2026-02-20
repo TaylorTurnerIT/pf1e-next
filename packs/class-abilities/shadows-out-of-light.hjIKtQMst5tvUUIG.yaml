@@ -7,21 +7,8 @@ name: Shadows out of Light
 system:
   abilityType: su
   actions:
-    - _id: f9lqv32qw748pl9h
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      duration:
-        units: round
-        value: max(floor(@class.level/2), 1)
-      name: Use
-      range:
-        units: personal
-      target:
-        value: self
-    - _id: ZsG9UNoSXRGZ2hDx
+    ZsG9UNoSXRGZ2hDx:
+      _id: ZsG9UNoSXRGZ2hDx
       ability:
         attack: str
         critMult: 2
@@ -48,11 +35,28 @@ system:
         dc: 10 + floor(@class.unlevel /2) + @abilities.cha.mod
         description: Fortitude negates strength damage
         type: fort
+      sort: 100000
       target:
         value: one creature
       touch: true
       uses:
         cost: '0'
+    f9lqv32qw748pl9h:
+      _id: f9lqv32qw748pl9h
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: round
+        value: max(floor(@class.level/2), 1)
+      name: Use
+      range:
+        units: personal
+      sort: 0
+      target:
+        value: self
   associations:
     classes:
       - Arcanist

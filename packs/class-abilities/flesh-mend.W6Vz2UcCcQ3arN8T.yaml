@@ -7,7 +7,8 @@ name: Flesh Mend
 system:
   abilityType: sp
   actions:
-    - _id: 9dppbbbhnfrmjavo
+    9dppbbbhnfrmjavo:
+      _id: 9dppbbbhnfrmjavo
       actionType: heal
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
   associations:

@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Deft Digits
 system:
   actions:
-    - _id: 6qpzdjmmsnyivc0l
+    6qpzdjmmsnyivc0l:
+      _id: 6qpzdjmmsnyivc0l
       activation:
         type: standard
         unchained:
@@ -21,6 +22,7 @@ system:
         units: medium
       save:
         harmless: true
+      sort: 0
       target:
         value: 1 unattended gauntlet or glove
   components:

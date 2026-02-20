@@ -6,7 +6,8 @@ img: icons/magic/control/fear-fright-white.webp
 name: Melancholy Bomb
 system:
   actions:
-    - _id: 4k0ex3sx496ESFyl
+    4k0ex3sx496ESFyl:
+      _id: 4k0ex3sx496ESFyl
       ability:
         attack: dex
         critMult: 2
@@ -45,9 +46,11 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex halves splash damage
         type: ref
+      sort: 0
       splash: true
       touch: true
-    - _id: xcQOWn8JuADI2sL0
+    xcQOWn8JuADI2sL0:
+      _id: xcQOWn8JuADI2sL0
       activation:
         type: nonaction
         unchained:
@@ -66,6 +69,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Will reduces duration to 1 round
         type: will
+      sort: 100000
       uses:
         cost: '0'
   associations:

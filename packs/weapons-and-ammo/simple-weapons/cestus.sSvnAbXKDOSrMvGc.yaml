@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/cestus.png
 name: Cestus
 system:
   actions:
-    - _id: n4b4pwbmy5ncp0km
+    n4b4pwbmy5ncp0km:
+      _id: n4b4pwbmy5ncp0km
       ability:
         attack: _default
         critMult: 2
@@ -32,6 +33,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Cestus
   description:

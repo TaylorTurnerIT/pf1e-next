@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Rotting Alliance
 system:
   actions:
-    - _id: eejcse1cqsj8zhpw
+    eejcse1cqsj8zhpw:
+      _id: eejcse1cqsj8zhpw
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: >-
           one living creature/level, no two of which can be more than 60 feet

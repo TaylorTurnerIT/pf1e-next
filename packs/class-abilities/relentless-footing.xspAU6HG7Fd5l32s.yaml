@@ -7,7 +7,8 @@ name: Relentless Footing
 system:
   abilityType: ex
   actions:
-    - _id: 5mugwror1b9ydy2e
+    5mugwror1b9ydy2e:
+      _id: 5mugwror1b9ydy2e
       activation:
         type: swift
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

@@ -7,12 +7,14 @@ name: Soulrider
 system:
   abilityType: su
   actions:
-    - _id: iz1u4jrlr8qnv4lb
+    iz1u4jrlr8qnv4lb:
+      _id: iz1u4jrlr8qnv4lb
       activation:
         type: swift
         unchained:
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Arcanist

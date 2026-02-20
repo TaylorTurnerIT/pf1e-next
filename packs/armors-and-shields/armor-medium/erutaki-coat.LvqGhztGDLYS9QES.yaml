@@ -7,12 +7,14 @@ img: systems/pf1/icons/items/armor/ice-coat.png
 name: Erutaki Coat
 system:
   actions:
-    - _id: wmnPWbYpi3jWf92c
+    wmnPWbYpi3jWf92c:
+      _id: wmnPWbYpi3jWf92c
       activation:
         type: move
         unchained:
           type: action
       name: Don / Remove
+      sort: 0
   armor:
     acp: 2
     dex: 3

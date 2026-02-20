@@ -7,7 +7,8 @@ name: Divine Challenge
 system:
   abilityType: su
   actions:
-    - _id: 2vhralheuiozmr8c
+    2vhralheuiozmr8c:
+      _id: 2vhralheuiozmr8c
       activation:
         type: swift
         unchained:
@@ -19,6 +20,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: one creature
   associations:

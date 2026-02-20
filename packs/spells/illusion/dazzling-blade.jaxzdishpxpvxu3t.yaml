@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Dazzling Blade
 system:
   actions:
-    - _id: f06ny66pl9l94uzi
+    f06ny66pl9l94uzi:
+      _id: f06ny66pl9l94uzi
       actionType: spellsave
       activation:
         type: swift
@@ -22,6 +23,7 @@ system:
       save:
         description: Will negates (see text)
         type: will
+      sort: 0
       target:
         value: one metal weapon
   components:

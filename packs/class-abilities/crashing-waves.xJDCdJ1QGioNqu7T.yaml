@@ -7,7 +7,8 @@ name: Crashing Waves
 system:
   abilityType: su
   actions:
-    - _id: Y4GTXtXswsXRHV8G
+    Y4GTXtXswsXRHV8G:
+      _id: Y4GTXtXswsXRHV8G
       actionType: spellsave
       activation:
         type: nonaction
@@ -20,6 +21,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.wis.mod
         description: Fortitude negates
         type: fort
+      sort: 0
   associations:
     classes:
       - Shaman

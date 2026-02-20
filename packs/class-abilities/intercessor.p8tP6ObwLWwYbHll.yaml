@@ -7,7 +7,8 @@ name: Intercessor
 system:
   abilityType: sp
   actions:
-    - _id: urkcbu7tjgmn56yq
+    urkcbu7tjgmn56yq:
+      _id: urkcbu7tjgmn56yq
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       range:
         units: ft
         value: '10'
+      sort: 0
       target:
         value: dead humanoid
   associations:

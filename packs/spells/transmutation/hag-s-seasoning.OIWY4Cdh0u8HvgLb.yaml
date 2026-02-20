@@ -7,7 +7,8 @@ img: icons/consumables/food/salt-seasoning-spice-pink.webp
 name: Hag's Seasoning
 system:
   actions:
-    - _id: z8Kqw9PbdeGfRfkS
+    z8Kqw9PbdeGfRfkS:
+      _id: z8Kqw9PbdeGfRfkS
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: one creature
   components:

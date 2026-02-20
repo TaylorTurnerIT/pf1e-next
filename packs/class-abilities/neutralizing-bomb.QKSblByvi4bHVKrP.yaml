@@ -6,7 +6,8 @@ img: icons/magic/defensive/barrier-shield-dome-deflect-teal.webp
 name: Neutralizing Bomb
 system:
   actions:
-    - _id: 6B5T29mlYFa5hBEa
+    6B5T29mlYFa5hBEa:
+      _id: 6B5T29mlYFa5hBEa
       ability:
         attack: dex
         critMult: 2
@@ -33,6 +34,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Fortitude negates monsters poison supression
         type: fort
+      sort: 0
       splash: true
       touch: true
   associations:

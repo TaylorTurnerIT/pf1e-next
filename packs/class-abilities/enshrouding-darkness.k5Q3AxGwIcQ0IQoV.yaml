@@ -7,7 +7,8 @@ name: Enshrouding Darkness
 system:
   abilityType: su
   actions:
-    - _id: t8fty3q58a2nmq08
+    t8fty3q58a2nmq08:
+      _id: t8fty3q58a2nmq08
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: ally touched
   associations:

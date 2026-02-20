@@ -7,7 +7,8 @@ name: Bramble Armor
 system:
   abilityType: su
   actions:
-    - _id: 8w991g20urds1h4u
+    8w991g20urds1h4u:
+      _id: 8w991g20urds1h4u
       activation:
         type: free
         unchained:
@@ -18,9 +19,11 @@ system:
       name: Activate
       range:
         units: personal
+      sort: 0
       target:
         value: self
-    - _id: hWfEfeToQy9S6Hpm
+    hWfEfeToQy9S6Hpm:
+      _id: hWfEfeToQy9S6Hpm
       activation:
         type: nonaction
         unchained:
@@ -33,6 +36,7 @@ system:
       duration:
         units: inst
       name: Apply damage to enemy
+      sort: 100000
       target:
         value: >-
           foes striking you with an unarmed strike or a melee weapon without

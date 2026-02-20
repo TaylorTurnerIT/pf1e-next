@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Destabilize Powder
 system:
   actions:
-    - _id: 1iz5cu5qdp9v9fx1
+    1iz5cu5qdp9v9fx1:
+      _id: 1iz5cu5qdp9v9fx1
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Will negates (object)
         type: will
+      sort: 0
       target:
         value: 1 loaded firearm
   components:

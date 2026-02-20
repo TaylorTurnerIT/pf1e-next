@@ -7,12 +7,14 @@ name: Suffering Knowledge
 system:
   abilityType: su
   actions:
-    - _id: saq6643m4p7ca5gj
+    saq6643m4p7ca5gj:
+      _id: saq6643m4p7ca5gj
       activation:
         type: immediate
         unchained:
           type: reaction
       name: Use
+      sort: 0
   associations:
     classes:
       - Arcanist

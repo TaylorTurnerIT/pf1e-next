@@ -7,12 +7,14 @@ img: icons/commodities/tech/metal-panel.webp
 name: Memory Facet (Inhibitor)
 system:
   actions:
-    - _id: 1ba6iplxuqfmgckf
+    1ba6iplxuqfmgckf:
+      _id: 1ba6iplxuqfmgckf
       activation:
         type: passive
         unchained:
           type: passive
       name: Use
+      sort: 0
   artifact: true
   changes:
     - _id: 7VeBISj8

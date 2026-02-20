@@ -7,7 +7,8 @@ name: City Spirit
 system:
   abilityType: su
   actions:
-    - _id: 29qch84yvxpxfbnr
+    29qch84yvxpxfbnr:
+      _id: 29qch84yvxpxfbnr
       activation:
         type: swift
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

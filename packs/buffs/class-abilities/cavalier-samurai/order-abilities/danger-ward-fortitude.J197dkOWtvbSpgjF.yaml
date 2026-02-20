@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Danger Ward (Fortitude)
 system:
   actions:
-    - _id: 6kvl9vaKVNein6eF
+    6kvl9vaKVNein6eF:
+      _id: 6kvl9vaKVNein6eF
       activation:
         type: immediate
         unchained:
@@ -19,6 +20,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
   description:
     value: >-
       <p>Allows rerolling a fortitude save with a +4 competence bonus as per

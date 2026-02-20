@@ -8,7 +8,8 @@ name: Gaseous Form
 system:
   abilityType: su
   actions:
-    - _id: G6w5OZTsmxS2l3Xl
+    G6w5OZTsmxS2l3Xl:
+      _id: G6w5OZTsmxS2l3Xl
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: willing corporeal creature touched
   description:

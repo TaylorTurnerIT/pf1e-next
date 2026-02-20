@@ -7,7 +7,8 @@ img: icons/equipment/neck/necklace-simple-hook-stone.webp
 name: Grappling hook, mithral
 system:
   actions:
-    - _id: Vl2OjpyOzAneEcmO
+    Vl2OjpyOzAneEcmO:
+      _id: Vl2OjpyOzAneEcmO
       ability:
         critMult: 2
         critRange: 20
@@ -21,6 +22,7 @@ system:
         maxIncrements: 5
         units: ft
         value: '10'
+      sort: 0
   description:
     value: >-
       <p>Throwing a grappling hook requires a ranged attack roll, treating the

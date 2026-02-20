@@ -218,7 +218,8 @@ items:
     name: Light Wooden Shield
     system:
       actions:
-        - _id: ssnk6JSRh4Vo04Z9
+        ssnk6JSRh4Vo04Z9:
+          _id: ssnk6JSRh4Vo04Z9
           ability:
             attack: str
             critMult: 2
@@ -241,6 +242,7 @@ items:
           name: Bash
           range:
             units: melee
+          sort: 0
       armor:
         acp: 1
         material:
@@ -277,7 +279,8 @@ items:
     name: Shortsword
     system:
       actions:
-        - _id: lkzee7hknlqx9chs
+        lkzee7hknlqx9chs:
+          _id: lkzee7hknlqx9chs
           ability:
             attack: _default
             critMult: 2
@@ -301,6 +304,7 @@ items:
           range:
             units: melee
             value: '0'
+          sort: 0
       baseTypes:
         - Shortsword
       description:
@@ -347,7 +351,8 @@ items:
     name: Shortbow
     system:
       actions:
-        - _id: v3teurqmkaib0rai
+        v3teurqmkaib0rai:
+          _id: v3teurqmkaib0rai
           ability:
             attack: _default
             critMult: 3
@@ -373,6 +378,7 @@ items:
             maxIncrements: 10
             units: ft
             value: '60'
+          sort: 0
       ammo:
         default: JVyVrbzcgixIso9N
         type: arrow
@@ -484,7 +490,8 @@ items:
     name: Shortsword
     system:
       actions:
-        - _id: aKa67BB8RHBh8nyF
+        aKa67BB8RHBh8nyF:
+          _id: aKa67BB8RHBh8nyF
           ability:
             attack: str
             critMult: 2
@@ -508,6 +515,7 @@ items:
           range:
             units: melee
             value: '0'
+          sort: 0
       baseTypes:
         - Shortsword
       proficient: true
@@ -526,7 +534,8 @@ items:
     name: Shortbow
     system:
       actions:
-        - _id: H7c9lA6odSzWVfxW
+        H7c9lA6odSzWVfxW:
+          _id: H7c9lA6odSzWVfxW
           ability:
             attack: dex
             critMult: 3
@@ -554,6 +563,7 @@ items:
             maxIncrements: 10
             units: ft
             value: '60'
+          sort: 0
       ammo:
         default: JVyVrbzcgixIso9N
         type: arrow

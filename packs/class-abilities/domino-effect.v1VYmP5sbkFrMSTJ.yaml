@@ -7,12 +7,14 @@ name: Domino Effect
 system:
   abilityType: ex
   actions:
-    - _id: lsvo4ut9bcsron5q
+    lsvo4ut9bcsron5q:
+      _id: lsvo4ut9bcsron5q
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Investigator

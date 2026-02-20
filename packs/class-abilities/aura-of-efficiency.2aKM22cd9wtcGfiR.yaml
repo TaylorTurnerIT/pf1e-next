@@ -7,7 +7,8 @@ name: Aura of Efficiency
 system:
   abilityType: su
   actions:
-    - _id: 33jvoas66ll8yq1v
+    33jvoas66ll8yq1v:
+      _id: 33jvoas66ll8yq1v
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: 30-ft. radius aura
   associations:

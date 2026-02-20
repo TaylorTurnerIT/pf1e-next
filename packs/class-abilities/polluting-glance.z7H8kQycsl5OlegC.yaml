@@ -7,7 +7,8 @@ name: Polluting Glance
 system:
   abilityType: su
   actions:
-    - _id: AXQliD6lnbhTBrfv
+    AXQliD6lnbhTBrfv:
+      _id: AXQliD6lnbhTBrfv
       actionType: save
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: nonmagical liquid item
   associations:

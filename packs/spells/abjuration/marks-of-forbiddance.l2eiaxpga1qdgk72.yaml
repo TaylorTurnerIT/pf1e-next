@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Marks of Forbiddance
 system:
   actions:
-    - _id: 9l4qix7a1ge6ujv7
+    9l4qix7a1ge6ujv7:
+      _id: 9l4qix7a1ge6ujv7
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates; see text
         type: will
+      sort: 0
       target:
         value: one enemy and one ally
   components:

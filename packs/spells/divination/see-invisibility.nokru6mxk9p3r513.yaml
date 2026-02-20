@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-glow-angry-red.webp
 name: See Invisibility
 system:
   actions:
-    - _id: bsp4977nfva03n11
+    bsp4977nfva03n11:
+      _id: bsp4977nfva03n11
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Phantasmal Web
 system:
   actions:
-    - _id: 5larwotg9zo25iat
+    5larwotg9zo25iat:
+      _id: 5larwotg9zo25iat
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will disbelief, then Fortitude partial; see text
         type: fort
+      sort: 0
       target:
         value: one creature/level, no two of which may be more than 30 ft. apart
   components:

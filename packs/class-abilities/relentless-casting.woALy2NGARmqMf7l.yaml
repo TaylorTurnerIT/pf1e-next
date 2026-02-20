@@ -7,12 +7,14 @@ name: Relentless Casting
 system:
   abilityType: su
   actions:
-    - _id: cxwinc5cicvmbhn2
+    cxwinc5cicvmbhn2:
+      _id: cxwinc5cicvmbhn2
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Psychic

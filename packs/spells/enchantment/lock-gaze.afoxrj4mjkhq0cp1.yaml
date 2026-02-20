@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Lock Gaze
 system:
   actions:
-    - _id: cx0huwxu5mos4x92
+    cx0huwxu5mos4x92:
+      _id: cx0huwxu5mos4x92
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/pickaxe.png
 name: Pickaxe
 system:
   actions:
-    - _id: uqkkxje3k3xbxlhr
+    uqkkxje3k3xbxlhr:
+      _id: uqkkxje3k3xbxlhr
       ability:
         attack: _default
         critMult: 4
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Pickaxe
   description:

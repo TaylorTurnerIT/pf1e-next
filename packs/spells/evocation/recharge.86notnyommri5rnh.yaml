@@ -7,7 +7,8 @@ img: icons/commodities/tech/tube-chamber-lightning.webp
 name: Recharge
 system:
   actions:
-    - _id: ut7qjd8ikjlhblhr
+    ut7qjd8ikjlhblhr:
+      _id: ut7qjd8ikjlhblhr
       actionType: spellsave
       activation:
         type: round
@@ -22,6 +23,7 @@ system:
       save:
         description: Fortitude negates (object)
         type: fort
+      sort: 0
       target:
         value: object touched
   components:

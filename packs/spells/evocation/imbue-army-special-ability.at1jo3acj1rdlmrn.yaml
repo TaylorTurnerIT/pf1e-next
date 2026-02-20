@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Imbue Army Special Ability
 system:
   actions:
-    - _id: p1yjb1bc2c95tx1v
+    p1yjb1bc2c95tx1v:
+      _id: p1yjb1bc2c95tx1v
       actionType: spellsave
       activation:
         cost: 10
@@ -26,6 +27,7 @@ system:
         description: none or Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: one army
   components:

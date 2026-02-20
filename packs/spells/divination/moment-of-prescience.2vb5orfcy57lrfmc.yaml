@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Moment of Prescience
 system:
   actions:
-    - _id: n9uygcdbi2bpo0jj
+    n9uygcdbi2bpo0jj:
+      _id: n9uygcdbi2bpo0jj
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

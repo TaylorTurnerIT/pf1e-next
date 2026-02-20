@@ -7,7 +7,8 @@ name: Wild Mount Shape
 system:
   abilityType: su
   actions:
-    - _id: yudl1xv5uos0ypdh
+    yudl1xv5uos0ypdh:
+      _id: yudl1xv5uos0ypdh
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: mount
   associations:

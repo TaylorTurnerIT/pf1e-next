@@ -7,7 +7,8 @@ img: icons/magic/symbols/runes-star-orange.webp
 name: Dispel Good
 system:
   actions:
-    - _id: vvds8l02sffg6tsj
+    vvds8l02sffg6tsj:
+      _id: vvds8l02sffg6tsj
       actionType: spellsave
       activation:
         type: standard
@@ -22,12 +23,11 @@ system:
         units: touch
       save:
         description: see text
+      sort: 0
       target:
         value: >-
           you and a touched good creature from another plane, or you and an
           enchantment or good spell on a touched creature or object
-      targets:
-        limit: '2'
   components:
     divineFocus: 1
     somatic: true

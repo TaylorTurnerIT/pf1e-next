@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Maze of Madness and Suffering
 system:
   actions:
-    - _id: j0cbiskha5d2m6ps
+    j0cbiskha5d2m6ps:
+      _id: j0cbiskha5d2m6ps
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Will partial, see below
         type: will
+      sort: 0
       target:
         value: one creature
   components:

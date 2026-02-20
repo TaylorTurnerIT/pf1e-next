@@ -7,7 +7,8 @@ name: Painful Reminder
 system:
   abilityType: su
   actions:
-    - _id: m60a5imq1fu7hxts
+    m60a5imq1fu7hxts:
+      _id: m60a5imq1fu7hxts
       actionType: save
       activation:
         type: swift
@@ -23,6 +24,7 @@ system:
       duration:
         units: inst
       name: Use
+      sort: 0
       target:
         value: creature damaged
   associations:

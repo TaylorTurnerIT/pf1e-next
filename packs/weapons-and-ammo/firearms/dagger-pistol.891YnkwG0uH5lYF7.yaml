@@ -7,32 +7,8 @@ img: icons/weapons/guns/gun-pistol-wood.webp
 name: Dagger Pistol
 system:
   actions:
-    - _id: sqCg7RufEGGAlDe8
-      ability:
-        attack: _default
-        critMult: 3
-        critRange: 20
-      actionType: rwak
-      activation:
-        type: attack
-        unchained:
-          type: attack
-      damage:
-        parts:
-          - formula: sizeRoll(1, 4, @size)
-            types:
-              - bludgeoning
-              - piercing
-      duration:
-        units: inst
-      extraAttacks:
-        type: standard
-      name: Attack (Firearm)
-      range:
-        maxIncrements: 10
-        units: ft
-        value: '10'
-    - _id: b3200vuwhkhase6p
+    b3200vuwhkhase6p:
+      _id: b3200vuwhkhase6p
       ability:
         attack: dex
         critMult: 3
@@ -61,6 +37,34 @@ system:
         maxIncrements: 10
         units: melee
         value: '10'
+      sort: 100000
+    sqCg7RufEGGAlDe8:
+      _id: sqCg7RufEGGAlDe8
+      ability:
+        attack: _default
+        critMult: 3
+        critRange: 20
+      actionType: rwak
+      activation:
+        type: attack
+        unchained:
+          type: attack
+      damage:
+        parts:
+          - formula: sizeRoll(1, 4, @size)
+            types:
+              - bludgeoning
+              - piercing
+      duration:
+        units: inst
+      extraAttacks:
+        type: standard
+      name: Attack (Firearm)
+      range:
+        maxIncrements: 10
+        units: ft
+        value: '10'
+      sort: 0
   ammo:
     capacity: 1
     explode: 5

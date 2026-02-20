@@ -8,20 +8,24 @@ name: Clockwork Puppet
 system:
   abilityType: su
   actions:
-    - _id: a3GzrhlWDg4pdZN3
-      activation:
-        type: standard
-        unchained:
-          type: nonaction
-      name: Controlled
-      uses:
-        cost: '0'
-    - _id: 2E8nA3czZ1dkNTBL
+    2E8nA3czZ1dkNTBL:
+      _id: 2E8nA3czZ1dkNTBL
       activation:
         type: standard
         unchained:
           type: nonaction
       name: Self-guided
+      sort: 100000
+    a3GzrhlWDg4pdZN3:
+      _id: a3GzrhlWDg4pdZN3
+      activation:
+        type: standard
+        unchained:
+          type: nonaction
+      name: Controlled
+      sort: 0
+      uses:
+        cost: '0'
   associations:
     classes:
       - Kineticist

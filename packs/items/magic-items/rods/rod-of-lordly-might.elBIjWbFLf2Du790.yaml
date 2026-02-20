@@ -7,67 +7,8 @@ img: icons/weapons/staves/staff-ornate-wood-red.webp
 name: Rod of Lordly Might
 system:
   actions:
-    - _id: UwJi7WuKsoxOpfOo
-      ability:
-        attack: str
-        critMult: 2
-        critRange: 20
-      actionType: msak
-      activation:
-        type: attack
-        unchained:
-          type: attack
-      duration:
-        units: spec
-        value: 1 round/level; see text
-      img: icons/magic/control/silhouette-hold-change-green.webp
-      name: Hold Person
-      range:
-        units: touch
-      save:
-        dc: '14'
-        description: Will negates; see text
-        type: will
-      target:
-        value: one humanoid creature
-      touch: true
-      uses:
-        cost: '1'
-        self:
-          maxFormula: '1'
-          per: day
-          value: 1
-    - _id: KMZR2pEv48FoMX6C
-      actionType: spellsave
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      area: 10 foot radius
-      duration:
-        units: spec
-        value: 19 rounds or 1 round; see text
-      img: icons/magic/control/fear-fright-monster-grin-red-orange.webp
-      measureTemplate:
-        size: '10'
-        type: circle
-      name: Fear
-      range:
-        units: ft
-        value: '10'
-      save:
-        dc: '16'
-        description: Will partial
-        type: will
-      target:
-        value: All enemies viewing
-      uses:
-        self:
-          maxFormula: '1'
-          per: day
-          value: 1
-    - _id: DMPIZ66MOMzPuVen
+    DMPIZ66MOMzPuVen:
+      _id: DMPIZ66MOMzPuVen
       ability:
         attack: str
         critMult: 2
@@ -93,16 +34,18 @@ system:
         dc: '17'
         description: Will half
         type: will
+      sort: 200000
       touch: true
       uses:
         self:
           maxFormula: '1'
           per: day
           value: 1
-    - _id: RcyJWqBuDCHMPkfC
+    ISxQUBUA5MTlLkPa:
+      _id: ISxQUBUA5MTlLkPa
       ability:
         attack: str
-        critMult: 2
+        critMult: 3
         critRange: 20
         damage: str
       actionType: mwak
@@ -110,21 +53,24 @@ system:
         type: attack
         unchained:
           type: attack
-      attackBonus: 2[Enhancement]
-      attackName: Light mace
+      attackBonus: 3[Enhancement]
+      attackName: Shortspear
       damage:
         parts:
-          - formula: sizeRoll(1, 6, @size) + 2[Enhancement]
+          - formula: sizeRoll(1, 8, @size) + 3[Enhancement]
             types:
-              - bludgeoning
+              - piercing
       duration:
         units: inst
       extraAttacks:
         type: standard
-      name: Attack (as light mace)
+      img: icons/weapons/polearms/spear-hooked-red.webp
+      name: Attack (as longspear)
       range:
-        units: melee
-    - _id: K4riqG1rzVCYtFrS
+        units: reach
+      sort: 700000
+    K4riqG1rzVCYtFrS:
+      _id: K4riqG1rzVCYtFrS
       ability:
         attack: str
         critMult: 2
@@ -154,7 +100,100 @@ system:
       name: Attack (as flaming longsword)
       range:
         units: melee
-    - _id: WEysiyJ7Y20drEeN
+      sort: 400000
+    KMZR2pEv48FoMX6C:
+      _id: KMZR2pEv48FoMX6C
+      actionType: spellsave
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      area: 10 foot radius
+      duration:
+        units: spec
+        value: 19 rounds or 1 round; see text
+      img: icons/magic/control/fear-fright-monster-grin-red-orange.webp
+      measureTemplate:
+        size: '10'
+        type: circle
+      name: Fear
+      range:
+        units: ft
+        value: '10'
+      save:
+        dc: '16'
+        description: Will partial
+        type: will
+      sort: 100000
+      target:
+        value: All enemies viewing
+      uses:
+        self:
+          maxFormula: '1'
+          per: day
+          value: 1
+    RcyJWqBuDCHMPkfC:
+      _id: RcyJWqBuDCHMPkfC
+      ability:
+        attack: str
+        critMult: 2
+        critRange: 20
+        damage: str
+      actionType: mwak
+      activation:
+        type: attack
+        unchained:
+          type: attack
+      attackBonus: 2[Enhancement]
+      attackName: Light mace
+      damage:
+        parts:
+          - formula: sizeRoll(1, 6, @size) + 2[Enhancement]
+            types:
+              - bludgeoning
+      duration:
+        units: inst
+      extraAttacks:
+        type: standard
+      name: Attack (as light mace)
+      range:
+        units: melee
+      sort: 300000
+    UwJi7WuKsoxOpfOo:
+      _id: UwJi7WuKsoxOpfOo
+      ability:
+        attack: str
+        critMult: 2
+        critRange: 20
+      actionType: msak
+      activation:
+        type: attack
+        unchained:
+          type: attack
+      duration:
+        units: spec
+        value: 1 round/level; see text
+      img: icons/magic/control/silhouette-hold-change-green.webp
+      name: Hold Person
+      range:
+        units: touch
+      save:
+        dc: '14'
+        description: Will negates; see text
+        type: will
+      sort: 0
+      target:
+        value: one humanoid creature
+      touch: true
+      uses:
+        cost: '1'
+        self:
+          maxFormula: '1'
+          per: day
+          value: 1
+    WEysiyJ7Y20drEeN:
+      _id: WEysiyJ7Y20drEeN
       ability:
         attack: str
         critMult: 3
@@ -180,7 +219,9 @@ system:
       name: Attack (as batleaxe)
       range:
         units: melee
-    - _id: WyRQnXNJyQl4GVTw
+      sort: 500000
+    WyRQnXNJyQl4GVTw:
+      _id: WyRQnXNJyQl4GVTw
       ability:
         attack: str
         critMult: 2
@@ -206,32 +247,7 @@ system:
       name: Attack (as shortspear)
       range:
         units: melee
-    - _id: ISxQUBUA5MTlLkPa
-      ability:
-        attack: str
-        critMult: 3
-        critRange: 20
-        damage: str
-      actionType: mwak
-      activation:
-        type: attack
-        unchained:
-          type: attack
-      attackBonus: 3[Enhancement]
-      attackName: Shortspear
-      damage:
-        parts:
-          - formula: sizeRoll(1, 8, @size) + 3[Enhancement]
-            types:
-              - piercing
-      duration:
-        units: inst
-      extraAttacks:
-        type: standard
-      img: icons/weapons/polearms/spear-hooked-red.webp
-      name: Attack (as longspear)
-      range:
-        units: reach
+      sort: 600000
   aura:
     custom: true
     school: Varies

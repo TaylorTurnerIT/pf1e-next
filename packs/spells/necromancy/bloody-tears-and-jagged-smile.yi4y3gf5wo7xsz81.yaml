@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Bloody Tears and Jagged Smile
 system:
   actions:
-    - _id: 8ax99teto2dtpoxb
+    8ax99teto2dtpoxb:
+      _id: 8ax99teto2dtpoxb
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you and see text
   components:

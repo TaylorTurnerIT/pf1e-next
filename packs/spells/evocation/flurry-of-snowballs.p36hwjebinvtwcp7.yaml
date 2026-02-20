@@ -7,7 +7,8 @@ img: systems/pf1/icons/spells/fireball-sky-1.jpg
 name: Flurry of Snowballs
 system:
   actions:
-    - _id: t9x2tat5bh2btiv5
+    t9x2tat5bh2btiv5:
+      _id: t9x2tat5bh2btiv5
       actionType: spellsave
       activation:
         type: standard
@@ -36,6 +37,7 @@ system:
       save:
         description: Reflex half
         type: ref
+      sort: 0
   components:
     somatic: true
     verbal: true

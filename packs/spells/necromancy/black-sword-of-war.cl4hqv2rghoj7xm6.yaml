@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Black Sword of War
 system:
   actions:
-    - _id: 3b10s11llugy9syi
+    3b10s11llugy9syi:
+      _id: 3b10s11llugy9syi
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         description: Will negates (object)
         harmless: true
         type: will
+      sort: 0
       target:
         value: piercing or slashing manufactured weapon touched
   components:

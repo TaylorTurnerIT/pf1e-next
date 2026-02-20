@@ -8,7 +8,8 @@ name: Reverse Shift
 system:
   abilityType: sp
   actions:
-    - _id: tqbtsj0vk1ijg5wp
+    tqbtsj0vk1ijg5wp:
+      _id: tqbtsj0vk1ijg5wp
       activation:
         type: standard
         unchained:
@@ -17,6 +18,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
       uses:

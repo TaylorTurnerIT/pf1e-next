@@ -7,7 +7,8 @@ name: Recall
 system:
   abilityType: su
   actions:
-    - _id: lz2izxqzxngbru67
+    lz2izxqzxngbru67:
+      _id: lz2izxqzxngbru67
       activation:
         type: standard
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
   associations:

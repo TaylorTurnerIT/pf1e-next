@@ -7,7 +7,8 @@ name: Master's Illusion
 system:
   abilityType: sp
   actions:
-    - _id: d2zvkz1q71p6psph
+    d2zvkz1q71p6psph:
+      _id: d2zvkz1q71p6psph
       activation:
         type: standard
         unchained:
@@ -24,6 +25,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.wis.mod
         description: Will negates
         type: will
+      sort: 0
       target:
         value: allies within range
   associations:

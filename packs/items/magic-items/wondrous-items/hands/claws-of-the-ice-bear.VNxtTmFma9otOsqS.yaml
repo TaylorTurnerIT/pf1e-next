@@ -7,7 +7,26 @@ img: icons/equipment/hand/gauntlet-clawed-steel-blue.webp
 name: Claws of the Ice Bear
 system:
   actions:
-    - _id: UK92AtoIu1z2Zx3o
+    MNsXX7oQuvSszaKB:
+      _id: MNsXX7oQuvSszaKB
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      description: <p>@Embed[Compendium.pf1.spells.Item.3mfmhx8avu7h3iom inline=true]</p>
+      img: icons/creatures/invertebrates/spider-pink-purple.webp
+      name: Activate Spider Climb
+      notes:
+        effect:
+          - '@Apply[Compendium.pf1.buffs.Item.0KISG8qU22ncv72d]'
+      sort: 100000
+      uses:
+        self:
+          maxFormula: '3'
+          per: day
+          value: 3
+    UK92AtoIu1z2Zx3o:
+      _id: UK92AtoIu1z2Zx3o
       ability:
         attack: _default
         critMult: 2
@@ -31,24 +50,9 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
       uses:
         cost: '0'
-    - _id: MNsXX7oQuvSszaKB
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      description: <p>@Embed[Compendium.pf1.spells.Item.3mfmhx8avu7h3iom inline=true]</p>
-      img: icons/creatures/invertebrates/spider-pink-purple.webp
-      name: Activate Spider Climb
-      notes:
-        effect:
-          - '@Apply[Compendium.pf1.buffs.Item.0KISG8qU22ncv72d]'
-      uses:
-        self:
-          maxFormula: '3'
-          per: day
-          value: 3
   aura:
     school: trs
   baseTypes:

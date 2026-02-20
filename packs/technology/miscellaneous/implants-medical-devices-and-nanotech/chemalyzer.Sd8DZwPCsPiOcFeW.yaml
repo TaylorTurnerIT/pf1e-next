@@ -7,12 +7,14 @@ img: icons/tools/smithing/furnace-fire-metal-orange.webp
 name: Chemalyzer
 system:
   actions:
-    - _id: 8pjpv6rdmeuuq8lx
+    8pjpv6rdmeuuq8lx:
+      _id: 8pjpv6rdmeuuq8lx
       activation:
         type: move
         unchained:
           type: action
       name: Use
+      sort: 0
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>

@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Cursed Treasure
 system:
   actions:
-    - _id: 4ptvh5qamsp0m0xz
+    4ptvh5qamsp0m0xz:
+      _id: 4ptvh5qamsp0m0xz
       actionType: spellsave
       activation:
         type: minute
@@ -22,6 +23,7 @@ system:
       save:
         description: Fortitude negates (object), then Will negates (see text)
         type: fort
+      sort: 0
       target:
         value: unattended object touched
   components:

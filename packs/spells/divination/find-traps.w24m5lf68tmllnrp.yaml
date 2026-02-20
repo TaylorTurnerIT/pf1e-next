@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Find Traps
 system:
   actions:
-    - _id: yflt72axqqkj0vt3
+    yflt72axqqkj0vt3:
+      _id: yflt72axqqkj0vt3
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

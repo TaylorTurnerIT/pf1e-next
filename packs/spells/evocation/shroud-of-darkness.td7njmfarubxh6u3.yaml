@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Shroud of Darkness
 system:
   actions:
-    - _id: rm4djii6jehw53on
+    rm4djii6jehw53on:
+      _id: rm4djii6jehw53on
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature/3 levels, no two of which can be more than 30 ft. apart
   components:

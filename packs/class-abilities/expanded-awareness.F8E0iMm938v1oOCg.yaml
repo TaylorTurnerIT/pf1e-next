@@ -7,7 +7,8 @@ name: Expanded Awareness
 system:
   abilityType: su
   actions:
-    - _id: 4srtlaxarwrgn738
+    4srtlaxarwrgn738:
+      _id: 4srtlaxarwrgn738
       activation:
         type: move
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

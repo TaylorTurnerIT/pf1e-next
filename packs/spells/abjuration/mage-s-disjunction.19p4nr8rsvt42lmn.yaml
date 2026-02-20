@@ -7,25 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Mage's Disjunction
 system:
   actions:
-    - _id: reeuysfkrlpz752l
-      actionType: spellsave
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      duration:
-        units: minute
-        value: '@cl'
-      name: Single Item
-      range:
-        units: close
-      save:
-        description: Will negates (object)
-        type: will
-      target:
-        value: one magic item (see text)
-    - _id: PtWbbWVjeWA5YsEs
+    PtWbbWVjeWA5YsEs:
+      _id: PtWbbWVjeWA5YsEs
       actionType: spellsave
       activation:
         type: standard
@@ -47,6 +30,27 @@ system:
       save:
         description: Will negates (object)
         type: will
+      sort: 100000
+    reeuysfkrlpz752l:
+      _id: reeuysfkrlpz752l
+      actionType: spellsave
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: minute
+        value: '@cl'
+      name: Single Item
+      range:
+        units: close
+      save:
+        description: Will negates (object)
+        type: will
+      sort: 0
+      target:
+        value: one magic item (see text)
   components:
     verbal: true
   description:

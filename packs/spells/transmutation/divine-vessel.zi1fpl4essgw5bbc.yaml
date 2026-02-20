@@ -7,7 +7,8 @@ img: icons/magic/light/explosion-beam-impact-silhouette.webp
 name: Divine Vessel
 system:
   actions:
-    - _id: m2u2j78p3cjk9iis
+    m2u2j78p3cjk9iis:
+      _id: m2u2j78p3cjk9iis
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

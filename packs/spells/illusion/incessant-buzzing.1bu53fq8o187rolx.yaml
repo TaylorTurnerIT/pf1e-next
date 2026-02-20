@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Incessant Buzzing
 system:
   actions:
-    - _id: nrggvvqw3veonlpv
+    nrggvvqw3veonlpv:
+      _id: nrggvvqw3veonlpv
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
   components:
     divineFocus: 2
     material: true

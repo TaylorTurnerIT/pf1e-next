@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Enemy Insight
 system:
   actions:
-    - _id: vdkmy2cpl3kaeyyc
+    vdkmy2cpl3kaeyyc:
+      _id: vdkmy2cpl3kaeyyc
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: >-
           you plus one willing creature/3 levels, no two of which can be more

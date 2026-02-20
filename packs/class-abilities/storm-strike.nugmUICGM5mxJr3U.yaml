@@ -7,7 +7,8 @@ name: Storm Strike
 system:
   abilityType: su
   actions:
-    - _id: mwbsvz8wyffxwhpv
+    mwbsvz8wyffxwhpv:
+      _id: mwbsvz8wyffxwhpv
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: weapon touched
   associations:

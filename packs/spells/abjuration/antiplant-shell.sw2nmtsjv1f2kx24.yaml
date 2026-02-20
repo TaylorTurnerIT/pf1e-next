@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Antiplant Shell
 system:
   actions:
-    - _id: msqc37y11cgcifor
+    msqc37y11cgcifor:
+      _id: msqc37y11cgcifor
       activation:
         type: standard
         unchained:
@@ -28,6 +29,7 @@ system:
       range:
         units: ft
         value: '10'
+      sort: 0
   components:
     divineFocus: 1
     somatic: true

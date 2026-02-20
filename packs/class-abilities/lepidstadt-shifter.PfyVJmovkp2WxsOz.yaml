@@ -7,12 +7,14 @@ name: Lepidstadt Shifter
 system:
   abilityType: su
   actions:
-    - _id: sghnoj6zbpx1fsad
+    sghnoj6zbpx1fsad:
+      _id: sghnoj6zbpx1fsad
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Arcanist

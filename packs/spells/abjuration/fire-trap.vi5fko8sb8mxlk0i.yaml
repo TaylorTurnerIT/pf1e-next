@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Fire Trap
 system:
   actions:
-    - _id: 4wd7r13wsmz40y23
+    4wd7r13wsmz40y23:
+      _id: 4wd7r13wsmz40y23
       actionType: spellsave
       activation:
         cost: 10
@@ -25,6 +26,7 @@ system:
       save:
         description: Reflex half; see text
         type: ref
+      sort: 0
       target:
         value: object touched
   components:

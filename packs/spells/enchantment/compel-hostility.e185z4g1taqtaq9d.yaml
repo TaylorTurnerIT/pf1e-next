@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Compel Hostility
 system:
   actions:
-    - _id: 2jxg92mtwt56hqi2
+    2jxg92mtwt56hqi2:
+      _id: 2jxg92mtwt56hqi2
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
         units: personal
       save:
         description: see text
+      sort: 0
       target:
         value: you
   components:

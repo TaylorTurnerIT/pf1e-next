@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Curse of Fell Seasons
 system:
   actions:
-    - _id: ktd9uv6va8o799p9
+    ktd9uv6va8o799p9:
+      _id: ktd9uv6va8o799p9
       activation:
         cost: 10
         type: minute
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
   components:
     focus: true
     somatic: true

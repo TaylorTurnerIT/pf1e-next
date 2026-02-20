@@ -7,12 +7,14 @@ name: Strangler
 system:
   abilityType: ex
   actions:
-    - _id: gkjyLzA7EQzJ1gaH
+    gkjyLzA7EQzJ1gaH:
+      _id: gkjyLzA7EQzJ1gaH
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Use
+      sort: 0
   associations:
     classes:
       - Ninja

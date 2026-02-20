@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Naga Shape III
 system:
   actions:
-    - _id: tr0soat1r3p5wyzv
+    tr0soat1r3p5wyzv:
+      _id: tr0soat1r3p5wyzv
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

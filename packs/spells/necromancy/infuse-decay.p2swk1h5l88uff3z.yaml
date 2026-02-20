@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Infuse Decay
 system:
   actions:
-    - _id: 11454nos671mv439
+    11454nos671mv439:
+      _id: 11454nos671mv439
       actionType: spellsave
       activation:
         cost: 10
@@ -26,6 +27,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: corporeal undead touched; see text
   components:

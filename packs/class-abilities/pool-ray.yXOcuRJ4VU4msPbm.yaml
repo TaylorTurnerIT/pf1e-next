@@ -6,7 +6,8 @@ img: systems/pf1/icons/spells/enchant-red-3.jpg
 name: Pool Ray
 system:
   actions:
-    - _id: tzb6xj5yd7fhvvtj
+    tzb6xj5yd7fhvvtj:
+      _id: tzb6xj5yd7fhvvtj
       activation:
         type: standard
         unchained:
@@ -15,6 +16,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: ranged weapon held
   associations:

@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Blood Mist
 system:
   actions:
-    - _id: yxojitac1vczzbte
+    yxojitac1vczzbte:
+      _id: yxojitac1vczzbte
       actionType: spellsave
       activation:
         type: standard
@@ -28,6 +29,7 @@ system:
       save:
         description: Fortitude negates (see text)
         type: fort
+      sort: 0
   components:
     material: true
     somatic: true

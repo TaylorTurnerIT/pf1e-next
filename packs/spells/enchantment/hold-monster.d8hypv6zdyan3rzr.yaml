@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Hold Monster
 system:
   actions:
-    - _id: rdn8rg7z62nou53q
+    rdn8rg7z62nou53q:
+      _id: rdn8rg7z62nou53q
       actionType: spellsave
       activation:
         type: standard
@@ -23,10 +24,9 @@ system:
       save:
         description: Will negates; see text
         type: will
+      sort: 0
       target:
         value: one living creature
-      targets:
-        limit: '1'
   components:
     divineFocus: 2
     material: true

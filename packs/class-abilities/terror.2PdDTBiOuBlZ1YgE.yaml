@@ -7,7 +7,8 @@ name: Terror
 system:
   abilityType: su
   actions:
-    - _id: j74bakms139yf20b
+    j74bakms139yf20b:
+      _id: j74bakms139yf20b
       activation:
         type: standard
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
       touch: true

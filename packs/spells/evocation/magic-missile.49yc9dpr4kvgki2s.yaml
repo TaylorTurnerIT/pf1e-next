@@ -7,7 +7,8 @@ img: systems/pf1/icons/spells/fire-arrows-sky-1.jpg
 name: Magic Missile
 system:
   actions:
-    - _id: 9x7u6zogp4pmao3y
+    9x7u6zogp4pmao3y:
+      _id: 9x7u6zogp4pmao3y
       ability:
         critMult: 2
         critRange: 20
@@ -34,6 +35,7 @@ system:
       name: Use
       range:
         units: medium
+      sort: 0
       target:
         value: up to five creatures, no two of which can be more than 15 ft. apart
   components:

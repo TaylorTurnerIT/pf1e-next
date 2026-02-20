@@ -7,7 +7,8 @@ img: systems/pf1/icons/skills/light_02.jpg
 name: Identifier's Eye
 system:
   actions:
-    - _id: RZp8kOV5hVoAd4ag
+    RZp8kOV5hVoAd4ag:
+      _id: RZp8kOV5hVoAd4ag
       ability:
         attack: str
         critMult: 2
@@ -29,6 +30,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature touched
       touch: true

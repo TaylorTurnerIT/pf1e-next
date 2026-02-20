@@ -7,12 +7,14 @@ img: icons/equipment/chest/shirt-simple-white.webp
 name: Straitjacket, masterwork
 system:
   actions:
-    - _id: D1WYtiiQPUNgDvsd
+    D1WYtiiQPUNgDvsd:
+      _id: D1WYtiiQPUNgDvsd
       activation:
         type: minute
         unchained:
           type: minute
       name: Bind
+      sort: 0
   description:
     value: >-
       <p>Fashioned of durable canvas and leather straps, this instrument of

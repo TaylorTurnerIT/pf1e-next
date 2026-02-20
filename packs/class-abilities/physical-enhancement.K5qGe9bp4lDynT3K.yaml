@@ -7,12 +7,14 @@ name: Physical Enhancement
 system:
   abilityType: su
   actions:
-    - _id: 4s256tf8fp25jwc1
+    4s256tf8fp25jwc1:
+      _id: 4s256tf8fp25jwc1
       activation:
         type: passive
         unchained:
           type: passive
       name: Use
+      sort: 0
   changes:
     - _id: 7ufw57l2
       formula: 1 + floor(@class.unlevel / 5)

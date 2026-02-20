@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Litany of Warding
 system:
   actions:
-    - _id: w7mzah72ussi4nfr
+    w7mzah72ussi4nfr:
+      _id: w7mzah72ussi4nfr
       activation:
         type: swift
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

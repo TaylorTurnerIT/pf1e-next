@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Sepia Snake Sigil
 system:
   actions:
-    - _id: o7c51xb8pfrmily9
+    o7c51xb8pfrmily9:
+      _id: o7c51xb8pfrmily9
       actionType: spellsave
       activation:
         cost: 10
@@ -26,6 +27,7 @@ system:
       save:
         description: Reflex negates
         type: ref
+      sort: 0
       target:
         value: one touched book or written work
   components:

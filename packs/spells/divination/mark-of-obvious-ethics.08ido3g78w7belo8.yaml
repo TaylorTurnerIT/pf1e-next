@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Mark of Obvious Ethics
 system:
   actions:
-    - _id: 4l77gbx814k5a0au
+    4l77gbx814k5a0au:
+      _id: 4l77gbx814k5a0au
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: creature touched
   components:

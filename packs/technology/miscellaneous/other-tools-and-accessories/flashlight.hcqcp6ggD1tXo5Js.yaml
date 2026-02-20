@@ -7,7 +7,8 @@ img: icons/magic/light/circle-window-clock-blue.webp
 name: Flashlight
 system:
   actions:
-    - _id: um8c61ewgzqauh3z
+    um8c61ewgzqauh3z:
+      _id: um8c61ewgzqauh3z
       activation:
         type: move
         unchained:
@@ -24,6 +25,7 @@ system:
         size: '60'
         type: cone
       name: Use
+      sort: 0
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>

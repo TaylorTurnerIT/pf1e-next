@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Forced Mutation
 system:
   actions:
-    - _id: CbDC1iwoO5g4eNSy
+    CbDC1iwoO5g4eNSy:
+      _id: CbDC1iwoO5g4eNSy
       ability:
         attack: str
         critMult: 2
@@ -27,6 +28,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: living creature touched
       touch: true

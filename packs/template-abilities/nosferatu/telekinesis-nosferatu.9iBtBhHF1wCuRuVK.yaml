@@ -8,7 +8,8 @@ name: Telekinesis (Nosferatu)
 system:
   abilityType: su
   actions:
-    - _id: H9rUMXjifeVwLdgM
+    H9rUMXjifeVwLdgM:
+      _id: H9rUMXjifeVwLdgM
       actionType: spellsave
       activation:
         type: standard
@@ -26,11 +27,13 @@ system:
         dc: 10 + floor(@attributes.hd.total / 2) + @abilities.cha.mod
         description: Will negates
         type: will
+      sort: 0
       target:
         value: >-
           an object weighing no more than 25 pounds per caster level (maximum
           375 pounds)
-    - _id: jDtPoln7GOGw8FBM
+    jDtPoln7GOGw8FBM:
+      _id: jDtPoln7GOGw8FBM
       ability:
         attack: cha
         critMult: 2
@@ -49,7 +52,9 @@ system:
       name: Combat Maneuver
       range:
         units: long
-    - _id: wUKK2Vpld2bwYJW3
+      sort: 100000
+    wUKK2Vpld2bwYJW3:
+      _id: wUKK2Vpld2bwYJW3
       ability:
         critMult: 2
         critRange: 20
@@ -72,6 +77,7 @@ system:
         dc: 10 + floor(@attributes.hd.total / 2) + @abilities.cha.mod
         description: Will negates
         type: will
+      sort: 200000
       target:
         value: one object or creature per caster level (maximum 15)
   description:

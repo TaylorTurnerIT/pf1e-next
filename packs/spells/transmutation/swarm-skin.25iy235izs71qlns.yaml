@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Swarm Skin
 system:
   actions:
-    - _id: 20j608xuyze5s7om
+    20j608xuyze5s7om:
+      _id: 20j608xuyze5s7om
       activation:
         type: standard
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

@@ -7,7 +7,8 @@ img: icons/creatures/unholy/demon-horned-winged-laughing.webp
 name: Symbol of Laughter
 system:
   actions:
-    - _id: ju6g3f914fdnxy99
+    ju6g3f914fdnxy99:
+      _id: ju6g3f914fdnxy99
       actionType: spellsave
       activation:
         cost: 10
@@ -25,6 +26,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
   components:
     material: true
     somatic: true

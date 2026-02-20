@@ -7,7 +7,8 @@ name: Sacrificial Bond
 system:
   abilityType: su
   actions:
-    - _id: 4ze5hoc0p9r94a6o
+    4ze5hoc0p9r94a6o:
+      _id: 4ze5hoc0p9r94a6o
       activation:
         type: immediate
         unchained:
@@ -18,6 +19,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: damaged ally
   associations:

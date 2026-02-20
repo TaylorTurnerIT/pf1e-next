@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Ironbeard
 system:
   actions:
-    - _id: aptv4v9wwolsck84
+    aptv4v9wwolsck84:
+      _id: aptv4v9wwolsck84
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Fortitude negates
         harmless: true
         type: fort
+      sort: 0
       target:
         value: creature touched
   components:

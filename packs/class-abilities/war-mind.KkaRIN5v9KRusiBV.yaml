@@ -7,7 +7,8 @@ name: War Mind
 system:
   abilityType: su
   actions:
-    - _id: aj11oim5y6tu0ru0
+    aj11oim5y6tu0ru0:
+      _id: aj11oim5y6tu0ru0
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: ally touched
   associations:

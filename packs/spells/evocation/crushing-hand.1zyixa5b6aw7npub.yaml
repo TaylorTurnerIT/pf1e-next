@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Crushing Hand
 system:
   actions:
-    - _id: kfi03rxnloqoqnvo
+    kfi03rxnloqoqnvo:
+      _id: kfi03rxnloqoqnvo
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: medium
+      sort: 0
   components:
     focus: true
     somatic: true

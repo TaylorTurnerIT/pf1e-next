@@ -7,7 +7,8 @@ img: icons/magic/water/projectile-ice-snowball.webp
 name: Snowball
 system:
   actions:
-    - _id: n3mop128o1mo4unt
+    n3mop128o1mo4unt:
+      _id: n3mop128o1mo4unt
       ability:
         attack: dex
         critMult: 2
@@ -30,6 +31,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       touch: true
   components:
     somatic: true

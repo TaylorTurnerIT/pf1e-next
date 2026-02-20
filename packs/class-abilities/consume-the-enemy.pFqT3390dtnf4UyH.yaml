@@ -7,7 +7,8 @@ name: Consume the Enemy
 system:
   abilityType: su
   actions:
-    - _id: fj1gnww4gmfyfztj
+    fj1gnww4gmfyfztj:
+      _id: fj1gnww4gmfyfztj
       activation:
         type: full
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: helpless of freshly killed creature
   associations:

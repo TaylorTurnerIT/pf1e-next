@@ -7,7 +7,8 @@ img: icons/creatures/magical/humanoid-silhouette-glowing-pink.webp
 name: Baleful Polymorph
 system:
   actions:
-    - _id: b5tcihbzyl7v7fbv
+    b5tcihbzyl7v7fbv:
+      _id: b5tcihbzyl7v7fbv
       actionType: spellsave
       activation:
         type: standard
@@ -22,10 +23,9 @@ system:
       save:
         description: Fortitude negates, Will partial, see text
         type: fort
+      sort: 0
       target:
         value: one creature
-      targets:
-        limit: '1'
   components:
     somatic: true
     verbal: true

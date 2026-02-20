@@ -7,13 +7,15 @@ name: Eye of Somnus
 system:
   abilityType: sp
   actions:
-    - _id: vqvlks603jrrj519
+    vqvlks603jrrj519:
+      _id: vqvlks603jrrj519
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Sorcerer

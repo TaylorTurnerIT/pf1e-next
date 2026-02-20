@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/potions/minor-blue.jpg
 name: Antitoxin
 system:
   actions:
-    - _id: WbVi1h83JjkC20nI
+    WbVi1h83JjkC20nI:
+      _id: WbVi1h83JjkC20nI
       activation:
         type: standard
         unchained:
@@ -16,6 +17,7 @@ system:
       duration:
         units: inst
       name: Drink
+      sort: 0
   description:
     value: >-
       <p>This substance counteracts a specific toxin. If you drink a vial of

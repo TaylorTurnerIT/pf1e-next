@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Liquefy
 system:
   actions:
-    - _id: 3x2rcscckiqjfhvq
+    3x2rcscckiqjfhvq:
+      _id: 3x2rcscckiqjfhvq
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Fortitude negates (object)
         type: fort
+      sort: 0
       target:
         value: 1 object weighing up to 1 pound/level
   components:

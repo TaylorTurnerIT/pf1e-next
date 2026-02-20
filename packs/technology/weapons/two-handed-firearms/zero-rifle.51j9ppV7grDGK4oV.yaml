@@ -7,7 +7,8 @@ img: icons/weapons/guns/gun-blunderbuss-gold.webp
 name: Zero rifle
 system:
   actions:
-    - _id: i0fxv0rltzotgljw
+    i0fxv0rltzotgljw:
+      _id: i0fxv0rltzotgljw
       ability:
         attack: _default
         critMult: 2
@@ -31,6 +32,7 @@ system:
         maxIncrements: 10
         units: ft
         value: '150'
+      sort: 0
       touch: true
       uses:
         perAttack: true

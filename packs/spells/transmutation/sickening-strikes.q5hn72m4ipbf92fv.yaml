@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Sickening Strikes
 system:
   actions:
-    - _id: 7tt5aztn6nwu3fgp
+    7tt5aztn6nwu3fgp:
+      _id: 7tt5aztn6nwu3fgp
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Fortitude negates; see text
         type: fort
+      sort: 0
       target:
         value: you
   components:

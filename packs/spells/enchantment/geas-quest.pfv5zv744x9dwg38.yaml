@@ -7,7 +7,8 @@ img: icons/magic/control/energy-stream-link-large-orange.webp
 name: Geas/Quest
 system:
   actions:
-    - _id: e0sjk450htrmmm6l
+    e0sjk450htrmmm6l:
+      _id: e0sjk450htrmmm6l
       activation:
         cost: 10
         type: minute
@@ -20,10 +21,9 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: one living creature
-      targets:
-        limit: '1'
   components:
     verbal: true
   description:

@@ -7,7 +7,8 @@ name: Star Chart
 system:
   abilityType: ex
   actions:
-    - _id: 91pzdv2fjsrb8qla
+    91pzdv2fjsrb8qla:
+      _id: 91pzdv2fjsrb8qla
       activation:
         cost: 10
         type: minute
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

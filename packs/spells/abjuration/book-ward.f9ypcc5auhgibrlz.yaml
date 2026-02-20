@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Book Ward
 system:
   actions:
-    - _id: r0uwyqnm2iqvcoyw
+    r0uwyqnm2iqvcoyw:
+      _id: r0uwyqnm2iqvcoyw
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates (object)
         harmless: true
         type: will
+      sort: 0
       target:
         value: one touched object of up to 10 pounds/level
   components:

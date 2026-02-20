@@ -7,12 +7,14 @@ name: One with the wild
 system:
   abilityType: ex
   actions:
-    - _id: 0ggOc3KOKPUzU8Ef
+    0ggOc3KOKPUzU8Ef:
+      _id: 0ggOc3KOKPUzU8Ef
       activation:
         type: swift
         unchained:
           type: action
       name: Intimidate
+      sort: 0
       target:
         value: Animals
   associations:

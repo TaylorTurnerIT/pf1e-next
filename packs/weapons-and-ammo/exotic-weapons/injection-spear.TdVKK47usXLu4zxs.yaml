@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/javelin.PNG
 name: Injection Spear
 system:
   actions:
-    - _id: 81f59wx6tsqfdoze
+    81f59wx6tsqfdoze:
+      _id: 81f59wx6tsqfdoze
       ability:
         attack: _default
         critMult: 3
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Injection Spear
   description:

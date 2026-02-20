@@ -7,7 +7,8 @@ name: Shape Emotions
 system:
   abilityType: su
   actions:
-    - _id: v45bg788ri0oc0c0
+    v45bg788ri0oc0c0:
+      _id: v45bg788ri0oc0c0
       activation:
         type: free
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: seeText
+      sort: 0
   associations:
     classes:
       - Wizard

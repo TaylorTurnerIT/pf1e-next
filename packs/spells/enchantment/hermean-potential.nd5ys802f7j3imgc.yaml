@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Hermean Potential
 system:
   actions:
-    - _id: 1s6rjjk4xpmqmb8s
+    1s6rjjk4xpmqmb8s:
+      _id: 1s6rjjk4xpmqmb8s
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature touched
   components:

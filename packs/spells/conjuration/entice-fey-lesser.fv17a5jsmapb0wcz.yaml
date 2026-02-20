@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Entice Fey, Lesser
 system:
   actions:
-    - _id: 9aj72zzeq7u0vrrq
+    9aj72zzeq7u0vrrq:
+      _id: 9aj72zzeq7u0vrrq
       activation:
         cost: 10
         type: minute
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     divineFocus: 1
     material: true

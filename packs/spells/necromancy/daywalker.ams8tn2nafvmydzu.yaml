@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Daywalker
 system:
   actions:
-    - _id: u48jev582j4eu6np
+    u48jev582j4eu6np:
+      _id: u48jev582j4eu6np
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: undead creature touched
   components:

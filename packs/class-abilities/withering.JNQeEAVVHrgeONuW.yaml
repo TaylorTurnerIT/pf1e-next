@@ -7,7 +7,8 @@ name: Withering
 system:
   abilityType: su
   actions:
-    - _id: 4bd3yat34bv1d106
+    4bd3yat34bv1d106:
+      _id: 4bd3yat34bv1d106
       actionType: save
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: one creature
   associations:

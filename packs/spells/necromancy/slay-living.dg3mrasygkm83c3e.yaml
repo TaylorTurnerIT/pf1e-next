@@ -7,7 +7,29 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Slay Living
 system:
   actions:
-    - _id: g9muv57yfawuyadc
+    Ai42aOgoUA4qryag:
+      _id: Ai42aOgoUA4qryag
+      actionType: spellsave
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      damage:
+        parts:
+          - formula: 3d6 + @cl
+            types:
+              - untyped
+      name: Damage on Save
+      notes:
+        effect:
+          - '@Action[Damage on Save]'
+      sort: 100000
+      touch: true
+      uses:
+        cost: '0'
+        spellPointCost: '0'
+    g9muv57yfawuyadc:
+      _id: g9muv57yfawuyadc
       ability:
         critMult: 2
         critRange: 20
@@ -33,29 +55,10 @@ system:
       save:
         description: Fortitude partial
         type: fort
+      sort: 0
       target:
         value: living creature touched
-      targets:
-        limit: '1'
       touch: true
-    - _id: Ai42aOgoUA4qryag
-      actionType: spellsave
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      damage:
-        parts:
-          - formula: 3d6 + @cl
-            types:
-              - untyped
-      name: Damage on Save
-      targets:
-        limit: '1'
-      touch: true
-      uses:
-        cost: '0'
-        spellPointCost: '0'
   components:
     somatic: true
     verbal: true

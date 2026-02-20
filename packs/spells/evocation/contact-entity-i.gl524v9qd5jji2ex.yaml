@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Contact Entity I
 system:
   actions:
-    - _id: it3ellqau3bsxszq
+    it3ellqau3bsxszq:
+      _id: it3ellqau3bsxszq
       activation:
         type: minute
         unchained:
@@ -18,6 +19,7 @@ system:
       range:
         units: mi
         value: '100'
+      sort: 0
       target:
         value: up to 20 entities of 6 HD or fewer; see text
   components:

@@ -7,7 +7,8 @@ img: systems/pf1/icons/skills/blue_35.jpg
 name: Hologram generator (prismatic)
 system:
   actions:
-    - _id: c99vbq98y3gqu3ux
+    c99vbq98y3gqu3ux:
+      _id: c99vbq98y3gqu3ux
       activation:
         type: standard
         unchained:
@@ -16,7 +17,9 @@ system:
       duration:
         units: inst
       name: Store hologram
-    - _id: wfRPqq4sSroURjkQ
+      sort: 0
+    wfRPqq4sSroURjkQ:
+      _id: wfRPqq4sSroURjkQ
       actionType: save
       activation:
         type: standard
@@ -33,6 +36,7 @@ system:
         dc: '23'
         description: Will negates
         type: will
+      sort: 100000
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>

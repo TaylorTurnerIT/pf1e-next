@@ -7,7 +7,8 @@ img: icons/commodities/gems/powder-raw-white.webp
 name: Flash powder
 system:
   actions:
-    - _id: cx5ivzZxY7CJo6rz
+    cx5ivzZxY7CJo6rz:
+      _id: cx5ivzZxY7CJo6rz
       activation:
         type: standard
         unchained:
@@ -29,6 +30,7 @@ system:
         dc: '13'
         description: Fortitude negates
         type: fort
+      sort: 0
       touch: true
   description:
     value: >-

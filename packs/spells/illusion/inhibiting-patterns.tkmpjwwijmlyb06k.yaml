@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Inhibiting Patterns
 system:
   actions:
-    - _id: 0xul4usi0pa5a976
+    0xul4usi0pa5a976:
+      _id: 0xul4usi0pa5a976
       actionType: spellsave
       activation:
         type: standard
@@ -26,6 +27,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
   components:
     material: true
     somatic: true

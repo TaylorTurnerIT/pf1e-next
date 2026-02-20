@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Yellow Sign
 system:
   actions:
-    - _id: 7cokgd0uoa2m9mm6
+    7cokgd0uoa2m9mm6:
+      _id: 7cokgd0uoa2m9mm6
       actionType: spellsave
       activation:
         cost: 10
@@ -25,6 +26,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
   components:
     material: true
     somatic: true

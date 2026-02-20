@@ -7,7 +7,50 @@ name: Syringe Stirge
 system:
   abilityType: su
   actions:
-    - _id: QVeJsyGlKezfjXZT
+    3vW0zmzN8OVkNe27:
+      _id: 3vW0zmzN8OVkNe27
+      activation:
+        type: swift
+        unchained:
+          type: action
+      img: systems/pf1/icons/skills/light_08.jpg
+      name: Command Syringe Stirge
+      sort: 100000
+      target:
+        value: One Syringe Stirge
+    APAFsVfqt6fJgfKB:
+      _id: APAFsVfqt6fJgfKB
+      ability:
+        damage: int
+        damageMult: 1
+      activation:
+        type: attack
+        unchained:
+          type: attack
+      damage:
+        nonCritParts:
+          - formula: (ceil(@class.unlevel / 2) - 1)d6
+            types:
+              - fire
+        parts:
+          - formula: 1d6
+            types:
+              - fire
+      duration:
+        units: inst
+      img: icons/creatures/abilities/fang-tooth-blood-red.webp
+      measureTemplate:
+        size: '5'
+        type: circle
+      name: Attach / Inject bomb
+      range:
+        units: melee
+      sort: 200000
+      touch: true
+      uses:
+        cost: '0'
+    QVeJsyGlKezfjXZT:
+      _id: QVeJsyGlKezfjXZT
       ability:
         attack: dex
         critMult: 2
@@ -46,48 +89,11 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex halves splash damage
         type: ref
+      sort: 0
       splash: true
       touch: true
       uses:
         cost: '2'
-    - _id: 3vW0zmzN8OVkNe27
-      activation:
-        type: swift
-        unchained:
-          type: action
-      img: systems/pf1/icons/skills/light_08.jpg
-      name: Command Syringe Stirge
-      target:
-        value: One Syringe Stirge
-    - _id: APAFsVfqt6fJgfKB
-      ability:
-        damage: int
-        damageMult: 1
-      activation:
-        type: attack
-        unchained:
-          type: attack
-      damage:
-        nonCritParts:
-          - formula: (ceil(@class.unlevel / 2) - 1)d6
-            types:
-              - fire
-        parts:
-          - formula: 1d6
-            types:
-              - fire
-      duration:
-        units: inst
-      img: icons/creatures/abilities/fang-tooth-blood-red.webp
-      measureTemplate:
-        size: '5'
-        type: circle
-      name: Attach / Inject bomb
-      range:
-        units: melee
-      touch: true
-      uses:
-        cost: '0'
   associations:
     classes:
       - Alchemist

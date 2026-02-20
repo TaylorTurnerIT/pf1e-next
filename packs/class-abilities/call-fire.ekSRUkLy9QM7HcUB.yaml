@@ -7,7 +7,8 @@ name: Call Fire
 system:
   abilityType: su
   actions:
-    - _id: 3201d46nly2o2yxu
+    3201d46nly2o2yxu:
+      _id: 3201d46nly2o2yxu
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       range:
         units: ft
         value: '60'
+      sort: 0
       target:
         value: one creature
   associations:

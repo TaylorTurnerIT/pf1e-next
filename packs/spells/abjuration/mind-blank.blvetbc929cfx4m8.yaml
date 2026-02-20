@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Mind Blank
 system:
   actions:
-    - _id: 2rkktol8hd2fy90g
+    2rkktol8hd2fy90g:
+      _id: 2rkktol8hd2fy90g
       actionType: spellsave
       activation:
         type: standard
@@ -24,10 +25,9 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: one creature
-      targets:
-        limit: '1'
   components:
     somatic: true
     verbal: true

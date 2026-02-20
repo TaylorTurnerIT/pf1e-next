@@ -7,7 +7,8 @@ img: icons/environment/wilderness/cave-entrance-vulcano.webp
 name: Anywhere but Here
 system:
   actions:
-    - _id: 9mzx37blrimwc1hv
+    9mzx37blrimwc1hv:
+      _id: 9mzx37blrimwc1hv
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: >-
           you and up to four willing creatures, none of whom can be on their

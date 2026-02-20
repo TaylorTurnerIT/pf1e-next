@@ -7,7 +7,8 @@ name: Mind Heist
 system:
   abilityType: sp
   actions:
-    - _id: 1e1xnxixq6y6tvtp
+    1e1xnxixq6y6tvtp:
+      _id: 1e1xnxixq6y6tvtp
       actionType: save
       activation:
         type: standard
@@ -21,6 +22,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Will negates
         type: will
+      sort: 0
       target:
         value: sleeping creature
   associations:

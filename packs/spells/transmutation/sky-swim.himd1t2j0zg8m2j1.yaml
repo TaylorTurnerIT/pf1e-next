@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Sky Swim
 system:
   actions:
-    - _id: 8uwdo6use9izp47o
+    8uwdo6use9izp47o:
+      _id: 8uwdo6use9izp47o
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: none
         harmless: true
+      sort: 0
       target:
         value: Large or smaller creature touched
   components:

@@ -7,7 +7,8 @@ img: icons/weapons/artillery/cannon-engraved-gold.webp
 name: Heavy Bombard
 system:
   actions:
-    - _id: tqd4mkht9o58n0ph
+    tqd4mkht9o58n0ph:
+      _id: tqd4mkht9o58n0ph
       ability:
         attack: _default
         critMult: 4
@@ -34,6 +35,7 @@ system:
         minValue: '100'
         units: ft
         value: '200'
+      sort: 0
   ammo:
     explode: 30
     misfire: 2

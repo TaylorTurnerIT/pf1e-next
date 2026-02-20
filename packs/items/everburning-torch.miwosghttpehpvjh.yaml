@@ -6,7 +6,8 @@ img: systems/pf1/icons/items/inventory/torch.jpg
 name: Everburning torch
 system:
   actions:
-    - _id: lp6ctTR5WcsvNTzZ
+    lp6ctTR5WcsvNTzZ:
+      _id: lp6ctTR5WcsvNTzZ
       ability:
         attack: str
         critMult: 2
@@ -27,6 +28,7 @@ system:
       extraAttacks:
         type: standard
       name: Attack
+      sort: 0
       uses:
         cost: '0'
   description:

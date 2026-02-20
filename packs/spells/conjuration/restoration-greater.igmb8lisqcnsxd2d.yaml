@@ -7,7 +7,8 @@ img: systems/pf1/icons/spells/heal-jade-3.jpg
 name: Restoration, Greater
 system:
   actions:
-    - _id: uuumh278vgaqpfku
+    uuumh278vgaqpfku:
+      _id: uuumh278vgaqpfku
       actionType: heal
       activation:
         type: minute
@@ -22,10 +23,9 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature touched
-      targets:
-        limit: '1'
   components:
     material: true
     somatic: true

@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/sword-short.PNG
 name: Shortsword
 system:
   actions:
-    - _id: lkzee7hknlqx9chs
+    lkzee7hknlqx9chs:
+      _id: lkzee7hknlqx9chs
       ability:
         attack: _default
         critMult: 2
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Shortsword
   description:

@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Protective Penumbra
 system:
   actions:
-    - _id: zdhmbb2rvfimwxkn
+    zdhmbb2rvfimwxkn:
+      _id: zdhmbb2rvfimwxkn
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature touched
   components:

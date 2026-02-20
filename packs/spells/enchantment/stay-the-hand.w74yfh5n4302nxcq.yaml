@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Stay the Hand
 system:
   actions:
-    - _id: x84vd945al8csk0m
+    x84vd945al8csk0m:
+      _id: x84vd945al8csk0m
       actionType: spellsave
       activation:
         type: immediate
@@ -22,6 +23,7 @@ system:
       save:
         description: Will partial
         type: will
+      sort: 0
       target:
         value: one creature
   components:

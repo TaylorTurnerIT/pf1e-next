@@ -7,7 +7,8 @@ img: icons/sundries/misc/ladder.webp
 name: Assault Bridge, Gargantuan
 system:
   actions:
-    - _id: FhPHV8j6jzHdaMJO
+    FhPHV8j6jzHdaMJO:
+      _id: FhPHV8j6jzHdaMJO
       activation:
         cost: 8
         type: full
@@ -15,6 +16,7 @@ system:
           cost: 24
           type: action
       name: Raise
+      sort: 0
   baseTypes:
     - Assault Bridge
   description:

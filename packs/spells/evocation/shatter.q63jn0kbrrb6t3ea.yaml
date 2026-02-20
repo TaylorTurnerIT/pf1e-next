@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Shatter
 system:
   actions:
-    - _id: 9ukcmtkvdzdhef0j
+    9ukcmtkvdzdhef0j:
+      _id: 9ukcmtkvdzdhef0j
       actionType: spellsave
       activation:
         type: standard
@@ -29,7 +30,9 @@ system:
           Will negates (object); Will negates (object) or Fortitude half; see
           text
         type: fort
-    - _id: QZ9zgjERJC2IZUNl
+      sort: 0
+    QZ9zgjERJC2IZUNl:
+      _id: QZ9zgjERJC2IZUNl
       actionType: spellsave
       activation:
         type: standard
@@ -46,10 +49,9 @@ system:
           Will negates (object); Will negates (object) or Fortitude half; see
           text
         type: fort
+      sort: 100000
       target:
         value: one solid object or one crystalline creature
-      targets:
-        limit: '1'
   components:
     divineFocus: 2
     material: true

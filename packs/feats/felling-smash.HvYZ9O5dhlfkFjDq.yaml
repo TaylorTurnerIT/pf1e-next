@@ -6,7 +6,8 @@ img: systems/pf1/icons/skills/yellow_26.jpg
 name: Felling Smash
 system:
   actions:
-    - _id: oHNuiB1hwYtC32J5
+    oHNuiB1hwYtC32J5:
+      _id: oHNuiB1hwYtC32J5
       ability:
         critMult: 2
         critRange: 20
@@ -16,6 +17,7 @@ system:
         unchained:
           type: action
       name: Use
+      sort: 0
   contextNotes:
     ETeRDAc54ZEg5b9H:
       target: attack

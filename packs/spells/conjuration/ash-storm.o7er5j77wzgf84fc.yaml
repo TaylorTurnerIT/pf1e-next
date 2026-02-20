@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Ash Storm
 system:
   actions:
-    - _id: 9ihm01fe6engy55j
+    9ihm01fe6engy55j:
+      _id: 9ihm01fe6engy55j
       activation:
         type: standard
         unchained:
@@ -23,6 +24,7 @@ system:
       name: Use
       range:
         units: long
+      sort: 0
   components:
     divineFocus: 2
     material: true

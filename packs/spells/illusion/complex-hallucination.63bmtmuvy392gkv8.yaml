@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Complex Hallucination
 system:
   actions:
-    - _id: dznxw4jv4kdhl4mu
+    dznxw4jv4kdhl4mu:
+      _id: dznxw4jv4kdhl4mu
       actionType: spellsave
       activation:
         type: standard
@@ -27,6 +28,7 @@ system:
       save:
         description: Will disbelief
         type: will
+      sort: 0
       target:
         value: one creature/level, no two of which can be more than 30 ft. apart
   components:

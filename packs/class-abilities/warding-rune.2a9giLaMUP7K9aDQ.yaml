@@ -7,12 +7,14 @@ name: Warding Rune
 system:
   abilityType: su
   actions:
-    - _id: 5c9vxqyyaz6tm3jz
+    5c9vxqyyaz6tm3jz:
+      _id: 5c9vxqyyaz6tm3jz
       activation:
         type: immediate
         unchained:
           type: reaction
       name: Use
+      sort: 0
   associations:
     classes:
       - Cleric

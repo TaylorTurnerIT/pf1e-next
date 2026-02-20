@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Discern Next of Kin
 system:
   actions:
-    - _id: nv0ix7brl6bif93m
+    nv0ix7brl6bif93m:
+      _id: nv0ix7brl6bif93m
       actionType: spellsave
       activation:
         type: standard
@@ -26,6 +27,7 @@ system:
       save:
         description: Will negates (see text)
         type: will
+      sort: 0
       target:
         value: one creature
   components:

@@ -8,7 +8,8 @@ name: Shattering Punch
 system:
   abilityType: ex
   actions:
-    - _id: Qb1yD36zHHLAG5N4
+    Qb1yD36zHHLAG5N4:
+      _id: Qb1yD36zHHLAG5N4
       activation:
         type: nonaction
         unchained:
@@ -16,6 +17,7 @@ system:
       ammo:
         type: none
       name: Use
+      sort: 0
   associations:
     classes:
       - Monk (Unchained)

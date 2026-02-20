@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Mantle of Doubt
 system:
   actions:
-    - _id: 6k84lnk8dy4tgi6i
+    6k84lnk8dy4tgi6i:
+      _id: 6k84lnk8dy4tgi6i
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

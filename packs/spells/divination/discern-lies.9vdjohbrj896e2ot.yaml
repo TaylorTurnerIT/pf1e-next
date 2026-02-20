@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Discern Lies
 system:
   actions:
-    - _id: c1n02heou4dkq13w
+    c1n02heou4dkq13w:
+      _id: c1n02heou4dkq13w
       actionType: spellsave
       activation:
         type: standard
@@ -27,10 +28,9 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature/level, no two of which can be more than 30 ft. apart
-      targets:
-        limit: '@cl'
   components:
     divineFocus: 1
     somatic: true

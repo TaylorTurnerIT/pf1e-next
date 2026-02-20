@@ -7,7 +7,8 @@ name: Wounding Blade
 system:
   abilityType: su
   actions:
-    - _id: vwug5hhh9e85tr8e
+    vwug5hhh9e85tr8e:
+      _id: vwug5hhh9e85tr8e
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: weapon held
   associations:

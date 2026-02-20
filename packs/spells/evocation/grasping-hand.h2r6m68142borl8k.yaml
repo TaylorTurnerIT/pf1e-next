@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Grasping Hand
 system:
   actions:
-    - _id: gdo1x32xdkig2nco
+    gdo1x32xdkig2nco:
+      _id: gdo1x32xdkig2nco
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: medium
+      sort: 0
   components:
     focus: true
     somatic: true

@@ -7,12 +7,14 @@ name: Arcane Edge
 system:
   abilityType: su
   actions:
-    - _id: bbdgbdf5hzrpsudq
+    bbdgbdf5hzrpsudq:
+      _id: bbdgbdf5hzrpsudq
       activation:
         type: swift
         unchained:
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Magus

@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Damnation of Memory
 system:
   actions:
-    - _id: wgl0buo7dwqgox3b
+    wgl0buo7dwqgox3b:
+      _id: wgl0buo7dwqgox3b
       actionType: spellsave
       activation:
         type: hour
@@ -21,6 +22,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: all living creatures within range
   components:

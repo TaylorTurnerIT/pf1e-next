@@ -7,7 +7,8 @@ img: icons/magic/movement/pinwheel-turning-blue.webp
 name: Returning Weapon, Communal
 system:
   actions:
-    - _id: x649tmqtoouuy9o4
+    x649tmqtoouuy9o4:
+      _id: x649tmqtoouuy9o4
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates (object)
         harmless: true
         type: will
+      sort: 0
       target:
         value: weapons that can be thrown
   components:

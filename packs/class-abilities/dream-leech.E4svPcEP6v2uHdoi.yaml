@@ -7,7 +7,8 @@ name: Dream Leech
 system:
   abilityType: su
   actions:
-    - _id: ijx30norcu3udsm5
+    ijx30norcu3udsm5:
+      _id: ijx30norcu3udsm5
       actionType: save
       activation:
         type: swift
@@ -20,6 +21,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Will negates
         type: will
+      sort: 0
       target:
         value: sleeping creature
   associations:

@@ -7,7 +7,8 @@ name: Transfer Magic
 system:
   abilityType: su
   actions:
-    - _id: gefteadvvlo6lyns
+    gefteadvvlo6lyns:
+      _id: gefteadvvlo6lyns
       ability:
         critMult: 2
         critRange: 20
@@ -22,6 +23,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
       touch: true

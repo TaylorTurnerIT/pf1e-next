@@ -6,18 +6,22 @@ img: systems/pf1/icons/skills/red_11.jpg
 name: Impaling Critical
 system:
   actions:
-    - _id: WWK0CSANj3lYBUWC
-      activation:
-        type: immediate
-        unchained:
-          type: reaction
-      name: Immediate
-    - _id: 1ZHLTAlUm1HpAPiV
+    1ZHLTAlUm1HpAPiV:
+      _id: 1ZHLTAlUm1HpAPiV
       activation:
         type: free
         unchained:
           type: free
       name: Free
+      sort: 100000
+    WWK0CSANj3lYBUWC:
+      _id: WWK0CSANj3lYBUWC
+      activation:
+        type: immediate
+        unchained:
+          type: reaction
+      name: Immediate
+      sort: 0
   contextNotes:
     KECLl19e3Cjab3Ls:
       target: critical

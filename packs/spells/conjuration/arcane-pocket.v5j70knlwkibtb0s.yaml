@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Arcane Pocket
 system:
   actions:
-    - _id: unyfnhvnzysdjhc5
+    unyfnhvnzysdjhc5:
+      _id: unyfnhvnzysdjhc5
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
   components:
     focus: true
     verbal: true

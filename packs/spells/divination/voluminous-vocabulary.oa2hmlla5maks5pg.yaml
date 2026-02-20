@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Voluminous Vocabulary
 system:
   actions:
-    - _id: z9uysrxv98v64tti
+    z9uysrxv98v64tti:
+      _id: z9uysrxv98v64tti
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature touched
   components:

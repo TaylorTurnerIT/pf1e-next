@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Fleeting Defect
 system:
   actions:
-    - _id: hl9uhk6z9cocdmi2
+    hl9uhk6z9cocdmi2:
+      _id: hl9uhk6z9cocdmi2
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         description: Fortitude negates (object); see text
         harmless: true
         type: fort
+      sort: 0
       target:
         value: >-
           one solid object that does not have the broken condition, or one

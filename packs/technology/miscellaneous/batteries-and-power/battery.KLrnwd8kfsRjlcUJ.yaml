@@ -7,12 +7,14 @@ img: icons/commodities/currency/coin-inset-lightning-silver.webp
 name: Battery
 system:
   actions:
-    - _id: 8fmg8hyo3sjsi9jb
+    8fmg8hyo3sjsi9jb:
+      _id: 8fmg8hyo3sjsi9jb
       activation:
         type: move
         unchained:
           type: action
       name: Use
+      sort: 0
   description:
     unidentified: <p>A small glowing silver disk that's etched with strange lines.</p>
     value: >-

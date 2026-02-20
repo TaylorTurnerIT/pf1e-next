@@ -7,16 +7,8 @@ img: systems/pf1/icons/skills/blue_35.jpg
 name: Hologram generator (gray)
 system:
   actions:
-    - _id: ioymmdu4f55doqwh
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      duration:
-        units: inst
-      name: Store hologram
-    - _id: 1WSVjMZtNTUBqAZd
+    1WSVjMZtNTUBqAZd:
+      _id: 1WSVjMZtNTUBqAZd
       actionType: save
       activation:
         type: standard
@@ -33,6 +25,18 @@ system:
         dc: '16'
         description: Will negates
         type: will
+      sort: 100000
+    ioymmdu4f55doqwh:
+      _id: ioymmdu4f55doqwh
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: inst
+      name: Store hologram
+      sort: 0
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>

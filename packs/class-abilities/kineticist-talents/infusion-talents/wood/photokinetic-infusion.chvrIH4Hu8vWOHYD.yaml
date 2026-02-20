@@ -8,7 +8,8 @@ name: Photokinetic Infusion
 system:
   abilityType: su
   actions:
-    - _id: HTXftYqvhZPnrW7e
+    HTXftYqvhZPnrW7e:
+      _id: HTXftYqvhZPnrW7e
       activation:
         type: nonaction
         unchained:
@@ -26,6 +27,7 @@ system:
           - >-
             Applies to living creature instead of normal blast damage. Undead
             take both normal blast and this damage.
+      sort: 0
       target:
         value: one creature
   associations:

@@ -7,13 +7,15 @@ name: Flesh Wound (UC)
 system:
   abilityType: ex
   actions:
-    - _id: x92p7r8clfgz6tp8
+    x92p7r8clfgz6tp8:
+      _id: x92p7r8clfgz6tp8
       activation:
         type: immediate
         unchained:
           type: reaction
       img: systems/pf1/icons/feats/deafening-critical.jpg
       name: Use
+      sort: 0
       uses:
         cost: '0'
   associations:

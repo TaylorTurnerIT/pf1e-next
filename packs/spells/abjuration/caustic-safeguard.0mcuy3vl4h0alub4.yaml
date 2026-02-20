@@ -7,7 +7,27 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-green.webp
 name: Caustic Safeguard
 system:
   actions:
-    - _id: xk89ot6vttqyjrm3
+    lIqTB5PnliTfPW4O:
+      _id: lIqTB5PnliTfPW4O
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      damage:
+        parts:
+          - formula: (floor(@cl / 2))d6
+            types:
+              - acid
+      name: Object First Touched
+      save:
+        description: Reflex half
+        type: ref
+      sort: 100000
+      uses:
+        cost: '0'
+        spellPointCost: '0'
+    xk89ot6vttqyjrm3:
+      _id: xk89ot6vttqyjrm3
       actionType: spellsave
       activation:
         type: round
@@ -24,25 +44,9 @@ system:
       save:
         description: Reflex half (see text)
         type: ref
+      sort: 0
       target:
         value: object touched
-    - _id: lIqTB5PnliTfPW4O
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      damage:
-        parts:
-          - formula: (floor(@cl / 2))d6
-            types:
-              - acid
-      name: Object First Touched
-      save:
-        description: Reflex half
-        type: ref
-      uses:
-        cost: '0'
-        spellPointCost: '0'
   components:
     material: true
     somatic: true

@@ -82,7 +82,8 @@ items:
     name: Bite
     system:
       actions:
-        - _id: jxtofrfc2lcw0osl
+        jxtofrfc2lcw0osl:
+          _id: jxtofrfc2lcw0osl
           ability:
             attack: str
             critMult: 2
@@ -105,6 +106,7 @@ items:
           name: Attack
           range:
             units: melee
+          sort: 0
           tag: bite
       baseTypes:
         - Bite

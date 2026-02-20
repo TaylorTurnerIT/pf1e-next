@@ -7,7 +7,8 @@ name: Summon Nature's Spirits
 system:
   abilityType: sp
   actions:
-    - _id: f42k5nfsqrbvy09j
+    f42k5nfsqrbvy09j:
+      _id: f42k5nfsqrbvy09j
       activation:
         type: standard
         unchained:
@@ -17,6 +18,7 @@ system:
         units: round
         value: '@class.level'
       name: Use
+      sort: 0
   associations:
     classes:
       - Oracle

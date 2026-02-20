@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Cloud Shape
 system:
   actions:
-    - _id: 7xk0zxhzuf6xt2x5
+    7xk0zxhzuf6xt2x5:
+      _id: 7xk0zxhzuf6xt2x5
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

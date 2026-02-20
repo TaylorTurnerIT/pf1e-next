@@ -7,21 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Allied Cloak
 system:
   actions:
-    - _id: p4s9e8ydowi0nqop
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      duration:
-        units: round
-        value: '@cl'
-      name: Use
-      range:
-        units: personal
-      target:
-        value: you
-    - _id: 79KiK8NDx2JFPBDe
+    79KiK8NDx2JFPBDe:
+      _id: 79KiK8NDx2JFPBDe
       ability:
         attack: _key
         critMult: 2
@@ -34,6 +21,23 @@ system:
       attackBonus: '-@sizeBonus[Caster''s Size]'
       bab: '@cl'
       name: Aid Another
+      sort: 100000
+    p4s9e8ydowi0nqop:
+      _id: p4s9e8ydowi0nqop
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: round
+        value: '@cl'
+      name: Use
+      range:
+        units: personal
+      sort: 0
+      target:
+        value: you
   components:
     focus: true
     somatic: true

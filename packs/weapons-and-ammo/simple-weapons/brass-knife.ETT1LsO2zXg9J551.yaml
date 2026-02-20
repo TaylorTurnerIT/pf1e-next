@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/brass-knife.PNG
 name: Brass Knife
 system:
   actions:
-    - _id: v7d6kwxwjqzexqkg
+    v7d6kwxwjqzexqkg:
+      _id: v7d6kwxwjqzexqkg
       ability:
         attack: _default
         critMult: 2
@@ -32,6 +33,7 @@ system:
       range:
         units: melee
         value: '10'
+      sort: 0
   baseTypes:
     - Brass Knife
   description:

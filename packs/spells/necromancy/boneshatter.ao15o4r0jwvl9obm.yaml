@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/inventory/monster-bones.jpg
 name: Boneshatter
 system:
   actions:
-    - _id: qmybu24s0sbtttzr
+    qmybu24s0sbtttzr:
+      _id: qmybu24s0sbtttzr
       actionType: spellsave
       activation:
         type: standard
@@ -28,6 +29,7 @@ system:
       save:
         description: Fortitude partial (see text)
         type: fort
+      sort: 0
       target:
         value: one corporeal creature or object
   components:

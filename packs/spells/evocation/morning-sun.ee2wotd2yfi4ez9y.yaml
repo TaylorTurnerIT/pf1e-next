@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Morning Sun
 system:
   actions:
-    - _id: c9qiwmvdscm2wnna
+    c9qiwmvdscm2wnna:
+      _id: c9qiwmvdscm2wnna
       actionType: spellsave
       activation:
         type: standard
@@ -28,6 +29,7 @@ system:
       save:
         description: Fortitude negates and Reflex half, see text
         type: ref
+      sort: 0
   components:
     material: true
     somatic: true

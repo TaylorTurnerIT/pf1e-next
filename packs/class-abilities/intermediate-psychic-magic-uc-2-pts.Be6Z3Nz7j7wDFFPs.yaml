@@ -6,12 +6,14 @@ img: systems/pf1/icons/skills/blue_26.jpg
 name: Intermediate Psychic Magic (UC) (2 pts)
 system:
   actions:
-    - _id: rxlwcegmuz1lgqic
+    rxlwcegmuz1lgqic:
+      _id: rxlwcegmuz1lgqic
       activation:
         type: special
         unchained:
           type: special
       name: Use
+      sort: 0
   associations:
     classes:
       - Eidolon (Unchained)

@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Mindshock
 system:
   actions:
-    - _id: 0atcsrj38grvq3qw
+    0atcsrj38grvq3qw:
+      _id: 0atcsrj38grvq3qw
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Sense Madness
 system:
   actions:
-    - _id: uhvo8magqojpyhps
+    uhvo8magqojpyhps:
+      _id: uhvo8magqojpyhps
       activation:
         type: standard
         unchained:
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: creatures in range (see text)
   components:

@@ -6,7 +6,8 @@ img: systems/pf1/icons/feats/athletic.jpg
 name: Chokehold
 system:
   actions:
-    - _id: u9M7lahJrzeplMhI
+    u9M7lahJrzeplMhI:
+      _id: u9M7lahJrzeplMhI
       ability:
         attack: _default
         critMult: 2
@@ -19,6 +20,7 @@ system:
           type: action
       attackBonus: '-5'
       name: Use
+      sort: 0
   description:
     summary: May pin grappled opponent one size category larger than you
     value: >-

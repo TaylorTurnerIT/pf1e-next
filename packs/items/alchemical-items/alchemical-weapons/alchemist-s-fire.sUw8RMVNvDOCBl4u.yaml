@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/potions/unique-6.jpg
 name: Alchemist's Fire
 system:
   actions:
-    - _id: 0sbs7lavoyzvoeth
+    0sbs7lavoyzvoeth:
+      _id: 0sbs7lavoyzvoeth
       ability:
         attack: dex
         critMult: 2
@@ -33,6 +34,7 @@ system:
         maxIncrements: 5
         units: ft
         value: '10'
+      sort: 0
       touch: true
   baseTypes:
     - Alchemist's Fire

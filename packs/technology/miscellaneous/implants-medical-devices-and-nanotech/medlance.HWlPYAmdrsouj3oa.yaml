@@ -7,21 +7,8 @@ img: icons/weapons/wands/wand-carved-stone-shard.webp
 name: Medlance
 system:
   actions:
-    - _id: q31XWPTImgTsfn9c
-      ability:
-        attack: _default
-        critMult: 2
-        critRange: 20
-      actionType: mwak
-      activation:
-        type: move
-        unchained:
-          type: action
-      name: Willing Target
-      target:
-        value: one willing target
-      touch: true
-    - _id: 0g16b7uwxl61npdi
+    0g16b7uwxl61npdi:
+      _id: 0g16b7uwxl61npdi
       ability:
         attack: _default
         critMult: 2
@@ -33,8 +20,25 @@ system:
           cost: 2
           type: action
       name: Unwilling Target
+      sort: 100000
       target:
         value: one unwilling target
+      touch: true
+    q31XWPTImgTsfn9c:
+      _id: q31XWPTImgTsfn9c
+      ability:
+        attack: _default
+        critMult: 2
+        critRange: 20
+      actionType: mwak
+      activation:
+        type: move
+        unchained:
+          type: action
+      name: Willing Target
+      sort: 0
+      target:
+        value: one willing target
       touch: true
   description:
     value: >-

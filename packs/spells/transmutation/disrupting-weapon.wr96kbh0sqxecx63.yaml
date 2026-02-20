@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Disrupting Weapon
 system:
   actions:
-    - _id: e4sjtco2mmtzyhe5
+    e4sjtco2mmtzyhe5:
+      _id: e4sjtco2mmtzyhe5
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates (object); see text
         harmless: true
         type: will
+      sort: 0
       target:
         value: one melee weapon
   components:

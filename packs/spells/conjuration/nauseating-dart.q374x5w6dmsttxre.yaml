@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Nauseating Dart
 system:
   actions:
-    - _id: 98jr3j8mbnlve7w6
+    98jr3j8mbnlve7w6:
+      _id: 98jr3j8mbnlve7w6
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Fortitude partial (see text)
         type: fort
+      sort: 0
   components:
     divineFocus: 1
     somatic: true

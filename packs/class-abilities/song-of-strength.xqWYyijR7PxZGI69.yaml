@@ -7,12 +7,14 @@ name: Song of Strength
 system:
   abilityType: su
   actions:
-    - _id: 1c3pnrhoijmcrv8h
+    1c3pnrhoijmcrv8h:
+      _id: 1c3pnrhoijmcrv8h
       activation:
         type: special
         unchained:
           type: special
       name: Use
+      sort: 0
   associations:
     classes:
       - Skald

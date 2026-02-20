@@ -7,12 +7,14 @@ name: Master of Disguise
 system:
   abilityType: ex
   actions:
-    - _id: sj32fp8qzfiowkv5
+    sj32fp8qzfiowkv5:
+      _id: sj32fp8qzfiowkv5
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Rogue

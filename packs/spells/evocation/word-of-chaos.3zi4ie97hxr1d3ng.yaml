@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Word of Chaos
 system:
   actions:
-    - _id: ghvyr0koctq9nwwz
+    ghvyr0koctq9nwwz:
+      _id: ghvyr0koctq9nwwz
       actionType: spellsave
       activation:
         type: standard
@@ -28,6 +29,7 @@ system:
       save:
         description: none or Will negates; see text
         type: will
+      sort: 0
   components:
     verbal: true
   description:

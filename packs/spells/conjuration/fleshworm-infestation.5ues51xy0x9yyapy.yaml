@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Fleshworm Infestation
 system:
   actions:
-    - _id: l163vcyzt09pw6x8
+    l163vcyzt09pw6x8:
+      _id: l163vcyzt09pw6x8
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Fortitude partial (see text)
         type: fort
+      sort: 0
       target:
         value: creature touched
   components:

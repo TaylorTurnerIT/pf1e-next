@@ -7,7 +7,8 @@ img: icons/magic/fire/flame-burning-hand-orange.webp
 name: Burning Hands
 system:
   actions:
-    - _id: e7128zlyv5trui5n
+    e7128zlyv5trui5n:
+      _id: e7128zlyv5trui5n
       actionType: spellsave
       activation:
         type: standard
@@ -36,6 +37,7 @@ system:
       save:
         description: Reflex half
         type: ref
+      sort: 0
   components:
     somatic: true
     verbal: true

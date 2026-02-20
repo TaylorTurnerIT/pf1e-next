@@ -7,7 +7,8 @@ name: Blinding Ray
 system:
   abilityType: sp
   actions:
-    - _id: c9cmmlqses5478p9
+    c9cmmlqses5478p9:
+      _id: c9cmmlqses5478p9
       activation:
         type: standard
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: seeText
+      sort: 0
       touch: true
   associations:
     classes:

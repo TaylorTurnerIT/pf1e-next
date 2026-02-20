@@ -7,12 +7,14 @@ name: Magic Circles
 system:
   abilityType: su
   actions:
-    - _id: b6vsp7g7a496i3vq
+    b6vsp7g7a496i3vq:
+      _id: b6vsp7g7a496i3vq
       activation:
         type: minute
         unchained:
           type: minute
       name: Use
+      sort: 0
   associations:
     classes:
       - Occultist

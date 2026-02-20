@@ -7,7 +7,8 @@ name: Furious Defense (UC)
 system:
   abilityType: ex
   actions:
-    - _id: e1jwq6x27f5ub7id
+    e1jwq6x27f5ub7id:
+      _id: e1jwq6x27f5ub7id
       activation:
         type: immediate
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

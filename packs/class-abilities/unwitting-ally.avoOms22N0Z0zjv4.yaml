@@ -7,12 +7,14 @@ name: Unwitting Ally
 system:
   abilityType: ex
   actions:
-    - _id: jT5qKyCjpXntUE05
+    jT5qKyCjpXntUE05:
+      _id: jT5qKyCjpXntUE05
       activation:
         type: swift
         unchained:
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Rogue

@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Danger Ward (Reflex)
 system:
   actions:
-    - _id: TmLGxIKT0MR7o3eF
+    TmLGxIKT0MR7o3eF:
+      _id: TmLGxIKT0MR7o3eF
       activation:
         type: immediate
         unchained:
@@ -19,6 +20,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
   description:
     value: >-
       <p>Allows rerolling a reflex save with a +4 competence bonus as per

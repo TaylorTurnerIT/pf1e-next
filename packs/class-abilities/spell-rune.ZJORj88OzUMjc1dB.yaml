@@ -7,7 +7,8 @@ name: Spell Rune
 system:
   abilityType: sp
   actions:
-    - _id: cpuslypgyhm67x1m
+    cpuslypgyhm67x1m:
+      _id: cpuslypgyhm67x1m
       activation:
         type: free
         unchained:
@@ -17,6 +18,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

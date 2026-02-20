@@ -7,7 +7,8 @@ name: Mammoth's Hide
 system:
   abilityType: su
   actions:
-    - _id: 3rm765jtpmjkwdj3
+    3rm765jtpmjkwdj3:
+      _id: 3rm765jtpmjkwdj3
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
   associations:

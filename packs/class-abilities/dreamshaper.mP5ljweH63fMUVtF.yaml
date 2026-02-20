@@ -7,13 +7,15 @@ name: Dreamshaper
 system:
   abilityType: sp
   actions:
-    - _id: ysorxxhno6fkabxr
+    ysorxxhno6fkabxr:
+      _id: ysorxxhno6fkabxr
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Sorcerer

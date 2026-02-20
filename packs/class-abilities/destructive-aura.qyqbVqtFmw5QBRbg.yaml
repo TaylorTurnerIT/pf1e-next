@@ -7,7 +7,8 @@ name: Destructive Aura
 system:
   abilityType: su
   actions:
-    - _id: lrei12zfzl8y1705
+    lrei12zfzl8y1705:
+      _id: lrei12zfzl8y1705
       activation:
         type: standard
         unchained:
@@ -21,6 +22,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: All creatures in the aura (including you)
   associations:

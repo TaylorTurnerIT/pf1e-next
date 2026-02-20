@@ -7,7 +7,8 @@ name: Spoiling Touch
 system:
   abilityType: su
   actions:
-    - _id: alcy8wnhbxpg3fgy
+    alcy8wnhbxpg3fgy:
+      _id: alcy8wnhbxpg3fgy
       activation:
         type: standard
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: object touched
       touch: true

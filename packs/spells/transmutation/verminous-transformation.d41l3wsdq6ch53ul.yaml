@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Verminous Transformation
 system:
   actions:
-    - _id: 7y9q2cbr3s9f7yyl
+    7y9q2cbr3s9f7yyl:
+      _id: 7y9q2cbr3s9f7yyl
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

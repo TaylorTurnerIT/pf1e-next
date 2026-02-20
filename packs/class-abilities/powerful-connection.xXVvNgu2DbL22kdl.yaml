@@ -7,12 +7,14 @@ name: Powerful Connection
 system:
   abilityType: su
   actions:
-    - _id: azf4ongdbjl7pd5u
+    azf4ongdbjl7pd5u:
+      _id: azf4ongdbjl7pd5u
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Occultist

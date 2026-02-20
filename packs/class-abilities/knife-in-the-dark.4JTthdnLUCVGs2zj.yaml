@@ -7,12 +7,14 @@ name: Knife in the Dark
 system:
   abilityType: ex
   actions:
-    - _id: fc6gzud5qjn4gvic
+    fc6gzud5qjn4gvic:
+      _id: fc6gzud5qjn4gvic
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Oracle

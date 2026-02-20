@@ -7,12 +7,14 @@ img: icons/equipment/head/hood-cloth-blue-white.webp
 name: Mask of the Mesmerist
 system:
   actions:
-    - _id: nOwDUr6eR3erjdqn
+    nOwDUr6eR3erjdqn:
+      _id: nOwDUr6eR3erjdqn
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Use
+      sort: 0
   aura:
     custom: true
     school: divination and illusion

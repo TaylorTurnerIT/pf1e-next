@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Passwall
 system:
   actions:
-    - _id: wbssjjix8q9ee37h
+    wbssjjix8q9ee37h:
+      _id: wbssjjix8q9ee37h
       activation:
         type: standard
         unchained:
@@ -22,6 +23,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
   components:
     material: true
     somatic: true

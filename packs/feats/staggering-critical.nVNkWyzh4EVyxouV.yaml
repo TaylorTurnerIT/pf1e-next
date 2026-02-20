@@ -6,7 +6,8 @@ img: systems/pf1/icons/feats/staggering-critical.jpg
 name: Staggering Critical
 system:
   actions:
-    - _id: h1c2xK2Nwmqxcd5G
+    h1c2xK2Nwmqxcd5G:
+      _id: h1c2xK2Nwmqxcd5G
       actionType: save
       activation:
         type: nonaction
@@ -22,6 +23,7 @@ system:
         dc: 10 + @attributes.bab.total
         description: Fortitude, staggered for 1 round
         type: fort
+      sort: 0
   contextNotes:
     peATFQFPDMfNC2cQ:
       target: critical

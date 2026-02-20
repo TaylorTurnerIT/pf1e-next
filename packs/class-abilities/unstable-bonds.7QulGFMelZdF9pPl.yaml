@@ -7,7 +7,8 @@ name: Unstable Bonds
 system:
   abilityType: su
   actions:
-    - _id: u6y8tbuhcb8e8q16
+    u6y8tbuhcb8e8q16:
+      _id: u6y8tbuhcb8e8q16
       activation:
         type: attack
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: 1 creature
       touch: true

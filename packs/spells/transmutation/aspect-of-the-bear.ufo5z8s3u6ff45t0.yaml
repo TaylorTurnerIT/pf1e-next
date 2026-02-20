@@ -7,7 +7,8 @@ img: icons/creatures/abilities/bear-roar-bite-brown.webp
 name: Aspect of the Bear
 system:
   actions:
-    - _id: ohipt1bgaxkzlmge
+    ohipt1bgaxkzlmge:
+      _id: ohipt1bgaxkzlmge
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

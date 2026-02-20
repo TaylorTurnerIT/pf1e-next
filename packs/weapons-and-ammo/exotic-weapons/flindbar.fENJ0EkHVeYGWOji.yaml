@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/flindbar.png
 name: Flindbar
 system:
   actions:
-    - _id: pnsr228xbyahnzrb
+    pnsr228xbyahnzrb:
+      _id: pnsr228xbyahnzrb
       ability:
         attack: _default
         critMult: 2
@@ -32,6 +33,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Flindbar
   description:

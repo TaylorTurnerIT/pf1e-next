@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Harrowing
 system:
   actions:
-    - _id: km3sosr7zumovily
+    km3sosr7zumovily:
+      _id: km3sosr7zumovily
       activation:
         cost: 10
         type: minute
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: one creature
   components:

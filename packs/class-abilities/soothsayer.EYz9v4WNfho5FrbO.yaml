@@ -7,7 +7,8 @@ name: Soothsayer
 system:
   abilityType: su
   actions:
-    - _id: MFpE7mms3z0hF9FB
+    MFpE7mms3z0hF9FB:
+      _id: MFpE7mms3z0hF9FB
       activation:
         type: special
         unchained:
@@ -16,6 +17,7 @@ system:
         units: day
         value: '1'
       name: Use
+      sort: 0
   associations:
     classes:
       - Witch

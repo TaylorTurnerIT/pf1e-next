@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Lightning Conductor
 system:
   actions:
-    - _id: nWPUH9edBkIUtNUb
+    nWPUH9edBkIUtNUb:
+      _id: nWPUH9edBkIUtNUb
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

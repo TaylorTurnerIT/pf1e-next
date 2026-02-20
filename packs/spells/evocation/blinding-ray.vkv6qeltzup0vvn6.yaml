@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-orange-large.webp
 name: Blinding Ray
 system:
   actions:
-    - _id: 8db07738a12edll1
+    8db07738a12edll1:
+      _id: 8db07738a12edll1
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
   components:
     divineFocus: 1
     somatic: true

@@ -172,7 +172,8 @@ items:
     name: Slam
     system:
       actions:
-        - _id: lyysy62a9hqkvo9c
+        lyysy62a9hqkvo9c:
+          _id: lyysy62a9hqkvo9c
           ability:
             attack: str
             critMult: 2
@@ -192,6 +193,7 @@ items:
           name: Attack
           range:
             units: melee
+          sort: 0
           tag: slam
       baseTypes:
         - Slam

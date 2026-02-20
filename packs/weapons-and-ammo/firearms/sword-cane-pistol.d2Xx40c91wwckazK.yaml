@@ -7,7 +7,8 @@ img: icons/weapons/guns/gun-pistol-wood.webp
 name: Sword Cane Pistol
 system:
   actions:
-    - _id: kglz54xwm4kbsd0b
+    kglz54xwm4kbsd0b:
+      _id: kglz54xwm4kbsd0b
       ability:
         attack: _default
         critMult: 3
@@ -34,6 +35,7 @@ system:
         maxIncrements: 10
         units: ft
         value: '10'
+      sort: 0
   ammo:
     capacity: 1
     explode: 5

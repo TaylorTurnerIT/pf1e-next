@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Film of Filth
 system:
   actions:
-    - _id: 1pdvlnitz1pj2r3q
+    1pdvlnitz1pj2r3q:
+      _id: 1pdvlnitz1pj2r3q
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: creature touched
   components:

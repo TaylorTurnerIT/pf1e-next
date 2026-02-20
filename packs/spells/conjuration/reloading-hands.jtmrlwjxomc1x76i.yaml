@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Reloading Hands
 system:
   actions:
-    - _id: n18p4e5f1hh95mc5
+    n18p4e5f1hh95mc5:
+      _id: n18p4e5f1hh95mc5
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         description: Will negates (object)
         harmless: true
         type: will
+      sort: 0
       target:
         value: projectile weapon touched
   components:

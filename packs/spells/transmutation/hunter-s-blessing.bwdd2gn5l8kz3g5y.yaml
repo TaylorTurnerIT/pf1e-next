@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Hunter's Blessing
 system:
   actions:
-    - _id: ip5ovkrj1h8uq66j
+    ip5ovkrj1h8uq66j:
+      _id: ip5ovkrj1h8uq66j
       actionType: spellsave
       activation:
         type: standard
@@ -27,6 +28,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: one creature/level, no two of which can be more than 30 ft. apart
   components:

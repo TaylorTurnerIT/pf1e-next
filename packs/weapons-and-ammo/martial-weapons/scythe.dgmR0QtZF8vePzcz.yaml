@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/scythe.PNG
 name: Scythe
 system:
   actions:
-    - _id: c067qqd7r9b7lti3
+    c067qqd7r9b7lti3:
+      _id: c067qqd7r9b7lti3
       ability:
         attack: _default
         critMult: 4
@@ -32,6 +33,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Scythe
   description:

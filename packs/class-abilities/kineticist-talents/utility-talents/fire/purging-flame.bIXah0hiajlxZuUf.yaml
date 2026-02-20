@@ -8,18 +8,8 @@ name: Purging Flame
 system:
   abilityType: sp
   actions:
-    - _id: gappsq7zsvi54s7m
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      duration:
-        units: inst
-      name: I take burn
-      target:
-        value: one creature
-    - _id: 49ZTAM5r0LEMeFap
+    49ZTAM5r0LEMeFap:
+      _id: 49ZTAM5r0LEMeFap
       activation:
         type: standard
         unchained:
@@ -28,10 +18,24 @@ system:
       duration:
         units: inst
       name: You take burn
+      sort: 100000
       target:
         value: one creature
       uses:
         cost: '0'
+    gappsq7zsvi54s7m:
+      _id: gappsq7zsvi54s7m
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: inst
+      name: I take burn
+      sort: 0
+      target:
+        value: one creature
   associations:
     classes:
       - Kineticist

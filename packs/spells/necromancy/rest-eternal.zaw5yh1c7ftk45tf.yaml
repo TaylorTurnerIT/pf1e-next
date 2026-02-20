@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Rest Eternal
 system:
   actions:
-    - _id: 7n9p0o5pf0ruimgn
+    7n9p0o5pf0ruimgn:
+      _id: 7n9p0o5pf0ruimgn
       activation:
         type: round
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: one dead creature touched
   components:

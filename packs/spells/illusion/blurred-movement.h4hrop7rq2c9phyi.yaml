@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Blurred Movement
 system:
   actions:
-    - _id: 5nrtndlo7mjd1h97
+    5nrtndlo7mjd1h97:
+      _id: 5nrtndlo7mjd1h97
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

@@ -7,7 +7,8 @@ img: systems/pf1/icons/skills/water_03.jpg
 name: Undeath Sense
 system:
   actions:
-    - _id: 1shP48VopVdnzGN0
+    1shP48VopVdnzGN0:
+      _id: 1shP48VopVdnzGN0
       ability:
         attack: str
         critMult: 2
@@ -25,10 +26,9 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
-      targets:
-        limit: '1'
       touch: true
   components:
     divineFocus: 2

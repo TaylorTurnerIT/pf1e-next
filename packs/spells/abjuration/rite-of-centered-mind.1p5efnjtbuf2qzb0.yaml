@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Rite of Centered Mind
 system:
   actions:
-    - _id: re51zh0e7hc5c0m6
+    re51zh0e7hc5c0m6:
+      _id: re51zh0e7hc5c0m6
       activation:
         type: hour
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

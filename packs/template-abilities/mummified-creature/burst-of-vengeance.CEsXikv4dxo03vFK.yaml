@@ -8,7 +8,8 @@ name: Burst of Vengeance
 system:
   abilityType: su
   actions:
-    - _id: lgSphdBHCWJHmNg3
+    lgSphdBHCWJHmNg3:
+      _id: lgSphdBHCWJHmNg3
       activation:
         type: swift
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
   description:
     value: >-
       <p>Despite its slow, lumbering nature, a mummified creature is capable of

@@ -7,7 +7,8 @@ name: Life Leach
 system:
   abilityType: su
   actions:
-    - _id: dvzp9slz568hhmyx
+    dvzp9slz568hhmyx:
+      _id: dvzp9slz568hhmyx
       ability:
         attack: dex
         critMult: 2
@@ -39,6 +40,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
         description: Fortitude half
         type: fort
+      sort: 0
       target:
         value: living target
   associations:

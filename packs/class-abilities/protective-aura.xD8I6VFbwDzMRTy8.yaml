@@ -7,7 +7,8 @@ name: Protective Aura
 system:
   abilityType: su
   actions:
-    - _id: mume0gng0bd0pvek
+    mume0gng0bd0pvek:
+      _id: mume0gng0bd0pvek
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: self
   associations:

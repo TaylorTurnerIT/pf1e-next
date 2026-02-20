@@ -7,7 +7,8 @@ name: Physical Kinetic Blast
 system:
   abilityType: sp
   actions:
-    - _id: vyhlgpoosle7ke1y
+    vyhlgpoosle7ke1y:
+      _id: vyhlgpoosle7ke1y
       ability:
         attack: dex
         critMult: 2
@@ -32,6 +33,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
   associations:
     classes:
       - Kineticist

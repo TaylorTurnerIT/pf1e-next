@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Awaken
 system:
   actions:
-    - _id: 5f1ljmb1uc6jupvn
+    5f1ljmb1uc6jupvn:
+      _id: 5f1ljmb1uc6jupvn
       actionType: spellsave
       activation:
         cost: 24
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: animal or tree touched
   components:

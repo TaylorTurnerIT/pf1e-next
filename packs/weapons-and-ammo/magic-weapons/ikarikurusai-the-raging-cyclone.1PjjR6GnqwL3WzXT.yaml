@@ -7,7 +7,37 @@ img: systems/pf1/icons/items/weapons/nunchaku.png
 name: Ikarikurusai, the Raging Cyclone
 system:
   actions:
-    - _id: xM01hWbWUmSYSHmU
+    NWMzHleC58d1pEdY:
+      _id: NWMzHleC58d1pEdY
+      actionType: spellsave
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      damage:
+        parts:
+          - formula: 5d6
+            types:
+              - electric
+      description: <p>@Embed[Compendium.pf1.spells.Item.wp6qm9gnjxoqww4h inline=true]</p>
+      duration:
+        units: inst
+      img: icons/magic/lightning/bolt-beam-strike-blue.webp
+      name: Arc Lightning (on crit)
+      notes:
+        effect:
+          - DC is reduced by 2 for secondary targets.
+      range:
+        units: melee
+      save:
+        dc: '19'
+        description: Reflex half
+        type: ref
+      sort: 100000
+      target:
+        value: two creatures or objects which must be no more than 60 ft. apart
+    xM01hWbWUmSYSHmU:
+      _id: xM01hWbWUmSYSHmU
       ability:
         attack: _default
         critMult: 2
@@ -43,33 +73,7 @@ system:
       range:
         units: melee
         value: '0'
-    - _id: NWMzHleC58d1pEdY
-      actionType: spellsave
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      damage:
-        parts:
-          - formula: 5d6
-            types:
-              - electric
-      description: <p>@Embed[Compendium.pf1.spells.Item.wp6qm9gnjxoqww4h inline=true]</p>
-      duration:
-        units: inst
-      img: icons/magic/lightning/bolt-beam-strike-blue.webp
-      name: Arc Lightning (on crit)
-      notes:
-        effect:
-          - DC is reduced by 2 for secondary targets.
-      range:
-        units: melee
-      save:
-        dc: '19'
-        description: Reflex half
-        type: ref
-      target:
-        value: two creatures or objects which must be no more than 60 ft. apart
+      sort: 0
   aura:
     school: evo
   baseTypes:

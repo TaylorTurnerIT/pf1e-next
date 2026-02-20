@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Scribe's Binding
 system:
   actions:
-    - _id: xmnrv5jsfygrs3tw
+    xmnrv5jsfygrs3tw:
+      _id: xmnrv5jsfygrs3tw
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: creature touched
   components:

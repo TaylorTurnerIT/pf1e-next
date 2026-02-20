@@ -7,7 +7,8 @@ name: Resistant Touch
 system:
   abilityType: sp
   actions:
-    - _id: e4x7tfc4vbdkz0g2
+    e4x7tfc4vbdkz0g2:
+      _id: e4x7tfc4vbdkz0g2
       ability:
         attack: _default
         critMult: 2
@@ -28,6 +29,7 @@ system:
             @Apply[Compendium.pf1.buffs.Item.4gSZu1v9lw3vAD56;level=@class.unlevel]
       range:
         units: touch
+      sort: 0
       target:
         value: ally touched
       touch: true

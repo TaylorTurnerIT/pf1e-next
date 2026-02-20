@@ -7,30 +7,8 @@ img: icons/magic/life/heart-hand-gold-green-light.webp
 name: Remove Radioactivity, Greater
 system:
   actions:
-    - _id: zahiohmri0rwhevz
-      ability:
-        attack: _default
-        critMult: 2
-        critRange: 20
-      actionType: msak
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      duration:
-        units: inst
-      held: 1h
-      name: Use
-      range:
-        units: touch
-      save:
-        description: Fortitude negates (object)
-        type: fort
-      target:
-        value: creature or object touched
-      touch: true
-    - _id: yan9fBuf3c4oO8xR
+    yan9fBuf3c4oO8xR:
+      _id: yan9fBuf3c4oO8xR
       ability:
         attack: _default
         critMult: 2
@@ -57,6 +35,32 @@ system:
       save:
         description: Fortitude negates (object)
         type: fort
+      sort: 100000
+      target:
+        value: creature or object touched
+      touch: true
+    zahiohmri0rwhevz:
+      _id: zahiohmri0rwhevz
+      ability:
+        attack: _default
+        critMult: 2
+        critRange: 20
+      actionType: msak
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: inst
+      held: 1h
+      name: Use
+      range:
+        units: touch
+      save:
+        description: Fortitude negates (object)
+        type: fort
+      sort: 0
       target:
         value: creature or object touched
       touch: true

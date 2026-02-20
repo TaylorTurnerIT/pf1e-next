@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Erase
 system:
   actions:
-    - _id: thttho7k5x90ewd9
+    thttho7k5x90ewd9:
+      _id: thttho7k5x90ewd9
       actionType: spellsave
       activation:
         type: standard
@@ -21,6 +22,7 @@ system:
         units: close
       save:
         description: see text
+      sort: 0
       target:
         value: one scroll or two pages
   components:

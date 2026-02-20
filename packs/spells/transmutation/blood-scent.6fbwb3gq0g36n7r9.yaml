@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Blood Scent
 system:
   actions:
-    - _id: 8d38m56bbux0waw0
+    8d38m56bbux0waw0:
+      _id: 8d38m56bbux0waw0
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: one creature/2 levels, no two of which can be more than 30 ft. apart
   components:

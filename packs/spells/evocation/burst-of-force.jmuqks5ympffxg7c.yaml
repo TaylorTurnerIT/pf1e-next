@@ -7,7 +7,23 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Burst of Force
 system:
   actions:
-    - _id: rqd9bnnt80hon95t
+    GVjqkKXMkFAmm3jB:
+      _id: GVjqkKXMkFAmm3jB
+      actionType: spellsave
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Knock Prone
+      save:
+        description: Reflex negates
+        type: ref
+      sort: 100000
+      uses:
+        cost: '0'
+        spellPointCost: '0'
+    rqd9bnnt80hon95t:
+      _id: rqd9bnnt80hon95t
       actionType: spellsave
       activation:
         type: standard
@@ -36,19 +52,7 @@ system:
       save:
         description: Fortitude half (see text)
         type: fort
-    - _id: GVjqkKXMkFAmm3jB
-      actionType: spellsave
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      name: Knock Prone
-      save:
-        description: Reflex negates
-        type: ref
-      uses:
-        cost: '0'
-        spellPointCost: '0'
+      sort: 0
   components:
     verbal: true
   description:

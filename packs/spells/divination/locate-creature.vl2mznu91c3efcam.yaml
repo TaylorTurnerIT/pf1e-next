@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Locate Creature
 system:
   actions:
-    - _id: 6qi7pxt5qat08bk6
+    6qi7pxt5qat08bk6:
+      _id: 6qi7pxt5qat08bk6
       activation:
         type: standard
         unchained:
@@ -23,6 +24,7 @@ system:
       name: Use
       range:
         units: long
+      sort: 0
   components:
     material: true
     somatic: true

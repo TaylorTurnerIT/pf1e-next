@@ -8,7 +8,8 @@ name: Scry on Familiar
 system:
   abilityType: sp
   actions:
-    - _id: IF4zxkSPbdRYfeXa
+    IF4zxkSPbdRYfeXa:
+      _id: IF4zxkSPbdRYfeXa
       activation:
         type: hour
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: seeText
+      sort: 0
   associations:
     classes:
       - Familiar

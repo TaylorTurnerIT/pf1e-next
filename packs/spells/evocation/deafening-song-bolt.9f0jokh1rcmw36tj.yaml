@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Deafening Song Bolt
 system:
   actions:
-    - _id: s4cye3t5zr5e0fqn
+    s4cye3t5zr5e0fqn:
+      _id: s4cye3t5zr5e0fqn
       activation:
         type: standard
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: up to 3 creatures, no two of which can be more than 30 ft. apart
   components:

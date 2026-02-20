@@ -7,7 +7,8 @@ name: Blinding Flash
 system:
   abilityType: su
   actions:
-    - _id: p4wg1fed9ii238fk
+    p4wg1fed9ii238fk:
+      _id: p4wg1fed9ii238fk
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       range:
         units: ft
         value: '20'
+      sort: 0
   associations:
     classes:
       - Cleric

@@ -7,13 +7,15 @@ img: systems/pf1/icons/items/inventory/rune-purple.jpg
 name: Spirit Slate
 system:
   actions:
-    - _id: SO5DvU4D3y0wlnUN
+    SO5DvU4D3y0wlnUN:
+      _id: SO5DvU4D3y0wlnUN
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
       name: Use
+      sort: 0
   aura:
     school: div
   cl: 5

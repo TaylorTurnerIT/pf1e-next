@@ -7,7 +7,8 @@ img: systems/pf1/icons/spells/shielding-fire-3.jpg
 name: Campfire Wall
 system:
   actions:
-    - _id: kz118n4vts0zdizy
+    kz118n4vts0zdizy:
+      _id: kz118n4vts0zdizy
       activation:
         type: standard
         unchained:
@@ -24,6 +25,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     divineFocus: 2
     material: true

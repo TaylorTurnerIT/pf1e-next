@@ -7,7 +7,8 @@ img: icons/tools/cooking/mortar-herbs-yellow.webp
 name: Karyukai Tea Set
 system:
   actions:
-    - _id: S4aTX9Hry6gSHhiy
+    S4aTX9Hry6gSHhiy:
+      _id: S4aTX9Hry6gSHhiy
       activation:
         type: hour
         unchained:
@@ -15,6 +16,7 @@ system:
       duration:
         units: inst
       name: Use
+      sort: 0
   aura:
     school: con
   cl: 11

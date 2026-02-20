@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Umbral Weapon
 system:
   actions:
-    - _id: xcaprkwwltdakq7l
+    xcaprkwwltdakq7l:
+      _id: xcaprkwwltdakq7l
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: melee weapon touched
   components:

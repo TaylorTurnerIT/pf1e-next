@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Animal Trance
 system:
   actions:
-    - _id: x1w33ifu2u27p3tf
+    x1w33ifu2u27p3tf:
+      _id: x1w33ifu2u27p3tf
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: animals or magical beasts with Intelligence 1 or 2
   components:

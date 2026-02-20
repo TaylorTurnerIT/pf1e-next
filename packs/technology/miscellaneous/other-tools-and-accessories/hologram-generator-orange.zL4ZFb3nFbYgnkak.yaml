@@ -7,7 +7,8 @@ img: systems/pf1/icons/skills/blue_35.jpg
 name: Hologram generator (orange)
 system:
   actions:
-    - _id: bzg8xyzih3u4mun1
+    bzg8xyzih3u4mun1:
+      _id: bzg8xyzih3u4mun1
       activation:
         type: standard
         unchained:
@@ -16,7 +17,9 @@ system:
       duration:
         units: inst
       name: Store hologram
-    - _id: iN77QoVOf9JAPA1P
+      sort: 0
+    iN77QoVOf9JAPA1P:
+      _id: iN77QoVOf9JAPA1P
       actionType: save
       activation:
         type: standard
@@ -33,6 +36,7 @@ system:
         dc: '22'
         description: Will negates
         type: will
+      sort: 100000
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>

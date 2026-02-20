@@ -7,7 +7,8 @@ img: icons/magic/death/weapon-scythe-rune-green.webp
 name: Ghostbane Dirge, Mass
 system:
   actions:
-    - _id: xasghjk04vve56uh
+    xasghjk04vve56uh:
+      _id: xasghjk04vve56uh
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: >-
           one incorporeal creature/level, no two of which can be more than 30

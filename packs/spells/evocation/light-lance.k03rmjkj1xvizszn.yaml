@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Light Lance
 system:
   actions:
-    - _id: s2cnpahb6yt7io3o
+    s2cnpahb6yt7io3o:
+      _id: s2cnpahb6yt7io3o
       activation:
         type: standard
         unchained:
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
   components:
     somatic: true
     verbal: true

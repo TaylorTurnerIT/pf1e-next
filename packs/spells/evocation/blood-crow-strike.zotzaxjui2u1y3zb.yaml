@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Blood Crow Strike
 system:
   actions:
-    - _id: nfpeudgpx12ks9fy
+    nfpeudgpx12ks9fy:
+      _id: nfpeudgpx12ks9fy
       activation:
         type: round
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: medium
+      sort: 0
       target:
         value: one creature
   components:

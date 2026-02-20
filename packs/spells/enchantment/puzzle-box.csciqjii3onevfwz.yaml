@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Puzzle Box
 system:
   actions:
-    - _id: sey7y9fe7mh7i80q
+    sey7y9fe7mh7i80q:
+      _id: sey7y9fe7mh7i80q
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates or none
         type: will
+      sort: 0
       target:
         value: one creature or one object up to 5 lbs./level
   components:

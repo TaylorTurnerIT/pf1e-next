@@ -7,7 +7,8 @@ img: icons/magic/time/hourglass-brown-orange.webp
 name: Sands of Time
 system:
   actions:
-    - _id: 4lwgafvr59avuk60
+    4lwgafvr59avuk60:
+      _id: 4lwgafvr59avuk60
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: touched creature or object
   components:

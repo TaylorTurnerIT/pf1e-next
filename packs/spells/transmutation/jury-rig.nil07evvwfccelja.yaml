@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Jury-Rig
 system:
   actions:
-    - _id: 3a2svz36vxwqjb0k
+    3a2svz36vxwqjb0k:
+      _id: 3a2svz36vxwqjb0k
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates (object)
         harmless: true
         type: will
+      sort: 0
       target:
         value: one broken object of up to 2 lbs./level
   components:

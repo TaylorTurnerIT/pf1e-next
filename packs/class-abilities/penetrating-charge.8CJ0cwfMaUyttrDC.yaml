@@ -6,7 +6,8 @@ img: icons/sundries/misc/lock-open-yellow.webp
 name: Penetrating Charge
 system:
   actions:
-    - _id: xHqEdYTSOmWzDHlZ
+    xHqEdYTSOmWzDHlZ:
+      _id: xHqEdYTSOmWzDHlZ
       activation:
         type: full
         unchained:
@@ -15,6 +16,7 @@ system:
       name: Place Charge
       range:
         units: touch
+      sort: 0
       target:
         value: One lock
   associations:

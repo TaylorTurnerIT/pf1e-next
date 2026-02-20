@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Perfect Placement
 system:
   actions:
-    - _id: kbalzzv82dpx4973
+    kbalzzv82dpx4973:
+      _id: kbalzzv82dpx4973
       actionType: spellsave
       activation:
         type: standard
@@ -27,6 +28,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: one creature/level, no two of which can be more than 30 ft. apart
   components:

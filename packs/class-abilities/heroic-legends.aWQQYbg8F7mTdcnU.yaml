@@ -7,12 +7,14 @@ name: Heroic Legends
 system:
   abilityType: su
   actions:
-    - _id: k20tew2g2pimjkeg
+    k20tew2g2pimjkeg:
+      _id: k20tew2g2pimjkeg
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   description:
     value: >-
       <p>At 15th level, you may inspire greatness or inspire heroics as a

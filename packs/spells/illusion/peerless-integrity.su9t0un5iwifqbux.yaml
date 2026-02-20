@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Peerless Integrity
 system:
   actions:
-    - _id: 1s4plz9vryiq1co7
+    1s4plz9vryiq1co7:
+      _id: 1s4plz9vryiq1co7
       actionType: spellsave
       activation:
         type: standard
@@ -31,6 +32,7 @@ system:
       save:
         description: none or Will negates; see text
         type: will
+      sort: 0
   components:
     divineFocus: 1
     somatic: true

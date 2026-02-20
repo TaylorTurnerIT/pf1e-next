@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Innocence
 system:
   actions:
-    - _id: lyo1fvzxa2289qgc
+    lyo1fvzxa2289qgc:
+      _id: lyo1fvzxa2289qgc
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

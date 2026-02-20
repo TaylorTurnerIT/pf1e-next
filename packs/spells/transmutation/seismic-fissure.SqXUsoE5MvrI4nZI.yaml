@@ -7,7 +7,8 @@ img: icons/magic/earth/explosion-lava-stone-yellow.webp
 name: Seismic Fissure
 system:
   actions:
-    - _id: 04mSv29Bt4V1D0Yc
+    04mSv29Bt4V1D0Yc:
+      _id: 04mSv29Bt4V1D0Yc
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Reflex negates
         type: ref
+      sort: 0
   components:
     somatic: true
     verbal: true

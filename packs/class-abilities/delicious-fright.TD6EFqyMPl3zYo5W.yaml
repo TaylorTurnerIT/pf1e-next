@@ -6,7 +6,8 @@ img: systems/pf1/icons/skills/violet_02.jpg
 name: Delicious Fright
 system:
   actions:
-    - _id: bxs8ql7xg6sj6hjh
+    bxs8ql7xg6sj6hjh:
+      _id: bxs8ql7xg6sj6hjh
       actionType: save
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Will reduces duration to 1 round
         type: will
+      sort: 0
       target:
         value: one creature
   associations:

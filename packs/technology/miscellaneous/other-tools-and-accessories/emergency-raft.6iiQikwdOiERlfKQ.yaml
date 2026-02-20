@@ -7,12 +7,14 @@ img: icons/commodities/wood/bark-brown-red.webp
 name: Emergency raft
 system:
   actions:
-    - _id: 9grhsd0kdem5zxg6
+    9grhsd0kdem5zxg6:
+      _id: 9grhsd0kdem5zxg6
       activation:
         type: move
         unchained:
           type: action
       name: Use
+      sort: 0
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>

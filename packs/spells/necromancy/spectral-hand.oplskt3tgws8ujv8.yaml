@@ -7,7 +7,8 @@ img: icons/magic/unholy/hand-claw-fire-blue.webp
 name: Spectral Hand
 system:
   actions:
-    - _id: hfa60l0bf17jlc76
+    hfa60l0bf17jlc76:
+      _id: hfa60l0bf17jlc76
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: medium
+      sort: 0
   components:
     somatic: true
     verbal: true

@@ -7,7 +7,8 @@ img: systems/pf1/icons/spells/enchant-red-1.jpg
 name: Burning Disarm
 system:
   actions:
-    - _id: m4k5037wzrn18hsu
+    m4k5037wzrn18hsu:
+      _id: m4k5037wzrn18hsu
       actionType: spellsave
       activation:
         type: standard
@@ -27,6 +28,7 @@ system:
       save:
         description: Reflex negates (object, see text)
         type: ref
+      sort: 0
       target:
         value: held metal item of one creature or 15 lbs. of unattended metal
   components:

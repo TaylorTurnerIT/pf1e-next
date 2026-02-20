@@ -7,7 +7,8 @@ name: Heaven's Leap
 system:
   abilityType: su
   actions:
-    - _id: yss6xglmvqp93r4c
+    yss6xglmvqp93r4c:
+      _id: yss6xglmvqp93r4c
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: self or one ally
   associations:

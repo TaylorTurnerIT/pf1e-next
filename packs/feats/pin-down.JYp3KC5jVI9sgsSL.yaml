@@ -6,12 +6,14 @@ img: icons/equipment/feet/boots-armored-grey.webp
 name: Pin Down
 system:
   actions:
-    - _id: 9NNNXJfvAfISHvwO
+    9NNNXJfvAfISHvwO:
+      _id: 9NNNXJfvAfISHvwO
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Use
+      sort: 0
   description:
     summary: >-
       Opponents that take 5-foot step or withdraw provoke attack of opportunity

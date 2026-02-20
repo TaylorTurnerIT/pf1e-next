@@ -7,7 +7,8 @@ img: icons/magic/death/skull-horned-worn-fire-blue.webp
 name: Symbol of Death
 system:
   actions:
-    - _id: 3ghytfcvn8jy223f
+    3ghytfcvn8jy223f:
+      _id: 3ghytfcvn8jy223f
       actionType: spellsave
       activation:
         cost: 10
@@ -25,6 +26,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
   components:
     material: true
     somatic: true

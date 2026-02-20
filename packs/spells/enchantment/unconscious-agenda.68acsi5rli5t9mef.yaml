@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Unconscious Agenda
 system:
   actions:
-    - _id: cjb52gf93wgag6nt
+    cjb52gf93wgag6nt:
+      _id: cjb52gf93wgag6nt
       actionType: spellsave
       activation:
         cost: 10
@@ -25,6 +26,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: One humanoid
   components:

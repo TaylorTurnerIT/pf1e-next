@@ -7,7 +7,8 @@ img: icons/weapons/guns/gun-red.webp
 name: Dragoon Pistol
 system:
   actions:
-    - _id: 6h61fx01rxp9koy6
+    6h61fx01rxp9koy6:
+      _id: 6h61fx01rxp9koy6
       ability:
         attack: _default
         critMult: 3
@@ -32,6 +33,7 @@ system:
         maxIncrements: 10
         units: ft
         value: '30'
+      sort: 0
   ammo:
     capacity: 3
     explode: 5

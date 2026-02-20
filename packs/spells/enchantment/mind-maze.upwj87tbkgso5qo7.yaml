@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Mind Maze
 system:
   actions:
-    - _id: 96a4gx1bd7wod23y
+    96a4gx1bd7wod23y:
+      _id: 96a4gx1bd7wod23y
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one living creature
   components:

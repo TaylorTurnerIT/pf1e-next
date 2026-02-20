@@ -7,7 +7,8 @@ img: icons/weapons/swords/sword-runed-glowing.webp
 name: Magic Weapon
 system:
   actions:
-    - _id: g1k20srmb3mod0p8
+    g1k20srmb3mod0p8:
+      _id: g1k20srmb3mod0p8
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates (object)
         harmless: true
         type: will
+      sort: 0
       target:
         value: weapon touched
   components:

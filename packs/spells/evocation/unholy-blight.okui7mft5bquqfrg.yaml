@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Unholy Blight
 system:
   actions:
-    - _id: husnoydue6lq1af4
+    husnoydue6lq1af4:
+      _id: husnoydue6lq1af4
       actionType: spellsave
       activation:
         type: standard
@@ -39,7 +40,9 @@ system:
       save:
         description: Will partial
         type: will
-    - _id: o4I6oFOoYvcg7oM2
+      sort: 0
+    o4I6oFOoYvcg7oM2:
+      _id: o4I6oFOoYvcg7oM2
       actionType: spellsave
       activation:
         type: nonaction
@@ -60,6 +63,7 @@ system:
       save:
         description: Will partial; see text
         type: will
+      sort: 100000
       uses:
         cost: '0'
         spellPointCost: '0'

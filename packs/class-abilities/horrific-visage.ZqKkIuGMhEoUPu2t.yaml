@@ -7,7 +7,8 @@ name: Horrific Visage
 system:
   abilityType: su
   actions:
-    - _id: eg3tsy7fc1ja1io7
+    eg3tsy7fc1ja1io7:
+      _id: eg3tsy7fc1ja1io7
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       range:
         units: spec
         value: '30'
+      sort: 0
       target:
         value: One creature
   associations:

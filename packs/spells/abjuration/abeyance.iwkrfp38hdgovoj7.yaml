@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Abeyance
 system:
   actions:
-    - _id: apgqoizn1k5z4o2j
+    apgqoizn1k5z4o2j:
+      _id: apgqoizn1k5z4o2j
       actionType: spellsave
       activation:
         type: minute
@@ -23,6 +24,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature touched
   components:

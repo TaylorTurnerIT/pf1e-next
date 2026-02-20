@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Imbue with Addiction
 system:
   actions:
-    - _id: ijibus5qp32js2ef
+    ijibus5qp32js2ef:
+      _id: ijibus5qp32js2ef
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: one living creature
   components:

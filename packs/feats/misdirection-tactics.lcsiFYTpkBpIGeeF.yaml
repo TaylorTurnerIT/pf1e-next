@@ -6,12 +6,14 @@ img: systems/pf1/icons/feats/combat-expertise.jpg
 name: Misdirection Tactics
 system:
   actions:
-    - _id: uhVeLuDCXaa9muAO
+    uhVeLuDCXaa9muAO:
+      _id: uhVeLuDCXaa9muAO
       activation:
         type: immediate
         unchained:
           type: reaction
       name: Use
+      sort: 0
       target:
         value: Attacker
   description:

@@ -7,7 +7,8 @@ img: icons/weapons/swords/swords-sharp-worn.webp
 name: Lead Blades
 system:
   actions:
-    - _id: x7c3os90h4mb9tg0
+    x7c3os90h4mb9tg0:
+      _id: x7c3os90h4mb9tg0
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: touch
   components:

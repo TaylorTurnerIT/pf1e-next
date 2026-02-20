@@ -7,7 +7,8 @@ img: icons/skills/movement/figure-running-gray.webp
 name: Expeditious Retreat
 system:
   actions:
-    - _id: ya3kwleafzjcs1az
+    ya3kwleafzjcs1az:
+      _id: ya3kwleafzjcs1az
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

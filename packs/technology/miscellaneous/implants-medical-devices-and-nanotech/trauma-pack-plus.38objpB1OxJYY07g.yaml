@@ -7,13 +7,15 @@ img: icons/magic/life/cross-worn-green.webp
 name: Trauma pack plus
 system:
   actions:
-    - _id: 7eiEDQq7Fa45IP6O
+    7eiEDQq7Fa45IP6O:
+      _id: 7eiEDQq7Fa45IP6O
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
       name: Use
+      sort: 0
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>

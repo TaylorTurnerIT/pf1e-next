@@ -7,7 +7,8 @@ name: Wind Barrier
 system:
   abilityType: su
   actions:
-    - _id: 37j9t4cm6roox2uk
+    37j9t4cm6roox2uk:
+      _id: 37j9t4cm6roox2uk
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

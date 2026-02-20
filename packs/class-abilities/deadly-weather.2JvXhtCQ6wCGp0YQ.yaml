@@ -7,7 +7,8 @@ name: Deadly Weather
 system:
   abilityType: su
   actions:
-    - _id: u0k1rigdmtbnlqsu
+    u0k1rigdmtbnlqsu:
+      _id: u0k1rigdmtbnlqsu
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: seeText
+      sort: 0
   associations:
     classes:
       - Cleric

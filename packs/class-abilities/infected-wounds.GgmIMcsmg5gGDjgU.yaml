@@ -7,7 +7,8 @@ name: Infected Wounds
 system:
   abilityType: su
   actions:
-    - _id: q0fah2qgh2atex7b
+    q0fah2qgh2atex7b:
+      _id: q0fah2qgh2atex7b
       actionType: save
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: one creature
   associations:

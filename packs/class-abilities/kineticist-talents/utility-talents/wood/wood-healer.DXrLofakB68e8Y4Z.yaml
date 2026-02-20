@@ -8,33 +8,8 @@ name: Wood Healer
 system:
   abilityType: sp
   actions:
-    - _id: an6RjEiYGVfZSh6I
-      actionType: heal
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      damage:
-        parts:
-          - formula: >-
-              (ceil(@class.unlevel / 2))d6 + (min(@resources.burn.value,
-              floor(@class.unlevel / 3)) * 2)[Elemental Overflow]
-            types:
-              - positive
-      duration:
-        units: inst
-      name: Self burn, Energy blast
-      notes:
-        effect:
-          - >-
-            SR: [[/r 1d20[Base] + @class.level[Caster Level] +
-            @abilities.con.mod[Casting Modifier]]]
-      range:
-        units: touch
-      target:
-        value: creature touched
-    - _id: B1svXwKLgOYRM436
+    B1svXwKLgOYRM436:
+      _id: B1svXwKLgOYRM436
       actionType: heal
       activation:
         type: standard
@@ -58,10 +33,39 @@ system:
             @abilities.con.mod[Casting Modifier]]]
       range:
         units: touch
+      sort: 100000
       target:
         value: creature touched
       uses:
         cost: '0'
+    an6RjEiYGVfZSh6I:
+      _id: an6RjEiYGVfZSh6I
+      actionType: heal
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      damage:
+        parts:
+          - formula: >-
+              (ceil(@class.unlevel / 2))d6 + (min(@resources.burn.value,
+              floor(@class.unlevel / 3)) * 2)[Elemental Overflow]
+            types:
+              - positive
+      duration:
+        units: inst
+      name: Self burn, Energy blast
+      notes:
+        effect:
+          - >-
+            SR: [[/r 1d20[Base] + @class.level[Caster Level] +
+            @abilities.con.mod[Casting Modifier]]]
+      range:
+        units: touch
+      sort: 0
+      target:
+        value: creature touched
   associations:
     classes:
       - Kineticist

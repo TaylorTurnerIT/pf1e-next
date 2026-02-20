@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Ghoul Hunger
 system:
   actions:
-    - _id: 7yfb4xcn2l4wq2h9
+    7yfb4xcn2l4wq2h9:
+      _id: 7yfb4xcn2l4wq2h9
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates; see text
         type: will
+      sort: 0
       target:
         value: one humanoid creature
   components:

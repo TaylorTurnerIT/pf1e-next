@@ -7,7 +7,8 @@ img: icons/commodities/materials/bowl-powder-blue.webp
 name: Allnight
 system:
   actions:
-    - _id: n2LJH9OLEubLiT5W
+    n2LJH9OLEubLiT5W:
+      _id: n2LJH9OLEubLiT5W
       activation:
         type: standard
         unchained:
@@ -17,6 +18,7 @@ system:
         units: hour
         value: '8'
       name: Use
+      sort: 0
   description:
     value: >-
       <p>This treated wafer dissolves into a chalky paste when placed under the

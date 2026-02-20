@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Decrepit Disguise
 system:
   actions:
-    - _id: 2xerztowgzx7dlcj
+    2xerztowgzx7dlcj:
+      _id: 2xerztowgzx7dlcj
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: none (object) or Will disbelief (if interacted with)
         type: will
+      sort: 0
       target:
         value: one object of no more than 10 cu. ft./level
   components:

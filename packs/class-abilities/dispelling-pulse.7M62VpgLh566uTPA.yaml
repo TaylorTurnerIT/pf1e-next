@@ -7,12 +7,14 @@ name: Dispelling Pulse
 system:
   abilityType: su
   actions:
-    - _id: 9hfaqgknug7kcv2b
+    9hfaqgknug7kcv2b:
+      _id: 9hfaqgknug7kcv2b
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
       uses:
         cost: '3'
   associations:

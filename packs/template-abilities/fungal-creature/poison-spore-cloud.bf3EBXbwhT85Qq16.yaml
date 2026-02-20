@@ -8,7 +8,8 @@ name: Poison Spore Cloud
 system:
   abilityType: ex
   actions:
-    - _id: IccoxWBoVhv3RY2F
+    IccoxWBoVhv3RY2F:
+      _id: IccoxWBoVhv3RY2F
       actionType: save
       activation:
         type: nonaction
@@ -27,6 +28,7 @@ system:
         dc: 10 + floor(@attributes.hd.total / 2) + @abilities.con.mod
         description: Fortitude negates
         type: fort
+      sort: 0
   description:
     value: >-
       <p>Once per day, a fungal creature can release a choking cloud of spores

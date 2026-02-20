@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Word of Resolve
 system:
   actions:
-    - _id: 41dzr9u8iqh4zahk
+    41dzr9u8iqh4zahk:
+      _id: 41dzr9u8iqh4zahk
       actionType: spellsave
       activation:
         type: immediate
@@ -22,6 +23,7 @@ system:
         description: Will negate
         harmless: true
         type: will
+      sort: 0
       target:
         value: one ally
   components:

@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Borrow Fortune
 system:
   actions:
-    - _id: ndgq3k1jxakeigs7
+    ndgq3k1jxakeigs7:
+      _id: ndgq3k1jxakeigs7
       activation:
         type: immediate
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

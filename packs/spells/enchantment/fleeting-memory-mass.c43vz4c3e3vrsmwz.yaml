@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Fleeting Memory, Mass
 system:
   actions:
-    - _id: 96zttnq77zlgkwd6
+    96zttnq77zlgkwd6:
+      _id: 96zttnq77zlgkwd6
       actionType: spellsave
       activation:
         type: standard
@@ -27,6 +28,7 @@ system:
       save:
         description: Will partial
         type: will
+      sort: 0
       target:
         value: one creature/level, no two of which can be more than 30 ft. apart
   components:

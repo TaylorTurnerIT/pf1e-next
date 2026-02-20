@@ -7,12 +7,14 @@ name: Cackle
 system:
   abilityType: su
   actions:
-    - _id: 25y7s16zt1gsc9x2
+    25y7s16zt1gsc9x2:
+      _id: 25y7s16zt1gsc9x2
       activation:
         type: move
         unchained:
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Witch

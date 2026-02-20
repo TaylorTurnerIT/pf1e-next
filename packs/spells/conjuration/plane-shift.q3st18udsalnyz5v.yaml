@@ -7,7 +7,8 @@ img: icons/environment/wilderness/cave-entrance-vulcano.webp
 name: Plane Shift
 system:
   actions:
-    - _id: 6ciocx3no4y4kozx
+    6ciocx3no4y4kozx:
+      _id: 6ciocx3no4y4kozx
       actionType: spellsave
       activation:
         type: standard
@@ -22,10 +23,9 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: creature touched, or up to eight willing creatures joining hands
-      targets:
-        limit: '8'
   components:
     focus: true
     somatic: true

@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Sotto Voce
 system:
   actions:
-    - _id: 9c7z6ot4f7cttg5k
+    9c7z6ot4f7cttg5k:
+      _id: 9c7z6ot4f7cttg5k
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one humanoid creature of 4 HD or less
   components:

@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/spear.png
 name: Syringe Spear
 system:
   actions:
-    - _id: 1chpsdfdvfgjosob
+    1chpsdfdvfgjosob:
+      _id: 1chpsdfdvfgjosob
       ability:
         attack: _default
         critMult: 3
@@ -31,9 +32,11 @@ system:
       range:
         units: melee
         value: '20'
+      sort: 0
       uses:
         cost: '0'
-    - _id: ePx7IpsNZk0908Ge
+    ePx7IpsNZk0908Ge:
+      _id: ePx7IpsNZk0908Ge
       ability:
         attack: _default
         critMult: 3
@@ -56,6 +59,7 @@ system:
         maxIncrements: 5
         units: ft
         value: '20'
+      sort: 100000
   baseTypes:
     - Syringe Spear
   description:

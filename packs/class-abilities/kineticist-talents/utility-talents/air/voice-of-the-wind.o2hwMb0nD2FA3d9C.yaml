@@ -8,26 +8,8 @@ name: Voice of the Wind
 system:
   abilityType: sp
   actions:
-    - _id: jZw4ljxNO3Rhe6ko
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      name: Message
-      notes:
-        footer:
-          - >-
-            SR: [[/r 1d20[Base] + @class.level[Caster Level] +
-            @abilities.con.mod[Casting Modifier]]]
-      range:
-        units: ft
-        value: '120'
-      target:
-        value: one creature
-      uses:
-        cost: '0'
-    - _id: IxA83uIgLZRfrDgA
+    IxA83uIgLZRfrDgA:
+      _id: IxA83uIgLZRfrDgA
       activation:
         type: standard
         unchained:
@@ -42,6 +24,28 @@ system:
       range:
         units: mi
         value: '1'
+      sort: 100000
+      target:
+        value: one creature
+      uses:
+        cost: '0'
+    jZw4ljxNO3Rhe6ko:
+      _id: jZw4ljxNO3Rhe6ko
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      name: Message
+      notes:
+        footer:
+          - >-
+            SR: [[/r 1d20[Base] + @class.level[Caster Level] +
+            @abilities.con.mod[Casting Modifier]]]
+      range:
+        units: ft
+        value: '120'
+      sort: 0
       target:
         value: one creature
       uses:

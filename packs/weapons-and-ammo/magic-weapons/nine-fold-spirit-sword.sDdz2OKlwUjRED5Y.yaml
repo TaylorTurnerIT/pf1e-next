@@ -7,7 +7,58 @@ img: systems/pf1/icons/items/weapons/broken-back-seax.png
 name: Nine-Fold Spirit Sword
 system:
   actions:
-    - _id: d9UWh4IfdUx5P1kZ
+    2aJBlbXPyVEMHIaX:
+      _id: 2aJBlbXPyVEMHIaX
+      activation:
+        type: swift
+        unchained:
+          type: action
+      duration:
+        units: spec
+        value: Until next hit
+      img: icons/skills/melee/blade-tip-energy-green.webp
+      name: Activate destroy Undead (3 Charges)
+      sort: 500000
+      uses:
+        cost: '3'
+    MqWP1UUQyXDwAL8W:
+      _id: MqWP1UUQyXDwAL8W
+      actionType: save
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      duration:
+        units: inst
+      img: icons/magic/unholy/strike-body-life-soul-purple.webp
+      name: Banish Creature
+      save:
+        dc: '17'
+        description: Will negates
+        type: will
+      sort: 100000
+      uses:
+        cost: '0'
+    a6bil4u9oCgb5dKu:
+      _id: a6bil4u9oCgb5dKu
+      actionType: save
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      duration:
+        units: inst
+      img: icons/magic/death/skeleton-skull-soul-blue.webp
+      name: Destroy Undead
+      save:
+        dc: '17'
+        description: Will negates
+        type: will
+      sort: 200000
+      uses:
+        cost: '0'
+    d9UWh4IfdUx5P1kZ:
+      _id: d9UWh4IfdUx5P1kZ
       ability:
         attack: _default
         critMult: 3
@@ -43,41 +94,11 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
       uses:
         cost: '0'
-    - _id: MqWP1UUQyXDwAL8W
-      actionType: save
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      duration:
-        units: inst
-      img: icons/magic/unholy/strike-body-life-soul-purple.webp
-      name: Banish Creature
-      save:
-        dc: '17'
-        description: Will negates
-        type: will
-      uses:
-        cost: '0'
-    - _id: a6bil4u9oCgb5dKu
-      actionType: save
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      duration:
-        units: inst
-      img: icons/magic/death/skeleton-skull-soul-blue.webp
-      name: Destroy Undead
-      save:
-        dc: '17'
-        description: Will negates
-        type: will
-      uses:
-        cost: '0'
-    - _id: fg1smIeojTjxgMP1
+    fg1smIeojTjxgMP1:
+      _id: fg1smIeojTjxgMP1
       activation:
         type: swift
         unchained:
@@ -87,7 +108,9 @@ system:
         value: '1'
       img: icons/skills/melee/blade-tip-energy-green.webp
       name: Activate Undead Bane (1 Charge)
-    - _id: xLkZEXdKBeyuYjoE
+      sort: 300000
+    xLkZEXdKBeyuYjoE:
+      _id: xLkZEXdKBeyuYjoE
       activation:
         type: swift
         unchained:
@@ -96,20 +119,9 @@ system:
         units: inst
       img: icons/skills/melee/blade-tip-energy-green.webp
       name: Activate Banish (2 Charges)
+      sort: 400000
       uses:
         cost: '2'
-    - _id: 2aJBlbXPyVEMHIaX
-      activation:
-        type: swift
-        unchained:
-          type: action
-      duration:
-        units: spec
-        value: Until next hit
-      img: icons/skills/melee/blade-tip-energy-green.webp
-      name: Activate destroy Undead (3 Charges)
-      uses:
-        cost: '3'
   aura:
     school: con
   baseTypes:

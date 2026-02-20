@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Eldritch Conduit
 system:
   actions:
-    - _id: pwiz5gsmx7og1hkb
+    pwiz5gsmx7og1hkb:
+      _id: pwiz5gsmx7og1hkb
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

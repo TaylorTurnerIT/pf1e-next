@@ -7,12 +7,14 @@ name: For the Faith
 system:
   abilityType: ex
   actions:
-    - _id: iy8nmu49izklthh9
+    iy8nmu49izklthh9:
+      _id: iy8nmu49izklthh9
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Cavalier

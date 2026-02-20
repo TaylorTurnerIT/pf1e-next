@@ -7,7 +7,8 @@ img: icons/creatures/mammals/wolf-howl-moon-forest-blue.webp
 name: Ghost Wolf
 system:
   actions:
-    - _id: 0m2pkw1oq6c97f3e
+    0m2pkw1oq6c97f3e:
+      _id: 0m2pkw1oq6c97f3e
       actionType: spellsave
       activation:
         cost: 10
@@ -25,6 +26,7 @@ system:
         value: '0'
       save:
         description: none (see description)
+      sort: 0
       target:
         value: one quasi-real wolflike creature
   components:

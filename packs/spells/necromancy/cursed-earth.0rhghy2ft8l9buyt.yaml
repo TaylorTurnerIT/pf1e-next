@@ -7,7 +7,8 @@ img: icons/magic/death/hand-dirt-undead-zombie.webp
 name: Cursed Earth
 system:
   actions:
-    - _id: tbdkvm1aw6ul8mtq
+    tbdkvm1aw6ul8mtq:
+      _id: tbdkvm1aw6ul8mtq
       actionType: spellsave
       activation:
         cost: 10
@@ -23,6 +24,7 @@ system:
         units: touch
       save:
         description: none (see text)
+      sort: 0
   components:
     divineFocus: 1
     material: true

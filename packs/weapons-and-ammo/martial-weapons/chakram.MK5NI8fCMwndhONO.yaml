@@ -7,31 +7,8 @@ img: systems/pf1/icons/items/weapons/chakram.png
 name: Chakram
 system:
   actions:
-    - _id: kvnono81fo9i55p8
-      ability:
-        attack: _default
-        critMult: 2
-        critRange: 20
-        damage: str
-        damageMult: 1
-      actionType: twak
-      activation:
-        type: attack
-        unchained:
-          type: attack
-      damage:
-        parts:
-          - formula: sizeRoll(1, 8, @size)
-            types:
-              - slashing
-      duration:
-        units: inst
-      name: Throw
-      range:
-        maxIncrements: 5
-        units: ft
-        value: '30'
-    - _id: eYYMLfpxhSpu1Pj8
+    eYYMLfpxhSpu1Pj8:
+      _id: eYYMLfpxhSpu1Pj8
       ability:
         attack: _default
         critMult: 2
@@ -59,8 +36,35 @@ system:
         dc: '15'
         description: Reflex see text
         type: ref
+      sort: 100000
       uses:
         cost: '0'
+    kvnono81fo9i55p8:
+      _id: kvnono81fo9i55p8
+      ability:
+        attack: _default
+        critMult: 2
+        critRange: 20
+        damage: str
+        damageMult: 1
+      actionType: twak
+      activation:
+        type: attack
+        unchained:
+          type: attack
+      damage:
+        parts:
+          - formula: sizeRoll(1, 8, @size)
+            types:
+              - slashing
+      duration:
+        units: inst
+      name: Throw
+      range:
+        maxIncrements: 5
+        units: ft
+        value: '30'
+      sort: 0
   baseTypes:
     - Chakram
   description:

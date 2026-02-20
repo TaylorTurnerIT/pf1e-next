@@ -7,7 +7,8 @@ name: Wings of Terror
 system:
   abilityType: su
   actions:
-    - _id: z1amgwjxpohli41j
+    z1amgwjxpohli41j:
+      _id: z1amgwjxpohli41j
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

@@ -7,7 +7,8 @@ name: Tactician
 system:
   abilityType: ex
   actions:
-    - _id: di9rwlddtwhr7g9c
+    di9rwlddtwhr7g9c:
+      _id: di9rwlddtwhr7g9c
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: all allies within 30 ft
   associations:

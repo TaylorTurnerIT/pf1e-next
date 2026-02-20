@@ -7,7 +7,8 @@ name: Spell Disruption
 system:
   abilityType: su
   actions:
-    - _id: 70fm8i8x4xdaqqct
+    70fm8i8x4xdaqqct:
+      _id: 70fm8i8x4xdaqqct
       ability:
         attack: str
         critMult: 2
@@ -28,6 +29,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
       touch: true

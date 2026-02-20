@@ -7,12 +7,14 @@ name: Ki Pool (ROG)
 system:
   abilityType: ex
   actions:
-    - _id: h6ymx34h6mt7ndw2
+    h6ymx34h6mt7ndw2:
+      _id: h6ymx34h6mt7ndw2
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Rogue

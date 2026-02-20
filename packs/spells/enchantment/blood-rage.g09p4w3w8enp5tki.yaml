@@ -7,7 +7,8 @@ img: icons/skills/wounds/blood-cells-vessel-red.webp
 name: Blood Rage
 system:
   actions:
-    - _id: 9c0fths1ffvzvypr
+    9c0fths1ffvzvypr:
+      _id: 9c0fths1ffvzvypr
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: >-
           one willing living creature per 2 levels, no two of which may be more

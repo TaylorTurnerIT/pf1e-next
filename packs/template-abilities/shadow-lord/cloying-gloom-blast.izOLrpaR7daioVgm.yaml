@@ -8,7 +8,8 @@ name: Cloying Gloom Blast
 system:
   abilityType: su
   actions:
-    - _id: gdEiZ7XjWsMoY2Uv
+    gdEiZ7XjWsMoY2Uv:
+      _id: gdEiZ7XjWsMoY2Uv
       actionType: save
       activation:
         type: standard
@@ -30,6 +31,7 @@ system:
         dc: 10 + floor(@attributes.hd.total / 2) + @abilities.cha.mod
         description: Fortitude negates
         type: fort
+      sort: 0
   description:
     value: >-
       <p>Three times per day, the shadow lord can unleash a 30-foot cone of

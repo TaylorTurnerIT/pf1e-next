@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Deceptive Redundancy
 system:
   actions:
-    - _id: qzqjpn6a9ss38rwv
+    qzqjpn6a9ss38rwv:
+      _id: qzqjpn6a9ss38rwv
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
   components:
     somatic: true
     verbal: true

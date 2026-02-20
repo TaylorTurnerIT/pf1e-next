@@ -7,7 +7,8 @@ name: Malign Eye
 system:
   abilityType: su
   actions:
-    - _id: 9xk0cb7uzz7d2u7q
+    9xk0cb7uzz7d2u7q:
+      _id: 9xk0cb7uzz7d2u7q
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: one creature
   associations:

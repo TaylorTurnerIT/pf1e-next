@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Redcap's Touch
 system:
   actions:
-    - _id: Gnc0Q7PFrhKkC6dZ
+    Gnc0Q7PFrhKkC6dZ:
+      _id: Gnc0Q7PFrhKkC6dZ
       actionType: save
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates (object)
         harmless: true
+      sort: 0
       target:
         value: one non-magical hat touched
   components:

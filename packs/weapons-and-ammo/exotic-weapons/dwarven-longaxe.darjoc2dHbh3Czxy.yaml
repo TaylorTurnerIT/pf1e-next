@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/dwarven-longaxe.PNG
 name: Dwarven Longaxe
 system:
   actions:
-    - _id: ptbo6jmq7gbglyz4
+    ptbo6jmq7gbglyz4:
+      _id: ptbo6jmq7gbglyz4
       ability:
         attack: _default
         critMult: 3
@@ -31,6 +32,7 @@ system:
       range:
         units: reach
         value: '0'
+      sort: 0
   baseTypes:
     - Dwarven Longaxe
   description:

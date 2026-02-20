@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Eldritch Fever
 system:
   actions:
-    - _id: rzswrdly0ymbcjxg
+    rzswrdly0ymbcjxg:
+      _id: rzswrdly0ymbcjxg
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: one creature
   components:

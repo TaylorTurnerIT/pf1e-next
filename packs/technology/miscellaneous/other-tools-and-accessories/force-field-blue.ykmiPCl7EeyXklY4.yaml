@@ -7,7 +7,8 @@ img: icons/magic/water/barrier-ice-shield.webp
 name: Force field (blue)
 system:
   actions:
-    - _id: v5BCX0JDdG6YOLCQ
+    v5BCX0JDdG6YOLCQ:
+      _id: v5BCX0JDdG6YOLCQ
       actionType: save
       activation:
         type: standard
@@ -27,6 +28,7 @@ system:
         dc: '15'
         description: Fortitude negates daze
         type: fort
+      sort: 0
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>

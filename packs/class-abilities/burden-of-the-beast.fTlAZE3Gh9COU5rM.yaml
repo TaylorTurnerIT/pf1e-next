@@ -7,7 +7,8 @@ name: Burden of the Beast
 system:
   abilityType: su
   actions:
-    - _id: 6gbwr4xwxcrjw8j5
+    6gbwr4xwxcrjw8j5:
+      _id: 6gbwr4xwxcrjw8j5
       actionType: save
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.wis.mod
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   associations:

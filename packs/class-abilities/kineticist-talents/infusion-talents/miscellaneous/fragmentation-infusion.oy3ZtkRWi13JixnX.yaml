@@ -8,7 +8,8 @@ name: Fragmentation Infusion
 system:
   abilityType: su
   actions:
-    - _id: mt7jN19pEJQSUmSm
+    mt7jN19pEJQSUmSm:
+      _id: mt7jN19pEJQSUmSm
       actionType: save
       activation:
         type: nonaction
@@ -28,6 +29,7 @@ system:
         dc: 10[Base] + 7[Level] + @abilities.dex.mod[Dex]
         description: Reflex half
         type: ref
+      sort: 0
       uses:
         cost: '4'
   associations:

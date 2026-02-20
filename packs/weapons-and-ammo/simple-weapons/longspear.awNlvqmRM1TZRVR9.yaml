@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/longspear.PNG
 name: Longspear
 system:
   actions:
-    - _id: cuj5pu9qkg95lkh6
+    cuj5pu9qkg95lkh6:
+      _id: cuj5pu9qkg95lkh6
       ability:
         attack: _default
         critMult: 3
@@ -31,6 +32,7 @@ system:
       range:
         units: reach
         value: '0'
+      sort: 0
   baseTypes:
     - Longspear
   description:

@@ -7,7 +7,8 @@ name: Spell Thief
 system:
   abilityType: su
   actions:
-    - _id: lmo388v4sug7e4e7
+    lmo388v4sug7e4e7:
+      _id: lmo388v4sug7e4e7
       ability:
         attack: str
         critMult: 2
@@ -27,6 +28,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
       touch: true

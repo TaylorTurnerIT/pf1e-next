@@ -7,7 +7,8 @@ img: icons/weapons/clubs/club-banded-barbed-black.webp
 name: Oathtaker
 system:
   actions:
-    - _id: cJpvMEE59Qw5UDGh
+    cJpvMEE59Qw5UDGh:
+      _id: cJpvMEE59Qw5UDGh
       ability:
         attack: _default
         critMult: 4
@@ -31,7 +32,9 @@ system:
       range:
         units: melee
         value: '0'
-    - _id: sgEgW4gqojPDFXr2
+      sort: 0
+    sgEgW4gqojPDFXr2:
+      _id: sgEgW4gqojPDFXr2
       activation:
         type: nonaction
         unchained:
@@ -45,6 +48,7 @@ system:
         units: inst
       img: icons/skills/wounds/injury-pain-body-orange.webp
       name: Blood geas
+      sort: 100000
   aura:
     school: nec
   baseTypes:

@@ -7,7 +7,8 @@ img: icons/creatures/magical/spirit-undead-winged-ghost.webp
 name: Polymorph, Greater
 system:
   actions:
-    - _id: u4q29s3vrk8s7wb9
+    u4q29s3vrk8s7wb9:
+      _id: u4q29s3vrk8s7wb9
       actionType: spellsave
       activation:
         type: standard
@@ -24,10 +25,9 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: living creature touched
-      targets:
-        limit: '1'
   components:
     material: true
     somatic: true

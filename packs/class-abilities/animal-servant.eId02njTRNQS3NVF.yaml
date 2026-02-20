@@ -7,7 +7,8 @@ name: Animal Servant
 system:
   abilityType: su
   actions:
-    - _id: 5ppdyb183xj7pzpw
+    5ppdyb183xj7pzpw:
+      _id: 5ppdyb183xj7pzpw
       actionType: save
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   associations:

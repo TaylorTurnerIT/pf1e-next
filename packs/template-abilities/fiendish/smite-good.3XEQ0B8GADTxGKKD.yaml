@@ -7,7 +7,8 @@ img: systems/pf1/icons/skills/red_16.jpg
 name: Smite Good
 system:
   actions:
-    - _id: NMtPZOhK3KB2AMzO
+    NMtPZOhK3KB2AMzO:
+      _id: NMtPZOhK3KB2AMzO
       activation:
         type: swift
         unchained:
@@ -17,6 +18,7 @@ system:
       name: Use
       range:
         units: seeText
+      sort: 0
   description:
     value: >-
       <p>Adds Cha bonus to attack rolls and damage bonus equal to HD against

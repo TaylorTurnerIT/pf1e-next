@@ -7,7 +7,8 @@ name: Feather Fall
 system:
   abilityType: su
   actions:
-    - _id: pk68adin3uimp4o2
+    pk68adin3uimp4o2:
+      _id: pk68adin3uimp4o2
       activation:
         type: immediate
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

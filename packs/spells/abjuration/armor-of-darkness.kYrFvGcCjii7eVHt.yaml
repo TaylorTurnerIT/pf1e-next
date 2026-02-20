@@ -7,7 +7,8 @@ img: systems/pf1/icons/skills/shadow_09.jpg
 name: Armor of Darkness
 system:
   actions:
-    - _id: eck7dlja80noldnf
+    eck7dlja80noldnf:
+      _id: eck7dlja80noldnf
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature touched
   components:

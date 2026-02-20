@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Secure Shelter
 system:
   actions:
-    - _id: njr4s7v2h6rszod1
+    njr4s7v2h6rszod1:
+      _id: njr4s7v2h6rszod1
       activation:
         cost: 10
         type: minute
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     material: true
     somatic: true

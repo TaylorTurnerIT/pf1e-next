@@ -8,27 +8,8 @@ name: Head-Butt
 system:
   abilityType: ex
   actions:
-    - _id: kYU4sxNAcXhFYyBS
-      ability:
-        attack: _default
-        critMult: 2
-        critRange: 20
-      actionType: mcman
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      ammo:
-        type: none
-      duration:
-        units: inst
-      held: 1h
-      name: Same or smaller size
-      range:
-        units: melee
-      target:
-        value: One creature of same or smaller size
-    - _id: 44NFdENIifZUbNIE
+    44NFdENIifZUbNIE:
+      _id: 44NFdENIifZUbNIE
       ability:
         attack: _default
         critMult: 2
@@ -47,8 +28,31 @@ system:
       name: Larger Size
       range:
         units: melee
+      sort: 100000
       target:
         value: One creature of larger size
+    kYU4sxNAcXhFYyBS:
+      _id: kYU4sxNAcXhFYyBS
+      ability:
+        attack: _default
+        critMult: 2
+        critRange: 20
+      actionType: mcman
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      ammo:
+        type: none
+      duration:
+        units: inst
+      held: 1h
+      name: Same or smaller size
+      range:
+        units: melee
+      sort: 0
+      target:
+        value: One creature of same or smaller size
   associations:
     classes:
       - Monk (Unchained)

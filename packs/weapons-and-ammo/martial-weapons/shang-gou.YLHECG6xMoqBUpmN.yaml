@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/gandasa.png
 name: Shang Gou
 system:
   actions:
-    - _id: ia8leuonqnwz2g51
+    ia8leuonqnwz2g51:
+      _id: ia8leuonqnwz2g51
       ability:
         attack: _default
         critMult: 2
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Shang Gou
   description:

@@ -7,7 +7,8 @@ img: icons/consumables/drinks/wine-amphora-clay-gray.webp
 name: Burst jar
 system:
   actions:
-    - _id: KnPhFRD4k5wpS8A7
+    KnPhFRD4k5wpS8A7:
+      _id: KnPhFRD4k5wpS8A7
       ability:
         attack: dex
         critMult: 2
@@ -36,6 +37,7 @@ system:
         dc: '12'
         description: Fortitude negates stun
         type: fort
+      sort: 0
       touch: true
   baseTypes:
     - Burst jar

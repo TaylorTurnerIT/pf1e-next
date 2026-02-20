@@ -7,7 +7,8 @@ name: Pariah
 system:
   abilityType: su
   actions:
-    - _id: mg4e7dhrmdgt2ddd
+    mg4e7dhrmdgt2ddd:
+      _id: mg4e7dhrmdgt2ddd
       actionType: save
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   associations:

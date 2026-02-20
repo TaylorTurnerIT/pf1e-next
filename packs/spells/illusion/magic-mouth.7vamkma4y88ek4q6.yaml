@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Magic Mouth
 system:
   actions:
-    - _id: xaqp5xuo8uk8zr7b
+    xaqp5xuo8uk8zr7b:
+      _id: xaqp5xuo8uk8zr7b
       actionType: spellsave
       activation:
         type: standard
@@ -23,10 +24,9 @@ system:
       save:
         description: Will negates (object)
         type: will
+      sort: 0
       target:
         value: one creature or object
-      targets:
-        limit: '1'
   components:
     material: true
     somatic: true

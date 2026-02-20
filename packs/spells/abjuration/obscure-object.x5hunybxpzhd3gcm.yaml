@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Obscure Object
 system:
   actions:
-    - _id: pwqneskm45sqgpqy
+    pwqneskm45sqgpqy:
+      _id: pwqneskm45sqgpqy
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates (object)
         type: will
+      sort: 0
       target:
         value: one object touched of up to 100 lbs./level
   components:

@@ -7,7 +7,8 @@ img: icons/weapons/fist/fist-katar-triple-engraved.webp
 name: Tekko-Kagi
 system:
   actions:
-    - _id: gdr5wh1c56hzo7bq
+    gdr5wh1c56hzo7bq:
+      _id: gdr5wh1c56hzo7bq
       ability:
         attack: _default
         critMult: 2
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Tekko-Kagi
   description:

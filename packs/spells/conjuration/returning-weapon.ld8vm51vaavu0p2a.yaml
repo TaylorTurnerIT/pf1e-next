@@ -7,7 +7,8 @@ img: icons/magic/movement/pinwheel-turning-blue.webp
 name: Returning Weapon
 system:
   actions:
-    - _id: we35e4fb8opug2jn
+    we35e4fb8opug2jn:
+      _id: we35e4fb8opug2jn
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates (object)
         harmless: true
         type: will
+      sort: 0
       target:
         value: one weapon that can be thrown
   components:

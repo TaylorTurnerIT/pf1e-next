@@ -8,13 +8,15 @@ name: Basic Geokinesis
 system:
   abilityType: sp
   actions:
-    - _id: cak9z8j2fo74ddeg
+    cak9z8j2fo74ddeg:
+      _id: cak9z8j2fo74ddeg
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
       name: Use
+      sort: 0
       uses:
         cost: '0'
   associations:

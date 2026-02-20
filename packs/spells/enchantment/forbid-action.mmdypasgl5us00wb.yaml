@@ -7,7 +7,8 @@ img: icons/skills/social/wave-halt-stop.webp
 name: Forbid Action
 system:
   actions:
-    - _id: p41yc6org42g651g
+    p41yc6org42g651g:
+      _id: p41yc6org42g651g
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

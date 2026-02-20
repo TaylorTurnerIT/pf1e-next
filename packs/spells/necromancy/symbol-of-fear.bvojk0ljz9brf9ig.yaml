@@ -7,7 +7,8 @@ img: icons/magic/control/fear-fright-monster-grin-purple-blue.webp
 name: Symbol of Fear
 system:
   actions:
-    - _id: ltcs1lhzpouf0coj
+    ltcs1lhzpouf0coj:
+      _id: ltcs1lhzpouf0coj
       actionType: spellsave
       activation:
         cost: 10
@@ -25,6 +26,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
   components:
     material: true
     somatic: true

@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Spellstaff
 system:
   actions:
-    - _id: 68bh39z2n39nzf22
+    68bh39z2n39nzf22:
+      _id: 68bh39z2n39nzf22
       actionType: spellsave
       activation:
         cost: 10
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates (object)
         type: will
+      sort: 0
       target:
         value: wooden quarterstaff touched
   components:

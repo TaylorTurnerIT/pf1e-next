@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Rubberskin
 system:
   actions:
-    - _id: lvscvujcd5ai9jxj
+    lvscvujcd5ai9jxj:
+      _id: lvscvujcd5ai9jxj
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
   components:
     material: true
     somatic: true

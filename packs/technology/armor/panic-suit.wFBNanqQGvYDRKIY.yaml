@@ -7,7 +7,8 @@ img: icons/equipment/chest/breastplate-banded-leather-purple.webp
 name: Panic suit
 system:
   actions:
-    - _id: nae4aei2c3q9w8t9
+    nae4aei2c3q9w8t9:
+      _id: nae4aei2c3q9w8t9
       activation:
         type: passive
         unchained:
@@ -16,6 +17,7 @@ system:
         units: hour
         value: '1'
       name: Use
+      sort: 0
   armor:
     acp: 4
     dex: 2

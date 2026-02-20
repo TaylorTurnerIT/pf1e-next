@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Adoration
 system:
   actions:
-    - _id: j3hj515jyizfc6vd
+    j3hj515jyizfc6vd:
+      _id: j3hj515jyizfc6vd
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: one creature
   components:

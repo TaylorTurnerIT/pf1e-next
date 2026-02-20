@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Frigid Touch
 system:
   actions:
-    - _id: 6cl72isdb5jh8aeb
+    6cl72isdb5jh8aeb:
+      _id: 6cl72isdb5jh8aeb
       ability:
         attack: str
         critMult: 2
@@ -28,6 +29,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
       touch: true

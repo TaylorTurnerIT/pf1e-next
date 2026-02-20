@@ -7,7 +7,8 @@ img: icons/magic/defensive/barrier-shield-dome-blue-purple.webp
 name: Filter mask
 system:
   actions:
-    - _id: 27m25q4bkj6ephkl
+    27m25q4bkj6ephkl:
+      _id: 27m25q4bkj6ephkl
       activation:
         type: move
         unchained:
@@ -16,6 +17,7 @@ system:
         units: hour
         value: '1'
       name: Use
+      sort: 0
   contextNotes:
     JMpUOoUyGUxtXF4V:
       target: allSavingThrows

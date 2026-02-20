@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Shadow Evocation, Greater
 system:
   actions:
-    - _id: txl3t2qam9ndqrum
+    txl3t2qam9ndqrum:
+      _id: txl3t2qam9ndqrum
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will disbelief (if interacted with)
         type: will
+      sort: 0
   components:
     somatic: true
     verbal: true

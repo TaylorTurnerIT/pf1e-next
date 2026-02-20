@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Brittle Portal
 system:
   actions:
-    - _id: 7crdc8mrqsho6wjv
+    7crdc8mrqsho6wjv:
+      _id: 7crdc8mrqsho6wjv
       actionType: spellsave
       activation:
         type: standard
@@ -28,6 +29,7 @@ system:
       save:
         description: Will negates (object)
         type: will
+      sort: 0
   components:
     somatic: true
     verbal: true

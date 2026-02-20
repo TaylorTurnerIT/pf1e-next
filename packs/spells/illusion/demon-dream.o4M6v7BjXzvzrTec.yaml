@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-glow-angry-large-teal.webp
 name: Demon Dream
 system:
   actions:
-    - _id: 84hyc8bi93nz4l74
+    84hyc8bi93nz4l74:
+      _id: 84hyc8bi93nz4l74
       activation:
         cost: 10
         type: minute
@@ -22,9 +23,11 @@ system:
       save:
         description: see text
         type: will
+      sort: 0
       target:
         value: one living creature
-    - _id: iaU2v3tTWNG87NgL
+    iaU2v3tTWNG87NgL:
+      _id: iaU2v3tTWNG87NgL
       activation:
         type: minute
         unchained:
@@ -34,6 +37,7 @@ system:
       name: Dream
       range:
         units: unlimited
+      sort: 100000
       target:
         value: one living creature
   components:

@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Sonic Thrust
 system:
   actions:
-    - _id: 6b8byh5frs947600
+    6b8byh5frs947600:
+      _id: 6b8byh5frs947600
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Will negates (object) or none (see text)
         type: will
+      sort: 0
       target:
         value: see text
   components:

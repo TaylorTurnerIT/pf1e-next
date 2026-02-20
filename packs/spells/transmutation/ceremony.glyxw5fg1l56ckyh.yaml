@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Ceremony
 system:
   actions:
-    - _id: b6h1w3bl05guhicu
+    b6h1w3bl05guhicu:
+      _id: b6h1w3bl05guhicu
       actionType: spellsave
       activation:
         cost: 8
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates (see text)
         type: will
+      sort: 0
       target:
         value: >-
           willing, living creature or creatures touched or one creature/level

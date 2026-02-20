@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Canopic Conversion
 system:
   actions:
-    - _id: qeroqsk8fsk3sao0
+    qeroqsk8fsk3sao0:
+      _id: qeroqsk8fsk3sao0
       actionType: spellsave
       activation:
         type: round
@@ -23,6 +24,7 @@ system:
       save:
         description: Fortitude half
         type: fort
+      sort: 0
       target:
         value: one living humanoid
   components:

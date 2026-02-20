@@ -7,7 +7,8 @@ img: icons/skills/targeting/target-glowing-yellow.webp
 name: Magic Circle against Chaos
 system:
   actions:
-    - _id: gl1yzik4qrpi7iug
+    gl1yzik4qrpi7iug:
+      _id: gl1yzik4qrpi7iug
       actionType: spellsave
       activation:
         type: standard
@@ -31,6 +32,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
   components:
     divineFocus: 2
     material: true

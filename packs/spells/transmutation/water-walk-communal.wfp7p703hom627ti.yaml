@@ -7,7 +7,8 @@ img: icons/skills/movement/figure-running-gray.webp
 name: Water Walk, Communal
 system:
   actions:
-    - _id: af7z5j8e7q1543h2
+    af7z5j8e7q1543h2:
+      _id: af7z5j8e7q1543h2
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creatures touched
   components:

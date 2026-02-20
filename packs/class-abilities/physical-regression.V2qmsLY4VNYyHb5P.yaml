@@ -7,7 +7,8 @@ name: Physical Regression
 system:
   abilityType: sp
   actions:
-    - _id: qlth3rhegjesdmc9
+    qlth3rhegjesdmc9:
+      _id: qlth3rhegjesdmc9
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
       uses:

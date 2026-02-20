@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Keep Watch
 system:
   actions:
-    - _id: ux88hhu1odt8kxer
+    ux88hhu1odt8kxer:
+      _id: ux88hhu1odt8kxer
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: one creature touched/2 levels
   components:

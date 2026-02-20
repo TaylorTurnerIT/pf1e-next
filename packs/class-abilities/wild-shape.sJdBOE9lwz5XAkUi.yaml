@@ -7,7 +7,8 @@ name: Wild Shape
 system:
   abilityType: su
   actions:
-    - _id: t1lo0qlokxp4kze3
+    t1lo0qlokxp4kze3:
+      _id: t1lo0qlokxp4kze3
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: Self
   associations:

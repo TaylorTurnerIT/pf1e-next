@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/boarding-pike.png
 name: Flask Pike
 system:
   actions:
-    - _id: p1ft7jzcgoiknmmw
+    p1ft7jzcgoiknmmw:
+      _id: p1ft7jzcgoiknmmw
       ability:
         attack: _default
         critMult: 3
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Flask Pike
   description:

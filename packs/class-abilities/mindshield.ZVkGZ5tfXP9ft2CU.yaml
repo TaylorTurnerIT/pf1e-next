@@ -7,12 +7,14 @@ name: Mindshield
 system:
   abilityType: su
   actions:
-    - _id: qvu7yawtdhcsp2jq
+    qvu7yawtdhcsp2jq:
+      _id: qvu7yawtdhcsp2jq
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Psychic

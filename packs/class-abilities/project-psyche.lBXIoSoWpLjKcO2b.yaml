@@ -7,7 +7,8 @@ name: Project Psyche
 system:
   abilityType: su
   actions:
-    - _id: 74fq228pqhuxsb5n
+    74fq228pqhuxsb5n:
+      _id: 74fq228pqhuxsb5n
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       range:
         units: ft
         value: '5'
+      sort: 0
       target:
         value: one creature
   associations:

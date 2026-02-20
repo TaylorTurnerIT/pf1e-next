@@ -7,7 +7,8 @@ name: Binding Darkness
 system:
   abilityType: sp
   actions:
-    - _id: 0agxmn3g1w9rfsaj
+    0agxmn3g1w9rfsaj:
+      _id: 0agxmn3g1w9rfsaj
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: seeText
+      sort: 0
       touch: true
   associations:
     classes:

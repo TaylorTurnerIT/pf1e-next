@@ -7,7 +7,8 @@ img: icons/magic/time/hourglass-tilted-glowing-gold.webp
 name: Time Stop
 system:
   actions:
-    - _id: 8s5cthpa6bax16zg
+    8s5cthpa6bax16zg:
+      _id: 8s5cthpa6bax16zg
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

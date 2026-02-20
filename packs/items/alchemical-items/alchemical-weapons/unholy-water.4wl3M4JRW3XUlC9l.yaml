@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/potions/grand-violet.jpg
 name: Unholy water
 system:
   actions:
-    - _id: Fw0IRIgJPiqt3Ozf
+    Fw0IRIgJPiqt3Ozf:
+      _id: Fw0IRIgJPiqt3Ozf
       ability:
         attack: dex
         critMult: 2
@@ -33,6 +34,7 @@ system:
         maxIncrements: 5
         units: ft
         value: '10'
+      sort: 0
       target:
         value: good outsiders
       touch: true

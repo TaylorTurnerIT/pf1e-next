@@ -6,7 +6,8 @@ img: systems/pf1/icons/items/weapons/sword-cane.png
 name: Chronicler's Insight
 system:
   actions:
-    - _id: wxwff8evu1drksp8
+    wxwff8evu1drksp8:
+      _id: wxwff8evu1drksp8
       activation:
         type: standard
         unchained:
@@ -16,6 +17,7 @@ system:
         units: hour
         value: '@abilities.int.mod'
       name: Use
+      sort: 0
   associations:
     classes:
       - Investigator

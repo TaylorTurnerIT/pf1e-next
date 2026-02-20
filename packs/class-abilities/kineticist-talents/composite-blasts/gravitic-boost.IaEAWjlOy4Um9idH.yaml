@@ -8,7 +8,8 @@ name: Gravitic Boost
 system:
   abilityType: sp
   actions:
-    - _id: 42deGUiAzphZSBas
+    42deGUiAzphZSBas:
+      _id: 42deGUiAzphZSBas
       ability:
         attack: dex
         critMult: 2
@@ -38,9 +39,11 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       uses:
         cost: '2'
-    - _id: R0hPNmWnElAjk9XK
+    R0hPNmWnElAjk9XK:
+      _id: R0hPNmWnElAjk9XK
       ability:
         attack: dex
         critMult: 2
@@ -70,6 +73,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 100000
       uses:
         cost: '3'
   associations:

@@ -7,7 +7,8 @@ img: icons/tools/smithing/pincers.webp
 name: Grippers
 system:
   actions:
-    - _id: 7s8aYI9jgluCx0vT
+    7s8aYI9jgluCx0vT:
+      _id: 7s8aYI9jgluCx0vT
       ability:
         critMult: 2
         critRange: 20
@@ -28,6 +29,7 @@ system:
           - The attack always provokes
       range:
         units: melee
+      sort: 0
   description:
     value: >-
       <p>Grippers are powerful, long-handled tools that resemble a blacksmith's

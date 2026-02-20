@@ -7,12 +7,14 @@ name: Panache
 system:
   abilityType: ex
   actions:
-    - _id: 4njwtccr6qa23tbh
+    4njwtccr6qa23tbh:
+      _id: 4njwtccr6qa23tbh
       activation:
         type: special
         unchained:
           type: special
       name: Use
+      sort: 0
   associations:
     classes:
       - Swashbuckler

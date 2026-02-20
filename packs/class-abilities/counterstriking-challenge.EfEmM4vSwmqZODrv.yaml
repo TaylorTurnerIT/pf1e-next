@@ -7,15 +7,8 @@ name: Counterstriking Challenge
 system:
   abilityType: ex
   actions:
-    - _id: SSk3VtNAUx52kEur
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      name: Activate
-      uses:
-        cost: '1'
-    - _id: AexhYSICuqdJcb0q
+    AexhYSICuqdJcb0q:
+      _id: AexhYSICuqdJcb0q
       activation:
         type: nonaction
         unchained:
@@ -25,11 +18,22 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
         description: Will negates
         type: will
+      sort: 100000
       uses:
         self:
           maxFormula: '3'
           per: charges
           value: 3
+    SSk3VtNAUx52kEur:
+      _id: SSk3VtNAUx52kEur
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Activate
+      sort: 0
+      uses:
+        cost: '1'
   associations:
     classes:
       - Cavalier

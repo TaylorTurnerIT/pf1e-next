@@ -7,28 +7,8 @@ img: systems/pf1/icons/misc/magic-swirl.png
 name: Glyph of Warding, Greater
 system:
   actions:
-    - _id: s37joihzz8rsv86x
-      actionType: spellsave
-      activation:
-        cost: 10
-        type: minute
-        unchained:
-          cost: 10
-          type: minute
-      area: object touched or up to 5 sq. ft./level
-      duration:
-        dismiss: true
-        units: spec
-        value: permanent until discharged
-      name: Object touched
-      range:
-        units: touch
-      save:
-        description: see text
-        type: ref
-      target:
-        value: object touched or up to 5 sq. ft./level
-    - _id: KQfZDfc7B5FcDLGB
+    KQfZDfc7B5FcDLGB:
+      _id: KQfZDfc7B5FcDLGB
       actionType: spellsave
       activation:
         cost: 10
@@ -50,6 +30,30 @@ system:
       save:
         description: see text
         type: ref
+      sort: 100000
+      target:
+        value: object touched or up to 5 sq. ft./level
+    s37joihzz8rsv86x:
+      _id: s37joihzz8rsv86x
+      actionType: spellsave
+      activation:
+        cost: 10
+        type: minute
+        unchained:
+          cost: 10
+          type: minute
+      area: object touched or up to 5 sq. ft./level
+      duration:
+        dismiss: true
+        units: spec
+        value: permanent until discharged
+      name: Object touched
+      range:
+        units: touch
+      save:
+        description: see text
+        type: ref
+      sort: 0
       target:
         value: object touched or up to 5 sq. ft./level
   components:

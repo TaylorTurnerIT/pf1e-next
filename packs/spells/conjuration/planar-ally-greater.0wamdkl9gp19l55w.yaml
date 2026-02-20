@@ -7,7 +7,8 @@ img: icons/creatures/magical/spirit-undead-ghost-blue.webp
 name: Planar Ally, Greater
 system:
   actions:
-    - _id: ne7n8ususcgy9y81
+    ne7n8ususcgy9y81:
+      _id: ne7n8ususcgy9y81
       activation:
         cost: 10
         type: minute
@@ -22,6 +23,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     divineFocus: 1
     material: true

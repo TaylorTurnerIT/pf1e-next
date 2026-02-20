@@ -7,7 +7,8 @@ name: Curse of Faltering
 system:
   abilityType: su
   actions:
-    - _id: 5zaep4gsoy41yixy
+    5zaep4gsoy41yixy:
+      _id: 5zaep4gsoy41yixy
       actionType: save
       activation:
         type: immediate
@@ -23,6 +24,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.wis.mod
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   associations:

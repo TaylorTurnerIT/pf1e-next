@@ -7,12 +7,14 @@ name: Casting Focus
 system:
   abilityType: su
   actions:
-    - _id: bw3r10asg8eqr28f
+    bw3r10asg8eqr28f:
+      _id: bw3r10asg8eqr28f
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Occultist

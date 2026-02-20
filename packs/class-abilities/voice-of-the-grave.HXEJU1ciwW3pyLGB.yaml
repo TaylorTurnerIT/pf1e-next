@@ -7,7 +7,8 @@ name: Voice of the Grave
 system:
   abilityType: su
   actions:
-    - _id: 7y43ih57cu5r0yud
+    7y43ih57cu5r0yud:
+      _id: 7y43ih57cu5r0yud
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       range:
         units: ft
         value: '10'
+      sort: 0
       target:
         value: dead creature
   associations:

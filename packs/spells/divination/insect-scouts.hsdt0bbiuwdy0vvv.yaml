@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Insect Scouts
 system:
   actions:
-    - _id: aicx73yvmuqz4odu
+    aicx73yvmuqz4odu:
+      _id: aicx73yvmuqz4odu
       activation:
         type: round
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     material: true
     somatic: true

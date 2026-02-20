@@ -7,12 +7,14 @@ img: icons/equipment/feet/shoes-rounded-pink.webp
 name: Skates
 system:
   actions:
-    - _id: sp3ZE7hBRzNUiJFb
+    sp3ZE7hBRzNUiJFb:
+      _id: sp3ZE7hBRzNUiJFb
       activation:
         type: minute
         unchained:
           type: minute
       name: Don / remove
+      sort: 0
   contextNotes:
     TZBxObIq1nQQCaen:
       target: cmb.trip

@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Forceful Strike
 system:
   actions:
-    - _id: o28rqsuztxdxzc9p
+    o28rqsuztxdxzc9p:
+      _id: o28rqsuztxdxzc9p
       actionType: spellsave
       activation:
         type: swift
@@ -21,6 +22,7 @@ system:
       save:
         description: Fortitude partial
         type: fort
+      sort: 0
       target:
         value: 1 creature
   components:

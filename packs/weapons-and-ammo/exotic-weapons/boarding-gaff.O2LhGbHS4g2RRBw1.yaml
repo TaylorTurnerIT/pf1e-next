@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/boarding-gaff.png
 name: Boarding Gaff
 system:
   actions:
-    - _id: psktvlxwrpu4k9qv
+    psktvlxwrpu4k9qv:
+      _id: psktvlxwrpu4k9qv
       ability:
         attack: _default
         critMult: 2
@@ -32,6 +33,7 @@ system:
       range:
         units: reach
         value: '0'
+      sort: 0
   baseTypes:
     - Boarding Gaff
   description:

@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Hungry Earth
 system:
   actions:
-    - _id: 5z6req9wycv61yv4
+    5z6req9wycv61yv4:
+      _id: 5z6req9wycv61yv4
       activation:
         type: standard
         unchained:
@@ -24,6 +25,7 @@ system:
       name: Use
       range:
         units: medium
+      sort: 0
   components:
     somatic: true
     verbal: true

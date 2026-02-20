@@ -7,7 +7,8 @@ name: Attune Implants
 system:
   abilityType: su
   actions:
-    - _id: dsz4ixm1uccccbmq
+    dsz4ixm1uccccbmq:
+      _id: dsz4ixm1uccccbmq
       activation:
         type: full
         unchained:
@@ -17,6 +18,7 @@ system:
         units: minute
         value: '@class.level'
       name: Use
+      sort: 0
   associations:
     classes:
       - Psychic

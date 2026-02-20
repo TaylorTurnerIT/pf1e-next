@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Covetous Urge
 system:
   actions:
-    - _id: 4o0uf5vz43qlgnv5
+    4o0uf5vz43qlgnv5:
+      _id: 4o0uf5vz43qlgnv5
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one living creature with 7 HD or fewer
   components:

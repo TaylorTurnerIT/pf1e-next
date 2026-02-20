@@ -8,26 +8,16 @@ name: Pulling Infusion
 system:
   abilityType: su
   actions:
-    - _id: 9drvcGvGRSfxsKPE
+    9drvcGvGRSfxsKPE:
+      _id: 9drvcGvGRSfxsKPE
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Initial Use
-    - _id: I6k0NtacHiUsiwSv
-      ability:
-        attack: con
-        critMult: 2
-        critRange: 20
-      actionType: mcman
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      name: Melee
-      uses:
-        cost: '0'
-    - _id: D2niYlQ8KsGLgHOV
+      sort: 0
+    D2niYlQ8KsGLgHOV:
+      _id: D2niYlQ8KsGLgHOV
       ability:
         attack: con
         critMult: 2
@@ -38,6 +28,22 @@ system:
         unchained:
           type: nonaction
       name: Ranged
+      sort: 200000
+      uses:
+        cost: '0'
+    I6k0NtacHiUsiwSv:
+      _id: I6k0NtacHiUsiwSv
+      ability:
+        attack: con
+        critMult: 2
+        critRange: 20
+      actionType: mcman
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Melee
+      sort: 100000
       uses:
         cost: '0'
   associations:

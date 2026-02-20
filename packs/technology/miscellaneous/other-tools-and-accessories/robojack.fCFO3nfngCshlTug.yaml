@@ -7,7 +7,8 @@ img: icons/commodities/tech/lever.webp
 name: Robojack
 system:
   actions:
-    - _id: fusgfmodp6e02j1q
+    fusgfmodp6e02j1q:
+      _id: fusgfmodp6e02j1q
       ability:
         critMult: 2
         critRange: 20
@@ -24,6 +25,7 @@ system:
         dc: '14'
         description: Will negates
         type: will
+      sort: 0
       touch: true
   description:
     value: >-

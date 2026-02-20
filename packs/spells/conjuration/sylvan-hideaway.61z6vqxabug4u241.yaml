@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Sylvan Hideaway
 system:
   actions:
-    - _id: ukeka84bxzpk8nbl
+    ukeka84bxzpk8nbl:
+      _id: ukeka84bxzpk8nbl
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: one 5-foot square of touched earth
   components:

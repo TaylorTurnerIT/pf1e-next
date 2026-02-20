@@ -8,7 +8,8 @@ name: Rage (Mutant)
 system:
   abilityType: ex
   actions:
-    - _id: erYnFDokSPM5TjHR
+    erYnFDokSPM5TjHR:
+      _id: erYnFDokSPM5TjHR
       activation:
         type: free
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   description:

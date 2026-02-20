@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Cave Fangs
 system:
   actions:
-    - _id: 61jiro7akyk40t0t
+    61jiro7akyk40t0t:
+      _id: 61jiro7akyk40t0t
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
       save:
         description: Reflex half (see below)
         type: ref
+      sort: 0
   components:
     material: true
     somatic: true

@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/sword-dueling.png
 name: Aldori dueling sword
 system:
   actions:
-    - _id: 8qctu0vskqck35o6
+    8qctu0vskqck35o6:
+      _id: 8qctu0vskqck35o6
       ability:
         attack: _default
         critMult: 2
@@ -30,6 +31,7 @@ system:
       name: Attack
       range:
         units: melee
+      sort: 0
   baseTypes:
     - Dueling Sword
     - Longsword

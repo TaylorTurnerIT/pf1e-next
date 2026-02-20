@@ -7,7 +7,8 @@ img: icons/magic/control/fear-fright-monster-red.webp
 name: Bestow Curse
 system:
   actions:
-    - _id: jn3w2nsqkwxrgm3f
+    jn3w2nsqkwxrgm3f:
+      _id: jn3w2nsqkwxrgm3f
       ability:
         attack: dex
         critMult: 2
@@ -20,17 +21,15 @@ system:
           type: action
       duration:
         units: perm
-      held: 1h
       name: Use
       range:
         units: touch
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: creature touched
-      targets:
-        limit: '1'
       touch: true
   components:
     somatic: true

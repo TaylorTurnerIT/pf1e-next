@@ -7,12 +7,14 @@ name: Undercast Surge
 system:
   abilityType: su
   actions:
-    - _id: 0anc2wwuviq517ds
+    0anc2wwuviq517ds:
+      _id: 0anc2wwuviq517ds
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Psychic

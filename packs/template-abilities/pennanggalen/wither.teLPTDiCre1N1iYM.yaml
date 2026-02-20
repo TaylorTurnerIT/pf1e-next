@@ -8,7 +8,8 @@ name: Wither
 system:
   abilityType: su
   actions:
-    - _id: VnYkmLgnTD3Sj2J0
+    VnYkmLgnTD3Sj2J0:
+      _id: VnYkmLgnTD3Sj2J0
       actionType: save
       activation:
         type: nonaction
@@ -19,6 +20,7 @@ system:
         dc: 10 + floor(@attributes.hd.total / 2) + @abilities.cha.mod
         description: Fortitude negates
         type: fort
+      sort: 0
   description:
     value: >-
       <p>A penanggalen's entrails drip with a foul bile that blisters and

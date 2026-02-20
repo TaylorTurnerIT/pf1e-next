@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Recorporeal Incarnation
 system:
   actions:
-    - _id: px9ngrg1grizv3lb
+    px9ngrg1grizv3lb:
+      _id: px9ngrg1grizv3lb
       activation:
         cost: 10
         type: minute
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: one willing living creature and one humanoid corpse
   components:

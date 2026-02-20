@@ -7,12 +7,14 @@ img: icons/commodities/tech/dial-meter-gauge-blue.webp
 name: Psychic Imprinter
 system:
   actions:
-    - _id: 8sf7cydanewc3jpt
+    8sf7cydanewc3jpt:
+      _id: 8sf7cydanewc3jpt
       activation:
         type: move
         unchained:
           type: action
       name: Use
+      sort: 0
   artifact: true
   description:
     value: >-

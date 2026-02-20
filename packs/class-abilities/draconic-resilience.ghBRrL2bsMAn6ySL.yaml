@@ -7,7 +7,8 @@ name: Draconic Resilience
 system:
   abilityType: ex
   actions:
-    - _id: e67flo4zipnefx1p
+    e67flo4zipnefx1p:
+      _id: e67flo4zipnefx1p
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
   associations:

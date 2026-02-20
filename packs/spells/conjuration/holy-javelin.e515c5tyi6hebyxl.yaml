@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Holy Javelin
 system:
   actions:
-    - _id: yqnntfp6gxo6ev6o
+    yqnntfp6gxo6ev6o:
+      _id: yqnntfp6gxo6ev6o
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: medium
+      sort: 0
   components:
     divineFocus: 1
     somatic: true

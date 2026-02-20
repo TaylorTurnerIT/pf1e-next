@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Air Bubble
 system:
   actions:
-    - _id: fixg0ct6k564jpr2
+    fixg0ct6k564jpr2:
+      _id: fixg0ct6k564jpr2
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: one creature or one object no larger than a Large two-handed weapon
   components:

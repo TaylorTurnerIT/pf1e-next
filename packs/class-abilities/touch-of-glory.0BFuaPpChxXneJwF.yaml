@@ -7,7 +7,8 @@ name: Touch of Glory
 system:
   abilityType: sp
   actions:
-    - _id: 4ldmm6ye5daayk42
+    4ldmm6ye5daayk42:
+      _id: 4ldmm6ye5daayk42
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
       touch: true

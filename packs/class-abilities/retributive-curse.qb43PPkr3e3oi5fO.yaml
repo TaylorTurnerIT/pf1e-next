@@ -7,7 +7,8 @@ name: Retributive Curse
 system:
   abilityType: su
   actions:
-    - _id: s4kzlx8kox6q2go9
+    s4kzlx8kox6q2go9:
+      _id: s4kzlx8kox6q2go9
       actionType: save
       activation:
         type: immediate
@@ -23,6 +24,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.wis.mod
         description: Will negates
         type: will
+      sort: 0
       target:
         value: adjacent creature
   associations:

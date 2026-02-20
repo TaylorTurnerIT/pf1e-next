@@ -7,7 +7,8 @@ name: Luminous Form
 system:
   abilityType: su
   actions:
-    - _id: umeihhmd1aatw62j
+    umeihhmd1aatw62j:
+      _id: umeihhmd1aatw62j
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

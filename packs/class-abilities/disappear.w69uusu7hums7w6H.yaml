@@ -7,7 +7,8 @@ name: Disappear
 system:
   abilityType: sp
   actions:
-    - _id: i736gx4b0s5i485q
+    i736gx4b0s5i485q:
+      _id: i736gx4b0s5i485q
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

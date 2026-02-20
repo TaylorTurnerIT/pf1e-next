@@ -7,7 +7,8 @@ name: Hellfire
 system:
   abilityType: sp
   actions:
-    - _id: 3v68gispj487m1xf
+    3v68gispj487m1xf:
+      _id: 3v68gispj487m1xf
       activation:
         type: standard
         unchained:
@@ -34,6 +35,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
         description: Reflex half
         type: ref
+      sort: 0
       target:
         value: 10-ft. radius burst
   associations:

@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Questing Stone
 system:
   actions:
-    - _id: l40rbfzlu1yjrria
+    l40rbfzlu1yjrria:
+      _id: l40rbfzlu1yjrria
       activation:
         cost: 10
         type: minute
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: one ioun stone touched
   components:

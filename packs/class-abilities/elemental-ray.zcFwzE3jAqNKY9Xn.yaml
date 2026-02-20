@@ -7,7 +7,8 @@ name: Elemental Ray
 system:
   abilityType: sp
   actions:
-    - _id: 7moykqf2d8wfwcsg
+    7moykqf2d8wfwcsg:
+      _id: 7moykqf2d8wfwcsg
       ability:
         attack: dex
         critMult: 2
@@ -29,6 +30,7 @@ system:
       range:
         units: spec
         value: '30'
+      sort: 0
       target:
         value: one creature
       touch: true

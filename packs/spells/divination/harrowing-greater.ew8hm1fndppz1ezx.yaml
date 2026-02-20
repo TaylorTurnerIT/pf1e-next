@@ -7,7 +7,8 @@ img: systems/pf1/icons/misc/magic-swirl.png
 name: Harrowing, Greater
 system:
   actions:
-    - _id: cafq9w59wpltwiaj
+    cafq9w59wpltwiaj:
+      _id: cafq9w59wpltwiaj
       activation:
         cost: 10
         type: minute
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: one creature, plus one additional creature for every 3  caster levels
   components:

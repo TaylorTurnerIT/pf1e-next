@@ -7,12 +7,14 @@ img: icons/commodities/flowers/lily-grey-orange.webp
 name: Desna's Star
 system:
   actions:
-    - _id: JWQHir0zu0izrNbA
+    JWQHir0zu0izrNbA:
+      _id: JWQHir0zu0izrNbA
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Use
+      sort: 0
   description:
     value: >-
       <p><strong>Gather</strong> DC 13</p><p><strong>Terrain</strong> temperate

@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Handy Grapnel
 system:
   actions:
-    - _id: om9s68vyd9n111yt
+    om9s68vyd9n111yt:
+      _id: om9s68vyd9n111yt
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Fortitude negates (object)
         type: fort
+      sort: 0
       target:
         value: one ropelike object, length up to 50 ft. + 5 ft./level
   components:

@@ -7,7 +7,8 @@ img: icons/magic/fire/dagger-rune-enchant-flame-purple-orange.webp
 name: Smite Law
 system:
   actions:
-    - _id: fib2ILMcw7xDnWCf
+    fib2ILMcw7xDnWCf:
+      _id: fib2ILMcw7xDnWCf
       activation:
         type: swift
         unchained:
@@ -17,6 +18,7 @@ system:
       name: Use
       range:
         units: seeText
+      sort: 0
   description:
     value: >-
       <p>1/day as a swift action adds Cha bonus to attack rolls and damage bonus

@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Hypnotic Pattern
 system:
   actions:
-    - _id: pr3pt14v9ml2n5mj
+    pr3pt14v9ml2n5mj:
+      _id: pr3pt14v9ml2n5mj
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
   components:
     material: true
     somatic: true

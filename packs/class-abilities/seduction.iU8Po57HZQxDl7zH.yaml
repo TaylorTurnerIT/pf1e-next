@@ -7,7 +7,8 @@ name: Seduction
 system:
   abilityType: su
   actions:
-    - _id: i1ex3175awk6i94f
+    i1ex3175awk6i94f:
+      _id: i1ex3175awk6i94f
       actionType: save
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   associations:

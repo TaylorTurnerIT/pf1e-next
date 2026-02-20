@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Absorbing Inhalation
 system:
   actions:
-    - _id: 4i2909hpsr2wp07m
+    4i2909hpsr2wp07m:
+      _id: 4i2909hpsr2wp07m
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
         units: close
       save:
         description: see text
+      sort: 0
       target:
         value: one cloud-like effect, up to one 10-ft. cube/level
   components:

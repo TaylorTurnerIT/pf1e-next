@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Burst of Radiance
 system:
   actions:
-    - _id: xnsnxw13j1aqdzml
+    xnsnxw13j1aqdzml:
+      _id: xnsnxw13j1aqdzml
       actionType: spellsave
       activation:
         type: standard
@@ -27,6 +28,7 @@ system:
       save:
         description: Reflex partial
         type: ref
+      sort: 0
   components:
     divineFocus: 2
     material: true

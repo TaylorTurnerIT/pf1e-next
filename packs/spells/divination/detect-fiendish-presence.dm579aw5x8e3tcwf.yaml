@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Detect Fiendish Presence
 system:
   actions:
-    - _id: yn94ta17h9l7l9o2
+    yn94ta17h9l7l9o2:
+      _id: yn94ta17h9l7l9o2
       activation:
         type: standard
         unchained:
@@ -30,6 +31,7 @@ system:
       range:
         units: ft
         value: '60'
+      sort: 0
   components:
     somatic: true
     verbal: true

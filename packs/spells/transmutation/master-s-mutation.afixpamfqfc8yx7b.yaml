@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Master's Mutation
 system:
   actions:
-    - _id: rqd7kduz1fwrvq5e
+    rqd7kduz1fwrvq5e:
+      _id: rqd7kduz1fwrvq5e
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: you and one summoned creature you control
   components:

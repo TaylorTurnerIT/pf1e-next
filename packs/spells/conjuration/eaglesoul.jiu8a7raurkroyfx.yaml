@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Eaglesoul
 system:
   actions:
-    - _id: 20sgo5uhj7pv8m4e
+    20sgo5uhj7pv8m4e:
+      _id: 20sgo5uhj7pv8m4e
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

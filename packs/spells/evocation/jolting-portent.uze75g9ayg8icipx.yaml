@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Jolting Portent
 system:
   actions:
-    - _id: 46dc0gl20q5kldvu
+    46dc0gl20q5kldvu:
+      _id: 46dc0gl20q5kldvu
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: medium
+      sort: 0
       target:
         value: one creature
   components:

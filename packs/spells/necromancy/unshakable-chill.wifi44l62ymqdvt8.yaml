@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Unshakable Chill
 system:
   actions:
-    - _id: camxg8n3cd8u4y81
+    camxg8n3cd8u4y81:
+      _id: camxg8n3cd8u4y81
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Fortitude negates (see text)
         type: fort
+      sort: 0
       target:
         value: one creature
   components:

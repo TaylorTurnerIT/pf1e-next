@@ -7,7 +7,8 @@ name: Divine Retribution
 system:
   abilityType: sp
   actions:
-    - _id: m2hlwoanew5xmp6n
+    m2hlwoanew5xmp6n:
+      _id: m2hlwoanew5xmp6n
       actionType: spellsave
       activation:
         type: standard
@@ -29,6 +30,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.wis.mod
         description: Reflex Half
         type: ref
+      sort: 0
       target:
         value: one creature
   associations:

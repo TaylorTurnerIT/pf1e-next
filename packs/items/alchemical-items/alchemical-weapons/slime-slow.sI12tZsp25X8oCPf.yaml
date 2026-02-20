@@ -7,7 +7,8 @@ img: icons/consumables/potions/flask-corked-blue-glow.webp
 name: Slime Slow
 system:
   actions:
-    - _id: 9PuJS6rJcVaPDnUK
+    9PuJS6rJcVaPDnUK:
+      _id: 9PuJS6rJcVaPDnUK
       ability:
         attack: dex
         critMult: 2
@@ -33,6 +34,7 @@ system:
         dc: '20'
         description: Fortitude negates
         type: fort
+      sort: 0
       touch: true
   baseTypes:
     - Slime Slow

@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Debilitating Pain, Mass
 system:
   actions:
-    - _id: p43r49tz6vfsg31w
+    p43r49tz6vfsg31w:
+      _id: p43r49tz6vfsg31w
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will partial (see text)
         type: will
+      sort: 0
       target:
         value: one creature/4 levels
   components:

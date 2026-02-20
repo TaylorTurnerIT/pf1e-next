@@ -7,7 +7,8 @@ name: Freezing Shards
 system:
   abilityType: su
   actions:
-    - _id: dLgiqFa3ynxuVKQM
+    dLgiqFa3ynxuVKQM:
+      _id: dLgiqFa3ynxuVKQM
       actionType: save
       activation:
         type: standard
@@ -42,6 +43,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex negates piercing and halfs cold
         type: ref
+      sort: 0
   associations:
     classes:
       - Wizard

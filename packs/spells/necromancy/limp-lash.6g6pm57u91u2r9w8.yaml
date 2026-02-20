@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Limp Lash
 system:
   actions:
-    - _id: d8ckq7es97glneed
+    d8ckq7es97glneed:
+      _id: d8ckq7es97glneed
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       range:
         units: ft
         value: '20'
+      sort: 0
       target:
         value: 1 creature
   components:

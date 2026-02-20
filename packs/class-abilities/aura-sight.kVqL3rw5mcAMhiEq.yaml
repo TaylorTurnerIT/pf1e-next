@@ -7,7 +7,8 @@ name: Aura Sight
 system:
   abilityType: su
   actions:
-    - _id: 59ls46t34d9vtwe9
+    59ls46t34d9vtwe9:
+      _id: 59ls46t34d9vtwe9
       activation:
         type: standard
         unchained:
@@ -17,6 +18,7 @@ system:
         units: round
         value: '1'
       name: Use
+      sort: 0
       uses:
         cost: '0'
   associations:

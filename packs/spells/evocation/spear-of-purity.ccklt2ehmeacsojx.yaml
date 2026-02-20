@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Spear of Purity
 system:
   actions:
-    - _id: 70g8mtwwvktz6i5e
+    70g8mtwwvktz6i5e:
+      _id: 70g8mtwwvktz6i5e
       actionType: spellsave
       activation:
         type: standard
@@ -34,7 +35,9 @@ system:
       save:
         description: Will partial (see text)
         type: will
-    - _id: kE9amRVOWKy0Mcrs
+      sort: 0
+    kE9amRVOWKy0Mcrs:
+      _id: kE9amRVOWKy0Mcrs
       actionType: spellsave
       activation:
         type: nonaction
@@ -54,6 +57,7 @@ system:
       save:
         description: Will partial; see text
         type: will
+      sort: 100000
       uses:
         cost: '0'
         spellPointCost: '0'

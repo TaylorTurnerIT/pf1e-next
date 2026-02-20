@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Sacred Bond
 system:
   actions:
-    - _id: 46yrrfgcnhsaenpw
+    46yrrfgcnhsaenpw:
+      _id: 46yrrfgcnhsaenpw
       actionType: heal
       activation:
         type: round
@@ -25,6 +26,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature touched
   components:

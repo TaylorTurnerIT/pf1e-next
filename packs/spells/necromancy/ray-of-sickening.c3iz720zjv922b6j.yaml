@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Ray of Sickening
 system:
   actions:
-    - _id: mrrbckfz3o1c4g3b
+    mrrbckfz3o1c4g3b:
+      _id: mrrbckfz3o1c4g3b
       ability:
         attack: dex
         critMult: 2
@@ -28,6 +29,7 @@ system:
       save:
         description: Fortitude partial; see text
         type: fort
+      sort: 0
   components:
     material: true
     somatic: true

@@ -8,12 +8,14 @@ name: Change Shape
 system:
   abilityType: su
   actions:
-    - _id: G7z9qE4WWXbsp53M
+    G7z9qE4WWXbsp53M:
+      _id: G7z9qE4WWXbsp53M
       activation:
         type: move
         unchained:
           type: action
       name: Use
+      sort: 0
   description:
     value: >-
       <p>An animal lord has two forms—a humanoid and an animal form. When an

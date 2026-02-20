@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Body Double
 system:
   actions:
-    - _id: ez50c2ylwl2ajsge
+    ez50c2ylwl2ajsge:
+      _id: ez50c2ylwl2ajsge
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: two creatures; see text
   components:

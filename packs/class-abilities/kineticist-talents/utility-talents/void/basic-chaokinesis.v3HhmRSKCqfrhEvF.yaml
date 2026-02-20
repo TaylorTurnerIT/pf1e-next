@@ -8,7 +8,8 @@ name: Basic Chaokinesis
 system:
   abilityType: sp
   actions:
-    - _id: 76u1n2taft33gjzz
+    76u1n2taft33gjzz:
+      _id: 76u1n2taft33gjzz
       activation:
         type: standard
         unchained:
@@ -18,6 +19,7 @@ system:
         units: hour
         value: '1'
       name: Use
+      sort: 0
       uses:
         cost: '0'
   associations:

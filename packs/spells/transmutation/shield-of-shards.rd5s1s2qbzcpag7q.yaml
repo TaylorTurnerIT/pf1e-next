@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Shield of Shards
 system:
   actions:
-    - _id: z6kfbfx9o8hnno9d
+    z6kfbfx9o8hnno9d:
+      _id: z6kfbfx9o8hnno9d
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: one shield you wield
   components:

@@ -7,12 +7,14 @@ img: icons/commodities/tech/tube-chamber-lightning.webp
 name: Temporal Accelerator
 system:
   actions:
-    - _id: 9mhx0e3o1krj4p3v
+    9mhx0e3o1krj4p3v:
+      _id: 9mhx0e3o1krj4p3v
       activation:
         type: passive
         unchained:
           type: passive
       name: Use
+      sort: 0
   artifact: true
   description:
     value: >-

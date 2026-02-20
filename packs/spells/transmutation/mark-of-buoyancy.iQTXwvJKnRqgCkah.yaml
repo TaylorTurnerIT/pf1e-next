@@ -7,7 +7,8 @@ img: icons/magic/control/debuff-energy-hold-blue-yellow.webp
 name: Mark of Buoyancy
 system:
   actions:
-    - _id: 1465BN7lg8q9IF59
+    1465BN7lg8q9IF59:
+      _id: 1465BN7lg8q9IF59
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates (object)
         type: will
+      sort: 0
       target:
         value: touched object weighing up to 10 lbs./level
       touch: true

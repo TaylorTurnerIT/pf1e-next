@@ -7,12 +7,14 @@ img: icons/equipment/chest/breastplate-banded-steel.webp
 name: Smart armor (compact form)
 system:
   actions:
-    - _id: igq60xa6rlphypbg
+    igq60xa6rlphypbg:
+      _id: igq60xa6rlphypbg
       activation:
         type: passive
         unchained:
           type: passive
       name: Use
+      sort: 0
   armor:
     acp: 2
     dex: 4

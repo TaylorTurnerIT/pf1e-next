@@ -6,7 +6,8 @@ img: icons/magic/control/fear-fright-monster-green.webp
 name: Anguish Bomb
 system:
   actions:
-    - _id: 3rUVRhMsq7fZfxnp
+    3rUVRhMsq7fZfxnp:
+      _id: 3rUVRhMsq7fZfxnp
       ability:
         attack: dex
         critMult: 2
@@ -52,6 +53,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
         description: Will halves damage in splash area
         type: will
+      sort: 0
       splash: true
       touch: true
   associations:

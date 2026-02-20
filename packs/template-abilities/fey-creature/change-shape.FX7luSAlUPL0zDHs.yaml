@@ -8,13 +8,15 @@ name: Change Shape
 system:
   abilityType: su
   actions:
-    - _id: j6zerqXtdE6Ii3Yu
+    j6zerqXtdE6Ii3Yu:
+      _id: j6zerqXtdE6Ii3Yu
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
       name: Use
+      sort: 0
       target:
         value: self
   description:

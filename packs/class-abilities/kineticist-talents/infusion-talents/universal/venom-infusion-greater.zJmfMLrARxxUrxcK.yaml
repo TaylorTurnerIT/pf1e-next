@@ -8,7 +8,8 @@ name: Venom Infusion, Greater
 system:
   abilityType: su
   actions:
-    - _id: bwtmscwat2cngtsf
+    bwtmscwat2cngtsf:
+      _id: bwtmscwat2cngtsf
       actionType: save
       activation:
         type: nonaction
@@ -24,6 +25,7 @@ system:
         dc: 10[Base] + 7[Level] + @abilities.con.mod[Con]
         description: Fortitude negates
         type: fort
+      sort: 0
       uses:
         cost: '4'
   associations:

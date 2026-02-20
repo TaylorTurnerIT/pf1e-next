@@ -7,7 +7,8 @@ img: icons/equipment/head/helm-goggles-leather.webp
 name: Miner's lantern
 system:
   actions:
-    - _id: 3p8sLmYNJfNOS31e
+    3p8sLmYNJfNOS31e:
+      _id: 3p8sLmYNJfNOS31e
       activation:
         type: nonaction
         unchained:
@@ -16,13 +17,16 @@ system:
         units: hour
         value: '6'
       name: Ignite
+      sort: 0
       tag: ignite
-    - _id: 8GhzwJkSnh3i1RpQ
+    8GhzwJkSnh3i1RpQ:
+      _id: 8GhzwJkSnh3i1RpQ
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Extinguish
+      sort: 100000
       tag: extinguish
   description:
     value: >-

@@ -7,7 +7,8 @@ name: Greater Gift of Consumption
 system:
   abilityType: su
   actions:
-    - _id: xeb4za6g8y814nq5
+    xeb4za6g8y814nq5:
+      _id: xeb4za6g8y814nq5
       activation:
         type: immediate
         unchained:
@@ -18,6 +19,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: one creature
   associations:

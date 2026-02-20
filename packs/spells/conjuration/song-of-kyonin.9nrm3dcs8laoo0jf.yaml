@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Song of Kyonin
 system:
   actions:
-    - _id: j2wgfhy861eyv0xy
+    j2wgfhy861eyv0xy:
+      _id: j2wgfhy861eyv0xy
       actionType: heal
       activation:
         type: standard
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: up to 3 creatures, no two of which can be more than 30 ft. apart
   components:

@@ -7,7 +7,8 @@ name: Wooden Flesh
 system:
   abilityType: su
   actions:
-    - _id: 0u800oroi4lmjump
+    0u800oroi4lmjump:
+      _id: 0u800oroi4lmjump
       activation:
         type: standard
         unchained:
@@ -17,6 +18,7 @@ system:
         units: minute
         value: '@class.level'
       name: Use
+      sort: 0
   associations:
     classes:
       - Arcanist

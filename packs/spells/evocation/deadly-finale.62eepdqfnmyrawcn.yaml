@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Deadly Finale
 system:
   actions:
-    - _id: ghnfs1b0ria5rheq
+    ghnfs1b0ria5rheq:
+      _id: ghnfs1b0ria5rheq
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Fortitude partial
         type: fort
+      sort: 0
       target:
         value: 1 creature/3 levels no two of which can be more than 30 ft. apart
   components:

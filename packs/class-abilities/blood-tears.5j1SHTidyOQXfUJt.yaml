@@ -7,7 +7,8 @@ name: Blood Tears
 system:
   abilityType: su
   actions:
-    - _id: ir5sjql17inhkide
+    ir5sjql17inhkide:
+      _id: ir5sjql17inhkide
       activation:
         type: move
         unchained:
@@ -16,6 +17,7 @@ system:
         units: minute
         value: '@class.level'
       name: Use
+      sort: 0
   associations:
     classes:
       - Arcanist

@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
 name: Detect Thoughts
 system:
   actions:
-    - _id: 6vg947mflyef49ex
+    6vg947mflyef49ex:
+      _id: 6vg947mflyef49ex
       actionType: spellsave
       activation:
         type: standard
@@ -33,6 +34,7 @@ system:
       save:
         description: Will negates; see text
         type: will
+      sort: 0
   components:
     divineFocus: 3
     focus: true

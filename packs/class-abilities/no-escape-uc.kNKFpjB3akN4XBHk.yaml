@@ -7,13 +7,15 @@ name: No Escape (UC)
 system:
   abilityType: ex
   actions:
-    - _id: wiymngxlqsmoubob
+    wiymngxlqsmoubob:
+      _id: wiymngxlqsmoubob
       activation:
         type: immediate
         unchained:
           type: reaction
       img: systems/pf1/icons/feats/deafening-critical.jpg
       name: Use
+      sort: 0
       uses:
         cost: '0'
   associations:

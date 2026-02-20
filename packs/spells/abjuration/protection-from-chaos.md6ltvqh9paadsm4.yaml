@@ -7,7 +7,8 @@ img: icons/magic/defensive/barrier-shield-dome-deflect-blue.webp
 name: Protection from Chaos
 system:
   actions:
-    - _id: epa2ugaj9gaf4qfn
+    epa2ugaj9gaf4qfn:
+      _id: epa2ugaj9gaf4qfn
       actionType: spellsave
       activation:
         type: standard
@@ -25,10 +26,9 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature touched
-      targets:
-        limit: '1'
   components:
     somatic: true
     verbal: true

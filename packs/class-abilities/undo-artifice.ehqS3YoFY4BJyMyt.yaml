@@ -7,7 +7,8 @@ name: Undo Artifice
 system:
   abilityType: sp
   actions:
-    - _id: 4x5po13mnfafu76j
+    4x5po13mnfafu76j:
+      _id: 4x5po13mnfafu76j
       activation:
         type: standard
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: one object
   associations:

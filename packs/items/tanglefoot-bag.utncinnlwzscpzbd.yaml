@@ -6,7 +6,8 @@ img: icons/containers/bags/sack-simple-leahter-green.webp
 name: Tanglefoot Bag
 system:
   actions:
-    - _id: 2m3fhbqasz79dhca
+    2m3fhbqasz79dhca:
+      _id: 2m3fhbqasz79dhca
       ability:
         attack: dex
         critMult: 2
@@ -27,6 +28,7 @@ system:
         dc: '15'
         description: Reflex partial (see text)
         type: ref
+      sort: 0
       touch: true
   description:
     value: >-

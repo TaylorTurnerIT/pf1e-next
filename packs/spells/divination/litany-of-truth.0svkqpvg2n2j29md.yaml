@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Litany of Truth
 system:
   actions:
-    - _id: epr8wi1781l3pp88
+    epr8wi1781l3pp88:
+      _id: epr8wi1781l3pp88
       actionType: spellsave
       activation:
         type: swift
@@ -22,6 +23,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

@@ -8,13 +8,15 @@ name: Phatom Mount
 system:
   abilityType: su
   actions:
-    - _id: 5QUwO0aEQF5iVGR6
+    5QUwO0aEQF5iVGR6:
+      _id: 5QUwO0aEQF5iVGR6
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
       name: Use
+      sort: 0
   description:
     value: >-
       <p>Once per hour, a graveknight can summon a skeletal horse similar to a

@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/arrow-special.PNG
 name: Kestros
 system:
   actions:
-    - _id: ew3jxlvxvtrbvy7x
+    ew3jxlvxvtrbvy7x:
+      _id: ew3jxlvxvtrbvy7x
       ability:
         attack: _default
         critMult: 3
@@ -31,6 +32,7 @@ system:
         maxIncrements: 5
         units: ft
         value: '50'
+      sort: 0
   ammo:
     type: dart
   baseTypes:

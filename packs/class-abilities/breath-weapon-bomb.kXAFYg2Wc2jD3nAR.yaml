@@ -6,7 +6,8 @@ img: icons/creatures/abilities/dragon-fire-breath-orange.webp
 name: Breath Weapon Bomb
 system:
   actions:
-    - _id: Ygsg2MYhTM9AtCOM
+    Ygsg2MYhTM9AtCOM:
+      _id: Ygsg2MYhTM9AtCOM
       ability:
         damage: int
         damageMult: 1
@@ -40,6 +41,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex halves
         type: ref
+      sort: 0
       touch: true
   associations:
     classes:

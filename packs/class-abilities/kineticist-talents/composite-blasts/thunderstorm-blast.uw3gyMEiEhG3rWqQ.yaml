@@ -8,7 +8,8 @@ name: Thunderstorm Blast
 system:
   abilityType: sp
   actions:
-    - _id: Ztg4YF8Og3SEQMHi
+    Ztg4YF8Og3SEQMHi:
+      _id: Ztg4YF8Og3SEQMHi
       ability:
         attack: dex
         critMult: 2
@@ -44,6 +45,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       uses:
         cost: '2'
   associations:

@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Heightened Reflexes
 system:
   actions:
-    - _id: jr361cupc8sgvykq
+    jr361cupc8sgvykq:
+      _id: jr361cupc8sgvykq
       actionType: spellsave
       activation:
         type: standard
@@ -29,6 +30,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
   components:
     somatic: true
     verbal: true

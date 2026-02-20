@@ -6,7 +6,8 @@ img: systems/pf1/icons/skills/blood_11.jpg
 name: Unarmed Strike (BRA)
 system:
   actions:
-    - _id: jiGRtKQwesFNRp18
+    jiGRtKQwesFNRp18:
+      _id: jiGRtKQwesFNRp18
       ability:
         attack: str
         critMult: 2
@@ -28,6 +29,7 @@ system:
       name: Attack
       range:
         units: melee
+      sort: 0
       tag: unarmedStrike
   associations:
     classes:

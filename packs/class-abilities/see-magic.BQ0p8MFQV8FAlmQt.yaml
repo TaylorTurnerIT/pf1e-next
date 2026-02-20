@@ -7,7 +7,8 @@ name: See Magic
 system:
   abilityType: su
   actions:
-    - _id: 1ev99kgbtwj9ffnl
+    1ev99kgbtwj9ffnl:
+      _id: 1ev99kgbtwj9ffnl
       activation:
         type: standard
         unchained:
@@ -17,7 +18,9 @@ system:
         units: minute
         value: '1'
       name: Use
-    - _id: 6DfFK33xzDRr5Dzo
+      sort: 0
+    6DfFK33xzDRr5Dzo:
+      _id: 6DfFK33xzDRr5Dzo
       ability:
         attack: str
         critMult: 2
@@ -32,6 +35,7 @@ system:
       name: Touch to identify
       range:
         units: touch
+      sort: 100000
       target:
         value: one object
       touch: true

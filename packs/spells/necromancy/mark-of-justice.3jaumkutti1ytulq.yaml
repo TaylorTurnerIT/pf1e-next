@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Mark of Justice
 system:
   actions:
-    - _id: tu2jwl69qbetyzse
+    tu2jwl69qbetyzse:
+      _id: tu2jwl69qbetyzse
       activation:
         cost: 10
         type: minute
@@ -20,10 +21,9 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
-      targets:
-        limit: '1'
   components:
     divineFocus: 1
     somatic: true

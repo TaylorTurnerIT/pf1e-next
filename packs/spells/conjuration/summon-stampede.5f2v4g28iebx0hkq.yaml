@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Summon Stampede
 system:
   actions:
-    - _id: 1dfzmm6bglsasjxa
+    1dfzmm6bglsasjxa:
+      _id: 1dfzmm6bglsasjxa
       actionType: spellsave
       activation:
         type: round
@@ -24,6 +25,7 @@ system:
       save:
         description: Reflex halves (see text)
         type: ref
+      sort: 0
   components:
     material: true
     somatic: true

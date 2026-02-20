@@ -7,7 +7,8 @@ name: Pure Whimsy
 system:
   abilityType: su
   actions:
-    - _id: 3ebrfaqsh56my293
+    3ebrfaqsh56my293:
+      _id: 3ebrfaqsh56my293
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       range:
         units: ft
         value: '90'
+      sort: 0
       target:
         value: one creature
   associations:

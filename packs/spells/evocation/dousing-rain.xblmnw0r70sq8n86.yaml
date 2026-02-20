@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Dousing Rain
 system:
   actions:
-    - _id: pq4sim74uwg7i79h
+    pq4sim74uwg7i79h:
+      _id: pq4sim74uwg7i79h
       activation:
         type: standard
         unchained:
@@ -24,6 +25,7 @@ system:
       name: Use
       range:
         units: medium
+      sort: 0
   components:
     divineFocus: 2
     material: true

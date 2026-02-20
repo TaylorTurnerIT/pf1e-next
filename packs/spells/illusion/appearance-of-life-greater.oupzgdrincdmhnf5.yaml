@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Appearance of Life, Greater
 system:
   actions:
-    - _id: hczn9xkqu95f25c0
+    hczn9xkqu95f25c0:
+      _id: hczn9xkqu95f25c0
       actionType: spellsave
       activation:
         type: round
@@ -23,6 +24,7 @@ system:
       save:
         description: Will disbelief or Will negates (see text)
         type: will
+      sort: 0
       target:
         value: one willing undead creature touched
   components:

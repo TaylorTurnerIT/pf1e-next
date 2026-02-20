@@ -7,12 +7,14 @@ img: systems/pf1/icons/items/inventory/meat.jpg
 name: Trail Rations, Elven
 system:
   actions:
-    - _id: Bw6OvjBCG1kzrrLd
+    Bw6OvjBCG1kzrrLd:
+      _id: Bw6OvjBCG1kzrrLd
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Use
+      sort: 0
   description:
     value: >-
       <p>Elves favor soft trail bread made of oats mixed with other grains,

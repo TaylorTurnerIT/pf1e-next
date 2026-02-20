@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Assumed Likeness
 system:
   actions:
-    - _id: 33bqkvqv5hwnsnat
+    33bqkvqv5hwnsnat:
+      _id: 33bqkvqv5hwnsnat
       actionType: spellsave
       activation:
         type: standard
@@ -27,6 +28,7 @@ system:
       save:
         description: Will disbelief
         type: will
+      sort: 0
       target:
         value: one creature/level, no two of which can be more than 30 ft. apart
   components:

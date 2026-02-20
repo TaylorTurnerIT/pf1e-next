@@ -7,7 +7,8 @@ img: icons/commodities/tech/metal-insert.webp
 name: Zipstick
 system:
   actions:
-    - _id: X9ZFQHwnLeoAoW8h
+    X9ZFQHwnLeoAoW8h:
+      _id: X9ZFQHwnLeoAoW8h
       ability:
         attack: _default
         critMult: 2
@@ -25,6 +26,7 @@ system:
       name: Use
       range:
         units: melee
+      sort: 0
       touch: true
   description:
     value: >-

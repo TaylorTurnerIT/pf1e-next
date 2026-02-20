@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Magnifying Chime
 system:
   actions:
-    - _id: vqsu3xbk6uapk0ek
+    vqsu3xbk6uapk0ek:
+      _id: vqsu3xbk6uapk0ek
       actionType: spellsave
       activation:
         cost: 10
@@ -24,6 +25,7 @@ system:
       save:
         description: Fortitude half (see text)
         type: fort
+      sort: 0
       target:
         value: >-
           Effect disruptive vibrations   one unattended object or object in your

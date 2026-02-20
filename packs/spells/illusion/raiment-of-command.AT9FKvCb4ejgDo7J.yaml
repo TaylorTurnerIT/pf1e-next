@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-crown-gold.webp
 name: Raiment of Command
 system:
   actions:
-    - _id: IKBF3Wu7SYPfWaZt
+    IKBF3Wu7SYPfWaZt:
+      _id: IKBF3Wu7SYPfWaZt
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will
         type: will
+      sort: 0
       target:
         value: you
   components:

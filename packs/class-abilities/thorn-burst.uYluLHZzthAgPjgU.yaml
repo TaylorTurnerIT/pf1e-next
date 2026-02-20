@@ -7,7 +7,8 @@ name: Thorn Burst
 system:
   abilityType: su
   actions:
-    - _id: 1wpfzaqtbc3xzk6i
+    1wpfzaqtbc3xzk6i:
+      _id: 1wpfzaqtbc3xzk6i
       actionType: spellsave
       activation:
         type: swift
@@ -27,6 +28,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
         description: Reflex half
         type: ref
+      sort: 0
       target:
         value: 10-ft. burst
   associations:

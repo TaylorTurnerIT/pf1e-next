@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Blade Lash
 system:
   actions:
-    - _id: lufzee40amlg2hfi
+    lufzee40amlg2hfi:
+      _id: lufzee40amlg2hfi
       activation:
         type: standard
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: your melee weapon
   components:

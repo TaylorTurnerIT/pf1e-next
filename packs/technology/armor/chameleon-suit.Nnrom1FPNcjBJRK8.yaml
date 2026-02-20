@@ -7,12 +7,14 @@ img: icons/equipment/chest/breastplate-layered-leather-green.webp
 name: Chameleon suit
 system:
   actions:
-    - _id: s65q39ds7i8nyl8k
+    s65q39ds7i8nyl8k:
+      _id: s65q39ds7i8nyl8k
       activation:
         type: move
         unchained:
           type: action
       name: Use
+      sort: 0
   armor:
     dex: 6
     value: 2

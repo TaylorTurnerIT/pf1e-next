@@ -8,20 +8,24 @@ name: Aether Puppet
 system:
   abilityType: sp
   actions:
-    - _id: Vd6444v6xSr64pBq
-      activation:
-        type: standard
-        unchained:
-          type: nonaction
-      name: Controlled
-      uses:
-        cost: '0'
-    - _id: CHNyZF6DmOgEAkox
+    CHNyZF6DmOgEAkox:
+      _id: CHNyZF6DmOgEAkox
       activation:
         type: standard
         unchained:
           type: nonaction
       name: Self-guided
+      sort: 100000
+    Vd6444v6xSr64pBq:
+      _id: Vd6444v6xSr64pBq
+      activation:
+        type: standard
+        unchained:
+          type: nonaction
+      name: Controlled
+      sort: 0
+      uses:
+        cost: '0'
   associations:
     classes:
       - Kineticist

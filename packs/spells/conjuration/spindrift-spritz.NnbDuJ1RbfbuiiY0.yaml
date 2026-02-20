@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Spindrift Spritz
 system:
   actions:
-    - _id: J5oXp7UsQcit9sb0
+    J5oXp7UsQcit9sb0:
+      _id: J5oXp7UsQcit9sb0
       actionType: spellsave
       activation:
         type: immediate
@@ -21,6 +22,7 @@ system:
       save:
         description: Will negates
         harmless: true
+      sort: 0
       target:
         value: one creature
   components:

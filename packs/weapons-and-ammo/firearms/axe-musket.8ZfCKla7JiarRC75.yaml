@@ -7,7 +7,8 @@ img: icons/weapons/guns/gun-wood.webp
 name: Axe Musket
 system:
   actions:
-    - _id: gvg32nqo666g1jp9
+    gvg32nqo666g1jp9:
+      _id: gvg32nqo666g1jp9
       ability:
         attack: _default
         critMult: 4
@@ -34,6 +35,7 @@ system:
         maxIncrements: 10
         units: ft
         value: '30'
+      sort: 0
   ammo:
     capacity: 1
     explode: 5

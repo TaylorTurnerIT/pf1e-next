@@ -7,22 +7,26 @@ name: Regenerative Stance (UC)
 system:
   abilityType: ex
   actions:
-    - _id: 68zc6jt1fndfo3qe
+    68zc6jt1fndfo3qe:
+      _id: 68zc6jt1fndfo3qe
       activation:
         type: move
         unchained:
           type: action
       img: systems/pf1/icons/feats/deafening-critical.jpg
       name: Activate
+      sort: 0
       uses:
         cost: '0'
-    - _id: WA4MCmRkfOlgz3v6
+    WA4MCmRkfOlgz3v6:
+      _id: WA4MCmRkfOlgz3v6
       activation:
         type: free
         unchained:
           type: free
       img: systems/pf1/icons/feats/deafening-critical.jpg
       name: End
+      sort: 100000
   associations:
     classes:
       - Barbarian (Unchained)

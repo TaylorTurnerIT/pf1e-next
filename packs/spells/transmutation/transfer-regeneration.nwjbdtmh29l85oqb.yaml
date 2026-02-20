@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Transfer Regeneration
 system:
   actions:
-    - _id: leu43a4pl4pikzx8
+    leu43a4pl4pikzx8:
+      _id: leu43a4pl4pikzx8
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: 1 willing living creature
   components:

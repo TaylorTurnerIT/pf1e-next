@@ -7,7 +7,8 @@ img: systems/pf1/icons/spells/beam-red-2.jpg
 name: Flame Strike
 system:
   actions:
-    - _id: a4lm1hzga8e2wad2
+    a4lm1hzga8e2wad2:
+      _id: a4lm1hzga8e2wad2
       actionType: spellsave
       activation:
         type: standard
@@ -31,6 +32,7 @@ system:
       save:
         description: Reflex half
         type: ref
+      sort: 0
   components:
     divineFocus: 1
     somatic: true

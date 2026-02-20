@@ -7,7 +7,8 @@ name: Prohibition
 system:
   abilityType: su
   actions:
-    - _id: c60n9cwzf9sv95kl
+    c60n9cwzf9sv95kl:
+      _id: c60n9cwzf9sv95kl
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: one creature
   associations:

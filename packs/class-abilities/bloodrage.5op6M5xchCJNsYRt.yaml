@@ -7,7 +7,8 @@ name: Bloodrage
 system:
   abilityType: su
   actions:
-    - _id: 81r2gyv54eqja3ag
+    81r2gyv54eqja3ag:
+      _id: 81r2gyv54eqja3ag
       activation:
         type: free
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

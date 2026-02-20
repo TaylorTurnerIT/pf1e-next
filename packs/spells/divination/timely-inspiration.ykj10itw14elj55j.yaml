@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Timely Inspiration
 system:
   actions:
-    - _id: k19j32t4z9l4d6z6
+    k19j32t4z9l4d6z6:
+      _id: k19j32t4z9l4d6z6
       actionType: spellsave
       activation:
         type: immediate
@@ -22,6 +23,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: one creature
   components:

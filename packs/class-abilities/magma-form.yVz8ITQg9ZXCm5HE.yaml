@@ -7,7 +7,8 @@ name: Magma Form
 system:
   abilityType: su
   actions:
-    - _id: yg5pnzqrz4re37v7
+    yg5pnzqrz4re37v7:
+      _id: yg5pnzqrz4re37v7
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

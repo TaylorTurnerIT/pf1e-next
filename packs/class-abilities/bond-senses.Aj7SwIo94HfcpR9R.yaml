@@ -7,7 +7,8 @@ name: Bond Senses
 system:
   abilityType: su
   actions:
-    - _id: aazxfitnfc6qb3nx
+    aazxfitnfc6qb3nx:
+      _id: aazxfitnfc6qb3nx
       activation:
         type: standard
         unchained:
@@ -17,6 +18,7 @@ system:
         units: round
         value: '1'
       name: Use
+      sort: 0
   associations:
     classes:
       - Summoner

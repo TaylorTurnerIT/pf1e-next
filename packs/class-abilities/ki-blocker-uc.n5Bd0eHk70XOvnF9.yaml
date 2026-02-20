@@ -7,7 +7,8 @@ name: Ki Blocker (UC)
 system:
   abilityType: su
   actions:
-    - _id: hyrdvdsrzf7sh94g
+    hyrdvdsrzf7sh94g:
+      _id: hyrdvdsrzf7sh94g
       activation:
         type: free
         unchained:
@@ -15,6 +16,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

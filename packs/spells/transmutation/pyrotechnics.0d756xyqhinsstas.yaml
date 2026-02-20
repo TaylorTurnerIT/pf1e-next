@@ -7,7 +7,8 @@ img: icons/magic/fire/explosion-fireball-medium-purple-orange.webp
 name: Pyrotechnics
 system:
   actions:
-    - _id: 25kis6cp0nc0lbpg
+    25kis6cp0nc0lbpg:
+      _id: 25kis6cp0nc0lbpg
       actionType: spellsave
       activation:
         type: standard
@@ -30,9 +31,11 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one fire source, up to a 20-ft. cube
-    - _id: JWDvm0q6QUsi7drg
+    JWDvm0q6QUsi7drg:
+      _id: JWDvm0q6QUsi7drg
       actionType: spellsave
       activation:
         type: standard
@@ -52,6 +55,7 @@ system:
       save:
         description: Fortitude negates; see text
         type: fort
+      sort: 100000
       target:
         value: one fire source, up to a 20-ft. cube
   components:

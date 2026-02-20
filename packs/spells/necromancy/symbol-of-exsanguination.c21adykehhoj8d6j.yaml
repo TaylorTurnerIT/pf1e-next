@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Symbol of Exsanguination
 system:
   actions:
-    - _id: zbifz9zry4bo8h47
+    zbifz9zry4bo8h47:
+      _id: zbifz9zry4bo8h47
       actionType: spellsave
       activation:
         cost: 10
@@ -26,6 +27,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
   components:
     material: true
     somatic: true

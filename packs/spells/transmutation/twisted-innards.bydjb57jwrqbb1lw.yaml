@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Twisted Innards
 system:
   actions:
-    - _id: k5p5c8ba8edkm1oz
+    k5p5c8ba8edkm1oz:
+      _id: k5p5c8ba8edkm1oz
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

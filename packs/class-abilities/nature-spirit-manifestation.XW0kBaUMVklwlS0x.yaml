@@ -6,13 +6,15 @@ img: systems/pf1/icons/skills/violet_20.jpg
 name: Nature Spirit Manifestation
 system:
   actions:
-    - _id: dw52ltfc96ggdw2d
+    dw52ltfc96ggdw2d:
+      _id: dw52ltfc96ggdw2d
       activation:
         type: full
         unchained:
           cost: 3
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Shaman

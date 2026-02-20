@@ -7,62 +7,8 @@ img: icons/commodities/treasure/statue-carved-figurehead.webp
 name: Firewyrm
 system:
   actions:
-    - _id: gxisf84d5f906tt9
-      actionType: save
-      activation:
-        type: attack
-        unchained:
-          type: attack
-      damage:
-        parts:
-          - formula: sizeRoll(6, 6, @item.size, 7)
-            types:
-              - fire
-      duration:
-        units: inst
-      measureTemplate:
-        origin:
-          center: true
-          self: true
-        size: '120'
-        type: ray
-      name: Line
-      range:
-        units: ft
-        value: '120'
-      save:
-        dc: '20'
-        description: Reflex half
-        type: ref
-    - _id: NgL0XsQ4XS1UXXRK
-      actionType: save
-      activation:
-        type: attack
-        unchained:
-          type: attack
-      damage:
-        parts:
-          - formula: sizeRoll(6, 6, @item.size, 7)
-            types:
-              - fire
-      duration:
-        units: inst
-      measureTemplate:
-        area: burst
-        origin:
-          center: true
-          self: true
-        size: '60'
-        type: cone
-      name: Cone
-      range:
-        units: ft
-        value: '60'
-      save:
-        dc: '20'
-        description: Reflex half
-        type: ref
-    - _id: GWVpwnyNTo0DuBHP
+    GWVpwnyNTo0DuBHP:
+      _id: GWVpwnyNTo0DuBHP
       actionType: save
       activation:
         type: attack
@@ -91,8 +37,68 @@ system:
         dc: '20'
         description: Reflex halves
         type: ref
+      sort: 200000
       target:
         value: all creatures within 30 ft
+    NgL0XsQ4XS1UXXRK:
+      _id: NgL0XsQ4XS1UXXRK
+      actionType: save
+      activation:
+        type: attack
+        unchained:
+          type: attack
+      damage:
+        parts:
+          - formula: sizeRoll(6, 6, @item.size, 7)
+            types:
+              - fire
+      duration:
+        units: inst
+      measureTemplate:
+        area: burst
+        origin:
+          center: true
+          self: true
+        size: '60'
+        type: cone
+      name: Cone
+      range:
+        units: ft
+        value: '60'
+      save:
+        dc: '20'
+        description: Reflex half
+        type: ref
+      sort: 100000
+    gxisf84d5f906tt9:
+      _id: gxisf84d5f906tt9
+      actionType: save
+      activation:
+        type: attack
+        unchained:
+          type: attack
+      damage:
+        parts:
+          - formula: sizeRoll(6, 6, @item.size, 7)
+            types:
+              - fire
+      duration:
+        units: inst
+      measureTemplate:
+        origin:
+          center: true
+          self: true
+        size: '120'
+        type: ray
+      name: Line
+      range:
+        units: ft
+        value: '120'
+      save:
+        dc: '20'
+        description: Reflex half
+        type: ref
+      sort: 0
   ammo:
     type: siege
   baseTypes:

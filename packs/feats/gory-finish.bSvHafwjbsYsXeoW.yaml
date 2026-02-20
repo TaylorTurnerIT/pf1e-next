@@ -6,12 +6,14 @@ img: systems/pf1/icons/skills/red_17.jpg
 name: Gory Finish
 system:
   actions:
-    - _id: xPLIj32WR8YdewAv
+    xPLIj32WR8YdewAv:
+      _id: xPLIj32WR8YdewAv
       activation:
         type: swift
         unchained:
           type: action
       name: Use
+      sort: 0
       target:
         value: All foes within 30 feet who can see your attack
   description:

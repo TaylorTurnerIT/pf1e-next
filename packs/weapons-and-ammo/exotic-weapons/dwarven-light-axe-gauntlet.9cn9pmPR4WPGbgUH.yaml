@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/axe-gauntlet-dwarven-light.png
 name: Dwarven Light Axe-Gauntlet
 system:
   actions:
-    - _id: zibfjeka36f3o3wh
+    zibfjeka36f3o3wh:
+      _id: zibfjeka36f3o3wh
       ability:
         attack: _default
         critMult: 3
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Dwarven Light Axe-Gauntlet
   description:

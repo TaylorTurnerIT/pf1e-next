@@ -7,7 +7,8 @@ img: icons/magic/unholy/strike-beam-blood-red-teal.webp
 name: Inflict Moderate Wounds
 system:
   actions:
-    - _id: 452k3vfmi7l1d16i
+    452k3vfmi7l1d16i:
+      _id: 452k3vfmi7l1d16i
       ability:
         attack: str
         critMult: 2
@@ -31,12 +32,12 @@ system:
       save:
         description: Will half
         type: will
+      sort: 0
       target:
         value: living creature touched
-      targets:
-        limit: '1'
       touch: true
-    - _id: vkBIuQ0kNJkOWMhr
+    vkBIuQ0kNJkOWMhr:
+      _id: vkBIuQ0kNJkOWMhr
       actionType: heal
       activation:
         type: standard
@@ -57,10 +58,9 @@ system:
       save:
         description: Will half
         type: will
+      sort: 100000
       target:
         value: undead creature touched
-      targets:
-        limit: '1'
       touch: true
   components:
     somatic: true

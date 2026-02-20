@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Vigor
 system:
   actions:
-    - _id: 2057vca50lglsw0q
+    2057vca50lglsw0q:
+      _id: 2057vca50lglsw0q
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature touched
   components:

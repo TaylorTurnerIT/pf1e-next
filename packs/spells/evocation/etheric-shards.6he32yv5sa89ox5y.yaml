@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Etheric Shards
 system:
   actions:
-    - _id: vvclguze3txam7gg
+    vvclguze3txam7gg:
+      _id: vvclguze3txam7gg
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
       save:
         description: Reflex partial or Reflex negates (see text)
         type: ref
+      sort: 0
   components:
     material: true
     somatic: true

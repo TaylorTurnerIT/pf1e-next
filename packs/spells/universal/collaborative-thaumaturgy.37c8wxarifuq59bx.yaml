@@ -7,7 +7,8 @@ img: systems/pf1/icons/misc/magic-swirl.png
 name: Collaborative Thaumaturgy
 system:
   actions:
-    - _id: pebeuzwrhan3o84v
+    pebeuzwrhan3o84v:
+      _id: pebeuzwrhan3o84v
       activation:
         type: immediate
         unchained:
@@ -17,6 +18,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: one creature
   components:

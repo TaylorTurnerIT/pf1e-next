@@ -7,7 +7,8 @@ img: icons/magic/control/sihouette-hold-beam-green.webp
 name: Planar Binding
 system:
   actions:
-    - _id: tv3dwm5murk1jjjz
+    tv3dwm5murk1jjjz:
+      _id: tv3dwm5murk1jjjz
       actionType: spellsave
       activation:
         cost: 10
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: >-
           up to three elementals or outsiders, totaling no more than 12 HD, no

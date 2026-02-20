@@ -7,7 +7,8 @@ name: Abominate
 system:
   abilityType: sp
   actions:
-    - _id: ix2eg9ckrrgm00sp
+    ix2eg9ckrrgm00sp:
+      _id: ix2eg9ckrrgm00sp
       actionType: save
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Fortitude negates, Will partial
         type: fort
+      sort: 0
       target:
         value: one creature
   associations:

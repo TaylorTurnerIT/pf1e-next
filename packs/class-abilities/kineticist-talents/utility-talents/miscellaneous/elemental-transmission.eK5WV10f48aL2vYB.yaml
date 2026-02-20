@@ -8,7 +8,8 @@ name: Elemental Transmission
 system:
   abilityType: sp
   actions:
-    - _id: 2uUFRXIJ3GVOYPoj
+    2uUFRXIJ3GVOYPoj:
+      _id: 2uUFRXIJ3GVOYPoj
       actionType: spellsave
       activation:
         cost: 10
@@ -29,6 +30,7 @@ system:
         dc: 10[Base] + 5[Level] + @abilities.con.mod[Con]
         description: Will negates
         type: will
+      sort: 0
       uses:
         cost: '0'
   associations:

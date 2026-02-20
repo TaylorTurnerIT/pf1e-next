@@ -7,7 +7,8 @@ img: systems/pf1/icons/skills/weapon_42.jpg
 name: Divine Favor
 system:
   actions:
-    - _id: g5dhhktmgvaryrxg
+    g5dhhktmgvaryrxg:
+      _id: g5dhhktmgvaryrxg
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

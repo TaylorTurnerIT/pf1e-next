@@ -7,7 +7,8 @@ img: icons/magic/fire/blast-jet-stream-embers-red.webp
 name: Hellfire Ray
 system:
   actions:
-    - _id: ytraw6tasacv5pob
+    ytraw6tasacv5pob:
+      _id: ytraw6tasacv5pob
       ability:
         attack: dex
         critMult: 2
@@ -36,6 +37,7 @@ system:
         units: close
       save:
         description: none (see text)
+      sort: 0
       touch: true
   components:
     divineFocus: 3

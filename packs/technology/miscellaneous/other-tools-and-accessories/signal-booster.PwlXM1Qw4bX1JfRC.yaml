@@ -7,7 +7,8 @@ img: icons/skills/ranged/projectile-spiral-gray.webp
 name: Signal booster
 system:
   actions:
-    - _id: pmvvdq8cplqwb2cw
+    pmvvdq8cplqwb2cw:
+      _id: pmvvdq8cplqwb2cw
       activation:
         type: move
         unchained:
@@ -16,6 +17,7 @@ system:
         units: hour
         value: '1'
       name: Use
+      sort: 0
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>

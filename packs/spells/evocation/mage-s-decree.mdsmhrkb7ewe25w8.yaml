@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Mage's Decree
 system:
   actions:
-    - _id: lrl8n78u2hwrzbc4
+    lrl8n78u2hwrzbc4:
+      _id: lrl8n78u2hwrzbc4
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       range:
         units: spec
         value: up to 1 mile/level, see text
+      sort: 0
       target:
         value: see text
   components:

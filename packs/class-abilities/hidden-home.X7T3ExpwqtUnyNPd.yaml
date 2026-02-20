@@ -7,26 +7,32 @@ name: Hidden Home
 system:
   abilityType: sp
   actions:
-    - _id: rVP9SXevh85YTg6O
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      name: Change Appearance
-    - _id: dis6p9ja9gjrx1sl
+    dis6p9ja9gjrx1sl:
+      _id: dis6p9ja9gjrx1sl
       activation:
         type: special
         unchained:
           type: special
       area: 40,000 sq ft
       name: Define Territory
-    - _id: okfMTA9SZzdEC0SZ
+      sort: 100000
+    okfMTA9SZzdEC0SZ:
+      _id: okfMTA9SZzdEC0SZ
       activation:
         type: free
         unchained:
           type: free
       name: Dismiss Illusion
+      sort: 200000
+    rVP9SXevh85YTg6O:
+      _id: rVP9SXevh85YTg6O
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      name: Change Appearance
+      sort: 0
   associations:
     classes:
       - Witch

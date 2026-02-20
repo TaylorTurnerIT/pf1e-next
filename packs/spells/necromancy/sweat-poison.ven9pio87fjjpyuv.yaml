@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Sweat Poison
 system:
   actions:
-    - _id: ilm1elo53xe8wsxu
+    ilm1elo53xe8wsxu:
+      _id: ilm1elo53xe8wsxu
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

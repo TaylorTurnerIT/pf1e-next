@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/dagger-swordbreaker.PNG
 name: Swordbreaker Dagger
 system:
   actions:
-    - _id: 2gc4gbkrzh5ij8y1
+    2gc4gbkrzh5ij8y1:
+      _id: 2gc4gbkrzh5ij8y1
       ability:
         attack: _default
         critMult: 2
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Swordbreaker Dagger
   description:

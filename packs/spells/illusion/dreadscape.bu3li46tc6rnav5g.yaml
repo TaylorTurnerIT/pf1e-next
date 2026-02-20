@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Dreadscape
 system:
   actions:
-    - _id: hmpyex24c04icuhf
+    hmpyex24c04icuhf:
+      _id: hmpyex24c04icuhf
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: >-
           up to one creature/level, no two of which can be more than 30 feet

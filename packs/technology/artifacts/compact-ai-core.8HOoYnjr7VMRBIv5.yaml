@@ -7,7 +7,8 @@ img: icons/commodities/tech/bearing-steel-green.webp
 name: Compact AI Core
 system:
   actions:
-    - _id: f5xt8h70stejtl9f
+    f5xt8h70stejtl9f:
+      _id: f5xt8h70stejtl9f
       activation:
         type: move
         unchained:
@@ -16,6 +17,7 @@ system:
         units: hour
         value: '1'
       name: Activate
+      sort: 0
   artifact: true
   description:
     value: >-

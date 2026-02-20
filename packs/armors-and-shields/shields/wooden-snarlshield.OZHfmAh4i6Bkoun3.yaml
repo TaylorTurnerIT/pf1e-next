@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/armor/shield-heavy-wood.png
 name: Wooden Snarlshield
 system:
   actions:
-    - _id: T05SJ7ZCEohKivG5
+    T05SJ7ZCEohKivG5:
+      _id: T05SJ7ZCEohKivG5
       ability:
         attack: str
         critMult: 2
@@ -30,6 +31,7 @@ system:
       name: Bash
       range:
         units: melee
+      sort: 0
   armor:
     acp: 3
     material:

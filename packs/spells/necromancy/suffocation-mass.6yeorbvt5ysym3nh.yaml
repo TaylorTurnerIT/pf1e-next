@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Suffocation, Mass
 system:
   actions:
-    - _id: 3p4lo52jgqt2bdcp
+    3p4lo52jgqt2bdcp:
+      _id: 3p4lo52jgqt2bdcp
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Fortitude partial
         type: fort
+      sort: 0
       target:
         value: >-
           one living creature/2 levels (no two of which may be more than 30 feet

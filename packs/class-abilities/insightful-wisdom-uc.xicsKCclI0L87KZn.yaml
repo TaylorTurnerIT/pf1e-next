@@ -7,7 +7,8 @@ name: Insightful Wisdom (UC)
 system:
   abilityType: su
   actions:
-    - _id: fxvisjh7it5dgvg1
+    fxvisjh7it5dgvg1:
+      _id: fxvisjh7it5dgvg1
       activation:
         type: immediate
         unchained:
@@ -18,6 +19,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: one ally
       uses:

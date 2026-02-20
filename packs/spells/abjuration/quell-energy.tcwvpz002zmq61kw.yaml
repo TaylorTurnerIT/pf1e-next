@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Quell Energy
 system:
   actions:
-    - _id: atdek7ppjifhra58
+    atdek7ppjifhra58:
+      _id: atdek7ppjifhra58
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will partial
         type: will
+      sort: 0
       target:
         value: one creature
   components:

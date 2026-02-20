@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Detonate
 system:
   actions:
-    - _id: pz1d8u83fqo7tvqf
+    pz1d8u83fqo7tvqf:
+      _id: pz1d8u83fqo7tvqf
       actionType: spellsave
       activation:
         type: standard
@@ -32,6 +33,7 @@ system:
       save:
         description: Reflex half
         type: ref
+      sort: 0
   components:
     material: true
     somatic: true

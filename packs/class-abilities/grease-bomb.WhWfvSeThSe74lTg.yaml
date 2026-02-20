@@ -6,7 +6,8 @@ img: icons/magic/control/silhouette-fall-slip-prone.webp
 name: Grease Bomb
 system:
   actions:
-    - _id: 1K9ZV0LELtwDCXgU
+    1K9ZV0LELtwDCXgU:
+      _id: 1K9ZV0LELtwDCXgU
       ability:
         attack: dex
         critMult: 2
@@ -53,6 +54,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex halves splash damage
         type: ref
+      sort: 0
       splash: true
       touch: true
   associations:

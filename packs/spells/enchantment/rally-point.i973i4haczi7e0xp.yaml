@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Rally Point
 system:
   actions:
-    - _id: 2dclzjgu3evr699z
+    2dclzjgu3evr699z:
+      _id: 2dclzjgu3evr699z
       actionType: spellsave
       activation:
         type: standard
@@ -30,6 +31,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
   components:
     divineFocus: 1
     somatic: true

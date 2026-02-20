@@ -7,12 +7,14 @@ name: Counterspell Mastery
 system:
   abilityType: su
   actions:
-    - _id: p61xbpum06wvbduv
+    p61xbpum06wvbduv:
+      _id: p61xbpum06wvbduv
       activation:
         type: immediate
         unchained:
           type: reaction
       name: Use
+      sort: 0
   associations:
     classes:
       - Wizard

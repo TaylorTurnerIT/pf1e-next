@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Dungeonsight
 system:
   actions:
-    - _id: bpb9t54c7kkl09mn
+    bpb9t54c7kkl09mn:
+      _id: bpb9t54c7kkl09mn
       activation:
         type: standard
         unchained:
@@ -25,6 +26,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
   components:
     focus: true
     somatic: true

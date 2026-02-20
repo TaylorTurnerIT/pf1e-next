@@ -6,7 +6,8 @@ img: systems/pf1/icons/feats/great-cleave.jpg
 name: Great Cleave
 system:
   actions:
-    - _id: 9qJAoXcYkvy8E6Mf
+    9qJAoXcYkvy8E6Mf:
+      _id: 9qJAoXcYkvy8E6Mf
       activation:
         type: standard
         unchained:
@@ -16,6 +17,7 @@ system:
       notes:
         effect:
           - '[[-2]] penalty to your Armor Class until your next turn.'
+      sort: 0
   description:
     summary: Make an additional attack after each attack hits
     value: >-

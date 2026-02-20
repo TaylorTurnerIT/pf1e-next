@@ -7,7 +7,8 @@ img: icons/magic/nature/root-vine-entangled-humanoid.webp
 name: Thorny Entanglement
 system:
   actions:
-    - _id: lldyg4n7n9kg7737
+    lldyg4n7n9kg7737:
+      _id: lldyg4n7n9kg7737
       actionType: spellsave
       activation:
         type: standard
@@ -29,7 +30,9 @@ system:
       save:
         description: Reflex partial (see text)
         type: ref
-    - _id: yujzN7LapUkjdsGm
+      sort: 0
+    yujzN7LapUkjdsGm:
+      _id: yujzN7LapUkjdsGm
       ability:
         attack: _key
         critMult: 2
@@ -57,6 +60,7 @@ system:
       save:
         description: Reflex partial (see text)
         type: ref
+      sort: 100000
       uses:
         cost: '0'
         spellPointCost: '0'

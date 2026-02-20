@@ -7,7 +7,8 @@ img: icons/magic/unholy/strike-beam-blood-small-red-teal.webp
 name: Inflict Light Wounds
 system:
   actions:
-    - _id: k0cho4hgenwelfnk
+    k0cho4hgenwelfnk:
+      _id: k0cho4hgenwelfnk
       ability:
         attack: str
         critMult: 2
@@ -25,19 +26,18 @@ system:
               - negative
       duration:
         units: inst
-      held: 1h
       name: Harm Living
       range:
         units: touch
       save:
         description: Will half
         type: will
+      sort: 0
       target:
         value: living creature touched
-      targets:
-        limit: '1'
       touch: true
-    - _id: yhjnzM9XvQmtljKJ
+    yhjnzM9XvQmtljKJ:
+      _id: yhjnzM9XvQmtljKJ
       actionType: heal
       activation:
         type: standard
@@ -58,10 +58,9 @@ system:
       save:
         description: Will half
         type: will
+      sort: 100000
       target:
         value: undead creature touched
-      targets:
-        limit: '1'
       touch: true
   components:
     somatic: true

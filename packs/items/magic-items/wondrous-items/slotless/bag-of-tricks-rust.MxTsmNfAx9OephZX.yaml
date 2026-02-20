@@ -7,7 +7,8 @@ img: icons/containers/bags/sack-cloth-heavy-brown.webp
 name: Bag of Tricks, Rust
 system:
   actions:
-    - _id: SoUuOwqER8z2t7Ju
+    SoUuOwqER8z2t7Ju:
+      _id: SoUuOwqER8z2t7Ju
       ability:
         critMult: 2
         critRange: 20
@@ -24,6 +25,7 @@ system:
       range:
         units: ft
         value: '20'
+      sort: 0
   aura:
     school: con
   cl: 3

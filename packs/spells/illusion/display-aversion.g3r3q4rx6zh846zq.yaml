@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Display Aversion
 system:
   actions:
-    - _id: dc420xl89yb1uet2
+    dc420xl89yb1uet2:
+      _id: dc420xl89yb1uet2
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

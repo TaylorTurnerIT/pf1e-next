@@ -6,7 +6,8 @@ img: icons/creatures/magical/spirit-mischief-fire-ice-blue.webp
 name: Ectoplasmic Bomb
 system:
   actions:
-    - _id: TWrYU9gCN925d4Me
+    TWrYU9gCN925d4Me:
+      _id: TWrYU9gCN925d4Me
       ability:
         attack: dex
         critMult: 2
@@ -46,6 +47,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex halves splash damage
         type: ref
+      sort: 0
       splash: true
       touch: true
   associations:

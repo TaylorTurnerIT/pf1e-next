@@ -7,13 +7,15 @@ name: Eldritch Conduit
 system:
   abilityType: su
   actions:
-    - _id: g4n1sKx9RUskKEdO
+    g4n1sKx9RUskKEdO:
+      _id: g4n1sKx9RUskKEdO
       activation:
         type: full
         unchained:
           cost: 3
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Rogue

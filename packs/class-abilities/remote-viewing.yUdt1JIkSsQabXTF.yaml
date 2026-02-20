@@ -7,7 +7,8 @@ name: Remote Viewing
 system:
   abilityType: sp
   actions:
-    - _id: awaxyi2kam5mxvll
+    awaxyi2kam5mxvll:
+      _id: awaxyi2kam5mxvll
       activation:
         type: standard
         unchained:
@@ -30,6 +31,7 @@ system:
         units: round
         value: '1'
       name: Use
+      sort: 0
   associations:
     classes:
       - Cleric

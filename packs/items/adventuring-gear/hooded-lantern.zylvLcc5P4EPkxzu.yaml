@@ -7,7 +7,8 @@ img: icons/sundries/lights/lantern-iron-lit-yellow.webp
 name: Hooded lantern
 system:
   actions:
-    - _id: HsXl5Ig937c6CH0e
+    HsXl5Ig937c6CH0e:
+      _id: HsXl5Ig937c6CH0e
       activation:
         type: special
         unchained:
@@ -16,13 +17,16 @@ system:
         units: hour
         value: '6'
       name: Ignite
+      sort: 0
       tag: ignite
-    - _id: QM380aRjIlmNrxw9
+    QM380aRjIlmNrxw9:
+      _id: QM380aRjIlmNrxw9
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Extinguish
+      sort: 100000
       tag: extinguish
   description:
     value: >-

@@ -7,7 +7,8 @@ img: icons/magic/water/projectiles-ice-explosion.webp
 name: Cone of Cold
 system:
   actions:
-    - _id: 757xeokjecpvvyhz
+    757xeokjecpvvyhz:
+      _id: 757xeokjecpvvyhz
       actionType: spellsave
       activation:
         type: standard
@@ -36,6 +37,7 @@ system:
       save:
         description: Reflex half
         type: ref
+      sort: 0
   components:
     material: true
     somatic: true

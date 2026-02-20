@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Searching Shadows
 system:
   actions:
-    - _id: ms0ergzvc8mt6ptl
+    ms0ergzvc8mt6ptl:
+      _id: ms0ergzvc8mt6ptl
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
       save:
         description: Reflex partial
         type: ref
+      sort: 0
   components:
     somatic: true
     verbal: true

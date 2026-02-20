@@ -211,7 +211,8 @@ items:
     system:
       abilityType: su
       actions:
-        - _id: 1f2894xiyq8pweq5
+        1f2894xiyq8pweq5:
+          _id: 1f2894xiyq8pweq5
           actionType: heal
           activation:
             type: standard
@@ -232,61 +233,11 @@ items:
           range:
             units: ft
             value: '30'
+          sort: 0
           target:
             value: self; affects living
-        - _id: iPtvZlT6WRM4tLO4
-          actionType: save
-          activation:
-            type: standard
-            unchained:
-              cost: 2
-              type: action
-          damage:
-            parts:
-              - formula: (ceil(@class.unlevel / 2))d6
-                types:
-                  - positive
-          duration:
-            units: inst
-          img: icons/magic/death/projectile-skull-fire-orange.webp
-          measureTemplate:
-            size: '30'
-            type: circle
-          name: Positive - Harm undead
-          range:
-            units: ft
-            value: '30'
-          save:
-            dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
-            description: Will halves damage
-            type: will
-          target:
-            value: Undead
-        - _id: eUIoqEbx1rQqZbaG
-          actionType: heal
-          activation:
-            type: standard
-            unchained:
-              cost: 2
-              type: action
-          damage:
-            parts:
-              - formula: (ceil(@class.unlevel / 2))d6
-                types:
-                  - negative
-          duration:
-            units: inst
-          img: icons/magic/death/undead-skeleton-fire-green.webp
-          measureTemplate:
-            size: '30'
-            type: circle
-          name: Negative - Heal undead
-          range:
-            units: ft
-            value: '30'
-          target:
-            value: Undead
-        - _id: 3SRwcyD8hdoyiFe4
+        3SRwcyD8hdoyiFe4:
+          _id: 3SRwcyD8hdoyiFe4
           actionType: save
           activation:
             type: standard
@@ -312,6 +263,63 @@ items:
             dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
             description: Will halves damage
             type: will
+          sort: 300000
+          target:
+            value: Undead
+        eUIoqEbx1rQqZbaG:
+          _id: eUIoqEbx1rQqZbaG
+          actionType: heal
+          activation:
+            type: standard
+            unchained:
+              cost: 2
+              type: action
+          damage:
+            parts:
+              - formula: (ceil(@class.unlevel / 2))d6
+                types:
+                  - negative
+          duration:
+            units: inst
+          img: icons/magic/death/undead-skeleton-fire-green.webp
+          measureTemplate:
+            size: '30'
+            type: circle
+          name: Negative - Heal undead
+          range:
+            units: ft
+            value: '30'
+          sort: 200000
+          target:
+            value: Undead
+        iPtvZlT6WRM4tLO4:
+          _id: iPtvZlT6WRM4tLO4
+          actionType: save
+          activation:
+            type: standard
+            unchained:
+              cost: 2
+              type: action
+          damage:
+            parts:
+              - formula: (ceil(@class.unlevel / 2))d6
+                types:
+                  - positive
+          duration:
+            units: inst
+          img: icons/magic/death/projectile-skull-fire-orange.webp
+          measureTemplate:
+            size: '30'
+            type: circle
+          name: Positive - Harm undead
+          range:
+            units: ft
+            value: '30'
+          save:
+            dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
+            description: Will halves damage
+            type: will
+          sort: 100000
           target:
             value: Undead
       associations:
@@ -555,7 +563,33 @@ items:
     name: Shortspear
     system:
       actions:
-        - _id: zm0hgspvrs1pzl9h
+        hJ2VecOQMqls0xFH:
+          _id: hJ2VecOQMqls0xFH
+          ability:
+            attack: _default
+            critMult: 2
+            critRange: 20
+            damage: str
+          actionType: twak
+          activation:
+            type: attack
+            unchained:
+              type: attack
+          damage:
+            parts:
+              - formula: sizeRoll(1, 6, @size)
+                types:
+                  - piercing
+          duration:
+            units: inst
+          name: Throw
+          range:
+            maxIncrements: 5
+            units: ft
+            value: '20'
+          sort: 100000
+        zm0hgspvrs1pzl9h:
+          _id: zm0hgspvrs1pzl9h
           ability:
             attack: _default
             critMult: 2
@@ -579,31 +613,9 @@ items:
           range:
             units: melee
             value: '20'
+          sort: 0
           uses:
             cost: '0'
-        - _id: hJ2VecOQMqls0xFH
-          ability:
-            attack: _default
-            critMult: 2
-            critRange: 20
-            damage: str
-          actionType: twak
-          activation:
-            type: attack
-            unchained:
-              type: attack
-          damage:
-            parts:
-              - formula: sizeRoll(1, 6, @size)
-                types:
-                  - piercing
-          duration:
-            units: inst
-          name: Throw
-          range:
-            maxIncrements: 5
-            units: ft
-            value: '20'
       baseTypes:
         - Shortspear
       description:
@@ -645,7 +657,33 @@ items:
     name: Shortspear
     system:
       actions:
-        - _id: m2g50ytX22AbaLZS
+        j0bgNmU0rv74l2tt:
+          _id: j0bgNmU0rv74l2tt
+          ability:
+            attack: dex
+            critMult: 2
+            critRange: 20
+            damage: str
+          actionType: twak
+          activation:
+            type: attack
+            unchained:
+              type: attack
+          damage:
+            parts:
+              - formula: sizeRoll(1, 6, @size)
+                types:
+                  - piercing
+          duration:
+            units: inst
+          name: Throw
+          range:
+            maxIncrements: 5
+            units: ft
+            value: '20'
+          sort: 100000
+        m2g50ytX22AbaLZS:
+          _id: m2g50ytX22AbaLZS
           ability:
             attack: str
             critMult: 2
@@ -669,31 +707,9 @@ items:
           range:
             units: melee
             value: '20'
+          sort: 0
           uses:
             cost: '0'
-        - _id: j0bgNmU0rv74l2tt
-          ability:
-            attack: dex
-            critMult: 2
-            critRange: 20
-            damage: str
-          actionType: twak
-          activation:
-            type: attack
-            unchained:
-              type: attack
-          damage:
-            parts:
-              - formula: sizeRoll(1, 6, @size)
-                types:
-                  - piercing
-          duration:
-            units: inst
-          name: Throw
-          range:
-            maxIncrements: 5
-            units: ft
-            value: '20'
       baseTypes:
         - Shortspear
       proficient: true
@@ -869,12 +885,14 @@ items:
     name: Healer's Kit
     system:
       actions:
-        - _id: 5NJDROOUPpWlCn1N
+        5NJDROOUPpWlCn1N:
+          _id: 5NJDROOUPpWlCn1N
           activation:
             type: hour
             unchained:
               type: hour
           name: Treat Deadly Wounds
+          sort: 0
           uses:
             cost: '2'
       changes:
@@ -912,7 +930,8 @@ items:
     name: Scroll of Protection from Chaos
     system:
       actions:
-        - _id: epa2ugaj9gaf4qfn
+        epa2ugaj9gaf4qfn:
+          _id: epa2ugaj9gaf4qfn
           actionType: spellsave
           activation:
             type: standard
@@ -931,6 +950,7 @@ items:
             description: Will negates
             harmless: true
             type: will
+          sort: 0
           target:
             value: creature touched
       aura:
@@ -981,7 +1001,8 @@ items:
     name: Scroll of Sanctuary
     system:
       actions:
-        - _id: f0uosjm0f9lb3mmd
+        f0uosjm0f9lb3mmd:
+          _id: f0uosjm0f9lb3mmd
           actionType: spellsave
           activation:
             type: standard
@@ -998,6 +1019,7 @@ items:
             dc: 10 + 1[Spell Level] + 0[Spellcasting Ability]
             description: Will negates
             type: will
+          sort: 0
           target:
             value: creature touched
       aura:
@@ -1117,7 +1139,8 @@ items:
     system:
       abilityType: sp
       actions:
-        - _id: mo2m6jucoq4xz3uh
+        mo2m6jucoq4xz3uh:
+          _id: mo2m6jucoq4xz3uh
           actionType: heal
           activation:
             type: standard
@@ -1134,6 +1157,7 @@ items:
           name: Use
           range:
             units: touch
+          sort: 0
           target:
             value: creature touched
           touch: true
@@ -1238,7 +1262,8 @@ items:
     system:
       abilityType: sp
       actions:
-        - _id: viyvdnyxrxige8js
+        viyvdnyxrxige8js:
+          _id: viyvdnyxrxige8js
           ability:
             critMult: 2
             critRange: 20
@@ -1254,6 +1279,7 @@ items:
           name: Use
           range:
             units: touch
+          sort: 0
           target:
             value: creature touched
           touch: true
@@ -1291,7 +1317,8 @@ items:
     name: Bless
     system:
       actions:
-        - _id: f1mjszoarng3iehw
+        f1mjszoarng3iehw:
+          _id: f1mjszoarng3iehw
           activation:
             type: standard
             unchained:
@@ -1310,6 +1337,7 @@ items:
           range:
             units: ft
             value: '50'
+          sort: 0
       components:
         divineFocus: 1
         somatic: true
@@ -1358,7 +1386,8 @@ items:
     name: Command
     system:
       actions:
-        - _id: 7wq7o3eac6ooz8gf
+        7wq7o3eac6ooz8gf:
+          _id: 7wq7o3eac6ooz8gf
           actionType: spellsave
           activation:
             type: standard
@@ -1374,6 +1403,7 @@ items:
           save:
             description: Will negates
             type: will
+          sort: 0
           target:
             value: one living creature
       components:
@@ -1438,7 +1468,8 @@ items:
     name: Cure Light Wounds
     system:
       actions:
-        - _id: 9p8s460qd2jgearg
+        9p8s460qd2jgearg:
+          _id: 9p8s460qd2jgearg
           actionType: heal
           activation:
             type: standard
@@ -1459,10 +1490,12 @@ items:
             description: Will half; see text
             harmless: true
             type: will
+          sort: 0
           target:
             value: living creature touched
           touch: true
-        - _id: itHfD2oUI9RzRn6D
+        itHfD2oUI9RzRn6D:
+          _id: itHfD2oUI9RzRn6D
           ability:
             attack: str
             critMult: 2
@@ -1488,6 +1521,7 @@ items:
             description: Will half; see text
             harmless: true
             type: will
+          sort: 100000
           target:
             value: undead creature touched
           touch: true
@@ -1545,7 +1579,8 @@ items:
     name: Guidance
     system:
       actions:
-        - _id: dhqbeeasitjcmmyn
+        dhqbeeasitjcmmyn:
+          _id: dhqbeeasitjcmmyn
           actionType: spellsave
           activation:
             type: standard
@@ -1562,6 +1597,7 @@ items:
             description: Will negates
             harmless: true
             type: will
+          sort: 0
           target:
             value: creature touched
       components:
@@ -1610,7 +1646,8 @@ items:
     name: Resistance
     system:
       actions:
-        - _id: 5ufh87xg8fh8h377
+        5ufh87xg8fh8h377:
+          _id: 5ufh87xg8fh8h377
           actionType: spellsave
           activation:
             type: standard
@@ -1627,6 +1664,7 @@ items:
             description: Will negates
             harmless: true
             type: will
+          sort: 0
           target:
             value: creature touched
       components:
@@ -1685,7 +1723,8 @@ items:
     name: Virtue
     system:
       actions:
-        - _id: 9c883op3rlkxixnb
+        9c883op3rlkxixnb:
+          _id: 9c883op3rlkxixnb
           activation:
             type: standard
             unchained:
@@ -1697,6 +1736,7 @@ items:
           name: Use
           range:
             units: touch
+          sort: 0
           target:
             value: creature touched
       components:

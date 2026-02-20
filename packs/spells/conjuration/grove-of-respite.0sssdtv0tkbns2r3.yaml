@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Grove of Respite
 system:
   actions:
-    - _id: mldqa26awhg9urdu
+    mldqa26awhg9urdu:
+      _id: mldqa26awhg9urdu
       activation:
         cost: 10
         type: minute
@@ -22,6 +23,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     divineFocus: 2
     material: true

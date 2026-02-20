@@ -7,7 +7,8 @@ name: Elemental Form (SHA) (Earth)
 system:
   abilityType: su
   actions:
-    - _id: adx24e0ozpr7pe0q
+    adx24e0ozpr7pe0q:
+      _id: adx24e0ozpr7pe0q
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

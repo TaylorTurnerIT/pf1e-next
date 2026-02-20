@@ -7,12 +7,14 @@ name: Force of Habit
 system:
   abilityType: su
   actions:
-    - _id: ifwn87sibdx1x5ns
+    ifwn87sibdx1x5ns:
+      _id: ifwn87sibdx1x5ns
       activation:
         type: special
         unchained:
           type: special
       name: Use
+      sort: 0
   associations:
     classes:
       - Psychic

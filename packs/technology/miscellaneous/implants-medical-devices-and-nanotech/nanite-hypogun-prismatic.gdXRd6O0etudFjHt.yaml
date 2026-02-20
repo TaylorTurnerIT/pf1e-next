@@ -7,25 +7,8 @@ img: icons/magic/life/cross-explosion-burst-green.webp
 name: Nanite hypogun (prismatic)
 system:
   actions:
-    - _id: htuucm1470p64bjk
-      actionType: heal
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      damage:
-        parts:
-          - formula: 9d8+17
-      duration:
-        units: inst
-      name: Primary Effect
-      range:
-        units: touch
-      target:
-        value: one living creature
-      touch: true
-    - _id: aqYo12suDfNHDgAB
+    aqYo12suDfNHDgAB:
+      _id: aqYo12suDfNHDgAB
       actionType: heal
       activation:
         type: standard
@@ -51,11 +34,32 @@ system:
             who has been turned into an undead creature and then destroyed.
       range:
         units: touch
+      sort: 100000
       target:
         value: one living creature
       touch: true
       uses:
         cost: '5'
+    htuucm1470p64bjk:
+      _id: htuucm1470p64bjk
+      actionType: heal
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      damage:
+        parts:
+          - formula: 9d8+17
+      duration:
+        units: inst
+      name: Primary Effect
+      range:
+        units: touch
+      sort: 0
+      target:
+        value: one living creature
+      touch: true
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>

@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Echolocation
 system:
   actions:
-    - _id: 39gtw9ygdj843fsy
+    39gtw9ygdj843fsy:
+      _id: 39gtw9ygdj843fsy
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

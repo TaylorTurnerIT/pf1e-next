@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Interrogation
 system:
   actions:
-    - _id: zjbaijet2fguxu0i
+    zjbaijet2fguxu0i:
+      _id: zjbaijet2fguxu0i
       actionType: spellsave
       activation:
         type: round
@@ -23,6 +24,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: living creature touched
   components:

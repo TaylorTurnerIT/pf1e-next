@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Ardor's Onslaught
 system:
   actions:
-    - _id: 1w0m15sxoe49i2m6
+    1w0m15sxoe49i2m6:
+      _id: 1w0m15sxoe49i2m6
       actionType: spellsave
       activation:
         type: standard
@@ -28,6 +29,7 @@ system:
       save:
         description: Will partial, see text
         type: will
+      sort: 0
   components:
     somatic: true
     verbal: true

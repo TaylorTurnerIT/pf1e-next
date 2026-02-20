@@ -7,12 +7,14 @@ name: Arrest the Flow
 system:
   abilityType: su
   actions:
-    - _id: ulxzl7qzksn03ybq
+    ulxzl7qzksn03ybq:
+      _id: ulxzl7qzksn03ybq
       activation:
         type: immediate
         unchained:
           type: reaction
       name: Use
+      sort: 0
   associations:
     classes:
       - Sorcerer

@@ -6,12 +6,14 @@ img: systems/pf1/icons/races/ifrit.png
 name: Scorching Weapons
 system:
   actions:
-    - _id: gHTc6agb5JndyRXV
+    gHTc6agb5JndyRXV:
+      _id: gHTc6agb5JndyRXV
       activation:
         type: swift
         unchained:
           type: action
       name: Use
+      sort: 0
       target:
         value: Up to two held manufactured metallic weapons
   contextNotes:

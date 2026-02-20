@@ -7,7 +7,8 @@ name: Binding Ties
 system:
   abilityType: su
   actions:
-    - _id: 2ix22ey0rd4qh4lu
+    2ix22ey0rd4qh4lu:
+      _id: 2ix22ey0rd4qh4lu
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
   associations:

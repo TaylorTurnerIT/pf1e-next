@@ -7,7 +7,8 @@ name: Guarded Hearth
 system:
   abilityType: su
   actions:
-    - _id: s1qirxkp3ido4h2e
+    s1qirxkp3ido4h2e:
+      _id: s1qirxkp3ido4h2e
       activation:
         cost: 10
         type: minute
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: seeText
+      sort: 0
       target:
         value: area
   associations:

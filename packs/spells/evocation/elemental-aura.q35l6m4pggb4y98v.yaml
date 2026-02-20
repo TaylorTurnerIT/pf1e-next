@@ -7,7 +7,8 @@ img: icons/magic/symbols/elements-air-earth-fire-water.webp
 name: Elemental Aura
 system:
   actions:
-    - _id: czbva0yu5r4vlwmp
+    czbva0yu5r4vlwmp:
+      _id: czbva0yu5r4vlwmp
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Reflex half; see text
         type: ref
+      sort: 0
       target:
         value: you
   components:

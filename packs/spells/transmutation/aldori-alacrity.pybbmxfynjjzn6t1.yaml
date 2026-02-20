@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Aldori Alacrity
 system:
   actions:
-    - _id: 97kci17z14gpsi93
+    97kci17z14gpsi93:
+      _id: 97kci17z14gpsi93
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

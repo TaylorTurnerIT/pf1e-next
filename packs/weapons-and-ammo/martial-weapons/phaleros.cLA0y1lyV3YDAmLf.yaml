@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/javelin.PNG
 name: Phaleros
 system:
   actions:
-    - _id: zujn4vrse49go4s2
+    zujn4vrse49go4s2:
+      _id: zujn4vrse49go4s2
       ability:
         attack: _default
         critMult: 2
@@ -31,6 +32,7 @@ system:
         maxIncrements: 5
         units: ft
         value: '20'
+      sort: 0
   baseTypes:
     - Phaleros
   description:

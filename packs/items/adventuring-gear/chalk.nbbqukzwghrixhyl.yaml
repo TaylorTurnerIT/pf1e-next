@@ -7,12 +7,14 @@ img: systems/pf1/icons/items/inventory/brush-bowl.jpg
 name: Chalk
 system:
   actions:
-    - _id: 8uuJkzDw0m8gjycv
+    8uuJkzDw0m8gjycv:
+      _id: 8uuJkzDw0m8gjycv
       activation:
         type: move
         unchained:
           type: action
       name: Use
+      sort: 0
   description:
     value: >-
       <p>This fat piece of white chalk easily marks wood, metal, or stone. You

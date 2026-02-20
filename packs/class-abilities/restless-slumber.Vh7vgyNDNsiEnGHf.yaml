@@ -7,19 +7,8 @@ name: Restless Slumber
 system:
   abilityType: su
   actions:
-    - _id: v6jqj1e0m4vtlmw3
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      name: Use
-      range:
-        units: ft
-        value: '30'
-      target:
-        value: one creature
-    - _id: 7nge3hJ0U0wb1lb7
+    7nge3hJ0U0wb1lb7:
+      _id: 7nge3hJ0U0wb1lb7
       activation:
         type: nonaction
         unchained:
@@ -30,6 +19,21 @@ system:
             types:
               - untyped
       name: Violent Sleep
+      sort: 100000
+    v6jqj1e0m4vtlmw3:
+      _id: v6jqj1e0m4vtlmw3
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      name: Use
+      range:
+        units: ft
+        value: '30'
+      sort: 0
+      target:
+        value: one creature
   associations:
     classes:
       - Witch

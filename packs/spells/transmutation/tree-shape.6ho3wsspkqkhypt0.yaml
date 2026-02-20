@@ -7,7 +7,8 @@ img: icons/magic/nature/tree-elm-roots-brown.webp
 name: Tree Shape
 system:
   actions:
-    - _id: 9gykvkg79unlxqmr
+    9gykvkg79unlxqmr:
+      _id: 9gykvkg79unlxqmr
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

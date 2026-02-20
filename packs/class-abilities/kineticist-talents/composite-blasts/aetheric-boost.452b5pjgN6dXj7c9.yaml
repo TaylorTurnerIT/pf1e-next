@@ -8,7 +8,40 @@ name: Aetheric Boost
 system:
   abilityType: sp
   actions:
-    - _id: EOQYpvXaVbwJVWyR
+    51k4Qp85UtSOzhcL:
+      _id: 51k4Qp85UtSOzhcL
+      ability:
+        attack: dex
+        critMult: 2
+        critRange: 20
+        damage: con
+        damageMult: 1
+      actionType: rsak
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      attackBonus: >-
+        (min(@resources.burn.value, floor(@class.unlevel / 3)))[Elemental
+        Overflow]
+      damage:
+        parts:
+          - formula: >-
+              (ceil(@class.unlevel / 2))d6 + (ceil(@class.unlevel / 2))[Level
+              Bonus] + (min(@resources.burn.value, floor(@class.unlevel / 3)) *
+              2)[Elemental Overflow] + (ceil(@class.unlevel / 2))[Aether Boost]
+      duration:
+        units: inst
+      name: Physical Simple Blast
+      range:
+        units: ft
+        value: '30'
+      sort: 100000
+      uses:
+        cost: '2'
+    EOQYpvXaVbwJVWyR:
+      _id: EOQYpvXaVbwJVWyR
       ability:
         attack: dex
         critMult: 2
@@ -41,10 +74,12 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       touch: true
       uses:
         cost: '2'
-    - _id: 51k4Qp85UtSOzhcL
+    OdVRRgyI3w4BsAyM:
+      _id: OdVRRgyI3w4BsAyM
       ability:
         attack: dex
         critMult: 2
@@ -63,18 +98,21 @@ system:
       damage:
         parts:
           - formula: >-
-              (ceil(@class.unlevel / 2))d6 + (ceil(@class.unlevel / 2))[Level
-              Bonus] + (min(@resources.burn.value, floor(@class.unlevel / 3)) *
-              2)[Elemental Overflow] + (ceil(@class.unlevel / 2))[Aether Boost]
+              (ceil(@class.unlevel / 2) * 2)d6 + (ceil(@class.unlevel / 2) *
+              2)[Level Bonus] + (min(@resources.burn.value, floor(@class.unlevel
+              / 3)) * 2)[Elemental Overflow] + (ceil(@class.unlevel / 2))[Aether
+              Boost]
       duration:
         units: inst
-      name: Physical Simple Blast
+      name: Physical Composite Blast
       range:
         units: ft
         value: '30'
+      sort: 300000
       uses:
-        cost: '2'
-    - _id: l0gsbvKjvNe4CdYo
+        cost: '3'
+    l0gsbvKjvNe4CdYo:
+      _id: l0gsbvKjvNe4CdYo
       ability:
         attack: dex
         critMult: 2
@@ -107,38 +145,8 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 200000
       touch: true
-      uses:
-        cost: '3'
-    - _id: OdVRRgyI3w4BsAyM
-      ability:
-        attack: dex
-        critMult: 2
-        critRange: 20
-        damage: con
-        damageMult: 1
-      actionType: rsak
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      attackBonus: >-
-        (min(@resources.burn.value, floor(@class.unlevel / 3)))[Elemental
-        Overflow]
-      damage:
-        parts:
-          - formula: >-
-              (ceil(@class.unlevel / 2) * 2)d6 + (ceil(@class.unlevel / 2) *
-              2)[Level Bonus] + (min(@resources.burn.value, floor(@class.unlevel
-              / 3)) * 2)[Elemental Overflow] + (ceil(@class.unlevel / 2))[Aether
-              Boost]
-      duration:
-        units: inst
-      name: Physical Composite Blast
-      range:
-        units: ft
-        value: '30'
       uses:
         cost: '3'
   associations:

@@ -7,7 +7,21 @@ img: icons/weapons/sickles/scythe-bone-green-fire.webp
 name: Reaver's Scythe
 system:
   actions:
-    - _id: c067qqd7r9b7lti3
+    3lJQ7NzTNvD1RgJB:
+      _id: 3lJQ7NzTNvD1RgJB
+      actionType: save
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Slay Save
+      save:
+        dc: '14'
+        description: Will negates
+        type: will
+      sort: 100000
+    c067qqd7r9b7lti3:
+      _id: c067qqd7r9b7lti3
       ability:
         attack: _default
         critMult: 4
@@ -43,17 +57,7 @@ system:
       range:
         units: melee
         value: '0'
-    - _id: 3lJQ7NzTNvD1RgJB
-      actionType: save
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      name: Slay Save
-      save:
-        dc: '14'
-        description: Will negates
-        type: will
+      sort: 0
   aura:
     school: nec
   baseTypes:

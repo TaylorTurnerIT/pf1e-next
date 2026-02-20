@@ -7,7 +7,8 @@ name: Holy Water Jet
 system:
   abilityType: su
   actions:
-    - _id: zn845xlfcuu8kvnk
+    zn845xlfcuu8kvnk:
+      _id: zn845xlfcuu8kvnk
       actionType: spellsave
       activation:
         type: standard
@@ -29,6 +30,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex half
         type: ref
+      sort: 0
       target:
         value: 30-ft. line
   associations:

@@ -7,7 +7,8 @@ name: Shrapnel Burst
 system:
   abilityType: su
   actions:
-    - _id: uBMB2go8SycYBNBt
+    uBMB2go8SycYBNBt:
+      _id: uBMB2go8SycYBNBt
       actionType: save
       activation:
         type: swift
@@ -27,6 +28,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex half
         type: ref
+      sort: 0
       target:
         value: All creatures in radius
   associations:

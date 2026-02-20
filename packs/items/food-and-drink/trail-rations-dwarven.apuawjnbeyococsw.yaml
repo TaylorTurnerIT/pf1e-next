@@ -7,12 +7,14 @@ img: systems/pf1/icons/items/inventory/meat.jpg
 name: Trail Rations, Dwarven
 system:
   actions:
-    - _id: R2Lm0HtISToQsOs9
+    R2Lm0HtISToQsOs9:
+      _id: R2Lm0HtISToQsOs9
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Use
+      sort: 0
   description:
     value: >-
       <p>Dwarven trail rations consist of smoked sausages and salted meat,

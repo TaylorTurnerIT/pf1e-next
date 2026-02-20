@@ -7,7 +7,8 @@ name: Splintered Spear
 system:
   abilityType: su
   actions:
-    - _id: Y1CjNXQuM5YsWl9u
+    Y1CjNXQuM5YsWl9u:
+      _id: Y1CjNXQuM5YsWl9u
       ability:
         attack: int
         critMult: 2
@@ -35,6 +36,7 @@ system:
       range:
         units: ft
         value: '100'
+      sort: 0
   associations:
     classes:
       - Wizard

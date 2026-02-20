@@ -7,7 +7,8 @@ name: Flurry of Blows (UC)
 system:
   abilityType: ex
   actions:
-    - _id: ayzdgxjqnttq48zt
+    ayzdgxjqnttq48zt:
+      _id: ayzdgxjqnttq48zt
       ability:
         attack: _default
         critMult: 2
@@ -33,6 +34,7 @@ system:
       name: Use
       range:
         units: melee
+      sort: 0
       uses:
         cost: '0'
   associations:

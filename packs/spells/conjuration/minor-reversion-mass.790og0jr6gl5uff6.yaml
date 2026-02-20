@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Minor Reversion, Mass
 system:
   actions:
-    - _id: 0xzmdpn8yao34r0f
+    0xzmdpn8yao34r0f:
+      _id: 0xzmdpn8yao34r0f
       actionType: heal
       activation:
         cost: 30
@@ -24,6 +25,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: one creature/level, no two of which can be more than 30 ft. apart
   components:

@@ -7,7 +7,8 @@ name: Battlefield Clarity
 system:
   abilityType: ex
   actions:
-    - _id: abaea0shcyb3oki4
+    abaea0shcyb3oki4:
+      _id: abaea0shcyb3oki4
       activation:
         type: immediate
         unchained:
@@ -17,6 +18,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Steal Voice
 system:
   actions:
-    - _id: r2c1nd4npnsd0z36
+    r2c1nd4npnsd0z36:
+      _id: r2c1nd4npnsd0z36
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: one creature
   components:

@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Hobble
 system:
   actions:
-    - _id: 2sfjnq5j8swpi7c7
+    2sfjnq5j8swpi7c7:
+      _id: 2sfjnq5j8swpi7c7
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: one creature/level, no two of which can be more than 20 feet apart
   components:

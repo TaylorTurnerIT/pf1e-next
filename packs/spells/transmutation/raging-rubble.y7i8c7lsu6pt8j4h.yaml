@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Raging Rubble
 system:
   actions:
-    - _id: eceog3xfzj5po1tq
+    eceog3xfzj5po1tq:
+      _id: eceog3xfzj5po1tq
       activation:
         type: round
         unchained:
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     divineFocus: 1
     somatic: true

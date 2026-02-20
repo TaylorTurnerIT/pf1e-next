@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Contact High
 system:
   actions:
-    - _id: 2eo8jwhximipyc6v
+    2eo8jwhximipyc6v:
+      _id: 2eo8jwhximipyc6v
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: living creatures touched (up to one per level)
   components:

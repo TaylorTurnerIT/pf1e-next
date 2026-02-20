@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Shining Cord
 system:
   actions:
-    - _id: 5s4r2o9bzfcyctrc
+    5s4r2o9bzfcyctrc:
+      _id: 5s4r2o9bzfcyctrc
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Fortitude partial (see below)
         type: fort
+      sort: 0
       target:
         value: 1 creature
   components:

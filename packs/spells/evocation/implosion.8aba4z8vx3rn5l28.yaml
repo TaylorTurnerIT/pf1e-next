@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Implosion
 system:
   actions:
-    - _id: 9e3tnom0uecsc8v0
+    9e3tnom0uecsc8v0:
+      _id: 9e3tnom0uecsc8v0
       actionType: spellsave
       activation:
         type: standard
@@ -24,10 +25,9 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: one corporeal creature/round
-      targets:
-        limit: '1'
   components:
     somatic: true
     verbal: true

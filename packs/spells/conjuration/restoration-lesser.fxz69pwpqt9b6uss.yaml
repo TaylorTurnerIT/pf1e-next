@@ -7,7 +7,8 @@ img: systems/pf1/icons/spells/heal-jade-1.jpg
 name: Restoration, Lesser
 system:
   actions:
-    - _id: rzw52a8drm089bak
+    rzw52a8drm089bak:
+      _id: rzw52a8drm089bak
       actionType: heal
       activation:
         cost: 3
@@ -29,10 +30,9 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature touched
-      targets:
-        limit: '1'
   components:
     somatic: true
     verbal: true

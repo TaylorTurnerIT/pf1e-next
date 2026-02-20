@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Incorporeal Chains
 system:
   actions:
-    - _id: xe0quxzvemlq5jmo
+    xe0quxzvemlq5jmo:
+      _id: xe0quxzvemlq5jmo
       ability:
         attack: int
         critMult: 2
@@ -34,6 +35,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: >-
           one incorporeal creature/level, no two of which can be more than 30

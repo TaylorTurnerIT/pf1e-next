@@ -7,7 +7,8 @@ name: Pain is Power
 system:
   abilityType: su
   actions:
-    - _id: 5imu7eb8tn43ydwa
+    5imu7eb8tn43ydwa:
+      _id: 5imu7eb8tn43ydwa
       activation:
         type: free
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

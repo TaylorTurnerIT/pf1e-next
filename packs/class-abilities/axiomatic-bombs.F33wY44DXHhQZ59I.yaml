@@ -6,7 +6,27 @@ img: icons/skills/targeting/target-glowing-yellow.webp
 name: Axiomatic Bombs
 system:
   actions:
-    - _id: i1kDgxOUHXRmv1QJ
+    Z2PplUCIYiYMcrdh:
+      _id: Z2PplUCIYiYMcrdh
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      duration:
+        units: round
+        value: '1'
+      name: Staggered effect
+      save:
+        dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
+        description: Fortitude negates
+        type: fort
+      sort: 100000
+      target:
+        value: Chaotic creatures hit directly
+      uses:
+        cost: '0'
+    i1kDgxOUHXRmv1QJ:
+      _id: i1kDgxOUHXRmv1QJ
       ability:
         attack: dex
         critMult: 2
@@ -49,27 +69,11 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex halves splash damage
         type: ref
+      sort: 0
       splash: true
       target:
         value: Chaotic or neutral aligned creatures
       touch: true
-    - _id: Z2PplUCIYiYMcrdh
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      duration:
-        units: round
-        value: '1'
-      name: Staggered effect
-      save:
-        dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
-        description: Fortitude negates
-        type: fort
-      target:
-        value: Chaotic creatures hit directly
-      uses:
-        cost: '0'
   associations:
     classes:
       - Alchemist

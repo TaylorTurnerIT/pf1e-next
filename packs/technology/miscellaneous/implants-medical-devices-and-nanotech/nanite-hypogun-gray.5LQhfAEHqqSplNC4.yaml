@@ -7,7 +7,8 @@ img: icons/magic/life/cross-explosion-burst-green.webp
 name: Nanite hypogun (gray)
 system:
   actions:
-    - _id: 00uu50bex3burnr5
+    00uu50bex3burnr5:
+      _id: 00uu50bex3burnr5
       actionType: heal
       activation:
         type: standard
@@ -22,10 +23,12 @@ system:
       name: Primary Effect
       range:
         units: touch
+      sort: 0
       target:
         value: one living creature
       touch: true
-    - _id: 6tqbJyrxrXtX8bX3
+    6tqbJyrxrXtX8bX3:
+      _id: 6tqbJyrxrXtX8bX3
       actionType: heal
       activation:
         type: standard
@@ -61,6 +64,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 100000
       target:
         value: one living creature
       touch: true

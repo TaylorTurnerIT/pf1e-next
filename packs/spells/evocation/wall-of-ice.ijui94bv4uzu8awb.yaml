@@ -7,7 +7,8 @@ img: icons/magic/water/barrier-ice-crystal-wall-jagged.webp
 name: Wall of Ice
 system:
   actions:
-    - _id: 0f5j9r7dau37izhg
+    0f5j9r7dau37izhg:
+      _id: 0f5j9r7dau37izhg
       actionType: spellsave
       activation:
         type: standard
@@ -26,6 +27,7 @@ system:
       save:
         description: Reflex negates; see text
         type: ref
+      sort: 0
   components:
     material: true
     somatic: true

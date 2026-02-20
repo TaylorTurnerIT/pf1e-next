@@ -7,13 +7,15 @@ name: Spell Kenning
 system:
   abilityType: su
   actions:
-    - _id: 1p6bknrqar6tyj5i
+    1p6bknrqar6tyj5i:
+      _id: 1p6bknrqar6tyj5i
       activation:
         type: round
         unchained:
           cost: 3
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Skald

@@ -7,7 +7,8 @@ img: icons/weapons/guns/gun-wood.webp
 name: Blunderbuss
 system:
   actions:
-    - _id: jph5llro47mqoq8c
+    jph5llro47mqoq8c:
+      _id: jph5llro47mqoq8c
       ability:
         attack: _default
         critMult: 2
@@ -34,6 +35,7 @@ system:
         maxIncrements: 10
         units: ft
         value: '10'
+      sort: 0
   ammo:
     capacity: 1
     explode: 10

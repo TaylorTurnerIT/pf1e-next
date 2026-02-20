@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Intensify Psyche
 system:
   actions:
-    - _id: 56hnwp8b5mqox23k
+    56hnwp8b5mqox23k:
+      _id: 56hnwp8b5mqox23k
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
   components:
     somatic: true
     verbal: true

@@ -7,7 +7,8 @@ img: icons/creatures/mammals/rodent-rat-diseaed-gray.webp
 name: Animal Messenger
 system:
   actions:
-    - _id: nx7lagpwulsb7vwj
+    nx7lagpwulsb7vwj:
+      _id: nx7lagpwulsb7vwj
       actionType: spellsave
       activation:
         type: minute
@@ -21,10 +22,9 @@ system:
         units: close
       save:
         description: none; see text
+      sort: 0
       target:
         value: one Tiny animal
-      targets:
-        limit: '1'
   components:
     material: true
     somatic: true

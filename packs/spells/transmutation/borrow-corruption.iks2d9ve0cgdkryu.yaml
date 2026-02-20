@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Borrow Corruption
 system:
   actions:
-    - _id: r6dclek160kvw1sh
+    r6dclek160kvw1sh:
+      _id: r6dclek160kvw1sh
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
   components:

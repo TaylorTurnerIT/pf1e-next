@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Ectoplasmic Snare
 system:
   actions:
-    - _id: 26xr91gdc437afv0
+    26xr91gdc437afv0:
+      _id: 26xr91gdc437afv0
       actionType: spellsave
       activation:
         type: standard
@@ -26,6 +27,7 @@ system:
       save:
         description: Reflex partial; see text
         type: ref
+      sort: 0
   components:
     somatic: true
     verbal: true

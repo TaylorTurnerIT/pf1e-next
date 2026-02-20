@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Life Channel
 system:
   actions:
-    - _id: nbkv9ocamhainj9z
+    nbkv9ocamhainj9z:
+      _id: nbkv9ocamhainj9z
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Fortitude negates
         harmless: true
         type: fort
+      sort: 0
       target:
         value: one touched creature with negative energy affinity
   components:

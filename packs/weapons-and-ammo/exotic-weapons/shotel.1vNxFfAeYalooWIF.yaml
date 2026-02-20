@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/shotel.png
 name: Shotel
 system:
   actions:
-    - _id: 3p7dlzrwys1asnjw
+    3p7dlzrwys1asnjw:
+      _id: 3p7dlzrwys1asnjw
       ability:
         attack: _default
         critMult: 3
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Shotel
   description:

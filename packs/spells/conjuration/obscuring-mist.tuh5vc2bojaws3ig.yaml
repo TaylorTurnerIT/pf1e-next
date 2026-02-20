@@ -7,7 +7,8 @@ img: icons/magic/air/fog-gas-smoke-dense-white.webp
 name: Obscuring Mist
 system:
   actions:
-    - _id: a4vcgmz2kjmyx0f1
+    a4vcgmz2kjmyx0f1:
+      _id: a4vcgmz2kjmyx0f1
       activation:
         type: standard
         unchained:
@@ -21,6 +22,7 @@ system:
       range:
         units: ft
         value: '20'
+      sort: 0
   components:
     somatic: true
     verbal: true

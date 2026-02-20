@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Shadowy Haven
 system:
   actions:
-    - _id: khp80zgcwas8x965
+    khp80zgcwas8x965:
+      _id: khp80zgcwas8x965
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: one 5-foot square of floor touched
   components:

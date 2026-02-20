@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Power Word Blind
 system:
   actions:
-    - _id: gf4gipbgu1le9q20
+    gf4gipbgu1le9q20:
+      _id: gf4gipbgu1le9q20
       activation:
         type: standard
         unchained:
@@ -18,10 +19,9 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: one creature with 200 hp or less
-      targets:
-        limit: '1'
   components:
     verbal: true
   description:

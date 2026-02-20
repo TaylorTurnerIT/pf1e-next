@@ -7,7 +7,8 @@ img: icons/weapons/guns/rifle-brown.webp
 name: Madsen Light Machine Gun
 system:
   actions:
-    - _id: vqvb0nnsl1l4vo6x
+    vqvb0nnsl1l4vo6x:
+      _id: vqvb0nnsl1l4vo6x
       ability:
         attack: _default
         critMult: 4
@@ -32,6 +33,7 @@ system:
         maxIncrements: 10
         units: ft
         value: '100'
+      sort: 0
   ammo:
     misfire: 2
     type: gunBullet

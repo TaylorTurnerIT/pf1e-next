@@ -7,12 +7,14 @@ name: Trigger Primal Magic Event
 system:
   abilityType: su
   actions:
-    - _id: q3kq1n6ctvbpidir
+    q3kq1n6ctvbpidir:
+      _id: q3kq1n6ctvbpidir
       activation:
         type: immediate
         unchained:
           type: reaction
       name: Use
+      sort: 0
   associations:
     classes:
       - Oracle

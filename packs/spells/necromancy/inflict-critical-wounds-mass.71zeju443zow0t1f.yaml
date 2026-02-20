@@ -7,7 +7,8 @@ img: icons/magic/unholy/strike-beam-blood-large-red-green.webp
 name: Inflict Critical Wounds, Mass
 system:
   actions:
-    - _id: pp7zmr2oc7lse7ng
+    pp7zmr2oc7lse7ng:
+      _id: pp7zmr2oc7lse7ng
       actionType: spellsave
       activation:
         type: standard
@@ -30,10 +31,9 @@ system:
       save:
         description: Will half
         type: will
+      sort: 0
       target:
         value: one creature/level, no two of which can be more than 30 ft. apart
-      targets:
-        limit: '@cl'
   components:
     somatic: true
     verbal: true

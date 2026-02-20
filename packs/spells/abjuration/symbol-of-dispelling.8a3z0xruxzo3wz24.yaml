@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Symbol of Dispelling
 system:
   actions:
-    - _id: a0q9t2ra36hknomf
+    a0q9t2ra36hknomf:
+      _id: a0q9t2ra36hknomf
       activation:
         cost: 10
         type: minute
@@ -21,6 +22,7 @@ system:
       range:
         units: ft
         value: '0'
+      sort: 0
   components:
     material: true
     somatic: true

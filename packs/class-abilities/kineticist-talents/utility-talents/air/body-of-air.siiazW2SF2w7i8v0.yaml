@@ -8,7 +8,8 @@ name: Body of Air
 system:
   abilityType: sp
   actions:
-    - _id: CZhRj5mucbKuzryw
+    CZhRj5mucbKuzryw:
+      _id: CZhRj5mucbKuzryw
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
         units: minute
         value: 2 * @class.level
       name: Use
+      sort: 0
       target:
         value: self
       uses:

@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Pass without Trace
 system:
   actions:
-    - _id: 7zqtsh93tvxqzxdv
+    7zqtsh93tvxqzxdv:
+      _id: 7zqtsh93tvxqzxdv
       actionType: spellsave
       activation:
         type: standard
@@ -24,10 +25,9 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: one creature/level touched
-      targets:
-        limit: '@cl'
   components:
     divineFocus: 1
     somatic: true

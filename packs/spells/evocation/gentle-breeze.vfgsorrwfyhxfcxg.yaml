@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Gentle Breeze
 system:
   actions:
-    - _id: xkfv9ldg6bmee7h8
+    xkfv9ldg6bmee7h8:
+      _id: xkfv9ldg6bmee7h8
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: one creature or object
   components:

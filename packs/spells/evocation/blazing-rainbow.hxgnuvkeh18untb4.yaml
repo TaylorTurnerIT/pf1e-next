@@ -7,7 +7,8 @@ img: icons/magic/control/buff-luck-fortune-rainbow.webp
 name: Blazing Rainbow
 system:
   actions:
-    - _id: xxs3qzq7l0f253pi
+    xxs3qzq7l0f253pi:
+      _id: xxs3qzq7l0f253pi
       activation:
         type: round
         unchained:
@@ -21,6 +22,7 @@ system:
       range:
         units: ft
         value: '0'
+      sort: 0
   components:
     material: true
     somatic: true

@@ -7,7 +7,8 @@ img: icons/creatures/eyes/human-single-blue.webp
 name: Hunter's Eye
 system:
   actions:
-    - _id: 8x5p9d5soxpqusgf
+    8x5p9d5soxpqusgf:
+      _id: 8x5p9d5soxpqusgf
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: medium
+      sort: 0
       target:
         value: one creature
   components:

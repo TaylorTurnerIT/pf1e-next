@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Heroic Fortune, Mass
 system:
   actions:
-    - _id: l8os1yldlaloqj2f
+    l8os1yldlaloqj2f:
+      _id: l8os1yldlaloqj2f
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: one or more creatures, no two of which can be more than 30 ft. apart
   components:

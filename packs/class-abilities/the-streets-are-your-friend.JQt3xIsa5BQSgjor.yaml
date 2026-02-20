@@ -7,7 +7,8 @@ name: The Streets Are Your Friend
 system:
   abilityType: ex
   actions:
-    - _id: sp3kn4b50nojwnqi
+    sp3kn4b50nojwnqi:
+      _id: sp3kn4b50nojwnqi
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: one ally
   associations:

@@ -7,7 +7,8 @@ name: Thundercloud
 system:
   abilityType: su
   actions:
-    - _id: un8ozvxo7l8dnhvt
+    un8ozvxo7l8dnhvt:
+      _id: un8ozvxo7l8dnhvt
       activation:
         type: standard
         unchained:
@@ -25,6 +26,7 @@ system:
         size: '20'
         type: circle
       name: Use
+      sort: 0
   associations:
     classes:
       - Cleric

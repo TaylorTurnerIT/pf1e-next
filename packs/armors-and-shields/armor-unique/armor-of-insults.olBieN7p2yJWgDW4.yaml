@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/armor/studded-leather.PNG
 name: Armor of Insults
 system:
   actions:
-    - _id: P1BzYR6WlK1IJsCx
+    P1BzYR6WlK1IJsCx:
+      _id: P1BzYR6WlK1IJsCx
       actionType: save
       activation:
         type: standard
@@ -29,6 +30,7 @@ system:
         dc: '16'
         description: Will negates
         type: will
+      sort: 0
       target:
         value: hostile creatures
   armor:

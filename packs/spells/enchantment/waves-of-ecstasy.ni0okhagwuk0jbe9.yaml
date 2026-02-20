@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Waves of Ecstasy
 system:
   actions:
-    - _id: yua9u6fcggi6kdvn
+    yua9u6fcggi6kdvn:
+      _id: yua9u6fcggi6kdvn
       actionType: spellsave
       activation:
         type: standard
@@ -32,6 +33,7 @@ system:
       save:
         description: Will partial (see text)
         type: will
+      sort: 0
   components:
     somatic: true
     verbal: true

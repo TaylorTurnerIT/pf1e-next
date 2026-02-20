@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Thought Shield V
 system:
   actions:
-    - _id: qbykmevpm9a7stjr
+    qbykmevpm9a7stjr:
+      _id: qbykmevpm9a7stjr
       activation:
         type: immediate
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

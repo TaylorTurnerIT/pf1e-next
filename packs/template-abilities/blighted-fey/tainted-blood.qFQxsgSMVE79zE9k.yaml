@@ -8,7 +8,8 @@ name: Tainted Blood
 system:
   abilityType: ex
   actions:
-    - _id: ngH2Ga6IVltuGNSv
+    ngH2Ga6IVltuGNSv:
+      _id: ngH2Ga6IVltuGNSv
       actionType: save
       activation:
         type: nonaction
@@ -19,6 +20,7 @@ system:
         dc: 10 + floor(@attributes.hd.total / 2) + @abilities.con.mod
         description: Fortitude negates
         type: fort
+      sort: 0
   description:
     value: >-
       <p>A blighted fey's blood and flesh are rife with disease. Any creature

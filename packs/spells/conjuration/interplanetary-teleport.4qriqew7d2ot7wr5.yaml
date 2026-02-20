@@ -7,7 +7,8 @@ img: icons/magic/sonic/projectile-shock-wave-blue.webp
 name: Interplanetary Teleport
 system:
   actions:
-    - _id: xsu710zxu2k1edi5
+    xsu710zxu2k1edi5:
+      _id: xsu710zxu2k1edi5
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: none and Will negates (object)
         type: will
+      sort: 0
       target:
         value: you and touched objects or other touched willing creatures
   components:

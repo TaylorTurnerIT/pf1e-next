@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Summon Totem Creature
 system:
   actions:
-    - _id: 75d5thu3j9fjr7s7
+    75d5thu3j9fjr7s7:
+      _id: 75d5thu3j9fjr7s7
       activation:
         cost: 10
         type: minute
@@ -22,6 +23,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     divineFocus: 2
     material: true

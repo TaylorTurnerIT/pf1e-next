@@ -7,7 +7,8 @@ img: icons/weapons/clubs/club-banded-barbed-black.webp
 name: Tetsubo
 system:
   actions:
-    - _id: iw2l04pf4pmtherc
+    iw2l04pf4pmtherc:
+      _id: iw2l04pf4pmtherc
       ability:
         attack: _default
         critMult: 4
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Tetsubo
   description:

@@ -7,7 +7,8 @@ name: Crystal Shard
 system:
   abilityType: sp
   actions:
-    - _id: ikur9xu9d9kw10k3
+    ikur9xu9d9kw10k3:
+      _id: ikur9xu9d9kw10k3
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: One weapon of 50 pieces of ammunition
   associations:

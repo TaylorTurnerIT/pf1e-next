@@ -8,7 +8,8 @@ name: Rend Psyche
 system:
   abilityType: su
   actions:
-    - _id: NGbya1zjjMNsbi0F
+    NGbya1zjjMNsbi0F:
+      _id: NGbya1zjjMNsbi0F
       ability:
         attack: _default
         critMult: 2
@@ -29,6 +30,7 @@ system:
         dc: 10 + floor(@attributes.hd.total / 2) + @abilities.cha.mod
         description: Will halves; see text
         type: will
+      sort: 0
       touch: true
   description:
     value: >-

@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Dust of Twilight
 system:
   actions:
-    - _id: 4e6yrtw517cff98w
+    4e6yrtw517cff98w:
+      _id: 4e6yrtw517cff98w
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Fortitude negates (fatigue only)
         type: fort
+      sort: 0
       target:
         value: creatures and objects in a 10-ft. spread
   components:

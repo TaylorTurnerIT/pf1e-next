@@ -7,12 +7,14 @@ name: Action Before Thought (UC)
 system:
   abilityType: ex
   actions:
-    - _id: c4p7zhztgzoqtqux
+    c4p7zhztgzoqtqux:
+      _id: c4p7zhztgzoqtqux
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
       uses:
         cost: '2'
   associations:

@@ -7,7 +7,8 @@ img: icons/creatures/magical/humanoid-silhouette-dashing-blue.webp
 name: Fox's Cunning, Mass
 system:
   actions:
-    - _id: 3ct3jmcgc2ofd4i0
+    3ct3jmcgc2ofd4i0:
+      _id: 3ct3jmcgc2ofd4i0
       actionType: spellsave
       activation:
         type: standard
@@ -27,10 +28,9 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: one creature/level, no two of which can be more than 30 ft. apart
-      targets:
-        limit: '@cl'
   components:
     divineFocus: 2
     material: true

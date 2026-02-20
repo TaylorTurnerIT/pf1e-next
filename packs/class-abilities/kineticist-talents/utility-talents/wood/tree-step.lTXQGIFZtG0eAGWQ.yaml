@@ -8,7 +8,8 @@ name: Tree Step
 system:
   abilityType: sp
   actions:
-    - _id: a5kaartcLAESwj2S
+    a5kaartcLAESwj2S:
+      _id: a5kaartcLAESwj2S
       activation:
         type: standard
         unchained:
@@ -18,9 +19,11 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
-    - _id: s0Vz2VINQBkaxjYC
+    s0Vz2VINQBkaxjYC:
+      _id: s0Vz2VINQBkaxjYC
       activation:
         type: standard
         unchained:
@@ -30,6 +33,7 @@ system:
       name: All jumps
       range:
         units: personal
+      sort: 100000
       target:
         value: self
       uses:

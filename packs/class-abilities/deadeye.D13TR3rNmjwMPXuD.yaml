@@ -7,13 +7,15 @@ name: Deadeye
 system:
   abilityType: ex
   actions:
-    - _id: kggd4qfYKbEtwZI8
+    kggd4qfYKbEtwZI8:
+      _id: kggd4qfYKbEtwZI8
       activation:
         type: nonaction
         unchained:
           type: nonaction
       img: systems/pf1/icons/skills/weapon_44.jpg
       name: Use
+      sort: 0
   associations:
     classes:
       - Gunslinger

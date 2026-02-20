@@ -7,7 +7,8 @@ name: Slowing Strike (SLA)
 system:
   abilityType: ex
   actions:
-    - _id: 2dK8NN3vyqzBWHJ8
+    2dK8NN3vyqzBWHJ8:
+      _id: 2dK8NN3vyqzBWHJ8
       actionType: save
       activation:
         type: nonaction
@@ -21,6 +22,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Fortitude negates
         type: fort
+      sort: 0
   associations:
     classes:
       - Slayer

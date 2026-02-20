@@ -7,7 +7,8 @@ img: icons/weapons/bows/longbow-leather-green.webp
 name: Reflex Bow
 system:
   actions:
-    - _id: qxcyr6uhuu5ws8bi
+    qxcyr6uhuu5ws8bi:
+      _id: qxcyr6uhuu5ws8bi
       ability:
         attack: _default
         critMult: 3
@@ -36,6 +37,7 @@ system:
         maxIncrements: 10
         units: ft
         value: '100'
+      sort: 0
   ammo:
     type: arrow
   baseTypes:

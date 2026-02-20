@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Crimson Confession
 system:
   actions:
-    - _id: 8u6vq2xjzqnjngqw
+    8u6vq2xjzqnjngqw:
+      _id: 8u6vq2xjzqnjngqw
       actionType: spellsave
       activation:
         cost: 10
@@ -25,6 +26,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: object touched or up to 1 sq. ft.
   components:

@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Discern Location
 system:
   actions:
-    - _id: 5otbz14339aifsnd
+    5otbz14339aifsnd:
+      _id: 5otbz14339aifsnd
       activation:
         cost: 10
         type: minute
@@ -19,10 +20,9 @@ system:
       name: Use
       range:
         units: unlimited
+      sort: 0
       target:
         value: one creature or object
-      targets:
-        limit: '1'
   components:
     divineFocus: 1
     somatic: true

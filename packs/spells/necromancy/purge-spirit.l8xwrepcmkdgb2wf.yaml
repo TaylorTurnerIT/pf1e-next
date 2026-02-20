@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Purge Spirit
 system:
   actions:
-    - _id: 4ccyatz4ft6p212d
+    4ccyatz4ft6p212d:
+      _id: 4ccyatz4ft6p212d
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Will partial
         type: will
+      sort: 0
       target:
         value: one creature or haunt
   components:

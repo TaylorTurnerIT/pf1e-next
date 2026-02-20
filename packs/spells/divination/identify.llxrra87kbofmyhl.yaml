@@ -7,7 +7,8 @@ img: icons/creatures/eyes/humanoid-single-blind.webp
 name: Identify
 system:
   actions:
-    - _id: npgcnejc0iwun59m
+    npgcnejc0iwun59m:
+      _id: npgcnejc0iwun59m
       activation:
         type: standard
         unchained:
@@ -28,6 +29,7 @@ system:
       range:
         units: ft
         value: '60'
+      sort: 0
   components:
     material: true
     somatic: true

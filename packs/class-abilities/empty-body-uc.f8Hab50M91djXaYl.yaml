@@ -7,7 +7,8 @@ name: Empty Body (UC)
 system:
   abilityType: su
   actions:
-    - _id: xk4zl7st5kznypkf
+    xk4zl7st5kznypkf:
+      _id: xk4zl7st5kznypkf
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
       uses:

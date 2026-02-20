@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Untold Wonder
 system:
   actions:
-    - _id: 9lQDQBCz6t2VnnwI
+    9lQDQBCz6t2VnnwI:
+      _id: 9lQDQBCz6t2VnnwI
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates
         harmless: true
+      sort: 0
       target:
         value: creature touched
   components:

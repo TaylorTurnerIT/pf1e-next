@@ -7,7 +7,8 @@ img: icons/tools/hand/shovel-spade-steel-white.webp
 name: Shovel, folding
 system:
   actions:
-    - _id: XCKBep1d6WIj1khS
+    XCKBep1d6WIj1khS:
+      _id: XCKBep1d6WIj1khS
       ability:
         attack: str
         critMult: 2
@@ -26,7 +27,9 @@ system:
             types:
               - bludgeoning
       name: Attack
-    - _id: d6sxILtftrMDn3Gg
+      sort: 0
+    d6sxILtftrMDn3Gg:
+      _id: d6sxILtftrMDn3Gg
       activation:
         cost: 2
         type: full
@@ -34,6 +37,7 @@ system:
           cost: 6
           type: action
       name: Converting
+      sort: 100000
   description:
     value: >-
       <p>A folding shovel is a full-sized

@@ -7,7 +7,8 @@ name: Vision of Madness
 system:
   abilityType: sp
   actions:
-    - _id: jpv2wdmuo5ic1y5d
+    jpv2wdmuo5ic1y5d:
+      _id: jpv2wdmuo5ic1y5d
       ability:
         attack: str
         critMult: 2
@@ -24,6 +25,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
       touch: true

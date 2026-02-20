@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: See Through Stone
 system:
   actions:
-    - _id: wlkus8drbprcsgtg
+    wlkus8drbprcsgtg:
+      _id: wlkus8drbprcsgtg
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature touched
   components:

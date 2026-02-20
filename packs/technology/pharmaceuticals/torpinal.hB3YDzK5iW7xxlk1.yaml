@@ -7,7 +7,8 @@ img: systems/pf1/icons/skills/light_07.jpg
 name: Torpinal
 system:
   actions:
-    - _id: AvxQ68BuUBZYoEIV
+    AvxQ68BuUBZYoEIV:
+      _id: AvxQ68BuUBZYoEIV
       activation:
         type: standard
         unchained:
@@ -16,6 +17,7 @@ system:
       name: Use
       range:
         units: melee
+      sort: 0
   description:
     value: >-
       <p>Torpinal is a serum that makes the injected subject more cooperative

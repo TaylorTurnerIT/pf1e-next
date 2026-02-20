@@ -7,7 +7,8 @@ img: icons/weapons/artillery/ballista-wood-green.webp
 name: Gate Breaker Ballista
 system:
   actions:
-    - _id: 6ygx38mcgdscv4zj
+    6ygx38mcgdscv4zj:
+      _id: 6ygx38mcgdscv4zj
       ability:
         attack: _default
         critMult: 2
@@ -38,6 +39,7 @@ system:
         maxIncrements: 10
         units: ft
         value: '100'
+      sort: 0
   ammo:
     type: siege
   baseTypes:

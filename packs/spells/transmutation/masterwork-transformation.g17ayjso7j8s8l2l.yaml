@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Masterwork Transformation
 system:
   actions:
-    - _id: os57h5vydak3kqjr
+    os57h5vydak3kqjr:
+      _id: os57h5vydak3kqjr
       activation:
         type: hour
         unchained:
@@ -17,6 +18,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: one weapon, suit of armor, shield, tool, or skill kit touched
   components:

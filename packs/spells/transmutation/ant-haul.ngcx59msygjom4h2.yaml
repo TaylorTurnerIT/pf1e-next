@@ -7,7 +7,8 @@ img: icons/magic/control/buff-strength-muscle-damage.webp
 name: Ant Haul
 system:
   actions:
-    - _id: z0ra775keidyb09z
+    z0ra775keidyb09z:
+      _id: z0ra775keidyb09z
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Fortitude negates
         harmless: true
         type: fort
+      sort: 0
       target:
         value: creature touched
   components:

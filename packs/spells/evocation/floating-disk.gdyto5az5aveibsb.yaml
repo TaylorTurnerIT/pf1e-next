@@ -7,7 +7,8 @@ img: icons/skills/movement/ball-spinning-blue.webp
 name: Floating Disk
 system:
   actions:
-    - _id: 6a02a4fuyfkey8s1
+    6a02a4fuyfkey8s1:
+      _id: 6a02a4fuyfkey8s1
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     material: true
     somatic: true

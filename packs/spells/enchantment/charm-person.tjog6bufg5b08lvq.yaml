@@ -7,7 +7,8 @@ img: icons/skills/social/diplomacy-handshake.webp
 name: Charm Person
 system:
   actions:
-    - _id: cnjp9yv7c9cytysa
+    cnjp9yv7c9cytysa:
+      _id: cnjp9yv7c9cytysa
       actionType: spellsave
       activation:
         type: standard
@@ -23,10 +24,9 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one humanoid creature
-      targets:
-        limit: '1'
   components:
     somatic: true
     verbal: true

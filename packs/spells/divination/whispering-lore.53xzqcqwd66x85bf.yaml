@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Whispering Lore
 system:
   actions:
-    - _id: hf1j88lhq9ealqdr
+    hf1j88lhq9ealqdr:
+      _id: hf1j88lhq9ealqdr
       activation:
         type: full
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

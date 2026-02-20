@@ -7,7 +7,8 @@ img: systems/pf1/icons/spells/lightning-orange-3.jpg
 name: Thunderstomp, Greater
 system:
   actions:
-    - _id: 4x3jfy76hmfeufgj
+    4x3jfy76hmfeufgj:
+      _id: 4x3jfy76hmfeufgj
       ability:
         attack: _key
         critMult: 2
@@ -29,6 +30,7 @@ system:
       range:
         units: ft
         value: '60'
+      sort: 0
   components:
     somatic: true
     verbal: true

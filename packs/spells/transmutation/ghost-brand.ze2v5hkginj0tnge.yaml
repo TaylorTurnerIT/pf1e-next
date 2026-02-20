@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Ghost Brand
 system:
   actions:
-    - _id: 42vcg5q849h5802h
+    42vcg5q849h5802h:
+      _id: 42vcg5q849h5802h
       activation:
         cost: 10
         type: minute
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: one willing creature and one object touched
   components:

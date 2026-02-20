@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/dwarven-pelletbow.PNG
 name: Dwarven Light Pelletbow
 system:
   actions:
-    - _id: w5dw08jiqrpnw47q
+    w5dw08jiqrpnw47q:
+      _id: w5dw08jiqrpnw47q
       ability:
         attack: _default
         critMult: 3
@@ -33,6 +34,7 @@ system:
         maxIncrements: 10
         units: ft
         value: '40'
+      sort: 0
   ammo:
     type: slingBullet
   baseTypes:

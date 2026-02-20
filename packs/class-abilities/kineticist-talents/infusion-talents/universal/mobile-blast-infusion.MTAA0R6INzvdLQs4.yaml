@@ -8,7 +8,8 @@ name: Mobile Blast Infusion
 system:
   abilityType: su
   actions:
-    - _id: hKemhKTBjq6jg9UK
+    hKemhKTBjq6jg9UK:
+      _id: hKemhKTBjq6jg9UK
       activation:
         type: nonaction
         unchained:
@@ -21,6 +22,7 @@ system:
         dc: 10[Base] + 3[Level] + @abilities.dex.mod[Dex]
         description: Reflex negates
         type: ref
+      sort: 0
       uses:
         cost: '2'
   associations:

@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Euphoric Tranquility
 system:
   actions:
-    - _id: udr09ilzoqe087jw
+    udr09ilzoqe087jw:
+      _id: udr09ilzoqe087jw
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: none and Will partial (see below)
         type: will
+      sort: 0
       target:
         value: creature touched
   components:

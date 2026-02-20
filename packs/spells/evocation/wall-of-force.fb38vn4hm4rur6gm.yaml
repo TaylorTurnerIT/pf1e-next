@@ -7,7 +7,8 @@ img: icons/magic/water/barrier-ice-shield.webp
 name: Wall of Force
 system:
   actions:
-    - _id: isg30sx21y87l3sm
+    isg30sx21y87l3sm:
+      _id: isg30sx21y87l3sm
       activation:
         type: standard
         unchained:
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     material: true
     somatic: true

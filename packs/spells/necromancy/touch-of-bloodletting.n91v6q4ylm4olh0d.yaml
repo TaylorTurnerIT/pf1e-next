@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Touch of Bloodletting
 system:
   actions:
-    - _id: pe7czqjjzg8smdvw
+    pe7czqjjzg8smdvw:
+      _id: pe7czqjjzg8smdvw
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: living creature touched
   components:

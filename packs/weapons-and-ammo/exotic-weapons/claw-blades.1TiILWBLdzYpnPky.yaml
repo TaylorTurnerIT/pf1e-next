@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/claw-blades.PNG
 name: Claw Blades
 system:
   actions:
-    - _id: pi9mxeuaukdd30ej
+    pi9mxeuaukdd30ej:
+      _id: pi9mxeuaukdd30ej
       ability:
         attack: _default
         critMult: 2
@@ -33,6 +34,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Claw Blades
   description:

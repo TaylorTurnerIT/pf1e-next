@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Sphere of Warding
 system:
   actions:
-    - _id: 8w4qot59aijeqgdo
+    8w4qot59aijeqgdo:
+      _id: 8w4qot59aijeqgdo
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates (see text)
         type: will
+      sort: 0
   components:
     divineFocus: 1
     somatic: true

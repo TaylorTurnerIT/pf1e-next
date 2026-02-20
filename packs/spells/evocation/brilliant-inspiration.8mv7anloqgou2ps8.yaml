@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Brilliant Inspiration
 system:
   actions:
-    - _id: sj78e6pi93csdgve
+    sj78e6pi93csdgve:
+      _id: sj78e6pi93csdgve
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: one living creature
   components:

@@ -7,7 +7,8 @@ name: Cook People
 system:
   abilityType: su
   actions:
-    - _id: pjq5xdout3ko6npc
+    pjq5xdout3ko6npc:
+      _id: pjq5xdout3ko6npc
       activation:
         type: hour
         unchained:
@@ -16,6 +17,7 @@ system:
         units: hour
         value: '1'
       name: Use
+      sort: 0
   associations:
     classes:
       - Witch

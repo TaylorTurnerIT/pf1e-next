@@ -7,7 +7,8 @@ img: icons/magic/unholy/hand-grasping-green.webp
 name: Corrosive Touch
 system:
   actions:
-    - _id: 8sohfkn0pugplbko
+    8sohfkn0pugplbko:
+      _id: 8sohfkn0pugplbko
       activation:
         type: standard
         unchained:
@@ -23,6 +24,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature or object touched
       touch: true

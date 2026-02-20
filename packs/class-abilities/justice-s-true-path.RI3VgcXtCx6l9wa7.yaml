@@ -7,7 +7,8 @@ name: Justice's True Path
 system:
   abilityType: sp
   actions:
-    - _id: 8j3z523v30bdz1cb
+    8j3z523v30bdz1cb:
+      _id: 8j3z523v30bdz1cb
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
   associations:

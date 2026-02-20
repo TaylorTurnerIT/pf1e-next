@@ -7,7 +7,8 @@ name: Elemental Fury (UC)
 system:
   abilityType: su
   actions:
-    - _id: jy480svc4wgjscb3
+    jy480svc4wgjscb3:
+      _id: jy480svc4wgjscb3
       activation:
         type: swift
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

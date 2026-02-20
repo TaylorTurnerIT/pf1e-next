@@ -7,7 +7,8 @@ name: Icy Shackles
 system:
   abilityType: su
   actions:
-    - _id: TI2QgYKMdPJgzSET
+    TI2QgYKMdPJgzSET:
+      _id: TI2QgYKMdPJgzSET
       ability:
         attack: str
         critMult: 2
@@ -31,6 +32,7 @@ system:
             standard action.
       range:
         units: touch
+      sort: 0
       target:
         value: One creature touched
       touch: true

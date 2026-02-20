@@ -7,12 +7,14 @@ name: Enveloping Darkness
 system:
   abilityType: sp
   actions:
-    - _id: 7ed9sz5mssal2zf8
+    7ed9sz5mssal2zf8:
+      _id: 7ed9sz5mssal2zf8
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Sorcerer

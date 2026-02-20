@@ -8,7 +8,8 @@ name: Rejuvenation
 system:
   abilityType: su
   actions:
-    - _id: yFSLnPFvfqlqKqPW
+    yFSLnPFvfqlqKqPW:
+      _id: yFSLnPFvfqlqKqPW
       activation:
         type: passive
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
   description:
     value: >-
       <p>When a lich is destroyed, its phylactery (which is generally hidden by

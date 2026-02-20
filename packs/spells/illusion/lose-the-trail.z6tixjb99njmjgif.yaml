@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Lose the Trail
 system:
   actions:
-    - _id: gpjdk5hef3lox1jf
+    gpjdk5hef3lox1jf:
+      _id: gpjdk5hef3lox1jf
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: one creature/level
   components:

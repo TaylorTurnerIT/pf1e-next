@@ -8,7 +8,8 @@ name: Mental Form
 system:
   abilityType: su
   actions:
-    - _id: uG7m6USusFMF01Op
+    uG7m6USusFMF01Op:
+      _id: uG7m6USusFMF01Op
       actionType: save
       activation:
         type: full
@@ -22,6 +23,7 @@ system:
         dc: 10 + floor(@attributes.hd.total / 2) + @abilities.int.mod
         description: Will negates
         type: will
+      sort: 0
   description:
     value: >-
       <p>A tulpa is capable of existing in an entirely mental state, ceasing to

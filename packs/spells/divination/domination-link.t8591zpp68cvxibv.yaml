@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Domination Link
 system:
   actions:
-    - _id: ny34xsfaja8ssw8m
+    ny34xsfaja8ssw8m:
+      _id: ny34xsfaja8ssw8m
       actionType: spellsave
       activation:
         type: standard
@@ -34,6 +35,7 @@ system:
       save:
         description: Will negates; see text
         type: will
+      sort: 0
   components:
     divineFocus: 3
     focus: true

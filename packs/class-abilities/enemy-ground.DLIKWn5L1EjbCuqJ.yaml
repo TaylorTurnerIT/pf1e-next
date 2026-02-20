@@ -7,7 +7,8 @@ name: Enemy Ground
 system:
   abilityType: su
   actions:
-    - _id: 0asc8uxhbehqkpj6
+    0asc8uxhbehqkpj6:
+      _id: 0asc8uxhbehqkpj6
       actionType: save
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Will half and duration reduced to 1 round
         type: will
+      sort: 0
       target:
         value: one creature
   associations:

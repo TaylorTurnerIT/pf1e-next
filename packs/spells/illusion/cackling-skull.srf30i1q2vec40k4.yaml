@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Cackling Skull
 system:
   actions:
-    - _id: 99snm1uiodq8donj
+    99snm1uiodq8donj:
+      _id: 99snm1uiodq8donj
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one skull
   components:

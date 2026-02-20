@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Runic Overload
 system:
   actions:
-    - _id: ahvpog784hwaizjq
+    ahvpog784hwaizjq:
+      _id: ahvpog784hwaizjq
       actionType: spellsave
       activation:
         type: standard
@@ -21,6 +22,7 @@ system:
         units: close
       save:
         description: see text
+      sort: 0
       target:
         value: one creature or object
   components:

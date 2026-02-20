@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Ghostly Disguise
 system:
   actions:
-    - _id: i78zoq6tbm24ftg9
+    i78zoq6tbm24ftg9:
+      _id: i78zoq6tbm24ftg9
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

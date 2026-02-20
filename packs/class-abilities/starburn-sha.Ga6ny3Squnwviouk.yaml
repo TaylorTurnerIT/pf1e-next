@@ -7,7 +7,8 @@ name: Starburn (SHA)
 system:
   abilityType: su
   actions:
-    - _id: agUn5OgEkNRg3QGi
+    agUn5OgEkNRg3QGi:
+      _id: agUn5OgEkNRg3QGi
       actionType: save
       activation:
         type: standard
@@ -33,6 +34,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.wis.mod
         description: Fortitude half and see note
         type: fort
+      sort: 0
       target:
         value: one creature
   associations:

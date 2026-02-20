@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Threefold Sight
 system:
   actions:
-    - _id: 0fbs2fc6arwst4my
+    0fbs2fc6arwst4my:
+      _id: 0fbs2fc6arwst4my
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/quarterstaff.png
 name: Quarterstaff
 system:
   actions:
-    - _id: aqd01i3ja2dxrrcu
+    aqd01i3ja2dxrrcu:
+      _id: aqd01i3ja2dxrrcu
       ability:
         attack: _default
         critMult: 2
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Quarterstaff
   description:

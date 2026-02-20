@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Follow Aura
 system:
   actions:
-    - _id: 1nqaa5lf4bu58ynz
+    1nqaa5lf4bu58ynz:
+      _id: 1nqaa5lf4bu58ynz
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

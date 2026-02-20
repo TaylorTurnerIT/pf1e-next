@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Daybreak Arrow
 system:
   actions:
-    - _id: 0qlynbxzchyakjhg
+    0qlynbxzchyakjhg:
+      _id: 0qlynbxzchyakjhg
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Fortitude negates (object)
         harmless: true
         type: fort
+      sort: 0
       target:
         value: >-
           up to 50 pieces of ammunition, all of which must be together at the

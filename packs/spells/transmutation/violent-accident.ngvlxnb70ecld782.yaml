@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Violent Accident
 system:
   actions:
-    - _id: ce477ibbr9ffgwre
+    ce477ibbr9ffgwre:
+      _id: ce477ibbr9ffgwre
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Reflex half; see text
         type: ref
+      sort: 0
       target:
         value: one creature
   components:

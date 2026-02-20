@@ -6,7 +6,8 @@ img: icons/magic/death/blood-corruption-vomit-red.webp
 name: Plague Vector
 system:
   actions:
-    - _id: JsE7ykMToji1Rbo8
+    JsE7ykMToji1Rbo8:
+      _id: JsE7ykMToji1Rbo8
       ability:
         attack: dex
         critMult: 2
@@ -45,9 +46,11 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex halves splash damage
         type: ref
+      sort: 0
       splash: true
       touch: true
-    - _id: i03WblBx2UTK1fpC
+    i03WblBx2UTK1fpC:
+      _id: i03WblBx2UTK1fpC
       actionType: save
       activation:
         type: nonaction
@@ -72,6 +75,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Fortitude negates; see text
         type: fort
+      sort: 100000
       uses:
         cost: '0'
   associations:

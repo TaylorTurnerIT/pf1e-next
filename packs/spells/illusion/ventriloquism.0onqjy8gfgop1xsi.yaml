@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Ventriloquism
 system:
   actions:
-    - _id: pobbxsb287od1329
+    pobbxsb287od1329:
+      _id: pobbxsb287od1329
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will disbelief (if interacted with)
         type: will
+      sort: 0
   components:
     focus: true
     verbal: true

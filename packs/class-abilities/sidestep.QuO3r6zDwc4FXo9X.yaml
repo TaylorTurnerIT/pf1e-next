@@ -7,12 +7,14 @@ name: Sidestep
 system:
   abilityType: su
   actions:
-    - _id: hfln2htldakgaadm
+    hfln2htldakgaadm:
+      _id: hfln2htldakgaadm
       activation:
         type: move
         unchained:
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Psychic

@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/dwarven-sphinx-hammer.PNG
 name: Large Ram
 system:
   actions:
-    - _id: z2ae53ip7glhyyv1
+    z2ae53ip7glhyyv1:
+      _id: z2ae53ip7glhyyv1
       ability:
         attack: _default
         critMult: 3
@@ -36,6 +37,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Ram
   description:

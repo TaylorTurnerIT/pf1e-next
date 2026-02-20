@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Flesh Puppet Horde
 system:
   actions:
-    - _id: k63kkcj1xrqsgf3c
+    k63kkcj1xrqsgf3c:
+      _id: k63kkcj1xrqsgf3c
       activation:
         cost: 10
         type: minute
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: one or more corpses touched
   components:

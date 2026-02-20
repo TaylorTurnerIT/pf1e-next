@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Battering Blast
 system:
   actions:
-    - _id: 1sfrwiutv1e4lkjh
+    1sfrwiutv1e4lkjh:
+      _id: 1sfrwiutv1e4lkjh
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Reflex partial (see text)
         type: ref
+      sort: 0
       target:
         value: one creature or unattended object
   components:

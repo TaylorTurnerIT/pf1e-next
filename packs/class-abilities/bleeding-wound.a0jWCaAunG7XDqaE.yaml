@@ -7,12 +7,14 @@ name: Bleeding Wound
 system:
   abilityType: ex
   actions:
-    - _id: 4h3Y60oM8F7vLlha
+    4h3Y60oM8F7vLlha:
+      _id: 4h3Y60oM8F7vLlha
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Gunslinger

@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Fear the Sun
 system:
   actions:
-    - _id: p284os72cm83cejr
+    p284os72cm83cejr:
+      _id: p284os72cm83cejr
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: >-
           up to one creature/level, no two of which can be more than 30 ft.

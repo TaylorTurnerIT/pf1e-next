@@ -7,7 +7,8 @@ img: icons/magic/fire/barrier-wall-explosion-orange.webp
 name: Wall of Fire
 system:
   actions:
-    - _id: krq9lmadshc2lnoc
+    krq9lmadshc2lnoc:
+      _id: krq9lmadshc2lnoc
       activation:
         type: standard
         unchained:
@@ -23,6 +24,7 @@ system:
       name: Use
       range:
         units: medium
+      sort: 0
   components:
     divineFocus: 2
     material: true

@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Sickening Entanglement
 system:
   actions:
-    - _id: aea1t0h1vkijafx8
+    aea1t0h1vkijafx8:
+      _id: aea1t0h1vkijafx8
       actionType: spellsave
       activation:
         type: standard
@@ -29,6 +30,7 @@ system:
       save:
         description: Reflex partial and Fortitude negates (see  text)
         type: ref
+      sort: 0
   components:
     divineFocus: 1
     somatic: true

@@ -7,7 +7,8 @@ name: Floating Lotus
 system:
   abilityType: su
   actions:
-    - _id: mu0lba2l1fsc0gxw
+    mu0lba2l1fsc0gxw:
+      _id: mu0lba2l1fsc0gxw
       activation:
         type: standard
         unchained:
@@ -17,6 +18,7 @@ system:
         units: minute
         value: '1'
       name: Use
+      sort: 0
   associations:
     classes:
       - Witch

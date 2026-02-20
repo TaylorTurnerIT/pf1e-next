@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Hibernate
 system:
   actions:
-    - _id: ft21b9vli7n4o2o8
+    ft21b9vli7n4o2o8:
+      _id: ft21b9vli7n4o2o8
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
   components:

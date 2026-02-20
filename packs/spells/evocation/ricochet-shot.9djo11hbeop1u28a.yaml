@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Ricochet Shot
 system:
   actions:
-    - _id: jg3o7o8gsy9apsbo
+    jg3o7o8gsy9apsbo:
+      _id: jg3o7o8gsy9apsbo
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates (object)
         harmless: true
         type: will
+      sort: 0
       target:
         value: one projectile weapon
   components:

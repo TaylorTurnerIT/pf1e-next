@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Sift
 system:
   actions:
-    - _id: pigr7wz0u0sfl7yp
+    pigr7wz0u0sfl7yp:
+      _id: pigr7wz0u0sfl7yp
       activation:
         type: standard
         unchained:
@@ -23,6 +24,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
   components:
     somatic: true
     verbal: true

@@ -7,7 +7,8 @@ img: systems/pf1/icons/skills/light_03.jpg
 name: Burst of Glory
 system:
   actions:
-    - _id: kyecst2y41hiqppi
+    kyecst2y41hiqppi:
+      _id: kyecst2y41hiqppi
       actionType: spellsave
       activation:
         type: standard
@@ -29,6 +30,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
   components:
     divineFocus: 1
     somatic: true

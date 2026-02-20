@@ -7,7 +7,8 @@ name: Acid Strike
 system:
   abilityType: su
   actions:
-    - _id: e5e124u0tbh96qc4
+    e5e124u0tbh96qc4:
+      _id: e5e124u0tbh96qc4
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: weapon touched
   associations:

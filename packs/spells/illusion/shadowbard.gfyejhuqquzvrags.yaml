@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Shadowbard
 system:
   actions:
-    - _id: xuynlddki8sh93hk
+    xuynlddki8sh93hk:
+      _id: xuynlddki8sh93hk
       activation:
         type: standard
         unchained:
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     somatic: true
     verbal: true

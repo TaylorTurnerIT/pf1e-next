@@ -7,7 +7,8 @@ img: icons/environment/settlement/house-two-stories.webp
 name: Arid Refuge
 system:
   actions:
-    - _id: 0p3djtqkyvqy5saa
+    0p3djtqkyvqy5saa:
+      _id: 0p3djtqkyvqy5saa
       activation:
         cost: 10
         type: minute
@@ -22,6 +23,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     material: true
     somatic: true

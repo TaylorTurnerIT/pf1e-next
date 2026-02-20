@@ -7,7 +7,8 @@ img: icons/magic/light/explosion-beam-impact-silhouette.webp
 name: Prayer
 system:
   actions:
-    - _id: i49g9tyvpoesfkff
+    i49g9tyvpoesfkff:
+      _id: i49g9tyvpoesfkff
       activation:
         type: standard
         unchained:
@@ -18,16 +19,13 @@ system:
         units: round
         value: '@cl'
       measureTemplate:
-        area: burst
-        origin:
-          center: true
-          self: true
         size: '40'
         type: circle
       name: Use
       range:
         units: ft
         value: '40'
+      sort: 0
   components:
     divineFocus: 1
     somatic: true

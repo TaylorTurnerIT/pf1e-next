@@ -7,7 +7,8 @@ name: Eyes of Battle
 system:
   abilityType: su
   actions:
-    - _id: kvgs5f1ejibt1osw
+    kvgs5f1ejibt1osw:
+      _id: kvgs5f1ejibt1osw
       activation:
         type: swift
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

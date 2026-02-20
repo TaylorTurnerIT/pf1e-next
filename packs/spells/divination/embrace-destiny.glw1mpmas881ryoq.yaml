@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Embrace Destiny
 system:
   actions:
-    - _id: up27faudldrunvzc
+    up27faudldrunvzc:
+      _id: up27faudldrunvzc
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

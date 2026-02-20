@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Surface Excursion
 system:
   actions:
-    - _id: fnq6dsjvu9pq4or8
+    fnq6dsjvu9pq4or8:
+      _id: fnq6dsjvu9pq4or8
       actionType: spellsave
       activation:
         cost: 3
@@ -27,6 +28,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
   components:
     material: true
     somatic: true

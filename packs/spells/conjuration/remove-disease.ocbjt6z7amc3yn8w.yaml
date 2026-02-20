@@ -7,7 +7,8 @@ img: icons/magic/life/cross-explosion-burst-green.webp
 name: Remove Disease
 system:
   actions:
-    - _id: pcnxa3fuo9suex9v
+    pcnxa3fuo9suex9v:
+      _id: pcnxa3fuo9suex9v
       ability:
         attack: _default
         critMult: 2
@@ -28,10 +29,9 @@ system:
         description: Fortitude negates
         harmless: true
         type: fort
+      sort: 0
       target:
         value: creature touched
-      targets:
-        limit: '1'
       touch: true
   clCheck: true
   components:

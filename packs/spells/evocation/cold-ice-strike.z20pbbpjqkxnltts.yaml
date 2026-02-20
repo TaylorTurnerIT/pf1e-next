@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Cold Ice Strike
 system:
   actions:
-    - _id: dg1dlxk6qkr51dd0
+    dg1dlxk6qkr51dd0:
+      _id: dg1dlxk6qkr51dd0
       actionType: spellsave
       activation:
         type: swift
@@ -31,6 +32,7 @@ system:
       save:
         description: Reflex half
         type: ref
+      sort: 0
   components:
     somatic: true
     verbal: true

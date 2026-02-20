@@ -7,7 +7,8 @@ img: icons/commodities/materials/slime-purple.webp
 name: Alchemical Solvent
 system:
   actions:
-    - _id: rvPV5RI0upguBwaC
+    rvPV5RI0upguBwaC:
+      _id: rvPV5RI0upguBwaC
       activation:
         type: move
         unchained:
@@ -19,6 +20,7 @@ system:
         size: '5'
         type: rect
       name: Use
+      sort: 0
   description:
     value: >-
       <p>This bubbling purple gel eats through adhesives. Each vial can cover a

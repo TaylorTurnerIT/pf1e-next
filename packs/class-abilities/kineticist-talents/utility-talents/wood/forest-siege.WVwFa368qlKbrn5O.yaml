@@ -8,19 +8,8 @@ name: Forest Siege
 system:
   abilityType: sp
   actions:
-    - _id: fy5e69hl957yo1rf
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      duration:
-        concentration: true
-        units: seeText
-      name: Concentate
-      uses:
-        cost: '0'
-    - _id: JrpkrmJSJAqfAWum
+    JrpkrmJSJAqfAWum:
+      _id: JrpkrmJSJAqfAWum
       activation:
         type: standard
         unchained:
@@ -30,6 +19,21 @@ system:
         concentration: true
         units: seeText
       name: Until burn removed
+      sort: 100000
+    fy5e69hl957yo1rf:
+      _id: fy5e69hl957yo1rf
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        concentration: true
+        units: seeText
+      name: Concentate
+      sort: 0
+      uses:
+        cost: '0'
   associations:
     classes:
       - Kineticist

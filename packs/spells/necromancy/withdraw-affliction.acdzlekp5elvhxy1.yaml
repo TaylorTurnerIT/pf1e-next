@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Withdraw Affliction
 system:
   actions:
-    - _id: tkadq2aipsg850lj
+    tkadq2aipsg850lj:
+      _id: tkadq2aipsg850lj
       activation:
         type: standard
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: one afflicted creature
   components:

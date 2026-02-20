@@ -7,12 +7,14 @@ img: icons/equipment/neck/pendant-rough-gold-purple.webp
 name: Talisman of Healing Power, Greater
 system:
   actions:
-    - _id: SuiMwr5DPqGT0gFj
+    SuiMwr5DPqGT0gFj:
+      _id: SuiMwr5DPqGT0gFj
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Use
+      sort: 0
   aura:
     school: con
   cl: 7

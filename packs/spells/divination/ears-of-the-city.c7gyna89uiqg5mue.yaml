@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Ears of the City
 system:
   actions:
-    - _id: 2c29umin21vyxbhk
+    2c29umin21vyxbhk:
+      _id: 2c29umin21vyxbhk
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: one creature
   components:

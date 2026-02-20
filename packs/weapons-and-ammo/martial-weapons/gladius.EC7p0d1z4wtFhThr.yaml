@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/sword-short.PNG
 name: Gladius
 system:
   actions:
-    - _id: rndhvflw2ap0fhxa
+    rndhvflw2ap0fhxa:
+      _id: rndhvflw2ap0fhxa
       ability:
         attack: _default
         critMult: 2
@@ -32,6 +33,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Gladius
     - Shortsword

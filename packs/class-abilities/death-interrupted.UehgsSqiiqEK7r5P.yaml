@@ -7,7 +7,8 @@ name: Death Interrupted
 system:
   abilityType: su
   actions:
-    - _id: YfVAYw4cr1BT3gOa
+    YfVAYw4cr1BT3gOa:
+      _id: YfVAYw4cr1BT3gOa
       activation:
         type: standard
         unchained:
@@ -19,9 +20,11 @@ system:
       name: Meld Soul
       range:
         units: touch
+      sort: 0
       target:
         value: one dead creature
-    - _id: iOCAT1utXKZcUGdG
+    iOCAT1utXKZcUGdG:
+      _id: iOCAT1utXKZcUGdG
       actionType: heal
       activation:
         type: standard
@@ -39,6 +42,7 @@ system:
       range:
         units: ft
         value: '300'
+      sort: 100000
       target:
         value: soul's body
   associations:

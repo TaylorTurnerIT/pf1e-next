@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Geb's Hammer
 system:
   actions:
-    - _id: ubrfi465szemn412
+    ubrfi465szemn412:
+      _id: ubrfi465szemn412
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     material: true
     somatic: true

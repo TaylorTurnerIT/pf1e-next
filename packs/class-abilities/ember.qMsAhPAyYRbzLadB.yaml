@@ -7,12 +7,14 @@ name: Ember
 system:
   abilityType: su
   actions:
-    - _id: zn5skul6af3fcvcr
+    zn5skul6af3fcvcr:
+      _id: zn5skul6af3fcvcr
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Sorcerer

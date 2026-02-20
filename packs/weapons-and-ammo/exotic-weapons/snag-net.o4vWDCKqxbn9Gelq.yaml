@@ -7,28 +7,8 @@ img: systems/pf1/icons/items/weapons/net.png
 name: Snag Net
 system:
   actions:
-    - _id: scw8j4hgqein18kr
-      ability:
-        attack: _default
-        critMult: 2
-        critRange: 20
-      actionType: twak
-      activation:
-        type: attack
-        unchained:
-          type: attack
-      duration:
-        units: inst
-      name: Throw
-      range:
-        units: ft
-        value: '10'
-      touch: true
-      uses:
-        self:
-          per: single
-          value: 1
-    - _id: 3vZULcSCAAF5HzIW
+    3vZULcSCAAF5HzIW:
+      _id: 3vZULcSCAAF5HzIW
       ability:
         attack: _default
         critMult: 2
@@ -48,6 +28,30 @@ system:
       name: Trip
       range:
         units: melee
+      sort: 100000
+    scw8j4hgqein18kr:
+      _id: scw8j4hgqein18kr
+      ability:
+        attack: _default
+        critMult: 2
+        critRange: 20
+      actionType: twak
+      activation:
+        type: attack
+        unchained:
+          type: attack
+      duration:
+        units: inst
+      name: Throw
+      range:
+        units: ft
+        value: '10'
+      sort: 0
+      touch: true
+      uses:
+        self:
+          per: single
+          value: 1
   baseTypes:
     - Snag Net
   description:

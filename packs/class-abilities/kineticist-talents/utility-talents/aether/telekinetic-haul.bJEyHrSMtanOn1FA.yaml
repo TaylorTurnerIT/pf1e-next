@@ -8,18 +8,8 @@ name: Telekinetic Haul
 system:
   abilityType: sp
   actions:
-    - _id: Ya3SCQKGnCnV9h7u
-      activation:
-        type: standard
-        unchained:
-          type: nonaction
-      duration:
-        concentration: true
-        units: seeText
-      name: Concentration
-      uses:
-        cost: '0'
-    - _id: 9YBeWR7jcyxNnbNQ
+    9YBeWR7jcyxNnbNQ:
+      _id: 9YBeWR7jcyxNnbNQ
       activation:
         type: standard
         unchained:
@@ -28,8 +18,22 @@ system:
         units: minute
         value: '@class.level'
       name: Minutes
+      sort: 100000
       uses:
         cost: '1'
+    Ya3SCQKGnCnV9h7u:
+      _id: Ya3SCQKGnCnV9h7u
+      activation:
+        type: standard
+        unchained:
+          type: nonaction
+      duration:
+        concentration: true
+        units: seeText
+      name: Concentration
+      sort: 0
+      uses:
+        cost: '0'
   associations:
     classes:
       - Kineticist

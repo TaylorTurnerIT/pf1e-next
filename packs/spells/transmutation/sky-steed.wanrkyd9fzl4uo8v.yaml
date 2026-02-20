@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Sky Steed
 system:
   actions:
-    - _id: ldndft8tcosgu9m0
+    ldndft8tcosgu9m0:
+      _id: ldndft8tcosgu9m0
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: a creature you are mounted upon
   components:

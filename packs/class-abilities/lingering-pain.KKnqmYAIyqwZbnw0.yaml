@@ -7,12 +7,14 @@ name: Lingering Pain
 system:
   abilityType: su
   actions:
-    - _id: tu8m5yc4zjhaobym
+    tu8m5yc4zjhaobym:
+      _id: tu8m5yc4zjhaobym
       activation:
         type: swift
         unchained:
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Magus

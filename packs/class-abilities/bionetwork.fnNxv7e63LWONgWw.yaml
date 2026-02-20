@@ -7,7 +7,8 @@ name: Bionetwork
 system:
   abilityType: su
   actions:
-    - _id: mrxgvrunidp96p5d
+    mrxgvrunidp96p5d:
+      _id: mrxgvrunidp96p5d
       activation:
         cost: 10
         type: minute
@@ -15,6 +16,7 @@ system:
           cost: 10
           type: minute
       name: Use
+      sort: 0
   associations:
     classes:
       - Psychic

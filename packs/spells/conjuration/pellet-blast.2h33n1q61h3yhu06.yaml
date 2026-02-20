@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Pellet Blast
 system:
   actions:
-    - _id: m5a9k07nuda3cp1i
+    m5a9k07nuda3cp1i:
+      _id: m5a9k07nuda3cp1i
       actionType: spellsave
       activation:
         type: standard
@@ -31,6 +32,7 @@ system:
       save:
         description: Reflex half
         type: ref
+      sort: 0
   components:
     material: true
     somatic: true

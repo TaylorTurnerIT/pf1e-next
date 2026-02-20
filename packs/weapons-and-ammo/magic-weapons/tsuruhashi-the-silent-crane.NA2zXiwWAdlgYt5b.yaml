@@ -7,7 +7,38 @@ img: systems/pf1/icons/items/weapons/sai.png
 name: Tsuruhashi, the Silent Crane
 system:
   actions:
-    - _id: rPkDgGjbOShJO1lh
+    XHclDhvNd3dbsnbW:
+      _id: XHclDhvNd3dbsnbW
+      actionType: spellsave
+      activation:
+        type: swift
+        unchained:
+          type: action
+      description: <p>@Embed[Compendium.pf1.spells.Item.ow4t1zox6dtybgji inline=true]</p>
+      duration:
+        dismiss: true
+        units: round
+        value: '@item.cl'
+      measureTemplate:
+        size: '20'
+        type: circle
+      name: Use Silence
+      range:
+        units: melee
+      save:
+        dc: 10 + 2[Spell Level] + 1[Spellcasting Ability]
+        description: Will negates; see text or none (object)
+        type: will
+      sort: 100000
+      target:
+        value: Creature Hit
+      uses:
+        self:
+          maxFormula: '1'
+          per: day
+          value: 1
+    rPkDgGjbOShJO1lh:
+      _id: rPkDgGjbOShJO1lh
       ability:
         attack: _default
         critMult: 2
@@ -31,34 +62,7 @@ system:
       range:
         units: melee
         value: '0'
-    - _id: XHclDhvNd3dbsnbW
-      actionType: spellsave
-      activation:
-        type: swift
-        unchained:
-          type: action
-      description: <p>@Embed[Compendium.pf1.spells.Item.ow4t1zox6dtybgji inline=true]</p>
-      duration:
-        dismiss: true
-        units: round
-        value: '@item.cl'
-      measureTemplate:
-        size: '20'
-        type: circle
-      name: Use Silence
-      range:
-        units: melee
-      save:
-        dc: 10 + 2[Spell Level] + 1[Spellcasting Ability]
-        description: Will negates; see text or none (object)
-        type: will
-      target:
-        value: Creature Hit
-      uses:
-        self:
-          maxFormula: '1'
-          per: day
-          value: 1
+      sort: 0
   aura:
     school: nec
   baseTypes:

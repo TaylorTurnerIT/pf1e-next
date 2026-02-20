@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Color Spray
 system:
   actions:
-    - _id: 0je0o0ute92gjamc
+    0je0o0ute92gjamc:
+      _id: 0je0o0ute92gjamc
       actionType: spellsave
       activation:
         type: standard
@@ -32,6 +33,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
   components:
     material: true
     somatic: true

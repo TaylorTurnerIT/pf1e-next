@@ -7,7 +7,8 @@ name: Arcane Beacon
 system:
   abilityType: su
   actions:
-    - _id: ozke5lskj3609987
+    ozke5lskj3609987:
+      _id: ozke5lskj3609987
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       range:
         units: ft
         value: '15'
+      sort: 0
       target:
         value: self
   associations:

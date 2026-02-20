@@ -7,12 +7,14 @@ name: Blessed Secrecy
 system:
   abilityType: su
   actions:
-    - _id: i8q7gtkq418kz1b0
+    i8q7gtkq418kz1b0:
+      _id: i8q7gtkq418kz1b0
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Inquisitor

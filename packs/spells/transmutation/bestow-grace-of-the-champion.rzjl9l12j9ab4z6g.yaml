@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Bestow Grace of the Champion
 system:
   actions:
-    - _id: mamhtq1ne78fe34p
+    mamhtq1ne78fe34p:
+      _id: mamhtq1ne78fe34p
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: lawful good creature touched
   components:

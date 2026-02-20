@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Binding Earth
 system:
   actions:
-    - _id: 5n529r7fh9gyi1gh
+    5n529r7fh9gyi1gh:
+      _id: 5n529r7fh9gyi1gh
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: one creature or unattended object (see text)
   components:

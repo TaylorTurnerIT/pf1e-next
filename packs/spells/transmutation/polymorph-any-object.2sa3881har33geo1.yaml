@@ -7,7 +7,8 @@ img: systems/pf1/icons/misc/magic-swirl.png
 name: Polymorph Any Object
 system:
   actions:
-    - _id: q8pisy864re2h6b1
+    q8pisy864re2h6b1:
+      _id: q8pisy864re2h6b1
       actionType: spellsave
       activation:
         type: standard
@@ -22,10 +23,9 @@ system:
       save:
         description: Fortitude negates (object); see text
         type: fort
+      sort: 0
       target:
         value: one creature, or one nonmagical object of up to 100 cu. ft./level
-      targets:
-        limit: '1'
   components:
     divineFocus: 2
     material: true

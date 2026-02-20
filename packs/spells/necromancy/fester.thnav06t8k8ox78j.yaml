@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Fester
 system:
   actions:
-    - _id: 4s9dh5qtr30953ow
+    4s9dh5qtr30953ow:
+      _id: 4s9dh5qtr30953ow
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Fortitude partial
         type: fort
+      sort: 0
       target:
         value: one living creature
   components:

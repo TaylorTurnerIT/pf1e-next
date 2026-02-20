@@ -7,7 +7,8 @@ img: icons/sundries/misc/ladder.webp
 name: Assault Bridge, Huge
 system:
   actions:
-    - _id: NAB00oSQFChGgJqD
+    NAB00oSQFChGgJqD:
+      _id: NAB00oSQFChGgJqD
       activation:
         cost: 6
         type: full
@@ -15,6 +16,7 @@ system:
           cost: 18
           type: action
       name: Raise
+      sort: 0
   baseTypes:
     - Assault Bridge
   description:

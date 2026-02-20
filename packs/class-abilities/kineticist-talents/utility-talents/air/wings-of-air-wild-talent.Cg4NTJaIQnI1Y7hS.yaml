@@ -8,7 +8,8 @@ name: Wings of Air (Wild Talent)
 system:
   abilityType: sp
   actions:
-    - _id: dTHMOUi95ujztfjb
+    dTHMOUi95ujztfjb:
+      _id: dTHMOUi95ujztfjb
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Recall Fly
       range:
         units: personal
+      sort: 0
       target:
         value: You
   associations:

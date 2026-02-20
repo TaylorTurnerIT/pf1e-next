@@ -7,7 +7,8 @@ name: Empty Mind
 system:
   abilityType: su
   actions:
-    - _id: lk8jdi91ibcdk624
+    lk8jdi91ibcdk624:
+      _id: lk8jdi91ibcdk624
       activation:
         type: standard
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

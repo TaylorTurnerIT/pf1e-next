@@ -7,7 +7,8 @@ name: Enemies' Bane
 system:
   abilityType: su
   actions:
-    - _id: ngcow6a4rwo97qc8
+    ngcow6a4rwo97qc8:
+      _id: ngcow6a4rwo97qc8
       activation:
         type: swift
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: weapon held
   associations:

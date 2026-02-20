@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Dust Ward
 system:
   actions:
-    - _id: 92f0uveb85s4pgu8
+    92f0uveb85s4pgu8:
+      _id: 92f0uveb85s4pgu8
       activation:
         cost: 10
         type: minute
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: one magic item
   components:

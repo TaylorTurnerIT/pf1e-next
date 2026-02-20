@@ -7,7 +7,8 @@ img: icons/creatures/abilities/dragon-fire-breath-orange.webp
 name: Form of the Exotic Dragon III
 system:
   actions:
-    - _id: pa9y461gzq4nfj3j
+    pa9y461gzq4nfj3j:
+      _id: pa9y461gzq4nfj3j
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
         units: personal
       save:
         description: see below
+      sort: 0
       target:
         value: you
   components:

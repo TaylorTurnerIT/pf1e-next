@@ -7,12 +7,14 @@ name: Skill at Arms
 system:
   abilityType: ex
   actions:
-    - _id: 4v7l52u47wyslnh8
+    4v7l52u47wyslnh8:
+      _id: 4v7l52u47wyslnh8
       activation:
         type: passive
         unchained:
           type: passive
       name: Use
+      sort: 0
   armorProf:
     - hvy
   associations:

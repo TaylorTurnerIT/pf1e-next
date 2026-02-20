@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Lend Judgment
 system:
   actions:
-    - _id: 3vt429njd4v8e8o2
+    3vt429njd4v8e8o2:
+      _id: 3vt429njd4v8e8o2
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: one ally
   components:

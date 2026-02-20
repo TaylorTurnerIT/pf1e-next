@@ -7,7 +7,8 @@ name: Touch of the Grave
 system:
   abilityType: su
   actions:
-    - _id: kz3kwgdpi1817po4
+    kz3kwgdpi1817po4:
+      _id: kz3kwgdpi1817po4
       ability:
         critMult: 2
         critRange: 20
@@ -27,6 +28,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
       touch: true

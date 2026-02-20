@@ -7,7 +7,8 @@ img: systems/pf1/icons/skills/shadow_12.jpg
 name: Glimpse the Hidden
 system:
   actions:
-    - _id: ZtJYdvwTVpsk755P
+    ZtJYdvwTVpsk755P:
+      _id: ZtJYdvwTVpsk755P
       ability:
         attack: str
         critMult: 2
@@ -29,6 +30,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature touched
       touch: true

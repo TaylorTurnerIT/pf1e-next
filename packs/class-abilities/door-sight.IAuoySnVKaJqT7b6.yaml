@@ -7,7 +7,8 @@ name: Door Sight
 system:
   abilityType: su
   actions:
-    - _id: i3zuxbbn7t3kwa81
+    i3zuxbbn7t3kwa81:
+      _id: i3zuxbbn7t3kwa81
       activation:
         type: minute
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: surface touched
   associations:

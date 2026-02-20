@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Psychic Crush IV
 system:
   actions:
-    - _id: a1fg6ulyhxfunb6v
+    a1fg6ulyhxfunb6v:
+      _id: a1fg6ulyhxfunb6v
       actionType: spellsave
       activation:
         type: standard
@@ -27,6 +28,7 @@ system:
       save:
         description: Will partial and Fortitude partial; see text
         type: fort
+      sort: 0
       target:
         value: one creature
   components:

@@ -7,7 +7,8 @@ img: icons/equipment/leg/pants-breeches-leather-brown.webp
 name: Fins to Feet
 system:
   actions:
-    - _id: 7kfj139fzdx4f8vq
+    7kfj139fzdx4f8vq:
+      _id: 7kfj139fzdx4f8vq
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: willing creature touched
   components:

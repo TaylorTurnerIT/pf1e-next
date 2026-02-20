@@ -7,7 +7,8 @@ img: icons/consumables/food/plate-fish-grilled-brown.webp
 name: Purify Food and Drink
 system:
   actions:
-    - _id: 1uc9qzpsbohtlcnz
+    1uc9qzpsbohtlcnz:
+      _id: 1uc9qzpsbohtlcnz
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates (object)
         type: will
+      sort: 0
       target:
         value: 1 cu. ft./level of contaminated food and water
   components:

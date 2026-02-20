@@ -6,12 +6,14 @@ img: systems/pf1/icons/feats/quicken-spell.jpg
 name: Quicken Spell-Like Ability
 system:
   actions:
-    - _id: huDDP6gQdK51sJDK
+    huDDP6gQdK51sJDK:
+      _id: huDDP6gQdK51sJDK
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Use
+      sort: 0
   description:
     instructions: >-
       <p>Duplicate the normal action in the spell-like ability and adjust

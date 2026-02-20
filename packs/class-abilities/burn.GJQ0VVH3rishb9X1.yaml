@@ -7,12 +7,14 @@ name: Burn
 system:
   abilityType: ex
   actions:
-    - _id: e3jyuvp1r2chxx29
+    e3jyuvp1r2chxx29:
+      _id: e3jyuvp1r2chxx29
       activation:
         type: passive
         unchained:
           type: passive
       name: Use
+      sort: 0
       uses:
         cost: '0'
   associations:

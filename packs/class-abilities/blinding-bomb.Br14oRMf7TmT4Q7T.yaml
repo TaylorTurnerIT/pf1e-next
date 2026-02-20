@@ -7,7 +7,27 @@ name: Blinding Bomb
 system:
   abilityType: su
   actions:
-    - _id: QAKvrvOfyTzeUXHt
+    DCE12phXWVzpFxyU:
+      _id: DCE12phXWVzpFxyU
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      duration:
+        units: minute
+        value: '1'
+      name: Blinding effect
+      save:
+        dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
+        description: Fortutude negates
+        type: fort
+      sort: 100000
+      target:
+        value: Creatures in bomb radius
+      uses:
+        cost: '0'
+    QAKvrvOfyTzeUXHt:
+      _id: QAKvrvOfyTzeUXHt
       ability:
         attack: dex
         critMult: 2
@@ -46,25 +66,9 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex halves splash damage
         type: ref
+      sort: 0
       splash: true
       touch: true
-    - _id: DCE12phXWVzpFxyU
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      duration:
-        units: minute
-        value: '1'
-      name: Blinding effect
-      save:
-        dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
-        description: Fortutude negates
-        type: fort
-      target:
-        value: Creatures in bomb radius
-      uses:
-        cost: '0'
   associations:
     classes:
       - Alchemist

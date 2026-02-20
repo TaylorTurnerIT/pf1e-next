@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Absorb Toxicity
 system:
   actions:
-    - _id: e38ba2hw9utl6xps
+    e38ba2hw9utl6xps:
+      _id: e38ba2hw9utl6xps
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
         units: personal
       save:
         description: see text
+      sort: 0
       target:
         value: you
   components:

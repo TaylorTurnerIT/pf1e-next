@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Leashed Shackles
 system:
   actions:
-    - _id: 3rtdrf0vap1dqp44
+    3rtdrf0vap1dqp44:
+      _id: 3rtdrf0vap1dqp44
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Reflex negates
         type: ref
+      sort: 0
       target:
         value: one creature
   components:

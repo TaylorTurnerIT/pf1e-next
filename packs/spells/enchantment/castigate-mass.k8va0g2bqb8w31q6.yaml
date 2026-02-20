@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Castigate, Mass
 system:
   actions:
-    - _id: z5zjwynfh21pjxzb
+    z5zjwynfh21pjxzb:
+      _id: z5zjwynfh21pjxzb
       actionType: spellsave
       activation:
         type: standard
@@ -26,6 +27,7 @@ system:
       save:
         description: Will partial
         type: will
+      sort: 0
       target:
         value: one creature/level, no two of which can be more than 30 ft. apart
   components:

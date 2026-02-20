@@ -7,12 +7,14 @@ img: icons/equipment/chest/shirt-simple-white.webp
 name: Straitjacket, common
 system:
   actions:
-    - _id: 5eKB02Uk1P1VQBoB
+    5eKB02Uk1P1VQBoB:
+      _id: 5eKB02Uk1P1VQBoB
       activation:
         type: minute
         unchained:
           type: minute
       name: Binding
+      sort: 0
   description:
     value: >-
       <p>Fashioned of durable canvas and leather straps, this instrument of

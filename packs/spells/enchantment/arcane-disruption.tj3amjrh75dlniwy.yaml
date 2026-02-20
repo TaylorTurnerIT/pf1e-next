@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Arcane Disruption
 system:
   actions:
-    - _id: u2w5kb7detsxanfa
+    u2w5kb7detsxanfa:
+      _id: u2w5kb7detsxanfa
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

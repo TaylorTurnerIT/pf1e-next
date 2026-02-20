@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Delayed Blast Fireball
 system:
   actions:
-    - _id: 8i6vg5ivj41iqukr
+    8i6vg5ivj41iqukr:
+      _id: 8i6vg5ivj41iqukr
       actionType: spellsave
       activation:
         type: standard
@@ -33,6 +34,7 @@ system:
       save:
         description: Reflex half
         type: ref
+      sort: 0
   components:
     material: true
     somatic: true

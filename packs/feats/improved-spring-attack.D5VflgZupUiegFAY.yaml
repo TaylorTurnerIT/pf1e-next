@@ -6,7 +6,8 @@ img: icons/skills/melee/blade-tips-double-blue.webp
 name: Improved Spring Attack
 system:
   actions:
-    - _id: kOdcRHOZ8l69hoFp
+    kOdcRHOZ8l69hoFp:
+      _id: kOdcRHOZ8l69hoFp
       activation:
         type: full
         unchained:
@@ -17,6 +18,7 @@ system:
       name: Use
       range:
         units: seeText
+      sort: 0
       target:
         value: Two Targets
   description:

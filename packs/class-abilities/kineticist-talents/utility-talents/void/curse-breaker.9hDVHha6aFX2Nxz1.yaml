@@ -8,7 +8,8 @@ name: Curse Breaker
 system:
   abilityType: sp
   actions:
-    - _id: fciwq3et9bvt0dc6
+    fciwq3et9bvt0dc6:
+      _id: fciwq3et9bvt0dc6
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
   associations:

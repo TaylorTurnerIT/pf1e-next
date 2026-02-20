@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: First World Revisions
 system:
   actions:
-    - _id: xqrk2tnrc4gyw5pw
+    xqrk2tnrc4gyw5pw:
+      _id: xqrk2tnrc4gyw5pw
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: willing wayang touched
   components:

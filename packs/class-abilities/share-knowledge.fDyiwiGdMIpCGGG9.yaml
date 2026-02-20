@@ -7,7 +7,8 @@ name: Share Knowledge
 system:
   abilityType: su
   actions:
-    - _id: v05qc09dwxrhrppr
+    v05qc09dwxrhrppr:
+      _id: v05qc09dwxrhrppr
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: willing ally
   associations:

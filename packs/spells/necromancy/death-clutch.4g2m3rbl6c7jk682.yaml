@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Death Clutch
 system:
   actions:
-    - _id: 5fa9kwvmoryqeeka
+    5fa9kwvmoryqeeka:
+      _id: 5fa9kwvmoryqeeka
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Fortitude partial (see text)
         type: fort
+      sort: 0
       target:
         value: one living creature
   components:

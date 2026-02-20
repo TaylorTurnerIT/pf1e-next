@@ -7,12 +7,14 @@ name: Part the Veil
 system:
   abilityType: su
   actions:
-    - _id: updozr6fbe1ho4dh
+    updozr6fbe1ho4dh:
+      _id: updozr6fbe1ho4dh
       activation:
         type: swift
         unchained:
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Cleric

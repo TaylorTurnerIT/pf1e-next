@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Perceive Cues
 system:
   actions:
-    - _id: ir0yafzdnifik9w9
+    ir0yafzdnifik9w9:
+      _id: ir0yafzdnifik9w9
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

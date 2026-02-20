@@ -7,19 +7,8 @@ name: Minor Prophecy
 system:
   abilityType: su
   actions:
-    - _id: jhpwfe026eqs0rit
-      activation:
-        type: minute
-        unchained:
-          type: minute
-      duration:
-        units: inst
-      name: Use
-      range:
-        units: personal
-      target:
-        value: self
-    - _id: 6lZe1jtUA8v4BrUh
+    6lZe1jtUA8v4BrUh:
+      _id: 6lZe1jtUA8v4BrUh
       activation:
         type: hour
         unchained:
@@ -30,6 +19,21 @@ system:
       name: Forgo Material
       range:
         units: personal
+      sort: 100000
+      target:
+        value: self
+    jhpwfe026eqs0rit:
+      _id: jhpwfe026eqs0rit
+      activation:
+        type: minute
+        unchained:
+          type: minute
+      duration:
+        units: inst
+      name: Use
+      range:
+        units: personal
+      sort: 0
       target:
         value: self
   associations:

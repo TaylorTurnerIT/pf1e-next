@@ -7,7 +7,8 @@ img: icons/weapons/guns/gun-wood.webp
 name: Double Hackbut
 system:
   actions:
-    - _id: pu9rats075aw44xc
+    pu9rats075aw44xc:
+      _id: pu9rats075aw44xc
       ability:
         attack: _default
         critMult: 4
@@ -43,6 +44,7 @@ system:
         maxIncrements: 10
         units: ft
         value: '50'
+      sort: 0
   ammo:
     capacity: 2
     explode: 5

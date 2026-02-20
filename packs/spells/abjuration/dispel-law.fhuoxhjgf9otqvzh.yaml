@@ -7,7 +7,8 @@ img: icons/magic/symbols/runes-star-blue.webp
 name: Dispel Law
 system:
   actions:
-    - _id: lrwv49mogrokrc1h
+    lrwv49mogrokrc1h:
+      _id: lrwv49mogrokrc1h
       actionType: spellsave
       activation:
         type: standard
@@ -22,12 +23,11 @@ system:
         units: touch
       save:
         description: see text
+      sort: 0
       target:
         value: >-
           you and a touched lawful creature from another plane, or you and an
           enchantment or lawful spell on a touched creature or object
-      targets:
-        limit: '2'
   components:
     divineFocus: 1
     somatic: true

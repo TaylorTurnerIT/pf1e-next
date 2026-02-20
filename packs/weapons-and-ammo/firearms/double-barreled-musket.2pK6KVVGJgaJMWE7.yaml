@@ -7,7 +7,8 @@ img: icons/weapons/guns/gun-double-barrel.webp
 name: Double-Barreled Musket
 system:
   actions:
-    - _id: tbuyn9qr2pd1ji6d
+    tbuyn9qr2pd1ji6d:
+      _id: tbuyn9qr2pd1ji6d
       ability:
         attack: _default
         critMult: 4
@@ -43,6 +44,7 @@ system:
         maxIncrements: 10
         units: ft
         value: '10'
+      sort: 0
   ammo:
     capacity: 2
     explode: 5

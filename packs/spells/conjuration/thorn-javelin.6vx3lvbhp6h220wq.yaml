@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Thorn Javelin
 system:
   actions:
-    - _id: 4gm6so5xcifq21pn
+    4gm6so5xcifq21pn:
+      _id: 4gm6so5xcifq21pn
       activation:
         type: standard
         unchained:
@@ -22,6 +23,7 @@ system:
       range:
         units: ft
         value: '0'
+      sort: 0
   components:
     somatic: true
     verbal: true

@@ -7,12 +7,14 @@ name: Sudden Insight
 system:
   abilityType: sp
   actions:
-    - _id: m7p1t3t9w6r97g2b
+    m7p1t3t9w6r97g2b:
+      _id: m7p1t3t9w6r97g2b
       activation:
         type: swift
         unchained:
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Occultist

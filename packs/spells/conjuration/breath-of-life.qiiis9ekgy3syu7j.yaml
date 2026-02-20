@@ -7,7 +7,8 @@ img: icons/magic/life/cross-beam-green.webp
 name: Breath of Life
 system:
   actions:
-    - _id: 47cv8dkaram3gyl3
+    47cv8dkaram3gyl3:
+      _id: 47cv8dkaram3gyl3
       actionType: heal
       activation:
         type: standard
@@ -28,10 +29,9 @@ system:
         description: Will negates or Will half, see text
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature touched
-      targets:
-        limit: '1'
   components:
     somatic: true
     verbal: true

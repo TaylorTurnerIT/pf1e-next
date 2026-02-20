@@ -7,7 +7,8 @@ name: Presence of Dragons
 system:
   abilityType: su
   actions:
-    - _id: 43n5e5f7h2qop3j6
+    43n5e5f7h2qop3j6:
+      _id: 43n5e5f7h2qop3j6
       actionType: save
       activation:
         type: swift
@@ -24,6 +25,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
         description: Will negates
         type: will
+      sort: 0
       target:
         value: you
   associations:

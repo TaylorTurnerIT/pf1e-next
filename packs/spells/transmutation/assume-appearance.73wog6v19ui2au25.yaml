@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Assume Appearance
 system:
   actions:
-    - _id: a53ds31ea1egxjlj
+    a53ds31ea1egxjlj:
+      _id: a53ds31ea1egxjlj
       activation:
         type: minute
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

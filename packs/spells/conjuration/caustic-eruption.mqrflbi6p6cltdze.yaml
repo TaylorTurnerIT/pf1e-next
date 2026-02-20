@@ -7,7 +7,30 @@ img: icons/magic/acid/projectile-beams-salvo-green.webp
 name: Caustic Eruption
 system:
   actions:
-    - _id: x5xga4egd2cw5fo0
+    odPAM81PljbNOpne:
+      _id: odPAM81PljbNOpne
+      actionType: spellsave
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      damage:
+        parts:
+          - formula: (min(10, floor(@cl / 2)))d6
+            types:
+              - acid
+      duration:
+        units: inst
+      name: Followup Damage
+      save:
+        description: Reflex half (see text)
+        type: ref
+      sort: 100000
+      uses:
+        cost: '0'
+        spellPointCost: '0'
+    x5xga4egd2cw5fo0:
+      _id: x5xga4egd2cw5fo0
       actionType: spellsave
       activation:
         type: standard
@@ -37,26 +60,7 @@ system:
       save:
         description: Reflex half (see text)
         type: ref
-    - _id: odPAM81PljbNOpne
-      actionType: spellsave
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      damage:
-        parts:
-          - formula: (min(10, floor(@cl / 2)))d6
-            types:
-              - acid
-      duration:
-        units: inst
-      name: Followup Damage
-      save:
-        description: Reflex half (see text)
-        type: ref
-      uses:
-        cost: '0'
-        spellPointCost: '0'
+      sort: 0
   components:
     somatic: true
     verbal: true

@@ -7,7 +7,8 @@ name: Inspired Bomb
 system:
   abilityType: su
   actions:
-    - _id: vZenHYisYL7fU71l
+    vZenHYisYL7fU71l:
+      _id: vZenHYisYL7fU71l
       ability:
         attack: dex
         critMult: 2
@@ -46,6 +47,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex halves splash damage
         type: ref
+      sort: 0
       splash: true
       touch: true
   associations:

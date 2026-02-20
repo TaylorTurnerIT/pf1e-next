@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Phantom Chariot
 system:
   actions:
-    - _id: lip0seoud1bsou1v
+    lip0seoud1bsou1v:
+      _id: lip0seoud1bsou1v
       activation:
         cost: 10
         type: minute
@@ -23,6 +24,7 @@ system:
       range:
         units: ft
         value: '0'
+      sort: 0
   components:
     somatic: true
     verbal: true

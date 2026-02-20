@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Rotgut
 system:
   actions:
-    - _id: kpft5d7l8srbepcu
+    kpft5d7l8srbepcu:
+      _id: kpft5d7l8srbepcu
       actionType: spellsave
       activation:
         type: round
@@ -22,6 +23,7 @@ system:
       save:
         description: Fortitude negates (object)
         type: fort
+      sort: 0
       target:
         value: 1 gallon of water/level
   components:

@@ -7,12 +7,14 @@ name: Charmed Life
 system:
   abilityType: ex
   actions:
-    - _id: 2e3q5rrjrtj0w0nb
+    2e3q5rrjrtj0w0nb:
+      _id: 2e3q5rrjrtj0w0nb
       activation:
         type: immediate
         unchained:
           type: reaction
       name: Use
+      sort: 0
   associations:
     classes:
       - Swashbuckler

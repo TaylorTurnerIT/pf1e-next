@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Moment of Greatness
 system:
   actions:
-    - _id: ybjd1e3rf7ynmn5e
+    ybjd1e3rf7ynmn5e:
+      _id: ybjd1e3rf7ynmn5e
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       range:
         units: ft
         value: '50'
+      sort: 0
       target:
         value: The caster and allies within a 50-ft. burst centered on the caster
   components:

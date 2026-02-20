@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Mischievous Shadow
 system:
   actions:
-    - _id: rkei16oblrbt29ge
+    rkei16oblrbt29ge:
+      _id: rkei16oblrbt29ge
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
   components:
     material: true
     somatic: true

@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/ankus.png
 name: Ankus
 system:
   actions:
-    - _id: u96as7o84pj6s5dx
+    u96as7o84pj6s5dx:
+      _id: u96as7o84pj6s5dx
       ability:
         attack: _default
         critMult: 2
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Ankus
   description:

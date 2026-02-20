@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-glow-angry-small-red.webp
 name: Burning Gaze
 system:
   actions:
-    - _id: gdak43p2jc6mereh
+    gdak43p2jc6mereh:
+      _id: gdak43p2jc6mereh
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Fortitude negates (see text)
         type: fort
+      sort: 0
       target:
         value: you
   components:

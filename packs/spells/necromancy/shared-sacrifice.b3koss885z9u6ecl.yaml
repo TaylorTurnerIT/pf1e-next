@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Shared Sacrifice
 system:
   actions:
-    - _id: 1v57i1o4wgfugqti
+    1v57i1o4wgfugqti:
+      _id: 1v57i1o4wgfugqti
       actionType: spellsave
       activation:
         type: round
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

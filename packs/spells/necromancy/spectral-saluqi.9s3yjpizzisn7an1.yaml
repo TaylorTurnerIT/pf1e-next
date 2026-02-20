@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Spectral Saluqi
 system:
   actions:
-    - _id: v2bvqrsw0pdos7bn
+    v2bvqrsw0pdos7bn:
+      _id: v2bvqrsw0pdos7bn
       activation:
         type: round
         unchained:
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     focus: true
     somatic: true

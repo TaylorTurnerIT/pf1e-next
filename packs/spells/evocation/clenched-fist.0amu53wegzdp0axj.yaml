@@ -7,20 +7,31 @@ img: icons/skills/melee/unarmed-punch-fist-blue.webp
 name: Clenched Fist
 system:
   actions:
-    - _id: e71yh3e91dn3s2cb
+    2VnCu7SSsfNmfWon:
+      _id: 2VnCu7SSsfNmfWon
+      ability:
+        critMult: 2
+        critRange: 20
+      actionType: mcman
       activation:
-        type: standard
+        type: nonaction
         unchained:
-          cost: 2
-          type: action
+          type: nonaction
+      attackBonus: 11[Hand's Strength] + 1[Large] - @sizeBonus[Caster's Size]
+      bab: '@cl'
       duration:
-        units: round
-        value: '@cl'
-      effect: 10-ft. hand
-      name: Use
+        units: inst
+      name: Bull Rush
       range:
-        units: medium
-    - _id: aZCrEsL6CUaeBo3f
+        units: melee
+      sort: 200000
+      target:
+        value: One Creature
+      uses:
+        cost: '0'
+        spellPointCost: '0'
+    aZCrEsL6CUaeBo3f:
+      _id: aZCrEsL6CUaeBo3f
       ability:
         attack: _key
         critMult: 2
@@ -44,35 +55,12 @@ system:
       save:
         description: Fortitude partial; see text
         type: fort
-      targets:
-        limit: '1'
+      sort: 100000
       uses:
         cost: '0'
         spellPointCost: '0'
-    - _id: 2VnCu7SSsfNmfWon
-      ability:
-        critMult: 2
-        critRange: 20
-      actionType: mcman
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      attackBonus: 11[Hand's Strength] + 1[Large] - @sizeBonus[Caster's Size]
-      bab: '@cl'
-      duration:
-        units: inst
-      name: Bull Rush
-      range:
-        units: melee
-      target:
-        value: One Creature
-      targets:
-        limit: '1'
-      uses:
-        cost: '0'
-        spellPointCost: '0'
-    - _id: b8NB6v1YNJQ0JtrE
+    b8NB6v1YNJQ0JtrE:
+      _id: b8NB6v1YNJQ0JtrE
       activation:
         type: move
         unchained:
@@ -82,11 +70,27 @@ system:
       name: Redirect Fist
       range:
         units: unlimited
+      sort: 300000
       target:
         value: One Creature
       uses:
         cost: '0'
         spellPointCost: '0'
+    e71yh3e91dn3s2cb:
+      _id: e71yh3e91dn3s2cb
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: round
+        value: '@cl'
+      effect: 10-ft. hand
+      name: Use
+      range:
+        units: medium
+      sort: 0
   components:
     divineFocus: 3
     focus: true

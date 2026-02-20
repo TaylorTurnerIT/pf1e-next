@@ -7,7 +7,8 @@ img: icons/tools/nautical/anchor-blue-orange.webp
 name: Dimensional Anchor
 system:
   actions:
-    - _id: vavein4s7pr30n96
+    vavein4s7pr30n96:
+      _id: vavein4s7pr30n96
       ability:
         attack: dex
         critMult: 2
@@ -25,6 +26,7 @@ system:
       name: Use
       range:
         units: medium
+      sort: 0
       touch: true
   components:
     somatic: true

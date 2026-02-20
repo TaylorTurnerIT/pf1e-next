@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Bristle
 system:
   actions:
-    - _id: 77vo5dt6hqo5eize
+    77vo5dt6hqo5eize:
+      _id: 77vo5dt6hqo5eize
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Fortitude negates
         harmless: true
         type: fort
+      sort: 0
       target:
         value: one creature
   components:

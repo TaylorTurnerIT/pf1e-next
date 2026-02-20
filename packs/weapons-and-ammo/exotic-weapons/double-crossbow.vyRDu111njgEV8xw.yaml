@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/crossbow-double.PNG
 name: Double Crossbow
 system:
   actions:
-    - _id: 8kq7brzcxt8v50cb
+    8kq7brzcxt8v50cb:
+      _id: 8kq7brzcxt8v50cb
       ability:
         attack: _default
         critMult: 2
@@ -33,6 +34,7 @@ system:
         maxIncrements: 10
         units: ft
         value: '80'
+      sort: 0
   ammo:
     type: bolt
   baseTypes:

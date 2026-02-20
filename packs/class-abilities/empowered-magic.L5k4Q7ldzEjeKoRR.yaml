@@ -7,12 +7,14 @@ name: Empowered Magic
 system:
   abilityType: su
   actions:
-    - _id: b4a3p75jxwrr9w0y
+    b4a3p75jxwrr9w0y:
+      _id: b4a3p75jxwrr9w0y
       activation:
         type: special
         unchained:
           type: special
       name: Use
+      sort: 0
   associations:
     classes:
       - Magus

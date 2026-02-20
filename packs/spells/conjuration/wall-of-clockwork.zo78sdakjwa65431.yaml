@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Wall of Clockwork
 system:
   actions:
-    - _id: b69hqkixvjgxmwyv
+    b69hqkixvjgxmwyv:
+      _id: b69hqkixvjgxmwyv
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Reflex half or Reflex negates; see text
         type: ref
+      sort: 0
   components:
     somatic: true
     verbal: true

@@ -7,7 +7,8 @@ name: Altered Form
 system:
   abilityType: sp
   actions:
-    - _id: ldkntxklby07y9va
+    ldkntxklby07y9va:
+      _id: ldkntxklby07y9va
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: Self
   associations:

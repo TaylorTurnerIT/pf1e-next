@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: True Form
 system:
   actions:
-    - _id: cgau38t61d400tdd
+    cgau38t61d400tdd:
+      _id: cgau38t61d400tdd
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: >-
           up to one creature/3 levels, no two of which can be more than 30 ft.

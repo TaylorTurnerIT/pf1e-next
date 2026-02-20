@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Curse of Burning Sleep
 system:
   actions:
-    - _id: mce7q8c0ou94324g
+    mce7q8c0ou94324g:
+      _id: mce7q8c0ou94324g
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates (see text)
         type: will
+      sort: 0
       target:
         value: one creature
   components:

@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/orc-skull-ram.png
 name: Orc Skull Ram
 system:
   actions:
-    - _id: ais88yii3zunvcnb
+    ais88yii3zunvcnb:
+      _id: ais88yii3zunvcnb
       ability:
         attack: _default
         critMult: 3
@@ -31,6 +32,7 @@ system:
       range:
         units: reach
         value: '0'
+      sort: 0
   baseTypes:
     - Orc Skull Ram
   description:

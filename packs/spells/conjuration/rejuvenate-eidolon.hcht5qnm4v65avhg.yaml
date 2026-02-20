@@ -7,7 +7,8 @@ img: systems/pf1/icons/spells/heal-royal-2.jpg
 name: Rejuvenate Eidolon
 system:
   actions:
-    - _id: huxyihgntdiqby0p
+    huxyihgntdiqby0p:
+      _id: huxyihgntdiqby0p
       actionType: heal
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: eidolon touched
   components:

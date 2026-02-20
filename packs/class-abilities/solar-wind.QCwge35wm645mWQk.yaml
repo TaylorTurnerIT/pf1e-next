@@ -7,7 +7,8 @@ name: Solar Wind
 system:
   abilityType: su
   actions:
-    - _id: 2h4uvokz8az5vqli
+    2h4uvokz8az5vqli:
+      _id: 2h4uvokz8az5vqli
       ability:
         attack: dex
         critMult: 2
@@ -29,10 +30,12 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: one creature
       touch: true
-    - _id: F4sshD8S8zFvZuLy
+    F4sshD8S8zFvZuLy:
+      _id: F4sshD8S8zFvZuLy
       ability:
         attack: cha
         critMult: 2
@@ -50,6 +53,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 100000
       target:
         value: one creature
       touch: true

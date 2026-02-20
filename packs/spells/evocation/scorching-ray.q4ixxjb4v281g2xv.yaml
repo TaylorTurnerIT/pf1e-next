@@ -7,7 +7,8 @@ img: systems/pf1/icons/spells/beam-red-2.jpg
 name: Scorching Ray
 system:
   actions:
-    - _id: 2mclfucp1e038m2n
+    2mclfucp1e038m2n:
+      _id: 2mclfucp1e038m2n
       ability:
         attack: dex
         critMult: 2
@@ -35,6 +36,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       touch: true
   components:
     somatic: true

@@ -7,7 +7,8 @@ name: Lullaby
 system:
   abilityType: sp
   actions:
-    - _id: 2rox1qufb6q3xqkt
+    2rox1qufb6q3xqkt:
+      _id: 2rox1qufb6q3xqkt
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: medium
+      sort: 0
       target:
         value: one creature
   associations:

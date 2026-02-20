@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Bone Fists
 system:
   actions:
-    - _id: g4iqsxsfaohosbz2
+    g4iqsxsfaohosbz2:
+      _id: g4iqsxsfaohosbz2
       activation:
         type: standard
         unchained:
@@ -21,6 +22,7 @@ system:
         units: close
       save:
         harmless: true
+      sort: 0
       target:
         value: 1 creature/level, no two of which can be more than 30 feet apart
   components:

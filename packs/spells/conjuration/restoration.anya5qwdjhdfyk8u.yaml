@@ -7,7 +7,8 @@ img: systems/pf1/icons/spells/heal-jade-2.jpg
 name: Restoration
 system:
   actions:
-    - _id: lz1dmanjmiluy9ks
+    lz1dmanjmiluy9ks:
+      _id: lz1dmanjmiluy9ks
       actionType: heal
       activation:
         cost: 3
@@ -24,10 +25,9 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature touched
-      targets:
-        limit: '1'
   components:
     material: true
     somatic: true

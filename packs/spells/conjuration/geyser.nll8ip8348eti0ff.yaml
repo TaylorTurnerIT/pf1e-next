@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Geyser
 system:
   actions:
-    - _id: x8av3jrhmf6f7cfo
+    x8av3jrhmf6f7cfo:
+      _id: x8av3jrhmf6f7cfo
       actionType: spellsave
       activation:
         type: standard
@@ -27,6 +28,7 @@ system:
       save:
         description: Reflex partial (see below)
         type: ref
+      sort: 0
   components:
     divineFocus: 2
     material: true

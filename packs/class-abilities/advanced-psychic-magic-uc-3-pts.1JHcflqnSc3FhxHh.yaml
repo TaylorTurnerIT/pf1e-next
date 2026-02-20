@@ -6,12 +6,14 @@ img: systems/pf1/icons/skills/blue_26.jpg
 name: Advanced Psychic Magic (UC) (3 pts)
 system:
   actions:
-    - _id: emeqb6nw1bnj6m40
+    emeqb6nw1bnj6m40:
+      _id: emeqb6nw1bnj6m40
       activation:
         type: special
         unchained:
           type: special
       name: Use
+      sort: 0
   associations:
     classes:
       - Eidolon (Unchained)

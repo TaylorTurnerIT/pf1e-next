@@ -7,12 +7,14 @@ name: Life Link (UC)
 system:
   abilityType: su
   actions:
-    - _id: 7r254jyle2e0237j
+    7r254jyle2e0237j:
+      _id: 7r254jyle2e0237j
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Summoner (Unchained)

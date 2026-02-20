@@ -7,7 +7,8 @@ name: Return to Dust
 system:
   abilityType: su
   actions:
-    - _id: 67corifey69mo536
+    67corifey69mo536:
+      _id: 67corifey69mo536
       ability:
         attack: dex
         critMult: 2
@@ -33,6 +34,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
         description: Reflex half
         type: ref
+      sort: 0
       target:
         value: one object or undead creature
   associations:

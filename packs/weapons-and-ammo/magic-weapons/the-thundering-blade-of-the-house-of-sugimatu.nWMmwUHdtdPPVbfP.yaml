@@ -7,47 +7,8 @@ img: icons/weapons/polearms/glaive-simple.webp
 name: The Thundering Blade of the House of Sugimatu
 system:
   actions:
-    - _id: fQrYPgDejfGSqCiB
-      ability:
-        attack: _default
-        critMult: 4
-        critRange: 20
-        damage: str
-      actionType: mwak
-      activation:
-        type: attack
-        unchained:
-          type: attack
-      damage:
-        critParts:
-          - formula: 3d8
-            types:
-              - sonic
-        parts:
-          - formula: sizeRoll(1, 8, @size)
-            types:
-              - slashing
-      duration:
-        units: inst
-      extraAttacks:
-        type: standard
-      name: Attack
-      range:
-        units: reach
-        value: '0'
-    - _id: sfDC1rLiJdTbgSlu
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      duration:
-        units: inst
-      name: On crit Save
-      save:
-        dc: '14'
-        description: Fortitude, negates deafend
-        type: fort
-    - _id: B79Wxil2IOXJeuJ2
+    B79Wxil2IOXJeuJ2:
+      _id: B79Wxil2IOXJeuJ2
       actionType: spellsave
       activation:
         type: standard
@@ -78,6 +39,51 @@ system:
         dc: 10 + 4[Spell Level] + 2[Spellcasting Ability]
         description: Fortitude partial or Reflex negates (object); see text
         type: fort
+      sort: 200000
+    fQrYPgDejfGSqCiB:
+      _id: fQrYPgDejfGSqCiB
+      ability:
+        attack: _default
+        critMult: 4
+        critRange: 20
+        damage: str
+      actionType: mwak
+      activation:
+        type: attack
+        unchained:
+          type: attack
+      damage:
+        critParts:
+          - formula: 3d8
+            types:
+              - sonic
+        parts:
+          - formula: sizeRoll(1, 8, @size)
+            types:
+              - slashing
+      duration:
+        units: inst
+      extraAttacks:
+        type: standard
+      name: Attack
+      range:
+        units: reach
+        value: '0'
+      sort: 0
+    sfDC1rLiJdTbgSlu:
+      _id: sfDC1rLiJdTbgSlu
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      duration:
+        units: inst
+      name: On crit Save
+      save:
+        dc: '14'
+        description: Fortitude, negates deafend
+        type: fort
+      sort: 100000
   aura:
     school: evo
   baseTypes:

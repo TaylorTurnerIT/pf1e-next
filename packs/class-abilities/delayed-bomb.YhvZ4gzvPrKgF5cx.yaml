@@ -6,16 +6,8 @@ img: icons/weapons/thrown/bomb-timer.webp
 name: Delayed Bomb
 system:
   actions:
-    - _id: PI4ALKQniq0TUXU9
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      duration:
-        units: seeText
-      name: Prepare
-    - _id: FOqQZ47HBxr4OSWb
+    FOqQZ47HBxr4OSWb:
+      _id: FOqQZ47HBxr4OSWb
       ability:
         damage: int
         damageMult: 1
@@ -46,10 +38,22 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex halves splash damage
         type: ref
+      sort: 100000
       splash: true
       touch: true
       uses:
         cost: '0'
+    PI4ALKQniq0TUXU9:
+      _id: PI4ALKQniq0TUXU9
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: seeText
+      name: Prepare
+      sort: 0
   associations:
     classes:
       - Alchemist

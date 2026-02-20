@@ -7,12 +7,14 @@ img: icons/commodities/flowers/clover.webp
 name: Four-Leaf Clover
 system:
   actions:
-    - _id: DU4lt9lePu2WclMN
+    DU4lt9lePu2WclMN:
+      _id: DU4lt9lePu2WclMN
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   aura:
     school: evo
   cl: 5

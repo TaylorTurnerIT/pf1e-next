@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Oasis
 system:
   actions:
-    - _id: uhwg9mb8otkt3jdg
+    uhwg9mb8otkt3jdg:
+      _id: uhwg9mb8otkt3jdg
       activation:
         cost: 30
         type: minute
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     divineFocus: 2
     material: true

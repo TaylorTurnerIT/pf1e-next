@@ -6,7 +6,8 @@ img: systems/pf1/icons/skills/blue_02.jpg
 name: Wingover
 system:
   actions:
-    - _id: ZtaRgk2gHCEE4WdN
+    ZtaRgk2gHCEE4WdN:
+      _id: ZtaRgk2gHCEE4WdN
       activation:
         type: free
         unchained:
@@ -16,6 +17,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
   description:
     summary: >-
       Turn up to 180 degrees while flying once per round without the need of a

@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/wooden-stake.png
 name: Wooden Stake
 system:
   actions:
-    - _id: zye4zhg9qsamhdqz
+    zye4zhg9qsamhdqz:
+      _id: zye4zhg9qsamhdqz
       ability:
         attack: _default
         critMult: 2
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '10'
+      sort: 0
   baseTypes:
     - Wooden Stake
   description:

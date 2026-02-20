@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Spirit Bonds
 system:
   actions:
-    - _id: rqo57xdg0phvb5m7
+    rqo57xdg0phvb5m7:
+      _id: rqo57xdg0phvb5m7
       activation:
         type: hour
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you; see text
   components:

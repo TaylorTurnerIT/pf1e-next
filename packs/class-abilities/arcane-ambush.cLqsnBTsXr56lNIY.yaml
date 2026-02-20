@@ -7,12 +7,14 @@ name: Arcane Ambush
 system:
   abilityType: su
   actions:
-    - _id: mexn0t94nhf816p3
+    mexn0t94nhf816p3:
+      _id: mexn0t94nhf816p3
       activation:
         type: swift
         unchained:
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Sorcerer

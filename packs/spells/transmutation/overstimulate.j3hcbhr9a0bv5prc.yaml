@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Overstimulate
 system:
   actions:
-    - _id: itq42bgg9a6i0rou
+    itq42bgg9a6i0rou:
+      _id: itq42bgg9a6i0rou
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Fortitude negates
         harmless: true
         type: fort
+      sort: 0
       target:
         value: one creature
   components:

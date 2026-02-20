@@ -7,12 +7,14 @@ img: icons/weapons/staves/staff-animal-skull-horn-brown.webp
 name: Scarring Metamagic Rod
 system:
   actions:
-    - _id: WEse25NBekZyP9o7
+    WEse25NBekZyP9o7:
+      _id: WEse25NBekZyP9o7
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Use
+      sort: 0
   cl: 17
   description:
     value: >-

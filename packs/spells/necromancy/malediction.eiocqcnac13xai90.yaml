@@ -7,7 +7,8 @@ img: icons/magic/death/skeleton-skull-soul-blue.webp
 name: Malediction
 system:
   actions:
-    - _id: bve3wpv6r56um272
+    bve3wpv6r56um272:
+      _id: bve3wpv6r56um272
       ability:
         attack: str
         critMult: 2
@@ -27,6 +28,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: 1 creature touched
       touch: true

@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Psychic Surgery
 system:
   actions:
-    - _id: jz63rjgd5a8rn7ag
+    jz63rjgd5a8rn7ag:
+      _id: jz63rjgd5a8rn7ag
       activation:
         cost: 10
         type: minute
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: one willing and living creature
   components:

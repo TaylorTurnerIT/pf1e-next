@@ -7,7 +7,8 @@ name: Righteous Awe
 system:
   abilityType: su
   actions:
-    - _id: 4lqjv8bhqnejm9k1
+    4lqjv8bhqnejm9k1:
+      _id: 4lqjv8bhqnejm9k1
       activation:
         type: free
         unchained:
@@ -17,6 +18,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
       touch: true

@@ -7,12 +7,14 @@ img: icons/equipment/chest/breastplate-layered-gold.webp
 name: HEV suit
 system:
   actions:
-    - _id: g1f7pyy5ghfwua0m
+    g1f7pyy5ghfwua0m:
+      _id: g1f7pyy5ghfwua0m
       activation:
         type: passive
         unchained:
           type: passive
       name: Use
+      sort: 0
   armor:
     acp: 4
     dex: 3

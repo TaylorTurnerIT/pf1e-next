@@ -7,7 +7,8 @@ img: icons/magic/air/wind-tornado-cyclone-white.webp
 name: Rope Tornado
 system:
   actions:
-    - _id: YKRgmFj8XrhqUjOL
+    YKRgmFj8XrhqUjOL:
+      _id: YKRgmFj8XrhqUjOL
       actionType: spellsave
       activation:
         type: standard
@@ -27,6 +28,7 @@ system:
       save:
         description: Reflex negates
         type: ref
+      sort: 0
   components:
     material: true
     somatic: true

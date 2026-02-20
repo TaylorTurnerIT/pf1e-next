@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/tongi.png
 name: Tongi
 system:
   actions:
-    - _id: 05wi5tsd6ifqipp6
+    05wi5tsd6ifqipp6:
+      _id: 05wi5tsd6ifqipp6
       ability:
         attack: _default
         critMult: 3
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Tongi
   description:

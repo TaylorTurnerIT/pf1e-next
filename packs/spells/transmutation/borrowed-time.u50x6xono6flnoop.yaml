@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Borrowed Time
 system:
   actions:
-    - _id: 62cb19rsb1m6mo8i
+    62cb19rsb1m6mo8i:
+      _id: 62cb19rsb1m6mo8i
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

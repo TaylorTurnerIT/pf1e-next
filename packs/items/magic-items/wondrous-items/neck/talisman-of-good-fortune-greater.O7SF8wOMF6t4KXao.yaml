@@ -7,12 +7,14 @@ img: icons/equipment/neck/pendant-rough-gold-purple.webp
 name: Talisman of Good Fortune, Greater
 system:
   actions:
-    - _id: 887hd516YeQKI45t
+    887hd516YeQKI45t:
+      _id: 887hd516YeQKI45t
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Use
+      sort: 0
   aura:
     school: enc
   cl: 7

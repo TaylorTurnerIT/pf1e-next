@@ -7,20 +7,8 @@ img: icons/weapons/thrown/bomb-fuse-black-pink.webp
 name: Grenade (flash grenade)
 system:
   actions:
-    - _id: dNERbHUFRdg11C5V
-      activation:
-        type: free
-        unchained:
-          type: free
-      duration:
-        units: inst
-      name: Prime
-      uses:
-        cost: '0'
-        self:
-          per: single
-          value: 1
-    - _id: 1iXXW0ByEe7AIFrA
+    1iXXW0ByEe7AIFrA:
+      _id: 1iXXW0ByEe7AIFrA
       ability:
         attack: _default
         critMult: 2
@@ -37,7 +25,24 @@ system:
         maxIncrements: 5
         units: ft
         value: '10'
-    - _id: dx3r4wjll87p9sy7
+      sort: 100000
+    dNERbHUFRdg11C5V:
+      _id: dNERbHUFRdg11C5V
+      activation:
+        type: free
+        unchained:
+          type: free
+      duration:
+        units: inst
+      name: Prime
+      sort: 0
+      uses:
+        cost: '0'
+        self:
+          per: single
+          value: 1
+    dx3r4wjll87p9sy7:
+      _id: dx3r4wjll87p9sy7
       activation:
         type: nonaction
         unchained:
@@ -58,6 +63,7 @@ system:
         dc: '15'
         description: Fortitude negates
         type: fort
+      sort: 200000
       splash: true
       uses:
         cost: '0'

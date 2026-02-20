@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Kiss of the First World
 system:
   actions:
-    - _id: 42uvk30stgp443yh
+    42uvk30stgp443yh:
+      _id: 42uvk30stgp443yh
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: living or undead creature touched
   components:

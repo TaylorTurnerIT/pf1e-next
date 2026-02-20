@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Hero's Defiance
 system:
   actions:
-    - _id: troiay87q1ftskrj
+    troiay87q1ftskrj:
+      _id: troiay87q1ftskrj
       actionType: heal
       activation:
         type: immediate
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

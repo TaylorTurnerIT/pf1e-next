@@ -7,7 +7,8 @@ img: icons/magic/defensive/barrier-shield-dome-deflect-teal.webp
 name: Protection from Chaos, Communal
 system:
   actions:
-    - _id: mnn8l0q4uwowidvv
+    mnn8l0q4uwowidvv:
+      _id: mnn8l0q4uwowidvv
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creatures touched
   components:

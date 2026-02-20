@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Absorbing Touch
 system:
   actions:
-    - _id: 09x5rdcg6gcgedpv
+    09x5rdcg6gcgedpv:
+      _id: 09x5rdcg6gcgedpv
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Fortitude negates (object)
         type: fort
+      sort: 0
       target:
         value: object touched
   components:

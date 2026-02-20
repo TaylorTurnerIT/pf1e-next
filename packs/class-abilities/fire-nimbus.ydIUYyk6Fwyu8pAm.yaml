@@ -7,7 +7,8 @@ name: Fire Nimbus
 system:
   abilityType: su
   actions:
-    - _id: 26sxxp0vmkeyrfed
+    26sxxp0vmkeyrfed:
+      _id: 26sxxp0vmkeyrfed
       actionType: save
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.wis.mod
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   associations:

@@ -6,7 +6,8 @@ img: systems/pf1/icons/skills/red_13.jpg
 name: Sneak Attack (UC)
 system:
   actions:
-    - _id: 3121tfns5ck508lz
+    3121tfns5ck508lz:
+      _id: 3121tfns5ck508lz
       activation:
         type: nonaction
         unchained:
@@ -17,6 +18,7 @@ system:
             types:
               - precision
       name: Use
+      sort: 0
   associations:
     classes:
       - Rogue (Unchained)

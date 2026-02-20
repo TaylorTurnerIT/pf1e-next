@@ -7,7 +7,8 @@ name: Convert Wand
 system:
   abilityType: su
   actions:
-    - _id: 8mcjadxho45he0mu
+    8mcjadxho45he0mu:
+      _id: 8mcjadxho45he0mu
       activation:
         type: full
         unchained:
@@ -17,6 +18,7 @@ system:
         units: minute
         value: '1'
       name: Use
+      sort: 0
   associations:
     classes:
       - Arcanist

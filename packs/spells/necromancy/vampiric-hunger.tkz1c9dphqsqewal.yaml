@@ -7,7 +7,8 @@ img: icons/magic/death/mouth-bite-fangs-vampire.webp
 name: Vampiric Hunger
 system:
   actions:
-    - _id: l61dguowlbgx6v1q
+    l61dguowlbgx6v1q:
+      _id: l61dguowlbgx6v1q
       actionType: spellsave
       activation:
         type: round
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

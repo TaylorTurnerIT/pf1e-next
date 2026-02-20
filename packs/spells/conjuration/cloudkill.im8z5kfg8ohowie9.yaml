@@ -7,7 +7,8 @@ img: icons/magic/air/fog-gas-smoke-dense-brown.webp
 name: Cloudkill
 system:
   actions:
-    - _id: fsqtt01a869n1ted
+    fsqtt01a869n1ted:
+      _id: fsqtt01a869n1ted
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Fortitude partial; see text
         type: fort
+      sort: 0
   components:
     somatic: true
     verbal: true

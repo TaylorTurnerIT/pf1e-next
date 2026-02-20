@@ -7,7 +7,8 @@ img: systems/pf1/icons/skills/light_02.jpg
 name: Heightened Awareness
 system:
   actions:
-    - _id: 9kwbpg3ydy5whp0h
+    9kwbpg3ydy5whp0h:
+      _id: 9kwbpg3ydy5whp0h
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Illusion of Treachery, Greater
 system:
   actions:
-    - _id: rghvayqww6q88afy
+    rghvayqww6q88afy:
+      _id: rghvayqww6q88afy
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will disbelief
         type: will
+      sort: 0
       target:
         value: you and one creature
   components:

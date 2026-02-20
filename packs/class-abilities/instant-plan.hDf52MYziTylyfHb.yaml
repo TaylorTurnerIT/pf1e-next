@@ -7,7 +7,8 @@ name: Instant Plan
 system:
   abilityType: ex
   actions:
-    - _id: vp31pvi3sueofmbc
+    vp31pvi3sueofmbc:
+      _id: vp31pvi3sueofmbc
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: allies
   associations:

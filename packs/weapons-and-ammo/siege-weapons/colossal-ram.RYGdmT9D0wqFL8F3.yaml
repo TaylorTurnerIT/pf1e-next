@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/dwarven-sphinx-hammer.PNG
 name: Colossal Ram
 system:
   actions:
-    - _id: ipdweogg4bbx139p
+    ipdweogg4bbx139p:
+      _id: ipdweogg4bbx139p
       ability:
         attack: _default
         critMult: 3
@@ -37,6 +38,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Ram
   description:

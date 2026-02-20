@@ -7,12 +7,14 @@ name: Powerful Healer
 system:
   abilityType: su
   actions:
-    - _id: 2bo96rh1ayowkvjl
+    2bo96rh1ayowkvjl:
+      _id: 2bo96rh1ayowkvjl
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Warpriest

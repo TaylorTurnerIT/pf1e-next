@@ -7,7 +7,8 @@ name: Decisive Strike
 system:
   abilityType: su
   actions:
-    - _id: blc5ro9ni27jbygg
+    blc5ro9ni27jbygg:
+      _id: blc5ro9ni27jbygg
       activation:
         type: swift
         unchained:
@@ -18,6 +19,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: one ally
   associations:

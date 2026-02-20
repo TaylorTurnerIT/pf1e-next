@@ -7,7 +7,8 @@ name: Wings (SHA)
 system:
   abilityType: su
   actions:
-    - _id: nvzm27u3zbmg6hsh
+    nvzm27u3zbmg6hsh:
+      _id: nvzm27u3zbmg6hsh
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

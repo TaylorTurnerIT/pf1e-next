@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Hollow Blades
 system:
   actions:
-    - _id: t0ez5bp31tw15dfp
+    t0ez5bp31tw15dfp:
+      _id: t0ez5bp31tw15dfp
       actionType: spellsave
       activation:
         type: round
@@ -23,6 +24,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: one creature
   components:

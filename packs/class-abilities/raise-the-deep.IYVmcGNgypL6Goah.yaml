@@ -7,7 +7,8 @@ name: Raise the Deep
 system:
   abilityType: sp
   actions:
-    - _id: gnzemrf08p5p5o2r
+    gnzemrf08p5p5o2r:
+      _id: gnzemrf08p5p5o2r
       activation:
         type: standard
         unchained:
@@ -17,6 +18,7 @@ system:
         units: round
         value: '@class.level'
       name: Use
+      sort: 0
   associations:
     classes:
       - Sorcerer

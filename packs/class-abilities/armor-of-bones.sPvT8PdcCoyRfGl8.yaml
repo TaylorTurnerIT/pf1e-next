@@ -7,7 +7,8 @@ name: Armor of Bones
 system:
   abilityType: su
   actions:
-    - _id: 9omd88tbx347wmm3
+    9omd88tbx347wmm3:
+      _id: 9omd88tbx347wmm3
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

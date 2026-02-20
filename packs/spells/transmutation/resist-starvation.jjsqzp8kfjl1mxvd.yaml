@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Resist Starvation
 system:
   actions:
-    - _id: stwp1m98z5ck08u1
+    stwp1m98z5ck08u1:
+      _id: stwp1m98z5ck08u1
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: one living creature touched
   components:

@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/boarding-axe.PNG
 name: Boarding Axe
 system:
   actions:
-    - _id: 84tedp19yjn6lixb
+    84tedp19yjn6lixb:
+      _id: 84tedp19yjn6lixb
       ability:
         attack: _default
         critMult: 3
@@ -32,6 +33,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Boarding Axe
   description:

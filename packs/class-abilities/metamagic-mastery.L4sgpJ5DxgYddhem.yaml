@@ -7,12 +7,14 @@ name: Metamagic Mastery
 system:
   abilityType: su
   actions:
-    - _id: cdkrrf3930vy3d6f
+    cdkrrf3930vy3d6f:
+      _id: cdkrrf3930vy3d6f
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Wizard

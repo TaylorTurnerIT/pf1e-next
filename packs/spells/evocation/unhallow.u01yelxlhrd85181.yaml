@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Unhallow
 system:
   actions:
-    - _id: 535ogveeqz29tg3v
+    535ogveeqz29tg3v:
+      _id: 535ogveeqz29tg3v
       actionType: spellsave
       activation:
         cost: 24
@@ -26,6 +27,7 @@ system:
         units: touch
       save:
         description: see text
+      sort: 0
   components:
     material: true
     somatic: true

@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/sword-two-bladed.png
 name: Seven-Branched Sword
 system:
   actions:
-    - _id: j4962fhm4bcxovw2
+    j4962fhm4bcxovw2:
+      _id: j4962fhm4bcxovw2
       ability:
         attack: _default
         critMult: 3
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Seven-Branched Sword
   description:

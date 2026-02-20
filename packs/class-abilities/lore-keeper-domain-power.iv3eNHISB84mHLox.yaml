@@ -7,7 +7,8 @@ name: Lore Keeper (Domain Power)
 system:
   abilityType: sp
   actions:
-    - _id: eliuplljjuhh80pn
+    eliuplljjuhh80pn:
+      _id: eliuplljjuhh80pn
       ability:
         attack: str
         critMult: 2
@@ -23,6 +24,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
       touch: true

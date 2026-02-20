@@ -7,7 +7,8 @@ name: Necromantic Servant
 system:
   abilityType: sp
   actions:
-    - _id: nahbcwe2ddlds3i9
+    nahbcwe2ddlds3i9:
+      _id: nahbcwe2ddlds3i9
       activation:
         type: standard
         unchained:
@@ -17,6 +18,7 @@ system:
         units: minute
         value: 10 * @class.level
       name: Use
+      sort: 0
   associations:
     classes:
       - Occultist

@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/pick-light.PNG
 name: Light Pick
 system:
   actions:
-    - _id: xh6r1n6a2f0h92cx
+    xh6r1n6a2f0h92cx:
+      _id: xh6r1n6a2f0h92cx
       ability:
         attack: _default
         critMult: 4
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Light Pick
   description:

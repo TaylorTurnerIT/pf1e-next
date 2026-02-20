@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Fiery Runes
 system:
   actions:
-    - _id: pqumgdjnslpi5q82
+    pqumgdjnslpi5q82:
+      _id: pqumgdjnslpi5q82
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: melee weapon touched
   components:

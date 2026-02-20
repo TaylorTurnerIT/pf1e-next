@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Desecrate
 system:
   actions:
-    - _id: xop4tfrztadwefgo
+    xop4tfrztadwefgo:
+      _id: xop4tfrztadwefgo
       activation:
         type: standard
         unchained:
@@ -26,6 +27,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     divineFocus: 1
     material: true

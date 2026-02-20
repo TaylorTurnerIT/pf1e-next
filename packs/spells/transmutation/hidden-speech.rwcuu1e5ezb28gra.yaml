@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Hidden Speech
 system:
   actions:
-    - _id: f12grmlhfdi0byi8
+    f12grmlhfdi0byi8:
+      _id: f12grmlhfdi0byi8
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: >-
           you plus one creature/level, no two of which can be more than 30 ft.

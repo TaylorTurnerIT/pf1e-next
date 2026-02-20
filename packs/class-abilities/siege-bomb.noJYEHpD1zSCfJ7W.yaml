@@ -6,7 +6,8 @@ img: icons/magic/fire/flame-burning-building.webp
 name: Siege Bomb
 system:
   actions:
-    - _id: GF33SXBg8xnuZKji
+    GF33SXBg8xnuZKji:
+      _id: GF33SXBg8xnuZKji
       activation:
         type: standard
         unchained:
@@ -17,7 +18,9 @@ system:
       name: Infuse Ammo
       range:
         units: touch
-    - _id: uu9JROLfpQvYr86U
+      sort: 0
+    uu9JROLfpQvYr86U:
+      _id: uu9JROLfpQvYr86U
       activation:
         type: nonaction
         unchained:
@@ -34,6 +37,7 @@ system:
         size: '20'
         type: circle
       name: Siege weapon additional fire damage
+      sort: 100000
       splash: true
       touch: true
       uses:

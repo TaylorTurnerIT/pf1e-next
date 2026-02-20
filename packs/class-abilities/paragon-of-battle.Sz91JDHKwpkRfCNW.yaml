@@ -7,7 +7,8 @@ name: Paragon of Battle
 system:
   abilityType: su
   actions:
-    - _id: sgkjz7pyecbwen0w
+    sgkjz7pyecbwen0w:
+      _id: sgkjz7pyecbwen0w
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

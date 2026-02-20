@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/sling.png
 name: Halfling Stitched Sling
 system:
   actions:
-    - _id: vk6lcbd9kwtzk2ac
+    vk6lcbd9kwtzk2ac:
+      _id: vk6lcbd9kwtzk2ac
       ability:
         attack: _default
         critMult: 2
@@ -32,6 +33,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   ammo:
     type: slingBullet
   baseTypes:

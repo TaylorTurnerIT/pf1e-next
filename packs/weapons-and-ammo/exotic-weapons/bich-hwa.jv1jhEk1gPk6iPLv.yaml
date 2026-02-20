@@ -7,7 +7,8 @@ img: icons/weapons/swords/scimitar-guard.webp
 name: Bich'hwa
 system:
   actions:
-    - _id: bcbxbop1deqxphfw
+    bcbxbop1deqxphfw:
+      _id: bcbxbop1deqxphfw
       ability:
         attack: _default
         critMult: 2
@@ -32,6 +33,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Bich'hwa
   description:

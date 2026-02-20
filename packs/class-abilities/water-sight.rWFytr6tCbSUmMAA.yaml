@@ -7,7 +7,8 @@ name: Water Sight
 system:
   abilityType: su
   actions:
-    - _id: u7ykj9r5bchg0zov
+    u7ykj9r5bchg0zov:
+      _id: u7ykj9r5bchg0zov
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

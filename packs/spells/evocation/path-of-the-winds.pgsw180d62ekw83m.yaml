@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Path of the Winds
 system:
   actions:
-    - _id: lkbouyf0l7tnhxmh
+    lkbouyf0l7tnhxmh:
+      _id: lkbouyf0l7tnhxmh
       actionType: spellsave
       activation:
         type: standard
@@ -26,6 +27,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
   components:
     somatic: true
     verbal: true

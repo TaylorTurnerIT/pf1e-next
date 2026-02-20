@@ -7,7 +7,8 @@ img: icons/creatures/magical/humanoid-silhouette-glowing-pink.webp
 name: Dismissal
 system:
   actions:
-    - _id: t4uqlp5e96tik0s1
+    t4uqlp5e96tik0s1:
+      _id: t4uqlp5e96tik0s1
       actionType: spellsave
       activation:
         type: standard
@@ -22,10 +23,9 @@ system:
       save:
         description: Will negates; see text
         type: will
+      sort: 0
       target:
         value: one extraplanar creature
-      targets:
-        limit: '1'
   components:
     divineFocus: 1
     somatic: true

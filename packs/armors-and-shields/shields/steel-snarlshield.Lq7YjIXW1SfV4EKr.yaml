@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/armor/shield-heavy-metal.png
 name: Steel Snarlshield
 system:
   actions:
-    - _id: 8pYn5Bv9wzk9XSkW
+    8pYn5Bv9wzk9XSkW:
+      _id: 8pYn5Bv9wzk9XSkW
       ability:
         attack: str
         critMult: 2
@@ -30,6 +31,7 @@ system:
       name: Bash
       range:
         units: melee
+      sort: 0
   armor:
     acp: 3
     material:

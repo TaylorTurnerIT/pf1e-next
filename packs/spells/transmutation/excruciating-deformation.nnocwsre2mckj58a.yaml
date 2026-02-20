@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Excruciating Deformation
 system:
   actions:
-    - _id: dm7nh8bde5leja9e
+    dm7nh8bde5leja9e:
+      _id: dm7nh8bde5leja9e
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Fortitude partial (see text)
         type: fort
+      sort: 0
       target:
         value: creature touched
   components:

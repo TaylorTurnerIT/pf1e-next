@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Enhance Water
 system:
   actions:
-    - _id: zj4d12d7u7kbqr6k
+    zj4d12d7u7kbqr6k:
+      _id: zj4d12d7u7kbqr6k
       actionType: spellsave
       activation:
         type: round
@@ -23,6 +24,7 @@ system:
         description: Fortitude negates (object)
         harmless: true
         type: fort
+      sort: 0
       target:
         value: 1 pint of water/level
   components:

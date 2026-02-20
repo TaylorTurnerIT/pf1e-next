@@ -7,7 +7,8 @@ img: icons/magic/life/heart-shadow-red.webp
 name: False Life, Greater
 system:
   actions:
-    - _id: qo76t3tkknjzo7bw
+    qo76t3tkknjzo7bw:
+      _id: qo76t3tkknjzo7bw
       actionType: heal
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

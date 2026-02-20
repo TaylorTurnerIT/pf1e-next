@@ -7,7 +7,30 @@ img: systems/pf1/icons/items/weapons/blowgun.PNG
 name: Poisoned Sand Tube
 system:
   actions:
-    - _id: xmgzzurict914bso
+    ipJnX0SfXIGYQOPN:
+      _id: ipJnX0SfXIGYQOPN
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      area: Cone
+      duration:
+        units: inst
+      measureTemplate:
+        area: burst
+        origin:
+          center: true
+          self: true
+        size: '15'
+        type: cone
+      name: Blow Poison
+      range:
+        units: ft
+        value: '15'
+      sort: 100000
+    xmgzzurict914bso:
+      _id: xmgzzurict914bso
       activation:
         type: standard
         unchained:
@@ -31,26 +54,7 @@ system:
         dc: '12'
         description: Fortitude negates
         type: fort
-    - _id: ipJnX0SfXIGYQOPN
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      area: Cone
-      duration:
-        units: inst
-      measureTemplate:
-        area: burst
-        origin:
-          center: true
-          self: true
-        size: '15'
-        type: cone
-      name: Blow Poison
-      range:
-        units: ft
-        value: '15'
+      sort: 0
   baseTypes:
     - Poisoned Sand Tube
   description:

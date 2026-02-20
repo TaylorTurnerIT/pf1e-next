@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Undetectable Trap
 system:
   actions:
-    - _id: x2o4w9i8tjta94lt
+    x2o4w9i8tjta94lt:
+      _id: x2o4w9i8tjta94lt
       activation:
         cost: 10
         type: minute
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: trap touched
   components:

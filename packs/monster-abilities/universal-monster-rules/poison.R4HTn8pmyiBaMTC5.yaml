@@ -8,7 +8,8 @@ name: Poison
 system:
   abilityType: ex
   actions:
-    - _id: nWQEJMqSqeqKAevY
+    nWQEJMqSqeqKAevY:
+      _id: nWQEJMqSqeqKAevY
       actionType: save
       activation:
         type: nonaction
@@ -22,6 +23,7 @@ system:
         dc: 10 + floor(@attributes.hd.total / 2) + @abilities.con.mod
         description: Fortitude negates
         type: fort
+      sort: 0
   description:
     instructions: >-
       <p>Change the description above, then on <em>Use</em> (Details tab) change

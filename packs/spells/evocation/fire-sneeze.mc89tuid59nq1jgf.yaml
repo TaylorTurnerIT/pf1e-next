@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Fire Sneeze
 system:
   actions:
-    - _id: 5yxp402mqjtxtusu
+    5yxp402mqjtxtusu:
+      _id: 5yxp402mqjtxtusu
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Reflex half
         type: ref
+      sort: 0
       target:
         value: you
   components:

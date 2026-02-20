@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Unwelcome Halo
 system:
   actions:
-    - _id: 8kcyrvqa4e56jmy8
+    8kcyrvqa4e56jmy8:
+      _id: 8kcyrvqa4e56jmy8
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one nongood creature
   components:

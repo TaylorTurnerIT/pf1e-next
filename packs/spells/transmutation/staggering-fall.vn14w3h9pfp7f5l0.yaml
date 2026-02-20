@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Staggering Fall
 system:
   actions:
-    - _id: atj3i6p7q5o7wqs0
+    atj3i6p7q5o7wqs0:
+      _id: atj3i6p7q5o7wqs0
       actionType: spellsave
       activation:
         type: immediate
@@ -22,6 +23,7 @@ system:
       save:
         description: Fort. partial (see below)
         type: fort
+      sort: 0
       target:
         value: one falling creature
   components:

@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Resplendent Mansion
 system:
   actions:
-    - _id: vcj36i5t2whyz4j0
+    vcj36i5t2whyz4j0:
+      _id: vcj36i5t2whyz4j0
       activation:
         type: minute
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: long
+      sort: 0
   components:
     focus: true
     somatic: true

@@ -7,12 +7,14 @@ img: icons/equipment/neck/pendant-rough-gold-purple.webp
 name: Talisman of Freedom, Greater
 system:
   actions:
-    - _id: enJpucuDMwDy0hsM
+    enJpucuDMwDy0hsM:
+      _id: enJpucuDMwDy0hsM
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Use
+      sort: 0
   aura:
     school: abj
   cl: 7

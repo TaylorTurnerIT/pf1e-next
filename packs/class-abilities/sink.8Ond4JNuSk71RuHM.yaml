@@ -7,7 +7,8 @@ name: Sink
 system:
   abilityType: su
   actions:
-    - _id: cvq1vpe0ehsbdiqi
+    cvq1vpe0ehsbdiqi:
+      _id: cvq1vpe0ehsbdiqi
       actionType: save
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Fortitude reduces duration to 1 round
         type: fort
+      sort: 0
       target:
         value: one creature
   associations:

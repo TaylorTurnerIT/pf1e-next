@@ -8,7 +8,8 @@ name: Detonation Infusion
 system:
   abilityType: sp
   actions:
-    - _id: aDhJDhl0t1uOdpDi
+    aDhJDhl0t1uOdpDi:
+      _id: aDhJDhl0t1uOdpDi
       ability:
         attack: dex
         critMult: 2
@@ -49,10 +50,12 @@ system:
         dc: 10[Base] + 4[Level] + @abilities.dex.mod[Dex]
         description: Reflex halves
         type: ref
+      sort: 0
       touch: true
       uses:
         cost: '3'
-    - _id: zykJGOh5g1ICZnVb
+    zykJGOh5g1ICZnVb:
+      _id: zykJGOh5g1ICZnVb
       ability:
         attack: dex
         critMult: 2
@@ -93,6 +96,7 @@ system:
         dc: 10[Base] + 4[Level] + @abilities.dex.mod[Dex]
         description: Reflex halves
         type: ref
+      sort: 100000
       touch: true
       uses:
         cost: '3'

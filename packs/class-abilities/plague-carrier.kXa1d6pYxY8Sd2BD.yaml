@@ -7,7 +7,8 @@ name: Plague Carrier
 system:
   abilityType: su
   actions:
-    - _id: CroLorHFMhVlsJXH
+    CroLorHFMhVlsJXH:
+      _id: CroLorHFMhVlsJXH
       ability:
         attack: str
         critMult: 2
@@ -26,10 +27,12 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: One target
       touch: true
-    - _id: JUezfJb6ajdZPm6f
+    JUezfJb6ajdZPm6f:
+      _id: JUezfJb6ajdZPm6f
       activation:
         type: swift
         unchained:
@@ -39,6 +42,7 @@ system:
       name: Surpess
       range:
         units: personal
+      sort: 100000
   associations:
     classes:
       - Sorcerer

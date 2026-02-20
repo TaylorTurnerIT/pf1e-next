@@ -7,7 +7,33 @@ img: systems/pf1/icons/items/weapons/trident.PNG
 name: Trident
 system:
   actions:
-    - _id: xzamnmf2rl7rxs0w
+    NuickNLEH0YVjDE1:
+      _id: NuickNLEH0YVjDE1
+      ability:
+        attack: _default
+        critMult: 2
+        critRange: 20
+        damage: str
+      actionType: twak
+      activation:
+        type: attack
+        unchained:
+          type: attack
+      damage:
+        parts:
+          - formula: sizeRoll(1, 8, @size)
+            types:
+              - piercing
+      duration:
+        units: inst
+      name: Throw
+      range:
+        maxIncrements: 5
+        units: ft
+        value: '10'
+      sort: 100000
+    xzamnmf2rl7rxs0w:
+      _id: xzamnmf2rl7rxs0w
       ability:
         attack: _default
         critMult: 2
@@ -31,31 +57,9 @@ system:
       range:
         units: melee
         value: '10'
+      sort: 0
       uses:
         cost: '0'
-    - _id: NuickNLEH0YVjDE1
-      ability:
-        attack: _default
-        critMult: 2
-        critRange: 20
-        damage: str
-      actionType: twak
-      activation:
-        type: attack
-        unchained:
-          type: attack
-      damage:
-        parts:
-          - formula: sizeRoll(1, 8, @size)
-            types:
-              - piercing
-      duration:
-        units: inst
-      name: Throw
-      range:
-        maxIncrements: 5
-        units: ft
-        value: '10'
   baseTypes:
     - Trident
   description:

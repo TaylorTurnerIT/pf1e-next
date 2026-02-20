@@ -7,7 +7,8 @@ name: Elemental Strikes
 system:
   abilityType: su
   actions:
-    - _id: 73xwe16fgxj9gei1
+    73xwe16fgxj9gei1:
+      _id: 73xwe16fgxj9gei1
       activation:
         type: swift
         unchained:
@@ -16,6 +17,7 @@ system:
         units: round
         value: '1'
       name: Use
+      sort: 0
   associations:
     classes:
       - Bloodrager

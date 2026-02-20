@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Aura of the Unremarkable
 system:
   actions:
-    - _id: f1od3qtd799l2h4x
+    f1od3qtd799l2h4x:
+      _id: f1od3qtd799l2h4x
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: non-allied creatures within a 30-ft. emanation
   components:

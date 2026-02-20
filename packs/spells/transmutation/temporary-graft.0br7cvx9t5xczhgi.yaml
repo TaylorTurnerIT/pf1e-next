@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Temporary Graft
 system:
   actions:
-    - _id: 108qao91rylk9neh
+    108qao91rylk9neh:
+      _id: 108qao91rylk9neh
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

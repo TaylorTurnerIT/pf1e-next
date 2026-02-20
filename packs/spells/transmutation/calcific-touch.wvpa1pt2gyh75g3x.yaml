@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Calcific Touch
 system:
   actions:
-    - _id: af49ge3v5pshg8he
+    af49ge3v5pshg8he:
+      _id: af49ge3v5pshg8he
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Fortitude partial
         type: fort
+      sort: 0
       target:
         value: creature or creatures touched (up to one per level)
   components:

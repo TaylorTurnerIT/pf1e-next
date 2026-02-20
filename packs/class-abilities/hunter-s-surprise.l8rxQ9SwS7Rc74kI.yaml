@@ -7,12 +7,14 @@ name: Hunter's Surprise
 system:
   abilityType: ex
   actions:
-    - _id: 3ttj6s12f7qlz6ss
+    3ttj6s12f7qlz6ss:
+      _id: 3ttj6s12f7qlz6ss
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Rogue

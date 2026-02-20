@@ -7,7 +7,8 @@ name: Plague's Caress
 system:
   abilityType: sp
   actions:
-    - _id: ymmp2agvn5nmklee
+    ymmp2agvn5nmklee:
+      _id: ymmp2agvn5nmklee
       ability:
         critMult: 2
         critRange: 20
@@ -23,6 +24,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
       touch: true

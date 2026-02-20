@@ -7,33 +7,8 @@ img: icons/weapons/daggers/dagger-curved-guard-blue.webp
 name: Deadly Kiss
 system:
   actions:
-    - _id: c4qbos2a6mteap4n
-      ability:
-        attack: _default
-        critMult: 2
-        critRange: 19
-        damage: str
-      actionType: mwak
-      activation:
-        type: attack
-        unchained:
-          type: attack
-      damage:
-        parts:
-          - formula: sizeRoll(1, 4, @size)
-            types:
-              - slashing
-              - piercing
-      duration:
-        units: inst
-      extraAttacks:
-        type: standard
-      img: icons/weapons/daggers/dagger-curved-guard-blue.webp
-      name: Attack
-      range:
-        units: melee
-      tag: deadlyKiss
-    - _id: YBSqDo797ampLGXP
+    YBSqDo797ampLGXP:
+      _id: YBSqDo797ampLGXP
       ability:
         attack: _default
         critMult: 2
@@ -58,7 +33,37 @@ system:
         maxIncrements: 5
         units: ft
         value: '10'
-    - _id: p2zcgsqao2oWPBSs
+      sort: 100000
+    c4qbos2a6mteap4n:
+      _id: c4qbos2a6mteap4n
+      ability:
+        attack: _default
+        critMult: 2
+        critRange: 19
+        damage: str
+      actionType: mwak
+      activation:
+        type: attack
+        unchained:
+          type: attack
+      damage:
+        parts:
+          - formula: sizeRoll(1, 4, @size)
+            types:
+              - slashing
+              - piercing
+      duration:
+        units: inst
+      extraAttacks:
+        type: standard
+      img: icons/weapons/daggers/dagger-curved-guard-blue.webp
+      name: Attack
+      range:
+        units: melee
+      sort: 0
+      tag: deadlyKiss
+    p2zcgsqao2oWPBSs:
+      _id: p2zcgsqao2oWPBSs
       activation:
         type: swift
         unchained:
@@ -68,6 +73,7 @@ system:
       name: Apply poison
       range:
         units: personal
+      sort: 200000
   aura:
     school: evo
   baseTypes:

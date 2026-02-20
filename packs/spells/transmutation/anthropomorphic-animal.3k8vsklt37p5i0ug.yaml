@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Anthropomorphic Animal
 system:
   actions:
-    - _id: eofsa24p3zh78cwo
+    eofsa24p3zh78cwo:
+      _id: eofsa24p3zh78cwo
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: animal touched
   components:

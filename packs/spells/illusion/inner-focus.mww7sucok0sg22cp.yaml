@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Inner Focus
 system:
   actions:
-    - _id: ob522sht8qzsf3u9
+    ob522sht8qzsf3u9:
+      _id: ob522sht8qzsf3u9
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: none
         harmless: true
+      sort: 0
       target:
         value: you
   components:

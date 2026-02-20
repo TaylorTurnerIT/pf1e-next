@@ -7,13 +7,15 @@ name: Smokesight
 system:
   abilityType: su
   actions:
-    - _id: 8jQJhaPhju59JFgt
+    8jQJhaPhju59JFgt:
+      _id: 8jQJhaPhju59JFgt
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
       name: Use
+      sort: 0
       target:
         value: Creature touched
       touch: true

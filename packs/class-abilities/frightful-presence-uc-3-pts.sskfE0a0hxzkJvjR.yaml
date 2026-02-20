@@ -7,7 +7,8 @@ name: Frightful Presence (UC) (3 pts)
 system:
   abilityType: ex
   actions:
-    - _id: IhrWTlWjod2v7D48
+    IhrWTlWjod2v7D48:
+      _id: IhrWTlWjod2v7D48
       actionType: save
       activation:
         type: free
@@ -32,6 +33,7 @@ system:
         dc: 10 + floor(@attributes.hd.total / 2) + @abilities.cha.mod
         description: Will negates
         type: will
+      sort: 0
       target:
         value: opponents within range
   associations:

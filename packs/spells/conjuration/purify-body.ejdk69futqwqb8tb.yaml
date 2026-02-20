@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Purify Body
 system:
   actions:
-    - _id: wwd3obg3qtqtpwwn
+    wwd3obg3qtqtpwwn:
+      _id: wwd3obg3qtqtpwwn
       actionType: heal
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: living creature touched
   components:

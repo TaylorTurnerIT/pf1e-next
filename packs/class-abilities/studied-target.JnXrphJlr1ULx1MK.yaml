@@ -7,12 +7,14 @@ name: Studied Target
 system:
   abilityType: ex
   actions:
-    - _id: e8agb2i9fbvw7yfp
+    e8agb2i9fbvw7yfp:
+      _id: e8agb2i9fbvw7yfp
       activation:
         type: move
         unchained:
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Slayer

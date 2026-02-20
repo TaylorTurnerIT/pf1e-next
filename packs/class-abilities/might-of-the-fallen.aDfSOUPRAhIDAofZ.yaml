@@ -7,7 +7,8 @@ name: Might of the Fallen
 system:
   abilityType: su
   actions:
-    - _id: tywrxb766u0p6v4s
+    tywrxb766u0p6v4s:
+      _id: tywrxb766u0p6v4s
       activation:
         type: standard
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
   associations:

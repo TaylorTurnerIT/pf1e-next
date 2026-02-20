@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Confusion, Lesser
 system:
   actions:
-    - _id: fhyqy81hapofblpe
+    fhyqy81hapofblpe:
+      _id: fhyqy81hapofblpe
       actionType: spellsave
       activation:
         type: standard
@@ -23,10 +24,9 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one living creature
-      targets:
-        limit: '1'
   components:
     divineFocus: 1
     somatic: true

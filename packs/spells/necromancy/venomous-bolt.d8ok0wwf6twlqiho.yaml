@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Venomous Bolt
 system:
   actions:
-    - _id: 3l23nqc3htsrth2q
+    3l23nqc3htsrth2q:
+      _id: 3l23nqc3htsrth2q
       actionType: spellsave
       activation:
         type: swift
@@ -22,6 +23,7 @@ system:
       save:
         description: Fortitude negates; see text
         type: fort
+      sort: 0
       target:
         value: one arrow or bolt
   components:

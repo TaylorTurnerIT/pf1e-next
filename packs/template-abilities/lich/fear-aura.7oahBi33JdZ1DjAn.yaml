@@ -8,7 +8,8 @@ name: Fear Aura
 system:
   abilityType: su
   actions:
-    - _id: Lbol21hwPh8YfRSt
+    Lbol21hwPh8YfRSt:
+      _id: Lbol21hwPh8YfRSt
       actionType: save
       activation:
         type: standard
@@ -27,6 +28,7 @@ system:
         dc: 10 + floor(@attributes.hd.total / 2) + @abilities.cha.mod
         description: Will negates
         type: will
+      sort: 0
       target:
         value: creature in a 60-foot radius that look at the lich
   description:

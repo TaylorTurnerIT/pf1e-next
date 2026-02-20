@@ -7,7 +7,8 @@ img: icons/magic/acid/dissolve-arm-flesh.webp
 name: Flesh to Ooze
 system:
   actions:
-    - _id: hfFuePkm0bOzbMXK
+    hfFuePkm0bOzbMXK:
+      _id: hfFuePkm0bOzbMXK
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Fortitude negates, Will partial, see text
         type: fort
+      sort: 0
       target:
         value: 1 creature or see text
   components:

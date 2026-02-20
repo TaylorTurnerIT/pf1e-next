@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Protection from Spells
 system:
   actions:
-    - _id: 8i5sye6h1prxywi9
+    8i5sye6h1prxywi9:
+      _id: 8i5sye6h1prxywi9
       actionType: spellsave
       activation:
         type: standard
@@ -24,10 +25,9 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: up to one creature touched per four levels
-      targets:
-        limit: floor(@cl / 4)
   components:
     focus: true
     material: true

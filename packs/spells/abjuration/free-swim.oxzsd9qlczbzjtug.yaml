@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Free Swim
 system:
   actions:
-    - _id: 1op8yr5urpg3awtp
+    1op8yr5urpg3awtp:
+      _id: 1op8yr5urpg3awtp
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature touched
   components:

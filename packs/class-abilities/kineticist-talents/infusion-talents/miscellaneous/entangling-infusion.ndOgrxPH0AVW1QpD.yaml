@@ -8,7 +8,8 @@ name: Entangling Infusion
 system:
   abilityType: su
   actions:
-    - _id: 40KtyRbhUdr90FbW
+    40KtyRbhUdr90FbW:
+      _id: 40KtyRbhUdr90FbW
       actionType: save
       activation:
         type: nonaction
@@ -19,6 +20,7 @@ system:
         dc: 10[Base] + 2[Level] + @abilities.con.mod[Con]
         description: Reflex negates
         type: ref
+      sort: 0
       uses:
         cost: '2'
   associations:

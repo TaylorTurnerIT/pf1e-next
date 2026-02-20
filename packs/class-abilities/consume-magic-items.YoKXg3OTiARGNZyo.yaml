@@ -7,12 +7,14 @@ name: Consume Magic Items
 system:
   abilityType: su
   actions:
-    - _id: v4kq17c0zidffvrb
+    v4kq17c0zidffvrb:
+      _id: v4kq17c0zidffvrb
       activation:
         type: move
         unchained:
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Arcanist

@@ -8,7 +8,8 @@ name: Disintegrating Infusion
 system:
   abilityType: su
   actions:
-    - _id: 2hecrtq3schv45va
+    2hecrtq3schv45va:
+      _id: 2hecrtq3schv45va
       actionType: save
       activation:
         type: nonaction
@@ -19,6 +20,7 @@ system:
         dc: 10[Base] + 6[Level] + @abilities.con.mod[Con]
         description: Fortitude partial; see text
         type: fort
+      sort: 0
       uses:
         cost: '4'
   associations:

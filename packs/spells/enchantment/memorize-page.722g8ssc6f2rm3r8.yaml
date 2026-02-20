@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Memorize Page
 system:
   actions:
-    - _id: 4umo9xf7jtm34ne5
+    4umo9xf7jtm34ne5:
+      _id: 4umo9xf7jtm34ne5
       actionType: spellsave
       activation:
         cost: 10
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: one living creature
   components:

@@ -7,7 +7,8 @@ img: icons/creatures/abilities/mouth-teeth-long-red.webp
 name: Savage Maw
 system:
   actions:
-    - _id: xn2t523w75g37o7z
+    xn2t523w75g37o7z:
+      _id: xn2t523w75g37o7z
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

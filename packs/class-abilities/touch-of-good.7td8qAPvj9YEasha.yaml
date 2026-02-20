@@ -7,7 +7,8 @@ name: Touch of Good
 system:
   abilityType: sp
   actions:
-    - _id: im2kn7mnr3fvswjj
+    im2kn7mnr3fvswjj:
+      _id: im2kn7mnr3fvswjj
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
       touch: true

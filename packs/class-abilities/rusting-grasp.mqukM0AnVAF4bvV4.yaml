@@ -7,7 +7,8 @@ name: Rusting Grasp
 system:
   abilityType: sp
   actions:
-    - _id: kb2w03xj5xja17zj
+    kb2w03xj5xja17zj:
+      _id: kb2w03xj5xja17zj
       ability:
         attack: str
         critMult: 2
@@ -40,6 +41,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: object touched
       touch: true

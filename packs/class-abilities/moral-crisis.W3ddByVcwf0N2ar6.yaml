@@ -7,7 +7,8 @@ name: Moral Crisis
 system:
   abilityType: su
   actions:
-    - _id: kqseq08hj8ryf01n
+    kqseq08hj8ryf01n:
+      _id: kqseq08hj8ryf01n
       actionType: save
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   associations:

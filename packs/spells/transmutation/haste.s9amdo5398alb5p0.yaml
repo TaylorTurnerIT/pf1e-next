@@ -7,7 +7,8 @@ img: icons/skills/movement/feet-winged-boots-brown.webp
 name: Haste
 system:
   actions:
-    - _id: 8zph2bcu3wkmq8y6
+    8zph2bcu3wkmq8y6:
+      _id: 8zph2bcu3wkmq8y6
       actionType: spellsave
       activation:
         type: standard
@@ -27,10 +28,9 @@ system:
         description: Fortitude negates
         harmless: true
         type: fort
+      sort: 0
       target:
         value: one creature/level, no two of which can be more than 30 ft. apart
-      targets:
-        limit: '@cl'
   components:
     material: true
     somatic: true

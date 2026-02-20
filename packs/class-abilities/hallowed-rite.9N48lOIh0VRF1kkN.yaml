@@ -7,7 +7,8 @@ name: Hallowed Rite
 system:
   abilityType: su
   actions:
-    - _id: g8my7oiwin6icac9
+    g8my7oiwin6icac9:
+      _id: g8my7oiwin6icac9
       activation:
         cost: 24
         type: hour
@@ -15,6 +16,7 @@ system:
           cost: 24
           type: hour
       name: Use
+      sort: 0
   associations:
     classes:
       - Inquisitor

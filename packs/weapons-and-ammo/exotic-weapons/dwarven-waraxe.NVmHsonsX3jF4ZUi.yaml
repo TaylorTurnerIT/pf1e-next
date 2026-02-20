@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/waraxe-dwarven.PNG
 name: Dwarven Waraxe
 system:
   actions:
-    - _id: i0rattqq74qrwat5
+    i0rattqq74qrwat5:
+      _id: i0rattqq74qrwat5
       ability:
         attack: _default
         critMult: 3
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Dwarven Waraxe
   description:

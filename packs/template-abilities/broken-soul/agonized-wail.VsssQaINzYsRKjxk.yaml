@@ -8,7 +8,8 @@ name: Agonized Wail
 system:
   abilityType: su
   actions:
-    - _id: LtwAxVReAptmuv9m
+    LtwAxVReAptmuv9m:
+      _id: LtwAxVReAptmuv9m
       actionType: save
       activation:
         type: standard
@@ -20,6 +21,7 @@ system:
         dc: 10 + floor(@attributes.hd.total / 2) + @abilities.cha.mod
         description: Will negates
         type: will
+      sort: 0
       target:
         value: all creatures within 120 feet
   description:

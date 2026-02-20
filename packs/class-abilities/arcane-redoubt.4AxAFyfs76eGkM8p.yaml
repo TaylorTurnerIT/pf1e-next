@@ -7,12 +7,14 @@ name: Arcane Redoubt
 system:
   abilityType: su
   actions:
-    - _id: ca7g71g742ussmq8
+    ca7g71g742ussmq8:
+      _id: ca7g71g742ussmq8
       activation:
         type: swift
         unchained:
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Magus

@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Prophetic Lore
 system:
   actions:
-    - _id: 9KMxs7U9Jcj9H8dx
+    9KMxs7U9Jcj9H8dx:
+      _id: 9KMxs7U9Jcj9H8dx
       activation:
         type: special
         unchained:
@@ -17,6 +18,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

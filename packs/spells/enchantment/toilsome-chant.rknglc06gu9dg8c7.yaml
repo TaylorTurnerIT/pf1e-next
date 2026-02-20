@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Toilsome Chant
 system:
   actions:
-    - _id: bkcqdcg1nvbhub6z
+    bkcqdcg1nvbhub6z:
+      _id: bkcqdcg1nvbhub6z
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: one living creature
   components:

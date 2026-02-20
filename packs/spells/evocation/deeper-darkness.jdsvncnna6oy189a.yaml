@@ -7,7 +7,8 @@ img: icons/magic/unholy/barrier-shield-glowing-pink.webp
 name: Deeper Darkness
 system:
   actions:
-    - _id: x33gjl1dr683gqf4
+    x33gjl1dr683gqf4:
+      _id: x33gjl1dr683gqf4
       activation:
         type: standard
         unchained:
@@ -23,6 +24,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: object touched
   components:

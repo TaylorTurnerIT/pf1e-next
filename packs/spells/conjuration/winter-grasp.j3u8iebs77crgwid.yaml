@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Winter Grasp
 system:
   actions:
-    - _id: 90h8t3lj21uxwljm
+    90h8t3lj21uxwljm:
+      _id: 90h8t3lj21uxwljm
       activation:
         type: standard
         unchained:
@@ -24,6 +25,7 @@ system:
       name: Use
       range:
         units: medium
+      sort: 0
   components:
     divineFocus: 2
     material: true

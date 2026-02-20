@@ -7,7 +7,8 @@ img: icons/skills/trades/smithing-anvil-silver-red.webp
 name: Make Whole, Greater
 system:
   actions:
-    - _id: ok17q189gcrbvgd6
+    ok17q189gcrbvgd6:
+      _id: ok17q189gcrbvgd6
       actionType: heal
       activation:
         type: standard
@@ -29,6 +30,7 @@ system:
         description: Will negates (object)
         harmless: true
         type: will
+      sort: 0
       target:
         value: one object of up to 5 lb./level
   components:

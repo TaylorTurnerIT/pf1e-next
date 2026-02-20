@@ -7,7 +7,8 @@ img: icons/magic/nature/root-vine-coiled-crook.webp
 name: Wood Shape
 system:
   actions:
-    - _id: 8d70rn6769se8l9z
+    8d70rn6769se8l9z:
+      _id: 8d70rn6769se8l9z
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Will negates (object)
         type: will
+      sort: 0
       target:
         value: one touched piece of wood no larger than 10 cu. ft. + 1 cu. ft./level
   components:

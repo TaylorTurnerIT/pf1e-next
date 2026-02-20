@@ -7,7 +7,8 @@ img: icons/magic/unholy/strike-beam-blood-small-red-teal.webp
 name: Inflict Light Wounds, Mass
 system:
   actions:
-    - _id: e767bntvvg4r467n
+    e767bntvvg4r467n:
+      _id: e767bntvvg4r467n
       actionType: spellsave
       activation:
         type: standard
@@ -30,10 +31,9 @@ system:
       save:
         description: Will half
         type: will
+      sort: 0
       target:
         value: one creature/level, no two of which can be more than 30 ft. apart
-      targets:
-        limit: '@cl'
   components:
     somatic: true
     verbal: true

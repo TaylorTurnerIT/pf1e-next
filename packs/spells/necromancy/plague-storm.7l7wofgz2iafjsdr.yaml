@@ -7,7 +7,8 @@ img: icons/magic/death/blood-corruption-vomit-red.webp
 name: Plague Storm
 system:
   actions:
-    - _id: sun4x02d0vc6d9t7
+    sun4x02d0vc6d9t7:
+      _id: sun4x02d0vc6d9t7
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
   components:
     somatic: true
     verbal: true

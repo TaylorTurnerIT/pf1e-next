@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-deflect-teal.webp
 name: Shield
 system:
   actions:
-    - _id: h4ef48xdfqwm5yut
+    h4ef48xdfqwm5yut:
+      _id: h4ef48xdfqwm5yut
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

@@ -7,12 +7,14 @@ name: Lingering Spirits
 system:
   abilityType: sp
   actions:
-    - _id: w2kdew0e6gt5yqcf
+    w2kdew0e6gt5yqcf:
+      _id: w2kdew0e6gt5yqcf
       activation:
         type: special
         unchained:
           type: special
       name: Use
+      sort: 0
   associations:
     classes:
       - Psychic

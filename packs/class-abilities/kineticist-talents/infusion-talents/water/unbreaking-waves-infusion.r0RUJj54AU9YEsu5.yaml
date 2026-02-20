@@ -8,28 +8,8 @@ name: Unbreaking Waves Infusion
 system:
   abilityType: su
   actions:
-    - _id: YyGEGqdC9cR6FZwO
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      name: Initial Use
-      uses:
-        cost: '3'
-    - _id: NcZofxetK1gAsrI1
-      ability:
-        attack: con
-        critMult: 2
-        critRange: 20
-      actionType: mcman
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      name: Reposition
-      uses:
-        cost: '0'
-    - _id: IY4SneFOwiaSmg0a
+    IY4SneFOwiaSmg0a:
+      _id: IY4SneFOwiaSmg0a
       ability:
         attack: con
         critMult: 2
@@ -40,8 +20,34 @@ system:
         unchained:
           type: nonaction
       name: Trip
+      sort: 200000
       uses:
         cost: '0'
+    NcZofxetK1gAsrI1:
+      _id: NcZofxetK1gAsrI1
+      ability:
+        attack: con
+        critMult: 2
+        critRange: 20
+      actionType: mcman
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Reposition
+      sort: 100000
+      uses:
+        cost: '0'
+    YyGEGqdC9cR6FZwO:
+      _id: YyGEGqdC9cR6FZwO
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Initial Use
+      sort: 0
+      uses:
+        cost: '3'
   associations:
     classes:
       - Kineticist

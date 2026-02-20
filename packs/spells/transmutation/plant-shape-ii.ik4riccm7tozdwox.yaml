@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Plant Shape II
 system:
   actions:
-    - _id: fdr5mfsr01u2wc7p
+    fdr5mfsr01u2wc7p:
+      _id: fdr5mfsr01u2wc7p
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

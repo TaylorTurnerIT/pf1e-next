@@ -7,7 +7,8 @@ name: Assassinate (NIN)
 system:
   abilityType: ex
   actions:
-    - _id: 0sXmPkw6nYjMjVGs
+    0sXmPkw6nYjMjVGs:
+      _id: 0sXmPkw6nYjMjVGs
       activation:
         type: standard
         unchained:
@@ -17,7 +18,9 @@ system:
         units: round
         value: '1'
       name: Study
-    - _id: Q4kGOJULDpKsUoxf
+      sort: 0
+    Q4kGOJULDpKsUoxf:
+      _id: Q4kGOJULDpKsUoxf
       actionType: save
       activation:
         type: nonaction
@@ -31,6 +34,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
         description: Fortitude negates
         type: fort
+      sort: 100000
   associations:
     classes:
       - Ninja

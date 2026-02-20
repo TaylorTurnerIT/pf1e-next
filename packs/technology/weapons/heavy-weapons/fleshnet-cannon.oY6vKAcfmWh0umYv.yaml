@@ -7,7 +7,8 @@ img: icons/weapons/guns/gun-worn-steel.webp
 name: Fleshnet cannon
 system:
   actions:
-    - _id: vel0pzsax1fg08yd
+    vel0pzsax1fg08yd:
+      _id: vel0pzsax1fg08yd
       ability:
         attack: _default
         critMult: 2
@@ -27,6 +28,7 @@ system:
         maxIncrements: 10
         units: ft
         value: '20'
+      sort: 0
       touch: true
   baseTypes:
     - Fleshnet cannon

@@ -7,7 +7,8 @@ name: Beast Eye
 system:
   abilityType: su
   actions:
-    - _id: huhvrw7ff7wcav7o
+    huhvrw7ff7wcav7o:
+      _id: huhvrw7ff7wcav7o
       actionType: save
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Will negates; see text
         type: will
+      sort: 0
       target:
         value: one animal
   associations:

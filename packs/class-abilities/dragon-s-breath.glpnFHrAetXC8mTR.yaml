@@ -7,12 +7,14 @@ name: Dragon's Breath
 system:
   abilityType: su
   actions:
-    - _id: v879lyv0zbpyuawo
+    v879lyv0zbpyuawo:
+      _id: v879lyv0zbpyuawo
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Psychic

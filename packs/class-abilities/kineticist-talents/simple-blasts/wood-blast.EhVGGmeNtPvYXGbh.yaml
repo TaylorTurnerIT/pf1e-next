@@ -8,71 +8,8 @@ name: Wood Blast
 system:
   abilityType: sp
   actions:
-    - _id: PRpGRu9kujQe0m87
-      ability:
-        attack: dex
-        critMult: 2
-        critRange: 20
-        damage: con
-        damageMult: 1
-      actionType: rsak
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      attackBonus: >-
-        (min(@resources.burn.value, floor(@class.unlevel / 3)))[Elemental
-        Overflow]
-      damage:
-        parts:
-          - formula: >-
-              (ceil(@class.unlevel / 2))d6 + (ceil(@class.unlevel / 2))[Level
-              Bonus] + (min(@resources.burn.value, floor(@class.unlevel / 3)) *
-              2)[Elemental Overflow]
-            types:
-              - bludgeoning
-      duration:
-        units: inst
-      name: Bludgeoning
-      range:
-        units: ft
-        value: '30'
-      uses:
-        cost: '0'
-    - _id: sR1E41zJGO2CNlAe
-      ability:
-        attack: dex
-        critMult: 2
-        critRange: 20
-        damage: con
-        damageMult: 1
-      actionType: rsak
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      attackBonus: >-
-        (min(@resources.burn.value, floor(@class.unlevel / 3)))[Elemental
-        Overflow]
-      damage:
-        parts:
-          - formula: >-
-              (ceil(@class.unlevel / 2))d6 + (ceil(@class.unlevel / 2))[Level
-              Bonus] + (min(@resources.burn.value, floor(@class.unlevel / 3)) *
-              2)[Elemental Overflow]
-            types:
-              - piercing
-      duration:
-        units: inst
-      name: Piercing
-      range:
-        units: ft
-        value: '30'
-      uses:
-        cost: '0'
-    - _id: 69l9jbZCs5ToxxH0
+    69l9jbZCs5ToxxH0:
+      _id: 69l9jbZCs5ToxxH0
       ability:
         attack: dex
         critMult: 2
@@ -102,6 +39,75 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 200000
+      uses:
+        cost: '0'
+    PRpGRu9kujQe0m87:
+      _id: PRpGRu9kujQe0m87
+      ability:
+        attack: dex
+        critMult: 2
+        critRange: 20
+        damage: con
+        damageMult: 1
+      actionType: rsak
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      attackBonus: >-
+        (min(@resources.burn.value, floor(@class.unlevel / 3)))[Elemental
+        Overflow]
+      damage:
+        parts:
+          - formula: >-
+              (ceil(@class.unlevel / 2))d6 + (ceil(@class.unlevel / 2))[Level
+              Bonus] + (min(@resources.burn.value, floor(@class.unlevel / 3)) *
+              2)[Elemental Overflow]
+            types:
+              - bludgeoning
+      duration:
+        units: inst
+      name: Bludgeoning
+      range:
+        units: ft
+        value: '30'
+      sort: 0
+      uses:
+        cost: '0'
+    sR1E41zJGO2CNlAe:
+      _id: sR1E41zJGO2CNlAe
+      ability:
+        attack: dex
+        critMult: 2
+        critRange: 20
+        damage: con
+        damageMult: 1
+      actionType: rsak
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      attackBonus: >-
+        (min(@resources.burn.value, floor(@class.unlevel / 3)))[Elemental
+        Overflow]
+      damage:
+        parts:
+          - formula: >-
+              (ceil(@class.unlevel / 2))d6 + (ceil(@class.unlevel / 2))[Level
+              Bonus] + (min(@resources.burn.value, floor(@class.unlevel / 3)) *
+              2)[Elemental Overflow]
+            types:
+              - piercing
+      duration:
+        units: inst
+      name: Piercing
+      range:
+        units: ft
+        value: '30'
+      sort: 100000
       uses:
         cost: '0'
   associations:

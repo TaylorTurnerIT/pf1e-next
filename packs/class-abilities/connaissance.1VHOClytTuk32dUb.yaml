@@ -7,7 +7,8 @@ name: Connaissance
 system:
   abilityType: su
   actions:
-    - _id: mu61ud7lgy7w3lzd
+    mu61ud7lgy7w3lzd:
+      _id: mu61ud7lgy7w3lzd
       activation:
         type: full
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Attune to spirit world
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

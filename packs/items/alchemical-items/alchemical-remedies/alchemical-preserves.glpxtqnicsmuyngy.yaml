@@ -7,7 +7,8 @@ img: icons/commodities/materials/slime-thick-orange.webp
 name: Alchemical Preserves
 system:
   actions:
-    - _id: T0utUpNkHvBihM28
+    T0utUpNkHvBihM28:
+      _id: T0utUpNkHvBihM28
       activation:
         type: standard
         unchained:
@@ -16,6 +17,7 @@ system:
       duration:
         units: inst
       name: Use
+      sort: 0
   description:
     value: >-
       <p>Each small tin of this specially treated jam contains just enough of

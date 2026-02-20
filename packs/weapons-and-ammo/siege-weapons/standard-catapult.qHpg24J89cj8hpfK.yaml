@@ -7,7 +7,8 @@ img: icons/weapons/artillery/catapult-simple.webp
 name: Standard Catapult
 system:
   actions:
-    - _id: k2tvdgbvd1lw5yt7
+    k2tvdgbvd1lw5yt7:
+      _id: k2tvdgbvd1lw5yt7
       ability:
         attack: _default
         critMult: 2
@@ -33,6 +34,7 @@ system:
         minValue: '100'
         units: ft
         value: '200'
+      sort: 0
   ammo:
     type: siege
   baseTypes:

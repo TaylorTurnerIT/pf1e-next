@@ -7,7 +7,8 @@ name: Fiery Soul
 system:
   abilityType: su
   actions:
-    - _id: fy2xo620mxi6yds6
+    fy2xo620mxi6yds6:
+      _id: fy2xo620mxi6yds6
       actionType: save
       activation:
         type: standard
@@ -29,6 +30,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.wis.mod
         description: Reflex half
         type: ref
+      sort: 0
       target:
         value: All in cone
   associations:

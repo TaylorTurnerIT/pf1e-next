@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/flask-thrower.png
 name: Flask Thrower
 system:
   actions:
-    - _id: ugob87eyjtdzsaby
+    ugob87eyjtdzsaby:
+      _id: ugob87eyjtdzsaby
       ability:
         attack: _default
         critMult: 2
@@ -24,6 +25,7 @@ system:
         maxIncrements: 5
         units: ft
         value: '20'
+      sort: 0
   baseTypes:
     - Flask Thrower
   description:

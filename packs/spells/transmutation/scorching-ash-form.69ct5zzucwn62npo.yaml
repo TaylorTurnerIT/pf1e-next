@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Scorching Ash Form
 system:
   actions:
-    - _id: 1z61x03kog5uuivt
+    1z61x03kog5uuivt:
+      _id: 1z61x03kog5uuivt
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: willing corporeal creature touched
   components:

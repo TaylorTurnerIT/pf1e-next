@@ -7,13 +7,15 @@ name: Flame Control
 system:
   abilityType: su
   actions:
-    - _id: 7ysk88zeq44vo7j0
+    7ysk88zeq44vo7j0:
+      _id: 7ysk88zeq44vo7j0
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Arcanist

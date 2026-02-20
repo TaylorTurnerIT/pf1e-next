@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Fleshcurdle
 system:
   actions:
-    - _id: tc84vfk16yf78zw1
+    tc84vfk16yf78zw1:
+      _id: tc84vfk16yf78zw1
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: one living or undead creature
   components:

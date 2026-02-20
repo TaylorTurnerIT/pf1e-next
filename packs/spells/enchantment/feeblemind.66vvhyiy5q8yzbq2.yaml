@@ -7,7 +7,8 @@ img: icons/skills/wounds/anatomy-organ-brain-pink-red.webp
 name: Feeblemind
 system:
   actions:
-    - _id: 8khmkibytfjhkz79
+    8khmkibytfjhkz79:
+      _id: 8khmkibytfjhkz79
       actionType: spellsave
       activation:
         type: standard
@@ -22,10 +23,9 @@ system:
       save:
         description: Will negates; see text
         type: will
+      sort: 0
       target:
         value: one creature
-      targets:
-        limit: '1'
   components:
     material: true
     somatic: true

@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Mydriatic Spontaneity
 system:
   actions:
-    - _id: 7865tvirhxsc5i6q
+    7865tvirhxsc5i6q:
+      _id: 7865tvirhxsc5i6q
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one living creature
   components:

@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Artificer's Curse
 system:
   actions:
-    - _id: qvrnpy4qg0d67gxh
+    qvrnpy4qg0d67gxh:
+      _id: qvrnpy4qg0d67gxh
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates (object)
         type: will
+      sort: 0
       target:
         value: 1 magical item
   components:

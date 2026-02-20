@@ -7,7 +7,8 @@ name: Steel Scarf
 system:
   abilityType: su
   actions:
-    - _id: v3rer1nfzuops419
+    v3rer1nfzuops419:
+      _id: v3rer1nfzuops419
       ability:
         critMult: 2
         critRange: 20
@@ -28,6 +29,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: one creature
   associations:

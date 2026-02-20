@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Hold Monster, Mass
 system:
   actions:
-    - _id: sshy2on5f8ujrfh5
+    sshy2on5f8ujrfh5:
+      _id: sshy2on5f8ujrfh5
       actionType: spellsave
       activation:
         type: standard
@@ -17,15 +18,13 @@ system:
       duration:
         units: spec
         value: 1 round/level; see text
-      measureTemplate:
-        size: '15'
-        type: circle
       name: Use
       range:
         units: medium
       save:
         description: Will negates; see text
         type: will
+      sort: 0
       target:
         value: one or more creatures, no two of which can be more than 30 ft. apart
   components:

@@ -7,7 +7,8 @@ img: icons/magic/earth/strike-fist-stone-gray.webp
 name: Stone Fist
 system:
   actions:
-    - _id: ua9zzi9q4xbel3l1
+    ua9zzi9q4xbel3l1:
+      _id: ua9zzi9q4xbel3l1
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

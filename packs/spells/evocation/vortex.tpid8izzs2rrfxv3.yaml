@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Vortex
 system:
   actions:
-    - _id: gv788c6ccwore4ol
+    gv788c6ccwore4ol:
+      _id: gv788c6ccwore4ol
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
       save:
         description: Reflex negates, see text
         type: ref
+      sort: 0
   components:
     divineFocus: 2
     material: true

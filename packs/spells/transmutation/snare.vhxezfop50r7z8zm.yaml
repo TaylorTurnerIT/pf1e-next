@@ -7,7 +7,8 @@ img: icons/magic/nature/root-vine-entangle-foot-green.webp
 name: Snare
 system:
   actions:
-    - _id: blwx22rsfmsoxj6b
+    blwx22rsfmsoxj6b:
+      _id: blwx22rsfmsoxj6b
       activation:
         cost: 3
         type: round
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: >-
           touched nonmagical circle of vine, rope, or thong with a 2 ft.

@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Etherealness
 system:
   actions:
-    - _id: jsr8m0k85pfwgfrm
+    jsr8m0k85pfwgfrm:
+      _id: jsr8m0k85pfwgfrm
       activation:
         type: standard
         unchained:
@@ -19,10 +20,9 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: you and one other touched creature per three levels
-      targets:
-        limit: 1 + floor(@cl / 3)
   components:
     somatic: true
     verbal: true

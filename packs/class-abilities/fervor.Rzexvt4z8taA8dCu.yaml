@@ -7,7 +7,8 @@ name: Fervor
 system:
   abilityType: su
   actions:
-    - _id: fh9ra7x0xkoauc1m
+    fh9ra7x0xkoauc1m:
+      _id: fh9ra7x0xkoauc1m
       actionType: heal
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
       touch: true

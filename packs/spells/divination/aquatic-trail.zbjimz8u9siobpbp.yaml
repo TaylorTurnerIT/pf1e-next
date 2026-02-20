@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Aquatic Trail
 system:
   actions:
-    - _id: k485uphr68a03228
+    k485uphr68a03228:
+      _id: k485uphr68a03228
       activation:
         type: standard
         unchained:
@@ -23,6 +24,7 @@ system:
       name: Use
       range:
         units: medium
+      sort: 0
   components:
     somatic: true
     verbal: true

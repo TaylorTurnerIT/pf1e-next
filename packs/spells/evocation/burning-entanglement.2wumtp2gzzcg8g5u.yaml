@@ -7,7 +7,8 @@ img: systems/pf1/icons/spells/shielding-fire-3.jpg
 name: Burning Entanglement
 system:
   actions:
-    - _id: 7rbyecwzfwanbci3
+    7rbyecwzfwanbci3:
+      _id: 7rbyecwzfwanbci3
       actionType: spellsave
       activation:
         type: standard
@@ -28,32 +29,9 @@ system:
       save:
         description: Reflex negates or partial (see text)
         type: ref
-    - _id: s7To5uoopMVJebBb
-      actionType: spellsave
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      damage:
-        parts:
-          - formula: 4d6
-            types:
-              - fire
-      duration:
-        units: inst
-      measureTemplate:
-        size: '40'
-        type: circle
-      name: Entangled Damage
-      save:
-        description: Reflex half
-        type: ref
-      target:
-        value: creature that begins its turn entangled
-      uses:
-        cost: '0'
-        spellPointCost: '0'
-    - _id: hvJssDKK6AGgmq0G
+      sort: 0
+    hvJssDKK6AGgmq0G:
+      _id: hvJssDKK6AGgmq0G
       actionType: spellsave
       activation:
         type: nonaction
@@ -73,8 +51,36 @@ system:
       save:
         description: Reflex negates
         type: ref
+      sort: 200000
       target:
         value: creature that begins its turn in the area but is not entangled
+      uses:
+        cost: '0'
+        spellPointCost: '0'
+    s7To5uoopMVJebBb:
+      _id: s7To5uoopMVJebBb
+      actionType: spellsave
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      damage:
+        parts:
+          - formula: 4d6
+            types:
+              - fire
+      duration:
+        units: inst
+      measureTemplate:
+        size: '40'
+        type: circle
+      name: Entangled Damage
+      save:
+        description: Reflex half
+        type: ref
+      sort: 100000
+      target:
+        value: creature that begins its turn entangled
       uses:
         cost: '0'
         spellPointCost: '0'

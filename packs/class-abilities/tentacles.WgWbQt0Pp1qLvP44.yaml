@@ -7,12 +7,14 @@ name: Tentacles
 system:
   abilityType: su
   actions:
-    - _id: f3rg4p337h941r8r
+    f3rg4p337h941r8r:
+      _id: f3rg4p337h941r8r
       activation:
         type: swift
         unchained:
           type: action
       name: Use
+      sort: 0
       uses:
         cost: '2'
   associations:

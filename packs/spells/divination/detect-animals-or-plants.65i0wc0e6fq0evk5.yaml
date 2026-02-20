@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
 name: Detect Animals or Plants
 system:
   actions:
-    - _id: sr0wgb5bjkpifm18
+    sr0wgb5bjkpifm18:
+      _id: sr0wgb5bjkpifm18
       activation:
         type: standard
         unchained:
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: long
+      sort: 0
   components:
     somatic: true
     verbal: true

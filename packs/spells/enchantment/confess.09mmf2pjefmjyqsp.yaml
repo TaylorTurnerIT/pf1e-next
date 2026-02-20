@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Confess
 system:
   actions:
-    - _id: m8xbde7ucx1qxc0j
+    m8xbde7ucx1qxc0j:
+      _id: m8xbde7ucx1qxc0j
       actionType: spellsave
       activation:
         type: standard
@@ -31,6 +32,7 @@ system:
       save:
         description: Will partial; see text
         type: will
+      sort: 0
       target:
         value: one creature
   components:

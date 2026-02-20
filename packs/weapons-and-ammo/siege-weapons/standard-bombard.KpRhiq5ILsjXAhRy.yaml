@@ -7,7 +7,8 @@ img: icons/weapons/artillery/cannon-engraved-gold.webp
 name: Standard Bombard
 system:
   actions:
-    - _id: ufc16tx5pxtm8n9m
+    ufc16tx5pxtm8n9m:
+      _id: ufc16tx5pxtm8n9m
       ability:
         attack: _default
         critMult: 4
@@ -34,6 +35,7 @@ system:
         minValue: '100'
         units: ft
         value: '150'
+      sort: 0
   ammo:
     explode: 20
     misfire: 2

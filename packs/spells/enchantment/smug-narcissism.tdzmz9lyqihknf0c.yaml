@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Smug Narcissism
 system:
   actions:
-    - _id: vjudolh8l5bu6t8s
+    vjudolh8l5bu6t8s:
+      _id: vjudolh8l5bu6t8s
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

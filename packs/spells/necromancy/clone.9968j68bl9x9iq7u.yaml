@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Clone
 system:
   actions:
-    - _id: cj9ft6e0z9pijik6
+    cj9ft6e0z9pijik6:
+      _id: cj9ft6e0z9pijik6
       activation:
         cost: 10
         type: minute
@@ -21,6 +22,7 @@ system:
       range:
         units: ft
         value: '0'
+      sort: 0
   components:
     focus: true
     material: true

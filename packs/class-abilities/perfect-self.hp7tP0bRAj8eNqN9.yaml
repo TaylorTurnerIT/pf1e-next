@@ -6,7 +6,8 @@ img: systems/pf1/icons/skills/violet_03.jpg
 name: Perfect Self
 system:
   actions:
-    - _id: Qqrpo4gzfpFUSmVR
+    Qqrpo4gzfpFUSmVR:
+      _id: Qqrpo4gzfpFUSmVR
       activation:
         cost: 10
         type: minute
@@ -20,6 +21,7 @@ system:
       name: Regain Ki
       range:
         units: personal
+      sort: 0
   associations:
     classes:
       - Monk (Unchained)

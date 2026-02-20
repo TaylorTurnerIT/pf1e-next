@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Sturdy Tree Fort
 system:
   actions:
-    - _id: 36ac1tps2xcog6rb
+    36ac1tps2xcog6rb:
+      _id: 36ac1tps2xcog6rb
       activation:
         type: minute
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
   components:
     focus: true
     somatic: true

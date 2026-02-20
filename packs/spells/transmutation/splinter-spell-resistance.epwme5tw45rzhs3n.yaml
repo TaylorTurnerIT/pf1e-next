@@ -7,7 +7,8 @@ img: icons/skills/melee/shield-damaged-broken-gold.webp
 name: Splinter Spell Resistance
 system:
   actions:
-    - _id: ko8ofuhfwpg438eq
+    ko8ofuhfwpg438eq:
+      _id: ko8ofuhfwpg438eq
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: melee or thrown weapon or up to 50 pieces of ammunition touched
   components:

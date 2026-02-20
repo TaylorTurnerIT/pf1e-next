@@ -7,7 +7,34 @@ img: icons/weapons/polearms/spear-hooked-broad.webp
 name: Starfall spade
 system:
   actions:
-    - _id: uwo4hcjmn1m4fi7v
+    TBcqjJM5nXEzBaT2:
+      _id: TBcqjJM5nXEzBaT2
+      ability:
+        attack: _default
+        critMult: 2
+        critRange: 20
+      actionType: rwak
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      damage:
+        parts:
+          - formula: 4d6
+            types:
+              - fire
+              - electric
+      name: Plasma beam
+      range:
+        units: ft
+        value: '40'
+      sort: 100000
+      touch: true
+      uses:
+        cost: '10'
+    uwo4hcjmn1m4fi7v:
+      _id: uwo4hcjmn1m4fi7v
       ability:
         attack: _default
         critMult: 2
@@ -38,31 +65,8 @@ system:
       range:
         units: melee
         value: '5'
+      sort: 0
       touch: true
-    - _id: TBcqjJM5nXEzBaT2
-      ability:
-        attack: _default
-        critMult: 2
-        critRange: 20
-      actionType: rwak
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      damage:
-        parts:
-          - formula: 4d6
-            types:
-              - fire
-              - electric
-      name: Plasma beam
-      range:
-        units: ft
-        value: '40'
-      touch: true
-      uses:
-        cost: '10'
   aura:
     school: evo
   baseTypes:

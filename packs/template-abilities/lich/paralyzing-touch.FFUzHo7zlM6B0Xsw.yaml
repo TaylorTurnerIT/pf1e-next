@@ -8,7 +8,8 @@ name: Paralyzing Touch
 system:
   abilityType: su
   actions:
-    - _id: ZHEeqT2OoSNUdiK5
+    ZHEeqT2OoSNUdiK5:
+      _id: ZHEeqT2OoSNUdiK5
       actionType: save
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
         dc: 10 + floor(@attributes.hd.total / 2) + @abilities.cha.mod
         description: Fortitude negates
         type: fort
+      sort: 0
   description:
     value: >-
       <p>Any living creature a lich hits with its touch attack must succeed on a

@@ -7,12 +7,14 @@ name: Binding Circles
 system:
   abilityType: su
   actions:
-    - _id: 8xwz3fmmuc9uhgc2
+    8xwz3fmmuc9uhgc2:
+      _id: 8xwz3fmmuc9uhgc2
       activation:
         type: special
         unchained:
           type: special
       name: Use
+      sort: 0
   associations:
     classes:
       - Occultist

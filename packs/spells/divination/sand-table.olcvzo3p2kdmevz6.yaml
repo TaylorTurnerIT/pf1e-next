@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Sand Table
 system:
   actions:
-    - _id: mfxlji8307gnqxtc
+    mfxlji8307gnqxtc:
+      _id: mfxlji8307gnqxtc
       activation:
         cost: 10
         type: minute
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: seeText
+      sort: 0
   components:
     material: true
     somatic: true

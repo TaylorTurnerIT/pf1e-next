@@ -7,12 +7,14 @@ name: Stealing Strike
 system:
   abilityType: ex
   actions:
-    - _id: m52w0jj71gkd8x42
+    m52w0jj71gkd8x42:
+      _id: m52w0jj71gkd8x42
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Investigator

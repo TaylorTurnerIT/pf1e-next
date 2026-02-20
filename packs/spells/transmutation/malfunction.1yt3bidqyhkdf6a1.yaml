@@ -7,7 +7,8 @@ img: icons/creatures/magical/construct-stone-earth-gray.webp
 name: Malfunction
 system:
   actions:
-    - _id: 1zv55bu2qb3uutqt
+    1zv55bu2qb3uutqt:
+      _id: 1zv55bu2qb3uutqt
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: one construct
   components:

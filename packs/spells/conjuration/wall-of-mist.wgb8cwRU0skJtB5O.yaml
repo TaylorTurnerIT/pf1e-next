@@ -7,7 +7,8 @@ img: icons/magic/air/fog-gas-smoke-swirling-gray.webp
 name: Wall of Mist
 system:
   actions:
-    - _id: WuO8DNCd1SemfcJH
+    WuO8DNCd1SemfcJH:
+      _id: WuO8DNCd1SemfcJH
       activation:
         type: standard
         unchained:
@@ -22,6 +23,7 @@ system:
       name: Use
       range:
         units: medium
+      sort: 0
   components:
     somatic: true
     verbal: true

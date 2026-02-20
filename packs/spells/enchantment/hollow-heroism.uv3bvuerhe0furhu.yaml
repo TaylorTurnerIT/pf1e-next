@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Hollow Heroism
 system:
   actions:
-    - _id: qkjvv9qddz9m0yyx
+    qkjvv9qddz9m0yyx:
+      _id: qkjvv9qddz9m0yyx
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature touched
   components:

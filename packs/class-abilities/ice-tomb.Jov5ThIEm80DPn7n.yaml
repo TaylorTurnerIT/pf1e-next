@@ -7,7 +7,8 @@ name: Ice Tomb
 system:
   abilityType: su
   actions:
-    - _id: bgwjyr6aw2u8o6k3
+    bgwjyr6aw2u8o6k3:
+      _id: bgwjyr6aw2u8o6k3
       actionType: save
       activation:
         type: standard
@@ -29,6 +30,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Fortitude half
         type: fort
+      sort: 0
       target:
         value: one creature
   associations:

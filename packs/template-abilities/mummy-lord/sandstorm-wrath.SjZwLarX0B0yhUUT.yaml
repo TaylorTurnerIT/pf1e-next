@@ -8,7 +8,8 @@ name: Sandstorm Wrath
 system:
   abilityType: su
   actions:
-    - _id: hKOuJHc7lc4YEXcf
+    hKOuJHc7lc4YEXcf:
+      _id: hKOuJHc7lc4YEXcf
       actionType: save
       activation:
         type: standard
@@ -35,6 +36,7 @@ system:
         dc: 10 + floor(@attributes.hd.total / 2) + @abilities.cha.mod
         description: Reflex half
         type: ref
+      sort: 0
   description:
     value: >-
       <p>Three times per day as a standard action, a mummy lord can exhale a

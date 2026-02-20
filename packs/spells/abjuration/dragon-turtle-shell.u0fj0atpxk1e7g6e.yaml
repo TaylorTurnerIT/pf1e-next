@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Dragon Turtle Shell
 system:
   actions:
-    - _id: ipqmck4b3s95mtie
+    ipqmck4b3s95mtie:
+      _id: ipqmck4b3s95mtie
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

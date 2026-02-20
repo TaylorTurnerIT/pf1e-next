@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Weaponwand
 system:
   actions:
-    - _id: 37psinmvjpoqpjrl
+    37psinmvjpoqpjrl:
+      _id: 37psinmvjpoqpjrl
       actionType: spellsave
       activation:
         type: round
@@ -24,6 +25,7 @@ system:
         description: Will negates (object)
         harmless: true
         type: will
+      sort: 0
       target:
         value: one weapon
   components:

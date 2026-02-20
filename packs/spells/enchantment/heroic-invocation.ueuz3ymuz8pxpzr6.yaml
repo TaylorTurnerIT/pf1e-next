@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Heroic Invocation
 system:
   actions:
-    - _id: 1mwse7r5i28z9pgu
+    1mwse7r5i28z9pgu:
+      _id: 1mwse7r5i28z9pgu
       actionType: spellsave
       activation:
         cost: 10
@@ -25,6 +26,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: one or more creatures, no two of which can be more than 30 ft. apart
   components:

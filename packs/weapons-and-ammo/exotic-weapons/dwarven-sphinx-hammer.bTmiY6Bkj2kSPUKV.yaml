@@ -7,7 +7,33 @@ img: systems/pf1/icons/items/weapons/dwarven-sphinx-hammer.PNG
 name: Dwarven Sphinx Hammer
 system:
   actions:
-    - _id: m50ds28lnooa637f
+    gPJm6BQCjG4UP2yQ:
+      _id: gPJm6BQCjG4UP2yQ
+      ability:
+        attack: _default
+        critMult: 3
+        critRange: 20
+        damage: str
+      actionType: twak
+      activation:
+        type: attack
+        unchained:
+          type: attack
+      damage:
+        parts:
+          - formula: sizeRoll(1, 10, @size)
+            types:
+              - bludgeoning
+      duration:
+        units: inst
+      name: Throw
+      range:
+        maxIncrements: 5
+        units: ft
+        value: '20'
+      sort: 100000
+    m50ds28lnooa637f:
+      _id: m50ds28lnooa637f
       ability:
         attack: _default
         critMult: 3
@@ -31,31 +57,9 @@ system:
       range:
         units: melee
         value: '20'
+      sort: 0
       uses:
         cost: '0'
-    - _id: gPJm6BQCjG4UP2yQ
-      ability:
-        attack: _default
-        critMult: 3
-        critRange: 20
-        damage: str
-      actionType: twak
-      activation:
-        type: attack
-        unchained:
-          type: attack
-      damage:
-        parts:
-          - formula: sizeRoll(1, 10, @size)
-            types:
-              - bludgeoning
-      duration:
-        units: inst
-      name: Throw
-      range:
-        maxIncrements: 5
-        units: ft
-        value: '20'
   baseTypes:
     - Dwarven Sphinx Hammer
   description:

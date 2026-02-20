@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Wall of Suppression
 system:
   actions:
-    - _id: phmq4lehredjyeg3
+    phmq4lehredjyeg3:
+      _id: phmq4lehredjyeg3
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: medium
+      sort: 0
   components:
     material: true
     somatic: true

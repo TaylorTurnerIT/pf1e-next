@@ -7,12 +7,14 @@ name: Numerical Strike
 system:
   abilityType: ex
   actions:
-    - _id: k1g324wq85lg1a18
+    k1g324wq85lg1a18:
+      _id: k1g324wq85lg1a18
       activation:
         type: special
         unchained:
           type: special
       name: Use
+      sort: 0
   associations:
     classes:
       - Investigator

@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Sword to Snake
 system:
   actions:
-    - _id: 7qwouzap7yfypjly
+    7qwouzap7yfypjly:
+      _id: 7qwouzap7yfypjly
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates (object)
         type: will
+      sort: 0
       target:
         value: one Medium or smaller item
   components:

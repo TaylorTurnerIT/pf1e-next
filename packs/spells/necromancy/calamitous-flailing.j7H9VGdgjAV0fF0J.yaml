@@ -7,7 +7,8 @@ img: icons/skills/melee/hand-grip-staff-teal.webp
 name: Calamitous Flailing
 system:
   actions:
-    - _id: 03hh45vj3ywsqb2j
+    03hh45vj3ywsqb2j:
+      _id: 03hh45vj3ywsqb2j
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Touch of Blindness
 system:
   actions:
-    - _id: q8r6ephjwnqjyi7m
+    q8r6ephjwnqjyi7m:
+      _id: q8r6ephjwnqjyi7m
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: creature or creatures touched (up to one/level)
   components:

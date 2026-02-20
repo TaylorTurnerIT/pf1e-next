@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Illusory Script
 system:
   actions:
-    - _id: s0xdg5jfbze0adjj
+    s0xdg5jfbze0adjj:
+      _id: s0xdg5jfbze0adjj
       actionType: spellsave
       activation:
         type: minute
@@ -22,6 +23,7 @@ system:
       save:
         description: Will negates; see text
         type: will
+      sort: 0
       target:
         value: one touched object weighing no more than 10 lbs.
   components:

@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Litany of Entanglement
 system:
   actions:
-    - _id: 7z80vun09knsxxtj
+    7z80vun09knsxxtj:
+      _id: 7z80vun09knsxxtj
       actionType: spellsave
       activation:
         type: swift
@@ -22,6 +23,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

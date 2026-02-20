@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Egorian Diplomacy
 system:
   actions:
-    - _id: xsnfbnmcp2ihsuwr
+    xsnfbnmcp2ihsuwr:
+      _id: xsnfbnmcp2ihsuwr
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

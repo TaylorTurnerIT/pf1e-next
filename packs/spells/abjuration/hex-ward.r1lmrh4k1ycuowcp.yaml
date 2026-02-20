@@ -7,7 +7,8 @@ img: icons/weapons/staves/staff-animal-skull-feathers.webp
 name: Hex Ward
 system:
   actions:
-    - _id: e1w79d3vktl01x0n
+    e1w79d3vktl01x0n:
+      _id: e1w79d3vktl01x0n
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature touched
   components:

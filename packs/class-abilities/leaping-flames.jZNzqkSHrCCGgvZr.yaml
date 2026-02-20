@@ -7,7 +7,8 @@ name: Leaping Flames
 system:
   abilityType: su
   actions:
-    - _id: nw0uxubi3t8o6v5o
+    nw0uxubi3t8o6v5o:
+      _id: nw0uxubi3t8o6v5o
       ability:
         critMult: 2
         critRange: 20
@@ -23,6 +24,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: ally touched
       touch: true

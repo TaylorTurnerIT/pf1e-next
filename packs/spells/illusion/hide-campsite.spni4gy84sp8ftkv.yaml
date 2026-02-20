@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Hide Campsite
 system:
   actions:
-    - _id: c4uvwy4buadkdv42
+    c4uvwy4buadkdv42:
+      _id: c4uvwy4buadkdv42
       actionType: spellsave
       activation:
         cost: 10
@@ -29,6 +30,7 @@ system:
       save:
         description: Will disbelief (if interacted with)
         type: will
+      sort: 0
   components:
     material: true
     somatic: true

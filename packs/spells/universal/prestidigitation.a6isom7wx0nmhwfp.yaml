@@ -7,7 +7,8 @@ img: systems/pf1/icons/misc/magic-swirl.png
 name: Prestidigitation
 system:
   actions:
-    - _id: q3zwff89a0ekwedh
+    q3zwff89a0ekwedh:
+      _id: q3zwff89a0ekwedh
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         value: '10'
       save:
         description: see text
+      sort: 0
       target:
         value: see text
   components:

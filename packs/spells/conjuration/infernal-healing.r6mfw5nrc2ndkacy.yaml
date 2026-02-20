@@ -7,7 +7,8 @@ img: systems/pf1/icons/spells/horror-red-1.jpg
 name: Infernal Healing
 system:
   actions:
-    - _id: dttncuqj56b9h1cu
+    dttncuqj56b9h1cu:
+      _id: dttncuqj56b9h1cu
       actionType: heal
       activation:
         type: round
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature touched
   components:

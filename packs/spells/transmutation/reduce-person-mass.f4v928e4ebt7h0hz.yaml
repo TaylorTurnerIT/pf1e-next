@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-grow-shrink-blue.webp
 name: Reduce Person, Mass
 system:
   actions:
-    - _id: sfke5ih9zwgi846i
+    sfke5ih9zwgi846i:
+      _id: sfke5ih9zwgi846i
       actionType: spellsave
       activation:
         type: round
@@ -17,21 +18,17 @@ system:
       duration:
         units: minute
         value: '@cl'
-      measureTemplate:
-        size: '15'
-        type: circle
       name: Use
       range:
         units: close
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: >-
           one humanoid creature/level, no two of which can be more than 30 ft.
           apart
-      targets:
-        limit: '@cl'
   components:
     material: true
     somatic: true

@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Symbol of Revelation
 system:
   actions:
-    - _id: 1ip6bla8nsv8me9m
+    1ip6bla8nsv8me9m:
+      _id: 1ip6bla8nsv8me9m
       activation:
         cost: 10
         type: minute
@@ -21,6 +22,7 @@ system:
       range:
         units: ft
         value: '0'
+      sort: 0
   components:
     material: true
     somatic: true

@@ -7,7 +7,8 @@ name: Wholeness of Body
 system:
   abilityType: su
   actions:
-    - _id: m3h8i8hm1iypih5t
+    m3h8i8hm1iypih5t:
+      _id: m3h8i8hm1iypih5t
       actionType: heal
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: Self
   associations:

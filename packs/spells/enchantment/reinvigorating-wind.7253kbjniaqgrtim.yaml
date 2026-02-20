@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Reinvigorating Wind
 system:
   actions:
-    - _id: 5oh16dg3frg49lkc
+    5oh16dg3frg49lkc:
+      _id: 5oh16dg3frg49lkc
       actionType: spellsave
       activation:
         type: standard
@@ -32,6 +33,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
   components:
     divineFocus: 2
     material: true

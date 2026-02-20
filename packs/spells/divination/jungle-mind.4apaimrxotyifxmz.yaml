@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Jungle Mind
 system:
   actions:
-    - _id: zyvtzbwehzirti8m
+    zyvtzbwehzirti8m:
+      _id: zyvtzbwehzirti8m
       actionType: spellsave
       activation:
         type: minute
@@ -22,6 +23,7 @@ system:
       save:
         description: Will negates (see text)
         type: will
+      sort: 0
       target:
         value: you
   components:

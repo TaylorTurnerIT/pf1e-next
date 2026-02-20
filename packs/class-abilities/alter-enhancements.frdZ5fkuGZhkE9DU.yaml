@@ -7,7 +7,8 @@ name: Alter Enhancements
 system:
   abilityType: su
   actions:
-    - _id: ukhho0vqra4cwi09
+    ukhho0vqra4cwi09:
+      _id: ukhho0vqra4cwi09
       ability:
         attack: str
         critMult: 2
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: object touched
       touch: true

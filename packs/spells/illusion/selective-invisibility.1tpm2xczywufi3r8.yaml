@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Selective Invisibility
 system:
   actions:
-    - _id: hclu6s3vsws9qmeb
+    hclu6s3vsws9qmeb:
+      _id: hclu6s3vsws9qmeb
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: you and one other creature
   components:

@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Open and Shut
 system:
   actions:
-    - _id: wwgo78zrw1pe02v1
+    wwgo78zrw1pe02v1:
+      _id: wwgo78zrw1pe02v1
       actionType: spellsave
       activation:
         type: swift
@@ -23,6 +24,7 @@ system:
       save:
         description: Will disbelief
         type: will
+      sort: 0
       target:
         value: >-
           one door, window, or similar portal no more than 10 feet by 10 feet in

@@ -7,7 +7,8 @@ img: icons/equipment/head/helm-spangen-ridged.webp
 name: Proximity helmet
 system:
   actions:
-    - _id: PotmsDAb4kkW7bab
+    PotmsDAb4kkW7bab:
+      _id: PotmsDAb4kkW7bab
       activation:
         type: move
         unchained:
@@ -16,6 +17,7 @@ system:
         units: hour
         value: '1'
       name: Use
+      sort: 0
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>

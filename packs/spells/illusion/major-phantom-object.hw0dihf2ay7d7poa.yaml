@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Major Phantom Object
 system:
   actions:
-    - _id: a9k2uxkegicf0r0d
+    a9k2uxkegicf0r0d:
+      _id: a9k2uxkegicf0r0d
       actionType: spellsave
       activation:
         cost: 10
@@ -26,6 +27,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
   components:
     somatic: true
     verbal: true

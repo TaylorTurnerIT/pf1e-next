@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Tail Strike
 system:
   actions:
-    - _id: 3kjxlyu9qqrvfmaj
+    3kjxlyu9qqrvfmaj:
+      _id: 3kjxlyu9qqrvfmaj
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

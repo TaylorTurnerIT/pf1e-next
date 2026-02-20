@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Dongun Shaper's Touch
 system:
   actions:
-    - _id: 1chb9mseb8tkya06
+    1chb9mseb8tkya06:
+      _id: 1chb9mseb8tkya06
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: object touched
   components:

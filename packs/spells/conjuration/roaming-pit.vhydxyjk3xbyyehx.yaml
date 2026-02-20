@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Roaming Pit
 system:
   actions:
-    - _id: a4dluvydpjohdqkz
+    a4dluvydpjohdqkz:
+      _id: a4dluvydpjohdqkz
       actionType: spellsave
       activation:
         type: standard
@@ -32,7 +33,9 @@ system:
       save:
         description: Reflex negates
         type: ref
-    - _id: tcwdYT6rDqVMEgqO
+      sort: 0
+    tcwdYT6rDqVMEgqO:
+      _id: tcwdYT6rDqVMEgqO
       activation:
         type: move
         unchained:
@@ -41,6 +44,7 @@ system:
       range:
         units: ft
         value: '20'
+      sort: 100000
       uses:
         cost: '0'
         spellPointCost: '0'

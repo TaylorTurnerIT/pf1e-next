@@ -8,12 +8,14 @@ name: Dizzying Defense
 system:
   abilityType: ex
   actions:
-    - _id: lkNm0uBeTrR1ZdAW
+    lkNm0uBeTrR1ZdAW:
+      _id: lkNm0uBeTrR1ZdAW
       activation:
         type: swift
         unchained:
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Swashbuckler

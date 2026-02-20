@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Changestaff
 system:
   actions:
-    - _id: eqjk4lvtbak6tioj
+    eqjk4lvtbak6tioj:
+      _id: eqjk4lvtbak6tioj
       activation:
         type: round
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: your touched staff
   components:

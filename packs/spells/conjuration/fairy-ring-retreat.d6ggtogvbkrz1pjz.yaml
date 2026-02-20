@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Fairy Ring Retreat
 system:
   actions:
-    - _id: m4xzkklr2e516frl
+    m4xzkklr2e516frl:
+      _id: m4xzkklr2e516frl
       activation:
         type: standard
         unchained:
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     divineFocus: 1
     somatic: true

@@ -7,7 +7,8 @@ img: icons/magic/holy/angel-winged-humanoid-blue.webp
 name: Angelic Aspect, Greater
 system:
   actions:
-    - _id: ba2my1pydmtef7eg
+    ba2my1pydmtef7eg:
+      _id: ba2my1pydmtef7eg
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

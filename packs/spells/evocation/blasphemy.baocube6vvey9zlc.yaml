@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Blasphemy
 system:
   actions:
-    - _id: m78dfdn7agg3sgnl
+    m78dfdn7agg3sgnl:
+      _id: m78dfdn7agg3sgnl
       actionType: spellsave
       activation:
         type: standard
@@ -28,6 +29,7 @@ system:
       save:
         description: Will partial
         type: will
+      sort: 0
   components:
     verbal: true
   description:

@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Hoodwink
 system:
   actions:
-    - _id: gs8wppv8wlsrb3ea
+    gs8wppv8wlsrb3ea:
+      _id: gs8wppv8wlsrb3ea
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: >-
           up to one creature/level, no two of which can be more than 30 ft.

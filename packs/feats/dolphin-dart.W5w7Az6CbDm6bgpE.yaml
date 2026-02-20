@@ -6,13 +6,15 @@ img: icons/creatures/fish/fish-shark-swimming.webp
 name: Dolphin Dart
 system:
   actions:
-    - _id: OHhlElF5iPuDPRuk
+    OHhlElF5iPuDPRuk:
+      _id: OHhlElF5iPuDPRuk
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
       name: Use
+      sort: 0
   description:
     summary: Swim before and after melee attack
     value: >-

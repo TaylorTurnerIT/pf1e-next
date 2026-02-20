@@ -7,7 +7,25 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Cosmic Ray
 system:
   actions:
-    - _id: wl1jhocnangkzcqc
+    EZKpvzMiuglD8C6R:
+      _id: EZKpvzMiuglD8C6R
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      duration:
+        units: round
+        value: floor(@cl / 2)
+      name: Toxic Cosmic Energy
+      save:
+        description: Fortitude negates
+        type: fort
+      sort: 100000
+      uses:
+        cost: '0'
+        spellPointCost: '0'
+    wl1jhocnangkzcqc:
+      _id: wl1jhocnangkzcqc
       ability:
         attack: dex
         critMult: 2
@@ -33,22 +51,8 @@ system:
       save:
         description: Fortitude partial
         type: fort
+      sort: 0
       touch: true
-    - _id: EZKpvzMiuglD8C6R
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      duration:
-        units: round
-        value: floor(@cl / 2)
-      name: Toxic Cosmic Energy
-      save:
-        description: Fortitude negates
-        type: fort
-      uses:
-        cost: '0'
-        spellPointCost: '0'
   components:
     material: true
     somatic: true

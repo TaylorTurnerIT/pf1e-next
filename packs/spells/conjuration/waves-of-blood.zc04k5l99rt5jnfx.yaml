@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Waves of Blood
 system:
   actions:
-    - _id: xmpszuwbcnpmhj8g
+    xmpszuwbcnpmhj8g:
+      _id: xmpszuwbcnpmhj8g
       actionType: spellsave
       activation:
         type: standard
@@ -32,6 +33,7 @@ system:
       save:
         description: Reflex negates, Fortitude negates (see text)
         type: ref
+      sort: 0
   components:
     material: true
     somatic: true

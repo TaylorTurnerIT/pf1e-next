@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Prying Eyes, Greater
 system:
   actions:
-    - _id: pha1wv0yvim806m3
+    pha1wv0yvim806m3:
+      _id: pha1wv0yvim806m3
       activation:
         type: minute
         unchained:
@@ -20,6 +21,7 @@ system:
       range:
         units: mi
         value: '1'
+      sort: 0
   components:
     material: true
     somatic: true

@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Catatonia
 system:
   actions:
-    - _id: wnt7bgfrh3nylfqn
+    wnt7bgfrh3nylfqn:
+      _id: wnt7bgfrh3nylfqn
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: willing creature touched
   components:

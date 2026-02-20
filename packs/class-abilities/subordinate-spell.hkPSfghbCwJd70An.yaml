@@ -7,12 +7,14 @@ name: Subordinate Spell
 system:
   abilityType: ex
   actions:
-    - _id: t1yrx6aidwdr5l2m
+    t1yrx6aidwdr5l2m:
+      _id: t1yrx6aidwdr5l2m
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
       uses:
         cost: '3'
   associations:

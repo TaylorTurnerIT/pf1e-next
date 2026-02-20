@@ -7,12 +7,14 @@ name: It Came from Beyond
 system:
   abilityType: su
   actions:
-    - _id: awykkxvf1yr4vbso
+    awykkxvf1yr4vbso:
+      _id: awykkxvf1yr4vbso
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Cleric

@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Violent Misfire
 system:
   actions:
-    - _id: J6vGZ18UpN9qWKIx
+    J6vGZ18UpN9qWKIx:
+      _id: J6vGZ18UpN9qWKIx
       actionType: spellsave
       activation:
         type: standard
@@ -28,6 +29,7 @@ system:
       save:
         description: Will negates (object)
         type: will
+      sort: 0
       target:
         value: one early or advanced firearm
   components:

@@ -7,7 +7,8 @@ name: Sacred Weapon
 system:
   abilityType: su
   actions:
-    - _id: lwyjn9g18hsmrqlq
+    lwyjn9g18hsmrqlq:
+      _id: lwyjn9g18hsmrqlq
       activation:
         type: swift
         unchained:
@@ -16,6 +17,7 @@ system:
         units: round
         value: '1'
       name: Use
+      sort: 0
   associations:
     classes:
       - Warpriest

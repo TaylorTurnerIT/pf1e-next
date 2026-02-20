@@ -7,31 +7,37 @@ img: icons/sundries/books/book-reye-reptile-brown.webp
 name: Tome of Origami Animals
 system:
   actions:
-    - _id: XoRECxkiFtnMZLLT
-      activation:
-        type: full
-        unchained:
-          cost: 3
-          type: action
-      name: Small
-    - _id: cMoeFk8Fiqdk8UaA
-      activation:
-        type: full
-        unchained:
-          cost: 3
-          type: action
-      name: Medium
-      uses:
-        cost: '2'
-    - _id: X8nJupMAPkvqzcUq
+    X8nJupMAPkvqzcUq:
+      _id: X8nJupMAPkvqzcUq
       activation:
         type: full
         unchained:
           cost: 3
           type: action
       name: Large
+      sort: 200000
       uses:
         cost: '3'
+    XoRECxkiFtnMZLLT:
+      _id: XoRECxkiFtnMZLLT
+      activation:
+        type: full
+        unchained:
+          cost: 3
+          type: action
+      name: Small
+      sort: 0
+    cMoeFk8Fiqdk8UaA:
+      _id: cMoeFk8Fiqdk8UaA
+      activation:
+        type: full
+        unchained:
+          cost: 3
+          type: action
+      name: Medium
+      sort: 100000
+      uses:
+        cost: '2'
   aura:
     school: trs
   cl: 12

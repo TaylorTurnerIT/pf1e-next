@@ -7,7 +7,8 @@ name: Elemental Form (SHA) (Air)
 system:
   abilityType: su
   actions:
-    - _id: 3ol4tlnfkgwsw0xm
+    3ol4tlnfkgwsw0xm:
+      _id: 3ol4tlnfkgwsw0xm
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

@@ -7,12 +7,14 @@ name: Numerical Strike, Masterful
 system:
   abilityType: ex
   actions:
-    - _id: 8O6SO54vBxeYJvYw
+    8O6SO54vBxeYJvYw:
+      _id: 8O6SO54vBxeYJvYw
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Use
+      sort: 0
   associations:
     classes:
       - Investigator

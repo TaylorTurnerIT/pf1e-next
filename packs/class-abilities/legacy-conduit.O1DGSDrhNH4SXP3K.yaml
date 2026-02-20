@@ -7,7 +7,8 @@ name: Legacy Conduit
 system:
   abilityType: su
   actions:
-    - _id: d99zm4wvg6j1u77b
+    d99zm4wvg6j1u77b:
+      _id: d99zm4wvg6j1u77b
       activation:
         type: swift
         unchained:
@@ -18,6 +19,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: allies
   associations:

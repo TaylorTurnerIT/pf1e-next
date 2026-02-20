@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Rain of Arrows
 system:
   actions:
-    - _id: i444lqosfxl1tmqb
+    i444lqosfxl1tmqb:
+      _id: i444lqosfxl1tmqb
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Reflex halves
         type: ref
+      sort: 0
   components:
     material: true
     somatic: true

@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Steady Saddle
 system:
   actions:
-    - _id: sa2gvjnm8x8xyx3e
+    sa2gvjnm8x8xyx3e:
+      _id: sa2gvjnm8x8xyx3e
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         description: Will negates (object)
         harmless: true
         type: will
+      sort: 0
       target:
         value: saddle touched
   components:

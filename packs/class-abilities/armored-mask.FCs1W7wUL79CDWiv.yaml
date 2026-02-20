@@ -7,7 +7,8 @@ name: Armored Mask
 system:
   abilityType: su
   actions:
-    - _id: cl4klrgx2ajw25pq
+    cl4klrgx2ajw25pq:
+      _id: cl4klrgx2ajw25pq
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

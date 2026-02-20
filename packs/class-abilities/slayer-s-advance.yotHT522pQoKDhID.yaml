@@ -7,12 +7,14 @@ name: Slayer's Advance
 system:
   abilityType: ex
   actions:
-    - _id: actgemorp4k431a4
+    actgemorp4k431a4:
+      _id: actgemorp4k431a4
       activation:
         type: move
         unchained:
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Slayer

@@ -8,12 +8,14 @@ name: Stony Defense
 system:
   abilityType: su
   actions:
-    - _id: XqaSOS62XZSUpoxy
+    XqaSOS62XZSUpoxy:
+      _id: XqaSOS62XZSUpoxy
       activation:
         type: immediate
         unchained:
           type: reaction
       name: Use
+      sort: 0
   description:
     value: >-
       <p>A number of times per day equal to its Hit Dice, a foo creature can

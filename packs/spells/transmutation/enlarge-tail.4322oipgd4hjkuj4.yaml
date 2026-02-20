@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Enlarge Tail
 system:
   actions:
-    - _id: ht2r8ngeul1xj8d6
+    ht2r8ngeul1xj8d6:
+      _id: ht2r8ngeul1xj8d6
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: your tail
   components:

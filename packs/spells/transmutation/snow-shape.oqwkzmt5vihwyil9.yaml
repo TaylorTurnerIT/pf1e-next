@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Snow Shape
 system:
   actions:
-    - _id: j69q87hwo5ejkroh
+    j69q87hwo5ejkroh:
+      _id: j69q87hwo5ejkroh
       activation:
         type: standard
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: >-
           snow or snow-sculpted object touched, up to 5 cubic ft.  + 1 cubic

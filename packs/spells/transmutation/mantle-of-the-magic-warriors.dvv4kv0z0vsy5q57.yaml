@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Mantle of the Magic Warriors
 system:
   actions:
-    - _id: ng206ns91zcgpv19
+    ng206ns91zcgpv19:
+      _id: ng206ns91zcgpv19
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: one good-aligned creature/3 levels
   components:

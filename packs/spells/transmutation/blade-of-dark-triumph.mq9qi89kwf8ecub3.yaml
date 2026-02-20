@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Blade of Dark Triumph
 system:
   actions:
-    - _id: 0roajrx1778335ov
+    0roajrx1778335ov:
+      _id: 0roajrx1778335ov
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: your fiendish boon weapon
   components:

@@ -8,7 +8,8 @@ name: Disease
 system:
   abilityType: su
   actions:
-    - _id: DB1mE59vwJd35MC7
+    DB1mE59vwJd35MC7:
+      _id: DB1mE59vwJd35MC7
       actionType: save
       activation:
         type: nonaction
@@ -19,6 +20,7 @@ system:
         dc: 10 + floor(@attributes.hd.total / 2) + @abilities.cha.mod
         description: Fortitude negates
         type: fort
+      sort: 0
   description:
     value: >-
       <p>Any creature a penanggalen bites is exposed to filth fever—the save DC

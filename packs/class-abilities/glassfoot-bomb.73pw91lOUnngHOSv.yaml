@@ -6,7 +6,8 @@ img: icons/commodities/gems/gem-fragments-turquoise.webp
 name: Glassfoot Bomb
 system:
   actions:
-    - _id: PDPJwyGJzC9khnGI
+    PDPJwyGJzC9khnGI:
+      _id: PDPJwyGJzC9khnGI
       ability:
         attack: dex
         critMult: 2
@@ -45,6 +46,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex halves splash damage
         type: ref
+      sort: 0
       splash: true
       touch: true
   associations:

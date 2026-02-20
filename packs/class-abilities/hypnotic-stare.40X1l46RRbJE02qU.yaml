@@ -7,7 +7,8 @@ name: Hypnotic Stare
 system:
   abilityType: su
   actions:
-    - _id: b4nrw4j5snoal7fs
+    b4nrw4j5snoal7fs:
+      _id: b4nrw4j5snoal7fs
       activation:
         type: swift
         unchained:
@@ -18,6 +19,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: one creature
       uses:

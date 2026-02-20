@@ -7,7 +7,8 @@ name: Calm Spirit
 system:
   abilityType: sp
   actions:
-    - _id: 3tgmkptk2ej5gppj
+    3tgmkptk2ej5gppj:
+      _id: 3tgmkptk2ej5gppj
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: one incorporeal undead creature or haunt
   associations:

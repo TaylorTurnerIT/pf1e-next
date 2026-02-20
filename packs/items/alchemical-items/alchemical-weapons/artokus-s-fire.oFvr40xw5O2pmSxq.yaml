@@ -7,7 +7,8 @@ img: icons/commodities/gems/pearl-fire-swirl.webp
 name: Artokus's fire
 system:
   actions:
-    - _id: ca5xpuO0isXjy8l2
+    ca5xpuO0isXjy8l2:
+      _id: ca5xpuO0isXjy8l2
       ability:
         attack: dex
         critMult: 2
@@ -37,6 +38,7 @@ system:
         dc: '15'
         description: Reflex negates mythic effect
         type: ref
+      sort: 0
       touch: true
   baseTypes:
     - Artokus's fire

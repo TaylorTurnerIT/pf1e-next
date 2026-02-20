@@ -6,7 +6,8 @@ img: systems/pf1/icons/spells/light-royal-1.jpg
 name: Ancestors Final Revelation
 system:
   actions:
-    - _id: 5ktmrrcecc2czpkv
+    5ktmrrcecc2czpkv:
+      _id: 5ktmrrcecc2czpkv
       activation:
         type: standard
         unchained:
@@ -17,6 +18,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: you plus one additional willing creature touched per two caster levels
   associations:

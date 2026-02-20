@@ -7,7 +7,8 @@ name: Power of Giants
 system:
   abilityType: sp
   actions:
-    - _id: r73zc9kb8xqiyw3d
+    r73zc9kb8xqiyw3d:
+      _id: r73zc9kb8xqiyw3d
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: Self
   associations:

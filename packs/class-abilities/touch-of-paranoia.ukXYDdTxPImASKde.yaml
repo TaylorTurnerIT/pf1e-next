@@ -7,7 +7,8 @@ name: Touch of Paranoia
 system:
   abilityType: su
   actions:
-    - _id: jvfdoox7s6qr74ic
+    jvfdoox7s6qr74ic:
+      _id: jvfdoox7s6qr74ic
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
       touch: true

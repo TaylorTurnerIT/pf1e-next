@@ -7,7 +7,8 @@ img: systems/pf1/icons/skills/red_29.jpg
 name: Bite
 system:
   actions:
-    - _id: jxtofrfc2lcw0osl
+    jxtofrfc2lcw0osl:
+      _id: jxtofrfc2lcw0osl
       ability:
         attack: str
         critMult: 2
@@ -30,6 +31,7 @@ system:
       name: Attack
       range:
         units: melee
+      sort: 0
       tag: bite
   baseTypes:
     - Bite

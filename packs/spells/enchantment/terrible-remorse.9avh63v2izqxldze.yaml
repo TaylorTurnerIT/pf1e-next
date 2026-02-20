@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Terrible Remorse
 system:
   actions:
-    - _id: g4zw8e9iapikit2x
+    g4zw8e9iapikit2x:
+      _id: g4zw8e9iapikit2x
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will partial (see text)
         type: will
+      sort: 0
       target:
         value: 1 living creature
   components:

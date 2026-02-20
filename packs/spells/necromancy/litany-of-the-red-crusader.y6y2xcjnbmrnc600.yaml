@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Litany of the Red Crusader
 system:
   actions:
-    - _id: y34v1f0m8fqbl9xx
+    y34v1f0m8fqbl9xx:
+      _id: y34v1f0m8fqbl9xx
       actionType: spellsave
       activation:
         type: swift
@@ -22,6 +23,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: one creature
   components:

@@ -7,7 +7,33 @@ img: icons/weapons/artillery/trebuchet-simple.webp
 name: Standard Trebuchet
 system:
   actions:
-    - _id: kseqo7wegwr6ch90
+    Nvr5AkR0HcxUBY6M:
+      _id: Nvr5AkR0HcxUBY6M
+      actionType: save
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      ammo:
+        type: none
+      area: creatures and objects within 15 feet of the target square
+      duration:
+        units: inst
+      measureTemplate:
+        area: burst
+        origin:
+          center: true
+        size: '15'
+        type: circle
+      name: Scatter
+      save:
+        dc: '20'
+        description: Reflex half
+        type: ref
+      sort: 100000
+      tag: scatter
+    kseqo7wegwr6ch90:
+      _id: kseqo7wegwr6ch90
       ability:
         attack: _default
         critMult: 2
@@ -36,29 +62,7 @@ system:
         minValue: '150'
         units: ft
         value: '300'
-    - _id: Nvr5AkR0HcxUBY6M
-      actionType: save
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      ammo:
-        type: none
-      area: creatures and objects within 15 feet of the target square
-      duration:
-        units: inst
-      measureTemplate:
-        area: burst
-        origin:
-          center: true
-        size: '15'
-        type: circle
-      name: Scatter
-      save:
-        dc: '20'
-        description: Reflex half
-        type: ref
-      tag: scatter
+      sort: 0
   ammo:
     type: siege
   baseTypes:

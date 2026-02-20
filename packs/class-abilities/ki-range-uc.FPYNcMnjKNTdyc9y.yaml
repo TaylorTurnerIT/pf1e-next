@@ -7,12 +7,14 @@ name: Ki Range (UC)
 system:
   abilityType: su
   actions:
-    - _id: tnagd0xuvmlrwsrb
+    tnagd0xuvmlrwsrb:
+      _id: tnagd0xuvmlrwsrb
       activation:
         type: swift
         unchained:
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Monk (Unchained)

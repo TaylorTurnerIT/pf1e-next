@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Shadowmind
 system:
   actions:
-    - _id: 3vqkao4f0sk5jngo
+    3vqkao4f0sk5jngo:
+      _id: 3vqkao4f0sk5jngo
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: >-
           up to one creature/level, no two of which can be more than 30 ft.

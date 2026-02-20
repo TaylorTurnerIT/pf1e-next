@@ -8,20 +8,8 @@ name: Foxfire Infusion
 system:
   abilityType: sp
   actions:
-    - _id: jGvG1KO4Uf1NvkPS
-      actionType: spellsave
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      name: Use
-      save:
-        dc: 10[Base] + 3[Level] + @abilities.con.mod[Con]
-        description: Will partial
-        type: will
-      uses:
-        cost: '2'
-    - _id: OUMTiLqUmVrIskTP
+    OUMTiLqUmVrIskTP:
+      _id: OUMTiLqUmVrIskTP
       actionType: spellsave
       activation:
         type: nonaction
@@ -32,6 +20,22 @@ system:
         dc: 10[Base] + 3[Level] + @abilities.con.mod[Con] + 2[Bonus]
         description: Will partial
         type: will
+      sort: 100000
+      uses:
+        cost: '2'
+    jGvG1KO4Uf1NvkPS:
+      _id: jGvG1KO4Uf1NvkPS
+      actionType: spellsave
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Use
+      save:
+        dc: 10[Base] + 3[Level] + @abilities.con.mod[Con]
+        description: Will partial
+        type: will
+      sort: 0
       uses:
         cost: '2'
   associations:

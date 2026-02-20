@@ -7,12 +7,14 @@ name: Inner Peace
 system:
   abilityType: ex
   actions:
-    - _id: 0pqyava9538j8xud
+    0pqyava9538j8xud:
+      _id: 0pqyava9538j8xud
       activation:
         type: immediate
         unchained:
           type: reaction
       name: Use
+      sort: 0
   associations:
     classes:
       - Cavalier

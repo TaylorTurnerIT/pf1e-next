@@ -8,7 +8,8 @@ name: Veil of Mists
 system:
   abilityType: su
   actions:
-    - _id: 2fpyyqncNqFiK6Fe
+    2fpyyqncNqFiK6Fe:
+      _id: 2fpyyqncNqFiK6Fe
       activation:
         type: standard
         unchained:
@@ -18,9 +19,11 @@ system:
         units: minute
         value: '@abilities.con.mod'
       name: Use
+      sort: 0
       uses:
         cost: '0'
-    - _id: lz8oVgou0jleCR1h
+    lz8oVgou0jleCR1h:
+      _id: lz8oVgou0jleCR1h
       activation:
         type: standard
         unchained:
@@ -30,6 +33,7 @@ system:
         dismiss: true
         units: seeText
       name: Extended
+      sort: 100000
   associations:
     classes:
       - Kineticist

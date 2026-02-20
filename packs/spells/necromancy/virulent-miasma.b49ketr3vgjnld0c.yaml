@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Virulent Miasma
 system:
   actions:
-    - _id: j1xu5qtsz6btf9v7
+    j1xu5qtsz6btf9v7:
+      _id: j1xu5qtsz6btf9v7
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Fortitude negates (see text)
         type: fort
+      sort: 0
   components:
     material: true
     somatic: true

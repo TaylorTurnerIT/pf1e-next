@@ -7,13 +7,15 @@ name: Maker's Call
 system:
   abilityType: su
   actions:
-    - _id: 7kgyxc5e2w6y0lih
+    7kgyxc5e2w6y0lih:
+      _id: 7kgyxc5e2w6y0lih
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Summoner

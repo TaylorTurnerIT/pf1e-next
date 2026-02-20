@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Spellcasting Contract, Greater
 system:
   actions:
-    - _id: 3vatx47a05qvr53d
+    3vatx47a05qvr53d:
+      _id: 3vatx47a05qvr53d
       actionType: spellsave
       activation:
         cost: 10
@@ -25,6 +26,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: willing creature touched
   components:

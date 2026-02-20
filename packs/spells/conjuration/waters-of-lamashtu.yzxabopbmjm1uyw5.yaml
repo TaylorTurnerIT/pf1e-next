@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Waters of Lamashtu
 system:
   actions:
-    - _id: c35l4w9eonve3ct8
+    c35l4w9eonve3ct8:
+      _id: c35l4w9eonve3ct8
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Fortitude partial
         type: fort
+      sort: 0
   components:
     material: true
     somatic: true

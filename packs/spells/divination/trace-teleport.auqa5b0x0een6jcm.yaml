@@ -7,7 +7,27 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Trace Teleport
 system:
   actions:
-    - _id: hhbgb68jlz9we17t
+    0nWJZHBGGYHQzMsy:
+      _id: 0nWJZHBGGYHQzMsy
+      activation:
+        type: round
+        unchained:
+          cost: 3
+          type: action
+      area: 40-ft.-radius emanation centered on you
+      duration:
+        units: minute
+        value: '@cl'
+      measureTemplate:
+        size: '40'
+        type: circle
+      name: Study point of origin or termination
+      range:
+        units: ft
+        value: '40'
+      sort: 100000
+    hhbgb68jlz9we17t:
+      _id: hhbgb68jlz9we17t
       activation:
         type: standard
         unchained:
@@ -28,23 +48,7 @@ system:
       range:
         units: ft
         value: '40'
-    - _id: 0nWJZHBGGYHQzMsy
-      activation:
-        type: round
-        unchained:
-          cost: 3
-          type: action
-      area: 40-ft.-radius emanation centered on you
-      duration:
-        units: minute
-        value: '@cl'
-      measureTemplate:
-        size: '40'
-        type: circle
-      name: Study point of origin or termination
-      range:
-        units: ft
-        value: '40'
+      sort: 0
   components:
     focus: true
     somatic: true

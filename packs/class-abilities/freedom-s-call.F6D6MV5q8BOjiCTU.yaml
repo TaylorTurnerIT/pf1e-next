@@ -7,7 +7,8 @@ name: Freedom's Call
 system:
   abilityType: su
   actions:
-    - _id: 43qjdxwntxkhqsv3
+    43qjdxwntxkhqsv3:
+      _id: 43qjdxwntxkhqsv3
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: allies in range
   associations:

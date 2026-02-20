@@ -7,7 +7,8 @@ img: icons/magic/defensive/barrier-shield-dome-deflect-blue.webp
 name: Protection from Outsiders
 system:
   actions:
-    - _id: v2cnpvapbcp6h149
+    v2cnpvapbcp6h149:
+      _id: v2cnpvapbcp6h149
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature touched
   components:

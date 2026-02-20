@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/battleaxe.PNG
 name: Battle Axe
 system:
   actions:
-    - _id: 19zgpmrxx14jpf78
+    19zgpmrxx14jpf78:
+      _id: 19zgpmrxx14jpf78
       ability:
         attack: _default
         critMult: 3
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Battle Axe
   description:

@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Reboot
 system:
   actions:
-    - _id: b6b2up5tu154pquq
+    b6b2up5tu154pquq:
+      _id: b6b2up5tu154pquq
       activation:
         type: round
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: one destroyed construct of up to 2 HD/level
   components:

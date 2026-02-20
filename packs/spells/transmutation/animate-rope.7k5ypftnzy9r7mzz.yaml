@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Animate Rope
 system:
   actions:
-    - _id: 7a598fmkfl620flx
+    7a598fmkfl620flx:
+      _id: 7a598fmkfl620flx
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: medium
+      sort: 0
       target:
         value: one rope-like object, length up to 50 ft. + 5 ft./level; see text
   components:

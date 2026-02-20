@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Storm Step
 system:
   actions:
-    - _id: jlvv2gmfryoeh7u0
+    jlvv2gmfryoeh7u0:
+      _id: jlvv2gmfryoeh7u0
       actionType: spellsave
       activation:
         type: standard
@@ -27,6 +28,7 @@ system:
       save:
         description: Reflex halves
         type: ref
+      sort: 0
       target:
         value: you
   components:

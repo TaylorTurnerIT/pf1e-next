@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Beacon of Guilt
 system:
   actions:
-    - _id: ay32f0fu21ecqdzc
+    ay32f0fu21ecqdzc:
+      _id: ay32f0fu21ecqdzc
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates (object); see text
         type: will
+      sort: 0
       target:
         value: one object
   components:

@@ -7,7 +7,8 @@ name: Ash Cloud
 system:
   abilityType: su
   actions:
-    - _id: cvhi4oxfckwcftjn
+    cvhi4oxfckwcftjn:
+      _id: cvhi4oxfckwcftjn
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: 10-ft. radius cloud
   associations:

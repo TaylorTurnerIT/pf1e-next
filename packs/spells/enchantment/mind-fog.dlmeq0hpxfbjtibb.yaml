@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Mind Fog
 system:
   actions:
-    - _id: 8d0rpdaupdieconb
+    8d0rpdaupdieconb:
+      _id: 8d0rpdaupdieconb
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
   components:
     somatic: true
     verbal: true

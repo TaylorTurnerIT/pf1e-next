@@ -7,7 +7,8 @@ name: Flicker
 system:
   abilityType: sp
   actions:
-    - _id: b7322cy89vs2z7g6
+    b7322cy89vs2z7g6:
+      _id: b7322cy89vs2z7g6
       activation:
         type: swift
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

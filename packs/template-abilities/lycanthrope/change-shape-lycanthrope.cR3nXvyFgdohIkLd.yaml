@@ -8,15 +8,8 @@ name: Change Shape (Lycanthrope)
 system:
   abilityType: su
   actions:
-    - _id: quGmOZtkLBxfgHwj
-      activation:
-        type: move
-        unchained:
-          type: action
-      name: Shift
-      range:
-        units: personal
-    - _id: 4Wt2yngvENSBsNZ0
+    4Wt2yngvENSBsNZ0:
+      _id: 4Wt2yngvENSBsNZ0
       activation:
         type: full
         unchained:
@@ -25,6 +18,17 @@ system:
       name: Shift (Afflicted)
       range:
         units: personal
+      sort: 100000
+    quGmOZtkLBxfgHwj:
+      _id: quGmOZtkLBxfgHwj
+      activation:
+        type: move
+        unchained:
+          type: action
+      name: Shift
+      range:
+        units: personal
+      sort: 0
   description:
     value: >-
       <p>All lycanthropes have three forms—a humanoid form, an animal form, and

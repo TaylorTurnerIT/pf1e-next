@@ -7,7 +7,8 @@ img: icons/weapons/polearms/pike-flared-brown.webp
 name: Doru
 system:
   actions:
-    - _id: 3s5531llotp35unh
+    3s5531llotp35unh:
+      _id: 3s5531llotp35unh
       ability:
         attack: _default
         critMult: 3
@@ -31,9 +32,11 @@ system:
       range:
         units: melee
         value: '20'
+      sort: 0
       uses:
         cost: '0'
-    - _id: gRQOlDfRfY3kEaxT
+    gRQOlDfRfY3kEaxT:
+      _id: gRQOlDfRfY3kEaxT
       ability:
         attack: _default
         critMult: 2
@@ -56,6 +59,7 @@ system:
         maxIncrements: 5
         units: ft
         value: '20'
+      sort: 100000
   baseTypes:
     - Doru
   description:

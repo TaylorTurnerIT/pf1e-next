@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Corpse Lanterns
 system:
   actions:
-    - _id: byywhrmro6mmkd3m
+    byywhrmro6mmkd3m:
+      _id: byywhrmro6mmkd3m
       activation:
         type: standard
         unchained:
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: medium
+      sort: 0
   components:
     somatic: true
     verbal: true

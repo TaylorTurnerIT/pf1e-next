@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Bullet Ward
 system:
   actions:
-    - _id: g5xejkz1kjkzowky
+    g5xejkz1kjkzowky:
+      _id: g5xejkz1kjkzowky
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

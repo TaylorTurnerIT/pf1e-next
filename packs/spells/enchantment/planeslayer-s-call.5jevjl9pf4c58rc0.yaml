@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Planeslayer's Call
 system:
   actions:
-    - _id: 16vb6chos93zbpmh
+    16vb6chos93zbpmh:
+      _id: 16vb6chos93zbpmh
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       range:
         units: ft
         value: '20'
+      sort: 0
       target:
         value: allies within a 20-ft.-radius burst centered on you
   components:

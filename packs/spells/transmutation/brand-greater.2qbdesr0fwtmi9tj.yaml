@@ -7,7 +7,8 @@ img: systems/pf1/icons/misc/magic-swirl.png
 name: Brand, Greater
 system:
   actions:
-    - _id: e397vbzhzi9eu7i7
+    e397vbzhzi9eu7i7:
+      _id: e397vbzhzi9eu7i7
       actionType: spellsave
       activation:
         type: round
@@ -22,6 +23,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: creature touched
   components:

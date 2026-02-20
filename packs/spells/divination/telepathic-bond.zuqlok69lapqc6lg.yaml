@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-aura-energy.webp
 name: Telepathic Bond
 system:
   actions:
-    - _id: k5glqdp7z3ikh4pn
+    k5glqdp7z3ikh4pn:
+      _id: k5glqdp7z3ikh4pn
       activation:
         type: standard
         unchained:
@@ -16,18 +17,14 @@ system:
       duration:
         units: minute
         value: 10 * @cl
-      measureTemplate:
-        size: '15'
-        type: circle
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: >-
           you plus one willing creature per three levels, no two of which can be
           more than 30 ft. apart
-      targets:
-        limit: 1 + floor(@cl / 3)
   components:
     material: true
     somatic: true

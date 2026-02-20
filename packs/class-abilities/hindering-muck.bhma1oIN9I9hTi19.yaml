@@ -7,7 +7,8 @@ name: Hindering Muck
 system:
   abilityType: su
   actions:
-    - _id: jXLVMnQLyhYuYX64
+    jXLVMnQLyhYuYX64:
+      _id: jXLVMnQLyhYuYX64
       actionType: save
       activation:
         type: standard
@@ -33,6 +34,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex negates
         type: ref
+      sort: 0
   associations:
     classes:
       - Wizard

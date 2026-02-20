@@ -7,7 +7,8 @@ name: Volatile Arrows
 system:
   abilityType: ex
   actions:
-    - _id: 669izyzik6bec4t8
+    669izyzik6bec4t8:
+      _id: 669izyzik6bec4t8
       activation:
         type: free
         unchained:
@@ -15,6 +16,7 @@ system:
       duration:
         units: inst
       name: Use
+      sort: 0
   associations:
     classes:
       - Vigilante

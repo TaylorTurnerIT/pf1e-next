@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/dwarven-giant-sticker.PNG
 name: Dwarven Giant-Sticker
 system:
   actions:
-    - _id: 1vtp9fdst6oyk00o
+    1vtp9fdst6oyk00o:
+      _id: 1vtp9fdst6oyk00o
       ability:
         attack: _default
         critMult: 3
@@ -32,6 +33,7 @@ system:
       range:
         units: reach
         value: '0'
+      sort: 0
   baseTypes:
     - Dwarven Giant-Sticker
   description:

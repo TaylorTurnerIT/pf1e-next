@@ -8,7 +8,8 @@ name: Opportune Parry and Riposte
 system:
   abilityType: ex
   actions:
-    - _id: 5qqfgorjLV4pcNws
+    5qqfgorjLV4pcNws:
+      _id: 5qqfgorjLV4pcNws
       ability:
         attack: dex
         critMult: 2
@@ -21,7 +22,9 @@ system:
       name: Parry
       range:
         units: melee
-    - _id: ClGpSyp22b6XeC1a
+      sort: 0
+    ClGpSyp22b6XeC1a:
+      _id: ClGpSyp22b6XeC1a
       activation:
         type: immediate
         unchained:
@@ -29,6 +32,7 @@ system:
       name: Riposte
       range:
         units: melee
+      sort: 100000
       uses:
         cost: '0'
   associations:

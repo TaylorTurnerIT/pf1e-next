@@ -28,7 +28,8 @@ system:
       name: Wooden Stake
       system:
         actions:
-          - _id: zye4zhg9qsamhdqz
+          zye4zhg9qsamhdqz:
+            _id: zye4zhg9qsamhdqz
             ability:
               attack: _default
               damage: str
@@ -50,6 +51,7 @@ system:
             range:
               units: melee
               value: '10'
+            sort: 0
         baseTypes:
           - Wooden Stake
         description:
@@ -109,7 +111,8 @@ system:
       name: Hammer
       system:
         actions:
-          - _id: otQ1Ww3XKlKVywfm
+          otQ1Ww3XKlKVywfm:
+            _id: otQ1Ww3XKlKVywfm
             ability:
               attack: str
               damage: str
@@ -129,6 +132,7 @@ system:
             name: Attack
             range:
               units: melee
+            sort: 0
         description:
           value: >-
             <p>If a <em>hammer</em> is used in combat, treat it as a one-handed
@@ -154,7 +158,8 @@ system:
       name: Holy water
       system:
         actions:
-          - _id: Fw0IRIgJPiqt3Ozf
+          Fw0IRIgJPiqt3Ozf:
+            _id: Fw0IRIgJPiqt3Ozf
             ability:
               attack: dex
             actionType: twak
@@ -178,6 +183,7 @@ system:
               maxIncrements: 5
               units: ft
               value: '10'
+            sort: 0
             splash: true
             target:
               value: Undead and evil outsiders

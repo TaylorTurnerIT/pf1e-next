@@ -7,7 +7,8 @@ img: icons/weapons/thrown/bomb-fuse-brown-grey.webp
 name: Shriek bomb
 system:
   actions:
-    - _id: KnPhFRD4k5wpS8A7
+    KnPhFRD4k5wpS8A7:
+      _id: KnPhFRD4k5wpS8A7
       ability:
         attack: dex
         critMult: 2
@@ -37,6 +38,7 @@ system:
         dc: '15'
         description: Fortitude half
         type: fort
+      sort: 0
       touch: true
   baseTypes:
     - Shriek bomb

@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Object Possession
 system:
   actions:
-    - _id: 37qhxyr8shtjskq4
+    37qhxyr8shtjskq4:
+      _id: 37qhxyr8shtjskq4
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: unattended Large or smaller object (minimum Tiny)
   components:

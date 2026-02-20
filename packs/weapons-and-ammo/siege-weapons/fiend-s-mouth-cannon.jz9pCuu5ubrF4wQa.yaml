@@ -7,7 +7,8 @@ img: icons/weapons/artillery/cannon-simple.webp
 name: Fiend's Mouth Cannon
 system:
   actions:
-    - _id: f7v4h42f0em5ea4m
+    f7v4h42f0em5ea4m:
+      _id: f7v4h42f0em5ea4m
       ability:
         attack: _default
         critMult: 4
@@ -32,6 +33,7 @@ system:
         maxIncrements: 10
         units: ft
         value: '150'
+      sort: 0
   ammo:
     explode: 30
     misfire: 1

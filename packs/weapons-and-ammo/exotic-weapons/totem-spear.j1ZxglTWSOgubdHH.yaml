@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/totem-spear.png
 name: Totem Spear
 system:
   actions:
-    - _id: kxpa3w4d47h4dsyz
+    kxpa3w4d47h4dsyz:
+      _id: kxpa3w4d47h4dsyz
       ability:
         attack: _default
         critMult: 3
@@ -32,6 +33,7 @@ system:
       range:
         units: melee
         value: '10'
+      sort: 0
   baseTypes:
     - Totem Spear
   description:

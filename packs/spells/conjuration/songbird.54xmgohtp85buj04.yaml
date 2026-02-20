@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Songbird
 system:
   actions:
-    - _id: txtx82oixasf3kjf
+    txtx82oixasf3kjf:
+      _id: txtx82oixasf3kjf
       activation:
         type: swift
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

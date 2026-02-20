@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Riversight
 system:
   actions:
-    - _id: fhdswkt9o3w0fqt0
+    fhdswkt9o3w0fqt0:
+      _id: fhdswkt9o3w0fqt0
       activation:
         type: minute
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: seeText
+      sort: 0
       target:
         value: nonmagical freshwater waterway
   components:

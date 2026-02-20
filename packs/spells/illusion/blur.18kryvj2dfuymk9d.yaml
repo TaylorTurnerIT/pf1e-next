@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Blur
 system:
   actions:
-    - _id: p9icu763kpe52lkt
+    p9icu763kpe52lkt:
+      _id: p9icu763kpe52lkt
       actionType: spellsave
       activation:
         type: standard
@@ -24,10 +25,9 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature touched
-      targets:
-        limit: '1'
   components:
     verbal: true
   description:

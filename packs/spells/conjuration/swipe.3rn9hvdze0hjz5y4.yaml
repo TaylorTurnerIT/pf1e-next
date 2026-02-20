@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Swipe
 system:
   actions:
-    - _id: rt4fnknagjghbszw
+    rt4fnknagjghbszw:
+      _id: rt4fnknagjghbszw
       activation:
         type: standard
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: one held item
   components:

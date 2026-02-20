@@ -7,7 +7,8 @@ img: icons/magic/earth/barrier-stone-brown-green.webp
 name: Move Earth
 system:
   actions:
-    - _id: cjSw7A0QgZUGolP5
+    cjSw7A0QgZUGolP5:
+      _id: cjSw7A0QgZUGolP5
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: long
+      sort: 0
   components:
     material: true
     somatic: true

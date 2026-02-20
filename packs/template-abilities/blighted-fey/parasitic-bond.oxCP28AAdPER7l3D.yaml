@@ -8,7 +8,8 @@ name: Parasitic Bond
 system:
   abilityType: su
   actions:
-    - _id: h7XVCGfrs1jJsod6
+    h7XVCGfrs1jJsod6:
+      _id: h7XVCGfrs1jJsod6
       actionType: save
       activation:
         type: nonaction
@@ -22,6 +23,7 @@ system:
         dc: 10 + floor(@attributes.hd.total / 2) + @abilities.con.mod
         description: Fortitude negates
         type: fort
+      sort: 0
   description:
     value: >-
       <p>Once per day with a successful

@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Clear Grove
 system:
   actions:
-    - _id: 6maxhr2uzbkm32po
+    6maxhr2uzbkm32po:
+      _id: 6maxhr2uzbkm32po
       activation:
         cost: 10
         type: minute
@@ -22,6 +23,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     divineFocus: 2
     material: true

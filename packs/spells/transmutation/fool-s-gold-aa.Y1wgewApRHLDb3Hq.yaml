@@ -7,7 +7,8 @@ img: icons/commodities/currency/coin-inset-skull-gold.webp
 name: Fool's Gold (AA)
 system:
   actions:
-    - _id: 5TkFFJ78xCR2nPq4
+    5TkFFJ78xCR2nPq4:
+      _id: 5TkFFJ78xCR2nPq4
       ability:
         attack: str
         critMult: 2
@@ -27,6 +28,7 @@ system:
       save:
         description: Fortitude negates (object, see text)
         type: fort
+      sort: 0
       target:
         value: 1 gold piece/level touched
       touch: true

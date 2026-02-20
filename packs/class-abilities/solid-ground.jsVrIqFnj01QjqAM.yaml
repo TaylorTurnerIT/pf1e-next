@@ -7,7 +7,8 @@ name: Solid Ground
 system:
   abilityType: su
   actions:
-    - _id: tN9PKgHi69MYaYfb
+    tN9PKgHi69MYaYfb:
+      _id: tN9PKgHi69MYaYfb
       ability:
         attack: dex
         critMult: 2
@@ -29,6 +30,7 @@ system:
       range:
         units: ft
         value: '20'
+      sort: 0
       splash: true
       touch: true
   associations:

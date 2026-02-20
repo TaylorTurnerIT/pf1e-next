@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Severed Fate
 system:
   actions:
-    - _id: kmwjsbycfpsyklak
+    kmwjsbycfpsyklak:
+      _id: kmwjsbycfpsyklak
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one living creature
   components:

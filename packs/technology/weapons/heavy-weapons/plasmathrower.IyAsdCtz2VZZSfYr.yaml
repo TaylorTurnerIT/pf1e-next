@@ -7,7 +7,50 @@ img: icons/weapons/guns/gun-worn-steel.webp
 name: Plasmathrower
 system:
   actions:
-    - _id: uci24ck14x580ge6
+    qYndvoRp9NJdscyU:
+      _id: qYndvoRp9NJdscyU
+      ability:
+        attack: _default
+        critMult: 2
+        critRange: 19
+      actionType: rwak
+      activation:
+        type: full
+        unchained:
+          cost: 3
+          type: action
+      attackBonus: '-2'
+      damage:
+        parts:
+          - formula: sizeRoll(4, 6, @size)
+            types:
+              - fire
+              - electric
+      duration:
+        units: inst
+      measureTemplate:
+        size: '60'
+        type: ray
+      name: Automatic
+      notes:
+        effect:
+          - >-
+            Effects that grant concealment, such as fog or smoke, or the blur,
+            invisibility, or mirror image spells, do not foil a scatter attack.
+        footer:
+          - >-
+            When using an automatic weapon to attack all creatures in a line,
+            the wielder makes a separate attack roll against each creature in
+            the line.
+      range:
+        units: ft
+        value: '60'
+      sort: 100000
+      touch: true
+      uses:
+        cost: '10'
+    uci24ck14x580ge6:
+      _id: uci24ck14x580ge6
       ability:
         attack: _default
         critMult: 2
@@ -48,47 +91,8 @@ system:
         maxIncrements: 10
         units: ft
         value: '60'
+      sort: 0
       touch: true
-    - _id: qYndvoRp9NJdscyU
-      ability:
-        attack: _default
-        critMult: 2
-        critRange: 19
-      actionType: rwak
-      activation:
-        type: full
-        unchained:
-          cost: 3
-          type: action
-      attackBonus: '-2'
-      damage:
-        parts:
-          - formula: sizeRoll(4, 6, @size)
-            types:
-              - fire
-              - electric
-      duration:
-        units: inst
-      measureTemplate:
-        size: '60'
-        type: ray
-      name: Automatic
-      notes:
-        effect:
-          - >-
-            Effects that grant concealment, such as fog or smoke, or the blur,
-            invisibility, or mirror image spells, do not foil a scatter attack.
-        footer:
-          - >-
-            When using an automatic weapon to attack all creatures in a line,
-            the wielder makes a separate attack roll against each creature in
-            the line.
-      range:
-        units: ft
-        value: '60'
-      touch: true
-      uses:
-        cost: '10'
   baseTypes:
     - Plasmathrower
   description:

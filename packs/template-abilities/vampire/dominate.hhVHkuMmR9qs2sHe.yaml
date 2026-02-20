@@ -8,7 +8,8 @@ name: Dominate
 system:
   abilityType: su
   actions:
-    - _id: sOD4hj5Mzyvbobe4
+    sOD4hj5Mzyvbobe4:
+      _id: sOD4hj5Mzyvbobe4
       actionType: save
       activation:
         type: round
@@ -26,6 +27,7 @@ system:
         dc: 10 + floor(@attributes.hd.total / 2) + @abilities.cha.mod
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one humanoid
   description:

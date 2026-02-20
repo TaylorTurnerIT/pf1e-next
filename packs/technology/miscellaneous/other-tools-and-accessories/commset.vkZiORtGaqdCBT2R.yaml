@@ -7,7 +7,8 @@ img: icons/commodities/tech/antenna-powered-purple.webp
 name: Commset
 system:
   actions:
-    - _id: ohepf8by5c73jhzq
+    ohepf8by5c73jhzq:
+      _id: ohepf8by5c73jhzq
       activation:
         type: move
         unchained:
@@ -19,6 +20,7 @@ system:
       range:
         units: mi
         value: '1'
+      sort: 0
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>

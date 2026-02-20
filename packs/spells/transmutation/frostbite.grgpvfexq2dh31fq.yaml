@@ -7,7 +7,8 @@ img: icons/magic/water/ice-snowman.webp
 name: Frostbite
 system:
   actions:
-    - _id: bunp5hze8qz1vrl7
+    bunp5hze8qz1vrl7:
+      _id: bunp5hze8qz1vrl7
       activation:
         type: standard
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
   components:

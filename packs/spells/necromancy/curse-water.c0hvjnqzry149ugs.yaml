@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Curse Water
 system:
   actions:
-    - _id: s0hdvd583lgjibu4
+    s0hdvd583lgjibu4:
+      _id: s0hdvd583lgjibu4
       actionType: spellsave
       activation:
         type: minute
@@ -21,6 +22,7 @@ system:
       save:
         description: Will negates (object)
         type: will
+      sort: 0
       target:
         value: flask of water touched
   components:

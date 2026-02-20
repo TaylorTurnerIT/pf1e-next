@@ -6,7 +6,8 @@ img: systems/pf1/icons/skills/affliction_18.jpg
 name: Caster's Champion
 system:
   actions:
-    - _id: uv6MZ3q2PL6t6E9U
+    uv6MZ3q2PL6t6E9U:
+      _id: uv6MZ3q2PL6t6E9U
       activation:
         type: swift
         unchained:
@@ -17,6 +18,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
   description:
     summary: 3/day, use allies' magic to gain a bonus to damage rolls for 1 round
     value: >-

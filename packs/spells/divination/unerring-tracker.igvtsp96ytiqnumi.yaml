@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Unerring Tracker
 system:
   actions:
-    - _id: 8yx846g6fru4rfye
+    8yx846g6fru4rfye:
+      _id: 8yx846g6fru4rfye
       activation:
         cost: 10
         type: minute
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

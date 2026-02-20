@@ -7,7 +7,8 @@ name: Kamikaze
 system:
   abilityType: su
   actions:
-    - _id: 2729kptvz4k16dje
+    2729kptvz4k16dje:
+      _id: 2729kptvz4k16dje
       activation:
         type: nonaction
         unchained:
@@ -16,7 +17,9 @@ system:
         units: round
         value: '@class.level'
       name: Use
-    - _id: rEBds4Tg1YD7yXD4
+      sort: 0
+    rEBds4Tg1YD7yXD4:
+      _id: rEBds4Tg1YD7yXD4
       activation:
         type: nonaction
         unchained:
@@ -24,6 +27,7 @@ system:
       duration:
         units: inst
       name: Dismiss
+      sort: 100000
   associations:
     classes:
       - Ninja

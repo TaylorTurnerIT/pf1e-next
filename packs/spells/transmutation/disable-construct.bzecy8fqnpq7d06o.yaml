@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Disable Construct
 system:
   actions:
-    - _id: 6n6e3f9rm3evttlx
+    6n6e3f9rm3evttlx:
+      _id: 6n6e3f9rm3evttlx
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: construct touched
   components:

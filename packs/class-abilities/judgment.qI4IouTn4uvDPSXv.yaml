@@ -7,7 +7,8 @@ name: Judgment
 system:
   abilityType: su
   actions:
-    - _id: 6oekn6mk4g4zy1y6
+    6oekn6mk4g4zy1y6:
+      _id: 6oekn6mk4g4zy1y6
       activation:
         type: swift
         unchained:
@@ -17,6 +18,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/spear-sling.PNG
 name: Spear-Sling
 system:
   actions:
-    - _id: ej3puu9x4qjl4ksq
+    ej3puu9x4qjl4ksq:
+      _id: ej3puu9x4qjl4ksq
       ability:
         attack: _default
         critMult: 3
@@ -34,6 +35,7 @@ system:
         maxIncrements: 10
         units: ft
         value: '0'
+      sort: 0
   baseTypes:
     - Spear-Sling
   description:

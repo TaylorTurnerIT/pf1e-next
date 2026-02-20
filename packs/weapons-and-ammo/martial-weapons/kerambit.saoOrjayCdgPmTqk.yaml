@@ -7,7 +7,8 @@ img: icons/weapons/thrown/dagger-ringed-guard.webp
 name: Kerambit
 system:
   actions:
-    - _id: yvaf02mfbndumsil
+    yvaf02mfbndumsil:
+      _id: yvaf02mfbndumsil
       ability:
         attack: _default
         critMult: 3
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Kerambit
   description:

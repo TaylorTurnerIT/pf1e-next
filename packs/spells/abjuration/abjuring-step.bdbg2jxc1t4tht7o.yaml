@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Abjuring Step
 system:
   actions:
-    - _id: rcrub8dxvblvqfvq
+    rcrub8dxvblvqfvq:
+      _id: rcrub8dxvblvqfvq
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Gilded Whispers
 system:
   actions:
-    - _id: l2grw0966gpw2xjn
+    l2grw0966gpw2xjn:
+      _id: l2grw0966gpw2xjn
       actionType: spellsave
       activation:
         type: round
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates (object)
         type: will
+      sort: 0
       target:
         value: a gold or platinum coin
   components:

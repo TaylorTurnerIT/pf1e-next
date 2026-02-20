@@ -7,13 +7,15 @@ img: systems/pf1/icons/skills/light_02.jpg
 name: Heightened Awareness
 system:
   actions:
-    - _id: PwJBQxtiyQkGorP2
+    PwJBQxtiyQkGorP2:
+      _id: PwJBQxtiyQkGorP2
       activation:
         type: nonaction
         unchained:
           type: nonaction
       img: systems/pf1/icons/skills/light_02.jpg
       name: Dismiss for +4 initiative
+      sort: 0
   changes:
     - _id: UhFlHI9d
       formula: '2'

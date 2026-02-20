@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-fire-green.webp
 name: Repair Undead
 system:
   actions:
-    - _id: yhwfrzp04emv6o1z
+    yhwfrzp04emv6o1z:
+      _id: yhwfrzp04emv6o1z
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
         description: Will half
         harmless: true
         type: will
+      sort: 0
       target:
         value: one undead creature touched (see text)
   components:

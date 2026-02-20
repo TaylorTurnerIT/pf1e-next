@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Barrow Haze
 system:
   actions:
-    - _id: bpxgyvm8kkppkg9j
+    bpxgyvm8kkppkg9j:
+      _id: bpxgyvm8kkppkg9j
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: medium
+      sort: 0
   components:
     somatic: true
     verbal: true

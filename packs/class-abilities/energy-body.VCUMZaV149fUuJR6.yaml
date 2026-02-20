@@ -7,7 +7,8 @@ name: Energy Body
 system:
   abilityType: su
   actions:
-    - _id: 456uhugrx5hjnxql
+    456uhugrx5hjnxql:
+      _id: 456uhugrx5hjnxql
       activation:
         type: standard
         unchained:
@@ -19,24 +20,11 @@ system:
       name: Transform
       range:
         units: personal
+      sort: 0
       target:
         value: self
-    - _id: fgVmwuA5ytyKnKxo
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      damage:
-        parts:
-          - formula: 1d6 + @class.unlevel
-            types:
-              - positive
-      name: Repel undead
-      target:
-        value: Undead creature attacking in melee
-      uses:
-        cost: '0'
-    - _id: HCdeuwgzvgf9cd8N
+    HCdeuwgzvgf9cd8N:
+      _id: HCdeuwgzvgf9cd8N
       actionType: heal
       activation:
         type: move
@@ -50,9 +38,38 @@ system:
       name: Heal self
       range:
         units: personal
+      sort: 200000
       uses:
         cost: '0'
-    - _id: rNziQ7AaS3jh8MCK
+    KeDyB6Ub7TIJB0Vx:
+      _id: KeDyB6Ub7TIJB0Vx
+      activation:
+        type: free
+        unchained:
+          type: free
+      name: Return to normal form
+      sort: 400000
+      uses:
+        cost: '0'
+    fgVmwuA5ytyKnKxo:
+      _id: fgVmwuA5ytyKnKxo
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      damage:
+        parts:
+          - formula: 1d6 + @class.unlevel
+            types:
+              - positive
+      name: Repel undead
+      sort: 100000
+      target:
+        value: Undead creature attacking in melee
+      uses:
+        cost: '0'
+    rNziQ7AaS3jh8MCK:
+      _id: rNziQ7AaS3jh8MCK
       actionType: heal
       activation:
         type: nonaction
@@ -67,14 +84,7 @@ system:
       notes:
         effect:
           - Once per round.
-    - _id: KeDyB6Ub7TIJB0Vx
-      activation:
-        type: free
-        unchained:
-          type: free
-      name: Return to normal form
-      uses:
-        cost: '0'
+      sort: 300000
   associations:
     classes:
       - Oracle

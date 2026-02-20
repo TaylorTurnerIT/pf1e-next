@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Seducer's Eyes
 system:
   actions:
-    - _id: i8fnh523c2damd8s
+    i8fnh523c2damd8s:
+      _id: i8fnh523c2damd8s
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

@@ -7,7 +7,8 @@ img: icons/magic/water/elemental-water.webp
 name: Nixie's Lure
 system:
   actions:
-    - _id: mduir8ihfwtrzqbp
+    mduir8ihfwtrzqbp:
+      _id: mduir8ihfwtrzqbp
       actionType: spellsave
       activation:
         type: standard
@@ -26,6 +27,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: all creatures within a 300-ft.-radius burst centered on you
   components:

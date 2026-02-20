@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/armor/madu.png
 name: Leather Madu
 system:
   actions:
-    - _id: Kfatx6l3DTy93Nfb
+    Kfatx6l3DTy93Nfb:
+      _id: Kfatx6l3DTy93Nfb
       ability:
         attack: str
         critMult: 2
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   armor:
     acp: 2
     material:

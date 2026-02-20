@@ -7,7 +7,8 @@ img: icons/commodities/biological/wing-lizard-yellow-teal.webp
 name: Wing Thorns
 system:
   actions:
-    - _id: FqWdPNxnNXe5GvCO
+    FqWdPNxnNXe5GvCO:
+      _id: FqWdPNxnNXe5GvCO
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

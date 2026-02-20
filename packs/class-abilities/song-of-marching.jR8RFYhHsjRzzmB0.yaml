@@ -7,12 +7,14 @@ name: Song of Marching
 system:
   abilityType: su
   actions:
-    - _id: u8jso75by6k6dx9g
+    u8jso75by6k6dx9g:
+      _id: u8jso75by6k6dx9g
       activation:
         type: hour
         unchained:
           type: hour
       name: Use
+      sort: 0
   associations:
     classes:
       - Skald

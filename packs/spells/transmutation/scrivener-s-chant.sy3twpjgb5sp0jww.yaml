@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Scrivener's Chant
 system:
   actions:
-    - _id: pz7j4qkv848ba4to
+    pz7j4qkv848ba4to:
+      _id: pz7j4qkv848ba4to
       actionType: spellsave
       activation:
         type: standard
@@ -26,6 +27,7 @@ system:
         description: Will (object)
         harmless: true
         type: will
+      sort: 0
       target:
         value: one or more written objects
   components:

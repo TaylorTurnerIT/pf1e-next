@@ -7,12 +7,14 @@ name: Spell Blast
 system:
   abilityType: su
   actions:
-    - _id: uer9jur76dd0e1ty
+    uer9jur76dd0e1ty:
+      _id: uer9jur76dd0e1ty
       activation:
         type: swift
         unchained:
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Oracle

@@ -7,7 +7,8 @@ name: Battle Companion (Evil)
 system:
   abilityType: su
   actions:
-    - _id: yzvw4uf4ppg5xdwb
+    yzvw4uf4ppg5xdwb:
+      _id: yzvw4uf4ppg5xdwb
       activation:
         type: round
         unchained:
@@ -17,6 +18,7 @@ system:
         units: minute
         value: '1'
       name: Use
+      sort: 0
   associations:
     classes:
       - Warpriest

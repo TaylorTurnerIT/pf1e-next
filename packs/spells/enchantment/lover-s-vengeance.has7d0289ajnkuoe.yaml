@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Lover's Vengeance
 system:
   actions:
-    - _id: yw9w7ge7mfohmc2e
+    yw9w7ge7mfohmc2e:
+      _id: yw9w7ge7mfohmc2e
       actionType: spellsave
       activation:
         type: minute
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature touched
   components:

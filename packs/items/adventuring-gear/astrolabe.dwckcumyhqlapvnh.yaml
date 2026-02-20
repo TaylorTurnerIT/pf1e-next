@@ -7,7 +7,8 @@ img: icons/skills/trades/academics-astronomy-navigation-blue.webp
 name: Astrolabe
 system:
   actions:
-    - _id: UUvAwVlbQufFhdJS
+    UUvAwVlbQufFhdJS:
+      _id: UUvAwVlbQufFhdJS
       activation:
         type: minute
         unchained:
@@ -15,6 +16,7 @@ system:
       duration:
         units: inst
       name: Determine date and time
+      sort: 0
   description:
     unidentified: >-
       <p>This device consists of a flat disc upon which two other discs are

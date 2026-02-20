@@ -8,7 +8,8 @@ name: Mental Armor
 system:
   abilityType: su
   actions:
-    - _id: IfvBCkot5ed6rdp2
+    IfvBCkot5ed6rdp2:
+      _id: IfvBCkot5ed6rdp2
       activation:
         type: swift
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Restore
       range:
         units: personal
+      sort: 0
   description:
     value: >-
       <p>The mutant generates a protective field (as

@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Magic Siege Engine, Greater
 system:
   actions:
-    - _id: d3nwhbg74q55fr3l
+    d3nwhbg74q55fr3l:
+      _id: d3nwhbg74q55fr3l
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates (object)
         harmless: true
         type: will
+      sort: 0
       target:
         value: one siege engine touched
   components:

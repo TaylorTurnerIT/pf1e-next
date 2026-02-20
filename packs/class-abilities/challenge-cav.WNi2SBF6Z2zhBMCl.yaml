@@ -7,7 +7,8 @@ name: Challenge (CAV)
 system:
   abilityType: ex
   actions:
-    - _id: cdai7n8jc3xanvb3
+    cdai7n8jc3xanvb3:
+      _id: cdai7n8jc3xanvb3
       activation:
         type: swift
         unchained:
@@ -15,6 +16,7 @@ system:
       name: Use
       range:
         units: seeText
+      sort: 0
       target:
         value: one creature
   associations:

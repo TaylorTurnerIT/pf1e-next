@@ -6,13 +6,15 @@ img: systems/pf1/icons/feats/combat-reflexes.jpg
 name: Combat Reflexes
 system:
   actions:
-    - _id: kzof1vn44xdata40
+    kzof1vn44xdata40:
+      _id: kzof1vn44xdata40
       activation:
         type: passive
         unchained:
           type: passive
       img: systems/pf1/icons/feats/combat-reflexes.jpg
       name: Use
+      sort: 0
   contextNotes:
     HcSjLnpsyXGSEHAb:
       target: attack

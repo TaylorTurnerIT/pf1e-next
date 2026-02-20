@@ -7,12 +7,14 @@ name: Philanthropic Magic
 system:
   abilityType: su
   actions:
-    - _id: 7tdyrc3u45qo50ej
+    7tdyrc3u45qo50ej:
+      _id: 7tdyrc3u45qo50ej
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Arcanist

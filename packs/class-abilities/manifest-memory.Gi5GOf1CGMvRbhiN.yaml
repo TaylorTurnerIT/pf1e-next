@@ -7,12 +7,14 @@ name: Manifest Memory
 system:
   abilityType: su
   actions:
-    - _id: 802dyjsmddtsdxfj
+    802dyjsmddtsdxfj:
+      _id: 802dyjsmddtsdxfj
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Sorcerer

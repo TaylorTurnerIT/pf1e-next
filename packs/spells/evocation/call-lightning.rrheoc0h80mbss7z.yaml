@@ -7,24 +7,8 @@ img: icons/magic/lightning/bolt-forked-blue.webp
 name: Call Lightning
 system:
   actions:
-    - _id: r1ui6wsdhf8oasxj
-      actionType: spellsave
-      activation:
-        type: round
-        unchained:
-          cost: 3
-          type: action
-      duration:
-        units: minute
-        value: '@cl'
-      effect: one or more 30-ft.-long vertical lines of lightning
-      name: Cast
-      range:
-        units: medium
-      save:
-        description: Reflex half
-        type: ref
-    - _id: EDeqKlC2jqXDqj5I
+    EDeqKlC2jqXDqj5I:
+      _id: EDeqKlC2jqXDqj5I
       actionType: spellsave
       activation:
         type: nonaction
@@ -47,7 +31,9 @@ system:
       save:
         description: Reflex half
         type: ref
-    - _id: SBkcTsb35vHR0m45
+      sort: 100000
+    SBkcTsb35vHR0m45:
+      _id: SBkcTsb35vHR0m45
       actionType: spellsave
       activation:
         type: nonaction
@@ -70,6 +56,26 @@ system:
       save:
         description: Reflex half
         type: ref
+      sort: 200000
+    r1ui6wsdhf8oasxj:
+      _id: r1ui6wsdhf8oasxj
+      actionType: spellsave
+      activation:
+        type: round
+        unchained:
+          cost: 3
+          type: action
+      duration:
+        units: minute
+        value: '@cl'
+      effect: one or more 30-ft.-long vertical lines of lightning
+      name: Cast
+      range:
+        units: medium
+      save:
+        description: Reflex half
+        type: ref
+      sort: 0
   components:
     somatic: true
     verbal: true

@@ -7,7 +7,8 @@ img: icons/weapons/guns/gun-purple.webp
 name: Flare gun
 system:
   actions:
-    - _id: 08fxx5olxtx8bh55
+    08fxx5olxtx8bh55:
+      _id: 08fxx5olxtx8bh55
       ability:
         attack: _default
         critMult: 3
@@ -30,6 +31,7 @@ system:
         maxIncrements: 10
         units: ft
         value: '240'
+      sort: 0
       touch: true
   baseTypes:
     - Flare gun

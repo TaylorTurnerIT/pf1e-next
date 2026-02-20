@@ -7,7 +7,8 @@ img: icons/magic/sonic/scream-wail-shout-teal.webp
 name: Share Language, Communal
 system:
   actions:
-    - _id: pzoqd5yffwdvodlp
+    pzoqd5yffwdvodlp:
+      _id: pzoqd5yffwdvodlp
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creatures touched
   components:

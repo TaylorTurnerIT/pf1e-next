@@ -7,7 +7,8 @@ name: Touch of Chaos
 system:
   abilityType: sp
   actions:
-    - _id: mpzmhg8k1ck6fqfo
+    mpzmhg8k1ck6fqfo:
+      _id: mpzmhg8k1ck6fqfo
       ability:
         attack: str
         critMult: 2
@@ -24,6 +25,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
       touch: true

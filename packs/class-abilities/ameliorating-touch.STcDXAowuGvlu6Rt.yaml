@@ -6,24 +6,8 @@ img: icons/magic/life/heart-hand-gold-green.webp
 name: Ameliorating Touch
 system:
   actions:
-    - _id: pPNK6L20cvdAz0ny
-      ability:
-        attack: str
-        critMult: 2
-        critRange: 20
-      actionType: mwak
-      activation:
-        type: swift
-        unchained:
-          type: action
-      duration:
-        units: minute
-        value: '1'
-      name: Swift Action
-      range:
-        units: touch
-      touch: true
-    - _id: G8bwbTdanLrEs493
+    G8bwbTdanLrEs493:
+      _id: G8bwbTdanLrEs493
       ability:
         attack: str
         critMult: 2
@@ -39,9 +23,29 @@ system:
       name: Free Action
       range:
         units: touch
+      sort: 100000
       touch: true
       uses:
         cost: '2'
+    pPNK6L20cvdAz0ny:
+      _id: pPNK6L20cvdAz0ny
+      ability:
+        attack: str
+        critMult: 2
+        critRange: 20
+      actionType: mwak
+      activation:
+        type: swift
+        unchained:
+          type: action
+      duration:
+        units: minute
+        value: '1'
+      name: Swift Action
+      range:
+        units: touch
+      sort: 0
+      touch: true
   associations:
     classes:
       - Warpriest

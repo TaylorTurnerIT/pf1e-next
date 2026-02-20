@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Diagnose Disease
 system:
   actions:
-    - _id: 7jrgsyv6jqe6ue91
+    7jrgsyv6jqe6ue91:
+      _id: 7jrgsyv6jqe6ue91
       activation:
         type: standard
         unchained:
@@ -22,6 +23,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: one creature, one object, or a 5-ft. cube
   components:

@@ -6,7 +6,8 @@ img: icons/commodities/materials/plant-branch-brown-green.webp
 name: Tindertwig
 system:
   actions:
-    - _id: itdAekzZEWqgjiF3
+    itdAekzZEWqgjiF3:
+      _id: itdAekzZEWqgjiF3
       activation:
         type: standard
         unchained:
@@ -15,6 +16,7 @@ system:
         units: round
         value: 1d2
       name: Ignite
+      sort: 0
       tag: ignite
   description:
     value: >-

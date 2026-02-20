@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Wild Instinct
 system:
   actions:
-    - _id: p1kt1ci9jgs2tqia
+    p1kt1ci9jgs2tqia:
+      _id: p1kt1ci9jgs2tqia
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

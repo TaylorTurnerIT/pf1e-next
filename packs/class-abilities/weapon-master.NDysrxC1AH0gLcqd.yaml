@@ -7,7 +7,8 @@ name: Weapon Master
 system:
   abilityType: su
   actions:
-    - _id: 9nr1p5o6xog3hq6p
+    9nr1p5o6xog3hq6p:
+      _id: 9nr1p5o6xog3hq6p
       activation:
         type: swift
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

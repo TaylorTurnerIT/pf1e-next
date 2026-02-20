@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Shadow Enchantment, Greater
 system:
   actions:
-    - _id: p7mad0fgxsrv6vvr
+    p7mad0fgxsrv6vvr:
+      _id: p7mad0fgxsrv6vvr
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will disbelief; see text
         type: will
+      sort: 0
   components:
     somatic: true
     verbal: true

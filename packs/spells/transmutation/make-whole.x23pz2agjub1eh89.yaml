@@ -7,7 +7,8 @@ img: icons/skills/trades/smithing-anvil-silver-red.webp
 name: Make Whole
 system:
   actions:
-    - _id: s6bdbadonrhk2419
+    s6bdbadonrhk2419:
+      _id: s6bdbadonrhk2419
       actionType: heal
       activation:
         cost: 10
@@ -29,12 +30,11 @@ system:
         description: Will negates (object)
         harmless: true
         type: will
+      sort: 0
       target:
         value: >-
           one object of up to 10 cu. ft./level or one construct creature of any
           size
-      targets:
-        limit: '1'
   components:
     somatic: true
     verbal: true

@@ -7,7 +7,21 @@ name: Poison Touch Hex
 system:
   abilityType: su
   actions:
-    - _id: tkb044PPOk8Gx4Lw
+    31PxUUaqlXemuHiV:
+      _id: 31PxUUaqlXemuHiV
+      actionType: save
+      activation:
+        type: passive
+        unchained:
+          type: passive
+      name: Witch Toxin
+      save:
+        dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
+        description: Fort cures
+        type: fort
+      sort: 100000
+    tkb044PPOk8Gx4Lw:
+      _id: tkb044PPOk8Gx4Lw
       activation:
         type: standard
         unchained:
@@ -20,19 +34,9 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: creature
-    - _id: 31PxUUaqlXemuHiV
-      actionType: save
-      activation:
-        type: passive
-        unchained:
-          type: passive
-      name: Witch Toxin
-      save:
-        dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
-        description: Fort cures
-        type: fort
   associations:
     classes:
       - Witch

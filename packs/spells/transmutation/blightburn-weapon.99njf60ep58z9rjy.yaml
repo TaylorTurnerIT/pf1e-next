@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Blightburn Weapon
 system:
   actions:
-    - _id: en25apk263g0b1r1
+    en25apk263g0b1r1:
+      _id: en25apk263g0b1r1
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates (object)
         type: will
+      sort: 0
       target:
         value: one weapon
   components:

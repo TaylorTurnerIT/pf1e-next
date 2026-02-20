@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Eagle Eye
 system:
   actions:
-    - _id: xdl3gdi5yrihdvxx
+    xdl3gdi5yrihdvxx:
+      _id: xdl3gdi5yrihdvxx
       activation:
         type: minute
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: long
+      sort: 0
   components:
     divineFocus: 1
     somatic: true

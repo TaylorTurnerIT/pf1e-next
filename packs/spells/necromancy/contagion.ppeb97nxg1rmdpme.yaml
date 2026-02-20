@@ -7,7 +7,8 @@ img: icons/magic/acid/dissolve-vomit-green-brown.webp
 name: Contagion
 system:
   actions:
-    - _id: te503izcvyy57baz
+    te503izcvyy57baz:
+      _id: te503izcvyy57baz
       actionType: spellsave
       activation:
         type: standard
@@ -22,10 +23,9 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: living creature touched
-      targets:
-        limit: '1'
   components:
     somatic: true
     verbal: true

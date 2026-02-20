@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Unfetter
 system:
   actions:
-    - _id: e5njknjzqyvcsx55
+    e5njknjzqyvcsx55:
+      _id: e5njknjzqyvcsx55
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: your eidolon
   components:

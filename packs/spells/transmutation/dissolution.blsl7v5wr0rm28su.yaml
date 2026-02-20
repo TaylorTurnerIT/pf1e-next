@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Dissolution
 system:
   actions:
-    - _id: heg66mys9suzk49d
+    heg66mys9suzk49d:
+      _id: heg66mys9suzk49d
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Fortitude negates (object)
         type: fort
+      sort: 0
       target:
         value: Tiny or smaller object touched
   components:

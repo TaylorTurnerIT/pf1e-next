@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Rags to Riches
 system:
   actions:
-    - _id: rxqbgo5l1drz3zii
+    rxqbgo5l1drz3zii:
+      _id: rxqbgo5l1drz3zii
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Fortitude negates (object)
         type: fort
+      sort: 0
       target:
         value: 1 weapon, suit or armor, shield, tool, or skill kit touched/5 levels
   components:

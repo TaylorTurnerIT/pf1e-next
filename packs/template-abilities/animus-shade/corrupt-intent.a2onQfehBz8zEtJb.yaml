@@ -8,7 +8,8 @@ name: Corrupt Intent
 system:
   abilityType: su
   actions:
-    - _id: I9lghg4wC6VvsGCH
+    I9lghg4wC6VvsGCH:
+      _id: I9lghg4wC6VvsGCH
       actionType: save
       activation:
         type: nonaction
@@ -22,6 +23,7 @@ system:
         dc: 10 + floor(@attributes.hd.total / 2) + @abilities.cha.mod
         description: Will negates
         type: will
+      sort: 0
   description:
     value: >-
       <p>An animus shade subverts the intent and willpower of its enemies,

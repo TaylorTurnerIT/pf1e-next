@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Tactical Insight
 system:
   actions:
-    - _id: vp8mdm244chqjfjt
+    vp8mdm244chqjfjt:
+      _id: vp8mdm244chqjfjt
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       range:
         units: spec
         value: 1 hex
+      sort: 0
       target:
         value: one army
   components:

@@ -7,12 +7,14 @@ img: icons/equipment/neck/pendant-rough-gold-purple.webp
 name: Talisman of Good Fortune, Lesser
 system:
   actions:
-    - _id: ACG19DLi4L3I1tVj
+    ACG19DLi4L3I1tVj:
+      _id: ACG19DLi4L3I1tVj
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Use
+      sort: 0
   aura:
     school: enc
   cl: 7

@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Invisibility Alarm
 system:
   actions:
-    - _id: ouyfln2medg58brq
+    ouyfln2medg58brq:
+      _id: ouyfln2medg58brq
       activation:
         type: standard
         unchained:
@@ -26,6 +27,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     divineFocus: 3
     focus: true

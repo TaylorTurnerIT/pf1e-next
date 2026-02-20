@@ -7,12 +7,14 @@ name: Charmer
 system:
   abilityType: ex
   actions:
-    - _id: az1ej4ej8b1brag8
+    az1ej4ej8b1brag8:
+      _id: az1ej4ej8b1brag8
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Rogue

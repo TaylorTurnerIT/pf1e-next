@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Create Mindscape, Greater
 system:
   actions:
-    - _id: a3xmmu2dovmlsdx7
+    a3xmmu2dovmlsdx7:
+      _id: a3xmmu2dovmlsdx7
       actionType: spellsave
       activation:
         type: round
@@ -23,6 +24,7 @@ system:
       save:
         description: Will disbelief; see text
         type: will
+      sort: 0
       target:
         value: one creature/level
   components:

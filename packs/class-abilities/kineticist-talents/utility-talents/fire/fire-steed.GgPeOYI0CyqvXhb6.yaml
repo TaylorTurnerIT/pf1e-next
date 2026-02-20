@@ -8,7 +8,8 @@ name: Fire Steed
 system:
   abilityType: sp
   actions:
-    - _id: 4avYhN0vAtcOv473
+    4avYhN0vAtcOv473:
+      _id: 4avYhN0vAtcOv473
       activation:
         type: standard
         unchained:
@@ -18,9 +19,11 @@ system:
         units: round
         value: '1'
       name: 1 Round
+      sort: 0
       uses:
         cost: '0'
-    - _id: ml5dnc0j8qr4lz5b
+    ml5dnc0j8qr4lz5b:
+      _id: ml5dnc0j8qr4lz5b
       activation:
         type: standard
         unchained:
@@ -30,6 +33,7 @@ system:
         units: round
         value: '@class.level'
       name: Multiple Rounds
+      sort: 100000
   associations:
     classes:
       - Kineticist

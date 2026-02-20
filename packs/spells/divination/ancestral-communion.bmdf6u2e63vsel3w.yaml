@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Ancestral Communion
 system:
   actions:
-    - _id: mqhk01bguuc1yqh5
+    mqhk01bguuc1yqh5:
+      _id: mqhk01bguuc1yqh5
       activation:
         type: minute
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

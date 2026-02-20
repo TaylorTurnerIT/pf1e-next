@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Carrion Compass
 system:
   actions:
-    - _id: rnz5m2d7634ljoi9
+    rnz5m2d7634ljoi9:
+      _id: rnz5m2d7634ljoi9
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one undead creature
   components:

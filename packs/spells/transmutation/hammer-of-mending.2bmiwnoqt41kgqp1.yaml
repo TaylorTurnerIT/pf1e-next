@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Hammer of Mending
 system:
   actions:
-    - _id: qthorhog3j5aaawy
+    qthorhog3j5aaawy:
+      _id: qthorhog3j5aaawy
       actionType: spellsave
       activation:
         type: standard
@@ -29,6 +30,7 @@ system:
         description: Fortitude negates
         harmless: true
         type: fort
+      sort: 0
   components:
     divineFocus: 1
     focus: true

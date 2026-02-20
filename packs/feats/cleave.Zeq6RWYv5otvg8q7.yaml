@@ -6,7 +6,8 @@ img: systems/pf1/icons/feats/cleave.jpg
 name: Cleave
 system:
   actions:
-    - _id: YKPDCAoDrghiYAzi
+    YKPDCAoDrghiYAzi:
+      _id: YKPDCAoDrghiYAzi
       activation:
         type: standard
         unchained:
@@ -16,6 +17,7 @@ system:
       notes:
         effect:
           - '[[-2]] penalty to your Armor Class until your next turn.'
+      sort: 0
   description:
     summary: Make an additional attack if the first one hits
     value: >-

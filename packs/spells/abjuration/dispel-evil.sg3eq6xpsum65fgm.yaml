@@ -7,7 +7,8 @@ img: icons/magic/symbols/runes-star-magenta.webp
 name: Dispel Evil
 system:
   actions:
-    - _id: nhpuvpyor5s12ww8
+    nhpuvpyor5s12ww8:
+      _id: nhpuvpyor5s12ww8
       actionType: spellsave
       activation:
         type: standard
@@ -22,12 +23,11 @@ system:
         units: touch
       save:
         description: see text
+      sort: 0
       target:
         value: >-
           you and a touched evil creature from another plane, or you and an
           enchantment or evil spell on a touched creature or object
-      targets:
-        limit: '2'
   components:
     divineFocus: 1
     somatic: true

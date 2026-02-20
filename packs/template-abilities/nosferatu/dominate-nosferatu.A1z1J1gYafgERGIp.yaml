@@ -8,7 +8,8 @@ name: Dominate (Nosferatu)
 system:
   abilityType: su
   actions:
-    - _id: 2p3bSkx8fiZXbs1U
+    2p3bSkx8fiZXbs1U:
+      _id: 2p3bSkx8fiZXbs1U
       actionType: save
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         dc: 10 + floor(@attributes.hd.total / 2) + @abilities.cha.mod
         description: Will negates
         type: will
+      sort: 0
   description:
     value: >-
       <p>A nosferatu can crush a humanoid opponent's will as a standard action.

@@ -6,7 +6,8 @@ img: systems/pf1/icons/spells/slice-spirit-3.jpg
 name: Draining Touch
 system:
   actions:
-    - _id: vsa85ym8qhlsyvo4
+    vsa85ym8qhlsyvo4:
+      _id: vsa85ym8qhlsyvo4
       ability:
         attack: dex
         critMult: 2
@@ -31,6 +32,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.wis.mod
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: creature touched
       touch: true

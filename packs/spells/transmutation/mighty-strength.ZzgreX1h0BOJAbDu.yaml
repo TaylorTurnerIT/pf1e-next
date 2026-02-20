@@ -7,7 +7,8 @@ img: icons/magic/control/buff-strength-muscle-damage-orange.webp
 name: Mighty Strength
 system:
   actions:
-    - _id: pYVVREIATV18eCny
+    pYVVREIATV18eCny:
+      _id: pYVVREIATV18eCny
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

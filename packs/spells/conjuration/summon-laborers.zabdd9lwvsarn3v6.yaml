@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Summon Laborers
 system:
   actions:
-    - _id: r5ral03pvbn7o2d2
+    r5ral03pvbn7o2d2:
+      _id: r5ral03pvbn7o2d2
       activation:
         cost: 10
         type: minute
@@ -22,6 +23,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     divineFocus: 3
     focus: true

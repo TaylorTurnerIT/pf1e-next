@@ -7,7 +7,33 @@ img: systems/pf1/icons/items/weapons/harpoon.PNG
 name: Harpoon
 system:
   actions:
-    - _id: wtem465dwb9lik33
+    dA307c8BeXLh7I5R:
+      _id: dA307c8BeXLh7I5R
+      ability:
+        attack: _default
+        critMult: 3
+        critRange: 20
+        damage: str
+      actionType: twak
+      activation:
+        type: attack
+        unchained:
+          type: attack
+      damage:
+        parts:
+          - formula: sizeRoll(1, 8, @size)
+            types:
+              - piercing
+      duration:
+        units: inst
+      name: Throw
+      range:
+        maxIncrements: 5
+        units: ft
+        value: '10'
+      sort: 100000
+    wtem465dwb9lik33:
+      _id: wtem465dwb9lik33
       ability:
         attack: _default
         critMult: 3
@@ -31,31 +57,9 @@ system:
       range:
         units: melee
         value: '10'
+      sort: 0
       uses:
         cost: '0'
-    - _id: dA307c8BeXLh7I5R
-      ability:
-        attack: _default
-        critMult: 3
-        critRange: 20
-        damage: str
-      actionType: twak
-      activation:
-        type: attack
-        unchained:
-          type: attack
-      damage:
-        parts:
-          - formula: sizeRoll(1, 8, @size)
-            types:
-              - piercing
-      duration:
-        units: inst
-      name: Throw
-      range:
-        maxIncrements: 5
-        units: ft
-        value: '10'
   baseTypes:
     - Harpoon
   description:

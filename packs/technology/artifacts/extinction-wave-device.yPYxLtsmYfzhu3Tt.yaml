@@ -7,12 +7,14 @@ img: icons/commodities/tech/conduit-transmission-red.webp
 name: Extinction Wave Device
 system:
   actions:
-    - _id: nxhrmzla4kme6kkf
+    nxhrmzla4kme6kkf:
+      _id: nxhrmzla4kme6kkf
       activation:
         type: passive
         unchained:
           type: passive
       name: Use
+      sort: 0
   artifact: true
   description:
     value: >-

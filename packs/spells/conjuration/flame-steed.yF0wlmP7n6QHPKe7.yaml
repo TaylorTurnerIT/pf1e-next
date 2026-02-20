@@ -7,23 +7,8 @@ img: icons/magic/fire/elemental-creature-horse.webp
 name: Flame Steed
 system:
   actions:
-    - _id: vstuz3mmfigp498v
-      activation:
-        cost: 10
-        type: minute
-        unchained:
-          cost: 10
-          type: minute
-      duration:
-        dismiss: true
-        units: hour
-        value: '@cl'
-      effect: one quasi-real creature suitable for a mount
-      name: Use
-      range:
-        units: ft
-        value: '0'
-    - _id: dLuA4LKBqawE4IRS
+    dLuA4LKBqawE4IRS:
+      _id: dLuA4LKBqawE4IRS
       actionType: save
       activation:
         type: free
@@ -41,6 +26,25 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 100000
+    vstuz3mmfigp498v:
+      _id: vstuz3mmfigp498v
+      activation:
+        cost: 10
+        type: minute
+        unchained:
+          cost: 10
+          type: minute
+      duration:
+        dismiss: true
+        units: hour
+        value: '@cl'
+      effect: one quasi-real creature suitable for a mount
+      name: Use
+      range:
+        units: ft
+        value: '0'
+      sort: 0
   components:
     somatic: true
     verbal: true

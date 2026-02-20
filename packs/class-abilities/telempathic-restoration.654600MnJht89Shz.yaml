@@ -7,12 +7,14 @@ name: Telempathic Restoration
 system:
   abilityType: su
   actions:
-    - _id: 2umnlenlotmpv45m
+    2umnlenlotmpv45m:
+      _id: 2umnlenlotmpv45m
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Psychic

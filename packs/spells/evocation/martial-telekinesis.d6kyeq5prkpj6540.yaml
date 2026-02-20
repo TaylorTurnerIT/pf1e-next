@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Martial Telekinesis
 system:
   actions:
-    - _id: havjgag1npay9bht
+    havjgag1npay9bht:
+      _id: havjgag1npay9bht
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Will none; see text
         type: will
+      sort: 0
       target:
         value: see text
   components:

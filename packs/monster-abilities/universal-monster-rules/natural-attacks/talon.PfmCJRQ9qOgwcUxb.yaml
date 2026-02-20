@@ -7,7 +7,8 @@ img: icons/commodities/claws/claw-bird-yellow.webp
 name: Talon
 system:
   actions:
-    - _id: rd1onybjuhk5taos
+    rd1onybjuhk5taos:
+      _id: rd1onybjuhk5taos
       ability:
         attack: str
         critMult: 2
@@ -27,6 +28,7 @@ system:
       name: Attack
       range:
         units: melee
+      sort: 0
       tag: talon
   baseTypes:
     - Talon

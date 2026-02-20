@@ -7,7 +7,8 @@ name: Gift of Consumption
 system:
   abilityType: su
   actions:
-    - _id: tpf0828jrksffh28
+    tpf0828jrksffh28:
+      _id: tpf0828jrksffh28
       activation:
         type: immediate
         unchained:
@@ -18,6 +19,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: one creature
   associations:

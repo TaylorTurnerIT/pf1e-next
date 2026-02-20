@@ -8,13 +8,15 @@ name: Aerial Evasion
 system:
   abilityType: su
   actions:
-    - _id: AJdoJx09jEl0jGPc
+    AJdoJx09jEl0jGPc:
+      _id: AJdoJx09jEl0jGPc
       activation:
         type: nonaction
         unchained:
           cost: 2
           type: action
       name: Use
+      sort: 0
       target:
         value: self
   associations:

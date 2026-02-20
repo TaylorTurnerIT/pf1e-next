@@ -7,12 +7,14 @@ img: icons/containers/boxes/crate-wooden-brown.webp
 name: Nutrient training node
 system:
   actions:
-    - _id: p6b17ecomjgj2i2q
+    p6b17ecomjgj2i2q:
+      _id: p6b17ecomjgj2i2q
       activation:
         type: move
         unchained:
           type: action
       name: Use
+      sort: 0
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>

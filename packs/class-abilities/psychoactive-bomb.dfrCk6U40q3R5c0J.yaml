@@ -6,7 +6,8 @@ img: icons/skills/wounds/anatomy-organ-brain-pink-red.webp
 name: Psychoactive Bomb
 system:
   actions:
-    - _id: i6D9S2zsHB47mmpk
+    i6D9S2zsHB47mmpk:
+      _id: i6D9S2zsHB47mmpk
       ability:
         attack: dex
         critMult: 2
@@ -46,6 +47,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex halves splash damage
         type: ref
+      sort: 0
       splash: true
       touch: true
   associations:

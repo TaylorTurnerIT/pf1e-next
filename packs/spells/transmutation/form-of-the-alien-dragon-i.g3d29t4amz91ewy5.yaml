@@ -7,7 +7,8 @@ img: icons/creatures/abilities/dragon-ice-breath-blue.webp
 name: Form of the Alien Dragon I
 system:
   actions:
-    - _id: bm7jo4qbugmbv278
+    bm7jo4qbugmbv278:
+      _id: bm7jo4qbugmbv278
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
         units: personal
       save:
         description: see text
+      sort: 0
       target:
         value: you
   components:

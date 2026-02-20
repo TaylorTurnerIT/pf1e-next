@@ -7,7 +7,8 @@ img: icons/magic/fire/projectile-fireball-orange-yellow.webp
 name: Fireball
 system:
   actions:
-    - _id: u5zwxkvmw4l9e0fd
+    u5zwxkvmw4l9e0fd:
+      _id: u5zwxkvmw4l9e0fd
       actionType: spellsave
       activation:
         type: standard
@@ -32,6 +33,7 @@ system:
       save:
         description: Reflex half
         type: ref
+      sort: 0
   components:
     material: true
     somatic: true

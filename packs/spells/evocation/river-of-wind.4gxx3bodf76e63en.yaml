@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: River of Wind
 system:
   actions:
-    - _id: s61pn62ftzitt9jr
+    s61pn62ftzitt9jr:
+      _id: s61pn62ftzitt9jr
       actionType: spellsave
       activation:
         type: standard
@@ -28,6 +29,7 @@ system:
       save:
         description: Fortitude partial
         type: fort
+      sort: 0
   components:
     somatic: true
     verbal: true

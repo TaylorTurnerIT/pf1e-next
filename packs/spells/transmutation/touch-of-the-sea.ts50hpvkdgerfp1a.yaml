@@ -7,7 +7,8 @@ img: icons/commodities/gems/pearl-water.webp
 name: Touch of the Sea
 system:
   actions:
-    - _id: cusa9wigymg1rb0p
+    cusa9wigymg1rb0p:
+      _id: cusa9wigymg1rb0p
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Fortitude negates
         harmless: true
         type: fort
+      sort: 0
       target:
         value: creature touched
   components:

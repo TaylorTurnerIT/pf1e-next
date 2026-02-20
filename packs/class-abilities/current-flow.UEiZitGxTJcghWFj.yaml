@@ -7,7 +7,8 @@ name: Current Flow
 system:
   abilityType: su
   actions:
-    - _id: 9jeelqcyi06u4lca
+    9jeelqcyi06u4lca:
+      _id: 9jeelqcyi06u4lca
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

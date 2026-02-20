@@ -7,7 +7,8 @@ name: Shell of Succor
 system:
   abilityType: su
   actions:
-    - _id: s5vpch0msqfla1s3
+    s5vpch0msqfla1s3:
+      _id: s5vpch0msqfla1s3
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
   associations:

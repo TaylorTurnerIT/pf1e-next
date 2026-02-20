@@ -7,7 +7,8 @@ name: Hissing Rage
 system:
   abilityType: su
   actions:
-    - _id: tqRLkk9V5AZiifw6
+    tqRLkk9V5AZiifw6:
+      _id: tqRLkk9V5AZiifw6
       actionType: save
       activation:
         type: standard
@@ -23,7 +24,9 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.con.mod
         description: Fortitude negates
         type: fort
-    - _id: zXgOgXsGA5TYugjg
+      sort: 0
+    zXgOgXsGA5TYugjg:
+      _id: zXgOgXsGA5TYugjg
       actionType: save
       activation:
         type: swift
@@ -38,6 +41,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.con.mod
         description: Fortitude negates
         type: fort
+      sort: 100000
   associations:
     classes:
       - Barbarian

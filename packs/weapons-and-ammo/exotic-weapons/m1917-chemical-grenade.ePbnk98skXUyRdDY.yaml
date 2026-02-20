@@ -7,7 +7,8 @@ img: icons/weapons/thrown/bomb-fuse-cloth-pink.webp
 name: M1917 Chemical Grenade
 system:
   actions:
-    - _id: j9gqvyhy1gcbflyl
+    j9gqvyhy1gcbflyl:
+      _id: j9gqvyhy1gcbflyl
       actionType: save
       activation:
         type: attack
@@ -22,6 +23,7 @@ system:
         maxIncrements: 5
         units: ft
         value: '20'
+      sort: 0
   baseTypes:
     - M1917 Chemical Grenade
   description:

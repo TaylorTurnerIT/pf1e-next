@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Mindscape Door
 system:
   actions:
-    - _id: 8dbsqvqdmi3ccb09
+    8dbsqvqdmi3ccb09:
+      _id: 8dbsqvqdmi3ccb09
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates (see text)
         type: will
+      sort: 0
   components:
     somatic: true
     verbal: true

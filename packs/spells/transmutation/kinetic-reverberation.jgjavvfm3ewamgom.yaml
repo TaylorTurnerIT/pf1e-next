@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Kinetic Reverberation
 system:
   actions:
-    - _id: 5mmchin34jhufx2o
+    5mmchin34jhufx2o:
+      _id: 5mmchin34jhufx2o
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Fortitude negates (object)
         type: fort
+      sort: 0
       target:
         value: creature touched
   components:

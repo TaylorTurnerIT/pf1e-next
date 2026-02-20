@@ -7,7 +7,25 @@ img: icons/magic/unholy/strike-hand-glow-pink.webp
 name: Interposing Hand
 system:
   actions:
-    - _id: r6uxoc2jj59k2cvx
+    kBXEI2XhbFtvyvnM:
+      _id: kBXEI2XhbFtvyvnM
+      activation:
+        type: move
+        unchained:
+          type: action
+      duration:
+        units: inst
+      name: Redirect Hand
+      range:
+        units: unlimited
+      sort: 100000
+      target:
+        value: One Creature
+      uses:
+        cost: '0'
+        spellPointCost: '0'
+    r6uxoc2jj59k2cvx:
+      _id: r6uxoc2jj59k2cvx
       activation:
         type: standard
         unchained:
@@ -20,21 +38,7 @@ system:
       name: Use
       range:
         units: medium
-    - _id: kBXEI2XhbFtvyvnM
-      activation:
-        type: move
-        unchained:
-          type: action
-      duration:
-        units: inst
-      name: Redirect Hand
-      range:
-        units: unlimited
-      target:
-        value: One Creature
-      uses:
-        cost: '0'
-        spellPointCost: '0'
+      sort: 0
   components:
     focus: true
     somatic: true

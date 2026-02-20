@@ -7,12 +7,14 @@ name: Master-Thought Koan (UC)
 system:
   abilityType: su
   actions:
-    - _id: 323zd6d5nsnreite
+    323zd6d5nsnreite:
+      _id: 323zd6d5nsnreite
       activation:
         type: special
         unchained:
           type: special
       name: Use
+      sort: 0
       uses:
         cost: '2'
   associations:

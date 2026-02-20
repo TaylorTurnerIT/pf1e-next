@@ -7,7 +7,8 @@ img: icons/magic/nature/hand-weapon-wood-bark-brown.webp
 name: Barkskin
 system:
   actions:
-    - _id: snnwucn8lrrty663
+    snnwucn8lrrty663:
+      _id: snnwucn8lrrty663
       activation:
         type: standard
         unchained:
@@ -19,10 +20,9 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: living creature touched
-      targets:
-        limit: '1'
   components:
     divineFocus: 1
     somatic: true

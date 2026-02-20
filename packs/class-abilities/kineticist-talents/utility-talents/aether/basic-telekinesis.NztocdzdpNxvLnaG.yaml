@@ -8,7 +8,8 @@ name: Basic Telekinesis
 system:
   abilityType: sp
   actions:
-    - _id: xmSfqj7Q7XTvgx0u
+    xmSfqj7Q7XTvgx0u:
+      _id: xmSfqj7Q7XTvgx0u
       activation:
         type: standard
         unchained:
@@ -18,6 +19,7 @@ system:
         concentration: true
         units: seeText
       name: Use
+      sort: 0
       uses:
         cost: '0'
   associations:

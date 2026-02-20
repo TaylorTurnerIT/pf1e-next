@@ -7,7 +7,8 @@ name: Force Missile
 system:
   abilityType: sp
   actions:
-    - _id: undctjx4dh0rw0ch
+    undctjx4dh0rw0ch:
+      _id: undctjx4dh0rw0ch
       ability:
         critMult: 2
         critRange: 20
@@ -27,6 +28,7 @@ system:
       name: Use
       range:
         units: medium
+      sort: 0
       target:
         value: one creature
   associations:

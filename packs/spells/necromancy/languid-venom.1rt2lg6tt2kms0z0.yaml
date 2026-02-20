@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Languid Venom
 system:
   actions:
-    - _id: qp8kjp677ujo325t
+    qp8kjp677ujo325t:
+      _id: qp8kjp677ujo325t
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: one dose of poison or one venomous creature
   components:

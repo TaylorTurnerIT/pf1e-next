@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/inventory/banner-green.jpg
 name: Order of the Hammer
 system:
   actions:
-    - _id: YaMxwWX9ilYvaw9m
+    YaMxwWX9ilYvaw9m:
+      _id: YaMxwWX9ilYvaw9m
       ability:
         attack: _default
         critMult: 2
@@ -22,7 +23,9 @@ system:
       name: Free Grapple
       range:
         units: melee
-    - _id: tIulzvCkdkPM8Kij
+      sort: 0
+    tIulzvCkdkPM8Kij:
+      _id: tIulzvCkdkPM8Kij
       ability:
         attack: _default
         critMult: 2
@@ -37,6 +40,7 @@ system:
       name: Free Sunder
       range:
         units: melee
+      sort: 100000
   associations:
     classes:
       - Cavalier

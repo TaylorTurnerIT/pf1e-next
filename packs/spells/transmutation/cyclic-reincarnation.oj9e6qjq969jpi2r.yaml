@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Cyclic Reincarnation
 system:
   actions:
-    - _id: rytznxf7s0qd3dvr
+    rytznxf7s0qd3dvr:
+      _id: rytznxf7s0qd3dvr
       actionType: spellsave
       activation:
         cost: 10
@@ -22,6 +23,7 @@ system:
         units: touch
       save:
         description: none, see text
+      sort: 0
       target:
         value: dead creature touched
   components:

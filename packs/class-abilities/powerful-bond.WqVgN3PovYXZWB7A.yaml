@@ -7,7 +7,8 @@ name: Powerful Bond
 system:
   abilityType: su
   actions:
-    - _id: bhw0kra2csc2ojpj
+    bhw0kra2csc2ojpj:
+      _id: bhw0kra2csc2ojpj
       activation:
         type: free
         unchained:
@@ -19,6 +20,7 @@ system:
       range:
         units: ft
         value: '60'
+      sort: 0
       target:
         value: ally within range
   associations:

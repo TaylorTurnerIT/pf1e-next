@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Buoyancy
 system:
   actions:
-    - _id: gb7a5a0sxse4cvkj
+    gb7a5a0sxse4cvkj:
+      _id: gb7a5a0sxse4cvkj
       actionType: spellsave
       activation:
         type: immediate
@@ -23,6 +24,7 @@ system:
         description: Will negates or Will negates (object)
         harmless: true
         type: will
+      sort: 0
       target:
         value: >-
           one Medium or smaller object or creature/level, no two of which can be

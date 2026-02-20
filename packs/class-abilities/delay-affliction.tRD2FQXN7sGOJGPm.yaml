@@ -7,7 +7,8 @@ name: Delay Affliction
 system:
   abilityType: su
   actions:
-    - _id: 4rffzx5ocnpbgyia
+    4rffzx5ocnpbgyia:
+      _id: 4rffzx5ocnpbgyia
       activation:
         type: immediate
         unchained:
@@ -17,6 +18,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

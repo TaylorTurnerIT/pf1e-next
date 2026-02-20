@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Imbue Hex
 system:
   actions:
-    - _id: nfk2hkex0zfy6elk
+    nfk2hkex0zfy6elk:
+      _id: nfk2hkex0zfy6elk
       actionType: spellsave
       activation:
         cost: 10
@@ -25,6 +26,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature touched; see text
   components:

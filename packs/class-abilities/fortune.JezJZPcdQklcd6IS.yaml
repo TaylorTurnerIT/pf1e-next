@@ -7,7 +7,8 @@ name: Fortune
 system:
   abilityType: su
   actions:
-    - _id: rtux6y0nwsg4ohh3
+    rtux6y0nwsg4ohh3:
+      _id: rtux6y0nwsg4ohh3
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: one creature
   associations:

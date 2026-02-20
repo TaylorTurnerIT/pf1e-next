@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-red.webp
 name: Remove Curse
 system:
   actions:
-    - _id: sbud44b1yrmosuc8
+    sbud44b1yrmosuc8:
+      _id: sbud44b1yrmosuc8
       actionType: spellsave
       activation:
         type: standard
@@ -23,10 +24,9 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature or object touched
-      targets:
-        limit: '1'
   clCheck: true
   components:
     somatic: true

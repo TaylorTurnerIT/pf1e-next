@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Frightful Aspect
 system:
   actions:
-    - _id: ypy8yul0z9h9mfa2
+    ypy8yul0z9h9mfa2:
+      _id: ypy8yul0z9h9mfa2
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/sling-glove.png
 name: Sling Glove
 system:
   actions:
-    - _id: 9ttekzdljxwewhsv
+    9ttekzdljxwewhsv:
+      _id: 9ttekzdljxwewhsv
       ability:
         attack: _default
         critMult: 2
@@ -33,6 +34,7 @@ system:
         maxIncrements: 5
         units: ft
         value: '50'
+      sort: 0
   ammo:
     type: slingBullet
   baseTypes:

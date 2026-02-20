@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Isolate
 system:
   actions:
-    - _id: 1hpx9xuhgh1u8oay
+    1hpx9xuhgh1u8oay:
+      _id: 1hpx9xuhgh1u8oay
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will partial
         type: will
+      sort: 0
       target:
         value: creature touched
   components:

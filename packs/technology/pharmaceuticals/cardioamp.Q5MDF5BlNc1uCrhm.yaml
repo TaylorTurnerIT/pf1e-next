@@ -7,7 +7,8 @@ img: systems/pf1/icons/skills/red_15.jpg
 name: Cardioamp
 system:
   actions:
-    - _id: bB6lFQmTlMbGrKId
+    bB6lFQmTlMbGrKId:
+      _id: bB6lFQmTlMbGrKId
       activation:
         type: standard
         unchained:
@@ -16,6 +17,7 @@ system:
       name: Use
       range:
         units: melee
+      sort: 0
   description:
     value: >-
       <p>This potent drug can revive a recently deceased victim. If administered

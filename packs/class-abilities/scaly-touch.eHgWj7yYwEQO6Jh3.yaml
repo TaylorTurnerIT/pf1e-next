@@ -7,7 +7,8 @@ name: Scaly Touch
 system:
   abilityType: su
   actions:
-    - _id: doklx4kv0xc97xg5
+    doklx4kv0xc97xg5:
+      _id: doklx4kv0xc97xg5
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
   associations:

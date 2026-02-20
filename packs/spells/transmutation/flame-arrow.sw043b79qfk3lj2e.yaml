@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Flame Arrow
 system:
   actions:
-    - _id: yrqqg7wi72cuurkj
+    yrqqg7wi72cuurkj:
+      _id: yrqqg7wi72cuurkj
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: >-
           fifty projectiles, all of which must be together at the time of

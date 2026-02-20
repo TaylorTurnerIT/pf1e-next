@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Blood Sentinel
 system:
   actions:
-    - _id: gx7flqxqa3lypm7n
+    gx7flqxqa3lypm7n:
+      _id: gx7flqxqa3lypm7n
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: one animal sculpture
   components:

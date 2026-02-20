@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Quintessence Mastery
 system:
   actions:
-    - _id: khq21dl8wr1vkimx
+    khq21dl8wr1vkimx:
+      _id: khq21dl8wr1vkimx
       activation:
         type: round
         unchained:
@@ -21,6 +22,7 @@ system:
       range:
         units: spec
         value: personal or up to 10 10-ft. cubes/level (S)
+      sort: 0
   components:
     focus: true
     somatic: true

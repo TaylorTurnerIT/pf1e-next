@@ -7,7 +7,8 @@ name: Disruption
 system:
   abilityType: su
   actions:
-    - _id: akq76j14pqturo2y
+    akq76j14pqturo2y:
+      _id: akq76j14pqturo2y
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: Creature touched
       touch: true

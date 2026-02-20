@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Contingency
 system:
   actions:
-    - _id: SGpFnrSJWJnA9mfn
+    SGpFnrSJWJnA9mfn:
+      _id: SGpFnrSJWJnA9mfn
       activation:
         type: standard
         unchained:
@@ -16,6 +17,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
   components:
     focus: true
     material: true

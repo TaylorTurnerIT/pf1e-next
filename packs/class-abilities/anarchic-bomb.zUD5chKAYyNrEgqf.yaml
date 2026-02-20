@@ -6,7 +6,27 @@ img: icons/magic/movement/abstract-ribbons-red-orange.webp
 name: Anarchic Bomb
 system:
   actions:
-    - _id: b6SHn9AQ9ERilafO
+    IgyHOLwO2eSrlQ8P:
+      _id: IgyHOLwO2eSrlQ8P
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      duration:
+        units: round
+        value: '1'
+      name: Staggered effect
+      save:
+        dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
+        description: Fortitude negates
+        type: fort
+      sort: 100000
+      target:
+        value: Lawful creatures hit directly
+      uses:
+        cost: '0'
+    b6SHn9AQ9ERilafO:
+      _id: b6SHn9AQ9ERilafO
       ability:
         attack: dex
         critMult: 2
@@ -49,27 +69,11 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex halves splash damage
         type: ref
+      sort: 0
       splash: true
       target:
         value: Lawful or neutral aligned creatures
       touch: true
-    - _id: IgyHOLwO2eSrlQ8P
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      duration:
-        units: round
-        value: '1'
-      name: Staggered effect
-      save:
-        dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
-        description: Fortitude negates
-        type: fort
-      target:
-        value: Lawful creatures hit directly
-      uses:
-        cost: '0'
   associations:
     classes:
       - Alchemist

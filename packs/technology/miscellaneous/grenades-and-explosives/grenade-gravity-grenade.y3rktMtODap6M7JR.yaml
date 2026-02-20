@@ -7,20 +7,8 @@ img: icons/weapons/thrown/bomb-fuse-black-pink.webp
 name: Grenade (gravity grenade)
 system:
   actions:
-    - _id: wkt0xci40fS2OUjQ
-      activation:
-        type: free
-        unchained:
-          type: free
-      duration:
-        units: inst
-      name: Prime
-      uses:
-        cost: '0'
-        self:
-          per: single
-          value: 1
-    - _id: CfnODNHEoVqpZOJz
+    CfnODNHEoVqpZOJz:
+      _id: CfnODNHEoVqpZOJz
       ability:
         attack: _default
         critMult: 2
@@ -37,7 +25,24 @@ system:
         maxIncrements: 5
         units: ft
         value: '10'
-    - _id: yRXB1RDaBUxfKyI2
+      sort: 100000
+    wkt0xci40fS2OUjQ:
+      _id: wkt0xci40fS2OUjQ
+      activation:
+        type: free
+        unchained:
+          type: free
+      duration:
+        units: inst
+      name: Prime
+      sort: 0
+      uses:
+        cost: '0'
+        self:
+          per: single
+          value: 1
+    yRXB1RDaBUxfKyI2:
+      _id: yRXB1RDaBUxfKyI2
       ability:
         critMult: 2
         critRange: 20
@@ -66,6 +71,7 @@ system:
         dc: '15'
         description: Reflex half
         type: ref
+      sort: 200000
       splash: true
   description:
     unidentified: <p>A small cylindrical device.</p>

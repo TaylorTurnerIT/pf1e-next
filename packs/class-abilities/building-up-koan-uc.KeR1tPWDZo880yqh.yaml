@@ -7,7 +7,8 @@ name: Building-Up Koan (UC)
 system:
   abilityType: su
   actions:
-    - _id: n7kfy6izewsltqa9
+    n7kfy6izewsltqa9:
+      _id: n7kfy6izewsltqa9
       actionType: save
       activation:
         type: swift
@@ -18,6 +19,7 @@ system:
         dc: 15 + floor(@class.unlevel / 2)
         description: Will succeeds
         type: will
+      sort: 0
   associations:
     classes:
       - Monk (Unchained)

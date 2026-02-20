@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Weird
 system:
   actions:
-    - _id: d5qchgcly19gunjr
+    d5qchgcly19gunjr:
+      _id: d5qchgcly19gunjr
       actionType: spellsave
       activation:
         type: standard
@@ -16,15 +17,13 @@ system:
           type: action
       duration:
         units: inst
-      measureTemplate:
-        size: '15'
-        type: circle
       name: Use
       range:
         units: medium
       save:
         description: Will disbelief, then Fortitude partial; see text
         type: fort
+      sort: 0
       target:
         value: any number of creatures, no two of which can be more than 30 ft. apart
   components:

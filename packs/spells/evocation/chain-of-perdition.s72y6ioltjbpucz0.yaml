@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Chain of Perdition
 system:
   actions:
-    - _id: k5pnsll4f7fcga8v
+    k5pnsll4f7fcga8v:
+      _id: k5pnsll4f7fcga8v
       activation:
         type: standard
         unchained:
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     divineFocus: 2
     material: true

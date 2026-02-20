@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Crafter's Curse
 system:
   actions:
-    - _id: 4b023k44m83iycfo
+    4b023k44m83iycfo:
+      _id: 4b023k44m83iycfo
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

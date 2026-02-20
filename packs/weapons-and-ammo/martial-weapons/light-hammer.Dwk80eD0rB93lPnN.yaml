@@ -7,7 +7,33 @@ img: systems/pf1/icons/items/weapons/hammer-light.PNG
 name: Light Hammer
 system:
   actions:
-    - _id: pjd0b7ma1ybkmq89
+    hkZbgTdv8oulk6oe:
+      _id: hkZbgTdv8oulk6oe
+      ability:
+        attack: _default
+        critMult: 2
+        critRange: 20
+        damage: str
+      actionType: twak
+      activation:
+        type: attack
+        unchained:
+          type: attack
+      damage:
+        parts:
+          - formula: sizeRoll(1, 4, @size)
+            types:
+              - bludgeoning
+      duration:
+        units: inst
+      name: Throw
+      range:
+        maxIncrements: 5
+        units: ft
+        value: '20'
+      sort: 100000
+    pjd0b7ma1ybkmq89:
+      _id: pjd0b7ma1ybkmq89
       ability:
         attack: _default
         critMult: 2
@@ -31,31 +57,9 @@ system:
       range:
         units: melee
         value: '20'
+      sort: 0
       uses:
         cost: '0'
-    - _id: hkZbgTdv8oulk6oe
-      ability:
-        attack: _default
-        critMult: 2
-        critRange: 20
-        damage: str
-      actionType: twak
-      activation:
-        type: attack
-        unchained:
-          type: attack
-      damage:
-        parts:
-          - formula: sizeRoll(1, 4, @size)
-            types:
-              - bludgeoning
-      duration:
-        units: inst
-      name: Throw
-      range:
-        maxIncrements: 5
-        units: ft
-        value: '20'
   baseTypes:
     - Light Hammer
   description:

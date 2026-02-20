@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Incendiary Runes
 system:
   actions:
-    - _id: ugbav6egbxcrlf14
+    ugbav6egbxcrlf14:
+      _id: ugbav6egbxcrlf14
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Reflex partial
         type: ref
+      sort: 0
       target:
         value: one touched object weighing no more than 10 lbs.
   components:

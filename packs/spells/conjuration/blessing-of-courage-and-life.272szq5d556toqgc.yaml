@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Blessing of Courage and Life
 system:
   actions:
-    - _id: fhgrix5jnr6b2lu2
+    fhgrix5jnr6b2lu2:
+      _id: fhgrix5jnr6b2lu2
       actionType: heal
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: one living creature
   components:

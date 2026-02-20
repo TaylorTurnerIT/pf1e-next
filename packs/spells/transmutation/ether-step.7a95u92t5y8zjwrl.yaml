@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Ether Step
 system:
   actions:
-    - _id: tlha8lbcllouubn5
+    tlha8lbcllouubn5:
+      _id: tlha8lbcllouubn5
       activation:
         type: immediate
         unchained:
@@ -17,6 +18,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

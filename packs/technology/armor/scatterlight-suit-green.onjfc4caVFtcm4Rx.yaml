@@ -7,13 +7,15 @@ img: icons/equipment/chest/breastplate-layered-leather-blue-gold.webp
 name: Scatterlight suit (green)
 system:
   actions:
-    - _id: 52n55705z12fn7pb
+    52n55705z12fn7pb:
+      _id: 52n55705z12fn7pb
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
       name: Use
+      sort: 0
   armor:
     acp: 1
     dex: 8

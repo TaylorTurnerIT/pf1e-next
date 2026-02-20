@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Wave Form
 system:
   actions:
-    - _id: wqa4x07ghrccmugo
+    wqa4x07ghrccmugo:
+      _id: wqa4x07ghrccmugo
       actionType: spellsave
       activation:
         type: standard
@@ -21,6 +22,7 @@ system:
         units: personal
       save:
         description: see text
+      sort: 0
       target:
         value: you
   components:

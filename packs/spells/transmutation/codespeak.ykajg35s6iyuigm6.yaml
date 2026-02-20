@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Codespeak
 system:
   actions:
-    - _id: infwypzc9r4jq665
+    infwypzc9r4jq665:
+      _id: infwypzc9r4jq665
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: >-
           you plus one willing creature per 2 levels, no two of which can be

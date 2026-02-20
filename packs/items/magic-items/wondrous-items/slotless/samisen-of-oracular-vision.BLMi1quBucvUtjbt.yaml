@@ -7,21 +7,8 @@ img: icons/tools/instruments/lute-gold-brown.webp
 name: Samisen of Oracular Vision
 system:
   actions:
-    - _id: SFMOOu6IHn6kRkN7
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      duration:
-        units: seeText
-      img: icons/magic/perception/eye-ringed-green.webp
-      name: Use string of the past
-      range:
-        units: personal
-      target:
-        value: you
-    - _id: 8SzQl5Fc2y8SDR3I
+    8SzQl5Fc2y8SDR3I:
+      _id: 8SzQl5Fc2y8SDR3I
       actionType: spellsave
       activation:
         type: hour
@@ -39,7 +26,25 @@ system:
         dc: 10 + 4[Spell Level] + 2[Spellcasting Ability]
         description: Will negates
         type: will
-    - _id: rjeC0ptFPFeQSJKo
+      sort: 100000
+    SFMOOu6IHn6kRkN7:
+      _id: SFMOOu6IHn6kRkN7
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: seeText
+      img: icons/magic/perception/eye-ringed-green.webp
+      name: Use string of the past
+      range:
+        units: personal
+      sort: 0
+      target:
+        value: you
+    rjeC0ptFPFeQSJKo:
+      _id: rjeC0ptFPFeQSJKo
       activation:
         cost: 10
         type: minute
@@ -52,6 +57,7 @@ system:
       name: Use string of the future
       range:
         units: personal
+      sort: 200000
       target:
         value: you
   aura:

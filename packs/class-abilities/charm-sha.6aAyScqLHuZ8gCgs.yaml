@@ -7,7 +7,8 @@ name: Charm (SHA)
 system:
   abilityType: su
   actions:
-    - _id: xmo7yfi2yh26q3yc
+    xmo7yfi2yh26q3yc:
+      _id: xmo7yfi2yh26q3yc
       actionType: save
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.wis.mod
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   associations:

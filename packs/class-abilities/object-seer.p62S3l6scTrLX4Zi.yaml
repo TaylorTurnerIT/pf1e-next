@@ -7,13 +7,15 @@ name: Object Seer
 system:
   abilityType: sp
   actions:
-    - _id: p7fvf593w9vhjidm
+    p7fvf593w9vhjidm:
+      _id: p7fvf593w9vhjidm
       activation:
         type: full
         unchained:
           cost: 3
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Occultist

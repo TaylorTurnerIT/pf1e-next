@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/mace-heavy.PNG
 name: Heavy Mace
 system:
   actions:
-    - _id: zfic7aj0nkinloer
+    zfic7aj0nkinloer:
+      _id: zfic7aj0nkinloer
       ability:
         attack: _default
         critMult: 2
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Heavy Mace
   description:

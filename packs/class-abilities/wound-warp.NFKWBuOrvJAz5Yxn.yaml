@@ -7,7 +7,8 @@ name: Wound Warp
 system:
   abilityType: sp
   actions:
-    - _id: wle3ppgtt3bmy6n7
+    wle3ppgtt3bmy6n7:
+      _id: wle3ppgtt3bmy6n7
       activation:
         type: standard
         unchained:
@@ -17,6 +18,7 @@ system:
       range:
         units: spec
         value: 10 * @class.level
+      sort: 0
       target:
         value: self
   associations:

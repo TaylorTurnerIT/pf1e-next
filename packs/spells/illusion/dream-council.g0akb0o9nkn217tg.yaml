@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Dream Council
 system:
   actions:
-    - _id: mb9spo5yyzne64p3
+    mb9spo5yyzne64p3:
+      _id: mb9spo5yyzne64p3
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one or more living creatures
   components:

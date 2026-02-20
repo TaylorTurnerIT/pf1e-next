@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Litany of Righteousness
 system:
   actions:
-    - _id: 63rbfqhcx2y2h4ar
+    63rbfqhcx2y2h4ar:
+      _id: 63rbfqhcx2y2h4ar
       actionType: spellsave
       activation:
         type: swift
@@ -22,6 +23,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

@@ -8,7 +8,8 @@ name: Bowling Infusion
 system:
   abilityType: su
   actions:
-    - _id: e2YlZzLMOt2f3jf4
+    e2YlZzLMOt2f3jf4:
+      _id: e2YlZzLMOt2f3jf4
       ability:
         attack: con
         critMult: 2
@@ -19,9 +20,11 @@ system:
         unchained:
           type: nonaction
       name: Melee
+      sort: 0
       uses:
         cost: '2'
-    - _id: gLGK1Du7mHSaHD4Y
+    gLGK1Du7mHSaHD4Y:
+      _id: gLGK1Du7mHSaHD4Y
       ability:
         attack: con
         critMult: 2
@@ -32,6 +35,7 @@ system:
         unchained:
           type: nonaction
       name: Ranged
+      sort: 100000
       uses:
         cost: '2'
   associations:

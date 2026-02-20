@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Bleed for your Master
 system:
   actions:
-    - _id: 5v2xof2aszanb4j0
+    5v2xof2aszanb4j0:
+      _id: 5v2xof2aszanb4j0
       activation:
         type: immediate
         unchained:
@@ -17,6 +18,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: your animal companion, familiar, or fiendish servant
   components:

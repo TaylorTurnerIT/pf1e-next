@@ -7,7 +7,8 @@ name: Sacred Threshold
 system:
   abilityType: su
   actions:
-    - _id: h3tivkp8k04ga8gl
+    h3tivkp8k04ga8gl:
+      _id: h3tivkp8k04ga8gl
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: portal touched
   associations:

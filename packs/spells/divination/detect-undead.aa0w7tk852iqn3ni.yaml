@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Detect Undead
 system:
   actions:
-    - _id: 1sfdmqdawqorgp41
+    1sfdmqdawqorgp41:
+      _id: 1sfdmqdawqorgp41
       activation:
         type: standard
         unchained:
@@ -29,6 +30,7 @@ system:
       range:
         units: ft
         value: '60'
+      sort: 0
   components:
     divineFocus: 2
     material: true

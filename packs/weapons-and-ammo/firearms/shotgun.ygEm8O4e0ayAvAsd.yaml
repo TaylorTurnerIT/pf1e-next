@@ -7,7 +7,8 @@ img: icons/weapons/guns/gun-topbarrel.webp
 name: Shotgun
 system:
   actions:
-    - _id: iwz1ql3iyoix416k
+    iwz1ql3iyoix416k:
+      _id: iwz1ql3iyoix416k
       ability:
         attack: _default
         critMult: 2
@@ -32,6 +33,7 @@ system:
         maxIncrements: 10
         units: ft
         value: '20'
+      sort: 0
   ammo:
     capacity: 1
     misfire: 2

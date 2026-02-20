@@ -7,12 +7,14 @@ img: icons/magic/holy/barrier-shield-winged-blue.webp
 name: Protection
 system:
   actions:
-    - _id: L2HwkwRFl0rDBq9I
+    L2HwkwRFl0rDBq9I:
+      _id: L2HwkwRFl0rDBq9I
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Use
+      sort: 0
   associations:
     classes:
       - Inquisitor

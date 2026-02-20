@@ -7,7 +7,8 @@ name: Corrupting Aura
 system:
   abilityType: ex
   actions:
-    - _id: x91rtvi1e0o8arjk
+    x91rtvi1e0o8arjk:
+      _id: x91rtvi1e0o8arjk
       activation:
         type: swift
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: seeText
+      sort: 0
   associations:
     classes:
       - Sorcerer

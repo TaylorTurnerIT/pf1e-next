@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Poisoned Egg
 system:
   actions:
-    - _id: cansf571kvpdngdf
+    cansf571kvpdngdf:
+      _id: cansf571kvpdngdf
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: one egg
   components:

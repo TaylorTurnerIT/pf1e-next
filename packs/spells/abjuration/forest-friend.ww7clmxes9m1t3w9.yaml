@@ -7,7 +7,8 @@ img: icons/environment/wilderness/tree-spruce.webp
 name: Forest Friend
 system:
   actions:
-    - _id: tqw92fzwczpezyp3
+    tqw92fzwczpezyp3:
+      _id: tqw92fzwczpezyp3
       activation:
         type: round
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: >-
           one willing living creature per three levels, no two of which may be

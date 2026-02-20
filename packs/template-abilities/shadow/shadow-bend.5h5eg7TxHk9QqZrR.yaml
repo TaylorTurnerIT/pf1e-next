@@ -8,7 +8,8 @@ name: Shadow Bend
 system:
   abilityType: su
   actions:
-    - _id: 7ekj6K2kKYLIGczm
+    7ekj6K2kKYLIGczm:
+      _id: 7ekj6K2kKYLIGczm
       activation:
         type: free
         unchained:
@@ -18,7 +19,9 @@ system:
       name: Suspend
       range:
         units: personal
-    - _id: peV2RasiN5uhV9eC
+      sort: 0
+    peV2RasiN5uhV9eC:
+      _id: peV2RasiN5uhV9eC
       activation:
         type: free
         unchained:
@@ -28,6 +31,7 @@ system:
       name: Resume
       range:
         units: personal
+      sort: 100000
   description:
     value: >-
       <p>In any illumination other than bright light, a shadow creature blends

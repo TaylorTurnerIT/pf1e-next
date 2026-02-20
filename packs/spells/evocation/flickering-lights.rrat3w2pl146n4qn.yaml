@@ -7,7 +7,8 @@ img: icons/magic/light/light-lantern-lit-white.webp
 name: Flickering Lights
 system:
   actions:
-    - _id: l1u7tfvl6zrydy9b
+    l1u7tfvl6zrydy9b:
+      _id: l1u7tfvl6zrydy9b
       actionType: spellsave
       activation:
         type: round
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
   components:
     material: true
     somatic: true

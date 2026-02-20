@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Respectful Quiet
 system:
   actions:
-    - _id: gxgt7ard95oivnzd
+    gxgt7ard95oivnzd:
+      _id: gxgt7ard95oivnzd
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: any number of creatures in a 30-ft.-radius burst
   components:

@@ -7,7 +7,8 @@ img: icons/magic/light/projectile-needles-salvo-white.webp
 name: Diamond Spray
 system:
   actions:
-    - _id: oya4qlo9aorxcvw3
+    oya4qlo9aorxcvw3:
+      _id: oya4qlo9aorxcvw3
       actionType: spellsave
       activation:
         type: standard
@@ -39,6 +40,7 @@ system:
       save:
         description: Reflex half
         type: ref
+      sort: 0
   components:
     material: true
     somatic: true

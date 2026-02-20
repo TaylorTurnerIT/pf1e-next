@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Spell Immunity, Greater
 system:
   actions:
-    - _id: 66wvqct22l4ukx17
+    66wvqct22l4ukx17:
+      _id: 66wvqct22l4ukx17
       actionType: spellsave
       activation:
         type: standard
@@ -24,10 +25,9 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature touched
-      targets:
-        limit: '1'
   components:
     divineFocus: 1
     somatic: true

@@ -8,18 +8,8 @@ name: Touchsight
 system:
   abilityType: su
   actions:
-    - _id: qxYyYnHLDd07U4pc
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      duration:
-        units: round
-        value: '1'
-      name: 1 Round
-      uses:
-        cost: '0'
-    - _id: 06jjrhLjIgwhLAOz
+    06jjrhLjIgwhLAOz:
+      _id: 06jjrhLjIgwhLAOz
       activation:
         type: nonaction
         unchained:
@@ -28,6 +18,20 @@ system:
         units: minute
         value: '@class.level'
       name: Minutes
+      sort: 100000
+    qxYyYnHLDd07U4pc:
+      _id: qxYyYnHLDd07U4pc
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      duration:
+        units: round
+        value: '1'
+      name: 1 Round
+      sort: 0
+      uses:
+        cost: '0'
   associations:
     classes:
       - Kineticist

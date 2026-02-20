@@ -7,7 +7,8 @@ img: icons/magic/control/hypnosis-mesmerism-eye.webp
 name: Daze
 system:
   actions:
-    - _id: 43h4ghblo0pxgp98
+    43h4ghblo0pxgp98:
+      _id: 43h4ghblo0pxgp98
       actionType: spellsave
       activation:
         type: standard
@@ -23,10 +24,9 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one humanoid creature of 4 HD or less
-      targets:
-        limit: '1'
   components:
     material: true
     somatic: true

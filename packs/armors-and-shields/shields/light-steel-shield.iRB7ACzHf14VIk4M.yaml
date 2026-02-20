@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/armor/shield-light-metal.png
 name: Light Steel Shield
 system:
   actions:
-    - _id: 5a7rixUDzivoeqkq
+    5a7rixUDzivoeqkq:
+      _id: 5a7rixUDzivoeqkq
       ability:
         attack: str
         critMult: 2
@@ -30,6 +31,7 @@ system:
       name: Bash
       range:
         units: melee
+      sort: 0
   armor:
     acp: 1
     material:

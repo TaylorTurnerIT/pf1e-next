@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Shroud of Innocuity
 system:
   actions:
-    - _id: bxr8y2iiu6o9d9fb
+    bxr8y2iiu6o9d9fb:
+      _id: bxr8y2iiu6o9d9fb
       actionType: spellsave
       activation:
         type: minute
@@ -23,6 +24,7 @@ system:
       save:
         description: none; see text
         harmless: true
+      sort: 0
       target:
         value: >-
           one willing creature plus one/2 caster levels, no two of which can be

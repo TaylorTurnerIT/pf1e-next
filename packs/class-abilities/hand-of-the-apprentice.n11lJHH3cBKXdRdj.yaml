@@ -7,7 +7,8 @@ name: Hand of the Apprentice
 system:
   abilityType: su
   actions:
-    - _id: bjriyvow1255ohsw
+    bjriyvow1255ohsw:
+      _id: bjriyvow1255ohsw
       ability:
         attack: int
         critMult: 2
@@ -24,6 +25,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: one creature
   associations:

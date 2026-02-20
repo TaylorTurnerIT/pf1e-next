@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Shield of Fortification, Greater
 system:
   actions:
-    - _id: kqa7jw9s9jocog0w
+    kqa7jw9s9jocog0w:
+      _id: kqa7jw9s9jocog0w
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Fortitude negates
         harmless: true
         type: fort
+      sort: 0
       target:
         value: creature touched
   components:

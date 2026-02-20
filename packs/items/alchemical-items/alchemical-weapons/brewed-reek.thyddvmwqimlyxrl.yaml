@@ -7,7 +7,8 @@ img: icons/consumables/potions/bottle-conical-fumes-green.webp
 name: Brewed Reek
 system:
   actions:
-    - _id: iPOSsnnAGDO7BQ0d
+    iPOSsnnAGDO7BQ0d:
+      _id: iPOSsnnAGDO7BQ0d
       ability:
         attack: dex
         critMult: 2
@@ -32,6 +33,7 @@ system:
         dc: '15'
         description: Fortitude negates
         type: fort
+      sort: 0
       splash: true
       touch: true
   baseTypes:

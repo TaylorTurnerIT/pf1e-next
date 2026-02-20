@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Simulacrum
 system:
   actions:
-    - _id: l7zcmlqcu7o9nj55
+    l7zcmlqcu7o9nj55:
+      _id: l7zcmlqcu7o9nj55
       activation:
         cost: 12
         type: hour
@@ -21,6 +22,7 @@ system:
       range:
         units: ft
         value: '0'
+      sort: 0
   components:
     material: true
     somatic: true

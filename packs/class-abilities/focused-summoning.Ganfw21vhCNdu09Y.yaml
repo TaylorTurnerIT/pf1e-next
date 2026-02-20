@@ -7,12 +7,14 @@ name: Focused Summoning
 system:
   abilityType: su
   actions:
-    - _id: hnbmi5alm7v4c5w6
+    hnbmi5alm7v4c5w6:
+      _id: hnbmi5alm7v4c5w6
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Arcanist

@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Apparent Treachery
 system:
   actions:
-    - _id: jstiueh6hpaanp6f
+    jstiueh6hpaanp6f:
+      _id: jstiueh6hpaanp6f
       actionType: spellsave
       activation:
         type: standard
@@ -27,6 +28,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature/level, no two of which can be more than 30 ft. apart
   components:

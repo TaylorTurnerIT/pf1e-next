@@ -7,7 +7,8 @@ name: Shard Explosion
 system:
   abilityType: su
   actions:
-    - _id: ym388lnihuted0qh
+    ym388lnihuted0qh:
+      _id: ym388lnihuted0qh
       actionType: spellsave
       activation:
         type: swift
@@ -23,6 +24,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: 10-ft. burst
   associations:

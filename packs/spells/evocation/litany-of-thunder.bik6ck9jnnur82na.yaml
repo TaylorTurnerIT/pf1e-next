@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Litany of Thunder
 system:
   actions:
-    - _id: cway8boc729hg5oc
+    cway8boc729hg5oc:
+      _id: cway8boc729hg5oc
       actionType: spellsave
       activation:
         type: swift
@@ -22,6 +23,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: one creature
   components:

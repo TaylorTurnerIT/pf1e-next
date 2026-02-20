@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Sand Whirlwind, Greater
 system:
   actions:
-    - _id: uWUq52yRcn6jgqbD
+    uWUq52yRcn6jgqbD:
+      _id: uWUq52yRcn6jgqbD
       actionType: spellsave
       activation:
         type: standard
@@ -28,6 +29,7 @@ system:
       save:
         description: Will negates (blinding only)
         type: will
+      sort: 0
   components:
     material: true
     somatic: true

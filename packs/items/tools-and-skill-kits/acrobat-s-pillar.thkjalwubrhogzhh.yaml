@@ -7,7 +7,8 @@ img: icons/commodities/wood/framing-brown.webp
 name: Acrobat's Pillar
 system:
   actions:
-    - _id: yejd2mdb8ZIGx5aL
+    yejd2mdb8ZIGx5aL:
+      _id: yejd2mdb8ZIGx5aL
       activation:
         type: hour
         unchained:
@@ -15,6 +16,7 @@ system:
       duration:
         units: inst
       name: Practice Acrobatics
+      sort: 0
   description:
     value: >-
       <p>This training contraption consists of a stout, 7-foot-tall wooden

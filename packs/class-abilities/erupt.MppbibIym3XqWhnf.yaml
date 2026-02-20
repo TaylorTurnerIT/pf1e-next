@@ -7,7 +7,8 @@ name: Erupt
 system:
   abilityType: su
   actions:
-    - _id: lncj43mc4pau8rku
+    lncj43mc4pau8rku:
+      _id: lncj43mc4pau8rku
       actionType: spellsave
       activation:
         type: swift
@@ -31,6 +32,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
         description: Reflex half
         type: ref
+      sort: 0
       target:
         value: 10-ft. radius burst
   associations:

@@ -7,7 +7,8 @@ img: icons/magic/control/hypnosis-mesmerism-watch.webp
 name: Hypnotism, Greater
 system:
   actions:
-    - _id: 98wostgq87f6iv03
+    98wostgq87f6iv03:
+      _id: 98wostgq87f6iv03
       actionType: spellsave
       activation:
         type: round
@@ -28,6 +29,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
   components:
     somatic: true
     verbal: true

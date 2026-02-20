@@ -7,12 +7,14 @@ name: Psychofeedback
 system:
   abilityType: su
   actions:
-    - _id: eida61czirh5h4v7
+    eida61czirh5h4v7:
+      _id: eida61czirh5h4v7
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
       uses:
         cost: '2'
   associations:

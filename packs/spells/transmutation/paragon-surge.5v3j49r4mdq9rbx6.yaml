@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Paragon Surge
 system:
   actions:
-    - _id: c73ob3tmlje61pcu
+    c73ob3tmlje61pcu:
+      _id: c73ob3tmlje61pcu
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

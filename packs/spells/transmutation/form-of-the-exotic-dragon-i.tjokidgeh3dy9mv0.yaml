@@ -7,7 +7,8 @@ img: systems/pf1/icons/races/creature-types/dragon.png
 name: Form of the Exotic Dragon I
 system:
   actions:
-    - _id: elw73e8s8hfprne0
+    elw73e8s8hfprne0:
+      _id: elw73e8s8hfprne0
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
         units: personal
       save:
         description: see below
+      sort: 0
       target:
         value: you
   components:

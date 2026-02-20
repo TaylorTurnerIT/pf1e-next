@@ -7,7 +7,8 @@ img: icons/magic/defensive/barrier-shield-dome-deflect-blue.webp
 name: Protection from Natural Attacks
 system:
   actions:
-    - _id: cunur0zxiszaeibo
+    cunur0zxiszaeibo:
+      _id: cunur0zxiszaeibo
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Fortitude negates
         harmless: true
         type: fort
+      sort: 0
       target:
         value: creature touched
   components:

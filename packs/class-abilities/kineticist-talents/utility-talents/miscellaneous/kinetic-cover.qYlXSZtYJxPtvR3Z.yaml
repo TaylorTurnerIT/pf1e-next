@@ -8,13 +8,15 @@ name: Kinetic Cover
 system:
   abilityType: sp
   actions:
-    - _id: S10peAiTJ5CqMmrg
+    S10peAiTJ5CqMmrg:
+      _id: S10peAiTJ5CqMmrg
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
       name: Use
+      sort: 0
       uses:
         cost: '0'
   associations:

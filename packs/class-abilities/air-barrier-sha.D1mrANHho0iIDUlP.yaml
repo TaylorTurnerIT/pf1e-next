@@ -7,7 +7,8 @@ name: Air Barrier (SHA)
 system:
   abilityType: su
   actions:
-    - _id: y2qiw1UYtzrDxfXF
+    y2qiw1UYtzrDxfXF:
+      _id: y2qiw1UYtzrDxfXF
       activation:
         type: standard
         unchained:
@@ -17,6 +18,7 @@ system:
         units: hour
         value: '1'
       name: Use
+      sort: 0
   associations:
     classes:
       - Shaman

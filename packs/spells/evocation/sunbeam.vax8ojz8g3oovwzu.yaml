@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Sunbeam
 system:
   actions:
-    - _id: lj73zgbks8p9r3yd
+    lj73zgbks8p9r3yd:
+      _id: lj73zgbks8p9r3yd
       actionType: spellsave
       activation:
         type: standard
@@ -28,6 +29,7 @@ system:
       save:
         description: Reflex negates and Reflex half; see text
         type: ref
+      sort: 0
   components:
     divineFocus: 1
     somatic: true

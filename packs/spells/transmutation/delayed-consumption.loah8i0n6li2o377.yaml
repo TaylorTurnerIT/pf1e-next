@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Delayed Consumption
 system:
   actions:
-    - _id: 4oe8b1ewlxw2vica
+    4oe8b1ewlxw2vica:
+      _id: 4oe8b1ewlxw2vica
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Hide Bruises
 system:
   actions:
-    - _id: 4dhkjups3nfd3ryq
+    4dhkjups3nfd3ryq:
+      _id: 4dhkjups3nfd3ryq
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: none and Will disbelief (see text)
         type: will
+      sort: 0
       target:
         value: one creature touched
   components:

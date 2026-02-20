@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Iron Stake
 system:
   actions:
-    - _id: ch02qkwv0tnf29ih
+    ch02qkwv0tnf29ih:
+      _id: ch02qkwv0tnf29ih
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Fortitude partial
         type: fort
+      sort: 0
   components:
     material: true
     somatic: true

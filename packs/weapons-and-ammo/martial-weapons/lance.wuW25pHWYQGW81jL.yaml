@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/lance.PNG
 name: Lance
 system:
   actions:
-    - _id: ro167oczjqvll7co
+    ro167oczjqvll7co:
+      _id: ro167oczjqvll7co
       ability:
         attack: _default
         critMult: 3
@@ -31,6 +32,7 @@ system:
       range:
         units: reach
         value: '0'
+      sort: 0
   baseTypes:
     - Lance
   description:

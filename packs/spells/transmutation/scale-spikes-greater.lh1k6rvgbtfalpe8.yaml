@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Scale Spikes, Greater
 system:
   actions:
-    - _id: gtsm0vjvbzpcbu40
+    gtsm0vjvbzpcbu40:
+      _id: gtsm0vjvbzpcbu40
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Fort negates
         harmless: true
         type: fort
+      sort: 0
       target:
         value: >-
           one living creature/level that is a reptile, has the dragon type, or

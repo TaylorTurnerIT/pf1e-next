@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Cognitive Block
 system:
   actions:
-    - _id: eaajb0q1l8fyufbm
+    eaajb0q1l8fyufbm:
+      _id: eaajb0q1l8fyufbm
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

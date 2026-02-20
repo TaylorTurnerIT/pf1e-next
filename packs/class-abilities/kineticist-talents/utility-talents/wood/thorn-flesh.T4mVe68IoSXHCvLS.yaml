@@ -8,7 +8,8 @@ name: Thorn Flesh
 system:
   abilityType: sp
   actions:
-    - _id: 4RJF5j4wHBeYJfSx
+    4RJF5j4wHBeYJfSx:
+      _id: 4RJF5j4wHBeYJfSx
       activation:
         type: standard
         unchained:
@@ -19,9 +20,11 @@ system:
       name: Initial Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
-    - _id: JY9xneA4ka6qYTlc
+    JY9xneA4ka6qYTlc:
+      _id: JY9xneA4ka6qYTlc
       activation:
         type: nonaction
         unchained:
@@ -35,6 +38,7 @@ system:
         addon:
           - magic
       name: Damage
+      sort: 100000
       uses:
         cost: '0'
   associations:

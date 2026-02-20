@@ -7,7 +7,8 @@ img: icons/magic/control/sleep-bubble-purple.webp
 name: Symbol of Sleep
 system:
   actions:
-    - _id: va8wl8dk45xj3fb6
+    va8wl8dk45xj3fb6:
+      _id: va8wl8dk45xj3fb6
       actionType: spellsave
       activation:
         cost: 10
@@ -25,6 +26,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
   components:
     material: true
     somatic: true

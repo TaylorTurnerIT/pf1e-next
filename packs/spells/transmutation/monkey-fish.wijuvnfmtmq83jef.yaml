@@ -7,7 +7,8 @@ img: systems/pf1/icons/skills/emerald_04.jpg
 name: Monkey Fish
 system:
   actions:
-    - _id: io3rj4afe1npvtmn
+    io3rj4afe1npvtmn:
+      _id: io3rj4afe1npvtmn
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

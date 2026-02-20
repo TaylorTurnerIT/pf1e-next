@@ -7,7 +7,8 @@ name: Metal Rending
 system:
   abilityType: su
   actions:
-    - _id: NX4IJvRS2DgSREeP
+    NX4IJvRS2DgSREeP:
+      _id: NX4IJvRS2DgSREeP
       activation:
         type: passive
         unchained:
@@ -18,6 +19,7 @@ system:
             types:
               - untyped
       name: Bonus Damage
+      sort: 0
   associations:
     classes:
       - Wizard

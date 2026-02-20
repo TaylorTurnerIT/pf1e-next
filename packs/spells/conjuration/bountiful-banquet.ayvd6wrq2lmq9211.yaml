@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Bountiful Banquet
 system:
   actions:
-    - _id: v6dwcbxzs8hlfh6n
+    v6dwcbxzs8hlfh6n:
+      _id: v6dwcbxzs8hlfh6n
       activation:
         cost: 10
         type: minute
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     material: true
     somatic: true

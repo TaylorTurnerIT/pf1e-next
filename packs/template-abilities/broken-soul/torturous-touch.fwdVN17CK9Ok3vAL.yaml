@@ -8,7 +8,8 @@ name: Torturous Touch
 system:
   abilityType: su
   actions:
-    - _id: VIuIa78fQYnxI9nQ
+    VIuIa78fQYnxI9nQ:
+      _id: VIuIa78fQYnxI9nQ
       ability:
         critMult: 2
         critRange: 20
@@ -32,6 +33,7 @@ system:
         dc: 10 + floor(@attributes.hd.total / 2) + @abilities.cha.mod
         description: Fortitude negates
         type: fort
+      sort: 0
       touch: true
   description:
     value: >-

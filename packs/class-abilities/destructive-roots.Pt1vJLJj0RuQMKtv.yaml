@@ -7,7 +7,8 @@ name: Destructive Roots
 system:
   abilityType: su
   actions:
-    - _id: do7ra7uqwe7dv31y
+    do7ra7uqwe7dv31y:
+      _id: do7ra7uqwe7dv31y
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       range:
         units: ft
         value: '5'
+      sort: 0
       target:
         value: self
   associations:

@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/battle-aspergillum.png
 name: Battle Aspergillum
 system:
   actions:
-    - _id: sixmrf2e6ah1si6n
+    sixmrf2e6ah1si6n:
+      _id: sixmrf2e6ah1si6n
       ability:
         attack: _default
         critMult: 2
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Battle Aspergillum
   description:

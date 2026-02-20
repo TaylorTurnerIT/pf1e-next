@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Legend Lore
 system:
   actions:
-    - _id: X6hEtKplCyeDEGhP
+    X6hEtKplCyeDEGhP:
+      _id: X6hEtKplCyeDEGhP
       activation:
         type: standard
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

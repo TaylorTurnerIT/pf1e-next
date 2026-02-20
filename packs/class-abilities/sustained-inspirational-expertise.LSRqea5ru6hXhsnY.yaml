@@ -7,12 +7,14 @@ name: Sustained Inspirational Expertise
 system:
   abilityType: ex
   actions:
-    - _id: 8gkq7my0qitknbzi
+    8gkq7my0qitknbzi:
+      _id: 8gkq7my0qitknbzi
       activation:
         type: swift
         unchained:
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Investigator

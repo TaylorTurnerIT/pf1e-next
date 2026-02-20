@@ -7,7 +7,8 @@ name: Animal Fury (Blessing)
 system:
   abilityType: su
   actions:
-    - _id: y9u17kq9tis7agh4
+    y9u17kq9tis7agh4:
+      _id: y9u17kq9tis7agh4
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
   associations:

@@ -7,12 +7,14 @@ name: Focused Search
 system:
   abilityType: ex
   actions:
-    - _id: eytj7mxvqm933p4k
+    eytj7mxvqm933p4k:
+      _id: eytj7mxvqm933p4k
       activation:
         type: minute
         unchained:
           type: minute
       name: Use
+      sort: 0
       target:
         value: one object or person
   associations:

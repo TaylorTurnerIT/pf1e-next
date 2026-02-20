@@ -7,7 +7,8 @@ name: Intimidating Display
 system:
   abilityType: ex
   actions:
-    - _id: i7y4y28pprglgu3r
+    i7y4y28pprglgu3r:
+      _id: i7y4y28pprglgu3r
       activation:
         type: full
         unchained:
@@ -23,6 +24,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: all foes within range
   associations:

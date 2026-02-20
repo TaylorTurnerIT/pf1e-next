@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/armor/four-mirror.PNG
 name: Ghost Mirror Armor
 system:
   actions:
-    - _id: LQC2n0xD37jyU71E
+    LQC2n0xD37jyU71E:
+      _id: LQC2n0xD37jyU71E
       activation:
         type: standard
         unchained:
@@ -30,12 +31,14 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       uses:
         self:
           maxFormula: '3'
           per: day
           value: 3
-    - _id: MlSizz6HebQgpubX
+    MlSizz6HebQgpubX:
+      _id: MlSizz6HebQgpubX
       activation:
         type: immediate
         unchained:
@@ -49,6 +52,7 @@ system:
       name: Cast Protection from Evil
       range:
         units: personal
+      sort: 100000
       target:
         value: you
       uses:

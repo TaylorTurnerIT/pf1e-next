@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Soothing Word
 system:
   actions:
-    - _id: ueccs2i13j9qnmef
+    ueccs2i13j9qnmef:
+      _id: ueccs2i13j9qnmef
       actionType: heal
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: 1 creature
   components:

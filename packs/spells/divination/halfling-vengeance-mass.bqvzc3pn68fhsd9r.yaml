@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Halfling Vengeance, Mass
 system:
   actions:
-    - _id: wipgy9816eixud02
+    wipgy9816eixud02:
+      _id: wipgy9816eixud02
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: >-
           one Small or smaller creature/level, no two of which can be more than

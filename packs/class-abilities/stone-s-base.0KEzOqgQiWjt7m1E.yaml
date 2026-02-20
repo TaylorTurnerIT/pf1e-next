@@ -7,7 +7,8 @@ name: Stone's Base
 system:
   abilityType: su
   actions:
-    - _id: gjazf4n21u8efh4p
+    gjazf4n21u8efh4p:
+      _id: gjazf4n21u8efh4p
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
   associations:

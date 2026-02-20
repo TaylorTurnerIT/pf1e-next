@@ -7,7 +7,8 @@ name: Harrowing Curse
 system:
   abilityType: su
   actions:
-    - _id: 1hswynkr482vr792
+    1hswynkr482vr792:
+      _id: 1hswynkr482vr792
       ability:
         critMult: 2
         critRange: 20
@@ -22,6 +23,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
       touch: true

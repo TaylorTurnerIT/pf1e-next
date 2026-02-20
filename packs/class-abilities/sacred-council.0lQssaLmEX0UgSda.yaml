@@ -7,7 +7,8 @@ name: Sacred Council
 system:
   abilityType: su
   actions:
-    - _id: z2b398m2zcj0w8s5
+    z2b398m2zcj0w8s5:
+      _id: z2b398m2zcj0w8s5
       activation:
         type: move
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

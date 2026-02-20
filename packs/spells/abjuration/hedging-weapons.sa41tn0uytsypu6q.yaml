@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Hedging Weapons
 system:
   actions:
-    - _id: wm6mb0wenuy3ktua
+    wm6mb0wenuy3ktua:
+      _id: wm6mb0wenuy3ktua
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

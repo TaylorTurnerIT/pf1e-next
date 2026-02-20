@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Mark of Spite
 system:
   actions:
-    - _id: qtZlhbyrBw5qcG2k
+    qtZlhbyrBw5qcG2k:
+      _id: qtZlhbyrBw5qcG2k
       ability:
         attack: dex
         critMult: 2
@@ -26,6 +27,7 @@ system:
       nonlethal: true
       range:
         units: close
+      sort: 0
       target:
         value: one living creature
       touch: true

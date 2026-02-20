@@ -7,7 +7,8 @@ img: icons/magic/unholy/barrier-shield-glowing-pink.webp
 name: Blacklight
 system:
   actions:
-    - _id: iw7vwyu2wpo4r7op
+    iw7vwyu2wpo4r7op:
+      _id: iw7vwyu2wpo4r7op
       actionType: spellsave
       activation:
         type: standard
@@ -31,6 +32,7 @@ system:
       save:
         description: Will negates or none (object)
         type: will
+      sort: 0
   components:
     somatic: true
     verbal: true

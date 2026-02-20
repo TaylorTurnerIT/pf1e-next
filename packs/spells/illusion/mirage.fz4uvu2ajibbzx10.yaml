@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Mirage
 system:
   actions:
-    - _id: ac4u7yiwgqvamo45
+    ac4u7yiwgqvamo45:
+      _id: ac4u7yiwgqvamo45
       actionType: spellsave
       activation:
         cost: 10
@@ -26,6 +27,7 @@ system:
       save:
         description: Will disbelief (see below)
         type: will
+      sort: 0
   components:
     material: true
     somatic: true

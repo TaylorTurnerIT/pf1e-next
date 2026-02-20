@@ -7,7 +7,8 @@ img: icons/creatures/abilities/mouth-teeth-rows-needles-purple.webp
 name: Spiked Pit
 system:
   actions:
-    - _id: bvnuh6zuoppz32st
+    bvnuh6zuoppz32st:
+      _id: bvnuh6zuoppz32st
       actionType: spellsave
       activation:
         type: standard
@@ -35,6 +36,7 @@ system:
       save:
         description: Reflex negates
         type: ref
+      sort: 0
   components:
     focus: true
     somatic: true

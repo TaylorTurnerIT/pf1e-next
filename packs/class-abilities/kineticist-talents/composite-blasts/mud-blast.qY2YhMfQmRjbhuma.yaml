@@ -8,7 +8,8 @@ name: Mud Blast
 system:
   abilityType: sp
   actions:
-    - _id: mKODmBxmbAR9pGje
+    mKODmBxmbAR9pGje:
+      _id: mKODmBxmbAR9pGje
       ability:
         attack: dex
         critMult: 2
@@ -38,6 +39,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       uses:
         cost: '2'
   associations:

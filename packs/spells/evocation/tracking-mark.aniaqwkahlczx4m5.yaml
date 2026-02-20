@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Tracking Mark
 system:
   actions:
-    - _id: guhyojq7o6m8fw2r
+    guhyojq7o6m8fw2r:
+      _id: guhyojq7o6m8fw2r
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

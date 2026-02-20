@@ -7,7 +7,8 @@ img: icons/tools/laboratory/bowl-liquid-black.webp
 name: Alchemical Grease
 system:
   actions:
-    - _id: tzYluoEL5Q0bbiJD
+    tzYluoEL5Q0bbiJD:
+      _id: tzYluoEL5Q0bbiJD
       activation:
         type: move
         unchained:
@@ -16,6 +17,7 @@ system:
         units: hour
         value: '4'
       name: Use
+      sort: 0
   description:
     value: >-
       <p>Each pot of this slick black goo has sufficient contents to cover one

@@ -7,7 +7,8 @@ img: icons/weapons/guns/gun-purple.webp
 name: Sonic pistol
 system:
   actions:
-    - _id: l5r4ull0jf2c0rkk
+    l5r4ull0jf2c0rkk:
+      _id: l5r4ull0jf2c0rkk
       ability:
         attack: _default
         critMult: 2
@@ -31,6 +32,7 @@ system:
         maxIncrements: 10
         units: ft
         value: '50'
+      sort: 0
       touch: true
       uses:
         perAttack: true

@@ -7,7 +7,8 @@ img: icons/magic/symbols/runes-star-blue.webp
 name: Limited Wish
 system:
   actions:
-    - _id: zj39v2qcxy3828vj
+    zj39v2qcxy3828vj:
+      _id: zj39v2qcxy3828vj
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
         units: seeText
       save:
         description: none, see text
+      sort: 0
       target:
         value: see text
   components:

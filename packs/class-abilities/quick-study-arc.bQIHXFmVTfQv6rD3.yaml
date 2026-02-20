@@ -7,13 +7,15 @@ name: Quick Study (ARC)
 system:
   abilityType: ex
   actions:
-    - _id: s8abl3vn12mcxujr
+    s8abl3vn12mcxujr:
+      _id: s8abl3vn12mcxujr
       activation:
         type: full
         unchained:
           cost: 3
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Arcanist

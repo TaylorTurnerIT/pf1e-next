@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Pilfering Hand
 system:
   actions:
-    - _id: lurp71ygr884e81f
+    lurp71ygr884e81f:
+      _id: lurp71ygr884e81f
       activation:
         type: standard
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: one object
   components:

@@ -8,7 +8,8 @@ name: Frightful Moan
 system:
   abilityType: su
   actions:
-    - _id: 9yzpHjg1TpHqWgmT
+    9yzpHjg1TpHqWgmT:
+      _id: 9yzpHjg1TpHqWgmT
       actionType: save
       activation:
         type: standard
@@ -28,6 +29,7 @@ system:
         dc: 10 + floor(@attributes.hd.total / 2) + @abilities.cha.mod
         description: Will negates
         type: will
+      sort: 0
       target:
         value: all living creatures within 30-foot spread
   description:

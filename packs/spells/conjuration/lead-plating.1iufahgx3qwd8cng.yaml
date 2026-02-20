@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Lead Plating
 system:
   actions:
-    - _id: outm8pk3kuogppas
+    outm8pk3kuogppas:
+      _id: outm8pk3kuogppas
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         description: Will negates (object)
         harmless: true
         type: will
+      sort: 0
       target:
         value: a creature or object weighing up to 100 lbs./level
   components:

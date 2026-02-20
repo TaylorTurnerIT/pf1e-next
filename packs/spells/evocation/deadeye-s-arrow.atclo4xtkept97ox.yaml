@@ -7,7 +7,8 @@ img: icons/weapons/ammunition/arrowhead-glowing-blue.webp
 name: Deadeye's Arrow
 system:
   actions:
-    - _id: ye6rdj0hi7bndnfm
+    ye6rdj0hi7bndnfm:
+      _id: ye6rdj0hi7bndnfm
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: medium
+      sort: 0
   components:
     material: true
     somatic: true

@@ -7,7 +7,8 @@ name: Mind Slumber
 system:
   abilityType: sp
   actions:
-    - _id: iqkug8pic4o3p3rp
+    iqkug8pic4o3p3rp:
+      _id: iqkug8pic4o3p3rp
       actionType: save
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   associations:

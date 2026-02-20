@@ -7,7 +7,8 @@ name: First-World Face Thief
 system:
   abilityType: su
   actions:
-    - _id: p9r1e5pjw7on4cb7
+    p9r1e5pjw7on4cb7:
+      _id: p9r1e5pjw7on4cb7
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   description:

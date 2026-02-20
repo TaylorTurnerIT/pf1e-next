@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Call the Void
 system:
   actions:
-    - _id: ksnp0up9n2bn1ny7
+    ksnp0up9n2bn1ny7:
+      _id: ksnp0up9n2bn1ny7
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Reflex for half; see text
         type: ref
+      sort: 0
       target:
         value: you
   components:

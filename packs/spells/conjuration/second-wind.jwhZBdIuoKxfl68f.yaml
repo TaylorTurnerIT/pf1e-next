@@ -7,7 +7,8 @@ img: systems/pf1/icons/spells/wind-grasp-magenta-2.jpg
 name: Second Wind
 system:
   actions:
-    - _id: ehfkxxgjk2k466w1
+    ehfkxxgjk2k466w1:
+      _id: ehfkxxgjk2k466w1
       actionType: heal
       activation:
         type: swift
@@ -24,6 +25,7 @@ system:
       range:
         minUnits: personal
         units: personal
+      sort: 0
       target:
         value: you
   components:

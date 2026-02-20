@@ -8,7 +8,8 @@ name: Kinetic Restoration
 system:
   abilityType: sp
   actions:
-    - _id: 3jb1wry8cx9ijl50
+    3jb1wry8cx9ijl50:
+      _id: 3jb1wry8cx9ijl50
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
   associations:

@@ -7,12 +7,14 @@ img: icons/sundries/scrolls/scroll-worn-beige.webp
 name: Ion Tape
 system:
   actions:
-    - _id: 4KZuAZ7ktz3pSCBm
+    4KZuAZ7ktz3pSCBm:
+      _id: 4KZuAZ7ktz3pSCBm
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Use
+      sort: 0
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>

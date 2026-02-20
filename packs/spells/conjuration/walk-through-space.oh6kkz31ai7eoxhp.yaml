@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Walk through Space
 system:
   actions:
-    - _id: sxnfzdxm1fmvqoy7
+    sxnfzdxm1fmvqoy7:
+      _id: sxnfzdxm1fmvqoy7
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

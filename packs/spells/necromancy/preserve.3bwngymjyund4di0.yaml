@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Preserve
 system:
   actions:
-    - _id: slo3xlmvbpkzq31t
+    slo3xlmvbpkzq31t:
+      _id: slo3xlmvbpkzq31t
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates (object)
         type: will
+      sort: 0
       target:
         value: one or more objects touched, up to 1 lb./level
   components:

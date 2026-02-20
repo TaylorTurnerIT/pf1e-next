@@ -7,7 +7,8 @@ img: icons/commodities/flowers/daisies-pink.webp
 name: Angelstep
 system:
   actions:
-    - _id: oUFdirsTvQhd1alt
+    oUFdirsTvQhd1alt:
+      _id: oUFdirsTvQhd1alt
       activation:
         type: special
         unchained:
@@ -15,6 +16,7 @@ system:
       duration:
         units: inst
       name: Use
+      sort: 0
   description:
     value: >-
       <p><strong>Gather</strong> DC 18; <strong>Yield</strong> 1

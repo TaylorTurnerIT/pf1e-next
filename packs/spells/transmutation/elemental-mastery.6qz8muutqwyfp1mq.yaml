@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Elemental Mastery
 system:
   actions:
-    - _id: 4rre7jpgm24qe3df
+    4rre7jpgm24qe3df:
+      _id: 4rre7jpgm24qe3df
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

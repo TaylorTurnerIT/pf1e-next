@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Spellcrash
 system:
   actions:
-    - _id: pakxuwvttsc0ocx4
+    pakxuwvttsc0ocx4:
+      _id: pakxuwvttsc0ocx4
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates; see text
         type: will
+      sort: 0
       target:
         value: one creature
   components:

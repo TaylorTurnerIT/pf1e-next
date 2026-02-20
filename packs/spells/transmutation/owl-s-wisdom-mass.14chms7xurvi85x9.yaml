@@ -7,7 +7,8 @@ img: icons/creatures/birds/raptor-owl-flying-moon.webp
 name: Owl's Wisdom, Mass
 system:
   actions:
-    - _id: 18rgfx9txapi2nrq
+    18rgfx9txapi2nrq:
+      _id: 18rgfx9txapi2nrq
       actionType: spellsave
       activation:
         type: standard
@@ -27,10 +28,9 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: one creature/level, no two of which can be more than 30 ft. apart
-      targets:
-        limit: '@cl'
   components:
     divineFocus: 2
     material: true

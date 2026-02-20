@@ -7,7 +7,8 @@ name: Axiomatic Strike
 system:
   abilityType: su
   actions:
-    - _id: 0au3sbxgu3kqa41f
+    0au3sbxgu3kqa41f:
+      _id: 0au3sbxgu3kqa41f
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: weapon touched
   associations:

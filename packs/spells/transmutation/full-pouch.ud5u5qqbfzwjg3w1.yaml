@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Full Pouch
 system:
   actions:
-    - _id: 229fmj91pedy4bv1
+    229fmj91pedy4bv1:
+      _id: 229fmj91pedy4bv1
       actionType: spellsave
       activation:
         type: swift
@@ -21,6 +22,7 @@ system:
       save:
         description: Fortitude negates (object)
         type: fort
+      sort: 0
       target:
         value: 1 object touched
   components:

@@ -7,30 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Guardian Monument, Greater
 system:
   actions:
-    - _id: yx49djjmhelqpty5
-      actionType: spellsave
-      activation:
-        type: full
-        unchained:
-          cost: 3
-          type: action
-      area: >-
-        40-ft. radius from touched object or 60-ft. radius from touched object;
-        see text
-      duration:
-        units: hour
-        value: '@cl'
-      measureTemplate:
-        size: '40'
-        type: circle
-      name: 40-ft. Radius
-      range:
-        units: touch
-      save:
-        description: Will negates
-        harmless: true
-        type: will
-    - _id: avYWbnKuVFk62Ysq
+    avYWbnKuVFk62Ysq:
+      _id: avYWbnKuVFk62Ysq
       actionType: spellsave
       activation:
         type: full
@@ -53,6 +31,32 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 100000
+    yx49djjmhelqpty5:
+      _id: yx49djjmhelqpty5
+      actionType: spellsave
+      activation:
+        type: full
+        unchained:
+          cost: 3
+          type: action
+      area: >-
+        40-ft. radius from touched object or 60-ft. radius from touched object;
+        see text
+      duration:
+        units: hour
+        value: '@cl'
+      measureTemplate:
+        size: '40'
+        type: circle
+      name: 40-ft. Radius
+      range:
+        units: touch
+      save:
+        description: Will negates
+        harmless: true
+        type: will
+      sort: 0
   components:
     focus: true
     somatic: true

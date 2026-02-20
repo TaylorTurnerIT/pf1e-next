@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Poisonous Balm
 system:
   actions:
-    - _id: 8dm3ucb27jmv7npw
+    8dm3ucb27jmv7npw:
+      _id: 8dm3ucb27jmv7npw
       actionType: heal
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will partial, then Fortitude negates (see text)
         harmless: true
         type: fort
+      sort: 0
       target:
         value: one creature
   components:

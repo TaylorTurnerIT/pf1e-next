@@ -7,12 +7,14 @@ name: Time Hop
 system:
   abilityType: su
   actions:
-    - _id: zxcdmf5693g594aj
+    zxcdmf5693g594aj:
+      _id: zxcdmf5693g594aj
       activation:
         type: move
         unchained:
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Oracle

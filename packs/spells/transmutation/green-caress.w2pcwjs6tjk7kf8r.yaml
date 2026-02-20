@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Green Caress
 system:
   actions:
-    - _id: 2zvb4af4hvhfcldn
+    2zvb4af4hvhfcldn:
+      _id: 2zvb4af4hvhfcldn
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Fortitude partial (see text)
         type: fort
+      sort: 0
       target:
         value: one living creature
   components:

@@ -7,7 +7,8 @@ img: icons/magic/acid/projectile-stream-bubbles.webp
 name: Acidic Spray
 system:
   actions:
-    - _id: 5np8zl8yv133p34n
+    5np8zl8yv133p34n:
+      _id: 5np8zl8yv133p34n
       actionType: spellsave
       activation:
         type: standard
@@ -32,7 +33,9 @@ system:
       save:
         description: Reflex partial (see text)
         type: ref
-    - _id: Ia0zk2wP1VyteFg2
+      sort: 0
+    Ia0zk2wP1VyteFg2:
+      _id: Ia0zk2wP1VyteFg2
       actionType: spellsave
       activation:
         type: nonaction
@@ -49,6 +52,7 @@ system:
       save:
         description: Reflex half
         type: ref
+      sort: 100000
       uses:
         cost: '0'
         spellPointCost: '0'

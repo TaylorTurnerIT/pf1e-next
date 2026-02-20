@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Brightest Light
 system:
   actions:
-    - _id: 6brn2nstkabcxnwj
+    6brn2nstkabcxnwj:
+      _id: 6brn2nstkabcxnwj
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: object touched
   components:

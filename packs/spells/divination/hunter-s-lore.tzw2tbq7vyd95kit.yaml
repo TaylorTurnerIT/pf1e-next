@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Hunter's Lore
 system:
   actions:
-    - _id: aelyvwa5r4b14v94
+    aelyvwa5r4b14v94:
+      _id: aelyvwa5r4b14v94
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

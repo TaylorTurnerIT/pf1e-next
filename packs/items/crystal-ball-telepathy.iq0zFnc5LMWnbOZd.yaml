@@ -6,7 +6,8 @@ img: icons/commodities/gems/pearl-glass-purple.webp
 name: Crystal Ball (Telepathy)
 system:
   actions:
-    - _id: xwo3byv7wrj8ovcd
+    xwo3byv7wrj8ovcd:
+      _id: xwo3byv7wrj8ovcd
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
         dc: 10[Base] + 4[SL] + 2[CAM]
         description: Will negates
         type: will
+      sort: 0
   aura:
     school: div
   cl: 10

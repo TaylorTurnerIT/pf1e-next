@@ -8,7 +8,8 @@ name: Knockback Kick
 system:
   abilityType: ex
   actions:
-    - _id: AtxzSIx5G1wyfGzV
+    AtxzSIx5G1wyfGzV:
+      _id: AtxzSIx5G1wyfGzV
       ability:
         attack: _default
         critMult: 2
@@ -26,6 +27,7 @@ system:
       name: Use
       range:
         units: melee
+      sort: 0
   associations:
     classes:
       - Monk (Unchained)

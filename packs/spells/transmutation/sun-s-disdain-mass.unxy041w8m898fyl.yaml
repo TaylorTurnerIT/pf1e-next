@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Sun's Disdain, Mass
 system:
   actions:
-    - _id: 8okw3i8zhi5qcvx8
+    8okw3i8zhi5qcvx8:
+      _id: 8okw3i8zhi5qcvx8
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature/level, no two of which can be more than 30 ft. apart
   components:

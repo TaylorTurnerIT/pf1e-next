@@ -7,12 +7,14 @@ img: systems/pf1/icons/items/inventory/meat.jpg
 name: Trail Rations, Orc
 system:
   actions:
-    - _id: kIsQdVENyT6DpWeG
+    kIsQdVENyT6DpWeG:
+      _id: kIsQdVENyT6DpWeG
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Use
+      sort: 0
   description:
     value: >-
       <p>A typical orc trail ration consists of coarse black bread, thin

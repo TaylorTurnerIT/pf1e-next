@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Carry Companion
 system:
   actions:
-    - _id: t5gbesb8r4ip1r5v
+    t5gbesb8r4ip1r5v:
+      _id: t5gbesb8r4ip1r5v
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: one willing creature touched
   components:

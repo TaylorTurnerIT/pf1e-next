@@ -7,7 +7,8 @@ img: icons/creatures/magical/construct-iron-stomping-yellow.webp
 name: Control Construct
 system:
   actions:
-    - _id: or8b2v5tien0u4jh
+    or8b2v5tien0u4jh:
+      _id: or8b2v5tien0u4jh
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
         units: close
       save:
         description: none (see text)
+      sort: 0
       target:
         value: one construct
   components:

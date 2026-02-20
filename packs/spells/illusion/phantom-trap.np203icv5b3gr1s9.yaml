@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Phantom Trap
 system:
   actions:
-    - _id: wzsbfb8z5jpsdg27
+    wzsbfb8z5jpsdg27:
+      _id: wzsbfb8z5jpsdg27
       activation:
         type: standard
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: object touched
   components:

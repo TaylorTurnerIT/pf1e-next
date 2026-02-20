@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Bleed Glory
 system:
   actions:
-    - _id: hga9ott1h0o950b2
+    hga9ott1h0o950b2:
+      _id: hga9ott1h0o950b2
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one mythic creature
   components:

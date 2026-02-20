@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Rune of Jandelay
 system:
   actions:
-    - _id: 6my0ptjxk3bpwhh3
+    6my0ptjxk3bpwhh3:
+      _id: 6my0ptjxk3bpwhh3
       actionType: spellsave
       activation:
         cost: 3
@@ -25,6 +26,7 @@ system:
         value: '0'
       save:
         description: see below
+      sort: 0
   components:
     material: true
     somatic: true

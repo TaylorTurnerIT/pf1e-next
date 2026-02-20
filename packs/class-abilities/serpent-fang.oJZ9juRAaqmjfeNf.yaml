@@ -7,7 +7,8 @@ name: Serpent Fang
 system:
   abilityType: su
   actions:
-    - _id: hv2y800ji84z95me
+    hv2y800ji84z95me:
+      _id: hv2y800ji84z95me
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

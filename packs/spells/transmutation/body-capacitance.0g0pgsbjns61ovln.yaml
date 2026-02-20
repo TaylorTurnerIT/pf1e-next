@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Body Capacitance
 system:
   actions:
-    - _id: o477lbmg3npu2rf2
+    o477lbmg3npu2rf2:
+      _id: o477lbmg3npu2rf2
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

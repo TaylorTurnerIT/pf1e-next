@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Ray of Exhaustion
 system:
   actions:
-    - _id: sekt0xriuv51tlyc
+    sekt0xriuv51tlyc:
+      _id: sekt0xriuv51tlyc
       ability:
         attack: dex
         critMult: 2
@@ -28,6 +29,7 @@ system:
       save:
         description: Fortitude partial; see text
         type: fort
+      sort: 0
       touch: true
   components:
     material: true

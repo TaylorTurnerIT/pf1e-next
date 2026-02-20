@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
 name: Detect Poison
 system:
   actions:
-    - _id: 3cjey4y2cwlgkasp
+    3cjey4y2cwlgkasp:
+      _id: 3cjey4y2cwlgkasp
       activation:
         type: standard
         unchained:
@@ -22,10 +23,9 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: one creature, one object, or a 5-ft. cube
-      targets:
-        limit: '1'
   components:
     somatic: true
     verbal: true

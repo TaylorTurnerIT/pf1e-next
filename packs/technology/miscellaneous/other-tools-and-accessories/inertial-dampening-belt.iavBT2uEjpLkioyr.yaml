@@ -7,12 +7,14 @@ img: icons/equipment/waist/belt-buckle-gem-red.webp
 name: Inertial dampening belt
 system:
   actions:
-    - _id: egwnkepwwecwb0yq
+    egwnkepwwecwb0yq:
+      _id: egwnkepwwecwb0yq
       activation:
         type: move
         unchained:
           type: action
       name: Use
+      sort: 0
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>

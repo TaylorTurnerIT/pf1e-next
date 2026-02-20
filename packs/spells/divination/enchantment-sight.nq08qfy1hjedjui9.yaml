@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Enchantment Sight
 system:
   actions:
-    - _id: wkmmcw0b1xmzvsrw
+    wkmmcw0b1xmzvsrw:
+      _id: wkmmcw0b1xmzvsrw
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

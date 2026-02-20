@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Shadow Invasion
 system:
   actions:
-    - _id: dai51ou8ldt9l3ma
+    dai51ou8ldt9l3ma:
+      _id: dai51ou8ldt9l3ma
       activation:
         type: standard
         unchained:
@@ -29,6 +30,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
   components:
     focus: true
     somatic: true

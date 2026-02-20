@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Calm Animals
 system:
   actions:
-    - _id: x4lscfyv7wwy6c5v
+    x4lscfyv7wwy6c5v:
+      _id: x4lscfyv7wwy6c5v
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: animals within 30 ft. of each other
   components:

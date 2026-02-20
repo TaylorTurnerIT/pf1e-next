@@ -7,7 +7,8 @@ name: Divine Demand
 system:
   abilityType: su
   actions:
-    - _id: e9hrxa68e2b8v6zc
+    e9hrxa68e2b8v6zc:
+      _id: e9hrxa68e2b8v6zc
       activation:
         type: swift
         unchained:
@@ -17,6 +18,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

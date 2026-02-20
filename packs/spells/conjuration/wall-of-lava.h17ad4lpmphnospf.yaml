@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Wall of Lava
 system:
   actions:
-    - _id: pm3mzo2z0ga8lwfd
+    pm3mzo2z0ga8lwfd:
+      _id: pm3mzo2z0ga8lwfd
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
         units: medium
       save:
         description: see text
+      sort: 0
       target:
         value: lava wall whose area is up to one 5-ft. square/level (S)
   components:

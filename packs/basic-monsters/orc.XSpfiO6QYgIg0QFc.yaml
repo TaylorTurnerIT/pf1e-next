@@ -189,7 +189,8 @@ items:
     name: Falchion
     system:
       actions:
-        - _id: gntaanu0qgah9nhj
+        gntaanu0qgah9nhj:
+          _id: gntaanu0qgah9nhj
           ability:
             attack: _default
             critMult: 2
@@ -213,6 +214,7 @@ items:
           range:
             units: melee
             value: '0'
+          sort: 0
       baseTypes:
         - Falchion
       description:
@@ -254,7 +256,8 @@ items:
     name: Javelin
     system:
       actions:
-        - _id: dfbbk80dpzhq1zsa
+        dfbbk80dpzhq1zsa:
+          _id: dfbbk80dpzhq1zsa
           ability:
             attack: _default
             critMult: 2
@@ -278,7 +281,9 @@ items:
             maxIncrements: 5
             units: ft
             value: '30'
-        - _id: oqVpFgwEIvU3gmBb
+          sort: 0
+        oqVpFgwEIvU3gmBb:
+          _id: oqVpFgwEIvU3gmBb
           ability:
             attack: _default
             critMult: 2
@@ -306,6 +311,7 @@ items:
           name: Melee
           range:
             units: melee
+          sort: 100000
           uses:
             cost: '0'
       baseTypes:
@@ -446,7 +452,8 @@ items:
     name: Falchion
     system:
       actions:
-        - _id: UPcfcSOrht1CXDyE
+        UPcfcSOrht1CXDyE:
+          _id: UPcfcSOrht1CXDyE
           ability:
             attack: str
             critMult: 2
@@ -470,6 +477,7 @@ items:
           range:
             units: melee
             value: '0'
+          sort: 0
       baseTypes:
         - Falchion
       held: 2h
@@ -485,31 +493,8 @@ items:
     name: Javelin
     system:
       actions:
-        - _id: tGbFKF5aEReYKVY1
-          ability:
-            attack: dex
-            critMult: 2
-            critRange: 20
-            damage: str
-            damageMult: 1
-          actionType: twak
-          activation:
-            type: attack
-            unchained:
-              type: attack
-          damage:
-            parts:
-              - formula: sizeRoll(1, 6, @size)
-                types:
-                  - piercing
-          duration:
-            units: inst
-          name: Throw
-          range:
-            maxIncrements: 5
-            units: ft
-            value: '30'
-        - _id: ZIkzf8X65gIFyK6h
+        ZIkzf8X65gIFyK6h:
+          _id: ZIkzf8X65gIFyK6h
           ability:
             attack: str
             critMult: 2
@@ -537,8 +522,35 @@ items:
           name: Melee
           range:
             units: melee
+          sort: 100000
           uses:
             cost: '0'
+        tGbFKF5aEReYKVY1:
+          _id: tGbFKF5aEReYKVY1
+          ability:
+            attack: dex
+            critMult: 2
+            critRange: 20
+            damage: str
+            damageMult: 1
+          actionType: twak
+          activation:
+            type: attack
+            unchained:
+              type: attack
+          damage:
+            parts:
+              - formula: sizeRoll(1, 6, @size)
+                types:
+                  - piercing
+          duration:
+            units: inst
+          name: Throw
+          range:
+            maxIncrements: 5
+            units: ft
+            value: '30'
+          sort: 0
       baseTypes:
         - Javelin
       subType: weapon

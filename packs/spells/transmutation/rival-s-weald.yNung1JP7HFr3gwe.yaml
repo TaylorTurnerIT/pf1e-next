@@ -7,7 +7,8 @@ img: icons/magic/nature/root-vine-entangled-hand.webp
 name: Rival's Weald
 system:
   actions:
-    - _id: 6dHYQZYuiQ0zCeuT
+    6dHYQZYuiQ0zCeuT:
+      _id: 6dHYQZYuiQ0zCeuT
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Fortitude negates, Will partial (see text)
         type: fort
+      sort: 0
       target:
         value: one creature/two levels, no two of which can be more than 30 ft. apart
   components:

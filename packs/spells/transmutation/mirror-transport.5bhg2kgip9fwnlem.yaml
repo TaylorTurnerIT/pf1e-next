@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Mirror Transport
 system:
   actions:
-    - _id: lrwunnw35cn21pow
+    lrwunnw35cn21pow:
+      _id: lrwunnw35cn21pow
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
         units: touch
       save:
         description: yes (object)
+      sort: 0
       target:
         value: one mirror
   components:

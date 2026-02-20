@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Veil
 system:
   actions:
-    - _id: ndpglokgpr9wa94x
+    ndpglokgpr9wa94x:
+      _id: ndpglokgpr9wa94x
       actionType: spellsave
       activation:
         type: standard
@@ -18,15 +19,13 @@ system:
         concentration: true
         units: spec
         value: concentration + 1 hour/level
-      measureTemplate:
-        size: '15'
-        type: circle
       name: Use
       range:
         units: long
       save:
         description: Will negates; see text
         type: will
+      sort: 0
       target:
         value: one or more creatures, no two of which can be more than 30 ft. apart
   components:

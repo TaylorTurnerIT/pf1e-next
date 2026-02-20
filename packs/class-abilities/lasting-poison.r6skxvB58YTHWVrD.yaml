@@ -7,20 +7,24 @@ name: Lasting Poison
 system:
   abilityType: ex
   actions:
-    - _id: EJFKdUszSDhqhX5R
+    EJFKdUszSDhqhX5R:
+      _id: EJFKdUszSDhqhX5R
       activation:
         type: full
         unchained:
           cost: 3
           type: action
       name: Use
-    - _id: ifyMikFvqFwY8UV9
+      sort: 0
+    ifyMikFvqFwY8UV9:
+      _id: ifyMikFvqFwY8UV9
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
       name: Swift poison use
+      sort: 100000
   associations:
     classes:
       - Rogue

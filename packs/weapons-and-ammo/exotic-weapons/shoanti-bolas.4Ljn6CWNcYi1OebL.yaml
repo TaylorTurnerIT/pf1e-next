@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/bolas.png
 name: Shoanti Bolas
 system:
   actions:
-    - _id: 12chvt3ipiua6tbo
+    12chvt3ipiua6tbo:
+      _id: 12chvt3ipiua6tbo
       ability:
         attack: _default
         critMult: 2
@@ -32,6 +33,7 @@ system:
         maxIncrements: 5
         units: ft
         value: '10'
+      sort: 0
   baseTypes:
     - Shoanti Bolas
   description:

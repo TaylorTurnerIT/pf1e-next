@@ -8,13 +8,8 @@ name: Kinetic Fist Infusion
 system:
   abilityType: su
   actions:
-    - _id: H5DOe1JnsDYnsf29
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      name: Initial Use
-    - _id: 3jaakG20u0kdhugC
+    3jaakG20u0kdhugC:
+      _id: 3jaakG20u0kdhugC
       ability:
         attack: dex
         critMult: 2
@@ -39,9 +34,19 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 100000
       uses:
         cost: '0'
-    - _id: f9lfRfTvTQU5BynF
+    H5DOe1JnsDYnsf29:
+      _id: H5DOe1JnsDYnsf29
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Initial Use
+      sort: 0
+    f9lfRfTvTQU5BynF:
+      _id: f9lfRfTvTQU5BynF
       ability:
         attack: dex
         critMult: 2
@@ -66,6 +71,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 200000
       uses:
         cost: '2'
         perAttack: true

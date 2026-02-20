@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Named Bullet, Greater
 system:
   actions:
-    - _id: xbh2joexpzehqkam
+    xbh2joexpzehqkam:
+      _id: xbh2joexpzehqkam
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates (object)
         harmless: true
         type: will
+      sort: 0
       target:
         value: one piece of ammunition or one thrown weapon
   components:

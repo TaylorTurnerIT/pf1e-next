@@ -7,23 +7,8 @@ img: icons/weapons/staves/staff-forked-wood.webp
 name: Witching Rod
 system:
   actions:
-    - _id: WyVI6t2aLqNDvLr9
-      actionType: spellsave
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      area: water in a volume of 10 ft./level by 10 ft./level by 2 ft./level
-      duration:
-        units: minute
-        value: 10 * @item.cl
-      name: Control Water
-      range:
-        units: long
-      save:
-        description: none; see text
-    - _id: 8hF4if46xt2SeyO4
+    8hF4if46xt2SeyO4:
+      _id: 8hF4if46xt2SeyO4
       actionType: spellsave
       activation:
         cost: 10
@@ -42,9 +27,11 @@ system:
         dc: '14'
         description: Will negates; see text
         type: will
+      sort: 100000
       target:
         value: one dead creature
-    - _id: Ie6Z3U5hL6j0cdOU
+    Ie6Z3U5hL6j0cdOU:
+      _id: Ie6Z3U5hL6j0cdOU
       activation:
         type: standard
         unchained:
@@ -55,8 +42,27 @@ system:
       name: Stone Shape
       range:
         units: touch
+      sort: 200000
       target:
         value: stone or stone object touched, up to 10 cu. ft. + 1 cu. ft./level
+    WyVI6t2aLqNDvLr9:
+      _id: WyVI6t2aLqNDvLr9
+      actionType: spellsave
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      area: water in a volume of 10 ft./level by 10 ft./level by 2 ft./level
+      duration:
+        units: minute
+        value: 10 * @item.cl
+      name: Control Water
+      range:
+        units: long
+      save:
+        description: none; see text
+      sort: 0
   aura:
     school: trs
   cl: 11

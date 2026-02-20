@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Spirit Call
 system:
   actions:
-    - _id: mpdq39f4x5mvpk1v
+    mpdq39f4x5mvpk1v:
+      _id: mpdq39f4x5mvpk1v
       activation:
         type: full
         unchained:
@@ -21,6 +22,7 @@ system:
       range:
         units: ft
         value: '100'
+      sort: 0
   components:
     divineFocus: 1
     somatic: true

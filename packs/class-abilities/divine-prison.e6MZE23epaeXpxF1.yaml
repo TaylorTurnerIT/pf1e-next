@@ -7,7 +7,8 @@ name: Divine Prison
 system:
   abilityType: sp
   actions:
-    - _id: 2wm6e63s1vf1z802
+    2wm6e63s1vf1z802:
+      _id: 2wm6e63s1vf1z802
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature struck
   associations:

@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/wrist-launcher.PNG
 name: Heavy Wrist Launcher
 system:
   actions:
-    - _id: 7iw185yikeg91hw7
+    7iw185yikeg91hw7:
+      _id: 7iw185yikeg91hw7
       ability:
         attack: _default
         critMult: 2
@@ -31,6 +32,7 @@ system:
         maxIncrements: 10
         units: ft
         value: '30'
+      sort: 0
   ammo:
     type: bolt
   baseTypes:

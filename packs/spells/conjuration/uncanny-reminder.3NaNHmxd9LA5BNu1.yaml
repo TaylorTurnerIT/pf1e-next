@@ -7,7 +7,8 @@ img: icons/creatures/magical/construct-stone-earth-gray.webp
 name: Uncanny Reminder
 system:
   actions:
-    - _id: 14e6mXNMKSe7ruh3
+    14e6mXNMKSe7ruh3:
+      _id: 14e6mXNMKSe7ruh3
       actionType: spellsave
       activation:
         type: round
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one living creature
   components:

@@ -7,7 +7,8 @@ img: icons/creatures/mammals/humanoid-wolf-dog-blue.webp
 name: Mage's Faithful Hound
 system:
   actions:
-    - _id: 726d27724vwpw9iz
+    726d27724vwpw9iz:
+      _id: 726d27724vwpw9iz
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     material: true
     somatic: true

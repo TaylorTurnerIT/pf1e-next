@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Soothing Mud
 system:
   actions:
-    - _id: uys54q6at3nwdyu9
+    uys54q6at3nwdyu9:
+      _id: uys54q6at3nwdyu9
       actionType: heal
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       name: Use
       range:
         units: medium
+      sort: 0
   components:
     divineFocus: 1
     somatic: true

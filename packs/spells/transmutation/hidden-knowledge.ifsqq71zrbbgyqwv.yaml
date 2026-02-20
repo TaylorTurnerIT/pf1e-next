@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Hidden Knowledge
 system:
   actions:
-    - _id: qn89s4fltb56rpus
+    qn89s4fltb56rpus:
+      _id: qn89s4fltb56rpus
       activation:
         type: round
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

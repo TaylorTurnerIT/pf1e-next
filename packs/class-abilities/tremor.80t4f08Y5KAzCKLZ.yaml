@@ -7,7 +7,8 @@ name: Tremor
 system:
   abilityType: sp
   actions:
-    - _id: opzlzoslusjtp7kz
+    opzlzoslusjtp7kz:
+      _id: opzlzoslusjtp7kz
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       range:
         units: spec
         value: '30'
+      sort: 0
       target:
         value: One creature
   associations:

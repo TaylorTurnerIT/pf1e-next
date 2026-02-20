@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Commune with Plane
 system:
   actions:
-    - _id: 22bmhd7v5n359o4f
+    22bmhd7v5n359o4f:
+      _id: 22bmhd7v5n359o4f
       activation:
         cost: 10
         type: minute
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

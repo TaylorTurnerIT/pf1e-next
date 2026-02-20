@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Song of Discord
 system:
   actions:
-    - _id: 0s2974jjgwxrpcjm
+    0s2974jjgwxrpcjm:
+      _id: 0s2974jjgwxrpcjm
       actionType: spellsave
       activation:
         type: standard
@@ -28,6 +29,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
   components:
     somatic: true
     verbal: true

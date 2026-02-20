@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Unwilling Shield
 system:
   actions:
-    - _id: r1p0a6zfjiws0lrl
+    r1p0a6zfjiws0lrl:
+      _id: r1p0a6zfjiws0lrl
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

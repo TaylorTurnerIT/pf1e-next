@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Dream Feast
 system:
   actions:
-    - _id: v92rvksepc8ujc5c
+    v92rvksepc8ujc5c:
+      _id: v92rvksepc8ujc5c
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature touched
   components:

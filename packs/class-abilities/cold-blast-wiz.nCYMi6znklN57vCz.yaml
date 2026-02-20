@@ -7,7 +7,8 @@ name: Cold Blast (WIZ)
 system:
   abilityType: su
   actions:
-    - _id: nu0alWhEoBOQAmVm
+    nu0alWhEoBOQAmVm:
+      _id: nu0alWhEoBOQAmVm
       actionType: save
       activation:
         type: standard
@@ -31,6 +32,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex have and negates stagger effect
         type: ref
+      sort: 0
   associations:
     classes:
       - Wizard

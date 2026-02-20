@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Dream Travel
 system:
   actions:
-    - _id: 2b07tktftggy141d
+    2b07tktftggy141d:
+      _id: 2b07tktftggy141d
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: you and one creature/level
   components:

@@ -7,7 +7,8 @@ name: Spell Tinkerer
 system:
   abilityType: su
   actions:
-    - _id: ncnkzt5kpikikov2
+    ncnkzt5kpikikov2:
+      _id: ncnkzt5kpikikov2
       ability:
         attack: str
         critMult: 2
@@ -26,6 +27,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
         description: Will negates
         type: will
+      sort: 0
       target:
         value: One creature or self
       touch: true

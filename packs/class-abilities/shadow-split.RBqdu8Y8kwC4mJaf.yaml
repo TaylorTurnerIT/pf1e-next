@@ -7,7 +7,8 @@ name: Shadow Split
 system:
   abilityType: su
   actions:
-    - _id: 7oftKFuVMMHMvthQ
+    7oftKFuVMMHMvthQ:
+      _id: 7oftKFuVMMHMvthQ
       actionType: save
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
         description: Will negates
         type: will
+      sort: 0
   associations:
     classes:
       - Ninja

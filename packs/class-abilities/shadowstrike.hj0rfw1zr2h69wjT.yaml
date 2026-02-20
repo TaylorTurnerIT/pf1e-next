@@ -7,7 +7,8 @@ name: Shadowstrike
 system:
   abilityType: sp
   actions:
-    - _id: wz0wldvzmqplu976
+    wz0wldvzmqplu976:
+      _id: wz0wldvzmqplu976
       ability:
         critMult: 2
         critRange: 20
@@ -27,6 +28,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
       touch: true

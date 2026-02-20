@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Out of Sight
 system:
   actions:
-    - _id: svmtc7g2p0a7nifi
+    svmtc7g2p0a7nifi:
+      _id: svmtc7g2p0a7nifi
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates; see text
         type: will
+      sort: 0
       target:
         value: you
   components:

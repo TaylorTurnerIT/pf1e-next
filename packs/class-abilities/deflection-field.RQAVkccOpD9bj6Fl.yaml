@@ -7,12 +7,14 @@ name: Deflection Field
 system:
   abilityType: su
   actions:
-    - _id: 8n8jw9vtsioxski4
+    8n8jw9vtsioxski4:
+      _id: 8n8jw9vtsioxski4
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
       uses:
         cost: '2'
   associations:

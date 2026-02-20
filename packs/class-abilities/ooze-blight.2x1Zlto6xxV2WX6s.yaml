@@ -6,7 +6,8 @@ img: icons/creatures/slimes/slime-face-skull-green.webp
 name: Ooze Blight
 system:
   actions:
-    - _id: Am84ESFPgy26TsE9
+    Am84ESFPgy26TsE9:
+      _id: Am84ESFPgy26TsE9
       ability:
         attack: dex
         critMult: 2
@@ -45,6 +46,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex halves splash damage
         type: ref
+      sort: 0
       splash: true
       target:
         value: Oozes

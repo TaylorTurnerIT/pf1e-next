@@ -7,13 +7,15 @@ name: Ki Hurricane (UC)
 system:
   abilityType: ex
   actions:
-    - _id: saov2r6xw9qpun2w
+    saov2r6xw9qpun2w:
+      _id: saov2r6xw9qpun2w
       activation:
         type: full
         unchained:
           cost: 3
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Monk (Unchained)

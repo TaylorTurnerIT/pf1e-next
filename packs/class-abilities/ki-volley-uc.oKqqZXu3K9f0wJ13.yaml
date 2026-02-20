@@ -7,12 +7,14 @@ name: Ki Volley (UC)
 system:
   abilityType: su
   actions:
-    - _id: 5t6xf2zm31n7f71x
+    5t6xf2zm31n7f71x:
+      _id: 5t6xf2zm31n7f71x
       activation:
         type: immediate
         unchained:
           type: reaction
       name: Use
+      sort: 0
       uses:
         cost: '2'
   associations:

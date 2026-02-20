@@ -7,7 +7,8 @@ name: Battle Rage
 system:
   abilityType: sp
   actions:
-    - _id: bns206lhrjhcy3bf
+    bns206lhrjhcy3bf:
+      _id: bns206lhrjhcy3bf
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
   associations:

@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Comprehend Languages
 system:
   actions:
-    - _id: avuef1zo4krbcw45
+    avuef1zo4krbcw45:
+      _id: avuef1zo4krbcw45
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

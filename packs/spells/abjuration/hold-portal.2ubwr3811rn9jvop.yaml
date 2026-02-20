@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Hold Portal
 system:
   actions:
-    - _id: 8o7cs2l5ra57ecbn
+    8o7cs2l5ra57ecbn:
+      _id: 8o7cs2l5ra57ecbn
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: medium
+      sort: 0
       target:
         value: one portal, up to 20 sq. ft./level
   components:

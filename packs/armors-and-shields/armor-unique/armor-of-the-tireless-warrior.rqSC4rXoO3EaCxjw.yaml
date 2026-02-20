@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/armor/leather.PNG
 name: Armor of the Tireless Warrior
 system:
   actions:
-    - _id: q9usrpj0A0GbpYLb
+    q9usrpj0A0GbpYLb:
+      _id: q9usrpj0A0GbpYLb
       activation:
         type: standard
         unchained:
@@ -28,7 +29,9 @@ system:
       range:
         units: ft
         value: '30'
-    - _id: rKUjFwmvtvWUsxG4
+      sort: 0
+    rKUjFwmvtvWUsxG4:
+      _id: rKUjFwmvtvWUsxG4
       activation:
         type: standard
         unchained:
@@ -44,6 +47,7 @@ system:
           - '@Apply[Compendium.pf1.buffs.Item.XYly5prMmLVsLT1l]'
       range:
         units: personal
+      sort: 100000
   armor:
     dex: 6
     enh: 3

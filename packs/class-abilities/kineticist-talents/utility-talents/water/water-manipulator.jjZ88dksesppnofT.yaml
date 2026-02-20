@@ -8,7 +8,8 @@ name: Water Manipulator
 system:
   abilityType: sp
   actions:
-    - _id: 0zakF0iRAje1WDi3
+    0zakF0iRAje1WDi3:
+      _id: 0zakF0iRAje1WDi3
       activation:
         type: nonaction
         unchained:
@@ -18,9 +19,11 @@ system:
         concentration: true
         units: perm
       name: Water
+      sort: 0
       uses:
         cost: '0'
-    - _id: aMC44uQogIUlavf4
+    aMC44uQogIUlavf4:
+      _id: aMC44uQogIUlavf4
       activation:
         type: nonaction
         unchained:
@@ -34,9 +37,11 @@ system:
         dc: 10[Base] + 3[Level] + @abilities.con.mod[Con]
         description: Will negates
         type: will
+      sort: 100000
       uses:
         cost: '0'
-    - _id: mQFwMjn4oFVmAWeS
+    mQFwMjn4oFVmAWeS:
+      _id: mQFwMjn4oFVmAWeS
       activation:
         type: nonaction
         unchained:
@@ -49,6 +54,7 @@ system:
         dc: 10[Base] + 3[Level] + @abilities.con.mod[Con]
         description: Will negates
         type: will
+      sort: 200000
       uses:
         cost: '1'
   associations:

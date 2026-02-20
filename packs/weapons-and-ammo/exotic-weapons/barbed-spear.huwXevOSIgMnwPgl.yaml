@@ -7,7 +7,8 @@ img: icons/weapons/polearms/spear-simple-barbed.webp
 name: Barbed Spear
 system:
   actions:
-    - _id: 5q69sy6sx9scgg7y
+    5q69sy6sx9scgg7y:
+      _id: 5q69sy6sx9scgg7y
       ability:
         attack: _default
         critMult: 2
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Barbed Spear
   description:

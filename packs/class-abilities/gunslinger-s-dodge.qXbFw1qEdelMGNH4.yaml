@@ -7,12 +7,14 @@ name: Gunslinger's Dodge
 system:
   abilityType: ex
   actions:
-    - _id: uGRBMDP0zp08yMJL
+    uGRBMDP0zp08yMJL:
+      _id: uGRBMDP0zp08yMJL
       activation:
         type: immediate
         unchained:
           type: reaction
       name: Use
+      sort: 0
   associations:
     classes:
       - Gunslinger

@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Vestment of the Champion
 system:
   actions:
-    - _id: ggs7wp68fbsliuvr
+    ggs7wp68fbsliuvr:
+      _id: ggs7wp68fbsliuvr
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: armor or shield touched
   components:

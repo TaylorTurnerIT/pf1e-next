@@ -7,7 +7,8 @@ img: systems/pf1/icons/spells/link-blue-2.jpg
 name: Ear-Piercing Scream
 system:
   actions:
-    - _id: 2w44tqsq5fv6tn7d
+    2w44tqsq5fv6tn7d:
+      _id: 2w44tqsq5fv6tn7d
       actionType: spellsave
       activation:
         type: standard
@@ -28,6 +29,7 @@ system:
       save:
         description: Fortitude partial (see text)
         type: fort
+      sort: 0
       target:
         value: one creature
   components:

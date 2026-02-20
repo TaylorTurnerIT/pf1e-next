@@ -7,7 +7,8 @@ name: Fire of Belief
 system:
   abilityType: sp
   actions:
-    - _id: k8o5s1fwjtb13km5
+    k8o5s1fwjtb13km5:
+      _id: k8o5s1fwjtb13km5
       ability:
         attack: dex
         critMult: 2
@@ -29,6 +30,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: one creature
       touch: true

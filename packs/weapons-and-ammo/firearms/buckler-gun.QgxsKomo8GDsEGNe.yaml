@@ -7,7 +7,8 @@ img: icons/weapons/guns/gun-pistol-wood.webp
 name: Buckler Gun
 system:
   actions:
-    - _id: fh6d0il9h0jxc9k0
+    fh6d0il9h0jxc9k0:
+      _id: fh6d0il9h0jxc9k0
       ability:
         attack: _default
         critMult: 4
@@ -34,6 +35,7 @@ system:
         maxIncrements: 10
         units: ft
         value: '10'
+      sort: 0
   ammo:
     capacity: 2
     explode: 5

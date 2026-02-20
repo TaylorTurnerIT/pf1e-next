@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Sirocco
 system:
   actions:
-    - _id: n8sttd4vhvcf0ahy
+    n8sttd4vhvcf0ahy:
+      _id: n8sttd4vhvcf0ahy
       actionType: spellsave
       activation:
         type: standard
@@ -28,6 +29,7 @@ system:
       save:
         description: Fortitude partial, see text
         type: fort
+      sort: 0
   components:
     divineFocus: 2
     material: true

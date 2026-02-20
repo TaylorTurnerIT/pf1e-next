@@ -6,7 +6,8 @@ img: icons/magic/sonic/explosion-shock-wave-teal.webp
 name: Concussive Bomb
 system:
   actions:
-    - _id: 6XyXDplbKhpIAD7s
+    6XyXDplbKhpIAD7s:
+      _id: 6XyXDplbKhpIAD7s
       ability:
         attack: dex
         critMult: 2
@@ -45,9 +46,11 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex halves splash damage
         type: ref
+      sort: 0
       splash: true
       touch: true
-    - _id: zj99rkdAOyOpN1W6
+    zj99rkdAOyOpN1W6:
+      _id: zj99rkdAOyOpN1W6
       activation:
         type: nonaction
         unchained:
@@ -60,6 +63,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Fortitude negates
         type: fort
+      sort: 100000
       target:
         value: Creatures directly hit
       uses:

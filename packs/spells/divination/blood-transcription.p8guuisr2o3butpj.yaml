@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Blood Transcription
 system:
   actions:
-    - _id: nmhovtr6s4gverap
+    nmhovtr6s4gverap:
+      _id: nmhovtr6s4gverap
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: one dead spellcaster
   components:

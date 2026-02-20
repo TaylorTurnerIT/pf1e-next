@@ -7,13 +7,15 @@ name: Dominate Technology
 system:
   abilityType: sp
   actions:
-    - _id: eyk13qn556k27mi6
+    eyk13qn556k27mi6:
+      _id: eyk13qn556k27mi6
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
       name: Use
+      sort: 0
       target:
         value: one construct
   associations:

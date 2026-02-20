@@ -7,7 +7,8 @@ img: systems/pf1/icons/spells/lighting-sky-3.jpg
 name: Call Lightning Storm
 system:
   actions:
-    - _id: 2oyn057o4rt8r00d
+    2oyn057o4rt8r00d:
+      _id: 2oyn057o4rt8r00d
       actionType: spellsave
       activation:
         type: round
@@ -24,30 +25,9 @@ system:
       save:
         description: Reflex half
         type: ref
-    - _id: dU8uifVmmLJOTo0o
-      actionType: spellsave
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      damage:
-        parts:
-          - formula: 5d6
-            types:
-              - electric
-      duration:
-        units: inst
-      effect: One 5-foot-wide, 30-foot-long, vertical bolt of lightning
-      measureTemplate:
-        size: '5'
-        type: rect
-      name: Damage
-      range:
-        units: medium
-      save:
-        description: Reflex half
-        type: ref
-    - _id: QeKVLLe17azIKruk
+      sort: 0
+    QeKVLLe17azIKruk:
+      _id: QeKVLLe17azIKruk
       actionType: spellsave
       activation:
         type: nonaction
@@ -70,6 +50,32 @@ system:
       save:
         description: Reflex half
         type: ref
+      sort: 200000
+    dU8uifVmmLJOTo0o:
+      _id: dU8uifVmmLJOTo0o
+      actionType: spellsave
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      damage:
+        parts:
+          - formula: 5d6
+            types:
+              - electric
+      duration:
+        units: inst
+      effect: One 5-foot-wide, 30-foot-long, vertical bolt of lightning
+      measureTemplate:
+        size: '5'
+        type: rect
+      name: Damage
+      range:
+        units: medium
+      save:
+        description: Reflex half
+        type: ref
+      sort: 100000
   components:
     somatic: true
     verbal: true

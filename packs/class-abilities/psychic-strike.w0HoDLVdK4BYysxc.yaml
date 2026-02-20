@@ -7,7 +7,8 @@ name: Psychic Strike
 system:
   abilityType: su
   actions:
-    - _id: rk0ff7ecbn8qwkam
+    rk0ff7ecbn8qwkam:
+      _id: rk0ff7ecbn8qwkam
       actionType: spellsave
       activation:
         type: standard
@@ -29,6 +30,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   associations:

@@ -7,7 +7,8 @@ name: Hex of Lignification
 system:
   abilityType: su
   actions:
-    - _id: pn1mf2xs2mqmh3wb
+    pn1mf2xs2mqmh3wb:
+      _id: pn1mf2xs2mqmh3wb
       actionType: save
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.wis.mod
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: one creature
   associations:

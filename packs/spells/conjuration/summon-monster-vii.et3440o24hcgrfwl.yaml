@@ -7,7 +7,8 @@ img: icons/creatures/magical/humanoid-silhouette-glowing-pink.webp
 name: Summon Monster VII
 system:
   actions:
-    - _id: fdhw4zl70z7nffqq
+    fdhw4zl70z7nffqq:
+      _id: fdhw4zl70z7nffqq
       activation:
         type: round
         unchained:
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     divineFocus: 3
     focus: true

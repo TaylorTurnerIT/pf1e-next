@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Conversing Wind
 system:
   actions:
-    - _id: 950owe85kqpkncz1
+    950owe85kqpkncz1:
+      _id: 950owe85kqpkncz1
       activation:
         type: standard
         unchained:
@@ -26,6 +27,7 @@ system:
       range:
         units: mi
         value: '1'
+      sort: 0
   components:
     somatic: true
     verbal: true

@@ -7,12 +7,14 @@ name: Stunning Shot
 system:
   abilityType: ex
   actions:
-    - _id: m7b8vXeE08nQvsai
+    m7b8vXeE08nQvsai:
+      _id: m7b8vXeE08nQvsai
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Use
+      sort: 0
   associations:
     classes:
       - Gunslinger

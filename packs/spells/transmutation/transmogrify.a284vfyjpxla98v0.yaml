@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Transmogrify
 system:
   actions:
-    - _id: 955skpz0fmo8ixmj
+    955skpz0fmo8ixmj:
+      _id: 955skpz0fmo8ixmj
       actionType: spellsave
       activation:
         type: hour
@@ -22,6 +23,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: your eidolon
   components:

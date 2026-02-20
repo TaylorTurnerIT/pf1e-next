@@ -7,12 +7,14 @@ img: icons/equipment/neck/pendant-rough-gold-purple.webp
 name: Talisman of Arrow Protection, Greater
 system:
   actions:
-    - _id: BepxqQmPorhtGJ5a
+    BepxqQmPorhtGJ5a:
+      _id: BepxqQmPorhtGJ5a
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Use
+      sort: 0
   aura:
     school: abj
   cl: 3

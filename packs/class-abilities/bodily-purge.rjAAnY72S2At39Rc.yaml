@@ -7,7 +7,8 @@ name: Bodily Purge
 system:
   abilityType: su
   actions:
-    - _id: 0tfby17d8lppfid6
+    0tfby17d8lppfid6:
+      _id: 0tfby17d8lppfid6
       activation:
         type: standard
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

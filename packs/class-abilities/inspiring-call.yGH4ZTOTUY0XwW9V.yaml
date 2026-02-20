@@ -7,7 +7,8 @@ name: Inspiring Call
 system:
   abilityType: su
   actions:
-    - _id: yhwirzrtfzp4bw47
+    yhwirzrtfzp4bw47:
+      _id: yhwirzrtfzp4bw47
       activation:
         type: standard
         unchained:
@@ -17,6 +18,7 @@ system:
         units: round
         value: '1'
       name: Use
+      sort: 0
       target:
         value: allies that can see and hear you
   associations:

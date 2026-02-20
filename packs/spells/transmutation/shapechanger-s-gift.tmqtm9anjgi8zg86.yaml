@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Shapechanger's Gift
 system:
   actions:
-    - _id: 1q67i0pgxi3wajmz
+    1q67i0pgxi3wajmz:
+      _id: 1q67i0pgxi3wajmz
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Fortitude negates
         harmless: true
         type: fort
+      sort: 0
       target:
         value: willing living creature touched
   components:

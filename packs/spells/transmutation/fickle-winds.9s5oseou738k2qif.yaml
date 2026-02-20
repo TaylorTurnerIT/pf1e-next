@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Fickle Winds
 system:
   actions:
-    - _id: 2r1ood37r9ulb1o9
+    2r1ood37r9ulb1o9:
+      _id: 2r1ood37r9ulb1o9
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
         units: medium
       save:
         description: none (see text)
+      sort: 0
       target:
         value: >-
           one or more Medium creatures/level, no two of which can be more than

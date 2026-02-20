@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Steal Power
 system:
   actions:
-    - _id: f3fwiwe0riga8llo
+    f3fwiwe0riga8llo:
+      _id: f3fwiwe0riga8llo
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one mythic creature
   components:

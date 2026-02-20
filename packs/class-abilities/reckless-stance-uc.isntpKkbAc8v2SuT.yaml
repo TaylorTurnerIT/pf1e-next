@@ -7,22 +7,26 @@ name: Reckless Stance (UC)
 system:
   abilityType: ex
   actions:
-    - _id: s6u792jdwh1y0grt
+    s6u792jdwh1y0grt:
+      _id: s6u792jdwh1y0grt
       activation:
         type: move
         unchained:
           type: action
       img: systems/pf1/icons/feats/deafening-critical.jpg
       name: Activate
+      sort: 0
       uses:
         cost: '0'
-    - _id: yD0wOZYHHKi7VAJN
+    yD0wOZYHHKi7VAJN:
+      _id: yD0wOZYHHKi7VAJN
       activation:
         type: free
         unchained:
           type: free
       img: systems/pf1/icons/feats/deafening-critical.jpg
       name: End
+      sort: 100000
   associations:
     classes:
       - Barbarian (Unchained)

@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Make Lost
 system:
   actions:
-    - _id: wmrsb8p12ilqd7dy
+    wmrsb8p12ilqd7dy:
+      _id: wmrsb8p12ilqd7dy
       actionType: spellsave
       activation:
         type: round
@@ -25,6 +26,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature/level, no two of which can be more than 30 ft. apart
   components:

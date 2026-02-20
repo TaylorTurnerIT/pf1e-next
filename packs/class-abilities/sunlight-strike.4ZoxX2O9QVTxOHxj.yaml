@@ -7,7 +7,8 @@ name: Sunlight Strike
 system:
   abilityType: ex
   actions:
-    - _id: o0silxqd723elu5t
+    o0silxqd723elu5t:
+      _id: o0silxqd723elu5t
       activation:
         type: swift
         unchained:
@@ -16,6 +17,7 @@ system:
         units: round
         value: '1'
       name: Use
+      sort: 0
       target:
         value: adjacent target
   associations:

@@ -7,7 +7,8 @@ img: icons/magic/fire/projectile-smoke-swirl-red.webp
 name: Burning Arc
 system:
   actions:
-    - _id: k67rh2zjsplata2b
+    k67rh2zjsplata2b:
+      _id: k67rh2zjsplata2b
       actionType: spellsave
       activation:
         type: standard
@@ -36,6 +37,7 @@ system:
       save:
         description: Reflex half
         type: ref
+      sort: 0
       target:
         value: >-
           one primary target plus one additional target/3 levels  (each of which

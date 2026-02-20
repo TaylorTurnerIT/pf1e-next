@@ -7,13 +7,15 @@ name: Staggering Assault
 system:
   abilityType: ex
   actions:
-    - _id: pbpgdqswxoqo2ts7
+    pbpgdqswxoqo2ts7:
+      _id: pbpgdqswxoqo2ts7
       activation:
         type: full
         unchained:
           cost: 3
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Cavalier

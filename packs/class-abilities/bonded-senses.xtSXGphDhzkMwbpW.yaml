@@ -7,7 +7,8 @@ name: Bonded Senses
 system:
   abilityType: su
   actions:
-    - _id: j5migi6sn4qnccy0
+    j5migi6sn4qnccy0:
+      _id: j5migi6sn4qnccy0
       activation:
         type: standard
         unchained:
@@ -17,6 +18,7 @@ system:
         units: round
         value: '1'
       name: Use
+      sort: 0
   associations:
     classes:
       - Spiritualist

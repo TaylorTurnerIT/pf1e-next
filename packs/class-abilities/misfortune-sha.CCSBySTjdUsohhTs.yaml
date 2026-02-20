@@ -7,7 +7,8 @@ name: Misfortune (SHA)
 system:
   abilityType: su
   actions:
-    - _id: ztzrxny6ng876dbn
+    ztzrxny6ng876dbn:
+      _id: ztzrxny6ng876dbn
       actionType: save
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         dc: 10 + floor(@class.unlevel /2) + @abilities.wis.mod
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   associations:

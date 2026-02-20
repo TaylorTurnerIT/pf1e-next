@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Cleansing Fire
 system:
   actions:
-    - _id: diguc4ovqgek10za
+    diguc4ovqgek10za:
+      _id: diguc4ovqgek10za
       activation:
         type: standard
         unchained:
@@ -24,6 +25,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
   components:
     divineFocus: 1
     somatic: true

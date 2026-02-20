@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Compulsive Liar
 system:
   actions:
-    - _id: lilf7fzc3qog06lo
+    lilf7fzc3qog06lo:
+      _id: lilf7fzc3qog06lo
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: creature touched
   components:

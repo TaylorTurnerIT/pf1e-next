@@ -7,7 +7,8 @@ img: icons/weapons/guns/gun-wood.webp
 name: Warhammer Musket
 system:
   actions:
-    - _id: y3ra25augdovtzjt
+    y3ra25augdovtzjt:
+      _id: y3ra25augdovtzjt
       ability:
         attack: _default
         critMult: 4
@@ -34,6 +35,7 @@ system:
         maxIncrements: 10
         units: ft
         value: '30'
+      sort: 0
   ammo:
     capacity: 1
     explode: 5

@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Spike Stones
 system:
   actions:
-    - _id: hj808fqhgnw1pa7m
+    hj808fqhgnw1pa7m:
+      _id: hj808fqhgnw1pa7m
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
       save:
         description: Reflex partial
         type: ref
+      sort: 0
   components:
     divineFocus: 1
     somatic: true

@@ -8,7 +8,8 @@ name: Children of the Night
 system:
   abilityType: su
   actions:
-    - _id: ETw2FetaFz2UIYTj
+    ETw2FetaFz2UIYTj:
+      _id: ETw2FetaFz2UIYTj
       activation:
         type: standard
         unchained:
@@ -21,6 +22,7 @@ system:
       notes:
         footer:
           - creatures arrive in [[2d6]] rounds.
+      sort: 0
   description:
     value: >-
       <p>Once per day, a vampire can call forth 1d6+1 rat swarms, 1d4+1 bat

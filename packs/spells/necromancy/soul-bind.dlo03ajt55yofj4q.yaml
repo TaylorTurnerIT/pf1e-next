@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Soul Bind
 system:
   actions:
-    - _id: 5pl4r36gejfaqpwg
+    5pl4r36gejfaqpwg:
+      _id: 5pl4r36gejfaqpwg
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: corpse
   components:

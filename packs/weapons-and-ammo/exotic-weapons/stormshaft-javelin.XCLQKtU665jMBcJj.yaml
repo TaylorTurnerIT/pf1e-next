@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/javelin.PNG
 name: Stormshaft Javelin
 system:
   actions:
-    - _id: fpx7n21o92omz4c5
+    fpx7n21o92omz4c5:
+      _id: fpx7n21o92omz4c5
       ability:
         attack: _default
         critMult: 2
@@ -31,6 +32,7 @@ system:
         maxIncrements: 5
         units: ft
         value: '30'
+      sort: 0
   baseTypes:
     - Stormshaft Javelin
   description:

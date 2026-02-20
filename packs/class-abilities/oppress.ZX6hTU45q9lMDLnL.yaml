@@ -7,7 +7,8 @@ name: Oppress
 system:
   abilityType: sp
   actions:
-    - _id: ZgPYBFAVfhHg8yLO
+    ZgPYBFAVfhHg8yLO:
+      _id: ZgPYBFAVfhHg8yLO
       activation:
         type: swift
         unchained:
@@ -15,6 +16,7 @@ system:
       name: Detect chaotic alignment
       range:
         units: melee
+      sort: 0
       target:
         value: Creature hit with favored weapon of your hellknight order.
   associations:

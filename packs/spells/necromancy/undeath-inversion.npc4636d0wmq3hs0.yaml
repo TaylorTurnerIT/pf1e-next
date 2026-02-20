@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Undeath Inversion
 system:
   actions:
-    - _id: qwjbz1jna09lm0pf
+    qwjbz1jna09lm0pf:
+      _id: qwjbz1jna09lm0pf
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates; see text
         type: will
+      sort: 0
       target:
         value: one undead creature
   components:

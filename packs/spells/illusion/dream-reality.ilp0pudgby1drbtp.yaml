@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Dream Reality
 system:
   actions:
-    - _id: vyk3uqw3ouc0ozdw
+    vyk3uqw3ouc0ozdw:
+      _id: vyk3uqw3ouc0ozdw
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will disbelief
         type: will
+      sort: 0
       target:
         value: one creature
   components:

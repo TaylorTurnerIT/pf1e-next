@@ -7,7 +7,8 @@ img: icons/magic/control/debuff-energy-hold-levitate-blue-yellow.webp
 name: Levitate
 system:
   actions:
-    - _id: p0wv3qft8ub5e6sn
+    p0wv3qft8ub5e6sn:
+      _id: p0wv3qft8ub5e6sn
       activation:
         type: standard
         unchained:
@@ -19,12 +20,11 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: >-
           you or one willing creature or one object (total weight up to 100
           lbs./level)
-      targets:
-        limit: '1'
   components:
     focus: true
     somatic: true

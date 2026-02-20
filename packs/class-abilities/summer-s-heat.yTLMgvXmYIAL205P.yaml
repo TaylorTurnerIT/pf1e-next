@@ -7,7 +7,8 @@ name: Summer's Heat
 system:
   abilityType: su
   actions:
-    - _id: kwjdkceys1u9dqdg
+    kwjdkceys1u9dqdg:
+      _id: kwjdkceys1u9dqdg
       actionType: save
       activation:
         type: standard
@@ -30,6 +31,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Fortitude halves damage and negates fatigue
         type: fort
+      sort: 0
       target:
         value: one creature
   associations:

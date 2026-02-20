@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Dream Shield
 system:
   actions:
-    - _id: 5w6ay6iwfrgnuqbq
+    5w6ay6iwfrgnuqbq:
+      _id: 5w6ay6iwfrgnuqbq
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature touched
   components:

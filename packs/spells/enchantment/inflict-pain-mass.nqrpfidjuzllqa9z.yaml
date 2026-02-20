@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Inflict Pain, Mass
 system:
   actions:
-    - _id: no3t39nw0wifs3dm
+    no3t39nw0wifs3dm:
+      _id: no3t39nw0wifs3dm
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will partial; see text
         type: will
+      sort: 0
       target:
         value: one creature/level, no two of which can be more than 30 ft. apart.
   components:

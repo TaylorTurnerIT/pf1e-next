@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Weapons Against Evil
 system:
   actions:
-    - _id: bggl7r2puep299xa
+    bggl7r2puep299xa:
+      _id: bggl7r2puep299xa
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Fortitude negates (object)
         harmless: true
         type: fort
+      sort: 0
       target:
         value: one weapon/level, no two of which can be more than 20 ft. apart
   components:

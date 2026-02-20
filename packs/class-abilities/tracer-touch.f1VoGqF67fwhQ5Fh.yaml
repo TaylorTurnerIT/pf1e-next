@@ -7,7 +7,8 @@ name: Tracer Touch
 system:
   abilityType: sp
   actions:
-    - _id: z66jtlewygjg9qds
+    z66jtlewygjg9qds:
+      _id: z66jtlewygjg9qds
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature or object touched
   associations:

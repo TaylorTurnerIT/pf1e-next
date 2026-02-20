@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/sling-staff.png
 name: Halfling Sling Staff
 system:
   actions:
-    - _id: b9hja4xi59mv7qo2
+    b9hja4xi59mv7qo2:
+      _id: b9hja4xi59mv7qo2
       ability:
         attack: _default
         critMult: 3
@@ -33,6 +34,7 @@ system:
         maxIncrements: 5
         units: ft
         value: '80'
+      sort: 0
   ammo:
     type: slingBullet
   baseTypes:

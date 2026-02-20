@@ -7,7 +7,8 @@ name: Forgotten Presence
 system:
   abilityType: sp
   actions:
-    - _id: vj0bh0t2khqnkmqu
+    vj0bh0t2khqnkmqu:
+      _id: vj0bh0t2khqnkmqu
       actionType: save
       activation:
         type: immediate
@@ -20,6 +21,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   associations:

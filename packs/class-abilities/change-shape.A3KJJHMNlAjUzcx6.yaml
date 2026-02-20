@@ -7,7 +7,8 @@ name: Change Shape
 system:
   abilityType: sp
   actions:
-    - _id: 0wpb0jk6uzrh841j
+    0wpb0jk6uzrh841j:
+      _id: 0wpb0jk6uzrh841j
       activation:
         type: standard
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: Self
   associations:

@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Bereave
 system:
   actions:
-    - _id: vksitjygd1cd4uoh
+    vksitjygd1cd4uoh:
+      _id: vksitjygd1cd4uoh
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: all creatures in a 15-ft.-radius burst
   components:

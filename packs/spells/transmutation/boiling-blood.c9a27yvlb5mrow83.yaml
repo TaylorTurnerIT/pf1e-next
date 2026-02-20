@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Boiling Blood
 system:
   actions:
-    - _id: 4xkse08boq6mq6of
+    4xkse08boq6mq6of:
+      _id: 4xkse08boq6mq6of
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
       save:
         description: Fortitude negates (see text)
         type: fort
+      sort: 0
       target:
         value: >-
           one creature per three levels, no two of which may be more than 30 ft.

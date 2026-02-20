@@ -7,12 +7,14 @@ name: Will of the Dead
 system:
   abilityType: su
   actions:
-    - _id: jpj5k5osyfrk18qk
+    jpj5k5osyfrk18qk:
+      _id: jpj5k5osyfrk18qk
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
       uses:
         cost: '2'
   associations:

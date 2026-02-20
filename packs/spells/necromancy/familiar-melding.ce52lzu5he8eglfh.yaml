@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Familiar Melding
 system:
   actions:
-    - _id: 00gko78lurevsmv3
+    00gko78lurevsmv3:
+      _id: 00gko78lurevsmv3
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: your familiar
   components:

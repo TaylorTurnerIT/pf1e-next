@@ -7,12 +7,14 @@ img: icons/skills/trades/security-locksmith-key-gray.webp
 name: E-pick (prismatic)
 system:
   actions:
-    - _id: 88mki7r72nat2lo7
+    88mki7r72nat2lo7:
+      _id: 88mki7r72nat2lo7
       activation:
         type: move
         unchained:
           type: action
       name: Use
+      sort: 0
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>

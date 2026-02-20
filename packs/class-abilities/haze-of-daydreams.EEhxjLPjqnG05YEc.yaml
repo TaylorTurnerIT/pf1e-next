@@ -7,7 +7,8 @@ name: Haze of Daydreams
 system:
   abilityType: su
   actions:
-    - _id: qu2ihjagzrchhsi0
+    qu2ihjagzrchhsi0:
+      _id: qu2ihjagzrchhsi0
       activation:
         type: swift
         unchained:
@@ -19,6 +20,7 @@ system:
       range:
         units: ft
         value: '15'
+      sort: 0
       target:
         value: self
   associations:

@@ -7,7 +7,8 @@ img: icons/magic/water/orb-ice-glow.webp
 name: Polar Midnight
 system:
   actions:
-    - _id: nx41fber99vqdvfd
+    nx41fber99vqdvfd:
+      _id: nx41fber99vqdvfd
       actionType: spellsave
       activation:
         type: standard
@@ -36,6 +37,7 @@ system:
       save:
         description: Fortitude partial
         type: fort
+      sort: 0
   components:
     somatic: true
     verbal: true

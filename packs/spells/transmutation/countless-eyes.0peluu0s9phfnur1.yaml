@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Countless Eyes
 system:
   actions:
-    - _id: r7xegdb5s5xmv7mk
+    r7xegdb5s5xmv7mk:
+      _id: r7xegdb5s5xmv7mk
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature touched
   components:

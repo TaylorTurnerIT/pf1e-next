@@ -7,12 +7,14 @@ name: Transfer Fear
 system:
   abilityType: su
   actions:
-    - _id: 9386sysxuwgch4b8
+    9386sysxuwgch4b8:
+      _id: 9386sysxuwgch4b8
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Psychic

@@ -7,7 +7,8 @@ img: icons/magic/light/orbs-smoke-pink.webp
 name: Glitterdust
 system:
   actions:
-    - _id: 8usn2c2p0ymmcc8y
+    8usn2c2p0ymmcc8y:
+      _id: 8usn2c2p0ymmcc8y
       actionType: spellsave
       activation:
         type: standard
@@ -28,6 +29,7 @@ system:
       save:
         description: Will negates (blinding only)
         type: will
+      sort: 0
   components:
     material: true
     somatic: true

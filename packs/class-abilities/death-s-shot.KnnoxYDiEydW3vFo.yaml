@@ -7,12 +7,14 @@ name: Death's Shot
 system:
   abilityType: ex
   actions:
-    - _id: 3FG6M1jJ23g9U2ez
+    3FG6M1jJ23g9U2ez:
+      _id: 3FG6M1jJ23g9U2ez
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Use
+      sort: 0
   associations:
     classes:
       - Gunslinger

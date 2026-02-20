@@ -7,12 +7,14 @@ name: Honeyed Words
 system:
   abilityType: ex
   actions:
-    - _id: rgb9ruqthago3qlo
+    rgb9ruqthago3qlo:
+      _id: rgb9ruqthago3qlo
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Rogue

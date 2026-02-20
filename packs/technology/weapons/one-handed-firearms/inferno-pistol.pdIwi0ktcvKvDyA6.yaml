@@ -7,7 +7,8 @@ img: icons/weapons/guns/gun-purple.webp
 name: Inferno pistol
 system:
   actions:
-    - _id: bx5vlyaszce1whbs
+    bx5vlyaszce1whbs:
+      _id: bx5vlyaszce1whbs
       ability:
         attack: _default
         critMult: 2
@@ -29,6 +30,7 @@ system:
         maxIncrements: 10
         units: ft
         value: '30'
+      sort: 0
       touch: true
   baseTypes:
     - Inferno pistol

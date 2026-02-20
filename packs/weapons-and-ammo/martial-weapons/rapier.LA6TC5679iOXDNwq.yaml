@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/rapier.PNG
 name: Rapier
 system:
   actions:
-    - _id: 0d81rmzzhwlf6sfo
+    0d81rmzzhwlf6sfo:
+      _id: 0d81rmzzhwlf6sfo
       ability:
         attack: _default
         critMult: 2
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Rapier
   description:

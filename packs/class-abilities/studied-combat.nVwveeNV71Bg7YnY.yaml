@@ -7,7 +7,8 @@ name: Studied Combat
 system:
   abilityType: ex
   actions:
-    - _id: lb2hotzlp39lt0d3
+    lb2hotzlp39lt0d3:
+      _id: lb2hotzlp39lt0d3
       activation:
         type: move
         unchained:
@@ -16,6 +17,7 @@ system:
         units: round
         value: max(1, @abilities.int.mod)
       name: Use
+      sort: 0
   associations:
     classes:
       - Investigator

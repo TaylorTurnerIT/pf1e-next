@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Object Reading
 system:
   actions:
-    - _id: qsqjo5q3vfmk0ksp
+    qsqjo5q3vfmk0ksp:
+      _id: qsqjo5q3vfmk0ksp
       activation:
         type: standard
         unchained:
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: one touched object
   components:

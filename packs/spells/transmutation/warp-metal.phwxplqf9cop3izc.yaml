@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Warp Metal
 system:
   actions:
-    - _id: k51x9cj2p1cr5vjj
+    k51x9cj2p1cr5vjj:
+      _id: k51x9cj2p1cr5vjj
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Will negates (object)
         type: will
+      sort: 0
       target:
         value: 1 Small wooden object/level, all within a 20-ft. radius; see text
   components:

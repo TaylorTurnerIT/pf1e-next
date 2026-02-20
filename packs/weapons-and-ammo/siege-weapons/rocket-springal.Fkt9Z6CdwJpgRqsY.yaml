@@ -7,7 +7,8 @@ img: icons/weapons/artillery/ballista-wood-green.webp
 name: Rocket Springal
 system:
   actions:
-    - _id: lfkecaegacskwao3
+    lfkecaegacskwao3:
+      _id: lfkecaegacskwao3
       ability:
         attack: _default
         critMult: 4
@@ -39,6 +40,7 @@ system:
         minValue: '50'
         units: ft
         value: '100'
+      sort: 0
   ammo:
     explode: 20
     misfire: 1

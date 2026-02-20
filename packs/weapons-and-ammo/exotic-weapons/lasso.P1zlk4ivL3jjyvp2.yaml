@@ -7,7 +7,23 @@ img: systems/pf1/icons/items/weapons/lasso.png
 name: Lasso
 system:
   actions:
-    - _id: hag0ii35yc9dsb3g
+    dAAvLgehwJqWe6Q1:
+      _id: dAAvLgehwJqWe6Q1
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: inst
+      name: Untie knot
+      range:
+        units: touch
+      sort: 100000
+      uses:
+        cost: '-1'
+    hag0ii35yc9dsb3g:
+      _id: hag0ii35yc9dsb3g
       ability:
         attack: _default
         critMult: 2
@@ -24,20 +40,8 @@ system:
         maxIncrements: 5
         units: ft
         value: '10'
+      sort: 0
       touch: true
-    - _id: dAAvLgehwJqWe6Q1
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      duration:
-        units: inst
-      name: Untie knot
-      range:
-        units: touch
-      uses:
-        cost: '-1'
   baseTypes:
     - Lasso
   description:

@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Oneiric Horror, Greater
 system:
   actions:
-    - _id: 39hok62msz896xpr
+    39hok62msz896xpr:
+      _id: 39hok62msz896xpr
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates, Fortitude negates, see text
         type: fort
+      sort: 0
       target:
         value: one living creature
   components:

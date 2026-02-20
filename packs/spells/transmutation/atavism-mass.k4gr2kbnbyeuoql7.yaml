@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Atavism, Mass
 system:
   actions:
-    - _id: fg05m0zidrn6bk4d
+    fg05m0zidrn6bk4d:
+      _id: fg05m0zidrn6bk4d
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: one animal/level, no two of which can be more than 30 ft. apart
   components:

@@ -7,7 +7,8 @@ name: Charm
 system:
   abilityType: su
   actions:
-    - _id: ixwtzluvjroy0kj6
+    ixwtzluvjroy0kj6:
+      _id: ixwtzluvjroy0kj6
       activation:
         type: standard
         unchained:
@@ -24,6 +25,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one animal or humanoid
   associations:

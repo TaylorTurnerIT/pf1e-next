@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-change-green.webp
 name: Hold Person, Mass
 system:
   actions:
-    - _id: ff8332gd8acq8t6l
+    ff8332gd8acq8t6l:
+      _id: ff8332gd8acq8t6l
       actionType: spellsave
       activation:
         type: standard
@@ -17,15 +18,13 @@ system:
       duration:
         units: spec
         value: 1 round/level; see text
-      measureTemplate:
-        size: '15'
-        type: circle
       name: Use
       range:
         units: medium
       save:
         description: Will negates; see text
         type: will
+      sort: 0
       target:
         value: >-
           one or more humanoid creatures, no two of which can be more than 30

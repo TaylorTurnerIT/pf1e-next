@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Mark of Blood
 system:
   actions:
-    - _id: 794iy2pwnzoi3b6o
+    794iy2pwnzoi3b6o:
+      _id: 794iy2pwnzoi3b6o
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one weapon touched
   components:

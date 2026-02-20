@@ -7,7 +7,18 @@ name: Mutagen
 system:
   abilityType: su
   actions:
-    - _id: P9tmWMNjLZV9UqGN
+    IKt8O7nVpiqd9TRD:
+      _id: IKt8O7nVpiqd9TRD
+      activation:
+        type: hour
+        unchained:
+          type: hour
+      name: Brew
+      sort: 100000
+      uses:
+        cost: '-1'
+    P9tmWMNjLZV9UqGN:
+      _id: P9tmWMNjLZV9UqGN
       activation:
         type: standard
         unchained:
@@ -23,14 +34,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Fortitude negates
         type: fort
-    - _id: IKt8O7nVpiqd9TRD
-      activation:
-        type: hour
-        unchained:
-          type: hour
-      name: Brew
-      uses:
-        cost: '-1'
+      sort: 0
   associations:
     classes:
       - Alchemist

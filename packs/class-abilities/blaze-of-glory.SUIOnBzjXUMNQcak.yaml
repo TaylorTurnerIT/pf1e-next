@@ -6,7 +6,8 @@ img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Blaze of Glory
 system:
   actions:
-    - _id: wiech7ej3mbvyg5m
+    wiech7ej3mbvyg5m:
+      _id: wiech7ej3mbvyg5m
       activation:
         type: standard
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

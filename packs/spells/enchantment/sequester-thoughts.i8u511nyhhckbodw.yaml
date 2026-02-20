@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Sequester Thoughts
 system:
   actions:
-    - _id: ok51faw4rfaszlvm
+    ok51faw4rfaszlvm:
+      _id: ok51faw4rfaszlvm
       activation:
         cost: 10
         type: minute
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: one willing creature
   components:

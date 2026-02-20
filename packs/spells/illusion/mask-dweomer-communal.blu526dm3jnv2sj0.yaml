@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Mask Dweomer, Communal
 system:
   actions:
-    - _id: pdln97luqs58nxge
+    pdln97luqs58nxge:
+      _id: pdln97luqs58nxge
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
         units: touch
       save:
         description: none; see text
+      sort: 0
       target:
         value: creatures or objects touched
   components:

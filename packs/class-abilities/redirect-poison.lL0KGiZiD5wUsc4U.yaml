@@ -7,12 +7,14 @@ name: Redirect Poison
 system:
   abilityType: ex
   actions:
-    - _id: 3ywalma2giwbo0in
+    3ywalma2giwbo0in:
+      _id: 3ywalma2giwbo0in
       activation:
         type: immediate
         unchained:
           type: reaction
       name: Use
+      sort: 0
   associations:
     classes:
       - Slayer

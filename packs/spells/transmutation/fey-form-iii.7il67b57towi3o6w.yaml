@@ -7,7 +7,8 @@ img: icons/creatures/magical/fae-fairy-winged-glowing-green.webp
 name: Fey Form III
 system:
   actions:
-    - _id: dyvqmf7dbh8iukwb
+    dyvqmf7dbh8iukwb:
+      _id: dyvqmf7dbh8iukwb
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Grace
 system:
   actions:
-    - _id: mv9lysue6h8j00sb
+    mv9lysue6h8j00sb:
+      _id: mv9lysue6h8j00sb
       activation:
         type: swift
         unchained:
@@ -17,6 +18,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

@@ -8,7 +8,16 @@ name: Squirming Embrace
 system:
   abilityType: ex
   actions:
-    - _id: qTJREbM29XBe4E3x
+    ESWDotXmK8PQ571y:
+      _id: ESWDotXmK8PQ571y
+      activation:
+        type: free
+        unchained:
+          type: free
+      name: Dismiss
+      sort: 100000
+    qTJREbM29XBe4E3x:
+      _id: qTJREbM29XBe4E3x
       ability:
         damage: str
         damageMult: 1.5
@@ -27,12 +36,7 @@ system:
         dc: 10 + floor(@attributes.hd.total) + @abilities.con.mod
         description: Fortitude negates; see text
         type: fort
-    - _id: ESWDotXmK8PQ571y
-      activation:
-        type: free
-        unchained:
-          type: free
-      name: Dismiss
+      sort: 0
   description:
     value: >-
       <p>If a worm that walks grapples a foe, as a swift action, it can cause a

@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Allfood
 system:
   actions:
-    - _id: 2h747ho4ycwwjtog
+    2h747ho4ycwwjtog:
+      _id: 2h747ho4ycwwjtog
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Will negates (object)
         type: will
+      sort: 0
       target:
         value: object touched, weighing up to 5 lbs./level
   components:

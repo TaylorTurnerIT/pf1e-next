@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Alluring Light
 system:
   actions:
-    - _id: 02go3nlv62r3qr02
+    02go3nlv62r3qr02:
+      _id: 02go3nlv62r3qr02
       actionType: spellsave
       activation:
         type: standard
@@ -31,6 +32,7 @@ system:
       save:
         description: Will negates (see text)
         type: will
+      sort: 0
   components:
     somatic: true
     verbal: true

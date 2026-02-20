@@ -7,7 +7,8 @@ img: icons/magic/lightning/claws-unarmed-strike-teal.webp
 name: Shocking Grasp
 system:
   actions:
-    - _id: leo1kqmkzelocqq4
+    leo1kqmkzelocqq4:
+      _id: leo1kqmkzelocqq4
       ability:
         attack: str
         critMult: 2
@@ -28,10 +29,9 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature or object touched
-      targets:
-        limit: '1'
       touch: true
   components:
     somatic: true

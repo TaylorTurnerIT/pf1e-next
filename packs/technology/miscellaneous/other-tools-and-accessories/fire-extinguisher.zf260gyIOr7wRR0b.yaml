@@ -7,7 +7,8 @@ img: systems/pf1/icons/skills/ice_09.jpg
 name: Fire extinguisher
 system:
   actions:
-    - _id: EEgZrDeZVOBlDgD6
+    EEgZrDeZVOBlDgD6:
+      _id: EEgZrDeZVOBlDgD6
       activation:
         type: standard
         unchained:
@@ -36,6 +37,7 @@ system:
         dc: '15'
         description: Reflex halves
         type: ref
+      sort: 0
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>

@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Infuse Robot
 system:
   actions:
-    - _id: f6svum8mf6r6fl5c
+    f6svum8mf6r6fl5c:
+      _id: f6svum8mf6r6fl5c
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one robot
   components:

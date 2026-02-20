@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Sanctify Armor
 system:
   actions:
-    - _id: 6gdebhy1tupuphd1
+    6gdebhy1tupuphd1:
+      _id: 6gdebhy1tupuphd1
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates (object)
         harmless: true
         type: will
+      sort: 0
       target:
         value: armor touched
   components:

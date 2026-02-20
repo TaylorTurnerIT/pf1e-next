@@ -7,7 +7,8 @@ name: Vanishing Trick
 system:
   abilityType: su
   actions:
-    - _id: 3v98ic1sa3wukpqe
+    3v98ic1sa3wukpqe:
+      _id: 3v98ic1sa3wukpqe
       activation:
         type: swift
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

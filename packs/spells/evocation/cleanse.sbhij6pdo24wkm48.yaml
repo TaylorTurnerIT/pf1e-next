@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Cleanse
 system:
   actions:
-    - _id: ys9g9syogi9oaffl
+    ys9g9syogi9oaffl:
+      _id: ys9g9syogi9oaffl
       activation:
         type: standard
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

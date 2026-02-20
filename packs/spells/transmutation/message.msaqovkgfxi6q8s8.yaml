@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Message
 system:
   actions:
-    - _id: qrfjoj5amgspmwjp
+    qrfjoj5amgspmwjp:
+      _id: qrfjoj5amgspmwjp
       activation:
         type: standard
         unchained:
@@ -19,10 +20,9 @@ system:
       name: Use
       range:
         units: medium
+      sort: 0
       target:
         value: one creature/level
-      targets:
-        limit: '@cl'
   components:
     focus: true
     somatic: true

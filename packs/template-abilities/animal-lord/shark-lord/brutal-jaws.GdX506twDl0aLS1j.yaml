@@ -8,12 +8,14 @@ name: Brutal Jaws
 system:
   abilityType: ex
   actions:
-    - _id: 6mMsiUKW2ytHkq82
+    6mMsiUKW2ytHkq82:
+      _id: 6mMsiUKW2ytHkq82
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Use
+      sort: 0
   description:
     value: <p>A shark lord's bite attack causes @Condition[bleed] (1d6).</p>
   sources:

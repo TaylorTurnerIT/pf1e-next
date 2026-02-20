@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Gusting Sphere
 system:
   actions:
-    - _id: ft6duaa6mjgr7th8
+    ft6duaa6mjgr7th8:
+      _id: ft6duaa6mjgr7th8
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Fortitude negates (object) or Reflex negates; see text
         type: ref
+      sort: 0
   components:
     somatic: true
     verbal: true

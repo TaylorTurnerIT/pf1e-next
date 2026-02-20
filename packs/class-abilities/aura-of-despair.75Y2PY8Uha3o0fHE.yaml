@@ -7,7 +7,8 @@ name: Aura of Despair
 system:
   abilityType: su
   actions:
-    - _id: gjirq0jlenci26eu
+    gjirq0jlenci26eu:
+      _id: gjirq0jlenci26eu
       activation:
         type: free
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: seeText
+      sort: 0
   associations:
     classes:
       - Wizard

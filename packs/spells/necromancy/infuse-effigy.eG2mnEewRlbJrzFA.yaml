@@ -7,7 +7,8 @@ img: icons/magic/control/voodoo-doll-pain-damage-purple.webp
 name: Infuse Effigy
 system:
   actions:
-    - _id: 5WwpelQNcByOKtbf
+    5WwpelQNcByOKtbf:
+      _id: 5WwpelQNcByOKtbf
       ability:
         attack: str
         critMult: 2
@@ -27,6 +28,7 @@ system:
       save:
         description: Will partial
         type: will
+      sort: 0
       target:
         value: touched effigy
       touch: true

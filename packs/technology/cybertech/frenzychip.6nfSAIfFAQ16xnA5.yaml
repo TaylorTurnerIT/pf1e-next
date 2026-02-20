@@ -7,7 +7,8 @@ img: icons/commodities/tech/metal-panel.webp
 name: Frenzychip
 system:
   actions:
-    - _id: 8hpi5poip4x7sdai
+    8hpi5poip4x7sdai:
+      _id: 8hpi5poip4x7sdai
       activation:
         type: swift
         unchained:
@@ -16,6 +17,7 @@ system:
         units: round
         value: '1'
       name: Activate
+      sort: 0
   description:
     value: >-
       <p>A frenzychip is installed into a creature's brain. Successful

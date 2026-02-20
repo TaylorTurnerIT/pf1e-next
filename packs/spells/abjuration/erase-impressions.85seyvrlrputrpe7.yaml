@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Erase Impressions
 system:
   actions:
-    - _id: 6fo8l8piyg3aotpe
+    6fo8l8piyg3aotpe:
+      _id: 6fo8l8piyg3aotpe
       actionType: spellsave
       activation:
         type: round
@@ -22,6 +23,7 @@ system:
       save:
         description: Will negates (object)
         type: will
+      sort: 0
       target:
         value: object touched
   components:

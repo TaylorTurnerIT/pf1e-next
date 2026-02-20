@@ -7,7 +7,8 @@ name: Water's Fury
 system:
   abilityType: sp
   actions:
-    - _id: igxcbdi6vaker3im
+    igxcbdi6vaker3im:
+      _id: igxcbdi6vaker3im
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
       range:
         units: spec
         value: 60-ft. line
+      sort: 0
       target:
         value: one creature
   associations:

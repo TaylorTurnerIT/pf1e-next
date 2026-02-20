@@ -7,7 +7,8 @@ img: icons/magic/lightning/orb-ball-blue.webp
 name: Ball Lightning
 system:
   actions:
-    - _id: 12v1htor6kwyzvb7
+    12v1htor6kwyzvb7:
+      _id: 12v1htor6kwyzvb7
       ability:
         critMult: 2
         critRange: 20
@@ -37,19 +38,9 @@ system:
       save:
         description: Reflex negates
         type: ref
-    - _id: QUBwmVW9XKhg2HJC
-      activation:
-        type: move
-        unchained:
-          type: action
-      name: Move Globes
-      range:
-        units: ft
-        value: '20'
-      uses:
-        cost: '0'
-        spellPointCost: '0'
-    - _id: 1UT7OWfYPIuuWTAX
+      sort: 0
+    1UT7OWfYPIuuWTAX:
+      _id: 1UT7OWfYPIuuWTAX
       actionType: spellsave
       activation:
         type: nonaction
@@ -64,6 +55,21 @@ system:
       save:
         description: Reflex half
         type: ref
+      sort: 200000
+      uses:
+        cost: '0'
+        spellPointCost: '0'
+    QUBwmVW9XKhg2HJC:
+      _id: QUBwmVW9XKhg2HJC
+      activation:
+        type: move
+        unchained:
+          type: action
+      name: Move Globes
+      range:
+        units: ft
+        value: '20'
+      sort: 100000
       uses:
         cost: '0'
         spellPointCost: '0'

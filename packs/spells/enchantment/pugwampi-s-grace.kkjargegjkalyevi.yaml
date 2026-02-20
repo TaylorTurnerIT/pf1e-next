@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Pugwampi's Grace
 system:
   actions:
-    - _id: mo4ne9pi5r80z02f
+    mo4ne9pi5r80z02f:
+      _id: mo4ne9pi5r80z02f
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature (see below)
   components:

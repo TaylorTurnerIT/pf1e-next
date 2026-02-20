@@ -7,12 +7,14 @@ name: Honorable Stand
 system:
   abilityType: ex
   actions:
-    - _id: ny6gdwsorf3vrw5m
+    ny6gdwsorf3vrw5m:
+      _id: ny6gdwsorf3vrw5m
       activation:
         type: swift
         unchained:
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Samurai

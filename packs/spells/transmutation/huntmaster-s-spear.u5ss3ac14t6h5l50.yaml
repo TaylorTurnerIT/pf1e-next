@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Huntmaster's Spear
 system:
   actions:
-    - _id: e8vdp19o2jdrmrfr
+    e8vdp19o2jdrmrfr:
+      _id: e8vdp19o2jdrmrfr
       actionType: spellsave
       activation:
         cost: 10
@@ -25,6 +26,7 @@ system:
         description: Will negates (object)
         harmless: true
         type: will
+      sort: 0
       target:
         value: nonmagical spear touched
   components:

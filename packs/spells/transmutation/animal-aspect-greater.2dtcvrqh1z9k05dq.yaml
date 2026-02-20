@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Animal Aspect, Greater
 system:
   actions:
-    - _id: fbk87qr4w2dwb3y7
+    fbk87qr4w2dwb3y7:
+      _id: fbk87qr4w2dwb3y7
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

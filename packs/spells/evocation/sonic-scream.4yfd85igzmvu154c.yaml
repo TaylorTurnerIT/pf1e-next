@@ -7,7 +7,8 @@ img: icons/magic/sonic/scream-wail-shout-teal.webp
 name: Sonic Scream
 system:
   actions:
-    - _id: tjvpv927ipr6edbg
+    tjvpv927ipr6edbg:
+      _id: tjvpv927ipr6edbg
       actionType: spellsave
       activation:
         type: standard
@@ -32,6 +33,7 @@ system:
       save:
         description: Reflex half (see text)
         type: ref
+      sort: 0
   components:
     somatic: true
     verbal: true

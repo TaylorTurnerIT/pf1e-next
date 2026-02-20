@@ -7,7 +7,8 @@ img: icons/creatures/abilities/mouth-teeth-human.webp
 name: Rage
 system:
   actions:
-    - _id: 0enlens404iugqw5
+    0enlens404iugqw5:
+      _id: 0enlens404iugqw5
       activation:
         type: standard
         unchained:
@@ -17,18 +18,14 @@ system:
         concentration: true
         units: spec
         value: concentration + 1 round/level
-      measureTemplate:
-        size: '15'
-        type: circle
       name: Use
       range:
         units: medium
+      sort: 0
       target:
         value: >-
           one willing living creature per three levels, no two of which may be
           more than 30 ft. apart
-      targets:
-        limit: floor(@cl / 3)
   components:
     somatic: true
     verbal: true

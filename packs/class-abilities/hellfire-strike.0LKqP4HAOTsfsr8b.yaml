@@ -7,7 +7,8 @@ name: Hellfire Strike
 system:
   abilityType: su
   actions:
-    - _id: 0otrrr81ncsy2gal
+    0otrrr81ncsy2gal:
+      _id: 0otrrr81ncsy2gal
       activation:
         type: swift
         unchained:
@@ -16,6 +17,7 @@ system:
         units: round
         value: '1'
       name: Use
+      sort: 0
   associations:
     classes:
       - Bloodrager

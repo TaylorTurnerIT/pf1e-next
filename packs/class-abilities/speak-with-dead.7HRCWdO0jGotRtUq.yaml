@@ -7,7 +7,8 @@ name: Speak with Dead
 system:
   abilityType: su
   actions:
-    - _id: amyajdu0uk8c91dc
+    amyajdu0uk8c91dc:
+      _id: amyajdu0uk8c91dc
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: one dead creature
   associations:

@@ -7,7 +7,8 @@ name: Unnerve Beasts
 system:
   abilityType: su
   actions:
-    - _id: h8vlg5toa5n1mbrn
+    h8vlg5toa5n1mbrn:
+      _id: h8vlg5toa5n1mbrn
       actionType: save
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   associations:

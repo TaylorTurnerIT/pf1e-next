@@ -7,7 +7,8 @@ name: Tanglevine
 system:
   abilityType: sp
   actions:
-    - _id: 3poo7hpzz0fkuh1y
+    3poo7hpzz0fkuh1y:
+      _id: 3poo7hpzz0fkuh1y
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

@@ -7,7 +7,8 @@ img: icons/magic/symbols/rune-sigil-black-pink.webp
 name: Symbol of Slowing
 system:
   actions:
-    - _id: ncuf8bbahmur33r3
+    ncuf8bbahmur33r3:
+      _id: ncuf8bbahmur33r3
       actionType: spellsave
       activation:
         cost: 10
@@ -25,6 +26,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
   components:
     material: true
     somatic: true

@@ -7,7 +7,8 @@ img: icons/sundries/survival/rope-coiled-tan.webp
 name: Rope Trick
 system:
   actions:
-    - _id: t2omb2uuwffo1ku5
+    t2omb2uuwffo1ku5:
+      _id: t2omb2uuwffo1ku5
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: one touched piece of rope from 5 ft. to 30 ft. long
   components:

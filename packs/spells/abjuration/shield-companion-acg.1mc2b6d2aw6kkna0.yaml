@@ -7,7 +7,8 @@ img: icons/magic/nature/wolf-paw-glow-orange.webp
 name: Shield Companion (ACG)
 system:
   actions:
-    - _id: miqp65cy5hmysxfs
+    miqp65cy5hmysxfs:
+      _id: miqp65cy5hmysxfs
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: your companion creature
   components:

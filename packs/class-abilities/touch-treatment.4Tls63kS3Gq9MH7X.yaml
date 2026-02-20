@@ -7,7 +7,8 @@ name: Touch Treatment
 system:
   abilityType: su
   actions:
-    - _id: hx059qx3xcvh4jno
+    hx059qx3xcvh4jno:
+      _id: hx059qx3xcvh4jno
       activation:
         type: standard
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
   associations:

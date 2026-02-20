@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Vitriolic Mist
 system:
   actions:
-    - _id: gjwtwafarbustfy5
+    gjwtwafarbustfy5:
+      _id: gjwtwafarbustfy5
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

@@ -7,7 +7,8 @@ name: Waxen Image
 system:
   abilityType: su
   actions:
-    - _id: 345ncc349ar2znt0
+    345ncc349ar2znt0:
+      _id: 345ncc349ar2znt0
       actionType: save
       activation:
         type: full
@@ -25,9 +26,11 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
-    - _id: u1jtMmhVOdlmV86y
+    u1jtMmhVOdlmV86y:
+      _id: u1jtMmhVOdlmV86y
       actionType: save
       activation:
         type: standard
@@ -41,6 +44,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: WIll negates
         type: will
+      sort: 100000
       target:
         value: one creature
   associations:

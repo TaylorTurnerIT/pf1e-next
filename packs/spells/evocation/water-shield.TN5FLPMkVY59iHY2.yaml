@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-blue.webp
 name: Water Shield
 system:
   actions:
-    - _id: 9UHO70DHrFDkWZkT
+    9UHO70DHrFDkWZkT:
+      _id: 9UHO70DHrFDkWZkT
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

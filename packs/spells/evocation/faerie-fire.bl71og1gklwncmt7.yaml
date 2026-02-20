@@ -7,7 +7,8 @@ img: icons/magic/light/projectiles-trio-pink.webp
 name: Faerie Fire
 system:
   actions:
-    - _id: 80mo8lin4bqh6538
+    80mo8lin4bqh6538:
+      _id: 80mo8lin4bqh6538
       activation:
         type: standard
         unchained:
@@ -24,6 +25,7 @@ system:
       name: Use
       range:
         units: long
+      sort: 0
   components:
     divineFocus: 1
     somatic: true

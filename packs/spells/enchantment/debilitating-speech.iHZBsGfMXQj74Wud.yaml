@@ -7,7 +7,8 @@ img: icons/skills/social/intimidation-impressing.webp
 name: Debilitating Speech
 system:
   actions:
-    - _id: tfrzzfnlgin52afh
+    tfrzzfnlgin52afh:
+      _id: tfrzzfnlgin52afh
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: >-
           1 or more living creatures/level, no two of which may be more than 30

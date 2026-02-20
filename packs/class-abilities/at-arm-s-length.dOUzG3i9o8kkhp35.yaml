@@ -7,12 +7,14 @@ name: At Arm's Length
 system:
   abilityType: ex
   actions:
-    - _id: luw1nt4229tyg3vy
+    luw1nt4229tyg3vy:
+      _id: luw1nt4229tyg3vy
       activation:
         type: special
         unchained:
           type: special
       name: Use
+      sort: 0
   associations:
     classes:
       - Psychic

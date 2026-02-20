@@ -7,18 +7,22 @@ name: Slinger's Luck
 system:
   abilityType: ex
   actions:
-    - _id: dVeM4kRvkxthZuOU
+    dVeM4kRvkxthZuOU:
+      _id: dVeM4kRvkxthZuOU
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Reroll Skill Check
-    - _id: rUC2iYxp7kMYCVi0
+      sort: 0
+    rUC2iYxp7kMYCVi0:
+      _id: rUC2iYxp7kMYCVi0
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Reroll Saving Throw
+      sort: 100000
       uses:
         cost: '2'
   associations:

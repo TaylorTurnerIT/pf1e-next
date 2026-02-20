@@ -7,32 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Horrid Wilting
 system:
   actions:
-    - _id: pelxmy1hk3nh8dka
-      actionType: spellsave
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      damage:
-        parts:
-          - formula: (min(20, @cl))d6
-            types:
-              - untyped
-      duration:
-        units: inst
-      measureTemplate:
-        size: '30'
-        type: circle
-      name: Cast
-      range:
-        units: long
-      save:
-        description: Fortitude half
-        type: fort
-      target:
-        value: living creatures, no two of which can be more than 60 ft. apart
-    - _id: BR7cFsdZINXKSiZb
+    BR7cFsdZINXKSiZb:
+      _id: BR7cFsdZINXKSiZb
       actionType: spellsave
       activation:
         type: standard
@@ -49,20 +25,42 @@ system:
         This action does not cast the spell.</em></p>
       duration:
         units: inst
-      measureTemplate:
-        size: '30'
-        type: circle
       name: Alternate Damage
       range:
         units: long
       save:
         description: Fortitude half
         type: fort
+      sort: 100000
       target:
         value: living creatures, no two of which can be more than 60 ft. apart
       uses:
         cost: '0'
         spellPointCost: '0'
+    pelxmy1hk3nh8dka:
+      _id: pelxmy1hk3nh8dka
+      actionType: spellsave
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      damage:
+        parts:
+          - formula: (min(20, @cl))d6
+            types:
+              - untyped
+      duration:
+        units: inst
+      name: Cast
+      range:
+        units: long
+      save:
+        description: Fortitude half
+        type: fort
+      sort: 0
+      target:
+        value: living creatures, no two of which can be more than 60 ft. apart
   components:
     divineFocus: 2
     material: true

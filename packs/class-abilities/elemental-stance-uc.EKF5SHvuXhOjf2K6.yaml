@@ -7,22 +7,26 @@ name: Elemental Stance (UC)
 system:
   abilityType: ex
   actions:
-    - _id: 3gjpi2ly0i71st6h
+    3gjpi2ly0i71st6h:
+      _id: 3gjpi2ly0i71st6h
       activation:
         type: move
         unchained:
           type: action
       img: systems/pf1/icons/feats/deafening-critical.jpg
       name: Activate
+      sort: 0
       uses:
         cost: '0'
-    - _id: HDbfaOoeL6REkJ7R
+    HDbfaOoeL6REkJ7R:
+      _id: HDbfaOoeL6REkJ7R
       activation:
         type: free
         unchained:
           type: free
       img: systems/pf1/icons/feats/deafening-critical.jpg
       name: End
+      sort: 100000
   associations:
     classes:
       - Barbarian (Unchained)

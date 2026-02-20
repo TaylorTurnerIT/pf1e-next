@@ -7,7 +7,8 @@ name: Touch of the Void
 system:
   abilityType: su
   actions:
-    - _id: 5tjk0c938ga6ciz2
+    5tjk0c938ga6ciz2:
+      _id: 5tjk0c938ga6ciz2
       ability:
         attack: str
         critMult: 2
@@ -32,6 +33,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
         description: Fortitude negates fatigue condition (see text)
         type: fort
+      sort: 0
       target:
         value: creature touched
       touch: true

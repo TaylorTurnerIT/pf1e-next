@@ -7,7 +7,8 @@ name: Insane Focus
 system:
   abilityType: su
   actions:
-    - _id: 2szqc0fu1rtaiei0
+    2szqc0fu1rtaiei0:
+      _id: 2szqc0fu1rtaiei0
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
   associations:

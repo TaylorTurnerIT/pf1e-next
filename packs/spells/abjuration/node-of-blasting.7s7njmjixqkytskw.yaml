@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Node of Blasting
 system:
   actions:
-    - _id: cjlf7a9vg39dntbz
+    cjlf7a9vg39dntbz:
+      _id: cjlf7a9vg39dntbz
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will partial; see text
         type: will
+      sort: 0
       target:
         value: one touched object weighing no more than 10 lbs.
   components:

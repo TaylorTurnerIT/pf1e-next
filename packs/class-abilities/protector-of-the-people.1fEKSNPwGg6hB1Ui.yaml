@@ -7,7 +7,8 @@ name: Protector of the People
 system:
   abilityType: ex
   actions:
-    - _id: b6dal6whk1uccwvb
+    b6dal6whk1uccwvb:
+      _id: b6dal6whk1uccwvb
       activation:
         type: swift
         unchained:
@@ -19,6 +20,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: >-
           Resident cavaliers settlement or whose alignment is within one step of

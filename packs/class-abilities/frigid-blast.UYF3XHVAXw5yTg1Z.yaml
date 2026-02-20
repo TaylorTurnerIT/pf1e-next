@@ -7,7 +7,8 @@ name: Frigid Blast
 system:
   abilityType: su
   actions:
-    - _id: o9nycv344adft4ks
+    o9nycv344adft4ks:
+      _id: o9nycv344adft4ks
       actionType: save
       activation:
         type: standard
@@ -29,6 +30,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.wis.mod
         description: Reflex half
         type: ref
+      sort: 0
       target:
         value: 20-ft. redius burst
   associations:

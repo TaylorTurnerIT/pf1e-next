@@ -7,7 +7,8 @@ name: Ancestral Blessing
 system:
   abilityType: su
   actions:
-    - _id: ir6ao0zrdvf455st
+    ir6ao0zrdvf455st:
+      _id: ir6ao0zrdvf455st
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: one ally
   associations:

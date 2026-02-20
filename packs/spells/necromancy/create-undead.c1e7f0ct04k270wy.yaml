@@ -7,7 +7,8 @@ img: icons/magic/death/undead-zombie-grave-green.webp
 name: Create Undead
 system:
   actions:
-    - _id: wsmotpzqcqp0fq1x
+    wsmotpzqcqp0fq1x:
+      _id: wsmotpzqcqp0fq1x
       activation:
         type: hour
         unchained:
@@ -17,6 +18,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: one corpse
   components:

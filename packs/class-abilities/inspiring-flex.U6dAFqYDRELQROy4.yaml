@@ -7,7 +7,8 @@ name: Inspiring Flex
 system:
   abilityType: ex
   actions:
-    - _id: 3gf3hp48bmm6e7h8
+    3gf3hp48bmm6e7h8:
+      _id: 3gf3hp48bmm6e7h8
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: allies within range
   associations:

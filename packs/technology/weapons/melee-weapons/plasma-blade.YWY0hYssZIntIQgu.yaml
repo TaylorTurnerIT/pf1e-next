@@ -7,7 +7,8 @@ img: icons/weapons/swords/sword-flanged-lightning.webp
 name: Plasma blade
 system:
   actions:
-    - _id: 92nrjlnrvug7ce1j
+    92nrjlnrvug7ce1j:
+      _id: 92nrjlnrvug7ce1j
       ability:
         attack: _default
         critMult: 3
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '5'
+      sort: 0
       touch: true
   baseTypes:
     - Plasma blade

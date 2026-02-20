@@ -7,7 +7,8 @@ name: Channel Energy (WAR)
 system:
   abilityType: su
   actions:
-    - _id: 3of44xvqzv5wycg8
+    3of44xvqzv5wycg8:
+      _id: 3of44xvqzv5wycg8
       actionType: heal
       activation:
         type: standard
@@ -32,75 +33,13 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: self; affects living
       uses:
         cost: '2'
-    - _id: nH9Ayb4TpXhHbTbX
-      actionType: save
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      damage:
-        parts:
-          - formula: (floor((@class.unlevel + 1) / 3))d6
-            types:
-              - positive
-      duration:
-        units: inst
-      img: icons/magic/death/projectile-skull-fire-orange.webp
-      measureTemplate:
-        area: burst
-        origin:
-          center: true
-          self: true
-        size: '30'
-        type: circle
-      name: Positive - Harm undead
-      range:
-        units: ft
-        value: '30'
-      save:
-        dc: 10 + floor(@class.unlevel / 2) + @abilities.wis.mod
-        description: Will halves damage
-        type: will
-      target:
-        value: Undead
-      uses:
-        cost: '2'
-    - _id: TYB35i85zyq8Jpdz
-      actionType: heal
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      damage:
-        parts:
-          - formula: (floor((@class.unlevel + 1) / 3))d6
-            types:
-              - positive
-      duration:
-        units: inst
-      img: icons/magic/death/undead-skeleton-fire-green.webp
-      measureTemplate:
-        area: burst
-        origin:
-          center: true
-          self: true
-        size: '30'
-        type: circle
-      name: Negative - Heal undead
-      range:
-        units: ft
-        value: '30'
-      target:
-        value: self; affects living
-      uses:
-        cost: '2'
-    - _id: Bf0ru9RH4a5EVnqU
+    Bf0ru9RH4a5EVnqU:
+      _id: Bf0ru9RH4a5EVnqU
       actionType: save
       activation:
         type: standard
@@ -130,8 +69,77 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.wis.mod
         description: Will halves damage
         type: will
+      sort: 300000
       target:
         value: Living Creatures
+      uses:
+        cost: '2'
+    TYB35i85zyq8Jpdz:
+      _id: TYB35i85zyq8Jpdz
+      actionType: heal
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      damage:
+        parts:
+          - formula: (floor((@class.unlevel + 1) / 3))d6
+            types:
+              - positive
+      duration:
+        units: inst
+      img: icons/magic/death/undead-skeleton-fire-green.webp
+      measureTemplate:
+        area: burst
+        origin:
+          center: true
+          self: true
+        size: '30'
+        type: circle
+      name: Negative - Heal undead
+      range:
+        units: ft
+        value: '30'
+      sort: 200000
+      target:
+        value: self; affects living
+      uses:
+        cost: '2'
+    nH9Ayb4TpXhHbTbX:
+      _id: nH9Ayb4TpXhHbTbX
+      actionType: save
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      damage:
+        parts:
+          - formula: (floor((@class.unlevel + 1) / 3))d6
+            types:
+              - positive
+      duration:
+        units: inst
+      img: icons/magic/death/projectile-skull-fire-orange.webp
+      measureTemplate:
+        area: burst
+        origin:
+          center: true
+          self: true
+        size: '30'
+        type: circle
+      name: Positive - Harm undead
+      range:
+        units: ft
+        value: '30'
+      save:
+        dc: 10 + floor(@class.unlevel / 2) + @abilities.wis.mod
+        description: Will halves damage
+        type: will
+      sort: 100000
+      target:
+        value: Undead
       uses:
         cost: '2'
   associations:

@@ -7,7 +7,8 @@ name: Poetic Vengeance
 system:
   abilityType: su
   actions:
-    - _id: qo73u5ad57iavw3b
+    qo73u5ad57iavw3b:
+      _id: qo73u5ad57iavw3b
       actionType: save
       activation:
         type: immediate
@@ -22,6 +23,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
         description: Will negates
         type: will
+      sort: 0
       target:
         value: attacking creature
   associations:

@@ -7,7 +7,8 @@ img: icons/magic/death/hand-withered-gray.webp
 name: Touch Attack (Shadow Lord)
 system:
   actions:
-    - _id: 37t7AtrsxJOZ8i63
+    37t7AtrsxJOZ8i63:
+      _id: 37t7AtrsxJOZ8i63
       actionType: save
       activation:
         type: attack
@@ -27,6 +28,7 @@ system:
         dc: 10 + floor(@attributes.hd.total / 2) + @abilities.cha.mod
         description: Fortitude negates
         type: fort
+      sort: 0
   description:
     value: >-
       <p>A shadow lord gains a melee touch attack that deals 1d6 points of

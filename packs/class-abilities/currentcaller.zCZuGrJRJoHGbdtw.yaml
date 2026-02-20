@@ -7,12 +7,14 @@ name: Currentcaller
 system:
   abilityType: su
   actions:
-    - _id: aq78dh41u5msmuxb
+    aq78dh41u5msmuxb:
+      _id: aq78dh41u5msmuxb
       activation:
         type: swift
         unchained:
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Bloodrager

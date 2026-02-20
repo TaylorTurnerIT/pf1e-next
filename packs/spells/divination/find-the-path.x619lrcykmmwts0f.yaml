@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Find the Path
 system:
   actions:
-    - _id: 6a8rf6n3v0r9ch5z
+    6a8rf6n3v0r9ch5z:
+      _id: 6a8rf6n3v0r9ch5z
       actionType: spellsave
       activation:
         cost: 3
@@ -25,10 +26,9 @@ system:
         description: none or Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: you or creature touched
-      targets:
-        limit: '1'
   components:
     focus: true
     somatic: true

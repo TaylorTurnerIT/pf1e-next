@@ -7,7 +7,8 @@ name: Battle Spirit (Ability)
 system:
   abilityType: su
   actions:
-    - _id: ujknobm9qjcg1q3s
+    ujknobm9qjcg1q3s:
+      _id: ujknobm9qjcg1q3s
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: allies within range
   associations:

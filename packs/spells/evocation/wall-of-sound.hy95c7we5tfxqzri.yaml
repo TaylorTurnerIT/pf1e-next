@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Wall of Sound
 system:
   actions:
-    - _id: 54xmcxo549ve7x17
+    54xmcxo549ve7x17:
+      _id: 54xmcxo549ve7x17
       activation:
         type: standard
         unchained:
@@ -23,6 +24,7 @@ system:
       name: Use
       range:
         units: medium
+      sort: 0
   components:
     material: true
     somatic: true

@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Restore Eidolon, Lesser
 system:
   actions:
-    - _id: 4kdgurs9v7ixsa0r
+    4kdgurs9v7ixsa0r:
+      _id: 4kdgurs9v7ixsa0r
       actionType: heal
       activation:
         cost: 3
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: eidolon touched
   components:

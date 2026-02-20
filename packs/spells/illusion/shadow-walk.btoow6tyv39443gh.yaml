@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Shadow Walk
 system:
   actions:
-    - _id: 5xhnqgnbthboi9xh
+    5xhnqgnbthboi9xh:
+      _id: 5xhnqgnbthboi9xh
       actionType: spellsave
       activation:
         type: standard
@@ -23,10 +24,9 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: up to one touched creature/level
-      targets:
-        limit: '@cl'
   components:
     somatic: true
     verbal: true

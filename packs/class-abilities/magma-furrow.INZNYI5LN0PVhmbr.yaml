@@ -7,7 +7,8 @@ name: Magma Furrow
 system:
   abilityType: su
   actions:
-    - _id: ZF9Yv2yvNboUF3nL
+    ZF9Yv2yvNboUF3nL:
+      _id: ZF9Yv2yvNboUF3nL
       actionType: save
       activation:
         type: standard
@@ -28,6 +29,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex half
         type: ref
+      sort: 0
   associations:
     classes:
       - Wizard

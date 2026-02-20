@@ -7,7 +7,8 @@ img: systems/pf1/icons/skills/blood_08.jpg
 name: Gore
 system:
   actions:
-    - _id: 062rhfvu44k49265
+    062rhfvu44k49265:
+      _id: 062rhfvu44k49265
       ability:
         attack: str
         critMult: 2
@@ -27,6 +28,7 @@ system:
       name: Attack
       range:
         units: melee
+      sort: 0
       tag: gore
   baseTypes:
     - Gore

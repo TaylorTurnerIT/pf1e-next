@@ -7,7 +7,8 @@ img: icons/creatures/eyes/human-single-blue.webp
 name: Remove Blindness/Deafness
 system:
   actions:
-    - _id: grb4poy6soirfmjp
+    grb4poy6soirfmjp:
+      _id: grb4poy6soirfmjp
       actionType: heal
       activation:
         type: standard
@@ -23,10 +24,9 @@ system:
         description: Fortitude negates
         harmless: true
         type: fort
+      sort: 0
       target:
         value: creature touched
-      targets:
-        limit: '1'
   components:
     somatic: true
     verbal: true

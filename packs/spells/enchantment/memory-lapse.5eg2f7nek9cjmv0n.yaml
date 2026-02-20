@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Memory Lapse
 system:
   actions:
-    - _id: uk9letvj5yjj593s
+    uk9letvj5yjj593s:
+      _id: uk9letvj5yjj593s
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one living creature
   components:

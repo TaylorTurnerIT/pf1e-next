@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Distracting Cacophony
 system:
   actions:
-    - _id: 20rj4k7u2od43b91
+    20rj4k7u2od43b91:
+      _id: 20rj4k7u2od43b91
       activation:
         type: standard
         unchained:
@@ -25,6 +26,7 @@ system:
       name: Use
       range:
         units: medium
+      sort: 0
   components:
     somatic: true
     verbal: true

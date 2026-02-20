@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Delusional Pride
 system:
   actions:
-    - _id: wrasu63n8v566vpd
+    wrasu63n8v566vpd:
+      _id: wrasu63n8v566vpd
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

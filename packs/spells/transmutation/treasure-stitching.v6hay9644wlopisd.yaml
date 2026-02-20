@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Treasure Stitching
 system:
   actions:
-    - _id: 5bua5jfyvldxn9jt
+    5bua5jfyvldxn9jt:
+      _id: 5bua5jfyvldxn9jt
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Fortitude negates (object)
         type: fort
+      sort: 0
       target:
         value: all objects on cloth
   components:

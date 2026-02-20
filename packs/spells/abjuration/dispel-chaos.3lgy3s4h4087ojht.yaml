@@ -7,7 +7,8 @@ img: icons/magic/symbols/runes-star-orange-purple.webp
 name: Dispel Chaos
 system:
   actions:
-    - _id: lrgypz5nz3fq7cyo
+    lrgypz5nz3fq7cyo:
+      _id: lrgypz5nz3fq7cyo
       actionType: spellsave
       activation:
         type: standard
@@ -22,12 +23,11 @@ system:
         units: touch
       save:
         description: see text
+      sort: 0
       target:
         value: >-
           you and a touched chaotic creature from another plane, or you and an
           enchantment or chaotic spell on a touched creature or object
-      targets:
-        limit: '2'
   components:
     divineFocus: 1
     somatic: true

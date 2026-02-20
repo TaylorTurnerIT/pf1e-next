@@ -7,12 +7,14 @@ name: Self-Assurance
 system:
   abilityType: su
   actions:
-    - _id: 5x2balz6m2o2nvyb
+    5x2balz6m2o2nvyb:
+      _id: 5x2balz6m2o2nvyb
       activation:
         type: immediate
         unchained:
           type: reaction
       name: Use
+      sort: 0
   associations:
     classes:
       - Psychic

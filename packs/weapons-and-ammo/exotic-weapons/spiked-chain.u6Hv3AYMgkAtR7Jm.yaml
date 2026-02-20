@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/spiked-chain.png
 name: Spiked Chain
 system:
   actions:
-    - _id: f0qtyqexlyyxnsjs
+    f0qtyqexlyyxnsjs:
+      _id: f0qtyqexlyyxnsjs
       ability:
         attack: _default
         critMult: 2
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Spiked Chain
   description:

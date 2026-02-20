@@ -7,59 +7,8 @@ name: Energy Ray
 system:
   abilityType: sp
   actions:
-    - _id: m6qj03exbzh7k6zk
-      ability:
-        attack: dex
-        critMult: 2
-        critRange: 20
-      actionType: rsak
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      damage:
-        parts:
-          - formula: (ceil(@class.unlevel / 2))d6
-            types:
-              - acid
-      duration:
-        units: inst
-      img: icons/magic/acid/projectile-smoke-glowing.webp
-      name: Acid Ray
-      range:
-        units: ft
-        value: '30'
-      target:
-        value: one creature
-      touch: true
-    - _id: tcrKQX5WPEoE7UkZ
-      ability:
-        attack: dex
-        critMult: 2
-        critRange: 20
-      actionType: rsak
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      damage:
-        parts:
-          - formula: (ceil(@class.unlevel / 2))d6
-            types:
-              - cold
-      duration:
-        units: inst
-      img: icons/magic/water/projectile-icecicle-glowing.webp
-      name: Cold Ray
-      range:
-        units: ft
-        value: '30'
-      target:
-        value: one creature
-      touch: true
-    - _id: 3lLgm3PpTQuAEDQO
+    3lLgm3PpTQuAEDQO:
+      _id: 3lLgm3PpTQuAEDQO
       ability:
         attack: dex
         critMult: 2
@@ -82,10 +31,12 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 200000
       target:
         value: one creature
       touch: true
-    - _id: PykVxNTNBYkuJl2R
+    PykVxNTNBYkuJl2R:
+      _id: PykVxNTNBYkuJl2R
       ability:
         attack: dex
         critMult: 2
@@ -108,6 +59,63 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 300000
+      target:
+        value: one creature
+      touch: true
+    m6qj03exbzh7k6zk:
+      _id: m6qj03exbzh7k6zk
+      ability:
+        attack: dex
+        critMult: 2
+        critRange: 20
+      actionType: rsak
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      damage:
+        parts:
+          - formula: (ceil(@class.unlevel / 2))d6
+            types:
+              - acid
+      duration:
+        units: inst
+      img: icons/magic/acid/projectile-smoke-glowing.webp
+      name: Acid Ray
+      range:
+        units: ft
+        value: '30'
+      sort: 0
+      target:
+        value: one creature
+      touch: true
+    tcrKQX5WPEoE7UkZ:
+      _id: tcrKQX5WPEoE7UkZ
+      ability:
+        attack: dex
+        critMult: 2
+        critRange: 20
+      actionType: rsak
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      damage:
+        parts:
+          - formula: (ceil(@class.unlevel / 2))d6
+            types:
+              - cold
+      duration:
+        units: inst
+      img: icons/magic/water/projectile-icecicle-glowing.webp
+      name: Cold Ray
+      range:
+        units: ft
+        value: '30'
+      sort: 100000
       target:
         value: one creature
       touch: true

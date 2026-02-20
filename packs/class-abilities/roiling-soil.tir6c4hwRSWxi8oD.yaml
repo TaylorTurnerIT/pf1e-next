@@ -7,7 +7,8 @@ name: Roiling Soil
 system:
   abilityType: su
   actions:
-    - _id: f982w7k8p0w89wys
+    f982w7k8p0w89wys:
+      _id: f982w7k8p0w89wys
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: seeText
+      sort: 0
       target:
         value: self
   associations:

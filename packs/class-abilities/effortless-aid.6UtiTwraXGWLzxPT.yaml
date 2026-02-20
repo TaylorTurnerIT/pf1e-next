@@ -7,12 +7,14 @@ name: Effortless Aid
 system:
   abilityType: ex
   actions:
-    - _id: 8i2w281cw5pd04fk
+    8i2w281cw5pd04fk:
+      _id: 8i2w281cw5pd04fk
       activation:
         type: special
         unchained:
           type: special
       name: Use
+      sort: 0
   associations:
     classes:
       - Investigator

@@ -6,7 +6,8 @@ img: systems/pf1/icons/skills/violet_02.jpg
 name: Animal Skin
 system:
   actions:
-    - _id: x1GMkEeBC28Pir1l
+    x1GMkEeBC28Pir1l:
+      _id: x1GMkEeBC28Pir1l
       activation:
         type: standard
         unchained:
@@ -15,6 +16,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

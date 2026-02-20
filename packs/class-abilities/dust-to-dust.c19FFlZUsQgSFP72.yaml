@@ -7,7 +7,8 @@ name: Dust to Dust
 system:
   abilityType: su
   actions:
-    - _id: bphjwxp1y9fl5b7f
+    bphjwxp1y9fl5b7f:
+      _id: bphjwxp1y9fl5b7f
       actionType: save
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
       range:
         units: ft
         value: '10'
+      sort: 0
       target:
         value: self
   associations:

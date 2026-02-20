@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Spell Turning
 system:
   actions:
-    - _id: tl4rnfr7oytkjt67
+    tl4rnfr7oytkjt67:
+      _id: tl4rnfr7oytkjt67
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

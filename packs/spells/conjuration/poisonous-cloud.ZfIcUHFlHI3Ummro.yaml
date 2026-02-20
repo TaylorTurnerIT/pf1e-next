@@ -7,7 +7,8 @@ img: systems/pf1/icons/spells/fog-acid-2.jpg
 name: Poisonous Cloud
 system:
   actions:
-    - _id: Wim8LCVpILVQc9pm
+    Wim8LCVpILVQc9pm:
+      _id: Wim8LCVpILVQc9pm
       actionType: spellsave
       activation:
         type: standard
@@ -29,6 +30,7 @@ system:
       save:
         description: Fortitude negates; see text
         type: fort
+      sort: 0
   components:
     material: true
     somatic: true

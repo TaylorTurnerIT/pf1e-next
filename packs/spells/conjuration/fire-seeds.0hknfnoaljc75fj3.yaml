@@ -7,7 +7,8 @@ img: icons/magic/fire/projectiles-salvo-trio-orange.webp
 name: Fire Seeds
 system:
   actions:
-    - _id: tpwz9glvfqrz314s
+    tpwz9glvfqrz314s:
+      _id: tpwz9glvfqrz314s
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: none or Reflex half; see text
         type: ref
+      sort: 0
       target:
         value: up to four acorns or up to eight holly berries
   components:

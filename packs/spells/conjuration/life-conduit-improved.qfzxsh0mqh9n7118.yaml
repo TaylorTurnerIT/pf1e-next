@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Life Conduit, Improved
 system:
   actions:
-    - _id: nlt2mv77clk9g4nm
+    nlt2mv77clk9g4nm:
+      _id: nlt2mv77clk9g4nm
       actionType: heal
       activation:
         type: standard
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

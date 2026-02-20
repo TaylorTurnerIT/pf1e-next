@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Tattoo Potion
 system:
   actions:
-    - _id: 9nd233mjl2i7efph
+    9nd233mjl2i7efph:
+      _id: 9nd233mjl2i7efph
       activation:
         type: minute
         unchained:
@@ -19,6 +20,7 @@ system:
       range:
         units: spec
         value: one potion
+      sort: 0
   components:
     material: true
     somatic: true

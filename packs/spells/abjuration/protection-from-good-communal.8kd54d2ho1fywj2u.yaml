@@ -7,7 +7,8 @@ img: icons/magic/defensive/barrier-shield-dome-deflect-teal.webp
 name: Protection from Good, Communal
 system:
   actions:
-    - _id: m1qj4w5zkpmor0yk
+    m1qj4w5zkpmor0yk:
+      _id: m1qj4w5zkpmor0yk
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creatures touched
   components:

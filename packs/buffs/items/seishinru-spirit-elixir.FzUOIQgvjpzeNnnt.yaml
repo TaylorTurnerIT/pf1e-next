@@ -7,7 +7,8 @@ img: icons/consumables/potions/potion-bottle-stopped-labeled-red.webp
 name: Seishinru, Spirit Elixir
 system:
   actions:
-    - _id: rAI9544kk1zl0UjZ
+    rAI9544kk1zl0UjZ:
+      _id: rAI9544kk1zl0UjZ
       actionType: heal
       activation:
         type: immediate
@@ -21,6 +22,7 @@ system:
       duration:
         units: inst
       name: Heal
+      sort: 0
   description:
     value: >-
       <p>Tracks duration and allows heal when dropped to 0 HP as per

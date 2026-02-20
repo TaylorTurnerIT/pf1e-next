@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/blowgun.PNG
 name: Blowgun
 system:
   actions:
-    - _id: 9xo1fz7ad6f545a6
+    9xo1fz7ad6f545a6:
+      _id: 9xo1fz7ad6f545a6
       ability:
         attack: _default
         critMult: 2
@@ -33,6 +34,7 @@ system:
         maxIncrements: 5
         units: ft
         value: '20'
+      sort: 0
   ammo:
     type: dart
   baseTypes:

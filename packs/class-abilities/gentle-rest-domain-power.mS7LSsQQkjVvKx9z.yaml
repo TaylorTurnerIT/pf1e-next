@@ -7,27 +7,8 @@ name: Gentle Rest (Domain Power)
 system:
   abilityType: sp
   actions:
-    - _id: ozJkCLqAkbGBRX9F
-      ability:
-        critMult: 2
-        critRange: 20
-      actionType: mwak
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      description: <p>Creature is staggered</p>
-      duration:
-        units: round
-        value: '1'
-      name: Living target
-      range:
-        units: touch
-      target:
-        value: living creature touched
-      touch: true
-    - _id: XMCjS8AMIGIGcnYH
+    XMCjS8AMIGIGcnYH:
+      _id: XMCjS8AMIGIGcnYH
       ability:
         critMult: 2
         critRange: 20
@@ -44,10 +25,12 @@ system:
       name: Staggered living target
       range:
         units: touch
+      sort: 100000
       target:
         value: living creature touched
       touch: true
-    - _id: fne8jvaue2e7ws7r
+    fne8jvaue2e7ws7r:
+      _id: fne8jvaue2e7ws7r
       ability:
         critMult: 2
         critRange: 20
@@ -63,8 +46,31 @@ system:
       name: Undead target
       range:
         units: touch
+      sort: 200000
       target:
         value: Undead touched
+      touch: true
+    ozJkCLqAkbGBRX9F:
+      _id: ozJkCLqAkbGBRX9F
+      ability:
+        critMult: 2
+        critRange: 20
+      actionType: mwak
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      description: <p>Creature is staggered</p>
+      duration:
+        units: round
+        value: '1'
+      name: Living target
+      range:
+        units: touch
+      sort: 0
+      target:
+        value: living creature touched
       touch: true
   associations:
     classes:

@@ -7,7 +7,8 @@ img: icons/weapons/artillery/catapult-simple.webp
 name: Catapult, Light
 system:
   actions:
-    - _id: o4pz5fqti88x7vb5
+    o4pz5fqti88x7vb5:
+      _id: o4pz5fqti88x7vb5
       ability:
         attack: _default
         critMult: 2
@@ -33,6 +34,7 @@ system:
         minValue: '50'
         units: ft
         value: '150'
+      sort: 0
   ammo:
     type: siege
   baseTypes:

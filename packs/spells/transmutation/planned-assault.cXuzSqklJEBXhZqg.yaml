@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Planned Assault
 system:
   actions:
-    - _id: wZNphPb09C9Be6uZ
+    wZNphPb09C9Be6uZ:
+      _id: wZNphPb09C9Be6uZ
       activation:
         type: standard
         unchained:
@@ -23,6 +24,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     divineFocus: 1
     somatic: true

@@ -7,7 +7,8 @@ img: icons/magic/lightning/fist-unarmed-strike-blue.webp
 name: Force Punch
 system:
   actions:
-    - _id: o6rxv4ue0kqrredg
+    o6rxv4ue0kqrredg:
+      _id: o6rxv4ue0kqrredg
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Fortitude partial
         type: fort
+      sort: 0
       target:
         value: creature touched
   components:

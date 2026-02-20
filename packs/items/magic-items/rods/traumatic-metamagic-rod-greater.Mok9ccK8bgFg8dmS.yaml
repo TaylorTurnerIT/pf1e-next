@@ -7,12 +7,14 @@ img: icons/weapons/staves/staff-ornate-eye.webp
 name: Traumatic Metamagic Rod, Greater
 system:
   actions:
-    - _id: J73H1M7xqaxi9p03
+    J73H1M7xqaxi9p03:
+      _id: J73H1M7xqaxi9p03
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Use
+      sort: 0
   cl: 17
   description:
     value: >-

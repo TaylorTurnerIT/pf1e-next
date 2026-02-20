@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Witness
 system:
   actions:
-    - _id: vo599fyo14j3kegs
+    vo599fyo14j3kegs:
+      _id: vo599fyo14j3kegs
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: one living creature
   components:

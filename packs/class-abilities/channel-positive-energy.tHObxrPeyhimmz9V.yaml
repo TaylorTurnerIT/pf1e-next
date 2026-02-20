@@ -7,7 +7,8 @@ name: Channel Positive Energy
 system:
   abilityType: su
   actions:
-    - _id: gdp25p05v255kjcl
+    gdp25p05v255kjcl:
+      _id: gdp25p05v255kjcl
       actionType: heal
       activation:
         type: standard
@@ -32,11 +33,13 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: self; affects all living
       uses:
         cost: '2'
-    - _id: vQZMjq17M4iLY4H7
+    vQZMjq17M4iLY4H7:
+      _id: vQZMjq17M4iLY4H7
       actionType: save
       activation:
         type: standard
@@ -66,6 +69,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
         description: Will halves damage
         type: will
+      sort: 100000
       target:
         value: self; affects all living
       uses:

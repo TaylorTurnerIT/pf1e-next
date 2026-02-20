@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Daemon Ward
 system:
   actions:
-    - _id: q7fqw3z4lcg89ytd
+    q7fqw3z4lcg89ytd:
+      _id: q7fqw3z4lcg89ytd
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: living creature touched
   components:

@@ -6,7 +6,8 @@ img: icons/consumables/plants/dried-bundle-tied-stems-sticks-brown.webp
 name: Smokestick
 system:
   actions:
-    - _id: OZlB2AeJiR1bN0uu
+    OZlB2AeJiR1bN0uu:
+      _id: OZlB2AeJiR1bN0uu
       activation:
         type: round
         unchained:
@@ -20,6 +21,7 @@ system:
         size: '10'
         type: rect
       name: Use
+      sort: 0
   description:
     value: >-
       <p>This alchemically treated wooden stick instantly creates thick, opaque

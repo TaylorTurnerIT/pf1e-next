@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Spell Scourge
 system:
   actions:
-    - _id: 3jaekd2dg0h4a5fg
+    3jaekd2dg0h4a5fg:
+      _id: 3jaekd2dg0h4a5fg
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

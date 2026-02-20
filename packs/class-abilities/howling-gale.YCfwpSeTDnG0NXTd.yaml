@@ -7,7 +7,8 @@ name: Howling Gale
 system:
   abilityType: su
   actions:
-    - _id: snie8wbl9yh9mn2t
+    snie8wbl9yh9mn2t:
+      _id: snie8wbl9yh9mn2t
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

@@ -7,7 +7,8 @@ img: icons/magic/air/wind-tornado-spiral-blue-gray.webp
 name: Blast of Wind
 system:
   actions:
-    - _id: 8680jhjva3mw2d7y
+    8680jhjva3mw2d7y:
+      _id: 8680jhjva3mw2d7y
       actionType: spellsave
       activation:
         type: standard
@@ -30,6 +31,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
   components:
     somatic: true
     verbal: true

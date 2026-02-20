@@ -7,7 +7,8 @@ img: icons/consumables/fruit/dragonfruit-red-green.webp
 name: Enhanced Fengar
 system:
   actions:
-    - _id: VuGBySesl5uxwsjx
+    VuGBySesl5uxwsjx:
+      _id: VuGBySesl5uxwsjx
       activation:
         type: standard
         unchained:
@@ -16,6 +17,7 @@ system:
       name: Use
       range:
         units: melee
+      sort: 0
   description:
     value: >-
       <p>This fuzzy fruit, bred eons ago by remote lashunta clans, possesses

@@ -8,7 +8,8 @@ name: Void Healer
 system:
   abilityType: sp
   actions:
-    - _id: xIZqiKqH2HsjHA5u
+    1eGC04UqqS3qPV4z:
+      _id: 1eGC04UqqS3qPV4z
       actionType: heal
       activation:
         type: standard
@@ -24,7 +25,7 @@ system:
               - negative
       duration:
         units: inst
-      name: Self burn, Energy blast
+      name: Target burn, Energy blast
       notes:
         effect:
           - >-
@@ -32,9 +33,13 @@ system:
             @abilities.con.mod[Casting Modifier]]]
       range:
         units: touch
+      sort: 200000
       target:
         value: creature touched
-    - _id: 8dYsoD9EyTfSP7Dc
+      uses:
+        cost: '0'
+    8dYsoD9EyTfSP7Dc:
+      _id: 8dYsoD9EyTfSP7Dc
       actionType: heal
       activation:
         type: standard
@@ -59,37 +64,11 @@ system:
             @abilities.con.mod[Casting Modifier]]]
       range:
         units: touch
+      sort: 100000
       target:
         value: creature touched
-    - _id: 1eGC04UqqS3qPV4z
-      actionType: heal
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      damage:
-        parts:
-          - formula: >-
-              (ceil(@class.unlevel / 2))d6 + (min(@resources.burn.value,
-              floor(@class.unlevel / 3)) * 2)[Elemental Overflow]
-            types:
-              - negative
-      duration:
-        units: inst
-      name: Target burn, Energy blast
-      notes:
-        effect:
-          - >-
-            SR: [[/r 1d20[Base] + @class.level[Caster Level] +
-            @abilities.con.mod[Casting Modifier]]]
-      range:
-        units: touch
-      target:
-        value: creature touched
-      uses:
-        cost: '0'
-    - _id: N1xQyL8BwCUAw7pv
+    N1xQyL8BwCUAw7pv:
+      _id: N1xQyL8BwCUAw7pv
       actionType: heal
       activation:
         type: standard
@@ -114,10 +93,39 @@ system:
             @abilities.con.mod[Casting Modifier]]]
       range:
         units: touch
+      sort: 300000
       target:
         value: creature touched
       uses:
         cost: '0'
+    xIZqiKqH2HsjHA5u:
+      _id: xIZqiKqH2HsjHA5u
+      actionType: heal
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      damage:
+        parts:
+          - formula: >-
+              (ceil(@class.unlevel / 2))d6 + (min(@resources.burn.value,
+              floor(@class.unlevel / 3)) * 2)[Elemental Overflow]
+            types:
+              - negative
+      duration:
+        units: inst
+      name: Self burn, Energy blast
+      notes:
+        effect:
+          - >-
+            SR: [[/r 1d20[Base] + @class.level[Caster Level] +
+            @abilities.con.mod[Casting Modifier]]]
+      range:
+        units: touch
+      sort: 0
+      target:
+        value: creature touched
   associations:
     classes:
       - Kineticist

@@ -7,7 +7,8 @@ img: icons/weapons/guns/rifle-brown.webp
 name: Maxim M1910 Machine Gun
 system:
   actions:
-    - _id: 0xyv722kkwjp0r3o
+    0xyv722kkwjp0r3o:
+      _id: 0xyv722kkwjp0r3o
       ability:
         attack: _default
         critMult: 4
@@ -32,6 +33,7 @@ system:
         maxIncrements: 10
         units: ft
         value: '120'
+      sort: 0
   ammo:
     type: gunBullet
   baseTypes:

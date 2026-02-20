@@ -7,7 +7,8 @@ name: Speed or Slow Time
 system:
   abilityType: sp
   actions:
-    - _id: vu16rhgeri8vazc9
+    vu16rhgeri8vazc9:
+      _id: vu16rhgeri8vazc9
       activation:
         type: standard
         unchained:
@@ -17,6 +18,7 @@ system:
         units: round
         value: '@class.level'
       name: Use
+      sort: 0
   associations:
     classes:
       - Oracle

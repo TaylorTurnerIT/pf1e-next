@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Expend
 system:
   actions:
-    - _id: 8pmiu1jqd4azw3pm
+    8pmiu1jqd4azw3pm:
+      _id: 8pmiu1jqd4azw3pm
       actionType: spellsave
       activation:
         type: standard
@@ -26,6 +27,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
   components:
     material: true
     somatic: true

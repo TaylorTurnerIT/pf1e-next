@@ -7,7 +7,8 @@ img: icons/skills/melee/strike-sword-slashing-red.webp
 name: Bless Weapon
 system:
   actions:
-    - _id: j9xgif3w2vfise7z
+    j9xgif3w2vfise7z:
+      _id: j9xgif3w2vfise7z
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: weapon touched
   components:

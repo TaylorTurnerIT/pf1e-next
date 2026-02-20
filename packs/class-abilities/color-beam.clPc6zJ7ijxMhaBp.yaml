@@ -7,7 +7,8 @@ name: Color Beam
 system:
   abilityType: sp
   actions:
-    - _id: bidyl4a2wxf3ects
+    bidyl4a2wxf3ects:
+      _id: bidyl4a2wxf3ects
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
       touch: true

@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Adhesive Spittle
 system:
   actions:
-    - _id: v1mvnwk3l6qllv5s
+    v1mvnwk3l6qllv5s:
+      _id: v1mvnwk3l6qllv5s
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Reflex partial
         type: ref
+      sort: 0
       target:
         value: one creature
   components:

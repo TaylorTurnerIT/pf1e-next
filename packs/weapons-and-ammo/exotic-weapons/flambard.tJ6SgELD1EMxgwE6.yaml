@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/flambard.PNG
 name: Flambard
 system:
   actions:
-    - _id: 0ucp7lpd8t6ijm1r
+    0ucp7lpd8t6ijm1r:
+      _id: 0ucp7lpd8t6ijm1r
       ability:
         attack: _default
         critMult: 2
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Flambard
   description:

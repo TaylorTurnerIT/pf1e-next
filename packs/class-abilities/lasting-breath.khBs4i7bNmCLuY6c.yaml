@@ -7,7 +7,8 @@ name: Lasting Breath
 system:
   abilityType: su
   actions:
-    - _id: 55p8vim70zaqslzb
+    55p8vim70zaqslzb:
+      _id: 55p8vim70zaqslzb
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: ally touched
   associations:

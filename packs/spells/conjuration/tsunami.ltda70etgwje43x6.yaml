@@ -7,7 +7,42 @@ img: icons/magic/water/wave-water-blue.webp
 name: Tsunami
 system:
   actions:
-    - _id: yo4y9ojgqtn15d7u
+    99VZ0dg5ykoc8atl:
+      _id: 99VZ0dg5ykoc8atl
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      damage:
+        parts:
+          - formula: 8d6
+            types:
+              - bludgeoning
+      name: Damage
+      save:
+        description: Fortitude halfes
+        type: fort
+      sort: 100000
+      uses:
+        cost: '0'
+        spellPointCost: '0'
+    sz7EGH6lEwUz0Xwn:
+      _id: sz7EGH6lEwUz0Xwn
+      ability:
+        attack: _key
+        critMult: 2
+        critRange: 20
+      actionType: mcman
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      attackBonus: '-@sizeBonus[Caster Size] + 8[Wave Size]'
+      bab: '@cl'
+      name: CMB
+      sort: 200000
+    yo4y9ojgqtn15d7u:
+      _id: yo4y9ojgqtn15d7u
       actionType: spellsave
       activation:
         type: standard
@@ -23,36 +58,7 @@ system:
         units: long
       save:
         description: see text
-    - _id: 99VZ0dg5ykoc8atl
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      damage:
-        parts:
-          - formula: 8d6
-            types:
-              - bludgeoning
-      name: Damage
-      save:
-        description: Fortitude halfes
-        type: fort
-      uses:
-        cost: '0'
-        spellPointCost: '0'
-    - _id: sz7EGH6lEwUz0Xwn
-      ability:
-        attack: _key
-        critMult: 2
-        critRange: 20
-      actionType: mcman
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      attackBonus: '-@sizeBonus[Caster Size] + 8[Wave Size]'
-      bab: '@cl'
-      name: CMB
+      sort: 0
   components:
     somatic: true
     verbal: true

@@ -7,12 +7,14 @@ name: Intense Focus (PSY)
 system:
   abilityType: ex
   actions:
-    - _id: iivkegd0c13b64po
+    iivkegd0c13b64po:
+      _id: iivkegd0c13b64po
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Psychic

@@ -7,7 +7,8 @@ name: Elemental Form (SHA) (Fire)
 system:
   abilityType: su
   actions:
-    - _id: m1o5iknavo9r68s8
+    m1o5iknavo9r68s8:
+      _id: m1o5iknavo9r68s8
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

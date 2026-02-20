@@ -7,7 +7,8 @@ name: Lure of the Heavens (SHA)
 system:
   abilityType: su
   actions:
-    - _id: mkVni54QNCYSZn1c
+    mkVni54QNCYSZn1c:
+      _id: mkVni54QNCYSZn1c
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Fly
       range:
         units: personal
+      sort: 0
   associations:
     classes:
       - Shaman

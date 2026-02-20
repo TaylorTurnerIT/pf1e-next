@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Magic Siege Engine
 system:
   actions:
-    - _id: mjxm105t1tmdsypf
+    mjxm105t1tmdsypf:
+      _id: mjxm105t1tmdsypf
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates (object)
         harmless: true
         type: will
+      sort: 0
       target:
         value: one siege engine touched
   components:

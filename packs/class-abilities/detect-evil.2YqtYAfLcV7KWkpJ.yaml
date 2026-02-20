@@ -7,12 +7,14 @@ name: Detect Evil
 system:
   abilityType: sp
   actions:
-    - _id: e87e4l5t1ovmolqf
+    e87e4l5t1ovmolqf:
+      _id: e87e4l5t1ovmolqf
       activation:
         type: move
         unchained:
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Paladin

@@ -7,7 +7,8 @@ name: Night Terror
 system:
   abilityType: su
   actions:
-    - _id: cdmvdojhoqp5fep4
+    cdmvdojhoqp5fep4:
+      _id: cdmvdojhoqp5fep4
       ability:
         attack: cha
         critMult: 2
@@ -70,6 +71,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
         description: Will negates, see text
         type: will
+      sort: 0
       target:
         value: one living creature
       touch: true

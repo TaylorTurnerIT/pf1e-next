@@ -7,7 +7,8 @@ img: icons/magic/death/undead-ghost-scream-teal.webp
 name: Speak with Haunt
 system:
   actions:
-    - _id: x02va8c175l36hcg
+    x02va8c175l36hcg:
+      _id: x02va8c175l36hcg
       actionType: spellsave
       activation:
         cost: 10
@@ -25,6 +26,7 @@ system:
       save:
         description: Will negates (see text)
         type: will
+      sort: 0
       target:
         value: one haunt
   components:

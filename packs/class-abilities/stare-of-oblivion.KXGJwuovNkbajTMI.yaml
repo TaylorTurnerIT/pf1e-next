@@ -7,7 +7,8 @@ name: Stare of Oblivion
 system:
   abilityType: sp
   actions:
-    - _id: 1w5k3vqw2jpiyc22
+    1w5k3vqw2jpiyc22:
+      _id: 1w5k3vqw2jpiyc22
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: medium
+      sort: 0
       target:
         value: one creature
   associations:

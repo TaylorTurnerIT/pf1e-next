@@ -7,7 +7,8 @@ name: Sand Bomb
 system:
   abilityType: su
   actions:
-    - _id: qJga4TiGwsJbbNVz
+    qJga4TiGwsJbbNVz:
+      _id: qJga4TiGwsJbbNVz
       ability:
         attack: dex
         critMult: 2
@@ -32,6 +33,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex negates blinded and halves splash damage
         type: ref
+      sort: 0
       splash: true
       touch: true
   associations:

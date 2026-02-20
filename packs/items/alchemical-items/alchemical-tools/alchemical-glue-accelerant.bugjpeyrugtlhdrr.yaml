@@ -7,24 +7,8 @@ img: icons/commodities/materials/slime-white.webp
 name: Alchemical Glue Accelerant
 system:
   actions:
-    - _id: vLiHP1W1KOnaSOj8
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      duration:
-        units: spec
-        value: 1 round and fully cured in 1 minute
-      measureTemplate:
-        size: '5'
-        type: rect
-      name: Use on large area
-      target:
-        value: Alchemical glue
-      uses:
-        cost: '20'
-    - _id: uNv9xBcTcr1x7pn0
+    uNv9xBcTcr1x7pn0:
+      _id: uNv9xBcTcr1x7pn0
       activation:
         type: standard
         unchained:
@@ -37,8 +21,28 @@ system:
         size: '5'
         type: rect
       name: Use on small area
+      sort: 100000
       target:
         value: Alchemical glue
+    vLiHP1W1KOnaSOj8:
+      _id: vLiHP1W1KOnaSOj8
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: spec
+        value: 1 round and fully cured in 1 minute
+      measureTemplate:
+        size: '5'
+        type: rect
+      name: Use on large area
+      sort: 0
+      target:
+        value: Alchemical glue
+      uses:
+        cost: '20'
   description:
     value: >-
       <p>This tiny dropper contains a liquid that speeds up the cure time of

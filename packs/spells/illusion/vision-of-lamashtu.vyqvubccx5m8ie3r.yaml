@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Vision of Lamashtu
 system:
   actions:
-    - _id: hbz4l0a28u64og37
+    hbz4l0a28u64og37:
+      _id: hbz4l0a28u64og37
       actionType: spellsave
       activation:
         cost: 10
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates (see text)
         type: will
+      sort: 0
       target:
         value: one living creature
   components:

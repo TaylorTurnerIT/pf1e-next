@@ -8,7 +8,8 @@ name: Shadow Blend
 system:
   abilityType: su
   actions:
-    - _id: Ueoh8ct7DqY8URgx
+    Ueoh8ct7DqY8URgx:
+      _id: Ueoh8ct7DqY8URgx
       activation:
         type: free
         unchained:
@@ -16,6 +17,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
   description:
     value: >-
       <p>In any illumination other than bright light, a dark creature blends

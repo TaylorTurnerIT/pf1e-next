@@ -6,7 +6,8 @@ img: systems/pf1/icons/spells/enchant-red-3.jpg
 name: Arcane Scent
 system:
   actions:
-    - _id: 5r7qoyu9w8pgtbxh
+    5r7qoyu9w8pgtbxh:
+      _id: 5r7qoyu9w8pgtbxh
       activation:
         type: swift
         unchained:
@@ -17,6 +18,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   description:

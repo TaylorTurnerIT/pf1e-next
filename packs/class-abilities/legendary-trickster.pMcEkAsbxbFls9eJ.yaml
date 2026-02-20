@@ -7,7 +7,8 @@ name: Legendary Trickster
 system:
   abilityType: su
   actions:
-    - _id: ajrmsmelkqm0itbc
+    ajrmsmelkqm0itbc:
+      _id: ajrmsmelkqm0itbc
       activation:
         type: free
         unchained:
@@ -15,6 +16,7 @@ system:
       duration:
         units: inst
       name: Use
+      sort: 0
   associations:
     classes:
       - Medium

@@ -7,12 +7,14 @@ name: Phrenic Pool
 system:
   abilityType: su
   actions:
-    - _id: tr7vyevvpam9e0lw
+    tr7vyevvpam9e0lw:
+      _id: tr7vyevvpam9e0lw
       activation:
         type: special
         unchained:
           type: special
       name: Use
+      sort: 0
   associations:
     classes:
       - Psychic

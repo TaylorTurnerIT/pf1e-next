@@ -7,7 +7,8 @@ img: systems/pf1/icons/skills/yellow_08.jpg
 name: Vive
 system:
   actions:
-    - _id: cij3OZjotwFKh4y4
+    cij3OZjotwFKh4y4:
+      _id: cij3OZjotwFKh4y4
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
         dc: '12'
         description: Fortitude negates
         type: fort
+      sort: 0
   description:
     value: >-
       <p>Vive revitalizes the body at the cost of mental acuity. This

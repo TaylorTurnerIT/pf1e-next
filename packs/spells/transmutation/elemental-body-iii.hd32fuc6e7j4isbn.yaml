@@ -7,7 +7,8 @@ img: icons/magic/fire/elemental-fire-flying.webp
 name: Elemental Body III
 system:
   actions:
-    - _id: ty1y107g4rhaxvbk
+    ty1y107g4rhaxvbk:
+      _id: ty1y107g4rhaxvbk
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

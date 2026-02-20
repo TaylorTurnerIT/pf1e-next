@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Gaseous Form
 system:
   actions:
-    - _id: rb1g9tex82wq6j03
+    rb1g9tex82wq6j03:
+      _id: rb1g9tex82wq6j03
       activation:
         type: standard
         unchained:
@@ -20,10 +21,9 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: willing corporeal creature touched
-      targets:
-        limit: '1'
   components:
     divineFocus: 2
     material: true

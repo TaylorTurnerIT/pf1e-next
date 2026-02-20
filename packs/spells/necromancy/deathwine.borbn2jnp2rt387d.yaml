@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Deathwine
 system:
   actions:
-    - _id: 196cddfjfrw82ghl
+    196cddfjfrw82ghl:
+      _id: 196cddfjfrw82ghl
       actionType: spellsave
       activation:
         type: minute
@@ -21,6 +22,7 @@ system:
         units: touch
       save:
         description: none (object)
+      sort: 0
       target:
         value: 1 potion touched/level
   components:

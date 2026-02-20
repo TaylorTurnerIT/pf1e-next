@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Baphomet's Blessing
 system:
   actions:
-    - _id: y0mx3g6dtl8sw799
+    y0mx3g6dtl8sw799:
+      _id: y0mx3g6dtl8sw799
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: one living creature
   components:

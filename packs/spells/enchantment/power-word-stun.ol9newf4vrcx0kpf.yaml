@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Power Word Stun
 system:
   actions:
-    - _id: rkurfe1mvfkv61es
+    rkurfe1mvfkv61es:
+      _id: rkurfe1mvfkv61es
       activation:
         type: standard
         unchained:
@@ -18,10 +19,9 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: one creature with 150 hp or less
-      targets:
-        limit: '1'
   components:
     verbal: true
   description:

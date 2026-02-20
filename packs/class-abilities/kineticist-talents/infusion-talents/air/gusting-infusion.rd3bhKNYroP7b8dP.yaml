@@ -7,7 +7,8 @@ img: systems/pf1/icons/spells/wind-sky-3.jpg
 name: Gusting Infusion
 system:
   actions:
-    - _id: 1m6RKodkQucjyZLM
+    1m6RKodkQucjyZLM:
+      _id: 1m6RKodkQucjyZLM
       actionType: spellsave
       activation:
         type: nonaction
@@ -18,9 +19,11 @@ system:
         dc: 10[Base] + 1[Level] + @abilities.con.mod[Con]
         description: Fortitude negates
         type: fort
+      sort: 0
       uses:
         cost: '2'
-    - _id: 90n1fsfwJkTeXtVV
+    90n1fsfwJkTeXtVV:
+      _id: 90n1fsfwJkTeXtVV
       actionType: spellsave
       activation:
         type: nonaction
@@ -31,6 +34,7 @@ system:
         dc: 10[Base] + 1[Level] + @abilities.con.mod[Con]
         description: Fortitude Negates
         type: fort
+      sort: 100000
       uses:
         cost: '0'
   associations:

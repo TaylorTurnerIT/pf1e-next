@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Abyssal Vermin
 system:
   actions:
-    - _id: d3dpr69rgzp8i543
+    d3dpr69rgzp8i543:
+      _id: d3dpr69rgzp8i543
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Fortitude negates (see text)
         type: fort
+      sort: 0
       target:
         value: one vermin or vermin swarm
   components:

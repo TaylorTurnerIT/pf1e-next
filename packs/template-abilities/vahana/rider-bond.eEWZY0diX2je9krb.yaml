@@ -8,7 +8,8 @@ name: Rider Bond
 system:
   abilityType: su
   actions:
-    - _id: Bh0wZeteTUHRE3u6
+    Bh0wZeteTUHRE3u6:
+      _id: Bh0wZeteTUHRE3u6
       activation:
         type: free
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: seeText
+      sort: 0
   description:
     value: >-
       <p>A vahana's bond with its rider allows them to communicate

@@ -7,7 +7,8 @@ name: Windborne
 system:
   abilityType: sp
   actions:
-    - _id: v2win2so5h831k1c
+    v2win2so5h831k1c:
+      _id: v2win2so5h831k1c
       activation:
         type: swift
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: Self
   associations:

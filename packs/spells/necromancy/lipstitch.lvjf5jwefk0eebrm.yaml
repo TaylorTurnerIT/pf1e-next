@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Lipstitch
 system:
   actions:
-    - _id: ey2umeceisdzzfne
+    ey2umeceisdzzfne:
+      _id: ey2umeceisdzzfne
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: one creature
   components:

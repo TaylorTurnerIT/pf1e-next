@@ -7,12 +7,14 @@ name: Arcane Accuracy
 system:
   abilityType: su
   actions:
-    - _id: 995rmfg55sk75ikr
+    995rmfg55sk75ikr:
+      _id: 995rmfg55sk75ikr
       activation:
         type: swift
         unchained:
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Magus

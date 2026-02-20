@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Serren's Swift Girding
 system:
   actions:
-    - _id: 007xi4n16uzqh6nw
+    007xi4n16uzqh6nw:
+      _id: 007xi4n16uzqh6nw
       activation:
         type: standard
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: one willing creature/level
   components:

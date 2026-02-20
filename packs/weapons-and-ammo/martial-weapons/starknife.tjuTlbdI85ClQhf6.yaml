@@ -7,7 +7,33 @@ img: icons/weapons/thrown/shuriken-blue.webp
 name: Starknife
 system:
   actions:
-    - _id: w6e259sbegh59fk9
+    EAmLa4ulL7W8ilYM:
+      _id: EAmLa4ulL7W8ilYM
+      ability:
+        attack: _default
+        critMult: 3
+        critRange: 20
+        damage: str
+      actionType: twak
+      activation:
+        type: attack
+        unchained:
+          type: attack
+      damage:
+        parts:
+          - formula: sizeRoll(1, 4, @size)
+            types:
+              - piercing
+      duration:
+        units: inst
+      name: Throw
+      range:
+        maxIncrements: 5
+        units: ft
+        value: '20'
+      sort: 100000
+    w6e259sbegh59fk9:
+      _id: w6e259sbegh59fk9
       ability:
         attack: _default
         critMult: 3
@@ -31,31 +57,9 @@ system:
       range:
         units: melee
         value: '20'
+      sort: 0
       uses:
         cost: '0'
-    - _id: EAmLa4ulL7W8ilYM
-      ability:
-        attack: _default
-        critMult: 3
-        critRange: 20
-        damage: str
-      actionType: twak
-      activation:
-        type: attack
-        unchained:
-          type: attack
-      damage:
-        parts:
-          - formula: sizeRoll(1, 4, @size)
-            types:
-              - piercing
-      duration:
-        units: inst
-      name: Throw
-      range:
-        maxIncrements: 5
-        units: ft
-        value: '20'
   baseTypes:
     - Starknife
   description:

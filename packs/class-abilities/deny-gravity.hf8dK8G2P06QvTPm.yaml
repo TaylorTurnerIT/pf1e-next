@@ -7,7 +7,8 @@ name: Deny Gravity
 system:
   abilityType: su
   actions:
-    - _id: 0svmajszypfgbwct
+    0svmajszypfgbwct:
+      _id: 0svmajszypfgbwct
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: ally touched
   associations:

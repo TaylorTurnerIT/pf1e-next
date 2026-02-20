@@ -8,7 +8,8 @@ name: Magnetism
 system:
   abilityType: sp
   actions:
-    - _id: 9F4HMCIHEPWWM4Df
+    9F4HMCIHEPWWM4Df:
+      _id: 9F4HMCIHEPWWM4Df
       ability:
         attack: con
         critMult: 2
@@ -25,6 +26,7 @@ system:
           - >-
             SR: [[/r 1d20[Base] + @class.level[Caster Level] +
             @abilities.con.mod[Casting Modifier]]]
+      sort: 0
       uses:
         cost: '0'
   associations:

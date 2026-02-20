@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Trap the Soul
 system:
   actions:
-    - _id: ck217jxu2kht4epc
+    ck217jxu2kht4epc:
+      _id: ck217jxu2kht4epc
       actionType: spellsave
       activation:
         type: standard
@@ -22,10 +23,9 @@ system:
         units: close
       save:
         description: see text
+      sort: 0
       target:
         value: one creature
-      targets:
-        limit: '1'
   components:
     material: true
     somatic: true

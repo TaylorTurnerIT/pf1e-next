@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Plundered Power
 system:
   actions:
-    - _id: 1hu77ttphesadue8
+    1hu77ttphesadue8:
+      _id: 1hu77ttphesadue8
       actionType: spellsave
       activation:
         cost: 10
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

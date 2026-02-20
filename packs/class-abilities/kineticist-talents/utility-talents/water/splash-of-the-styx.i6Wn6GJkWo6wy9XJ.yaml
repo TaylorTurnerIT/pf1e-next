@@ -8,7 +8,8 @@ name: Splash of the Styx
 system:
   abilityType: sp
   actions:
-    - _id: 9FB510zsS0gDYM11
+    9FB510zsS0gDYM11:
+      _id: 9FB510zsS0gDYM11
       actionType: spellsave
       activation:
         type: standard
@@ -29,6 +30,7 @@ system:
         dc: 10[Base] + 5[Level] + @abilities.con.mod[Con]
         description: Will negates
         type: will
+      sort: 0
       target:
         value: creature touched
   associations:

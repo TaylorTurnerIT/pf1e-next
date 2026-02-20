@@ -7,7 +7,8 @@ img: icons/commodities/stone/paver-brick-brown.webp
 name: Wall of Stone
 system:
   actions:
-    - _id: r1j3ru2u6nmlaz8y
+    r1j3ru2u6nmlaz8y:
+      _id: r1j3ru2u6nmlaz8y
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
         units: medium
       save:
         description: see text
+      sort: 0
   components:
     divineFocus: 2
     material: true

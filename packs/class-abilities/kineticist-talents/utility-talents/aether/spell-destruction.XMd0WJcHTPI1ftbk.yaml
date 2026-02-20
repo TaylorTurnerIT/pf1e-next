@@ -8,20 +8,8 @@ name: Spell Destruction
 system:
   abilityType: sp
   actions:
-    - _id: qrdu2vfrwsyz948k
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      name: Use
-      range:
-        units: personal
-      target:
-        value: self
-      uses:
-        cost: '0'
-    - _id: 2dm83ad6kTg7OT53
+    2dm83ad6kTg7OT53:
+      _id: 2dm83ad6kTg7OT53
       activation:
         type: standard
         unchained:
@@ -33,8 +21,24 @@ system:
       name: Long-lasting
       range:
         units: personal
+      sort: 100000
       target:
         value: self
+    qrdu2vfrwsyz948k:
+      _id: qrdu2vfrwsyz948k
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      name: Use
+      range:
+        units: personal
+      sort: 0
+      target:
+        value: self
+      uses:
+        cost: '0'
   associations:
     classes:
       - Kineticist

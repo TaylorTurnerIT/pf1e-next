@@ -7,7 +7,20 @@ img: icons/weapons/thrown/ball-spiked.webp
 name: Caltrops
 system:
   actions:
-    - _id: fYunecqFrSBmcWnN
+    FbzhZuexuXZwf7h0:
+      _id: FbzhZuexuXZwf7h0
+      activation:
+        type: move
+        unchained:
+          cost: 2
+          type: action
+      measureTemplate:
+        size: '5'
+        type: rect
+      name: Use
+      sort: 100000
+    fYunecqFrSBmcWnN:
+      _id: fYunecqFrSBmcWnN
       ability:
         critMult: 2
         critRange: 20
@@ -29,18 +42,9 @@ system:
           - >-
             If the creature is wearing shoes or other footwear, it gets a +2
             armor bonus to AC.
+      sort: 0
       uses:
         cost: '0'
-    - _id: FbzhZuexuXZwf7h0
-      activation:
-        type: move
-        unchained:
-          cost: 2
-          type: action
-      measureTemplate:
-        size: '5'
-        type: rect
-      name: Use
   description:
     value: >-
       <p>A caltrop is a four-pronged metal spike crafted so that one prong

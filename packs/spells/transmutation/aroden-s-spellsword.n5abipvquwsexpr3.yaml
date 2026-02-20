@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Aroden's Spellsword
 system:
   actions:
-    - _id: v5ogdwhl4w81loyl
+    v5ogdwhl4w81loyl:
+      _id: v5ogdwhl4w81loyl
       actionType: spellsave
       activation:
         type: round
@@ -25,6 +26,7 @@ system:
         description: Will negates (object)
         harmless: true
         type: will
+      sort: 0
   components:
     focus: true
     somatic: true

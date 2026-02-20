@@ -7,12 +7,14 @@ name: Caging Strike
 system:
   abilityType: su
   actions:
-    - _id: h4x4lthit3q10dfw
+    h4x4lthit3q10dfw:
+      _id: h4x4lthit3q10dfw
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Inquisitor

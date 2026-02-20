@@ -6,7 +6,8 @@ img: icons/commodities/gems/pearl-glass-purple.webp
 name: Crystal Ball (See Invisibility)
 system:
   actions:
-    - _id: fg51b9hgvwj455fj
+    fg51b9hgvwj455fj:
+      _id: fg51b9hgvwj455fj
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
         dc: 10[Base] + 4[SL] + 2[CAM]
         description: Will negates
         type: will
+      sort: 0
   aura:
     school: div
   cl: 10

@@ -7,7 +7,16 @@ img: icons/equipment/hand/glove-cuffed-studded-red.webp
 name: Heated gloves
 system:
   actions:
-    - _id: aaFL1pChEtGd5HYu
+    TZooy4Oq5Q11fFMX:
+      _id: TZooy4Oq5Q11fFMX
+      activation:
+        type: minute
+        unchained:
+          type: minute
+      name: Replace heat packet
+      sort: 100000
+    aaFL1pChEtGd5HYu:
+      _id: aaFL1pChEtGd5HYu
       activation:
         type: full
         unchained:
@@ -17,12 +26,7 @@ system:
         units: hour
         value: '4'
       name: Activate
-    - _id: TZooy4Oq5Q11fFMX
-      activation:
-        type: minute
-        unchained:
-          type: minute
-      name: Replace heat packet
+      sort: 0
   description:
     value: >-
       <p>These thick, fur-lined gloves have several internal pockets containing

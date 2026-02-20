@@ -7,7 +7,8 @@ img: icons/weapons/thrown/bomb-fuse-black.webp
 name: M1914 Grenade (Fragmentation)
 system:
   actions:
-    - _id: 4pok671vfi75rydu
+    4pok671vfi75rydu:
+      _id: 4pok671vfi75rydu
       actionType: save
       activation:
         type: attack
@@ -34,6 +35,7 @@ system:
         dc: '15'
         description: Reflex half
         type: ref
+      sort: 0
   baseTypes:
     - M1914 Grenade (Fragmentation)
   description:

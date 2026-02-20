@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/inventory/badge-hammer.jpg
 name: Gravity clip
 system:
   actions:
-    - _id: rz820ccew95k000g
+    rz820ccew95k000g:
+      _id: rz820ccew95k000g
       activation:
         type: move
         unchained:
@@ -16,6 +17,7 @@ system:
         units: round
         value: '1'
       name: Use
+      sort: 0
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>

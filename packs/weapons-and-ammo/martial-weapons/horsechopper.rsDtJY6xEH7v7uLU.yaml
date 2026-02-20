@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/horsechopper.png
 name: Horsechopper
 system:
   actions:
-    - _id: e8wetbb5ychiho6f
+    e8wetbb5ychiho6f:
+      _id: e8wetbb5ychiho6f
       ability:
         attack: _default
         critMult: 3
@@ -32,6 +33,7 @@ system:
       range:
         units: reach
         value: '0'
+      sort: 0
   baseTypes:
     - Horsechopper
   description:

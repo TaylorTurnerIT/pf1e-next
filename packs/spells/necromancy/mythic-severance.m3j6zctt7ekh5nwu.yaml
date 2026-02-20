@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Mythic Severance
 system:
   actions:
-    - _id: x59zw7h7lxybtnj1
+    x59zw7h7lxybtnj1:
+      _id: x59zw7h7lxybtnj1
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

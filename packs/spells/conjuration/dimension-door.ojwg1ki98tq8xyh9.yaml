@@ -7,7 +7,8 @@ img: icons/magic/control/debuff-energy-snare-purple-pink.webp
 name: Dimension Door
 system:
   actions:
-    - _id: ho8rwzcx29vw372k
+    ho8rwzcx29vw372k:
+      _id: ho8rwzcx29vw372k
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: none and Will negates (object)
         type: will
+      sort: 0
       target:
         value: you and touched objects or other touched willing creatures
   components:

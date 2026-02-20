@@ -7,12 +7,14 @@ img: icons/commodities/materials/glass-orb-green.webp
 name: Clonepod
 system:
   actions:
-    - _id: 1tok7l01yt3dty82
+    1tok7l01yt3dty82:
+      _id: 1tok7l01yt3dty82
       activation:
         type: passive
         unchained:
           type: passive
       name: Use
+      sort: 0
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>

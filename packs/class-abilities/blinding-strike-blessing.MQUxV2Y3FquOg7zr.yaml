@@ -7,7 +7,8 @@ name: Blinding Strike (Blessing)
 system:
   abilityType: su
   actions:
-    - _id: ckbzs41tpk8fcnou
+    ckbzs41tpk8fcnou:
+      _id: ckbzs41tpk8fcnou
       actionType: save
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.wis.mod
         description: Reflex dazzles instead of blinds
         type: ref
+      sort: 0
       target:
         value: one foe
   associations:

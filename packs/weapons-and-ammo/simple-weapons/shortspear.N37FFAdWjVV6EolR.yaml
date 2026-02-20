@@ -7,7 +7,33 @@ img: systems/pf1/icons/items/weapons/shortspear.PNG
 name: Shortspear
 system:
   actions:
-    - _id: zm0hgspvrs1pzl9h
+    hJ2VecOQMqls0xFH:
+      _id: hJ2VecOQMqls0xFH
+      ability:
+        attack: _default
+        critMult: 2
+        critRange: 20
+        damage: str
+      actionType: twak
+      activation:
+        type: attack
+        unchained:
+          type: attack
+      damage:
+        parts:
+          - formula: sizeRoll(1, 6, @size)
+            types:
+              - piercing
+      duration:
+        units: inst
+      name: Throw
+      range:
+        maxIncrements: 5
+        units: ft
+        value: '20'
+      sort: 100000
+    zm0hgspvrs1pzl9h:
+      _id: zm0hgspvrs1pzl9h
       ability:
         attack: _default
         critMult: 2
@@ -31,31 +57,9 @@ system:
       range:
         units: melee
         value: '20'
+      sort: 0
       uses:
         cost: '0'
-    - _id: hJ2VecOQMqls0xFH
-      ability:
-        attack: _default
-        critMult: 2
-        critRange: 20
-        damage: str
-      actionType: twak
-      activation:
-        type: attack
-        unchained:
-          type: attack
-      damage:
-        parts:
-          - formula: sizeRoll(1, 6, @size)
-            types:
-              - piercing
-      duration:
-        units: inst
-      name: Throw
-      range:
-        maxIncrements: 5
-        units: ft
-        value: '20'
   baseTypes:
     - Shortspear
   description:

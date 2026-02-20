@@ -7,7 +7,8 @@ img: icons/creatures/magical/construct-iron-stomping-yellow.webp
 name: Giant Form I
 system:
   actions:
-    - _id: vzcsyo2pltazeof4
+    vzcsyo2pltazeof4:
+      _id: vzcsyo2pltazeof4
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

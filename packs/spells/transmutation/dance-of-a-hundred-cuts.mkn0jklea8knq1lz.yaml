@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Dance of a Hundred Cuts
 system:
   actions:
-    - _id: j19dqz0ozck6nwkt
+    j19dqz0ozck6nwkt:
+      _id: j19dqz0ozck6nwkt
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

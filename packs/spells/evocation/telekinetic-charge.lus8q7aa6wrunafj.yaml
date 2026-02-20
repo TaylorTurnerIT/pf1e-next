@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Telekinetic Charge
 system:
   actions:
-    - _id: 0r0nd3i9dffbd9nr
+    0r0nd3i9dffbd9nr:
+      _id: 0r0nd3i9dffbd9nr
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: one willing creature
   components:

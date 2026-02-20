@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Phantasmal Reminder
 system:
   actions:
-    - _id: poi0dm2ghcgyp568
+    poi0dm2ghcgyp568:
+      _id: poi0dm2ghcgyp568
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will disbelief, then Fortitude partial; see text
         type: fort
+      sort: 0
       target:
         value: one living creature
   components:

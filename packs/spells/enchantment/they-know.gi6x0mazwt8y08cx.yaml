@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: They Know
 system:
   actions:
-    - _id: 837s1fb7mkih6mc8
+    837s1fb7mkih6mc8:
+      _id: 837s1fb7mkih6mc8
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one intelligent creature
   components:

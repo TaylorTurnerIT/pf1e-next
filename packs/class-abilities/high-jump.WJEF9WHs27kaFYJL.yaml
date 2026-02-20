@@ -7,7 +7,8 @@ name: High Jump
 system:
   abilityType: ex
   actions:
-    - _id: ESKCF35gETADnnR2
+    ESKCF35gETADnnR2:
+      _id: ESKCF35gETADnnR2
       activation:
         type: swift
         unchained:
@@ -15,6 +16,7 @@ system:
       duration:
         units: inst
       name: Use
+      sort: 0
   associations:
     classes:
       - Monk

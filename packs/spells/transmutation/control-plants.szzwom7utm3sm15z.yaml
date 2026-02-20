@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Control Plants
 system:
   actions:
-    - _id: 2bw5nvsowvmvmsyl
+    2bw5nvsowvmvmsyl:
+      _id: 2bw5nvsowvmvmsyl
       actionType: spellsave
       activation:
         type: standard
@@ -17,15 +18,13 @@ system:
       duration:
         units: minute
         value: '@cl'
-      measureTemplate:
-        size: '15'
-        type: circle
       name: Use
       range:
         units: close
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: >-
           up to 2 HD/level of plant creatures, no two of which can be more than

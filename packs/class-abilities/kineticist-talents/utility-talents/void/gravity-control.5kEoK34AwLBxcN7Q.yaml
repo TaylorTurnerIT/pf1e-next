@@ -8,7 +8,8 @@ name: Gravity Control
 system:
   abilityType: sp
   actions:
-    - _id: m282TgUlgek1o760
+    m282TgUlgek1o760:
+      _id: m282TgUlgek1o760
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
       uses:

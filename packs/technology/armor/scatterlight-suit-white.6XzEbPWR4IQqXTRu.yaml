@@ -7,13 +7,15 @@ img: icons/equipment/chest/breastplate-layered-leather-blue-gold.webp
 name: Scatterlight suit (white)
 system:
   actions:
-    - _id: 87tg4y92qvd1gk0g
+    87tg4y92qvd1gk0g:
+      _id: 87tg4y92qvd1gk0g
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
       name: Use
+      sort: 0
   armor:
     acp: 1
     dex: 8

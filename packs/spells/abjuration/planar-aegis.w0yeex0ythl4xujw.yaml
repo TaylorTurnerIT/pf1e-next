@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Planar Aegis
 system:
   actions:
-    - _id: j224rbzfz8nzik86
+    j224rbzfz8nzik86:
+      _id: j224rbzfz8nzik86
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

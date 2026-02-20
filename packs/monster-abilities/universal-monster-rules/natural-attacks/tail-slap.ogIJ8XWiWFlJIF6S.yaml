@@ -7,7 +7,8 @@ img: systems/pf1/icons/skills/weapon_07.jpg
 name: Tail Slap
 system:
   actions:
-    - _id: 54ucgahdjkmgzp2s
+    54ucgahdjkmgzp2s:
+      _id: 54ucgahdjkmgzp2s
       ability:
         attack: str
         critMult: 2
@@ -29,6 +30,7 @@ system:
         primary: false
       range:
         units: melee
+      sort: 0
       tag: tailSlap
   baseTypes:
     - Tail Slap

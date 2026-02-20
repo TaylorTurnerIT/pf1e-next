@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/katar-tribladed.PNG
 name: Tri-Bladed Katar
 system:
   actions:
-    - _id: s7r5m6jv4rrws1fs
+    s7r5m6jv4rrws1fs:
+      _id: s7r5m6jv4rrws1fs
       ability:
         attack: _default
         critMult: 4
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Punching Dagger
   description:

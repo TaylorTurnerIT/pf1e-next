@@ -7,14 +7,17 @@ name: Summon Spirit
 system:
   abilityType: sp
   actions:
-    - _id: OtYIGatPh6Zpum2L
+    OtYIGatPh6Zpum2L:
+      _id: OtYIGatPh6Zpum2L
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Seal Bargain
+      sort: 0
       tag: start
-    - _id: pp2yj60g1XyfGxu8
+    pp2yj60g1XyfGxu8:
+      _id: pp2yj60g1XyfGxu8
       activation:
         type: standard
         unchained:
@@ -25,6 +28,7 @@ system:
       name: End Agreement
       range:
         units: unlimited
+      sort: 100000
       tag: end
   associations:
     classes:

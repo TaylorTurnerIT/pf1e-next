@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Aroden's Magic Army
 system:
   actions:
-    - _id: 2crn9yu7s27wgu14
+    2crn9yu7s27wgu14:
+      _id: 2crn9yu7s27wgu14
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates (object)
         harmless: true
         type: will
+      sort: 0
       target:
         value: weapons carried by allies
   components:

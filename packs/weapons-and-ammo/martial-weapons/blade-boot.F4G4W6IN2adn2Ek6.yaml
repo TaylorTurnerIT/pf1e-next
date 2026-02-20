@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/blade-boot.png
 name: Blade Boot
 system:
   actions:
-    - _id: jy4gvpg3xlbxznaw
+    jy4gvpg3xlbxznaw:
+      _id: jy4gvpg3xlbxznaw
       ability:
         attack: _default
         critMult: 2
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Blade Boot
   description:

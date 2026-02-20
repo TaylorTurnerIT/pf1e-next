@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Gorum's Armor
 system:
   actions:
-    - _id: ekaoho3kg1a7o05z
+    ekaoho3kg1a7o05z:
+      _id: ekaoho3kg1a7o05z
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Fortitude negates
         harmless: true
         type: fort
+      sort: 0
       target:
         value: 1 suit of metal armor or 1 metal shield
   components:

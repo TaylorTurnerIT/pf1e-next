@@ -7,7 +7,8 @@ name: Beguiling Touch
 system:
   abilityType: sp
   actions:
-    - _id: 8py47srt072pt7sw
+    8py47srt072pt7sw:
+      _id: 8py47srt072pt7sw
       activation:
         type: standard
         unchained:
@@ -17,6 +18,7 @@ system:
         units: round
         value: max(1, floor(@class.unlevel / 2))
       name: Use
+      sort: 0
   associations:
     classes:
       - Wizard

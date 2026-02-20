@@ -7,7 +7,34 @@ img: systems/pf1/icons/items/weapons/scythe.PNG
 name: Kusarigama
 system:
   actions:
-    - _id: kl1yscmeor73vbs4
+    CXfmu6Dm2BxwS4Ql:
+      _id: CXfmu6Dm2BxwS4Ql
+      ability:
+        attack: _default
+        critMult: 2
+        critRange: 20
+        damage: str
+      actionType: mwak
+      activation:
+        type: attack
+        unchained:
+          type: attack
+      damage:
+        parts:
+          - formula: sizeRoll(1, 6, @size)
+            types:
+              - bludgeoning
+      duration:
+        units: inst
+      extraAttacks:
+        type: standard
+      name: Attack (Bludgeoning)
+      range:
+        units: reach
+      sort: 100000
+      tag: dancingWasp
+    kl1yscmeor73vbs4:
+      _id: kl1yscmeor73vbs4
       ability:
         attack: _default
         critMult: 2
@@ -31,30 +58,7 @@ system:
       range:
         units: melee
         value: '0'
-    - _id: CXfmu6Dm2BxwS4Ql
-      ability:
-        attack: _default
-        critMult: 2
-        critRange: 20
-        damage: str
-      actionType: mwak
-      activation:
-        type: attack
-        unchained:
-          type: attack
-      damage:
-        parts:
-          - formula: sizeRoll(1, 6, @size)
-            types:
-              - bludgeoning
-      duration:
-        units: inst
-      extraAttacks:
-        type: standard
-      name: Attack (Bludgeoning)
-      range:
-        units: reach
-      tag: dancingWasp
+      sort: 0
   baseTypes:
     - Kusarigama
   description:

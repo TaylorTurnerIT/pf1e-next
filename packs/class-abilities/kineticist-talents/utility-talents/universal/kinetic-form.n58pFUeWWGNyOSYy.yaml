@@ -8,20 +8,8 @@ name: Kinetic Form
 system:
   abilityType: sp
   actions:
-    - _id: zb56qqznyocj72tc
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      duration:
-        units: seeText
-      name: Large
-      range:
-        units: personal
-      target:
-        value: self
-    - _id: 42IuDeZvgzQuXqMd
+    42IuDeZvgzQuXqMd:
+      _id: 42IuDeZvgzQuXqMd
       activation:
         type: standard
         unchained:
@@ -32,10 +20,26 @@ system:
       name: Huge
       range:
         units: personal
+      sort: 100000
       target:
         value: self
       uses:
         cost: '2'
+    zb56qqznyocj72tc:
+      _id: zb56qqznyocj72tc
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: seeText
+      name: Large
+      range:
+        units: personal
+      sort: 0
+      target:
+        value: self
   associations:
     classes:
       - Kineticist

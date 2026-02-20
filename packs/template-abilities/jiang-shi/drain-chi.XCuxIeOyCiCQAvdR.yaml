@@ -8,7 +8,8 @@ name: Drain Chi
 system:
   abilityType: su
   actions:
-    - _id: aEaCAgGHAJyZ2Ngo
+    aEaCAgGHAJyZ2Ngo:
+      _id: aEaCAgGHAJyZ2Ngo
       actionType: save
       activation:
         type: nonaction
@@ -19,6 +20,7 @@ system:
         dc: 10 + floor(@attributes.hd.total / 2) + @abilities.cha.mod
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: grappled creature
   description:

@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Burst Bonds
 system:
   actions:
-    - _id: utexc6j809ibbxpx
+    utexc6j809ibbxpx:
+      _id: utexc6j809ibbxpx
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Fortitude half (object)
         type: fort
+      sort: 0
       target:
         value: one object or creature restraining you
   components:

@@ -7,12 +7,14 @@ name: Diamond Mind (UC)
 system:
   abilityType: su
   actions:
-    - _id: fgh2594eght2abcb
+    fgh2594eght2abcb:
+      _id: fgh2594eght2abcb
       activation:
         type: swift
         unchained:
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Monk (Unchained)

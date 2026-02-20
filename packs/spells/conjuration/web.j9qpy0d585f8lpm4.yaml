@@ -7,7 +7,8 @@ img: icons/creatures/webs/web-spider-white-green.webp
 name: Web
 system:
   actions:
-    - _id: q55kmpb4pm75lgn8
+    q55kmpb4pm75lgn8:
+      _id: q55kmpb4pm75lgn8
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
       save:
         description: Reflex negates; see text
         type: ref
+      sort: 0
   components:
     material: true
     somatic: true

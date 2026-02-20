@@ -7,7 +7,8 @@ img: icons/weapons/thrown/bomb-gas-grey-purple.webp
 name: Gas Cylinder
 system:
   actions:
-    - _id: p6zuetip9wyfsbsh
+    p6zuetip9wyfsbsh:
+      _id: p6zuetip9wyfsbsh
       ability:
         attack: _default
         critMult: 2
@@ -26,6 +27,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Gas Cylinder
   description:

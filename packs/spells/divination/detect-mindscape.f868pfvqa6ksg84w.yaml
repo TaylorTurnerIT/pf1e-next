@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
 name: Detect Mindscape
 system:
   actions:
-    - _id: d4zlqyvp9ulk1e22
+    d4zlqyvp9ulk1e22:
+      _id: d4zlqyvp9ulk1e22
       actionType: spellsave
       activation:
         type: standard
@@ -34,6 +35,7 @@ system:
       save:
         description: Will negates; see text
         type: will
+      sort: 0
   components:
     somatic: true
     verbal: true

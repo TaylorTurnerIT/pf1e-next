@@ -7,7 +7,8 @@ name: Aura of Vengeance
 system:
   abilityType: su
   actions:
-    - _id: iw9yvge99gqhtfow
+    iw9yvge99gqhtfow:
+      _id: iw9yvge99gqhtfow
       activation:
         type: free
         unchained:
@@ -18,6 +19,7 @@ system:
       range:
         units: ft
         value: '10'
+      sort: 0
       target:
         value: allies
   associations:

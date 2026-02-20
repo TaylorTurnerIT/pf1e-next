@@ -7,7 +7,8 @@ img: icons/magic/control/sleep-bubble-purple.webp
 name: Sleep
 system:
   actions:
-    - _id: 2etzse13ptdz5qbg
+    2etzse13ptdz5qbg:
+      _id: 2etzse13ptdz5qbg
       actionType: spellsave
       activation:
         type: round
@@ -27,6 +28,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
   components:
     material: true
     somatic: true

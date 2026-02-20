@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Trade Items
 system:
   actions:
-    - _id: a82v2j1as4ci75hw
+    a82v2j1as4ci75hw:
+      _id: a82v2j1as4ci75hw
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Will negates (object)
         type: will
+      sort: 0
       target:
         value: one object weighing no more than 5 lbs./level
   components:

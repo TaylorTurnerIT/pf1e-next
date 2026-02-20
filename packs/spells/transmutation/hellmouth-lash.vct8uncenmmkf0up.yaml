@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Hellmouth Lash
 system:
   actions:
-    - _id: sjukyt2lrxtdkblt
+    sjukyt2lrxtdkblt:
+      _id: sjukyt2lrxtdkblt
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

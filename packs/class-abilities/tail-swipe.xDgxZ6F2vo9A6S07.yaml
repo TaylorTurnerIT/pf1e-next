@@ -7,12 +7,14 @@ name: Tail Swipe
 system:
   abilityType: ex
   actions:
-    - _id: 300mgta4hsg34j3t
+    300mgta4hsg34j3t:
+      _id: 300mgta4hsg34j3t
       activation:
         type: passive
         unchained:
           type: passive
       name: Use
+      sort: 0
   associations:
     classes:
       - Oracle

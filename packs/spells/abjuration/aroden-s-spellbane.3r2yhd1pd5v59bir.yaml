@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Aroden's Spellbane
 system:
   actions:
-    - _id: qq8ywewr3iaccnpx
+    qq8ywewr3iaccnpx:
+      _id: qq8ywewr3iaccnpx
       activation:
         type: standard
         unchained:
@@ -29,6 +30,7 @@ system:
       range:
         units: ft
         value: '10'
+      sort: 0
   components:
     focus: true
     somatic: true

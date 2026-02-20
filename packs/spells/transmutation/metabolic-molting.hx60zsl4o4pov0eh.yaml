@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Metabolic Molting
 system:
   actions:
-    - _id: 4wahe8wlwjf06chv
+    4wahe8wlwjf06chv:
+      _id: 4wahe8wlwjf06chv
       actionType: spellsave
       activation:
         cost: 10
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: willing creature or dead body touched
   components:

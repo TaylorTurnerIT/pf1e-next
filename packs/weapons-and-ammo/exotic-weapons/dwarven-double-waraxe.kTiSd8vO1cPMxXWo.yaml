@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/waraxe-dwarven-double.png
 name: Dwarven Double Waraxe
 system:
   actions:
-    - _id: ubl0aque4zljid2i
+    ubl0aque4zljid2i:
+      _id: ubl0aque4zljid2i
       ability:
         attack: _default
         critMult: 3
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Dwarven Double Waraxe
   description:

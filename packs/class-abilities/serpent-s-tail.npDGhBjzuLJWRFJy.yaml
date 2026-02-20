@@ -7,12 +7,14 @@ name: Serpent's Tail
 system:
   abilityType: su
   actions:
-    - _id: 6x8how6nlpkxbrc4
+    6x8how6nlpkxbrc4:
+      _id: 6x8how6nlpkxbrc4
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Sorcerer

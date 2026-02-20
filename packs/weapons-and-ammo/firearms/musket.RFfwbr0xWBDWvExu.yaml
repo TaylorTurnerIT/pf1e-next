@@ -7,7 +7,8 @@ img: icons/weapons/guns/gun-wood.webp
 name: Musket
 system:
   actions:
-    - _id: 7ejexe4mmovdera6
+    7ejexe4mmovdera6:
+      _id: 7ejexe4mmovdera6
       ability:
         attack: _default
         critMult: 4
@@ -34,6 +35,7 @@ system:
         maxIncrements: 10
         units: ft
         value: '40'
+      sort: 0
   ammo:
     capacity: 1
     explode: 5

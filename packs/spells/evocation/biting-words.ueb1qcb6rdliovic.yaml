@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Biting Words
 system:
   actions:
-    - _id: o5ib66tjezd6z82r
+    o5ib66tjezd6z82r:
+      _id: o5ib66tjezd6z82r
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: you
   components:

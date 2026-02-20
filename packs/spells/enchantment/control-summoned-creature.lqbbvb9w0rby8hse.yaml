@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Control Summoned Creature
 system:
   actions:
-    - _id: 6ezmytx2095azgsd
+    6ezmytx2095azgsd:
+      _id: 6ezmytx2095azgsd
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one summoned creature
   components:

@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Hex Glyph
 system:
   actions:
-    - _id: iklatiu77un9tl7c
+    iklatiu77un9tl7c:
+      _id: iklatiu77un9tl7c
       actionType: spellsave
       activation:
         cost: 10
@@ -26,9 +27,11 @@ system:
       save:
         description: see text
         type: ref
+      sort: 0
       target:
         value: object touched or up to 5 sq. ft./level
-    - _id: tvXpSLRJwAUP5m8O
+    tvXpSLRJwAUP5m8O:
+      _id: tvXpSLRJwAUP5m8O
       actionType: spellsave
       activation:
         cost: 10
@@ -50,6 +53,7 @@ system:
       save:
         description: see text
         type: ref
+      sort: 100000
       target:
         value: object touched or up to 5 sq. ft./level
   components:

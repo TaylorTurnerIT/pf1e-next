@@ -7,7 +7,8 @@ img: icons/magic/unholy/hand-claw-fire-blue.webp
 name: Chill Touch
 system:
   actions:
-    - _id: y2lf3wyczk8nbwtu
+    y2lf3wyczk8nbwtu:
+      _id: y2lf3wyczk8nbwtu
       actionType: spellsave
       activation:
         type: standard
@@ -22,10 +23,9 @@ system:
       save:
         description: Fortitude partial or Will negates; see text
         type: fort
+      sort: 0
       target:
         value: creature or creatures touched (up to one/level)
-      targets:
-        limit: '@cl'
   components:
     somatic: true
     verbal: true

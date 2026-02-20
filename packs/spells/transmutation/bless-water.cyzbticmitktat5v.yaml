@@ -7,7 +7,8 @@ img: icons/magic/holy/chalice-glowing-gold-water.webp
 name: Bless Water
 system:
   actions:
-    - _id: 6uldznxy2snp4frs
+    6uldznxy2snp4frs:
+      _id: 6uldznxy2snp4frs
       actionType: spellsave
       activation:
         type: minute
@@ -21,6 +22,7 @@ system:
       save:
         description: Will negates (object)
         type: will
+      sort: 0
       target:
         value: flask of water touched
   components:

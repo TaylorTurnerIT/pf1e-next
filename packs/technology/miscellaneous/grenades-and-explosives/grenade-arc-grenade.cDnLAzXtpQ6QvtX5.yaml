@@ -7,40 +7,8 @@ img: icons/weapons/thrown/bomb-fuse-black-pink.webp
 name: Grenade (arc grenade)
 system:
   actions:
-    - _id: UCyVwr3y2jcj54bU
-      activation:
-        type: free
-        unchained:
-          type: free
-      duration:
-        units: inst
-      measureTemplate:
-        size: '20'
-        type: circle
-      name: Prime
-      uses:
-        cost: '0'
-        self:
-          per: single
-          value: 1
-    - _id: g7s3jy2fkhntvk2s
-      ability:
-        attack: _default
-        critMult: 2
-        critRange: 20
-      actionType: twak
-      activation:
-        type: attack
-        unchained:
-          type: attack
-      duration:
-        units: seeText
-      name: Throw
-      range:
-        maxIncrements: 5
-        units: ft
-        value: '10'
-    - _id: O89pVgUJQDmV1GrY
+    O89pVgUJQDmV1GrY:
+      _id: O89pVgUJQDmV1GrY
       activation:
         type: nonaction
         unchained:
@@ -64,9 +32,47 @@ system:
         dc: '15'
         description: Reflex half
         type: ref
+      sort: 200000
       splash: true
       uses:
         cost: '0'
+    UCyVwr3y2jcj54bU:
+      _id: UCyVwr3y2jcj54bU
+      activation:
+        type: free
+        unchained:
+          type: free
+      duration:
+        units: inst
+      measureTemplate:
+        size: '20'
+        type: circle
+      name: Prime
+      sort: 0
+      uses:
+        cost: '0'
+        self:
+          per: single
+          value: 1
+    g7s3jy2fkhntvk2s:
+      _id: g7s3jy2fkhntvk2s
+      ability:
+        attack: _default
+        critMult: 2
+        critRange: 20
+      actionType: twak
+      activation:
+        type: attack
+        unchained:
+          type: attack
+      duration:
+        units: seeText
+      name: Throw
+      range:
+        maxIncrements: 5
+        units: ft
+        value: '10'
+      sort: 100000
   description:
     unidentified: <p>A small cylindrical device.</p>
     value: >-

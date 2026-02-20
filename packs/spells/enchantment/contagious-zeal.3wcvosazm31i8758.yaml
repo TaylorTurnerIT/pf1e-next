@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Contagious Zeal
 system:
   actions:
-    - _id: 2htqpew819iuewfi
+    2htqpew819iuewfi:
+      _id: 2htqpew819iuewfi
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: one creature
   components:

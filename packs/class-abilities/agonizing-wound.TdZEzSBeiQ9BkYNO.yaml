@@ -7,7 +7,8 @@ name: Agonizing Wound
 system:
   abilityType: su
   actions:
-    - _id: 7rwe2x9460ahbtc7
+    7rwe2x9460ahbtc7:
+      _id: 7rwe2x9460ahbtc7
       actionType: save
       activation:
         type: free
@@ -21,6 +22,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Will negates
         type: will
+      sort: 0
   associations:
     classes:
       - Psychic

@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Straitjacket
 system:
   actions:
-    - _id: wc6flb7p4rq4asxt
+    wc6flb7p4rq4asxt:
+      _id: wc6flb7p4rq4asxt
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: one creature
   components:

@@ -7,7 +7,8 @@ img: systems/pf1/icons/spells/haste-royal-1.jpg
 name: Aid
 system:
   actions:
-    - _id: z3mn4crx0k8oqva0
+    z3mn4crx0k8oqva0:
+      _id: z3mn4crx0k8oqva0
       actionType: heal
       activation:
         type: standard
@@ -25,10 +26,9 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: living creature touched
-      targets:
-        limit: '1'
   components:
     divineFocus: 1
     somatic: true

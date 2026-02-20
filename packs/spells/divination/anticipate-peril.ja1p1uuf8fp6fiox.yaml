@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Anticipate Peril
 system:
   actions:
-    - _id: etxbkj1o5k1dfw9x
+    etxbkj1o5k1dfw9x:
+      _id: etxbkj1o5k1dfw9x
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: creature touched
   components:

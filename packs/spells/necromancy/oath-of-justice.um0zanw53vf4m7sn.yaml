@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Oath of Justice
 system:
   actions:
-    - _id: krizjjk377i3p9i5
+    krizjjk377i3p9i5:
+      _id: krizjjk377i3p9i5
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: two creatures touched
   components:

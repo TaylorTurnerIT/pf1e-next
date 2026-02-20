@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Akashic Communion
 system:
   actions:
-    - _id: wbcj2s5yzxo5931c
+    wbcj2s5yzxo5931c:
+      _id: wbcj2s5yzxo5931c
       activation:
         cost: 10
         type: minute
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
   components:
     divineFocus: 2
     material: true

@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Contingent Venom
 system:
   actions:
-    - _id: 19hgaq8u6spna9cp
+    19hgaq8u6spna9cp:
+      _id: 19hgaq8u6spna9cp
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: one dose of poison or one venomous creature
   components:

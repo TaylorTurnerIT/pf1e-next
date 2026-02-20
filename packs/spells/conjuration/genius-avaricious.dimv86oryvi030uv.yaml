@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Genius Avaricious
 system:
   actions:
-    - _id: s0a7wbraadamswfo
+    s0a7wbraadamswfo:
+      _id: s0a7wbraadamswfo
       activation:
         cost: 10
         type: minute
@@ -23,6 +24,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
   components:
     focus: true
     material: true

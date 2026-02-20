@@ -7,7 +7,51 @@ name: Strafe Bomb
 system:
   abilityType: su
   actions:
-    - _id: GEjBVedZez7GqFOU
+    DQKo53mMF68PiltC:
+      _id: DQKo53mMF68PiltC
+      ability:
+        attack: dex
+        critMult: 2
+        critRange: 20
+        damage: int
+        damageMult: 1
+      actionType: twak
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      damage:
+        nonCritParts:
+          - formula: (ceil(@class.unlevel / 2) - 1)d6
+            types:
+              - fire
+        parts:
+          - formula: 1d6
+            types:
+              - fire
+      duration:
+        units: inst
+      measureTemplate:
+        color: '#eb7100'
+        size: '80'
+        type: ray
+      name: Throw (Explosive)
+      notes:
+        effect:
+          - '[[ceil(@class.unlevel / 2) + @abilities.int.mod]] Splash Damage'
+      range:
+        units: ft
+        value: '80'
+      save:
+        dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
+        description: Reflex halves splash damage
+        type: ref
+      sort: 100000
+      splash: true
+      touch: true
+    GEjBVedZez7GqFOU:
+      _id: GEjBVedZez7GqFOU
       ability:
         attack: dex
         critMult: 2
@@ -47,47 +91,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex halves splash damage
         type: ref
-      splash: true
-      touch: true
-    - _id: DQKo53mMF68PiltC
-      ability:
-        attack: dex
-        critMult: 2
-        critRange: 20
-        damage: int
-        damageMult: 1
-      actionType: twak
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      damage:
-        nonCritParts:
-          - formula: (ceil(@class.unlevel / 2) - 1)d6
-            types:
-              - fire
-        parts:
-          - formula: 1d6
-            types:
-              - fire
-      duration:
-        units: inst
-      measureTemplate:
-        color: '#eb7100'
-        size: '80'
-        type: ray
-      name: Throw (Explosive)
-      notes:
-        effect:
-          - '[[ceil(@class.unlevel / 2) + @abilities.int.mod]] Splash Damage'
-      range:
-        units: ft
-        value: '80'
-      save:
-        dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
-        description: Reflex halves splash damage
-        type: ref
+      sort: 0
       splash: true
       touch: true
   associations:

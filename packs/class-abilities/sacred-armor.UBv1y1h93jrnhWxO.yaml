@@ -7,7 +7,8 @@ name: Sacred Armor
 system:
   abilityType: su
   actions:
-    - _id: gf55dpo3p6h3sj6e
+    gf55dpo3p6h3sj6e:
+      _id: gf55dpo3p6h3sj6e
       activation:
         type: swift
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

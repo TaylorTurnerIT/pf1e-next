@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Mantle of Calm
 system:
   actions:
-    - _id: s0ts918fb4bi63w4
+    s0ts918fb4bi63w4:
+      _id: s0ts918fb4bi63w4
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: none and Will negates (see text)
         type: will
+      sort: 0
       target:
         value: you
   components:

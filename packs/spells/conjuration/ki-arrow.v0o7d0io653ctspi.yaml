@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Ki Arrow
 system:
   actions:
-    - _id: duypsq1wxxkn2p5f
+    duypsq1wxxkn2p5f:
+      _id: duypsq1wxxkn2p5f
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Fortitude (object)
         type: fort
+      sort: 0
       target:
         value: 1 arrow touched
   components:

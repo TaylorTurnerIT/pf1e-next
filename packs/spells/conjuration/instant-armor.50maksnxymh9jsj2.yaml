@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Instant Armor
 system:
   actions:
-    - _id: 83x19iiueitm00a7
+    83x19iiueitm00a7:
+      _id: 83x19iiueitm00a7
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

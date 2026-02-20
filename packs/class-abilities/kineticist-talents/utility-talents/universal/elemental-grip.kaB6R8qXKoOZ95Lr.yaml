@@ -8,7 +8,16 @@ name: Elemental Grip
 system:
   abilityType: sp
   actions:
-    - _id: n5wslvwc1nba8fwg
+    GqwMWoXaWFxuYJlN:
+      _id: GqwMWoXaWFxuYJlN
+      activation:
+        type: standard
+        unchained:
+          type: nonaction
+      name: Remove Concentration
+      sort: 100000
+    n5wslvwc1nba8fwg:
+      _id: n5wslvwc1nba8fwg
       actionType: spellsave
       activation:
         type: standard
@@ -31,16 +40,11 @@ system:
         dc: 10[Base] + 3[Level] + @abilities.con.mod[Con]
         description: Will negates
         type: will
+      sort: 0
       target:
         value: creature with matching element subtype
       uses:
         cost: '0'
-    - _id: GqwMWoXaWFxuYJlN
-      activation:
-        type: standard
-        unchained:
-          type: nonaction
-      name: Remove Concentration
   associations:
     classes:
       - Kineticist

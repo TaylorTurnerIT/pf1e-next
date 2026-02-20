@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Sawtooth Terrain
 system:
   actions:
-    - _id: 8hbvqa4if52wxu2m
+    8hbvqa4if52wxu2m:
+      _id: 8hbvqa4if52wxu2m
       actionType: spellsave
       activation:
         type: round
@@ -24,6 +25,7 @@ system:
       save:
         description: Reflex negates
         type: ref
+      sort: 0
   components:
     divineFocus: 1
     somatic: true

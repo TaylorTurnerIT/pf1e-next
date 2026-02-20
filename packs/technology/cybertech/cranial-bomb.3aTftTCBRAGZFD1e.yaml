@@ -7,24 +7,8 @@ img: icons/commodities/tech/sensor-yellow.webp
 name: Cranial Bomb
 system:
   actions:
-    - _id: r8w5411m7khjkrwr
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      damage:
-        parts:
-          - formula: 2d6
-            types:
-              - fire
-          - formula: 2d6
-            types:
-              - bludgeoning
-      name: Detonate (implanted)
-      save:
-        description: Fortitude; see text
-        type: fort
-    - _id: Lz5qakFPzME4ZuwN
+    Lz5qakFPzME4ZuwN:
+      _id: Lz5qakFPzME4ZuwN
       activation:
         type: nonaction
         unchained:
@@ -46,6 +30,26 @@ system:
         dc: '13'
         description: Reflex halfes
         type: ref
+      sort: 100000
+    r8w5411m7khjkrwr:
+      _id: r8w5411m7khjkrwr
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      damage:
+        parts:
+          - formula: 2d6
+            types:
+              - fire
+          - formula: 2d6
+            types:
+              - bludgeoning
+      name: Detonate (implanted)
+      save:
+        description: Fortitude; see text
+        type: fort
+      sort: 0
   description:
     value: >-
       <p>A cranial bomb is a bomb implanted at the base of the skull that

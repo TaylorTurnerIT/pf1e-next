@@ -7,7 +7,8 @@ name: Wings of Heaven
 system:
   abilityType: su
   actions:
-    - _id: u5pazts9h7e6wlpa
+    u5pazts9h7e6wlpa:
+      _id: u5pazts9h7e6wlpa
       activation:
         type: swift
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

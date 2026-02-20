@@ -7,7 +7,8 @@ img: icons/commodities/tech/metal-panel.webp
 name: Memory Facet (Psyche)
 system:
   actions:
-    - _id: UXswgDh7MAcRg5a3
+    UXswgDh7MAcRg5a3:
+      _id: UXswgDh7MAcRg5a3
       actionType: spellsave
       activation:
         type: standard
@@ -19,6 +20,7 @@ system:
       name: Restore Robot
       range:
         units: touch
+      sort: 0
       target:
         value: object or construct touched
   artifact: true

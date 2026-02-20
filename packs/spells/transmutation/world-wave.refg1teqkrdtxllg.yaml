@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: World Wave
 system:
   actions:
-    - _id: xfwzg2312pfb5ble
+    xfwzg2312pfb5ble:
+      _id: xfwzg2312pfb5ble
       activation:
         type: standard
         unchained:
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: seeText
+      sort: 0
   components:
     divineFocus: 1
     somatic: true

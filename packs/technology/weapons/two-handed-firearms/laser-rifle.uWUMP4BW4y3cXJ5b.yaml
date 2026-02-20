@@ -7,7 +7,8 @@ img: icons/weapons/guns/gun-blunderbuss-gold.webp
 name: Laser rifle
 system:
   actions:
-    - _id: zzlu5fajx2q62k9b
+    zzlu5fajx2q62k9b:
+      _id: zzlu5fajx2q62k9b
       ability:
         attack: _default
         critMult: 2
@@ -31,6 +32,7 @@ system:
         maxIncrements: 10
         units: ft
         value: '150'
+      sort: 0
       touch: true
       uses:
         perAttack: true

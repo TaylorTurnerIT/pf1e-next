@@ -7,7 +7,8 @@ img: icons/skills/trades/profession-sailing-ship.webp
 name: Flying Skiff
 system:
   actions:
-    - _id: Cf19FEiACvM1KCoV
+    Cf19FEiACvM1KCoV:
+      _id: Cf19FEiACvM1KCoV
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
         dc: '20'
         description: Will negates
         type: will
+      sort: 0
       target:
         value: creature touched, or up to eight willing creatures joining hands
       uses:

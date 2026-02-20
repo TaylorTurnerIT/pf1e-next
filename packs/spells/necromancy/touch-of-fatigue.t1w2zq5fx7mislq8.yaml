@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Touch of Fatigue
 system:
   actions:
-    - _id: tuxxgmjsohpk2xdg
+    tuxxgmjsohpk2xdg:
+      _id: tuxxgmjsohpk2xdg
       actionType: spellsave
       activation:
         type: standard
@@ -23,10 +24,9 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: creature touched
-      targets:
-        limit: '1'
   components:
     material: true
     somatic: true

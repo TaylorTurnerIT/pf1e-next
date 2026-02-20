@@ -7,12 +7,14 @@ name: Metamagic Adept
 system:
   abilityType: ex
   actions:
-    - _id: 52P74A0ZlTAiaQN7
+    52P74A0ZlTAiaQN7:
+      _id: 52P74A0ZlTAiaQN7
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Use
+      sort: 0
   associations:
     classes:
       - Sorcerer

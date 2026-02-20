@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Disfiguring Touch
 system:
   actions:
-    - _id: ujcr6ppwk9jg7k7y
+    ujcr6ppwk9jg7k7y:
+      _id: ujcr6ppwk9jg7k7y
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: creature touched
   components:

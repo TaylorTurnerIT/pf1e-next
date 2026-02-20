@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Monstrous Physique I
 system:
   actions:
-    - _id: lz86eyc6pokrf92p
+    lz86eyc6pokrf92p:
+      _id: lz86eyc6pokrf92p
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

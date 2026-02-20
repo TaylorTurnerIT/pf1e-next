@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Blood Money
 system:
   actions:
-    - _id: 8qlwgossmxn8dh49
+    8qlwgossmxn8dh49:
+      _id: 8qlwgossmxn8dh49
       activation:
         type: swift
         unchained:
@@ -19,6 +20,7 @@ system:
       range:
         units: ft
         value: '0'
+      sort: 0
   components:
     somatic: true
     verbal: true

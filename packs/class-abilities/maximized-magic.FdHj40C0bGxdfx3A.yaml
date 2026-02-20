@@ -7,12 +7,14 @@ name: Maximized Magic
 system:
   abilityType: su
   actions:
-    - _id: eqmiyqi79rkemvfq
+    eqmiyqi79rkemvfq:
+      _id: eqmiyqi79rkemvfq
       activation:
         type: special
         unchained:
           type: special
       name: Use
+      sort: 0
   associations:
     classes:
       - Magus

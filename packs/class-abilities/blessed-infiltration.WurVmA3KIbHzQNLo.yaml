@@ -7,12 +7,14 @@ name: Blessed Infiltration
 system:
   abilityType: ex
   actions:
-    - _id: 0qfg6794auup8kf2
+    0qfg6794auup8kf2:
+      _id: 0qfg6794auup8kf2
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Inquisitor

@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Sow Thought
 system:
   actions:
-    - _id: n2rnkiklt8mppndw
+    n2rnkiklt8mppndw:
+      _id: n2rnkiklt8mppndw
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

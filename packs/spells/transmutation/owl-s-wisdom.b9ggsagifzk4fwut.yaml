@@ -7,7 +7,8 @@ img: icons/creatures/birds/raptor-owl-flying-moon.webp
 name: Owl's Wisdom
 system:
   actions:
-    - _id: bzpv150x23bc90xr
+    bzpv150x23bc90xr:
+      _id: bzpv150x23bc90xr
       actionType: spellsave
       activation:
         type: standard
@@ -24,10 +25,9 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature touched
-      targets:
-        limit: '1'
   components:
     divineFocus: 2
     material: true

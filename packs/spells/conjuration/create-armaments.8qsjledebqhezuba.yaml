@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Create Armaments
 system:
   actions:
-    - _id: o0jkbesnhzosg6ia
+    o0jkbesnhzosg6ia:
+      _id: o0jkbesnhzosg6ia
       activation:
         type: minute
         unchained:
@@ -19,6 +20,7 @@ system:
       range:
         units: ft
         value: '0'
+      sort: 0
   components:
     material: true
     somatic: true

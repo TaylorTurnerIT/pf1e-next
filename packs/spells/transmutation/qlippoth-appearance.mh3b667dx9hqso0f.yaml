@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Qlippoth Appearance
 system:
   actions:
-    - _id: gd42spi7cb2fwqoe
+    gd42spi7cb2fwqoe:
+      _id: gd42spi7cb2fwqoe
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates (see text)
         type: will
+      sort: 0
       target:
         value: you
   components:

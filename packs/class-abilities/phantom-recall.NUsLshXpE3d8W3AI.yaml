@@ -7,12 +7,14 @@ name: Phantom Recall
 system:
   abilityType: su
   actions:
-    - _id: w6ndky64iiizbkqs
+    w6ndky64iiizbkqs:
+      _id: w6ndky64iiizbkqs
       activation:
         type: swift
         unchained:
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Spiritualist

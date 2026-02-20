@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/crossbow-crank.PNG
 name: Light Crank Crossbow
 system:
   actions:
-    - _id: zwuuclnrxtf77yc2
+    zwuuclnrxtf77yc2:
+      _id: zwuuclnrxtf77yc2
       ability:
         attack: _default
         critMult: 2
@@ -33,6 +34,7 @@ system:
         maxIncrements: 10
         units: ft
         value: '80'
+      sort: 0
   ammo:
     type: bolt
   baseTypes:

@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Power Word Kill
 system:
   actions:
-    - _id: h8w7pzhrvdembquj
+    h8w7pzhrvdembquj:
+      _id: h8w7pzhrvdembquj
       activation:
         type: standard
         unchained:
@@ -18,10 +19,9 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: one living creature with 100 hp or less
-      targets:
-        limit: '1'
   components:
     verbal: true
   description:

@@ -7,7 +7,8 @@ img: icons/weapons/swords/swords-sharp-worn.webp
 name: Keen Edge
 system:
   actions:
-    - _id: 8a8el3s4f5r676wu
+    8a8el3s4f5r676wu:
+      _id: 8a8el3s4f5r676wu
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates (object)
         harmless: true
         type: will
+      sort: 0
       target:
         value: >-
           one weapon or 50 projectiles, all of which must be together at the

@@ -6,7 +6,8 @@ img: icons/skills/melee/hand-grip-sword-strike-orange.webp
 name: Step Up and Strike
 system:
   actions:
-    - _id: xRxQ2AJ8mQ715u2t
+    xRxQ2AJ8mQ715u2t:
+      _id: xRxQ2AJ8mQ715u2t
       activation:
         type: immediate
         unchained:
@@ -16,6 +17,7 @@ system:
       name: Use
       range:
         units: melee
+      sort: 0
   description:
     summary: Follow adjacent creature and attack as an immediate action
     value: >-

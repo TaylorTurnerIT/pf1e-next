@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Wail of the Banshee
 system:
   actions:
-    - _id: 11derkxbeaj9kqiz
+    11derkxbeaj9kqiz:
+      _id: 11derkxbeaj9kqiz
       actionType: spellsave
       activation:
         type: standard
@@ -16,20 +17,15 @@ system:
           type: action
       duration:
         units: inst
-      measureTemplate:
-        area: spread
-        size: '40'
-        type: circle
       name: Use
       range:
         units: close
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: one living creature/level within a 40-ft.-radius spread
-      targets:
-        limit: '@cl'
   components:
     verbal: true
   description:

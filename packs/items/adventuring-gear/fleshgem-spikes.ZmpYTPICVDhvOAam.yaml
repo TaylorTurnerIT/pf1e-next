@@ -7,7 +7,20 @@ img: icons/commodities/gems/gem-fragments-rough-green.webp
 name: Fleshgem, spikes
 system:
   actions:
-    - _id: ys3erpgs4lt5iszd
+    nNnpAAJsB1LRh96f:
+      _id: nNnpAAJsB1LRh96f
+      activation:
+        cost: 10
+        type: minute
+        unchained:
+          cost: 10
+          type: minute
+      duration:
+        units: inst
+      name: Implant
+      sort: 100000
+    ys3erpgs4lt5iszd:
+      _id: ys3erpgs4lt5iszd
       ability:
         attack: _default
         critMult: 2
@@ -31,16 +44,7 @@ system:
       name: Attack
       range:
         units: melee
-    - _id: nNnpAAJsB1LRh96f
-      activation:
-        cost: 10
-        type: minute
-        unchained:
-          cost: 10
-          type: minute
-      duration:
-        units: inst
-      name: Implant
+      sort: 0
   baseTypes:
     - Armor Spikes
   description:

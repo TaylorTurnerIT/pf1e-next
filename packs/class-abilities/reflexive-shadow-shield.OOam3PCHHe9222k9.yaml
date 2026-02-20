@@ -7,12 +7,14 @@ name: Reflexive Shadow Shield
 system:
   abilityType: su
   actions:
-    - _id: 7lgc9wpgub7n4frb
+    7lgc9wpgub7n4frb:
+      _id: 7lgc9wpgub7n4frb
       activation:
         type: immediate
         unchained:
           type: reaction
       name: Use
+      sort: 0
   associations:
     classes:
       - Rogue

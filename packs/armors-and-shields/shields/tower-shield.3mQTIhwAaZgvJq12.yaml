@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/armor/shield-tower.PNG
 name: Tower Shield
 system:
   actions:
-    - _id: QXyItA3mOcUSLR3f
+    QXyItA3mOcUSLR3f:
+      _id: QXyItA3mOcUSLR3f
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Grant total cover
       range:
         units: melee
+      sort: 0
   armor:
     acp: 10
     dex: 2

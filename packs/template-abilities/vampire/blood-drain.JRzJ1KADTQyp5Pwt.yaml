@@ -8,7 +8,8 @@ name: Blood Drain
 system:
   abilityType: su
   actions:
-    - _id: oLGf0LDIqNWyFiLB
+    oLGf0LDIqNWyFiLB:
+      _id: oLGf0LDIqNWyFiLB
       actionType: heal
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
       name: Heal self
       range:
         units: personal
+      sort: 0
   description:
     value: >-
       <p>A vampire can suck blood from a grappled opponent; if the vampire

@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: False Future
 system:
   actions:
-    - _id: s904vt39nzf8chm3
+    s904vt39nzf8chm3:
+      _id: s904vt39nzf8chm3
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates or Will disbelief (see text)
         type: will
+      sort: 0
       target:
         value: creature or object touched
   components:

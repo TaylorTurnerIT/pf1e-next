@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Keyhole
 system:
   actions:
-    - _id: 1bygvb87mbt0qo1i
+    1bygvb87mbt0qo1i:
+      _id: 1bygvb87mbt0qo1i
       actionType: spellsave
       activation:
         type: round
@@ -22,6 +23,7 @@ system:
         units: touch
       save:
         description: special (see text)
+      sort: 0
       target:
         value: one touched door or portal
   components:

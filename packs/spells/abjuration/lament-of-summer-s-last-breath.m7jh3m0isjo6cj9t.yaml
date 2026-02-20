@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Lament of Summer's Last Breath
 system:
   actions:
-    - _id: r6fefrxgbczbb9wh
+    r6fefrxgbczbb9wh:
+      _id: r6fefrxgbczbb9wh
       actionType: spellsave
       activation:
         type: standard
@@ -28,6 +29,7 @@ system:
       save:
         description: Will negates (see text)
         type: will
+      sort: 0
   components:
     verbal: true
   description:

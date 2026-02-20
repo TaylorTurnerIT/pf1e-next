@@ -7,7 +7,8 @@ img: icons/creatures/magical/fae-fairy-winged-glowing-green.webp
 name: Fey Form II
 system:
   actions:
-    - _id: dmoff68ta5c3p6w3
+    dmoff68ta5c3p6w3:
+      _id: dmoff68ta5c3p6w3
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

@@ -6,7 +6,8 @@ img: icons/tools/smithing/hammer-maul-steel-grey.webp
 name: Hammer
 system:
   actions:
-    - _id: otQ1Ww3XKlKVywfm
+    otQ1Ww3XKlKVywfm:
+      _id: otQ1Ww3XKlKVywfm
       ability:
         attack: str
         critMult: 2
@@ -28,6 +29,7 @@ system:
       name: Attack
       range:
         units: melee
+      sort: 0
   description:
     value: >-
       <p>If a <em>hammer</em> is used in combat, treat it as a one-handed

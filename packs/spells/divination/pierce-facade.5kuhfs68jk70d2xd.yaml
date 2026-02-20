@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Pierce Facade
 system:
   actions:
-    - _id: alsw2hvlio5qwz3k
+    alsw2hvlio5qwz3k:
+      _id: alsw2hvlio5qwz3k
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature touched
   components:

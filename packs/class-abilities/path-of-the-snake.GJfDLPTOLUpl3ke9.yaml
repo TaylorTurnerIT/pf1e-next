@@ -7,7 +7,8 @@ name: Path of the Snake
 system:
   abilityType: su
   actions:
-    - _id: ay27d52ybd6el67d
+    ay27d52ybd6el67d:
+      _id: ay27d52ybd6el67d
       activation:
         type: standard
         unchained:
@@ -19,9 +20,11 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
-    - _id: yYbKWxqTSlpR77eY
+    yYbKWxqTSlpR77eY:
+      _id: yYbKWxqTSlpR77eY
       activation:
         type: standard
         unchained:
@@ -30,6 +33,7 @@ system:
       duration:
         units: inst
       name: End effect
+      sort: 100000
       target:
         value: self
   associations:

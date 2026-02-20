@@ -7,7 +7,8 @@ name: Metmorphosis
 system:
   abilityType: su
   actions:
-    - _id: z7wykosmtf8i5y90
+    z7wykosmtf8i5y90:
+      _id: z7wykosmtf8i5y90
       activation:
         type: standard
         unchained:
@@ -16,6 +17,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

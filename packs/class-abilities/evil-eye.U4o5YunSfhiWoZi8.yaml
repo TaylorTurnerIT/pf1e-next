@@ -7,7 +7,8 @@ name: Evil Eye
 system:
   abilityType: su
   actions:
-    - _id: 4b8hasr2rdvulpvp
+    4b8hasr2rdvulpvp:
+      _id: 4b8hasr2rdvulpvp
       actionType: save
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Will reduces duration to 1 round
         type: will
+      sort: 0
       target:
         value: one creature
   associations:

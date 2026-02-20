@@ -7,7 +7,8 @@ name: Elemental Burst (UC)
 system:
   abilityType: su
   actions:
-    - _id: gp8ngig3lqnldhkd
+    gp8ngig3lqnldhkd:
+      _id: gp8ngig3lqnldhkd
       actionType: save
       activation:
         type: standard
@@ -26,6 +27,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.wis.mod
         description: Reflex half
         type: ref
+      sort: 0
       target:
         value: 30-ft. cone
       uses:

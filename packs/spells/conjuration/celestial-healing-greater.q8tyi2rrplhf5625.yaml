@@ -7,7 +7,8 @@ img: icons/magic/life/cross-beam-green.webp
 name: Celestial Healing, Greater
 system:
   actions:
-    - _id: jclj7fk03nl4ovxx
+    jclj7fk03nl4ovxx:
+      _id: jclj7fk03nl4ovxx
       actionType: heal
       activation:
         type: round
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature touched
   components:

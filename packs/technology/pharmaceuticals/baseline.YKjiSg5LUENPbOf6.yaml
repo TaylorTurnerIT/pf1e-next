@@ -7,7 +7,8 @@ img: systems/pf1/icons/skills/shadow_11.jpg
 name: Baseline
 system:
   actions:
-    - _id: NTfkK1qep222Oxp9
+    NTfkK1qep222Oxp9:
+      _id: NTfkK1qep222Oxp9
       activation:
         type: standard
         unchained:
@@ -23,6 +24,7 @@ system:
         dc: '14'
         description: Fortitude negates
         type: fort
+      sort: 0
   description:
     value: >-
       <p>An injection of baseline floods the brain with neuroinhibitors that

@@ -7,7 +7,109 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Elemental Touch
 system:
   actions:
-    - _id: s8np9790ruy9ar0n
+    9kpql7KtuxQw2gFl:
+      _id: 9kpql7KtuxQw2gFl
+      ability:
+        attack: _default
+        critMult: 2
+        critRange: 20
+      actionType: msak
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      damage:
+        parts:
+          - formula: 1d6
+            types:
+              - electric
+      duration:
+        dismiss: true
+        units: round
+        value: '@cl'
+      held: 1h
+      img: icons/magic/light/beam-rays-yellow-blue.webp
+      name: Electricity
+      range:
+        units: personal
+      save:
+        description: see text
+        type: fort
+      sort: 200000
+      target:
+        value: you
+      touch: true
+    QARmjwusK8SDfufl:
+      _id: QARmjwusK8SDfufl
+      ability:
+        attack: _default
+        critMult: 2
+        critRange: 20
+      actionType: msak
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      damage:
+        parts:
+          - formula: 1d6
+            types:
+              - fire
+      duration:
+        dismiss: true
+        units: round
+        value: '@cl'
+      held: 1h
+      img: icons/magic/light/beam-rays-orange.webp
+      name: Fire
+      notes:
+        effect:
+          - May cause target to catch fire (@Source[PZO1110;pages=444])
+      range:
+        units: personal
+      save:
+        description: see text
+      sort: 300000
+      target:
+        value: you
+      touch: true
+    QeGJmI6xNLlnk8pA:
+      _id: QeGJmI6xNLlnk8pA
+      ability:
+        attack: _default
+        critMult: 2
+        critRange: 20
+      actionType: msak
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      damage:
+        parts:
+          - formula: 1d6
+            types:
+              - cold
+      duration:
+        dismiss: true
+        units: round
+        value: '@cl'
+      held: 1h
+      img: icons/magic/light/beam-rays-teal-purple.webp
+      name: Cold
+      range:
+        units: personal
+      save:
+        description: see text
+        type: fort
+      sort: 100000
+      target:
+        value: you
+      touch: true
+    s8np9790ruy9ar0n:
+      _id: s8np9790ruy9ar0n
       ability:
         attack: _default
         critMult: 2
@@ -40,101 +142,7 @@ system:
       save:
         description: see text
         type: fort
-      target:
-        value: you
-      touch: true
-    - _id: QeGJmI6xNLlnk8pA
-      ability:
-        attack: _default
-        critMult: 2
-        critRange: 20
-      actionType: msak
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      damage:
-        parts:
-          - formula: 1d6
-            types:
-              - cold
-      duration:
-        dismiss: true
-        units: round
-        value: '@cl'
-      held: 1h
-      img: icons/magic/light/beam-rays-teal-purple.webp
-      name: Cold
-      range:
-        units: personal
-      save:
-        description: see text
-        type: fort
-      target:
-        value: you
-      touch: true
-    - _id: 9kpql7KtuxQw2gFl
-      ability:
-        attack: _default
-        critMult: 2
-        critRange: 20
-      actionType: msak
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      damage:
-        parts:
-          - formula: 1d6
-            types:
-              - electric
-      duration:
-        dismiss: true
-        units: round
-        value: '@cl'
-      held: 1h
-      img: icons/magic/light/beam-rays-yellow-blue.webp
-      name: Electricity
-      range:
-        units: personal
-      save:
-        description: see text
-        type: fort
-      target:
-        value: you
-      touch: true
-    - _id: QARmjwusK8SDfufl
-      ability:
-        attack: _default
-        critMult: 2
-        critRange: 20
-      actionType: msak
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      damage:
-        parts:
-          - formula: 1d6
-            types:
-              - fire
-      duration:
-        dismiss: true
-        units: round
-        value: '@cl'
-      held: 1h
-      img: icons/magic/light/beam-rays-orange.webp
-      name: Fire
-      notes:
-        effect:
-          - May cause target to catch fire (@Source[PZO1110;pages=444])
-      range:
-        units: personal
-      save:
-        description: see text
+      sort: 0
       target:
         value: you
       touch: true

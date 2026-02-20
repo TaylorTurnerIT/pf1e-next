@@ -7,7 +7,8 @@ name: Twisted Fortune
 system:
   abilityType: sp
   actions:
-    - _id: bz4v15u6afg50v4u
+    bz4v15u6afg50v4u:
+      _id: bz4v15u6afg50v4u
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       range:
         units: spec
         value: '30'
+      sort: 0
       target:
         value: one creature
   associations:

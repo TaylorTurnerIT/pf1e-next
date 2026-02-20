@@ -7,12 +7,14 @@ name: Song of the Fallen
 system:
   abilityType: su
   actions:
-    - _id: oazyzoc8rlgjk8vk
+    oazyzoc8rlgjk8vk:
+      _id: oazyzoc8rlgjk8vk
       activation:
         type: special
         unchained:
           type: special
       name: Use
+      sort: 0
   associations:
     classes:
       - Skald

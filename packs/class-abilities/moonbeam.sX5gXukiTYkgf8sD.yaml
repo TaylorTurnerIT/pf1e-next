@@ -7,7 +7,8 @@ name: Moonbeam
 system:
   abilityType: su
   actions:
-    - _id: vae71k2fq4ccd8hl
+    vae71k2fq4ccd8hl:
+      _id: vae71k2fq4ccd8hl
       ability:
         attack: dex
         critMult: 2
@@ -29,6 +30,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: one creature
       touch: true

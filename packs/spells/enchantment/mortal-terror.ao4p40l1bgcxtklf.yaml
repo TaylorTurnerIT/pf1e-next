@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Mortal Terror
 system:
   actions:
-    - _id: n8tqsa93flqv3g83
+    n8tqsa93flqv3g83:
+      _id: n8tqsa93flqv3g83
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will partial (see text)
         type: will
+      sort: 0
       target:
         value: one creature
   components:

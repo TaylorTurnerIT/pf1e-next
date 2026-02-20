@@ -7,7 +7,8 @@ img: icons/commodities/currency/coins-plain-stack-gold.webp
 name: Fool's Gold (VC)
 system:
   actions:
-    - _id: mqjz5f4o0v5e8n9d
+    mqjz5f4o0v5e8n9d:
+      _id: mqjz5f4o0v5e8n9d
       ability:
         attack: str
         critMult: 2
@@ -27,6 +28,7 @@ system:
       save:
         description: none or Will disbelief (see text)
         type: will
+      sort: 0
       target:
         value: objects touched
       touch: true

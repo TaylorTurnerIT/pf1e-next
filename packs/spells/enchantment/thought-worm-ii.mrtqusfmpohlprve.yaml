@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Thought Worm II
 system:
   actions:
-    - _id: l7nplejc8y4b5o8v
+    l7nplejc8y4b5o8v:
+      _id: l7nplejc8y4b5o8v
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

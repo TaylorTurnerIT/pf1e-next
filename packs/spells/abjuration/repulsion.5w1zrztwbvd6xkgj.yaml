@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Repulsion
 system:
   actions:
-    - _id: b5pjbx4ky1kr7g54
+    b5pjbx4ky1kr7g54:
+      _id: b5pjbx4ky1kr7g54
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
   components:
     divineFocus: 3
     focus: true

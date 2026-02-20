@@ -7,7 +7,8 @@ name: Orderly Casting
 system:
   abilityType: su
   actions:
-    - _id: rh340j1rlydznf0x
+    rh340j1rlydznf0x:
+      _id: rh340j1rlydznf0x
       activation:
         type: swift
         unchained:
@@ -16,6 +17,7 @@ system:
         units: minute
         value: '1'
       name: Use
+      sort: 0
   associations:
     classes:
       - Arcanist

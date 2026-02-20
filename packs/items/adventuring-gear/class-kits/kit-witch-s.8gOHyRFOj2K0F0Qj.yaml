@@ -98,12 +98,14 @@ system:
       name: Chalk
       system:
         actions:
-          - _id: 8uuJkzDw0m8gjycv
+          8uuJkzDw0m8gjycv:
+            _id: 8uuJkzDw0m8gjycv
             activation:
               type: move
               unchained:
                 type: action
             name: Use
+            sort: 0
         description:
           value: >-
             <p>This fat piece of white chalk easily marks wood, metal, or stone.
@@ -153,15 +155,18 @@ system:
       name: Torch
       system:
         actions:
-          - _id: 7IkvstJGhp2Kfl21
+          7IkvstJGhp2Kfl21:
+            _id: 7IkvstJGhp2Kfl21
             activation:
               type: full
               unchained:
                 cost: 3
                 type: action
             name: Enlight (using flint and steal)
+            sort: 0
             tag: ignite
-          - _id: KNOoanyFVJlRjrdg
+          KNOoanyFVJlRjrdg:
+            _id: KNOoanyFVJlRjrdg
             ability:
               attack: str
               damage: str
@@ -183,14 +188,17 @@ system:
             extraAttacks:
               type: standard
             name: Attack
+            sort: 100000
             uses:
               cost: '0'
-          - _id: shc8HOmsOaDPbFKX
+          shc8HOmsOaDPbFKX:
+            _id: shc8HOmsOaDPbFKX
             activation:
               type: nonaction
               unchained:
                 type: nonaction
             name: Extinguish
+            sort: 200000
             tag: extinguish
         description:
           value: >-
@@ -251,12 +259,14 @@ system:
       name: Soap
       system:
         actions:
-          - _id: ootoocddr3l2eoat
+          ootoocddr3l2eoat:
+            _id: ootoocddr3l2eoat
             activation:
               type: special
               unchained:
                 type: special
             name: Use
+            sort: 0
         description:
           value: >-
             <p>You can use this thick block of soap to scrub clothes, pots,
@@ -315,13 +325,15 @@ system:
       name: Flint And Steel
       system:
         actions:
-          - _id: nOah5FBBvcEip0El
+          nOah5FBBvcEip0El:
+            _id: nOah5FBBvcEip0El
             activation:
               type: full
               unchained:
                 cost: 3
                 type: action
             name: Light any fire
+            sort: 0
         description:
           value: >-
             <p>Lighting a <em>torch</em> with a <em>flint and steel</em> is a
@@ -478,12 +490,14 @@ system:
       name: Trail Rations
       system:
         actions:
-          - _id: VdYbDgVtRRoWmGoA
+          VdYbDgVtRRoWmGoA:
+            _id: VdYbDgVtRRoWmGoA
             activation:
               type: nonaction
               unchained:
                 type: nonaction
             name: Use
+            sort: 0
         description:
           value: >-
             <p>The listed price is for a day's worth of food. This bland food is
@@ -547,7 +561,17 @@ system:
       name: Candle
       system:
         actions:
-          - _id: su42oeevO8Sw3cKi
+          jhOeLTBf4RwThzDe:
+            _id: jhOeLTBf4RwThzDe
+            activation:
+              type: nonaction
+              unchained:
+                type: nonaction
+            name: Extinguish
+            sort: 100000
+            tag: extinguish
+          su42oeevO8Sw3cKi:
+            _id: su42oeevO8Sw3cKi
             activation:
               type: special
               unchained:
@@ -556,16 +580,10 @@ system:
               units: hour
               value: '1'
             name: Ignite
+            sort: 0
             tag: ignite
             uses:
               cost: '1'
-          - _id: jhOeLTBf4RwThzDe
-            activation:
-              type: nonaction
-              unchained:
-                type: nonaction
-            name: Extinguish
-            tag: extinguish
         description:
           value: >-
             <p>A candle dimly illuminates a small area, increasing the light

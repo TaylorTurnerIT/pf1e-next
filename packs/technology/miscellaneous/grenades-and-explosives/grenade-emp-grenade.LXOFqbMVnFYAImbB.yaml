@@ -7,7 +7,8 @@ img: icons/weapons/thrown/bomb-fuse-black-pink.webp
 name: Grenade (EMP grenade)
 system:
   actions:
-    - _id: 05MToTG0lwGy9EfL
+    05MToTG0lwGy9EfL:
+      _id: 05MToTG0lwGy9EfL
       activation:
         type: free
         unchained:
@@ -15,12 +16,14 @@ system:
       duration:
         units: inst
       name: Prime
+      sort: 0
       uses:
         cost: '0'
         self:
           per: single
           value: 1
-    - _id: OMPlJ3eb5RB2d9jb
+    OMPlJ3eb5RB2d9jb:
+      _id: OMPlJ3eb5RB2d9jb
       ability:
         attack: _default
         critMult: 2
@@ -37,7 +40,9 @@ system:
         maxIncrements: 5
         units: ft
         value: '10'
-    - _id: n5p63926xw0za2hs
+      sort: 100000
+    n5p63926xw0za2hs:
+      _id: n5p63926xw0za2hs
       activation:
         type: nonaction
         unchained:
@@ -67,6 +72,7 @@ system:
         dc: '15'
         description: Reflex half
         type: ref
+      sort: 200000
       splash: true
       uses:
         cost: '0'

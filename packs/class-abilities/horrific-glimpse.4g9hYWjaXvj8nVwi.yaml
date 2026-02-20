@@ -7,12 +7,14 @@ name: Horrific Glimpse
 system:
   abilityType: sp
   actions:
-    - _id: xvglqw4jy1nynpth
+    xvglqw4jy1nynpth:
+      _id: xvglqw4jy1nynpth
       activation:
         type: hour
         unchained:
           type: hour
       name: Use
+      sort: 0
   associations:
     classes:
       - Shaman

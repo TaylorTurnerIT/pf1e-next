@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Curse of Night
 system:
   actions:
-    - _id: 47aqoahx8mqk6g19
+    47aqoahx8mqk6g19:
+      _id: 47aqoahx8mqk6g19
       actionType: spellsave
       activation:
         cost: 10
@@ -24,6 +25,7 @@ system:
         units: touch
       save:
         description: none (see curse text)
+      sort: 0
   components:
     focus: true
     somatic: true

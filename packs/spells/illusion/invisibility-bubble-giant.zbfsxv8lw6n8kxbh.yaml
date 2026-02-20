@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Invisibility Bubble, Giant
 system:
   actions:
-    - _id: 0kprkyznlkjvqzee
+    0kprkyznlkjvqzee:
+      _id: 0kprkyznlkjvqzee
       actionType: spellsave
       activation:
         type: standard
@@ -32,6 +33,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
   components:
     material: true
     somatic: true

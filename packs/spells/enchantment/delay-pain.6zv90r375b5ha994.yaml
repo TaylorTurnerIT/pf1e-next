@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Delay Pain
 system:
   actions:
-    - _id: bjc81o4dc8rb00ms
+    bjc81o4dc8rb00ms:
+      _id: bjc81o4dc8rb00ms
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

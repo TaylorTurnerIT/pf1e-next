@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Illusory Crowd
 system:
   actions:
-    - _id: lfze93ud9pbhz17h
+    lfze93ud9pbhz17h:
+      _id: lfze93ud9pbhz17h
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
       save:
         description: Will disbelief (if interacted with)
         type: will
+      sort: 0
   components:
     material: true
     somatic: true

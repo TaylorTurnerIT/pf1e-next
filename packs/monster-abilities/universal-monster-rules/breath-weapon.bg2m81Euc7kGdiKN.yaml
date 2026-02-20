@@ -8,7 +8,8 @@ name: Breath Weapon
 system:
   abilityType: su
   actions:
-    - _id: nl3a5LBTO47ruwWd
+    nl3a5LBTO47ruwWd:
+      _id: nl3a5LBTO47ruwWd
       actionType: save
       activation:
         type: standard
@@ -35,6 +36,7 @@ system:
         dc: 10 + floor(@attributes.hd.total / 2) + @abilities.con.mod
         description: Reflex half
         type: ref
+      sort: 0
   description:
     instructions: >-
       <p>Change the damage and area in the action. Also change the saving type

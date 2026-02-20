@@ -7,7 +7,8 @@ img: icons/weapons/maces/mace-round-studded.webp
 name: Neural inhibitor
 system:
   actions:
-    - _id: 9n9l3Cu6h3uUfE6g
+    9n9l3Cu6h3uUfE6g:
+      _id: 9n9l3Cu6h3uUfE6g
       ability:
         attack: _default
         critMult: 2
@@ -30,7 +31,9 @@ system:
       range:
         units: melee
         value: '5'
-    - _id: gvn6wa65lqiz3u94
+      sort: 0
+    gvn6wa65lqiz3u94:
+      _id: gvn6wa65lqiz3u94
       ability:
         attack: _default
         critMult: 2
@@ -53,6 +56,7 @@ system:
       range:
         units: melee
         value: '5'
+      sort: 100000
   baseTypes:
     - Neural inhibitor
   description:

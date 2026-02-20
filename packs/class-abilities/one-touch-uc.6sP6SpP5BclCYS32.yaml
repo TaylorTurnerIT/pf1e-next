@@ -7,13 +7,15 @@ name: One Touch (UC)
 system:
   abilityType: ex
   actions:
-    - _id: u4spx7383xk6trqb
+    u4spx7383xk6trqb:
+      _id: u4spx7383xk6trqb
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
       name: Use
+      sort: 0
       touch: true
   associations:
     classes:

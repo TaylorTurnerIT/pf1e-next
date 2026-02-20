@@ -7,7 +7,8 @@ name: Nightmares
 system:
   abilityType: su
   actions:
-    - _id: 6nkg2cikp8y4szvd
+    6nkg2cikp8y4szvd:
+      _id: 6nkg2cikp8y4szvd
       actionType: save
       activation:
         cost: 10
@@ -25,6 +26,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one living creature
   associations:

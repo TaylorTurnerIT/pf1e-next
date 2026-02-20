@@ -8,12 +8,14 @@ name: Heat Wave
 system:
   abilityType: sp
   actions:
-    - _id: uyc6iczhbgkueoqj
+    uyc6iczhbgkueoqj:
+      _id: uyc6iczhbgkueoqj
       activation:
         type: standard
         unchained:
           type: special
       name: Use
+      sort: 0
   associations:
     classes:
       - Kineticist

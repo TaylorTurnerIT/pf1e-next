@@ -7,7 +7,8 @@ name: Demonhide
 system:
   abilityType: su
   actions:
-    - _id: eb4vqalbvrrb1wes
+    eb4vqalbvrrb1wes:
+      _id: eb4vqalbvrrb1wes
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

@@ -7,19 +7,8 @@ img: icons/commodities/stone/ore-pile-grey.webp
 name: Alchemical Coal (choking smoke)
 system:
   actions:
-    - _id: wkOFj8nP43EojhLu
-      activation:
-        type: full
-        unchained:
-          cost: 3
-          type: action
-      duration:
-        units: minute
-        value: '1'
-      name: Chew
-      uses:
-        cost: '0'
-    - _id: 8IYJdCyAvCw4pOTz
+    8IYJdCyAvCw4pOTz:
+      _id: 8IYJdCyAvCw4pOTz
       activation:
         type: standard
         unchained:
@@ -45,8 +34,23 @@ system:
         dc: '15'
         description: Reflex half and not sickened
         type: ref
+      sort: 100000
       uses:
         cost: '1'
+    wkOFj8nP43EojhLu:
+      _id: wkOFj8nP43EojhLu
+      activation:
+        type: full
+        unchained:
+          cost: 3
+          type: action
+      duration:
+        units: minute
+        value: '1'
+      name: Chew
+      sort: 0
+      uses:
+        cost: '0'
   description:
     value: >-
       <p>A kobold who chews and swallows this alchemically treated piece of coal

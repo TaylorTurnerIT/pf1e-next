@@ -7,7 +7,8 @@ name: Cut the Corruption
 system:
   abilityType: su
   actions:
-    - _id: cg346a1ug4llzyiu
+    cg346a1ug4llzyiu:
+      _id: cg346a1ug4llzyiu
       activation:
         type: free
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: weapon touched
   associations:

@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Geomessage
 system:
   actions:
-    - _id: 77ml486qy0ux6g9g
+    77ml486qy0ux6g9g:
+      _id: 77ml486qy0ux6g9g
       activation:
         type: minute
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: surface touched
   components:

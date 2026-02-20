@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/club-mere.png
 name: Mere Club
 system:
   actions:
-    - _id: 06od18b1y7dl8bjk
+    06od18b1y7dl8bjk:
+      _id: 06od18b1y7dl8bjk
       ability:
         attack: _default
         critMult: 2
@@ -32,6 +33,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Mere Club
   description:

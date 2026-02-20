@@ -7,7 +7,8 @@ img: icons/weapons/guns/gun-purple.webp
 name: Mindrender
 system:
   actions:
-    - _id: u5s5pzn9zwdad1xn
+    u5s5pzn9zwdad1xn:
+      _id: u5s5pzn9zwdad1xn
       ability:
         attack: _default
         critMult: 2
@@ -34,6 +35,7 @@ system:
         dc: '17'
         description: Fortitude only sickend for [[1d4]] rounds
         type: fort
+      sort: 0
       touch: true
   baseTypes:
     - Mindrender

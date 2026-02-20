@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Charm Fey
 system:
   actions:
-    - _id: q3vdpvez75h1y9z3
+    q3vdpvez75h1y9z3:
+      _id: q3vdpvez75h1y9z3
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one fey creature
   components:

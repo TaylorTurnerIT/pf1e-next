@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
 name: Reveal True Shape
 system:
   actions:
-    - _id: E6TGZLeSdymtq8Z9
+    E6TGZLeSdymtq8Z9:
+      _id: E6TGZLeSdymtq8Z9
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

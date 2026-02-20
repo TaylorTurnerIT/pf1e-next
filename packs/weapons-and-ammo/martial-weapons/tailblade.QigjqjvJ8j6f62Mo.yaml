@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/ratfolk-tail-blade.png
 name: Tailblade
 system:
   actions:
-    - _id: hc5k3gdx0de6a8sh
+    hc5k3gdx0de6a8sh:
+      _id: hc5k3gdx0de6a8sh
       ability:
         attack: _default
         critMult: 2
@@ -30,6 +31,7 @@ system:
       name: Attack
       range:
         units: melee
+      sort: 0
   baseTypes:
     - Tailblade
   description:

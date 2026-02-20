@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Hasten Judgment
 system:
   actions:
-    - _id: rjv80sej76dmx4la
+    rjv80sej76dmx4la:
+      _id: rjv80sej76dmx4la
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one living or corporeal undead creature
   components:

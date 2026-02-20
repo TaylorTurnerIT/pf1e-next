@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Semblance of Flesh
 system:
   actions:
-    - _id: pxochpekqtqgh7ti
+    pxochpekqtqgh7ti:
+      _id: pxochpekqtqgh7ti
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: construct touched
   components:

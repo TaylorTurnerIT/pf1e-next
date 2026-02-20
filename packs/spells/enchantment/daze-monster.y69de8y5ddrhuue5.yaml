@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Daze Monster
 system:
   actions:
-    - _id: olnj4s22oxp9kg66
+    olnj4s22oxp9kg66:
+      _id: olnj4s22oxp9kg66
       actionType: spellsave
       activation:
         type: standard
@@ -23,10 +24,9 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one living creature of 6 HD or less
-      targets:
-        limit: '1'
   components:
     material: true
     somatic: true

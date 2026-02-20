@@ -6,7 +6,8 @@ img: systems/pf1/icons/feats/spring-attack.jpg
 name: Spring Attack
 system:
   actions:
-    - _id: 9ilekjpdPWfwe7eo
+    9ilekjpdPWfwe7eo:
+      _id: 9ilekjpdPWfwe7eo
       activation:
         type: full
         unchained:
@@ -17,6 +18,7 @@ system:
       name: Use
       range:
         units: seeText
+      sort: 0
       target:
         value: One Target
   description:

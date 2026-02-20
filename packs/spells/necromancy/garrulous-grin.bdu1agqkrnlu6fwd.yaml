@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Garrulous Grin
 system:
   actions:
-    - _id: 139iqujor3hfu3cd
+    139iqujor3hfu3cd:
+      _id: 139iqujor3hfu3cd
       actionType: spellsave
       activation:
         type: round
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

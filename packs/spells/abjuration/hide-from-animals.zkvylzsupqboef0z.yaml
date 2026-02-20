@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Hide from Animals
 system:
   actions:
-    - _id: otkf1qa67i8ad3nz
+    otkf1qa67i8ad3nz:
+      _id: otkf1qa67i8ad3nz
       actionType: spellsave
       activation:
         type: standard
@@ -24,10 +25,9 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: one creature touched/level
-      targets:
-        limit: '@cl'
   components:
     divineFocus: 1
     somatic: true

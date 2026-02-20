@@ -6,13 +6,15 @@ img: systems/pf1/icons/skills/armor_01.jpg
 name: Disengaging Flourish
 system:
   actions:
-    - _id: 5AA7YPUU1fBoYpIh
+    5AA7YPUU1fBoYpIh:
+      _id: 5AA7YPUU1fBoYpIh
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
       name: Use
+      sort: 0
       target:
         value: Each opponent threatening you
   description:

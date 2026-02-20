@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Glimpse of Truth
 system:
   actions:
-    - _id: ujwiz33wc3nzhwrs
+    ujwiz33wc3nzhwrs:
+      _id: ujwiz33wc3nzhwrs
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: you
   components:

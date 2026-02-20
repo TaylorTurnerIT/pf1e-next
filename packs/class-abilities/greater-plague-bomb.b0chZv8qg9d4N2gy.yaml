@@ -6,7 +6,8 @@ img: icons/magic/air/fog-gas-smoke-swirling-pink.webp
 name: Greater Plague Bomb
 system:
   actions:
-    - _id: JmsENUEA0JvCTD3w
+    JmsENUEA0JvCTD3w:
+      _id: JmsENUEA0JvCTD3w
       ability:
         attack: dex
         critMult: 2
@@ -45,9 +46,11 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex halves splash damage
         type: ref
+      sort: 0
       splash: true
       touch: true
-    - _id: oxy4TTJ8cjE3hCoH
+    oxy4TTJ8cjE3hCoH:
+      _id: oxy4TTJ8cjE3hCoH
       actionType: save
       activation:
         type: nonaction
@@ -77,6 +80,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Fortitude negates; see text
         type: fort
+      sort: 100000
       uses:
         cost: '0'
   associations:

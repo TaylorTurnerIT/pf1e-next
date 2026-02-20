@@ -7,7 +7,8 @@ name: Go with the Flow
 system:
   abilityType: su
   actions:
-    - _id: uijvlk6h74pkar7r
+    uijvlk6h74pkar7r:
+      _id: uijvlk6h74pkar7r
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
   associations:

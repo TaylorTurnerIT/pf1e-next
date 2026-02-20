@@ -7,7 +7,8 @@ name: Bloody Roots
 system:
   abilityType: sp
   actions:
-    - _id: w7cd9ctudzt7adow
+    w7cd9ctudzt7adow:
+      _id: w7cd9ctudzt7adow
       activation:
         type: standard
         unchained:
@@ -17,6 +18,7 @@ system:
         units: round
         value: '@class.level'
       name: Use
+      sort: 0
       target:
         value: 20-ft. redius burst
   associations:

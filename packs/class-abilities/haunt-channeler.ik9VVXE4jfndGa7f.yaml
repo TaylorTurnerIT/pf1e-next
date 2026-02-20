@@ -7,7 +7,8 @@ name: Haunt Channeler
 system:
   abilityType: su
   actions:
-    - _id: pBuLOispt2ckXb3X
+    pBuLOispt2ckXb3X:
+      _id: pBuLOispt2ckXb3X
       ability:
         attack: str
         critMult: 2
@@ -29,6 +30,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
         description: Will halves damage
         type: will
+      sort: 0
       target:
         value: One Haunt
       touch: true

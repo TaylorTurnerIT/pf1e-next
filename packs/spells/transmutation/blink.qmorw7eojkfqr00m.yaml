@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Blink
 system:
   actions:
-    - _id: 5dzk688k673shgv0
+    5dzk688k673shgv0:
+      _id: 5dzk688k673shgv0
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Pernicious Pranksters
 system:
   actions:
-    - _id: q9eyOAP1apkHcQZ7
+    q9eyOAP1apkHcQZ7:
+      _id: q9eyOAP1apkHcQZ7
       activation:
         type: standard
         unchained:
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     material: true
     somatic: true

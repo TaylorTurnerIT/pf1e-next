@@ -6,7 +6,8 @@ img: icons/skills/melee/strike-slashes-orange.webp
 name: Pack Attack
 system:
   actions:
-    - _id: gIJ0nUeX5c6h2HA3
+    gIJ0nUeX5c6h2HA3:
+      _id: gIJ0nUeX5c6h2HA3
       activation:
         type: immediate
         unchained:
@@ -16,6 +17,7 @@ system:
       name: Take 5-foot step
       range:
         units: personal
+      sort: 0
   description:
     summary: Ally's attack allows you to take a 5-foot step
     value: >-

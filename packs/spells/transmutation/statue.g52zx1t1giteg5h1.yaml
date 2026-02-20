@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Statue
 system:
   actions:
-    - _id: f7rb1rnoe2vkx6uo
+    f7rb1rnoe2vkx6uo:
+      _id: f7rb1rnoe2vkx6uo
       actionType: spellsave
       activation:
         type: round
@@ -24,10 +25,9 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature touched
-      targets:
-        limit: '1'
   components:
     material: true
     somatic: true

@@ -7,7 +7,8 @@ img: icons/magic/light/explosion-beam-impact-silhouette.webp
 name: Chains of Light
 system:
   actions:
-    - _id: fjeku9hjx5hvx08o
+    fjeku9hjx5hvx08o:
+      _id: fjeku9hjx5hvx08o
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Reflex negates
         type: ref
+      sort: 0
       target:
         value: one creature
   components:

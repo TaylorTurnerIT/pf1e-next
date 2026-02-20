@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/terbutje-steel.PNG
 name: Steel Terbutje
 system:
   actions:
-    - _id: bh7od0hgf5gek6we
+    bh7od0hgf5gek6we:
+      _id: bh7od0hgf5gek6we
       ability:
         attack: _default
         critMult: 2
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Terbutje
   description:

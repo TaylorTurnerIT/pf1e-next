@@ -7,7 +7,8 @@ img: icons/weapons/artillery/cannon-banded.webp
 name: Aasen Mortar
 system:
   actions:
-    - _id: 0rvo9axdjskf59wv
+    0rvo9axdjskf59wv:
+      _id: 0rvo9axdjskf59wv
       ability:
         attack: _default
         critMult: 3
@@ -44,7 +45,9 @@ system:
         dc: '20'
         description: Reflex half
         type: ref
-    - _id: K79NhCZtKVBhvqNW
+      sort: 0
+    K79NhCZtKVBhvqNW:
+      _id: K79NhCZtKVBhvqNW
       ability:
         attack: _default
         critMult: 3
@@ -80,7 +83,9 @@ system:
         dc: '20'
         description: Reflex half
         type: ref
-    - _id: OIeao8iUTcx18Hcd
+      sort: 100000
+    OIeao8iUTcx18Hcd:
+      _id: OIeao8iUTcx18Hcd
       activation:
         type: full
         unchained:
@@ -89,6 +94,7 @@ system:
       duration:
         units: inst
       name: Reload
+      sort: 200000
   ammo:
     misfire: 1
     type: siege

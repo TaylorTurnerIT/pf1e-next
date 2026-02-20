@@ -7,7 +7,8 @@ img: icons/magic/nature/root-vine-leaves-green.webp
 name: Plant Growth
 system:
   actions:
-    - _id: ceb395ri06egtxrv
+    ceb395ri06egtxrv:
+      _id: ceb395ri06egtxrv
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: seeText
+      sort: 0
       target:
         value: see text
   components:

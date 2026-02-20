@@ -7,7 +7,8 @@ img: icons/magic/unholy/silhouette-evil-horned-giant.webp
 name: Summon Giant Ally I
 system:
   actions:
-    - _id: 93c0chycm6asyj9x
+    93c0chycm6asyj9x:
+      _id: 93c0chycm6asyj9x
       activation:
         type: standard
         unchained:
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     divineFocus: 3
     focus: true

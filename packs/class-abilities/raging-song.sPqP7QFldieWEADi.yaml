@@ -7,12 +7,14 @@ name: Raging Song
 system:
   abilityType: su
   actions:
-    - _id: k2ew0jkpm4b7x2tt
+    k2ew0jkpm4b7x2tt:
+      _id: k2ew0jkpm4b7x2tt
       activation:
         type: move
         unchained:
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Skald

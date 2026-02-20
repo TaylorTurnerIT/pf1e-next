@@ -7,7 +7,8 @@ name: Deathcall
 system:
   abilityType: su
   actions:
-    - _id: 1cs1au2j7q7senjv
+    1cs1au2j7q7senjv:
+      _id: 1cs1au2j7q7senjv
       activation:
         type: passive
         unchained:
@@ -17,6 +18,7 @@ system:
       range:
         units: ft
         value: '120'
+      sort: 0
   associations:
     classes:
       - Witch

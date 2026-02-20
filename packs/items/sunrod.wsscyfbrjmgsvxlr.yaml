@@ -6,7 +6,8 @@ img: icons/sundries/lights/torch-brown.webp
 name: Sunrod
 system:
   actions:
-    - _id: 4tgyOs6IQsorIFUg
+    4tgyOs6IQsorIFUg:
+      _id: 4tgyOs6IQsorIFUg
       activation:
         type: standard
         unchained:
@@ -15,6 +16,7 @@ system:
         units: hour
         value: '6'
       name: Use
+      sort: 0
       tag: ignite
   description:
     value: >-

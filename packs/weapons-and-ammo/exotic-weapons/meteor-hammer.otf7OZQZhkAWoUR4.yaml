@@ -7,7 +7,8 @@ img: icons/weapons/thrown/bolas-steel.webp
 name: Meteor Hammer
 system:
   actions:
-    - _id: p84ox3gyzzrfqch1
+    p84ox3gyzzrfqch1:
+      _id: p84ox3gyzzrfqch1
       ability:
         attack: _default
         critMult: 2
@@ -31,6 +32,7 @@ system:
       range:
         units: reach
         value: '0'
+      sort: 0
   baseTypes:
     - Meteor Hammer
   description:

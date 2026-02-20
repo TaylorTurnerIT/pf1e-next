@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Nauseating Trail
 system:
   actions:
-    - _id: prizu5q1z6l5lvc7
+    prizu5q1z6l5lvc7:
+      _id: prizu5q1z6l5lvc7
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: none and Fortitude negates (see text)
         type: fort
+      sort: 0
       target:
         value: one willing creature
   components:

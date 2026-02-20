@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Undine's Curse
 system:
   actions:
-    - _id: su4fnxw7b7squsdg
+    su4fnxw7b7squsdg:
+      _id: su4fnxw7b7squsdg
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

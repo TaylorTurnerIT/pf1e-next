@@ -7,7 +7,8 @@ img: icons/magic/acid/projectile-needles-salvo-green.webp
 name: Acid Arrow
 system:
   actions:
-    - _id: ct2w2rj10cp9eiq3
+    ct2w2rj10cp9eiq3:
+      _id: ct2w2rj10cp9eiq3
       ability:
         attack: dex
         critMult: 2
@@ -30,8 +31,10 @@ system:
       name: Use
       range:
         units: long
+      sort: 0
       touch: true
-    - _id: tQNYgyH1Gejkbdi6
+    tQNYgyH1Gejkbdi6:
+      _id: tQNYgyH1Gejkbdi6
       activation:
         type: nonaction
         unchained:
@@ -44,6 +47,7 @@ system:
       duration:
         units: inst
       name: Continuous Damage
+      sort: 100000
       uses:
         cost: '0'
         spellPointCost: '0'

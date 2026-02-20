@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Pyrotechnic Eruption
 system:
   actions:
-    - _id: wubhzbezf7j65ce3
+    wubhzbezf7j65ce3:
+      _id: wubhzbezf7j65ce3
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Reflex half (see text)
         type: ref
+      sort: 0
       target:
         value: one creature
   components:

@@ -6,7 +6,8 @@ img: systems/pf1/icons/spells/light-royal-1.jpg
 name: Juju Final Revelation
 system:
   actions:
-    - _id: RalpUwBJjgpjyH1R
+    RalpUwBJjgpjyH1R:
+      _id: RalpUwBJjgpjyH1R
       actionType: spellsave
       activation:
         type: round
@@ -21,6 +22,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
         description: Will negates
         type: will
+      sort: 0
       target:
         value: '[[@abilities.cha.mod * 2]] creatures'
   associations:

@@ -7,7 +7,8 @@ name: Charmer (ARC)
 system:
   abilityType: su
   actions:
-    - _id: f9lqv32qw748pl9h
+    f9lqv32qw748pl9h:
+      _id: f9lqv32qw748pl9h
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

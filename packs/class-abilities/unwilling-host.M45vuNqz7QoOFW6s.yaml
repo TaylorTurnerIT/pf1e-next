@@ -7,7 +7,8 @@ name: Unwilling Host
 system:
   abilityType: su
   actions:
-    - _id: acs3tsrz62vuj7ym
+    acs3tsrz62vuj7ym:
+      _id: acs3tsrz62vuj7ym
       activation:
         type: standard
         unchained:
@@ -23,6 +24,7 @@ system:
       range:
         units: ft
         value: '100'
+      sort: 0
       target:
         value: up to [[@abilities.cha.mod]] creatures
   associations:

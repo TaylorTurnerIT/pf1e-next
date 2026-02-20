@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Demanding Message
 system:
   actions:
-    - _id: 24q2d6zhprny4803
+    24q2d6zhprny4803:
+      _id: 24q2d6zhprny4803
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates (see text)
         type: will
+      sort: 0
       target:
         value: one creature/level
   components:

@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Curse of Keeping
 system:
   actions:
-    - _id: ow43bd5n9il9kgh2
+    ow43bd5n9il9kgh2:
+      _id: ow43bd5n9il9kgh2
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

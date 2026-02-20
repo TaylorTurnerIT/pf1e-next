@@ -7,7 +7,8 @@ img: icons/magic/unholy/hand-grasping-green.webp
 name: Ectoplasmic Hand
 system:
   actions:
-    - _id: 4uafvzb3qnwkeu29
+    4uafvzb3qnwkeu29:
+      _id: 4uafvzb3qnwkeu29
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     somatic: true
     verbal: true

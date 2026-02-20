@@ -8,7 +8,8 @@ name: Singularity Infusion
 system:
   abilityType: su
   actions:
-    - _id: 1ys4o8oucwvdjjf4
+    1ys4o8oucwvdjjf4:
+      _id: 1ys4o8oucwvdjjf4
       actionType: save
       activation:
         type: nonaction
@@ -23,26 +24,11 @@ system:
         dc: 10[Base] + 4[Level] + @abilities.dex.mod[Dex]
         description: Reflex half
         type: ref
+      sort: 0
       uses:
         cost: '3'
-    - _id: RURzllqrfuGfWV1k
-      actionType: save
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      measureTemplate:
-        area: burst
-        size: '10'
-        type: circle
-      name: 2nd Turn
-      save:
-        dc: 10[Base] + 4[Level] + @abilities.dex.mod[Dex]
-        description: Reflex half
-        type: ref
-      uses:
-        cost: '0'
-    - _id: J2mJH79q70eyjBal
+    J2mJH79q70eyjBal:
+      _id: J2mJH79q70eyjBal
       actionType: save
       activation:
         type: nonaction
@@ -57,6 +43,26 @@ system:
         dc: 10[Base] + 4[Level] + @abilities.dex.mod[Dex]
         description: Reflex half
         type: ref
+      sort: 200000
+      uses:
+        cost: '0'
+    RURzllqrfuGfWV1k:
+      _id: RURzllqrfuGfWV1k
+      actionType: save
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      measureTemplate:
+        area: burst
+        size: '10'
+        type: circle
+      name: 2nd Turn
+      save:
+        dc: 10[Base] + 4[Level] + @abilities.dex.mod[Dex]
+        description: Reflex half
+        type: ref
+      sort: 100000
       uses:
         cost: '0'
   associations:

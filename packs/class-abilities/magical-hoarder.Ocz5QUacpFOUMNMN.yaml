@@ -7,12 +7,14 @@ name: Magical Hoarder
 system:
   abilityType: su
   actions:
-    - _id: nopwg3qoa4fj30u0
+    nopwg3qoa4fj30u0:
+      _id: nopwg3qoa4fj30u0
       activation:
         type: immediate
         unchained:
           type: reaction
       name: Use
+      sort: 0
   associations:
     classes:
       - Psychic

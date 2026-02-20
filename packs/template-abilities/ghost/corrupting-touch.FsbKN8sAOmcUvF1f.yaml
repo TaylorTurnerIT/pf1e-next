@@ -8,7 +8,8 @@ name: Corrupting Touch
 system:
   abilityType: su
   actions:
-    - _id: Qh8QTBLdoMm4lFfL
+    Qh8QTBLdoMm4lFfL:
+      _id: Qh8QTBLdoMm4lFfL
       ability:
         attack: dex
         critMult: 2
@@ -33,6 +34,7 @@ system:
         dc: 10 + floor(@attributes.hd.total / 2) + @abilities.cha.mod
         description: Fortitude half
         type: fort
+      sort: 0
       target:
         value: creature touched
       touch: true

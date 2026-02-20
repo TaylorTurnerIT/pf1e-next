@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-shield-barrier-steel.webp
 name: Fire Shield
 system:
   actions:
-    - _id: kl80oys15cmc29lx
+    kl80oys15cmc29lx:
+      _id: kl80oys15cmc29lx
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

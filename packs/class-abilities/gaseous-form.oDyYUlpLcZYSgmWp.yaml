@@ -7,7 +7,8 @@ name: Gaseous Form
 system:
   abilityType: su
   actions:
-    - _id: ukdpt5ak3qhh4lhx
+    ukdpt5ak3qhh4lhx:
+      _id: ukdpt5ak3qhh4lhx
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: you and willing allies
   associations:

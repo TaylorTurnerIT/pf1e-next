@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Explosion of Rot
 system:
   actions:
-    - _id: 5eglkbuw67nniav8
+    5eglkbuw67nniav8:
+      _id: 5eglkbuw67nniav8
       actionType: spellsave
       activation:
         type: standard
@@ -35,6 +36,7 @@ system:
       save:
         description: Reflex half (see text)
         type: ref
+      sort: 0
   components:
     material: true
     somatic: true

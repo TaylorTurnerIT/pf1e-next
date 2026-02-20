@@ -7,7 +7,8 @@ name: Energy Blast
 system:
   abilityType: sp
   actions:
-    - _id: 0flumr0oli3nhw3i
+    0flumr0oli3nhw3i:
+      _id: 0flumr0oli3nhw3i
       actionType: spellsave
       activation:
         type: standard
@@ -33,11 +34,13 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex half
         type: ref
+      sort: 0
       target:
         value: 20-ft. radius burst
       uses:
         cost: '2'
-    - _id: I5WS8OUAbcM7Zf4k
+    I5WS8OUAbcM7Zf4k:
+      _id: I5WS8OUAbcM7Zf4k
       actionType: spellsave
       activation:
         type: standard
@@ -64,11 +67,13 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex half
         type: ref
+      sort: 100000
       target:
         value: 20-ft. radius burst
       uses:
         cost: '2'
-    - _id: Wy97VJRaXhLqHrXG
+    Wy97VJRaXhLqHrXG:
+      _id: Wy97VJRaXhLqHrXG
       actionType: spellsave
       activation:
         type: standard
@@ -95,11 +100,13 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex half
         type: ref
+      sort: 200000
       target:
         value: 20-ft. radius burst
       uses:
         cost: '2'
-    - _id: XYDlzdnXIthajMFQ
+    XYDlzdnXIthajMFQ:
+      _id: XYDlzdnXIthajMFQ
       actionType: spellsave
       activation:
         type: standard
@@ -126,6 +133,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex half
         type: ref
+      sort: 300000
       target:
         value: 20-ft. radius burst
       uses:

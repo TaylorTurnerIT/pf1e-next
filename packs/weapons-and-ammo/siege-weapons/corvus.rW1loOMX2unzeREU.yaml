@@ -7,7 +7,19 @@ img: icons/commodities/wood/framing-reinforced-brown.webp
 name: Corvus
 system:
   actions:
-    - _id: a5kckan3qzc4w0i9
+    To4qsJNdcRSoeZVd:
+      _id: To4qsJNdcRSoeZVd
+      activation:
+        type: full
+        unchained:
+          cost: 3
+          type: action
+      extraAttacks:
+        type: standard
+      name: Reset
+      sort: 100000
+    a5kckan3qzc4w0i9:
+      _id: a5kckan3qzc4w0i9
       activation:
         type: full
         unchained:
@@ -19,15 +31,7 @@ system:
       range:
         units: melee
         value: '0'
-    - _id: To4qsJNdcRSoeZVd
-      activation:
-        type: full
-        unchained:
-          cost: 3
-          type: action
-      extraAttacks:
-        type: standard
-      name: Reset
+      sort: 0
   baseTypes:
     - Corvus
   description:

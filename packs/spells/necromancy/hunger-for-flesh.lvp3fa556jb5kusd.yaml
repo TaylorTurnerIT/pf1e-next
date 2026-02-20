@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Hunger for Flesh
 system:
   actions:
-    - _id: gr9v7q2l1lorgsa6
+    gr9v7q2l1lorgsa6:
+      _id: gr9v7q2l1lorgsa6
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one humanoid, magical beast, or monstrous humanoid
   components:

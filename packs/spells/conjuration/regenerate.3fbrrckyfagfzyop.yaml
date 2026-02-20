@@ -7,7 +7,8 @@ img: icons/magic/life/heart-cross-strong-flame-green.webp
 name: Regenerate
 system:
   actions:
-    - _id: 4nljaivyle8y7035
+    4nljaivyle8y7035:
+      _id: 4nljaivyle8y7035
       actionType: heal
       activation:
         cost: 3
@@ -24,10 +25,9 @@ system:
         description: Fortitude negates
         harmless: true
         type: fort
+      sort: 0
       target:
         value: living creature touched
-      targets:
-        limit: '1'
   components:
     divineFocus: 1
     somatic: true

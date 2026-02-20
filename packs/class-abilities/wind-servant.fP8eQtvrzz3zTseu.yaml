@@ -7,13 +7,15 @@ name: Wind Servant
 system:
   abilityType: sp
   actions:
-    - _id: yech5wqu8mgmqs8g
+    yech5wqu8mgmqs8g:
+      _id: yech5wqu8mgmqs8g
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
       name: Use
+      sort: 0
       touch: true
   associations:
     classes:

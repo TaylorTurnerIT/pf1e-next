@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Conjure Carriage
 system:
   actions:
-    - _id: 48l90cdmsssdwu1h
+    48l90cdmsssdwu1h:
+      _id: 48l90cdmsssdwu1h
       activation:
         type: round
         unchained:
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     material: true
     somatic: true

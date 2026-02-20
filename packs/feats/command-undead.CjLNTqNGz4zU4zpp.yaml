@@ -6,7 +6,8 @@ img: systems/pf1/icons/feats/command-undead.png
 name: Command Undead
 system:
   actions:
-    - _id: x4ytugnyvaxfcp79
+    x4ytugnyvaxfcp79:
+      _id: x4ytugnyvaxfcp79
       actionType: save
       activation:
         type: standard
@@ -26,6 +27,7 @@ system:
         dc: 10 + floor( @classes.cleric.level / 2) + @abilities.cha.mod
         description: Will negates
         type: will
+      sort: 0
   description:
     instructions: <p>Link this feat to Channel Energy charges.</p>
     summary: Channel energy can be used to control undead

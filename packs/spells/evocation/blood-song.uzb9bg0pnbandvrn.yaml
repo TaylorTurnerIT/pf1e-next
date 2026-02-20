@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Blood Song
 system:
   actions:
-    - _id: vfqzn5qqjlxdhs7b
+    vfqzn5qqjlxdhs7b:
+      _id: vfqzn5qqjlxdhs7b
       actionType: spellsave
       activation:
         cost: 2
@@ -26,6 +27,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature touched; see text
   components:

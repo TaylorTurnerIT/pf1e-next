@@ -6,7 +6,8 @@ img: systems/pf1/icons/feats/step-up.png
 name: Step Up
 system:
   actions:
-    - _id: LC2v2pHxYnwFFzeV
+    LC2v2pHxYnwFFzeV:
+      _id: LC2v2pHxYnwFFzeV
       activation:
         type: immediate
         unchained:
@@ -17,6 +18,7 @@ system:
       range:
         units: ft
         value: '5'
+      sort: 0
   description:
     summary: Take a 5-foot step as an immediate action
     value: >-

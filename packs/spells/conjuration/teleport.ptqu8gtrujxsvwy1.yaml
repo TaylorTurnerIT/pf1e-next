@@ -7,7 +7,8 @@ img: icons/environment/settlement/tavern.webp
 name: Teleport
 system:
   actions:
-    - _id: jfofxpkuq1x5tccy
+    jfofxpkuq1x5tccy:
+      _id: jfofxpkuq1x5tccy
       actionType: spellsave
       activation:
         type: standard
@@ -22,10 +23,9 @@ system:
       save:
         description: none and Will negates (object)
         type: will
+      sort: 0
       target:
         value: you and touched objects or other touched willing creatures
-      targets:
-        limit: 1 + floor(@cl / 3)
   components:
     verbal: true
   description:

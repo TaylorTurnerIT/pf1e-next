@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Celestial Companion
 system:
   actions:
-    - _id: 1awphi5p2j3li3sm
+    1awphi5p2j3li3sm:
+      _id: 1awphi5p2j3li3sm
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: animal companion, eidolon, familiar, or mount
   components:

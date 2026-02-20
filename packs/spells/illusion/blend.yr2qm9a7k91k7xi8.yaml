@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Blend
 system:
   actions:
-    - _id: tzk2vf4a5caxz5nq
+    tzk2vf4a5caxz5nq:
+      _id: tzk2vf4a5caxz5nq
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

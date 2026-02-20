@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Litany of Eloquence
 system:
   actions:
-    - _id: pmvrh9d5zfinh1s1
+    pmvrh9d5zfinh1s1:
+      _id: pmvrh9d5zfinh1s1
       activation:
         type: swift
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: one creature
   components:

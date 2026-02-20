@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Foster Hatred
 system:
   actions:
-    - _id: cs0ztvxdb5pao7dq
+    cs0ztvxdb5pao7dq:
+      _id: cs0ztvxdb5pao7dq
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: >-
           any number of living creatures, no two of which can be more than 30

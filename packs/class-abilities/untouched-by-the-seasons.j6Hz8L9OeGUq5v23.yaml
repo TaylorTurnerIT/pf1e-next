@@ -7,7 +7,8 @@ name: Untouched by the Seasons
 system:
   abilityType: su
   actions:
-    - _id: p7oiqadffttok3g0
+    p7oiqadffttok3g0:
+      _id: p7oiqadffttok3g0
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
   associations:

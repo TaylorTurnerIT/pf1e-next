@@ -7,12 +7,14 @@ name: Turning Shield
 system:
   abilityType: su
   actions:
-    - _id: 61utfwb1j0ooqgr5
+    61utfwb1j0ooqgr5:
+      _id: 61utfwb1j0ooqgr5
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Psychic

@@ -8,13 +8,15 @@ name: Separate
 system:
   abilityType: su
   actions:
-    - _id: khhIHWGgQ8YHh8Pi
+    khhIHWGgQ8YHh8Pi:
+      _id: khhIHWGgQ8YHh8Pi
       activation:
         type: full
         unchained:
           cost: 3
           type: action
       name: Use
+      sort: 0
   description:
     value: >-
       <p>During the day, a penanggalen has the same appearance as she did in

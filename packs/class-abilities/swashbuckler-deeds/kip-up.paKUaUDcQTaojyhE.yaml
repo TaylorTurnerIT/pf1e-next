@@ -8,19 +8,8 @@ name: Kip-Up
 system:
   abilityType: ex
   actions:
-    - _id: lF1Gsnal3JQKxt4C
-      activation:
-        type: move
-        unchained:
-          type: action
-      duration:
-        units: inst
-      name: Stand up
-      range:
-        units: personal
-      uses:
-        cost: '0'
-    - _id: 5MKCXuYpe1ESgT5X
+    5MKCXuYpe1ESgT5X:
+      _id: 5MKCXuYpe1ESgT5X
       activation:
         type: swift
         unchained:
@@ -30,6 +19,21 @@ system:
       name: Stand up (swift)
       range:
         units: personal
+      sort: 100000
+    lF1Gsnal3JQKxt4C:
+      _id: lF1Gsnal3JQKxt4C
+      activation:
+        type: move
+        unchained:
+          type: action
+      duration:
+        units: inst
+      name: Stand up
+      range:
+        units: personal
+      sort: 0
+      uses:
+        cost: '0'
   associations:
     classes:
       - Swashbuckler

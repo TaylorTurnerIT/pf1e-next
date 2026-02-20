@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Passing Fancy
 system:
   actions:
-    - _id: 4pn1o4kviag6ht7t
+    4pn1o4kviag6ht7t:
+      _id: 4pn1o4kviag6ht7t
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one living creature
   components:

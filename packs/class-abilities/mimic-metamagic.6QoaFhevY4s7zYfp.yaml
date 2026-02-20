@@ -7,12 +7,14 @@ name: Mimic Metamagic
 system:
   abilityType: ex
   actions:
-    - _id: fvwv6nwm0n8qxw4i
+    fvwv6nwm0n8qxw4i:
+      _id: fvwv6nwm0n8qxw4i
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
       uses:
         cost: '2'
   associations:

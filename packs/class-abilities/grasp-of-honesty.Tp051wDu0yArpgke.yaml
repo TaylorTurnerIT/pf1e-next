@@ -7,7 +7,8 @@ name: Grasp of Honesty
 system:
   abilityType: su
   actions:
-    - _id: mh8ouol5n3qt8c3x
+    mh8ouol5n3qt8c3x:
+      _id: mh8ouol5n3qt8c3x
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
   associations:

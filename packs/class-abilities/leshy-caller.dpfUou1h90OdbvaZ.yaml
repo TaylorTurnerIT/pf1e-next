@@ -7,7 +7,8 @@ name: Leshy Caller
 system:
   abilityType: sp
   actions:
-    - _id: 022rgnzfwh8mlrrm
+    022rgnzfwh8mlrrm:
+      _id: 022rgnzfwh8mlrrm
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: one leshy
   associations:

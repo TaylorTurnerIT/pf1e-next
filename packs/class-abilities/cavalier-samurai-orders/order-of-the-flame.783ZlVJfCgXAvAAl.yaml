@@ -7,12 +7,14 @@ img: systems/pf1/icons/items/inventory/banner-green.jpg
 name: Order of the Flame
 system:
   actions:
-    - _id: qOos7ITsOn3zlzoG
+    qOos7ITsOn3zlzoG:
+      _id: qOos7ITsOn3zlzoG
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Glorious Challenge
+      sort: 0
   associations:
     classes:
       - Cavalier

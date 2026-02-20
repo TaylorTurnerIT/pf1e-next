@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Mirror Image
 system:
   actions:
-    - _id: y767mqou0anwagum
+    y767mqou0anwagum:
+      _id: y767mqou0anwagum
       activation:
         type: standard
         unchained:
@@ -22,6 +23,7 @@ system:
           - '[[min(8, (1d4 + floor(@cl / 3)))]] Images'
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

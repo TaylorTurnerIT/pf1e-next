@@ -7,7 +7,8 @@ img: icons/creatures/abilities/dragon-fire-breath-orange.webp
 name: Form of the Dragon III
 system:
   actions:
-    - _id: tb6y8pkj3a9f7apl
+    tb6y8pkj3a9f7apl:
+      _id: tb6y8pkj3a9f7apl
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
         units: personal
       save:
         description: see below
+      sort: 0
       target:
         value: you
   components:

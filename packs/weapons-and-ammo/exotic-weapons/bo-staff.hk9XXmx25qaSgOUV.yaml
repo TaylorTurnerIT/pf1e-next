@@ -7,7 +7,8 @@ img: icons/weapons/staves/staff-simple-gold.webp
 name: Bo Staff
 system:
   actions:
-    - _id: gnwl9jr457mseghz
+    gnwl9jr457mseghz:
+      _id: gnwl9jr457mseghz
       ability:
         attack: _default
         critMult: 2
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Bo Staff
   description:

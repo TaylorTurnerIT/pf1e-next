@@ -7,7 +7,8 @@ img: icons/magic/air/air-smoke-casting.webp
 name: Ashen Path
 system:
   actions:
-    - _id: k2p42dxopq8jmaws
+    k2p42dxopq8jmaws:
+      _id: k2p42dxopq8jmaws
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: living creature touched
   components:

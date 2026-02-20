@@ -7,13 +7,15 @@ name: Planar Infusion
 system:
   abilityType: su
   actions:
-    - _id: v57e5uwfc9iffve8
+    v57e5uwfc9iffve8:
+      _id: v57e5uwfc9iffve8
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Oracle

@@ -7,12 +7,14 @@ name: Dark Shifter
 system:
   abilityType: su
   actions:
-    - _id: l6xsxjcsyg10a8hb
+    l6xsxjcsyg10a8hb:
+      _id: l6xsxjcsyg10a8hb
       activation:
         type: move
         unchained:
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Magus

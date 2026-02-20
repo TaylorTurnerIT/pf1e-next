@@ -7,13 +7,15 @@ name: Bend the Grain
 system:
   abilityType: sp
   actions:
-    - _id: 3zzvbxez8rnyquqo
+    3zzvbxez8rnyquqo:
+      _id: 3zzvbxez8rnyquqo
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Oracle

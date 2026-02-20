@@ -7,7 +7,8 @@ name: Flurry of Blows
 system:
   abilityType: ex
   actions:
-    - _id: EzmP80e7zYzVZ8D2
+    EzmP80e7zYzVZ8D2:
+      _id: EzmP80e7zYzVZ8D2
       ability:
         attack: _default
         critMult: 2
@@ -34,6 +35,7 @@ system:
       name: Use
       range:
         units: melee
+      sort: 0
   associations:
     classes:
       - Monk

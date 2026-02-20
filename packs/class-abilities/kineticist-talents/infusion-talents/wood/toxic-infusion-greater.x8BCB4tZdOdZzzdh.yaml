@@ -8,7 +8,8 @@ name: Toxic Infusion, Greater
 system:
   abilityType: su
   actions:
-    - _id: 31g5qdfhl9uc7gex
+    31g5qdfhl9uc7gex:
+      _id: 31g5qdfhl9uc7gex
       actionType: save
       activation:
         type: nonaction
@@ -24,6 +25,7 @@ system:
         dc: 10 + 7[Level] + @abilities.con.mod
         description: Fortitude negates
         type: fort
+      sort: 0
       uses:
         cost: '4'
   associations:

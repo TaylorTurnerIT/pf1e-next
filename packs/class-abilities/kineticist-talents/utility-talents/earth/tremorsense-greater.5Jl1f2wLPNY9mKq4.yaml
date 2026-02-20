@@ -8,7 +8,8 @@ name: Tremorsense, Greater
 system:
   abilityType: su
   actions:
-    - _id: e4fr6t1f0fajcq6z
+    e4fr6t1f0fajcq6z:
+      _id: e4fr6t1f0fajcq6z
       activation:
         cost: 10
         type: minute
@@ -16,6 +17,7 @@ system:
           cost: 10
           type: minute
       name: Use
+      sort: 0
       uses:
         cost: '0'
   associations:

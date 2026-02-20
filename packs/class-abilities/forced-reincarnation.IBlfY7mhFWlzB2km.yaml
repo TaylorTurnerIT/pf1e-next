@@ -7,7 +7,8 @@ name: Forced Reincarnation
 system:
   abilityType: su
   actions:
-    - _id: u21zwlanemnb826r
+    u21zwlanemnb826r:
+      _id: u21zwlanemnb826r
       actionType: save
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   associations:

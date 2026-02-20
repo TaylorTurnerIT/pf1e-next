@@ -7,7 +7,8 @@ img: icons/sundries/misc/lock-steel-blue.webp
 name: Arcane Lock
 system:
   actions:
-    - _id: xjv0crms0chtpcfh
+    xjv0crms0chtpcfh:
+      _id: xjv0crms0chtpcfh
       activation:
         type: standard
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: door, chest, or portal touched, up to 30 sq. ft./level in size
   components:

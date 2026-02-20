@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Deadman's Contingency
 system:
   actions:
-    - _id: jamg2hw01clzpuqz
+    jamg2hw01clzpuqz:
+      _id: jamg2hw01clzpuqz
       activation:
         cost: 10
         type: minute
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

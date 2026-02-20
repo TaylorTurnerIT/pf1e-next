@@ -6,7 +6,8 @@ img: icons/skills/wounds/injury-pain-body-orange.webp
 name: Painful Collision
 system:
   actions:
-    - _id: 1wduG7UiNLPVl4D0
+    1wduG7UiNLPVl4D0:
+      _id: 1wduG7UiNLPVl4D0
       activation:
         type: passive
         unchained:
@@ -17,6 +18,7 @@ system:
             types:
               - bludgeoning
       name: Use
+      sort: 0
   description:
     summary: When you bull rush one creature into another, both take damage
     value: >-

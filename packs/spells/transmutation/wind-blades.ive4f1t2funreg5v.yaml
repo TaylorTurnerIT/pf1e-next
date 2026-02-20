@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Wind Blades
 system:
   actions:
-    - _id: zq6qpe7p4rswh02b
+    zq6qpe7p4rswh02b:
+      _id: zq6qpe7p4rswh02b
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: creature touched
   components:

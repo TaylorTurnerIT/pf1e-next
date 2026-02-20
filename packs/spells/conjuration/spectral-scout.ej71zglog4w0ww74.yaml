@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Spectral Scout
 system:
   actions:
-    - _id: 0ko3vanerh3dovy1
+    0ko3vanerh3dovy1:
+      _id: 0ko3vanerh3dovy1
       activation:
         type: minute
         unchained:
@@ -21,6 +22,7 @@ system:
       range:
         units: mi
         value: '1'
+      sort: 0
   components:
     somatic: true
     verbal: true

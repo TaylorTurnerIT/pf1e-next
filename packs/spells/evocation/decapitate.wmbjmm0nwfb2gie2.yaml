@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Decapitate
 system:
   actions:
-    - _id: 8lm7tprybc52jmvn
+    8lm7tprybc52jmvn:
+      _id: 8lm7tprybc52jmvn
       actionType: spellsave
       activation:
         type: immediate
@@ -21,6 +22,7 @@ system:
       save:
         description: Fortitude partial (see text)
         type: fort
+      sort: 0
       target:
         value: one creature (see text)
   components:

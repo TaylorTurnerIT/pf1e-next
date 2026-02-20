@@ -6,7 +6,8 @@ img: icons/magic/control/fear-fright-monster-grin-green.webp
 name: Dread Bomb
 system:
   actions:
-    - _id: E1yhjW4ZKP3BcPoF
+    E1yhjW4ZKP3BcPoF:
+      _id: E1yhjW4ZKP3BcPoF
       ability:
         attack: dex
         critMult: 2
@@ -52,6 +53,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
         description: Will halves damage in splash area and see text
         type: will
+      sort: 0
       splash: true
       touch: true
   associations:

@@ -7,7 +7,8 @@ img: icons/skills/wounds/blood-spurt-spray-red.webp
 name: Bloodsworn Retribution
 system:
   actions:
-    - _id: ju56q9pmoti5le5g
+    ju56q9pmoti5le5g:
+      _id: ju56q9pmoti5le5g
       activation:
         type: round
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

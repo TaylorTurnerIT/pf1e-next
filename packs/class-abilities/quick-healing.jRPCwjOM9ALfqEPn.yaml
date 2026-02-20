@@ -7,12 +7,14 @@ name: Quick Healing
 system:
   abilityType: su
   actions:
-    - _id: 5htv332jouxq8qvh
+    5htv332jouxq8qvh:
+      _id: 5htv332jouxq8qvh
       activation:
         type: special
         unchained:
           type: special
       name: Use
+      sort: 0
   associations:
     classes:
       - Shaman

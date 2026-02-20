@@ -8,7 +8,8 @@ name: Spin Kick
 system:
   abilityType: ex
   actions:
-    - _id: ePcqvohsCCn4HczR
+    ePcqvohsCCn4HczR:
+      _id: ePcqvohsCCn4HczR
       activation:
         type: nonaction
         unchained:
@@ -16,6 +17,7 @@ system:
       ammo:
         type: none
       name: Use
+      sort: 0
   associations:
     classes:
       - Monk (Unchained)

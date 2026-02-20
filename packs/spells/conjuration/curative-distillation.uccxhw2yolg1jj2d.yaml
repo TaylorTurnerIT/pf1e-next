@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Curative Distillation
 system:
   actions:
-    - _id: 4cmye58thl6c1la7
+    4cmye58thl6c1la7:
+      _id: 4cmye58thl6c1la7
       actionType: heal
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
         description: Will half
         harmless: true
         type: will
+      sort: 0
       target:
         value: one living creature touched
   components:

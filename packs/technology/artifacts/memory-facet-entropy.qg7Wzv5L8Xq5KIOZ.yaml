@@ -7,7 +7,8 @@ img: icons/commodities/tech/metal-panel.webp
 name: Memory Facet (Entropy)
 system:
   actions:
-    - _id: 4GkO6hyenzCtVMdu
+    4GkO6hyenzCtVMdu:
+      _id: 4GkO6hyenzCtVMdu
       activation:
         type: immediate
         unchained:
@@ -15,6 +16,7 @@ system:
       name: Reroll d20
       range:
         units: personal
+      sort: 0
   artifact: true
   changes:
     - _id: gkb5vpda

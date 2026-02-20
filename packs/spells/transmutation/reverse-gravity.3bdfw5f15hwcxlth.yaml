@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Reverse Gravity
 system:
   actions:
-    - _id: qb74x33dr1oedzs4
+    qb74x33dr1oedzs4:
+      _id: qb74x33dr1oedzs4
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         units: medium
       save:
         description: none; see text
+      sort: 0
   components:
     divineFocus: 2
     material: true

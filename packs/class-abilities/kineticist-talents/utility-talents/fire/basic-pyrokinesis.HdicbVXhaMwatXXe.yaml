@@ -8,7 +8,8 @@ name: Basic Pyrokinesis
 system:
   abilityType: sp
   actions:
-    - _id: 3h7BA8YxAbGOG29P
+    3h7BA8YxAbGOG29P:
+      _id: 3h7BA8YxAbGOG29P
       actionType: spellsave
       activation:
         type: standard
@@ -31,25 +32,11 @@ system:
         dc: 10[Base] + 1[Level] + @abilities.con.mod[Con]
         description: Fortitude negates
         type: fort
+      sort: 0
       uses:
         cost: '0'
-    - _id: VpdomGqE37HKLK6L
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      duration:
-        units: minute
-        value: 10 * @class.level
-      name: Light
-      range:
-        units: touch
-      target:
-        value: object touched
-      uses:
-        cost: '0'
-    - _id: JoTxz9Bm04TTIN6m
+    JoTxz9Bm04TTIN6m:
+      _id: JoTxz9Bm04TTIN6m
       actionType: spellsave
       activation:
         type: standard
@@ -71,8 +58,27 @@ system:
         dc: 10[Base] + 1[Level] + @abilities.con.mod[Con]
         description: Fortitude negates (object)
         type: fort
+      sort: 200000
       target:
         value: one Fine object
+      uses:
+        cost: '0'
+    VpdomGqE37HKLK6L:
+      _id: VpdomGqE37HKLK6L
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: minute
+        value: 10 * @class.level
+      name: Light
+      range:
+        units: touch
+      sort: 100000
+      target:
+        value: object touched
       uses:
         cost: '0'
   associations:

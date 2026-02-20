@@ -6,13 +6,15 @@ img: systems/pf1/icons/items/potions/minor-blue.jpg
 name: Bladeguard
 system:
   actions:
-    - _id: 0UIxAxq6Xtuzz2Gm
+    0UIxAxq6Xtuzz2Gm:
+      _id: 0UIxAxq6Xtuzz2Gm
       activation:
         type: full
         unchained:
           cost: 3
           type: action
       name: Apply
+      sort: 0
   description:
     value: >-
       <p>This clear resin protects a weapon from harmful attacks from

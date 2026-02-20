@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/crossbow-heavy.PNG
 name: Heavy Slaver's Crossbow
 system:
   actions:
-    - _id: ziicko2d09mon115
+    ziicko2d09mon115:
+      _id: ziicko2d09mon115
       ability:
         attack: _default
         critMult: 1
@@ -33,6 +34,7 @@ system:
         maxIncrements: 10
         units: ft
         value: '80'
+      sort: 0
   ammo:
     type: bolt
   baseTypes:

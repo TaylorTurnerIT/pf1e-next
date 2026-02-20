@@ -7,7 +7,8 @@ name: Gift of Madness
 system:
   abilityType: su
   actions:
-    - _id: wjqhgl70a9o5puie
+    wjqhgl70a9o5puie:
+      _id: wjqhgl70a9o5puie
       activation:
         type: standard
         unchained:
@@ -24,6 +25,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   associations:

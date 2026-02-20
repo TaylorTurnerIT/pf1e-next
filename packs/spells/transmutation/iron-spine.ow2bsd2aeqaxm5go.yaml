@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Iron Spine
 system:
   actions:
-    - _id: jqra98c52f3pye54
+    jqra98c52f3pye54:
+      _id: jqra98c52f3pye54
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: medium
+      sort: 0
       target:
         value: one living creature
   components:

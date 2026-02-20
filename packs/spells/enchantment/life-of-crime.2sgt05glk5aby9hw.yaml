@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Life of Crime
 system:
   actions:
-    - _id: tqjsrlnw8601mse1
+    tqjsrlnw8601mse1:
+      _id: tqjsrlnw8601mse1
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one living creature
   components:

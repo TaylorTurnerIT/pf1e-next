@@ -8,7 +8,8 @@ name: Negative Blast
 system:
   abilityType: sp
   actions:
-    - _id: JjsR0TWWG5hnKZb3
+    JjsR0TWWG5hnKZb3:
+      _id: JjsR0TWWG5hnKZb3
       ability:
         attack: dex
         critMult: 2
@@ -42,6 +43,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       touch: true
       uses:
         cost: '0'

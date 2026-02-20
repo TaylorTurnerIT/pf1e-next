@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Red Hand of the Killer
 system:
   actions:
-    - _id: v3rgqd2pkgx183lh
+    v3rgqd2pkgx183lh:
+      _id: v3rgqd2pkgx183lh
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

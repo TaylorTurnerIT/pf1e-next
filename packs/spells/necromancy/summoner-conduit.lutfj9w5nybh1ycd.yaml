@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Summoner Conduit
 system:
   actions:
-    - _id: e2j9z3ehdzc7l26r
+    e2j9z3ehdzc7l26r:
+      _id: e2j9z3ehdzc7l26r
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one summoned creature or eidolon
   components:

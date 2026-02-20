@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Eruptive Pustules
 system:
   actions:
-    - _id: azia2qvqaj872z6s
+    azia2qvqaj872z6s:
+      _id: azia2qvqaj872z6s
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Fortitude partial (see text)
         type: fort
+      sort: 0
       target:
         value: you
   components:

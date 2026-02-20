@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Naga Shape I
 system:
   actions:
-    - _id: c5wseyp51bfuowbk
+    c5wseyp51bfuowbk:
+      _id: c5wseyp51bfuowbk
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

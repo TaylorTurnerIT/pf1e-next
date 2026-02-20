@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Siege Scatter
 system:
   actions:
-    - _id: 2kznpejlu0dlsjt8
+    2kznpejlu0dlsjt8:
+      _id: 2kznpejlu0dlsjt8
       actionType: spellsave
       activation:
         type: round
@@ -27,6 +28,7 @@ system:
       save:
         description: Reflex partial (see text)
         type: ref
+      sort: 0
   components:
     somatic: true
     verbal: true

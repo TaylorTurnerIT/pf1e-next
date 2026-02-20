@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Thaumaturgic Circle
 system:
   actions:
-    - _id: 16x8qlweci5ca1pr
+    16x8qlweci5ca1pr:
+      _id: 16x8qlweci5ca1pr
       actionType: spellsave
       activation:
         type: standard
@@ -31,6 +32,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
   components:
     divineFocus: 1
     material: true

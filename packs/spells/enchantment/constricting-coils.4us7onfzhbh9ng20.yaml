@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Constricting Coils
 system:
   actions:
-    - _id: otadfzszjwk29iet
+    otadfzszjwk29iet:
+      _id: otadfzszjwk29iet
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates; see text
         type: will
+      sort: 0
       target:
         value: one living creature
   components:

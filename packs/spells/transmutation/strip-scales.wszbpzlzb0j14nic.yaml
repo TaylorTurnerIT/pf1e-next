@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Strip Scales
 system:
   actions:
-    - _id: fvjb8c3wqkhhl84d
+    fvjb8c3wqkhhl84d:
+      _id: fvjb8c3wqkhhl84d
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Fortitude
         type: fort
+      sort: 0
       target:
         value: one living creature
   components:

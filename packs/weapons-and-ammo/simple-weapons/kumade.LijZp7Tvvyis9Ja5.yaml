@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/kumade.png
 name: Kumade
 system:
   actions:
-    - _id: g58y5y0xsthdyncz
+    g58y5y0xsthdyncz:
+      _id: g58y5y0xsthdyncz
       ability:
         attack: _default
         critMult: 3
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Kumade
   description:

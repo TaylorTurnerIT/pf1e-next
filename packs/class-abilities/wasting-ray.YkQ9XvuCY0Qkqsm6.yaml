@@ -7,7 +7,8 @@ name: Wasting Ray
 system:
   abilityType: sp
   actions:
-    - _id: zbo706efni9v6fqc
+    zbo706efni9v6fqc:
+      _id: zbo706efni9v6fqc
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       range:
         units: spec
         value: '30'
+      sort: 0
       target:
         value: one creature
   associations:

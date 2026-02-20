@@ -7,7 +7,8 @@ name: Elemental Manipulation
 system:
   abilityType: su
   actions:
-    - _id: owf5vg4c9mmu603j
+    owf5vg4c9mmu603j:
+      _id: owf5vg4c9mmu603j
       activation:
         type: free
         unchained:
@@ -16,6 +17,7 @@ system:
         units: round
         value: '1'
       name: Use
+      sort: 0
   associations:
     classes:
       - Wizard

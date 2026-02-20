@@ -7,7 +7,8 @@ name: Size Alteration
 system:
   abilityType: sp
   actions:
-    - _id: 50act4pqxn6bsi40
+    50act4pqxn6bsi40:
+      _id: 50act4pqxn6bsi40
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
       touch: true

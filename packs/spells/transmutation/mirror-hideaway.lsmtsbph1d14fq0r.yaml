@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Mirror Hideaway
 system:
   actions:
-    - _id: nski9k3zdr9i4h2l
+    nski9k3zdr9i4h2l:
+      _id: nski9k3zdr9i4h2l
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: one mirror
   components:

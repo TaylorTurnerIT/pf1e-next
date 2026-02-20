@@ -7,7 +7,8 @@ name: Charming Presence
 system:
   abilityType: su
   actions:
-    - _id: sczt2vyso5otpk8f
+    sczt2vyso5otpk8f:
+      _id: sczt2vyso5otpk8f
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: ally touched
   associations:

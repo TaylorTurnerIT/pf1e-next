@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Mud Buddy
 system:
   actions:
-    - _id: ialxj25rkgjq0idg
+    ialxj25rkgjq0idg:
+      _id: ialxj25rkgjq0idg
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: 5 cubic feet of earth or mud
   components:

@@ -7,7 +7,33 @@ img: icons/weapons/guns/gun-blunderbuss-gold.webp
 name: Id rifle
 system:
   actions:
-    - _id: k6ubr59rualdu8zn
+    7Aa5QCRJcNaoUEY9:
+      _id: 7Aa5QCRJcNaoUEY9
+      activation:
+        type: move
+        unchained:
+          type: action
+      duration:
+        units: seeText
+        value: '5'
+      name: Suggestion
+      notes:
+        effect:
+          - >-
+            Creature follows the command, as if under the effect of a suggestion
+            spell.
+      range:
+        units: ft
+        value: '50'
+      save:
+        dc: '16'
+        description: Will negates
+        type: will
+      sort: 100000
+      uses:
+        cost: '0'
+    k6ubr59rualdu8zn:
+      _id: k6ubr59rualdu8zn
       ability:
         attack: _default
         critMult: 2
@@ -37,30 +63,8 @@ system:
         dc: '16'
         description: Fortitude, see text
         type: fort
+      sort: 0
       touch: true
-    - _id: 7Aa5QCRJcNaoUEY9
-      activation:
-        type: move
-        unchained:
-          type: action
-      duration:
-        units: seeText
-        value: '5'
-      name: Suggestion
-      notes:
-        effect:
-          - >-
-            Creature follows the command, as if under the effect of a suggestion
-            spell.
-      range:
-        units: ft
-        value: '50'
-      save:
-        dc: '16'
-        description: Will negates
-        type: will
-      uses:
-        cost: '0'
   baseTypes:
     - Id rifle
   description:

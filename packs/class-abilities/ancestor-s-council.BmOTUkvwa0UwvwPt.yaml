@@ -7,7 +7,8 @@ name: Ancestor's Council
 system:
   abilityType: su
   actions:
-    - _id: wk1i16zvqwgitr1y
+    wk1i16zvqwgitr1y:
+      _id: wk1i16zvqwgitr1y
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: one ally
   associations:

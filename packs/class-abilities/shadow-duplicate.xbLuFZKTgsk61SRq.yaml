@@ -7,7 +7,8 @@ name: Shadow Duplicate
 system:
   abilityType: sp
   actions:
-    - _id: dq9oqddg2ii474v3
+    dq9oqddg2ii474v3:
+      _id: dq9oqddg2ii474v3
       activation:
         type: immediate
         unchained:
@@ -17,6 +18,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

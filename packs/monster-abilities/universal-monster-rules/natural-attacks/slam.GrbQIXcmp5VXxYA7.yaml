@@ -7,7 +7,8 @@ img: systems/pf1/icons/skills/fire_07.jpg
 name: Slam
 system:
   actions:
-    - _id: lyysy62a9hqkvo9c
+    lyysy62a9hqkvo9c:
+      _id: lyysy62a9hqkvo9c
       ability:
         attack: str
         critMult: 2
@@ -27,6 +28,7 @@ system:
       name: Attack
       range:
         units: melee
+      sort: 0
       tag: slam
   baseTypes:
     - Slam

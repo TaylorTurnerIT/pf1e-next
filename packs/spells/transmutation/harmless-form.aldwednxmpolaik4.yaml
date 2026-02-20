@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Harmless Form
 system:
   actions:
-    - _id: 44i9ge00v2jdwqh0
+    44i9ge00v2jdwqh0:
+      _id: 44i9ge00v2jdwqh0
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         description: Fort negates
         harmless: true
         type: fort
+      sort: 0
       target:
         value: one willing animal companion, familiar, or spirit animal
   components:

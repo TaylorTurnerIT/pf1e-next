@@ -7,12 +7,14 @@ name: Danger Sight
 system:
   abilityType: sp
   actions:
-    - _id: q1y6ehfeilqd878h
+    q1y6ehfeilqd878h:
+      _id: q1y6ehfeilqd878h
       activation:
         type: immediate
         unchained:
           type: reaction
       name: Use
+      sort: 0
   associations:
     classes:
       - Occultist

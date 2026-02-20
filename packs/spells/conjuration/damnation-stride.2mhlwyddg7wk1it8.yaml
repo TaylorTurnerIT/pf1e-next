@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Damnation Stride
 system:
   actions:
-    - _id: i0p8ho0xqm5j0gx8
+    i0p8ho0xqm5j0gx8:
+      _id: i0p8ho0xqm5j0gx8
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Reflex half, see text
         type: ref
+      sort: 0
       target:
         value: >-
           you (teleportation) and creatures within a 10-foot-radius burst (burst

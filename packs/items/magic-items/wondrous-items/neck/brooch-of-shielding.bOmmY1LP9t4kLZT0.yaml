@@ -7,12 +7,14 @@ img: icons/equipment/neck/amulet-geometric-gold-green.webp
 name: Brooch of Shielding
 system:
   actions:
-    - _id: Q63Q6dxU4wXaa6kU
+    Q63Q6dxU4wXaa6kU:
+      _id: Q63Q6dxU4wXaa6kU
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Absorb damage
+      sort: 0
   aura:
     school: abj
   cl: 1

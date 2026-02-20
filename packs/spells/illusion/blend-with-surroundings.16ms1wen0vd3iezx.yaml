@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Blend with Surroundings
 system:
   actions:
-    - _id: 3bky4r1aztfd5e5e
+    3bky4r1aztfd5e5e:
+      _id: 3bky4r1aztfd5e5e
       actionType: spellsave
       activation:
         type: round
@@ -24,6 +25,7 @@ system:
         description: Fortitude negates or Will disbelieves (if interacted with)
         harmless: true
         type: fort
+      sort: 0
       target:
         value: one creature
   components:

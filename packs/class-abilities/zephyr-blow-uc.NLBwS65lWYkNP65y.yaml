@@ -7,13 +7,15 @@ name: Zephyr Blow (UC)
 system:
   abilityType: su
   actions:
-    - _id: vfe8lbk7hkcpp0zj
+    vfe8lbk7hkcpp0zj:
+      _id: vfe8lbk7hkcpp0zj
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Monk (Unchained)

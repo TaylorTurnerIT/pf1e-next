@@ -7,7 +7,8 @@ img: icons/equipment/shield/heater-steel-segmented-purple.webp
 name: Hard light shield
 system:
   actions:
-    - _id: 81z8gsiavh9mjs8i
+    81z8gsiavh9mjs8i:
+      _id: 81z8gsiavh9mjs8i
       activation:
         type: move
         unchained:
@@ -18,7 +19,9 @@ system:
       name: Activate / Deactivate
       range:
         units: personal
-    - _id: CjpDHShBUJFbJcFQ
+      sort: 0
+    CjpDHShBUJFbJcFQ:
+      _id: CjpDHShBUJFbJcFQ
       ability:
         attack: str
         critMult: 2
@@ -41,6 +44,7 @@ system:
       name: Bash
       range:
         units: melee
+      sort: 100000
       uses:
         cost: '0'
   armor:

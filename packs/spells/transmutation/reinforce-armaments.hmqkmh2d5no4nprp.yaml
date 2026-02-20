@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Reinforce Armaments
 system:
   actions:
-    - _id: q3ztu5ezwt05qq4m
+    q3ztu5ezwt05qq4m:
+      _id: q3ztu5ezwt05qq4m
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates (object)
         harmless: true
         type: will
+      sort: 0
       target:
         value: one armor suit or weapon touched
   components:

@@ -7,12 +7,14 @@ name: Sacrificial Boon
 system:
   abilityType: su
   actions:
-    - _id: o51q66gpq6cu3iz5
+    o51q66gpq6cu3iz5:
+      _id: o51q66gpq6cu3iz5
       activation:
         type: immediate
         unchained:
           type: reaction
       name: Use
+      sort: 0
   associations:
     classes:
       - Sorcerer

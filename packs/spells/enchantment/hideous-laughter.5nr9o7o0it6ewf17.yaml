@@ -7,7 +7,8 @@ img: icons/creatures/unholy/demon-horned-winged-laughing.webp
 name: Hideous Laughter
 system:
   actions:
-    - _id: texsg4hvucr4q1cb
+    texsg4hvucr4q1cb:
+      _id: texsg4hvucr4q1cb
       actionType: spellsave
       activation:
         type: standard
@@ -23,10 +24,9 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature; see text
-      targets:
-        limit: '1'
   components:
     material: true
     somatic: true

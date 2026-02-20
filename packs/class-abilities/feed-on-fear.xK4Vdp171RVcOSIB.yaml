@@ -7,7 +7,8 @@ name: Feed on Fear
 system:
   abilityType: su
   actions:
-    - _id: w8rsxvx76r6ice3k
+    w8rsxvx76r6ice3k:
+      _id: w8rsxvx76r6ice3k
       activation:
         type: immediate
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

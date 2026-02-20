@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Animal Ambassador
 system:
   actions:
-    - _id: kdi305ck051ctzbz
+    kdi305ck051ctzbz:
+      _id: kdi305ck051ctzbz
       actionType: spellsave
       activation:
         cost: 10
@@ -23,6 +24,7 @@ system:
         units: close
       save:
         description: none (see text)
+      sort: 0
       target:
         value: one Medium or smaller animal
   components:

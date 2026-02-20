@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Air Geyser
 system:
   actions:
-    - _id: o6plxiymi0pnmsao
+    o6plxiymi0pnmsao:
+      _id: o6plxiymi0pnmsao
       actionType: spellsave
       activation:
         type: standard
@@ -30,6 +31,7 @@ system:
       save:
         description: Reflex partial (see text)
         type: ref
+      sort: 0
       target:
         value: one creature or object up to Large size
   components:

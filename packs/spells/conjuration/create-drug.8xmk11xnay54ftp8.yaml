@@ -7,7 +7,8 @@ img: icons/consumables/food/salt-seasoning-spice-pink.webp
 name: Create Drug
 system:
   actions:
-    - _id: z41y2ynxfwno1i8h
+    z41y2ynxfwno1i8h:
+      _id: z41y2ynxfwno1i8h
       actionType: spellsave
       activation:
         type: round
@@ -24,6 +25,7 @@ system:
         value: '0'
       save:
         description: none (see below)
+      sort: 0
   components:
     somatic: true
     verbal: true

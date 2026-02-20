@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Cacophonous Call
 system:
   actions:
-    - _id: 0dsuuqp3ccon35iz
+    0dsuuqp3ccon35iz:
+      _id: 0dsuuqp3ccon35iz
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

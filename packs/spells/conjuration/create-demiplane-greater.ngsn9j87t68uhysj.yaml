@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Create Demiplane, Greater
 system:
   actions:
-    - _id: 1ia8v3013oym652h
+    1ia8v3013oym652h:
+      _id: 1ia8v3013oym652h
       activation:
         cost: 6
         type: hour
@@ -22,6 +23,7 @@ system:
       range:
         units: ft
         value: '0'
+      sort: 0
   components:
     focus: true
     somatic: true

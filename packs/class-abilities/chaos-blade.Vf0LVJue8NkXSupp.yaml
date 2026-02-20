@@ -7,7 +7,8 @@ name: Chaos Blade
 system:
   abilityType: su
   actions:
-    - _id: bghspf5zz9etob83
+    bghspf5zz9etob83:
+      _id: bghspf5zz9etob83
       activation:
         type: standard
         unchained:
@@ -29,6 +30,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: weapon touched
       touch: true

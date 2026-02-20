@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Obscure Poison
 system:
   actions:
-    - _id: z0acna6wbougcn0m
+    z0acna6wbougcn0m:
+      _id: z0acna6wbougcn0m
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: one dose of poison or one venomous creature touched
   components:

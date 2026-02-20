@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Sculpt Corpse
 system:
   actions:
-    - _id: 1q3y49inu97bq230
+    1q3y49inu97bq230:
+      _id: 1q3y49inu97bq230
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Will partial; see text
         type: will
+      sort: 0
       target:
         value: one dead creature touched
   components:

@@ -7,7 +7,8 @@ name: Confusing Strike
 system:
   abilityType: ex
   actions:
-    - _id: 05l9nsko56bpgpjx
+    05l9nsko56bpgpjx:
+      _id: 05l9nsko56bpgpjx
       actionType: save
       activation:
         type: nonaction
@@ -21,6 +22,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Fortitude reduces to 1 round confusion
         type: fort
+      sort: 0
   associations:
     classes:
       - Investigator

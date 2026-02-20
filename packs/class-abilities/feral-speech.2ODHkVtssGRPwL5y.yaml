@@ -7,7 +7,8 @@ name: Feral Speech
 system:
   abilityType: su
   actions:
-    - _id: o8gwB1I1fPVvu9dZ
+    o8gwB1I1fPVvu9dZ:
+      _id: o8gwB1I1fPVvu9dZ
       activation:
         type: standard
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

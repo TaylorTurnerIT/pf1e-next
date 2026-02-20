@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/armor/o-yoroi.png
 name: O-Yoroi of Imperial Rule
 system:
   actions:
-    - _id: W1bXRm3fGHnKHFqv
+    W1bXRm3fGHnKHFqv:
+      _id: W1bXRm3fGHnKHFqv
       ability:
         critMult: 2
         critRange: 20
@@ -32,6 +33,7 @@ system:
         dc: '22'
         description: Fortitude negates stun
         type: fort
+      sort: 0
       target:
         value: One Creature
   armor:

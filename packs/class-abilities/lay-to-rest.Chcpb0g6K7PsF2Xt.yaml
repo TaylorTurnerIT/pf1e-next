@@ -7,7 +7,8 @@ name: Lay to Rest
 system:
   abilityType: sp
   actions:
-    - _id: vbo5dgvtwaoaro6m
+    vbo5dgvtwaoaro6m:
+      _id: vbo5dgvtwaoaro6m
       actionType: save
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one undead creature
   associations:

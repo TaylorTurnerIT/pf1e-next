@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Stench of Prey
 system:
   actions:
-    - _id: mekn6x2o1lgy5nua
+    mekn6x2o1lgy5nua:
+      _id: mekn6x2o1lgy5nua
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Fortitude negates (see text)
         type: fort
+      sort: 0
       target:
         value: one creature (see text)
   components:

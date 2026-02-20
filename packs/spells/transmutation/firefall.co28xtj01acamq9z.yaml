@@ -7,7 +7,8 @@ img: icons/magic/fire/blast-jet-stream-embers-orange.webp
 name: Firefall
 system:
   actions:
-    - _id: endepyf4q4bsix9o
+    endepyf4q4bsix9o:
+      _id: endepyf4q4bsix9o
       actionType: spellsave
       activation:
         type: standard
@@ -36,9 +37,11 @@ system:
       save:
         description: Will negates and Reflex negates; see text
         type: ref
+      sort: 0
       target:
         value: one fire source, up to a 20-foot cube
-    - _id: lfzz2nCLLpMxDGZK
+    lfzz2nCLLpMxDGZK:
+      _id: lfzz2nCLLpMxDGZK
       actionType: spellsave
       activation:
         type: nonaction
@@ -57,6 +60,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 100000
       uses:
         cost: '0'
         spellPointCost: '0'

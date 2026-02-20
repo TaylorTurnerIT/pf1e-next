@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Phantom Driver
 system:
   actions:
-    - _id: 1dcv8iiajde9lfwz
+    1dcv8iiajde9lfwz:
+      _id: 1dcv8iiajde9lfwz
       activation:
         cost: 10
         type: minute
@@ -23,6 +24,7 @@ system:
       range:
         units: ft
         value: '10'
+      sort: 0
   components:
     somatic: true
     verbal: true

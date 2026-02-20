@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Apport Animal
 system:
   actions:
-    - _id: 6wy8zo2xrlms4r9v
+    6wy8zo2xrlms4r9v:
+      _id: 6wy8zo2xrlms4r9v
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one touched animal of Tiny or smaller size
   components:

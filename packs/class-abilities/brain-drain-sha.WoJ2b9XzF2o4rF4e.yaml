@@ -7,7 +7,8 @@ name: Brain Drain (SHA)
 system:
   abilityType: su
   actions:
-    - _id: iz3a7aby1z7odpyz
+    iz3a7aby1z7odpyz:
+      _id: iz3a7aby1z7odpyz
       actionType: save
       activation:
         type: standard
@@ -29,6 +30,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.wis.mod
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   associations:

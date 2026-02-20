@@ -7,7 +7,8 @@ img: icons/consumables/potions/bottle-pear-corked-labeled-green.webp
 name: Chon Chon Elixir
 system:
   actions:
-    - _id: 3v0I9AAejNeVyvZN
+    3v0I9AAejNeVyvZN:
+      _id: 3v0I9AAejNeVyvZN
       activation:
         type: standard
         unchained:
@@ -21,6 +22,7 @@ system:
           - '@Draw[Compendium.pf1.roll-tables.RollTable.aeST6hmPcBfhPwZJ]'
       range:
         units: personal
+      sort: 0
   aura:
     school: trs
   cl: 11

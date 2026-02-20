@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Peace Bond
 system:
   actions:
-    - _id: d04ao16uor9w97o2
+    d04ao16uor9w97o2:
+      _id: d04ao16uor9w97o2
       activation:
         type: standard
         unchained:
@@ -23,6 +24,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     divineFocus: 2
     material: true

@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Moonstruck
 system:
   actions:
-    - _id: vawu6uk9co92dhkj
+    vawu6uk9co92dhkj:
+      _id: vawu6uk9co92dhkj
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one humanoid creature
   components:

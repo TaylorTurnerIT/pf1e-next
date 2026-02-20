@@ -7,7 +7,8 @@ name: Tree Limb
 system:
   abilityType: su
   actions:
-    - _id: bapxz4weidasg7n9
+    bapxz4weidasg7n9:
+      _id: bapxz4weidasg7n9
       activation:
         type: swift
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

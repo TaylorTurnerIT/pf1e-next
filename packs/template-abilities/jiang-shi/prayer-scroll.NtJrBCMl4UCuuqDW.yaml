@@ -8,7 +8,8 @@ name: Prayer Scroll
 system:
   abilityType: su
   actions:
-    - _id: HOCoor7rWMMtL1u5
+    HOCoor7rWMMtL1u5:
+      _id: HOCoor7rWMMtL1u5
       activation:
         cost: 10
         type: minute
@@ -16,6 +17,7 @@ system:
           cost: 10
           type: minute
       name: Create replacement
+      sort: 0
   description:
     value: >-
       <p>The scroll attached to the brow of a jiang-shi grants immunity to any

@@ -7,7 +7,8 @@ name: Witness the Legend
 system:
   abilityType: su
   actions:
-    - _id: 7iki2ugrh8s4pand
+    7iki2ugrh8s4pand:
+      _id: 7iki2ugrh8s4pand
       activation:
         type: move
         unchained:
@@ -19,6 +20,7 @@ system:
       range:
         units: ft
         value: '60'
+      sort: 0
       target:
         value: self or ally
   associations:

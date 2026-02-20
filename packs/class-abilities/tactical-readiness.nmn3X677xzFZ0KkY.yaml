@@ -7,7 +7,8 @@ name: Tactical Readiness
 system:
   abilityType: su
   actions:
-    - _id: eu1yz9o4n1vhm411
+    eu1yz9o4n1vhm411:
+      _id: eu1yz9o4n1vhm411
       activation:
         type: standard
         unchained:
@@ -17,6 +18,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: allies within range
   associations:

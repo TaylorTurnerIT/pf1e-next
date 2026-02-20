@@ -7,7 +7,8 @@ name: Lure of the Heavens
 system:
   abilityType: su
   actions:
-    - _id: m61mlzrzs4pw4brw
+    m61mlzrzs4pw4brw:
+      _id: m61mlzrzs4pw4brw
       activation:
         type: passive
         unchained:
@@ -15,6 +16,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

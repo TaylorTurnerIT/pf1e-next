@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Pouncing Fury
 system:
   actions:
-    - _id: 62hciatv3hs8fo06
+    62hciatv3hs8fo06:
+      _id: 62hciatv3hs8fo06
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

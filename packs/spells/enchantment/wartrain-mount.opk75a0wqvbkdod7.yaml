@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Wartrain Mount
 system:
   actions:
-    - _id: qflsryv1e896swf3
+    qflsryv1e896swf3:
+      _id: qflsryv1e896swf3
       activation:
         type: minute
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: one indifferent or friendly animal
   components:

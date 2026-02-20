@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/ammentum.PNG
 name: Amentum
 system:
   actions:
-    - _id: hghxxe2br3s5pxd4
+    hghxxe2br3s5pxd4:
+      _id: hghxxe2br3s5pxd4
       ability:
         attack: _default
         critMult: 2
@@ -31,6 +32,7 @@ system:
         maxIncrements: 5
         units: ft
         value: '50'
+      sort: 0
   baseTypes:
     - Amentum
   description:

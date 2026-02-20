@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Silt Sphere
 system:
   actions:
-    - _id: 7z9y6sQgeNfp4FH5
+    7z9y6sQgeNfp4FH5:
+      _id: 7z9y6sQgeNfp4FH5
       activation:
         type: standard
         unchained:
@@ -24,6 +25,7 @@ system:
         value: '20'
       save:
         description: none
+      sort: 0
   components:
     material: true
     somatic: true

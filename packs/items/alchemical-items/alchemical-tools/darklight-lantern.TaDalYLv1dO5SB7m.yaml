@@ -7,7 +7,8 @@ img: icons/sundries/lights/lantern-steel.webp
 name: Darklight lantern
 system:
   actions:
-    - _id: INb9wxwVoKm40kos
+    INb9wxwVoKm40kos:
+      _id: INb9wxwVoKm40kos
       activation:
         type: nonaction
         unchained:
@@ -16,13 +17,16 @@ system:
         units: hour
         value: '6'
       name: Ignite
+      sort: 0
       tag: ignite
-    - _id: y2F9fGPO2RayyT6i
+    y2F9fGPO2RayyT6i:
+      _id: y2F9fGPO2RayyT6i
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Extinguish
+      sort: 100000
       tag: extinguish
   description:
     value: >-

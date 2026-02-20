@@ -7,7 +7,8 @@ name: Shadow Armament
 system:
   abilityType: su
   actions:
-    - _id: ptl400n016rhb43z
+    ptl400n016rhb43z:
+      _id: ptl400n016rhb43z
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

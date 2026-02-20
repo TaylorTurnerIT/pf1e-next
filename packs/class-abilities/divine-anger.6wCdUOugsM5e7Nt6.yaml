@@ -7,7 +7,8 @@ name: Divine Anger
 system:
   abilityType: ex
   actions:
-    - _id: ih8i37o5nfx5aa11
+    ih8i37o5nfx5aa11:
+      _id: ih8i37o5nfx5aa11
       activation:
         type: free
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

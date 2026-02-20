@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/javelin.PNG
 name: Shrillshaft Javelin
 system:
   actions:
-    - _id: begtov9g65wwlxfo
+    begtov9g65wwlxfo:
+      _id: begtov9g65wwlxfo
       ability:
         attack: _default
         critMult: 2
@@ -31,6 +32,7 @@ system:
         maxIncrements: 5
         units: ft
         value: '30'
+      sort: 0
   baseTypes:
     - Shrillshaft Javelin
   description:

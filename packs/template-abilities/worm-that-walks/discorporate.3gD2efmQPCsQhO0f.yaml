@@ -8,21 +8,25 @@ name: Discorporate
 system:
   abilityType: su
   actions:
-    - _id: u58oldqZPf66Dtny
-      activation:
-        type: free
-        unchained:
-          type: free
-      name: Use
-      target:
-        value: self
-    - _id: EO48mSsqJnaifhJ6
+    EO48mSsqJnaifhJ6:
+      _id: EO48mSsqJnaifhJ6
       activation:
         type: full
         unchained:
           cost: 3
           type: action
       name: Reform
+      sort: 100000
+    u58oldqZPf66Dtny:
+      _id: u58oldqZPf66Dtny
+      activation:
+        type: free
+        unchained:
+          type: free
+      name: Use
+      sort: 0
+      target:
+        value: self
   description:
     instructions: >-
       <p>Set <strong>Strength</strong> to <strong>1</strong> when

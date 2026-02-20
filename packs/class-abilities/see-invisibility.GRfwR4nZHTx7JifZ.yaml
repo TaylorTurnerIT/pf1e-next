@@ -7,7 +7,8 @@ name: See Invisibility
 system:
   abilityType: sp
   actions:
-    - _id: 6icbvm6cxhvj1typ
+    6icbvm6cxhvj1typ:
+      _id: 6icbvm6cxhvj1typ
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

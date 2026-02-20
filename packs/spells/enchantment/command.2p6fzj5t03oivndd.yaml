@@ -7,7 +7,8 @@ img: icons/magic/sonic/scream-wail-shout-teal.webp
 name: Command
 system:
   actions:
-    - _id: 7wq7o3eac6ooz8gf
+    7wq7o3eac6ooz8gf:
+      _id: 7wq7o3eac6ooz8gf
       actionType: spellsave
       activation:
         type: standard
@@ -23,10 +24,9 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one living creature
-      targets:
-        limit: '1'
   components:
     verbal: true
   description:

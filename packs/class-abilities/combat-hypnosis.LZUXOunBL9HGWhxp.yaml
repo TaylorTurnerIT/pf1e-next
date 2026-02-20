@@ -7,7 +7,8 @@ name: Combat Hypnosis
 system:
   abilityType: su
   actions:
-    - _id: 2nhp1stj97t7qftt
+    2nhp1stj97t7qftt:
+      _id: 2nhp1stj97t7qftt
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: one creature
   associations:

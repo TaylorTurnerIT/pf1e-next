@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-fall-slip-prone.webp
 name: Knockdown Stance
 system:
   actions:
-    - _id: 1YmmH9sxOhyIo558
+    1YmmH9sxOhyIo558:
+      _id: 1YmmH9sxOhyIo558
       ability:
         attack: str
         critMult: 2
@@ -23,6 +24,7 @@ system:
       name: Trip
       range:
         units: melee
+      sort: 0
   contextNotes:
     CdrNPl184sB8LwBz:
       target: attack

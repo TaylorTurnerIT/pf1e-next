@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Silent Table
 system:
   actions:
-    - _id: sdlk2uq152xdjxb0
+    sdlk2uq152xdjxb0:
+      _id: sdlk2uq152xdjxb0
       activation:
         type: round
         unchained:
@@ -29,6 +30,7 @@ system:
         units: close
       save:
         description: none (object)
+      sort: 0
   components:
     verbal: true
   description:

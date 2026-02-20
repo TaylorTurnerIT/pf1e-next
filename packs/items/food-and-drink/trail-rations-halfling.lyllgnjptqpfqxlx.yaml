@@ -7,12 +7,14 @@ img: systems/pf1/icons/items/inventory/meat.jpg
 name: Trail Rations, Halfling
 system:
   actions:
-    - _id: 8AWQrXVs9NVCKYUc
+    8AWQrXVs9NVCKYUc:
+      _id: 8AWQrXVs9NVCKYUc
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Use
+      sort: 0
   description:
     value: >-
       <p>A day's worth of halfling trail rations is actually more than what a

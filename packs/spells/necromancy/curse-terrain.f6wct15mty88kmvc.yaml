@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Curse Terrain
 system:
   actions:
-    - _id: 8cb1y438aarjclzr
+    8cb1y438aarjclzr:
+      _id: 8cb1y438aarjclzr
       activation:
         cost: 10
         type: minute
@@ -22,6 +23,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
   components:
     material: true
     somatic: true

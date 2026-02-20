@@ -7,22 +7,8 @@ name: Beast's Gift
 system:
   abilityType: su
   actions:
-    - _id: i01o9a1hqu8gv0fl
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      duration:
-        units: minute
-        value: '@class.level'
-      name: Grant Bite and Another Secondary
-      range:
-        units: ft
-        value: '30'
-      target:
-        value: willing ally
-    - _id: HlbmMn84DJ1MFOgh
+    HlbmMn84DJ1MFOgh:
+      _id: HlbmMn84DJ1MFOgh
       activation:
         type: standard
         unchained:
@@ -35,6 +21,24 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 100000
+      target:
+        value: willing ally
+    i01o9a1hqu8gv0fl:
+      _id: i01o9a1hqu8gv0fl
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: minute
+        value: '@class.level'
+      name: Grant Bite and Another Secondary
+      range:
+        units: ft
+        value: '30'
+      sort: 0
       target:
         value: willing ally
   associations:

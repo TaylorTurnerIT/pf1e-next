@@ -7,7 +7,8 @@ name: Acidic Ray
 system:
   abilityType: sp
   actions:
-    - _id: lgiagu5ni7fdgyoc
+    lgiagu5ni7fdgyoc:
+      _id: lgiagu5ni7fdgyoc
       ability:
         critMult: 2
         critRange: 20
@@ -28,6 +29,7 @@ system:
       range:
         units: spec
         value: '30'
+      sort: 0
       target:
         value: one creature
       touch: true

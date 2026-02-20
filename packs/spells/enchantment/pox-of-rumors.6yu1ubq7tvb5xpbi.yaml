@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Pox of Rumors
 system:
   actions:
-    - _id: k1mlma7800p5opj3
+    k1mlma7800p5opj3:
+      _id: k1mlma7800p5opj3
       actionType: spellsave
       activation:
         cost: 8
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates, then Will partial (see text)
         type: will
+      sort: 0
       target:
         value: one creature
   components:

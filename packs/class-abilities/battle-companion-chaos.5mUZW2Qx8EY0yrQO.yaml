@@ -7,13 +7,15 @@ name: Battle Companion (Chaos)
 system:
   abilityType: su
   actions:
-    - _id: pffukvmcgztmotld
+    pffukvmcgztmotld:
+      _id: pffukvmcgztmotld
       activation:
         type: round
         unchained:
           cost: 3
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Warpriest

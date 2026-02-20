@@ -780,7 +780,8 @@ items:
     name: Potion of Bull's Strength
     system:
       actions:
-        - _id: mteph0ym2yd5ky6j
+        mteph0ym2yd5ky6j:
+          _id: mteph0ym2yd5ky6j
           actionType: spellsave
           activation:
             type: standard
@@ -798,6 +799,7 @@ items:
             description: Will negates
             harmless: true
             type: will
+          sort: 0
           target:
             value: creature touched
       aura:
@@ -844,7 +846,8 @@ items:
     name: Potion of Cure Light Wounds
     system:
       actions:
-        - _id: 9p8s460qd2jgearg
+        9p8s460qd2jgearg:
+          _id: 9p8s460qd2jgearg
           actionType: heal
           activation:
             type: standard
@@ -866,6 +869,7 @@ items:
             description: Will half; see text
             harmless: true
             type: will
+          sort: 0
           target:
             value: creature touched
       aura:
@@ -916,7 +920,8 @@ items:
     name: Potion of Hide from Animals
     system:
       actions:
-        - _id: otkf1qa67i8ad3nz
+        otkf1qa67i8ad3nz:
+          _id: otkf1qa67i8ad3nz
           actionType: spellsave
           activation:
             type: standard
@@ -934,6 +939,7 @@ items:
             description: Will negates
             harmless: true
             type: will
+          sort: 0
           target:
             value: one creature touched/level
       aura:
@@ -1026,7 +1032,8 @@ items:
     name: Masterwork Heavy Crossbow
     system:
       actions:
-        - _id: of1tefbsu4rw5zgh
+        of1tefbsu4rw5zgh:
+          _id: of1tefbsu4rw5zgh
           ability:
             attack: _default
             critMult: 2
@@ -1052,6 +1059,7 @@ items:
             maxIncrements: 10
             units: ft
             value: '120'
+          sort: 0
       ammo:
         default: YbzEaDiXWTCHs6EK
         type: bolt
@@ -1132,7 +1140,8 @@ items:
     name: Masterwork Handaxe
     system:
       actions:
-        - _id: gbnzssivbch6qinj
+        gbnzssivbch6qinj:
+          _id: gbnzssivbch6qinj
           ability:
             attack: _default
             critMult: 3
@@ -1156,6 +1165,7 @@ items:
           range:
             units: melee
             value: '0'
+          sort: 0
       baseTypes:
         - Handaxe
       description:
@@ -1199,7 +1209,8 @@ items:
     name: Masterwork Light Wooden Shield
     system:
       actions:
-        - _id: qQ1CWgooOKMosWGn
+        qQ1CWgooOKMosWGn:
+          _id: qQ1CWgooOKMosWGn
           ability:
             attack: str
             critMult: 2
@@ -1222,6 +1233,7 @@ items:
           name: Bash
           range:
             units: melee
+          sort: 0
       armor:
         acp: 1
         material:
@@ -1257,7 +1269,8 @@ items:
     name: Heavy Crossbow
     system:
       actions:
-        - _id: yW1ZixkIvtJ0wgU0
+        yW1ZixkIvtJ0wgU0:
+          _id: yW1ZixkIvtJ0wgU0
           ability:
             attack: dex
             critMult: 2
@@ -1283,6 +1296,7 @@ items:
             maxIncrements: 10
             units: ft
             value: '120'
+          sort: 0
       ammo:
         default: YbzEaDiXWTCHs6EK
         type: bolt
@@ -1305,7 +1319,8 @@ items:
     name: Handaxe
     system:
       actions:
-        - _id: mgNzWHOxtgWvV6V2
+        mgNzWHOxtgWvV6V2:
+          _id: mgNzWHOxtgWvV6V2
           ability:
             attack: str
             critMult: 3
@@ -1340,6 +1355,7 @@ items:
           range:
             units: melee
             value: '0'
+          sort: 0
       baseTypes:
         - Handaxe
       masterwork: true
@@ -1404,7 +1420,8 @@ items:
     name: Shield Bash
     system:
       actions:
-        - _id: l40HMUotWjTl8dBd
+        l40HMUotWjTl8dBd:
+          _id: l40HMUotWjTl8dBd
           ability:
             attack: str
             critMult: 2
@@ -1438,6 +1455,7 @@ items:
           name: Attack
           range:
             units: melee
+          sort: 0
       baseTypes:
         - Light Shield
       held: oh

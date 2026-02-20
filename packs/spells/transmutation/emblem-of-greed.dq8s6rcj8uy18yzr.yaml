@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Emblem of Greed
 system:
   actions:
-    - _id: o53r315sbsyn64yq
+    o53r315sbsyn64yq:
+      _id: o53r315sbsyn64yq
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
         units: touch
       save:
         description: none (object)
+      sort: 0
       target:
         value: 1 masterwork melee weapon touched
   components:

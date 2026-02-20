@@ -7,7 +7,8 @@ img: icons/creatures/birds/corvid-flying-wings-purple.webp
 name: Eagle's Splendor
 system:
   actions:
-    - _id: mc4oop8bb6voii7n
+    mc4oop8bb6voii7n:
+      _id: mc4oop8bb6voii7n
       actionType: spellsave
       activation:
         type: standard
@@ -24,10 +25,9 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature touched
-      targets:
-        limit: '1'
   components:
     divineFocus: 2
     material: true

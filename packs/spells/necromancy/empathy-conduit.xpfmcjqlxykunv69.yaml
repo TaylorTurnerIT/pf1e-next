@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Empathy Conduit
 system:
   actions:
-    - _id: wb2b8pxympskgcqn
+    wb2b8pxympskgcqn:
+      _id: wb2b8pxympskgcqn
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: >-
           an animal companion, familiar, or other bonded creature and its master

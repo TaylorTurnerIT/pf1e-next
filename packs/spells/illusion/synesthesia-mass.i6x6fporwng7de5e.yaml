@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Synesthesia, Mass
 system:
   actions:
-    - _id: gk4p2q9c3hft3p3o
+    gk4p2q9c3hft3p3o:
+      _id: gk4p2q9c3hft3p3o
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: >-
           one or more living creatures, no two of which can be more than 30 ft.

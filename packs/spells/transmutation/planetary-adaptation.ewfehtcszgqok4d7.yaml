@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Planetary Adaptation
 system:
   actions:
-    - _id: 3z17ahryhea78g43
+    3z17ahryhea78g43:
+      _id: 3z17ahryhea78g43
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

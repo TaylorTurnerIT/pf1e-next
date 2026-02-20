@@ -8,7 +8,8 @@ name: Weather Master
 system:
   abilityType: sp
   actions:
-    - _id: 6kzyyph5j6mdz2ys
+    6kzyyph5j6mdz2ys:
+      _id: 6kzyyph5j6mdz2ys
       activation:
         cost: 10
         type: minute
@@ -16,6 +17,7 @@ system:
           cost: 10
           type: minute
       name: Use
+      sort: 0
       uses:
         cost: '0'
   associations:

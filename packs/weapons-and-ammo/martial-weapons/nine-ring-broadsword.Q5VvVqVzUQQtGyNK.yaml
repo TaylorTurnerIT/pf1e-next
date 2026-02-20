@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/broken-back-seax.png
 name: Nine-Ring Broadsword
 system:
   actions:
-    - _id: o4xfgaz0upn392ap
+    o4xfgaz0upn392ap:
+      _id: o4xfgaz0upn392ap
       ability:
         attack: _default
         critMult: 3
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Nine-Ring Broadsword
   description:

@@ -8,7 +8,8 @@ name: Grappling Infusion
 system:
   abilityType: su
   actions:
-    - _id: szyrpZjJsM6e1Nja
+    szyrpZjJsM6e1Nja:
+      _id: szyrpZjJsM6e1Nja
       ability:
         attack: con
         critMult: 2
@@ -30,6 +31,7 @@ system:
               type: untyped
           name: Maintain Grapple
       name: Use
+      sort: 0
   associations:
     classes:
       - Kineticist

@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Cape of Wasps
 system:
   actions:
-    - _id: 52jwt91v2wxqhbse
+    52jwt91v2wxqhbse:
+      _id: 52jwt91v2wxqhbse
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

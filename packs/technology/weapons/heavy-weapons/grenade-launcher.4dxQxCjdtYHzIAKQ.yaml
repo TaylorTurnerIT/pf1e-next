@@ -7,7 +7,8 @@ img: icons/weapons/guns/gun-worn-steel.webp
 name: Grenade launcher
 system:
   actions:
-    - _id: leq2wo3gq694y9m7
+    leq2wo3gq694y9m7:
+      _id: leq2wo3gq694y9m7
       ability:
         attack: _default
         critMult: 2
@@ -25,6 +26,7 @@ system:
         maxIncrements: 10
         units: ft
         value: '100'
+      sort: 0
   baseTypes:
     - Grenade launcher
   description:

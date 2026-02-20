@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Tower of Iron Will IV
 system:
   actions:
-    - _id: 79e8trdeborv50bk
+    79e8trdeborv50bk:
+      _id: 79e8trdeborv50bk
       activation:
         type: immediate
         unchained:
@@ -27,6 +28,7 @@ system:
       range:
         units: ft
         value: '10'
+      sort: 0
   components:
     verbal: true
   description:

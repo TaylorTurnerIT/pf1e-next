@@ -6,7 +6,8 @@ img: icons/magic/death/projectile-skull-fire-green.webp
 name: Substantiating Bomb
 system:
   actions:
-    - _id: XYV5Pl5ZsEnqnU0T
+    XYV5Pl5ZsEnqnU0T:
+      _id: XYV5Pl5ZsEnqnU0T
       ability:
         attack: dex
         critMult: 2
@@ -32,6 +33,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Will negates substantiating effect
         type: will
+      sort: 0
       touch: true
   associations:
     classes:

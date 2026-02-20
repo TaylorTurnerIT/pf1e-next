@@ -7,7 +7,8 @@ img: icons/creatures/mammals/elk-moose-marked-green.webp
 name: Summon Nature's Ally VIII
 system:
   actions:
-    - _id: j0rpio80aolkqz0n
+    j0rpio80aolkqz0n:
+      _id: j0rpio80aolkqz0n
       activation:
         type: round
         unchained:
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     divineFocus: 1
     somatic: true

@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Diminished Detection
 system:
   actions:
-    - _id: x4rklqycams4bs39
+    x4rklqycams4bs39:
+      _id: x4rklqycams4bs39
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

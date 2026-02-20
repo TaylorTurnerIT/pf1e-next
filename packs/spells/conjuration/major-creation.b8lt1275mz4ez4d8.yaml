@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Major Creation
 system:
   actions:
-    - _id: 7vuqvqzm1eh84e5f
+    7vuqvqzm1eh84e5f:
+      _id: 7vuqvqzm1eh84e5f
       activation:
         cost: 10
         type: minute
@@ -22,6 +23,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     material: true
     somatic: true

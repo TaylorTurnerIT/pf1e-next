@@ -8,7 +8,8 @@ name: Leg Sweep
 system:
   abilityType: ex
   actions:
-    - _id: TK2fxTbeziFMlN3Q
+    TK2fxTbeziFMlN3Q:
+      _id: TK2fxTbeziFMlN3Q
       ability:
         attack: _default
         critMult: 2
@@ -27,6 +28,7 @@ system:
       name: Trip
       range:
         units: melee
+      sort: 0
   associations:
     classes:
       - Monk (Unchained)

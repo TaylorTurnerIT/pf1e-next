@@ -7,12 +7,14 @@ name: Third Eye (ARC)
 system:
   abilityType: su
   actions:
-    - _id: wsfjc4y5behr642w
+    wsfjc4y5behr642w:
+      _id: wsfjc4y5behr642w
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Arcanist

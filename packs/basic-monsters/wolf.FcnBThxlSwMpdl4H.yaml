@@ -132,7 +132,8 @@ items:
     name: Bite
     system:
       actions:
-        - _id: jxtofrfc2lcw0osl
+        jxtofrfc2lcw0osl:
+          _id: jxtofrfc2lcw0osl
           ability:
             attack: str
             critMult: 2
@@ -155,6 +156,7 @@ items:
           name: Attack
           range:
             units: melee
+          sort: 0
           tag: bite
       baseTypes:
         - Bite
@@ -269,7 +271,8 @@ items:
     system:
       abilityType: ex
       actions:
-        - _id: C2nGMdHfD2zy4x0z
+        C2nGMdHfD2zy4x0z:
+          _id: C2nGMdHfD2zy4x0z
           ability:
             attack: str
             critMult: 2
@@ -282,6 +285,7 @@ items:
           duration:
             units: inst
           name: Trip
+          sort: 0
       description:
         value: >-
           <p>A creature with the trip special attack can attempt to trip its

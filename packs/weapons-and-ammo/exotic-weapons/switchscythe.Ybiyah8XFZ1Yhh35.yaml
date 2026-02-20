@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/switchscythe.PNG
 name: Switchscythe
 system:
   actions:
-    - _id: tov7jd571gmomq94
+    tov7jd571gmomq94:
+      _id: tov7jd571gmomq94
       ability:
         attack: _default
         critMult: 4
@@ -32,6 +33,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Scythe
   description:

@@ -7,7 +7,8 @@ img: icons/magic/air/fog-gas-smoke-green.webp
 name: Drunkard's Breath
 system:
   actions:
-    - _id: w2voo58jp6c0g11h
+    w2voo58jp6c0g11h:
+      _id: w2voo58jp6c0g11h
       actionType: spellsave
       activation:
         type: standard
@@ -32,6 +33,7 @@ system:
       save:
         description: Fortitude negates; see text
         type: fort
+      sort: 0
   components:
     material: true
     somatic: true

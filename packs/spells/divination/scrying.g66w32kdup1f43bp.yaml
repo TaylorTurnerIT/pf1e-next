@@ -7,7 +7,8 @@ img: icons/magic/perception/orb-eye-scrying.webp
 name: Scrying
 system:
   actions:
-    - _id: ukv8n0jpq4ryqd8h
+    ukv8n0jpq4ryqd8h:
+      _id: ukv8n0jpq4ryqd8h
       actionType: spellsave
       activation:
         type: hour
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
   components:
     divineFocus: 2
     focus: true

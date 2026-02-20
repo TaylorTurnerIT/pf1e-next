@@ -7,7 +7,8 @@ name: Cruel Thicket
 system:
   abilityType: su
   actions:
-    - _id: f9tyeazd8f5tbq07
+    f9tyeazd8f5tbq07:
+      _id: f9tyeazd8f5tbq07
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: 5-ft. radius burst
   associations:

@@ -6,7 +6,8 @@ img: systems/pf1/icons/spells/runes-blue-2.jpg
 name: School Understanding
 system:
   actions:
-    - _id: gy6ykeuf8xqbi238
+    gy6ykeuf8xqbi238:
+      _id: gy6ykeuf8xqbi238
       activation:
         type: swift
         unchained:
@@ -15,6 +16,7 @@ system:
         units: minute
         value: '@abilities.cha.mod'
       name: Use
+      sort: 0
   associations:
     classes:
       - Arcanist

@@ -6,7 +6,8 @@ img: systems/pf1/icons/feats/extra-rage.jpg
 name: Deafening Critical
 system:
   actions:
-    - _id: m4oCKLHcQCbCOBsY
+    m4oCKLHcQCbCOBsY:
+      _id: m4oCKLHcQCbCOBsY
       actionType: save
       activation:
         type: nonaction
@@ -22,6 +23,7 @@ system:
         dc: 10 + @attributes.bab.total
         description: Fortitude, deafened for 1 round
         type: fort
+      sort: 0
   contextNotes:
     GPlQP7ZJ5TmoWiuP:
       target: critical

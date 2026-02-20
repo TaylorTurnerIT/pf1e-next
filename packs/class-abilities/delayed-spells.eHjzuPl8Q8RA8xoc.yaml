@@ -7,7 +7,8 @@ name: Delayed Spells
 system:
   abilityType: su
   actions:
-    - _id: nq5rbpk2prh7npd2
+    nq5rbpk2prh7npd2:
+      _id: nq5rbpk2prh7npd2
       activation:
         type: free
         unchained:
@@ -16,6 +17,7 @@ system:
         units: round
         value: '@class.level'
       name: Use
+      sort: 0
   associations:
     classes:
       - Inquisitor

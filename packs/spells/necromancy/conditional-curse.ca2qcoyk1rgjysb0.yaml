@@ -7,7 +7,8 @@ img: icons/magic/control/fear-fright-monster-red.webp
 name: Conditional Curse
 system:
   actions:
-    - _id: x6an8kxeni1hs611
+    x6an8kxeni1hs611:
+      _id: x6an8kxeni1hs611
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Recentering Drone
 system:
   actions:
-    - _id: g8fojkftahlxi746
+    g8fojkftahlxi746:
+      _id: g8fojkftahlxi746
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: one creature/2 levels (no two of which may be more than 30 ft. apart)
   components:

@@ -7,12 +7,14 @@ img: icons/commodities/tech/detonator-radio.webp
 name: Detonator
 system:
   actions:
-    - _id: rs44ngj4h6rdoc7l
+    rs44ngj4h6rdoc7l:
+      _id: rs44ngj4h6rdoc7l
       activation:
         type: move
         unchained:
           type: action
       name: Use
+      sort: 0
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>

@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/glaive.png
 name: Glaive
 system:
   actions:
-    - _id: 1ezds2xueeyrfh5q
+    1ezds2xueeyrfh5q:
+      _id: 1ezds2xueeyrfh5q
       ability:
         attack: _default
         critMult: 3
@@ -31,6 +32,7 @@ system:
       range:
         units: reach
         value: '0'
+      sort: 0
   baseTypes:
     - Glaive
   description:

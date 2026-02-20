@@ -7,12 +7,14 @@ name: Living Shield
 system:
   abilityType: ex
   actions:
-    - _id: 7xbmubn5bbc3jqll
+    7xbmubn5bbc3jqll:
+      _id: 7xbmubn5bbc3jqll
       activation:
         type: immediate
         unchained:
           type: reaction
       name: Use
+      sort: 0
   associations:
     classes:
       - Vigilante

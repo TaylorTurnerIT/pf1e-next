@@ -7,7 +7,39 @@ img: systems/pf1/icons/spells/heal-sky-2.jpg
 name: Cure Serious Wounds
 system:
   actions:
-    - _id: rghj55zutpc5i7hy
+    8ycjlfgb4Z9i1EbG:
+      _id: 8ycjlfgb4Z9i1EbG
+      ability:
+        attack: str
+        critMult: 2
+        critRange: 20
+      actionType: msak
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      damage:
+        parts:
+          - formula: 3d8 + min(15, @cl)
+            types:
+              - positive
+      duration:
+        units: inst
+      img: icons/magic/fire/flame-burning-skeleton-explosion.webp
+      name: Harm Undead
+      range:
+        units: touch
+      save:
+        description: Will half; see text
+        harmless: true
+        type: will
+      sort: 100000
+      target:
+        value: undead creature touched
+      touch: true
+    rghj55zutpc5i7hy:
+      _id: rghj55zutpc5i7hy
       actionType: heal
       activation:
         type: standard
@@ -28,40 +60,9 @@ system:
         description: Will half; see text
         harmless: true
         type: will
+      sort: 0
       target:
         value: living creature touched
-      targets:
-        limit: '1'
-      touch: true
-    - _id: 8ycjlfgb4Z9i1EbG
-      ability:
-        attack: str
-        critMult: 2
-        critRange: 20
-      actionType: msak
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      damage:
-        parts:
-          - formula: 3d8 + min(15, @cl)
-            types:
-              - positive
-      duration:
-        units: inst
-      held: 1h
-      img: icons/magic/fire/flame-burning-skeleton-explosion.webp
-      name: Harm Undead
-      range:
-        units: touch
-      save:
-        description: Will half; see text
-        harmless: true
-        type: will
-      target:
-        value: undead creature touched
       targets:
         limit: '1'
       touch: true

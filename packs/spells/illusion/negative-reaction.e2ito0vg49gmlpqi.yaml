@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Negative Reaction
 system:
   actions:
-    - _id: 8io4m75m7g72vctc
+    8io4m75m7g72vctc:
+      _id: 8io4m75m7g72vctc
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

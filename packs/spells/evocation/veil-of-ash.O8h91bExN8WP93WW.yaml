@@ -7,7 +7,8 @@ img: icons/magic/air/fog-gas-smoke-gray.webp
 name: Veil of Ash
 system:
   actions:
-    - _id: 4wb1m25ofxRpbves
+    4wb1m25ofxRpbves:
+      _id: 4wb1m25ofxRpbves
       actionType: spellsave
       activation:
         type: standard
@@ -28,6 +29,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: one creature
   components:

@@ -7,7 +7,25 @@ name: Eternal Slumber
 system:
   abilityType: su
   actions:
-    - _id: w168r0gzpijkzgla
+    m0f1XGtvqe6RDuQV:
+      _id: m0f1XGtvqe6RDuQV
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: minute
+        value: '1'
+      name: Poison Food
+      range:
+        units: touch
+      sort: 100000
+      target:
+        value: food or drink
+      touch: true
+    w168r0gzpijkzgla:
+      _id: w168r0gzpijkzgla
       ability:
         critMult: 2
         critRange: 20
@@ -26,23 +44,9 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Will negates
         type: will
+      sort: 0
       target:
         value: creature touched
-      touch: true
-    - _id: m0f1XGtvqe6RDuQV
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      duration:
-        units: minute
-        value: '1'
-      name: Poison Food
-      range:
-        units: touch
-      target:
-        value: food or drink
       touch: true
   associations:
     classes:

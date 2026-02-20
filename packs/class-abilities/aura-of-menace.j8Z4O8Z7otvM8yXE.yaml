@@ -7,7 +7,8 @@ name: Aura of Menace
 system:
   abilityType: su
   actions:
-    - _id: nku7ss5l94qpcw3u
+    nku7ss5l94qpcw3u:
+      _id: nku7ss5l94qpcw3u
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: self
   associations:

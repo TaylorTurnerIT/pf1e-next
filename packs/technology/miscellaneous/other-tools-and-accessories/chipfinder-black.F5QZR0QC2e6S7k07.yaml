@@ -7,7 +7,8 @@ img: icons/skills/targeting/crosshair-bars-yellow.webp
 name: Chipfinder (black)
 system:
   actions:
-    - _id: xz2ztzbnza8f1elo
+    xz2ztzbnza8f1elo:
+      _id: xz2ztzbnza8f1elo
       activation:
         type: move
         unchained:
@@ -19,6 +20,7 @@ system:
       range:
         units: ft
         value: '300'
+      sort: 0
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>

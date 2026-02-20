@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Umbral Strike
 system:
   actions:
-    - _id: y1i3kjmqzfg3gmwc
+    y1i3kjmqzfg3gmwc:
+      _id: y1i3kjmqzfg3gmwc
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Fortitude partial
         type: fort
+      sort: 0
       target:
         value: 1 creature
   components:

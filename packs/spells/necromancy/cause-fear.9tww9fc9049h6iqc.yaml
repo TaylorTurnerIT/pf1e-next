@@ -7,7 +7,8 @@ img: icons/creatures/magical/spirit-fear-energy-pink.webp
 name: Cause Fear
 system:
   actions:
-    - _id: ucbil3spn3e1y1e3
+    ucbil3spn3e1y1e3:
+      _id: ucbil3spn3e1y1e3
       actionType: spellsave
       activation:
         type: standard
@@ -23,10 +24,9 @@ system:
       save:
         description: Will partial
         type: will
+      sort: 0
       target:
         value: one living creature with 5 or fewer HD
-      targets:
-        limit: '1'
   components:
     somatic: true
     verbal: true

@@ -7,7 +7,8 @@ name: Pollute Water
 system:
   abilityType: su
   actions:
-    - _id: CgEuiIY8vy6O827i
+    CgEuiIY8vy6O827i:
+      _id: CgEuiIY8vy6O827i
       ability:
         critMult: 2
         critRange: 20
@@ -24,10 +25,12 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Will negates
         type: will
+      sort: 0
       target:
         value: creature touched
       touch: true
-    - _id: EZJDZ0IV8bTtn9g6
+    EZJDZ0IV8bTtn9g6:
+      _id: EZJDZ0IV8bTtn9g6
       activation:
         type: round
         unchained:
@@ -39,6 +42,7 @@ system:
       name: Area
       range:
         units: touch
+      sort: 100000
       target:
         value: area
   associations:

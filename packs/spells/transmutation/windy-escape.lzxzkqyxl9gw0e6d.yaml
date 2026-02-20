@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Windy Escape
 system:
   actions:
-    - _id: 05b60gphm7evvbo9
+    05b60gphm7evvbo9:
+      _id: 05b60gphm7evvbo9
       activation:
         type: immediate
         unchained:
@@ -17,6 +18,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

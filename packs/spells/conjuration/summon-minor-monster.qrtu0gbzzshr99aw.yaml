@@ -7,7 +7,8 @@ img: icons/creatures/magical/humanoid-silhouette-glowing-pink.webp
 name: Summon Minor Monster
 system:
   actions:
-    - _id: sj9lsjypvj5h24kl
+    sj9lsjypvj5h24kl:
+      _id: sj9lsjypvj5h24kl
       activation:
         type: round
         unchained:
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     divineFocus: 3
     focus: true

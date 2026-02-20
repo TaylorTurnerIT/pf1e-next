@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Contact Other Plane
 system:
   actions:
-    - _id: 8b46kyu3qvgntbvu
+    8b46kyu3qvgntbvu:
+      _id: 8b46kyu3qvgntbvu
       activation:
         cost: 10
         type: minute
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

@@ -8,20 +8,24 @@ name: Plant Puppet
 system:
   abilityType: sp
   actions:
-    - _id: fIq9jAyBks3hpZVM
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      name: Controlled
-      uses:
-        cost: '0'
-    - _id: 6NA2ot1JlpmaFzPA
+    6NA2ot1JlpmaFzPA:
+      _id: 6NA2ot1JlpmaFzPA
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Self-guided
+      sort: 100000
+    fIq9jAyBks3hpZVM:
+      _id: fIq9jAyBks3hpZVM
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Controlled
+      sort: 0
+      uses:
+        cost: '0'
   associations:
     classes:
       - Kineticist

@@ -7,7 +7,8 @@ img: systems/pf1/icons/spells/fireball-red-1.jpg
 name: Flaming Sphere
 system:
   actions:
-    - _id: shlc7cf4vfs7gudx
+    shlc7cf4vfs7gudx:
+      _id: shlc7cf4vfs7gudx
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Reflex negates
         type: ref
+      sort: 0
   components:
     divineFocus: 2
     material: true

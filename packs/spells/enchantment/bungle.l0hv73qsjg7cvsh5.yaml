@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Bungle
 system:
   actions:
-    - _id: y3xj8u67msapx7af
+    y3xj8u67msapx7af:
+      _id: y3xj8u67msapx7af
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one humanoid
   components:

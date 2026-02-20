@@ -8,7 +8,8 @@ name: Foe Throw Infusion
 system:
   abilityType: su
   actions:
-    - _id: qstrdvjkclg20000
+    qstrdvjkclg20000:
+      _id: qstrdvjkclg20000
       actionType: save
       activation:
         type: nonaction
@@ -19,6 +20,7 @@ system:
         dc: 10[Base] + 3[Level] + @abilities.dex.mod[Dex]
         description: Fortitude negates; see text
         type: fort
+      sort: 0
   associations:
     classes:
       - Kineticist

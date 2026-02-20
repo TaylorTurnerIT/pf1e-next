@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Emblazon Crest
 system:
   actions:
-    - _id: mzjk01uejqrpg8rx
+    mzjk01uejqrpg8rx:
+      _id: mzjk01uejqrpg8rx
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature touched
   components:

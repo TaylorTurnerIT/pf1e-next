@@ -7,7 +7,8 @@ img: systems/pf1/icons/skills/blood_04.jpg
 name: Hemochem (Grade III)
 system:
   actions:
-    - _id: ALABBEccjqMhrFcD
+    ALABBEccjqMhrFcD:
+      _id: ALABBEccjqMhrFcD
       activation:
         type: standard
         unchained:
@@ -16,6 +17,7 @@ system:
       name: Use
       range:
         units: melee
+      sort: 0
   description:
     value: >-
       <p>Hemochem stops bleeding and promotes healing. A single dose of hemochem

@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Betraying Sting
 system:
   actions:
-    - _id: xgymigugaqj9tey4
+    xgymigugaqj9tey4:
+      _id: xgymigugaqj9tey4
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Will partial
         type: will
+      sort: 0
       target:
         value: one creature
   components:

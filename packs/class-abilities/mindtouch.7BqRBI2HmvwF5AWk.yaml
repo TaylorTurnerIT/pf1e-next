@@ -7,12 +7,14 @@ name: Mindtouch
 system:
   abilityType: su
   actions:
-    - _id: koa31805yzpwrpap
+    koa31805yzpwrpap:
+      _id: koa31805yzpwrpap
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Psychic

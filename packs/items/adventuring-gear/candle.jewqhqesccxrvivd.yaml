@@ -7,7 +7,17 @@ img: systems/pf1/icons/items/inventory/candle.jpg
 name: Candle
 system:
   actions:
-    - _id: su42oeevO8Sw3cKi
+    jhOeLTBf4RwThzDe:
+      _id: jhOeLTBf4RwThzDe
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Extinguish
+      sort: 100000
+      tag: extinguish
+    su42oeevO8Sw3cKi:
+      _id: su42oeevO8Sw3cKi
       activation:
         type: special
         unchained:
@@ -16,16 +26,10 @@ system:
         units: hour
         value: '1'
       name: Ignite
+      sort: 0
       tag: ignite
       uses:
         cost: '1'
-    - _id: jhOeLTBf4RwThzDe
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      name: Extinguish
-      tag: extinguish
   description:
     value: >-
       <p>A candle dimly illuminates a small area, increasing the light level in

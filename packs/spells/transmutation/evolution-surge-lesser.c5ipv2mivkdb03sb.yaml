@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Evolution Surge, Lesser
 system:
   actions:
-    - _id: 1fv1us1y138awxj5
+    1fv1us1y138awxj5:
+      _id: 1fv1us1y138awxj5
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: your eidolon
   components:

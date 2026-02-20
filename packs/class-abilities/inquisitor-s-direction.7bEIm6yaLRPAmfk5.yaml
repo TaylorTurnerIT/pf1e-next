@@ -7,7 +7,8 @@ name: Inquisitor's Direction
 system:
   abilityType: su
   actions:
-    - _id: i60an6ah5iotiqcs
+    i60an6ah5iotiqcs:
+      _id: i60an6ah5iotiqcs
       activation:
         type: round
         unchained:
@@ -20,6 +21,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: one ally
   associations:

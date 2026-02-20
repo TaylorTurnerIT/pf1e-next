@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/barbazu-beard.png
 name: Barbazu Beard
 system:
   actions:
-    - _id: ex7tg178too139am
+    ex7tg178too139am:
+      _id: ex7tg178too139am
       ability:
         attack: _default
         critMult: 2
@@ -32,6 +33,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Barbazu Beard
   description:

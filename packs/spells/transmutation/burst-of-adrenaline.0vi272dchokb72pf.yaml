@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Burst of Adrenaline
 system:
   actions:
-    - _id: 2e8ljp4sxbnnfh7i
+    2e8ljp4sxbnnfh7i:
+      _id: 2e8ljp4sxbnnfh7i
       activation:
         type: immediate
         unchained:
@@ -17,6 +18,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

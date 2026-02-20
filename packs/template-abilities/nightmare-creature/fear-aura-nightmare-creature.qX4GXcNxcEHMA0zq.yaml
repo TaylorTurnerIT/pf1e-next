@@ -8,7 +8,8 @@ name: Fear Aura (Nightmare Creature)
 system:
   abilityType: su
   actions:
-    - _id: U0Dm8exeGwDWacEp
+    U0Dm8exeGwDWacEp:
+      _id: U0Dm8exeGwDWacEp
       actionType: save
       activation:
         type: nonaction
@@ -22,6 +23,7 @@ system:
         dc: 10 + floor(@attributes.hd.total / 2) + @abilities.cha.mod
         description: Will negates
         type: will
+      sort: 0
   description:
     value: >-
       <p>All creatures within a 60-foot radius that see or hear a nightmare

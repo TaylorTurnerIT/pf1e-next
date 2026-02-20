@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Unerring Weapon
 system:
   actions:
-    - _id: h5yv6kzy5d6v61wq
+    h5yv6kzy5d6v61wq:
+      _id: h5yv6kzy5d6v61wq
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates (object)
         harmless: true
         type: will
+      sort: 0
       target:
         value: >-
           one weapon or 20 projectiles, all of which must be together at the

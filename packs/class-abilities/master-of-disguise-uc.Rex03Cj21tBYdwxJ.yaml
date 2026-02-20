@@ -7,13 +7,15 @@ name: Master of Disguise (UC)
 system:
   abilityType: ex
   actions:
-    - _id: lnkhkes70tpuv3wj
+    lnkhkes70tpuv3wj:
+      _id: lnkhkes70tpuv3wj
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Rogue (Unchained)

@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Instant Enemy
 system:
   actions:
-    - _id: u0dd6e8icamquuy9
+    u0dd6e8icamquuy9:
+      _id: u0dd6e8icamquuy9
       activation:
         type: swift
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: one creature that is not your favored enemy.
   components:

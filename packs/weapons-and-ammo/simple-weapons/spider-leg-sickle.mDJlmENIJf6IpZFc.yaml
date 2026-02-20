@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/sickle.png
 name: Spider-Leg Sickle
 system:
   actions:
-    - _id: 9obj53ald5fuvsvf
+    9obj53ald5fuvsvf:
+      _id: 9obj53ald5fuvsvf
       ability:
         attack: _default
         critMult: 2
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Spider-Leg Sickle
   description:

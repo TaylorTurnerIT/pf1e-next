@@ -7,13 +7,15 @@ name: Deadly Shuriken
 system:
   abilityType: ex
   actions:
-    - _id: 4dpfpqnw5aniikl1
+    4dpfpqnw5aniikl1:
+      _id: 4dpfpqnw5aniikl1
       activation:
         type: full
         unchained:
           cost: 3
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Ninja

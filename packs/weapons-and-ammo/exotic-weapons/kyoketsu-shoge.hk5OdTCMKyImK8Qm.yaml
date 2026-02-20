@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/ankus.png
 name: Kyoketsu Shoge
 system:
   actions:
-    - _id: yjeovdnai58wb79i
+    yjeovdnai58wb79i:
+      _id: yjeovdnai58wb79i
       ability:
         attack: _default
         critMult: 2
@@ -32,6 +33,7 @@ system:
       range:
         units: reach
         value: '20'
+      sort: 0
   baseTypes:
     - Kyoketsu Shoge
   description:

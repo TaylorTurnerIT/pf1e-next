@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Underbrush Decoy
 system:
   actions:
-    - _id: bo1c5mydl2cmt32w
+    bo1c5mydl2cmt32w:
+      _id: bo1c5mydl2cmt32w
       actionType: spellsave
       activation:
         type: swift
@@ -22,6 +23,7 @@ system:
       save:
         description: Will negates (object)
         type: will
+      sort: 0
       target:
         value: one non-creature plant of size Tiny, Small, or Medium
   components:

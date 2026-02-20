@@ -7,12 +7,14 @@ name: Bare-Hand Block (UC)
 system:
   abilityType: ex
   actions:
-    - _id: 2e180b3xf8wgxhz9
+    2e180b3xf8wgxhz9:
+      _id: 2e180b3xf8wgxhz9
       activation:
         type: immediate
         unchained:
           type: reaction
       name: Use
+      sort: 0
   associations:
     classes:
       - Monk (Unchained)

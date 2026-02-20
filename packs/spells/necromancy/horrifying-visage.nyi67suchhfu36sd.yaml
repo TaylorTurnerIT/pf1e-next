@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Horrifying Visage
 system:
   actions:
-    - _id: l7aln4lytgxn1t9g
+    l7aln4lytgxn1t9g:
+      _id: l7aln4lytgxn1t9g
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
   components:
     material: true
     somatic: true

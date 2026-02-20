@@ -7,7 +7,8 @@ img: icons/weapons/guns/gun-double-barrel.webp
 name: Double-Barreled Shotgun
 system:
   actions:
-    - _id: 06javsaw0478r4ye
+    06javsaw0478r4ye:
+      _id: 06javsaw0478r4ye
       ability:
         attack: _default
         critMult: 2
@@ -43,6 +44,7 @@ system:
         maxIncrements: 10
         units: ft
         value: '20'
+      sort: 0
   ammo:
     capacity: 2
     misfire: 2

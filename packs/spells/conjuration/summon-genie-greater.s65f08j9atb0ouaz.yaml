@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Summon Genie, Greater
 system:
   actions:
-    - _id: c8olx7s17mlxplpg
+    c8olx7s17mlxplpg:
+      _id: c8olx7s17mlxplpg
       activation:
         type: round
         unchained:
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     divineFocus: 3
     focus: true

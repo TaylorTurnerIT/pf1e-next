@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Familiar Figment
 system:
   actions:
-    - _id: 5pxk7iwchffxj9zt
+    5pxk7iwchffxj9zt:
+      _id: 5pxk7iwchffxj9zt
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: your familiar
   components:

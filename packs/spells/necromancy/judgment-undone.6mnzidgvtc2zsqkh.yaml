@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Judgment Undone
 system:
   actions:
-    - _id: qbuxvim1ptk1odtm
+    qbuxvim1ptk1odtm:
+      _id: qbuxvim1ptk1odtm
       activation:
         cost: 10
         type: minute
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: one willing petitioner
   components:

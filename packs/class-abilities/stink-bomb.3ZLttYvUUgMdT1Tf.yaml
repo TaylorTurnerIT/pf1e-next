@@ -6,7 +6,8 @@ img: icons/magic/air/fog-gas-smoke-dense-green.webp
 name: Stink Bomb
 system:
   actions:
-    - _id: T4Jr8l4QDgPIu5IX
+    T4Jr8l4QDgPIu5IX:
+      _id: T4Jr8l4QDgPIu5IX
       ability:
         attack: dex
         critMult: 2
@@ -45,9 +46,11 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex halves splash damage
         type: ref
+      sort: 0
       splash: true
       touch: true
-    - _id: dnSkMWa1Y14FiOiy
+    dnSkMWa1Y14FiOiy:
+      _id: dnSkMWa1Y14FiOiy
       actionType: save
       activation:
         type: nonaction
@@ -74,6 +77,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Fortitude negates; see text
         type: fort
+      sort: 100000
       uses:
         cost: '0'
   associations:

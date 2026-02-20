@@ -6,12 +6,14 @@ img: systems/pf1/icons/spells/enchant-red-3.jpg
 name: Reach Magic
 system:
   actions:
-    - _id: p510matajznakxwc
+    p510matajznakxwc:
+      _id: p510matajznakxwc
       activation:
         type: special
         unchained:
           type: special
       name: Use
+      sort: 0
   associations:
     classes:
       - Magus

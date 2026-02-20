@@ -7,7 +7,8 @@ name: Way of the Samurai
 system:
   abilityType: ex
   actions:
-    - _id: XI7VtVVOq3jbntQp
+    XI7VtVVOq3jbntQp:
+      _id: XI7VtVVOq3jbntQp
       activation:
         type: standard
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
   associations:
     classes:
       - Samurai

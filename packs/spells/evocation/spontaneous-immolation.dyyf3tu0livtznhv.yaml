@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Spontaneous Immolation
 system:
   actions:
-    - _id: 8kiwymb735m9imni
+    8kiwymb735m9imni:
+      _id: 8kiwymb735m9imni
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Fortitude half and Reflex (see description)
         type: ref
+      sort: 0
       target:
         value: one creature
   components:

@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Shadow Transmutation, Greater
 system:
   actions:
-    - _id: qvwrssxmmtavqmij
+    qvwrssxmmtavqmij:
+      _id: qvwrssxmmtavqmij
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Will disbelief (if interacted with); varies; see text
         type: will
+      sort: 0
       target:
         value: see text
   components:

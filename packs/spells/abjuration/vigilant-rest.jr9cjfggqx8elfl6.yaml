@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Vigilant Rest
 system:
   actions:
-    - _id: k4rhi13wicfqesbc
+    k4rhi13wicfqesbc:
+      _id: k4rhi13wicfqesbc
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         description: Will
         harmless: true
         type: will
+      sort: 0
       target:
         value: 1 living creature touched
   components:

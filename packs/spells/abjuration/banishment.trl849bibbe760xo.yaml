@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Banishment
 system:
   actions:
-    - _id: nhw6m06evffu4jfu
+    nhw6m06evffu4jfu:
+      _id: nhw6m06evffu4jfu
       actionType: spellsave
       activation:
         type: standard
@@ -16,15 +17,13 @@ system:
           type: action
       duration:
         units: inst
-      measureTemplate:
-        size: '15'
-        type: circle
       name: Use
       range:
         units: close
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: >-
           one or more extraplanar creatures, no two of which can be more than 30

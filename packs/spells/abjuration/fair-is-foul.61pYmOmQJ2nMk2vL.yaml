@@ -7,7 +7,8 @@ img: icons/magic/acid/dissolve-arm-flesh.webp
 name: Fair is Foul
 system:
   actions:
-    - _id: ucues44pc5tpithr
+    ucues44pc5tpithr:
+      _id: ucues44pc5tpithr
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: creature touched
   components:

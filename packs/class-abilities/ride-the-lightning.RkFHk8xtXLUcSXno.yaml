@@ -7,7 +7,8 @@ name: Ride the Lightning
 system:
   abilityType: sp
   actions:
-    - _id: m96lpid3d5lex48w
+    m96lpid3d5lex48w:
+      _id: m96lpid3d5lex48w
       activation:
         type: full
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

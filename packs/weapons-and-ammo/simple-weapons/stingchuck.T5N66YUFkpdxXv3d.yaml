@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/stingchuck.PNG
 name: Stingchuck
 system:
   actions:
-    - _id: ukxszffxdpm77dez
+    ukxszffxdpm77dez:
+      _id: ukxszffxdpm77dez
       ability:
         attack: _default
         critMult: 2
@@ -31,6 +32,7 @@ system:
         maxIncrements: 5
         units: ft
         value: '10'
+      sort: 0
   baseTypes:
     - Stingchuck
   description:

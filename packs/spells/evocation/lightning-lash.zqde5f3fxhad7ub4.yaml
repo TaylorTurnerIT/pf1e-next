@@ -7,7 +7,8 @@ img: icons/magic/lightning/bolt-strike-blue.webp
 name: Lightning Lash
 system:
   actions:
-    - _id: 8npn8dsdiioz6cob
+    8npn8dsdiioz6cob:
+      _id: 8npn8dsdiioz6cob
       actionType: spellsave
       activation:
         type: standard
@@ -30,6 +31,7 @@ system:
         description: Fortitude negates
         harmless: true
         type: fort
+      sort: 0
   components:
     somatic: true
     verbal: true

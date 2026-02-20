@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Dictum
 system:
   actions:
-    - _id: kz5ku0jylx88l2ag
+    kz5ku0jylx88l2ag:
+      _id: kz5ku0jylx88l2ag
       actionType: spellsave
       activation:
         type: standard
@@ -28,6 +29,7 @@ system:
       save:
         description: none or Will negates; see text
         type: will
+      sort: 0
   components:
     verbal: true
   description:

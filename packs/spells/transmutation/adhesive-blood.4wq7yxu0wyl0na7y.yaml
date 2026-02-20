@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Adhesive Blood
 system:
   actions:
-    - _id: mrub1n7twvoibubj
+    mrub1n7twvoibubj:
+      _id: mrub1n7twvoibubj
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Reflex negates (see text)
         type: ref
+      sort: 0
       target:
         value: you
   components:

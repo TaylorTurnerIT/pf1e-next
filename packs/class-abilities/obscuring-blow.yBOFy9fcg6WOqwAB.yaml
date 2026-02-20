@@ -7,12 +7,14 @@ name: Obscuring Blow
 system:
   abilityType: ex
   actions:
-    - _id: KqfALWctCJwZfT9j
+    KqfALWctCJwZfT9j:
+      _id: KqfALWctCJwZfT9j
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Use
+      sort: 0
   associations:
     classes:
       - Rogue

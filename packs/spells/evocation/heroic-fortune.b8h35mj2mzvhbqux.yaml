@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Heroic Fortune
 system:
   actions:
-    - _id: xa6mi2gonlgi6hjs
+    xa6mi2gonlgi6hjs:
+      _id: xa6mi2gonlgi6hjs
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature touched
   components:

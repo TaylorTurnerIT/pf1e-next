@@ -6,13 +6,15 @@ img: systems/pf1/icons/feats/shield-master.jpg
 name: In Harm’s Way
 system:
   actions:
-    - _id: 8Z1G8gDXvKcGVuTu
+    8Z1G8gDXvKcGVuTu:
+      _id: 8Z1G8gDXvKcGVuTu
       activation:
         type: immediate
         unchained:
           type: reaction
       img: systems/pf1/icons/feats/shield-master.jpg
       name: Use
+      sort: 0
   description:
     summary: Take the damage of a successful attack upon an adjacent ally
     value: >-

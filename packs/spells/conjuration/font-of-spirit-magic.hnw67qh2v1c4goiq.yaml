@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Font of Spirit Magic
 system:
   actions:
-    - _id: v0cl88mlmiyehqs1
+    v0cl88mlmiyehqs1:
+      _id: v0cl88mlmiyehqs1
       actionType: spellsave
       activation:
         type: standard
@@ -34,6 +35,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
   components:
     material: true
     somatic: true

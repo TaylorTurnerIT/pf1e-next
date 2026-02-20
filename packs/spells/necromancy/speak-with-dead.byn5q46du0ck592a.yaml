@@ -7,7 +7,8 @@ img: icons/magic/death/skeleton-skull-soul-blue.webp
 name: Speak with Dead
 system:
   actions:
-    - _id: ebtela6hcg5j7wav
+    ebtela6hcg5j7wav:
+      _id: ebtela6hcg5j7wav
       actionType: spellsave
       activation:
         cost: 10
@@ -25,10 +26,9 @@ system:
       save:
         description: Will negates; see text
         type: will
+      sort: 0
       target:
         value: one dead creature
-      targets:
-        limit: '1'
   components:
     divineFocus: 1
     somatic: true

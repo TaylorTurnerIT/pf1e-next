@@ -7,7 +7,8 @@ name: Sheltering Walls
 system:
   abilityType: sp
   actions:
-    - _id: vhxx11ok5sk0k65s
+    vhxx11ok5sk0k65s:
+      _id: vhxx11ok5sk0k65s
       ability:
         critMult: 2
         critRange: 20
@@ -28,6 +29,7 @@ system:
             @Apply[Compendium.pf1.buffs.Item.VUSZRkECd6Qd1jGf;level=@class.unlevel]
       range:
         units: touch
+      sort: 0
       target:
         value: ally touched
       touch: true

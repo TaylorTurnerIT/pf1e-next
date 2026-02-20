@@ -7,12 +7,14 @@ name: Defensive Prognostication
 system:
   abilityType: su
   actions:
-    - _id: gr73o8qcr2sojhiz
+    gr73o8qcr2sojhiz:
+      _id: gr73o8qcr2sojhiz
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Psychic

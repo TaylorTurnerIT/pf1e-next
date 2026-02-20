@@ -7,23 +7,37 @@ img: icons/magic/fire/projectile-fireball-sparks-orange.webp
 name: Meteor Swarm
 system:
   actions:
-    - _id: k25n16s92l4jdokm
+    JgrqZj04oXssbUCY:
+      _id: JgrqZj04oXssbUCY
       actionType: spellsave
       activation:
-        type: standard
+        type: nonaction
         unchained:
-          cost: 2
-          type: action
-      area: four 40-ft.-radius spreads, see text
+          type: nonaction
+      area: 40-ft.-radius spreads, see text
+      damage:
+        parts:
+          - formula: 6d6
+            types:
+              - fire
       duration:
         units: inst
-      name: Use
+      measureTemplate:
+        color: '#ff9500'
+        size: '40'
+        type: circle
+      name: Explosion
       range:
         units: long
       save:
-        description: none or Reflex half, see text
+        description: Reflex half
         type: ref
-    - _id: dvpQesUEbDNJdk32
+      sort: 200000
+      uses:
+        cost: '0'
+        spellPointCost: '0'
+    dvpQesUEbDNJdk32:
+      _id: dvpQesUEbDNJdk32
       ability:
         attack: dex
         critMult: 2
@@ -43,42 +57,31 @@ system:
       name: Target one Meteor
       range:
         units: long
+      sort: 100000
       target:
         value: one creature
-      targets:
-        limit: '1'
       touch: true
       uses:
         cost: '0'
         spellPointCost: '0'
-    - _id: JgrqZj04oXssbUCY
+    k25n16s92l4jdokm:
+      _id: k25n16s92l4jdokm
       actionType: spellsave
       activation:
-        type: nonaction
+        type: standard
         unchained:
-          type: nonaction
-      area: 40-ft.-radius spreads, see text
-      damage:
-        parts:
-          - formula: 6d6
-            types:
-              - fire
+          cost: 2
+          type: action
+      area: four 40-ft.-radius spreads, see text
       duration:
         units: inst
-      measureTemplate:
-        color: '#ff9500'
-        count: '4'
-        size: '40'
-        type: circle
-      name: Explosion
+      name: Use
       range:
         units: long
       save:
-        description: Reflex half
+        description: none or Reflex half, see text
         type: ref
-      uses:
-        cost: '0'
-        spellPointCost: '0'
+      sort: 0
   components:
     somatic: true
     verbal: true

@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Enthrall
 system:
   actions:
-    - _id: mpqqusajb0if1qqb
+    mpqqusajb0if1qqb:
+      _id: mpqqusajb0if1qqb
       actionType: spellsave
       activation:
         type: round
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates; see text
         type: will
+      sort: 0
       target:
         value: any number of creatures
   components:

@@ -7,7 +7,8 @@ img: icons/creatures/magical/humanoid-silhouette-glowing-pink.webp
 name: Summon Monster II
 system:
   actions:
-    - _id: 49w4ckwi2g3xck7c
+    49w4ckwi2g3xck7c:
+      _id: 49w4ckwi2g3xck7c
       activation:
         type: round
         unchained:
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     divineFocus: 3
     focus: true

@@ -7,7 +7,8 @@ img: icons/consumables/food/plate-chicken-grilled-mushroom-brown.webp
 name: Create Food and Water
 system:
   actions:
-    - _id: z8lkgv3z68k0ckf1
+    z8lkgv3z68k0ckf1:
+      _id: z8lkgv3z68k0ckf1
       activation:
         cost: 10
         type: minute
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     somatic: true
     verbal: true

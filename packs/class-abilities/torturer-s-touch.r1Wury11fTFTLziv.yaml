@@ -7,7 +7,8 @@ name: Torturer's Touch
 system:
   abilityType: sp
   actions:
-    - _id: yy2e7ov1d8kbgrv6
+    yy2e7ov1d8kbgrv6:
+      _id: yy2e7ov1d8kbgrv6
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
   associations:

@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Heroes' Feast
 system:
   actions:
-    - _id: kv12cgzwf4mdljxa
+    kv12cgzwf4mdljxa:
+      _id: kv12cgzwf4mdljxa
       activation:
         cost: 10
         type: minute
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     divineFocus: 1
     somatic: true

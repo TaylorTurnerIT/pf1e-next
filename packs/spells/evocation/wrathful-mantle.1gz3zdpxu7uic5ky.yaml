@@ -7,7 +7,8 @@ img: icons/equipment/back/mantle-collared-leather.webp
 name: Wrathful Mantle
 system:
   actions:
-    - _id: f27fobsmuph1q1um
+    f27fobsmuph1q1um:
+      _id: f27fobsmuph1q1um
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature touched or all creatures within 5 ft.; see text
   components:

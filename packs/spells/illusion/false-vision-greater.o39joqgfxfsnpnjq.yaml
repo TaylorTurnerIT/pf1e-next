@@ -7,7 +7,8 @@ img: systems/pf1/icons/misc/magic-swirl.png
 name: False Vision, Greater
 system:
   actions:
-    - _id: ux0rcsfzxffa616n
+    ux0rcsfzxffa616n:
+      _id: ux0rcsfzxffa616n
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

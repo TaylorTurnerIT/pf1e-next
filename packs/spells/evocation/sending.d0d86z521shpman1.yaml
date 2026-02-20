@@ -7,7 +7,8 @@ img: icons/skills/social/diplomacy-writing-letter.webp
 name: Sending
 system:
   actions:
-    - _id: 2f2xqi5tbjv3rc4b
+    2f2xqi5tbjv3rc4b:
+      _id: 2f2xqi5tbjv3rc4b
       activation:
         cost: 10
         type: minute
@@ -20,10 +21,9 @@ system:
       name: Use
       range:
         units: seeText
+      sort: 0
       target:
         value: one creature
-      targets:
-        limit: '1'
   components:
     divineFocus: 2
     material: true

@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Alter River
 system:
   actions:
-    - _id: j1rqlexyych1a7gr
+    j1rqlexyych1a7gr:
+      _id: j1rqlexyych1a7gr
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: medium
+      sort: 0
       target:
         value: area of river up to 5 ft. wide/2 levels and 10 ft. long/level
   components:

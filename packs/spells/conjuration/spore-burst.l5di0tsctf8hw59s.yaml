@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Spore Burst
 system:
   actions:
-    - _id: 62y8vvgc5dy3na8f
+    62y8vvgc5dy3na8f:
+      _id: 62y8vvgc5dy3na8f
       actionType: spellsave
       activation:
         type: standard
@@ -21,6 +22,7 @@ system:
         units: touch
       save:
         description: special; see text
+      sort: 0
       target:
         value: one plant creature; see text
   components:

@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-deflect-teal.webp
 name: Protection from Arrows
 system:
   actions:
-    - _id: p2biyolt75pirmsn
+    p2biyolt75pirmsn:
+      _id: p2biyolt75pirmsn
       actionType: spellsave
       activation:
         type: standard
@@ -24,10 +25,9 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature touched
-      targets:
-        limit: '1'
   components:
     focus: true
     somatic: true

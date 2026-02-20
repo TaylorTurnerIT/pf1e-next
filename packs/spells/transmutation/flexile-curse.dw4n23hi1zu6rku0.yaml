@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Flexile Curse
 system:
   actions:
-    - _id: jm9us3620euawosv
+    jm9us3620euawosv:
+      _id: jm9us3620euawosv
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: creature touched
   components:

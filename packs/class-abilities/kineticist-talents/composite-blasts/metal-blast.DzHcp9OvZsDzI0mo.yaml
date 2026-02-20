@@ -8,39 +8,8 @@ name: Metal Blast
 system:
   abilityType: sp
   actions:
-    - _id: IYVnjZOzExdX2utL
-      ability:
-        attack: dex
-        critMult: 2
-        critRange: 20
-        damage: con
-        damageMult: 1
-      actionType: rsak
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      attackBonus: >-
-        (min(@resources.burn.value, floor(@class.unlevel / 3)))[Elemental
-        Overflow]
-      damage:
-        parts:
-          - formula: >-
-              (ceil(@class.unlevel / 2) * 2)d6 + (ceil(@class.unlevel / 2) *
-              2)[Level Bonus] + (min(@resources.burn.value, floor(@class.unlevel
-              / 3)) * 2)[Elemental Overflow]
-            types:
-              - bludgeoning
-      duration:
-        units: inst
-      name: Bludgeoning
-      range:
-        units: ft
-        value: '30'
-      uses:
-        cost: '2'
-    - _id: E3WWzE2vO5vECNDr
+    E3WWzE2vO5vECNDr:
+      _id: E3WWzE2vO5vECNDr
       ability:
         attack: dex
         critMult: 2
@@ -70,9 +39,45 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 100000
       uses:
         cost: '2'
-    - _id: mx6N8LO3FFRARPka
+    IYVnjZOzExdX2utL:
+      _id: IYVnjZOzExdX2utL
+      ability:
+        attack: dex
+        critMult: 2
+        critRange: 20
+        damage: con
+        damageMult: 1
+      actionType: rsak
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      attackBonus: >-
+        (min(@resources.burn.value, floor(@class.unlevel / 3)))[Elemental
+        Overflow]
+      damage:
+        parts:
+          - formula: >-
+              (ceil(@class.unlevel / 2) * 2)d6 + (ceil(@class.unlevel / 2) *
+              2)[Level Bonus] + (min(@resources.burn.value, floor(@class.unlevel
+              / 3)) * 2)[Elemental Overflow]
+            types:
+              - bludgeoning
+      duration:
+        units: inst
+      name: Bludgeoning
+      range:
+        units: ft
+        value: '30'
+      sort: 0
+      uses:
+        cost: '2'
+    mx6N8LO3FFRARPka:
+      _id: mx6N8LO3FFRARPka
       ability:
         attack: dex
         critMult: 2
@@ -102,6 +107,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 200000
       uses:
         cost: '2'
   associations:

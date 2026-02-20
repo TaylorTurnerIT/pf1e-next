@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Cacophonous Call, Mass
 system:
   actions:
-    - _id: ehb3c31g495anq1c
+    ehb3c31g495anq1c:
+      _id: ehb3c31g495anq1c
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature/level (all of which must be within 30 feet)
   components:

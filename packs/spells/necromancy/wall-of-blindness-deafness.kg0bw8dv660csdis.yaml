@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Wall of Blindness/Deafness
 system:
   actions:
-    - _id: 9f1k6i4u6aupb48v
+    9f1k6i4u6aupb48v:
+      _id: 9f1k6i4u6aupb48v
       actionType: spellsave
       activation:
         type: standard
@@ -27,6 +28,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
   components:
     somatic: true
     verbal: true

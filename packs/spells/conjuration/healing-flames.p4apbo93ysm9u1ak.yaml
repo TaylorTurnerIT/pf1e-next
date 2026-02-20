@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Healing Flames
 system:
   actions:
-    - _id: lpr1tlf159md9k47
+    lpr1tlf159md9k47:
+      _id: lpr1tlf159md9k47
       actionType: heal
       activation:
         type: standard
@@ -27,6 +28,7 @@ system:
       save:
         description: Reflex half; see text
         type: ref
+      sort: 0
   components:
     divineFocus: 1
     somatic: true

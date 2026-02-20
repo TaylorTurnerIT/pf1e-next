@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Siege of Trees, Greater
 system:
   actions:
-    - _id: je0nupsdb8fu873t
+    je0nupsdb8fu873t:
+      _id: je0nupsdb8fu873t
       activation:
         cost: 10
         type: minute
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: one Gargantuan, Huge, or Large plant per three caster levels
   components:

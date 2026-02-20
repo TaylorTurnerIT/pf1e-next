@@ -7,22 +7,8 @@ name: Studied Strike
 system:
   abilityType: ex
   actions:
-    - _id: nt6buut0ei09bhwg
-      activation:
-        type: free
-        unchained:
-          type: free
-      damage:
-        parts:
-          - formula: floor((@class.unlevel - 2) / 2)
-            types:
-              - precision
-      duration:
-        units: inst
-      name: Use
-      target:
-        value: Studied target
-    - _id: 3Mhm1UaJlJ3jJY2m
+    3Mhm1UaJlJ3jJY2m:
+      _id: 3Mhm1UaJlJ3jJY2m
       activation:
         type: free
         unchained:
@@ -36,6 +22,24 @@ system:
       duration:
         units: inst
       name: Use nonlethal
+      sort: 100000
+      target:
+        value: Studied target
+    nt6buut0ei09bhwg:
+      _id: nt6buut0ei09bhwg
+      activation:
+        type: free
+        unchained:
+          type: free
+      damage:
+        parts:
+          - formula: floor((@class.unlevel - 2) / 2)
+            types:
+              - precision
+      duration:
+        units: inst
+      name: Use
+      sort: 0
       target:
         value: Studied target
   associations:

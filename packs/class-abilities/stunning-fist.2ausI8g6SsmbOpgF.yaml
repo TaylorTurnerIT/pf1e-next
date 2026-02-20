@@ -7,7 +7,8 @@ name: Stunning Fist
 system:
   abilityType: ex
   actions:
-    - _id: t964ab1f99gydrqs
+    t964ab1f99gydrqs:
+      _id: t964ab1f99gydrqs
       activation:
         type: nonaction
         unchained:
@@ -19,6 +20,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.wis.mod
         description: Fortitude negates
         type: fort
+      sort: 0
   associations:
     classes:
       - Monk

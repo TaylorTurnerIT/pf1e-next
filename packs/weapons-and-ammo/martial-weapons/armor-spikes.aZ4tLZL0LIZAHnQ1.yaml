@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/spiked-armor.png
 name: Armor Spikes
 system:
   actions:
-    - _id: ys3erpgs4lt5iszd
+    ys3erpgs4lt5iszd:
+      _id: ys3erpgs4lt5iszd
       ability:
         attack: _default
         critMult: 2
@@ -31,6 +32,7 @@ system:
       name: Attack
       range:
         units: melee
+      sort: 0
   baseTypes:
     - Armor Spikes
   description:

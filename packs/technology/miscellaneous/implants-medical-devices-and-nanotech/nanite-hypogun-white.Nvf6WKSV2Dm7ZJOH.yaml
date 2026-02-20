@@ -7,25 +7,8 @@ img: icons/magic/life/cross-explosion-burst-green.webp
 name: Nanite hypogun (white)
 system:
   actions:
-    - _id: zhaa3gi1bhq51wrr
-      actionType: heal
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      damage:
-        parts:
-          - formula: 3d8+5
-      duration:
-        units: inst
-      name: Primary Effect
-      range:
-        units: touch
-      target:
-        value: one living creature
-      touch: true
-    - _id: 0gRVVpUVMUGxmgPk
+    0gRVVpUVMUGxmgPk:
+      _id: 0gRVVpUVMUGxmgPk
       actionType: heal
       activation:
         type: standard
@@ -57,11 +40,32 @@ system:
         description: Fortitude negates
         harmless: true
         type: fort
+      sort: 100000
       target:
         value: one living creature
       touch: true
       uses:
         cost: '5'
+    zhaa3gi1bhq51wrr:
+      _id: zhaa3gi1bhq51wrr
+      actionType: heal
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      damage:
+        parts:
+          - formula: 3d8+5
+      duration:
+        units: inst
+      name: Primary Effect
+      range:
+        units: touch
+      sort: 0
+      target:
+        value: one living creature
+      touch: true
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>

@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Adjustable Polymorph
 system:
   actions:
-    - _id: eb87nqurtqp8z5o4
+    eb87nqurtqp8z5o4:
+      _id: eb87nqurtqp8z5o4
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

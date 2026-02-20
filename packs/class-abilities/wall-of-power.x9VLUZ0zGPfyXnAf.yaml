@@ -7,7 +7,8 @@ name: Wall of Power
 system:
   abilityType: sp
   actions:
-    - _id: zah43jn4jo70ad44
+    zah43jn4jo70ad44:
+      _id: zah43jn4jo70ad44
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: seeText
+      sort: 0
   associations:
     classes:
       - Occultist

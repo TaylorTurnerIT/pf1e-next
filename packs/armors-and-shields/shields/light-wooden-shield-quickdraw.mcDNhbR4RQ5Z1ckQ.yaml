@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/armor/shield-light-wood.png
 name: Light Wooden Shield (Quickdraw)
 system:
   actions:
-    - _id: Gj00ulVkHNK1ec0K
+    Gj00ulVkHNK1ec0K:
+      _id: Gj00ulVkHNK1ec0K
       ability:
         attack: str
         critMult: 2
@@ -30,6 +31,7 @@ system:
       name: Bash
       range:
         units: melee
+      sort: 0
   armor:
     acp: 2
     material:

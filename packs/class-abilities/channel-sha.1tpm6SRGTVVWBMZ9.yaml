@@ -7,7 +7,8 @@ name: Channel (SHA)
 system:
   abilityType: su
   actions:
-    - _id: ry8eujrtvrjuerco
+    ry8eujrtvrjuerco:
+      _id: ry8eujrtvrjuerco
       actionType: heal
       activation:
         type: standard
@@ -32,9 +33,11 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: self; affects living
-    - _id: vcHoYfiqPX2PlQkR
+    vcHoYfiqPX2PlQkR:
+      _id: vcHoYfiqPX2PlQkR
       actionType: save
       activation:
         type: standard
@@ -64,6 +67,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
         description: Will halves damage
         type: will
+      sort: 100000
       target:
         value: Undead
   associations:

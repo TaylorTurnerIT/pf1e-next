@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/armor/dwarven-war-shield.png
 name: Dwarven War-Shield
 system:
   actions:
-    - _id: y7CMMFzD0GiQP2oi
+    y7CMMFzD0GiQP2oi:
+      _id: y7CMMFzD0GiQP2oi
       ability:
         attack: str
         critMult: 2
@@ -32,6 +33,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   armor:
     acp: 1
     material:

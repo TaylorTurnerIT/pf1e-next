@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/halberd.PNG
 name: Halberd
 system:
   actions:
-    - _id: ef6spzyoh4wacw8m
+    ef6spzyoh4wacw8m:
+      _id: ef6spzyoh4wacw8m
       ability:
         attack: _default
         critMult: 3
@@ -32,6 +33,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Halberd
   description:

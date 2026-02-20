@@ -7,7 +7,8 @@ name: Ground Breaker (UC)
 system:
   abilityType: ex
   actions:
-    - _id: 4mb37lbkeiysdoth
+    4mb37lbkeiysdoth:
+      _id: 4mb37lbkeiysdoth
       activation:
         type: full
         unchained:
@@ -15,6 +16,7 @@ system:
           type: action
       img: systems/pf1/icons/feats/deafening-critical.jpg
       name: Use
+      sort: 0
       uses:
         cost: '0'
   associations:

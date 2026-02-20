@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/maulaxe-dwarven.png
 name: Dwarven Maulaxe
 system:
   actions:
-    - _id: s8q5zoaruakbioe4
+    s8q5zoaruakbioe4:
+      _id: s8q5zoaruakbioe4
       ability:
         attack: _default
         critMult: 3
@@ -32,6 +33,7 @@ system:
       range:
         units: melee
         value: '10'
+      sort: 0
   baseTypes:
     - Dwarven Maulaxe
   description:

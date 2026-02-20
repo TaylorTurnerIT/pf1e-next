@@ -7,7 +7,8 @@ img: icons/creatures/mammals/elk-moose-marked-green.webp
 name: Aspect of the Stag
 system:
   actions:
-    - _id: irbol8servmz7zc4
+    irbol8servmz7zc4:
+      _id: irbol8servmz7zc4
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

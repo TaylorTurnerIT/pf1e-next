@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Unlock Flesh
 system:
   actions:
-    - _id: gn9scy3h57poe0vk
+    gn9scy3h57poe0vk:
+      _id: gn9scy3h57poe0vk
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
       save:
         description: Fort negates
         type: fort
+      sort: 0
       target:
         value: creature touched
   components:

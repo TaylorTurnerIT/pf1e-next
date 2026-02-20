@@ -8,7 +8,8 @@ name: Rabbit Punch
 system:
   abilityType: ex
   actions:
-    - _id: o23cFDyUUaS2u7P7
+    o23cFDyUUaS2u7P7:
+      _id: o23cFDyUUaS2u7P7
       ability:
         damage: _default
         damageMult: 0.5
@@ -23,6 +24,7 @@ system:
       name: Use
       range:
         units: melee
+      sort: 0
   associations:
     classes:
       - Monk (Unchained)

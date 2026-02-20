@@ -7,7 +7,8 @@ img: icons/weapons/staves/staff-simple.webp
 name: Tonfa
 system:
   actions:
-    - _id: 3j4f4cbsien9zgnw
+    3j4f4cbsien9zgnw:
+      _id: 3j4f4cbsien9zgnw
       ability:
         attack: _default
         critMult: 2
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Tonfa
   description:

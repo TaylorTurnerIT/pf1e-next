@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Solid Note
 system:
   actions:
-    - _id: cp9t8h2fv17q2cun
+    cp9t8h2fv17q2cun:
+      _id: cp9t8h2fv17q2cun
       activation:
         type: standard
         unchained:
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     verbal: true
   description:

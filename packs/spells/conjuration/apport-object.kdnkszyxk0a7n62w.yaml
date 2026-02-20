@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Apport Object
 system:
   actions:
-    - _id: s61ne06qtmg31nwm
+    s61ne06qtmg31nwm:
+      _id: s61ne06qtmg31nwm
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates (object)
         type: will
+      sort: 0
       target:
         value: one touched object of up to 1 lb. and 1 cu. ft.
   components:

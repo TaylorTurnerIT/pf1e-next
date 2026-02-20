@@ -7,12 +7,14 @@ name: Ki Pool (UC)
 system:
   abilityType: su
   actions:
-    - _id: 6lp1gpd4sui72ufu
+    6lp1gpd4sui72ufu:
+      _id: 6lp1gpd4sui72ufu
       activation:
         type: special
         unchained:
           type: special
       name: Use
+      sort: 0
   associations:
     classes:
       - Monk (Unchained)

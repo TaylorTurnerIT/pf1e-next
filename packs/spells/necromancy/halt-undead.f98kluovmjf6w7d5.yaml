@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Halt Undead
 system:
   actions:
-    - _id: agwx426ff86wbmks
+    agwx426ff86wbmks:
+      _id: agwx426ff86wbmks
       actionType: spellsave
       activation:
         type: standard
@@ -17,21 +18,17 @@ system:
       duration:
         units: round
         value: '@cl'
-      measureTemplate:
-        size: '15'
-        type: circle
       name: Use
       range:
         units: medium
       save:
         description: Will negates (see text)
         type: will
+      sort: 0
       target:
         value: >-
           up to three undead creatures, no two of which can be more than 30 ft.
           apart
-      targets:
-        limit: '3'
   components:
     material: true
     somatic: true

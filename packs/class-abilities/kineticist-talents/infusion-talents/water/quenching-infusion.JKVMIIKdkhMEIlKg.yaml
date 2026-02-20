@@ -8,26 +8,32 @@ name: Quenching Infusion
 system:
   abilityType: su
   actions:
-    - _id: 8aCrDceZpIgTXo64
+    8aCrDceZpIgTXo64:
+      _id: 8aCrDceZpIgTXo64
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Normal fires
-    - _id: hiOLVnlcsjlkUdtk
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      name: Magical fires, extra burn
-      uses:
-        cost: '2'
-    - _id: YxEjfEMZwhE4BwD9
+      sort: 0
+    YxEjfEMZwhE4BwD9:
+      _id: YxEjfEMZwhE4BwD9
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Magical fires, no damage
+      sort: 200000
+    hiOLVnlcsjlkUdtk:
+      _id: hiOLVnlcsjlkUdtk
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Magical fires, extra burn
+      sort: 100000
+      uses:
+        cost: '2'
   associations:
     classes:
       - Kineticist

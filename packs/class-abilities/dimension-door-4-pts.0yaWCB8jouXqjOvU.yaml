@@ -7,7 +7,8 @@ name: Dimension Door (4 pts)
 system:
   abilityType: sp
   actions:
-    - _id: zacua5dzdobdnhn4
+    zacua5dzdobdnhn4:
+      _id: zacua5dzdobdnhn4
       activation:
         type: standard
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: long
+      sort: 0
       target:
         value: self
   associations:

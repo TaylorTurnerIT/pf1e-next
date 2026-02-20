@@ -7,7 +7,8 @@ img: systems/pf1/icons/feats/martial-weapon-proficiency.jpg
 name: Earthmaul
 system:
   actions:
-    - _id: afpr221wkoouds6b
+    afpr221wkoouds6b:
+      _id: afpr221wkoouds6b
       ability:
         critMult: 2
         critRange: 20
@@ -37,6 +38,7 @@ system:
         dc: '20'
         description: Reflex half and negates additional effects
         type: ref
+      sort: 0
   baseTypes:
     - Earthmaul
   description:

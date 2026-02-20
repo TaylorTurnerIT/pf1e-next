@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Earsend
 system:
   actions:
-    - _id: jta33o69k3cswriq
+    jta33o69k3cswriq:
+      _id: jta33o69k3cswriq
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature touched
   components:

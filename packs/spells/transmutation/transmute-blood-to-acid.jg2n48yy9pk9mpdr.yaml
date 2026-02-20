@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Transmute Blood To Acid
 system:
   actions:
-    - _id: bc569ujd3o4vbvaf
+    bc569ujd3o4vbvaf:
+      _id: bc569ujd3o4vbvaf
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Fortitude half
         type: fort
+      sort: 0
       target:
         value: one living creature
   components:

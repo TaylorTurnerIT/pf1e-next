@@ -7,7 +7,8 @@ name: Fast Healing (Blessing)
 system:
   abilityType: su
   actions:
-    - _id: q9gpfpjtmkakom4c
+    q9gpfpjtmkakom4c:
+      _id: q9gpfpjtmkakom4c
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
   associations:

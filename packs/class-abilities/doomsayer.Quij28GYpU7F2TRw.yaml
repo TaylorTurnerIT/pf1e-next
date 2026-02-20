@@ -7,7 +7,8 @@ name: Doomsayer
 system:
   abilityType: su
   actions:
-    - _id: j0behmi45gsahhl3
+    j0behmi45gsahhl3:
+      _id: j0behmi45gsahhl3
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: one creature
   associations:

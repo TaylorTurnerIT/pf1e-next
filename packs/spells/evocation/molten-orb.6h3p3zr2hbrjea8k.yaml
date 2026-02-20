@@ -7,7 +7,28 @@ img: icons/magic/earth/orb-lava-orange.webp
 name: Molten Orb
 system:
   actions:
-    - _id: vrzr6xgawj6irbjg
+    GYrhuZTKoJRAHS1z:
+      _id: GYrhuZTKoJRAHS1z
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      damage:
+        parts:
+          - formula: 1d6
+            types:
+              - fire
+      name: Splash damage
+      save:
+        description: Reflex halves
+        type: ref
+      sort: 100000
+      splash: true
+      uses:
+        cost: '0'
+        spellPointCost: '0'
+    vrzr6xgawj6irbjg:
+      _id: vrzr6xgawj6irbjg
       ability:
         critMult: 2
         critRange: 20
@@ -31,24 +52,7 @@ system:
       name: Direct attack
       range:
         units: close
-    - _id: GYrhuZTKoJRAHS1z
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      damage:
-        parts:
-          - formula: 1d6
-            types:
-              - fire
-      name: Splash damage
-      save:
-        description: Reflex halves
-        type: ref
-      splash: true
-      uses:
-        cost: '0'
-        spellPointCost: '0'
+      sort: 0
   components:
     somatic: true
     verbal: true

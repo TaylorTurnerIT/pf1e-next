@@ -7,7 +7,8 @@ img: icons/magic/unholy/beam-ringed-impact-purple.webp
 name: Disintegrate
 system:
   actions:
-    - _id: xcw4moqp31i8li0r
+    xcw4moqp31i8li0r:
+      _id: xcw4moqp31i8li0r
       ability:
         attack: dex
         critMult: 2
@@ -35,6 +36,7 @@ system:
       save:
         description: Fortitude partial (object)
         type: fort
+      sort: 0
       touch: true
   components:
     divineFocus: 2

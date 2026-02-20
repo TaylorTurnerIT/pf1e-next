@@ -7,7 +7,8 @@ img: icons/commodities/tech/smoke-bomb-yellow.webp
 name: Fugitive's Grenade
 system:
   actions:
-    - _id: mdMUmrTmqTq6szIW
+    mdMUmrTmqTq6szIW:
+      _id: mdMUmrTmqTq6szIW
       ability:
         attack: _default
         critMult: 2
@@ -29,6 +30,7 @@ system:
         maxIncrements: 5
         units: ft
         value: '10'
+      sort: 0
       touch: true
   aura:
     custom: true

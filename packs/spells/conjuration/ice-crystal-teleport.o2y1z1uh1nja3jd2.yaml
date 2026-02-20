@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Ice Crystal Teleport
 system:
   actions:
-    - _id: lk8778tfzj9umve2
+    lk8778tfzj9umve2:
+      _id: lk8778tfzj9umve2
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

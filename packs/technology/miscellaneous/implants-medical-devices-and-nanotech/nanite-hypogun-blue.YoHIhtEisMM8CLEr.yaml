@@ -7,7 +7,8 @@ img: icons/magic/life/cross-explosion-burst-green.webp
 name: Nanite hypogun (blue)
 system:
   actions:
-    - _id: 4h0d4az40us143q7
+    4h0d4az40us143q7:
+      _id: 4h0d4az40us143q7
       actionType: heal
       activation:
         type: standard
@@ -22,10 +23,12 @@ system:
       name: Primary Effect
       range:
         units: touch
+      sort: 0
       target:
         value: one living creature
       touch: true
-    - _id: pPUmBdbHxYzzh3as
+    pPUmBdbHxYzzh3as:
+      _id: pPUmBdbHxYzzh3as
       actionType: heal
       activation:
         type: standard
@@ -57,6 +60,7 @@ system:
         description: Fortitude negates
         harmless: true
         type: fort
+      sort: 100000
       target:
         value: one living creature
       touch: true

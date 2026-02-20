@@ -7,7 +7,8 @@ name: Massmorph
 system:
   abilityType: sp
   actions:
-    - _id: kc3cqj9btsbljv8t
+    kc3cqj9btsbljv8t:
+      _id: kc3cqj9btsbljv8t
       activation:
         type: full
         unchained:
@@ -16,6 +17,7 @@ system:
       name: Use
       range:
         units: seeText
+      sort: 0
       target:
         value: plant
   associations:

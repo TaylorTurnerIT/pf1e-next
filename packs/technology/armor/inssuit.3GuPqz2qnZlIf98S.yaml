@@ -7,12 +7,14 @@ img: icons/equipment/chest/breastplate-layered-leather-black.webp
 name: Inssuit
 system:
   actions:
-    - _id: cgla28hnuswjm896
+    cgla28hnuswjm896:
+      _id: cgla28hnuswjm896
       activation:
         type: passive
         unchained:
           type: passive
       name: Use
+      sort: 0
   armor:
     dex: 6
     value: 3

@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/shield-throwing.PNG
 name: Throwing Shield
 system:
   actions:
-    - _id: kgtvvi21ghqroc3r
+    kgtvvi21ghqroc3r:
+      _id: kgtvvi21ghqroc3r
       ability:
         attack: _default
         critMult: 2
@@ -31,6 +32,7 @@ system:
         maxIncrements: 5
         units: ft
         value: '20'
+      sort: 0
   baseTypes:
     - Throwing Shield
   description:

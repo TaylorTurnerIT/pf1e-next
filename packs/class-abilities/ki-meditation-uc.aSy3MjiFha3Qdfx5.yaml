@@ -7,13 +7,15 @@ name: Ki Meditation (UC)
 system:
   abilityType: su
   actions:
-    - _id: 769k8bc0jgdbgaqw
+    769k8bc0jgdbgaqw:
+      _id: 769k8bc0jgdbgaqw
       activation:
         type: full
         unchained:
           cost: 3
           type: action
       name: Use
+      sort: 0
       uses:
         cost: '2'
   associations:

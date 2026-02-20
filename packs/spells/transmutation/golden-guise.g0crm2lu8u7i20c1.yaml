@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Golden Guise
 system:
   actions:
-    - _id: edap8gwij3uy1mq5
+    edap8gwij3uy1mq5:
+      _id: edap8gwij3uy1mq5
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: one object weighing no more than 5 lbs./level
   components:

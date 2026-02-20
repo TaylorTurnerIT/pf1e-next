@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Sculpt Sound
 system:
   actions:
-    - _id: hnp8axw4wmkehzhj
+    hnp8axw4wmkehzhj:
+      _id: hnp8axw4wmkehzhj
       actionType: spellsave
       activation:
         type: standard
@@ -17,21 +18,17 @@ system:
       duration:
         units: hour
         value: '@cl'
-      measureTemplate:
-        size: '15'
-        type: circle
       name: Use
       range:
         units: close
       save:
         description: Will negates (object)
         type: will
+      sort: 0
       target:
         value: >-
           one creature or object/level, no two of which can be more than 30 ft.
           apart
-      targets:
-        limit: '@cl'
   components:
     somatic: true
     verbal: true

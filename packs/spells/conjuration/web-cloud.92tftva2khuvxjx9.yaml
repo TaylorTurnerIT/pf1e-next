@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Web Cloud
 system:
   actions:
-    - _id: divq9ajonmdqralr
+    divq9ajonmdqralr:
+      _id: divq9ajonmdqralr
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Reflex partial; see text
         type: ref
+      sort: 0
   components:
     somatic: true
     verbal: true

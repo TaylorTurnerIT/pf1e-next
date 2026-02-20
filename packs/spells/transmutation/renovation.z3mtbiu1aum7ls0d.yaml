@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Renovation
 system:
   actions:
-    - _id: 6kpxo8s46zj2ru9p
+    6kpxo8s46zj2ru9p:
+      _id: 6kpxo8s46zj2ru9p
       actionType: spellsave
       activation:
         cost: 8
@@ -22,6 +23,7 @@ system:
         units: touch
       save:
         description: none (object; see text)
+      sort: 0
       target:
         value: one unoccupied structure
   components:

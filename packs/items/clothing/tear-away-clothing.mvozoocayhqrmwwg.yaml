@@ -7,7 +7,8 @@ img: icons/commodities/cloth/cloth-patterned-pink.webp
 name: Tear-Away Clothing
 system:
   actions:
-    - _id: iUaRdryyVlyKr0qI
+    iUaRdryyVlyKr0qI:
+      _id: iUaRdryyVlyKr0qI
       activation:
         type: standard
         unchained:
@@ -16,6 +17,7 @@ system:
       duration:
         units: inst
       name: Remove
+      sort: 0
   description:
     value: >-
       <p>Sneaks and thieves throughout Golarion know the value of a good

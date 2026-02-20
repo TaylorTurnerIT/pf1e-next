@@ -7,7 +7,8 @@ img: icons/magic/nature/tree-animated-smile.webp
 name: Speak with Plants
 system:
   actions:
-    - _id: xk9tdb9akvexzlni
+    xk9tdb9akvexzlni:
+      _id: xk9tdb9akvexzlni
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

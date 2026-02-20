@@ -7,12 +7,14 @@ name: Primal Magic
 system:
   abilityType: sp
   actions:
-    - _id: azhcmyby63r58yfr
+    azhcmyby63r58yfr:
+      _id: azhcmyby63r58yfr
       activation:
         type: special
         unchained:
           type: special
       name: Use
+      sort: 0
   associations:
     classes:
       - Arcanist

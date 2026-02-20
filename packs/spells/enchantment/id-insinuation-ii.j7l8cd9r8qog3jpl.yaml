@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Id Insinuation II
 system:
   actions:
-    - _id: 4pg45hd5nufy6s24
+    4pg45hd5nufy6s24:
+      _id: 4pg45hd5nufy6s24
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: two creatures
   components:

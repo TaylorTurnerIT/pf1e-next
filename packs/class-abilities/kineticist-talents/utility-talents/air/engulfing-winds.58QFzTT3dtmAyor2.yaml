@@ -8,7 +8,8 @@ name: Engulfing Winds
 system:
   abilityType: sp
   actions:
-    - _id: 2ax4bbcapmzif29k
+    2ax4bbcapmzif29k:
+      _id: 2ax4bbcapmzif29k
       activation:
         type: standard
         unchained:
@@ -23,9 +24,11 @@ system:
           - >-
             SR: [[/r 1d20[Base] + @class.level[Caster Level] +
             @abilities.con.mod[Casting Modifier]]]
+      sort: 0
       uses:
         cost: '0'
-    - _id: 5DHsOO10tt0PoSef
+    5DHsOO10tt0PoSef:
+      _id: 5DHsOO10tt0PoSef
       activation:
         type: standard
         unchained:
@@ -40,6 +43,7 @@ system:
           - >-
             SR: [[/r 1d20[Base] + @class.level[Caster Level] +
             @abilities.con.mod[Casting Modifier]]]
+      sort: 100000
   associations:
     classes:
       - Kineticist

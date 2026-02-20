@@ -7,7 +7,8 @@ img: icons/magic/time/hourglass-tilted-glowing-gold.webp
 name: Age Resistance, Lesser
 system:
   actions:
-    - _id: dn1pabdux8b5efm7
+    dn1pabdux8b5efm7:
+      _id: dn1pabdux8b5efm7
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

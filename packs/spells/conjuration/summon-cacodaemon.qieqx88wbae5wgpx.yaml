@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Summon Cacodaemon
 system:
   actions:
-    - _id: zx6hkew3rc6gumhk
+    zx6hkew3rc6gumhk:
+      _id: zx6hkew3rc6gumhk
       activation:
         type: round
         unchained:
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     focus: true
     somatic: true

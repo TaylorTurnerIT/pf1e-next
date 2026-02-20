@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Evolution Surge, Greater
 system:
   actions:
-    - _id: f51mz71hugj01h33
+    f51mz71hugj01h33:
+      _id: f51mz71hugj01h33
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: your eidolon
   components:

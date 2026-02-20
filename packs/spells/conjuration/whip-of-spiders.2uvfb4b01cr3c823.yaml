@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Whip of Spiders
 system:
   actions:
-    - _id: jdpnevyvi3k10ask
+    jdpnevyvi3k10ask:
+      _id: jdpnevyvi3k10ask
       activation:
         type: standard
         unchained:
@@ -21,6 +22,7 @@ system:
       range:
         units: ft
         value: '0'
+      sort: 0
   components:
     divineFocus: 2
     material: true

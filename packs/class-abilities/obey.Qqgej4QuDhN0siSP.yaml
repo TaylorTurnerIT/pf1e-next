@@ -7,7 +7,8 @@ name: Obey
 system:
   abilityType: sp
   actions:
-    - _id: oftdxxprsp9diipx
+    oftdxxprsp9diipx:
+      _id: oftdxxprsp9diipx
       actionType: save
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   associations:

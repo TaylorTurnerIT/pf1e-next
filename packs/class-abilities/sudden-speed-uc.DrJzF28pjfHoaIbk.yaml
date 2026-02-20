@@ -7,7 +7,8 @@ name: Sudden Speed (UC)
 system:
   abilityType: su
   actions:
-    - _id: 32v5zukkkkljswhs
+    32v5zukkkkljswhs:
+      _id: 32v5zukkkkljswhs
       activation:
         type: swift
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

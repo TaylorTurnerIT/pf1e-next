@@ -7,7 +7,8 @@ name: Control Madness
 system:
   abilityType: su
   actions:
-    - _id: kvq1t6kqp33r2w5x
+    kvq1t6kqp33r2w5x:
+      _id: kvq1t6kqp33r2w5x
       activation:
         type: swift
         unchained:
@@ -19,6 +20,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: confused creatures
   associations:

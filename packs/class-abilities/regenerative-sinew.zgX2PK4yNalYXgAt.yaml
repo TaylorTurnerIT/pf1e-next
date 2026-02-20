@@ -7,7 +7,22 @@ name: Regenerative Sinew
 system:
   abilityType: su
   actions:
-    - _id: dxcgr8nd0zfc2nqv
+    FxH3XtLEEc5RNka7:
+      _id: FxH3XtLEEc5RNka7
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      name: Restoration
+      range:
+        units: touch
+      sort: 100000
+      target:
+        value: creature touched
+      touch: true
+    dxcgr8nd0zfc2nqv:
+      _id: dxcgr8nd0zfc2nqv
       activation:
         type: standard
         unchained:
@@ -19,18 +34,7 @@ system:
       name: Fast Healing
       range:
         units: touch
-      target:
-        value: creature touched
-      touch: true
-    - _id: FxH3XtLEEc5RNka7
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      name: Restoration
-      range:
-        units: touch
+      sort: 0
       target:
         value: creature touched
       touch: true

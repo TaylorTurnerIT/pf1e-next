@@ -6,7 +6,8 @@ img: icons/magic/defensive/armor-shield-barrier-steel.webp
 name: Incendiary Charge
 system:
   actions:
-    - _id: V7iwqqPfYGncvVMd
+    V7iwqqPfYGncvVMd:
+      _id: V7iwqqPfYGncvVMd
       ability:
         attack: str
         critMult: 2
@@ -36,6 +37,7 @@ system:
       name: Place Charge
       range:
         units: melee
+      sort: 0
       touch: true
   associations:
     classes:

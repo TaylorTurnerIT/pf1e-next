@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Diminish Resistance
 system:
   actions:
-    - _id: z517zh33jw7bn5mp
+    z517zh33jw7bn5mp:
+      _id: z517zh33jw7bn5mp
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: one creature
   components:

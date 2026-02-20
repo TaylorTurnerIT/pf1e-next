@@ -8,32 +8,8 @@ name: Celerity
 system:
   abilityType: sp
   actions:
-    - _id: zp5oc4a05ws5jdze
-      actionType: spellsave
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      duration:
-        units: round
-        value: '1'
-      name: 1 Round
-      notes:
-        footer:
-          - >-
-            SR: [[/r 1d20[Base] + @class.level[Caster Level] +
-            @abilities.con.mod[Casting Modifier]]]
-      save:
-        dc: 10[Base] + 3[Level] + @abilities.con.mod[Con]
-        description: Fortitude negates
-        harmless: true
-        type: fort
-      target:
-        value: 1 ally per level
-      uses:
-        cost: '0'
-    - _id: gOtWDSw1qkLJDxAZ
+    gOtWDSw1qkLJDxAZ:
+      _id: gOtWDSw1qkLJDxAZ
       actionType: spellsave
       activation:
         type: standard
@@ -54,8 +30,36 @@ system:
         description: Fortitude negates
         harmless: true
         type: fort
+      sort: 100000
       target:
         value: 1 ally per level
+    zp5oc4a05ws5jdze:
+      _id: zp5oc4a05ws5jdze
+      actionType: spellsave
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: round
+        value: '1'
+      name: 1 Round
+      notes:
+        footer:
+          - >-
+            SR: [[/r 1d20[Base] + @class.level[Caster Level] +
+            @abilities.con.mod[Casting Modifier]]]
+      save:
+        dc: 10[Base] + 3[Level] + @abilities.con.mod[Con]
+        description: Fortitude negates
+        harmless: true
+        type: fort
+      sort: 0
+      target:
+        value: 1 ally per level
+      uses:
+        cost: '0'
   associations:
     classes:
       - Kineticist

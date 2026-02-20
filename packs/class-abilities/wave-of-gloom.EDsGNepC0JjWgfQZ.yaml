@@ -7,7 +7,8 @@ name: Wave of Gloom
 system:
   abilityType: su
   actions:
-    - _id: ahn742bkljigytew
+    ahn742bkljigytew:
+      _id: ahn742bkljigytew
       activation:
         type: standard
         unchained:
@@ -17,6 +18,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
   associations:
     classes:
       - Psychic

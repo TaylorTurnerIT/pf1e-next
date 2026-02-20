@@ -7,7 +7,8 @@ name: Lore Keeper (Blessing)
 system:
   abilityType: su
   actions:
-    - _id: sffzywkzjykob9kz
+    sffzywkzjykob9kz:
+      _id: sffzywkzjykob9kz
       ability:
         attack: dex
         critMult: 2
@@ -19,6 +20,7 @@ system:
           cost: 2
           type: action
       name: Use
+      sort: 0
       touch: true
   associations:
     classes:

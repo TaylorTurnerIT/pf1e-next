@@ -8,7 +8,8 @@ name: Rejuvenation (Mummy Lord)
 system:
   abilityType: su
   actions:
-    - _id: VhEVurEvd8GKZfar
+    VhEVurEvd8GKZfar:
+      _id: VhEVurEvd8GKZfar
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
   description:
     value: >-
       <p>One day after a mummy lord is destroyed, the necromantic energies that

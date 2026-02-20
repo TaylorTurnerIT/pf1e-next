@@ -7,7 +7,8 @@ img: icons/creatures/abilities/dragon-fire-breath-orange.webp
 name: Fire Breath
 system:
   actions:
-    - _id: sjj46fdflnvkkon3
+    sjj46fdflnvkkon3:
+      _id: sjj46fdflnvkkon3
       actionType: spellsave
       activation:
         type: standard
@@ -32,6 +33,7 @@ system:
       save:
         description: Reflex half; see text
         type: ref
+      sort: 0
   components:
     material: true
     somatic: true

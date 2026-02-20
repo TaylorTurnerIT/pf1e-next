@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Swallow Your Fear
 system:
   actions:
-    - _id: ika2nl03n68gei1x
+    ika2nl03n68gei1x:
+      _id: ika2nl03n68gei1x
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: >-
           one creature plus one additional creature per four levels, no two of

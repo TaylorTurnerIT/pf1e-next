@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Speak with Soul
 system:
   actions:
-    - _id: zzlyyp0eclfnn8zp
+    zzlyyp0eclfnn8zp:
+      _id: zzlyyp0eclfnn8zp
       actionType: spellsave
       activation:
         type: minute
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates; see text
         type: will
+      sort: 0
       target:
         value: see text
   components:

@@ -7,7 +7,8 @@ img: icons/skills/melee/swords-triple-orange.webp
 name: Blade Barrier
 system:
   actions:
-    - _id: pv61obeu2ayq1b4k
+    pv61obeu2ayq1b4k:
+      _id: pv61obeu2ayq1b4k
       actionType: spellsave
       activation:
         type: standard
@@ -33,6 +34,7 @@ system:
       save:
         description: Reflex half or Reflex negates; see text
         type: ref
+      sort: 0
   components:
     somatic: true
     verbal: true

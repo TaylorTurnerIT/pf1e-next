@@ -7,7 +7,23 @@ img: icons/magic/symbols/runes-star-orange-purple.webp
 name: Dispel Magic
 system:
   actions:
-    - _id: lqs5d6wvxet6j1fw
+    6339zJpaVghwUGSa:
+      _id: 6339zJpaVghwUGSa
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: inst
+      name: Counterspell
+      range:
+        units: medium
+      sort: 100000
+      target:
+        value: one spellcaster, creature, or object
+    lqs5d6wvxet6j1fw:
+      _id: lqs5d6wvxet6j1fw
       activation:
         type: standard
         unchained:
@@ -19,19 +35,7 @@ system:
       name: Targeted Dispel
       range:
         units: medium
-      target:
-        value: one spellcaster, creature, or object
-    - _id: 6339zJpaVghwUGSa
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      duration:
-        units: inst
-      name: Counterspell
-      range:
-        units: medium
+      sort: 0
       target:
         value: one spellcaster, creature, or object
   clCheck: true

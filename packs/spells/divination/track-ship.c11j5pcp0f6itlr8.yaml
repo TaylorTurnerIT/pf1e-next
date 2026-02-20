@@ -7,7 +7,8 @@ img: icons/tools/navigation/map-marked-red.webp
 name: Track Ship
 system:
   actions:
-    - _id: ydikyrs3ahce82k2
+    ydikyrs3ahce82k2:
+      _id: ydikyrs3ahce82k2
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates (object)
         type: will
+      sort: 0
   components:
     focus: true
     somatic: true

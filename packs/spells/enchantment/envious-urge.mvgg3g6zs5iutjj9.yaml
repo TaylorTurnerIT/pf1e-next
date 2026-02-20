@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Envious Urge
 system:
   actions:
-    - _id: bubkjwrq6bgbz0jv
+    bubkjwrq6bgbz0jv:
+      _id: bubkjwrq6bgbz0jv
       actionType: spellsave
       activation:
         type: standard
@@ -26,6 +27,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature/level, no two of which can be more than 30 ft. apart
   components:

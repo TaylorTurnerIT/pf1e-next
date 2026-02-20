@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Invisibility Sphere
 system:
   actions:
-    - _id: 410ctaqtghuho9at
+    410ctaqtghuho9at:
+      _id: 410ctaqtghuho9at
       actionType: spellsave
       activation:
         type: standard
@@ -33,6 +34,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
   components:
     somatic: true
     verbal: true

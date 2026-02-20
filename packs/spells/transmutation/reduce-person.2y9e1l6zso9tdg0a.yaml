@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-grow-shrink-blue.webp
 name: Reduce Person
 system:
   actions:
-    - _id: xsg40i18jctsvrdm
+    xsg40i18jctsvrdm:
+      _id: xsg40i18jctsvrdm
       actionType: spellsave
       activation:
         type: round
@@ -24,10 +25,9 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: one humanoid creature
-      targets:
-        limit: '1'
   components:
     material: true
     somatic: true

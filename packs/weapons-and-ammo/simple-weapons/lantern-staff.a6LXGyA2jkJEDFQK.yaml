@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/lantern-staff.png
 name: Lantern Staff
 system:
   actions:
-    - _id: 7jkctccf9r4m22l0
+    7jkctccf9r4m22l0:
+      _id: 7jkctccf9r4m22l0
       ability:
         attack: _default
         critMult: 3
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Lantern Staff
   description:

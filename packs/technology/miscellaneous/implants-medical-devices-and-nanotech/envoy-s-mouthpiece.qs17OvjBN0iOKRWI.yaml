@@ -7,7 +7,8 @@ img: icons/equipment/neck/necklace-carved-stone-wood.webp
 name: Envoy's mouthpiece
 system:
   actions:
-    - _id: SOjGDucimoP5YOWn
+    SOjGDucimoP5YOWn:
+      _id: SOjGDucimoP5YOWn
       activation:
         type: move
         unchained:
@@ -16,6 +17,7 @@ system:
         units: hour
         value: '1'
       name: Use
+      sort: 0
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>

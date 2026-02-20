@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Freedom's Toast
 system:
   actions:
-    - _id: yk23fb63tli9oujr
+    yk23fb63tli9oujr:
+      _id: yk23fb63tli9oujr
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: one creature
   components:

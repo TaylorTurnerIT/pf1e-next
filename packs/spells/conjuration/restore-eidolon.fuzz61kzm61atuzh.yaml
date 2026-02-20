@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Restore Eidolon
 system:
   actions:
-    - _id: esrg6izm7rm79j1m
+    esrg6izm7rm79j1m:
+      _id: esrg6izm7rm79j1m
       actionType: heal
       activation:
         type: minute
@@ -22,6 +23,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: eidolon touched
   components:

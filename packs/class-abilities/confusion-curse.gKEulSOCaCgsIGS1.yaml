@@ -7,7 +7,8 @@ name: Confusion Curse
 system:
   abilityType: su
   actions:
-    - _id: 75fym3bdl1812ccb
+    75fym3bdl1812ccb:
+      _id: 75fym3bdl1812ccb
       actionType: save
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.wis.mod
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   associations:

@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Astral Projection
 system:
   actions:
-    - _id: fygl96nb16mz6cht
+    fygl96nb16mz6cht:
+      _id: fygl96nb16mz6cht
       activation:
         cost: 30
         type: minute
@@ -19,10 +20,9 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: you plus one additional willing creature touched per two caster levels
-      targets:
-        limit: 1 + floor(@cl / 2)
   components:
     material: true
     somatic: true

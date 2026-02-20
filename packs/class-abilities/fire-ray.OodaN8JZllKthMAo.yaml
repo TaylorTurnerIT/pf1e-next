@@ -7,7 +7,8 @@ name: Fire Ray
 system:
   abilityType: sp
   actions:
-    - _id: dp98vblzdgd3d45f
+    dp98vblzdgd3d45f:
+      _id: dp98vblzdgd3d45f
       ability:
         attack: dex
         critMult: 2
@@ -29,6 +30,7 @@ system:
       range:
         units: spec
         value: '30'
+      sort: 0
       target:
         value: one creature
       touch: true

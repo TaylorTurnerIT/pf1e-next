@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Litany of Order
 system:
   actions:
-    - _id: lTcwa1a0UruhxOnD
+    lTcwa1a0UruhxOnD:
+      _id: lTcwa1a0UruhxOnD
       actionType: spellsave
       activation:
         type: swift
@@ -22,6 +23,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

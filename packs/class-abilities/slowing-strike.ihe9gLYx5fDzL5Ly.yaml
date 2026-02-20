@@ -7,7 +7,8 @@ name: Slowing Strike
 system:
   abilityType: ex
   actions:
-    - _id: lrzlyjjfrx39mprf
+    lrzlyjjfrx39mprf:
+      _id: lrzlyjjfrx39mprf
       actionType: save
       activation:
         type: nonaction
@@ -18,6 +19,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Fortitude negates slow
         type: fort
+      sort: 0
   associations:
     classes:
       - Investigator

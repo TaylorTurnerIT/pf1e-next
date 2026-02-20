@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Scintillating Wall
 system:
   actions:
-    - _id: k6b2wfu4he86ob4f
+    k6b2wfu4he86ob4f:
+      _id: k6b2wfu4he86ob4f
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         units: close
       save:
         description: see text
+      sort: 0
   components:
     material: true
     somatic: true

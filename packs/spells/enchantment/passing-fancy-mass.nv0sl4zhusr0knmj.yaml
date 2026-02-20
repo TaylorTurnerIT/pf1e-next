@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Passing Fancy, Mass
 system:
   actions:
-    - _id: dy580y1etph25h02
+    dy580y1etph25h02:
+      _id: dy580y1etph25h02
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: >-
           one living creature/level, no two of which can be more than 30 ft.

@@ -7,7 +7,8 @@ name: Natural Disaster
 system:
   abilityType: su
   actions:
-    - _id: 3c4hp9p2gwa5atvy
+    3c4hp9p2gwa5atvy:
+      _id: 3c4hp9p2gwa5atvy
       activation:
         type: round
         unchained:
@@ -20,6 +21,7 @@ system:
       range:
         units: ft
         value: 100 + 40*@class.level
+      sort: 0
   associations:
     classes:
       - Witch

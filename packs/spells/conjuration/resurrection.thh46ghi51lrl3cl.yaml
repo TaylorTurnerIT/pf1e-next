@@ -7,7 +7,8 @@ img: icons/magic/life/ankh-shadow-green.webp
 name: Resurrection
 system:
   actions:
-    - _id: 3bset5aly9el2ot9
+    3bset5aly9el2ot9:
+      _id: 3bset5aly9el2ot9
       actionType: heal
       activation:
         type: minute
@@ -20,10 +21,9 @@ system:
         units: touch
       save:
         description: none; see text
+      sort: 0
       target:
         value: dead creature touched
-      targets:
-        limit: '1'
   components:
     divineFocus: 1
     material: true

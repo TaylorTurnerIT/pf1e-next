@@ -7,7 +7,8 @@ name: Firestorm
 system:
   abilityType: su
   actions:
-    - _id: srjhvpv3ty97g0qy
+    srjhvpv3ty97g0qy:
+      _id: srjhvpv3ty97g0qy
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: seeText
+      sort: 0
       target:
         value: 10-ft. cube area per caster level
   associations:

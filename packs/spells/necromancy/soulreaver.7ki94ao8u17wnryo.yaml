@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Soulreaver
 system:
   actions:
-    - _id: d3pjyxgdncsc3s9v
+    d3pjyxgdncsc3s9v:
+      _id: d3pjyxgdncsc3s9v
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Fortitude half
         type: fort
+      sort: 0
       target:
         value: living creatures in a 20-ft.-radius spread
   components:

@@ -7,7 +7,8 @@ img: icons/magic/control/buff-luck-fortune-rainbow.webp
 name: Prismatic Wall
 system:
   actions:
-    - _id: dze2zpmfwwdz3sdb
+    dze2zpmfwwdz3sdb:
+      _id: dze2zpmfwwdz3sdb
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
         units: close
       save:
         description: see text
+      sort: 0
   components:
     somatic: true
     verbal: true

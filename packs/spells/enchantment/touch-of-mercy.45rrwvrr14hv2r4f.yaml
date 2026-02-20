@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Touch of Mercy
 system:
   actions:
-    - _id: bvzsrbuv9bbx23ya
+    bvzsrbuv9bbx23ya:
+      _id: bvzsrbuv9bbx23ya
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

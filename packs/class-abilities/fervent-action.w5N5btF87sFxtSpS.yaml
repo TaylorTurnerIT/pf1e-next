@@ -7,12 +7,14 @@ name: Fervent Action
 system:
   abilityType: ex
   actions:
-    - _id: kq0v3nrj1bttg20w
+    kq0v3nrj1bttg20w:
+      _id: kq0v3nrj1bttg20w
       activation:
         type: swift
         unchained:
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Inquisitor

@@ -6,7 +6,8 @@ img: icons/magic/life/cross-area-circle-green-white.webp
 name: Healing Bomb
 system:
   actions:
-    - _id: GbCLhECXgzUHV5WG
+    GbCLhECXgzUHV5WG:
+      _id: GbCLhECXgzUHV5WG
       ability:
         attack: dex
         critMult: 2
@@ -27,6 +28,7 @@ system:
       range:
         units: ft
         value: '20'
+      sort: 0
       splash: true
       touch: true
   associations:

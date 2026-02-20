@@ -8,12 +8,14 @@ name: Cheat Death (SWA)
 system:
   abilityType: ex
   actions:
-    - _id: p9vd7Co8Ami36oNO
+    p9vd7Co8Ami36oNO:
+      _id: p9vd7Co8Ami36oNO
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Use
+      sort: 0
       uses:
         cost: '@resources.panache.value'
   associations:

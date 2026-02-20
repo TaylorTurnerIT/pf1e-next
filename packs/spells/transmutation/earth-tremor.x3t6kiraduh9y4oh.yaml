@@ -7,7 +7,8 @@ img: icons/magic/earth/laval-stone-orange.webp
 name: Earth Tremor
 system:
   actions:
-    - _id: ua8hb2n5p8apu6lw
+    EQmGhKbsfW1Myths:
+      _id: EQmGhKbsfW1Myths
       actionType: spellsave
       activation:
         type: standard
@@ -20,16 +21,18 @@ system:
       duration:
         units: inst
       measureTemplate:
-        size: '30'
-        type: ray
-      name: Line
+        size: '10'
+        type: circle
+      name: Radius
       range:
         units: spec
         value: up to 30 ft. (see text)
       save:
         description: Reflex half (see text)
         type: ref
-    - _id: Pox0qYVhnMsTxhKT
+      sort: 200000
+    Pox0qYVhnMsTxhKT:
+      _id: Pox0qYVhnMsTxhKT
       actionType: spellsave
       activation:
         type: standard
@@ -55,7 +58,9 @@ system:
       save:
         description: Reflex half (see text)
         type: ref
-    - _id: EQmGhKbsfW1Myths
+      sort: 100000
+    ua8hb2n5p8apu6lw:
+      _id: ua8hb2n5p8apu6lw
       actionType: spellsave
       activation:
         type: standard
@@ -68,15 +73,16 @@ system:
       duration:
         units: inst
       measureTemplate:
-        size: '10'
-        type: circle
-      name: Radius
+        size: '30'
+        type: ray
+      name: Line
       range:
         units: spec
         value: up to 30 ft. (see text)
       save:
         description: Reflex half (see text)
         type: ref
+      sort: 0
   components:
     somatic: true
     verbal: true

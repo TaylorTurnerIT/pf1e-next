@@ -7,7 +7,8 @@ name: Blood of Heroes
 system:
   abilityType: su
   actions:
-    - _id: 2e6kzbwt27igvfev
+    2e6kzbwt27igvfev:
+      _id: 2e6kzbwt27igvfev
       activation:
         type: move
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

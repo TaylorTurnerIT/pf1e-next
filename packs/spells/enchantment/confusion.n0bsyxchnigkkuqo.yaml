@@ -7,7 +7,8 @@ img: icons/magic/control/hypnosis-mesmerism-eye.webp
 name: Confusion
 system:
   actions:
-    - _id: yfigs89szwcsy5z6
+    yfigs89szwcsy5z6:
+      _id: yfigs89szwcsy5z6
       actionType: spellsave
       activation:
         type: standard
@@ -18,7 +19,6 @@ system:
         units: round
         value: '@cl'
       measureTemplate:
-        area: burst
         size: '15'
         type: circle
       name: Use
@@ -27,6 +27,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: all creatures in a 15-ft.-radius burst
   components:

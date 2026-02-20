@@ -7,7 +7,8 @@ name: Prehensile Hair
 system:
   abilityType: su
   actions:
-    - _id: dw7wuyk53q0di4qd
+    dw7wuyk53q0di4qd:
+      _id: dw7wuyk53q0di4qd
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

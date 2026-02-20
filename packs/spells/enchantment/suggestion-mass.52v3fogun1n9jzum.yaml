@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Suggestion, Mass
 system:
   actions:
-    - _id: irzvhdu3cv7zb3bw
+    irzvhdu3cv7zb3bw:
+      _id: irzvhdu3cv7zb3bw
       actionType: spellsave
       activation:
         type: standard
@@ -26,10 +27,9 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature/level, no two of which can be more than 30 ft. apart
-      targets:
-        limit: '@cl'
   components:
     material: true
     verbal: true

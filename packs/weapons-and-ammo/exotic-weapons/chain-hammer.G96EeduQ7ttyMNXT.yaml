@@ -7,7 +7,43 @@ img: systems/pf1/icons/items/weapons/chain-hammer.png
 name: Chain-Hammer
 system:
   actions:
-    - _id: t0dyx8rxyvcuv5h4
+    6V5aCrATH1fZYtUy:
+      _id: 6V5aCrATH1fZYtUy
+      ability:
+        attack: _default
+        critMult: 2
+        critRange: 20
+        damage: str
+      actionType: twak
+      activation:
+        type: attack
+        unchained:
+          type: attack
+      damage:
+        parts:
+          - formula: sizeRoll(1, 6, @size)
+            types:
+              - bludgeoning
+      duration:
+        units: inst
+      name: Throw
+      range:
+        maxIncrements: 5
+        units: ft
+        value: '20'
+      sort: 100000
+    ILgMZCWkp6IRzdpc:
+      _id: ILgMZCWkp6IRzdpc
+      activation:
+        type: move
+        unchained:
+          type: action
+      duration:
+        units: inst
+      name: Retrieve one Hammer
+      sort: 200000
+    t0dyx8rxyvcuv5h4:
+      _id: t0dyx8rxyvcuv5h4
       ability:
         attack: _default
         critMult: 2
@@ -31,37 +67,7 @@ system:
       range:
         units: melee
         value: '20'
-    - _id: 6V5aCrATH1fZYtUy
-      ability:
-        attack: _default
-        critMult: 2
-        critRange: 20
-        damage: str
-      actionType: twak
-      activation:
-        type: attack
-        unchained:
-          type: attack
-      damage:
-        parts:
-          - formula: sizeRoll(1, 6, @size)
-            types:
-              - bludgeoning
-      duration:
-        units: inst
-      name: Throw
-      range:
-        maxIncrements: 5
-        units: ft
-        value: '20'
-    - _id: ILgMZCWkp6IRzdpc
-      activation:
-        type: move
-        unchained:
-          type: action
-      duration:
-        units: inst
-      name: Retrieve one Hammer
+      sort: 0
   baseTypes:
     - Chain-Hammer
   description:

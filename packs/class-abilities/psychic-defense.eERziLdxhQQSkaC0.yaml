@@ -7,12 +7,14 @@ name: Psychic Defense
 system:
   abilityType: su
   actions:
-    - _id: oi7ybht2snpytkyr
+    oi7ybht2snpytkyr:
+      _id: oi7ybht2snpytkyr
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Psychic

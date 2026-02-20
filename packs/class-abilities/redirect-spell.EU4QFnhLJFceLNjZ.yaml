@@ -7,13 +7,15 @@ name: Redirect Spell
 system:
   abilityType: su
   actions:
-    - _id: 3qpsgguyvwmoulg6
+    3qpsgguyvwmoulg6:
+      _id: 3qpsgguyvwmoulg6
       activation:
         type: standard
         unchained:
           cost: 2
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Arcanist

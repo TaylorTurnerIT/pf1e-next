@@ -7,7 +7,8 @@ name: Lightning Arc
 system:
   abilityType: sp
   actions:
-    - _id: l1kjk1vjh1clqqp9
+    l1kjk1vjh1clqqp9:
+      _id: l1kjk1vjh1clqqp9
       ability:
         attack: dex
         critMult: 2
@@ -29,6 +30,7 @@ system:
       range:
         units: spec
         value: 30 ft.
+      sort: 0
       target:
         value: One creature
       touch: true

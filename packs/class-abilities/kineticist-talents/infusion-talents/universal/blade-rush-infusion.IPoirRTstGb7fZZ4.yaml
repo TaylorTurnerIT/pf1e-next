@@ -8,20 +8,24 @@ name: Blade Rush Infusion
 system:
   abilityType: su
   actions:
-    - _id: 5Ywj3IMmmJVjCx0q
+    5Ywj3IMmmJVjCx0q:
+      _id: 5Ywj3IMmmJVjCx0q
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Blade
+      sort: 0
       uses:
         cost: '2'
-    - _id: j2QX6XvtFWGouymd
+    j2QX6XvtFWGouymd:
+      _id: j2QX6XvtFWGouymd
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Whip
+      sort: 100000
       uses:
         cost: '3'
   associations:

@@ -8,13 +8,15 @@ name: Pillar
 system:
   abilityType: sp
   actions:
-    - _id: fLuoKxBRrYoTBZ6H
+    fLuoKxBRrYoTBZ6H:
+      _id: fLuoKxBRrYoTBZ6H
       activation:
         type: full
         unchained:
           cost: 3
           type: action
       name: Use
+      sort: 0
       uses:
         cost: '0'
   associations:

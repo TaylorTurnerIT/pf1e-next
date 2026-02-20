@@ -7,7 +7,8 @@ img: icons/skills/social/diplomacy-handshake-yellow.webp
 name: Foe to Friend
 system:
   actions:
-    - _id: xuy7dwdg2zh9od63
+    xuy7dwdg2zh9od63:
+      _id: xuy7dwdg2zh9od63
       actionType: spellsave
       activation:
         type: immediate
@@ -22,6 +23,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one living creature
   components:

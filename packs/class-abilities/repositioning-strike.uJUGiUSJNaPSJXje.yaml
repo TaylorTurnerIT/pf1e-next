@@ -7,12 +7,14 @@ name: Repositioning Strike
 system:
   abilityType: ex
   actions:
-    - _id: skglq2wsdnehj1mr
+    skglq2wsdnehj1mr:
+      _id: skglq2wsdnehj1mr
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Investigator

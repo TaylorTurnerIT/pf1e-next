@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Final Sacrifice
 system:
   actions:
-    - _id: n1h5iz0kv641wj5l
+    n1h5iz0kv641wj5l:
+      _id: n1h5iz0kv641wj5l
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
       save:
         description: Fortitude negates, then Reflex half (see text)
         type: ref
+      sort: 0
       target:
         value: one summoned creature
   components:

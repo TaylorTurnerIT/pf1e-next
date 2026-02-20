@@ -7,7 +7,8 @@ name: Nimbus of Light
 system:
   abilityType: su
   actions:
-    - _id: rGzJds2jReLLMyUO
+    rGzJds2jReLLMyUO:
+      _id: rGzJds2jReLLMyUO
       activation:
         type: standard
         unchained:
@@ -25,6 +26,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: Undead within radius
   associations:

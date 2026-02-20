@@ -7,7 +7,8 @@ img: icons/commodities/materials/bowl-powder-blue.webp
 name: Sunblock kohl
 system:
   actions:
-    - _id: ne4sTFSCDGl5D9Nx
+    ne4sTFSCDGl5D9Nx:
+      _id: ne4sTFSCDGl5D9Nx
       activation:
         type: nonaction
         unchained:
@@ -19,6 +20,7 @@ system:
       notes:
         effect:
           - '@Apply[Compendium.pf1.buffs.Item.Uc5GpPwgJcxwfnVa]'
+      sort: 0
   description:
     value: >-
       <p>Made from ground antimony, this sooty cosmetic is used to line the

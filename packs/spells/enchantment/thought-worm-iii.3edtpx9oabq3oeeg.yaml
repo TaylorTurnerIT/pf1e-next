@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Thought Worm III
 system:
   actions:
-    - _id: dl6ss57w91rmpy3x
+    dl6ss57w91rmpy3x:
+      _id: dl6ss57w91rmpy3x
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will partial (see text)
         type: will
+      sort: 0
       target:
         value: one creature
   components:

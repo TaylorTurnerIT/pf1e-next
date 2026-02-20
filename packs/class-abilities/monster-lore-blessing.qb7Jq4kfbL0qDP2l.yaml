@@ -7,12 +7,14 @@ name: Monster Lore (Blessing)
 system:
   abilityType: su
   actions:
-    - _id: cr24neoaup5k2uwb
+    cr24neoaup5k2uwb:
+      _id: cr24neoaup5k2uwb
       activation:
         type: swift
         unchained:
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Warpriest

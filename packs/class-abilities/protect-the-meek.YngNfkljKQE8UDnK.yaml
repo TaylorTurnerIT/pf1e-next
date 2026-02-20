@@ -7,12 +7,14 @@ name: Protect the Meek
 system:
   abilityType: ex
   actions:
-    - _id: CwgFQfGNd8JSJSBP
+    CwgFQfGNd8JSJSBP:
+      _id: CwgFQfGNd8JSJSBP
       activation:
         type: immediate
         unchained:
           type: reaction
       name: Use
+      sort: 0
   associations:
     classes:
       - Cavalier

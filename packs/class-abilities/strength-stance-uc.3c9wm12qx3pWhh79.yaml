@@ -7,22 +7,26 @@ name: Strength Stance (UC)
 system:
   abilityType: ex
   actions:
-    - _id: 5d4up0dlyawlesyb
+    5d4up0dlyawlesyb:
+      _id: 5d4up0dlyawlesyb
       activation:
         type: move
         unchained:
           type: action
       img: systems/pf1/icons/feats/deafening-critical.jpg
       name: Activate
+      sort: 0
       uses:
         cost: '0'
-    - _id: aHgGB1ZF2DX02qrk
+    aHgGB1ZF2DX02qrk:
+      _id: aHgGB1ZF2DX02qrk
       activation:
         type: free
         unchained:
           type: free
       img: systems/pf1/icons/feats/deafening-critical.jpg
       name: End
+      sort: 100000
   associations:
     classes:
       - Barbarian (Unchained)

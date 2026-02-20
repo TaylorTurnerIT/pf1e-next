@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Determine Depth
 system:
   actions:
-    - _id: 8z8ceb4c6mmsfuul
+    8z8ceb4c6mmsfuul:
+      _id: 8z8ceb4c6mmsfuul
       activation:
         type: standard
         unchained:
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: solid surface touched
   components:

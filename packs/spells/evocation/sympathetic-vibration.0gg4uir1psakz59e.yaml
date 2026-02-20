@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Sympathetic Vibration
 system:
   actions:
-    - _id: p6d1tekehaansg53
+    p6d1tekehaansg53:
+      _id: p6d1tekehaansg53
       actionType: spellsave
       activation:
         cost: 10
@@ -26,6 +27,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: one freestanding structure
   components:

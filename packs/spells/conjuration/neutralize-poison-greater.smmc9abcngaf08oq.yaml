@@ -7,7 +7,8 @@ img: icons/magic/life/cross-explosion-burst-green.webp
 name: Neutralize Poison, Greater
 system:
   actions:
-    - _id: gbg4y22e0p713mid
+    gbg4y22e0p713mid:
+      _id: gbg4y22e0p713mid
       ability:
         attack: _default
         critMult: 2
@@ -30,6 +31,7 @@ system:
         description: Will negates (object)
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature or object of up to 1 cu. ft./level touched
       touch: true

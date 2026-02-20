@@ -7,7 +7,8 @@ img: systems/pf1/icons/misc/magic-swirl.png
 name: Magic Aura, Greater
 system:
   actions:
-    - _id: dta8lptj2iwc1745
+    dta8lptj2iwc1745:
+      _id: dta8lptj2iwc1745
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
         units: close
       save:
         description: none (see text)
+      sort: 0
       target:
         value: one creature, or one object weighing up to 20 lbs./level
   components:

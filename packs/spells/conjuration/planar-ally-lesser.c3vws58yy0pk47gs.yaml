@@ -7,7 +7,8 @@ img: icons/creatures/magical/spirit-undead-ghost-blue.webp
 name: Planar Ally, Lesser
 system:
   actions:
-    - _id: 3v5uyzhdmce5dlem
+    3v5uyzhdmce5dlem:
+      _id: 3v5uyzhdmce5dlem
       activation:
         cost: 10
         type: minute
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     divineFocus: 1
     material: true

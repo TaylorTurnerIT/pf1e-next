@@ -7,7 +7,38 @@ img: icons/consumables/potions/potion-bottle-skull-label-poison-teal.webp
 name: Bone Burn
 system:
   actions:
-    - _id: KnPhFRD4k5wpS8A7
+    EBsqWph0Ic7SbAhY:
+      _id: EBsqWph0Ic7SbAhY
+      ability:
+        attack: dex
+        critMult: 2
+        critRange: 20
+      actionType: twak
+      activation:
+        type: attack
+        unchained:
+          type: attack
+      damage:
+        parts:
+          - formula: 1d6
+            types:
+              - acid
+      duration:
+        units: inst
+      measureTemplate:
+        size: '5'
+        type: circle
+      name: Throw on non-undead
+      range:
+        maxIncrements: 5
+        units: ft
+        value: '10'
+      sort: 100000
+      target:
+        value: Non-undead creature
+      touch: true
+    KnPhFRD4k5wpS8A7:
+      _id: KnPhFRD4k5wpS8A7
       ability:
         attack: dex
         critMult: 2
@@ -36,36 +67,9 @@ system:
         dc: '15'
         description: Reflex negates continuous damage
         type: ref
+      sort: 0
       target:
         value: Undead creature
-      touch: true
-    - _id: EBsqWph0Ic7SbAhY
-      ability:
-        attack: dex
-        critMult: 2
-        critRange: 20
-      actionType: twak
-      activation:
-        type: attack
-        unchained:
-          type: attack
-      damage:
-        parts:
-          - formula: 1d6
-            types:
-              - acid
-      duration:
-        units: inst
-      measureTemplate:
-        size: '5'
-        type: circle
-      name: Throw on non-undead
-      range:
-        maxIncrements: 5
-        units: ft
-        value: '10'
-      target:
-        value: Non-undead creature
       touch: true
   baseTypes:
     - Bone Burn

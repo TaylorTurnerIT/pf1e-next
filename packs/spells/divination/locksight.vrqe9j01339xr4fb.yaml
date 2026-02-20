@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Locksight
 system:
   actions:
-    - _id: nesigkjpyivjs00q
+    nesigkjpyivjs00q:
+      _id: nesigkjpyivjs00q
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: one creature
   components:

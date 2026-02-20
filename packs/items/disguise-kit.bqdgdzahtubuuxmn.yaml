@@ -6,12 +6,14 @@ img: icons/containers/chest/chest-simple-box-red.webp
 name: Disguise Kit
 system:
   actions:
-    - _id: 6zxCRWirpVuB2cr7
+    6zxCRWirpVuB2cr7:
+      _id: 6zxCRWirpVuB2cr7
       activation:
         type: nonaction
         unchained:
           type: nonaction
       name: Use
+      sort: 0
   changes:
     - _id: cl9ar24j
       formula: '2'

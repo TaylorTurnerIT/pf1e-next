@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Skin Tag
 system:
   actions:
-    - _id: cz2jqahneiekhoib
+    cz2jqahneiekhoib:
+      _id: cz2jqahneiekhoib
       actionType: spellsave
       activation:
         type: minute
@@ -23,6 +24,7 @@ system:
       save:
         description: none (object), Fortitude negates; see text
         type: fort
+      sort: 0
       target:
         value: 1 beverage or piece of food touched
   components:

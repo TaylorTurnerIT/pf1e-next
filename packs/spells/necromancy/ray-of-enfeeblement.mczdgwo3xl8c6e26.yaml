@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Ray of Enfeeblement
 system:
   actions:
-    - _id: iirucput5rdch92z
+    iirucput5rdch92z:
+      _id: iirucput5rdch92z
       ability:
         attack: dex
         critMult: 2
@@ -31,6 +32,7 @@ system:
       save:
         description: Fortitude half
         type: fort
+      sort: 0
       touch: true
   components:
     somatic: true

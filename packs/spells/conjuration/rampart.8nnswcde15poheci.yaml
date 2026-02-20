@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Rampart
 system:
   actions:
-    - _id: e10c1yt28lmzvilt
+    e10c1yt28lmzvilt:
+      _id: e10c1yt28lmzvilt
       activation:
         type: standard
         unchained:
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: medium
+      sort: 0
   components:
     material: true
     somatic: true

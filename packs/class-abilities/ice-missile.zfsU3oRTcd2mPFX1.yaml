@@ -7,7 +7,8 @@ name: Ice Missile
 system:
   abilityType: su
   actions:
-    - _id: f00t5t9zr0wv5yd5
+    f00t5t9zr0wv5yd5:
+      _id: f00t5t9zr0wv5yd5
       ability:
         attack: dex
         critMult: 2
@@ -33,6 +34,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Fortitude negates staggered condition
         type: fort
+      sort: 0
       target:
         value: one creature
       touch: true

@@ -7,7 +7,8 @@ name: Rebuke Death
 system:
   abilityType: sp
   actions:
-    - _id: mo2m6jucoq4xz3uh
+    mo2m6jucoq4xz3uh:
+      _id: mo2m6jucoq4xz3uh
       actionType: heal
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: creature touched
       touch: true

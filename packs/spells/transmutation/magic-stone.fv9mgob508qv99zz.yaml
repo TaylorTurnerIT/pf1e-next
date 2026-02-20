@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Magic Stone
 system:
   actions:
-    - _id: g1zbzfyolbwl5kwj
+    g1zbzfyolbwl5kwj:
+      _id: g1zbzfyolbwl5kwj
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates (object)
         harmless: true
         type: will
+      sort: 0
       target:
         value: up to three pebbles touched
   components:

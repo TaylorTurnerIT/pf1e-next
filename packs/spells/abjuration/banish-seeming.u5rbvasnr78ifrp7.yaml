@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Banish Seeming
 system:
   actions:
-    - _id: j6so8y848n9ie03j
+    j6so8y848n9ie03j:
+      _id: j6so8y848n9ie03j
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: one creature or object
   components:

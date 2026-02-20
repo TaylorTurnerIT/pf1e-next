@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/kobold-tail-attachment.png
 name: Kobold Tail Attachment (Sweeper)
 system:
   actions:
-    - _id: 0t4mr9fkgkqp8z9e
+    0t4mr9fkgkqp8z9e:
+      _id: 0t4mr9fkgkqp8z9e
       ability:
         attack: _default
         critMult: 2
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Kobold Tail Attachment (Sweeper)
     - Kobold Tail Attachment

@@ -7,25 +7,8 @@ img: icons/magic/life/cross-explosion-burst-green.webp
 name: Nanite hypogun (green)
 system:
   actions:
-    - _id: z6uymdest2heekfb
-      actionType: heal
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      damage:
-        parts:
-          - formula: 5d8+9
-      duration:
-        units: inst
-      name: Primary Effect
-      range:
-        units: touch
-      target:
-        value: one living creature
-      touch: true
-    - _id: Ef9EISD9EmOfZRyv
+    Ef9EISD9EmOfZRyv:
+      _id: Ef9EISD9EmOfZRyv
       actionType: heal
       activation:
         type: standard
@@ -60,11 +43,32 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 100000
       target:
         value: one living creature
       touch: true
       uses:
         cost: '5'
+    z6uymdest2heekfb:
+      _id: z6uymdest2heekfb
+      actionType: heal
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      damage:
+        parts:
+          - formula: 5d8+9
+      duration:
+        units: inst
+      name: Primary Effect
+      range:
+        units: touch
+      sort: 0
+      target:
+        value: one living creature
+      touch: true
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>

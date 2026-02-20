@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Arbitrament
 system:
   actions:
-    - _id: yhfma9apkrb86kid
+    yhfma9apkrb86kid:
+      _id: yhfma9apkrb86kid
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will partial, see text
         type: will
+      sort: 0
       target:
         value: non-neutral creatures in a 40-ft.-radius spread centered on you
   components:

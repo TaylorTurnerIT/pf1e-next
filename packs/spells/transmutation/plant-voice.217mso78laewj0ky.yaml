@@ -7,7 +7,8 @@ img: icons/magic/nature/elemental-plant-humanoid.webp
 name: Plant Voice
 system:
   actions:
-    - _id: s2zcohyoxo3gzxay
+    s2zcohyoxo3gzxay:
+      _id: s2zcohyoxo3gzxay
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: one plant creature
   components:

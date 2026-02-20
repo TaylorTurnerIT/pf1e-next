@@ -7,7 +7,8 @@ img: icons/weapons/guns/gun-pistol-flintlock-metal.webp
 name: Radium Pistol
 system:
   actions:
-    - _id: fver7srdpghp81yk
+    fver7srdpghp81yk:
+      _id: fver7srdpghp81yk
       ability:
         attack: _default
         critMult: 4
@@ -32,6 +33,7 @@ system:
         maxIncrements: 20
         units: ft
         value: '30'
+      sort: 0
   ammo:
     capacity: 6
     misfire: 1

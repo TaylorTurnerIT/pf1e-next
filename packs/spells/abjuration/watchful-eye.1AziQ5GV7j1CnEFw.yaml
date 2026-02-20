@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Watchful Eye
 system:
   actions:
-    - _id: PLlcpnkCOne15JCn
+    PLlcpnkCOne15JCn:
+      _id: PLlcpnkCOne15JCn
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: one creature
   components:

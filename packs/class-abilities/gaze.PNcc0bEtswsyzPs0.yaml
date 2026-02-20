@@ -7,7 +7,8 @@ name: Gaze
 system:
   abilityType: su
   actions:
-    - _id: wz7bm6a9a9rluyyw
+    wz7bm6a9a9rluyyw:
+      _id: wz7bm6a9a9rluyyw
       actionType: save
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.con.mod
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: one creature
   associations:

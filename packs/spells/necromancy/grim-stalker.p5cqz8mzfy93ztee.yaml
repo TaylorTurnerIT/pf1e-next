@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Grim Stalker
 system:
   actions:
-    - _id: f0yrn5jlclsuuzce
+    f0yrn5jlclsuuzce:
+      _id: f0yrn5jlclsuuzce
       actionType: spellsave
       activation:
         type: minute
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates (object); see text
         type: will
+      sort: 0
       target:
         value: one object touched
   components:

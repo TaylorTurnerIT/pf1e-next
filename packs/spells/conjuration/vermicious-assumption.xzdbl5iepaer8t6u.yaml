@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Vermicious Assumption
 system:
   actions:
-    - _id: 2rwa9ljvbyo4u51g
+    2rwa9ljvbyo4u51g:
+      _id: 2rwa9ljvbyo4u51g
       activation:
         cost: 10
         type: minute
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: one Medium humanoid corpse
   components:

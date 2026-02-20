@@ -7,7 +7,8 @@ img: icons/commodities/metal/ingot-hammered-silver.webp
 name: Heart of the Metal
 system:
   actions:
-    - _id: elqvzeqxremz6kjw
+    elqvzeqxremz6kjw:
+      _id: elqvzeqxremz6kjw
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
       target:
         value: one weapon per level
   components:

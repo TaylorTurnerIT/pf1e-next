@@ -7,7 +7,8 @@ img: icons/equipment/hand/gauntlet-armored-red-gold.webp
 name: Gauntlet of Rust
 system:
   actions:
-    - _id: eeT0fDz0TPIDHDj6
+    eeT0fDz0TPIDHDj6:
+      _id: eeT0fDz0TPIDHDj6
       ability:
         attack: str
         critMult: 2
@@ -40,6 +41,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: >-
           One nonmagical ferrous object (or the volume of the object within 3

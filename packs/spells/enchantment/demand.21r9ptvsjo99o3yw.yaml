@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Demand
 system:
   actions:
-    - _id: co5fhjdqeqdy6tpo
+    co5fhjdqeqdy6tpo:
+      _id: co5fhjdqeqdy6tpo
       actionType: spellsave
       activation:
         cost: 10
@@ -24,10 +25,9 @@ system:
       save:
         description: Will partial
         type: will
+      sort: 0
       target:
         value: one creature
-      targets:
-        limit: '1'
   components:
     divineFocus: 2
     material: true

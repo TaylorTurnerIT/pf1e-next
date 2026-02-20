@@ -7,7 +7,8 @@ img: icons/commodities/treasure/statue-bust-stone-grey.webp
 name: Dwarven Veil
 system:
   actions:
-    - _id: ih9yvfv8489ra35d
+    ih9yvfv8489ra35d:
+      _id: ih9yvfv8489ra35d
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: one creature
   components:

@@ -7,7 +7,8 @@ name: Assumed Form (Whimsy)
 system:
   abilityType: sp
   actions:
-    - _id: BfSXl5okZn5a0fHj
+    BfSXl5okZn5a0fHj:
+      _id: BfSXl5okZn5a0fHj
       activation:
         type: standard
         unchained:
@@ -32,9 +33,11 @@ system:
       name: Disguise Self
       range:
         units: personal
+      sort: 0
       target:
         value: you
-    - _id: vXVkVQzjEQmEFn1V
+    vXVkVQzjEQmEFn1V:
+      _id: vXVkVQzjEQmEFn1V
       activation:
         type: standard
         unchained:
@@ -56,6 +59,7 @@ system:
       name: Alter Self
       range:
         units: personal
+      sort: 100000
       target:
         value: you
   associations:

@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/planson.png
 name: Planson
 system:
   actions:
-    - _id: n29wdx49bmgewkrg
+    n29wdx49bmgewkrg:
+      _id: n29wdx49bmgewkrg
       ability:
         attack: _default
         critMult: 2
@@ -32,6 +33,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Planson
   description:

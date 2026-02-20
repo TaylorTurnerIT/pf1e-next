@@ -7,7 +7,8 @@ img: icons/magic/death/skull-humanoid-white-red.webp
 name: Animate Dead
 system:
   actions:
-    - _id: 8rebtq3jtyemdpbk
+    8rebtq3jtyemdpbk:
+      _id: 8rebtq3jtyemdpbk
       activation:
         type: standard
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: one or more corpses touched
   components:

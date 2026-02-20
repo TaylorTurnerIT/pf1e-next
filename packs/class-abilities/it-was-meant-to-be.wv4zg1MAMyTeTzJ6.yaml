@@ -7,12 +7,14 @@ name: It was Meant to Be
 system:
   abilityType: su
   actions:
-    - _id: qek7q22v9nqhgnof
+    qek7q22v9nqhgnof:
+      _id: qek7q22v9nqhgnof
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
   associations:
     classes:
       - Sorcerer

@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Decompose Corpse
 system:
   actions:
-    - _id: 70mn87jgmjqjbqic
+    70mn87jgmjqjbqic:
+      _id: 70mn87jgmjqjbqic
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Fortitude negates (object)
         type: fort
+      sort: 0
       target:
         value: one corpse or corporeal undead
   components:

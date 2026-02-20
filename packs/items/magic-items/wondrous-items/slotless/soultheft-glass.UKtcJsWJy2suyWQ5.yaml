@@ -7,7 +7,8 @@ img: icons/commodities/treasure/token-brass-round.webp
 name: Soultheft Glass
 system:
   actions:
-    - _id: lX1HfmmLcImJzqPs
+    lX1HfmmLcImJzqPs:
+      _id: lX1HfmmLcImJzqPs
       actionType: save
       activation:
         type: nonaction
@@ -18,6 +19,7 @@ system:
         dc: '16'
         description: Fortitude negates
         type: fort
+      sort: 0
   aura:
     school: nec
   cl: 9

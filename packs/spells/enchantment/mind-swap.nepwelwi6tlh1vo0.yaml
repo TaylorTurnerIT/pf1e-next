@@ -7,7 +7,8 @@ img: icons/magic/control/energy-stream-link-spiral-blue.webp
 name: Mind Swap
 system:
   actions:
-    - _id: zryy95a0ywt8s0xw
+    zryy95a0ywt8s0xw:
+      _id: zryy95a0ywt8s0xw
       actionType: spellsave
       activation:
         type: round
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

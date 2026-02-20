@@ -7,7 +7,8 @@ name: Cyclone
 system:
   abilityType: su
   actions:
-    - _id: vBqrfp5ICSOujYqJ
+    vBqrfp5ICSOujYqJ:
+      _id: vBqrfp5ICSOujYqJ
       activation:
         type: standard
         unchained:
@@ -21,6 +22,7 @@ system:
         size: '10'
         type: circle
       name: Use
+      sort: 0
   associations:
     classes:
       - Wizard

@@ -7,7 +7,8 @@ img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Aura of Cannibalism
 system:
   actions:
-    - _id: q87bvpqlivqllwxh
+    q87bvpqlivqllwxh:
+      _id: q87bvpqlivqllwxh
       actionType: spellsave
       activation:
         type: standard
@@ -32,6 +33,7 @@ system:
       save:
         description: Fortitude negates
         type: fort
+      sort: 0
   components:
     material: true
     somatic: true

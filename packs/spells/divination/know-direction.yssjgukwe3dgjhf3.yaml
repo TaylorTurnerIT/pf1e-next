@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Know Direction
 system:
   actions:
-    - _id: e5ynul5c4wlo5eeg
+    e5ynul5c4wlo5eeg:
+      _id: e5ynul5c4wlo5eeg
       activation:
         type: standard
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

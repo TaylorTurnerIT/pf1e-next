@@ -7,21 +7,8 @@ name: Prophecy
 system:
   abilityType: su
   actions:
-    - _id: lha4fwkxaict98i2
-      activation:
-        cost: 10
-        type: minute
-        unchained:
-          cost: 10
-          type: minute
-      duration:
-        units: inst
-      name: Use Materials
-      range:
-        units: personal
-      target:
-        value: self
-    - _id: 5PUsrrJNs0nmvayl
+    5PUsrrJNs0nmvayl:
+      _id: 5PUsrrJNs0nmvayl
       activation:
         cost: 10
         type: minute
@@ -33,6 +20,23 @@ system:
       name: Forgo Materials
       range:
         units: personal
+      sort: 100000
+      target:
+        value: self
+    lha4fwkxaict98i2:
+      _id: lha4fwkxaict98i2
+      activation:
+        cost: 10
+        type: minute
+        unchained:
+          cost: 10
+          type: minute
+      duration:
+        units: inst
+      name: Use Materials
+      range:
+        units: personal
+      sort: 0
       target:
         value: self
   associations:

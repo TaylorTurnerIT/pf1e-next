@@ -8,7 +8,8 @@ name: Maelstrom Infusion
 system:
   abilityType: su
   actions:
-    - _id: OeQXIMTwlF2p4yqP
+    OeQXIMTwlF2p4yqP:
+      _id: OeQXIMTwlF2p4yqP
       actionType: save
       activation:
         type: nonaction
@@ -25,6 +26,7 @@ system:
         dc: 10[Base] + 8[Level] + @abilities.con.mod[Con]
         description: Reflex partial
         type: ref
+      sort: 0
       uses:
         cost: '4'
   associations:

@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Oneiric Horror
 system:
   actions:
-    - _id: ha7xil3tsp4kk7z0
+    ha7xil3tsp4kk7z0:
+      _id: ha7xil3tsp4kk7z0
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one living creature
   components:

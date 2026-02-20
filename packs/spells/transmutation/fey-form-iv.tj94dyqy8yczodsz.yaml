@@ -7,7 +7,8 @@ img: icons/creatures/magical/fae-fairy-winged-glowing-green.webp
 name: Fey Form IV
 system:
   actions:
-    - _id: qnxmwnvs4fn3381c
+    qnxmwnvs4fn3381c:
+      _id: qnxmwnvs4fn3381c
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

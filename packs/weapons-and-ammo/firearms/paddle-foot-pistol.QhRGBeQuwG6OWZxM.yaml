@@ -7,7 +7,8 @@ img: icons/weapons/guns/gun-pistol-wood.webp
 name: Paddle-Foot Pistol
 system:
   actions:
-    - _id: ljd4otk2q4sfyy7r
+    ljd4otk2q4sfyy7r:
+      _id: ljd4otk2q4sfyy7r
       ability:
         attack: _default
         critMult: 3
@@ -34,6 +35,7 @@ system:
         maxIncrements: 10
         units: ft
         value: '20'
+      sort: 0
   ammo:
     capacity: 4
     explode: 5

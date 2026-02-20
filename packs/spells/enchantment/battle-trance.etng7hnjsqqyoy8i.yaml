@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Battle Trance
 system:
   actions:
-    - _id: dhribv1j2nefcxfn
+    dhribv1j2nefcxfn:
+      _id: dhribv1j2nefcxfn
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: you
   components:

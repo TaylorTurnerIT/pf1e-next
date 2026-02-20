@@ -7,7 +7,8 @@ name: Crafter's Wrath
 system:
   abilityType: su
   actions:
-    - _id: 21ubt9x7ui7slupo
+    21ubt9x7ui7slupo:
+      _id: 21ubt9x7ui7slupo
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: weapon touched
   associations:

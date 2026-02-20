@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Tar Ball
 system:
   actions:
-    - _id: 9jk6ctgoh0uo7cpn
+    9jk6ctgoh0uo7cpn:
+      _id: 9jk6ctgoh0uo7cpn
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     material: true
     somatic: true

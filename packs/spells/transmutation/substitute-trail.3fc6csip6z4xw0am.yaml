@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Substitute Trail
 system:
   actions:
-    - _id: zh2yylne2ketrxr4
+    zh2yylne2ketrxr4:
+      _id: zh2yylne2ketrxr4
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: unlimited
+      sort: 0
       target:
         value: 1 creature/level; see text
   components:

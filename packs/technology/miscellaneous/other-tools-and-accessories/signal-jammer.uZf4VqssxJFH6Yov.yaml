@@ -7,7 +7,8 @@ img: icons/commodities/tech/antenna-powered-purple.webp
 name: Signal jammer
 system:
   actions:
-    - _id: fj2soa9fxihh2kik
+    fj2soa9fxihh2kik:
+      _id: fj2soa9fxihh2kik
       activation:
         type: move
         unchained:
@@ -20,6 +21,7 @@ system:
         size: '60'
         type: circle
       name: Use
+      sort: 0
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>

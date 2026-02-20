@@ -7,20 +7,8 @@ name: Wings of Darkness
 system:
   abilityType: su
   actions:
-    - _id: vaot51wyy0mmy7eu
-      activation:
-        type: swift
-        unchained:
-          type: action
-      duration:
-        units: minute
-        value: '1'
-      name: Use
-      range:
-        units: personal
-      target:
-        value: self
-    - _id: TC4HPwtCzHouJrNT
+    TC4HPwtCzHouJrNT:
+      _id: TC4HPwtCzHouJrNT
       activation:
         type: swift
         unchained:
@@ -32,10 +20,26 @@ system:
       name: Overland Flight
       range:
         units: personal
+      sort: 100000
       target:
         value: you
       uses:
         cost: '@item.uses.max'
+    vaot51wyy0mmy7eu:
+      _id: vaot51wyy0mmy7eu
+      activation:
+        type: swift
+        unchained:
+          type: action
+      duration:
+        units: minute
+        value: '1'
+      name: Use
+      range:
+        units: personal
+      sort: 0
+      target:
+        value: self
   associations:
     classes:
       - Oracle

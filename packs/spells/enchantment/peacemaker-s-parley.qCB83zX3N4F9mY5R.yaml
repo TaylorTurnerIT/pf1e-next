@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Peacemaker’s Parley
 system:
   actions:
-    - _id: ViNC6KbpJ4yAIFmt
+    ViNC6KbpJ4yAIFmt:
+      _id: ViNC6KbpJ4yAIFmt
       actionType: spellsave
       activation:
         type: swift
@@ -26,6 +27,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
   components:
     somatic: true
     verbal: true

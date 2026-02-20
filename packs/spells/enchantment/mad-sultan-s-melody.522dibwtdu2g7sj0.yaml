@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Mad Sultan's Melody
 system:
   actions:
-    - _id: jjt4uc26asi0ii7x
+    jjt4uc26asi0ii7x:
+      _id: jjt4uc26asi0ii7x
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: >-
           one creature/2 levels, no two of which may be more than 30 ft. apart

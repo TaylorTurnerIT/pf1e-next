@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Miserable Pity
 system:
   actions:
-    - _id: wpgzhgoeeamqv5rl
+    wpgzhgoeeamqv5rl:
+      _id: wpgzhgoeeamqv5rl
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates (see text)
         type: will
+      sort: 0
       target:
         value: creature touched
   components:

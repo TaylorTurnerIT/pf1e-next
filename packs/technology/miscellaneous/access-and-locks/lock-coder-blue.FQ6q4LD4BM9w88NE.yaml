@@ -7,12 +7,14 @@ img: systems/pf1/icons/items/inventory/lock.jpg
 name: Lock coder (blue)
 system:
   actions:
-    - _id: 0y80pcgpvyfmrh5e
+    0y80pcgpvyfmrh5e:
+      _id: 0y80pcgpvyfmrh5e
       activation:
         type: move
         unchained:
           type: action
       name: Use
+      sort: 0
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>

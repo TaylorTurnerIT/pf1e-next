@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-glow-angry-teal.webp
 name: Detect Magic, Greater
 system:
   actions:
-    - _id: 7zlc0sy6f4s2hj5u
+    7zlc0sy6f4s2hj5u:
+      _id: 7zlc0sy6f4s2hj5u
       activation:
         type: standard
         unchained:
@@ -30,6 +31,7 @@ system:
       range:
         units: ft
         value: '60'
+      sort: 0
   components:
     somatic: true
     verbal: true

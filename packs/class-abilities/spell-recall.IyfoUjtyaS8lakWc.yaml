@@ -7,12 +7,14 @@ name: Spell Recall
 system:
   abilityType: su
   actions:
-    - _id: w3hcv689uverlzsn
+    w3hcv689uverlzsn:
+      _id: w3hcv689uverlzsn
       activation:
         type: swift
         unchained:
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Magus

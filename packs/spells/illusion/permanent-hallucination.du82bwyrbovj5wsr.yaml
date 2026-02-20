@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Permanent Hallucination
 system:
   actions:
-    - _id: vksahktalaszxd5z
+    vksahktalaszxd5z:
+      _id: vksahktalaszxd5z
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will disbelief
         type: will
+      sort: 0
       target:
         value: one creature
   components:

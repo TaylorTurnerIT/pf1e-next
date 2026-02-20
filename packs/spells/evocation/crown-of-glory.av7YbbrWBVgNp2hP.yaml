@@ -7,7 +7,8 @@ img: icons/equipment/head/crown-gold-blue.webp
 name: Crown of Glory
 system:
   actions:
-    - _id: 72jroi8fd1cs992r
+    72jroi8fd1cs992r:
+      _id: 72jroi8fd1cs992r
       actionType: spellsave
       activation:
         type: full
@@ -31,6 +32,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
   components:
     divineFocus: 2
     material: true

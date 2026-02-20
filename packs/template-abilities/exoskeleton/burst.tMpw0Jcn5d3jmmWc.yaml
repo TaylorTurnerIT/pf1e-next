@@ -8,7 +8,8 @@ name: Burst
 system:
   abilityType: ex
   actions:
-    - _id: Pd5mNXJwYlx8G8v1
+    Pd5mNXJwYlx8G8v1:
+      _id: Pd5mNXJwYlx8G8v1
       actionType: save
       activation:
         type: nonaction
@@ -25,6 +26,7 @@ system:
         dc: 10 + floor(@attributes.hd.total / 2) + @abilities.cha.mod
         description: Fortitude negates
         type: fort
+      sort: 0
       target:
         value: any creature adjacent
   description:

@@ -7,12 +7,14 @@ img: icons/tools/navigation/spyglass-telescope-brass.webp
 name: Telescope (×50)
 system:
   actions:
-    - _id: C1aSzkhSkRUbDntS
+    C1aSzkhSkRUbDntS:
+      _id: C1aSzkhSkRUbDntS
       activation:
         type: minute
         unchained:
           type: minute
       name: Assemble, disassemble or move significantly
+      sort: 0
   contextNotes:
     s0KCBfcL6LY9zGQC:
       target: skill.per

@@ -7,7 +7,8 @@ name: More for Me
 system:
   abilityType: su
   actions:
-    - _id: t4cf4jp2fmrzb541
+    t4cf4jp2fmrzb541:
+      _id: t4cf4jp2fmrzb541
       activation:
         type: immediate
         unchained:
@@ -17,6 +18,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

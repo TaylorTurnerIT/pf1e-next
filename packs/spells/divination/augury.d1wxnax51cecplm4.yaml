@@ -7,7 +7,8 @@ img: icons/magic/perception/orb-crystal-ball-scrying-blue.webp
 name: Augury
 system:
   actions:
-    - _id: iuf4kmdfc0g7jegl
+    iuf4kmdfc0g7jegl:
+      _id: iuf4kmdfc0g7jegl
       activation:
         type: minute
         unchained:
@@ -17,6 +18,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

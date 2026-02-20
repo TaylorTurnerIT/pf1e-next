@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Share Shape
 system:
   actions:
-    - _id: 0dy4tlw6ejyef1t5
+    0dy4tlw6ejyef1t5:
+      _id: 0dy4tlw6ejyef1t5
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

@@ -7,12 +7,14 @@ name: Acrobatic Master
 system:
   abilityType: su
   actions:
-    - _id: hoh02uk1x7g5tovr
+    hoh02uk1x7g5tovr:
+      _id: hoh02uk1x7g5tovr
       activation:
         type: swift
         unchained:
           type: action
       name: Use
+      sort: 0
   associations:
     classes:
       - Ninja

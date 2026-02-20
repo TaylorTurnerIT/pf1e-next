@@ -8,7 +8,8 @@ name: Unnerving Infusion
 system:
   abilityType: su
   actions:
-    - _id: wc53x5ssuvih3acv
+    wc53x5ssuvih3acv:
+      _id: wc53x5ssuvih3acv
       actionType: save
       activation:
         type: nonaction
@@ -19,6 +20,7 @@ system:
         dc: 10[Base] + 3[Level] + @abilities.con.mod[Con]
         description: Will negates
         type: will
+      sort: 0
       uses:
         cost: '2'
   associations:

@@ -7,7 +7,8 @@ img: icons/sundries/misc/bird-house.webp
 name: Emergency shelter
 system:
   actions:
-    - _id: qcvtnyt48on10uni
+    qcvtnyt48on10uni:
+      _id: qcvtnyt48on10uni
       activation:
         type: standard
         unchained:
@@ -17,6 +18,7 @@ system:
         units: hour
         value: '1'
       name: Use
+      sort: 0
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>

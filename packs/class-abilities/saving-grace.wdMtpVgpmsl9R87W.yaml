@@ -7,7 +7,8 @@ name: Saving Grace
 system:
   abilityType: ex
   actions:
-    - _id: jafzi4n3b7qdca3l
+    jafzi4n3b7qdca3l:
+      _id: jafzi4n3b7qdca3l
       activation:
         type: free
         unchained:
@@ -15,6 +16,7 @@ system:
       ammo:
         type: none
       name: Use
+      sort: 0
   associations:
     classes:
       - Cavalier

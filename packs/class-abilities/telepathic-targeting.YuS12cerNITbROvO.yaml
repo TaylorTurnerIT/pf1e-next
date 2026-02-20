@@ -7,12 +7,14 @@ name: Telepathic Targeting
 system:
   abilityType: su
   actions:
-    - _id: z2f7c2g81abrlq6h
+    z2f7c2g81abrlq6h:
+      _id: z2f7c2g81abrlq6h
       activation:
         type: free
         unchained:
           type: free
       name: Use
+      sort: 0
       uses:
         cost: '2'
   associations:

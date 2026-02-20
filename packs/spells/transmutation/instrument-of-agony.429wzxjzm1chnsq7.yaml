@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Instrument of Agony
 system:
   actions:
-    - _id: cem8vlwgji7vho68
+    cem8vlwgji7vho68:
+      _id: cem8vlwgji7vho68
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates (object), see text
         harmless: true
         type: will
+      sort: 0
       target:
         value: weapon touched
   components:

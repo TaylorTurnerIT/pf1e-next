@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Terrain Bond
 system:
   actions:
-    - _id: qwmfe7lcw8wxcrov
+    qwmfe7lcw8wxcrov:
+      _id: qwmfe7lcw8wxcrov
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

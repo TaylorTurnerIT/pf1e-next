@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Calistria's Guardian Wasps
 system:
   actions:
-    - _id: bq7um8ziymvf54wi
+    bq7um8ziymvf54wi:
+      _id: bq7um8ziymvf54wi
       activation:
         cost: 10
         type: minute
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     material: true
     somatic: true

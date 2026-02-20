@@ -6,7 +6,8 @@ img: systems/pf1/icons/skills/violet_02.jpg
 name: Swamp's Grasp
 system:
   actions:
-    - _id: jctfhb1ldtkwoxwd
+    jctfhb1ldtkwoxwd:
+      _id: jctfhb1ldtkwoxwd
       activation:
         type: standard
         unchained:
@@ -22,6 +23,7 @@ system:
       range:
         units: ft
         value: '90'
+      sort: 0
       target:
         value: 10-ft. square area per level
   associations:

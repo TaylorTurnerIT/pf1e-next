@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Righteous Vigor
 system:
   actions:
-    - _id: a74hbpouwndb3kdo
+    a74hbpouwndb3kdo:
+      _id: a74hbpouwndb3kdo
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: creature touched
   components:

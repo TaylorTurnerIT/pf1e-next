@@ -7,7 +7,8 @@ img: icons/magic/air/air-smoke-casting.webp
 name: Calm Air
 system:
   actions:
-    - _id: qjzn5k6o5xqgoonl
+    qjzn5k6o5xqgoonl:
+      _id: qjzn5k6o5xqgoonl
       actionType: spellsave
       activation:
         type: standard
@@ -27,6 +28,7 @@ system:
         units: long
       save:
         description: none (object)
+      sort: 0
   components:
     somatic: true
     verbal: true

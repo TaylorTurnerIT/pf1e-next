@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Ectoplasmic Eruption
 system:
   actions:
-    - _id: 1hs8skhwxkgiov8n
+    1hs8skhwxkgiov8n:
+      _id: 1hs8skhwxkgiov8n
       actionType: spellsave
       activation:
         type: standard
@@ -27,6 +28,7 @@ system:
       save:
         description: Reflex half and Will partial; see text
         type: ref
+      sort: 0
   components:
     somatic: true
     verbal: true

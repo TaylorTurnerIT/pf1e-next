@@ -7,7 +7,8 @@ name: Lightning Lord
 system:
   abilityType: sp
   actions:
-    - _id: te1mt54jg5xchnjc
+    te1mt54jg5xchnjc:
+      _id: te1mt54jg5xchnjc
       activation:
         type: standard
         unchained:
@@ -22,6 +23,7 @@ system:
       range:
         units: ft
         value: 100 + (10 * @class.level)
+      sort: 0
       target:
         value: one or more creatures
   associations:

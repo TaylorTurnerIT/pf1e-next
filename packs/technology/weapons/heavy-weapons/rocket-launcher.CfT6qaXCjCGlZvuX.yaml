@@ -7,7 +7,8 @@ img: icons/skills/ranged/cannon-barrel-firing-orange.webp
 name: Rocket launcher
 system:
   actions:
-    - _id: dp7pc3kltyfrt83j
+    dp7pc3kltyfrt83j:
+      _id: dp7pc3kltyfrt83j
       ability:
         attack: _default
         critMult: 2
@@ -41,6 +42,7 @@ system:
         dc: '15'
         description: Reflex halves
         type: ref
+      sort: 0
       touch: true
   baseTypes:
     - Rocket launcher

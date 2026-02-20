@@ -7,12 +7,14 @@ img: icons/containers/chest/chest-wooden-tied-white.webp
 name: Quantum box
 system:
   actions:
-    - _id: 4up71x5dcj37sl4a
+    4up71x5dcj37sl4a:
+      _id: 4up71x5dcj37sl4a
       activation:
         type: move
         unchained:
           type: action
       name: Use
+      sort: 0
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>

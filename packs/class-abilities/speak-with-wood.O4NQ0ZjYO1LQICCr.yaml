@@ -7,7 +7,8 @@ name: Speak with Wood
 system:
   abilityType: sp
   actions:
-    - _id: 2o0qwq3k6ny2vdxx
+    2o0qwq3k6ny2vdxx:
+      _id: 2o0qwq3k6ny2vdxx
       activation:
         type: minute
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
   associations:
     classes:
       - Oracle

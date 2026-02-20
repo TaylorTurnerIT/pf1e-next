@@ -7,7 +7,29 @@ img: icons/magic/acid/dissolve-bone-white.webp
 name: Acid Pit
 system:
   actions:
-    - _id: r7jp3ub5muqvhw25
+    qs9wLFVYKgbsJ7lx:
+      _id: qs9wLFVYKgbsJ7lx
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      damage:
+        parts:
+          - formula: 2d6
+            types:
+              - acid
+      duration:
+        units: inst
+      name: Continuous Damage
+      save:
+        description: Reflex negates; see text
+        type: ref
+      sort: 100000
+      uses:
+        cost: '0'
+        spellPointCost: '0'
+    r7jp3ub5muqvhw25:
+      _id: r7jp3ub5muqvhw25
       actionType: spellsave
       activation:
         type: standard
@@ -33,25 +55,7 @@ system:
       save:
         description: Reflex negates; see text
         type: ref
-    - _id: qs9wLFVYKgbsJ7lx
-      activation:
-        type: nonaction
-        unchained:
-          type: nonaction
-      damage:
-        parts:
-          - formula: 2d6
-            types:
-              - acid
-      duration:
-        units: inst
-      name: Continuous Damage
-      save:
-        description: Reflex negates; see text
-        type: ref
-      uses:
-        cost: '0'
-        spellPointCost: '0'
+      sort: 0
   components:
     focus: true
     material: true

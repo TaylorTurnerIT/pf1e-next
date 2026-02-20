@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Draconic Malice
 system:
   actions:
-    - _id: 6qgmhk1ndjsbmonu
+    6qgmhk1ndjsbmonu:
+      _id: 6qgmhk1ndjsbmonu
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         description: Will negates
         harmless: true
         type: will
+      sort: 0
       target:
         value: you
   components:

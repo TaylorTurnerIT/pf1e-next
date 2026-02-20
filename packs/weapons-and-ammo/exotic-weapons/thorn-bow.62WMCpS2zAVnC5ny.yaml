@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/thorn-bow.PNG
 name: Thorn Bow
 system:
   actions:
-    - _id: f0phcyfanf9szgng
+    f0phcyfanf9szgng:
+      _id: f0phcyfanf9szgng
       ability:
         attack: _default
         critMult: 3
@@ -34,6 +35,7 @@ system:
         maxIncrements: 10
         units: ft
         value: '40'
+      sort: 0
   ammo:
     type: arrow
   baseTypes:

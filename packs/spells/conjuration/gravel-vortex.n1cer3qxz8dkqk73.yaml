@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Gravel Vortex
 system:
   actions:
-    - _id: ii0u7ig9mftrkdag
+    ii0u7ig9mftrkdag:
+      _id: ii0u7ig9mftrkdag
       activation:
         type: standard
         unchained:
@@ -24,6 +25,7 @@ system:
       name: Use
       range:
         units: long
+      sort: 0
   components:
     material: true
     somatic: true

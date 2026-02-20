@@ -7,7 +7,8 @@ name: Energy Font
 system:
   abilityType: su
   actions:
-    - _id: xulml2dqe7a7xk5j
+    xulml2dqe7a7xk5j:
+      _id: xulml2dqe7a7xk5j
       actionType: heal
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: 30-ft. radius burst
   associations:

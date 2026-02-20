@@ -7,7 +7,8 @@ name: Frost Ray
 system:
   abilityType: sp
   actions:
-    - _id: ndt1k6zln7g73jbo
+    ndt1k6zln7g73jbo:
+      _id: ndt1k6zln7g73jbo
       ability:
         attack: dex
         critMult: 2
@@ -29,6 +30,7 @@ system:
       range:
         units: spec
         value: '30'
+      sort: 0
       target:
         value: one creature
       touch: true

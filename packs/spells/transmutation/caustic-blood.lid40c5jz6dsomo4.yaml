@@ -7,25 +7,8 @@ img: icons/magic/acid/dissolve-drip-droplet-smoke.webp
 name: Caustic Blood
 system:
   actions:
-    - _id: sh96v42ka8bqycvr
-      actionType: spellsave
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      duration:
-        units: round
-        value: '@cl'
-      name: Use
-      range:
-        units: personal
-      save:
-        description: Reflex half or negates; see text
-        type: ref
-      target:
-        value: you
-    - _id: 3b6svYesOVNBkiX7
+    3b6svYesOVNBkiX7:
+      _id: 3b6svYesOVNBkiX7
       actionType: spellsave
       activation:
         type: nonaction
@@ -46,7 +29,9 @@ system:
       save:
         description: Reflex half
         type: ref
-    - _id: S22iGm8LdCVkw6Vt
+      sort: 100000
+    S22iGm8LdCVkw6Vt:
+      _id: S22iGm8LdCVkw6Vt
       actionType: spellsave
       activation:
         type: nonaction
@@ -63,6 +48,27 @@ system:
       save:
         description: Reflex negates
         type: ref
+      sort: 200000
+    sh96v42ka8bqycvr:
+      _id: sh96v42ka8bqycvr
+      actionType: spellsave
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: round
+        value: '@cl'
+      name: Use
+      range:
+        units: personal
+      save:
+        description: Reflex half or negates; see text
+        type: ref
+      sort: 0
+      target:
+        value: you
   components:
     material: true
     somatic: true

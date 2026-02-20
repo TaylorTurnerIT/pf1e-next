@@ -8,18 +8,22 @@ name: Bleeding Wound (SWA)
 system:
   abilityType: ex
   actions:
-    - _id: 572ZDrCZoybEUc31
+    572ZDrCZoybEUc31:
+      _id: 572ZDrCZoybEUc31
       activation:
         type: free
         unchained:
           type: free
       name: Bleed damage
-    - _id: QlpRjerKqYj5WMhu
+      sort: 0
+    QlpRjerKqYj5WMhu:
+      _id: QlpRjerKqYj5WMhu
       activation:
         type: free
         unchained:
           type: free
       name: Bleed attribute damage
+      sort: 100000
       uses:
         cost: '2'
   associations:

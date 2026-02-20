@@ -8,7 +8,8 @@ name: Foxfire
 system:
   abilityType: sp
   actions:
-    - _id: d69s7AgpFAAN6rz8
+    d69s7AgpFAAN6rz8:
+      _id: d69s7AgpFAAN6rz8
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
           - >-
             SR: [[/r 1d20[Base] + @class.level[Caster Level] +
             @abilities.con.mod[Casting Modifier]]]
+      sort: 0
   associations:
     classes:
       - Kineticist

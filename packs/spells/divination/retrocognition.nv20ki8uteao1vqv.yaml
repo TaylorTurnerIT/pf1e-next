@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-green.webp
 name: Retrocognition
 system:
   actions:
-    - _id: 6rfvx7rx2gigb5fv
+    6rfvx7rx2gigb5fv:
+      _id: 6rfvx7rx2gigb5fv
       activation:
         type: minute
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

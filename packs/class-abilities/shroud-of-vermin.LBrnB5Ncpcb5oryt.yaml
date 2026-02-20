@@ -7,7 +7,8 @@ name: Shroud of Vermin
 system:
   abilityType: su
   actions:
-    - _id: rYAXbL0nknpUWyzW
+    rYAXbL0nknpUWyzW:
+      _id: rYAXbL0nknpUWyzW
       activation:
         type: standard
         unchained:
@@ -18,6 +19,7 @@ system:
       name: Command swarm
       range:
         units: personal
+      sort: 0
       target:
         value: One swarm you are standing in
   associations:

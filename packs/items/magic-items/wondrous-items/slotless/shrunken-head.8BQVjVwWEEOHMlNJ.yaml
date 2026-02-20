@@ -7,12 +7,14 @@ img: icons/magic/death/skull-weapon-staff-glow-pink.webp
 name: Shrunken Head
 system:
   actions:
-    - _id: oy95oONxthiHUkI0
+    oy95oONxthiHUkI0:
+      _id: oy95oONxthiHUkI0
       activation:
         type: immediate
         unchained:
           type: reaction
       name: Use
+      sort: 0
   aura:
     school: nec
   cl: 9

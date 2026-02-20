@@ -7,7 +7,8 @@ img: icons/magic/acid/projectile-needles-salvo-green.webp
 name: Pinecone Bomb
 system:
   actions:
-    - _id: VsN109AYcQMf6KkU
+    VsN109AYcQMf6KkU:
+      _id: VsN109AYcQMf6KkU
       actionType: spellsave
       activation:
         type: standard
@@ -32,6 +33,7 @@ system:
       save:
         description: Reflex half
         type: ref
+      sort: 0
   components:
     material: true
     somatic: true

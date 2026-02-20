@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/potions/unique-3.jpg
 name: Pox Burster
 system:
   actions:
-    - _id: qUXKJ4OLh0n3BPkL
+    qUXKJ4OLh0n3BPkL:
+      _id: qUXKJ4OLh0n3BPkL
       ability:
         attack: dex
         critMult: 2
@@ -37,6 +38,7 @@ system:
         dc: '13'
         description: Fortitude negates
         type: fort
+      sort: 0
       touch: true
   baseTypes:
     - Pox Burster

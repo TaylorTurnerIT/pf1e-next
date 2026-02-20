@@ -7,7 +7,8 @@ name: Fluid Mastery
 system:
   abilityType: su
   actions:
-    - _id: v8e8br8naode4y8c
+    v8e8br8naode4y8c:
+      _id: v8e8br8naode4y8c
       actionType: save
       activation:
         type: standard
@@ -26,6 +27,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.wis.mod
         description: Reflex halves and negates pushback
         type: ref
+      sort: 0
       target:
         value: 15-ft. cone
   associations:

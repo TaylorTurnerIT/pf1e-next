@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Hostile Levitation
 system:
   actions:
-    - _id: njqd4tsxl0g53417
+    njqd4tsxl0g53417:
+      _id: njqd4tsxl0g53417
       actionType: spellsave
       activation:
         type: standard
@@ -23,6 +24,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature
   components:

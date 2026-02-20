@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Web Bolt
 system:
   actions:
-    - _id: usq66tveul51gd9b
+    usq66tveul51gd9b:
+      _id: usq66tveul51gd9b
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Reflex negates; see text
         type: ref
+      sort: 0
   components:
     somatic: true
     verbal: true

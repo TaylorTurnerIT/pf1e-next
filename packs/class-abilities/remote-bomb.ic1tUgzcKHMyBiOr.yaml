@@ -6,7 +6,8 @@ img: icons/weapons/thrown/bomb-detonator.webp
 name: Remote Bomb
 system:
   actions:
-    - _id: DH7BzjyDcxzurIXU
+    DH7BzjyDcxzurIXU:
+      _id: DH7BzjyDcxzurIXU
       activation:
         type: nonaction
         unchained:
@@ -15,9 +16,11 @@ system:
         units: inst
       img: systems/pf1/icons/items/inventory/bomb.jpg
       name: Prepare
+      sort: 0
       uses:
         cost: '2'
-    - _id: yZRauLAT006X1QPd
+    yZRauLAT006X1QPd:
+      _id: yZRauLAT006X1QPd
       ability:
         damage: int
         damageMult: 1
@@ -51,6 +54,7 @@ system:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod
         description: Reflex halves splash damage
         type: ref
+      sort: 100000
       touch: true
       uses:
         cost: '0'

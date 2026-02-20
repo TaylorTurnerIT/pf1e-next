@@ -7,7 +7,8 @@ img: icons/magic/control/control-influence-puppet.webp
 name: Divide Mind
 system:
   actions:
-    - _id: xtv9dc85w5tan1q6
+    xtv9dc85w5tan1q6:
+      _id: xtv9dc85w5tan1q6
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: you
   components:

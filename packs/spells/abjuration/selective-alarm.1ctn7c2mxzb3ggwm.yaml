@@ -7,7 +7,8 @@ img: icons/magic/sonic/bell-alarm-red-purple.webp
 name: Selective Alarm
 system:
   actions:
-    - _id: ffvbixqns4hx61ko
+    ffvbixqns4hx61ko:
+      _id: ffvbixqns4hx61ko
       activation:
         type: standard
         unchained:
@@ -27,6 +28,7 @@ system:
       name: Use
       range:
         units: close
+      sort: 0
   components:
     divineFocus: 3
     focus: true

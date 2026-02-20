@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/bill.PNG
 name: Bill
 system:
   actions:
-    - _id: rx7tr51w27ufcb9l
+    rx7tr51w27ufcb9l:
+      _id: rx7tr51w27ufcb9l
       ability:
         attack: _default
         critMult: 3
@@ -31,6 +32,7 @@ system:
       range:
         units: reach
         value: '0'
+      sort: 0
   baseTypes:
     - Bill
   description:

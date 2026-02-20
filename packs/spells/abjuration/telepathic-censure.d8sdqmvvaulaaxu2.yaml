@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Telepathic Censure
 system:
   actions:
-    - _id: 5vj3i9dktjh245k4
+    5vj3i9dktjh245k4:
+      _id: 5vj3i9dktjh245k4
       actionType: spellsave
       activation:
         type: standard
@@ -24,6 +25,7 @@ system:
       save:
         description: Will negates
         type: will
+      sort: 0
       target:
         value: one creature (see text)
   components:

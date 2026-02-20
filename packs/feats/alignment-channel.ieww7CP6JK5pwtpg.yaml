@@ -6,7 +6,8 @@ img: systems/pf1/icons/feats/alignment-channel.jpg
 name: Alignment Channel
 system:
   actions:
-    - _id: 7sgpni7m2zp0t01f
+    7sgpni7m2zp0t01f:
+      _id: 7sgpni7m2zp0t01f
       actionType: save
       activation:
         type: standard
@@ -32,6 +33,7 @@ system:
         dc: 10 + floor(@classes.cleric.level / 2) + @abilities.cha.mod
         description: Will halves damage
         type: will
+      sort: 0
       target:
         value: Outsiders of chosen alignment subtype
   description:

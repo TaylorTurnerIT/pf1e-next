@@ -7,7 +7,8 @@ img: icons/magic/death/hand-undead-skeleton-fire-green.webp
 name: Finger of Death
 system:
   actions:
-    - _id: 9aqorbzsatuk98m4
+    9aqorbzsatuk98m4:
+      _id: 9aqorbzsatuk98m4
       actionType: spellsave
       activation:
         type: standard
@@ -22,10 +23,9 @@ system:
       save:
         description: Fortitude partial
         type: fort
+      sort: 0
       target:
         value: one creature
-      targets:
-        limit: '1'
   components:
     somatic: true
     verbal: true

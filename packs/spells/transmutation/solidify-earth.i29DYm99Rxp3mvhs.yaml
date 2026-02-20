@@ -7,7 +7,8 @@ img: icons/commodities/stone/paver-brick-brown.webp
 name: Solidify Earth
 system:
   actions:
-    - _id: HitVAerHTvzqhLbM
+    HitVAerHTvzqhLbM:
+      _id: HitVAerHTvzqhLbM
       actionType: spellsave
       activation:
         type: standard
@@ -27,6 +28,7 @@ system:
       save:
         description: Reflex negates (see text)
         type: ref
+      sort: 0
   components:
     divineFocus: 2
     somatic: true

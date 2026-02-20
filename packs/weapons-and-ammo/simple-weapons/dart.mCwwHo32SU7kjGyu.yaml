@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/dart.png
 name: Dart
 system:
   actions:
-    - _id: cql222p9plilqj3l
+    cql222p9plilqj3l:
+      _id: cql222p9plilqj3l
       ability:
         attack: _default
         critMult: 2
@@ -33,6 +34,7 @@ system:
         maxIncrements: 5
         units: ft
         value: '20'
+      sort: 0
   baseTypes:
     - Dart
   description:

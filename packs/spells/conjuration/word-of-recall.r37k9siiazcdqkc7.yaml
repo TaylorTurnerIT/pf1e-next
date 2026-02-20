@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Word of Recall
 system:
   actions:
-    - _id: 6otyh0f2ud7c6mc2
+    6otyh0f2ud7c6mc2:
+      _id: 6otyh0f2ud7c6mc2
       actionType: spellsave
       activation:
         type: standard
@@ -23,10 +24,9 @@ system:
         description: none or Will negates (object)
         harmless: true
         type: will
+      sort: 0
       target:
         value: you and touched objects or other willing creatures
-      targets:
-        limit: 1 + floor(@cl / 3)
   components:
     verbal: true
   description:

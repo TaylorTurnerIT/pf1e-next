@@ -7,7 +7,8 @@ name: Wisdom of the Ancestors
 system:
   abilityType: su
   actions:
-    - _id: h0zze0owvtka9djv
+    h0zze0owvtka9djv:
+      _id: h0zze0owvtka9djv
       activation:
         cost: 10
         type: minute
@@ -19,6 +20,7 @@ system:
       name: Use
       range:
         units: personal
+      sort: 0
       target:
         value: self
   associations:

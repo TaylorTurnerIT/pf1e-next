@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Dancing Darkness
 system:
   actions:
-    - _id: 9l6k8r8jv543cplu
+    9l6k8r8jv543cplu:
+      _id: 9l6k8r8jv543cplu
       activation:
         type: standard
         unchained:
@@ -21,6 +22,7 @@ system:
       name: Use
       range:
         units: medium
+      sort: 0
   components:
     somatic: true
     verbal: true

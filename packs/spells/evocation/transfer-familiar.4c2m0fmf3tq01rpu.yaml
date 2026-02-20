@@ -7,7 +7,8 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Transfer Familiar
 system:
   actions:
-    - _id: thi1h6bc0flfvvee
+    thi1h6bc0flfvvee:
+      _id: thi1h6bc0flfvvee
       activation:
         type: standard
         unchained:
@@ -20,6 +21,7 @@ system:
       name: Use
       range:
         units: touch
+      sort: 0
       target:
         value: your familiar and one willing creature
   components:

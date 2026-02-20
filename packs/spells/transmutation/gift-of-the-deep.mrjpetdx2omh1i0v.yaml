@@ -7,7 +7,8 @@ img: icons/magic/defensive/armor-stone-skin.webp
 name: Gift of the Deep
 system:
   actions:
-    - _id: xqwg3rn5d9ndzc2m
+    xqwg3rn5d9ndzc2m:
+      _id: xqwg3rn5d9ndzc2m
       actionType: spellsave
       activation:
         type: standard
@@ -25,6 +26,7 @@ system:
         description: Fortitude negate
         harmless: true
         type: fort
+      sort: 0
       target:
         value: >-
           one non-mutated sahuagin/level, no two of which can be more than 30

@@ -7,7 +7,8 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Insect Plague
 system:
   actions:
-    - _id: ek8koh3v5tlt3lc2
+    ek8koh3v5tlt3lc2:
+      _id: ek8koh3v5tlt3lc2
       activation:
         type: round
         unchained:
@@ -22,6 +23,7 @@ system:
       name: Use
       range:
         units: long
+      sort: 0
   components:
     divineFocus: 1
     somatic: true

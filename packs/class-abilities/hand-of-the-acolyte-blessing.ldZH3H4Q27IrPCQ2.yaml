@@ -7,7 +7,8 @@ name: Hand of the Acolyte (Blessing)
 system:
   abilityType: su
   actions:
-    - _id: m2j4bjuqu15sji1d
+    m2j4bjuqu15sji1d:
+      _id: m2j4bjuqu15sji1d
       activation:
         type: standard
         unchained:
@@ -19,6 +20,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: one creature
   associations:

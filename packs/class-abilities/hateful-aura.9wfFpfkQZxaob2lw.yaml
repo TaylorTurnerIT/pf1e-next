@@ -7,7 +7,8 @@ name: Hateful Aura
 system:
   abilityType: su
   actions:
-    - _id: ytumzgyil5p0pjkw
+    ytumzgyil5p0pjkw:
+      _id: ytumzgyil5p0pjkw
       activation:
         type: swift
         unchained:
@@ -19,6 +20,7 @@ system:
       range:
         units: ft
         value: '30'
+      sort: 0
       target:
         value: foes within range
   associations:

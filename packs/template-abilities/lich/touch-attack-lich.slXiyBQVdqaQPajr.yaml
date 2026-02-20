@@ -7,7 +7,29 @@ img: icons/magic/death/hand-withered-gray.webp
 name: Touch Attack (Lich)
 system:
   actions:
-    - _id: o1v0GrJxpxdRZX8d
+    aarCy2sysIMDdvAl:
+      _id: aarCy2sysIMDdvAl
+      actionType: heal
+      activation:
+        type: attack
+        unchained:
+          cost: 2
+          type: action
+      damage:
+        parts:
+          - formula: 1d8 + floor(@attributes.hd.total / 2)
+            types:
+              - negative
+      duration:
+        units: inst
+      img: icons/magic/death/undead-skeleton-energy-green.webp
+      name: Heal Undead
+      range:
+        units: touch
+      sort: 100000
+      touch: true
+    o1v0GrJxpxdRZX8d:
+      _id: o1v0GrJxpxdRZX8d
       ability:
         attack: str
         critMult: 2
@@ -31,27 +53,10 @@ system:
           - '@Use[Paralyzing Touch]'
       range:
         units: touch
+      sort: 0
       touch: true
-    - _id: aarCy2sysIMDdvAl
-      actionType: heal
-      activation:
-        type: attack
-        unchained:
-          cost: 2
-          type: action
-      damage:
-        parts:
-          - formula: 1d8 + floor(@attributes.hd.total / 2)
-            types:
-              - negative
-      duration:
-        units: inst
-      img: icons/magic/death/undead-skeleton-energy-green.webp
-      name: Heal Undead
-      range:
-        units: touch
-      touch: true
-    - _id: sN6G2UUMnj1H6Hiv
+    sN6G2UUMnj1H6Hiv:
+      _id: sN6G2UUMnj1H6Hiv
       actionType: heal
       activation:
         type: full
@@ -69,6 +74,7 @@ system:
       name: Heal Self
       range:
         units: personal
+      sort: 200000
       touch: true
   description:
     value: >-

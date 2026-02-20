@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/weapons/axe-gauntlet-dwarven-heavy.png
 name: Dwarven Heavy Axe-Gauntlet
 system:
   actions:
-    - _id: un40vttdgoa2vi0k
+    un40vttdgoa2vi0k:
+      _id: un40vttdgoa2vi0k
       ability:
         attack: _default
         critMult: 3
@@ -31,6 +32,7 @@ system:
       range:
         units: melee
         value: '0'
+      sort: 0
   baseTypes:
     - Dwarven Heavy Axe-Gauntlet
   description:

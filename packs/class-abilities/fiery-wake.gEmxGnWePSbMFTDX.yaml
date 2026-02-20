@@ -7,20 +7,8 @@ name: Fiery Wake
 system:
   abilityType: su
   actions:
-    - _id: rlud2m60vz26a7qc
-      activation:
-        type: swift
-        unchained:
-          type: action
-      duration:
-        units: minute
-        value: '1'
-      name: Use
-      range:
-        units: personal
-      target:
-        value: self
-    - _id: RR63ARCVUEeQfEnm
+    RR63ARCVUEeQfEnm:
+      _id: RR63ARCVUEeQfEnm
       activation:
         type: nonaction
         unchained:
@@ -31,8 +19,24 @@ system:
             types:
               - fire
       name: Damage
+      sort: 100000
       uses:
         cost: '0'
+    rlud2m60vz26a7qc:
+      _id: rlud2m60vz26a7qc
+      activation:
+        type: swift
+        unchained:
+          type: action
+      duration:
+        units: minute
+        value: '1'
+      name: Use
+      range:
+        units: personal
+      sort: 0
+      target:
+        value: self
   associations:
     classes:
       - Warpriest

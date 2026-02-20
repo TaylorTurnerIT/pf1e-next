@@ -7,7 +7,27 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Discordant Blast
 system:
   actions:
-    - _id: a9mrsnfn92c2nymw
+    PPqz2c7JLKv1tbAV:
+      _id: PPqz2c7JLKv1tbAV
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      area: see text
+      duration:
+        units: inst
+      measureTemplate:
+        area: burst
+        size: '10'
+        type: circle
+      name: Radius
+      range:
+        units: ft
+        value: '10'
+      sort: 100000
+    a9mrsnfn92c2nymw:
+      _id: a9mrsnfn92c2nymw
       activation:
         type: standard
         unchained:
@@ -27,23 +47,7 @@ system:
       range:
         units: ft
         value: '10'
-    - _id: PPqz2c7JLKv1tbAV
-      activation:
-        type: standard
-        unchained:
-          cost: 2
-          type: action
-      area: see text
-      duration:
-        units: inst
-      measureTemplate:
-        area: burst
-        size: '10'
-        type: circle
-      name: Radius
-      range:
-        units: ft
-        value: '10'
+      sort: 0
   components:
     somatic: true
     verbal: true

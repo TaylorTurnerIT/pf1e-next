@@ -7,7 +7,8 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Magic Aura
 system:
   actions:
-    - _id: ifk1xah6tvv0lp2x
+    ifk1xah6tvv0lp2x:
+      _id: ifk1xah6tvv0lp2x
       actionType: spellsave
       activation:
         type: standard
@@ -22,6 +23,7 @@ system:
         units: touch
       save:
         description: none; see text
+      sort: 0
       target:
         value: one touched object weighing up to 5 lbs./level
   components:
