@@ -35,7 +35,8 @@ system:
       demoralize all foes within 15 feet who can see him. This ability can be
       used only once per combat.</p>
   scriptCalls:
-    - _id: gef5SBx2
+    4X7CZWtqG1ZQ1rwP:
+      _id: gef5SBx2
       category: postUse
       hidden: false
       img: null

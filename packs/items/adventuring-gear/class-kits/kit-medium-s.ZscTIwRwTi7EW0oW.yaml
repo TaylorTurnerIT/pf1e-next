@@ -206,7 +206,8 @@ system:
         price: 0.01
         quantity: 10
         scriptCalls:
-          - _id: H62XLSB8fS11kyM9
+          PUItn2yFuPalPFvA:
+            _id: H62XLSB8fS11kyM9
             category: use
             hidden: false
             img: icons/svg/dice-target.svg
@@ -218,7 +219,8 @@ system:
 
               fromUuid("Compendium.pf1.macros.Macro.Pa1s9GAbnGhj4z2A")
                 .then(lm => lm.execute({ token, range: 5 }));
-          - _id: 2Ru4FFdAZ4vzHqM2
+          ovQrKos3TYdySUmn:
+            _id: 2Ru4FFdAZ4vzHqM2
             category: use
             hidden: false
             img: icons/svg/dice-target.svg

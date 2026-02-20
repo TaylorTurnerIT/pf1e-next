@@ -32,7 +32,8 @@ system:
       check to demoralize all foes within 30 feet of you who can see your
       attack.</p>
   scriptCalls:
-    - _id: Hik4l9EP
+    rTRuVRqfjNdtRqTT:
+      _id: Hik4l9EP
       category: postUse
       hidden: false
       img: null

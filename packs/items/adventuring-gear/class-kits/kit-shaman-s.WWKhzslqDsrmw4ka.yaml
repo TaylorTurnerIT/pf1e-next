@@ -237,7 +237,8 @@ system:
         price: 0.01
         quantity: 10
         scriptCalls:
-          - _id: X6fUtOgays06HuzF
+          bNudjY24LipyStvI:
+            _id: X6fUtOgays06HuzF
             category: use
             hidden: false
             img: icons/svg/dice-target.svg
@@ -249,7 +250,8 @@ system:
 
               fromUuid("Compendium.pf1.macros.Macro.Pa1s9GAbnGhj4z2A")
                 .then(lm => lm.execute({ token, range: 40 }));
-          - _id: B7q2csNBZkQnLMYQ
+          pPqlDxPdQKMlHQqu:
+            _id: B7q2csNBZkQnLMYQ
             category: use
             hidden: false
             img: icons/svg/dice-target.svg
@@ -443,7 +445,8 @@ system:
         price: 0.01
         quantity: 10
         scriptCalls:
-          - _id: H62XLSB8fS11kyM9
+          s3b89YVEGbK0qMuu:
+            _id: H62XLSB8fS11kyM9
             category: use
             hidden: false
             img: icons/svg/dice-target.svg
@@ -455,7 +458,8 @@ system:
 
               fromUuid("Compendium.pf1.macros.Macro.Pa1s9GAbnGhj4z2A")
                 .then(lm => lm.execute({ token, range: 5 }));
-          - _id: 2Ru4FFdAZ4vzHqM2
+          zlTd0qMMjyP5ByiL:
+            _id: 2Ru4FFdAZ4vzHqM2
             category: use
             hidden: false
             img: icons/svg/dice-target.svg

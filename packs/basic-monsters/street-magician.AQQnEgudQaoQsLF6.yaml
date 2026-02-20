@@ -2391,7 +2391,8 @@ items:
       identified: false
       price: 1500
       scriptCalls:
-        - _id: cB7CaCPoP42XFzOj
+        9bHmy4m4LYxJsvLN:
+          _id: cB7CaCPoP42XFzOj
           category: use
           hidden: false
           img: icons/svg/dice-target.svg

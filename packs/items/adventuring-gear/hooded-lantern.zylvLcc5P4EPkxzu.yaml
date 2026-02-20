@@ -40,18 +40,8 @@ system:
     base: 10
   price: 7
   scriptCalls:
-    - _id: 0IWRRMjQRcllMcG3
-      category: use
-      hidden: false
-      img: icons/svg/dice-target.svg
-      name: Turn on light
-      value: |-
-        if (!token) return;
-        if (action.tag !== "ignite") return;
-
-        fromUuid("Compendium.pf1.macros.Macro.Pa1s9GAbnGhj4z2A")
-          .then(lm => lm.execute({ token, range: 60 }));
-    - _id: zbKfZe8I9eRgJYCF
+    PbSpkgd35q8QDeF6:
+      _id: zbKfZe8I9eRgJYCF
       category: use
       hidden: false
       img: icons/svg/dice-target.svg
@@ -62,6 +52,18 @@ system:
 
         const light = new foundry.data.LightData().toObject();
         token.document.update({ light });
+    oleWUU43uuJlCgK1:
+      _id: 0IWRRMjQRcllMcG3
+      category: use
+      hidden: false
+      img: icons/svg/dice-target.svg
+      name: Turn on light
+      value: |-
+        if (!token) return;
+        if (action.tag !== "ignite") return;
+
+        fromUuid("Compendium.pf1.macros.Macro.Pa1s9GAbnGhj4z2A")
+          .then(lm => lm.execute({ token, range: 60 }));
   sources:
     - id: PZO1110
       pages: 156, 158

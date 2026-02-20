@@ -29,7 +29,8 @@ system:
       miss). If the attack still hits, you cannot use this feat against the same
       opponent for 24 hours.</p>
   scriptCalls:
-    - _id: UkCBJ3Qe
+    zLKfsnLF1aYqKQux:
+      _id: UkCBJ3Qe
       category: postUse
       hidden: false
       img: null

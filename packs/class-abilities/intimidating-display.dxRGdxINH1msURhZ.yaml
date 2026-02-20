@@ -46,7 +46,8 @@ system:
     supplements:
       - uuid: Compendium.pf1.feats.Item.3cq9YbgcMrAXC76j
   scriptCalls:
-    - _id: fBbs8EJq6UZ5oIwK
+    Oa0lPrMEHeiyRgyY:
+      _id: fBbs8EJq6UZ5oIwK
       category: postUse
       hidden: false
       img: icons/svg/dice-target.svg

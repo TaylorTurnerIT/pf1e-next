@@ -19,7 +19,8 @@ system:
     units: minute
     value: '1'
   scriptCalls:
-    - _id: mO7uFOuRwiil5I7i
+    FDeNwX4EozBop0Ul:
+      _id: mO7uFOuRwiil5I7i
       category: toggle
       hidden: false
       img: icons/svg/dice-target.svg

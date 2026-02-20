@@ -29,7 +29,8 @@ system:
       (Pathfinder RPG Core Rulebook 99) as a swift action instead of a standard
       action.</p>
   scriptCalls:
-    - _id: 7dmcW8wI81LeT89T
+    wtjUuRO9coDLJiz1:
+      _id: 7dmcW8wI81LeT89T
       category: postUse
       hidden: false
       img: icons/svg/dice-target.svg

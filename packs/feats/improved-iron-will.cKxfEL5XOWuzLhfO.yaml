@@ -15,7 +15,8 @@ system:
       Will save. You must decide to use this ability before the results are
       revealed. You must take the second roll, even if it is worse.</p>
   scriptCalls:
-    - _id: sP1zwT8P2BFl8Z9O
+    BOGAV9rjQh4deH9a:
+      _id: sP1zwT8P2BFl8Z9O
       category: use
       hidden: false
       img: icons/svg/dice-target.svg

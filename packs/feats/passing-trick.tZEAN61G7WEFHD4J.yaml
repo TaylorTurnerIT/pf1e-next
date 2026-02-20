@@ -37,7 +37,8 @@ system:
       points to attempt a Bluff check as a free action instead of a swift action
       when using this feat.</p>
   scriptCalls:
-    - _id: udFCHsRa
+    uUiGu7HFH9cDF7TQ:
+      _id: udFCHsRa
       category: postUse
       hidden: false
       img: null

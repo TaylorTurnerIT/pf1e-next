@@ -35,7 +35,8 @@ system:
     base: 10
   price: 11250
   scriptCalls:
-    - _id: K937Pth3E6MZKlf9
+    BFkPpK2tAcDNZSfw:
+      _id: K937Pth3E6MZKlf9
       category: use
       hidden: false
       img: null

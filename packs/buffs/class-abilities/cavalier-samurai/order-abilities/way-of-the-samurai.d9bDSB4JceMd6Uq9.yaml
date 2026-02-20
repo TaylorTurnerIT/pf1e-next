@@ -24,7 +24,8 @@ system:
     units: minute
     value: '1'
   scriptCalls:
-    - _id: 9cBU2VU3
+    XBoBakHlUbBscvrq:
+      _id: 9cBU2VU3
       category: use
       hidden: false
       img: null

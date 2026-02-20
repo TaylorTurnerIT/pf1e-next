@@ -35,7 +35,8 @@ system:
     base: 10
   price: 2
   scriptCalls:
-    - _id: s9jObYUxPgbHP1q2
+    KZZ1yYpfQCgrzpCY:
+      _id: s9jObYUxPgbHP1q2
       category: use
       hidden: false
       img: icons/svg/dice-target.svg

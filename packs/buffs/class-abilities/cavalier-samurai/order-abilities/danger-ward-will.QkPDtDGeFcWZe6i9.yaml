@@ -30,7 +30,8 @@ system:
     units: round
     value: '1'
   scriptCalls:
-    - _id: t8Dsuo66
+    qOLEro5oU6e5X1KI:
+      _id: t8Dsuo66
       category: postUse
       hidden: false
       img: null

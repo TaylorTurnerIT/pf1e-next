@@ -15,7 +15,8 @@ system:
       Reflex save. You must decide to use this ability before the results are
       revealed. You must take the second roll, even if it is worse.</p>
   scriptCalls:
-    - _id: GwdUAXxKeFyzfqsO
+    bVosDcWzAYxFngGt:
+      _id: GwdUAXxKeFyzfqsO
       category: use
       hidden: false
       img: icons/svg/dice-target.svg

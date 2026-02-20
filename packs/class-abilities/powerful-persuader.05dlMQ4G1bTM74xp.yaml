@@ -41,7 +41,8 @@ system:
       @UUID[Compendium.pf1.class-abilities.Item.NjMyfBFJ42xbUpwC]{Liberation
       Domain}.</p>
   scriptCalls:
-    - _id: eN7i73KtmvDHb6Y8
+    jGvofq5GLkKlY1Eh:
+      _id: eN7i73KtmvDHb6Y8
       category: postUse
       hidden: false
       img: icons/svg/dice-target.svg

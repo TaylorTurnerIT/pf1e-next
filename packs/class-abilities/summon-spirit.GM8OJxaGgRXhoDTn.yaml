@@ -47,7 +47,8 @@ system:
       service of the witch; the witch can end the agreement as a standard
       action, immediately removing the negative level.</p>
   scriptCalls:
-    - _id: 4gd4mYGD61Urb28B
+    OSsMyZDORK9ynXTz:
+      _id: 4gd4mYGD61Urb28B
       category: use
       hidden: false
       img: icons/svg/dice-target.svg

@@ -56,7 +56,8 @@ system:
       though if the cavalier is pushing any animal as described above, it
       requires a full-round action.</p>
   scriptCalls:
-    - _id: emrgHFil
+    vuGFU9MuALTwWMHU:
+      _id: emrgHFil
       category: postUse
       hidden: false
       img: null

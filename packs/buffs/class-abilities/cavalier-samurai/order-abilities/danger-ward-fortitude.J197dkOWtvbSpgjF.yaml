@@ -30,7 +30,8 @@ system:
     units: minute
     value: '1'
   scriptCalls:
-    - _id: t8Dsuo66
+    ECBwro2RII1DQMxG:
+      _id: t8Dsuo66
       category: postUse
       hidden: false
       img: null

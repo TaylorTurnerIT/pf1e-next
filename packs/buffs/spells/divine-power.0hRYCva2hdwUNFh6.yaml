@@ -36,7 +36,8 @@ system:
     value: '@item.level'
   level: 7
   scriptCalls:
-    - _id: EZhkszFq
+    KsRQulGBG96SPRFl:
+      _id: EZhkszFq
       category: use
       hidden: false
       img: null

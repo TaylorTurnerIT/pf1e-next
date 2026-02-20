@@ -43,18 +43,8 @@ system:
     base: 10
   price: 35
   scriptCalls:
-    - _id: IORRaBi4vFxCGnJN
-      category: use
-      hidden: false
-      img: icons/svg/dice-target.svg
-      name: Turn on light
-      value: |-
-        if (!token) return;
-        if (action.tag !== "ignite") return;
-
-        fromUuid("Compendium.pf1.macros.Macro.Pa1s9GAbnGhj4z2A")
-          .then(lm => lm.execute({ token, dim: 60, bright: 0, angle: 45 }));
-    - _id: vvG5WJlOtFM77t1K
+    QKWlpdRHQ0zNafpb:
+      _id: vvG5WJlOtFM77t1K
       category: use
       hidden: false
       img: icons/svg/dice-target.svg
@@ -66,6 +56,18 @@ system:
         // Lights off as it comes from Foundry default
         const light = new foundry.data.LightData().toObject();
         token.document.update({ light });
+    oAstvrypCVjgGpA4:
+      _id: IORRaBi4vFxCGnJN
+      category: use
+      hidden: false
+      img: icons/svg/dice-target.svg
+      name: Turn on light
+      value: |-
+        if (!token) return;
+        if (action.tag !== "ignite") return;
+
+        fromUuid("Compendium.pf1.macros.Macro.Pa1s9GAbnGhj4z2A")
+          .then(lm => lm.execute({ token, dim: 60, bright: 0, angle: 45 }));
   sources:
     - id: PZO9481
       pages: '12'

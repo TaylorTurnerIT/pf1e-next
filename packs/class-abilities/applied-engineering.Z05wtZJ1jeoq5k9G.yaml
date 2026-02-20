@@ -31,7 +31,8 @@ system:
       to break the object or in place of a Perception check to locate hidden
       doors or compartments in that area.</p>
   scriptCalls:
-    - _id: ee5Lsdlj
+    r1B206hfMxmLOqzi:
+      _id: ee5Lsdlj
       category: postUse
       hidden: false
       img: null

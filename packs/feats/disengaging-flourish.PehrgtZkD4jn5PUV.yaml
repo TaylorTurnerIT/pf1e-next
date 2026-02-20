@@ -34,7 +34,8 @@ system:
       stamina points to make a Disengaging Flourish attempt as a move action
       instead of a standard action.</p>
   scriptCalls:
-    - _id: 58fu8D8E
+    9Rrkbk0tcJRCfvLn:
+      _id: 58fu8D8E
       category: postUse
       hidden: false
       img: null

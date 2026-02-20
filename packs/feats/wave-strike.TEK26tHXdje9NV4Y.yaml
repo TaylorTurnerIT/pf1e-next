@@ -28,7 +28,8 @@ system:
       combat trick only once per combat, though you can use it in addition to
       using the feat on your first turn.</p>
   scriptCalls:
-    - _id: GXhEslJC
+    uwTmoHk4YTmpjk4U:
+      _id: GXhEslJC
       category: postUse
       hidden: false
       img: null

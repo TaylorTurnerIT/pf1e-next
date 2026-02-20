@@ -35,7 +35,8 @@ system:
     base: 10
   price: 1500
   scriptCalls:
-    - _id: fVsC4UU1pk9g41X2
+    xnfDAVH0SCi4wgy6:
+      _id: fVsC4UU1pk9g41X2
       category: use
       hidden: false
       img: null

@@ -61,7 +61,8 @@ system:
       a grapple combat maneuver check or Escape Artist check as a free action to
       escape a grapple, adding the strike’s damage as a bonus on his check.</p>
   scriptCalls:
-    - _id: jRe87J2A
+    2GbZMWRg1Ok1LtIK:
+      _id: jRe87J2A
       category: postUse
       hidden: false
       img: null

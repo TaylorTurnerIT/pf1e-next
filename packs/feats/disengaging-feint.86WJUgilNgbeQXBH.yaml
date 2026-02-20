@@ -33,7 +33,8 @@ system:
       You can spend 5 stamina points to attempt a Disengaging Feint as a move
       action instead of a standard action.</p>
   scriptCalls:
-    - _id: HE9fckug
+    TxYH6tt1uTFdGsIW:
+      _id: HE9fckug
       category: postUse
       hidden: false
       img: null

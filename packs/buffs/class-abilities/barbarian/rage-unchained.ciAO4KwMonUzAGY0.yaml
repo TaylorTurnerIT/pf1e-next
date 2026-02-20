@@ -54,7 +54,8 @@ system:
     value: 2 + @classes.barbarianUnchained.level * 2 + @abilities.con.mod
   level: null
   scriptCalls:
-    - _id: BUBGIP6Ubbuf61l6
+    jZRQrYBS7tICE03d:
+      _id: BUBGIP6Ubbuf61l6
       category: toggle
       hidden: false
       img: icons/svg/dice-target.svg

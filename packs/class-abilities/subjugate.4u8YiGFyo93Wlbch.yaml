@@ -37,7 +37,8 @@ system:
       can attempt an Intimidate check to demoralize all foes within 15 feet who
       can see him. This ability can be used only once per combat.</p>
   scriptCalls:
-    - _id: 3Z1rpHQz
+    Yzv9pmwMwj0Z9WsE:
+      _id: 3Z1rpHQz
       category: postUse
       hidden: false
       img: null

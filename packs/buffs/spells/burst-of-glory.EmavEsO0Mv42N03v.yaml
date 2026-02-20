@@ -27,7 +27,8 @@ system:
     value: '@item.level'
   level: 9
   scriptCalls:
-    - _id: B8k44E2t
+    EY95y1Zhl8zVClJP:
+      _id: B8k44E2t
       category: toggle
       hidden: false
       img: null

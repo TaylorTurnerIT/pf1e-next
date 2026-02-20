@@ -61,7 +61,8 @@ system:
   price: 4500
   proficient: true
   scriptCalls:
-    - _id: GL5za6QGQxEbw81i
+    uuv5xSm4gzzEYDrh:
+      _id: GL5za6QGQxEbw81i
       category: postUse
       hidden: false
       img: icons/svg/dice-target.svg
