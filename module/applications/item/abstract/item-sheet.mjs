@@ -95,7 +95,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       browse: this._onCompendiumBrowser,
       help: this._onHelpBrowser,
       openDocument: this._onOpenDocument,
-      openDocumentRC: { handler: this._onOpenDocument, buttons: [2] }, // right-click
+      openDocumentContext: { handler: this._onOpenDocument, buttons: [2] }, // right-click
     },
   };
 

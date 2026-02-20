@@ -31,7 +31,7 @@
           {{#each items}}
           <tr class="links-item{{#if broken}} broken-link{{/if}}" data-uuid="{{uuid}}" data-index="{{@index}}">
             {{!-- Link name and image --}}
-            <td class="item-name draggable" data-action="openDocumentRC">
+            <td class="item-name draggable" data-action="openDocumentContext">
               <img src="{{img}}" width="24" height="24">
               <span class="name">
                 {{#if name}}{{name}}{{else}}{{uuid}}{{/if}}

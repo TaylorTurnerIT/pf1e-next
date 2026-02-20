@@ -13,7 +13,7 @@ export class ActionItemSheetPF extends ItemSheetPF {
       // Actions
       createAction: this._onCreateAction,
       editAction: this._onEditAction,
-      dupeAction: this._onDuplicateAction,
+      duplicateAction: this._onDuplicateAction,
       deleteAction: this._onDeleteAction,
       actionClick: { handler: this._onActionClick, buttons: [0, 2] },
 

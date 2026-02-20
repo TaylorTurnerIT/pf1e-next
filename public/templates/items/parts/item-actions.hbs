@@ -16,7 +16,7 @@
 
   <div class="action-controls item-controls">
     <a class="edit-action" data-action="editAction" data-tooltip="PF1.EditAction"><i class="fa-solid fa-edit fa-fw" inert></i></a>
-    <a class="duplicate-action" data-action="dupeAction" data-tooltip="PF1.DuplicateAction"><i class="fa-solid fa-copy fa-fw" inert></i></a>
+    <a class="duplicate-action" data-action="duplicateAction" data-tooltip="PF1.DuplicateAction"><i class="fa-solid fa-copy fa-fw" inert></i></a>
     <a class="delete-action" data-action="deleteAction" data-tooltip="PF1.DeleteAction"><i class="fa-solid fa-trash fa-fw" inert></i></a>
   </div>
 </li>
@@ -82,7 +82,7 @@
 {{#if (or isCharged isChargeLinked)}}
 <div class="form-group uses-source" data-tooltip="PF1.ChargeSourceHint">
   <label>{{localize "PF1.ChargeSource"}}</label>
-  <div class="form-fields item-link" {{#if chargeSource}}data-action="editItemContext" data-item-id="{{chargeSource.id}}"{{/if}}>
+  <div class="form-fields item-link" {{#if chargeSource}}data-action="openDocumentContext" data-item-id="{{chargeSource.id}}"{{/if}}>
   {{#with chargeSource}}
     <img class="image" src="{{img}}" width="24" height="24">
     <label class="item-name">{{name}}</label>
