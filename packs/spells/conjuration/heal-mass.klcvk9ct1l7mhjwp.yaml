@@ -22,7 +22,7 @@ system:
       duration:
         units: inst
       measureTemplate:
-        size: '30'
+        size: '15'
         type: circle
       name: Use
       range:

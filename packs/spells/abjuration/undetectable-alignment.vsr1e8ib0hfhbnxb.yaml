@@ -25,6 +25,8 @@ system:
         type: will
       target:
         value: one creature or object
+      targets:
+        limit: '1'
   components:
     somatic: true
     verbal: true

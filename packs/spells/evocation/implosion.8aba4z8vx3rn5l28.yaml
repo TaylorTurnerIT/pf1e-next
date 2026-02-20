@@ -26,6 +26,8 @@ system:
         type: fort
       target:
         value: one corporeal creature/round
+      targets:
+        limit: '1'
   components:
     somatic: true
     verbal: true

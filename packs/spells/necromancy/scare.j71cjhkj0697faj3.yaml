@@ -17,6 +17,9 @@ system:
       duration:
         units: spec
         value: 1 round/level or 1 round; see text for cause fear
+      measureTemplate:
+        size: '15'
+        type: circle
       name: Use
       range:
         units: medium
@@ -27,6 +30,8 @@ system:
         value: >-
           one living creature per three levels, no two of which can be more than
           30 ft. apart
+      targets:
+        limit: floor(@cl/ 3)
   components:
     material: true
     somatic: true

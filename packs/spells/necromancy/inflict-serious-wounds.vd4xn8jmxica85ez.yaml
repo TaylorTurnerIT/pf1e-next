@@ -33,6 +33,8 @@ system:
         type: will
       target:
         value: living creature touched
+      targets:
+        limit: '1'
       touch: true
     - _id: 8aBcVbA3QXKR6ZkR
       actionType: heal
@@ -57,6 +59,8 @@ system:
         type: will
       target:
         value: undead creature touched
+      targets:
+        limit: '1'
       touch: true
   components:
     somatic: true

@@ -32,6 +32,8 @@ system:
         type: fort
       target:
         value: one creature
+      targets:
+        limit: '1'
     - _id: 7hlEVMQTK0VuFBjW
       actionType: spellsave
       activation:
@@ -51,6 +53,8 @@ system:
         units: close
       target:
         value: one creature
+      targets:
+        limit: '1'
   components:
     focus: true
     somatic: true

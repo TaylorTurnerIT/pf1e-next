@@ -30,6 +30,8 @@ system:
         type: will
       target:
         value: living creature touched
+      targets:
+        limit: '1'
       touch: true
     - _id: 8ycjlfgb4Z9i1EbG
       ability:
@@ -49,6 +51,7 @@ system:
               - positive
       duration:
         units: inst
+      held: 1h
       img: icons/magic/fire/flame-burning-skeleton-explosion.webp
       name: Harm Undead
       range:
@@ -59,6 +62,8 @@ system:
         type: will
       target:
         value: undead creature touched
+      targets:
+        limit: '1'
       touch: true
   components:
     somatic: true

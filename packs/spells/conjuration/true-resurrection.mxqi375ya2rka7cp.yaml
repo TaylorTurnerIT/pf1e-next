@@ -24,6 +24,8 @@ system:
         description: none; see text
       target:
         value: dead creature touched
+      targets:
+        limit: '1'
   components:
     divineFocus: 1
     material: true

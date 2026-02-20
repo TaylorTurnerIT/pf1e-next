@@ -26,6 +26,8 @@ system:
         value: >-
           you and a touched lawful creature from another plane, or you and an
           enchantment or lawful spell on a touched creature or object
+      targets:
+        limit: '2'
   components:
     divineFocus: 1
     somatic: true

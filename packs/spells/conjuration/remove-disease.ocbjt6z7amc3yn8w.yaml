@@ -30,6 +30,8 @@ system:
         type: fort
       target:
         value: creature touched
+      targets:
+        limit: '1'
       touch: true
   clCheck: true
   components:

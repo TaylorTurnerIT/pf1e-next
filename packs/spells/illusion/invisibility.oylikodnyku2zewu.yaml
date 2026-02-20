@@ -27,6 +27,8 @@ system:
         type: will
       target:
         value: you or a creature or object weighing no more than 100 lbs./level
+      targets:
+        limit: '1'
   components:
     divineFocus: 2
     material: true

@@ -22,6 +22,8 @@ system:
         units: close
       target:
         value: one living creature
+      targets:
+        limit: '1'
   components:
     verbal: true
   description:

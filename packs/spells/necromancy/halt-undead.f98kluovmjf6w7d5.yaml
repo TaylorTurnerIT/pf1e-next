@@ -17,6 +17,9 @@ system:
       duration:
         units: round
         value: '@cl'
+      measureTemplate:
+        size: '15'
+        type: circle
       name: Use
       range:
         units: medium
@@ -27,6 +30,8 @@ system:
         value: >-
           up to three undead creatures, no two of which can be more than 30 ft.
           apart
+      targets:
+        limit: '3'
   components:
     material: true
     somatic: true

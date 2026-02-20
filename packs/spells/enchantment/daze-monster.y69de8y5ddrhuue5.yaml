@@ -25,6 +25,8 @@ system:
         type: will
       target:
         value: one living creature of 6 HD or less
+      targets:
+        limit: '1'
   components:
     material: true
     somatic: true

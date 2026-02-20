@@ -15,6 +15,9 @@ system:
           type: minute
       duration:
         units: inst
+      measureTemplate:
+        size: '15'
+        type: circle
       name: Use
       range:
         units: close
@@ -22,6 +25,8 @@ system:
         description: see text
       target:
         value: up to one creature per level, all within 30 ft. of each other
+      targets:
+        limit: '@cl'
   clCheck: true
   components:
     somatic: true

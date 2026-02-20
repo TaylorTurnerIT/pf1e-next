@@ -20,6 +20,8 @@ system:
         units: close
       target:
         value: one creature
+      targets:
+        limit: '1'
   components:
     somatic: true
     verbal: true

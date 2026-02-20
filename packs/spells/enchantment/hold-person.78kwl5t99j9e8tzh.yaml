@@ -25,6 +25,8 @@ system:
         type: will
       target:
         value: one humanoid creature
+      targets:
+        limit: '1'
   components:
     divineFocus: 3
     focus: true

@@ -26,6 +26,8 @@ system:
         type: will
       target:
         value: one creature/level touched
+      targets:
+        limit: '@cl'
   components:
     divineFocus: 1
     somatic: true

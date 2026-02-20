@@ -24,6 +24,8 @@ system:
         type: will
       target:
         value: creature touched, or up to eight willing creatures joining hands
+      targets:
+        limit: '8'
   components:
     focus: true
     somatic: true

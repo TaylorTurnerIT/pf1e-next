@@ -31,6 +31,8 @@ system:
         type: will
       target:
         value: creature or object of up to 1 cu. ft./level touched
+      targets:
+        limit: '1'
       touch: true
   clCheck: true
   components:

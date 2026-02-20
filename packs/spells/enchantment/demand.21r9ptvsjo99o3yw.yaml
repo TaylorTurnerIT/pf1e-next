@@ -26,6 +26,8 @@ system:
         type: will
       target:
         value: one creature
+      targets:
+        limit: '1'
   components:
     divineFocus: 2
     material: true

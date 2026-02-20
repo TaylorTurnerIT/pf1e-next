@@ -26,6 +26,8 @@ system:
         type: fort
       target:
         value: creature touched
+      targets:
+        limit: '1'
   components:
     divineFocus: 1
     somatic: true

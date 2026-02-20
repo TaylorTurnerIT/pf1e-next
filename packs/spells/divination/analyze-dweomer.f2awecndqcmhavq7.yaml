@@ -25,6 +25,8 @@ system:
         type: will
       target:
         value: one object or creature per caster level
+      targets:
+        limit: '@cl'
   components:
     focus: true
     somatic: true

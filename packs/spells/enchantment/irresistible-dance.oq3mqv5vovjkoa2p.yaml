@@ -25,6 +25,8 @@ system:
         type: will
       target:
         value: living creature touched
+      targets:
+        limit: '1'
   components:
     verbal: true
   description:

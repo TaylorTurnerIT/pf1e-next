@@ -16,6 +16,10 @@ system:
           type: action
       duration:
         units: inst
+      measureTemplate:
+        area: spread
+        size: '40'
+        type: circle
       name: Use
       range:
         units: close
@@ -24,6 +28,8 @@ system:
         type: fort
       target:
         value: one living creature/level within a 40-ft.-radius spread
+      targets:
+        limit: '@cl'
   components:
     verbal: true
   description:

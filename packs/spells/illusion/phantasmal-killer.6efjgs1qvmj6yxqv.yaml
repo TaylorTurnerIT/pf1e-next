@@ -29,6 +29,8 @@ system:
         type: fort
       target:
         value: one living creature
+      targets:
+        limit: '1'
   components:
     somatic: true
     verbal: true

@@ -17,6 +17,12 @@ system:
       duration:
         units: round
         value: '@cl'
+      measureTemplate:
+        origin:
+          center: true
+          self: true
+        size: '20'
+        type: circle
       name: Use
       range:
         units: ft
@@ -25,6 +31,8 @@ system:
         description: see text
       target:
         value: one creature/level in a 20-ft.-radius burst centered on you
+      targets:
+        limit: '@cl'
   components:
     focus: true
     somatic: true

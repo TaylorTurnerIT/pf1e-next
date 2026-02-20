@@ -25,6 +25,8 @@ system:
         type: will
       target:
         value: one willing creature or object (up to a 2-ft. cube/level) touched
+      targets:
+        limit: '1'
   components:
     material: true
     somatic: true

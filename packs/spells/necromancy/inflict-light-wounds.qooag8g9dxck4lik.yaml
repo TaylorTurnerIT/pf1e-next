@@ -25,6 +25,7 @@ system:
               - negative
       duration:
         units: inst
+      held: 1h
       name: Harm Living
       range:
         units: touch
@@ -33,6 +34,8 @@ system:
         type: will
       target:
         value: living creature touched
+      targets:
+        limit: '1'
       touch: true
     - _id: yhjnzM9XvQmtljKJ
       actionType: heal
@@ -57,6 +60,8 @@ system:
         type: will
       target:
         value: undead creature touched
+      targets:
+        limit: '1'
       touch: true
   components:
     somatic: true

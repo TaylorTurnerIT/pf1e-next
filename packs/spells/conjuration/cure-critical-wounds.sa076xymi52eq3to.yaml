@@ -30,6 +30,8 @@ system:
         type: will
       target:
         value: living creature touched
+      targets:
+        limit: '1'
       touch: true
     - _id: 4iQjBZ42DtBX1PyB
       ability:
@@ -59,6 +61,8 @@ system:
         type: will
       target:
         value: undead creature touched
+      targets:
+        limit: '1'
       touch: true
   components:
     somatic: true

@@ -18,6 +18,10 @@ system:
         units: round
         value: '@cl'
       measureTemplate:
+        area: burst
+        origin:
+          center: true
+          self: true
         size: '40'
         type: circle
       name: Use

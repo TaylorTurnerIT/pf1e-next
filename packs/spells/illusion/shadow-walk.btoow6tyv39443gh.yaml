@@ -25,6 +25,8 @@ system:
         type: will
       target:
         value: up to one touched creature/level
+      targets:
+        limit: '@cl'
   components:
     somatic: true
     verbal: true

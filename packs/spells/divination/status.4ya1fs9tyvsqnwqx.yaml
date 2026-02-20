@@ -26,6 +26,8 @@ system:
         type: will
       target:
         value: one living creature touched per three levels
+      targets:
+        limit: floor(@cl / 3)
   components:
     somatic: true
     verbal: true

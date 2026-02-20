@@ -24,6 +24,8 @@ system:
         type: fort
       target:
         value: creature or creatures touched (up to one/level)
+      targets:
+        limit: '@cl'
   components:
     somatic: true
     verbal: true

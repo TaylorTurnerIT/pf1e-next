@@ -26,6 +26,8 @@ system:
         value: >-
           one petrified creature or a cylinder of stone from 1 ft. to 3 ft. in
           diameter and up to 10 ft. long
+      targets:
+        limit: '1'
   components:
     material: true
     somatic: true

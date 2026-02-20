@@ -18,6 +18,7 @@ system:
         units: round
         value: '@cl'
       measureTemplate:
+        area: burst
         size: '15'
         type: circle
       name: Use

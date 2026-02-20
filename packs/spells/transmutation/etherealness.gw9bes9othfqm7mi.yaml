@@ -21,6 +21,8 @@ system:
         units: touch
       target:
         value: you and one other touched creature per three levels
+      targets:
+        limit: 1 + floor(@cl / 3)
   components:
     somatic: true
     verbal: true

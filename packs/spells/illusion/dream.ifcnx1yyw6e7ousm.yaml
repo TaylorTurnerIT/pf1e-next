@@ -19,6 +19,8 @@ system:
         units: unlimited
       target:
         value: one living creature touched
+      targets:
+        limit: '1'
   components:
     somatic: true
     verbal: true

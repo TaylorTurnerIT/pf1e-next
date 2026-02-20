@@ -44,6 +44,8 @@ system:
       save:
         description: Fortitude partial; see text
         type: fort
+      targets:
+        limit: '1'
       uses:
         cost: '0'
         spellPointCost: '0'
@@ -65,6 +67,8 @@ system:
         units: melee
       target:
         value: One Creature
+      targets:
+        limit: '1'
       uses:
         cost: '0'
         spellPointCost: '0'

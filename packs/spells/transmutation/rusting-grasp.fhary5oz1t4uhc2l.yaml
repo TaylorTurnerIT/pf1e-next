@@ -27,6 +27,8 @@ system:
         value: >-
           one nonmagical ferrous object (or the volume of the object within 3
           ft. of the touched point) or one ferrous creature
+      targets:
+        limit: '1'
       touch: true
   components:
     divineFocus: 1

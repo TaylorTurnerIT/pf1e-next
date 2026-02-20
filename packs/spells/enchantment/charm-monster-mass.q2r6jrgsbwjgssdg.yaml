@@ -17,6 +17,9 @@ system:
       duration:
         units: day
         value: '@cl'
+      measureTemplate:
+        size: '15'
+        type: circle
       name: Use
       range:
         units: close

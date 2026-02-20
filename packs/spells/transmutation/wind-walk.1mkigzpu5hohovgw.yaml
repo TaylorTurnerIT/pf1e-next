@@ -26,6 +26,8 @@ system:
         type: will
       target:
         value: you and one touched creature per three levels
+      targets:
+        limit: 1 + floor(@cl / 3)
   components:
     divineFocus: 1
     somatic: true

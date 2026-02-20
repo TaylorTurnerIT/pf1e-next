@@ -19,6 +19,8 @@ system:
         units: touch
       target:
         value: living creature touched
+      targets:
+        limit: '1'
   components:
     divineFocus: 1
     focus: true

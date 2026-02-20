@@ -26,6 +26,8 @@ system:
         type: will
       target:
         value: up to one creature touched per four levels
+      targets:
+        limit: floor(@cl / 4)
   components:
     focus: true
     material: true

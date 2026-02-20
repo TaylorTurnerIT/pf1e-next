@@ -33,6 +33,8 @@ system:
         type: will
       target:
         value: one creature/level, no two of which can be more than 30 ft. apart
+      targets:
+        limit: '@cl'
   components:
     somatic: true
     verbal: true

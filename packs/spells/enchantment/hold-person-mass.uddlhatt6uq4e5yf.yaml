@@ -17,6 +17,9 @@ system:
       duration:
         units: spec
         value: 1 round/level; see text
+      measureTemplate:
+        size: '15'
+        type: circle
       name: Use
       range:
         units: medium

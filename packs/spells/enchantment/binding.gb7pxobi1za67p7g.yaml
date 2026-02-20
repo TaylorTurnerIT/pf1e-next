@@ -23,6 +23,8 @@ system:
         type: will
       target:
         value: one living creature
+      targets:
+        limit: '1'
   components:
     material: true
     somatic: true

@@ -20,6 +20,8 @@ system:
         units: close
       target:
         value: one living creature with 100 hp or less
+      targets:
+        limit: '1'
   components:
     verbal: true
   description:

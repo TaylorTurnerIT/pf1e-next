@@ -35,6 +35,8 @@ system:
         type: fort
       target:
         value: living creature touched
+      targets:
+        limit: '1'
       touch: true
     - _id: Ai42aOgoUA4qryag
       actionType: spellsave
@@ -48,9 +50,8 @@ system:
             types:
               - untyped
       name: Damage on Save
-      notes:
-        effect:
-          - '@Action[Damage on Save]'
+      targets:
+        limit: '1'
       touch: true
       uses:
         cost: '0'

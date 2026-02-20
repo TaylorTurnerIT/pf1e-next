@@ -33,6 +33,8 @@ system:
         value: >-
           one object of up to 10 cu. ft./level or one construct creature of any
           size
+      targets:
+        limit: '1'
   components:
     somatic: true
     verbal: true

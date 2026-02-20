@@ -25,6 +25,8 @@ system:
         type: will
       target:
         value: creature or object touched
+      targets:
+        limit: '1'
   clCheck: true
   components:
     somatic: true

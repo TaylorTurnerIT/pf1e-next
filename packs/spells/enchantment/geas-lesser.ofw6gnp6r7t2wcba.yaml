@@ -25,6 +25,8 @@ system:
         type: will
       target:
         value: one living creature with 7 HD or less
+      targets:
+        limit: '1'
   components:
     verbal: true
   description:

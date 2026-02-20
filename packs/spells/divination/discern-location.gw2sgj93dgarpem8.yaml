@@ -21,6 +21,8 @@ system:
         units: unlimited
       target:
         value: one creature or object
+      targets:
+        limit: '1'
   components:
     divineFocus: 1
     somatic: true

@@ -26,6 +26,8 @@ system:
         type: fort
       target:
         value: one humanoid creature
+      targets:
+        limit: '1'
   components:
     material: true
     somatic: true

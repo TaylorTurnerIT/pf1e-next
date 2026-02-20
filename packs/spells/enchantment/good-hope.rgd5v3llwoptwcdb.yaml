@@ -17,6 +17,9 @@ system:
       duration:
         units: minute
         value: '@cl'
+      measureTemplate:
+        size: '15'
+        type: circle
       name: Use
       range:
         units: medium
@@ -28,6 +31,8 @@ system:
         value: >-
           one living creature/level, no two of which may be more than 30 ft.
           apart
+      targets:
+        limit: '@cl'
   components:
     somatic: true
     verbal: true

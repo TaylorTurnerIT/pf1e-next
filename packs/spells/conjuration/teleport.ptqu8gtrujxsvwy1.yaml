@@ -24,6 +24,8 @@ system:
         type: will
       target:
         value: you and touched objects or other touched willing creatures
+      targets:
+        limit: 1 + floor(@cl / 3)
   components:
     verbal: true
   description:

@@ -16,6 +16,9 @@ system:
           type: action
       duration:
         units: inst
+      measureTemplate:
+        size: '15'
+        type: circle
       name: Use
       range:
         units: close
@@ -25,6 +28,8 @@ system:
         type: will
       target:
         value: up to four creatures, no two of which can be more than 30 ft. apart
+      targets:
+        limit: '4'
   components:
     somatic: true
     verbal: true

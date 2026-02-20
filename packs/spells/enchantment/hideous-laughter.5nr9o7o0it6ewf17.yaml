@@ -25,6 +25,8 @@ system:
         type: will
       target:
         value: one creature; see text
+      targets:
+        limit: '1'
   components:
     material: true
     somatic: true

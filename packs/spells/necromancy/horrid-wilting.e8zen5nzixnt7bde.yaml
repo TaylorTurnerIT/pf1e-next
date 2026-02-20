@@ -21,6 +21,9 @@ system:
               - untyped
       duration:
         units: inst
+      measureTemplate:
+        size: '30'
+        type: circle
       name: Cast
       range:
         units: long
@@ -46,6 +49,9 @@ system:
         This action does not cast the spell.</em></p>
       duration:
         units: inst
+      measureTemplate:
+        size: '30'
+        type: circle
       name: Alternate Damage
       range:
         units: long

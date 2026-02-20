@@ -22,6 +22,8 @@ system:
         units: touch
       target:
         value: willing corporeal creature touched
+      targets:
+        limit: '1'
   components:
     divineFocus: 2
     material: true

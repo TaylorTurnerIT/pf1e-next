@@ -17,6 +17,9 @@ system:
       duration:
         units: hour
         value: '@cl'
+      measureTemplate:
+        size: '15'
+        type: circle
       name: Use
       range:
         units: close
@@ -24,6 +27,8 @@ system:
         description: none; see text
       target:
         value: up to one willing creature per level, all within 30 ft. of each other.
+      targets:
+        limit: '@cl'
   components:
     divineFocus: 1
     somatic: true

@@ -21,6 +21,8 @@ system:
         units: touch
       target:
         value: you plus one additional willing creature touched per two caster levels
+      targets:
+        limit: 1 + floor(@cl / 2)
   components:
     material: true
     somatic: true

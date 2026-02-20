@@ -48,6 +48,8 @@ system:
         type: fort
       target:
         value: one solid object or one crystalline creature
+      targets:
+        limit: '1'
   components:
     divineFocus: 2
     material: true

@@ -26,6 +26,8 @@ system:
         type: will
       target:
         value: you or creature touched
+      targets:
+        limit: '1'
   components:
     somatic: true
     verbal: true

@@ -72,6 +72,8 @@ system:
         type: will
       target:
         value: one object or creature per caster level (maximum 15)
+      targets:
+        limit: min(15, @cl)
   components:
     somatic: true
     verbal: true

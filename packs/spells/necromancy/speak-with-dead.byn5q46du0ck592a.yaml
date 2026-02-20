@@ -27,6 +27,8 @@ system:
         type: will
       target:
         value: one dead creature
+      targets:
+        limit: '1'
   components:
     divineFocus: 1
     somatic: true

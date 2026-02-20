@@ -18,12 +18,18 @@ system:
         units: minute
         value: '@cl'
       measureTemplate:
+        area: burst
+        origin:
+          center: true
+          self: true
         size: '50'
         type: circle
       name: Use
       range:
         units: ft
         value: '50'
+      targets:
+        disposition: friendly
   components:
     divineFocus: 1
     somatic: true

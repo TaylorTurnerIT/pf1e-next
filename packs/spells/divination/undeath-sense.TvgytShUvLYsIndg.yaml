@@ -27,6 +27,8 @@ system:
         units: touch
       target:
         value: creature touched
+      targets:
+        limit: '1'
       touch: true
   components:
     divineFocus: 2

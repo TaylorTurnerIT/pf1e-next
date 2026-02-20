@@ -17,6 +17,9 @@ system:
       duration:
         units: minute
         value: '@cl'
+      measureTemplate:
+        size: '15'
+        type: circle
       name: Use
       range:
         units: close
@@ -27,6 +30,8 @@ system:
         value: >-
           One humanoid creature/level, no two of which can be more than 30 ft.
           apart
+      targets:
+        limit: '@cl'
   components:
     material: true
     somatic: true
