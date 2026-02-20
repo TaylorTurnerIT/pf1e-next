@@ -6,57 +6,66 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Fungal Creature
 system:
   changes:
-    - _id: 0Ic0k8zz
+    0Ic0k8zz:
+      _id: 0Ic0k8zz
       formula: '2'
       target: nac
       type: untyped
-    - _id: RVEiehnm
-      formula: >-
-        if(@attributes.speed.land.total, max(5, @attributes.speed.land.total -
-        10))
+    28z2Zxbd:
+      _id: 28z2Zxbd
+      formula: max(1, @abilities.dex.total - 2)
       operator: set
-      target: landSpeed
+      target: dex
       type: untyped
-    - _id: iDoTjTn9
-      formula: >-
-        if(@attributes.speed.climb.total, max(5, @attributes.speed.climb.total -
-        10))
-      operator: set
-      target: climbSpeed
-      type: untyped
-    - _id: 5Zd13PoE
+    5Zd13PoE:
+      _id: 5Zd13PoE
       formula: >-
         if(@attributes.speed.swim.total, max(5, @attributes.speed.swim.total -
         10))
       operator: set
       target: swimSpeed
       type: untyped
-    - _id: PlUfpKQR
+    PlUfpKQR:
+      _id: PlUfpKQR
       formula: >-
         if(@attributes.speed.burrow.total, max(5, @attributes.speed.burrow.total
         - 10))
       operator: set
       target: burrowSpeed
       type: untyped
-    - _id: haUr2t7v
+    RVEiehnm:
+      _id: RVEiehnm
+      formula: >-
+        if(@attributes.speed.land.total, max(5, @attributes.speed.land.total -
+        10))
+      operator: set
+      target: landSpeed
+      type: untyped
+    RhpIq4PO:
+      _id: RhpIq4PO
+      formula: '4'
+      target: con
+      type: untyped
+    T46knx8l:
+      _id: T46knx8l
+      formula: '4'
+      target: str
+      type: untyped
+    haUr2t7v:
+      _id: haUr2t7v
       formula: >-
         if(@attributes.speed.fly.total, max(5, @attributes.speed.fly.total -
         10))
       operator: set
       target: flySpeed
       type: untyped
-    - _id: T46knx8l
-      formula: '4'
-      target: str
-      type: untyped
-    - _id: 28z2Zxbd
-      formula: max(1, @abilities.dex.total - 2)
+    iDoTjTn9:
+      _id: iDoTjTn9
+      formula: >-
+        if(@attributes.speed.climb.total, max(5, @attributes.speed.climb.total -
+        10))
       operator: set
-      target: dex
-      type: untyped
-    - _id: RhpIq4PO
-      formula: '4'
-      target: con
+      target: climbSpeed
       type: untyped
   ci:
     - disease

@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: For the Faith
 system:
   changes:
-    - _id: 38jZtJom
+    38jZtJom:
+      _id: 38jZtJom
       formula: '@item.level'
       target: attack
       type: morale

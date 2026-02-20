@@ -10,41 +10,50 @@ system:
     classes:
       - Eidolon (Unchained)
   changes:
-    - _id: a2zk3wr2
-      formula: '4'
-      target: str
-      type: untyped
-    - _id: enh3zwdd
-      formula: '2'
-      target: con
-      type: untyped
-    - _id: z38ih4ol
-      formula: '-2'
-      target: dex
-      type: untyped
-    - _id: w3fx18mp
-      formula: '2'
-      target: nac
-      type: untyped
-    - _id: 9qii0ws9
+    9qii0ws9:
+      _id: 9qii0ws9
       formula: '-1'
       target: ac
       type: untyped
-    - _id: tskh3c80
-      formula: '1'
-      target: cmb
+    a2zk3wr2:
+      _id: a2zk3wr2
+      formula: '4'
+      target: str
       type: untyped
-    - _id: rth3jayf
-      formula: '1'
-      target: cmd
+    awt5qw48:
+      _id: awt5qw48
+      formula: '-4'
+      target: skill.ste
       type: untyped
-    - _id: cvo1m7v6
+    cvo1m7v6:
+      _id: cvo1m7v6
       formula: '-2'
       target: skill.fly
       type: untyped
-    - _id: awt5qw48
-      formula: '-4'
-      target: skill.ste
+    enh3zwdd:
+      _id: enh3zwdd
+      formula: '2'
+      target: con
+      type: untyped
+    rth3jayf:
+      _id: rth3jayf
+      formula: '1'
+      target: cmd
+      type: untyped
+    tskh3c80:
+      _id: tskh3c80
+      formula: '1'
+      target: cmb
+      type: untyped
+    w3fx18mp:
+      _id: w3fx18mp
+      formula: '2'
+      target: nac
+      type: untyped
+    z38ih4ol:
+      _id: z38ih4ol
+      formula: '-2'
+      target: dex
       type: untyped
   description:
     value: >-

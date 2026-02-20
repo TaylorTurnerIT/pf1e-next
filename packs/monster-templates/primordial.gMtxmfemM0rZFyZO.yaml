@@ -7,13 +7,15 @@ name: Primordial
 system:
   acquired: true
   changes:
-    - _id: gnHvMp2k
-      formula: '@details.cr.total + 6'
-      target: spellResist
-      type: untyped
-    - _id: Ul4Trc7a
+    Ul4Trc7a:
+      _id: Ul4Trc7a
       formula: '10'
       target: allSpeeds
+      type: untyped
+    gnHvMp2k:
+      _id: gnHvMp2k
+      formula: '@details.cr.total + 6'
+      target: spellResist
       type: untyped
   crOffset: if(gte(@attributes.hd.total, 5), 1)
   description:

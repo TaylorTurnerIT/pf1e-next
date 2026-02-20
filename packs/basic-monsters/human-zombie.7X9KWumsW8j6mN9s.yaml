@@ -144,7 +144,8 @@ items:
     name: Toughness
     system:
       changes:
-        - _id: 8QgcqYEZ
+        8QgcqYEZ:
+          _id: 8QgcqYEZ
           formula: max(3, @attributes.hd.total)
           target: mhp
           type: untyped
@@ -239,7 +240,8 @@ items:
     system:
       abilityType: ex
       changes:
-        - _id: X3tGp3Mi
+        X3tGp3Mi:
+          _id: X3tGp3Mi
           formula: '60'
           operator: set
           target: sensedv

@@ -7,23 +7,28 @@ img: systems/pf1/icons/races/ratfolk.png
 name: Ratfolk
 system:
   changes:
-    - _id: ka1hw98q
+    ka1hw98q:
+      _id: ka1hw98q
       formula: '2'
       target: dex
       type: racial
-    - _id: sxncfc1l
-      formula: '2'
-      target: int
-      type: racial
-    - _id: mezpr6tv
+    mezpr6tv:
+      _id: mezpr6tv
       formula: '-2'
       target: str
       type: racial
-    - _id: mzep19d6
+    mzep19d6:
+      _id: mzep19d6
       formula: '2'
       target: skill.per
       type: racial
-    - _id: vicbo7b0
+    sxncfc1l:
+      _id: sxncfc1l
+      formula: '2'
+      target: int
+      type: racial
+    vicbo7b0:
+      _id: vicbo7b0
       formula: '2'
       target: skill.umd
       type: racial

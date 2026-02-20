@@ -6,7 +6,8 @@ img: systems/pf1/icons/feats/greater-trip.jpg
 name: Greater Trip
 system:
   changes:
-    - _id: 0UCyFgJx
+    0UCyFgJx:
+      _id: 0UCyFgJx
       formula: '2'
       target: cmb.trip
       type: untyped

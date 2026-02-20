@@ -7,38 +7,45 @@ name: Fey Creature
 system:
   acquired: true
   changes:
-    - _id: 52jqw8b9
+    3ioq7jh6:
+      _id: 3ioq7jh6
+      formula: '2'
+      target: int
+      type: untyped
+    49zh108t:
+      _id: 49zh108t
+      formula: '4'
+      target: dex
+      type: untyped
+    52jqw8b9:
+      _id: 52jqw8b9
       formula: if(gte(@ac.natural.total, 1), -1)
       target: nac
       type: untyped
-    - _id: tF0pxzbS
+    84rjwfkb:
+      _id: 84rjwfkb
+      formula: '-2'
+      target: str
+      type: untyped
+    NgfbHJLR:
+      _id: NgfbHJLR
+      formula: ifelse(not(@abilities.int.total), 3, @abilities.int.total)
+      operator: set
+      priority: 1
+      target: int
+      type: untyped
+    tF0pxzbS:
+      _id: tF0pxzbS
       formula: >-
         max(@attributes.speed.fly.base, floor((@attributes.speed.land.base / 5)
         * 1.5) * 5)
       operator: set
       target: flySpeed
       type: untyped
-    - _id: 49zh108t
-      formula: '4'
-      target: dex
-      type: untyped
-    - _id: 3ioq7jh6
-      formula: '2'
-      target: int
-      type: untyped
-    - _id: NgfbHJLR
-      formula: ifelse(not(@abilities.int.total), 3, @abilities.int.total)
-      operator: set
-      priority: 1
-      target: int
-      type: untyped
-    - _id: wte49dpe
+    wte49dpe:
+      _id: wte49dpe
       formula: '2'
       target: cha
-      type: untyped
-    - _id: 84rjwfkb
-      formula: '-2'
-      target: str
       type: untyped
   classSkills:
     - acr

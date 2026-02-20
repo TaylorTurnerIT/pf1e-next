@@ -6,7 +6,8 @@ img: systems/pf1/icons/feats/improved-grapple.jpg
 name: Improved Grapple
 system:
   changes:
-    - _id: y5I8wGUH
+    y5I8wGUH:
+      _id: y5I8wGUH
       formula: '2'
       target: cmb.grapple
       type: untyped

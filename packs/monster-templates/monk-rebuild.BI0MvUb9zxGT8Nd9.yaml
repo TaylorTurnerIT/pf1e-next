@@ -7,21 +7,25 @@ name: Monk (Rebuild)
 system:
   acquired: true
   changes:
-    - _id: f4zmsahn
-      formula: '4'
-      target: dex
-      type: untyped
-    - _id: 3ukkrzck
+    3ukkrzck:
+      _id: 3ukkrzck
       formula: '4'
       target: wis
       type: untyped
-    - _id: ubil8bpk
-      formula: '@abilities.wis.mod + (2 + floor(@attributes.hd.total / 4))'
-      target: ac
+    f4zmsahn:
+      _id: f4zmsahn
+      formula: '4'
+      target: dex
       type: untyped
-    - _id: t8Ziov2A
+    t8Ziov2A:
+      _id: t8Ziov2A
       formula: '1'
       target: bonusFeats
+      type: untyped
+    ubil8bpk:
+      _id: ubil8bpk
+      formula: '@abilities.wis.mod + (2 + floor(@attributes.hd.total / 4))'
+      target: ac
       type: untyped
   crOffset: 2 + if(gte(@attributes.hd.total, 10), 1)
   description:

@@ -6,15 +6,18 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Psychoplasmic
 system:
   changes:
-    - _id: uavxazrg
+    uavxazrg:
+      _id: uavxazrg
       formula: '2'
       target: nac
       type: untyped
-    - _id: y5o60urf
+    y5o60urf:
+      _id: y5o60urf
       formula: '4'
       target: dex
       type: untyped
-    - _id: z9fcqbpa
+    z9fcqbpa:
+      _id: z9fcqbpa
       formula: '4'
       target: int
       type: untyped

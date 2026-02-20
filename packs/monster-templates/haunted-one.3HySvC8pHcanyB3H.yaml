@@ -6,21 +6,25 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Haunted One
 system:
   changes:
-    - _id: y2uxf7o7
-      formula: '4'
-      target: con
-      type: untyped
-    - _id: qdh3fk4z
+    23gjgk20:
+      _id: 23gjgk20
       formula: '2'
-      target: int
+      target: cha
       type: untyped
-    - _id: hs7y2lqh
+    hs7y2lqh:
+      _id: hs7y2lqh
       formula: '2'
       target: wis
       type: untyped
-    - _id: 23gjgk20
+    qdh3fk4z:
+      _id: qdh3fk4z
       formula: '2'
-      target: cha
+      target: int
+      type: untyped
+    y2uxf7o7:
+      _id: y2uxf7o7
+      formula: '4'
+      target: con
       type: untyped
   crOffset: '1'
   description:

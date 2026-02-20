@@ -6,11 +6,13 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Mongrel Giant (Cave, Fire, Marsh, Mountain, Ocean, Slag, Storm)
 system:
   changes:
-    - _id: 4fsltsuf
+    4fsltsuf:
+      _id: 4fsltsuf
       formula: '2'
       target: str
       type: untyped
-    - _id: vukxznb6
+    vukxznb6:
+      _id: vukxznb6
       formula: '2'
       target: con
       type: untyped

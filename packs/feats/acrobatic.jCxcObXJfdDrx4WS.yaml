@@ -6,13 +6,15 @@ img: systems/pf1/icons/feats/acrobatic.jpg
 name: Acrobatic
 system:
   changes:
-    - _id: 90jgn1dn
-      formula: 2 + if(gte(@skills.acr.rank, 10), 2)
-      target: skill.acr
-      type: untyped
-    - _id: 7c8pfth0
+    7c8pfth0:
+      _id: 7c8pfth0
       formula: 2 + if(gte(@skills.fly.rank, 10), 2)
       target: skill.fly
+      type: untyped
+    90jgn1dn:
+      _id: 90jgn1dn
+      formula: 2 + if(gte(@skills.acr.rank, 10), 2)
+      target: skill.acr
       type: untyped
   description:
     summary: 2 bonus on Acrobatics and Fly checks

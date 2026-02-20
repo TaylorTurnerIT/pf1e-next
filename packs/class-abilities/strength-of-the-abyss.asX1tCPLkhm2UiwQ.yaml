@@ -10,7 +10,8 @@ system:
     classes:
       - Sorcerer
   changes:
-    - _id: 6wg7svns
+    6wg7svns:
+      _id: 6wg7svns
       formula: 2 + if(gt(@class.unlevel, 12), 2) + if(gte(@class.unlevel, 17), 2)
       target: str
       type: inherent

@@ -10,7 +10,8 @@ system:
     classes:
       - Oracle
   changes:
-    - _id: 6u666ieo
+    6u666ieo:
+      _id: 6u666ieo
       formula: 1 + if(gt(@class.unlevel, 8), 1) + if(gte(@class.unlevel, 15), 2)
       target: nac
       type: untyped

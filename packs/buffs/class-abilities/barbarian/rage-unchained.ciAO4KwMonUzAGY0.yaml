@@ -7,25 +7,30 @@ img: systems/pf1/icons/feats/extra-rage.jpg
 name: Rage (Unchained)
 system:
   changes:
-    - _id: D2POwZXV
-      formula: 2 + max(0, floor((@classes.barbarianUnchained.level - 2 ) / 9))
-      target: mattack
+    1waxjG3r:
+      _id: 1waxjG3r
+      formula: '-2'
+      target: ac
       type: untyped
-    - _id: 8f4QV8tz
+    8f4QV8tz:
+      _id: 8f4QV8tz
       formula: 2 + max(0, floor((@classes.barbarianUnchained.level - 2 ) / 9))
       target: mwdamage
       type: untyped
-    - _id: MUtCJV5t
+    D2POwZXV:
+      _id: D2POwZXV
+      formula: 2 + max(0, floor((@classes.barbarianUnchained.level - 2 ) / 9))
+      target: mattack
+      type: untyped
+    MUtCJV5t:
+      _id: MUtCJV5t
       formula: 2 + max(0, floor((@classes.barbarianUnchained.level - 2 ) / 9))
       target: twdamage
       type: untyped
-    - _id: RBiWOi4D
+    RBiWOi4D:
+      _id: RBiWOi4D
       formula: 2 + max(0, floor((@classes.barbarianUnchained.level - 2 ) / 9))
       target: will
-      type: untyped
-    - _id: 1waxjG3r
-      formula: '-2'
-      target: ac
       type: untyped
   contextNotes:
     MD9MM10vDvLDNOHZ:

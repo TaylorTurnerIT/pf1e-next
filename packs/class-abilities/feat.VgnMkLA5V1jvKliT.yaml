@@ -12,7 +12,8 @@ system:
       - Slayer
       - Ninja
   changes:
-    - _id: m4p6f46o
+    m4p6f46o:
+      _id: m4p6f46o
       formula: '1'
       target: bonusFeats
       type: untyped

@@ -26,7 +26,8 @@ system:
     classes:
       - Sorcerer
   changes:
-    - _id: xajj1f4p
+    xajj1f4p:
+      _id: xajj1f4p
       formula: '60'
       target: flySpeed
       type: base

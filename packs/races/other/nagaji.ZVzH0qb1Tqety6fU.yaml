@@ -7,26 +7,31 @@ img: icons/creatures/reptiles/serpent-horned-green.webp
 name: Nagaji
 system:
   changes:
-    - _id: d142ctz4
-      formula: '2'
-      target: str
-      type: racial
-    - _id: pqmsn94n
-      formula: '2'
-      target: cha
-      type: racial
-    - _id: j0psr68h
-      formula: '-2'
-      target: int
-      type: racial
-    - _id: b8s0rxhr
-      formula: '2'
-      target: skill.per
-      type: racial
-    - _id: 28bwz7cu
+    28bwz7cu:
+      _id: 28bwz7cu
       formula: '1'
       target: nac
       type: base
+    b8s0rxhr:
+      _id: b8s0rxhr
+      formula: '2'
+      target: skill.per
+      type: racial
+    d142ctz4:
+      _id: d142ctz4
+      formula: '2'
+      target: str
+      type: racial
+    j0psr68h:
+      _id: j0psr68h
+      formula: '-2'
+      target: int
+      type: racial
+    pqmsn94n:
+      _id: pqmsn94n
+      formula: '2'
+      target: cha
+      type: racial
   contextNotes:
     WD6l3vVM4A6bNy8Y:
       target: allSavingThrows

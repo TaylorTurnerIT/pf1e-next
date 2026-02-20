@@ -10,7 +10,8 @@ system:
     classes:
       - Antipaladin
   changes:
-    - _id: p8o94rga
+    p8o94rga:
+      _id: p8o94rga
       formula: max(0, @abilities.cha.mod)
       target: allSavingThrows
       type: untyped

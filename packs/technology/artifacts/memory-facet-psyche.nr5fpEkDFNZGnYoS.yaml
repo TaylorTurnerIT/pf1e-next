@@ -25,7 +25,8 @@ system:
         value: object or construct touched
   artifact: true
   changes:
-    - _id: iYJh8Ylf
+    iYJh8Ylf:
+      _id: iYJh8Ylf
       formula: '3'
       target: allSavingThrows
       type: resist

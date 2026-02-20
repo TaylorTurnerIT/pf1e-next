@@ -6,49 +6,60 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Alebrije
 system:
   changes:
-    - _id: l8bsiwq4
-      formula: '2'
-      target: nac
-      type: untyped
-    - _id: udsiao2d
-      formula: '4'
-      target: str
-      type: untyped
-    - _id: 9443f9ta
+    9443f9ta:
+      _id: 9443f9ta
       formula: '6'
       target: dex
       type: untyped
-    - _id: dkyjpxdm
-      formula: '4'
-      target: con
-      type: untyped
-    - _id: me1ar6zd
-      formula: '4'
-      target: int
-      type: untyped
-    - _id: 9ea40tic
+    9ea40tic:
+      _id: 9ea40tic
       formula: '6'
       target: wis
       type: untyped
-    - _id: 9wqq6jyr
+    9wqq6jyr:
+      _id: 9wqq6jyr
       formula: '4'
       target: cha
       type: untyped
-    - _id: ajqzybs1
+    ajqzybs1:
+      _id: ajqzybs1
       formula: '8'
       target: skill.kar
       type: untyped
-    - _id: pw22ygfy
-      formula: '8'
-      target: skill.kpl
+    dkyjpxdm:
+      _id: dkyjpxdm
+      formula: '4'
+      target: con
       type: untyped
-    - _id: gsppmqas
+    gsppmqas:
+      _id: gsppmqas
       formula: if(gte(@attributes.hd.total, 5), 20)
       target: flySpeed
       type: untyped
-    - _id: ocn0a9fk
+    l8bsiwq4:
+      _id: l8bsiwq4
+      formula: '2'
+      target: nac
+      type: untyped
+    me1ar6zd:
+      _id: me1ar6zd
+      formula: '4'
+      target: int
+      type: untyped
+    ocn0a9fk:
+      _id: ocn0a9fk
       formula: if(gte(@attributes.hd.total, 11), 20)
       target: flySpeed
+      type: untyped
+    pw22ygfy:
+      _id: pw22ygfy
+      formula: '8'
+      target: skill.kpl
+      type: untyped
+    udsiao2d:
+      _id: udsiao2d
+      formula: '4'
+      target: str
       type: untyped
   crOffset: '2'
   description:

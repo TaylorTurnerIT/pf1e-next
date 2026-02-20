@@ -7,7 +7,8 @@ name: Bard (Rebuild)
 system:
   acquired: true
   changes:
-    - _id: xlpt0yzw
+    xlpt0yzw:
+      _id: xlpt0yzw
       formula: '4'
       target: cha
       type: untyped

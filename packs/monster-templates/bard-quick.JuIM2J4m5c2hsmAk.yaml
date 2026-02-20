@@ -7,11 +7,13 @@ name: Bard (Quick)
 system:
   acquired: true
   changes:
-    - _id: lzyyypb4
+    lzyyypb4:
+      _id: lzyyypb4
       formula: '2'
       target: chaSkills
       type: untyped
-    - _id: syjyha9m
+    syjyha9m:
+      _id: syjyha9m
       formula: '2'
       target: chaChecks
       type: untyped

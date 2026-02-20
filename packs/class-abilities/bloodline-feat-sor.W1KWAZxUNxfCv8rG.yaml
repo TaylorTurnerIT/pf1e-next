@@ -9,7 +9,8 @@ system:
     classes:
       - Sorcerer
   changes:
-    - _id: FFqXtrE5
+    FFqXtrE5:
+      _id: FFqXtrE5
       formula: floor((@class.unlevel - 1) / 6)
       target: bonusFeats
       type: untyped

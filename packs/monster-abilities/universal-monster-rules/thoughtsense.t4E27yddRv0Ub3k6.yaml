@@ -8,7 +8,8 @@ name: Thoughtsense
 system:
   abilityType: su
   changes:
-    - _id: skl4dhLN
+    skl4dhLN:
+      _id: skl4dhLN
       formula: '60'
       operator: set
       target: senseths

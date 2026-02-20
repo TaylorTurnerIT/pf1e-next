@@ -10,13 +10,15 @@ system:
     classes:
       - Slayer
   changes:
-    - _id: rqb8uxvs
-      formula: '2'
-      target: skill.blf
-      type: untyped
-    - _id: c4s34q3f
+    c4s34q3f:
+      _id: c4s34q3f
       formula: '2'
       target: skill.dis
+      type: untyped
+    rqb8uxvs:
+      _id: rqb8uxvs
+      formula: '2'
+      target: skill.blf
       type: untyped
   contextNotes:
     uhvuUz4gKSA9vcaM:

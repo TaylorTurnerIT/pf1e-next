@@ -9,13 +9,15 @@ system:
   aura:
     school: evo
   changes:
-    - _id: v7XvzDbM
-      formula: '1'
-      target: nattack
-      type: enh
-    - _id: iwcd7G0W
+    iwcd7G0W:
+      _id: iwcd7G0W
       formula: '1'
       target: ndamage
+      type: enh
+    v7XvzDbM:
+      _id: v7XvzDbM
+      formula: '1'
+      target: nattack
       type: enh
   cl: 5
   description:

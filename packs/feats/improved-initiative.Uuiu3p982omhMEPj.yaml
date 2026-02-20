@@ -6,7 +6,8 @@ img: systems/pf1/icons/feats/improved-initiative.jpg
 name: Improved Initiative
 system:
   changes:
-    - _id: ign7okhi
+    ign7okhi:
+      _id: ign7okhi
       formula: '4'
       target: init
       type: untyped

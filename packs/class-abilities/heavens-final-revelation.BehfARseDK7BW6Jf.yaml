@@ -9,7 +9,8 @@ system:
     classes:
       - Oracle
   changes:
-    - _id: poqhzdm4
+    poqhzdm4:
+      _id: poqhzdm4
       formula: '@abilities.cha.mod'
       target: allSavingThrows
       type: untyped

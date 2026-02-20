@@ -10,7 +10,8 @@ system:
     classes:
       - Shaman
   changes:
-    - _id: mvbCtNFH
+    mvbCtNFH:
+      _id: mvbCtNFH
       formula: '1'
       target: bonusFeats
       type: untyped

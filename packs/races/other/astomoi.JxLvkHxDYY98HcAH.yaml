@@ -7,17 +7,20 @@ img: icons/creatures/magical/spirit-undead-horned-blue.webp
 name: Astomoi
 system:
   changes:
-    - _id: qqk1qko5
-      formula: '2'
-      target: int
+    meqly22c:
+      _id: meqly22c
+      formula: '-2'
+      target: con
       type: racial
-    - _id: oyi5aof9
+    oyi5aof9:
+      _id: oyi5aof9
       formula: '2'
       target: wis
       type: racial
-    - _id: meqly22c
-      formula: '-2'
-      target: con
+    qqk1qko5:
+      _id: qqk1qko5
+      formula: '2'
+      target: int
       type: racial
   contextNotes:
     plFbT7XVQARTojNm:

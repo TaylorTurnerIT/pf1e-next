@@ -9,11 +9,13 @@ system:
     classes:
       - Oracle
   changes:
-    - _id: 31j8jccm
+    31j8jccm:
+      _id: 31j8jccm
       formula: '2'
       target: skill.blf
       type: untyped
-    - _id: 5kfetqef
+    5kfetqef:
+      _id: 5kfetqef
       formula: '2'
       target: skill.int
       type: untyped

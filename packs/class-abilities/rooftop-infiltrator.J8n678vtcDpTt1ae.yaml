@@ -10,7 +10,8 @@ system:
     classes:
       - Vigilante
   changes:
-    - _id: aj92z6b4
+    aj92z6b4:
+      _id: aj92z6b4
       formula: floor(@attributes.land.speed.base / 2)
       target: climbSpeed
       type: base

@@ -6,7 +6,8 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Shaggra Ogre
 system:
   changes:
-    - _id: 3jqk2r20
+    3jqk2r20:
+      _id: 3jqk2r20
       formula: '4'
       target: str
       type: untyped

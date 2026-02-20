@@ -7,17 +7,20 @@ img: systems/pf1/icons/spells/air-burst-magenta-1.jpg
 name: Lashunta (Female)
 system:
   changes:
-    - _id: jm1op2cc
+    jm1op2cc:
+      _id: jm1op2cc
       formula: '2'
       target: int
       type: racial
-    - _id: r6t4q16e
-      formula: '2'
-      target: cha
-      type: racial
-    - _id: q90pjsvd
+    q90pjsvd:
+      _id: q90pjsvd
       formula: '-2'
       target: con
+      type: racial
+    r6t4q16e:
+      _id: r6t4q16e
+      formula: '2'
+      target: cha
       type: racial
   creatureSubtypes:
     - Lashunta

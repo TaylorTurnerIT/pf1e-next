@@ -10,7 +10,8 @@ system:
     classes:
       - Monk
   changes:
-    - _id: kLktwrwl
+    kLktwrwl:
+      _id: kLktwrwl
       formula: 10 + @class.unlevel
       target: spellResist
       type: base

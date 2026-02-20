@@ -6,15 +6,18 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Dark Ice (3.5)
 system:
   changes:
-    - _id: 7k95ilqm
+    7k95ilqm:
+      _id: 7k95ilqm
       formula: '4'
       target: nac
       type: untyped
-    - _id: b11v7dan
+    b11v7dan:
+      _id: b11v7dan
       formula: '2'
       target: str
       type: untyped
-    - _id: sm6tzums
+    sm6tzums:
+      _id: sm6tzums
       formula: '2'
       target: con
       type: untyped

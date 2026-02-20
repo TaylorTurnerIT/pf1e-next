@@ -7,25 +7,30 @@ img: systems/pf1/icons/races/vanara.png
 name: Vanara
 system:
   changes:
-    - _id: 4d2gv6q4
+    4d2gv6q4:
+      _id: 4d2gv6q4
       formula: '2'
       target: dex
       type: racial
-    - _id: v9u9lwzn
+    7q8uzkbe:
+      _id: 7q8uzkbe
       formula: '2'
-      target: wis
+      target: skill.ste
       type: racial
-    - _id: 84gehggt
+    84gehggt:
+      _id: 84gehggt
       formula: '-2'
       target: cha
       type: racial
-    - _id: cmax7suv
+    cmax7suv:
+      _id: cmax7suv
       formula: '2'
       target: skill.acr
       type: racial
-    - _id: 7q8uzkbe
+    v9u9lwzn:
+      _id: v9u9lwzn
       formula: '2'
-      target: skill.ste
+      target: wis
       type: racial
   creatureSubtypes:
     - vanara

@@ -7,11 +7,13 @@ img: icons/magic/defensive/barrier-shield-dome-deflect-blue.webp
 name: Deflection Aura
 system:
   changes:
-    - _id: gZgYBwPd
+    gZgYBwPd:
+      _id: gZgYBwPd
       formula: '2'
       target: ac
       type: deflection
-    - _id: ijNukA1y
+    ijNukA1y:
+      _id: ijNukA1y
       formula: '2'
       target: cmd
       type: deflection

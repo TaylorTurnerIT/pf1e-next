@@ -7,7 +7,8 @@ img: icons/creatures/eyes/humanoid-single-blind.webp
 name: Darkvision, Greater
 system:
   changes:
-    - _id: I9WS5kKI
+    I9WS5kKI:
+      _id: I9WS5kKI
       formula: '120'
       operator: set
       target: sensedv

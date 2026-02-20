@@ -15,7 +15,8 @@ system:
       name: Use
       sort: 0
   changes:
-    - _id: cl9ar24j
+    cl9ar24j:
+      _id: cl9ar24j
       formula: '2'
       target: skill.dis
       type: circumstance

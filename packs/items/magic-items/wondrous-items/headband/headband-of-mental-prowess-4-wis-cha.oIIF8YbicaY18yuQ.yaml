@@ -15,13 +15,15 @@ system:
   aura:
     school: trs
   changes:
-    - _id: dzmxiaiz
-      formula: '4'
-      target: wis
-      type: enh
-    - _id: NcE0NWAP
+    NcE0NWAP:
+      _id: NcE0NWAP
       formula: '4'
       target: cha
+      type: enh
+    dzmxiaiz:
+      _id: dzmxiaiz
+      formula: '4'
+      target: wis
       type: enh
   cl: 12
   description:

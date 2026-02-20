@@ -11,7 +11,8 @@ system:
       - Cleric
       - Inquisitor
   changes:
-    - _id: EigEUDyq
+    EigEUDyq:
+      _id: EigEUDyq
       formula: '1'
       target: bonusFeats
       type: untyped

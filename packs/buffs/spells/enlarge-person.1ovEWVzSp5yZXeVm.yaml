@@ -7,26 +7,31 @@ img: icons/magic/control/silhouette-grow-shrink-tan.webp
 name: Enlarge Person
 system:
   changes:
-    - _id: xRCU1fzc
-      formula: '2'
-      target: str
-      type: size
-    - _id: 0mV4oumV
+    0mV4oumV:
+      _id: 0mV4oumV
       formula: '-2'
       target: dex
       type: size
-    - _id: Arn47LiL
+    Arn47LiL:
+      _id: Arn47LiL
       formula: '-2'
       target: carryStr
       type: untyped
-    - _id: LgrZLyFq
+    LgrZLyFq:
+      _id: LgrZLyFq
       formula: '-0.5'
       target: carryMult
       type: untyped
-    - _id: MnTVtnTS
+    MnTVtnTS:
+      _id: MnTVtnTS
       formula: '1'
       target: size
       type: untyped
+    xRCU1fzc:
+      _id: xRCU1fzc
+      formula: '2'
+      target: str
+      type: size
   description:
     instructions: <p>Set item level to caster level.</p>
     value: >-

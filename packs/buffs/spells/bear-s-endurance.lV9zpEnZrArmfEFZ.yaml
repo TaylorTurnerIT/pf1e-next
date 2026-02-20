@@ -7,7 +7,8 @@ img: icons/creatures/abilities/bear-roar-bite-brown-green.webp
 name: Bear's Endurance
 system:
   changes:
-    - _id: wp3yjxvr
+    wp3yjxvr:
+      _id: wp3yjxvr
       formula: '4'
       target: con
       type: enh

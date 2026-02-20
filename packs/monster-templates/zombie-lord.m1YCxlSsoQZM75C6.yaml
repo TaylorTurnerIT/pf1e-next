@@ -13,21 +13,25 @@ system:
   changeFlags:
     - noAblScore.con
   changes:
-    - _id: O10bPuDI
-      formula: lookup(@size - 2, 0, 1, 2, 3, 4, 7, 11)
-      target: nac
-      type: untyped
-    - _id: 6avhhqzy
+    6avhhqzy:
+      _id: 6avhhqzy
       formula: '2'
       target: str
       type: untyped
-    - _id: vghuu9vx
-      formula: '2'
-      target: dex
-      type: untyped
-    - _id: 9QEflQd0
+    9QEflQd0:
+      _id: 9QEflQd0
       formula: (4 + @abilities.int.mod) * @attributes.hd.total
       target: bonusSkillRanks
+      type: untyped
+    O10bPuDI:
+      _id: O10bPuDI
+      formula: lookup(@size - 2, 0, 1, 2, 3, 4, 7, 11)
+      target: nac
+      type: untyped
+    vghuu9vx:
+      _id: vghuu9vx
+      formula: '2'
+      target: dex
       type: untyped
   crOffset: '1'
   creatureTypes:

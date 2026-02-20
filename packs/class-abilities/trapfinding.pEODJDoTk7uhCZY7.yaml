@@ -12,7 +12,8 @@ system:
       - Investigator
       - Slayer
   changes:
-    - _id: vhodw42z
+    vhodw42z:
+      _id: vhodw42z
       formula: max(1, floor(@class.unlevel / 2))
       target: skill.dev
       type: untyped

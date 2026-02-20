@@ -13,22 +13,26 @@ system:
   changeFlags:
     - noAblScore.con
   changes:
-    - _id: vnyyukym
-      formula: '2'
-      target: str
-      type: untyped
-    - _id: osi23s1e
-      formula: '2'
-      target: dex
-      type: untyped
-    - _id: K6HluKUW
-      formula: lookup(@size, 0, 0, 0, 1, 2, 2, 3, 6, 10)
-      target: nac
-      type: untyped
-    - _id: 9vmCKgyL
+    9vmCKgyL:
+      _id: 9vmCKgyL
       formula: '1'
       target: bonusFeats
       type: untypedPerm
+    K6HluKUW:
+      _id: K6HluKUW
+      formula: lookup(@size, 0, 0, 0, 1, 2, 2, 3, 6, 10)
+      target: nac
+      type: untyped
+    osi23s1e:
+      _id: osi23s1e
+      formula: '2'
+      target: dex
+      type: untyped
+    vnyyukym:
+      _id: vnyyukym
+      formula: '2'
+      target: str
+      type: untyped
   classSkills:
     - clm
     - dis

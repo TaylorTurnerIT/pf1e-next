@@ -6,14 +6,16 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Shadowbound Creature
 system:
   changes:
-    - _id: us3qj1su
-      formula: max(1, floor(@details.cr.total / 4))
-      target: ac
-      type: deflection
-    - _id: 5ab9w1cd
+    5ab9w1cd:
+      _id: 5ab9w1cd
       formula: '4'
       target: con
       type: untyped
+    us3qj1su:
+      _id: us3qj1su
+      formula: max(1, floor(@details.cr.total / 4))
+      target: ac
+      type: deflection
   crOffset: '1'
   description:
     value: >-

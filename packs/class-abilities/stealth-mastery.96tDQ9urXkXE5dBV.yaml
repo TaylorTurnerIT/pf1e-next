@@ -10,7 +10,8 @@ system:
     classes:
       - Oracle
   changes:
-    - _id: KTudnRbV
+    KTudnRbV:
+      _id: KTudnRbV
       formula: 1 + gte(@class.level, 8)
       target: bonusFeats
       type: untyped

@@ -6,7 +6,8 @@ img: systems/pf1/icons/feats/agile-maneuvers.jpg
 name: Agile Maneuvers
 system:
   changes:
-    - _id: t7xzgayi
+    t7xzgayi:
+      _id: t7xzgayi
       formula: >-
         if(gt(@abilities.dex.mod, @abilities.str.mod), @abilities.dex.mod -
         @abilities.str.mod)

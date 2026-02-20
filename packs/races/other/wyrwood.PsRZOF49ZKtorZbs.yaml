@@ -7,17 +7,20 @@ img: icons/equipment/head/mask-carved-wood-brown.webp
 name: Wyrwood
 system:
   changes:
-    - _id: jr8cauoc
+    izdo32ly:
+      _id: izdo32ly
+      formula: '-2'
+      target: cha
+      type: racial
+    jr8cauoc:
+      _id: jr8cauoc
       formula: '2'
       target: dex
       type: racial
-    - _id: tsqhgti0
+    tsqhgti0:
+      _id: tsqhgti0
       formula: '2'
       target: int
-      type: racial
-    - _id: izdo32ly
-      formula: '-2'
-      target: cha
       type: racial
   creatureTypes:
     - construct

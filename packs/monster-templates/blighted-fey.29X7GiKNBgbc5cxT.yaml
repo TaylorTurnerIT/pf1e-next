@@ -10,42 +10,51 @@ system:
     type: absolute
     value: ce
   changes:
-    - _id: is3h94db
-      formula: '2'
-      target: nac
-      type: untyped
-    - _id: CUa1drft
-      formula: 11 + @details.cr.total
-      target: spellResist
-      type: untyped
-    - _id: i6sipaz2
-      formula: '4'
-      target: str
-      type: untyped
-    - _id: 7vwt8ymv
-      formula: '4'
-      target: con
-      type: untyped
-    - _id: 6bufyppp
+    6bufyppp:
+      _id: 6bufyppp
       formula: '2'
       target: cha
       type: untyped
-    - _id: Rb7fqI86
-      formula: '1'
-      target: bonusFeats
+    7vwt8ymv:
+      _id: 7vwt8ymv
+      formula: '4'
+      target: con
       type: untyped
-    - _id: 8hvxr882
+    8hvxr882:
+      _id: 8hvxr882
       formula: '2'
       target: skill.kna
       type: racial
-    - _id: 9bx9alkp
+    9bx9alkp:
+      _id: 9bx9alkp
       formula: '2'
       target: skill.per
       type: racial
-    - _id: gftmoy63
+    CUa1drft:
+      _id: CUa1drft
+      formula: 11 + @details.cr.total
+      target: spellResist
+      type: untyped
+    Rb7fqI86:
+      _id: Rb7fqI86
+      formula: '1'
+      target: bonusFeats
+      type: untyped
+    gftmoy63:
+      _id: gftmoy63
       formula: '2'
       target: skill.ste
       type: racial
+    i6sipaz2:
+      _id: i6sipaz2
+      formula: '4'
+      target: str
+      type: untyped
+    is3h94db:
+      _id: is3h94db
+      formula: '2'
+      target: nac
+      type: untyped
   ci:
     - disease
     - paralyze

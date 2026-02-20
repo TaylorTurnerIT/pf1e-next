@@ -7,7 +7,8 @@ img: icons/equipment/head/hood-ringed-leather-red.webp
 name: Veil
 system:
   changes:
-    - _id: 3UdzLzOS
+    3UdzLzOS:
+      _id: 3UdzLzOS
       formula: '2'
       target: skill.blf
       type: circumstance

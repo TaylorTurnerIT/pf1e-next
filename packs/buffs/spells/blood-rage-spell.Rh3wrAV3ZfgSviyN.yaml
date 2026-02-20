@@ -7,12 +7,14 @@ img: icons/skills/wounds/blood-cells-vessel-red.webp
 name: Blood Rage (Spell)
 system:
   changes:
-    - _id: 19Wm3jHO
+    19Wm3jHO:
+      _id: 19Wm3jHO
       formula: max(-5, ceil(min(0, (@attributes.hp.value - @item.uses.value) / 5)))
       priority: -1
       target: ac
       type: untyped
-    - _id: tPLtMdTQ
+    tPLtMdTQ:
+      _id: tPLtMdTQ
       formula: >-
         min(10, floor(max(0, (@item.uses.value - @attributes.hp.value)) / 5) *
         2)

@@ -9,7 +9,8 @@ system:
     classes:
       - Oracle
   changes:
-    - _id: 1novvvy9
+    1novvvy9:
+      _id: 1novvvy9
       formula: if(gte(@class.unlevel, 5), 4)
       target: init
       type: insight

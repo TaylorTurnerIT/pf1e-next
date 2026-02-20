@@ -6,13 +6,15 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Possessed Creature
 system:
   changes:
-    - _id: m65sere2
-      formula: '4'
-      target: will
-      type: untyped
-    - _id: fvzudl47
+    fvzudl47:
+      _id: fvzudl47
       formula: '4'
       target: cha
+      type: untyped
+    m65sere2:
+      _id: m65sere2
+      formula: '4'
+      target: will
       type: untyped
   crOffset: '1'
   description:

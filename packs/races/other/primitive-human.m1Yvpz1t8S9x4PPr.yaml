@@ -7,22 +7,26 @@ img: icons/weapons/clubs/club-bone-blue.webp
 name: Primitive Human
 system:
   changes:
-    - _id: ywxkp0hu
-      formula: '1'
-      target: bonusFeats
-      type: untyped
-    - _id: umJaAVhQ
-      formula: '2'
-      target: skill.clm
-      type: racial
-    - _id: w8SjP0SX
-      formula: '2'
-      target: skill.sur
-      type: racial
-    - _id: XyRDtkJ3
+    XyRDtkJ3:
+      _id: XyRDtkJ3
       formula: '2'
       target: skill.swm
       type: racial
+    umJaAVhQ:
+      _id: umJaAVhQ
+      formula: '2'
+      target: skill.clm
+      type: racial
+    w8SjP0SX:
+      _id: w8SjP0SX
+      formula: '2'
+      target: skill.sur
+      type: racial
+    ywxkp0hu:
+      _id: ywxkp0hu
+      formula: '1'
+      target: bonusFeats
+      type: untyped
   creatureSubtypes:
     - human
   creatureTypes:

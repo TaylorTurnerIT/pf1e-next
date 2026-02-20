@@ -10,11 +10,13 @@ system:
     classes:
       - Oracle
   changes:
-    - _id: 6m5362vy
+    6m5362vy:
+      _id: 6m5362vy
       formula: '@abilities.cha.mod - @abilities.dex.mod'
       target: ac
       type: untyped
-    - _id: t3bpvqhe
+    t3bpvqhe:
+      _id: t3bpvqhe
       formula: '@abilities.cha.mod - @abilities.dex.mod'
       target: cmd
       type: untyped

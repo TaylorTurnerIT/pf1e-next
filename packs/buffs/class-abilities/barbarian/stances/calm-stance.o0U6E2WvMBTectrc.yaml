@@ -7,25 +7,30 @@ img: icons/magic/holy/meditation-chi-focus-blue.webp
 name: Calm Stance
 system:
   changes:
-    - _id: GermLGLP
+    GermLGLP:
+      _id: GermLGLP
       formula: '- (2 + floor((@classes.barbarianUnchained.level - 2) / 9))'
       target: mattack
       type: untyped
-    - _id: VMgJfOZR
+    VMgJfOZR:
+      _id: VMgJfOZR
       formula: '- (2 + floor((@classes.barbarianUnchained.level - 2) / 9))'
       target: mwdamage
       type: untyped
-    - _id: kDQYenzV
+    k34t9iHY:
+      _id: k34t9iHY
+      formula: '2'
+      target: ac
+      type: untyped
+    kDQYenzV:
+      _id: kDQYenzV
       formula: '- (2 + floor((@classes.barbarianUnchained.level - 2) / 9))'
       target: twdamage
       type: untyped
-    - _id: ry2P7xT1
+    ry2P7xT1:
+      _id: ry2P7xT1
       formula: '- (2 + floor((@classes.barbarianUnchained.level - 2) / 9))'
       target: will
-      type: untyped
-    - _id: k34t9iHY
-      formula: '2'
-      target: ac
       type: untyped
   contextNotes:
     SvUAp1KOTRj9ota1:

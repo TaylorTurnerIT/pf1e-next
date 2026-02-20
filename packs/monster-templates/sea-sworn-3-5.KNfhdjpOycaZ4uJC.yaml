@@ -6,17 +6,20 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Sea-Sworn (3.5)
 system:
   changes:
-    - _id: fcboolpn
-      formula: '3'
-      target: nac
+    6bmxmz9x:
+      _id: 6bmxmz9x
+      formula: '-2'
+      target: cha
       type: untyped
-    - _id: 7ypcg10t
+    7ypcg10t:
+      _id: 7ypcg10t
       formula: '4'
       target: str
       type: untyped
-    - _id: 6bmxmz9x
-      formula: '-2'
-      target: cha
+    fcboolpn:
+      _id: fcboolpn
+      formula: '3'
+      target: nac
       type: untyped
   crOffset: '1'
   description:

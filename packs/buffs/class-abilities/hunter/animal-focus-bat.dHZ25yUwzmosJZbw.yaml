@@ -7,12 +7,14 @@ img: systems/pf1/icons/items/inventory/monster-bat.jpg
 name: Animal Focus (Bat)
 system:
   changes:
-    - _id: Ts6EWNLg
+    Ts6EWNLg:
+      _id: Ts6EWNLg
       formula: ifelse(lte(@item.level, 8), 30, 60)
       operator: set
       target: sensedv
       type: racial
-    - _id: f3oBke3R
+    f3oBke3R:
+      _id: f3oBke3R
       formula: if(gte(@item.level, 15), 10)
       operator: set
       target: sensebse

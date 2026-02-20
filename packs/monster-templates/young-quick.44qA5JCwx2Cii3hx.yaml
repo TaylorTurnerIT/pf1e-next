@@ -7,101 +7,125 @@ name: Young (Quick)
 system:
   acquired: true
   changes:
-    - _id: JhLbwDEb
-      formula: '2'
-      target: dexChecks
-      type: untyped
-    - _id: U5QsJ0aa
-      formula: '2'
-      target: rattack
-      type: untyped
-    - _id: NBV6aJC8
-      formula: '2'
-      target: tattack
-      type: untyped
-    - _id: NeyNhgiK
-      formula: '2'
-      target: ref
-      type: untyped
-    - _id: TCLxT4Q1
-      formula: '2'
-      target: dexSkills
-      type: untyped
-    - _id: E94Czuu4
-      formula: '-2 * @attributes.hd.total'
-      target: mhp
-      type: untyped
-    - _id: QE0OIa58
-      formula: '-2'
-      target: strChecks
-      type: untyped
-    - _id: S9y1tMol
-      formula: '-2'
-      target: conChecks
-      type: untyped
-    - _id: 3aWHaqKK
+    3aWHaqKK:
+      _id: 3aWHaqKK
       formula: '-2'
       target: intChecks
       type: untyped
-    - _id: b5m10jFW
-      formula: '-2'
-      target: wisChecks
-      type: untyped
-    - _id: c23GAtn0
-      formula: '-2'
-      target: chaChecks
-      type: untyped
-    - _id: tWPkHMfW
-      formula: '-2'
-      target: wattack
-      type: untyped
-    - _id: 97VZXbZk
+    97VZXbZk:
+      _id: 97VZXbZk
       formula: '-2'
       target: sattack
       type: untyped
-    - _id: IB1VjIWJ
-      formula: '-2'
-      target: mattack
-      type: untyped
-    - _id: 9nzLPS9r
+    9nzLPS9r:
+      _id: 9nzLPS9r
       formula: '-2'
       target: nattack
       type: untyped
-    - _id: GeReEtuf
+    AP0Z5isb:
+      _id: AP0Z5isb
       formula: '-2'
-      target: cmb
+      target: chaSkills
       type: untyped
-    - _id: KeUahds0
-      formula: '-2'
-      target: mdamage
-      type: untyped
-    - _id: yfzZiRSF
-      formula: '-2'
-      target: fort
-      type: untyped
-    - _id: cl3X5SXx
-      formula: '-2'
-      target: will
-      type: untyped
-    - _id: evkkefZr
-      formula: '-2'
-      target: strSkills
-      type: untyped
-    - _id: BHWi5asX
+    BHWi5asX:
+      _id: BHWi5asX
       formula: '-2'
       target: conSkills
       type: untyped
-    - _id: au20dZCX
+    E94Czuu4:
+      _id: E94Czuu4
+      formula: '-2 * @attributes.hd.total'
+      target: mhp
+      type: untyped
+    GeReEtuf:
+      _id: GeReEtuf
+      formula: '-2'
+      target: cmb
+      type: untyped
+    IB1VjIWJ:
+      _id: IB1VjIWJ
+      formula: '-2'
+      target: mattack
+      type: untyped
+    JhLbwDEb:
+      _id: JhLbwDEb
+      formula: '2'
+      target: dexChecks
+      type: untyped
+    KeUahds0:
+      _id: KeUahds0
+      formula: '-2'
+      target: mdamage
+      type: untyped
+    NBV6aJC8:
+      _id: NBV6aJC8
+      formula: '2'
+      target: tattack
+      type: untyped
+    NeyNhgiK:
+      _id: NeyNhgiK
+      formula: '2'
+      target: ref
+      type: untyped
+    QE0OIa58:
+      _id: QE0OIa58
+      formula: '-2'
+      target: strChecks
+      type: untyped
+    S9y1tMol:
+      _id: S9y1tMol
+      formula: '-2'
+      target: conChecks
+      type: untyped
+    TCLxT4Q1:
+      _id: TCLxT4Q1
+      formula: '2'
+      target: dexSkills
+      type: untyped
+    U5QsJ0aa:
+      _id: U5QsJ0aa
+      formula: '2'
+      target: rattack
+      type: untyped
+    au20dZCX:
+      _id: au20dZCX
       formula: '-2'
       target: intSkills
       type: untyped
-    - _id: ku55vuo0
+    b5m10jFW:
+      _id: b5m10jFW
+      formula: '-2'
+      target: wisChecks
+      type: untyped
+    c23GAtn0:
+      _id: c23GAtn0
+      formula: '-2'
+      target: chaChecks
+      type: untyped
+    cl3X5SXx:
+      _id: cl3X5SXx
+      formula: '-2'
+      target: will
+      type: untyped
+    evkkefZr:
+      _id: evkkefZr
+      formula: '-2'
+      target: strSkills
+      type: untyped
+    ku55vuo0:
+      _id: ku55vuo0
       formula: '-2'
       target: wisSkills
       type: untyped
-    - _id: AP0Z5isb
+    tWPkHMfW:
+      _id: tWPkHMfW
       formula: '-2'
-      target: chaSkills
+      target: wattack
+      type: untyped
+    yfzZiRSF:
+      _id: yfzZiRSF
+      formula: '-2'
+      target: fort
       type: untyped
   description:
     value: >-

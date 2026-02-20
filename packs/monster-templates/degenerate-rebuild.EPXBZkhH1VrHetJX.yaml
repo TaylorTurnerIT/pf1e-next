@@ -6,29 +6,35 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Degenerate (Rebuild)
 system:
   changes:
-    - _id: 5bjp94xy
-      formula: '-4'
-      target: str
-      type: untyped
-    - _id: qqslemma
-      formula: '-4'
-      target: dex
-      type: untyped
-    - _id: 0faqhbu0
+    0faqhbu0:
+      _id: 0faqhbu0
       formula: '-4'
       target: con
       type: untyped
-    - _id: rrgtudre
+    5bjp94xy:
+      _id: 5bjp94xy
       formula: '-4'
-      target: int
+      target: str
       type: untyped
-    - _id: 7cv4ckht
+    7cv4ckht:
+      _id: 7cv4ckht
       formula: '-4'
       target: wis
       type: untyped
-    - _id: jdlcziix
+    jdlcziix:
+      _id: jdlcziix
       formula: '-4'
       target: cha
+      type: untyped
+    qqslemma:
+      _id: qqslemma
+      formula: '-4'
+      target: dex
+      type: untyped
+    rrgtudre:
+      _id: rrgtudre
+      formula: '-4'
+      target: int
       type: untyped
   crOffset: '-1'
   description:

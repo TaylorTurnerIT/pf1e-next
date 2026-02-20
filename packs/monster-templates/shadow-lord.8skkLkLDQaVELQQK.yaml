@@ -11,18 +11,21 @@ system:
     type: relative
     value: e
   changes:
-    - _id: TRkigjLk
+    TRkigjLk:
+      _id: TRkigjLk
       formula: '4'
       target: dex
       type: untyped
-    - _id: kvRtvHEW
-      formula: '4'
-      target: cha
-      type: untyped
-    - _id: bvKDkQK2
+    bvKDkQK2:
+      _id: bvKDkQK2
       formula: '8'
       target: skill.ste
       type: racial
+    kvRtvHEW:
+      _id: kvRtvHEW
+      formula: '4'
+      target: cha
+      type: untyped
   crOffset: '2'
   description:
     value: >-

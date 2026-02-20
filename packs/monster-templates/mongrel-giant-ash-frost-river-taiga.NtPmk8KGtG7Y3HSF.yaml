@@ -6,7 +6,8 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Mongrel Giant (Ash, Frost, River, Taiga)
 system:
   changes:
-    - _id: 0fz0x1ax
+    0fz0x1ax:
+      _id: 0fz0x1ax
       formula: '4'
       target: con
       type: untyped

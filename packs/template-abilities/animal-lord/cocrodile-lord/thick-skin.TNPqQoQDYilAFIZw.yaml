@@ -8,7 +8,8 @@ name: Thick Skin
 system:
   abilityType: ex
   changes:
-    - _id: c4qZuurE
+    c4qZuurE:
+      _id: c4qZuurE
       formula: '2'
       target: nac
       type: untyped

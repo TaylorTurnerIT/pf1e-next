@@ -7,11 +7,13 @@ img: icons/equipment/feet/shoes-simple-leaf-green.webp
 name: Track-obscuring soles
 system:
   changes:
-    - _id: njwLpAgE
+    njwLpAgE:
+      _id: njwLpAgE
       formula: '-2'
       target: skill.acr
       type: untyped
-    - _id: qs3Sh8RF
+    qs3Sh8RF:
+      _id: qs3Sh8RF
       formula: '-2'
       target: skill.ste
       type: untyped

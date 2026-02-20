@@ -10,13 +10,15 @@ system:
     classes:
       - Druid
   changes:
-    - _id: ghuk6l76
-      formula: '2'
-      target: skill.kna
-      type: untyped
-    - _id: 02pgkjh1
+    02pgkjh1:
+      _id: 02pgkjh1
       formula: '2'
       target: skill.sur
+      type: untyped
+    ghuk6l76:
+      _id: ghuk6l76
+      formula: '2'
+      target: skill.kna
       type: untyped
   description:
     value: >-

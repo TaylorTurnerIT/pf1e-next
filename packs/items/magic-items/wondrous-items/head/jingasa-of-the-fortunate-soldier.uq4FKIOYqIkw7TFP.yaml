@@ -22,7 +22,8 @@ system:
   aura:
     school: div
   changes:
-    - _id: GOlwO7M3
+    GOlwO7M3:
+      _id: GOlwO7M3
       formula: '1'
       target: ac
       type: deflection

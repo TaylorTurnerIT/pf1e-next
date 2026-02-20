@@ -8,7 +8,8 @@ name: Spider Climb (Nosferatu)
 system:
   abilityType: ex
   changes:
-    - _id: 9ScRmCGw
+    9ScRmCGw:
+      _id: 9ScRmCGw
       formula: '20'
       target: climbSpeed
       type: untyped

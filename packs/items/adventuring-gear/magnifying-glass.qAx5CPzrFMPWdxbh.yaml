@@ -7,7 +7,8 @@ img: icons/tools/scribal/magnifying-glass.webp
 name: Magnifying glass
 system:
   changes:
-    - _id: GZGvR8oI
+    GZGvR8oI:
+      _id: GZGvR8oI
       formula: '2'
       target: skill.apr
       type: circumstance

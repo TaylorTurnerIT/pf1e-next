@@ -6,7 +6,8 @@ img: systems/pf1/icons/feats/lighting-reflexes.jpg
 name: Lightning Reflexes
 system:
   changes:
-    - _id: ni86uxwa
+    ni86uxwa:
+      _id: ni86uxwa
       formula: '2'
       target: ref
       type: untyped

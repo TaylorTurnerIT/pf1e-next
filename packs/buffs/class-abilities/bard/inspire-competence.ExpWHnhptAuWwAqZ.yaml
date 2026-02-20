@@ -7,7 +7,8 @@ img: systems/pf1/icons/feats/tiring-critical.jpg
 name: Inspire Competence
 system:
   changes:
-    - _id: 0y1p8pzy
+    0y1p8pzy:
+      _id: 0y1p8pzy
       formula: clamp(floor((@item.level + 5) / 4), 2, 6)
       target: skill.acr
       type: competence

@@ -7,22 +7,26 @@ img: icons/magic/water/water-elemental-blue-teeth.webp
 name: Sahuagin
 system:
   changes:
-    - _id: hwuykuqm
-      formula: '2'
-      target: str
-      type: racial
-    - _id: 2fjyz0d4
+    2fjyz0d4:
+      _id: 2fjyz0d4
       formula: '2'
       target: wis
       type: racial
-    - _id: pc4inehz
-      formula: '-2'
-      target: cha
+    hwuykuqm:
+      _id: hwuykuqm
+      formula: '2'
+      target: str
       type: racial
-    - _id: j48hua2n
+    j48hua2n:
+      _id: j48hua2n
       formula: '3'
       target: nac
       type: base
+    pc4inehz:
+      _id: pc4inehz
+      formula: '-2'
+      target: cha
+      type: racial
   classSkills:
     - swm
   creatureSubtypes:

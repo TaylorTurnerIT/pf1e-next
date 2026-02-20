@@ -13,7 +13,8 @@ system:
       - Slayer
       - Ninja
   changes:
-    - _id: caqlmh1h
+    caqlmh1h:
+      _id: caqlmh1h
       formula: '1'
       target: bonusFeats
       type: untyped

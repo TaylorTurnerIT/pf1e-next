@@ -7,7 +7,8 @@ img: icons/magic/perception/orb-crystal-ball-scrying-blue.webp
 name: Veemod (Green)
 system:
   changes:
-    - _id: eA8BYlpw
+    eA8BYlpw:
+      _id: eA8BYlpw
       formula: '10'
       target: skill.per
       type: competence

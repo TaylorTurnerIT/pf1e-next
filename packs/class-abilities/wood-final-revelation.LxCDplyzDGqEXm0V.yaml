@@ -9,7 +9,8 @@ system:
     classes:
       - Oracle
   changes:
-    - _id: v8mhdg8m
+    v8mhdg8m:
+      _id: v8mhdg8m
       formula: '4'
       target: nac
       type: untyped

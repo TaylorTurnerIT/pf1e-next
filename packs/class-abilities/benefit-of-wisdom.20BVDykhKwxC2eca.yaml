@@ -10,7 +10,8 @@ system:
     classes:
       - Shaman
   changes:
-    - _id: rwkhgozs
+    rwkhgozs:
+      _id: rwkhgozs
       formula: '@abilities.wis.mod - @abilities.int.mod'
       target: intSkills
       type: untyped

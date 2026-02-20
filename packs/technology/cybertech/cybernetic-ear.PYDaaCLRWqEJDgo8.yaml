@@ -7,7 +7,8 @@ img: icons/commodities/tech/sensor-brown.webp
 name: Cybernetic Ear
 system:
   changes:
-    - _id: 4zZ50jho
+    4zZ50jho:
+      _id: 4zZ50jho
       formula: '2'
       target: skill.per
       type: circumstance

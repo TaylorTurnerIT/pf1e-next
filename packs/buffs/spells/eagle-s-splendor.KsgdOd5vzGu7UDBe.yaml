@@ -7,7 +7,8 @@ img: icons/creatures/birds/corvid-flying-wings-purple.webp
 name: Eagle's Splendor
 system:
   changes:
-    - _id: rzpoixra
+    rzpoixra:
+      _id: rzpoixra
       formula: '4'
       target: cha
       type: enh

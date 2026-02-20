@@ -10,7 +10,8 @@ system:
     classes:
       - Ranger
   changes:
-    - _id: mac5t9bg
+    mac5t9bg:
+      _id: mac5t9bg
       formula: floor((@class.unlevel + 2) / 4)
       target: bonusFeats
       type: untyped

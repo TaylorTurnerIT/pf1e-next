@@ -10,7 +10,8 @@ system:
     classes:
       - Sorcerer
   changes:
-    - _id: 3bd9tl1e
+    3bd9tl1e:
+      _id: 3bd9tl1e
       formula: 1 + (floor((@class.unlevel - 3) / 4))
       target: init
       type: insight

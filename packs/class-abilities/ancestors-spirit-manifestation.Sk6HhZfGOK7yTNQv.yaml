@@ -9,7 +9,8 @@ system:
     classes:
       - Shaman
   changes:
-    - _id: aas5uzh2
+    aas5uzh2:
+      _id: aas5uzh2
       formula: '@abilities.cha.mod'
       target: allSavingThrows
       type: untyped

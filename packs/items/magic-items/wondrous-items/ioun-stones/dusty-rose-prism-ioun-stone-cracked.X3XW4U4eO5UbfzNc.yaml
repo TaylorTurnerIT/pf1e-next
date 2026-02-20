@@ -9,7 +9,8 @@ system:
   aura:
     school: misc
   changes:
-    - _id: eMekT3nt
+    eMekT3nt:
+      _id: eMekT3nt
       formula: '1'
       target: init
       type: competence

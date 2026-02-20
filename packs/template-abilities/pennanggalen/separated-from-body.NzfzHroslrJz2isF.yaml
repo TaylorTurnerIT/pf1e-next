@@ -7,30 +7,35 @@ img: icons/magic/unholy/projectile-helix-blood-red.webp
 name: Separated from body
 system:
   changes:
-    - _id: FOYafR22
+    FOYafR22:
+      _id: FOYafR22
       formula: '0'
       operator: set
       target: landSpeed
       type: untyped
-    - _id: y3o9JW4v
-      formula: '0'
+    QD7WHuMh:
+      _id: QD7WHuMh
+      formula: '60'
       operator: set
-      target: climbSpeed
+      target: flySpeed
       type: untyped
-    - _id: UqPAUxsc
+    UqPAUxsc:
+      _id: UqPAUxsc
       formula: '0'
       operator: set
       target: swimSpeed
       type: untyped
-    - _id: jAwxkbVS
+    jAwxkbVS:
+      _id: jAwxkbVS
       formula: '0'
       operator: set
       target: burrowSpeed
       type: untyped
-    - _id: QD7WHuMh
-      formula: '60'
+    y3o9JW4v:
+      _id: y3o9JW4v
+      formula: '0'
       operator: set
-      target: flySpeed
+      target: climbSpeed
       type: untyped
   description:
     instructions: >-

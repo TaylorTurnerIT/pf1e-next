@@ -10,7 +10,8 @@ system:
     classes:
       - Sorcerer
   changes:
-    - _id: 0jaxfo9p
+    0jaxfo9p:
+      _id: 0jaxfo9p
       formula: floor((@class.unlevel - 9) / 4) + 1
       target: nac
       type: racial

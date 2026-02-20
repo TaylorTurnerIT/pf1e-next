@@ -10,17 +10,20 @@ system:
     classes:
       - Wizard
   changes:
-    - _id: m2d5u906
+    0szwiif8:
+      _id: 0szwiif8
       formula: 2 + floor(@class.unlevel / 5)
-      target: skill.blf
+      target: skill.int
       type: untyped
-    - _id: 88fd5nrn
+    88fd5nrn:
+      _id: 88fd5nrn
       formula: 2 + floor(@class.unlevel / 5)
       target: skill.dip
       type: untyped
-    - _id: 0szwiif8
+    m2d5u906:
+      _id: m2d5u906
       formula: 2 + floor(@class.unlevel / 5)
-      target: skill.int
+      target: skill.blf
       type: untyped
   description:
     value: >-

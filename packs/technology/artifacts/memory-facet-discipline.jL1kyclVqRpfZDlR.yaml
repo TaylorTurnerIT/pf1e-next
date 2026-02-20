@@ -23,7 +23,8 @@ system:
       sort: 0
   artifact: true
   changes:
-    - _id: XUbGtFhd
+    XUbGtFhd:
+      _id: XUbGtFhd
       formula: '2'
       target: int
       type: enh

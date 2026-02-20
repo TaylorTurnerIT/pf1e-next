@@ -7,11 +7,13 @@ img: systems/pf1/icons/skills/red_26.jpg
 name: Syrinx
 system:
   changes:
-    - _id: atvhssz0
+    atvhssz0:
+      _id: atvhssz0
       formula: '2'
       target: wis
       type: racial
-    - _id: m66aoz86
+    m66aoz86:
+      _id: m66aoz86
       formula: '-2'
       target: dex
       type: racial

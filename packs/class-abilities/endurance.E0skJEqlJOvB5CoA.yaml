@@ -9,7 +9,8 @@ system:
     classes:
       - Ranger
   changes:
-    - _id: f9Z61dbH
+    f9Z61dbH:
+      _id: f9Z61dbH
       formula: '1'
       target: bonusFeats
       type: untyped

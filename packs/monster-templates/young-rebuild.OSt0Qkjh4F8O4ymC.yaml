@@ -7,26 +7,31 @@ name: Young (Rebuild)
 system:
   acquired: true
   changes:
-    - _id: jnhu8bwm
+    gXg5DDmC:
+      _id: gXg5DDmC
+      formula: '-1'
+      target: size
+      type: untyped
+    jnhu8bwm:
+      _id: jnhu8bwm
       formula: '-min(2, @ac.natural.total)'
       priority: -10
       target: nac
       type: untyped
-    - _id: jzankxwi
+    jzankxwi:
+      _id: jzankxwi
       formula: '-4'
       target: str
       type: untyped
-    - _id: w7c4m08y
-      formula: '-4'
-      target: con
-      type: untyped
-    - _id: t3p96nbw
+    t3p96nbw:
+      _id: t3p96nbw
       formula: '4'
       target: dex
       type: size
-    - _id: gXg5DDmC
-      formula: '-1'
-      target: size
+    w7c4m08y:
+      _id: w7c4m08y
+      formula: '-4'
+      target: con
       type: untyped
   crOffset: '-1'
   description:

@@ -15,11 +15,13 @@ system:
   aura:
     school: trs
   changes:
-    - _id: dzmxiaiz
+    dzmxiaiz:
+      _id: dzmxiaiz
       formula: '4'
       target: int
       type: enh
-    - _id: o3Q0ZQ0z
+    o3Q0ZQ0z:
+      _id: o3Q0ZQ0z
       formula: '4'
       target: wis
       type: enh

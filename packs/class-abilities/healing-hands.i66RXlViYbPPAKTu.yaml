@@ -10,7 +10,8 @@ system:
     classes:
       - Oracle
   changes:
-    - _id: dl3j031g
+    dl3j031g:
+      _id: dl3j031g
       formula: '4'
       target: skill.hea
       type: untyped

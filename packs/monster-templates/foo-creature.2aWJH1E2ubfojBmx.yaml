@@ -10,25 +10,30 @@ system:
     type: relative
     value: g
   changes:
-    - _id: yao1b6ww
-      formula: '2'
-      target: nac
+    7w7HYL5h:
+      _id: 7w7HYL5h
+      formula: '1'
+      target: bonusFeats
       type: untyped
-    - _id: kgdxqdt5
+    kgdxqdt5:
+      _id: kgdxqdt5
       formula: '2'
       target: str
       type: untyped
-    - _id: wn8es3t9
-      formula: '2'
-      target: con
-      type: untyped
-    - _id: m1ffcu65
+    m1ffcu65:
+      _id: m1ffcu65
       formula: '4'
       target: int
       type: untyped
-    - _id: 7w7HYL5h
-      formula: '1'
-      target: bonusFeats
+    wn8es3t9:
+      _id: wn8es3t9
+      formula: '2'
+      target: con
+      type: untyped
+    yao1b6ww:
+      _id: yao1b6ww
+      formula: '2'
+      target: nac
       type: untyped
   crOffset: '1'
   creatureSubtypes:

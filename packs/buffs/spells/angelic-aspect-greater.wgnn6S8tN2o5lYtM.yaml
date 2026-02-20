@@ -9,12 +9,14 @@ system:
   changeFlags:
     - lowLightVision
   changes:
-    - _id: 9svsXEF0
+    9svsXEF0:
+      _id: 9svsXEF0
       formula: '60'
       operator: set
       target: flySpeed
       type: untyped
-    - _id: hoHLmNb3
+    hoHLmNb3:
+      _id: hoHLmNb3
       formula: '60'
       operator: set
       target: sensedv

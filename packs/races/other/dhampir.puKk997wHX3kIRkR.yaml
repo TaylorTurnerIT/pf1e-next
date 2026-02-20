@@ -7,25 +7,30 @@ img: icons/magic/death/mouth-bite-fangs-vampire.webp
 name: Dhampir
 system:
   changes:
-    - _id: mcct1d90
-      formula: '2'
-      target: dex
-      type: racial
-    - _id: ixhtav91
-      formula: '2'
-      target: cha
-      type: racial
-    - _id: fzof61tb
+    fzof61tb:
+      _id: fzof61tb
       formula: '-2'
       target: con
       type: racial
-    - _id: wscus995
+    ixhtav91:
+      _id: ixhtav91
       formula: '2'
-      target: skill.blf
+      target: cha
       type: racial
-    - _id: rdnznait
+    mcct1d90:
+      _id: mcct1d90
+      formula: '2'
+      target: dex
+      type: racial
+    rdnznait:
+      _id: rdnznait
       formula: '2'
       target: skill.per
+      type: racial
+    wscus995:
+      _id: wscus995
+      formula: '2'
+      target: skill.blf
       type: racial
   creatureSubtypes:
     - Dhampir

@@ -25,11 +25,13 @@ system:
   aura:
     school: con
   changes:
-    - _id: Efsdxb2R
+    Efsdxb2R:
+      _id: Efsdxb2R
       formula: '4'
       target: allSavingThrows
       type: resist
-    - _id: OdKjG6gL
+    OdKjG6gL:
+      _id: OdKjG6gL
       formula: '4'
       target: cl
       type: untyped

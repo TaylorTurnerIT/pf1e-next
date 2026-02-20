@@ -7,15 +7,18 @@ img: icons/magic/control/buff-strength-muscle-damage-orange.webp
 name: Heroism, Greater
 system:
   changes:
-    - _id: nueem2us
+    nueem2us:
+      _id: nueem2us
       formula: '4'
       target: attack
       type: morale
-    - _id: qmgiyv88
+    qmgiyv88:
+      _id: qmgiyv88
       formula: '4'
       target: allSavingThrows
       type: morale
-    - _id: zstphu4j
+    zstphu4j:
+      _id: zstphu4j
       formula: '4'
       target: skills
       type: morale

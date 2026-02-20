@@ -27,7 +27,8 @@ system:
       target:
         value: all creatures within 5 feet (1.5 meters) of you
   changes:
-    - _id: dl2nqkev
+    dl2nqkev:
+      _id: dl2nqkev
       formula: min(5, floor(@item.level / 4))
       target: allSavingThrows
       type: resist

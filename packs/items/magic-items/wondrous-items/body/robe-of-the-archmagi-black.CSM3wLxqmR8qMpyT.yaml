@@ -9,19 +9,22 @@ system:
   aura:
     school: misc
   changes:
-    - _id: qrFaqB8O
-      formula: '5'
-      target: aac
-      type: untyped
-    - _id: 1zs9RmsC
+    1zs9RmsC:
+      _id: 1zs9RmsC
       formula: '18'
       operator: set
       target: spellResist
       type: untyped
-    - _id: XJOEmJ1u
+    XJOEmJ1u:
+      _id: XJOEmJ1u
       formula: '4'
       target: allSavingThrows
       type: resist
+    qrFaqB8O:
+      _id: qrFaqB8O
+      formula: '5'
+      target: aac
+      type: untyped
   cl: 14
   contextNotes:
     mwRFDX2QSzBIwe1p:

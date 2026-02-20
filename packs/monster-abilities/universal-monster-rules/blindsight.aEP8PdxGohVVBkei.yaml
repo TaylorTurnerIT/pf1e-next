@@ -8,7 +8,8 @@ name: Blindsight
 system:
   abilityType: ex
   changes:
-    - _id: tuIfltzD
+    tuIfltzD:
+      _id: tuIfltzD
       formula: '60'
       operator: set
       target: sensebse

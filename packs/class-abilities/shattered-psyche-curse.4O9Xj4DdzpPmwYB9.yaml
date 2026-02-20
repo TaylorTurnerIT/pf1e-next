@@ -9,11 +9,13 @@ system:
     classes:
       - Oracle
   changes:
-    - _id: onn9cugu
+    onn9cugu:
+      _id: onn9cugu
       formula: '-2'
       target: intSkills
       type: untyped
-    - _id: u29h7om2
+    u29h7om2:
+      _id: u29h7om2
       formula: '-2'
       target: wisSkills
       type: untyped

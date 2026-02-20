@@ -7,21 +7,25 @@ img: icons/equipment/head/mask-carved-scream-tan.webp
 name: Iron Mask, masterwork
 system:
   changes:
-    - _id: 3qdfHJ1z
+    3qdfHJ1z:
+      _id: 3qdfHJ1z
       formula: min(0, -floor(@abilities.dex.mod / 2))
       target: dexChecks
       type: untyped
-    - _id: 8djAVgsD
+    8djAVgsD:
+      _id: 8djAVgsD
       formula: min(0, -floor(@abilities.dex.mod / 2))
       target: dexSkills
       type: untyped
-    - _id: I8Vche0o
-      formula: min(0, -floor(@abilities.dex.mod / 2))
-      target: ac
-      type: untyped
-    - _id: AqxO714D
+    AqxO714D:
+      _id: AqxO714D
       formula: min(0, -floor(@abilities.dex.mod / 2))
       target: cmd
+      type: untyped
+    I8Vche0o:
+      _id: I8Vche0o
+      formula: min(0, -floor(@abilities.dex.mod / 2))
+      target: ac
       type: untyped
   description:
     value: >-

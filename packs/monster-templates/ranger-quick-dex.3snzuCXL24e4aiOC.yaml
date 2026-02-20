@@ -7,25 +7,30 @@ name: Ranger (Quick, Dex)
 system:
   acquired: true
   changes:
-    - _id: tgbuw61g
-      formula: '2'
-      target: dexChecks
-      type: untyped
-    - _id: AH6fOhAn
-      formula: '2'
-      target: dexSkills
-      type: untyped
-    - _id: 3hL0l8fb
+    3hL0l8fb:
+      _id: 3hL0l8fb
       formula: '2'
       target: rattack
       type: untyped
-    - _id: UHeqyA3L
+    AH6fOhAn:
+      _id: AH6fOhAn
+      formula: '2'
+      target: dexSkills
+      type: untyped
+    GSokKoZC:
+      _id: GSokKoZC
+      formula: '2'
+      target: ac
+      type: untyped
+    UHeqyA3L:
+      _id: UHeqyA3L
       formula: '2'
       target: tattack
       type: untyped
-    - _id: GSokKoZC
+    tgbuw61g:
+      _id: tgbuw61g
       formula: '2'
-      target: ac
+      target: dexChecks
       type: untyped
   crOffset: 1 + if(gte(@attributes.hd.total, 10), 1)
   description:

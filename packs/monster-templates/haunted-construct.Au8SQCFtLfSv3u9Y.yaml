@@ -6,15 +6,18 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Haunted Construct
 system:
   changes:
-    - _id: 6si2a534
-      formula: '1'
-      target: ac
-      type: deflection
-    - _id: 096omylj
+    096omylj:
+      _id: 096omylj
       formula: '4'
       target: int
       type: untyped
-    - _id: ijm2lweb
+    6si2a534:
+      _id: 6si2a534
+      formula: '1'
+      target: ac
+      type: deflection
+    ijm2lweb:
+      _id: ijm2lweb
       formula: '4'
       target: cha
       type: untyped

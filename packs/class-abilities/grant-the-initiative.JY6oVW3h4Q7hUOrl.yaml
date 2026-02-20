@@ -10,7 +10,8 @@ system:
     classes:
       - Inquisitor
   changes:
-    - _id: ixz1iz66
+    ixz1iz66:
+      _id: ixz1iz66
       formula: '@abilities.wis.mod'
       target: init
       type: untyped

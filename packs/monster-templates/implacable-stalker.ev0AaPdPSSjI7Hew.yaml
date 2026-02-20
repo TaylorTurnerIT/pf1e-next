@@ -6,23 +6,28 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Implacable Stalker
 system:
   changes:
-    - _id: oarcp0qv
-      formula: '6'
-      target: nac
-      type: untyped
-    - _id: i5s0w1mw
-      formula: '4'
-      target: str
-      type: untyped
-    - _id: 7n7wpumm
+    7n7wpumm:
+      _id: 7n7wpumm
       formula: '6'
       target: con
       type: untyped
-    - _id: hygy4djc
+    hygy4djc:
+      _id: hygy4djc
       formula: '8'
       target: skill.int
       type: racial
-    - _id: ug91xofv
+    i5s0w1mw:
+      _id: i5s0w1mw
+      formula: '4'
+      target: str
+      type: untyped
+    oarcp0qv:
+      _id: oarcp0qv
+      formula: '6'
+      target: nac
+      type: untyped
+    ug91xofv:
+      _id: ug91xofv
       formula: '6'
       target: skill.ste
       type: racial

@@ -12,53 +12,65 @@ system:
   changeFlags:
     - noAblScore.con
   changes:
-    - _id: 98nskk8w
-      formula: '6'
-      target: nac
-      type: untyped
-    - _id: sxl5nyik
-      formula: '6'
-      target: str
-      type: untyped
-    - _id: p59632xs
-      formula: '4'
-      target: dex
-      type: untyped
-    - _id: 6r836utv
-      formula: '2'
-      target: int
-      type: untyped
-    - _id: t2haj2jw
-      formula: '2'
-      target: wis
-      type: untyped
-    - _id: omry38fu
-      formula: '4'
-      target: cha
-      type: untyped
-    - _id: 1iwrjpl5
+    1iwrjpl5:
+      _id: 1iwrjpl5
       formula: '8'
       target: skill.blf
       type: racial
-    - _id: rr2p1uxw
-      formula: '8'
-      target: skill.fly
-      type: racial
-    - _id: 8ughhjxo
-      formula: '8'
-      target: skill.kar
-      type: racial
-    - _id: 6t7plg4u
+    6r836utv:
+      _id: 6r836utv
+      formula: '2'
+      target: int
+      type: untyped
+    6t7plg4u:
+      _id: 6t7plg4u
       formula: '8'
       target: skill.per
       type: racial
-    - _id: y6ym4nyj
+    8ughhjxo:
+      _id: 8ughhjxo
       formula: '8'
-      target: skill.sen
+      target: skill.kar
       type: racial
-    - _id: cp4q4d79
+    98nskk8w:
+      _id: 98nskk8w
+      formula: '6'
+      target: nac
+      type: untyped
+    cp4q4d79:
+      _id: cp4q4d79
       formula: '8'
       target: skill.ste
+      type: racial
+    omry38fu:
+      _id: omry38fu
+      formula: '4'
+      target: cha
+      type: untyped
+    p59632xs:
+      _id: p59632xs
+      formula: '4'
+      target: dex
+      type: untyped
+    rr2p1uxw:
+      _id: rr2p1uxw
+      formula: '8'
+      target: skill.fly
+      type: racial
+    sxl5nyik:
+      _id: sxl5nyik
+      formula: '6'
+      target: str
+      type: untyped
+    t2haj2jw:
+      _id: t2haj2jw
+      formula: '2'
+      target: wis
+      type: untyped
+    y6ym4nyj:
+      _id: y6ym4nyj
+      formula: '8'
+      target: skill.sen
       type: racial
   crOffset: '1'
   creatureSubtypes:

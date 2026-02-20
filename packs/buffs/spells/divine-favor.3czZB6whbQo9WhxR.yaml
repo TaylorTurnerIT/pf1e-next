@@ -7,13 +7,15 @@ img: systems/pf1/icons/skills/weapon_42.jpg
 name: Divine Favor
 system:
   changes:
-    - _id: ha13jllu
-      formula: clamp(floor(@item.level / 3), 1, 3)
-      target: attack
-      type: luck
-    - _id: 4n037d0l
+    4n037d0l:
+      _id: 4n037d0l
       formula: clamp(floor(@item.level / 3), 1, 3)
       target: wdamage
+      type: luck
+    ha13jllu:
+      _id: ha13jllu
+      formula: clamp(floor(@item.level / 3), 1, 3)
+      target: attack
       type: luck
   description:
     instructions: <p>Set item level to caster level.</p>

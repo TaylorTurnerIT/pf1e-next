@@ -7,22 +7,26 @@ img: icons/skills/trades/music-singing-voice-blue.webp
 name: Merfolk
 system:
   changes:
-    - _id: gbokvl5j
-      formula: '2'
-      target: dex
-      type: racial
-    - _id: 1xfu4n17
+    1xfu4n17:
+      _id: 1xfu4n17
       formula: '2'
       target: con
       type: racial
-    - _id: wmze7xbc
+    gbokvl5j:
+      _id: gbokvl5j
       formula: '2'
-      target: cha
+      target: dex
       type: racial
-    - _id: tjbuji88
+    tjbuji88:
+      _id: tjbuji88
       formula: '2'
       target: nac
       type: base
+    wmze7xbc:
+      _id: wmze7xbc
+      formula: '2'
+      target: cha
+      type: racial
   classSkills:
     - swm
   creatureSubtypes:

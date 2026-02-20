@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Act as One
 system:
   changes:
-    - _id: O9k7JjFZ
+    O9k7JjFZ:
+      _id: O9k7JjFZ
       formula: '2'
       target: ac
       type: dodge

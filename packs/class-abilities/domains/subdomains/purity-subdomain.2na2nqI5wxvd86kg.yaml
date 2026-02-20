@@ -11,7 +11,8 @@ system:
       - Cleric
       - Inquisitor
   changes:
-    - _id: Vx04VZgp
+    Vx04VZgp:
+      _id: Vx04VZgp
       formula: 1 + floor(@class.unlevel / 5)
       target: allSavingThrows
       type: resist

@@ -10,7 +10,8 @@ system:
     classes:
       - Sorcerer
   changes:
-    - _id: zlikyzbw
+    zlikyzbw:
+      _id: zlikyzbw
       formula: '@attributes.speed.land.base'
       target: burrowSpeed
       type: base

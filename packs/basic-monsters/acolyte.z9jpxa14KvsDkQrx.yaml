@@ -13,17 +13,20 @@ items:
     name: Human
     system:
       changes:
-        - _id: tjscKW3l
-          formula: '1'
-          target: bonusFeats
+        a58VMXZJ:
+          _id: a58VMXZJ
+          formula: '2'
+          target: str
           type: untyped
-        - _id: gXDTePu5
+        gXDTePu5:
+          _id: gXDTePu5
           formula: '@attributes.hd.total'
           target: bonusSkillRanks
           type: untyped
-        - _id: a58VMXZJ
-          formula: '2'
-          target: str
+        tjscKW3l:
+          _id: tjscKW3l
+          formula: '1'
+          target: bonusFeats
           type: untyped
       creatureSubtypes:
         - human
@@ -896,7 +899,8 @@ items:
           uses:
             cost: '2'
       changes:
-        - _id: jnlQC9LZ
+        jnlQC9LZ:
+          _id: jnlQC9LZ
           formula: '2'
           target: skill.hea
           type: circumstance

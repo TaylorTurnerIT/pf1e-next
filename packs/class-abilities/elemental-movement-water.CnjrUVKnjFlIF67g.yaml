@@ -10,7 +10,8 @@ system:
     classes:
       - Sorcerer
   changes:
-    - _id: wtlr2u79
+    wtlr2u79:
+      _id: wtlr2u79
       formula: '60'
       target: swimSpeed
       type: base

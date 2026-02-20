@@ -9,7 +9,8 @@ system:
     classes:
       - Ninja
   changes:
-    - _id: WlppCL4H
+    WlppCL4H:
+      _id: WlppCL4H
       formula: '1'
       target: bonusFeats
       type: untyped

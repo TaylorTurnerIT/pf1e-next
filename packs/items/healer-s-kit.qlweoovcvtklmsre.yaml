@@ -17,7 +17,8 @@ system:
       uses:
         cost: '2'
   changes:
-    - _id: LN3UE5on
+    LN3UE5on:
+      _id: LN3UE5on
       formula: '2'
       target: skill.hea
       type: circumstance

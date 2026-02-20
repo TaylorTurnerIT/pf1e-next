@@ -10,7 +10,8 @@ system:
     classes:
       - Rogue (Unchained)
   changes:
-    - _id: vsqvqe20
+    vsqvqe20:
+      _id: vsqvqe20
       formula: '1'
       target: bonusFeats
       type: untyped

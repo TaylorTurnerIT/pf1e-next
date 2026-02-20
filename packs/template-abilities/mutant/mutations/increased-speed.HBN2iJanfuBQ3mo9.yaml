@@ -8,7 +8,8 @@ name: Increased Speed
 system:
   abilityType: ex
   changes:
-    - _id: lA4CnuBy
+    lA4CnuBy:
+      _id: lA4CnuBy
       formula: '10'
       target: landSpeed
       type: untyped

@@ -10,7 +10,8 @@ system:
     classes:
       - Oracle
   changes:
-    - _id: JCKNNNcm
+    JCKNNNcm:
+      _id: JCKNNNcm
       formula: min(floor(@class.unlevel/5),1)
       target: bonusFeats
       type: untyped

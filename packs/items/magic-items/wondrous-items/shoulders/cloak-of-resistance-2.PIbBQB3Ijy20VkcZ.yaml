@@ -15,7 +15,8 @@ system:
   aura:
     school: abj
   changes:
-    - _id: i6qgu955
+    i6qgu955:
+      _id: i6qgu955
       formula: '2'
       target: allSavingThrows
       type: resist

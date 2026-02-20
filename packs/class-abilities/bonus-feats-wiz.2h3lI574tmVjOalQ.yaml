@@ -9,7 +9,8 @@ system:
     classes:
       - Wizard
   changes:
-    - _id: 6l06zvcu
+    6l06zvcu:
+      _id: 6l06zvcu
       formula: floor(@class.unlevel / 5)
       target: bonusFeats
       type: untyped

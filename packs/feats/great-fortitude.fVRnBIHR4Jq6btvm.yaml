@@ -6,7 +6,8 @@ img: systems/pf1/icons/feats/great-fortitude.jpg
 name: Great Fortitude
 system:
   changes:
-    - _id: 0rubibb4
+    0rubibb4:
+      _id: 0rubibb4
       formula: '2'
       target: fort
       type: untyped

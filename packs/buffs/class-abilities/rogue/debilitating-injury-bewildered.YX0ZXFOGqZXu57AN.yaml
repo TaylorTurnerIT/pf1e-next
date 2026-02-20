@@ -7,7 +7,8 @@ img: systems/pf1/icons/skills/ice_12.jpg
 name: Debilitating Injury (Bewildered)
 system:
   changes:
-    - _id: qa3vi5t4
+    qa3vi5t4:
+      _id: qa3vi5t4
       formula: '-2'
       target: ac
       type: untyped

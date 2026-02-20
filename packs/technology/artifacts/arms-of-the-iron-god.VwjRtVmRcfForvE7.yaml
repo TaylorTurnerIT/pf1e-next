@@ -25,18 +25,21 @@ system:
       sort: 0
   artifact: true
   changes:
-    - _id: cSF0l31i
-      formula: '2'
-      target: carryMult
-      type: untyped
-    - _id: gNRu5rgf
-      formula: '5'
-      target: skill.clm
-      type: circumstance
-    - _id: QAAJAurK
+    QAAJAurK:
+      _id: QAAJAurK
       formula: '4'
       target: str
       type: enh
+    cSF0l31i:
+      _id: cSF0l31i
+      formula: '2'
+      target: carryMult
+      type: untyped
+    gNRu5rgf:
+      _id: gNRu5rgf
+      formula: '5'
+      target: skill.clm
+      type: circumstance
   contextNotes:
     Inb8i8eDI6adkxWx:
       target: cmd

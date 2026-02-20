@@ -10,7 +10,8 @@ system:
     classes:
       - Paladin
   changes:
-    - _id: ojf9ujzu
+    ojf9ujzu:
+      _id: ojf9ujzu
       formula: '@abilities.cha.mod'
       target: allSavingThrows
       type: untyped

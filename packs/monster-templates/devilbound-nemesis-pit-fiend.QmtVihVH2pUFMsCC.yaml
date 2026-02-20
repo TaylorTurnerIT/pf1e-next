@@ -11,19 +11,23 @@ system:
     type: relative
     value: e
   changes:
-    - _id: irq8l23u
+    crz4vwvz:
+      _id: crz4vwvz
+      formula: '2'
+      target: str
+      type: untyped
+    f6tdu3nn:
+      _id: f6tdu3nn
+      formula: '2'
+      target: str
+      type: untyped
+    irq8l23u:
+      _id: irq8l23u
       formula: '4'
       target: nac
       type: untyped
-    - _id: f6tdu3nn
-      formula: '2'
-      target: str
-      type: untyped
-    - _id: crz4vwvz
-      formula: '2'
-      target: str
-      type: untyped
-    - _id: v3bucjl7
+    v3bucjl7:
+      _id: v3bucjl7
       formula: '2'
       target: str
       type: untyped

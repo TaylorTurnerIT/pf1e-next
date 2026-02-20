@@ -6,17 +6,20 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Winter Fey
 system:
   changes:
-    - _id: za0wjlf0
-      formula: '2'
-      target: nac
-      type: untyped
-    - _id: 1grwzicl
+    1grwzicl:
+      _id: 1grwzicl
       formula: '2'
       target: str
       type: untyped
-    - _id: d3a47xt6
+    d3a47xt6:
+      _id: d3a47xt6
       formula: '2'
       target: con
+      type: untyped
+    za0wjlf0:
+      _id: za0wjlf0
+      formula: '2'
+      target: nac
       type: untyped
   crOffset: '1'
   description:

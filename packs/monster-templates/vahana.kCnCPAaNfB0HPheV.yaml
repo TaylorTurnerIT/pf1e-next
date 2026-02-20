@@ -7,57 +7,70 @@ name: Vahana
 system:
   acquired: true
   changes:
-    - _id: ohmp0wd7
-      formula: '3'
-      target: nac
-      type: untyped
-    - _id: kw9fqZht
-      formula: min(35, @details.cr.total + 11)
-      target: spellResist
-      type: untyped
-    - _id: 94zw9odn
-      formula: min(@attributes.speed.land.base, 30)
-      target: landSpeed
-      type: untyped
-    - _id: e2xtgxw0
-      formula: min(@attributes.speed.climb.base, 30)
-      target: climbSpeed
-      type: untyped
-    - _id: l366fvqf
-      formula: min(@attributes.speed.swim.base, 30)
-      target: swimSpeed
-      type: untyped
-    - _id: t3goyg2m
-      formula: min(@attributes.speed.burrow.base, 30)
-      target: burrowSpeed
-      type: untyped
-    - _id: 7lp6k55t
+    7lp6k55t:
+      _id: 7lp6k55t
       formula: min(@attributes.speed.fly.base, 30)
       target: flySpeed
       type: untyped
-    - _id: xfrqcsv0
-      formula: '4'
-      target: str
+    94zw9odn:
+      _id: 94zw9odn
+      formula: min(@attributes.speed.land.base, 30)
+      target: landSpeed
       type: untyped
-    - _id: ndsz9phx
-      formula: '4'
-      target: dex
-      type: untyped
-    - _id: r410zwpu
-      formula: '4'
-      target: con
-      type: untyped
-    - _id: 9h2fz7qi
+    9h2fz7qi:
+      _id: 9h2fz7qi
       formula: '10'
       target: int
       type: untyped
-    - _id: wdl3ulml
+    e2xtgxw0:
+      _id: e2xtgxw0
+      formula: min(@attributes.speed.climb.base, 30)
+      target: climbSpeed
+      type: untyped
+    gejl6fyx:
+      _id: gejl6fyx
+      formula: '2'
+      target: cha
+      type: untyped
+    kw9fqZht:
+      _id: kw9fqZht
+      formula: min(35, @details.cr.total + 11)
+      target: spellResist
+      type: untyped
+    l366fvqf:
+      _id: l366fvqf
+      formula: min(@attributes.speed.swim.base, 30)
+      target: swimSpeed
+      type: untyped
+    ndsz9phx:
+      _id: ndsz9phx
+      formula: '4'
+      target: dex
+      type: untyped
+    ohmp0wd7:
+      _id: ohmp0wd7
+      formula: '3'
+      target: nac
+      type: untyped
+    r410zwpu:
+      _id: r410zwpu
+      formula: '4'
+      target: con
+      type: untyped
+    t3goyg2m:
+      _id: t3goyg2m
+      formula: min(@attributes.speed.burrow.base, 30)
+      target: burrowSpeed
+      type: untyped
+    wdl3ulml:
+      _id: wdl3ulml
       formula: '2'
       target: wis
       type: untyped
-    - _id: gejl6fyx
-      formula: '2'
-      target: cha
+    xfrqcsv0:
+      _id: xfrqcsv0
+      formula: '4'
+      target: str
       type: untyped
   crOffset: '2'
   creatureTypes:

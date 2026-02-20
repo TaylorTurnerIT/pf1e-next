@@ -7,7 +7,8 @@ img: icons/equipment/chest/robe-layered-teal.webp
 name: Silk kimono
 system:
   changes:
-    - _id: NJFAWGwP
+    NJFAWGwP:
+      _id: NJFAWGwP
       formula: '2'
       target: skill.dip
       type: circumstance

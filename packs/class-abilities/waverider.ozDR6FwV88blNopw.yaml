@@ -11,7 +11,8 @@ system:
       - Cavalier
       - Samurai
   changes:
-    - _id: sehxmYWm
+    sehxmYWm:
+      _id: sehxmYWm
       formula: ifelse(@attributes.speed.swim.base, 10, @attributes.speed.land.base)
       target: swimSpeed
       type: untyped

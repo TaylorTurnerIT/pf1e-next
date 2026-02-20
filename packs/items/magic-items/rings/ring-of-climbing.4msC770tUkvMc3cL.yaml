@@ -9,7 +9,8 @@ system:
   aura:
     school: trs
   changes:
-    - _id: vjrQMaJq
+    vjrQMaJq:
+      _id: vjrQMaJq
       formula: '5'
       target: skill.clm
       type: competence

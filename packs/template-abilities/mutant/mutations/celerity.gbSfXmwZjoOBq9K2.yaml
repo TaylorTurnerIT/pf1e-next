@@ -22,7 +22,8 @@ system:
         units: personal
       sort: 0
   changes:
-    - _id: nrFksmrj
+    nrFksmrj:
+      _id: nrFksmrj
       formula: '2'
       target: init
       type: untyped

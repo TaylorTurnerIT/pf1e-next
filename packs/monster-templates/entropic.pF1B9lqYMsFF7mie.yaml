@@ -7,7 +7,8 @@ name: Entropic
 system:
   acquired: true
   changes:
-    - _id: iT8scXXE
+    iT8scXXE:
+      _id: iT8scXXE
       formula: '@details.cr.total + 5'
       target: spellResist
       type: untyped

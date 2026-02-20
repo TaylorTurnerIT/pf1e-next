@@ -9,7 +9,8 @@ system:
   aura:
     school: trs
   changes:
-    - _id: YQYaWXGa
+    YQYaWXGa:
+      _id: YQYaWXGa
       formula: '5'
       target: skill.acr
       type: competence

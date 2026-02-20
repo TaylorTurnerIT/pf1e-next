@@ -7,7 +7,8 @@ img: systems/pf1/icons/skills/green_13.jpg
 name: Animal Focus (Stag)
 system:
   changes:
-    - _id: gkn6byxe
+    gkn6byxe:
+      _id: gkn6byxe
       formula: 5 * (1 + gte(@item.level, 8) + if(gte(@item.level, 15), 2))
       target: landSpeed
       type: enh

@@ -7,23 +7,28 @@ img: systems/pf1/icons/races/creature-types/elemental.png
 name: Suli
 system:
   changes:
-    - _id: jmdsoxvc
-      formula: '2'
-      target: str
-      type: racial
-    - _id: 05rr5pmm
+    05rr5pmm:
+      _id: 05rr5pmm
       formula: '-2'
       target: int
       type: racial
-    - _id: 28fvvy3c
+    28fvvy3c:
+      _id: 28fvvy3c
       formula: '2'
       target: cha
       type: racial
-    - _id: atpuba4i
+    atpuba4i:
+      _id: atpuba4i
       formula: '2'
       target: skill.dip
       type: racial
-    - _id: lut2um9r
+    jmdsoxvc:
+      _id: jmdsoxvc
+      formula: '2'
+      target: str
+      type: racial
+    lut2um9r:
+      _id: lut2um9r
       formula: '2'
       target: skill.sen
       type: racial

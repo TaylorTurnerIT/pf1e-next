@@ -9,38 +9,46 @@ system:
   changeFlags:
     - haste
   changes:
-    - _id: kvfxvcqw
-      formula: '1'
-      target: attack
-      type: haste
-    - _id: i5jeb69f
-      formula: '1'
-      target: ac
-      type: haste
-    - _id: uv25ffcw
-      formula: '1'
-      target: ref
-      type: haste
-    - _id: t7kdmcvh
-      formula: min(@attributes.speed.land.base, 30)
-      target: landSpeed
-      type: enh
-    - _id: 8chno7s8
-      formula: min(@attributes.speed.climb.base, 30)
-      target: climbSpeed
-      type: enh
-    - _id: o3i44my7
-      formula: min(@attributes.speed.swim.base, 30)
-      target: swimSpeed
-      type: enh
-    - _id: 4iimhrzg
+    4iimhrzg:
+      _id: 4iimhrzg
       formula: min(@attributes.speed.burrow.base, 30)
       target: burrowSpeed
       type: enh
-    - _id: uog1v33r
+    8chno7s8:
+      _id: 8chno7s8
+      formula: min(@attributes.speed.climb.base, 30)
+      target: climbSpeed
+      type: enh
+    i5jeb69f:
+      _id: i5jeb69f
+      formula: '1'
+      target: ac
+      type: haste
+    kvfxvcqw:
+      _id: kvfxvcqw
+      formula: '1'
+      target: attack
+      type: haste
+    o3i44my7:
+      _id: o3i44my7
+      formula: min(@attributes.speed.swim.base, 30)
+      target: swimSpeed
+      type: enh
+    t7kdmcvh:
+      _id: t7kdmcvh
+      formula: min(@attributes.speed.land.base, 30)
+      target: landSpeed
+      type: enh
+    uog1v33r:
+      _id: uog1v33r
       formula: min(@attributes.speed.fly.base, 30)
       target: flySpeed
       type: enh
+    uv25ffcw:
+      _id: uv25ffcw
+      formula: '1'
+      target: ref
+      type: haste
   description:
     instructions: >-
       <p>Set item level to caster level. Use Haste toggle in attack prompt to

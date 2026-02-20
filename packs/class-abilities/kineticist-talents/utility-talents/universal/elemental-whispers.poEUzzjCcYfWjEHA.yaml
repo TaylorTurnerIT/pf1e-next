@@ -11,7 +11,8 @@ system:
     classes:
       - Kineticist
   changes:
-    - _id: z25dqBO4
+    z25dqBO4:
+      _id: z25dqBO4
       formula: '1'
       target: bonusFeats
       type: untyped

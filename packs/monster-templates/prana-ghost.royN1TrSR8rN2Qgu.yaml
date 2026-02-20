@@ -6,38 +6,46 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Prana Ghost
 system:
   changes:
-    - _id: yv84bph1
-      formula: '@abilities.wis.mod'
-      target: ac
-      type: deflection
-    - _id: 8358bo7i
-      formula: '30'
-      target: flySpeed
-      type: base
-    - _id: trwfg8nu
-      formula: '4'
-      target: dex
-      type: untyped
-    - _id: cwuxu52m
-      formula: '4'
-      target: con
-      type: untyped
-    - _id: 46cq3cj8
+    46cq3cj8:
+      _id: 46cq3cj8
       formula: '2'
       target: wis
       type: untyped
-    - _id: cj7qs0qp
-      formula: '8'
-      target: skill.per
-      type: racial
-    - _id: 5j61enlw
+    5j61enlw:
+      _id: 5j61enlw
       formula: '8'
       target: skill.sen
       type: racial
-    - _id: fj7dtgro
+    8358bo7i:
+      _id: 8358bo7i
+      formula: '30'
+      target: flySpeed
+      type: base
+    cj7qs0qp:
+      _id: cj7qs0qp
+      formula: '8'
+      target: skill.per
+      type: racial
+    cwuxu52m:
+      _id: cwuxu52m
+      formula: '4'
+      target: con
+      type: untyped
+    fj7dtgro:
+      _id: fj7dtgro
       formula: '8'
       target: skill.ste
       type: racial
+    trwfg8nu:
+      _id: trwfg8nu
+      formula: '4'
+      target: dex
+      type: untyped
+    yv84bph1:
+      _id: yv84bph1
+      formula: '@abilities.wis.mod'
+      target: ac
+      type: deflection
   crOffset: '1'
   description:
     value: >-

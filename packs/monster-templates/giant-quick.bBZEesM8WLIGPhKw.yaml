@@ -7,57 +7,70 @@ name: Giant (Quick)
 system:
   acquired: true
   changes:
-    - _id: qxkfuu5q
-      formula: 2 * @attributes.hd.total
-      target: mhp
-      type: untyped
-    - _id: 9i8nuhea
-      formula: '2'
-      target: mattack
-      type: untyped
-    - _id: j71rtfd6
-      formula: '2'
-      target: mdamage
-      type: untyped
-    - _id: 57nhhdor
-      formula: '2'
-      target: strSkills
-      type: untyped
-    - _id: 12rizvbj
-      formula: '2'
-      target: strChecks
-      type: untyped
-    - _id: ez6le8xi
-      formula: '2'
-      target: fort
-      type: untyped
-    - _id: p5hqrcg9
-      formula: '2'
-      target: conSkills
-      type: untyped
-    - _id: u5aufd41
-      formula: '2'
-      target: conChecks
-      type: untyped
-    - _id: z6gzyn3g
-      formula: '-1'
-      target: ref
-      type: untyped
-    - _id: dpwp7xwy
-      formula: '-1'
-      target: dexSkills
-      type: untyped
-    - _id: 07utsybe
+    07utsybe:
+      _id: 07utsybe
       formula: '-1'
       target: dexChecks
       type: untyped
-    - _id: DCbn61cV
+    12rizvbj:
+      _id: 12rizvbj
+      formula: '2'
+      target: strChecks
+      type: untyped
+    57nhhdor:
+      _id: 57nhhdor
+      formula: '2'
+      target: strSkills
+      type: untyped
+    9i8nuhea:
+      _id: 9i8nuhea
+      formula: '2'
+      target: mattack
+      type: untyped
+    DCbn61cV:
+      _id: DCbn61cV
       formula: '-1'
       target: rattack
       type: untyped
-    - _id: aRUWlQIQ
+    aRUWlQIQ:
+      _id: aRUWlQIQ
       formula: '-1'
       target: tattack
+      type: untyped
+    dpwp7xwy:
+      _id: dpwp7xwy
+      formula: '-1'
+      target: dexSkills
+      type: untyped
+    ez6le8xi:
+      _id: ez6le8xi
+      formula: '2'
+      target: fort
+      type: untyped
+    j71rtfd6:
+      _id: j71rtfd6
+      formula: '2'
+      target: mdamage
+      type: untyped
+    p5hqrcg9:
+      _id: p5hqrcg9
+      formula: '2'
+      target: conSkills
+      type: untyped
+    qxkfuu5q:
+      _id: qxkfuu5q
+      formula: 2 * @attributes.hd.total
+      target: mhp
+      type: untyped
+    u5aufd41:
+      _id: u5aufd41
+      formula: '2'
+      target: conChecks
+      type: untyped
+    z6gzyn3g:
+      _id: z6gzyn3g
+      formula: '-1'
+      target: ref
       type: untyped
   crOffset: '1'
   description:

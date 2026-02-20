@@ -6,17 +6,20 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Shadowfire Creature
 system:
   changes:
-    - _id: 4tyt2cd3
+    4tyt2cd3:
+      _id: 4tyt2cd3
       formula: '2'
       target: str
       type: untyped
-    - _id: o9pe953v
-      formula: '2'
-      target: dex
-      type: untyped
-    - _id: hwjcbs24
+    hwjcbs24:
+      _id: hwjcbs24
       formula: '4'
       target: cha
+      type: untyped
+    o9pe953v:
+      _id: o9pe953v
+      formula: '2'
+      target: dex
       type: untyped
   crOffset: '1'
   description:

@@ -7,17 +7,20 @@ name: Druid (Quick)
 system:
   acquired: true
   changes:
-    - _id: l1k9eazm
+    8wrvwzmi:
+      _id: 8wrvwzmi
       formula: '2'
-      target: will
+      target: wisChecks
       type: untyped
-    - _id: jvi7yhce
+    jvi7yhce:
+      _id: jvi7yhce
       formula: '2'
       target: wisSkills
       type: untyped
-    - _id: 8wrvwzmi
+    l1k9eazm:
+      _id: l1k9eazm
       formula: '2'
-      target: wisChecks
+      target: will
       type: untyped
   crOffset: >-
     1 + if(gt(@attributes.hd.total, 6), 1) + if(gte(@attributes.hd.total, 13),

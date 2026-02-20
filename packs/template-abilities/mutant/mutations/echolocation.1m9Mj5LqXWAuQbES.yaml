@@ -8,7 +8,8 @@ name: Echolocation
 system:
   abilityType: ex
   changes:
-    - _id: r1RUNgvQ
+    r1RUNgvQ:
+      _id: r1RUNgvQ
       formula: '1'
       target: bonusFeats
       type: untyped

@@ -7,7 +7,8 @@ img: systems/pf1/icons/skills/light_03.jpg
 name: Burst of Glory
 system:
   changes:
-    - _id: xk078ke0
+    xk078ke0:
+      _id: xk078ke0
       formula: '1'
       target: attack
       type: sacred

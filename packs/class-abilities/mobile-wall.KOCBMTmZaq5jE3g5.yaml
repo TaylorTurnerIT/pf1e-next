@@ -11,7 +11,8 @@ system:
       - Cavalier
       - Samurai
   changes:
-    - _id: fXpkYMRt
+    fXpkYMRt:
+      _id: fXpkYMRt
       formula: '1'
       target: bonusFeats
       type: untyped

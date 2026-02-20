@@ -6,13 +6,15 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Thicken Ogre
 system:
   changes:
-    - _id: p9zwbjw7
-      formula: '-2'
-      target: con
-      type: untyped
-    - _id: 2y07x5k1
+    2y07x5k1:
+      _id: 2y07x5k1
       formula: '2'
       target: nac
+      type: untyped
+    p9zwbjw7:
+      _id: p9zwbjw7
+      formula: '-2'
+      target: con
       type: untyped
   contextNotes:
     XdkU1Or1mJehfDhU:

@@ -7,21 +7,25 @@ img: icons/creatures/magical/humanoid-silhouette-dashing-blue.webp
 name: Kitsune
 system:
   changes:
-    - _id: s4fhldh9
+    0nkvjxvr:
+      _id: 0nkvjxvr
       formula: '2'
-      target: dex
+      target: skill.acr
       type: racial
-    - _id: o6cavhpk
+    o6cavhpk:
+      _id: o6cavhpk
       formula: '2'
       target: cha
       type: racial
-    - _id: ra055q1r
+    ra055q1r:
+      _id: ra055q1r
       formula: '-2'
       target: str
       type: racial
-    - _id: 0nkvjxvr
+    s4fhldh9:
+      _id: s4fhldh9
       formula: '2'
-      target: skill.acr
+      target: dex
       type: racial
   creatureSubtypes:
     - shapechanger

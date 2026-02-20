@@ -10,7 +10,8 @@ system:
     classes:
       - Alchemist
   changes:
-    - _id: s3b9i25m
+    s3b9i25m:
+      _id: s3b9i25m
       formula: '1'
       target: bonusFeats
       type: untyped

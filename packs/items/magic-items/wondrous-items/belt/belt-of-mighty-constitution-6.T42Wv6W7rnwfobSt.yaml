@@ -15,7 +15,8 @@ system:
   aura:
     school: trs
   changes:
-    - _id: aykkhwz4
+    aykkhwz4:
+      _id: aykkhwz4
       formula: '6'
       target: con
       type: enh

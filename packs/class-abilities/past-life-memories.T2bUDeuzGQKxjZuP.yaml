@@ -10,7 +10,8 @@ system:
     classes:
       - Psychic
   changes:
-    - _id: 0b58ng9o
+    0b58ng9o:
+      _id: 0b58ng9o
       formula: floor(@class.unlevel / 2)
       target: skill.knowledge
       type: untyped

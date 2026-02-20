@@ -6,7 +6,8 @@ img: icons/tools/fishing/bobber-round-green.webp
 name: Flotation Device
 system:
   changes:
-    - _id: Ut04pcNf
+    Ut04pcNf:
+      _id: Ut04pcNf
       formula: '1'
       target: skill.swm
       type: circumstance

@@ -10,7 +10,8 @@ system:
     classes:
       - Slayer
   changes:
-    - _id: oO4t7Kee
+    oO4t7Kee:
+      _id: oO4t7Kee
       formula: '1'
       target: bonusFeats
       type: untyped

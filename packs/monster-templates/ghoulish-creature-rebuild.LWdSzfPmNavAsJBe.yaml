@@ -6,17 +6,20 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Ghoulish Creature (Rebuild)
 system:
   changes:
-    - _id: ve111wbi
-      formula: '1'
-      target: ac
+    3aqo95f1:
+      _id: 3aqo95f1
+      formula: '2'
+      target: cha
       type: untyped
-    - _id: nlnaw9gt
+    nlnaw9gt:
+      _id: nlnaw9gt
       formula: '2'
       target: str
       type: untyped
-    - _id: 3aqo95f1
-      formula: '2'
-      target: cha
+    ve111wbi:
+      _id: ve111wbi
+      formula: '1'
+      target: ac
       type: untyped
   crOffset: '1'
   description:

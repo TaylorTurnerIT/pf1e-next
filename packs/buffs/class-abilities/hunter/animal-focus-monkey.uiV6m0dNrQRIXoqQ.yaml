@@ -7,7 +7,8 @@ img: systems/pf1/icons/feats/quick-draw.jpg
 name: Animal Focus (Monkey)
 system:
   changes:
-    - _id: 3wkniywy
+    3wkniywy:
+      _id: 3wkniywy
       formula: 4 + floor((@item.level - 1) / 7) * 2
       target: skill.clm
       type: competence

@@ -6,7 +6,8 @@ img: systems/pf1/icons/feats/improved-disarm.png
 name: Improved Disarm
 system:
   changes:
-    - _id: YSvEXzxN
+    YSvEXzxN:
+      _id: YSvEXzxN
       formula: '2'
       target: cmb.disarm
       type: untyped

@@ -13,21 +13,25 @@ system:
     - noAblScore.con
     - noAblScore.int
   changes:
-    - _id: wsgKuxUA
-      formula: lookup(@size, 0, 0, 0, 1, 2, 3, 4, 6, 8)
-      target: nac
-      type: untyped
-    - _id: excba594
-      formula: '2'
-      target: str
-      type: untyped
-    - _id: 2iggd980
+    2iggd980:
+      _id: 2iggd980
       formula: '2'
       target: cha
       type: untyped
-    - _id: qFLNFhge
+    excba594:
+      _id: excba594
+      formula: '2'
+      target: str
+      type: untyped
+    qFLNFhge:
+      _id: qFLNFhge
       formula: '1'
       target: bonusFeats
+      type: untyped
+    wsgKuxUA:
+      _id: wsgKuxUA
+      formula: lookup(@size, 0, 0, 0, 1, 2, 3, 4, 6, 8)
+      target: nac
       type: untyped
   crOffset: '1'
   creatureTypes:

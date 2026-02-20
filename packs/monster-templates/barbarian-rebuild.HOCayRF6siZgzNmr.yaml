@@ -7,7 +7,8 @@ name: Barbarian (Rebuild)
 system:
   acquired: true
   changes:
-    - _id: xqjob1k8
+    xqjob1k8:
+      _id: xqjob1k8
       formula: '4'
       target: str
       type: untyped

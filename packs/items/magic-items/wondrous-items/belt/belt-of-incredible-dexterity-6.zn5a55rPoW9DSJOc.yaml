@@ -15,7 +15,8 @@ system:
   aura:
     school: trs
   changes:
-    - _id: j5691lgs
+    j5691lgs:
+      _id: j5691lgs
       formula: '6'
       target: dex
       type: enh

@@ -7,7 +7,8 @@ img: systems/pf1/icons/skills/affliction_23.jpg
 name: Taboo
 system:
   changes:
-    - _id: iZHaOJ8E
+    iZHaOJ8E:
+      _id: iZHaOJ8E
       formula: '-(1 + floor(@item.level / 5))'
       target: allSavingThrows
       type: untyped

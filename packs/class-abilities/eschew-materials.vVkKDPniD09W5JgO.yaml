@@ -10,7 +10,8 @@ system:
       - Bloodrager
       - Sorcerer
   changes:
-    - _id: 5aeppvE3
+    5aeppvE3:
+      _id: 5aeppvE3
       formula: '1'
       target: bonusFeats
       type: untyped

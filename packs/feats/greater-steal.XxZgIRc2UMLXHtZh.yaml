@@ -6,7 +6,8 @@ img: icons/skills/melee/maneuver-greatsword-yellow.webp
 name: Greater Steal
 system:
   changes:
-    - _id: e5Ul1MbJ
+    e5Ul1MbJ:
+      _id: e5Ul1MbJ
       formula: '2'
       target: cmb.steal
       type: untyped

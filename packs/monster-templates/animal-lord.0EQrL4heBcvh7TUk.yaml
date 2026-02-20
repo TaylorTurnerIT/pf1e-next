@@ -6,33 +6,40 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Animal Lord
 system:
   changes:
-    - _id: v1tuh02q
-      formula: '2'
-      target: nac
-      type: untyped
-    - _id: 3wuannst
+    3wuannst:
+      _id: 3wuannst
       formula: '4'
       target: str
       type: untyped
-    - _id: 58ztu43s
+    58ztu43s:
+      _id: 58ztu43s
       formula: '4'
       target: dex
       type: untyped
-    - _id: txsrmrx7
-      formula: '4'
-      target: con
-      type: untyped
-    - _id: jzw9zqtc
+    jzw9zqtc:
+      _id: jzw9zqtc
       formula: '4'
       target: int
       type: untyped
-    - _id: ygudwx0h
+    txsrmrx7:
+      _id: txsrmrx7
       formula: '4'
-      target: wis
+      target: con
       type: untyped
-    - _id: ukxvsxrn
+    ukxvsxrn:
+      _id: ukxvsxrn
       formula: '4'
       target: cha
+      type: untyped
+    v1tuh02q:
+      _id: v1tuh02q
+      formula: '2'
+      target: nac
+      type: untyped
+    ygudwx0h:
+      _id: ygudwx0h
+      formula: '4'
+      target: wis
       type: untyped
   crOffset: '2'
   creatureSubtypes:

@@ -7,7 +7,8 @@ name: Rogue (Rebuild)
 system:
   acquired: true
   changes:
-    - _id: grvmqzq9
+    grvmqzq9:
+      _id: grvmqzq9
       formula: '4'
       target: dex
       type: untyped

@@ -10,32 +10,38 @@ system:
     - noAblScore.con
     - noAblScore.int
   changes:
-    - _id: qgxsgf0e
-      formula: '2'
-      target: str
-      type: untyped
-    - _id: r572xpwj
-      formula: '-2'
-      target: dex
-      type: untyped
-    - _id: RvJpZTpq
-      formula: lookup(@size - 2, 0, 1, 2, 3, 4, 7, 11)
-      target: nac
-      type: untyped
-    - _id: MvvcUaz0
+    DDcRGxFL:
+      _id: DDcRGxFL
+      formula: '1'
+      target: bonusFeats
+      type: untypedPerm
+    MvvcUaz0:
+      _id: MvvcUaz0
       formula: '10'
       operator: set
       target: wis
       type: untypedPerm
-    - _id: cl9Oe98i
+    RvJpZTpq:
+      _id: RvJpZTpq
+      formula: lookup(@size - 2, 0, 1, 2, 3, 4, 7, 11)
+      target: nac
+      type: untyped
+    cl9Oe98i:
+      _id: cl9Oe98i
       formula: '10'
       operator: set
       target: cha
       type: untypedPerm
-    - _id: DDcRGxFL
-      formula: '1'
-      target: bonusFeats
-      type: untypedPerm
+    qgxsgf0e:
+      _id: qgxsgf0e
+      formula: '2'
+      target: str
+      type: untyped
+    r572xpwj:
+      _id: r572xpwj
+      formula: '-2'
+      target: dex
+      type: untyped
   crOffset: >-
     ifelse(eq(@attributes.hd.total, 1), 0.25, ifelse(eq(@attributes.hd.total,
     2), 0.5, ifelse(gte(@attributes.hd.total, 13), ceil(@attributes.hd.total /

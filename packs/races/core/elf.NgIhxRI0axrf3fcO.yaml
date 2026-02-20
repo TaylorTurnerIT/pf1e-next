@@ -7,21 +7,25 @@ img: systems/pf1/icons/races/elf.png
 name: Elf
 system:
   changes:
-    - _id: p8v0lhdq
-      formula: '2'
-      target: dex
-      type: racial
-    - _id: 0tdut66o
+    0tdut66o:
+      _id: 0tdut66o
       formula: '2'
       target: int
       type: racial
-    - _id: ll8vcz7t
+    ll8vcz7t:
+      _id: ll8vcz7t
       formula: '-2'
       target: con
       type: racial
-    - _id: lnd988z2
+    lnd988z2:
+      _id: lnd988z2
       formula: '2'
       target: skill.per
+      type: racial
+    p8v0lhdq:
+      _id: p8v0lhdq
+      formula: '2'
+      target: dex
       type: racial
   contextNotes:
     Hp6CRzU5zflkltrm:

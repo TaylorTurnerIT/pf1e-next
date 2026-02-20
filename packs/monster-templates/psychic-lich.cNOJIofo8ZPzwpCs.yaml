@@ -6,34 +6,41 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Psychic Lich
 system:
   changes:
-    - _id: ykpn2dva
-      formula: '5'
-      target: nac
-      type: untyped
-    - _id: vffnly3j
-      formula: '2'
-      target: int
-      type: untyped
-    - _id: 2d6cy88s
-      formula: '2'
-      target: wis
-      type: untyped
-    - _id: 80rkoudo
-      formula: '2'
-      target: cha
-      type: untyped
-    - _id: vqslt87h
-      formula: '8'
-      target: skill.per
-      type: racial
-    - _id: 08569ukm
+    08569ukm:
+      _id: 08569ukm
       formula: '8'
       target: skill.sen
       type: racial
-    - _id: k1qi9ol0
+    2d6cy88s:
+      _id: 2d6cy88s
+      formula: '2'
+      target: wis
+      type: untyped
+    80rkoudo:
+      _id: 80rkoudo
+      formula: '2'
+      target: cha
+      type: untyped
+    k1qi9ol0:
+      _id: k1qi9ol0
       formula: '8'
       target: skill.ste
       type: racial
+    vffnly3j:
+      _id: vffnly3j
+      formula: '2'
+      target: int
+      type: untyped
+    vqslt87h:
+      _id: vqslt87h
+      formula: '8'
+      target: skill.per
+      type: racial
+    ykpn2dva:
+      _id: ykpn2dva
+      formula: '5'
+      target: nac
+      type: untyped
   crOffset: '2'
   description:
     value: >-

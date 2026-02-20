@@ -10,7 +10,8 @@ system:
     classes:
       - Oracle
   changes:
-    - _id: qvjvr1jw
+    qvjvr1jw:
+      _id: qvjvr1jw
       formula: 1 + floor(@class.unlevel / 7)
       target: fort
       type: untyped

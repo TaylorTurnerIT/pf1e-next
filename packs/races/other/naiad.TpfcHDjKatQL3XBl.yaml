@@ -7,25 +7,30 @@ img: systems/pf1/icons/races/undine.png
 name: Naiad
 system:
   changes:
-    - _id: i9kvjysr
-      formula: '2'
-      target: dex
-      type: racial
-    - _id: f05ljesa
-      formula: '2'
-      target: cha
-      type: racial
-    - _id: 1budb73j
+    1budb73j:
+      _id: 1budb73j
       formula: '-2'
       target: str
       type: racial
-    - _id: kzstkfv6
+    f05ljesa:
+      _id: f05ljesa
       formula: '2'
-      target: skill.han
+      target: cha
       type: racial
-    - _id: gqwxa482
+    gqwxa482:
+      _id: gqwxa482
       formula: '2'
       target: skill.kna
+      type: racial
+    i9kvjysr:
+      _id: i9kvjysr
+      formula: '2'
+      target: dex
+      type: racial
+    kzstkfv6:
+      _id: kzstkfv6
+      formula: '2'
+      target: skill.han
       type: racial
   classSkills:
     - swm

@@ -7,29 +7,35 @@ img: systems/pf1/icons/skills/ice_14.jpg
 name: Grindylow
 system:
   changes:
-    - _id: n3ljh6y2
-      formula: '4'
-      target: dex
-      type: racial
-    - _id: 9m2a2vpv
-      formula: '-2'
-      target: int
-      type: racial
-    - _id: xwm8tpf0
-      formula: '-2'
-      target: wis
-      type: racial
-    - _id: 6q6ycaff
+    6q6ycaff:
+      _id: 6q6ycaff
       formula: '-2'
       target: cha
       type: racial
-    - _id: odcm4z72
+    9m2a2vpv:
+      _id: 9m2a2vpv
+      formula: '-2'
+      target: int
+      type: racial
+    n3ljh6y2:
+      _id: n3ljh6y2
+      formula: '4'
+      target: dex
+      type: racial
+    odcm4z72:
+      _id: odcm4z72
       formula: '2'
       target: nac
       type: base
-    - _id: qjb8ge5v
+    qjb8ge5v:
+      _id: qjb8ge5v
       formula: '4'
       target: skill.ste
+      type: racial
+    xwm8tpf0:
+      _id: xwm8tpf0
+      formula: '-2'
+      target: wis
       type: racial
   classSkills:
     - swm

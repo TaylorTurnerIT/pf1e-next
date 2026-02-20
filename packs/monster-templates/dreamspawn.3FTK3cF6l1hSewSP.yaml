@@ -6,18 +6,21 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Dreamspawn
 system:
   changes:
-    - _id: zmrcvi24
-      formula: '10'
-      target: flySpeed
-      type: base
-    - _id: vdn39e81
-      formula: '4'
-      target: dex
-      type: untyped
-    - _id: fzx4axs2
+    fzx4axs2:
+      _id: fzx4axs2
       formula: '2'
       target: cha
       type: untyped
+    vdn39e81:
+      _id: vdn39e81
+      formula: '4'
+      target: dex
+      type: untyped
+    zmrcvi24:
+      _id: zmrcvi24
+      formula: '10'
+      target: flySpeed
+      type: base
   crOffset: '1'
   description:
     value: >-

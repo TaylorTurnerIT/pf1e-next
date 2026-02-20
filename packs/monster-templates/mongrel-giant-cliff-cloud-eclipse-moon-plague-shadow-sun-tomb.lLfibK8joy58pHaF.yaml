@@ -6,11 +6,13 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Mongrel Giant (Cliff, Cloud, Eclipse, Moon, Plague, Shadow, Sun, Tomb)
 system:
   changes:
-    - _id: 931h6yds
+    931h6yds:
+      _id: 931h6yds
       formula: '2'
       target: wis
       type: untyped
-    - _id: qbsqn6k1
+    qbsqn6k1:
+      _id: qbsqn6k1
       formula: '2'
       target: con
       type: untyped

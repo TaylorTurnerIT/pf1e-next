@@ -8,7 +8,8 @@ name: Lifesense
 system:
   abilityType: su
   changes:
-    - _id: lPU9vlVT
+    lPU9vlVT:
+      _id: lPU9vlVT
       formula: '60'
       operator: set
       target: sensels

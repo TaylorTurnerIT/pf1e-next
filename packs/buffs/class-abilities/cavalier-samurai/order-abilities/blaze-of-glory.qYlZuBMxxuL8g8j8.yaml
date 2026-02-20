@@ -7,11 +7,13 @@ img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Blaze of Glory
 system:
   changes:
-    - _id: 7T96VV5I
+    7T96VV5I:
+      _id: 7T96VV5I
       formula: '10'
       target: landSpeed
       type: untyped
-    - _id: czDgDU9x
+    czDgDU9x:
+      _id: czDgDU9x
       formula: '4'
       target: attack
       type: untyped

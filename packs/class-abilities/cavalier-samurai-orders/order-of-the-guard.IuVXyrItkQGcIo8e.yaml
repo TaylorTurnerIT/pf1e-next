@@ -11,7 +11,8 @@ system:
       - Cavalier
       - Samurai
   changes:
-    - _id: NnQz02Cn
+    NnQz02Cn:
+      _id: NnQz02Cn
       formula: max(1, floor(@class.level / 2))
       target: skill.kno
       type: untyped

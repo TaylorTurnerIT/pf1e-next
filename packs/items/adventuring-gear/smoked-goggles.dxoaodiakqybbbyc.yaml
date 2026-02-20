@@ -7,7 +7,8 @@ img: icons/equipment/head/goggles-leather-grey.webp
 name: Smoked Goggles
 system:
   changes:
-    - _id: 61pbtwrm
+    61pbtwrm:
+      _id: 61pbtwrm
       formula: '-4'
       target: skill.per
       type: untyped

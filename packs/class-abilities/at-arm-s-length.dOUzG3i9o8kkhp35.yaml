@@ -19,7 +19,8 @@ system:
     classes:
       - Psychic
   changes:
-    - _id: XtAMmARc
+    XtAMmARc:
+      _id: XtAMmARc
       formula: '1'
       target: bonusFeats
       type: untyped

@@ -6,33 +6,40 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Kanabo
 system:
   changes:
-    - _id: gwtkb2fv
-      formula: '1'
-      target: nac
-      type: untyped
-    - _id: iz0tf32z
-      formula: '4'
-      target: str
-      type: untyped
-    - _id: s4i9942m
-      formula: '4'
-      target: con
-      type: untyped
-    - _id: i0d8wduz
-      formula: '2'
-      target: dex
-      type: untyped
-    - _id: 2g26l9gq
+    2g26l9gq:
+      _id: 2g26l9gq
       formula: '2'
       target: int
       type: untyped
-    - _id: 5t83rvc3
+    5t83rvc3:
+      _id: 5t83rvc3
       formula: '2'
       target: wis
       type: untyped
-    - _id: 6c8ln17s
+    6c8ln17s:
+      _id: 6c8ln17s
       formula: '2'
       target: cha
+      type: untyped
+    gwtkb2fv:
+      _id: gwtkb2fv
+      formula: '1'
+      target: nac
+      type: untyped
+    i0d8wduz:
+      _id: i0d8wduz
+      formula: '2'
+      target: dex
+      type: untyped
+    iz0tf32z:
+      _id: iz0tf32z
+      formula: '4'
+      target: str
+      type: untyped
+    s4i9942m:
+      _id: s4i9942m
+      formula: '4'
+      target: con
       type: untyped
   crOffset: 1 + if(gte(@attributes.hd.total, 11), 1)
   description:

@@ -7,14 +7,16 @@ img: icons/equipment/feet/boots-armored-red.webp
 name: Cybernetic Leg
 system:
   changes:
-    - _id: vlnBzuY3
-      formula: '10'
-      target: landSpeed
-      type: untyped
-    - _id: qqC3yJJV
+    qqC3yJJV:
+      _id: qqC3yJJV
       formula: '5'
       target: skill.acr
       type: circumstance
+    vlnBzuY3:
+      _id: vlnBzuY3
+      formula: '10'
+      target: landSpeed
+      type: untyped
   contextNotes:
     qlgGBJUSsNQ14wOU:
       target: cmd

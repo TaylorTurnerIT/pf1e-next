@@ -6,11 +6,13 @@ img: systems/pf1/icons/feats/deceitful.jpg
 name: Deceitful
 system:
   changes:
-    - _id: d6rirc2a
+    d6rirc2a:
+      _id: d6rirc2a
       formula: 2 + if(gte(@skills.blf.rank, 10), 2)
       target: skill.blf
       type: untyped
-    - _id: u9gcikyo
+    u9gcikyo:
+      _id: u9gcikyo
       formula: 2 + if(gte(@skills.dis.rank, 10), 2)
       target: skill.dis
       type: untyped

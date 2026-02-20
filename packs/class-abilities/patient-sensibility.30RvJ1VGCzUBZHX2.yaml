@@ -10,17 +10,20 @@ system:
     classes:
       - Inquisitor
   changes:
-    - _id: m6rzjw47
-      formula: '2'
-      target: skill.dip
-      type: untyped
-    - _id: 3fq58ybt
+    3fq58ybt:
+      _id: 3fq58ybt
       formula: '2'
       target: skill.per
       type: untyped
-    - _id: hai7c0f0
+    hai7c0f0:
+      _id: hai7c0f0
       formula: '2'
       target: skill.sen
+      type: untyped
+    m6rzjw47:
+      _id: m6rzjw47
+      formula: '2'
+      target: skill.dip
       type: untyped
   description:
     value: >-

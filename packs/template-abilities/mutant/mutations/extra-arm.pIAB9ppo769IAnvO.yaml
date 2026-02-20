@@ -8,7 +8,8 @@ name: Extra Arm
 system:
   abilityType: ex
   changes:
-    - _id: 1a67Qprb
+    1a67Qprb:
+      _id: 1a67Qprb
       formula: '1'
       target: bonusFeats
       type: untyped

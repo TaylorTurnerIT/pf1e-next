@@ -7,25 +7,30 @@ img: systems/pf1/icons/skills/violet_02.jpg
 name: Dire Prophecy
 system:
   changes:
-    - _id: HdEg80hS
+    HdEg80hS:
+      _id: HdEg80hS
       formula: '-4'
       target: ac
       type: untyped
-    - _id: zX6iAVSv
-      formula: '-4'
-      target: allChecks
-      type: untyped
-    - _id: RsGfKJG1
+    RsGfKJG1:
+      _id: RsGfKJG1
       formula: '-4'
       target: skills
       type: untyped
-    - _id: l5VTFVHe
+    jLX7bMhM:
+      _id: jLX7bMhM
+      formula: '-4'
+      target: allSavingThrows
+      type: untyped
+    l5VTFVHe:
+      _id: l5VTFVHe
       formula: '-4'
       target: attack
       type: untyped
-    - _id: jLX7bMhM
+    zX6iAVSv:
+      _id: zX6iAVSv
       formula: '-4'
-      target: allSavingThrows
+      target: allChecks
       type: untyped
   description:
     value: >-

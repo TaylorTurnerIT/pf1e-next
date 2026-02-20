@@ -11,7 +11,8 @@ system:
     classes:
       - Familiar
   changes:
-    - _id: 7GpBCMFX
+    7GpBCMFX:
+      _id: 7GpBCMFX
       formula: 5 + @class.level
       operator: set
       target: spellResist

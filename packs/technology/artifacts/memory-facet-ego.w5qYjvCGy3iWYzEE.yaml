@@ -8,15 +8,18 @@ name: Memory Facet (Ego)
 system:
   artifact: true
   changes:
-    - _id: aNfIRB3V
-      formula: '2'
-      target: fort
-      type: untyped
-    - _id: KscQJk78
+    KscQJk78:
+      _id: KscQJk78
       formula: '4'
       target: skill.int
       type: untyped
-    - _id: w7al9QKC
+    aNfIRB3V:
+      _id: aNfIRB3V
+      formula: '2'
+      target: fort
+      type: untyped
+    w7al9QKC:
+      _id: w7al9QKC
       formula: '1'
       target: bonusFeats
       type: untyped

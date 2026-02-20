@@ -6,7 +6,8 @@ img: icons/magic/time/arrows-circling-green.webp
 name: Greater Reposition
 system:
   changes:
-    - _id: VY5J2uFp
+    VY5J2uFp:
+      _id: VY5J2uFp
       formula: '2'
       target: cmb.reposition
       type: untyped

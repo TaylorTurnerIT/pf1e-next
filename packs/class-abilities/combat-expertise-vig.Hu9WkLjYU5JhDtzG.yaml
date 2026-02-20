@@ -10,7 +10,8 @@ system:
     classes:
       - Vigilante
   changes:
-    - _id: w4ungcKo
+    w4ungcKo:
+      _id: w4ungcKo
       formula: '1'
       target: bonusFeats
       type: untyped

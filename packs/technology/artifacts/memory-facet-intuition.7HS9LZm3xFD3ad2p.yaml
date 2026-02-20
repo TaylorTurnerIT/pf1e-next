@@ -8,17 +8,20 @@ name: Memory Facet (Intuition)
 system:
   artifact: true
   changes:
-    - _id: MA30V3wh
+    1YvRzUrH:
+      _id: 1YvRzUrH
+      formula: '2'
+      target: bonusFeats
+      type: untyped
+    MA30V3wh:
+      _id: MA30V3wh
       formula: '2'
       target: ref
       type: untyped
-    - _id: usRl9iz9
+    usRl9iz9:
+      _id: usRl9iz9
       formula: '2'
       target: init
-      type: untyped
-    - _id: 1YvRzUrH
-      formula: '2'
-      target: bonusFeats
       type: untyped
   description:
     unidentified: >-

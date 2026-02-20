@@ -6,7 +6,8 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Echohusk
 system:
   changes:
-    - _id: rf4n7obc
+    rf4n7obc:
+      _id: rf4n7obc
       formula: '2'
       target: str
       type: untyped

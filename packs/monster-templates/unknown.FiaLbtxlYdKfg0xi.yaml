@@ -6,25 +6,30 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Unknown
 system:
   changes:
-    - _id: veukif7j
-      formula: '2'
-      target: nac
+    ln8wjxv4:
+      _id: ln8wjxv4
+      formula: '4'
+      target: cha
       type: untyped
-    - _id: spbzkgv3
-      formula: '2'
-      target: dex
-      type: untyped
-    - _id: p72e0cug
-      formula: '2'
-      target: con
-      type: untyped
-    - _id: odmlm8qi
+    odmlm8qi:
+      _id: odmlm8qi
       formula: '2'
       target: int
       type: untyped
-    - _id: ln8wjxv4
-      formula: '4'
-      target: cha
+    p72e0cug:
+      _id: p72e0cug
+      formula: '2'
+      target: con
+      type: untyped
+    spbzkgv3:
+      _id: spbzkgv3
+      formula: '2'
+      target: dex
+      type: untyped
+    veukif7j:
+      _id: veukif7j
+      formula: '2'
+      target: nac
       type: untyped
   crOffset: '2'
   description:

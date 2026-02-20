@@ -25,7 +25,8 @@ system:
     classes:
       - Oracle
   changes:
-    - _id: qmdrdwya
+    qmdrdwya:
+      _id: qmdrdwya
       formula: '@abilities.cha.mod'
       target: will
       type: untyped

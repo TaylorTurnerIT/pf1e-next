@@ -7,7 +7,8 @@ img: icons/magic/holy/barrier-shield-winged-cross.webp
 name: Shield of Faith
 system:
   changes:
-    - _id: qrnq0w11
+    qrnq0w11:
+      _id: qrnq0w11
       formula: 2 + min(3, floor(@item.level / 6))
       target: ac
       type: deflection

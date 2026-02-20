@@ -7,17 +7,20 @@ img: systems/pf1/icons/races/hobgoblin.png
 name: Hobgoblin
 system:
   changes:
-    - _id: z86txpa0
-      formula: '2'
-      target: dex
-      type: racial
-    - _id: 3ftwdj8w
+    3ftwdj8w:
+      _id: 3ftwdj8w
       formula: '2'
       target: con
       type: racial
-    - _id: dagzjjxj
+    dagzjjxj:
+      _id: dagzjjxj
       formula: '4'
       target: skill.ste
+      type: racial
+    z86txpa0:
+      _id: z86txpa0
+      formula: '2'
+      target: dex
       type: racial
   creatureSubtypes:
     - goblinoid

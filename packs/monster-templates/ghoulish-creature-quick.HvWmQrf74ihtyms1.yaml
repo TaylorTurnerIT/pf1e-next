@@ -6,31 +6,38 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Ghoulish Creature (Quick)
 system:
   changes:
-    - _id: m1orl8mb
-      formula: '1'
-      target: ac
-      type: untyped
-    - _id: jqh81jja
-      formula: '1'
-      target: mattack
-      type: untyped
-    - _id: opmkxxuw
-      formula: '1'
-      target: wdamage
-      type: untyped
-    - _id: 9m5s2ne6
-      formula: '1'
-      target: strSkills
-      type: untyped
-    - _id: 8b7iiwe6
+    8b7iiwe6:
+      _id: 8b7iiwe6
       formula: '1'
       target: strChecks
       type: untyped
-    - _id: cufarnav
+    9m5s2ne6:
+      _id: 9m5s2ne6
+      formula: '1'
+      target: strSkills
+      type: untyped
+    cufarnav:
+      _id: cufarnav
       formula: '1'
       target: chaSkills
       type: untyped
-    - _id: t0xp5ctf
+    jqh81jja:
+      _id: jqh81jja
+      formula: '1'
+      target: mattack
+      type: untyped
+    m1orl8mb:
+      _id: m1orl8mb
+      formula: '1'
+      target: ac
+      type: untyped
+    opmkxxuw:
+      _id: opmkxxuw
+      formula: '1'
+      target: wdamage
+      type: untyped
+    t0xp5ctf:
+      _id: t0xp5ctf
       formula: '1'
       target: chaChecks
       type: untyped

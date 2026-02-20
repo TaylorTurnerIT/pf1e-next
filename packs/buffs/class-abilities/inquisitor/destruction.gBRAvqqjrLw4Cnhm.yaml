@@ -7,7 +7,8 @@ img: icons/skills/melee/strike-flail-destructive-yellow.webp
 name: Destruction
 system:
   changes:
-    - _id: HjSnWCEe
+    HjSnWCEe:
+      _id: HjSnWCEe
       formula: 1 + floor(@item.level / 3)
       target: wdamage
       type: sacred

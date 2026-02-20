@@ -7,7 +7,8 @@ img: icons/equipment/feet/wrappings-simple-grey.webp
 name: Softpaw boots
 system:
   changes:
-    - _id: ES28Cjzg
+    ES28Cjzg:
+      _id: ES28Cjzg
       formula: '1'
       target: skill.ste
       type: circumstance

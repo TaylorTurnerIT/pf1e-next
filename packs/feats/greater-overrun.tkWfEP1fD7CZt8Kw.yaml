@@ -6,7 +6,8 @@ img: systems/pf1/icons/feats/greater-overrun.jpg
 name: Greater Overrun
 system:
   changes:
-    - _id: bNrOJdms
+    bNrOJdms:
+      _id: bNrOJdms
       formula: '2'
       target: cmb.overrun
       type: untyped

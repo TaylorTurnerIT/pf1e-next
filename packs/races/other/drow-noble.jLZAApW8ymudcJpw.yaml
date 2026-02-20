@@ -7,34 +7,41 @@ img: icons/equipment/finger/ring-crown-silver-blue.webp
 name: Drow Noble
 system:
   changes:
-    - _id: ux4kwop6
-      formula: '4'
-      target: dex
-      type: racial
-    - _id: gysjlugl
-      formula: '2'
-      target: cha
-      type: racial
-    - _id: pwxhb7mp
-      formula: '-2'
-      target: con
-      type: racial
-    - _id: x6at6cfs
-      formula: '2'
-      target: skill.per
-      type: racial
-    - _id: 76fnfqa1
+    76fnfqa1:
+      _id: 76fnfqa1
       formula: '2'
       target: int
       type: racial
-    - _id: ryqvevw7
-      formula: '2'
-      target: wis
-      type: racial
-    - _id: MXFE8R4X
+    MXFE8R4X:
+      _id: MXFE8R4X
       formula: 11 + @details.level.value
       operator: set
       target: spellResist
+      type: racial
+    gysjlugl:
+      _id: gysjlugl
+      formula: '2'
+      target: cha
+      type: racial
+    pwxhb7mp:
+      _id: pwxhb7mp
+      formula: '-2'
+      target: con
+      type: racial
+    ryqvevw7:
+      _id: ryqvevw7
+      formula: '2'
+      target: wis
+      type: racial
+    ux4kwop6:
+      _id: ux4kwop6
+      formula: '4'
+      target: dex
+      type: racial
+    x6at6cfs:
+      _id: x6at6cfs
+      formula: '2'
+      target: skill.per
       type: racial
   contextNotes:
     mkW6YNkvh8tP5pjG:

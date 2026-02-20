@@ -10,11 +10,13 @@ system:
     classes:
       - Shifter
   changes:
-    - _id: 98mux6b3
+    98mux6b3:
+      _id: 98mux6b3
       formula: '@abilities.wis.mod + floor(@class.unlevel / 4)'
       target: ac
       type: untyped
-    - _id: gt7tjv6l
+    gt7tjv6l:
+      _id: gt7tjv6l
       formula: '@abilities.wis.mod + floor(@class.unlevel / 4)'
       target: cmd
       type: untyped

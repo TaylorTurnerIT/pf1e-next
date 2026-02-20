@@ -7,7 +7,8 @@ img: icons/equipment/chest/breastplate-layered-leather-green.webp
 name: Chameleon Suit
 system:
   changes:
-    - _id: Hg4XfD3Z
+    Hg4XfD3Z:
+      _id: Hg4XfD3Z
       formula: '10'
       target: skill.ste
       type: competence

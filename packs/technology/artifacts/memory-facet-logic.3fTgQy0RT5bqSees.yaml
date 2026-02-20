@@ -8,11 +8,13 @@ name: Memory Facet (Logic)
 system:
   artifact: true
   changes:
-    - _id: IKqITmVc
+    IKqITmVc:
+      _id: IKqITmVc
       formula: '6'
       target: int
       type: untyped
-    - _id: xtk83X0W
+    xtk83X0W:
+      _id: xtk83X0W
       formula: '1'
       target: bonusFeats
       type: untyped

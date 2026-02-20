@@ -63,7 +63,8 @@ system:
   aura:
     school: div
   changes:
-    - _id: 2RqWXyyY
+    2RqWXyyY:
+      _id: 2RqWXyyY
       formula: '2'
       target: skill.prf
       type: circumstance

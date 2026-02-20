@@ -10,7 +10,8 @@ system:
     classes:
       - Bloodrager
   changes:
-    - _id: KdKY2bpH
+    KdKY2bpH:
+      _id: KdKY2bpH
       formula: '1'
       target: bonusFeats
       type: untyped

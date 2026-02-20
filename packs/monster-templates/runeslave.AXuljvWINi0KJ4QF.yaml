@@ -6,29 +6,35 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Runeslave
 system:
   changes:
-    - _id: rslb9djp
-      formula: '20'
-      target: landSpeed
-      type: base
-    - _id: 6oqlm8q0
+    3stmq4u0:
+      _id: 3stmq4u0
+      formula: '-2'
+      target: cha
+      type: untyped
+    6oqlm8q0:
+      _id: 6oqlm8q0
       formula: '4'
       target: str
       type: untyped
-    - _id: oeejn6sf
-      formula: '2'
-      target: dex
-      type: untyped
-    - _id: eylsh57o
+    eylsh57o:
+      _id: eylsh57o
       formula: '-2'
       target: int
       type: untyped
-    - _id: tnn3f26k
+    oeejn6sf:
+      _id: oeejn6sf
+      formula: '2'
+      target: dex
+      type: untyped
+    rslb9djp:
+      _id: rslb9djp
+      formula: '20'
+      target: landSpeed
+      type: base
+    tnn3f26k:
+      _id: tnn3f26k
       formula: '-2'
       target: wis
-      type: untyped
-    - _id: 3stmq4u0
-      formula: '-2'
-      target: cha
       type: untyped
   crOffset: '1'
   description:

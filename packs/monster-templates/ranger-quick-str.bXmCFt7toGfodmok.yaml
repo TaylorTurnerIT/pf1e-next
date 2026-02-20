@@ -7,33 +7,40 @@ name: Ranger (Quick, Str)
 system:
   acquired: true
   changes:
-    - _id: mh5qsPb9
-      formula: '2'
-      target: strChecks
-      type: untyped
-    - _id: WdjqOGz3
-      formula: '2'
-      target: strSkills
-      type: untyped
-    - _id: U1K3rhdh
-      formula: '2'
-      target: mattack
-      type: untyped
-    - _id: afyTTQlC
-      formula: '2'
-      target: nattack
-      type: untyped
-    - _id: jihxSJMa
-      formula: '2'
-      target: cmb
-      type: untyped
-    - _id: 0kOMkhvT
+    0kOMkhvT:
+      _id: 0kOMkhvT
       formula: '2'
       target: mdamage
       type: untyped
-    - _id: kbSbnPa8
+    U1K3rhdh:
+      _id: U1K3rhdh
+      formula: '2'
+      target: mattack
+      type: untyped
+    WdjqOGz3:
+      _id: WdjqOGz3
+      formula: '2'
+      target: strSkills
+      type: untyped
+    afyTTQlC:
+      _id: afyTTQlC
+      formula: '2'
+      target: nattack
+      type: untyped
+    jihxSJMa:
+      _id: jihxSJMa
+      formula: '2'
+      target: cmb
+      type: untyped
+    kbSbnPa8:
+      _id: kbSbnPa8
       formula: '2'
       target: twdamage
+      type: untyped
+    mh5qsPb9:
+      _id: mh5qsPb9
+      formula: '2'
+      target: strChecks
       type: untyped
   crOffset: 1 + if(gte(@attributes.hd.total, 10), 1)
   description:

@@ -25,17 +25,20 @@ system:
         value: '[[@details.cr.total]] Creatures'
   artifact: true
   changes:
-    - _id: WyCsq2Se
+    Mt4xrmYm:
+      _id: Mt4xrmYm
+      formula: '4'
+      target: skill.sen
+      type: untyped
+    WyCsq2Se:
+      _id: WyCsq2Se
       formula: '2'
       target: will
       type: untyped
-    - _id: h4uPVXjN
+    h4uPVXjN:
+      _id: h4uPVXjN
       formula: '4'
       target: skill.dip
-      type: untyped
-    - _id: Mt4xrmYm
-      formula: '4'
-      target: skill.sen
       type: untyped
   description:
     unidentified: >-

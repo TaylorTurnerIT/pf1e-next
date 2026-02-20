@@ -12,7 +12,8 @@ system:
       - Slayer
       - Ninja
   changes:
-    - _id: He7Dwkqu
+    He7Dwkqu:
+      _id: He7Dwkqu
       formula: '1'
       target: bonusFeats
       type: untyped

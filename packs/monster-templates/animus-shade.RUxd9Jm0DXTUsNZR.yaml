@@ -14,46 +14,55 @@ system:
     - noAblScore.str
     - noAblScore.con
   changes:
-    - _id: f0hb9axm
-      formula: '@abilities.cha.mod'
-      target: ac
-      type: deflection
-    - _id: 22eRsgKs
-      formula: '0'
-      operator: set
-      target: landSpeed
+    019g9izf:
+      _id: 019g9izf
+      formula: '8'
+      target: skill.per
       type: untyped
-    - _id: pObi7VFr
-      formula: '0'
-      operator: set
-      target: climbSpeed
-      type: untyped
-    - _id: Mopc9PHc
-      formula: '0'
-      operator: set
-      target: swimSpeed
-      type: untyped
-    - _id: 5P7H0pEz
-      formula: '0'
-      operator: set
-      target: burrowSpeed
-      type: untyped
-    - _id: 1e7gm9uk
+    1e7gm9uk:
+      _id: 1e7gm9uk
       formula: max(@attributes.speed.fly.base, 30)
       operator: set
       target: flySpeed
       type: untyped
-    - _id: fhebigus
+    22eRsgKs:
+      _id: 22eRsgKs
+      formula: '0'
+      operator: set
+      target: landSpeed
+      type: untyped
+    5P7H0pEz:
+      _id: 5P7H0pEz
+      formula: '0'
+      operator: set
+      target: burrowSpeed
+      type: untyped
+    Mopc9PHc:
+      _id: Mopc9PHc
+      formula: '0'
+      operator: set
+      target: swimSpeed
+      type: untyped
+    f0hb9axm:
+      _id: f0hb9axm
+      formula: '@abilities.cha.mod'
+      target: ac
+      type: deflection
+    fhebigus:
+      _id: fhebigus
       formula: '4'
       target: cha
       type: untyped
-    - _id: gonae9gj
+    gonae9gj:
+      _id: gonae9gj
       formula: '8'
       target: skill.int
       type: untyped
-    - _id: 019g9izf
-      formula: '8'
-      target: skill.per
+    pObi7VFr:
+      _id: pObi7VFr
+      formula: '0'
+      operator: set
+      target: climbSpeed
       type: untyped
   classSkills:
     - clm

@@ -7,13 +7,15 @@ img: systems/pf1/icons/races/creature-types/outsider.png
 name: Strix
 system:
   changes:
-    - _id: dgck5gdy
-      formula: '2'
-      target: dex
-      type: racial
-    - _id: 395l3qjw
+    395l3qjw:
+      _id: 395l3qjw
       formula: '-2'
       target: cha
+      type: racial
+    dgck5gdy:
+      _id: dgck5gdy
+      formula: '2'
+      target: dex
       type: racial
   classSkills:
     - fly

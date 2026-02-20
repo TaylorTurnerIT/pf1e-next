@@ -123,7 +123,8 @@ system:
   aura:
     school: evo
   changes:
-    - _id: O2COyTEc
+    O2COyTEc:
+      _id: O2COyTEc
       formula: '2'
       target: chaChecks
       type: competence

@@ -9,7 +9,8 @@ system:
   aura:
     school: con
   changes:
-    - _id: BzcI6YMW
+    BzcI6YMW:
+      _id: BzcI6YMW
       formula: '5'
       target: skill.hea
       type: competence

@@ -34,7 +34,8 @@ system:
     classes:
       - Shaman
   changes:
-    - _id: xzf6e83n
+    xzf6e83n:
+      _id: xzf6e83n
       formula: '@attributes.speed.land.base'
       target: swimSpeed
       type: base

@@ -13,34 +13,41 @@ system:
   changeFlags:
     - noAblScore.con
   changes:
-    - _id: 0arrqztl
+    0arrqztl:
+      _id: 0arrqztl
       formula: max(@ac.natural.total, 5)
       operator: set
       target: nac
       type: untyped
-    - _id: 4nnjobt3
+    4nnjobt3:
+      _id: 4nnjobt3
       formula: '2'
       target: int
       type: untyped
-    - _id: vny9uo1u
-      formula: '2'
-      target: wis
-      type: untyped
-    - _id: e92wwwtw
+    e92wwwtw:
+      _id: e92wwwtw
       formula: '2'
       target: cha
       type: untyped
-    - _id: ytaknykq
+    i7jiqanb:
+      _id: i7jiqanb
       formula: '8'
-      target: skill.per
+      target: skill.ste
       type: racial
-    - _id: xzp56xhe
+    vny9uo1u:
+      _id: vny9uo1u
+      formula: '2'
+      target: wis
+      type: untyped
+    xzp56xhe:
+      _id: xzp56xhe
       formula: '8'
       target: skill.sen
       type: racial
-    - _id: i7jiqanb
+    ytaknykq:
+      _id: ytaknykq
       formula: '8'
-      target: skill.ste
+      target: skill.per
       type: racial
   classSkills:
     - clm

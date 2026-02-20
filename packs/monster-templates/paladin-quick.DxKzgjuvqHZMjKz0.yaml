@@ -10,29 +10,35 @@ system:
     type: absolute
     value: lg
   changes:
-    - _id: vz4q6ofq
+    3tiuunci:
+      _id: 3tiuunci
       formula: '2'
-      target: mattack
+      target: chaChecks
       type: untyped
-    - _id: uaetggyj
-      formula: '2'
-      target: wdamage
-      type: untyped
-    - _id: jm5a570v
+    jm5a570v:
+      _id: jm5a570v
       formula: '2'
       target: strSkills
       type: untyped
-    - _id: vrbsze5w
+    uaetggyj:
+      _id: uaetggyj
       formula: '2'
-      target: strChecks
+      target: wdamage
       type: untyped
-    - _id: v7w7db7k
+    v7w7db7k:
+      _id: v7w7db7k
       formula: '2'
       target: chaSkills
       type: untyped
-    - _id: 3tiuunci
+    vrbsze5w:
+      _id: vrbsze5w
       formula: '2'
-      target: chaChecks
+      target: strChecks
+      type: untyped
+    vz4q6ofq:
+      _id: vz4q6ofq
+      formula: '2'
+      target: mattack
       type: untyped
   crOffset: 2 + if(gte(@attributes.hd.total, 10), 1)
   description:

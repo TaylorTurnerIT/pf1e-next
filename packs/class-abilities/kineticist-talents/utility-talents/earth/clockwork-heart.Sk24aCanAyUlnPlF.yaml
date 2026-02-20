@@ -11,13 +11,15 @@ system:
     classes:
       - Kineticist
   changes:
-    - _id: mqPCpZly
-      formula: '4'
-      target: init
-      type: untyped
-    - _id: OKOV2mT6
+    OKOV2mT6:
+      _id: OKOV2mT6
       formula: '2'
       target: ref
+      type: untyped
+    mqPCpZly:
+      _id: mqPCpZly
+      formula: '4'
+      target: init
       type: untyped
   description:
     value: >-

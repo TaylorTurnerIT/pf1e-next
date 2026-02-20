@@ -6,7 +6,8 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Sunbaked Zombie
 system:
   changes:
-    - _id: r9n473eh
+    r9n473eh:
+      _id: r9n473eh
       formula: '2'
       target: str
       type: untyped

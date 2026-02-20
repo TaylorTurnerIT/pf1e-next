@@ -7,17 +7,20 @@ img: systems/pf1/icons/skills/blue_26.jpg
 name: Orang-Pendak
 system:
   changes:
-    - _id: 8puu0hv7
+    8puu0hv7:
+      _id: 8puu0hv7
       formula: '2'
       target: str
       type: racial
-    - _id: rztjhpdv
-      formula: '2'
-      target: wis
-      type: racial
-    - _id: knd1ob9o
+    knd1ob9o:
+      _id: knd1ob9o
       formula: '-2'
       target: int
+      type: racial
+    rztjhpdv:
+      _id: rztjhpdv
+      formula: '2'
+      target: wis
       type: racial
   contextNotes:
     EKWUvG6WUIShdkYb:

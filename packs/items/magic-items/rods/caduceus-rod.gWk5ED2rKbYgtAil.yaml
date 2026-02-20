@@ -99,7 +99,8 @@ system:
     custom: true
     school: conjuration and transmutation
   changes:
-    - _id: xTQ5C0Yu
+    xTQ5C0Yu:
+      _id: xTQ5C0Yu
       formula: '5'
       target: skill.crf.alchemy
       type: insight

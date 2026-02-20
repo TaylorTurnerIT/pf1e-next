@@ -7,7 +7,8 @@ img: systems/pf1/icons/spells/evil-eye-eerie-1.jpg
 name: Bane
 system:
   changes:
-    - _id: naa3gpnz
+    naa3gpnz:
+      _id: naa3gpnz
       formula: '-1'
       target: attack
       type: untyped

@@ -27,7 +27,8 @@ system:
   aura:
     school: ill
   changes:
-    - _id: JMbINkhs
+    JMbINkhs:
+      _id: JMbINkhs
       formula: '5'
       target: skill.ste
       type: competence

@@ -7,7 +7,8 @@ name: Ranger (Rebuild, Dex)
 system:
   acquired: true
   changes:
-    - _id: sjH1jV8b
+    sjH1jV8b:
+      _id: sjH1jV8b
       formula: '4'
       target: dex
       type: untyped

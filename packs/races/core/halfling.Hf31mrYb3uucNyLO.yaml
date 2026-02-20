@@ -7,33 +7,40 @@ img: systems/pf1/icons/races/halfling.png
 name: Halfling
 system:
   changes:
-    - _id: b17x28cb
-      formula: '2'
-      target: dex
-      type: racial
-    - _id: 6qmpu6j7
-      formula: '2'
-      target: cha
-      type: racial
-    - _id: 4qkk6fpi
+    4qkk6fpi:
+      _id: 4qkk6fpi
       formula: '-2'
       target: str
       type: racial
-    - _id: 6nb88ge9
-      formula: '2'
-      target: skill.per
-      type: racial
-    - _id: bh8e3xbn
-      formula: '1'
-      target: allSavingThrows
-      type: racial
-    - _id: 6mozrq07
+    6mozrq07:
+      _id: 6mozrq07
       formula: '2'
       target: skill.acr
       type: racial
-    - _id: 86l4gjk2
+    6nb88ge9:
+      _id: 6nb88ge9
+      formula: '2'
+      target: skill.per
+      type: racial
+    6qmpu6j7:
+      _id: 6qmpu6j7
+      formula: '2'
+      target: cha
+      type: racial
+    86l4gjk2:
+      _id: 86l4gjk2
       formula: '2'
       target: skill.clm
+      type: racial
+    b17x28cb:
+      _id: b17x28cb
+      formula: '2'
+      target: dex
+      type: racial
+    bh8e3xbn:
+      _id: bh8e3xbn
+      formula: '1'
+      target: allSavingThrows
       type: racial
   contextNotes:
     FY6xmjGZOXqZmVXC:

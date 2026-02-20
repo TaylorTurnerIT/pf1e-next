@@ -6,19 +6,23 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Lycanthropic Creature (Rebuild)
 system:
   changes:
-    - _id: m1zpi7ju
-      formula: '2'
-      target: str
-      type: untyped
-    - _id: hmrgx6kg
+    hmrgx6kg:
+      _id: hmrgx6kg
       formula: '2'
       target: dex
       type: untyped
-    - _id: sa624805
+    m1zpi7ju:
+      _id: m1zpi7ju
+      formula: '2'
+      target: str
+      type: untyped
+    sa624805:
+      _id: sa624805
       formula: '2'
       target: con
       type: untyped
-    - _id: uyavado0
+    uyavado0:
+      _id: uyavado0
       formula: '1'
       target: nac
       type: untyped

@@ -7,12 +7,14 @@ img: icons/magic/perception/silhouette-stealth-shadow.webp
 name: Blessing of the Mole
 system:
   changes:
-    - _id: 2ZNPQ9QA
+    2ZNPQ9QA:
+      _id: 2ZNPQ9QA
       formula: '30'
       operator: set
       target: sensedv
       type: untyped
-    - _id: ZRTFGWPS
+    ZRTFGWPS:
+      _id: ZRTFGWPS
       formula: '2'
       target: skill.ste
       type: competence

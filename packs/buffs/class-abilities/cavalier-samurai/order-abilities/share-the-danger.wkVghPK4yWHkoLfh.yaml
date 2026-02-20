@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Share the Danger
 system:
   changes:
-    - _id: ByUqve0m
+    ByUqve0m:
+      _id: ByUqve0m
       formula: max(1, @item.level)
       target: ac
       type: deflection

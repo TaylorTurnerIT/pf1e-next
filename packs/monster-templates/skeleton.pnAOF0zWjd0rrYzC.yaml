@@ -13,28 +13,33 @@ system:
     - noAblScore.con
     - noAblScore.int
   changes:
-    - _id: 96bbfxq2
-      formula: '2'
-      target: dex
-      type: racial
-    - _id: 4h1mikfq
+    4h1mikfq:
+      _id: 4h1mikfq
       formula: lookup(@size, 0, 0, 0, 1, 2, 2, 3, 6, 10)
       target: nac
       type: untyped
-    - _id: TEL9M53z
+    62aYTVyc:
+      _id: 62aYTVyc
+      formula: '1'
+      target: bonusFeats
+      type: untypedPerm
+    96bbfxq2:
+      _id: 96bbfxq2
+      formula: '2'
+      target: dex
+      type: racial
+    TEL9M53z:
+      _id: TEL9M53z
       formula: '10'
       operator: set
       target: wis
       type: base
-    - _id: tMgyviPI
+    tMgyviPI:
+      _id: tMgyviPI
       formula: '10'
       operator: set
       target: cha
       type: base
-    - _id: 62aYTVyc
-      formula: '1'
-      target: bonusFeats
-      type: untypedPerm
   crOffset: >-
     ifelse(eq(@attributes.hd.total, 1), 0.3375, ifelse(gte(@attributes.hd.total,
     12), floor(@attributes.hd.total / 3) + 2, floor(@attributes.hd.total / 2)))

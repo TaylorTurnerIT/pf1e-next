@@ -8,13 +8,15 @@ name: Memory Facet (Instinct)
 system:
   artifact: true
   changes:
-    - _id: pbFHKHb3
-      formula: '6'
-      target: wis
-      type: untyped
-    - _id: Xd1M8576
+    Xd1M8576:
+      _id: Xd1M8576
       formula: '1'
       target: bonusFeats
+      type: untyped
+    pbFHKHb3:
+      _id: pbFHKHb3
+      formula: '6'
+      target: wis
       type: untyped
   description:
     unidentified: >-

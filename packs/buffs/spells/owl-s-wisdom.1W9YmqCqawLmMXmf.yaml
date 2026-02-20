@@ -7,7 +7,8 @@ img: icons/creatures/birds/raptor-owl-flying-moon.webp
 name: Owl's Wisdom
 system:
   changes:
-    - _id: o943eq2i
+    o943eq2i:
+      _id: o943eq2i
       formula: '4'
       target: wis
       type: enh

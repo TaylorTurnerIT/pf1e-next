@@ -6,7 +6,8 @@ img: systems/pf1/icons/feats/greater-disarm.jpg
 name: Greater Disarm
 system:
   changes:
-    - _id: V37bxxo2
+    V37bxxo2:
+      _id: V37bxxo2
       formula: '2'
       target: cmb.disarm
       type: untyped

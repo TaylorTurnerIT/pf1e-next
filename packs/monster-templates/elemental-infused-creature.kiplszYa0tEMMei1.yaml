@@ -6,24 +6,29 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Elemental-Infused Creature
 system:
   changes:
-    - _id: sncohsxp
+    6uhd9uyf:
+      _id: 6uhd9uyf
       formula: '4'
       target: str
       type: untyped
-    - _id: 6uhd9uyf
-      formula: '4'
-      target: str
-      type: untyped
-    - _id: yotoupsp
-      formula: '2'
-      target: str
-      type: untyped
-    - _id: viucnu9b
-      formula: '2'
-      target: str
-      type: untyped
-    - _id: s22wmkjy
+    s22wmkjy:
+      _id: s22wmkjy
       formula: '-2'
+      target: str
+      type: untyped
+    sncohsxp:
+      _id: sncohsxp
+      formula: '4'
+      target: str
+      type: untyped
+    viucnu9b:
+      _id: viucnu9b
+      formula: '2'
+      target: str
+      type: untyped
+    yotoupsp:
+      _id: yotoupsp
+      formula: '2'
       target: str
       type: untyped
   crOffset: 1 + if(gte(@attributes.hd.total, 10), 1)

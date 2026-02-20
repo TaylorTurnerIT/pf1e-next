@@ -6,7 +6,8 @@ img: systems/pf1/icons/feats/improved-bull-rush.jpg
 name: Improved Bull Rush
 system:
   changes:
-    - _id: QdHxEZIw
+    QdHxEZIw:
+      _id: QdHxEZIw
       formula: '2'
       target: cmb.bullRush
       type: untyped

@@ -6,21 +6,25 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Mana Wastes Mutant
 system:
   changes:
-    - _id: u6pb1rg4
-      formula: '2'
-      target: nac
-      type: untyped
-    - _id: c6koo6ll
+    c6koo6ll:
+      _id: c6koo6ll
       formula: '2'
       target: str
       type: untyped
-    - _id: j1gydm4t
+    d4gjimf5:
+      _id: d4gjimf5
+      formula: '-2'
+      target: cha
+      type: untyped
+    j1gydm4t:
+      _id: j1gydm4t
       formula: '2'
       target: con
       type: untyped
-    - _id: d4gjimf5
-      formula: '-2'
-      target: cha
+    u6pb1rg4:
+      _id: u6pb1rg4
+      formula: '2'
+      target: nac
       type: untyped
   crOffset: '1'
   description:

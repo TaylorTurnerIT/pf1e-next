@@ -229,7 +229,8 @@ items:
     system:
       abilityType: ex
       changes:
-        - _id: QN6VsFWT
+        QN6VsFWT:
+          _id: QN6VsFWT
           formula: '30'
           operator: set
           target: sensesc

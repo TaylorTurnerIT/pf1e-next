@@ -9,11 +9,13 @@ system:
   aura:
     school: evo
   changes:
-    - _id: M1kOn1s5
+    M1kOn1s5:
+      _id: M1kOn1s5
       formula: '2'
       target: nattack
       type: enh
-    - _id: YTKed2br
+    YTKed2br:
+      _id: YTKed2br
       formula: '2'
       target: ndamage
       type: enh

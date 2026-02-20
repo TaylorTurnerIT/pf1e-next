@@ -10,7 +10,8 @@ system:
     classes:
       - Sorcerer
   changes:
-    - _id: 0arua3bn
+    0arua3bn:
+      _id: 0arua3bn
       formula: '30'
       target: landSpeed
       type: untyped

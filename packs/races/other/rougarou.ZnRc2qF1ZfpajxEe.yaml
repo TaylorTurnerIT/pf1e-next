@@ -7,17 +7,20 @@ img: systems/pf1/icons/races/creature-types/animal.png
 name: Rougarou
 system:
   changes:
-    - _id: wcea60lv
-      formula: '2'
-      target: str
-      type: racial
-    - _id: 8pbmvp3a
+    8pbmvp3a:
+      _id: 8pbmvp3a
       formula: '2'
       target: wis
       type: racial
-    - _id: ls8q001j
+    ls8q001j:
+      _id: ls8q001j
       formula: '-2'
       target: int
+      type: racial
+    wcea60lv:
+      _id: wcea60lv
+      formula: '2'
+      target: str
       type: racial
   creatureSubtypes:
     - shapechanger

@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/inventory/lute.jpg
 name: Musical instrument, masterwork
 system:
   changes:
-    - _id: uGe9cFY8
+    uGe9cFY8:
+      _id: uGe9cFY8
       formula: '2'
       target: skill.prf
       type: circumstance

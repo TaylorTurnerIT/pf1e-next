@@ -29,17 +29,20 @@ system:
     classes:
       - Oracle
   changes:
-    - _id: 65vmcqpq
+    65vmcqpq:
+      _id: 65vmcqpq
       formula: '@abilities.cha.mod'
       target: ac
       type: insight
-    - _id: ybr67oq4
-      formula: '@abilities.cha.mod'
-      target: allSavingThrows
-      type: insight
-    - _id: EqQmdVpk
+    EqQmdVpk:
+      _id: EqQmdVpk
       formula: '@abilities.cha.mod'
       target: skill.knowledge
+      type: insight
+    ybr67oq4:
+      _id: ybr67oq4
+      formula: '@abilities.cha.mod'
+      target: allSavingThrows
       type: insight
   description:
     value: >-

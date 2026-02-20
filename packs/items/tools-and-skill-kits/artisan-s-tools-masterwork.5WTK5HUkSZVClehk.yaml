@@ -7,7 +7,8 @@ img: icons/tools/hand/hammer-and-nail.webp
 name: Artisan's Tools, masterwork
 system:
   changes:
-    - _id: g2dR73hw
+    g2dR73hw:
+      _id: g2dR73hw
       formula: '2'
       target: skill.crf
       type: circumstance

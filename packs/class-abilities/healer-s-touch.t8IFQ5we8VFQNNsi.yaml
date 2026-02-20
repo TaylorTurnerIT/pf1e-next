@@ -26,7 +26,8 @@ system:
     classes:
       - Shaman
   changes:
-    - _id: k44fvj22
+    k44fvj22:
+      _id: k44fvj22
       formula: '4'
       target: skill.hea
       type: untyped

@@ -7,33 +7,40 @@ name: Advanced (Rebuild)
 system:
   acquired: true
   changes:
-    - _id: guj5108e
+    3cs5sd5j:
+      _id: 3cs5sd5j
+      formula: '4'
+      target: cha
+      type: untypedPerm
+    guj5108e:
+      _id: guj5108e
       formula: '2'
       target: nac
       type: untypedPerm
-    - _id: uhg21xnq
-      formula: '4'
-      target: str
-      type: untypedPerm
-    - _id: zzxxz9rv
-      formula: '4'
-      target: dex
-      type: untypedPerm
-    - _id: xzfdoozh
-      formula: '4'
-      target: con
-      type: untypedPerm
-    - _id: ub0w5h5m
+    ub0w5h5m:
+      _id: ub0w5h5m
       formula: if(gt(@abilities.int.total, 2), 4)
       target: int
       type: untypedPerm
-    - _id: xmmu6br9
+    uhg21xnq:
+      _id: uhg21xnq
+      formula: '4'
+      target: str
+      type: untypedPerm
+    xmmu6br9:
+      _id: xmmu6br9
       formula: '4'
       target: wis
       type: untypedPerm
-    - _id: 3cs5sd5j
+    xzfdoozh:
+      _id: xzfdoozh
       formula: '4'
-      target: cha
+      target: con
+      type: untypedPerm
+    zzxxz9rv:
+      _id: zzxxz9rv
+      formula: '4'
+      target: dex
       type: untypedPerm
   crOffset: '1'
   description:

@@ -6,29 +6,35 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Fey Animal
 system:
   changes:
-    - _id: mnorzz17
-      formula: '1'
-      target: nac
-      type: untyped
-    - _id: kj9waap3
-      formula: '4'
-      target: dex
-      type: untyped
-    - _id: tt6go7t2
+    jup6amko:
+      _id: jup6amko
       formula: '10'
-      target: int
+      target: allSpeeds
       type: untyped
-    - _id: khwn6jtp
+    khwn6jtp:
+      _id: khwn6jtp
       formula: '2'
       target: wis
       type: untyped
-    - _id: vtn5y0nl
+    kj9waap3:
+      _id: kj9waap3
+      formula: '4'
+      target: dex
+      type: untyped
+    mnorzz17:
+      _id: mnorzz17
+      formula: '1'
+      target: nac
+      type: untyped
+    tt6go7t2:
+      _id: tt6go7t2
+      formula: '10'
+      target: int
+      type: untyped
+    vtn5y0nl:
+      _id: vtn5y0nl
       formula: '4'
       target: cha
-      type: untyped
-    - _id: jup6amko
-      formula: '10'
-      target: allSpeeds
       type: untyped
   crOffset: '1'
   description:

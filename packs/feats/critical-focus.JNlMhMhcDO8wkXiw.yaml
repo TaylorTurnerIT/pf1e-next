@@ -6,7 +6,8 @@ img: systems/pf1/icons/feats/critical-focus.jpg
 name: Critical Focus
 system:
   changes:
-    - _id: bXK25AYp
+    bXK25AYp:
+      _id: bXK25AYp
       formula: '4'
       target: critConfirm
       type: circumstance

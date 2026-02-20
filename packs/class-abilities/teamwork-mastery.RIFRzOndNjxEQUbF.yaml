@@ -27,7 +27,8 @@ system:
     classes:
       - Oracle
   changes:
-    - _id: 66XOz0Kr
+    66XOz0Kr:
+      _id: 66XOz0Kr
       formula: '1'
       target: bonusFeats
       type: untyped

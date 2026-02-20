@@ -9,7 +9,8 @@ system:
     classes:
       - Shaman
   changes:
-    - _id: 0bwhkb2c
+    0bwhkb2c:
+      _id: 0bwhkb2c
       formula: '@abilities.wis.mod'
       target: allSavingThrows
       type: untyped

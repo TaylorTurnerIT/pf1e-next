@@ -7,7 +7,8 @@ name: Construct
 system:
   bab: high
   changes:
-    - _id: bo1uudua
+    bo1uudua:
+      _id: bo1uudua
       formula: max(0, @size - 2) * 10 + max(0, @size - 6) * 10
       target: mhp
       type: untypedPerm

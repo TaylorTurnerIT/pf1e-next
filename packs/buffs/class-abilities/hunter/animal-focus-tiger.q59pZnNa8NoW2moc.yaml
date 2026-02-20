@@ -7,7 +7,8 @@ img: systems/pf1/icons/races/catfolk.png
 name: Animal Focus (Tiger)
 system:
   changes:
-    - _id: 13ea3qk6
+    13ea3qk6:
+      _id: 13ea3qk6
       formula: 2 + floor((@item.level - 1) / 7) * 2
       target: dex
       type: enh

@@ -10,14 +10,16 @@ system:
     classes:
       - Wizard
   changes:
-    - _id: RVa7BO1Z
-      formula: 2 + floor(@class.unlevel / 5)
-      target: skill.swm
-      type: enh
-    - _id: AkFyhVCy
+    AkFyhVCy:
+      _id: AkFyhVCy
       formula: min(1, floor(@class.unlevel / 10)) * @attributes.speed.land.total
       target: swimSpeed
       type: untyped
+    RVa7BO1Z:
+      _id: RVa7BO1Z
+      formula: 2 + floor(@class.unlevel / 5)
+      target: skill.swm
+      type: enh
   description:
     value: >-
       <p>You gain a +2 enhancement bonus on Swim skill checks. This bonus

@@ -9,7 +9,8 @@ system:
     classes:
       - Oracle
   changes:
-    - _id: gm73pnz9
+    gm73pnz9:
+      _id: gm73pnz9
       formula: '-4'
       target: chaSkills
       type: untyped

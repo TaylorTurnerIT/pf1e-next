@@ -7,13 +7,15 @@ img: systems/pf1/icons/races/human.jpg
 name: Human
 system:
   changes:
-    - _id: ywxkp0hu
-      formula: '1'
-      target: bonusFeats
-      type: untyped
-    - _id: ahb0k14u
+    ahb0k14u:
+      _id: ahb0k14u
       formula: '@attributes.hd.total'
       target: bonusSkillRanks
+      type: untyped
+    ywxkp0hu:
+      _id: ywxkp0hu
+      formula: '1'
+      target: bonusFeats
       type: untyped
   creatureSubtypes:
     - human

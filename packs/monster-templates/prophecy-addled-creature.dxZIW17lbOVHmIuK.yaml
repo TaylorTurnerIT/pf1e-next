@@ -6,11 +6,13 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Prophecy-Addled Creature
 system:
   changes:
-    - _id: 7w2pq7l8
+    7w2pq7l8:
+      _id: 7w2pq7l8
       formula: '2'
       target: fort
       type: untyped
-    - _id: vnh91iii
+    vnh91iii:
+      _id: vnh91iii
       formula: '2'
       target: ref
       type: untyped

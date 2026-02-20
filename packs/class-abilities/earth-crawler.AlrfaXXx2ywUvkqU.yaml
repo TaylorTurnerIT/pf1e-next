@@ -10,7 +10,8 @@ system:
     classes:
       - Sorcerer
   changes:
-    - _id: s5nwmnu9
+    s5nwmnu9:
+      _id: s5nwmnu9
       formula: '30'
       target: burrowSpeed
       type: untyped

@@ -7,7 +7,8 @@ img: icons/skills/ranged/cannon-barrel-firing-orange.webp
 name: Jetpack
 system:
   changes:
-    - _id: 2qa15scc
+    2qa15scc:
+      _id: 2qa15scc
       formula: '60'
       target: flySpeed
       type: untyped

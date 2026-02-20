@@ -64,19 +64,23 @@ items:
     name: Orc
     system:
       changes:
-        - _id: CSnc2DVZ
-          formula: '4'
-          target: str
-          type: racial
-        - _id: hducGdzN
-          formula: '-2'
-          target: int
-          type: racial
-        - _id: 6FZ9P1Kc
+        6FZ9P1Kc:
+          _id: 6FZ9P1Kc
           formula: '-2'
           target: wis
           type: racial
-        - _id: ucE0ojxQ
+        CSnc2DVZ:
+          _id: CSnc2DVZ
+          formula: '4'
+          target: str
+          type: racial
+        hducGdzN:
+          _id: hducGdzN
+          formula: '-2'
+          target: int
+          type: racial
+        ucE0ojxQ:
+          _id: ucE0ojxQ
           formula: '-2'
           target: cha
           type: racial

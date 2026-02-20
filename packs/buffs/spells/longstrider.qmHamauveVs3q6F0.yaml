@@ -7,7 +7,8 @@ img: icons/skills/movement/feet-winged-boots-blue.webp
 name: Longstrider
 system:
   changes:
-    - _id: jy6dc40n
+    jy6dc40n:
+      _id: jy6dc40n
       formula: '10'
       target: landSpeed
       type: enh

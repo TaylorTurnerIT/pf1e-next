@@ -8,15 +8,18 @@ name: Memory Facet (Aggression)
 system:
   artifact: true
   changes:
-    - _id: Kw5ulT4o
+    Kw5ulT4o:
+      _id: Kw5ulT4o
       formula: '2'
       target: attack
       type: untyped
-    - _id: ul8oaQuD
+    ul8oaQuD:
+      _id: ul8oaQuD
       formula: '2'
       target: wdamage
       type: untyped
-    - _id: vNuAjVAq
+    vNuAjVAq:
+      _id: vNuAjVAq
       formula: '2'
       target: bonusFeats
       type: untyped

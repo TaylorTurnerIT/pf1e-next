@@ -6,17 +6,20 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Energized (Air, Fire)
 system:
   changes:
-    - _id: ngx1ca79
+    292idjdh:
+      _id: 292idjdh
+      formula: 4 + if(gt(@attributes.hd.total, 9), 4)
+      target: dex
+      type: untyped
+    ngx1ca79:
+      _id: ngx1ca79
       formula: '3'
       target: nac
       type: untyped
-    - _id: wmkvmgz8
+    wmkvmgz8:
+      _id: wmkvmgz8
       formula: 2 + if(gt(@attributes.hd.total, 9), 2)
       target: str
-      type: untyped
-    - _id: 292idjdh
-      formula: 4 + if(gt(@attributes.hd.total, 9), 4)
-      target: dex
       type: untyped
   crOffset: '2'
   description:

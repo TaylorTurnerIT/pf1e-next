@@ -7,7 +7,8 @@ img: systems/pf1/icons/skills/violet_02.jpg
 name: Evil Eye (Saves)
 system:
   changes:
-    - _id: 6ydq0xow
+    6ydq0xow:
+      _id: 6ydq0xow
       formula: ifelse(gte(@item.level, 8), -4, -2)
       target: allSavingThrows
       type: untyped

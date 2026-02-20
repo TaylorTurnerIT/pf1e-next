@@ -11,7 +11,8 @@ system:
       - Rogue (Unchained)
       - Slayer
   changes:
-    - _id: Y2SSUvrk
+    Y2SSUvrk:
+      _id: Y2SSUvrk
       formula: '1'
       target: bonusFeats
       type: untyped

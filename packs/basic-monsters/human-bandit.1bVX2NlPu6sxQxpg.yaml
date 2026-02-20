@@ -13,17 +13,20 @@ items:
     name: Human
     system:
       changes:
-        - _id: twqcOiCq
-          formula: '1'
-          target: bonusFeats
+        80bPit73:
+          _id: 80bPit73
+          formula: '2'
+          target: dex
           type: untyped
-        - _id: IzjLXGgX
+        IzjLXGgX:
+          _id: IzjLXGgX
           formula: '@attributes.hd.total'
           target: bonusSkillRanks
           type: untyped
-        - _id: 80bPit73
-          formula: '2'
-          target: dex
+        twqcOiCq:
+          _id: twqcOiCq
+          formula: '1'
+          target: bonusFeats
           type: untyped
       creatureSubtypes:
         - human
@@ -144,7 +147,8 @@ items:
     name: Dodge
     system:
       changes:
-        - _id: Z1oVOHkp
+        Z1oVOHkp:
+          _id: Z1oVOHkp
           formula: '1'
           target: ac
           type: dodge

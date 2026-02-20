@@ -7,14 +7,16 @@ img: icons/skills/melee/shield-block-bash-blue.webp
 name: Shield Other
 system:
   changes:
-    - _id: rwKPoWxx
-      formula: '1'
-      target: ac
-      type: deflection
-    - _id: OKVbPSO4
+    OKVbPSO4:
+      _id: OKVbPSO4
       formula: '1'
       target: allSavingThrows
       type: resist
+    rwKPoWxx:
+      _id: rwKPoWxx
+      formula: '1'
+      target: ac
+      type: deflection
   description:
     instructions: <p>Set item level to caster level.</p>
     value: >-

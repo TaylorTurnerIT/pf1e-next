@@ -7,25 +7,30 @@ img: systems/pf1/icons/races/goblin.png
 name: Goblin
 system:
   changes:
-    - _id: 9fdr7x2j
-      formula: '4'
-      target: dex
-      type: racial
-    - _id: vsuh90d7
-      formula: '-2'
-      target: str
-      type: racial
-    - _id: 63pz2x98
-      formula: '-2'
-      target: cha
-      type: racial
-    - _id: 14eh0np3
+    14eh0np3:
+      _id: 14eh0np3
       formula: '4'
       target: skill.rid
       type: racial
-    - _id: j4ihktq6
+    63pz2x98:
+      _id: 63pz2x98
+      formula: '-2'
+      target: cha
+      type: racial
+    9fdr7x2j:
+      _id: 9fdr7x2j
+      formula: '4'
+      target: dex
+      type: racial
+    j4ihktq6:
+      _id: j4ihktq6
       formula: '4'
       target: skill.ste
+      type: racial
+    vsuh90d7:
+      _id: vsuh90d7
+      formula: '-2'
+      target: str
       type: racial
   creatureSubtypes:
     - goblinoid

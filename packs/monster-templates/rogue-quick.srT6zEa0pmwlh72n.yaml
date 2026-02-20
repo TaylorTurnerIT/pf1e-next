@@ -7,25 +7,30 @@ name: Rogue (Quick)
 system:
   acquired: true
   changes:
-    - _id: ZBQ1mvPk
-      formula: '2'
-      target: ac
-      type: untyped
-    - _id: 9FdA3PH5
+    9FdA3PH5:
+      _id: 9FdA3PH5
       formula: '2'
       target: dexChecks
       type: untyped
-    - _id: Q6R1MGeE
+    I4v3qc14:
+      _id: I4v3qc14
+      formula: '2'
+      target: dexSkills
+      type: untyped
+    Q6R1MGeE:
+      _id: Q6R1MGeE
       formula: '2'
       target: rattack
       type: untyped
-    - _id: XVYhukAG
+    XVYhukAG:
+      _id: XVYhukAG
       formula: '2'
       target: tattack
       type: untyped
-    - _id: I4v3qc14
+    ZBQ1mvPk:
+      _id: ZBQ1mvPk
       formula: '2'
-      target: dexSkills
+      target: ac
       type: untyped
   crOffset: 1 + if(gte(@attributes.hd.total, 10), 1)
   description:

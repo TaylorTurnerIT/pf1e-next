@@ -6,46 +6,56 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Psychic Vampire
 system:
   changes:
-    - _id: ekhd8def
-      formula: '4'
-      target: nac
-      type: untyped
-    - _id: dm4hc47b
+    dm4hc47b:
+      _id: dm4hc47b
       formula: '2'
       target: str
       type: untyped
-    - _id: ng9yfgaj
-      formula: '2'
-      target: dex
-      type: untyped
-    - _id: xb51nf96
+    ekhd8def:
+      _id: ekhd8def
       formula: '4'
-      target: int
+      target: nac
       type: untyped
-    - _id: tosteyjy
-      formula: '4'
-      target: wis
-      type: untyped
-    - _id: wxgdzaz4
-      formula: '6'
-      target: cha
-      type: untyped
-    - _id: i7e6cnrd
-      formula: '8'
-      target: skill.blf
-      type: racial
-    - _id: hl043glm
+    hl043glm:
+      _id: hl043glm
       formula: '8'
       target: skill.per
       type: racial
-    - _id: pqef05a6
+    i7e6cnrd:
+      _id: i7e6cnrd
+      formula: '8'
+      target: skill.blf
+      type: racial
+    ng9yfgaj:
+      _id: ng9yfgaj
+      formula: '2'
+      target: dex
+      type: untyped
+    pqef05a6:
+      _id: pqef05a6
       formula: '8'
       target: skill.sen
       type: racial
-    - _id: r8nro0c7
+    r8nro0c7:
+      _id: r8nro0c7
       formula: '8'
       target: skill.ste
       type: racial
+    tosteyjy:
+      _id: tosteyjy
+      formula: '4'
+      target: wis
+      type: untyped
+    wxgdzaz4:
+      _id: wxgdzaz4
+      formula: '6'
+      target: cha
+      type: untyped
+    xb51nf96:
+      _id: xb51nf96
+      formula: '4'
+      target: int
+      type: untyped
   crOffset: '2'
   description:
     value: >-

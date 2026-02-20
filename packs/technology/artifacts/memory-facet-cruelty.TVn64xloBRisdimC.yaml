@@ -8,7 +8,8 @@ name: Memory Facet (Cruelty)
 system:
   artifact: true
   changes:
-    - _id: wqGt5dL4
+    wqGt5dL4:
+      _id: wqGt5dL4
       formula: '4'
       target: damage
       type: untyped

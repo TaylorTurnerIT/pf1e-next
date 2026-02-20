@@ -6,13 +6,15 @@ img: icons/skills/melee/weapons-crossed-swords-yellow.webp
 name: Fighter (Rebuild)
 system:
   changes:
-    - _id: wv01qv36
-      formula: '4'
-      target: str
-      type: untyped
-    - _id: uRLHxvRl
+    uRLHxvRl:
+      _id: uRLHxvRl
       formula: min(10, 1 + floor(@attributes.hd.total / 4))
       target: bonusFeats
+      type: untyped
+    wv01qv36:
+      _id: wv01qv36
+      formula: '4'
+      target: str
       type: untyped
   crOffset: 1 + if(gte(@attributes.hd.total, 10), 1)
   description:

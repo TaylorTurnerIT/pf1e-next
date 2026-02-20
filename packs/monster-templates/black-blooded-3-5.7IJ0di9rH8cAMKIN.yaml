@@ -6,29 +6,35 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Black-Blooded (3.5)
 system:
   changes:
-    - _id: vy2k8pga
-      formula: '2'
-      target: nac
-      type: untyped
-    - _id: clv238p0
-      formula: '2'
-      target: str
-      type: untyped
-    - _id: j96oadgv
-      formula: '2'
-      target: dex
-      type: untyped
-    - _id: 8cpkjfh8
+    8cpkjfh8:
+      _id: 8cpkjfh8
       formula: '4'
       target: con
       type: untyped
-    - _id: pgshwlg7
+    clv238p0:
+      _id: clv238p0
+      formula: '2'
+      target: str
+      type: untyped
+    j96oadgv:
+      _id: j96oadgv
+      formula: '2'
+      target: dex
+      type: untyped
+    pgshwlg7:
+      _id: pgshwlg7
       formula: '-4'
       target: int
       type: untyped
-    - _id: uw65rbtu
+    uw65rbtu:
+      _id: uw65rbtu
       formula: '2'
       target: cha
+      type: untyped
+    vy2k8pga:
+      _id: vy2k8pga
+      formula: '2'
+      target: nac
       type: untyped
   crOffset: '3'
   description:

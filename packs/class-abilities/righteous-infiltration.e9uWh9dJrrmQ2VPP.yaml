@@ -10,13 +10,15 @@ system:
     classes:
       - Inquisitor
   changes:
-    - _id: hg0esutt
-      formula: '@abilities.wis.mod - @abilities.cha.mod'
-      target: skill.blf
-      type: untyped
-    - _id: 5csj2oc2
+    5csj2oc2:
+      _id: 5csj2oc2
       formula: '@abilities.wis.mod - @abilities.cha.mod'
       target: skill.int
+      type: untyped
+    hg0esutt:
+      _id: hg0esutt
+      formula: '@abilities.wis.mod - @abilities.cha.mod'
+      target: skill.blf
       type: untyped
   description:
     value: >-

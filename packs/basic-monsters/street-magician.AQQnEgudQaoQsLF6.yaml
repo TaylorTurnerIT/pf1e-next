@@ -13,21 +13,25 @@ items:
     name: Gnome
     system:
       changes:
-        - _id: 5lahshwG
+        5lahshwG:
+          _id: 5lahshwG
           formula: '2'
           target: con
           type: racial
-        - _id: ZGzTuAGU
+        ZGzTuAGU:
+          _id: ZGzTuAGU
           formula: '2'
           target: cha
           type: racial
-        - _id: fEt4ZJjU
-          formula: '-2'
-          target: str
-          type: racial
-        - _id: ctNt0ugQ
+        ctNt0ugQ:
+          _id: ctNt0ugQ
           formula: '2'
           target: skill.per
+          type: racial
+        fEt4ZJjU:
+          _id: fEt4ZJjU
+          formula: '-2'
+          target: str
           type: racial
       contextNotes:
         BEBvjdRLXJR34OxM:
@@ -370,7 +374,8 @@ items:
           - Wizard
           - Skald
       changes:
-        - _id: ptirQ13h
+        ptirQ13h:
+          _id: ptirQ13h
           formula: '1'
           target: bonusFeats
           type: untyped
@@ -1394,7 +1399,8 @@ items:
     name: Dodge
     system:
       changes:
-        - _id: ZZ7OXkfN
+        ZZ7OXkfN:
+          _id: ZZ7OXkfN
           formula: '1'
           target: ac
           type: dodge
@@ -1467,15 +1473,18 @@ items:
         classes:
           - Wizard
       changes:
-        - _id: gYjlVP78
-          formula: 2 + floor(@class.unlevel / 5)
-          target: skill.blf
-          type: untyped
-        - _id: InHWKEox
+        InHWKEox:
+          _id: InHWKEox
           formula: 2 + floor(@class.unlevel / 5)
           target: skill.dip
           type: untyped
-        - _id: kp3uhbnG
+        gYjlVP78:
+          _id: gYjlVP78
+          formula: 2 + floor(@class.unlevel / 5)
+          target: skill.blf
+          type: untyped
+        kp3uhbnG:
+          _id: kp3uhbnG
           formula: 2 + floor(@class.unlevel / 5)
           target: skill.int
           type: untyped

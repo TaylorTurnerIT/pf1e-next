@@ -8,7 +8,8 @@ name: Hearty
 system:
   abilityType: ex
   changes:
-    - _id: dLXxyEMU
+    dLXxyEMU:
+      _id: dLXxyEMU
       formula: '2'
       target: fort
       type: untyped

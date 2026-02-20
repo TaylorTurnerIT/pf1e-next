@@ -6,11 +6,13 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Mongrel Giant (Desert, Jungle, Wood)
 system:
   changes:
-    - _id: 122t98wh
+    122t98wh:
+      _id: 122t98wh
       formula: '2'
       target: dex
       type: untyped
-    - _id: uhhep8z7
+    uhhep8z7:
+      _id: uhhep8z7
       formula: '2'
       target: con
       type: untyped

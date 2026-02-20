@@ -21,7 +21,8 @@ system:
       - Rogue
       - Rogue (Unchained)
   changes:
-    - _id: 7PCA8wig
+    7PCA8wig:
+      _id: 7PCA8wig
       formula: '1'
       target: bonusFeats
       type: untyped

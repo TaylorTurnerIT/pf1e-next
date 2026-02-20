@@ -6,7 +6,8 @@ img: icons/skills/melee/maneuver-sword-katana-yellow.webp
 name: Improved Steal
 system:
   changes:
-    - _id: LaJALHcg
+    LaJALHcg:
+      _id: LaJALHcg
       formula: '2'
       target: cmb.steal
       type: untyped

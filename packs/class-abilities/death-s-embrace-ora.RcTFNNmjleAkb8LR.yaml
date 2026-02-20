@@ -10,7 +10,8 @@ system:
     classes:
       - Oracle
   changes:
-    - _id: 2JFuC5Gg
+    2JFuC5Gg:
+      _id: 2JFuC5Gg
       formula: '1'
       target: bonusFeats
       type: untyped

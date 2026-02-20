@@ -10,11 +10,13 @@ system:
     classes:
       - Oracle
   changes:
-    - _id: 5q4616nq
+    5q4616nq:
+      _id: 5q4616nq
       formula: '@abilities.cha.mod - @abilities.wis.mod'
       target: skill.per
       type: untyped
-    - _id: wqkq7q2s
+    wqkq7q2s:
+      _id: wqkq7q2s
       formula: '@abilities.cha.mod - @abilities.wis.mod'
       target: skill.sen
       type: untyped

@@ -7,7 +7,8 @@ img: systems/pf1/icons/skills/light_04.jpg
 name: Bless
 system:
   changes:
-    - _id: e9subqu1
+    e9subqu1:
+      _id: e9subqu1
       formula: '1'
       target: attack
       type: morale

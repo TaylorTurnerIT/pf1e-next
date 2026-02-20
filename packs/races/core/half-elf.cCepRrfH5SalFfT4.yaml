@@ -7,11 +7,13 @@ img: systems/pf1/icons/races/half-elf.png
 name: Half-Elf
 system:
   changes:
-    - _id: wjk0uteq
+    wjk0uteq:
+      _id: wjk0uteq
       formula: '2'
       target: skill.per
       type: racial
-    - _id: zrxwn12v
+    zrxwn12v:
+      _id: zrxwn12v
       formula: '1'
       target: bonusFeats
       type: untyped

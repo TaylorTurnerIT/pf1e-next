@@ -10,7 +10,8 @@ system:
     classes:
       - Oracle
   changes:
-    - _id: Pu5TsRA6
+    Pu5TsRA6:
+      _id: Pu5TsRA6
       formula: '1'
       target: bonusFeats
       type: untyped

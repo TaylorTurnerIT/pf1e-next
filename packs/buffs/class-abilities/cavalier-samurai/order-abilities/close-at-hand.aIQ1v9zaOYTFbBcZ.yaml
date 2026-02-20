@@ -7,15 +7,18 @@ img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Close at Hand
 system:
   changes:
-    - _id: 4FXsO5tj
+    4FXsO5tj:
+      _id: 4FXsO5tj
       formula: 1 + max(0, floor((@item.level - 8) / 4))
       target: attack
       type: morale
-    - _id: cEeqcr0o
+    cEeqcr0o:
+      _id: cEeqcr0o
       formula: 1 + max(0, floor((@item.level - 8) / 4))
       target: damage
       type: morale
-    - _id: keH5gh2z
+    keH5gh2z:
+      _id: keH5gh2z
       formula: 1 + max(0, floor((@item.level - 8) / 4))
       target: allSavingThrows
       type: morale

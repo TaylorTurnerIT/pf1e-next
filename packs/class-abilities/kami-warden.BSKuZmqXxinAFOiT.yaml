@@ -11,7 +11,8 @@ system:
       - Ninja
       - Rogue
   changes:
-    - _id: xPsMZ9xk
+    xPsMZ9xk:
+      _id: xPsMZ9xk
       formula: '2'
       target: bonusFeats
       type: untyped

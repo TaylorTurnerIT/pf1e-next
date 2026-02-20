@@ -7,11 +7,13 @@ img: systems/pf1/icons/skills/red_01.jpg
 name: Inspire Courage
 system:
   changes:
-    - _id: o7gbtdbn
+    o7gbtdbn:
+      _id: o7gbtdbn
       formula: 1 + max(0, floor((@item.level + 1) / 6))
       target: attack
       type: competence
-    - _id: rf8izhuw
+    rf8izhuw:
+      _id: rf8izhuw
       formula: 1 + max(0, floor((@item.level + 1) / 6))
       target: wdamage
       type: competence

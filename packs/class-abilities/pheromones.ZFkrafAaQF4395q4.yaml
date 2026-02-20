@@ -10,15 +10,18 @@ system:
     classes:
       - Alchemist
   changes:
-    - _id: d06xgjr8
-      formula: '3'
-      target: skill.int
-      type: competence
-    - _id: 7exsikbi
+    7exsikbi:
+      _id: 7exsikbi
       formula: '3'
       target: skill.dip
       type: competence
-    - _id: gp1x00is
+    d06xgjr8:
+      _id: d06xgjr8
+      formula: '3'
+      target: skill.int
+      type: competence
+    gp1x00is:
+      _id: gp1x00is
       formula: '3'
       target: skill.blf
       type: competence

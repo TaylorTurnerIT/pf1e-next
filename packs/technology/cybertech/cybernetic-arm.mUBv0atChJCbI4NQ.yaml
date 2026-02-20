@@ -7,11 +7,13 @@ img: icons/equipment/hand/gauntelet-tooled-blue.webp
 name: Cybernetic Arm
 system:
   changes:
-    - _id: OKzRQJ0k
+    OKzRQJ0k:
+      _id: OKzRQJ0k
       formula: '2'
       target: carryMult
       type: untyped
-    - _id: PsVsHMAz
+    PsVsHMAz:
+      _id: PsVsHMAz
       formula: '5'
       target: skill.clm
       type: circumstance

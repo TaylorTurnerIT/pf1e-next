@@ -11,21 +11,25 @@ system:
     type: relative
     value: e
   changes:
-    - _id: vcdypy0m
-      formula: '4'
-      target: nac
-      type: untyped
-    - _id: losczp5p
+    4l8r8z2h:
+      _id: 4l8r8z2h
       formula: '2'
-      target: con
+      target: cha
       type: untyped
-    - _id: 6t9t7o16
+    6t9t7o16:
+      _id: 6t9t7o16
       formula: '2'
       target: dex
       type: untyped
-    - _id: 4l8r8z2h
+    losczp5p:
+      _id: losczp5p
       formula: '2'
-      target: cha
+      target: con
+      type: untyped
+    vcdypy0m:
+      _id: vcdypy0m
+      formula: '4'
+      target: nac
       type: untyped
   contextNotes:
     C9h7COEIq1znsixq:

@@ -10,7 +10,8 @@ system:
     classes:
       - Eidolon
   changes:
-    - _id: usnkkj0p
+    usnkkj0p:
+      _id: usnkkj0p
       formula: '2'
       target: nac
       type: untyped

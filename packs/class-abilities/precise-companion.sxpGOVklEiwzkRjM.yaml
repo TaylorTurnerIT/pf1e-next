@@ -10,7 +10,8 @@ system:
     classes:
       - Hunter
   changes:
-    - _id: rpQ8VfbP
+    rpQ8VfbP:
+      _id: rpQ8VfbP
       formula: '1'
       target: bonusFeats
       type: untyped

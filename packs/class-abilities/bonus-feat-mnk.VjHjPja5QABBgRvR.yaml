@@ -10,7 +10,8 @@ system:
       - Monk
       - Monk (Unchained)
   changes:
-    - _id: fjkapxbj
+    fjkapxbj:
+      _id: fjkapxbj
       formula: 1 + floor((@class.unlevel + 2) / 4)
       target: bonusFeats
       type: untyped

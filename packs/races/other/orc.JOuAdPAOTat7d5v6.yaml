@@ -7,19 +7,23 @@ img: icons/skills/melee/hand-grip-staff-yellow-brown.webp
 name: Orc
 system:
   changes:
-    - _id: ga5x8r0y
-      formula: '4'
-      target: str
-      type: racial
-    - _id: 2h1sr66x
+    2h1sr66x:
+      _id: 2h1sr66x
       formula: '-2'
       target: int
       type: racial
-    - _id: ii3itwey
+    ga5x8r0y:
+      _id: ga5x8r0y
+      formula: '4'
+      target: str
+      type: racial
+    ii3itwey:
+      _id: ii3itwey
       formula: '-2'
       target: wis
       type: racial
-    - _id: xwbo25hj
+    xwbo25hj:
+      _id: xwbo25hj
       formula: '-2'
       target: cha
       type: racial

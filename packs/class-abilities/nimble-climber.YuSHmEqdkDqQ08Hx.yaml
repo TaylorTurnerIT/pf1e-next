@@ -12,7 +12,8 @@ system:
       - Investigator
       - Ninja
   changes:
-    - _id: pfhlvl82
+    pfhlvl82:
+      _id: pfhlvl82
       formula: '4'
       target: skill.clm
       type: untyped

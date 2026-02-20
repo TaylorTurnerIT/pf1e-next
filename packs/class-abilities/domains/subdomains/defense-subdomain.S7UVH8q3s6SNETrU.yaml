@@ -11,7 +11,8 @@ system:
       - Cleric
       - Inquisitor
   changes:
-    - _id: fhWGiV29
+    fhWGiV29:
+      _id: fhWGiV29
       formula: 1 + floor(@class.unlevel / 5)
       target: allSavingThrows
       type: resist

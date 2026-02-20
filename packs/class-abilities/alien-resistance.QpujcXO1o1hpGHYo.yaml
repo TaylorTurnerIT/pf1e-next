@@ -10,7 +10,8 @@ system:
     classes:
       - Sorcerer
   changes:
-    - _id: Et8jbV4U
+    Et8jbV4U:
+      _id: Et8jbV4U
       formula: '@class.unlevel + 10'
       target: spellResist
       type: untyped

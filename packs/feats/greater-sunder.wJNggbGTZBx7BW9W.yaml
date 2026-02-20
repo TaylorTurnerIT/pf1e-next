@@ -6,7 +6,8 @@ img: systems/pf1/icons/feats/greater-sunder.jpg
 name: Greater Sunder
 system:
   changes:
-    - _id: zd4yfDI5
+    zd4yfDI5:
+      _id: zd4yfDI5
       formula: '2'
       target: cmb.sunder
       type: untyped

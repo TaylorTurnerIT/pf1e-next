@@ -6,19 +6,23 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Vampiric Creature
 system:
   changes:
-    - _id: 0b7kdovp
+    0b7kdovp:
+      _id: 0b7kdovp
       formula: '1'
       target: nac
       type: untyped
-    - _id: vf61m152
-      formula: '2'
-      target: str
-      type: untyped
-    - _id: f0rb6omx
+    f0rb6omx:
+      _id: f0rb6omx
       formula: '2'
       target: dex
       type: untyped
-    - _id: vwk25abv
+    vf61m152:
+      _id: vf61m152
+      formula: '2'
+      target: str
+      type: untyped
+    vwk25abv:
+      _id: vwk25abv
       formula: '2'
       target: cha
       type: untyped

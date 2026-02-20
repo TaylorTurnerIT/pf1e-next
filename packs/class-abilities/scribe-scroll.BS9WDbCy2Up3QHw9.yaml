@@ -10,7 +10,8 @@ system:
       - Wizard
       - Skald
   changes:
-    - _id: grspmq57
+    grspmq57:
+      _id: grspmq57
       formula: '1'
       target: bonusFeats
       type: untyped

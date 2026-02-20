@@ -7,7 +7,8 @@ img: icons/commodities/tech/tube-chamber-lightning.webp
 name: Thoracic Nanite Chamber (Mark II)
 system:
   changes:
-    - _id: r8jMjW4W
+    r8jMjW4W:
+      _id: r8jMjW4W
       formula: '4'
       target: con
       type: enh

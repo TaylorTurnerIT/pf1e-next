@@ -7,19 +7,23 @@ name: Barbarian (Quick)
 system:
   acquired: true
   changes:
-    - _id: jom5kuh0
-      formula: '2'
-      target: mattack
-      type: untyped
-    - _id: 15lozryn
+    15lozryn:
+      _id: 15lozryn
       formula: '2'
       target: wdamage
       type: untyped
-    - _id: tdyzbynh
+    jom5kuh0:
+      _id: jom5kuh0
+      formula: '2'
+      target: mattack
+      type: untyped
+    tdyzbynh:
+      _id: tdyzbynh
       formula: '2'
       target: strChecks
       type: untyped
-    - _id: wcl5ykjc
+    wcl5ykjc:
+      _id: wcl5ykjc
       formula: '2'
       target: strSkills
       type: untyped

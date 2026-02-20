@@ -6,38 +6,46 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Shadow Animal
 system:
   changes:
-    - _id: nxi7spwa
-      formula: if(gt(@ac.natural.total, 0), -1)
-      target: nac
-      type: untyped
-    - _id: ue6ocv11
-      formula: '10'
-      target: allSpeeds
-      type: base
-    - _id: mllujmbk
-      formula: '4'
-      target: dex
-      type: untyped
-    - _id: hxki93vt
-      formula: '2'
-      target: int
-      type: untyped
-    - _id: ar65ur0o
-      formula: '2'
-      target: wis
-      type: untyped
-    - _id: j0kisojx
-      formula: '4'
-      target: cha
-      type: untyped
-    - _id: a5fn9oes
+    a5fn9oes:
+      _id: a5fn9oes
       formula: '4'
       target: skill.int
       type: racial
-    - _id: hefcltvz
+    ar65ur0o:
+      _id: ar65ur0o
+      formula: '2'
+      target: wis
+      type: untyped
+    hefcltvz:
+      _id: hefcltvz
       formula: '4'
       target: skill.ste
       type: racial
+    hxki93vt:
+      _id: hxki93vt
+      formula: '2'
+      target: int
+      type: untyped
+    j0kisojx:
+      _id: j0kisojx
+      formula: '4'
+      target: cha
+      type: untyped
+    mllujmbk:
+      _id: mllujmbk
+      formula: '4'
+      target: dex
+      type: untyped
+    nxi7spwa:
+      _id: nxi7spwa
+      formula: if(gt(@ac.natural.total, 0), -1)
+      target: nac
+      type: untyped
+    ue6ocv11:
+      _id: ue6ocv11
+      formula: '10'
+      target: allSpeeds
+      type: base
   crOffset: 1 + if(gte(@attributes.hd.total, 10), 1)
   description:
     value: >-

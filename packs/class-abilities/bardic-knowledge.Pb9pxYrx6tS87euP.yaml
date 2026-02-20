@@ -11,7 +11,8 @@ system:
       - Bard
       - Skald
   changes:
-    - _id: 6sscr87o
+    6sscr87o:
+      _id: 6sscr87o
       formula: max(1, floor(@class.unlevel / 2))
       target: skill.knowledge
       type: untyped

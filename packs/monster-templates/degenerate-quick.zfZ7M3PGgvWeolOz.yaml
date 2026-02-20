@@ -6,35 +6,43 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Degenerate (Quick)
 system:
   changes:
-    - _id: fo7a8i2b
-      formula: '-2'
-      target: attack
-      type: untyped
-    - _id: a1s71u71
+    a1s71u71:
+      _id: a1s71u71
       formula: '-2'
       target: wdamage
       type: untyped
-    - _id: bsizn2bg
+    bsizn2bg:
+      _id: bsizn2bg
       formula: '-2'
       target: allSavingThrows
       type: untyped
-    - _id: qdi41w1u
+    fo7a8i2b:
+      _id: fo7a8i2b
       formula: '-2'
-      target: skills
+      target: attack
       type: untyped
-    - _id: q2i6pb89
-      formula: '-2'
-      target: allChecks
-      type: untyped
-    - _id: hxx0uqfh
+    hxx0uqfh:
+      _id: hxx0uqfh
       formula: '-2'
       target: ac
       type: untyped
-    - _id: qy5ge54l
+    q2i6pb89:
+      _id: q2i6pb89
+      formula: '-2'
+      target: allChecks
+      type: untyped
+    qdi41w1u:
+      _id: qdi41w1u
+      formula: '-2'
+      target: skills
+      type: untyped
+    qy5ge54l:
+      _id: qy5ge54l
       formula: '-2'
       target: cmd
       type: untyped
-    - _id: so685yut
+    so685yut:
+      _id: so685yut
       formula: '@attributes.hd.total * -2'
       target: mhp
       type: untyped

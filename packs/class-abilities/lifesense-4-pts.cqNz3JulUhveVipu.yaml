@@ -10,7 +10,8 @@ system:
     classes:
       - Eidolon
   changes:
-    - _id: R4Y4BuNu
+    R4Y4BuNu:
+      _id: R4Y4BuNu
       formula: '60'
       operator: set
       target: sensels

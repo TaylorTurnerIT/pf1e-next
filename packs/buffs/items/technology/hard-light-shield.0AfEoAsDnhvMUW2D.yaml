@@ -7,7 +7,8 @@ img: icons/equipment/shield/heater-steel-segmented-purple.webp
 name: Hard Light Shield
 system:
   changes:
-    - _id: HhaV3LFU
+    HhaV3LFU:
+      _id: HhaV3LFU
       formula: '2'
       target: sac
       type: base

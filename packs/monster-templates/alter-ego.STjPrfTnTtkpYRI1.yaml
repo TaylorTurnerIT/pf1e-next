@@ -9,15 +9,18 @@ system:
   changeFlags:
     - noAblScore.con
   changes:
-    - _id: hdxtgupi
-      formula: '-min(@ac.natural.total, 2)'
-      target: nac
-      type: untyped
-    - _id: 665yzraa
+    665yzraa:
+      _id: 665yzraa
       formula: '4'
       target: dex
       type: untyped
-    - _id: isqPe61P
+    hdxtgupi:
+      _id: hdxtgupi
+      formula: '-min(@ac.natural.total, 2)'
+      target: nac
+      type: untyped
+    isqPe61P:
+      _id: isqPe61P
       formula: '1'
       target: bonusFeats
       type: untyped

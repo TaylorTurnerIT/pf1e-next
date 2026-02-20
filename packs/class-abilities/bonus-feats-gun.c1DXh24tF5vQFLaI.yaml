@@ -10,7 +10,8 @@ system:
     classes:
       - Gunslinger
   changes:
-    - _id: v70np67b
+    v70np67b:
+      _id: v70np67b
       formula: floor(@class.unlevel / 4)
       target: bonusFeats
       type: untyped

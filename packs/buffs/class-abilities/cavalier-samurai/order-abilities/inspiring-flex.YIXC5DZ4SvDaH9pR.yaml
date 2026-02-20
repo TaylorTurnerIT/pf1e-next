@@ -7,21 +7,25 @@ img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Inspiring Flex
 system:
   changes:
-    - _id: psfHEjLO
-      formula: '4'
-      target: mattack
-      type: morale
-    - _id: 4Jk8oBm8
+    4Jk8oBm8:
+      _id: 4Jk8oBm8
       formula: '4'
       target: cmb
       type: morale
-    - _id: 9To5lAeD
+    9To5lAeD:
+      _id: 9To5lAeD
       formula: '4'
       target: fort
       type: morale
-    - _id: Xh9KsIxS
+    Xh9KsIxS:
+      _id: Xh9KsIxS
       formula: '4'
       target: strChecks
+      type: morale
+    psfHEjLO:
+      _id: psfHEjLO
+      formula: '4'
+      target: mattack
       type: morale
   description:
     value: >-

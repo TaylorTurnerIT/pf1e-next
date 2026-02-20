@@ -10,7 +10,8 @@ system:
     classes:
       - Monk
   changes:
-    - _id: 0iguyvon
+    0iguyvon:
+      _id: 0iguyvon
       formula: '@class.unlevel - @attributes.bab.total'
       target: cmb
       type: untyped

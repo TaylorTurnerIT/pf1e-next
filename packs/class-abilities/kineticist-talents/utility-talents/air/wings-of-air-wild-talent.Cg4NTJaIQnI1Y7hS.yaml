@@ -27,14 +27,16 @@ system:
     classes:
       - Kineticist
   changes:
-    - _id: BTFzdf3s
+    BTFzdf3s:
+      _id: BTFzdf3s
       formula: >-
         ifelse(or(gt(@attributes.encumbrance.level, 0), gt(@armor.type, 1)), 40,
         60)
       operator: set
       target: flySpeed
       type: untyped
-    - _id: cHM2TXon
+    cHM2TXon:
+      _id: cHM2TXon
       formula: floor(@class.level / 2)
       target: skill.fly
       type: untyped

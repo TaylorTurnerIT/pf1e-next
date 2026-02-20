@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Strategy (Attack)
 system:
   changes:
-    - _id: FBoiyiKd
+    FBoiyiKd:
+      _id: FBoiyiKd
       formula: '2'
       target: attack
       type: morale

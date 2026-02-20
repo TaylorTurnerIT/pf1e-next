@@ -35,7 +35,8 @@ system:
     classes:
       - Brawler
   changes:
-    - _id: 2FCPHuiE
+    2FCPHuiE:
+      _id: 2FCPHuiE
       formula: '1'
       target: bonusFeats
       type: untyped

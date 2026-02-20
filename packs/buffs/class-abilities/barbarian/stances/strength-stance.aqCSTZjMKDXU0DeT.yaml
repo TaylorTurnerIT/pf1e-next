@@ -7,15 +7,18 @@ img: icons/magic/control/buff-strength-muscle-damage.webp
 name: Strength Stance
 system:
   changes:
-    - _id: GV1FtNjh
+    GV1FtNjh:
+      _id: GV1FtNjh
       formula: 1 + floor(@classes.barbarianUnchained.level / 4)
       target: cmb
       type: competence
-    - _id: YMt0Oix5
+    YMt0Oix5:
+      _id: YMt0Oix5
       formula: 1 + floor(@classes.barbarianUnchained.level / 4)
       target: cmd
       type: competence
-    - _id: lhLolUDz
+    lhLolUDz:
+      _id: lhLolUDz
       formula: '8'
       target: strChecks
       type: competence

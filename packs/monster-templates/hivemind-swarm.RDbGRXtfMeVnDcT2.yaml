@@ -7,11 +7,13 @@ name: Hivemind Swarm
 system:
   acquired: true
   changes:
-    - _id: Iie9FkXA
+    Iie9FkXA:
+      _id: Iie9FkXA
       formula: ifelse(gt(10, @abilities.int.total), 0, 11 - @abilities.int.base)
       target: int
       type: untyped
-    - _id: ZxjXSsdu
+    ZxjXSsdu:
+      _id: ZxjXSsdu
       formula: ifelse(gte(10, @abilities.cha.total), 0, 10 - @abilities.cha.base)
       target: cha
       type: untyped

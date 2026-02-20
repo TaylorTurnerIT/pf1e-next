@@ -7,13 +7,15 @@ name: Lycanthrope
 system:
   acquired: true
   changes:
-    - _id: mav3o2iq
-      formula: '-2'
-      target: cha
-      type: untyped
-    - _id: chp6bjy9
+    chp6bjy9:
+      _id: chp6bjy9
       formula: '2'
       target: wis
+      type: untyped
+    mav3o2iq:
+      _id: mav3o2iq
+      formula: '-2'
+      target: cha
       type: untyped
   crOffset: '1'
   creatureSubtypes:

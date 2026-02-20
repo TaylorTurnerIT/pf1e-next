@@ -7,21 +7,25 @@ img: systems/pf1/icons/skills/blue_37.jpg
 name: Triaxian
 system:
   changes:
-    - _id: zdvycq07
-      formula: '2'
-      target: con
-      type: racial
-    - _id: 4p2gqgch
+    4p2gqgch:
+      _id: 4p2gqgch
       formula: '2'
       target: wis
       type: racial
-    - _id: vow0ptat
+    d2jkq9od:
+      _id: d2jkq9od
+      formula: '2'
+      target: skill.per
+      type: racial
+    vow0ptat:
+      _id: vow0ptat
       formula: '-2'
       target: str
       type: racial
-    - _id: d2jkq9od
+    zdvycq07:
+      _id: zdvycq07
       formula: '2'
-      target: skill.per
+      target: con
       type: racial
   creatureSubtypes:
     - Triaxian

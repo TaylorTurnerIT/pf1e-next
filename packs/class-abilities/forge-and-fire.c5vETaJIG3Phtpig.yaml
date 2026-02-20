@@ -10,7 +10,8 @@ system:
     classes:
       - Sorcerer
   changes:
-    - _id: zGMQSkDL
+    zGMQSkDL:
+      _id: zGMQSkDL
       formula: '1'
       target: bonusFeats
       type: untyped

@@ -7,7 +7,8 @@ img: icons/equipment/head/goggles-leather-blue.webp
 name: Snow goggles
 system:
   changes:
-    - _id: Gfs3yJy7
+    Gfs3yJy7:
+      _id: Gfs3yJy7
       formula: '-4'
       target: skill.per
       type: untyped

@@ -9,7 +9,8 @@ system:
     classes:
       - Warpriest
   changes:
-    - _id: tx5wg18k
+    tx5wg18k:
+      _id: tx5wg18k
       formula: '1'
       target: bonusFeats
       type: untyped

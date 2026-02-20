@@ -7,7 +7,8 @@ img: systems/pf1/icons/skills/shadow_21.jpg
 name: Resistant Touch
 system:
   changes:
-    - _id: IUq4o3If
+    IUq4o3If:
+      _id: IUq4o3If
       formula: 1 + floor(@item.unlevel / 5)
       target: allSavingThrows
       type: resist

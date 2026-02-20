@@ -7,7 +7,8 @@ img: icons/commodities/tech/smoke-bomb-yellow.webp
 name: Wirejack Tendons (Mark II)
 system:
   changes:
-    - _id: 6vflng9L
+    6vflng9L:
+      _id: 6vflng9L
       formula: '4'
       target: dex
       type: enh

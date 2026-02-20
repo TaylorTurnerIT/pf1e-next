@@ -12,15 +12,18 @@ system:
     - mediumArmorFullSpeed
     - heavyArmorFullSpeed
   changes:
-    - _id: dvv3nq7b
-      formula: '2'
-      target: con
-      type: racial
-    - _id: 8kfc2w3s
+    8kfc2w3s:
+      _id: 8kfc2w3s
       formula: '2'
       target: wis
       type: racial
-    - _id: zzu7hohk
+    dvv3nq7b:
+      _id: dvv3nq7b
+      formula: '2'
+      target: con
+      type: racial
+    zzu7hohk:
+      _id: zzu7hohk
       formula: '-2'
       target: cha
       type: racial

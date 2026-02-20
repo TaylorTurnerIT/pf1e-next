@@ -7,17 +7,20 @@ img: systems/pf1/icons/races/oread.png
 name: Oread
 system:
   changes:
-    - _id: hyqajyi2
-      formula: '2'
-      target: str
-      type: racial
-    - _id: 1nljf5e0
+    1nljf5e0:
+      _id: 1nljf5e0
       formula: '2'
       target: wis
       type: racial
-    - _id: 9ttyug0p
+    9ttyug0p:
+      _id: 9ttyug0p
       formula: '-2'
       target: cha
+      type: racial
+    hyqajyi2:
+      _id: hyqajyi2
+      formula: '2'
+      target: str
       type: racial
   creatureSubtypes:
     - native

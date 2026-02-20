@@ -13,46 +13,56 @@ system:
   changeFlags:
     - noAblScore.con
   changes:
-    - _id: 3y04cfnb
-      formula: '4'
-      target: nac
-      type: untyped
-    - _id: b6tqna3F
-      formula: '-(10 - max(0, 5 - (@attributes.speed.land.base - 10)))'
-      target: landSpeed
-      type: untyped
-    - _id: QGPGQLEh
-      formula: '-(10 - max(0, 5 - (@attributes.speed.climb.base - 10)))'
-      target: climbSpeed
-      type: untyped
-    - _id: Our3VK1J
-      formula: '-(10 - max(0, 5 - (@attributes.speed.swim.base - 10)))'
-      target: swimSpeed
-      type: untyped
-    - _id: lq0BkSrA
-      formula: '-(10 - max(0, 5 - (@attributes.speed.burrow.base - 10)))'
-      target: burrowSpeed
-      type: untyped
-    - _id: Irr2lXfz
-      formula: '-(10 - max(0, 5 - (@attributes.speed.fly.base - 10)))'
-      target: flySpeed
-      type: untyped
-    - _id: us2vzwj3
-      formula: '4'
-      target: str
-      type: untyped
-    - _id: 1od5741y
+    1od5741y:
+      _id: 1od5741y
       formula: '-2'
       target: int
       type: untyped
-    - _id: F7NMXwin
-      formula: '2'
-      target: bonusFeats
+    3y04cfnb:
+      _id: 3y04cfnb
+      formula: '4'
+      target: nac
       type: untyped
-    - _id: 7et4dqnx
+    7et4dqnx:
+      _id: 7et4dqnx
       formula: '4'
       target: skill.ste
       type: racial
+    F7NMXwin:
+      _id: F7NMXwin
+      formula: '2'
+      target: bonusFeats
+      type: untyped
+    Irr2lXfz:
+      _id: Irr2lXfz
+      formula: '-(10 - max(0, 5 - (@attributes.speed.fly.base - 10)))'
+      target: flySpeed
+      type: untyped
+    Our3VK1J:
+      _id: Our3VK1J
+      formula: '-(10 - max(0, 5 - (@attributes.speed.swim.base - 10)))'
+      target: swimSpeed
+      type: untyped
+    QGPGQLEh:
+      _id: QGPGQLEh
+      formula: '-(10 - max(0, 5 - (@attributes.speed.climb.base - 10)))'
+      target: climbSpeed
+      type: untyped
+    b6tqna3F:
+      _id: b6tqna3F
+      formula: '-(10 - max(0, 5 - (@attributes.speed.land.base - 10)))'
+      target: landSpeed
+      type: untyped
+    lq0BkSrA:
+      _id: lq0BkSrA
+      formula: '-(10 - max(0, 5 - (@attributes.speed.burrow.base - 10)))'
+      target: burrowSpeed
+      type: untyped
+    us2vzwj3:
+      _id: us2vzwj3
+      formula: '4'
+      target: str
+      type: untyped
   crOffset: '1'
   creatureSubtypes:
     - augmented

@@ -7,17 +7,20 @@ img: icons/creatures/eyes/humanoid-single-purple-blue.webp
 name: Reborn Samsaran
 system:
   changes:
-    - _id: cfwu5am3
-      formula: '2'
-      target: int
+    2jpeneug:
+      _id: 2jpeneug
+      formula: '-2'
+      target: con
       type: racial
-    - _id: anggatgu
+    anggatgu:
+      _id: anggatgu
       formula: '2'
       target: wis
       type: racial
-    - _id: 2jpeneug
-      formula: '-2'
-      target: con
+    cfwu5am3:
+      _id: cfwu5am3
+      formula: '2'
+      target: int
       type: racial
   creatureSubtypes:
     - samsaran

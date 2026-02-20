@@ -8,7 +8,8 @@ name: Darkvision
 system:
   abilityType: ex
   changes:
-    - _id: X3tGp3Mi
+    X3tGp3Mi:
+      _id: X3tGp3Mi
       formula: '60'
       operator: set
       target: sensedv

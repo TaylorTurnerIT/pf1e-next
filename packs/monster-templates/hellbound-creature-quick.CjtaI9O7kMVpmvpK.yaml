@@ -6,31 +6,38 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Hellbound Creature (Quick)
 system:
   changes:
-    - _id: gqqsuro6
-      formula: '1'
-      target: nac
-      type: untyped
-    - _id: 5cskhiyh
-      formula: '1'
-      target: mattack
-      type: untyped
-    - _id: cmjs18xp
-      formula: '1'
-      target: wdamage
-      type: untyped
-    - _id: 6gg5uajb
-      formula: '1'
-      target: strSkills
-      type: racial
-    - _id: es2mrox2
-      formula: '1'
-      target: strChecks
-      type: untyped
-    - _id: 3m2ym8o6
+    3m2ym8o6:
+      _id: 3m2ym8o6
       formula: '1'
       target: chaSkills
       type: racial
-    - _id: r3izkdeo
+    5cskhiyh:
+      _id: 5cskhiyh
+      formula: '1'
+      target: mattack
+      type: untyped
+    6gg5uajb:
+      _id: 6gg5uajb
+      formula: '1'
+      target: strSkills
+      type: racial
+    cmjs18xp:
+      _id: cmjs18xp
+      formula: '1'
+      target: wdamage
+      type: untyped
+    es2mrox2:
+      _id: es2mrox2
+      formula: '1'
+      target: strChecks
+      type: untyped
+    gqqsuro6:
+      _id: gqqsuro6
+      formula: '1'
+      target: nac
+      type: untyped
+    r3izkdeo:
+      _id: r3izkdeo
       formula: '1'
       target: chaChecks
       type: untyped

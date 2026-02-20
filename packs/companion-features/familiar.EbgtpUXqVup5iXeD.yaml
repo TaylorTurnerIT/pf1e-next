@@ -7,12 +7,14 @@ name: Familiar
 system:
   bab: low
   changes:
-    - _id: ZIhKRP5T
+    ZIhKRP5T:
+      _id: ZIhKRP5T
       formula: 5 + ceil(@classes.familiar.level / 2)
       operator: set
       target: int
       type: untyped
-    - _id: nw0v2aFf
+    nw0v2aFf:
+      _id: nw0v2aFf
       formula: ceil(@classes.familiar.level / 2)
       target: nac
       type: untyped

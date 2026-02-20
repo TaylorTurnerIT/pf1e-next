@@ -7,17 +7,20 @@ img: systems/pf1/icons/races/creature-types/dragon.png
 name: Wyvaran
 system:
   changes:
-    - _id: ph22l8t2
-      formula: '2'
-      target: dex
-      type: racial
-    - _id: auzka50v
+    auzka50v:
+      _id: auzka50v
       formula: '-2'
       target: int
       type: racial
-    - _id: oeqfxrp3
+    oeqfxrp3:
+      _id: oeqfxrp3
       formula: '2'
       target: wis
+      type: racial
+    ph22l8t2:
+      _id: ph22l8t2
+      formula: '2'
+      target: dex
       type: racial
   classSkills:
     - fly

@@ -10,7 +10,8 @@ system:
     classes:
       - Cleric
   changes:
-    - _id: cdy5loi1
+    cdy5loi1:
+      _id: cdy5loi1
       formula: '-10'
       target: landSpeed
       type: base

@@ -10,11 +10,13 @@ system:
     classes:
       - Bloodrager
   changes:
-    - _id: 8c5qur3o
+    8c5qur3o:
+      _id: 8c5qur3o
       formula: 4 + if(gte(@class.unlevel, 9), 4)
       target: skill.clm
       type: untyped
-    - _id: ow8gnugm
+    ow8gnugm:
+      _id: ow8gnugm
       formula: if(gte(@class.unlevel, 9), floor(@attributes.speed.land.base / 2))
       target: climbSpeed
       type: base

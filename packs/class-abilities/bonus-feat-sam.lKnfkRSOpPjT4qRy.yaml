@@ -9,7 +9,8 @@ system:
     classes:
       - Samurai
   changes:
-    - _id: 026yrsmu
+    026yrsmu:
+      _id: 026yrsmu
       formula: floor(@class.unlevel / 6)
       target: bonusFeats
       type: untyped

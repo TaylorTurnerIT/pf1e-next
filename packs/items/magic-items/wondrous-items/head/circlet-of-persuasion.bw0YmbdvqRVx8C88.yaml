@@ -9,7 +9,8 @@ system:
   aura:
     school: trs
   changes:
-    - _id: 8iifaiGH
+    8iifaiGH:
+      _id: 8iifaiGH
       formula: '3'
       target: chaChecks
       type: competence

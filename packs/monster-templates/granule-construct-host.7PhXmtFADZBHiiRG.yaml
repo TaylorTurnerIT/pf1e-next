@@ -6,17 +6,20 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Granule Construct Host
 system:
   changes:
-    - _id: npkwj92r
-      formula: '2'
-      target: nac
+    9wxnuntx:
+      _id: 9wxnuntx
+      formula: '-6'
+      target: cha
       type: untyped
-    - _id: dtyz7tuw
+    dtyz7tuw:
+      _id: dtyz7tuw
       formula: '2'
       target: con
       type: untyped
-    - _id: 9wxnuntx
-      formula: '-6'
-      target: cha
+    npkwj92r:
+      _id: npkwj92r
+      formula: '2'
+      target: nac
       type: untyped
   crOffset: '0'
   description:

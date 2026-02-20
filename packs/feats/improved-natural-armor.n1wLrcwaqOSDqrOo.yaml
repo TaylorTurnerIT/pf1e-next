@@ -6,7 +6,8 @@ img: systems/pf1/icons/items/inventory/monster-chitin-blue.jpg
 name: Improved Natural Armor
 system:
   changes:
-    - _id: d97qf5ne
+    d97qf5ne:
+      _id: d97qf5ne
       formula: '1'
       target: nac
       type: untyped

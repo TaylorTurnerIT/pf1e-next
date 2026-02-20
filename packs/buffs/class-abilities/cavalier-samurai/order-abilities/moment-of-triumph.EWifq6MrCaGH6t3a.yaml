@@ -7,29 +7,35 @@ img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Moment of Triumph
 system:
   changes:
-    - _id: XCx1RHhH
+    BMuzCPDJ:
+      _id: BMuzCPDJ
       formula: '@abilities.cha.mod'
-      target: allChecks
+      target: ac
       type: untyped
-    - _id: sLLAll6T
-      formula: '@abilities.cha.mod'
-      target: attack
-      type: untyped
-    - _id: OOUNY0Xc
+    OOUNY0Xc:
+      _id: OOUNY0Xc
       formula: '@abilities.cha.mod'
       target: damage
       type: untyped
-    - _id: aFkzIiRk
-      formula: '@abilities.cha.mod'
-      target: allSavingThrows
-      type: untyped
-    - _id: U8yZCaUR
+    U8yZCaUR:
+      _id: U8yZCaUR
       formula: '@abilities.cha.mod'
       target: skills
       type: untyped
-    - _id: BMuzCPDJ
+    XCx1RHhH:
+      _id: XCx1RHhH
       formula: '@abilities.cha.mod'
-      target: ac
+      target: allChecks
+      type: untyped
+    aFkzIiRk:
+      _id: aFkzIiRk
+      formula: '@abilities.cha.mod'
+      target: allSavingThrows
+      type: untyped
+    sLLAll6T:
+      _id: sLLAll6T
+      formula: '@abilities.cha.mod'
+      target: attack
       type: untyped
   contextNotes:
     MtmqsRpOCpVFL9hB:

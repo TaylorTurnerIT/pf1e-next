@@ -10,11 +10,13 @@ system:
     classes:
       - Shaman
   changes:
-    - _id: ueusiz27
+    ueusiz27:
+      _id: ueusiz27
       formula: '10'
       target: intSkills
       type: competence
-    - _id: ymqf93p5
+    ymqf93p5:
+      _id: ymqf93p5
       formula: '-10'
       target: skill.apr
       type: untyped

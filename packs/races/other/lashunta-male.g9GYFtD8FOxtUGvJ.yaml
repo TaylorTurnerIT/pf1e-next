@@ -7,15 +7,18 @@ img: systems/pf1/icons/spells/air-burst-jade-1.jpg
 name: Lashunta (Male)
 system:
   changes:
-    - _id: cp4708h1
-      formula: '2'
-      target: int
-      type: racial
-    - _id: 7jjivyk8
+    7jjivyk8:
+      _id: 7jjivyk8
       formula: '2'
       target: str
       type: racial
-    - _id: loz7kidx
+    cp4708h1:
+      _id: cp4708h1
+      formula: '2'
+      target: int
+      type: racial
+    loz7kidx:
+      _id: loz7kidx
       formula: '-2'
       target: wis
       type: racial

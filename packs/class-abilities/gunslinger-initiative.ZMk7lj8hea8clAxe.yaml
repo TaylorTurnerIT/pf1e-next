@@ -7,7 +7,8 @@ name: Gunslinger Initiative
 system:
   abilityType: ex
   changes:
-    - _id: s57us5lv
+    s57us5lv:
+      _id: s57us5lv
       formula: if(gt(@resources.grit.value, 0), 2)
       target: init
       type: untypedPerm

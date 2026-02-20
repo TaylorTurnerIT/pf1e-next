@@ -6,15 +6,18 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Calcified
 system:
   changes:
-    - _id: ewtlxj2d
-      formula: '4'
-      target: nac
-      type: untyped
-    - _id: 1wxkm6fg
+    1wxkm6fg:
+      _id: 1wxkm6fg
       formula: '4'
       target: str
       type: untyped
-    - _id: nyvxo0z4
+    ewtlxj2d:
+      _id: ewtlxj2d
+      formula: '4'
+      target: nac
+      type: untyped
+    nyvxo0z4:
+      _id: nyvxo0z4
       formula: '4'
       target: con
       type: untyped

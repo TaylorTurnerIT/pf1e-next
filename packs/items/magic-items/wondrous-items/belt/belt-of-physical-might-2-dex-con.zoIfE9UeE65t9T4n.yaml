@@ -9,13 +9,15 @@ system:
   aura:
     school: trs
   changes:
-    - _id: lE2nIqEu
-      formula: '2'
-      target: dex
-      type: enh
-    - _id: kacjc54W
+    kacjc54W:
+      _id: kacjc54W
       formula: '2'
       target: con
+      type: enh
+    lE2nIqEu:
+      _id: lE2nIqEu
+      formula: '2'
+      target: dex
       type: enh
   cl: 12
   description:

@@ -6,34 +6,41 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Child of Yog-Sothoth
 system:
   changes:
-    - _id: wuhaiy8c
-      formula: floor(@attributes.hd.total / 2)
-      target: nac
-      type: base
-    - _id: 5qn1qhdl
+    5qn1qhdl:
+      _id: 5qn1qhdl
       formula: '2'
       target: str
       type: untyped
-    - _id: e4qjyr2p
-      formula: '4'
-      target: con
-      type: untyped
-    - _id: muo1i3vo
-      formula: '4'
-      target: int
-      type: untyped
-    - _id: nz4dqfmu
-      formula: '-2'
-      target: cha
-      type: untyped
-    - _id: 769tyzqm
-      formula: '4'
-      target: skill.kar
-      type: untyped
-    - _id: 6e5dr8pv
+    6e5dr8pv:
+      _id: 6e5dr8pv
       formula: '4'
       target: skill.spl
       type: untyped
+    769tyzqm:
+      _id: 769tyzqm
+      formula: '4'
+      target: skill.kar
+      type: untyped
+    e4qjyr2p:
+      _id: e4qjyr2p
+      formula: '4'
+      target: con
+      type: untyped
+    muo1i3vo:
+      _id: muo1i3vo
+      formula: '4'
+      target: int
+      type: untyped
+    nz4dqfmu:
+      _id: nz4dqfmu
+      formula: '-2'
+      target: cha
+      type: untyped
+    wuhaiy8c:
+      _id: wuhaiy8c
+      formula: floor(@attributes.hd.total / 2)
+      target: nac
+      type: base
   crOffset: '1'
   description:
     value: >-

@@ -6,21 +6,25 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Mongrel Giant (Rune)
 system:
   changes:
-    - _id: khzy7qim
-      formula: '6'
-      target: str
+    64itesx9:
+      _id: 64itesx9
+      formula: '4'
+      target: cha
       type: untyped
-    - _id: zxc4ne7j
-      formula: '8'
-      target: con
-      type: untyped
-    - _id: i6yeydwa
+    i6yeydwa:
+      _id: i6yeydwa
       formula: '4'
       target: wis
       type: untyped
-    - _id: 64itesx9
-      formula: '4'
-      target: cha
+    khzy7qim:
+      _id: khzy7qim
+      formula: '6'
+      target: str
+      type: untyped
+    zxc4ne7j:
+      _id: zxc4ne7j
+      formula: '8'
+      target: con
       type: untyped
   crOffset: '2'
   description:

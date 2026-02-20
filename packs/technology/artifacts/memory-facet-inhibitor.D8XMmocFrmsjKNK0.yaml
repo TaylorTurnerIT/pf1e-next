@@ -17,25 +17,30 @@ system:
       sort: 0
   artifact: true
   changes:
-    - _id: 7VeBISj8
-      formula: '-4'
-      target: cha
-      type: untyped
-    - _id: qY1CcUZU
-      formula: '-4'
-      target: skills
-      type: untyped
-    - _id: 2Fd9ik5U
+    2Fd9ik5U:
+      _id: 2Fd9ik5U
       formula: '-4'
       target: allSavingThrows
       type: untyped
-    - _id: aHxVWzpT
+    7VeBISj8:
+      _id: 7VeBISj8
+      formula: '-4'
+      target: cha
+      type: untyped
+    VGUeInYx:
+      _id: VGUeInYx
+      formula: '-4'
+      target: init
+      type: untyped
+    aHxVWzpT:
+      _id: aHxVWzpT
       formula: '-4'
       target: attack
       type: untyped
-    - _id: VGUeInYx
+    qY1CcUZU:
+      _id: qY1CcUZU
       formula: '-4'
-      target: init
+      target: skills
       type: untyped
   description:
     unidentified: >-

@@ -10,7 +10,8 @@ system:
     classes:
       - Gunslinger
   changes:
-    - _id: 2cczatqr
+    2cczatqr:
+      _id: 2cczatqr
       formula: 1 + floor((@class.unlevel - 2) / 4)
       target: ac
       type: dodge

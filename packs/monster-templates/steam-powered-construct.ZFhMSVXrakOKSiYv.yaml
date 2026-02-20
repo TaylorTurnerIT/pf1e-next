@@ -6,11 +6,13 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Steam-Powered Construct
 system:
   changes:
-    - _id: 32zbbw7f
+    32zbbw7f:
+      _id: 32zbbw7f
       formula: '4'
       target: str
       type: untyped
-    - _id: cc7bfth5
+    cc7bfth5:
+      _id: cc7bfth5
       formula: '4'
       target: dex
       type: untyped

@@ -10,7 +10,8 @@ system:
     classes:
       - Psychic
   changes:
-    - _id: I3ikLYUm
+    I3ikLYUm:
+      _id: I3ikLYUm
       formula: '2'
       target: skill.kna
       type: insight

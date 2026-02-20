@@ -7,15 +7,18 @@ img: icons/magic/unholy/silhouette-robe-evil-power.webp
 name: Caligni
 system:
   changes:
-    - _id: gv59cpb7
+    gv59cpb7:
+      _id: gv59cpb7
       formula: '2'
       target: dex
       type: racial
-    - _id: irvxuk5b
+    irvxuk5b:
+      _id: irvxuk5b
       formula: '2'
       target: con
       type: racial
-    - _id: r92d3b2q
+    r92d3b2q:
+      _id: r92d3b2q
       formula: '-2'
       target: int
       type: racial

@@ -7,23 +7,28 @@ img: systems/pf1/icons/skills/affliction_24.jpg
 name: Monkey Goblin
 system:
   changes:
-    - _id: 030rnu3x
+    030rnu3x:
+      _id: 030rnu3x
       formula: '4'
       target: dex
       type: racial
-    - _id: fazi52ji
-      formula: '-2'
-      target: wis
-      type: racial
-    - _id: 6dfeetxp
+    6dfeetxp:
+      _id: 6dfeetxp
       formula: '-2'
       target: cha
       type: racial
-    - _id: 82s9ccrc
+    82s9ccrc:
+      _id: 82s9ccrc
       formula: '2'
       target: skill.acr
       type: racial
-    - _id: ib43m387
+    fazi52ji:
+      _id: fazi52ji
+      formula: '-2'
+      target: wis
+      type: racial
+    ib43m387:
+      _id: ib43m387
       formula: '2'
       target: skill.ste
       type: racial

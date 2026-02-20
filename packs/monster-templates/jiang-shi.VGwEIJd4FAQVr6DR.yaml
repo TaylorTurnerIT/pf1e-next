@@ -13,53 +13,64 @@ system:
   changeFlags:
     - noAblScore.con
   changes:
-    - _id: 4rgp503a
-      formula: '2'
-      target: nac
+    3h1z21r2:
+      _id: 3h1z21r2
+      formula: '8'
+      target: skill.per
+      type: racial
+    3mysq0ke:
+      _id: 3mysq0ke
+      formula: '4'
+      target: wis
       type: untyped
-    - _id: 4pmo4e35
+    4nx4Qnij:
+      _id: 4nx4Qnij
+      formula: '5'
+      target: bonusFeats
+      type: untyped
+    4pmo4e35:
+      _id: 4pmo4e35
       formula: >-
         min(@attributes.speed.land.total, max(10, @attributes.speed.land.base -
         10))
       operator: set
       target: landSpeed
       type: untyped
-    - _id: pnogplep
-      formula: '4'
-      target: str
-      type: untyped
-    - _id: qjmf3epg
-      formula: '6'
-      target: dex
-      type: untyped
-    - _id: sddnbxpc
+    4rgp503a:
+      _id: 4rgp503a
       formula: '2'
-      target: int
+      target: nac
       type: untyped
-    - _id: 3mysq0ke
-      formula: '4'
-      target: wis
-      type: untyped
-    - _id: sckwtya3
-      formula: '2'
-      target: cha
-      type: untyped
-    - _id: 4nx4Qnij
-      formula: '5'
-      target: bonusFeats
-      type: untyped
-    - _id: m0v9m9kf
+    m0v9m9kf:
+      _id: m0v9m9kf
       formula: '8'
       target: skill.acr
       type: racial
-    - _id: 3h1z21r2
-      formula: '8'
-      target: skill.per
-      type: racial
-    - _id: mutayl7n
+    mutayl7n:
+      _id: mutayl7n
       formula: '8'
       target: skill.ste
       type: racial
+    pnogplep:
+      _id: pnogplep
+      formula: '4'
+      target: str
+      type: untyped
+    qjmf3epg:
+      _id: qjmf3epg
+      formula: '6'
+      target: dex
+      type: untyped
+    sckwtya3:
+      _id: sckwtya3
+      formula: '2'
+      target: cha
+      type: untyped
+    sddnbxpc:
+      _id: sddnbxpc
+      formula: '2'
+      target: int
+      type: untyped
   crOffset: '2'
   creatureSubtypes:
     - augmented

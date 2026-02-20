@@ -10,7 +10,8 @@ system:
     classes:
       - Psychic
   changes:
-    - _id: fLn6bDto
+    fLn6bDto:
+      _id: fLn6bDto
       formula: floor((@class.unlevel + 3) / 8)
       target: bonusFeats
       type: untyped

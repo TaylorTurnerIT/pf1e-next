@@ -8,7 +8,8 @@ name: Tenacious
 system:
   abilityType: ex
   changes:
-    - _id: lAKdNZUB
+    lAKdNZUB:
+      _id: lAKdNZUB
       formula: '4'
       target: cmd
       type: untyped

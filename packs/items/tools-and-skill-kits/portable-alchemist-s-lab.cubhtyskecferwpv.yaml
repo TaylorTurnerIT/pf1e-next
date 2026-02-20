@@ -7,7 +7,8 @@ img: icons/tools/laboratory/vials-blue-pink.webp
 name: Portable Alchemist's Lab
 system:
   changes:
-    - _id: y4afj0c7
+    y4afj0c7:
+      _id: y4afj0c7
       formula: '1'
       target: skill.crf.alchemy
       type: circumstance

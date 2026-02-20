@@ -20,7 +20,8 @@ system:
       - Cavalier
       - Samurai
   changes:
-    - _id: XlSrP4pf
+    XlSrP4pf:
+      _id: XlSrP4pf
       formula: >-
         if(gte(@attributes.hp.value + @attribtues.hp.temp, @attributes.hp.max),
         max(1, floor(@class.level / 2)))

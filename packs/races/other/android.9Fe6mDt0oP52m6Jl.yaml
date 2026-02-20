@@ -7,25 +7,30 @@ img: systems/pf1/icons/races/android.png
 name: Android
 system:
   changes:
-    - _id: 3pg0ijk0
+    0jdv2k33:
+      _id: 0jdv2k33
+      formula: '-4'
+      target: skill.sen
+      type: racial
+    3pg0ijk0:
+      _id: 3pg0ijk0
       formula: '2'
       target: dex
       type: racial
-    - _id: iau35wns
-      formula: '2'
-      target: int
-      type: racial
-    - _id: 5pvv33rp
+    5pvv33rp:
+      _id: 5pvv33rp
       formula: '-2'
       target: cha
       type: racial
-    - _id: ivu3rr3d
+    iau35wns:
+      _id: iau35wns
+      formula: '2'
+      target: int
+      type: racial
+    ivu3rr3d:
+      _id: ivu3rr3d
       formula: '2'
       target: skill.per
-      type: racial
-    - _id: 0jdv2k33
-      formula: '-4'
-      target: skill.sen
       type: racial
   contextNotes:
     TzgS8YcwakYLzjg2:

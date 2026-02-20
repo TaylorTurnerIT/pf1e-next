@@ -10,15 +10,18 @@ system:
     classes:
       - Swashbuckler
   changes:
-    - _id: 2hpQj04B
+    2hpQj04B:
+      _id: 2hpQj04B
       formula: floor((@class.unlevel - 1) / 4)
       target: mattack
       type: untyped
-    - _id: 6i701ysv
+    6i701ysv:
+      _id: 6i701ysv
       formula: floor((@class.unlevel - 1) / 4)
       target: wdamage
       type: untyped
-    - _id: OaaG31h4
+    OaaG31h4:
+      _id: OaaG31h4
       formula: '1'
       target: bonusFeats
       type: untyped

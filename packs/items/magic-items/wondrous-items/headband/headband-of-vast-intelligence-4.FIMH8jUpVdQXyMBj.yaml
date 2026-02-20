@@ -15,7 +15,8 @@ system:
   aura:
     school: trs
   changes:
-    - _id: 4pjutymj
+    4pjutymj:
+      _id: 4pjutymj
       formula: '4'
       target: int
       type: enh

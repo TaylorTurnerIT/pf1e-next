@@ -10,7 +10,8 @@ system:
     classes:
       - Shaman
   changes:
-    - _id: atqeQOPL
+    atqeQOPL:
+      _id: atqeQOPL
       formula: floor(@class.unlevel / 8)
       target: bonusFeats
       type: untyped

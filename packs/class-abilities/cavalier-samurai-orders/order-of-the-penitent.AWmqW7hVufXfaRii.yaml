@@ -11,7 +11,8 @@ system:
       - Cavalier
       - Samurai
   changes:
-    - _id: MnjUBHV5
+    MnjUBHV5:
+      _id: MnjUBHV5
       formula: max(@abilities.str.mod, 0)
       target: skill.esc
       type: untyped

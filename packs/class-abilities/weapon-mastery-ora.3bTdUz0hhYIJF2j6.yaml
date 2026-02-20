@@ -10,7 +10,8 @@ system:
     classes:
       - Oracle
   changes:
-    - _id: A3dbx0Jd
+    A3dbx0Jd:
+      _id: A3dbx0Jd
       formula: 1 + clamp(floor((@class.unlevel - 4) / 4), 0, 2)
       target: bonusFeats
       type: untyped

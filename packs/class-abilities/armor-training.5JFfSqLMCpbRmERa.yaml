@@ -12,13 +12,15 @@ system:
   changeFlags:
     - mediumArmorFullSpeed
   changes:
-    - _id: pv0gclyb
-      formula: '-clamp(floor((@class.unlevel + 1) / 4), 0, 4)'
-      target: acpA
-      type: untyped
-    - _id: e0zzcqzk
+    e0zzcqzk:
+      _id: e0zzcqzk
       formula: clamp(floor((@class.unlevel + 1) / 4), 0, 4)
       target: mDexA
+      type: untyped
+    pv0gclyb:
+      _id: pv0gclyb
+      formula: '-clamp(floor((@class.unlevel + 1) / 4), 0, 4)'
+      target: acpA
       type: untyped
   description:
     value: >-

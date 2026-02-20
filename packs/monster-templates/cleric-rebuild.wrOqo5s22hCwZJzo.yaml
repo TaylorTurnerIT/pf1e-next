@@ -6,7 +6,8 @@ img: icons/commodities/treasure/token-cross-gem-yellow.webp
 name: Cleric (Rebuild)
 system:
   changes:
-    - _id: 1n8uok0t
+    1n8uok0t:
+      _id: 1n8uok0t
       formula: '4'
       target: wis
       type: untyped

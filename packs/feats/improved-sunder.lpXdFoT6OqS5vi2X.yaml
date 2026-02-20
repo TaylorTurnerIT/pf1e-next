@@ -6,7 +6,8 @@ img: systems/pf1/icons/feats/improved-sunder.jpg
 name: Improved Sunder
 system:
   changes:
-    - _id: 0ThE05OI
+    0ThE05OI:
+      _id: 0ThE05OI
       formula: '2'
       target: cmb.sunder
       type: untyped

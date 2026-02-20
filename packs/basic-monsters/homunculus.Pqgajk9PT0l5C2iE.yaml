@@ -14,7 +14,8 @@ items:
     system:
       bab: high
       changes:
-        - _id: 7bMee6VB
+        7bMee6VB:
+          _id: 7bMee6VB
           formula: max(0, @size - 2) * 10 + max(0, @size - 6) * 10
           target: mhp
           type: untypedPerm
@@ -205,7 +206,8 @@ items:
     name: Lightning Reflexes
     system:
       changes:
-        - _id: rfDyTF8z
+        rfDyTF8z:
+          _id: rfDyTF8z
           formula: '2'
           target: ref
           type: untyped
@@ -342,7 +344,8 @@ items:
     system:
       abilityType: ex
       changes:
-        - _id: X3tGp3Mi
+        X3tGp3Mi:
+          _id: X3tGp3Mi
           formula: '60'
           operator: set
           target: sensedv

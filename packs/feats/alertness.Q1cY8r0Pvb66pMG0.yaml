@@ -6,13 +6,15 @@ img: systems/pf1/icons/feats/alertness.jpg
 name: Alertness
 system:
   changes:
-    - _id: 4lwdra12
-      formula: 2 + if(gte(@skills.sen.rank, 10), 2)
-      target: skill.sen
-      type: untyped
-    - _id: 3f1srila
+    3f1srila:
+      _id: 3f1srila
       formula: 2 + if(gte(@skills.per.rank, 10), 2)
       target: skill.per
+      type: untyped
+    4lwdra12:
+      _id: 4lwdra12
+      formula: 2 + if(gte(@skills.sen.rank, 10), 2)
+      target: skill.sen
       type: untyped
   description:
     summary: +2 bonus on Perception and Sense Motive checks

@@ -7,50 +7,61 @@ name: Vampire
 system:
   acquired: true
   changes:
-    - _id: 5ggpjtw9
-      formula: '6'
-      target: nac
-      type: untyped
-    - _id: gq9aorz4
-      formula: '6'
-      target: str
-      type: untyped
-    - _id: nhh1p0jz
-      formula: '4'
-      target: dex
-      type: untyped
-    - _id: 65nnebhn
-      formula: '2'
-      target: int
-      type: untyped
-    - _id: glpeh93t
-      formula: '2'
-      target: wis
-      type: untyped
-    - _id: 7hksxjcn
-      formula: '4'
-      target: cha
-      type: untyped
-    - _id: 2cf5grha
+    2cf5grha:
+      _id: 2cf5grha
       formula: '8'
       target: skill.blf
       type: racial
-    - _id: rf9jak1s
-      formula: '8'
-      target: skill.per
-      type: racial
-    - _id: 2zfil8s6
+    2zfil8s6:
+      _id: 2zfil8s6
       formula: '8'
       target: skill.sen
       type: racial
-    - _id: mogsy21m
-      formula: '8'
-      target: skill.ste
-      type: racial
-    - _id: eSvUXrT4
+    5ggpjtw9:
+      _id: 5ggpjtw9
+      formula: '6'
+      target: nac
+      type: untyped
+    65nnebhn:
+      _id: 65nnebhn
+      formula: '2'
+      target: int
+      type: untyped
+    7hksxjcn:
+      _id: 7hksxjcn
+      formula: '4'
+      target: cha
+      type: untyped
+    eSvUXrT4:
+      _id: eSvUXrT4
       formula: '6'
       target: bonusFeats
       type: untypedPerm
+    glpeh93t:
+      _id: glpeh93t
+      formula: '2'
+      target: wis
+      type: untyped
+    gq9aorz4:
+      _id: gq9aorz4
+      formula: '6'
+      target: str
+      type: untyped
+    mogsy21m:
+      _id: mogsy21m
+      formula: '8'
+      target: skill.ste
+      type: racial
+    nhh1p0jz:
+      _id: nhh1p0jz
+      formula: '4'
+      target: dex
+      type: untyped
+    rf9jak1s:
+      _id: rf9jak1s
+      formula: '8'
+      target: skill.per
+      type: racial
   crOffset: '2'
   creatureTypes:
     - undead

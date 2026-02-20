@@ -8,7 +8,8 @@ name: Gills
 system:
   abilityType: ex
   changes:
-    - _id: q29xJPK9
+    q29xJPK9:
+      _id: q29xJPK9
       formula: '@attributes.speed.land.total'
       target: swimSpeed
       type: untyped

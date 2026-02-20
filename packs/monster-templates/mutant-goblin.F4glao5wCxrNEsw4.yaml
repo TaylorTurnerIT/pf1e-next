@@ -6,17 +6,20 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Mutant Goblin
 system:
   changes:
-    - _id: 2734xy3h
+    2734xy3h:
+      _id: 2734xy3h
       formula: '4'
       target: nac
       type: untyped
-    - _id: ghzvlk9v
-      formula: '4'
-      target: str
-      type: untyped
-    - _id: 34w8b1xp
+    34w8b1xp:
+      _id: 34w8b1xp
       formula: '-2'
       target: int
+      type: untyped
+    ghzvlk9v:
+      _id: ghzvlk9v
+      formula: '4'
+      target: str
       type: untyped
   crOffset: '1'
   description:

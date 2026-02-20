@@ -6,33 +6,40 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Lich Creature (Quick)
 system:
   changes:
-    - _id: x5fnisd6
-      formula: '1'
-      target: intSkills
-      type: untyped
-    - _id: uvmemiqk
-      formula: '1'
-      target: intChecks
-      type: untyped
-    - _id: zlrfciw9
-      formula: '1'
-      target: will
-      type: untyped
-    - _id: ow4u81th
-      formula: '1'
-      target: wisSkills
-      type: untyped
-    - _id: 5vl55v21
-      formula: '1'
-      target: wisChecks
-      type: untyped
-    - _id: 1fqmy039
+    1fqmy039:
+      _id: 1fqmy039
       formula: '1'
       target: chaSkills
       type: untyped
-    - _id: waw2sac7
+    5vl55v21:
+      _id: 5vl55v21
+      formula: '1'
+      target: wisChecks
+      type: untyped
+    ow4u81th:
+      _id: ow4u81th
+      formula: '1'
+      target: wisSkills
+      type: untyped
+    uvmemiqk:
+      _id: uvmemiqk
+      formula: '1'
+      target: intChecks
+      type: untyped
+    waw2sac7:
+      _id: waw2sac7
       formula: '1'
       target: chaChecks
+      type: untyped
+    x5fnisd6:
+      _id: x5fnisd6
+      formula: '1'
+      target: intSkills
+      type: untyped
+    zlrfciw9:
+      _id: zlrfciw9
+      formula: '1'
+      target: will
       type: untyped
   crOffset: '1'
   description:

@@ -13,23 +13,28 @@ items:
     name: Goblin
     system:
       changes:
-        - _id: iQgVV9Pc
-          formula: '4'
-          target: dex
-          type: racial
-        - _id: ONfw8KnD
-          formula: '-2'
-          target: str
-          type: racial
-        - _id: qzNkiF7M
-          formula: '-2'
-          target: cha
-          type: racial
-        - _id: 0xm2NjdF
+        0xm2NjdF:
+          _id: 0xm2NjdF
           formula: '4'
           target: skill.rid
           type: racial
-        - _id: w8XUnAl2
+        ONfw8KnD:
+          _id: ONfw8KnD
+          formula: '-2'
+          target: str
+          type: racial
+        iQgVV9Pc:
+          _id: iQgVV9Pc
+          formula: '4'
+          target: dex
+          type: racial
+        qzNkiF7M:
+          _id: qzNkiF7M
+          formula: '-2'
+          target: cha
+          type: racial
+        w8XUnAl2:
+          _id: w8XUnAl2
           formula: '4'
           target: skill.ste
           type: racial
@@ -155,7 +160,8 @@ items:
     name: Improved Initiative
     system:
       changes:
-        - _id: boYEW5Pa
+        boYEW5Pa:
+          _id: boYEW5Pa
           formula: '4'
           target: init
           type: untyped
@@ -460,7 +466,8 @@ items:
     system:
       abilityType: ex
       changes:
-        - _id: X3tGp3Mi
+        X3tGp3Mi:
+          _id: X3tGp3Mi
           formula: '60'
           operator: set
           target: sensedv

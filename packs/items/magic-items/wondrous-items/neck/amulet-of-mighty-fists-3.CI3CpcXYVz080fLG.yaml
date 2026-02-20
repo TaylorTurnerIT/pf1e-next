@@ -9,11 +9,13 @@ system:
   aura:
     school: evo
   changes:
-    - _id: O8VnIeT3
+    O8VnIeT3:
+      _id: O8VnIeT3
       formula: '3'
       target: nattack
       type: enh
-    - _id: l3a8109R
+    l3a8109R:
+      _id: l3a8109R
       formula: '3'
       target: ndamage
       type: enh

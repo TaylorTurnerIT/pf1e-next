@@ -6,22 +6,26 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Vampire Spawn
 system:
   changes:
-    - _id: ymdc3uim
-      formula: '4'
-      target: nac
-      type: base
-    - _id: 951je0ss
-      formula: '2'
-      target: cha
-      type: untyped
-    - _id: w815ptxu
-      formula: '8'
-      target: skill.acr
-      type: racial
-    - _id: 4fgbtneu
+    4fgbtneu:
+      _id: 4fgbtneu
       formula: '8'
       target: skill.ste
       type: racial
+    951je0ss:
+      _id: 951je0ss
+      formula: '2'
+      target: cha
+      type: untyped
+    w815ptxu:
+      _id: w815ptxu
+      formula: '8'
+      target: skill.acr
+      type: racial
+    ymdc3uim:
+      _id: ymdc3uim
+      formula: '4'
+      target: nac
+      type: base
   crOffset: '1'
   description:
     value: >-

@@ -15,7 +15,8 @@ system:
       name: Use
       sort: 0
   changes:
-    - _id: r62xJKCs
+    r62xJKCs:
+      _id: r62xJKCs
       formula: max(@attributes.bab.total - @skill.int.rank, 0)
       target: skill.int
       type: untyped

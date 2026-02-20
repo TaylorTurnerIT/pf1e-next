@@ -19,7 +19,8 @@ system:
       sort: 0
   artifact: true
   changes:
-    - _id: gkb5vpda
+    gkb5vpda:
+      _id: gkb5vpda
       formula: '2'
       target: cha
       type: enh

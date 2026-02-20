@@ -7,16 +7,18 @@ img: systems/pf1/icons/feats/wind-stance.jpg
 name: Fly
 system:
   changes:
-    - _id: jjh08fha
+    f2horpm5:
+      _id: f2horpm5
+      formula: floor(@item.level / 2)
+      target: skill.fly
+      type: untyped
+    jjh08fha:
+      _id: jjh08fha
       formula: >-
         ifelse(or(gt(@attributes.encumbrance.level, 0), gt(@armor.type, 1)), 40,
         60)
       operator: set
       target: flySpeed
-      type: untyped
-    - _id: f2horpm5
-      formula: floor(@item.level / 2)
-      target: skill.fly
       type: untyped
   description:
     instructions: >-

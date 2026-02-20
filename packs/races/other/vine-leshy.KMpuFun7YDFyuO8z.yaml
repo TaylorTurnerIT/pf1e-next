@@ -7,21 +7,25 @@ img: icons/magic/nature/root-vine-hand-strike.webp
 name: Vine Leshy
 system:
   changes:
-    - _id: dec2a3gd
-      formula: '2'
-      target: con
-      type: racial
-    - _id: xw6taysh
-      formula: '2'
-      target: wis
-      type: racial
-    - _id: 4orbzplm
+    4orbzplm:
+      _id: 4orbzplm
       formula: '-2'
       target: int
       type: racial
-    - _id: wn3kbi6a
+    dec2a3gd:
+      _id: dec2a3gd
+      formula: '2'
+      target: con
+      type: racial
+    wn3kbi6a:
+      _id: wn3kbi6a
       formula: '2'
       target: skill.clm
+      type: racial
+    xw6taysh:
+      _id: xw6taysh
+      formula: '2'
+      target: wis
       type: racial
   contextNotes:
     zfJXjKCa3gDbkcYP:

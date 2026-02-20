@@ -11,7 +11,8 @@ system:
       - Monk
       - Monk (Unchained)
   changes:
-    - _id: jgegdopu
+    jgegdopu:
+      _id: jgegdopu
       formula: 10 * (floor(@class.unlevel / 3))
       target: landSpeed
       type: enh

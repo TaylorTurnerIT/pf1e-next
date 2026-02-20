@@ -6,25 +6,30 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Gnarled Creature (Rebuild)
 system:
   changes:
-    - _id: 5pe3vvh0
+    5pe3vvh0:
+      _id: 5pe3vvh0
       formula: '3'
       target: nac
       type: untyped
-    - _id: hzye0ylq
-      formula: '2'
-      target: str
+    d5qlve74:
+      _id: d5qlve74
+      formula: '-4'
+      target: cha
       type: untyped
-    - _id: gy1ccgsz
+    gy1ccgsz:
+      _id: gy1ccgsz
       formula: '2'
       target: con
       type: untyped
-    - _id: v5u7smw4
+    hzye0ylq:
+      _id: hzye0ylq
+      formula: '2'
+      target: str
+      type: untyped
+    v5u7smw4:
+      _id: v5u7smw4
       formula: '-2'
       target: dex
-      type: untyped
-    - _id: d5qlve74
-      formula: '-4'
-      target: cha
       type: untyped
   crOffset: '1'
   description:

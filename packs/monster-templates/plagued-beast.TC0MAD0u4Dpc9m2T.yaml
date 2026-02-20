@@ -12,25 +12,30 @@ system:
   changeFlags:
     - noAblScore.con
   changes:
-    - _id: p32n5m9g
-      formula: '2'
-      target: nac
-      type: untyped
-    - _id: 6sangwbz
+    6sangwbz:
+      _id: 6sangwbz
       formula: '4'
       target: str
       type: untyped
-    - _id: 9zxmh9vw
+    9zxmh9vw:
+      _id: 9zxmh9vw
       formula: '2'
       target: dex
       type: untyped
-    - _id: VxhjvEcz
+    VxhjvEcz:
+      _id: VxhjvEcz
       formula: ifelse(gte(@abilities.cha.total, 15), 0, 15 - @abilities.cha.total)
       target: cha
       type: untyped
-    - _id: jFycKINY
+    jFycKINY:
+      _id: jFycKINY
       formula: '1'
       target: bonusFeats
+      type: untyped
+    p32n5m9g:
+      _id: p32n5m9g
+      formula: '2'
+      target: nac
       type: untyped
   crOffset: '1'
   creatureSubtypes:

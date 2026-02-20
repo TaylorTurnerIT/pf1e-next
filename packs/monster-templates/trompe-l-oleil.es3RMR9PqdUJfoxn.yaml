@@ -6,15 +6,17 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Trompe l'Oleil
 system:
   changes:
-    - _id: d4pzl47v
-      formula: max(0, ceil(@attributes.hd.total/4 - 1))
-      target: aac
-      type: untyped
-    - _id: 19d9kfhn
+    19d9kfhn:
+      _id: 19d9kfhn
       formula: >-
         if(gte(@attributes.hd.total, 9), 1) + if(gte(@attributes.hd.total, 17),
         1)
       target: sac
+      type: untyped
+    d4pzl47v:
+      _id: d4pzl47v
+      formula: max(0, ceil(@attributes.hd.total/4 - 1))
+      target: aac
       type: untyped
   crOffset: '1'
   description:

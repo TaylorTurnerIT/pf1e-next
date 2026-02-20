@@ -10,7 +10,8 @@ system:
     classes:
       - Vigilante
   changes:
-    - _id: 4HdAzSv8
+    4HdAzSv8:
+      _id: 4HdAzSv8
       formula: '1'
       target: bonusFeats
       type: untyped

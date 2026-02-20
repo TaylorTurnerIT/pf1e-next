@@ -10,7 +10,8 @@ system:
     classes:
       - Oracle
   changes:
-    - _id: XAMX3AgW
+    XAMX3AgW:
+      _id: XAMX3AgW
       formula: '4'
       target: skill.ste
       type: untyped

@@ -7,26 +7,31 @@ img: icons/commodities/tech/sensor-brown.webp
 name: Powered Armor
 system:
   changes:
-    - _id: vd1ZSdV0
-      formula: '10'
-      target: landSpeed
-      type: untyped
-    - _id: qrayqBbl
-      formula: '6'
-      target: str
-      type: enh
-    - _id: rwXPMIGS
-      formula: '6'
-      target: dex
-      type: enh
-    - _id: cnNPQIeO
-      formula: '20'
-      target: flySpeed
-      type: untyped
-    - _id: 5Jh3AQA3
+    5Jh3AQA3:
+      _id: 5Jh3AQA3
       formula: '2'
       target: strChecks
       type: circumstance
+    cnNPQIeO:
+      _id: cnNPQIeO
+      formula: '20'
+      target: flySpeed
+      type: untyped
+    qrayqBbl:
+      _id: qrayqBbl
+      formula: '6'
+      target: str
+      type: enh
+    rwXPMIGS:
+      _id: rwXPMIGS
+      formula: '6'
+      target: dex
+      type: enh
+    vd1ZSdV0:
+      _id: vd1ZSdV0
+      formula: '10'
+      target: landSpeed
+      type: untyped
   contextNotes:
     ulecgGXpmGewnBST:
       target: skill.fly

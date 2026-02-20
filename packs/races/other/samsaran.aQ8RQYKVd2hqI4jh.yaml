@@ -7,17 +7,20 @@ img: icons/creatures/eyes/humanoid-single-blind.webp
 name: Samsaran
 system:
   changes:
-    - _id: i7ogkbqa
+    8pc9oise:
+      _id: 8pc9oise
+      formula: '-2'
+      target: con
+      type: racial
+    i7ogkbqa:
+      _id: i7ogkbqa
       formula: '2'
       target: int
       type: racial
-    - _id: y67wmzss
+    y67wmzss:
+      _id: y67wmzss
       formula: '2'
       target: wis
-      type: racial
-    - _id: 8pc9oise
-      formula: '-2'
-      target: con
       type: racial
   creatureSubtypes:
     - samsaran

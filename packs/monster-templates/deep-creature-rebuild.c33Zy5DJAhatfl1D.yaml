@@ -6,21 +6,25 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Deep Creature (Rebuild)
 system:
   changes:
-    - _id: wlln0evk
-      formula: '1'
-      target: nac
+    7dwr7b8c:
+      _id: 7dwr7b8c
+      formula: '2'
+      target: wis
       type: untyped
-    - _id: d0vzr7ll
+    d0vzr7ll:
+      _id: d0vzr7ll
       formula: '2'
       target: str
       type: untyped
-    - _id: zc4gy7a8
+    wlln0evk:
+      _id: wlln0evk
+      formula: '1'
+      target: nac
+      type: untyped
+    zc4gy7a8:
+      _id: zc4gy7a8
       formula: '2'
       target: con
-      type: untyped
-    - _id: 7dwr7b8c
-      formula: '2'
-      target: wis
       type: untyped
   crOffset: '1'
   description:

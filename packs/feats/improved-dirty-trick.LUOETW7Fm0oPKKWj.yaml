@@ -6,7 +6,8 @@ img: icons/skills/wounds/injury-eyes-blood-red-pink.webp
 name: Improved Dirty Trick
 system:
   changes:
-    - _id: jUDoqKFm
+    jUDoqKFm:
+      _id: jUDoqKFm
       formula: '2'
       target: cmb.dirtyTrick
       type: untyped

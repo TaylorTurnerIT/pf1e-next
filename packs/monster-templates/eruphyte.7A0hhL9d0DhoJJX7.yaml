@@ -6,7 +6,8 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Eruphyte
 system:
   changes:
-    - _id: jjbg27n2
+    jjbg27n2:
+      _id: jjbg27n2
       formula: '6'
       target: int
       type: untyped

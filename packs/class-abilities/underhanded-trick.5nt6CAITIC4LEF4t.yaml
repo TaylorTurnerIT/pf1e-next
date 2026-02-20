@@ -13,7 +13,8 @@ system:
       - Slayer
       - Ninja
   changes:
-    - _id: 5Hk72Pcw
+    5Hk72Pcw:
+      _id: 5Hk72Pcw
       formula: '1'
       target: bonusFeats
       type: untyped

@@ -7,7 +7,8 @@ img: systems/pf1/icons/skills/emerald_05.jpg
 name: Animal Focus (Frog)
 system:
   changes:
-    - _id: 1k9qck46
+    1k9qck46:
+      _id: 1k9qck46
       formula: 4 + floor((@item.level - 1) / 7) * 2
       target: skill.swm
       type: competence

@@ -12,7 +12,8 @@ system:
       - Rogue (Unchained)
       - Ninja
   changes:
-    - _id: tJuKxWqE
+    tJuKxWqE:
+      _id: tJuKxWqE
       formula: '1'
       target: bonusFeats
       type: untyped

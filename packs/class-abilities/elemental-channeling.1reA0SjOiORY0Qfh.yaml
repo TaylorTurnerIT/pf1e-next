@@ -20,7 +20,8 @@ system:
     classes:
       - Oracle
   changes:
-    - _id: rGGZrDov
+    rGGZrDov:
+      _id: rGGZrDov
       formula: '1'
       target: bonusFeats
       type: untyped

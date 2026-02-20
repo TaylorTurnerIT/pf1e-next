@@ -6,57 +6,70 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Fleshwarped Creature (Quick)
 system:
   changes:
-    - _id: 7bal0mpp
+    7bal0mpp:
+      _id: 7bal0mpp
       formula: '2'
       target: ac
       type: untyped
-    - _id: iducwqlo
-      formula: '2'
-      target: cmd
+    aijp1yha:
+      _id: aijp1yha
+      formula: '-2'
+      target: chaChecks
       type: untyped
-    - _id: qhc0x9hh
-      formula: '2'
-      target: attack
-      type: untyped
-    - _id: h6xtdht7
-      formula: '2'
-      target: damage
-      type: untyped
-    - _id: lnz8zmhe
-      formula: '2'
-      target: strSkills
-      type: untyped
-    - _id: l1g4ob9i
-      formula: '2'
-      target: strChecks
-      type: untyped
-    - _id: vzyo8p5i
-      formula: '2'
-      target: ref
-      type: untyped
-    - _id: u3c2o4jw
-      formula: '2'
-      target: dexChecks
-      type: untyped
-    - _id: tl1rzogd
-      formula: '2'
-      target: dexSkills
-      type: untyped
-    - _id: eu5m9z69
+    eu5m9z69:
+      _id: eu5m9z69
       formula: '-2'
       target: intSkills
       type: untyped
-    - _id: qj8i3nnf
-      formula: '-2'
-      target: intChecks
-      type: untyped
-    - _id: fd0uii5q
+    fd0uii5q:
+      _id: fd0uii5q
       formula: '-2'
       target: chaSkills
       type: untyped
-    - _id: aijp1yha
+    h6xtdht7:
+      _id: h6xtdht7
+      formula: '2'
+      target: damage
+      type: untyped
+    iducwqlo:
+      _id: iducwqlo
+      formula: '2'
+      target: cmd
+      type: untyped
+    l1g4ob9i:
+      _id: l1g4ob9i
+      formula: '2'
+      target: strChecks
+      type: untyped
+    lnz8zmhe:
+      _id: lnz8zmhe
+      formula: '2'
+      target: strSkills
+      type: untyped
+    qhc0x9hh:
+      _id: qhc0x9hh
+      formula: '2'
+      target: attack
+      type: untyped
+    qj8i3nnf:
+      _id: qj8i3nnf
       formula: '-2'
-      target: chaChecks
+      target: intChecks
+      type: untyped
+    tl1rzogd:
+      _id: tl1rzogd
+      formula: '2'
+      target: dexSkills
+      type: untyped
+    u3c2o4jw:
+      _id: u3c2o4jw
+      formula: '2'
+      target: dexChecks
+      type: untyped
+    vzyo8p5i:
+      _id: vzyo8p5i
+      formula: '2'
+      target: ref
       type: untyped
   crOffset: '1'
   description:

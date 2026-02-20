@@ -13,43 +13,53 @@ system:
   changeFlags:
     - noAblScore.con
   changes:
-    - _id: isls6iyj
-      formula: '8'
-      target: nac
-      type: untyped
-    - _id: shji4pqx
-      formula: '2'
-      target: str
-      type: untyped
-    - _id: hsaye0th
+    hsaye0th:
+      _id: hsaye0th
       formula: '4'
       target: dex
       type: untyped
-    - _id: x9jrk6el
-      formula: '2'
-      target: int
-      type: untyped
-    - _id: r9laonzt
-      formula: '6'
-      target: wis
-      type: untyped
-    - _id: rtqig562
-      formula: '4'
-      target: cha
-      type: untyped
-    - _id: n016oult
+    isls6iyj:
+      _id: isls6iyj
       formula: '8'
-      target: skill.per
-      type: racial
-    - _id: xa3bldxb
-      formula: '8'
-      target: skill.sen
-      type: racial
-    - _id: kmwsb1np
+      target: nac
+      type: untyped
+    kmwsb1np:
+      _id: kmwsb1np
       formula: '8'
       target: skill.ste
       type: racial
-    - _id: zFV09wn9
+    n016oult:
+      _id: n016oult
+      formula: '8'
+      target: skill.per
+      type: racial
+    r9laonzt:
+      _id: r9laonzt
+      formula: '6'
+      target: wis
+      type: untyped
+    rtqig562:
+      _id: rtqig562
+      formula: '4'
+      target: cha
+      type: untyped
+    shji4pqx:
+      _id: shji4pqx
+      formula: '2'
+      target: str
+      type: untyped
+    x9jrk6el:
+      _id: x9jrk6el
+      formula: '2'
+      target: int
+      type: untyped
+    xa3bldxb:
+      _id: xa3bldxb
+      formula: '8'
+      target: skill.sen
+      type: racial
+    zFV09wn9:
+      _id: zFV09wn9
       formula: '5'
       target: bonusFeats
       type: untyped

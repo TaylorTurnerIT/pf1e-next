@@ -6,13 +6,15 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Mongrel Giant (Stone)
 system:
   changes:
-    - _id: qiodp2at
-      formula: '2'
-      target: nac
-      type: untyped
-    - _id: 96fgyrza
+    96fgyrza:
+      _id: 96fgyrza
       formula: '2'
       target: con
+      type: untyped
+    qiodp2at:
+      _id: qiodp2at
+      formula: '2'
+      target: nac
       type: untyped
   crOffset: '1'
   description:

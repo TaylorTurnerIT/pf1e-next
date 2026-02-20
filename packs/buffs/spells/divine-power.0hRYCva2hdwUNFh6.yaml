@@ -7,21 +7,25 @@ img: systems/pf1/icons/feats/alignment-channel.jpg
 name: Divine Power
 system:
   changes:
-    - _id: 1mfnjlvk
+    1mfnjlvk:
+      _id: 1mfnjlvk
       formula: (min(6, floor(@item.level / 3)))
       target: attack
       type: luck
-    - _id: z1fukusg
-      formula: (min(6, floor(@item.level / 3)))
-      target: wdamage
-      type: luck
-    - _id: jhpfl3cu
+    jhpfl3cu:
+      _id: jhpfl3cu
       formula: (min(6, floor(@item.level / 3)))
       target: strChecks
       type: luck
-    - _id: op6rs4sh
+    op6rs4sh:
+      _id: op6rs4sh
       formula: (min(6, floor(@item.level / 3)))
       target: strSkills
+      type: luck
+    z1fukusg:
+      _id: z1fukusg
+      formula: (min(6, floor(@item.level / 3)))
+      target: wdamage
       type: luck
   description:
     instructions: <p>Set item level to caster level.</p>

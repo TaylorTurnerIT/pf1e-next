@@ -9,7 +9,8 @@ system:
     classes:
       - Ninja
   changes:
-    - _id: gsidqBP3
+    gsidqBP3:
+      _id: gsidqBP3
       formula: '1'
       target: bonusFeats
       type: untyped

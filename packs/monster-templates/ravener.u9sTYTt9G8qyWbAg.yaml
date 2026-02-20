@@ -13,35 +13,43 @@ system:
   changeFlags:
     - noAblScore.con
   changes:
-    - _id: kem72dqu
-      formula: max(1, floor(@abilities.cha.mod / 2))
-      target: ac
-      type: deflection
-    - _id: urb48k3j
-      formula: '4'
-      target: str
-      type: untyped
-    - _id: u756fjkn
-      formula: '4'
-      target: int
-      type: untyped
-    - _id: vzhv5trc
-      formula: '4'
-      target: wis
-      type: untyped
-    - _id: pxtfhxte
-      formula: '6'
-      target: cha
-      type: untyped
-    - _id: 6hpqpwg4
+    6hpqpwg4:
+      _id: 6hpqpwg4
       formula: '8'
       target: skill.int
       type: racial
-    - _id: nl0cgkra
+    kem72dqu:
+      _id: kem72dqu
+      formula: max(1, floor(@abilities.cha.mod / 2))
+      target: ac
+      type: deflection
+    nl0cgkra:
+      _id: nl0cgkra
       formula: '8'
       target: skill.per
       type: racial
-    - _id: wl2oeh93
+    pxtfhxte:
+      _id: pxtfhxte
+      formula: '6'
+      target: cha
+      type: untyped
+    u756fjkn:
+      _id: u756fjkn
+      formula: '4'
+      target: int
+      type: untyped
+    urb48k3j:
+      _id: urb48k3j
+      formula: '4'
+      target: str
+      type: untyped
+    vzhv5trc:
+      _id: vzhv5trc
+      formula: '4'
+      target: wis
+      type: untyped
+    wl2oeh93:
+      _id: wl2oeh93
       formula: '8'
       target: skill.ste
       type: racial

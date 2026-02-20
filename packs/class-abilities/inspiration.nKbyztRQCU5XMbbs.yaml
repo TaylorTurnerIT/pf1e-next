@@ -45,53 +45,65 @@ system:
     classes:
       - Investigator
   changes:
-    - _id: ALRqdayt
-      formula: if(@skills.kar.rank, 1d6)
-      target: skill.kar
+    6vxSdcuQ:
+      _id: 6vxSdcuQ
+      formula: if(@skills.spl.rank, 1d6)
+      target: skill.spl
       type: untyped
-    - _id: MB6RG3tA
-      formula: if(@skills.kdu.rank, 1d6)
-      target: skill.kdu
-      type: untyped
-    - _id: hfYpzKTH
-      formula: if(@skills.ken.rank, 1d6)
-      target: skill.ken
-      type: untyped
-    - _id: HdU6YkDU
-      formula: if(@skills.kge.rank, 1d6)
-      target: skill.kge
-      type: untyped
-    - _id: 8MAsOuP7
+    8MAsOuP7:
+      _id: 8MAsOuP7
       formula: if(@skills.khi.rank, 1d6)
       target: skill.khi
       type: untyped
-    - _id: gpsQFsQ2
-      formula: if(@skills.klo.rank, 1d6)
-      target: skill.klo
-      type: untyped
-    - _id: ly6sSoJw
-      formula: if(@skills.kna.rank, 1d6)
-      target: skill.kna
-      type: untyped
-    - _id: 8V2JLhE6
+    8V2JLhE6:
+      _id: 8V2JLhE6
       formula: if(@skills.kno.rank, 1d6)
       target: skill.kno
       type: untyped
-    - _id: epxW1jw3
-      formula: if(@skills.kpl.rank, 1d6)
-      target: skill.kpl
+    ALRqdayt:
+      _id: ALRqdayt
+      formula: if(@skills.kar.rank, 1d6)
+      target: skill.kar
       type: untyped
-    - _id: seMCylrB
-      formula: if(@skills.kre.rank, 1d6)
-      target: skill.kre
+    HdU6YkDU:
+      _id: HdU6YkDU
+      formula: if(@skills.kge.rank, 1d6)
+      target: skill.kge
       type: untyped
-    - _id: KZWyOldy
+    KZWyOldy:
+      _id: KZWyOldy
       formula: if(@skills.lin.rank, 1d6)
       target: skill.lin
       type: untyped
-    - _id: 6vxSdcuQ
-      formula: if(@skills.spl.rank, 1d6)
-      target: skill.spl
+    MB6RG3tA:
+      _id: MB6RG3tA
+      formula: if(@skills.kdu.rank, 1d6)
+      target: skill.kdu
+      type: untyped
+    epxW1jw3:
+      _id: epxW1jw3
+      formula: if(@skills.kpl.rank, 1d6)
+      target: skill.kpl
+      type: untyped
+    gpsQFsQ2:
+      _id: gpsQFsQ2
+      formula: if(@skills.klo.rank, 1d6)
+      target: skill.klo
+      type: untyped
+    hfYpzKTH:
+      _id: hfYpzKTH
+      formula: if(@skills.ken.rank, 1d6)
+      target: skill.ken
+      type: untyped
+    ly6sSoJw:
+      _id: ly6sSoJw
+      formula: if(@skills.kna.rank, 1d6)
+      target: skill.kna
+      type: untyped
+    seMCylrB:
+      _id: seMCylrB
+      formula: if(@skills.kre.rank, 1d6)
+      target: skill.kre
       type: untyped
   description:
     value: >-

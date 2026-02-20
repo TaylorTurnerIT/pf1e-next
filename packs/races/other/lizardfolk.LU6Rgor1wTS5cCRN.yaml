@@ -7,18 +7,21 @@ img: icons/creatures/eyes/lizard-single-slit-green.webp
 name: Lizardfolk
 system:
   changes:
-    - _id: k3m6r87m
-      formula: '2'
-      target: str
-      type: racial
-    - _id: 6gu66vd7
-      formula: '2'
-      target: con
-      type: racial
-    - _id: 0ig0abhn
+    0ig0abhn:
+      _id: 0ig0abhn
       formula: '1'
       target: nac
       type: base
+    6gu66vd7:
+      _id: 6gu66vd7
+      formula: '2'
+      target: con
+      type: racial
+    k3m6r87m:
+      _id: k3m6r87m
+      formula: '2'
+      target: str
+      type: racial
   creatureSubtypes:
     - Reptillian
   creatureTypes:

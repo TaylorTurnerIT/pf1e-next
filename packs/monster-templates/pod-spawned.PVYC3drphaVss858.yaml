@@ -10,7 +10,8 @@ system:
     type: absolute
     value: le
   changes:
-    - _id: b28icwvo
+    b28icwvo:
+      _id: b28icwvo
       formula: '-4'
       target: cha
       type: untyped

@@ -7,21 +7,25 @@ img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Terrain Training
 system:
   changes:
-    - _id: WDdu3sZF
-      formula: '@item.level'
-      target: init
-      type: competence
-    - _id: tCEt9liE
-      formula: '@item.level'
-      target: skill.kge
-      type: competence
-    - _id: K0bh8rpC
+    K0bh8rpC:
+      _id: K0bh8rpC
       formula: '@item.level'
       target: skill.per
       type: competence
-    - _id: ZOJrdpGv
+    WDdu3sZF:
+      _id: WDdu3sZF
+      formula: '@item.level'
+      target: init
+      type: competence
+    ZOJrdpGv:
+      _id: ZOJrdpGv
       formula: '@item.level'
       target: skill.sur
+      type: competence
+    tCEt9liE:
+      _id: tCEt9liE
+      formula: '@item.level'
+      target: skill.kge
       type: competence
   description:
     instructions: >-

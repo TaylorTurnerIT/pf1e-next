@@ -7,7 +7,8 @@ img: systems/pf1/icons/skills/blue_29.jpg
 name: Animal Focus (Wolf)
 system:
   changes:
-    - _id: SRxddCwP
+    SRxddCwP:
+      _id: SRxddCwP
       formula: 10 + floor((@item.level - 1) / 7) * 10
       operator: set
       target: sensesc

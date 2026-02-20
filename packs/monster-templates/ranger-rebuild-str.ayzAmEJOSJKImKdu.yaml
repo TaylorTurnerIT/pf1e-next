@@ -7,7 +7,8 @@ name: Ranger (Rebuild, Str)
 system:
   acquired: true
   changes:
-    - _id: kpx982JU
+    kpx982JU:
+      _id: kpx982JU
       formula: '4'
       target: str
       type: untyped

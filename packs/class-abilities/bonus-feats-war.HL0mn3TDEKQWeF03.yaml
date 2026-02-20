@@ -9,7 +9,8 @@ system:
     classes:
       - Warpriest
   changes:
-    - _id: eg2gc92z
+    eg2gc92z:
+      _id: eg2gc92z
       formula: floor(@class.unlevel / 3)
       target: bonusFeats
       type: untyped

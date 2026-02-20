@@ -7,17 +7,20 @@ img: systems/pf1/icons/skills/blue_35.jpg
 name: Skinwalker
 system:
   changes:
-    - _id: sywwc1my
+    21tm5s90:
+      _id: 21tm5s90
       formula: '2'
-      target: wis
+      target: skill.han
       type: racial
-    - _id: ia4pbbhf
+    ia4pbbhf:
+      _id: ia4pbbhf
       formula: '-2'
       target: int
       type: racial
-    - _id: 21tm5s90
+    sywwc1my:
+      _id: sywwc1my
       formula: '2'
-      target: skill.han
+      target: wis
       type: racial
   creatureSubtypes:
     - shapechanger

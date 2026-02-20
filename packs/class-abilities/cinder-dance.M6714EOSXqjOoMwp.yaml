@@ -11,13 +11,15 @@ system:
       - Oracle
       - Shaman
   changes:
-    - _id: F9U6KbKf
-      formula: '10'
-      target: landSpeed
-      type: untyped
-    - _id: Cxo4zlbK
+    Cxo4zlbK:
+      _id: Cxo4zlbK
       formula: min(floor(@class.unlevel / 5), 2)
       target: bonusFeats
+      type: untyped
+    F9U6KbKf:
+      _id: F9U6KbKf
+      formula: '10'
+      target: landSpeed
       type: untyped
   description:
     value: >-

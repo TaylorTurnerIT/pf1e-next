@@ -7,7 +7,8 @@ img: icons/magic/control/buff-strength-muscle-damage.webp
 name: Ant Haul
 system:
   changes:
-    - _id: 1orP1ZIJ
+    1orP1ZIJ:
+      _id: 1orP1ZIJ
       formula: '2'
       target: carryMult
       type: untyped

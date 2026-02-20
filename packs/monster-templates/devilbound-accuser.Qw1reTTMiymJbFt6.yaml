@@ -11,19 +11,23 @@ system:
     type: relative
     value: e
   changes:
-    - _id: ntotwvcc
-      formula: '4'
-      target: nac
-      type: untyped
-    - _id: llpy98g4
-      formula: '2'
-      target: dex
-      type: untyped
-    - _id: iz073zl6
+    iz073zl6:
+      _id: iz073zl6
       formula: '2'
       target: con
       type: untyped
-    - _id: yiojg1w4
+    llpy98g4:
+      _id: llpy98g4
+      formula: '2'
+      target: dex
+      type: untyped
+    ntotwvcc:
+      _id: ntotwvcc
+      formula: '4'
+      target: nac
+      type: untyped
+    yiojg1w4:
+      _id: yiojg1w4
       formula: '2'
       target: wis
       type: untyped

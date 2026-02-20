@@ -7,23 +7,28 @@ name: Fighter (Quick)
 system:
   acquired: true
   changes:
-    - _id: rul3s5yq
-      formula: '2'
-      target: mattack
-      type: untyped
-    - _id: gmdoa6g3
-      formula: '2'
-      target: wdamage
-      type: untyped
-    - _id: 2vfmpyjb
+    2vfmpyjb:
+      _id: 2vfmpyjb
       formula: '2'
       target: strSkills
       type: untyped
-    - _id: a84k4ukt
+    a84k4ukt:
+      _id: a84k4ukt
       formula: '2'
       target: strChecks
       type: untyped
-    - _id: tIP5sSp2
+    gmdoa6g3:
+      _id: gmdoa6g3
+      formula: '2'
+      target: wdamage
+      type: untyped
+    rul3s5yq:
+      _id: rul3s5yq
+      formula: '2'
+      target: mattack
+      type: untyped
+    tIP5sSp2:
+      _id: tIP5sSp2
       formula: min(10, 1 + floor(@attributes.hd.total / 4))
       target: bonusFeats
       type: untyped

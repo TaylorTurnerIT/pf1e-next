@@ -7,17 +7,20 @@ name: Entothrope
 system:
   acquired: true
   changes:
-    - _id: qof18kt4
+    kczofgh2:
+      _id: kczofgh2
+      formula: '2'
+      target: wis
+      type: untyped
+    qof18kt4:
+      _id: qof18kt4
       formula: '2'
       target: nac
       type: base
-    - _id: u9nviphq
+    u9nviphq:
+      _id: u9nviphq
       formula: '-2'
       target: int
-      type: untyped
-    - _id: kczofgh2
-      formula: '2'
-      target: wis
       type: untyped
   crOffset: '1'
   creatureSubtypes:

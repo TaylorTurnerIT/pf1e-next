@@ -7,22 +7,26 @@ img: systems/pf1/icons/races/changeling.png
 name: Changeling
 system:
   changes:
-    - _id: wu6qp5qn
-      formula: '2'
-      target: wis
-      type: racial
-    - _id: hkksqjy8
+    hkksqjy8:
+      _id: hkksqjy8
       formula: '2'
       target: cha
       type: racial
-    - _id: kphearck
+    kphearck:
+      _id: kphearck
       formula: '-2'
       target: con
       type: racial
-    - _id: mi36e33k
+    mi36e33k:
+      _id: mi36e33k
       formula: '1'
       target: nac
       type: base
+    wu6qp5qn:
+      _id: wu6qp5qn
+      formula: '2'
+      target: wis
+      type: racial
   creatureSubtypes:
     - changeling
   creatureTypes:

@@ -7,26 +7,31 @@ img: icons/creatures/abilities/dragon-breath-purple.webp
 name: Kobold
 system:
   changes:
-    - _id: 1c9yizh6
+    1c9yizh6:
+      _id: 1c9yizh6
       formula: '2'
       target: dex
       type: racial
-    - _id: i9wnlal9
-      formula: '-4'
-      target: str
-      type: racial
-    - _id: mcpkvw3o
-      formula: '-2'
-      target: con
-      type: racial
-    - _id: fga20oov
-      formula: '2'
-      target: skill.per
-      type: racial
-    - _id: 3blr09pl
+    3blr09pl:
+      _id: 3blr09pl
       formula: '1'
       target: nac
       type: base
+    fga20oov:
+      _id: fga20oov
+      formula: '2'
+      target: skill.per
+      type: racial
+    i9wnlal9:
+      _id: i9wnlal9
+      formula: '-4'
+      target: str
+      type: racial
+    mcpkvw3o:
+      _id: mcpkvw3o
+      formula: '-2'
+      target: con
+      type: racial
   classSkills:
     - ste
   creatureSubtypes:

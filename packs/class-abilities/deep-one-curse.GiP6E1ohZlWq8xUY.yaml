@@ -9,7 +9,8 @@ system:
     classes:
       - Oracle
   changes:
-    - _id: a123bebl
+    a123bebl:
+      _id: a123bebl
       formula: if(gte(@class.unlevel, 5), 1)
       target: nac
       type: untyped

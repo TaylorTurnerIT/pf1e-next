@@ -14,7 +14,8 @@ system:
       - Investigator
       - Ninja
   changes:
-    - _id: WC88NB4F
+    WC88NB4F:
+      _id: WC88NB4F
       formula: '1'
       target: bonusFeats
       type: untyped

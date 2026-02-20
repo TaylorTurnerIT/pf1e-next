@@ -13,45 +13,55 @@ system:
   changeFlags:
     - noAblScore.con
   changes:
-    - _id: zx03e1t1
-      formula: '4'
-      target: nac
-      type: untyped
-    - _id: nIWi6D2k
-      formula: '@details.cr.total + 11'
-      target: spellResist
-      type: untyped
-    - _id: p20wbork
-      formula: '6'
-      target: str
-      type: untyped
-    - _id: x8epjt5p
-      formula: '2'
-      target: int
-      type: untyped
-    - _id: qh9usy20
-      formula: '4'
-      target: wis
-      type: untyped
-    - _id: wjqrii3q
-      formula: '4'
-      target: cha
-      type: untyped
-    - _id: p59m8jqk
-      formula: '8'
-      target: skill.int
-      type: racial
-    - _id: sa4ljr2i
-      formula: '8'
-      target: skill.per
-      type: racial
-    - _id: n889iiyk
+    n889iiyk:
+      _id: n889iiyk
       formula: '8'
       target: skill.rid
       type: racial
-    - _id: tfp4uqxv
+    nIWi6D2k:
+      _id: nIWi6D2k
+      formula: '@details.cr.total + 11'
+      target: spellResist
+      type: untyped
+    p20wbork:
+      _id: p20wbork
+      formula: '6'
+      target: str
+      type: untyped
+    p59m8jqk:
+      _id: p59m8jqk
+      formula: '8'
+      target: skill.int
+      type: racial
+    qh9usy20:
+      _id: qh9usy20
+      formula: '4'
+      target: wis
+      type: untyped
+    sa4ljr2i:
+      _id: sa4ljr2i
+      formula: '8'
+      target: skill.per
+      type: racial
+    tfp4uqxv:
+      _id: tfp4uqxv
       formula: '4'
       target: bonusFeats
+      type: untyped
+    wjqrii3q:
+      _id: wjqrii3q
+      formula: '4'
+      target: cha
+      type: untyped
+    x8epjt5p:
+      _id: x8epjt5p
+      formula: '2'
+      target: int
+      type: untyped
+    zx03e1t1:
+      _id: zx03e1t1
+      formula: '4'
+      target: nac
       type: untyped
   crOffset: '2'
   creatureSubtypes:

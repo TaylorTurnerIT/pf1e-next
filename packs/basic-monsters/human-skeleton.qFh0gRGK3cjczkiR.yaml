@@ -270,7 +270,8 @@ items:
     name: Improved Initiative
     system:
       changes:
-        - _id: li3V0tV0
+        li3V0tV0:
+          _id: li3V0tV0
           formula: '4'
           target: init
           type: untyped
@@ -332,7 +333,8 @@ items:
     system:
       abilityType: ex
       changes:
-        - _id: X3tGp3Mi
+        X3tGp3Mi:
+          _id: X3tGp3Mi
           formula: '60'
           operator: set
           target: sensedv

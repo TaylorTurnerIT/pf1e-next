@@ -10,7 +10,8 @@ system:
     classes:
       - Bloodrager
   changes:
-    - _id: 3u6sdptz
+    3u6sdptz:
+      _id: 3u6sdptz
       formula: '4'
       target: ac
       type: deflection

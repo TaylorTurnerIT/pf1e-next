@@ -12,7 +12,8 @@ system:
       - Barbarian (Unchained)
       - Bloodrager
   changes:
-    - _id: cu5r7fnq
+    cu5r7fnq:
+      _id: cu5r7fnq
       formula: if(and(lte(@armor.type, 2), lt(@attributes.encumbrance.level, 2)), 10)
       target: landSpeed
       type: base

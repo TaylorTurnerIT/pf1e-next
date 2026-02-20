@@ -9,7 +9,8 @@ system:
     classes:
       - Fighter
   changes:
-    - _id: yoxm5fp1
+    yoxm5fp1:
+      _id: yoxm5fp1
       formula: 1 + floor(@class.unlevel / 2)
       target: bonusFeats
       type: untyped

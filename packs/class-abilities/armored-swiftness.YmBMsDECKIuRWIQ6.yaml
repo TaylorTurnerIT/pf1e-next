@@ -12,7 +12,8 @@ system:
   changeFlags:
     - heavyArmorFullSpeed
   changes:
-    - _id: f3teDhAD
+    f3teDhAD:
+      _id: f3teDhAD
       formula: if(eq(@armor.type, 3), floor(@class.unlevel / 6))
       target: mDexA
       type: untyped

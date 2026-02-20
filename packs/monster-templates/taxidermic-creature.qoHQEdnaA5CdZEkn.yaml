@@ -13,37 +13,44 @@ system:
     - noAblScore.con
     - noAblScore.int
   changes:
-    - _id: Sw2Eiu9w
+    1zxhv0z1:
+      _id: 1zxhv0z1
+      formula: '-2'
+      target: str
+      type: untyped
+    Sw2Eiu9w:
+      _id: Sw2Eiu9w
       formula: lookup(@size, 0, 0, 0, 1, 2, 3, 4, 7, 11)
       target: nac
       type: untyped
-    - _id: cWUz5f1A
+    ZpxMOnyN:
+      _id: ZpxMOnyN
+      formula: '3'
+      operator: set
+      target: cha
+      type: untyped
+    cWUz5f1A:
+      _id: cWUz5f1A
       formula: lookup(@size, 0, 0, 0, 10, 20, 30, 40, 60, 80)
       target: mhp
       type: untyped
-    - _id: ezRL6wmf
+    ezRL6wmf:
+      _id: ezRL6wmf
       formula: >-
         -ifelse(lte(@attributes.speed.land.base - 10, 20),
         @attributes.speed.land.base - 20, 10)
       target: landSpeed
       type: untyped
-    - _id: 1zxhv0z1
-      formula: '-2'
-      target: str
-      type: untyped
-    - _id: hvn360hs
+    hvn360hs:
+      _id: hvn360hs
       formula: '-2'
       target: dex
       type: untyped
-    - _id: rERpSmVz
+    rERpSmVz:
+      _id: rERpSmVz
       formula: '10'
       operator: set
       target: wis
-      type: untyped
-    - _id: ZpxMOnyN
-      formula: '3'
-      operator: set
-      target: cha
       type: untyped
   creatureTypes:
     - construct

@@ -7,15 +7,18 @@ name: Cleric (Quick)
 system:
   acquired: true
   changes:
-    - _id: a1qpmyzs
-      formula: '2'
-      target: will
-      type: untyped
-    - _id: 4ismtjh1
+    4ismtjh1:
+      _id: 4ismtjh1
       formula: '2'
       target: wisSkills
       type: untyped
-    - _id: aszb7v22
+    a1qpmyzs:
+      _id: a1qpmyzs
+      formula: '2'
+      target: will
+      type: untyped
+    aszb7v22:
+      _id: aszb7v22
       formula: '2'
       target: wisChecks
       type: untyped

@@ -7,17 +7,20 @@ img: icons/magic/time/hourglass-tilted-glowing-gold.webp
 name: Age Resistance, Lesser
 system:
   changes:
-    - _id: zVCpjEGH
-      formula: min(@abilities.str.base, lookup(@ageCategory.physical, 0, 0, 1, 1, 1))
-      target: str
-      type: untyped
-    - _id: Hh6IsAYr
+    Hh6IsAYr:
+      _id: Hh6IsAYr
       formula: min(@abilities.dex.base, lookup(@ageCategory.physical, 0, 0, 1, 1, 1))
       target: dex
       type: untyped
-    - _id: ieYso59a
+    ieYso59a:
+      _id: ieYso59a
       formula: min(@abilities.con.base, lookup(@ageCategory.physical, 0, 0, 1, 1, 1))
       target: con
+      type: untyped
+    zVCpjEGH:
+      _id: zVCpjEGH
+      formula: min(@abilities.str.base, lookup(@ageCategory.physical, 0, 0, 1, 1, 1))
+      target: str
       type: untyped
   description:
     value: >-

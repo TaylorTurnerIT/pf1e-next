@@ -9,7 +9,8 @@ system:
     classes:
       - Shaman
   changes:
-    - _id: 776b283y
+    776b283y:
+      _id: 776b283y
       formula: '4'
       target: nac
       type: untyped

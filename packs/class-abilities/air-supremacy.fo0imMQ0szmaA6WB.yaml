@@ -10,7 +10,8 @@ system:
     classes:
       - Wizard
   changes:
-    - _id: RBBsAfwX
+    RBBsAfwX:
+      _id: RBBsAfwX
       formula: 2 + floor(@class.unlevel / 5)
       target: skill.fly
       type: untyped

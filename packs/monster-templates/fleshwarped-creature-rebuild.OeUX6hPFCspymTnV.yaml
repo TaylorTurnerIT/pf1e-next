@@ -6,25 +6,30 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Fleshwarped Creature (Rebuild)
 system:
   changes:
-    - _id: bb0qg2yu
-      formula: '2'
-      target: nac
-      type: untyped
-    - _id: mvc7ubn3
-      formula: '4'
-      target: str
-      type: untyped
-    - _id: rtfx2v1x
-      formula: '4'
-      target: con
-      type: untyped
-    - _id: 1r52ktnq
+    1r52ktnq:
+      _id: 1r52ktnq
       formula: '-4'
       target: int
       type: untyped
-    - _id: 26z9sv6c
+    26z9sv6c:
+      _id: 26z9sv6c
       formula: '-4'
       target: cha
+      type: untyped
+    bb0qg2yu:
+      _id: bb0qg2yu
+      formula: '2'
+      target: nac
+      type: untyped
+    mvc7ubn3:
+      _id: mvc7ubn3
+      formula: '4'
+      target: str
+      type: untyped
+    rtfx2v1x:
+      _id: rtfx2v1x
+      formula: '4'
+      target: con
       type: untyped
   crOffset: '1'
   description:

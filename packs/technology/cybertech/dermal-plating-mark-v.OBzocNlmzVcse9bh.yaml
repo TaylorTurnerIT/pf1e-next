@@ -7,7 +7,8 @@ img: icons/commodities/tech/frame-copper.webp
 name: Dermal Plating (Mark V)
 system:
   changes:
-    - _id: nVSMP3Vf
+    nVSMP3Vf:
+      _id: nVSMP3Vf
       formula: '5'
       target: nac
       type: enh

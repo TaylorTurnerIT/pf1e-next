@@ -10,7 +10,8 @@ system:
     classes:
       - Sorcerer
   changes:
-    - _id: 3m341h0y
+    3m341h0y:
+      _id: 3m341h0y
       formula: 2 + floor((@class.unlevel - 9) / 4)
       target: str
       type: inherent

@@ -11,7 +11,8 @@ system:
       - Cavalier
       - Samurai
   changes:
-    - _id: vpLSpq1b
+    vpLSpq1b:
+      _id: vpLSpq1b
       formula: '2'
       target: fort
       type: morale

@@ -6,29 +6,35 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Man-Eating Animal
 system:
   changes:
-    - _id: k7q1nkuw
-      formula: '2'
-      target: nac
-      type: untyped
-    - _id: gsawyf1c
-      formula: '@attributes.hd.total'
-      target: mhp
-      type: untyped
-    - _id: e9h12x9w
-      formula: '4'
-      target: con
-      type: untyped
-    - _id: 9o2gul3t
-      formula: '2'
-      target: int
-      type: untyped
-    - _id: 9kbkzfoc
+    9kbkzfoc:
+      _id: 9kbkzfoc
       formula: '4'
       target: wis
       type: untyped
-    - _id: h29l6ogu
+    9o2gul3t:
+      _id: 9o2gul3t
+      formula: '2'
+      target: int
+      type: untyped
+    e9h12x9w:
+      _id: e9h12x9w
+      formula: '4'
+      target: con
+      type: untyped
+    gsawyf1c:
+      _id: gsawyf1c
+      formula: '@attributes.hd.total'
+      target: mhp
+      type: untyped
+    h29l6ogu:
+      _id: h29l6ogu
       formula: '4'
       target: cha
+      type: untyped
+    k7q1nkuw:
+      _id: k7q1nkuw
+      formula: '2'
+      target: nac
       type: untyped
   crOffset: >-
     1 + if(gt(@attributes.hd.total, 4), 1) + if(gte(@attributes.hd.total, 11),

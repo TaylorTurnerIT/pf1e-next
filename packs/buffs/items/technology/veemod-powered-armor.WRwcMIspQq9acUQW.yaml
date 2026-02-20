@@ -9,15 +9,17 @@ system:
   changeFlags:
     - lowLightVision
   changes:
-    - _id: eA8BYlpw
-      formula: '5'
-      target: skill.per
-      type: competence
-    - _id: U9dvj5SC
+    U9dvj5SC:
+      _id: U9dvj5SC
       formula: '120'
       operator: set
       target: sensedv
       type: untyped
+    eA8BYlpw:
+      _id: eA8BYlpw
+      formula: '5'
+      target: skill.per
+      type: competence
   description:
     value: >-
       <p>Grants +[[10]] competence bonus on Perception checks, Low-Light Vision

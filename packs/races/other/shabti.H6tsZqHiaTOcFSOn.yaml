@@ -7,11 +7,13 @@ img: systems/pf1/icons/skills/light_07.jpg
 name: Shabti
 system:
   changes:
-    - _id: eersu39n
+    eersu39n:
+      _id: eersu39n
       formula: '2'
       target: con
       type: racial
-    - _id: so84cgt2
+    so84cgt2:
+      _id: so84cgt2
       formula: '2'
       target: cha
       type: racial

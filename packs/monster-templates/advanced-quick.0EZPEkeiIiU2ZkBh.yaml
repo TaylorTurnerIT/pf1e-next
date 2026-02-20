@@ -7,45 +7,55 @@ name: Advanced (Quick)
 system:
   acquired: true
   changes:
-    - _id: a6zrvg6a
+    a6zrvg6a:
+      _id: a6zrvg6a
       formula: '2'
       target: attack
       type: untyped
-    - _id: hm9l51ql
-      formula: '2'
-      target: damage
-      type: untyped
-    - _id: q7a4j6ty
-      formula: '2'
-      target: allSavingThrows
-      type: untyped
-    - _id: wfk7ommm
-      formula: '2'
-      target: skills
-      type: untyped
-    - _id: szl2ybmw
-      formula: '2'
-      target: allChecks
-      type: untyped
-    - _id: ngn45chi
-      formula: '2'
-      target: cmb
-      type: untyped
-    - _id: dt624sxt
+    dt624sxt:
+      _id: dt624sxt
       formula: '2'
       target: init
       type: untyped
-    - _id: fanw1vex
+    fanw1vex:
+      _id: fanw1vex
       formula: '4'
       target: nac
       type: untyped
-    - _id: iespqmig
+    hm9l51ql:
+      _id: hm9l51ql
+      formula: '2'
+      target: damage
+      type: untyped
+    iespqmig:
+      _id: iespqmig
       formula: '4'
       target: cmd
       type: untyped
-    - _id: rdnbl17l
+    ngn45chi:
+      _id: ngn45chi
+      formula: '2'
+      target: cmb
+      type: untyped
+    q7a4j6ty:
+      _id: q7a4j6ty
+      formula: '2'
+      target: allSavingThrows
+      type: untyped
+    rdnbl17l:
+      _id: rdnbl17l
       formula: 2 * @attributes.hd.total
       target: mhp
+      type: untyped
+    szl2ybmw:
+      _id: szl2ybmw
+      formula: '2'
+      target: allChecks
+      type: untyped
+    wfk7ommm:
+      _id: wfk7ommm
+      formula: '2'
+      target: skills
       type: untyped
   crOffset: '1'
   description:

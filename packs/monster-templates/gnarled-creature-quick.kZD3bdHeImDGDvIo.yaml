@@ -6,57 +6,70 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Gnarled Creature (Quick)
 system:
   changes:
-    - _id: vlvqugco
-      formula: '1'
-      target: mattack
+    4vm7db9q:
+      _id: 4vm7db9q
+      formula: '-2'
+      target: chaChecks
       type: untyped
-    - _id: jli7dqys
-      formula: '1'
-      target: wdamage
-      type: untyped
-    - _id: ftc0u059
-      formula: '1'
-      target: strSkills
-      type: untyped
-    - _id: byzb7fr2
-      formula: '1'
-      target: strChecks
-      type: untyped
-    - _id: it4gmv1b
-      formula: '1'
-      target: fort
-      type: untyped
-    - _id: ew04mwhu
-      formula: '1'
-      target: conSkills
-      type: untyped
-    - _id: baxyzkor
-      formula: '1'
-      target: conChecks
-      type: untyped
-    - _id: jeycf5xf
-      formula: '@attributes.hd.total'
-      target: mhp
-      type: untyped
-    - _id: fn9dobfz
-      formula: '-1'
-      target: ref
-      type: untyped
-    - _id: u6kh3x95
-      formula: '-1'
-      target: dexChecks
-      type: untyped
-    - _id: 7mglwesu
+    7mglwesu:
+      _id: 7mglwesu
       formula: '-1'
       target: dexSkills
       type: untyped
-    - _id: 93g6kfdr
+    93g6kfdr:
+      _id: 93g6kfdr
       formula: '-2'
       target: chaSkills
       type: untyped
-    - _id: 4vm7db9q
-      formula: '-2'
-      target: chaChecks
+    baxyzkor:
+      _id: baxyzkor
+      formula: '1'
+      target: conChecks
+      type: untyped
+    byzb7fr2:
+      _id: byzb7fr2
+      formula: '1'
+      target: strChecks
+      type: untyped
+    ew04mwhu:
+      _id: ew04mwhu
+      formula: '1'
+      target: conSkills
+      type: untyped
+    fn9dobfz:
+      _id: fn9dobfz
+      formula: '-1'
+      target: ref
+      type: untyped
+    ftc0u059:
+      _id: ftc0u059
+      formula: '1'
+      target: strSkills
+      type: untyped
+    it4gmv1b:
+      _id: it4gmv1b
+      formula: '1'
+      target: fort
+      type: untyped
+    jeycf5xf:
+      _id: jeycf5xf
+      formula: '@attributes.hd.total'
+      target: mhp
+      type: untyped
+    jli7dqys:
+      _id: jli7dqys
+      formula: '1'
+      target: wdamage
+      type: untyped
+    u6kh3x95:
+      _id: u6kh3x95
+      formula: '-1'
+      target: dexChecks
+      type: untyped
+    vlvqugco:
+      _id: vlvqugco
+      formula: '1'
+      target: mattack
       type: untyped
   crOffset: '1'
   description:

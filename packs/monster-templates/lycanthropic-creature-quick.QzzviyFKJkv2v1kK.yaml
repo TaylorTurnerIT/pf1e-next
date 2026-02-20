@@ -6,53 +6,65 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Lycanthropic Creature (Quick)
 system:
   changes:
-    - _id: ff2iph0h
-      formula: '1'
-      target: nac
-      type: untyped
-    - _id: xejnvwr9
-      formula: '@attributes.hd.total'
-      target: mhp
-      type: untyped
-    - _id: lem4ujkc
-      formula: '1'
-      target: mattack
-      type: untyped
-    - _id: fid7lp4h
-      formula: '1'
-      target: wdamage
-      type: untyped
-    - _id: 6smdiwgx
-      formula: '1'
-      target: strSkills
-      type: untyped
-    - _id: zsliwlol
-      formula: '1'
-      target: strChecks
-      type: untyped
-    - _id: ed1ipgnj
-      formula: '1'
-      target: ref
-      type: untyped
-    - _id: c7o9ufy3
-      formula: '1'
-      target: dexSkills
-      type: untyped
-    - _id: 0o51brjf
+    0o51brjf:
+      _id: 0o51brjf
       formula: '1'
       target: dexChecks
       type: untyped
-    - _id: iru11ya8
+    6smdiwgx:
+      _id: 6smdiwgx
+      formula: '1'
+      target: strSkills
+      type: untyped
+    c7o9ufy3:
+      _id: c7o9ufy3
+      formula: '1'
+      target: dexSkills
+      type: untyped
+    ed1ipgnj:
+      _id: ed1ipgnj
+      formula: '1'
+      target: ref
+      type: untyped
+    ff2iph0h:
+      _id: ff2iph0h
+      formula: '1'
+      target: nac
+      type: untyped
+    fid7lp4h:
+      _id: fid7lp4h
+      formula: '1'
+      target: wdamage
+      type: untyped
+    iru11ya8:
+      _id: iru11ya8
       formula: '1'
       target: fort
       type: untyped
-    - _id: mrig4oc2
+    lem4ujkc:
+      _id: lem4ujkc
+      formula: '1'
+      target: mattack
+      type: untyped
+    mrig4oc2:
+      _id: mrig4oc2
       formula: '1'
       target: conSkills
       type: untyped
-    - _id: qfmmqwc2
+    qfmmqwc2:
+      _id: qfmmqwc2
       formula: '1'
       target: conChecks
+      type: untyped
+    xejnvwr9:
+      _id: xejnvwr9
+      formula: '@attributes.hd.total'
+      target: mhp
+      type: untyped
+    zsliwlol:
+      _id: zsliwlol
+      formula: '1'
+      target: strChecks
       type: untyped
   crOffset: '1'
   description:

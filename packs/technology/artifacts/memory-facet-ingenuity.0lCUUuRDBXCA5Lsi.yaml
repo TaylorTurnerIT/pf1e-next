@@ -29,13 +29,15 @@ system:
         value: One robot (including itself)
   artifact: true
   changes:
-    - _id: oIbAWbb8
-      formula: '4'
-      target: skill.dev
-      type: untyped
-    - _id: 0NBMr3RL
+    0NBMr3RL:
+      _id: 0NBMr3RL
       formula: '2'
       target: bonusFeats
+      type: untyped
+    oIbAWbb8:
+      _id: oIbAWbb8
+      formula: '4'
+      target: skill.dev
       type: untyped
   description:
     unidentified: >-

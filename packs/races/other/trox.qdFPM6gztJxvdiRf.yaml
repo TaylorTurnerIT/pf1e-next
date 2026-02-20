@@ -7,21 +7,25 @@ img: systems/pf1/icons/races/creature-types/vermin.png
 name: Trox
 system:
   changes:
-    - _id: lr6ahzt8
+    e0i6vpa7:
+      _id: e0i6vpa7
+      formula: '-2'
+      target: cha
+      type: racial
+    lr6ahzt8:
+      _id: lr6ahzt8
       formula: '6'
       target: str
       type: racial
-    - _id: z4gpn0ep
-      formula: '-2'
-      target: int
-      type: racial
-    - _id: qpg75hsy
+    qpg75hsy:
+      _id: qpg75hsy
       formula: '-2'
       target: wis
       type: racial
-    - _id: e0i6vpa7
+    z4gpn0ep:
+      _id: z4gpn0ep
       formula: '-2'
-      target: cha
+      target: int
       type: racial
   creatureTypes:
     - monstrousHumanoid

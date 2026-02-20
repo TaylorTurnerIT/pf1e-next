@@ -15,7 +15,8 @@ system:
   aura:
     school: trs
   changes:
-    - _id: fwwh07nv
+    fwwh07nv:
+      _id: fwwh07nv
       formula: '4'
       target: nac
       type: enh

@@ -10,7 +10,8 @@ system:
     classes:
       - Vigilante
   changes:
-    - _id: an4f9gvm
+    an4f9gvm:
+      _id: an4f9gvm
       formula: 10 + if(gte(@class.unlevel, 10), 10)
       target: landSpeed
       type: base

@@ -11,21 +11,25 @@ system:
     type: relative
     value: e
   changes:
-    - _id: gtrb22ud
-      formula: '4'
-      target: nac
-      type: untyped
-    - _id: vm1h6lvj
+    007j3qus:
+      _id: 007j3qus
       formula: '2'
-      target: dex
+      target: con
       type: untyped
-    - _id: 431sgdiq
+    431sgdiq:
+      _id: 431sgdiq
       formula: '2'
       target: str
       type: untyped
-    - _id: 007j3qus
+    gtrb22ud:
+      _id: gtrb22ud
+      formula: '4'
+      target: nac
+      type: untyped
+    vm1h6lvj:
+      _id: vm1h6lvj
       formula: '2'
-      target: con
+      target: dex
       type: untyped
   contextNotes:
     EcVRC1w1NznFKkEB:

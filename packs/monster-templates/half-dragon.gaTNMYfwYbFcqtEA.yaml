@@ -7,31 +7,37 @@ name: Half-Dragon
 system:
   acquired: true
   changes:
-    - _id: 3zdmu6az
+    3zdmu6az:
+      _id: 3zdmu6az
       formula: '4'
       target: nac
       type: untyped
-    - _id: eckx7sqx
-      formula: '8'
-      target: str
-      type: untyped
-    - _id: 4t0orxs2
-      formula: '6'
-      target: con
-      type: untyped
-    - _id: 4aa9e5uo
+    4aa9e5uo:
+      _id: 4aa9e5uo
       formula: '2'
       target: int
       type: untyped
-    - _id: fw934yx3
-      formula: '2'
-      target: cha
+    4t0orxs2:
+      _id: 4t0orxs2
+      formula: '6'
+      target: con
       type: untyped
-    - _id: D3xFDTbT
+    D3xFDTbT:
+      _id: D3xFDTbT
       formula: max(@attributes.speed.fly.total, 2 * @attributes.speed.land.total)
       operator: set
       target: flySpeed
       type: base
+    eckx7sqx:
+      _id: eckx7sqx
+      formula: '8'
+      target: str
+      type: untyped
+    fw934yx3:
+      _id: fw934yx3
+      formula: '2'
+      target: cha
+      type: untyped
   ci:
     - paralyze
     - sleep

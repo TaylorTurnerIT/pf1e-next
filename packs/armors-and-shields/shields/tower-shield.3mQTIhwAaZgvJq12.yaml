@@ -29,7 +29,8 @@ system:
         value: wood
     value: 4
   changes:
-    - _id: 16dXxr9a
+    16dXxr9a:
+      _id: 16dXxr9a
       formula: '-2'
       target: attack
       type: untyped

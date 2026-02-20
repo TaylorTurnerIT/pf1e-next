@@ -11,43 +11,52 @@ system:
     type: relative
     value: e
   changes:
-    - _id: jdt8zqbm
-      formula: '1'
-      target: nac
-      type: untyped
-    - _id: trn2ojtg
-      formula: '4'
-      target: str
-      type: untyped
-    - _id: v5su9w3y
-      formula: '4'
-      target: dex
-      type: untyped
-    - _id: 42e071nn
-      formula: '4'
-      target: con
-      type: untyped
-    - _id: z5npp1p8
-      formula: '2'
-      target: int
-      type: untyped
-    - _id: z72ij8j0
-      formula: '2'
-      target: wis
-      type: untyped
-    - _id: w6hnz6pc
-      formula: '2'
-      target: cha
-      type: untyped
-    - _id: QCxlXkvm
-      formula: min(35, @details.cr.total + 11)
-      target: spellResist
-      type: untyped
-    - _id: 1XGcn4b4
+    1XGcn4b4:
+      _id: 1XGcn4b4
       formula: max(@attributes.speed.fly.total, 2 * @attributes.speed.land.total)
       operator: set
       target: flySpeed
       type: base
+    42e071nn:
+      _id: 42e071nn
+      formula: '4'
+      target: con
+      type: untyped
+    QCxlXkvm:
+      _id: QCxlXkvm
+      formula: min(35, @details.cr.total + 11)
+      target: spellResist
+      type: untyped
+    jdt8zqbm:
+      _id: jdt8zqbm
+      formula: '1'
+      target: nac
+      type: untyped
+    trn2ojtg:
+      _id: trn2ojtg
+      formula: '4'
+      target: str
+      type: untyped
+    v5su9w3y:
+      _id: v5su9w3y
+      formula: '4'
+      target: dex
+      type: untyped
+    w6hnz6pc:
+      _id: w6hnz6pc
+      formula: '2'
+      target: cha
+      type: untyped
+    z5npp1p8:
+      _id: z5npp1p8
+      formula: '2'
+      target: int
+      type: untyped
+    z72ij8j0:
+      _id: z72ij8j0
+      formula: '2'
+      target: wis
+      type: untyped
   crOffset: clamp(ceil(@attributes.hd.total / 5), 1, 3)
   creatureSubtypes:
     - native

@@ -10,7 +10,8 @@ system:
     classes:
       - Alchemist
   changes:
-    - _id: hp1k2tl2
+    hp1k2tl2:
+      _id: hp1k2tl2
       formula: '1'
       target: bonusFeats
       type: untyped

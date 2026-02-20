@@ -7,15 +7,18 @@ img: systems/pf1/icons/races/ifrit.png
 name: Ifrit
 system:
   changes:
-    - _id: 9l4phmmv
-      formula: '2'
-      target: dex
-      type: racial
-    - _id: 7hswtdvs
+    7hswtdvs:
+      _id: 7hswtdvs
       formula: '2'
       target: cha
       type: racial
-    - _id: hfsgvbna
+    9l4phmmv:
+      _id: 9l4phmmv
+      formula: '2'
+      target: dex
+      type: racial
+    hfsgvbna:
+      _id: hfsgvbna
       formula: '-2'
       target: wis
       type: racial

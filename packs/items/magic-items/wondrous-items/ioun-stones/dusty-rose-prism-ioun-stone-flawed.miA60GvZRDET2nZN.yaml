@@ -9,11 +9,13 @@ system:
   aura:
     school: misc
   changes:
-    - _id: Bade6R60
+    Bade6R60:
+      _id: Bade6R60
       formula: '1'
       target: ac
       type: insight
-    - _id: Ci8Ypo9L
+    Ci8Ypo9L:
+      _id: Ci8Ypo9L
       formula: '-2'
       target: str
       type: untyped

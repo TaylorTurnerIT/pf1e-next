@@ -7,19 +7,23 @@ img: systems/pf1/icons/skills/yellow_13.jpg
 name: Prayer (Positive)
 system:
   changes:
-    - _id: o2dkmdkf
-      formula: '1'
-      target: attack
-      type: luck
-    - _id: 6kp0tugu
-      formula: '1'
-      target: wdamage
-      type: luck
-    - _id: 3cxhoj07
+    3cxhoj07:
+      _id: 3cxhoj07
       formula: '1'
       target: allSavingThrows
       type: luck
-    - _id: v4txq9o0
+    6kp0tugu:
+      _id: 6kp0tugu
+      formula: '1'
+      target: wdamage
+      type: luck
+    o2dkmdkf:
+      _id: o2dkmdkf
+      formula: '1'
+      target: attack
+      type: luck
+    v4txq9o0:
+      _id: v4txq9o0
       formula: '1'
       target: skills
       type: luck

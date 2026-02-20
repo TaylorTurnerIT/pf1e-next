@@ -10,35 +10,42 @@ system:
     - noAblScore.str
     - noAblScore.con
   changes:
-    - _id: 0wwuebw6
+    0wwuebw6:
+      _id: 0wwuebw6
       formula: '@abilities.cha.mod'
       target: ac
       type: deflection
-    - _id: njfnkfir
-      formula: '-max(0, @ac.natural.total)'
-      target: nac
-      type: untyped
-    - _id: 7919odge
+    7919odge:
+      _id: 7919odge
       formula: '30'
       operator: set
       target: flySpeed
       type: base
-    - _id: im5ym2hw
-      formula: '4'
-      target: cha
-      type: untyped
-    - _id: hQmBGFTl
+    Tbu6aTiC:
+      _id: Tbu6aTiC
+      formula: '8'
+      target: skill.ste
+      type: racial
+    hQmBGFTl:
+      _id: hQmBGFTl
       formula: '0'
       operator: set
       target: landSpeed
       type: untypedPerm
-    - _id: pt7io8qj
+    im5ym2hw:
+      _id: im5ym2hw
+      formula: '4'
+      target: cha
+      type: untyped
+    njfnkfir:
+      _id: njfnkfir
+      formula: '-max(0, @ac.natural.total)'
+      target: nac
+      type: untyped
+    pt7io8qj:
+      _id: pt7io8qj
       formula: '8'
       target: skill.per
-      type: racial
-    - _id: Tbu6aTiC
-      formula: '8'
-      target: skill.ste
       type: racial
   classSkills:
     - clm

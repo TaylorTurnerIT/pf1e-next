@@ -7,21 +7,25 @@ img: icons/equipment/neck/necklace-shells-blue.webp
 name: Aquatic Elf
 system:
   changes:
-    - _id: c1boys82
+    c1boys82:
+      _id: c1boys82
       formula: '2'
       target: dex
       type: racial
-    - _id: obj2d77u
-      formula: '2'
-      target: int
-      type: racial
-    - _id: nhqdpe71
+    nhqdpe71:
+      _id: nhqdpe71
       formula: '-2'
       target: con
       type: racial
-    - _id: o7kdiuy3
+    o7kdiuy3:
+      _id: o7kdiuy3
       formula: '2'
       target: skill.per
+      type: racial
+    obj2d77u:
+      _id: obj2d77u
+      formula: '2'
+      target: int
       type: racial
   classSkills:
     - swm

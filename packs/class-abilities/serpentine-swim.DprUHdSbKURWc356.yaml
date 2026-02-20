@@ -10,7 +10,8 @@ system:
     classes:
       - Bloodrager
   changes:
-    - _id: omd2o8ui
+    omd2o8ui:
+      _id: omd2o8ui
       formula: '@attributes.speed.land.base'
       target: swimSpeed
       type: base

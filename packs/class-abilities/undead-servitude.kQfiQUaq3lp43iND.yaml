@@ -30,7 +30,8 @@ system:
     classes:
       - Oracle
   changes:
-    - _id: 0ZBZ79Qi
+    0ZBZ79Qi:
+      _id: 0ZBZ79Qi
       formula: '1'
       target: bonusFeats
       type: untyped

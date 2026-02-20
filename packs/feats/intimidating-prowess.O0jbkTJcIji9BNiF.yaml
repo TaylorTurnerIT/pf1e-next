@@ -6,7 +6,8 @@ img: systems/pf1/icons/feats/intimidating-prowess.jpg
 name: Intimidating Prowess
 system:
   changes:
-    - _id: zy5pz0i8
+    zy5pz0i8:
+      _id: zy5pz0i8
       formula: max(0, @abilities.str.mod)
       target: skill.int
       type: untyped

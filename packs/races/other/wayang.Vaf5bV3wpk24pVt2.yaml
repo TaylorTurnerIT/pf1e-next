@@ -7,25 +7,30 @@ img: icons/creatures/magical/spirit-poison-smoke-green.webp
 name: Wayang
 system:
   changes:
-    - _id: vuwuhqxe
+    a3l1q806:
+      _id: a3l1q806
       formula: '2'
-      target: dex
+      target: skill.ste
       type: racial
-    - _id: dnn8w6nf
+    dnn8w6nf:
+      _id: dnn8w6nf
       formula: '2'
       target: int
       type: racial
-    - _id: iuiqf09s
+    iuiqf09s:
+      _id: iuiqf09s
       formula: '-2'
       target: wis
       type: racial
-    - _id: kz22ktho
+    kz22ktho:
+      _id: kz22ktho
       formula: '2'
       target: skill.per
       type: racial
-    - _id: a3l1q806
+    vuwuhqxe:
+      _id: vuwuhqxe
       formula: '2'
-      target: skill.ste
+      target: dex
       type: racial
   contextNotes:
     9WMh8TUpE5WBiIDb:

@@ -10,7 +10,8 @@ system:
     classes:
       - Bloodrager
   changes:
-    - _id: 8v3tb846
+    8v3tb846:
+      _id: 8v3tb846
       formula: 1 + if(gte(@class.unlevel, 8), 1) + if(gte(@class.unlevel, 20), 1)
       target: nac
       type: untyped

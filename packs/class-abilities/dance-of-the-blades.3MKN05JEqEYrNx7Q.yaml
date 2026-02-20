@@ -10,7 +10,8 @@ system:
     classes:
       - Oracle
   changes:
-    - _id: ldm02u6w
+    ldm02u6w:
+      _id: ldm02u6w
       formula: '10'
       target: landSpeed
       type: base

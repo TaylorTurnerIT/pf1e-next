@@ -11,7 +11,8 @@ system:
       - Cleric
       - Inquisitor
   changes:
-    - _id: Xfemd4bd
+    Xfemd4bd:
+      _id: Xfemd4bd
       formula: '1'
       target: bonusFeats
       type: untyped

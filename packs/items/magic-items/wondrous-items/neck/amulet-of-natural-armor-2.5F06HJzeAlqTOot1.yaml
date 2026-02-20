@@ -15,7 +15,8 @@ system:
   aura:
     school: trs
   changes:
-    - _id: 67f5zuni
+    67f5zuni:
+      _id: 67f5zuni
       formula: '2'
       target: nac
       type: enh

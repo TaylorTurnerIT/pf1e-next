@@ -10,7 +10,8 @@ system:
     classes:
       - Vigilante
   changes:
-    - _id: gei58eqa
+    gei58eqa:
+      _id: gei58eqa
       formula: '@abilities.str.mod'
       target: skill.acr
       type: untyped

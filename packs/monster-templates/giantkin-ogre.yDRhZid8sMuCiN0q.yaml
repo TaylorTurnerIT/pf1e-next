@@ -6,19 +6,23 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Giantkin Ogre
 system:
   changes:
-    - _id: kqn0quhx
-      formula: '10'
-      target: mhp
-      type: untyped
-    - _id: 8v9djafz
+    8v9djafz:
+      _id: 8v9djafz
       formula: '1'
       target: allSavingThrows
       type: untyped
-    - _id: t19udrpk
+    kqn0quhx:
+      _id: kqn0quhx
+      formula: '10'
+      target: mhp
+      type: untyped
+    t19udrpk:
+      _id: t19udrpk
       formula: '4'
       target: str
       type: untyped
-    - _id: yi9fni6e
+    yi9fni6e:
+      _id: yi9fni6e
       formula: '4'
       target: con
       type: untyped

@@ -7,7 +7,8 @@ img: icons/magic/nature/hand-weapon-wood-bark-brown.webp
 name: Barkskin
 system:
   changes:
-    - _id: zjfo24qt
+    zjfo24qt:
+      _id: zjfo24qt
       formula: clamp(2 + floor((@item.level - 3) / 3), 2, 5)
       target: nac
       type: enh

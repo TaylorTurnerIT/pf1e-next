@@ -9,7 +9,8 @@ system:
     classes:
       - Brawler
   changes:
-    - _id: 6b0hdj9l
+    6b0hdj9l:
+      _id: 6b0hdj9l
       formula: floor((@class.unlevel + 1) / 3)
       target: bonusFeats
       type: untyped

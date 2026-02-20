@@ -7,15 +7,18 @@ img: systems/pf1/icons/skills/blood_07.jpg
 name: Kuru
 system:
   changes:
-    - _id: 5g2ovpcs
-      formula: '2'
-      target: dex
-      type: racial
-    - _id: 52dwm5y0
+    52dwm5y0:
+      _id: 52dwm5y0
       formula: '2'
       target: con
       type: racial
-    - _id: krmfxonq
+    5g2ovpcs:
+      _id: 5g2ovpcs
+      formula: '2'
+      target: dex
+      type: racial
+    krmfxonq:
+      _id: krmfxonq
       formula: '-2'
       target: int
       type: racial

@@ -6,7 +6,8 @@ img: systems/pf1/icons/feats/defensive-combat-training.jpg
 name: Defensive Combat Training
 system:
   changes:
-    - _id: jbhziqyk
+    jbhziqyk:
+      _id: jbhziqyk
       formula: '@attributes.hd.total - @attributes.bab.total'
       target: cmd
       type: untyped

@@ -11,7 +11,8 @@ system:
       - Cleric
       - Inquisitor
   changes:
-    - _id: l86cr80r
+    l86cr80r:
+      _id: l86cr80r
       formula: '10'
       target: landSpeed
       type: base

@@ -7,19 +7,23 @@ name: Mutant
 system:
   acquired: true
   changes:
-    - _id: 596pdv81
-      formula: '4'
-      target: str
-      type: untyped
-    - _id: f2760g6m
-      formula: '4'
-      target: str
-      type: untyped
-    - _id: u0rlwpzv
+    1WPlB6IV:
+      _id: 1WPlB6IV
       formula: '-2'
       target: str
       type: untyped
-    - _id: 1WPlB6IV
+    596pdv81:
+      _id: 596pdv81
+      formula: '4'
+      target: str
+      type: untyped
+    f2760g6m:
+      _id: f2760g6m
+      formula: '4'
+      target: str
+      type: untyped
+    u0rlwpzv:
+      _id: u0rlwpzv
       formula: '-2'
       target: str
       type: untyped

@@ -9,7 +9,8 @@ system:
     classes:
       - Magus
   changes:
-    - _id: mb8lkj30
+    mb8lkj30:
+      _id: mb8lkj30
       formula: floor((@class.unlevel + 1) / 6)
       target: bonusFeats
       type: untyped

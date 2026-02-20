@@ -7,29 +7,35 @@ img: systems/pf1/icons/races/tengu.png
 name: Tengu
 system:
   changes:
-    - _id: i834vuey
-      formula: '2'
-      target: dex
+    93w1k7bi:
+      _id: 93w1k7bi
+      formula: '4'
+      target: skill.lin
       type: racial
-    - _id: ktyd4wix
-      formula: '2'
-      target: wis
-      type: racial
-    - _id: uvbcegzy
-      formula: '-2'
-      target: con
-      type: racial
-    - _id: f1djrvlm
+    f1djrvlm:
+      _id: f1djrvlm
       formula: '2'
       target: skill.per
       type: racial
-    - _id: gkm4n4er
+    gkm4n4er:
+      _id: gkm4n4er
       formula: '2'
       target: skill.ste
       type: racial
-    - _id: 93w1k7bi
-      formula: '4'
-      target: skill.lin
+    i834vuey:
+      _id: i834vuey
+      formula: '2'
+      target: dex
+      type: racial
+    ktyd4wix:
+      _id: ktyd4wix
+      formula: '2'
+      target: wis
+      type: racial
+    uvbcegzy:
+      _id: uvbcegzy
+      formula: '-2'
+      target: con
       type: racial
   creatureSubtypes:
     - Tengu

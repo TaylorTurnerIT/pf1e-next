@@ -7,22 +7,26 @@ img: systems/pf1/icons/items/weapons/trident.PNG
 name: Triton
 system:
   changes:
-    - _id: e2jjebq2
+    e2jjebq2:
+      _id: e2jjebq2
       formula: '2'
       target: str
       type: racial
-    - _id: js6rkdss
+    js6rkdss:
+      _id: js6rkdss
       formula: '2'
       target: cha
       type: racial
-    - _id: un15z00u
-      formula: '-2'
-      target: dex
-      type: racial
-    - _id: sw5ujxwc
+    sw5ujxwc:
+      _id: sw5ujxwc
       formula: '2'
       target: nac
       type: base
+    un15z00u:
+      _id: un15z00u
+      formula: '-2'
+      target: dex
+      type: racial
   classSkills:
     - swm
   creatureSubtypes:

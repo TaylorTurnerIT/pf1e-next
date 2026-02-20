@@ -10,7 +10,8 @@ system:
     classes:
       - Oracle
   changes:
-    - _id: z5ttwk4b
+    z5ttwk4b:
+      _id: z5ttwk4b
       formula: 1 + floor(@class.unlevel / 5)
       target: mattack
       type: competence

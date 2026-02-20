@@ -7,15 +7,18 @@ img: icons/creatures/eyes/human-single-blue.webp
 name: Gillman
 system:
   changes:
-    - _id: l0qh7gl4
-      formula: '2'
-      target: con
-      type: racial
-    - _id: f5kmyj91
+    f5kmyj91:
+      _id: f5kmyj91
       formula: '2'
       target: cha
       type: racial
-    - _id: ued8aqhf
+    l0qh7gl4:
+      _id: l0qh7gl4
+      formula: '2'
+      target: con
+      type: racial
+    ued8aqhf:
+      _id: ued8aqhf
       formula: '-2'
       target: wis
       type: racial

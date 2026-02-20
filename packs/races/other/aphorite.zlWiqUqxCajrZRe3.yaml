@@ -7,17 +7,20 @@ img: systems/pf1/icons/races/aphorite.png
 name: Aphorite
 system:
   changes:
-    - _id: wukla7bt
-      formula: '2'
-      target: str
+    4h10gpqi:
+      _id: 4h10gpqi
+      formula: '-2'
+      target: dex
       type: racial
-    - _id: lslo5vb9
+    lslo5vb9:
+      _id: lslo5vb9
       formula: '2'
       target: int
       type: racial
-    - _id: 4h10gpqi
-      formula: '-2'
-      target: dex
+    wukla7bt:
+      _id: wukla7bt
+      formula: '2'
+      target: str
       type: racial
   contextNotes:
     hzHf9L1mxGXf4VqU:

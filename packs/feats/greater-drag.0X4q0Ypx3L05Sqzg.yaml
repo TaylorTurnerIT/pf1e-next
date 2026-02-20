@@ -6,7 +6,8 @@ img: icons/equipment/hand/gauntlet-simple-leather-brown-gold.webp
 name: Greater Drag
 system:
   changes:
-    - _id: BsltFlPV
+    BsltFlPV:
+      _id: BsltFlPV
       formula: '2'
       target: cmb.drag
       type: untyped

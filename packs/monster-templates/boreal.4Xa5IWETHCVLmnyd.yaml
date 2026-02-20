@@ -6,13 +6,15 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Boreal
 system:
   changes:
-    - _id: jplvzzyo
-      formula: '2'
-      target: str
-      type: untyped
-    - _id: dh3x105i
+    dh3x105i:
+      _id: dh3x105i
       formula: '2'
       target: con
+      type: untyped
+    jplvzzyo:
+      _id: jplvzzyo
+      formula: '2'
+      target: str
       type: untyped
   crOffset: '1'
   description:

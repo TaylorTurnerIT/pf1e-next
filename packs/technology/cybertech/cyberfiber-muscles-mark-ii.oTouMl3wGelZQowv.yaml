@@ -7,7 +7,8 @@ img: icons/commodities/tech/smoke-bomb-red-yellow.webp
 name: Cyberfiber Muscles (Mark II)
 system:
   changes:
-    - _id: xrQokSMx
+    xrQokSMx:
+      _id: xrQokSMx
       formula: '4'
       target: str
       type: enh

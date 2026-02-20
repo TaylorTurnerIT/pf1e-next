@@ -6,45 +6,55 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Vetala
 system:
   changes:
-    - _id: ryx4azfx
-      formula: '4'
-      target: nac
-      type: untyped
-    - _id: lelf5bcx
-      formula: '4'
-      target: str
-      type: untyped
-    - _id: o8v4a3as
-      formula: '2'
-      target: dex
-      type: untyped
-    - _id: rxcx5g5j
-      formula: '4'
-      target: int
-      type: untyped
-    - _id: 0a3e1dxm
+    0a3e1dxm:
+      _id: 0a3e1dxm
       formula: '2'
       target: wis
       type: untyped
-    - _id: 1bthuyfk
+    1bthuyfk:
+      _id: 1bthuyfk
       formula: '6'
       target: cha
       type: untyped
-    - _id: zg7kv447
-      formula: '8'
-      target: skill.dis
-      type: racial
-    - _id: zf46vvgt
-      formula: '8'
-      target: skill.per
-      type: racial
-    - _id: odyg9nb8
+    lelf5bcx:
+      _id: lelf5bcx
+      formula: '4'
+      target: str
+      type: untyped
+    o8v4a3as:
+      _id: o8v4a3as
+      formula: '2'
+      target: dex
+      type: untyped
+    odyg9nb8:
+      _id: odyg9nb8
       formula: '8'
       target: skill.sen
       type: racial
-    - _id: s33soamx
+    rxcx5g5j:
+      _id: rxcx5g5j
+      formula: '4'
+      target: int
+      type: untyped
+    ryx4azfx:
+      _id: ryx4azfx
+      formula: '4'
+      target: nac
+      type: untyped
+    s33soamx:
+      _id: s33soamx
       formula: '8'
       target: skill.ste
+      type: racial
+    zf46vvgt:
+      _id: zf46vvgt
+      formula: '8'
+      target: skill.per
+      type: racial
+    zg7kv447:
+      _id: zg7kv447
+      formula: '8'
+      target: skill.dis
       type: racial
   crOffset: '2'
   description:

@@ -11,7 +11,8 @@ system:
       - Cavalier
       - Samurai
   changes:
-    - _id: QPE2Xq1K
+    QPE2Xq1K:
+      _id: QPE2Xq1K
       formula: '1'
       target: bonusFeats
       type: untyped

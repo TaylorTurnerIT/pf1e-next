@@ -6,29 +6,35 @@ img: icons/magic/time/hourglass-tilted-gray.webp
 name: Middle Age (Age Category)
 system:
   changes:
-    - _id: ngi43p28
-      formula: '-1'
-      target: str
-      type: untypedPerm
-    - _id: kndqvezz
-      formula: '-1'
-      target: dex
-      type: untypedPerm
-    - _id: 1ose1les
+    1ose1les:
+      _id: 1ose1les
       formula: '-1'
       target: con
       type: untypedPerm
-    - _id: 70k8rdw0
+    70k8rdw0:
+      _id: 70k8rdw0
       formula: '1'
       target: int
       type: untypedPerm
-    - _id: 81zqir3h
+    81zqir3h:
+      _id: 81zqir3h
       formula: '1'
       target: wis
       type: untypedPerm
-    - _id: c8y6ubiw
+    c8y6ubiw:
+      _id: c8y6ubiw
       formula: '1'
       target: cha
+      type: untypedPerm
+    kndqvezz:
+      _id: kndqvezz
+      formula: '-1'
+      target: dex
+      type: untypedPerm
+    ngi43p28:
+      _id: ngi43p28
+      formula: '-1'
+      target: str
       type: untypedPerm
   description:
     value: >-

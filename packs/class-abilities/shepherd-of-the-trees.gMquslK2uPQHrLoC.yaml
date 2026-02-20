@@ -10,7 +10,8 @@ system:
     classes:
       - Sorcerer
   changes:
-    - _id: a3p09qsk
+    a3p09qsk:
+      _id: a3p09qsk
       formula: '4'
       target: nac
       type: base

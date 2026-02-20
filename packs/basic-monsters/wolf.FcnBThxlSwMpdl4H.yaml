@@ -102,7 +102,8 @@ items:
     name: Skill Focus (Perception)
     system:
       changes:
-        - _id: vIGW8638
+        vIGW8638:
+          _id: vIGW8638
           formula: 3 + if(lt(@skills.per.rank, 10), 3)
           target: skill.per
           type: untyped
@@ -216,7 +217,8 @@ items:
     system:
       abilityType: ex
       changes:
-        - _id: QN6VsFWT
+        QN6VsFWT:
+          _id: QN6VsFWT
           formula: '30'
           operator: set
           target: sensesc

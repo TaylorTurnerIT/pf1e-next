@@ -6,7 +6,8 @@ img: icons/magic/time/arrows-circling-pink.webp
 name: Improved Reposition
 system:
   changes:
-    - _id: IFRp74gT
+    IFRp74gT:
+      _id: IFRp74gT
       formula: '2'
       target: cmb.reposition
       type: untyped

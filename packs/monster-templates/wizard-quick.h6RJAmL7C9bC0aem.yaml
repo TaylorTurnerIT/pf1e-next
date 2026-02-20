@@ -7,13 +7,15 @@ name: Wizard (Quick)
 system:
   acquired: true
   changes:
-    - _id: ueQXiWO0
-      formula: '2'
-      target: intChecks
-      type: untyped
-    - _id: GQzmHPet
+    GQzmHPet:
+      _id: GQzmHPet
       formula: '2'
       target: intSkills
+      type: untyped
+    ueQXiWO0:
+      _id: ueQXiWO0
+      formula: '2'
+      target: intChecks
       type: untyped
   crOffset: >-
     1 + if(gt(@attributes.hd.total, 6), 1) + if(gte(@attributes.hd.total, 13),

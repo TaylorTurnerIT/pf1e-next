@@ -23,7 +23,8 @@ system:
     classes:
       - Oracle
   changes:
-    - _id: KpwLQgan
+    KpwLQgan:
+      _id: KpwLQgan
       formula: '30'
       operator: set
       target: sensels

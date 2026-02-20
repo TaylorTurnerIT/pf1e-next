@@ -7,13 +7,15 @@ name: Sorcerer (Quick)
 system:
   acquired: true
   changes:
-    - _id: dUO3Y6cR
-      formula: '2'
-      target: chaChecks
-      type: untyped
-    - _id: UznnCFte
+    UznnCFte:
+      _id: UznnCFte
       formula: '2'
       target: chaSkills
+      type: untyped
+    dUO3Y6cR:
+      _id: dUO3Y6cR
+      formula: '2'
+      target: chaChecks
       type: untyped
   crOffset: >-
     1 + if(gt(@attributes.hd.total, 7), 1) + if(gte(@attributes.hd.total, 14),

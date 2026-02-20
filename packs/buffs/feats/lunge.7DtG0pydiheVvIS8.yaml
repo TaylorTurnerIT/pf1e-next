@@ -7,7 +7,8 @@ img: systems/pf1/icons/feats/lunge.jpg
 name: Lunge
 system:
   changes:
-    - _id: 2jkriajk
+    2jkriajk:
+      _id: 2jkriajk
       formula: '-2'
       target: ac
       type: untyped

@@ -9,7 +9,8 @@ system:
     classes:
       - Oracle
   changes:
-    - _id: 8jrMxVNr
+    8jrMxVNr:
+      _id: 8jrMxVNr
       formula: 1 + floor((@class.level + 1) / 7)
       target: bonusFeats
       type: untyped

@@ -7,25 +7,30 @@ img: systems/pf1/icons/races/tiefling.png
 name: Tiefling
 system:
   changes:
-    - _id: jnalf5sb
-      formula: '2'
-      target: dex
-      type: racial
-    - _id: wjh57q1a
-      formula: '2'
-      target: int
-      type: racial
-    - _id: q1m8b4sr
-      formula: '-2'
-      target: cha
-      type: racial
-    - _id: 9end19my
+    9end19my:
+      _id: 9end19my
       formula: '2'
       target: skill.blf
       type: racial
-    - _id: ulr4homw
+    jnalf5sb:
+      _id: jnalf5sb
+      formula: '2'
+      target: dex
+      type: racial
+    q1m8b4sr:
+      _id: q1m8b4sr
+      formula: '-2'
+      target: cha
+      type: racial
+    ulr4homw:
+      _id: ulr4homw
       formula: '2'
       target: skill.ste
+      type: racial
+    wjh57q1a:
+      _id: wjh57q1a
+      formula: '2'
+      target: int
       type: racial
   creatureSubtypes:
     - native

@@ -6,14 +6,16 @@ img: icons/svg/combat.svg
 name: Fighting Defensively
 system:
   changes:
-    - _id: zmpj4gpd
-      formula: if(gte(@skills.acr.rank, 3), 1) + 2
-      target: ac
-      type: dodge
-    - _id: osyl628w
+    osyl628w:
+      _id: osyl628w
       formula: '-4'
       target: attack
       type: untyped
+    zmpj4gpd:
+      _id: zmpj4gpd
+      formula: if(gte(@skills.acr.rank, 3), 1) + 2
+      target: ac
+      type: dodge
   description:
     value: >-
       <p>You can choose to fight defensively when attacking. If you do so, you

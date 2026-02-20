@@ -6,7 +6,8 @@ img: systems/pf1/icons/feats/iron-will.jpg
 name: Iron Will
 system:
   changes:
-    - _id: vafl2kz4
+    vafl2kz4:
+      _id: vafl2kz4
       formula: '2'
       target: will
       type: untyped

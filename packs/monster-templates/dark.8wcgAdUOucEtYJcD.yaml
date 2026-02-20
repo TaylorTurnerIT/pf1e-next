@@ -7,7 +7,8 @@ name: Dark
 system:
   acquired: true
   changes:
-    - _id: Q2iEp3ny
+    Q2iEp3ny:
+      _id: Q2iEp3ny
       formula: '@details.cr.total + 5'
       target: spellResist
       type: untyped

@@ -52,7 +52,8 @@ system:
       - Witch
       - Shaman
   changes:
-    - _id: 3tAIY0re
+    3tAIY0re:
+      _id: 3tAIY0re
       formula: '4'
       target: skill.swm
       type: racial

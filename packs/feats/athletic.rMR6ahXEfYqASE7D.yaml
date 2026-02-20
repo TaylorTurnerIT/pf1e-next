@@ -6,11 +6,13 @@ img: systems/pf1/icons/feats/athletic.jpg
 name: Athletic
 system:
   changes:
-    - _id: 7x539gvc
+    7x539gvc:
+      _id: 7x539gvc
       formula: 2 + if(gte(@skills.clm.rank, 10), 2)
       target: skill.clm
       type: untyped
-    - _id: zgst782n
+    zgst782n:
+      _id: zgst782n
       formula: 2 + if(gte(@skills.swm.rank, 10), 2)
       target: skill.swm
       type: untyped

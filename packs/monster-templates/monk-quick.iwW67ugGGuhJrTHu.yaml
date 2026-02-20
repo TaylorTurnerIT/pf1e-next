@@ -7,37 +7,45 @@ name: Monk (Quick)
 system:
   acquired: true
   changes:
-    - _id: 8fj9n2j7
-      formula: '2'
-      target: ref
-      type: untyped
-    - _id: 0qe32r4m
+    0qe32r4m:
+      _id: 0qe32r4m
       formula: '2'
       target: dexSkills
       type: untyped
-    - _id: 8g3rbj23
+    8fj9n2j7:
+      _id: 8fj9n2j7
+      formula: '2'
+      target: ref
+      type: untyped
+    8g3rbj23:
+      _id: 8g3rbj23
       formula: '2'
       target: dexChecks
       type: untyped
-    - _id: s2yfxy8a
-      formula: '2'
-      target: will
-      type: untyped
-    - _id: 9mx4up64
+    9mx4up64:
+      _id: 9mx4up64
       formula: '2'
       target: wisChecks
       type: untyped
-    - _id: sy7ghh5b
-      formula: '2'
-      target: wisSkills
-      type: untyped
-    - _id: fczg3axr
+    fczg3axr:
+      _id: fczg3axr
       formula: '@abilities.wis.mod + (2 + floor(@attributes.hd.total / 4))'
       target: ac
       type: untyped
-    - _id: reDnttzI
+    reDnttzI:
+      _id: reDnttzI
       formula: '1'
       target: bonusFeats
+      type: untyped
+    s2yfxy8a:
+      _id: s2yfxy8a
+      formula: '2'
+      target: will
+      type: untyped
+    sy7ghh5b:
+      _id: sy7ghh5b
+      formula: '2'
+      target: wisSkills
       type: untyped
   crOffset: 2 + if(gte(@attributes.hd.total, 10), 1)
   description:

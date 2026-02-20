@@ -6,13 +6,15 @@ img: systems/pf1/icons/feats/animal-affinity.jpg
 name: Animal Affinity
 system:
   changes:
-    - _id: twf87ij3
-      formula: 2 + if(gte(@skills.han.rank, 10), 2)
-      target: skill.han
-      type: untyped
-    - _id: 6cfv98e5
+    6cfv98e5:
+      _id: 6cfv98e5
       formula: 2 + if(gte(@skills.rid.rank, 10), 2)
       target: skill.rid
+      type: untyped
+    twf87ij3:
+      _id: twf87ij3
+      formula: 2 + if(gte(@skills.han.rank, 10), 2)
+      target: skill.han
       type: untyped
   description:
     summary: +2 bonus on Handle Animal and Ride checks

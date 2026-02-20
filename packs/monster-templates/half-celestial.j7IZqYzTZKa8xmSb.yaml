@@ -11,43 +11,52 @@ system:
     type: relative
     value: g
   changes:
-    - _id: morbn1sa
-      formula: '1'
-      target: nac
-      type: untyped
-    - _id: 033ty076
+    033ty076:
+      _id: 033ty076
       formula: '4'
       target: str
       type: untyped
-    - _id: 3ybnzjpq
+    3ybnzjpq:
+      _id: 3ybnzjpq
       formula: '4'
       target: dex
       type: untyped
-    - _id: a2k7my9i
-      formula: '4'
-      target: con
-      type: untyped
-    - _id: lsicw3j3
-      formula: '2'
-      target: int
-      type: untyped
-    - _id: qfwtb8k6
-      formula: '2'
-      target: wis
-      type: untyped
-    - _id: wvvbnp9s
-      formula: '2'
-      target: cha
-      type: untyped
-    - _id: kAxMPvcG
-      formula: min(35, @details.cr.total + 11)
-      target: spellResist
-      type: untyped
-    - _id: SIM8GaDc
+    SIM8GaDc:
+      _id: SIM8GaDc
       formula: max(@attributes.speed.fly.total, 2 * @attributes.speed.land.total)
       operator: set
       target: flySpeed
       type: base
+    a2k7my9i:
+      _id: a2k7my9i
+      formula: '4'
+      target: con
+      type: untyped
+    kAxMPvcG:
+      _id: kAxMPvcG
+      formula: min(35, @details.cr.total + 11)
+      target: spellResist
+      type: untyped
+    lsicw3j3:
+      _id: lsicw3j3
+      formula: '2'
+      target: int
+      type: untyped
+    morbn1sa:
+      _id: morbn1sa
+      formula: '1'
+      target: nac
+      type: untyped
+    qfwtb8k6:
+      _id: qfwtb8k6
+      formula: '2'
+      target: wis
+      type: untyped
+    wvvbnp9s:
+      _id: wvvbnp9s
+      formula: '2'
+      target: cha
+      type: untyped
   ci:
     - disease
   crOffset: clamp(ceil(@attributes.hd.total / 5), 1, 3)

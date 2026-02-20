@@ -14,7 +14,8 @@ items:
     system:
       bab: med
       changes:
-        - _id: AH2l0Fte
+        AH2l0Fte:
+          _id: AH2l0Fte
           formula: '8'
           target: skill.per
           type: racial
@@ -296,7 +297,8 @@ items:
     system:
       abilityType: ex
       changes:
-        - _id: X3tGp3Mi
+        X3tGp3Mi:
+          _id: X3tGp3Mi
           formula: '60'
           operator: set
           target: sensedv

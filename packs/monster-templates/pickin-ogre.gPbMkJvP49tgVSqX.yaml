@@ -6,7 +6,8 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Pickin Ogre
 system:
   changes:
-    - _id: dsgduam6
+    dsgduam6:
+      _id: dsgduam6
       formula: '-2'
       target: dex
       type: untyped

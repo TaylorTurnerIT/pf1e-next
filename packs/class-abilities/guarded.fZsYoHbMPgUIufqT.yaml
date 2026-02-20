@@ -11,7 +11,8 @@ system:
       - Cavalier
       - Samurai
   changes:
-    - _id: demqAK3L
+    demqAK3L:
+      _id: demqAK3L
       formula: '2'
       target: allSavingThrows
       type: morale

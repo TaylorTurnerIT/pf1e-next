@@ -6,15 +6,18 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Energized (Earth, Water)
 system:
   changes:
-    - _id: 8xddbabx
+    8xddbabx:
+      _id: 8xddbabx
       formula: '3'
       target: nac
       type: untyped
-    - _id: mxxfzrms
+    mxxfzrms:
+      _id: mxxfzrms
       formula: 2 + if(gt(@attributes.hd.total, 9), 2)
       target: dex
       type: untyped
-    - _id: sbap02gv
+    sbap02gv:
+      _id: sbap02gv
       formula: 4 + if(gt(@attributes.hd.total, 9), 4)
       target: str
       type: untyped

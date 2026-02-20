@@ -13,35 +13,42 @@ system:
   changeFlags:
     - noAblScore.con
   changes:
-    - _id: 4qvp061g
+    0er0ufjf:
+      _id: 0er0ufjf
+      formula: '8'
+      target: skill.sen
+      type: untyped
+    40glq5d9:
+      _id: 40glq5d9
+      formula: '8'
+      target: skill.ste
+      type: untyped
+    4qvp061g:
+      _id: 4qvp061g
       formula: >-
         if(lte(@ac.natural.total, @attributes.hd.total / 2),
         floor(@attributes.hd.total / 2))
       target: nac
       type: untyped
-    - _id: qjxpngza
-      formula: '8'
-      target: str
+    dC4ESspa:
+      _id: dC4ESspa
+      formula: '1'
+      target: bonusFeats
       type: untyped
-    - _id: ngsgatst
+    ngsgatst:
+      _id: ngsgatst
       formula: '6'
       target: cha
       type: untyped
-    - _id: t61bmvar
+    qjxpngza:
+      _id: qjxpngza
+      formula: '8'
+      target: str
+      type: untyped
+    t61bmvar:
+      _id: t61bmvar
       formula: '8'
       target: skill.int
-      type: untyped
-    - _id: 0er0ufjf
-      formula: '8'
-      target: skill.sen
-      type: untyped
-    - _id: 40glq5d9
-      formula: '8'
-      target: skill.ste
-      type: untyped
-    - _id: dC4ESspa
-      formula: '1'
-      target: bonusFeats
       type: untyped
   classSkills:
     - clm

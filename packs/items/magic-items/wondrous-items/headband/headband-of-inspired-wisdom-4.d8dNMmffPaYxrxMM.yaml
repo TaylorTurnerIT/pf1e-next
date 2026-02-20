@@ -15,7 +15,8 @@ system:
   aura:
     school: trs
   changes:
-    - _id: 06dnhzue
+    06dnhzue:
+      _id: 06dnhzue
       formula: '4'
       target: wis
       type: enh

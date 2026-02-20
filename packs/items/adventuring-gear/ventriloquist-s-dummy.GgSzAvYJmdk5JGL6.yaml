@@ -7,7 +7,8 @@ img: icons/commodities/treasure/doll-mummy.webp
 name: Ventriloquist's Dummy
 system:
   changes:
-    - _id: VySkdlYO
+    VySkdlYO:
+      _id: VySkdlYO
       formula: '2'
       target: skill.prf
       type: circumstance

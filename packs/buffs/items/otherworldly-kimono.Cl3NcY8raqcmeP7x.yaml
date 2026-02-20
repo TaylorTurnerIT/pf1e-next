@@ -7,11 +7,13 @@ img: icons/equipment/chest/robe-layered-teal.webp
 name: Otherworldly Kimono
 system:
   changes:
-    - _id: 1Eq1Iwu6
+    1Eq1Iwu6:
+      _id: 1Eq1Iwu6
       formula: '6'
       target: allSavingThrows
       type: resist
-    - _id: byw5RKQC
+    byw5RKQC:
+      _id: byw5RKQC
       formula: '2'
       target: cl
       type: untyped

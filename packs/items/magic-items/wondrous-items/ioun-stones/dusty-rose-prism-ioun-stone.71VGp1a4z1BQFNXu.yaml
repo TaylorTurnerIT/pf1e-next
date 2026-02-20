@@ -9,7 +9,8 @@ system:
   aura:
     school: misc
   changes:
-    - _id: Bade6R60
+    Bade6R60:
+      _id: Bade6R60
       formula: '1'
       target: ac
       type: insight

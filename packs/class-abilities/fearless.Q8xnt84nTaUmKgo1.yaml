@@ -10,7 +10,8 @@ system:
     classes:
       - Sorcerer
   changes:
-    - _id: 2ro2xe0x
+    2ro2xe0x:
+      _id: 2ro2xe0x
       formula: 1 + if(gte(@class.unlevel, 9), 1)
       target: nac
       type: untyped

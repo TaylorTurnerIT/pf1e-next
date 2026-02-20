@@ -15,7 +15,8 @@ system:
   aura:
     school: trs
   changes:
-    - _id: zbu38u1s
+    zbu38u1s:
+      _id: zbu38u1s
       formula: '4'
       target: dex
       type: enh

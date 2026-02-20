@@ -9,7 +9,8 @@ system:
     classes:
       - Oracle
   changes:
-    - _id: 3oazjzuy
+    3oazjzuy:
+      _id: 3oazjzuy
       formula: '-4'
       target: skill.dip
       type: untyped

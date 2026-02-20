@@ -8,7 +8,8 @@ name: Spell Resistance
 system:
   abilityType: ex
   changes:
-    - _id: 1ULCDjbF
+    1ULCDjbF:
+      _id: 1ULCDjbF
       formula: 11 + @details.cr.total
       target: spellResist
       type: untyped

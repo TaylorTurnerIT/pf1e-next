@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/inventory/backpack.jpg
 name: Backpack, masterwork
 system:
   changes:
-    - _id: KIIs8pp9
+    KIIs8pp9:
+      _id: KIIs8pp9
       formula: '1'
       target: carryStr
       type: untyped

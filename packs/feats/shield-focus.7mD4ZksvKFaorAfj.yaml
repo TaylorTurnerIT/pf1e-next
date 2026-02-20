@@ -6,7 +6,8 @@ img: systems/pf1/icons/feats/shield-focus.jpg
 name: Shield Focus
 system:
   changes:
-    - _id: insvnslf
+    insvnslf:
+      _id: insvnslf
       formula: if(@shield.type, 1)
       target: sac
       type: untyped

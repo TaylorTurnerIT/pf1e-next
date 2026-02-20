@@ -6,19 +6,23 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Osirion Mummy
 system:
   changes:
-    - _id: 1rorl0sn
+    1rorl0sn:
+      _id: 1rorl0sn
       formula: '5'
       target: nac
       type: untyped
-    - _id: 8e9br02f
+    8e9br02f:
+      _id: 8e9br02f
       formula: '-10'
       target: allSpeeds
       type: base
-    - _id: pb56y66m
+    pb56y66m:
+      _id: pb56y66m
       formula: '4'
       target: str
       type: untyped
-    - _id: wmnyx188
+    wmnyx188:
+      _id: wmnyx188
       formula: '-2'
       target: int
       type: untyped

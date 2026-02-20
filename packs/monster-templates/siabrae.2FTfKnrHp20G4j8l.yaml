@@ -6,34 +6,41 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Siabrae
 system:
   changes:
-    - _id: yz53naur
-      formula: max(0, 10 - @ac.natural.total)
-      target: nac
-      type: untyped
-    - _id: 355oedq0
+    355oedq0:
+      _id: 355oedq0
       formula: '2'
       target: str
       type: untyped
-    - _id: buia6naf
-      formula: '2'
-      target: wis
-      type: untyped
-    - _id: 5iyvx1fn
+    5iyvx1fn:
+      _id: 5iyvx1fn
       formula: '2'
       target: cha
       type: untyped
-    - _id: diibrc1u
+    buia6naf:
+      _id: buia6naf
+      formula: '2'
+      target: wis
+      type: untyped
+    diibrc1u:
+      _id: diibrc1u
       formula: '8'
       target: skill.sen
       type: racial
-    - _id: hdne6e5c
-      formula: '8'
-      target: skill.per
-      type: racial
-    - _id: etrqx19t
+    etrqx19t:
+      _id: etrqx19t
       formula: '8'
       target: skill.ste
       type: racial
+    hdne6e5c:
+      _id: hdne6e5c
+      formula: '8'
+      target: skill.per
+      type: racial
+    yz53naur:
+      _id: yz53naur
+      formula: max(0, 10 - @ac.natural.total)
+      target: nac
+      type: untyped
   crOffset: '2'
   description:
     value: >-

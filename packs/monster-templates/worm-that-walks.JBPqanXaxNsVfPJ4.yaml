@@ -11,39 +11,47 @@ system:
     type: relative
     value: e
   changes:
-    - _id: 5xvtt9hz
+    0n0f52l2:
+      _id: 0n0f52l2
+      formula: max(2, @abilities.wis.mod)
+      target: ac
+      type: insight
+    1cynlds5:
+      _id: 1cynlds5
+      formula: '8'
+      target: skill.sen
+      type: racial
+    5xvtt9hz:
+      _id: 5xvtt9hz
       formula: '-(@ac.natural.total)'
       priority: -10
       target: nac
       type: untyped
-    - _id: 0n0f52l2
-      formula: max(2, @abilities.wis.mod)
-      target: ac
-      type: insight
-    - _id: cpfz5eb8
-      formula: '4'
-      target: dex
-      type: untyped
-    - _id: g4z89mhi
-      formula: '4'
-      target: con
-      type: untyped
-    - _id: ebvyjqng
-      formula: '8'
-      target: skill.per
-      type: racial
-    - _id: 1cynlds5
-      formula: '8'
-      target: skill.sen
-      type: racial
-    - _id: teu2h6vj
-      formula: '8'
-      target: skill.ste
-      type: racial
-    - _id: 9wWAWNRk
+    9wWAWNRk:
+      _id: 9wWAWNRk
       formula: '1'
       target: bonusFeats
       type: untyped
+    cpfz5eb8:
+      _id: cpfz5eb8
+      formula: '4'
+      target: dex
+      type: untyped
+    ebvyjqng:
+      _id: ebvyjqng
+      formula: '8'
+      target: skill.per
+      type: racial
+    g4z89mhi:
+      _id: g4z89mhi
+      formula: '4'
+      target: con
+      type: untyped
+    teu2h6vj:
+      _id: teu2h6vj
+      formula: '8'
+      target: skill.ste
+      type: racial
   crOffset: '2'
   creatureSubtypes:
     - augmented

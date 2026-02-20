@@ -7,34 +7,41 @@ name: Tsukumogami
 system:
   acquired: true
   changes:
-    - _id: 9jbfurrt
-      formula: '2'
-      target: nac
-      type: untyped
-    - _id: r8L4xojd
-      formula: '15'
-      operator: set
-      target: int
-      type: untyped
-    - _id: 0E2bMflG
+    0E2bMflG:
+      _id: 0E2bMflG
       formula: '17'
       operator: set
       target: wis
       type: untyped
-    - _id: ASr3xL3Y
+    9jbfurrt:
+      _id: 9jbfurrt
+      formula: '2'
+      target: nac
+      type: untyped
+    ASr3xL3Y:
+      _id: ASr3xL3Y
       formula: '14'
       operator: set
       target: cha
       type: untyped
-    - _id: wvjTVVYc
-      formula: ifelse(gte(@size, 4), 4, 0)
-      target: str
-      type: untyped
-    - _id: PIrX4uHL
+    PIrX4uHL:
+      _id: PIrX4uHL
       formula: ifelse(gte(@size, 4), 4, 0)
       target: dex
       type: untyped
-    - _id: zb0WVIyG
+    r8L4xojd:
+      _id: r8L4xojd
+      formula: '15'
+      operator: set
+      target: int
+      type: untyped
+    wvjTVVYc:
+      _id: wvjTVVYc
+      formula: ifelse(gte(@size, 4), 4, 0)
+      target: str
+      type: untyped
+    zb0WVIyG:
+      _id: zb0WVIyG
       formula: ifelse(gte(@size, 4), 19, @abilities.con.total)
       operator: set
       target: con

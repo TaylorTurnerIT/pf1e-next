@@ -10,17 +10,20 @@ system:
     classes:
       - Inquisitor
   changes:
-    - _id: d9bhmqq4
+    d9bhmqq4:
+      _id: d9bhmqq4
       formula: '@abilities.wis.mod - @abilities.cha.mod'
       target: skill.blf
       type: untyped
-    - _id: u3k6i3nk
-      formula: '@abilities.wis.mod - @abilities.cha.mod'
-      target: skill.dip
-      type: untyped
-    - _id: kr0ejrtm
+    kr0ejrtm:
+      _id: kr0ejrtm
       formula: '@abilities.wis.mod - @abilities.cha.mod'
       target: skill.int
+      type: untyped
+    u3k6i3nk:
+      _id: u3k6i3nk
+      formula: '@abilities.wis.mod - @abilities.cha.mod'
+      target: skill.dip
       type: untyped
   description:
     value: >-

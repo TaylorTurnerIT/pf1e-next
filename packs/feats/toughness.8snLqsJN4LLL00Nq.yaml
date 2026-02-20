@@ -6,7 +6,8 @@ img: systems/pf1/icons/feats/toughness.jpg
 name: Toughness
 system:
   changes:
-    - _id: bl5pemy2
+    bl5pemy2:
+      _id: bl5pemy2
       formula: max(3, @attributes.hd.total)
       target: mhp
       type: untyped

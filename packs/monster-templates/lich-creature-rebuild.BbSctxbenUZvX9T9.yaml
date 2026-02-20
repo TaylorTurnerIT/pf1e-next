@@ -6,15 +6,18 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Lich Creature (Rebuild)
 system:
   changes:
-    - _id: ab85d1qy
+    ab85d1qy:
+      _id: ab85d1qy
       formula: '2'
       target: int
       type: untyped
-    - _id: fg9k9d17
+    fg9k9d17:
+      _id: fg9k9d17
       formula: '2'
       target: wis
       type: untyped
-    - _id: t19ma33u
+    t19ma33u:
+      _id: t19ma33u
       formula: '2'
       target: cha
       type: untyped

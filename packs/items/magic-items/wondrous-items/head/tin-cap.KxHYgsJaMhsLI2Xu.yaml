@@ -9,17 +9,20 @@ system:
   aura:
     school: abj
   changes:
-    - _id: h4SsoPSk
-      formula: '2'
-      target: intPen
-      type: untyped
-    - _id: 9YD1BsnO
+    9YD1BsnO:
+      _id: 9YD1BsnO
       formula: '2'
       target: wisPen
       type: untyped
-    - _id: SlUvnjAn
+    SlUvnjAn:
+      _id: SlUvnjAn
       formula: '2'
       target: chaPen
+      type: untyped
+    h4SsoPSk:
+      _id: h4SsoPSk
+      formula: '2'
+      target: intPen
       type: untyped
   cl: 15
   contextNotes:

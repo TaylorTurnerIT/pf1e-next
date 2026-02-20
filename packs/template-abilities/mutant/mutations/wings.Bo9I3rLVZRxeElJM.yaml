@@ -8,7 +8,8 @@ name: Wings
 system:
   abilityType: ex
   changes:
-    - _id: aWFPwY0D
+    aWFPwY0D:
+      _id: aWFPwY0D
       formula: '40'
       target: flySpeed
       type: untyped

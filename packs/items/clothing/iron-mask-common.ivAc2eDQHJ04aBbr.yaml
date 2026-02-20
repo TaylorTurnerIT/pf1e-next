@@ -7,21 +7,25 @@ img: icons/equipment/head/mask-craved-beige.webp
 name: Iron Mask, common
 system:
   changes:
-    - _id: vmZo74CD
-      formula: min(0, -floor(@abilities.dex.mod / 2))
-      target: dexChecks
-      type: untyped
-    - _id: 5eI4Wdoa
+    5eI4Wdoa:
+      _id: 5eI4Wdoa
       formula: min(0, -floor(@abilities.dex.mod / 2))
       target: dexSkills
       type: untyped
-    - _id: ZIF1pLqE
+    ZIF1pLqE:
+      _id: ZIF1pLqE
       formula: min(0, -floor(@abilities.dex.mod / 2))
       target: ac
       type: untyped
-    - _id: ewaHPWpg
+    ewaHPWpg:
+      _id: ewaHPWpg
       formula: min(0, -floor(@abilities.dex.mod / 2))
       target: cmd
+      type: untyped
+    vmZo74CD:
+      _id: vmZo74CD
+      formula: min(0, -floor(@abilities.dex.mod / 2))
+      target: dexChecks
       type: untyped
   description:
     value: >-

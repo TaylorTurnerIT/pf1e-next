@@ -7,12 +7,14 @@ img: systems/pf1/icons/skills/emerald_04.jpg
 name: Monkey Fish
 system:
   changes:
-    - _id: jy6dc40n
+    jy6dc40n:
+      _id: jy6dc40n
       formula: if(and(lt(@armor.type, 2), lt(@attributes.encumbrance.level, 1)), 10)
       operator: set
       target: climbSpeed
       type: racial
-    - _id: naax9jph
+    naax9jph:
+      _id: naax9jph
       formula: if(and(lt(@armor.type, 2), lt(@attributes.encumbrance.level, 1)), 10)
       operator: set
       target: swimSpeed

@@ -7,7 +7,8 @@ img: systems/pf1/icons/skills/ice_13.jpg
 name: Aura of Protection
 system:
   changes:
-    - _id: diTUYnr4
+    diTUYnr4:
+      _id: diTUYnr4
       formula: 1 + floor((@item.level - 8) / 4)
       target: ac
       type: deflection

@@ -245,7 +245,8 @@ items:
           - Wizard
           - Skald
       changes:
-        - _id: 7pk3T5Q1
+        7pk3T5Q1:
+          _id: 7pk3T5Q1
           formula: '1'
           target: bonusFeats
           type: untyped
@@ -410,19 +411,23 @@ items:
     name: Elf
     system:
       changes:
-        - _id: HXpswhXW
-          formula: '2'
-          target: dex
-          type: racial
-        - _id: IlVCMZWQ
-          formula: '2'
-          target: int
-          type: racial
-        - _id: FNgxiUYR
+        FNgxiUYR:
+          _id: FNgxiUYR
           formula: '-2'
           target: con
           type: racial
-        - _id: iBlBvzxn
+        HXpswhXW:
+          _id: HXpswhXW
+          formula: '2'
+          target: dex
+          type: racial
+        IlVCMZWQ:
+          _id: IlVCMZWQ
+          formula: '2'
+          target: int
+          type: racial
+        iBlBvzxn:
+          _id: iBlBvzxn
           formula: '2'
           target: skill.per
           type: racial
@@ -1581,7 +1586,8 @@ items:
     name: Mage Armor
     system:
       changes:
-        - _id: 67EojS0k
+        67EojS0k:
+          _id: 67EojS0k
           formula: '4'
           target: aac
           type: base

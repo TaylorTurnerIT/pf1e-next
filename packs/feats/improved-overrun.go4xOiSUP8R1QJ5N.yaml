@@ -6,7 +6,8 @@ img: systems/pf1/icons/feats/improved-overrrun.jpg
 name: Improved Overrun
 system:
   changes:
-    - _id: cUjBkAac
+    cUjBkAac:
+      _id: cUjBkAac
       formula: '2'
       target: cmb.overrun
       type: untyped

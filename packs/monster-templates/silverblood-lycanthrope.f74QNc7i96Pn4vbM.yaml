@@ -6,25 +6,30 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Silverblood Lycanthrope
 system:
   changes:
-    - _id: 0xa79mb8
+    0xa79mb8:
+      _id: 0xa79mb8
       formula: '4'
       target: nac
       type: untyped
-    - _id: tjhioddv
-      formula: '2'
-      target: wis
-      type: untyped
-    - _id: zyhqtwqi
-      formula: '-2'
-      target: cha
-      type: untyped
-    - _id: nehy0h1a
+    nehy0h1a:
+      _id: nehy0h1a
       formula: '2'
       target: str
       type: untyped
-    - _id: v676gcp4
+    tjhioddv:
+      _id: tjhioddv
+      formula: '2'
+      target: wis
+      type: untyped
+    v676gcp4:
+      _id: v676gcp4
       formula: '2'
       target: con
+      type: untyped
+    zyhqtwqi:
+      _id: zyhqtwqi
+      formula: '-2'
+      target: cha
       type: untyped
   crOffset: '2'
   description:

@@ -10,11 +10,13 @@ system:
     classes:
       - Oracle
   changes:
-    - _id: 4dd281tg
+    4dd281tg:
+      _id: 4dd281tg
       formula: '@abilities.cha.mod - @abilities.dex.mod'
       target: ac
       type: untyped
-    - _id: fblis2zj
+    fblis2zj:
+      _id: fblis2zj
       formula: '@abilities.cha.mod - @abilities.dex.mod'
       target: ref
       type: untyped

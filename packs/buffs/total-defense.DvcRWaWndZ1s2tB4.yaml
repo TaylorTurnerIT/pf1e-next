@@ -6,7 +6,8 @@ img: icons/svg/combat.svg
 name: Total Defense
 system:
   changes:
-    - _id: bhjbvsog
+    bhjbvsog:
+      _id: bhjbvsog
       formula: 4 + if(gte(@skills.acr.rank, 3), 2)
       target: ac
       type: dodge

@@ -7,7 +7,8 @@ name: Fiendish
 system:
   acquired: true
   changes:
-    - _id: RR7rxdHd
+    RR7rxdHd:
+      _id: RR7rxdHd
       formula: '@details.cr.total + 5'
       target: spellResist
       type: untyped

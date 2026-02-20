@@ -11,21 +11,25 @@ system:
     type: relative
     value: e
   changes:
-    - _id: n85odnmc
-      formula: '4'
-      target: nac
-      type: untyped
-    - _id: tvj6tq52
+    3upc269z:
+      _id: 3upc269z
       formula: '2'
-      target: int
+      target: cha
       type: untyped
-    - _id: dhtmdl7y
+    dhtmdl7y:
+      _id: dhtmdl7y
       formula: '2'
       target: wis
       type: untyped
-    - _id: 3upc269z
+    n85odnmc:
+      _id: n85odnmc
+      formula: '4'
+      target: nac
+      type: untyped
+    tvj6tq52:
+      _id: tvj6tq52
       formula: '2'
-      target: cha
+      target: int
       type: untyped
   contextNotes:
     yPkkvDbfpbmgNIA2:

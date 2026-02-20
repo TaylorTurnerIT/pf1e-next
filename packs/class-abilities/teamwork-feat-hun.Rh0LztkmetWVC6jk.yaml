@@ -9,7 +9,8 @@ system:
     classes:
       - Hunter
   changes:
-    - _id: 0eh5ngtp
+    0eh5ngtp:
+      _id: 0eh5ngtp
       formula: floor(@class.unlevel / 3)
       target: bonusFeats
       type: untyped

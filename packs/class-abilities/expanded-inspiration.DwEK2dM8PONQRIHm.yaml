@@ -10,23 +10,28 @@ system:
     classes:
       - Investigator
   changes:
-    - _id: irGMce2e
-      formula: if(@skills.kar.rank, 1d6)
-      target: skill.dip
-      type: untyped
-    - _id: hrPkdK8Z
-      formula: if(@skills.kar.rank, 1d6)
-      target: skill.hea
-      type: untyped
-    - _id: fU102pmk
-      formula: if(@skills.kar.rank, 1d6)
-      target: skill.per
-      type: untyped
-    - _id: 9i0VaZix
+    9i0VaZix:
+      _id: 9i0VaZix
       formula: if(@skills.kar.rank, 1d6)
       target: skill.pro
       type: untyped
-    - _id: voEzeWoH
+    fU102pmk:
+      _id: fU102pmk
+      formula: if(@skills.kar.rank, 1d6)
+      target: skill.per
+      type: untyped
+    hrPkdK8Z:
+      _id: hrPkdK8Z
+      formula: if(@skills.kar.rank, 1d6)
+      target: skill.hea
+      type: untyped
+    irGMce2e:
+      _id: irGMce2e
+      formula: if(@skills.kar.rank, 1d6)
+      target: skill.dip
+      type: untyped
+    voEzeWoH:
+      _id: voEzeWoH
       formula: if(@skills.kar.rank, 1d6)
       target: skill.sen
       type: untyped

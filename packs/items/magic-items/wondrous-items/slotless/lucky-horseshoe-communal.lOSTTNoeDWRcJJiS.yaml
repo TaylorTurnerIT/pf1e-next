@@ -18,7 +18,8 @@ system:
   aura:
     school: evo
   changes:
-    - _id: LnhB1ron
+    LnhB1ron:
+      _id: LnhB1ron
       formula: '1'
       target: allSavingThrows
       type: luck

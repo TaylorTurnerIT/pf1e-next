@@ -13,7 +13,8 @@ items:
     name: Human
     system:
       changes:
-        - _id: tGmXlhoc
+        tGmXlhoc:
+          _id: tGmXlhoc
           formula: '2'
           target: str
           type: untyped
@@ -369,7 +370,8 @@ items:
         classes:
           - Ranger
       changes:
-        - _id: AgvjATHQ
+        AgvjATHQ:
+          _id: AgvjATHQ
           formula: floor((@class.level + 2) / 4)
           target: bonusFeats
           type: untyped
@@ -565,7 +567,8 @@ items:
         classes:
           - Ranger
       changes:
-        - _id: StAr8DSi
+        StAr8DSi:
+          _id: StAr8DSi
           formula: '1'
           target: bonusFeats
           type: untyped
@@ -1377,7 +1380,8 @@ items:
     name: Skilled
     system:
       changes:
-        - _id: Zs3RJnly
+        Zs3RJnly:
+          _id: Zs3RJnly
           formula: '@attributes.hd.total'
           target: bonusSkillRanks
           type: untyped
@@ -1400,7 +1404,8 @@ items:
     name: Bonus Feat
     system:
       changes:
-        - _id: UTBoTM9V
+        UTBoTM9V:
+          _id: UTBoTM9V
           formula: '1'
           target: bonusFeats
           type: untyped

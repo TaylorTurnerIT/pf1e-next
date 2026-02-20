@@ -6,41 +6,50 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Deep Creature (Quick)
 system:
   changes:
-    - _id: 6u0vi6v1
-      formula: '8'
-      target: skill.swm
-      type: untyped
-    - _id: v1a13431
-      formula: '1'
-      target: ac
-      type: untyped
-    - _id: k2ub2q6d
-      formula: '@attributes.hd.total'
-      target: mhp
-      type: untyped
-    - _id: j2tr4cku
-      formula: '1'
-      target: fort
-      type: untyped
-    - _id: wfmlcav1
-      formula: '1'
-      target: conSkills
-      type: untyped
-    - _id: bt91n5q2
-      formula: '1'
-      target: conChecks
-      type: untyped
-    - _id: v0rcoojz
-      formula: '1'
-      target: will
-      type: untyped
-    - _id: 61kwdc6e
+    61kwdc6e:
+      _id: 61kwdc6e
       formula: '1'
       target: wisChecks
       type: untyped
-    - _id: ffh0o6yt
+    6u0vi6v1:
+      _id: 6u0vi6v1
+      formula: '8'
+      target: skill.swm
+      type: untyped
+    bt91n5q2:
+      _id: bt91n5q2
+      formula: '1'
+      target: conChecks
+      type: untyped
+    ffh0o6yt:
+      _id: ffh0o6yt
       formula: '1'
       target: wisSkills
+      type: untyped
+    j2tr4cku:
+      _id: j2tr4cku
+      formula: '1'
+      target: fort
+      type: untyped
+    k2ub2q6d:
+      _id: k2ub2q6d
+      formula: '@attributes.hd.total'
+      target: mhp
+      type: untyped
+    v0rcoojz:
+      _id: v0rcoojz
+      formula: '1'
+      target: will
+      type: untyped
+    v1a13431:
+      _id: v1a13431
+      formula: '1'
+      target: ac
+      type: untyped
+    wfmlcav1:
+      _id: wfmlcav1
+      formula: '1'
+      target: conSkills
       type: untyped
   crOffset: '1'
   description:

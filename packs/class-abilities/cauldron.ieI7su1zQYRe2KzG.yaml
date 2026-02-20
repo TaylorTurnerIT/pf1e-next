@@ -11,7 +11,8 @@ system:
       - Witch
       - Shaman
   changes:
-    - _id: Os18zqR5
+    Os18zqR5:
+      _id: Os18zqR5
       formula: '1'
       target: bonusFeats
       type: untyped

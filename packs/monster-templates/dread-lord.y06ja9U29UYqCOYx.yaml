@@ -6,15 +6,18 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Dread Lord
 system:
   changes:
-    - _id: ksnbsv1o
+    ksnbsv1o:
+      _id: ksnbsv1o
       formula: '4'
       target: int
       type: untyped
-    - _id: oi8ote45
+    oi8ote45:
+      _id: oi8ote45
       formula: '4'
       target: cha
       type: untyped
-    - _id: z4wlwha1
+    z4wlwha1:
+      _id: z4wlwha1
       formula: '2'
       target: will
       type: untyped

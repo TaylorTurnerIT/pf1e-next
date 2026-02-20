@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-flaming-diamond-blue.webp
 name: Mage Armor
 system:
   changes:
-    - _id: o4qpth3y
+    o4qpth3y:
+      _id: o4qpth3y
       formula: '4'
       target: aac
       type: base

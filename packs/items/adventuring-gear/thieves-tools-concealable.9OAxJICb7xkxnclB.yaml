@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/inventory/lockpick.jpg
 name: Thieves' Tools, concealable
 system:
   changes:
-    - _id: l8afzshe
+    l8afzshe:
+      _id: l8afzshe
       formula: '2'
       target: skill.dev
       type: circumstance

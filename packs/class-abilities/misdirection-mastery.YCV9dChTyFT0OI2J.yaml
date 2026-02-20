@@ -10,7 +10,8 @@ system:
     classes:
       - Oracle
   changes:
-    - _id: gqSdVQr3
+    gqSdVQr3:
+      _id: gqSdVQr3
       formula: min(ceil(@class.unlevel / 5), 3)
       target: bonusFeats
       type: untyped

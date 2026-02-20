@@ -7,11 +7,13 @@ img: icons/commodities/stone/paver-tile-orange.webp
 name: Sheltering Walls
 system:
   changes:
-    - _id: Ms9Qk1tt
+    Ms9Qk1tt:
+      _id: Ms9Qk1tt
       formula: '2'
       target: ac
       type: untyped
-    - _id: ZLkltw3H
+    ZLkltw3H:
+      _id: ZLkltw3H
       formula: '1'
       target: ref
       type: untyped

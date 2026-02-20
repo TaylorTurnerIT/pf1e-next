@@ -7,7 +7,8 @@ img: systems/pf1/icons/feats/spell-mastery.jpg
 name: Spell Resistance
 system:
   changes:
-    - _id: ie8kit4q
+    ie8kit4q:
+      _id: ie8kit4q
       formula: 12 + @item.level
       operator: set
       target: spellResist

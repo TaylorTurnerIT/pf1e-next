@@ -7,21 +7,25 @@ img: systems/pf1/icons/races/gnome.png
 name: Gnome
 system:
   changes:
-    - _id: kezkn3k4
-      formula: '2'
-      target: con
-      type: racial
-    - _id: 1yu39n9h
+    1yu39n9h:
+      _id: 1yu39n9h
       formula: '2'
       target: cha
       type: racial
-    - _id: pi8lg4y1
-      formula: '-2'
-      target: str
-      type: racial
-    - _id: cssv57sq
+    cssv57sq:
+      _id: cssv57sq
       formula: '2'
       target: skill.per
+      type: racial
+    kezkn3k4:
+      _id: kezkn3k4
+      formula: '2'
+      target: con
+      type: racial
+    pi8lg4y1:
+      _id: pi8lg4y1
+      formula: '-2'
+      target: str
       type: racial
   contextNotes:
     2VVtubnj9rrf3z3Q:

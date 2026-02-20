@@ -10,7 +10,8 @@ system:
     classes:
       - Occultist
   changes:
-    - _id: 4zwj3q9h
+    4zwj3q9h:
+      _id: 4zwj3q9h
       formula: floor(@class.unlevel / 2)
       target: skill.umd
       type: untyped

@@ -11,30 +11,36 @@ system:
     type: relative
     value: e
   changes:
-    - _id: x1nRXlJm
-      formula: if(@attributes.speed.fly.total, 0, 10)
-      target: flySpeed
-      type: untyped
-    - _id: h854arww
-      formula: '4'
-      target: dex
-      type: untyped
-    - _id: zd1br2yn
-      formula: '2'
-      target: int
-      type: untyped
-    - _id: or3slbq1
-      formula: '4'
-      target: cha
-      type: untyped
-    - _id: aljrirfi
-      formula: '4'
-      target: skill.int
-      type: racial
-    - _id: 3kiitvs0
+    3kiitvs0:
+      _id: 3kiitvs0
       formula: '4'
       target: skill.ste
       type: racial
+    aljrirfi:
+      _id: aljrirfi
+      formula: '4'
+      target: skill.int
+      type: racial
+    h854arww:
+      _id: h854arww
+      formula: '4'
+      target: dex
+      type: untyped
+    or3slbq1:
+      _id: or3slbq1
+      formula: '4'
+      target: cha
+      type: untyped
+    x1nRXlJm:
+      _id: x1nRXlJm
+      formula: if(@attributes.speed.fly.total, 0, 10)
+      target: flySpeed
+      type: untyped
+    zd1br2yn:
+      _id: zd1br2yn
+      formula: '2'
+      target: int
+      type: untyped
   crOffset: '1'
   description:
     instructions: >-

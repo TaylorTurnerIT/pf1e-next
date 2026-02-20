@@ -10,11 +10,13 @@ system:
     classes:
       - Oracle
   changes:
-    - _id: dhxge9ww
+    dhxge9ww:
+      _id: dhxge9ww
       formula: floor(@class.unlevel / 2)
       target: skill.fly
       type: untyped
-    - _id: vmxlyitf
+    vmxlyitf:
+      _id: vmxlyitf
       formula: floor(@class.unlevel / 2)
       target: skill.sur
       type: untyped

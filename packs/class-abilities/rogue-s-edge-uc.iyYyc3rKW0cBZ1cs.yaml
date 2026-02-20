@@ -10,7 +10,8 @@ system:
     classes:
       - Rogue (Unchained)
   changes:
-    - _id: O9KZUahO
+    O9KZUahO:
+      _id: O9KZUahO
       formula: floor(@class.unlevel / 5)
       target: bonusFeats
       type: untyped

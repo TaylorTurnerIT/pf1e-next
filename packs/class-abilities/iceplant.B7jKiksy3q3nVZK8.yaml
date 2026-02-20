@@ -11,7 +11,8 @@ system:
       - Witch
       - Shaman
   changes:
-    - _id: g0up39eo
+    g0up39eo:
+      _id: g0up39eo
       formula: '2'
       target: nac
       type: untyped

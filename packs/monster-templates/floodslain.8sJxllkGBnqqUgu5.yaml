@@ -6,25 +6,30 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Floodslain
 system:
   changes:
-    - _id: vdtwoeyv
-      formula: '2'
-      target: nac
-      type: untyped
-    - _id: 6zdufjns
+    6zdufjns:
+      _id: 6zdufjns
       formula: '2'
       target: str
       type: untyped
-    - _id: qsckvorl
+    qsckvorl:
+      _id: qsckvorl
       formula: '-2'
       target: dex
       type: untyped
-    - _id: y4i217kt
-      formula: '2'
-      target: wis
-      type: untyped
-    - _id: szu1wl6v
+    szu1wl6v:
+      _id: szu1wl6v
       formula: '2'
       target: cha
+      type: untyped
+    vdtwoeyv:
+      _id: vdtwoeyv
+      formula: '2'
+      target: nac
+      type: untyped
+    y4i217kt:
+      _id: y4i217kt
+      formula: '2'
+      target: wis
       type: untyped
   crOffset: '1'
   description:

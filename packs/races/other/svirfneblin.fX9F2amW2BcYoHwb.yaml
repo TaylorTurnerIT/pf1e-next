@@ -7,41 +7,50 @@ img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Svirfneblin
 system:
   changes:
-    - _id: mps9kvp4
-      formula: '2'
-      target: dex
-      type: racial
-    - _id: lmlhmhnf
-      formula: '2'
-      target: wis
-      type: racial
-    - _id: 91bn87xd
+    91bn87xd:
+      _id: 91bn87xd
       formula: '-2'
       target: str
       type: racial
-    - _id: kf79isp5
-      formula: '-4'
-      target: cha
-      type: racial
-    - _id: bfzwj0mq
-      formula: '2'
-      target: ac
-      type: dodge
-    - _id: 9cako6ob
+    9cako6ob:
+      _id: 9cako6ob
       formula: '2'
       target: allSavingThrows
       type: racial
-    - _id: mdq62a5v
+    bfzwj0mq:
+      _id: bfzwj0mq
+      formula: '2'
+      target: ac
+      type: dodge
+    kf79isp5:
+      _id: kf79isp5
+      formula: '-4'
+      target: cha
+      type: racial
+    lh8ng90w:
+      _id: lh8ng90w
+      formula: '2'
+      target: skill.per
+      type: racial
+    lmlhmhnf:
+      _id: lmlhmhnf
+      formula: '2'
+      target: wis
+      type: racial
+    mdq62a5v:
+      _id: mdq62a5v
       formula: '2'
       target: skill.ste
       type: racial
-    - _id: x6v17a68
+    mps9kvp4:
+      _id: mps9kvp4
+      formula: '2'
+      target: dex
+      type: racial
+    x6v17a68:
+      _id: x6v17a68
       formula: '2'
       target: skill.crf
-      type: racial
-    - _id: lh8ng90w
-      formula: '2'
-      target: skill.per
       type: racial
   contextNotes:
     4iFw5YUoeTZycth2:

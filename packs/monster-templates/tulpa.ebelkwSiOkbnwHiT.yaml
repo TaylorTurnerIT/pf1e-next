@@ -6,19 +6,23 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Tulpa
 system:
   changes:
-    - _id: djjqhw3r
+    djjqhw3r:
+      _id: djjqhw3r
       formula: '4'
       target: str
       type: untyped
-    - _id: irxvrsr6
+    irxvrsr6:
+      _id: irxvrsr6
       formula: '4'
       target: str
       type: untyped
-    - _id: t232iyb6
+    j26kz0tk:
+      _id: j26kz0tk
       formula: '2'
       target: str
       type: untyped
-    - _id: j26kz0tk
+    t232iyb6:
+      _id: t232iyb6
       formula: '2'
       target: str
       type: untyped

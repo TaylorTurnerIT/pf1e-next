@@ -9,11 +9,13 @@ system:
   aura:
     school: trs
   changes:
-    - _id: YJ0tJqgu
+    YJ0tJqgu:
+      _id: YJ0tJqgu
       formula: '2'
       target: str
       type: enh
-    - _id: lE2nIqEu
+    lE2nIqEu:
+      _id: lE2nIqEu
       formula: '2'
       target: dex
       type: enh

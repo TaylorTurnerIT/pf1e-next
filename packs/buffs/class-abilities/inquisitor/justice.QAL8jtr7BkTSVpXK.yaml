@@ -7,11 +7,13 @@ img: icons/skills/social/trading-justice-scale-gold.webp
 name: Justice
 system:
   changes:
-    - _id: HjSnWCEe
+    HjSnWCEe:
+      _id: HjSnWCEe
       formula: 1 + floor(@item.level / 5)
       target: attack
       type: sacred
-    - _id: gN43TA8P
+    gN43TA8P:
+      _id: gN43TA8P
       formula: if(gte(@item.level, 10), (1 + floor(@item.level / 5)) * 2)
       target: critConfirm
       type: sacred

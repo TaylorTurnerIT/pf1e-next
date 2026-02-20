@@ -7,26 +7,31 @@ img: systems/pf1/icons/races/creature-types/abberation.png
 name: Adaro
 system:
   changes:
-    - _id: gzu8wdu8
-      formula: '2'
-      target: str
-      type: racial
-    - _id: n970vdju
-      formula: '2'
-      target: dex
-      type: racial
-    - _id: v3tlvkch
-      formula: '-2'
-      target: int
-      type: racial
-    - _id: e3yzjehj
-      formula: '2'
-      target: con
-      type: racial
-    - _id: 7x6lymn6
+    7x6lymn6:
+      _id: 7x6lymn6
       formula: '2'
       target: nac
       type: base
+    e3yzjehj:
+      _id: e3yzjehj
+      formula: '2'
+      target: con
+      type: racial
+    gzu8wdu8:
+      _id: gzu8wdu8
+      formula: '2'
+      target: str
+      type: racial
+    n970vdju:
+      _id: n970vdju
+      formula: '2'
+      target: dex
+      type: racial
+    v3tlvkch:
+      _id: v3tlvkch
+      formula: '-2'
+      target: int
+      type: racial
   classSkills:
     - swm
   creatureSubtypes:

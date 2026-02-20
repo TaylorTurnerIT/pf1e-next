@@ -20,7 +20,8 @@ system:
       target:
         value: self
   changes:
-    - _id: E7dVab39
+    E7dVab39:
+      _id: E7dVab39
       formula: '4'
       target: skill.ste
       type: racial

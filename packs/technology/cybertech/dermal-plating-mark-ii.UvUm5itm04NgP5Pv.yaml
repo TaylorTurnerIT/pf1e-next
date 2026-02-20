@@ -7,7 +7,8 @@ img: icons/commodities/tech/frame-copper.webp
 name: Dermal Plating (Mark II)
 system:
   changes:
-    - _id: p0cm80Jk
+    p0cm80Jk:
+      _id: p0cm80Jk
       formula: '2'
       target: nac
       type: enh

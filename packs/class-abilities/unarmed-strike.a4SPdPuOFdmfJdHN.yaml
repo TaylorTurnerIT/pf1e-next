@@ -36,7 +36,8 @@ system:
       - Monk
       - Monk (Unchained)
   changes:
-    - _id: Ef5a9ixM
+    Ef5a9ixM:
+      _id: Ef5a9ixM
       formula: '1'
       target: bonusFeats
       type: untyped

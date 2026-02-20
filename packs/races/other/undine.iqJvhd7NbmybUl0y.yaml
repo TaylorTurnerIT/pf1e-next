@@ -7,15 +7,18 @@ img: icons/creatures/eyes/humanoid-single-blue.webp
 name: Undine
 system:
   changes:
-    - _id: 4oy1cnsg
+    4oy1cnsg:
+      _id: 4oy1cnsg
       formula: '2'
       target: dex
       type: racial
-    - _id: 69joz3da
+    69joz3da:
+      _id: 69joz3da
       formula: '2'
       target: wis
       type: racial
-    - _id: f7kzoztb
+    f7kzoztb:
+      _id: f7kzoztb
       formula: '-2'
       target: str
       type: racial

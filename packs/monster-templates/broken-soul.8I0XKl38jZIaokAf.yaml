@@ -10,50 +10,61 @@ system:
     type: absolute
     value: ce
   changes:
-    - _id: q8bn0ygq
-      formula: '4'
-      target: nac
-      type: untyped
-    - _id: 2kaiarg0
+    2kaiarg0:
+      _id: 2kaiarg0
       formula: '-(10 - max(0, 5 - (@attributes.speed.land.base - 10)))'
       target: landSpeed
       type: untyped
-    - _id: NxfKKaVw
-      formula: '-(10 - max(0, 5 - (@attributes.speed.climb.base - 10)))'
-      target: climbSpeed
-      type: untyped
-    - _id: oSy2K1rM
-      formula: '-(10 - max(0, 5 - (@attributes.speed.swim.base - 10)))'
-      target: swimSpeed
-      type: untyped
-    - _id: tdcOKk65
-      formula: '-(10 - max(0, 5 - (@attributes.speed.burrow.base - 10)))'
-      target: burrowSpeed
-      type: untyped
-    - _id: dzAB6L1E
-      formula: '-(10 - max(0, 5 - (@attributes.speed.fly.base - 10)))'
-      target: flySpeed
-      type: untyped
-    - _id: ui8flvyg
-      formula: '6'
-      target: con
-      type: untyped
-    - _id: hphbkfe8
-      formula: ifelse(lte(@abilities.wis.total - 2, 0), -1, -2)
-      target: wis
-      type: untyped
-    - _id: cnpI9myt
-      formula: '4'
-      target: bonusFeats
-      type: untyped
-    - _id: 4okbaqwb
+    4okbaqwb:
+      _id: 4okbaqwb
       formula: '8'
       target: skill.int
       type: racial
-    - _id: 91nxkpUa
+    91nxkpUa:
+      _id: 91nxkpUa
       formula: '-10'
       target: concentration
       type: racial
+    NxfKKaVw:
+      _id: NxfKKaVw
+      formula: '-(10 - max(0, 5 - (@attributes.speed.climb.base - 10)))'
+      target: climbSpeed
+      type: untyped
+    cnpI9myt:
+      _id: cnpI9myt
+      formula: '4'
+      target: bonusFeats
+      type: untyped
+    dzAB6L1E:
+      _id: dzAB6L1E
+      formula: '-(10 - max(0, 5 - (@attributes.speed.fly.base - 10)))'
+      target: flySpeed
+      type: untyped
+    hphbkfe8:
+      _id: hphbkfe8
+      formula: ifelse(lte(@abilities.wis.total - 2, 0), -1, -2)
+      target: wis
+      type: untyped
+    oSy2K1rM:
+      _id: oSy2K1rM
+      formula: '-(10 - max(0, 5 - (@attributes.speed.swim.base - 10)))'
+      target: swimSpeed
+      type: untyped
+    q8bn0ygq:
+      _id: q8bn0ygq
+      formula: '4'
+      target: nac
+      type: untyped
+    tdcOKk65:
+      _id: tdcOKk65
+      formula: '-(10 - max(0, 5 - (@attributes.speed.burrow.base - 10)))'
+      target: burrowSpeed
+      type: untyped
+    ui8flvyg:
+      _id: ui8flvyg
+      formula: '6'
+      target: con
+      type: untyped
   crOffset: '2'
   description:
     instructions: >-

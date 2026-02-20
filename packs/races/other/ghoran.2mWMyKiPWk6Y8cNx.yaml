@@ -7,26 +7,31 @@ img: icons/equipment/head/mask-wooden-feathered-blue.webp
 name: Ghoran
 system:
   changes:
-    - _id: v52ws00y
-      formula: '2'
-      target: con
-      type: racial
-    - _id: sm0jeyh8
-      formula: '2'
-      target: cha
-      type: racial
-    - _id: pl925bl1
-      formula: '-2'
-      target: int
-      type: racial
-    - _id: d5tu1b2h
+    d5tu1b2h:
+      _id: d5tu1b2h
       formula: '2'
       target: nac
       type: base
-    - _id: ltl3eis4
+    ltl3eis4:
+      _id: ltl3eis4
       formula: '-2'
       target: skill.esc
       type: untyped
+    pl925bl1:
+      _id: pl925bl1
+      formula: '-2'
+      target: int
+      type: racial
+    sm0jeyh8:
+      _id: sm0jeyh8
+      formula: '2'
+      target: cha
+      type: racial
+    v52ws00y:
+      _id: v52ws00y
+      formula: '2'
+      target: con
+      type: racial
   classSkills:
     - kar
     - kdu

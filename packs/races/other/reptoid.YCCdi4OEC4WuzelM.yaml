@@ -7,17 +7,20 @@ img: systems/pf1/icons/feats/gorgons-fist.jpg
 name: Reptoid
 system:
   changes:
-    - _id: 7xfg3gn5
+    7xfg3gn5:
+      _id: 7xfg3gn5
       formula: '2'
       target: str
       type: racial
-    - _id: zyw7cn18
-      formula: '2'
-      target: cha
-      type: racial
-    - _id: pe20zpoa
+    pe20zpoa:
+      _id: pe20zpoa
       formula: '-2'
       target: dex
+      type: racial
+    zyw7cn18:
+      _id: zyw7cn18
+      formula: '2'
+      target: cha
       type: racial
   contextNotes:
     nX8GtcNpgKG1RJhW:

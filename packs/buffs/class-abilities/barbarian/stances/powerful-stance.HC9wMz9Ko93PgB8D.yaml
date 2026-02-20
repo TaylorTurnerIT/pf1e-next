@@ -7,13 +7,15 @@ img: icons/skills/melee/strike-hammer-destructive-blue.webp
 name: Powerful Stance
 system:
   changes:
-    - _id: GV1FtNjh
-      formula: 1 + floor(@classes.barbarianUnchained.level / 4)
-      target: mwdamage
-      type: untyped
-    - _id: AHACE8xi
+    AHACE8xi:
+      _id: AHACE8xi
       formula: 1 + floor(@classes.barbarianUnchained.level / 4)
       target: twdamage
+      type: untyped
+    GV1FtNjh:
+      _id: GV1FtNjh
+      formula: 1 + floor(@classes.barbarianUnchained.level / 4)
+      target: mwdamage
       type: untyped
   description:
     value: >-

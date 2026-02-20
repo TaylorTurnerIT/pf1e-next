@@ -10,7 +10,8 @@ system:
     classes:
       - Psychic
   changes:
-    - _id: 150bn2je
+    150bn2je:
+      _id: 150bn2je
       formula: 1 + floor(@class.unlevel / 5)
       target: allSavingThrows
       type: resist

@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Protector of the People (1 Requierment)
 system:
   changes:
-    - _id: O9k7JjFZ
+    O9k7JjFZ:
+      _id: O9k7JjFZ
       formula: '@item.level'
       target: allSavingThrows
       type: morale

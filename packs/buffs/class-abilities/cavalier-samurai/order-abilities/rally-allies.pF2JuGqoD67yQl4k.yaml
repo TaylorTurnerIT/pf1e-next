@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Rally Allies
 system:
   changes:
-    - _id: FBoiyiKd
+    FBoiyiKd:
+      _id: FBoiyiKd
       formula: '@item.level'
       target: wdamage
       type: competence

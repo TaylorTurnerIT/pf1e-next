@@ -8,7 +8,8 @@ name: Blindsense
 system:
   abilityType: ex
   changes:
-    - _id: dGylAALx
+    dGylAALx:
+      _id: dGylAALx
       formula: '60'
       target: sensebse
       type: untyped

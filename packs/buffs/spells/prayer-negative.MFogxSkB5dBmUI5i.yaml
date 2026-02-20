@@ -7,21 +7,25 @@ img: systems/pf1/icons/skills/yellow_13.jpg
 name: Prayer (Negative)
 system:
   changes:
-    - _id: xs01uvaa
-      formula: '-1'
-      target: attack
-      type: untyped
-    - _id: ywa29n6c
-      formula: '-1'
-      target: wdamage
-      type: untyped
-    - _id: 0wyddrhp
+    0wyddrhp:
+      _id: 0wyddrhp
       formula: '-1'
       target: allSavingThrows
       type: untyped
-    - _id: qgh4wvhx
+    qgh4wvhx:
+      _id: qgh4wvhx
       formula: '-1'
       target: skills
+      type: untyped
+    xs01uvaa:
+      _id: xs01uvaa
+      formula: '-1'
+      target: attack
+      type: untyped
+    ywa29n6c:
+      _id: ywa29n6c
+      formula: '-1'
+      target: wdamage
       type: untyped
   description:
     instructions: <p>Set item level to caster level.</p>

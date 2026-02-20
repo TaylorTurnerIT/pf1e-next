@@ -15,7 +15,8 @@ system:
   aura:
     school: trs
   changes:
-    - _id: hbn2gsfe
+    hbn2gsfe:
+      _id: hbn2gsfe
       formula: '4'
       target: str
       type: enh

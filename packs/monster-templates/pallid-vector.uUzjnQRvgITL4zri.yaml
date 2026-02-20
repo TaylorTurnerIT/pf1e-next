@@ -6,21 +6,25 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Pallid Vector
 system:
   changes:
-    - _id: zl6d7xpj
-      formula: '3'
-      target: nac
-      type: untyped
-    - _id: 1hqd0m0j
+    1hqd0m0j:
+      _id: 1hqd0m0j
       formula: '2'
       target: str
       type: untyped
-    - _id: zyhoefdu
-      formula: '4'
-      target: con
-      type: untyped
-    - _id: 6sy57a4h
+    6sy57a4h:
+      _id: 6sy57a4h
       formula: '2'
       target: wis
+      type: untyped
+    zl6d7xpj:
+      _id: zl6d7xpj
+      formula: '3'
+      target: nac
+      type: untyped
+    zyhoefdu:
+      _id: zyhoefdu
+      formula: '4'
+      target: con
       type: untyped
   crOffset: '2'
   description:

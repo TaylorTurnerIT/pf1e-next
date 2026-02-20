@@ -7,29 +7,35 @@ img: systems/pf1/icons/spells/evil-eye-eerie-1.jpg
 name: Munavri
 system:
   changes:
-    - _id: e0sud2kn
-      formula: '4'
-      target: dex
+    5ipauh1s:
+      _id: 5ipauh1s
+      formula: '2'
+      target: cha
       type: racial
-    - _id: qxvws820
-      formula: '-2'
-      target: str
-      type: racial
-    - _id: 9bjy0gc8
+    9bjy0gc8:
+      _id: 9bjy0gc8
       formula: '2'
       target: con
       type: racial
-    - _id: kw0yjh4g
-      formula: '2'
-      target: int
-      type: racial
-    - _id: b77hp7xb
+    b77hp7xb:
+      _id: b77hp7xb
       formula: '2'
       target: wis
       type: racial
-    - _id: 5ipauh1s
+    e0sud2kn:
+      _id: e0sud2kn
+      formula: '4'
+      target: dex
+      type: racial
+    kw0yjh4g:
+      _id: kw0yjh4g
       formula: '2'
-      target: cha
+      target: int
+      type: racial
+    qxvws820:
+      _id: qxvws820
+      formula: '-2'
+      target: str
       type: racial
   creatureSubtypes:
     - munavri

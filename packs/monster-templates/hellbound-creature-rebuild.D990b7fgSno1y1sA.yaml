@@ -6,17 +6,20 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Hellbound Creature (Rebuild)
 system:
   changes:
-    - _id: vy9udlz7
-      formula: '1'
-      target: nac
+    d0ua6web:
+      _id: d0ua6web
+      formula: '2'
+      target: cha
       type: untyped
-    - _id: vs6nfscc
+    vs6nfscc:
+      _id: vs6nfscc
       formula: '2'
       target: str
       type: untyped
-    - _id: d0ua6web
-      formula: '2'
-      target: cha
+    vy9udlz7:
+      _id: vy9udlz7
+      formula: '1'
+      target: nac
       type: untyped
   crOffset: '1'
   description:

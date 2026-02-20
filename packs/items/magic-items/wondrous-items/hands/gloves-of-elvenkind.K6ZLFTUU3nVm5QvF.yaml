@@ -9,7 +9,8 @@ system:
   aura:
     school: trs
   changes:
-    - _id: 1m1EyAg7
+    1m1EyAg7:
+      _id: 1m1EyAg7
       formula: '5'
       target: skill.spl
       type: competence

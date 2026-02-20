@@ -7,21 +7,25 @@ img: systems/pf1/icons/races/aasimar.png
 name: Aasimar
 system:
   changes:
-    - _id: 9znnwx5o
-      formula: '2'
-      target: wis
-      type: racial
-    - _id: 78f2uhd2
+    78f2uhd2:
+      _id: 78f2uhd2
       formula: '2'
       target: cha
       type: racial
-    - _id: z8dsccn8
-      formula: '2'
-      target: skill.dip
-      type: racial
-    - _id: 9nqnt98u
+    9nqnt98u:
+      _id: 9nqnt98u
       formula: '2'
       target: skill.per
+      type: racial
+    9znnwx5o:
+      _id: 9znnwx5o
+      formula: '2'
+      target: wis
+      type: racial
+    z8dsccn8:
+      _id: z8dsccn8
+      formula: '2'
+      target: skill.dip
       type: racial
   creatureSubtypes:
     - native

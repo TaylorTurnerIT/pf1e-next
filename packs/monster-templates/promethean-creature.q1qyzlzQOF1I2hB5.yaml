@@ -6,11 +6,13 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Promethean Creature
 system:
   changes:
-    - _id: n4pxe9i9
+    n4pxe9i9:
+      _id: n4pxe9i9
       formula: '4'
       target: nac
       type: untyped
-    - _id: y7bihzse
+    y7bihzse:
+      _id: y7bihzse
       formula: '4'
       target: str
       type: untyped

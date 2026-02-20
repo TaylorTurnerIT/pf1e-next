@@ -6,7 +6,8 @@ img: icons/magic/control/fear-fright-shadow-monster-purple.webp
 name: Shadow Creature
 system:
   changes:
-    - _id: tURhrcVx
+    tURhrcVx:
+      _id: tURhrcVx
       formula: '@details.cr.total + 6'
       target: spellResist
       type: untyped

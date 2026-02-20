@@ -6,23 +6,28 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Hive Creature (Rebuild)
 system:
   changes:
-    - _id: ojij39ob
-      formula: '2'
-      target: nac
-      type: untyped
-    - _id: o5fe7yhx
-      formula: '2'
-      target: str
-      type: untyped
-    - _id: 0s9t4kv3
+    0s9t4kv3:
+      _id: 0s9t4kv3
       formula: '2'
       target: dex
       type: untyped
-    - _id: norb3tva
+    norb3tva:
+      _id: norb3tva
       formula: '2'
       target: con
       type: untyped
-    - _id: uumsjbel
+    o5fe7yhx:
+      _id: o5fe7yhx
+      formula: '2'
+      target: str
+      type: untyped
+    ojij39ob:
+      _id: ojij39ob
+      formula: '2'
+      target: nac
+      type: untyped
+    uumsjbel:
+      _id: uumsjbel
       formula: '-6'
       target: cha
       type: untyped

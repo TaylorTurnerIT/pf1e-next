@@ -6,7 +6,8 @@ img: systems/pf1/icons/feats/dodge.jpg
 name: Dodge
 system:
   changes:
-    - _id: 9onhsept
+    9onhsept:
+      _id: 9onhsept
       formula: '1'
       target: ac
       type: dodge

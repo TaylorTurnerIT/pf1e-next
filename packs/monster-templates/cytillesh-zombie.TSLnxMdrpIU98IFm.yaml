@@ -6,13 +6,15 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Cytillesh Zombie
 system:
   changes:
-    - _id: kyp8xkuv
-      formula: '10'
-      target: landSpeed
-      type: untyped
-    - _id: efw02qdv
+    efw02qdv:
+      _id: efw02qdv
       formula: '2'
       target: dex
+      type: untyped
+    kyp8xkuv:
+      _id: kyp8xkuv
+      formula: '10'
+      target: landSpeed
       type: untyped
   crOffset: '1'
   description:

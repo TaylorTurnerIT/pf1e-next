@@ -7,26 +7,31 @@ img: systems/pf1/icons/skills/weapon_39.jpg
 name: Debilitating Injury (Hampered)
 system:
   changes:
-    - _id: qa3vi5t4
+    8J2l9Ezd:
+      _id: 8J2l9Ezd
+      formula: max(5, floor(@attributes.speed.burrow.total / 2))
+      target: burrowSpeed
+      type: untyped
+    NreZr9rY:
+      _id: NreZr9rY
+      formula: max(5, floor(@attributes.speed.fly.total / 2))
+      target: flySpeed
+      type: untyped
+    nSsHRUd3:
+      _id: nSsHRUd3
+      formula: max(5, floor(@attributes.speed.climb.total / 2))
+      target: climbSpeed
+      type: untyped
+    qa3vi5t4:
+      _id: qa3vi5t4
       formula: max(5, floor(@attributes.speed.land.total / 2))
       operator: set
       target: landSpeed
       type: untyped
-    - _id: nSsHRUd3
-      formula: max(5, floor(@attributes.speed.climb.total / 2))
-      target: climbSpeed
-      type: untyped
-    - _id: vd8R8oJD
+    vd8R8oJD:
+      _id: vd8R8oJD
       formula: max(5, floor(@attributes.speed.swim.total / 2))
       target: swimSpeed
-      type: untyped
-    - _id: 8J2l9Ezd
-      formula: max(5, floor(@attributes.speed.burrow.total / 2))
-      target: burrowSpeed
-      type: untyped
-    - _id: NreZr9rY
-      formula: max(5, floor(@attributes.speed.fly.total / 2))
-      target: flySpeed
       type: untyped
   description:
     value: >-

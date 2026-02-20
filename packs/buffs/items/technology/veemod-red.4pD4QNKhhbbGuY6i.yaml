@@ -7,7 +7,8 @@ img: icons/magic/perception/orb-crystal-ball-scrying-blue.webp
 name: Veemod (Red)
 system:
   changes:
-    - _id: TXBNL2HG
+    TXBNL2HG:
+      _id: TXBNL2HG
       formula: '60'
       operator: set
       target: sensedv

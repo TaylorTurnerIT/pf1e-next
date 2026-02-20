@@ -6,46 +6,56 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Dream Eater
 system:
   changes:
-    - _id: ohy4ka7f
-      formula: '6'
-      target: str
-      type: untyped
-    - _id: c3g1aym8
-      formula: '2'
-      target: dex
-      type: untyped
-    - _id: yaaelrp6
-      formula: '4'
-      target: con
-      type: untyped
-    - _id: pee4t22q
-      formula: '2'
-      target: int
-      type: untyped
-    - _id: o699gqb2
-      formula: '2'
-      target: wis
-      type: untyped
-    - _id: k8unhuiu
-      formula: '4'
-      target: cha
-      type: untyped
-    - _id: jkthl9w9
-      formula: '4'
-      target: skill.per
-      type: racial
-    - _id: a852zcwe
-      formula: '4'
-      target: skill.ste
-      type: racial
-    - _id: tkkwji0o
-      formula: '8'
-      target: skill.kre
-      type: racial
-    - _id: 1l5f93ch
+    1l5f93ch:
+      _id: 1l5f93ch
       formula: '8'
       target: skill.kpl
       type: racial
+    a852zcwe:
+      _id: a852zcwe
+      formula: '4'
+      target: skill.ste
+      type: racial
+    c3g1aym8:
+      _id: c3g1aym8
+      formula: '2'
+      target: dex
+      type: untyped
+    jkthl9w9:
+      _id: jkthl9w9
+      formula: '4'
+      target: skill.per
+      type: racial
+    k8unhuiu:
+      _id: k8unhuiu
+      formula: '4'
+      target: cha
+      type: untyped
+    o699gqb2:
+      _id: o699gqb2
+      formula: '2'
+      target: wis
+      type: untyped
+    ohy4ka7f:
+      _id: ohy4ka7f
+      formula: '6'
+      target: str
+      type: untyped
+    pee4t22q:
+      _id: pee4t22q
+      formula: '2'
+      target: int
+      type: untyped
+    tkkwji0o:
+      _id: tkkwji0o
+      formula: '8'
+      target: skill.kre
+      type: racial
+    yaaelrp6:
+      _id: yaaelrp6
+      formula: '4'
+      target: con
+      type: untyped
   crOffset: '2'
   description:
     value: >-

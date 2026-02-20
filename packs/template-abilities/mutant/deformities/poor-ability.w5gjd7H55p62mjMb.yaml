@@ -8,7 +8,8 @@ name: Poor Ability
 system:
   abilityType: ex
   changes:
-    - _id: 7NuNGdaG
+    7NuNGdaG:
+      _id: 7NuNGdaG
       formula: '-4'
       target: str
       type: untyped

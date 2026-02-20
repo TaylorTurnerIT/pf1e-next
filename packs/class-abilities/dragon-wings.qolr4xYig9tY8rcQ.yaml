@@ -10,7 +10,8 @@ system:
     classes:
       - Bloodrager
   changes:
-    - _id: ib7i7j1s
+    ib7i7j1s:
+      _id: ib7i7j1s
       formula: 60 + if(gte(@class.unlevel, 16), 20)
       target: flySpeed
       type: base

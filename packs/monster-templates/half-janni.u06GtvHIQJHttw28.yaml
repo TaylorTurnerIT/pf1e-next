@@ -7,29 +7,35 @@ name: Half-Janni
 system:
   acquired: true
   changes:
-    - _id: r3lmmxht
-      formula: '1'
-      target: nac
+    8i73m8n7:
+      _id: 8i73m8n7
+      formula: '4'
+      target: cha
       type: untyped
-    - _id: q26ah9et
-      formula: '2'
-      target: str
-      type: untyped
-    - _id: f1vvi5ay
-      formula: '2'
-      target: dex
-      type: untyped
-    - _id: fe9oxusu
-      formula: '2'
-      target: int
-      type: untyped
-    - _id: dwygcat3
+    dwygcat3:
+      _id: dwygcat3
       formula: '4'
       target: wis
       type: untyped
-    - _id: 8i73m8n7
-      formula: '4'
-      target: cha
+    f1vvi5ay:
+      _id: f1vvi5ay
+      formula: '2'
+      target: dex
+      type: untyped
+    fe9oxusu:
+      _id: fe9oxusu
+      formula: '2'
+      target: int
+      type: untyped
+    q26ah9et:
+      _id: q26ah9et
+      formula: '2'
+      target: str
+      type: untyped
+    r3lmmxht:
+      _id: r3lmmxht
+      formula: '1'
+      target: nac
       type: untyped
   crOffset: '2'
   description:

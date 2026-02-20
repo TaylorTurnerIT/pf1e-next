@@ -6,7 +6,8 @@ img: icons/equipment/hand/gauntlet-tooled-leather-brown.webp
 name: Improved Drag
 system:
   changes:
-    - _id: f9kvnPVE
+    f9kvnPVE:
+      _id: f9kvnPVE
       formula: '2'
       target: cmb.drag
       type: untyped

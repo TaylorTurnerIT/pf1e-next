@@ -6,7 +6,8 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Fey-Touched Creature
 system:
   changes:
-    - _id: mrsplyh6
+    mrsplyh6:
+      _id: mrsplyh6
       formula: '2'
       target: will
       type: untyped

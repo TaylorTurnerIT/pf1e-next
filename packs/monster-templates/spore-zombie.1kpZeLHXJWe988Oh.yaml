@@ -6,11 +6,13 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Spore Zombie
 system:
   changes:
-    - _id: g74xnipa
+    g74xnipa:
+      _id: g74xnipa
       formula: '2'
       target: nac
       type: untyped
-    - _id: xlqtw7ic
+    xlqtw7ic:
+      _id: xlqtw7ic
       formula: '4'
       target: str
       type: untyped

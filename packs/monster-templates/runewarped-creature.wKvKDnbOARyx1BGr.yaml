@@ -6,25 +6,30 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Runewarped Creature
 system:
   changes:
-    - _id: t38ikx2l
-      formula: '2'
-      target: nac
-      type: untyped
-    - _id: o2o2qemw
-      formula: '4'
-      target: str
-      type: untyped
-    - _id: 400tm81b
+    400tm81b:
+      _id: 400tm81b
       formula: '2'
       target: con
       type: untyped
-    - _id: ct40lrgp
+    ct40lrgp:
+      _id: ct40lrgp
       formula: '-4'
       target: int
       type: untyped
-    - _id: lr24lcip
+    lr24lcip:
+      _id: lr24lcip
       formula: '-2'
       target: cha
+      type: untyped
+    o2o2qemw:
+      _id: o2o2qemw
+      formula: '4'
+      target: str
+      type: untyped
+    t38ikx2l:
+      _id: t38ikx2l
+      formula: '2'
+      target: nac
       type: untyped
   crOffset: '1'
   description:

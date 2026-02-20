@@ -13,27 +13,32 @@ system:
     - noAblScore.con
     - noAblScore.int
   changes:
-    - _id: qVisn9mF
-      formula: lookup(@size, 0, 0, 0, 1, 2, 3, 4, 7, 11)
-      target: nac
+    U42Ni0PN:
+      _id: U42Ni0PN
+      formula: '1'
+      target: bonusFeats
       type: untyped
-    - _id: o4t3xp26
-      formula: '2'
-      target: str
-      type: untyped
-    - _id: ZAvy5SZQ
+    ZAvy5SZQ:
+      _id: ZAvy5SZQ
       formula: '10'
       operator: set
       target: wis
       type: untyped
-    - _id: fqdIF4Py
+    fqdIF4Py:
+      _id: fqdIF4Py
       formula: '10'
       operator: set
       target: cha
       type: untyped
-    - _id: U42Ni0PN
-      formula: '1'
-      target: bonusFeats
+    o4t3xp26:
+      _id: o4t3xp26
+      formula: '2'
+      target: str
+      type: untyped
+    qVisn9mF:
+      _id: qVisn9mF
+      formula: lookup(@size, 0, 0, 0, 1, 2, 3, 4, 7, 11)
+      target: nac
       type: untyped
   creatureTypes:
     - undead

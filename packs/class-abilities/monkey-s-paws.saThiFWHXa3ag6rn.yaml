@@ -10,11 +10,13 @@ system:
     classes:
       - Vigilante
   changes:
-    - _id: ljqr5lsn
+    ljqr5lsn:
+      _id: ljqr5lsn
       formula: '4'
       target: skill.esc
       type: competence
-    - _id: qr4fdp29
+    qr4fdp29:
+      _id: qr4fdp29
       formula: '@attributes.speed.land.base'
       target: climbSpeed
       type: base

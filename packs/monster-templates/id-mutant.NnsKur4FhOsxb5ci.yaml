@@ -6,41 +6,50 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Id Mutant
 system:
   changes:
-    - _id: awyl915s
-      formula: '2'
-      target: nac
-      type: untyped
-    - _id: 47a3n170
-      formula: '10'
-      target: landSpeed
-      type: untyped
-    - _id: eu0hml3k
-      formula: '4'
-      target: skill.per
-      type: racial
-    - _id: 96cuxn7p
-      formula: '4'
-      target: skill.ste
-      type: racial
-    - _id: 1qmxdwxz
+    1qmxdwxz:
+      _id: 1qmxdwxz
       formula: '4'
       target: skill.sur
       type: racial
-    - _id: tl1xjkqv
-      formula: '4'
-      target: str
+    3oupo46k:
+      _id: 3oupo46k
+      formula: '-4'
+      target: cha
       type: untyped
-    - _id: ufn5qkau
-      formula: '4'
-      target: con
+    47a3n170:
+      _id: 47a3n170
+      formula: '10'
+      target: landSpeed
       type: untyped
-    - _id: m6u4efkm
+    96cuxn7p:
+      _id: 96cuxn7p
+      formula: '4'
+      target: skill.ste
+      type: racial
+    awyl915s:
+      _id: awyl915s
+      formula: '2'
+      target: nac
+      type: untyped
+    eu0hml3k:
+      _id: eu0hml3k
+      formula: '4'
+      target: skill.per
+      type: racial
+    m6u4efkm:
+      _id: m6u4efkm
       formula: '-6'
       target: int
       type: untyped
-    - _id: 3oupo46k
-      formula: '-4'
-      target: cha
+    tl1xjkqv:
+      _id: tl1xjkqv
+      formula: '4'
+      target: str
+      type: untyped
+    ufn5qkau:
+      _id: ufn5qkau
+      formula: '4'
+      target: con
       type: untyped
   crOffset: '1'
   description:

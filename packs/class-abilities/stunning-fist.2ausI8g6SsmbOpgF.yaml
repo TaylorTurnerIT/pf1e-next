@@ -26,7 +26,8 @@ system:
       - Monk
       - Monk (Unchained)
   changes:
-    - _id: QhK37Pp0
+    QhK37Pp0:
+      _id: QhK37Pp0
       formula: '1'
       target: bonusFeats
       type: untyped

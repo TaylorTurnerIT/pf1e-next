@@ -6,57 +6,70 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Hive Creature (Quick)
 system:
   changes:
-    - _id: einc517k
-      formula: '3'
-      target: nac
-      type: untyped
-    - _id: 8jc5ne3b
-      formula: '@attributes.hd.total'
-      target: mhp
-      type: untyped
-    - _id: vpsy5i2w
-      formula: '1'
-      target: mattack
-      type: untyped
-    - _id: bi77yiom
-      formula: '1'
-      target: wdamage
-      type: untyped
-    - _id: wg7s2yop
-      formula: '1'
-      target: strSkills
-      type: untyped
-    - _id: yybgs5l3
-      formula: '1'
-      target: strChecks
-      type: untyped
-    - _id: m7lwww61
-      formula: '1'
-      target: ref
-      type: untyped
-    - _id: 1g1jcxjj
-      formula: '1'
-      target: dexSkills
-      type: untyped
-    - _id: a2k0x65h
-      formula: '1'
-      target: dexChecks
-      type: untyped
-    - _id: p9cu147z
-      formula: '1'
-      target: conSkills
-      type: untyped
-    - _id: 0suhcrta
+    0suhcrta:
+      _id: 0suhcrta
       formula: '1'
       target: conChecks
       type: untyped
-    - _id: a3w6pbhg
+    1g1jcxjj:
+      _id: 1g1jcxjj
+      formula: '1'
+      target: dexSkills
+      type: untyped
+    8jc5ne3b:
+      _id: 8jc5ne3b
+      formula: '@attributes.hd.total'
+      target: mhp
+      type: untyped
+    a2k0x65h:
+      _id: a2k0x65h
+      formula: '1'
+      target: dexChecks
+      type: untyped
+    a3w6pbhg:
+      _id: a3w6pbhg
       formula: '-3'
       target: chaSkills
       type: untyped
-    - _id: r0qmkzok
+    bi77yiom:
+      _id: bi77yiom
+      formula: '1'
+      target: wdamage
+      type: untyped
+    einc517k:
+      _id: einc517k
+      formula: '3'
+      target: nac
+      type: untyped
+    m7lwww61:
+      _id: m7lwww61
+      formula: '1'
+      target: ref
+      type: untyped
+    p9cu147z:
+      _id: p9cu147z
+      formula: '1'
+      target: conSkills
+      type: untyped
+    r0qmkzok:
+      _id: r0qmkzok
       formula: '-3'
       target: chaChecks
+      type: untyped
+    vpsy5i2w:
+      _id: vpsy5i2w
+      formula: '1'
+      target: mattack
+      type: untyped
+    wg7s2yop:
+      _id: wg7s2yop
+      formula: '1'
+      target: strSkills
+      type: untyped
+    yybgs5l3:
+      _id: yybgs5l3
+      formula: '1'
+      target: strChecks
       type: untyped
   crOffset: '1'
   description:

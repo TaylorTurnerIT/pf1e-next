@@ -6,7 +6,8 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Soulbound Construct
 system:
   changes:
-    - _id: hl7vgx6t
+    hl7vgx6t:
+      _id: hl7vgx6t
       formula: '@abilities.cha.mod'
       target: ac
       type: deflection

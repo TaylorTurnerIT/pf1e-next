@@ -7,11 +7,13 @@ img: icons/magic/defensive/shield-barrier-flaming-diamond-teal-purple.webp
 name: Ward
 system:
   changes:
-    - _id: yXliK2TX
+    yXliK2TX:
+      _id: yXliK2TX
       formula: 2 + clamp(floor(@item.level / 8), 0, 2)
       target: ac
       type: deflection
-    - _id: ztHP3if0
+    ztHP3if0:
+      _id: ztHP3if0
       formula: 2 + clamp(floor(@item.level / 8), 0, 2)
       target: allSavingThrows
       type: resist

@@ -6,7 +6,8 @@ img: icons/magic/nature/leaf-glow-maple-teal.webp
 name: Druid (Rebuild)
 system:
   changes:
-    - _id: ijym7ttr
+    ijym7ttr:
+      _id: ijym7ttr
       formula: '4'
       target: wis
       type: untyped

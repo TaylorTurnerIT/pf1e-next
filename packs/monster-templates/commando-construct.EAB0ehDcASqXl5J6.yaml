@@ -6,15 +6,18 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Commando Construct
 system:
   changes:
-    - _id: 1groe6gk
-      formula: '4'
-      target: nac
-      type: untyped
-    - _id: 0w1amtep
+    0w1amtep:
+      _id: 0w1amtep
       formula: '4'
       target: str
       type: untyped
-    - _id: 95wfa9wi
+    1groe6gk:
+      _id: 1groe6gk
+      formula: '4'
+      target: nac
+      type: untyped
+    95wfa9wi:
+      _id: 95wfa9wi
       formula: '4'
       target: dex
       type: untyped

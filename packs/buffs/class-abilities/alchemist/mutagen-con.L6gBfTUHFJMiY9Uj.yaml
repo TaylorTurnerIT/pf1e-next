@@ -7,17 +7,20 @@ img: icons/tools/laboratory/vial-orange.webp
 name: Mutagen, Con
 system:
   changes:
-    - _id: z8sjbmbz
-      formula: '4'
-      target: con
+    ig61op2j:
+      _id: ig61op2j
+      formula: '2'
+      target: nac
       type: alchemical
-    - _id: z55z4u8d
+    z55z4u8d:
+      _id: z55z4u8d
       formula: '-2'
       target: cha
       type: alchemical
-    - _id: ig61op2j
-      formula: '2'
-      target: nac
+    z8sjbmbz:
+      _id: z8sjbmbz
+      formula: '4'
+      target: con
       type: alchemical
   description:
     instructions: <p>Set item level to class level.</p>

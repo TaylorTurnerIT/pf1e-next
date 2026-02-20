@@ -6,11 +6,13 @@ img: icons/sundries/documents/document-bound-white.webp
 name: Breadth of Experience
 system:
   changes:
-    - _id: IoMj6vvU
+    IoMj6vvU:
+      _id: IoMj6vvU
       formula: '2'
       target: skill.knowledge
       type: untyped
-    - _id: cd2aQha5
+    cd2aQha5:
+      _id: cd2aQha5
       formula: '2'
       target: skill.pro
       type: untyped

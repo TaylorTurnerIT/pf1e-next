@@ -7,25 +7,30 @@ name: Giant (Rebuild)
 system:
   acquired: true
   changes:
-    - _id: eeekz08l
+    e7KzQhx6:
+      _id: e7KzQhx6
+      formula: '1'
+      target: size
+      type: untyped
+    eeekz08l:
+      _id: eeekz08l
       formula: '4'
       target: str
       type: size
-    - _id: fezi8wh2
+    fezi8wh2:
+      _id: fezi8wh2
       formula: '4'
       target: con
       type: size
-    - _id: mjs7jhei
+    mjs7jhei:
+      _id: mjs7jhei
       formula: '-2'
       target: dex
       type: untyped
-    - _id: zos71i47
+    zos71i47:
+      _id: zos71i47
       formula: '3'
       target: nac
-      type: untyped
-    - _id: e7KzQhx6
-      formula: '1'
-      target: size
       type: untyped
   crOffset: '1'
   description:

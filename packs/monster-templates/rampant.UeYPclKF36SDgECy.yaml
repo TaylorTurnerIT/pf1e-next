@@ -6,7 +6,8 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Rampant
 system:
   changes:
-    - _id: syfbp4ay
+    syfbp4ay:
+      _id: syfbp4ay
       formula: '4'
       target: con
       type: untyped

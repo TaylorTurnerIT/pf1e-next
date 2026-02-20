@@ -13,25 +13,30 @@ items:
     name: Goblin
     system:
       changes:
-        - _id: tWPmjRRQ
-          formula: '4'
-          target: dex
-          type: racial
-        - _id: uJv0A4ng
-          formula: '-2'
-          target: str
-          type: racial
-        - _id: YlhewGKK
-          formula: '-2'
-          target: cha
-          type: racial
-        - _id: EBWwgK7y
+        EBWwgK7y:
+          _id: EBWwgK7y
           formula: '4'
           target: skill.rid
           type: racial
-        - _id: Z6rTzTP6
+        YlhewGKK:
+          _id: YlhewGKK
+          formula: '-2'
+          target: cha
+          type: racial
+        Z6rTzTP6:
+          _id: Z6rTzTP6
           formula: '4'
           target: skill.ste
+          type: racial
+        tWPmjRRQ:
+          _id: tWPmjRRQ
+          formula: '4'
+          target: dex
+          type: racial
+        uJv0A4ng:
+          _id: uJv0A4ng
+          formula: '-2'
+          target: str
           type: racial
       creatureSubtypes:
         - goblinoid
@@ -126,7 +131,8 @@ items:
         spells: alchemy
         type: prepared
       changes:
-        - _id: GMNN1tvb
+        GMNN1tvb:
+          _id: GMNN1tvb
           formula: '@classes.alchemist.level'
           target: skill.crf.crf1
           type: untyped
@@ -448,7 +454,8 @@ items:
         classes:
           - Alchemist
       changes:
-        - _id: w8hpNq95
+        w8hpNq95:
+          _id: w8hpNq95
           formula: '1'
           target: bonusFeats
           type: untyped
@@ -564,7 +571,8 @@ items:
         classes:
           - Alchemist
       changes:
-        - _id: 78MfyoCU
+        78MfyoCU:
+          _id: 78MfyoCU
           formula: '1'
           target: bonusFeats
           type: untyped
@@ -689,7 +697,8 @@ items:
     name: Toughness
     system:
       changes:
-        - _id: WVx9yl4T
+        WVx9yl4T:
+          _id: WVx9yl4T
           formula: max(3, @attributes.hd.total)
           target: mhp
           type: untyped
@@ -1662,7 +1671,8 @@ items:
     system:
       abilityType: ex
       changes:
-        - _id: X3tGp3Mi
+        X3tGp3Mi:
+          _id: X3tGp3Mi
           formula: '60'
           operator: set
           target: sensedv

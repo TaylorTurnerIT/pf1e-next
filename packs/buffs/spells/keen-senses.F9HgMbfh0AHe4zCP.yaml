@@ -9,7 +9,8 @@ system:
   changeFlags:
     - lowLightVision
   changes:
-    - _id: 882nvmi7
+    882nvmi7:
+      _id: 882nvmi7
       formula: '2'
       target: skill.per
       type: competence

@@ -16,7 +16,8 @@ system:
       name: Use
       sort: 0
   changes:
-    - _id: 7ufw57l2
+    7ufw57l2:
+      _id: 7ufw57l2
       formula: 1 + floor(@class.unlevel / 5)
       target: str
       type: enh

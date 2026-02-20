@@ -10,7 +10,8 @@ system:
     classes:
       - Sorcerer
   changes:
-    - _id: 4we3ax55
+    4we3ax55:
+      _id: 4we3ax55
       formula: '5'
       target: ref
       type: racial

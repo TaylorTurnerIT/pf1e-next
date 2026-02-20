@@ -6,11 +6,13 @@ img: systems/pf1/icons/feats/persuasive.jpg
 name: Persuasive
 system:
   changes:
-    - _id: dxpiteim
+    dxpiteim:
+      _id: dxpiteim
       formula: 2 + if(gte(@skills.dip.rank, 10), 2)
       target: skill.dip
       type: untyped
-    - _id: phdvf0la
+    phdvf0la:
+      _id: phdvf0la
       formula: 2 + if(gte(@skills.int.rank, 10), 2)
       target: skill.int
       type: untyped

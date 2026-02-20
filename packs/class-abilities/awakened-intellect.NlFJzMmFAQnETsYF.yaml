@@ -9,7 +9,8 @@ system:
     classes:
       - Alchemist
   changes:
-    - _id: w6v6l34r
+    w6v6l34r:
+      _id: w6v6l34r
       formula: '2'
       target: int
       type: untyped

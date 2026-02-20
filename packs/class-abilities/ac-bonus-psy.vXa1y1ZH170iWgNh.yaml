@@ -10,17 +10,19 @@ system:
     classes:
       - Psychic
   changes:
-    - _id: xjtaratc
-      formula: >-
-        max(0, 1 - @shield.type - @armor.type - @attributes.encumbrance.level) *
-        @abilities.wis.mod
-      target: ac
-      type: untyped
-    - _id: 18jtneni
+    18jtneni:
+      _id: 18jtneni
       formula: >-
         max(0, 1 - @shield.type - @armor.type - @attributes.encumbrance.level) *
         @abilities.wis.mod
       target: cmd
+      type: untyped
+    xjtaratc:
+      _id: xjtaratc
+      formula: >-
+        max(0, 1 - @shield.type - @armor.type - @attributes.encumbrance.level) *
+        @abilities.wis.mod
+      target: ac
       type: untyped
   description:
     value: >-

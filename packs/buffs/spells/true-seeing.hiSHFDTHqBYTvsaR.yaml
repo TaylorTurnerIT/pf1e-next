@@ -7,7 +7,8 @@ img: icons/magic/perception/eye-ringed-glow-angry-large-teal.webp
 name: True Seeing
 system:
   changes:
-    - _id: I9WS5kKI
+    I9WS5kKI:
+      _id: I9WS5kKI
       formula: '120'
       operator: set
       target: sensetr

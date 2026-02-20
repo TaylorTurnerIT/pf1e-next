@@ -10,7 +10,8 @@ system:
     classes:
       - Wizard
   changes:
-    - _id: 36sr2mrb
+    36sr2mrb:
+      _id: 36sr2mrb
       formula: '3'
       target: skill.kpl
       type: untyped

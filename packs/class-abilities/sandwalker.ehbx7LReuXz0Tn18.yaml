@@ -10,7 +10,8 @@ system:
     classes:
       - Sorcerer
   changes:
-    - _id: ths7d87l
+    ths7d87l:
+      _id: ths7d87l
       formula: '30'
       target: burrowSpeed
       type: base

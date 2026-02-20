@@ -7,7 +7,8 @@ name: Wizard (Rebuild)
 system:
   acquired: true
   changes:
-    - _id: o4asm6lz
+    o4asm6lz:
+      _id: o4asm6lz
       formula: '4'
       target: int
       type: untyped

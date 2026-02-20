@@ -9,7 +9,8 @@ system:
     classes:
       - Alchemist
   changes:
-    - _id: j83znksr
+    j83znksr:
+      _id: j83znksr
       formula: '4'
       target: skill.swm
       type: alchemical

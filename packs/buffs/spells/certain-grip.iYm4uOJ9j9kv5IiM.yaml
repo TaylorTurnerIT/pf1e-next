@@ -7,7 +7,8 @@ img: icons/equipment/hand/gauntlet-simple-leather-brown-gold.webp
 name: Certain Grip
 system:
   changes:
-    - _id: rqnwzaal
+    rqnwzaal:
+      _id: rqnwzaal
       formula: '4'
       target: skill.clm
       type: competence

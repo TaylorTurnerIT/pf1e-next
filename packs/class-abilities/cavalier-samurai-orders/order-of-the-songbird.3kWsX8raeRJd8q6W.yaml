@@ -10,7 +10,8 @@ system:
     classes:
       - Samurai
   changes:
-    - _id: QHfdFb0z
+    QHfdFb0z:
+      _id: QHfdFb0z
       formula: floor(@class.level / 2)
       target: skill.crf
       type: untyped

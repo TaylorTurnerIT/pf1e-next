@@ -31,7 +31,8 @@ system:
     classes:
       - Shaman
   changes:
-    - _id: IEKjNiJn
+    IEKjNiJn:
+      _id: IEKjNiJn
       formula: '1'
       target: bonusFeats
       type: untyped

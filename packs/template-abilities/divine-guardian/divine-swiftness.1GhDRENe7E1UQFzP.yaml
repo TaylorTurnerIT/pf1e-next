@@ -8,13 +8,15 @@ name: Divine Swiftness
 system:
   abilityType: ex
   changes:
-    - _id: x0wXMmps
-      formula: '4'
-      target: init
-      type: untyped
-    - _id: btQNe9Ig
+    btQNe9Ig:
+      _id: btQNe9Ig
       formula: '@attributes.speed.land.base'
       target: landSpeed
+      type: untyped
+    x0wXMmps:
+      _id: x0wXMmps
+      formula: '4'
+      target: init
       type: untyped
   description:
     instructions: >-

@@ -10,7 +10,8 @@ system:
     classes:
       - Oracle
   changes:
-    - _id: ByZu64WV
+    ByZu64WV:
+      _id: ByZu64WV
       formula: if(gte(@class.unlevel, 7), 1)
       target: bonusFeats
       type: untyped

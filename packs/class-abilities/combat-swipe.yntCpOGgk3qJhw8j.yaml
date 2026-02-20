@@ -12,7 +12,8 @@ system:
       - Investigator
       - Ninja
   changes:
-    - _id: gTzBpTLK
+    gTzBpTLK:
+      _id: gTzBpTLK
       formula: '1'
       target: bonusFeats
       type: untyped

@@ -7,7 +7,8 @@ name: Flexible Enhancement
 system:
   abilityType: su
   changes:
-    - _id: NZFSXX4B
+    NZFSXX4B:
+      _id: NZFSXX4B
       formula: 1 + floor(@class.unlevel / 5)
       target: dex
       type: enh

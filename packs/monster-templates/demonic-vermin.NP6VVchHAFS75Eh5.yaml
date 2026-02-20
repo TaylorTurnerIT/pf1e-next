@@ -6,17 +6,20 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Demonic Vermin
 system:
   changes:
-    - _id: hdesxp5r
+    0affessr:
+      _id: 0affessr
+      formula: '2'
+      target: con
+      type: untyped
+    hdesxp5r:
+      _id: hdesxp5r
       formula: '2'
       target: nac
       type: untyped
-    - _id: optcc9z5
+    optcc9z5:
+      _id: optcc9z5
       formula: '4'
       target: str
-      type: untyped
-    - _id: 0affessr
-      formula: '2'
-      target: con
       type: untyped
   crOffset: '1'
   description:

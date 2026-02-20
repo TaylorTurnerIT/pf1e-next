@@ -10,7 +10,8 @@ system:
     classes:
       - Eidolon (Unchained)
   changes:
-    - _id: mirdwwof
+    mirdwwof:
+      _id: mirdwwof
       formula: floor(@attributes.speed.land.base / 2)
       target: burrowSpeed
       type: base

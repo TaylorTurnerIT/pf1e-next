@@ -10,14 +10,16 @@ system:
     classes:
       - Sorcerer
   changes:
-    - _id: vk3jemkk
-      formula: 30 + if(gte(@class.unlevel, 15), 30)
-      target: swimSpeed
-      type: base
-    - _id: uq8lnaor
+    uq8lnaor:
+      _id: uq8lnaor
       formula: if(gte(@class.unlevel, 9), 1)
       target: nac
       type: untyped
+    vk3jemkk:
+      _id: vk3jemkk
+      formula: 30 + if(gte(@class.unlevel, 15), 30)
+      target: swimSpeed
+      type: base
   description:
     value: >-
       <p>At 3rd level, you gain a swim <em>speed</em> of 30 feet. At 9th level,

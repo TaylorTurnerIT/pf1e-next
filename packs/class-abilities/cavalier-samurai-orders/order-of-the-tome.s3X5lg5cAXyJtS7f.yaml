@@ -11,7 +11,8 @@ system:
       - Cavalier
       - Samurai
   changes:
-    - _id: LT5NYzz2
+    LT5NYzz2:
+      _id: LT5NYzz2
       formula: if(@skills.lin.rank, max(1, floor(@class.level / 2)))
       target: skill.lin
       type: untyped

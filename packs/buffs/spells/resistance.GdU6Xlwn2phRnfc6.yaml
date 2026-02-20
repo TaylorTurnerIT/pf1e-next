@@ -7,7 +7,8 @@ img: icons/magic/defensive/shield-barrier-glowing-triangle-teal.webp
 name: Resistance
 system:
   changes:
-    - _id: 6q14yfli
+    6q14yfli:
+      _id: 6q14yfli
       formula: '1'
       operator: set
       target: allSavingThrows

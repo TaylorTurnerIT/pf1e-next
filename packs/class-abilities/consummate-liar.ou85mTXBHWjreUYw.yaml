@@ -9,7 +9,8 @@ system:
     classes:
       - Mesmerist
   changes:
-    - _id: 8v5u4pi6
+    8v5u4pi6:
+      _id: 8v5u4pi6
       formula: max(1, floor(@class.unlevel / 2))
       target: skill.blf
       type: untyped

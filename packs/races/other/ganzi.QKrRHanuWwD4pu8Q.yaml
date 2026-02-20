@@ -7,23 +7,28 @@ img: icons/creatures/abilities/tail-swipe-green.webp
 name: Ganzi
 system:
   changes:
-    - _id: lndm8a6h
-      formula: '2'
-      target: con
-      type: racial
-    - _id: 0upeyqnv
+    0upeyqnv:
+      _id: 0upeyqnv
       formula: '2'
       target: cha
       type: racial
-    - _id: 5e3pgybm
+    5e3pgybm:
+      _id: 5e3pgybm
       formula: '-2'
       target: int
       type: racial
-    - _id: fd8wyhkr
+    fd8wyhkr:
+      _id: fd8wyhkr
       formula: '2'
       target: skill.sen
       type: racial
-    - _id: ozblcz4r
+    lndm8a6h:
+      _id: lndm8a6h
+      formula: '2'
+      target: con
+      type: racial
+    ozblcz4r:
+      _id: ozblcz4r
       formula: '2'
       target: skill.sur
       type: racial

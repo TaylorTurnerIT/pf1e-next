@@ -6,7 +6,8 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Failed Prophet
 system:
   changes:
-    - _id: eg24uam0
+    eg24uam0:
+      _id: eg24uam0
       formula: '5'
       target: nac
       type: base

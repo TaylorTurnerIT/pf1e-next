@@ -10,7 +10,8 @@ system:
     classes:
       - Vigilante
   changes:
-    - _id: VIDg70Qw
+    VIDg70Qw:
+      _id: VIDg70Qw
       formula: '1'
       target: bonusFeats
       type: untyped

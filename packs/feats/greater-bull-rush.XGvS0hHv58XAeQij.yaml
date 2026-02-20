@@ -6,7 +6,8 @@ img: systems/pf1/icons/feats/greater-bull-rush.jpg
 name: Greater Bull Rush
 system:
   changes:
-    - _id: gCtN2mXh
+    gCtN2mXh:
+      _id: gCtN2mXh
       formula: '2'
       target: cmb.bullRush
       type: untyped

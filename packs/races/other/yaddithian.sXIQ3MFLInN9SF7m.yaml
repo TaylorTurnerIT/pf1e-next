@@ -7,29 +7,35 @@ img: icons/creatures/eyes/lizard-single-slit-pink.webp
 name: Yaddithian
 system:
   changes:
-    - _id: 98zj9gl2
+    49umhs7d:
+      _id: 49umhs7d
       formula: '2'
-      target: con
+      target: skill.spl
       type: racial
-    - _id: 6099nxwc
+    6099nxwc:
+      _id: 6099nxwc
       formula: '2'
       target: int
       type: racial
-    - _id: os4rmk3g
-      formula: '-2'
-      target: wis
-      type: racial
-    - _id: 9b15p13d
-      formula: '1'
-      target: nac
-      type: base
-    - _id: 7qtnx2wd
+    7qtnx2wd:
+      _id: 7qtnx2wd
       formula: '2'
       target: skill.knowledge
       type: racial
-    - _id: 49umhs7d
+    98zj9gl2:
+      _id: 98zj9gl2
       formula: '2'
-      target: skill.spl
+      target: con
+      type: racial
+    9b15p13d:
+      _id: 9b15p13d
+      formula: '1'
+      target: nac
+      type: base
+    os4rmk3g:
+      _id: os4rmk3g
+      formula: '-2'
+      target: wis
       type: racial
   creatureTypes:
     - aberration

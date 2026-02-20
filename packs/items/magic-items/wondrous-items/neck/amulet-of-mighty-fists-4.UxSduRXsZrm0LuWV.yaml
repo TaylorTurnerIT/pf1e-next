@@ -9,13 +9,15 @@ system:
   aura:
     school: evo
   changes:
-    - _id: nrUKU1Vo
-      formula: '4'
-      target: nattack
-      type: enh
-    - _id: Xi2Lmqq1
+    Xi2Lmqq1:
+      _id: Xi2Lmqq1
       formula: '4'
       target: ndamage
+      type: enh
+    nrUKU1Vo:
+      _id: nrUKU1Vo
+      formula: '4'
+      target: nattack
       type: enh
   cl: 5
   description:

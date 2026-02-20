@@ -7,21 +7,25 @@ img: icons/magic/control/mouth-smile-deception-purple.webp
 name: Drow
 system:
   changes:
-    - _id: eluzxbln
+    bxulps2r:
+      _id: bxulps2r
       formula: '2'
-      target: dex
+      target: skill.per
       type: racial
-    - _id: ehmqmvuj
+    ehmqmvuj:
+      _id: ehmqmvuj
       formula: '2'
       target: cha
       type: racial
-    - _id: lf57ppe3
+    eluzxbln:
+      _id: eluzxbln
+      formula: '2'
+      target: dex
+      type: racial
+    lf57ppe3:
+      _id: lf57ppe3
       formula: '-2'
       target: con
-      type: racial
-    - _id: bxulps2r
-      formula: '2'
-      target: skill.per
       type: racial
   contextNotes:
     RC6uMiAPZr0cG69f:

@@ -7,17 +7,20 @@ img: systems/pf1/icons/races/sylph.png
 name: Sylph
 system:
   changes:
-    - _id: ns2qx9st
+    7cywsu4c:
+      _id: 7cywsu4c
+      formula: '-2'
+      target: con
+      type: racial
+    ns2qx9st:
+      _id: ns2qx9st
       formula: '2'
       target: dex
       type: racial
-    - _id: y58ykwmf
+    y58ykwmf:
+      _id: y58ykwmf
       formula: '2'
       target: int
-      type: racial
-    - _id: 7cywsu4c
-      formula: '-2'
-      target: con
       type: racial
   creatureSubtypes:
     - native

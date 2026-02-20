@@ -12,7 +12,8 @@ system:
     classes:
       - Slayer
   changes:
-    - _id: 50bNxFUo
+    50bNxFUo:
+      _id: 50bNxFUo
       formula: if(eq(@armor.type, 3), -floor(@class.unlevel / 6))
       target: acpA
       type: untyped

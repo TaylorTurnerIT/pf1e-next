@@ -10,11 +10,13 @@ system:
     type: absolute
     value: lg
   changes:
-    - _id: 3sbsg5ej
+    3sbsg5ej:
+      _id: 3sbsg5ej
       formula: '4'
       target: str
       type: untyped
-    - _id: lb8ttkqk
+    lb8ttkqk:
+      _id: lb8ttkqk
       formula: '4'
       target: cha
       type: untyped

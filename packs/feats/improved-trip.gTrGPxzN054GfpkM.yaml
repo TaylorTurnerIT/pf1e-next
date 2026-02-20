@@ -6,7 +6,8 @@ img: systems/pf1/icons/feats/improved-trip.jpg
 name: Improved Trip
 system:
   changes:
-    - _id: LAKqR1jn
+    LAKqR1jn:
+      _id: LAKqR1jn
       formula: '2'
       target: cmb.trip
       type: untyped

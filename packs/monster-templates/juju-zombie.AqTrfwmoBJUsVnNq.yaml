@@ -13,26 +13,31 @@ system:
   changeFlags:
     - noAblScore.con
   changes:
-    - _id: 400qukef
+    400qukef:
+      _id: 400qukef
       formula: '3'
       target: nac
       type: untyped
-    - _id: 91xmmjdb
+    91xmmjdb:
+      _id: 91xmmjdb
       formula: '4'
       target: str
       type: untyped
-    - _id: a43w1rgk
+    a43w1rgk:
+      _id: a43w1rgk
       formula: '2'
       target: dex
       type: untyped
-    - _id: vc04sz3r
-      formula: '8'
-      target: skill.clm
-      type: racial
-    - _id: h6lQ9dtJ
+    h6lQ9dtJ:
+      _id: h6lQ9dtJ
       formula: '2'
       target: bonusFeats
       type: untyped
+    vc04sz3r:
+      _id: vc04sz3r
+      formula: '8'
+      target: skill.clm
+      type: racial
   crOffset: '1'
   creatureTypes:
     - undead

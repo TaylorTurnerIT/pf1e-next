@@ -11,7 +11,8 @@ system:
     classes:
       - Kineticist
   changes:
-    - _id: 42rdnik7
+    42rdnik7:
+      _id: 42rdnik7
       formula: '20'
       target: swimSpeed
       type: base

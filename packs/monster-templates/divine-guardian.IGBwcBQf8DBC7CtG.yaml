@@ -7,26 +7,31 @@ name: Divine Guardian
 system:
   acquired: true
   changes:
-    - _id: yk1zk643
-      formula: '4'
-      target: wis
-      type: untyped
-    - _id: 8o4lv241
-      formula: '4'
-      target: cha
-      type: untyped
-    - _id: 01NtEFaD
+    01NtEFaD:
+      _id: 01NtEFaD
       formula: if(lte(@abilities.int.total, 2), 1) * 4
       target: int
       type: untyped
-    - _id: v9mn6iws
-      formula: '5'
-      target: skill.per
-      type: racial
-    - _id: 585jzhn9
+    585jzhn9:
+      _id: 585jzhn9
       formula: '5'
       target: skill.sen
       type: racial
+    8o4lv241:
+      _id: 8o4lv241
+      formula: '4'
+      target: cha
+      type: untyped
+    v9mn6iws:
+      _id: v9mn6iws
+      formula: '5'
+      target: skill.per
+      type: racial
+    yk1zk643:
+      _id: yk1zk643
+      formula: '4'
+      target: wis
+      type: untyped
   ci:
     - disease
     - mindAffecting

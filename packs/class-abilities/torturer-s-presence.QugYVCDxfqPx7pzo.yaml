@@ -10,7 +10,8 @@ system:
     classes:
       - Inquisitor
   changes:
-    - _id: m7qcs1nc
+    m7qcs1nc:
+      _id: m7qcs1nc
       formula: '2'
       target: skill.int
       type: untyped

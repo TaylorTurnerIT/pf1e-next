@@ -10,7 +10,8 @@ system:
     classes:
       - Swashbuckler
   changes:
-    - _id: rivltfwf
+    rivltfwf:
+      _id: rivltfwf
       formula: floor((@class.unlevel + 1) / 4)
       target: ac
       type: dodge

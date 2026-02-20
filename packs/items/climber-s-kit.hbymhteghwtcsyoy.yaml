@@ -6,7 +6,8 @@ img: icons/containers/chest/chest-simple-box-red.webp
 name: Climber's Kit
 system:
   changes:
-    - _id: ppbnq9b3
+    ppbnq9b3:
+      _id: ppbnq9b3
       formula: '2'
       target: skill.clm
       type: circumstance

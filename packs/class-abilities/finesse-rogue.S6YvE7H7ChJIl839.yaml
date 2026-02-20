@@ -12,7 +12,8 @@ system:
       - Slayer
       - Ninja
   changes:
-    - _id: gett7cs3
+    gett7cs3:
+      _id: gett7cs3
       formula: '1'
       target: bonusFeats
       type: untyped

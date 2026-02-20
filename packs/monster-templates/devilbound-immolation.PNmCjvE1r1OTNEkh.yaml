@@ -11,21 +11,25 @@ system:
     type: relative
     value: e
   changes:
-    - _id: khgd24yb
-      formula: '4'
-      target: nac
+    1udcbeno:
+      _id: 1udcbeno
+      formula: '2'
+      target: cha
       type: untyped
-    - _id: dckzvayf
+    dckzvayf:
+      _id: dckzvayf
       formula: '2'
       target: con
       type: untyped
-    - _id: tmif69ab
+    khgd24yb:
+      _id: khgd24yb
+      formula: '4'
+      target: nac
+      type: untyped
+    tmif69ab:
+      _id: tmif69ab
       formula: '2'
       target: str
-      type: untyped
-    - _id: 1udcbeno
-      formula: '2'
-      target: cha
       type: untyped
   contextNotes:
     LXpDmBPorbHCcZIl:

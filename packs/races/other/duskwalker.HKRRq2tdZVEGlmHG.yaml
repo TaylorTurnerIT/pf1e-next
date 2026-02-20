@@ -7,25 +7,30 @@ img: icons/magic/unholy/silhouette-light-fire-blue.webp
 name: Duskwalker
 system:
   changes:
-    - _id: wahtpdue
-      formula: '2'
-      target: dex
-      type: racial
-    - _id: a2ffn1nh
+    a2ffn1nh:
+      _id: a2ffn1nh
       formula: '2'
       target: wis
       type: racial
-    - _id: bdhjjrf5
+    bdhjjrf5:
+      _id: bdhjjrf5
       formula: '-2'
       target: con
       type: racial
-    - _id: zkucmlpj
-      formula: '2'
-      target: skill.kre
-      type: racial
-    - _id: ekugc8zo
+    ekugc8zo:
+      _id: ekugc8zo
       formula: '2'
       target: skill.hea
+      type: racial
+    wahtpdue:
+      _id: wahtpdue
+      formula: '2'
+      target: dex
+      type: racial
+    zkucmlpj:
+      _id: zkucmlpj
+      formula: '2'
+      target: skill.kre
       type: racial
   contextNotes:
     mYu0M38jxVr7rsoY:

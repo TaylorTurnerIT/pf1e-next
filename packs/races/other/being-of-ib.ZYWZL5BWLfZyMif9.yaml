@@ -7,17 +7,20 @@ img: icons/creatures/fish/fish-man-eye-green.webp
 name: Being of Ib
 system:
   changes:
-    - _id: ZpHIdrY8
-      formula: '-4'
-      target: str
-      type: racial
-    - _id: HUcZBU6P
+    HUcZBU6P:
+      _id: HUcZBU6P
       formula: '-2'
       target: con
       type: racial
-    - _id: TYKCHlH3
+    TYKCHlH3:
+      _id: TYKCHlH3
       formula: '4'
       target: wis
+      type: racial
+    ZpHIdrY8:
+      _id: ZpHIdrY8
+      formula: '-4'
+      target: str
       type: racial
   classSkills:
     - swm

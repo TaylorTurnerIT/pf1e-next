@@ -15,7 +15,8 @@ system:
   aura:
     school: trs
   changes:
-    - _id: 3829rluc
+    3829rluc:
+      _id: 3829rluc
       formula: '2'
       target: cha
       type: enh

@@ -7,11 +7,13 @@ img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: For the King
 system:
   changes:
-    - _id: O9k7JjFZ
+    O9k7JjFZ:
+      _id: O9k7JjFZ
       formula: '@item.level'
       target: attack
       type: competence
-    - _id: buAP6QzU
+    buAP6QzU:
+      _id: buAP6QzU
       formula: '@item.level'
       target: damage
       type: competence

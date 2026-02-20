@@ -7,7 +7,8 @@ img: icons/tools/laboratory/vials-blue-pink.webp
 name: Alchemist's Lab
 system:
   changes:
-    - _id: 495kqpu8
+    495kqpu8:
+      _id: 495kqpu8
       formula: '2'
       target: skill.crf.alchemy
       type: circumstance

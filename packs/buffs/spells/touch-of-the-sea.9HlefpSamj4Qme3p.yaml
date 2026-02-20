@@ -7,7 +7,8 @@ img: icons/commodities/gems/pearl-water.webp
 name: Touch of the Sea
 system:
   changes:
-    - _id: abyzt1td
+    abyzt1td:
+      _id: abyzt1td
       formula: '30'
       operator: set
       target: swimSpeed

@@ -7,15 +7,18 @@ img: icons/tools/laboratory/vial-orange.webp
 name: Mutagen, Str
 system:
   changes:
-    - _id: 5em86dex
+    5em86dex:
+      _id: 5em86dex
       formula: '4'
       target: str
       type: alchemical
-    - _id: jieaewfc
+    jieaewfc:
+      _id: jieaewfc
       formula: '-2'
       target: int
       type: alchemical
-    - _id: vvzlv2eb
+    vvzlv2eb:
+      _id: vvzlv2eb
       formula: '2'
       target: nac
       type: alchemical

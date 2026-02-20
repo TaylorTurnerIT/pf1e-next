@@ -7,7 +7,8 @@ img: systems/pf1/icons/items/inventory/monster-paw-bear.jpg
 name: Animal Focus (Bear)
 system:
   changes:
-    - _id: jamymq50
+    jamymq50:
+      _id: jamymq50
       formula: 2 + floor((@item.level - 1) / 7) * 2
       target: con
       type: enh

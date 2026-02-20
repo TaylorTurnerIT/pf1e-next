@@ -7,18 +7,21 @@ img: systems/pf1/icons/races/gnoll.png
 name: Gnoll
 system:
   changes:
-    - _id: hfddei6x
-      formula: '2'
-      target: str
-      type: racial
-    - _id: v16opza2
-      formula: '2'
-      target: con
-      type: racial
-    - _id: 8kblszif
+    8kblszif:
+      _id: 8kblszif
       formula: '2'
       target: nac
       type: base
+    hfddei6x:
+      _id: hfddei6x
+      formula: '2'
+      target: str
+      type: racial
+    v16opza2:
+      _id: v16opza2
+      formula: '2'
+      target: con
+      type: racial
   creatureSubtypes:
     - Gnoll
   creatureTypes:

@@ -6,21 +6,25 @@ img: systems/pf1/icons/skills/violet_07.jpg
 name: Seeded
 system:
   changes:
-    - _id: 7a3xd2pd
+    7a3xd2pd:
+      _id: 7a3xd2pd
       formula: '2'
       target: nac
       type: untyped
-    - _id: mx6oquhf
+    c4hpxprx:
+      _id: c4hpxprx
       formula: '4'
-      target: str
+      target: cha
       type: untyped
-    - _id: fucxaawk
+    fucxaawk:
+      _id: fucxaawk
       formula: '2'
       target: wis
       type: untyped
-    - _id: c4hpxprx
+    mx6oquhf:
+      _id: mx6oquhf
       formula: '4'
-      target: cha
+      target: str
       type: untyped
   crOffset: '1'
   description:

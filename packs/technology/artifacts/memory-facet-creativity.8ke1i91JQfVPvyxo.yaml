@@ -8,13 +8,15 @@ name: Memory Facet (Creativity)
 system:
   artifact: true
   changes:
-    - _id: McoHTfEe
-      formula: '6'
-      target: cha
-      type: untyped
-    - _id: LEWEVTTh
+    LEWEVTTh:
+      _id: LEWEVTTh
       formula: '1'
       target: bonusFeats
+      type: untyped
+    McoHTfEe:
+      _id: McoHTfEe
+      formula: '6'
+      target: cha
       type: untyped
   description:
     unidentified: >-

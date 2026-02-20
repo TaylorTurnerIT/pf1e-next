@@ -10,7 +10,8 @@ system:
     classes:
       - Oracle
   changes:
-    - _id: 2grxhk2a
+    2grxhk2a:
+      _id: 2grxhk2a
       formula: '@class.unlevel + 5'
       target: spellResist
       type: untyped

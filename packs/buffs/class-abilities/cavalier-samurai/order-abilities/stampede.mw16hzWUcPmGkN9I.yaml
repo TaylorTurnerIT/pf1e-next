@@ -7,11 +7,13 @@ img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Stampede
 system:
   changes:
-    - _id: OxJfodeS
+    OxJfodeS:
+      _id: OxJfodeS
       formula: '4'
       target: ac
       type: untyped
-    - _id: T3n1vx7O
+    T3n1vx7O:
+      _id: T3n1vx7O
       formula: '@item.level'
       target: damage
       type: untyped

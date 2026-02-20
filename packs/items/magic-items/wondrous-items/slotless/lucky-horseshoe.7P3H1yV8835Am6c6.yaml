@@ -18,7 +18,8 @@ system:
   aura:
     school: evo
   changes:
-    - _id: F6UNnqyT
+    F6UNnqyT:
+      _id: F6UNnqyT
       formula: '1'
       target: allSavingThrows
       type: luck

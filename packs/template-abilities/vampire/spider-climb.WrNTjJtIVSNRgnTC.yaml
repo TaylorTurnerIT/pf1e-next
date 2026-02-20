@@ -8,13 +8,15 @@ name: Spider Climb
 system:
   abilityType: ex
   changes:
-    - _id: RxVDKb4U
-      formula: '20'
-      target: climbSpeed
-      type: racial
-    - _id: Pa3BNhiA
+    Pa3BNhiA:
+      _id: Pa3BNhiA
       formula: '8'
       target: skill.clm
+      type: racial
+    RxVDKb4U:
+      _id: RxVDKb4U
+      formula: '20'
+      target: climbSpeed
       type: racial
   description:
     value: >-

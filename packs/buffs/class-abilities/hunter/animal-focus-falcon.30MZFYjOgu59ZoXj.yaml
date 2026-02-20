@@ -7,7 +7,8 @@ img: systems/pf1/icons/skills/violet_18.jpg
 name: Animal Focus (Falcon)
 system:
   changes:
-    - _id: epoeqz9y
+    epoeqz9y:
+      _id: epoeqz9y
       formula: 4 + floor((@item.level - 1) / 7) * 2
       target: skill.per
       type: competence

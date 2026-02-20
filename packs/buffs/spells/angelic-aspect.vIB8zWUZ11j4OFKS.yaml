@@ -9,12 +9,14 @@ system:
   changeFlags:
     - lowLightVision
   changes:
-    - _id: 19rf8pBk
+    19rf8pBk:
+      _id: 19rf8pBk
       formula: '30'
       operator: set
       target: flySpeed
       type: untyped
-    - _id: bY3gH8qW
+    bY3gH8qW:
+      _id: bY3gH8qW
       formula: '60'
       operator: set
       target: sensedv

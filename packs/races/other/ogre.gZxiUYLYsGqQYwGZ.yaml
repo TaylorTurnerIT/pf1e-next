@@ -7,26 +7,31 @@ img: systems/pf1/icons/races/ogre.png
 name: Ogre
 system:
   changes:
-    - _id: m5xcngfg
-      formula: '4'
-      target: str
-      type: racial
-    - _id: 8tew4zcy
-      formula: '2'
-      target: con
-      type: racial
-    - _id: 4uqlx7ij
+    4uqlx7ij:
+      _id: 4uqlx7ij
       formula: '-2'
       target: int
       type: racial
-    - _id: cxae6jpw
-      formula: '-2'
-      target: cha
+    8tew4zcy:
+      _id: 8tew4zcy
+      formula: '2'
+      target: con
       type: racial
-    - _id: bkqv04h5
+    bkqv04h5:
+      _id: bkqv04h5
       formula: '2'
       target: nac
       type: base
+    cxae6jpw:
+      _id: cxae6jpw
+      formula: '-2'
+      target: cha
+      type: racial
+    m5xcngfg:
+      _id: m5xcngfg
+      formula: '4'
+      target: str
+      type: racial
   creatureSubtypes:
     - giant
   creatureTypes:

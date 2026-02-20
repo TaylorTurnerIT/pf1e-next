@@ -7,7 +7,8 @@ img: icons/commodities/biological/eye-lizard-green.webp
 name: Cybernetic Eye
 system:
   changes:
-    - _id: aj4V5bPE
+    aj4V5bPE:
+      _id: aj4V5bPE
       formula: '2'
       target: skill.per
       type: circumstance

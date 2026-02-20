@@ -10,7 +10,8 @@ system:
     classes:
       - Investigator
   changes:
-    - _id: EeJUDCV6
+    EeJUDCV6:
+      _id: EeJUDCV6
       formula: if(@skills.umd.rank, 1d6)
       target: skill.umd
       type: untyped

@@ -6,7 +6,8 @@ img: systems/pf1/icons/feats/greater-grapple.jpg
 name: Greater Grapple
 system:
   changes:
-    - _id: uDUzKzmn
+    uDUzKzmn:
+      _id: uDUzKzmn
       formula: '2'
       target: cmb.grapple
       type: untyped

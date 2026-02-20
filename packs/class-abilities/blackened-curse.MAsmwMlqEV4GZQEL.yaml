@@ -9,7 +9,8 @@ system:
     classes:
       - Oracle
   changes:
-    - _id: e78oidpi
+    e78oidpi:
+      _id: e78oidpi
       formula: '-4'
       target: attack
       type: untyped
