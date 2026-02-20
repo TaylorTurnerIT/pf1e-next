@@ -323,7 +323,12 @@ interface LabelObject {
 
 declare module "./item-pf.mjs" {
   interface ItemPF {
-    actions: Collection<ItemAction>;
+    actions: Collection<pf1.components.Action>;
+    changes: Collection<pf1.components.ItemChange>;
+    scriptCalls: Collection<pf1.components.ItemScriptCall>;
+    links: {
+      charges: ItemPF | null;
+    };
     system: pf1.models.item.BaseItemModel;
   }
 

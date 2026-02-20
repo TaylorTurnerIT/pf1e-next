@@ -260,32 +260,6 @@ export function setDefaultSceneScaling(system) {
 }
 
 /**
- * Turns dictionaries with numbered keys into arrays and merges old data in.
- *
- * @internal
- * @param {object} sourceObj The source object which contains the full array in the same path as targetObj.
- * @param {object} targetObj The target object to alter. The array doesn't have to be immediately in this object.
- * @param {string} keepPath A path to the array to keep, separated with dots. e.g. "system.damageParts".
- */
-export function keepUpdateArray(sourceObj, targetObj, keepPath) {
-  const newValue = foundry.utils.getProperty(targetObj, keepPath);
-  if (newValue === undefined) return;
-  if (Array.isArray(newValue)) return;
-
-  const newArray = foundry.utils.getProperty(sourceObj, keepPath) || [];
-
-  for (const [key, value] of Object.entries(newValue)) {
-    if (foundry.utils.getType(value) === "Object") {
-      newArray[key] = foundry.utils.mergeObject(newArray[key], value);
-    } else {
-      newArray[key] = value;
-    }
-  }
-
-  foundry.utils.setProperty(targetObj, keepPath, newArray);
-}
-
-/**
  * Resolve UUID by fastest means possible
  *
  * This is partial implementation to sidestep fromUuidSync() not supporting items embedded in compendium actors that you have document for.

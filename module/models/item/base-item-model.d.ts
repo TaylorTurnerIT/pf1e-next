@@ -22,7 +22,7 @@ declare module "./base-item-model.mjs" {
     weaponProf?: pf1.documents.components.Trait<WeaponProficiency>;
     armorProf?: pf1.documents.components.Trait<ArmorProficiency>;
 
-    changes?: Array<ItemChange>;
+    changes?: Record<string, ItemChange>;
     changeFlags?: Set<ChangeFlag>;
     scriptCalls: Record<string, ItemScriptCall>;
     contextNotes?: Record<string, ContextNote>;

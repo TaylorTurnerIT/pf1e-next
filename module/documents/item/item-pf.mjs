@@ -35,15 +35,14 @@ export class ItemPF extends ItemBasePF {
       },
     });
 
-    /**
-     * A {@link Collection} of {@link Action}s.
-     *
-     * @type {Collection<pf1.components.Action>}
-     */
+    /** @type {Collection<pf1.components.Action>} */
     this.actions = new Collection();
 
-    /** @type {Collection<string, pf1.components.ItemScriptCall>} */
+    /** @type {Collection<pf1.components.ItemScriptCall>} */
     this.scriptCalls = new Collection();
+
+    /** @type {Collection<pf1.components.ItemChange>} */
+    this.changes = new Collection();
   }
 
   /**
@@ -786,29 +785,25 @@ export class ItemPF extends ItemBasePF {
    */
   _prepareChanges() {
     const prior = this.changes;
+
+    const changes = this.system.changes;
+    if (!changes) return;
+
     /** @type {Collection<pf1.components.ItemChange>} */
     const collection = new Collection();
-    for (const c of this.system.changes ?? []) {
-      // Is already instanced (pre-initialized by item datamodel)
-      const isInitialized = c instanceof foundry.abstract.DataModel;
+
+    for (const c of Object.values(changes)) {
+      const id = c.id;
 
       /** @type {pf1.components.ItemChange} */
-      let change;
-      if (prior?.has(c._id)) {
-        change = prior.get(c._id);
-        if (isInitialized) {
-          change.replaceSource(c._source);
-        } else {
-          change.replaceSource(c);
-        }
+      let change = null;
+      if (prior.has(id)) {
+        change = prior.get(id);
+        change.replaceSource({ ...c._source });
       } else {
-        if (isInitialized) {
-          change = c;
-        } else {
-          change = new pf1.components.ItemChange(c, { parent: this, strict: false });
-        }
+        change = new pf1.components.ItemChange(c, { parent: this, strict: false });
       }
-      collection.set(c._id || change.id, change);
+      collection.set(id, change);
     }
 
     this.changes = collection;
@@ -861,6 +856,7 @@ export class ItemPF extends ItemBasePF {
     if (!this.scriptCalls) return;
 
     const prior = new Collection(this.scriptCalls.entries());
+
     this.scriptCalls.clear(); // TODO: Remove specific entries after the loop instead of full clear here
 
     const scriptCalls = this.system.scriptCalls;
@@ -874,7 +870,9 @@ export class ItemPF extends ItemBasePF {
         script = prior.get(sid);
         const scriptData = { ...s };
         script.replaceSource(scriptData);
-      } else script = new pf1.components.ItemScriptCall(s, { parent: this });
+      } else {
+        script = new pf1.components.ItemScriptCall(s, { parent: this });
+      }
       this.scriptCalls.set(sid, script);
     }
   }
@@ -983,7 +981,7 @@ export class ItemPF extends ItemBasePF {
    * @private
    */
   get adjustsSize() {
-    return this.changes?.some((change) => change.target === "size") ?? false;
+    return this.changes.some((change) => change.target === "size") ?? false;
   }
 
   /**
@@ -994,7 +992,9 @@ export class ItemPF extends ItemBasePF {
    * @returns {boolean} - Contains size targeting change
    */
   static _hasSizeUpdate(data) {
-    return data.system?.changes?.some((change) => change.target === "size") || false;
+    const changes = data.system?.changes;
+    if (!changes) return false;
+    return Object.values(changes).some((change) => change?.target === "size");
   }
 
   /**
@@ -1013,28 +1013,31 @@ export class ItemPF extends ItemBasePF {
     // Aquatic subtype grants tremorsense against swimming targets
     if (this.system.creatureSubtypes?.standard?.has("aquatic")) return true;
 
-    return this.system.changes?.some((change) => pf1.config.buffTargets[change.target]?.category === "senses") ?? false;
+    return this.changes.some((change) => pf1.config.buffTargets[change.target]?.category === "senses") ?? false;
   }
 
   /**
    * Determine whether a given change set affect senses
    *
    * @internal
-   * @param {object} changes - An object containing changeFlags and changes to be inspected.
+   * @param {object} updateData - An object containing changeFlags and changes to be inspected.
    * @returns {boolean} - Vision alteration detected
    */
-  static _hasVisionUpdate(changes) {
+  static _hasVisionUpdate(updateData) {
     if (
-      changes.system?.changeFlags?.includes("lowLightVision") ||
-      changes.system?.changeFlags?.includes("seeInvisibility") ||
-      changes.system?.changeFlags?.includes("seeInDarkness") ||
-      changes.system?.creatureSubtypes !== undefined // Possible "Aquatic" subtype tremorsense update
+      updateData.system?.changeFlags?.includes("lowLightVision") ||
+      updateData.system?.changeFlags?.includes("seeInvisibility") ||
+      updateData.system?.changeFlags?.includes("seeInDarkness") ||
+      updateData.system?.creatureSubtypes !== undefined // Possible "Aquatic" subtype tremorsense update
     ) {
       return true;
     }
 
-    return (
-      changes.system?.changes?.some((change) => pf1.config.buffTargets[change.target]?.category === "senses") || false
+    const changes = updateData.system?.changes;
+    if (!changes) return false;
+
+    return Object.values(changes).some(
+      (change) => change && pf1.config.buffTargets[change.target]?.category === "senses"
     );
   }
 

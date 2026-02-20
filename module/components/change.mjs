@@ -105,17 +105,12 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentL
   }
 
   /**
-   * @readonly
-   */
-  updateTime = new Date();
-
-  /**
    * Either parent name or flavour text.
    *
    * @type {string}
    */
   get name() {
-    return this.parent?.name || this.flavor; // TODO: Favor flavor or display both?
+    return this.document?.name || this.flavor; // TODO: Favor flavor or display both?
   }
 
   /**
@@ -186,35 +181,58 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentL
   static async create(data, { parent = null } = {}) {
     if (!Array.isArray(data)) data = [data];
 
-    if (parent instanceof pf1.documents.item.ItemPF) {
-      // Prepare data
-      data = data.map((dataObj) => new this(dataObj).toObject());
+    if (!(parent instanceof Item)) throw new Error("Parent must be an Item instance");
 
-      const oldChangeData = parent.toObject().system.changes ?? [];
+    // Prepare data
+    data = data.map((dataObj) => new this(dataObj).toObject());
 
-      // Catalog existing IDs
-      const ids = new Set(oldChangeData.map((c) => c._id));
-      // Remove invalid IDs
-      ids.delete(undefined);
-      ids.delete("");
-      // Ensure new data has unique IDs that don't conflict with old
-      const newIds = new Set();
-      for (const c of data) {
-        c._id ||= foundry.utils.randomID(8);
-        while (ids.has(c._id)) c._id = foundry.utils.randomID(8);
-        ids.add(c._id);
-        newIds.add(c._id);
+    // Ensure unique IDs
+    for (const d of data) {
+      d._id ??= foundry.utils.randomID();
+      while (parent.changes.has(d._id)) {
+        d._id = foundry.utils.randomID();
       }
-
-      // Update parent
-      const newChangeData = [...oldChangeData, ...data];
-      await parent.update({ "system.changes": newChangeData });
-
-      // Return results
-      return parent.changes.filter((c) => newIds.has(c._id));
     }
 
-    return [];
+    // Update parent
+    const itemUpdate = { system: { changes: {} } };
+
+    for (const d of data) {
+      itemUpdate.system.changes[d._id] = d;
+    }
+
+    await parent.update(itemUpdate);
+
+    // Return results
+    return data.map((d) => parent.changes.get(d._id)).filter(Boolean);
+  }
+
+  /**
+   * Update this change.
+   *
+   * @category Document
+   * @param {object} changes - Update data
+   * @param {object} options - Additional options
+   * @param {object} context - Update context
+   * @throws {Error} - If change has no parent to update or the change does not exist on parent.
+   * @returns {Promise<Item|void>} - Updated parent, or undefined if no update was performed
+   */
+  async update(changes, options = {}, context = {}) {
+    const item = this.document;
+    if (!(item instanceof Item)) throw new Error("ItemChange has no parent to update.");
+
+    this._preUpdate(changes);
+
+    // Prevent ID alterations
+    delete changes._id;
+
+    // Omit update if nothing would change
+    const diff = this.updateSource(changes, { dryRun: true });
+    if (foundry.utils.isEmpty(diff)) return;
+
+    context.pf1 = { action: "updateChange", changeId: this.id };
+    const itemUpdate = { system: { changes: { [this.id]: diff } } };
+    return item.update(itemUpdate, context);
   }
 
   /**
@@ -222,11 +240,13 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentL
    */
   async delete() {
     const item = this.document;
-    if (!item) throw new Error("Can not delete Change not in an item");
-    const changes = item.toObject().system.changes ?? [];
-    const changeId = this.id;
-    changes.findSplice((c) => c._id === changeId);
-    return item.update({ "system.changes": changes });
+    if (!(item instanceof Item)) throw new Error("Can not delete Change not in an item");
+
+    const context = { pf1: { action: "deleteChange", changeId: this.id } };
+
+    const itemUpdate = { system: { changes: { [`-=${this.id}`]: null } } };
+
+    return item.update(itemUpdate, context);
   }
 
   /**
@@ -344,42 +364,6 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentL
   }
 
   /**
-   * Update this change.
-   *
-   * @category Document
-   * @param {object} data - Update data
-   * @param {object} options - Additional options
-   * @param {object} context - Update context
-   * @throws {Error} - If change has no parent to update or the change does not exist on parent.
-   * @returns {Promise<Item|null>} - Updated parent, or null if no update was performed (e.g. nothing changed)
-   */
-  async update(data, options = {}, context = {}) {
-    if (!this.parent) throw new Error("ItemChange has no parent to update.");
-
-    this.updateTime = new Date();
-
-    this._preUpdate(data);
-    // Prevent ID alterations
-    if (data._id) delete data._id;
-
-    const changes = this.document.toObject().system.changes ?? [];
-
-    const idx = changes.findIndex((change) => change._id === this.id);
-    if (idx === -1) {
-      throw new Error(`Change #${this.id} not found on parent ${this.document.uuid}`);
-    } else {
-      // Temporary change to validate the update
-      const tc = new this.constructor(this.toObject());
-      const updated = tc.updateSource(data);
-      // Omit update if nothing would change
-      if (foundry.utils.isEmpty(updated)) return null;
-
-      changes[idx] = tc.toObject();
-      return this.document.update({ "system.changes": changes }, context);
-    }
-  }
-
-  /**
    * Safely apply this change to an actor, catching any errors.
    *
    * @internal
@@ -395,7 +379,7 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       this.applyChange(actor, targets);
     } catch (error) {
       const parent = this.document;
-      if (parent?.isOwner || actor.isOwner) {
+      if (actor.isOwner) {
         const msgSourceReference = parent
           ? `from ${parent.name} [${parent.uuid}] to ${actor.name}`
           : `to ${actor.name} [${actor.uuid}]]`;

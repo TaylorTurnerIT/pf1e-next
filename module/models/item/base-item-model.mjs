@@ -54,7 +54,9 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
       }),
 
       // Changes tab
-      changes: new fields.ArrayField(new fields.EmbeddedDataField(pf1.components.ItemChange), { required: false }),
+      changes: new fields.TypedObjectField(new fields.EmbeddedDataField(pf1.components.ItemChange), {
+        required: false,
+      }),
       changeFlags: new fields.SetField(new fields.StringField({ blank: false }), { required: false }),
       contextNotes: new fields.TypedObjectField(new fields.EmbeddedDataField(pf1.components.ContextNote), {
         required: false,
@@ -125,29 +127,6 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
   /**
    * @override
    * @hidden
-   */
-  async _preCreate(data, context, user) {
-    await super._preCreate(data, context, user);
-
-    // Ensure unique Change IDs
-    // TODO: Convert Changes to use TOF
-    const actor = this.parent.actor;
-    if (actor && data?.system?.changes?.length > 0) {
-      /** @type {Array<ItemChange>} */
-      const changes = data.system.changes;
-
-      /** @type {Set<string>} */
-      let ids = new Set();
-      while (ids.size < changes.length) ids.add(foundry.utils.randomID(8));
-      ids = [...ids];
-      for (const c of changes) c._id = ids.pop();
-      this.updateSource({ changes });
-    }
-  }
-
-  /**
-   * @override
-   * @hidden
    * @param {object} data - Creation data
    * @param {object} context - Creation context options
    * @param {string} userId - Triggering user ID
@@ -186,15 +165,6 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     // TODO: Move this to the field definition
     if (changed.system.tag) {
       changed.system.tag = pf1.utils.createTag(changed.system.tag, { allowUpperCase: true, camelCase: false });
-    }
-
-    // Make sure stuff remains an array
-    // TODO: Obsolete this
-    const keepPaths = ["changes"];
-
-    const oldData = this.toObject();
-    for (const path of keepPaths) {
-      pf1.utils.internal.keepUpdateArray(oldData, changed.system, path);
     }
 
     // Ensure class associations remain in level order
@@ -485,6 +455,20 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
       source.scriptCalls = scripts;
     }
 
+    // @since PF vNEXT
+    // Convert ItemChange[] into Record<string,ItemChange>
+    if (Array.isArray(source.changes)) {
+      const changes = {};
+      for (const ch of source.changes) {
+        let id = ch._id || foundry.utils.randomID();
+        while (id in changes) id = foundry.utils.randomID();
+
+        ch._id = id;
+        changes[id] = ch;
+      }
+      source.changes = changes;
+    }
+
     return super.migrateData(source);
   }
 
@@ -502,10 +486,12 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     if (!source.tags?.length) delete source.tags;
 
     // Changes
-    if (source.changes?.length) {
-      for (const ch of source.changes) pf1.components.ItemChange.pruneData(ch);
-    } else {
-      delete source.changes;
+    if (source.changes) {
+      if (foundry.utils.isEmpty(source.changes)) {
+        delete source.changes;
+      } else {
+        for (const ch of source.changes) pf1.components.ItemChange.pruneData(ch);
+      }
     }
 
     // Context notes

@@ -2386,16 +2386,16 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   static _onDuplicateChange(event, target) {
     event.preventDefault();
 
-    const { changeId } = target.dataset;
-
-    const changes = this.item.toObject().system.changes ?? [];
-    const old = changes.find((c) => c._id === changeId);
-    delete old._id;
-
     const tooltip = target.closest(".locked-tooltip");
     game.tooltip.dismissLockedTooltip(tooltip);
 
-    return pf1.components.ItemChange.create([old], { parent: this.item });
+    const { changeId } = target.dataset;
+
+    const change = this.item.changes.get(changeId);
+    const cdata = change.toObject();
+    delete cdata._id;
+
+    return pf1.components.ItemChange.create(cdata, { parent: this.item });
   }
 
   /**
