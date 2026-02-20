@@ -679,10 +679,16 @@ export class ItemPF extends ItemBasePF {
 
     // Update changes
     if ("changes" in this.system.schema.fields) {
-      this._prepareChanges();
+      this.changes = this._refreshCollection(this.changes, this.system.changes, pf1.components.ItemChange);
     }
 
-    this._prepareScriptCalls();
+    if ("scriptCalls" in this.system.schema.fields) {
+      this.scriptCalls = this._refreshCollection(
+        this.scriptCalls,
+        this.system.scriptCalls,
+        pf1.components.ItemScriptCall
+      );
+    }
 
     // Prepare dependent data only if there's no actor or actor initialization has happened.
     if (!this.actor || this.actor._embeddedPrepared !== false) {
@@ -706,7 +712,11 @@ export class ItemPF extends ItemBasePF {
     this._updateProtectionsAndWeaknesses();
 
     // Prepare actions only when item preparation is deemed finalized
-    if (final) this._prepareActions();
+    if (final) {
+      if ("actions" in this.system.schema.fields) {
+        this.actions = this._refreshCollection(this.actions, this.system.actions, pf1.components.Action);
+      }
+    }
 
     super._prepareDependentData(final);
   }
@@ -779,107 +789,37 @@ export class ItemPF extends ItemBasePF {
   }
 
   /**
-   * Prepare and update Changes collection.
+   * Refresh collection of stable references.
+   * The collection itself is not guaranteed to be stable.
    *
+   * @hidden
    * @internal
+   * @template {foundry.abstract.DataModel} T
+   * @param {Collection} prior - Old collection
+   * @param {Record<any,object>} entries - Record of current entries
+   * @param {new (...args:any[]) => T} cls - DataModel to initialize entries
+   * @returns {Collection<T>} - Collection to replace the old
    */
-  _prepareChanges() {
-    const prior = this.changes;
-
-    const changes = this.system.changes;
-    if (!changes) return;
-
-    /** @type {Collection<pf1.components.ItemChange>} */
+  _refreshCollection(prior, entries, cls) {
     const collection = new Collection();
 
-    for (const c of Object.values(changes)) {
-      const id = c.id;
-
-      /** @type {pf1.components.ItemChange} */
-      let change;
-      if (prior.has(id)) {
-        change = prior.get(id);
-        change.replaceSource({ ...c._source });
+    for (const [id, entry] of Object.entries(entries)) {
+      const old = prior.get(id);
+      if (old) {
+        old.replaceSource({ ...entry._source, _id: id });
+        collection.set(id, old);
       } else {
-        change = new pf1.components.ItemChange(c, { parent: this, strict: false });
-      }
-      collection.set(id, change);
-    }
-
-    this.changes = collection;
-  }
-
-  /**
-   * Prepare actions
-   *
-   * @internal
-   */
-  _prepareActions() {
-    const actions = this.system.actions;
-    if (!actions) return;
-
-    const prior = this.actions;
-
-    /** @type {Collection<pf1.components.Action>} */
-    const collection = new Collection();
-
-    for (let [actionId, actionData] of Object.entries(actions)) {
-      if (actionId !== actionData._id) {
-        console.error(`Action ID "${actionId}" is not "${actionData._id}": ${this.uuid}`);
-        continue;
-      }
-
-      // HACK: This may not be safe way to get the data
-      if (actionData instanceof pf1.components.Action) actionData = actionData._source;
-
-      /** @type {pf1.components.Action} */
-      let action;
-      if (prior && prior.has(actionData._id)) {
-        action = prior.get(actionData._id);
-        action.replaceSource(actionData);
-      } else {
-        action = new pf1.components.Action(actionData, { parent: this, strict: false });
-      }
-      collection.set(action.id, action);
-    }
-
-    this.actions = collection;
-
-    for (const action of prior ?? []) {
-      if (this.actions.get(action.id) !== action) {
-        action._onDelete();
+        collection.set(id, new cls({ ...entry._source, _id: id }, { parent: this, strict: false }));
       }
     }
-  }
 
-  /**
-   * Prepare `ItemPF.scriptCalls` collection.
-   *
-   * @internal
-   */
-  _prepareScriptCalls() {
-    if (!this.scriptCalls) return;
-
-    const prior = new Collection(this.scriptCalls.entries());
-
-    this.scriptCalls.clear(); // TODO: Remove specific entries after the loop instead of full clear here
-
-    const scriptCalls = this.system.scriptCalls;
-    if (foundry.utils.isEmpty(scriptCalls)) return;
-
-    for (const s of Object.values(scriptCalls)) {
-      const sid = s._id;
-      /** @type {pf1.components.ItemScriptCall} */
-      let script;
-      if (prior && prior.has(sid)) {
-        script = prior.get(sid);
-        const scriptData = { ...s };
-        script.replaceSource(scriptData);
-      } else {
-        script = new pf1.components.ItemScriptCall(s, { parent: this });
+    for (const e of prior) {
+      if (!collection.has(e.id)) {
+        e._onDelete?.();
       }
-      this.scriptCalls.set(sid, script);
     }
+
+    return collection;
   }
 
   /**
