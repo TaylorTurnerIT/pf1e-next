@@ -190,7 +190,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
 
     // Make sure stuff remains an array
     // TODO: Obsolete this
-    const keepPaths = ["scriptCalls", "actions", "changes"];
+    const keepPaths = ["scriptCalls", "changes"];
 
     const oldData = this.toObject();
     for (const path of keepPaths) {
@@ -566,7 +566,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     if (!source.ci?.length) delete source.ci;
     if (!source.dv?.length) delete source.dv;
 
-    if (!source.actions?.length) delete source.actions;
+    if (source.actions && foundry.utils.isEmpty(source.actions)) delete source.actions;
 
     if (source.uses) {
       if (source.uses.source) {
@@ -1041,6 +1041,8 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
    *
    * {@inheritDoc ItemPF.recharge}
    *
+   * TODO: Move this to the action itself.
+   *
    * @protected
    * @param {object} options - Options
    * @param {string} [options.period] - Recharge only if matching this time period
@@ -1051,19 +1053,19 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
 
   _rechargeActions({ period, exact, rollData } = {}) {
     if (!("actions" in this.schema.fields)) return;
-    if (!(this.actions?.length > 0)) return;
+    if (foundry.utils.isEmpty(this.actions)) return;
 
-    const actions = this.toObject().actions;
+    const updateData = { actions: {} };
 
-    let changedActions = false;
-    for (const actionData of actions) {
-      const action = this.parent.actions.get(actionData._id);
+    const changedActions = false;
+    for (const action of this.actions) {
+      const { id } = action;
 
       // TODO: Move this handling to the action itself.
       const max = action.uses?.self?.max ?? 0;
       if (!(max > 0)) continue;
 
-      const uses = actionData.uses?.self;
+      const uses = action.uses?.self;
       const per = uses?.per;
       if (!per) continue;
 
@@ -1077,14 +1079,13 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
       }
 
       if (uses.value < max) {
-        uses.value = max;
-        changedActions = true;
+        updateData.actions[id] = { uses: { self: { value: max } } };
       }
     }
 
-    if (!changedActions) return;
+    if (foundry.utils.isEmpty(updateData.actions)) return;
 
-    return { actions };
+    return updateData;
   }
 
   // GETTERS

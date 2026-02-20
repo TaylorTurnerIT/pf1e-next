@@ -26,8 +26,7 @@ export class ActionItemModel extends BaseItemModel {
         }),
         { ...optional }
       ),
-      // TODO: Convert to TOF
-      actions: new fields.ArrayField(new fields.EmbeddedDataField(pf1.components.Action), { required: false }),
+      actions: new fields.TypedObjectField(new fields.EmbeddedDataField(pf1.components.Action), { required: false }),
     };
 
     return schema;
@@ -46,6 +45,18 @@ export class ActionItemModel extends BaseItemModel {
       }
     }
 
+    // Added with PF1 vNEXT
+    if (Array.isArray(source.actions)) {
+      const actions = {};
+      let sort = 0;
+      for (const action of source.actions) {
+        action.sort = sort;
+        sort += CONST.SORT_INTEGER_DENSITY;
+        actions[action._id] = action;
+      }
+      source.actions = actions;
+    }
+
     return super.migrateData(source);
   }
 
@@ -54,7 +65,7 @@ export class ActionItemModel extends BaseItemModel {
     super.prepareBaseData();
 
     if ("actions" in this.schema.fields) {
-      this.actions ??= [];
+      this.actions ??= {};
     }
     if ("notes" in this.schema.fields) {
       this.notes ??= {};
@@ -70,12 +81,14 @@ export class ActionItemModel extends BaseItemModel {
     if (source.showInCombat === false) delete source.showInCombat;
 
     // Actions
-    if (source.actions?.length) {
-      for (const act of source.actions) {
-        pf1.components.Action.pruneData(act);
+    if (source.actions) {
+      if (foundry.utils.isEmpty(source.actions)) {
+        delete source.actions;
+      } else {
+        for (const act of Object.values(source.actions)) {
+          pf1.components.Action.pruneData(act);
+        }
       }
-    } else {
-      delete source.actions;
     }
 
     if (source.notes) {

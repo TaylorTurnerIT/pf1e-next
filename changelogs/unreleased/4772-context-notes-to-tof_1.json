@@ -1,5 +1,5 @@
 {
-  "message": "⚠️ Item `contextNotes` array is now a record.",
+  "message": "⚠️ Item `contextNotes` and `actions` arrays are now records.",
   "type": "API",
-  "issue": "4772"
+  "issue": "4772, 4773"
 }

@@ -1276,6 +1276,7 @@ export async function migrateItemData(itemData, actor = null, { item, _depth = 0
   await _migrateItemDataActiveEffects(itemData, updateData);
 
   // Migrate actions
+  // OBSOLETE
   if (itemData.system.actions?.length) {
     const state = { itemData, item, updated: false };
 

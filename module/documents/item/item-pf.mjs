@@ -243,7 +243,8 @@ export class ItemPF extends ItemBasePF {
 
   /** @type {pf1.components.Action|undefined} */
   get defaultAction() {
-    return this.actions?.get(this.system.actions?.[0]?._id);
+    const actions = [...this.actions].sort((a, b) => a.sort - b.sort);
+    return actions[0];
   }
 
   /**
@@ -311,7 +312,7 @@ export class ItemPF extends ItemBasePF {
 
   /** @type {boolean} */
   get hasAction() {
-    return this.system.actions?.length > 0;
+    return this.actions?.size > 0;
   }
 
   /** @type {boolean} */
@@ -819,14 +820,15 @@ export class ItemPF extends ItemBasePF {
    * @internal
    */
   _prepareActions() {
-    const actions = this.system.actions ?? [];
+    const actions = this.system.actions;
+    if (!actions) return;
 
     const prior = this.actions;
 
     /** @type {Collection<pf1.components.Action>} */
     const collection = new Collection();
 
-    for (let actionData of actions) {
+    for (let actionData of Object.values(actions)) {
       // HACK: This may not be safe way to get the data
       if (actionData instanceof pf1.components.Action) actionData = actionData._source;
 
@@ -1601,7 +1603,7 @@ export class ItemPF extends ItemBasePF {
     if (actionId) {
       action = this.actions.get(actionId);
       if (!action) throw new Error(`Could not find action by ID "${actionId}"`);
-    } else if (this.system.actions.length > 1 && skipDialog !== true) {
+    } else if (this.actions.size > 1 && skipDialog !== true) {
       const actionId = await pf1.applications.ActionSelector.open({ document: this });
       action = this.actions.get(actionId);
     } else {

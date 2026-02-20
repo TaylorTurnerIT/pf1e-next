@@ -820,10 +820,8 @@ export class SpellModel extends ActionItemModel {
     }
 
     // Initialize default action
-    const defaultAction = itemData.system.actions[0]?.toObject() ?? pf1.components.Action.schema.getInitialValue();
-    if (itemData.system.actions.length === 0) itemData.system.actions.push(defaultAction);
-
-    // Prepare new action copying over with old data if present
+    const actions = Object.values(itemData.system.actions).sort((a, b) => a.sort - b.sort);
+    const defaultAction = actions[0];
 
     // Override activation as required by consumables
     defaultAction.activation.type = "standard";

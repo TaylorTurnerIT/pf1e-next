@@ -95,6 +95,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     return {
       ...super.defineSchema({ name: () => game.i18n.localize("PF1.Action") }),
       img: new fields.FilePathField({ categories: ["IMAGE"], ...optional }),
+      sort: new fields.NumberField({ integer: true }),
       description: new fields.HTMLField({ ...optional }),
       tag: new fields.StringField({ blank: false, nullable: true, ...optional }), // TODO: slug field
       ...pf1.models.fields.factory.activation(),
@@ -741,21 +742,37 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    */
   static async create(data, context = {}) {
     const { parent, ...updateContext } = context;
+    if (!(parent instanceof Item)) throw new Error("Parent must be an Item instance");
 
     if (!Array.isArray(data)) data = [data];
-
-    if (!(parent instanceof Item)) throw new Error("No parent declared");
 
     // Prepare new data
     data = data.map((dataObj) => new this(dataObj).toObject());
 
-    // TODO: Ensure the new actions have unique IDs
+    // Find sorting position
+    let sort = Math.max(0, ...parent.actions.map((a) => a.sort));
+
+    for (const d of data) {
+      // Ensure new actions are at the end
+      if (typeof d.sort !== "number") {
+        sort += CONST.SORT_INTEGER_DENSITY;
+        d.sort = sort;
+      }
+
+      // Ensure unique ID
+      d._id ??= foundry.utils.randomID();
+      while (parent.actions.has(d._id)) {
+        d._id = foundry.utils.randomID();
+      }
+    }
 
     // Update parent
-    const actions = parent.toObject().system.actions || [];
-    actions.push(...data);
+    const updateData = {};
+    for (const d of data) {
+      updateData[d._id] = d;
+    }
 
-    await parent.update({ "system.actions": actions }, updateContext);
+    await parent.update({ "system.actions": updateData }, updateContext);
 
     // Return resulting actions
     return data.map((o) => parent.actions.get(o._id));
@@ -1372,10 +1389,6 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    * @returns {Promise<Item>} - Updated parent item document.
    */
   async delete() {
-    /** @type {Array<object>} - Array of raw action data */
-    const actions = this.item.system.toObject().actions ?? [];
-    actions.findSplice((a) => a._id === this.id);
-
     // Preemptively close applications
     const promises = [];
     for (const app of Object.values(this.apps)) {
@@ -1383,8 +1396,10 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     }
     await Promise.all(promises);
 
+    const updateData = { "system.actions": { [`-=${this.id}`]: null } };
+
     // Delete action
-    return this.item.update({ "system.actions": actions });
+    return this.item.update(updateData, { pf1: { action: "deleteAction", actionId: this.id } });
   }
 
   /**
@@ -1392,18 +1407,18 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    *
    * TODO: BROKEN
    *
-   * @param {object} updateData - Update data
+   * @param {object} changes - Update data
    * @param {object} context - Update context
    */
-  async update(updateData, context = {}) {
-    updateData = foundry.utils.expandObject(updateData);
+  async update(changes, context = {}) {
+    changes = foundry.utils.expandObject(changes);
 
     // Reset image if it's the same as parent item, allowing inheritance.
-    if (updateData.img?.length && updateData.img === this.item?.img) updateData.img = "";
+    if (changes.img?.length && changes.img === this.item?.img) changes.img = "";
 
-    delete updateData._id; // Prevent ID drift
+    delete changes._id; // Prevent ID drift
 
-    const diff = this.updateSource(updateData, { dryRun: true });
+    const diff = this.updateSource(changes, { dryRun: true });
 
     // Check if conditionals actually changed
     if (diff.conditionals && diff.conditionals.length === this.conditionals.size) {
@@ -1431,14 +1446,11 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     // Cancel update if nothing changed
     if (foundry.utils.isEmpty(diff)) return;
 
-    // Create update data
-    const newData = new Action(this.toObject());
-    newData.updateSource(diff);
+    const updateData = { "system.actions": { [this.id]: diff } };
 
-    const updates = this.item.system.toObject().actions;
-    updates.findSplice((a) => a._id === this.id, newData.toObject()); // Replace old data
+    context.pf1 = { action: "updateAction", actionId: this.id };
 
-    await this.item.update({ "system.actions": updates }, context);
+    await this.item.update(updateData, context);
   }
 
   /* --- Chat Data Generation --- */

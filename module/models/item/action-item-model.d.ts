@@ -21,8 +21,6 @@ declare module "./action-item-model.mjs" {
      */
     showInCombat?: boolean;
     notes: Record<string, NoteEntry>;
-    effectNotes?: Array<FreeText>;
-    attackNotes?: Array<FreeText>;
-    actions: Array<pf1.components.Action>;
+    actions: Record<string, pf1.components.Action>;
   }
 }

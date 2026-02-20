@@ -33,7 +33,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
           label: "PF1.Use",
           action: "use",
           visible: function () {
-            return this.item.system.actions?.length > 0;
+            return this.item.actions?.size > 0;
           },
           ownership: "OWNER",
         },
@@ -463,7 +463,9 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     this._prepareItemFlags(context);
 
     // Add actions
-    context.actions = this.item.actions;
+    if (context.isActivatable) {
+      context.actions = [...this.item.actions].sort((a, b) => a.sort - b.sort);
+    }
 
     context.distanceUnit = pf1.settings.distance.metric
       ? pf1.config.measureUnitsShort.m
@@ -1680,23 +1682,24 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
         // Re-order
         if (parentItem === item) {
           const targetActionId = event.target.closest(".item[data-action-id]")?.dataset.actionId;
-          if (!targetActionId) return void console.debug("Action dropped at an indeterminate location; ignoring");
+          const target = this.item.actions.get(targetActionId);
+          if (!target) return void console.debug("Action dropped at an indeterminate location; ignoring");
 
           // Dropped onto self, ignore.
           if (targetActionId === actionId) return void console.debug(`Action [${uuid}] dropped onto itself; ignoring`);
 
-          /** @type {object[]} */
-          const prevActions = item.toObject().system.actions ?? [];
+          /** @type {pf1.components.Action[]} */
+          const siblings = item.actions.filter((a) => a.id !== srcDoc.id);
 
-          let targetIdx;
-          if (targetActionId) targetIdx = prevActions.indexOf(prevActions.find((o) => o._id === targetActionId));
-          else targetIdx = prevActions.length - 1;
-          const srcIdx = prevActions.indexOf(prevActions.find((o) => o._id === actionId));
+          const sortResults = foundry.utils.performIntegerSort(srcDoc, { target, siblings });
 
-          const [actionData] = prevActions.splice(srcIdx, 1);
-          prevActions.splice(targetIdx, 0, actionData);
+          const sortUpdates = {};
+          for (const sr of sortResults) {
+            sr.update._name = sr.target.name;
+            sortUpdates[sr.target.id] = sr.update;
+          }
 
-          await this.item.update({ "system.actions": prevActions });
+          await this.item.update({ "system.actions": sortUpdates });
         }
         // Add to another item
         else {
