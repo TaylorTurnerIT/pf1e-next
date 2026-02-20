@@ -707,11 +707,11 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     context.scriptCalls = {};
 
     // Iterate over all script calls, and adjust data
-    const scriptCalls = this.item.scriptCalls ?? [];
+    const scriptCalls = this.item.scriptCalls;
 
     // Create categories, and assign items to them
     for (const { id, name, info } of categories) {
-      const items = scriptCalls.filter((sc) => sc.category === id && !sc.hide);
+      const items = scriptCalls?.filter((sc) => sc.category === id && !sc.hide) ?? [];
       if (!items.length) continue; // Hide empty categories
 
       context.scriptCalls[id] = {

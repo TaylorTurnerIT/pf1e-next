@@ -864,9 +864,9 @@ export class ItemPF extends ItemBasePF {
     this.scriptCalls.clear(); // TODO: Remove specific entries after the loop instead of full clear here
 
     const scriptCalls = this.system.scriptCalls;
-    if (!scriptCalls?.length) return;
+    if (foundry.utils.isEmpty(scriptCalls)) return;
 
-    for (const s of scriptCalls) {
+    for (const s of Object.values(scriptCalls)) {
       const sid = s._id;
       /** @type {pf1.components.ItemScriptCall} */
       let script = null;

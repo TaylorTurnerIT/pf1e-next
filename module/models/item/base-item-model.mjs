@@ -97,8 +97,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
         },
         { required: false }
       ),
-      // TODO: Convert to TOF
-      scriptCalls: new fields.ArrayField(new fields.EmbeddedDataField(pf1.components.ItemScriptCall), {
+      scriptCalls: new fields.TypedObjectField(new fields.EmbeddedDataField(pf1.components.ItemScriptCall), {
         required: false,
       }),
 
@@ -184,13 +183,14 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     if (context.diff === false || context.recursive === false) return; // Don't diff if we were told not to diff
 
     // Ensure tag is not invalid
+    // TODO: Move this to the field definition
     if (changed.system.tag) {
       changed.system.tag = pf1.utils.createTag(changed.system.tag, { allowUpperCase: true, camelCase: false });
     }
 
     // Make sure stuff remains an array
     // TODO: Obsolete this
-    const keepPaths = ["scriptCalls", "changes"];
+    const keepPaths = ["changes"];
 
     const oldData = this.toObject();
     for (const path of keepPaths) {
@@ -461,15 +461,28 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
       source.held = "1h";
     }
 
-    // @since PFv NEXT
+    // @since PF vNEXT
     // Convert ContextNote[] into Record<string,ContextNote>
     if (Array.isArray(source.contextNotes)) {
       const notes = {};
       for (const note of source.contextNotes) {
-        const id = foundry.utils.randomID();
+        let id = foundry.utils.randomID();
+        while (id in notes) id = foundry.utils.randomID();
         notes[id] = note;
       }
       source.contextNotes = notes;
+    }
+
+    // @since PF vNEXT
+    // Convert ScriptCall[] into Record<string,ScriptCall>
+    if (Array.isArray(source.scriptCalls)) {
+      const scripts = {};
+      for (const script of source.scriptCalls) {
+        let id = foundry.utils.randomID();
+        while (id in scripts) id = foundry.utils.randomID();
+        scripts[id] = script;
+      }
+      source.scriptCalls = scripts;
     }
 
     return super.migrateData(source);
@@ -500,10 +513,14 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     //else data.contextNotes.forEach((cn) => pf1.components.ContextNote.pruneData(cn));
 
     // Script calls
-    if (source.scriptCalls?.length) {
-      for (const sc of source.scriptCalls) pf1.components.ItemScriptCall.pruneData(sc);
-    } else {
-      delete source.scriptCalls;
+    if (source.scriptCalls) {
+      if (foundry.utils.isEmpty(source.scriptCalls)) {
+        delete source.scriptCalls;
+      } else {
+        for (const sc of Object.values(source.scriptCalls)) {
+          pf1.components.ItemScriptCall.pruneData(sc);
+        }
+      }
     }
 
     // Sources
@@ -685,7 +702,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
       this.contextNotes ??= {};
     }
     if ("scriptCalls" in this.schema.fields) {
-      this.scriptCalls ??= [];
+      this.scriptCalls ??= {};
     }
     if ("changes" in this.schema.fields) {
       this.changes ??= [];

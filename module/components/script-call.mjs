@@ -139,7 +139,7 @@ export class ItemScriptCall extends CompactingMixin(ReplaceableSourceMixin(Prepa
    * Creates a script call.
    *
    * @category Document
-   * @param {object[]} data - Data to initialize the script call(s) with.
+   * @param {object | object[]} data - Data to initialize the script call(s) with.
    * @param {object} context - An object containing context information.
    * @param {ItemPF} [context.parent] - The parent entity to create the script call within.
    * @returns {Promise<ItemScriptCall[]>} - The resulting script calls, or an empty array if nothing was created.
@@ -147,70 +147,74 @@ export class ItemScriptCall extends CompactingMixin(ReplaceableSourceMixin(Prepa
   static async create(data, context) {
     const { parent } = context;
 
-    if (!(parent instanceof pf1.documents.item.ItemPF))
-      throw new Error("Can not create script calls outside of items.");
+    if (!(parent instanceof Item)) throw new Error("Can not create script calls outside of items.");
+
+    if (!Array.isArray(data)) data = [data];
 
     // Prepare data
-    data = data.map((dataObj) => new ItemScriptCall(dataObj, { parent }).toObject());
-    const newScriptCallData = parent.toObject().system.scriptCalls || [];
-    newScriptCallData.push(...data);
+    data = data.map((dataObj) => ItemScriptCall.cleanData(dataObj));
 
-    // TODO: Ensure new script calls don't have ID conflicts
+    // Ensure unique IDs
+    for (const sc of data) {
+      while (sc._id in parent.system.scriptCalls) {
+        sc._id = foundry.utils.randomID();
+      }
+    }
 
     // Update parent
-    await parent.update({ "system.scriptCalls": newScriptCallData });
+    const updateData = { system: { scriptCalls: {} } };
+    for (const sc of data) {
+      updateData.system.scriptCalls[sc._id] = sc;
+    }
+
+    await parent.update(updateData);
 
     // Return results
-    return data.map((o) => parent.scriptCalls.get(o._id));
+    return data.map((o) => parent.scriptCalls.get(o._id)).filter(Boolean);
   }
 
   /**
    * @category Document
-   * @param updateData
-   * @param options
+   * @param updateData - Changed data
+   * @param context
+   * @returns {Item | void} - Updated document if update was done, undefined if nothing was updated
+   * @throws {Error} - With no parent
    */
-  async update(updateData, options = {}) {
-    if (!this.parent) return;
-
-    const idx = this.parent.system.scriptCalls.findIndex((o) => o._id === this.id);
-    if (idx === -1) throw new Error(`Script Call "${this.id}" not found in parent document "${this.parent.name}"`);
+  async update(updateData, context = {}) {
+    if (!this.parent) throw new Error("Can not update script calls that don't have a parent");
 
     // Check if anything actually changed
+    // FIXME: Probably unnecessary with TOF conversion
     const diff = this.updateSource(updateData, { dryRun: true });
     if (foundry.utils.isEmpty(diff)) return;
 
-    // ItemPF#_preUpdate adds in the rest of the array
-    // TODO: Do the actual update here already
-    const itemUpdate = {};
-    for (const [key, value] of Object.entries(diff)) {
-      itemUpdate[`system.scriptCalls.${idx}.${key}`] = value;
-    }
+    // @experimental API context messaging
+    context.pf1 = { action: "updateScript", scriptId: this.id };
 
-    return this.parent.update(itemUpdate, options);
+    // Update parent item
+    const itemUpdate = { system: { scriptCalls: { [this.id]: diff } } };
+
+    return this.parent.update(itemUpdate, context);
   }
 
   /**
    * Delete this script call
    *
    * @category Document
-   * @param {object} options - Context options to pass to the update call
-   * @returns
+   * @param {object} context - Context options to pass to the update call
+   * @returns {Item | void} - Updated item or undefined if no update was done.
+   * @throws {Error} - With no parent
    */
-  async delete(options = {}) {
+  async delete(context = {}) {
     if (!this.parent) throw new Error("Can not delete script calls that don't have a parent");
 
-    const item = this.parent;
-    let scripts = item.toObject().system.scriptCalls;
-
-    // Remove this script
-    scripts = scripts.filter((s) => s._id !== this.id);
-
     // @experimental API context messaging
-    options.pf1 ??= {};
-    options.pf1.action = "deleteScriptCall";
-    options.pf1.scriptCallId = this.id;
+    context.pf1 = { action: "deleteScript", scriptId: this.id };
 
-    return item.update({ "system.scriptCalls": scripts }, options);
+    // Update parent item
+    const itemUpdate = { system: { scriptCalls: { [`-=${this.id}`]: null } } };
+
+    return this.parent.update(itemUpdate, context);
   }
 
   /**

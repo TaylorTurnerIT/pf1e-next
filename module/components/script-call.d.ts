@@ -30,5 +30,7 @@ declare module "./script-call.mjs" {
      * Hidden from normal user, even document owner.
      */
     hidden?: boolean;
+
+    parent: ItemPF;
   }
 }
