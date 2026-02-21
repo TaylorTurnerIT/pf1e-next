@@ -14,7 +14,9 @@
     {{#if labels.useDCandSR}}
     <div class="resist">
       <div class="detail"><label>{{localize "PF1.SavingThrow"}}</label> <span class="value">{{{labels.saveType}}}</span></div>
+      {{#if labels.sr}}
       <div class="detail"><label>{{localize "PF1.SpellResistance"}}</label> <span class="value">{{{labels.sr}}}</span></div>
+      {{/if}}
       {{~#if labels.harmless}}<div class="detail"><label>{{localize "PF1.Harmless"}}</label> <span class="value">{{{labels.harmless}}}</span></div>{{/if}}
     </div>
     {{/if}}

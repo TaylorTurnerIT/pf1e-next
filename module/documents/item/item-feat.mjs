@@ -45,6 +45,11 @@ export class ItemFeatPF extends ItemPF {
       labels.usableWithSummons = this.system.summons ? game.i18n.localize("PF1.Yes") : game.i18n.localize("PF1.No");
     }
 
+    if (this.system.abilityType === "sp") {
+      // TODO: Need actual ability to specify this
+      labels.sr = game.i18n.localize("PF1.Yes");
+    }
+
     return labels;
   }
 
