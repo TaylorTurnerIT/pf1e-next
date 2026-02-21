@@ -2,6 +2,8 @@ export {};
 
 declare module "./chat-message.mjs" {
   interface ChatMessagePF {
+    constructor: typeof ChatMessagePF;
+
     /**
      * @hidden
      */

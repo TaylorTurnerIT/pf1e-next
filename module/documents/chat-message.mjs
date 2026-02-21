@@ -7,6 +7,13 @@
  */
 export class ChatMessagePF extends CONFIG.ChatMessage.documentClass {
   /**
+   * Additional templates to load for rendering.
+   *
+   * @internal
+   */
+  static TEMPLATES = ["systems/pf1/templates/chat/parts/message-footer.hbs"];
+
+  /**
    * Replaces all roll data object in a given object with {@link Roll} instances
    *
    * @private
@@ -166,10 +173,8 @@ export class ChatMessagePF extends CONFIG.ChatMessage.documentClass {
    * Synced with v13.339
    */
   async renderHTML(options) {
-    // Load required templates
-    if (this.system.properties?.length) {
-      await foundry.utils.loadTemplates(["systems/pf1/templates/chat/parts/message-footer.hbs"]);
-    }
+    // Load additional templates needed inside super call.
+    await foundry.applications.handlebars.loadTemplates(this.constructor.TEMPLATES);
 
     const html = await super.renderHTML(options);
 
