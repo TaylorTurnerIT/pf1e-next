@@ -6,6 +6,8 @@ import { ItemSheetPF } from "./abstract/item-sheet.mjs";
  * @hideconstructor
  */
 export class ClassSheetPF extends ItemSheetPF {
+  static PRELOAD_TEMPLATES = ["systems/pf1/templates/items/class.hbs"];
+
   static SHEET_CONFIG = {
     types: ["class"],
     makeDefault: true,

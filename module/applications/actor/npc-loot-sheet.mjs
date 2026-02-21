@@ -6,6 +6,11 @@ import { ActorSheetPF } from "./abstract/actor-sheet.mjs";
  * @hideconstructor
  */
 export class LootSheetPF extends ActorSheetPF {
+  static PRELOAD_TEMPLATES = [
+    "systems/pf1/templates/actors/npc-sheet-loot.hbs",
+    "systems/pf1/templates/actors/limited-sheet.hbs",
+  ];
+
   static SHEET_CONFIG = {
     label: "PF1.Sheet.NPCLoot",
     types: ["npc"],

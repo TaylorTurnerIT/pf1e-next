@@ -6,6 +6,11 @@ import { BaseCharacterSheetPF } from "./abstract/base-character-sheet.mjs";
  * @hideconstructor
  */
 export class CharacterSheetPF extends BaseCharacterSheetPF {
+  static PRELOAD_TEMPLATES = [
+    "systems/pf1/templates/actors/character-sheet.hbs",
+    "systems/pf1/templates/actors/limited-sheet.hbs",
+  ];
+
   static SHEET_CONFIG = {
     label: "PF1.Sheet.PC",
     types: ["character"],

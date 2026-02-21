@@ -6,6 +6,8 @@ import { PhysicalItemSheetPF } from "./abstract/physical-item-sheet.mjs";
  * @hideconstructor
  */
 export class ConsumableSheetPF extends PhysicalItemSheetPF {
+  static PRELOAD_TEMPLATES = ["systems/pf1/templates/items/consumable.hbs"];
+
   static SHEET_CONFIG = {
     types: ["consumable"],
     makeDefault: true,

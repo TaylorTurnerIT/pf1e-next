@@ -6,6 +6,11 @@ import { PhysicalItemSheetPF } from "./abstract/physical-item-sheet.mjs";
  * @hideconstructor
  */
 export class ContainerSheetPF extends PhysicalItemSheetPF {
+  static PRELOAD_TEMPLATES = [
+    "systems/pf1/templates/items/container.hbs",
+    "systems/pf1/templates/actors/parts/actor-item-summary.hbs",
+  ];
+
   static SHEET_CONFIG = {
     types: ["container"],
     makeDefault: true,

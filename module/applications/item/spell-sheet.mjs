@@ -6,6 +6,8 @@ import { ActionItemSheetPF } from "./abstract/action-item-sheet.mjs";
  * @hideconstructor
  */
 export class SpellSheetPF extends ActionItemSheetPF {
+  static PRELOAD_TEMPLATES = ["systems/pf1/templates/items/spell.hbs"];
+
   static SHEET_CONFIG = {
     types: ["spell"],
     makeDefault: true,

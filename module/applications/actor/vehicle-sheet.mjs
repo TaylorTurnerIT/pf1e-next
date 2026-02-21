@@ -6,6 +6,11 @@ import { ActorSheetPF } from "./abstract/actor-sheet.mjs";
  * @hideconstructor
  */
 export class VehicleSheetPF extends ActorSheetPF {
+  static PRELOAD_TEMPLATES = [
+    "systems/pf1/templates/actors/vehicle-sheet.hbs",
+    "systems/pf1/templates/actors/limited-sheet.hbs",
+  ];
+
   static SHEET_CONFIG = {
     label: "PF1.Sheet.Vehicle",
     types: ["vehicle"],

@@ -43,6 +43,9 @@ const templatePaths = /** @type {const} */ ([
 
   // Internal Rendering Partials
   "systems/pf1/templates/internal/damage-type-visual.hbs",
+
+  // Delete dialog
+  "systems/pf1/templates/internal/consequence-list.hbs",
 ]);
 
 /**

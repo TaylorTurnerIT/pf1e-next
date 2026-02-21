@@ -6,6 +6,8 @@ import { ItemSheetPF } from "./abstract/item-sheet.mjs";
  * @hideconstructor
  */
 export class RaceSheetPF extends ItemSheetPF {
+  static PRELOAD_TEMPLATES = ["systems/pf1/templates/items/race.hbs"];
+
   static SHEET_CONFIG = {
     types: ["race"],
     makeDefault: true,

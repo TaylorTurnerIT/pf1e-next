@@ -6,6 +6,8 @@ import { PhysicalItemSheetPF } from "./abstract/physical-item-sheet.mjs";
  * @hideconstructor
  */
 export class LootSheetPF extends PhysicalItemSheetPF {
+  static PRELOAD_TEMPLATES = ["systems/pf1/templates/items/loot.hbs"];
+
   static SHEET_CONFIG = {
     types: ["loot"],
     makeDefault: true,

@@ -6,6 +6,8 @@ import { ActionItemSheetPF } from "./abstract/action-item-sheet.mjs";
  * @hideconstructor
  */
 export class FeatureSheetPF extends ActionItemSheetPF {
+  static PRELOAD_TEMPLATES = ["systems/pf1/templates/items/feat.hbs"];
+
   static SHEET_CONFIG = {
     types: ["feat"],
     makeDefault: true,

@@ -6,6 +6,11 @@ import { NPCSheetPF } from "./npc-sheet.mjs";
  * @hideconstructor
  */
 export class NPCLiteSheetPF extends NPCSheetPF {
+  static PRELOAD_TEMPLATES = [
+    "systems/pf1/templates/actors/npc-sheet-lite.hbs",
+    "systems/pf1/templates/actors/limited-sheet.hbs",
+  ];
+
   static SHEET_CONFIG = {
     label: "PF1.Sheet.NPCLite",
     types: ["npc"],
