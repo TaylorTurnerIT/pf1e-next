@@ -823,7 +823,12 @@ export class ItemPF extends ItemBasePF {
     /** @type {Collection<pf1.components.Action>} */
     const collection = new Collection();
 
-    for (let actionData of Object.values(actions)) {
+    for (let [actionId, actionData] of Object.entries(actions)) {
+      if (actionId !== actionData._id) {
+        console.error(`Action ID "${actionId}" is not "${actionData._id}": ${this.uuid}`);
+        continue;
+      }
+
       // HACK: This may not be safe way to get the data
       if (actionData instanceof pf1.components.Action) actionData = actionData._source;
 

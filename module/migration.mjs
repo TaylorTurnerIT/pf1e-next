@@ -1276,19 +1276,19 @@ export async function migrateItemData(itemData, actor = null, { item, _depth = 0
   await _migrateItemDataActiveEffects(itemData, updateData);
 
   // Migrate actions
-  // OBSOLETE
-  if (itemData.system.actions?.length) {
+  if (!foundry.utils.isEmpty(itemData.system.actions)) {
     const state = { itemData, item, updated: false };
 
-    const newActions = [];
-    for (const actionData of itemData.system.actions) {
+    const actionUpdates = {};
+    for (const [actionId, actionData] of Object.entries(itemData.system.actions)) {
       const newData = migrateActionData(actionData, state);
       pf1.components.Action.pruneData(newData);
-      newActions.push(newData);
+      if (actionData._id !== actionId) newData._id = actionId; // Fix ID drift. Shouldn't be needed, but just in case.
+      actionUpdates[actionId] = newData;
     }
 
     if (state.updated) {
-      systemUpdate.actions = newActions;
+      systemUpdate.actions = actionUpdates;
     }
   }
 

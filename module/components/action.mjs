@@ -1416,9 +1416,8 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     // Reset image if it's the same as parent item, allowing inheritance.
     if (changes.img?.length && changes.img === this.item?.img) changes.img = "";
 
-    delete changes._id; // Prevent ID drift
-
     const diff = this.updateSource(changes, { dryRun: true });
+    delete diff._id; // Prevent ID drift
 
     // Check if conditionals actually changed
     if (diff.conditionals && diff.conditionals.length === this.conditionals.size) {
@@ -1446,11 +1445,11 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     // Cancel update if nothing changed
     if (foundry.utils.isEmpty(diff)) return;
 
-    const updateData = { "system.actions": { [this.id]: diff } };
+    const updateData = { system: { actions: { [this.id]: diff } } };
 
     context.pf1 = { action: "updateAction", actionId: this.id };
 
-    await this.item.update(updateData, context);
+    return this.item.update(updateData, context);
   }
 
   /* --- Chat Data Generation --- */

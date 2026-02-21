@@ -1019,6 +1019,7 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   /**
+   * @this {ActionSheet}
    * @param {Event} event
    * @param {HTMLFormElement} form
    * @param {object} formData
@@ -1078,7 +1079,7 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
         .map(([key]) => key);
     }
 
-    return this.action.update(formData);
+    this.action.update(formData);
   }
 
   /**
