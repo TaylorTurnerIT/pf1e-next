@@ -2,6 +2,14 @@ form.application.pf1-v2.apply-damage {
   min-width: 300px;
 
   .window-content {
+    gap: 1rem;
+
+    > section {
+      display: flex;
+      flex-flow: column nowrap;
+      gap: 0.3rem;
+    }
+
     .notes {
       display: flex;
       justify-content: space-around;
@@ -84,7 +92,7 @@ form.application.pf1-v2.apply-damage {
       font-size: var(--font-size-13);
 
       h6 {
-        font-size: inherit;
+        font: inherit;
       }
 
       ul {
@@ -166,7 +174,7 @@ form.application.pf1-v2.apply-damage {
 
           &:has(input:checked) {
             background-color: var(--pf1-apply-damage-choice-bg);
-            outline: 1px solid var(--pf1-apply-damage-choice-outline);
+            outline: 1px solid var(--color-border);
             border-radius: 0.3rem;
 
             &::before {
@@ -304,7 +312,7 @@ form.application.pf1-v2.apply-damage {
 .theme-light {
   form.application.pf1-v2.apply-damage {
     --pf1-apply-damage-choice-bg: var(--pf1-bg-dark-05);
-    --pf1-apply-damage-choice-outline: var(--color-border-light-2);
+    --pf1-apply-damage-choice-outline: var(--color-border);
   }
 }
 
