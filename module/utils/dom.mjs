@@ -53,6 +53,9 @@ export function slideDown(elem, options = {}) {
   const height = elem.scrollHeight;
   if (options.animate === false) options.duration = 0;
 
+  // Assume flex instead of letting animate use default "block"
+  elem.style.display = "flex";
+
   const anim = elem.animate(
     [
       { height: "0px", opacity: 0 },
@@ -65,11 +68,12 @@ export function slideDown(elem, options = {}) {
     }
   );
 
-  // Allow modules and such to alter the expanded content
+  // Allow CSS to take over
   anim.finished.then(() => {
     anim.commitStyles();
     anim.cancel();
     elem.style.height = "auto";
+    elem.style.display = "";
   });
 
   return anim;
