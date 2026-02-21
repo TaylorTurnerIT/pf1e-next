@@ -239,6 +239,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     tag: "form",
     classes: ["pf1-v2", "apply-damage", "standard-form"],
     window: {
+      icon: "fa-solid fa-heart-pulse",
       resizable: true,
       minimizable: false,
     },
