@@ -2624,22 +2624,8 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
 
     // Sort in same item
     if (isSameItem) {
-      const targetChangeId = event.target.closest(".change[data-change-id]")?.dataset.changeId;
-      if (!targetChangeId) return void console.debug("Change dropped at an indeterminate location; ignoring");
-
-      // Dropped onto self, ignore.
-      if (changeId === targetChangeId) return void console.debug(`Change [${data.uuid}] dropped onto itself; ignoring`);
-
-      // Re-arrange
-      /** @type {Array<object>} */
-      const changes = item.toObject().system.changes ?? [];
-      const removed = changes.findSplice((c) => c._id === changeId);
-      if (!removed) return;
-      const idx = changes.findIndex((c) => c._id === targetChangeId);
-      if (idx !== -1) {
-        changes.splice(idx, 0, removed);
-        return item.update({ "system.changes": changes });
-      }
+      // Lost functionality from array to TOF conversion. Sorting having no purpose so it was not recreated.
+      throw new Error("Sorting changes is not supported");
     }
     // Duplicate
     else {
