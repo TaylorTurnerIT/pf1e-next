@@ -1,0 +1,5 @@
+{
+  "message": "Actor sheets now have short input lockout on render to prevent accidental button clicks, such as when opening sheet from tokens.",
+  "type": "Changelog",
+  "issue": ""
+}

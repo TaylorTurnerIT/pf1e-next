@@ -706,6 +706,11 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   /* -------------------------------------------- */
 
   /**
+   * Small delay to prevent click-through, such as from opening the sheet from a token with triple click (e.g. faulty mouse or user)
+   */
+  static INPUT_LOCKOUT = 150;
+
+  /**
    * @hidden
    * @override
    */
@@ -714,6 +719,11 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
     const html = this.element.querySelector(".window-content");
     html.dataset.tooltipClass = "pf1";
+
+    this.form.inert = true;
+    setTimeout(() => {
+      this.form.inert = false;
+    }, this.constructor.INPUT_LOCKOUT);
   }
 
   /**
