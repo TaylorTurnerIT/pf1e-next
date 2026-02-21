@@ -81,6 +81,8 @@
 
     {{!-- Description Tab --}}
     <div class="tab description {{tabs.primary.description.cssClass}}" data-group="{{tabs.primary.description.group}}" data-tab="{{tabs.primary.description.id}}">
+      {{{descriptionHTML.header}}}
+
       {{formInput @root.schema.fields.description.fields.value value=source.description.value enriched=@root.descriptionHTML.identified toggled=true disabled=@root.disabled}}
 
       {{> "systems/pf1/templates/items/parts/item-instructions.hbs"}}
