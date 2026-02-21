@@ -25,6 +25,8 @@ Hooks.on("getActorContextOptions", addVisionSharingContextMenu);
  * @hideconstructor
  */
 export class VisionSharingSheet extends HandlebarsApplicationMixin(DocumentSheetV2) {
+  static PRELOAD = false;
+
   /** @hidden */
   static DEFAULT_OPTIONS = {
     tag: "form",

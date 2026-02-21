@@ -23,6 +23,8 @@ export class IntegrationConfigModel extends foundry.abstract.DataModel {
  * @hideconstructor
  */
 export class IntegrationConfig extends AbstractSettingsApplication {
+  static PRELOAD = false;
+
   /** @hidden */
   static DEFAULT_OPTIONS = {
     configKey: "integration",

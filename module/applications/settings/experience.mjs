@@ -52,6 +52,8 @@ export class ExperienceConfigModel extends foundry.abstract.DataModel {
  * @extends {AbstractSettingsApplication<ExperienceConfigModel>}
  */
 export class ExperienceConfig extends AbstractSettingsApplication {
+  static PRELOAD = false;
+
   /** @hidden */
   static DEFAULT_OPTIONS = {
     configKey: "experienceConfig",

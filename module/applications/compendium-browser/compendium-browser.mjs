@@ -218,6 +218,10 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
     filters: {
       template: "systems/pf1/templates/apps/compendium-browser/compendium-filters.hbs",
       scrollable: [""],
+      templates: [
+        "systems/pf1/templates/apps/compendium-browser/checkbox-filter.hbs",
+        "systems/pf1/templates/apps/compendium-browser/text-filter.hbs",
+      ],
     },
     results: {
       template: "systems/pf1/templates/apps/compendium-browser/compendium-results.hbs",

@@ -189,6 +189,8 @@ export class HealthConfigModel extends foundry.abstract.DataModel {
  * @hideconstructor
  */
 export class HealthConfig extends AbstractSettingsApplication {
+  static PRELOAD = false;
+
   /** @hidden */
   static DEFAULT_OPTIONS = {
     configKey: "healthConfig",

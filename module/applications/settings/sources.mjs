@@ -24,6 +24,8 @@ export class SourcesConfigModel extends foundry.abstract.DataModel {
  * @hideconstructor
  */
 export class SourcesConfig extends AbstractSettingsApplication {
+  static PRELOAD = false;
+
   /** @hidden */
   static DEFAULT_OPTIONS = {
     configKey: "sources",

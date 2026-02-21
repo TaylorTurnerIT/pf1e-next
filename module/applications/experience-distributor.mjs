@@ -8,6 +8,8 @@ const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 export class ExperienceDistributor extends DragDropApplicationMixin(
   HandlebarsApplicationMixin(NoAutocomplete(ApplicationV2))
 ) {
+  static PRELOAD = false;
+
   /** @hidden */
   static DEFAULT_OPTIONS = {
     tag: "form",

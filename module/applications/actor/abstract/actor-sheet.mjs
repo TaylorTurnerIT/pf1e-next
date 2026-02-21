@@ -223,6 +223,29 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
         // Settings
         ".tab.settings",
       ],
+      templates: [
+        "systems/pf1/templates/actors/parts/actor-summary.hbs",
+        "systems/pf1/templates/actors/parts/actor-level.hbs",
+        "systems/pf1/templates/actors/parts/actor-traits.hbs",
+        "systems/pf1/templates/actors/parts/actor-inventory.hbs",
+        "systems/pf1/templates/actors/parts/actor-currency.hbs",
+        "systems/pf1/templates/actors/parts/actor-item-nav-filters.hbs",
+        "systems/pf1/templates/actors/parts/actor-features.hbs",
+        "systems/pf1/templates/actors/parts/actor-spellbook-front.hbs",
+        "systems/pf1/templates/actors/parts/actor-spellbook.hbs",
+        "systems/pf1/templates/actors/parts/actor-skills-front.hbs",
+        "systems/pf1/templates/actors/parts/actor-skills.hbs",
+        "systems/pf1/templates/actors/parts/actor-combat.hbs",
+        "systems/pf1/templates/actors/parts/actor-defenses_tables.hbs",
+        "systems/pf1/templates/actors/parts/actor-buffs.hbs",
+        "systems/pf1/templates/actors/parts/actor-attributes.hbs",
+        "systems/pf1/templates/actors/parts/actor-settings.hbs",
+        "systems/pf1/templates/actors/parts/actor-settings-ability-scores.hbs",
+        "systems/pf1/templates/actors/parts/actor-item-summary.hbs",
+        "systems/pf1/templates/internal/item-search.hbs",
+        "systems/pf1/templates/internal/table_magic-items.hbs",
+        "systems/pf1/templates/extended-tooltip.hbs",
+      ],
     },
   };
 
@@ -1123,7 +1146,10 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     }
 
     const template = document.createElement("template");
-    template.innerHTML = renderCachedTemplate("systems/pf1/templates/extended-tooltip.hbs", context);
+    template.innerHTML = await foundry.applications.handlebars.renderTemplate(
+      "systems/pf1/templates/extended-tooltip.hbs",
+      context
+    );
 
     Hooks.callAll("renderPF1ExtendedTooltip", this, id, template);
 

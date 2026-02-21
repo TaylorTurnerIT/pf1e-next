@@ -38,7 +38,7 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
   static PARTS = {
     form: {
       template: "systems/pf1/templates/apps/content-source-editor.hbs",
-      templates: ["systems/pf1/templates/apps/content-source-editor.hbs", "templates/generic/tab-navigation.hbs"],
+      templates: ["templates/generic/tab-navigation.hbs"],
     },
   };
 

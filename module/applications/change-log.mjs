@@ -171,6 +171,8 @@ class MDFetch {
  * @hideconstructor
  */
 export class ChangeLog extends HandlebarsApplicationMixin(ApplicationV2) {
+  static PRELOAD = false;
+
   static SOURCE = "systems/pf1/CHANGELOG.md";
 
   #converter = new showdown.Converter();

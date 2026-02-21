@@ -8,6 +8,8 @@ import { renderCachedTemplate } from "@utils/handlebars/templates.mjs";
  * @since PF1 v11
  */
 export class TokenHUDPF extends CONFIG.Token.hudClass {
+  static PRELOAD_TEMPLATES = ["systems/pf1/templates/hud/quick-actions.hbs"];
+
   /** @hidden */
   static DEFAULT_OPTIONS = {
     actions: {

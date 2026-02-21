@@ -4,6 +4,8 @@ const { api } = foundry.applications;
  * @hideconstructor
  */
 export class CurrencyTransfer extends api.HandlebarsApplicationMixin(api.ApplicationV2) {
+  static PRELOAD = false;
+
   #resolvers = Promise.withResolvers();
   get promise() {
     return this.#resolvers.promise;

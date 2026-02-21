@@ -5,88 +5,13 @@
 
 /**
  * A list of template paths to pre-load
- *
- * @private
  */
 const templatePaths = /** @type {const} */ ([
-  // Actor Sheet Partials
-  "systems/pf1/templates/actors/parts/actor-summary.hbs",
-  "systems/pf1/templates/actors/parts/actor-level.hbs",
-  "systems/pf1/templates/actors/parts/actor-traits.hbs",
-  "systems/pf1/templates/actors/parts/actor-inventory.hbs",
-  "systems/pf1/templates/actors/parts/actor-currency.hbs",
-  "systems/pf1/templates/actors/parts/actor-item-nav-filters.hbs",
-  "systems/pf1/templates/actors/parts/actor-features.hbs",
-  "systems/pf1/templates/actors/parts/actor-spellbook-front.hbs",
-  "systems/pf1/templates/actors/parts/actor-spellbook.hbs",
-  "systems/pf1/templates/actors/parts/actor-skills-front.hbs",
-  "systems/pf1/templates/actors/parts/actor-skills.hbs",
-  "systems/pf1/templates/actors/parts/actor-combat.hbs",
-  "systems/pf1/templates/actors/parts/actor-defenses_tables.hbs",
-  "systems/pf1/templates/actors/parts/actor-buffs.hbs",
-  "systems/pf1/templates/actors/parts/actor-attributes.hbs",
-  "systems/pf1/templates/actors/parts/actor-settings.hbs",
-  "systems/pf1/templates/actors/parts/actor-settings-ability-scores.hbs",
-  "systems/pf1/templates/actors/parts/actor-item-summary.hbs",
-
-  "systems/pf1/templates/internal/item-search.hbs",
-
-  "systems/pf1/templates/internal/table_magic-items.hbs",
-
-  // Item Sheet Partials
-  "systems/pf1/templates/items/parts/item-actions.hbs",
-  "systems/pf1/templates/items/parts/item-advanced.hbs",
-  "systems/pf1/templates/items/parts/item-alignments.hbs",
-  "systems/pf1/templates/items/parts/item-ammo.hbs",
-  "systems/pf1/templates/items/parts/item-aura.hbs",
-  "systems/pf1/templates/items/parts/item-base-types.hbs",
-  "systems/pf1/templates/items/parts/item-changes.hbs",
-  "systems/pf1/templates/items/parts/item-class-link.hbs",
-  "systems/pf1/templates/items/parts/item-contents.hbs",
-  "systems/pf1/templates/items/parts/item-description.hbs",
-  "systems/pf1/templates/items/parts/item-instructions.hbs",
-  "systems/pf1/templates/items/parts/item-sidebar-inputs.hbs",
-  "systems/pf1/templates/items/parts/item-sidebar-creatureTypes.hbs",
-  "systems/pf1/templates/items/parts/item-sidebar-tags.hbs",
-  "systems/pf1/templates/items/parts/item-sidebar-conditions.hbs",
-  "systems/pf1/templates/items/parts/item-sidebar-aura.hbs",
-  "systems/pf1/templates/items/parts/item-links.hbs",
-  "systems/pf1/templates/items/parts/item-materials.hbs",
-  "systems/pf1/templates/items/parts/item-name.hbs",
-  "systems/pf1/templates/items/parts/item-notes.hbs",
-  "systems/pf1/templates/items/parts/item-proficiencies.hbs",
-  "systems/pf1/templates/items/parts/item-class-skills.hbs",
-  "systems/pf1/templates/items/parts/item-creature-type.hbs",
-  "systems/pf1/templates/items/parts/item-conditions.hbs",
-  "systems/pf1/templates/items/parts/item-size.hbs",
-  "systems/pf1/templates/items/parts/item-tag.hbs",
-  "systems/pf1/templates/items/parts/item-tags.hbs",
-  "systems/pf1/templates/items/parts/item-weapon-groups.hbs",
-  "systems/pf1/templates/items/parts/spell-descriptors.hbs",
-  "systems/pf1/templates/items/parts/spell-subschool.hbs",
-  "systems/pf1/templates/items/parts/item-action-summary.hbs",
-  "systems/pf1/templates/items/parts/item-resistances.hbs",
-  "systems/pf1/templates/items/parts/item-summary.hbs",
-
-  "systems/pf1/templates/internal/content-source-view.hbs",
-
-  // Apps partials
+  // Roll dialog
   "systems/pf1/templates/apps/parts/actions.hbs",
 
   // Apps
-  "systems/pf1/templates/apps/action-dialog.hbs",
-  "systems/pf1/templates/apps/vision-sharing.hbs",
-  "systems/pf1/templates/apps/help-browser.hbs",
-  "systems/pf1/templates/apps/action-select.hbs",
   "systems/pf1/templates/apps/script-category-select.hbs",
-
-  // Item Action Partials
-  "systems/pf1/templates/apps/action/action.hbs",
-  "systems/pf1/templates/apps/action/activation.hbs",
-  "systems/pf1/templates/apps/action/template.hbs",
-  "systems/pf1/templates/apps/action/conditionals.hbs",
-  "systems/pf1/templates/apps/action/targets.hbs",
-  "systems/pf1/templates/apps/action/notes.hbs",
 
   // Item description headers
   "systems/pf1/templates/items/headers/spell-header.hbs",
@@ -98,11 +23,6 @@ const templatePaths = /** @type {const} */ ([
 
   // Footers
   "systems/pf1/templates/items/footers/class-footer.hbs",
-
-  // Compendium browser partials
-  "systems/pf1/templates/apps/compendium-browser/entries.hbs",
-  "systems/pf1/templates/apps/compendium-browser/checkbox-filter.hbs",
-  "systems/pf1/templates/apps/compendium-browser/text-filter.hbs",
 
   // Chat
   "systems/pf1/templates/chat/roll-ext.hbs",
@@ -123,28 +43,79 @@ const templatePaths = /** @type {const} */ ([
 
   // Internal Rendering Partials
   "systems/pf1/templates/internal/damage-type-visual.hbs",
-
-  "systems/pf1/templates/hud/quick-actions.hbs",
-
-  // Level Up sections
-  "systems/pf1/templates/apps/level-up/health.hbs",
-  "systems/pf1/templates/apps/level-up/ability-score.hbs",
-  "systems/pf1/templates/apps/level-up/fcb.hbs",
-  "systems/pf1/templates/apps/level-up/summary.hbs",
-
-  // Dynamic tooltips
-  "systems/pf1/templates/extended-tooltip.hbs",
 ]);
 
 /**
- * Define a set of template paths to pre-load
- * Pre-loaded templates are compiled and cached for fast access when rendering
+ * Preloads templates used by AppV2.
+ *
+ * Also reads additional templates in `PRELOAD_TEMPLATES` static in case apps have templates unrelated to parts.
+ *
+ * App can define `PRELOAD` static with value as false to prevent preloading.
+ * This is mostly used for apps that users are not expected to really ever open.
+ *
+ * @param {foundry.applications.api.Application} app
+ * @param {string[]} templates
+ */
+function preloadApp(app, templates) {
+  if (app.PRELOAD === false) return;
+
+  const app_templates = [];
+
+  // Custom extra template preloading
+  if (app.PRELOAD_TEMPLATES) app_templates.push(...app.PRELOAD_TEMPLATES);
+
+  // Preload normal parts
+  if (app.PARTS) {
+    for (const part of Object.values(app.PARTS)) {
+      app_templates.push(part.template, ...(part.templates ?? []));
+    }
+  }
+
+  templates.push(...app_templates.filter(Boolean));
+}
+
+/**
+ * Preload apps present in an object.
+ *
+ * @param {object} struct
+ * @param {string[]} templates
+ */
+function preloadApps(struct, templates) {
+  const children = [];
+
+  for (const entry of Object.values(struct)) {
+    if (!entry) continue;
+    if (!foundry.utils.isSubclass(entry, foundry.applications.api.Application)) {
+      // Ignore unidentified classes and already instanced classes
+      if (["Function", "HelpBrowserPF"].includes(entry.constructor.name)) continue;
+
+      children.push(entry);
+      continue;
+    }
+
+    preloadApp(entry, templates);
+  }
+
+  for (const c of children) {
+    preloadApps(c, templates);
+  }
+}
+
+/**
+ * Preload application templates
  *
  * @internal
- * @private
- * @returns {Promise<void>} - A Promise resolving once the templates are loaded.
+ * @returns {void}
  */
-export const preload = async () => void foundry.applications.handlebars.loadTemplates(templatePaths);
+export async function preload() {
+  const templates = [...templatePaths];
+
+  preloadApps(pf1.applications, templates);
+
+  preloadApp(pf1.canvas.TokenHUDPF, templates);
+
+  return foundry.applications.handlebars.loadTemplates([...new Set(templates)]);
+}
 
 /**
  * Synchronously render a cached Handlebars template using provided data.
@@ -157,7 +128,7 @@ export const preload = async () => void foundry.applications.handlebars.loadTemp
  * @returns {string} The rendered HTML
  * @throws {Error} If the requested template could not be found in the cache
  */
-export const renderCachedTemplate = (path, data = {}) => {
+export function renderCachedTemplate(path, data = {}) {
   /** @type {Handlebars.TemplateDelegate|undefined} */
   const template = Handlebars.partials[path];
   if (!template) throw new Error(`Template ${path} not found in cache`);
@@ -167,4 +138,4 @@ export const renderCachedTemplate = (path, data = {}) => {
     allowProtoPropertiesByDefault: true,
     preventIndent: true,
   });
-};
+}

@@ -6,6 +6,8 @@ const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
  * @hideconstructor
  */
 export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(ApplicationV2)) {
+  static PRELOAD = false;
+
   #resolvers = Promise.withResolvers();
   get promise() {
     return this.#resolvers.promise;

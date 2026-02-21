@@ -23,6 +23,8 @@ export class PerformanceConfigModel extends foundry.abstract.DataModel {
  * @hideconstructor
  */
 export class PerformanceConfig extends AbstractSettingsApplication {
+  static PRELOAD = false;
+
   /** @hidden */
   static DEFAULT_OPTIONS = {
     configKey: "performance",

@@ -114,6 +114,8 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     return options;
   }
 
+  static PRELOAD_TEMPLATES = ["systems/pf1/templates/apps/script-category-select.hbs"];
+
   /**
    * @hidden
    * @override
@@ -128,6 +130,42 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
         ".tab.changes",
         ".tab.advanced",
         ".tab.links",
+      ],
+      templates: [
+        "systems/pf1/templates/internal/content-source-view.hbs",
+        "systems/pf1/templates/items/parts/item-actions.hbs",
+        "systems/pf1/templates/items/parts/item-advanced.hbs",
+        "systems/pf1/templates/items/parts/item-alignments.hbs",
+        "systems/pf1/templates/items/parts/item-ammo.hbs",
+        "systems/pf1/templates/items/parts/item-aura.hbs",
+        "systems/pf1/templates/items/parts/item-base-types.hbs",
+        "systems/pf1/templates/items/parts/item-changes.hbs",
+        "systems/pf1/templates/items/parts/item-class-link.hbs",
+        "systems/pf1/templates/items/parts/item-contents.hbs",
+        "systems/pf1/templates/items/parts/item-description.hbs",
+        "systems/pf1/templates/items/parts/item-instructions.hbs",
+        "systems/pf1/templates/items/parts/item-sidebar-inputs.hbs",
+        "systems/pf1/templates/items/parts/item-sidebar-creatureTypes.hbs",
+        "systems/pf1/templates/items/parts/item-sidebar-tags.hbs",
+        "systems/pf1/templates/items/parts/item-sidebar-conditions.hbs",
+        "systems/pf1/templates/items/parts/item-sidebar-aura.hbs",
+        "systems/pf1/templates/items/parts/item-links.hbs",
+        "systems/pf1/templates/items/parts/item-materials.hbs",
+        "systems/pf1/templates/items/parts/item-name.hbs",
+        "systems/pf1/templates/items/parts/item-notes.hbs",
+        "systems/pf1/templates/items/parts/item-proficiencies.hbs",
+        "systems/pf1/templates/items/parts/item-class-skills.hbs",
+        "systems/pf1/templates/items/parts/item-creature-type.hbs",
+        "systems/pf1/templates/items/parts/item-conditions.hbs",
+        "systems/pf1/templates/items/parts/item-size.hbs",
+        "systems/pf1/templates/items/parts/item-tag.hbs",
+        "systems/pf1/templates/items/parts/item-tags.hbs",
+        "systems/pf1/templates/items/parts/item-weapon-groups.hbs",
+        "systems/pf1/templates/items/parts/spell-descriptors.hbs",
+        "systems/pf1/templates/items/parts/spell-subschool.hbs",
+        "systems/pf1/templates/items/parts/item-action-summary.hbs",
+        "systems/pf1/templates/items/parts/item-resistances.hbs",
+        "systems/pf1/templates/items/parts/item-summary.hbs",
       ],
     },
   };

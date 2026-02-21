@@ -8,6 +8,8 @@ const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api
  * @hideconstructor
  */
 export class PointBuyCalculator extends HandlebarsApplicationMixin(DocumentSheetV2) {
+  static PRELOAD = false;
+
   /**
    * Minimum possible ability score value.
    *

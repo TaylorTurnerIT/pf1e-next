@@ -111,6 +111,7 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
         "systems/pf1/templates/apps/action/template.hbs",
         "systems/pf1/templates/apps/action/targets.hbs",
         "systems/pf1/templates/apps/action/conditionals.hbs",
+        "systems/pf1/templates/apps/action/notes.hbs",
       ],
     },
   };
