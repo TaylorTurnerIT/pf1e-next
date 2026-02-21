@@ -431,7 +431,7 @@ export class ActionUse {
   getAmmo() {
     const actor = this.actor;
     const ammoCost = this.action.ammo.cost;
-    const availableAmmo = actor.itemTypes.ammo.filter((item) => this._filterAmmo(item, ammoCost));
+    const availableAmmo = actor?.itemTypes.ammo.filter((item) => this._filterAmmo(item, ammoCost)) ?? [];
 
     const defaultAmmo = this.item.defaultAmmo;
 

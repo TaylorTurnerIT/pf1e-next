@@ -171,12 +171,14 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
       }
     }
 
+    const chFlags = this.actor?.changeFlags ?? new Set();
+
     this.useOptions = {
       // TODO (#3500): powerAttack is shared by itself and Deadly Aim. Needs a better solution
-      haste: this.actor.changeFlags.has("haste"),
-      pointBlankShot: this.actor.changeFlags.has("pointBlankShot") && tokenTargetDistance <= 30,
-      manyshot: this.actor.changeFlags.has("manyshot"),
-      rapidShot: this.actor.changeFlags.has("rapidShot"),
+      haste: chFlags.has("haste") ?? false,
+      pointBlankShot: chFlags.has("pointBlankShot") && tokenTargetDistance <= 30,
+      manyshot: chFlags.has("manyshot"),
+      rapidShot: chFlags.has("rapidShot"),
       ...shared.useOptions,
     };
 
