@@ -1219,4 +1219,15 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     app.render(true, renderOptions);
     return app.promise;
   }
+
+  /**
+   * @hidden
+   * @override
+   */
+  _onPosition(position) {
+    super._onPosition(position);
+
+    // For automatic height always
+    this.element.style.height = "auto";
+  }
 }
