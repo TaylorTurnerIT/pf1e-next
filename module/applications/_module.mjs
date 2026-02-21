@@ -19,7 +19,7 @@ export { ActionSelector } from "./action-selector.mjs";
 export { TokenSelector } from "./token-selector.mjs";
 export { ActionDialog } from "./action-dialog.mjs";
 export { AlignmentChangeEditor } from "./alignment-change-editor.mjs";
-export { CategorizedItemPicker } from "./categorizeds-item-picker.mjs";
+export { CategorizedItemPicker } from "./categorized-item-picker.mjs";
 export { ChangeLog } from "./change-log.mjs";
 export { CurrencyTransfer } from "./currency-transfer.mjs";
 export { DamageTypeSelector } from "./damage-type-selector.mjs";

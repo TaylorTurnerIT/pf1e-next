@@ -1,13 +1,14 @@
 .pf1-v2.categorized-item-picker {
+  min-width: 520px;
+  min-height: 360px;
+
   .window-content {
     padding: 0;
-  }
 
-  .widget-content {
     display: flex;
-    height: 100%;
+    flex-flow: row nowrap;
 
-    .item-picker-categories {
+    .categories {
       flex: 4;
       border-right: 1px solid var(--pf1-v2-border-muted);
       padding: 1rem 0;
@@ -41,18 +42,25 @@
       }
     }
 
-    .item-picker-items {
+    .entries {
       flex: 6;
       padding: 1rem;
       height: 100%;
-      overflow: auto;
+      overflow: hidden;
+
+      display: flex;
+      flex-flow: column nowrap;
+
+      .tab {
+        overflow: hidden auto;
+      }
 
       .tab.active {
         display: flex;
         flex-direction: column;
         gap: 0.25rem;
 
-        .item {
+        .entry {
           font-size: var(--font-size-14);
           cursor: pointer;
           border: 1px solid transparent;

@@ -1,21 +1,9 @@
-/**
- * @typedef {object} CategorizedItem
- * @property {string} key - The key of the item.
- * @property {string} [label] - The label of the item.
- * @property {string} [icon] - The icon of the item.
- */
-
-/**
- * @typedef {object} CategorizedItemCategory
- * @property {string} key - The key of the category.
- * @property {string} label - The label of the category.
- * @property {CategorizedItem[]} items - All the items associated with this category.
- */
-
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
 /**
  * Target selector for changes
+ *
+ * @hideconstructor
  */
 export class CategorizedItemPicker extends HandlebarsApplicationMixin(ApplicationV2) {
   #resolvers = Promise.withResolvers();
@@ -30,14 +18,18 @@ export class CategorizedItemPicker extends HandlebarsApplicationMixin(Applicatio
    * @property {string} category Selected category.
    * @property {string} item Selected item in that category.
    */
-  #selected;
+  get selected() {
+    return this.options.selected;
+  }
 
   /**
-   * Objects containing category and item data.
+   * Objects containing category and entry data.
    *
-   * @type {CategorizedItemCategory[]}
+   * @type {PickerCategory[]}
    */
-  #categories;
+  get categories() {
+    return this.options.categories;
+  }
 
   #controller = new AbortController();
 
@@ -54,30 +46,20 @@ export class CategorizedItemPicker extends HandlebarsApplicationMixin(Applicatio
       height: 480,
     },
     actions: {
-      item: this._onClickItem,
+      select: this._onSelectEntry,
     },
   };
 
   /** @hidden */
   static PARTS = {
     dialog: {
+      root: true,
       template: "systems/pf1/templates/widgets/categorized-item-picker.hbs",
     },
   };
 
   /**
-   * @param options
-   * @hidden
-   */
-  constructor(options) {
-    super(options);
-
-    this.#selected = options.selected;
-    this.#categories = options.categories;
-  }
-
-  /**
-   * Open configured item picker
+   * Open configured picker
    *
    * @param {object} options
    * @param {object} options.selected
@@ -91,15 +73,6 @@ export class CategorizedItemPicker extends HandlebarsApplicationMixin(Applicatio
     return app.promise;
   }
 
-  /**
-   * Objects containing category and item data.
-   *
-   * @type {CategorizedItemCategory[]}
-   */
-  get categories() {
-    return this.#categories;
-  }
-
   /* -------------------------------------------- */
 
   /**
@@ -107,43 +80,42 @@ export class CategorizedItemPicker extends HandlebarsApplicationMixin(Applicatio
    * @override
    */
   async _prepareContext(options) {
+    /** @type {PickerCategory[]} */
     const categories = [];
 
     for (const cat of this.categories) {
       cat.hidden = cat.validity.item === false;
       if (cat.hidden) continue;
-      cat.active = cat.key === this.#selected?.category;
+      cat.active = cat.key === this.selected?.category;
 
-      const categoryItems = [];
-      for (const item of cat.items) {
-        if (item.validity.item === false) continue;
+      const entries = [];
+      for (const entry of cat.items) {
+        if (entry.validity.item === false) continue;
 
-        // Mark items as invalid if the category is invalid
+        // Mark entries as invalid if the category is invalid
         if (!cat.validity.valid) {
-          item.validity.category = false;
-          item.validity.valid = false;
+          entry.validity.category = false;
+          entry.validity.valid = false;
         }
 
-        categoryItems.push({
+        entries.push({
           category: cat.key,
-          active: this.#selected?.item === item.key,
-          ...item,
+          active: this.selected?.item === entry.key,
+          ...entry,
         });
       }
 
       // Has any valid choices
-      cat.hasChoices = categoryItems.some((i) => i.validity.valid);
-      cat.hasVisibleChoices = categoryItems.some((i) => i.validity.item !== false);
+      cat.hasChoices = entries.some((i) => i.validity.valid);
+      cat.hasVisibleChoices = entries.some((i) => i.validity.item !== false);
 
       if (!cat.hasVisibleChoices || !cat.hasChoices) continue;
 
-      cat.items = categoryItems;
+      cat.items = entries;
       categories.push(cat);
     }
 
-    return {
-      categories,
-    };
+    return { categories };
   }
 
   /* -------------------------------------------- */
@@ -190,7 +162,6 @@ export class CategorizedItemPicker extends HandlebarsApplicationMixin(Applicatio
   /**
    * @hidden
    * @override
-   * @this {CategorizedItemPicker}
    */
   async _onFirstRender(context, options) {
     // Scrolling doesn't do anything without the delay
@@ -205,14 +176,14 @@ export class CategorizedItemPicker extends HandlebarsApplicationMixin(Applicatio
   /* -------------------------------------------- */
 
   /**
-   * Handle click on an item.
+   * Handle click on an entry.
    *
    * @private
    * @this {CategorizedItemPicker}
-   * @param {Event} event
+   * @param {PointerEvent} event
    * @param {HTMLElement} target
    */
-  static _onClickItem(event, target) {
+  static _onSelectEntry(event, target) {
     this.#resolvers.resolve(target.dataset.value);
 
     this.close();

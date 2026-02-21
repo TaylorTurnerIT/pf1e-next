@@ -1,5 +1,5 @@
-<section class="widget-content">
-  <div class="item-picker-categories tabs" data-group="primary">
+<section>
+  <div class="categories tabs" data-group="primary">
     {{#each categories}}
       <a class="category {{#if active}}active{{/if}} {{#if validity.valid}}valid{{else}}invalid{{/if}}" data-group="primary" data-tab="{{key}}"
          data-action="tab"
@@ -10,12 +10,12 @@
     {{/each}}
   </div>
 
-  <div class="item-picker-items">
+  <div class="entries">
     {{#each categories}}
       <div class="tab {{#if active}}active{{/if}}" data-group="primary" data-tab="{{key}}">
         {{#each items}}
-          <div class="item {{#if active}}pre-selected{{/if}} {{#if validity.valid}}valid{{else}}invalid{{/if}}" data-category="{{category}}"
-            data-action="item" data-value="{{key}}"
+          <div class="entry {{#if active}}pre-selected{{/if}} {{#if validity.valid}}valid{{else}}invalid{{/if}}" data-category="{{category}}"
+            data-action="select" data-value="{{key}}"
                {{#unless validity.valid}}data-tooltip="PF1.Application.ChangeTargetSelector.InvalidChoice"{{/unless}}>
             {{label}}
             {{#unless validity.valid}}<i class="warning fa-solid fa-triangle-exclamation"></i>{{/unless}}
