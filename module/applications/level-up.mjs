@@ -1291,47 +1291,49 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
 
     const item = this.actor.itemTypes.feat.find((o) => o.getFlag("pf1", "levelUp") === true);
 
-    // Add level up ability score feature if it doesn't exist yet
+    // If a level up ability score feature already exists, update it
     if (item) {
-      const changes = item.toObject().system.changes ?? [];
-      for (const [target, formula] of Object.entries(choices)) {
-        const change = changes.find((o) => o.target === target);
+      const changes = {};
+      for (const [target, value] of Object.entries(choices)) {
+        const change = item.changes.find((o) => o.target === target);
 
         // Update previous change
-        if (change) {
+        if (change && /^\d+$/.test(change.formula)) {
           const prevValue = parseInt(change.formula);
-          if (!Number.isNaN(prevValue)) {
-            const newValue = prevValue + formula;
-            change.formula = `${newValue}`;
-            continue;
-          }
+          changes[change.id] = { formula: `${prevValue + value}` };
         }
-
         // Add new change
-        changes.push(
-          new pf1.components.ItemChange({
+        else {
+          const change = new pf1.components.ItemChange({
             target,
-            formula: `${formula}`,
+            formula: `${value}`,
             type: "untypedPerm",
-          }).toObject()
-        );
+          }).toObject();
+
+          let id = change._id;
+          while (id in changes || item.changes.has(id)) id = foundry.utils.randomID();
+          change._id = id;
+
+          changes[id] = change;
+        }
       }
 
-      return { itemData: { "system.changes": changes, _id: item.id }, update: true };
+      return { itemData: { system: { changes: { ...changes } }, _id: item.id }, update: true };
     }
-    // If a level up ability score feature already exists, update it
+    // Add level up ability score feature if it doesn't exist yet
     else {
       let itemData = pf1.config.levelAbilityScoreFeature;
 
-      const changes = [];
+      const changes = {};
       for (const [target, formula] of Object.entries(choices)) {
-        const change = new pf1.components.ItemChange({
+        let id = foundry.utils.randomID();
+        while (id in changes) id = foundry.utils.randomID();
+
+        changes[id] = new pf1.components.ItemChange({
           target,
           formula: `${formula}`,
           type: "untypedPerm",
         }).toObject();
-
-        changes.push(change);
       }
 
       itemData = foundry.utils.mergeObject(
