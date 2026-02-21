@@ -247,16 +247,16 @@ export class AttackModel extends ActionItemModel {
         tags: srcData.tags,
         ammo: srcData.ammo,
         weaponGroups: srcData.weaponGroups,
-        actions: srcData.actions ?? [],
+        actions: srcData.actions ?? {},
         material: srcData.material,
         alignments: srcData.alignments,
         notes: srcData.notes,
       },
     };
 
-    // Ensure action IDs are correct and unique
-    for (const action of attackItem.system.actions) {
-      action._id = foundry.utils.randomID(16);
+    // Ensure action IDs are correct
+    for (const [actionId, action] of Object.entries(attackItem.system.actions)) {
+      action._id = actionId;
     }
 
     return attackItem;
