@@ -15,9 +15,6 @@ export class SpellSheetPF extends ActionItemSheetPF {
     window: {
       icon: "fa-solid fa-hand-sparkles",
     },
-    actions: {
-      createSpellbook: this._onCreateSpellbook,
-    },
   };
 
   /**
@@ -104,26 +101,5 @@ export class SpellSheetPF extends ActionItemSheetPF {
     }
 
     return formData;
-  }
-
-  /**
-   * Create Spellbook
-   *
-   * @private
-   * @this {ItemSheetPF}
-   * @param {PointerEvent} event
-   * @param {HTMLElement} target
-   */
-  static async _onCreateSpellbook(event, target) {
-    event.preventDefault();
-
-    if (!this.actor) throw new Error(game.i18n.localize("PF1.Error.ItemNoOwner"));
-
-    if (this.item.type !== "class") throw new Error("Only classes can create linked spellbooks!");
-
-    await this.item.actor.createSpellbook({ ...this.item.system.casting, class: this.item.system.tag });
-
-    // HACK: The above does not re-render this item sheet for some reason
-    this.render();
   }
 }

@@ -15,6 +15,9 @@ export class ClassSheetPF extends ItemSheetPF {
     window: {
       icon: "fa-solid fa-graduation-cap",
     },
+    actions: {
+      createSpellbook: this._onCreateSpellbook,
+    },
   };
 
   /**
@@ -64,7 +67,7 @@ export class ClassSheetPF extends ItemSheetPF {
       },
     };
 
-    if (actor) {
+    if (actor && system.casting.type) {
       context.missingSpellbook = !Object.values(actor.system.spells ?? {}).some(
         (book) => book.class?.length && book.class === system.tag
       );
@@ -120,5 +123,29 @@ export class ClassSheetPF extends ItemSheetPF {
     context.actorHealthConfig = healthConfig.getActorConfig(actor);
 
     return context;
+  }
+
+  /**
+   * @this {ClassSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   * @returns {void}
+   */
+  static async _onCreateSpellbook(event, target) {
+    // Disable button.
+    // No need to re-enable as the sheet should refresh on successful update.
+    target.disabled = true;
+
+    if (!this.actor) throw new Error(game.i18n.localize("PF1.Error.ItemNoOwner"));
+
+    const item = this.item,
+      system = item.system;
+
+    const bookData = { ...system.casting, class: system.tag };
+
+    await item.actor.createSpellbook(bookData);
+
+    // HACK: The above does not re-render this item sheet for some reason
+    this.render();
   }
 }
