@@ -63,8 +63,7 @@ export class ActorVehiclePF extends ActorPF {
       /* ----------------------------- */
 
     // Set size index
-    const sizes = Object.values(pf1.config.sizeChart);
-    result.size = Math.clamp(result.traits.size.value, 0, sizes.length - 1);
+    result.size = Math.clamp(result.traits.size.value, 0, pf1.utils.Size.max);
 
     // Add item dictionary flags
     result.dFlags = this.itemFlags?.dictionary ?? {};

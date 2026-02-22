@@ -1554,7 +1554,7 @@ export class BaseCharacterModel extends BaseActorModel {
     // TODO: Make the carry ability score configurable
     const carryStr = this.abilities.str.total + carryCapacity.bonus.total;
     let carryMultiplier = carryCapacity.multiplier?.total;
-    const size = Object.keys(pf1.config.sizeChart)[this.traits.size.value];
+    const size = pf1.utils.Size.getKey(this.traits.size.value);
     if (this.attributes.quadruped) carryMultiplier *= pf1.config.encumbranceMultipliers.quadruped[size];
     else carryMultiplier *= pf1.config.encumbranceMultipliers.normal[size];
     const table = pf1.config.encumbranceLoads;

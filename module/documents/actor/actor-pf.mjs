@@ -459,10 +459,9 @@ export class ActorPF extends ActorBasePF {
     const staticSize = this.prototypeToken.flags?.pf1?.staticSize ?? false;
 
     if (!staticSize && Number.isFinite(sizeValue)) {
-      const maxSizeIndex = Object.values(pf1.config.sizeChart).length - 1;
-      const sizeIndex = Math.clamp(sizeValue, 0, maxSizeIndex);
-      const size = Object.values(pf1.config.tokenSizes)[sizeIndex];
-      if (size) {
+      const sizeIndex = Math.clamp(sizeValue, 0, pf1.utils.Size.max);
+      const size = pf1.utils.Size.getIndex(sizeIndex);
+      if (size >= 0) {
         foundry.utils.mergeObject(data, {
           width: size.w,
           height: size.h,
@@ -2580,8 +2579,7 @@ export class ActorPF extends ActorBasePF {
     }
 
     // Set size index
-    const sizes = Object.values(pf1.config.sizeChart);
-    result.size = Math.clamp(result.traits.size.value, 0, sizes.length - 1);
+    result.size = Math.clamp(result.traits.size.value, 0, pf1.utils.Size.max);
 
     // Set age category index
     const ageCategories = Object.keys(pf1.config.ageCategories);

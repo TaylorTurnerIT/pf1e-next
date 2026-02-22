@@ -196,7 +196,7 @@ export class WeaponModel extends PhysicalItemModel {
     }
 
     const actorSizeValue = this.parent?.actor?.system.traits?.size?.value;
-    const actorSize = Object.keys(pf1.config.sizeChart)[actorSizeValue];
+    const actorSize = pf1.utils.Size.getKey(actorSizeValue);
     const itemSize = this.size;
     const size = this.resizing ? actorSize || itemSize : itemSize;
     const mult = pf1.config.weaponWeight[size];
@@ -223,7 +223,7 @@ export class WeaponModel extends PhysicalItemModel {
     }
 
     const actorSizeValue = this.parent?.actor?.system.traits?.size?.value;
-    const actorSize = Object.keys(pf1.config.sizeChart)[actorSizeValue];
+    const actorSize = pf1.utils.Size.getKey(actorSizeValue);
     const itemSize = this.size;
     const size = this.resizing ? actorSize || itemSize : itemSize;
     const mult = pf1.config.weaponCost[size];
