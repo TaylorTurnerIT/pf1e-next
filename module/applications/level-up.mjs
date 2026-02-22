@@ -68,6 +68,9 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
    */
   _mold;
 
+  /** @type {pf1.applications.settings.HealthConfigModel} */
+  #HP_CONFIG = game.settings.get("pf1", "healthConfig");
+
   /**
    * Level-Up state
    *
@@ -191,6 +194,8 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     await this._prepareAssociations();
 
     this._generateLevelDeltas();
+
+    this._getMaximizedHealth();
 
     this._initHealth(); // Health initialization that doesn't need to be redone
 
@@ -616,9 +621,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     const config = this.levelUp;
     const health = config.health;
 
-    /** @type {pf1.applications.settings.HealthConfigModel} */
-    const hpConfig = game.settings.get("pf1", "healthConfig");
-    const hpOptions = hpConfig.getClassHD(this.item);
+    const hpOptions = this.#HP_CONFIG.getClassHD(this.item);
 
     health.rate = Math.round(hpOptions.rate * 100);
 
@@ -770,10 +773,8 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
    * @hidden
    */
   _initHealth() {
-    /** @type {pf1.applications.settings.HealthConfigModel} */
-    const hpConfig = game.settings.get("pf1", "healthConfig");
-    const actorHpConf = hpConfig.getActorConfig(this.item.actor);
-    const clsConf = hpConfig.getClassHD(this.item);
+    const actorHpConf = this.#HP_CONFIG.getActorConfig(this.item.actor);
+    const clsConf = this.#HP_CONFIG.getClassHD(this.item);
     const { auto, rate } = clsConf;
 
     this.levelUp.health.auto = auto;
@@ -786,13 +787,21 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     }
     // Calculate auto health
     else if (auto) {
-      const round = { up: Math.ceil, nearest: Math.round, down: Math.floor }[hpConfig.rounding];
+      const round = { up: Math.ceil, nearest: Math.round, down: Math.floor }[this.#HP_CONFIG.rounding];
       const dieHealth = 1 + (this.item.system.hd - 1) * rate;
+
+      const maxed = this.levelUp.health.maxLimit;
+      const { new: newHD, old: oldHD } = this.levelUp.level.hd;
+
+      // BUG: This may fail with multiclassing
+      // Maxed
+      if (newHD <= maxed) {
+        delta = this.item.system.hd;
+      }
       // Continuous
-      if (actorHpConf.continuous) {
-        const { new: newHD, old: oldHD } = this.levelUp.level.hd;
-        const newHP = newHD + round(newHD * dieHealth);
-        const oldHP = oldHD + round(oldHD * dieHealth);
+      else if (actorHpConf.continuous) {
+        const oldHP = round((oldHD - maxed) * dieHealth);
+        const newHP = round((newHD - maxed) * dieHealth);
         delta = newHP - oldHP;
       }
       // Discrete
@@ -1018,25 +1027,29 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
 
     if (this.levelUp.isMythic) return;
 
-    /** @type {pf1.applications.settings.HealthConfigModel} */
-    const hpConfig = game.settings.get("pf1", "healthConfig");
-    const clsConf = hpConfig.getClassHD(this.item);
+    // Maximize auto health, too.
+    if (this.levelUp.health.maximized > 0) {
+      this.levelUp.health.delta = this.levelUp.health.hitDie;
+      this.levelUp.health.type = "max";
+    }
+  }
+
+  _getMaximizedHealth() {
+    const clsConf = this.#HP_CONFIG.getClassHD(this.item);
 
     if (clsConf.maximized) {
-      const maxHDlimit = hpConfig.maximized;
+      const maxHDlimit = this.#HP_CONFIG.maximized;
 
-      const maxedClasses = this.actor.itemTypes.class.filter((cls) => hpConfig.getClassHD(this.item).maximized);
+      const maxedClasses = this.actor.itemTypes.class.filter((cls) => this.#HP_CONFIG.getClassHD(this.item).maximized);
 
       const maximized = maxedClasses.reduce((maximized, cls) => maximized + cls.system.hitDice, 0);
 
       const maxLeft = maxHDlimit - maximized;
       this.levelUp.health.maximized = Math.max(0, maxLeft);
-
-      // Maximize auto health, too.
-      if (maxLeft > 0) {
-        this.levelUp.health.delta = this.levelUp.health.hitDie;
-        this.levelUp.health.type = "max";
-      }
+      this.levelUp.health.maxLimit = maxHDlimit;
+    } else {
+      this.levelUp.health.maximized = 0;
+      this.levelUp.health.maxLimit = 0;
     }
   }
 

@@ -32,7 +32,7 @@ export class HealthConfigModel extends foundry.abstract.DataModel {
           npc: classType(),
         }),
         rules: variantRules(),
-        continuous: new fields.BooleanField({ initial: false }),
+        continuous: new fields.BooleanField({ initial: true }),
       }),
       npc: new fields.SchemaField({
         classes: new fields.SchemaField({
@@ -47,7 +47,7 @@ export class HealthConfigModel extends foundry.abstract.DataModel {
       rounding: new fields.StringField({
         blank: false,
         nullable: false,
-        initial: "up",
+        initial: "down",
         choices: () => this.healthRoundingOptions,
       }),
     };
@@ -92,7 +92,7 @@ export class HealthConfigModel extends foundry.abstract.DataModel {
       default:
         return {
           rules: { useWoundThresholds: 0, useWoundsAndVigor: false },
-          continuous: false,
+          continuous: true,
         };
     }
   }

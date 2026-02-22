@@ -2245,6 +2245,12 @@ export class BaseCharacterModel extends BaseActorModel {
     function pushHealth(value = 0, source) {
       const fcb = pf1.config.favoredClassTypes.has(source.subType) ? source.system.fc?.hp?.value || 0 : 0;
 
+      // HACK: Do not allow decimals into the change system
+      // May cause incorrect values with multiclassing or mix of racial + class levels
+      // ... but unless those are proven, this is for the better
+      // We have no handling for rounding the final health even, so this likely have resulted weird max HP
+      value = round(value);
+
       changes.push(
         new pf1.components.ItemChange({
           formula: value,
