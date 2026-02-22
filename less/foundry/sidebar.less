@@ -7,7 +7,7 @@
   margin: 3px;
 
   button {
-    // Override Foundry's style
+    /* Override Foundry's style */
     margin: 0;
     width: unset;
     white-space: break-spaces;
@@ -21,14 +21,14 @@
     grid-column: span 2;
   }
 
-  // Fix styling on Foundry v13
+  /* Fix styling on Foundry v13 */
   button {
     color: var(--button-text-color);
 
-    border: 1px solid var(--button-border-color); // Undo .pf1 button styling making this look weird
+    border: 1px solid var(--button-border-color); /* Undo .pf1 button styling making this look weird */
 
     &::after {
-      background: unset; // Weirdness in Foundry stylings
+      background: unset; /* Weirdness in Foundry stylings */
     }
   }
 }
