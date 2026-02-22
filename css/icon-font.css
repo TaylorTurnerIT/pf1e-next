@@ -1,0 +1,122 @@
+@font-face {
+  font-family: "Pathfinder 1e Icons";
+  src: url("fonts/pf-icons.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+.pf-icon {
+  font-family: "Pathfinder 1e Icons" !important;
+  font-size: inherit;
+  font-style: normal;
+  font-smooth: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.pf-battery-pack:before {
+  content: "";
+}
+.pf-battle-gear:before {
+  content: "";
+}
+.pf-coins:before {
+  content: "";
+}
+.pf-expense:before {
+  content: "";
+}
+.pf-gears:before {
+  content: "";
+}
+.pf-magic-palm:before {
+  content: "";
+}
+.pf-quill-ink:before {
+  content: "";
+}
+.pf-spell-book:before {
+  content: "";
+}
+.pf-upgrade:before {
+  content: "";
+}
+.pf-weight:before {
+  content: "";
+}
+.pf-wheelbarrow:before {
+  content: "";
+}
+.pf-inventory-slot:before {
+  content: "";
+}
+.pf-brain:before {
+  content: "";
+}
+.pf-divert:before {
+  content: "";
+}
+.pf-heart-plus:before {
+  content: "";
+}
+.pf-hourglass:before {
+  content: "";
+}
+.pf-arrow-dunk:before {
+  content: "";
+}
+.pf-acid:before {
+  content: "";
+}
+.pf-all-for-one:before {
+  content: "";
+}
+.pf-archery-target:before {
+  content: "";
+}
+.pf-bugle-call:before {
+  content: "";
+}
+.pf-death-skull:before {
+  content: "";
+}
+.pf-doubled:before {
+  content: "";
+}
+.pf-electric:before {
+  content: "";
+}
+.pf-frozen-orb:before {
+  content: "";
+}
+.pf-gavel:before {
+  content: "";
+}
+.pf-gladius:before {
+  content: "";
+}
+.pf-gooey-impact:before {
+  content: "";
+}
+.pf-hand:before {
+  content: "";
+}
+.pf-magnifying-glass:before {
+  content: "";
+}
+.pf-punch-blast:before {
+  content: "";
+}
+.pf-small-fire:before {
+  content: "";
+}
+.pf-spear-head:before {
+  content: "";
+}
+.pf-sunbeams:before {
+  content: "";
+}
+.pf-uncertainty:before {
+  content: "";
+}

@@ -1,3 +1,4 @@
+import svgtofont from "svgtofont";
 import { createSVG, createTTF, createWOFF2 } from "svgtofont/lib/utils";
 import { writeFile, mkdir, cp, readdir, rm } from "node:fs/promises";
 import path from "node:path";
@@ -41,11 +42,11 @@ async function assembleIcons(inDirectory, outDirectory) {
 }
 
 /**
- * Generate LESS content for the icon font.
+ * Generate CSS content for the icon font.
  *
  * @param {SvgToFontOptions} options - Configuration options for font generation
  * @param {*} unicodeObject - The Unicode object mapping icon names to their Unicode values
- * @returns {string} - The LESS content as a string
+ * @returns {string} - The CSS content as a string
  */
 async function generateStylesheet(options, unicodeObject) {
   const iconClasses = Object.entries(unicodeObject)
@@ -76,9 +77,9 @@ async function generateStylesheet(options, unicodeObject) {
 ${iconClasses}
 `;
 
-  const lessFile = path.resolve(process.cwd(), "less", `icon-font.less`);
-  await writeFile(lessFile, fileContent);
-  logger.info(`Wrote LESS file: ${lessFile}`);
+  const cssFile = path.resolve(process.cwd(), "css", `icon-font.css`);
+  await writeFile(cssFile, fileContent);
+  logger.info(`Wrote CSS file: ${cssFile}`);
 }
 
 /**
@@ -99,13 +100,14 @@ async function generateFont(options) {
     const distPath = path.join(tempDirectory, "dist");
     options.dist = distPath;
 
-    // Ensure output directories exist
+    // Ensure output directory exist
     await mkdir(options.dist, { recursive: true });
-    await mkdir(path.resolve(process.cwd(), "less"), { recursive: true });
 
     const unicodeObject = await createSVG(options);
     const ttf = await createTTF(options);
     await createWOFF2(options, ttf);
+
+    await svgtofont(options);
 
     const outFilePath = path.join(outputPath, "pf-icons.woff2");
     await cp(path.join(distPath, `${options.fontName}.woff2`), outFilePath);

@@ -5,9 +5,9 @@
  */
 
 // Imports for side effects
-import "./less/pf1.less";
+import "./css/pf1.css";
 if (import.meta.env.DEV) {
-  import("./less/dev-mode.less");
+  import("./css/dev-mode.css");
   import("@root/dev-mode.mjs");
 }
 import "@root/hmr.mjs";

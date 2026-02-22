@@ -27,7 +27,6 @@
     "globals": "^16.4.0",
     "husky": "^9.1.7",
     "js-yaml": "^4.1.0",
-    "less": "^4.4.1",
     "lint-staged": "^16.1.6",
     "listr2": "^9.0.3",
     "picocolors": "^1.1.1",
@@ -46,7 +45,7 @@
     "*.d.ts": "biome check --no-errors-on-unmatched --write",
     "*.json": "biome check --no-errors-on-unmatched --write",
     "*.yaml": "dprint fmt",
-    "*.less": "dprint fmt",
+    "*.css": "dprint fmt",
     "*.md": "dprint fmt"
   },
   "scripts": {
@@ -56,7 +55,6 @@
     "build:watch": "npm run prebuild && vite build --mode development --watch",
     "build:serve": "npm run build && vite serve",
     "prebuild:css": "npm run build:font",
-    "build:css": "npx less ./less/pf1.less ./dist/pf1.css",
     "serve": "vite serve",
     "packs": "node ./tools/packs.mjs",
     "packs:extract": "node ./tools/packs.mjs extract",

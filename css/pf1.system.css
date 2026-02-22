@@ -1,0 +1,43 @@
+@import "foundry-overrides.css";
+
+@import "variables.css";
+@import "animations.css";
+@import "v13-compat.css";
+
+@import "v2-variables.css";
+@import "v2-variables-light.css";
+@import "v2-variables-dark.css";
+@import "v2-tooltips.css";
+@import "v2-apps.css";
+
+@import "elements/_index.css";
+@import "common/_index.css";
+
+@import "apps/_index.css";
+@import "sheets/_index.css";
+@import "actors.css";
+@import "items.css";
+
+@import "sheets/_index.css";
+@import "canvas/_index.css";
+@import "chat/_index.css";
+
+@import "token-actions.css";
+@import "settings/_index.css";
+@import "widgets.css";
+@import "widgets/_index.css";
+@import "foundry/_index.css";
+@import "tooltips.css";
+
+@import "apps/_index.css";
+@import "roll/_index.css";
+
+@import "icon-font.css";
+
+@import "legacy/_index.css";
+
+@import "tours.css";
+
+@import "vite-hacks.css";
+
+@import "foundry-fixes.css";
