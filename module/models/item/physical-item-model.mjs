@@ -382,6 +382,7 @@ export class PhysicalItemModel extends ActionItemModel {
     this.price ??= 0;
     this.unidentified ??= {};
     this.unidentified.price ??= 0;
+    this.unidentified.name ||= this.parent.name;
 
     this.equipped ??= true;
     this.carried ??= true;

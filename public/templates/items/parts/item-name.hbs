@@ -1,20 +1,22 @@
 <div class="item-name flexcol">
   {{#if isGM}}
+  <label class="clarifier">{{localize 'PF1.Name'}}</label>
   <h3>
     <input class="identified" name="name" type="text" value="{{name}}"
-      placeholder="{{localize 'PF1.ItemName'}}" data-tooltip="PF1.ItemName">
+      placeholder="{{localize 'PF1.Name'}}">
   </h3>
+  <label class="clarifier">{{localize 'PF1.UnidentifiedName'}}</label>
   <h3>
-    <input class="unidentified" name="system.unidentified.name" type="text" value="{{system.unidentified.name}}"
-      placeholder="{{localize 'PF1.UnidentifiedName'}}" data-tooltip="PF1.UnidentifiedName">
+    <input class="unidentified" name="system.unidentified.name" type="text" value="{{source.unidentified.name}}"
+      placeholder="{{system.unidentified.name}}">
   </h3>
   {{else if showIdentified}}
   <h1>
-    <input name="name" type="text" value="{{name}}" placeholder="{{localize 'PF1.ItemName'}}">
+    <input name="name" type="text" value="{{name}}" placeholder="{{localize 'PF1.Name'}}">
   </h1>
   {{else}}
   <h1>
-    <input name="system.unidentified.name" type="text" value="{{name}}" placeholder="{{localize 'PF1.ItemName'}}">
+    <input name="system.unidentified.name" type="text" value="{{name}}" placeholder="{{localize 'PF1.Name'}}">
   </h1>
   {{/if}}
 </div>
