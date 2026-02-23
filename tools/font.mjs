@@ -70,6 +70,7 @@ async function generateStylesheet(options, unicodeObject) {
   font-size: inherit;
   font-style: normal;
   font-smooth: auto;
+  font-synthesis: none;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
