@@ -44,6 +44,19 @@ if (import.meta.hot) {
     }
   );
 
+  import.meta.hot.on("hotReload:pf1:css", () => {
+    const path = "systems/pf1/pf1.css";
+    // Partial copy of Foundry's CSS hot reload handling
+    const pathRegex = new RegExp(`@import "${path}(?:\\?[^"]+)?"`);
+    for (const style of document.head.querySelectorAll("style")) {
+      const [match] = style.textContent.match(pathRegex) ?? [];
+      if (match) {
+        style.textContent = style.textContent.replace(match, `@import "${path}?${Date.now()}"`);
+        return;
+      }
+    }
+  });
+
   import.meta.hot.on("vite:beforeFullReload", (payload) => {
     // HACK: Prevent _all_ full-reloading by redirecting reload to invalid path if reloads are disabled
     if (import.meta.env.VITE_NO_RELOAD) {

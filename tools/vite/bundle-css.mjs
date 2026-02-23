@@ -11,8 +11,31 @@ const BUILD_OUT = "dist/pf1.css";
 
 /** @type {Watcher} */
 let watcher, logger;
+/** @type {import ("vite").ViteDevServer | undefined} */
+let server;
 
 const ac = new AbortController();
+
+function hotReload(code) {
+  if (!server) return;
+
+  // Custom HMR handling
+  server.ws.send({ type: "custom", event: "hotReload:pf1:css" });
+
+  // Leverage Foundry's hot reloading (mimic Socket.IO format)
+  /*
+  const data = {
+    packageType: "system",
+    packageId: "pf1",
+    content: new TextDecoder().decode(code),
+    path: "pf1.css",
+    extension: "css",
+  };
+
+  // Doesn't actually work
+  server.ws.send(`42["hotReload", ${JSON.stringify(data)}]`);
+  */
+}
 
 async function rebuildCSS(build) {
   if (!logger) return;
@@ -32,7 +55,7 @@ async function rebuildCSS(build) {
   const p1 = fsp.writeFile(`${OUT_FILE}.map`, map);
   await Promise.all([p0, p1]);
 
-  // TODO: Hot reload
+  hotReload(code);
 }
 
 function startCSSWatcher() {
@@ -69,7 +92,8 @@ export default function buildCSSFiles() {
       logger = new ViteLoggerPF(config.logger);
     },
 
-    configureServer() {
+    configureServer(resolvedServer) {
+      server = resolvedServer;
       // Serve
       rebuildCSS(false);
       startCSSWatcher();
