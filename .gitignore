@@ -11,10 +11,14 @@ node_modules/
 # Distribution directory
 dist/
 
-# Built cache files for build process
+# Built files
 public/packs/
 public/lang/
 public/help/
+public/fonts/pf-icons.woff2
+public/pf1.css
+public/pf1.css.map
+css/icon-font.css
 
 # Misc
 /.eslintcache
@@ -30,5 +34,3 @@ foundryconfig.json
 
 # Potential other package managers
 bun.lock
-public/fonts/pf-icons.woff2
-less/icon-font.less

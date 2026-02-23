@@ -5,11 +5,11 @@
  */
 
 // Imports for side effects
-import "./css/pf1.css";
 if (import.meta.env.DEV) {
   import("./css/dev-mode.css");
   import("@root/dev-mode.mjs");
 }
+
 import "@root/hmr.mjs";
 import "@root/patch-core.mjs";
 import "@root/compendium-directory.mjs";

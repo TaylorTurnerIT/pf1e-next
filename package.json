@@ -27,6 +27,7 @@
     "globals": "^16.4.0",
     "husky": "^9.1.7",
     "js-yaml": "^4.1.0",
+    "lightningcss": "^1.31.1",
     "lint-staged": "^16.1.6",
     "listr2": "^9.0.3",
     "picocolors": "^1.1.1",

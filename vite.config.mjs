@@ -12,6 +12,7 @@ import langReload from "./tools/vite/lang-reload.mjs";
 import forceMinifyEsm from "./tools/vite/minify.mjs";
 import syncStaticFiles from "./tools/vite/sync-static-files.mjs";
 import restartAfterSleep from "./tools/vite/restart-after-sleep.mjs";
+import bundleCSS from "./tools/vite/bundle-css.mjs";
 
 const COPY_FILES = ["CREDITS.md", "LICENSE.txt", "CHANGELOG.md", "OGL.txt", "help"];
 
@@ -58,12 +59,11 @@ const config = defineConfig(({ command, mode }) => {
         entry: "pf1.mjs",
         formats: ["es"],
         fileName: () => "pf1.js",
-        cssFileName: "pf1",
       },
     },
     css: {
       devSourcemap: true,
-      preprocessorOptions: {},
+      transformer: "none",
     },
     plugins: [
       tsconfigPaths({
@@ -80,6 +80,7 @@ const config = defineConfig(({ command, mode }) => {
       langReload(),
       syncStaticFiles(),
       restartAfterSleep(),
+      bundleCSS(),
     ],
   };
 });
