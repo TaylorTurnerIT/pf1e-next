@@ -56,6 +56,7 @@
     "build:watch": "npm run prebuild && vite build --mode development --watch",
     "build:serve": "npm run build && vite serve",
     "prebuild:css": "npm run build:font",
+    "build:css": "node ./tools/build-css.mjs",
     "serve": "vite serve",
     "packs": "node ./tools/packs.mjs",
     "packs:extract": "node ./tools/packs.mjs extract",
