@@ -1,5 +1,5 @@
 import { ActionItemModel } from "./action-item-model.mjs";
-import { fixFields } from "../utils.mjs";
+import { fixFields } from "../../utils.mjs";
 
 /**
  * @hideconstructor

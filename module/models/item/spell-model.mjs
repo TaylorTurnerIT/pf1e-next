@@ -1,5 +1,5 @@
 import { RollPF } from "../../dice/roll.mjs";
-import { ActionItemModel } from "./action-item-model.mjs";
+import { ActionItemModel } from "./abstract/action-item-model.mjs";
 
 /**
  * Validates key to be slug-like

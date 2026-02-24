@@ -1,4 +1,4 @@
-import { BaseItemModel } from "./base-item-model.mjs";
+import { BaseItemModel } from "./abstract/base-item-model.mjs";
 
 /**
  * @hideconstructor

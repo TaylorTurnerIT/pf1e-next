@@ -1,8 +1,6 @@
 export * as factory from "./factory/_module.mjs";
 export * as utils from "./utils/_module.mjs";
-
-export * from "./base-item-model.mjs";
-export * from "./action-item-model.mjs";
+export * as abstract from "./abstract/_module.mjs";
 
 export * from "./class-model.mjs";
 export * from "./race-model.mjs";
@@ -10,7 +8,6 @@ export * from "./race-model.mjs";
 export * from "./feat-model.mjs";
 export * from "./spell-model.mjs";
 
-export * from "./physical-item-model.mjs";
 export * from "./weapon-model.mjs";
 export * from "./equipment-model.mjs";
 export * from "./implant-model.mjs";

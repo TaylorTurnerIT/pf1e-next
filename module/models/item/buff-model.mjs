@@ -1,4 +1,4 @@
-import { ActionItemModel } from "./action-item-model.mjs";
+import { ActionItemModel } from "./abstract/action-item-model.mjs";
 import { RollPF } from "@dice/roll.mjs";
 
 /**

@@ -1,4 +1,4 @@
-import { PhysicalItemModel } from "./physical-item-model.mjs";
+import { PhysicalItemModel } from "./abstract/physical-item-model.mjs";
 
 /**
  * @hideconstructor
