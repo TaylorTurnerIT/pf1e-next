@@ -1208,7 +1208,15 @@ export class ItemPF extends ItemBasePF {
     const rollData = action?.getRollData() ?? this.getRollData();
 
     // HBS context for content
-    const templateData = await this.getChatData({ chatcard: true, rollData, extended: true, interactive: true });
+    const templateData = await this.getChatData({
+      chatcard: true,
+      rollData,
+      extended: true,
+      interactive: true,
+      footer: false,
+      header: false,
+      body: false,
+    });
 
     templateData.item = this;
     templateData.actor = this.actor;
@@ -1217,6 +1225,7 @@ export class ItemPF extends ItemBasePF {
       rollData,
       secrets: this.isOwner,
       relativeTo: this.actor,
+      embeds: false,
     };
 
     const identified = this.isIdentified;

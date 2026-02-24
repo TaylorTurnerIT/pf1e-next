@@ -1,0 +1,5 @@
+{
+  "message": "Item cards now use `@Embed` to include descriptions instead of full copy.",
+  "type": "Changelog",
+  "issue": ""
+}

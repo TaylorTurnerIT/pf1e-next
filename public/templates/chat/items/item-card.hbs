@@ -7,17 +7,7 @@
   </header>
 
   <div class="card-content">
-    {{#if headerDescription}}
-    {{{headerDescription}}}
-    {{/if}}
-
-    <section class="description">
-      {{{description}}}
-    </section>
-
-    {{#if footerDescription}}
-    {{{footerDescription}}}
-    {{/if}}
+    @Embed[{{item.uuid}} header=true caption=false cite=false]
   </div>
 
   <footer class="card-footer">
