@@ -46,16 +46,6 @@
     }
   }
 
-  :is(input[type="checkbox"], input[type="radio"]) {
-    &:is(:active, :focus-visible) {
-      border-color: red; /*var(--pf1-v2-border-tertiary); */
-
-      &:before {
-        outline: unset;
-      }
-    }
-  }
-
   select {
     box-shadow: var(--input-box-shadow);
 

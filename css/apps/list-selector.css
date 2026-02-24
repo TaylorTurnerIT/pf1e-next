@@ -28,7 +28,7 @@
       tr {
         &.drag-over {
           th {
-            border-bottom: 3px solid var(--pf1-v2-border-secondary);
+            border-bottom: 3px solid var(--color-warm-2);
           }
         }
       }
@@ -36,14 +36,14 @@
 
     tbody {
       tr {
-        border-top: var(--pf1-v2-border-width) solid var(--pf1-table-border);
+        border-top: 1px solid var(--pf1-table-border);
 
         &.is-dragged {
           opacity: 0.25;
         }
 
         &.drag-over {
-          border-top: 3px solid var(--pf1-v2-border-tertiary);
+          border-top: 3px solid var(--color-warm-2);
         }
       }
     }

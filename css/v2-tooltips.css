@@ -1,8 +1,0 @@
-#tooltip.pf1-v2 {
-  background-color: rgba(0, 0, 0, 0.75);
-  border: var(--pf1-v2-border-width) solid var(--pf1-v2-border-primary);
-  border-radius: var(--pf1-v2-border-radius);
-  font-size: var(--font-size-12);
-  padding: 0.25rem 0.5rem;
-  backdrop-filter: blur(4px);
-}

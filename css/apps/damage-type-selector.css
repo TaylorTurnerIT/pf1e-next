@@ -83,16 +83,13 @@
           color: var(--damage-color, var(--color-text-primary));
         }
 
-        &:hover {
-          border-color: var(--pf1-v2-border-muted);
+        &:has(input:checked) {
+          border-color: var(--color-border);
         }
 
-        &:has(input:checked) {
-          border-color: var(--pf1-v2-border-primary);
-
-          &:hover {
-            border-color: var(--pf1-v2-border-tertiary);
-          }
+        &:hover,
+        &:has(input:checked):hover {
+          border-color: var(--color-warm-2);
         }
 
         input[type="checkbox"] {

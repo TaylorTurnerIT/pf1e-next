@@ -19,8 +19,8 @@
     }
 
     .switch-check,
-    .switch-check:not(:checked) + .switch-label .switch-auto,
-    .switch-check:checked + .switch-label .switch-manual {
+    .switch-check:not(:checked) ~ .switch-auto,
+    .switch-check:checked ~ .switch-manual {
       display: none;
     }
 

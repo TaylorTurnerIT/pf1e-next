@@ -6,8 +6,7 @@
 
   /* Borders */
   --pf1-v2-border-primary: var(--pf1-color-primary);
-  --pf1-v2-border-secondary: var(--pf1-color-secondary);
-  --pf1-v2-border-tertiary: var(--pf1-color-tertiary);
+  --pf1-border-active: var(--pf1-beige);
 
   /* Backgrounds */
   --pf1-v2-background-secondary: var(--pf1-color-secondary);

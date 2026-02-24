@@ -1,7 +1,13 @@
 #tooltip.pf1 {
-  font-size: var(--font-size-14);
-  outline: 1px dotted orange;
+  font-size: var(--font-size-12);
+  outline: 1px dotted var(--color-warm-1);
+
   background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(2px);
+
+  border-radius: 0.3rem;
+
+  padding: 0.3rem 0.5rem;
 
   text-align: center; /* V13 makes these left-aligned */
 
@@ -162,5 +168,12 @@
     .disabled {
       opacity: 0.6;
     }
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  #tooltip.pf1 {
+    backdrop-filter: none;
+    background: rgba(0, 0, 0, 0.95);
   }
 }

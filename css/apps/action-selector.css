@@ -10,11 +10,11 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      border: var(--pf1-v2-border-width) solid transparent;
+      border: 1px solid transparent;
       gap: 0.25rem;
 
       &:hover {
-        border-color: var(--pf1-v2-border-primary);
+        border-color: var(--color-warm-2);
       }
 
       img {
