@@ -68,10 +68,16 @@ interface D20RollChatOptions {
    * Additional data passed to the chat message's content's {@link renderTemplate}.
    */
   chatTemplateData?: object;
+
   /**
    * The speaker of the chat message.
+   *
+   * @see {@link https://foundryvtt.com/api/interfaces/foundry.documents.types.ChatSpeakerData.html}
    */
-  speaker?: foundry.data.ChatMessageData["_source"]["speaker"];
+  speaker?: {
+    alias?: string;
+  };
+
   /**
    * Whether no dice sound should be played when the chat message is created.
    *
@@ -155,6 +161,11 @@ interface D20ActorRollOptions
    * Associated item
    */
   item?: Item;
+
+  /**
+   * Dialog form data from external source
+   */
+  formData?: pf1.dice.dialog.PromptFormData;
 }
 
 interface ActorRollOptions

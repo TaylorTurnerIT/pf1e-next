@@ -972,7 +972,6 @@ export class ActorPF extends ActorBasePF {
       if (movement) metadata.speed[movement] = speeds[movement]?.total ?? 0;
     }
 
-    /** @type {Partial<D20ActorRollOptions>} */
     const rollOptions = {
       ...options,
       parts,
@@ -991,7 +990,20 @@ export class ActorPF extends ActorBasePF {
         },
       },
     };
+
     if (Hooks.call("pf1PreActorRollSkill", this, rollOptions, skillId) === false) return;
+    if (!rollOptions.skipDialog) {
+      const formData = await pf1.dice.dialog.prompt({
+        ...rollOptions,
+        // Checking for null or undefined values but accepting 0
+        isStatic: !!rollOptions.staticRoll || Number.isNumeric(rollOptions.staticRoll),
+        rollTermFormula: rollOptions.dice,
+      });
+
+      if (formData === null) return;
+      rollOptions.formData = formData;
+    }
+
     const result = await pf1.dice.d20Roll(rollOptions);
     if (result) Hooks.callAll("pf1ActorRollSkill", this, result, skillId);
     return result;
@@ -1019,7 +1031,20 @@ export class ActorPF extends ActorBasePF {
       flavor: game.i18n.format("PF1.Check", { type: game.i18n.localize("PF1.BABAbbr") }),
       speaker: ChatMessage.implementation.getSpeaker({ actor: this, token }),
     };
+
     if (Hooks.call("pf1PreActorRollBab", this, rollOptions) === false) return;
+    if (!rollOptions.skipDialog) {
+      const formData = await pf1.dice.dialog.prompt({
+        ...rollOptions,
+        // Checking for null or undefined values but accepting 0
+        isStatic: !!rollOptions.staticRoll || Number.isNumeric(rollOptions.staticRoll),
+        rollTermFormula: rollOptions.dice,
+      });
+
+      if (formData === null) return;
+      rollOptions.formData = formData;
+    }
+
     const result = await pf1.dice.d20Roll(rollOptions);
     Hooks.callAll("pf1ActorRollBab", this, result);
     return result;
@@ -1197,7 +1222,20 @@ export class ActorPF extends ActorBasePF {
       properties,
       speaker: ChatMessage.implementation.getSpeaker({ actor: this, token }),
     };
+
     if (Hooks.call("pf1PreActorRollCl", this, rollOptions, bookId) === false) return;
+    if (!rollOptions.skipDialog) {
+      const formData = await pf1.dice.dialog.prompt({
+        ...rollOptions,
+        // Checking for null or undefined values but accepting 0
+        isStatic: !!rollOptions.staticRoll || Number.isNumeric(rollOptions.staticRoll),
+        rollTermFormula: rollOptions.dice,
+      });
+
+      if (formData === null) return;
+      rollOptions.formData = formData;
+    }
+
     const result = await pf1.dice.d20Roll(rollOptions);
     Hooks.callAll("pf1ActorRollCl", this, result, bookId);
     return result;
@@ -1260,7 +1298,20 @@ export class ActorPF extends ActorBasePF {
       actions: pf1.registry.actions.concentration.contents,
       speaker: ChatMessage.implementation.getSpeaker({ actor: this, token }),
     };
+
     if (Hooks.call("pf1PreActorRollConcentration", this, rollOptions, bookId) === false) return;
+    if (!rollOptions.skipDialog) {
+      const formData = await pf1.dice.dialog.prompt({
+        ...rollOptions,
+        // Checking for null or undefined values but accepting 0
+        isStatic: !!rollOptions.staticRoll || Number.isNumeric(rollOptions.staticRoll),
+        rollTermFormula: rollOptions.dice,
+      });
+
+      if (formData === null) return;
+      rollOptions.formData = formData;
+    }
+
     const result = await pf1.dice.d20Roll(rollOptions);
     Hooks.callAll("pf1ActorRollConcentration", this, result, bookId);
     return result;
@@ -1494,9 +1545,20 @@ export class ActorPF extends ActorBasePF {
       speaker: ChatMessage.implementation.getSpeaker({ actor: this, token }),
     };
 
-    if (Hooks.call("pf1PreActorRollSave", this, rollOptions, savingThrowId) === false) return;
-
     // Roll saving throw
+    if (Hooks.call("pf1PreActorRollSave", this, rollOptions, savingThrowId) === false) return;
+    if (!rollOptions.skipDialog) {
+      const formData = await pf1.dice.dialog.prompt({
+        ...rollOptions,
+        // Checking for null or undefined values but accepting 0
+        isStatic: !!rollOptions.staticRoll || Number.isNumeric(rollOptions.staticRoll),
+        rollTermFormula: rollOptions.dice,
+      });
+
+      if (formData === null) return;
+      rollOptions.formData = formData;
+    }
+
     const result = await pf1.dice.d20Roll(rollOptions);
     Hooks.callAll("pf1ActorRollSave", this, result, savingThrowId);
 
@@ -1595,9 +1657,19 @@ export class ActorPF extends ActorBasePF {
     };
 
     if (Hooks.call("pf1PreActorRollAbility", this, rollOptions, abilityId) === false) return;
+    if (!rollOptions.skipDialog) {
+      const formData = await pf1.dice.dialog.prompt({
+        ...rollOptions,
+        // Checking for null or undefined values but accepting 0
+        isStatic: !!rollOptions.staticRoll || Number.isNumeric(rollOptions.staticRoll),
+        rollTermFormula: rollOptions.dice,
+      });
+
+      if (formData === null) return;
+      rollOptions.formData = formData;
+    }
 
     const result = await pf1.dice.d20Roll(rollOptions);
-
     Hooks.callAll("pf1ActorRollAbility", this, result, abilityId);
 
     return result;

@@ -80,8 +80,8 @@ export class ActorTrapPF extends ActorPF {
   /**
    * Roll a perception check for the trap
    *
-   * @param {object} options Options for the roll
-   * @returns {Promise<void>}
+   * @param {ActorRollOptions} options Options for the roll
+   * @returns {Promise<ChatMessage|object|void>} - The chat message if one was created, or its data if not. `void` if the roll was cancelled.
    */
   async rollPerception(options = {}) {
     if (!this.isOwner) {
@@ -111,7 +111,23 @@ export class ActorTrapPF extends ActorPF {
       },
     };
 
-    await pf1.dice.d20Roll(rollOptions);
+    if (Hooks.call("pf1PreActorRollPerception", this, rollOptions) === false) return;
+    if (!rollOptions.skipDialog) {
+      const formData = await pf1.dice.dialog.prompt({
+        ...rollOptions,
+        // Checking for null or undefined values but accepting 0
+        isStatic: !!rollOptions.staticRoll || Number.isNumeric(rollOptions.staticRoll),
+        rollTermFormula: rollOptions.dice,
+      });
+
+      if (formData === null) return;
+      rollOptions.formData = formData;
+    }
+
+    const result = await pf1.dice.d20Roll(rollOptions);
+    if (result) Hooks.call("pf1PostActorRollPerception", this, rollOptions, result);
+
+    return result;
   }
 
   /**

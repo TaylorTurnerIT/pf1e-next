@@ -167,6 +167,17 @@ export class ActorVehiclePF extends ActorPF {
     };
 
     if (Hooks.call("pf1PreActorRollSave", this, rollOptions, savingThrowId) === false) return;
+    if (!rollOptions.skipDialog) {
+      const formData = await pf1.dice.dialog.prompt({
+        ...rollOptions,
+        // Checking for null or undefined values but accepting 0
+        isStatic: !!rollOptions.staticRoll || Number.isNumeric(rollOptions.staticRoll),
+        rollTermFormula: rollOptions.dice,
+      });
+
+      if (formData === null) return;
+      rollOptions.formData = formData;
+    }
 
     const result = await pf1.dice.d20Roll(rollOptions);
     Hooks.callAll("pf1ActorRollSave", this, result, savingThrowId);

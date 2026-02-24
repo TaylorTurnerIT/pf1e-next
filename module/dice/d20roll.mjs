@@ -368,8 +368,8 @@ export class D20RollPF extends RollPF {
   }
 
   /**
-   * @param {PromptOptions} [options]
-   * @returns {Promise<PromptFormData | null>}
+   * @param {pf1.dice.dialog.PromptOptions} [options]
+   * @returns {Promise<pf1.dice.dialog.PromptFormData | null>}
    * @deprecated Use {@link pf1.dice.dialog.prompt} instead.
    */
   async promptDialog(options = {}) {
@@ -402,7 +402,7 @@ export class D20RollPF extends RollPF {
    * Process user's input from the dialog and apply it to the roll and its options.
    *
    * @protected
-   * @param {PromptFormData} formData - Form data
+   * @param {pf1.dice.dialog.PromptFormData} formData - Form data
    */
   _processDialogResult(formData) {
     // this.options.bonus is not supported. It is only used to transmit the dialog result out and have unified handling for it.
@@ -655,7 +655,6 @@ export class D20RollPF extends RollPF {
  */
 export async function d20Roll(options = {}) {
   const {
-    skipDialog = pf1.utils.internal.getSkipActionPrompt(),
     staticRoll = null,
     chatTemplateData = {},
     chatMessage = true,
@@ -670,11 +669,10 @@ export async function d20Roll(options = {}) {
     messageData,
     dc,
     reference,
-    actions,
     properties,
   } = options;
 
-  let { action, bonus = "", rollMode } = options;
+  let { action, bonus = "", rollMode, formData } = options;
 
   const formula = [dice, ...parts].join(" + ");
 
@@ -685,25 +683,7 @@ export async function d20Roll(options = {}) {
     { speaker }
   );
 
-  if (!skipDialog) {
-    const title = speaker?.alias ? `${speaker.alias}: ${flavor}` : flavor;
-    const formData = await pf1.dice.dialog.prompt({
-      title,
-      rollMode,
-      bonus,
-      subject,
-      dc,
-      actions,
-      compendium,
-      template: pf1.dice.D20RollPF.DIALOG_TEMPLATE,
-      isStatic: roll.isStatic,
-      staticRoll: options.staticRoll,
-      rollTermFormula: roll.d20.formula,
-      action,
-      rollData: roll.data,
-    });
-
-    if (formData === null) return;
+  if (formData) {
     roll._processDialogResult(formData);
 
     rollMode = formData.rollMode;

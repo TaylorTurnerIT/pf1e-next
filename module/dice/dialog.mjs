@@ -5,9 +5,14 @@
  * @returns {Promise<PromptFormData | null>} - A promise that resolves when the dialog is closed, representing dialog data, or null if cancelled.
  */
 export async function prompt(options = {}) {
+  const { speaker, flavor = "" } = options;
+
+  options.title ??= speaker?.alias ? `${speaker.alias}: ${flavor}` : flavor;
+
   const rollMode = options.rollMode || game.settings.get("core", "rollMode");
   const template = options.template || "systems/pf1/templates/chat/roll-dialog.hbs";
 
+  options.staticRoll ??= null;
   const d20 = options.isStatic ? options.staticRoll : options.rollTermFormula;
 
   const hasDC = Number.isFinite(options.dc);
