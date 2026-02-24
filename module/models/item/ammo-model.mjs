@@ -25,20 +25,13 @@ export class AmmoModel extends PhysicalItemModel {
     const optional = { required: false, initial: undefined };
 
     const schema = {
-      ...super.defineSchema({ subType: "arrow" }),
+      ...super.defineSchema({ subType: "arrow", action: false }),
       abundant: new fields.BooleanField({ ...optional }),
       enh: new fields.NumberField({ integer: true, min: 0, nullable: true, ...optional }),
       masterwork: new fields.BooleanField({ ...optional }),
       recoverChance: new fields.NumberField({ min: 0, max: 100, nullable: true, ...optional }),
       ...pf1.models.item.factory.material(),
     };
-
-    // Ammo does not have actions or related data
-    delete schema.actions;
-    delete schema.notes;
-    delete schema.contextNotes;
-    delete schema.showInQuickbar;
-    delete schema.showInCombat;
 
     // Ammo does not have charges
     delete schema.uses;

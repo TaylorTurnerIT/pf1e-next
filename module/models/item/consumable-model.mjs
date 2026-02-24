@@ -26,12 +26,11 @@ export class ConsumableModel extends PhysicalItemModel {
     const optional = { required: false, initial: undefined };
 
     const schema = {
-      ...super.defineSchema({ subType: "potion" }),
+      ...super.defineSchema({ subType: "potion", changes: false }),
       ...pf1.models.item.factory.resource(),
     };
 
     schema.uses.fields.pricePerUse = new fields.NumberField({ ...optional, min: 0 });
-
     fixFields(schema.uses);
 
     return schema;

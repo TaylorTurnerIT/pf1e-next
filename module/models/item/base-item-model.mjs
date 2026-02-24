@@ -26,7 +26,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
    * @hidden
    * @override
    */
-  static defineSchema(initialData = {}) {
+  static defineSchema({ subType, changes = true } = {}) {
     const fields = foundry.data.fields;
 
     const optional = { required: false };
@@ -39,7 +39,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     return {
       // Common
       tag: new fields.StringField({ ...optionalString }),
-      subType: new fields.StringField({ ...nonEmpty, initial: initialData.subType }),
+      subType: new fields.StringField({ ...nonEmpty, initial: subType }),
       description: new fields.SchemaField(
         {
           value: new fields.HTMLField({ ...optionalString }),
@@ -53,44 +53,6 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
         required: false,
       }),
 
-      // Changes tab
-      changes: new fields.TypedObjectField(new fields.EmbeddedDataField(pf1.components.ItemChange), {
-        required: false,
-      }),
-      changeFlags: new fields.SetField(new fields.StringField({ blank: false }), { required: false }),
-      contextNotes: new fields.TypedObjectField(new fields.EmbeddedDataField(pf1.components.ContextNote), {
-        required: false,
-      }),
-
-      // Proficiencies
-      classSkills: new fields.SetField(new fields.StringField({ blank: false }), { required: false }),
-      languages: new fields.SetField(new fields.StringField({ blank: false }), { required: false }),
-      weaponProf: new fields.SetField(new fields.StringField({ blank: false }), { required: false }),
-      armorProf: new fields.SetField(new fields.StringField({ blank: false }), { required: false }),
-
-      // Transformations
-      creatureTypes: new fields.SetField(new fields.StringField(), { required: false }),
-      creatureSubtypes: new fields.SetField(new fields.StringField(), { required: false }),
-
-      // Alignment
-      alignmentChange: new fields.SchemaField(
-        {
-          type: new fields.StringField({ choices: ["absolute", "relative"], required: false }),
-          value: new fields.StringField({
-            choices: ["l", "c", "g", "e", "lg", "ng", "cg", "ln", "tn", "cn", "le", "ne", "ce"],
-            required: false,
-          }),
-          step: new fields.NumberField({ min: 1, max: 2, required: false }),
-        },
-        { required: false, nullable: true }
-      ),
-
-      // ER/DR
-      ...pf1.models.fields.factory.resistances(),
-      di: new fields.SetField(new fields.StringField({ blank: false }), { required: false }), // damage immunities
-      dv: new fields.SetField(new fields.StringField({ blank: false }), { required: false }), // damage vulnerabilities
-      ci: new fields.SetField(new fields.StringField({ blank: false }), { required: false }), // condition & effect immunities
-
       // Advanced tab
       flags: new fields.SchemaField(
         {
@@ -102,6 +64,9 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
       scriptCalls: new fields.TypedObjectField(new fields.EmbeddedDataField(pf1.components.ItemScriptCall), {
         required: false,
       }),
+
+      // Add changes tab schema if item supports it
+      ...(changes && pf1.models.fields.factory.changes()),
 
       // Links tab
       links: new fields.SchemaField(

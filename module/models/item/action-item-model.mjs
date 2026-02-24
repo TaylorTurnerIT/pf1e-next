@@ -11,7 +11,11 @@ export class ActionItemModel extends BaseItemModel {
    * @hidden
    */
   static defineSchema(initialData) {
-    const fields = foundry.data.fields;
+    // Do not add schema for items that don't actually inherit from this
+    // Some physical items do not have actions but they inherit from this
+    if (initialData.action === false) return super.defineSchema(initialData);
+
+    const { fields } = foundry.data;
 
     const optional = { required: false, initial: undefined };
 

@@ -25,7 +25,7 @@ export class ContainerModel extends PhysicalItemModel {
     const optional = { required: false, initial: undefined };
 
     const schema = {
-      ...super.defineSchema(),
+      ...super.defineSchema({ action: false }),
       // Contained items
       // This is not correct definition but there's no point in wasting effort for it
       // https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3079
@@ -58,12 +58,6 @@ export class ContainerModel extends PhysicalItemModel {
         }
       ),
     };
-
-    // Containers do not have actions or related data
-    delete schema.actions;
-    delete schema.notes;
-    delete schema.showInQuickbar;
-    delete schema.showInCombat;
 
     delete schema.subType; // Containers lack subtypes unlike most other items
 
