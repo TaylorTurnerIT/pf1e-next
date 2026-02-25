@@ -17,14 +17,14 @@
         <h3>
           {{localize "PF1.LevelUp.Health.Auto.Label"}}
           <span class="value">
-            {{#if health.maximized}}{{localize "PF1.LevelUp.Health.Maximized.Label"}}{{/if}}
+            {{#if health.maximized.left}}{{localize "PF1.LevelUp.Health.Maximized.Label"}}{{/if}}
             <span class="delta">{{numberFormat health.delta sign=true}}</span>
           </span>
         </h3>
         <p>{{localize "PF1.LevelUp.Health.Auto.Desc" rate=health.rate}}</p>
       </label>
     </li>
-    {{else if health.maximized}}
+    {{else if health.maximized.left}}
     <li class="choice">
       <label>
         <input type="radio" name="health.type" value="max" {{checked (eq health.type "max")}}>

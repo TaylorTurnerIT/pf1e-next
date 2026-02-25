@@ -77,6 +77,15 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
    * @internal
    */
   levelUp = {
+    level: {
+      old: null,
+      new: null,
+      levelUp: null,
+      hd: {
+        old: null,
+        new: null,
+      },
+    },
     health: {
       manual: null,
       type: null,
@@ -99,9 +108,18 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   };
 
   /**
+   * Old level data
+   *
+   * @internal
+   * @type {LevelData}
+   */
+  oldLevel;
+
+  /**
    * Next Level data
    *
    * @internal
+   * @type {LevelData}
    */
   newLevel;
 
@@ -246,6 +264,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     cfg.level.hd = {
       new: newLevel.hd,
       old: this.oldLevel.hd,
+      delta: newLevel.hd - this.oldLevel.hd,
       total: newLevel.totalHD,
     };
     cfg.level.tier = {
@@ -628,7 +647,8 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     health.value = health.delta;
     switch (health.type) {
       case "manual":
-        health.value += health.raw;
+        // Raw includes constitution mod and such
+        health.value = health.raw + health.manual;
         break;
       case "auto":
         health.value = health.raw;
@@ -753,7 +773,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   _getDefaultHealthOption() {
     if (this.levelUp.isMythic) return "static";
     if (this.levelUp.health.auto) return "auto";
-    if (this.levelUp.health.maximized) return "max";
+    if (this.levelUp.health.maximized.left > 0) return "max";
     return "roll";
   }
 
@@ -765,7 +785,8 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
    * @returns {number}
    */
   _getDefaultHitPoints() {
-    return Math.ceil(1 + (this.item.system.hd - 1) / 2);
+    const hdGain = this.levelUp.level.hd.delta;
+    return hdGain * Math.ceil(1 + (this.item.system.hd - 1) / 2);
   }
 
   /**
@@ -781,27 +802,28 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     this.levelUp.health.manual ??= this._getDefaultHitPoints();
     this.levelUp.health.hitDie = this.item.system.hd || 8;
 
+    const { new: newHD, old: oldHD } = this.levelUp.level.hd;
+    const { max: maxLimit, current: curMaxed } = this.levelUp.health.maximized;
+
     let delta = 0;
     if (this.levelUp.isMythic) {
       delta = this.item.system.hd;
+    }
+    // Maximized available and class allows it
+    else if (newHD <= maxLimit && clsConf.maximized) {
+      // BUG: Does not work with multiple HD gained
+      delta = this.levelUp.health.hitDie;
     }
     // Calculate auto health
     else if (auto) {
       const round = { up: Math.ceil, nearest: Math.round, down: Math.floor }[this.#HP_CONFIG.rounding];
       const dieHealth = 1 + (this.item.system.hd - 1) * rate;
 
-      const maxed = this.levelUp.health.maxLimit;
-      const { new: newHD, old: oldHD } = this.levelUp.level.hd;
-
       // BUG: This may fail with multiclassing
-      // Maxed
-      if (newHD <= maxed) {
-        delta = this.item.system.hd;
-      }
       // Continuous
-      else if (actorHpConf.continuous) {
-        const oldHP = round((oldHD - maxed) * dieHealth);
-        const newHP = round((newHD - maxed) * dieHealth);
+      if (actorHpConf.continuous) {
+        const oldHP = round((oldHD - curMaxed) * dieHealth);
+        const newHP = round((newHD - curMaxed) * dieHealth);
         delta = newHP - oldHP;
       }
       // Discrete
@@ -811,7 +833,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     }
     // Manual health
     else {
-      delta += this.levelUp.health.manual;
+      delta = this.levelUp.health.manual;
     }
 
     this.levelUp.health.delta = delta;
@@ -824,6 +846,10 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     };
   }
 
+  /**
+   * @param {number} level
+   * @returns {LevelData}
+   */
   getLevelData(level) {
     const tempActor = this._simulacra;
     const cls = this._mold;
@@ -1034,23 +1060,52 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     }
   }
 
+  /**
+   * Determine maximized HD gain
+   */
   _getMaximizedHealth() {
+    const maxLimit = this.#HP_CONFIG.maximized;
+
+    this.levelUp.health.maximized = {
+      left: 0,
+      value: 0,
+      max: maxLimit,
+      current: 0,
+    };
+
     const clsConf = this.#HP_CONFIG.getClassHD(this.item);
+    if (!clsConf.maximized) return;
+    if (maxLimit === 0) return;
 
-    if (clsConf.maximized) {
-      const maxHDlimit = this.#HP_CONFIG.maximized;
+    // Figure out how many maximized levels are left and how many of them are applied to current class
+    let maximized = 0,
+      current = 0,
+      left = maxLimit;
 
-      const maxedClasses = this.actor.itemTypes.class.filter((cls) => this.#HP_CONFIG.getClassHD(this.item).maximized);
+    const allClasses = this.actor.itemTypes.class.sort((a, b) => a.sort - b.sort);
+    const clsGroups = Actor.implementation._getCategorizedClasses(allClasses);
 
-      const maximized = maxedClasses.reduce((maximized, cls) => maximized + cls.system.hitDice, 0);
+    const hdGain = this.levelUp.level.hd.delta;
 
-      const maxLeft = maxHDlimit - maximized;
-      this.levelUp.health.maximized = Math.max(0, maxLeft);
-      this.levelUp.health.maxLimit = maxHDlimit;
-    } else {
-      this.levelUp.health.maximized = 0;
-      this.levelUp.health.maxLimit = 0;
+    classGroupLoop: for (const group of clsGroups) {
+      for (const cls of group) {
+        if (!this.#HP_CONFIG.getClassHD(cls).maximized) continue;
+        const hd = cls.system.hitDice;
+        if (cls === this.item) {
+          current += Math.min(left, hdGain);
+        }
+        left -= hd;
+        maximized += hd;
+        if (left <= 0) break classGroupLoop;
+      }
     }
+
+    this.levelUp.health.maximized = {
+      left: Math.max(0, left),
+      value: Math.min(maxLimit, maximized),
+      max: maxLimit,
+      current,
+    };
   }
 
   /**

@@ -7,31 +7,34 @@ declare module "./health.mjs" {
     Gritty = 2,
   }
 
+  type ClassTypeHealthConfig = {
+    auto: boolean;
+    rate: number;
+    maximized: boolean;
+  };
+
+  type ClassTypeHealthConfigs = {
+    base: ClassTypeHealthConfig;
+    racial: ClassTypeHealthConfig;
+    npc: ClassTypeHealthConfig;
+  };
+
+  type HealthRules = {
+    useWoundsAndVigor: boolean;
+    /**
+     * Use wound thresholds rule
+     */
+    useWoundThresholds: WoundThresholds;
+  };
+
+  type ActorTypeHealthConfig = {
+    classes: ClassTypeHealthConfigs;
+    rules: HealthRules;
+  };
+
   type ActorHealthConfig = {
-    classes: {
-      base: {
-        auto: boolean;
-        rate: number;
-        maximized: boolean;
-      };
-      racial: {
-        auto: boolean;
-        rate: number;
-        maximized: boolean;
-      };
-      npc: {
-        auto: boolean;
-        rate: number;
-        maximized: boolean;
-      };
-    };
-    rules: {
-      useWoundsAndVigor: boolean;
-      /**
-       * Use wound thresholds rule
-       */
-      useWoundThresholds: WoundThresholds;
-    };
+    classes: ClassTypeHealthConfigs;
+    rules: HealthRules;
   };
 
   interface HealthConfigModel {

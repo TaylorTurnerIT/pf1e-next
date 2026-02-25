@@ -2218,15 +2218,7 @@ export class BaseCharacterModel extends BaseActorModel {
    * @param {ItemChange[]} changes - Changes to
    */
   _prepareHealth(allClasses, changes) {
-    // Categorize classes
-    const pcClasses = [],
-      npcClasses = [],
-      racialHD = [];
-    for (const cls of allClasses) {
-      if (cls.subType === "racial") racialHD.push(cls);
-      else if (cls.subType === "npc") npcClasses.push(cls);
-      else pcClasses.push(cls);
-    }
+    const [racialHD, pcClasses, npcClasses] = Actor.implementation._getCategorizedClasses(allClasses);
 
     /** @type {pf1.applications.settings.HealthConfigModel} */
     const healthConfig = game.settings.get("pf1", "healthConfig");

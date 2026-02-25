@@ -1162,4 +1162,25 @@ export class ActorBasePF extends Actor {
   getCR(options) {
     this.system.getCR?.(options);
   }
+
+  /**
+   * Categorize classes
+   *
+   * @internal
+   * @param {Item} classes - Class items. Must be already sorted as needed.
+   * @returns {Array<Item[]>} - Array of class groups in order of priority
+   */
+  static _getCategorizedClasses(classes) {
+    const pc = [],
+      npc = [],
+      racial = [];
+
+    for (const cls of classes) {
+      if (cls.subType === "racial") racial.push(cls);
+      else if (cls.subType === "npc") npc.push(cls);
+      else pc.push(cls);
+    }
+
+    return [racial, pc, npc];
+  }
 }

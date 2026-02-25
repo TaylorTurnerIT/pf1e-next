@@ -277,23 +277,30 @@ export class ClassModel extends BaseItemModel {
     }
 
     // Set hitDice and mythicTier
-    const isMythic = this.subType === "mythic";
-    if (isMythic) {
-      this.mythicTier = this.level;
-      this.hitDice = 0;
-    } else {
-      this.mythicTier = 0;
+    this.hitDice = 0;
+    this.mythicTier = 0;
 
-      // Alternate HD progression
-      if (this.progression) {
-        const rollData = { item: { level: this.level }, level: this.level };
-        let formula;
-        if (this.progression === "custom") formula = this.customHD;
-        else formula = pf1.config.hitDieProgression[this.progression]?.formula;
-        this.hitDice = RollPF.safeRollSync(formula || "0", rollData).total;
-      } else {
-        this.hitDice = this.level;
-      }
+    const isMythic = this.subType === "mythic";
+
+    // Special cases for level 0
+    if (this.level === 0) {
+      // NOP
+    }
+    // Mythic
+    else if (isMythic) {
+      this.mythicTier = this.level;
+    }
+    // Alternate HD progression
+    else if (this.progression) {
+      const rollData = { item: { level: this.level }, level: this.level };
+      let formula;
+      if (this.progression === "custom") formula = this.customHD;
+      else formula = pf1.config.hitDieProgression[this.progression]?.formula;
+      this.hitDice = RollPF.safeRollSync(formula || "0", rollData).total;
+    }
+    // Normal case
+    else {
+      this.hitDice = this.level;
     }
 
     const useFractional = pf1.settings.fractional;

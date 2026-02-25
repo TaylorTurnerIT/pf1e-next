@@ -41,7 +41,7 @@
     <h4>{{localize "PF1.LevelUp.Health.Label"}}</h4>
     {{#unless isMythic}}
     <label>{{localize "PF1.HitDie"}}:</label>
-    <span class="value hit-die">{{localize "PF1.DieSize" size=health.hitDie}}</span>
+    <span class="value hit-die">{{localize "PF1.DieSize" size=health.hitDie}}{{#if (ne level.hd.delta 1)}} ×{{level.hd.delta}}{{/if}}</span>
     <br>
     {{#if health.ability.key}}
     <label>{{lookup config.abilities health.ability.key}}</label>
