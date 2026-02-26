@@ -1,14 +1,18 @@
 // This if enables following code to be tree-shaken away when not using the development server
 if (import.meta.hot) {
+  const prefix = "systems/pf1/";
+
   // Handle hot reloading of handlebars templates
   import.meta.hot.on("hotHandle:update", async ({ updates }) => {
     console.debug(`PF1 | Received hot reload data for ${updates.length} template(s).`);
+
     for (const { file, content } of updates) {
       const compiled = Handlebars.compile(content);
-      Handlebars.registerPartial(file, compiled);
-      console.log(`PF1 | Compiled template: ${file}`);
+      Handlebars.registerPartial(prefix + file, compiled);
+      console.debug(`PF1 | Compiled template: ${file}`, { content });
     }
 
+    // TODO: Smartly re-render only the apps that use the new templates?
     pf1.utils.renderApplications({ systemOnly: true });
   });
 

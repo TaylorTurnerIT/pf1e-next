@@ -2,28 +2,29 @@ import path from "node:path/posix";
 import fsp from "node:fs/promises";
 import { normalizePath } from "vite";
 import { ViteLoggerPF } from "../vite-logger.mjs";
-import { Watcher } from "../lib.mjs";
+import { debounceAsync } from "../lib.mjs";
 import { bundleAsync } from "lightningcss";
 
 const IN_FILE = "css/pf1.css";
 const DEV_OUT = "public/pf1.css";
 const BUILD_OUT = "dist/pf1.css";
 
-/** @type {Watcher} */
-let watcher, logger;
-/** @type {import ("vite").ViteDevServer | undefined} */
-let server;
+/** @type {ViteLoggerPF} */
+let logger,
+  /** @type {import ("vite").ViteDevServer | undefined} */
+  server;
 
-const ac = new AbortController();
+let publicDir;
 
 function hotReload(code) {
   if (!server) return;
 
-  // Custom HMR handling
-  server.ws.send({ type: "custom", event: "hotReload:pf1:css" });
+  try {
+    logger?.info("Hot-reloading CSS");
+    server.ws.send({ type: "custom", event: "hotReload:pf1:css" });
 
-  // Leverage Foundry's hot reloading (mimic Socket.IO format)
-  /*
+    // Leverage Foundry's hot reloading (mimic Socket.IO format)
+    /*
   const data = {
     packageType: "system",
     packageId: "pf1",
@@ -35,49 +36,39 @@ function hotReload(code) {
   // Doesn't actually work
   server.ws.send(`42["hotReload", ${JSON.stringify(data)}]`);
   */
+  } catch (err) {
+    logger?.error(err);
+  }
 }
 
-async function rebuildCSS(build) {
+let DEV_MODE = false;
+
+async function rebuildCSS() {
   if (!logger) return;
 
-  const { code, map } = await bundleAsync({
-    filename: IN_FILE,
-    minify: true,
-    sourceMap: true,
-    analyzeDependencies: false,
-  });
+  try {
+    const { code, map } = await bundleAsync({
+      filename: IN_FILE,
+      minify: true,
+      sourceMap: true,
+      analyzeDependencies: false,
+    });
 
-  if (!logger) return;
-  const OUT_FILE = build ? BUILD_OUT : DEV_OUT;
-  logger.info(`Writing ${OUT_FILE}`);
+    if (!logger) return;
+    const OUT_FILE = DEV_MODE ? DEV_OUT : BUILD_OUT;
+    logger.info(`Writing ${OUT_FILE}`);
 
-  const p0 = fsp.writeFile(OUT_FILE, code);
-  const p1 = fsp.writeFile(`${OUT_FILE}.map`, map);
-  await Promise.all([p0, p1]);
+    const p0 = fsp.writeFile(OUT_FILE, code);
+    const p1 = fsp.writeFile(`${OUT_FILE}.map`, map);
+    await Promise.all([p0, p1]);
 
-  hotReload(code);
+    hotReload(code);
+  } catch (err) {
+    logger.error(err.message);
+  }
 }
 
-function startCSSWatcher() {
-  watcher?.close();
-  watcher = new Watcher("css", /\.css$/i, { signal: ac.signal });
-
-  /**
-   * Handle an individual file changes and copy them if changed
-   *
-   * @param {string} file - The file that changed
-   * @returns {Promise<void>}
-   */
-  const fileHandler = async (file) => {
-    if (!file.endsWith(".css")) return;
-
-    // TODO: Debounce
-    rebuildCSS();
-  };
-
-  watcher.on("change", fileHandler);
-  watcher.watch();
-}
+const delayedCSSRebuild = debounceAsync(rebuildCSS, 200);
 
 /**
  * A plugin that watches the `publicDir` for changes to system.json and other static files.
@@ -89,27 +80,36 @@ export default function buildCSSFiles() {
     name: "pf1-build-css",
 
     configResolved(config) {
-      logger = new ViteLoggerPF(config.logger);
+      logger ??= new ViteLoggerPF(config.logger);
+      publicDir = config.publicDir;
     },
 
     configureServer(resolvedServer) {
+      logger.info("configuring server");
       server = resolvedServer;
-      // Serve
-      rebuildCSS(false);
-      startCSSWatcher();
+
+      DEV_MODE = true;
     },
 
-    generateBundle() {
-      // Build
-      rebuildCSS(false);
+    async buildStart() {
+      await rebuildCSS();
     },
 
-    closeBundle() {
-      rebuildCSS(true);
+    handleHotUpdate(ctx) {
+      if (!ctx.file.endsWith(".css")) return;
+      if (!ctx.file.includes("/css/")) return;
+      if (ctx.file.startsWith(publicDir)) return;
 
-      ac.abort();
+      delayedCSSRebuild();
+    },
+
+    async generateBundle() {
+      //await rebuildCSS();
+    },
+
+    async closeBundle() {
       logger = undefined;
-      watcher = undefined;
+      server = undefined;
     },
   };
 }

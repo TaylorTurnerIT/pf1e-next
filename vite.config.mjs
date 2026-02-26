@@ -61,10 +61,6 @@ const config = defineConfig(({ command, mode }) => {
         fileName: () => "pf1.js",
       },
     },
-    css: {
-      devSourcemap: true,
-      transformer: "none",
-    },
     plugins: [
       tsconfigPaths({
         root: normalizePath(path.resolve(".")),

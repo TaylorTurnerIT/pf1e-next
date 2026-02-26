@@ -1,19 +1,72 @@
 import fsp from "node:fs/promises";
-import fs from "node:fs";
 import path from "node:path"; // Can't use posix paths since watcher doesn't heed that
+import { normalizePath } from "vite";
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /**
  * Debounce Function
  *
  * @param {Function} fn
  * @param {number} delay
- * @returns {Function}
+ * @returns {Function<>}
  */
 export const debounce = (fn, delay) => {
   let timeout;
+  let resolvers = null;
+
   return (...args) => {
     clearTimeout(timeout);
-    timeout = setTimeout(() => fn(...args), delay);
+    resolvers ??= Promise.withResolvers();
+    timeout = setTimeout(() => {
+      // Ensure new promise is given to anything called between here and callback finishing
+      const { resolve, reject } = resolvers;
+      resolvers = null;
+
+      // Finish callback
+      try {
+        const result = fn(...args);
+        resolve(result);
+      } catch (err) {
+        reject(err);
+      } finally {
+        resolvers = null;
+      }
+    }, delay);
+    return resolvers.promise;
+  };
+};
+
+/**
+ * Async Debounce Function
+ *
+ * @param {Function} fn
+ * @param {number} delay
+ * @returns {Function}
+ */
+export const debounceAsync = (fn, delay = 0) => {
+  let timeout;
+  let resolvers = null;
+
+  return async (...args) => {
+    clearTimeout(timeout);
+    resolvers ??= Promise.withResolvers();
+    timeout = setTimeout(() => {
+      // Ensure new promise is given to anything called between here and callback finishing
+      const { resolve, reject } = resolvers;
+      resolvers = null;
+
+      // Finish callback
+      (async () => {
+        try {
+          const result = await fn(...args);
+          resolve(result);
+        } catch (err) {
+          reject(err);
+        }
+      })();
+    }, delay);
+    return resolvers.promise;
   };
 };
 
@@ -47,6 +100,45 @@ export async function readdir(path, { recursive = false } = {}) {
   } catch {
     //console.error(err); // Happens when the folder doesn't exist, we don't care
     return [];
+  }
+}
+
+/**
+ * Copies file to dist
+ *
+ * Makes changes persists past F5 since Foundry servers templates via Socket.IO that Vite doesn't see in its live serving.
+ *
+ * @param {string} origin - Full origin file path
+ * @param {string} basePath - Path relative to project root in dist
+ * @param {object} options
+ * @param {ViteLoggerPF} options.logger
+ * @param {string} options.outDir
+ */
+export async function copyToDist(origin, basePath, { logger, outDir } = {}) {
+  logger.info(`Syncing ${basePath} to /dist`);
+  const distributionFile = normalizePath(path.join(outDir, basePath));
+
+  try {
+    for (let retry = 0; ; retry++) {
+      try {
+        await fsp.copyFile(origin, distributionFile);
+        break;
+      } catch (error) {
+        // File removed. Possibly branch swapping
+        if (error.code === "ENOENT") {
+          logger.warn(`File vanished: ${origin}`);
+          return;
+        }
+        // Problems doing file operations
+        if (error.code !== "EBUSY" || retry >= 3) throw error;
+        logger.info("Storage device busy, writing delayed...");
+        await sleep(200);
+      }
+    }
+
+    //logger.info(`Synced ${basePath} to /dist`);
+  } catch {
+    logger.error(`Failed to sync ${basePath} to /dist`);
   }
 }
 

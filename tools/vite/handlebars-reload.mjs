@@ -1,88 +1,32 @@
 import path from "node:path/posix";
 import fsp from "node:fs/promises";
-import { normalizePath } from "vite";
 import { ViteLoggerPF } from "../vite-logger.mjs";
 import { removePrefix } from "../foundry-config.mjs";
 
-import { Watcher } from "../lib.mjs";
+import { debounce, copyToDist } from "../lib.mjs";
 
-const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+let logger,
+  /** @type {import ("vite").ViteDevServer | undefined} */
+  server,
+  publicDir,
+  outDir,
+  queue = new Map();
 
-let logger;
-
-/** @type {import ("vite").ViteDevServer | undefined} */
-let server;
-/** @type {Watcher} */
-let watcher;
-
-const ac = new AbortController();
-
-let reloadTimer;
-let queue = [];
-
+/**
+ * Communicate to server the need to hot-reload file(s)
+ */
 function hotReload() {
+  const updates = [...queue.entries()].map(([file, content]) => ({ file, content }));
+  queue.clear();
+
   server?.ws.send({
     type: "custom",
     event: "hotHandle:update",
-    data: { updates: [...queue] },
+    data: { updates },
   });
-  queue = [];
 }
 
-function startHandlebarsWatcher(config) {
-  watcher = new Watcher("public", /\.hbs$/i, { signal: ac.signal });
-
-  // Clean up base dir to determine file placement within Foundry
-  const foundryBaseDir = normalizePath(config.base).replaceAll(/^\/+|\/+$/g, "");
-
-  /**
-   * Handle an individual file change, triggering a hot reload within Foundry
-   *
-   * @param {string} file - The file that changed
-   * @returns {Promise<void>}
-   */
-  const fileHandler = async (file) => {
-    if (!file.endsWith("hbs")) return;
-
-    // Transform OS path into Foundry-suitable path
-    const filepathUrl = file.replace(/public\//, "").replaceAll(/^\/+|\/+$/g, "");
-
-    const foundryPath = `${removePrefix(foundryBaseDir)}/${filepathUrl}`;
-
-    // Trigger hot reload within dev server/Foundry
-    const content = await fsp.readFile(file, { encoding: "utf8" });
-    logger.info(`Hot-reloading ${file} as ${foundryPath}`);
-
-    // Also copy template to `dist` to persist the change
-    const distributionFile = normalizePath(path.join(config.build.outDir, filepathUrl));
-
-    for (let retry = 0; ; retry++) {
-      try {
-        await fsp.copyFile(file, distributionFile);
-        break;
-      } catch (error) {
-        // File removed. Possibly branch swapping
-        if (error.code === "ENOENT") {
-          logger.warn(`File vanished: ${file}`);
-          return;
-        }
-        // Problems doing file operations
-        if (error.code !== "EBUSY" || retry >= 3) throw error;
-        logger.info("Storage device busy, writing delayed...");
-        await sleep(200);
-      }
-    }
-    logger.info(`Copied ${file} to ${distributionFile}`);
-
-    // Batch debounce hot reload
-    clearTimeout(reloadTimer);
-    queue.push({ file: foundryPath, content });
-    reloadTimer = setTimeout(hotReload, 100);
-  };
-
-  watcher.on("change", fileHandler);
-  watcher.watch();
-}
+const delayedReload = debounce(hotReload, 100);
 
 /**
  * A plugin that watches the `publicDir` for changes to `.hbs` files, triggering a hot reload within Foundry
@@ -94,28 +38,31 @@ export default function handlebarsReload() {
     name: "handlebars-hot-reload",
     apply: "serve",
 
+    configResolved(config) {
+      logger = new ViteLoggerPF(config.logger);
+      publicDir = config.publicDir;
+      outDir = config.build.outDir;
+    },
+
     configureServer(resolvedServer) {
       server = resolvedServer;
     },
 
-    configResolved(config) {
-      logger = new ViteLoggerPF(config.logger);
+    async handleHotUpdate(ctx) {
+      if (!ctx.file.endsWith("hbs")) return;
+      if (!ctx.file.startsWith(publicDir)) return;
 
-      startHandlebarsWatcher(config);
-    },
+      // Add to HBS hot reload queue
+      const file = ctx.file.replace(publicDir, "").slice(1);
+      const content = await fsp.readFile(ctx.file, { encoding: "utf8" });
+      queue.set(file, content);
 
-    closeWatcher() {
-      ac.abort();
-      watcher = undefined;
-      clearTimeout(reloadTimer);
-      reloadTimer = undefined;
+      logger.info(`Hot-reloading ${file}`);
+      delayedReload();
+      await copyToDist(ctx.file, file, { logger, outDir });
     },
 
     buildEnd() {
-      clearTimeout(reloadTimer);
-      reloadTimer = undefined;
-      ac.abort();
-      watcher = undefined;
       logger = undefined;
       server = undefined;
     },
