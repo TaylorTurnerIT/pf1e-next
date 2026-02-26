@@ -7,13 +7,14 @@ import fsp from "node:fs/promises";
 import { ViteLoggerPF } from "../vite-logger.mjs";
 import { removePrefix } from "../foundry-config.mjs";
 
-import { readdir, debounce, copyToDist } from "../lib.mjs";
+import { readdir, debounce, copyFile } from "../lib.mjs";
 
 let logger,
   /** @type {import ("vite").ViteDevServer | undefined} */
-  server,
-  publicDir,
-  outDir;
+  server;
+
+const PUBLIC_DIR = "public/lang",
+  OUT_DIR = "dist/lang";
 
 /**
  * Communicate to server the need to hot-reload file(s)
@@ -41,8 +42,6 @@ export default function langCopy() {
 
     configResolved(config) {
       logger = new ViteLoggerPF(config.logger);
-      publicDir = config.publicDir;
-      outDir = path.join(config.build.outDir, "lang");
     },
 
     configureServer(resolvedServer) {
@@ -59,13 +58,14 @@ export default function langCopy() {
 
       logger.info(`Hot-reloading ${file}`);
       hotReload(path.basename(file, ".json"), file, JSON.parse(content));
-      await copyToDist(ctx.file, file, { logger, outDir });
+      await copyFile(ctx.file, file, { logger, outDir: OUT_DIR, cc: PUBLIC_DIR });
     },
 
     async buildStart() {
       const files = await readdir("lang/");
       for (const file of files) {
-        await copyToDist(path.join("lang", file), file, { logger, outDir });
+        // CC to public dir since Vite serves it from there
+        await copyFile(path.join("lang", file), file, { logger, outDir: OUT_DIR, cc: PUBLIC_DIR });
       }
     },
 

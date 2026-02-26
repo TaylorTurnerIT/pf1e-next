@@ -9,7 +9,7 @@ if (import.meta.hot) {
     for (const { file, content } of updates) {
       const compiled = Handlebars.compile(content);
       Handlebars.registerPartial(prefix + file, compiled);
-      console.debug(`PF1 | Compiled template: ${file}`, { content });
+      console.debug(`PF1 | Compiled template: ${file}`);
     }
 
     // TODO: Smartly re-render only the apps that use the new templates?

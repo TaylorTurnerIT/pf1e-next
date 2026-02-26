@@ -3,7 +3,7 @@ import fsp from "node:fs/promises";
 import { ViteLoggerPF } from "../vite-logger.mjs";
 import { removePrefix } from "../foundry-config.mjs";
 
-import { debounce, copyToDist } from "../lib.mjs";
+import { debounce, copyFile } from "../lib.mjs";
 
 let logger,
   /** @type {import ("vite").ViteDevServer | undefined} */
@@ -59,7 +59,7 @@ export default function handlebarsReload() {
 
       logger.info(`Hot-reloading ${file}`);
       delayedReload();
-      await copyToDist(ctx.file, file, { logger, outDir });
+      await copyFile(ctx.file, file, { logger, outDir });
     },
 
     buildEnd() {

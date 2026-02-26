@@ -109,36 +109,50 @@ export async function readdir(path, { recursive = false } = {}) {
  * Makes changes persists past F5 since Foundry servers templates via Socket.IO that Vite doesn't see in its live serving.
  *
  * @param {string} origin - Full origin file path
- * @param {string} basePath - Path relative to project root in dist
- * @param {object} options
+ * @param {string} basePath - Path relative to destination root
+ * @param {object} options - Options
+ * @param {string} options.outDir - Target directory to copy to
  * @param {ViteLoggerPF} options.logger
- * @param {string} options.outDir
+ * @param {string} [options.cc] - Secondary target path to copy to
  */
-export async function copyToDist(origin, basePath, { logger, outDir } = {}) {
+export async function copyFile(origin, basePath, { logger, outDir, cc } = {}) {
   const distributionFile = normalizePath(path.join(outDir, basePath));
   logger.info(`Syncing ${basePath} to /${outDir}`);
 
   try {
-    for (let retry = 0; ; retry++) {
-      try {
-        await fsp.copyFile(origin, distributionFile);
-        break;
-      } catch (error) {
-        // File removed. Possibly branch swapping
-        if (error.code === "ENOENT") {
-          logger.warn(`File vanished: ${origin}`);
-          return;
-        }
-        // Problems doing file operations
-        if (error.code !== "EBUSY" || retry >= 3) throw error;
-        logger.info("Storage device busy, writing delayed...");
-        await sleep(200);
-      }
-    }
-
-    //logger.info(`Synced ${basePath} to /dist`);
+    await retryCopy(origin, distributionFile);
+    //logger.info(`Synced ${basePath} to /${outDir}`);
   } catch {
-    logger.error(`Failed to sync ${basePath} to /dist`);
+    logger.error(`Failed to sync ${basePath} to /${outDir}`);
+  }
+
+  if (cc) {
+    const ccFile = normalizePath(path.join(cc, basePath));
+    try {
+      logger.info(`CC ${basePath} to /${cc}`);
+      await retryCopy(origin, ccFile);
+    } catch {
+      logger.error(`Failed to CC ${basePath} to /${cc}`);
+    }
+  }
+}
+
+async function retryCopy(source, target, logger = console) {
+  for (let retry = 0; ; retry++) {
+    try {
+      await fsp.copyFile(source, target);
+      break;
+    } catch (error) {
+      // File removed. Possibly branch swapping
+      if (error.code === "ENOENT") {
+        logger.warn(`File vanished: ${origin}`);
+        return;
+      }
+      // Problems doing file operations
+      if (error.code !== "EBUSY" || retry >= 3) throw error;
+      logger.info("Storage device busy, writing delayed...");
+      await sleep(200);
+    }
   }
 }
 

@@ -4,7 +4,7 @@
 
 import path from "node:path/posix";
 import { ViteLoggerPF } from "../vite-logger.mjs";
-import { copyToDist } from "../lib.mjs";
+import { copyFile } from "../lib.mjs";
 
 /** @type {ViteLoggerPF} */
 let logger, publicDir, outDir;
@@ -30,7 +30,7 @@ export default function syncStaticFiles() {
       if (!ctx.file.includes(publicDir)) return;
       if (!/(system|template)\.json$/i.test(ctx.file)) return;
 
-      await copyToDist(ctx.file, path.basename(ctx.file), { logger, outDir });
+      await copyFile(ctx.file, path.basename(ctx.file), { logger, outDir });
     },
   };
 }
