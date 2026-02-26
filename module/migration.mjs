@@ -1953,7 +1953,8 @@ function _migrateActionExtraAttacks(action, itemData, options) {
  */
 function _migrateItemLimitedUses(itemData, updateData) {
   // Only physical items have single use, convert use cases to 1 charge
-  const isPhysical = foundry.utils.isSubclass(CONFIG.Item.dataModels[itemData.type], pf1.models.item.PhysicalItemModel);
+  const model = CONFIG.Item.dataModels[itemData.type];
+  const isPhysical = model?.metadata?.isPhysical ?? false;
 
   if (!isPhysical) {
     if (itemData.system.uses?.per === "single") {
