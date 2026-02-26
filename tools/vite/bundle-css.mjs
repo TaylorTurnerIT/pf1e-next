@@ -43,7 +43,7 @@ function hotReload(code) {
 
 let DEV_MODE = false;
 
-async function rebuildCSS() {
+async function rebuildCSS(devMode = true) {
   if (!logger) return;
 
   try {
@@ -62,7 +62,7 @@ async function rebuildCSS() {
     const p1 = fsp.writeFile(`${OUT_FILE}.map`, map);
     await Promise.all([p0, p1]);
 
-    hotReload(code);
+    if (devMode) hotReload(code);
   } catch (err) {
     logger.error(err.message);
   }
@@ -92,7 +92,7 @@ export default function buildCSSFiles() {
     },
 
     async buildStart() {
-      await rebuildCSS();
+      await rebuildCSS(!DEV_MODE);
     },
 
     handleHotUpdate(ctx) {

@@ -119,7 +119,7 @@ export class Troubleshooter extends HandlebarsApplicationMixin(ApplicationV2) {
    * @param {Event} _event - Triggering event
    */
   static _openHelp(_event) {
-    pf1.applications.helpBrowser.openUrl("Help/Home");
+    pf1.applications.helpBrowser.openUrl("Home");
   }
   /* -------------------------------------------- */
 

@@ -31,17 +31,19 @@ if (import.meta.hot) {
   };
 
   import.meta.hot.on(
-    "hotLangs:update",
+    "hotReload:pf1:language",
     /** @param {{language: string, content: Record<string, unknown>}} languageData - An array containing languages and their i18n content */
     (languageData) => {
-      const lang = game.i18n.lang;
+      const { language, content } = languageData;
+
+      const activeLanguage = game.i18n.lang;
 
       // Apply translation if it exists
-      if (lang === languageData.language) applyTranslation(languageData.content);
+      if (activeLanguage === language) applyTranslation(content);
 
       // Apply English as fallback if it exists
-      if (lang !== "en" && languageData.language === "en") {
-        applyTranslation(languageData.content, true);
+      if (activeLanguage !== "en" && language === "en") {
+        applyTranslation(content, true);
       }
 
       pf1.utils.renderApplications({ systemOnly: true });

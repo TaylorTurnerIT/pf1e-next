@@ -8,13 +8,13 @@ import tsconfigPaths from "vite-tsconfig-paths"; // Resolves path aliases
 
 import { resolveUrl, FOUNDRY_CONFIG } from "./tools/foundry-config.mjs";
 import handlebarsReload from "./tools/vite/handlebars-reload.mjs";
-import langReload from "./tools/vite/lang-reload.mjs";
 import forceMinifyEsm from "./tools/vite/minify.mjs";
 import syncStaticFiles from "./tools/vite/sync-static-files.mjs";
 import restartAfterSleep from "./tools/vite/restart-after-sleep.mjs";
 import bundleCSS from "./tools/vite/bundle-css.mjs";
+import langCopy from "./tools/vite/lang-copy.mjs";
 
-const COPY_FILES = ["CREDITS.md", "LICENSE.txt", "CHANGELOG.md", "OGL.txt", "help"];
+const COPY_FILES = ["CREDITS.md", "LICENSE.txt", "CHANGELOG.md", "OGL.txt", "lang"];
 
 const config = defineConfig(({ command, mode }) => {
   const port = FOUNDRY_CONFIG.port;
@@ -72,11 +72,11 @@ const config = defineConfig(({ command, mode }) => {
         template: "treemap",
       }),
       copy({ targets: [{ src: COPY_FILES, dest: normalizePath(path.resolve("dist")) }], hook: "writeBundle" }),
+      langCopy(),
+      bundleCSS(),
       handlebarsReload(),
-      langReload(),
       syncStaticFiles(),
       restartAfterSleep(),
-      bundleCSS(),
     ],
   };
 });

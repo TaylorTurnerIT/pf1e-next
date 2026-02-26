@@ -55,7 +55,7 @@ export class HelpBrowserPF extends HandlebarsApplicationMixin(ApplicationV2) {
    * @type {HistoryEntry}
    * @private
    */
-  _currentPage = { url: "Help/Home" };
+  _currentPage = { url: "Home" };
 
   /**
    * The Markdown converter for this application.
@@ -84,10 +84,17 @@ export class HelpBrowserPF extends HandlebarsApplicationMixin(ApplicationV2) {
   /* -------------------------------------------- */
 
   /**
+   * Markdown
+   */
+  static MD;
+
+  /**
    * @override
    * @hidden
    */
   async _prepareContext(options) {
+    this.constructor.MD ??= await foundry.utils.fetchJsonWithTimeout("systems/pf1/help.json");
+
     const separator = "/";
     const url = this.currentUrl;
     let breadcrumbs = url.split(separator);
@@ -101,13 +108,10 @@ export class HelpBrowserPF extends HandlebarsApplicationMixin(ApplicationV2) {
       };
     });
 
-    breadcrumbs.shift(); // Remove root "Help"
-
     return {
       hasHistoryBack: this._backwardHistory.length > 0,
       hasHistoryForward: this._forwardHistory.length > 0,
-      // Get markdown string from localization, and parse it
-      pageContent: this.#converter.makeHtml(game.i18n.localize(`PF1.${url}`)),
+      pageContent: this.#converter.makeHtml(this.constructor.MD[url]),
       url: url.slugify({ strict: true }),
       breadcrumbs,
     };
@@ -122,6 +126,8 @@ export class HelpBrowserPF extends HandlebarsApplicationMixin(ApplicationV2) {
    * @param {string} url - The help URL to open
    */
   openUrl(url) {
+    if (url.startsWith("Help/")) url = url.replace("Help/", "");
+
     // Remove leading `/`, which are okay in the wiki, but not present in localization files
     if (url.startsWith("/")) url = url.slice(1);
     let header;

@@ -115,8 +115,8 @@ export async function readdir(path, { recursive = false } = {}) {
  * @param {string} options.outDir
  */
 export async function copyToDist(origin, basePath, { logger, outDir } = {}) {
-  logger.info(`Syncing ${basePath} to /dist`);
   const distributionFile = normalizePath(path.join(outDir, basePath));
+  logger.info(`Syncing ${basePath} to /${outDir}`);
 
   try {
     for (let retry = 0; ; retry++) {

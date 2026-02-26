@@ -14,14 +14,13 @@ dist/
 # Built files
 public/packs/
 public/lang/
-public/help/
+public/help.json
 public/fonts/pf-icons.woff2
 public/pf1.css
 public/pf1.css.map
 css/icon-font.css
 
 # Misc
-/.eslintcache
 stats.html
 foundryconfig.json
 /docs/api/

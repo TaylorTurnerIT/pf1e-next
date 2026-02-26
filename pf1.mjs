@@ -872,7 +872,7 @@ Hooks.on("renderSettings", (app, html) => {
       const chlog = foundry.applications.instances.get("pf1-changelog") ?? new pf1.applications.ChangeLog();
       chlog.render(true);
     },
-    "pf1-documentation": () => pf1.applications.helpBrowser.openUrl("Help/Home"),
+    "pf1-documentation": () => pf1.applications.helpBrowser.openUrl("Home"),
     "pf1-troubleshooter": () => pf1.applications.Troubleshooter.open(),
   });
 
