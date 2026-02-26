@@ -2,7 +2,15 @@
   <h2>{{localize "PF1.LevelUp.Health.Label"}}</h2>
 
   <ul class="choices">
-    {{#if isMythic}}
+    {{#if noHDGain}}
+    <li class="choice">
+      <label>
+        <input type="radio" name="health.type" value="static" checked>
+        <h3>{{localize "PF1.None"}}<span class="value"><span class="delta">{{localize "PF1.NonApplicable"}}</span></span></h3>
+        <p>{{localize "PF1.LevelUp.NoHDGain"}}</p>
+      </label>
+    </li>
+    {{else if isMythic}}
     <li class="choice">
       <label>
         <input type="radio" name="health.type" value="static" checked>

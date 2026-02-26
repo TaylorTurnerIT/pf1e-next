@@ -537,6 +537,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
       labels: {},
       icons: this.constructor.ICONS,
       ready: this.isReady,
+      noHDGain: this.levelUp.level.hd.delta === 0,
     };
 
     return context;
@@ -772,6 +773,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
    */
   _getDefaultHealthOption() {
     if (this.levelUp.isMythic) return "static";
+    if (this.levelUp.level.hd.delta === 0) return "none";
     if (this.levelUp.health.auto) return "auto";
     if (this.levelUp.health.maximized.left > 0) return "max";
     return "roll";
@@ -1027,7 +1029,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   _initFCBChoices() {
     const cfg = this.levelUp;
 
-    cfg.fcb.available = this.isFavouredClass();
+    cfg.fcb.available = this.levelUp.level.hd.delta > 0 ? this.isFavouredClass() : false;
     cfg.fcb.unavailable = !cfg.fcb.available;
 
     if (!cfg.fcb.available) return;
@@ -1052,6 +1054,8 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     this.levelUp.health.type = this._getDefaultHealthOption();
 
     if (this.levelUp.isMythic) return;
+
+    if (this.config.level.hd.delta === 0) return;
 
     // Maximize auto health, too.
     if (this.levelUp.health.maximized > 0) {
@@ -1159,6 +1163,8 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
         return this._spoofHealthRoll(roll, this.levelUp.health.delta);
       case "manual":
         return this._spoofHealthRoll(roll, this.levelUp.health.manual);
+      case "none":
+        return null;
       default:
         return roll;
     }
@@ -1188,6 +1194,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
         new: newLevel,
       },
       newFeatures: this.levelUp.associations,
+      noHDGain: this.levelUp.level.hd.delta === 0,
       hp: {},
     };
 
@@ -1205,11 +1212,13 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     cardData.hp = {
       label: labels[cfg.health.type],
       roll,
-      add: roll.toAnchor({ classes: ["inline-dsn-hidden"] }).outerHTML,
+      add: roll?.toAnchor({ classes: ["inline-dsn-hidden"] }).outerHTML,
     };
 
-    const hpValue = roll.total || 0;
-    updateData.hp = (itemData.hp || 0) + hpValue;
+    if (roll) {
+      const hpValue = roll.total || 0;
+      updateData.hp = (itemData.hp || 0) + hpValue;
+    }
 
     // Apply FCB
     if (itemData.fc?.[cfg.fcb.choice]) {

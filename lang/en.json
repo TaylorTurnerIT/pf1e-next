@@ -105,6 +105,7 @@
       "Add": "Add {class}",
       "Increase": "Level up {class}",
       "Action": "Level Up",
+      "NoHDGain": "No hitdice gained.",
       "NewLevel": "New Level",
       "NewTier": "New Tier",
       "SkipHint": "Add class level as is, ignoring choices in this dialog. Class associations and other basic improvements (such as BAB) are still added.",

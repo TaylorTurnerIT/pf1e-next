@@ -24,7 +24,11 @@
   <div class="part">
     <h2>{{localize "PF1.LevelUp.Chat.Health.Header"}}</h2>
 
+    {{#if hp.roll}}
     <span>{{{localize hp.label add=hp.add}}}</span>
+    {{else}}
+    <span>{{localize "PF1.LevelUp.NoHDGain"}}</span>
+    {{/if}}
   </div>
   {{/if}}
 
