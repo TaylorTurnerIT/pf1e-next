@@ -1,3 +1,16 @@
+const CACHE = {
+  /**
+   * Bonus type prioritization map
+   *
+   * @type {Record<string,number>}
+   */
+  get TYPE_ORDER() {
+    const value = Object.fromEntries(Object.keys(pf1.config.bonusTypes).map((v, i) => [v, i]));
+    Object.defineProperty(this, "TYPE_ORDER", { value, writable: false, configurable: false });
+    return value;
+  },
+};
+
 /**
  * @param {pf1.documents.actor.ActorPF} actor - Actor to apply changes to
  * @param {object} [options] - Additional options
@@ -5,25 +18,45 @@
  */
 export const applyChanges = (actor, { simple = false } = {}) => {
   /** @type {ItemChange[]} */
-  const changes = actor.changes.filter((change) => !!pf1.config.buffTargets[change.target]?.simple === simple);
+  const changes = actor.changes.filter(
+    (change) => change.target?.length && !!pf1.config.buffTargets[change.target]?.simple === simple
+  );
 
-  const { targets, types } = getSortChangePriority(actor);
+  const targets = getSortChangePriority(actor);
+  const targetOrder = Object.fromEntries(targets.map((t, i) => [t, i]));
+  const typeOrder = CACHE.TYPE_ORDER;
+
+  /**
+   * TODO: Improve ordering logic
+   * Currently priority overrides all other considerations, making priority become its own separate processing queue
+   * Any alteration of this can however completely break how users use changes.
+   *
+   * @param {pf1.components.ItemChange} a
+   * @param {pf1.components.ItemChange} b
+   */
   const _sortChanges = (a, b) => {
-    const targetA = targets.indexOf(a.target);
-    const targetB = targets.indexOf(b.target);
-    const typeA = types.indexOf(a.type);
-    const typeB = types.indexOf(b.type);
-    const prioA = a.priority ?? 0;
-    const prioB = b.priority ?? 0;
+    const prio = b.priority - a.priority;
+    if (prio !== 0) return prio;
 
-    // TODO: Improve ordering logic
-    // Currently priority overrides all other considerations, making priority become its own separate processing queue
-    // Any alteration of this can however completely break how users use changes.
-    return prioB - prioA || targetA - targetB || typeA - typeB;
+    const targetA = targetOrder[a.target] ?? targetOrder[a.category];
+    const targetB = targetOrder[b.target] ?? targetOrder[b.category];
+    const tgt = targetA - targetB;
+    if (tgt !== 0) return tgt;
+
+    return typeOrder[a.type] - typeOrder[b.type];
   };
 
   // Organize changes by priority
   changes.sort((a, b) => _sortChanges(a, b));
+
+  if (import.meta.env.DEV) {
+    for (const c of changes) {
+      const tgt = targetOrder[c.target] ?? targetOrder[c.category];
+      if (typeof tgt !== "number") {
+        console.warn("Unordered target!", c.target, c.category, c);
+      }
+    }
+  }
 
   if (!simple) actor.refreshDerivedData();
 
@@ -64,10 +97,7 @@ const getSortChangePriority = (actor) => {
     .sort(([, { sort: aSort }], [, { sort: bSort }]) => aSort - bSort)
     .map(([target]) => target);
 
-  return {
-    targets,
-    types: Object.keys(pf1.config.bonusTypes),
-  };
+  return targets;
 };
 
 /**
@@ -652,7 +682,6 @@ export function getChangeFlat(actor, target, modifierType, value) {
 
       // Format: skill.mainID[.subskillID]
       let sklKey = parts.shift();
-
       let spread = true; // Affects subskills also?
       if (sklKey[0] === "~") {
         spread = false;

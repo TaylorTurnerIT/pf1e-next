@@ -1,0 +1,5 @@
+{
+  "message": "Certain changes could be processed in invalid order, causing unexpected results such as ACP in skills when you have no ACP.",
+  "type": "Bug Fixes",
+  "issue": "4805"
+}

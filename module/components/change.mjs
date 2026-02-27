@@ -14,6 +14,8 @@ import { FormulaField } from "@datafields/formula-field.mjs";
  * @hideconstructor
  */
 export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeModel)) {
+  category = this.category;
+
   /**
    * Metadata mimicking Foundry documents
    *
@@ -167,6 +169,8 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     this.priority ??= 0;
     this.operator ||= "add";
     this.flavor ||= this.document?.name.replaceAll(/\[|\]/g, "") || this.type;
+
+    this.category = this.target?.split(".").shift();
   }
 
   /**

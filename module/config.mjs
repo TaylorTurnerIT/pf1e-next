@@ -1582,9 +1582,9 @@ export const shieldTypes = /** @type {const} */ ({
  * The types of bonus modifiers
  */
 export const bonusTypes = /** @type {const} */ ({
+  base: "PF1.ModifierType.base",
   untyped: "PF1.ModifierType.untyped",
   untypedPerm: "PF1.ModifierType.untypedPerm",
-  base: "PF1.ModifierType.base",
   enh: "PF1.ModifierType.enhancement",
   dodge: "PF1.ModifierType.dodge",
   haste: "PF1.ModifierType.haste",
@@ -3004,6 +3004,12 @@ export const buffTargets = /** @type {const} */ ({
   intPen: { label: "PF1.AbilityIntPen", category: "ability", sort: 53_000, untyped: true },
   wisPen: { label: "PF1.AbilityWisPen", category: "ability", sort: 54_000, untyped: true },
   chaPen: { label: "PF1.AbilityChaPen", category: "ability", sort: 55_000, untyped: true },
+  "~strDrain": { internal: true, sort: 56_100 },
+  "~dexDrain": { internal: true, sort: 56_200 },
+  "~conDrain": { internal: true, sort: 56_300 },
+  "~intDrain": { internal: true, sort: 56_400 },
+  "~wisDrain": { internal: true, sort: 56_500 },
+  "~chaDrain": { internal: true, sort: 56_600 },
   // Carrying
   carryStr: { label: "PF1.CarryStrength", category: "misc", sort: 60_000, filters: { ...baseActorFilters() } },
   carryMult: {
@@ -3062,6 +3068,7 @@ export const buffTargets = /** @type {const} */ ({
     filters: { ...baseActorFilters() },
     types: { ...baseTypeFilters() },
   },
+  skill: { internal: true, sort: 75_020 },
   // Ability skills
   strSkills: {
     label: "PF1.BuffTarStrSkills",
@@ -3327,6 +3334,7 @@ export const buffTargets = /** @type {const} */ ({
     deferred: true,
     types: { exclude: ["dodge", "deflection", "haste"] },
   },
+  vehicleSave: { internal: true, sort: 144_000 },
   // Misc
   cmb: { label: "PF1.CMB", category: "combatManeuver", sort: 150_000, types: { ...baseTypeFilters() } },
   cmd: { label: "PF1.CMD", category: "combatManeuver", sort: 151_000, types: { exclude: ["haste"] } },
@@ -3335,6 +3343,7 @@ export const buffTargets = /** @type {const} */ ({
   mhp: { label: "PF1.HitPoints", category: "health", sort: 170_000, untyped: true },
   wounds: { label: "PF1.Wounds", category: "health", sort: 180_000, filters: { ...baseActorFilters() }, untyped: true },
   vigor: { label: "PF1.Vigor", category: "health", sort: 181_000, filters: { ...baseActorFilters() }, untyped: true },
+  woundThreshold: { sort: 185_000, internal: true },
   spellResist: { label: "PF1.SpellResistance", category: "defense", sort: 190_000, types: { ...baseTypeFilters() } },
   bonusFeats: {
     label: "PF1.BuffTarBonusFeats",

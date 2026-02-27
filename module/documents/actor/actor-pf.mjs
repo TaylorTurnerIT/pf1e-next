@@ -1,5 +1,5 @@
 import { ActorBasePF } from "@actor/actor-base.mjs";
-import { applyChanges, getChangeFlat, getSourceInfo, getHighestChanges } from "@actor/utils/apply-changes.mjs";
+import { getChangeFlat, getSourceInfo, getHighestChanges } from "@actor/utils/apply-changes.mjs";
 import { RollPF } from "@dice/roll.mjs";
 import { VisionSharingSheet } from "@app/vision-sharing.mjs";
 import { Resource } from "@actor/components/resource.mjs";
@@ -153,7 +153,7 @@ export class ActorPF extends ActorBasePF {
       this.updateItemResources(item);
     }
 
-    applyChanges(this);
+    pf1.documents.actor.changes.applyChanges(this);
 
     const natReach = this.system.traits?.reach?.total;
     if (natReach !== undefined) {

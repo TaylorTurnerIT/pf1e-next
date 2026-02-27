@@ -187,6 +187,7 @@ export function getBuffTargetDictionary(type = "buffs", { actor, item } = {}) {
 
   for (const [key, { label, category, icon, ...options }] of Object.entries(buffTargets)) {
     if (key.startsWith("~")) continue;
+    if (options.internal === true) continue;
 
     if (!categoryMap[category]) {
       categoryMap[category] = {
