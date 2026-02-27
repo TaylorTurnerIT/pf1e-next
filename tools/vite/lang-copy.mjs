@@ -9,39 +9,43 @@ import { removePrefix } from "../foundry-config.mjs";
 
 import { readdir, debounce, copyFile } from "../lib.mjs";
 
-let logger,
-  /** @type {import ("vite").ViteDevServer | undefined} */
-  server;
-
-const PUBLIC_DIR = "public/lang",
-  OUT_DIR = "dist/lang";
-
-/**
- * Communicate to server the need to hot-reload file(s)
- *
- * @param language
- * @param {string} file
- * @param content
- */
-function hotReload(language, file, content) {
-  server?.ws.send({
-    type: "custom",
-    event: "hotReload:pf1:language",
-    data: { language, file, content },
-  });
-}
-
 /**
  * A plugin that watches the `publicDir` for changes to `.hbs` files, triggering a hot reload within Foundry
  *
  * @returns {import("vite").Plugin}
  */
 export default function langCopy() {
+  let logger,
+    /** @type {import ("vite").ViteDevServer | undefined} */
+    server;
+
+  const PUBLIC_DIR = "public/lang",
+    OUT_DIR = "dist/lang";
+
+  /** @type {import ("vite").ResolvedConfig} */
+  let config;
+
+  /**
+   * Communicate to server the need to hot-reload file(s)
+   *
+   * @param language
+   * @param {string} file
+   * @param content
+   */
+  function hotReload(language, file, content) {
+    server?.ws.send({
+      type: "custom",
+      event: "hotReload:pf1:language",
+      data: { language, file, content },
+    });
+  }
+
   return {
     name: "language-copy",
 
-    configResolved(config) {
-      logger = new ViteLoggerPF(config.logger);
+    configResolved(resolvedConfig) {
+      logger = new ViteLoggerPF(resolvedConfig.logger);
+      config = resolvedConfig;
     },
 
     configureServer(resolvedServer) {
@@ -51,6 +55,7 @@ export default function langCopy() {
     async handleHotUpdate(ctx) {
       if (!ctx.file.endsWith(".json")) return;
       if (!ctx.file.includes("/lang/")) return;
+      if (ctx.file.includes(config.publicDir)) return;
 
       // Add to HBS hot reload queue
       const file = ctx.file.split("/lang/").pop();

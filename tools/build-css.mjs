@@ -1,21 +1,34 @@
 import fsp from "node:fs/promises";
-import { bundleAsync } from "lightningcss";
+import { bundle } from "lightningcss";
+import { makeRetryFsFn } from "./lib.mjs";
 
-const INPUT = "css/pf1.css";
-const OUTPUT = "dist/pf1.css";
-const OUTPUT_DEV = "public/pf1.css";
+const FILE = "pf1.css";
+
+const INPUT = `css/${FILE}`;
+const OUTPUT = `dist/${FILE}`;
+const OUTPUT_DEV = `public/${FILE}`;
+
+// Data needed to link the CSS
+const LINK_CSS = `\n/*# sourceMappingURL=${FILE}.map */`;
 
 console.log(`Writing ${OUTPUT}`);
 
-const { code, map } = await bundleAsync({
+// FIXME: bundleAsync() randomly crashes
+const { code, map } = bundle({
   filename: INPUT,
   minify: true,
   sourceMap: true,
   analyzeDependencies: false,
 });
 
-const p0 = fsp.writeFile(OUTPUT, code);
-const p1 = fsp.writeFile(`${OUTPUT}.map`, map);
-const p2 = fsp.writeFile(OUTPUT_DEV, code);
-const p3 = fsp.writeFile(`${OUTPUT_DEV}.map`, map);
-await Promise.all([p0, p1, p2, p3]);
+let css = new TextDecoder().decode(code);
+css += LINK_CSS;
+
+const writeFile = makeRetryFsFn(fsp.writeFile);
+
+await Promise.all([
+  writeFile(OUTPUT, css),
+  writeFile(`${OUTPUT}.map`, map),
+  writeFile(OUTPUT_DEV, css),
+  writeFile(`${OUTPUT_DEV}.map`, map),
+]);

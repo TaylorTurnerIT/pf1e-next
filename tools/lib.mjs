@@ -119,41 +119,43 @@ export async function copyFile(origin, basePath, { logger, outDir, cc } = {}) {
   const distributionFile = normalizePath(path.join(outDir, basePath));
   logger.info(`Syncing ${basePath} to /${outDir}`);
 
+  const copy = makeRetryFsFn(fsp.copyFile, logger);
+
   try {
-    await retryCopy(origin, distributionFile);
-    //logger.info(`Synced ${basePath} to /${outDir}`);
-  } catch {
+    await copy(origin, distributionFile);
+  } catch (err) {
     logger.error(`Failed to sync ${basePath} to /${outDir}`);
+    console.error(err);
   }
 
   if (cc) {
     const ccFile = normalizePath(path.join(cc, basePath));
     try {
-      logger.info(`CC ${basePath} to /${cc}`);
-      await retryCopy(origin, ccFile);
-    } catch {
+      //logger.info(`CC ${basePath} to /${cc}`);
+      await copy(origin, ccFile);
+    } catch (err) {
       logger.error(`Failed to CC ${basePath} to /${cc}`);
+      console.error(err);
     }
   }
 }
 
-async function retryCopy(source, target, logger = console) {
-  for (let retry = 0; ; retry++) {
-    try {
-      await fsp.copyFile(source, target);
-      break;
-    } catch (error) {
-      // File removed. Possibly branch swapping
-      if (error.code === "ENOENT") {
-        logger.warn(`File vanished: ${origin}`);
-        return;
+export function makeRetryFsFn(fn, logger = console) {
+  return async (...args) => {
+    for (let retry = 0; ; retry++) {
+      try {
+        await fn(...args);
+        break;
+      } catch (error) {
+        // File removed. Possibly branch swapping
+        if (error.code === "ENOENT") throw error;
+        // Problems doing file operations
+        if (!["EBUSY", "EPERM"].includes(error.code) || retry >= 3) throw error;
+        logger.warn("Storage device busy, writing delayed...");
+        await sleep(200);
       }
-      // Problems doing file operations
-      if (error.code !== "EBUSY" || retry >= 3) throw error;
-      logger.info("Storage device busy, writing delayed...");
-      await sleep(200);
     }
-  }
+  };
 }
 
 /**

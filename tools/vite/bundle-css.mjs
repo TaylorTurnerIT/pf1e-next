@@ -1,20 +1,23 @@
-import path from "node:path/posix";
 import fsp from "node:fs/promises";
-import { normalizePath } from "vite";
 import { ViteLoggerPF } from "../vite-logger.mjs";
-import { debounceAsync } from "../lib.mjs";
-import { bundleAsync } from "lightningcss";
+import { debounceAsync, makeRetryFsFn } from "../lib.mjs";
+import { bundle } from "lightningcss";
 
-const IN_FILE = "css/pf1.css";
-const DEV_OUT = "public/pf1.css";
-const BUILD_OUT = "dist/pf1.css";
+const FILE = "pf1.css";
+
+const IN_FILE = `css/${FILE}`;
+const DEV_OUT = `public/${FILE}`;
+const BUILD_OUT = `dist/${FILE}`;
+
+// Data needed to link the CSS
+const LINK_CSS = `\n/*# sourceMappingURL=${FILE}.map */`;
+
+const writeFile = makeRetryFsFn(fsp.writeFile);
 
 /** @type {ViteLoggerPF} */
 let logger,
   /** @type {import ("vite").ViteDevServer | undefined} */
   server;
-
-let publicDir;
 
 function hotReload(code) {
   if (!server) return;
@@ -46,21 +49,27 @@ let DEV_MODE = false;
 async function rebuildCSS(devMode = true) {
   if (!logger) return;
 
+  const writeFile = makeRetryFsFn(fsp.writeFile, logger);
+
   try {
-    const { code, map } = await bundleAsync({
+    // FIXME: bundleAsync() randomly crashes
+    const { code, map } = bundle({
       filename: IN_FILE,
       minify: true,
       sourceMap: true,
       analyzeDependencies: false,
     });
 
-    if (!logger) return;
+    const codeCopy = Buffer.from(code);
+    const mapCopy = Buffer.from(map);
+
+    let css = new TextDecoder().decode(codeCopy);
+    css += LINK_CSS;
+
     const OUT_FILE = DEV_MODE ? DEV_OUT : BUILD_OUT;
     logger.info(`Writing ${OUT_FILE}`);
 
-    const p0 = fsp.writeFile(OUT_FILE, code);
-    const p1 = fsp.writeFile(`${OUT_FILE}.map`, map);
-    await Promise.all([p0, p1]);
+    await Promise.all([writeFile(OUT_FILE, css), writeFile(`${OUT_FILE}.map`, mapCopy)]);
 
     if (devMode) hotReload(code);
   } catch (err) {
@@ -76,16 +85,17 @@ const delayedCSSRebuild = debounceAsync(rebuildCSS, 200);
  * @returns {import("vite").Plugin}
  */
 export default function buildCSSFiles() {
+  let config;
+
   return {
     name: "pf1-build-css",
 
-    configResolved(config) {
-      logger ??= new ViteLoggerPF(config.logger);
-      publicDir = config.publicDir;
+    configResolved(resolvedConfig) {
+      logger = new ViteLoggerPF(resolvedConfig.logger);
+      config = resolvedConfig;
     },
 
     configureServer(resolvedServer) {
-      logger.info("configuring server");
       server = resolvedServer;
 
       DEV_MODE = true;
@@ -98,7 +108,7 @@ export default function buildCSSFiles() {
     handleHotUpdate(ctx) {
       if (!ctx.file.endsWith(".css")) return;
       if (!ctx.file.includes("/css/")) return;
-      if (ctx.file.startsWith(publicDir)) return;
+      if (ctx.file.startsWith(config.publicDir)) return;
 
       delayedCSSRebuild();
     },

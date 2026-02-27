@@ -7,13 +7,15 @@ import path from "node:path/posix";
 import { normalizePath } from "vite";
 import { ViteLoggerPF } from "./vite-logger.mjs";
 
-import { readdir } from "./lib.mjs";
+import { readdir, makeRetryFsFn } from "./lib.mjs";
 
 const IMAGE_FILES = [".jpg", ".webp"];
 const BASE_PATH = "help/en/";
 const OUT_PATH = "public/help.json";
 
 const logger = new ViteLoggerPF(console);
+
+const writeFile = makeRetryFsFn(fsp.writeFile);
 
 async function buildHelp() {
   readdir("help/en/", { recursive: true });
@@ -40,7 +42,7 @@ async function buildHelp() {
   }
 
   logger.info(`Writing ${OUT_PATH}`);
-  await fsp.writeFile(OUT_PATH, JSON.stringify(result, undefined, 2));
+  await writeFile(OUT_PATH, JSON.stringify(result, undefined, 2));
 }
 
 await buildHelp();
