@@ -563,7 +563,6 @@ Hooks.once("i18nInit", function pf1i18nInit() {
 
   // Config (sub-)objects to be sorted
   const toSort = new Set([
-    "bonusTypes",
     "skills",
     "traitTypes",
     "racialTraitCategories",
