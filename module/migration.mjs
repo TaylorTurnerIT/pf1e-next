@@ -1277,19 +1277,16 @@ export async function migrateItemData(itemData, actor = null, { item, _depth = 0
 
   // Migrate actions
   if (!foundry.utils.isEmpty(itemData.system.actions)) {
-    const state = { itemData, item, updated: false };
+    const state = { itemData, item };
 
     const actionUpdates = {};
     for (const [actionId, actionData] of Object.entries(itemData.system.actions)) {
       const newData = migrateActionData(actionData, state);
-      pf1.components.Action.pruneData(newData);
       if (actionData._id !== actionId) newData._id = actionId; // Fix ID drift. Shouldn't be needed, but just in case.
       actionUpdates[actionId] = newData;
     }
 
-    if (state.updated) {
-      systemUpdate.actions = actionUpdates;
-    }
+    systemUpdate.actions = actionUpdates;
   }
 
   // Record migrated version
@@ -1440,13 +1437,13 @@ export async function migrateContainer(itemData, { updateData, systemUpdate, ite
 // Added with PF1 v10
 function _migrateActionLimitedUses(action, itemData, options) {
   // Only physical items can be single use
-  const isPhysical = foundry.utils.isSubclass(CONFIG.Item.dataModels[itemData.type], pf1.models.item.PhysicalItemModel);
+  const model = CONFIG.Item.dataModels[itemData.type];
+  const isPhysical = model?.metadata?.isPhysical ?? false;
 
   if (!isPhysical) {
     if (action.uses?.self?.per === "single") {
       action.uses.self.per = "charges";
       action.uses.self.maxFormula = "1";
-      options.updated = true;
     }
   }
 }
@@ -1871,10 +1868,6 @@ function _migrateActionDuration(action, itemData, options) {
         action.duration.units = "seeText";
         break;
     }
-
-    if (action.duration.units !== "spec") {
-      options.updated = true;
-    }
   }
 }
 
@@ -1887,7 +1880,6 @@ function _migrateActionMaterials(action, itemData, options) {
     if (addons.some((ma) => !!materialChanges[ma])) {
       action.material.addon = action.material.addon.map((ma) => materialChanges[ma] || ma);
       addons = action.material.addon; // Ensure following code gets updated addons
-      options.updated = true;
     }
 
     // Convert Throneglass into non-addon material
@@ -1897,7 +1889,6 @@ function _migrateActionMaterials(action, itemData, options) {
       action.material.addon = action.material.addon.filter((ma) => ma !== tg);
       action.material.normal ??= {};
       action.material.normal.value ||= tg;
-      options.updated = true;
     }
   }
 
@@ -1906,7 +1897,6 @@ function _migrateActionMaterials(action, itemData, options) {
   if (newMat) {
     action.material.normal ??= {};
     action.material.normal.value = newMat;
-    options.updated = true;
   }
 }
 
@@ -1936,11 +1926,9 @@ function _migrateActionExtraAttacks(action, itemData, options) {
       } else {
         delete action.extraAttacks.manual;
       }
-      options.updated = true;
     } else {
       if (action.extraAttacks.formula?.count?.length || action.extraAttacks.manual?.length) {
         action.extraAttacks.type = "custom";
-        options.updated = true;
       }
     }
   }
