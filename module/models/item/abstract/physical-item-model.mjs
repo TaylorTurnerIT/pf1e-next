@@ -54,6 +54,7 @@ export class PhysicalItemModel extends ActionItemModel {
       // Magical, supernatural & technological qualities
       timeworn: new fields.BooleanField({ ...optional }),
       artifact: new fields.BooleanField({ ...optional }),
+      technology: new fields.BooleanField({ ...optional }),
       cursed: new fields.BooleanField({ ...optional }),
       identified: new fields.BooleanField({ ...optional }),
       unidentified: new fields.SchemaField(
@@ -321,6 +322,7 @@ export class PhysicalItemModel extends ActionItemModel {
 
     if (!source.artifact) delete source.artifact;
     if (!source.timeworn) delete source.timeworn;
+    if (!source.technology) delete source.technology;
     if (!source.cursed) delete source.cursed;
     if (!source.broken) delete source.broken;
 
@@ -376,6 +378,7 @@ export class PhysicalItemModel extends ActionItemModel {
 
     this.timeworn ??= false;
     this.artifact ??= false;
+    this.technology ??= false;
     this.cursed ??= false;
     this.identified ??= true;
 

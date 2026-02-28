@@ -150,13 +150,17 @@
           <input type="checkbox" name="system.proficient" {{checked system.proficient}}> {{localize "PF1.Proficient"}}
         </label>
 
-        <label class="checkbox timeworn">
-          <input type="checkbox" name="system.timeworn" {{checked system.timeworn}}> {{localize "PF1.Timeworn"}}
-        </label>
-
         <label class="checkbox artifact">
           <input type="checkbox" name="system.artifact" {{checked system.artifact}}> {{localize "PF1.Artifact"}}
         </label>
+        <label class="checkbox technology">
+          <input type="checkbox" name="system.technology" {{checked system.technology}}> {{localize "PF1.Technology"}}
+        </label>
+        {{#if system.technology}}
+        <label class="checkbox timeworn">
+          <input type="checkbox" name="system.timeworn" {{checked system.timeworn}}> {{localize "PF1.Timeworn"}}
+        </label>
+        {{/if}}
         {{/unless}}
       </div>
 

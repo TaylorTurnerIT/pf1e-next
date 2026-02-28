@@ -204,9 +204,14 @@
           <input type="checkbox" name="system.artifact" {{checked system.artifact}}> {{localize "PF1.Artifact"}}
         </label>
         {{/if}}
+        <label class="checkbox technology">
+          <input type="checkbox" name="system.technology" {{checked system.technology}}> {{localize "PF1.Technology"}}
+        </label>
+        {{#if (and @root.showIdentified system.technology)}}
         <label class="checkbox timeworn">
           <input type="checkbox" name="system.timeworn" {{checked system.timeworn}}> {{localize "PF1.Timeworn"}}
         </label>
+        {{/if}}
         <label class="checkbox nonlethal">
           <input type="checkbox" name="system.nonlethal" {{checked system.nonlethal}}> {{localize "PF1.Nonlethal"}}
         </label>

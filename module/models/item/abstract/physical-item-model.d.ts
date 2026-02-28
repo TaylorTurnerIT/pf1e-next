@@ -48,6 +48,10 @@ declare module "./physical-item-model.mjs" {
     /**
      * @defaultValue `false`
      */
+    technology: boolean;
+    /**
+     * @defaultValue `false`
+     */
     cursed: boolean;
     /**
      * @defaultValue `true`
