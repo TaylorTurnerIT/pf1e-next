@@ -90,7 +90,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     const { fields } = foundry.data;
     const blankToNull = { nullable: true, blank: false };
     const optional = { required: false, initial: undefined };
-    const optionalString = { ...optional, blank: false };
+    const optionalString = { ...optional, blank: true };
 
     return {
       ...super.defineSchema({ name: () => game.i18n.localize("PF1.Action") }),
@@ -133,7 +133,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
             {
               value: new fields.NumberField({ ...optional, integer: true, min: 0, nullable: false }),
               maxFormula: new FormulaField(),
-              per: new fields.StringField({ ...optionalString, blank: true }),
+              per: new fields.StringField({ ...optionalString }),
             },
             { ...optional }
           ),
