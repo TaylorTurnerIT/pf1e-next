@@ -21,8 +21,8 @@ const { code, map } = bundle({
   analyzeDependencies: false,
 });
 
-let css = new TextDecoder().decode(code);
-css += LINK_CSS;
+const css = new TextDecoder().decode(code);
+//css += LINK_CSS; // BUG: https://github.com/parcel-bundler/lightningcss/issues/1167
 
 const writeFile = makeRetryFsFn(fsp.writeFile);
 

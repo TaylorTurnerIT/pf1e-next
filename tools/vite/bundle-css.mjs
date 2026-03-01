@@ -63,8 +63,8 @@ async function rebuildCSS(devMode = true) {
     const codeCopy = Buffer.from(code);
     const mapCopy = Buffer.from(map);
 
-    let css = new TextDecoder().decode(codeCopy);
-    css += LINK_CSS;
+    const css = new TextDecoder().decode(codeCopy);
+    //css += LINK_CSS; // BUG: https://github.com/parcel-bundler/lightningcss/issues/1167
 
     const OUT_FILE = DEV_MODE ? DEV_OUT : BUILD_OUT;
     logger.info(`Writing ${OUT_FILE}`);
