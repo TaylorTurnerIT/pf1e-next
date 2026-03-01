@@ -119,7 +119,7 @@ export class ItemContainerPF extends ItemPhysicalPF {
 
       const item = this.items.get(changes._id);
 
-      let diff = {};
+      let diff;
       try {
         diff = item.updateSource(changes, { dryRun: true, fallback: false });
       } catch (err) {

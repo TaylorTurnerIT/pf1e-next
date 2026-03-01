@@ -117,7 +117,7 @@ export class ItemConditional extends ReplaceableSourceMixin(CompactingMixin(Prep
     // HACK: this causes modifier datamodels to be re-initialized
     // It would be better for the system if we didn't make this persistent reference guarantee
     for (const mod of this.modifiers) {
-      let modifier = null;
+      let modifier;
       if (prior && prior.has(mod.id)) {
         modifier = prior.get(mod.id);
         if (mod !== modifier) modifier.replaceSource(mod._source);

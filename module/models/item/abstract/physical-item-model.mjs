@@ -594,7 +594,7 @@ export class PhysicalItemModel extends ActionItemModel {
     const remainingCharges = hasFiniteCharges ? (maximized ? maxChargesValue : this.charges) : 0;
 
     const getActualValue = (identified = true, maxCharges = false) => {
-      let value = 0;
+      let value;
       if (identified) value = this.price || 0;
       else value = this.unidentified?.price || 0;
 

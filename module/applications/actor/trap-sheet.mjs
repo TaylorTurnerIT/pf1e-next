@@ -181,11 +181,9 @@ export class TrapSheetPF extends ActorSheetPF {
       },
     };
 
-    let header, subHeader;
     const details = [];
     const paths = [];
     const sources = [];
-    let notes;
 
     const re = /^(?<id>[\w-]+)(?:\.(?<detail>.*))?$/.exec(fullId);
     const { id } = re?.groups ?? {};
@@ -201,12 +199,9 @@ export class TrapSheetPF extends ActorSheetPF {
         return super._getTooltipContext(fullId, context);
     }
 
-    context.header = header;
-    context.subHeader = subHeader;
     context.details = details;
     context.paths = paths;
     context.sources = sources;
-    context.notes = notes ?? [];
   }
 
   /**

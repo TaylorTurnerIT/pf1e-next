@@ -73,10 +73,12 @@ export class SpellbookManager extends HandlebarsApplicationMixin(DocumentSheetV2
     context.books = [];
     for (const bookId of bookIds) {
       const book = books[bookId];
+      /*
       let cls = book.class;
       if (cls === "_hd") cls = game.i18n.localize("PF1.HitDieShort");
       else if (cls in this.document.classes) cls = this.document.classes[cls].name;
       else cls = "???";
+      */
 
       context.books.push({
         ...book,

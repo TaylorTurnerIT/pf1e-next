@@ -51,6 +51,7 @@ export class SplitStack extends foundry.applications.api.DialogV2 {
       initial,
       keep: total - initial,
       max,
+      step,
     });
 
     const options = {

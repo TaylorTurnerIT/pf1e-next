@@ -796,7 +796,7 @@ export class ItemPF extends ItemBasePF {
       const id = c.id;
 
       /** @type {pf1.components.ItemChange} */
-      let change = null;
+      let change;
       if (prior.has(id)) {
         change = prior.get(id);
         change.replaceSource({ ...c._source });
@@ -833,7 +833,7 @@ export class ItemPF extends ItemBasePF {
       if (actionData instanceof pf1.components.Action) actionData = actionData._source;
 
       /** @type {pf1.components.Action} */
-      let action = null;
+      let action;
       if (prior && prior.has(actionData._id)) {
         action = prior.get(actionData._id);
         action.replaceSource(actionData);
@@ -870,7 +870,7 @@ export class ItemPF extends ItemBasePF {
     for (const s of Object.values(scriptCalls)) {
       const sid = s._id;
       /** @type {pf1.components.ItemScriptCall} */
-      let script = null;
+      let script;
       if (prior && prior.has(sid)) {
         script = prior.get(sid);
         const scriptData = { ...s };

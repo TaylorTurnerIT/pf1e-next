@@ -1106,7 +1106,7 @@ export class ActorPF extends ActorBasePF {
     atkData.activation.unchained.type = "attack";
 
     // deepClone to avoid dataModel taking ownership of the data
-    let actions = [];
+    let actions;
 
     // Any maneuver
     if (maneuver === true) {

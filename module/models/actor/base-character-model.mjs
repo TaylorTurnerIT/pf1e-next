@@ -2300,7 +2300,7 @@ export class BaseCharacterModel extends BaseActorModel {
       const hpPerHD = source.system.hd ?? 0;
       if (hpPerHD === 0) return;
 
-      let health = 0;
+      let health;
 
       // Mythic
       if (source.subType === "mythic") {

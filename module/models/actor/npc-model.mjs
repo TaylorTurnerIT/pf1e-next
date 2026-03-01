@@ -183,10 +183,8 @@ export class NPCModel extends BaseCharacterModel {
     this.details.cr.total = this.getCR();
 
     // Reset experience value
-    let newXP = 0;
     const crTotal = this.details.cr.total ?? 1;
-    newXP = pf1.utils.CR.getXP(crTotal);
-    this.details.xp.value = newXP;
+    this.details.xp.value = pf1.utils.CR.getXP(crTotal);
   }
 
   /** @inheritDoc */

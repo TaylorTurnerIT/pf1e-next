@@ -259,7 +259,7 @@ export class HauntModel extends BaseActorModel {
     this.details.cr.total = pf1.utils.CR.fromStep(cr);
 
     // Reset experience value
-    let newXP = 0;
+    let newXP;
     try {
       const crTotal = this.details.cr.total;
       newXP = pf1.utils.CR.getXP(crTotal);

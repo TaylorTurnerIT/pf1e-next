@@ -9,7 +9,7 @@
  * @returns {number} The resulting new value.
  */
 export const adjustNumberByStringCommand = (initialValue, cmdStr, maxValue, clearValue) => {
-  let result = initialValue;
+  let result;
   const re = cmdStr.match(/(?<abs>=)?(?<op>[+-]+)?(?<value>\d+)/);
   if (re) {
     const { op: operator, abs, value: rawValue } = re.groups;

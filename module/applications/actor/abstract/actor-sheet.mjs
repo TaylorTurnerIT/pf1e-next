@@ -2157,7 +2157,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
             let cls;
             // TODO: get proper spellbook roll data
             if (spellbook.class === "_hd") cls = { level: lazy.rollData.attributes?.hd?.total };
-            cls = lazy.rollData.classes?.[spellbook.class];
+            else cls = lazy.rollData.classes?.[spellbook.class];
             if (cls) paths.push({ path: "@class.level", value: cls.level });
 
             sources.push({

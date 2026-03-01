@@ -222,7 +222,6 @@ export class VehicleSheetPF extends ActorSheetPF {
       return notes.map((n) => n.text);
     };
 
-    let header, subHeader;
     const details = [];
     const paths = [];
     const sources = [];
@@ -376,8 +375,6 @@ export class VehicleSheetPF extends ActorSheetPF {
         return super._getTooltipContext(fullId, context);
     }
 
-    context.header = header;
-    context.subHeader = subHeader;
     context.details = details;
     context.paths = paths;
     context.sources = sources;

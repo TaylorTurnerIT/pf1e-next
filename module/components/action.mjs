@@ -1136,7 +1136,6 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    */
   getDC(rollData = null) {
     rollData ??= this.getRollData();
-    let result = 10;
 
     // Get conditional save DC bonus
     /** @type {number} */
@@ -1170,7 +1169,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       }
     } else {
       const dcFormula = this.save.dc?.toString() || "0";
-      result = RollPF.safeRollSync(dcFormula, rollData).total + dcBonus;
+      const result = RollPF.safeRollSync(dcFormula, rollData).total + dcBonus;
       return result;
     }
   }

@@ -109,7 +109,7 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
         const { attack, range } = options.dropData;
         let subType;
         if (attack === "cmb") subType = "attack.cmb";
-        if (range === "ranged") subType = "attack.ranged";
+        else if (range === "ranged") subType = "attack.ranged";
         else subType = "attack.melee";
         options.img ||= this.constructor.IMAGES[subType];
         break;

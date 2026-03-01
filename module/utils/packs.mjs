@@ -7,7 +7,7 @@
  *
  * @type {Record<string,string>}
  */
-export let classIdMap;
+export let classIdMap; // eslint-disable-line no-unassigned-vars
 
 /**
  * @deprecated

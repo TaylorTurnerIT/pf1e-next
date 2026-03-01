@@ -2824,7 +2824,6 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     }
     // Reset on invalid value
     else {
-      newValue = 0;
       // Trigger warning for bad value
       throw new Error("Invalid value");
     }

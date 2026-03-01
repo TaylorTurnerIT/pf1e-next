@@ -782,8 +782,6 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
    * @returns {boolean} - Does the reduction apply to this instance?
    */
   _isReducedBy(target, instance, reduction, dr) {
-    let match = false;
-
     // Base type mismatch
     if ((dr && !instance.isPhysical) || (!dr && !instance.isEnergy)) return false;
 
@@ -797,7 +795,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     }
 
     // Check actual types
-    match = reduction.typeIds.some((t) => types.has(t));
+    const match = reduction.typeIds.some((t) => types.has(t));
 
     // DR if not matching reduces (declares penetration)
     // ER if matching reduces (declares negation)

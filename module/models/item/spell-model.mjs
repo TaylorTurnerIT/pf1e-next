@@ -712,7 +712,6 @@ export class SpellModel extends ActionItemModel {
     { spellType = "arcane", cl, sl, unidentifiedName, uses, identified, item } = {}
   ) {
     if (origData instanceof Item) {
-      item ??= origData;
       origData = origData.toObject();
     }
 

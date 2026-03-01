@@ -551,16 +551,6 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
     rollData.ablMod = spellSlotAbilityMod;
 
     if (useAuto) {
-      let classLevel = Math.clamp(this.cl.autoSpellLevelTotal, 1, 20);
-
-      // Protect against invalid class level bricking actors
-      if (!Number.isSafeInteger(classLevel)) {
-        const msg = `Actor ${this.id} has invalid caster class level.`;
-        console.error(msg, classLevel);
-        ui.notifications?.error(msg, { console: false });
-        classLevel = Math.floor(classLevel);
-      }
-
       rollData.ablMod = spellSlotAbilityMod;
 
       const castsModAllLevelsFormula = this.castPerDayAllOffsetFormula || "0";
@@ -756,7 +746,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
       }
 
       // Finalize
-      let remaining = 0;
+      let remaining;
       // True prepared (not hybrid either)
       if (isPrepared && isPure) {
         remaining = levelData.value;

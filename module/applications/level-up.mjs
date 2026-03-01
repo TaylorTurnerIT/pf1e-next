@@ -807,7 +807,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     const { new: newHD, old: oldHD } = this.levelUp.level.hd;
     const { max: maxLimit, current: curMaxed } = this.levelUp.health.maximized;
 
-    let delta = 0;
+    let delta;
     if (this.levelUp.isMythic) {
       delta = this.item.system.hd;
     }
@@ -858,8 +858,6 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     cls.updateSource({ "system.level": level });
     tempActor.reset();
 
-    let rollData = {};
-
     const isMindless = tempActor.system.abilities?.int?.value === null;
 
     // Rank counting
@@ -885,7 +883,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     }
 
     if (tempActor.system.details?.bonusSkillRankFormula) {
-      rollData = tempActor.getRollData();
+      const rollData = tempActor.getRollData();
       const roll = Roll.defaultImplementation.safeRollSync(tempActor.system.details.bonusSkillRankFormula, rollData);
       if (roll.err) console.error(`An error occurred in the Bonus Skill Rank formula of actor ${tempActor.name}.`);
       advSkillRanks += roll.total || 0;
@@ -1317,7 +1315,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
 
     const updateData = { system: { level: this.levelUp.level.new } };
 
-    let cls = this.item;
+    const cls = this.item;
 
     // Old class
     if (cls.id && cls.actor === this.actor) {
@@ -1329,7 +1327,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     // New class item
     else {
       cls.updateSource(updateData);
-      cls = await Item.implementation.create(cls.toObject(), { parent: this.actor, renderSheet: true });
+      await Item.implementation.create(cls.toObject(), { parent: this.actor, renderSheet: true });
     }
 
     this.#resolvers.resolve(null);
