@@ -25,11 +25,11 @@ export default {
   create(context) {
     return {
       Program(_node) {
-        const source = context.getSourceCode().getText();
+        const source = context.sourceCode.getText();
         let match;
         // biome-ignore lint/suspicious/noAssignInExpressions: too complex otherwise
         while ((match = NONPRINTING_REGEX.exec(source)) !== null) {
-          const loc = context.getSourceCode().getLocFromIndex(match.index);
+          const loc = context.sourceCode.getLocFromIndex(match.index);
           context.report({
             loc,
             messageId: "unexpected",
