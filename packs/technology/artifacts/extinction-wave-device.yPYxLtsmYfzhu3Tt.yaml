@@ -38,6 +38,7 @@ system:
     - id: PZO9272
       pages: '60'
   subType: gear
+  technology: true
   weight:
     value: 1000
 type: loot

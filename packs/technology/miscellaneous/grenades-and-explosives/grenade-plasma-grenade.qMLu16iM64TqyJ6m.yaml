@@ -98,6 +98,7 @@ system:
     - id: PZO9272
       pages: '46'
   subType: misc
+  technology: true
   unidentified:
     name: Cylindrical device
   uses:

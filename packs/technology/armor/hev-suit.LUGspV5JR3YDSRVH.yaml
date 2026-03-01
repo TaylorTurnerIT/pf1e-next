@@ -55,6 +55,7 @@ system:
       pages: '30'
   spellFailure: 40
   subType: armor
+  technology: true
   uses:
     maxFormula: '25'
     per: charges

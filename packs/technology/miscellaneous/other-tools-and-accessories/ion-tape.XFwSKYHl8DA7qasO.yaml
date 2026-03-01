@@ -46,6 +46,7 @@ system:
     - id: PZO9272
       pages: '48'
   subType: misc
+  technology: true
   uses:
     per: single
   weight:

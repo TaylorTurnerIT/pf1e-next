@@ -84,6 +84,7 @@ system:
       pages: '30'
   spellFailure: 10
   subType: other
+  technology: true
   uses:
     maxFormula: '20'
     per: charges

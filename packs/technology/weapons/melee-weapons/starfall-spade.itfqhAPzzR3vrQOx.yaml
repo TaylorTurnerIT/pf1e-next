@@ -104,6 +104,7 @@ system:
     - id: PZO9089
       pages: '63'
   subType: martial
+  technology: true
   uses:
     maxFormula: '10'
     per: charges

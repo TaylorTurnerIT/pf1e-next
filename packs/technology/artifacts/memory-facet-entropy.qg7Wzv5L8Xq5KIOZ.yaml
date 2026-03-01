@@ -47,6 +47,7 @@ system:
     - id: PZO9089
       pages: '63'
   subType: other
+  technology: true
   uses:
     maxFormula: '3'
     per: day

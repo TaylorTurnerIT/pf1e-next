@@ -48,6 +48,7 @@ system:
     - id: PZO9089
       pages: '62'
   subType: pharmaceutical
+  technology: true
   uses:
     per: single
 type: consumable

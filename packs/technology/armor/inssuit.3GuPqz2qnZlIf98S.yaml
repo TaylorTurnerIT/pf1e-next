@@ -45,6 +45,7 @@ system:
       pages: '30'
   spellFailure: 15
   subType: armor
+  technology: true
   uses:
     per: charges
   weight:

@@ -76,6 +76,7 @@ system:
     - id: PZO9272
       pages: '45'
   subType: other
+  technology: true
   uses:
     maxFormula: '40'
     per: charges

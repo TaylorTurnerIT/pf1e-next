@@ -127,6 +127,7 @@ system:
     - id: PZO9272
       pages: '21'
   subType: heavy
+  technology: true
   uses:
     cost: '2'
     maxFormula: '20'

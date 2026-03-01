@@ -64,6 +64,7 @@ system:
     - id: PZO9088
       pages: '72'
   subType: gear
+  technology: true
   uses:
     maxFormula: '10'
     per: charges

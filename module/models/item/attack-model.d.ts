@@ -20,6 +20,7 @@ declare module "./attack-model.mjs" {
     enh: number | null;
     held: keyof typeof pf1.config.abilityDamageHeldMultipliers;
     broken: boolean;
+    technology: boolean;
     baseTypes: Set<string>;
     weaponGroups: Set<WeaponGroup>;
     properties: Record<WeaponProperty, boolean>;

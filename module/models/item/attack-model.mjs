@@ -39,6 +39,7 @@ export class AttackModel extends ActionItemModel {
       enh: new fields.NumberField({ integer: true, nullable: true, min: 0, ...optional }),
       held: new fields.StringField({ ...optional }),
       broken: new fields.BooleanField({ ...optional }),
+      technology: new fields.BooleanField({ ...optional }),
       baseTypes: new fields.SetField(new fields.StringField({ blank: false }), { ...optional }),
       weaponGroups: new fields.SetField(new fields.StringField({ blank: false }), { ...optional }),
       properties: new fields.TypeDataField(new fields.BooleanField(), { ...optional }),
@@ -62,6 +63,7 @@ export class AttackModel extends ActionItemModel {
     if (source.masterwork === false) delete source.masterwork;
     if (!source.enh) delete source.enh;
     if (source.held === "1h") delete source.held;
+    if (source.technology === false) delete source.technology;
 
     if (source.weapon) {
       if (!source.weapon.category) delete source.weapon.category;
@@ -123,6 +125,7 @@ export class AttackModel extends ActionItemModel {
     this.held ??= "1h";
     this.masterwork ??= false;
     this.enh ??= null;
+    this.technology ??= false;
 
     this.subType ||= "misc";
 
@@ -223,6 +226,7 @@ export class AttackModel extends ActionItemModel {
         proficient: srcData.proficient,
         enh: srcData.enh,
         broken: item.system.isBroken,
+        technology: srcData.technology,
         timeworn: srcData.timeworn,
         cursed: srcData.cursed,
         artifact: srcData.artifact,

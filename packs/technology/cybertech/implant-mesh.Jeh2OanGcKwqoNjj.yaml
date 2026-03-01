@@ -36,4 +36,5 @@ system:
     - id: PZO9089
       pages: '63'
   subType: cybertech
+  technology: true
 type: implant

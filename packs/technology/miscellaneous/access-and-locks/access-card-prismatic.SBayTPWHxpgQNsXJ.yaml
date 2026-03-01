@@ -36,4 +36,5 @@ system:
     - id: PZO9272
       pages: '39'
   subType: gear
+  technology: true
 type: loot

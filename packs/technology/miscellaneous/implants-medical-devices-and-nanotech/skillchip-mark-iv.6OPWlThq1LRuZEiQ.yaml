@@ -36,4 +36,5 @@ system:
     - id: PZO9272
       pages: '52'
   subType: other
+  technology: true
 type: equipment

@@ -62,6 +62,7 @@ system:
     - id: PZO90100
       pages: '105'
   subType: exotic
+  technology: true
   uses:
     maxFormula: '10'
     per: charges

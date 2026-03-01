@@ -44,6 +44,7 @@ system:
     - id: PZO9272
       pages: '48'
   subType: gear
+  technology: true
   uses:
     cost: '0'
     maxFormula: '20'

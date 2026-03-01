@@ -24,6 +24,7 @@ system:
     - id: PZO9272
       pages: '39'
   subType: tradeGoods
+  technology: true
   unidentified:
     name: Silverdisk
   weight:

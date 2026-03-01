@@ -52,6 +52,7 @@ system:
     - id: PZO9272
       pages: '37'
   subType: cybertech
+  technology: true
   weight:
     value: 6
 type: implant
