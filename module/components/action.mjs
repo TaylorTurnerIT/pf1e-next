@@ -133,7 +133,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
             {
               value: new fields.NumberField({ ...optional, integer: true, min: 0, nullable: false }),
               maxFormula: new FormulaField(),
-              per: new fields.StringField({ ...optionalString }),
+              per: new fields.StringField({ ...optionalString, blank: true }),
             },
             { ...optional }
           ),
