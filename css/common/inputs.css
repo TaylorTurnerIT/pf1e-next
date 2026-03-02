@@ -91,7 +91,6 @@
   }
 
   select:disabled {
-    background-color: var(--input-background-color);
     appearance: none;
     padding: 0 0.5rem;
   }
@@ -107,21 +106,6 @@
     background: var(--input-background-color);
     &::placeholder {
       color: var(--color-text-subtle);
-    }
-  }
-
-  /* <select> is always read-only (in chrome?), so the following is separate from above */
-  :is(
-    input[type="text"],
-    input[type="number"],
-    input[type="password"],
-    input[type="date"],
-    input[type="time"],
-    input[type="search"],
-    textarea
-  ) {
-    &:read-only {
-      --input-background-color: var(--pf1-v2-background-fade-15);
     }
   }
 
@@ -160,6 +144,10 @@
 
       &:hover {
         --input-box-shadow: 0 0 8px red;
+      }
+
+      &:disabled {
+        background-color: var(--input-background-color);
       }
     }
   }
