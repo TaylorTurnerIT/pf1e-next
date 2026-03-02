@@ -113,6 +113,24 @@ export function convert(cp, target, { pad = true } = {}) {
 }
 
 /**
+ * Format currency into human readable string
+ *
+ * @experimental
+ * @param {object} currency
+ * @returns {string}
+ */
+export function format(currency) {
+  const base = pf1.utils.currency.merge(currency, pf1.config.currency.base);
+  const totalValue = pf1.utils.currency.uniform(base, { pad: false });
+
+  const inlined = Object.entries(totalValue).map(([key, value]) =>
+    game.i18n.format(`PF1.Currency.Inline.${key}`, { value: pf1.utils.i18n.numberFormat(value) })
+  );
+
+  return pf1.utils.i18n.join(inlined);
+}
+
+/**
  * Cache for {@link types()}
  *
  * @hidden
@@ -190,9 +208,13 @@ export function pad(currency, { standard = true } = {}) {
  * Uniform common format
  *
  * @param {number} cp - Copper
+ * @param {object} options
+ * @param {boolean} [options.standard] - Limit highest to standard currency
+ * @param {boolean} [options.pad] - Pad with some missing units
  * @returns {Record<CoinType,number>} - Currency object
  */
-export function uniform(cp) {
-  const currency = pf1.utils.currency.split(cp, { standard: true, pad: false });
-  return pf1.utils.currency.pad(currency, { standard: true });
+export function uniform(cp, { standard = true, pad = true } = {}) {
+  const currency = pf1.utils.currency.split(cp, { standard, pad: false });
+  if (pad) return pf1.utils.currency.pad(currency, { standard });
+  return currency;
 }

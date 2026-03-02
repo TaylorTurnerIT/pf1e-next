@@ -1,0 +1,5 @@
+{
+  "message": "Physical items now have dedicated but minimal construction info fields.",
+  "type": "Changelog",
+  "issue": "3151"
+}

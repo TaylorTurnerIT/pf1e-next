@@ -2562,6 +2562,11 @@
     "Vigor": "Vigor",
     "HitDice": "Hit Dice",
     "HitDie": "Hit Die",
+    "ItemCreation": {
+      "Title": "Construction",
+      "NoDetails": "No construction details.",
+      "CraftDC": "Craft DC"
+    },
     "ActiveFeedback": {
       "Deltas": {
         "Health": "{value} Hit Points",
@@ -2936,6 +2941,7 @@
     "EnabledCheckFlags": "Enabled Flags",
     "CheckFlags": "Flags",
     "Quantity": "Quantity",
+    "Cost": "Cost",
     "Price": "Price",
     "PricePerCharge": "Price per Charge",
     "HPShort": "HP",

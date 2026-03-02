@@ -72,6 +72,22 @@ export class PhysicalItemModel extends ActionItemModel {
         },
         { ...optional }
       ),
+      // Construction, alchemical recipe, etc.
+      creation: new fields.SchemaField(
+        {
+          dc: new fields.NumberField({ integer: true, ...optional, min: 0 }),
+          cost: new fields.SchemaField(
+            {
+              value: new fields.NumberField({ min: 0 }),
+              unit: new fields.StringField({ blank: false }),
+            },
+            { ...optional }
+          ),
+          description: new fields.HTMLField({ ...optional }),
+          // TODO: Time, Tools, and others...
+        },
+        { ...optional }
+      ),
     };
 
     schema.description.fields.unidentified = new fields.HTMLField({ ...optional });
@@ -357,6 +373,17 @@ export class PhysicalItemModel extends ActionItemModel {
       if (foundry.utils.isEmpty(source.weight)) delete source.weight;
     }
 
+    if (source.creation) {
+      if (source.creation.dc === null) delete source.creation.dc;
+      if (!source.creation.description?.length) delete source.creation.description;
+      if (source.creation.cost) {
+        if (!source.creation.cost.value) {
+          delete source.creation.cost;
+        }
+      }
+      if (foundry.utils.isEmpty(source.creation)) delete source.creation;
+    }
+
     super.pruneData(source);
   }
 
@@ -407,6 +434,14 @@ export class PhysicalItemModel extends ActionItemModel {
 
     this.broken ??= false;
     this.hardness ??= 0;
+
+    this.creation ??= {};
+    this.creation.cost ??= {};
+    this.creation.cost.unit ||= pf1.config.currency.standard;
+    if (this.cl > 0) {
+      // TODO: Allow this default DC (CL+5) to be configured by modules
+      this.creation.dc ??= this.cl + 5;
+    }
 
     this.prepareDurability();
   }

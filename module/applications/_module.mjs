@@ -44,6 +44,7 @@ export { SpeedEditor } from "./speed-editor.mjs";
 export { VisionSharingSheet } from "./vision-sharing.mjs";
 export { ExperienceDistributor } from "./experience-distributor.mjs";
 export { ChangeEditor } from "./change-editor.mjs";
+export * from "./item-creation-editor.mjs";
 
 export { ItemDirectoryPF } from "./sidebar/items-directory.mjs";
 export { Troubleshooter } from "./troubleshooter.mjs";

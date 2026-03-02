@@ -1,0 +1,40 @@
+{{#if @root.showIdentified}}
+<section class="item-creation {{#if creation.empty}}placeholder{{/if}}">
+  <h3 class="form-header">
+    <span>{{localize "PF1.ItemCreation.Title"}}</span>
+    <div class="icons"></div>
+
+    <div class="controls">
+      {{#if @root.editable}}
+      <a class="html-editor control" data-action="editCreation" data-path="system.creation.description"
+        data-tooltip="PF1.Edit" data-title="PF1.ItemCreation.Title">
+        <i class="fa-solid fa-edit fa-fw" inert></i>
+      </a>
+      {{/if}}
+    </div>
+  </h3>
+
+  <div class="creation-content">
+    {{#with creation}}
+    {{#unless empty}}
+    <div class="craft-details">
+      <label>{{localize "PF1.ItemCreation.CraftDC"}}</label>
+      <span class="dc value">{{dc}}</span>
+      {{~#if cost}};
+      <label>{{localize "PF1.Cost"}}</label>
+      <span class="cost">{{cost}}</span>
+      {{/if}}
+    </div>
+    {{/unless}}
+
+    {{#if @root.descriptionHTML.creation}}
+      <div class="creation-description">
+      {{{@root.descriptionHTML.creation}}}
+      </div>
+    {{else}}
+      <p class="placeholder">{{localize "PF1.ItemCreation.NoDetails"}}</p>
+    {{/if}}
+    {{/with}}
+  </div>
+</section>
+{{/if}}

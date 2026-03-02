@@ -74,5 +74,14 @@ declare module "./physical-item-model.mjs" {
       custom: boolean;
       school?: string;
     };
+
+    creation: {
+      dc?: number;
+      description?: HTML;
+      cost: {
+        value?: number;
+        unit?: CoinType;
+      };
+    };
   }
 }

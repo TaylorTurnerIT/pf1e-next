@@ -7,6 +7,7 @@ import { PhysicalItemSheetPF } from "./abstract/physical-item-sheet.mjs";
  */
 export class ContainerSheetPF extends PhysicalItemSheetPF {
   static PRELOAD_TEMPLATES = [
+    ...super.PRELOAD_TEMPLATES,
     "systems/pf1/templates/items/container.hbs",
     "systems/pf1/templates/actors/parts/actor-item-summary.hbs",
   ];

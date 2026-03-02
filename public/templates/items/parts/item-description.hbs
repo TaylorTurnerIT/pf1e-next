@@ -28,7 +28,7 @@
         <h3 class="form-header flexrow">
           <span>{{localize "PF1.IdentifiedDescription"}}</span>
           <div class="icons">
-            {{#if (not @root.isIdentified)}} <i class="unidentified fa-solid fa-eye-slash" data-tooltip="PF1.Hidden"></i>{{/if}}
+            {{#if (not @root.isIdentified)}} <i class="header-icon unidentified fa-solid fa-eye-slash" data-tooltip="PF1.Hidden"></i>{{/if}}
           </div>
           <div class="controls">
             {{#if @root.editable}}
@@ -43,6 +43,8 @@
         </div>
       </div>
     {{/if}}
+
+    {{> "systems/pf1/templates/items/parts/item-creation.hbs"}}
   </div>
 
   {{> "systems/pf1/templates/items/parts/item-instructions.hbs"}}

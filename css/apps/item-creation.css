@@ -1,0 +1,24 @@
+.pf1-v2.application.item-creation-editor {
+  min-height: 300px;
+  min-width: 420px;
+
+  .window-content {
+    > section {
+      flex: 1;
+
+      display: flex;
+      flex-flow: column nowrap;
+      gap: 0.5rem;
+
+      .cost {
+        select {
+          flex: 0 fit-content;
+        }
+      }
+
+      prose-mirror {
+        flex: 1;
+      }
+    }
+  }
+}

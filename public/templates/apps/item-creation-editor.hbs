@@ -1,0 +1,15 @@
+<section>
+  {{formGroup fields.dc value=source.dc label="PF1.ItemCreation.CraftDC" localize=true placeholder=placeholders.dc classes="craft-dc"}}
+
+  <div class="cost form-group">
+    <label>{{localize "PF1.Cost"}}</label>
+    <div class="form-fields">
+      {{formInput fields.cost.fields.value value=creation.cost.value placeholder="0"}}
+      <select name="system.creation.cost.unit">
+        {{selectOptions choices.currency selected=creation.cost.unit}}
+      </select>
+    </div>
+  </div>
+
+  {{formInput fields.description value=creation.description}}
+</section>

@@ -6,6 +6,14 @@ import { ActionItemSheetPF } from "./action-item-sheet.mjs";
  * @hideconstructor
  */
 export class PhysicalItemSheetPF extends ActionItemSheetPF {
+  static PRELOAD_TEMPLATES = ["systems/pf1/templates/items/parts/item-creation.hbs"];
+
+  static DEFAULT_OPTIONS = {
+    actions: {
+      editCreation: this._onEditCreation,
+    },
+  };
+
   /**
    * @override
    * @hidden
@@ -42,6 +50,27 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
 
     context.isIdentified = item.system.identified !== false;
     if (context.showIdentified) context.showBothDescriptions = true;
+
+    // Item creation
+    context.creation = { empty: true };
+    if (system.creation?.description) {
+      const enrichOptions = {
+        relativeTo: this.actor,
+        evaluate: false,
+      };
+      context.descriptionHTML.creation = await CONFIG.ux.TextEditor.enrichHTML(
+        system.creation.description,
+        enrichOptions
+      );
+      context.creation.empty = false;
+    }
+    if (system.creation.dc || system.creation.cost?.value) {
+      const { value, unit } = system.creation?.cost ?? {};
+      context.creation.dc = system.creation.dc ?? NaN;
+
+      context.creation.cost = pf1.utils.currency.format({ [unit]: value });
+      context.creation.empty = false;
+    }
 
     return context;
   }
@@ -338,5 +367,15 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
     }
 
     return formData;
+  }
+
+  /**
+   * @private
+   * @this {PhysicalItemSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async _onEditCreation(event, target) {
+    pf1.applications.ItemCreationEditor.open(this.item);
   }
 }

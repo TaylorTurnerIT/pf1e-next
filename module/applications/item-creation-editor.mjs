@@ -1,0 +1,142 @@
+/**
+ * Editor for Item Creation details.
+ *
+ * @hideconstructor
+ */
+export class ItemCreationEditor extends foundry.applications.api.HandlebarsApplicationMixin(
+  foundry.applications.sheets.ItemSheet
+) {
+  #resolvers = Promise.withResolvers();
+  get promise() {
+    return this.#resolvers.promise;
+  }
+
+  /** @hidden */
+  static DEFAULT_OPTIONS = {
+    tag: "form",
+    id: "item-creation-{id}",
+    classes: ["pf1-v2", "item-creation-editor", "standard-form"],
+    position: {
+      width: 600,
+      height: "auto",
+    },
+    window: {
+      resizable: true,
+      minimizable: false,
+      icon: "fa-solid fa-screwdriver-wrench",
+    },
+    form: {
+      handler: this._onFormSubmit,
+      submitOnChange: true,
+      closeOnSubmit: false,
+    },
+    sheetConfig: false,
+  };
+
+  /** @hidden */
+  static PARTS = {
+    form: {
+      // TODO: Make this root part once Foundry handles them better
+      // Ref: https://github.com/foundryvtt/foundryvtt/issues/13517 (check with v14)
+      template: "systems/pf1/templates/apps/item-creation-editor.hbs",
+    },
+  };
+
+  /**
+   * @hidden
+   * @override
+   */
+  get title() {
+    const label = `${game.i18n.localize("PF1.ItemCreation.Title")} – ${this.item.name}`;
+    const actor = this.actor;
+    if (actor) return `${label} – ${actor.name}`;
+    return label;
+  }
+
+  /**
+   * @override
+   * @hidden
+   */
+  async _renderFrame(options) {
+    const frame = await super._renderFrame(options);
+
+    // Remove import document button
+    this.window.header.querySelector("[data-action='importDocument']")?.remove();
+
+    return frame;
+  }
+
+  /**
+   * @hidden
+   * @override
+   * @returns {object}
+   */
+  async _preparePartContext(partId, context, options) {
+    context = await super._preparePartContext(partId, context, options);
+
+    const item = this.item;
+    /** @type {pf1.models.item.abstract.PhysicalItemModel} */
+    const system = item.system;
+
+    context.uuid = item.uuid;
+
+    context.fields = system.schema.fields.creation.fields;
+
+    context.creation = system.creation;
+    context.source = system.toObject().creation;
+
+    context.placeholders = {
+      dc: context.creation.dc ?? game.i18n.localize("PF1.NonApplicable"),
+    };
+
+    context.choices = {
+      currency: pf1.config.currencies,
+    };
+    // Protect against losing values defined by modules
+    if (context.creation?.cost?.unit && !(context.creation.cost.unit in pf1.config.currencies)) {
+      context.choices.currency[context.creation.cost.unit] = context.creation.cost.unit;
+    }
+
+    context.isMagical = system.cl > 0;
+
+    return context;
+  }
+
+  /**
+   * @this {ContentSourceEditor}
+   * @param {Event} event
+   * @param {HTMLElement} form
+   * @param {object} formData
+   * @returns
+   */
+  static _onFormSubmit(event, form, formData) {
+    formData = foundry.utils.expandObject(formData.object);
+
+    return this.item.update(formData);
+  }
+
+  /**
+   * @override
+   * @hidden
+   */
+  _onClose(options) {
+    super._onClose(options);
+
+    this.#resolvers.resolve();
+  }
+
+  /**
+   * Open editor application for defined document.
+   *
+   * @param {Actor|Item} document Item or Actor reference
+   * @param {object} [options] - Options passed to the application
+   * @returns {ContentSourceEditor} Reference to opened application.
+   */
+  static open(document, options = {}) {
+    const app =
+      Object.values(document.apps).find((app) => app instanceof this && app.object === document) ??
+      new this({ document, ...options });
+    app.render({ force: true, focus: true });
+    return app.promise;
+  }
+}
