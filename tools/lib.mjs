@@ -120,8 +120,10 @@ export async function copyFile(origin, basePath, { logger, outDir, cc } = {}) {
   logger.info(`Syncing ${basePath} to /${outDir}`);
 
   const copy = makeRetryFsFn(fsp.copyFile, logger);
+  const mkdir = makeRetryFsFn(fsp.mkdir, logger);
 
   try {
+    await mkdir(path.dirname(distributionFile), { recursive: true });
     await copy(origin, distributionFile);
   } catch (err) {
     logger.error(`Failed to sync ${basePath} to /${outDir}`);
@@ -131,6 +133,7 @@ export async function copyFile(origin, basePath, { logger, outDir, cc } = {}) {
   if (cc) {
     const ccFile = normalizePath(path.join(cc, basePath));
     try {
+      await mkdir(path.dirname(ccFile), { recursive: true });
       //logger.info(`CC ${basePath} to /${cc}`);
       await copy(origin, ccFile);
     } catch (err) {
