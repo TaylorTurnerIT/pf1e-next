@@ -114,10 +114,11 @@ export async function readdir(path, { recursive = false } = {}) {
  * @param {string} options.outDir - Target directory to copy to
  * @param {ViteLoggerPF} options.logger
  * @param {string} [options.cc] - Secondary target path to copy to
+ * @param options.verbose
  */
-export async function copyFile(origin, basePath, { logger, outDir, cc } = {}) {
+export async function copyFile(origin, basePath, { logger, outDir, cc, verbose = true } = {}) {
   const distributionFile = normalizePath(path.join(outDir, basePath));
-  logger.info(`Syncing ${basePath} to /${outDir}`);
+  if (verbose) logger.info(`Syncing ${basePath} to /${outDir}`);
 
   const copy = makeRetryFsFn(fsp.copyFile, logger);
   const mkdir = makeRetryFsFn(fsp.mkdir, logger);

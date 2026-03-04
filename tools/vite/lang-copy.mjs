@@ -67,11 +67,15 @@ export default function langCopy() {
     },
 
     async buildStart() {
+      logger.info(`Syncing languages to /${OUT_DIR} & /${PUBLIC_DIR}`);
       const files = await readdir("lang/");
-      for (const file of files) {
-        // CC to public dir since Vite serves it from there
-        await copyFile(path.join("lang", file), file, { logger, outDir: OUT_DIR, cc: PUBLIC_DIR });
-      }
+
+      // CC to public dir since Vite serves it from there
+      await Promise.all(
+        files.map((file) =>
+          copyFile(path.join("lang", file), file, { logger, outDir: OUT_DIR, cc: PUBLIC_DIR, verbose: false })
+        )
+      );
     },
 
     buildEnd() {
