@@ -35,6 +35,20 @@ export default function handlebarsReload() {
 
   const delayedReload = debounce(hotReload, 100);
 
+  async function hotHandler(ctx) {
+    if (!ctx.file.endsWith("hbs")) return;
+    if (!ctx.file.startsWith(config.publicDir)) return;
+
+    // Add to HBS hot reload queue
+    const file = ctx.file.replace(config.publicDir, "").slice(1);
+    const content = await fsp.readFile(ctx.file, { encoding: "utf8" });
+    queue.set(file, content);
+
+    logger.info(`Hot-reloading ${file}`);
+    delayedReload();
+    await copyFile(ctx.file, file, { logger, outDir: config.build.outDir });
+  }
+
   return {
     name: "handlebars-hot-reload",
     apply: "serve",
@@ -46,20 +60,15 @@ export default function handlebarsReload() {
 
     configureServer(resolvedServer) {
       server = resolvedServer;
+
+      // Pass artificial event on file add (handleHotUpdate() is not triggered for them)
+      server.watcher.on("add", (newPath) => {
+        return hotHandler({ file: newPath });
+      });
     },
 
     async handleHotUpdate(ctx) {
-      if (!ctx.file.endsWith("hbs")) return;
-      if (!ctx.file.startsWith(config.publicDir)) return;
-
-      // Add to HBS hot reload queue
-      const file = ctx.file.replace(config.publicDir, "").slice(1);
-      const content = await fsp.readFile(ctx.file, { encoding: "utf8" });
-      queue.set(file, content);
-
-      logger.info(`Hot-reloading ${file}`);
-      delayedReload();
-      await copyFile(ctx.file, file, { logger, outDir: config.build.outDir });
+      return hotHandler(ctx);
     },
 
     buildEnd() {
