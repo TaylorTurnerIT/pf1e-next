@@ -108,15 +108,14 @@ export class VehicleSheetPF extends ActorSheetPF {
       cssClass: isOwner ? "editable" : "locked",
       config: pf1.config,
       isGM: game.user.isGM,
-      labels: {
-        currency: game.i18n.localize(`PF1.Currency.Abbr.${this.itemValueDenomination}`),
-      },
       isLootSheet: true, // inventory include unwanted data otherwise,
       fields: this.actor.system.schema.fields,
       settings: {
         metric: pf1.settings.distance.metric,
       },
     };
+
+    context.labels.currency = game.i18n.localize(`PF1.Currency.Abbr.${this.itemValueDenomination}`);
 
     context.vehicleSizes = Object.fromEntries(
       Object.entries(pf1.config.vehicles.size).map(([key, data]) => [key, data.label])
@@ -153,6 +152,8 @@ export class VehicleSheetPF extends ActorSheetPF {
 
     // Prepare owned items
     this._prepareItems(context);
+
+    this._getCargoCapacity(context);
 
     //context.sellMultiplier = this.actor.getFlag("pf1", "sellMultiplier");
 
@@ -528,6 +529,7 @@ export class VehicleSheetPF extends ActorSheetPF {
       const section = inventory.find((section) => this._applySectionFilter(i, section));
       if (section) {
         section.items ??= [];
+        this._prepareItemForSection(i, section);
         section.items.push(i);
       }
     }
@@ -540,6 +542,26 @@ export class VehicleSheetPF extends ActorSheetPF {
     }
 
     context.inventory = inventory;
+  }
+
+  _getCargoCapacity(context) {
+    let carriedWeight = 0;
+    for (const category of context.inventory) {
+      if (!category.items?.length) continue;
+      for (const item of category.items) {
+        carriedWeight += item.weight.total;
+      }
+    }
+
+    carriedWeight = pf1.utils.convertWeight(carriedWeight);
+    const weightLabel = pf1.utils.i18n.numberFormat(carriedWeight);
+
+    context.encumbrance = {
+      value: carriedWeight,
+      carryLabel: pf1.settings.weight.metric
+        ? game.i18n.format("PF1.CarryLabelKg", { kg: weightLabel })
+        : game.i18n.format("PF1.CarryLabel", { lbs: weightLabel }),
+    };
   }
 
   /** @type {CoinType} */

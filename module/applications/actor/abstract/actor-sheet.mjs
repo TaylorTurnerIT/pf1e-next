@@ -383,6 +383,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
         metric: pf1.settings.distance.metric,
       },
       tabs: {},
+      labels: this.actor.getLabels(),
     };
 
     for (const groupId of Object.keys(this.constructor.TABS)) {
@@ -412,10 +413,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       .map((item) => this._prepareItem(item))
       .sort((a, b) => (a.sort || 0) - (b.sort || 0));
 
-    context.labels = this.actor.getLabels();
     context.filters = this._filters;
-
-    context.labels.currency = `PF1.Currency.Inline.${pf1.config.currency.standard}`;
 
     // Add inventory value
     {
@@ -576,10 +574,12 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * @param {object} context - Render context
    */
   _prepareItemForSection(item, section, context) {
+    const template = `PF1.Currency.Inline.${this.itemValueDenomination}`;
+    const { rate } = pf1.utils.currency.types()[this.itemValueDenomination];
+
     if (section.interface.value) {
       let stack = item.document.system.getValue({ single: false, recursive: true });
       // Convert to standard currency
-      const { rate } = pf1.utils.currency.types()[this.itemValueDenomination];
       stack /= rate;
       // Apply precision constraints
       let precision = 2;
@@ -587,7 +587,10 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       else if (stack >= 2_000) precision = 0;
       stack = pf1.utils.limitPrecision(stack, precision);
 
+      const label = game.i18n.format(template, { value: pf1.utils.i18n.numberFormat(stack) });
+
       item.price = {
+        label,
         value: item.document.system.getValue?.({ single: true, recursive: false }) ?? 0,
         stack,
       };
@@ -4780,7 +4783,5 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     context.labels.sellValue = game.i18n.format("PF1.Containers.SellValue", {
       currencies: pf1.utils.currency.format({ [baseUnit]: cpSellValue }),
     });
-
-    context.labels.currency = `PF1.Currency.Inline.${this.itemValueDenomination}`;
   }
 }
