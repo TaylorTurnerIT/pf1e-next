@@ -85,14 +85,4 @@ export class LootModel extends PhysicalItemModel {
     if (pf1.config.unequippableLoot.has(this.subType)) return true;
     return this.equipped === true;
   }
-
-  // SYSTEM FUNCTION OVERRIDES
-
-  /** @inheritDoc */
-  getValue(options) {
-    // Modify sell value
-    if (pf1.config.fullValueGoods.has(this.subType)) delete options.ratio;
-
-    return super.getValue(options);
-  }
 }

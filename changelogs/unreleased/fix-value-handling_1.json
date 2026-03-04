@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ `item.getValue()` is now `item.system.getValue()` and no longer takes `sellValue` ratio option.",
+  "type": "API",
+  "issue": ""
+}

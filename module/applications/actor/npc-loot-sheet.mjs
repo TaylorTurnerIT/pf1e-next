@@ -88,32 +88,11 @@ export class LootSheetPF extends ActorSheetPF {
 
     context.isLootSheet = true;
     context.sellMultiplier = this.actor.getFlag("pf1", "sellMultiplier");
+    context.defaultSellMultiplier = pf1.config.saleRatios.default ?? 1;
 
     const baseCurrency = this.actor.getTotalCurrency({ inLowestDenomination: true });
 
-    // Get total value
-    const cpValue = this.calculateTotalItemValue({ inLowestDenomination: true, recursive: true }) + baseCurrency;
-    const cpSellValue = this.calculateSellItemValue({ inLowestDenomination: true, recursive: true }) + baseCurrency;
-
-    context.totalValue = pf1.utils.currency.uniform(cpValue);
-    const inlineTotalValue = Object.entries(context.totalValue).map(([key, value]) =>
-      game.i18n.format(`PF1.Currency.Inline.${key}`, { value })
-    );
-    context.sellValue = pf1.utils.currency.uniform(cpSellValue);
-    const inlineSellValue = Object.entries(context.sellValue).map(([key, value]) =>
-      game.i18n.format(`PF1.Currency.Inline.${key}`, { value })
-    );
-
-    // Set labels
-    context.labels ??= {};
-    context.labels.totalValue = game.i18n.format("PF1.Containers.TotalValue", {
-      currencies: pf1.utils.i18n.join(inlineTotalValue),
-    });
-    context.labels.sellValue = game.i18n.format("PF1.Containers.SellValue", {
-      currencies: pf1.utils.i18n.join(inlineSellValue),
-    });
-
-    context.labels.currency = `PF1.Currency.Inline.${this.itemValueDenomination}`;
+    this._addItemsValue(context, baseCurrency);
 
     // Enrich descriptions
     const notes = context.system.details?.notes?.value;
@@ -127,6 +106,8 @@ export class LootSheetPF extends ActorSheetPF {
       context.notesHTML = await CONFIG.ux.TextEditor.enrichHTML(notes, enrichHTMLOptions);
     }
 
+    this._prepareEncumbrance(context);
+
     return context;
   }
 
@@ -136,5 +117,19 @@ export class LootSheetPF extends ActorSheetPF {
 
     // Alter inventory columns
     section.interface = { ...section.interface, value: true, actions: false, noEquip: true };
+  }
+
+  _prepareEncumbrance(context) {
+    /** @type {pf1.models.actor.BaseCharacterModel} */
+    const system = this.actor.system;
+    const { encumbrance } = system.attributes;
+    const carriedWeight = encumbrance.carriedWeight;
+
+    context.encumbrance = {
+      value: encumbrance.carriedWeight,
+      carryLabel: pf1.settings.weight.metric
+        ? game.i18n.format("PF1.CarryLabelKg", { kg: carriedWeight })
+        : game.i18n.format("PF1.CarryLabel", { lbs: carriedWeight }),
+    };
   }
 }

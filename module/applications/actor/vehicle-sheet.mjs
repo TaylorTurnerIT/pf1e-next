@@ -159,24 +159,7 @@ export class VehicleSheetPF extends ActorSheetPF {
     const baseCurrency = this.actor.getTotalCurrency({ inLowestDenomination: true });
     context.hasCurrency = true; // Never fade currency field for this
 
-    // Get total value
-    const cpValue = this.calculateTotalItemValue({ inLowestDenomination: true, recursive: true }) + baseCurrency;
-    const cpSellValue = this.calculateSellItemValue({ inLowestDenomination: true, recursive: true }) + baseCurrency;
-
-    context.totalValue = pf1.utils.currency.split(cpValue, { standard: true, pad: true });
-    const inlineTotalValue = Object.entries(context.totalValue).map(([key, value]) =>
-      game.i18n.format(`PF1.Currency.Inline.${key}`, { value })
-    );
-    context.sellValue = pf1.utils.currency.split(cpSellValue, { standard: true, pad: true });
-    const inlineSellValue = Object.entries(context.sellValue).map(([key, value]) =>
-      game.i18n.format(`PF1.Currency.Inline.${key}`, { value })
-    );
-    context.labels.totalValue = game.i18n.format("PF1.Containers.TotalValue", {
-      currencies: pf1.utils.i18n.join(inlineTotalValue, "c", false),
-    });
-    context.labels.sellValue = game.i18n.format("PF1.Containers.SellValue", {
-      currencies: pf1.utils.i18n.join(inlineSellValue, "c", false),
-    });
+    this._addItemsValue(context, baseCurrency);
 
     // Compute Driver data
     context.driver = this._computeDriverData(context.system.driver.uuid, context.system.driver.skill);

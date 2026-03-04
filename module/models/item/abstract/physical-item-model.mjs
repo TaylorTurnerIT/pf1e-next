@@ -598,25 +598,26 @@ export class PhysicalItemModel extends ActionItemModel {
    *
    * @param {object} [options] - Various optional parameters affecting value calculations
    * @param {boolean} [options.recursive=true] - Whether the value of contained items should be included
-   * @param {number} [options.sellValue=0.5] - The sell value multiplier
-   * @param {boolean} [options.inLowestDenomination=false] - Whether the value should be returned in the lowest denomination
+   * @param {boolean} [options.inLowestDenomination=false] - Whether the value should be returned in the lowest denomination. Standard denomination otherwise.
    * @param {boolean} [options.forceUnidentified=false] - Override whether the value should use the unidentified price
    * @param {boolean} [options.single=false] - Return value of singular item instead of the actual stack. Disables recursive option.
    * @param {boolean} [options.identical=false] - Treat all items in stack as identical (same number of charges).
    * @param {boolean} [options.maximized=false] - Pretend as if the items were fresh  (full charges)
-   * @param {number} [options.ratio]
    * @param {boolean} [options.base] - Return only base value. This forces single & maximized to true.
+   * @param {boolean} [options.sell] - Return estimated sell value instead of actual value.
+   * @param {null|"resale"} [options.type] - Type of value to return. Default is full value if not specified.
+   * @throws {Error} - On invalid type.
    * @returns {number} The item's value
    */
   getValue({
     recursive = true, // Not used by all types, so unused in this base implementation
-    ratio,
     inLowestDenomination = true,
     forceUnidentified = false,
     single = false,
     identical = false,
     maximized = false,
     base = false,
+    type,
   } = {}) {
     // Base value always returns it for single entity with max charges (a single fresh item)
     if (base) {
@@ -640,8 +641,8 @@ export class PhysicalItemModel extends ActionItemModel {
         value += (this.uses?.pricePerUse ?? 0) * charges;
       }
 
-      // .price is gp, convert to cp
-      if (inLowestDenomination) value *= pf1.config.currency.standardRate;
+      // Do math in lowest unit to avoid rounding errors
+      value *= pf1.config.currency.standardRate;
 
       if (base) return value;
 
@@ -667,12 +668,23 @@ export class PhysicalItemModel extends ActionItemModel {
       else result *= quantity;
     }
 
-    // Modify sell value
-    if (typeof ratio === "number") {
-      result *= ratio;
+    // Modify value by value type
+    switch (type) {
+      case "resale": {
+        const ratios = pf1.config.saleRatios;
+        const typed = ratios[this.type];
+        const ratio = typed?.[this.subType] ?? typed?.default ?? ratios.default ?? 1;
+        result *= ratio;
+        break;
+      }
+      case undefined:
+        break;
+      default:
+        throw new Error(`Invalid value type "${type}"`);
     }
 
-    return result;
+    if (inLowestDenomination) return result;
+    return result / pf1.config.currency.standardRate;
   }
 
   /** @inheritDoc */

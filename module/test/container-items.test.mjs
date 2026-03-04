@@ -112,7 +112,7 @@ export const registerContainerItemTests = () => {
               expect(actor.system.attributes.encumbrance.carriedWeight).to.equal(pf1.utils.convertWeight(10));
             });
             it("should increase the container's value", () => {
-              expect(items.container.getValue({ recursive: true })).to.equal(100);
+              expect(items.container.system.getValue({ recursive: true })).to.equal(100);
             });
             it("should increase the actor's total item value in the sheet", () => {
               expect(actor.sheet.calculateTotalItemValue({ recursive: true })).to.equal(200);
@@ -144,7 +144,7 @@ export const registerContainerItemTests = () => {
                 expect(actor.system.attributes.encumbrance.carriedWeight).to.equal(pf1.utils.convertWeight(9));
               });
               it("reduce the container's overall value", () => {
-                expect(items.container.getValue({ recursive: true })).to.equal(90);
+                expect(items.container.system.getValue({ recursive: true })).to.equal(90);
               });
               it("reduce the actor's total item value in the sheet", () => {
                 expect(actor.sheet.calculateTotalItemValue({ recursive: true })).to.equal(180);
@@ -205,14 +205,18 @@ export const registerContainerItemTests = () => {
             });
 
             it("should have the correct value", () => {
-              expect(items.container.getValue({ recursive: true })).to.equal(105);
-              expect(items.container.getTotalCurrency()).to.equal(105);
-              expect(items.container.getValue({ recursive: true, inLowestDenomination: true })).to.equal(10_500);
-              expect(items.container.getTotalCurrency({ inLowestDenomination: true })).to.equal(10_500);
+              /** @type {pf1.models.item.ContainerModel} */
+              const system = items.container.system;
+              expect(system.getValue({ recursive: true })).to.equal(105);
+              expect(system.getTotalCurrency()).to.equal(105);
+              expect(system.getValue({ recursive: true, inLowestDenomination: true })).to.equal(10_500);
+              expect(system.getTotalCurrency({ inLowestDenomination: true })).to.equal(10_500);
             });
             it("should have the right weight", () => {
-              expect(items.container.system.weight.total).to.equal(11.5);
-              expect(items.container.system.weight.currency).to.equal(1.5);
+              /** @type {pf1.models.item.ContainerModel} */
+              const system = items.container.system;
+              expect(system.weight.total).to.equal(11.5);
+              expect(system.weight.currency).to.equal(1.5);
             });
             it("should add its weight to the actor", () => {
               expect(actor.system.attributes.encumbrance.carriedWeight).to.equal(
@@ -237,8 +241,8 @@ export const registerContainerItemTests = () => {
               });
 
               it("should have the correct value", () => {
-                expect(items.container.getValue({ recursive: true })).to.equal(155);
-                expect(items.container.getTotalCurrency()).to.equal(105);
+                expect(items.container.system.getValue({ recursive: true })).to.equal(155);
+                expect(items.container.system.getTotalCurrency()).to.equal(105);
               });
               it("should add its value to the actor", () => {
                 expect(actor.sheet.calculateTotalItemValue({ recursive: true })).to.equal(205);

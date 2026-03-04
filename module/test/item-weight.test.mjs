@@ -114,8 +114,8 @@ export const registerItemWeightTests = () => {
                   expect(await getItemSheetWeight()).to.equal(getPresentationForWeight(2));
                 });
                 it("should have a sell value of 10g", () => {
-                  expect(item.getValue({ sellValue: 1 })).to.equal(20);
-                  expect(item.getValue()).to.equal(10);
+                  expect(item.system.getValue()).to.equal(20);
+                  expect(item.system.getValue({ type: "resale" })).to.equal(10);
                   expect(item.system.price).to.equal(10);
                 });
 

@@ -830,20 +830,14 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     let cp = system.getValue({ single: true, forceUnidentified: !identified });
 
     cp = Math.floor(cp); // getValue() can return decimals
+    const baseUnit = pf1.config.currency.base;
 
-    const valueParts = (cp) => {
-      const c = pf1.utils.currency.split(cp);
-      const inline = [];
-      for (const [key, rawValue] of Object.entries(c)) {
-        if (rawValue > 0) {
-          const value = pf1.utils.limitPrecision(rawValue, 2);
-          inline.push(game.i18n.format(`PF1.Currency.Inline.${key}`, { value }));
-        }
-      }
-      return inline;
-    };
+    const valueParts = (cp) => pf1.utils.currency.format({ [baseUnit]: cp });
 
-    const inline = valueParts(cp);
+    const inline = [];
+    const baseValue = valueParts(cp);
+    if (baseValue) inline.push(baseValue);
+
     // Add base zero if no value
     if (inline.length === 0) {
       inline.push(game.i18n.format(`PF1.Currency.Inline.${pf1.config.currency.standard}`, { value: 0 }));
@@ -854,7 +848,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
 
     if (cp !== base || system.quantity > 1) {
       const inlineBase = valueParts(base);
-      content.push(game.i18n.format("PF1.StackDetails.Base", { value: pf1.utils.i18n.join(inlineBase) }));
+      content.push(game.i18n.format("PF1.StackDetails.Base", { value: inlineBase }));
     }
 
     if (system.quantity > 1) {

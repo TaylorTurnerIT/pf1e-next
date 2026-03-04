@@ -186,13 +186,11 @@
 {{/with}}
 </footer>
 {{else}}
-{{#with encumbrance}}
 <footer>
-  <div class="flexrow tag-list">
-    <span class="tag carry-load">{{carryLabel}}</span>
-    <span class="tag gear-value">{{@root.labels.totalValue}}</span>
-    <span class="tag gear-value-sale">{{@root.labels.sellValue}}</span>
+  <div class="flexrow inventory-tags tag-list">
+    <span class="tag carry-load">{{encumbrance.carryLabel}}</span>
+    <span class="tag gear-value">{{labels.totalValue}}</span>
+    <span class="tag gear-value-sale">{{labels.sellValue}}</span>
   </div>
 </footer>
-{{/with}}
 {{/unless}}

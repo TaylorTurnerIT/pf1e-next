@@ -420,12 +420,9 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     // Add inventory value
     {
       const cpValue = this.calculateTotalItemValue({ inLowestDenomination: true, recursive: true });
-      const totalValue = pf1.utils.currency.uniform(cpValue);
-      const inlineTotalValue = Object.entries(totalValue).map(([key, value]) =>
-        game.i18n.format(`PF1.Currency.Inline.${key}`, { value })
-      );
+      const baseUnit = pf1.config.currency.base;
       context.labels.totalValue = game.i18n.format("PF1.TotalItemValue", {
-        currencies: pf1.utils.i18n.join(inlineTotalValue),
+        currencies: pf1.utils.currency.format({ [baseUnit]: cpValue }),
       });
     }
 
@@ -457,7 +454,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     const type = item.type;
     const subType = item.subType;
 
-    const result = pf1.utils.deepClone(item.system);
+    const result = { ...item.system };
     result.document = item;
     result.system = item.system;
     result.type = type;
@@ -580,7 +577,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    */
   _prepareItemForSection(item, section, context) {
     if (section.interface.value) {
-      let stack = item.document.getValue({ single: false, recursive: true, sellValue: 1, inLowestDenomination: true });
+      let stack = item.document.system.getValue({ single: false, recursive: true });
       // Convert to standard currency
       const { rate } = pf1.utils.currency.types()[this.itemValueDenomination];
       stack /= rate;
@@ -591,7 +588,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       stack = pf1.utils.limitPrecision(stack, precision);
 
       item.price = {
-        value: item.document.getValue({ single: true, recursive: false, sellValue: 1 }),
+        value: item.document.system.getValue?.({ single: true, recursive: false }) ?? 0,
         stack,
       };
     }
@@ -4733,22 +4730,57 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     const items = this.actor.items.filter((item) => item.isPhysical && item.system.price != null);
 
     const total = items.reduce((cur, i) => {
-      return cur + i.system.getValue({ recursive, sellValue: 1, inLowestDenomination: true });
+      return cur + i.system.getValue({ recursive, inLowestDenomination: true });
     }, 0);
 
     return inLowestDenomination ? total : total / pf1.config.currency.standardRate;
   }
 
   calculateSellItemValue({ inLowestDenomination = false, recursive = false } = {}) {
+    /** @type {ItemPF} */
     const items = this.actor.items.filter((o) => o.isPhysical);
 
-    const sellMultiplier = this.actor.getFlag("pf1", "sellMultiplier") || 0.5;
+    const sellMultiplier = this.actor.getFlag("pf1", "sellMultiplier") ?? 1;
+
+    const { saleRatios } = pf1.config;
 
     let total = 0;
     for (const item of items) {
-      total += item.system.getValue?.({ recursive, sellValue: sellMultiplier, inLowestDenomination: true }) ?? 0;
+      // Can't pass sale option to base value due to sheet having its own ratio
+      const value = item.system.getValue?.({ recursive, inLowestDenomination: true }) ?? 0;
+
+      // Get default ratio
+      const typed = saleRatios[this.type];
+      let ratio = typed?.[this.subType] ?? typed?.default ?? saleRatios.default ?? 1;
+
+      // Use loot sheet multiplier for anything not using full rate
+      if (ratio !== 1 && sellMultiplier !== 1) ratio = sellMultiplier;
+
+      total += value * ratio;
     }
 
     return inLowestDenomination ? total : total / pf1.config.currency.standardRate;
+  }
+
+  _addItemsValue(context, valueAdjust = 0) {
+    // Get total value
+    const cpValue = this.calculateTotalItemValue({ inLowestDenomination: true, recursive: true }) + valueAdjust;
+    const cpSellValue = this.calculateSellItemValue({ inLowestDenomination: true, recursive: true }) + valueAdjust;
+
+    context.totalValue = pf1.utils.currency.uniform(cpValue);
+    context.sellValue = pf1.utils.currency.uniform(cpSellValue);
+
+    const baseUnit = pf1.config.currency.base;
+
+    // Set labels
+    context.labels ??= {};
+    context.labels.totalValue = game.i18n.format("PF1.Containers.TotalValue", {
+      currencies: pf1.utils.currency.format({ [baseUnit]: cpValue }),
+    });
+    context.labels.sellValue = game.i18n.format("PF1.Containers.SellValue", {
+      currencies: pf1.utils.currency.format({ [baseUnit]: cpSellValue }),
+    });
+
+    context.labels.currency = `PF1.Currency.Inline.${this.itemValueDenomination}`;
   }
 }

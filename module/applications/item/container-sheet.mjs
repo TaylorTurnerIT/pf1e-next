@@ -144,33 +144,23 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
     // Get contents value
     const coinage = pf1.utils.currency.merge(system.currency);
 
-    const cpValue =
-      system.getValue({ recursive: true, sellValue: 1, inLowestDenomination: true }) -
-      system.getValue({ recursive: false, sellValue: 1, inLowestDenomination: true }) -
-      coinage;
+    const cpValue = system.getValue({ recursive: true }) - system.getValue({ recursive: false }) - coinage;
     const cpSellValue =
-      system.getValue({ recursive: true, inLowestDenomination: true }) -
-      system.getValue({ recursive: false, inLowestDenomination: true }) -
+      system.getValue({ recursive: true, type: "resale" }) -
+      system.getValue({ recursive: false, type: "resale" }) -
       coinage;
 
     context.totalValue = pf1.utils.currency.uniform(cpValue);
-    const inlineTotalValue = Object.entries(context.totalValue).map(([key, value]) =>
-      game.i18n.format(`PF1.Currency.Inline.${key}`, { value })
-    );
     context.sellValue = pf1.utils.currency.uniform(cpSellValue);
-    const inlineSellValue = Object.entries(context.sellValue).map(([key, value]) =>
-      game.i18n.format(`PF1.Currency.Inline.${key}`, { value })
-    );
     context.currency = pf1.utils.currency.uniform(coinage);
-    const inlineCurrency = Object.entries(context.currency).map(([key, value]) =>
-      game.i18n.format(`PF1.Currency.Inline.${key}`, { value })
-    );
+
+    const baseUnit = pf1.config.currency.base;
 
     // Set value labels
     context.labels ??= {};
-    context.labels.totalValue = pf1.utils.i18n.join(inlineTotalValue);
-    context.labels.sellValue = pf1.utils.i18n.join(inlineSellValue);
-    context.labels.currency = pf1.utils.i18n.join(inlineCurrency);
+    context.labels.totalValue = pf1.utils.currency.format({ [baseUnit]: cpValue });
+    context.labels.sellValue = pf1.utils.currency.format({ [baseUnit]: cpSellValue });
+    context.labels.currency = pf1.utils.currency.format({ [baseUnit]: coinage });
 
     context.labels.itemValue = `PF1.Currency.Inline.${pf1.config.currency.standard}`;
 
@@ -220,8 +210,16 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
   _prepareItemForSection(item, section, context) {
     if (section.interface.value) {
       item.price = {
-        value: item.document.getValue({ single: true, recursive: false, sellValue: 1 }),
-        stack: item.document.getValue({ single: false, recursive: true, sellValue: 1 }),
+        value: item.document.system.getValue?.({
+          single: true,
+          recursive: false,
+          inLowestDenomination: false,
+        }),
+        stack: item.document.system.getValue?.({
+          single: false,
+          recursive: true,
+          inLowestDenomination: false,
+        }),
       };
     }
   }

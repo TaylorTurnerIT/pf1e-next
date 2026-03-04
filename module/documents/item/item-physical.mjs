@@ -74,7 +74,13 @@ export class ItemPhysicalPF extends ItemPF {
         until: "PF1 vNEXT+1",
       }
     );
-    options.ratio = options.sellValue;
+    if (options.sellValue !== 1) {
+      options.type = "resale"; // Assume default resale handling
+      foundry.utils.logCompatibilityWarning("PhysicalItemModel#getValue() does not use sellValue option", {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      });
+    }
     return this.system.getValue(options);
   }
 

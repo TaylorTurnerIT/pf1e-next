@@ -1333,9 +1333,17 @@ export const unequippableLoot = new Set(
 );
 
 /**
- * Loot subtypes that are always full value.
+ * Default sale ratios when .getValue() is called with type:"resale".
+ *
+ * Anything with ratio of 1 will also be ignored by loot sheet sale rate configuration.
  */
-export const fullValueGoods = new Set(/** @type {const} */ (["tradeGoods", "treasure"]));
+export const saleRatios = /** @type {const} */ ({
+  default: 0.5,
+  loot: {
+    tradeGoods: 1,
+    treasure: 1,
+  },
+});
 
 /**
  * The subtypes for ammo type loot items
