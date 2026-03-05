@@ -114,7 +114,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     return options;
   }
 
-  static PRELOAD_TEMPLATES = ["systems/pf1/templates/apps/script-category-select.hbs"];
+  static PRELOAD_TEMPLATES = [];
 
   /**
    * @hidden
@@ -166,6 +166,9 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
         "systems/pf1/templates/items/parts/item-action-summary.hbs",
         "systems/pf1/templates/items/parts/item-resistances.hbs",
         "systems/pf1/templates/items/parts/item-summary.hbs",
+        "systems/pf1/templates/apps/script-category-select.hbs",
+        "systems/pf1/templates/tooltips/item-weight-tooltip.hbs",
+        "systems/pf1/templates/tooltips/item-price-tooltip.hbs",
       ],
     },
   };
@@ -783,77 +786,72 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
    * @param {HTMLElement} target
    * @returns {string}
    */
-  _getSidebarTooltipContent(event, target) {
+  async _getSidebarTooltipContent(event, target) {
     const type = event.target.dataset.tooltipType;
     const content = [];
     switch (type) {
       case "weight":
-        this._onHoverWeightTooltip(event, content);
+        await this._onHoverWeightTooltip(event, content);
         break;
       case "price":
-        this._onHoverPriceTooltip(event, content);
+        await this._onHoverPriceTooltip(event, content);
         break;
       case "unidprice":
-        this._onHoverPriceTooltip(event, content, false);
+        await this._onHoverPriceTooltip(event, content, false);
         break;
     }
     return content.join("<br>");
   }
 
-  _onHoverWeightTooltip(event, content) {
+  async _onHoverWeightTooltip(event, content) {
+    const item = this.document;
+    /** @type {pf1.models.item.abstract.PhysicalItemModel} */
+    const system = item.system;
+
     const unit = pf1.settings.weight.metric ? pf1.config.weightUnitsShort.kg : pf1.config.weightUnitsShort.lbs;
 
     // TODO: better i18n support
+
     // Base weight
-    const base = pf1.utils.limitPrecision(this.item.system.weight.converted.value, 3);
-    content.push(game.i18n.format("PF1.StackDetails.Base", { value: `${base} ${unit}` }));
+    const mult = this.item.getWeightMultiplier();
 
-    // Multiplier
-    const wmult = this.item.getWeightMultiplier();
-    if (wmult !== 1) content.push(game.i18n.localize("PF1.WeightMult") + ": " + `×${wmult}`);
+    const html = await foundry.applications.handlebars.renderTemplate(
+      "systems/pf1/templates/tooltips/item-weight-tooltip.hbs",
+      {
+        quantity: system.quantity,
+        multiplier: mult,
+        haveMultiplier: mult !== 1,
+        unit,
+        ...system.weight.converted,
+      }
+    );
 
-    // Single item
-    const one = pf1.utils.limitPrecision(this.item.system.weight.converted.one, 3);
-    if (one !== base) content.push(game.i18n.format("PF1.StackDetails.PerItem", { value: `${one} ${unit}` }));
-
-    // Entire stack
-    if (this.item.system.quantity > 1) {
-      const total = pf1.utils.limitPrecision(this.item.system.weight.converted.total, 3);
-      content.push(game.i18n.format("PF1.StackDetails.Stack", { value: `${total} ${unit}` }));
-    }
+    content.push(html);
   }
 
-  _onHoverPriceTooltip(event, content, identified = true) {
-    /** @type {pf1.models.item.PhysicalItemModel} */
+  async _onHoverPriceTooltip(event, content, identified = true) {
+    /** @type {pf1.models.item.abstract.PhysicalItemModel} */
     const system = this.item.system;
 
-    let cp = system.getValue({ single: true, forceUnidentified: !identified });
-
-    cp = Math.floor(cp); // getValue() can return decimals
     const baseUnit = pf1.config.currency.base;
 
-    const valueParts = (cp) => pf1.utils.currency.format({ [baseUnit]: cp });
+    const one = system.getValue({ single: true, forceUnidentified: !identified });
+    const base = system.getValue({ base: true, forceUnidentified: !identified });
 
-    const inline = [];
-    const baseValue = valueParts(cp);
-    if (baseValue) inline.push(baseValue);
+    const html = await foundry.applications.handlebars.renderTemplate(
+      "systems/pf1/templates/tooltips/item-price-tooltip.hbs",
+      {
+        quantity: system.quantity,
+        one,
+        base,
+        labels: {
+          base: pf1.utils.currency.format({ [baseUnit]: base }),
+          one: pf1.utils.currency.format({ [baseUnit]: one }),
+        },
+      }
+    );
 
-    // Add base zero if no value
-    if (inline.length === 0) {
-      inline.push(game.i18n.format(`PF1.Currency.Inline.${pf1.config.currency.standard}`, { value: 0 }));
-    }
-
-    // Include base price if it differs from per item price
-    const base = system.getValue({ base: true, forceUnidentified: identified === false });
-
-    if (cp !== base || system.quantity > 1) {
-      const inlineBase = valueParts(base);
-      content.push(game.i18n.format("PF1.StackDetails.Base", { value: inlineBase }));
-    }
-
-    if (system.quantity > 1) {
-      content.push(game.i18n.format("PF1.StackDetails.PerItem", { value: pf1.utils.i18n.join(inline) }));
-    }
+    content.push(html);
   }
 
   /**
@@ -2044,7 +2042,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
    * @param {HTMLElement} target
    */
   async _onDisplaySidebarTooltip(event, target) {
-    const content = this._getSidebarTooltipContent(event, target);
+    const content = await this._getSidebarTooltipContent(event, target);
     if (!content) return;
 
     const template = document.createElement("template");

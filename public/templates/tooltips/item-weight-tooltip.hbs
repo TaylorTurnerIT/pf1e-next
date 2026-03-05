@@ -1,0 +1,34 @@
+<section class="weight-details">
+  <label>{{localize "PF1.StackDetails.Base"}}</label>
+  <span class="value">{{localeNumber value}}</span>
+  <span class="unit">{{unit}}</span>
+
+  {{#if haveMultiplier}}
+    <label>{{localize "PF1.WeightMult"}}</label>
+    <span class="multiplier">{{multiplier}}</span>
+    <span></span>
+  {{/if}}
+
+  {{#if (ne value one)}}
+    <label>{{localize "PF1.StackDetails.PerItem"}}</label>
+    <span class="value">{{one}}</span>
+    <span class="unit">{{unit}}</span>
+  {{/if}}
+
+  {{! Stack }}
+  {{#if (gt quantity 1)}}
+  <label>{{localize "PF1.StackDetails.Stack"}}</label>
+  <span class="value">{{localeNumber total}}</span>
+  <span class="unit">{{unit}}</span>
+  {{/if}}
+
+  {{! Container }}
+  {{#if contents}}
+    <label>{{localize "PF1.StackDetails.Contents"}}</label>
+    <span class="value">{{localeNumber contents}}</span>
+    <span class="unit">{{unit}}</span>
+    <label>{{localize "PF1.StackDetails.Total"}}</label>
+    <span class="value">{{localeNumber total decimals=2}}</span>
+    <span class="unit">{{unit}}</span>
+  {{/if}}
+</section>

@@ -244,7 +244,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
         "systems/pf1/templates/actors/parts/actor-item-summary.hbs",
         "systems/pf1/templates/internal/item-search.hbs",
         "systems/pf1/templates/internal/table_magic-items.hbs",
-        "systems/pf1/templates/extended-tooltip.hbs",
+        "systems/pf1/templates/tooltips/extended-tooltip.hbs",
+        "systems/pf1/templates/tooltips/item-weight-tooltip.hbs",
       ],
     },
   };
@@ -1083,32 +1084,25 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * @param {HTMLElement} target
    */
   async _onWeightTooltip(event, target) {
-    const itemId = target.closest("[data-item-id]").dataset.itemId;
+    const { itemId } = target.closest("[data-item-id]").dataset;
     /** @type {ItemPF} */
     const item = this.actor.items.get(itemId);
+    if (!item?.isPhysical) return;
 
-    if (!item.isPhysical) return;
+    /** @type {pf1.models.item.abstract.PhysicalItemModel} */
+    const system = item.system;
 
-    const weight = item?.system.weight?.converted;
-
-    const contents = [];
-    const quantity = item.system.quantity || 0;
-    contents.push(game.i18n.format("PF1.StackDetails.Base", { value: weight.value }));
-    if (quantity > 1)
-      contents.push(
-        game.i18n.format("PF1.StackDetails.Stack", {
-          value: pf1.utils.limitPrecision(weight.value * quantity, 2, "floor"),
-        })
-      );
-    if (weight.contents > 0) {
-      contents.push(
-        game.i18n.format("PF1.StackDetails.Contents", { value: weight.contents }),
-        game.i18n.format("PF1.StackDetails.Total", { value: weight.total })
-      );
-    }
+    const unit = pf1.settings.weight.metric ? pf1.config.weightUnitsShort.kg : pf1.config.weightUnitsShort.lbs;
 
     const template = document.createElement("template");
-    template.innerHTML = contents.join("<br>");
+    template.innerHTML = await foundry.applications.handlebars.renderTemplate(
+      "systems/pf1/templates/tooltips/item-weight-tooltip.hbs",
+      {
+        quantity: system.quantity,
+        ...system.weight.converted,
+        unit,
+      }
+    );
 
     game.tooltip.activate(target, {
       html: template.content,
@@ -1157,7 +1151,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
     const template = document.createElement("template");
     template.innerHTML = await foundry.applications.handlebars.renderTemplate(
-      "systems/pf1/templates/extended-tooltip.hbs",
+      "systems/pf1/templates/tooltips/extended-tooltip.hbs",
       context
     );
 

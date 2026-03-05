@@ -1,0 +1,17 @@
+#tooltip.pf1 {
+  .price-details {
+    display: grid;
+    grid-template-columns: 3fr min-content;
+    gap: 0 0.5rem;
+
+    label {
+      text-align: left;
+    }
+    .multiplier,
+    .value {
+      text-align: right;
+      color: gold;
+      white-space: nowrap;
+    }
+  }
+}

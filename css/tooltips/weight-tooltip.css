@@ -1,0 +1,27 @@
+#tooltip.pf1 {
+  .weight-details {
+    display: grid;
+    grid-template-columns: minmax(3em, 1fr) min-content min-content;
+    gap: 0 0.3rem;
+
+    label {
+      text-align: left;
+    }
+    .multiplier,
+    .value {
+      text-align: right;
+      color: gold;
+    }
+
+    .unit {
+      text-align: left;
+      color: goldenrod;
+    }
+
+    .multiplier {
+      &::before {
+        content: "×";
+      }
+    }
+  }
+}

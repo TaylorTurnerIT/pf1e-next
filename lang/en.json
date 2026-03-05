@@ -2681,11 +2681,11 @@
     "Weight": "Weight",
     "WeightMult": "Weight Multiplier",
     "StackDetails": {
-      "Base": "Base: {value}",
-      "PerItem": "Per Item: {value}",
-      "Stack": "Stack: {value}",
-      "Contents": "Contents: {value}",
-      "Total": "Total: {value}"
+      "Base": "Base",
+      "PerItem": "Per Item",
+      "Stack": "Stack",
+      "Contents": "Contents",
+      "Total": "Total"
     },
     "Base": "Base",
     "TempShort": "Temp.",

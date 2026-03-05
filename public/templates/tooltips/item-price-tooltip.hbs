@@ -1,0 +1,9 @@
+<section class="price-details">
+  <label>{{localize "PF1.StackDetails.Base"}}</label>
+  <span class="value">{{labels.base}}</span>
+
+  {{#if (gt quantity 1)}}
+    <label>{{localize "PF1.StackDetails.PerItem"}}</label>
+    <span class="value">{{labels.one}}</span>
+  {{/if}}
+</section>

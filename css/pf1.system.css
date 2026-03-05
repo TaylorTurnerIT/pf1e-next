@@ -26,7 +26,7 @@
 @import "widgets.css";
 @import "widgets/_index.css";
 @import "foundry/_index.css";
-@import "tooltips.css";
+@import "tooltips/_index.css";
 
 @import "apps/_index.css";
 @import "roll/_index.css";

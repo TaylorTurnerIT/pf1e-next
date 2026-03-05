@@ -92,6 +92,7 @@ export function actionDamage(action, _rollData, options) {
  *
  * @group Handlebars
  * @internal
+ * @deprecated
  * @param {number} number
  * @param {object} [context]
  * @param {object} [context.hash]
@@ -100,8 +101,26 @@ export function actionDamage(action, _rollData, options) {
  * @returns {number|string} - Formatted number
  */
 export function numberFormatAlt(number, { hash } = {}) {
+  if (hash.decimals) number = pf1.utils.limitPrecision(number, hash.decimals);
   if (hash.fraction) return pf1.utils.fractionalToString(number);
-  else return pf1.utils.limitPrecision(number, hash.decimals);
+  return number;
+}
+
+/**
+ * @example
+ * ```hbs
+ * {{fractional 5.5}} -> 5 1/2
+ * ```
+ * @param {number} number
+ * @returns {string}
+ */
+export function fractional(number) {
+  return pf1.utils.fractionalToString(number);
+}
+
+export function localeNumber(number, { hash } = {}) {
+  if (hash.decimals) number = pf1.utils.limitPrecision(number, hash.decimals);
+  return pf1.utils.i18n.numberFormat(number);
 }
 
 /**
@@ -116,6 +135,8 @@ export function register() {
     actionRange,
     actionDamage,
     numberFormatAlt,
+    fractional,
+    localeNumber,
   };
 
   for (const [id, fn] of Object.entries(helpers)) {
