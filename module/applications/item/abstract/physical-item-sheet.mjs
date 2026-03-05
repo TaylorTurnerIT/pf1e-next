@@ -245,7 +245,7 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
 
     let disableEquipping = false;
     if (item.inContainer) {
-      if (item.canEquip === false) disableEquipping = true;
+      if (item.system.canEquip === false) disableEquipping = true;
       else if (context.isImplant) disableEquipping = true;
     }
 
