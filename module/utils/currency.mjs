@@ -115,11 +115,22 @@ export function convert(cp, target, { pad = true } = {}) {
 /**
  * Format currency into human readable string
  *
+ * @example
+ * ```js
+ * pf1.utils.currency.format({gp: 0.15}); // => "1 sp, 5 cp"
+ * pf1.utils.currency.format({cp: 1500}); // => "15 gp"
+ * pf1.utils.currency.format({pp: 2, gp: 20, cp: 33}); // => "40 gp, 3 sp, 3 cp"
+ * pf1.utils.currency.format({pp: 0}); // => "0 gp"
+ * pf1.utils.currency.format({gp: 0}, {pad:false}); // => ""
+ * ```
+ *
  * @experimental
- * @param {object} currency
+ * @param {Record<CoinType,number>} currency
+ * @param {object} [options]
+ * @param {boolean} [options.pad] - Add padding result if there's no currencies, by default "0 gp".
  * @returns {string}
  */
-export function format(currency) {
+export function format(currency, { pad = true } = {}) {
   const base = pf1.utils.currency.merge(currency, pf1.config.currency.base);
   const totalValue = pf1.utils.currency.uniform(base, { pad: false });
 
@@ -127,7 +138,9 @@ export function format(currency) {
     game.i18n.format(`PF1.Currency.Inline.${key}`, { value: pf1.utils.i18n.numberFormat(value) })
   );
 
-  return pf1.utils.i18n.join(inlined);
+  if (inlined.length) return pf1.utils.i18n.join(inlined);
+  if (pad) return game.i18n.format(`PF1.Currency.Inline.${pf1.config.currency.standard}`, { value: 0 });
+  return "";
 }
 
 /**
