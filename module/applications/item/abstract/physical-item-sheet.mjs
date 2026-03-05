@@ -378,4 +378,17 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
   static async _onEditCreation(event, target) {
     pf1.applications.ItemCreationEditor.open(this.item);
   }
+
+  /**
+   * Override to support items in containers.
+   *
+   * @override
+   * @hidden
+   */
+  async _processSubmitData(event, form, submitData, options = {}) {
+    if (this.item.inContainer) {
+      return this.document.update(submitData, options);
+    }
+    return super._processSubmitData(event, form, submitData, options);
+  }
 }
