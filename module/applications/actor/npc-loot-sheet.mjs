@@ -75,10 +75,6 @@ export class LootSheetPF extends ActorSheetPF {
     return parts;
   }
 
-  get currentPrimaryTab() {
-    return "inventory";
-  }
-
   /**
    * @hidden
    * @override

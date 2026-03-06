@@ -276,14 +276,6 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     return parts;
   }
 
-  get currentPrimaryTab() {
-    return this._tabs.find((t) => t.group === "primary")?.active || null;
-  }
-
-  get currentSpellbookKey() {
-    return this._tabs.find((t) => t.group === "spellbooks")?.active || "primary";
-  }
-
   #INTERACT_COOLDOWN = 100; // ms
   #LAST_INTERACTION = -Infinity;
   /**
@@ -4521,7 +4513,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
     // Set spellbook to currently viewed one
     if (data.type === "spell") {
-      data.system.spellbook = this.currentSpellbookKey;
+      data.system.spellbook = this.tabGroups.spellbooks;
     }
 
     // Apply actor size to physical items, assuming they're appropriately sized for them
@@ -4624,9 +4616,9 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       }
 
       // Import spell as consumable
-      if (itemData.type === "spell" && this.currentPrimaryTab !== "spellbook") {
+      if (itemData.type === "spell" && this.tabGroups.primary !== "spellbook") {
         const spells = this.actor.system.spells ?? {};
-        const spellType = spells[this.currentSpellbookKey]?.kind || "arcane";
+        const spellType = spells[this.tabGroups.spellbooks]?.kind || "arcane";
 
         const resultData = await pf1.documents.item.ItemSpellPF.toConsumablePrompt(itemData, {
           spellType,
