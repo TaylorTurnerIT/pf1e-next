@@ -3,7 +3,6 @@
     --input-height: 1em;
 
     flex: 0 0 var(--pf1-header-height);
-    border-bottom: 1px solid var(--color-border);
     align-items: center;
 
     .header-details {
