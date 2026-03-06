@@ -4251,7 +4251,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     }
 
     // Hide empty section if requested, but only if the section is not being explicitly wanted displayed
-    if (section.filters.empty && !inSectionFilters && section.items.length === 0) {
+    if (section.filters.empty && !inSectionFilters && !(section.items?.length > 0)) {
       section._hidden = true;
     }
   }
