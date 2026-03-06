@@ -425,7 +425,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
 
     // Sort spells into their respective levels
     for (const spell of spells) {
-      const lvl = spell.level ?? min;
+      const lvl = spell.system.level ?? min;
       const levelData = spellbook[lvl] ?? invalidLevelData;
 
       levelData.items.push(spell);

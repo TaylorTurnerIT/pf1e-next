@@ -107,14 +107,14 @@
         </div>
 
         <div class="item-detail item-damage tooltip" data-tooltip-extended="item.{{id}}.damage">
-          {{#if hasDamage}}
-            <label class="resolved-formula">{{actionDamage document.defaultAction}}</label>
+          {{#if defaultAction.hasDamage}}
+            <label class="resolved-formula">{{actionDamage defaultAction}}</label>
           {{/if}}
         </div>
 
         <div class="item-detail item-range" data-tooltip-extended="item.{{id}}.range">
           {{#if hasRange}}
-          <label>{{actionRange document.defaultAction null}}</label>
+          <label>{{actionRange defaultAction null}}</label>
           {{/if}}
         </div>
 
@@ -130,13 +130,13 @@
 
         <div class="item-detail item-uses flexrow" data-tooltip-extended="item.{{id}}.resources">
           {{#if isCharged}}
-          <span class="text-box value allow-relative wheel-adjust" data-wheel-step="1" data-for="item.{{id}}.uses" data-dtype="Number">{{charges}}</span>
-            {{#unless noMaxCharges}}
+          <span class="text-box value allow-relative wheel-adjust" data-wheel-step="1" data-for="item.{{id}}.uses" data-dtype="Number">{{uses.value}}</span>
+            {{#unless uses.unlimited}}
             <span class="sep"> / </span>
-            <span class="max">{{maxCharges}}</span>
+            <span class="max">{{uses.max}}</span>
             {{/unless}}
-          {{else if usesAmmo}}
-          <span class="ammo-remaining">{{ammoRemaining}}</span>
+          {{else if ammo.used}}
+          <span class="ammo-remaining">{{ammo.left}}</span>
           {{/if}}
         </div>
 

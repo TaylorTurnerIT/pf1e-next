@@ -478,9 +478,11 @@
     section.feats-body {
       overflow-y: auto;
 
-      .feats-group {
-        .item-detail.item-type {
-          flex: 0 0 40px;
+      .item-detail.item-type {
+        flex: 0 0 40px;
+
+        &.ability-type-na {
+          color: var(--color-text-subtle);
         }
       }
     }

@@ -33,7 +33,7 @@
     <li class="item draggable flexrow{{#if disabled}} disabled{{/if}}{{#if isEmpty}} empty{{/if}}{{#if destroyed}} destroyed{{else if isBroken}} broken{{/if}}" data-item-id="{{id}}">
       <div class="item-image" data-action="displayItemCard" style='background-image: url({{img}})' data-tooltip="PF1.DisplayInChat"></div>
       <div class="item-name" data-action="itemClick">
-        <span class="quantity{{#if isStack}} stack{{/if}}{{#if isEmpty}} empty{{else if (eq system.quantity 1)}} singular{{/if}}">{{quantity}}</span>
+        <span class="quantity{{#if isStack}} stack{{/if}}{{#if isEmpty}} empty{{else if (eq system.quantity 1)}} singular{{/if}}">{{system.quantity}}</span>
         <h4>{{name}}</h4>
       </div>
 
@@ -58,7 +58,7 @@
       {{/if}}
 
       <div class="item-detail item-weight" data-hover="weight">
-        <span{{#if (eq document.system.weight.total 0)}} class="null"{{/if}}>{{numberFormatAlt system.weight.converted.total decimals=2}} {{@root.units.weight}}</span>
+        <span{{#if (eq system.weight.total 0)}} class="null"{{/if}}>{{numberFormatAlt system.weight.converted.total decimals=2}} {{@root.units.weight}}</span>
       </div>
 
       {{#if @root.isGM}}
@@ -70,10 +70,10 @@
       <div class="item-detail item-uses flexrow"
         data-tooltip-extended="item.{{id}}.resources">
         {{#if isCharged}}
-        <input type="text" class="select-on-click blended wheel-adjust" data-wheel-step="1" data-min="0" {{#unless noMaxCharges}}data-max="{{maxCharges}}"{{/unless}} data-for="item.{{id}}.uses" value="{{system.uses.value}}" data-dtype="Number">
-        {{#unless noMaxCharges}}
+        <input type="text" class="select-on-click blended wheel-adjust" data-wheel-step="1" data-min="0" {{#unless uses.unlimited}}data-max="{{uses.max}}"{{/unless}} data-for="item.{{id}}.uses" value="{{system.uses.value}}" data-dtype="Number">
+        {{#unless uses.unlimited}}
         <span class="sep"> / </span>
-        <span class="max">{{maxCharges}}</span>
+        <span class="max">{{uses.max}}</span>
         {{/unless}}
         {{/if}}
       </div>

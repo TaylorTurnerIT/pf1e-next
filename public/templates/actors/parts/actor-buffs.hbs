@@ -79,17 +79,17 @@
       <li class="item flexrow draggable" data-item-id="{{id}}">
         <div class="item-image" data-action="displayItemCard" style='background-image: url({{img}})' data-tooltip="PF1.DisplayInChat"></div>
         <div class="item-name" data-action="toggleItemSummary">
-            <h4>{{name}}</h4>
+          <h4>{{name}}</h4>
         </div>
 
         <div class="item-detail item-duration">
-            <span class="">{{#if labels.duration}}{{labels.duration}}{{/if}}</span>
+          <span class="">{{#if labels.duration}}{{labels.duration}}{{/if}}</span>
         </div>
 
         <div class="item-detail item-level">
           <span class="text-box allow-relative wheel-adjust" data-dtype="Number"
             data-wheel-step="1" data-min="0"
-            data-for="item.{{id}}.level">{{#if level}}{{level}}{{/if}}</span>
+            data-for="item.{{id}}.level">{{#if system.level}}{{system.level}}{{/if}}</span>
         </div>
 
         {{#if ../interface.actions}}
@@ -107,7 +107,7 @@
         <div class="item-detail item-uses flexrow" data-tooltip-extended="item.{{id}}.resources">
           {{#if isCharged}}
           <span class="text-box value allow-relative wheel-adjust" data-wheel-step="1" data-for="item.{{id}}.uses" data-dtype="Number">{{uses.value}}</span>
-            {{#unless noMaxCharges}}
+            {{#unless uses.unlimited}}
             <span class="sep"> / </span>
             <span class="max">{{uses.max}}</span>
             {{/unless}}
@@ -115,7 +115,7 @@
         </div>
 
         <div class="item-detail item-active">
-          <input type="checkbox" {{checked active}} data-for="item.{{id}}.active">
+          <input type="checkbox" {{checked isActive}} data-for="item.{{id}}.active">
         </div>
 
         <div class="item-controls">

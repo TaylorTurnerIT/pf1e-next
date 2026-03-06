@@ -226,52 +226,6 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
 
   /**
    * @protected
-   * @param {pf1.documents.item.ItemPhysicalPF} item - Item document
-   * @param {object} context - Render context
-   * @returns {object} - Item render data
-   */
-  _prepareItem(item, context) {
-    const itemData = item.system;
-    const result = { ...item };
-    result.id = item.id; // Alias
-    result.name = item.name;
-    result.img ||= item.getDefaultArtwork();
-    result.subType = item.subType;
-    result.document = item;
-    result.labels = item.getLabels();
-    result.isCharged = !item.isSingleUse && item.isCharged;
-    result.charges = result.isCharged ? item.charges : Infinity;
-    result.hasAttack = item.hasAttack;
-    result.hasDamage = item.hasDamage;
-    result.hasAction = item.hasAction || item.isCharged;
-    result.showIdentified = item.system.showIdentified !== false;
-
-    result.hasUses = item.system.uses?.max > 0;
-
-    result.quantity = itemData.quantity || 0;
-    result.isStack = result.quantity > 1;
-    result.destroyed = itemData.hp?.value <= 0;
-    result.isEmpty = result.quantity <= 0;
-    result.isBroken = item.system.isBroken;
-
-    result.price = null;
-
-    if (!result.isEmpty && result.isCharged) {
-      if (result.charges <= 0) result.isEmpty = true;
-    }
-
-    if (result.isCharged) {
-      result.maxCharges = item.system.maxCharges;
-      result.noMaxCharges = !Number.isFinite(result.maxCharges);
-    }
-
-    result.disabled = result.isEmpty || result.destroyed || false;
-
-    return result;
-  }
-
-  /**
-   * @protected
    * @param {object} context - Render context
    */
   _prepareContents(context) {
@@ -280,9 +234,12 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
       .map((data) => ({ ...data }))
       .sort((a, b) => a.sort - b.sort);
 
+    // Use functionality from base actor sheet
+    const actorSheet = pf1.applications.actor.abstract.ActorSheetPF;
+
     // The item's items
     context.items = this.item.items
-      .map((item) => this._prepareItem(item))
+      .map((item) => actorSheet._prepareItem(item))
       .sort((a, b) => (a.sort || 0) - (b.sort || 0));
 
     // Organize Inventory

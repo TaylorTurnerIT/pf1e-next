@@ -550,8 +550,17 @@ export class PhysicalItemModel extends ActionItemModel {
   get isActive() {
     if (this.parent.inContainer) return false;
     if (this.quantity === 0) return false;
-    if (this.hp.value <= 0) return false; // Destroyed
+    if (this.isDestroyed) return false;
     return this.equipped === true;
+  }
+
+  /**
+   * Is the item destroyed?
+   *
+   * @type {boolean}
+   */
+  get isDestroyed() {
+    return this.hp.value <= 0;
   }
 
   /**

@@ -1,6 +1,3 @@
-import { RollPF } from "@dice/roll.mjs";
-import { renderCachedTemplate } from "@utils/handlebars/templates.mjs";
-
 /**
  * Abstract actor sheet for all actor types.
  *
@@ -411,7 +408,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     context.token = this.token;
 
     context.items = this.actor.items
-      .map((item) => this._prepareItem(item))
+      .map((item) => this.constructor._prepareItem(item))
       .sort((a, b) => (a.sort || 0) - (b.sort || 0));
 
     context.filters = this._filters;
@@ -449,50 +446,75 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * @param {pf1.documents.item.ItemPF} item - Original document
    * @returns {object} - Data fed to the sheet
    */
-  _prepareItem(item) {
-    const type = item.type;
-    const subType = item.subType;
+  static _prepareItem(item) {
+    const { name, id, img, sort, type, subType } = item;
 
-    const result = { ...item.system };
-    result.document = item;
-    result.system = item.system;
-    result.type = type;
-    result.id = item.id;
-    result.img = item.img;
-    result.isActive = item.system.isActive;
-    result.isPhysical = item.isPhysical ?? false;
-    result.isPhysicalLike = item.system.isQuasiPhysical ?? false;
-    result.isSingleUse = item.system.isSingleUse;
-    result.isCharged = item.system.isCharged;
-    if (result.isCharged) {
-      result.hasResource = result.isCharged && !result.isSingleUse;
-      result.charges = item.system.charges;
-      result.maxCharges = item.system.maxCharges;
-      result.noMaxCharges = !Number.isFinite(result.maxCharges);
-      result.hasUses = result.maxCharges > 0;
-    }
+    /** @type {pf1.models.item.abstract.BaseItemModel} */
+    const system = item.system;
 
     const defaultAction = item.defaultAction;
     const rollData = defaultAction?.getRollData() ?? item.getRollData();
 
-    result.labels = item.getLabels({ actionId: defaultAction?.id, rollData });
-    result.hasAction =
-      item.hasAction || item.getScriptCalls("use").length > 0 || item.getScriptCalls("postUse").length > 0;
+    const typeLabelId = `PF1.Subtypes.Item.${type}.${subType}.Single`;
+
+    const result = {
+      name,
+      id,
+      img,
+      type,
+      subType,
+      typeLabel: game.i18n.has(typeLabelId) ? game.i18n.localize(typeLabelId) : undefined,
+      sort,
+      document: item,
+      defaultAction,
+      system,
+      isActive: system.isActive,
+      disabled: undefined,
+
+      isPhysical: item.isPhysical,
+      isPhysicalLike: system.isQuasiPhysical ?? false,
+      isSingleUse: system.isSingleUse,
+      isCharged: system.isCharged,
+
+      labels: item.getLabels({ actionId: defaultAction?.id, rollData }),
+      hasAction: !!defaultAction || item.getScriptCalls("use").length > 0 || item.getScriptCalls("postUse").length > 0,
+      showIdentified: system.showIdentified !== false,
+      // Some non-physical items simulate broken state
+      isBroken: system.isBroken ?? false,
+
+      uses: {
+        resource: false,
+        value: null,
+        max: null,
+        unlimited: null,
+        hasUses: false,
+      },
+
+      // Type specific data
+      xpUnbound: undefined,
+
+      // Physical only
+      isStack: false,
+      destroyed: false,
+      isEmpty: false,
+    };
+
+    result.disabled = !result.isActive;
+
+    if (result.isCharged) {
+      result.uses.resource = !result.isSingleUse;
+      result.uses.value = system.charges;
+      result.uses.max = system.maxCharges;
+      result.uses.unlimited = !Number.isFinite(result.uses.max);
+    }
+
     if (defaultAction) {
       result.hasAttack = defaultAction.hasAttack;
-      result.hasMultiAttack = defaultAction.hasMultiAttack;
-      result.hasDamage = defaultAction.hasDamage;
       result.hasRange = defaultAction.hasRange;
-      result.hasEffect = defaultAction.hasEffect;
-      if (this._canShowRange(item)) {
-        result.range = foundry.utils.mergeObject(
-          defaultAction?.range ?? {},
-          {
-            min: defaultAction?.getRange({ type: "min", rollData }),
-            max: defaultAction?.getRange({ type: "max", rollData }),
-          },
-          { inplace: false }
-        );
+      if (result.hasRange) {
+        result.range = { ...defaultAction.range };
+        result.range.min = defaultAction.getRange({ type: "min", rollData });
+        result.range.max = defaultAction.getRange({ type: "max", rollData });
       }
 
       if (result.hasAttack) {
@@ -511,45 +533,40 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
         })`;
       }
 
-      result.usesAmmo = !!defaultAction.ammo?.type;
-      if (result.usesAmmo && defaultAction.ammo?.cost > 0) {
-        result.ammoRemaining = this.actor.items.get(defaultAction.item.system.ammo?.default)?.system.quantity ?? 0;
+      result.ammo = {
+        used: !!defaultAction.ammo?.type,
+        left: null,
+      };
+
+      if (result.ammo.used && defaultAction.ammo?.cost > 0) {
+        result.ammo.left = item.actor?.items.get(system.ammo?.default)?.system.quantity ?? 0;
       }
     }
 
-    result.sort = item.sort;
-    result.showIdentified = item.system.showIdentified !== false;
-    result.name = item.name; // Copy name over from item to handle identified state correctly
+    if (pf1.utils.dev.isPhysical(system)) {
+      // Do not disable physical items by active state
+      result.disabled = false;
 
-    result.isEmpty = false;
-    if (result.isPhysical) {
-      result.quantity ||= 0;
-      result.isStack = result.quantity > 1;
-      result.destroyed = result.hp?.value <= 0;
-      result.isEmpty = result.quantity === 0;
-      result.disabled ||= result.destroyed;
+      result.isStack = system.quantity > 1;
+      result.destroyed = system.isDestroyed;
+      result.isEmpty = system.quantity === 0;
+
+      if (result.destroyed) result.disabled = true;
     }
 
-    // Some non-physical items simulate broken state
-    result.isBroken = item.system.isBroken ?? false;
-
-    result.uncharged = false;
+    /*
     if (result.isActive && result.isCharged && !result.isSingleUse) {
       // TODO: Do charge test in action selection instead of here
       //const smallestUsage = Math.min(...item.actions.map((a) => a.getChargeCost()));
       //const itemCharges = result.uses?.value != null ? result.uses.value : 1;
       //if (itemCharges < smallestUsage) result.empty = true;
     }
+    */
 
-    result.disabled = result.destroyed || result.uncharged || (!result.isActive && !result.isEmpty);
-
-    if (result.isPhysical) {
-      // Do not count unequipped physical items as disabled
-      if (item.system.activeState === false) result.disabled = false;
+    // Do not count unequipped physical items as disabled
+    if (result.isPhysical && item.system.activeState === false) {
+      result.disabled = false;
     }
-
-    const typeLabelId = `PF1.Subtypes.Item.${type}.${subType}.Single`;
-    result.typeLabel = game.i18n.has(typeLabelId) ? game.i18n.localize(typeLabelId) : undefined;
 
     if (item.type === "class") {
       result.xpUnbound = pf1.config.xpUnboundClasses.has(item.subType);
@@ -605,17 +622,6 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    */
   get itemValueDenomination() {
     return pf1.config.currency.standard;
-  }
-
-  /**
-   * Determine if the item can have its range shown on this sheet.
-   *
-   * @protected
-   * @param {Item} item
-   * @returns {boolean}
-   */
-  _canShowRange(item) {
-    return item.type === "attack";
   }
 
   /* -------------------------------------------- */
@@ -4056,8 +4062,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       .sort((a, b) => a.sort - b.sort);
 
     for (const i of other) {
-      const ablType = i.abilityType;
-      i.typelabel = pf1.config.abilityTypes[ablType]?.short || pf1.config.abilityTypes.na.short;
+      const { abilityType } = i.system;
+      i.typelabel = pf1.config.abilityTypes[abilityType]?.short || pf1.config.abilityTypes.na.short;
 
       const section = featureSections.find((section) => this._applySectionFilter(i, section));
       if (section) {

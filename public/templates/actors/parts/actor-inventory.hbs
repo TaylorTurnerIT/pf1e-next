@@ -49,7 +49,7 @@
       <li class="item flexrow{{#if disabled}} disabled{{/if}}{{#if isEmpty}} empty{{/if}}{{#if destroyed}} destroyed{{else if isBroken}} broken{{/if}} draggable" data-item-id="{{id}}">
         <div class="item-image" data-action="displayItemCard" style='background-image: url({{img}})' data-tooltip="PF1.DisplayInChat"></div>
         <div class="item-name" data-action="toggleItemSummary">
-          <span class="quantity{{#if isStack}} stack{{/if}}{{#if isEmpty}} empty{{else if (eq quantity 1)}} singular{{/if}}">{{quantity}}</span>
+          <span class="quantity{{#if isStack}} stack{{/if}}{{#if isEmpty}} empty{{else if (eq system.quantity 1)}} singular{{/if}}">{{system.quantity}}</span>
           <h4>{{name}}</h4>
         </div>
 
@@ -81,7 +81,7 @@
 
         <div class="item-detail item-weight" data-hover="weight">
           {{#if isPhysical}}
-          <span>{{numberFormatAlt weight.converted.total decimals=2}} {{@root.units.weight}}</span>
+          <span>{{numberFormatAlt system.weight.converted.total decimals=2}} {{@root.units.weight}}</span>
           {{/if}}
         </div>
 
@@ -104,9 +104,9 @@
         {{/unless}}
 
         <div class="item-detail item-uses flexrow" data-tooltip-extended="item.{{id}}.resources">
-          {{#if (and showIdentified hasResource)}}
+          {{#if (and showIdentified uses.resource)}}
           <span class="text-box value allow-relative wheel-adjust" data-wheel-step="1" data-for="item.{{id}}.uses" data-dtype="Number">{{uses.value}}</span>
-          {{#unless noMaxCharges}}
+          {{#unless uses.unlimited}}
           <span class="sep"> / </span>
           <span class="max">{{uses.max}}</span>
           {{/unless}}
