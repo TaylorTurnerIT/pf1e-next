@@ -62,6 +62,13 @@
       overflow: hidden;
       flex: 1;
 
+      .info-box-header {
+        h3 {
+          margin: 0;
+          border-bottom: none;
+        }
+      }
+
       .defenses,
       .combat,
       .health,
