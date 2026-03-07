@@ -1,7 +1,7 @@
 import fsp from "node:fs/promises";
 import { ViteLoggerPF } from "../vite-logger.mjs";
 import { debounceAsync, makeRetryFsFn } from "../lib.mjs";
-import { bundle } from "lightningcss";
+import { bundleCSS } from "../build-css.mjs";
 
 const FILE = "pf1.css";
 
@@ -28,17 +28,17 @@ function hotReload(code) {
 
     // Leverage Foundry's hot reloading (mimic Socket.IO format)
     /*
-  const data = {
-    packageType: "system",
-    packageId: "pf1",
-    content: new TextDecoder().decode(code),
-    path: "pf1.css",
-    extension: "css",
-  };
+    const data = {
+      packageType: "system",
+      packageId: "pf1",
+      content: new TextDecoder().decode(code),
+      path: "pf1.css",
+      extension: "css",
+    };
 
-  // Doesn't actually work
-  server.ws.send(`42["hotReload", ${JSON.stringify(data)}]`);
-  */
+    // Doesn't actually work
+    server.ws.send(`42["hotReload", ${JSON.stringify(data)}]`);
+    */
   } catch (err) {
     logger?.error(err);
   }
@@ -52,30 +52,14 @@ async function rebuildCSS(devMode = true) {
   const writeFile = makeRetryFsFn(fsp.writeFile, logger);
 
   try {
-    // FIXME: bundleAsync() randomly crashes
-    const { code, map } = bundle({
-      filename: IN_FILE,
-      minify: true,
-      sourceMap: true,
-      analyzeDependencies: false,
-      // Without targets LCSS produces outdated CSS
-      targets: {
-        chrome: 132, // Equivalent of Electron (v34.4) for v13.351
-      },
-    });
-
-    const codeCopy = Buffer.from(code);
-    const mapCopy = Buffer.from(map);
-
-    const css = new TextDecoder().decode(codeCopy);
-    //css += LINK_CSS; // BUG: https://github.com/parcel-bundler/lightningcss/issues/1167
+    const { css, map } = bundleCSS();
 
     const OUT_FILE = DEV_MODE ? DEV_OUT : BUILD_OUT;
     logger.info(`Writing ${OUT_FILE}`);
 
-    await Promise.all([writeFile(OUT_FILE, css), writeFile(`${OUT_FILE}.map`, mapCopy)]);
+    await Promise.all([writeFile(OUT_FILE, css), writeFile(`${OUT_FILE}.map`, map)]);
 
-    if (devMode) hotReload(code);
+    if (devMode) hotReload(css);
   } catch (err) {
     logger.error(err.message);
   }
@@ -114,7 +98,7 @@ export default function buildCSSFiles() {
       if (!ctx.file.includes("/css/")) return;
       if (ctx.file.startsWith(config.publicDir)) return;
 
-      delayedCSSRebuild();
+      delayedCSSRebuild(true);
     },
 
     async generateBundle() {

@@ -11,28 +11,36 @@ const OUTPUT_DEV = `public/${FILE}`;
 // Data needed to link the CSS
 const LINK_CSS = `\n/*# sourceMappingURL=${FILE}.map */`;
 
-console.log(`Writing ${OUTPUT}`);
+export function bundleCSS() {
+  // FIXME: bundleAsync() randomly crashes
+  const { code, map } = bundle({
+    filename: INPUT,
+    minify: true,
+    sourceMap: true,
+    analyzeDependencies: false,
+    // Without targets LCSS produces outdated CSS
+    targets: {
+      chrome: 132, // Equivalent of Electron (v34.4) for v13.351
+    },
+  });
 
-// FIXME: bundleAsync() randomly crashes
-const { code, map } = bundle({
-  filename: INPUT,
-  minify: true,
-  sourceMap: true,
-  analyzeDependencies: false,
-  // Without targets LCSS produces outdated CSS
-  targets: {
-    chrome: 132, // Equivalent of Electron (v34.4) for v13.351
-  },
-});
+  //const css = new TextDecoder().decode(code);
+  //css += LINK_CSS; // BUG: https://github.com/parcel-bundler/lightningcss/issues/1167
 
-const css = new TextDecoder().decode(code);
-//css += LINK_CSS; // BUG: https://github.com/parcel-bundler/lightningcss/issues/1167
+  return { css: code, map };
+}
 
-const writeFile = makeRetryFsFn(fsp.writeFile);
+if (import.meta.main) {
+  console.log(`Writing ${OUTPUT}`);
 
-await Promise.all([
-  writeFile(OUTPUT, css),
-  writeFile(`${OUTPUT}.map`, map),
-  writeFile(OUTPUT_DEV, css),
-  writeFile(`${OUTPUT_DEV}.map`, map),
-]);
+  const { css, map } = bundleCSS();
+
+  const writeFile = makeRetryFsFn(fsp.writeFile);
+
+  await Promise.all([
+    writeFile(OUTPUT, css),
+    writeFile(`${OUTPUT}.map`, map),
+    writeFile(OUTPUT_DEV, css),
+    writeFile(`${OUTPUT_DEV}.map`, map),
+  ]);
+}
