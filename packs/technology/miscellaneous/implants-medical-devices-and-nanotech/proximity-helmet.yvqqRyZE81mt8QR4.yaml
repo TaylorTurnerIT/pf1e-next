@@ -18,6 +18,14 @@ system:
         value: '1'
       name: Use
       sort: 0
+  creation:
+    cost:
+      unit: gp
+      value: 2000
+    dc: 20
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
+      Item}, production lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
@@ -35,11 +43,7 @@ system:
       approaches within 60 feet. Reduce this distance by 20 feet for each
       interposing closed door and by 20 feet for each substantial interposing
       wall. This noise is loud enough to waken the wearer from sleep, but not
-      loud enough to awaken nearby
-      sleepers.</p><h3>Construction</h3><p><strong>Craft</strong> DC 20;
-      <strong>Cost</strong> 2,000
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
-      Technological Item}, production lab</p>
+      loud enough to awaken nearby sleepers.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

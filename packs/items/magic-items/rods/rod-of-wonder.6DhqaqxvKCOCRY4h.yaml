@@ -23,6 +23,13 @@ system:
   aura:
     school: enc
   cl: 10
+  creation:
+    cost:
+      unit: gp
+      value: 6000
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.rt2cBQvEU0ANE3z4]{Craft Rod},
+      confusion, creator must be chaotic</p>
   description:
     value: >-
       <p>A rod of wonder is a strange and unpredictable device that randomly
@@ -70,10 +77,7 @@ system:
       target (50% chance) turns permanently blue, green, or purple (no
       save).</td></tr><tr><td>98–100</td><td>Flesh to stone (or stone to flesh
       if the target is stone already) if the target is within 60 feet (Fortitude
-      DC 18
-      negates).</td></tr></tbody></table><h3>Construction</h3><p><strong>Requirements</strong>
-      @UUID[Compendium.pf1.feats.Item.rt2cBQvEU0ANE3z4]{Craft Rod}, confusion,
-      creator must be chaotic; <strong>Cost</strong> 6,000 gp</p>
+      DC 18 negates).</td></tr></tbody></table>
   hp:
     base: 10
   price: 12000

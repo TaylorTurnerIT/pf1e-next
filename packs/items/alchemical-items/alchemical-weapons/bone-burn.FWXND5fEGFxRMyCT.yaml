@@ -73,6 +73,8 @@ system:
       touch: true
   baseTypes:
     - Bone Burn
+  creation:
+    dc: 20
   description:
     value: >-
       <p>This flask of volatile chemicals contains traces of graveyard dirt and
@@ -81,10 +83,8 @@ system:
       non-undead creatures, a bone burn flask functions as a normal flask of
       acid. Against undead creatures, the bone burn flask deals double damage.
       On the round following a direct hit, a skeletal undead damaged by a bone
-      burn flask takes 1d6 additional points of damage (Reflex DC 15 negates).
-      Crafting this item requires a successful DC 20 Craft (alchemy)
-      check.</p><h3>Construction</h3><p><strong>Craft (alchemy)</strong> DC
-      20</p>
+      burn flask takes 1d6 additional points of damage (Reflex DC 15
+      negates).</p>
   equipped: false
   hp:
     base: 10

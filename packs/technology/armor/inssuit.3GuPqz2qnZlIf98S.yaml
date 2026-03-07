@@ -18,6 +18,14 @@ system:
   armor:
     dex: 6
     value: 3
+  creation:
+    cost:
+      unit: gp
+      value: 9625
+    dc: 24
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
+      Arms and Armor}, military lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Type</strong> Light; <strong>Armor
@@ -31,10 +39,7 @@ system:
       wearer applies the armor's AC bonus (including enhancement bonus, if any)
       against touch and ranged touch attacks that deal energy damage. In
       addition, the inssuit provides resist energy 5 against cold, acid, and
-      electricity.</p><h3>Construction</h3><p><strong>Craft</strong> DC 24;
-      <strong>Cost</strong> 9,625
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
-      Technological Arms and Armor}, military lab</p>
+      electricity.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

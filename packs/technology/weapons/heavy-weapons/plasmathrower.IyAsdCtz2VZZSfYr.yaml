@@ -95,6 +95,14 @@ system:
       touch: true
   baseTypes:
     - Plasmathrower
+  creation:
+    cost:
+      unit: gp
+      value: 15000
+    dc: 32
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
+      Arms and Armor}, military lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Type</strong> two-handed ranged;
@@ -110,10 +118,7 @@ system:
       with no range increment; on the automatic setting, it fires individual
       bursts of plasma that can reach up to 3 range increments. Half the damage
       dealt by a plasmathrower is fire damage and the other half is electricity
-      damage.</p><h3>Construction</h3><p><strong>Craft</strong> DC 32;
-      <strong>Cost</strong> 15,000
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
-      Technological Arms and Armor}, military lab</p>
+      damage.</p>
   hands: 2
   hardness: 10
   hp:

@@ -21,6 +21,14 @@ system:
     qlgGBJUSsNQ14wOU:
       target: cmd
       text: +5 against trip
+  creation:
+    cost:
+      unit: gp
+      value: 4250
+    dc: 25
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.0yDBOWqCLugDCUeW]{Craft Cybertech},
+      cybernetics lab</p>
   description:
     instructions: <p>Remove changes if only one leg is installed</p>
     value: >-
@@ -36,11 +44,7 @@ system:
       cybernetic leg costs half the price and half the listed implantation
       value, but no significant bonus is granted to a creature with only one
       cybernetic leg. Both legs (or all legs, in the case of multilegged
-      creatures) must be replaced for the above benefits to take
-      effect.</p><h3>Construction</h3><p><strong>Craft</strong> DC 25;
-      <strong>Cost</strong> 4,250
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.0yDBOWqCLugDCUeW]{Craft
-      Cybertech}, cybernetics lab</p>
+      creatures) must be replaced for the above benefits to take effect.</p>
   hp:
     base: 10
   implant: 4

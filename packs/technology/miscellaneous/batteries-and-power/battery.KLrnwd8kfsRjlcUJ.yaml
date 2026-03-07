@@ -15,6 +15,14 @@ system:
           type: action
       name: Use
       sort: 0
+  creation:
+    cost:
+      unit: gp
+      value: 50
+    dc: 25
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
+      Item}, production lab</p>
   description:
     unidentified: <p>A small glowing silver disk that's etched with strange lines.</p>
     value: >-
@@ -40,11 +48,7 @@ system:
       circulation today are destroyed batteries; one can tell a functional
       battery from a destroyed one by the way the circuitry seems to shimmer
       slightly when reflecting light. The circuitry in a charged battery glows
-      with a soft blue radiance equal to that of a
-      candle.</p><h3>Construction</h3><p><strong>Craft</strong> DC 25;
-      <strong>Cost</strong> 50
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
-      Technological Item}, production lab</p>
+      with a soft blue radiance equal to that of a candle.</p>
   hp:
     base: 10
   price: 100

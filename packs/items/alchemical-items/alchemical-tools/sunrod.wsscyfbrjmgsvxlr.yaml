@@ -2,6 +2,7 @@ _id: wsscyfbrjmgsvxlr
 _key: '!items!wsscyfbrjmgsvxlr'
 _stats:
   coreVersion: '13.351'
+folder: gm8oRtGnrytDCA3z
 img: icons/sundries/lights/torch-brown.webp
 name: Sunrod
 system:
@@ -18,6 +19,12 @@ system:
       name: Use
       sort: 0
       tag: ignite
+  creation:
+    dc: 25
+    description: >-
+      <p><strong>Recipe</strong> (2 magnesium + 2
+      phosphorus)/ceration;</p><p><strong>Time</strong> 10 minutes;
+      <strong>Tools</strong> crucible; <strong>Type</strong> alchemical tool</p>
   description:
     value: >-
       <p>This 1-foot-long, gold-tipped iron rod glows brightly when struck (a
@@ -26,10 +33,7 @@ system:
       that area (darkness becomes dim light and dim light becomes normal
       light).</p><p>A sunrod does not increase the light level in normal light
       or bright light. It glows for 6 hours, after which the gold tip is burned
-      out and worthless.</p><h3>Alchemical Recipe</h3><p><strong>Recipe</strong>
-      (2 magnesium + 2 phosphorus)/ceration; <strong>Craft</strong>
-      25</p><p><strong>Time</strong> 10 minutes; <strong>Tools</strong>
-      crucible; <strong>Type</strong> alchemical tool</p>
+      out and worthless.</p>
   equipped: false
   hp:
     base: 10

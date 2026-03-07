@@ -19,6 +19,14 @@ system:
     acp: 4
     dex: 3
     value: 4
+  creation:
+    cost:
+      unit: gp
+      value: 30500
+    dc: 28
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
+      Arms and Armor}, production lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Type</strong> Medium; <strong>Armor
@@ -40,11 +48,7 @@ system:
       damage dealt specifically against the suit. It repairs damage at the rate
       of 2d6 points of damage per charge consumed. While repairing damage in
       this manner, the suit's other protective functions listed above are any
-      taken offline. An HEV suit has hardness 2 and 30 hit
-      points.</p><h3>Construction</h3><p><strong>Craft</strong> DC 28;
-      <strong>Cost</strong> 30,500
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
-      Technological Arms and Armor}, production lab</p>
+      taken offline. An HEV suit has hardness 2 and 30 hit points.</p>
   equipmentSubtype: mediumArmor
   hp:
     base: 10

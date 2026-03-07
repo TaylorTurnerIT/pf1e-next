@@ -45,6 +45,11 @@ system:
   aura:
     school: evo
   cl: 7
+  creation:
+    cost:
+      unit: gp
+      value: 8000
+    description: <p>Craft Wondrous Item, borrow fortune, spiritual ally</p>
   description:
     unidentified: >-
       <p>These ceramic statuette is molded in the likenesses of an armored
@@ -56,10 +61,7 @@ system:
       contains the vestige of a spirit of an ancient warrior or warbeast that
       can be called upon once per day as a standard action to manifest itself as
       a spiritual force in form of a
-      @UUID[Compendium.pf1.spells.Item.0lrux8tmaml5fkw6]{spiritual
-      ally}.</p><h3>Construction</h3><p><strong>Requierments</strong> Craft
-      Wondrous Item, borrow fortune, spiritual ally; <strong>Cost</strong> 8,000
-      gp</p>
+      @UUID[Compendium.pf1.spells.Item.0lrux8tmaml5fkw6]{spiritual ally}.</p>
   equipmentSubtype: lightArmor
   hands: null
   price: 16000

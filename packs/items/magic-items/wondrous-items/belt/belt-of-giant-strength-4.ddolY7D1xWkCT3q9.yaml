@@ -21,6 +21,13 @@ system:
       target: str
       type: enh
   cl: 8
+  creation:
+    cost:
+      unit: gp
+      value: 8000
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item},
+      @UUID[Compendium.pf1.spells.Item.05i5rxwim12hwktu]{bull's strength}</p>
   description:
     unidentified: >-
       <p>This belt is a thick leather affair, decorated with huge metal
@@ -29,11 +36,7 @@ system:
       <p>This belt is a thick leather affair, often decorated with huge metal
       buckles. The belt grants the wearer an <em>enhancement bonus</em> to
       <em>Strength</em> of +2, +4, or +6. Treat this as a temporary ability
-      bonus for the first 24 hours the belt is
-      worn.</p><h3>Construction</h3><p><strong>Requirements</strong>
-      @UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item},
-      @UUID[Compendium.pf1.spells.Item.05i5rxwim12hwktu]{bull's strength};
-      <strong>Cost</strong> 8,000 gp</p>
+      bonus for the first 24 hours the belt is worn.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

@@ -1,0 +1,70 @@
+_id: AkzQ5jZYhVLo1sQ0
+_key: '!items!AkzQ5jZYhVLo1sQ0'
+_stats:
+  coreVersion: '13.351'
+folder: Xsrr4hrzufdySmSQ
+img: icons/consumables/potions/potion-flask-corked-tied-necklace-teal.webp
+name: Vial of Efficacious Medicine
+system:
+  actions:
+    Xvvek7pTvI9JZFGY:
+      _id: Xvvek7pTvI9JZFGY
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      duration:
+        units: inst
+      name: Load
+      sort: 100000
+      uses:
+        cost: '0'
+    cTqRHSgCgUzHRJyG:
+      _id: cTqRHSgCgUzHRJyG
+      actionType: heal
+      activation:
+        type: standard
+        unchained:
+          cost: 2
+          type: action
+      damage:
+        parts:
+          - formula: 1d8+5
+      name: Use
+      sort: 200000
+  aura:
+    school: con
+  cl: 5
+  creation:
+    cost:
+      unit: gp
+      value: 4500
+    description: <p>Craft Wondrous Item, cure light wounds, polypurpose panacea</p>
+  description:
+    value: >-
+      <p>This bulbous bottle is crafted of smoked glass and causes any liquid
+      contained within to take on a significantly darker cast and twinkle with
+      motes of beautiful white light. A vial of efficacious medicine can hold a
+      single dose of an alchemical remedy, such as antitoxin or antiplague.
+      Loading a remedy into the vial is a standard action that provokes attacks
+      of opportunity. When an alchemical remedy is imbibed or applied from the
+      vial, any alchemical bonus it grants on saving throws or checks or to AC
+      or CMD increases by 2. Treat this increase as an enhancement bonus. In
+      addition, the user is healed of 1d8+5 points of damage. A vial of
+      efficacious medicine can be used up to three times per day.</p>
+  hands: null
+  hp:
+    base: 10
+  nonlethal: false
+  price: 700
+  slot: slotless
+  sources:
+    - id: PZO9445
+      pages: '17'
+  subType: wondrous
+  uses:
+    maxFormula: '3'
+    per: day
+    value: 3
+type: equipment

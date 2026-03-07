@@ -46,6 +46,13 @@ system:
   baseTypes:
     - Studded Leather Armor
   cl: 7
+  creation:
+    cost:
+      unit: gp
+      value: 7675
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.4hNO4OAWYF5vXphH]{Craft Magic Arms and
+      Armor}, @UUID[Compendium.pf1.spells.Item.n0bsyxchnigkkuqo]{confusion}</p>
   description:
     unidentified: >-
       <p>Each metal bit of this suit of studded leather looks more like a tiny
@@ -62,11 +69,7 @@ system:
       would put the creature at risk (moving through a threatened square,
       charging into a pit, and so on) it can act normally that turn. This is a
       mind-affecting sonic effect, and has no effect on creatures that do not
-      use a spoken
-      language.</p><h3>Construction</h3><p><strong>Requirements</strong>
-      @UUID[Compendium.pf1.feats.Item.4hNO4OAWYF5vXphH]{Craft Magic Arms and
-      Armor}, @UUID[Compendium.pf1.spells.Item.n0bsyxchnigkkuqo]{confusion};
-      <strong>Price</strong> 7,675 gp</p>
+      use a spoken language.</p>
   equipmentSubtype: lightArmor
   hardness: 2
   hp:

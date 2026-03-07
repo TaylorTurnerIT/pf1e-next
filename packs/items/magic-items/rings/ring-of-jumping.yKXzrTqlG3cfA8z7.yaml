@@ -13,13 +13,18 @@ system:
     sXn8q8lsdffDp3V9:
       target: skill.acr
       text: +[[5]] competence bonus on checks to make high or long jumps
+  creation:
+    cost:
+      unit: gp
+      value: 1250
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.HVu9JzllWoLzKKqH]{Forge Ring}, creator must
+      have 5 ranks in Acrobatics</p>
   description:
     value: >-
       <p>This ring continually allows the wearer to leap about, providing a +5
       competence bonus on all her Acrobatics checks made to make high or long
-      jumps.</p><h3>Construction</h3><p><strong>Requirements</strong>
-      @UUID[Compendium.pf1.feats.HVu9JzllWoLzKKqH]{Forge Ring}, creator must
-      have 5 ranks in Acrobatics; <strong>Costs</strong> 1,250 gp</p>
+      jumps.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

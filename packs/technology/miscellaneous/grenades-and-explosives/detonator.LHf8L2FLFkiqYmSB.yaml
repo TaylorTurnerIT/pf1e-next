@@ -15,6 +15,14 @@ system:
           type: action
       name: Use
       sort: 0
+  creation:
+    cost:
+      unit: gp
+      value: 250
+    dc: 23
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
+      Arms and Armor}, military lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
@@ -26,11 +34,7 @@ system:
       explosive is keyed, as a standard action the user can push a button to
       trigger the explosive. A typical detonator has a range of 1,000 feet-
       though some may have a reduced range (intentionally or otherwise) and
-      others might be enhanced by a signal booster (see page
-      51).</p><h3>Construction</h3><p><strong>Craft</strong> DC 23;
-      <strong>Cost</strong> 250
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
-      Technological Arms and Armor}, military lab</p>
+      others might be enhanced by a signal booster (see page 51).</p>
   hp:
     base: 10
   price: 500

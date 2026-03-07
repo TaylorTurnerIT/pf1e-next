@@ -42,6 +42,14 @@ system:
       touch: true
   baseTypes:
     - Vortex gun
+  creation:
+    cost:
+      unit: gp
+      value: 91000
+    dc: 33
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
+      Arms and Armor}, graviton lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Type</strong> two-handed ranged;
@@ -65,11 +73,7 @@ system:
       a vortex gun are affected as if they were struck by hurricane force winds.
       A creature protected by a force field takes no damage from a vortex gun
       but must succeed at a DC 18 Reflex save or the shot automatically depletes
-      all of the force field's remaining hit
-      points.</p><h3>Construction</h3><p><strong>Craft</strong> DC 33;
-      <strong>Cost</strong> 91,000
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
-      Technological Arms and Armor}, graviton lab</p>
+      all of the force field's remaining hit points.</p>
   hands: 2
   hardness: 10
   hp:

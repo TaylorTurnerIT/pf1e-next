@@ -18,6 +18,11 @@ system:
   aura:
     school: abj
   cl: 5
+  creation:
+    cost:
+      unit: gp
+      value: 625
+    description: <p>Craft Wondrous Item, protection from energy</p>
   description:
     unidentified: >-
       <p>These talismans bear symbols of fire and flames, surrounded by circles,
@@ -37,9 +42,7 @@ system:
       single round, he is automatically affected by
       @UUID[Compendium.pf1.spells.Item.1vh2ewwvzvxunoxk], which protects him
       from subsequent fire damage. Talismans that protect against other energy
-      types are much less
-      common.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
-      Wondrous Item, protection from energy; <strong>Cost</strong> 625 GP</p>
+      types are much less common.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

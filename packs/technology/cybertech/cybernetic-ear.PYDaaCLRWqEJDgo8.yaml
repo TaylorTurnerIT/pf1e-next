@@ -16,6 +16,14 @@ system:
     CqizRp7BJ8hAks80:
       target: allSavingThrows
       text: +4 resistance bonus on all saving throws against sonic effects
+  creation:
+    cost:
+      unit: gp
+      value: 2000
+    dc: 28
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.0yDBOWqCLugDCUeW]{Craft Cybertech},
+      cybernetics lab</p>
   description:
     instructions: <p>Remove changes if only one ear is installed</p>
     value: >-
@@ -28,10 +36,7 @@ system:
       implantation value, and install DC are for having both ears installed. A
       single cybernetic ear costs half the price and half the listed
       implantation value, but a creature must replace all of its ears to receive
-      the benefits above.</p><h3>Construction</h3><p><strong>Craft</strong> DC
-      28; <strong>Cost</strong> 2,000
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.0yDBOWqCLugDCUeW]{Craft
-      Cybertech}, cybernetics lab</p>
+      the benefits above.</p>
   hp:
     base: 10
   implant: 1

@@ -40,6 +40,14 @@ system:
       target:
         value: one willing target
       touch: true
+  creation:
+    cost:
+      unit: gp
+      value: 250
+    dc: 23
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
+      Item}, medical lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
@@ -53,10 +61,7 @@ system:
       action. Otherwise, administering liquid via a medlance is a move action. A
       medlance doesn't use charges, but after being used to administer 10
       injections, its internal sterilization mechanisms are depleted and the
-      device becomes useless.</p><h3>Construction</h3><p><strong>Craft</strong>
-      DC 23; <strong>Cost</strong> 250
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
-      Technological Item}, medical lab</p>
+      device becomes useless.</p>
   hp:
     base: 10
   price: 500

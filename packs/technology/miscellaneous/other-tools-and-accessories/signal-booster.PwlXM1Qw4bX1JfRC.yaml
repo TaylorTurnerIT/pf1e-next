@@ -18,6 +18,14 @@ system:
         value: '1'
       name: Use
       sort: 0
+  creation:
+    cost:
+      unit: gp
+      value: 4500
+    dc: 24
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
+      Item}, production lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
@@ -31,11 +39,7 @@ system:
       @UUID[Compendium.pf1.technology.Item.vkZiORtGaqdCBT2R]{commset} normally
       has a range of 1 mile, but in the area of effect of a signal booster, this
       range increases to 2 miles. For more information on signals, see the On
-      Signals sidebar on page
-      43.</p><h3>Construction</h3><p><strong>Craft</strong> DC 24;
-      <strong>Cost</strong> 4,500
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
-      Technological Item}, production lab</p>
+      Signals sidebar on page 43.</p>
   hp:
     base: 10
   price: 9000

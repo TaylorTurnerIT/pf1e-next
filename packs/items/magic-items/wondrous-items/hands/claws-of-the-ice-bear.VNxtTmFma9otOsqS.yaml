@@ -69,6 +69,11 @@ system:
       text: >-
         +[[2]] competence when using hands to aid movement and no penalty for
         icy surface
+  creation:
+    cost:
+      unit: gp
+      value: 750
+    description: <p>Craft Wondrous Item, spider climb</p>
   description:
     instructions: <p>Adjust duration of spider climb buff to 1 round when used.</p>
     unidentified: <p>A pair of spiked climbing claws.</p>
@@ -80,9 +85,7 @@ system:
       3 times per day, the wearer can activate the claws as a swift action to
       gain the benefits of spider climb for 1 round. The wearer cannot hold
       anything else in her hands while using claws of the ice bear. If used as a
-      weapon, claws of the ice bear function as spiked
-      gauntlets.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
-      Wondrous Item, spider climb; <strong>Cost</strong> 750 gp</p>
+      weapon, claws of the ice bear function as spiked gauntlets.</p>
   equipmentSubtype: lightArmor
   hands: 2
   price: 1300

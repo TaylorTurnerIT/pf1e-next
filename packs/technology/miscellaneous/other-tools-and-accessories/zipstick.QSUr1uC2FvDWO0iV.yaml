@@ -28,6 +28,14 @@ system:
         units: melee
       sort: 0
       touch: true
+  creation:
+    cost:
+      unit: gp
+      value: 10
+    dc: 18
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
+      Item}, production lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
@@ -37,11 +45,7 @@ system:
       cause 1 point of nonlethal damage with a successful touch attack. A
       zipstick is used most often to activate or deactivate items that function
       on ion-bonding technology, such as
-      @UUID[Compendium.pf1.technology.Item.XFwSKYHl8DA7qasO]{Ion
-      Tape}.</p><h3>Construction</h3><p><strong>Craft</strong> DC 18;
-      <strong>Cost</strong> 10
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
-      Technological Item}, production lab</p>
+      @UUID[Compendium.pf1.technology.Item.XFwSKYHl8DA7qasO]{Ion Tape}.</p>
   equipped: false
   hp:
     base: 10

@@ -2,9 +2,12 @@ _id: 9bGfJ3KE5ns1yYob
 _key: '!items!9bGfJ3KE5ns1yYob'
 _stats:
   coreVersion: '13.351'
+folder: kB3UEM2uyAcNWHIc
 img: systems/pf1/icons/items/potions/magic-red.jpg
 name: Dung grenade
 system:
+  creation:
+    dc: 25
   description:
     value: >-
       <p>The casing of this modified
@@ -15,8 +18,7 @@ system:
       fire damage and is covered with the grenade’s malodorous contents,
       becoming sickened for 1d4 rounds. A target can attempt a DC 15 Reflex
       saving throw to halve the damage and the duration of the sickened
-      condition. Crafting a dung grenade requires a successful DC 25 Craft
-      (alchemy) check.</p><h3>Construction</h3><p>Craft (Alchemy) DC 25</p>
+      condition.</p>
   equipped: false
   hp:
     base: 10

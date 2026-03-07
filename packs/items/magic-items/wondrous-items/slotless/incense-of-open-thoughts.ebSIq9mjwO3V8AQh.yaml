@@ -22,6 +22,11 @@ system:
   aura:
     school: div
   cl: 9
+  creation:
+    cost:
+      unit: gp
+      value: 1400
+    description: <p>Craft Wondrous Item, telepathic bond</p>
   description:
     value: >-
       <p>While a block of this sweet-scented incense burns, creatures inhaling
@@ -38,9 +43,7 @@ system:
       disperses the incense, rendering it ineffective as long as the wind
       continues. A single block of incense of open thoughts burns for 1 hour. It
       can be extinguished and relit, but each use consumes at least 10 minutes
-      of its remaining
-      duration.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
-      Wondrous Item, telepathic bond; <strong>Cost</strong> 1,400 GP</p>
+      of its remaining duration.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

@@ -18,6 +18,11 @@ system:
   aura:
     school: div
   cl: 5
+  creation:
+    cost:
+      unit: gp
+      value: 375
+    description: <p>Craft Wondrous Item, anticipate peril</p>
   description:
     unidentified: <p>These talismans are inscribed with depictions of predatory animals.</p>
     value: >-
@@ -32,8 +37,7 @@ system:
       be used later. A lesser talisman carries only enough magical energy to
       protect its wearer once, after which it crumbles to dust.</p><hr /><p>The
       first time the wearer rolls initiative, she is immediately affected by
-      @UUID[Compendium.pf1.spells.Item.ja1p1uuf8fp6fiox].</p><h3>Construction</h3><p><strong>Requirements</strong>
-      Craft Wondrous Item, anticipate peril; <strong>Cost</strong> 375 GP</p>
+      @UUID[Compendium.pf1.spells.Item.ja1p1uuf8fp6fiox].</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

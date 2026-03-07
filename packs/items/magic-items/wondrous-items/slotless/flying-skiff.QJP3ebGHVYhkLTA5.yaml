@@ -36,6 +36,14 @@ system:
     custom: true
     school: conjuration and abjuration
   cl: 12
+  creation:
+    cost:
+      unit: gp
+      value: 90000
+    description: >-
+      <p>Craft Wondrous Item, intellect fortress III*, mental barrier III*,
+      overland flight, plane shift, thought shield III*, tower of iron will
+      II*</p>
   description:
     value: >-
       <p>A flying skiff is a long, flat-bottomed vehicle akin to a naval ship,
@@ -63,10 +71,7 @@ system:
       ability to reload the siege weapon with her mind.</p></li><li><p>Once per
       day, the pilot can take a full-round action to transport the flying skiff
       and all crew onboard as
-      @UUID[Compendium.pf1.spells.Item.q3st18udsalnyz5v].</p></li></ul><h3>Construction</h3><p><strong>Requirements</strong>
-      Craft Wondrous Item, intellect fortress III*, mental barrier III*,
-      overland flight, plane shift, thought shield III*, tower of iron will II*;
-      <strong>Cost</strong> 90,000 GP</p>
+      @UUID[Compendium.pf1.spells.Item.q3st18udsalnyz5v].</p></li></ul>
   equipmentSubtype: lightArmor
   hp:
     base: 10

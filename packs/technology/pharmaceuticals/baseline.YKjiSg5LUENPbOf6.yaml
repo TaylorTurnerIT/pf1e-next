@@ -25,6 +25,14 @@ system:
         description: Fortitude negates
         type: fort
       sort: 0
+  creation:
+    cost:
+      unit: gp
+      value: 1125
+    dc: 26
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.9SLkAHfOX4UEnkmS]{Craft
+      Pharmaceutical}, medical lab</p>
   description:
     value: >-
       <p>An injection of baseline floods the brain with neuroinhibitors that
@@ -34,11 +42,7 @@ system:
       as suppressing (but not removing) any such active, ongoing effects. It can
       be resisted with a successful DC 14 Fortitude saving throw. Once a
       creature has been affected by baseline, it cannot be affected by
-      additional doses for 24
-      hours.</p><h3>Construction</h3><p><strong>Craft</strong> DC 26;
-      <strong>Cost</strong> 1,125
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.9SLkAHfOX4UEnkmS]{Craft
-      Pharmaceutical}, medical lab</p>
+      additional doses for 24 hours.</p>
   hp:
     base: 10
   price: 2250

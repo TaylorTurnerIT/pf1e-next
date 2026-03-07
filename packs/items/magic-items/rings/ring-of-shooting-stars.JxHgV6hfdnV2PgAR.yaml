@@ -278,6 +278,16 @@ system:
   aura:
     school: evo
   cl: 12
+  creation:
+    cost:
+      unit: gp
+      value: 25000
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.HVu9JzllWoLzKKqH]{Forge Ring},
+      @UUID[Compendium.pf1.spells.Item.bl71og1gklwncmt7]{faerie fire},
+      @UUID[Compendium.pf1.spells.Item.6oq1wcryviik9ice]{fireball},
+      @UUID[Compendium.pf1.spells.Item.ip9onjfp6nf1vlv9]{light},
+      @UUID[Compendium.pf1.spells.Item.m84969gni5iu4bdt]{lightning bolt}</p>
   description:
     value: >-
       <p>This ring has two modes of operation: one for when the wearer is in dim
@@ -322,14 +332,7 @@ system:
       ring for a distance of 20 feet in an arch 10 feet wide. Creatures within
       this area take 2d8 points of damage each if not wearing metal armor or
       carrying metal weapons. Any creature wearing metal armor and/or carrying a
-      metal weapon takes 4d8 points of
-      damage.</p><h3>Construction</h3><p><strong>Requirements</strong>
-      @UUID[Compendium.pf1.feats.Item.HVu9JzllWoLzKKqH]{Forge Ring},
-      @UUID[Compendium.pf1.spells.Item.bl71og1gklwncmt7]{faerie fire},
-      @UUID[Compendium.pf1.spells.Item.6oq1wcryviik9ice]{fireball},
-      @UUID[Compendium.pf1.spells.Item.ip9onjfp6nf1vlv9]{light},
-      @UUID[Compendium.pf1.spells.Item.m84969gni5iu4bdt]{lightning bolt};
-      <strong>Cost</strong> 25,000 gp</p>
+      metal weapon takes 4d8 points of damage.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

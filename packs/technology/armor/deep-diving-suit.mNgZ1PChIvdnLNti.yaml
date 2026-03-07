@@ -19,6 +19,14 @@ system:
     acp: 2
     dex: 5
     value: 3
+  creation:
+    cost:
+      unit: gp
+      value: 13000
+    dc: 26
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
+      Arms and Armor}, production lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Type</strong> Light; <strong>Armor
@@ -42,11 +50,7 @@ system:
       20 feet and a +8 bonus on Swim checks, but the armor check penalty of the
       suit doubles to x4 and its land speed reduces to 20 feet (or 15 feet for
       slower characters, as appropriate). Swim checks are never penalized by a
-      diving suit's armor check
-      penalty.</p><h3>Construction</h3><p><strong>Craft</strong> DC 26;
-      <strong>Cost</strong> 13,000
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
-      Technological Arms and Armor}, production lab</p>
+      diving suit's armor check penalty.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

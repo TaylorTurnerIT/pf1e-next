@@ -18,12 +18,13 @@ system:
         value: '10'
       name: Use
       sort: 0
+  creation:
+    dc: 20
   description:
     value: >-
       <p>Favored by young rakes and others of means, this is a crystalline
       powder resembling salt. Mixed with water, it makes a fizzing cocktail that
-      eliminates the effects of a hangover within 10 minutes of drinking
-      it.</p><h3>Construction</h3><p><strong>Craft (Alchemy)</strong> DC 20</p>
+      eliminates the effects of a hangover within 10 minutes of drinking it.</p>
   equipped: false
   hp:
     base: 10

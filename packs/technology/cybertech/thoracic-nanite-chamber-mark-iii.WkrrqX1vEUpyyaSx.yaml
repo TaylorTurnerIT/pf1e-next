@@ -12,6 +12,14 @@ system:
       formula: '6'
       target: con
       type: enh
+  creation:
+    cost:
+      unit: gp
+      value: 36000
+    dc: 32
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.0yDBOWqCLugDCUeW]{Craft Cybertech},
+      cybernetics lab</p>
   description:
     value: >-
       <p>A thoracic nanite chamber augments the vital organs within a creature's
@@ -22,11 +30,7 @@ system:
       below.</p><table><tbody><tr><td><strong>Chamber</strong></td><td><strong>Enhancement</strong></td><td><strong>Implantation</strong></td><td><strong>Install</strong></td></tr><tr><td>Mark
       I</td><td>+2 Con</td><td>2</td><td>DC 24</td></tr><tr><td>Mark
       II</td><td>+4 Con</td><td>4</td><td>DC 28</td></tr><tr><td>Mark
-      III</td><td>+6 Con</td><td>8</td><td>DC
-      36</td></tr></tbody></table><h3>Construction</h3><p><strong>Craft</strong>
-      DC 32; <strong>Cost</strong> 36,000
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.0yDBOWqCLugDCUeW]{Craft
-      Cybertech}, cybernetics lab</p>
+      III</td><td>+6 Con</td><td>8</td><td>DC 36</td></tr></tbody></table>
   hp:
     base: 10
   implant: 8

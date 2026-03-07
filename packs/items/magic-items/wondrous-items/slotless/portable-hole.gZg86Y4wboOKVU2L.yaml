@@ -9,6 +9,13 @@ system:
   aura:
     school: con
   cl: 12
+  creation:
+    cost:
+      unit: gp
+      value: 10000
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item},
+      @UUID[Compendium.pf1.spells.Item.q3st18udsalnyz5v]{plane shift}</p>
   description:
     value: >-
       <p>A portable hole is a circle of cloth spun from the webs of a phase
@@ -29,10 +36,7 @@ system:
       portable hole is placed within a bag of holding, it opens a gate to the
       Astral Plane. The hole, the bag, and any creatures within a 10-foot radius
       are drawn there, the portable hole and bag of holding being destroyed in
-      the process.</p><h3>Construction</h3><p><strong>Requirements</strong>
-      @UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item},
-      @UUID[Compendium.pf1.spells.Item.q3st18udsalnyz5v]{plane shift};
-      <strong>Cost</strong> 10,000 gp</p>
+      the process.</p>
   hp:
     base: 10
   price: 20000

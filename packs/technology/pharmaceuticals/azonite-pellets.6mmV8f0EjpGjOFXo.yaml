@@ -18,6 +18,14 @@ system:
       range:
         units: personal
       sort: 0
+  creation:
+    cost:
+      unit: gp
+      value: 50
+    dc: 22
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.9SLkAHfOX4UEnkmS]{Craft
+      Pharmaceutical}, medical lab</p>
   description:
     value: >-
       <p>The crew of the Divinity did their best to avoid exposure to radiation,
@@ -30,10 +38,7 @@ system:
       increase the bonus. Taking 5 pellets at once instantly cures all Strength
       damage caused by radiation poisoning, but doesn't cure Strength damage
       caused by any other effect. Azonite pellets can't cure Constitution drain
-      caused by radiation.</p><h3>Construction</h3><p><strong>Craft</strong> DC
-      22; <strong>Cost</strong> 50
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.9SLkAHfOX4UEnkmS]{Craft
-      Pharmaceutical}, medical lab</p>
+      caused by radiation.</p>
   hp:
     base: 10
   notes:

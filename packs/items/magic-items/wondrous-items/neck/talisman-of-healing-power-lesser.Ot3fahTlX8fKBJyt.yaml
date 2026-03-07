@@ -18,6 +18,11 @@ system:
   aura:
     school: con
   cl: 7
+  creation:
+    cost:
+      unit: gp
+      value: 1200
+    description: <p>Craft Wondrous Item, cure critical wounds</p>
   description:
     unidentified: >-
       <p>These talismans are inscribed with the names and symbols of spirits and
@@ -34,9 +39,7 @@ system:
       be used later. A lesser talisman carries only enough magical energy to
       protect its wearer once, after which it crumbles to dust.</p><hr /><p>The
       first time that the wearer is reduced to fewer than 1/2 his maximum hit
-      points, he automatically heals @Heal[4d8+7;dual;card] hit
-      points.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
-      Wondrous Item, cure critical wounds; <strong>Cost</strong> 1,200 GP</p>
+      points, he automatically heals @Heal[4d8+7;dual;card] hit points.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

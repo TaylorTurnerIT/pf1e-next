@@ -4,8 +4,10 @@ _stats:
   coreVersion: '13.351'
 folder: 00xL1sUGn7WuKuyH
 img: systems/pf1/icons/items/potions/minor-green.jpg
-name: Oil, Snake
+name: Snake Oil
 system:
+  creation:
+    dc: 20
   description:
     value: >-
       <p>This mildly toxic liniment numbs flesh and can soothe injuries. Though
@@ -16,8 +18,7 @@ system:
       <strong>Frequency</strong> 1/minute for 5 minutes<br
       /><strong>Effect</strong> On a failed save, snake oil deals 1 point of
       nonlethal damage. However, on a successful save, the toxin heals 1d6
-      points of nonlethal damage; <strong>Cure</strong> 1
-      save</p><h2>Construction</h2><p><strong>Craft (Alchemy)</strong> DC 20</p>
+      points of nonlethal damage; <strong>Cure</strong> 1 save</p>
   hp:
     base: 10
   price: 20

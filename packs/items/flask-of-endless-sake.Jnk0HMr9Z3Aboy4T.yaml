@@ -18,6 +18,13 @@ system:
   aura:
     school: enc
   cl: 5
+  creation:
+    cost:
+      unit: gp
+      value: 2000
+    description: >-
+      <p>Brew Potion, Craft Wondrous Item, create water, cure moderate wounds,
+      enlarge person, heroism, lesser restoration, rage, reduce person</p>
   description:
     unidentified: >-
       <p>This simple ceramic flask looks like any other normal container for
@@ -30,10 +37,7 @@ system:
       @UUID[Compendium.pf1.roll-tables.RollTable.zCE6WSUOWqVAXnlS]{Flask of
       Endless Sake} Roll Table. This potion cannot be poured out or saved for
       later use; it must be drunk, and the potion's effects take place
-      immediately.</p><h3>Construction</h3><p><strong>Requirements</strong> Brew
-      Potion, Craft Wondrous Item, create water, cure moderate wounds, enlarge
-      person, heroism, lesser restoration, rage, reduce person;
-      <strong>Cost</strong> 2,000 gp</p>
+      immediately.</p>
   equipmentSubtype: lightArmor
   price: 4000
   slot: slotless

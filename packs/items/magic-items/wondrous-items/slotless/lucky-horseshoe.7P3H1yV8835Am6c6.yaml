@@ -24,6 +24,11 @@ system:
       target: allSavingThrows
       type: luck
   cl: 9
+  creation:
+    cost:
+      unit: gp
+      value: 3400
+    description: <p>Craft Wondrous Item, divine favor</p>
   description:
     value: >-
       <p>Although it appears to be a simple horseshoe, a lucky horseshoe focuses
@@ -31,9 +36,7 @@ system:
       horseshoe's owner carries it on her person, she gains a +1 luck bonus on
       saving throws. Once per day, she can invoke the lucky horseshoe's power to
       gain a +4 luck bonus on a single saving throw. She must declare that she
-      is using this ability before the roll is
-      made.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
-      Wondrous Item, divine favor; <strong>Cost</strong> 3,400 GP</p>
+      is using this ability before the roll is made.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

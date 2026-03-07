@@ -18,6 +18,14 @@ system:
       range:
         units: melee
       sort: 0
+  creation:
+    cost:
+      unit: gp
+      value: 700
+    dc: 25
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.9SLkAHfOX4UEnkmS]{Craft
+      Pharmaceutical}, medical lab</p>
   description:
     value: >-
       <p>A dose of cureall allows the target to attempt an additional saving
@@ -32,10 +40,7 @@ system:
       before curing ability damage. If the target is suffering from drain or
       damage to multiple ability scores, the cureall cures the score with the
       most damage or drain (or randomly selects one if multiple scores have
-      equal drain or damage).</p><h3>Construction</h3><p><strong>Craft</strong>
-      DC 25; <strong>Cost</strong> 700
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.9SLkAHfOX4UEnkmS]{Craft
-      Pharmaceutical}, medical lab</p>
+      equal drain or damage).</p>
   hp:
     base: 10
   price: 1400

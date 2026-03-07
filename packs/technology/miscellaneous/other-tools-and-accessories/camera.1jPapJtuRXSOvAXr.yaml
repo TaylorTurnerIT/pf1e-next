@@ -18,6 +18,14 @@ system:
         value: '1'
       name: Use
       sort: 0
+  creation:
+    cost:
+      unit: gp
+      value: 1500
+    dc: 25
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
+      Item}, production lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
@@ -28,10 +36,7 @@ system:
       photographs or video recordings do not consume additional charges. Images
       and videos captured by a camera can be displayed on the camera's
       palm-sized screen. A camera can hold up to 20 hours of video footage and
-      200 photographs.</p><h3>Construction</h3><p><strong>Craft</strong> DC 25;
-      <strong>Cost</strong> 1,500
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
-      Technological Item}, production lab</p>
+      200 photographs.</p>
   hp:
     base: 10
   price: 3000

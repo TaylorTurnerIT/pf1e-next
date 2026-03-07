@@ -15,13 +15,18 @@ system:
       target: init
       type: competence
   cl: 12
+  creation:
+    cost:
+      unit: gp
+      value: 250
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item},
+      creator must be 12th level</p>
   description:
     value: >-
       <h3>Effect</h3><p>This stone grants a +1 competence bonus on initiative
       checks.</p><h3>Resonance</h3><p>+1 insight bonus on combat maneuver
-      checks.</p><h3>Construction</h3><p><strong>Requirements</strong>
-      @UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item},
-      creator must be 12th level; <strong>Cost</strong> 250 gp</p>
+      checks.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

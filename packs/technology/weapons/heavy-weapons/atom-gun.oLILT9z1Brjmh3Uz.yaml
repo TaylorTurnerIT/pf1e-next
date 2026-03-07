@@ -30,6 +30,14 @@ system:
       touch: true
   baseTypes:
     - Atom gun
+  creation:
+    cost:
+      unit: gp
+      value: 72000
+    dc: 35
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
+      Arms and Armor}, military lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Type</strong> two-handed ranged;
@@ -58,11 +66,7 @@ system:
       radiation to all creatures that touch it. An atom gun that gains the
       destroyed condition becomes a source of high radiation to those in contact
       with it, a source of medium radiation to those within 10 feet of it, and a
-      source of low radiation to those within 30 feet of
-      it.</p><h3>Construction</h3><p><strong>Craft</strong> DC 35;
-      <strong>Cost</strong> 72,000
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
-      Technological Arms and Armor}, military lab</p>
+      source of low radiation to those within 30 feet of it.</p>
   hands: 2
   hardness: 10
   hp:

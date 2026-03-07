@@ -1,19 +1,37 @@
-_id: GAjmcHlb3OoBDkUn
-_key: '!items!GAjmcHlb3OoBDkUn'
+_id: GFCed9iylJXONTfJ
+_key: '!items!GFCed9iylJXONTfJ'
 _stats:
   coreVersion: '13.351'
-img: systems/pf1/icons/items/inventory/dice.jpg
-name: Spirit planchette
+folder: Xsrr4hrzufdySmSQ
+img: icons/sundries/documents/document-worn-symbol-brown.webp
+name: Spirit planchette (Silver)
 system:
+  actions:
+    kPqRM1ZXEhvFdXCC:
+      _id: kPqRM1ZXEhvFdXCC
+      actionType: save
+      activation:
+        type: special
+        unchained:
+          type: special
+      name: Use
+      save:
+        dc: '19'
+        description: Will, negates possesion
+        type: will
+      sort: 100000
   aura:
     school: div
   cl: 9
+  creation:
+    cost:
+      unit: gp
+      value: 9000
+    description: <p>Craft Wondrous Item, contact other planes, speak with dead</p>
   description:
     value: >-
-      <p><strong>Slot</strong> none; <strong>Price</strong> 4,000 gp (Brass),
-      10,000 gp (Cold Iron), 18,000 gp (Silver)</p><h3>Description</h3><p>A
-      spirit planchette is typically found in a wooden case along with a thin
-      wooden board printed with numerous letters and numbers. Nonmagical
+      <p>A spirit planchette is typically found in a wooden case along with a
+      thin wooden board printed with numerous letters and numbers. Nonmagical
       versions of these divination tools can be purchased in curiosity shops
       (typically costing 25 gp); while these items can be used as alternative
       components for augury spells, only magical spirit planchettes allow users
@@ -54,25 +72,25 @@ system:
       question asked, and if they do not, the answer granted is automatically
       "maybe." If the GM determines that the spirits are knowledgeable about the
       answer, roll d% to determine whether the spirits speak truthfully or
-      whether they lie.</p><table><tbody><tr><td><p>Planchette
-      Type</p></td><td><p>Questions per Use</p></td><td><p>Will Save
-      DC</p></td><td><p>Confusion Duration</p></td><td><p>True
-      Answer</p></td><td><p>Lie</p></td></tr><tr><td><p>Brass</p></td><td><p>1</p></td><td><p>11</p></td><td><p>1
-      round</p></td><td><p>01-60</p></td><td><p>61-100</p></td></tr><tr><td><p>Cold
-      Iron</p></td><td><p>3</p></td><td><p>15</p></td><td><p>2
-      rounds</p></td><td><p>01-75</p></td><td><p>76-100</p></td></tr><tr><td><p>Silver</p></td><td><p>5</p></td><td><p>19</p></td><td><p>3
-      rounds</p></td><td><p>01-90</p></td><td><p>91-100</p></td></tr></tbody></table><h3>Construction</h3><p><strong>Requirements</strong>
-      Craft Wondrous Item, contact other planes, speak with dead;
-      <strong>Cost</strong> 2,000 gp (brass spirit planchette), 5,000 gp (cold
-      iron spirit planchette), 9,000 gp (silver spirit planchette)</p>
+      whether they lie.</p><table><thead><tr><th>Planchette
+      Type</th><th>Questions per Use</th><th>Will Save DC</th><th>Confusion
+      Duration</th><th>True
+      Answer</th><th>Lie</th></tr></thead><tbody><tr><td>Brass</td><td>1</td><td>11</td><td>1
+      round</td><td>01-60</td><td>61-100</td></tr><tr><td>Cold
+      Iron</td><td>3</td><td>15</td><td>2
+      rounds</td><td>01-75</td><td>76-100</td></tr><tr><td>Silver</td><td>5</td><td>19</td><td>3
+      rounds</td><td>01-90</td><td>91-100</td></tr></tbody></table>
   equipped: false
+  hands: null
   hp:
     base: 10
-  price: 4000
+  nonlethal: false
+  price: 18000
+  slot: slotless
   sources:
     - id: PZO9043
       pages: '19'
-  subType: gear
+  subType: wondrous
   weight:
     value: 5
-type: loot
+type: equipment

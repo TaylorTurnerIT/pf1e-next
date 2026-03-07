@@ -26,6 +26,11 @@ system:
   aura:
     school: trs
   cl: 11
+  creation:
+    cost:
+      unit: gp
+      value: 1375
+    description: <p>Craft Wondrous Item, detect magic, polymorph</p>
   description:
     unidentified: <p>A strange green fluid.</p>
     value: >-
@@ -50,9 +55,7 @@ system:
       reunites with its body, or is slain if its body has been destroyed. Until
       the elixir's duration ends, the drinker can only reattach its head to its
       body through the use of remove curse. The drinker's body is considered
-      helpless while the head is
-      unattached.</p><h3>Construction</h3><p><strong>Requierments</strong> Craft
-      Wondrous Item, detect magic, polymorph; <strong>Cost</strong> 1,375 gp</p>
+      helpless while the head is unattached.</p>
   equipmentSubtype: lightArmor
   price: 2750
   slot: slotless

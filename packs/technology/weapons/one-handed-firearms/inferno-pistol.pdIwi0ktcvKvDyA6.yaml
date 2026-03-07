@@ -34,6 +34,14 @@ system:
       touch: true
   baseTypes:
     - Inferno pistol
+  creation:
+    cost:
+      unit: gp
+      value: 2500
+    dc: 21
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
+      Arms and Armor}, nanotech lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Type</strong> one-handed ranged;
@@ -51,10 +59,7 @@ system:
       nothing but ash and painful burns on anything it strikes. On a critical
       hit, a shot from an inferno pistol also inflicts 1 point of burn damage
       (Reflex DC 12 negates). An inferno pistol has a maximum range of 5
-      increments.</p><h3>Construction</h3><p><strong>Craft</strong> DC 21;
-      <strong>Cost</strong> 2,500
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
-      Technological Arms and Armor}, nanotech lab</p>
+      increments.</p>
   hardness: 10
   hp:
     base: 10

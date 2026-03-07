@@ -60,6 +60,11 @@ system:
   baseTypes:
     - Leather Armor
   cl: 9
+  creation:
+    cost:
+      unit: gp
+      value: 12450
+    description: <p>Craft Magic Arms and Armor, invigorate, rage, waves of fatigue</p>
   description:
     instructions: <p>Add +2 to your Rage class feature uses.</p>
     unidentified: >-
@@ -78,10 +83,7 @@ system:
       strength to banish her own weariness. For 10 minutes, the wearer takes no
       penalties from the fatigued or exhausted conditions. This effect is merely
       an illusion, however, and when it ends, the wearer takes 1d6 points of
-      nonlethal damage and the condition or conditions
-      return.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
-      Magic Arms and Armor, invigorate, rage, waves of fatigue;
-      <strong>Cost</strong> 12,450 gp</p>
+      nonlethal damage and the condition or conditions return.</p>
   equipmentSubtype: lightArmor
   hardness: 2
   masterwork: true

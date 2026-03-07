@@ -21,15 +21,19 @@ system:
       target: ac
       type: deflection
   cl: 15
+  creation:
+    cost:
+      unit: gp
+      value: 25000
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.HVu9JzllWoLzKKqH]{Forge Ring},
+      @UUID[Compendium.pf1.spells.Item.y2uhoqr4itdbw5g4]{shield of faith},
+      caster must be of a level at least three times higher than the bonus of
+      the ring</p>
   description:
     value: >-
       <p>This ring offers continual magical protection in the form of a
-      <em>deflection</em> bonus of +1 to +5 to
-      <em>AC</em>.</p><h3>Construction</h3><p><strong>Requirements</strong>
-      @UUID[Compendium.pf1.feats.Item.HVu9JzllWoLzKKqH]{Forge Ring},
-      @UUID[Compendium.pf1.spells.Item.y2uhoqr4itdbw5g4]{shield of faith},
-      caster must be of a level at least three times higher than the bonus of
-      the ring; <strong>Cost</strong> 25,000 gp</p>
+      <em>deflection</em> bonus of +1 to +5 to <em>AC</em>.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

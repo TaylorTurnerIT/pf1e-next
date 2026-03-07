@@ -6,6 +6,8 @@ folder: gm8oRtGnrytDCA3z
 img: icons/sundries/survival/rope-wrapped-red.webp
 name: Bloodvine Rope
 system:
+  creation:
+    dc: 30
   description:
     value: >-
       <p>This 50-foot length of tough, lightweight rope is made from
@@ -14,9 +16,7 @@ system:
       durability, bloodvine can also be used to bind creatures. Bloodvine rope
       has a hardness of 5 and 10 hit points, and can be broken with a DC 30
       Strength check. A creature bound by bloodvine rope can escape with a DC 35
-      Escape Artist check or a DC 30 Strength
-      check.</p><h3>Construction</h3><p><strong>Craft (Alchemy)</strong> DC
-      30</p>
+      Escape Artist check or a DC 30 Strength check.</p>
   equipped: false
   hardness: 5
   hp:

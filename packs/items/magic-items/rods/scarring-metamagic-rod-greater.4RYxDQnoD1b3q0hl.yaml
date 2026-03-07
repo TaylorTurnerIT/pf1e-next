@@ -16,12 +16,15 @@ system:
       name: Use
       sort: 0
   cl: 17
+  creation:
+    cost:
+      unit: gp
+      value: 22250
+    description: <p>Craft Rod, Scarring Spell</p>
   description:
     value: >-
       <p>The wielder of this rod can cast up to three spells per day that weaken
-      her target's will as though using the Scarring Spell
-      feat.</p><h3>Construction</h3><p><strong>Requirements</strong>Craft Rod,
-      Scarring Spell; <strong>Cost</strong> 22,250 GP</p>
+      her target's will as though using the Scarring Spell feat.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

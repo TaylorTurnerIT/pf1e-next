@@ -13,6 +13,14 @@ system:
       base:
         value: steel
     value: 1
+  creation:
+    cost:
+      unit: gp
+      value: 4500
+    dc: 27
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
+      Arms and Armor}, military lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Type</strong> Light; <strong>Armor
@@ -33,11 +41,7 @@ system:
       who wears an H-belt finds the use of heavy weapons even easier, and gains
       a +1 circumstance bonus on all attack rolls made with harnessed heavy
       weapons.</p><p>Unlike most technological armors, a heavy weapon harness
-      does not use power-its components are purely
-      mechanical.</p><h3>Construction</h3><p><strong>Craft</strong> DC 27;
-      <strong>Cost</strong> 4,500
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
-      Technological Arms and Armor}, military lab</p>
+      does not use power-its components are purely mechanical.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

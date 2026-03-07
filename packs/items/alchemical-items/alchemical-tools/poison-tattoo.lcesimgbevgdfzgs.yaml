@@ -2,9 +2,12 @@ _id: lcesimgbevgdfzgs
 _key: '!items!lcesimgbevgdfzgs'
 _stats:
   coreVersion: '13.351'
-img: systems/pf1/icons/items/inventory/dice.jpg
-name: Tattoo, Poison
+folder: gm8oRtGnrytDCA3z
+img: icons/skills/toxins/symbol-poison-drop-skull-green.webp
+name: Poison Tattoo
 system:
+  creation:
+    dc: 20
   description:
     value: >-
       <p>This henna-like paste creates a dark brown tattoo on the hands or feet
@@ -13,13 +16,13 @@ system:
       weapon envenomed with the vishkanya's blood or saliva by +2 (once used,
       the tattoo is merely decorative and does not affect the creature's
       <em>poison</em>). A typical tattoo consists of intricate whorls and
-      spiritual symbols on the hands or feet.</p><h3>Construction</h3><p>Craft
-      (Alchemy) DC 20</p>
+      spiritual symbols on the hands or feet.</p>
   equipped: false
   hp:
     base: 10
   price: 50
   sources:
     - id: PZO1121
-  subType: gear
+      pages: '209'
+  subType: tool
 type: loot

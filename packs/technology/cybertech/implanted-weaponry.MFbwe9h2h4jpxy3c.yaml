@@ -6,6 +6,14 @@ folder: F4gjjlRdF1zLmV9R
 img: icons/commodities/tech/conduit-transmission-red.webp
 name: Implanted Weaponry
 system:
+  creation:
+    cost:
+      unit: gp
+      value: 5000
+    dc: 25
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.0yDBOWqCLugDCUeW]{Craft Cybertech},
+      cybernetics lab, weapon to be implanted</p>
   description:
     value: >-
       <p>A single light melee weapon or one-handed firearm can be implanted in
@@ -20,10 +28,7 @@ system:
       Weaponry installed in a cybernetic arm does not count against a creature's
       implantation limit. The cost, price, and weight of the weapon to be
       implanted are added to the cost, price, and weight listed in this stat
-      block.</p><h3>Construction</h3><p><strong>Craft</strong> DC 25;
-      <strong>Cost</strong> 5,000
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.0yDBOWqCLugDCUeW]{Craft
-      Cybertech}, cybernetics lab, weapon to be implanted</p>
+      block.</p>
   hp:
     base: 10
   implant: 2

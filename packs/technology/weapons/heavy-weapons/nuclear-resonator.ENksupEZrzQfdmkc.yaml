@@ -83,6 +83,14 @@ system:
       touch: true
   baseTypes:
     - Nuclear resonator
+  creation:
+    cost:
+      unit: gp
+      value: 45000
+    dc: 35
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
+      Arms and Armor}, military lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Type</strong> two-handed ranged;
@@ -116,10 +124,7 @@ system:
       nuclear resonator's beam, and completely block its effects. The beam
       emitted by a nuclear resonator is a sonic effect, and cannot pass through
       an area of magical silence or an area under the effects of a signal
-      jammer.</p><h3>Construction</h3><p><strong>Craft</strong> DC 35;
-      <strong>Cost</strong> 45,000
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
-      Technological Arms and Armor}, military lab</p>
+      jammer.</p>
   hands: 2
   hardness: 10
   hp:

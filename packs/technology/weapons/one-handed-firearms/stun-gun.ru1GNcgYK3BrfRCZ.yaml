@@ -38,6 +38,14 @@ system:
         perAttack: true
   baseTypes:
     - Stun gun
+  creation:
+    cost:
+      unit: gp
+      value: 1500
+    dc: 22
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
+      Arms and Armor}, military lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Type</strong> one-handed ranged;
@@ -53,11 +61,7 @@ system:
       favorite for those seeking to capture their foes alive. A hit by a stun
       gun deals nonlethal damage-on a critical hit, the gun can attempt a free
       trip combat maneuver check against the target (CMB = user's base attack
-      bonus + 10); this attempt doesn't provoke attacks of
-      opportunity.</p><h3>Construction</h3><p><strong>Craft</strong> DC 22;
-      <strong>Cost</strong> 1,500
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
-      Technological Arms and Armor}, military lab</p>
+      bonus + 10); this attempt doesn't provoke attacks of opportunity.</p>
   hardness: 10
   hp:
     base: 10

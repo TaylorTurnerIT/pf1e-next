@@ -36,6 +36,15 @@ system:
   aura:
     custom: true
     school: Necromancy and Transmutation
+  creation:
+    cost:
+      unit: gp
+      value: 45000
+    dc: 32
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
+      Item}, Craft Wondrous Item, graviton lab, <em>enervation</em>,
+      <em>telekinesis</em></p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
@@ -51,12 +60,7 @@ system:
       <em>grip of death</em>, the target gains 1 negative level as a portion of
       its soul is wrenched from its body. A living creature killed in this way
       becomes a spectre (<em>Pathfinder RPG Bestiary</em> 256). Otherwise, the
-      negative levels fade after 10
-      hours.</p><h3>Construction</h3><p><strong>Craft</strong> DC 32;
-      <strong>Cost</strong> 45,000
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
-      Technological Item}, Craft Wondrous Item, graviton lab,
-      <em>enervation</em>, <em>telekinesis</em></p>
+      negative levels fade after 10 hours.</p>
   hp:
     base: 10
   price: 90000

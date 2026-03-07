@@ -6,21 +6,22 @@ folder: 0gW0aJOeBes695zU
 img: systems/pf1/icons/items/weapons/arrow-special.PNG
 name: Lodestone Arrow
 system:
+  creation:
+    dc: 25
+    description: >-
+      <p><strong>Recipe</strong> (8 myrrh + 6 salt + 4
+      silver)/exposure<br><strong>Time</strong> 1 hour; <strong>Tools</strong>
+      -; <strong>Type</strong> alchemical weapon</p>
   description:
     unidentified: >-
-      <h3>Statistics</h3><p><strong>Category</strong> Alchemical
-      Weapons</p><h3>Description</h3><p>This heavy iron arrowhead is sealed with
-      an alchemical resin. Pulling a small string (a move action) breaks the
-      seal and triggers a reaction in the arrowhead, greatly increasing its
-      magnetic properties.</p><p>You gain a +4 circumstance bonus on attack
-      rolls when firing a lodestone arrow at a target wearing metal armor or a
-      target made of metal, but the magnetized arrow deals only half damage on a
-      successful hit.</p><p>The increased magnetism fades 1 round after you
-      activate a lodestone arrow, after which it becomes a normal
-      arrow.</p><h3>Alchemical Recipe</h3><p><strong>Recipe</strong> (8 myrrh +
-      6 salt + 4 silver)/exposure; <strong>Craft</strong> 25<br
-      /><strong>Time</strong> 1 hour; <strong>Tools</strong> -;
-      <strong>Type</strong> alchemical weapon</p>
+      <p>This heavy iron arrowhead is sealed with an alchemical resin. Pulling a
+      small string (a move action) breaks the seal and triggers a reaction in
+      the arrowhead, greatly increasing its magnetic properties.</p><p>You gain
+      a +4 circumstance bonus on attack rolls when firing a lodestone arrow at a
+      target wearing metal armor or a target made of metal, but the magnetized
+      arrow deals only half damage on a successful hit.</p><p>The increased
+      magnetism fades 1 round after you activate a lodestone arrow, after which
+      it becomes a normal arrow.</p>
   equipped: false
   hardness: 5
   hp:

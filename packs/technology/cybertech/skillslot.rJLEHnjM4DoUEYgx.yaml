@@ -6,6 +6,14 @@ folder: F4gjjlRdF1zLmV9R
 img: icons/commodities/tech/dial-meter-gauge-blue.webp
 name: Skillslot
 system:
+  creation:
+    cost:
+      unit: gp
+      value: 1000
+    dc: 28
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.0yDBOWqCLugDCUeW]{Craft Cybertech},
+      cybernetics lab</p>
   description:
     value: >-
       <p>A skillslot is implanted into the target's brain, leaving a small port
@@ -19,10 +27,7 @@ system:
       adjust itself to a new skillslot; during this time, the user takes a -2
       penalty on all skill checks as distracting sensations flood his mind. When
       a skillchip is removed, its benefits end immediately, but the wearer
-      suffers no ill effects.</p><h3>Construction</h3><p><strong>Craft</strong>
-      DC 28; <strong>Cost</strong> 1,000
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.0yDBOWqCLugDCUeW]{Craft
-      Cybertech}, cybernetics lab</p>
+      suffers no ill effects.</p>
   hp:
     base: 10
   implant: 1

@@ -18,6 +18,14 @@ system:
         value: '1'
       name: Use
       sort: 0
+  creation:
+    cost:
+      unit: gp
+      value: 1000
+    dc: 28
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
+      Item}, production lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
@@ -41,11 +49,7 @@ system:
       allowing anything said through the device to be replayed through its
       earpiece at the touch of a button on the lower right side. Up to 30
       continuous hours can be recorded in this manner. Holding the button down
-      for a full round erases any currently stored
-      conversations.</p><h3>Construction</h3><p><strong>Craft</strong> DC 28;
-      <strong>Cost</strong> 1,000
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
-      Technological Item}, production lab</p>
+      for a full round erases any currently stored conversations.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

@@ -37,6 +37,14 @@ system:
         description: Reflex half
         type: ref
       sort: 0
+  creation:
+    cost:
+      unit: gp
+      value: 1800
+    dc: 26
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
+      Arms and Armor}, military lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
@@ -49,10 +57,7 @@ system:
       explodes in a 40-foot-radius spread and deals 6d6 points of bludgeoning
       damage and 6d6 points of fire damage to all creatures and objects in the
       area of effect. A successful DC 17 Reflex saving throw halves the
-      damage.</p><h3>Construction</h3><p><strong>Craft</strong> DC 26;
-      <strong>Cost</strong> 1,800
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
-      Technological Arms and Armor}, military lab</p>
+      damage.</p>
   equipped: false
   hp:
     base: 10

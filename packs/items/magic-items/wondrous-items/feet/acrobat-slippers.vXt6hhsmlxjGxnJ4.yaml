@@ -26,6 +26,13 @@ system:
       text: >-
         Retains Dexterity bonus to AC when move on narrow surfaces or uneven
         ground without falling.
+  creation:
+    cost:
+      unit: gp
+      value: 1500
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.tD76K8QGco9scT0r]{Craft Wondrous Item},
+      @UUID[Compendium.pf1.spells.ns8jbp0ilbvbvuif]{cat's grace}</p>
   description:
     unidentified: <p>These leather slippers have a supple gray color.</p>
     value: >-
@@ -34,11 +41,7 @@ system:
       AC when climbing, running, or using the Acrobatics skill to move on narrow
       surfaces or uneven ground without falling. In addition, the wearer gains a
       +2 competence bonus to CMD against trip maneuvers and on Reflex saves to
-      avoid falling (including falling
-      prone).</p><h3>Construction</h3><p><strong>Requirements</strong>
-      @UUID[Compendium.pf1.feats.tD76K8QGco9scT0r]{Craft Wondrous Item},
-      @UUID[Compendium.pf1.spells.ns8jbp0ilbvbvuif]{cat's grace};
-      <strong>Cost</strong> 1,500 gp</p>
+      avoid falling (including falling prone).</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

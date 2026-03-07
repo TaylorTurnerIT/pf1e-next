@@ -29,6 +29,14 @@ system:
   aura:
     school: trs
   cl: 7
+  creation:
+    cost:
+      unit: gp
+      value: 350
+    description: >-
+      <p><strong>Feats</strong>
+      @UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item},
+      @UUID[Compendium.pf1.spells.Item.gvfrhibwwuar2rcf]{shrink item}</p>
   description:
     value: >-
       <p>This round, rainbow-hued glass flask allows up to three alchemical
@@ -43,10 +51,7 @@ system:
       succeed at only a single saving throw, regardless of the number of items
       held within the <em>focusing flask</em>. The DC of the saving throw
       increases by 2 if the flask contains two alchemical items, or by 4 if it
-      contains three items.</p><h3>Construction</h3><p><strong>Feats</strong>
-      @UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item},
-      @UUID[Compendium.pf1.spells.Item.gvfrhibwwuar2rcf]{shrink item};
-      <strong>Cost</strong> 350 gp</p>
+      contains three items.</p>
   equipmentSubtype: lightArmor
   equipped: false
   hp:

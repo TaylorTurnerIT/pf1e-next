@@ -79,6 +79,13 @@ system:
   baseTypes:
     - Sansetsukon
   cl: 9
+  creation:
+    cost:
+      unit: gp
+      value: 45308
+    description: >-
+      <p>Craft Magic Arms and Armor, call lightning or lightning bolt, chain
+      lightning, resist energy</p>
   description:
     unidentified: >-
       <p>Also called a three-section staff, this weapon is divided into three
@@ -105,9 +112,7 @@ system:
       much damage as the primary bolt (Reflex DC 17 for half damage). The chain
       lightning effect only triggers on the first critical hit confirmed in a
       round, regardless of how many critical hits are made by the weapon that
-      round.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
-      Magic Arms and Armor, call lightning or lightning bolt, chain lightning,
-      resist energy; <strong>Cost</strong> 45,308 gp</p>
+      round.</p>
   enh: 3
   eres:
     - formula: '10'

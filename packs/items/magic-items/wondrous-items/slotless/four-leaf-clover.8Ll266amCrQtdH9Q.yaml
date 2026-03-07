@@ -18,6 +18,11 @@ system:
   aura:
     school: evo
   cl: 5
+  creation:
+    cost:
+      unit: gp
+      value: 1875
+    description: <p>Craft Wondrous Item, divine favor</p>
   description:
     value: >-
       <p>This curio is a four-leaf clover that was harvested from the wild and
@@ -27,9 +32,7 @@ system:
       luck before attempting a single ability check, saving throw, or skill
       check. She gains a +2 luck bonus on that check. This ability functions
       three times per day, and requires a free action that the owner can perform
-      even when it's not her
-      turn.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
-      Wondrous Item, divine favor; <strong>Cost</strong> 1,875 GP</p>
+      even when it's not her turn.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

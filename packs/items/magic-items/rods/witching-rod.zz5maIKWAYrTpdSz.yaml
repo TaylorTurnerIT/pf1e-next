@@ -66,6 +66,11 @@ system:
   aura:
     school: trs
   cl: 11
+  creation:
+    cost:
+      unit: gp
+      value: 16500
+    description: <p>Craft Wondrous Item, control water, speak with dead, stone shape</p>
   description:
     value: >-
       <p>This especially powerful
@@ -81,10 +86,7 @@ system:
       occult skill unlock more than once per day can instead produce a spell
       effect one additional time per day for each additional use of dowsing she
       has. This doesn't require her to expend uses of dowsing. Only one creature
-      can produce extra uses of the witching rod in this way each
-      day.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
-      Wondrous Item, control water, speak with dead, stone shape;
-      <strong>Cost</strong> 16,500 GP</p>
+      can produce extra uses of the witching rod in this way each day.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

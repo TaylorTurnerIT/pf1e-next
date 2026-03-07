@@ -27,6 +27,8 @@ system:
         value: '10'
       sort: 0
       touch: true
+  creation:
+    dc: 20
   description:
     value: >-
       <p>This thin black liquid is stored in airtight flasks because it
@@ -37,8 +39,7 @@ system:
       category darker than normal, with a creature already in natural darkness
       treating it as <em>supernatural</em> darkness. This effect lasts for 1
       round. A thrown shadowcloy flask has no effect on adjacent creatures or if
-      it misses.</p><h3>Construction</h3><p><strong>Craft (Alchemy)</strong> DC
-      20</p>
+      it misses.</p>
   hp:
     base: 10
   price: 25

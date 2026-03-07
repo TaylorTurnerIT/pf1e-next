@@ -15,6 +15,13 @@ system:
       target: skill.clm
       type: competence
   cl: 5
+  creation:
+    cost:
+      unit: gp
+      value: 1250
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.HVu9JzllWoLzKKqH]{Forge Ring}, creator must
+      have 5 ranks in the Climb skill</p>
   description:
     unidentified: >-
       <p>This ring has the deceptively simple appearance of a plain leather cord
@@ -22,10 +29,7 @@ system:
     value: >-
       <p>This magic ring has the deceptively simple appearance of a plain
       leather cord that wraps securely around a finger. The ring continually
-      grants the wearer a +5 competence bonus on Climb
-      checks.</p><h3>Construction</h3><p><strong>Requirements</strong>
-      @UUID[Compendium.pf1.feats.HVu9JzllWoLzKKqH]{Forge Ring}, creator must
-      have 5 ranks in the Climb skill; <strong>Costs</strong> 1,250 gp</p>
+      grants the wearer a +5 competence bonus on Climb checks.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

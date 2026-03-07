@@ -6,6 +6,14 @@ folder: J04fmdLYZ0rufV2c
 img: systems/pf1/icons/items/inventory/bills.jpg
 name: Access card (white)
 system:
+  creation:
+    cost:
+      unit: gp
+      value: 20
+    dc: 17
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
+      Item}, production lab</p>
   description:
     value: >-
       <p>An access card is a small strip of stiff plastic with a colorcoded
@@ -24,11 +32,7 @@ system:
       but none in another. Coding an access card for specific locks requires a
       lock coder (see page 44). Some access cards could be worth far more than
       the prices listed above if they're specifically encoded to locks that
-      protect more valuable or significant
-      contents.</p><h3>Construction</h3><p><strong>Craft</strong> DC 17;
-      <strong>Cost</strong> 20 gp
-      </p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
-      Technological Item}, production lab</p>
+      protect more valuable or significant contents.</p>
   hp:
     base: 10
   price: 40

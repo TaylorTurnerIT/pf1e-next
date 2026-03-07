@@ -9,6 +9,13 @@ system:
   aura:
     school: evo
   cl: 10
+  creation:
+    cost:
+      unit: gp
+      value: 25000
+    description: >-
+      <p>Craft Wondrous Item, creator must be a 10th-level kineticist with
+      access to the appropriate element</p>
   description:
     instructions: >-
       <p>Adjust the damage of each of your blasts that match the associated
@@ -27,9 +34,7 @@ system:
       instead of d6s. These extra damage dice do not multiply on a critical hit,
       and the extra damage dice do not apply to blasts with form infusions that
       do not apply the extra damage from elemental overflow, like kinetic blade
-      and kinetic whip.</p><h3>Construction</h3><p><strong>Requirements</strong>
-      Craft Wondrous Item, creator must be a 10th-level kineticist with access
-      to the appropriate element; <strong>Cost</strong> 25,000 GP</p>
+      and kinetic whip.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

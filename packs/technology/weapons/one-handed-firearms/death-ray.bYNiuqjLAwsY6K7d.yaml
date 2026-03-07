@@ -36,6 +36,14 @@ system:
       touch: true
   baseTypes:
     - Death ray
+  creation:
+    cost:
+      unit: gp
+      value: 70000
+    dc: 32
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
+      Arms and Armor}, nanotech lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Type</strong> one-handed ranged;
@@ -66,10 +74,7 @@ system:
       effect on creatures that aren't living (such as constructs or undead) and
       can't penetrate a force field. The wielder can't score critical hits with
       a death ray. A death ray has a maximum range of 200 feet with no range
-      increment.</p><h3>Construction</h3><p><strong>Craft</strong> DC 32;
-      <strong>Cost</strong> 70,000
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
-      Technological Arms and Armor}, nanotech lab</p>
+      increment.</p>
   hardness: 10
   hp:
     base: 10

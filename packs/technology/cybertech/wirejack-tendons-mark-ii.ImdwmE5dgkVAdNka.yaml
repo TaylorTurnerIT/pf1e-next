@@ -12,6 +12,14 @@ system:
       formula: '4'
       target: dex
       type: enh
+  creation:
+    cost:
+      unit: gp
+      value: 16000
+    dc: 28
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.0yDBOWqCLugDCUeW]{Craft Cybertech},
+      cybernetics lab</p>
   description:
     value: >-
       <p>Wirejack tendons not only strengthen and enhance existing reflexes, but
@@ -22,11 +30,7 @@ system:
       below.</p><table><tbody><tr><td><strong>Wirejack</strong></td><td><strong>Enhancement</strong></td><td><strong>Implantation</strong></td><td><strong>Install</strong></td></tr><tr><td>Mark
       I</td><td>+2 Dex</td><td>2</td><td>DC 24</td></tr><tr><td>Mark
       II</td><td>+4 Dex</td><td>4</td><td>DC 28</td></tr><tr><td>Mark
-      III</td><td>+6 Dex</td><td>8</td><td>DC
-      36</td></tr></tbody></table><h3>Construction</h3><p><strong>Craft</strong>
-      DC 28; <strong>Cost</strong> 16,000
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.0yDBOWqCLugDCUeW]{Craft
-      Cybertech}, cybernetics lab</p>
+      III</td><td>+6 Dex</td><td>8</td><td>DC 36</td></tr></tbody></table>
   hp:
     base: 10
   implant: 4

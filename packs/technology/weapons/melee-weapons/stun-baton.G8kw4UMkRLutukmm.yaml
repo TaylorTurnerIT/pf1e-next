@@ -78,6 +78,14 @@ system:
         cost: '0'
   baseTypes:
     - Sap
+  creation:
+    cost:
+      unit: gp
+      value: 2500
+    dc: 24
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
+      Arms and Armor}, military lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Type</strong> one-handed melee;
@@ -94,10 +102,7 @@ system:
       a Fortitude saving throw (DC = 10 + the damage dealt by the critical hit)
       or be staggered for 1 round. When it's not activated, a stun baton
       functions as a sap. A character who is proficient with saps is proficient
-      with a stun baton.</p><h3>Construction</h3><p><strong>Craft</strong> DC
-      24; <strong>Cost</strong> 2,500
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
-      Technological Arms and Armor}, military lab</p>
+      with a stun baton.</p>
   hardness: 10
   hp:
     base: 10

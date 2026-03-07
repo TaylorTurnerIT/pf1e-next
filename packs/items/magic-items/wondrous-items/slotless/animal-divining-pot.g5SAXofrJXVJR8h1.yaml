@@ -9,6 +9,11 @@ system:
   aura:
     school: div
   cl: 3
+  creation:
+    cost:
+      unit: gp
+      value: 700
+    description: <p>Craft Wondrous Item, speak with animals</p>
   description:
     value: >-
       <p>These small clay vessels are fired in shapes representing various small
@@ -16,9 +21,7 @@ system:
       user places a living animal matching the pot's form within, the user can
       communicate with the animal through whispers, as
       @UUID[Compendium.pf1.spells.Item.ct9fhh8uawn8e4md]. This ability functions
-      three times per
-      day.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
-      Wondrous Item, speak with animals; <strong>Cost</strong> 700 GP</p>
+      three times per day.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

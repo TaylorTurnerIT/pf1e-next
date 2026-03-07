@@ -24,6 +24,11 @@ system:
   aura:
     school: evo
   cl: 10
+  creation:
+    cost:
+      unit: gp
+      value: 2750
+    description: <p>Craft Wondrous Item, breath of life, brilliant inspiration</p>
   description:
     unidentified: >-
       <p>This potent elixir has the consistency and color of pomegranate juice,
@@ -42,10 +47,7 @@ system:
       points during the duration of the elixir's effects, the elixir also
       immediately cures the drinker of 5d8+10 points of damage, which can bring
       a recently slain character back to life. This healing immediately ends any
-      of the elixir's other
-      effects.</p><h3>Construction</h3><p><strong>Requierments</strong> Craft
-      Wondrous Item, breath of life, brilliant inspiration;
-      <strong>Cost</strong> 2,750 gp</p>
+      of the elixir's other effects.</p>
   equipmentSubtype: lightArmor
   links:
     supplements:

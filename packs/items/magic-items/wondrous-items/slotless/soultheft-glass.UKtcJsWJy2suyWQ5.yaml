@@ -23,6 +23,11 @@ system:
   aura:
     school: nec
   cl: 9
+  creation:
+    cost:
+      unit: gp
+      value: 16500
+    description: <p>Craft Wondrous Item, call spirit*, enervation</p>
   description:
     value: >-
       <p>The wielder of this hand-sized, fine glass mirror can view another's
@@ -52,10 +57,7 @@ system:
       any information about its surroundings) until all soul portions have been
       returned. If the victim dies, its soul portions fade after 24 hours. As a
       standard action, the mirror's wielder can release all soul portions, which
-      also removes the victim's negative
-      levels.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
-      Wondrous Item, call spirit*, enervation; <strong>Cost</strong> 16,500
-      GP</p>
+      also removes the victim's negative levels.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

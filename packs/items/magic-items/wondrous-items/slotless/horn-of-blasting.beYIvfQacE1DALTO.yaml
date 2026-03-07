@@ -41,6 +41,13 @@ system:
   aura:
     school: evo
   cl: 7
+  creation:
+    cost:
+      unit: gp
+      value: 10000
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item},
+      @UUID[Compendium.pf1.spells.Item.bacuzpculp9tld48]{shout}</p>
   description:
     unidentified: >-
       <p>This spiraling animal horn can be sounded and be played as an
@@ -55,11 +62,7 @@ system:
       carried by creatures (Fortitude DC 16 negates).</p><p>If a <em>horn of
       blasting</em> is used magically more than once in a given day, there is a
       20% cumulative chance with each extra use that it explodes and deals 10d6
-      points of sonic damage to the person sounding
-      it.</p><h3>Construction</h3><p><strong>Requirements</strong>
-      @UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item},
-      @UUID[Compendium.pf1.spells.Item.bacuzpculp9tld48]{shout};
-      <strong>Cost</strong> 10,000 gp</p>
+      points of sonic damage to the person sounding it.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

@@ -33,6 +33,14 @@ system:
       touch: true
   baseTypes:
     - Laser torch
+  creation:
+    cost:
+      unit: gp
+      value: 3000
+    dc: 26
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
+      Arms and Armor}, production lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Type</strong> one-handed melee;
@@ -51,11 +59,7 @@ system:
       damage applied to objects) unless the object is particularly
       fire-resistant. A laser torch's cutting beam passes through force fields
       and force effects without damaging the field. Invisible objects and
-      creatures can't be harmed by a laser
-      torch.</p><h3>Construction</h3><p><strong>Craft</strong> DC 26;
-      <strong>Cost</strong> 3,000
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
-      Technological Arms and Armor}, production lab</p>
+      creatures can't be harmed by a laser torch.</p>
   hardness: 10
   hp:
     base: 10

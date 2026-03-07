@@ -17,6 +17,14 @@ system:
       sort: 0
   armor:
     dex: 8
+  creation:
+    cost:
+      unit: gp
+      value: 20000
+    dc: 33
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
+      Arms and Armor}, graviton lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Type</strong> Light; <strong>Armor
@@ -35,11 +43,7 @@ system:
       attempts, and slows any fall as if the wearer were under the effect of a
       <em>feather fall </em>spell.</p><p>At the cost of 1 additional charge per
       minute, the wearer of a gravity suit can fly at a speed of 60 ft.
-      (average). Activating this ability is a standard
-      action.</p><h3>Construction</h3><p><strong>Craft</strong> DC 33;
-      <strong>Cost</strong> 20,000
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
-      Technological Arms and Armor}, graviton lab</p>
+      (average). Activating this ability is a standard action.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

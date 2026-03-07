@@ -19,6 +19,14 @@ system:
     acp: 8
     dex: 0
     value: 7
+  creation:
+    cost:
+      unit: gp
+      value: 45000
+    dc: 30
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
+      Arms and Armor}, military l</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Type</strong> Heavy; <strong>Armor
@@ -37,10 +45,7 @@ system:
       is fitted with numerous small booster jets that grant the wearer a fly
       speed of 20 ft. (poor) in areas of zero gravity while the spacesuit is
       charged. The boosters impart no benefit in areas of high, low, or normal
-      gravity.</p><h3>Construction</h3><p><strong>Craft</strong> DC 30;
-      <strong>Cost</strong> 45,000
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
-      Technological Arms and Armor}, military l</p>
+      gravity.</p>
   equipmentSubtype: heavyArmor
   hp:
     base: 10

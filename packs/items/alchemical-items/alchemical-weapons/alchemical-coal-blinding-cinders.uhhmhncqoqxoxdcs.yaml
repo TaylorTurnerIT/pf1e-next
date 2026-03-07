@@ -47,6 +47,8 @@ system:
       sort: 0
       uses:
         cost: '0'
+  creation:
+    dc: 20
   description:
     value: >-
       <p>A kobold who chews and swallows this alchemically treated piece of coal
@@ -63,8 +65,7 @@ system:
       <em>breath weapon</em> deals 1d6 points of fire damage and blinds
       creatures in the area for 1 round. A creature that succeeds at a DC 15
       <em>Reflex</em> saving throw takes half damage and is not
-      <em>blinded</em>.</p><h3>Construction</h3><p><strong>Craft
-      (Alchemy)</strong> DC 20</p>
+      <em>blinded</em>.</p>
   equipped: false
   hp:
     base: 10

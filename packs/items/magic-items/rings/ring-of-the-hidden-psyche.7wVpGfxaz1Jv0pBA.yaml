@@ -7,6 +7,13 @@ img: systems/pf1/icons/items/jewelry/ring-red.jpg
 name: Ring of the Hidden Psyche
 system:
   cl: 18
+  creation:
+    cost:
+      unit: gp
+      value: 80000
+    description: >-
+      <p>Forge Ring, greater possession*, magic aura, object possession*,
+      wish</p>
   description:
     instructions: >-
       <p>In your psychic spellbook's settings, add 1 extra spell per day for
@@ -32,10 +39,7 @@ system:
       hidden psyche resists attempts to discern its true nature. <em>Detect
       magic</em> reveals only the properties of a ring of psychic mastery,
       though <em>identify</em> or stronger magic can reveal the ring's full
-      powers if the caster succeeds at a DC 23 Will
-      save.</p><h3>Construction</h3><p><strong>Requirements</strong> Forge Ring,
-      greater possession*, magic aura, object possession*, wish;
-      <strong>Cost</strong> 80,000 GP</p>
+      powers if the caster succeeds at a DC 23 Will save.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

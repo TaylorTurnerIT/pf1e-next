@@ -18,6 +18,11 @@ system:
   aura:
     school: trs
   cl: 1
+  creation:
+    cost:
+      unit: gp
+      value: 250
+    description: <p>Craft Wondrous Item, feather fall</p>
   description:
     unidentified: >-
       <p>These talismans are inscribed with the secret names of the four winds,
@@ -27,8 +32,7 @@ system:
       has much greater longevity. It can provide its benefits once per
       day.</p><hr /><p>The first time that the wearer falls at least 5 feet, he
       is automatically affected by
-      @UUID[Compendium.pf1.spells.Item.68m9du7zw2di7ew6].</p><h3>Construction</h3><p><strong>Requirements</strong>
-      Craft Wondrous Item, feather fall; <strong>Cost</strong> 250 GP</p>
+      @UUID[Compendium.pf1.spells.Item.68m9du7zw2di7ew6].</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

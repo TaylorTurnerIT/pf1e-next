@@ -18,6 +18,8 @@ system:
         units: inst
       name: Use
       sort: 0
+  creation:
+    dc: 20
   description:
     value: >-
       <p>Each small tin of this specially treated jam contains just enough of
@@ -26,8 +28,7 @@ system:
       <em>standard action</em>, it only affects halflings in a beneficial way.
       Halflings who eat the preserves recover from <em>fatigue</em>.
       Non-halflings who eat alchemical preserves become <em>sickened</em> for 1
-      round.</p><h3>Construction</h3><p><strong>Craft (Alchemy)</strong> DC
-      20</p>
+      round.</p>
   equipped: false
   hp:
     base: 10

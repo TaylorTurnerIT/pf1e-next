@@ -6,6 +6,14 @@ folder: 2C15gO0uHVfUCCok
 img: icons/tools/smithing/furnace-fire-metal-orange.webp
 name: Power receiver
 system:
+  creation:
+    cost:
+      unit: gp
+      value: 2500
+    dc: 30
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
+      Item}, production lab</p>
   description:
     value: >-
       <p>A power receiver is a device that attaches to any technological item's
@@ -16,10 +24,7 @@ system:
       power; this signal can be enhanced by a
       @UUID[Compendium.pf1.technology.PwlXM1Qw4bX1JfRC]{Signal booster} or
       blocked by a @UUID[Compendium.pf1.technology.uZf4VqssxJFH6Yov]{Signal
-      jammer}.</p><h3>Construction</h3><p><strong>Craft</strong> DC 30;
-      <strong>Cost</strong> 2,500
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
-      Technological Item}, production lab</p>
+      jammer}.</p>
   hp:
     base: 10
   price: 5000

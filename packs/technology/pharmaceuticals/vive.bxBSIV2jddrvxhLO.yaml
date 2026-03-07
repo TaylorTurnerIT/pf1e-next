@@ -22,6 +22,14 @@ system:
         description: Fortitude negates
         type: fort
       sort: 0
+  creation:
+    cost:
+      unit: gp
+      value: 100
+    dc: 22
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.9SLkAHfOX4UEnkmS]{Craft
+      Pharmaceutical}, medical lab</p>
   description:
     value: >-
       <p>Vive revitalizes the body at the cost of mental acuity. This
@@ -31,10 +39,7 @@ system:
       first dose taken in a 24-hour period deals 1d2 points of ability damage to
       Intelligence and Wisdom; additional doses in that period deal 1d4 points
       of ability damage instead. Vive can be resisted with a successful DC 12
-      Fortitude saving throw.</p><h3>Construction</h3><p><strong>Craft</strong>
-      DC 22; <strong>Cost</strong> 100
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.9SLkAHfOX4UEnkmS]{Craft
-      Pharmaceutical}, medical lab</p>
+      Fortitude saving throw.</p>
   hp:
     base: 10
   price: 200

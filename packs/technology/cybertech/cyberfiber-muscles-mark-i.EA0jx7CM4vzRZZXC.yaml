@@ -12,6 +12,14 @@ system:
       formula: '2'
       target: str
       type: enh
+  creation:
+    cost:
+      unit: gp
+      value: 4000
+    dc: 24
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.0yDBOWqCLugDCUeW]{Craft Cybertech},
+      cybernetics lab</p>
   description:
     value: >-
       <p>Cyberfiber muscles are powerful synthetic muscles that augment but do
@@ -23,10 +31,7 @@ system:
       24</p></td></tr><tr><td><p>Mark II</p></td><td><p>+4
       Str</p></td><td><p>4</p></td><td><p>DC 28</p></td></tr><tr><td><p>Mark
       III</p></td><td><p>+6 Str</p></td><td><p>8</p></td><td><p>DC
-      36</p></td></tr></tbody></table><h3>Construction</h3><p><strong>Craft</strong>
-      DC 24; <strong>Cost</strong> 4,000
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.0yDBOWqCLugDCUeW]{Craft
-      Cybertech}, cybernetics lab</p>
+      36</p></td></tr></tbody></table>
   hp:
     base: 10
   implant: 2

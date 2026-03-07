@@ -8,6 +8,11 @@ system:
   aura:
     school: trs
   cl: 9
+  creation:
+    cost:
+      unit: gp
+      value: 7500
+    description: <p>Craft Wondrous Item, haste, mark of justice</p>
   description:
     value: >-
       <p>This crystal retort was meticulously crafted from the hides of a dozen
@@ -21,9 +26,7 @@ system:
       creature subtype. The created alchemical item does not affect creatures of
       the designated creature type or subtype—alchemical weapons do not harm
       such creatures on a direct hit or with splash damage, alchemical remedies
-      do not work on such creatures, and so
-      on.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
-      Wondrous Item, haste, mark of justice; <strong>Cost</strong> 7,500 gp</p>
+      do not work on such creatures, and so on.</p>
   equipped: false
   hp:
     base: 10

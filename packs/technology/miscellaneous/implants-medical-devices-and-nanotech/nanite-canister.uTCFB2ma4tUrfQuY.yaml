@@ -15,6 +15,14 @@ system:
           type: action
       name: Use
       sort: 0
+  creation:
+    cost:
+      unit: gp
+      value: 250
+    dc: 25
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
+      Item}, nanotech lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
@@ -24,11 +32,7 @@ system:
       other sources of power, as the nanites themselves do the bulk of the work
       when the object is activated. The canister contains a small, independent
       power source and a supply of nanites. A single canister contains enough
-      nanites to provide 10 charges for a nanotech item or
-      weapon.</p><h3>Construction</h3><p><strong>Craft</strong> DC 25;
-      <strong>Cost</strong> 250
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
-      Technological Item}, nanotech lab</p>
+      nanites to provide 10 charges for a nanotech item or weapon.</p>
   hp:
     base: 10
   notes:

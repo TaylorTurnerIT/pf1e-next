@@ -19,6 +19,14 @@ system:
       range:
         units: seeText
       sort: 0
+  creation:
+    cost:
+      unit: gp
+      value: 500
+    dc: 25
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
+      Item}, production lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
@@ -30,11 +38,7 @@ system:
       fitted with only one veemod at a time; attaching a veemod is a standard
       action that provokes an attack of opportunity.</p><p>Veemod goggles
       consume charges only when a veemod is installed. The rate at which a
-      veemod uses charges depends on the veemod
-      installed.</p><h3>Construction</h3><p><strong>Craft</strong> DC 25;
-      <strong>Cost</strong> 500
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
-      Technological Item}, production lab</p>
+      veemod uses charges depends on the veemod installed.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

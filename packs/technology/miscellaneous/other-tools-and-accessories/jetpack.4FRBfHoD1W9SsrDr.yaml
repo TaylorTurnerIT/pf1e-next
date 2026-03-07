@@ -20,6 +20,14 @@ system:
       range:
         units: personal
       sort: 0
+  creation:
+    cost:
+      unit: gp
+      value: 9000
+    dc: 26
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
+      Item}, military lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
@@ -37,10 +45,7 @@ system:
       round.</p><p>While it is normally possible to wear an item in the
       shoulders slot as well as an item on the back, a jetpack's bulk precludes
       the wearer also using a backpack, <em>handy haversack</em>, or other items
-      worn on the back.</p><h3>Construction</h3><p><strong>Craft</strong> DC 26;
-      <strong>Cost</strong> 9,000
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
-      Technological Item}, military lab</p>
+      worn on the back.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

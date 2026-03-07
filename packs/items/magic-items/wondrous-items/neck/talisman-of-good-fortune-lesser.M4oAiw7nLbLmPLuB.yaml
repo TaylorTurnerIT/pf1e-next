@@ -18,6 +18,11 @@ system:
   aura:
     school: enc
   cl: 7
+  creation:
+    cost:
+      unit: gp
+      value: 840
+    description: <p>Craft Wondrous Item, good hope</p>
   description:
     unidentified: >-
       <p>These talismans are inscribed with symbols of good luck, and protect
@@ -35,9 +40,7 @@ system:
       protect its wearer once, after which it crumbles to dust.</p><hr /><p>The
       first time that the wearer rolls a natural 1 on a d20 roll (such as on an
       ability check, attack roll, saving throw, or skill check), he can
-      immediately roll again and take the new result
-      instead.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
-      Wondrous Item, good hope; <strong>Cost</strong> 840 GP</p>
+      immediately roll again and take the new result instead.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

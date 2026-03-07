@@ -22,6 +22,13 @@ system:
   aura:
     school: trs
   cl: 6
+  creation:
+    cost:
+      unit: gp
+      value: 5000
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item},
+      @UUID[Compendium.pf1.spells.Item.gvfrhibwwuar2rcf]{shrink item}</p>
   description:
     value: >-
       <p>This device is a single leather glove. On command, one item held in the
@@ -35,10 +42,7 @@ system:
       suppressed or dispelled, the stored item appears instantly. A glove of
       storing uses up the wearer’s entire hands slot. The wearer may not use
       another item (even another glove of storing) that also uses the hands
-      slot.</p><h3>Construction</h3><p><strong>Requirements</strong>
-      @UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item},
-      @UUID[Compendium.pf1.spells.Item.gvfrhibwwuar2rcf]{shrink item};
-      <strong>Cost</strong> 5,000 gp</p>
+      slot.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

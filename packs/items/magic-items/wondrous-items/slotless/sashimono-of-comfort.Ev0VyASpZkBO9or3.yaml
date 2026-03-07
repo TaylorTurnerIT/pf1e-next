@@ -9,6 +9,11 @@ system:
   aura:
     school: abj
   cl: 1
+  creation:
+    cost:
+      unit: gp
+      value: 1200
+    description: <p>Craft Wondrous Item, endure elements</p>
   description:
     instructions: <p>Add bonus to your caravan manually.</p>
     unidentified: >-
@@ -32,9 +37,7 @@ system:
       140° F. If conditions are beyond these extremes, creatures using a
       sashimono of comfort treat the ambient temperature as if it were 50° F
       warmer or cooler respectively, thereby possibly allowing additional
-      castings of endure elements to work
-      normally.</p><h3>Construction</h3><p><strong>Requierments</strong> Craft
-      Wondrous Item, endure elements; <strong>Cost</strong> 1,200 gp</p>
+      castings of endure elements to work normally.</p>
   equipmentSubtype: lightArmor
   hands: null
   links:

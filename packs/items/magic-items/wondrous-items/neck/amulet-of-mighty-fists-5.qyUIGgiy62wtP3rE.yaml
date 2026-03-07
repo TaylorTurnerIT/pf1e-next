@@ -20,6 +20,15 @@ system:
       target: ndamage
       type: enh
   cl: 5
+  creation:
+    cost:
+      unit: gp
+      value: 50000
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.tD76K8QGco9scT0r]{Craft Wondrous Item},
+      @UUID[Compendium.pf1.spells.Item.bgtmki0xl4xl4y91]{greater magic fang},
+      creator's caster level must be at least three times the amulet's bonus,
+      plus any requirements of the melee weapon special abilities</p>
   description:
     value: >-
       <p>This amulet grants an enhancement bonus of +1 to +5 on attack and
@@ -31,13 +40,7 @@ system:
       but do not modify attack or damage bonuses. An amulet of mighty fists
       cannot have a modified bonus (enhancement bonus plus special ability bonus
       equivalents) higher than +5. An amulet of mighty fists does not need to
-      have a +1 enhancement bonus to grant a melee weapon special
-      ability.</p><h3>Construction</h3><p><strong>Requirements</strong>
-      @UUID[Compendium.pf1.feats.tD76K8QGco9scT0r]{Craft Wondrous Item},
-      @UUID[Compendium.pf1.spells.Item.bgtmki0xl4xl4y91]{greater magic fang},
-      creator's caster level must be at least three times the amulet's bonus,
-      plus any requirements of the melee weapon special abilities;
-      <strong>Cost</strong> 50,000 gp</p>
+      have a +1 enhancement bonus to grant a melee weapon special ability.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

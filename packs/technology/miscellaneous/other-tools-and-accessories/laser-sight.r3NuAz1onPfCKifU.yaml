@@ -18,6 +18,14 @@ system:
         value: '1'
       name: Use
       sort: 0
+  creation:
+    cost:
+      unit: gp
+      value: 4000
+    dc: 24
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
+      Item}, production lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
@@ -27,10 +35,7 @@ system:
       low-power laser beam that paints a small red dot on the target. This
       effect grants the user a +1 circumstance bonus on all attack rolls made
       with that weapon. Further, a laser sight reduces the penalty for firing
-      into melee by 2.</p><h3>Construction</h3><p><strong>Craft</strong> DC 24;
-      <strong>Cost</strong> 4,000
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
-      Technological Item}, production lab</p>
+      into melee by 2.</p>
   hp:
     base: 10
   price: 8000

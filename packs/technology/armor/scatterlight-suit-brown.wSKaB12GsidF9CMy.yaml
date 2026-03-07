@@ -20,6 +20,14 @@ system:
     acp: 1
     dex: 8
     value: 1
+  creation:
+    cost:
+      unit: gp
+      value: 50
+    dc: 24
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
+      Arms and Armor}, military lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Type</strong> Light; <strong>Armor
@@ -38,11 +46,7 @@ system:
       armor bonus, but does not increase the wearer's normal or flatfooted AC
       beyond the scatterlight suit's baseline armor bonus of +1. This bonus to
       touch AC only applies to attacks made by beam weapons and rays-it does not
-      provide additional protection to other touch
-      attacks.</p><h3>Construction</h3><p><strong>Craft</strong> DC 24;
-      <strong>Cost</strong> 50
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
-      Technological Arms and Armor}, military lab</p>
+      provide additional protection to other touch attacks.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

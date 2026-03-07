@@ -18,6 +18,14 @@ system:
       range:
         units: melee
       sort: 0
+  creation:
+    cost:
+      unit: gp
+      value: 100
+    dc: 20
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.9SLkAHfOX4UEnkmS]{Craft
+      Pharmaceutical}, medical lab</p>
   description:
     value: >-
       <table><thead><tr><th colspan="2">Type contact</th><th
@@ -42,10 +50,7 @@ system:
       monstrosities over time. In fact, some subcultures, like the Smilers of
       Scrapwall, use this side effect to make themselves appear more ferocious,
       and openly encourage self-mutilation followed by healing via of this
-      strange substance.</p><h3>Construction</h3><p><strong>Craft</strong> DC
-      20; <strong>Cost</strong> 100
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.9SLkAHfOX4UEnkmS]{Craft
-      Pharmaceutical}, medical lab</p>
+      strange substance.</p>
   hp:
     base: 10
   price: 200

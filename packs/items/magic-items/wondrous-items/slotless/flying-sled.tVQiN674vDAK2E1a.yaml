@@ -35,6 +35,11 @@ system:
   aura:
     school: con
   cl: 12
+  creation:
+    cost:
+      unit: gp
+      value: 40000
+    description: <p>Craft Wondrous Item, overland flight, plane shift</p>
   description:
     value: >-
       <p>A flying sled is a small vehicle akin to a rowboat, and is covered in
@@ -53,10 +58,7 @@ system:
       following additional ability.</p></li><li><p>Once per day, the pilot can
       take a full-round action to transport herself and the flying sled between
       the Astral Plane and the Material Plane. This ability otherwise functions
-      as
-      @UUID[Compendium.pf1.spells.Item.q3st18udsalnyz5v].</p></li></ul><h3>Construction</h3><p><strong>Requirements</strong>
-      Craft Wondrous Item, overland flight, plane shift; <strong>Cost</strong>
-      40,000 GP</p>
+      as @UUID[Compendium.pf1.spells.Item.q3st18udsalnyz5v].</p></li></ul>
   equipmentSubtype: lightArmor
   hp:
     base: 10

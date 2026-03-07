@@ -18,6 +18,14 @@ system:
   armor:
     dex: 8
     value: 2
+  creation:
+    cost:
+      unit: gp
+      value: 600
+    dc: 22
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
+      Arms and Armor}, production lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Type</strong> Light; <strong>Armor
@@ -34,11 +42,7 @@ system:
       adopt sophisticated camouflage patterns that grant a +3 competence bonus
       on Stealth checks. Whenever the wearer enters a terrain of significantly
       different coloration and background patterns, the armor must be
-      recalibrated to its current area to maintain this
-      bonus.</p><h3>Construction</h3><p><strong>Craft</strong> DC 22;
-      <strong>Cost</strong> 600
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
-      Technological Arms and Armor}, production lab</p>
+      recalibrated to its current area to maintain this bonus.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

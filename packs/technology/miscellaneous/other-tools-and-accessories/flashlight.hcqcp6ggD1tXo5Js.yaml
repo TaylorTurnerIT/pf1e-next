@@ -26,6 +26,14 @@ system:
         type: cone
       name: Use
       sort: 0
+  creation:
+    cost:
+      unit: gp
+      value: 15
+    dc: 16
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
+      Item}, production lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
@@ -34,11 +42,7 @@ system:
       beam of normal light in a 60-foot cone. It also increases the light level
       in the area beyond this initial cone by one step, out to a 120-foot cone.
       It does not increase the light level in normal light or bright light. A
-      flashlight has no effect in areas of magical
-      darkness.</p><h3>Construction</h3><p><strong>Craft</strong> DC 16;
-      <strong>Cost</strong> 15
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
-      Technological Item}, production lab</p>
+      flashlight has no effect in areas of magical darkness.</p>
   hp:
     base: 10
   price: 30

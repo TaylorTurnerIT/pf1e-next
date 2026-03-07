@@ -11,6 +11,15 @@ system:
   aura:
     school: con
   cl: 7
+  creation:
+    cost:
+      unit: gp
+      value: 500
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item},
+      @UUID[Compendium.pf1.spells.ucc0a31d1y86oleh]{mage armor}, creator's
+      caster level must be at least two times that of the bonus placed on the
+      bracers, plus any requirements of the armor special abilities</p>
   description:
     value: >-
       <p>These items appear to be wrist or arm guards, sometimes etched with
@@ -30,13 +39,7 @@ system:
       larger armor bonus from another source, the bracers of armor cease
       functioning and do not grant their armor bonus or their armor special
       abilities. If the bracers of armor grant a larger armor bonus, the other
-      source of armor ceases
-      functioning.</p><h3>Construction</h3><p><strong>Requirements</strong>
-      @UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item},
-      @UUID[Compendium.pf1.spells.ucc0a31d1y86oleh]{mage armor}, creator's
-      caster level must be at least two times that of the bonus placed on the
-      bracers, plus any requirements of the armor special abilities;
-      <strong>Cost</strong> 500 gp</p>
+      source of armor ceases functioning.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

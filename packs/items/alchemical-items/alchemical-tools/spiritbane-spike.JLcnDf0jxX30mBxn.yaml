@@ -2,9 +2,12 @@ _id: JLcnDf0jxX30mBxn
 _key: '!items!JLcnDf0jxX30mBxn'
 _stats:
   coreVersion: '13.351'
+folder: gm8oRtGnrytDCA3z
 img: icons/weapons/staves/staff-skull-brown.webp
 name: Spiritbane spike
 system:
+  creation:
+    dc: 25
   description:
     value: >-
       <p>When you slash this alchemically treated iron spike against your
@@ -12,9 +15,7 @@ system:
       becomes a short sword with the ghost touch weapon special ability. The
       spike reverts to its old form after 10 minutes, corroded and useless.
       Should a spiritbane spike rematerialize within a corporeal body, it is
-      shunted to the nearest empty space without effect. Crafting this item
-      requires a successful DC 25 Craft (alchemy)
-      check.</p><h3>Construction</h3><p>Craft (Alchemy) DC 25</p>
+      shunted to the nearest empty space without effect.</p>
   equipped: false
   hp:
     base: 10
@@ -22,7 +23,7 @@ system:
   sources:
     - id: PZO9444
       pages: '13'
-  subType: gear
+  subType: tool
   weight:
     value: 1
 type: loot

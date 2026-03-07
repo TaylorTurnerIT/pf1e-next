@@ -38,6 +38,14 @@ system:
         perAttack: true
   baseTypes:
     - Arc pistol
+  creation:
+    cost:
+      unit: gp
+      value: 5000
+    dc: 23
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
+      Arms and Armor}, military lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Type</strong> one-handed ranged;
@@ -50,10 +58,7 @@ system:
       particles that it then electrifies, creating a crackling beam of
       electricity between it and its target. Arc pistols gain a +2 circumstance
       bonus on attack rolls against targets that are metal or are wearing medium
-      or heavy metal armor.</p><h3>Construction</h3><p><strong>Craft</strong> DC
-      23; <strong>Cost</strong> 5,000
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
-      Technological Arms and Armor}, military lab</p>
+      or heavy metal armor.</p>
   hardness: 10
   hp:
     base: 10

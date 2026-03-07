@@ -15,14 +15,15 @@ system:
           type: special
       name: Use
       sort: 0
+  creation:
+    dc: 20
   description:
     value: >-
       <p>These tiny granules can be dissolved in water, creating a slimy
       material used to coat metallic items such as weapons or armor. Such a
       coating neutralizes the metal-eating acid of <em>black puddings</em> and
       gray <em>oozes</em>, protecting the item from 1d3 contacts with an ooze's
-      acidic touch.</p><h3>Construction</h3><p><strong>Craft (Alchemy)</strong>
-      DC 20</p>
+      acidic touch.</p>
   equipped: false
   hp:
     base: 10

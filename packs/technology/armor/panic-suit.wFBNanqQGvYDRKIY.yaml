@@ -22,6 +22,14 @@ system:
     acp: 4
     dex: 2
     value: 2
+  creation:
+    cost:
+      unit: gp
+      value: 1000
+    dc: 30
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
+      Arms and Armor}, military lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Type</strong> Medium; <strong>Armor
@@ -37,11 +45,7 @@ system:
       except sonic damage. Its air filters grant a +4 bonus on saving throws
       against inhaled poisons and diseases.</p><p>A panic suit is a single-use
       item. When its charges run out or its wearer deactivates it, it falls
-      apart into useless
-      fragments.</p><h3>Construction</h3><p><strong>Craft</strong> DC 30;
-      <strong>Cost</strong> 1,000
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
-      Technological Arms and Armor}, military lab</p>
+      apart into useless fragments.</p>
   equipmentSubtype: mediumArmor
   hp:
     base: 10

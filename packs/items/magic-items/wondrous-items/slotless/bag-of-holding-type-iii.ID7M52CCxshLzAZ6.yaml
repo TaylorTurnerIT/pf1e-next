@@ -9,6 +9,13 @@ system:
   aura:
     school: con
   cl: 9
+  creation:
+    cost:
+      unit: gp
+      value: 3700
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item},
+      @UUID[Compendium.pf1.spells.Item.d6lfhyonb3ewpjt4]{secret chest}</p>
   description:
     value: >-
       <p>This appears to be a common cloth sack about 2 feet by 4 feet in size.
@@ -41,11 +48,7 @@ system:
       into the void and forever lost. If a portable hole is placed within a bag
       of holding, it opens a gate to the Astral Plane: the hole, the bag, and
       any creatures within a 10-foot radius are drawn there, destroying the
-      <em>portable hole</em> and <em>bag of holding</em> in the
-      process.</p><h3>Construction</h3><p><strong>Requirements</strong>
-      @UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item},
-      @UUID[Compendium.pf1.spells.Item.d6lfhyonb3ewpjt4]{secret chest};
-      <strong>Cost</strong> 3,700 gp</p>
+      <em>portable hole</em> and <em>bag of holding</em> in the process.</p>
   hp:
     base: 10
   price: 7400

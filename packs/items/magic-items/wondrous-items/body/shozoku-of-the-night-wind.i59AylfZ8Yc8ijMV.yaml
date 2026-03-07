@@ -33,6 +33,11 @@ system:
       target: skill.ste
       type: competence
   cl: 4
+  creation:
+    cost:
+      unit: gp
+      value: 6000
+    description: <p>Craft Wondrous Item, invisibility</p>
   description:
     instructions: >-
       <p>Adjust uses per day if your character has vanishing trick ninja
@@ -48,8 +53,7 @@ system:
       @UUID[Compendium.pf1.class-abilities.Item.2UoAjbdNzZJEjCq2]{vanishing
       trick} ninja trick, then the wearer can use that ability twice per day
       without the expenditure of any ki points and regardless of the surrounding
-      light level.</p><h3>Construction</h3><p><strong>Requierments</strong>
-      Craft Wondrous Item, invisibility; <strong>Cost</strong> 6,000 gp</p>
+      light level.</p>
   equipmentSubtype: lightArmor
   price: 12000
   slot: body

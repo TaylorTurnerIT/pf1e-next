@@ -38,6 +38,14 @@ system:
         perAttack: true
   baseTypes:
     - Gravity rifle
+  creation:
+    cost:
+      unit: gp
+      value: 82500
+    dc: 34
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
+      Arms and Armor}, graviton lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Type</strong> two-handed ranged;
@@ -52,11 +60,7 @@ system:
       can move objects weighing no more than 350 pounds up to 20 feet per round,
       and the wielder gains a +4 bonus on combat maneuver checks; she still
       substitutes her Intelligence modifier in place of her Strength or
-      Dexterity modifier when calculating her CMB for these
-      maneuvers.</p><h3>Construction</h3><p><strong>Craft</strong> DC 34;
-      <strong>Cost</strong> 82,500
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
-      Technological Arms and Armor}, graviton lab</p>
+      Dexterity modifier when calculating her CMB for these maneuvers.</p>
   hands: 2
   hardness: 10
   hp:

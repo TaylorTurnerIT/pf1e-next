@@ -37,6 +37,15 @@ system:
         description: Will negates
         type: will
       sort: 100000
+  creation:
+    cost:
+      unit: gp
+      value: 25000
+    dc: 32
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
+      Item}, production lab (prismatic hologram generator requires a graviton
+      lab)</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
@@ -98,12 +107,7 @@ system:
       20</p></td></tr><tr><td><p>Orange</p></td><td><p>80</p></td><td><p>800
       ft.</p></td><td><p>DC
       22</p></td></tr><tr><td><p>Prismatic</p></td><td><p>90</p></td><td><p>900
-      ft.</p></td><td><p>DC
-      23</p></td></tr></tbody></table><h3>Construction</h3><p><strong>Craft</strong>
-      DC 32; <strong>Cost</strong> 25,000 gp
-      </p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
-      Technological Item}, production lab (prismatic hologram generator requires
-      a graviton lab)</p>
+      ft.</p></td><td><p>DC 23</p></td></tr></tbody></table>
   hp:
     base: 10
   price: 50000

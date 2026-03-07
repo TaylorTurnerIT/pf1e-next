@@ -15,6 +15,14 @@ system:
           type: action
       name: Use
       sort: 0
+  creation:
+    cost:
+      unit: gp
+      value: 16000
+    dc: 27
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
+      Item}, production lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
@@ -41,11 +49,7 @@ system:
       <tr><td>White</td><td>DC 30</td></tr> <tr><td>Gray</td><td>DC 35</td></tr>
       <tr><td>Green</td><td>DC 40</td></tr> <tr><td>Red</td><td>DC 45</td></tr>
       <tr><td>Blue</td><td>DC 50</td></tr><tr><td>Orange</td><td>DC 55</td></tr>
-      <tr><td>Prismatic</td><td>DC
-      60</td></tr></tbody></table><h3>Construction</h3><p><strong>Craft</strong>
-      DC 27; <strong>Cost</strong> 16,000 gp
-      </p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
-      Technological Item}, production lab</p>
+      <tr><td>Prismatic</td><td>DC 60</td></tr></tbody></table>
   hp:
     base: 10
   price: 32000

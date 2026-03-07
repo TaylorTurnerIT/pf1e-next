@@ -79,6 +79,14 @@ system:
   baseTypes:
     - Dagger
   cl: 6
+  creation:
+    cost:
+      unit: gp
+      value: 5151
+    description: >-
+      <p>Craft Magic Arms and Armor, unseen servant, creator must have the
+      @UUID[Compendium.pf1.class-abilities.Item.A54sLfcyoR5HGNbP]{poison use}
+      ability</p>
   description:
     unidentified: <p>This Tian-style dagger has a blue metal blade.</p>
     value: >-
@@ -91,10 +99,7 @@ system:
       reappears on the blade. This consumes the dose of poison. As with any
       poisoned weapon, if an attack with the blade results in a natural 1, the
       wielder exposes herself to the poison unless she has the poison use
-      special ability.</p><h3>Construction</h3><p><strong>Requirements</strong>
-      Craft Magic Arms and Armor, unseen servant, creator must have the
-      @UUID[Compendium.pf1.class-abilities.Item.A54sLfcyoR5HGNbP]{poison use}
-      ability; <strong>Cost</strong> 5,151 gp</p>
+      special ability.</p>
   enh: 1
   hardness: 10
   hp:

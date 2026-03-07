@@ -79,6 +79,14 @@ system:
         cost: '10'
   baseTypes:
     - Beam cannon (sonic cannon)
+  creation:
+    cost:
+      unit: gp
+      value: 29000
+    dc: 33
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
+      Arms and Armor}, military lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Type</strong> two-handed ranged;
@@ -105,11 +113,7 @@ system:
       sonic cannon deals sonic damage. A creature that is critically hit by a
       sonic cannon or fails its saving throw against the cannon's blast must
       succeed at a DC 15 Fortitude saving throw or be permanently deafened. A
-      sonic cannon costs 58,000 gp and has a Craft DC of
-      33.</p><h3>Construction</h3><p><strong>Craft</strong> DC 33;
-      <strong>Cost</strong> 29,000
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
-      Technological Arms and Armor}, military lab</p>
+      sonic cannon costs 58,000 gp and has a Craft DC of 33.</p>
   hands: 2
   hardness: 10
   hp:

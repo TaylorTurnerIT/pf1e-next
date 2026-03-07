@@ -18,6 +18,11 @@ system:
   aura:
     school: abj
   cl: 3
+  creation:
+    cost:
+      unit: gp
+      value: 3000
+    description: <p>Craft Wondrous Item, protection from arrows</p>
   description:
     unidentified: >-
       <p>These talismans bear the insignia and name of a martyred saint, who was
@@ -28,9 +33,7 @@ system:
       has much greater longevity. It can provide its benefits once per
       day.</p><hr /><p>The first time that the wearer is hit by two or more
       ranged attacks in a single round, he is immediately affected by
-      @UUID[Compendium.pf1.spells.Item.00wyen2uho8firph].</p><h3>Construction</h3><p><strong>Requirements</strong>
-      Craft Wondrous Item, protection from arrows; <strong>Cost</strong> 3,000
-      GP</p>
+      @UUID[Compendium.pf1.spells.Item.00wyen2uho8firph].</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

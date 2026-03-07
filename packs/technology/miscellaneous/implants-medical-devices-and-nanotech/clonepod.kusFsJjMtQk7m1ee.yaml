@@ -15,6 +15,14 @@ system:
           type: passive
       name: Use
       sort: 0
+  creation:
+    cost:
+      unit: gp
+      value: 30000
+    dc: 25
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
+      Item}, nanotech lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
@@ -53,10 +61,7 @@ system:
       and has no ability to grow more powerful or gain levels (similar to a
       <em>simulacrum</em>).</p><p>If the clone's body and mind are not from the
       same source, all six ability scores are permanently reduced by 2
-      points.</p><h3>Construction</h3><p><strong>Craft</strong> DC 25;
-      <strong>Cost</strong> 30,000
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
-      Technological Item}, nanotech lab</p>
+      points.</p>
   hp:
     base: 10
   price: 60000

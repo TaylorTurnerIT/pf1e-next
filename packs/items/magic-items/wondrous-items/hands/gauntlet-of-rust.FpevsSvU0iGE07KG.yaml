@@ -54,6 +54,13 @@ system:
     P3t8snN7Fhp0i4Hc:
       target: allSavingThrows
       text: Immun to rust effects
+  creation:
+    cost:
+      unit: gp
+      value: 5750
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item},
+      @UUID[Compendium.pf1.spells.Item.fhary5oz1t4uhc2l]{rusting grasp}</p>
   description:
     unidentified: <p>This single metal gauntlet looks rusted and pitted.</p>
     value: >-
@@ -61,11 +68,7 @@ system:
       quite powerful.</p><p>Once per day, it can affect an object as with the
       @UUID[Compendium.pf1.spells.Item.fhary5oz1t4uhc2l]{rusting grasp} spell.
       It also completely protects the wearer and her gear from rust (magical or
-      otherwise), including the attack of a rust
-      monster.</p><h3>Construction</h3><p><strong>Requirements</strong>
-      @UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item},
-      @UUID[Compendium.pf1.spells.Item.fhary5oz1t4uhc2l]{rusting grasp};
-      <strong>Cost</strong> 5,750 gp</p>
+      otherwise), including the attack of a rust monster.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

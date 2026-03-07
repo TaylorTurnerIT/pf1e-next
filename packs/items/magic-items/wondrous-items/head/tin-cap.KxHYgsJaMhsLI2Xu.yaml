@@ -31,6 +31,11 @@ system:
       text: >-
         +[[4]] Insight vs mind-affecting effects and attempts to gather
         information from divinations
+  creation:
+    cost:
+      unit: gp
+      value: 7500
+    description: <p>Craft Wondrous Item, mind blank</p>
   description:
     value: >-
       <p>This simple tin headpiece is a lesser replica of the powerful stannum
@@ -40,9 +45,7 @@ system:
       wearer, imposing a -2 penalty to her Intelligence, Wisdom, and Charisma.
       The increased paranoia causes the wearer to always attempt saving throws,
       even against harmless effects. Removing the tin cap removes both the
-      benefits and drawbacks until it is donned
-      again.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
-      Wondrous Item, mind blank; <strong>Cost</strong> 7,500 GP</p>
+      benefits and drawbacks until it is donned again.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

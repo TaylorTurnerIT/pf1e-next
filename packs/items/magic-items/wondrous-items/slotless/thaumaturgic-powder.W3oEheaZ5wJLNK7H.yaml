@@ -19,6 +19,13 @@ system:
   aura:
     school: abj
   cl: 9
+  creation:
+    cost:
+      unit: gp
+      value: 2000
+    description: >-
+      <p>Craft Wondrous Item, Extend Spell, dimensional anchor, magic circle
+      against evil</p>
   description:
     value: >-
       <p>This silver powder typically comes in a fist-sized leather bag. When
@@ -33,9 +40,7 @@ system:
       summoned into the circle can attempt to break through the circle once
       during the circle's duration, just as if trying to break free from a
       lesser planar binding spell with either its spell resistance or a DC 26
-      Charisma check.</p><h3>Construction</h3><p><strong>Requirements</strong>
-      Craft Wondrous Item, Extend Spell, dimensional anchor, magic circle
-      against evil; <strong>Cost</strong> 2,000 GP</p>
+      Charisma check.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

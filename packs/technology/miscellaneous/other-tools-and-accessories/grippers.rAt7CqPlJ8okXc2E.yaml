@@ -30,6 +30,14 @@ system:
       range:
         units: melee
       sort: 0
+  creation:
+    cost:
+      unit: gp
+      value: 50
+    dc: 14
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
+      Item}, production lab</p>
   description:
     value: >-
       <p>Grippers are powerful, long-handled tools that resemble a blacksmith's
@@ -41,10 +49,7 @@ system:
       then locking the grippers to crush flesh and bone is a standard action
       that provokes an attack of opportunity and also requires a successful
       melee attack with an improvised weapon. Once locked, the grippers deal
-      1d4+7 points of damage.</p><h3>Construction</h3><p><strong>Craft</strong>
-      DC 14; <strong>Cost</strong> 50
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
-      Technological Item}, production lab</p>
+      1d4+7 points of damage.</p>
   equipped: false
   hp:
     base: 10

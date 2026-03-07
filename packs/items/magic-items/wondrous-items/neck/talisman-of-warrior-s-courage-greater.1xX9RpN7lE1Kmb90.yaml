@@ -18,6 +18,11 @@ system:
   aura:
     school: abj
   cl: 1
+  creation:
+    cost:
+      unit: gp
+      value: 2250
+    description: <p>Craft Wondrous Item, remove fear</p>
   description:
     unidentified: >-
       <p>These talismans bear the names of mighty and fearless warriors and
@@ -27,8 +32,7 @@ system:
       has much greater longevity. It can provide its benefits once per
       day.</p><hr /><p>The first time that the wearer would gain the frightened
       or panicked condition, he gains the @Condition[shaken;as=auto] condition
-      instead.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
-      Wondrous Item, remove fear; <strong>Cost</strong> 2,250 GP</p>
+      instead.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

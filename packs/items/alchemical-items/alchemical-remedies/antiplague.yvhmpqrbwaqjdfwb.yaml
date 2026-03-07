@@ -18,15 +18,16 @@ system:
         units: inst
       name: Drink
       sort: 0
+  creation:
+    dc: 25
   description:
     value: >-
       <p>If you drink a vial of this foul-tasting, milky tonic, you gain a +5
       alchemical bonus on Fortitude saving throws against disease for the next
       hour. If already infected, you may also make two saving throws (without
-      the +5 bonus) that day and use the better
-      result.</p><h3>Construction</h3><p><strong>Craft (alchemy)</strong> DC
-      25</p><h3>Alchemical Power Component</h3><p>Certain healing spells have
-      greater effects when used with
+      the +5 bonus) that day and use the better result.</p><h3>Alchemical Power
+      Component</h3><p>Certain healing spells have greater effects when used
+      with
       antiplague.</p><ul><li>@UUID[Compendium.pf1.spells.Item.op40qjf9oohlx5nu]{Heroes'
       Feast} (M): For each vial of antiplague used as a power component, one
       creature eating the feast gains the benefits of antiplague for 12 hours.

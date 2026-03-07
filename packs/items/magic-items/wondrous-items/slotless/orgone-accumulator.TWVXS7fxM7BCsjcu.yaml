@@ -9,6 +9,13 @@ system:
   aura:
     school: con
   cl: 7
+  creation:
+    cost:
+      unit: gp
+      value: 24000
+    description: >-
+      <p>Craft Wondrous Item, lesser restoration, remove blindness/ deafness,
+      restoration</p>
   description:
     value: >-
       <p>This cold-iron-lined wooden cabinet is the size of a large upright
@@ -39,10 +46,7 @@ system:
       as if he were using a ki mat. He must succeed at a Wisdom check with a DC
       of 10 plus his current number of ki points (note that ability checks, like
       skill checks, do not automatically succeed on a natural 20). A user that
-      succeeds at this check regains 1 ki
-      point.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
-      Wondrous Item, lesser restoration, remove blindness/ deafness,
-      restoration; <strong>Cost</strong> 24,000 GP</p>
+      succeeds at this check regains 1 ki point.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

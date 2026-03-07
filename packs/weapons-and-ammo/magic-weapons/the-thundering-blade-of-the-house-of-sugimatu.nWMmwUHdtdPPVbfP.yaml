@@ -89,6 +89,11 @@ system:
   baseTypes:
     - Naginata
   cl: 7
+  creation:
+    cost:
+      unit: gp
+      value: 14375
+    description: <p>Craft Magic Arms and Armor, blindness/deafness, shout</p>
   description:
     unidentified: >-
       <p>The naginata consists of a 6-foot staff affixed to a 2-foot-long,
@@ -109,9 +114,7 @@ system:
       negative level remains as long as the weapon is in hand and disappears
       when the weapon is no longer wielded. This negative level cannot be
       overcome in any way (including by restoration spells) while the weapon is
-      wielded.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
-      Magic Arms and Armor, blindness/deafness, shout; <strong>Cost</strong>
-      14,375 gp</p>
+      wielded.</p>
   enh: 1
   hands: 2
   hardness: 10

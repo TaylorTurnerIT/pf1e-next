@@ -24,6 +24,11 @@ system:
   aura:
     school: con
   cl: 9
+  creation:
+    cost:
+      unit: gp
+      value: 17500
+    description: <p>Craft Wondrous Item, breath of life</p>
   description:
     unidentified: >-
       <p>These talismans bear runic symbols of life and vitality, as well as the
@@ -34,8 +39,7 @@ system:
       has much greater longevity. It can provide its benefits once per
       day.</p><hr /><p>The first time that the wearer dies, he is automatically
       affected by @UUID[Compendium.pf1.spells.Item.qiiis9ekgy3syu7j]{breath of
-      life}.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
-      Wondrous Item, breath of life; <strong>Cost</strong> 17,500 GP</p>
+      life}.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

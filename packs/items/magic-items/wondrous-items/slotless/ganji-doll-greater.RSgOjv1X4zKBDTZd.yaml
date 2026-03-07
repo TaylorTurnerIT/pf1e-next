@@ -78,6 +78,13 @@ system:
   aura:
     school: nec
   cl: 12
+  creation:
+    cost:
+      unit: gp
+      value: 18000
+    description: >-
+      <p>Craft Wondrous Item, bestow cure, locate creature, suggestion, and a
+      piece of the body of the humanoid to be affected</p>
   description:
     value: >-
       <p>A greater ganji doll looks similar to and functions as the normal
@@ -93,11 +100,7 @@ system:
       The user whispers in the doll's ear, creating the effect of a
       @UUID[Compendium.pf1.spells.Item.zqj5qzyl46af27v0] spell. The target must
       attempt a DC 16 Will save to resist the effect. Unlike with the spell, the
-      target doesn't need to comprehend the user's
-      language.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
-      Wondrous Item, bestow cure, locate creature, suggestion, and a piece of
-      the body of the humanoid to be affected; <strong>Cost</strong> 18,000
-      GP</p>
+      target doesn't need to comprehend the user's language.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

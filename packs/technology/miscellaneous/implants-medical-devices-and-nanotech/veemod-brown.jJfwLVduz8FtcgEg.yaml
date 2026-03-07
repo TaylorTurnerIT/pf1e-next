@@ -10,6 +10,14 @@ system:
     4Hp7l1zoYemlUrHl:
       target: allSavingThrows
       text: +1 circumstance bonus on all saving throws against bright light
+  creation:
+    cost:
+      unit: gp
+      value: 100
+    dc: 27
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
+      Item}, production lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong> veemod
@@ -39,11 +47,7 @@ system:
       charge/hour</p></td></tr><tr><td><p>Orange</p></td><td><p>See in
       darkness</p></td><td><p>1 charge
       /hour</p></td></tr><tr><td><p>Prismatic</p></td><td><p>X-ray
-      vision</p></td><td><p>1
-      charge/round</p></td></tr></tbody></table><h3>Construction</h3><p><strong>Craft</strong>
-      DC 27; <strong>Cost</strong> 100 gp
-      </p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
-      Technological Item}, production lab</p>
+      vision</p></td><td><p>1 charge/round</p></td></tr></tbody></table>
   equipmentSubtype: lightArmor
   hp:
     base: 10

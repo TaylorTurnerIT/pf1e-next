@@ -63,6 +63,15 @@ system:
   baseTypes:
     - Scythe
   cl: 12
+  creation:
+    cost:
+      unit: gp
+      value: 40318
+    description: >-
+      <p>Craft Magic Arms and Armor,
+      @UUID[Compendium.pf1.spells.Item.bbrkkjmgo5kof6gn]{keen edge},
+      @UUID[Compendium.pf1.spells.Item.gTOG6zLrWHgHztQ8]{malediction},
+      @UUID[Compendium.pf1.spells.Item.okui7mft5bquqfrg]{unholy blight}</p>
   description:
     instructions: >-
       <p>Bestow one negative level if the creature wielding the Scythe is good
@@ -79,12 +88,7 @@ system:
       because the creature failed its Will save, the wielder immediately
       receives 1 hero point. This hero point must be used within 1 hour or it is
       lost. The wielder cannot gain another hero point from the scythe until the
-      first is used or
-      lost.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft Magic
-      Arms and Armor, @UUID[Compendium.pf1.spells.Item.bbrkkjmgo5kof6gn]{keen
-      edge}, @UUID[Compendium.pf1.spells.Item.gTOG6zLrWHgHztQ8]{malediction},
-      @UUID[Compendium.pf1.spells.Item.okui7mft5bquqfrg]{unholy blight};
-      <strong>Cost </strong>40,318 gp</p>
+      first is used or lost.</p>
   enh: 2
   hands: 2
   hardness: 10

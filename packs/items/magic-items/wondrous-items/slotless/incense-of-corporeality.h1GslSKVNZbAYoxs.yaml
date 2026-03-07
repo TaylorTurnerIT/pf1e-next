@@ -22,6 +22,11 @@ system:
   aura:
     school: abj
   cl: 7
+  creation:
+    cost:
+      unit: gp
+      value: 700
+    description: <p>Craft Wondrous Item, dimensional anchor, ghostbane dirge</p>
   description:
     value: >-
       <p>Little distinguishes this bitter-smelling stick of incense from normal
@@ -39,10 +44,7 @@ system:
       the area of incense of corporeality. Strong wind disperses the incense,
       rendering it ineffective as long as the wind continues. A single stick of
       incense of corporeality burns for 1 hour. If extinguished, the remaining
-      incense loses
-      effectiveness.</p><h3>Construction</h3><p><strong>Requirements</strong>
-      Craft Wondrous Item, dimensional anchor, ghostbane dirge;
-      <strong>Cost</strong> 700 GP</p>
+      incense loses effectiveness.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

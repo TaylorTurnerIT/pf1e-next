@@ -28,6 +28,11 @@ system:
       target: ac
       type: deflection
   cl: 15
+  creation:
+    cost:
+      unit: gp
+      value: 2500
+    description: <p>Craft Wondrous Item, divine favor, moment of prescience</p>
   description:
     unidentified: <p>A conical iron jingasa.</p>
     value: >-
@@ -37,10 +42,7 @@ system:
       attack (similar to the fortification armor special ability, but without
       requiring a roll). The damage is instead rolled normally. This ability
       functions only once, though the jingasa continues to grant its deflection
-      bonus even after the other ability is
-      expended.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
-      Wondrous Item, divine favor, moment of prescience; <strong>Cost</strong>
-      2,500 gp</p>
+      bonus even after the other ability is expended.</p>
   equipmentSubtype: lightArmor
   hardness: 10
   price: 5000

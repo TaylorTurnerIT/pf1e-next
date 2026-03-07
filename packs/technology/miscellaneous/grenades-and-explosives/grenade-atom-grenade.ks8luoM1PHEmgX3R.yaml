@@ -69,6 +69,14 @@ system:
         units: ft
         value: '10'
       sort: 100000
+  creation:
+    cost:
+      unit: gp
+      value: 3000
+    dc: 20
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
+      Arms and Armor}, military lab</p>
   description:
     unidentified: <p>A small cylindrical device.</p>
     value: >-
@@ -83,11 +91,7 @@ system:
       spread. A successful DC 15 Reflex save halves any damage dealt by a
       grenade.</p><p>The type of damage dealt by grenades varies widely and
       depends upon the nature of the specific grenade. An atom grenade creates a
-      20-foot-radius area of medium radiation that persists for 24
-      hours.</p><h3>Construction</h3><p><strong>Craft</strong> DC 20;
-      <strong>Cost</strong> 3,000
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
-      Technological Arms and Armor}, military lab</p>
+      20-foot-radius area of medium radiation that persists for 24 hours.</p>
   hp:
     base: 10
   price: 6000

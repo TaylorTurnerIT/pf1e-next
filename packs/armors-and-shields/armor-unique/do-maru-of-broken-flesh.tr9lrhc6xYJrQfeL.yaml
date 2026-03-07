@@ -39,6 +39,11 @@ system:
   baseTypes:
     - Do-Maru
   cl: 9
+  creation:
+    cost:
+      unit: gp
+      value: 10775
+    description: <p>Craft Magic Arms and Armor, cleanse</p>
   description:
     instructions: <p>Roll Charisma damage manually.</p>
     unidentified: >-
@@ -58,9 +63,7 @@ system:
       that is affecting the wearer and that can be legally affected by this
       effect. Such healing, however, comes at a cost. The do-maru of broken
       flesh creates vivid, ugly scars on the wearer, who takes 1d4 points of
-      Charisma damage each time this ability is
-      used.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft Magic
-      Arms and Armor, cleanse; <strong>Cost</strong> 10,775 gp</p>
+      Charisma damage each time this ability is used.</p>
   equipmentSubtype: mediumArmor
   hardness: 2
   hp:

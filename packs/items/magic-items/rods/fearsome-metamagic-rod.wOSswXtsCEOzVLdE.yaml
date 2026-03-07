@@ -16,12 +16,15 @@ system:
       name: Use
       sort: 0
   cl: 17
+  creation:
+    cost:
+      unit: gp
+      value: 16250
+    description: <p>Craft Rod, Fearsome Spell</p>
   description:
     value: >-
       <p>The wielder of this rod can cast up to three spells per day that make
-      enemies shaken as though using the Fearsom Spell
-      feat.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft Rod,
-      Fearsome Spell; <strong>Cost</strong> 16,250 GP</p>
+      enemies shaken as though using the Fearsom Spell feat.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

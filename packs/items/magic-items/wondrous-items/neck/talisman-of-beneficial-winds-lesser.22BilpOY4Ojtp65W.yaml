@@ -18,6 +18,11 @@ system:
   aura:
     school: abj
   cl: 1
+  creation:
+    cost:
+      unit: gp
+      value: 25
+    description: <p>Craft Wondrous Item, feather fall</p>
   description:
     unidentified: >-
       <p>These talismans are inscribed with the secret names of the four winds,
@@ -34,9 +39,7 @@ system:
       be used later. A lesser talisman carries only enough magical energy to
       protect its wearer once, after which it crumbles to dust.</p><hr /><p>The
       first time that the wearer falls at least 5 feet, he is automatically
-      affected by
-      @UUID[Compendium.pf1.spells.Item.68m9du7zw2di7ew6].</p><h3>Construction</h3><p><strong>Requirements</strong>
-      Craft Wondrous Item, feather fall; <strong>Cost</strong> 25 GP</p>
+      affected by @UUID[Compendium.pf1.spells.Item.68m9du7zw2di7ew6].</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

@@ -15,6 +15,14 @@ system:
           type: action
       name: Use
       sort: 0
+  creation:
+    cost:
+      unit: gp
+      value: 15000
+    dc: 30
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
+      Item}, nanotech lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
@@ -41,11 +49,7 @@ system:
       receives a permanent +1 inherent bonus to Intelligence. The same creature
       can benefit from a nutrient training node in this manner only once;
       further paste has no effect.</p><p>Nodes that train other abilities, such
-      as those that train Strength, are also rumored to
-      exist.</p><h3>Construction</h3><p><strong>Craft</strong> DC 30;
-      <strong>Cost</strong> 15,000
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
-      Technological Item}, nanotech lab</p>
+      as those that train Strength, are also rumored to exist.</p>
   hp:
     base: 10
   price: 30000

@@ -16,6 +16,14 @@ system:
           type: action
       name: Use
       sort: 0
+  creation:
+    cost:
+      unit: gp
+      value: 5625
+    dc: 26
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
+      Item}, medical lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
@@ -27,10 +35,7 @@ system:
       as <em>breath of life</em>. A trauma pack heals 2d8+2 points of damage on
       a successful DC 15 Heal check. For every 5 points by which the result
       exceeds the DC, the pack provides an additional 2d8+2 points of
-      healing.</p><h3>Construction</h3><p><strong>Craft</strong> DC 26;
-      <strong>Cost</strong> 5,625
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
-      Technological Item}, medical lab</p>
+      healing.</p>
   hp:
     base: 10
   price: 11250

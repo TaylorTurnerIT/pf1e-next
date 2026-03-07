@@ -18,6 +18,14 @@ system:
       range:
         units: melee
       sort: 0
+  creation:
+    cost:
+      unit: gp
+      value: 2275
+    dc: 30
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.9SLkAHfOX4UEnkmS]{Craft
+      Pharmaceutical}, medical lab</p>
   description:
     value: >-
       <p>This potent drug can revive a recently deceased victim. If administered
@@ -37,10 +45,7 @@ system:
       damage from a sudden heart attack. If the save is successful, the
       Constitution damage is negated but the victim becomes sickened for 1d6
       rounds. The effect when injected in a living creature is a poison
-      effect.</p><h3>Construction</h3><p><strong>Craft</strong> DC 30;
-      <strong>Cost</strong> 2,275
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.9SLkAHfOX4UEnkmS]{Craft
-      Pharmaceutical}, medical lab</p>
+      effect.</p>
   hp:
     base: 10
   price: 4550

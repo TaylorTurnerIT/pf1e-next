@@ -72,6 +72,11 @@ system:
     U9D6IYAt56o5ZtJT:
       target: cmb.sunder
       text: +[[2]] against enemy weapons
+  creation:
+    cost:
+      unit: gp
+      value: 9551
+    description: <p>Craft Magic Arms and Armor, silence, slay living</p>
   description:
     unidentified: >-
       <p>The cross-guard and tines of this
@@ -87,9 +92,7 @@ system:
       ability. In addition, while executing such an attack, the wielder of a
       tsuruhashi may cast silence upon his victim as a swift action. This
       ability can be used once per day and affects only the victim of the
-      attack.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
-      Magic Arms and Armor, silence, slay living; <strong>Cost</strong>
-      9,551</p>
+      attack.</p>
   enh: 2
   hardness: 10
   hp:

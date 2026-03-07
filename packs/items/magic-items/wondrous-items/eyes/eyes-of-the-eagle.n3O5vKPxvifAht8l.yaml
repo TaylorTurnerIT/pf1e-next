@@ -15,6 +15,13 @@ system:
       target: skill.per
       type: competence
   cl: 3
+  creation:
+    cost:
+      unit: gp
+      value: 1250
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.tD76K8QGco9scT0r]{Craft Wondrous Item},
+      @UUID[Compendium.pf1.spells.6kmkxepwgsbta6ui]{clairaudience/clairvoyance}</p>
   description:
     unidentified: >-
       <p>These lenses are made of special crystal and fit over the eyes of the
@@ -23,11 +30,7 @@ system:
       <p>These lenses are made of special crystal and fit over the eyes of the
       wearer. They grant a +5 competence bonus on Perception checks. Both lenses
       must be worn to gain the benefit. Wearing only one causes a character to
-      become dizzy and stunned for 1
-      round.</p><h3>Construction</h3><p><strong>Requirements</strong>
-      @UUID[Compendium.pf1.feats.tD76K8QGco9scT0r]{Craft Wondrous Item},
-      @UUID[Compendium.pf1.spells.6kmkxepwgsbta6ui]{clairaudience/clairvoyance};
-      <strong>Cost</strong> 1,250 gp</p>
+      become dizzy and stunned for 1 round.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

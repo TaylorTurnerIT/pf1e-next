@@ -15,6 +15,14 @@ system:
           type: action
       name: Use
       sort: 0
+  creation:
+    cost:
+      unit: gp
+      value: 1250
+    dc: 25
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
+      Item}, production lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
@@ -23,11 +31,7 @@ system:
       extendable wand tipped with a sampling nozzle. It grants a +5 competence
       bonus on all Craft (alchemy) or Knowledge (engineering) checks to identify
       an unknown pharmaceutical, poison, chemical, or substance. It cannot aid
-      in the identification of magical effects or items like
-      potions.</p><h3>Construction</h3><p><strong>Craft</strong> DC 25;
-      <strong>Cost</strong> 1,250
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
-      Technological Item}, production lab</p>
+      in the identification of magical effects or items like potions.</p>
   hp:
     base: 10
   price: 2500

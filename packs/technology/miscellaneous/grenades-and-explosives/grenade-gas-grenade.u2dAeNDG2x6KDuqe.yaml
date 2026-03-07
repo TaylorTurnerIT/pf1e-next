@@ -74,6 +74,14 @@ system:
       splash: true
       uses:
         cost: '0'
+  creation:
+    cost:
+      unit: gp
+      value: 375
+    dc: 20
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
+      Arms and Armor}, military lab</p>
   description:
     unidentified: <p>A small cylindrical device.</p>
     value: >-
@@ -90,11 +98,7 @@ system:
       and any creature that succeeds at its initial save but remains in the
       cloud must continue to save each round on its turn. The gas is not thick
       enough to obscure vision, and is a poison effect. The vapors can be
-      dispersed in 1 round by moderate or stronger
-      wind.</p><h3>Construction</h3><p><strong>Craft</strong> DC 20 (gas
-      grenade); <strong>Cost</strong> 375
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
-      Technological Arms and Armor}, military lab</p>
+      dispersed in 1 round by moderate or stronger wind.</p>
   hp:
     base: 10
   price: 750

@@ -42,6 +42,13 @@ system:
       touch: true
   baseTypes:
     - Artokus's fire
+  creation:
+    dc: 30
+    description: >-
+      <p><strong>Recipe</strong> (20 magnesium + 25 saltpeter + 30 spirit of
+      wine)/congelation; <br><strong>Time</strong> 1 hour;
+      <strong>Tools</strong> alchemist's lab; <strong>Type</strong> alchemical
+      weapon</p>
   description:
     value: >-
       <p>This congealed incendiary functions like alchemist’s fire, but its
@@ -57,11 +64,7 @@ system:
       as the burn universal monster rule (Pathfinder RPG Bestiary 298).
       Artokus’s fire used in this way burns even underwater, offering no relief
       to creatures that try to extinguish the fire by dousing or immersing
-      themselves in water.</p><h3>Alchemical
-      Recipe</h3><p><strong>Recipe</strong> (20 magnesium + 25 saltpeter + 30
-      spirit of wine)/congelation; <br /><strong>Craft</strong> DC 30;
-      <strong>Time</strong> 1 hour; <strong>Tools</strong> alchemist's lab;
-      <strong>Type</strong> alchemical weapon</p>
+      themselves in water.</p>
   equipped: false
   hp:
     base: 10

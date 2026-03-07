@@ -56,6 +56,11 @@ system:
   aura:
     school: nec
   cl: 7
+  creation:
+    cost:
+      unit: gp
+      value: 500
+    description: <p>Craft Wondrous Item, bestow curse</p>
   description:
     value: >-
       <p>This poorly formed wax figure resembles an unfinished sculpt of a
@@ -67,9 +72,7 @@ system:
       Perception check. A waxen image can be blinded, damaged, or targeted with
       a touch spell in the same way as a ganji doll, except that the bound
       creature is unaffected if it's farther than 100 feet from the waxen image.
-      A waxen image can be used only once, and melts as soon as it's
-      used.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
-      Wondrous Item, bestow curse; <strong>Cost</strong> 500 GP</p>
+      A waxen image can be used only once, and melts as soon as it's used.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

@@ -2,9 +2,12 @@ _id: bovkbbpfptslfhvz
 _key: '!items!bovkbbpfptslfhvz'
 _stats:
   coreVersion: '13.351'
-img: systems/pf1/icons/items/inventory/dice.jpg
-name: Musk, Harpy
+folder: gm8oRtGnrytDCA3z
+img: icons/creatures/claws/claw-scaled-red.webp
+name: Harpy Musk
 system:
+  creation:
+    dc: 20
   description:
     value: >-
       <p>For all their cowardice and cruelty, goblins have a keen sense of what
@@ -14,9 +17,7 @@ system:
       If smeared on a surface or used as a thrown weapon, harpy musk fills a
       30-foot area for 10 minutes before dispersing. Any goblin who enters the
       area must succeed at a DC 14 Will save or be shaken for 1 minute. Harpy
-      musk affect only goblins—bugbears and hobgoblins are unaffected. Harpy
-      musk can be created with a successful DC 20 Craft (alchemy)
-      check.</p><h3>Construction</h3><p>Craft (Alchemy) DC 20</p>
+      musk affect only goblins—bugbears and hobgoblins are unaffected. </p>
   equipped: false
   hp:
     base: 10
@@ -24,6 +25,10 @@ system:
   sources:
     - id: PZO9425
       pages: '15'
+    - id: PZO9241
+      pages: '24'
+    - id: PZO9000-S
+      pages: '11'
   subType: gear
   weight:
     value: 1

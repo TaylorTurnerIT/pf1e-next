@@ -16,12 +16,15 @@ system:
       name: Use
       sort: 0
   cl: 17
+  creation:
+    cost:
+      unit: gp
+      value: 22250
+    description: <p>Craft Rod, Furious Spell</p>
   description:
     value: >-
       <p>The wielder of this metamagic rod can cast up to three spells per day
-      that channel her anger as though using the Furious Spell
-      feat.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft Rod,
-      Furious Spell; <strong>Cost</strong> 22,250 GP</p>
+      that channel her anger as though using the Furious Spell feat.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

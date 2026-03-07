@@ -9,6 +9,11 @@ system:
   aura:
     school: div
   cl: 1
+  creation:
+    cost:
+      unit: gp
+      value: 188
+    description: <p>Craft Wondrous Item, detect thoughts, magic aura</p>
   description:
     value: >-
       <p>The possessor activates this well-worn gold coin by rubbing it between
@@ -25,10 +30,7 @@ system:
       appears nonmagical as though protected by
       @UUID[Compendium.pf1.spells.Item.l01ajd0m4xgwq3fd] (Will DC 11). The link
       between the activator and the coin persists for 1 week, after which the
-      coin loses all of its powers and becomes a mundane
-      coin.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
-      Wondrous Item, detect thoughts, magic aura; <strong>Cost</strong> 188
-      GP</p>
+      coin loses all of its powers and becomes a mundane coin.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

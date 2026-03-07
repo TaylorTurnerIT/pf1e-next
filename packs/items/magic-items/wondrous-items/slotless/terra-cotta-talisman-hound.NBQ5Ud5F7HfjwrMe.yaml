@@ -45,6 +45,11 @@ system:
   aura:
     school: evo
   cl: 9
+  creation:
+    cost:
+      unit: gp
+      value: 11000
+    description: <p>Craft Wondrous Item, borrow fortune, mage's faithful hound</p>
   description:
     unidentified: >-
       <p>These ceramic statuette is molded in the likenesses of an armored dog
@@ -57,9 +62,7 @@ system:
       can be called upon once per day as a standard action to manifest itself as
       a spiritual force in form of a
       @UUID[Compendium.pf1.spells.Item.b1wzbehqfac9s1be]{mage's faithful
-      hound}.</p><h3>Construction</h3><p><strong>Requierments</strong> Craft
-      Wondrous Item, borrow fortune, mage's faithful hound;
-      <strong>Cost</strong> 11,000 gp</p>
+      hound}.</p>
   equipmentSubtype: lightArmor
   hands: null
   price: 22000

@@ -15,6 +15,15 @@ system:
       text: >-
         +[[5]] compentence bonus on Spellcraft checks to identify magic auras
         and items.
+  creation:
+    cost:
+      unit: gp
+      value: 4750
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.tD76K8QGco9scT0r]{Craft Wondrous Item},
+      @UUID[Compendium.pf1.spells.774kmgcb7ygviht0]{beast shape II},
+      @UUID[Compendium.pf1.spells.o8ds5jtvf0hf92dw]{guidance}, creator must be
+      an elf</p>
   description:
     unidentified: >-
       <p>These simple goggles are made of two emeralds attached to a twin
@@ -24,11 +33,7 @@ system:
       grant the wearer low-light vision and a +5 compentence bonus on Spellcraft
       checks to identify magic auras and items. If the wearer already has
       low-light vision, it grants the wearer double the normal range for
-      low-light vision.</p><h3>Construction</h3><p><strong>Requirements</strong>
-      @UUID[Compendium.pf1.feats.tD76K8QGco9scT0r]{Craft Wondrous Item},
-      @UUID[Compendium.pf1.spells.774kmgcb7ygviht0]{beast shape II},
-      @UUID[Compendium.pf1.spells.o8ds5jtvf0hf92dw]{guidance}, creator must be
-      an elf; <strong>Cost</strong> 4,750 gp</p>
+      low-light vision.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

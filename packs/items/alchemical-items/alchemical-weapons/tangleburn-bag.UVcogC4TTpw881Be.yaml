@@ -2,9 +2,12 @@ _id: UVcogC4TTpw881Be
 _key: '!items!UVcogC4TTpw881Be'
 _stats:
   coreVersion: '13.351'
+folder: kB3UEM2uyAcNWHIc
 img: systems/pf1/icons/items/potions/magic-red.jpg
 name: Tangleburn bag
 system:
+  creation:
+    dc: 30
   description:
     value: >-
       <p>This sack contains tanglefoot bag materials and alchemical powders that
@@ -15,8 +18,7 @@ system:
       of a DC 15 save, and using water to extinguish the flames creates a burst
       of burning material equivalent to alchemist’s fire making a direct hit on
       the target (including splash damage). After the initial 2 rounds, the
-      flames may be extinguished as normal. Crafting this item is a DC 30 Craft
-      (alchemy) check.</p><h3>Construction</h3><p>Craft (Alchemy) DC 30</p>
+      flames may be extinguished as normal.</p>
   equipped: false
   hp:
     base: 10

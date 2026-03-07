@@ -9,6 +9,11 @@ system:
   aura:
     school: abj
   cl: 11
+  creation:
+    cost:
+      unit: gp
+      value: 14000
+    description: <p>Forge Ring, resist energy</p>
   description:
     value: >-
       <p>Rings of this type come in a wide variety of designs and colorations,
@@ -18,9 +23,7 @@ system:
       the item; determine randomly if found as part of a treasure hoard). Each
       time the wearer would normally take such damage, subtract the ring's
       resistance value from the damage dealt. A major ring of energy resistance
-      grants 20 points of
-      resistance.</p><h3>Construction</h3><p><strong>Requirements</strong> Forge
-      Ring, resist energy; <strong>Cost</strong> 14,000 gp</p>
+      grants 20 points of resistance.</p>
   equipmentSubtype: lightArmor
   eres:
     - formula: '20'

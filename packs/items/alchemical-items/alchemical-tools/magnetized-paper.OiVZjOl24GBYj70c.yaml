@@ -2,9 +2,12 @@ _id: OiVZjOl24GBYj70c
 _key: '!items!OiVZjOl24GBYj70c'
 _stats:
   coreVersion: '13.351'
+folder: gm8oRtGnrytDCA3z
 img: icons/sundries/documents/document-symbol-triangle-pink.webp
 name: Magnetized Paper
 system:
+  creation:
+    dc: 15
   description:
     value: >-
       <p>These specially charged pieces of parchment come in small packages
@@ -12,9 +15,7 @@ system:
       fluids a living creature needs to part the ethereal veil, these sheets add
       a 5% bonus to the chance of creating meaningful writing for the automatic
       writing occult skill unlock. This use consumes one sheet of the paper, and
-      only one sheet can be used per
-      attempt.</p><h3>Construction</h3><p><strong>Craft (Alchemy)</strong> DC
-      15</p>
+      only one sheet can be used per attempt.</p>
   hp:
     base: 10
   price: 11

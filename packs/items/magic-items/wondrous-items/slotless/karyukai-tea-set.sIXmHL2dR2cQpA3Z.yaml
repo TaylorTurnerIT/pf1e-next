@@ -20,6 +20,11 @@ system:
   aura:
     school: con
   cl: 11
+  creation:
+    cost:
+      unit: gp
+      value: 19080
+    description: <p>Craft Wondrous Item, greater heroism, heroes' feast, heroism</p>
   description:
     unidentified: >-
       <p>This tea set includes an array of utensils, painted with pictures of
@@ -47,10 +52,7 @@ system:
       of @UUID[Compendium.pf1.spells.Item.vqfrp8t0c1lw1jna]{heroism}.</li><li>26
       or more: As above, but the drinker receives the benefits of
       @UUID[Compendium.pf1.spells.Item.z0duc2v2n3ioynta]{greater heroism}
-      instead of
-      heroism.</li></ul><h3>Construction</h3><p><strong>Requierments</strong>
-      Craft Wondrous Item, greater heroism, heroes' feast, heroism;
-      <strong>Cost</strong> 19,080 gp</p>
+      instead of heroism.</li></ul>
   equipmentSubtype: lightArmor
   links:
     supplements:

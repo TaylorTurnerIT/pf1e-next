@@ -39,6 +39,14 @@ system:
       touch: true
   baseTypes:
     - Mindrender
+  creation:
+    cost:
+      unit: gp
+      value: 28000
+    dc: 33
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
+      Arms and Armor}, nanotech lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Type</strong> one-handed ranged;
@@ -55,11 +63,7 @@ system:
       memories. If the victim succeeds, he's instead sickened for 1d4 rounds and
       is immune to further attacks from a mindrender for 1 hour. A creature can
       attempt a new saving throw every 24 hours to remove the negative level.
-      These are mind-affecting
-      effects.</p><h3>Construction</h3><p><strong>Craft</strong> DC 33;
-      <strong>Cost</strong> 28,000
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
-      Technological Arms and Armor}, nanotech lab</p>
+      These are mind-affecting effects.</p>
   hardness: 10
   hp:
     base: 10

@@ -72,6 +72,11 @@ system:
   baseTypes:
     - Wakizashi
   cl: 5
+  creation:
+    cost:
+      unit: gp
+      value: 3140
+    description: <p>Craft Magic Arms and Armor, shield other</p>
   description:
     instructions: <p>Set Shield Other buff to item level 5.</p>
     unidentified: >-
@@ -91,9 +96,7 @@ system:
       success once repair is underway) reveals a secret compartment in the hilt
       just large enough to hold a small item such as a flask or rolled piece of
       paper. This compartment currently holds an important letter-see page 22
-      for details on this
-      find.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft Magic
-      Arms and Armor, shield other; <strong>Cost</strong> 3,140 gp</p>
+      for details on this find.</p>
   enh: 1
   hardness: 10
   hp:

@@ -74,6 +74,13 @@ system:
   baseTypes:
     - Four-Mirror
   cl: 15
+  creation:
+    cost:
+      unit: gp
+      value: 11435
+    description: >-
+      <p>Craft Magic Arms and Armor, deathwatch, etherealness, protection from
+      evil</p>
   description:
     unidentified: >-
       <p>This ancient four-mirror armor consists of four polished steel plates
@@ -88,10 +95,7 @@ system:
       armor. The wearer of ghost mirror armor can cast deathwatch (caster level
       1st) three times per day. In addition, when the wearer is attacked by an
       incorporeal undead creature, the armor automatically casts protection from
-      evil on the wearer as an immediate action up to once per
-      day.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft Magic
-      Arms and Armor, deathwatch, etherealness, protection from evil;
-      <strong>Cost</strong> 11,435 gp</p>
+      evil on the wearer as an immediate action up to once per day.</p>
   equipmentSubtype: mediumArmor
   hardness: 10
   masterwork: true

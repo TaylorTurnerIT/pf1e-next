@@ -9,6 +9,11 @@ system:
   aura:
     school: nec
   cl: 11
+  creation:
+    cost:
+      unit: gp
+      value: 400
+    description: <p>Craft Wondrous Item, heal</p>
   description:
     value: >-
       <p>This stick of incense is coated in the ectoplasmic residue of slain
@@ -16,9 +21,7 @@ system:
       manifest her phantom, in which case the manifested phantom returns with
       its maximum number of hit points, regardless of previous damage incurred.
       A stick of spirit revivification incense can be used only once before
-      being fully
-      consumed.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
-      Wondrous Item, heal; <strong>Cost</strong> 400 GP</p>
+      being fully consumed.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

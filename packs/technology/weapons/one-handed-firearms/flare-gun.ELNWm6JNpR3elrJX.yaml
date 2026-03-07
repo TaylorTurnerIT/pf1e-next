@@ -35,6 +35,14 @@ system:
       touch: true
   baseTypes:
     - Flare gun
+  creation:
+    cost:
+      unit: gp
+      value: 150
+    dc: 18
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
+      Arms and Armor}, production lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Type</strong> one-handed ranged;
@@ -59,10 +67,7 @@ system:
       creature struck by a flare takes 1d8 points of fire damage (1d6 points of
       fire damage from Small flare guns), and continues to take the same amount
       of fire damage each round until the flare is removed. Removing a flare is
-      a full-round action.</p><h3>Construction</h3><p><strong>Craft</strong> DC
-      18; <strong>Cost</strong> 150
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
-      Technological Arms and Armor}, production lab</p>
+      a full-round action.</p><p></p>
   hardness: 10
   hp:
     base: 10

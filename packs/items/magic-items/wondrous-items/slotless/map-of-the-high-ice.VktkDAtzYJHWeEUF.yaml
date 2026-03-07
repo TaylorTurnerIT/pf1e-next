@@ -15,6 +15,13 @@ system:
       text: >-
         +[[2]] competence to avoid getting lost and to avoid hazards in the
         Crown of the World
+  creation:
+    cost:
+      unit: gp
+      value: 1500
+    description: >-
+      <p>Craft Wondrous Item, creator must have 5 ranks in Survival, find the
+      path</p>
   description:
     instructions: <p>Add bonus to your caravan manually.</p>
     unidentified: >-
@@ -25,10 +32,7 @@ system:
       avoid getting lost and to avoid hazards in the High Ice region of the
       Crown of the World, as well as a +5 bonus on caravan Security checks while
       on the High Ice (with the exception of checks made to avoid the effects of
-      altitude, extreme cold, or severe
-      weather).</p><h3>Construction</h3><p><strong>Requierments</strong> Craft
-      Wondrous Item, creator must have 5 ranks in Survival, find the path;
-      <strong>Cost</strong> 1,500 gp</p>
+      altitude, extreme cold, or severe weather).</p>
   equipmentSubtype: lightArmor
   hands: null
   price: 3000

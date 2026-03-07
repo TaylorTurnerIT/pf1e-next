@@ -38,6 +38,14 @@ system:
         perAttack: true
   baseTypes:
     - Gravity pistol
+  creation:
+    cost:
+      unit: gp
+      value: 52500
+    dc: 32
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
+      Arms and Armor}, graviton lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Type</strong> one-handed ranged;
@@ -62,10 +70,7 @@ system:
       this effect on an object in its possession with a successful DC 19 Reflex
       save. If used to perform a combat maneuver, the beam uses the wielder's
       CMB, but uses her Intelligence modifier in place of her Strength or
-      Dexterity modifier.</p><h3>Construction</h3><p><strong>Craft</strong> DC
-      32; <strong>Cost</strong> 52,500
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
-      Technological Arms and Armor}, graviton lab</p>
+      Dexterity modifier.</p>
   hardness: 10
   hp:
     base: 10

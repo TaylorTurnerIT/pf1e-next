@@ -18,6 +18,11 @@ system:
   aura:
     school: nec
   cl: 9
+  creation:
+    cost:
+      unit: gp
+      value: 45000
+    description: <p>Craft Wondrous Item, break enchantment, enervation, fear</p>
   description:
     value: >-
       <p>The mouth of this shriveled, distorted head is stitched shut with
@@ -34,10 +39,7 @@ system:
       additional focus component for a spell with the fear subtype, a shrunken
       head augments its effects, increasing any save DC associated with the
       spell by 1. The shrunken head does not need to have absorbed a spell to be
-      used in this
-      manner.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
-      Wondrous Item, break enchantment, enervation, fear; <strong>Cost</strong>
-      45,000 GP</p>
+      used in this manner.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

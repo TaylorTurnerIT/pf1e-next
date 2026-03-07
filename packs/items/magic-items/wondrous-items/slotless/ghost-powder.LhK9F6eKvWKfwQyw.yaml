@@ -9,6 +9,13 @@ system:
   aura:
     school: abj
   cl: 7
+  creation:
+    cost:
+      unit: gp
+      value: 700
+    description: >-
+      <p>Craft Wondrous Item, anti-incorporeal shell, magic circle against
+      evil</p>
   description:
     value: >-
       <p>When sprinkled on the ground, this mixture of salt and powdered iron
@@ -31,10 +38,7 @@ system:
       enough damage to destroy the barrier itself.</p><p>When laid down quickly
       (up to 10 feet can be spread as a standard action), the effects of ghost
       powder last for 1 hour. If the powder is laid down carefully (taking 1
-      minute for every 5 feet), the effects last 8
-      hours.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
-      Wondrous Item, anti-incorporeal shell, magic circle against evil;
-      <strong>Cost</strong> 700 GP</p>
+      minute for every 5 feet), the effects last 8 hours.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

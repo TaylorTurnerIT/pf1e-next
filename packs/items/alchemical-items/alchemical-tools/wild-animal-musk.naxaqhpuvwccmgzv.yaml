@@ -2,9 +2,12 @@ _id: naxaqhpuvwccmgzv
 _key: '!items!naxaqhpuvwccmgzv'
 _stats:
   coreVersion: '13.351'
-img: systems/pf1/icons/items/inventory/dice.jpg
-name: Musk, Wild Animal
+folder: gm8oRtGnrytDCA3z
+img: icons/creatures/mammals/rodent-rat-diseaed-gray.webp
+name: Wild Animal Musk
 system:
+  creation:
+    dc: 20
   description:
     value: >-
       <p>This emerald-colored adhesive is a concoction made from animal glands,
@@ -18,8 +21,6 @@ system:
       otherwise the effect decreases by one range increment per day (four times
       normal range after 1 day, three times range after 2 days, and so on) until
       the creature is again at normal scent levels.</p>
-
-      <p><b>Create</b>: <em>Craft</em> (alchemy) DC 20</p>
   equipped: false
   hp:
     base: 10

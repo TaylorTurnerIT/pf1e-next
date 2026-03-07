@@ -37,6 +37,8 @@ system:
       touch: true
   baseTypes:
     - Shard gel
+  creation:
+    dc: 20
   description:
     value: >-
       <p>This vivid green gel instantly crystallizes into needle-like shards
@@ -47,9 +49,7 @@ system:
       @UUID[Compendium.pf1.items.Item.yGrLgCtNMMV9cUvt]{caltrops}. The caltrops
       last for 5 rounds before dissolving into harmless green sludge. Any effect
       that deals sonic damage to an area (such as sound burst or shout)
-      immediately destroys all gel shards in that
-      area.</p><h3>Construction</h3><p><strong>Craft (alchemy)</strong> DC
-      20</p>
+      immediately destroys all gel shards in that area.</p>
   equipped: false
   hp:
     base: 10

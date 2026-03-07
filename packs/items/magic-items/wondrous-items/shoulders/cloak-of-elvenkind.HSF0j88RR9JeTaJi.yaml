@@ -15,16 +15,20 @@ system:
       target: skill.ste
       type: competence
   cl: 3
+  creation:
+    cost:
+      unit: gp
+      value: 1250
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.tD76K8QGco9scT0r]{Craft Wondrous Item},
+      @UUID[Compendium.pf1.spells.oylikodnyku2zewu]{invisibility}, creator must
+      be an elf</p>
   description:
     value: >-
       <p>These cloaks of famed elven design are enhanced to reflect the wearer's
       surroundings, aiding him in blending in with any terrain. When this plain
       gray cloak is worn with the hood drawn up around the head, the wearer
-      gains a +5 competence bonus on Stealth
-      checks.</p><h3>Construction</h3><p><strong>Requirements</strong>
-      @UUID[Compendium.pf1.feats.tD76K8QGco9scT0r]{Craft Wondrous Item},
-      @UUID[Compendium.pf1.spells.oylikodnyku2zewu]{invisibility}, creator must
-      be an elf; <strong>Cost</strong> 1,250 gp</p>
+      gains a +5 competence bonus on Stealth checks.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

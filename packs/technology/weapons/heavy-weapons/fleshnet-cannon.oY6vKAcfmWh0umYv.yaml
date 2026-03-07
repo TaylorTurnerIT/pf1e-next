@@ -32,6 +32,14 @@ system:
       touch: true
   baseTypes:
     - Fleshnet cannon
+  creation:
+    cost:
+      unit: gp
+      value: 1500
+    dc: 30
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
+      Arms and Armor}, nanotech lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Type</strong> two-handed ranged;
@@ -63,11 +71,7 @@ system:
       foe.</p><p>An entangled creature can escape a fleshnet with a successful
       DC 25 Escape Artist check (a full-round action). The net has 10 hit points
       and DR 10/slashing; it can be burst with a successful DC 28 Strength check
-      (also a full-round
-      action).</p><h3>Construction</h3><p><strong>Craft</strong> DC 30;
-      <strong>Cost</strong> 1,500
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
-      Technological Arms and Armor}, nanotech lab</p>
+      (also a full-round action).</p>
   hands: 2
   hardness: 10
   hp:

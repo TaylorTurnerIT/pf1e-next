@@ -9,6 +9,11 @@ system:
   aura:
     school: nec
   cl: 9
+  creation:
+    cost:
+      unit: gp
+      value: 9450
+    description: <p>Craft Wondrous Item, call spirit</p>
   description:
     value: >-
       <p>These unusual hand-mirrors allow the user to communicate with the
@@ -30,8 +35,7 @@ system:
       Usually this spirit makes mischief by either giving inaccurate answers or
       by moving objects around, but there is a 10% chance that the spirit
       manifests as a random incorporeal undead and attacks the mirror's
-      user.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
-      Wondrous Item, call spirit; <strong>Cost</strong> 9,450 GP</p>
+      user.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

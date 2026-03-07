@@ -38,6 +38,14 @@ system:
         perAttack: true
   baseTypes:
     - Laser pistol
+  creation:
+    cost:
+      unit: gp
+      value: 5000
+    dc: 23
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
+      Arms and Armor}, military lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Type</strong> one-handed ranged;
@@ -57,11 +65,7 @@ system:
       provide cover in addition to concealment from laser attacks. Darkness
       (magical or otherwise) has no effect on lasers other than providing
       concealment, and though a laser consists of highly focused light, it does
-      not provide any
-      illumination.</p><h3>Construction</h3><p><strong>Craft</strong> DC 23;
-      <strong>Cost</strong> 5,000
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
-      Technological Arms and Armor}, military lab</p>
+      not provide any illumination.</p>
   hardness: 10
   hp:
     base: 10

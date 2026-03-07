@@ -6,20 +6,22 @@ folder: 0gW0aJOeBes695zU
 img: systems/pf1/icons/items/weapons/arrow-special.PNG
 name: Pheromone Arrow
 system:
+  creation:
+    dc: 25
+    description: >-
+      <p><strong>Recipe</strong> (10 myrrh + 10 salt + 14
+      urea)/congelation<br><strong>Time</strong> 10 minutes;
+      <strong>Tools</strong> alchemist's lab; <strong>Type</strong> alchemical
+      weapon</p>
   description:
     unidentified: >-
-      <h3>Statistics</h3><p><strong>Category</strong> Alchemical
-      Weapons</p><h3>Description</h3><p>The arrowhead of this arrow is coated
-      with potent substances that react to blood and sweat, releasing a strong
-      aroma that most predators recognize as the scent of tasty injured prey and
-      other creatures perceive as merely unpleasant.</p><p>Any creature with the
-      scent ability gains a +2 circumstance bonus on attack and damage rolls
-      against a target marked with a pheromone arrow.</p><p>This effect lasts
-      for 1 hour or until the target spends 1 minute washing it
-      off.</p><h3>Alchemical Recipe</h3><p><strong>Recipe</strong> (10 myrrh +
-      10 salt + 14 urea)/congelation; <strong>Craft</strong> 25<br
-      /><strong>Time</strong> 10 minutes; <strong>Tools</strong> alchemist's
-      lab; <strong>Type</strong> alchemical weapon</p>
+      <p>The arrowhead of this arrow is coated with potent substances that react
+      to blood and sweat, releasing a strong aroma that most predators recognize
+      as the scent of tasty injured prey and other creatures perceive as merely
+      unpleasant.</p><p>Any creature with the scent ability gains a +2
+      circumstance bonus on attack and damage rolls against a target marked with
+      a pheromone arrow.</p><p>This effect lasts for 1 hour or until the target
+      spends 1 minute washing it off.</p>
   equipped: false
   hardness: 5
   hp:

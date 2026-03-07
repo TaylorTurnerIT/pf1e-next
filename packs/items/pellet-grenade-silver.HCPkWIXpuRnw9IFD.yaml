@@ -5,6 +5,8 @@ _stats:
 img: systems/pf1/icons/items/potions/magic-red.jpg
 name: Pellet grenade (Silver)
 system:
+  creation:
+    dc: 25
   description:
     value: >-
       <p>This variant of a fuse grenade has most of the black powder replaced
@@ -13,9 +15,7 @@ system:
       10-foot-radius burst (Reflex DC 15 halves). A typical pellet grenade uses
       iron pellets, but they can instead be packed with silver, cold iron, or
       adamantine, bypassing damage reduction as appropriate to that material
-      type. Like ammunition, the pellets are destroyed after one use. Crafting a
-      pellet grenade is a DC 25 Craft (alchemy)
-      check.</p><h3>Construction</h3><p>Craft (Alchemy) DC 25</p>
+      type. Like ammunition, the pellets are destroyed after one use.</p>
   equipped: false
   hp:
     base: 10

@@ -36,6 +36,11 @@ system:
     custom: true
     school: conjuration and transmutation
   cl: 3
+  creation:
+    cost:
+      unit: gp
+      value: 375
+    description: <p>Craft Wondrous Item, fog cloud, rope trick</p>
   description:
     unidentified: >-
       <p>These small hollowed eggshells are filled with assorted powders and
@@ -50,9 +55,7 @@ system:
       trick's extradimensional space remains for its full duration. Once the
       smoke rope disperses, any creatures inside the extradimensional space must
       jump or climb out by other means. A fugitive's grenade may be thrown as a
-      ranged touch attack with a range increment of 10
-      feet.</p><h3>Construction</h3><p><strong>Requierments</strong> Craft
-      Wondrous Item, fog cloud, rope trick; <strong>Cost</strong> 375 gp</p>
+      ranged touch attack with a range increment of 10 feet.</p>
   equipmentSubtype: ''
   hands: null
   price: 750

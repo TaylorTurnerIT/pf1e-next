@@ -49,6 +49,14 @@ system:
         cost: '0'
   armor:
     value: 2
+  creation:
+    cost:
+      unit: gp
+      value: 3200
+    dc: 27
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
+      Arms and Armor}, graviton lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Type</strong> Shield</p><p><strong>Max Dex
@@ -66,11 +74,7 @@ system:
       bash attacks like a heavy shield.</p><p>When turned off, a hard light
       shield provides no AC bonus and imposes no spell failure chance.
       Activating or deactivating a hard light shield is a move action. This item
-      occupies the wearer's wrist
-      slot.</p><h3>Construction</h3><p><strong>Craft</strong> DC 27;
-      <strong>Cost</strong> 3,200
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
-      Technological Arms and Armor}, graviton lab</p>
+      occupies the wearer's wrist slot.</p>
   equipmentSubtype: lightShield
   hp:
     base: 10

@@ -19,6 +19,11 @@ system:
     custom: true
     school: divination and illusion
   cl: 5
+  creation:
+    cost:
+      unit: gp
+      value: 12500
+    description: <p>Craft Wondrous Item, aversion, focused scrutiny</p>
   description:
     value: >-
       <p>Made from elaborately carved wood in the shape of a mythical creature,
@@ -31,10 +36,7 @@ system:
       @UUID[Compendium.pf1.class-abilities.Item.JZlCwRBCgOeFxIk7] class feature,
       he can implant a trick without expending a use of his mesmerist trick
       ability. This trick also does not count against his limit of total tricks
-      active at the same
-      time.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
-      Wondrous Item, aversion, focused scrutiny; <strong>Cost</strong> 12,500
-      GP</p>
+      active at the same time.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

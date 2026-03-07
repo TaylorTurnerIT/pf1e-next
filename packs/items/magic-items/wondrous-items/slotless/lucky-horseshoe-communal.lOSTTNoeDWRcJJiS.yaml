@@ -24,6 +24,11 @@ system:
       target: allSavingThrows
       type: luck
   cl: 9
+  creation:
+    cost:
+      unit: gp
+      value: 7500
+    description: <p>Craft Wondrous Item, divine favor, hallow</p>
   description:
     value: >-
       <p>This item looks like and functions as a lucky horseshoe. In addition,
@@ -38,8 +43,7 @@ system:
       another lucky horseshoe for 24 hours, though time she spends inside the
       building during that interval counts toward the 8 consecutive hours
       required to gain the communal lucky horseshoe's benefit for the next
-      day.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
-      Wondrous Item, divine favor, hallow; <strong>Cost</strong> 7,500 GP</p>
+      day.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

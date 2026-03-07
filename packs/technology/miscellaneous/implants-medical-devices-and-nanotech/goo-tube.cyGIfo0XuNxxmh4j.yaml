@@ -6,6 +6,14 @@ folder: tfzw8qvCDCdcwsgT
 img: icons/consumables/potions/potion-tube-corked-bubbling-green.webp
 name: Goo Tube
 system:
+  creation:
+    cost:
+      unit: gp
+      value: 3
+    dc: 14
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
+      Item}, production lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
@@ -18,11 +26,7 @@ system:
       flavors. A symbol on the side of the tube often grants a clue as to what
       flavor may be contained within, but these symbols can sometimes be
       counter-intuitive. The contents of a single goo tube can provide
-      nourishment for a day for one Medium-size
-      creature.</p><h3>Construction</h3><p><strong>Craft</strong> DC 14;
-      <strong>Cost</strong> 3
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
-      Technological Item}, production lab</p>
+      nourishment for a day for one Medium-size creature.</p>
   hp:
     base: 10
   price: 6

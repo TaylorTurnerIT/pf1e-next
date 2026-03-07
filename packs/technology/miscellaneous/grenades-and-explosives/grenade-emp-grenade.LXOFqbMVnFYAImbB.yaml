@@ -76,6 +76,14 @@ system:
       splash: true
       uses:
         cost: '0'
+  creation:
+    cost:
+      unit: gp
+      value: 375
+    dc: 20
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
+      Arms and Armor}, military lab</p>
   description:
     unidentified: <p>A small cylindrical device.</p>
     value: >-
@@ -91,11 +99,7 @@ system:
       grenade.</p><p>The type of damage dealt by grenades varies widely and
       depends upon the nature of the specific grenade. An EMP Grenade deals 5d6
       points of electricity damage to robots and electronic-based gear, half
-      damage to cyborgs and androids, and no damage to other
-      creatures.</p><h3>Construction</h3><p><strong>Craft</strong> DC 20;
-      <strong>Cost</strong> 375
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
-      Technological Arms and Armor}, military lab</p>
+      damage to cyborgs and androids, and no damage to other creatures.</p>
   hp:
     base: 10
   price: 750

@@ -6,6 +6,14 @@ folder: tfzw8qvCDCdcwsgT
 img: icons/skills/trades/smithing-anvil-brown.webp
 name: Skillchip (mark III)
 system:
+  creation:
+    cost:
+      unit: gp
+      value: 1800
+    dc: 28
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
+      Item}, at least 10 ranks in skill to be encoded, cybernetics lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
@@ -22,11 +30,7 @@ system:
       table.</p><table><tbody><tr><td><strong>Model</strong></td><td><strong>Bonus</strong></td></tr><tr><td>Mark
       I</td><td>+2</td></tr> <tr><td>Mark II</td><td>+4</td></tr><tr><td>Mark
       III</td><td>+6</td></tr> <tr><td>Mark IV</td><td>+8</td></tr><tr><td>Mark
-      V</td><td>+10</td></tr></tbody></table><h3>Construction</h3><p><strong>Craft</strong>
-      DC 28; <strong>Cost</strong> 1,800
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
-      Technological Item}, at least 10 ranks in skill to be encoded, cybernetics
-      lab</p>
+      V</td><td>+10</td></tr></tbody></table>
   equipmentSubtype: lightArmor
   hp:
     base: 10

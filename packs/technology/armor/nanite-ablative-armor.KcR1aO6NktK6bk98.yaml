@@ -19,6 +19,14 @@ system:
     acp: 3
     dex: 4
     value: 4
+  creation:
+    cost:
+      unit: gp
+      value: 5000
+    dc: 30
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
+      Arms and Armor}, graviton lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Type</strong> Medium; <strong>Armor
@@ -34,11 +42,7 @@ system:
       suit of nanite ablative armor grants its armor bonus (including any
       enhancement bonuses) to the wearer's touch AC against nanites. The wearer
       gains a +4 resistance bonus on saving throws made against nanite-related
-      effects delivered through means other than touch
-      attacks.</p><h3>Construction</h3><p><strong>Craft</strong> DC 30;
-      <strong>Cost</strong> 5,000
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
-      Technological Arms and Armor}, graviton lab</p>
+      effects delivered through means other than touch attacks.</p>
   equipmentSubtype: mediumArmor
   hp:
     base: 10

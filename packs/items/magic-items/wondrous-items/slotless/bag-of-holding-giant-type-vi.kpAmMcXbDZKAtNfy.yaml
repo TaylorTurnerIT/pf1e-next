@@ -9,6 +9,13 @@ system:
   aura:
     school: con
   cl: 9
+  creation:
+    cost:
+      unit: gp
+      value: 7500
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item},
+      @UUID[Compendium.pf1.spells.Item.d6lfhyonb3ewpjt4]{secret chest}</p>
   description:
     value: >-
       <p>This appears to be a rugged leather sack about 4 feet by 6 feet in
@@ -26,11 +33,7 @@ system:
       always a full-round action.</p><p>Type V and Type VI <em>bags of
       holding</em> are most commonly found in use by giants and other Large
       creatures, but giants of Huge size or larger sometimes use even greater
-      <em>bags of
-      holding</em>.</p><h3>Construction</h3><p><strong>Requirements</strong>
-      @UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item},
-      @UUID[Compendium.pf1.spells.Item.d6lfhyonb3ewpjt4]{secret chest};
-      <strong>Cost</strong> 7,500 gp</p>
+      <em>bags of holding</em>.</p>
   hp:
     base: 10
   price: 15000

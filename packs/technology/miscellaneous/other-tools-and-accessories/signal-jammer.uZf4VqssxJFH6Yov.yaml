@@ -22,6 +22,14 @@ system:
         type: circle
       name: Use
       sort: 0
+  creation:
+    cost:
+      unit: gp
+      value: 5000
+    dc: 26
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
+      Item}, production lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
@@ -30,10 +38,7 @@ system:
       hissing sound when activated. While active, a white noise generator
       creates a 60-foot-radius spread in which all signals are completely
       blocked. For more information on signals, see the On Signals sidebar on
-      page 43.</p><h3>Construction</h3><p><strong>Craft</strong> DC 26;
-      <strong>Cost</strong> 5,000
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
-      Technological Item}, production lab</p>
+      page 43.</p>
   hp:
     base: 10
   price: 10000

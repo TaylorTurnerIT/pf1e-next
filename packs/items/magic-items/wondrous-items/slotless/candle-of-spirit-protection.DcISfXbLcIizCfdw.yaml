@@ -29,6 +29,11 @@ system:
   aura:
     school: nec
   cl: 11
+  creation:
+    cost:
+      unit: gp
+      value: 750
+    description: <p>Craft Wondrous Item, antilife shell</p>
   description:
     value: >-
       <p>Crafted from collected ectoplasm and wax, candles of spirit protection
@@ -44,8 +49,7 @@ system:
       no other creatures.</p><p>The candle can't be moved once it is lit;
       attempting to do so ends the effect. Otherwise, a lit candle of spirit
       protection burns for 1 hour. Either way, the candle is expended after one
-      use.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
-      Wondrous Item, antilife shell; <strong>Cost</strong> 750 GP</p>
+      use.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

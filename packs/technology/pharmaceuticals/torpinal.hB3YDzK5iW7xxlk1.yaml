@@ -18,6 +18,14 @@ system:
       range:
         units: melee
       sort: 0
+  creation:
+    cost:
+      unit: gp
+      value: 150
+    dc: 25
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.9SLkAHfOX4UEnkmS]{Craft
+      Pharmaceutical}, medical lab</p>
   description:
     value: >-
       <p>Torpinal is a serum that makes the injected subject more cooperative
@@ -36,11 +44,7 @@ system:
       one to answer questions truthfully. A victim under the effects of torpinal
       takes a -10 penalty on Bluff checks, making it difficult to lie even if
       successfully saving against the torpinal's ongoing effects. Torpinal is a
-      poison and mind-affecting
-      effect.</p><h3>Construction</h3><p><strong>Craft</strong> DC 25;
-      <strong>Cost</strong> 150
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.9SLkAHfOX4UEnkmS]{Craft
-      Pharmaceutical}, medical lab</p>
+      poison and mind-affecting effect.</p>
   hp:
     base: 10
   price: 300

@@ -15,6 +15,13 @@ system:
       target: skill.acr
       type: competence
   cl: 5
+  creation:
+    cost:
+      unit: gp
+      value: 1250
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.tD76K8QGco9scT0r]{Craft Wondrous Item},
+      creator must be an elf</p>
   description:
     unidentified: >-
       <p>These soft boots are partially made out of living leaves and other
@@ -23,9 +30,7 @@ system:
       <p>These soft boots are partially made out of living leaves and other
       natural materials. They enable the wearer to move nimbly about in
       virtually any surroundings, granting a +5 competence bonus on Acrobatics
-      checks.</p><h3>Construction</h3><p><strong>Requirements</strong>
-      @UUID[Compendium.pf1.feats.tD76K8QGco9scT0r]{Craft Wondrous Item}, creator
-      must be an elf; <strong>Cost</strong> 1,250 gp</p>
+      checks.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

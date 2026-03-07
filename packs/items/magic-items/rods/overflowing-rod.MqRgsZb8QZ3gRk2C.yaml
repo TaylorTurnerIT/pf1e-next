@@ -9,6 +9,11 @@ system:
   aura:
     school: evo
   cl: 10
+  creation:
+    cost:
+      unit: gp
+      value: 12500
+    description: <p>Craft Rod, creator must be a 10th-level kineticist</p>
   description:
     value: >-
       <p>An overflowing rod amplifies and focuses the side effects of a
@@ -18,9 +23,7 @@ system:
       rod grants its wielder the benefit of elemental overflow as a 3rd-level
       kineticist (which is generally helpful only to low-level kineticists or
       kineticists with archetypes that replace elemental overflow with another
-      class feature).</p><h3>Construction</h3><p><strong>Requirements</strong>
-      Craft Rod, creator must be a 10th-level kineticist; <strong>Cost</strong>
-      12,500 GP</p>
+      class feature).</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

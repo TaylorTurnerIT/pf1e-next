@@ -18,6 +18,11 @@ system:
   aura:
     school: abj
   cl: 1
+  creation:
+    cost:
+      unit: gp
+      value: 2250
+    description: <p>Craft Wondrous Item, protection from evil</p>
   description:
     unidentified: >-
       <p>These talismans bear intricate seals and symbols often used in the
@@ -29,9 +34,7 @@ system:
       from an evil summoned creature, the wearer is automatically affected by
       @UUID[Compendium.pf1.spells.Item.skgjjub1hng29nwo]. Other versions of this
       talisman, which affect chaotic, lawful, and good summoned creatures, are
-      much less common.</p><h3>Construction</h3><p><strong>Requirements</strong>
-      Craft Wondrous Item, protection from evil; <strong>Cost</strong> 2,250
-      GP</p>
+      much less common.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

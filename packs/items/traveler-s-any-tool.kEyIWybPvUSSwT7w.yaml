@@ -8,6 +8,11 @@ system:
   aura:
     school: trs
   cl: 9
+  creation:
+    cost:
+      unit: gp
+      value: 125
+    description: <p>Craft Wondrous Item, major creation</p>
   description:
     value: >-
       <p>This implement at first seems to be nothing but a 12-inch iron bar
@@ -21,9 +26,7 @@ system:
       masterwork artisan’s tools for most Craft or Profession skills (although
       very specialist crafts such as alchemy still require their own unique
       toolset). It is an ineffective weapon, always counting as an improvised
-      weapon and never granting any masterwork bonus on attack
-      rolls.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
-      Wondrous Item, major creation; <strong>Cost</strong> 125 gp</p>
+      weapon and never granting any masterwork bonus on attack rolls.</p>
   equipped: false
   hp:
     base: 10

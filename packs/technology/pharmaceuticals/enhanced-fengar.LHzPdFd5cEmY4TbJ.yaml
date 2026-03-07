@@ -18,6 +18,14 @@ system:
       range:
         units: melee
       sort: 0
+  creation:
+    cost:
+      unit: gp
+      value: 375
+    dc: 22
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.9SLkAHfOX4UEnkmS]{Craft
+      Pharmaceutical}, medical lab</p>
   description:
     value: >-
       <p>This fuzzy fruit, bred eons ago by remote lashunta clans, possesses
@@ -25,11 +33,7 @@ system:
       person’s need for food for 24 hours, but pharmaceutical processes can
       enhance a fengar’s effects. Consuming an enhanced fengar immediately
       removes fatigue and exhaustion conditions, and grants a +2 alchemical
-      bonus on saving throws against electricity for 24
-      hours.</p><h3>Construction</h3><p><strong>Craft</strong> DC 22;
-      <strong>Cost</strong> 375
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.9SLkAHfOX4UEnkmS]{Craft
-      Pharmaceutical}, medical lab</p>
+      bonus on saving throws against electricity for 24 hours.</p>
   hp:
     base: 10
   price: 750

@@ -8,6 +8,11 @@ system:
   aura:
     school: div
   cl: 9
+  creation:
+    cost:
+      unit: gp
+      value: 186
+    description: <p>Craft Magic Arms and Armor, true seeing</p>
   description:
     value: >-
       <p>The warped clay sphere of this +1 fuse grenade (Ultimate Equipment 107)
@@ -17,9 +22,7 @@ system:
       a grid intersection, negating any miss chances that would otherwise apply,
       such as from concealment. The thrower still has to aim at the right square
       or grid intersection. An unerring grenade otherwise functions as a normal
-      fuse grenade (Reflex DC 16
-      half).</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
-      Magic Arms and Armor, true seeing; <strong>Price</strong> 186 gp</p>
+      fuse grenade (Reflex DC 16 half).</p>
   equipped: false
   hp:
     base: 10

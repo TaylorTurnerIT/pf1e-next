@@ -18,6 +18,14 @@ system:
         units: mi
         value: '100'
       sort: 0
+  creation:
+    cost:
+      unit: gp
+      value: 450
+    dc: 25
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
+      Item}, production lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
@@ -30,10 +38,7 @@ system:
       successful DC 15 Knowledge (engineering) or Survival check. A beacon's
       transmissions have a range of 100 miles over flat terrain, but this range
       is halved in forests or hills, and quartered in mountainous terrain or
-      through water.</p><h3>Construction</h3><p><strong>Craft</strong> DC 25;
-      <strong>Cost</strong> 450
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
-      Technological Item}, production lab</p>
+      through water.</p>
   hp:
     base: 10
   price: 900

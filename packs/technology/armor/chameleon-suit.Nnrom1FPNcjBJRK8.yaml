@@ -18,6 +18,14 @@ system:
   armor:
     dex: 6
     value: 2
+  creation:
+    cost:
+      unit: gp
+      value: 7500
+    dc: 29
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
+      Arms and Armor}, military lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Type</strong> Light; <strong>Armor
@@ -31,11 +39,7 @@ system:
       scale-like lenses and LED screens. When powered on, a chameleon suit
       analyzes its environment and generates digital camouflage. The wearer
       gains a +10 competence bonus on Stealth checks and can hide in plain sight
-      (as a ranger in his favored
-      terrain).</p><h3>Construction</h3><p><strong>Craft</strong> DC 29;
-      <strong>Cost</strong> 7,500
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
-      Technological Arms and Armor}, military lab</p>
+      (as a ranger in his favored terrain).</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

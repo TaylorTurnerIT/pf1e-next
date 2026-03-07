@@ -18,6 +18,14 @@ system:
       range:
         units: melee
       sort: 0
+  creation:
+    cost:
+      unit: gp
+      value: 125
+    dc: 24
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.9SLkAHfOX4UEnkmS]{Craft
+      Pharmaceutical}, medical lab</p>
   description:
     value: >-
       <p>A synthetic adrenaline derivative once used by soldiers, hype boosts
@@ -26,11 +34,7 @@ system:
       hour. It provides a +5 competence bonus on Perception checks and increases
       the user's base land speed by 10 feet, but the user takes a -4 penalty on
       concentration checks and on all Intelligence-, Wisdom-, and Charisma-based
-      skill checks (with the exception of
-      Perception).</p><h3>Construction</h3><p><strong>Craft</strong> DC 24;
-      <strong>Cost</strong> 125
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.9SLkAHfOX4UEnkmS]{Craft
-      Pharmaceutical}, medical lab</p>
+      skill checks (with the exception of Perception).</p>
   hp:
     base: 10
   price: 250

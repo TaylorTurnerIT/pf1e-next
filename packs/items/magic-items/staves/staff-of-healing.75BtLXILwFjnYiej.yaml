@@ -112,6 +112,14 @@ system:
   aura:
     school: con
   cl: 8
+  creation:
+    cost:
+      unit: gp
+      value: 14800
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.lIlQnrRkC3YJ1V6t]{Craft Staff}, cure
+      serious wounds, lesser restoration, remove blindness/deafness, remove
+      disease</p>
   description:
     instructions: >-
       <p>Spells cast via staves can use characters caster level. Adjust saving
@@ -127,11 +135,7 @@ system:
       charge)</li><li>@UUID[Compendium.pf1.spells.Item.kundr7ekztiqml5t]{Remove
       blindness/deafness} (2
       charges)</li><li>@UUID[Compendium.pf1.spells.Item.ocbjt6z7amc3yn8w]{Remove
-      disease} (3
-      charges)</li></ul><h3>Construction</h3><p><strong>Requirements</strong>
-      @UUID[Compendium.pf1.feats.Item.lIlQnrRkC3YJ1V6t]{Craft Staff}, cure
-      serious wounds, lesser restoration, remove blindness/deafness, remove
-      disease; <strong>Cost</strong> 14,800 gp</p>
+      disease} (3 charges)</li></ul>
   hp:
     base: 10
   price: 29600

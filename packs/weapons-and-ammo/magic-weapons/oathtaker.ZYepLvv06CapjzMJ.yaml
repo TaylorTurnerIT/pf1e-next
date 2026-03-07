@@ -54,6 +54,11 @@ system:
   baseTypes:
     - Tetsubo
   cl: 9
+  creation:
+    cost:
+      unit: gp
+      value: 9440
+    description: <p>Craft Magic Arms and Armor, mark of justice, slay living</p>
   description:
     unidentified: >-
       <p>This large
@@ -70,10 +75,7 @@ system:
       points of damage to the subject. If the subject survives, the blood geas
       is removed, though the subject can swear a new oath and receive a new
       blood geas if he chooses. A character can be under only one blood geas at
-      a time. A blood geas is permanent unless removed by the
-      wielder.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
-      Magic Arms and Armor, mark of justice, slay living; <strong>Cost</strong>
-      9,440 gp</p>
+      a time. A blood geas is permanent unless removed by the wielder.</p>
   enh: 1
   hands: 2
   hardness: 10

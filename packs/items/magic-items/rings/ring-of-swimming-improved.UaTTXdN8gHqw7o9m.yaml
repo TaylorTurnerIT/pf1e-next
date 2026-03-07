@@ -15,16 +15,20 @@ system:
       target: skill.swm
       type: competence
   cl: 7
+  creation:
+    cost:
+      unit: gp
+      value: 5000
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.HVu9JzllWoLzKKqH]{Forge Ring}, creator must
+      have 10 ranks in Swim</p>
   description:
     unidentified: >-
       <p>This silver ring has fishlike designs and motifs etched into the
       band.</p>
     value: >-
       <p>As a @UUID[Compendium.pf1.items.VlfPlBqOR7VWkx80]{ring of swimming},
-      except it grants a +10 competence bonus on its wearer's Swim
-      checks.</p><h3>Construction</h3><p><strong>Requirements</strong>
-      @UUID[Compendium.pf1.feats.HVu9JzllWoLzKKqH]{Forge Ring}, creator must
-      have 10 ranks in Swim; <strong>Cost</strong> 5,000 gp</p>
+      except it grants a +10 competence bonus on its wearer's Swim checks.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

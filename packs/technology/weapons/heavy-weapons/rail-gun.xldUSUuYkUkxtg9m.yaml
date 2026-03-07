@@ -39,6 +39,14 @@ system:
       touch: true
   baseTypes:
     - Rail gun
+  creation:
+    cost:
+      unit: gp
+      value: 15000
+    dc: 32
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
+      Arms and Armor}, graviton lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Type</strong> two-handed ranged;
@@ -61,11 +69,7 @@ system:
       range. This weapon damages all targets with an AC equal to or lower than
       the attack roll. However, if the attack's damage fails to penetrate any
       target's hardness or damage reduction, this shot is blocked and cannot
-      damage targets that are farther
-      away.</p><h3>Construction</h3><p><strong>Craft</strong> DC 32;
-      <strong>Cost</strong> 15,000
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
-      Technological Arms and Armor}, graviton lab</p>
+      damage targets that are farther away.</p>
   hands: 2
   hardness: 10
   hp:

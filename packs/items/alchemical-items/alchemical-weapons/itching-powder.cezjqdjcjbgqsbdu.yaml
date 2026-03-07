@@ -41,6 +41,8 @@ system:
       touch: true
   baseTypes:
     - Itching Powder
+  creation:
+    dc: 25
   description:
     value: >-
       <p>This fine gray powder causes targets to suffer from uncontrollable
@@ -50,9 +52,9 @@ system:
       <em>Fortitude</em> save to resist the powder, while those in adjacent
       squares must make a DC 8 <em>Fortitude</em> save. Creatures that fail the
       save take a -2 penalty on <em>attack rolls</em>, <em>saving throws</em>,
-      skill checks, and ability checks.</p><h3>Construction</h3><p><strong>Craft
-      (alchemy)</strong> DC 25</p><h3>Alchemical Power Component</h3><p>Itching
-      powder can make an otherwise innocuous spell especially
+      skill checks, and ability checks.</p><h3>Alchemical Power
+      Component</h3><p>Itching powder can make an otherwise innocuous spell
+      especially
       irritating.</p><ul><li>@UUID[Compendium.pf1.spells.Item.ec2zmvdzi4m3puh4]{Glitterdust}
       (M): For each packet of itching powder used as a power component, you may
       designate one creature in the area to be affected by itching powder (DC

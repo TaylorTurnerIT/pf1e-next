@@ -21,6 +21,13 @@ system:
       target: int
       type: enh
   cl: 8
+  creation:
+    cost:
+      unit: gp
+      value: 2000
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item},
+      @UUID[Compendium.pf1.spells.Item.743anqr1ahefv8zd]{Fox's Cunning}</p>
   description:
     unidentified: >-
       <p>This intricate gold headband is decorated with several small blue and
@@ -36,11 +43,7 @@ system:
       wearer’s total <em>Hit Dice</em>. These ranks do not stack with the ranks
       a creature already possesses. These skills are chosen when the headband is
       created. If no skill is listed, the headband is assumed to grant skill
-      ranks in randomly determined <em>Knowledge</em>
-      skills.</p><h3>Construction</h3><p><strong>Requirements</strong>
-      @UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item},
-      @UUID[Compendium.pf1.spells.Item.743anqr1ahefv8zd]{Fox's Cunning};
-      <strong>Cost</strong> 2,000 gp</p>
+      ranks in randomly determined <em>Knowledge</em> skills.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

@@ -36,6 +36,12 @@ system:
       touch: true
   baseTypes:
     - Plasma blade
+  creation:
+    cost:
+      unit: gp
+      value: null
+    dc: null
+    description: ''
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Type</strong> one-handed melee;
@@ -52,8 +58,7 @@ system:
       and its damage is not halved (even though energy damage is usually halved
       when applied to objects). Thanks to its quantum containment, a plasma
       blade deals half damage against incorporeal creatures, despite not being a
-      magical weapon.</p><h3>Construction</h3><p><strong>Craft</strong> DC 0;
-      <strong>Cost</strong>  gp</p><p>N/A</p>
+      magical weapon.</p>
   hardness: 10
   hp:
     base: 10

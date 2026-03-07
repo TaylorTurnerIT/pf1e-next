@@ -43,6 +43,8 @@ system:
       touch: true
   baseTypes:
     - Sneezing Powder
+  creation:
+    dc: 25
   description:
     value: >-
       <p>This coarse yellowish-red powder is a <em>splash weapon</em> that
@@ -51,9 +53,7 @@ system:
       the powder, while those in adjacent squares must make DC 8
       <em>Fortitude</em> saves. Creatures affected by sneezing powder must make
       a DC 10 <em>Fortitude</em> save every round for the duration or be
-      <em>staggered</em> until their next
-      turn.</p><h3>Construction</h3><p><strong>Craft (alchemy)</strong> DC
-      25</p>
+      <em>staggered</em> until their next turn.</p>
   equipped: false
   hp:
     base: 10

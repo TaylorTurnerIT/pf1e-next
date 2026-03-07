@@ -6,6 +6,14 @@ folder: InUvu8pSIVYU8kHo
 img: icons/commodities/tech/dial-meter-gauge-blue.webp
 name: Tracker chip
 system:
+  creation:
+    cost:
+      unit: gp
+      value: 250
+    dc: 26
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
+      Item}, production lab</p>
   description:
     value: >-
       <p>A tracker chip appears to be a bit of metal the size of a small
@@ -22,11 +30,7 @@ system:
       of damage. Once installed, the tracker chip emits a signal that can be
       detected by any chipfinder in range. If removed from a body or its host
       dies, an activated tracked chip retains enough of a charge to continue to
-      be detected by a chipfinder for 1
-      week.</p><h3>Construction</h3><p><strong>Craft</strong> DC 26;
-      <strong>Cost</strong> 250
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
-      Technological Item}, production lab</p>
+      be detected by a chipfinder for 1 week.</p>
   hp:
     base: 10
   price: 500

@@ -18,16 +18,17 @@ system:
         units: inst
       name: Drink
       sort: 0
+  creation:
+    dc: 25
+    description: >-
+      <p><strong>Recipe</strong> (7 gold + 17 myrrh + 23 urea)/ceration;
+      <br><strong>Time</strong> 10 minutes; <strong>Tools</strong> crucible;
+      <strong>Type</strong> alchemical remedy</p>
   description:
     value: >-
       <p>This substance counteracts a specific toxin. If you drink a vial of
       antitoxin, you gain a +5 alchemical bonus on Fortitude saving throws
-      against poison for 1 hour.</p><h3>Construction</h3><p><strong>Craft
-      (alchemy)</strong> DC 25</p><h3>Alchemical
-      Recipe</h3><p><strong>Recipe</strong> (7 gold + 17 myrrh + 23
-      urea)/ceration; <br /><strong>Craft</strong> DC 25; <strong>Time</strong>
-      10 minutes; <strong>Tools</strong> crucible; <strong>Type</strong>
-      alchemical remedy</p><h3>Alchemical Power Component</h3><p>Like
+      against poison for 1 hour.</p><h3>Alchemical Power Component</h3><p>Like
       @UUID[Compendium.pf1.items.Item.yvhmpqrbwaqjdfwb]{antiplague}, antitoxin
       can augment certain <em>healing</em>
       spells.</p><ul><li>@UUID[Compendium.pf1.spells.Item.6l904edkt8jv9jor]{Neutralize

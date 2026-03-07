@@ -13,6 +13,11 @@ system:
     ML4hIgEqASeVuFrP:
       target: allSavingThrows
       text: +[[2]] Sacred bonus while asleep
+  creation:
+    cost:
+      unit: gp
+      value: 1400
+    description: <p>Craft Wondrous Item, resistance</p>
   description:
     value: >-
       <p>This protective ward is fashioned from a thin, supple piece of wood
@@ -23,8 +28,7 @@ system:
       owner from malicious influences. The owner gains a +2 sacred bonus on
       saving throws while asleep. Further, any ability damage or ability drain
       he takes during this time is reduced by 1 point (to a minimum of 0
-      points).</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
-      Wondrous Item, resistance; <strong>Cost</strong> 1,400 GP</p>
+      points).</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

@@ -51,6 +51,12 @@ system:
   baseTypes:
     - O-Yoroi
   cl: 13
+  creation:
+    cost:
+      unit: gp
+      value: 42550
+    dc: null
+    description: <p>Craft Magic Arms and Armor, clenched fist, disguise self</p>
   description:
     unidentified: >-
       <p>Worn almost exclusively by highranking samurai, o-yoroi—or "great
@@ -83,10 +89,7 @@ system:
       deals 15 points of force damage to the target, and the target must make a
       DC 22 Fortitude save or be stunned for 1 round. If the wearer chooses not
       to release this energy, the armor still provides damage reduction but
-      absorbs no more energy until the stored energy is
-      released.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
-      Magic Arms and Armor, clenched fist, disguise self; <strong>Cos</strong>t
-      42,550 gp</p>
+      absorbs no more energy until the stored energy is released.</p>
   dr:
     - formula: '3'
   equipmentSubtype: heavyArmor

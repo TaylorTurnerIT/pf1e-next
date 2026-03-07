@@ -38,6 +38,12 @@ system:
       touch: true
   baseTypes:
     - Alchemist's Fire
+  creation:
+    dc: 20
+    description: >-
+      <p><strong>Recipe</strong> (12 magnesium + 22 spirit of wine)/congelation;
+      <br><strong>Time</strong> 10 minutes; <strong>Tools</strong> alchemist's
+      lab; <strong>Type</strong> alchemical weapon</p>
   description:
     value: >-
       <p>You can throw a flask of alchemist's fire as a <em>splash weapon</em>
@@ -50,12 +56,8 @@ system:
       the flames requires a DC 15 <em>Reflex</em> save. Rolling on the ground
       provides the target a +2 bonus on the save. Leaping into a lake or
       magically extinguishing the flames automatically smothers the
-      fire.</p><h3>Construction</h3><p><strong>Craft (alchemy)</strong> DC
-      20</p><h3>Alchemical Recipe</h3><p><strong>Recipe</strong> (12 magnesium +
-      22 spirit of wine)/congelation; <br /><strong>Craft</strong> DC 30;
-      <strong>Time</strong> 10 minutes; <strong>Tools</strong> alchemist's lab;
-      <strong>Type</strong> alchemical weapon</p><h3>Alchemical Power
-      Component</h3><p>This dwarven favorite can make fire spells last
+      fire.</p><h3>Alchemical Power Component</h3><p>This dwarven favorite can
+      make fire spells last
       longer.</p><ul><li>@UUID[Compendium.pf1.spells.Item.lndeaqm2j2nvgm6p]{Burning
       Hands} (M): One target that fails its <em>Reflex</em> saving throw (your
       choice) catches on fire as if it has been struck by <em>alchemist's</em>

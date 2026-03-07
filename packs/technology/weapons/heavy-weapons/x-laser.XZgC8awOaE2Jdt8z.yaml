@@ -37,6 +37,14 @@ system:
       touch: true
   baseTypes:
     - X-laser
+  creation:
+    cost:
+      unit: gp
+      value: 20000
+    dc: 33
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
+      Arms and Armor}, military lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Type</strong> two-handed ranged;
@@ -57,11 +65,7 @@ system:
       roll. The hole created by an x-laser is less than an inch in diameter and
       serves primarily as evidence of the weapon's discharge rather than
       significantly altering an object's structural integrity beyond the damage
-      the laser blast deals as part of the
-      attack.</p><h3>Construction</h3><p><strong>Craft</strong> DC 33;
-      <strong>Cost</strong> 20,000
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
-      Technological Arms and Armor}, military lab</p>
+      the laser blast deals as part of the attack.</p>
   hands: 2
   hardness: 10
   hp:

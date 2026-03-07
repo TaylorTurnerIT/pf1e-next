@@ -38,6 +38,14 @@ system:
         perAttack: true
   baseTypes:
     - EMP pistol
+  creation:
+    cost:
+      unit: gp
+      value: 6000
+    dc: 25
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
+      Arms and Armor}, military lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Type</strong> one-handed ranged;
@@ -51,11 +59,7 @@ system:
       terrible damage to robots. An EMP pistol can harm androids and creatures
       with cybernetic implants, but they take half damage from a hit. A creature
       that is critically hit by an EMP pistol and takes damage from that hit
-      must succeed at a DC 15 Fortitude save or be staggered for 1d4
-      rounds.</p><h3>Construction</h3><p><strong>Craft</strong> DC 25;
-      <strong>Cost</strong> 6,000
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
-      Technological Arms and Armor}, military lab</p>
+      must succeed at a DC 15 Fortitude save or be staggered for 1d4 rounds.</p>
   hardness: 10
   hp:
     base: 10

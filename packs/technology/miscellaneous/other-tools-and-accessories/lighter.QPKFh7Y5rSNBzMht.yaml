@@ -18,6 +18,14 @@ system:
         value: '1'
       name: Use
       sort: 0
+  creation:
+    cost:
+      unit: gp
+      value: 5
+    dc: 11
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
+      Item}, production lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
@@ -27,11 +35,7 @@ system:
       illumination as a candle) continues to burn as long as the lighter's
       trigger is depressed, consuming energy at the rate of 1 charge per hour.
       The flame can be used to light larger items on fire, but is not large
-      enough to cause significant damage on its
-      own.</p><h3>Construction</h3><p><strong>Craft</strong> DC 11;
-      <strong>Cost</strong> 5
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
-      Technological Item}, production lab</p>
+      enough to cause significant damage on its own.</p>
   hp:
     base: 10
   price: 10

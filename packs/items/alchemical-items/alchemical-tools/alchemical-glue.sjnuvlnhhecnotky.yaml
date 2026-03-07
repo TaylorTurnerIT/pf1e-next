@@ -34,6 +34,8 @@ system:
         units: seeText
       name: Glue small area
       sort: 100000
+  creation:
+    dc: 20
   description:
     value: >-
       <p>This glue is stored as two flasks of syrupy liquid. When mixed together
@@ -45,8 +47,7 @@ system:
       requires a DC 20 <em>Strength</em> check for tacky glue or DC 25 for cured
       glue. Pulling apart a small glued surface (anything less than 1 square
       foot) is a DC 15 <em>Strength</em> check for tacky glue or DC 20 for cured
-      glue.</p><h3>Construction</h3><p><strong>Craft (Alchemy)</strong> DC
-      20</p>
+      glue.</p>
   equipped: false
   hp:
     base: 10

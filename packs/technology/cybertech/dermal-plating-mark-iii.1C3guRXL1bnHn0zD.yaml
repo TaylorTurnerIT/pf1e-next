@@ -12,6 +12,14 @@ system:
       formula: '3'
       target: nac
       type: enh
+  creation:
+    cost:
+      unit: gp
+      value: 18000
+    dc: 26
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.0yDBOWqCLugDCUeW]{Craft Cybertech},
+      cybernetics lab</p>
   description:
     value: >-
       <p>Dermal plating consists of sheets of highly resistant bioplastics
@@ -23,11 +31,7 @@ system:
       II</td><td>+2</td><td>4</td><td>DC 26</td></tr> <tr><td>Mark
       III</td><td>+3</td><td>4</td><td>DC 28</td></tr> <tr><td>Mark
       IV</td><td>+4</td><td>8</td><td>DC 30</td></tr> <tr><td>Mark
-      V</td><td>+5</td><td>10</td><td>DC
-      32</td></tr></tbody></table><h3>Construction</h3><p><strong>Craft</strong>
-      DC 26; <strong>Cost</strong> 18,000
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.0yDBOWqCLugDCUeW]{Craft
-      Cybertech}, cybernetics lab</p>
+      V</td><td>+5</td><td>10</td><td>DC 32</td></tr></tbody></table>
   hp:
     base: 10
   implant: 4

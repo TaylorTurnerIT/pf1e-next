@@ -42,6 +42,8 @@ system:
       touch: true
   baseTypes:
     - Pox Burster
+  creation:
+    dc: 25
   description:
     value: >-
       <p>A pox burster is an alchemically preserved animal bladder or gourd that
@@ -52,9 +54,7 @@ system:
       filth fever. Every space adjacent to the target square of the pox burster
       is covered in <em>disease</em>-causing filth. For the next minute, any
       creature that is injured while in one of these spaces must also make a DC
-      9 <em>Fortitude</em> save or contract filth
-      fever.</p><h3>Construction</h3><p><strong>Craft (alchemy)</strong> DC
-      25</p>
+      9 <em>Fortitude</em> save or contract filth fever.</p>
   equipped: false
   hp:
     base: 10

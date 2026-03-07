@@ -21,17 +21,21 @@ system:
       target: nac
       type: enh
   cl: 15
+  creation:
+    cost:
+      unit: gp
+      value: 25000
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item},
+      @UUID[Compendium.pf1.spells.Item.la7kuehewu85ybnt]{barkskin}, creator's
+      caster level must be at least three times the amulet's bonus</p>
   description:
     value: >-
       <p>This amulet, usually containing some type of magically preserved
       monster hide or other natural armor—such as bone, horn, carapace, or beast
       scales—toughens the wearer’s body and flesh, giving him an <em>enhancement
       bonus</em> to his <em>natural armor</em> from +1 to +5, depending on the
-      kind of amulet.</p><h3>Construction</h3><p><strong>Requirements</strong>
-      @UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item},
-      @UUID[Compendium.pf1.spells.Item.la7kuehewu85ybnt]{barkskin}, creator's
-      caster level must be at least three times the amulet's bonus;
-      <strong>Cost</strong> 25,000 gp</p>
+      kind of amulet.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

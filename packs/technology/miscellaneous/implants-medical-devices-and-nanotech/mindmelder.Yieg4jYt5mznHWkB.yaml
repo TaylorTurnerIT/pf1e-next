@@ -18,6 +18,14 @@ system:
         value: '1'
       name: Use
       sort: 0
+  creation:
+    cost:
+      unit: gp
+      value: 15000
+    dc: 32
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
+      Item}, production lab<sup>TG</sup></p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
@@ -33,11 +41,7 @@ system:
       the benefits granted by this effect without that spell's normal
       once-per-week limitation. A mindmelder can also be used to enter
       established virtual realities stored in a computer within 60 feet, as
-      detailed in Part 3 of this
-      adventure.</p><h3>Construction</h3><p><strong>Craft</strong> DC 32;
-      <strong>Cost</strong> 15,000
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
-      Technological Item}, production lab<sup>TG</sup></p>
+      detailed in Part 3 of this adventure.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

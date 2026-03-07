@@ -41,6 +41,11 @@ system:
   aura:
     school: trs
   cl: 12
+  creation:
+    cost:
+      unit: gp
+      value: 6750
+    description: <p>Craft Wondrous Item, animate objects</p>
   description:
     value: >-
       <p>This massive, metal-bound tome is filled with thin pages of beaten
@@ -68,9 +73,7 @@ system:
       abilities, for a total of five pages. Crafting an origami animal requires
       a full-round action. Each one lasts for 1 hour before crumbling into
       useless copper shards. Tomes of origami animals have 50 pages when
-      created, though most have 2d20+10 intact pages when
-      found.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
-      Wondrous Item, animate objects; <strong>Cost</strong> 6,750 GP</p>
+      created, though most have 2d20+10 intact pages when found.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

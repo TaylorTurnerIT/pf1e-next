@@ -93,6 +93,13 @@ system:
   baseTypes:
     - Kusarigama
   cl: 7
+  creation:
+    cost:
+      unit: gp
+      value: 6352
+    description: >-
+      <p>Craft Magic Arms and Armor, summon monster IV or summon nature's ally
+      IV</p>
   description:
     unidentified: >-
       <p>This weapon has a single kama or sickle held in the off hand, attached
@@ -111,9 +118,7 @@ system:
       and follows the wielder's mental commands to the best of its ability as
       long as the user continues to twirl the weapon (requiring a standard
       action each round), to a maximum of 5 rounds, after which the wasp
-      vanishes.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
-      Magic Arms and Armor, summon monster IV or summon nature's ally IV;
-      <strong>Cost</strong> 6,352 gp</p>
+      vanishes.</p>
   enh: 1
   hands: 2
   hardness: 10

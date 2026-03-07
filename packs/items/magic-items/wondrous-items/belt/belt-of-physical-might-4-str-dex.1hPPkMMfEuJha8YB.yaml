@@ -20,17 +20,20 @@ system:
       target: dex
       type: enh
   cl: 12
+  creation:
+    cost:
+      unit: gp
+      value: 20000
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.tD76K8QGco9scT0r]{Craft Wondrous Item},
+      @UUID[Compendium.pf1.spells.05i5rxwim12hwktu]{bull's strength},
+      @UUID[Compendium.pf1.spells.ns8jbp0ilbvbvuif]{cat's grace}</p>
   description:
     value: >-
       <p>This belt grants the wearer an enhancement bonus to two physical
       ability scores of +2, +4, or +6. Treat this as a temporary ability bonus
       for the first 24 hours the belt is worn. These bonuses are chosen when the
-      belt is created and cannot be
-      changed.</p><h3>Construction</h3><p><strong>Requirements</strong>
-      @UUID[Compendium.pf1.feats.tD76K8QGco9scT0r]{Craft Wondrous Item},
-      @UUID[Compendium.pf1.spells.05i5rxwim12hwktu]{bull's strength},
-      @UUID[Compendium.pf1.spells.ns8jbp0ilbvbvuif]{cat's grace};
-      <strong>Cost</strong> 20,000 gp</p>
+      belt is created and cannot be changed.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

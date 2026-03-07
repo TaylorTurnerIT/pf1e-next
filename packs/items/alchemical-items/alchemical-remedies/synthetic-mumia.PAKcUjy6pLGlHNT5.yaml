@@ -1,0 +1,34 @@
+_id: PAKcUjy6pLGlHNT5
+_key: '!items!PAKcUjy6pLGlHNT5'
+_stats:
+  coreVersion: '13.351'
+folder: cAy9ZJ6s0itRwD7c
+img: systems/pf1/icons/items/potions/unique-7.jpg
+name: Synthetic mumia
+system:
+  creation:
+    dc: 14
+  description:
+    value: >-
+      <p>A laboratory-created version of the expensive and infamous Osirian drug
+      mumia (Pathfinder Campaign Setting: Lost Kingdoms 21), synthetic mumia is
+      a mixture of honey, embalming fluids, and various animal organs. The murky
+      liquid comes enclosed in small packets made of intestine. Mumia and
+      synthetic mumia may be taken interchangeably to stave off the effects of
+      addiction to either substance, and is thus used by some mumia junkies
+      hoping to quit their addiction. Crafting synthetic mumia requires a
+      successful DC 14 Craft (Alchemy) check.</p><h3>Synthetic
+      Mumia</h3><p><strong>Type</strong> ingested or injury;
+      <strong>Addiction</strong> moderate, Fortitude DC 14<br
+      /><strong>Effects</strong> 1 hour; +2 alchemical bonus on saving throws
+      against spells and effects with the curse or disease descriptor,
+      fatigue<br /><strong>Damage</strong> 1d2 Wis damage</p>
+  equipped: false
+  hp:
+    base: 10
+  price: 150
+  sources:
+    - id: PZO9444
+      pages: '9'
+  subType: remedy
+type: loot

@@ -38,17 +38,18 @@ system:
       touch: true
   baseTypes:
     - Acid
+  creation:
+    dc: 15
+    description: >-
+      <p><strong>Recipe</strong> (10 Brimstone + 8 Salt+ 1
+      Saltpeter)/distilation; <br><strong>Time</strong> 1 day;
+      <strong>Tools</strong> retort; <strong>Type</strong> alchemical weapon</p>
   description:
     value: >-
       <p>You can throw a flask of acid as a <em>splash weapon</em> with a range
       increment of 10 feet.</p><p>A direct hit deals 1d6 points of acid damage.
       Every creature within 5 feet of the point where the acid hits takes 1
-      point of acid damage from the
-      splash.</p><h3>Construction</h3><p><strong>Craft (alchemy)</strong> DC
-      15</p><h3>Alchemical Recipe</h3><p><strong>Recipe</strong> (10 Brimstone +
-      8 Salt+ 1 Saltpeter)/distilation; <br /><strong>Craft</strong> DC 15;
-      <strong>Time</strong> 1 day; <strong>Tools</strong> retort;
-      <strong>Type</strong> alchemical weapon</p><h3>Alchemical Power
+      point of acid damage from the splash.</p><h3>Alchemical Power
       Component</h3><p>A common flask of acid has many uses as an alchemical
       power component, particularly with attack
       spells.</p><ul><li>@UUID[Compendium.pf1.spells.Item.wh9zc2reqneafxro]{Acid

@@ -72,6 +72,16 @@ system:
   baseTypes:
     - Monk's Spade
   cl: 7
+  creation:
+    cost:
+      unit: gp
+      value: 4620
+    dc: 26
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.4hNO4OAWYF5vXphH]{Craft Magic Arms and
+      Armor}, @UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
+      Technoligcal Arms and Armor}, military lab, <em>scorching ray</em>,
+      <em>shocking grasp</em></p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Type</strong> two-handed melee;
@@ -90,12 +100,7 @@ system:
       spade. This beam is a ranged touch attack that deals 4d6 points of plasma
       damage (half electricity, half fire) on a hit-it has a maximum range of 40
       feet with no range increment. Firing this plasma beam consumes 10
-      charges.</p><h3>Construction</h3><p><strong>Craft</strong> DC 26;
-      <strong>Cost</strong> 4,620
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.4hNO4OAWYF5vXphH]{Craft Magic
-      Arms and Armor}, @UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
-      Technoligcal Arms and Armor}, military lab, <em>scorching ray</em>,
-      <em>shocking grasp</em></p>
+      charges.</p>
   hardness: 10
   hp:
     base: 10

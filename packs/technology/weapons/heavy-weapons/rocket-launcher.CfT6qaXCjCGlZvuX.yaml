@@ -46,6 +46,14 @@ system:
       touch: true
   baseTypes:
     - Rocket launcher
+  creation:
+    cost:
+      unit: gp
+      value: 5400
+    dc: 28
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
+      Arms and Armor}, military lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Type</strong> two-handed ranged;
@@ -66,10 +74,7 @@ system:
       Some rocket launchers carry alternate loads, replacing the fire damage
       with electricity or cold damage, and there are rumors of rocket launchers
       capable of doing even more damage, firing gravity-based weapons or using
-      radioactive payloads.</p><h3>Construction</h3><p><strong>Craft</strong> DC
-      28; <strong>Cost</strong> 5,400
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
-      Technological Arms and Armor}, military lab</p>
+      radioactive payloads.</p>
   hands: 2
   hardness: 10
   hp:

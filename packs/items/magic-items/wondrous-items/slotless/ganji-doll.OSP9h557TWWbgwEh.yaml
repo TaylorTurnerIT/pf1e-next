@@ -53,6 +53,13 @@ system:
   aura:
     school: nec
   cl: 6
+  creation:
+    cost:
+      unit: gp
+      value: 8000
+    description: >-
+      <p>Craft Wondrous Item, bestow curse, and a piece of the body of the
+      humanoid to be affected</p>
   description:
     value: >-
       <p>A ganji doll is a fetish tied so intimately to its intended victim that
@@ -79,10 +86,7 @@ system:
       had actually touched him. The target can attempt saving throws against
       such spells, if allowed, as normal, but takes the -2 penalty imposed by
       the doll. Beneficial spells, such as <em>cure light wounds</em>, can also
-      be used in this
-      manner.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
-      Wondrous Item, bestow curse, and a piece of the body of the humanoid to be
-      affected; <strong>Cost</strong> 8,000 GP</p>
+      be used in this manner.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

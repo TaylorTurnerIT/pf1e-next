@@ -62,6 +62,13 @@ system:
   baseTypes:
     - Shuriken
   cl: 12
+  creation:
+    cost:
+      unit: gp
+      value: 200
+    description: >-
+      <p>Craft Magic Arms and Armor, burning gaze, flame blade, flame strike, or
+      fireball</p>
   description:
     unidentified: <p>This shuriken is etched with the image of an erupting volcano.</p>
     value: >-
@@ -72,9 +79,7 @@ system:
       Any creature damaged by an earthfire shuriken must make a DC 15 Reflex
       save or catch fire. Each round, burning creatures may attempt a Reflex
       save to quench the flames; failure results in another 1d6 points of fire
-      damage.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
-      Magic Arms and Armor, burning gaze, flame blade, flame strike, or
-      fireball; <strong>Cost</strong> 200 gp</p>
+      damage.</p>
   enh: 1
   hardness: 10
   hp:

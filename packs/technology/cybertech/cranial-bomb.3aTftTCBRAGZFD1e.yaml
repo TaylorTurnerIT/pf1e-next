@@ -50,6 +50,14 @@ system:
         description: Fortitude; see text
         type: fort
       sort: 0
+  creation:
+    cost:
+      unit: gp
+      value: 2250
+    dc: 20
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.0yDBOWqCLugDCUeW]{Craft Cybertech},
+      cybernetics lab</p>
   description:
     value: >-
       <p>A cranial bomb is a bomb implanted at the base of the skull that
@@ -61,11 +69,7 @@ system:
       killed in this manner cannot be revived by <em>breath of life</em> or
       <em>raise dead</em>. If detonated outside a body, the bomb instead creates
       a small explosion, dealing the damage detailed above in a 5-foot-radius
-      burst (Reflex DC 13
-      half).</p><h3>Construction</h3><p><strong>Craft</strong> DC 20;
-      <strong>Cost</strong> 2,250
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.0yDBOWqCLugDCUeW]{Craft
-      Cybertech}, cybernetics lab</p>
+      burst (Reflex DC 13 half).</p>
   hp:
     base: 10
   implant: 1

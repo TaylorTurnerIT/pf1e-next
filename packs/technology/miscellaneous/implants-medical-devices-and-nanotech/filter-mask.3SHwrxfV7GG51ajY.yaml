@@ -24,6 +24,14 @@ system:
       text: >-
         +3 resistance bonus on all saving throws made to resist airborne toxins
         and diseases
+  creation:
+    cost:
+      unit: gp
+      value: 2250
+    dc: 24
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
+      Item}, production lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
@@ -34,11 +42,7 @@ system:
       unintentionally fearsome look. While the mask has power, the wearer is
       completely immune to inhaled toxins or diseases. Even when the mask has no
       power, it grants the wearer a +3 resistance bonus on all saving throws
-      made to resist airborne toxins and
-      diseases.</p><h3>Construction</h3><p><strong>Craft</strong> DC 24;
-      <strong>Cost</strong> 2,250
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
-      Technological Item}, production lab</p>
+      made to resist airborne toxins and diseases.</p>
   hp:
     base: 10
   price: 4500

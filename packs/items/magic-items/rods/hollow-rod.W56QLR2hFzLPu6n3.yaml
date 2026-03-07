@@ -16,6 +16,11 @@ system:
       name: Use
       sort: 0
   cl: 15
+  creation:
+    cost:
+      unit: gp
+      value: 60750
+    description: <p>Craft Rod, creator must be a 10th-level kineticist</p>
   description:
     value: >-
       <p>Slightly smaller and shorter than vril staves, hollow rods are hollow
@@ -24,10 +29,7 @@ system:
       a blast wild talent or the kinetic healer wild talent to augment that
       talent's destructive or healing capabilities, treating the wild talent as
       @UUID[Compendium.pf1.feats.Item.J1yi4hFKYdXqZE3h]{maximized}. A hollow rod
-      can't be used on a wild talent affected by
-      metakinesis.</p><h3>Construction</h3><p><strong>Requirements</strong>
-      Craft Rod, creator must be a 10th-level kineticist; <strong>Cost</strong>
-      60,750 GP</p>
+      can't be used on a wild talent affected by metakinesis.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

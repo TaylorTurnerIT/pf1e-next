@@ -29,6 +29,14 @@ system:
       sort: 0
   baseTypes:
     - Grenade launcher
+  creation:
+    cost:
+      unit: gp
+      value: 4000
+    dc: 28
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
+      Arms and Armor}, military lab</p>
   description:
     unidentified: <p>A small cylindrical device.</p>
     value: >-
@@ -45,10 +53,7 @@ system:
       to fire, but unless the weapon is also loaded with a grenade, any charges
       that are consumed are wasted. A grenade launcher can hold up to 5 grenades
       at a time. Loading a single grenade into a grenade launcher is a move
-      action.</p><h3>Construction</h3><p><strong>Craft</strong> DC 28;
-      <strong>Cost</strong> 4,000
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
-      Technological Arms and Armor}, military lab</p>
+      action.</p>
   hands: 2
   hardness: 10
   hp:

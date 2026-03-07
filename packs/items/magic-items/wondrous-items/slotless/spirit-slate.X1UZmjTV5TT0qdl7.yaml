@@ -19,6 +19,11 @@ system:
   aura:
     school: div
   cl: 5
+  creation:
+    cost:
+      unit: gp
+      value: 6000
+    description: <p>Craft Wondrous Item, blood biography</p>
   description:
     value: >-
       <p>This simple chalkboard consists of a book-sized wooden frame
@@ -36,9 +41,7 @@ system:
       most specific time the creature can place its
       death.)</p></li></ul><p>These answers always appear in a language the user
       can read, even if the creature could not speak that or any language. The
-      device can be used up to 3 times per
-      day.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
-      Wondrous Item, blood biography; <strong>Cost</strong> 6,000 GP</p>
+      device can be used up to 3 times per day.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

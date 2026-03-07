@@ -21,16 +21,19 @@ system:
       target: allSavingThrows
       type: resist
   cl: 9
+  creation:
+    cost:
+      unit: gp
+      value: 4500
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item},
+      @UUID[Compendium.pf1.spells.Item.g8j278xcu2s1zlwy]{resistance}, creator's
+      caster level must be at least three times the cloak's bonus</p>
   description:
     value: >-
       <p>This garment offers magic protection in the form of a +1 to +5
       <em>resistance bonus</em> on all saving throws (<em>Fortitude</em>,
-      <em>Reflex</em>, and
-      <em>Will</em>).</p><h3>Construction</h3><p><strong>Requirements</strong>
-      @UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item},
-      @UUID[Compendium.pf1.spells.Item.g8j278xcu2s1zlwy]{resistance}, creator's
-      caster level must be at least three times the cloak's bonus;
-      <strong>Cost</strong> 4,500 gp</p>
+      <em>Reflex</em>, and <em>Will</em>).</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

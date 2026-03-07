@@ -18,6 +18,14 @@ system:
       range:
         units: melee
       sort: 0
+  creation:
+    cost:
+      unit: gp
+      value: 30250
+    dc: 29
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
+      Item}, nanotech lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
@@ -56,10 +64,7 @@ system:
       Bonus</strong></td></tr> <tr><td>Mark I</td><td>+1</td></tr> <tr><td>Mark
       II</td><td>+2</td></tr> <tr><td>Mark III</td><td>+3</td></tr> <tr><td>Mark
       IV</td><td>+4</td></tr> <tr><td>Mark
-      V</td><td>+5</td></tr></tbody></table><h3>Construction</h3><p><strong>Craft</strong>
-      DC 29; <strong>Cost</strong> 30,250
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
-      Technological Item}, nanotech lab</p>
+      V</td><td>+5</td></tr></tbody></table>
   hp:
     base: 10
   notes:

@@ -9,6 +9,13 @@ system:
   aura:
     school: con
   cl: 9
+  creation:
+    cost:
+      unit: gp
+      value: 1000
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item},
+      @UUID[Compendium.pf1.spells.Item.d6lfhyonb3ewpjt4]{secret chest}</p>
   description:
     value: >-
       <p>A backpack of this sort appears to be well made, well used, and quite
@@ -22,11 +29,7 @@ system:
       item, that item is always on top. Thus, no digging around and fumbling is
       ever necessary to find what a haversack contains. Retrieving any specific
       item from a haversack is a move action, but it does not provoke the
-      attacks of opportunity that retrieving a stored item usually
-      does.</p><h3>Construction</h3><p><strong>Requirements</strong>
-      @UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item},
-      @UUID[Compendium.pf1.spells.Item.d6lfhyonb3ewpjt4]{secret chest};
-      <strong>Cost</strong> 1,000 gp</p>
+      attacks of opportunity that retrieving a stored item usually does.</p>
   hp:
     base: 10
   price: 2000

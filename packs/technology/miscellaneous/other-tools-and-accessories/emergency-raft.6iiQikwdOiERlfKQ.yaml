@@ -15,6 +15,14 @@ system:
           type: action
       name: Use
       sort: 0
+  creation:
+    cost:
+      unit: gp
+      value: 1800
+    dc: 24
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
+      Item}, production lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
@@ -27,11 +35,7 @@ system:
       oars to row with. The raft can be commanded to compact back into its
       portable shape at a touch of a button, as long as no foreign objects or
       creatures remain inside. An emergency raft only consumes charges when
-      commanded to unfold or
-      compact.</p><h3>Construction</h3><p><strong>Craft</strong> DC 24;
-      <strong>Cost</strong> 1,800
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
-      Technological Item}, production lab</p>
+      commanded to unfold or compact.</p>
   hp:
     base: 10
   price: 3600

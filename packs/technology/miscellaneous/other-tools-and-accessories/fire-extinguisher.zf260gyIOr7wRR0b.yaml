@@ -38,6 +38,14 @@ system:
         description: Reflex halves
         type: ref
       sort: 0
+  creation:
+    cost:
+      unit: gp
+      value: 3000
+    dc: 26
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
+      Item}, production lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
@@ -59,11 +67,7 @@ system:
       A breathing creature exposed to a direct blast from a fire extinguisher is
       not harmed as long as the area is relatively well-ventilated-using a fire
       extinguisher in a confined area with poor or no ventilation can result in
-      slow suffocation (at the GM's
-      discretion).</p><h3>Construction</h3><p><strong>Craft</strong> DC 26;
-      <strong>Cost</strong> 3,000
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
-      Technological Item}, production lab</p>
+      slow suffocation (at the GM's discretion).</p>
   hp:
     base: 10
   notes:

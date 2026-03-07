@@ -69,6 +69,14 @@ system:
       target:
         value: one living creature
       touch: true
+  creation:
+    cost:
+      unit: gp
+      value: 22500
+    dc: 31
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
+      Item}, nanotech lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
@@ -105,10 +113,7 @@ system:
       healing</td><td><em>Regenerate</em></td><td>13th</td></tr><tr><td>Orange</td><td>8d8+15
       healing</td><td><em>Greater restoration</em></td><td>15th</td></tr>
       <tr><td>Prismatic</td><td>9d8+17 healing</td><td><em>True
-      resurrection</em></td><td>16th</td></tr></tbody></table><h3>Construction</h3><p><strong>Craft</strong>
-      DC 31; <strong>Cost</strong> 22,500 gp
-      </p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
-      Technological Item}, nanotech lab</p>
+      resurrection</em></td><td>16th</td></tr></tbody></table>
   hp:
     base: 10
   price: 45000

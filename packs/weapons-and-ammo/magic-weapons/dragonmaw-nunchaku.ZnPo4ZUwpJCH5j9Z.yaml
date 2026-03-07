@@ -108,6 +108,11 @@ system:
   baseTypes:
     - Nunchaku
   cl: 12
+  creation:
+    cost:
+      unit: gp
+      value: 15102
+    description: <p>Craft Magic Arms and Armor, blade barrier, confusion</p>
   description:
     instructions: <p>Adjust damage of blade barrier according to droped weapon.</p>
     unidentified: >-
@@ -131,9 +136,7 @@ system:
       wakizashi, 12d8 for a katana, and so on). The disarmed weapon is
       unaffected, and drops to the ground as normal. The wielder can create the
       blade barrier once per day, and only in the round following a successful
-      disarm attack.</p><h3>Construction</h3><p><strong>Requirements</strong>
-      Craft Magic Arms and Armor, blade barrier, confusion;
-      <strong>Cost</strong> 15,102 gp</p>
+      disarm attack.</p>
   enh: 2
   hardness: 10
   hp:

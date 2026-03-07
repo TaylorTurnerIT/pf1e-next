@@ -38,6 +38,8 @@ system:
       touch: true
   baseTypes:
     - Slime Slow
+  creation:
+    dc: 20
   description:
     value: >-
       <p>Dark blue crystals are suspended at various points in this chunky
@@ -48,8 +50,7 @@ system:
       must succeed at a DC 20 Fortitude save or lose the benefits of being
       amorphous for 1d4 rounds. Amorphous creatures indirectly hit by slime slow
       must attempt the same Fortitude save, but only risk losing the benefits of
-      being amorphous for 1 round. Crafting a vial of slime slow requires a
-      successful DC 20 Craft (alchemy) check.</p>
+      being amorphous for 1 round.</p>
   equipped: false
   hp:
     base: 10

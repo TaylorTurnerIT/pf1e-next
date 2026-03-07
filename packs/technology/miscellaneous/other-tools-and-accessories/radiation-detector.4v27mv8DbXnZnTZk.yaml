@@ -25,6 +25,14 @@ system:
         units: ft
         value: '120'
       sort: 0
+  creation:
+    cost:
+      unit: gp
+      value: 1000
+    dc: 27
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
+      Item}, production lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
@@ -38,10 +46,7 @@ system:
       source and strength of radiation in these areas, with red areas indicating
       severe radiation, yellow high radiation, green medium radiation, and blue
       low radiation. Areas with less radiation don't register on the device's
-      screen.</p><h3>Construction</h3><p><strong>Craft</strong> DC 27;
-      <strong>Cost</strong> 1,000
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
-      Technological Item}, production lab</p>
+      screen.</p>
   hp:
     base: 10
   price: 2000

@@ -67,6 +67,14 @@ system:
       splash: true
       uses:
         cost: '0'
+  creation:
+    cost:
+      unit: gp
+      value: 1650
+    dc: 20
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
+      Arms and Armor}, military lab</p>
   description:
     unidentified: <p>A small cylindrical device.</p>
     value: >-
@@ -82,10 +90,7 @@ system:
       grenade.</p><p>The type of damage dealt by grenades varies widely and
       depends upon the nature of the specific grenade. A bio grenade infects
       creatures who fail a DC 15 Fortitude save with bubonic plague (no
-      onset).</p><h3>Construction</h3><p><strong>Craft</strong> DC 20;
-      <strong>Cost</strong> 1,650
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
-      Technological Arms and Armor}, military lab</p>
+      onset).</p>
   hp:
     base: 10
   price: 3300

@@ -53,6 +53,8 @@ system:
         value: Liquid or object
   baseTypes:
     - Liquid Ice
+  creation:
+    dc: 25
   description:
     value: >-
       <p>Also known as "alchemist's ice," this sealed jar of crystalline blue
@@ -61,8 +63,7 @@ system:
       layer of ice. You can also throw liquid ice as a <em>splash weapon</em>. A
       direct hit deals 1d6 points of cold damage; creatures within 5 feet of
       where it hits take 1 point of cold damage from the
-      splash.</p><h3>Construction</h3><p><strong>Craft (alchemy)</strong> DC
-      25</p><h3>Alchemical Power Component</h3><p>Liquid ice augments cold
+      splash.</p><h3>Alchemical Power Component</h3><p>Liquid ice augments cold
       magic.</p><ul><li>@UUID[Compendium.pf1.spells.Item.pkm8um5t1cxsn6jh]{Cone
       of Cold} (M): The spell deals +1 point of damage per <em>caster
       level</em>.</li><li>@UUID[Compendium.pf1.spells.Item.vdmsaodgnbo8wjfx]{Gentle

@@ -129,6 +129,13 @@ system:
       target: chaChecks
       type: competence
   cl: 11
+  creation:
+    cost:
+      unit: gp
+      value: 15420
+    description: >-
+      <p>Craft Wondrous Item, calm emotions, cat's grace, forceful hand,
+      whispering wind</p>
   description:
     unidentified: <p>A folding fan made from cypress wood and lacquered paper.</p>
     value: >-
@@ -144,9 +151,7 @@ system:
       addition, the bearer can whisper behind Kikuya's sensu and send the words
       up to 3 miles away, as the
       @UUID[Compendium.pf1.spells.Item.v8czhud6wpmc9esu]{whispering wind} spell,
-      once per day.</p><h3>Construction</h3><p><strong>Requierments</strong>
-      Craft Wondrous Item, calm emotions, cat's grace, forceful hand, whispering
-      wind; <strong>Cost</strong> 15,420 gp</p>
+      once per day.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 2

@@ -59,6 +59,14 @@ system:
       sort: 100000
   baseTypes:
     - Neural inhibitor
+  creation:
+    cost:
+      unit: gp
+      value: 1200
+    dc: 20
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
+      Arms and Armor}, military lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Type</strong> light melee;
@@ -77,10 +85,7 @@ system:
       attack rolls, skill checks, and Will saving throws, as well as a -4
       penalty on concentration checks. The duration of this effect stacks with
       multiple hits from the neural inhibitor. This is a mind-affecting
-      effect.</p><h3>Construction</h3><p><strong>Craft</strong> DC 20;
-      <strong>Cost</strong> 1,200
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
-      Technological Arms and Armor}, military lab</p>
+      effect.</p>
   hardness: 10
   hp:
     base: 10

@@ -67,6 +67,14 @@ system:
       splash: true
       uses:
         cost: '0'
+  creation:
+    cost:
+      unit: gp
+      value: 125
+    dc: 20
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
+      Arms and Armor}, military lab</p>
   description:
     unidentified: <p>A small cylindrical device.</p>
     value: >-
@@ -82,11 +90,7 @@ system:
       grenade.</p><p>The type of damage dealt by grenades varies widely and
       depends upon the nature of the specific grenade. A bang grenade deals no
       damage but staggers creatures for 1 round and deafens them for 1d4 rounds
-      (DC 15 Fortitude save
-      negates).</p><h3>Construction</h3><p><strong>Craft</strong> DC 20;
-      <strong>Cost</strong> 125
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
-      Technological Arms and Armor}, military lab</p>
+      (DC 15 Fortitude save negates).</p>
   hp:
     base: 10
   price: 250

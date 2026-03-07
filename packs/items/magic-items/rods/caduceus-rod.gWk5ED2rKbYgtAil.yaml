@@ -112,6 +112,13 @@ system:
     tSHNl1Zy4953JLdg:
       target: rangedWeapon
       text: +[[1]] Insight on attack and damage with alchemical items and bombs.
+  creation:
+    cost:
+      unit: gp
+      value: 71000
+    description: >-
+      <p>Craft Rod, breath of life, deep slumber, heroism, universal formula,
+      creator must have at least 10 ranks in Craft (alchemy)</p>
   description:
     instructions: >-
       <p>On the actor's Skills tab, set the tag for Craft (Alchemy) skill to
@@ -139,10 +146,7 @@ system:
       affects a 20-foot-radius burst centered on the wielder, can affect up to
       20 HD of creatures, and has a Will save DC of 19. The wielder of the rod
       is unaffected and can choose to exclude up to four other targets from the
-      effects.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
-      Rod, breath of life, deep slumber, heroism, universal formula, creator
-      must have at least 10 ranks in Craft (alchemy); <strong>Cost</strong>
-      71,000 GP</p>
+      effects.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

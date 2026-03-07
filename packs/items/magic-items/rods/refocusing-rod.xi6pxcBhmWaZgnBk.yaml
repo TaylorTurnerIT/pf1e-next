@@ -19,6 +19,11 @@ system:
       name: Use
       sort: 0
   cl: 10
+  creation:
+    cost:
+      unit: gp
+      value: 2500
+    description: <p>Craft Rod, creator must be a 10th-level occultist</p>
   description:
     value: >-
       <p>Once per day, a refocusing rod allows an occultist to transfer mental
@@ -37,9 +42,7 @@ system:
       can't be used for any purpose except transference to another implement.
       Any mental focus transferred into the rod still belongs to the occultist
       who transferred it. The rod can't be used to transfer mental focus between
-      two users.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
-      Rod, creator must be a 10th-level occultist; <strong>Cost</strong> 2,500
-      GP</p>
+      two users.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

@@ -112,6 +112,16 @@ system:
   baseTypes:
     - Bastard Sword
   cl: 11
+  creation:
+    cost:
+      unit: gp
+      value: 33835
+    dc: 30
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.4hNO4OAWYF5vXphH]{Craft Magic Arms and
+      Armor}, @UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
+      Technological Arms and Armor}, military lab, discharge, dispel magic,
+      summon monster I</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Type</strong> one-handed melee;
@@ -135,15 +145,9 @@ system:
       increases to +2. In addition, the first time in a round that an activated
       <em>null blade</em> strikes a creature or object, it consumes an
       additional charge and targets the creature or object struck with
-      <em>dispel magic</em> and <em>discharge</em> (see page 9). If a
-      technological item damaged by a <em>null blade</em> is used in the same
-      round it took damage, it glitches as if it were timeworn (see page
-      55).</p><h3>Construction</h3><p><strong>Craft</strong> DC 30;
-      <strong>Cost</strong> 33,835
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.4hNO4OAWYF5vXphH]{Craft Magic
-      Arms and Armor}, @UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
-      Technological Arms and Armor}, military lab, <em>discharge</em>,
-      <em>dispel magic</em>, <em>summon monster I</em></p>
+      <em>dispel magic</em> and <em>discharge</em>. If a technological item
+      damaged by a <em>null blade</em> is used in the same round it took damage,
+      it glitches as if it were timeworn.</p>
   enh: 1
   hardness: 10
   hp:

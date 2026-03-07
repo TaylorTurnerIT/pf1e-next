@@ -39,7 +39,7 @@ system:
         type: ref
       sort: 100000
       target:
-        value: Robots, Androids or creatures with cybernetics
+        value: Robots Androids or creatures with cybernetics
       uses:
         cost: '10'
     u2mjm3hlbbakh33p:
@@ -81,6 +81,14 @@ system:
         perAttack: true
   baseTypes:
     - Beam cannon (EMP cannon)
+  creation:
+    cost:
+      unit: gp
+      value: 29000
+    dc: 33
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
+      Arms and Armor}, military lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Type</strong> two-handed ranged;
@@ -111,10 +119,7 @@ system:
       cannon must succeed at a DC 15 Fortitude save or be staggered for 1d4
       rounds. An EMP cannon's blast deals 8d6 points of electricity damage of
       the same electromagnetic nature. An EMP cannon costs 58,000 gp and has a
-      Craft DC of 33.</p><h3>Construction</h3><p><strong>Craft</strong> DC 33;
-      <strong>Cost</strong> 29,000
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
-      Technological Arms and Armor}, military lab</p>
+      Craft DC of 33.</p>
   hands: 2
   hardness: 10
   hp:

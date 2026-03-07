@@ -39,6 +39,8 @@ system:
       touch: true
   baseTypes:
     - Consecrated Salts
+  creation:
+    dc: 30
   description:
     value: >-
       <p>The powdered salts in this stoppered glass sphere contains reagents
@@ -51,9 +53,7 @@ system:
       to 0 hp within 1 minute of being damaged by consecrated salts, its reset
       time (in the case of a haunt) or rejuvenation is delayed by 1 day. This
       delay can also be achieved by sprinkling consecrated salts on the earthly
-      remains of a ghost or the affected area of a
-      haunt.</p><h3>Construction</h3><p><strong>Craft (alchemy)</strong> DC
-      30</p>
+      remains of a ghost or the affected area of a haunt.</p>
   equipped: false
   hp:
     base: 10

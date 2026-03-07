@@ -6,6 +6,8 @@ folder: cAy9ZJ6s0itRwD7c
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Ointment, Loping
 system:
+  creation:
+    dc: 25
   description:
     value: >-
       <p>This gray, greasy topical lotion strengthens and straightens the leg
@@ -16,8 +18,7 @@ system:
       action</em>. This bonus lasts for 10 minutes. Loping ointment is
       specifically created to enhance <em>hobgoblin</em> physiology; other
       creatures gain no benefit from this ointment and find it unpleasantly
-      itchy. Crafting this item requires a successful DC 25 <em>Craft</em>
-      (alchemy) check.</p>
+      itchy.</p>
   equipped: false
   hp:
     base: 10

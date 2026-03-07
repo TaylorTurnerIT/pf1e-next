@@ -19,6 +19,14 @@ system:
         value: '1'
       name: Use
       sort: 0
+  creation:
+    cost:
+      unit: gp
+      value: 9000
+    dc: 27
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
+      Item}, production lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
@@ -44,11 +52,7 @@ system:
       shelter, it can be commanded at the touch of a button to compact back down
       into its portable shape over the course of 1 minute. After this point, the
       device consumes 1 charge over the course of 8 hours resetting its internal
-      structure, limiting its deployment to 3 times a day at
-      most.</p><h3>Construction</h3><p><strong>Craft</strong> DC 27;
-      <strong>Cost</strong> 9,000
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
-      Technological Item}, production lab</p>
+      structure, limiting its deployment to 3 times a day at most.</p>
   hp:
     base: 10
   price: 18000

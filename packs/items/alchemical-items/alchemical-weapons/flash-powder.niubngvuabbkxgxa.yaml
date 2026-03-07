@@ -32,15 +32,16 @@ system:
         type: fort
       sort: 0
       touch: true
+  creation:
+    dc: 20
   description:
     value: >-
       <p>This coarse gray powder ignites and burns almost instantly if exposed
       to flame, significant friction, or even a simple force such as throwing it
       against a floor (a <em>standard action</em>). Creatures within the
       10-foot-radius burst are <em>blinded</em> for 1 round (<em>Fortitude</em>
-      DC 13 negates).</p><h3>Construction</h3><p><strong>Craft
-      (alchemy)</strong> DC 20</p><h3>Alchemical Power Component</h3><p>Useful
-      as a distraction, flash powder makes light-burst spells more
+      DC 13 negates).</p><h3>Alchemical Power Component</h3><p>Useful as a
+      distraction, flash powder makes light-burst spells more
       dangerous.</p><ul><li>@UUID[Compendium.pf1.spells.Item.eg67vvykmv9c6j7h]{Flare}
       (M): Increase the saving throw DC of the spell by
       2.</li><li>@UUID[Compendium.pf1.spells.Item.0d756xyqhinsstas]{Pyrotechnics}

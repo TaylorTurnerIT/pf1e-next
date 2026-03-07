@@ -18,6 +18,14 @@ system:
       range:
         units: melee
       sort: 0
+  creation:
+    cost:
+      unit: gp
+      value: 1125
+    dc: 22
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.9SLkAHfOX4UEnkmS]{Craft
+      Pharmaceutical}, medical l</p>
   description:
     value: >-
       <p>Zortaphen is a powerful anesthetic. A creature that takes a dose of
@@ -33,11 +41,7 @@ system:
       zortaphen unconscious indefinitely by injecting a new dose every hour. On
       a failed Heal check or if a second dose is administered without attempting
       a Heal check, a victim already under the effects of zortaphen must succeed
-      at a DC 15 Fortitude save or take 1d6 points of Constitution
-      damage.</p><h3>Construction</h3><p><strong>Craft</strong> DC 22;
-      <strong>Cost</strong> 1,125
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.9SLkAHfOX4UEnkmS]{Craft
-      Pharmaceutical}, medical l</p>
+      at a DC 15 Fortitude save or take 1d6 points of Constitution damage.</p>
   hp:
     base: 10
   price: 2250

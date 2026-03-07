@@ -75,6 +75,13 @@ system:
   baseTypes:
     - Longbow
   cl: 12
+  creation:
+    cost:
+      unit: gp
+      value: 13000
+    description: >-
+      <p>Craft Magic Arms and Armor, bull's strength, daylight, heroism, true
+      seeing</p>
   description:
     instructions: <p>Adjust usage as a cavalier or samurai.</p>
     unidentified: >-
@@ -106,10 +113,7 @@ system:
       wield it (such as oni, traitors, kinslayers, and the like). The negative
       level remains as long as the weapon is in hand and disappears when the
       weapon is no longer wielded. This negative level cannot be overcome in any
-      way (including by restoration spells) while the weapon is
-      wielded.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
-      Magic Arms and Armor, bull's strength, daylight, heroism, true seeing;
-      <strong>Cost</strong> 13,000 gp</p>
+      way (including by restoration spells) while the weapon is wielded.</p>
   enh: 2
   hands: 2
   hardness: 5

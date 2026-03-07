@@ -18,6 +18,14 @@ system:
       range:
         units: melee
       sort: 0
+  creation:
+    cost:
+      unit: gp
+      value: 250
+    dc: 24
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.9SLkAHfOX4UEnkmS]{Craft
+      Pharmaceutical}, medical lab</p>
   description:
     value: >-
       <p>Hemochem stops bleeding and promotes healing. A single dose of hemochem
@@ -29,10 +37,7 @@ system:
       Healing</strong></td></tr> <tr><td>Grade
       I</td><td>1</td></tr><tr><td>Grade II</td><td>2</td></tr> <tr><td>Grade
       III</td><td>3</td></tr><tr><td>Grade IV</td><td>4</td></tr> <tr><td>Grade
-      V</td><td>5</td></tr></tbody></table><h3>Construction</h3><p><strong>Craft</strong>
-      DC 24; <strong>Cost</strong> 250
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.9SLkAHfOX4UEnkmS]{Craft
-      Pharmaceutical}, medical lab</p>
+      V</td><td>5</td></tr></tbody></table>
   hp:
     base: 10
   price: 500

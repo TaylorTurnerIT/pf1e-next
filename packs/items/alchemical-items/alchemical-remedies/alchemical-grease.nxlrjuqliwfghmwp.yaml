@@ -18,6 +18,8 @@ system:
         value: '4'
       name: Use
       sort: 0
+  creation:
+    dc: 15
   description:
     value: >-
       <p>Each pot of this slick black goo has sufficient contents to cover one
@@ -25,8 +27,7 @@ system:
       you gain a +5 <em>alchemical bonus</em> on <em>Escape Artist</em> checks,
       on <em>combat maneuver</em> checks made to escape a <em>grapple</em>, and
       to your <em>CMD</em> to avoid being <em>grappled</em>; this lasts 4 hours
-      or until you wash it off.</p><h3>Construction</h3><p><strong>Craft
-      (Alchemy)</strong> DC 15</p><h3>Alchemical Power
+      or until you wash it off.</p><h3>Alchemical Power
       Component</h3><p>Alchemical grease is good for augmenting spells affecting
       or creating
       surfaces.</p><ul><li>@UUID[Compendium.pf1.spells.Item.ik9u3eel5vfwrtb5]{Grease}

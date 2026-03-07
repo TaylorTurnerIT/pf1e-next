@@ -33,6 +33,14 @@ system:
       sort: 0
   baseTypes:
     - Dart gun
+  creation:
+    cost:
+      unit: gp
+      value: 1500
+    dc: 24
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
+      Arms and Armor}, nanotech lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Type</strong> one-handed ranged;
@@ -48,10 +56,7 @@ system:
       reservoir above its handle into which a single dose of a pharmaceutical,
       drug, poison, or even potion can be poured as a standard action. The next
       dart fired from the dart gun delivers that liquid into the target
-      immediately upon a hit.</p><h3>Construction</h3><p><strong>Craft</strong>
-      DC 24; <strong>Cost</strong> 1,500
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
-      Technological Arms and Armor}, nanotech lab</p>
+      immediately upon a hit.</p>
   hardness: 10
   hp:
     base: 10

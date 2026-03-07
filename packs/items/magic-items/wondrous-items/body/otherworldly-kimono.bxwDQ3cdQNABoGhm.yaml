@@ -36,6 +36,11 @@ system:
       target: cl
       type: untyped
   cl: 15
+  creation:
+    cost:
+      unit: gp
+      value: 33500
+    description: <p>Craft Wondrous Item, Heighten Spell, maze, resistance</p>
   description:
     unidentified: >-
       <p>Embroidered images of cherry blossoms and cranes in flight adorn this
@@ -59,10 +64,7 @@ system:
       among the kimono's other images. While a victim is trapped inside, the
       kimono's bonuses on saving throws and caster level checks are increased by
       2 (to +6). The kimono's increased bonuses return to normal when the victim
-      is freed or
-      released.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
-      Wondrous Item, Heighten Spell, maze, resistance; <strong>Cost</strong>
-      33,500 gp</p>
+      is freed or released.</p>
   equipmentSubtype: lightArmor
   hands: null
   links:

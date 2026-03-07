@@ -18,6 +18,13 @@ system:
   aura:
     school: div
   cl: 7
+  creation:
+    cost:
+      unit: gp
+      value: 6000
+    description: >-
+      <p>Craft Wondrous Item, divination, creator must have at least 5 ranks in
+      Knowledge (planes)</p>
   description:
     value: >-
       <p>A set of lithomancy stones contains 15 semi-precious stones of varying
@@ -39,10 +46,7 @@ system:
       which is communicated by the relative position of the stones.</p><p>In
       addition to this function, lithomancy stones can be used as an additional
       focus for augury, divination, or similar spells to increase the chance of
-      receiving correct information by 10% (to a maximum of
-      90%).</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
-      Wondrous Item, divination, creator must have at least 5 ranks in Knowledge
-      (planes); <strong>Cost</strong> 6,000 GP</p>
+      receiving correct information by 10% (to a maximum of 90%).</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

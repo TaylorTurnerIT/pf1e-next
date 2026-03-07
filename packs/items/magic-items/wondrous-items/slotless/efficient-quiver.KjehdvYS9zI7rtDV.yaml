@@ -9,6 +9,13 @@ system:
   aura:
     school: con
   cl: 9
+  creation:
+    cost:
+      unit: gp
+      value: 900
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item},
+      @UUID[Compendium.pf1.spells.Item.d6lfhyonb3ewpjt4]{secret chest}</p>
   description:
     value: >-
       <p>This appears to be a typical arrow container capable of holding about
@@ -22,10 +29,7 @@ system:
       the owner has filled it, the quiver can quickly produce any item she
       wishes that is within the quiver, as if from a regular quiver or scabbard.
       The <em>efficient quiver</em> weighs the same no matter what’s placed
-      inside it.</p><h3>Construction</h3><p><strong>Requirements</strong>
-      @UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item},
-      @UUID[Compendium.pf1.spells.Item.d6lfhyonb3ewpjt4]{secret chest};
-      <strong>Cost</strong> 900 gp</p>
+      inside it.</p>
   hp:
     base: 10
   price: 1800

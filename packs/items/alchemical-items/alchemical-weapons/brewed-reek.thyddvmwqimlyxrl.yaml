@@ -38,6 +38,8 @@ system:
       touch: true
   baseTypes:
     - Brewed Reek
+  creation:
+    dc: 25
   description:
     value: >-
       <p>Animal musk, spoiled meat, pungent plants, and any other foul-smelling
@@ -50,9 +52,7 @@ system:
       or be <em>nauseated</em> for 1 round. Creatures in the splash area must
       make a <em>Fortitude</em> save or be <em>sickened</em> for 1 round. A
       creature that drinks brewed reek does not get a saving throw and is
-      <em>sickened</em> for 2d6 rounds and <em>nauseated</em> for 1
-      round.</p><h3>Construction</h3><p><strong>Craft (alchemy)</strong> DC
-      25</p>
+      <em>sickened</em> for 2d6 rounds and <em>nauseated</em> for 1 round.</p>
   equipped: false
   hp:
     base: 10

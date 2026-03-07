@@ -69,6 +69,13 @@ system:
       target: skill.prf
       type: circumstance
   cl: 10
+  creation:
+    cost:
+      unit: gp
+      value: 24075
+    description: >-
+      <p>Craft Wondrous Item, divination, legend lore, scrying, creator must
+      have 10 ranks in the Perform (string instruments) skill</p>
   description:
     unidentified: >-
       <p>This elegant, long-necked samisen is crafted of cat skin stretched over
@@ -88,11 +95,7 @@ system:
       more days, the user needs to play for just 1 hour. As a masterwork
       samisen, the samisen of oracular vision provides a +2 circumstance bonus
       on all Perform checks using the instrument (including Perform checks to
-      use its
-      abilities).</p><h3>Construction</h3><p><strong>Requierments</strong> Craft
-      Wondrous Item, divination, legend lore, scrying, creator must have 10
-      ranks in the Perform (string instruments) skill; <strong>Cost</strong>
-      24,075 gp</p>
+      use its abilities).</p>
   equipmentSubtype: lightArmor
   masterwork: true
   price: 46575

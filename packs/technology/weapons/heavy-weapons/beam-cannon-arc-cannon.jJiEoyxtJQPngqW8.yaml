@@ -78,6 +78,14 @@ system:
         cost: '10'
   baseTypes:
     - Beam cannon (arc cannon)
+  creation:
+    cost:
+      unit: gp
+      value: 20000
+    dc: 31
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
+      Arms and Armor}, military lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Type</strong> two-handed ranged;
@@ -105,10 +113,7 @@ system:
       wearing medium or heavy metal armor, an arc cannon grants a +2
       circumstance bonus on attack rolls, and the save DC against its blast mode
       increases by 2. An arc cannon costs 40,000 gp and has a Craft DC of
-      31.</p><h3>Construction</h3><p><strong>Craft</strong> DC 31;
-      <strong>Cost</strong> 20,000
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
-      Technological Arms and Armor}, military lab</p>
+      31.</p>
   hands: 2
   hardness: 10
   hp:

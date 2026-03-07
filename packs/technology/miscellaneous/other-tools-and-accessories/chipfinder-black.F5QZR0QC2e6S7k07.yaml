@@ -21,6 +21,14 @@ system:
         units: ft
         value: '300'
       sort: 0
+  creation:
+    cost:
+      unit: gp
+      value: 1500
+    dc: 24
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
+      Item}, production lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
@@ -40,11 +48,7 @@ system:
       mile</td></tr> <tr><td>Green</td><td>5 miles</td></tr>
       <tr><td>Red</td><td>10 miles</td></tr><tr><td>Blue</td><td>50
       miles</td></tr> <tr><td>Orange</td><td>100 miles</td></tr>
-      <tr><td>Prismatic</td><td>500
-      miles</td></tr></tbody></table><h3>Construction</h3><p><strong>Craft</strong>
-      DC 24; <strong>Cost</strong> 1,500 gp
-      </p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
-      Technological Item}, production lab</p>
+      <tr><td>Prismatic</td><td>500 miles</td></tr></tbody></table>
   hp:
     base: 10
   price: 3000

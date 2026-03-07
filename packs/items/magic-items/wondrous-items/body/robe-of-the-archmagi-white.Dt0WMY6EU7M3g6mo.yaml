@@ -30,6 +30,13 @@ system:
     HakPMxslaiwohm3z:
       target: cl
       text: +[[2]] enhancement bonus made to overcome spell resistance
+  creation:
+    cost:
+      unit: gp
+      value: 37500
+    description: >-
+      <p>Craft Wondrous Item, antimagic field, mage armor or shield of faith,
+      creator must be of same alignment as robe</p>
   description:
     value: >-
       <p>This normal-appearing garment is attuned to one of three types of
@@ -48,10 +55,7 @@ system:
       either a white or black robe, gains two permanent negative levels. These
       negative levels remain as long as the garment is worn and cannot be
       overcome in any way (including through restoration spells). Negative
-      levels are immediately removed if the robe is removed from the
-      wearer.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
-      Wondrous Item, antimagic field, mage armor or shield of faith, creator
-      must be of same alignment as robe; <strong>Cost</strong> 37,500 gp</p>
+      levels are immediately removed if the robe is removed from the wearer.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

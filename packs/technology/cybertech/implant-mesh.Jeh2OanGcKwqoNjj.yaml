@@ -6,6 +6,14 @@ folder: F4gjjlRdF1zLmV9R
 img: icons/commodities/tech/metal-blue.webp
 name: Implant Mesh
 system:
+  creation:
+    cost:
+      unit: gp
+      value: 2500
+    dc: 34
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.0yDBOWqCLugDCUeW]{Craft Cybertech},
+      cybernetics l</p>
   description:
     value: >-
       <p>An implant mesh is a cybernetic augmentation that enhanced other
@@ -22,11 +30,7 @@ system:
       increase its implantation value by 2. For example, a mark II thoracic
       nanite chamber enhanced with an implant mesh could be implanted in a
       creature that already has cyberfiber muscles or dermal plating, but the
-      augmented thoracic nanite chamber's implantation value increases to
-      6.</p><h3>Construction</h3><p><strong>Craft</strong> DC 34;
-      <strong>Cost</strong> 2,500
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.0yDBOWqCLugDCUeW]{Craft
-      Cybertech}, cybernetics l</p>
+      augmented thoracic nanite chamber's implantation value increases to 6.</p>
   hp:
     base: 10
   implant: 2

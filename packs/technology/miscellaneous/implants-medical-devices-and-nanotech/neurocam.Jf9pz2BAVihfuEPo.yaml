@@ -24,6 +24,14 @@ system:
         harmless: true
         type: will
       sort: 0
+  creation:
+    cost:
+      unit: gp
+      value: 18000
+    dc: 28
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
+      Item}, cybernetics lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
@@ -52,10 +60,7 @@ system:
       be uploaded into a blank clone in a clonepod, as detailed on page 42.
       Additional processes to upload a stored personality into a robot or an AI
       core exist but are complex and often drive the stored personality
-      insane.</p><h3>Construction</h3><p><strong>Craft</strong> DC 28;
-      <strong>Cost</strong> 18,000
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
-      Technological Item}, cybernetics lab</p>
+      insane.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

@@ -34,6 +34,14 @@ system:
       sort: 0
   baseTypes:
     - Autograpnel
+  creation:
+    cost:
+      unit: gp
+      value: 2000
+    dc: 20
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
+      Arms and Armor}, military lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Type</strong> two-handed ranged;
@@ -64,10 +72,7 @@ system:
       no more than 100 pounds back to the user at a speed of 20 feet.</p><p>When
       attached to a solid object, the gun's retraction rate can be set to
       maintain a taut line while the gun is attached to a harness worn to aid
-      climbing checks.</p><h3>Construction</h3><p><strong>Craft</strong> DC 20;
-      <strong>Cost</strong> 2,000
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
-      Technological Arms and Armor}, military lab</p>
+      climbing checks.</p>
   hands: 2
   hardness: 10
   hp:

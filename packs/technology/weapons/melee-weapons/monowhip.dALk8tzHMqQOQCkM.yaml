@@ -33,6 +33,14 @@ system:
       touch: true
   baseTypes:
     - Monowhip
+  creation:
+    cost:
+      unit: gp
+      value: 35000
+    dc: 32
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
+      Arms and Armor}, graviton lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Type</strong> light melee;
@@ -52,10 +60,7 @@ system:
       strength, as the monofilament slices with equal ease regardless of the
       force applied. Activating a monowhip is a move action; once activated, the
       whip consumes power incredibly quickly, at the rate of 1 charge per
-      round.</p><h3>Construction</h3><p><strong>Craft</strong> DC 32;
-      <strong>Cost</strong> 35,000
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
-      Technological Arms and Armor}, graviton lab</p>
+      round.</p>
   hardness: 10
   hp:
     base: 10

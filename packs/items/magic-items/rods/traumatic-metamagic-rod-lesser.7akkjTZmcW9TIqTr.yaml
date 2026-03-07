@@ -16,12 +16,15 @@ system:
       name: Use
       sort: 0
   cl: 17
+  creation:
+    cost:
+      unit: gp
+      value: 4500
+    description: <p>Craft Rod, Traumatic Spell</p>
   description:
     value: >-
       <p>The wielder of this rod can cast up to three spells per day that cause
-      nightmares as though using the Traumatic Spell
-      feat.</p><h3>Construction</h3><p><strong>Requirements</strong>Craft Rod,
-      Traumatic Spell; <strong>Cost</strong> 4,500 GP</p>
+      nightmares as though using the Traumatic Spell feat.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

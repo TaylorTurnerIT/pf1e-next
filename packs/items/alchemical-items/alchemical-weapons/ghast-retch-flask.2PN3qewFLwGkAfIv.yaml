@@ -36,6 +36,8 @@ system:
       touch: true
   baseTypes:
     - Ghast retch flask
+  creation:
+    dc: 20
   description:
     value: >-
       <p>Harvested and concentrated from the remains of slain ghasts, this
@@ -44,9 +46,7 @@ system:
       target is nauseated for 1 round and sickened for 3 rounds after that. A
       successful DC 12 Fortitude save prevents the nauseated condition, but not
       the sickened condition. Creatures within 5 feet of where the flask hits
-      are sickened for 1 round. This is a poison
-      effect.</p><h3>Construction</h3><p><strong>Craft (alchemy)</strong> DC
-      20</p>
+      are sickened for 1 round. This is a poison effect.</p>
   equipped: false
   hp:
     base: 10

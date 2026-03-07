@@ -23,6 +23,11 @@ system:
   aura:
     school: div
   cl: 9
+  creation:
+    cost:
+      unit: gp
+      value: 10000
+    description: <p>Craft Wondrous Item, call spirit*</p>
   description:
     value: >-
       <p>This rectangular wooden board displays an arch of alphabetical letters,
@@ -45,8 +50,7 @@ system:
       one word per round for as long as the user concentrates. Up to four
       creatures can use the board simultaneously, and the called spirit takes a
       penalty on its saving throw equal to the number of users beyond the
-      first.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
-      Wondrous Item, call spirit*; <strong>Cost</strong> 10,000 GP</p>
+      first.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

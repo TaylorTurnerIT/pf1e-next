@@ -15,6 +15,14 @@ system:
           type: action
       name: Use
       sort: 0
+  creation:
+    cost:
+      unit: gp
+      value: 5000
+    dc: 28
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
+      Item}, graviton lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
@@ -28,11 +36,7 @@ system:
       the falling damage by half, consuming 1 charge per die of falling damage.
       If the belt has insufficient charges to reduce the entire amount of
       damage, the damage is not reduced for the excess dice. Damage from landing
-      on hazardous objects such as spikes is not
-      reduced.</p><h3>Construction</h3><p><strong>Craft</strong> DC 28;
-      <strong>Cost</strong> 5,000
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
-      Technological Item}, graviton lab</p>
+      on hazardous objects such as spikes is not reduced.</p>
   hp:
     base: 10
   notes:

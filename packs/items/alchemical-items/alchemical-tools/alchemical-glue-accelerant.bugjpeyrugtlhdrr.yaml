@@ -43,6 +43,8 @@ system:
         value: Alchemical glue
       uses:
         cost: '20'
+  creation:
+    dc: 25
   description:
     value: >-
       <p>This tiny dropper contains a liquid that speeds up the cure time of
@@ -50,8 +52,7 @@ system:
       glue is tacky after 1 round and fully cured in 1 minute. The dropper
       contains 20 doses; each dose is sufficient to cure one small application
       of alchemical glue. The entire dropper must be used to cure a full square
-      foot of glue.</p><h3>Construction</h3><p><strong>Craft (Alchemy)</strong>
-      DC 25</p>
+      foot of glue.</p>
   equipped: false
   hp:
     base: 10

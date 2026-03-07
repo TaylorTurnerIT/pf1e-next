@@ -35,6 +35,14 @@ system:
       sort: 0
   baseTypes:
     - Chainsaw
+  creation:
+    cost:
+      unit: gp
+      value: 1350
+    dc: 20
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
+      Arms and Armor}, military lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Type</strong> two-handed melee;
@@ -57,10 +65,7 @@ system:
       chainsaw's blade is loud and distracting (but not deafening), causing
       anyone carrying an activated chainsaw to take a -10 penalty on Stealth
       checks. An activated chainsaw grants a proficient user a +2 morale bonus
-      on Intimidate checks.</p><h3>Construction</h3><p><strong>Craft</strong> DC
-      20; <strong>Cost</strong> 1,350
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
-      Technological Arms and Armor}, military lab</p>
+      on Intimidate checks.</p>
   hands: 2
   hardness: 10
   held: 2h

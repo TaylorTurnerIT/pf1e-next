@@ -19,6 +19,14 @@ system:
     acp: 2
     dex: 4
     value: 4
+  creation:
+    cost:
+      unit: gp
+      value: 1400
+    dc: 28
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
+      Arms and Armor}, military lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Type</strong> Light; <strong>Armor
@@ -37,10 +45,7 @@ system:
       collapsed back to breastplate form with a move action, and automatically
       retracts when it loses power. In either form, smart armor provides DR 2/-
       due to its adamantine construction. Smart armor is considered masterwork
-      armor.</p><h3>Construction</h3><p><strong>Craft</strong> DC 28;
-      <strong>Cost</strong> 1,400
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft
-      Technological Arms and Armor}, military lab</p>
+      armor.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

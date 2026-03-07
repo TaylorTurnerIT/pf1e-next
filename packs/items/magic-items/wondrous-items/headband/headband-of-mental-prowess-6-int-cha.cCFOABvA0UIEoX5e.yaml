@@ -26,6 +26,14 @@ system:
       target: int
       type: enh
   cl: 12
+  creation:
+    cost:
+      unit: gp
+      value: 45000
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item},
+      @UUID[Compendium.pf1.spells.Item.d4oubr5bdoo8w1ev]{eagle's splendor},
+      @UUID[Compendium.pf1.spells.743anqr1ahefv8zd]{fox's cunning}</p>
   description:
     unidentified: >-
       <p>This simple copper headband has a small yellow gem set so that when it
@@ -43,11 +51,7 @@ system:
       cannot be changed. If the headband grants a bonus to Intelligence, it also
       grants skill ranks as a
       @UUID[Compendium.pf1.items.lrKImXw2wiv8DCD1]{headband of vast
-      intelligence}.</p><h3>Construction</h3><p><strong>Requirements</strong>
-      @UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item},
-      @UUID[Compendium.pf1.spells.Item.d4oubr5bdoo8w1ev]{eagle's splendor},
-      @UUID[Compendium.pf1.spells.743anqr1ahefv8zd]{fox's cunning};
-      <strong>Cost</strong> 45,000 gp</p>
+      intelligence}.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

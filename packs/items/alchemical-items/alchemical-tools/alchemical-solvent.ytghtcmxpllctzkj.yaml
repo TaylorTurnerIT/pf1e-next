@@ -21,6 +21,8 @@ system:
         type: rect
       name: Use
       sort: 0
+  creation:
+    dc: 20
   description:
     value: >-
       <p>This bubbling purple gel eats through adhesives. Each vial can cover a
@@ -28,8 +30,7 @@ system:
       sap, or glue) in a single round but takes 1d4+1 rounds to deal with more
       powerful adhesives (alchemical glue, tanglefoot bags, spider webbing, and
       so on). It has no affect on fully magical adhesives, such as sovereign
-      glue.</p><h3>Construction</h3><p><strong>Craft (Alchemy)</strong> DC
-      20</p>
+      glue.</p>
   equipped: false
   hp:
     base: 10

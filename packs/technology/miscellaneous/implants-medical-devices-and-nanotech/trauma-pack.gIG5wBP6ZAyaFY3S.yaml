@@ -16,6 +16,14 @@ system:
           type: action
       name: Use
       sort: 0
+  creation:
+    cost:
+      unit: gp
+      value: 750
+    dc: 20
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
+      Item}, medical lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
@@ -27,10 +35,7 @@ system:
       15 Heal check as a standard action. If he succeeds, the pack provides
       1d8+1 points of healing. For every 5 points by which the Heal check's
       result exceeds the DC, it provides an additional 1d8+1 points of
-      healing.</p><h3>Construction</h3><p><strong>Craft</strong> DC 20;
-      <strong>Cost</strong> 750
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
-      Technological Item}, medical lab</p>
+      healing.</p>
   hp:
     base: 10
   price: 1500

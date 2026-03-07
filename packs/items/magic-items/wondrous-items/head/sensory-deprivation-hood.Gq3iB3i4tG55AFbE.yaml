@@ -9,6 +9,11 @@ system:
   aura:
     school: div
   cl: 10
+  creation:
+    cost:
+      unit: gp
+      value: 13750
+    description: <p>Craft Wondrous Item, contact other plane</p>
   description:
     instructions: >-
       <p>When equipped, turn on the Blind and Deaf conditions. If one of the
@@ -47,8 +52,7 @@ system:
       hours</p></td><td><p>01-34</p></td><td><p>35-62</p></td><td><p>63-83</p></td><td><p>84-100</p></td></tr></tbody></table><p>Unlike
       with contact other plane, the wearer can attempt either an Intelligence
       check or a Charisma check to avoid the Intelligence and Charisma
-      decrease.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft
-      Wondrous Item, contact other plane; <strong>Cost</strong> 13,750 GP</p>
+      decrease.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10

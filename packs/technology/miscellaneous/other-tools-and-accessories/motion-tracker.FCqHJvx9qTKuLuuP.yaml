@@ -18,6 +18,14 @@ system:
         type: circle
       name: Use
       sort: 0
+  creation:
+    cost:
+      unit: gp
+      value: 5000
+    dc: 25
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
+      Item}, production lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
@@ -28,11 +36,7 @@ system:
       in a 30-foot radius, but must be deployed in a sweeping motion to
       function-this is a move action that consumes a charge. When used, the
       device grants a +10 circumstance bonus on Perception checks against moving
-      objects within 30 feet that are size Tiny or
-      larger.</p><h3>Construction</h3><p><strong>Craft</strong> DC 25;
-      <strong>Cost</strong> 5,000
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
-      Technological Item}, production lab</p>
+      objects within 30 feet that are size Tiny or larger.</p>
   hp:
     base: 10
   price: 10000

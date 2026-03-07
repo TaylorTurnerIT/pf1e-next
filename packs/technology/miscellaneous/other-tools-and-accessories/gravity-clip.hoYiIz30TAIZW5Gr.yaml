@@ -18,6 +18,14 @@ system:
         value: '1'
       name: Use
       sort: 0
+  creation:
+    cost:
+      unit: gp
+      value: 1000
+    dc: 26
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
+      Item}, graviton lab</p>
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
@@ -29,11 +37,7 @@ system:
       against a target consumes a charge from a gravity clip and causes the
       damage from the hit to resolve as if the weapon were one size category
       larger than its actual size. This effect does not stack with similar
-      effects, such as those granted by the spell <em>lead
-      blades</em>.</p><h3>Construction</h3><p><strong>Craft</strong> DC 26;
-      <strong>Cost</strong> 1,000
-      gp</p><p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft
-      Technological Item}, graviton lab</p>
+      effects, such as those granted by the spell <em>lead blades</em>.</p>
   hp:
     base: 10
   price: 2000

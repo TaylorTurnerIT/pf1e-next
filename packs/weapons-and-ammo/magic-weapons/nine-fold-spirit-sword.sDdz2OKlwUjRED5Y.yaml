@@ -127,6 +127,13 @@ system:
   baseTypes:
     - Nine-Ring Broadsword
   cl: 9
+  creation:
+    cost:
+      unit: gp
+      value: 14400
+    description: >-
+      <p>Craft Magic Arms and Armor, dispel evil, disrupting weapon, plane
+      shift, summon monster I</p>
   description:
     unidentified: >-
       <p>This broad-bladed
@@ -150,10 +157,7 @@ system:
       creature must succeed at a DC 17 Will save or be utterly destroyed. Spell
       resistance does not apply against either the banishing or destruction
       effect. Each ring holds 1 charge; when a charge is expended, one ring
-      stops glowing. The sword recharges 1 charge per
-      week.</p><h3>Construction</h3><p><strong>Requirements</strong> Craft Magic
-      Arms and Armor, dispel evil, disrupting weapon, plane shift, summon
-      monster I; <strong>Cost</strong> 14,400 gp</p>
+      stops glowing. The sword recharges 1 charge per week.</p>
   enh: 1
   hardness: 10
   hp:

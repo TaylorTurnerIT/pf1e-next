@@ -26,6 +26,14 @@ system:
       target: wis
       type: enh
   cl: 12
+  creation:
+    cost:
+      unit: gp
+      value: 45000
+    description: >-
+      <p>@UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item},
+      @UUID[Compendium.pf1.spells.Item.d4oubr5bdoo8w1ev]{eagle's splendor},
+      @UUID[Compendium.pf1.spells.Item.b9ggsagifzk4fwut]{owl's wisdom}</p>
   description:
     unidentified: >-
       <p>This simple copper headband has a small yellow gem set so that when it
@@ -40,12 +48,7 @@ system:
       an enhancement bonus to two mental ability scores of +2, +4, or +6. Treat
       this as a temporary ability bonus for the first 24 hours the headband is
       worn.</p><p>These bonuses are chosen when the headband is created and
-      cannot be
-      changed.</p><h3>Construction</h3><p><strong>Requirements</strong>
-      @UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item},
-      @UUID[Compendium.pf1.spells.Item.d4oubr5bdoo8w1ev]{eagle's splendor},
-      @UUID[Compendium.pf1.spells.Item.b9ggsagifzk4fwut]{owl's wisdom};
-      <strong>Cost</strong> 45,000 gp</p>
+      cannot be changed.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10
