@@ -110,6 +110,7 @@
 
     > h3 {
       flex: 1 100%;
+      border-bottom: none;
 
       margin: 0;
       padding: 0;
