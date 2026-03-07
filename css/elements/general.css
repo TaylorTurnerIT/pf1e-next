@@ -11,9 +11,11 @@
 }
 
 /* Fix Foundry's <hr> in light theme */
-body.theme-light .pf1-v2,
-.pf1-v2.theme-light {
-  hr {
-    background: linear-gradient(90deg, transparent 0%, #a19588 50%, transparent 100%);
+@scope (.theme-light) to (.themed) {
+  .pf1-v2,
+  :scope.pf1-v2 {
+    hr {
+      background: linear-gradient(90deg, transparent 0%, #a19588 50%, transparent 100%);
+    }
   }
 }

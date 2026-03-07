@@ -117,18 +117,6 @@
       text-align: center;
       font-size: var(--font-size-16);
 
-      .theme-light & {
-        --valid-color: darkgreen;
-        --invalid-color: darkred;
-        --indeterminate-color: brown;
-      }
-
-      .theme-dark & {
-        --valid-color: mediumseagreen;
-        --invalid-color: crimson;
-        --indeterminate-color: darkorange;
-      }
-
       &.valid {
         color: var(--valid-color);
       }
@@ -167,25 +155,41 @@
   }
 }
 
-form.application.pf1-v2.sheet.content-source-editor {
-  .theme-dark &,
-  &.themed.theme-dark {
-    --pf1-source-text: var(--color-text-primary);
+@scope (.theme-dark) to (.themed) {
+  .pf1-v2,
+  :scope.pf1-v2 {
+    &.content-source-editor {
+      --pf1-source-text: var(--color-text-primary);
 
-    --pf1-source-border: var(--pf1-tan);
-    --pf1-source-border-inactive: var(--color-border-dark-4);
+      --pf1-source-border: var(--pf1-tan);
+      --pf1-source-border-inactive: var(--color-border-dark-4);
+
+      .validation {
+        --valid-color: mediumseagreen;
+        --invalid-color: crimson;
+        --indeterminate-color: darkorange;
+      }
+    }
   }
 }
 
-form.application.pf1-v2.sheet.content-source-editor {
-  .theme-light &,
-  &.themed.theme-light {
-    --pf1-source-nav-bg: var(--pf1-bg-dark-0);
-    --pf1-source-nav-active-bg: var(--pf1-bg-dark-1);
+@scope (.theme-light) to (.themed) {
+  .pf1-v2,
+  :scope.pf1-v2 {
+    &.content-source-editor {
+      --pf1-source-nav-bg: var(--pf1-bg-dark-0);
+      --pf1-source-nav-active-bg: var(--pf1-bg-dark-1);
 
-    --pf1-source-text: var(--color-text-primary);
+      --pf1-source-text: var(--color-text-primary);
 
-    --pf1-source-border: var(--pf1-tan);
-    --pf1-source-border-inactive: var(--color-border-light-secondary);
+      --pf1-source-border: var(--pf1-tan);
+      --pf1-source-border-inactive: var(--color-border-light-secondary);
+
+      .validation {
+        --valid-color: darkgreen;
+        --invalid-color: darkred;
+        --indeterminate-color: brown;
+      }
+    }
   }
 }

@@ -39,26 +39,26 @@ a.pf1-enriched {
       color: var(--color-text-dark-5);
     }
   }
+}
 
-  .theme-dark & {
-    &.pf1-link {
-      --pf1-button-bg: #ddd;
-      --pf1-button-broken-bg: #ecc;
-      --pf1-button-outline: var(--color-border-light-tertiary, var(--color-border-light-secondary));
-      --pf1-button-text: inherit;
-    }
+@scope (.theme-dark) to (.themed) {
+  a.pf1-enriched.pf1-link {
+    --pf1-button-bg: #ddd;
+    --pf1-button-broken-bg: #ecc;
+    --pf1-button-outline: var(--color-border-light-tertiary, var(--color-border-light-secondary));
+    --pf1-button-text: inherit;
   }
+}
 
-  .theme-light & {
-    &.pf1-link {
-      --pf1-button-bg: #ddd;
-      --pf1-button-broken-bg: #ecc;
-      --pf1-button-outline: var(--color-border-light-tertiary, var(--color-border-light-secondary));
-      --pf1-button-text: inherit;
+@scope (.theme-light) to (.themed) {
+  a.pf1-enriched.pf1-link {
+    --pf1-button-bg: #ddd;
+    --pf1-button-broken-bg: #ecc;
+    --pf1-button-outline: var(--color-border-light-tertiary, var(--color-border-light-secondary));
+    --pf1-button-text: inherit;
 
-      &:hover {
-        --pf1-button-text: black; /* Without this it turns white against white on v13 */
-      }
+    &:hover {
+      --pf1-button-text: black; /* Without this it turns white against white on v13 */
     }
   }
 }

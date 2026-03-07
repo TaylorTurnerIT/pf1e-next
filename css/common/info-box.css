@@ -145,9 +145,11 @@
   }
 }
 
-body.theme-dark .pf1-v2,
-.pf1-v2.theme-dark {
-  .info-box > h5 {
-    background-color: var(--color-dark-2);
+@scope (.theme-dark) to (.themed) {
+  .pf1-v2,
+  :scope.pf1-v2 {
+    .info-box > h5 {
+      background-color: var(--color-dark-2);
+    }
   }
 }

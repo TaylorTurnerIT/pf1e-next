@@ -1,44 +1,46 @@
-body.theme-light .pf1-v2,
-.pf1-v2.theme-light {
-  /** Border **/
-  --pf1-v2-border-input: rgba(0, 0, 0, 0.25);
-  --pf1-v2-border-muted: var(--pf1-v2-border-input);
+@scope (.theme-light) to (.themed) {
+  .pf1-v2,
+  :scope.pf1-v2 {
+    /** Border **/
+    --pf1-v2-border-input: rgba(0, 0, 0, 0.25);
+    --pf1-v2-border-muted: var(--pf1-v2-border-input);
 
-  --pf1-v2-border-error: rgba(105, 0, 8, 0.8);
+    --pf1-v2-border-error: rgba(105, 0, 8, 0.8);
 
-  /** Text **/
-  --pf1-v2-text-success: #26b231;
-  --pf1-v2-text-warning: #ac5c00;
-  --pf1-v2-text-warning-shadow: 0 0 0.3px orangered;
+    /** Text **/
+    --pf1-v2-text-success: #26b231;
+    --pf1-v2-text-warning: #ac5c00;
+    --pf1-v2-text-warning-shadow: 0 0 0.3px orangered;
 
-  /** Form **/
-  --range-track-color: var(--pf1-v2-border-input);
+    /** Form **/
+    --range-track-color: var(--pf1-v2-border-input);
 
-  /** Background **/
-  input,
-  select,
-  textarea {
-    --input-border-color: var(--pf1-border-color);
-    --input-background-color: rgba(0, 0, 0, 0.05);
-    --input-background-color-alt: rgba(0, 0, 0, 0.07);
-  }
+    /** Background **/
+    input,
+    select,
+    textarea {
+      --input-border-color: var(--pf1-border-color);
+      --input-background-color: rgba(0, 0, 0, 0.05);
+      --input-background-color-alt: rgba(0, 0, 0, 0.07);
+    }
 
-  --pf1-v2-background-fade-10: rgba(0, 0, 0, 0.1);
-  --pf1-v2-background-fade-15: rgba(0, 0, 0, 0.15);
-  --pf1-v2-background-fade-20: rgba(0, 0, 0, 0.2);
+    --pf1-v2-background-fade-10: rgba(0, 0, 0, 0.1);
+    --pf1-v2-background-fade-15: rgba(0, 0, 0, 0.15);
+    --pf1-v2-background-fade-20: rgba(0, 0, 0, 0.2);
 
-  /** App **/
-  &.application {
-    --pf1-default-button-outline: 1px solid brown;
+    /** App **/
+    &.application {
+      --pf1-default-button-outline: 1px solid brown;
 
-    /* Style fake buttons the same as they are for Foundry */
-    .button {
-      --button-background-color: rgba(0 0 0 / 10%);
-      --button-border-color: var(--color-dark-5);
-      --button-text-color: var(--color-dark-1);
-      --button-focus-outline-color: var(--color-warm-2);
-      --button-hover-background-color: var(--color-warm-2);
-      --button-hover-text-color: var(--color-light-1);
+      /* Style fake buttons the same as they are for Foundry */
+      .button {
+        --button-background-color: rgba(0 0 0 / 10%);
+        --button-border-color: var(--color-dark-5);
+        --button-text-color: var(--color-dark-1);
+        --button-focus-outline-color: var(--color-warm-2);
+        --button-hover-background-color: var(--color-warm-2);
+        --button-hover-text-color: var(--color-light-1);
+      }
     }
   }
 }

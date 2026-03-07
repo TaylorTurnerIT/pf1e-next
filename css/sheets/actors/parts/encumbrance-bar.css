@@ -55,15 +55,17 @@
   }
 }
 
-body.theme-dark .pf1-v2,
-.pf1-v2.theme-dark {
-  &.sheet.actor .window-content .tab.inventory {
-    footer .encumbrance {
-      --pf1-encumbrance-bg: transparent;
-      --pf1-encumbrance-bar: seagreen;
-      --pf1-encumbrance-label: var(--color-text-emphatic);
-      --pf1-encumbrance-over-bg: maroon;
-      --pf1-encumbrance-over-border: crimson;
+@scope (.theme-dark) to (.themed) {
+  .pf1-v2,
+  :scope.pf1-v2 {
+    &.sheet.actor .window-content .tab.inventory {
+      footer .encumbrance {
+        --pf1-encumbrance-bg: transparent;
+        --pf1-encumbrance-bar: seagreen;
+        --pf1-encumbrance-label: var(--color-text-emphatic);
+        --pf1-encumbrance-over-bg: maroon;
+        --pf1-encumbrance-over-border: crimson;
+      }
     }
   }
 }

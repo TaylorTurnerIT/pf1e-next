@@ -84,11 +84,15 @@
   }
 }
 
-body.theme-dark .pf1-v2.sheet.actor,
-.pf1-v2.sheet.actor.theme-dark {
-  .tab.settings {
-    .links > div h3 {
-      background-color: var(--color-cool-4);
+@scope (.theme-dark) to (.themed) {
+  .pf1-v2,
+  :scope.pf1-v2 {
+    &.sheet.actor {
+      .tab.settings {
+        .links > div h3 {
+          background-color: var(--color-cool-4);
+        }
+      }
     }
   }
 }

@@ -1,22 +1,8 @@
-.application.pf1-v2.migration-issues {
+.pf1-v2.migration-issues {
   min-height: 300px;
   max-height: 560px;
 
   min-width: 480px;
-
-  .theme-light & {
-    --list-alt-background: rgba(0, 0, 0, 0.1);
-    --list-header-background: #a99f91;
-    --list-header-border: 2px solid brown;
-    --list-header-text: var(--color-text-primary);
-  }
-
-  .theme-dark & {
-    --list-alt-background: rgba(255, 255, 255, 0.05);
-    --list-header-background: black;
-    --list-header-border: 2px solid brown;
-    --list-header-text: var(--color-text-primary);
-  }
 
   .window-content {
     & > section {
@@ -90,6 +76,30 @@
           user-select: all;
         }
       }
+    }
+  }
+}
+
+@scope (.theme-light) to (.themed) {
+  .pf1-v2,
+  :scope.pf1-v2 {
+    &.migration-issues {
+      --list-alt-background: rgba(0, 0, 0, 0.1);
+      --list-header-background: #a99f91;
+      --list-header-border: 2px solid brown;
+      --list-header-text: var(--color-text-primary);
+    }
+  }
+}
+
+@scope (.theme-dark) to (.themed) {
+  .pf1-v2,
+  :scope.pf1-v2 {
+    &.migration-issues {
+      --list-alt-background: rgba(255, 255, 255, 0.05);
+      --list-header-background: black;
+      --list-header-border: 2px solid brown;
+      --list-header-text: var(--color-text-primary);
     }
   }
 }

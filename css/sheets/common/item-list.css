@@ -444,23 +444,17 @@
   }
 }
 
-body.theme-light .pf1-v2,
-.pf1-v2.theme-light {
-  .window-content {
-    .item-list-header {
-      /*var(--table-header-bg-color); */
-    }
-  }
-}
-body.theme-dark .pf1-v2,
-.pf1-v2.theme-dark {
-  .window-content {
-    .item-list-header {
-      --table-header-border-color: #666;
-    }
+@scope (.theme-dark) to (.themed) {
+  .pf1-v2,
+  :scope.pf1-v2 {
+    &.application .window-content {
+      .item-list-header {
+        --table-header-border-color: #666;
+      }
 
-    .item-list .item {
-      border-color: transparent;
+      .item-list .item {
+        border-color: transparent;
+      }
     }
   }
 }

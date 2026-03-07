@@ -62,9 +62,13 @@
   }
 }
 
-body.theme-light .pf1-v2.application:not(.themed),
-.pf1-v2.application.theme-light {
-  .window-content .currency {
-    --input-border-color: red;
+@scope (.theme-light) to (.themed) {
+  .pf1-v2,
+  :scope.pf1-v2 {
+    &.application .window-content {
+      .currency {
+        --input-border-color: red;
+      }
+    }
   }
 }

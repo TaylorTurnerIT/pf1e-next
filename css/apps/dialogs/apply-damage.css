@@ -1,4 +1,4 @@
-form.application.pf1-v2.apply-damage {
+.pf1-v2.apply-damage {
   min-width: 300px;
 
   .window-content {
@@ -266,57 +266,55 @@ form.application.pf1-v2.apply-damage {
   }
 }
 
-.theme-light {
-  form.application.pf1-v2.apply-damage {
-    .switch {
-      --pf1-switch-active-hover: goldenrod;
-      --pf1-switch-active-bg: gold;
-      --pf1-switch-inactive-hover: burlywood;
-      --pf1-switch-bg: var(--pf1-faint);
-      --pf1-switch-border: var(--color-border-light-tertiary);
-    }
+@scope (.theme-light) to (.themed) {
+  .pf1-v2,
+  :scope.pf1-v2 {
+    &.apply-damage {
+      --pf1-apply-damage-choice-bg: var(--pf1-bg-dark-05);
 
-    .total {
-      color: black;
-      text-shadow: 0 0 1px orange; /* TODO: Unify styling */
-    }
+      .switch {
+        --pf1-switch-active-hover: goldenrod;
+        --pf1-switch-active-bg: gold;
+        --pf1-switch-inactive-hover: burlywood;
+        --pf1-switch-bg: var(--pf1-faint);
+        --pf1-switch-border: var(--color-border-light-tertiary);
+      }
 
-    /* HACK: Fixes to PF1 AppV2 styling */
-    .window-content {
-      .resistances {
-        h6 {
-          text-shadow: none;
+      .total {
+        color: black;
+        text-shadow: 0 0 1px orange; /* TODO: Unify styling */
+      }
+
+      /* HACK: Fixes to PF1 AppV2 styling */
+      .window-content {
+        .resistances {
+          h6 {
+            text-shadow: none;
+          }
         }
       }
     }
   }
 }
 
-.theme-dark {
-  form.application.pf1-v2.apply-damage {
-    .switch {
-      --pf1-switch-active-hover: goldenrod;
-      --pf1-switch-active-bg: #ffc637;
-      --pf1-switch-active-color: black;
-      --pf1-switch-inactive-hover: #52504d; /* TODO: Fix this */
-      --pf1-switch-bg: #32302d; /* TODO: Fix this */
-      --pf1-switch-border: var(--color-border-light-tertiary);
+@scope (.theme-dark) to (.themed) {
+  .pf1-v2,
+  :scope.pf1-v2 {
+    &.apply-damage {
+      --pf1-apply-damage-choice-bg: var(--color-cool-4);
+
+      .switch {
+        --pf1-switch-active-hover: goldenrod;
+        --pf1-switch-active-bg: #ffc637;
+        --pf1-switch-active-color: black;
+        --pf1-switch-inactive-hover: #52504d; /* TODO: Fix this */
+        --pf1-switch-bg: #32302d; /* TODO: Fix this */
+        --pf1-switch-border: var(--color-border-light-tertiary);
+      }
+
+      .total {
+        color: gold;
+      }
     }
-
-    .total {
-      color: gold;
-    }
-  }
-}
-
-.theme-light {
-  form.application.pf1-v2.apply-damage {
-    --pf1-apply-damage-choice-bg: var(--pf1-bg-dark-05);
-  }
-}
-
-.theme-dark {
-  form.application.pf1-v2.apply-damage {
-    --pf1-apply-damage-choice-bg: var(--color-cool-4);
   }
 }

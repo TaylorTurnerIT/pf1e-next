@@ -134,18 +134,28 @@
   }
 }
 
-.theme-light .application.pf1-v2.migration {
-  --pf1-migration-success: darkgreen;
-  --pf1-migration-success-partial: orangered;
-  --pf1-migration-failure: darkred;
-  --pf1-status-weight: bold;
-  --pf1-migration-warning-bg: rgba(255, 166, 0, 0.2);
+@scope (.theme-light) to (.themed) {
+  .pf1-v2,
+  :scope.pf1-v2 {
+    &.migration {
+      --pf1-migration-success: darkgreen;
+      --pf1-migration-success-partial: orangered;
+      --pf1-migration-failure: darkred;
+      --pf1-status-weight: bold;
+      --pf1-migration-warning-bg: rgba(255, 166, 0, 0.2);
+    }
+  }
 }
 
-.theme-dark .application.pf1-v2.migration {
-  --pf1-migration-success: lawngreen;
-  --pf1-migration-success-partial: darkorange;
-  --pf1-migration-failure: red;
-  --pf1-status-weight: normal;
-  --pf1-migration-warning-bg: rgba(255, 196, 0, 0.25);
+@scope (.theme-dark) to (.themed) {
+  .pf1-v2,
+  :scope.pf1-v2 {
+    &.migration {
+      --pf1-migration-success: lawngreen;
+      --pf1-migration-success-partial: darkorange;
+      --pf1-migration-failure: red;
+      --pf1-status-weight: normal;
+      --pf1-migration-warning-bg: rgba(255, 196, 0, 0.25);
+    }
+  }
 }

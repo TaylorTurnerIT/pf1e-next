@@ -82,12 +82,7 @@
 
           &.no-ammo-selected {
             > i {
-              .theme-light & {
-                color: darkred;
-              }
-              .theme-dark & {
-                color: crimson;
-              }
+              color: var(--pf1-text-error);
             }
           }
         }
@@ -146,12 +141,8 @@
       top: anchor(bottom);
       left: min(anchor(left), calc(100vw - var(--width, 200px)));
 
-      .theme-light & {
-        background: var(--pf1-sheet-background);
-      }
-      .theme-dark & {
-        background: var(--background);
-      }
+      background: var(--pf1-sheet-background);
+      color: var(--color-text-primary);
 
       background-size: cover;
       background-position: center;
@@ -181,12 +172,7 @@
         align-items: center;
 
         &.default {
-          .theme-light & {
-            color: royalblue;
-          }
-          .theme-dark & {
-            color: skyblue;
-          }
+          color: var(--pf1-text-default);
         }
 
         &.current {
@@ -291,6 +277,26 @@
       a {
         text-decoration: none;
       }
+    }
+  }
+}
+
+@scope (.theme-light) to (.themed) {
+  .pf1-v2,
+  :scope.pf1-v2 {
+    --pf1-text-error: darkred;
+    --pf1-text-default: royalblue;
+  }
+}
+
+@scope (.theme-dark) to (.themed) {
+  .pf1-v2,
+  :scope.pf1-v2 {
+    --pf1-text-error: crimson;
+    --pf1-text-default: skyblue;
+
+    .ammo-list {
+      --pf1-sheet-background: var(--background);
     }
   }
 }

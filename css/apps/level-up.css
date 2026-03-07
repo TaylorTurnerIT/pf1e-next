@@ -2,7 +2,7 @@
 /* Level Up Dialog
 /* ----------------------------------------- */
 
-form.application.pf1-v2.level-up {
+.pf1-v2.level-up {
   &:not(.minimized, .minimizing) {
     min-width: 820px;
   }
@@ -368,32 +368,42 @@ form.application.pf1-v2.level-up {
       }
     }
   }
+}
 
-  .theme-light & {
-    --selected-border: #7a7971;
-    --selected-hover-border: gray;
-    --selected-background: rgba(155, 155, 155, 0.2);
-    --selected-hover-background: rgba(155, 155, 155, 0.1);
+@scope (.theme-light) to (.themed) {
+  .pf1-v2,
+  :scope.pf1-v2 {
+    &.level-up {
+      --selected-border: #7a7971;
+      --selected-hover-border: gray;
+      --selected-background: rgba(155, 155, 155, 0.2);
+      --selected-hover-background: rgba(155, 155, 155, 0.1);
 
-    --value-text: darkgreen;
-    --enhanced-text: steelblue;
+      --value-text: darkgreen;
+      --enhanced-text: steelblue;
 
-    --disabled-text: var(--pf1-beige);
+      --disabled-text: var(--pf1-beige);
 
-    --header-background: var(--pf1-bg-dark-1);
+      --header-background: var(--pf1-bg-dark-1);
+    }
   }
+}
 
-  .theme-dark & {
-    --selected-border: rosybrown;
-    --selected-hover-border: sandybrown;
-    --selected-background: rgba(55, 55, 55, 0.2);
-    --selected-hover-background: rgba(155, 155, 155, 0.1);
+@scope (.theme-dark) to (.themed) {
+  .pf1-v2,
+  :scope.pf1-v2 {
+    &.level-up {
+      --selected-border: rosybrown;
+      --selected-hover-border: sandybrown;
+      --selected-background: rgba(55, 55, 55, 0.2);
+      --selected-hover-background: rgba(155, 155, 155, 0.1);
 
-    --value-text: palegreen;
-    --enhanced-text: steelblue;
+      --value-text: palegreen;
+      --enhanced-text: steelblue;
 
-    --disabled-text: var(--pf1-beige);
+      --disabled-text: var(--pf1-beige);
 
-    --header-background: hsl(337, 100%, 9%);
+      --header-background: hsl(337, 100%, 9%);
+    }
   }
 }

@@ -17,8 +17,8 @@
   --font-h6: var(--pf1-header-font);
 }
 
-.chat-message.pf1 .message-content,
-.chat-message .message-content .pf1,
+.chat-message.pf1 :where(.message-content),
+.chat-message :where(.message-content) .pf1,
 .pf1-v2 :where(.window-content) {
   :is(h1, h2, h3, h4, h5, h6) {
     margin: 0.5rem 0 0.25rem;

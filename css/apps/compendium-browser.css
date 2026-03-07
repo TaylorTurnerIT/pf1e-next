@@ -412,39 +412,45 @@
   }
 }
 
-.theme-light {
-  form.application.pf1-v2.compendium-browser {
-    --pf1-compendium-item-border: #ccc;
-    --pf1-compendium-item-hover-bg: var(--pf1-bg-dark-0);
-    --pf1-compendium-filter-hover: var(--color-text-primary);
-    --pf1-compendium-filter-hover-shadow: 0 0 10px red;
+@scope (.theme-light) to (.themed) {
+  .pf1-v2,
+  :scope.pf1-v2 {
+    &.compendium-browser {
+      --pf1-compendium-item-border: #ccc;
+      --pf1-compendium-item-hover-bg: var(--pf1-bg-dark-0);
+      --pf1-compendium-filter-hover: var(--color-text-primary);
+      --pf1-compendium-filter-hover-shadow: 0 0 10px red;
 
-    --pf1-compendium-filter-hover-bg: var(--pf1-bg-dark-0);
-    --pf1-compendium-filter-hover-outline: 1px solid rgb(151, 129, 0);
+      --pf1-compendium-filter-hover-bg: var(--pf1-bg-dark-0);
+      --pf1-compendium-filter-hover-outline: 1px solid rgb(151, 129, 0);
 
-    h3 {
-      color: var(--color-dark-3);
+      h3 {
+        color: var(--color-dark-3);
+      }
+
+      --filter-border: var(--color-border-dark-5, #555);
     }
-
-    --filter-border: var(--color-border-dark-5, #555);
   }
 }
 
-.theme-dark {
-  form.application.pf1-v2.compendium-browser {
-    --pf1-compendium-item-border: #333;
-    --pf1-compendium-filter-hover: gold;
-    --pf1-compendium-filter-hover-shadow: 0 0 10px yellow;
+@scope (.theme-dark) to (.themed) {
+  .pf1-v2,
+  :scope.pf1-v2 {
+    &.compendium-browser {
+      --pf1-compendium-item-border: #333;
+      --pf1-compendium-filter-hover: gold;
+      --pf1-compendium-filter-hover-shadow: 0 0 10px yellow;
 
-    --pf1-compendium-item-hover-bg: rgba(255, 160, 0, 0.2);
+      --pf1-compendium-item-hover-bg: rgba(255, 160, 0, 0.2);
 
-    --pf1-compendium-filter-hover-bg: rgba(155, 110, 0, 0.2);
-    --pf1-compendium-filter-hover-outline: 1px solid rgb(151, 129, 0);
+      --pf1-compendium-filter-hover-bg: rgba(155, 110, 0, 0.2);
+      --pf1-compendium-filter-hover-outline: 1px solid rgb(151, 129, 0);
 
-    h3 {
-      color: var(--pf1-text-link);
+      h3 {
+        color: var(--pf1-text-link);
+      }
+
+      --filter-border: var(--color-border-dark-5, #555);
     }
-
-    --filter-border: var(--color-border-dark-5, #555);
   }
 }

@@ -1,41 +1,43 @@
-body.theme-dark .pf1-v2,
-.pf1-v2.theme-dark {
-  /** Border **/
-  --pf1-v2-border-input: transparent;
-  --pf1-v2-border-muted: rgba(255, 255, 255, 0.1);
+@scope (.theme-dark) to (.themed) {
+  .pf1-v2,
+  :scope.pf1-v2 {
+    /** Border **/
+    --pf1-v2-border-input: transparent;
+    --pf1-v2-border-muted: rgba(255, 255, 255, 0.1);
 
-  --pf1-v2-border-error: rgba(105, 0, 8, 0.8);
+    --pf1-v2-border-error: rgba(105, 0, 8, 0.8);
 
-  --pf1-v2-text-success: #26b231;
-  --pf1-v2-text-warning: #ee9b3a;
+    --pf1-v2-text-success: #26b231;
+    --pf1-v2-text-warning: #ee9b3a;
 
-  /** Form **/
-  --range-track-color: var(--pf1-v2-background-fade-20);
+    /** Form **/
+    --range-track-color: var(--pf1-v2-background-fade-20);
 
-  /** Background **/
-  input,
-  select,
-  textarea {
-    --input-border-color: var(--color-dark-3);
-    --input-background-color: rgba(255, 255, 255, 0.05);
-    --input-background-color-alt: rgba(255, 255, 255, 0.07);
-  }
-  --pf1-v2-background-fade-10: rgba(255, 255, 255, 0.07);
-  --pf1-v2-background-fade-15: rgba(255, 255, 255, 0.1);
-  --pf1-v2-background-fade-20: rgba(255, 255, 255, 0.15);
+    /** Background **/
+    input,
+    select,
+    textarea {
+      --input-border-color: var(--color-dark-3);
+      --input-background-color: rgba(255, 255, 255, 0.05);
+      --input-background-color-alt: rgba(255, 255, 255, 0.07);
+    }
+    --pf1-v2-background-fade-10: rgba(255, 255, 255, 0.07);
+    --pf1-v2-background-fade-15: rgba(255, 255, 255, 0.1);
+    --pf1-v2-background-fade-20: rgba(255, 255, 255, 0.15);
 
-  /** App **/
-  --pf1-default-button-outline: 1px solid brown;
+    /** App **/
+    --pf1-default-button-outline: 1px solid brown;
 
-  .application.pf1-v2 {
-    .button {
-      --button-background-color: var(--color-cool-5-50);
-      --button-border-color: var(--color-light-5);
-      --button-text-color: var(--color-light-3);
-      --button-focus-outline-color: var(--color-warm-2);
-      --button-hover-background-color: var(--color-warm-2);
-      --button-hover-border-color: var(--color-light-3);
-      --button-hover-text-color: var(--color-light-1);
+    .application.pf1-v2 {
+      .button {
+        --button-background-color: var(--color-cool-5-50);
+        --button-border-color: var(--color-light-5);
+        --button-text-color: var(--color-light-3);
+        --button-focus-outline-color: var(--color-warm-2);
+        --button-hover-background-color: var(--color-warm-2);
+        --button-hover-border-color: var(--color-light-3);
+        --button-hover-text-color: var(--color-light-1);
+      }
     }
   }
 }

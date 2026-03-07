@@ -47,9 +47,13 @@
   }
 }
 
-body.theme-dark .pf1-v2.application,
-.pf1-v2.theme-dark.application {
-  --pf1-notify-value-bg: transparent;
-  --pf1-notify-bad-value-bg: rgba(255, 0, 0, 0.4);
-  --pf1-notify-label-bg: rgba(255, 255, 255, 0.1);
+@scope (.theme-dark) to (.themed) {
+  .pf1-v2,
+  :scope.pf1-v2 {
+    .window-content {
+      --pf1-notify-value-bg: transparent;
+      --pf1-notify-bad-value-bg: rgba(255, 0, 0, 0.4);
+      --pf1-notify-label-bg: rgba(255, 255, 255, 0.1);
+    }
+  }
 }

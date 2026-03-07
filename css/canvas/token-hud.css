@@ -45,25 +45,29 @@
   hr.pf1-buff-separator {
     grid-column: 1 / -1;
     margin: 2px;
+  }
+}
+
+@scope (.theme-dark) to (.themed) {
+  #token-hud {
+    .status-effects {
+      --pf1-effect-primary-outline: gold;
+      --pf1-effect-aux-outline: orangered;
+    }
 
     /* Fix Foundry's bad light-theme coloring. Not that much better, but it's actually visible like in dark theme */
-    .theme-light & {
+    hr.pf1-buff-separator {
       background-image: linear-gradient(90deg, transparent 0%, #887971 50%, transparent 100%);
     }
   }
 }
 
-.theme-dark {
-  #token-hud .status-effects {
-    --pf1-effect-primary-outline: gold;
-    --pf1-effect-aux-outline: orangered;
-  }
-}
-
-.theme-light {
-  #token-hud .status-effects {
-    /* Foundry uses invert filter here so we need inverse-ish colors here */
-    --pf1-effect-primary-outline: #00acd3;
-    --pf1-effect-aux-outline: #00909f;
+@scope (.theme-light) to (.themed) {
+  #token-hud {
+    .status-effects {
+      /* Foundry uses invert filter here so we need inverse-ish colors here */
+      --pf1-effect-primary-outline: #00acd3;
+      --pf1-effect-aux-outline: #00909f;
+    }
   }
 }

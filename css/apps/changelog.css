@@ -43,12 +43,7 @@
             padding: 0 0.2rem;
 
             &:hover {
-              .theme-light & {
-                background-color: rgba(0, 0, 0, 0.05);
-              }
-              .theme-dark & {
-                background-color: rgba(255, 255, 255, 0.1);
-              }
+              background-color: var(--pf1-choice-hover-bg);
             }
 
             &.active {
@@ -124,5 +119,19 @@
       padding-left: 1rem;
       grid-column-start: 2;
     }
+  }
+}
+
+@scope (.theme-light) to (.themed) {
+  .pf1-v2,
+  :scope.pf1-v2 {
+    --pf1-choice-hover-bg: var(--color-light-4);
+  }
+}
+
+@scope (.theme-dark) to (.themed) {
+  .pf1-v2,
+  :scope.pf1-v2 {
+    --pf1-choice-hover-bg: var(--color-dark-3);
   }
 }

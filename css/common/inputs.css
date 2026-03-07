@@ -122,45 +122,53 @@
   input.text-box {
     text-align: center;
   }
+}
 
-  body.theme-dark &,
-  .theme-dark & {
-    select {
-      option {
-        background: #333;
-      }
-    }
-
-    :is(
-      input[type="text"],
-      input[type="number"],
-      input[type="password"],
-      input[type="date"],
-      input[type="time"],
-      input[type="search"],
-      input[type="url"],
-      select,
-      textarea
-    ) {
-      &:is(:active, :focus) {
-        --input-border-color: var(--color-warm-1);
+@scope (.theme-dark) to (.themed) {
+  .pf1-v2,
+  :scope.pf1-v2 {
+    &.application .window-content {
+      select {
+        option {
+          background: #333;
+        }
       }
 
-      &:hover {
-        --input-box-shadow: 0 0 8px red;
-      }
+      :is(
+        input[type="text"],
+        input[type="number"],
+        input[type="password"],
+        input[type="date"],
+        input[type="time"],
+        input[type="search"],
+        input[type="url"],
+        select,
+        textarea
+      ) {
+        &:is(:active, :focus) {
+          --input-border-color: var(--color-warm-1);
+        }
 
-      &:disabled {
-        background-color: var(--input-background-color);
+        &:hover {
+          --input-box-shadow: 0 0 8px red;
+        }
+
+        &:disabled {
+          background-color: var(--input-background-color);
+        }
       }
     }
   }
+}
 
-  body.theme-light &,
-  .theme-light & {
-    input[type="checkbox"] {
-      &:disabled {
-        --checkbox-background-color: #ddd;
+@scope (.theme-light) to (.themed) {
+  .pf1-v2,
+  :scope.pf1-v2 {
+    &.application .window-content {
+      input[type="checkbox"] {
+        &:disabled {
+          --checkbox-background-color: #ddd;
+        }
       }
     }
   }

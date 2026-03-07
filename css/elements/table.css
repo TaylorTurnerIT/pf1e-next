@@ -50,11 +50,13 @@
   }
 }
 
-body.theme-dark .pf1-v2,
-.pf1-v2.theme-dark {
-  table {
-    th {
-      background-color: rgba(127, 127, 127, 0.2);
+@scope (.theme-dark) to (.themed) {
+  .pf1-v2,
+  :scope.pf1-v2 {
+    table {
+      th {
+        background-color: rgba(127, 127, 127, 0.2);
+      }
     }
   }
 }

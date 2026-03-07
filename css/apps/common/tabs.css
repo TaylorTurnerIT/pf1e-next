@@ -63,14 +63,16 @@
   }
 }
 
-body.theme-dark .pf1-v2.application,
-.pf1-v2.application.theme-dark {
-  .window-content {
-    nav.tabs {
-      background: transparent;
+@scope (.theme-dark) to (.themed) {
+  .pf1-v2,
+  :scope.pf1-v2 {
+    .window-content {
+      nav.tabs {
+        background: transparent;
 
-      a {
-        border: 1px solid var(--pf1-border-color);
+        a {
+          border: 1px solid var(--pf1-border-color);
+        }
       }
     }
   }

@@ -99,10 +99,14 @@
   }
 }
 
-body.theme-dark .pf1-v2.application,
-.pf1-v2.application.theme-dark {
-  .tab.buffs {
-    --pf1-svg-filter: contrast(0.8);
-    --pf1-svg-selected-bg: darkslategrey;
+@scope (.theme-dark) to (.themed) {
+  .pf1-v2,
+  :scope.pf1-v2 {
+    .window-content {
+      .tab.buffs {
+        --pf1-svg-filter: contrast(0.8);
+        --pf1-svg-selected-bg: darkslategrey;
+      }
+    }
   }
 }

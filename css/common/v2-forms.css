@@ -103,20 +103,28 @@
   }
 }
 
-body.theme-light .pf1-v2,
-.pf1-v2.theme-light {
-  --pf1-button-active-bg: #3d0900;
+@scope (.theme-light) to (.themed) {
+  .pf1-v2,
+  :scope.pf1-v2 {
+    &.application .window-content {
+      --pf1-button-active-bg: #3d0900;
 
-  .button {
-    --button-border-color: var(--color-light-6);
+      .button {
+        --button-border-color: var(--color-light-6);
+      }
+    }
   }
 }
 
-body.theme-dark .pf1-v2,
-.pf1-v2.theme-dark {
-  --pf1-button-active-bg: #3d0900;
+@scope (.theme-dark) to (.themed) {
+  .pf1-v2,
+  :scope.pf1-v2 {
+    &.application .window-content {
+      --pf1-button-active-bg: #3d0900;
 
-  .button {
-    --button-border-color: var(--color-light-6);
+      .button {
+        --button-border-color: var(--color-light-6);
+      }
+    }
   }
 }

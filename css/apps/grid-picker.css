@@ -1,4 +1,4 @@
-.application.widget.pf1-v2.grid-picker {
+.pf1-v2.grid-picker {
   z-index: calc(var(--z-index-tooltip) - 100);
 
   display: flex;
@@ -58,24 +58,37 @@
 
       transition: all 200ms;
 
-      &.selected {
-        .theme-light & {
-          background-color: rgba(135, 206, 250, 0.4); /* lightskyblue with added transparency */
-          &:hover {
-            background-color: steelblue;
-          }
-        }
-        .theme-dark & {
-          background-color: rgba(70, 130, 180, 0.3); /* steelblue with added transparency */
-          &:hover {
-            background-color: rgba(70, 130, 180, 0.7);
-          }
-        }
-      }
-
       &:hover {
         background-color: darkred;
         color: white;
+      }
+    }
+  }
+}
+
+@scope (.theme-light) to (.themed) {
+  .pf1-v2,
+  :scope.pf1-v2 {
+    &.pf1-v2.grid-picker {
+      .selection-grid .choice.selected {
+        background-color: rgba(135, 206, 250, 0.4); /* lightskyblue with added transparency */
+        &:hover {
+          background-color: steelblue;
+        }
+      }
+    }
+  }
+}
+
+@scope (.theme-dark) to (.themed) {
+  .pf1-v2,
+  :scope.pf1-v2 {
+    &.pf1-v2.grid-picker {
+      .selection-grid .choice.selected {
+        background-color: rgba(70, 130, 180, 0.3); /* steelblue with added transparency */
+        &:hover {
+          background-color: rgba(70, 130, 180, 0.7);
+        }
       }
     }
   }
