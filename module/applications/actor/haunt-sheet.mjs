@@ -142,12 +142,6 @@ export class HauntSheetPF extends ActorSheetPF {
     // The Actor and its Items
     context.actor = this.actor;
     context.token = this.token;
-    context.items = this.document.items
-      .map((item) => this._prepareItem(item))
-      .sort((a, b) => (a.sort || 0) - (b.sort || 0));
-
-    // Prepare owned items
-    this._prepareItems(context);
 
     // Prepare Templates
     const trait = context.system.templates;
@@ -231,6 +225,8 @@ export class HauntSheetPF extends ActorSheetPF {
    * @returns {void}
    */
   _prepareItems(context) {
+    super._prepareItems(context);
+
     const attacks = context.items.filter((i) => i.type === "attack");
 
     const attackSections = Object.values(pf1.config.sheetSections.combatlite)

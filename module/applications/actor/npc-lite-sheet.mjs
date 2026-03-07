@@ -77,12 +77,14 @@ export class NPCLiteSheetPF extends NPCSheetPF {
     return context;
   }
 
-  _prepareItems(data) {
+  _prepareItems(context) {
+    super._prepareItems(context);
+
     const attackSections = Object.values(pf1.config.sheetSections.combatlite)
       .map((data) => ({ ...data }))
       .sort((a, b) => a.sort - b.sort);
 
-    for (const i of data.items) {
+    for (const i of context.items) {
       const section = attackSections.find((section) => this._applySectionFilter(i, section));
       if (section) {
         section.items ??= [];
@@ -92,7 +94,7 @@ export class NPCLiteSheetPF extends NPCSheetPF {
       }
     }
 
-    data.attacks = attackSections;
+    context.attacks = attackSections;
   }
 
   /** @inheritDoc */

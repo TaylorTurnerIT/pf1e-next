@@ -399,10 +399,6 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     // The Actor and its Items
     context.token = this.token;
 
-    context.items = this.actor.items
-      .map((item) => this.constructor._prepareItem(item))
-      .sort((a, b) => (a.sort || 0) - (b.sort || 0));
-
     context.filters = this._filters;
 
     // Add inventory value
@@ -503,6 +499,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     if (defaultAction) {
       result.hasAttack = defaultAction.hasAttack;
       result.hasRange = defaultAction.hasRange;
+      result.hasDamage = defaultAction.hasDamage;
       if (result.hasRange) {
         result.range = { ...defaultAction.range };
         result.range.min = defaultAction.getRange({ type: "min", rollData });
@@ -3996,6 +3993,10 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * @param {object} context - Render context
    */
   _prepareItems(context) {
+    context.items = this.actor.items
+      .map((item) => this.constructor._prepareItem(item))
+      .sort((a, b) => (a.sort || 0) - (b.sort || 0));
+
     // Categorize items as inventory, spellbook, features, and classes
     const inventory = Object.values(pf1.config.sheetSections.inventory)
       .map((data) => foundry.utils.deepClone(data))

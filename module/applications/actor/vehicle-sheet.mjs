@@ -146,12 +146,6 @@ export class VehicleSheetPF extends ActorSheetPF {
     // The Actor and its Items
     context.actor = this.actor;
     context.token = this.token;
-    context.items = this.document.items
-      .map((item) => this._prepareItem(item))
-      .sort((a, b) => (a.sort || 0) - (b.sort || 0));
-
-    // Prepare owned items
-    this._prepareItems(context);
 
     this._getCargoCapacity(context);
 
@@ -494,6 +488,8 @@ export class VehicleSheetPF extends ActorSheetPF {
    * @override
    */
   _prepareItems(context) {
+    super._prepareItems(context);
+
     const attacks = context.items.filter((i) => i.type === "attack");
 
     const attackSections = Object.values(pf1.config.sheetSections.combatlite)
@@ -549,7 +545,7 @@ export class VehicleSheetPF extends ActorSheetPF {
     for (const category of context.inventory) {
       if (!category.items?.length) continue;
       for (const item of category.items) {
-        carriedWeight += item.weight.total;
+        carriedWeight += item.system.weight.total;
       }
     }
 
