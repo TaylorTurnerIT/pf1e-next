@@ -42,7 +42,7 @@
         <div class="item-action">
           {{#if showIdentified}}
           {{#if hasAction}}
-          <a class="item-control item-action action roll" data-action="useItem" data-tooltip="PF1.UseItem">
+          <a class="item-control item-action action roll {{#if @root.edit}}disabled{{/if}}" data-action="useItem" data-tooltip="PF1.UseItem">
             <i class="fa-solid fa-dice-d20" inert></i>
           </a>
           {{/if}}

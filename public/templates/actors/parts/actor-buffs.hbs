@@ -1,7 +1,7 @@
 {{!-- Buffs --}}
 <div class="conditions">
   {{#each conditions}}
-  <div class="condition{{#if active}} active{{/if}}{{#if immune}} immune{{/if}}" data-condition-id="{{id}}" data-action="toggleCondition">
+  <div class="condition{{#if active}} active{{/if}}{{#if immune}} immune{{/if}}" data-condition-id="{{id}}" {{#if @root.play}}data-action="toggleCondition"{{/if}}>
     <a class="checkbox" data-condition-id="{{id}}">
       <img src="{{img}}" width="32" height="32">
       <div class="details">
@@ -96,7 +96,7 @@
         <div class="item-detail item-actions">
           <div class="item-action">
             {{#if hasAction}}
-            <a class="item-control item-action action roll" data-action="useItem" data-tooltip="PF1.UseBuff">
+            <a class="item-control item-action action roll {{#if @root.edit}}disabled{{/if}}" data-action="useItem" data-tooltip="PF1.UseBuff">
               <i class="fa-solid fa-dice-d20" inert></i>
             </a>
             {{/if}}

@@ -177,3 +177,8 @@
     background: rgba(0, 0, 0, 0.95);
   }
 }
+
+/* Allow tooltips not flavored in system style to be centered; only here for sheet mode toggle support. */
+#tooltip.text-center {
+  text-align: center;
+}

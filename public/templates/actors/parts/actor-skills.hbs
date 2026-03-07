@@ -2,7 +2,7 @@
 <li class="skill draggable {{#if arbitrary}}arbitrary{{else}}{{#if untrained}}untrained{{/if}}{{/if}} {{#if subSkillId}}sub-skill{{/if}} {{#if compendiumEntry}}compendium{{/if}}" data-sub-skill="{{subSkillId}}" data-skill="{{skillId}}">
   <div class="skill-name" data-tooltip-extended="skill.{{key}}">
     {{#if arbitrary}}
-    <a class="control skill-create" data-action="createSubSkill" data-tooltip="PF1.AddSkill">
+    <a class="control skill-create {{#if @root.play}}disabled{{/if}}" {{#if @root.edit}}data-action="createSubSkill" data-tooltip="PF1.AddSkill"{{/if}}>
       <i class="fa-solid fa-plus fa-fw" inert></i>
     </a>
     {{/if}}
@@ -17,36 +17,43 @@
     {{/if}}
   </div>
 
-  <a class="action roll" data-action="rollSkill" data-tooltip="PF1.RollSkill" data-sub-skill="{{subSkillId}}" data-skill="{{skillId}}">
+  <a class="action roll {{#if @root.edit}}disabled{{/if}}" {{#if @root.play}}data-action="rollSkill"{{/if}} data-tooltip="PF1.RollSkill" data-sub-skill="{{subSkillId}}" data-skill="{{skillId}}">
     <i class="fa-solid fa-dice-d20 fa-fw" inert></i>
   </a>
 
   <span class="text-box skill-mod readonly" data-tooltip="PF1.SkillModTooltip">{{numberFormat mod decimals=0 sign=true}}</span>
 
   {{#unless arbitrary}}
-  <span class="text-box direct skill-rank allow-relative" name="system.skills.{{path}}.rank" data-min="0" data-step="1" data-dtype="Number" data-tooltip="PF1.SkillRankPlural">{{rank}}</span>
+  <span class="skill-rank {{#if @root.edit}}text-box direct allow-relative{{else}}disabled{{/if}}" name="system.skills.{{path}}.rank" data-min="0" data-step="1" data-dtype="Number" data-tooltip="PF1.SkillRankPlural">{{rank}}</span>
   <label class="checkbox skill-cs" data-tooltip="PF1.CSTooltip">
     <abbr>{{localize "PF1.CS"}}</abbr>
     <input type="checkbox" disabled {{checked cs}}>
   </label>
   <label class="checkbox skill-acp" data-tooltip="PF1.ACPLong">
     <abbr>{{localize "PF1.ACP"}}</abbr>
-    <input type="checkbox" class="lockable" name="system.skills.{{path}}.acp" {{disabled @root.skillsLocked}} {{checked acp}}>
+    <input type="checkbox" name="system.skills.{{path}}.acp" {{disabled @root.play}} {{checked acp}}>
   </label>
   <label class="checkbox skill-rt" data-tooltip="PF1.RTTooltip">
     <abbr>{{localize "PF1.RT"}}</abbr>
-    <input type="checkbox" class="lockable" name="system.skills.{{path}}.rt" {{disabled @root.skillsLocked}} {{checked rt}}>
+    <input type="checkbox" name="system.skills.{{path}}.rt" {{disabled @root.play}} {{checked rt}}>
   </label>
   <div class="skill-ability">
-    <select class="skill-ability lockable" name="system.skills.{{path}}.ability" {{disabled @root.skillsLocked}}>
+    <select class="skill-ability" name="system.skills.{{path}}.ability" {{disabled @root.play}}>
       {{selectOptions @root.config.abilitiesShort selected=ability blank=""}}
     </select>
   </div>
-  <div class="controls custom lockable{{#if @root.skillsLocked}} hide-contents{{/if}}">
-    <a class="control skill-edit" data-action="editSkill" data-tooltip="PF1.EditSkill"><i class="fa-solid fa-edit fa-fw" inert></i></a>
-    {{#if custom}}
-    <a class="control skill-delete" data-action="deleteSkill" data-tooltip="PF1.DeleteSkill"><i class="fa-solid fa-trash" inert></i></a>
-    {{/if}}
+  <div class="controls">
+    {{#if @root.edit}}
+      <a class="control skill-edit" data-action="editSkill" data-tooltip="PF1.EditSkill"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+      {{#if custom}}
+        <a class="control skill-delete" data-action="deleteSkill" data-tooltip="PF1.DeleteSkill"><i class="fa-solid fa-trash" inert></i></a>
+      {{/if}}
+      {{#if arbitrary}}
+        <a class="control skill-create {{#if @root.play}}disabled{{/if}}" {{#if @root.edit}}data-action="createSubSkill" data-tooltip="PF1.AddSkill"{{/if}}>
+          <i class="fa-solid fa-plus fa-fw" inert></i>
+        </a>
+      {{/if}}
+      {{/if}}
   </div>
   {{/unless}}
 </li>
@@ -62,6 +69,7 @@
   {{/each}}
 
   {{! Add new custom skill}}
+  {{#if @root.edit}}
   <div class="controls skills">
     {{#if owner}}
     <a class="control skill-create" data-action="createSkill">
@@ -70,4 +78,5 @@
     </a>
     {{/if}}
   </div>
+  {{/if}}
 </ul>

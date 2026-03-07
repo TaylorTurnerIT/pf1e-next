@@ -185,7 +185,7 @@
         border: unset; /* Undo general style */
 
         &.disabled {
-          color: var(--color-text-inactive);
+          color: var(--pf1-disabled-action);
         }
       }
     }

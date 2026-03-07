@@ -30,6 +30,11 @@
       filter: brightness(150%);
     }
 
+    &.disabled {
+      cursor: initial;
+      filter: grayscale(1);
+    }
+
     img {
       border: none;
       width: 48px;

@@ -2,7 +2,9 @@
   input[type="text"] {
     &:disabled,
     &[disabled] {
-      color: var(--color-text-subtle);
+      &:not(.live) {
+        color: var(--color-text-subtle);
+      }
     }
   }
 }
@@ -86,7 +88,9 @@
 
     &:disabled {
       border-color: transparent;
-      color: var(--color-text-subtle);
+      &:not(.live) {
+        color: var(--color-text-subtle);
+      }
     }
   }
 

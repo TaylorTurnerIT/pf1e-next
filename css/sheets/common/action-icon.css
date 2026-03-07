@@ -10,7 +10,7 @@
     transition: transform 0.5s;
   }
 
-  &:hover > i {
+  &:not(.disabled):hover > i {
     animation: pf1-dice-spin 1s cubic-bezier(0.6, -0.28, 0.735, 0.045) infinite;
     transform: scale(1.2);
   }

@@ -1,0 +1,30 @@
+.pf1-v2.sheet {
+  .window-header {
+    .pf1.toggle-mode {
+      color: white;
+
+      &.play {
+        .edit-mode {
+          display: none;
+        }
+      }
+      &.edit {
+        .play-mode {
+          display: none;
+        }
+      }
+
+      .mode-toggle {
+        pointer-events: initial;
+      }
+    }
+  }
+
+  &:is(.minimized, .minimizing, .maximized, .maximizing) {
+    .window-header {
+      .pf1.toggle-mode {
+        display: none;
+      }
+    }
+  }
+}

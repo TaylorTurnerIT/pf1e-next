@@ -108,7 +108,7 @@
     }
 
     li {
-      --input-height: 1.75em;
+      --input-height: 1.5;
       line-height: var(--input-height);
 
       input {
@@ -158,7 +158,7 @@
           display: inline-flex;
           font-size: var(--font-size-13);
           align-items: center;
-          gap: 0.3em;
+          gap: 0;
 
           h4,
           input[type="text"] {
@@ -195,6 +195,12 @@
           justify-self: center;
         }
 
+        .action.roll {
+          &.disabled {
+            color: var(--color-text-subtle);
+          }
+        }
+
         .skill-ability {
           &:disabled {
             color: var(--color-text-secondary);
@@ -203,15 +209,16 @@
         }
 
         .skill-mod {
-          line-height: 2;
+          line-height: 1.5;
           text-align: center;
           align-content: center;
+          align-self: center;
 
           font-weight: bold;
 
           cursor: initial;
 
-          border: 1px dotted #111;
+          border: 1px dotted var(--color-light-6);
         }
 
         &.arbitrary {
@@ -221,7 +228,11 @@
         }
 
         .skill-rank {
-          border-bottom: 1px solid var(--color-border);
+          text-align: center;
+
+          &:not(.disabled) {
+            border-bottom: 1px solid var(--color-border);
+          }
 
           &.placeholder {
             opacity: 0.6;
@@ -249,6 +260,16 @@
 
     .controls {
       align-items: center;
+    }
+  }
+}
+
+.pf1-v2.sheet.actor .tab.skills {
+  ul.skills-list {
+    li.skill {
+      .skill-mod {
+        border-color: var(--color-border);
+      }
     }
   }
 }

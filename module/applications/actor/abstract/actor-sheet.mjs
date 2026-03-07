@@ -40,14 +40,6 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   _hiddenElems = {};
 
   /**
-   * Whether the skills are currently locked.
-   *
-   * @internal
-   * @type {boolean}
-   */
-  _skillsLocked = true;
-
-  /**
    * IDs of expanded items.
    *
    * @internal
@@ -95,6 +87,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     },
     actions: {
       // Sheet
+      toggleMode: this._onToggleMode,
       toggleFilter: this._onToggleFilter,
       toggleItemSummary: { handler: this._onItemSummary, buttons: [0, 2] },
 
@@ -142,8 +135,6 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       createSubSkill: this._onCreateSubSkill,
       editSkill: this._onEditSkill,
       deleteSkill: this._onDeleteSkill,
-
-      toggleLock: this._onToggleSkillLock,
 
       // Conditions
       toggleCondition: { handler: this._onToggleCondition, buttons: [0, 2] },
@@ -259,7 +250,28 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       config = { ...config, tabs: [...config.tabs] };
     }
 
+    if (group === "primary") {
+      if (this.isPlay) {
+        // Remove settings tab in play mode
+        config.tabs.findSplice((t) => t.id === "settings");
+      }
+    }
+
     return config;
+  }
+
+  _configureRenderOptions(options) {
+    super._configureRenderOptions(options);
+
+    if (options.isFirstRender) {
+      this.#EDIT = options.editMode === true;
+      if (options.renderContext === "createActor") this.#EDIT = true;
+
+      // Assume edit mode with no classes
+      if (this.document.itemTypes.class.size === 0) this.#EDIT = true;
+    }
+
+    if (!this.isEditable) this.#EDIT = false;
   }
 
   /**
@@ -343,6 +355,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
     const context = {
       ...(await super._prepareContext(options)),
+      edit: this.isEdit,
+      play: this.isPlay,
       actor: this.actor,
       system: this.actor.system,
       source: this.actor._source.system,
@@ -2839,35 +2853,6 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   }
 
   /**
-   * Toggle skill lock.
-   *
-   * @private
-   * @this {ActorSheetPF}
-   * @param {PointerEvent} event
-   * @param {HTMLElement} target
-   */
-  static _onToggleSkillLock(event, target) {
-    event.preventDefault();
-
-    if (this._interactionBlock(event)) return;
-
-    this._skillsLocked = !this._skillsLocked;
-
-    target.classList.toggle("unlocked", !this._skillsLocked);
-
-    const tab = target.closest(".tab");
-    tab.classList.toggle("locked", this._skillsLocked);
-
-    for (const el of tab.querySelectorAll(".lockable")) {
-      if (["INPUT", "SELECT"].includes(el.tagName)) {
-        el.disabled = this._skillsLocked;
-      } else {
-        el.classList.toggle("hide-contents", this._skillsLocked);
-      }
-    }
-  }
-
-  /**
    * Handle opening a compendium browser
    *
    * @private
@@ -3338,6 +3323,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    */
   static _onUseItem(event, target) {
     event.preventDefault();
+
+    if (this.isEdit) return;
 
     const itemId = target.closest(".item[data-item-id]").dataset.itemId;
     /** @type {ItemPF} */
@@ -3907,6 +3894,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    */
   static _onUseGenericAttack(event, target) {
     event.preventDefault();
+
+    if (this.isEdit) return;
 
     const maneuver = target.dataset.type === "cmb";
     const ranged = target.dataset.range === "ranged";
@@ -4776,5 +4765,74 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     context.labels.sellValue = game.i18n.format("PF1.Containers.SellValue", {
       currencies: pf1.utils.currency.format({ [baseUnit]: cpSellValue }),
     });
+  }
+
+  #ELEMENTS = {
+    edit: null,
+  };
+
+  #EDIT = false;
+
+  get isEdit() {
+    return this.#EDIT === true;
+  }
+
+  get isPlay() {
+    return this.#EDIT === false;
+  }
+
+  /**
+   * @this {ActorSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static _onToggleMode(event, target) {
+    if (!this.isEditable) throw new Error("Can not toggle sheet mode when uneditable.");
+    event.preventDefault();
+
+    this.#EDIT = !this.#EDIT;
+
+    this.#ELEMENTS.edit.classList.toggle("play", !this.#EDIT);
+    this.#ELEMENTS.edit.classList.toggle("edit", this.#EDIT);
+
+    console.debug("PF1 | Sheet mode swapped to", this.#EDIT ? "Edit" : "Play");
+    this.render({ mode: this.#EDIT ? "edit" : "play" });
+  }
+
+  /**
+   * @override
+   * @hidden
+   */
+  async _renderFrame(options) {
+    const frame = await super._renderFrame(options);
+
+    this.#addModeToggle();
+
+    return frame;
+  }
+
+  /**
+   * Add Edit/Play Mode Toggle
+   */
+  #addModeToggle() {
+    // Add Mode Toggle
+    const editToggle = document.createElement("button");
+    editToggle.classList.add("pf1", "toggle-mode", this.isEdit ? "edit" : "play", "header-control");
+    editToggle.type = "button";
+    editToggle.innerHTML = `
+      <span data-mode="play" class="mode-toggle play-mode" data-tooltip="PF1.SheetModes.PlayHint" data-tooltip-class="text-center">
+        <i class="fa-solid fa-dice-d20" inert></i>
+        ${game.i18n.localize("PF1.SheetModes.Play")}
+      </span>
+      <span data-mode="edit" class="mode-toggle edit-mode" data-tooltip="PF1.SheetModes.EditHint" data-tooltip-class="text-center">
+        <i class="fa-solid fa-pen-to-square" inert></i>
+        ${game.i18n.localize("PF1.SheetModes.Edit")}
+      </span>
+    `;
+    editToggle.dataset.action = "toggleMode";
+
+    this.#ELEMENTS.edit = editToggle;
+
+    this.window.controls.before(editToggle);
   }
 }

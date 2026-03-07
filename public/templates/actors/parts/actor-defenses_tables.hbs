@@ -43,8 +43,8 @@
     {{! Saves }}
     <div class="info-box-joined saves">
       {{#each saves}}
-      <div class="info-box saving-throw save-{{@key}} draggable" data-action="rollSave" data-save="{{@key}}" data-tooltip-extended="save.{{@key}}">
-        <h5 class="rollable">{{label}}</h5>
+      <div class="info-box saving-throw save-{{@key}} draggable" {{#if @root.play}}data-action="rollSave"{{/if}} data-save="{{@key}}" data-tooltip-extended="save.{{@key}}">
+        <h5 class="{{#if @root.play}}rollable{{else}}disabled{{/if}}">{{label}}</h5>
         <span class="value">{{numberFormat total decimals=0 sign=true}}</span>
       </div>
       {{/each}}

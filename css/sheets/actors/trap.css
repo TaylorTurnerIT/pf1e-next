@@ -69,6 +69,12 @@
           gap: 2px;
         }
 
+        .perception-check {
+          &.disabled {
+            text-shadow: inherit;
+          }
+        }
+
         select {
           flex: 0 8em;
         }

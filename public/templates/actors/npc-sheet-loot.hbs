@@ -1,11 +1,11 @@
 <section>
   <header class="sheet-header flexrow">
-    <img class="profile" src="{{actor.img}}" data-edit="img" data-action="editImage">
+    <img class="profile" src="{{actor.img}}" {{#if @root.edit}}data-edit="img" data-action="editImage"{{/if}}>
 
     <div class="header-details flexcol">
       <div class="header-top flexrow">
         <h1 class="char-name">
-          <input name="name" type="text" value="{{actor.name}}" placeholder="{{localize "PF1.CharacterName"}}">
+          <input name="name" type="text" value="{{actor.name}}" placeholder="{{localize "PF1.CharacterName"}}" class="live" {{disabled @root.play}}>
         </h1>
       </div>
 
@@ -16,9 +16,10 @@
           <li>
             <label data-tooltip="PF1.HelpSellMultiplier">
               {{localize "PF1.HelpSellMultiplierN"}}
-              <input class="value sell-rate blended" placeholder="{{defaultSellMultiplier}}"
+              <input class="value sell-rate blended live" placeholder="{{defaultSellMultiplier}}"
                 type="number" name="flags.pf1.sellMultiplier"
-                value="{{sellMultiplier}}" min="0" step="0.01">
+                value="{{sellMultiplier}}" min="0" step="0.01"
+                {{disabled @root.play}}>
             </label>
           </li>
         </ul>

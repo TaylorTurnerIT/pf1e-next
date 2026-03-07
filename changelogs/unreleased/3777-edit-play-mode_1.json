@@ -1,0 +1,5 @@
+{
+  "message": "Actor sheets now has _Play/Edit Mode_ toggle in the header, blocking most edits in play mode and blocking play in edit mode. This replaced skills tab lock.",
+  "type": "Changelog",
+  "issue": "3777"
+}

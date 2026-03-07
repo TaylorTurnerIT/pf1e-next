@@ -1,17 +1,14 @@
 {{!-- Skill Rank Info --}}
 <header class="flexcol skill-ranks">
+  {{#if @root.edit}}
   <div class="skill-config">
     {{! Arbitrary Bonus SKill Ranks}}
     <label class="skill-rank-formula">
       {{localize "PF1.SkillBonusRankFormula"}}
       <input class="formula" type="text" name="system.details.bonusSkillRankFormula" value="{{system.details.bonusSkillRankFormula}}" placeholder="{{localize "PF1.Formula"}}">
     </label>
-
-    {{! Skill Lock Toggle }}
-    <div class="controls">
-      <a class="skill-lock-button{{#unless @root.skillsLocked}} unlocked{{/unless}}" data-action="toggleLock" data-tooltip="PF1.ToggleSkillLock"></a>
-    </div>
   </div>
+  {{/if}}
 
   {{! Skill Ranks }}
   <div class="flexrow skill-ranks">

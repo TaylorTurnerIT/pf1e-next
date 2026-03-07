@@ -17,12 +17,12 @@
       <tr class="ability" data-ability="{{@key}}">
         {{! Label }}
         <th class="label" data-tooltip-extended="abilityScore.{{@key}}">
-          <a class="ability-name rollable draggable" data-action="rollAbility">{{label}}</a>
+          <a class="ability-name {{#if @root.play}}rollable{{/if}} draggable" {{#if @root.play}}data-action="rollAbility"{{/if}}>{{label}}</a>
         </th>
 
         {{! Total }}
         <td class="total">
-          <span class="text-box direct allow-null" name="system.abilities.{{@key}}.value" data-dtype="String">{{totalLabel}}</span>
+          <span class="{{#if @root.edit}}text-box direct allow-null{{/if}}" name="system.abilities.{{@key}}.value" data-dtype="String">{{totalLabel}}</span>
         </td>
 
         {{! Modifier }}

@@ -67,8 +67,10 @@
     </div>
 
     {{!-- Settings Tab --}}
+    {{#if @root.edit}}
     <div class="tab settings {{@root.tabs.primary.settings.cssClass}}" data-group="primary" data-tab="settings">
       {{> "systems/pf1/templates/actors/parts/actor-settings.hbs"}}
     </div>
+    {{/if}}
   </section>
 </section>

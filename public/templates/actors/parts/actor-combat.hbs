@@ -1,7 +1,7 @@
 <header>
   {{! BAB }}
-  <div class="info-box attribute bab draggable" data-attribute="bab" data-tooltip-extended="bab" data-action="rollBAB">
-    <h5 class="rollable">{{localize "PF1.BABAbbr"}}</h5>
+  <div class="info-box attribute bab draggable" data-attribute="bab" data-tooltip-extended="bab" {{#if @root.play}}data-action="rollBAB"{{/if}}>
+    <h5 class="{{#if @root.play}}rollable{{else}}disabled{{/if}}">{{localize "PF1.BABAbbr"}}</h5>
     <span class="value">
       {{#if iteratives}}
       {{iteratives}}
@@ -12,8 +12,8 @@
   </div>
 
   {{! CMB }}
-  <div class="info-box attribute attack cmb draggable" data-attribute="attack" data-type="cmb" data-range="melee" {{#unless system.config.noManeuvers}}data-tooltip-extended="cmb" data-action="useGenericAttack" data-type="cmb" data-range="melee"{{/unless}}>
-    <h5 class="{{#unless system.config.noManeuvers}}rollable{{else}}disabled{{/unless}}">{{localize "PF1.CMBAbbr"}}</h5>
+  <div class="info-box attribute attack cmb draggable" data-attribute="attack" data-type="cmb" data-range="melee" {{#unless system.config.noManeuvers}}data-tooltip-extended="cmb" {{#if @root.play}}data-action="useGenericAttack"{{/if}} data-type="cmb" data-range="melee"{{/unless}}>
+    <h5 class="{{#if (or @root.edit system.config.noManeuvers)}}disabled{{else}}rollable{{/if}}">{{localize "PF1.CMBAbbr"}}</h5>
     <span class="value">
       {{#if system.config.noManeuvers}}
       <i class="fa-solid fa-minus" inert></i>
@@ -25,21 +25,21 @@
 
   <div class="info-box-joined generic-attacks">
     {{! Melee }}
-    <div class="info-box attribute attack melee weapon draggable" data-attribute="attack" data-type="weapon" data-range="melee" data-tooltip-extended="generic.attack.melee" data-action="useGenericAttack" data-type="weapon" data-range="melee">
-      <h5 class="rollable">{{localize "PF1.Melee"}}</h5>
+    <div class="info-box attribute attack melee weapon draggable" data-attribute="attack" data-type="weapon" data-range="melee" data-tooltip-extended="generic.attack.melee" {{#if @root.play}}data-action="useGenericAttack"{{/if}} data-type="weapon" data-range="melee">
+      <h5 class="{{#if @root.play}}rollable{{else}}disabled{{/if}}">{{localize "PF1.Melee"}}</h5>
       <span class="value">{{numberFormat genericAttacks.melee.modifier decimals=0 sign=true}}</span>
     </div>
 
     {{! Ranged }}
-    <div class="info-box attribute attack ranged weapon draggable" data-attribute="attack" data-type="weapon" data-range="ranged" data-tooltip-extended="generic.attack.ranged" data-action="useGenericAttack" data-type="weapon" data-range="ranged">
-      <h5 class="rollable">{{localize "PF1.Ranged"}}</h5>
+    <div class="info-box attribute attack ranged weapon draggable" data-attribute="attack" data-type="weapon" data-range="ranged" data-tooltip-extended="generic.attack.ranged" {{#if @root.play}}data-action="useGenericAttack"{{/if}} data-type="weapon" data-range="ranged">
+      <h5 class="{{#if @root.play}}rollable{{else}}disabled{{/if}}">{{localize "PF1.Ranged"}}</h5>
       <span class="value">{{numberFormat genericAttacks.ranged.modifier decimals=0 sign=true}}</span>
     </div>
   </div>
 
   {{! Initiative }}
-  <div class="info-box attribute initiative draggable" data-attribute="initiative" data-tooltip-extended="init" data-action="rollInit">
-    <h5 class="rollable">{{localize "PF1.Initiative"}}</h5>
+  <div class="info-box attribute initiative draggable" data-attribute="initiative" data-tooltip-extended="init" {{#if @root.play}}data-action="rollInit"{{/if}}>
+    <h5 class="{{#if @root.play}}rollable{{else}}disabled{{/if}}">{{localize "PF1.Initiative"}}</h5>
     <span class="value">{{numberFormat system.attributes.init.total sign=true}}</span>
   </div>
 </header>
@@ -76,7 +76,7 @@
 
         <div class="item-detail item-uses"><i class="pf-icon pf-battery-pack" data-tooltip="PF1.ChargePlural"></i></div>
 
-        {{#if @root.owner}}
+        {{#if (and @root.owner @root.edit)}}
         <div class="item-controls">
           {{#if interface.create}}
           <a class="item-control item-create" data-action="createItem" data-tooltip="PF1.CreateItem" data-create="{{path}}">
@@ -121,7 +121,7 @@
         <div class="item-detail item-actions">
           <div class="item-action">
             {{#if hasAction}}
-            <a class="item-control item-action action roll" data-action="useItem" data-tooltip="PF1.PerformAttack">
+            <a class="item-control item-action action roll {{#if @root.edit}}disabled{{/if}}" data-action="useItem" data-tooltip="PF1.PerformAttack">
               <i class="fa-solid fa-dice-d20" inert></i>
             </a>
             {{/if}}
@@ -140,7 +140,7 @@
           {{/if}}
         </div>
 
-        {{#if @root.owner}}
+        {{#if (and @root.owner @root.edit)}}
         <div class="item-controls">
           <a class="item-control item-edit" data-action="editItem" data-tooltip="PF1.EditItem"><i class="fa-solid fa-edit fa-fw" inert></i></a>
           {{#if ../interface.create}}
@@ -161,6 +161,7 @@
 
 {{!-- Defenses Header --}}
 <div class="defenses">
+  {{#if @root.edit}}
   <ul class="defensive-attributes flexrow">
     {{!-- Natural Armor --}}
     <li class="natural-armor flexrow">
@@ -174,9 +175,11 @@
         value="{{#if system.attributes.sr.formula}}{{system.attributes.sr.formula}}{{/if}}">
     </li>
   </ul>
+  {{/if}}
 
   {{> "systems/pf1/templates/actors/parts/actor-defenses_tables.hbs"}}
 
+  {{#if @root.edit}}
   <hr>
 
   <div class="attributes defense-notes flexcol scroll-primary" data-scroll-index="defense-notes">
@@ -200,4 +203,5 @@
       <textarea class="context-text" name="system.attributes.srNotes" placeholder="{{localize "PF1.SpellResistanceNotes"}}">{{system.attributes.srNotes}}</textarea>
     </div>
   </div>
+  {{/if}}
 </div>

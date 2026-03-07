@@ -371,6 +371,10 @@
       /* Item Control Buttons */
       .item-controls {
         flex: 0 0 120px;
+        &.play-mode {
+          flex-basis: 96px;
+        }
+
         display: flex;
         flex-flow: row nowrap;
         overflow-x: hidden;

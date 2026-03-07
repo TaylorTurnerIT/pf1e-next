@@ -38,10 +38,6 @@
             font-size: var(--font-size-24);
           }
         }
-
-        .charlevel {
-          flex: 0 0 128px;
-        }
       }
 
       .attribute.health {
@@ -108,6 +104,13 @@
               vertical-align: baseline;
               dominant-baseline: middle;
             }
+          }
+        }
+
+        .cl {
+          .value {
+            flex: 1;
+            text-align: center;
           }
         }
       }
