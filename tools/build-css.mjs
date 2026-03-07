@@ -19,6 +19,10 @@ const { code, map } = bundle({
   minify: true,
   sourceMap: true,
   analyzeDependencies: false,
+  // Without targets LCSS produces outdated CSS
+  targets: {
+    chrome: 132, // Equivalent of Electron (v34.4) for v13.351
+  },
 });
 
 const css = new TextDecoder().decode(code);
