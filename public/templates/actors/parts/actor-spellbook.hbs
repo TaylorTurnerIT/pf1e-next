@@ -1,5 +1,5 @@
-<div class="inventory-filters spellbook-configuration">
-  <div class="summary">
+<header class="inventory-filters spellbook-configuration">
+  <section class="summary">
     {{! Concentration }}
     <div class="info-box spellcasting-concentration draggable" data-action="rollConcentration" data-drag="concentration" data-tooltip-extended="spellbook.{{bookId}}.concentration">
       <h5><a class="rollable">{{localize "PF1.Concentration.Label"}}</a></h5>
@@ -42,11 +42,14 @@
       </div>
     </div>
 
+    {{#if @root.edit}}
     <div class="spellcasting-config">
       <a class="hide-show" data-action="spellConfig" data-for="spellbook-info_{{bookId}}"><i class="fa-solid fa-cogs" inert></i></a>
     </div>
-  </div>
+    {{/if}}
+  </section>
 
+  {{#if @root.edit}}
   <div class="hide spellbook-config spellbook-info_{{bookId}} {{#if (lookup @root.hiddenElems (concat "spellbook-info_" bookId))}}collapsed{{/if}}">
     <div class="spellbook-info">
     <h3>{{localize "PF1.Concentration.Label"}}</h3>
@@ -309,11 +312,13 @@
       </div>
     </div>
   </div>
-</div>
+  {{/if}}
+</header>
 
 {{!-- Spellbook Navigation --}}
 {{> "systems/pf1/templates/actors/parts/actor-item-nav-filters.hbs" category=(concat "spellbook-" bookId) sections=spellbook.sections prepared=true}}
 
+{{! Spell Point display }}
 {{#if spellbook.spellPoints.useSystem}}
 <div class="spell-points-current" data-tooltip-extended="spellbook.{{bookId}}.spellPoints">
   <h3>{{localize "PF1.SpellPoints"}}</h3>
@@ -324,6 +329,7 @@
 </div>
 {{/if}}
 
+{{! Spells Per Level Listing }}
 <ol class="item-groups-list book-{{bookId}}-body">
   {{#each spellbook.sections}}
   {{#unless _hidden}}
