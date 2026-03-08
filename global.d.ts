@@ -2,6 +2,8 @@ import * as _pf1 from "./pf1.mjs";
 
 export {};
 
+declare const game: foundry.Game; // fixes vscode preferring Game/Gamepad over Foundry game global
+
 declare global {
   export import pf1 = _pf1;
 
