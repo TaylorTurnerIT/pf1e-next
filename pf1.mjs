@@ -799,17 +799,11 @@ async function addTokenConfigSettings(app, html) {
     // Disable vision mode selection
     visionTab.querySelector("select[name='sight.visionMode']").disabled = !enabled;
 
-    // Disable detection mode tab
-    const dmTab = visionTab.querySelector(".detection-mode").parentElement;
-
-    for (const el of dmTab.querySelectorAll("input,select")) {
-      if (el.name === "flags.pf1.customVisionRules") continue;
-      el.disabled = !enabled;
-    }
-
-    // Disable detection mode tab buttons via CSS
-    // TODO: Apply inert property instead
-    dmTab.classList.toggle("disabled", !enabled);
+    // Disable detection mode fieldset
+    const dmfs = visionTab.querySelector(".detection-mode").parentElement;
+    dmfs.disabled = !enabled;
+    dmfs.inert = !enabled;
+    dmfs.classList.toggle("disabled", !enabled);
   };
 
   if (!enableCustomVision) toggleCustomVision(enableCustomVision);
