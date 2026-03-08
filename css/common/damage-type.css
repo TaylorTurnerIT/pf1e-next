@@ -1,4 +1,4 @@
-:is(.pf1, .pf1) {
+.pf1 {
   .damage-type-visual {
     display: flex;
     flex-flow: row nowrap;

@@ -1,6 +1,5 @@
 /* Fixes for Foundry styling breaking things. */
 
-.pf1,
 .pf1 {
   .disabled {
     pointer-events: inherit; /* Foundry kills pointer events */
