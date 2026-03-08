@@ -56,7 +56,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
   /** @hidden */
   static DEFAULT_OPTIONS = {
-    classes: ["pf1-v2", "actor"],
+    classes: ["pf1", "actor"],
     window: {
       icon: "fa-solid fa-person",
       resizable: true,
@@ -3736,7 +3736,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
           title: game.i18n.format("PF1.DeleteItemTitle", { name: item.name }),
           icon: "fa-solid fa-trash",
         },
-        classes: ["pf1-v2", "delete-prompt", "delete-item"],
+        classes: ["pf1", "delete-prompt", "delete-item"],
         content: msg,
         modal: true, // Require dialog to be resolved
       });

@@ -20,7 +20,7 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
       submitOnChange: true,
       closeOnSubmit: false,
     },
-    classes: ["pf1-v2", "change-editor", "standard-form"],
+    classes: ["pf1", "change-editor", "standard-form"],
     window: {
       minimizable: false,
       resizable: true,

@@ -14,7 +14,7 @@ export class GridPicker extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = {
     tag: "dialog",
     // application is included to benefit from Foundry's closing animations
-    classes: ["application", "grid-picker", "pf1-v2", "widget"],
+    classes: ["application", "grid-picker", "pf1", "widget"],
     window: {
       frame: false,
     },

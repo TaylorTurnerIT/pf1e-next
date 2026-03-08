@@ -175,7 +175,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
   /** @hidden */
   static DEFAULT_OPTIONS = {
     tag: "form",
-    classes: ["pf1-v2", "compendium-browser"],
+    classes: ["pf1", "compendium-browser"],
     id: "pf1-compendium-browser-{id}",
     position: {
       width: 800,

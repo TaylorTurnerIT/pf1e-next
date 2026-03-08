@@ -14,7 +14,7 @@ export class SpeedEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
       submitOnChange: false,
       closeOnSubmit: false,
     },
-    classes: ["pf1-v2", "speed-editor", "standard-form"],
+    classes: ["pf1", "speed-editor", "standard-form"],
     window: {
       icon: "fa-solid fa-person-walking",
       minimizable: false,

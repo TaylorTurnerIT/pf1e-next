@@ -2,7 +2,7 @@
 /* Level Up Dialog
 /* ----------------------------------------- */
 
-.pf1-v2.level-up {
+.pf1.level-up {
   &:not(.minimized, .minimizing) {
     min-width: 820px;
   }
@@ -371,8 +371,8 @@
 }
 
 @scope (.theme-light) to (.themed) {
-  .pf1-v2,
-  :scope.pf1-v2 {
+  .pf1,
+  :scope.pf1 {
     &.level-up {
       --selected-border: #7a7971;
       --selected-hover-border: gray;
@@ -390,8 +390,8 @@
 }
 
 @scope (.theme-dark) to (.themed) {
-  .pf1-v2,
-  :scope.pf1-v2 {
+  .pf1,
+  :scope.pf1 {
     &.level-up {
       --selected-border: rosybrown;
       --selected-hover-border: sandybrown;

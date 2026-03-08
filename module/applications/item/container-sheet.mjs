@@ -33,7 +33,7 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
    * @hidden
    */
   static DEFAULT_OPTIONS = {
-    classes: ["pf1-v2"],
+    classes: ["pf1"],
     window: {
       icon: "fa-solid fa-box",
     },
@@ -540,7 +540,7 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
           title: game.i18n.format("PF1.DeleteItemTitle", { name: item.name }),
           icon: "fa-solid fa-trash",
         },
-        classes: ["pf1-v2", "delete-prompt", "delete-item"],
+        classes: ["pf1", "delete-prompt", "delete-item"],
         content: `<p>${game.i18n.localize("PF1.DeleteItemConfirmation")}</p>`,
         modal: true, // Require dialog to be resolved
       });

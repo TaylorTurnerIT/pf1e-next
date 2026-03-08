@@ -1,4 +1,4 @@
-.pf1-v2.application:is(.list-selector, .data-editor) {
+.pf1.application:is(.list-selector, .data-editor) {
   colgroup {
     > col.grip {
       width: 2.5rem;
@@ -74,7 +74,7 @@
       content: "";
       flex: 1;
       height: 1px;
-      border-top: var(--pf1-v2-border-width-wide) solid var(--pf1-v2-border-muted);
+      border-top: var(--pf1-border-width-wide) solid var(--pf1-border-muted);
     }
 
     a {

@@ -1,4 +1,4 @@
-.application.pf1-v2.action-dialog {
+.application.pf1.action-dialog {
   .window-content {
     gap: 1rem; /* separate buttons better from content */
 
@@ -9,7 +9,7 @@
     }
 
     .attacks {
-      border: 1px solid var(--pf1-v2-border-muted);
+      border: 1px solid var(--pf1-border-muted);
       border-radius: 4px;
       display: flex;
       flex-flow: column nowrap;
@@ -51,7 +51,7 @@
       }
 
       .attack-header {
-        background-color: var(--pf1-v2-background-fade-15);
+        background-color: var(--pf1-background-fade-15);
         height: 1.5rem;
       }
 
@@ -282,16 +282,16 @@
 }
 
 @scope (.theme-light) to (.themed) {
-  .pf1-v2,
-  :scope.pf1-v2 {
+  .pf1,
+  :scope.pf1 {
     --pf1-text-error: darkred;
     --pf1-text-default: royalblue;
   }
 }
 
 @scope (.theme-dark) to (.themed) {
-  .pf1-v2,
-  :scope.pf1-v2 {
+  .pf1,
+  :scope.pf1 {
     --pf1-text-error: crimson;
     --pf1-text-default: skyblue;
 

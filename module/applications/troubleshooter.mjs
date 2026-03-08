@@ -10,7 +10,7 @@ export class Troubleshooter extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = {
     id: "pf1-troubleshooter",
     tag: "form",
-    classes: ["pf1-v2", "troubleshooter"],
+    classes: ["pf1", "troubleshooter"],
     window: {
       title: "PF1.Troubleshooter.Title",
       icon: "fa-solid fa-screwdriver-wrench",

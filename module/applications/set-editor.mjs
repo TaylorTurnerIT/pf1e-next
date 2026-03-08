@@ -34,7 +34,7 @@ export class SetEditor extends HandlebarsApplicationMixin(Application) {
   static DEFAULT_OPTIONS = {
     tag: "form",
     id: "set-editor-{id}",
-    classes: ["pf1-v2", "set-data-editor", "data-editor", "standard-form"],
+    classes: ["pf1", "set-data-editor", "data-editor", "standard-form"],
     position: {
       width: 360,
     },

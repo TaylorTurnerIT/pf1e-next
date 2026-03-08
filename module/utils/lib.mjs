@@ -978,7 +978,7 @@ export async function renderApplications({ systemOnly = false, force } = {}) {
     applications.push(app);
   }
   for (const app of foundry.applications.instances.values()) {
-    if (systemOnly && !app.options.classes.includes("pf1-v2")) continue;
+    if (systemOnly && !app.options.classes.includes("pf1")) continue;
     applications.push(app);
   }
 

@@ -1,5 +1,5 @@
 /* Item Sheet Sub-headers */
-.pf1-v2:is(.item, .action).sheet .window-content {
+.pf1:is(.item, .action).sheet .window-content {
   .form-header {
     margin: 0;
     padding: 0 2px;

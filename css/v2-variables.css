@@ -1,13 +1,13 @@
-.pf1-v2 {
+.pf1 {
   /* Borders */
-  --pf1-v2-border-radius: 8px;
-  --pf1-v2-border-width: 1px;
-  --pf1-v2-border-width-wide: 2px;
+  --pf1-border-radius: 8px;
+  --pf1-border-width: 1px;
+  --pf1-border-width-wide: 2px;
 
   /* Borders */
-  --pf1-v2-border-primary: var(--pf1-color-primary);
+  --pf1-border-primary: var(--pf1-color-primary);
   --pf1-border-active: var(--pf1-beige);
 
   /* Backgrounds */
-  --pf1-v2-background-secondary: var(--pf1-color-secondary);
+  --pf1-background-secondary: var(--pf1-color-secondary);
 }

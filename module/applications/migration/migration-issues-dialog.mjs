@@ -11,7 +11,7 @@ export class MigrationIssuesDialog extends HandlebarsApplicationMixin(Applicatio
 
   /** @hidden */
   static DEFAULT_OPTIONS = {
-    classes: ["pf1-v2", "migration-issues"],
+    classes: ["pf1", "migration-issues"],
     window: {
       icon: "fa-solid fa-bug",
       resizable: true,

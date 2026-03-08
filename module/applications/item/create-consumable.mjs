@@ -32,7 +32,7 @@ export class CreateConsumablePrompt extends HandlebarsApplicationMixin(Applicati
   /** @hidden */
   static DEFAULT_OPTIONS = {
     tag: "form",
-    classes: ["pf1-v2", "create-consumable", "standard-form"],
+    classes: ["pf1", "create-consumable", "standard-form"],
     id: "create-consumable-{id}",
     window: {
       icon: "fa-solid fa-scroll",

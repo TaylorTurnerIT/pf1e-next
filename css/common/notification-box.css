@@ -1,10 +1,10 @@
-.pf1-v2.application {
+.pf1.application {
   --pf1-notify-value-bg: rgba(255, 255, 255, 0.2);
   --pf1-notify-bad-value-bg: rgba(255, 0, 0, 0.2);
   --pf1-notify-label-bg: #777;
 }
 
-.pf1-v2.application .window-content .notification-box {
+.pf1.application .window-content .notification-box {
   display: inline-flex;
   flex: 0;
 
@@ -48,8 +48,8 @@
 }
 
 @scope (.theme-dark) to (.themed) {
-  .pf1-v2,
-  :scope.pf1-v2 {
+  .pf1,
+  :scope.pf1 {
     .window-content {
       --pf1-notify-value-bg: transparent;
       --pf1-notify-bad-value-bg: rgba(255, 0, 0, 0.4);

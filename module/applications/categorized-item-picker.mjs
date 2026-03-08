@@ -35,7 +35,7 @@ export class CategorizedItemPicker extends HandlebarsApplicationMixin(Applicatio
 
   /** @hidden */
   static DEFAULT_OPTIONS = {
-    classes: ["pf1-v2", "categorized-item-picker"],
+    classes: ["pf1", "categorized-item-picker"],
     window: {
       icon: "fa-solid fa-object-group",
       minimizable: false,

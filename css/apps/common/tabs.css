@@ -1,4 +1,4 @@
-.pf1-v2.application {
+.pf1.application {
   .window-content {
     nav.tabs,
     nav.sheet-navigation {
@@ -34,7 +34,7 @@
     }
 
     nav.tabs {
-      border-bottom: var(--pf1-v2-border-width-wide) solid var(--pf1-color-primary);
+      border-bottom: var(--pf1-border-width-wide) solid var(--pf1-color-primary);
       display: flex;
 
       line-height: 1.5;
@@ -43,15 +43,15 @@
         display: block;
         flex: 1;
         color: var(--color-text-primary);
-        border-top-left-radius: var(--pf1-v2-border-radius);
-        border-top-right-radius: var(--pf1-v2-border-radius);
+        border-top-left-radius: var(--pf1-border-radius);
+        border-top-right-radius: var(--pf1-border-radius);
         text-decoration: none;
         font: var(--modesto);
         font-size: var(--font-size-20);
         padding: 0.25rem 0;
 
         &:not(.control, .active):hover {
-          background: var(--pf1-v2-background-fade-10);
+          background: var(--pf1-background-fade-10);
         }
 
         &.active {
@@ -64,8 +64,8 @@
 }
 
 @scope (.theme-dark) to (.themed) {
-  .pf1-v2,
-  :scope.pf1-v2 {
+  .pf1,
+  :scope.pf1 {
     .window-content {
       nav.tabs {
         background: transparent;

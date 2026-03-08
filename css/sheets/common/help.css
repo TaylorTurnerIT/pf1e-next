@@ -1,6 +1,6 @@
 /* TODO: Remove if unused */
 .pf1,
-.pf1-v2 {
+.pf1 {
   .help-text {
     background-color: rgba(10, 0, 0, 0.05);
     border: dotted var(--pf1-bg-dark-1);

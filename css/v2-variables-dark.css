@@ -1,17 +1,17 @@
 @scope (.theme-dark) to (.themed) {
-  .pf1-v2,
-  :scope.pf1-v2 {
+  .pf1,
+  :scope.pf1 {
     /** Border **/
-    --pf1-v2-border-input: transparent;
-    --pf1-v2-border-muted: rgba(255, 255, 255, 0.1);
+    --pf1-border-input: transparent;
+    --pf1-border-muted: rgba(255, 255, 255, 0.1);
 
-    --pf1-v2-border-error: rgba(105, 0, 8, 0.8);
+    --pf1-border-error: rgba(105, 0, 8, 0.8);
 
-    --pf1-v2-text-success: #26b231;
-    --pf1-v2-text-warning: #ee9b3a;
+    --pf1-text-success: #26b231;
+    --pf1-text-warning: #ee9b3a;
 
     /** Form **/
-    --range-track-color: var(--pf1-v2-background-fade-20);
+    --range-track-color: var(--pf1-background-fade-20);
 
     /** Background **/
     input,
@@ -21,14 +21,14 @@
       --input-background-color: rgba(255, 255, 255, 0.05);
       --input-background-color-alt: rgba(255, 255, 255, 0.07);
     }
-    --pf1-v2-background-fade-10: rgba(255, 255, 255, 0.07);
-    --pf1-v2-background-fade-15: rgba(255, 255, 255, 0.1);
-    --pf1-v2-background-fade-20: rgba(255, 255, 255, 0.15);
+    --pf1-background-fade-10: rgba(255, 255, 255, 0.07);
+    --pf1-background-fade-15: rgba(255, 255, 255, 0.1);
+    --pf1-background-fade-20: rgba(255, 255, 255, 0.15);
 
     /** App **/
     --pf1-default-button-outline: 1px solid brown;
 
-    .application.pf1-v2 {
+    .application.pf1 {
       .button {
         --button-background-color: var(--color-cool-5-50);
         --button-border-color: var(--color-light-5);

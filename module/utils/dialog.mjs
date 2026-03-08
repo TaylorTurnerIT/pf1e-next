@@ -125,7 +125,7 @@ export async function getNumber({
 
   const options = {
     window: { title: title || game.i18n.localize("PF1.Application.GetNumber.Title") },
-    classes: ["pf1-v2", "get-number", ...classes],
+    classes: ["pf1", "get-number", ...classes],
     content,
     position: {
       width: 260,

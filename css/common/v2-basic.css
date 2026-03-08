@@ -1,4 +1,4 @@
-.application.pf1-v2 {
+.application.pf1 {
   .window-content {
     font-size: var(--font-size-13);
 
@@ -15,7 +15,7 @@
 
     fieldset {
       padding: 0 0.5rem 0.5rem;
-      border-radius: var(--pf1-v2-border-radius);
+      border-radius: var(--pf1-border-radius);
 
       legend {
         font-size: var(--font-size-16);
@@ -27,10 +27,10 @@
     }
 
     code {
-      background: var(--pf1-v2-background-fade-10);
+      background: var(--pf1-background-fade-10);
       padding: 0 0.25rem;
       border: 1px solid transparent;
-      border-radius: var(--pf1-v2-border-radius);
+      border-radius: var(--pf1-border-radius);
       line-height: 0.95rem;
       display: inline-block;
     }

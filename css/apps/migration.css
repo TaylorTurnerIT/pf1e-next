@@ -1,4 +1,4 @@
-.application.pf1-v2.migration {
+.application.pf1.migration {
   min-width: 360px;
 
   .progress-tracking {
@@ -135,8 +135,8 @@
 }
 
 @scope (.theme-light) to (.themed) {
-  .pf1-v2,
-  :scope.pf1-v2 {
+  .pf1,
+  :scope.pf1 {
     &.migration {
       --pf1-migration-success: darkgreen;
       --pf1-migration-success-partial: orangered;
@@ -148,8 +148,8 @@
 }
 
 @scope (.theme-dark) to (.themed) {
-  .pf1-v2,
-  :scope.pf1-v2 {
+  .pf1,
+  :scope.pf1 {
     &.migration {
       --pf1-migration-success: lawngreen;
       --pf1-migration-success-partial: darkorange;

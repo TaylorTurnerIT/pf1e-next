@@ -1,4 +1,4 @@
-.pf1-v2.sheet.actor .tab.buffs {
+.pf1.sheet.actor .tab.buffs {
   overflow: hidden;
 
   --pf1-svg-filter: invert(1);
@@ -100,8 +100,8 @@
 }
 
 @scope (.theme-dark) to (.themed) {
-  .pf1-v2,
-  :scope.pf1-v2 {
+  .pf1,
+  :scope.pf1 {
     .window-content {
       .tab.buffs {
         --pf1-svg-filter: contrast(0.8);

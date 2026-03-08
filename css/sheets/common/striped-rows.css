@@ -1,4 +1,4 @@
-.pf1-v2 {
+.pf1 {
   :where(.striped-rows, .item-list, .skills-list):not(.no-stripes) {
     > * {
       &:nth-child(odd) {

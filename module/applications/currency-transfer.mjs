@@ -85,7 +85,7 @@ export class CurrencyTransfer extends api.HandlebarsApplicationMixin(api.Applica
   static DEFAULT_OPTIONS = {
     tag: "form",
     id: "currency-transfer-{id}",
-    classes: ["pf1-v2", "currency-transfer", "standard-form"],
+    classes: ["pf1", "currency-transfer", "standard-form"],
     window: {
       icon: "fa-solid fa-receipt",
     },

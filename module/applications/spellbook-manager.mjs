@@ -8,7 +8,7 @@ const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api
 export class SpellbookManager extends HandlebarsApplicationMixin(DocumentSheetV2) {
   /** @hidden */
   static DEFAULT_OPTIONS = {
-    classes: ["pf1-v2", "spellbook-manager"],
+    classes: ["pf1", "spellbook-manager"],
     window: {
       icon: "fa-solid fa-book",
       minimizable: false,
@@ -172,7 +172,7 @@ export class SpellbookManager extends HandlebarsApplicationMixin(DocumentSheetV2
 
     const result = await foundry.applications.api.DialogV2.input({
       id: "create-spellbook",
-      classes: ["pf1-v2", "create-spellbook"],
+      classes: ["pf1", "create-spellbook"],
       window: {
         title: game.i18n.localize("PF1.CreateSpellbook") + ": " + this.document.name,
         icon: "fa-solid fa-book",
@@ -289,7 +289,7 @@ export class SpellbookManager extends HandlebarsApplicationMixin(DocumentSheetV2
         icon: "fa-solid fa-signature",
       },
       id: "rename-spellbook",
-      classes: ["pf1-v2", "rename-spellbook"],
+      classes: ["pf1", "rename-spellbook"],
       content,
       render: (event, app) => {
         app.element.querySelector("[name='bookId']").addEventListener("change", (event) => {
@@ -354,7 +354,7 @@ export class SpellbookManager extends HandlebarsApplicationMixin(DocumentSheetV2
         title: game.i18n.format("PF1.Application.SpellbookManager.DeleteBook", { name: book.label }),
         icon: "fa-solid fa-trash",
       },
-      classes: ["pf1-v2", "delete-prompt", "delete-spellbook"],
+      classes: ["pf1", "delete-prompt", "delete-spellbook"],
       content: content.join("\n"),
       modal: true, // Prevent other interactions until this dialog is resolved,
     });

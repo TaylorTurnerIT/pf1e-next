@@ -1,11 +1,11 @@
-.application.pf1-v2 {
+.application.pf1 {
   --pf1-nav-height: 1.3em;
 
   --pf1-damage-icon-size: 4rem;
 }
 
 .pf1,
-.pf1-v2 {
+.pf1 {
   --modesto: bold small-caps var(--font-size-24) "Modesto Condensed", "Signika", "Palatino Linotype", serif;
 
   --pf1-header-height: 100px;
@@ -14,13 +14,13 @@
 }
 
 @scope (.theme-dark) to (.themed) {
-  .pf1-v2,
-  :scope.pf1-v2 {
+  .pf1,
+  :scope.pf1 {
     --pf1-table-border: #333;
   }
 }
 
-.pf1-v2 {
+.pf1 {
   /* Embedded noise texture, no need for separate file */
   --noise-texture: url("data:image/svg+xml;utf8,\
 <svg xmlns='http://www.w3.org/2000/svg' width='8' height='8'>\

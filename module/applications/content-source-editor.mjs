@@ -11,7 +11,7 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
   /** @hidden */
   static DEFAULT_OPTIONS = {
     tag: "form",
-    classes: ["pf1-v2", "content-source-editor", "standard-form"],
+    classes: ["pf1", "content-source-editor", "standard-form"],
     dragDrop: [{ dragSelector: "nav.tabs .source" }],
     position: {
       width: 600,

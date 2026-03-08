@@ -50,7 +50,7 @@ export class MigrationDialog extends HandlebarsApplicationMixin(ApplicationV2) {
   /** @hidden */
   static DEFAULT_OPTIONS = {
     tag: "form",
-    classes: ["pf1-v2", "migration"],
+    classes: ["pf1", "migration"],
     window: {
       resizable: true,
     },

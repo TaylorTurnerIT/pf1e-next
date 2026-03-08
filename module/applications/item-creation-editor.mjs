@@ -15,7 +15,7 @@ export class ItemCreationEditor extends foundry.applications.api.HandlebarsAppli
   static DEFAULT_OPTIONS = {
     tag: "form",
     id: "item-creation-{id}",
-    classes: ["pf1-v2", "item-creation-editor", "standard-form"],
+    classes: ["pf1", "item-creation-editor", "standard-form"],
     position: {
       width: 600,
       height: "auto",

@@ -30,7 +30,7 @@ export class VisionSharingSheet extends HandlebarsApplicationMixin(DocumentSheet
   /** @hidden */
   static DEFAULT_OPTIONS = {
     tag: "form",
-    classes: ["pf1-v2", "vision-sharing", "standard-form"],
+    classes: ["pf1", "vision-sharing", "standard-form"],
     window: {
       minimizable: false,
     },

@@ -219,7 +219,7 @@ export class CombatPF extends Combat {
         },
       ],
       close: () => null,
-      classes: ["pf1-v2", "roll-prompt", "roll-initiative"],
+      classes: ["pf1", "roll-prompt", "roll-initiative"],
       subject: { core: "init" },
     });
   }

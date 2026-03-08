@@ -1,4 +1,4 @@
-.pf1-v2.sheet {
+.pf1.sheet {
   .item-groups-list {
     overflow: hidden scroll;
 
@@ -441,8 +441,8 @@
 }
 
 @scope (.theme-dark) to (.themed) {
-  .pf1-v2,
-  :scope.pf1-v2 {
+  .pf1,
+  :scope.pf1 {
     &.application .window-content {
       .item-list-header {
         --table-header-border-color: #666;

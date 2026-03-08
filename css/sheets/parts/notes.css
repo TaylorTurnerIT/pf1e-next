@@ -1,4 +1,4 @@
-.pf1-v2.application:is(.item, .action) .window-content {
+.pf1.application:is(.item, .action) .window-content {
   .card-notes {
     /* Undo Foundry stylings */
     flex: 0;

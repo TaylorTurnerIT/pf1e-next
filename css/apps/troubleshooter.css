@@ -1,4 +1,4 @@
-.pf1-v2.application.troubleshooter {
+.pf1.application.troubleshooter {
   .form-body {
     &.migrating {
       > * {
@@ -35,7 +35,7 @@
         }
 
         &.check {
-          color: var(--pf1-v2-text-success);
+          color: var(--pf1-text-success);
         }
       }
 

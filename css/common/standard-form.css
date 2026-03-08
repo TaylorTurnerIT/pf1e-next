@@ -1,4 +1,4 @@
 /* Styling to correct Foundry's standard-form */
-.application.pf1-v2.standard-form {
+.application.pf1.standard-form {
   gap: unset; /* Only adds spacing between header and the content */
 }

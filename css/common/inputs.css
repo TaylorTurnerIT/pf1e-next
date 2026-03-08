@@ -1,4 +1,4 @@
-.pf1-v2 {
+.pf1 {
   input[type="text"] {
     &:disabled,
     &[disabled] {
@@ -9,7 +9,7 @@
   }
 }
 
-.pf1-v2.application .window-content {
+.pf1.application .window-content {
   :is(h1, h3) input[type="text"],
   :is(input[type="text"], input[type="number"]).blended {
     --input-background-color: none;
@@ -125,8 +125,8 @@
 }
 
 @scope (.theme-dark) to (.themed) {
-  .pf1-v2,
-  :scope.pf1-v2 {
+  .pf1,
+  :scope.pf1 {
     &.application .window-content {
       select {
         option {
@@ -162,8 +162,8 @@
 }
 
 @scope (.theme-light) to (.themed) {
-  .pf1-v2,
-  :scope.pf1-v2 {
+  .pf1,
+  :scope.pf1 {
     &.application .window-content {
       input[type="checkbox"] {
         &:disabled {

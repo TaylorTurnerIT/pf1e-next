@@ -1828,7 +1828,7 @@ export class ItemPF extends ItemBasePF {
 
           const keep = await foundry.applications.api.DialogV2.confirm({
             window: { title: "PF1.Dialog.DuplicateLink.Title", icon: "fa-solid fa-clone" },
-            classes: ["pf1-v2", "duplicate-link"],
+            classes: ["pf1", "duplicate-link"],
             content: msg,
             modal: true,
           });

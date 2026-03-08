@@ -1,4 +1,4 @@
-.pf1-v2.actor.sheet .tab:is(.summary, .combat) {
+.pf1.actor.sheet .tab:is(.summary, .combat) {
   .defenses {
     display: flex;
     flex-flow: column nowrap;

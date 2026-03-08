@@ -1,4 +1,4 @@
-.pf1-v2.application.experience-distributor {
+.pf1.application.experience-distributor {
   min-width: 360px;
   min-height: 580px;
 
@@ -20,7 +20,7 @@
 
         .actor {
           grid-template-rows: 96px 36px 16px;
-          border: var(--pf1-v2-border-width) solid transparent;
+          border: var(--pf1-border-width) solid transparent;
           position: relative;
 
           cursor: pointer;
@@ -46,7 +46,7 @@
           }
 
           &:has(input:checked) {
-            border-color: var(--pf1-v2-border-primary);
+            border-color: var(--pf1-border-primary);
 
             img.portrait {
               opacity: 1;

@@ -1,4 +1,4 @@
-.application.pf1-v2.compendium-browser {
+.application.pf1.compendium-browser {
   .window-content {
     --input-height: revert;
     --transition-delay: 500ms;
@@ -413,8 +413,8 @@
 }
 
 @scope (.theme-light) to (.themed) {
-  .pf1-v2,
-  :scope.pf1-v2 {
+  .pf1,
+  :scope.pf1 {
     &.compendium-browser {
       --pf1-compendium-item-border: #ccc;
       --pf1-compendium-item-hover-bg: var(--pf1-bg-dark-0);
@@ -437,8 +437,8 @@
 }
 
 @scope (.theme-dark) to (.themed) {
-  .pf1-v2,
-  :scope.pf1-v2 {
+  .pf1,
+  :scope.pf1 {
     &.compendium-browser {
       --pf1-compendium-item-border: #333;
       --pf1-compendium-filter-hover: gold;

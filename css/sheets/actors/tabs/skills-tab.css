@@ -1,4 +1,4 @@
-.pf1-v2.sheet.actor .tab.skills {
+.pf1.sheet.actor .tab.skills {
   overflow: hidden;
 
   .skillset-body {
@@ -264,7 +264,7 @@
   }
 }
 
-.pf1-v2.sheet.actor .tab.skills {
+.pf1.sheet.actor .tab.skills {
   ul.skills-list {
     li.skill {
       .skill-mod {

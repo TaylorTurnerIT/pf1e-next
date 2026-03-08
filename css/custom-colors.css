@@ -10,7 +10,7 @@
 }
 
 .pf1,
-.pf1-v2 {
+.pf1 {
   --pf1-bg-dark-0: rgba(0, 0, 0, 0.05);
   --pf1-bg-dark-05: rgba(0, 0, 0, 0.1);
   --pf1-bg-dark-1: rgba(0, 0, 0, 0.2);
@@ -95,7 +95,7 @@
   --pf1-tour-icon-bg: #dad8cc;
 }
 
-.pf1-v2 {
+.pf1 {
   --pf1-color-primary: hsl(9, 100%, 12%);
   --pf1-color-secondary: hsl(28, 81%, 22%);
   --pf1-color-tertiary: hsl(24, 41%, 41%);
@@ -125,8 +125,8 @@
 }
 
 @scope (.theme-dark) to (.themed) {
-  .pf1-v2,
-  :scope.pf1-v2 {
+  .pf1,
+  :scope.pf1 {
     --pf1-border-dark: #333;
 
     --pf1-nav-bg: var(--table-header-bg-color);
@@ -147,8 +147,8 @@
 }
 
 @scope (.theme-light) to (.themed) {
-  .pf1-v2,
-  :scope.pf1-v2 {
+  .pf1,
+  :scope.pf1 {
     --pf1-border-color: var(--pf1-beige);
 
     --pf1-nav-bg: rgba(155, 155, 155, 0.3);

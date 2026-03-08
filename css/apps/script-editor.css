@@ -1,4 +1,4 @@
-.pf1-v2.application.script-editor {
+.pf1.application.script-editor {
   .form-content {
     height: 100%;
     display: flex;
@@ -53,7 +53,7 @@
   }
 }
 
-.pf1-v2.application.script-category-select {
+.pf1.application.script-category-select {
   .category-select {
     display: flex;
     flex-flow: row nowrap;

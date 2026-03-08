@@ -1,5 +1,5 @@
 .pf1,
-.pf1-v2 {
+.pf1 {
   --font-h1-size: var(--font-size-32);
   --font-h2-size: var(--font-size-28);
   --font-h3-size: var(--font-size-24);
@@ -19,7 +19,7 @@
 
 .chat-message.pf1 :where(.message-content),
 .chat-message :where(.message-content) .pf1,
-.pf1-v2 :where(.window-content) {
+.pf1 :where(.window-content) {
   :is(h1, h2, h3, h4, h5, h6) {
     margin: 0.5rem 0 0.25rem;
 

@@ -1,4 +1,4 @@
-.application.pf1-v2 .window-content {
+.application.pf1 .window-content {
   [data-action] {
     cursor: var(--cursor-pointer);
 
@@ -13,8 +13,8 @@
 }
 
 @scope (.theme-dark) to (.themed) {
-  .pf1-v2,
-  :scope.pf1-v2 {
+  .pf1,
+  :scope.pf1 {
     --pf1-border-dark: #333;
     .window-content {
       [data-action] {

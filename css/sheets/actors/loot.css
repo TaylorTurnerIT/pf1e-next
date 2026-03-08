@@ -1,4 +1,4 @@
-.pf1-v2.sheet.actor.loot {
+.pf1.sheet.actor.loot {
   &:not(.minimizing, .minimized, .maximizing, .maximized) {
     min-height: 680px;
     min-width: 630px;

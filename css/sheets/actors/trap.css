@@ -1,4 +1,4 @@
-.pf1-v2.sheet.actor.trap {
+.pf1.sheet.actor.trap {
   &:not(.minimizing, .minimized, .maximizing, .maximized) {
     min-width: 440px;
     min-height: 200px;

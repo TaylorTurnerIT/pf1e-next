@@ -1,4 +1,4 @@
-.pf1-v2 {
+.pf1 {
   hr {
     margin: 0.5rem;
 
@@ -12,8 +12,8 @@
 
 /* Fix Foundry's <hr> in light theme */
 @scope (.theme-light) to (.themed) {
-  .pf1-v2,
-  :scope.pf1-v2 {
+  .pf1,
+  :scope.pf1 {
     hr {
       background: linear-gradient(90deg, transparent 0%, #a19588 50%, transparent 100%);
     }

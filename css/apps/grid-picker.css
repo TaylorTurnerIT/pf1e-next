@@ -1,4 +1,4 @@
-.pf1-v2.grid-picker {
+.pf1.grid-picker {
   z-index: calc(var(--z-index-tooltip) - 100);
 
   display: flex;
@@ -67,9 +67,9 @@
 }
 
 @scope (.theme-light) to (.themed) {
-  .pf1-v2,
-  :scope.pf1-v2 {
-    &.pf1-v2.grid-picker {
+  .pf1,
+  :scope.pf1 {
+    &.pf1.grid-picker {
       .selection-grid .choice.selected {
         background-color: rgba(135, 206, 250, 0.4); /* lightskyblue with added transparency */
         &:hover {
@@ -81,9 +81,9 @@
 }
 
 @scope (.theme-dark) to (.themed) {
-  .pf1-v2,
-  :scope.pf1-v2 {
-    &.pf1-v2.grid-picker {
+  .pf1,
+  :scope.pf1 {
+    &.pf1.grid-picker {
       .selection-grid .choice.selected {
         background-color: rgba(70, 130, 180, 0.3); /* steelblue with added transparency */
         &:hover {

@@ -24,7 +24,7 @@ export class MapEditor extends HandlebarsApplicationMixin(Application) {
   static DEFAULT_OPTIONS = {
     tag: "form",
     id: "map-editor-{id}",
-    classes: ["pf1-v2", "entry-selector", "data-editor", "map-data-editor"],
+    classes: ["pf1", "entry-selector", "data-editor", "map-data-editor"],
     position: {
       width: 600,
     },

@@ -22,7 +22,7 @@ export class HTMLEditor extends foundry.applications.api.DocumentSheetV2 {
   static DEFAULT_OPTIONS = {
     tag: "form",
     id: "html-editor-{id}",
-    classes: ["pf1-v2", "html-editor"],
+    classes: ["pf1", "html-editor"],
     window: {
       icon: "fa-regular fa-pen-to-square",
       minimizable: false,

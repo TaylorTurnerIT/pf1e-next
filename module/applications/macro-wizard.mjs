@@ -130,7 +130,7 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
   /** @hidden */
   static DEFAULT_OPTIONS = {
     tag: "form",
-    classes: ["pf1-v2", "macro-wizard"],
+    classes: ["pf1", "macro-wizard"],
     window: {
       icon: "fa-solid fa-code",
       title: "PF1.Application.MacroWizard.Title",

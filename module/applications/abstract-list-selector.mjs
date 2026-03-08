@@ -16,7 +16,7 @@ export class AbstractListSelector extends DragDropApplicationMixin(HandlebarsApp
       handler: this._onCommitChanges,
       closeOnSubmit: true,
     },
-    classes: ["pf1-v2", "list-selector", "no-padding", "standard-form"],
+    classes: ["pf1", "list-selector", "no-padding", "standard-form"],
     window: {
       minimizable: false,
       resizable: true,

@@ -290,7 +290,7 @@ export class ActionItemSheetPF extends ItemSheetPF {
             title: game.i18n.format("PF1.DeleteActionTitle", { name: action.name }),
             icon: "fa-solid fa-trash",
           },
-          classes: ["pf1-v2", "delete-prompt", "delete-action"],
+          classes: ["pf1", "delete-prompt", "delete-action"],
           content: `<p>${game.i18n.format("PF1.DeleteActionConfirmation", { name: this.item.name })}</p>`,
           modal: true, // Require dialog to be resolved
         });

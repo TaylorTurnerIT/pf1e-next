@@ -53,7 +53,7 @@ export async function prompt(options = {}) {
     window: { title, icon: "fa-solid fa-dice-d20" },
     id: "d20roll-prompt-{id}-" + subjectIds.join("-"),
     position: { width: 420 },
-    classes: ["pf1-v2", "roll-prompt", ...subjectIds],
+    classes: ["pf1", "roll-prompt", ...subjectIds],
     content,
     actions: {
       journal: _onOpenJournal,

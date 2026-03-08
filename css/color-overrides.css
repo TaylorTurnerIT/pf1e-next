@@ -10,14 +10,14 @@ body .application {
 }
 
 .pf1,
-.pf1-v2 {
+.pf1 {
   --color-scrollbar: darkred;
   --color-scrollbar-track: transparent;
 }
 
 @scope (.theme-dark) to (.themed) {
-  .pf1-v2,
-  :scope.pf1-v2 {
+  .pf1,
+  :scope.pf1 {
     &.application .window-content {
       --color-scrollbar: rgb(102, 18, 18); /* darker red than dark red */
 

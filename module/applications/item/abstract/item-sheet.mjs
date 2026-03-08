@@ -19,7 +19,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   static DEFAULT_OPTIONS = {
     tag: "form",
     id: "item-sheet-pf1-{id}",
-    classes: ["pf1-v2", "sheet", "item", "standard-form"],
+    classes: ["pf1", "sheet", "item", "standard-form"],
     position: {
       width: 800,
       height: 640,
@@ -1482,7 +1482,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
             title: game.i18n.format("PF1.ScriptCalls.Delete.Title", { script: script.name }),
             icon: "fa-solid fa-trash",
           },
-          classes: ["pf1-v2", "delete-prompt", "delete-script-call"],
+          classes: ["pf1", "delete-prompt", "delete-script-call"],
           content: `<p>${game.i18n.format("PF1.ScriptCalls.Delete.Confirm", { item: this.item.name })}</p>`,
           modal: true, // Require dialog to be resolved
         });
@@ -1781,7 +1781,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
 
         const result = await foundry.applications.api.DialogV2.wait({
           window: { title: game.i18n.format("PF1.ScriptCalls.SelectCategory") },
-          classes: ["pf1-v2", "script-category-select", "standard-form"],
+          classes: ["pf1", "script-category-select", "standard-form"],
           content: await foundry.applications.handlebars.renderTemplate(
             "systems/pf1/templates/apps/script-category-select.hbs",
             {
@@ -2094,7 +2094,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
             title: game.i18n.localize("PF1.Links.Delete.Title"),
             icon: "fa-solid fa-trash",
           },
-          classes: ["pf1-v2", "delete-prompt", "delete-change"],
+          classes: ["pf1", "delete-prompt", "delete-change"],
           content: `<p>${game.i18n.format("PF1.Links.Delete.Confirm", { item: this.item.name })}</p>`,
           modal: true, // Require dialog to be resolved
         });
@@ -2460,7 +2460,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
             title: game.i18n.localize("PF1.Changes.Delete.Title"),
             icon: "fa-solid fa-trash",
           },
-          classes: ["pf1-v2", "delete-prompt", "delete-change"],
+          classes: ["pf1", "delete-prompt", "delete-change"],
           content: `<p>${game.i18n.format("PF1.Changes.Delete.Confirm", { item: this.item.name })}</p>`,
           modal: true, // Require dialog to be resolved
         });
@@ -2531,7 +2531,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
             title: game.i18n.localize("PF1.ContextNotes.Delete.Title"),
             icon: "fa-solid fa-trash",
           },
-          classes: ["pf1-v2", "delete-prompt", "delete-change"],
+          classes: ["pf1", "delete-prompt", "delete-change"],
           content: `<p>${game.i18n.format("PF1.ContextNotes.Delete.Confirm", { item: this.item.name })}</p><blockquote>${note?.text}</blockquote>`,
           modal: true, // Require dialog to be resolved
         });
@@ -2675,7 +2675,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
             title: game.i18n.format("PF1.CardNotes.Delete.Title"),
             icon: "fa-solid fa-trash",
           },
-          classes: ["pf1-v2", "delete-prompt", "delete-card-note"],
+          classes: ["pf1", "delete-prompt", "delete-card-note"],
           content: `<p>${game.i18n.format("PF1.CardNotes.Delete.Confirm", { item: this.item.name })}</p><blockquote>${toDeleteNote.text}</blockquote>`,
           modal: true, // Require dialog to be resolved
         });

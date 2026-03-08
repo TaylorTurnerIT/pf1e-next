@@ -1,4 +1,4 @@
-.pf1-v2.sheet:is(.actor, .item, .action) {
+.pf1.sheet:is(.actor, .item, .action) {
   .window-content {
     /* Reduce Foundry's excessive padding */
     /* Sheets are designed for lesser padding */

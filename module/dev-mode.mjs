@@ -29,7 +29,7 @@ Hooks.on("renderApplication", (app, html) => {
 });
 
 Hooks.on("renderApplicationV2", (app, html) => {
-  if (!app.element.classList.contains("pf1-v2")) return;
+  if (!app.element.classList.contains("pf1")) return;
 
   const actions = app.options.actions;
 

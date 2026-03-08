@@ -1,4 +1,4 @@
-.pf1-v2.sheet:is(.actor, .item) {
+.pf1.sheet:is(.actor, .item) {
   .item-list {
     :is(.item, .action) {
       :is(.action-summary, .item-summary) {

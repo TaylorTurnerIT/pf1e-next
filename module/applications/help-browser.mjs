@@ -12,7 +12,7 @@ export class HelpBrowserPF extends HandlebarsApplicationMixin(ApplicationV2) {
   /** @hidden */
   static DEFAULT_OPTIONS = {
     id: "pf1-help-browser",
-    classes: ["pf1-v2", "help-browser"],
+    classes: ["pf1", "help-browser"],
     window: {
       title: "PF1.Help.Label",
       icon: "fa-solid fa-book",

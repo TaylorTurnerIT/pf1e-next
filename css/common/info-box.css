@@ -1,5 +1,5 @@
 .pf1,
-.pf1-v2 {
+.pf1 {
   .info-box,
   .info-box-header {
     --color-border: var(--pf1-border-dark);
@@ -146,8 +146,8 @@
 }
 
 @scope (.theme-dark) to (.themed) {
-  .pf1-v2,
-  :scope.pf1-v2 {
+  .pf1,
+  :scope.pf1 {
     .info-box > h5 {
       background-color: var(--color-dark-2);
     }

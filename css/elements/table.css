@@ -1,4 +1,4 @@
-.pf1-v2 table {
+.pf1 table {
   --table-header-border-color: var(--pf1-table-border);
 
   margin: 0;
@@ -51,8 +51,8 @@
 }
 
 @scope (.theme-dark) to (.themed) {
-  .pf1-v2,
-  :scope.pf1-v2 {
+  .pf1,
+  :scope.pf1 {
     table {
       th {
         background-color: rgba(127, 127, 127, 0.2);

@@ -2,7 +2,7 @@
  * Styles common to all sheets.
  */
 
-.pf1-v2.sheet {
+.pf1.sheet {
   .lockable {
     &.hide-contents {
       > * {

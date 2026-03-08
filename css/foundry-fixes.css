@@ -1,13 +1,13 @@
 /* Fixes for Foundry styling breaking things. */
 
 .pf1,
-.pf1-v2 {
+.pf1 {
   .disabled {
     pointer-events: inherit; /* Foundry kills pointer events */
   }
 }
 
-.application.pf1-v2 {
+.application.pf1 {
   label.checkbox {
     height: unset;
     line-height: unset;

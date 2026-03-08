@@ -335,7 +335,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   static DEFAULT_OPTIONS = {
     tag: "form",
     id: "level-up-{id}",
-    classes: ["pf1-v2", "level-up"],
+    classes: ["pf1", "level-up"],
     position: {
       width: 820,
     },

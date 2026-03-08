@@ -26,7 +26,7 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
       submitOnChange: false,
       closeOnSubmit: false,
     },
-    classes: ["pf1-v2", "trait-selector", "standard-form"],
+    classes: ["pf1", "trait-selector", "standard-form"],
     window: {
       icon: "fa-solid fa-list-check",
       minimizable: false,

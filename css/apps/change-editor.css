@@ -1,4 +1,4 @@
-.pf1-v2.application.sheet.change-editor {
+.pf1.application.sheet.change-editor {
   .window-content {
     .form-body {
       display: flex;
@@ -29,14 +29,14 @@
           white-space: nowrap;
 
           background-color: var(--table-header-bg-color);
-          border: var(--pf1-v2-border-width) solid var(--pf1-v2-border-input);
+          border: var(--pf1-border-width) solid var(--pf1-border-input);
           border-right: unset;
           padding: 0 0.5rem;
           height: var(--input-height);
           line-height: var(--input-height);
           font-size: var(--font-size-14);
-          border-top-left-radius: var(--pf1-v2-border-radius);
-          border-bottom-left-radius: var(--pf1-v2-border-radius);
+          border-top-left-radius: var(--pf1-border-radius);
+          border-bottom-left-radius: var(--pf1-border-radius);
         }
 
         input {
@@ -47,7 +47,7 @@
     }
 
     :is(.change-target.invalid, :invalid) {
-      outline: 2px dashed var(--pf1-v2-border-error);
+      outline: 2px dashed var(--pf1-border-error);
     }
 
     .change-target {

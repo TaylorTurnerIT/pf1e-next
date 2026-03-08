@@ -31,7 +31,7 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
       openMacro: this._onOpenMacro,
       copyUuid: { handler: this.#onCopyUuid, buttons: [0, 2] },
     },
-    classes: ["pf1-v2", "script-editor", "standard-form"],
+    classes: ["pf1", "script-editor", "standard-form"],
     window: {
       icon: "fa-solid fa-code",
       minimizable: false,

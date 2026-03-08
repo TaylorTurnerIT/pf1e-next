@@ -1,4 +1,4 @@
-.pf1-v2.migration-issues {
+.pf1.migration-issues {
   min-height: 300px;
   max-height: 560px;
 
@@ -81,8 +81,8 @@
 }
 
 @scope (.theme-light) to (.themed) {
-  .pf1-v2,
-  :scope.pf1-v2 {
+  .pf1,
+  :scope.pf1 {
     &.migration-issues {
       --list-alt-background: rgba(0, 0, 0, 0.1);
       --list-header-background: #a99f91;
@@ -93,8 +93,8 @@
 }
 
 @scope (.theme-dark) to (.themed) {
-  .pf1-v2,
-  :scope.pf1-v2 {
+  .pf1,
+  :scope.pf1 {
     &.migration-issues {
       --list-alt-background: rgba(255, 255, 255, 0.05);
       --list-header-background: black;

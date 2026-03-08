@@ -23,7 +23,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   static DEFAULT_OPTIONS = {
     tag: "form",
     id: "action-dialog-{id}",
-    classes: ["pf1-v2", "action-dialog", "standard-form"],
+    classes: ["pf1", "action-dialog", "standard-form"],
     window: {
       icon: "ra ra-crossed-swords",
     },

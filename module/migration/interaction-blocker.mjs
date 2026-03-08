@@ -18,7 +18,7 @@ export class UserInteractionBlocker extends foundry.applications.api.HandlebarsA
   static DEFAULT_OPTIONS = {
     tag: "dialog",
     id: "pf1-interaction-blocker",
-    classes: ["pf1-v2", "pf1-interaction-blocker", "themed", "theme-light"],
+    classes: ["pf1", "pf1-interaction-blocker", "themed", "theme-light"],
     window: {
       frame: false,
     },

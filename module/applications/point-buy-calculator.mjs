@@ -37,7 +37,7 @@ export class PointBuyCalculator extends HandlebarsApplicationMixin(DocumentSheet
       submitOnChange: false,
       closeOnSubmit: true,
     },
-    classes: ["pf1-v2", "pointbuy-calculator", "standard-form"],
+    classes: ["pf1", "pointbuy-calculator", "standard-form"],
     window: {
       icon: "fa-solid fa-seedling",
       minimizable: false,

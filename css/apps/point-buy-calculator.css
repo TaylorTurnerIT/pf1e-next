@@ -1,11 +1,11 @@
-.pf1-v2.application.pointbuy-calculator {
+.pf1.application.pointbuy-calculator {
   .info {
     .usage {
       text-align: center;
 
       &.invalid {
-        color: var(--pf1-v2-text-warning);
-        text-shadow: var(--pf1-v2-text-warning-shadow);
+        color: var(--pf1-text-warning);
+        text-shadow: var(--pf1-text-warning-shadow);
       }
     }
 
@@ -31,7 +31,7 @@
     li {
       height: 2rem;
       &:nth-child(odd) {
-        background-color: var(--pf1-v2-background-fade-10);
+        background-color: var(--pf1-background-fade-10);
       }
     }
 

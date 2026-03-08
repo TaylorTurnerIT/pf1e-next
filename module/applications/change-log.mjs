@@ -186,7 +186,7 @@ export class ChangeLog extends HandlebarsApplicationMixin(ApplicationV2) {
   /** @hidden */
   static DEFAULT_OPTIONS = {
     id: "pf1-changelog",
-    classes: ["pf1-v2", "changelog"],
+    classes: ["pf1", "changelog"],
     window: {
       icon: "fa-solid fa-receipt",
       minimizable: true,

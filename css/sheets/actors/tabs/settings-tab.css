@@ -1,4 +1,4 @@
-.pf1-v2.sheet.actor .tab.settings {
+.pf1.sheet.actor .tab.settings {
   overflow: hidden scroll;
   gap: 0.5em;
 
@@ -85,8 +85,8 @@
 }
 
 @scope (.theme-dark) to (.themed) {
-  .pf1-v2,
-  :scope.pf1-v2 {
+  .pf1,
+  :scope.pf1 {
     &.sheet.actor {
       .tab.settings {
         .links > div h3 {

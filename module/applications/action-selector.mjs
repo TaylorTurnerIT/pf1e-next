@@ -8,7 +8,7 @@ const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api
 export class ActionSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
   /** @hidden */
   static DEFAULT_OPTIONS = {
-    classes: ["pf1-v2", "action-selector"],
+    classes: ["pf1", "action-selector"],
     window: {
       icon: "fa-solid fa-screwdriver-wrench",
       minimizable: false,

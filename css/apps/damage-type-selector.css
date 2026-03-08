@@ -1,4 +1,4 @@
-.pf1-v2.application.damage-type-selector {
+.pf1.application.damage-type-selector {
   .form-body {
     display: flex;
     flex-direction: column;
@@ -23,7 +23,7 @@
       }
 
       .damage-modifiers {
-        border-left: var(--pf1-v2-border-width) solid var(--pf1-v2-border-muted);
+        border-left: var(--pf1-border-width) solid var(--pf1-border-muted);
         padding-left: 0.5rem;
 
         .icon-row {
@@ -47,7 +47,7 @@
             content: "";
             flex: 1;
             height: 1px;
-            border-top: var(--pf1-v2-border-width) solid var(--pf1-v2-border-muted);
+            border-top: var(--pf1-border-width) solid var(--pf1-border-muted);
           }
         }
 
@@ -73,7 +73,7 @@
         padding: 0.25rem;
         align-items: center;
         position: relative;
-        border: var(--pf1-v2-border-width) solid transparent;
+        border: var(--pf1-border-width) solid transparent;
 
         display: grid;
         justify-items: center;

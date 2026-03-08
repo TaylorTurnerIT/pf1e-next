@@ -1,4 +1,4 @@
-.pf1-v2.sheet.actor.npc.lite {
+.pf1.sheet.actor.npc.lite {
   &:not(.minimizing, .minimized, .maximizing, .maximized) {
     min-width: 360px;
     min-height: 540px;

@@ -1,5 +1,5 @@
 /* Shared by actor and container sheets */
-.pf1-v2.sheet.application {
+.pf1.sheet.application {
   .window-content header {
     .currency {
       display: flex;
@@ -63,8 +63,8 @@
 }
 
 @scope (.theme-light) to (.themed) {
-  .pf1-v2,
-  :scope.pf1-v2 {
+  .pf1,
+  :scope.pf1 {
     &.application .window-content {
       .currency {
         --input-border-color: red;

@@ -1,4 +1,4 @@
-.pf1-v2.application.document-selector {
+.pf1.application.document-selector {
   max-height: 720px;
 
   .window-content > section {
@@ -36,14 +36,14 @@
         .document {
           padding: 0.5rem;
           margin: unset;
-          border: var(--pf1-v2-border-width) solid transparent;
+          border: var(--pf1-border-width) solid transparent;
 
           &:hover {
-            border-color: var(--pf1-v2-border-muted);
+            border-color: var(--pf1-border-muted);
           }
 
           &:has(input:checked) {
-            border-color: var(--pf1-v2-border-primary);
+            border-color: var(--pf1-border-primary);
           }
 
           label {

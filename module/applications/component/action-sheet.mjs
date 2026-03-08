@@ -33,7 +33,7 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = {
     tag: "form",
     id: "action-sheet-{id}",
-    classes: ["pf1-v2", "sheet", "action", "standard-form"],
+    classes: ["pf1", "sheet", "action", "standard-form"],
     window: {
       icon: "fa-solid fa-hand-sparkles",
       resizable: true,
@@ -694,7 +694,7 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
             title: game.i18n.format("PF1.CardNotes.Delete.Title"),
             icon: "fa-solid fa-trash",
           },
-          classes: ["pf1-v2", "delete-prompt", "delete-card-note"],
+          classes: ["pf1", "delete-prompt", "delete-card-note"],
           content: `<p>${game.i18n.format("PF1.CardNotes.Delete.Confirm", { item: this.action.name })}</p><blockquote>${toDeleteNote}</blockquote>`,
           modal: true, // Require dialog to be resolved
         });
@@ -749,7 +749,7 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
             }),
             icon: "fa-solid fa-trash",
           },
-          classes: ["pf1-v2", "delete-prompt", "delete-change"],
+          classes: ["pf1", "delete-prompt", "delete-change"],
           content: `<p>${game.i18n.format("PF1.Conditionals.Delete.Confirm", { item: this.item.name })}</p>`,
           modal: true, // Require dialog to be resolved
         });
@@ -808,7 +808,7 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
             }),
             icon: "fa-solid fa-trash",
           },
-          classes: ["pf1-v2", "delete-prompt", "delete-change"],
+          classes: ["pf1", "delete-prompt", "delete-change"],
           content: `<p>${game.i18n.format("PF1.Conditionals.Modifiers.Delete.Confirm", { item: this.item.name })}</p>`,
           modal: true, // Require dialog to be resolved
         });

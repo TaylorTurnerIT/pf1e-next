@@ -17,7 +17,7 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
       submitOnChange: false,
       closeOnSubmit: false,
     },
-    classes: ["pf1-v2", "material-selector", "standard-form"],
+    classes: ["pf1", "material-selector", "standard-form"],
     window: {
       icon: "fa-solid fa-list-check",
       minimizable: false,
