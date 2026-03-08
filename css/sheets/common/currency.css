@@ -1,6 +1,6 @@
 /* Shared by actor and container sheets */
-.pf1.sheet.application {
-  .window-content header {
+.pf1 {
+  :where(.window-content header) {
     .currency {
       display: flex;
       flex-flow: nowrap;
@@ -46,8 +46,6 @@
       span.text-box {
         flex: 1;
         text-align: center;
-        border: unset;
-        border-bottom: 1px solid var(--color-border);
         margin: 0;
         padding: 0;
 
@@ -57,6 +55,13 @@
 
       .convert-currency {
         flex: 0;
+      }
+    }
+
+    /* Underline here to allow hover styling to override it  */
+    :where(.currency) {
+      span.text-box {
+        border-bottom: 1px solid var(--color-border);
       }
     }
   }

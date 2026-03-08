@@ -88,21 +88,9 @@
               color: var(--pf1-olive);
             }
 
-            input[type="text"] {
-              vertical-align: baseline;
-              dominant-baseline: middle;
-            }
-
             select {
               width: 50%;
               height: 1.5rem;
-              vertical-align: baseline;
-              dominant-baseline: middle;
-            }
-
-            label.checkbox {
-              vertical-align: baseline;
-              dominant-baseline: middle;
             }
           }
         }

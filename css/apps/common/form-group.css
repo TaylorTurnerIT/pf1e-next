@@ -1,6 +1,18 @@
-.pf1.application .window-content .form-group {
+.pf1 :where(.window-content) .form-group {
+  .form-fields {
+    gap: 0 0.3rem;
+
+    label.checkbox {
+      /* Add space for checkbox hover style at right edge */
+      &:last-child {
+        margin-right: 3px;
+      }
+    }
+  }
+
   &.stacked {
     line-height: 1.5;
+    margin: 0 3px;
 
     display: flex;
     flex-flow: row wrap;
@@ -14,12 +26,6 @@
     label {
       white-space: nowrap;
       font-weight: normal; /* Undo Foundry styling */
-
-      &.checkbox {
-        &:hover {
-          color: var(--color-form-label-hover);
-        }
-      }
     }
 
     input[type="checkbox"] {

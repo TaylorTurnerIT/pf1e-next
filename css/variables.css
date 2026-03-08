@@ -10,6 +10,14 @@
   --pf1-header-height: 100px;
 
   --pf1-table-border: rgb(136, 136, 136);
+
+  --transition-delay: 500ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf1 {
+    --transition-delay: 200ms; /* a11y: May need to be even shorter? */
+  }
 }
 
 @scope (.theme-dark) to (.themed) {

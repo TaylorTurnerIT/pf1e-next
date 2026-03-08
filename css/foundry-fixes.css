@@ -8,8 +8,7 @@
 
 .application.pf1 {
   label.checkbox {
-    height: unset;
-    line-height: unset;
+    line-height: 1;
   }
 
   :is(ol, ul) {

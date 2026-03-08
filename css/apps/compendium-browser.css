@@ -1,7 +1,10 @@
 .application.pf1.compendium-browser {
-  .window-content {
+  :where(.window-content) {
     --input-height: revert;
-    --transition-delay: 500ms;
+
+    input[type="checkbox"] {
+      --checkbox-size: var(--font-size-14);
+    }
 
     flex: 1;
 
@@ -87,7 +90,7 @@
 
           h3 {
             text-align: center;
-            margin: 0.25rem 0.3rem;
+            margin: 0.2rem 0.3rem;
             border: unset;
             cursor: pointer;
             display: grid;
@@ -170,15 +173,21 @@
               grid-template-columns: 1fr 1fr;
               margin: 0;
               padding: 0;
-              gap: 0;
+              gap: 3px;
               list-style: none;
+              margin-bottom: 3px; /* Ensures hover style doesn't clip */
 
               .filter-choice {
                 display: flex;
                 flex-flow: row nowrap;
+                gap: 0.3rem;
+                padding: 3px; /* Ensures hover box doesn't hug content */
+                margin: 0 3px; /* Ensures hover style doesn't clip */
+                line-height: 1;
 
                 > input[type="checkbox"] {
                   flex: 0;
+                  margin: 0;
                 }
 
                 > label {
@@ -190,11 +199,11 @@
                 outline-color: transparent;
 
                 &:hover {
-                  background-color: var(--pf1-compendium-filter-hover-bg);
+                  background-color: var(--pf1-input-hover-bg);
                 }
 
                 &:has(input[type="checkbox"]):hover {
-                  outline: var(--pf1-compendium-filter-hover-outline);
+                  outline: var(--pf1-input-hover-outline);
                   border-radius: 5px;
                 }
               }
@@ -421,9 +430,6 @@
       --pf1-compendium-filter-hover: var(--color-text-primary);
       --pf1-compendium-filter-hover-shadow: 0 0 10px red;
 
-      --pf1-compendium-filter-hover-bg: var(--pf1-bg-dark-0);
-      --pf1-compendium-filter-hover-outline: 1px solid rgb(151, 129, 0);
-
       .filter {
         /* Darken filter borders */
         --color-border: #877;
@@ -445,9 +451,6 @@
       --pf1-compendium-filter-hover-shadow: 0 0 10px yellow;
 
       --pf1-compendium-item-hover-bg: rgba(255, 160, 0, 0.2);
-
-      --pf1-compendium-filter-hover-bg: rgba(155, 110, 0, 0.2);
-      --pf1-compendium-filter-hover-outline: 1px solid rgb(151, 129, 0);
 
       h3 {
         color: var(--pf1-text-link);

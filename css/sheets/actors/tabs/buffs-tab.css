@@ -1,4 +1,4 @@
-.pf1.sheet.actor .tab.buffs {
+.pf1:where(.actor) .tab.buffs {
   overflow: hidden;
 
   --pf1-svg-filter: invert(1);

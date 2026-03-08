@@ -14,9 +14,11 @@
       cursor: initial;
     }
 
+    transition: box-shadow var(--transition-delay), border-color var(--transition-delay);
+
     &:hover {
-      box-shadow: 0 0 8px red;
-      border-color: black;
+      box-shadow: 0 0 8px var(--pf1-color-primary);
+      border-color: var(--color-warm-2);
     }
 
     &.readonly {

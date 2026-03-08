@@ -168,7 +168,7 @@
       {{#if showIdentified}}
       {{!-- Weapon Properties --}}
       <h3 class="form-header">{{localize "PF1.WeaponProperties"}}</h3>
-      <div class="weapon-properties">
+      <div class="weapon-properties form-group stacked">
         {{#each config.weaponProperties}}
         <label class="checkbox">
           <input type="checkbox" name="system.properties.{{@key}}" {{checked (lookup @root.system.properties @key)}}>

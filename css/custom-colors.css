@@ -37,6 +37,9 @@
   --pf1-beige: #b5b3a4;
   --pf1-faint: #c9c7b8;
 
+  --pf1-dark-ochre: #978100; /* NOT USED */
+  --pf1-sienna: #d68a59; /* NOT USED */
+
   --pf1-roll-critical: #d8e9ba;
   --pf1-roll-success: hsl(201deg 66% 74%);
   --pf1-roll-success-alt: hsl(174deg 100% 8%); /* for hue rotated blocks */
@@ -92,15 +95,15 @@
   --color-text-table-header: var(--color-light-1);
 
   --pf1-tour-icon-bg: #dad8cc;
-}
 
-.pf1 {
   --pf1-color-primary: hsl(9, 100%, 12%);
   --pf1-color-secondary: hsl(28, 81%, 22%);
   --pf1-color-tertiary: hsl(24, 41%, 41%);
 
   --pf1-shade-1: #d9c98c; /* pale woodish */
   --pf1-shade-2: #8a6a46; /* very average milk chocolate brown */
+  --pf1-shade-2-pale: #a79a8a; /* lighter variant */
+  --pf1-shade-2-dark: #595146; /* darker variant */
   --pf1-shade-3: #ffedbc; /* vanilla cream */
   --pf1-shade-4: #e4cd9f; /* tan */
   /* Plus black for text */
@@ -128,6 +131,8 @@
   :scope.pf1 {
     --pf1-border-dark: #333;
 
+    --pf1-dark-bg-0: rgba(115, 97, 86, 0.2);
+
     --pf1-nav-bg: var(--table-header-bg-color);
     --pf1-control-color: var(--pf1-text-link);
 
@@ -142,6 +147,9 @@
     --pf1-faint: #766;
 
     --pf1-text-link: hsl(36, 100%, 80%);
+
+    --pf1-input-hover-bg: var(--pf1-dark-bg-0);
+    --pf1-input-hover-outline: 1px solid var(--pf1-shade-2-dark);
   }
 }
 
@@ -154,5 +162,8 @@
 
     --pf1-text-link: saddlebrown;
     --color-text-accent: saddlebrown;
+
+    --pf1-input-hover-bg: var(--pf1-bg-dark-0);
+    --pf1-input-hover-outline: 1px solid var(--pf1-shade-2-pale);
   }
 }

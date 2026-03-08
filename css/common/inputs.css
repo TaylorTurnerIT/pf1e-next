@@ -122,6 +122,25 @@
   input.text-box {
     text-align: center;
   }
+
+  label.checkbox {
+    transition: background var(--transition-delay), outline var(--transition-delay);
+    outline: 1px solid transparent;
+    padding: 2px 3px;
+
+    input {
+      margin: 0;
+    }
+
+    &:has(input:not(:disabled)) {
+      &:hover {
+        color: var(--color-form-label-hover);
+        outline: var(--pf1-input-hover-outline);
+        background: var(--pf1-input-hover-bg);
+        border-radius: 3px;
+      }
+    }
+  }
 }
 
 @scope (.theme-dark) to (.themed) {

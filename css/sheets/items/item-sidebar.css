@@ -94,8 +94,8 @@
         color: var(--color-form-label-hover);
       }
 
-      margin: 0 4px; /* Disentangle from edges */
-      padding: 2px 0; /* TODO: Find a way to use gap instead? Padding keeps clickable area decently sized however. */
+      margin: 0 2px; /* Disentangle from edges */
+      padding: 2px; /* TODO: Find a way to use gap instead? Padding keeps clickable area decently sized however. */
     }
   }
 

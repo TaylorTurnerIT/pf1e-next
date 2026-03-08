@@ -1,16 +1,7 @@
-.application.pf1 {
-  .window-content {
+.pf1 {
+  :where(.window-content) {
     label[for] {
       cursor: pointer;
-    }
-
-    label.checkbox {
-      &:hover {
-        background-color: var(--pf1-background-fade-10);
-        border-radius: 3px;
-
-        color: var(--color-form-label-hover);
-      }
     }
 
     .button {
