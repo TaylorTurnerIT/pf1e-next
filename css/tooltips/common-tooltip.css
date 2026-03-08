@@ -11,9 +11,6 @@
 
   text-align: center; /* V13 makes these left-aligned */
 
-  /* Copy of Foundry colors for apps */
-  --color-underline-header: #782e22;
-
   code {
     display: inline; /* Fix Foundry turning it into block element */
     padding: unset; /* Undo massive padding used by Foundry */
@@ -41,7 +38,7 @@
 
   h5 {
     font-size: var(--font-size-16);
-    border-bottom: 1px solid var(--color-underline-header);
+    border-bottom: 1px solid var(--pf1-header-underline);
   }
 
   &.extended {
@@ -63,7 +60,7 @@
     }
 
     > h4 {
-      border-bottom: 1px solid var(--color-underline-header);
+      border-bottom: 1px solid var(--pf1-header-underline);
     }
 
     > :is(h3, h4, h5),
@@ -153,7 +150,7 @@
       .content-link,
       .inline-preroll.inline-formula {
         background-color: rgba(255, 255, 255, 0.1);
-        border-color: var(--color-border-dark-5);
+        border-color: var(--color-border);
         color: white;
         i.fa-dice-d20 {
           color: #a0a099;

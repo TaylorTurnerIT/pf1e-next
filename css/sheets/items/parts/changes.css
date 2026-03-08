@@ -37,10 +37,6 @@
           background-color: var(--pf1-bg-dark-05);
         }
 
-        label {
-          color: var(--color-text-dark-6);
-        }
-
         > .operator {
           grid-row: 2;
         }

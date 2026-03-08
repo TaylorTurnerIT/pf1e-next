@@ -2,7 +2,7 @@
 .inline-preroll.inline-formula {
   background: #ddd;
   padding: 0 3px;
-  border: 1px solid var(--color-border-light-primary);
+  border: 1px solid var(--color-border);
   border-radius: 2px;
   white-space: nowrap;
   word-break: break-all;

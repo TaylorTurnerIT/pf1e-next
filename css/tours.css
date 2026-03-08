@@ -9,6 +9,6 @@
     /* Same as the tooltip. SVG needs static dimensions */
     width: var(--font-size-16);
     height: var(--font-size-16);
-    background-color: var(--color-select-option-bg, var(--color-text-primary));
+    background-color: var(--pf1-tour-icon-bg);
   }
 }

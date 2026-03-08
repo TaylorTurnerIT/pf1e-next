@@ -36,7 +36,7 @@ a.pf1-enriched {
     cursor: initial;
 
     > i {
-      color: var(--color-text-dark-5);
+      color: var(--color-dark-5);
     }
   }
 }
@@ -45,8 +45,14 @@ a.pf1-enriched {
   a.pf1-enriched.pf1-link {
     --pf1-button-bg: #ddd;
     --pf1-button-broken-bg: #ecc;
-    --pf1-button-outline: var(--color-border-light-tertiary, var(--color-border-light-secondary));
+    --pf1-button-outline: var(--color-border);
     --pf1-button-text: inherit;
+
+    &.pf1-info {
+      > i {
+        color: var(--color-dark-6);
+      }
+    }
   }
 }
 
@@ -54,7 +60,7 @@ a.pf1-enriched {
   a.pf1-enriched.pf1-link {
     --pf1-button-bg: #ddd;
     --pf1-button-broken-bg: #ecc;
-    --pf1-button-outline: var(--color-border-light-tertiary, var(--color-border-light-secondary));
+    --pf1-button-outline: color-mix(in srgb, var(--color-light-5) 60%, transparent);
     --pf1-button-text: inherit;
 
     &:hover {

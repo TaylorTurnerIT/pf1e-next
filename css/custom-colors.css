@@ -77,7 +77,7 @@
   --pf1-invalid-input-border: 2px solid var(--pf1-rust);
   --pf1-invalid-input-bg: rgba(255, 0, 0, 0.05);
 
-  --pf1-header-underline: var(--color-underline-header, var(--pf1-rust));
+  --pf1-header-underline: var(--pf1-rust);
 
   --pf1-control-color: var(--pf1-olive);
 
@@ -86,6 +86,13 @@
   --pf1-nav-bg: #333;
 
   --pf1-nav-active-bg: var(--pf1-header-bg);
+
+  /* Border color for inactive inputs  */
+  --input-border-inactive: transparent;
+  /* Text color for table headers with dark background */
+  --color-text-table-header: var(--color-light-1);
+
+  --pf1-tour-icon-bg: #dad8cc;
 }
 
 .pf1-v2 {

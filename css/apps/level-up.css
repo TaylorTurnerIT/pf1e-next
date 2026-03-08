@@ -309,7 +309,7 @@
 
         &.fcb {
           .notes {
-            border: 1px dashed var(--color-border-light-tertiary);
+            border: 1px dashed var(--color-border);
             border-radius: 0.5em;
             padding: 0 0.3em;
           }

@@ -106,7 +106,7 @@
       }
 
       &:is(:read-only, :disabled) {
-        border: 1px solid var(--pf1-source-border-inactive);
+        border: 1px solid var(--input-border-inactive);
 
         box-shadow: unset; /* Remove Foundry styling */
       }
@@ -162,7 +162,6 @@
       --pf1-source-text: var(--color-text-primary);
 
       --pf1-source-border: var(--pf1-tan);
-      --pf1-source-border-inactive: var(--color-border-dark-4);
 
       .validation {
         --valid-color: mediumseagreen;
@@ -183,7 +182,6 @@
       --pf1-source-text: var(--color-text-primary);
 
       --pf1-source-border: var(--pf1-tan);
-      --pf1-source-border-inactive: var(--color-border-light-secondary);
 
       .validation {
         --valid-color: darkgreen;

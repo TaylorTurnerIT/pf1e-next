@@ -277,7 +277,7 @@
         --pf1-switch-active-bg: gold;
         --pf1-switch-inactive-hover: burlywood;
         --pf1-switch-bg: var(--pf1-faint);
-        --pf1-switch-border: var(--color-border-light-tertiary);
+        --pf1-switch-border: var(--color-border);
       }
 
       .total {
@@ -309,7 +309,7 @@
         --pf1-switch-active-color: black;
         --pf1-switch-inactive-hover: #52504d; /* TODO: Fix this */
         --pf1-switch-bg: #32302d; /* TODO: Fix this */
-        --pf1-switch-border: var(--color-border-light-tertiary);
+        --pf1-switch-border: var(--color-border);
       }
 
       .total {

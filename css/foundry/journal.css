@@ -8,8 +8,7 @@
 
     /* Add header coloring to headers in body as well, mimic Foundry coloring here */
     tbody th {
-      background: rgba(0, 0, 0, 0.5);
-      color: var(--color-text-light-highlight);
+      color: var(--color-text-table-header);
       text-shadow: 1px 1px var(--color-shadow-dark);
     }
 
@@ -24,6 +23,22 @@
       &:nth-child(2) {
         text-align: center;
       }
+    }
+  }
+}
+
+@scope (.theme-light) to (.themed) {
+  .journal-page-content {
+    table tbody th {
+      background: rgba(0, 0, 0, 0.2);
+    }
+  }
+}
+
+@scope (.theme-dark) to (.themed) {
+  .journal-page-content {
+    table tbody th {
+      background: var(--color-cool-4);
     }
   }
 }
