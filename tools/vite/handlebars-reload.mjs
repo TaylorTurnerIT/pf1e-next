@@ -44,9 +44,9 @@ export default function handlebarsReload() {
     const content = await fsp.readFile(ctx.file, { encoding: "utf8" });
     queue.set(file, content);
 
-    logger.info(`Hot-reloading ${file}`);
+    logger.info(`Hot-reloading HBS: ${file}`);
     delayedReload();
-    await copyFile(ctx.file, file, { logger, outDir: config.build.outDir });
+    await copyFile(ctx.file, file, { logger, outDir: config.build.outDir, verbose: false });
   }
 
   return {

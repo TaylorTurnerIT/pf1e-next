@@ -55,7 +55,7 @@ async function rebuildCSS(devMode = true) {
     const { css, map } = bundleCSS();
 
     const OUT_FILE = DEV_MODE ? DEV_OUT : BUILD_OUT;
-    logger.info(`Writing ${OUT_FILE}`);
+    if (!devMode) logger.info(`Writing /${OUT_FILE}`);
 
     await Promise.all([writeFile(OUT_FILE, css), writeFile(`${OUT_FILE}.map`, map)]);
 

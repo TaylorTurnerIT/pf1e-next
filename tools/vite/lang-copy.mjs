@@ -61,9 +61,9 @@ export default function langCopy() {
       const file = ctx.file.split("/lang/").pop();
       const content = await fsp.readFile(ctx.file, { encoding: "utf8" });
 
-      logger.info(`Hot-reloading ${file}`);
+      logger.info(`Hot-reloading i18n: ${file}`);
       hotReload(path.basename(file, ".json"), file, JSON.parse(content));
-      await copyFile(ctx.file, file, { logger, outDir: OUT_DIR, cc: PUBLIC_DIR });
+      await copyFile(ctx.file, file, { logger, outDir: OUT_DIR, cc: PUBLIC_DIR, verbose: false });
     },
 
     async buildStart() {
