@@ -1053,7 +1053,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
 
     if (this.levelUp.isMythic) return;
 
-    if (this.config.level.hd.delta === 0) return;
+    if (this.levelUp.level.hd.delta === 0) return;
 
     // Maximize auto health, too.
     if (this.levelUp.health.maximized > 0) {
