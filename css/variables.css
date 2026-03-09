@@ -26,12 +26,3 @@
     --pf1-table-border: #333;
   }
 }
-
-.pf1 {
-  /* Embedded noise texture, no need for separate file */
-  --noise-texture: url("data:image/svg+xml;utf8,\
-<svg xmlns='http://www.w3.org/2000/svg' width='8' height='8'>\
-<filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/></filter>\
-<rect width='8' height='8' filter='url(#n)' opacity='0.15'/>\
-</svg>");
-}
