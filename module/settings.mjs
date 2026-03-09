@@ -83,6 +83,16 @@ export function registerSystemSettings() {
   });
 
   /**
+   * Is this the first launch of the world?
+   */
+  game.settings.register("pf1", "firstLaunch", {
+    scope: "world",
+    config: false,
+    type: Boolean,
+    default: true,
+  });
+
+  /**
    * Track when the last changelog was shown
    */
   game.settings.register("pf1", "changelogVersion", {

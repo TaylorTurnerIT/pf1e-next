@@ -1,0 +1,84 @@
+<section>
+  <header>
+    <p class="info">{{localize "PF1.Application.Settings.Campaign.Description"}}</p>
+  </header>
+
+  <fieldset class="general">
+    <legend>{{localize "PF1.Application.Settings.Campaign.Basics"}}</legend>
+
+    <!-- Health -->
+    {{formGroup fields.string name="health.pc" classes="slim" rootId=rootId
+      value=config.health.pc choices=choices.health blank=false
+      label="PF1.Application.Settings.Campaign.Health.PC" localize=true}}
+    {{formGroup fields.string name="health.npc" classes="slim" rootId=rootId
+      value=config.health.npc choices=choices.health blank=false
+      label="PF1.Application.Settings.Campaign.Health.NPC" localize=true}}
+
+    <!-- Experience Track -->
+    {{formGroup fields.string name="experience" classes="slim" rootId=rootId
+      value=config.experience choices=choices.experience blank=false
+      label="PF1.Application.Settings.Experience.Track.Label" localize=true}}
+
+    <!-- System of Units -->
+    {{formGroup fields.string name="systemOfUnits" classes="slim" rootId=rootId
+      value=config.systemOfUnits choices=choices.systemOfUnits blank=false
+      label="PF1.SETTINGS.Units.System" localize=true}}
+  </fieldset>
+
+  <fieldset class="optional">
+    <legend>{{localize "PF1.Application.Settings.Campaign.Optional"}}</legend>
+
+    <!-- Revised Action Economy -->
+    {{formGroup fields.boolean name="optional.revisedActionEconomy" classes="slim" rootId=rootId
+      value=config.optional.revisedActionEconomy
+      label="PF1.SETTINGS.UnchainedActionEconomyN" localize=true}}
+
+    <!-- Fractional Base Bonuses -->
+    {{formGroup fields.boolean name="optional.fractionalBaseBonuses" classes="slim" rootId=rootId
+      value=config.optional.fractionalBaseBonuses
+      label="PF1.SETTINGS.VariantRules.FractionalBaseBonuses" localize=true}}
+
+    <!-- Background Skills -->
+    {{formGroup fields.boolean name="optional.backgroundSkills" classes="slim" rootId=rootId
+      value=optional.backgroundSkills
+      label="PF1.SETTINGS.VariantRules.BackgroundSkills" localize=true}}
+
+    <!-- Wound Thresholds -->
+    {{formGroup fields.boolean name="health.woundThresholds" classes="slim" rootId=rootId
+      value=config.health.woundThresholds
+      label="PF1.Application.Settings.Health.WoundThresholds.Label" localize=true}}
+
+    <!-- Wounds & Vigor -->
+    {{formGroup fields.boolean name="health.woundsAndVigor" classes="slim" rootId=rootId
+      value=config.health.woundsAndVigor
+      disabled=config.health.woundThresholds
+      label="PF1.Application.Settings.Health.WoundsAndVigor.Label" localize=true }}
+  </fieldset>
+
+  <fieldset class="other">
+    <legend>{{localize "PF1.Application.Settings.Campaign.Transparency"}}</legend>
+
+    <!-- Obfuscate Rolls -->
+    {{formGroup fields.boolean name="options.obfuscateRolls" classes="slim" rootId=rootId
+      value=config.options.obfuscateRolls
+      label="PF1.SETTINGS.Chat.ObscureInlineRolls" localize=true}}
+
+    <!-- Obfuscate DCs -->
+    {{formGroup fields.boolean name="options.obfuscateDCs" classes="slim" rootId=rootId
+      value=config.options.obfuscateDCs
+      label="PF1.SETTINGS.Chat.ObscureSaveDCs" localize=true}}
+  </fieldset>
+
+  <fieldset class="house-rules">
+    <legend>{{localize "PF1.Application.Settings.Campaign.HouseRules"}}</legend>
+    <!-- Weightless Currency -->
+    {{formGroup fields.boolean name="houseRules.weightlessCurrency" classes="slim" rootId=rootId
+      value=config.houseRules.weightlessCurrency
+      label="PF1.Currency.Weightless" localize=true}}
+  </fieldset>
+
+  <aside>
+    <i class="fa-solid fa-circle-info" inert></i>
+    {{localize "PF1.Application.Settings.Campaign.PostSetup"}}
+  </aside>
+</section>

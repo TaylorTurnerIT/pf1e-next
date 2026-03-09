@@ -1,0 +1,39 @@
+#campaign-setup.pf1-v2 {
+  gap: 0;
+
+  .window-content {
+    --input-height: 1.5rem;
+    gap: 0.5rem;
+
+    input[type="checkbox"] {
+      /*--checkbox-size: var(--font-size-14);*/
+    }
+
+    .info {
+      margin: 0;
+    }
+
+    > section {
+      display: flex;
+      flex-flow: column nowrap;
+      gap: 0.5rem;
+    }
+
+    header,
+    aside {
+      padding: 0 0.75rem;
+    }
+
+    fieldset {
+      display: flex;
+      flex-flow: column nowrap;
+      gap: 3px;
+
+      padding: 0.5rem;
+    }
+
+    .form-group:hover {
+      background-color: rgba(0, 0, 0, 0.05);
+    }
+  }
+}

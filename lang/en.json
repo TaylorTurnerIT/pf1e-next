@@ -3616,7 +3616,7 @@
             "Hint": "Use the Wounds and Vigor optional ruleset for this actor type."
           },
           "WoundThresholds": {
-            "Label": "Wound thresholds",
+            "Label": "Wound Thresholds",
             "Hint": "Use wound threshold optional ruleset for this actor type.",
             "VigorConflict": "Wound Thresholds has no effect with Wounds & Vigor optional rule also enabled.",
             "Disabled": "Disabled",
@@ -3655,6 +3655,23 @@
           "NoMatches": "Search found no matches.",
           "ToggleAll": "Toggle All",
           "DefaultHint": "With no filters defined, all sources are permitted."
+        },
+        "Campaign": {
+          "Title": "Pathfinder Setup",
+          "PostSetup": "More options and some with greater granulity of control and more detailed descriptions are available via system settings.",
+          "Description": "First launch system quick configuration.",
+          "Basics": "Basics",
+          "Optional": "Optional Rules",
+          "Transparency": "Transparency",
+          "HouseRules": "House Rules",
+          "Health": {
+            "PC": "PC Health",
+            "NPC": "NPC Health",
+            "max": "Maximized",
+            "avg": "Averaged",
+            "manual": "Manual Rolls"
+          },
+          "Dismiss": "Dismiss"
         }
       },
       "GetNumber": {
@@ -4031,9 +4048,9 @@
         "ArmorMultiplierToWeaponsHint": "Use armor weight and cost multipliers with weapons."
       },
       "VariantRules": {
-        "BackgroundSkills": "Use Background Skills",
+        "BackgroundSkills": "Background Skills",
         "BackgroundSkillsHint": "Use the Background Skills optional ruleset",
-        "FractionalBaseBonuses": "Use Fractional Base Bonuses",
+        "FractionalBaseBonuses": "Fractional Base Bonuses",
         "FractionalBaseBonusesHint": "Use the Fractional Base Bonuses optional ruleset"
       },
       "Token": {
@@ -4111,7 +4128,7 @@
       },
 
       "Units": {
-        "System": "System of units",
+        "System": "System of Units",
         "SystemHint": "System of units to be used in the world",
 
         "Imperial": "Imperial (feet, lbs)",

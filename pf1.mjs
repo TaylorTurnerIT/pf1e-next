@@ -713,6 +713,15 @@ Hooks.once("ready", async () => {
   }
 
   Hooks.callAll("pf1PostReady");
+
+  const firstLaunch = game.settings.get("pf1", "firstLaunch");
+  if (firstLaunch) {
+    Hooks.callAll("pf1FirstLaunch");
+
+    if (game.user.isActiveGM) {
+      pf1.applications.settings.CampaignSetup.open();
+    }
+  }
 });
 
 /* -------------------------------------------- */

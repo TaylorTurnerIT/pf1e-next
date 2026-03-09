@@ -36,12 +36,12 @@ export class ExperienceConfigModel extends foundry.abstract.DataModel {
   }
 
   static get progressionOptions() {
-    return {
-      slow: "PF1.Application.Settings.Experience.Track.Options.Slow",
-      medium: "PF1.Application.Settings.Experience.Track.Options.Medium",
+    return /** @type {const} */ ({
       fast: "PF1.Application.Settings.Experience.Track.Options.Fast",
+      medium: "PF1.Application.Settings.Experience.Track.Options.Medium",
+      slow: "PF1.Application.Settings.Experience.Track.Options.Slow",
       custom: "PF1.Application.Settings.Experience.Track.Options.Custom",
-    };
+    });
   }
 }
 

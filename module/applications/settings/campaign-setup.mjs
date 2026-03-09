@@ -1,0 +1,269 @@
+const { api } = foundry.applications;
+
+/**
+ * Campaign Setup
+ */
+export class CampaignSetup extends api.HandlebarsApplicationMixin(api.ApplicationV2) {
+  #resolvers = Promise.withResolvers();
+  get promise() {
+    return this.#resolvers.promise;
+  }
+
+  /**
+   * Configuration state tracker
+   */
+  config = {
+    health: {
+      pc: "manual",
+      npc: "manual",
+      woundThresholds: false,
+      woundsAndVigor: false,
+    },
+    experience: "medium",
+    systemOfUnits: "imperial",
+    optional: {
+      revisedActionEconomy: false,
+      fractionalBaseBonuses: false,
+      backgroundSkills: false,
+    },
+    options: {
+      obfuscateDCs: false,
+      obfuscateRolls: false,
+    },
+    houseRules: {
+      weightlessCurrency: false,
+    },
+  };
+
+  static DEFAULT_OPTIONS = {
+    tag: "form",
+    id: "campaign-setup",
+    classes: ["pf1-v2", "campaign-setup", "standard-form"],
+    window: {
+      icon: "fa-solid fa-book-atlas",
+      title: "PF1.Application.Settings.Campaign.Title",
+    },
+    position: {
+      width: 460,
+    },
+    actions: {
+      dismiss: this.#onDismiss,
+    },
+    form: {
+      handler: this.#onSave,
+      closeOnSubmit: true,
+    },
+  };
+
+  static PARTS = {
+    main: {
+      template: "systems/pf1/templates/apps/campaign-setup.hbs",
+    },
+    footer: {
+      template: "templates/generic/form-footer.hbs",
+    },
+  };
+
+  /** @override */
+  async _preparePartContext(partId, context, options) {
+    context = await super._preparePartContext(partId, context, options);
+
+    switch (partId) {
+      case "main":
+        this._prepareMainContext(context, options);
+        break;
+      case "footer":
+        context.buttons = [
+          {
+            default: true,
+            type: "submit",
+            label: "Save",
+            icon: "fa-solid fa-floppy-disk",
+          },
+          {
+            action: "dismiss",
+            type: "button",
+            label: "PF1.Application.Settings.Campaign.Dismiss",
+            icon: "fa-solid fa-ban",
+          },
+        ];
+        break;
+    }
+
+    return context;
+  }
+
+  async _prepareMainContext(context, options) {
+    context.config = this.config;
+
+    context.rootId = this.id;
+
+    context.fields = {
+      boolean: new foundry.data.fields.BooleanField(),
+      string: new foundry.data.fields.StringField(),
+    };
+
+    context.choices = {
+      health: {
+        manual: "PF1.Application.Settings.Campaign.Health.manual",
+        avg: "PF1.Application.Settings.Campaign.Health.avg",
+        max: "PF1.Application.Settings.Campaign.Health.max",
+      },
+      experience: {
+        disabled: "PF1.Disabled",
+        ...pf1.applications.settings.ExperienceConfigModel.progressionOptions,
+      },
+      systemOfUnits: {
+        imperial: "PF1.SETTINGS.Units.Imperial",
+        metric: "PF1.SETTINGS.Units.Metric",
+      },
+    };
+
+    delete context.choices.experience.custom; // Custom XP not available here
+  }
+
+  /** @override */
+  _onChangeForm(formConfig, event) {
+    switch (event.target.name) {
+      case "health.woundThresholds":
+        // Disable W&V if wound thresholds is enabled
+        this.form["health.woundsAndVigor"].disabled = event.target.checked;
+        break;
+    }
+
+    super._onChangeForm(formConfig, event);
+  }
+
+  _getClassHealthConfig(type) {
+    switch (type) {
+      case "manual":
+        return {
+          "base.auto": false,
+          "racial.auto": false,
+          "npc.auto": false,
+        };
+      case "max":
+        return {
+          "base.auto": true,
+          "base.rate": 1,
+          "racial.auto": true,
+          "racial.rate": 1,
+          "npc.auto": true,
+          "npc.rate": 1,
+        };
+      case "avg":
+        return {
+          "base.auto": true,
+          "base.rate": 0.5,
+          "base.maximized": true,
+          "racial.auto": true,
+          "racial.rate": 0.5,
+          "racial.maximized": false,
+          "npc.auto": true,
+          "npc.rate": 0.5,
+          "npc.maximized": false,
+        };
+    }
+  }
+
+  /**
+   * @this {CampaignSetup}
+   * @param {PointerEvent} event
+   * @param {HTMLFormElement} form
+   * @param {foundry.applications.ux.FormDataExtended} formData
+   */
+  static async #onSave(event, form, formData) {
+    for (const el of this.element.querySelectorAll(".window-content :is(input,select,button)")) {
+      el.disabled = true;
+    }
+
+    formData = foundry.utils.expandObject(formData.object);
+
+    /** @type {pf1.applications.settings.HealthConfigModel} */
+    const health = game.settings.get("pf1", "healthConfig").toObject();
+    health.pc.rules.woundThresholds = formData.health.woundThresholds;
+    health.pc.rules.woundsAndVigor = formData.health.woundsAndVigor ?? false;
+    health.npc.rules.woundThresholds = formData.health.woundThresholds;
+    health.npc.rules.woundsAndVigor = formData.health.woundsAndVigor ?? false;
+
+    const pcClsHpCfg = this._getClassHealthConfig(formData.health.pc);
+    foundry.utils.mergeObject(health.pc.classes, pcClsHpCfg);
+    const npcClsHpCfg = this._getClassHealthConfig(formData.health.npc);
+    foundry.utils.mergeObject(health.npc.classes, npcClsHpCfg);
+
+    health.maximized = 1;
+    health.rounding = "down";
+
+    const pHP = game.settings.set("pf1", "healthConfig", health);
+
+    const experience = game.settings.get("pf1", "experienceConfig").toObject();
+    if (formData.experience === "disabled") {
+      experience.disable = true;
+    } else {
+      experience.disable = false;
+      experience.track = formData.experience;
+    }
+    const pXP = game.settings.set("pf1", "experienceConfig", experience);
+
+    const pAE = game.settings.set("pf1", "unchainedActionEconomy", formData.optional.revisedActionEconomy);
+    const pFBB = game.settings.set("pf1", "useFractionalBaseBonuses", formData.optional.fractionalBaseBonuses);
+    const pBS = game.settings.set("pf1", "allowBackgroundSkills", formData.optional.backgroundSkills);
+
+    const pU = game.settings.set("pf1", "units", formData.systemOfUnits);
+    const pOIR = game.settings.set("pf1", "obscureInlineRolls", formData.options.obfuscateRolls);
+    const pODC = game.settings.set("pf1", "obscureSaveDCs", formData.options.obfuscateDCs);
+
+    let pCW;
+    if (formData.weightlessCurrency) {
+      pCW = game.settings.set("pf1", "coinWeight", 0);
+    }
+
+    await Promise.all([pHP, pXP, pAE, pFBB, pBS, pU, pOIR, pODC, pCW]);
+
+    await this._onSave(formData);
+
+    await game.settings.set("pf1", "firstLaunch", false);
+
+    console.debug("PF1 | Campaign configured.");
+
+    await this.close();
+
+    foundry.applications.settings.SettingsConfig.reloadConfirm({ world: true });
+  }
+
+  /**
+   * Function for modules to piggyback on if they need async handling.
+   *
+   * @param {object} formData
+   */
+  async _onSave(formData) {}
+
+  /**
+   * @this {CampaignSetup}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static #onDismiss(event, target) {
+    game.settings.set("pf1", "firstLaunch", false);
+    console.debug("PF1 | Campaign setup dismissed.");
+    this.close({ force: true });
+  }
+
+  /** @override */
+  _onClose(options) {
+    super._onClose(options);
+
+    this.#resolvers.resolve();
+  }
+
+  /**
+   * Open the app and wait for it to close.
+   *
+   * @returns {Promise<void>}
+   */
+  static open() {
+    const app = new this();
+    app.render(true);
+    return app.promise;
+  }
+}
