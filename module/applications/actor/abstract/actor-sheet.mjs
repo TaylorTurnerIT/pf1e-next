@@ -4229,7 +4229,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
         }
 
         for (const c of componentFilters) {
-          if (item.components?.[c] !== true) continue itemLoop;
+          if (item.system.components?.[c] === true) continue itemLoop;
         }
 
         items.push(item);
