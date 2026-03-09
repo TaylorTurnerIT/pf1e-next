@@ -520,6 +520,8 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    * @internal
    */
   prepareData() {
+    this.sort ??= 0;
+
     // Initialize data
     this.actionType ||= "other";
     this.activation.cost ??= 1;
@@ -750,7 +752,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     data = data.map((dataObj) => new this(dataObj).toObject());
 
     // Find sorting position
-    let sort = Math.max(0, ...parent.actions.map((a) => a.sort));
+    let sort = Math.max(0, ...parent.actions.map((a) => a.sort || 0));
 
     for (const d of data) {
       // Ensure new actions are at the end
