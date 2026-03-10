@@ -299,19 +299,6 @@ export function uniformUuid(uuid, parent) {
 }
 
 /**
- * Returns whether the user's settings and key presses signal that dialogs should be skipped.
- *
- * @deprecated
- * @returns {boolean} - True if prompt should be skipped
- */
-export const getSkipActionPrompt = () => {
-  return (
-    (game.settings.get("pf1", "skipActionDialogs") && !pf1.skipConfirmPrompt) ||
-    (!game.settings.get("pf1", "skipActionDialogs") && pf1.skipConfirmPrompt)
-  );
-};
-
-/**
  * Return map of template ID to label.
  *
  * @internal

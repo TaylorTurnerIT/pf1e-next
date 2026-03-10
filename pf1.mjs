@@ -387,16 +387,8 @@ function markDeprecations() {
   Object.defineProperties(settings, {
     getSkipActionPrompt: {
       get() {
-        foundry.utils.logCompatibilityWarning(
-          "pf1.documents.settings.getSkipActionPrompt() is deprecated with no replacement",
-          {
-            since: "PF1 vNEXT",
-            until: "PF1 vNEXT+1",
-          }
-        );
-        return pf1.utils.internal.getSkipActionPrompt;
+        throw new Error("pf1.documents.settings.getSkipActionPrompt() has been removed with no replacement");
       },
-      enumerable: false,
     },
   });
 

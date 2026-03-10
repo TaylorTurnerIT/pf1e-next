@@ -40,23 +40,3 @@
     return original_handleShareImage.call(this, { image, title, caption, uuid, showTitle });
   };
 })();
-
-/**
- * Stop releasing modifiers on HTMLButtonElement.
- *
- * Check again on proper support of popouts. How blur is handled will have to be reevaluated
- *
- * Without this {@link pf1.utils.internal.getSkipActionPrompt()} does not work with buttons.
- *
- * Introduced Foundry VTT v10.291
- * Still needed with v13.350
- */
-(function patchKeyboardManager() {
-  foundry.helpers.interaction.KeyboardManager.prototype._onFocusIn = function (event) {
-    const formElements = [HTMLInputElement, HTMLSelectElement, HTMLTextAreaElement, HTMLOptionElement];
-
-    if (event.target.isContentEditable || formElements.some((cls) => event.target instanceof cls)) {
-      this.releaseKeys();
-    }
-  };
-})();

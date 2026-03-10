@@ -2686,7 +2686,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   static async _onRest(event, target) {
     event.preventDefault();
 
-    const skipDialog = pf1.utils.internal.getSkipActionPrompt();
+    const skipDialog = event.shiftKey;
     if (skipDialog) {
       target.disabled = true;
       try {

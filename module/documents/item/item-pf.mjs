@@ -1454,8 +1454,8 @@ export class ItemPF extends ItemBasePF {
    * @param {object} options - Options
    * @param {string} [options.actionId=""] - The ID of the action to use, defaults to the first action
    * @param {number} [options.cost=null] - Cost override. Replaces charge cost or slot cost as appropriate.
-   * @param {Event | null} [options.ev=null] - The event that triggered the use, if any
-   * @param {boolean} [options.skipDialog=pf1.utils.internal.getSkipActionPrompt()] - Whether to skip the dialog for this action
+   * @param {PointerEvent | null} [options.ev=null] - The event that triggered the use, if any
+   * @param {boolean} [options.skipDialog=game.settings.get("pf1", "skipActionDialogs")] - Whether to skip the dialog for this action
    * @param {boolean} [options.chatMessage=true] - Whether to send a chat message for this action
    * @param {string} [options.dice=pf1.dice.D20RollPF.standardRoll] - The base dice to roll for this action
    * @param {string} [options.rollMode] - The roll mode to use for the chat message
@@ -1468,13 +1468,15 @@ export class ItemPF extends ItemBasePF {
     actionId = "",
     cost = null,
     ev = null,
-    skipDialog = pf1.utils.internal.getSkipActionPrompt(),
+    skipDialog = game.settings.get("pf1", "skipActionDialogs"),
     chatMessage = true,
     dice = pf1.dice.D20RollPF.standardRoll,
     rollMode,
     token,
     options = {},
   } = {}) {
+    if (ev?.shiftKey) skipDialog = !skipDialog;
+
     rollMode ||= game.settings.get("core", "rollMode");
 
     const scene = game.scenes.viewed;

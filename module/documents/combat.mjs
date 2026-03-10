@@ -63,7 +63,7 @@ export class CombatPF extends Combat {
     ids,
     { formula = null, d20, bonus = null, rollMode, updateTurn = true, messageOptions = {}, skipDialog = null } = {}
   ) {
-    skipDialog ??= pf1.utils.internal.getSkipActionPrompt();
+    skipDialog ??= game.settings.get("pf1", "skipRollDialogs");
     // Structure input data
     ids = Array.isArray(ids) ? ids : [ids];
 
@@ -495,8 +495,7 @@ export class CombatPF extends Combat {
     if (xpCfg.disable) return;
 
     const openUI = xpCfg.openDistributor;
-    const skipPrompt = pf1.utils.internal.getSkipActionPrompt();
-    if (openUI ^ skipPrompt) {
+    if (openUI) {
       pf1.applications.ExperienceDistributor.fromCombat(this);
     }
   }

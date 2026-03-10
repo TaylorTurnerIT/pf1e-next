@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ `pf1.documents.settings.getSkipActionPrompt()` was removed with no replacement.",
+  "type": "API",
+  "issue": "4765"
+}
