@@ -147,3 +147,22 @@ export const dragTypes = /** @type {const} */ ({
   script: "pf1Script",
   conditional: "pf1Conditional",
 });
+
+/**
+ * Valid trait keys
+ *
+ * @readonly
+ */
+export const traitKeys = new Set(
+  /** @type {const} */ ([
+    "di",
+    "dv",
+    "ci",
+    "armorProf",
+    "weaponProf",
+    "weaponGroups",
+    "languages",
+    "creatureTypes",
+    "creatureSubtypes",
+  ])
+);

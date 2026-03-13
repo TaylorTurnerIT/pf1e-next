@@ -2288,8 +2288,12 @@
       }
     },
 
-    "SourceInfoSkillRank_ClassBase": "{className} (Base)",
-    "SourceInfoSkillRank_ClassFC": "{className} (Favoured Class)",
+    "SouceInfo": {
+      "Class": {
+        "Base": "{class} (Base)",
+        "FCB": "{class} (Favoured Class)"
+      }
+    },
 
     "CreateItemForSpell": "Create Item for {name}",
     "CreateItemWand": "Wand",

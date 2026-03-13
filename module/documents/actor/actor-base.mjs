@@ -1,5 +1,4 @@
 import { RollPF } from "@dice/roll.mjs";
-import { getSourceInfo } from "./utils/apply-changes.mjs";
 
 /** @import { MovementType, Defenses, MovementInfo, SourceInfoGroup, ItemTypesMap } from "./actor-base"; */
 
@@ -83,13 +82,6 @@ export class ActorBasePF extends Actor {
         value: { boolean: {}, dictionary: {} },
         writable: false,
         enumerable: false,
-      },
-      // Source Info
-      sourceInfo: {
-        value: Object.create(null),
-        writable: false,
-        enumerable: false,
-        configurable: true, // Needed to reset
       },
       // Change Flags
       changeFlags: {
@@ -351,31 +343,11 @@ export class ActorBasePF extends Actor {
   _prepareChangeFlags() {
     // Parse change flags
     for (const i of this.items) {
-      if (!i.isActive || !i.system.changeFlags?.size) continue;
+      if (!i.isActive) continue;
+      if (!i.system.changeFlags?.size) continue;
 
       for (const k of i.system.changeFlags) {
         this.changeFlags.add(k);
-
-        if (k !== "loseDexToAC") continue;
-
-        for (const k2 of ["normal", "touch"]) {
-          getSourceInfo(this.sourceInfo, `system.attributes.ac.${k2}.total`).negative.push(
-            new pf1.components.SourceInfo(game.i18n.localize("PF1.ChangeFlags.loseDexToAC"), null, {
-              name: i.name,
-              type: i.type,
-              negative: true,
-              itemId: i.id,
-            })
-          );
-        }
-        getSourceInfo(this.sourceInfo, "system.attributes.cmd.total").negative.push(
-          new pf1.components.SourceInfo(game.i18n.localize("PF1.ChangeFlags.loseDexToAC"), null, {
-            name: i.name,
-            type: i.type,
-            negative: true,
-            itemId: i.id,
-          })
-        );
       }
     }
 
@@ -471,18 +443,102 @@ export class ActorBasePF extends Actor {
 
     const dexDenied = this.changeFlags.has("loseDexToAC");
 
+    /** @type {Array<pf1.components.SourceInfo>} */
+    const positive = [],
+      /** @type {Array<pf1.components.SourceInfo>} */
+      negative = [];
+
+    const addSource = (ch) => {
+      const targets = ch.getSourceInfoTargets(this);
+      if (!targets.includes(path)) return false;
+
+      const group = ch.value >= 0 ? positive : negative;
+
+      // This Change's info entry data
+      const newEntry = new pf1.components.SourceInfo(ch.value, ch);
+
+      switch (ch.operator) {
+        case "add":
+          // Stacking entries
+          if (pf1.config.stackingBonusTypes.has(ch.type)) {
+            group.push(newEntry);
+          }
+          // Non-stacking entries
+          else {
+            // Assume this Change's info entry should be added
+            let doAdd = true;
+
+            // The value of the this Change's source info entry for this specific target
+            let sumValue = ch.value;
+
+            // Check if there already is an info entry with which this Change should be combined
+            // This is the case for `enhancement` and `base` entries otherwise sharing parent and target
+            const oldEntry = group.find((infoEntry) => {
+              const hasSameParent = ch.parent && infoEntry.change?.document === ch.document;
+              const isEnh =
+                (infoEntry.change?.type === "base" && ch.type === "enh") ||
+                (infoEntry.change?.type === "enh" && ch.type === "base");
+              const hasSameTarget = infoEntry.change?.target === ch.target;
+              return hasSameParent && isEnh && hasSameTarget;
+            });
+            if (oldEntry) {
+              doAdd = false;
+              if (oldEntry.change?.type === "base") {
+                // This Change enhances an existing base
+                oldEntry.value += ch.value;
+                return;
+              } else {
+                // This Change replaces an existing `enhancement` entry with its own `base` entry, using the sum of both values
+                sumValue += oldEntry.value;
+                // Check whether the combined entry should exist, or if another entry is already better than it
+                const hasHighestValue = !group.some((entry) => {
+                  const isSameModifier = entry.modifier === newEntry.type;
+                  const target = entry.change?.target;
+                  const isSameTarget = target ? target === ch.target : true;
+                  const hasHigherValue = entry.value > sumValue;
+                  return isSameModifier && isSameTarget && hasHigherValue;
+                });
+                // If the merged entry is the best, replace the existing entry with it
+                group.findSplice((entry) => entry === oldEntry, hasHighestValue ? newEntry.clone(sumValue) : undefined);
+              }
+            }
+
+            // Determine whether there is an entry with a higher value; remove entries with lower values
+            if (ch.type) {
+              for (const oldEntry of group) {
+                if (!oldEntry.change?.type) continue;
+                const isSameType = oldEntry.change?.type === ch.type;
+                if (!isSameType) continue;
+                if (oldEntry.value < sumValue) {
+                  group.findSplice((v) => v === oldEntry);
+                } else {
+                  doAdd = false;
+                }
+              }
+            }
+
+            if (doAdd) group.push(newEntry.clone());
+          }
+          break;
+        case "set":
+          positive.push(newEntry.clone());
+          break;
+      }
+    };
+
+    // TODO: Order changes
+    for (const ch of this.changes) {
+      addSource(ch);
+    }
+
     // Add extra data
     const rollData = this.getRollData();
-    const changeGrp = this.sourceInfo[path] ?? {};
-    const sourceGroups = Object.values(changeGrp);
 
-    const typeBonuses = Object.create(null);
-
-    for (const grp of sourceGroups) {
+    for (const grp of [positive, negative]) {
       for (const src of grp) {
         let srcValue =
           src.value === undefined
-            ? RollPF.safeRollSync(src.formula || "0", rollData, [path, src, this], {
+            ? RollPF.safeRollSync(src.change?.formula || "0", rollData, [path, src, this], {
                 suppressError: !this.isOwner,
               }).total
             : src.value;
@@ -495,7 +551,7 @@ export class ActorBasePF extends Actor {
 
         if (src.operator === "add") {
           // Add sources only if they actually add something else than zero
-          if (srcValue === 0 && src.ignoreNull !== false) continue;
+          if (srcValue === 0 && src.ignoreNull !== true) continue;
 
           // Account for dex denied denying dodge bonuses
           if (dexDenied && srcValue > 0 && src.modifier === "dodge" && src.change?.isAC) continue;
@@ -506,29 +562,29 @@ export class ActorBasePF extends Actor {
           srcValue = pf1.utils.i18n.join(srcValue, "u");
         }
 
-        const info = {
-          name: src.name,
-          typeLabel: src.typeLabel,
-          value: srcValue,
-          modifier: src.modifier || null,
-          target: src.target,
-          source: src,
-          builtIn: src.builtIn,
-          id: src.id,
-        };
+        src.value = srcValue;
 
-        const mod = src.modifier || "untyped";
-        typeBonuses[mod] ??= [];
-        typeBonuses[mod].push(info);
-        sources.push(info);
+        sources.push(src);
       }
     }
 
-    // Sort and disable entries
-    const stacking = pf1.config.stackingBonusTypes;
-    for (const [type, entries] of Object.entries(typeBonuses)) {
-      if (stacking.has(type)) continue;
+    this.system.getSourceDetails?.(path, sources);
 
+    this._getItemSourceDetails(path, sources);
+
+    // Handle stacking
+    const stacking = pf1.config.stackingBonusTypes;
+    const typeBonuses = Object.create(null);
+
+    for (const src of sources) {
+      const type = src.type || "untyped";
+      if (stacking.has(type)) continue;
+      typeBonuses[type] ??= [];
+      typeBonuses[type].push(src);
+    }
+
+    // Sort and disable entries
+    for (const [type, entries] of Object.entries(typeBonuses)) {
       entries.sort((a, b) => b.value - a.value);
 
       // Build separate lists per target
@@ -549,6 +605,300 @@ export class ActorBasePF extends Actor {
     }
 
     return sources;
+  }
+
+  /**
+   * Get source details from items.
+   *
+   * @experimental
+   * @param {string} path
+   * @param {Array<SourceInfo>} sources
+   */
+  _getItemSourceDetails(path, sources) {
+    const validItems = this.items.filter((i) => i.isactive);
+
+    const addMaxDex = () => {
+      let encMaxDex = null;
+      switch (this.system.attributes.encumbrance.level) {
+        case pf1.config.encumbranceLevels.medium:
+          encMaxDex = 3;
+          break;
+        case pf1.config.encumbranceLevels.heavy:
+          encMaxDex = 1;
+          break;
+      }
+
+      if (encMaxDex !== null) {
+        const encLabel = game.i18n.localize("PF1.Encumbrance");
+        let maxDexLabel = new Intl.NumberFormat(undefined, { signDisplay: "always" }).format(encMaxDex);
+        maxDexLabel = `${game.i18n.localize("PF1.MaxDexShort")} ${maxDexLabel}`;
+        sources.push(
+          new pf1.components.SourceInfo(maxDexLabel, null, {
+            name: encLabel,
+            negative: true,
+            raw: encMaxDex,
+            builtIn: true,
+          })
+        );
+      }
+    };
+
+    const addACP = () => {
+      // Add encumbrance source details
+      let encACPPenalty = null;
+      switch (this.system.attributes.encumbrance.level) {
+        case pf1.config.encumbranceLevels.medium:
+          encACPPenalty = 3;
+          break;
+        case pf1.config.encumbranceLevels.heavy:
+          encACPPenalty = 6;
+          break;
+      }
+      const encLabel = game.i18n.localize("PF1.Encumbrance");
+      if (encACPPenalty !== null) {
+        sources.push(new pf1.components.SourceInfo(encACPPenalty, null, { name: encLabel, negative: true }));
+      }
+    };
+
+    switch (path) {
+      case "attributes.bab.total":
+        for (const cls of this.itemTypes.class) {
+          const bab = cls.system.babBase;
+          if (bab > 0) {
+            sources.push(new pf1.components.SourceInfo(pf1.utils.fractionalToString(bab), null, { name: cls.name }));
+          }
+        }
+        break;
+      case "system.attributes.ac.normal.total":
+      case "system.attributes.ac.touch.total": {
+        // Ability score
+        // Notify about no Dex to AC
+        const flagId = "loseDexToAC";
+        if (this.changeFlags.has(flagId)) {
+          for (const i of validItems) {
+            if (!i.system.changeFlags.has(flagId)) continue;
+
+            sources.push(
+              new pf1.components.SourceInfo(game.i18n.localize("PF1.ChangeFlags.loseDexToAC"), null, {
+                name: i.name,
+                negative: true,
+                itemId: i.id,
+              })
+            );
+          }
+        } else {
+          // TODO: Shift this to change system
+          const type = path.split(".").at(-2);
+          const key = this.system.attributes.ac[type].ability;
+          const mod = this.system.attributes.ac[type].abilityMod;
+          sources.push(new pf1.components.SourceInfo(mod, null, { name: pf1.config.abilities[key], builtIn: true }));
+        }
+
+        addMaxDex();
+        break;
+      }
+      case "system.attributes.ac.flatFooted.total": {
+        const key = this.system.attributes.ac.normal.ability;
+        const mod = Math.min(0, this.system.attributes.ac.flatFooted.abilityMod);
+        sources.push(new pf1.components.SourceInfo(mod, null, { name: pf1.config.abilities[key], builtIn: true }));
+        break;
+      }
+      case "system.attributes.cmd.total": {
+        const key = this.system.attributes.cmd.dexAbility;
+        const mod = this.system.attributes.cmd.abilityMod;
+        sources.push(new pf1.components.SourceInfo(mod, null, { name: pf1.config.abilities[key], builtIn: true }));
+        break;
+      }
+      case "system.attributes.cmd.flatFootedTotal": {
+        const key = this.system.attributes.cmd.dexAbility;
+        const mod = Math.min(0, this.system.attributes.cmd.abilityMod);
+        sources.push(new pf1.components.SourceInfo(mod, null, { name: pf1.config.abilities[key], builtIn: true }));
+        break;
+      }
+      case "system.traits.eres":
+      case "system.traits.dr": {
+        /** @type {"eres"|"dr"} */
+        const traitId = path.split(".").pop();
+        /** @type {pf1.models.actor.BaseCharacterModel} */
+        const system = this.system;
+
+        const entries = system.traits[traitId];
+
+        const itemSources = {};
+        for (const e of entries) {
+          if (!e.item) continue;
+
+          itemSources[e.item.id] ??= {
+            name: e.item.name,
+            itemId: e.item.id,
+            values: [],
+          };
+
+          const value = pf1.utils.internal.parseAndFormatResistanceEntry(e, traitId);
+          itemSources[e.item.id].values.push(value);
+        }
+
+        for (const src of Object.values(itemSources)) {
+          sources.push(
+            new pf1.components.SourceInfo(pf1.utils.i18n.join(src.values, "u"), null, {
+              name: src.name,
+              type: "untyped",
+              itemId: src.itemId,
+            })
+          );
+        }
+        break;
+      }
+      case "system.attributes.acp.total":
+        addACP();
+        break;
+      case "system.attributes.acp.skill":
+        addACP();
+        break;
+      case "system.attributes.acp.armorBonus": {
+        const result = this._getEquipmentEffects();
+        const { item, value, broken } = result.acp.armor;
+
+        if (value) {
+          let label = item.name;
+          if (broken) label += ` (${game.i18n.localize("PF1.Broken")})`;
+
+          sources.push(
+            new pf1.components.SourceInfo(value, null, {
+              name: label,
+              negative: true,
+              itemId: item.id,
+              builtIn: true,
+            })
+          );
+        }
+        break;
+      }
+      case "system.attributes.acp.shieldBonus": {
+        const result = this._getEquipmentEffects();
+        const { item, value, broken } = result.acp.shield;
+
+        if (value) {
+          let label = item.name;
+          if (broken) label += ` (${game.i18n.localize("PF1.Broken")})`;
+
+          sources.push(
+            new pf1.components.SourceInfo(value, null, {
+              name: label,
+              negative: true,
+              itemId: item.id,
+              builtIn: true,
+            })
+          );
+        }
+        break;
+      }
+      case "system.attributes.maxDexBonus": {
+        addMaxDex();
+
+        const result = this._getEquipmentEffects();
+        for (const entry of Object.values(result.maxDex)) {
+          if (Number.isFinite(entry.value)) {
+            let maxDexLabel = new Intl.NumberFormat(undefined, { signDisplay: "always" }).format(entry.value);
+            maxDexLabel = `${game.i18n.localize("PF1.MaxDexShort")} ${maxDexLabel}`;
+            sources.push(
+              new pf1.components.SourceInfo(maxDexLabel, null, {
+                raw: entry.value,
+                name: entry.item.name,
+                builtIn: true,
+                itemId: entry.item.id,
+              })
+            );
+          }
+        }
+        break;
+      }
+      case "system.attributes.speed.land":
+      case "system.attributes.speed.climb":
+      case "system.attributes.speed.swim":
+      case "system.attributes.speed.burrow":
+      case "system.attributes.speed.fly": {
+        const { armor } = this.equipment;
+
+        let cause;
+        // Wearing heavy armor
+        if (armor.type === pf1.config.armorTypes.heavy && !this.changeFlags.has("heavyArmorFullSpeed")) {
+          cause = game.i18n.localize("PF1.Subtypes.Item.equipment.armor.Types.heavy");
+        }
+        // Wearing medium armor
+        else if (armor.type === pf1.config.armorTypes.medium && !this.changeFlags.has("mediumArmorFullSpeed")) {
+          cause = game.i18n.localize("PF1.Subtypes.Item.equipment.armor.Types.medium");
+        }
+
+        if (cause) {
+          sources.push(new pf1.components.SourceInfo(cause, null));
+        }
+        break;
+      }
+      case "system.traits.di":
+      case "system.traits.dv":
+      case "system.traits.ci":
+      case "system.traits.armorProf":
+      case "system.traits.weaponProf":
+      case "system.traits.languages":
+      case "system.traits.creatureType":
+      case "system.traits.creatureSubtypes": {
+        const traitId = path.split(".").pop();
+        this._getTraitItemSourceDetails(traitId, sources);
+        break;
+      }
+    }
+  }
+
+  /**
+   * Get item sources for a trait
+   *
+   * @internal
+   * @protected
+   * @param {string} traitKey
+   * @param {Array<pf1.components.SourceInfo>} sources
+   */
+  _getTraitItemSourceDetails(traitKey, sources) {
+    if (!pf1.const.traitKeys.has(traitKey)) {
+      throw new Error(`Invalid trait key: ${traitKey}`);
+    }
+
+    const items = this.items.filter((i) => i.isActive);
+
+    let labels;
+
+    for (const item of items) {
+      const trait = item.system[traitKey];
+      if (!trait) continue;
+
+      labels ??= trait.labels;
+
+      const additions = new Set();
+      for (const traitId of trait.standard) {
+        // Add localized source info if item's info does not have this proficiency already
+        // TODO: Somehow make this be done on source info consumer side
+        labels ??= trait.labels; // Lazy label generation/fetching
+        additions.add(labels[traitId] || traitId);
+
+        // Add raw proficiency key
+        trait.standard.add(traitId);
+      }
+
+      // Add readable custom profs to sources and overall collection
+      for (const name of trait.custom) {
+        additions.add(name);
+        trait.custom.add(name);
+      }
+
+      // Skip what follows if nothing was added
+      if (additions.size === 0) continue;
+
+      sources.push(
+        new pf1.components.SourceInfo(pf1.utils.i18n.join([...additions]), null, {
+          item,
+        })
+      );
+    }
   }
 
   /**
@@ -820,12 +1170,6 @@ export class ActorBasePF extends Actor {
     this.changes.clear();
 
     Object.defineProperties(this, {
-      sourceInfo: {
-        value: Object.create(null),
-        writable: false,
-        enumerable: false,
-        configurable: true,
-      },
       changeFlags: {
         value: new Set(),
         writable: false,

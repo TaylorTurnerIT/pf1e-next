@@ -660,6 +660,9 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     if ("changes" in this.schema.fields) {
       this.changes ??= [];
     }
+    if ("changeFlags" in this.schema.fields) {
+      this.changeFlags ??= new Set();
+    }
 
     if ("material" in this.schema.fields) {
       this.material ??= {};

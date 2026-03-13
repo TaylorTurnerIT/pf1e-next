@@ -214,6 +214,8 @@ declare module "./base-character-model.mjs" {
       // TODO: ...pf1.models.fields.factory.resistances(),
       cres: FreeText;
       regen: FreeText;
+      eres: Array<ParsedResistanceEntry>;
+      dr: Array<ParsedResistanceEntry>;
       fastHealing: FreeText;
       languages: Set<Language>;
       di: Set<string>;

@@ -3376,6 +3376,7 @@ export const buffTargets = /** @type {const} */ ({
     types: { ...baseTypeFilters() },
   },
   cl: { label: "PF1.CasterLevel", category: "spell", sort: 230_000, untyped: true },
+  concn: { deferred: true, sort: 235_000, internal: true }, // TODO: Refactor the target
   dc: { label: "PF1.SpellDC", category: "spell", sort: 240_000, untyped: true },
   // Senses
   senselv: { label: "PF1.Sense.vision", category: "senses", sort: 250_000, types: { ...baseTypeFilters() } },

@@ -1,5 +1,4 @@
 import { BaseActorModel } from "./base-actor-model.mjs";
-import { getSourceInfo, applyChanges } from "@actor/utils/apply-changes.mjs";
 
 /**
  * Trap actor data model

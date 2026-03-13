@@ -263,19 +263,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
       eres: pf1.utils.internal.parseResistances(this.actor.system.traits?.eres, "eres"),
     };
 
-    const traitKeys = [
-      "di",
-      "dv",
-      "ci",
-      "armorProf",
-      "languages",
-      "weaponGroups",
-      "weaponProf",
-      "creatureTypes",
-      "creatureSubtypes",
-    ];
-
-    for (const key of traitKeys) {
+    for (const key of pf1.const.traitKeys) {
       /** @type {pf1.documents.components.Trait} */
       const trait = context.system.traits[key];
       if (!trait || trait.empty) {
@@ -367,7 +355,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
     const min = book.hasCantrips ? 0 : 1;
     let max = 9;
     if (book.autoSpellLevelCalculation) {
-      const cl = book.cl.autoSpellLevelTotal;
+      const cl = book.cl.class;
 
       const castsPerDay = pf1.config.casterProgression.castsPerDay[book.mode]?.[book.casterType]?.[cl - 1];
       // Check against undefined protects against bad CL modifications.

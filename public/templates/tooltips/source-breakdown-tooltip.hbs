@@ -23,10 +23,11 @@
     {{#if label}}
     <h5>{{label}}</h5>
     {{/if}}
+
     {{#each sources}}
     <span class="flavor{{#if disabled}} disabled{{/if}}">
       <span class="name">{{name}}</span>
-      {{#if typeLabel}}<span class="type-label">({{typeLabel}})</span>{{/if}}
+      {{#if itemType}}<span class="item-type">({{itemType}})</span>{{/if}}
     </span>
 
     <span class="value{{#if ../left}} left{{/if}}{{#if ../untyped}} untyped{{/if}}{{#if disabled}} disabled{{/if}}">
@@ -39,7 +40,7 @@
       {{/unless}}
     </span>
     {{#unless ../untyped}}
-    <span class="type{{#if disabled}} disabled{{/if}}">{{#unless builtIn}}{{type}}{{/unless}}</span>
+    <span class="type{{#if disabled}} disabled{{/if}}">{{#unless builtIn}}{{typeLabel}}{{/unless}}</span>
     {{/unless}}
     {{/each}}
   {{/each}}

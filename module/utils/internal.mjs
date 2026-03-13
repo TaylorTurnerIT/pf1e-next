@@ -367,7 +367,7 @@ export function parseResistances(res, resistanceType) {
 /**
  * Parse DR/ER entry
  *
- * Wrapper around {@link formatResistanceEntry} that prepares te data for formatting.
+ * Wrapper around {@link formatResistanceEntry} that prepares the data for formatting.
  *
  * @todo
  * - Provide more data with the return value

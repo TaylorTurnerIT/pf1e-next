@@ -1,5 +1,5 @@
 import { BaseActorModel } from "./base-actor-model.mjs";
-import { getSourceInfo, applyChanges } from "@actor/utils/apply-changes.mjs";
+import { applyChanges, getHighestChanges } from "@actor/utils/apply-changes.mjs";
 
 /**
  * Vehicle actor data model
@@ -260,18 +260,10 @@ export class VehicleModel extends BaseActorModel {
     // Handle AC
     for (const [key, value] of Object.entries(this.attributes.ac)) {
       value.base = 10;
-      this.attributes.ac[key].total = value.bonus + value.base + sizeMod;
-      getSourceInfo(this.parent.sourceInfo, `system.attributes.ac.${key}.total`).positive.push(
-        new pf1.components.SourceInfo(sizeMod, null, { name: game.i18n.localize("PF1.Size"), type: "size" }),
-        new pf1.components.SourceInfo(value.bonus, null, { name: game.i18n.localize("PF1.Modifications") })
-      );
+      value.total = value.bonus + value.base + sizeMod;
 
       if (key === "stopped") {
-        this.attributes.ac[key].total -= 7;
-        getSourceInfo(this.parent.sourceInfo, "system.attributes.ac.stopped.total").positive.push(
-          new pf1.components.SourceInfo(-5, null, { name: game.i18n.localize("PF1.AbilityDex") }),
-          new pf1.components.SourceInfo(-2, null, { name: game.i18n.localize("PF1.Vehicles.ACStoppedMotion") })
-        );
+        value.total -= 7;
       }
     }
 
@@ -279,51 +271,21 @@ export class VehicleModel extends BaseActorModel {
     this.attributes.cmd = { base: 10 };
     const cmd = this.attributes.cmd;
     cmd.total = cmd.base + sizeModSpecial;
-    getSourceInfo(this.parent.sourceInfo, "system.attributes.cmd.total").positive.push(
-      new pf1.components.SourceInfo(sizeModSpecial, null, { name: game.i18n.localize("PF1.Size"), type: "size" })
-    );
     cmd.stoppedTotal = cmd.total - 7;
-    getSourceInfo(this.parent.sourceInfo, "system.attributes.cmd.stoppedTotal").positive.push(
-      new pf1.components.SourceInfo(sizeModSpecial, null, { name: game.i18n.localize("PF1.Size"), type: "size" }),
-      new pf1.components.SourceInfo(-5, null, { name: game.i18n.localize("PF1.AbilityDex") }),
-      new pf1.components.SourceInfo(-2, null, { name: game.i18n.localize("PF1.Vehicles.ACStoppedMotion") })
-    );
 
     const save = this.attributes.savingThrows.save;
     save.total = save.base;
-    getSourceInfo(this.parent.sourceInfo, `system.attributes.savingThrows.save.total`).positive.push(
-      new pf1.components.SourceInfo(save.base, null, { name: game.i18n.localize("PF1.Base"), builtIn: true })
-    );
 
     // Handle hardness
     const hardness = this.attributes.hardness;
     hardness.base = pf1.config.vehicleMaterials[this.material.base]?.hardness ?? 0;
     hardness.total = (hardness.base + hardness.bonus) * (this.material.magicallyHardened ? 2 : 1);
-    getSourceInfo(this.parent.sourceInfo, "system.attributes.hardness.total").positive.push(
-      new pf1.components.SourceInfo(hardness.base, null, { name: game.i18n.localize("PF1.Materials.Normal") }),
-      new pf1.components.SourceInfo(hardness.bonus, null, { name: game.i18n.localize("PF1.Modifications") })
-    );
-    if (this.material.magicallyHardened) {
-      getSourceInfo(this.parent.sourceInfo, "system.attributes.hardness.total").positive.push(
-        new pf1.components.SourceInfo("x2", null, { name: game.i18n.localize("PF1.Vehicles.MagicallyHardened") })
-      );
-    }
 
     // Handle HP
     const hp = this.attributes.hp;
 
     hp.base = (pf1.config.vehicleMaterials[this.material.base]?.hp ?? 0) * this.squares;
     hp.max = (hp.base + hp.bonus) * (this.material.magicallyHardened ? 2 : 1);
-
-    getSourceInfo(this.parent.sourceInfo, "system.attributes.hp.max").positive.push(
-      new pf1.components.SourceInfo(hp.base, null, { name: game.i18n.localize("PF1.Materials.Normal") }),
-      new pf1.components.SourceInfo(hp.bonus, null, { name: game.i18n.localize("PF1.Modifications") })
-    );
-    if (this.squares > 0 && this.material.magicallyHardened) {
-      getSourceInfo(this.parent.sourceInfo, "system.attributes.hp.max").positive.push(
-        new pf1.components.SourceInfo("x2", null, { name: game.i18n.localize("PF1.Vehicles.MagicallyHardened") })
-      );
-    }
 
     // Everything below this is needed for getRollData and ActorPF, but useless for the actor
     this.attributes.attack ??= { general: 0, shared: 0 };
@@ -431,5 +393,270 @@ export class VehicleModel extends BaseActorModel {
         })
       );
     }
+  }
+
+  /** @inheritDoc */
+  getSourceDetails(path, sources) {
+    switch (path) {
+      case "system.attributes.hp.max": {
+        const hp = this.attributes.hp;
+        sources.push(
+          new pf1.components.SourceInfo(hp.base, null, { name: game.i18n.localize("PF1.Materials.Normal") }),
+          new pf1.components.SourceInfo(hp.bonus, null, { name: game.i18n.localize("PF1.Modifications") })
+        );
+        if (this.squares > 0 && this.material.magicallyHardened) {
+          sources.push(
+            new pf1.components.SourceInfo("×2", null, { name: game.i18n.localize("PF1.Vehicles.MagicallyHardened") })
+          );
+        }
+        break;
+      }
+      case "system.attributes.ac.normal.total":
+      case "system.attributes.ac.touch.total":
+      case "system.attributes.ac.stopped.total": {
+        const sizeMod = pf1.config.sizeMods[this.traits.size.base];
+
+        const parts = path.split(".");
+        const key = parts.at(-2);
+        const value = foundry.utils.getProperty(path.slice(0, -6));
+
+        sources.push(
+          new pf1.components.SourceInfo(10, null, { name: game.i18n.localize("PF1.Base") }),
+          new pf1.components.SourceInfo(sizeMod, null, { name: game.i18n.localize("PF1.Size"), type: "size" }),
+          new pf1.components.SourceInfo(value.bonus, null, { name: game.i18n.localize("PF1.Modifications") })
+        );
+
+        if (key === "stopped") {
+          sources.push(
+            new pf1.components.SourceInfo(-5, null, { name: game.i18n.localize("PF1.AbilityDex") }),
+            new pf1.components.SourceInfo(-2, null, { name: game.i18n.localize("PF1.Vehicles.ACStoppedMotion") })
+          );
+        }
+        break;
+      }
+      // CMD
+      case "system.attributes.cmd.total": {
+        const sizeModSpecial = Object.values(pf1.config.sizeSpecialMods)[this.traits.size.value] ?? 0;
+
+        sources.push(
+          new pf1.components.SourceInfo(sizeModSpecial, null, { name: game.i18n.localize("PF1.Size"), type: "size" })
+        );
+        break;
+      }
+      case "system.attributes.cmd.stoppedTotal": {
+        const sizeModSpecial = Object.values(pf1.config.sizeSpecialMods)[this.traits.size.value] ?? 0;
+
+        sources.push(
+          new pf1.components.SourceInfo(sizeModSpecial, null, { name: game.i18n.localize("PF1.Size"), type: "size" }),
+          new pf1.components.SourceInfo(-5, null, { name: game.i18n.localize("PF1.AbilityDex") }),
+          new pf1.components.SourceInfo(-2, null, { name: game.i18n.localize("PF1.Vehicles.ACStoppedMotion") })
+        );
+        break;
+      }
+      case "system.attributes.savingThrows.save.total": {
+        const base = this.attributes.savingThrows.save.base;
+        sources.push(
+          new pf1.components.SourceInfo(base, null, { name: game.i18n.localize("PF1.Base"), builtIn: true })
+        );
+        break;
+      }
+      case "system.attributes.hardness.total": {
+        const hardness = this.attributes.hardness;
+        sources.push(
+          new pf1.components.SourceInfo(hardness.base, null, { name: game.i18n.localize("PF1.Materials.Normal") }),
+          new pf1.components.SourceInfo(hardness.bonus, null, { name: game.i18n.localize("PF1.Modifications") })
+        );
+        if (this.material.magicallyHardened) {
+          sources.push(
+            new pf1.components.SourceInfo("×2", null, { name: game.i18n.localize("PF1.Vehicles.MagicallyHardened") })
+          );
+        }
+        break;
+      }
+    }
+  }
+
+  /**
+   * Roll a specific saving throw
+   *
+   * @example
+   * ```js
+   * await actor.system.rollSave("ref", { skipDialog: true, dice: "2d20kh", bonus: "4" });
+   * ```
+   *
+   * @param {SaveId} savingThrowId Identifier for saving throw type.
+   * @param {ActorRollOptions} [options={}] Roll options.
+   * @returns {Promise<ChatMessage|object|void>} The chat message if one was created, or its data if not. `void` if the roll was cancelled.
+   */
+  async rollSave(savingThrowId, options = {}) {
+    const actor = this.parent;
+    if (!actor.isOwner) {
+      return void ui.notifications.warn("PF1.Error.NoActorPermissionAlt", { format: { name: actor.name } });
+    }
+
+    // Add contextual notes
+    const rollData = actor.getRollData();
+    const notes = await actor.getContextNotesParsed(`savingThrow.${savingThrowId}`, { rollData });
+
+    const parts = [];
+
+    // Get base
+    const base = this.attributes.savingThrows.save.base;
+    if (base) parts.push(`${base}[${game.i18n.localize("PF1.Base")}]`);
+
+    // Add changes
+    const changes = actor.changes.filter((c) => ["vehicle", savingThrowId].includes(c.target));
+
+    // Get damage bonus
+    const changeBonus = getHighestChanges(changes.filter((c) => c.operator !== "set"))
+      .filter((c) => c.value)
+      .map((c) => ({
+        value: c.value,
+        source: c.flavor,
+      }));
+
+    for (const c of changeBonus) {
+      const label = pf1.utils.formula.safeFlair(c.source);
+      parts.push(`${c.value}[${label}]`);
+    }
+
+    // Roll saving throw
+    const properties = [
+      {
+        header: game.i18n.localize("PF1.ConRes"),
+        value: [
+          { text: pf1.registry.conditions.get("bleed").name.toLowerCase() },
+          { text: game.i18n.localize("PF1.AbilityDamage").toLowerCase() },
+          { text: game.i18n.localize("PF1.AbilityDrain").toLowerCase() },
+        ],
+      },
+    ];
+
+    if (notes.length > 0) properties.push({ id: "generic", header: game.i18n.localize("PF1.Notes"), value: notes });
+    const label = pf1.config.savingThrows[savingThrowId]?.label;
+
+    const token = options.token ?? actor.token;
+
+    const rollOptions = {
+      ...options,
+      parts,
+      rollData,
+      flavor: game.i18n.format("PF1.SavingThrowRoll", { save: label }),
+      subject: { save: savingThrowId },
+      chatTemplateData: { properties },
+      properties,
+      speaker: ChatMessage.implementation.getSpeaker({ actor: this, token }),
+    };
+
+    if (Hooks.call("pf1PreActorRollSave", this, rollOptions, savingThrowId) === false) return;
+    if (!rollOptions.skipDialog) {
+      const formData = await pf1.dice.dialog.prompt({
+        ...rollOptions,
+        // Checking for null or undefined values but accepting 0
+        isStatic: !!rollOptions.staticRoll || Number.isNumeric(rollOptions.staticRoll),
+        rollTermFormula: rollOptions.dice,
+      });
+
+      if (formData === null) return;
+      rollOptions.formData = formData;
+    }
+
+    const result = await pf1.dice.d20Roll(rollOptions);
+    Hooks.callAll("pf1ActorRollSave", this, result, savingThrowId);
+
+    return result;
+  }
+
+  /**
+   * Show defenses in chat
+   *
+   * @param {object} [options={}] Additional options
+   * @param {string | null} [options.rollMode=null]   The roll mode to use for the roll; defaults to the user's current preference when `null`.
+   * @param {TokenDocument} [options.token] Relevant token if any.
+   * @returns {Promise<ChatMessage|undefined>} - Created message
+   */
+  async displayDefenseCard({ rollMode = null, token } = {}) {
+    /** @type {ActorPF} */
+    const actor = this.parent;
+    if (!actor.isOwner) throw new Error("Not owner");
+
+    const rollData = actor.getRollData();
+
+    // Add contextual AC, CMD and save notes
+    const acNotes = await actor.getContextNotesParsed("ac", { rollData });
+    const cmdNotes = await actor.getContextNotesParsed("cmd", { rollData });
+    // BUG: No specific saving throw notes are included
+    const saveNotes = await actor.getContextNotesParsed("allSavingThrows", { rollData });
+
+    // Conditions
+    const conditions = {
+      bleed: pf1.registry.conditions.get("bleed").name,
+      abilityDamage: game.i18n.localize("PF1.AbilityDamage"),
+      abilityDrain: game.i18n.localize("PF1.AbilityDrain"),
+    };
+
+    // Get actor's token
+    token ??= actor.token;
+
+    // Create message
+    const templateData = {
+      actor,
+      name: token?.name ?? actor.name,
+      tokenUuid: token?.uuid ?? null,
+      type: this.traits.type,
+      ac: {
+        normal: this.attributes.ac.normal.total,
+        touch: this.attributes.ac.touch.total,
+        stopped: this.attributes.ac.stopped.total,
+        notes: acNotes,
+      },
+      cmd: {
+        normal: this.attributes.cmd.total,
+        stopped: this.attributes.cmd.stoppedTotal,
+        notes: cmdNotes,
+      },
+      misc: {
+        hardness: this.traits.hardness,
+        conditions,
+      },
+      saves: {
+        save: this.attributes.savingThrows.save.total,
+        notes: saveNotes,
+      },
+    };
+
+    rollMode ||= game.settings.get("core", "rollMode");
+
+    const chatData = {
+      content: await foundry.applications.handlebars.renderTemplate(
+        "systems/pf1/templates/chat/defenses-vehicle.hbs",
+        templateData
+      ),
+      speaker: ChatMessage.implementation.getSpeaker({ actor, token }),
+      rollMode,
+      system: {
+        subject: { info: "defenses" },
+      },
+      flags: {
+        core: {
+          canPopout: true,
+        },
+      },
+    };
+
+    // Apply roll mode
+    ChatMessage.implementation.applyRollMode(chatData, rollMode);
+
+    return ChatMessage.implementation.create(chatData);
+  }
+
+  /**
+   * @remarks - Vehicles don't have weightless currency
+   * @override
+   * @inheritDoc
+   */
+  getTotalCurrency({ inLowestDenomination = true } = {}) {
+    const total = this.getCurrency("currency", { inLowestDenomination: true });
+    return inLowestDenomination ? total : total / pf1.config.currency.standardRate;
   }
 }

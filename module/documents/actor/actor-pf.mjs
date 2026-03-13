@@ -1,5 +1,5 @@
 import { ActorBasePF } from "@actor/actor-base.mjs";
-import { getChangeFlat, getSourceInfo, getHighestChanges } from "@actor/utils/apply-changes.mjs";
+import { getChangeFlat, getHighestChanges } from "@actor/utils/apply-changes.mjs";
 import { RollPF } from "@dice/roll.mjs";
 import { VisionSharingSheet } from "@app/vision-sharing.mjs";
 import { Resource } from "@actor/components/resource.mjs";
@@ -182,10 +182,31 @@ export class ActorPF extends ActorBasePF {
    * @returns {MobilityPenaltyResult} The resulting penalties from armor.
    */
   _applyArmorPenalties() {
-    let attackACPPenalty = 0; // ACP to attack penalty from lacking proficiency. Stacks infinitely.
-    const acp = { armor: 0, shield: 0 };
-    const broken = { armor: { value: 0, item: null }, shield: { value: 0, item: null } };
-    const mdex = { armor: null, shield: null };
+    const result = this._getEquipmentEffects();
+
+    this.system.attributes.acp.gear = result.acp.total;
+    this.system.attributes.acp.attackPenalty = result.acp.attack.total;
+
+    return result;
+  }
+
+  _getEquipmentEffects() {
+    // ACP to attack penalty from lacking proficiency. Stacks infinitely.
+    let attackACPPenalty = 0;
+    const attackACPPenaltySources = [];
+
+    const acp = {
+      armor: { value: 0, item: null, broken: false },
+      shield: { value: 0, item: null, broken: false },
+    };
+    const broken = {
+      armor: { value: 0, item: null },
+      shield: { value: 0, item: null },
+    };
+    const maxDex = {
+      armor: { value: Number.POSITIVE_INFINITY, item: null },
+      shield: { value: Number.POSITIVE_INFINITY, item: null },
+    };
 
     const equipment = this.itemTypes.equipment;
     for (const item of equipment) {
@@ -197,52 +218,22 @@ export class ActorPF extends ActorBasePF {
       if (!isShieldOrArmor) eqType = "armor";
 
       let itemACP = item.system.armor?.acp ?? 0;
-      if (!Number.isFinite(itemACP)) itemACP = 0;
-
       if (item.system.masterwork === true && isShieldOrArmor) itemACP = Math.max(0, itemACP - 1);
 
       itemACP = Math.max(0, itemACP + (this.system.attributes?.acp?.[`${eqType}Bonus`] ?? 0));
 
-      if (itemACP) {
-        if (item.system.isBroken) {
-          broken[eqType].value = itemACP;
-          broken[eqType].item = item;
-
-          const bsInfo = getSourceInfo(this.sourceInfo, "system.attributes.acp.skill").negative.find(
-            (o) => o.itemId === item.id
-          );
-          if (bsInfo) bsInfo.value = itemACP;
-          else {
-            const nsInfo = new pf1.components.SourceInfo(itemACP, null, {
-              name: `${item.name} (${game.i18n.localize("PF1.Broken")})`,
-              negative: true,
-              itemId: item.id,
-              builtIn: true,
-            });
-            getSourceInfo(this.sourceInfo, "system.attributes.acp.skill").negative.push(nsInfo);
-          }
-        }
-
-        const sInfo = getSourceInfo(this.sourceInfo, "system.attributes.acp.total").negative.find(
-          (o) => o.itemId === item.id
-        );
-
-        if (sInfo) sInfo.value = itemACP;
-        else {
-          getSourceInfo(this.sourceInfo, "system.attributes.acp.total").negative.push(
-            new pf1.components.SourceInfo(itemACP, null, {
-              name: item.name,
-              negative: true,
-              itemId: item.id,
-              builtIn: true,
-            })
-          );
-        }
+      const _acp = acp[eqType];
+      if (itemACP > _acp.value) {
+        _acp.value = itemACP;
+        _acp.item = item;
+        _acp.broken = item.system.isBroken ?? false;
       }
 
-      if (itemACP > acp[eqType]) acp[eqType] = itemACP;
       try {
-        if (!item.system.getProficiency(false)) attackACPPenalty += itemACP;
+        if (!item.system.getProficiency(false)) {
+          attackACPPenalty += itemACP;
+          attackACPPenaltySources.push({ value: itemACP, item });
+        }
       } catch {
         /* item does not support proficiency */
       }
@@ -251,87 +242,37 @@ export class ActorPF extends ActorBasePF {
       if (Number.isFinite(mDex)) {
         const mod = this.system.attributes?.mDex?.[`${eqType}Bonus`] ?? 0;
         const itemMDex = mDex + mod;
-        mdex[eqType] = Math.min(itemMDex, mdex[eqType] ?? Number.POSITIVE_INFINITY);
-
-        const sInfo = getSourceInfo(this.sourceInfo, "system.attributes.maxDexBonus").negative.find(
-          (o) => o.itemId === item.id
-        );
-        if (sInfo) sInfo.value = itemMDex;
-        else {
-          const nsInfo = new pf1.components.SourceInfo(itemMDex, null, {
-            name: item.name,
-            negative: true,
-            ignoreNull: false,
-            itemId: item.id,
-          });
-          getSourceInfo(this.sourceInfo, "system.attributes.maxDexBonus").negative.push(nsInfo);
-        }
-
-        // Add max dex to AC, too.
-        let maxDexLabel = new Intl.NumberFormat(undefined, { signDisplay: "always" }).format(itemMDex);
-        maxDexLabel = `${game.i18n.localize("PF1.MaxDexShort")} ${maxDexLabel}`;
-        for (const p of ["system.attributes.ac.normal.total", "system.attributes.ac.touch.total"]) {
-          // Use special maxDex id to ensure only the worst is shown
-          const sInfoA = getSourceInfo(this.sourceInfo, p).negative.find((o) => o.id === "maxDexEq");
-          if (sInfoA) {
-            if (itemMDex < sInfoA.valueAsNumber) {
-              sInfoA.value = maxDexLabel;
-              sInfoA.valueAsNumber = itemMDex;
-              sInfoA.itemId = item.id;
-              sInfoA.name = item.name;
-            } else if (sInfoA.itemId === item.id) {
-              // Update existing (armor training or the like)
-              sInfoA.value = maxDexLabel;
-              sInfoA.valueAsNumber = itemMDex;
-            }
-          } else {
-            getSourceInfo(this.sourceInfo, p).negative.push(
-              new pf1.components.SourceInfo(maxDexLabel, null, {
-                name: item.name,
-                id: "maxDexEq",
-                negative: true,
-                raw: itemMDex,
-                itemId: item.id,
-                builtIn: true,
-              })
-            );
-          }
+        const _maxDex = maxDex[eqType];
+        if (itemMDex < _maxDex.value) {
+          _maxDex.value = itemMDex;
+          _maxDex.item = item;
         }
       }
     }
 
-    // Add Broken to sources
-    for (const [eqType, brokenInfo] of Object.entries(broken)) {
-      const value = brokenInfo.value;
-      if (value === 0) continue;
-      const brokenId = brokenInfo.item.id;
-      const sInfo = getSourceInfo(this.sourceInfo, `system.attributes.acp.${eqType}Bonus`).negative.find(
-        (o) => o.brokenId === brokenId
-      );
-      if (sInfo) sInfo.value = value;
-      else {
-        const nsInfo = new pf1.components.SourceInfo(value, null, {
-          name: `${brokenInfo.item.name} (${game.i18n.localize("PF1.Broken")})`,
-          negative: true,
-        });
-        nsInfo.brokenId = brokenId; // Add special data
-        getSourceInfo(this.sourceInfo, `system.attributes.acp.${eqType}Bonus`).negative.push(nsInfo);
-      }
-    }
+    const brokenArmor = acp.armor.broken ? acp.armor.value : 0;
+    const brokenShield = acp.shield.broken ? acp.shield.value : 0;
 
     // Return result
-    const totalACP = acp.armor + acp.shield;
+    const totalACP = acp.armor.value + acp.shield.value;
     const result = {
-      maxDexBonus: null,
-      acp: totalACP,
-      acpSkill: totalACP + broken.armor.value + broken.shield.value,
+      acp: {
+        total: totalACP,
+        attack: {
+          total: attackACPPenalty,
+          sources: attackACPPenaltySources,
+        },
+        skill: totalACP + brokenArmor + brokenShield,
+        ...acp,
+      },
+      maxDex: {
+        ...maxDex,
+        total: null,
+      },
     };
-    this.system.attributes.acp.gear = totalACP;
-    if (mdex.armor !== null || mdex.shield !== null)
-      result.maxDexBonus = Math.min(mdex.armor ?? Number.POSITIVE_INFINITY, mdex.shield ?? Number.POSITIVE_INFINITY);
 
-    // Set armor penalty to attack rolls
-    this.system.attributes.acp.attackPenalty = attackACPPenalty;
+    if (Number.isFinite(maxDex.armor.value) || Number.isFinite(maxDex.shield.value))
+      result.maxDex.total = Math.min(maxDex.armor.value, maxDex.shield.value);
 
     return result;
   }
@@ -1438,86 +1379,13 @@ export class ActorPF extends ActorBasePF {
    * await actor.rollSavingThrow("ref", { skipDialog: true, dice: "2d20kh", bonus: "4" });
    * ```
    *
-   * @param {SaveId} savingThrowId Identifier for saving throw type.
+   * @deprecated
+   * @param {SaveId} saveId Identifier for saving throw type.
    * @param {ActorRollOptions} [options={}] Roll options.
    * @returns {Promise<ChatMessage|object|void>} The chat message if one was created, or its data if not. `void` if the roll was cancelled.
    */
-  async rollSavingThrow(savingThrowId, options = {}) {
-    if (!this.isOwner) {
-      return void ui.notifications.warn("PF1.Error.NoActorPermissionAlt", { format: { name: this.name } });
-    }
-
-    // Add contextual notes
-    const rollData = this.getRollData();
-    const notes = await this.getContextNotesParsed(`savingThrow.${savingThrowId}`, { rollData });
-
-    const parts = [];
-
-    // Get base
-    const base = this.system.attributes.savingThrows[savingThrowId]?.base;
-    if (base) parts.push(`${base}[${game.i18n.localize("PF1.Base")}]`);
-
-    // Add changes
-    const changes = this.changes.filter((c) => ["allSavingThrows", savingThrowId].includes(c.target));
-
-    // Get damage bonus
-    const changeBonus = getHighestChanges(changes.filter((c) => c.operator !== "set"))
-      .filter((c) => c.value)
-      .map((c) => ({
-        value: c.value,
-        source: c.flavor,
-      }));
-
-    for (const c of changeBonus) {
-      parts.push(`${c.value}[${pf1.utils.formula.safeFlair(c.source)}]`);
-    }
-
-    // Wound Threshold penalty
-    if (rollData.attributes.woundThresholds.penalty > 0) {
-      const label = pf1.config.woundThresholdConditions[rollData.attributes.woundThresholds.level];
-      notes.push({ text: label });
-      parts.push(`- @attributes.woundThresholds.penalty[${label}]`);
-    }
-
-    // Get relevant conditions if any
-    const conditions = this._getContextConditions(`savingThrow.${savingThrowId}`);
-    for (const cond of conditions) notes.push({ text: cond.name });
-
-    const properties = this.getDefenseHeaders({ damageResistances: false, damageVulnerabilities: false });
-    if (notes.length > 0) properties.push({ id: "generic", header: game.i18n.localize("PF1.Notes"), value: notes });
-    const label = pf1.config.savingThrows[savingThrowId]?.label;
-
-    const token = options.token ?? this.token;
-
-    const rollOptions = {
-      ...options,
-      parts,
-      rollData,
-      flavor: game.i18n.format("PF1.SavingThrowRoll", { save: label }),
-      subject: { save: savingThrowId },
-      chatTemplateData: { properties },
-      properties,
-      speaker: ChatMessage.implementation.getSpeaker({ actor: this, token }),
-    };
-
-    // Roll saving throw
-    if (Hooks.call("pf1PreActorRollSave", this, rollOptions, savingThrowId) === false) return;
-    if (!rollOptions.skipDialog) {
-      const formData = await pf1.dice.dialog.prompt({
-        ...rollOptions,
-        // Checking for null or undefined values but accepting 0
-        isStatic: !!rollOptions.staticRoll || Number.isNumeric(rollOptions.staticRoll),
-        rollTermFormula: rollOptions.dice,
-      });
-
-      if (formData === null) return;
-      rollOptions.formData = formData;
-    }
-
-    const result = await pf1.dice.d20Roll(rollOptions);
-    Hooks.callAll("pf1ActorRollSave", this, result, savingThrowId);
-
-    return result;
+  async rollSavingThrow(saveId, options = {}) {
+    return this.system.rollSave(saveId, options);
   }
 
   /* -------------------------------------------- */
@@ -1637,139 +1505,14 @@ export class ActorPF extends ActorBasePF {
    * @param {string | null} [options.rollMode=null]   The roll mode to use for the roll; defaults to the user's current preference when `null`.
    * @param {TokenDocument} [options.token] Relevant token if any.
    * @returns {Promise<ChatMessage|undefined>} - Created message
+   * @throws {Error}
    */
-  async displayDefenseCard({ rollMode = null, token } = {}) {
-    if (!this.isOwner) {
-      return void ui.notifications.warn("PF1.Error.NoActorPermissionAlt", { format: { name: this.name } });
-    }
-    const rollData = this.getRollData();
-
-    const formatTextNotes = (notes) => notes?.split(/[\n\r]+/).map((text) => ({ text })) ?? [];
-
-    // Add contextual AC notes
-    const acNotes = await this.getContextNotesParsed("ac", { rollData });
-    if (this.system.attributes.acNotes) acNotes.push(...formatTextNotes(this.system.attributes.acNotes));
-
-    // Add contextual CMD notes
-    const cmdNotes = await this.getContextNotesParsed("cmd", { rollData });
-    if (this.system.attributes.cmdNotes) cmdNotes.push(...formatTextNotes(this.system.attributes.cmdNotes));
-
-    // Add contextual SR notes
-    const srNotes = await this.getContextNotesParsed("sr", { rollData });
-    if (this.system.attributes.srNotes) srNotes.push(...formatTextNotes(this.system.attributes.srNotes));
-
-    // BUG: No specific saving throw notes are included
-    const saveNotes = await this.getContextNotesParsed("allSavingThrows", { rollData });
-    if (this.system.attributes.saveNotes) saveNotes.push(...formatTextNotes(this.system.attributes.saveNotes));
-
-    // Add misc data
-
-    // Damage Reduction
-    const drNotes = pf1.utils.internal.parseResistances(this.system.traits?.dr, "dr").map((text) => ({
-      text,
-    }));
-
-    // Energy Resistance
-    const erNotes = pf1.utils.internal.parseResistances(this.system.traits?.eres, "eres").map((text) => ({ text }));
-
-    // Damage Immunity
-    // BUG: All incorrectly clumped with ER
-    if (this.system.traits.di.total.size) {
-      const values = [...this.system.traits.di.names];
-      erNotes.push(...values.map((o) => ({ text: game.i18n.format("PF1.ImmuneTo", { immunity: o }) })));
-    }
-    // Damage Vulnerability
-    if (this.system.traits.dv.total.size) {
-      const values = [...this.system.traits.dv.names];
-      erNotes.push(...values.map((o) => ({ text: game.i18n.format("PF1.VulnerableTo", { vulnerability: o }) })));
+  async displayDefenseCard(options) {
+    if (typeof this.system.displayDefenseCard !== "function") {
+      throw new Error(`Actor type "${this.type}" does not implement defense cards.`);
     }
 
-    // Conditions
-    const conditions = [...this.statuses]
-      .map((id) => pf1.registry.conditions.get(id))
-      .filter((c) => c?.showInDefense)
-      .map((c) => ({ text: c.name }));
-
-    // Wound Threshold penalty
-    const wT = this.getWoundThresholdData();
-    if (wT.valid) {
-      const wTlabel = pf1.config.woundThresholdConditions[wT.level];
-      acNotes.push({ text: wTlabel });
-      cmdNotes.push({ text: wTlabel });
-    }
-
-    // Get actor's token
-    token ??= this.token;
-
-    // Create message
-    const actorData = this.system;
-    const templateData = {
-      actor: this,
-      lite: this.system._isLite ?? false,
-      name: token?.name ?? this.name,
-      tokenUuid: token?.uuid ?? null,
-      ac: {
-        normal: actorData.attributes.ac.normal.total,
-        touch: actorData.attributes.ac.touch.total,
-        flatFooted: actorData.attributes.ac.flatFooted.total,
-        notes: acNotes,
-      },
-      cmd: {
-        normal: actorData.attributes.cmd.total,
-        flatFooted: actorData.attributes.cmd.flatFootedTotal,
-        notes: cmdNotes,
-      },
-      misc: {
-        hardness: actorData.traits.hardness,
-        sr: actorData.attributes.sr.total,
-        srNotes,
-        drNotes,
-        erNotes,
-        conditions,
-      },
-      saves: {
-        fort: rollData.attributes?.savingThrows?.fort?.total,
-        ref: rollData.attributes?.savingThrows?.ref?.total,
-        will: rollData.attributes?.savingThrows?.will?.total,
-        notes: saveNotes,
-      },
-    };
-
-    if (this.system.config?.noManeuvers) {
-      delete templateData.cmd;
-    }
-
-    // Add regeneration and fast healing
-    if ((actorData.traits?.fastHealing || "").length || (actorData.traits?.regen || "").length) {
-      templateData.regen = {
-        regen: actorData.traits.regen,
-        fastHealing: actorData.traits.fastHealing,
-      };
-    }
-
-    rollMode ||= game.settings.get("core", "rollMode");
-
-    const chatData = {
-      content: await foundry.applications.handlebars.renderTemplate(
-        "systems/pf1/templates/chat/defenses.hbs",
-        templateData
-      ),
-      speaker: ChatMessage.implementation.getSpeaker({ actor: this, token }),
-      rollMode,
-      system: {
-        subject: { info: "defenses" },
-      },
-      flags: {
-        core: {
-          canPopout: true,
-        },
-      },
-    };
-
-    // Apply roll mode
-    ChatMessage.implementation.applyRollMode(chatData, rollMode);
-
-    return ChatMessage.implementation.create(chatData);
+    return this.system.displayDefenseCard?.(options);
   }
 
   /**
@@ -2473,16 +2216,13 @@ export class ActorPF extends ActorBasePF {
   /**
    * Total coinage in both weighted and weightless.
    *
+   * @deprecated - Since PF1 vNEXT
    * @param {object} [options] - Additional options
    * @param {boolean} [options.inLowestDenomination=true] - Use copper for calculations, otherwise {@link pf1.config.currency.standard standard denomination} is used.
    * @returns {number} - The total amount of currency, in copper pieces.
    */
-  getTotalCurrency({ inLowestDenomination = true } = {}) {
-    const total =
-      this.getCurrency("currency", { inLowestDenomination: true }) +
-      this.getCurrency("altCurrency", { inLowestDenomination: true });
-
-    return inLowestDenomination ? total : total / pf1.config.currency.standardRate;
+  getTotalCurrency(options) {
+    return this.system.getTotalCurrency(options);
   }
 
   /**
@@ -2490,11 +2230,17 @@ export class ActorPF extends ActorBasePF {
    *
    * @see {@link pf1.utils.currency.convert}
    *
+   * @deprecated - Since PF1 vNEXT
    * @param {"currency"|"altCurrency"} [category="currency"] - Currency category, altCurrency is for weightless
    * @param {CoinType} [type="pp"] - Target currency.
    * @returns {Promise<this>|undefined} Updated document or undefined if no update occurred.
    */
   convertCurrency(category = "currency", type = "pp") {
+    foundry.utils.logCompatibilityWarning("ActorPF#convertCurrency() is deprecated without replacement.", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+
     if (!["currency", "altCurrency"].includes(category)) throw new Error(`Invalid currency category: ${category}`);
 
     const cp = this.getCurrency(category, { inLowestDenomination: true });

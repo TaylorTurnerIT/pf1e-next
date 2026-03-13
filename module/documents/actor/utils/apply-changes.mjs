@@ -81,11 +81,6 @@ export const applyChanges = (actor, { simple = false } = {}) => {
 
     if (!simple) actor.refreshDerivedData();
   }
-
-  // Apply source info for changes
-  for (const change of changes) {
-    change.applySourceInfo(actor);
-  }
 };
 
 const getSortChangePriority = (actor) => {
@@ -667,7 +662,7 @@ export function getChangeFlat(actor, target, modifierType, value) {
       // Format: cl.book.ID
       else if (parts[0] === "book") {
         const bookId = parts[1];
-        if (bookId) result.push(`system.spells.${bookId}.cl.bonus`);
+        if (bookId) result.push(`system.spells.${bookId}.cl.total`);
       }
       break;
     case "concn": {
@@ -733,36 +728,6 @@ export function getChangeFlat(actor, target, modifierType, value) {
 
   // Return results directly when deprecation is removed
   return result;
-}
-
-/**
- * Initialize source info structure and retrieve it
- *
- * @param {object} obj  - Source info base structure
- * @param {string} key - Data path
- * @returns {object} - Target source info structure
- */
-export function getSourceInfo(obj, key) {
-  obj[key] ??= { negative: [], positive: [] };
-  return obj[key];
-}
-
-/**
- * @param {object} obj - Source info base
- * @param {string} key - Data path
- * @param {string} name - Name to find
- * @param {*} value - Value to set
- * @param {boolean} [positive=true] - Is this positive or negative source
- * @param {string} [id] - Special ID
- */
-export function setSourceInfoByName(obj, key, name, value, positive = true, id) {
-  const target = positive ? "positive" : "negative";
-  const sourceInfo = getSourceInfo(obj, key)[target];
-  const data = sourceInfo.find((o) => o.name === name);
-  if (data) data.value = value;
-  else {
-    sourceInfo.push(new pf1.components.SourceInfo(value, null, { name, id }));
-  }
 }
 
 /**

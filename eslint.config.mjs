@@ -186,6 +186,7 @@ export default [
       "unicorn/no-static-only-class": "off",
       "unicorn/no-array-callback-reference": "off", // BUG: fires incorrectly
       "unicorn/no-array-method-this-argument": "off", // BUG: fires incorrectly
+      "unicorn/prefer-type-error": "off", // arbitrarily insisted
     },
   },
   biome,

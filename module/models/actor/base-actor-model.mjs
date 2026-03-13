@@ -1,5 +1,4 @@
 import { CompactingMixin } from "@models/mixins/compacting-mixin.mjs";
-import { getSourceInfo } from "@actor/utils/apply-changes.mjs";
 
 /**
  * Base Actor

@@ -1133,6 +1133,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     const id = target.dataset.tooltipExtended;
     if (!id) return;
 
+    /** @type {SourceTooltipContext} */
     const context = { actor: this.actor, bonusTypes: pf1.config.bonusTypes, config: pf1.config };
     await this._getTooltipContext(id, context);
 
@@ -1140,6 +1141,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     // TODO: Filter out sources that give +0
     // TODO: Mark some sources to be kept despite +0
 
+    // Ignore empty tooltips
     if (
       !(
         context.header ||
@@ -1148,14 +1150,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
         context.details?.length > 0 ||
         context.notes?.length > 0
       )
-    )
+    ) {
       return;
-
-    for (const src of context.sources) {
-      src.sources = src.sources.map((s) => ({
-        ...s,
-        type: s.type || pf1.config.bonusTypes[s.modifier || "untyped"] || s.modifier,
-      }));
     }
 
     const template = document.createElement("template");
@@ -1176,7 +1172,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   /**
    * @protected
    * @param {string} fullId - Target ID
-   * @param {object} context - Context object to store data into
+   * @param {SourceTooltipContext} context - Context object to store data into
    * @throws {Error} - If provided ID is invalid.
    */
   async _getTooltipContext(fullId, context) {
@@ -1198,8 +1194,11 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     };
 
     let header, subHeader;
+    /** @type {Array<SourceDetail>} */
     const details = [];
+    /** @type {Array<SourcePath>} */
     const paths = [];
+    /** @type {Array<SourceGroup>} */
     const sources = [];
     let notes;
 
@@ -1686,7 +1685,19 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
           { path: "@traits.reach.natural.melee", value: lazy.rollData.traits.reach.natural.melee },
           { path: "@traits.reach.natural.reach", value: lazy.rollData.traits.reach.natural.reach }
         );
-        sources.push({ sources: actor.getSourceDetails("system.traits.reach.total.melee") });
+
+        sources.push(
+          {
+            sources: [
+              {
+                value: lazy.rollData.traits.reach.base.melee,
+                type: "base",
+                label: game.i18n.localize("PF1.BuffTarReach"),
+              },
+            ],
+          },
+          { sources: actor.getSourceDetails("system.traits.reach.total.melee") }
+        );
         break;
       case "senses":
         for (const i of pf1.const.rangedSenses) {
@@ -2040,7 +2051,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
             const fcSkills = cls.system.fc?.skill?.value || 0;
             if (fcSkills > 0 && !isBG) {
               skillSources.push({
-                name: game.i18n.format("PF1.SourceInfoSkillRank_ClassFC", { className: cls.name }),
+                name: game.i18n.format("PF1.SourceInfo.Class.FCB", { class: cls.name }),
                 value: fcSkills,
                 builtIn: true,
               });
@@ -2059,7 +2070,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
             bgAllowed += bgranks;
             if (bgranks > 0 && isBG) {
               skillSources.push({
-                name: game.i18n.format("PF1.SourceInfoSkillRank_ClassBase", { className: cls.name }),
+                name: game.i18n.format("PF1.SourceInfo.Class.Base", { class: cls.name }),
                 value: bgranks,
                 builtIn: true,
               });
@@ -2069,7 +2080,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
           if (!isBG) {
             const perLevel = cls.system.skillsPerLevel || 0;
             skillSources.push({
-              name: game.i18n.format("PF1.SourceInfoSkillRank_ClassBase", { className: cls.name }),
+              name: game.i18n.format("PF1.SourceInfo.Class.Base", { class: cls.name }),
               value: perLevel * hd,
               builtIn: true,
             });
@@ -2192,6 +2203,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
               sources: actor.getSourceDetails(`system.spells.${bookId}.cl.total`),
               untyped: true,
             });
+
             notes = await getNotes(`spell.cl.${bookId}`);
             break;
           case "concentration":
@@ -3311,7 +3323,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * @param {HTMLElement} target
    */
   static _onDefensesCard(event, target) {
-    this.actor.displayDefenseCard({ token: this.token, event });
+    this.actor.system.displayDefenseCard({ token: this.token, event });
   }
 
   /**
@@ -3576,7 +3588,33 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
     const { type: currencyType, category } = target.dataset;
 
-    this.actor.convertCurrency(category, currencyType);
+    this.constructor._convertCurrency.call(this, category, currencyType);
+  }
+
+  /**
+   * Converts currencies of the given category to the given currency type
+   *
+   * @see {@link pf1.utils.currency.convert}
+   *
+   * @internal
+   * @param {"currency"|"altCurrency"} [category="currency"] - Currency category, altCurrency is for weightless
+   * @param {CoinType} [type="pp"] - Target currency.
+   * @returns {Promise<this>|undefined} Updated document or undefined if no update occurred.
+   */
+  static _convertCurrency(category = "currency", type = "pp") {
+    if (!(category in this.actor.system.schema.fields) || !["currency", "altCurrency"].includes(category)) {
+      throw new Error(`Invalid currency category: ${category}`);
+    }
+
+    const cp = this.actor.getCurrency(category, { inLowestDenomination: true });
+    if (!Number.isFinite(cp)) {
+      console.error(`Invalid total currency "${cp}" in "${category}" category`);
+      return;
+    }
+
+    const currency = pf1.utils.currency.convert(cp, type, { pad: true });
+
+    return this.actor.update({ system: { [category]: currency } });
   }
 
   /**

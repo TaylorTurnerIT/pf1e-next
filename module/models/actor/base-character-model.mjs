@@ -2,7 +2,7 @@ import { BaseActorModel } from "./base-actor-model.mjs";
 import { SpellbookModel } from "./components/spellbook-model.mjs";
 import { SkillModel } from "./components/skill-model.mjs";
 import { Spellbook } from "@actor/utils/spellbook.mjs";
-import { getSourceInfo } from "@actor/utils/apply-changes.mjs";
+import { getHighestChanges } from "@actor/utils/apply-changes.mjs";
 import { RollPF } from "@dice/roll.mjs";
 
 /**
@@ -1158,20 +1158,6 @@ export class BaseCharacterModel extends BaseActorModel {
     // Reset values
     reach.natural = reach.base;
     reach.total = { ...reach.base };
-
-    // Add base natural values to the change sources
-    getSourceInfo(this.parent.sourceInfo, "system.traits.reach.total.melee").positive.push(
-      new pf1.components.SourceInfo(reach.base.melee, null, {
-        name: game.i18n.localize("PF1.BuffTarReach"),
-        type: "base",
-      })
-    );
-    getSourceInfo(this.parent.sourceInfo, "system.traits.reach.total.reach").positive.push(
-      new pf1.components.SourceInfo(reach.base.reach, null, {
-        name: game.i18n.localize("PF1.BuffTarReach"),
-        type: "base",
-      })
-    );
   }
 
   /**
@@ -1180,59 +1166,23 @@ export class BaseCharacterModel extends BaseActorModel {
    * @protected
    */
   _finalizeTraits() {
-    const traitKeys = ["di", "dv", "ci", "armorProf", "weaponProf", "languages", "creatureTypes", "creatureSubtypes"];
+    const items = this.parent.items.filter((i) => i.isActive);
 
-    const validItems = this.parent.items.filter((i) => i.isActive);
-
-    for (const key of traitKeys) {
+    for (const key of pf1.const.traitKeys) {
       const trait = this.traits[key];
+      if (!trait) continue;
 
-      let labels;
-      // Iterate over all items to create one array of non-custom proficiencies
-      for (const item of validItems) {
+      for (const item of items) {
         const itemTrait = item.system[key];
         if (!itemTrait) continue;
         if (itemTrait.empty) continue;
 
-        const additions = new Set();
-
-        // Regular proficiencies
         for (const traitId of itemTrait.standard) {
-          // Add localized source info if item's info does not have this proficiency already
-          // TODO: Somehow make this be done on source info consumer side
-          labels ??= trait.labels; // Lazy label generation/fetching
-          additions.add(labels[traitId] || traitId);
-
-          // Add raw proficiency key
           trait.standard.add(traitId);
         }
 
-        // Add readable custom profs to sources and overall collection
         for (const name of itemTrait.custom) {
-          additions.add(name);
           trait.custom.add(name);
-        }
-
-        // Skip what follows if nothing was added
-        if (additions.size === 0) continue;
-
-        // Get existing sourceInfo for item with this name, create sourceInfo if none is found
-        // Remember whether sourceInfo can be modified or has to be pushed at the end
-        const sInfo = getSourceInfo(this.parent.sourceInfo, `system.traits.${key}`).positive.find(
-          (o) => o.name === item.name
-        );
-
-        // Use old
-        if (sInfo) {
-          // Dedupe values
-          for (const v of sInfo.value) additions.add(v);
-          sInfo.value = [...additions];
-        }
-        // Create new source info
-        else {
-          getSourceInfo(this.parent.sourceInfo, `system.traits.${key}`).positive.push(
-            new pf1.components.SourceInfo([...additions], null, { name: item.name })
-          );
         }
       }
     }
@@ -1492,16 +1442,16 @@ export class BaseCharacterModel extends BaseActorModel {
 
     // Set armor check penalty
     this.attributes.acp.encumbrance = encPen.acp;
-    this.attributes.acp.gear = gearPen.acp;
-    this.attributes.acp.total = Math.max(encPen.acp, gearPen.acp);
+    this.attributes.acp.gear = gearPen.acp.total;
+    this.attributes.acp.total = Math.max(encPen.acp, gearPen.acp.total);
     // Broken gear affects only skills
-    this.attributes.acp.skill = Math.max(encPen.acp, gearPen.acpSkill);
+    this.attributes.acp.skill = Math.max(encPen.acp, gearPen.acp.skill);
 
     // Set maximum dexterity bonus
-    if (encPen.maxDex != null || gearPen.maxDexBonus != null) {
+    if (encPen.maxDex != null || gearPen.maxDex.total != null) {
       this.attributes.maxDexBonus = Math.min(
         encPen.maxDex ?? Number.POSITIVE_INFINITY,
-        gearPen.maxDexBonus ?? Number.POSITIVE_INFINITY
+        gearPen.maxDex.total ?? Number.POSITIVE_INFINITY
       );
       this.abilities.dex.maxBonus = Math.min(this.abilities.dex.maxBonus, this.attributes.maxDexBonus);
     }
@@ -2224,6 +2174,11 @@ export class BaseCharacterModel extends BaseActorModel {
         })
       );
     }
+
+    // Spellbooks
+    for (const book of Object.values(this.spells)) {
+      book._prepareChanges(changes);
+    }
   }
 
   /**
@@ -2421,6 +2376,7 @@ export class BaseCharacterModel extends BaseActorModel {
     this.parent.updateWoundThreshold();
 
     // Add Dexterity to AC
+    // TODO: Move to actual changes
     {
       // get configured ability scores
       const acAbl = this.attributes.ac.normal.ability ?? "dex";
@@ -2439,26 +2395,19 @@ export class BaseCharacterModel extends BaseActorModel {
         touch: maxDex === null ? acTouchAblMod : Math.min(maxDex, acTouchAblMod),
         flatFooted: Math.min(0, acAblMod),
       };
-      const acAblKey = {
-        normal: acAbl,
-        touch: acTouchAbl,
-        flatFooted: acAbl,
-      };
       const cmd = {
         total: cmdDexAblMod,
         flatFootedTotal: Math.min(0, cmdDexAblMod),
       };
+
       for (const [k, v] of Object.entries(ac)) {
+        this.attributes.ac[k].abilityMod = v;
         this.attributes.ac[k].total += v;
-        getSourceInfo(this.parent.sourceInfo, `system.attributes.ac.${k}.total`).positive.push(
-          new pf1.components.SourceInfo(v, null, { name: pf1.config.abilities[acAblKey[k]], builtIn: true })
-        );
       }
+
+      this.attributes.cmd.abilityMod = cmdDexAblMod;
       for (const [k, v] of Object.entries(cmd)) {
         this.attributes.cmd[k] += v;
-        getSourceInfo(this.parent.sourceInfo, `system.attributes.cmd.${k}`).positive.push(
-          new pf1.components.SourceInfo(v, null, { name: pf1.config.abilities[cmdDexAbl], builtIn: true })
-        );
       }
     }
 
@@ -2508,57 +2457,8 @@ export class BaseCharacterModel extends BaseActorModel {
 
         if (reducedSpeed && speedValue > 0) {
           speeds[speedKey].total = pf1.documents.actor.ActorPF.getReducedMovementSpeed(speedValue);
-          getSourceInfo(this.parent.sourceInfo, `system.attributes.speed.${speedKey}.total`).negative.push(
-            new pf1.components.SourceInfo(sInfo.value, null, sInfo)
-          );
         }
       }
-    }
-
-    // Add encumbrance source details
-    let encACPPenalty = null,
-      encMaxDex = null;
-    switch (this.attributes.encumbrance.level) {
-      case pf1.config.encumbranceLevels.medium:
-        encACPPenalty = 3;
-        encMaxDex = 3;
-        break;
-
-      case pf1.config.encumbranceLevels.heavy:
-        encACPPenalty = 6;
-        encMaxDex = 1;
-        break;
-    }
-    const encLabel = game.i18n.localize("PF1.Encumbrance");
-    if (encACPPenalty !== null) {
-      getSourceInfo(this.parent.sourceInfo, "system.attributes.acp.total").negative.push(
-        new pf1.components.SourceInfo(encACPPenalty, null, { name: encLabel, negative: true })
-      );
-    }
-    if (encMaxDex !== null) {
-      getSourceInfo(this.parent.sourceInfo, "system.attributes.maxDexBonus").negative.push(
-        new pf1.components.SourceInfo(encMaxDex, null, { name: encLabel, negative: true })
-      );
-
-      let maxDexLabel = new Intl.NumberFormat(undefined, { signDisplay: "always" }).format(encMaxDex);
-      maxDexLabel = `${game.i18n.localize("PF1.MaxDexShort")} ${maxDexLabel}`;
-
-      getSourceInfo(this.parent.sourceInfo, "system.attributes.ac.normal.total").negative.push(
-        new pf1.components.SourceInfo(maxDexLabel, null, {
-          name: encLabel,
-          negative: true,
-          raw: encMaxDex,
-          builtIn: true,
-        })
-      );
-      getSourceInfo(this.parent.sourceInfo, "system.attributes.ac.touch.total").negative.push(
-        new pf1.components.SourceInfo(maxDexLabel, null, {
-          name: encLabel,
-          negative: true,
-          raw: encMaxDex,
-          builtIn: true,
-        })
-      );
     }
 
     // Prepare CMB total
@@ -2645,20 +2545,12 @@ export class BaseCharacterModel extends BaseActorModel {
     }
 
     // Reset BAB
-    const babPath = "system.attributes.bab.total";
     let babTotal = 0;
     for (const cls of classes) {
-      const bab = cls.system.babBase;
-      if (bab > 0) {
-        getSourceInfo(this.parent.sourceInfo, babPath).positive.push(
-          new pf1.components.SourceInfo(pf1.utils.fractionalToString(bab), null, { name: cls.name })
-        );
-      }
-      babTotal += bab;
+      babTotal += cls.system.babBase;
     }
 
-    const bab = this.attributes.bab;
-    bab.total = Math.floor(babTotal);
+    this.attributes.bab.total = Math.floor(babTotal);
   }
 
   /**
@@ -2717,6 +2609,255 @@ export class BaseCharacterModel extends BaseActorModel {
     }
 
     return labels;
+  }
+
+  /**
+   * Roll a specific saving throw
+   *
+   * @example
+   * ```js
+   * await actor.rollSavingThrow("ref", { skipDialog: true, dice: "2d20kh", bonus: "4" });
+   * ```
+   *
+   * @param {SaveId} saveId - Identifier for saving throw type.
+   * @param {ActorRollOptions} [options={}] - Roll options.
+   * @returns {Promise<ChatMessage|object|void>} - The chat message if one was created, or its data if not. `void` if the roll was cancelled.
+   */
+  async rollSave(saveId, options = {}) {
+    const actor = this.parent;
+    if (!actor.isOwner) {
+      return void ui.notifications.warn("PF1.Error.NoActorPermissionAlt", { format: { name: actor.name } });
+    }
+
+    // Add contextual notes
+    const rollData = actor.getRollData();
+    const notes = await actor.getContextNotesParsed(`savingThrow.${saveId}`, { rollData });
+
+    const parts = [];
+
+    // Get base
+    const base = this.attributes.savingThrows[saveId]?.base;
+    if (base) parts.push(`${base}[${game.i18n.localize("PF1.Base")}]`);
+
+    // Add changes
+    const changes = actor.changes.filter((c) => ["allSavingThrows", saveId].includes(c.target));
+
+    // Get damage bonus
+    const changeBonus = getHighestChanges(changes.filter((c) => c.operator !== "set"))
+      .filter((c) => c.value)
+      .map((c) => ({
+        value: c.value,
+        source: c.flavor,
+      }));
+
+    for (const c of changeBonus) {
+      parts.push(`${c.value}[${pf1.utils.formula.safeFlair(c.source)}]`);
+    }
+
+    // Wound Threshold penalty
+    if (rollData.attributes.woundThresholds.penalty > 0) {
+      const label = pf1.config.woundThresholdConditions[rollData.attributes.woundThresholds.level];
+      notes.push({ text: label });
+      parts.push(`- @attributes.woundThresholds.penalty[${label}]`);
+    }
+
+    // Get relevant conditions if any
+    const conditions = actor._getContextConditions(`savingThrow.${saveId}`);
+    for (const cond of conditions) notes.push({ text: cond.name });
+
+    const properties = actor.getDefenseHeaders({ damageResistances: false, damageVulnerabilities: false });
+    if (notes.length > 0) properties.push({ id: "generic", header: game.i18n.localize("PF1.Notes"), value: notes });
+    const label = pf1.config.savingThrows[saveId]?.label;
+
+    const token = options.token ?? actor.token;
+
+    const rollOptions = {
+      ...options,
+      parts,
+      rollData,
+      flavor: game.i18n.format("PF1.SavingThrowRoll", { save: label }),
+      subject: { save: saveId },
+      chatTemplateData: { properties },
+      properties,
+      speaker: ChatMessage.implementation.getSpeaker({ actor, token }),
+    };
+
+    // Roll saving throw
+    if (Hooks.call("pf1PreActorRollSave", actor, rollOptions, saveId) === false) return;
+    if (!rollOptions.skipDialog) {
+      const formData = await pf1.dice.dialog.prompt({
+        ...rollOptions,
+        // Checking for null or undefined values but accepting 0
+        isStatic: !!rollOptions.staticRoll || Number.isNumeric(rollOptions.staticRoll),
+        rollTermFormula: rollOptions.dice,
+      });
+
+      if (formData === null) return;
+      rollOptions.formData = formData;
+    }
+
+    const result = await pf1.dice.d20Roll(rollOptions);
+    Hooks.callAll("pf1ActorRollSave", this, result, saveId);
+
+    return result;
+  }
+
+  /**
+   * Show defenses in chat
+   *
+   * @param {object} [options={}] Additional options
+   * @param {string | null} [options.rollMode=null]   The roll mode to use for the roll; defaults to the user's current preference when `null`.
+   * @param {TokenDocument} [options.token] Relevant token if any.
+   * @returns {Promise<ChatMessage|undefined>} - Created message
+   */
+  async displayDefenseCard({ rollMode = null, token } = {}) {
+    const actor = this.parent;
+
+    if (!actor.isOwner) {
+      return void ui.notifications.warn("PF1.Error.NoActorPermissionAlt", { format: { name: actor.name } });
+    }
+    const rollData = actor.getRollData();
+
+    const formatTextNotes = (notes) => notes?.split(/[\n\r]+/).map((text) => ({ text })) ?? [];
+
+    // Add contextual AC notes
+    const acNotes = await actor.getContextNotesParsed("ac", { rollData });
+    if (this.attributes.acNotes) acNotes.push(...formatTextNotes(this.attributes.acNotes));
+
+    // Add contextual CMD notes
+    const cmdNotes = await actor.getContextNotesParsed("cmd", { rollData });
+    if (this.attributes.cmdNotes) cmdNotes.push(...formatTextNotes(this.attributes.cmdNotes));
+
+    // Add contextual SR notes
+    const srNotes = await actor.getContextNotesParsed("sr", { rollData });
+    if (this.attributes.srNotes) srNotes.push(...formatTextNotes(this.attributes.srNotes));
+
+    // BUG: No specific saving throw notes are included
+    const saveNotes = await actor.getContextNotesParsed("allSavingThrows", { rollData });
+    if (this.attributes.saveNotes) saveNotes.push(...formatTextNotes(this.attributes.saveNotes));
+
+    // Add misc data
+
+    // Damage Reduction
+    const drNotes = pf1.utils.internal.parseResistances(this.traits?.dr, "dr").map((text) => ({
+      text,
+    }));
+
+    // Energy Resistance
+    const erNotes = pf1.utils.internal.parseResistances(this.traits?.eres, "eres").map((text) => ({ text }));
+
+    // Damage Immunity
+    // BUG: All incorrectly clumped with ER
+    if (this.traits.di.total.size) {
+      const values = [...this.traits.di.names];
+      erNotes.push(...values.map((o) => ({ text: game.i18n.format("PF1.ImmuneTo", { immunity: o }) })));
+    }
+    // Damage Vulnerability
+    if (this.traits.dv.total.size) {
+      const values = [...this.traits.dv.names];
+      erNotes.push(...values.map((o) => ({ text: game.i18n.format("PF1.VulnerableTo", { vulnerability: o }) })));
+    }
+
+    // Conditions
+    const conditions = [...actor.statuses]
+      .map((id) => pf1.registry.conditions.get(id))
+      .filter((c) => c?.showInDefense)
+      .map((c) => ({ text: c.name }));
+
+    // Wound Threshold penalty
+    const wT = actor.getWoundThresholdData();
+    if (wT.valid) {
+      const wTlabel = pf1.config.woundThresholdConditions[wT.level];
+      acNotes.push({ text: wTlabel });
+      cmdNotes.push({ text: wTlabel });
+    }
+
+    // Get actor's token
+    token ??= actor.token;
+
+    // Create message
+    const templateData = {
+      actor,
+      lite: this._isLite ?? false,
+      name: token?.name ?? actor.name,
+      tokenUuid: token?.uuid ?? null,
+      ac: {
+        normal: this.attributes.ac.normal.total,
+        touch: this.attributes.ac.touch.total,
+        flatFooted: this.attributes.ac.flatFooted.total,
+        notes: acNotes,
+      },
+      cmd: {
+        normal: this.attributes.cmd.total,
+        flatFooted: this.attributes.cmd.flatFootedTotal,
+        notes: cmdNotes,
+      },
+      misc: {
+        hardness: this.traits.hardness,
+        sr: this.attributes.sr.total,
+        srNotes,
+        drNotes,
+        erNotes,
+        conditions,
+      },
+      saves: {
+        fort: rollData.attributes?.savingThrows?.fort?.total,
+        ref: rollData.attributes?.savingThrows?.ref?.total,
+        will: rollData.attributes?.savingThrows?.will?.total,
+        notes: saveNotes,
+      },
+    };
+
+    if (this.system.config?.noManeuvers) {
+      delete templateData.cmd;
+    }
+
+    // Add regeneration and fast healing
+    if ((this.traits?.fastHealing || "").length || (this.traits?.regen || "").length) {
+      templateData.regen = {
+        regen: this.traits.regen,
+        fastHealing: this.traits.fastHealing,
+      };
+    }
+
+    rollMode ||= game.settings.get("core", "rollMode");
+
+    const chatData = {
+      content: await foundry.applications.handlebars.renderTemplate(
+        "systems/pf1/templates/chat/defenses.hbs",
+        templateData
+      ),
+      speaker: ChatMessage.implementation.getSpeaker({ actor, token }),
+      rollMode,
+      system: {
+        subject: { info: "defenses" },
+      },
+      flags: {
+        core: {
+          canPopout: true,
+        },
+      },
+    };
+
+    // Apply roll mode
+    ChatMessage.implementation.applyRollMode(chatData, rollMode);
+
+    return ChatMessage.implementation.create(chatData);
+  }
+
+  /**
+   * Total coinage in both weighted and weightless.
+   *
+   * @param {object} [options] - Additional options
+   * @param {boolean} [options.inLowestDenomination=true] - Use copper for calculations, otherwise {@link pf1.config.currency.standard standard denomination} is used.
+   * @returns {number} - The total amount of currency, in copper pieces.
+   */
+  getTotalCurrency({ inLowestDenomination = true } = {}) {
+    const total =
+      this.getCurrency("currency", { inLowestDenomination: true }) +
+      this.getCurrency("altCurrency", { inLowestDenomination: true });
+
+    return inLowestDenomination ? total : total / pf1.config.currency.standardRate;
   }
 
   getTokenSize() {

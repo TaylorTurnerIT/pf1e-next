@@ -1,4 +1,4 @@
-import { getChangeFlat, getSourceInfo } from "@actor/utils/apply-changes.mjs";
+import { getChangeFlat } from "@actor/utils/apply-changes.mjs";
 import { RollPF } from "@dice/roll.mjs";
 
 import { DocumentLikeModel } from "../models/abstract/document-like-model.mjs";
@@ -171,6 +171,24 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     this.flavor ||= this.document?.name.replaceAll(/\[|\]/g, "") || this.type;
 
     this.category = this.target?.split(".").shift();
+
+    Object.defineProperty(this, "active", {
+      value: this.target && this.formula,
+      configurable: true,
+      writable: false,
+      enumerable: false,
+    });
+  }
+
+  /**
+   * Is this Change active?
+   *
+   * Changes with either no target nor formula are considered inactive.
+   *
+   * @type {boolean}
+   */
+  get isActive() {
+    return this.target?.length && this.formula?.length;
   }
 
   /**
@@ -377,6 +395,8 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentL
    * @param {object} [options] - Optional options to change the behavior of this function.
    */
   _safeApplyChange(actor, targets = null) {
+    if (!this.isActive) return;
+
     this.reset();
 
     try {
@@ -449,6 +469,29 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     this.#evaluated = false;
   }
 
+  get isEvaluated() {
+    return this.#evaluated;
+  }
+
+  constraints = null;
+
+  #ALIASES;
+  /**
+   * Set roll data aliases
+   *
+   * @example
+   * ```js
+   * ch.setAliases({ class: "classes.wizard" })
+   * ```
+   * @remarks
+   * - No deep aliasing is supported for target keys.
+   *
+   * @param {Record<string,string>} aliases - Target to source mapping.
+   */
+  setAliases(aliases) {
+    this.#ALIASES = aliases;
+  }
+
   /**
    * Applies this change to an actor.
    *
@@ -461,14 +504,22 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     // Prepare change targets
     targets ??= this.getTargets(actor);
 
+    /** @type {ItemPF | ActorPF} */
     const parent = this.document;
     rollData ??= parent ? parent.getRollData({ refresh: true }) : actor.getRollData({ refresh: true });
 
     const allOverrides = actor.changeOverrides;
 
+    if (this.#ALIASES) {
+      rollData = { ...rollData };
+      for (const [key, path] of Object.entries(this.#ALIASES)) {
+        rollData[key] = foundry.utils.getProperty(rollData, path);
+      }
+    }
+
     this.evaluate(rollData);
 
-    const value = this.value;
+    let value = this.value;
 
     for (const t of targets) {
       const operator = this.operator;
@@ -504,18 +555,33 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentL
 
           if (pf1.config.stackingBonusTypes.has(this.type)) {
             // Add stacking bonus
-            foundry.utils.setProperty(actor, t, base + value);
+            let newValue = base + value;
+            if (this.constraints) {
+              newValue = Math.clamp(newValue, this.constraints.min ?? -Infinity, this.constraints.max ?? Infinity);
+            }
+
+            foundry.utils.setProperty(actor, t, newValue);
             current.value ??= 0;
             current.value += value;
           } else {
             // Use higher value only
             const diff = current.value === null ? value : Math.max(0, value - (current.value ?? 0));
-            foundry.utils.setProperty(actor, t, base + diff);
+
+            let newValue = base + diff;
+            if (this.constraints) {
+              newValue = Math.clamp(newValue, this.constraints.min ?? -Infinity, this.constraints.max ?? Infinity);
+            }
+
+            foundry.utils.setProperty(actor, t, newValue);
             current.value = Math.max(current.value ?? 0, value);
           }
           break;
         }
         case "set":
+          if (this.constraints) {
+            value = Math.clamp(value, this.constraints.min ?? -Infinity, this.constraints.max ?? Infinity);
+          }
+
           foundry.utils.setProperty(actor, t, value);
           current.value = value;
           break;
@@ -543,100 +609,6 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentL
    */
   get isAC() {
     return pf1.config.acBuffTargets.has(this.target);
-  }
-
-  /**
-   * Applies this change's info to an actor's `sourceInfo`.
-   * Info is only added if either the {@link type | modifier type} allows stacking or the {@link value} is higher than the previous value.
-   * If the modifier type is not stacking and this change's info is added, existing and now ineffective info entries are removed.
-   *
-   * @param {ActorPF} actor - The actor to apply the change's data to.
-   * @returns {void}
-   */
-  applySourceInfo(actor) {
-    const sourceInfoTargets = this.getSourceInfoTargets(actor);
-    const value = this.value;
-
-    const parent = this.document;
-
-    // This Change's info entry data
-    const newEntry = new pf1.components.SourceInfo(value, this);
-
-    switch (this.operator) {
-      case "add":
-        if (pf1.config.stackingBonusTypes.has(this.type)) {
-          // Always add stacking entries
-          const sourceInfoGroup = value >= 0 ? "positive" : "negative";
-          for (const si of sourceInfoTargets) {
-            getSourceInfo(actor.sourceInfo, si)[sourceInfoGroup].push(newEntry);
-          }
-        } else {
-          for (const infoTarget of sourceInfoTargets) {
-            const sourceInfoGroup = value >= 0 ? "positive" : "negative";
-            const sInfo = getSourceInfo(actor.sourceInfo, infoTarget)[sourceInfoGroup];
-
-            // Assume this Change's info entry should be added
-            let doAdd = true;
-
-            // The value of the this Change's source info entry for this specific target
-            let sumValue = value;
-
-            // Check if there already is an info entry with which this Change should be combined
-            // This is the case for `enhancement` and `base` entries otherwise sharing parent and target
-            const oldEntry = sInfo.find((infoEntry) => {
-              const hasSameParent = infoEntry.change?.document === parent;
-              const isEnh =
-                (infoEntry.change?.type === "base" && this.type === "enh") ||
-                (infoEntry.change?.type === "enh" && this.type === "base");
-              const hasSameTarget = infoEntry.change?.target === this.target;
-              return hasSameParent && isEnh && hasSameTarget;
-            });
-            if (oldEntry) {
-              doAdd = false;
-              if (oldEntry.change?.type === "base") {
-                // This Change enhances an existing base
-                oldEntry.value += value;
-                continue;
-              } else {
-                // This Change replaces an existing `enhancement` entry with its own `base` entry, using the sum of both values
-                sumValue += oldEntry.value;
-                // Check whether the combined entry should exist, or if another entry is already better than it
-                const hasHighestValue = !sInfo.some((entry) => {
-                  const isSameModifier = entry.modifier === newEntry.modifier;
-                  const target = entry.change?.target;
-                  const isSameTarget = target ? target === this.target : true;
-                  const hasHigherValue = entry.value > sumValue;
-                  return isSameModifier && isSameTarget && hasHigherValue;
-                });
-                // If the merged entry is the best, replace the existing entry with it
-                sInfo.findSplice((entry) => entry === oldEntry, hasHighestValue ? newEntry.clone(sumValue) : undefined);
-              }
-            }
-
-            // Determine whether there is an entry with a higher value; remove entries with lower values
-            if (this.type) {
-              for (const oldEntry of sInfo) {
-                if (!oldEntry.change?.type) continue;
-                const isSameType = oldEntry.change?.type === this.type;
-                if (!isSameType) continue;
-                if (oldEntry.value < sumValue) {
-                  sInfo.splice(sInfo.indexOf(oldEntry), 1);
-                } else {
-                  doAdd = false;
-                }
-              }
-            }
-
-            if (doAdd) sInfo.push(newEntry.clone());
-          }
-        }
-        break;
-      case "set":
-        for (const si of sourceInfoTargets) {
-          getSourceInfo(actor.sourceInfo, si).positive.push(newEntry.clone());
-        }
-        break;
-    }
   }
 
   /**

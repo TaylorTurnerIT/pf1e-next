@@ -37,7 +37,7 @@ export class SourceInfo {
    *
    * @param {number} value
    * @param {pf1.components.ItemChange} [change]
-   * @param {object} [options]
+   * @param {SourceInfoOptions} [options]
    */
   constructor(value, change = null, options = {}) {
     this.#name = options.name ?? change?.parent?.name;
@@ -81,7 +81,8 @@ export class SourceInfo {
   get name() {
     if (this.#name) return this.#name;
     const change = this.change;
-    return change.name || change.parent?.name;
+    if (change) return change.name || change.parent?.name;
+    if (this.item) return this.item.name;
   }
 
   set name(v) {
@@ -103,19 +104,22 @@ export class SourceInfo {
     return this.#builtIn;
   }
 
-  /*
-  get type() {
-    return this.#type;
-  }
-  */
-
   get modifier() {
-    return this.#type;
+    throw new Error("MODIFIER!");
+  }
+
+  get type() {
+    return this.#type || "untyped";
+  }
+
+  get typeLabel() {
+    return pf1.config.bonusTypes[this.type] || this.type;
   }
 
   get target() {
     return this.change?.target;
   }
+
   get positive() {
     return this.#positive;
   }
@@ -133,7 +137,7 @@ export class SourceInfo {
    *
    * @type {string|null}
    */
-  get typeLabel() {
+  get itemType() {
     const item = this.item;
     if (!item) return null;
 
