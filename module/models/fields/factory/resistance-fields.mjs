@@ -27,7 +27,7 @@ function resistance(dr = true) {
   if (!dr) typeArrayOptions.max = 1;
 
   return new fields.SchemaField({
-    types: new fields.ArrayField(new fields.StringField({ blank: false }), typeArrayOptions), // TODO: Convert to Set
+    types: new fields.SetField(new fields.StringField({ blank: false }), typeArrayOptions),
     formula: new pf1.models.fields.FormulaField(),
   });
 }

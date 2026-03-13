@@ -352,13 +352,11 @@ export function parseResistances(res, resistanceType) {
  */
 export function parseAndFormatResistanceEntry(entry, resistanceType) {
   return formatResistanceEntry(
-    {
-      amount: entry.amount,
-      types: entry.types?.map((t) => {
-        const typeInfo = getResistanceType(t);
-        return typeInfo.shortName || typeInfo.name || typeInfo;
-      }),
-    },
+    entry.amount,
+    [...entry.types].map((t) => {
+      const typeInfo = getResistanceType(t);
+      return typeInfo.shortName || typeInfo.name || typeInfo;
+    }),
     resistanceType
   );
 }
@@ -366,21 +364,20 @@ export function parseAndFormatResistanceEntry(entry, resistanceType) {
 /**
  * Format a resistance entry for display.
  *
- * @param {object} entry          - The amount of resistance or reduction.
- * @param {number} entry.amount   - The amount of resistance or reduction.
- * @param {string[]} entry.types  - The types of damage or energy resistance.
+ * @param {number} amount   - The amount of resistance or reduction.
+ * @param {string[]} types  - The types of damage or energy resistance.
  * @param {string} resistanceType - The type of resistance (e.g., "dr" or "er").
  * @returns {string}              - Formatted resistance entry string.
  */
-export function formatResistanceEntry(entry, resistanceType = "dr") {
+export function formatResistanceEntry(amount, types, resistanceType = "dr") {
   const dash = "–"; // en dash
   let label = dash;
 
-  if (entry.types?.length) {
-    label = pf1.utils.i18n.join(entry.types, "d", false);
+  if (types?.length) {
+    label = pf1.utils.i18n.join(types, "d", false);
   }
 
-  return resistanceType === "dr" ? `${entry.amount}/${label}` : `${label} ${entry.amount}`;
+  return resistanceType === "dr" ? `${amount}/${label}` : `${label} ${amount}`;
 }
 
 /**

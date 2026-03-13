@@ -450,12 +450,13 @@ export class BaseCharacterPF extends ActorPF {
        * @param {ParsedResistanceEntry} entry         - Entry to check for
        * @returns {ParsedResistanceEntry | undefined} - Returns the existing entry if found, otherwise undefined
        */
-      const existsInGroup = (entry) => {
+      const getExisting = (entry) => {
         return entries.find((e) => {
-          e.types ??= [];
-          entry.types ??= [];
-          if (e.types.length !== entry.types.length) return false;
-          return e.types.every((t) => entry.types.includes(t));
+          if (e.types.size !== entry.types.size) return false;
+          for (const v of e.types) {
+            if (!entry.types.has(v)) return false;
+          }
+          return true;
         });
       };
 
@@ -482,7 +483,7 @@ export class BaseCharacterPF extends ActorPF {
        */
       const processEntry = (entry, sInfo) => {
         /** @type {ParsedResistanceEntry} */
-        const existingEntry = existsInGroup(entry);
+        const existingEntry = getExisting(entry);
 
         // If we have an existing entry and it's weaker, we need to remove it before we add our new one
         if (!existingEntry || entry.amount > existingEntry.amount) {

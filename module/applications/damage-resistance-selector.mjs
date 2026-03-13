@@ -26,6 +26,18 @@ export class DamageResistanceSelector extends AbstractListSelector {
     },
   };
 
+  /**
+   * @type {Array<{formula:string,types:Set<string>,names:Array<{label:string,custom:boolean}>}>}
+   */
+  entries;
+
+  /**
+   * Damage or material ID to label mapping
+   *
+   * @type {Record<string,string>}
+   */
+  damages;
+
   /** @override */
   constructor(options) {
     super(options);
@@ -46,13 +58,15 @@ export class DamageResistanceSelector extends AbstractListSelector {
     // Loop through the registry to filter not-applicable damage sources
     for (const dType of damageOBJ) {
       // If we are looking for DR, we want to exclude types that are energy or not untyped
-      if ((dType.category === "energy" || dType.category === "misc") && this.isDR) {
-        continue;
-      }
-
-      // If we are looking for ERES, we want to exclude types that are physical or untyped
-      if ((dType.category === "physical" || (dType.category === "misc" && dType.id === "untyped")) && !this.isDR) {
-        continue;
+      if (this.isDR) {
+        if (dType.category === "energy" || dType.category === "misc") {
+          continue;
+        }
+      } else {
+        // If we are looking for ER, we want to exclude types that are physical or untyped
+        if (dType.category === "physical" || (dType.category === "misc" && dType.id === "untyped")) {
+          continue;
+        }
       }
 
       damages[dType.id] = dType.name;
@@ -91,15 +105,11 @@ export class DamageResistanceSelector extends AbstractListSelector {
     const resistances = foundry.utils.getProperty(this.document.toObject(), this.attribute) ?? [];
 
     /**
-     * Original copy of the trait's entries
-     *
-     * @property
-     * @type {{[key: string]: any}[]}
+     * @type {Array<{formula:string,types:Set<string>}>}
      */
-    this.originalEntries = resistances;
     this.entries = resistances.map((e) => {
       e.types ??= [];
-      e.names = e.types.map((t) => ({ label: damages[t] || t, custom: !damages[t] }));
+      e.names = [...e.types].map((t) => ({ label: damages[t] || t, custom: !damages[t] }));
       return e;
     });
   }
@@ -488,14 +498,14 @@ export class DamageResistanceSelector extends AbstractListSelector {
         this.entries[index].types = [value];
         break;
       case "dr": // If this is the DR Selector
-        this.entries[index].types.push(value);
+        this.entries[index].types.add(value);
         break;
       default:
         this.entries[index][index2] = value;
         break;
     }
 
-    this.entries[index].types = [...new Set(this.entries[index].types.filter(Boolean))];
+    this.entries[index].types = new Set(this.entries[index].types.filter(Boolean));
     this.entries[index].names = this.entries[index].types.map((t) => ({
       label: this.damages[t] || t,
       custom: !this.damages[t],
@@ -517,7 +527,7 @@ export class DamageResistanceSelector extends AbstractListSelector {
     const updateData = {};
 
     const valueEntries = this.entries.map((value) => {
-      return { formula: value.formula, types: value.types };
+      return { formula: value.formula, types: [...value.types] };
     });
 
     updateData[this.attribute] = valueEntries;

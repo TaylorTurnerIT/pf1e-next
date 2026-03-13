@@ -685,6 +685,9 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
       this.changeFlags ??= new Set();
     }
 
+    if ("dr" in this.schema.fields) this.dr ??= [];
+    if ("eres" in this.schema.fields) this.eres ??= [];
+
     this._prepareTraits();
 
     this.#addShims();
