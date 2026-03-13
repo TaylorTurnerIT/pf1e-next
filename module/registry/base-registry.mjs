@@ -1,3 +1,5 @@
+import { PreparedModel } from "@models/abstract/prepared-model.mjs";
+
 const fields = foundry.data.fields;
 
 /**
@@ -118,7 +120,7 @@ export class Registry extends foundry.utils.Collection {
    *   category: "physical",
    * });
    * ```
-   * @param {string} namespace - The namespace for which this value is registered.
+   * @param {string} namespace - The namespace for which this value is registered. Expected to be source package ID.
    * @param {string} id - The unique key of the value.
    * @param {object} value - A {@link Partial} of the data to use as the base for the new value.
    * @returns {Registry} The registry itself, after the value has been registered.
@@ -184,7 +186,7 @@ export class Registry extends foundry.utils.Collection {
  * @abstract
  * @group Base Classes
  */
-export class RegistryEntry extends foundry.abstract.DataModel {
+export class RegistryEntry extends PreparedModel {
   /**
    * @override
    * @hidden
@@ -201,30 +203,12 @@ export class RegistryEntry extends foundry.abstract.DataModel {
   /**
    * The unique key of the value.
    *
-   * @type {string}
    * @readonly
+   * @type {string}
    */
   get id() {
     return this._id;
   }
-
-  /**
-   * @override
-   * @hidden
-   */
-  _initialize() {
-    super._initialize();
-
-    this.prepareData();
-  }
-
-  /**
-   * Prepares the data of the registry entry.
-   *
-   * @abstract
-   * @protected
-   */
-  prepareData() {}
 
   /**
    * Localize fields

@@ -2,9 +2,21 @@ export {};
 
 declare module "./base-registry.mjs" {
   interface RegistryEntry {
+    /**
+     * Raw ID
+     */
     _id: string;
+    /**
+     * Name
+     */
     name: string;
-    flags?: object;
+    /**
+     * Freeform data
+     */
+    flags: object;
+    /**
+     * Source package ID
+     */
     namespace: string;
   }
 }
