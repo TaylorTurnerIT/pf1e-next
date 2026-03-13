@@ -2,16 +2,6 @@ import { ActorPF } from "./actor-pf.mjs";
 import { applyChanges } from "./utils/apply-changes.mjs";
 
 export class ActorHauntPF extends ActorPF {
-  prepareBaseData() {
-    super.prepareBaseData();
-
-    this.system.attributes ??= {};
-    this.system.attributes.attack ??= { general: 0, shared: 0 };
-
-    // Handle Health
-    this.system.attributes.hp.max = this.system.attributes.hp.base;
-  }
-
   /**
    * @hidden
    * @override

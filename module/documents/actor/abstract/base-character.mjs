@@ -284,8 +284,6 @@ export class BaseCharacterPF extends ActorPF {
   prepareBaseData() {
     super.prepareBaseData();
 
-    const system = this.system;
-
     // Reset equipment info
     const equipment = Object.create(null);
     equipment.armor = Object.create(null);
@@ -309,26 +307,6 @@ export class BaseCharacterPF extends ActorPF {
         configurable: true,
       },
     });
-
-    system.traits ??= {};
-
-    // Prepare size data
-    const baseSize = system.traits.size || "med";
-    const sizeValue = pf1.utils.Size.getIndex(baseSize);
-    system.traits.size = {
-      base: baseSize,
-      value: sizeValue,
-    };
-
-    // Prepare age category data
-    const baseAge = system.traits.ageCategory || "adult";
-    const ageValue = Object.keys(pf1.config.ageCategories).indexOf(baseAge);
-    system.traits.ageCategory = {
-      base: baseAge,
-      value: ageValue,
-      physical: ageValue,
-      mental: ageValue,
-    };
   }
 
   static BASE_10_VALUES = new Set(

@@ -179,6 +179,11 @@ export class HauntModel extends BaseActorModel {
     this.details.cr.total = 0;
     this.details.xp = { value: 0 };
 
+    this.attributes.attack ??= { general: 0, shared: 0 };
+
+    // Handle Health
+    this.attributes.hp.max = this.attributes.hp.base;
+
     this.#addShims();
   }
 

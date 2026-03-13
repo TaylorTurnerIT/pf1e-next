@@ -240,6 +240,8 @@ export class PhysicalItemModel extends ActionItemModel {
    * @param {object} changed - Changed data
    */
   async _resetChargesOnQuantityUpdate(changed) {
+    if (!("uses" in this.schema.fields)) return;
+
     // Don't care if charges are linked
     if (this.parent.links.charges) return;
 
@@ -252,13 +254,11 @@ export class PhysicalItemModel extends ActionItemModel {
     // Avoid overwriting value if the update is modifying it.
     if (changed.system.uses?.value !== undefined) return;
 
-    if ("uses" in this.schema.fields) {
-      if (this.uses.per && this.uses.value === 0 && this.uses.max > 0) {
-        const update = await this.recharge({ period: "any", commit: false });
-        if (update) {
-          changed.system.uses ??= {};
-          changed.system.uses.value = update.system.uses.value;
-        }
+    if (this.uses.per && this.uses.value === 0 && this.uses.max > 0) {
+      const update = await this.recharge({ period: "any", commit: false });
+      if (update) {
+        changed.system.uses ??= {};
+        changed.system.uses.value = update.system.uses.value;
       }
     }
   }

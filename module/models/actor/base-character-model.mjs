@@ -794,6 +794,23 @@ export class BaseCharacterModel extends BaseActorModel {
     this.attributes.hpAbility ??= "con";
     this.attributes.init.ability ??= "dex";
 
+    // Size
+    const baseSize = this.traits.size || "med";
+    this.traits.size = {
+      base: baseSize,
+      value: pf1.utils.Size.getIndex(baseSize),
+    };
+
+    // Age category
+    const baseAge = this.traits.ageCategory || "adult";
+    const ageValue = Object.keys(pf1.config.ageCategories).indexOf(baseAge);
+    this.traits.ageCategory = {
+      base: baseAge,
+      value: ageValue,
+      physical: ageValue,
+      mental: ageValue,
+    };
+
     this._prepareTraits();
 
     this._prepareSkills();
@@ -2651,6 +2668,11 @@ export class BaseCharacterModel extends BaseActorModel {
 
     // Spellbooks depend on everything else being done
     this._finalizeBooks();
+
+    const natReach = this.traits.reach.total;
+    // Ensure reach never becomes negative value
+    if (natReach.melee < 0) natReach.melee = 0;
+    if (natReach.reach < 0) natReach.reach = 0;
   }
 
   /**

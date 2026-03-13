@@ -154,23 +154,18 @@ export class ActorPF extends ActorBasePF {
     }
 
     pf1.documents.actor.changes.applyChanges(this);
+    this.refreshDerivedData();
 
-    const natReach = this.system.traits?.reach?.total;
-    if (natReach !== undefined) {
-      // Ensure reach never becomes negative value
-      if (natReach.melee < 0) natReach.melee = 0;
-      if (natReach.reach < 0) natReach.reach = 0;
+    if (Hooks.events.pf1PrepareDerivedActorData?.length) {
+      Hooks.callAll("pf1PrepareDerivedActorData", this);
     }
 
-    // Prepare specific derived data
-    // Final weight, ability modifiers, etc.
-    this.prepareSpecificDerivedData();
+    this.system.preparePostChanges?.();
 
     // Reset roll data cache again to include processed info
     this._rollData = null;
 
     this._finalizeProtectionsAndWeaknesses();
-
     this._finalizeItems();
 
     this.system.finalize?.();
