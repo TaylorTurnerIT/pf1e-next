@@ -232,7 +232,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
         "systems/pf1/templates/actors/parts/actor-item-summary.hbs",
         "systems/pf1/templates/internal/item-search.hbs",
         "systems/pf1/templates/internal/table_magic-items.hbs",
-        "systems/pf1/templates/tooltips/extended-tooltip.hbs",
+        "systems/pf1/templates/tooltips/source-breakdown-tooltip.hbs",
         "systems/pf1/templates/tooltips/item-weight-tooltip.hbs",
       ],
     },
@@ -1160,7 +1160,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
     const template = document.createElement("template");
     template.innerHTML = await foundry.applications.handlebars.renderTemplate(
-      "systems/pf1/templates/tooltips/extended-tooltip.hbs",
+      "systems/pf1/templates/tooltips/source-breakdown-tooltip.hbs",
       context
     );
 
@@ -1168,7 +1168,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
     game.tooltip.activate(target, {
       html: template.content,
-      cssClass: "pf1 extended",
+      cssClass: "pf1 source-breakdown",
       direction: target.dataset.tooltipDirection || undefined,
     });
   }

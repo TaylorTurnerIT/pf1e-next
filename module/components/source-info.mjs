@@ -12,6 +12,14 @@ export class SourceInfo {
   value;
   #name;
   #change;
+  get change() {
+    return this.#change?.deref();
+  }
+  #item;
+  /** @type {Item | void} */
+  get item() {
+    return this.#item?.deref();
+  }
   #type;
   #builtIn;
   #positive;
@@ -19,33 +27,61 @@ export class SourceInfo {
 
   valueAsNumber;
   itemId;
+  /**
+   * If true, null values are treated as valid source detail.
+   */
   ignoreNull;
   enabled = true;
 
   /**
    *
    * @param {number} value
-   * @param {pf1.components.ItemChange} change
-   * @param {object} options
+   * @param {pf1.components.ItemChange} [change]
+   * @param {object} [options]
    */
-  constructor(value, change, options) {
-    this.#name = options?.name ?? change?.parent?.name;
-    this.#change = change;
+  constructor(value, change = null, options = {}) {
+    this.#name = options.name ?? change?.parent?.name;
+
+    this.#change = change ? new WeakRef(change) : null;
     this.#type = change?.type ?? options.type;
-    this.#positive = options?.positive ?? (typeof value === "number" ? value >= 0 : true);
-    this.#id = options?.id;
+    this.#positive = options.positive ?? (typeof value === "number" ? value >= 0 : true);
+    this.#id = options.id;
 
-    this.itemId = options?.itemId;
-    this.valueAsNumber = options?.raw;
-    this.ignoreNull = options?.ignoreNull === true;
+    if (options.item) {
+      this.#item = options.item ? new WeakRef(options.item) : null;
+    } else if (change?.document instanceof Item) {
+      this.#item = change.document ? new WeakRef(change.document) : null;
+    }
+    this.itemId = options.itemId ?? options.item?.id;
+    this.valueAsNumber = options.raw;
+    this.ignoreNull = options.ignoreNull === true;
 
-    this.#builtIn = change?.builtIn ?? options?.builtIn === true;
+    this.#builtIn = change?.builtIn ?? options.builtIn === true;
 
     Object.defineProperty(this, "value", { value });
   }
 
+  /**
+   * @category Document
+   * @param {any} [value] - Value override
+   * @returns {SourceInfo} - Produced clone
+   */
+  clone(value) {
+    return new this.constructor(value ?? this.value, this.change, {
+      name: this.#name,
+      raw: this.valueAsNumber,
+      type: this.#type,
+      builtIn: this.#builtIn,
+      itemId: this.itemId,
+      item: this.item,
+      positive: value === undefined ? this.#positive : undefined,
+    });
+  }
+
   get name() {
-    return this.#name || this.#change?.name;
+    if (this.#name) return this.#name;
+    const change = this.change;
+    return change.name || change.parent?.name;
   }
 
   set name(v) {
@@ -55,13 +91,7 @@ export class SourceInfo {
   }
 
   get operator() {
-    return this.#change?.operator || "add";
-  }
-
-  get type() {
-    console.error("type?");
-    // This shouldn't be needed by anything
-    return this.#change?.parent?.type;
+    return this.change?.operator || "add";
   }
 
   /**
@@ -84,18 +114,8 @@ export class SourceInfo {
   }
 
   get target() {
-    return this.#change?.target;
+    return this.change?.target;
   }
-
-  /**
-   * @category Document
-   * @param {any} [value] - Value override
-   * @returns {SourceInfo} - Produced clone
-   */
-  clone(value) {
-    return new this.constructor(value ?? this.value, this.#change, { name: this.#name });
-  }
-
   get positive() {
     return this.#positive;
   }
@@ -106,5 +126,24 @@ export class SourceInfo {
 
   get id() {
     return this.#id;
+  }
+
+  /**
+   * Item type label
+   *
+   * @type {string|null}
+   */
+  get typeLabel() {
+    const item = this.item;
+    if (!item) return null;
+
+    const subtype = item.subType;
+    let typeLabel;
+
+    if (subtype && ((item.system.identified ?? true) || game.user.isGM) && !["weapon"].includes(item.type))
+      typeLabel = `PF1.Subtypes.Item.${item.type}.${subtype}.Single`;
+    if (!game.i18n.has(typeLabel)) typeLabel = CONFIG.Item.typeLabels[item.type];
+
+    return game.i18n.localize(typeLabel);
   }
 }

@@ -364,6 +364,7 @@ export class ActorBasePF extends Actor {
               name: i.name,
               type: i.type,
               negative: true,
+              itemId: i.id,
             })
           );
         }
@@ -372,6 +373,7 @@ export class ActorBasePF extends Actor {
             name: i.name,
             type: i.type,
             negative: true,
+            itemId: i.id,
           })
         );
       }
@@ -491,32 +493,34 @@ export class ActorBasePF extends Actor {
           srcValue = game.i18n.format("PF1.SetTo", { value: displayValue });
         }
 
-        // Add sources only if they actually add something else than zero
-        if (!(src.operator === "add" && srcValue === 0) || src.ignoreNull === false) {
+        if (src.operator === "add") {
+          // Add sources only if they actually add something else than zero
+          if (srcValue === 0 && src.ignoreNull !== false) continue;
+
           // Account for dex denied denying dodge bonuses
-          if (dexDenied && srcValue > 0 && src.modifier === "dodge" && src.operator === "add" && src.change?.isAC)
-            continue;
-
-          // Join array values
-          if (Array.isArray(srcValue)) {
-            srcValue = pf1.utils.i18n.join(srcValue, "u");
-          }
-
-          // TODO: Separate source name from item type label
-          const label = this.constructor._getSourceLabel(src);
-          const info = {
-            name: label.replaceAll(/[[\]]/g, ""),
-            value: srcValue,
-            modifier: src.modifier || null,
-            target: src.target,
-            source: src,
-            builtIn: src.builtIn,
-          };
-          if (src.id) info.id = src.id;
-          typeBonuses[src.modifier || "untyped"] ??= [];
-          typeBonuses[src.modifier || "untyped"].push(info);
-          sources.push(info);
+          if (dexDenied && srcValue > 0 && src.modifier === "dodge" && src.change?.isAC) continue;
         }
+
+        // Join array values
+        if (Array.isArray(srcValue)) {
+          srcValue = pf1.utils.i18n.join(srcValue, "u");
+        }
+
+        const info = {
+          name: src.name,
+          typeLabel: src.typeLabel,
+          value: srcValue,
+          modifier: src.modifier || null,
+          target: src.target,
+          source: src,
+          builtIn: src.builtIn,
+          id: src.id,
+        };
+
+        const mod = src.modifier || "untyped";
+        typeBonuses[mod] ??= [];
+        typeBonuses[mod].push(info);
+        sources.push(info);
       }
     }
 

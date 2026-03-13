@@ -57,29 +57,6 @@ export class ActorPF extends ActorBasePF {
   }
 
   /**
-   * @internal
-   * @param {SourceInfo} src - Source info
-   * @returns {string} - Label for source
-   */
-  static _getSourceLabel(src) {
-    /** @type {Item|foundry.abstract.TypeDataModel} */
-    const item = src.change?.document;
-
-    if (item) {
-      const subtype = item.subType;
-      let typeLabel;
-
-      if (subtype && ((item.system.identified ?? true) || game.user.isGM) && !["weapon"].includes(item.type))
-        typeLabel = game.i18n.localize(`PF1.Subtypes.Item.${item.type}.${subtype}.Single`);
-      else typeLabel = game.i18n.localize(`TYPES.Item.${item.type}`);
-
-      return `${src.name} (${typeLabel})`;
-    }
-
-    return src.name;
-  }
-
-  /**
    * Change target paths for spellbooks on the actor.
    *
    * @internal
