@@ -76,10 +76,13 @@ export class FunctionTermPF extends CONFIG.Dice.termTypes.FunctionTerm {
     super._evaluateSync(options);
     if (this.fn === "sizeRoll") {
       const result = this.rolls.at(-1);
-      result.options.flavor ||= this.flavor;
-      result.propagateFlavor(this.flavor);
-      if (!result._evaluated) result.evaluateSync(options);
-      this.result = result.total;
+      // If final flag is not there, the result was a flat number and is already evaluated
+      if (result.options.final) {
+        result.options.flavor ||= this.flavor;
+        result.propagateFlavor(this.flavor);
+        if (!result._evaluated) result.evaluateSync(options);
+        this.result = result.total;
+      }
     }
     return this;
   }
@@ -89,10 +92,13 @@ export class FunctionTermPF extends CONFIG.Dice.termTypes.FunctionTerm {
     await super._evaluateAsync(options);
     if (this.fn === "sizeRoll") {
       const result = this.rolls.at(-1);
-      result.options.flavor ||= this.flavor;
-      result.propagateFlavor(this.flavor);
-      if (!result._evaluated) await result.evaluate(options);
-      this.result = result.total;
+      // If final flag is not there, the result was a flat number and is already evaluated
+      if (result.options.final) {
+        result.options.flavor ||= this.flavor;
+        result.propagateFlavor(this.flavor);
+        if (!result._evaluated) await result.evaluate(options);
+        this.result = result.total;
+      }
     }
     return this;
   }

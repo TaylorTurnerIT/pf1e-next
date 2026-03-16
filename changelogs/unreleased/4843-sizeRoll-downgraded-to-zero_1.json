@@ -1,0 +1,5 @@
+{
+  "message": "`sizeRoll()` could incorrectly result in zero instead of `1` if the roll was downgraded too much.",
+  "type": "Bug Fixes",
+  "issue": "4843"
+}
