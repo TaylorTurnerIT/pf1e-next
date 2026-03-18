@@ -4,6 +4,8 @@ This section is currently a Work In Progress (WIP).
 
 Formulas are an important aspect in the Pathfinder 1e system. They can be as simple as a single numerical value, or as complex as single lines of code. They play a great role in item changes.
 
+The information here expands on core Foundry roll formula handling, see [Foundry dice KB article](https://foundryvtt.com/article/dice/) for more information.
+
 ## Variables
 
 ### General Actor Variables
@@ -38,6 +40,10 @@ The current encumbrance level of the actor.
 - `1`: Medium Load
 - `2`: Heavy Load
 
+Exmaple uses:
+
+- `if(eq(@attributes.encumbrance.level, 0), 3)` for +3 bonus when not in medium or heavy load.
+
 #### `@armor.type`
 
 The type of armor the actor is wearing.
@@ -46,6 +52,10 @@ The type of armor the actor is wearing.
 - `1`: Light Armor
 - `2`: Medium Armor
 - `3`: Heavy Armor
+
+Example uses:
+
+- `if(eq(@armor.type, 3), 2)` for random +2 when wearing heavy armor.
 
 #### `@shield.type`
 
@@ -56,6 +66,11 @@ The type of shield the actor is holding.
 - `2`: Light Shield
 - `3`: Heavy Shield
 - `4`: Tower Shield
+
+Example uses:
+
+- `if(@shield.type, 1)` for _Shield Focus_ to be active when any shield is worn.
+- `ifelse(or(@shield.type, @armor.type), 0, 2)` for random +2 bonus if no armor and no shield is worn.
 
 #### `@combat.round`
 
@@ -86,7 +101,7 @@ Defaults to `0` if power attack is disabled.
 
 Attack penalty power attacking causes. Goes hand in hand with `@powerAttackBonus`.
 
-For example furious focus is easy to implement with conditional attack roll modifier of `-@powerAttackPenalty` on the first attack.
+For example _Furious Focus_ is easy to implement with conditional attack roll modifier of `-@powerAttackPenalty` on the first attack.
 
 Defaults to `0` if power attack is disabled.
 
@@ -94,7 +109,7 @@ Defaults to `0` if power attack is disabled.
 
 Zero-indexed counter for which attack is being processed. So if this was placed as damage bonus, it would give you `0`, `1`, `2`, `3`, etc. bonus to damage as the attacks progress.
 
-Can also be used for ternaries to add modifications to specific attack, e.g. `eq(@attackCount, 0) * 4` would add 4 to first attack but no other.
+Can also be used to add modifications to specific attack, e.g. `eq(@attackCount, 0) * 4` would add 4 to first attack but no other.
 
 #### `@base` & `@previous`
 
