@@ -1,6 +1,7 @@
 import { CheckboxFilter, BOOLEAN_OPERATOR } from "../checkbox.mjs";
 
 export class CreatureSubTypeFilter extends CheckboxFilter {
+  static id = "creature-subtype";
   static label = "PF1.RaceSubtypePlural";
   static type = "race";
   static indexField = "system.creatureSubtypes";

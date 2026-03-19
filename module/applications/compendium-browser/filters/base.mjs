@@ -99,12 +99,20 @@ export class BaseFilter {
    * @param {pf1.applications.compendiumBrowser.CompendiumBrowser} compendiumBrowser - The compendium browser this filter is used in.
    */
   constructor(compendiumBrowser) {
+    // @deprecated - Filters must have unique ID
+    if (!this.constructor.id) {
+      foundry.utils.logCompatibilityWarning(`CompendiumBrowser filter lacks unique ID: ${this.constructor.name}`, {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      });
+    }
+
     Object.defineProperties(this, {
       compendiumBrowser: {
         value: compendiumBrowser,
       },
       id: {
-        value: foundry.utils.randomID(),
+        value: this.constructor.id || foundry.utils.randomID(),
         writable: false,
         configurable: false,
       },
@@ -165,7 +173,9 @@ export class BaseFilter {
    * This step expects the compendium browser to have gathered its entries.
    */
   async setup() {
+    const prior = this.choices;
     await this.prepareChoices();
+    this._restoreSelection(prior);
   }
 
   /**
@@ -174,6 +184,16 @@ export class BaseFilter {
    */
   prepareChoices() {
     this.choices = new foundry.utils.Collection();
+  }
+
+  _restoreSelection(prior) {
+    if (!prior) return;
+    for (const [id, entry] of this.choices.entries()) {
+      const old = prior.get(id);
+      if (!old) continue;
+
+      entry.active = old.active;
+    }
   }
 
   /**

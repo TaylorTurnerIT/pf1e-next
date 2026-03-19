@@ -27,6 +27,8 @@ class SourceEntry {
 }
 
 export class SourceFilter extends CheckboxFilter {
+  static id = "source";
+
   /** @override */
   static label = "PF1.Source";
 

@@ -1,6 +1,7 @@
 import { CheckboxFilter } from "../checkbox.mjs";
 
 export class ItemTypeFilter extends CheckboxFilter {
+  static id = "type";
   static label = "PF1.Type";
   static indexField = "type";
   static types = ["weapon", "equipment", "consumable", "container", "loot", "implant", "ammo"];

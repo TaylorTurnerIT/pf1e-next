@@ -1,6 +1,7 @@
 import { CheckboxFilter } from "../checkbox.mjs";
 
 export class MiscItemTypeFilter extends CheckboxFilter {
+  static id = "loot-type";
   static label = "PF1.Misc";
   static indexField = "system.subType";
   static type = "loot";

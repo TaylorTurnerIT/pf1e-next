@@ -362,16 +362,37 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
    * @protected
    */
   initialize() {
+    this._initFilters();
+    this._initPacks();
+  }
+
+  /**
+   * Initialize relevant filters.
+   *
+   * @protected
+   */
+  _initFilters() {
     this.filters?.clear();
     for (const cls of this.constructor.filterClasses) {
       if (!(cls.prototype instanceof BaseFilter)) {
         throw new TypeError(`Filter class ${cls.name} does not extend BaseFilter`);
       }
       const filter = new cls(this);
+      if (this.filters.has(filter.id)) {
+        console.error("PF1 | Filter ID conflict:", { a: this.filters.get(filter.id), b: filter });
+      }
       this.filters.set(filter.id, filter);
       // Add all types handled by that filter to the browser's list of handled types
       for (const type of cls.handledTypes) this.handledTypes.add(type);
     }
+  }
+
+  /**
+   * Determine which packs are relevant to this browser.
+   *
+   * @protected
+   */
+  _initPacks() {
     this.packs = game.packs.filter((pack) => this.isPackIncluded(pack));
     this._loadingInfo = {
       indexCount: this.packs.length,
@@ -1070,7 +1091,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
    */
   static async _onReloadPacks(_event) {
     this.#setup = false;
-    this.initialize();
+    this._initPacks();
     this.render();
   }
 

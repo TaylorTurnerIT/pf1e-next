@@ -1,6 +1,7 @@
 import { CheckboxFilter } from "../checkbox.mjs";
 
 export class WeaponGroupFilter extends CheckboxFilter {
+  static id = "weapon-group";
   static label = "PF1.WeaponGroups";
   static indexField = "system.weaponGroups";
   static type = "weapon";

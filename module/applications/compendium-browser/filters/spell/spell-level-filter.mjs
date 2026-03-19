@@ -1,6 +1,7 @@
 import { BOOLEAN_OPERATOR, CheckboxFilter } from "../checkbox.mjs";
 
 export class SpellLevelFilter extends CheckboxFilter {
+  static id = "level";
   static label = "PF1.SpellLevel";
   static indexField = "system.level";
   static type = "spell";

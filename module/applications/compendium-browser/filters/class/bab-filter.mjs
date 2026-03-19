@@ -1,6 +1,7 @@
 import { CheckboxFilter } from "../checkbox.mjs";
 
 export class ClassBaseAttackBonusFilter extends CheckboxFilter {
+  static id = "bab";
   static label = "PF1.BAB";
   static type = "class";
   static indexField = "system.bab";

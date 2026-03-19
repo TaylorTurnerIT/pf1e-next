@@ -1,6 +1,7 @@
 import { CheckboxFilter } from "../checkbox.mjs";
 
 export class SpellSchoolFilter extends CheckboxFilter {
+  static id = "school";
   static label = "PF1.SpellSchool";
   static indexField = "system.school";
   static type = "spell";

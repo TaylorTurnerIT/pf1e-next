@@ -1,6 +1,7 @@
 import { CheckboxFilter } from "../checkbox.mjs";
 
 export class ActorTypeFilter extends CheckboxFilter {
+  static id = "type";
   static label = "PF1.ActorType";
   static indexField = "type";
 

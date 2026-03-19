@@ -1,6 +1,7 @@
 import { CheckboxFilter } from "../checkbox.mjs";
 
 export class SpellDescriptorFilter extends CheckboxFilter {
+  static id = "descriptor";
   static label = "PF1.Descriptor";
   static indexField = "system.descriptors";
   static type = "spell";

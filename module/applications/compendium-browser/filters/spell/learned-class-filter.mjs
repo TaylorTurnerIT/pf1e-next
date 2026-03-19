@@ -1,6 +1,7 @@
 import { BOOLEAN_OPERATOR, CheckboxFilter } from "../checkbox.mjs";
 
 export class SpellLearnedByClassFilter extends CheckboxFilter {
+  static id = "class";
   static label = "PF1.Classes";
   static indexField = "system.learnedAt.class";
   static type = "spell";

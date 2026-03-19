@@ -1,6 +1,8 @@
 import { CheckboxFilter } from "../checkbox.mjs";
 
 export class PackFilter extends CheckboxFilter {
+  static id = "pack";
+
   static label = "PF1.Compendium";
   static indexField = "__pack";
 
