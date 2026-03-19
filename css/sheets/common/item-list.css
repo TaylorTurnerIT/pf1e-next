@@ -392,21 +392,6 @@
         }
       }
 
-      .item-summary-container {
-        flex: 0 0 100%;
-      }
-
-      /* Item Dropdown Summary */
-      .item-summary {
-        flex: 0 0 100%;
-        font-size: var(--font-size-12);
-        line-height: 1.5;
-        padding: 0.25em 0.5em;
-        border-top: 1px solid var(--color-border);
-
-        overflow: hidden; /* Prevent summary from briefly overlaying other content */
-      }
-
       .context-controls {
         flex: 0;
 

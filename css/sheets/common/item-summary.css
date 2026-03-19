@@ -4,9 +4,15 @@
       :is(.action-summary, .item-summary) {
         flex: 0 100%;
 
+        font-size: var(--font-size-12);
+        line-height: 1.5;
+        padding: 0.25em 0.5em;
+
         display: flex;
         flex-flow: column nowrap;
         gap: 3px;
+
+        overflow: hidden; /* Prevent summary from briefly overlaying other content */
 
         .description {
           :first-child {

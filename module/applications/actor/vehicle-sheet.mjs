@@ -129,7 +129,7 @@ export class VehicleSheetPF extends ActorSheetPF {
       evaluate: false,
     };
 
-    const noDesc = "<p>" + game.i18n.localize("PF1.NoDescription") + "</p>";
+    const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoDescription") + "</p>";
 
     const desc = context.system.details?.description;
     const pDesc = desc ? CONFIG.ux.TextEditor.enrichHTML(desc, enrichHTMLOptions) : Promise.resolve();

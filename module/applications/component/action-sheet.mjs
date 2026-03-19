@@ -312,7 +312,7 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
     // Activation types that don't benefit from activation cost field being shown
     context.costlessActivation = !context.activation.type || pf1.config.costlessActivation.has(context.activation.type);
 
-    const noDesc = "<p>" + game.i18n.localize("PF1.NoDescription") + "</p>";
+    const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoDescription") + "</p>";
 
     // Add description
     const description = action.description;
