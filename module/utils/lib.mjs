@@ -348,7 +348,7 @@ export class Size {
    * Get size key from index
    *
    * @param {number} index - Size index, 0 to 8
-   * @returns {string | void} - Size key
+   * @returns {ActorSize | void} - Size key
    */
   static getKey(index = 4) {
     return this.#indexToKey[index];

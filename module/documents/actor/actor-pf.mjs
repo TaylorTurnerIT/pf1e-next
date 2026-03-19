@@ -431,9 +431,8 @@ export class ActorPF extends ActorBasePF {
     const staticSize = this.prototypeToken.flags?.pf1?.staticSize ?? false;
 
     if (!staticSize && Number.isFinite(sizeValue)) {
-      const sizeIndex = Math.clamp(sizeValue, 0, pf1.utils.Size.max);
-      const size = pf1.utils.Size.getIndex(sizeIndex);
-      if (size >= 0) {
+      const size = pf1.config.tokenSizes[pf1.utils.Size.getKey(sizeValue)];
+      if (size) {
         foundry.utils.mergeObject(data, {
           width: size.w,
           height: size.h,
