@@ -66,6 +66,7 @@
     "lint": "eslint --quiet && biome lint --diagnostic-level=error",
     "lint:fix": "eslint --quiet --fix && biome lint --fix --diagnostic-level=error",
     "lint:ci": "eslint --quiet && biome lint --diagnostic-level=error",
+    "qa:folders": "node ./tools/validation/folders.mjs",
     "format": "dprint fmt && biome check --write --diagnostic-level=error",
     "format:check": "dprint check && biome check --diagnostic-level=error",
     "link": "node ./tools/link.mjs",

@@ -18,7 +18,7 @@ import path from "node:path";
 
 import { Glob } from "bun";
 
-import { flattenObject } from "./utils.mjs";
+import { flattenObject } from "../utils.mjs";
 
 const manifest = JSON.parse(await fs.readFile("public/system.json"));
 const lang = JSON.parse(await fs.readFile("lang/en.json"));
