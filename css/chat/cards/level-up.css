@@ -10,15 +10,15 @@
 
     :is(h1, h2) {
       margin: 0 0 0.3rem 0;
-      border-bottom: 1px solid brown;
+      border-bottom: 1px solid var(--pf1-header-underline);
     }
 
     h1 {
-      font-size: var(--font-size-28);
+      font-size: var(--font-size-20);
     }
 
     h2 {
-      font-size: var(--font-size-20);
+      font-size: var(--font-size-16);
       margin-top: 0.3rem;
     }
 
