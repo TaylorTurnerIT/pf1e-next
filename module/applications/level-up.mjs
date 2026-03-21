@@ -1448,7 +1448,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
         "systems/pf1/templates/chat/level-up.hbs",
         templateData
       ),
-      style: CONST.CHAT_MESSAGE_STYLES.OOC,
+      style: CONST.CHAT_MESSAGE_STYLES.OTHER,
       speaker: ChatMessage.implementation.getSpeaker({ actor: this.actor, token: this.#token }),
       rolls,
       system: {
