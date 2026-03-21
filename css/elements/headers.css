@@ -1,7 +1,7 @@
 .pf1 {
-  --font-h1-size: var(--font-size-32);
-  --font-h2-size: var(--font-size-28);
-  --font-h3-size: var(--font-size-24);
+  --font-h1-size: var(--font-size-28);
+  --font-h2-size: var(--font-size-24);
+  --font-h3-size: var(--font-size-20);
   --font-h4-size: var(--font-size-18);
   --font-h5-size: var(--font-size-16);
   --font-h6-size: var(--font-size-14);
@@ -14,6 +14,13 @@
   --font-h4: var(--pf1-header-font);
   --font-h5: var(--pf1-header-font);
   --font-h6: var(--pf1-header-font);
+}
+
+.chat-message.pf1,
+.chat-message .pf1 {
+  h4 {
+    font-family: var(--font-h4); /* Foundry defines weird override for this */
+  }
 }
 
 .chat-message.pf1 :where(.message-content),
