@@ -90,7 +90,7 @@ export default function buildCSSFiles() {
     },
 
     async buildStart() {
-      await rebuildCSS(!DEV_MODE);
+      await rebuildCSS(false);
     },
 
     handleHotUpdate(ctx) {
@@ -99,10 +99,6 @@ export default function buildCSSFiles() {
       if (ctx.file.startsWith(config.publicDir)) return;
 
       delayedCSSRebuild(true);
-    },
-
-    async generateBundle() {
-      //await rebuildCSS();
     },
 
     async closeBundle() {

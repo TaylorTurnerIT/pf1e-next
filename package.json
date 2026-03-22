@@ -1,5 +1,5 @@
 {
-  "name": "foundryvtt-pf1",
+  "name": "pf1",
   "private": true,
   "author": {
     "name": "Tijmen Bok"
@@ -49,9 +49,11 @@
     "*.md": "dprint fmt"
   },
   "scripts": {
-    "prebuild": "npm run build:css && npm run build:help && npm run packs:compile",
-    "build": "vite build",
-    "build:fast": "vite build --minify=false --sourcemap=false",
+    "prebuild": "npm run build:font && npm run build:help && npm run packs:compile",
+    "build": "vite build --mode development",
+    "prebuild:ci": "npm run build:font && npm run build:help && npm run packs:compile",
+    "build:ci": "vite build --mode production",
+    "build:fast": "vite build --minify=false --sourcemap=false --mode development",
     "build:watch": "npm run prebuild && vite build --mode development --watch",
     "build:serve": "npm run build && vite serve",
     "prebuild:css": "npm run build:font",

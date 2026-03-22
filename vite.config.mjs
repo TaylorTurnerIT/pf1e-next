@@ -1,4 +1,5 @@
 import path from "node:path/posix";
+import process from "node:process";
 import { normalizePath } from "vite";
 
 import { defineConfig } from "vite";
@@ -18,6 +19,9 @@ const COPY_FILES = ["CREDITS.md", "LICENSE.txt", "CHANGELOG.md", "OGL.txt", "lan
 
 const config = defineConfig(({ command, mode }) => {
   const port = FOUNDRY_CONFIG.port;
+
+  // Force mode for rollup to match
+  process.env.NODE_ENV = mode;
 
   return {
     root: ".",
@@ -51,8 +55,10 @@ const config = defineConfig(({ command, mode }) => {
             if (relative.startsWith("../")) relative = relative.replace("../", "");
             return relative;
           },
+          assetFileNames: "[name]-[hash][extname]", // Force dev-mode files to have more arbitrary names
         },
       },
+      cssCodeSplit: true, // Ensures dev-mode CSS doesn't look something meant for release
       reportCompressedSize: true,
       lib: {
         name: "pf1",
