@@ -10,23 +10,33 @@ system:
     classes:
       - Wizard
   description:
+    instructions: >-
+      <p>Check associated school for school specific spells and unchanged school
+      powers.</p>
     value: >-
       <p><strong>Associated School:</strong>
       @UUID[Compendium.pf1.class-abilities.9lXaxRP47Ju9xjPr]{Air} or
-      @UUID[Compendium.pf1.class-abilities.i4tmM39vbDNCeLph]{Fire}</p><table><thead><tr><th>Replacement
-      Power</th><th colspan="2">Replaced
-      Power</th></tr></thead><tbody><tr><th>Smoke School</th><th>Air
-      School</th><th>Fire
-      School</th></tr><tr><td>@UUID[Compendium.pf1.class-abilities.Y8Fa9bxd9Bc2NJJT]{Smokesight}</td><td>@UUID[Compendium.pf1.class-abilities.SDMF55h3qjABNUhQ]{Lightning
-      Flash}</td><td>@UUID[Compendium.pf1.class-abilities.1mwNVTch2j88G8h3]{Fire
-      Jet}</td></tr><tr><td>@UUID[Compendium.pf1.class-abilities.3fVk2Lls8L2qkl2B]{Body
-      of
-      Smoke}</td><td>@UUID[Compendium.pf1.class-abilities.nys5AYQTTDq8c0OS]{Cyclone}</td><td>@UUID[Compendium.pf1.class-abilities.0nRLmRBWwS7NI7E4]{Dancing
-      Flame}</td></tr></tbody></table>
+      @UUID[Compendium.pf1.class-abilities.i4tmM39vbDNCeLph]{Fire}</p><p>Replacement
+      Powers: The following school powers replace the
+      @UUID[Compendium.pf1.class-abilities.SDMF55h3qjABNUhQ]{lightning flash}
+      and @UUID[Compendium.pf1.class-abilities.nys5AYQTTDq8c0OS]{cyclone} powers
+      of the air school and the
+      @UUID[Compendium.pf1.class-abilities.1mwNVTch2j88G8h3]{fire jet} and
+      @UUID[Compendium.pf1.class-abilities.0nRLmRBWwS7NI7E4]{dancing flame}
+      powers of the fire school.</p><h3>School
+      Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Y8Fa9bxd9Bc2NJJT
+      inline=true]{Smokesight}</p><p>@Embed[Compendium.pf1.class-abilities.3fVk2Lls8L2qkl2B
+      inline=true]{Body of Smoke}</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.Y8Fa9bxd9Bc2NJJT
+      - level: 8
+        uuid: Compendium.pf1.class-abilities.Item.3fVk2Lls8L2qkl2B
   sources:
     - id: PZO9483
       pages: '21'
   subType: classFeat
   tags:
+    - Wizard School
     - Smoke School
 type: feat

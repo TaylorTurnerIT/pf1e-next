@@ -55,6 +55,7 @@ system:
       pages: '21'
   subType: classFeat
   tags:
+    - School Power
     - Ice School
   uses:
     maxFormula: '@abilities.int.mod'

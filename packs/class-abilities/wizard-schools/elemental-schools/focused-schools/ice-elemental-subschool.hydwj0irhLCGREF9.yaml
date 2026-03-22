@@ -10,22 +10,34 @@ system:
     classes:
       - Wizard
   description:
+    instructions: >-
+      <p>Check associated school for school specific spells and unchanged school
+      powers.</p>
     value: >-
       <p><strong>Associated School:</strong>
       @UUID[Compendium.pf1.class-abilities.9lXaxRP47Ju9xjPr]{Air} or
-      @UUID[Compendium.pf1.class-abilities.N5ef6fOS7iXg0X3T]{Water}</p><table><thead><tr><th>Replacement
-      Power</th><th colspan="2">Replaced
-      Power</th></tr></thead><tbody><tr><th>Ice School</th><th>Air
-      School</th><th>Water
-      School</th></tr><tr><td>@UUID[Compendium.pf1.class-abilities.Kg7ZR8GtSyM67ctl]{Freezing
-      Shards}</td><td>@UUID[Compendium.pf1.class-abilities.SDMF55h3qjABNUhQ]{Lightning
-      Flash}</td><td>@UUID[Compendium.pf1.class-abilities.nCYMi6znklN57vCz]{Cold
-      Blast}</td></tr><tr><td>@UUID[Compendium.pf1.class-abilities.JIKjq2YVaRlI4svE]{Icy
-      Shackles}</td><td>@UUID[Compendium.pf1.class-abilities.nys5AYQTTDq8c0OS]{Cyclone}</td><td>@UUID[Compendium.pf1.class-abilities.JR0T67kfvoS5RQ9w]{Wave}</td></tr></tbody></table>
+      @UUID[Compendium.pf1.class-abilities.N5ef6fOS7iXg0X3T]{Water}</p><p><strong>Replacement
+      Powers</strong>: The following school powers replace the
+      @UUID[Compendium.pf1.class-abilities.SDMF55h3qjABNUhQ]{lightning flash}
+      and @UUID[Compendium.pf1.class-abilities.nys5AYQTTDq8c0OS]{cyclone} powers
+      of the air school and the
+      @UUID[Compendium.pf1.class-abilities.nCYMi6znklN57vCz]{cold blast} and
+      @UUID[Compendium.pf1.class-abilities.JR0T67kfvoS5RQ9w]{wave} powers of the
+      water school.</p><h3>School
+      Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Kg7ZR8GtSyM67ctl
+      inline=true]{Freezing
+      Shards}</p><p>@Embed[Compendium.pf1.class-abilities.JIKjq2YVaRlI4svE
+      inline=true]{Icy Shackles}</p>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.Kg7ZR8GtSyM67ctl
+      - level: 8
+        uuid: Compendium.pf1.class-abilities.Item.JIKjq2YVaRlI4svE
   sources:
     - id: PZO9483
       pages: '21'
   subType: classFeat
   tags:
+    - Wizard School
     - Ice School
 type: feat
