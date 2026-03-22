@@ -48,6 +48,9 @@ system:
       pages: '80'
   subType: classFeat
   tag: acidDartWiz
+  tags:
+    - School Power
+    - Conjuration School
   uses:
     maxFormula: 3 + @abilities.int.mod
     per: day

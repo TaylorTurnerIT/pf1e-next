@@ -47,6 +47,9 @@ system:
       pages: '81'
   subType: classFeat
   tag: forceMissile
+  tags:
+    - School Power
+    - Evocation School
   uses:
     maxFormula: 3 + @abilities.int.mod
     per: day

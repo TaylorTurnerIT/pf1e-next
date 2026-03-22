@@ -48,6 +48,9 @@ system:
       pages: 81-82
   subType: classFeat
   tag: graveTouchWiz
+  tags:
+    - School Power
+    - Necromancy School
   uses:
     maxFormula: 3 + @abilities.int.mod
     per: day

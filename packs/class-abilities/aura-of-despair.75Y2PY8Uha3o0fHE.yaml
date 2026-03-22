@@ -35,6 +35,9 @@ system:
       pages: '81'
   subType: classFeat
   tag: auraOfDespair
+  tags:
+    - School Power
+    - Enchantment School
   uses:
     maxFormula: '@class.unlevel'
     per: day

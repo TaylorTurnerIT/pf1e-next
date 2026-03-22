@@ -41,6 +41,9 @@ system:
       pages: '80'
   subType: classFeat
   tag: protectiveWard
+  tags:
+    - School Power
+    - Abjuration School
   uses:
     maxFormula: 3 + @abilities.int.mod
     per: day

@@ -12,8 +12,8 @@ system:
   description:
     value: >-
       <p><strong>Associated School:</strong>
-      @UUID[Compendium.pf1.class-abilities.3j7RxplJSeXVt0X1]{Abjuration}.</p><p><b>Replacement
-      Powers:</b> This subschool replaces the
+      @UUID[Compendium.pf1.class-abilities.3j7RxplJSeXVt0X1]{Abjuration}.</p><p><strong>Replacement
+      Powers:</strong> This subschool replaces the
       @UUID[Compendium.pf1.class-abilities.EkxAlV7mWUQTMe3q]{energy absorption}
       power and the
       @UUID[Compendium.pf1.class-abilities.qIFUwyCjea79rUri]{protective ward}

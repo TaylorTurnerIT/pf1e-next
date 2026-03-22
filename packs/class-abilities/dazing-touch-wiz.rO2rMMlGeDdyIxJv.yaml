@@ -38,6 +38,9 @@ system:
     - id: PZO1110
       pages: '81'
   subType: classFeat
+  tags:
+    - School Power
+    - Enchantment School
   uses:
     maxFormula: 3 + @abilities.int.mod
     per: day

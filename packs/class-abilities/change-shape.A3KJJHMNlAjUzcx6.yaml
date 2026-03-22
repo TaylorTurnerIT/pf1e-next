@@ -40,6 +40,9 @@ system:
       pages: '82'
   subType: classFeat
   tag: changeShape
+  tags:
+    - School Power
+    - Transmutation School
   uses:
     maxFormula: '@class.unlevel'
     per: day

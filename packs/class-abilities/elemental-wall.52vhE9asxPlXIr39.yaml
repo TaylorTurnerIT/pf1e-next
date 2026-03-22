@@ -34,6 +34,9 @@ system:
       pages: '81'
   subType: classFeat
   tag: elementalWall
+  tags:
+    - School Power
+    - Evocation School
   uses:
     maxFormula: '@class.unlevel'
     per: day

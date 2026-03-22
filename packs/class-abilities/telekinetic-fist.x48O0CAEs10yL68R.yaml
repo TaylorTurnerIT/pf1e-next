@@ -49,6 +49,9 @@ system:
       pages: '82'
   subType: classFeat
   tag: telekineticFist
+  tags:
+    - School Power
+    - Transmutation School
   uses:
     maxFormula: 3 + @abilities.int.mod
     per: day

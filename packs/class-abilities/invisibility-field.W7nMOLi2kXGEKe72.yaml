@@ -38,6 +38,9 @@ system:
       pages: '81'
   subType: classFeat
   tag: invisibilityField
+  tags:
+    - School Power
+    - Illusion School
   uses:
     maxFormula: '@class.unlevel'
     per: day

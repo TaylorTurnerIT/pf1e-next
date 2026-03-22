@@ -15,6 +15,9 @@ system:
           type: passive
       name: Use
       sort: 0
+  associations:
+    classes:
+      - Wizard
   changes:
     7ufw57l2:
       _id: 7ufw57l2
@@ -22,16 +25,19 @@ system:
       target: str
       type: enh
   description:
+    instructions: <p>Adjust ability target in changes tab when preparing spells.</p>
     value: >-
       <p>You gain a +1 enhancement bonus to one physical ability score
-      (<em>Strength</em>, <em>Dexterity</em>, or <em>Constitution</em>) (select
-      which ability increases from the "Changes" tab of this window). This bonus
-      increases by +1 for every five wizard levels you possess to a maximum of
-      +5 at 20th level. You can change this bonus to a new ability score when
-      you prepare spells. At 20th level, this bonus applies to two physical
-      ability scores of your choice.</p>
+      (<em>Strength</em>, <em>Dexterity</em>, or <em>Constitution</em>). This
+      bonus increases by +1 for every five wizard levels you possess to a
+      maximum of +5 at 20th level. You can change this bonus to a new ability
+      score when you prepare spells. At 20th level, this bonus applies to two
+      physical ability scores of your choice.</p>
   sources:
     - id: PZO1110
       pages: '82'
   subType: classFeat
+  tags:
+    - School Power
+    - Transmutation School
 type: feat

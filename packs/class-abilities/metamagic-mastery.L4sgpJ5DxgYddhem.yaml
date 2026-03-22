@@ -36,6 +36,9 @@ system:
       pages: '82'
   subType: classFeat
   tag: metamagicMastery
+  tags:
+    - School Power
+    - Universalist School
   uses:
     maxFormula: 1 + floor((@class.unlevel - 8) / 2)
     per: day

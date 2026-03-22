@@ -38,6 +38,9 @@ system:
       pages: '81'
   subType: classFeat
   tag: divinersFortune
+  tags:
+    - School Power
+    - Divination School
   uses:
     maxFormula: 3 + @abilities.int.mod
     per: day
