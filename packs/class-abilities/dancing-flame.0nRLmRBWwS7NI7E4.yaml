@@ -45,6 +45,7 @@ system:
       pages: '142'
   subType: classFeat
   tags:
+    - School Power
     - Fire School
   uses:
     maxFormula: floor(@class.unlevel / 2)

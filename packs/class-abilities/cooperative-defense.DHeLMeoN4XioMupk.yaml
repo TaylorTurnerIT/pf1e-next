@@ -32,6 +32,7 @@ system:
       pages: '88'
   subType: classFeat
   tags:
+    - School Power
     - Wood School
   uses:
     maxFormula: max(0, floor(@class.unlevel / 4) - 1)

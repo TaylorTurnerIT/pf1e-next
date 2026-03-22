@@ -50,6 +50,7 @@ system:
       pages: '142'
   subType: classFeat
   tags:
+    - School Power
     - Water School
   uses:
     maxFormula: 3 + @abilities.int.mod

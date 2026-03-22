@@ -51,6 +51,7 @@ system:
       pages: '29'
   subType: classFeat
   tags:
+    - School Power
     - Void School
   uses:
     maxFormula: 3 + @abilities.int.mod

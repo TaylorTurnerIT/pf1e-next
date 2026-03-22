@@ -24,5 +24,6 @@ system:
       pages: '20'
   subType: classFeat
   tags:
+    - School Power
     - Aether School
 type: feat

@@ -32,6 +32,7 @@ system:
       pages: '20'
   subType: classFeat
   tags:
+    - School Power
     - Aether School
   uses:
     maxFormula: 3 + @abilities.int.mod

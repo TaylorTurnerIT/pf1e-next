@@ -60,6 +60,7 @@ system:
       pages: '142'
   subType: classFeat
   tags:
+    - School Power
     - Earth School
   uses:
     maxFormula: 3 + @class.unlevel

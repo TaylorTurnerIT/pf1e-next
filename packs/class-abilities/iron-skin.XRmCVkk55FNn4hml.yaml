@@ -33,6 +33,7 @@ system:
       pages: '87'
   subType: classFeat
   tags:
+    - School Power
     - Metal School
   uses:
     maxFormula: 3 + @class.unlevel

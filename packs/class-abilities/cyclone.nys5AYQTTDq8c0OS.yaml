@@ -47,6 +47,7 @@ system:
       pages: '142'
   subType: classFeat
   tags:
+    - School Power
     - Air School
   uses:
     maxFormula: '@class.unlevel'

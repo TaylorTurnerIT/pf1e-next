@@ -57,6 +57,7 @@ system:
       pages: '88'
   subType: classFeat
   tags:
+    - School Power
     - Wood School
   uses:
     maxFormula: 3 + @abilities.int.mod

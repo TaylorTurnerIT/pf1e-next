@@ -50,6 +50,7 @@ system:
       pages: '87'
   subType: classFeat
   tags:
+    - School Power
     - Metal School
   uses:
     maxFormula: max(0,floor((@class.unlevel - 3) / 5))

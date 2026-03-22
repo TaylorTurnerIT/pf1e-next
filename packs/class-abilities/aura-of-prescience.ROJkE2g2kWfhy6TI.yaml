@@ -36,6 +36,7 @@ system:
       pages: '29'
   subType: classFeat
   tags:
+    - School Power
     - Void School
   uses:
     maxFormula: '@class.unlevel'
