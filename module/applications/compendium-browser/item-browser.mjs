@@ -68,7 +68,7 @@ export class ItemBrowser extends CompendiumBrowser {
         id: "price",
         icon: "fa-solid fa-coins",
         label: "PF1.Price",
-        value: result.system.price ?? 0,
+        value: pf1.utils.i18n.numberFormat(result.system.price ?? 0),
         unit,
       });
     }
