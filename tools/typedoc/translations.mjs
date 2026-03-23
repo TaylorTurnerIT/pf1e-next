@@ -1,3 +1,7 @@
+/**
+ * Automatically translate strings for generated documentation instead of displaying i18n keys.
+ */
+
 import * as TypeDoc from "typedoc";
 import translations from "../../lang/en.json" with { type: "json" };
 import { getProperty } from "../utils.mjs";
