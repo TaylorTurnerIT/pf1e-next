@@ -427,11 +427,10 @@ export class ActorPF extends ActorBasePF {
    * @returns {Promise<TokenDocumentPF>}  The created TokenDocument instance
    */
   async getTokenDocument(data = {}, options = {}) {
-    const sizeValue = this.system.traits?.size?.value;
+    // Apply actor size
     const staticSize = this.prototypeToken.flags?.pf1?.staticSize ?? false;
-
-    if (!staticSize && Number.isFinite(sizeValue)) {
-      const size = pf1.config.tokenSizes[pf1.utils.Size.getKey(sizeValue)];
+    if (!staticSize) {
+      const size = this.system.getTokenSize?.();
       if (size) {
         foundry.utils.mergeObject(data, {
           width: size.w,
@@ -498,45 +497,6 @@ export class ActorPF extends ActorBasePF {
   }
 
   /**
-   * @override
-   * @hidden
-   * @param {object} changed - Changed data
-   * @param {object} context - Context
-   * @param {string} userId - User ID
-   */
-  _onUpdate(changed, context, userId) {
-    super._onUpdate(changed, context, userId);
-
-    // No system data updated
-    if (!changed.system) return;
-
-    const sourceUser = game.user.id === userId;
-
-    let initializeVision = false,
-      refreshLighting = false;
-
-    if (foundry.utils.hasProperty(changed.system, "traits.senses")) {
-      initializeVision = true;
-      if (changed.system.traits.senses.ll) {
-        refreshLighting = true;
-      }
-    } else if (changed.flags?.pf1?.visionSharing) {
-      initializeVision = true;
-      refreshLighting = true;
-    }
-
-    if (initializeVision || refreshLighting) {
-      this.updateVision(initializeVision, refreshLighting);
-    }
-
-    // Handle base size change
-    // TODO: Combine this test with testing updated items to reduce updates
-    if (sourceUser && changed?.system?.traits?.size) {
-      this._updateTokenSize();
-    }
-  }
-
-  /**
    * Resize token sizes based on actor size.
    *
    * Ignores tokens with static size set.
@@ -544,25 +504,19 @@ export class ActorPF extends ActorBasePF {
    * @todo Add option to update token size on all scenes.
    *
    * @internal
-   * @param {string} [sizeKey] - Size key to update to. If not provided, will use actor's current size.
    * @returns {Promise<TokenDocument[]|null>} - Updated token documents, or null if no update was performed.
    * @throws {Error} - On invalid parameters
    */
-  async _updateTokenSize(sizeKey) {
+  async _updateTokenSize() {
     const scene = canvas.scene;
     if (!scene) return null;
 
-    if (!sizeKey) {
-      const sizes = Object.keys(pf1.config.tokenSizes);
-      const sizeIndex = Math.clamp(this.system.traits.size.value, 0, sizes.length - 1);
-      sizeKey = sizes[sizeIndex];
-    }
-
-    const size = pf1.config.tokenSizes[sizeKey];
-    if (!size) throw new Error(`Size key "${sizeKey}" is invalid`);
+    const size = this.system.getTokenSize?.();
+    if (!size) return null;
 
     // Get relevant tokens
-    const tokens = this.getDependentTokens().filter((token) => !token.getFlag("pf1", "staticSize"));
+    const tokens = this.getDependentTokens({ scenes: [scene] }).filter((token) => !token.getFlag("pf1", "staticSize"));
+    if (!tokens.length) return null;
 
     const { scaleX, scaleY } = this.prototypeToken?.texture ?? {};
 
@@ -575,8 +529,6 @@ export class ActorPF extends ActorBasePF {
         scaleY: size.scale * (scaleY || 1),
       },
     }));
-
-    if (!updates.length) return;
 
     return TokenDocument.implementation.updateDocuments(updates, { parent: scene });
   }
@@ -657,7 +609,6 @@ export class ActorPF extends ActorBasePF {
    * @param {boolean} [options.warnOnDuplicate] - Skips warning if item tag already exists in dictionary flags
    * @returns {boolean} True if resources were set
    */
-
   updateItemResources(item, { warnOnDuplicate = true } = {}) {
     if (item.type === "spell") return false;
     if (item.links.charges) return false; // Don't create resource for items that are inheriting charges

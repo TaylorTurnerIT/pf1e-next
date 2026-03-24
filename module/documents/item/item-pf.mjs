@@ -82,7 +82,7 @@ export class ItemPF extends ItemBasePF {
   _onCreate(data, options, userId) {
     super._onCreate(data, options, userId);
 
-    // Handle Size Change no longer affecting actor
+    // Handle size change affecting actor
     // TODO: Move this to actor so it's done only once
     if (this.actor && this.adjustsSize) {
       this.actor._updateTokenSize();

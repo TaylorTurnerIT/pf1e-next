@@ -2717,4 +2717,43 @@ export class BaseCharacterModel extends BaseActorModel {
 
     return labels;
   }
+
+  getTokenSize() {
+    const key = pf1.utils.Size.getKey(this.traits.size.value);
+    if (!key) return super.getTokenSize();
+
+    const size = pf1.config.tokenSizes[key];
+
+    return { ...size };
+  }
+
+  /* ------ CRUD ------ */
+
+  /**
+   * @hidden
+   * @param {object} changed
+   * @param {object} context
+   * @param {string} userId
+   */
+  _onUpdate(changed, context, userId) {
+    super._onUpdate(changed, context, userId);
+
+    const sourceUser = game.user.id === userId;
+
+    if (changed.flags?.pf1?.visionSharing === undefined) {
+      if (foundry.utils.hasProperty(changed.system, "traits.senses")) {
+        let refreshLighting = false;
+        if (changed.system.traits.senses.ll) {
+          refreshLighting = true;
+        }
+        this.parent.updateVision(true, refreshLighting);
+      }
+    }
+
+    // Handle base size change
+    // TODO: Combine this test with testing updated items to reduce updates
+    if (sourceUser && changed?.system?.traits?.size) {
+      this.parent._updateTokenSize();
+    }
+  }
 }

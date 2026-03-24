@@ -100,11 +100,4 @@ export class ActorHauntPF extends ActorPF {
       check: false,
     };
   }
-
-  /**
-   * Haunts do not adjust size automatically
-   *
-   * @override
-   */
-  async _updateTokenSize() {}
 }

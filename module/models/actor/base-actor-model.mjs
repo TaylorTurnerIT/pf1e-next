@@ -49,4 +49,28 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
    * Generate generic labels.
    */
   getLabels() {}
+
+  /**
+   * Actor appropriate token size
+   *
+   * @abstract
+   * @returns {import("@root/config").TokenSize | void}
+   */
+  getTokenSize() {}
+
+  /* ----- CRUD ----- */
+
+  /**
+   * @hidden
+   * @param {object} changed
+   * @param {object} context
+   * @param {string} userId
+   */
+  _onUpdate(changed, context, userId) {
+    super._onUpdate(changed, context, userId);
+
+    if (changed.flags?.pf1?.visionSharing) {
+      this.parent.updateVision(true, true);
+    }
+  }
 }

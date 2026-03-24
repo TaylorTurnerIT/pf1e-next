@@ -129,11 +129,4 @@ export class ActorTrapPF extends ActorPF {
 
     return result;
   }
-
-  /**
-   * Traps do not adjust size automatically
-   *
-   * @override
-   */
-  async _updateTokenSize() {}
 }
