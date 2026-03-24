@@ -82,6 +82,7 @@ build:
     - if: '$CI_COMMIT_TAG =~ /^v[0-9]+(\.[0-9]+)+$/'
 
 # Build docs from master branch
+# Requires moving public folder to account for gitlab treating the folder special for pages
 pages:
   stage: build
   rules:
@@ -91,8 +92,8 @@ pages:
   before_script:
     - *npm-ci
   script:
-    - mv public vite-public
-    - npm run docs
+    - npm run build:docs
+    - mv public moved-public
     - mv docs/api public
   artifacts:
     paths:
