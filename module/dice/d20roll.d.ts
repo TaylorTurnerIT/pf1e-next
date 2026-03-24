@@ -104,6 +104,16 @@ interface D20RollChatOptions {
    * Data stored in the chat message's flags to allow for easier identification of the message's subject.
    */
   subject?: object;
+
+  /**
+   * List of notes to display along the chat card.
+   */
+  notes?: Record<string, Array<{ text: string; source?: string }>>;
+
+  /**
+   * Array of properties to later be added on chat card notes
+   */
+  properties?: Array<{ id: string; header: string; value?: Array<{ text: string; source?: string }> }>;
 }
 
 interface D20ActorRollOptions

@@ -713,6 +713,11 @@ export function getChangeFlat(actor, target, modifierType, value) {
       if (maneuverId) result.push(`system.attributes.cmb.${maneuverId}`);
       break;
     }
+    case "skillAction": {
+      const [skillId, actionId] = parts;
+      result.push(`system.skills.${skillId}.actions.${actionId}`);
+      break;
+    }
   }
 
   // Call hooks to enable modules to add or adjust the result array

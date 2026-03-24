@@ -885,6 +885,7 @@
     "AddSkill": "Add Skill",
 
     "SkillActions": {
+      "Label": "Skill Actions",
       "acr": {
         "roughTerrain": {
           "Label": "Move on rough terrain"

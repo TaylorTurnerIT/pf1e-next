@@ -543,7 +543,8 @@ export class D20RollPF extends RollPF {
     // Notes
     // Transform old property format to something appropriate for chat message data
     const notes = options.notes ?? {};
-    for (const prop of options.properties ?? []) {
+    const props = options.properties?.filter((prop) => !!prop.value?.length) ?? [];
+    for (const prop of props) {
       if (!prop.id) continue;
       if (prop.value?.length > 0) {
         const categoryId = prop.id || "misc";

@@ -195,7 +195,7 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
     const collator = pf1.utils.i18n.sortCollator;
 
     // Sort specific categories
-    const sortable = new Set(["skill"]);
+    const sortable = new Set(["skill", "skillAction"]);
     for (const category of categories) {
       if (!sortable.has(category.key)) continue;
       category.items.sort((a, b) => collator.compare(a.label, b.label));
@@ -215,7 +215,7 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
 
     if (!result) return;
 
-    /** @type {BuffTargetItem} */
+    /** @type {pf1.utils.internal.BuffTargetItem} */
     const target = pf1.utils.internal.getBuffTargets("buffs", {
       actor: this.actor,
       item: this.item,

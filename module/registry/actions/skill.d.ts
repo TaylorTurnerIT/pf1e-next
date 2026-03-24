@@ -5,7 +5,8 @@ declare module "./skill.mjs" {
     /**
      * Base skill ID
      */
-    skillId: string;
+    skillId: SkillId;
+
     /**
      * Base action ID without skill prefix
      */

@@ -856,32 +856,13 @@ export class ActorPF extends ActorBasePF {
       parts.push(`- @attributes.woundThresholds.penalty[${label}]`);
     }
 
-    // Gather changes
-    const skillDataPathPart = subSkillId ? `${mainSkillId}.subSkills.${subSkillId}` : mainSkillId;
-
-    const validChanges = this.changes.filter((/** @type {ItemChange} */ c) =>
-      c.getTargets(this).includes(`system.skills.${skillDataPathPart}.mod`)
-    );
-    const changes = getHighestChanges(validChanges);
-
-    // Add changes
-    for (const c of changes) {
-      if (!c.value) continue;
-      // Hide complex change formulas in parenthesis.
-      const label = pf1.utils.formula.safeFlair(c.flavor);
-      if (typeof c.value === "string" && RollPF.parse(c.value).length > 1) {
-        parts.push(`(${c.value})[${label}]`);
-      } else {
-        parts.push(`${c.value}[${label}]`);
-      }
-    }
-
     // Get relevant conditions if any
     const conds = this._getContextConditions(`skill.${skillId}`);
     for (const cond of conds) notes.push({ text: cond.name });
 
+    /** @type {D20RollChatOptions["properties"]} */
     const properties = [];
-    if (notes.length > 0) properties.push({ id: "generic", header: game.i18n.localize("PF1.Notes"), value: notes });
+    properties.push({ id: "generic", header: game.i18n.localize("PF1.Notes"), value: notes });
 
     const token = options.token ?? this.token;
 
@@ -925,6 +906,44 @@ export class ActorPF extends ActorBasePF {
       if (formData === null) return;
       rollOptions.formData = formData;
     }
+
+    // If the dialog is skipped our source of truth is the given options not the formData
+    const actionId = rollOptions.skipDialog ? options.action : rollOptions.formData?.action;
+    const action = pf1.registry.actions.skill.get(`${skillId}.${actionId}`);
+
+    // Gather Skill Actions Context notes
+    properties.push({
+      id: "action",
+      header: action.name,
+      value: await this.getContextNotesParsed(`skillAction.${skillId}.${actionId}`, { rollData }),
+    });
+
+    // Gather changes
+    const skillDataPathPart = subSkillId ? `${mainSkillId}.subSkills.${subSkillId}` : mainSkillId;
+
+    const validChanges = this.changes.filter((c) => {
+      const targets = c.getTargets(this);
+      return (
+        targets.includes(`system.skills.${skillDataPathPart}.mod`) ||
+        // Gather Skill Actions Changes
+        targets.includes(`system.skills.${skillId}.actions.${actionId}`)
+      );
+    });
+    const changes = getHighestChanges(validChanges);
+
+    // Add changes
+    for (const c of changes) {
+      if (!c.value) continue;
+      // Hide complex change formulas in parenthesis.
+      const label = pf1.utils.formula.safeFlair(c.flavor);
+      if (typeof c.value === "string" && RollPF.parse(c.value).length > 1) {
+        parts.push(`(${c.value})[${label}]`);
+      } else {
+        parts.push(`${c.value}[${label}]`);
+      }
+    }
+
+    rollOptions.parts = parts;
 
     const result = await pf1.dice.d20Roll(rollOptions);
     if (result) Hooks.callAll("pf1ActorRollSkill", this, result, skillId);

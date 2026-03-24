@@ -3415,6 +3415,7 @@ export const buffTargetCategories = /** @type {const} */ ({
   health: { label: "PF1.Health", filters: { ...baseActorFilters() } },
   skills: { label: "PF1.Skills", filters: { ...baseActorFilters() } },
   skill: { label: "PF1.BuffTarSpecificSkill", filters: { ...baseActorFilters() } },
+  skillAction: { label: "PF1.SkillActions.Label", filters: { ...baseActorFilters() } },
   speed: { label: "PF1.Movement.Speed" },
   spell: { label: "PF1.BuffTarSpells", filters: { ...baseActorFilters() } },
   misc: { label: "PF1.Misc" },
@@ -3477,6 +3478,7 @@ export const contextNoteCategories = /** @type {const} */ ({
   savingThrows: { label: "PF1.SavingThrowPlural" },
   skills: { label: "PF1.Skills", filters: { ...baseActorFilters() } },
   skill: { label: "PF1.BuffTarSpecificSkill", filters: { ...baseActorFilters() } },
+  skillAction: { label: "PF1.SkillActions.Label", filters: { ...baseActorFilters() } },
   abilityChecks: { label: "PF1.BuffTarAbilityChecks" },
   spell: { label: "PF1.BuffTarSpells", filters: { ...baseActorFilters() } },
   defense: { label: "PF1.Defense" },
@@ -4504,9 +4506,10 @@ export const crSteps = /** @type {const} */ ([0, 0.125, 0.1625, 0.25, 0.3375, 0.
  */
 export const chatNotes = /** @type {const} */ ({
   generic: { label: "PF1.Notes", sort: 1_000 },
-  conditions: { label: "PF1.ConRes", sort: 2_000 },
-  immunities: { label: "PF1.ImmunityPlural", sort: 3_000 },
-  misc: { label: "PF1.MiscShort", sort: 4_000 },
+  action: { label: "PF1.Action", sort: 2_000 },
+  conditions: { label: "PF1.ConRes", sort: 3_000 },
+  immunities: { label: "PF1.ImmunityPlural", sort: 4_000 },
+  misc: { label: "PF1.MiscShort", sort: 5_000 },
 });
 
 // Prepare sheet sections with data available later

@@ -38,11 +38,9 @@ export const adjustNumberByStringCommand = (initialValue, cmdStr, maxValue, clea
  * Determine if buff target or buff target category is valid for the defined actor and item.
  *
  * @internal
- * @param {object} data - Buff target or category data
- * @param {object} options - Additional options
- * @param {Actor} [options.actor] - Actor to test
- * @param {Item} [options.item] - Item to test
- * @returns {{actor:boolean,item:boolean,valid:boolean}} - Validity statement
+ * @param {IsValidChangeData} data - Buff target or category data.
+ * @param {IsValidChangeOptions} [options] - Additional options.
+ * @returns {ValidityStatement} Validity statement.
  */
 export function isValidChangeTarget(data, { actor, item } = {}) {
   const { filters } = data;
@@ -51,7 +49,7 @@ export function isValidChangeTarget(data, { actor, item } = {}) {
   let ar = true;
   if (filters.actor && actor) {
     const { include, exclude, fn } = filters.actor;
-    if (exclude && exclude.includes(actor.type)) ar = false;
+    if (exclude?.includes(actor.type)) ar = false;
     else if (include && !include.includes(actor.type)) ar = false;
     else if (typeof fn === "function") ar = fn(data, { actor, item });
   }
@@ -59,7 +57,7 @@ export function isValidChangeTarget(data, { actor, item } = {}) {
   let ir = true;
   if (filters.item && item) {
     const { include, exclude, fn } = filters.item;
-    if (exclude && exclude.includes(item.type)) ir = false;
+    if (exclude?.includes(item.type)) ir = false;
     else if (include && !include.includes(item.type)) ir = false;
     else if (typeof fn === "function") ir = fn(data, { actor, item });
   }
@@ -71,15 +69,14 @@ export function isValidChangeTarget(data, { actor, item } = {}) {
   };
 }
 
-/** @import { BuffTargetItem } from "./internal"; */
 /**
  * Assembles an array of all possible buff targets.
  *
  * @internal
  * @param {"buffs"|"contextNotes"} type - Type of targets to fetch
  * @param {object} context - Additional context
- * @param {Actor} [context.actor] - Actor for which to specifically get buff targets.
- * @param {Item} [context.item] - Item on which this change is on.
+ * @param {ActorPF} [context.actor] - Actor for which to specifically get buff targets.
+ * @param {ItemPF} [context.item] - Item on which this change is on.
  * @returns {Record<string, BuffTargetItem>} The resulting array of buff targets.
  */
 export function getBuffTargets(type, { actor, item } = {}) {
@@ -92,6 +89,7 @@ export function getBuffTargets(type, { actor, item } = {}) {
 
   // Append individual skills to buff targets
   const allowSkills = isValidChangeTarget(pf1.config.buffTargetCategories.skills, { actor, item }).valid;
+  const allowSkillActions = isValidChangeTarget(pf1.config.buffTargetCategories.skillAction, { actor, item }).valid;
 
   if (actor) {
     const skillTargets = actor._skillTargets;
@@ -100,10 +98,30 @@ export function getBuffTargets(type, { actor, item } = {}) {
       if (skillId.startsWith("~")) continue; // Skip secondary targets that affect only the parent skill
       const skill = actor.getSkillInfo(skillId);
       buffTargets[s] = { label: skill.fullName, category: "skill", valid: allowSkills };
+
+      // Append skill actions targets
+      const actions = pf1.registry.actions.skill.getSkill(skillId);
+      for (const actionId in actions) {
+        buffTargets[`skillAction.${skillId}.${actionId}`] = {
+          label: `${skill.name} — ${actions[actionId].name}`,
+          category: "skillAction",
+          valid: allowSkillActions,
+        };
+      }
     }
   } else {
     for (const [key, { label }] of Object.entries(pf1.config.skills)) {
       buffTargets[`skill.${key}`] = { label, category: "skill", valid: allowSkills };
+
+      // TODO (#4520): refactor so the logic is not repeated twice
+      const actions = pf1.registry.actions.skill.getSkill(key);
+      for (const actionId in actions) {
+        buffTargets[`skillAction.${key}.${actionId}`] = {
+          label: `${label} — ${actions[actionId].name}`,
+          category: "skillAction",
+          valid: allowSkillActions,
+        };
+      }
     }
   }
 
