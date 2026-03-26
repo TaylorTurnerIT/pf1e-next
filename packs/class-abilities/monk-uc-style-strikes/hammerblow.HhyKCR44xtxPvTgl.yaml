@@ -14,13 +14,11 @@ system:
         type: nonaction
         unchained:
           type: nonaction
-      ammo:
-        type: none
       damage:
         parts:
           - formula: >-
-              sizeRoll(max(1, ceil(@class.unlevel / 11)), 6 +
-              ((floor(@class.unlevel / 4) % 3) * 2), @size)
+              sizeRoll(ceil(@class.unlevel / 11), 6 + floor(@class.unlevel / 4)
+              % 3 * 2, @size)
             types:
               - bludgeoning
       name: Use

@@ -15,7 +15,7 @@ system:
       type: untyped
     d4pzl47v:
       _id: d4pzl47v
-      formula: max(0, ceil(@attributes.hd.total/4 - 1))
+      formula: ceil(@attributes.hd.total / 4 - 1)
       target: aac
       type: untyped
   crOffset: '1'
