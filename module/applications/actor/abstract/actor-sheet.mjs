@@ -4795,7 +4795,6 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     this.#ELEMENTS.edit.classList.toggle("play", !this.#EDIT);
     this.#ELEMENTS.edit.classList.toggle("edit", this.#EDIT);
 
-    console.debug("PF1 | Sheet mode swapped to", this.#EDIT ? "Edit" : "Play");
     this.render({ mode: this.#EDIT ? "edit" : "play" });
   }
 
