@@ -412,17 +412,17 @@
             </div>
 
             {{#if (or ../spontaneous ../unlimitedCasts)}}
-            <a class="item-control item-toggle-prepared {{#if preparation.value}}enabled{{/if}}" data-action="togglePrepared"
-              data-tooltip="{{#if preparation.value}}PF1.Prepared{{else}}PF1.Unprepared{{/if}}">
+            <a class="item-control item-toggle-prepared {{#if system.preparation.value}}enabled{{/if}}" data-action="togglePrepared"
+              data-tooltip="{{#if system.preparation.value}}PF1.Prepared{{else}}PF1.Unprepared{{/if}}">
               <i class="fa-solid fa-cog spell-icon prepared" inert></i>
             </a>
             {{else}}
             <div data-tooltip="PF1.Prepared">
-              <span class="text-box wheel-adjust" data-for="item.{{id}}.casts" data-wheel-step="1" data-min="0" data-dtype="Number">{{preparation.value}}</span>
+              <span class="text-box wheel-adjust" data-for="item.{{id}}.casts" data-wheel-step="1" data-min="0" data-dtype="Number">{{system.preparation.value}}</span>
             </div>
             <span class="sep"> / </span>
             <div data-tooltip="PF1.InitiallyPrepared">
-              <span class="text-box wheel-adjust" data-for="item.{{id}}.prepared" data-wheel-step="1" data-min="0" data-dtype="Number">{{preparation.max}}</span>
+              <span class="text-box wheel-adjust" data-for="item.{{id}}.prepared" data-wheel-step="1" data-min="0" data-dtype="Number">{{system.preparation.max}}</span>
             </div>
             {{/if}}
           {{/if}}
