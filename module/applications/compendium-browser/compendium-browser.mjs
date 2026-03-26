@@ -696,7 +696,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
 
     context.worldContent = this.worldContent;
 
-    context.query = this._query ?? "";
+    context.query = this._query;
     context.filters = this.filters
       .filter((filter) => filter.hasChoices())
       .map((filter) => ({
@@ -1076,7 +1076,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
     for (const filter of this.filters) {
       filter.reset();
     }
-    this._query = "";
+
     this.expandedFilters.clear();
     this.render();
   }
