@@ -1,16 +1,16 @@
 // Ambient/global types related to config.mjs
 
 /**
- * Valid types for the `subTarget` property of an {@link ItemChange}.
+ * Valid types for the `target` property of an {@link ItemChange}.
  * At runtime, the system's defaults can be expanded by adding to {@link pf1.config.buffTargets}.
  */
 type BuffTarget = keyof typeof pf1.config.buffTargets;
 
 /**
- * Valid types for the `modifier` property of an {@link ItemChange}.
- * At runtime, the system's defaults can be expanded by adding to {@link pf1.config.bonusModifiers}.
+ * Valid modifier types.
+ * At runtime, the system's defaults can be expanded by adding to {@link pf1.config.bonusTypes}.
  */
-type ModifierType = keyof typeof pf1.config.bonusModifiers;
+type ModifierType = keyof typeof pf1.config.bonusTypes;
 
 /**
  * A unit system determining which measurement units are used.

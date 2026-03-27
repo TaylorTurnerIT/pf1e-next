@@ -4,6 +4,9 @@ declare module "./change.mjs" {
   interface ItemChange {
     _id: string;
     formula: string;
+    /**
+     * @defaultValue `add`
+     */
     operator: "add" | "set";
     target: BuffTarget;
     /**
@@ -11,9 +14,15 @@ declare module "./change.mjs" {
      */
     category: string;
 
-    type: keyof typeof pf1.config.bonusTypes;
+    type: ModifierType;
+    /**
+     * @defaultValue `0`
+     */
     priority: number;
-    value?: number;
+    /**
+     * @defaultValue `0`
+     */
+    value: number;
     flavor?: string;
     continuous?: boolean;
     /**
@@ -49,7 +58,7 @@ declare module "./change.mjs" {
      *
      * @defaultValue `untyped`
      */
-    type: keyof typeof pf1.config.bonusTypes;
+    type: ModifierType;
     /**
      * @defaultValue `0`
      */

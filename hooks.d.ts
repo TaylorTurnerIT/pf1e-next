@@ -532,7 +532,7 @@ declare global {
        * });
        * ```
        * @param result - An array of target data fields.
-       * @param target - The change target as per the change's `subTarget` property,
+       * @param target - The change target as per the change's `target` property,
        *   see {@link pf1.components.ItemChange.target ItemChange#target} and {@link pf1.config.buffTargets change targets}.
        * @param modifierType - The change type as per the change's `modifier` property,
        *   see {@link pf1.components.ItemChange.type ItemChange#type} and {@link pf1.config.bonusTypes change types}.

@@ -4,8 +4,11 @@ declare module "./conditionals.mjs" {
   interface ItemConditional {
     _id: string;
     name?: string;
-    default?: boolean;
-    modifiers?: Collection<ItemConditionalModifier>;
+    /**
+     * @defaultValue `false`
+     */
+    default: boolean;
+    modifiers: Collection<ItemConditionalModifier>;
     /**
      * @category Document
      */
@@ -24,7 +27,7 @@ declare module "./conditionals.mjs" {
 
   interface ItemConditionalModifier {
     _id: string;
-    formula: string;
+    formula: Formula;
     target: string;
     subTarget?: string;
     type: string;
@@ -44,7 +47,7 @@ declare module "./conditionals.mjs" {
     formula: Formula;
     target: string;
     subTarget: string;
-    type: keyof typeof pf1.config.bonusTypes;
+    type: ModifierType;
     damageType: Array<string>;
     critical: string;
   }>;
