@@ -135,7 +135,7 @@ export class ItemConditional extends ReplaceableSourceMixin(CompactingMixin(Prep
    * Create new conditional
    *
    * @category Document
-   * @param {object|object[]} data - Data to create conditional(s) from.
+   * @param {ConditionalData | ConditionalData[]} data - Data to create conditional(s) from.
    * @param {object} context - Context data
    * @param {Action} context.parent Parent action to add the conditional to.
    * @throws {Error} - If no valid parent is defined.
@@ -414,7 +414,7 @@ export class ItemConditionalModifier extends ReplaceableSourceMixin(CompactingMi
    * Create conditional modifier
    *
    * @category Document
-   * @param {object} data - Creation data
+   * @param {ConditionalModifierData | ConditionalModifierData[]} data - Creation data
    * @param {object} context - Context data
    * @param {ItemConditional} context.parent - Parent conditional
    * @returns {Promise<ItemConditionalModifier[]>} - Created modifiers

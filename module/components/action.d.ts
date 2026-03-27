@@ -1,4 +1,5 @@
 import { Activation } from "@models/fields/factory/fields";
+import { DamagePartData } from "@models/action/damage-part-model.mjs";
 
 export {};
 
@@ -148,4 +149,160 @@ declare module "./action.mjs" {
     parent?: ItemPF;
     maneuverType?: string;
   }
+
+  type ActionData = {
+    name: string;
+  } & Partial<{
+    _id: string;
+    /**
+     * @defaultValue `null` - Inherit from parent item.
+     */
+    img: string;
+    /**
+     * @defaultValue `0`
+     */
+    sort: number;
+    description: HTML;
+    tag: string;
+    activation: Activation;
+    duration: {
+      value: string;
+      units: string;
+      dismiss: boolean;
+      concentration: boolean;
+    };
+    target: {
+      value: string;
+    };
+    range: {
+      value: string;
+      units: string;
+      maxIncrements: number;
+      minValue: string;
+      minUnits: string;
+    };
+    uses: {
+      cost: string;
+      perAttack: boolean;
+      self: {
+        value: number;
+        maxFormula: Formula;
+        per: string;
+      };
+      spellPointCost: Formula;
+    };
+    measureTemplate: {
+      type: string;
+      size: Formula;
+      area: string;
+      origin: {
+        self: boolean;
+        center: boolean;
+      };
+      count: Formula;
+      color: string;
+      texture: string;
+    };
+    bab: Formula;
+    attackName: string;
+    actionType: keyof typeof pf1.config.itemActionTypes;
+    maneuverType: string;
+    attackBonus: Formula;
+    critConfirmBonus: Formula;
+    damage: {
+      parts: Array<DamagePartData>;
+      critParts: Array<DamagePartData>;
+      nonCritParts: Array<DamagePartData>;
+    };
+    extraAttacks: {
+      type: keyof typeof pf1.config.extraAttacks;
+      manual: Array<ExtraAttackData>;
+      formula: {
+        count: Formula;
+        bonus: Formula;
+        label: string;
+      };
+    };
+    ability: {
+      attack: keyof typeof pf1.config.abilities;
+      damage: keyof typeof pf1.config.abilities;
+      max: number;
+      damageMult: number;
+      critRange: number;
+      critMult: number;
+    };
+    save: {
+      dc: Formula;
+      type: keyof typeof pf1.config.savingThrows;
+      description: string;
+      harmless: boolean;
+    };
+    notes: {
+      effect: Array<string>;
+      footer: Array<string>;
+    };
+    /**
+     * Path to sound effect file
+     */
+    soundEffect: string;
+    powerAttack: {
+      multiplier: number;
+      damageBonus: number;
+      critMultiplier: number;
+    };
+    naturalAttack: {
+      primary: boolean;
+      secondary: {
+        attackBonus: Formula;
+        damageMult: Number;
+      };
+    };
+    held: keyof typeof pf1.config.weaponHoldTypes;
+    /**
+     * @defaultValue `false`
+     */
+    nonlethal: boolean;
+    /**
+     * @defaultValue `false`
+     */
+    splash: boolean;
+    /**
+     * @defaultValue `false`
+     */
+    touch: boolean;
+    /**
+     * @defaultValue `false`
+     */
+    alwaysUsable: boolean;
+    ammo: {
+      type: keyof typeof pf1.config.ammoTypes;
+      cost: number;
+      misfire: number | null;
+    };
+    effect: string;
+    area: string;
+    conditionals: Array<ConditionalData>;
+    enh: {
+      value: number | null;
+    };
+    material: {
+      normal: {
+        value: string;
+        custom: boolean;
+      };
+      addon: Array<string>;
+    };
+    targets: {
+      enabled: boolean;
+      disposition: string;
+      limit: Formula;
+    };
+    alignments: {
+      lawful: boolean;
+      chaotic: boolean;
+      good: boolean;
+      evil: boolean;
+    };
+    flags: object;
+  }>;
 }

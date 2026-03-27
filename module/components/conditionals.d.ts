@@ -12,6 +12,16 @@ declare module "./conditionals.mjs" {
     parent: ItemAction;
   }
 
+  /**
+   * Raw Conditional data
+   */
+  type ConditionalData = Partial<{
+    _id: string;
+    name: string;
+    default: boolean;
+    modifiers: Array<ConditionalModifierData>;
+  }>;
+
   interface ItemConditionalModifier {
     _id: string;
     formula: string;
@@ -25,4 +35,17 @@ declare module "./conditionals.mjs" {
      */
     parent: ItemConditional;
   }
+
+  /**
+   * Raw Modifier data
+   */
+  type ConditionalModifierData = Partial<{
+    _id: string;
+    formula: Formula;
+    target: string;
+    subTarget: string;
+    type: keyof typeof pf1.config.bonusTypes;
+    damageType: Array<string>;
+    critical: string;
+  }>;
 }

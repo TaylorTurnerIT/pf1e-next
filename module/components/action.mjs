@@ -736,7 +736,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    * Creates an action.
    *
    * @category Document
-   * @param {object|object[]} data - Data to initialize the action(s) with.
+   * @param {ActionData | ActionData[]} data - Data to initialize the action(s) with.
    * @param {object} context - An object containing update context information.
    * @param {ItemPF} [context.parent] - The parent entity to create the action within.
    * @throws {Error} - If the action has no parent

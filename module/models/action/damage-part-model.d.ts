@@ -5,7 +5,7 @@ declare module "./damage-part-model.mjs" {
     /**
      * Damage formula
      */
-    formula: string;
+    formula: Formula;
     /**
      * Damage type IDs
      *
@@ -13,4 +13,14 @@ declare module "./damage-part-model.mjs" {
      */
     types: Set<String>;
   }
+
+  type DamagePartData = Partial<{
+    formula: Formula;
+    /**
+     * Damage type IDs
+     *
+     * @defaultValue `[]`
+     */
+    types: Array<string>;
+  }>;
 }

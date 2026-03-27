@@ -177,7 +177,7 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentL
    * Creates a change.
    *
    * @category Document
-   * @param {object[]} data - Data to initialize the change(s) with.
+   * @param {ChangeData | ChangeData[]} data - Data to initialize the change(s) with.
    * @param {object} context - An object containing context information.
    * @param {ItemPF} [context.parent] - The parent entity to create the change within.
    * @returns {Promise<ItemChange[]>} The resulting changes, or an empty array if nothing was created.

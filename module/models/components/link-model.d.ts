@@ -12,4 +12,13 @@ declare module "./link-model.mjs" {
      */
     level?: number;
   }
+
+  /**
+   * Raw Link data
+   */
+  type LinkData = {
+    name?: string;
+    uuid: UUID;
+    level?: number;
+  };
 }

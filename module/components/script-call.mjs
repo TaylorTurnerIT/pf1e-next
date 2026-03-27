@@ -139,7 +139,7 @@ export class ItemScriptCall extends CompactingMixin(ReplaceableSourceMixin(Prepa
    * Creates a script call.
    *
    * @category Document
-   * @param {object | object[]} data - Data to initialize the script call(s) with.
+   * @param {ScriptData | ScriptData[]} data - Data to initialize the script call(s) with.
    * @param {object} context - An object containing context information.
    * @param {ItemPF} [context.parent] - The parent entity to create the script call within.
    * @returns {Promise<ItemScriptCall[]>} - The resulting script calls, or an empty array if nothing was created.

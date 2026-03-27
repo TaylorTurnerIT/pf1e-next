@@ -33,4 +33,33 @@ declare module "./script-call.mjs" {
 
     parent: ItemPF;
   }
+
+  type ScriptData = Partial<{
+    /**
+     * @defaultValue random ID
+     */
+    _id: string;
+    /**
+     * @remarks
+     * - Name is required when type is script
+     */
+    name: string;
+    img: string;
+    type: "script" | "macro";
+    /**
+     * @remarks
+     * - If type is macro, value must be UUID
+     * - If type is script, value must be the JS script code
+     */
+    value: string;
+    category: string;
+    /**
+     * @defaultValue `false`
+     */
+    hidden: boolean;
+    /**
+     * @defaultValue `0`
+     */
+    priority: number;
+  }>;
 }
