@@ -82,7 +82,7 @@ export class BaseFilter {
   id;
 
   /**
-   * A {@link Collection} of {@link FilterChoice}s for this filter.
+   * A collection of choices for this filter.
    *
    * @type {Collection<FilterChoice> | null}
    */

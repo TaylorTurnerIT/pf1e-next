@@ -84,8 +84,9 @@ declare global {
       ) => void;
 
       /**
-       * A hook event fired by the system when the `system.active` property of an {@link ItemBuffPF} embedded
-       * in an {@link ActorPF} has changed.
+       * A hook event fired by the system when {@link pf1.models.item.BuffModel#active} has changed in an item embedded
+       * in an actor has changed.
+       *
        * This is also fired when a buff with its `active` state already set to `true` is added to an actor.
        *
        * @group Actor

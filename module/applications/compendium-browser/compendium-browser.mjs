@@ -337,7 +337,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
   }
 
   /**
-   * Renders an array of {@link IndexEntry} objects into HTML.
+   * Renders an array of results into HTML.
    *
    * @private
    * @param {IndexEntry[]} entries - The entries to render

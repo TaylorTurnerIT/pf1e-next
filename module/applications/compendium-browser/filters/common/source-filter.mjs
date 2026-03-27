@@ -1,7 +1,7 @@
 import { BOOLEAN_OPERATOR, CheckboxFilter } from "../checkbox.mjs";
 
 /**
- * Simplification of {@link pf1.registry.Source} Registry entry for {@link SourceFilter} with added data.
+ * Simplification of {@link pf1.registry.Source} entry for {@link SourceFilter} with added data.
  */
 class SourceEntry {
   /** @type {string} */

@@ -1,13 +1,15 @@
 // Ambient/global types related to config.mjs
 
 /**
- * Valid types for the `target` property of an {@link ItemChange}.
+ * Valid types for {@link ItemChange#target}.
+ *
  * At runtime, the system's defaults can be expanded by adding to {@link pf1.config.buffTargets}.
  */
 type BuffTarget = keyof typeof pf1.config.buffTargets;
 
 /**
  * Valid modifier types.
+ *
  * At runtime, the system's defaults can be expanded by adding to {@link pf1.config.bonusTypes}.
  */
 type ModifierType = keyof typeof pf1.config.bonusTypes;

@@ -62,13 +62,15 @@ export class CheckboxFilter extends baseFilter.BaseFilter {
   _choiceQuery = "";
 
   /**
-   * Generate a {@link Collection} of {@link FilterChoice}s from a {@link CONFIG} object.
+   * Generate a collection of choices from an object.
+   *
+   * Intended primarily for generating choices from {@link pf1.config}.
    *
    * @param {Record<string, string> | Record<string, Record<string, string>>} configObject - The object to generate choices from; can be a Record<string, string> or
    * @param {object} [options={}] - Options determining how the choices are generated.
    * @param {string} [options.labelKey="_label"] - The key to use to determine the label if the configObject is a Record<string, object>; will be ignored if the configObject is a Record<string, string>.
    * @param {boolean} [options.innerSet=false] - Whether choices should be generated from direct properties of the configObject, or from the properties of the inner objects.
-   * @returns {Collection<FilterChoice>} - A Collection of {@link FilterChoice}s
+   * @returns {Collection<FilterChoice>} - Resulting choices
    */
   static getChoicesFromConfig(configObject, { labelKey = "_label", innerSet = false } = {}) {
     /** @type {Collection<FilterChoice>} */

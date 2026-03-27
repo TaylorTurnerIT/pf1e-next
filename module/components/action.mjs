@@ -2529,7 +2529,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    *
    * @category Document
    * @internal
-   * @param {object} source - Raw data (e.g. product of {@link toObject()})
+   * @param {ActionData} source - Raw data
    */
   static pruneData(source) {
     pf1.utils.internal.cullEmpty(source);
