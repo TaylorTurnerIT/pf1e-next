@@ -628,7 +628,8 @@ export class ActorPF extends ActorBasePF {
         item: item.name,
         tag,
       });
-      console.warn(msg, item);
+      const wrapInfo = (d) => ({ name: d.name, type: d.type, uuid: d.uuid, document: d });
+      console.warn(msg, "\n", { conflicting: wrapInfo(item), prior: wrapInfo(this.system.resources[tag].item) });
       ui.notifications?.warn(msg, { console: false });
     }
 
