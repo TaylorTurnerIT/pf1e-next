@@ -500,7 +500,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
      * Returns the item associations for the new level.
      * For example: Force Missile from Evocation School
      *
-     * @see {@link pf1.models.item.BaseItemModel.metadata.supplementLevel}
+     * @see {@link pf1.models.item.abstract.BaseItemModel.metadata.supplementLevel}
      */
     await Promise.all(
       this.actor.items

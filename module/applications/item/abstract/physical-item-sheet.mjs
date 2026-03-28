@@ -43,7 +43,7 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
     const context = await super._prepareContext(options);
 
     const item = this.item;
-    /** @type {pf1.models.item.PhysicalItemModel} */
+    /** @type {pf1.models.item.abstract.PhysicalItemModel} */
     const system = item.system;
 
     context.isPhysical = true;
@@ -83,7 +83,7 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
     super._addSidebarFields(context);
 
     const item = this.item;
-    /** @type {pf1.models.item.PhysicalItemModel} */
+    /** @type {pf1.models.item.abstract.PhysicalItemModel} */
     const system = item.system;
 
     // Add quantity
@@ -301,7 +301,7 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
     /**
      * System data in form data
      *
-     * @type {pf1.models.item.PhysicalItemModel}
+     * @type {pf1.models.item.abstract.PhysicalItemModel}
      */
     const system = formData.system;
 

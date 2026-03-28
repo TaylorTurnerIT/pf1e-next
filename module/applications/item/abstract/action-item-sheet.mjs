@@ -56,7 +56,7 @@ export class ActionItemSheetPF extends ItemSheetPF {
 
     const item = this.item;
 
-    /** @type {pf1.models.item.ActionItemModel} */
+    /** @type {pf1.models.item.abstract.ActionItemModel} */
     const system = item.system;
 
     const isWeapon = item.type === "weapon";
@@ -123,7 +123,7 @@ export class ActionItemSheetPF extends ItemSheetPF {
     super._addSidebarFields(context);
 
     const item = this.item;
-    /** @type {pf1.models.item.PhysicalItemModel | pf1.models.item.AttackModel} */
+    /** @type {pf1.models.item.abstract.PhysicalItemModel | pf1.models.item.AttackModel} */
     const system = item.system;
     const isPhysical = item.isPhysical;
 

@@ -2732,7 +2732,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     /**
      * System data in form data
      *
-     * @type {pf1.models.item.BaseItemModel}
+     * @type {pf1.models.item.abstract.BaseItemModel}
      */
     const system = formData.system;
     const links = system.links;

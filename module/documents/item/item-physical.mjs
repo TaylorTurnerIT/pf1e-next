@@ -16,7 +16,7 @@ export class ItemPhysicalPF extends ItemPF {
   getLabels({ actionId, rollData } = {}) {
     const labels = super.getLabels({ actionId, rollData });
 
-    /** @type {pf1.models.item.PhysicalItemModel} */
+    /** @type {pf1.models.item.abstract.PhysicalItemModel} */
     const system = this.system;
 
     labels.broken = system.isBroken;
@@ -55,7 +55,7 @@ export class ItemPhysicalPF extends ItemPF {
   /**
    * Returns the displayed value of an item according to multiple options
    *
-   * @deprecated Use {@link pf1.models.item.PhysicalItemModel.getValue} instead.
+   * @deprecated Use {@link pf1.models.item.abstract.PhysicalItemModel.getValue} instead.
    * @param {object} [options] - Various optional parameters affecting value calculations
    * @param {boolean} [options.recursive=true] - Whether the value of contained items should be included
    * @param {number} [options.sellValue=0.5] - The sell value multiplier

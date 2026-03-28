@@ -654,7 +654,7 @@ export class ItemPF extends ItemBasePF {
   /**
    * Should the item show unidentified data
    *
-   * @deprecated Use {@link pf1.models.item.PhysicalItemModel.showIdentified} instead.
+   * @deprecated Use {@link pf1.models.item.abstract.PhysicalItemModel.showIdentified} instead.
    * @type {boolean}
    */
   get showUnidentifiedData() {

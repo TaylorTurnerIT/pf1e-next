@@ -7,7 +7,7 @@
  * @see pf1.documents.item.ItemBasePF._onUpdateOperation
  * @see pf1.documents.item.ItemBasePF._onDeleteOperation
  *
- * @param {pf1.models.item.BaseItemModel} model - Item system data from where to get the supplements.
+ * @param {pf1.models.item.abstract.BaseItemModel} model - Item system data from where to get the supplements.
  * @param {pf1.documents.actor.ActorPF} actor - Actor document to which add the items.
  * @param {number} [curLevel=0] Current level, before the change.
  * @param {number} [newLevel=0] New level, after the change.
@@ -83,7 +83,7 @@ export async function addItems(model, actor, curLevel = 0, newLevel = 0, { assoc
  * @see pf1.documents.item.ItemBasePF._onUpdateOperation
  * @see pf1.documents.item.ItemBasePF._onDeleteOperation
  *
- * @param {pf1.models.item.BaseItemModel} model - Item system data from where to get the supplements.
+ * @param {pf1.models.item.abstract.BaseItemModel} model - Item system data from where to get the supplements.
  * @param {pf1.documents.actor.ActorPF} actor - Actor document to which add the items.
  * @param {number} [newLevel=0] New level, after the change.
  * @param {object} [options] - Additional options

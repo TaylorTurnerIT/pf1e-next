@@ -3532,7 +3532,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       const unidentified = itemData.system.unidentified;
       const isPhysical = foundry.utils.isSubclass(
         CONFIG.Item.dataModels[itemData.type],
-        pf1.models.item.PhysicalItemModel
+        pf1.models.item.abstract.PhysicalItemModel
       );
       if (unidentified?.name && isPhysical) {
         const unidentNames = new Set(relatedItems.map((i) => i.getName(true))); // Player visible names instead of unidentified names

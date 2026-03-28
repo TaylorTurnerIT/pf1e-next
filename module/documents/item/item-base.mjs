@@ -571,7 +571,7 @@ export class ItemBasePF extends Item {
    * and is not representative if the item can be set active or not via {@link setActive}.
    *
    * @see {@link activeState}
-   * @see {@link pf1.models.item.BaseItemModel.isActive}
+   * @see {@link pf1.models.item.abstract.BaseItemModel.isActive}
    * @remarks
    * - This queries `this.system.isActive` for the actual state.
    * @type {boolean}
@@ -585,7 +585,7 @@ export class ItemBasePF extends Item {
    *
    * {@link isActive} can return variable state independent of the toggle that {@link setActive} controls, this returns .
    *
-   * @see {@link pf1.models.item.BaseItemModel.activeState}
+   * @see {@link pf1.models.item.abstract.BaseItemModel.activeState}
    * @remarks
    * - This queries `this.system.activeState` for the actual state.
    *
@@ -598,7 +598,7 @@ export class ItemBasePF extends Item {
   /**
    * Set item's active state.
    *
-   * @see {@link pf1.models.item.BaseItemModel.setActive()}
+   * @see {@link pf1.models.item.abstract.BaseItemModel.setActive()}
    * @param {boolean} active - Active state
    * @param {object} [context] - Optional update context
    * @returns {Promise<this>} - Update promise if item type supports the operation.
