@@ -1,4 +1,6 @@
 .pf1 table {
+  table-layout: fixed;
+
   --table-header-border-color: var(--pf1-table-border);
 
   margin: 0;

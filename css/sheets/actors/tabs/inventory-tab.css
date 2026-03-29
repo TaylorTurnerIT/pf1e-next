@@ -6,9 +6,29 @@
   }
 
   footer {
+    display: flex;
+    flex-flow: row wrap;
+    gap: 3px;
+
+    .inventory-tags,
+    .carry-bonus {
+      flex: 1;
+      align-self: center;
+    }
+
+    .inventory-tags {
+      justify-content: flex-end;
+    }
+
+    .carry-capacity,
+    .lift {
+      flex: 1 100%;
+    }
+
     .carry-bonus {
       display: flex;
       flex-flow: row nowrap;
+      gap: 0.5rem;
 
       label {
         display: inline-flex;

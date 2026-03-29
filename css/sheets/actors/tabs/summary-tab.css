@@ -2,6 +2,63 @@
   overflow: hidden;
 
   > header {
+    display: flex;
+    flex-flow: row nowrap;
+
+    flex: 0;
+    border-bottom: 1px groove var(--pf1-table-border);
+
+    display: flex;
+    flex-flow: row nowrap;
+    gap: 2px;
+
+    .basic-info {
+      flex: 4;
+      border-left: 1px groove var(--pf1-table-border);
+      padding: 0 0 0 0.3em;
+    }
+
+    .name-xp {
+      flex: 0;
+      gap: 3px;
+
+      h1.char-name {
+        flex: 3 0 300px;
+        line-height: 1.5em;
+        margin: 0;
+
+        font-family: inherit;
+        font-weight: normal;
+
+        input {
+          height: 100%;
+          padding: 0;
+        }
+      }
+    }
+
+    .character-summary {
+      flex: 0;
+
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+
+      > * {
+        height: 100%;
+        border-right: 1px groove var(--pf1-table-border);
+        border-bottom: 1px groove var(--pf1-table-border);
+        align-content: center;
+
+        &:nth-child(3n) {
+          border-right: none;
+        }
+
+        &.alignment {
+          padding: 1px 3px;
+        }
+      }
+    }
+
     .character-summary {
       input {
         border: unset;
@@ -94,6 +151,50 @@
 
     .item-controls {
       flex: 0 0 68px;
+    }
+  }
+
+  .attributes {
+    display: flex;
+    flex-flow: row;
+    gap: 3px;
+
+    flex: 0;
+
+    .wounds-vigor {
+      display: flex;
+      flex-flow: row;
+      gap: 3px;
+    }
+
+    .health-details {
+      flex: 4;
+
+      &.wounds-vigor {
+        flex: 5;
+      }
+
+      .wounds {
+        flex: 2;
+      }
+      .vigor {
+        flex: 3;
+      }
+      .speed-details {
+        flex: 3.5;
+      }
+    }
+
+    .speed-details {
+      flex: 5;
+
+      .fly-details {
+        flex: 3;
+
+        .maneuverability-details {
+          flex: 2;
+        }
+      }
     }
   }
 }
