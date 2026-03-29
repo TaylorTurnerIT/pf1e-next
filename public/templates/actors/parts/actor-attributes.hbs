@@ -1,60 +1,56 @@
 {{!-- Ability Scores --}}
 <div class="ability-scores">
-  <table class="ability-table">
-    <thead>
-      <tr>
-        <th>{{localize "PF1.Ability"}}</th>
-        <th>{{localize "PF1.Total"}}</th>
-        <th>{{localize "PF1.Modifier"}}</th>
-        <th>{{localize "PF1.Damage"}}</th>
-        <th>{{localize "PF1.Drain"}}</th>
-        <th>{{localize "PF1.Penalty"}}</th>
-      </tr>
-    </thead>
+  <ul class="ability-table">
+    <li class="header">
+      <h4>{{localize "PF1.Ability"}}</h4>
+      <h4>{{localize "PF1.Total"}}</h4>
+      <h4>{{localize "PF1.Modifier"}}</h4>
+      <h4>{{localize "PF1.Damage"}}</h4>
+      <h4>{{localize "PF1.Drain"}}</h4>
+      <h4>{{localize "PF1.Penalty"}}</h4>
+    </li>
 
-    <tbody>
-      {{#each abilities}}
-      <tr class="ability" data-ability="{{@key}}">
-        {{! Label }}
-        <th class="label" data-tooltip-extended="abilityScore.{{@key}}">
-          <a class="ability-name {{#if @root.play}}rollable{{/if}} draggable" {{#if @root.play}}data-action="rollAbility"{{/if}}>{{label}}</a>
-        </th>
+    {{#each abilities}}
+    <li class="ability" data-ability="{{@key}}" data-tooltip-extended="abilityScore.{{@key}}">
+      {{! Label }}
+      <h5 class="label">
+        <a class="ability-name {{#if @root.play}}rollable{{/if}} draggable" {{#if @root.play}}data-action="rollAbility"{{/if}}>{{label}}</a>
+      </h5>
 
-        {{! Total }}
-        <td class="total">
-          <span class="{{#if @root.edit}}text-box direct allow-null{{/if}}" name="system.abilities.{{@key}}.value" data-dtype="String">{{totalLabel}}</span>
-        </td>
+      {{! Total }}
+      <div class="total">
+        <span class="{{#if @root.edit}}text-box direct allow-null{{/if}}" name="system.abilities.{{@key}}.value" data-dtype="String">{{totalLabel}}</span>
+      </div>
 
-        {{! Modifier }}
-        <td class="modifier">{{numberFormat mod decimals=0 sign=true}}</td>
+      {{! Modifier }}
+      <div class="modifier">{{numberFormat mod decimals=0 sign=true}}</div>
 
-        {{! Damage }}
-        <td class="damage">
-          {{#if enabled}}
-          <span class="text-box direct allow-relative" name="system.abilities.{{@key}}.damage"
-            data-dtype="Number">{{#if damage}}{{damage}}{{/if}}</span>
-          {{/if}}
-        </td>
+      {{! Damage }}
+      <div class="damage">
+        {{#if enabled}}
+        <span class="text-box direct allow-relative" name="system.abilities.{{@key}}.damage"
+          data-dtype="Number">{{#if damage}}{{damage}}{{/if}}</span>
+        {{/if}}
+      </div>
 
-        {{! Drain }}
-        <td class="drain">
-          {{#if enabled}}
-          <span class="text-box direct allow-relative" name="system.abilities.{{@key}}.drain"
-            data-dtype="Number">{{#if drain}}{{drain}}{{/if}}</span>
-          {{/if}}
-        </td>
+      {{! Drain }}
+      <div class="drain">
+        {{#if enabled}}
+        <span class="text-box direct allow-relative" name="system.abilities.{{@key}}.drain"
+          data-dtype="Number">{{#if drain}}{{drain}}{{/if}}</span>
+        {{/if}}
+      </div>
 
-        {{! Penalty }}
-        <td class="penalty">
-          {{#if enabled}}
-          <span class="text-box direct allow-relative" name="system.abilities.{{@key}}.userPenalty"
-            data-dtype="Number">{{#if userPenalty}}{{userPenalty}}{{/if}}</span>
-          {{/if}}
-        </td>
-      </tr>
-      {{/each}}
-    </tbody>
-  </table>
+      {{! Penalty }}
+      <div class="penalty">
+        {{#if enabled}}
+        <span class="text-box direct allow-relative" name="system.abilities.{{@key}}.userPenalty"
+          data-dtype="Number">{{#if userPenalty}}{{userPenalty}}{{/if}}</span>
+        {{/if}}
+      </div>
+    </li>
+    {{/each}}
+  </ul>
 
   {{!-- Point Buy Calculator (Temporary) --}}
   {{#if @root.inCharacterGeneration}}

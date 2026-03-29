@@ -29,10 +29,6 @@
 .pf1 :where(.window-content) {
   :is(h1, h2, h3, h4, h5, h6) {
     margin: 0.5rem 0 0.25rem;
-
-    &:first-child {
-      margin-top: 0;
-    }
   }
 
   :is(h1, h2, h3, h4) {
