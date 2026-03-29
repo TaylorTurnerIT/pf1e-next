@@ -4,17 +4,6 @@
     width: 160px;
     height: 160px;
     object-fit: contain;
-    border: 1px solid transparent;
-
-    transition: border 0.2s ease, transform 0.2s ease;
-    transform-origin: top left;
-
-    /*
-    &:hover {
-      transform: scale(2);
-      border: 1px solid #333;
-    }
-    */
   }
 
   /* Note: Only used by alignment selection */
