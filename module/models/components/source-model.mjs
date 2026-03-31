@@ -16,15 +16,18 @@ export class SourceModel extends CompactingMixin(foundry.abstract.DataModel) {
   static defineSchema() {
     const { fields } = foundry.data;
 
+    const defaults = { required: false, nullable: false };
+    const string = { ...defaults, blank: false };
+
     return {
-      title: new fields.StringField({ required: false, blank: false, nullable: false }),
-      id: new fields.StringField({ required: false, blank: false, nullable: false }),
-      pages: new fields.StringField({ required: false, blank: false, nullable: false }),
-      edition: new fields.NumberField({ integer: true, required: false, nullable: false }),
-      errata: new fields.StringField({ required: false, blank: false, nullable: false }),
-      url: new fields.StringField({ required: false, blank: false, nullable: false }),
-      release: new fields.StringField({ required: false, blank: false, nullable: false }),
-      publisher: new fields.StringField({ required: false, blank: false, nullable: false }),
+      title: new fields.StringField({ ...string }),
+      id: new fields.StringField({ ...string }),
+      pages: new fields.StringField({ ...string }),
+      edition: new fields.NumberField({ ...defaults, integer: true }),
+      errata: new fields.StringField({ ...string }),
+      url: new fields.StringField({ ...string }),
+      release: new fields.StringField({ ...string }),
+      publisher: new fields.StringField({ ...string }),
     };
   }
 
