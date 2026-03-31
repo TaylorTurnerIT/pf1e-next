@@ -22,6 +22,13 @@ export const ERR_REQUIREMENT = Object.freeze({
 const formatTextNotes = (notes) => notes?.map((text) => ({ text })) ?? [];
 
 export class ActionUse {
+  static TEMPLATES = [
+    "systems/pf1/templates/internal/damage-type-visual.hbs",
+    "systems/pf1/templates/chat/parts/attack-roll-header.hbs",
+    "systems/pf1/templates/chat/parts/attack-roll-targets.hbs",
+    "systems/pf1/templates/chat/parts/attack-roll-footer.hbs",
+  ];
+
   /**
    * The actor this action use is based on.
    *

@@ -7,45 +7,33 @@
  * A list of template paths to pre-load
  */
 const templatePaths = /** @type {const} */ ([
+  // Dialogs
+  "systems/pf1/templates/internal/consequence-list.hbs",
+
   // Roll dialog
+  "systems/pf1/templates/chat/roll-dialog.hbs",
   "systems/pf1/templates/apps/parts/actions.hbs",
 
-  // Apps
-  "systems/pf1/templates/apps/script-category-select.hbs",
-
-  // Item description headers
+  // Item description headers & footers
   "systems/pf1/templates/items/headers/spell-header.hbs",
   "systems/pf1/templates/items/headers/attack-header.hbs",
   "systems/pf1/templates/items/headers/equipment-header.hbs",
   "systems/pf1/templates/items/headers/effect-header.hbs",
   "systems/pf1/templates/items/headers/implant-header.hbs",
   "systems/pf1/templates/items/headers/template-header.hbs",
+  "systems/pf1/templates/items/headers/spell-header.hbs",
 
-  // Footers
   "systems/pf1/templates/items/footers/class-footer.hbs",
 
   // Chat
   "systems/pf1/templates/chat/roll-ext.hbs",
   "systems/pf1/templates/chat/defenses.hbs",
   "systems/pf1/templates/chat/defenses-vehicle.hbs",
-  "systems/pf1/templates/chat/parts/gm-description.hbs",
 
-  // Chat card partials
-  "systems/pf1/templates/chat/parts/attack-roll-header.hbs",
-  "systems/pf1/templates/chat/parts/attack-roll-footer.hbs",
-  "systems/pf1/templates/chat/parts/attack-roll-targets.hbs",
+  "systems/pf1/templates/chat/parts/gm-description.hbs",
 
   "systems/pf1/templates/chat/parts/item-notes.hbs",
   "systems/pf1/templates/chat/parts/message-footer.hbs",
-
-  // Item description headers
-  "systems/pf1/templates/items/headers/spell-header.hbs",
-
-  // Internal Rendering Partials
-  "systems/pf1/templates/internal/damage-type-visual.hbs",
-
-  // Delete dialog
-  "systems/pf1/templates/internal/consequence-list.hbs",
 ]);
 
 /**
@@ -116,6 +104,8 @@ export async function preload() {
   preloadApps(pf1.applications, templates);
 
   preloadApp(pf1.canvas.TokenHUDPF, templates);
+
+  templates.push(...pf1.actionUse.ActionUse.TEMPLATES);
 
   return foundry.applications.handlebars.loadTemplates([...new Set(templates)]);
 }
