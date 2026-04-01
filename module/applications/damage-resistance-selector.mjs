@@ -1,10 +1,11 @@
+import { DragDrop } from "@app/mixins/drag-drop.mjs";
 import { AbstractListSelector } from "@app/abstract-list-selector.mjs";
 
 /**
  * Extend the FormApplication to handle creating, removing, and editing
  * and Actor's Damage Reduction and Energy Resistances.
  */
-export class DamageResistanceSelector extends AbstractListSelector {
+export class DamageResistanceSelector extends DragDrop(AbstractListSelector) {
   /** @type {AbortController} */
   #controller;
 
@@ -14,8 +15,10 @@ export class DamageResistanceSelector extends AbstractListSelector {
     window: {
       icon: "fa-solid fa-shield-halved",
     },
+    dragDrop: [{ dragSelector: ".draggable", dropSelector: ".entries > li" }],
     actions: {
-      deleteTag: this._deleteResistanceTag,
+      deleteEntry: this._onDeleteEntry,
+      deleteTag: this._onDeleteTag,
     },
   };
 
@@ -108,10 +111,11 @@ export class DamageResistanceSelector extends AbstractListSelector {
      * @type {Array<{formula:string,types:Set<string>}>}
      */
     this.entries = resistances.map((e) => {
-      e.types ??= [];
-      e.names = [...e.types].map((t) => ({ label: damages[t] || t, custom: !damages[t] }));
+      e.types = new Set(e.types);
       return e;
     });
+
+    this._refreshTypeNames();
   }
 
   /* -------------------------------------------- */
@@ -183,11 +187,12 @@ export class DamageResistanceSelector extends AbstractListSelector {
     if (partId === "form") {
       rv.damages = this.damages;
       rv.isDR = this.isDR;
-      rv.uniquId = this.document.uuid.replaceAll(".", "-");
+      rv.uniqueId = this.document.uuid.replaceAll(".", "-");
+      rv.listId = `${rv.uniqueId}-${this.isDR ? "dr" : "er"}-resistance-entries`;
 
       if (!this.isDR) {
         rv.entries = this.entries.map((e) => {
-          e.type = e.types[0];
+          e.type = e.types.first();
           e.name = e.names?.[0];
 
           return e;
@@ -206,9 +211,7 @@ export class DamageResistanceSelector extends AbstractListSelector {
    * @type {string[]}
    */
   get fields() {
-    return this.options.fields
-      .split(";")
-      .map((f) => game.i18n.localize(`PF1.Application.DamageResistanceSelector.${f}`));
+    return [];
   }
 
   /* -------------------------------------------- */
@@ -254,7 +257,7 @@ export class DamageResistanceSelector extends AbstractListSelector {
   _getNewEntry(event) {
     return {
       formula: "",
-      types: [],
+      types: new Set(),
     };
   }
 
@@ -287,13 +290,24 @@ export class DamageResistanceSelector extends AbstractListSelector {
     }
 
     for (const input of html.querySelectorAll(".resistance-list")) {
-      input.addEventListener("input", this._onCustomInput.bind(this), {
+      input.addEventListener("input", this._onActiveTypeInput.bind(this), {
         passive: true,
         signal: this.#controller.signal,
       });
 
-      input.addEventListener("keydown", this._onActiveResistanceInput.bind(this), { signal: this.#controller.signal });
+      input.addEventListener("keydown", this._onInputControlEvent.bind(this), { signal: this.#controller.signal });
     }
+  }
+
+  /**
+   * @override
+   * @hidden
+   */
+  async _preClose(options) {
+    await super._preClose(options);
+
+    // Submit on close
+    if (this.isEditable) await this.submit();
   }
 
   /**
@@ -308,45 +322,41 @@ export class DamageResistanceSelector extends AbstractListSelector {
   }
 
   /**
-   * The event handler for custom data.
+   * Custom type input
    *
    * @internal
-   * @param {Event} event         The originating input event
+   * @param {Event} event - The originating input event
    * @returns {void}
    */
-  _onCustomInput(event) {
+  _onActiveTypeInput(event) {
     if (!this.isEditable) return;
     const target = event.target;
-    const index = parseInt(target.closest("tr.resistance").dataset.index);
-    let isUpdated = false;
+    const index = parseInt(target.closest("[data-entry]").dataset.entry);
 
-    // Consume input if semicolon is inserted
-    if (/;/.test(event.currentTarget.value)) {
-      const value = target.value
-        .trim()
-        .split(pf1.const.re.traitSeparator)
-        .map((c) => c.trim())
-        .filter((c) => !!c);
+    if (this.isDR) {
+      // Consume input if semicolon is inserted
+      // Only process DR if multiple values are attempted to be added
+      if (/;/.test(target.value)) {
+        const values = target.value
+          .trim()
+          .split(pf1.const.re.traitSeparator)
+          .map((c) => c.trim())
+          .filter((c) => !!c);
 
-      this.entries[index].types.push(...value);
-      isUpdated = true;
-    } else if (!this.isDR) {
-      this.entries[index].types = [target.value.trim()];
-      isUpdated = true;
+        for (const value of values) {
+          if (!value) continue;
+          this.entries[index].types.add(value);
+        }
+
+        target.value = ""; // Clear the input after adding
+
+        this._refreshIndexTypeNames(index);
+        this.render();
+      }
+    } else {
+      // No re-render required for ER
+      this.entries[index].types = new Set([target.value.trim()]);
     }
-
-    // If we didn't change anything, don't do anything
-    if (!isUpdated) return;
-    this.entries[index].types = [...new Set(this.entries[index].types)];
-    this.entries[index].names = this.entries[index].types.map((t) => ({
-      label: this.damages[t] || t,
-      custom: !this.damages[t],
-    }));
-
-    // ER has a different presentation, so we only re-render the DR entries.
-    if (!this.isDR) return;
-    this.render();
-    target.value = ""; // Clear the input after adding
   }
 
   /**
@@ -359,29 +369,22 @@ export class DamageResistanceSelector extends AbstractListSelector {
     const target = event.target;
     const value = target.value.trim();
     if (!value) return;
-    const index = parseInt(target.closest("tr.resistance").dataset.index);
+    const index = parseInt(target.closest("[data-entry]").dataset.entry);
 
-    if (this.isDR) this.entries[index].types.push(value);
-    else this.entries[index].types = [value];
+    this._addType(index, value);
 
-    this.entries[index].types = [...new Set(this.entries[index].types.filter(Boolean))];
-    this.entries[index].names = this.entries[index].types.map((t) => ({
-      label: this.damages[t] || t,
-      custom: !this.damages[t],
-    }));
-
-    this.render();
     if (this.isDR) target.value = ""; // Clear the input after adding
+    this.render();
   }
 
   /**
-   * The event handler for active keystrokes on the input field.
+   * Control event handler for type input
    *
    * @internal
    * @param {InputEvent} event         The originating keydown event
    * @returns {void}
    */
-  _onActiveResistanceInput(event) {
+  _onInputControlEvent(event) {
     if (!this.isEditable) return;
     if (event.isComposing) return;
 
@@ -402,10 +405,10 @@ export class DamageResistanceSelector extends AbstractListSelector {
         if (!last) return;
 
         if (last.classList.contains("pre-delete")) {
-          const tagIndex = parseInt(last.dataset.index);
-          const entryIndex = parseInt(target.closest("tr.resistance").dataset.index);
-          this.entries[entryIndex].types.splice(tagIndex, 1);
-          this.entries[entryIndex].names.splice(tagIndex, 1);
+          const tag = last.dataset.tag;
+          const index = parseInt(target.closest("[data-entry]").dataset.entry);
+          this.entries[index].types.delete(tag);
+          this._refreshIndexTypeNames(index);
           this.render();
         } else {
           last.classList.add("pre-delete");
@@ -415,9 +418,24 @@ export class DamageResistanceSelector extends AbstractListSelector {
 
       default:
         if (!this.isDR) return; // Only process for DR
-        target.previousElementSibling.querySelector(".resistance-tag:last-of-type")?.classList.remove("pre-delete");
+        target.previousElementSibling?.querySelector(".resistance-tag:last-of-type")?.classList.remove("pre-delete");
         break;
     }
+  }
+
+  /**
+   * Delete an existing entry from the list
+   *
+   * @internal
+   * @param event
+   * @param target
+   * @this {AbstractListSelector}
+   * @returns {Promise<void>}
+   */
+  static async _onDeleteEntry(event, target) {
+    const index = parseInt(target.closest("[data-entry]").dataset.entry);
+    this.entries.splice(index, 1);
+    return this.render();
   }
 
   /**
@@ -427,13 +445,15 @@ export class DamageResistanceSelector extends AbstractListSelector {
    * @param {Event} event         The originating click event
    * @returns {void}
    */
-  static _deleteResistanceTag(event) {
+  static _onDeleteTag(event) {
     if (!this.isEditable) return;
-    const elem = event.target;
-    const tagIndex = parseInt(elem.closest(".resistance-tag").dataset.index);
-    const entryIndex = parseInt(elem.closest("tr.resistance").dataset.index);
-    this.entries[entryIndex].types.splice(tagIndex, 1);
-    this.entries[entryIndex].names.splice(tagIndex, 1);
+    const target = event.target;
+
+    const index = parseInt(target.closest("[data-entry]").dataset.entry);
+    const tag = target.closest("[data-tag]").dataset.tag;
+
+    this.entries[index].types.delete(tag);
+    this._refreshIndexTypeNames(index);
 
     this.render();
   }
@@ -444,24 +464,15 @@ export class DamageResistanceSelector extends AbstractListSelector {
    * @override
    * @hidden
    * @this {DamageResistanceSelector}
-   * @param formConfig
-   * @param event
+   * @param {object} formConfig
+   * @param {Event} event
    */
   _onChangeForm(formConfig, event) {
+    /** @type {HTMLElement} */
     const target = event.target;
     const value = target.value.trim();
 
-    if (!target.matches("input.resistance-list") || this.damages[value]) {
-      this._onResistanceChange(event);
-    } else if (value) {
-      // Attempt to find the damage type id using the input as a value (like "Cold" vs "cold")
-      const ivalue = value.toLowerCase().trim();
-      for (const [id, label] of Object.entries(this.damages)) {
-        if (ivalue === label.toLowerCase()) {
-          target.value = id;
-          break;
-        }
-      }
+    if (target.dataset.key === "types") {
       this._onResistanceChange(event);
     }
 
@@ -479,39 +490,61 @@ export class DamageResistanceSelector extends AbstractListSelector {
   async _onResistanceChange(event) {
     const target = event.target;
 
-    const tr = target.closest("tr.resistance");
-    const index = parseInt(tr.dataset.index);
-    const index2 = target.dataset.index;
-    if (!index2) return;
+    const index = parseInt(target.closest("[data-entry]").dataset.entry);
+    const key = target.dataset.key;
+    if (!key) return;
 
     const value = target.value;
-    if (index2 !== "formula" && (!value || this.entries[index].types.includes(value))) {
-      // While the data was already set previously, no render was made to update the
-      // display of the custom marker
-      if (index2 === "er" && value !== this.entries[index].type) this.render();
-      return;
-    }
 
     // Process the value into the types array or assign to an entry property
-    switch (index2) {
-      case "er": // If this is the ER Selector
-        this.entries[index].types = [value];
-        break;
-      case "dr": // If this is the DR Selector
-        this.entries[index].types.add(value);
-        break;
-      default:
-        this.entries[index][index2] = value;
+    switch (key) {
+      case "formula":
+        this.entries[index].formula = value;
+        return;
+      case "types":
+        this._addType(index, value);
         break;
     }
 
-    this.entries[index].types = new Set(this.entries[index].types.filter(Boolean));
+    this.render();
+  }
+
+  /**
+   * Add type
+   *
+   * @param {number} index
+   * @param {string} value
+   */
+  _addType(index, value) {
+    if (this.isDR) {
+      this.entries[index].types.add(value);
+      this._refreshTypeNames(index);
+    }
+    // ER
+    else {
+      this.entries[index].types = new Set([value]);
+    }
+  }
+
+  /**
+   * @internal
+   */
+  _refreshTypeNames() {
+    for (const index of this.entries.keys()) {
+      this._refreshIndexTypeNames(index);
+    }
+  }
+
+  /**
+   * @internal
+   * @param {number} index
+   */
+  _refreshIndexTypeNames(index) {
     this.entries[index].names = this.entries[index].types.map((t) => ({
+      id: t,
       label: this.damages[t] || t,
       custom: !this.damages[t],
     }));
-
-    this.render();
   }
 
   /* -------------------------------------------- */
@@ -534,14 +567,117 @@ export class DamageResistanceSelector extends AbstractListSelector {
     return updateData;
   }
 
+  /* ----- Drag & Drop  ----- */
+
   /**
-   * @override
+   * Return the dragdrop element type for this application
+   *
+   * @internal
+   * @hidden
+   * @returns {string}
+   */
+  get dragDropType() {
+    return "pf1ResistanceEntry";
+  }
+
+  /**
+   * Prepare drag-drop data and highlight dragged element
+   *
+   * @hidden
+   * @internal
+   * @param {DragEvent} event       The originating DragEvent
+   */
+  _onDragStart(event) {
+    const target = event.target;
+
+    const row = target.closest("[data-entry]");
+    const index = parseInt(row.dataset.entry);
+    if (Number.isNaN(index)) return;
+
+    // Extract the data you need
+    const dragData = {
+      type: this.dragDropType,
+      index,
+      appId: this.id,
+      entry: this.entries[index],
+    };
+
+    row.classList.add("is-dragged");
+
+    // Set data transfer
+    event.dataTransfer.setData("text/plain", JSON.stringify(dragData));
+    event.dataTransfer.setDragImage(row, 0, 0);
+
+    pf1._temp.dragDropData = dragData;
+    event.target.addEventListener("dragend", () => this._onDragEnd(), {
+      once: true,
+      signal: this.#controller.signal,
+    });
+  }
+
+  /**
+   * Highlight position that the element will be inserted to on drop
+   *
+   * @hidden
+   * @internal
+   * @param {DragEvent} event - The originating DragEvent
+   */
+  _onDragOver(event) {
+    this._clearDragHighlights();
+
+    if (pf1._temp.dragDropData?.type !== this.dragDropType) return;
+    const target = event.target.closest("[data-entry]");
+    if (!target) return;
+
+    target.classList.add("drag-over");
+
+    clearTimeout(this.dragDropHighlightTimeout);
+    this.dragDropHighlightTimeout = setTimeout(() => this._clearDragHighlights(), 150);
+  }
+
+  /**
+   * @internal
    * @hidden
    */
-  async _preClose(options) {
-    await super._preClose(options);
+  _clearDragHighlights() {
+    for (const el of this.element.querySelectorAll("[data-entry]")) {
+      el.classList.remove("drag-over", "is-dragged");
+    }
+  }
 
-    // Submit on close
-    if (this.isEditable) await this.submit();
+  /**
+   * Inject dragged element into its new position
+   *
+   * @override
+   * @hidden
+   * @param {DragEvent} event       The originating DragEvent
+   */
+  async _onDrop(event) {
+    if (!this.isEditable) return;
+
+    const dragEventData = CONFIG.ux.TextEditor.getDragEventData(event);
+
+    this._onDragEnd();
+    if (dragEventData?.type !== this.dragDropType) return;
+
+    const moveToBeforeId = parseInt(event.target.closest("[data-entry]")?.dataset.entry) || 0;
+
+    const movedId = dragEventData?.index;
+    if (!movedId) return;
+
+    let entry = dragEventData?.entry;
+    if (dragEventData?.appId === this.id) {
+      entry = this.entries.splice(dragEventData.index, 1)[0];
+    }
+
+    this.entries.splice(moveToBeforeId, 0, entry);
+    this._onDragEnd();
+    this.render();
+  }
+
+  _onDragEnd() {
+    delete pf1._temp?.dragDropData;
+
+    this._clearDragHighlights();
   }
 }

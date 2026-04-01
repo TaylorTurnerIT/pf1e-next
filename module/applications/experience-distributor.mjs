@@ -1,13 +1,11 @@
 import { NoAutocomplete } from "./mixins/no-autocomplete.mjs";
-import { DragDropApplicationMixin } from "@app/mixins/drag-drop.mjs";
+import { DragDrop } from "@app/mixins/drag-drop.mjs";
 
 /** @import { ExperienceDistributorActor } from "./experience-distributor"; */
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
-export class ExperienceDistributor extends DragDropApplicationMixin(
-  HandlebarsApplicationMixin(NoAutocomplete(ApplicationV2))
-) {
+export class ExperienceDistributor extends DragDrop(HandlebarsApplicationMixin(NoAutocomplete(ApplicationV2))) {
   static PRELOAD = false;
 
   /** @hidden */

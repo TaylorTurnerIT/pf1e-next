@@ -1,85 +1,149 @@
 .pf1.application.damage-resistance-selector {
-  .resistance-tag-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
+  :where(.window-content) {
+    .resistance-tag-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
 
-    display: flex;
-    flex-flow: row wrap;
-    gap: 1px 3px;
+      display: flex;
+      flex-flow: row wrap;
+      gap: 1px 3px;
 
-    > .resistance-tag {
-      line-height: 1.5;
-      font-size: var(--font-size-12);
+      > .resistance-tag {
+        line-height: 1.5;
+        font-size: var(--font-size-12);
 
-      > a {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.3em;
-
-        /* Undo generic system styling */
-        text-decoration: none;
-
-        > span {
-          background-color: rgba(0, 0, 0, 0.05);
-          border-radius: 5px;
-        }
-
-        &[data-action] {
-          > span {
-            text-decoration: underline;
-          }
-        }
-
-        > i {
-          opacity: 0.4;
-        }
-        &:hover {
-          > i {
-            opacity: 1;
-          }
-        }
-      }
-
-      &.pre-delete {
         > a {
-          text-shadow: 0 0 5px red;
+          display: inline-flex;
+          align-items: center;
+          gap: 0.3em;
+
+          /* Undo generic system styling */
+          text-decoration: none;
+
           > span {
-            background-color: rgba(255, 0, 0, 0.3);
+            background-color: rgba(0, 0, 0, 0.05);
+            border-radius: 5px;
           }
+
+          &[data-action] {
+            > span {
+              text-decoration: underline;
+            }
+          }
+
           > i {
-            opacity: 1;
+            opacity: 0.4;
+          }
+          &:hover {
+            > i {
+              opacity: 1;
+            }
+          }
+        }
+
+        &.pre-delete {
+          > a {
+            text-shadow: 0 0 5px red;
+            > span {
+              background-color: rgba(255, 0, 0, 0.3);
+            }
+            > i {
+              opacity: 1;
+            }
           }
         }
       }
     }
-  }
 
-  .resistance-list {
-    width: 100%;
-    line-height: inherit;
-  }
-
-  .resistance-input-container {
-    position: relative;
-
-    i {
-      position: absolute;
-      top: 0.7rem;
-      right: 1.8rem;
-      opacity: 0.5;
+    .resistance-list {
+      width: 100%;
+      line-height: inherit;
     }
 
-    &:hover i,
-    &:focus i {
-      opacity: 1;
-    }
-  }
+    .resistances {
+      position: relative;
 
-  .resistance-hint {
-    font-size: var(--font-size-12);
-    color: var(--color-text-subtle);
-    display: block;
-    text-align: center;
+      a i {
+        color: var(--color-text-subtle);
+      }
+
+      &:is(:hover, :focus) i {
+        opacity: 1;
+        color: var(--color-text-emphasis);
+      }
+    }
+
+    .hint {
+      font-size: var(--font-size-12);
+      color: var(--color-text-subtle);
+      display: block;
+      text-align: center;
+    }
+
+    ol.entries {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+
+      border: 1px solid var(--color-border);
+      border-radius: 0.3rem;
+
+      display: grid;
+      grid-template-columns: 2.5rem 1fr 1fr min-content;
+
+      > li {
+        display: grid;
+        grid-template-columns: subgrid;
+        grid-column: 1 / -1;
+        gap: 3px;
+
+        > div {
+          height: 100%;
+          padding: 0.3rem;
+          border-right: 1px solid var(--color-border);
+
+          align-content: center;
+        }
+
+        &:not(:last-child) {
+          border-bottom: 1px solid var(--color-border);
+        }
+
+        &.drag-over {
+          border-top: 3px solid var(--color-warm-2);
+        }
+      }
+
+      .drag-control {
+        cursor: move;
+        text-align: center;
+
+        &:hover {
+          text-shadow: 0 0 9px darkred;
+        }
+      }
+
+      h4 {
+        display: inline;
+
+        border: none;
+
+        font-family: var(--font-sans);
+        font-size: var(--font-size-16);
+
+        margin: 0;
+        padding: 0;
+      }
+
+      .header {
+        background-color: #0002;
+        font-weight: bold;
+      }
+
+      .resistance-entry {
+        align-items: center;
+      }
+    }
   }
 }

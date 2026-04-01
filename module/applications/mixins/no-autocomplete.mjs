@@ -3,6 +3,7 @@
  *
  * DocumentSheetV2 and its descendants have this built-in, anything else needs this mixin.
  *
+ * @internal
  * @template T
  * @param {T} Base
  * @returns {T}

@@ -4387,7 +4387,6 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     const options = {
       name: target.dataset.for,
       title: game.i18n.localize(target.dataset.title),
-      fields: target.dataset.fields,
       width: target.dataset.options === "dr" ? 575 : 450,
       isDR: target.dataset.options === "dr",
     };

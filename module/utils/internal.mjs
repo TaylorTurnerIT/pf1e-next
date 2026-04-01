@@ -373,7 +373,7 @@ export function parseAndFormatResistanceEntry(entry, resistanceType) {
     entry.amount,
     [...entry.types].map((t) => {
       const typeInfo = getResistanceType(t);
-      return typeInfo.shortName || typeInfo.name || typeInfo;
+      return typeInfo?.shortName || typeInfo?.name || typeInfo;
     }),
     resistanceType
   );

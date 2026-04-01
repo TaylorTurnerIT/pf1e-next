@@ -1,15 +1,13 @@
 /**
+ * Drag & Drop Mixin
+ *
+ * @internal
  * @template T
  * @param {T} BaseApplication
  * @returns {T}
  */
-export function DragDropApplicationMixin(BaseApplication) {
-  return class DragDropApplication extends BaseApplication {
-    /** @hidden */
-    static DEFAULT_OPTIONS = {
-      dragDrop: [],
-    };
-
+export function DragDrop(BaseApplication) {
+  return class extends BaseApplication {
     #dragDrop = this.#createDragDropHandlers();
 
     /* -------------------------------------------- */
@@ -21,18 +19,20 @@ export function DragDropApplicationMixin(BaseApplication) {
      * @private
      */
     #createDragDropHandlers() {
-      return this.options.dragDrop.map((d) => {
-        d.permissions = {
-          dragstart: this._canDragStart.bind(this),
-          drop: this._canDragDrop.bind(this),
-        };
-        d.callbacks = {
-          dragstart: this._onDragStart.bind(this),
-          dragover: this._onDragOver.bind(this),
-          drop: this._onDrop.bind(this),
-        };
-        return new foundry.applications.ux.DragDrop.implementation(d);
-      });
+      return (
+        this.options.dragDrop?.map((d) => {
+          d.permissions = {
+            dragstart: this._canDragStart.bind(this),
+            drop: this._canDragDrop.bind(this),
+          };
+          d.callbacks = {
+            dragstart: this._onDragStart.bind(this),
+            dragover: this._onDragOver.bind(this),
+            drop: this._onDrop.bind(this),
+          };
+          return new foundry.applications.ux.DragDrop.implementation(d);
+        }) ?? []
+      );
     }
 
     /* -------------------------------------------- */
@@ -49,7 +49,8 @@ export function DragDropApplicationMixin(BaseApplication) {
     _onRender(context, options) {
       super._onRender(context, options);
 
-      for (const d of this.#dragDrop) d.bind(this.element);
+      const content = this.element.querySelector(".window-content");
+      for (const d of this.#dragDrop) d.bind(content);
     }
 
     /* -------------------------------------------- */
@@ -58,7 +59,7 @@ export function DragDropApplicationMixin(BaseApplication) {
      * Define whether a user is able to begin a dragstart workflow for a given drag selector
      *
      * @hidden
-     * @override
+     * @protected
      * @param {string} selector       The candidate HTML selector for dragging
      * @returns {boolean}             Can the current user drag this selector?
      */
@@ -72,7 +73,7 @@ export function DragDropApplicationMixin(BaseApplication) {
      * Define whether a user is able to conclude a drag-and-drop workflow for a given drop selector
      *
      * @hidden
-     * @override
+     * @protected
      * @param {string} selector       The candidate HTML selector for the drop target
      * @returns {boolean}             Can the current user drop on this selector?
      */
@@ -85,7 +86,7 @@ export function DragDropApplicationMixin(BaseApplication) {
     /**
      * Callback actions which occur at the beginning of a drag start workflow.
      *
-     * @protected
+     * @abstract
      * @param {DragEvent} event       The originating DragEvent
      */
     _onDragStart(event) {}
@@ -95,7 +96,7 @@ export function DragDropApplicationMixin(BaseApplication) {
     /**
      * Callback actions which occur when a dragged element is over a drop target.
      *
-     * @protected
+     * @abstract
      * @param {DragEvent} event       The originating DragEvent
      */
     _onDragOver(event) {}
@@ -105,7 +106,7 @@ export function DragDropApplicationMixin(BaseApplication) {
     /**
      * Callback actions which occur when a dragged element is dropped on a target.
      *
-     * @protected
+     * @abstract
      * @param {DragEvent} event       The originating DragEvent
      */
     async _onDrop(event) {}

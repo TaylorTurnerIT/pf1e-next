@@ -1,4 +1,4 @@
-import { DragDropApplicationMixin } from "@app/mixins/drag-drop.mjs";
+import { DragDrop } from "@app/mixins/drag-drop.mjs";
 
 const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -8,7 +8,7 @@ const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api
  * @abstract
  * @deprecated
  */
-export class AbstractListSelector extends DragDropApplicationMixin(HandlebarsApplicationMixin(DocumentSheetV2)) {
+export class AbstractListSelector extends DragDrop(HandlebarsApplicationMixin(DocumentSheetV2)) {
   /** @hidden */
   static DEFAULT_OPTIONS = {
     tag: "form",
