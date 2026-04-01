@@ -2394,8 +2394,24 @@ export class ItemPF extends ItemBasePF {
     foundry.utils.mergeObject(options, { secrets, documents, links, rolls, embeds });
 
     const template = document.createElement("template");
-    const content = await this.getDescription({ header, identified: this.system.showIdentified !== false });
+    const content = await this.getDescription({ header, identified: false });
     template.innerHTML = await foundry.applications.ux.TextEditor.implementation.enrichHTML(content, options);
+
+    // Append identified description if it can be shown
+    if (this.system.isPhysical && this.system.showIdentified) {
+      const blockQuote = document.createElement("blockquote");
+      blockQuote.className = "identified-properties";
+      const identifiedDescription = await this.getDescription({ header: false, identified: true });
+
+      // Do not append blockquote if there's nothing to show
+      if (identifiedDescription.length) {
+        blockQuote.innerHTML = await foundry.applications.ux.TextEditor.implementation.enrichHTML(
+          identifiedDescription,
+          options
+        );
+        template.content.append(blockQuote);
+      }
+    }
 
     return template.content;
   }

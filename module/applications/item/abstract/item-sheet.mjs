@@ -544,7 +544,14 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     // Main descriptions
     const pIdentDesc = this.showIdentified
       ? await this.item
-          .getDescription({ rollData, header: false, footer: false, body: true, isolated })
+          .getDescription({
+            rollData,
+            header: false,
+            footer: false,
+            body: true,
+            isolated,
+            identified: true,
+          })
           .then(async (desc) => await CONFIG.ux.TextEditor.enrichHTML(desc, enrichOptions))
           .then((html) => {
             context.descriptionHTML.identified = html || noDesc;

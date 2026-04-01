@@ -50,6 +50,13 @@ export class ItemPhysicalPF extends ItemPF {
     return labels;
   }
 
+  /** @inheritDoc */
+  async getDescription({ body = true, identified = false } = {}) {
+    let bodyContent = "";
+    if (body) bodyContent = identified ? this.system.description.value : this.system.description.unidentified;
+    return bodyContent;
+  }
+
   // DEPRECATED
 
   /**

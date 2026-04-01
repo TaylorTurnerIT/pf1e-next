@@ -95,6 +95,7 @@ export class ItemEquipmentPF extends ItemPhysicalPF {
     header = true,
     body = true,
     isolated = false,
+    identified = false,
   } = {}) {
     const headerContent = header
       ? renderCachedTemplate("systems/pf1/templates/items/headers/equipment-header.hbs", {
@@ -105,7 +106,7 @@ export class ItemEquipmentPF extends ItemPhysicalPF {
       : "";
 
     let bodyContent = "";
-    if (body) bodyContent = this.system.description.value;
+    if (body) bodyContent = identified ? this.system.description.value : this.system.description.unidentified;
 
     let separator = "";
     if (header && body) {

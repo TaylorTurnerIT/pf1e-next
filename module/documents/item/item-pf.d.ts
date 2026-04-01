@@ -329,7 +329,7 @@ declare module "./item-pf.mjs" {
     links: {
       charges: ItemPF | null;
     };
-    system: pf1.models.item.BaseItemModel;
+    system: pf1.models.item.abstract.BaseItemModel;
   }
 
   /**

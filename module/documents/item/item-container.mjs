@@ -227,7 +227,7 @@ export class ItemContainerPF extends ItemPhysicalPF {
           pf1.utils.currency.format({ [baseUnit]: cpValue }),
       },
       // Currency
-      { text: game.i18n.localize("PF1.Currency.Label") + ": " + pf1.utils.currencyt.format(currency) }
+      { text: game.i18n.localize("PF1.Currency.Label") + ": " + pf1.utils.currency.format(currency) }
     );
 
     return result;
