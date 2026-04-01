@@ -171,6 +171,15 @@ export function getBuffTargets(type, { actor, item } = {}) {
     };
   }
 
+  // Concentration Actions Targets
+  for (const [key, label] of Object.entries(pf1.registry.actions.concentration.getLabels())) {
+    buffTargets[`concn.action.${key}`] = {
+      label: `${game.i18n.localize("PF1.Concentration.Label")} — ${label}`,
+      category: "spell",
+      valid: allowSpells,
+    };
+  }
+
   // Append Combat Maneuver targets
   const allowCMB = isValidChangeTarget(pf1.config.buffTargetCategories.combatManeuver, { actor, item }).valid;
   for (const [key, label] of Object.entries(pf1.registry.actions.maneuver.getLabels())) {

@@ -1322,8 +1322,8 @@
 
     "Concentration": {
       "Label": "Concentration",
-      "Check": {
-        "Label": "Concentration Check",
+      "Actions": {
+        "Label": "Concentration Actions",
         "damage": {
           "Label": "Injured"
         },
@@ -1345,6 +1345,9 @@
         "entangled": {
           "Label": "Entangled"
         }
+      },
+      "Check": {
+        "Label": "Concentration Check"
       }
     },
 

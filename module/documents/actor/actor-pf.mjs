@@ -1210,9 +1210,9 @@ export class ActorPF extends ActorBasePF {
     const parts = [];
 
     const describePart = (value, label) => parts.push(`${value}[${pf1.utils.formula.safeFlair(label)}]`);
-    const srcDetails = (s) => {
+    const srcDetails = (/** @type {SourceInfo[]} */ s) => {
       s.reverse();
-      for (const d of s) describePart(d.value, d.name, -10);
+      for (const d of s) describePart(d.value, d.name);
     };
     srcDetails(this.getSourceDetails(`system.spells.${bookId}.concentration.total`));
 
@@ -1225,7 +1225,7 @@ export class ActorPF extends ActorBasePF {
     // TODO: Make the penalty show separate of the CL.total.
 
     const properties = [];
-    if (notes.length > 0) properties.push({ id: "generic", header: game.i18n.localize("PF1.Notes"), value: notes });
+    properties.push({ id: "generic", value: notes });
 
     const token = options.token ?? this.token;
 
@@ -1252,6 +1252,19 @@ export class ActorPF extends ActorBasePF {
 
       if (formData === null) return;
       rollOptions.formData = formData;
+
+      if (formData.action) {
+        // Action Changes
+        srcDetails(this.getSourceDetails(`system.spells.concentration.${formData.action}`));
+
+        // Action Context Notes
+        properties.push({
+          id: "action",
+          value: await this.getContextNotesParsed(`concn.action.${formData.action}`, {
+            rollData,
+          }),
+        });
+      }
     }
 
     const result = await pf1.dice.d20Roll(rollOptions);

@@ -17,7 +17,7 @@ export class ConcentrationAction extends SubAction {
       name: new fields.StringField({
         required: false,
         localize: true,
-        initial: (data) => `PF1.Concentration.Check.${data._id}.Label`,
+        initial: (data) => `PF1.Concentration.Actions.${data._id}.Label`,
       }),
     };
   }
