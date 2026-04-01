@@ -1,0 +1,5 @@
+{
+  "message": "Added a prompt for replacing an existing item in actor sheet when dragging a copy in.",
+  "type": "Changelog",
+  "issue": "4739"
+}

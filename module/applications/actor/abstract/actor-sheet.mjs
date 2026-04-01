@@ -4433,12 +4433,21 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   /**
    * @override
    * @hidden
+   * @param {DragEvent} event
+   * @param {ItemPF} sourceItem
    */
   async _onDropItem(event, sourceItem) {
     if (!this.actor.isOwner) return void ui.notifications.warn("PF1.Error.NoActorPermission", { localize: true });
 
+    const isRace = sourceItem.type === "race";
     const sourceActor = sourceItem.actor;
     const sameActor = sourceItem.actor === this.actor && !sourceItem.containerId;
+
+    // Handle item sorting within the same actor
+    if (sameActor) {
+      const result = this._onSortItem(event, sourceItem);
+      return result?.length ? sourceItem : null;
+    }
 
     const itemData = game.items.fromCompendium(sourceItem, {
       clearFolder: true,
@@ -4446,11 +4455,70 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       clearSort: !sameActor,
     });
 
-    // Handle item sorting within the same actor
-    if (sameActor) {
-      const result = this._onSortItem(event, sourceItem);
-      return result?.length ? sourceItem : null;
+    /**
+     * Existent item for later replacement if any.
+     *
+     * @type {ItemPF | false | null | undefined}
+     */
+    let existentItem =
+      !sourceItem.isPhysical &&
+      this.actor.itemTypes[sourceItem.type]?.find((/** @type {ItemPF} */ it) => {
+        return (
+          it.name === sourceItem.name &&
+          it.subType === sourceItem.subType &&
+          it._stats.compendiumSource === itemData._stats.compendiumSource
+        );
+      });
+
+    // Race needs special handling
+    if (isRace) existentItem = this.actor.race;
+
+    /** @type {"replace" | "cancel" | "copy" | null} */
+    let dialogResult = existentItem ? "copy" : "replace";
+    if (existentItem) {
+      let content = game.i18n.format("PF1.Dialog.ReplaceItem.Content", { name: existentItem.name });
+      const buttons = [
+        {
+          action: "replace",
+          default: false,
+          icon: "fa-solid fa-arrows-rotate",
+          label: "PF1.Replace",
+        },
+        {
+          action: "copy",
+          default: true,
+          icon: "fa-solid fa-copy",
+          label: "PF1.Copy",
+        },
+        {
+          action: "cancel",
+          default: false,
+          icon: "fa-solid fa-xmark",
+          label: "PF1.Cancel",
+        },
+      ];
+
+      if (isRace) {
+        content = game.i18n.format("PF1.Dialog.ReplaceItem.ContentWithNames", {
+          old: existentItem.name,
+          new: sourceItem.name,
+        });
+        // Only display this button when the item is not a race
+        buttons.findSplice((element) => element.action === "copy");
+      }
+
+      dialogResult = await foundry.applications.api.DialogV2.wait({
+        window: {
+          title: "PF1.Dialog.ReplaceItem.Title",
+          icon: "fa-solid fa-arrows-rotate",
+        },
+        content: `<p>${content}</p>`,
+        modal: true, // Prevent other interactions until this dialog is resolved,
+        buttons,
+      });
     }
+
+    if (!["replace", "copy"].includes(dialogResult)) return;
 
     // Make item unidentified if ALT is held
     // Alt is used for this as it also hides tokens when placed on scene
@@ -4461,17 +4529,25 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       }
     }
 
-    // Create the owned item
     this._alterDropItemData(itemData, sourceItem);
-    const rv = await this._onDropItemCreate(event, itemData, sourceItem);
+    if (dialogResult === "replace" && existentItem && !isRace) {
+      // On replacement we want to keep some data
+      this._adjustReplacementItem(itemData, existentItem);
 
-    // Remove from container if item was successfully created
-    if (sourceItem.containerId && rv?.length && sourceActor === this.actor) {
-      const container = this.actor.allItems.find((o) => o.id === sourceItem.containerId);
-      if (container) container.deleteContainerContent(sourceItem.itemId);
+      const rv = await existentItem.update({ "==system": itemData.system });
+      return rv;
+    } else {
+      // Create the owned item
+      const rv = await this._onDropItemCreate(event, itemData, sourceItem);
+
+      // Remove from container if item was successfully created
+      if (sourceItem.containerId && rv?.length && sourceActor === this.actor) {
+        const container = this.actor.allItems.find((o) => o.id === sourceItem.containerId);
+        if (container) container.deleteContainerContent(sourceItem.itemId);
+      }
+
+      return rv;
     }
-
-    return rv;
   }
 
   /**
@@ -4550,12 +4626,63 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   }
 
   /**
+   * Given an object that will later update the item to create and a existent item
+   * in the actor, this function will make sure some relevant properties are kept the same
+   * by inheriting the current state from source item.
+   *
+   * @see {@link ActorSheetPF#_onDropItem}.
+   * @protected
+   *
+   * @param {object} itemData - The data that will later update the item to create.
+   * @param {ItemPF} sourceItem - The existent item in the actor.
+   * @returns {void}
+   */
+  _adjustReplacementItem(itemData, sourceItem) {
+    // Class association
+    itemData.system.class = sourceItem.system.class;
+
+    // Current charges
+    if (sourceItem.charges && Number.isFinite(sourceItem.charges)) {
+      itemData.system.uses ??= {};
+      itemData.system.uses.value = sourceItem.charges;
+      itemData.system.uses.source = sourceItem.system.uses.source;
+    }
+
+    // Child links
+    if (sourceItem.system.links?.children?.length) {
+      itemData.system.links ??= {};
+      itemData.system.links.children = sourceItem.system.links.children;
+    }
+
+    // Buff and spell levels
+    if (Number.isNumeric(sourceItem.system.level)) {
+      itemData.system.level = sourceItem.system.level;
+    }
+
+    // Linked spellbook
+    if (sourceItem.system.spellbook) {
+      itemData.system.spellBook = sourceItem.system.spellBook;
+    }
+
+    // Spell preparation
+    if (sourceItem.system.preparation) {
+      itemData.system.preparation ??= {};
+      itemData.system.preparation.value = sourceItem.system.preparation.value;
+      itemData.system.preparation.max = sourceItem.system.preparation.max;
+    }
+    itemData.system.atWill = sourceItem.system.atWill;
+    itemData.system.domain = sourceItem.system.domain;
+    itemData.system.clOffset = sourceItem.system.clOffset;
+    itemData.system.slOffset = sourceItem.system.slOffset;
+  }
+
+  /**
    * @hidden
    * @internal
-   * @param {Event} event - Drop event
+   * @param {DragEvent} event - Drop event
    * @param {object} itemData - Item data
-   * @param {Item} [sourceItem] - Source item document
-   * @returns {Promise<Item[] | void>} - Created items
+   * @param {ItemPF} [sourceItem] - Source item document
+   * @returns {Promise<ItemPF[] | void>} - Created items
    */
   async _onDropItemCreate(event, itemData, sourceItem) {
     const itemDatas = Array.isArray(itemData) ? itemData : [itemData];
@@ -4633,7 +4760,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
       // Choose how to import class
       if (itemData.type === "class") {
-        if (!(event && event.shiftKey)) {
+        if (!event?.shiftKey) {
           // Set new class to be always level 1
           newItem.updateSource({ system: { level: 1 } });
 

@@ -140,6 +140,8 @@ export class ItemPF extends ItemBasePF {
    * Whether or not this is a physical item.
    *
    * This queries `system.isPhysical` for actual truth.
+   *
+   * @returns {boolean}
    */
   get isPhysical() {
     return this.system.isPhysical ?? false;

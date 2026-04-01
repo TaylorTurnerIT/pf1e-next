@@ -2526,6 +2526,8 @@
     "ConImm": "Condition & Effect Immunities",
     "ConRes": "Condition Resistances",
     "Copy": "Copy",
+    "Replace": "Replace",
+    "Cancel": "Cancel",
     "Critical": "Critical",
     "CriticalConfirmation": "Critical Confirmation",
     "DefenseDC": "Defense DC",
@@ -3753,6 +3755,12 @@
       "VehicleSave": {
         "Title": "Select save type",
         "Message": "Select the type of save to make."
+      },
+
+      "ReplaceItem": {
+        "Title": "Replace item?",
+        "Content": "Do you want to replace the existing <strong>{name}</strong>?",
+        "ContentWithNames": "Do you want to replace <strong>{old}</strong> with <strong>{new}</strong>?"
       }
     },
 
