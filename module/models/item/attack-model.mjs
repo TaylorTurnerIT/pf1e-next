@@ -40,8 +40,8 @@ export class AttackModel extends ActionItemModel {
       held: new fields.StringField({ ...optional }),
       broken: new fields.BooleanField({ ...optional }),
       technology: new fields.BooleanField({ ...optional }),
-      baseTypes: new fields.SetField(new fields.StringField({ blank: false }), { ...optional }),
-      weaponGroups: new fields.SetField(new fields.StringField({ blank: false }), { ...optional }),
+      baseTypes: new fields.SetField(new fields.StringField({ blank: false, required: true }), { ...optional }),
+      weaponGroups: new fields.SetField(new fields.StringField({ blank: false, required: true }), { ...optional }),
       properties: new fields.TypeDataField(new fields.BooleanField(), { ...optional }),
       class: new fields.StringField({ ...optional }), // Associated class
       ...pf1.models.item.factory.material(),

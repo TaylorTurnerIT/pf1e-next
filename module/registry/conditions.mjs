@@ -22,16 +22,22 @@ export class StatusHudModel extends foundry.abstract.DataModel {
 
     return {
       show: new fields.BooleanField({ required: false, initial: true, label: "Show in token status HUD" }),
-      include: new fields.SetField(new fields.StringField({ choices: () => Object.keys(game.model.Actor) }), {
-        initial: [],
-        required: false,
-        label: "Required actor types.",
-      }),
-      exclude: new fields.SetField(new fields.StringField({ choices: () => Object.keys(game.model.Actor) }), {
-        initial: [],
-        required: false,
-        label: "Excluded actor types. Has no effect if include list is populated.",
-      }),
+      include: new fields.SetField(
+        new fields.StringField({ choices: () => Object.keys(game.model.Actor), required: true }),
+        {
+          initial: [],
+          required: false,
+          label: "Required actor types.",
+        }
+      ),
+      exclude: new fields.SetField(
+        new fields.StringField({ choices: () => Object.keys(game.model.Actor), required: true }),
+        {
+          initial: [],
+          required: false,
+          label: "Excluded actor types. Has no effect if include list is populated.",
+        }
+      ),
     };
   }
 
@@ -64,7 +70,7 @@ export class Condition extends RegistryEntry {
 
     return {
       ...super.defineSchema(),
-      aliases: new fields.SetField(new fields.StringField({ blank: false, nullable: false })),
+      aliases: new fields.SetField(new fields.StringField({ blank: false, nullable: false, required: true })),
       texture: new fields.StringField({ required: true }),
       track: new fields.StringField({
         required: false,
@@ -77,15 +83,15 @@ export class Condition extends RegistryEntry {
         changes: new fields.ArrayField(
           new fields.SchemaField({ ...omitFields(ItemChange.defineSchema(), ["_id", "value", "flavor"]) })
         ),
-        flags: new fields.SetField(new fields.StringField({ blank: false })),
-        contexts: new fields.SetField(new fields.StringField({ blank: false })),
+        flags: new fields.SetField(new fields.StringField({ blank: false, required: true })),
+        contexts: new fields.SetField(new fields.StringField({ blank: false, required: true })),
       }),
       journal: new fields.StringField({ nullable: true, blank: false, required: false }),
       showInDefense: new fields.BooleanField({ required: false, initial: true }),
       showInAction: new fields.BooleanField({ required: false, initial: true }),
       showInBuffsTab: new fields.BooleanField({ required: false, initial: true }),
       hud: new fields.EmbeddedDataField(StatusHudModel),
-      statuses: new fields.SetField(new fields.StringField()), // Secondary statuses
+      statuses: new fields.SetField(new fields.StringField({ required: true })), // Secondary statuses
     };
   }
 

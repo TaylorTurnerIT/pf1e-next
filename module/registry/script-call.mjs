@@ -15,7 +15,7 @@ export class ScriptCallCategory extends RegistryEntry {
   static defineSchema() {
     return {
       ...super.defineSchema(),
-      itemTypes: new fields.SetField(new fields.StringField({ blank: false })),
+      itemTypes: new fields.SetField(new fields.StringField({ blank: false, required: true })),
       info: new fields.StringField({ required: true, blank: false }, { localize: true }),
       cancelable: new fields.BooleanField({ initial: false }), // shared.reject work with this
     };

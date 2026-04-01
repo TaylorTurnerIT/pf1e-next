@@ -292,7 +292,7 @@ export class ItemConditionalModifier extends ReplaceableSourceMixin(CompactingMi
       target: new fields.StringField(), // modifier on what?
       subTarget: new fields.StringField(), // which attack is this targeting?
       type: new fields.StringField({ required: false, initial: undefined }), // Bonus type
-      damageType: new fields.SetField(new fields.StringField({ blank: false, nullable: false }), {
+      damageType: new fields.SetField(new fields.StringField({ blank: false, nullable: false, required: true }), {
         required: false,
         initial: undefined,
       }),

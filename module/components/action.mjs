@@ -215,8 +215,8 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       ),
       notes: new fields.SchemaField(
         {
-          effect: new fields.ArrayField(new fields.StringField(), { ...optional }),
-          footer: new fields.ArrayField(new fields.StringField(), { ...optional }),
+          effect: new fields.ArrayField(new fields.StringField({ required: true }), { ...optional }),
+          footer: new fields.ArrayField(new fields.StringField({ required: true }), { ...optional }),
         },
         { ...optional }
       ),
@@ -275,7 +275,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
             },
             { ...optional }
           ),
-          addon: new fields.SetField(new fields.StringField({ nullable: false, blank: false })),
+          addon: new fields.SetField(new fields.StringField({ nullable: false, blank: false, required: true })),
         },
         { ...optional }
       ),

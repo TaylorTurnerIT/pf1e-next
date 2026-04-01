@@ -37,7 +37,7 @@ export class BuffModel extends ActionItemModel {
         },
         { ...optional }
       ),
-      conditions: new fields.SetField(new fields.StringField({ blank: false }), { ...optional }),
+      conditions: new fields.SetField(new fields.StringField({ blank: false, required: true }), { ...optional }),
       hideFromToken: new fields.BooleanField({ ...optional }),
       ...pf1.models.item.factory.resource(),
     };

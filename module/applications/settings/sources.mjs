@@ -11,7 +11,7 @@ export class SourcesConfigModel extends foundry.abstract.DataModel {
   static defineSchema() {
     const fields = foundry.data.fields;
     return {
-      sources: new fields.SetField(new fields.StringField({ blank: false }), {
+      sources: new fields.SetField(new fields.StringField({ blank: false, required: true }), {
         required: false,
       }),
     };

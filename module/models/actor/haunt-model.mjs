@@ -35,7 +35,7 @@ export class HauntModel extends BaseActorModel {
           }),
         }),
       }),
-      templates: new fields.SetField(new fields.StringField({ blank: false })),
+      templates: new fields.SetField(new fields.StringField({ blank: false, required: true })),
       traits: new fields.SchemaField({
         size: new fields.StringField({
           required: true,

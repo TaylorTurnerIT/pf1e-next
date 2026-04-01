@@ -48,7 +48,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
         },
         { ...optionalObject }
       ),
-      tags: new fields.SetField(new fields.StringField({ blank: false }), { ...optionalArray }),
+      tags: new fields.SetField(new fields.StringField({ blank: false, required: true }), { ...optionalArray }),
       sources: new fields.ArrayField(new fields.EmbeddedDataField(pf1.models.components.SourceModel), {
         required: false,
       }),
@@ -56,7 +56,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
       // Advanced tab
       flags: new fields.SchemaField(
         {
-          boolean: new fields.SetField(new fields.StringField({ blank: false }), { required: false }),
+          boolean: new fields.SetField(new fields.StringField({ blank: false, required: true }), { required: false }),
           dictionary: new fields.ObjectField({ required: false }), // TODO: Make this a TOF
         },
         { required: false }

@@ -34,7 +34,7 @@ export class FeatModel extends ActionItemModel {
       abilityType: new fields.StringField({ ...optional }),
       associations: new fields.SchemaField(
         {
-          classes: new fields.SetField(new fields.StringField({ blank: false }), { ...optional }),
+          classes: new fields.SetField(new fields.StringField({ blank: false, required: true }), { ...optional }),
         },
         { ...optional }
       ),

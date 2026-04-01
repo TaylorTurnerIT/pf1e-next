@@ -12,7 +12,7 @@ export class DamagePartModel extends CompactingMixin(PreparedModel) {
     const fields = foundry.data.fields;
     return {
       formula: new FormulaField(),
-      types: new fields.SetField(new fields.StringField({ blank: false, nullable: false }), {
+      types: new fields.SetField(new fields.StringField({ blank: false, nullable: false, required: true }), {
         required: false,
         initial: undefined,
       }),

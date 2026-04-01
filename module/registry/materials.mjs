@@ -25,7 +25,7 @@ export class Material extends RegistryEntry {
       addon: new fields.BooleanField({ required: false, initial: false }),
       intrinsic: new fields.BooleanField({ required: false, initial: false }), // Always available, same as base materials
       primitive: new fields.BooleanField({ required: false, initial: false }),
-      baseMaterial: new fields.SetField(new fields.StringField(), { required: false, initial: [] }),
+      baseMaterial: new fields.SetField(new fields.StringField({ required: true }), { required: false, initial: [] }),
       hardness: new fields.NumberField({ required: false, initial: 10, integer: true, min: 0 }),
       hardnessMultiplier: new fields.NumberField({ required: false, initial: null, nullable: true, min: 0 }),
       healthPerInch: new fields.NumberField({ required: false, initial: null, integer: true, min: 0, nullable: true }),
@@ -51,7 +51,7 @@ export class Material extends RegistryEntry {
         asf: new fields.NumberField({ required: false, initial: 0, integer: true }),
       }),
       dr: new fields.BooleanField({ required: false, initial: false }),
-      incompatible: new fields.SetField(new fields.StringField(), {
+      incompatible: new fields.SetField(new fields.StringField({ required: true }), {
         required: false,
         initial: [],
       }),

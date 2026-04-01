@@ -6,20 +6,20 @@ export function changes() {
     changes: new fields.TypedObjectField(new fields.EmbeddedDataField(pf1.components.ItemChange), {
       required: false,
     }),
-    changeFlags: new fields.SetField(new fields.StringField({ blank: false }), { required: false }),
+    changeFlags: new fields.SetField(new fields.StringField({ blank: false, required: true }), { required: false }),
     contextNotes: new fields.TypedObjectField(new fields.EmbeddedDataField(pf1.components.ContextNote), {
       required: false,
     }),
 
     // Proficiencies
-    classSkills: new fields.SetField(new fields.StringField({ blank: false }), { required: false }),
-    languages: new fields.SetField(new fields.StringField({ blank: false }), { required: false }),
-    weaponProf: new fields.SetField(new fields.StringField({ blank: false }), { required: false }),
-    armorProf: new fields.SetField(new fields.StringField({ blank: false }), { required: false }),
+    classSkills: new fields.SetField(new fields.StringField({ blank: false, required: true }), { required: false }),
+    languages: new fields.SetField(new fields.StringField({ blank: false, required: true }), { required: false }),
+    weaponProf: new fields.SetField(new fields.StringField({ blank: false, required: true }), { required: false }),
+    armorProf: new fields.SetField(new fields.StringField({ blank: false, required: true }), { required: false }),
 
     // Transformations
-    creatureTypes: new fields.SetField(new fields.StringField(), { required: false }),
-    creatureSubtypes: new fields.SetField(new fields.StringField(), { required: false }),
+    creatureTypes: new fields.SetField(new fields.StringField({ required: true }), { required: false }),
+    creatureSubtypes: new fields.SetField(new fields.StringField({ required: true }), { required: false }),
 
     // Alignment
     alignmentChange: new fields.SchemaField(
@@ -36,8 +36,8 @@ export function changes() {
 
     // ER/DR
     ...pf1.models.fields.factory.resistances(),
-    di: new fields.SetField(new fields.StringField({ blank: false }), { required: false }), // damage immunities
-    dv: new fields.SetField(new fields.StringField({ blank: false }), { required: false }), // damage vulnerabilities
-    ci: new fields.SetField(new fields.StringField({ blank: false }), { required: false }), // condition & effect immunities
+    di: new fields.SetField(new fields.StringField({ blank: false, required: true }), { required: false }), // damage immunities
+    dv: new fields.SetField(new fields.StringField({ blank: false, required: true }), { required: false }), // damage vulnerabilities
+    ci: new fields.SetField(new fields.StringField({ blank: false, required: true }), { required: false }), // condition & effect immunities
   };
 }

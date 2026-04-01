@@ -33,7 +33,7 @@ export class EquipmentModel extends PhysicalItemModel {
       proficient: new fields.BooleanField({ ...optional }), // Forced proficiency
       nonlethal: new fields.BooleanField({ ...optional }),
       hands: new fields.NumberField({ integer: true, min: 0, ...optional }),
-      baseTypes: new fields.SetField(new fields.StringField({ blank: false }), { ...optional }),
+      baseTypes: new fields.SetField(new fields.StringField({ blank: false, required: true }), { ...optional }),
       armor: new fields.SchemaField(
         {
           value: new fields.NumberField({ integer: true, min: 0, ...optional }),

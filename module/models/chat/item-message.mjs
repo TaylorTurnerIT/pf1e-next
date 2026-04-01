@@ -14,7 +14,7 @@ export class ItemMessageModel extends BaseMessageModel {
     return {
       ...super.defineSchema(),
       actor: new fields.StringField(), // Actor UUID (is this actually ever different from card speaker?)
-      templates: new fields.SetField(new fields.StringField()), // Template UUID
+      templates: new fields.SetField(new fields.StringField({ required: true })), // Template UUID
       item: new fields.SchemaField({
         id: new fields.StringField(), // Item ID,
         name: new fields.StringField(),

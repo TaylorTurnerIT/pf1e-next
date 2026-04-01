@@ -810,7 +810,7 @@ export function registerSystemSettings() {
    */
   game.settings.register("pf1", "hiddenCompendiums", {
     config: false,
-    type: new foundry.data.fields.SetField(new foundry.data.fields.StringField({ blank: false })),
+    type: new foundry.data.fields.SetField(new foundry.data.fields.StringField({ blank: false, required: true })),
     scope: "world",
     default: [],
   });
