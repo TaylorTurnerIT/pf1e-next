@@ -248,4 +248,14 @@ export class AttackModel extends ActionItemModel {
 
     return attackItem;
   }
+
+  /** @inheritDoc */
+  get capabilities() {
+    const canFinesse = this.properties.fin ?? (this.subType === "weapon" && this.weapon.type === "light");
+
+    return {
+      ...super.capabilities,
+      canFinesse,
+    };
+  }
 }

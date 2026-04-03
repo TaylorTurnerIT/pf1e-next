@@ -1781,7 +1781,16 @@
       "noAblScore.con": "No Constitution Score",
       "noAblScore.int": "No Intelligence Score",
       "noAblScore.wis": "No Wisdom Score",
-      "noAblScore.cha": "No Charisma Score"
+      "noAblScore.cha": "No Charisma Score",
+      "haste": "Haste",
+      "pointBlankShot": "Point-Blank Shot",
+      "manyshot": "Manyshot",
+      "rapidShot": "Rapid Shot",
+      "weaponFinesse": "Weapon Finesse",
+      "doubleSlice": "Double Slice",
+      "powerAttack": "Power Attack",
+      "piranhaStrike": "Piranha Strike",
+      "deadlyAim": "Deadly Aim"
     },
 
     "Error": {
@@ -3068,10 +3077,6 @@
     "Confirm": "Confirm",
     "CROffset": "Challenge Rating Offset",
     "Offsets": "Offsets",
-    "Haste": "Haste",
-    "Manyshot": "Manyshot",
-    "RapidShot": "Rapid Shot",
-    "PointBlankShot": "Point-Blank Shot",
     "Ammunition": "Ammunition",
     "AmmunitionType": "Ammunition Type",
     "AmmunitionPerAttack": "Ammunition Cost (Per Attack)",

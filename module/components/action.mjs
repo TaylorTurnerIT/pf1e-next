@@ -502,8 +502,16 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     switch (this.actionType) {
       case "mwak":
       case "msak":
-      case "mcman":
-        return this.actor?.system.attributes?.attack?.meleeAbility || "str";
+      case "mcman": {
+        let abl = this.actor?.system.attributes?.attack?.meleeAbility || "str";
+        if (this.actor?.changeFlags.has("weaponFinesse") && this.item.system.capabilities?.canFinesse) {
+          const abilities = this.actor.system.abilities;
+          const mod = abilities[abl]?.mod ?? 0;
+          const dexMod = abilities.dex?.mod ?? 0;
+          if (dexMod > mod) abl = "dex";
+        }
+        return abl;
+      }
       case "rwak":
       case "twak":
       case "rsak":
@@ -659,7 +667,9 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       let canHold = item.isPhysical || item.system.isQuasiPhysical || false;
       if (!this.hasAttack) canHold = false;
       if (canHold) {
-        this.ability.damageMult ??= pf1.config.abilityDamageHeldMultipliers[this.held] ?? 1;
+        let held = this.held;
+        if (held === "oh" && this.actor?.changeFlags.has("doubleSlice")) held = "1h";
+        this.ability.damageMult ??= pf1.config.abilityDamageHeldMultipliers[held] ?? 1;
       } else {
         this.ability.damageMult = 1;
       }
@@ -1069,32 +1079,48 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    *
    * @param {object} [options] - Additional options
    * @param {object} [options.rollData=null] - Roll data instance
+   * @param options.primary
+   * @param options.held
+   * @param options.damageMult
+   * @param {"powerAttack"|"piranhaStrike"|"deadlyAim"} options.type
    * @returns {number} - Effective multiplier
    */
-  getPowerAttackMult({ rollData = null } = {}) {
-    rollData ??= this.getRollData();
-
-    const held = rollData.action?.held || rollData.item?.held || "1h";
-
-    let mult = rollData.action?.powerAttack?.multiplier;
+  getPowerAttackMult({ primary = true, held, damageMult, type } = {}) {
+    let mult = this.powerAttack.multiplier;
     // Use defined override
     if (mult) return mult;
+
+    held ||= this.held;
+
+    if (!type) {
+      // Determine type
+      if (this.isRanged && !this.isCombatManeuver) {
+        type = "deadlyAim";
+      } else if (this.item.system.capabilities?.canFinesse && held !== "2h") {
+        type = "piranhaStrike";
+      } else {
+        type = "powerAttack";
+      }
+    }
+
+    // Power attack has specific interactions with two-handing not present with deadly aim and piranha strike
+    const isPowerAttack = type === "powerAttack";
 
     // Determine default based on attack type and held option
     mult = 1;
     if (this.item.subType === "natural") {
       // Primary
-      if (rollData.action.naturalAttack?.primary) {
-        const ablDmgMult = rollData.action.ability?.damageMult ?? 1;
+      if (primary) {
+        const ablDmgMult = damageMult ?? this.ability.damageMult ?? 1;
         // Primary attack gets +50% damage like with two-handing if ability score multiplier is 1.5x or higher
-        if (ablDmgMult >= 1.5) mult = 1.5;
+        if (isPowerAttack && ablDmgMult >= 1.5) mult = 1.5;
       }
       // Secondary
       else {
         mult = 0.5;
       }
     } else {
-      if (held === "2h") mult = 1.5;
+      if (isPowerAttack && held === "2h") mult = 1.5;
       else if (held === "oh") mult = 0.5;
     }
 

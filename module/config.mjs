@@ -2952,14 +2952,14 @@ export const conditionalTargets = /** @type {const} */ ({
   attack: {
     _label: "PF1.AttackRollPlural",
     allAttack: "PF1.All",
-    hasteAttack: "PF1.Haste",
-    rapidShotAttack: "PF1.RapidShot",
+    hasteAttack: "PF1.ChangeFlags.haste",
+    rapidShotAttack: "PF1.ChangeFlags.rapidShot",
   },
   damage: {
     _label: "PF1.Damage",
     allDamage: "PF1.All",
-    hasteDamage: "PF1.Haste",
-    rapidShotDamage: "PF1.RapidShot",
+    hasteDamage: "PF1.ChangeFlags.haste",
+    rapidShotDamage: "PF1.ChangeFlags.rapidShot",
   },
   enhancement: {
     _label: "PF1.Enhancement",
@@ -3506,11 +3506,32 @@ export const changeFlags = /** @type {const} */ ({
   "noAblScore.int": "PF1.ChangeFlags.noAblScore.int",
   "noAblScore.wis": "PF1.ChangeFlags.noAblScore.wis",
   "noAblScore.cha": "PF1.ChangeFlags.noAblScore.cha",
-  haste: "PF1.Haste",
-  pointBlankShot: "PF1.PointBlankShot",
-  rapidShot: "PF1.RapidShot",
-  manyshot: "PF1.Manyshot",
+  // Attack handling flags
+  powerAttack: "PF1.ChangeFlags.powerAttack",
+  piranhaStrike: "PF1.ChangeFlags.piranhaStrike",
+  deadlyAim: "PF1.ChangeFlags.deadlyAim",
+  haste: "PF1.ChangeFlags.haste",
+  pointBlankShot: "PF1.ChangeFlags.pointBlankShot",
+  rapidShot: "PF1.ChangeFlags.rapidShot",
+  manyshot: "PF1.ChangeFlags.manyshot",
+  doubleSlice: "PF1.ChangeFlags.doubleSlice",
+  weaponFinesse: "PF1.ChangeFlags.weaponFinesse",
 });
+
+/**
+ * {@link changeFlags} used for controlling attack behaviour
+ */
+export const attackFlags = new Set([
+  "powerAttack",
+  "piranhaStrike",
+  "deadlyAim",
+  "haste",
+  "doubleSlice",
+  "weaponFinesse",
+  "rapidShot",
+  "manyshot",
+  "pointBlankShot",
+]);
 
 /**
  * A list of Golarion's languages

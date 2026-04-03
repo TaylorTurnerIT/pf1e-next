@@ -1,0 +1,5 @@
+{
+  "message": "_Weapon Finesse_ now automatically swaps attack abiltiy to _Dex_ with appropriate action if default ability is selected.",
+  "type": "Changelog",
+  "issue": "3500"
+}

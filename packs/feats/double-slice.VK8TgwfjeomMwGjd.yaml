@@ -5,6 +5,8 @@ _stats:
 img: systems/pf1/icons/feats/double-slice.jpg
 name: Double Slice
 system:
+  changeFlags:
+    - doubleSlice
   description:
     instructions: <p>For your off-hand attack change Damage Ability to x1.</p>
     summary: Add your Str bonus to off-hand damage rolls

@@ -1,0 +1,5 @@
+{
+  "message": "_Double Slice_ now automatically upgrades off-hand ability damage multiplier to one-handed when using _held_ option.",
+  "type": "Changelog",
+  "issue": "3500"
+}

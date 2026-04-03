@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ `ActionUse#alterRollData()` replaced with `ActionUse#applyConfig()`",
+  "type": "API",
+  "issue": ""
+}

@@ -394,7 +394,8 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
         : null;
 
       // Ability damage multiplier from held
-      const held = context.action.held;
+      let held = context.action.held;
+      if (held === "oh" && this.actor?.changeFlags.has("doubleSlice")) held = "1h";
       context.heldAbilityMultiplier = pf1.config.abilityDamageHeldMultipliers[held] ?? 1;
     }
 
@@ -436,7 +437,7 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
     }
 
     // Power attack multiplier if inherited
-    context.paMultiplier = action.getPowerAttackMult({ rollData: context.rollData });
+    context.paMultiplier = action.getPowerAttackMult();
 
     // Prepare attack configuration
     context.extraAttacksTypes = Object.fromEntries(

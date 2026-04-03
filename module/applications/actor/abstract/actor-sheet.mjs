@@ -1860,7 +1860,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
               const ablMax = action.ability?.max ?? Infinity;
               const dmgAblBaseMod = Math.min(abl?.mod ?? 0, ablMax);
-              const held = action.held || item?.system.held || "1h";
+              let held = action.held || item?.system.held || "1h";
+              if (held === "oh" && this.actor?.changeFlags.has("doubleSlice")) held = "1h";
               let ablDmgMult =
                 action.ability.damageMult ?? (isNatural ? null : pf1.config.abilityDamageHeldMultipliers[held]) ?? 1;
               if (isNatural && !(action.naturalAttack?.primary ?? true)) {

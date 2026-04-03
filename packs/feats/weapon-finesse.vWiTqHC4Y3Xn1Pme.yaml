@@ -5,6 +5,8 @@ _stats:
 img: systems/pf1/icons/feats/weapon-finesse.jpg
 name: Weapon Finesse
 system:
+  changeFlags:
+    - weaponFinesse
   description:
     summary: Use Dex instead of Str on attack rolls with light weapons
     value: >-

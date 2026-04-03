@@ -169,18 +169,12 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
           if (tokenTargetDistance < 0) break;
         }
       }
+
+      // Disable PBS if target is too far away
+      if (tokenTargetDistance > 30) {
+        this.shared.flags.pointBlankShot = false;
+      }
     }
-
-    const chFlags = this.actor?.changeFlags ?? new Set();
-
-    this.useOptions = {
-      // TODO (#3500): powerAttack is shared by itself and Deadly Aim. Needs a better solution
-      haste: chFlags.has("haste") ?? false,
-      pointBlankShot: chFlags.has("pointBlankShot") && tokenTargetDistance <= 30,
-      manyshot: chFlags.has("manyshot"),
-      rapidShot: chFlags.has("rapidShot"),
-      ...shared.useOptions,
-    };
 
     Object.defineProperties(this, {
       rollData: {
@@ -196,12 +190,6 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
         writable: false,
       },
       conditionals: {
-        value: Object.create(null),
-        enumerable: false,
-        configurable: false,
-        writable: false,
-      },
-      attributes: {
         value: Object.create(null),
         enumerable: false,
         configurable: false,
@@ -224,58 +212,37 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     const isNaturalAttack = action.item.subType === "natural",
       isPrimaryAttack = isNaturalAttack ? action.naturalAttack.primary !== false : true;
 
-    const useOptions = this.useOptions;
+    this.features = new Set(this.actor?.changeFlags).intersection(pf1.config.attackFlags);
 
-    /** @type {Flags} */
-    this.flags = {
-      "power-attack": useOptions.powerAttack ?? false,
-      "primary-attack": useOptions.primaryAttack ?? isPrimaryAttack,
-      "cl-check": useOptions.clCheck ?? item?.system.clCheck === true,
-      "measure-template": useOptions.measureTemplate ?? true,
-      "haste-attack": useOptions.haste,
-      manyshot: useOptions.manyshot,
-      "rapid-shot": useOptions.rapidShot,
-      "point-blank-shot": useOptions.pointBlankShot,
-      flanking: useOptions.flanking ?? false,
-      highGround: useOptions.highGround ?? false,
-      charge: useOptions.charge ?? false,
-      touch: useOptions.touch ?? action.touch,
-    };
+    const { flags } = this.shared;
 
-    let damageMult = this.damageMult;
-    if (useOptions.abilityMult != null) damageMult = useOptions.abilityMult;
+    flags.damageAbilityMultiplier ??= this.damageMult;
 
     // Calculate distance between the actor and the first target, if any exists
-    let rangeIncrement = Math.max(1, useOptions.rangeIncrement ?? 1);
-    const rangeIncrementPenalty = useOptions.rangeIncrementPenalty
-      ? Math.abs(useOptions.rangeIncrementPenalty ?? 2)
-      : undefined;
+    let rangeIncrement = Math.max(1, flags.rangeIncrement ?? 1);
+    const rangeIncrementPenalty = flags.rangeIncrementPenalty ? Math.abs(flags.rangeIncrementPenalty ?? 2) : undefined;
 
     const maxIncrement = action.range.maxIncrements || 1;
-    if (!useOptions.rangeIncrement && maxIncrement > 1 && target) {
+    if (!flags.rangeIncrement && maxIncrement > 1 && target) {
       const increment = action.getRange({ type: "single", rollData: shared.rollData });
       if (increment > 0) {
         rangeIncrement = Math.min(Math.floor(tokenTargetDistance / increment), maxIncrement);
       }
     }
 
-    Object.assign(this.attributes, {
+    // Rewrite flags
+    Object.assign(this.shared.flags, {
       d20: this.rollData.d20 ?? "",
-      "attack-bonus": "",
-      "damage-bonus": "",
-      "cl-offset": "0",
-      "sl-offset": "0",
+      attackBonus: "",
+      damageBonus: "",
+      clOffset: "0",
+      slOffset: "0",
       rollMode: shared.rollMode || game.settings.get("core", "rollMode"),
-      "damage-ability-multiplier": damageMult,
-      "measure-template-count": shared.templateCount,
-      held: useOptions.held ?? this.action.held,
-      skipAttacks: 0,
+      measureTemplateCount: shared.templateCount,
       rangeIncrement,
       rangeIncrementPenalty,
       rangePenalty:
-        useOptions.rangeIncrement && useOptions.rangeIncrementPenalty
-          ? (rangeIncrement - 1) * rangeIncrementPenalty
-          : undefined,
+        flags.rangeIncrement && flags.rangeIncrementPenalty ? (rangeIncrement - 1) * rangeIncrementPenalty : undefined,
     });
 
     for (const conditional of action.conditionals) {
@@ -285,9 +252,9 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
       };
     }
 
-    if (useOptions.haste) this._toggleExtraAttack("haste-attack", true);
-    if (useOptions.manyshot) this._toggleExtraAttack("manyshot", true);
-    if (useOptions.rapidShot) this._toggleExtraAttack("rapid-shot", true);
+    if (flags.haste) this._toggleExtraAttack("haste", true);
+    if (flags.manyshot) this._toggleExtraAttack("manyshot", true);
+    if (flags.rapidShot) this._toggleExtraAttack("rapidShot", true);
   }
 
   /** @type {number|null} */
@@ -299,7 +266,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     const isNatural = this.item?.subType === "natural";
     if (isNatural) {
       damageMult ??= 1;
-      const isPrimaryAttack = this.flags["primary-attack"];
+      const isPrimaryAttack = this.shared.flags.primaryAttack;
       if (!isPrimaryAttack) {
         damageMult = rollData.action.naturalAttack?.secondary?.damageMult ?? 0.5;
       }
@@ -315,8 +282,8 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
    * @returns {number} - Penalty, 0 or higher
    */
   getRangePenalty() {
-    const increment = Math.max(1, this.attributes.rangeIncrement ?? 1);
-    const penalty = Math.abs(this.attributes.rangeIncrementPenalty ?? 2);
+    const increment = Math.max(1, this.shared.flags.rangeIncrement ?? 1);
+    const penalty = Math.abs(this.shared.flags.rangeIncrementPenalty ?? 2);
     return Math.max(0, increment - this.noPenaltyIncrements) * penalty;
   }
 
@@ -342,6 +309,15 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
 
     const hasAttack = action.hasAttack;
     const hasDamage = action.hasDamage;
+
+    const features = Object.create(null);
+    for (const f of pf1.config.attackFlags) {
+      features[f] = {
+        value: this.shared.flags[f] ?? false,
+        enabled: this.features.has(f),
+        disabled: false,
+      };
+    }
 
     const { fields } = foundry.data;
 
@@ -371,8 +347,8 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
       isHealing: action.isHealing,
       hasTemplate: action.hasTemplate,
       attacks: this.attacks,
-      flags: this.flags,
-      attributes: this.attributes,
+      flags: this.shared.flags,
+      features,
       conditionals: this.conditionals,
       usesAmmo: this.action.ammo.type?.length > 0,
       ammo: this.ammoUsage,
@@ -381,17 +357,22 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
         number: new fields.NumberField(),
         boolean: new fields.BooleanField(),
       },
+      canMultiAttack:
+        this.attacks.length > 1 ||
+        this.features.has("haste") ||
+        this.features.has("rapidShot") ||
+        this.features.has("manyshot"),
     };
 
     if (context.maxIncrement > 1) {
-      context.rangePenalty = this.attributes.rangePenalty; // Manual penalty
+      context.rangePenalty = this.shared.flags.rangePenalty; // Manual penalty
       context.rangePenaltyPlaceholder = this.getRangePenalty();
     }
 
     context.isPureRanged = context.isRanged && !context.isThrown;
     const canHold = !context.isPureRanged && (context.isAttack || context.isWeapon) && !context.isNaturalAttack;
     const held = rollData.action?.held || rollData.item?.held || "1h";
-    const heldMult = this.attributes.held || held;
+    const heldMult = this.shared.flags.held || held;
     context.held = {
       inheritable: canHold,
       configurable: canHold,
@@ -574,7 +555,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
       case "SELECT": {
         let value = target.options[target.selectedIndex].value;
         if (target.dataset.dtype === "Number") value = parseFloat(value);
-        this.attributes[target.name] = value;
+        this.shared.flags[target.name] = value;
         break;
       }
       case "RANGE-PICKER":
@@ -607,7 +588,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     for (const el of attacksEl.querySelectorAll(".attack[data-index]")) {
       const index = parseInt(el.dataset.index);
 
-      el.classList.toggle("disabled", index !== this.attributes.skipAttacks);
+      el.classList.toggle("disabled", index !== this.shared.flags.skipAttacks);
     }
   }
 
@@ -622,7 +603,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     for (const el of attacksEl.querySelectorAll(".attack[data-index]")) {
       const index = parseInt(el.dataset.index);
 
-      if (index > this.attributes.skipAttacks) {
+      if (index > this.shared.flags.skipAttacks) {
         el.classList.remove("disabled");
       }
     }
@@ -638,18 +619,26 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   _onToggleFlag(event, target, render = false) {
     event.preventDefault();
 
-    this.flags[target.name] = target.checked === true;
+    const name = target.name;
+
+    // Disallow toggling flags for unowned features
+    if (pf1.config.attackFlags.has(name) && !this.features.has(name)) {
+      console.log(name, "is attack flag but you don't have it");
+      return;
+    }
+
+    this.shared.flags[name] = target.checked === true;
 
     // Add or remove haste, rapid-shot or manyshot attack
-    switch (target.name) {
-      case "haste-attack":
-      case "rapid-shot":
+    switch (name) {
+      case "haste":
+      case "rapidShot":
       case "manyshot":
-        this._toggleExtraAttack(target.name, target.checked);
+        this._toggleExtraAttack(name, target.checked);
         break;
-      case "primary-attack":
+      case "primaryAttack":
         // Update damage mult to match primary/secondary default
-        this.attributes["damage-ability-multiplier"] = this.damageMult;
+        this.shared.flags.damageAbilityMultiplier = this.damageMult;
         break;
     }
 
@@ -657,9 +646,9 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   }
 
   LABELS = {
-    "haste-attack": game.i18n.localize("PF1.Haste"),
-    "rapid-shot": game.i18n.localize("PF1.RapidShot"),
-    manyshot: game.i18n.localize("PF1.Manyshot"),
+    haste: game.i18n.localize("PF1.ChangeFlags.haste"),
+    rapidShot: game.i18n.localize("PF1.ChangeFlags.rapidShot"),
+    manyshot: game.i18n.localize("PF1.ChangeFlags.manyshot"),
   };
 
   _toggleExtraAttack(type, enabled = true) {
@@ -670,10 +659,10 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
       // Final order should always result in manyshot -> rapishot -> haste with this setup
       let place = 1;
       switch (type) {
-        // biome-ignore lint/suspicious/noFallthroughSwitchClause: intentional to simplify code
-        case "rapid-shot":
-          types.delete("haste-attack"); // Rapid shot can be in front of haste
-        case "haste-attack":
+        // biome-ignore lint/suspicious/noFallthroughSwitchClause: <explanation>
+        case "rapidShot":
+          types.delete("haste"); // Rapid shot can be in front of haste
+        case "haste":
           // Push place backwards with haste and rapidshot if other choices are present
           while (types.has(this.attacks[place]?.type)) place++;
           break;
@@ -881,17 +870,17 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   _onChangeAttribute(event, target) {
     event.preventDefault();
 
-    this.attributes[target.name] = target.value;
+    this.shared.flags[target.name] = target.value;
 
     // Also change roll data, if appropriate
     switch (target.name) {
-      case "cl-offset":
+      case "clOffset":
         this.rollData.cl = this.base.cl + parseInt(target.value);
         break;
-      case "sl-offset":
+      case "slOffset":
         this.rollData.sl = this.base.sl + parseInt(target.value);
         break;
-      case "damage-ability-multiplier":
+      case "damageAbilityMultiplier":
         foundry.utils.setProperty(this.rollData, "action.ability.damageMult", target.value);
         break;
       case "held":
@@ -995,10 +984,10 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
 
     const fullAttack = target.dataset.action === "fullAttack";
 
-    const form = new foundry.applications.ux.FormDataExtended(this.element).object;
-    form.fullAttack = fullAttack;
+    const formData = new foundry.applications.ux.FormDataExtended(this.element).object;
+    formData.fullAttack = fullAttack;
 
-    this.#resolvers.resolve(form);
+    this.#resolvers.resolve(formData);
 
     this.close();
   }
@@ -1064,5 +1053,16 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     const app = new this(options);
     app.render({ force: true, focus: true });
     return app.promise;
+  }
+
+  /* ----- Deprecations ----- */
+
+  get attributes() {
+    foundry.utils.logCompatibilityWarning("ActionDialog#attributes is deprecated in favor of ActionUse#shared.flags", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+
+    return this.shared.flags;
   }
 }

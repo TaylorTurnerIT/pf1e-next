@@ -1,8 +1,6 @@
 import { ChatAttack } from "./chat-attack.mjs";
 import { RollPF } from "@dice/roll.mjs";
 
-/** @import { ActionDialogResult } from "@app/action-dialog.mjs" */
-
 /**
  * Error states for when an item does not meet the requirements for an attack.
  *
@@ -92,9 +90,39 @@ export class ActionUse {
     };
 
     // Overrides
-    const opts = this.shared.useOptions;
+    const { useOptions } = this.shared;
     const overrides = {
-      enhancement: opts.enhancement,
+      enhancement: useOptions.enhancement,
+    };
+
+    const chFlags = this.actor?.changeFlags ?? new Set();
+
+    // Initialize flags from use options and changeflags
+    const flags = {
+      // Base action
+      primaryAttack: useOptions.primaryAttack,
+      damageAbilityMultiplier: useOptions.abilityMult,
+      skipAttacks: useOptions.skipAttacks ?? 0,
+      held: useOptions.held ?? this.action.held,
+      // Feats
+      powerAttack: useOptions.powerAttack ?? chFlags.has("powerAttack"),
+      deadlyAim: useOptions.deadlyAim ?? chFlags.has("deadlyAim"),
+      piranhaStrike: useOptions.piranhaStrike ?? chFlags.has("piranhaStrike"),
+      haste: useOptions.haste ?? chFlags.has("haste"),
+      manyshot: useOptions.manyshot ?? chFlags.has("manyshot"),
+      rapidShot: useOptions.rapidShot ?? chFlags.has("rapidShot"),
+      pointBlankShot: useOptions.pointBlankShot ?? chFlags.has("pointBlankShot"),
+      // Range
+      rangeIncrement: useOptions.rangeIncrement ?? 1,
+      rangeIncrementPenalty: useOptions.rangeIncrementPenalty ?? 2,
+      touch: useOptions.touch ?? this.action.touch,
+      // Situation
+      flanking: useOptions.flanking,
+      highGround: useOptions.highGround,
+      charge: useOptions.charge,
+      // Misc
+      clCheck: useOptions.clCheck ?? this.item?.system.clCheck === true,
+      measureTemplate: useOptions.measureTemplate,
     };
 
     Object.defineProperties(this.shared, {
@@ -106,6 +134,10 @@ export class ActionUse {
         value: overrides,
         enumerable: true,
       },
+      flags: {
+        value: flags,
+        enumerable: true,
+      },
       templateData: {
         value: {
           action: this.shared.action,
@@ -114,6 +146,49 @@ export class ActionUse {
         enumerable: true,
       },
     });
+
+    foundry.utils.mergeObject(this.shared.formData, flags);
+
+    this._addDeprecations();
+  }
+
+  /**
+   * @internal
+   */
+  _addDeprecations() {
+    const deprecations = {
+      "attack-bonus": "attackBonus",
+      "damage-bonus": "damageBonus",
+      "damage-ability-multiplier": "damageAbilityMultiplier",
+      "power-attack": "powerAttack",
+      "primary-attack": "primaryAttack",
+      "measure-template": "measureTemplate",
+      "haste-attack": "haste",
+      "rapid-shot": "rapidShot",
+      "point-blank-shot": "pointBlankShot",
+      "cl-check": "clCheck",
+      "cl-offset": "clOffset",
+      "sl-offset": "slOffset",
+    };
+
+    for (const [prior, replacement] of Object.entries(deprecations)) {
+      Object.defineProperty(this.shared.flags, prior, {
+        get() {
+          foundry.utils.logCompatibilityWarning(`"${prior}" action flag is deprecated in favor of "${replacement}"`, {
+            since: "PF1 vNEXT",
+            until: "PF1 vNEXT+1",
+          });
+          return this[replacement];
+        },
+        set(v) {
+          foundry.utils.logCompatibilityWarning(`"${prior}" action flag is deprecated in favor of "${replacement}"`, {
+            since: "PF1 vNEXT",
+            until: "PF1 vNEXT+1",
+          });
+          this[replacement] = v;
+        },
+      });
+    }
   }
 
   /**
@@ -193,48 +268,28 @@ export class ActionUse {
   /**
    * Creates and renders an attack roll dialog, and returns a result.
    *
-   * @returns {Promise<ActionDialogResult|null>} - Attack dialog result or null if cancelled.
+   * @returns {Promise<ActionFormData|null>} - Attack dialog result or null if cancelled.
    */
   async promptUse() {
     return pf1.applications.ActionDialog.wait(this);
   }
 
   /**
-   * Alters roll (and shared) data based on user input during the attack's dialog.
-   *
-   * @param {object} formData - The attack dialog's form data
+   * Apply configuration from form data
    */
-  alterRollData(formData = {}) {
-    // TODO: use this.shared.formData instead of the function param
+  applyConfig() {
+    const { formData, rollData } = this.shared;
 
-    const rollData = this.rollData;
-
-    const { useOptions } = this.shared;
-    formData["power-attack"] ??= useOptions.powerAttack;
-    formData["primary-attack"] ??= useOptions.primaryAttack;
-    formData["cl-check"] ??= useOptions.clCheck ?? this.item?.system.clCheck === true;
-    formData["measure-template"] ??= useOptions.measureTemplate;
-    formData["haste-attack"] ??= useOptions.haste ?? this.actor.changeFlags.has("haste");
-    formData.manyshot ??= useOptions.manyshot ?? this.actor.changeFlags.has("manyshot");
-    formData["rapid-shot"] ??= useOptions.rapidShot ?? this.actor.changeFlags.has("rapidShot");
-    formData["point-blank-shot"] ??= useOptions.pointBlankShot ?? this.actor.changeFlags.has("pointBlankShot");
-    formData["damage-ability-multiplier"] ??= useOptions.abilityMult;
-    formData.flanking ??= useOptions.flanking;
-    formData.highGround ??= useOptions.highGround;
-    formData.charge ??= useOptions.charge;
-    formData.skipAttacks ??= useOptions.skipAttacks;
-    formData.rangeIncrement ??= useOptions.rangeIncrement ?? 1;
-    formData.rangeIncrementPenalty ??= useOptions.rangeIncrementPenalty ?? 2;
     formData.rangePenalty ??= (formData.rangeIncrement - 1) * formData.rangeIncrementPenalty;
 
     formData.fullAttack ??= true;
 
     if (formData.d20?.length) rollData.d20 = formData.d20;
-    const atkBonus = formData["attack-bonus"];
+    const atkBonus = formData.attackBonus;
     if (atkBonus) {
       this.shared.attackBonus.push(atkBonus);
     }
-    const dmgBonus = formData["damage-bonus"];
+    const dmgBonus = formData.damageBonus;
     if (dmgBonus) {
       this.shared.damageBonus.push(dmgBonus);
     }
@@ -248,9 +303,10 @@ export class ActionUse {
     }
 
     // Point-Blank Shot
-    if (formData["point-blank-shot"]) {
-      this.shared.attackBonus.push(`1[${game.i18n.localize("PF1.PointBlankShot")}]`);
-      this.shared.damageBonus.push(`1[${game.i18n.localize("PF1.PointBlankShot")}]`);
+    if (formData.pointBlankShot) {
+      const label = game.i18n.localize("PF1.ChangeFlags.pointBlankShot");
+      this.shared.attackBonus.push(`1[${label}]`);
+      this.shared.damageBonus.push(`1[${label}]`);
       this.shared.pointBlankShot = true;
     }
 
@@ -274,21 +330,21 @@ export class ActionUse {
 
     // Many-shot
     if (this.shared.fullAttack && formData.manyshot) {
-      this.shared.manyShot = true;
+      this.shared.manyshot = true;
     }
 
     // Rapid Shot
-    if (this.shared.fullAttack && formData["rapid-shot"]) {
-      this.shared.attackBonus.push(`-2[${game.i18n.localize("PF1.RapidShot")}]`);
+    if (this.shared.fullAttack && formData.rapidShot) {
+      this.shared.attackBonus.push(`-2[${game.i18n.localize("PF1.ChangeFlags.rapidShot")}]`);
       this.shared.rapidShot = true;
     }
 
     // Primary attack
-    if (formData["primary-attack"] != null)
-      foundry.utils.setProperty(rollData, "action.naturalAttack.primary", formData["primary-attack"]);
+    if (formData.primaryAttack != null)
+      foundry.utils.setProperty(rollData, "action.naturalAttack.primary", formData.primaryAttack);
 
     // Use measure template
-    if (formData["measure-template"] != null) this.shared.useMeasureTemplate = formData["measure-template"];
+    if (formData.measureTemplate != null) this.shared.useMeasureTemplate = formData.measureTemplate;
 
     // Set held type
     const held = formData.held || rollData.action.held || rollData.item.held || "1h";
@@ -299,18 +355,29 @@ export class ActionUse {
     this.shared.touch = touch;
 
     // Damage multiplier
-    const abilityDamageMultOverride = formData["damage-ability-multiplier"];
+    const abilityDamageMultOverride = formData.damageAbilityMultiplier;
     if (abilityDamageMultOverride != null) {
       rollData.action.ability.damageMult = abilityDamageMultOverride;
     }
 
-    // Power Attack
-    if (formData["power-attack"]) {
+    // Power Attack-likes
+    const powerAttack = formData.powerAttack || formData.deadlyAim || formData.piranhaStrike || false;
+    if (powerAttack) {
       const basePowerAttackBonus = rollData.action?.powerAttack?.damageBonus ?? 2;
       let powerAttackBonus = (1 + Math.floor(rollData.attributes.bab.total / 4)) * basePowerAttackBonus;
 
+      let type;
+      if (formData.powerAttack) type = "powerAttack";
+      else if (formData.piranhaStrike) type = "piranhaStrike";
+      else if (formData.deadlyAim) type = "deadlyAim";
+
       // Get multiplier
-      const paMult = this.action.getPowerAttackMult({ rollData });
+      const paMult = this.action.getPowerAttackMult({
+        type,
+        primary: formData.primaryAttack,
+        damageMult: formData.damageAbilityMultiplier,
+        held: formData.held,
+      });
 
       // Apply multiplier
       powerAttackBonus = Math.floor(powerAttackBonus * paMult);
@@ -364,7 +431,7 @@ export class ActionUse {
     }
 
     // CL check enabled
-    this.shared.casterLevelCheck = formData["cl-check"];
+    this.shared.casterLevelCheck = formData.clCheck;
 
     // Concentration enabled
     this.shared.concentrationCheck = formData.concentration;
@@ -808,7 +875,7 @@ export class ActionUse {
 
         // Add damage
         let flavor = null;
-        if (atk.type === "manyshot") flavor = game.i18n.localize("PF1.Manyshot");
+        if (atk.type === "manyshot") flavor = game.i18n.localize("PF1.ChangeFlags.manyshot");
         await attack.addDamage({
           flavor,
           extraParts: [...extraParts, ...nonCritParts],
@@ -1492,14 +1559,14 @@ export class ActionUse {
 
     // Add info for Point-Blank shot
     if (this.shared.pointBlankShot) {
-      properties.push(game.i18n.localize("PF1.PointBlankShot"));
+      properties.push(game.i18n.localize("PF1.ChangeFlags.pointBlankShot"));
     }
 
     // Add info for Rapid Shot
-    if (this.shared.rapidShot) properties.push(game.i18n.localize("PF1.RapidShot"));
+    if (this.shared.rapidShot) properties.push(game.i18n.localize("PF1.ChangeFlags.rapidShot"));
 
     // Add info for Manyshot
-    if (this.shared.manyShot) properties.push(game.i18n.localize("PF1.Manyshot"));
+    if (this.shared.manyshot) properties.push(game.i18n.localize("PF1.ChangeFlags.manyshot"));
 
     // Add Armor Check Penalty's application to attack rolls info
     if (this.item.hasAttack && this.shared.rollData.attributes?.acp?.attackPenalty > 0)
@@ -1842,26 +1909,21 @@ export class ActionUse {
     shared.fullAttack = true;
     await this.generateAttacks(true);
 
-    let form;
     // Show attack dialog, if appropriate
     if (!skipDialog) {
-      form = await this.promptUse();
+      const form = await this.promptUse();
       // Stop if result is not an object (i.e. when closed is clicked on the dialog)
       if (!form) {
         console.debug('PF1 | Action "%s (%s)" use cancelled in attack prompt.', this.item.name, this.action.name);
         return;
       }
+
+      // Merge result into existing prepared formData
+      foundry.utils.mergeObject(this.shared.formData, form);
     }
 
-    // Save form data in case modules want to reference it later
-    // TODO: Remove this bad reference in favor of storing it in shared data
-    this.formData = form ?? {};
-    // Add reference to shared data
-    this.shared.formData = this.formData;
-
     // Alter roll data
-    // TODO: Remove this unnecessary parameter
-    await this.alterRollData(this.formData);
+    await this.applyConfig();
 
     // Filter out attacks without ammo usage (out of ammo)
     if (action.ammo.type && action.ammo?.cost > 0) {
@@ -1881,8 +1943,8 @@ export class ActionUse {
       shared.attacks = shared.attacks.slice(shared.skipAttacks);
 
       // Remove the manyshot label if we've skipped the first attack
-      if (shared.manyShot && !shared.attacks.some((atk) => atk.type === "manyshot")) {
-        shared.manyShot = false;
+      if (shared.manyshot && !shared.attacks.some((atk) => atk.type === "manyshot")) {
+        shared.manyshot = false;
       }
     }
 
@@ -2120,5 +2182,19 @@ export class AttackInstance {
     if (this.bonuses.length === 0) return "";
     if (this.bonuses.length > 1) return `(${this.activeBonuses.join(" + ")})`;
     return this.activeBonuses.at(-1);
+  }
+
+  /* ----- DEPRECATED ----- */
+
+  /**
+   * @deprecated
+   */
+  get formData() {
+    foundry.utils.logCompatibilityWarning("ActionUse#formData is deprecated in favor of ActionUse#shared.formData", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+
+    return this.shared.formData;
   }
 }

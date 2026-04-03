@@ -260,10 +260,18 @@ export class WeaponModel extends PhysicalItemModel {
     return "evo";
   }
 
-  /**
-   * @inheritDoc
-   */
+  /** @inheritDoc */
   get effectiveCL() {
     return this.cl ?? (this.enh || 0) * 3;
+  }
+
+  /** @inheritDoc */
+  get capabilities() {
+    const canFinesse = this.properties.fin ?? this.weaponSubtype === "light";
+
+    return {
+      ...super.capabilities,
+      canFinesse,
+    };
   }
 }

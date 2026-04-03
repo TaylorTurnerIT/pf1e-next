@@ -5,6 +5,8 @@ _stats:
 img: systems/pf1/icons/feats/power-attack.jpg
 name: Power Attack
 system:
+  changeFlags:
+    - powerAttack
   description:
     summary: Trade melee attack bonus for damage
     value: >-

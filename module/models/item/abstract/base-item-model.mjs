@@ -1145,4 +1145,11 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
   static get isPhysical() {
     return false;
   }
+
+  /**
+   * @experimental
+   */
+  get capabilities() {
+    return {};
+  }
 }

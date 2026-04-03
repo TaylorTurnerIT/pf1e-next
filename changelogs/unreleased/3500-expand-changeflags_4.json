@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ `Action#getPowerAttackMult()` parameters changed entirely.",
+  "type": "API",
+  "issue": "3500"
+}

@@ -1504,6 +1504,7 @@ export class ItemPF extends ItemBasePF {
       item: null,
       token: null,
       rollData: {},
+      formData: {},
       skipDialog,
       chatMessage,
       dice,

@@ -117,7 +117,8 @@ export class ChatAttack {
     rollData.critCount = 0;
 
     // Determine ability multiplier
-    const held = rollData.action?.held || rollData.item?.held || "1h";
+    let held = rollData.action?.held || rollData.item?.held || "1h";
+    if (held === "oh" && this.actor?.changeFlags.has("doubleSlice")) held = "1h";
     rollData.ablMult = rollData.action.ability.damageMult ?? pf1.config.abilityDamageHeldMultipliers[held] ?? 1;
   }
 
