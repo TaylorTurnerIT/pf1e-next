@@ -88,7 +88,7 @@
 @scope (.theme-light) to (.themed) {
   .pf1,
   :scope.pf1 {
-    &.xpbar {
+    .xpbar {
       --xp-bar-background: var(--pf1-tan);
       --xp-bar-start: hsl(97deg 0 50%);
       --xp-bar-end: hsl(97deg 100 50%);
@@ -100,7 +100,7 @@
 @scope (.theme-dark) to (.themed) {
   .pf1,
   :scope.pf1 {
-    &.xpbar {
+    .xpbar {
       --xp-bar-background: hsl(from var(--pf1-crimson) h s calc(l - 10));
       --xp-bar-start: hsl(22deg 90% 33%);
       --xp-bar-end: hsl(97deg 40 50%);
