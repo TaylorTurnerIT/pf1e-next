@@ -28,7 +28,7 @@
     /** App **/
     --pf1-default-button-outline: 1px solid brown;
 
-    .application.pf1 {
+    &.application {
       .button {
         --button-background-color: var(--color-cool-5-50);
         --button-border-color: var(--color-light-5);

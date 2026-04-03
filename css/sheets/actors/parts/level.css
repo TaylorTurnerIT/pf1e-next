@@ -58,14 +58,14 @@
       flex: 0;
       width: 100%;
       height: 8px;
-      background: var(--pf1-tan);
+      background: var(--xp-bar-background);
       border: 1px solid var(--pf1-border-dark);
       border-radius: 4px;
 
       span.bar {
         width: calc(var(--xp-bar-percent) * 1%);
-        background: hsl(97, calc(var(--xp-bar-percent) * 1%), 50%);
-        border: 1px solid #d0ffb2;
+        background-color: color-mix(in hsl, var(--xp-bar-end) calc(var(--xp-bar-percent) * 1%), var(--xp-bar-start));
+        border: 1px solid var(--xp-bar-border);
         border-radius: 2px;
         height: 6px;
         display: block;
@@ -81,6 +81,30 @@
       .level {
         flex: 1;
       }
+    }
+  }
+}
+
+@scope (.theme-light) to (.themed) {
+  .pf1,
+  :scope.pf1 {
+    &.xpbar {
+      --xp-bar-background: var(--pf1-tan);
+      --xp-bar-start: hsl(97deg 0 50%);
+      --xp-bar-end: hsl(97deg 100 50%);
+      --xp-bar-border: hsl(97deg 100 85%);
+    }
+  }
+}
+
+@scope (.theme-dark) to (.themed) {
+  .pf1,
+  :scope.pf1 {
+    &.xpbar {
+      --xp-bar-background: hsl(from var(--pf1-crimson) h s calc(l - 10));
+      --xp-bar-start: hsl(22deg 90% 33%);
+      --xp-bar-end: hsl(97deg 40 50%);
+      --xp-bar-border: hsl(97deg 40 85%);
     }
   }
 }
