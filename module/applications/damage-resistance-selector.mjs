@@ -468,14 +468,7 @@ export class DamageResistanceSelector extends DragDrop(AbstractListSelector) {
    * @param {Event} event
    */
   _onChangeForm(formConfig, event) {
-    /** @type {HTMLElement} */
-    const target = event.target;
-    const value = target.value.trim();
-
-    if (target.dataset.key === "types") {
-      this._onResistanceChange(event);
-    }
-
+    this._onResistanceChange(event);
     super._onChangeForm(formConfig, event);
   }
 
@@ -522,7 +515,7 @@ export class DamageResistanceSelector extends DragDrop(AbstractListSelector) {
     }
     // ER
     else {
-      this.entries[index].types = new Set([value]);
+      this.entries[index].types = new Set(value ? [value] : []);
     }
   }
 
