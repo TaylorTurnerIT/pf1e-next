@@ -1050,6 +1050,7 @@ export class BaseCharacterModel extends BaseActorModel {
 
     for (const skill of Object.values(this.skills)) {
       skill.mod = 0;
+      if (!skill.subSkills) continue;
       for (const subSkill of Object.values(skill.subSkills)) {
         subSkill.mod = 0;
       }
