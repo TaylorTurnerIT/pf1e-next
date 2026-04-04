@@ -1801,7 +1801,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     // Add enhancement bonus to changes
     const enh =
       shared.overrides?.enhancement ??
-      shared.config?.enhancement + shared.conditionalPartsCommon.enhancement?.reduce((a, b) => a + b, 0);
+      shared.baseline?.enhancement + shared.conditionalPartsCommon.enhancement?.reduce((a, b) => a + b, 0);
     if (enh > 0) {
       changes.push(
         new pf1.components.ItemChange({
@@ -1998,7 +1998,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       // Add enhancement bonus to changes
       const enh =
         shared.overrides?.enhancement ??
-        shared.config?.enhancement + shared.conditionalPartsCommon.enhancement?.reduce((a, b) => a + b, 0);
+        shared.baseline?.enhancement + shared.conditionalPartsCommon.enhancement?.reduce((a, b) => a + b, 0);
       if (enh > 0) {
         changes.push(
           new pf1.components.ItemChange({

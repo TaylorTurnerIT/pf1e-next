@@ -206,7 +206,12 @@ declare global {
     /**
      * Baseline configuration
      */
-    config: object;
+    config: ActionFormData;
+
+    /**
+     * Baseline values
+     */
+    readonly baseline: object;
 
     /**
      * Overrides

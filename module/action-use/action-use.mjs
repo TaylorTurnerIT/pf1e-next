@@ -85,7 +85,7 @@ export class ActionUse {
    */
   _initialize() {
     // Baseline
-    const config = {
+    const baseline = {
       enhancement: this.action.enhancementBonus,
     };
 
@@ -97,11 +97,11 @@ export class ActionUse {
 
     const chFlags = this.actor?.changeFlags ?? new Set();
 
-    // Initialize flags from use options and changeflags
-    const flags = {
+    // Initialize flags from use options and change flags
+    const config = {
       // Base action
       primaryAttack: useOptions.primaryAttack,
-      damageAbilityMultiplier: useOptions.abilityMult,
+      damageAbilityMultiplier: useOptions.abilityMult ?? this.action._source.ability.damageMult,
       skipAttacks: useOptions.skipAttacks ?? 0,
       held: useOptions.held ?? this.action.held,
       // Feats
@@ -123,19 +123,20 @@ export class ActionUse {
       // Misc
       clCheck: useOptions.clCheck ?? this.item?.system.clCheck === true,
       measureTemplate: useOptions.measureTemplate,
+      rollMode: this.shared.rollMode || game.settings.get("core", "rollMode"),
     };
 
     Object.defineProperties(this.shared, {
-      config: {
-        value: Object.freeze(config),
+      baseline: {
+        value: Object.freeze(baseline),
         enumerable: true,
       },
       overrides: {
         value: overrides,
         enumerable: true,
       },
-      flags: {
-        value: flags,
+      config: {
+        value: config,
         enumerable: true,
       },
       templateData: {
@@ -147,7 +148,7 @@ export class ActionUse {
       },
     });
 
-    foundry.utils.mergeObject(this.shared.formData, flags);
+    foundry.utils.mergeObject(this.shared.formData, config);
 
     this._addDeprecations();
   }
@@ -172,7 +173,7 @@ export class ActionUse {
     };
 
     for (const [prior, replacement] of Object.entries(deprecations)) {
-      Object.defineProperty(this.shared.flags, prior, {
+      Object.defineProperty(this.shared.config, prior, {
         get() {
           foundry.utils.logCompatibilityWarning(`"${prior}" action flag is deprecated in favor of "${replacement}"`, {
             since: "PF1 vNEXT",
@@ -278,7 +279,7 @@ export class ActionUse {
    * Apply configuration from form data
    */
   applyConfig() {
-    const { formData, rollData } = this.shared;
+    const { formData, rollData, config } = this.shared;
 
     formData.rangePenalty ??= (formData.rangeIncrement - 1) * formData.rangeIncrementPenalty;
 
@@ -347,7 +348,7 @@ export class ActionUse {
     if (formData.measureTemplate != null) this.shared.useMeasureTemplate = formData.measureTemplate;
 
     // Set held type
-    const held = formData.held || rollData.action.held || rollData.item.held || "1h";
+    const held = formData.held || this.action.held || this.item.held || "1h";
     rollData.action.held = held;
 
     // Set touch
@@ -366,10 +367,18 @@ export class ActionUse {
       const basePowerAttackBonus = rollData.action?.powerAttack?.damageBonus ?? 2;
       let powerAttackBonus = (1 + Math.floor(rollData.attributes.bab.total / 4)) * basePowerAttackBonus;
 
+      let paLabel;
       let type;
-      if (formData.powerAttack) type = "powerAttack";
-      else if (formData.piranhaStrike) type = "piranhaStrike";
-      else if (formData.deadlyAim) type = "deadlyAim";
+      if (formData.powerAttack) {
+        type = "powerAttack";
+        paLabel = game.i18n.localize("PF1.ChangeFlags.powerAttack");
+      } else if (formData.piranhaStrike) {
+        type = "piranhaStrike";
+        paLabel = game.i18n.localize("PF1.ChangeFlags.piranhaStrike");
+      } else if (formData.deadlyAim) {
+        type = "deadlyAim";
+        paLabel = game.i18n.localize("PF1.ChangeFlags.deadlyAim");
+      }
 
       // Get multiplier
       const paMult = this.action.getPowerAttackMult({
@@ -382,17 +391,12 @@ export class ActionUse {
       // Apply multiplier
       powerAttackBonus = Math.floor(powerAttackBonus * paMult);
 
-      // Get label
-      const label = pf1.config.rangedActionTypes.has(this.action.actionType)
-        ? game.i18n.localize("PF1.DeadlyAim")
-        : game.i18n.localize("PF1.PowerAttack");
-
       // Get penalty
       const powerAttackPenalty = -(1 + Math.floor(rollData.bab / 4));
 
       // Add bonuses
       rollData.powerAttackPenalty = powerAttackPenalty;
-      this.shared.attackBonus.push(`${powerAttackPenalty}[${label}]`);
+      this.shared.attackBonus.push(`${powerAttackPenalty}[${paLabel}]`);
       this.shared.powerAttack = true;
       rollData.powerAttackBonus = powerAttackBonus;
       rollData.powerAttackPenalty = powerAttackPenalty;
@@ -863,14 +867,15 @@ export class ActionUse {
         // Add power attack bonus
         if (rollData.powerAttackBonus > 0) {
           // Get label
-          const label = pf1.config.rangedActionTypes.has(this.action.actionType)
-            ? game.i18n.localize("PF1.DeadlyAim")
-            : game.i18n.localize("PF1.PowerAttack");
+          let paLabel;
+          if (this.shared.config.powerAttack) paLabel = game.i18n.localize("PF1.ChangeFlags.powerAttack");
+          else if (this.shared.config.piranhaStrike) paLabel = game.i18n.localize("PF1.ChangeFlags.piranhaStrike");
+          else if (this.shared.config.deadlyAim) paLabel = game.i18n.localize("PF1.ChangeFlags.deadlyAim");
 
           const powerAttackBonus = rollData.powerAttackBonus;
           const powerAttackCritBonus = powerAttackBonus * (rollData.action?.powerAttack?.critMultiplier ?? 1);
-          nonCritParts.push(`${powerAttackBonus}[${label}]`);
-          critParts.push(`${powerAttackCritBonus}[${label}]`);
+          nonCritParts.push(`${powerAttackBonus}[${paLabel}]`);
+          critParts.push(`${powerAttackCritBonus}[${paLabel}]`);
         }
 
         // Add damage
@@ -1552,9 +1557,9 @@ export class ActionUse {
 
     // Add info for Power Attack to melee, Deadly Aim to ranged attacks
     if (this.shared.powerAttack) {
-      if (pf1.config.rangedActionTypes.has(this.action.actionType))
-        properties.push(game.i18n.localize("PF1.DeadlyAim"));
-      else properties.push(game.i18n.localize("PF1.PowerAttack"));
+      if (this.shared.config.powerAttack) properties.push(game.i18n.localize("PF1.ChangeFlags.powerAttack"));
+      else if (this.shared.config.piranhaStrike) properties.push(game.i18n.localize("PF1.ChangeFlags.piranhaStrike"));
+      else if (this.shared.config.deadlyAim) properties.push(game.i18n.localize("PF1.ChangeFlags.deadlyAim"));
     }
 
     // Add info for Point-Blank shot

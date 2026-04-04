@@ -9,6 +9,11 @@ export class ChatAttack {
   /** @type {pf1.actionUse.ActionUse} */
   actionUse;
 
+  /** @type {SharedActionData} */
+  get shared() {
+    return this.actionUse.shared;
+  }
+
   /** @type {pf1.dice.D20RollPF | null} */
   attack = null;
   hasRange = false;
@@ -45,6 +50,7 @@ export class ChatAttack {
    * @param {object} options.rollData
    * @param {Token[]} options.targets
    * @param {pf1.actionUse.ActionUse} options.actionUse
+   * @param options.shared
    */
   constructor(action, { label = "", rollData = {}, targets = null, actionUse = null } = {}) {
     this.actionUse = actionUse;
@@ -110,16 +116,17 @@ export class ChatAttack {
    * Applies changes to the roll data.
    */
   setRollData() {
-    const rollData = this.rollData;
+    const { config, rollData, action } = this.shared;
 
     // Set critical hit multiplier
     rollData.critMult = 1;
     rollData.critCount = 0;
 
     // Determine ability multiplier
-    let held = rollData.action?.held || rollData.item?.held || "1h";
+    // TODO: Move this to ActionUse; this should only have per attack modification, not base value
+    let held = config.held || action.held || "1h";
     if (held === "oh" && this.actor?.changeFlags.has("doubleSlice")) held = "1h";
-    rollData.ablMult = rollData.action.ability.damageMult ?? pf1.config.abilityDamageHeldMultipliers[held] ?? 1;
+    rollData.ablMult = config.damageAbilityMultiplier ?? pf1.config.abilityDamageHeldMultipliers[held] ?? 1;
   }
 
   /**

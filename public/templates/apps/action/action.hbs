@@ -65,7 +65,7 @@
       {{#if inheritedHeld}}
       <option value="">{{localize "PF1.InheritAs" inherited=@root.inheritedHeld}}</option>
       {{/if}}
-      {{selectOptions @root.config.weaponHoldTypes selected=action.held}}
+      {{selectOptions @root.config.weaponHoldTypes selected=source.held}}
     </select>
   </div>
 </div>
@@ -221,7 +221,7 @@
       {{#if canHold}}
       <option value="">{{localize "PF1.HeldMult" mult=heldAbilityMultiplier}}</option>
       {{/if}}
-      {{selectOptions config.abilityDamageMultipliers selected=action.ability.damageMult valueAttr="value" labelAttr="label"}}
+      {{selectOptions config.abilityDamageMultipliers selected=source.ability.damageMult valueAttr="value" labelAttr="label"}}
     </select>
     <label>{{localize "PF1.MaxShort"}}</label>
     <input type="number" class="max-ability" name="ability.max" value="{{source.ability.max}}"
