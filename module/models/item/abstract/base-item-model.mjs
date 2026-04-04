@@ -1030,10 +1030,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
 
     const updateData = { actions: {} };
 
-    const changedActions = false;
-    for (const action of this.actions) {
-      const { id } = action;
-
+    for (const [id, action] of Object.entries(this.actions)) {
       // TODO: Move this handling to the action itself.
       const max = action.uses?.self?.max ?? 0;
       if (!(max > 0)) continue;

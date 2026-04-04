@@ -56,6 +56,10 @@ export class ActionItemModel extends BaseItemModel {
       for (const action of source.actions) {
         action.sort = sort;
         sort += CONST.SORT_INTEGER_DENSITY;
+        action._id ??= foundry.utils.randomID(8);
+        while (action._id in actions) {
+          action._id = foundry.utils.randomID(8);
+        }
         actions[action._id] = action;
       }
       source.actions = actions;

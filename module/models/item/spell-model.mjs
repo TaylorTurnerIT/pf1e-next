@@ -861,7 +861,7 @@ export class SpellModel extends ActionItemModel {
     };
 
     // Adjust all actions
-    for (const action of itemData.system.actions) {
+    for (const [actionId, action] of Object.entries(itemData.system.actions)) {
       // Convert ranges
       // Special handling for potions
       if (isPotion && defaultAction === action) {
