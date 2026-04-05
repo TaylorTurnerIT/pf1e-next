@@ -101,7 +101,7 @@ export class ActionUse {
     const config = {
       // Base action
       primaryAttack: useOptions.primaryAttack,
-      damageAbilityMultiplier: useOptions.abilityMult ?? this.action._source.ability.damageMult,
+      damageAbilityMultiplier: useOptions.abilityMult ?? this.action._source.ability?.damageMult,
       skipAttacks: useOptions.skipAttacks ?? 0,
       held: useOptions.held ?? this.action.held,
       // Feats
