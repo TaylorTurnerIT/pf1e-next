@@ -260,9 +260,9 @@ export class CheckboxFilter extends BaseFilter {
     html.addEventListener("change", (event) => {
       if (event.target.type === "checkbox") {
         const checkbox = event.target;
-        const choiceKey = /filter.\w*.choice.(?<choice>.*)/.exec(checkbox.name)?.groups?.choice;
-        if (choiceKey) {
-          this.toggleChoice(choiceKey, checkbox.checked);
+        const { key } = checkbox.dataset;
+        if (key) {
+          this.toggleChoice(key, checkbox.checked);
           this.compendiumBrowser.render();
         }
       }
