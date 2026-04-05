@@ -3,6 +3,10 @@
 
   --pf1-svg-filter: invert(1);
   --pf1-svg-selected-bg: black;
+  --pf1-condition-active-bg: rgba(0, 0, 0, 0.1);
+  --pf1-condition-hover-bg: rgba(0, 0, 0, 0.05);
+  --pf1-condition-active-hover-bg: rgba(0, 0, 0, 0.15);
+  --pf1-svg-selected-filter: unset;
 
   .buffs-body {
     overflow: hidden;
@@ -24,7 +28,8 @@
     margin: 2px;
 
     border: 1px transparent;
-    border-radius: 10px;
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
 
     display: flex;
     align-items: center;
@@ -98,21 +103,21 @@
     }
 
     &:hover {
-      background-color: rgba(0, 0, 0, 0.05);
+      background-color: var(--pf1-condition-hover-bg);
     }
 
     &.active {
       font-weight: 600;
-      background-color: rgba(0, 0, 0, 0.1);
+      background-color: var(--pf1-condition-active-bg);
       text-shadow: 0 0 8px red;
 
       &:hover {
-        background-color: rgba(0, 0, 0, 0.15);
+        background-color: var(--pf1-condition-active-hover-bg);
       }
     }
 
     &.active a.checkbox > img {
-      filter: unset;
+      filter: var(--pf1-svg-selected-filter);
 
       &[src*=".svg"] {
         background: var(--pf1-svg-selected-bg);
@@ -126,8 +131,12 @@
   :scope.pf1 {
     .window-content {
       .tab.buffs {
+        --pf1-condition-active-bg: rgba(255, 255, 255, 0.1);
+        --pf1-condition-hover-bg: rgba(255, 255, 255, 0.05);
+        --pf1-condition-active-hover-bg: rgba(255, 255, 255, 0.15);
         --pf1-svg-filter: contrast(0.8);
-        --pf1-svg-selected-bg: darkslategrey;
+        --pf1-svg-selected-filter: invert(1);
+        --pf1-svg-selected-bg: black;
       }
     }
   }
