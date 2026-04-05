@@ -8,6 +8,14 @@ export class CreatureTypeFilter extends CheckboxFilter {
 
   /** @inheritDoc */
   prepareChoices() {
-    this.choices = this.constructor.getChoicesFromConfig(pf1.config.creatureTypes);
+    super.prepareChoices();
+
+    // Merge standard config choices with custom choices
+    const choices = this.choices;
+    const configChoices = this.constructor.getChoicesFromConfig(pf1.config.creatureTypes);
+    for (const choice of configChoices) {
+      choices.set(choice.key, choice);
+    }
+    this.choices = choices;
   }
 }
