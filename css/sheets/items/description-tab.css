@@ -1,4 +1,6 @@
 .pf1.item.sheet .window-content {
+  --pf1-instructions-bg: hsl(38deg 100% 50% / 20%);
+
   .tab.description {
     prose-mirror {
       flex: 1;
@@ -45,7 +47,7 @@
       }
 
       &:has(.instruction-content) {
-        background-color: hsl(38deg 100% 50% / 20%);
+        background-color: var(--pf1-instructions-bg);
       }
 
       .instruction-content {
@@ -86,6 +88,15 @@
           font-weight: bold;
         }
       }
+    }
+  }
+}
+
+@scope (.theme-dark) to (.themed) {
+  .pf1,
+  :scope.pf1 {
+    &.item.sheet .window-content {
+      --pf1-instructions-bg: var(--color-dark-2);
     }
   }
 }
