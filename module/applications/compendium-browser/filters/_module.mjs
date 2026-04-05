@@ -1,7 +1,7 @@
-export { BaseFilter } from "./base.mjs";
+export { BaseFilter } from "./base-filter.mjs";
 export { CheckboxFilter } from "./checkbox.mjs";
-export { NumberRangeFilter } from "./number-range.mjs";
-export { TextFilter } from "./text.mjs";
+export { NumberRangeFilter } from "./range-filter.mjs";
+export { TextFilter } from "./text-filter.mjs";
 export * as buff from "./buff/_module.mjs";
 export * as class from "./class/_module.mjs";
 export * as common from "./common/_module.mjs";

@@ -1,4 +1,4 @@
-import { NumberRangeFilter } from "../number-range.mjs";
+import { NumberRangeFilter } from "../range-filter.mjs";
 
 export class ItemPriceFilter extends NumberRangeFilter {
   static id = "price";

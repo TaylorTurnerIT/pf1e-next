@@ -1,5 +1,5 @@
 import { NoAutocomplete } from "@app/mixins/no-autocomplete.mjs";
-import { BaseFilter } from "./filters/base.mjs";
+import { BaseFilter } from "./filters/base-filter.mjs";
 import fuzzysort from "fuzzysort";
 
 /** @import { IndexEntry } from "./compendium-browser"; */

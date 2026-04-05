@@ -1,4 +1,4 @@
-/** @import { FilterChoice } from "./base"; */
+/** @import { FilterChoice } from "./base-filter"; */
 
 /**
  * A basic filter class containing common functionality for all filters.

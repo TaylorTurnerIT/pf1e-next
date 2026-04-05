@@ -1,7 +1,7 @@
-import * as baseFilter from "./base.mjs";
+import * as baseFilter from "./base-filter.mjs";
 
 /** @import { InputFilterConfig  } from "./text"; */
-/** @import { FilterChoice } from "./base"; */
+/** @import { FilterChoice } from "./base-filter"; */
 
 /**
  * Base class for filters that require text input.

@@ -1,4 +1,4 @@
-import { TextFilter } from "./text.mjs";
+import { TextFilter } from "./text-filter.mjs";
 
 /**
  * A filter that allows the user to input a minimum and maximum value.

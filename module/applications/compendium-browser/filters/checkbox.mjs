@@ -1,4 +1,4 @@
-import * as baseFilter from "./base.mjs";
+import { BaseFilter } from "./base-filter.mjs";
 import fuzzysort from "fuzzysort";
 
 /** @typedef {keyof typeof BOOLEAN_OPERATOR} BooleanOperator */
@@ -12,7 +12,7 @@ export const BOOLEAN_OPERATOR = /** @type {const} */ ({
   NONE: false,
 });
 
-export class CheckboxFilter extends baseFilter.BaseFilter {
+export class CheckboxFilter extends BaseFilter {
   static TEMPLATE = "systems/pf1/templates/apps/compendium-browser/checkbox-filter.hbs";
 
   /**
@@ -243,16 +243,20 @@ export class CheckboxFilter extends baseFilter.BaseFilter {
   /** @inheritDoc */
   activateListeners(html) {
     super.activateListeners(html);
+
     this._onCustomSearchFilter(null, html);
+
     html.querySelector("button.boolean")?.addEventListener("click", (event) => {
       event.preventDefault();
       if (this.booleanOperator === BOOLEAN_OPERATOR.OR) this.booleanOperator = BOOLEAN_OPERATOR.AND;
       else this.booleanOperator = BOOLEAN_OPERATOR.OR;
       this.compendiumBrowser.render();
     });
+
     html
       .querySelector("input[name=choice-query]")
       ?.addEventListener("input", (event) => this._debouncedFilterChoices(event, html));
+
     html.addEventListener("change", (event) => {
       if (event.target.type === "checkbox") {
         const checkbox = event.target;

@@ -1,4 +1,4 @@
-import { NumberRangeFilter } from "../number-range.mjs";
+import { NumberRangeFilter } from "../range-filter.mjs";
 
 export class ItemCasterLevelFilter extends NumberRangeFilter {
   static id = "cl";
