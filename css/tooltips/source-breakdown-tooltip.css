@@ -1,4 +1,4 @@
-#tooltip.pf1.source-breakdown {
+aside[role="tooltip"].pf1.source-breakdown {
   /* Undo Foundry's excessive font styling */
   --font-h4-size: var(--font-size-14);
   --font-h4: var(--font-primary);
@@ -56,6 +56,10 @@
 
   > .flavor {
     text-align: left;
+  }
+
+  > .path {
+    user-select: text;
   }
 
   > .value {

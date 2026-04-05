@@ -149,7 +149,7 @@
 }
 
 /* Tooltip */
-#tooltip.pf1.source {
+aside[role="tooltip"].pf1.source {
   p:last-child {
     margin-bottom: 0;
   }

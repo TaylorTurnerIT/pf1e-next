@@ -1,4 +1,4 @@
-#tooltip.pf1 {
+aside[role="tooltip"].pf1 {
   .weight-details {
     display: grid;
     grid-template-columns: minmax(3em, 1fr) min-content min-content;

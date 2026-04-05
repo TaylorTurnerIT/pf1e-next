@@ -1,4 +1,4 @@
-#tooltip.tour {
+aside[role="tooltip"].tour {
   ul.pf1-tour {
     display: grid;
     gap: 0.5rem;

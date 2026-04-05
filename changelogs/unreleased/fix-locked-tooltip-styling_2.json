@@ -1,0 +1,5 @@
+{
+  "message": "Copying roll variables from tooltips is now possible by locking the tooltip.",
+  "type": "Changelog",
+  "issue": "440"
+}
