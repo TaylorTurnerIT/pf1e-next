@@ -37,24 +37,11 @@ export class SensesSelector extends HandlebarsApplicationMixin(DocumentSheetV2) 
   /* -------------------------------------------- */
 
   /**
-   * Returns which keys to convert in distance or weight
+   * Keys to convert
    *
    * @internal
-   * @todo Make this a set, senses don't do different types of units
    */
-  static get convertKeys() {
-    return {
-      lv: "distance",
-      dv: "distance",
-      ts: "distance",
-      bse: "distance",
-      bs: "distance",
-      sc: "distance",
-      tr: "distance",
-      ls: "distance",
-      ths: "distance",
-    };
-  }
+  static CONVERT_KEYS = new Set(["lv", "dv", "ts", "bse", "bs", "sc", "tr", "ls", "ths"]);
 
   /* -------------------------------------------- */
 
@@ -88,10 +75,10 @@ export class SensesSelector extends HandlebarsApplicationMixin(DocumentSheetV2) 
         const actor = this.document;
 
         const senses = actor.toObject().system.traits?.senses ?? {};
-        for (const [key, type] of Object.entries(this.constructor.convertKeys)) {
-          const value = senses[key];
-          if (type === "distance" && value.value > 0) {
-            senses[key].value = pf1.utils.convertDistance(value.value)[0];
+        for (const key of this.constructor.CONVERT_KEYS) {
+          const sense = senses[key];
+          if (sense && sense.value > 0) {
+            sense.value = pf1.utils.convertDistance(sense.value)[0];
           }
         }
 
@@ -174,10 +161,10 @@ export class SensesSelector extends HandlebarsApplicationMixin(DocumentSheetV2) 
     const senses = formData.system.traits.senses;
 
     // Convert data back
-    for (const [key, type] of Object.entries(this.constructor.convertKeys)) {
-      const value = senses[key];
-      if (value.value > 0 && type === "distance") {
-        senses[key].value = pf1.utils.getStandardDistance(value.value)[0];
+    for (const key of this.constructor.CONVERT_KEYS) {
+      const sense = senses[key];
+      if (sense && sense.value > 0) {
+        senses[key].value = pf1.utils.getStandardDistance(sense.value)[0];
       }
     }
 
