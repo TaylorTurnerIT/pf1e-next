@@ -17,6 +17,8 @@ People and credits are listed in no particular order.
 - [Bugle Call](https://game-icons.net/1x1/lorc/bugle-call.html)
 - [Burning](https://game-icons.net/1x1/lorc/fire-silhouette.html)
 - [Cowering](https://game-icons.net/1x1/lorc/screaming.html)
+- [Crossed Swords](https://game-icons.net/1x1/lorc/crossed-swords.html)
+- [Daggers](https://game-icons.net/1x1/lorc/daggers.html)
 - [Dazzled](https://game-icons.net/1x1/lorc/laser-sparks.html)
 - [Divert](https://game-icons.net/1x1/lorc/divert.html)
 - [Dying](https://game-icons.net/1x1/lorc/pummeled.html)
@@ -60,6 +62,7 @@ People and credits are listed in no particular order.
 
 #### Delapouite's icons ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/))
 
+- [Archer](https://game-icons.net/1x1/delapouite/archer.html)
 - [Bull Rush](https://game-icons.net/1x1/delapouite/shield-bash.html)
 - [Coins](https://game-icons.net/1x1/delapouite/coins.html)
 - [Confused](https://game-icons.net/1x1/delapouite/misdirection.html)

@@ -25,7 +25,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     id: "action-dialog-{id}",
     classes: ["pf1", "action-dialog", "standard-form"],
     window: {
-      icon: "ra ra-crossed-swords",
+      icon: "pf-icon pf-crossed-swords",
     },
     position: {
       width: 520,

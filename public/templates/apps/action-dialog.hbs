@@ -20,7 +20,7 @@
   <div class="form-group">
     <label>{{localize "PF1.StartingAttack"}}</label>
     <div class="form-fields">
-      <i class="ra ra-daggers ra-fw" inert></i>
+      <i class="pf-icon pf-daggers" inert></i>
       <select name="skipAttacks" data-dtype="Number" {{disabled (eq attacks.length 1)}}>
         {{selectOptions attackChoices selected=draft.skipAttacks}}
       </select>
@@ -47,7 +47,7 @@
   <div class="form-group range-increment">
     <label>{{localize "PF1.RangeIncrement"}}</label>
     <div class="form-fields">
-      <i class="ra ra-archer ra-fw" inert></i>
+      <i class="pf-icon pf-archer" inert></i>
       {{formInput fields.number name="rangeIncrement" value=draft.rangeIncrement min=1 max=maxIncrement step=1}}
       <label>{{localize "PF1.Penalty"}}</label>
       <input class="attribute range-penalty" type="number" name="rangePenalty" placeholder="{{rangePenaltyPlaceholder}}"
