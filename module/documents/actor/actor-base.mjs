@@ -796,8 +796,8 @@ export class ActorBasePF extends Actor {
       case "system.attributes.maxDexBonus": {
         addMaxDex();
 
-        const result = this._getEquipmentEffects();
-        for (const entry of Object.values(result.maxDex)) {
+        const { armor, shield } = this._getEquipmentEffects().maxDex;
+        for (const entry of [armor, shield]) {
           if (Number.isFinite(entry.value)) {
             let maxDexLabel = new Intl.NumberFormat(undefined, { signDisplay: "always" }).format(entry.value);
             maxDexLabel = `${game.i18n.localize("PF1.MaxDexShort")} ${maxDexLabel}`;
