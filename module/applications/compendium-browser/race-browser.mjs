@@ -7,6 +7,7 @@ export class RaceBrowser extends CompendiumBrowser {
     filters.common.PackFilter,
     filters.race.CreatureTypeFilter,
     filters.race.CreatureSubTypeFilter,
+    filters.race.CreatureSizeFilter,
     filters.common.SourceFilter,
     filters.common.TagFilter,
   ];
