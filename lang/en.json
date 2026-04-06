@@ -2288,7 +2288,7 @@
       }
     },
 
-    "SouceInfo": {
+    "SourceInfo": {
       "Class": {
         "Base": "{class} (Base)",
         "FCB": "{class} (Favoured Class)"
