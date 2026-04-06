@@ -4983,17 +4983,18 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     const editToggle = document.createElement("button");
     editToggle.classList.add("pf1", "toggle-mode", this.isEdit ? "edit" : "play", "header-control");
     editToggle.type = "button";
+    editToggle.dataset.tooltipClass = "text-center";
+    // HACK: Actions are in spans to prevent double click minimize from Foundry
     editToggle.innerHTML = `
-      <span data-mode="play" class="mode-toggle play-mode" data-tooltip="PF1.SheetModes.PlayHint" data-tooltip-class="text-center">
+      <span data-mode="play" data-action="toggleMode" class="play-mode" data-tooltip="PF1.SheetModes.PlayHint">
         <i class="fa-solid fa-dice-d20" inert></i>
         ${game.i18n.localize("PF1.SheetModes.Play")}
       </span>
-      <span data-mode="edit" class="mode-toggle edit-mode" data-tooltip="PF1.SheetModes.EditHint" data-tooltip-class="text-center">
+      <span data-mode="edit" data-action="toggleMode" class="edit-mode" data-tooltip="PF1.SheetModes.EditHint" data-tooltip-class="text-center">
         <i class="fa-solid fa-pen-to-square" inert></i>
         ${game.i18n.localize("PF1.SheetModes.Edit")}
       </span>
     `;
-    editToggle.dataset.action = "toggleMode";
 
     this.#ELEMENTS.edit = editToggle;
 
