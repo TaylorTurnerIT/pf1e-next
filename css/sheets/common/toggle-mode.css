@@ -14,7 +14,7 @@
         }
       }
 
-      .mode-toggle {
+      span {
         pointer-events: initial;
       }
     }
