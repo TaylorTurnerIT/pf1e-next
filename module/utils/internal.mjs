@@ -80,11 +80,32 @@ export function isValidChangeTarget(data, { actor, item } = {}) {
  * @returns {Record<string, BuffTargetItem>} The resulting array of buff targets.
  */
 export function getBuffTargets(type, { actor, item } = {}) {
+  const filterFunction = (changeTarget) => {
+    const filters = changeTarget.filters;
+    // This change target has no filters, so it's always valid
+    if (!filters) return true;
+
+    // If we have an actor, and this change target has actor filters, validate
+    if (filters.actor && actor) {
+      const actorFilters = filters.actor;
+      if (actorFilters.include && !actorFilters.include.includes(actor.type)) return false;
+      if (actorFilters.exclude && actorFilters.exclude.includes(actor.type)) return false;
+    }
+
+    // If we have an item, and this change target has item filters, validate
+    if (filters.item && item) {
+      const itemFilters = filters.item;
+      if (itemFilters.include && !itemFilters.include.includes(item.type)) return false;
+      if (itemFilters.exclude && itemFilters.exclude.includes(item.type)) return false;
+    }
+  };
+
   const buffTargets = foundry.utils.deepClone(
-    {
-      buffs: pf1.config.buffTargets,
-      contextNotes: pf1.config.contextNoteTargets,
-    }[type]
+    Object.fromEntries(
+      Object.entries(type === "buffs" ? pf1.config.buffTargets : pf1.config.contextNoteTargets).filter(([_, value]) =>
+        filterFunction(value)
+      )
+    )
   );
 
   // Append individual skills to buff targets
