@@ -120,6 +120,8 @@ export class AttackModel extends ActionItemModel {
   prepareBaseData() {
     super.prepareBaseData();
 
+    this.subType ||= "misc";
+
     this.proficient ??= false;
     this.broken ??= false;
     this.held ??= "1h";
@@ -127,7 +129,7 @@ export class AttackModel extends ActionItemModel {
     this.enh ??= null;
     this.technology ??= false;
 
-    this.subType ||= "misc";
+    this.properties ??= {};
 
     // Init weapon-like type if missing
     if (this.subType === "weapon") {

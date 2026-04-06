@@ -171,6 +171,8 @@ export class WeaponModel extends PhysicalItemModel {
     this.proficient ??= false;
     this.masterwork ??= false;
     this.nonhumanoid ??= false;
+
+    this.properties ??= {};
   }
 
   // SYSTEM FUNCTION OVERRIDES
