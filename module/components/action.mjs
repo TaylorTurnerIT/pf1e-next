@@ -2467,7 +2467,9 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
           };
 
           const bonuses = [];
-          addFormulaPart(bonuses, replaceSpecificRollData(bonusToAll, _rollData));
+          if (bonusToAll?.length) {
+            addFormulaPart(bonuses, replaceSpecificRollData(bonusToAll, _rollData));
+          }
 
           attacks.push({
             bonuses,
