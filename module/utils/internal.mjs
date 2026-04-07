@@ -207,6 +207,22 @@ export function getBuffTargets(type, { actor, item } = {}) {
     buffTargets[`cmb.${key}`] = { label, category: "combatManeuver", valid: allowCMB };
   }
 
+  // Append Ability Action Targets
+  const allowAbilityAction = isValidChangeTarget(pf1.config.buffTargetCategories.abilityAction, {
+    actor,
+    item,
+  }).valid;
+  for (const [key, label] of Object.entries(pf1.config.abilities)) {
+    const actions = pf1.registry.actions.ability.getAbility(key);
+    for (const actionId in actions) {
+      buffTargets[`abilityAction.${key}.${actionId}`] = {
+        label: `${label} — ${actions[actionId].name}`,
+        category: "abilityAction",
+        valid: allowAbilityAction,
+      };
+    }
+  }
+
   return buffTargets;
 }
 

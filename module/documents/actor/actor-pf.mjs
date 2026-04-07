@@ -1425,29 +1425,6 @@ export class ActorPF extends ActorBasePF {
       notes.push({ text: `${value} ${name}` });
     }
 
-    // Gather changes
-    const dataPathCheck = `system.abilities.${abilityId}.checkMod`;
-
-    const changes = getHighestChanges(
-      this.changes.filter((c) => {
-        const cf = c.getTargets(this);
-
-        return cf.includes(dataPathCheck);
-      })
-    );
-
-    // Add changes
-    for (const c of changes) {
-      if (!c.value) continue;
-      // Hide complex change formulas in parenthesis.
-      const label = pf1.utils.formula.safeFlair(c.flavor);
-      if (typeof c.value === "string" && RollPF.parse(c.value).length > 1) {
-        parts.push(`(${c.value})[${label}]`);
-      } else {
-        parts.push(`${c.value}[${label}]`);
-      }
-    }
-
     // Add negative levels
     if (this.system.attributes.energyDrain) {
       const label = game.i18n.localize("PF1.NegativeLevels");
@@ -1461,8 +1438,9 @@ export class ActorPF extends ActorBasePF {
       parts.push(`-@attributes.woundThresholds.penalty[${label}]`);
     }
 
+    /** @type {D20RollChatOptions["properties"]} */
     const properties = [];
-    if (notes.length > 0) properties.push({ id: "generic", header: game.i18n.localize("PF1.Notes"), value: notes });
+    properties.push({ id: "generic", header: game.i18n.localize("PF1.Notes"), value: notes });
 
     const token = options.token ?? this.token;
 
@@ -1491,6 +1469,41 @@ export class ActorPF extends ActorBasePF {
       if (formData === null) return;
       rollOptions.formData = formData;
     }
+
+    // If the dialog is skipped our source of truth is the given options not the formData
+    const actionId = rollOptions.skipDialog ? options.action : rollOptions.formData?.action;
+
+    // Gather Skill Actions Context notes
+    properties.push({
+      id: "action",
+      value: await this.getContextNotesParsed(`abilityAction.${abilityId}.${actionId}`, { rollData }),
+    });
+
+    // Gather changes
+    const changes = getHighestChanges(
+      this.changes.filter((c) => {
+        const cf = c.getTargets(this);
+
+        return (
+          cf.includes(`system.abilities.${abilityId}.checkMod`) ||
+          cf.includes(`system.abilities.${abilityId}.${actionId}`)
+        );
+      })
+    );
+
+    // Add changes
+    for (const c of changes) {
+      if (!c.value) continue;
+      // Hide complex change formulas in parenthesis.
+      const label = pf1.utils.formula.safeFlair(c.flavor);
+      if (typeof c.value === "string" && RollPF.parse(c.value).length > 1) {
+        parts.push(`(${c.value})[${label}]`);
+      } else {
+        parts.push(`${c.value}[${label}]`);
+      }
+    }
+
+    rollOptions.parts = parts;
 
     const result = await pf1.dice.d20Roll(rollOptions);
     Hooks.callAll("pf1ActorRollAbility", this, result, abilityId);

@@ -243,6 +243,7 @@
     "HelpSellMultiplier": "The rate at which goods sell.<br>Default is 0.5.<br>Trade goods always sell at full price (1.0).",
 
     "AbilityActions": {
+      "Label": "Ability Actions",
       "str": {
         "breakDoor": {
           "Label": "Break door"

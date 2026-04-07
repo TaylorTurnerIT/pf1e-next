@@ -2573,7 +2573,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     });
 
     // Sort specific categories
-    const sortable = new Set(["skill", "skillAction"]);
+    const sortable = new Set(["skill", "skillAction", "abilityAction"]);
     const collator = pf1.utils.i18n.sortCollator;
     for (const category of categories) {
       if (!sortable.has(category.key)) continue;

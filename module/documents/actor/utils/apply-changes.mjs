@@ -719,6 +719,11 @@ export function getChangeFlat(actor, target, modifierType, value) {
       result.push(`system.skills.${skillId}.actions.${actionId}`);
       break;
     }
+    case "abilityAction": {
+      const [abilityId, actionId] = parts;
+      result.push(`system.abilities.${abilityId}.${actionId}`);
+      break;
+    }
   }
 
   // Call hooks to enable modules to add or adjust the result array

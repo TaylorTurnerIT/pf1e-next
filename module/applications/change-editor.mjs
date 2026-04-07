@@ -195,7 +195,7 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
     const collator = pf1.utils.i18n.sortCollator;
 
     // Sort specific categories
-    const sortable = new Set(["skill", "skillAction"]);
+    const sortable = new Set(["skill", "skillAction", "abilityAction"]);
     for (const category of categories) {
       if (!sortable.has(category.key)) continue;
       category.items.sort((a, b) => collator.compare(a.label, b.label));
