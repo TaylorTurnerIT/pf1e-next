@@ -34,6 +34,9 @@ const templatePaths = /** @type {const} */ ([
 
   "systems/pf1/templates/chat/parts/item-notes.hbs",
   "systems/pf1/templates/chat/parts/message-footer.hbs",
+
+  // Sidebar
+  "systems/pf1/templates/internal/compendium-directory.hbs",
 ]);
 
 /**

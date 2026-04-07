@@ -1,10 +1,15 @@
 .compendium-sidebar .pf1.action-buttons {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: min-content;
-  gap: 3px;
+  h4.divider {
+    margin-bottom: 0.5rem;
+  }
 
-  margin: 3px;
+  .button-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: min-content;
+    gap: 3px;
+    margin: 3px;
+  }
 
   button {
     /* Override Foundry's style */

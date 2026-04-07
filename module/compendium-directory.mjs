@@ -1,12 +1,4 @@
-const buttons = {
-  spells: { label: "PF1.BrowseSpells" },
-  items: { label: "PF1.BrowseItems" },
-  bestiary: { label: "PF1.BrowseBestiary" },
-  feats: { label: "PF1.BrowseFeats" },
-  classes: { label: "PF1.BrowseClasses" },
-  races: { label: "PF1.BrowseRaces" },
-  buffs: { label: "PF1.BrowseBuffs", wide: true },
-};
+import { renderCachedTemplate } from "@utils/handlebars/templates.mjs";
 
 /**
  * @param {PointerEvent} event - Triggering event
@@ -27,27 +19,29 @@ function onOpenCompendiumBrowser(event, target) {
  * @param {HTMLElement} html
  * @param {object} options
  */
-Hooks.on("renderCompendiumDirectory", async (app, html, context, options) => {
-  if (!options.isFirstRender) return;
-
-  const element = document.createElement("section");
-  element.classList.add("pf1", "action-buttons");
-  html.append(element);
-
-  for (const [category, info] of Object.entries(buttons)) {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.dataset.category = category;
-    button.classList.add("compendium", category);
-    button.textContent = game.i18n.localize(info.label);
-    if (info.wide) button.classList.add("colspan-2");
-    element.append(button);
-    button.dataset.action = "pf1-compendium-browser";
-  }
+Hooks.on("renderCompendiumDirectory", async (app, html) => {
+  if (html.querySelector("section.pf1.action-buttons")) return; // Avoid duplicating the buttons
 
   Object.assign(app.options.actions, {
     "pf1-compendium-browser": onOpenCompendiumBrowser,
   });
+
+  const browsers = Object.entries(pf1.applications.compendiumBrowser.CompendiumBrowser.BROWSERS).map(
+    ([key, browser]) => ({
+      id: key,
+      name: browser.typeName,
+      icon: browser.icon,
+    })
+  );
+
+  // Fill last row if button list length is odd numbered
+  if (browsers.length % 2 === 1) browsers.at(-1).wide = true;
+
+  const e = document.createElement("div");
+  e.innerHTML = renderCachedTemplate("systems/pf1/templates/internal/compendium-directory.hbs", {
+    browsers,
+  });
+  html.append(e.firstElementChild);
 });
 
 // Add compendium sidebar context options

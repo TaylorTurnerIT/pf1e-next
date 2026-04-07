@@ -19,6 +19,7 @@ export class SpellBrowser extends CompendiumBrowser {
     filters.common.SourceFilter,
     filters.common.TagFilter,
   ];
+  static icon = "pf-icon pf-scroll-unfurled";
 
   static sortOrders = {
     ...super.sortOrders,

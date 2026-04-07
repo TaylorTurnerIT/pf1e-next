@@ -1,0 +1,8 @@
+<section class="pf1 action-buttons">
+  <h4 class="divider">{{localize "PF1.CompendiumBrowser.Browse"}}</h4>
+  <div class="button-container">
+    {{#each browsers}}
+    <button type="button" data-action="pf1-compendium-browser" data-category="{{id}}" class="compendium {{id}}{{#if wide}} colspan-2{{/if}}"><i class="{{icon}}" inert></i> {{localize name}}</button>
+    {{/each}}
+  </div>
+</section>

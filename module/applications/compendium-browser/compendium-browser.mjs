@@ -35,6 +35,14 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
   static typeName;
 
   /**
+   * The icon used for this browser.
+   *
+   * @abstract
+   * @type {string}
+   */
+  static icon;
+
+  /**
    * An array of classes extending {@link BaseFilter} that should be used for this browser.
    *
    * @type {Array<typeof BaseFilter>}

@@ -1,3 +1,7 @@
+// ------------------------
+// Animation
+// ------------------------
+
 /**
  * Slide Up
  *
@@ -37,8 +41,8 @@ export function slideUp(elem, options = {}) {
 /**
  * Slide Down
  *
- * @param {HTMLElement} elem
- * @param {object} [options]
+ * @param {HTMLElement} elem - Element to animate
+ * @param {object} options - Additional options
  * @param {number} [options.duration=200] - Duration in milliseconds for the animation to last.
  * @param {boolean} [options.animate] - Indicate whether animation should be skipped or executed. Same as setting duration of zero.
  * @returns {Animation} - Resulting animation

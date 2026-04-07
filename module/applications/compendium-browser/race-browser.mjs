@@ -11,4 +11,5 @@ export class RaceBrowser extends CompendiumBrowser {
     filters.common.SourceFilter,
     filters.common.TagFilter,
   ];
+  static icon = "pf-icon pf-kenku-head";
 }

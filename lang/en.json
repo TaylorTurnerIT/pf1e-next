@@ -1448,6 +1448,7 @@
       "Total": "{count} Total Entries",
       "Results": "{count} Filtered Entries",
       "NoResults": "No results found.",
+      "Browse": "Browse",
       "PackType": {
         "world": "World Content",
         "system": "System Content",
@@ -1903,13 +1904,6 @@
     "SkillJournalHint": "Drag & drop journal or journal page here to link it.",
     "SkillModTooltip": "Skill Modifier",
 
-    "BrowseSpells": "Browse Spells",
-    "BrowseItems": "Browse Items",
-    "BrowseBestiary": "Browse Bestiary",
-    "BrowseFeats": "Browse Features",
-    "BrowseClasses": "Browse Classes",
-    "BrowseRaces": "Browse Races",
-    "BrowseBuffs": "Browse Buffs",
     "Language": {
       "aboleth": "Aboleth",
       "abyssal": "Abyssal",

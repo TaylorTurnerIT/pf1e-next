@@ -20,6 +20,7 @@ export class ItemBrowser extends CompendiumBrowser {
     filters.common.SourceFilter,
     filters.common.TagFilter,
   ];
+  static icon = "pf-icon pf-battle-gear";
 
   static sortOrders = {
     ...super.sortOrders,
