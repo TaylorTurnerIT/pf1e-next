@@ -1,165 +1,121 @@
 import fs from "node:fs";
-import git from "simple-git";
+import { simpleGit } from "simple-git";
 import path from "node:path/posix";
+import process from "node:process";
+import yargs from "yargs";
+import * as inquirer from "@inquirer/prompts";
+
+const SOURCE_DIR = "changelogs/unreleased/";
+const OUTPUT_FILE = "CHANGELOG.md";
+const ISSUE_TEMPLATE =
+  "[{NUMBER}](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/{NUMBER})";
+
+const LOG_TYPES = {
+  "Bug Fixes": { description: "Corrects a detrimental issue." },
+  Changelog: { description: "New or improved feature." },
+  Compendium: { description: "Compendium additions, improvements and removals." },
+  Localization: { description: "Significant localization change." },
+  API: { description: "New not user visible API feature or breaking change." },
+};
 
 async function importJSON(path) {
-  const json = await import(path, { with: { type: "json" } });
+  const json = await import("../" + path, { with: { type: "json" } });
   return structuredClone(json.default);
 }
 
-/*
- * The following code was written for the changelogify package and modified to this project's needs.
- * The licensing terms of changelogify apply:
- * Copyright (c) 2020, Wanadev <http://www.wanadev.fr/>
- * All rights reserved.
- *
- * Redistribution and use in source and binary forms, with or without
- * modification, are permitted provided that the following conditions are met:
- *     * Redistributions of source code must retain the above copyright
- *       notice, this list of conditions and the following disclaimer.
- *     * Redistributions in binary form must reproduce the above copyright
- *       notice, this list of conditions and the following disclaimer in the
- *       documentation and/or other materials provided with the distribution.
- *     * Neither the name of Wanadev nor the
- *       names of its contributors may be used to endorse or promote products
- *       derived from this software without specific prior written permission.
- *
- * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
- * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
- * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
- * DISCLAIMED. IN NO EVENT SHALL WANADEV BE LIABLE FOR ANY
- * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
- * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
- * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
- * ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
- * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
- * SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
- */
+async function getGitData() {
+  const git = simpleGit();
+  const branches = await git.branchLocal();
+  const branch = branches.current;
 
-/**
- * @typedef {object} ChangelogData
- * @property {Record<"changelogsDir"|"unreleasedChangelogsDir"|"changelog"|"defaultConfig", string>} paths - Various paths
- * @property {string} gitBranch - Current branch
- * @property {number|undefined} branchNumber - Current branch/issue number
- * @property {string} version - System version as per manifest
- * @property {object} config - Changelogify config
- * @property {string} currentDate - Current date
- */
-
-/**
- * Returns common data used for changelog operations.
- *
- * @returns {Promise<ChangelogData>} Changelog data
- */
-async function getChangelogData() {
-  const changelogsDir = "changelogs";
-  const unreleasedChangelogsDir = path.join(changelogsDir, "unreleased");
-  const paths = {
-    changelogsDir,
-    unreleasedChangelogsDir,
-    changelog: "CHANGELOG.md",
-    defaultConfig: "changelogs/config.json",
-  };
-
-  const gitBranch = await git().silent(true).raw(["symbolic-ref", "--short", "HEAD"]);
-  const branchNumberRaw = gitBranch.match(/(\d)+/);
-  const branchNumber = branchNumberRaw && Number(branchNumberRaw[0]) ? branchNumberRaw[0] : undefined;
-  const { version } = await importJSON("public/system.json");
-
-  const config = await importJSON(paths.defaultConfig);
-
-  const today = new Date();
-  const currentDate = `${today.getFullYear()}-${today.getMonth() + 1}-${today.getDate()}`;
-
-  return {
-    paths,
-    gitBranch,
-    branchNumber,
-    version,
-    config,
-    currentDate,
-  };
+  return { branch };
 }
 
 /**
  * Compiles individual changelog entries into a version's overall changelog.
  *
  * @param {string} newVersion - The version used as header for this changelog
+ * @param {boolean} release - Is this a release? If yes, clear unreleased entries. For testing purposes.
  */
-export async function releaseLog(newVersion) {
+export async function releaseLog(newVersion, release = true) {
   try {
-    const { paths, version, currentDate, config } = await getChangelogData();
-    const date = currentDate;
-    const releaseVersion = newVersion ?? version;
+    const today = new Date();
+    const date = `${today.getFullYear()}-${today.getMonth() + 1}-${today.getDate()}`;
+
+    if (!newVersion) {
+      const { version } = await importJSON("public/system.json");
+      newVersion = version; // FIXME: This is suspicious
+    }
 
     let beginningText;
     let endText = "";
     let changelog;
 
-    if (fs.existsSync(paths.changelog)) {
-      changelog = fs.readFileSync(paths.changelog);
+    if (fs.existsSync(OUTPUT_FILE)) {
+      changelog = fs.readFileSync(OUTPUT_FILE);
       const match = changelog.toString().match(/((.|\s)+?){1}((## (.|\s)+))/);
       beginningText = match[1];
       endText = match[3];
     }
 
-    const hasUnreleasedDir = fs.existsSync(paths.unreleasedChangelogsDir);
-    const changelogFiles = hasUnreleasedDir ? fs.readdirSync(paths.unreleasedChangelogsDir) : [];
+    const changelogFiles = fs.readdirSync(SOURCE_DIR);
 
     const changelogs = [],
       formatErrors = [];
 
     for (const file of changelogFiles) {
-      const content = await importJSON(path.join(paths.unreleasedChangelogsDir, file));
-      const error = checkJsonFormat(content, config.types);
-      if (error === "") changelogs.push(content);
-      else formatErrors.push(`${file}: ${error}`);
+      const content = await importJSON(path.join(SOURCE_DIR, file));
+      try {
+        validateLogFormat(content);
+        changelogs.push(content);
+      } catch (err) {
+        formatErrors.push(`${file}: ${err.message}`);
+      }
     }
 
     if (formatErrors.length > 0) {
       const errors = formatErrors.join("\n - ");
-      throw new Error(`Wrong changelog files format\nIn ${paths.unreleasedChangelogsDir}${errors}`);
+      throw new Error(`Wrong changelog entry format\nIn ${SOURCE_DIR}${errors}`);
     }
 
     const entries = {};
     for (const { message, type, issue, branch } of changelogs) {
-      const issueNumber = issue ?? branch; // retrocompatibility
       entries[type] ??= [];
-      entries[type].push({ message, issueNumber });
+      entries[type].push({ message, issueNumber: issue });
     }
 
     const parsedText = [];
 
-    for (const type of config.types) {
-      if (!entries[type]) continue;
+    for (const logType of Object.keys(LOG_TYPES)) {
+      if (!entries[logType]) continue;
 
-      parsedText.push(`\n### ${type}\n`);
-      for (const { message, issueNumber } of entries[type]) {
-        if (issueNumber === "" || issueNumber === undefined || !config.gitIssueTemplate) {
-          parsedText.push(`- ${message}`);
-        } else {
+      parsedText.push(`\n### ${logType}\n`);
+      for (const { message, issueNumber } of entries[logType]) {
+        if (issueNumber?.length) {
           const link = issueNumber
             .split(",")
-            .filter((n) => !!n)
-            .map((number) => config.gitIssueTemplate.replaceAll("NUMBER", number.trim()))
+            .filter((n) => n?.length)
+            .map((number) => ISSUE_TEMPLATE.replaceAll("{NUMBER}", number.trim()))
             .join(", ");
           parsedText.push(`- ${message} (${link})`);
+        } else {
+          parsedText.push(`- ${message}`);
         }
       }
     }
 
     const formattedText = parsedText.join("\n");
 
-    const formattedChangelogs = `## ${releaseVersion} - ${date}\n${formattedText}\n`;
+    const formattedChangelogs = `## ${newVersion} - ${date}\n${formattedText}\n`;
 
     const text = `${beginningText}${formattedChangelogs}${endText}`;
 
-    fs.writeFileSync(paths.changelog, text);
-    console.info(`${formattedChangelogs}\nappended in CHANGELOG.md`);
+    fs.writeFileSync(OUTPUT_FILE, text);
+    console.info(`${formattedChangelogs}\nAdded in ${OUTPUT_FILE}`);
 
     // delete JSON changelog files
     for (const file of changelogFiles) {
-      const filepath = path.join(paths.unreleasedChangelogsDir, file);
+      const filepath = path.join(SOURCE_DIR, file);
       fs.accessSync(filepath);
       fs.unlinkSync(filepath);
     }
@@ -170,10 +126,132 @@ export async function releaseLog(newVersion) {
   }
 }
 
-const checkJsonFormat = (content, types) => {
-  if (!content.message && !content.type) return 'missing "message" and "type" keys';
-  if (!content.message) return 'missing "message" key';
-  if (!content.type) return 'missing "type" key';
-  if (!types.includes(content.type)) return "unknown type";
-  return "";
+const validateLogFormat = (content, types) => {
+  if (!content.message && !content.type) throw new Error('missing "message" and "type" keys');
+  if (!content.message) throw new Error('missing "message" key');
+  if (!content.type) throw new Error('missing "type" key');
+  if (!(content.type in LOG_TYPES)) throw new Error("unknown type");
 };
+
+function checkEntryExists(name) {
+  const vfn = name + ".json";
+  return fs.existsSync(path.join(SOURCE_DIR, vfn));
+}
+
+function initLogs() {
+  fs.mkdirSync("changelogs/unreleased", { recursive: true });
+}
+
+async function addEntry() {
+  initLogs(); // Init here, too, just because
+
+  const { branch } = await getGitData();
+
+  // Get filename
+  let defaultName = branch;
+  let n = 1;
+  while (checkEntryExists(defaultName)) defaultName = `${branch}_${n++}`;
+
+  const fileName = await inquirer.input({
+    message: "Log file:",
+    default: defaultName,
+    prefill: "editable",
+    validate: (value) => {
+      if (!(value?.length > 6)) return "Name too short!";
+      if (!/^[a-z0-9_-]+$/i.test(value)) return "Invalid characters!";
+      if (checkEntryExists(value)) return "Already exists!";
+      return true;
+    },
+  });
+
+  const type = await inquirer.select({
+    message: "Type:",
+    choices: Object.entries(LOG_TYPES).map(([k, v]) => ({ ...v, name: k, value: k })),
+  });
+
+  const message = await inquirer.input({
+    message: "Message:",
+    required: true,
+    validate: (value) => {
+      if (value.length < 10) return "Too short!";
+      if (/[<>]/.test(value)) return "No HTML allowed!";
+      if ((/"/g.exec(value) ?? [])?.length % 2 !== 0) return "Unclosed quotes!";
+      if ((/`/g.exec(value) ?? [])?.length % 2 !== 0) return "Unclosed code blocks!";
+      if (/[[\]]/.test(value)) return "No square brackets allowed!";
+      if (/\s\s/.test(value)) return "Excess spacing!";
+      return true;
+    },
+  });
+
+  // Get linked issues.
+  const issue = /\d+/.exec(branch)?.[0];
+  const issueNumbers = await inquirer.input({
+    message: "Issue number(s):",
+    default: issue,
+    validate: (value) => {
+      if (value?.length === 0) return true;
+      if (
+        !value
+          .split(",")
+          .map((n) => Number(n.trim()))
+          .every((n) => Number.isFinite(n) && n > 0)
+      ) {
+        return "Issue numbers must be valid positive numbers.";
+      }
+      const nums = value.split(",").map((n) => Number(n.trim()));
+      if (new Set(nums).size !== nums.length) return "Duplicate issue numbers not allowed!";
+      if (!/^[\d,\s]+$/.test(value)) return "Invalid format, expected: 123,345";
+      return true;
+    },
+  });
+
+  const logEntry = {
+    issue: issueNumbers
+      .split(",")
+      .map((n) => Number(n.trim()))
+      .sort()
+      .join(","),
+    type,
+    message: message.trim(),
+  };
+
+  fs.writeFileSync(path.join(SOURCE_DIR, fileName + ".json"), JSON.stringify(logEntry, null, 2));
+  console.log(`\nWrote ${fileName}.json`);
+}
+
+if (import.meta.main) {
+  yargs(process.argv.slice(2))
+    .demandCommand(1, 1, "You must specify a valid command")
+    .strict()
+    .command({
+      command: "init",
+      describe: `Initialize changelog structure`,
+      handler: async (argv) => {
+        await initLogs();
+      },
+    })
+    .command({
+      command: "add",
+      describe: "Add changelog entry.",
+      handler: async (argv) => {
+        try {
+          await addEntry();
+        } catch (error) {
+          if (error.name === "ExitPromptError") {
+            console.log("Cancelled!");
+          } else {
+            throw error;
+          }
+        }
+      },
+    })
+    .command({
+      command: "test",
+      describe: "Test compile changelogs.",
+      handler: async () => {
+        releaseLog("test", false);
+      },
+    })
+    .help()
+    .parse();
+}

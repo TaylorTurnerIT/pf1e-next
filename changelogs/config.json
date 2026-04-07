@@ -1,9 +1,0 @@
-{
-  "types": ["Bug Fixes", "Changelog", "Compendium", "Localization", "API"],
-  "gitIssueTemplate": "[NUMBER](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/NUMBER)",
-  "autoCommitAdd": false,
-  "changelogMessageAdd": "Add changelog entry for #NUMBER",
-  "autoCommitRelease": false,
-  "changelogMessageRelease": "changelog",
-  "defaultCommand": "add"
-}
