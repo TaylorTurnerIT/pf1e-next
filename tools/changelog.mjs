@@ -147,10 +147,14 @@ async function addEntry() {
 
   const { branch } = await getGitData();
 
-  // Get filename
-  let defaultName = branch;
   let n = 1;
-  while (checkEntryExists(defaultName)) defaultName = `${branch}_${n++}`;
+  function getName() {
+    return `${branch}_${n++}`;
+  }
+
+  // Get filename
+  let defaultName = getName();
+  while (checkEntryExists(defaultName)) defaultName = getName();
 
   const fileName = await inquirer.input({
     message: "Log file:",
@@ -175,8 +179,8 @@ async function addEntry() {
     validate: (value) => {
       if (value.length < 10) return "Too short!";
       if (/[<>]/.test(value)) return "No HTML allowed!";
-      if ((/"/g.exec(value) ?? [])?.length % 2 !== 0) return "Unclosed quotes!";
-      if ((/`/g.exec(value) ?? [])?.length % 2 !== 0) return "Unclosed code blocks!";
+      if ((value.split('"').length - 1) % 2 !== 0) return "Unclosed quotes!";
+      if ((value.split("`").length - 1) % 2 !== 0) return "Unclosed code blocks!";
       if (/[[\]]/.test(value)) return "No square brackets allowed!";
       if (/\s\s/.test(value)) return "Excess spacing!";
       return true;
@@ -205,18 +209,27 @@ async function addEntry() {
     },
   });
 
+  const breaking = await inquirer.confirm({ message: "Is this breaking change?", default: false });
+
+  function formatMessage(msg) {
+    msg = msg.trim();
+    if (breaking) msg = `⚠️ ${msg}`;
+    return msg;
+  }
+
   const logEntry = {
     issue: issueNumbers
       .split(",")
+      .filter((n) => n.length)
       .map((n) => Number(n.trim()))
       .sort()
       .join(","),
     type,
-    message: message.trim(),
+    message: formatMessage(message),
   };
 
   fs.writeFileSync(path.join(SOURCE_DIR, fileName + ".json"), JSON.stringify(logEntry, null, 2));
-  console.log(`\nWrote ${fileName}.json`);
+  console.log(`💾 Wrote ${fileName}.json`);
 }
 
 if (import.meta.main) {
