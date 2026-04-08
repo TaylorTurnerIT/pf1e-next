@@ -14,12 +14,38 @@
 
   &.warning {
     flex: 0;
-    background-color: var(--pf1-warning-bg);
-    border: 1px solid var(--pf1-warning-border);
+    background-color: var(--color-level-warning-bg);
+    border: 1px solid var(--color-level-warning);
 
     color: var(--color-text-primary);
 
-    border-radius: 2px;
+    border-radius: 0.3rem;
     padding: 0.2em 0.5em;
+  }
+}
+
+@scope (.theme-light) to (.themed) {
+  .pf1,
+  :scope.pf1 {
+    &.sheet.actor {
+      :where(.window-content) {
+        .charactermancer.warning {
+          border-color: #311;
+        }
+      }
+    }
+  }
+}
+
+@scope (.theme-dark) to (.themed) {
+  .pf1,
+  :scope.pf1 {
+    &.sheet.actor {
+      :where(.window-content) {
+        .charactermancer.warning {
+          color: #ffe;
+        }
+      }
+    }
   }
 }
