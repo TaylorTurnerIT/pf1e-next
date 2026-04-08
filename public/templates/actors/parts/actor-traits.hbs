@@ -35,41 +35,43 @@
   </div>
 </div>
 
-<div class="traits striped-rows flexcol">
-  <div class="trait senses{{#unless labels.anySenses}} inactive{{/unless}}" data-tooltip-extended="senses">
+<ul class="traits striped-rows">
+  <li class="trait senses{{#unless labels.anySenses}} inactive{{/unless}}" data-tooltip-extended="senses">
     <label>{{localize "PF1.Senses"}}</label>
     <div class="trait-fields">
       <ul class="traits-list tag-list">
         {{#each labels.senses}}
         <li class="tag tag-id-{{cssId}}">{{label}}</li>
+        {{else}}
+        <span class="placeholder">{{localize "PF1.NonApplicable"}}</span>
         {{/each}}
       </ul>
-      <a class="senses-selector" data-action="editSenses"><i class="fa-solid fa-edit fa-fw" inert></i></a>
     </div>
-  </div>
+    <a class="trait-control senses-selector" data-action="editSenses"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+  </li>
 
-  <div class="trait aura {{#unless system.traits.aura.custom}}inactive{{/unless}}" data-tooltip-extended="aura">
+  <li class="trait aura {{#unless system.traits.aura.custom}}inactive{{/unless}}" data-tooltip-extended="aura">
     <label>{{localize "PF1.Aura.Plural"}}</label>
     <div class="trait-fields">
       <input type="text" name="system.traits.aura.custom" value="{{system.traits.aura.custom}}" placeholder="{{localize "PF1.None"}}">
     </div>
-  </div>
+  </li>
 
-  <div class="trait regeneration {{#unless system.traits.regen}}inactive{{/unless}}" data-tooltip-extended="regen">
+  <li class="trait regeneration {{#unless system.traits.regen}}inactive{{/unless}}" data-tooltip-extended="regen">
     <label>{{localize "PF1.Regeneration"}}</label>
     <div class="trait-fields">
       <input type="text" name="system.traits.regen" value="{{system.traits.regen}}" placeholder="{{localize "PF1.None"}}">
     </div>
-  </div>
+  </li>
 
-  <div class="trait fast-healing {{#unless system.traits.fastHealing}}inactive{{/unless}}" data-tooltip-extended="fastHeal">
+  <li class="trait fast-healing {{#unless system.traits.fastHealing}}inactive{{/unless}}" data-tooltip-extended="fastHeal">
     <label>{{localize "PF1.FastHealing"}}</label>
     <div class="trait-fields">
       <input type="text" name="system.traits.fastHealing" value="{{system.traits.fastHealing}}" placeholder="{{localize "PF1.None"}}">
     </div>
-  </div>
+  </li>
 
-  <div class="trait energy-resistance {{#unless system.traits.eres}}inactive{{/unless}}" data-tooltip-extended="energyResistance">
+  <li class="trait energy-resistance {{#unless system.traits.eres}}inactive{{/unless}}" data-tooltip-extended="energyResistance">
     <label>{{localize "PF1.EnRes"}}</label>
     <div class="trait-fields">
       <ul class="traits-list tooltip tag-list">
@@ -77,11 +79,11 @@
         <li class="tag tag-id-{{@key}}">{{this}}</li>
       {{/each}}
       </ul>
-      <a class="resistance-selector" data-action="editResistances" data-for="system.traits.eres" data-title="PF1.EnRes" data-options="eres"><i class="fa-solid fa-edit fa-fw" inert></i></a>
     </div>
-  </div>
+    <a class="trait-control resistance-selector" data-action="editResistances" data-for="system.traits.eres" data-title="PF1.EnRes" data-options="eres"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+  </li>
 
-  <div class="trait damage-reduction {{#unless system.traits.dr}}inactive{{/unless}}" data-tooltip-extended="damageReduction">
+  <li class="trait damage-reduction {{#unless system.traits.dr}}inactive{{/unless}}" data-tooltip-extended="damageReduction">
     <label>{{localize "PF1.DamRed"}}</label>
     <div class="trait-fields">
       <ul class="traits-list tooltip tag-list">
@@ -89,11 +91,11 @@
           <li class="tag tag-id-{{@key}}">{{this}}</li>
         {{/each}}
       </ul>
-      <a class="resistance-selector" data-action="editResistances" data-for="system.traits.dr" data-title="PF1.DamRed" data-options="dr"><i class="fa-solid fa-edit fa-fw" inert></i></a>
     </div>
-  </div>
+    <a class="trait-control resistance-selector" data-action="editResistances" data-for="system.traits.dr" data-title="PF1.DamRed" data-options="dr"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+  </li>
 
-  <div class="trait damage-immunity {{traits.di.cssClass}}" data-tooltip-extended="damageImmunity">
+  <li class="trait damage-immunity {{traits.di.cssClass}}" data-tooltip-extended="damageImmunity">
     <label>{{localize "PF1.DamImm"}}</label>
     <div class="trait-fields">
       <ul class="traits-list tag-list">
@@ -101,18 +103,18 @@
         <li class="tag tag-id-{{cssId}}">{{label}}</li>
       {{/each}}
       </ul>
-      <a class="trait-selector" data-action="editTraits" data-for="system.traits.di" data-title="PF1.DamImm" data-options="damageTypes" data-resist="true"><i class="fa-solid fa-edit fa-fw" inert></i></a>
     </div>
-  </div>
+    <a class="trait-control trait-selector" data-action="editTraits" data-for="system.traits.di" data-title="PF1.DamImm" data-options="damageTypes" data-resist="true"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+  </li>
 
-  <div class="trait hardness {{#unless system.traits.hardness}}inactive{{/unless}}" data-tooltip-extended="hardness">
+  <li class="trait hardness {{#unless system.traits.hardness}}inactive{{/unless}}" data-tooltip-extended="hardness">
     <label>{{localize "PF1.Hardness"}}</label>
     <div class="trait-fields">
       <input type="number" name="system.traits.hardness" value="{{system.traits.hardness}}" placeholder="{{localize "PF1.None"}}" min="0" step="1">
     </div>
-  </div>
+  </li>
 
-  <div class="trait damage-vulnerability {{traits.dv.cssClass}}" data-tooltip-extended="damageVulnerability">
+  <li class="trait damage-vulnerability {{traits.dv.cssClass}}" data-tooltip-extended="damageVulnerability">
     <label>{{localize "PF1.DamVuln"}}</label>
     <div class="trait-fields">
       <ul class="traits-list tag-list">
@@ -120,18 +122,18 @@
         <li class="tag tag-id-{{cssId}}">{{label}}</li>
       {{/each}}
       </ul>
-      <a class="trait-selector" data-action="editTraits" data-for="system.traits.dv" data-title="PF1.DamVuln" data-options="damageTypes"><i class="fa-solid fa-edit fa-fw" inert></i></a>
     </div>
-  </div>
+    <a class="trait-control trait-selector" data-action="editTraits" data-for="system.traits.dv" data-title="PF1.DamVuln" data-options="damageTypes"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+  </li>
 
-  <div class="trait condition-resistance {{#unless system.traits.cres}}inactive{{/unless}}" data-tooltip-extended="conditionResistance">
+  <li class="trait condition-resistance {{#unless system.traits.cres}}inactive{{/unless}}" data-tooltip-extended="conditionResistance">
     <label>{{localize "PF1.ConRes"}}</label>
     <div class="trait-fields">
       <input type="text" name="system.traits.cres" value="{{system.traits.cres}}" placeholder="{{localize "PF1.None"}}">
     </div>
-  </div>
+  </li>
 
-  <div class="trait condition-immunity {{traits.ci.cssClass}}" data-tooltip-extended="conditionImmunity">
+  <li class="trait condition-immunity {{traits.ci.cssClass}}" data-tooltip-extended="conditionImmunity">
     <label>{{localize "PF1.ConImm"}}</label>
     <div class="trait-fields">
       <ul class="traits-list tag-list">
@@ -139,11 +141,11 @@
         <li class="tag tag-id-{{cssId}}">{{label}}</li>
       {{/each}}
       </ul>
-      <a class="trait-selector" data-action="editTraits" data-for="system.traits.ci" data-title="PF1.ConImm" data-options="conditionTypes"><i class="fa-solid fa-edit fa-fw" inert></i></a>
     </div>
-  </div>
+    <a class="trait-control trait-selector" data-action="editTraits" data-for="system.traits.ci" data-title="PF1.ConImm" data-options="conditionTypes"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+  </li>
 
-  <div class="trait language {{traits.languages.cssClass}}" data-tooltip-extended="proficiency.language">
+  <li class="trait language {{traits.languages.cssClass}}" data-tooltip-extended="proficiency.language">
     <label>{{localize "PF1.Languages"}}</label>
     <div class="trait-fields">
       <ul class="traits-list tag-list">
@@ -151,12 +153,12 @@
         <li class="tag tag-id-{{cssId}}">{{label}}</li>
       {{/each}}
       </ul>
-      <a class="trait-selector" data-action="editTraits" data-for="system.traits.languages" data-title="PF1.Languages" data-options="languages"><i class="fa-solid fa-edit fa-fw" inert></i></a>
     </div>
-  </div>
+    <a class="trait-control trait-selector" data-action="editTraits" data-for="system.traits.languages" data-title="PF1.Languages" data-options="languages"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+  </li>
 
   {{#if hasProficiencies}}
-    <div class="trait weapon-proficiency {{traits.weaponProf.cssClass}}" data-tooltip-extended="proficiency.weapon">
+    <li class="trait weapon-proficiency {{traits.weaponProf.cssClass}}" data-tooltip-extended="proficiency.weapon">
       <label>{{localize "PF1.Proficiency.Weapon.LabelPlural"}}</label>
       <div class="trait-fields">
         <ul class="traits-list tag-list">
@@ -164,11 +166,11 @@
           <li class="tag tag-id-{{cssId}}">{{label}}</li>
         {{/each}}
         </ul>
-        <a class="trait-selector" data-action="editTraits" data-for="system.traits.weaponProf" data-title="PF1.Proficiency.Weapon.LabelPlural" data-options="weaponProficiencies"><i class="fa-solid fa-edit fa-fw" inert></i></a>
       </div>
-    </div>
+      <a class="trait-control trait-selector" data-action="editTraits" data-for="system.traits.weaponProf" data-title="PF1.Proficiency.Weapon.LabelPlural" data-options="weaponProficiencies"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+    </li>
 
-    <div class="trait armor-proficiency {{traits.armorProf.cssClass}}" data-tooltip-extended="proficiency.armor">
+    <li class="trait armor-proficiency {{traits.armorProf.cssClass}}" data-tooltip-extended="proficiency.armor">
       <label>{{localize "PF1.Proficiency.Armor.LabelPlural"}}</label>
       <div class="trait-fields">
         <ul class="traits-list tag-list">
@@ -176,12 +178,12 @@
           <li class="tag tag-id-{{cssId}}">{{label}}</li>
         {{/each}}
         </ul>
-        <a class="trait-selector" data-action="editTraits" data-for="system.traits.armorProf" data-title="PF1.Proficiency.Armor.LabelPlural" data-options="armorProficiencies"><i class="fa-solid fa-edit fa-fw" inert></i></a>
       </div>
-    </div>
+      <a class="trait-control trait-selector" data-action="editTraits" data-for="system.traits.armorProf" data-title="PF1.Proficiency.Armor.LabelPlural" data-options="armorProficiencies"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+    </li>
   {{/if}}
 
-  <div class="trait quadruped{{#if (eq source.attributes.quadruped null)}} inactive{{/if}}" data-tooltip-extended="quadruped">
+  <li class="trait quadruped{{#if (eq source.attributes.quadruped null)}} inactive{{/if}}" data-tooltip-extended="quadruped">
     <label>{{localize "PF1.Quadruped"}}</label>
     <div class="trait-fields">
       <label class="checkbox">
@@ -190,13 +192,13 @@
           {{checked system.attributes.quadruped}}>
       </label>
     </div>
-  </div>
+  </li>
 
-  <div class="trait negative-levels{{#unless system.attributes.energyDrain}} inactive{{/unless}}" data-tooltip-extended="negativeLevels">
+  <li class="trait negative-levels{{#unless system.attributes.energyDrain}} inactive{{/unless}}" data-tooltip-extended="negativeLevels">
     <label>{{localize "PF1.NegativeLevels"}}</label>
     <div class="trait-fields">
       <input class="select-on-click" type="number" name="system.attributes.energyDrain" min="0" step="1"
         value="{{source.attributes.energyDrain}}" placeholder="0">
     </div>
-  </div>
-</div>
+  </li>
+</ul>

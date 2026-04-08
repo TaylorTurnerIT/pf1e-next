@@ -1,0 +1,74 @@
+.pf1.sheet.actor :where(.window-content) {
+  .tab.attributes .traits {
+    display: grid;
+    grid-template-columns: min-content 3fr 1.5rem;
+
+    list-style: none;
+    margin: 0 5px;
+    padding: 0;
+
+    overflow: hidden auto;
+
+    li.trait {
+      display: grid;
+      grid-template-columns: subgrid;
+      grid-column: 1 / -1;
+
+      gap: 0.3rem;
+
+      align-items: center;
+
+      line-height: 1.5;
+
+      label {
+        font-weight: bold;
+        text-align: right;
+
+        white-space: nowrap;
+      }
+    }
+    .trait-fields {
+      text-align: right;
+      justify-items: end;
+    }
+
+    .trait-control {
+      color: var(--pf1-control-color);
+      font-size: var(--font-size-14);
+    }
+
+    .traits-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      text-align: right;
+      justify-content: end;
+      align-items: center;
+    }
+
+    /* Align with <input> fields */
+    .traits-list,
+    .trait-fields .placeholder,
+    .trait-fields label.checkbox {
+      margin-right: 0.3rem;
+    }
+
+    input[type="checkbox"] {
+      font-weight: normal;
+    }
+
+    input {
+      &[type="text"],
+      &[type="number"] {
+        text-align: right;
+
+        border: unset;
+        background: unset;
+      }
+    }
+
+    .inactive {
+      color: var(--pf1-tan);
+    }
+  }
+}
