@@ -1,5 +1,7 @@
 /**
  * Resource interface.
+ *
+ * @internal
  */
 export class Resource {
   /** @type {string} */

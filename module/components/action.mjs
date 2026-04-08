@@ -682,7 +682,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    * @category Document
    * @internal
    */
-  prepareDependentData() {
+  _prepareDependentData() {
     const rollData = this.getRollData();
 
     // Prepare max personal charges

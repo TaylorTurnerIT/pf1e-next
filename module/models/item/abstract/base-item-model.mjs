@@ -720,8 +720,10 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
   }
 
   prepareDerivedData() {
+    // Trigger finalization if this is not on actor
     if (!this.parent?.actor) {
-      this.prepareDependentData();
+      this._prepareDependentData();
+      this._finalizeData();
     }
   }
 
@@ -732,9 +734,19 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
    *
    * @abstract
    */
-  prepareDependentData() {
+  _prepareDependentData() {
     this._updateChargeLinking();
   }
+
+  /**
+   * Finalize data after actor and other items are ready.
+   *
+   * Called at end of Item#prepareDerivedData() which is after TypeDataModel#prepareDerivedData()
+   *
+   * @internal
+   * @abstract
+   */
+  _finalizeData() {}
 
   /**
    * Update Charge Linking

@@ -134,8 +134,8 @@ export class ImplantModel extends PhysicalItemModel {
   // SYSTEM FUNCTION OVERRIDES
 
   /** @inheritDoc */
-  prepareWeight() {
-    super.prepareWeight();
+  _prepareWeight() {
+    super._prepareWeight();
 
     // Implanted items weigh nothing
     if (this.implanted) {

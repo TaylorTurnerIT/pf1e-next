@@ -342,11 +342,6 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
   }
 
   /**
-   * Data dependent on other items and actor
-   */
-  prepareDependentData() {}
-
-  /**
    * @internal
    * @param {pf1.components.ItemChange[]} changes
    * @param rollData

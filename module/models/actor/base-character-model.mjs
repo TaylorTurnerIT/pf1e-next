@@ -1429,7 +1429,7 @@ export class BaseCharacterModel extends BaseActorModel {
   }
 
   /** ̣{@inheritDoc pf1.documents.actor.ActorBasePF} */
-  refreshDerivedData() {
+  _refreshDerivedData() {
     // Reset maximum dexterity bonus
     this.attributes.maxDexBonus = null;
     this.abilities.dex.maxBonus = this.abilities.dex.mod;
@@ -2347,7 +2347,7 @@ export class BaseCharacterModel extends BaseActorModel {
   }
 
   /** @inheritDoc */
-  preparePostChanges() {
+  _preparePostChanges() {
     /** @type {ActorPF["changeFlags"]} */
     const chFlags = this.parent.changeFlags;
 
@@ -2501,7 +2501,7 @@ export class BaseCharacterModel extends BaseActorModel {
   }
 
   /** @inheritDoc */
-  prepareDependentData() {
+  _prepareDependentData() {
     this._setSkillFlags();
 
     // Update total level and mythic tier
@@ -2556,7 +2556,7 @@ export class BaseCharacterModel extends BaseActorModel {
   /**
    * Called at end of {@link ActorPF.prepareDerivedData()}
    */
-  finalize() {
+  _finalizeData() {
     this._prepareOverlandSpeeds();
 
     // Spellbooks depend on everything else being done

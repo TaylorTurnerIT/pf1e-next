@@ -612,13 +612,41 @@ export class ItemBasePF extends Item {
   }
 
   /**
+   * @override
+   * @hidden
+   */
+  prepareData() {
+    super.prepareData();
+
+    // Prepare dependent data only if there's no actor or actor initialization has happened.
+    // These are normally called by the actor data prep
+    if (!this.actor || this.actor._embeddedPrepared !== false) {
+      this._prepareDependentData();
+      this._finalizeData();
+    }
+  }
+
+  /**
    * Prepare data dependent on other items
+   *
+   * This should be run in Item.prepareDerivedData() if no actor is present,
+   * or in actor's prepareDerivedData after document preparation is done.
    *
    * @internal
    * @param {boolean} final
    */
-  _prepareDependentData(final = false) {
-    this.system.prepareDependentData?.(final);
+  _prepareDependentData() {
+    this.system._prepareDependentData();
+
+    // Update maximum uses
+    this._updateMaxUses();
+
+    // Prepare DR/ER entries
+    this._updateProtectionsAndWeaknesses();
+  }
+
+  _finalizeData() {
+    this.system._finalizeData();
   }
 
   /**

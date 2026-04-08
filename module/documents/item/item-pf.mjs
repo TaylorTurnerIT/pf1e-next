@@ -691,36 +691,21 @@ export class ItemPF extends ItemBasePF {
         pf1.components.ItemScriptCall
       );
     }
-
-    // Prepare dependent data only if there's no actor or actor initialization has happened.
-    if (!this.actor || this.actor._embeddedPrepared !== false) {
-      this._prepareDependentData(true);
-    }
   }
 
   /**
-   * Prepare data potentially dependent on other items.
+   * Finalize data after actor and items are guaranteed to be ready.
    *
-   * This should be run at in Item.prepareDerivedData() if no actor is present,
-   * or in actor's prepareDerivedData after document preparation is done.
+   * Other items may not have yet run _finalizeData() however.
    *
-   * @param {boolean} final - Is this final call to this?
+   * @protected
    */
-  _prepareDependentData(final = false) {
-    // Update maximum uses
-    this._updateMaxUses();
+  _finalizeData() {
+    this.system._finalizeData?.();
 
-    // Prepare DR/ER entries
-    this._updateProtectionsAndWeaknesses();
-
-    // Prepare actions only when item preparation is deemed finalized
-    if (final) {
-      if ("actions" in this.system.schema.fields) {
-        this.actions = this._refreshCollection(this.actions, this.system.actions, pf1.components.Action);
-      }
+    if ("actions" in this.system.schema.fields) {
+      this.actions = this._refreshCollection(this.actions, this.system.actions, pf1.components.Action);
     }
-
-    super._prepareDependentData(final);
   }
 
   /**

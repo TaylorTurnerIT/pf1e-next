@@ -217,8 +217,6 @@ export class ActorBasePF extends Actor {
 
     this._prepareChangeFlags();
 
-    this._prepareDependentData();
-
     // Prepare data for system datamodels to use
     this._prepareItemFlags();
 
@@ -228,17 +226,6 @@ export class ActorBasePF extends Actor {
     // Partial change application
     // Why does the simple set exist?
     pf1.documents.actor.changes.applyChanges(this, { simple: true });
-  }
-
-  /**
-   * Data preparation dependent on embedded documents
-   * ... but before prepareDerivedData() runs for system or document and before changes are applied.
-   *
-   * @internal
-   * @experimental
-   */
-  _prepareDependentData() {
-    this.system.prepareDependentData?.();
   }
 
   /**
@@ -272,7 +259,7 @@ export class ActorBasePF extends Actor {
       }
     }
 
-    this.system._prepareChanges?.(changes);
+    this.system._prepareChanges(changes);
 
     // Call hook
     if (Hooks.events.pf1AddDefaultChanges?.length) {
@@ -351,7 +338,7 @@ export class ActorBasePF extends Actor {
       }
     }
 
-    this.system._prepareChangeFlags?.();
+    this.system._prepareChangeFlags();
   }
 
   /**
@@ -361,8 +348,8 @@ export class ActorBasePF extends Actor {
    * @internal
    * @abstract
    */
-  refreshDerivedData() {
-    this.system.refreshDerivedData?.();
+  _refreshDerivedData() {
+    this.system._refreshDerivedData?.();
   }
 
   /**
@@ -1165,7 +1152,7 @@ export class ActorBasePF extends Actor {
   /**
    * Initialization before system or document prepareBaseData()
    */
-  initData() {
+  _initData() {
     // Reset previous information
     this.changes.clear();
 
@@ -1184,13 +1171,17 @@ export class ActorBasePF extends Actor {
 
   /**
    * @remarks
-   * - Only because system.prepareBaseData() runs before this.prepareData()
+   * - Only because system.prepareBaseData() runs before this.prepareBaseData()
    * @override
+   * @hidden
    */
   prepareData() {
-    this.initData();
+    this._initData();
 
-    return super.prepareData();
+    super.prepareData();
+
+    // Call finalize data here to make it happen reliably at the end
+    this.system._finalizeData?.();
   }
 
   /**
@@ -1219,13 +1210,51 @@ export class ActorBasePF extends Actor {
   }
 
   /**
+   *
+   *
    * @internal
    */
   _finalizeItems() {
     for (const item of this.items) {
-      item._prepareDependentData(true);
-      this.updateItemResources(item, { warnOnDuplicate: false });
+      item.system._finalizeData();
+      this._updateItemResources(item, { warnOnDuplicate: false });
     }
+  }
+
+  /**
+   * @internal
+   * @param {ItemPF} item - the item to add to the actor's resources
+   * @param {object} [options] - extra options
+   * @param {boolean} [options.warnOnDuplicate] - Skips warning if item tag already exists in dictionary flags
+   * @returns {boolean} True if resources were set
+   */
+  _updateItemResources(item, { warnOnDuplicate = true } = {}) {
+    if (item.type === "spell") return false;
+    if (item.links.charges) return false; // Don't create resource for items that are inheriting charges
+    if (!item.isCharged) return false;
+    if (item.isSingleUse) return false;
+    if (item.isPhysical) return false;
+
+    // Ignore items that don't have tag in their schema
+    if (!("tag" in item.system.schema.fields)) return;
+
+    const tag = item.system.tag;
+    if (!tag) console.error("Attempting create resource on tagless item", item);
+
+    if (warnOnDuplicate && this.system.resources[tag] && this.isOwner) {
+      const msg = game.i18n.format("PF1.Warning.DuplicateTag", {
+        actor: this.uuid,
+        item: item.name,
+        tag,
+      });
+      const wrapInfo = (d) => ({ name: d.name, type: d.type, uuid: d.uuid, document: d });
+      console.warn(msg, "\n", { conflicting: wrapInfo(item), prior: wrapInfo(this.system.resources[tag].item) });
+      ui.notifications?.warn(msg, { console: false });
+    }
+
+    this.system.resources[tag] = new pf1.documents.actor.components.Resource(item);
+
+    return true;
   }
 
   /**
@@ -1509,7 +1538,7 @@ export class ActorBasePF extends Actor {
    * @returns {number} - CR
    */
   getCR(options) {
-    this.system.getCR?.(options);
+    this.system.getCR?.(options) ?? NaN;
   }
 
   /**

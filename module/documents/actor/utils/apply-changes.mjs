@@ -58,7 +58,7 @@ export const applyChanges = (actor, { simple = false } = {}) => {
     }
   }
 
-  if (!simple) actor.refreshDerivedData();
+  if (!simple) actor._refreshDerivedData();
 
   // Determine continuous changes
   const continuousChanges = changes.filter((o) => o.continuous === true);
@@ -79,7 +79,7 @@ export const applyChanges = (actor, { simple = false } = {}) => {
       cc._safeApplyChange(actor, flats);
     }
 
-    if (!simple) actor.refreshDerivedData();
+    if (!simple) actor._refreshDerivedData();
   }
 };
 

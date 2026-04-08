@@ -314,7 +314,7 @@ export class VehicleModel extends BaseActorModel {
   }
 
   /** @inheritDoc */
-  preparePostChanges() {
+  _preparePostChanges() {
     this.prepareCMB();
 
     this._prepareOverlandSpeeds();

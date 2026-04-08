@@ -13,6 +13,11 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
   }
 
   /**
+   * @abstract
+   */
+  _finalizeData() {}
+
+  /**
    * Prepare changes specific to this actor type
    *
    * @abstract
@@ -23,9 +28,11 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
   /**
    * Prepare data post change application.
    *
+   * This is called inside prepareDerivedData()
+   *
    * @abstract
    */
-  preparePostChanges() {}
+  _preparePostChanges() {}
 
   /**
    * Prepare data post embedded documents have been prepared.
@@ -34,7 +41,7 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
    *
    * @abstract
    */
-  prepareDependentData() {}
+  _prepareDependentData() {}
 
   /**
    * Prepare `actor.changeFlags` alterations.

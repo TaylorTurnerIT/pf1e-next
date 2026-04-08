@@ -235,18 +235,26 @@ export class ContainerModel extends PhysicalItemModel {
    *
    * @inheritDoc
    */
-  prepareDependentData(final = false) {
+  _prepareDependentData() {
     // Update dependant data and resources
     for (const item of this.parent.items) {
-      item._prepareDependentData(final);
+      item._prepareDependentData();
     }
 
-    super.prepareDependentData(final);
+    super._prepareDependentData();
+  }
+
+  _finalizeData() {
+    for (const item of this.parent.items) {
+      item._finalizeData();
+    }
+
+    super._finalizeData();
   }
 
   /** @inheritDoc */
-  prepareWeight() {
-    super.prepareWeight();
+  _prepareWeight() {
+    super._prepareWeight();
 
     // Percentile weight reduction
     const weightMult = (100 - (this.weight.reduction?.percent || 0)) / 100;

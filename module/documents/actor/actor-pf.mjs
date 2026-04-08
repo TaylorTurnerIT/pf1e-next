@@ -2,7 +2,6 @@ import { ActorBasePF } from "@actor/actor-base.mjs";
 import { getChangeFlat, getHighestChanges } from "@actor/utils/apply-changes.mjs";
 import { RollPF } from "@dice/roll.mjs";
 import { VisionSharingSheet } from "@app/vision-sharing.mjs";
-import { Resource } from "@actor/components/resource.mjs";
 
 /**
  * Extend the base Actor class to implement additional game system logic.
@@ -126,39 +125,24 @@ export class ActorPF extends ActorBasePF {
 
     // Update dependant data and resources
     for (const item of this.items) {
-      item._prepareDependentData(false);
-      this.updateItemResources(item);
+      item._prepareDependentData();
+      this._updateItemResources(item);
     }
 
     pf1.documents.actor.changes.applyChanges(this);
-    this.refreshDerivedData();
+    this._refreshDerivedData();
 
     if (Hooks.events.pf1PrepareDerivedActorData?.length) {
       Hooks.callAll("pf1PrepareDerivedActorData", this);
     }
 
-    this.system.preparePostChanges?.();
+    this.system._preparePostChanges();
 
     // Reset roll data cache again to include processed info
     this._rollData = null;
 
     this._finalizeProtectionsAndWeaknesses();
     this._finalizeItems();
-
-    this.system.finalize?.();
-  }
-
-  /**
-   * @protected
-   */
-  prepareSpecificDerivedData() {
-    if (Hooks.events.pf1PrepareDerivedActorData?.length) {
-      Hooks.callAll("pf1PrepareDerivedActorData", this);
-    }
-
-    this.refreshDerivedData();
-
-    this.system.preparePostChanges?.();
   }
 
   /**
@@ -541,42 +525,6 @@ export class ActorPF extends ActorBasePF {
     if (updates.length) {
       return this.updateEmbeddedDocuments("Item", updates);
     }
-  }
-
-  /**
-   * @internal
-   * @param {ItemPF} item - the item to add to the actor's resources
-   * @param {object} [options] - extra options
-   * @param {boolean} [options.warnOnDuplicate] - Skips warning if item tag already exists in dictionary flags
-   * @returns {boolean} True if resources were set
-   */
-  updateItemResources(item, { warnOnDuplicate = true } = {}) {
-    if (item.type === "spell") return false;
-    if (item.links.charges) return false; // Don't create resource for items that are inheriting charges
-    if (!item.isCharged) return false;
-    if (item.isSingleUse) return false;
-    if (item.isPhysical) return false;
-
-    // Ignore items that don't have tag in their schema
-    if (!("tag" in item.system.schema.fields)) return;
-
-    const tag = item.system.tag;
-    if (!tag) console.error("Attempting create resource on tagless item", item);
-
-    if (warnOnDuplicate && this.system.resources[tag] && this.isOwner) {
-      const msg = game.i18n.format("PF1.Warning.DuplicateTag", {
-        actor: this.uuid,
-        item: item.name,
-        tag,
-      });
-      const wrapInfo = (d) => ({ name: d.name, type: d.type, uuid: d.uuid, document: d });
-      console.warn(msg, "\n", { conflicting: wrapInfo(item), prior: wrapInfo(this.system.resources[tag].item) });
-      ui.notifications?.warn(msg, { console: false });
-    }
-
-    this.system.resources[tag] = new Resource(item);
-
-    return true;
   }
 
   /* -------------------------------------------- */
@@ -2794,7 +2742,7 @@ export class ActorPF extends ActorBasePF {
     const current = foundry.utils.getProperty(this.system, attribute),
       updates = {};
 
-    const isResource = current instanceof Resource;
+    const isResource = current instanceof pf1.documents.actor.components.Resource;
     if (isResource) doc = current.item;
 
     if (!doc) return;

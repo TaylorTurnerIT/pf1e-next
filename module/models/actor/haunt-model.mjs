@@ -223,7 +223,7 @@ export class HauntModel extends BaseActorModel {
 
   /** @override */
 
-  preparePostChanges() {
+  _preparePostChanges() {
     this.details.cr.total = this.details.cr.offset;
     this.attributes.init.total = this.attributes.init.value;
 

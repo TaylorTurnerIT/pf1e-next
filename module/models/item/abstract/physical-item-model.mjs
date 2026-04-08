@@ -506,17 +506,24 @@ export class PhysicalItemModel extends ActionItemModel {
    *
    * @inheritDoc
    */
-  prepareDependentData() {
-    super.prepareDependentData();
+  _prepareDependentData() {
+    super._prepareDependentData();
 
-    this.prepareWeight();
+    this._prepareWeight();
+  }
+
+  _finalizeData() {
+    super._finalizeData();
+
     this._finalizeWeight();
   }
 
   /**
    * Prepare this item's {@link WeightData}
+   *
+   * @protected
    */
-  prepareWeight() {
+  _prepareWeight() {
     this.weight.total = 0;
 
     // Adjust base weight
@@ -531,7 +538,7 @@ export class PhysicalItemModel extends ActionItemModel {
   /**
    * Finalize weight calculation effects
    *
-   * @internal
+   * @protected
    */
   _finalizeWeight() {
     // Convert weight according metric system (lb vs kg)

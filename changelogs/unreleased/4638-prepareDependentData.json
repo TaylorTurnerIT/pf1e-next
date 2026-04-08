@@ -1,0 +1,5 @@
+{
+  "issue": "4638",
+  "type": "API",
+  "message": "⚠️ Actor and Item auxiliary data preparation functions were altered and renamed, such as `prepareDependentData()`, `refreshDerivedData()`, and others."
+}

@@ -188,8 +188,8 @@ export class NPCModel extends BaseCharacterModel {
   }
 
   /** @inheritDoc */
-  finalize() {
-    super.finalize();
+  _finalizeData() {
+    super._finalizeData();
 
     // Lite sheet values
     if (this._isLite) {

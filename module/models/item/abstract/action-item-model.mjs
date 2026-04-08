@@ -108,12 +108,13 @@ export class ActionItemModel extends BaseItemModel {
 
   // SYSTEM FUNCTION OVERRIDES
 
-  /** @inheritDoc */
-  prepareDependentData(final = false) {
+  _finalizeData() {
+    super._finalizeData();
+
     // Some inheritors do undo this class (e.g. ammo)
-    if (final && "actions" in this.schema.fields) {
+    if ("actions" in this.schema.fields) {
       for (const action of this.parent.actions) {
-        action.prepareDependentData();
+        action._prepareDependentData();
       }
     }
   }
