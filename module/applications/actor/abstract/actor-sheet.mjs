@@ -740,10 +740,11 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * @hidden
    * @override
    */
-  _onRender(options, context) {
-    super._onRender(options, context);
+  _onRender(context, options) {
+    super._onRender(context, options);
 
     this.#resetPending();
+    this.#refreshMode();
 
     this.#controller?.abort();
     this.#controller = new AbortController();
@@ -4946,6 +4947,18 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     return this.#EDIT === false;
   }
 
+  get isLocked() {
+    if (this.document.pack) {
+      const pack = game.packs.get(this.document.pack);
+      if (pack.locked) return true;
+    }
+    return false;
+  }
+
+  get isView() {
+    return !this.document.testUserPermission(game.user, this.options.editPermission);
+  }
+
   /**
    * @this {ActorSheetPF}
    * @param {PointerEvent} event
@@ -4957,10 +4970,35 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
     this.#EDIT = !this.#EDIT;
 
-    this.#ELEMENTS.edit.classList.toggle("play", !this.#EDIT);
-    this.#ELEMENTS.edit.classList.toggle("edit", this.#EDIT);
+    this.#refreshMode();
 
     this.render({ mode: this.#EDIT ? "edit" : "play" });
+  }
+
+  /**
+   * Update sheet mode button state
+   */
+  #refreshMode() {
+    const mode = this.mode;
+    this.#ELEMENTS.edit.classList.toggle("play", mode === "play");
+    this.#ELEMENTS.edit.classList.toggle("edit", mode === "edit");
+    this.#ELEMENTS.edit.classList.toggle("view", mode === "view");
+    this.#ELEMENTS.edit.classList.toggle("locked", mode === "locked");
+  }
+
+  /**
+   * Sheet Mode
+   *
+   * @returns {SheetMode}
+   */
+  get mode() {
+    if (this.isLocked) {
+      return "locked";
+    } else if (this.isView) {
+      return "view";
+    } else {
+      return this.isEdit ? "edit" : "play";
+    }
   }
 
   /**
@@ -4981,18 +5019,27 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   #addModeToggle() {
     // Add Mode Toggle
     const editToggle = document.createElement("button");
-    editToggle.classList.add("pf1", "toggle-mode", this.isEdit ? "edit" : "play", "header-control");
+
+    editToggle.classList.add("pf1", "toggle-mode", this.mode, "header-control");
     editToggle.type = "button";
     editToggle.dataset.tooltipClass = "text-center";
     // HACK: Actions are in spans to prevent double click minimize from Foundry
     editToggle.innerHTML = `
-      <span data-mode="play" data-action="toggleMode" class="play-mode" data-tooltip="PF1.SheetModes.PlayHint">
+      <span data-mode="play" data-action="toggleMode" class="sheet-mode play-mode" data-tooltip="PF1.SheetModes.PlayHint">
         <i class="fa-solid fa-dice-d20" inert></i>
         ${game.i18n.localize("PF1.SheetModes.Play")}
       </span>
-      <span data-mode="edit" data-action="toggleMode" class="edit-mode" data-tooltip="PF1.SheetModes.EditHint" data-tooltip-class="text-center">
+      <span data-mode="edit" data-action="toggleMode" class="sheet-mode edit-mode" data-tooltip="PF1.SheetModes.EditHint">
         <i class="fa-solid fa-pen-to-square" inert></i>
         ${game.i18n.localize("PF1.SheetModes.Edit")}
+      </span>
+      <span data-mode="locked" class="sheet-mode locked-mode" data-tooltip="PF1.SheetModes.LockHint">
+        <i class="fa-solid fa-lock" inert></i>
+        ${game.i18n.localize("PF1.SheetModes.Lock")}
+      </span>
+      <span data-mode="view" class="sheet-mode view-mode" data-tooltip="PF1.SheetModes.ViewHint">
+        <i class="fa-solid fa-eye" inert></i>
+        ${game.i18n.localize("PF1.SheetModes.View")}
       </span>
     `;
 

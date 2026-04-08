@@ -3347,7 +3347,11 @@
       "Edit": "Edit",
       "EditHint": "In Edit Mode<br>Click to swap to play mode.",
       "Play": "Play",
-      "PlayHint": "In Play Mode<br>Click to swap to edit mode."
+      "PlayHint": "In Play Mode<br>Click to swap to edit mode.",
+      "Lock": "Locked",
+      "LockHint": "In Locked Mode<br>Access blocked or actor is in locked compendium.",
+      "View": "View",
+      "ViewHint": "In View Mode<br>You have insufficient permissions to play or edit."
     },
 
     "Application": {

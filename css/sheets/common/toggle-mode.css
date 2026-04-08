@@ -1,16 +1,28 @@
 .pf1.sheet {
   .window-header {
     .pf1.toggle-mode {
-      color: white;
+      .sheet-mode {
+        display: none;
+      }
 
       &.play {
-        .edit-mode {
-          display: none;
+        .play-mode {
+          display: initial;
         }
       }
       &.edit {
-        .play-mode {
-          display: none;
+        .edit-mode {
+          display: initial;
+        }
+      }
+      &.locked {
+        .locked-mode {
+          display: initial;
+        }
+      }
+      &.view {
+        .view-mode {
+          display: initial;
         }
       }
 

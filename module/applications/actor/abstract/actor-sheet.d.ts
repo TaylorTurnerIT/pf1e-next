@@ -1,6 +1,13 @@
 export {};
 
 declare module "./actor-sheet.mjs" {
+  enum SheetMode {
+    PLAY = "play",
+    EDIT = "edit",
+    VIEW = "view",
+    LOCKED = "locked",
+  }
+
   type SourceGroup = {
     sources: Array<pf1.components.SourceInfo>;
     label?: string;
