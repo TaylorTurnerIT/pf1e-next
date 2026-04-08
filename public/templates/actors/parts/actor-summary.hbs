@@ -56,7 +56,7 @@
           <a class="item-control item-delete" data-action="deleteItem" data-tooltip="PF1.DeleteItem"><i class="fa-solid fa-trash" inert></i></a>
           {{else}}
           <a class="item-control item-create" data-action="createItem" data-tooltip="PF1.CreateItem" data-"cr"eate="misc.race"><i class="fa-solid fa-plus" inert></i></a>
-          <a data-action="browse" data-category="races" data-tooltip="PF1.BrowseRaces"><i class="fa-solid fa-folder-plus" inert></i></a>
+          <a data-action="browse" data-category="races" data-tooltip="PF1.CompendiumBrowser.Browse"><i class="fa-solid fa-folder-plus" inert></i></a>
           {{/if}}
           {{/if}}
         </div>
@@ -308,7 +308,7 @@
           <a class="item-control item-create" data-action="createItem" data-tooltip="PF1.CreateItem" data-create="{{path}}">
             <i class="fa-solid fa-plus" inert></i>
           </a>
-          <a data-action="browse" data-source="classes.class" data-tooltip="PF1.BrowseClasses"><i class="fa-solid fa-folder-plus" inert></i></a>
+          <a data-action="browse" data-source="classes.class" data-tooltip="PF1.CompendiumBrowser.Browse"><i class="fa-solid fa-folder-plus" inert></i></a>
           {{/if}}
         </div>
         {{/if}}
@@ -352,7 +352,7 @@
       </li>
       {{/each}}
       {{else}}
-      <div class="flexcol charactermancer info">
+      <div class="charactermancer info">
         <span>{{{@root.labels.firstClass}}}</span>
       </div>
       {{/if}}

@@ -90,7 +90,7 @@ export class CharacterSheetPF extends BaseCharacterSheetPF {
     if (this.actor.itemTypes.class.length === 0) {
       const dataFilters = `classType=base${this.actor.type === "npc" ? ",npc,racial" : ""}`;
       context.labels.firstClass = game.i18n.format("PF1.Info_FirstClass", {
-        browser: `<a data-action="browse" data-category="classes" data-filters="${dataFilters}" data-tooltip="PF1.BrowseClasses"><i class="fa-solid fa-folder-plus"></i> ${game.i18n.localize(
+        browser: `<a data-action="browse" data-category="classes" data-filters="${dataFilters}" data-tooltip="PF1.CompendiumBrowser.Browse"><i class="fa-solid fa-folder-plus"></i> ${game.i18n.localize(
           "PF1.Info_FirstClass_Compendium"
         )}</a>`,
         create: `<i class="fa-solid fa-plus"></i>`,
