@@ -8,7 +8,7 @@
     // Actual config
     "target": "esnext",
     "lib": ["dom", "esnext"],
-    "allowJs": false,
+    "allowJs": true,
     "checkJs": false,
     "moduleResolution": "bundler",
     "esModuleInterop": true,
