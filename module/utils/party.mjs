@@ -268,6 +268,7 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
   /**
    * Rest button handler
    *
+   * @this {PartyRestConfig}
    * @param {Event} event - Click event
    * @param {HTMLElement} _el - Clicked element
    */

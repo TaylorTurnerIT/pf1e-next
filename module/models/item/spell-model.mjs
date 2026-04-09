@@ -1128,7 +1128,7 @@ export class SpellModel extends ActionItemModel {
     return true;
   }
 
-  /** @inheritdoc */
+  /** @inheritDoc */
   get hasFiniteCharges() {
     if (this.atWill) return false;
     return this.getDefaultChargeCost() > 0;

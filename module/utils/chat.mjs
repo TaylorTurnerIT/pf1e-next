@@ -102,7 +102,7 @@ export function hideGMSensitiveInfo(cm, html) {
   if (cm.isAuthor) return;
 
   const actor = ChatMessage.getSpeakerActor(cm.speaker);
-  // Exit if allowed to see, followup is for hiding info
+  // Exit if allowed to see, follow-up is for hiding info
   if (actor?.testUserPermission(game.user, CONST.DOCUMENT_OWNERSHIP_LEVELS.OBSERVER)) return;
 
   // Hide text enricher DCs

@@ -731,7 +731,7 @@ export class Materials extends Registry {
         rangedTwoHandWeapon: 5_000,
       },
     },
-    /* This is added for completenss' sake, but it's not an applicable material outside of constructs.
+    /* This is added for completeness' sake, but it's not an applicable material outside of constructs.
     "irespanBasalt": {      baseMaterial: ["stone"],
       allowed: {
         lightBlade: false,

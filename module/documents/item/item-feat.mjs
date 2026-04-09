@@ -99,9 +99,7 @@ export class ItemFeatPF extends ItemPF {
     return headerContent + separator + bodyContent;
   }
 
-  /**
-   * @inheritdoc
-   */
+  /** @inheritDoc */
   async getDescriptionData(options = {}) {
     const defaultAction = this.defaultAction;
 

@@ -120,7 +120,7 @@ export class Condition extends RegistryEntry {
  * @extends {Registry<Condition>}
  */
 export class Conditions extends Registry {
-  /** @inheritdoc */
+  /** @inheritDoc */
   static model = Condition;
 
   /**

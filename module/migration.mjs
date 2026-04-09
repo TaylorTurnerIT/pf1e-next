@@ -1515,7 +1515,7 @@ export async function migrateScene(scene, { fast = true, state, tracker } = {}) 
     // Wait for progress bar to update; Small delay for UX; but do so only if we've spent at least 500ms on this task
     if (t1 - t0 > 500) {
       await pf1.utils.yieldRender();
-      // TODO: Throttle followup yields to once every ~200ms
+      // TODO: Throttle follow-up yields to once every ~200ms
     }
   };
 
@@ -2163,7 +2163,7 @@ function _migrateItemMaterials(itemData, updateData) {
  * @param actor
  */
 const _migrateActorActiveEffects = async (actorData, updateData, actor) => {
-  // Migate Active Effects
+  // Migrate Active Effects
   const effects = [];
   for (const ae of actorData.effects ?? []) {
     const aeUpdate = await migrateActiveEffectData(ae, actor);
@@ -2202,7 +2202,7 @@ const migrateActiveEffectData = async (ae, actor) => {
     }
   };
 
-  // Convert no longer used flags.pf1.prigin to origin, if no origin is present
+  // Convert no longer used flags.pf1.origin to origin, if no origin is present
   const originFlag = ae.flags?.pf1?.origin;
   if (originFlag) {
     if (!ae.origin) {
@@ -2275,7 +2275,7 @@ export function migrateRollData(roll, inplace = false) {
 /**
  * Migrate Chat Message data
  *
- * @param {object} cmData - Chat message data (such as result of msg.toObject())
+ * @param {object} cmData - Chat message data (such as result of message.toObject())
  * @returns {object} - Update data
  */
 export function migrateMessageData(cmData) {
@@ -2482,7 +2482,7 @@ export function migrateMessageData(cmData) {
  * @param {ChatMessage} cm - Chat Message document
  * @param {object} [options] - Additional options
  * @param {boolean} [options.commit=true] - If false, no update is performed. Returns update data instead.
- * @param {MigrationState} [options.state] - State tragger. Internal use only.
+ * @param {MigrationState} [options.state] - State tracker. Internal use only.
  * @returns {Promise<ChatMessage|object|null>} - Returns null if no update is needed, promise if commit is true, object otherwise.
  */
 export async function migrateMessage(cm, { commit = true, state } = {}) {

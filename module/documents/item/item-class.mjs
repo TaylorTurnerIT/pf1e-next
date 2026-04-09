@@ -52,7 +52,7 @@ export class ItemClassPF extends ItemPF {
     return this.system.getLabels(labels, { rollData, isolated });
   }
 
-  /** @inheritdoc */
+  /** @inheritDoc */
   async getDescription({
     chatcard = false,
     data = {},
@@ -86,9 +86,7 @@ export class ItemClassPF extends ItemPF {
     return bodyContent + footerContent;
   }
 
-  /**
-   * @inheritdoc
-   */
+  /** @inheritDoc */
   async getDescriptionData({ rollData, isolated = false } = {}) {
     const system = this.system;
 

@@ -113,7 +113,7 @@ export class CharacterModel extends BaseCharacterModel {
         const roll = RollPF.safeRollSync(config.custom.formula, rollData);
         totalXP += roll.total;
       }
-      delete rollData.level; // Cleanup
+      delete rollData.level; // Clean-up
     }
 
     return totalXP;

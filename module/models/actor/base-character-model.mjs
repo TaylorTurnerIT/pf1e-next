@@ -565,7 +565,7 @@ export class BaseCharacterModel extends BaseActorModel {
           newDR = [...valueDR, ...customDR];
         }
 
-        // Common finalization and cleanup
+        // Common finalization and clean-up
         if (newDR) {
           source.traits.dr = cleanTypes(newDR)
             // Scrap DR with zero amount
@@ -1256,7 +1256,7 @@ export class BaseCharacterModel extends BaseActorModel {
 
     // Set spellbook info
     for (const book of Object.values(books)) {
-      rollData = { ...rollData }; // Shallow top-level copy to remove need for cleanup.
+      rollData = { ...rollData }; // Shallow top-level copy to remove need for clean-up.
       book.finalizeData(rollData, cache);
     }
   }
