@@ -71,6 +71,7 @@ const config = defineConfig(({ command, mode }) => {
       tsconfigPaths({
         root: normalizePath(path.resolve(".")),
         projects: ["tsconfig.json"],
+        loose: true, // Allows tsconfig path aliases to work without allowJS:true
       }),
       forceMinifyEsm(),
       visualizer({
