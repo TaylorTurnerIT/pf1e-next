@@ -4104,7 +4104,7 @@
       "MeasureOnQuickUse": "Measure Template on quick use",
       "MeasureOnQuickUseHint": "Enables the placement of measure templates when skipping the action prompt.",
       "DualHealDefault": "Dual Heal by default",
-      "DualHealDefaultHint": "Heal both hit points and nonlethal damage when healing hit points, as per the rule that magic and abilties heal both when normal hit points are healed (and as such resting is not affected).",
+      "DualHealDefaultHint": "Heal both hit points and nonlethal damage when healing hit points, as per the rule that magic and abilities heal both when normal hit points are healed (and as such resting is not affected).",
 
       "Sheet": {
         "InvertFilters": "Invert inventory filter behaviour",
