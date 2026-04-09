@@ -4,7 +4,7 @@ For setting up development environment to do merge requests, for code submission
 
 ## Setup
 
-This project uses [Node.js](https://nodejs.org/en) for tool scripting, [npm](https://www.npmjs.com/) as its package manager, [Vite](https://vitejs.dev/) to bundle JS and build all other files, and [ESLint](https://eslint.org/), [Biome](https://biomejs.dev/), as well as [dprint](https://dprint.dev/) to lint and format code.
+This project uses [Node.js](https://nodejs.org/en) for tool scripting, [npm](https://www.npmjs.com/) as its package manager, [Vite](https://vitejs.dev/) to bundle JS and build all other files, [Lightning CSS](https://lightningcss.dev/) to bundle CSS, and [ESLint](https://eslint.org/), [Biome](https://biomejs.dev/), as well as [dprint](https://dprint.dev/) to lint and format code.
 
 Only Node.js needs to be manually installed of the above before you can start.
 
