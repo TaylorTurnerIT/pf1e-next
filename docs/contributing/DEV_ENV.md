@@ -64,7 +64,7 @@ This will not trigger a build and therefore not mirror any changes to compendium
 
 If you entered a `dataPath` in your `foundryconfig.json` and want to create a symlink from Foundry's `Data/systems/pf1` directory to the generated `dist` directory, run `npm run link dist`.
 
-If `serve` is used in any way and the appropriate proxy adress is used, most files are hot reloaded, requiring usually only a simple refresh (F5) or returning to setup screen and relaunching a world to take effect.
+If `serve` is used in any way and the appropriate proxy address is used, most files are hot reloaded, requiring usually only a simple refresh (F5) or returning to setup screen and relaunching a world to take effect.
 
 The system also includes a git commit hook, which will automatically lint and format files before they are committed.
 
