@@ -4,7 +4,7 @@ For setting up development environment to do merge requests, for code submission
 
 ## Setup
 
-This project uses [Node.js](https://nodejs.org/en) for tool scripting, [npm](https://www.npmjs.com/) as its package manager, [less](http://lesscss.org/) to create CSS files, [Vite](https://vitejs.dev/) to bundle JS and build all other files, and [ESLint](https://eslint.org/), [Biome](https://biomejs.dev/), as well as [Prettier](https://prettier.io/) to lint and format code.
+This project uses [Node.js](https://nodejs.org/en) for tool scripting, [npm](https://www.npmjs.com/) as its package manager, [Vite](https://vitejs.dev/) to bundle JS and build all other files, and [ESLint](https://eslint.org/), [Biome](https://biomejs.dev/), as well as [dprint](https://dprint.dev/) to lint and format code.
 
 Only Node.js needs to be manually installed of the above before you can start.
 
@@ -42,7 +42,7 @@ To build the system, you now have multiple options:
   - Run `npm run build:serve`.
 
     This builds the system _and_ starts a Vite development server, which serves as a proxy for a Foundry server running on port `30000`.
-    File changes will either trigger a reload of the browser page, or be hot reloaded (in case of less or handlebars files).
+    File changes will either trigger a reload of the browser page, or be hot reloaded (in case of CSS or HBS files).
 
 - Alternative methods:
   - Run `npm run build`.
