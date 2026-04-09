@@ -1,0 +1,5 @@
+{
+  "issue": "4881",
+  "type": "Compendium",
+  "message": "Ogre playable race now correctly has `30 ft` speed instead of `40`."
+}

@@ -9,7 +9,7 @@ system:
   changes:
     8kblszif:
       _id: 8kblszif
-      formula: '2'
+      formula: '1'
       target: nac
       type: base
     hfddei6x:
@@ -29,26 +29,19 @@ system:
   description:
     value: >-
       <h2>Standard Racial Traits</h2><ul><li><strong>Ability Score
-      Modifiers</strong>: Gnolls are strong and hardy. They gain +2
-      <em>Strength</em> and +2
-      <em>Constitution</em>.</li><li><strong>Type</strong>: :Gnolls are
-      Humanoids with the gnoll subtype.</li><li><strong>Size</strong>: :Gnolls
-      are Medium creatures and thus receive no bonuses or penalties due to their
-      size.</li><li><strong>Base Speed</strong>: Gnolls have a base land speed
-      of 30 ft.</li><li><strong>Languages</strong>: Gnolls start knowing their
-      racial language only.</li></ul><h3>Defense Racial
-      Traits</h3><ul><li><strong>Natural Armor</strong>: Gnoll hides are
-      remarkably tough, granting them a +2 natural armor
-      bonus.</li></ul><h3>Senses Racial
-      Traits</h3><ul><li><strong>Darkvision</strong>: Gnolls have
-      <em>darkvision</em> and so can see perfectly in the dark up to 60
-      feet.</li></ul>
+      Modifiers</strong>: +2 <em>Str</em>, +2
+      <em>Con</em></li><li><strong>Type</strong>: Humanoid
+      (gnoll)</li><li><strong>Size</strong>: Medium</li><li><strong>Base
+      Speed</strong>: Normal</li><li><strong>Languages</strong>: Xenophobic
+      (racial only)</li></ul><h3>Defense Racial
+      Traits</h3><ul><li><strong>Natural Armor</strong>: +1</li></ul><h3>Senses
+      Racial Traits</h3><ul><li><strong>Darkvision</strong>: 60 ft</li></ul>
   languages:
     - gnoll
   size: med
   sources:
-    - id: PZO1112
-      pages: '155'
+    - id: PZO1121
+      pages: '225'
   speeds:
     land: 30
   tags:

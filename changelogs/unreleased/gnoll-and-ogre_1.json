@@ -1,0 +1,5 @@
+{
+  "issue": "4880",
+  "type": "Compendium",
+  "message": "Gnoll playable race now correctly provides `+1` natural armor instead of `+2`."
+}
