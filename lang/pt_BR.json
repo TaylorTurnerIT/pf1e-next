@@ -139,6 +139,9 @@
         "gp": "{value} po",
         "sp": "{value} pp",
         "cp": "{value} pc"
+      },
+      "Convert": {
+        "NoChange": "A conversão não resultou em alteração cambial."
       }
     },
     "BuffTarAC": "CA",
@@ -253,7 +256,7 @@
     "RangedWeapon": "Arma à Distância",
     "AbilityScoreLinks": "Ligação do Ponto de Atributo",
     "Help": {
-      "Label": "Ajuda"
+      "Label": "Documentação"
     },
     "AbilityDrain": "Drenagem de Atributo",
     "DeleteSkillConfirmation": "Tem certeza de que deseja excluir esta perícia?",
@@ -298,7 +301,8 @@
       "Container": "Recipiente",
       "Haunt": "Assombração",
       "Trap": "Armadilha",
-      "Vehicle": "Veículo"
+      "Vehicle": "Veículo",
+      "TextPage": "Página de texto (PF1)"
     },
     "OnMouse": "No mouse",
     "Disposition": {
@@ -348,7 +352,11 @@
         "None": {
           "Desc": "Você não ganha nada porque esta classe não pode ter BCF ou você não escolheu um bônus.",
           "Label": "Nenhum"
-        }
+        },
+        "hp": "Você ganha um ponto de vida.",
+        "skill": "Você ganha um ponto de habilidade para usar livremente.",
+        "alt": "Você ganha algo específico para a sua classe social e combinação de raça.",
+        "none": "Você não ganha nada, seja porque esta classe não pode ter FCB ou porque você não escolheu um bônus."
       },
       "AbilityScore": {
         "Label": "Ponto de Atributo",
@@ -379,7 +387,7 @@
         },
         "AbilityScore": {
           "Header": "Aumento de ponto de atributo",
-          "Gain": "{abl}: +{value}"
+          "Gain": "{abl}: + {value}"
         },
         "Extra": {
           "Header": "Extra",
@@ -416,10 +424,10 @@
     "SubDomain": "Subdomínio",
     "CastingTime": "Tempo de Conjuração",
     "Components": "Componentes",
-    "SpellRangeMedium": "(100 pés + 10 pés/nível)",
-    "SpellRangeLong": "(400 pés + 40 pés/nível)",
-    "SpellRangeShortMetric": "(7,5 m + 1,5 m/2 níveis)",
-    "SpellRangeMediumMetric": "(30 m + 3 m/nível)",
+    "SpellRangeMedium": "100 pés + 10 pés/nível",
+    "SpellRangeLong": "400 pés + 40 pés/nível",
+    "SpellRangeShortMetric": "7,5 m + 1,5 m/2 níveis",
+    "SpellRangeMediumMetric": "30 m + 3 m/nível",
     "Unknown": "Desconhecido",
     "ElementalSchool": "Escola Elemental",
     "Bloodline": "Linhagem",
@@ -479,7 +487,8 @@
         "hour": "Por Hora",
         "day": "Por Dia",
         "week": "Por Semana",
-        "charges": "Cargas"
+        "charges": "Cargas",
+        "combat": "Por Combate"
       }
     },
     "MaximumUsesFormula": "Fórmula de Uso Máximo",
@@ -569,7 +578,27 @@
     "Use": "Usar",
     "Regeneration": "Regeneração",
     "FastHealing": "Cura Rápida",
-    "Links": "Ligações",
+    "Links": {
+      "Label": "Links",
+      "Empty": "Nenhum item relacionado.",
+      "charges": {
+        "Label": "Cobranças",
+        "Help": "Os itens vinculados herdam as taxas deste item. Gerencie a vinculação na configuração de taxas do item que herda as taxas."
+      },
+      "children": {
+        "Label": "Filhos",
+        "Help": "Os elementos filhos vinculados são excluídos do ator quando o elemento pai vinculado (este item) é excluído."
+      },
+      "supplements": {
+        "Label": "Suplementos",
+        "Help": "Itens suplementares são adicionados juntamente com este item quando adicionados a um ator.",
+        "LevelHint": "Nível em que este item é adicionado."
+      },
+      "Delete": {
+        "Title": "Excluir link",
+        "Confirm": "Tem certeza de que deseja excluir este link de {item}?"
+      }
+    },
     "Confirm": "Confirmar",
     "CROffset": "Modificar Classificação de Desafio",
     "Offsets": "Modificar",
@@ -673,8 +702,8 @@
     "AccessibilityFontSize": "Tamanho da fonte",
     "Used": "Usado",
     "AccessibilityFontSizeHint": "Altera o tamanho da fonte em certos aspectos do jogo (como em cartões de chat de ataque)",
-    "SpellRangeShort": "(25 pés + 5 pés/2 níveis)",
-    "SpellRangeLongMetric": "(120 m + 12 m/nível)",
+    "SpellRangeShort": "25 pés + 5 pés/2 níveis",
+    "SpellRangeLongMetric": "120 m + 12 m/nível",
     "ConcentrationNotes": "Notas de Concentração",
     "ArcaneSpellFailure": "Falha na Magia Arcano",
     "CarryLabel": "Carregando {lbs} libras",
@@ -790,14 +819,14 @@
     "FilterBooleanOperatorHint": "Alterne entre exigir que um item corresponda a todos os filtros ou a qualquer um deles.",
     "BrowseBestiary": "Procurar no Bestiário",
     "BrowseFeats": "Procurar Recursos",
-    "Info_FirstClass": "Arraste e solte de {html}\nou clique no botão '+ Add' acima.",
+    "Info_FirstClass": "Arraste e solte do {browser}<br>ou clique no botão {create} acima para começar do zero.",
     "SaveNotes": "Notas de Salvamento",
     "NonApplicable": "N/A",
     "ACPLong": "Penalidade de Armadura",
     "NotificationCreatedAttack": "Ataque criado para {item}",
     "Action_DisplayDefenses": "Exibir Defesas",
     "Info_FirstClass_Compendium": "Compêndio de Classe",
-    "Info_MissingClass": "Seu personagem está faltando uma classe. Vá para a sub aba Classes na aba Resumo de sua ficha de personagem.",
+    "Info_MissingClass": "Seu personagem não possui uma classe. Acesse a seção Classes na aba Resumo da sua ficha de personagem.",
     "CMDNotes": "Notas DMC",
     "EffectNotes": "Notas de Efeito",
     "SpellResistanceNotes": "Notas de Resistência a Magia",
@@ -961,7 +990,7 @@
     "Change": "Alterar",
     "ClassAbilities": "Habilidades de Classe",
     "Conditionals": "Modificadores condicionais",
-    "ConImm": "Imunidades de condição",
+    "ConImm": "Imunidades de Condição e Efeito",
     "Copy": "Copiar",
     "Critical": "Crítico",
     "CriticalConfirmation": "Confirmação Crítica",
@@ -1049,8 +1078,8 @@
       "Prelude": "Aqui estão algumas coisas que você pode fazer ao enfrentar problemas.",
       "Steps": {
         "Label": "Passos",
-        "Help": "Verifique o {link} (botão de ajuda perto de onde você abriu esta caixa de diálogo).",
-        "HelpLink": "navegador de ajuda",
+        "Help": "Verifique o {link}, geralmente encontrado próximo ao botão de solução de problemas.",
+        "HelpLink": "documentação do sistema",
         "FAQ": "Verifique as perguntas frequentes",
         "Log": "Verifique se há erros no registro do console das ferramentas de desenvolvimento (F12 [ou Option+Command+I no Mac], guia do console)",
         "Modules": "Certifique-se de que os módulos não são a causa.",
@@ -1060,7 +1089,8 @@
         "DiscordChannel": "O canal <code>{channel}</code> é para suas necessidades do Pathfinder 1e.",
         "DiscordHint": "Os pinos do canal geralmente contêm qualquer informação pertinente.",
         "Report": "Considere {reportlink} como um bug ou uma solicitação de recurso.",
-        "ReportLinkText": "relatando seu problema"
+        "ReportLinkText": "relatando seu problema",
+        "FoundryLink": "documentação do usuário"
       },
       "Actions": {
         "Label": "Operações",
@@ -1082,7 +1112,7 @@
     "Identifier": "Identificador",
     "BaseTypes": {
       "Label": "Tipos Básicos de Equipamentos",
-      "Description": "Para habilidades que funcionam em tipos específicos, como Foco em Arma."
+      "Description": "<p>Para características que funcionam em um tipo específico, como Foco em Arma ou proficiência em arma específica (como proficiência em arma exótica), ou quando o nome do item se desvia de sua base.<p>Por exemplo, a Lâmina do Destino tem tipo base Adaga."
     },
     "RollInitiativeMacroName": "{actor}: Rolar Iniciativa",
     "RollAbilityMacroName": "{actor}: Rolar {ability}",
@@ -1101,7 +1131,10 @@
       "PerceptionDC": "CD de Percepção",
       "DisableDeviceDC": "CD de Desativar Dispositivo",
       "EffectsDetails": "Efeitos",
-      "Trigger": "Ativação"
+      "Trigger": "Ativação",
+      "Vision": {
+        "TrueSeeing": "Visão Verdadeira"
+      }
     },
     "Vehicles": {
       "Space": {
@@ -1124,7 +1157,8 @@
       "DrivingSpace": "Espaço de Condução",
       "Crew": "Tripulação",
       "Decks": "Andares",
-      "Acceleration": "Aceleração"
+      "Acceleration": "Aceleração",
+      "Full": "Completo"
     },
     "AbilityBonus": "Bônus de Atributo",
     "Cursed": "Amaldiçoado",
@@ -1416,6 +1450,32 @@
           "cybertech": {
             "Single": "Tecnologia cibernética"
           }
+        },
+        "ammo": {
+          "arrow": {
+            "Single": "Flecha"
+          },
+          "bolt": {
+            "Single": "Virote"
+          },
+          "repeatingBolt": {
+            "Single": "Virote (Repetição)"
+          },
+          "slingBullet": {
+            "Single": "Bala (Estilingue)"
+          },
+          "gunBullet": {
+            "Single": "Bala (Arma de Fogo)"
+          },
+          "dragoonBullet": {
+            "Single": "Bala (Arma de Fogo Dragão)"
+          },
+          "dart": {
+            "Single": "Dardo"
+          },
+          "siege": {
+            "Single": "Cerco"
+          }
         }
       }
     },
@@ -1424,8 +1484,8 @@
       "Inherit": "Herdado do item pai"
     },
     "Containers": {
-      "TotalValue": "Valor total: {gp} po, {sp} pp, {cp} pc",
-      "SellValue": "Valor de Venda: {gp} po, {sp} pp, {cp} pc",
+      "TotalValue": "Valor Total: {currencies}",
+      "SellValue": "Valor de Venda: {currencies}",
       "Contents": {
         "Weight": "Peso dos Conteúdos",
         "Value": "Valor dos Conteúdos",
@@ -1434,7 +1494,7 @@
         "Take": "Retirar do Recipiente"
       }
     },
-    "TotalItemValue": "Valor Total do Item: {gp} po, {sp} pp, {cp} pc",
+    "TotalItemValue": "Valor Total do Item: {currencies}",
     "WeightReduction": {
       "Label": "Redução de Peso",
       "Percentage": "Porcentagem",
@@ -1469,7 +1529,7 @@
       "blind": "Cego",
       "paralyzed": "Paralisado",
       "deathEffects": "Efeitos de Morte",
-      "bleed": "Sangrando",
+      "bleed": "Sangramento",
       "confused": "Confuso",
       "dazzled": "Ofuscado",
       "deaf": "Surdo",
@@ -1491,7 +1551,7 @@
       "stunned": "Atordoado",
       "nauseated": "Nauseado",
       "dazed": "Pasmo",
-      "sleep": "Dormir",
+      "sleep": "Dormindo",
       "cowering": "Acovardado",
       "squeezing": "Apertado",
       "disease": "Doença",
@@ -1505,7 +1565,12 @@
       "flatFooted": "Desprevenido",
       "polymorph": "Polimorfo",
       "stable": "Estável",
-      "unconscious": "Inconsciente"
+      "unconscious": "Inconsciente",
+      "burning": "Queimando",
+      "charm": "Efeitos de Charme",
+      "compulsion": "Efeitos da Compulsão",
+      "curse": "Efeitos de Maldição",
+      "moraleEffects": "Efeitos de Moral"
     },
     "Alignments": {
       "l": "Ordeiro",
@@ -1517,7 +1582,7 @@
       "cg": "Caótico e Bom",
       "lg": "Ordeiro e Bom",
       "ln": "Ordeiro e Neutro",
-      "tn": "Neutro",
+      "tn": "Neutro Verdadeiro",
       "le": "Ordeiro e Mau",
       "ne": "Neutro e Mau",
       "ce": "Caótico e Mau",
@@ -1526,12 +1591,18 @@
         "ng": "NB",
         "cg": "CB",
         "ln": "ON",
-        "tn": "N",
+        "tn": "NN",
         "cn": "CN",
         "le": "OM",
         "ne": "NM",
-        "ce": "CM"
-      }
+        "ce": "CM",
+        "l": "O",
+        "c": "C",
+        "g": "B",
+        "e": "M",
+        "n": "N"
+      },
+      "n": "Neutro"
     },
     "Distance": {
       "ft": "Pés",
@@ -1548,7 +1619,10 @@
       "m": "Metros",
       "mShort": "m",
       "km": "Quilômetros",
-      "kmShort": "km"
+      "kmShort": "km",
+      "in": "Polegadas",
+      "cm": "Centímetros",
+      "cmShort": "cm"
     },
     "SpellDescriptors": {
       "acid": "ácido",
@@ -1724,7 +1798,8 @@
       "lowlight": "Visão na Penumbra",
       "seeInvis": "Ver Invisibilidade",
       "seeInDark": "Ver na escuridão",
-      "scent": "Odor"
+      "scent": "Odor",
+      "vision": "Visão"
     },
     "BuffTarNaturalAttack": "Rolagens de Ataque Natural",
     "BuffTarThrownAttack": "Rolagens de Ataque de Arremesso",
@@ -1892,11 +1967,104 @@
     "BuffTarWeaponAttack": "Rolagens de ataque com armas",
     "BuffTarSpellAttack": "Rolagens de ataque com magia",
     "WeaponSubtypeAssault": "Assalto",
-    "WeaponSubtypeIndirect": "Disparo indireto"
+    "WeaponSubtypeIndirect": "Disparo indireto",
+    "WoundThreshold": "Limiar de Ferimento",
+    "AbilityPenalty": "Penalidade de Habilidade",
+    "EditAction": "Editar Ação",
+    "Rename": "Renomear",
+    "RenameWhat": "Renomear {name}",
+    "DuplicateAction": "Duplicar Ação",
+    "DeleteAction": "Deletar Ação",
+    "DeleteActionTitle": "Deletar Ação: {name}",
+    "DeleteActionConfirmation": "Tem certeza de que deseja excluir esta ação de {name}?",
+    "DeleteChildLinks": "Os seguintes itens também serão excluídos devido a links filhos ou outras associações",
+    "SpellResistanceAbbr": "RM",
+    "Subschool": "Sub-Escola",
+    "CombatManeuvers": {
+      "bullRush": "Investida",
+      "disarm": "Desarmar",
+      "grapple": "Agarrar",
+      "trip": "Derrubar",
+      "reposition": "Reposicionar",
+      "steal": "Furtar",
+      "sunder": "Separar"
+    },
+    "PACKS": {
+      "rules": "Regras de Pathfinder 1e"
+    },
+    "AbilityActions": {
+      "str": {
+        "breakDoor": {
+          "Label": "Arrombar porta"
+        }
+      },
+      "con": {
+        "drowning": {
+          "Label": "Afogamento"
+        },
+        "forcedMarch": {
+          "Label": "Marcha Forçada"
+        },
+        "stabilize": {
+          "Label": "Estabilizar"
+        },
+        "starvation": {
+          "Label": "Morte pela fome"
+        },
+        "suffocation": {
+          "Label": "Sufocação"
+        },
+        "run": {
+          "Label": "Correr"
+        },
+        "thirst": {
+          "Label": "Sede"
+        }
+      }
+    },
+    "WeaponHoldTypeOneHanded": "Uma Mão",
+    "Hands": "Precisa-se de Mãos",
+    "Speed": {
+      "mph": "Milhas por hora",
+      "mphShort": "mph",
+      "kmh": "Quilômetros por hora",
+      "kmhShort": "km/h"
+    },
+    "NaturalVision": "Visão Natural",
+    "SkillKnowledgeAll": "Conhecimento",
+    "SkillActions": {
+      "acr": {
+        "roughTerrain": {
+          "Label": "Mover-se em terreno acidentado"
+        },
+        "catchFall": {
+          "Label": "Evitar cair/ser derrubado"
+        },
+        "passThreatened": {
+          "Label": "Atravessar uma área ameaçada"
+        },
+        "passThrough": {
+          "Label": "Atravessar pelo espaço do inimigo"
+        },
+        "longJump": {
+          "Label": "Salto em Distância"
+        },
+        "highJump": {
+          "Label": "Salto em Altura"
+        }
+      }
+    }
   },
   "TOKEN": {
     "VisionLowLight": "Visão na Penumbra",
-    "VisionLowLightMultiplier": "Multiplicador de visão na penumbra"
+    "VisionLowLightMultiplier": "Multiplicador de visão na penumbra",
+    "MOVEMENT": {
+      "ACTIONS": {
+        "forced": {
+          "label": "Forçado"
+        }
+      }
+    }
   },
   "TYPES": {
     "Actor": {
@@ -1919,7 +2087,12 @@
       "class": "Classe",
       "feat": "Talento",
       "buff": "Buff",
-      "implant": "Implante"
+      "implant": "Implante",
+      "ammo": "Munições"
     }
+  },
+  "EFFECT": {
+    "StatusClimb": "Escalando",
+    "StatusSwim": "Nadando"
   }
 }
