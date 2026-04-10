@@ -20,7 +20,7 @@ function onOpenCompendiumBrowser(event, target) {
  * @param {object} options
  */
 Hooks.on("renderCompendiumDirectory", async (app, html) => {
-  if (html.querySelector("section.pf1.action-buttons")) return; // Avoid duplicating the buttons
+  if (html.querySelector("section.pf1.compendium-buttons")) return; // Avoid duplicating the buttons
 
   Object.assign(app.options.actions, {
     "pf1-compendium-browser": onOpenCompendiumBrowser,
@@ -41,7 +41,9 @@ Hooks.on("renderCompendiumDirectory", async (app, html) => {
   e.innerHTML = renderCachedTemplate("systems/pf1/templates/internal/compendium-directory.hbs", {
     browsers,
   });
-  html.append(e.firstElementChild);
+
+  const actionContainer = html.querySelector("footer.action-buttons");
+  actionContainer.append(e.firstElementChild);
 });
 
 // Add compendium sidebar context options
