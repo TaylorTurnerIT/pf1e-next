@@ -1,0 +1,9 @@
+.pf1 {
+  .no-logic {
+    /* Form fields that have no system logic, for example template expansion behaviour */
+    > label::after {
+      content: " *";
+      color: var(--color-text-subtle);
+    }
+  }
+}

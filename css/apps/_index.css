@@ -1,6 +1,8 @@
-@import "./dialogs/_index.css";
+@import "marks/_index.css";
 
 @import "common/_index.css";
+@import "dialogs/_index.css";
+
 @import "action-selector.css";
 @import "troubleshooter.css";
 @import "compendium-browser.css";
