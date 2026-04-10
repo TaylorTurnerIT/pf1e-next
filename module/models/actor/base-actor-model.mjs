@@ -9,7 +9,11 @@ import { CompactingMixin } from "@models/mixins/compacting-mixin.mjs";
  */
 export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataModel) {
   prepareBaseData() {
-    this.resources ??= {};
+    this.resources = Object.create(null);
+  }
+
+  prepareDerivedData() {
+    this._updateResources(true);
   }
 
   /**
@@ -109,4 +113,68 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
    * @returns {object}
    */
   getInitiativeOptions() {}
+
+  /* ----- Resources ----- */
+
+  /**
+   * @internal
+   * @param {boolean} error
+   */
+  _updateResources(error) {
+    for (const item of this.parent.items) {
+      if ("uses" in item.system.schema.fields) {
+        this._updateResource(item, { warnOnDuplicate: error });
+      }
+    }
+  }
+
+  /**
+   * Update Item Resource
+   *
+   * @internal
+   * @category Document
+   * @param {ItemPF} item - the item to add to the actor's resources
+   * @param {object} [options] - extra options
+   * @param {boolean} [options.warnOnDuplicate] - Skips warning if item tag already exists in dictionary flags
+   * @returns {boolean} True if resources were set
+   */
+  _updateResource(item, { warnOnDuplicate = true } = {}) {
+    if (item.type === "spell") return false;
+    if (item.links.charges) return false; // Don't create resource for items that are inheriting charges
+    if (!item.isCharged) return false;
+    if (item.isSingleUse) return false;
+    if (item.isPhysical) return false;
+
+    // Ignore items that don't have tag in their schema
+    if (!("tag" in item.system.schema.fields)) return;
+
+    const tag = item.system.tag;
+    if (!tag) console.error("Attempting create resource on tagless item", item);
+
+    if (warnOnDuplicate && this.resources[tag] && this.parent.isOwner) {
+      const msg = game.i18n.format("PF1.Warning.DuplicateTag", {
+        actor: this.parent.uuid,
+        item: item.name,
+        tag,
+      });
+      const wrapInfo = (d) => ({ name: d.name, type: d.type, uuid: d.uuid, document: d });
+      console.warn(msg, "\n", { conflicting: wrapInfo(item), prior: wrapInfo(this.resources[tag].item) });
+      ui.notifications?.warn(msg, { console: false });
+    }
+
+    this.resources[tag] = new pf1.documents.actor.components.Resource(item);
+
+    return true;
+  }
+
+  /**
+   * Callback for when the system thinks the item is fully ready.
+   *
+   * @experimental
+   * @abstract
+   * @param {ItemPF} item
+   */
+  _onItemReady(item) {
+    this._updateResource(item, { warnOnDuplicate: false });
+  }
 }

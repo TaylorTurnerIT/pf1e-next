@@ -241,6 +241,8 @@ export class ActorBasePF extends Actor {
     // Partial change application
     // Why does the simple set exist?
     pf1.documents.actor.changes.applyChanges(this, { simple: true });
+
+    this._prepareLinks();
   }
 
   /**
@@ -1256,13 +1258,9 @@ export class ActorBasePF extends Actor {
     // Example: `@skills.hea.rank >= 10 ? 6 : 3` doesn't work well without this
     this._rollData = null;
 
-    // Setup links
-    this.prepareItemLinks();
-
-    // Update dependant data and resources
+    // Update dependant data
     for (const item of this.items) {
       item._prepareDependentData();
-      this._updateItemResources(item);
     }
 
     pf1.documents.actor.changes.applyChanges(this);
@@ -1285,7 +1283,7 @@ export class ActorBasePF extends Actor {
    * @internal
    * @category Internal
    */
-  prepareItemLinks() {
+  _prepareLinks() {
     for (const item of this.items) {
       const links = item.system.links;
       if (!links) continue;
@@ -1318,45 +1316,8 @@ export class ActorBasePF extends Actor {
   _finalizeItems() {
     for (const item of this.items) {
       item._finalizeData();
-      this._updateItemResources(item, { warnOnDuplicate: false });
+      this.system._onItemReady?.(item);
     }
-  }
-
-  /**
-   * @internal
-   * @category Document
-   * @param {ItemPF} item - the item to add to the actor's resources
-   * @param {object} [options] - extra options
-   * @param {boolean} [options.warnOnDuplicate] - Skips warning if item tag already exists in dictionary flags
-   * @returns {boolean} True if resources were set
-   */
-  _updateItemResources(item, { warnOnDuplicate = true } = {}) {
-    if (item.type === "spell") return false;
-    if (item.links.charges) return false; // Don't create resource for items that are inheriting charges
-    if (!item.isCharged) return false;
-    if (item.isSingleUse) return false;
-    if (item.isPhysical) return false;
-
-    // Ignore items that don't have tag in their schema
-    if (!("tag" in item.system.schema.fields)) return;
-
-    const tag = item.system.tag;
-    if (!tag) console.error("Attempting create resource on tagless item", item);
-
-    if (warnOnDuplicate && this.system.resources[tag] && this.isOwner) {
-      const msg = game.i18n.format("PF1.Warning.DuplicateTag", {
-        actor: this.uuid,
-        item: item.name,
-        tag,
-      });
-      const wrapInfo = (d) => ({ name: d.name, type: d.type, uuid: d.uuid, document: d });
-      console.warn(msg, "\n", { conflicting: wrapInfo(item), prior: wrapInfo(this.system.resources[tag].item) });
-      ui.notifications?.warn(msg, { console: false });
-    }
-
-    this.system.resources[tag] = new pf1.documents.actor.components.Resource(item);
-
-    return true;
   }
 
   /**

@@ -764,7 +764,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
 
     // Don't bother with charge linking if not on actor
     const actor = this.parent.actor;
-    if (!actor) return;
+    if (actor?._embeddedPrepared !== true) return;
 
     const chargeSource = links.charges;
 
