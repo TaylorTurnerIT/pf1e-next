@@ -96,12 +96,23 @@ export class ActorBasePF extends Actor {
         enumerable: false,
         configurable: true, // Needed to reset
       },
+      _rollData: {
+        value: null,
+        enumerable: false,
+        writable: true,
+      },
+      _visionSharingSheet: {
+        value: null,
+        enumerable: false,
+        writable: true,
+      },
     });
   }
 
   /**
    * @hidden
    * @override
+   * @category Foundry API
    * @param {Item|Actor} parent - Parent document
    * @param {"items"|"effects"} collection - Collection name
    * @param {Item[]|ActiveEffect[]} documents - Created documents
@@ -125,6 +136,7 @@ export class ActorBasePF extends Actor {
    * Handle condition track toggling post active effect creation if there's still some issues.
    *
    * @internal
+   * @category Internal
    * @param {ActiveEffect[]} documents - Updated active effect documents
    * @returns {Promise<object>} - Result from {@link ActorPF.setConditions}
    */
@@ -164,6 +176,7 @@ export class ActorBasePF extends Actor {
   /**
    * @hidden
    * @override
+   * @category Foundry
    * @param {*} parent - Parent document
    * @param {"items"|"effects"} collection - Collection name
    * @param {Item|ActiveEffect[]} documents - Document array
@@ -195,6 +208,7 @@ export class ActorBasePF extends Actor {
    * @todo - The condition notification needs to be smarter.
    *
    * @internal
+   * @category Internal
    * @param {Record<string,boolean>} conditions - Condition toggle state
    */
   _conditionToggleNotify(conditions = {}) {
@@ -206,6 +220,7 @@ export class ActorBasePF extends Actor {
   /**
    * @override
    * @hidden
+   * @category Foundry
    */
   prepareEmbeddedDocuments() {
     super.prepareEmbeddedDocuments();
@@ -232,6 +247,7 @@ export class ActorBasePF extends Actor {
    * Prepare {@link changes} and {@link changeOverrides}
    *
    * @internal
+   * @category Internal
    */
   _prepareChanges() {
     /** @type {ItemChange[]} */
@@ -327,6 +343,10 @@ export class ActorBasePF extends Actor {
     }
   }
 
+  /**
+   * @internal
+   * @category Internal
+   */
   _prepareChangeFlags() {
     // Parse change flags
     for (const i of this.items) {
@@ -345,8 +365,9 @@ export class ActorBasePF extends Actor {
    * Called just before the first change is applied, and after every change is applied.
    * Sets additional variables (such as spellbook range)
    *
-   * @internal
    * @abstract
+   * @internal
+   * @category Internal
    */
   _refreshDerivedData() {
     this.system._refreshDerivedData?.();
@@ -356,6 +377,7 @@ export class ActorBasePF extends Actor {
    * Retrieve valid skill change targets for this actor.
    *
    * @abstract
+   * @category Internal
    * @returns {Array<string>} - Skill target array
    */
   get _skillTargets() {
@@ -366,6 +388,7 @@ export class ActorBasePF extends Actor {
    * Prepare boolean and dictionary flags.
    *
    * @protected
+   * @category Internal
    */
   _prepareItemFlags() {
     const items = this.allItems;
@@ -417,6 +440,7 @@ export class ActorBasePF extends Actor {
   /**
    * Retrieve source details regarding a change target.
    *
+   * @category Advanced
    * @example
    * ```js
    * actor.getSourceDetails("system.attributes.hp.max");
@@ -597,7 +621,9 @@ export class ActorBasePF extends Actor {
   /**
    * Get source details from items.
    *
+   * @internal
    * @experimental
+   * @category Internal
    * @param {string} path
    * @param {Array<SourceInfo>} sources
    */
@@ -842,6 +868,7 @@ export class ActorBasePF extends Actor {
    *
    * @internal
    * @protected
+   * @category Internal
    * @param {string} traitKey
    * @param {Array<pf1.components.SourceInfo>} sources
    */
@@ -889,19 +916,12 @@ export class ActorBasePF extends Actor {
   }
 
   /**
-   * Get item by its identifier tag.
-   *
-   * @param {string} tag - Desired tag.
-   * @returns {Item|undefined} - Matching item or undefined if no item is found.
-   */
-  getItemByTag(tag) {
-    return this.items.find((o) => o.system.tag === tag);
-  }
-
-  /**
    * Cached override
    *
+   * @internal
+   * @hidden
    * @override
+   * @category Foundry
    * @type {ItemTypesMap}
    */
   get itemTypes() {
@@ -931,8 +951,9 @@ export class ActorBasePF extends Actor {
   }
 
   /**
-   * Returns first active owner, favoring players and GM as fallback.
+   * Returns first active owner, favoring players and uses active GM as fallback.
    *
+   * @category Advanced
    * @type {User|null}
    */
   get activeOwner() {
@@ -948,6 +969,7 @@ export class ActorBasePF extends Actor {
   /**
    * Get related combatants.
    *
+   * @category Advanced
    * @param {Combat} [combat=game.combat] Combat instance
    * @returns {Combatant[]} Related combatants.
    */
@@ -958,6 +980,7 @@ export class ActorBasePF extends Actor {
   /**
    * Whether current user can see through this actor.
    *
+   * @category Advanced
    * @type {boolean}
    */
   get sharesVision() {
@@ -971,6 +994,7 @@ export class ActorBasePF extends Actor {
   /**
    * Deletes expired temporary active effects and disables linked expired buffs.
    *
+   * @category Advanced
    * @param {object} [options] Additional options
    * @param {Combat} [options.combat] Combat to expire data in, if relevant
    * @param {number} [options.worldTime] - World time
@@ -979,6 +1003,7 @@ export class ActorBasePF extends Actor {
    * @param {number} [options.initiative] - Initiative based expiration marker
    * @param {DocumentModificationContext} [context] Document update context
    * @throws {Error} - With insufficient permissions to control the actor.
+   * @returns {void}
    */
   async expireActiveEffects(
     { combat, timeOffset = 0, worldTime = null, event = null, initiative = null } = {},
@@ -1051,7 +1076,7 @@ export class ActorBasePF extends Actor {
       promises.push(p);
     }
 
-    return Promise.all(promises);
+    await Promise.all(promises);
   }
 
   /**
@@ -1060,6 +1085,7 @@ export class ActorBasePF extends Actor {
    * Called by {@link pf1.canvas.TokenHUDPF TokenHUD}
    *
    * @todo Add separate listener for buffs
+   * @category Foundry
    * @override
    * @hidden
    * @param {string} statusId - Status/condition ID
@@ -1108,7 +1134,8 @@ export class ActorBasePF extends Actor {
   /**
    * Condition immunities
    *
-   * @internal
+   * @experimental
+   * @category Advanced
    * @returns {Set<string>} - Set of immunity IDs.
    */
   getConditionImmunities() {
@@ -1142,15 +1169,20 @@ export class ActorBasePF extends Actor {
    * Per-actor type initiative options
    *
    * @abstract
-   * @returns {object} - Options object
+   * @experimental
+   * @category Internal
+   * @returns {object | undefined} - Options object
    */
   getInitiativeOptions() {
-    // TODO: Pull these from system model if possible
-    return {};
+    return this.system.getInitiativeOptions?.();
   }
 
   /**
    * Initialization before system or document prepareBaseData()
+   *
+   * @internal
+   * @hidden
+   * @category Internal
    */
   _initData() {
     // Reset previous information
@@ -1174,6 +1206,7 @@ export class ActorBasePF extends Actor {
    * - Only because system.prepareBaseData() runs before this.prepareBaseData()
    * @override
    * @hidden
+   * @category Foundry
    */
   prepareData() {
     this._initData();
@@ -1190,18 +1223,17 @@ export class ActorBasePF extends Actor {
    * @remarks - Called after system.prepareBaseData() by Foundry
    *
    * @override
+   * @category Foundry
    */
   prepareBaseData() {
     super.prepareBaseData();
 
-    Object.defineProperties(this, {
-      // For preventing items accessing other embedded items too early
-      _embeddedPrepared: {
-        value: false,
-        enumerable: false,
-        writable: false,
-        configurable: true,
-      },
+    // For preventing items accessing other embedded items too early
+    Object.defineProperty(this, "_embeddedPrepared", {
+      value: false,
+      enumerable: false,
+      writable: false,
+      configurable: true,
     });
 
     if (Hooks.events.pf1PrepareBaseActorData?.length) {
@@ -1210,9 +1242,78 @@ export class ActorBasePF extends Actor {
   }
 
   /**
+   * Augment the basic actor data with additional dynamic data.
    *
-   *
+   * @override
+   * @hidden
+   * @category Foundry
+   */
+  prepareDerivedData() {
+    super.prepareDerivedData();
+
+    // Reset roll data cache
+    // Some changes act wonky without this
+    // Example: `@skills.hea.rank >= 10 ? 6 : 3` doesn't work well without this
+    this._rollData = null;
+
+    // Setup links
+    this.prepareItemLinks();
+
+    // Update dependant data and resources
+    for (const item of this.items) {
+      item._prepareDependentData();
+      this._updateItemResources(item);
+    }
+
+    pf1.documents.actor.changes.applyChanges(this);
+    this._refreshDerivedData();
+
+    if (Hooks.events.pf1PrepareDerivedActorData?.length) {
+      Hooks.callAll("pf1PrepareDerivedActorData", this);
+    }
+
+    this.system._preparePostChanges();
+
+    // Reset roll data cache again to include processed info
+    this._rollData = null;
+
+    this._finalizeProtectionsAndWeaknesses();
+    this._finalizeItems();
+  }
+
+  /**
    * @internal
+   * @category Internal
+   */
+  prepareItemLinks() {
+    for (const item of this.items) {
+      const links = item.system.links;
+      if (!links) continue;
+
+      for (const type of Object.keys(links)) {
+        for (const link of links[type]) {
+          // HACK: fromUuid[Sync]() causes recursive synth actor initialization at world launch, so we do this instead
+          if (!link.uuid) {
+            console.warn(`"${item.name}" on "${this.name}" has invalid link in "${type}"`, { link, item });
+            continue;
+          }
+
+          // Ignore non-relative links
+          if (!link.uuid.startsWith(".")) continue;
+
+          const linkData = foundry.utils.parseUuid(link.uuid, { relative: this });
+          const linkedItem = this.items.get(linkData?.id);
+          if (!linkedItem) continue; // Ignore items not on current actor
+
+          if (type === "children") linkedItem.links.parent = item;
+        }
+      }
+    }
+  }
+
+  /**
+   * @internal
+   * @category Document
    */
   _finalizeItems() {
     for (const item of this.items) {
@@ -1223,6 +1324,7 @@ export class ActorBasePF extends Actor {
 
   /**
    * @internal
+   * @category Document
    * @param {ItemPF} item - the item to add to the actor's resources
    * @param {object} [options] - extra options
    * @param {boolean} [options.warnOnDuplicate] - Skips warning if item tag already exists in dictionary flags
@@ -1260,14 +1362,126 @@ export class ActorBasePF extends Actor {
   /**
    * @override
    * @hidden
+   * @category Foundry
    */
   getRollData(options) {
     return this.system.getRollData?.(options) ?? this.system;
   }
 
   /**
+   * Movement details for current movement
+   *
+   * @abstract
+   * @category Advanced
+   * @param {MovementType} type
+   * @returns {MovementInfo|undefined}
+   */
+  getMovement(type) {
+    return this.system.getMovement?.(type);
+  }
+
+  /**
+   * @deprecated
+   * @returns {ItemPF[]} All items on this actor, including those in containers.
+   */
+  get allItems() {
+    return [...this.containerItems, ...this.items];
+  }
+
+  /**
+   * All items this actor is holding in containers.
+   *
+   * @deprecated
+   * @internal
+   * @type {ItemPF[]}
+   */
+  get containerItems() {
+    /** @type {Array<ItemPF>} */
+    const items = [];
+
+    /**
+     * @param {pf1.documents.item.ItemContainerPF} container - Item doc
+     */
+    function getContainerContents(container) {
+      if (container.type !== "container") return;
+
+      for (const item of container.items) {
+        items.push(item);
+        getContainerContents(item);
+      }
+    }
+
+    for (const container of this.itemTypes.container) {
+      getContainerContents(container);
+    }
+
+    return items;
+  }
+
+  /**
+   * Get Defenses
+   *
+   * Calls `this.system.getDefenses()`.
+   *
+   * @category User
+   * @returns {Defenses | void} - Collected defense data
+   */
+  getDefenses() {
+    return this.system.getDefenses?.();
+  }
+
+  /**
+   * Get challenge rating.
+   * Applies CR offset modifications from templates.
+   *
+   * @internal
+   * @deprecated
+   * @category User
+   * @param {object} [options] - Additional options
+   * @returns {number} - CR
+   */
+  getCR(options) {
+    this.system.getCR?.(options) ?? NaN;
+  }
+
+  /**
+   * Categorize classes
+   *
+   * @internal
+   * @category Internal
+   * @param {Item} classes - Class items. Must be already sorted as needed.
+   * @returns {Array<Item[]>} - Array of class groups in order of priority
+   */
+  static _getCategorizedClasses(classes) {
+    const pc = [],
+      npc = [],
+      racial = [];
+
+    for (const cls of classes) {
+      if (cls.subType === "racial") racial.push(cls);
+      else if (cls.subType === "npc") npc.push(cls);
+      else pc.push(cls);
+    }
+
+    return [racial, pc, npc];
+  }
+
+  /* ----- Utility ----- */
+
+  /**
+   * Actor's current race item.
+   *
+   * @category User
+   * @type {pf1.documents.item.ItemRacePF|null}
+   */
+  get race() {
+    return this.itemTypes.race[0] ?? null;
+  }
+
+  /**
    * Easy way to toggle a condition.
    *
+   * @category User
    * @example
    * Toggle Dazzled
    * ```js
@@ -1292,6 +1506,7 @@ export class ActorBasePF extends Actor {
   /**
    * Easy way to set a condition.
    *
+   * @category User
    * @example
    * Enable Dazzled
    * ```js
@@ -1317,6 +1532,7 @@ export class ActorBasePF extends Actor {
    * Set state of multiple conditions.
    * Also handles condition tracks to minimize number of updates.
    *
+   * @category User
    * @example
    * Enable Blinded and Shaken conditions but disable Sleeping
    * ```js
@@ -1449,6 +1665,7 @@ export class ActorBasePF extends Actor {
   /**
    * Easy way to determine whether this actor has a condition.
    *
+   * @category User
    * @example
    * Test if user is grappled
    * ```js
@@ -1471,94 +1688,249 @@ export class ActorBasePF extends Actor {
   }
 
   /**
-   * Movement details for current movement
+   * Apply damage or healing to actor.
    *
-   * @abstract
-   * @param {MovementType} type
-   * @returns {MovementInfo|undefined}
-   */
-  getMovement(type) {
-    return this.system.getMovement?.(type);
-  }
-
-  /**
-   * @returns {ItemPF[]} All items on this actor, including those in containers.
-   */
-  get allItems() {
-    return [...this.containerItems, ...this.items];
-  }
-
-  /**
-   * All items this actor is holding in containers.
+   * Does not handle ER/DR or anything else special.
    *
-   * @internal
-   * @type {ItemPF[]}
+   * @see {@link ActorPF.applyDamage} - For more general use.
+   *
+   * @category User
+   * @example
+   * Cause 10 damage
+   * ```js
+   * await actor.applyDamage(10);
+   * ```
+   * Heal 10 damage
+   * ```js
+   * await actor.applyDamage(-10);
+   * ```
+   * Apply 3 damage directly to Wounds instead of Vigor
+   * ```js
+   * await actor.applyDamage(3, { asWounds: true });
+   * ```
+   *
+   * @hooks
+   * - `pf1ApplyDamage`
+   *
+   * @param {number} value - Value to adjust health by. Positive values deal damage, negative values heal.
+   * @param {ApplyDamageOptions} [options] Additional options. This object will be transformed in-place as the damage application is processed.
+   * @returns {Promise<Actor|false>} - Updated actor or false.
    */
-  get containerItems() {
-    /** @type {Array<ItemPF>} */
-    const items = [];
+  async applyDamage(value = 0, options = {}) {
+    options = { ...options, value };
 
-    /**
-     * @param {pf1.documents.item.ItemContainerPF} container - Item doc
-     */
-    function getContainerContents(container) {
-      if (container.type !== "container") return;
+    // Apply defaults
+    options.asWounds ??= false;
+    options.asNonlethal ??= false;
+    options.dualHeal ??= game.settings.get("pf1", "dualHeal");
+    options.reduction ??= 0;
+    options.ratio ??= 1;
 
-      for (const item of container.items) {
-        items.push(item);
-        getContainerContents(item);
+    // Call hook
+    Hooks.callAll("pf1ApplyDamage", this, options);
+
+    // Re-establish value in case the hooks modified it
+    value = options.value;
+
+    const { asWounds, asNonlethal, critMult, dualHeal, reduction, ratio } = options;
+    const isHealing = value < 0;
+
+    // Apply ratio and reduction
+    value = Math.floor(value * ratio);
+    if (value < 0) value += Math.min(-value, reduction);
+    else value -= Math.min(value, reduction);
+    value = Math.floor(value); // Round again just for sake of sanity
+
+    console.debug("PF1 | Apply Damage |", value, "to", this.name, `[${this.uuid}]`);
+
+    /** @type {pf1.applications.settings.HealthConfigModel} */
+    const healthConfig = game.settings.get("pf1", "healthConfig");
+
+    if (value === 0) {
+      console.warn("Attempting to apply 0 damage.");
+      return false;
+    }
+
+    if (!this.isOwner) {
+      ui.notifications.warn("PF1.Error.NoActorPermissionAlt", { format: { name: this.name } });
+      return false;
+    }
+
+    const useWoundsAndVigor = healthConfig.getActorConfig(this).rules?.useWoundsAndVigor ?? false,
+      hp = useWoundsAndVigor ? this.system.attributes.vigor : this.system.attributes.hp;
+    // Cancel if no health data is found
+    if (!hp) throw new Error("No health data found!");
+
+    const tmp = hp.temp || 0;
+
+    const updateData = {};
+
+    // Wounds & Vigor
+    if (useWoundsAndVigor) {
+      const currentHealth = hp.value;
+      let woundAdjust = 0;
+
+      if (asWounds) {
+        woundAdjust -= value;
+        value = 0;
+      }
+
+      // Temp HP adjustment
+      const dt = value > 0 ? Math.min(tmp, value) : 0;
+      value -= dt;
+
+      // Nonlethal damage
+      if (asNonlethal && value > 0) {
+        if (currentHealth > 0) {
+          value = Math.min(currentHealth, value);
+        } else {
+          woundAdjust -= Math.max(critMult, 1);
+          value = 0; // No other bleedover to wounds
+        }
+      }
+
+      // Create update data
+      if (dt !== 0) updateData["system.attributes.vigor.temp"] = tmp - dt;
+      if (value !== 0) {
+        let newHP = Math.min(currentHealth - value, hp.max);
+        if (value > 0) {
+          if (newHP < 0) {
+            woundAdjust -= -newHP;
+            if (critMult > 0) woundAdjust -= critMult;
+            newHP = 0;
+          }
+        }
+
+        if (newHP !== hp.value) updateData["system.attributes.vigor.value"] = newHP;
+      }
+
+      if (woundAdjust !== 0) {
+        const wounds = this.system.attributes.wounds;
+        updateData["system.attributes.wounds.value"] = Math.clamp(wounds.value + woundAdjust, 0, wounds.max);
       }
     }
+    // Normal Hit Points
+    else {
+      // Nonlethal damage
+      let nld = 0;
+      if (asNonlethal) {
+        if (value > 0) {
+          nld = Math.min(hp.max - hp.nonlethal, value);
+          value -= nld;
+        }
+        // Nonlethal healing
+        else if (value < 0) {
+          nld = value;
+          value = 0;
+        }
+      }
+      // Dual healing heals also nonlethal
+      else if (isHealing && dualHeal) {
+        nld = value;
+      }
 
-    for (const container of this.itemTypes.container) {
-      getContainerContents(container);
+      // Temp HP adjustment
+      const dt = isHealing ? 0 : Math.min(tmp, value);
+
+      // Create update data
+      if (nld !== 0) updateData["system.attributes.hp.nonlethal"] = Math.max(0, hp.nonlethal + nld);
+      if (dt !== 0) updateData["system.attributes.hp.temp"] = tmp - dt;
+      const newHp = Math.min(hp.value - (value - dt), hp.max);
+      if (newHp !== hp.value) updateData["system.attributes.hp.value"] = newHp;
     }
 
-    return items;
+    return this.update(updateData);
   }
 
   /**
-   * Get Defenses
+   * Apply damage to the token or tokens which are currently controlled.
    *
-   * Calls `this.system.getDefenses()`.
+   * If Shift is held, will prompt for adjustments based on damage reduction and energy resistances.
    *
-   * @returns {Defenses | void} - Collected defense data
+   * @category User
+   * @param {number} value - The amount of damage to deal. Negative values heal instead.
+   * @param {TargetedApplyDamageOptions} [options] - Object containing default settings for overriding
+   * @throws {Error} - If no valid targets are provided.
+   * @returns {Promise<false|Actor[]>} - False if cancelled or array of updated actors.
    */
-  getDefenses() {
-    return this.system.getDefenses?.();
-  }
+  static async applyDamage(value = 0, options = {}) {
+    // Get targets if none are provided
+    if (!options.targets?.length) options.targets = canvas.tokens.controlled;
+    if (!options.targets?.length && game.user.character) options.targets = [game.user.character];
 
-  /**
-   * Get challenge rating.
-   * Applies CR offset modifications from templates.
-   *
-   * @internal
-   * @deprecated
-   * @param {object} [options] - Additional options
-   * @returns {number} - CR
-   */
-  getCR(options) {
-    this.system.getCR?.(options) ?? NaN;
-  }
+    // Make sure targets are all actors
+    options.targets = options.targets.map((t) => t.actor || t).filter((t) => t instanceof Actor);
 
-  /**
-   * Categorize classes
-   *
-   * @internal
-   * @param {Item} classes - Class items. Must be already sorted as needed.
-   * @returns {Array<Item[]>} - Array of class groups in order of priority
-   */
-  static _getCategorizedClasses(classes) {
-    const pc = [],
-      npc = [],
-      racial = [];
+    console.debug("PF1 | Apply Damage |", value, "to", options.targets.length, "target(s)");
 
-    for (const cls of classes) {
-      if (cls.subType === "racial") racial.push(cls);
-      else if (cls.subType === "npc") npc.push(cls);
-      else pc.push(cls);
+    if (options.targets.length === 0) {
+      if (options.interactive) ui.notifications.warn("PF1.Warning.NoActorSelected", { localize: true, console: false });
+      throw new Error("No valid targets");
     }
 
-    return [racial, pc, npc];
+    if (value === 0 || !Number.isFinite(value)) {
+      // TODO: Display notification if interactive
+      console.warn("Attempting to apply 0 damage.");
+      return false;
+    }
+
+    // HACK: Infer nonlethal
+    if (options.instances?.length && options.asNonlethal === undefined) {
+      options.asNonlethal = options.instances.every((t) => t.types.has("nonlethal"));
+      if (options.asNonlethal) console.debug("PF1 | Damage inferred as nonlethal");
+    }
+
+    // Apply defaults
+    options.asNonlethal ??= false;
+    options.critMult ??= 0;
+    options.asWounds ??= false;
+
+    // @deprecated
+    if (typeof options.forceDialog === "boolean") {
+      foundry.utils.logCompatibilityWarning(
+        "forceDialog option for ActorPF#applyDamage() is deprecated in favor of dialog option.",
+        {
+          since: "PF1 vNEXT",
+          until: "PF1 vNEXT+1",
+        }
+      );
+      options.dialog ??= options.forceDialog;
+    }
+
+    // TODO (#3392): this logic is repeated a lot and could be refactored
+    // Use provided setting or fall back to default setting
+    let showDialog = options.dialog ?? !game.settings.get("pf1", "skipApplyDamageDialogs");
+    // Invert choice if shift is held
+    // Calling code should not supply event option if this is not desirable.
+    if (options.event?.shiftKey) showDialog = !showDialog;
+
+    if (!showDialog) {
+      const promises = options.targets.map((t) => {
+        const tOptions = foundry.utils.deepClone(options);
+        // Copy instances so modifying them doesn't alter instances on other targets
+        tOptions.instances = tOptions.instances?.map((i) => new pf1.models.action.DamagePartModel(i.toObject()));
+        return t.applyDamage(value, tOptions);
+      });
+      return Promise.all(promises);
+    }
+
+    // Open dialog
+    options.value = value;
+
+    // TODO: This does not return updated documents
+    const rv = await pf1.applications.ApplyDamage.wait(options);
+    if (!rv) return false;
+    return rv.updated;
+  }
+
+  /**
+   * Get item by its identifier tag.
+   *
+   * @category User
+   * @param {string} tag - Desired tag.
+   * @returns {Item|undefined} - Matching item or undefined if no item is found.
+   */
+  getItemByTag(tag) {
+    return this.items.find((o) => o.system.tag === tag);
   }
 }

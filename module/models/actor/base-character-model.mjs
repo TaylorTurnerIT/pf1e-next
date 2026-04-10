@@ -2898,4 +2898,23 @@ export class BaseCharacterModel extends BaseActorModel {
       this.parent._updateTokenSize();
     }
   }
+
+  /* ----- Change System ----- */
+
+  /**
+   * Change target paths for spellbooks on the actor.
+   *
+   * @protected
+   * @type {Array<string>}
+   */
+  getChangeTargets() {
+    const spellTargets = [];
+
+    // Add caster level and concentration to targets
+    for (const bookId of Object.keys(this._source.spells ?? {})) {
+      spellTargets.push(`cl.book.${bookId}`, `concn.${bookId}`);
+    }
+
+    return spellTargets;
+  }
 }

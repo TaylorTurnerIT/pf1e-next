@@ -280,4 +280,11 @@ export class HauntModel extends BaseActorModel {
     /** @type {pf1.documents.components.Trait<HauntTemplates>} */
     this.templates = new pf1.documents.components.Trait(this.templates, labels);
   }
+
+  /** @inheritDoc */
+  getInitiativeOptions() {
+    return {
+      check: false,
+    };
+  }
 }

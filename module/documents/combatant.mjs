@@ -53,7 +53,7 @@ export class CombatantPF extends Combatant {
    * Synchronized with Foundry VTT 12.331
    */
   getInitiativeRoll(formula, d20 = null, bonus = null) {
-    const options = this.actor?.getInitiativeOptions?.() ?? {};
+    const options = this.actor?.getInitiativeOptions() ?? {};
 
     formula ||= this._getInitiativeFormula(d20);
     const rollData = this.actor?.getRollData() || {};
@@ -84,7 +84,7 @@ export class CombatantPF extends Combatant {
   _getInitiativeFormula(d20) {
     const defaultParts = [];
 
-    const options = this.actor?.getInitiativeOptions?.() ?? {};
+    const options = this.actor?.getInitiativeOptions() ?? {};
     if (options.check !== false) {
       defaultParts.push(d20 || pf1.dice.D20RollPF.standardRoll);
     }

@@ -80,7 +80,7 @@ export class CombatPF extends Combat {
     if (!skipDialog) {
       let check = true;
       if (roller) {
-        const opts = roller.actor?.getInitiativeOptions?.();
+        const opts = roller.actor?.getInitiativeOptions() ?? {};
         if (opts.check === false) check = false;
       }
 

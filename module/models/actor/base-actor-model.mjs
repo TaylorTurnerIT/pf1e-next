@@ -14,6 +14,7 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
 
   /**
    * @abstract
+   * @category Extension API
    */
   _finalizeData() {}
 
@@ -21,6 +22,7 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
    * Prepare changes specific to this actor type
    *
    * @abstract
+   * @category Extension API
    * @param {pf1.components.ItemChange[]} changes
    */
   _prepareChanges(changes) {}
@@ -31,6 +33,7 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
    * This is called inside prepareDerivedData()
    *
    * @abstract
+   * @category Extension API
    */
   _preparePostChanges() {}
 
@@ -40,19 +43,24 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
    * This is before changes and before prepareDerivedData()
    *
    * @abstract
+   * @category Extension API
    */
   _prepareDependentData() {}
 
   /**
    * Prepare `actor.changeFlags` alterations.
    *
-   * @category Document
    * @abstract
+   * @category Extension API
    */
   _prepareChangeFlags() {}
 
   /**
    * Generate generic labels.
+   *
+   * @abstract
+   * @category Extension API
+   * @returns {object}
    */
   getLabels() {}
 
@@ -60,6 +68,7 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
    * Actor appropriate token size
    *
    * @abstract
+   * @category Extension API
    * @returns {import("@root/config").TokenSize | void}
    */
   getTokenSize() {}
@@ -68,6 +77,7 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
 
   /**
    * @hidden
+   * @category Foundry
    * @param {object} changed
    * @param {object} context
    * @param {string} userId
@@ -79,4 +89,24 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
       this.parent.updateVision(true, true);
     }
   }
+
+  /* ----- Change System ----- */
+
+  /**
+   * Custom change targets for this actor type
+   *
+   * @abstract
+   * @category Extension API
+   * @returns {Array<string>}
+   */
+  getChangeTargets() {}
+
+  /**
+   * Initiative rolling options
+   *
+   * @abstract
+   * @category Extension API
+   * @returns {object}
+   */
+  getInitiativeOptions() {}
 }

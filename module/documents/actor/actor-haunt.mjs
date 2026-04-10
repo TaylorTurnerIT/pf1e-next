@@ -93,11 +93,4 @@ export class ActorHauntPF extends ActorPF {
     }
     return 4;
   }
-
-  /** @inheritDoc */
-  getInitiativeOptions() {
-    return {
-      check: false,
-    };
-  }
 }
