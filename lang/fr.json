@@ -921,7 +921,22 @@
     "Use": "Utiliser",
     "Regeneration": "Régénération",
     "FastHealing": "Guérison accélérée",
-    "Links": "Liens",
+    "Links": {
+      "Label": "Liens",
+      "charges": {
+        "Label": "Charges",
+        "Help": "Les objets liés héritent des charges de leur parent (cet objet)."
+      },
+      "children": {
+        "Label": "Enfants",
+        "Help": "Les enfants liés sont supprimés lors le parent (cet objet) est supprimé."
+      },
+      "supplements": {
+        "Label": "Suppléments",
+        "Help": "Les objets suppléments sont ajoutés aux cotés d'un objet lorsque ce dernier est ajouté à un acteur.",
+        "LevelHint": "Niveau auquel cet objet est ajouté."
+      }
+    },
     "Confirm": "Confirmer",
     "CROffset": "FP (compensé)",
     "Offsets": "Équilibrages",
@@ -1845,6 +1860,32 @@
           "pharmaceutical": {
             "Single": "Médicament"
           }
+        },
+        "ammo": {
+          "arrow": {
+            "Single": "Flèche"
+          },
+          "bolt": {
+            "Single": "Carreau"
+          },
+          "repeatingBolt": {
+            "Single": "Carreau (À Répétition)"
+          },
+          "slingBullet": {
+            "Single": "Bille (Fronde)"
+          },
+          "gunBullet": {
+            "Single": "Balle (Arme à Feu)"
+          },
+          "dragoonBullet": {
+            "Single": "Balle (Arme à Feu Dragon)"
+          },
+          "dart": {
+            "Single": "Fléchette"
+          },
+          "siege": {
+            "Single": "Siège"
+          }
         }
       }
     },
@@ -1989,6 +2030,9 @@
         },
         "month": {
           "Label": "Mois"
+        },
+        "combat": {
+          "Short": "Fin du Combat"
         }
       },
       "Turn": {
@@ -2082,7 +2126,8 @@
       "Known": "Connu",
       "OpenSlots": "Emplacements Libres",
       "InsufficientAbility": "Caractéristique insuffisante",
-      "InsufficientLevel": "Niveau insuffisant"
+      "InsufficientLevel": "Niveau insuffisant",
+      "LimitedCantrips": "Tours/oraisons limité"
     },
     "EditAction": "Éditer l'Action",
     "DuplicateAction": "Dupliquer l'Action",
@@ -2546,7 +2591,12 @@
       "grioth": "Grioth",
       "migo": "Mi-Go",
       "shae": "Shaé",
-      "yithian": "Yithien"
+      "yithian": "Yithien",
+      "senzar": "Senzar",
+      "shobhad": "Shobhad",
+      "urdefhan": "Urdefhan",
+      "varki": "Varki",
+      "wayang": "Wayang"
     },
     "SkillJournalHint": "Glissez-déposez un journal ou une page de journal ici pour créer un lien.",
     "Footnotes": "Notes de bas de page",
@@ -4084,7 +4134,39 @@
     "NoSummary": "Aucun sommaire.",
     "RangeIncrement": "Facteur de Portée",
     "RangePenalty": "Malus de Portée",
-    "Inherited": "Héréditaire"
+    "Inherited": "Héréditaire",
+    "Rename": "Renommer",
+    "RenameWhat": "Renommer {name}",
+    "AbilityActions": {
+      "str": {
+        "breakDoor": {
+          "Label": "Forcer la porte"
+        }
+      },
+      "con": {
+        "drowning": {
+          "Label": "Noyade"
+        },
+        "forcedMarch": {
+          "Label": "Marche Forcée"
+        },
+        "stabilize": {
+          "Label": "Stabiliser"
+        },
+        "starvation": {
+          "Label": "Faim"
+        },
+        "suffocation": {
+          "Label": "Suffoquer"
+        },
+        "run": {
+          "Label": "Courir"
+        },
+        "thirst": {
+          "Label": "Soif"
+        }
+      }
+    }
   },
   "TOKEN": {
     "VisionLowLight": "Vision nocturne",
