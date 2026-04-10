@@ -52,7 +52,20 @@
     "ApplyHalf": "Applica Metà",
     "ApplyHealing": "Applica Cura",
     "ArcaneSpellFailure": "Fallimento Incantesimi Arcani",
-    "Area": "Area",
+    "Area": {
+      "Label": "Area",
+      "Expansion": {
+        "burst": "Esplosione",
+        "emanation": "Emanazione",
+        "spread": "Propagazione"
+      },
+      "Origin": {
+        "Label": "Origine",
+        "self": "Se stessi",
+        "intersection": "Intersezione Griglia",
+        "center": "Centro del Quadretto"
+      }
+    },
     "ArmorCheckPenalty": "Penalità di Armatura alla Prova",
     "ArmorClass": "Classe Armatura",
     "Attack": "Attacco",
@@ -144,7 +157,15 @@
     "Category": "Categoria",
     "ChallengeRatingShort": "GS",
     "Changelog": "Note di Rilascio",
-    "Changes": "Modifiche",
+    "Changes": {
+      "Singular": "Modifica",
+      "Plural": "Modifiche",
+      "Empty": "Nessuna modifica.",
+      "Delete": {
+        "Title": "Elimina Modifica",
+        "Confirm": "Sei sicuro di voler eliminare questa modifica da {item}?"
+      }
+    },
     "CharacterName": "Nome del Personaggio",
     "ChargeCost": "Costo Carica",
     "ChargePlural": "Cariche",
@@ -189,16 +210,59 @@
         "entangled": {
           "Label": "Intralciato"
         }
+      },
+      "Actions": {
+        "Label": "Azioni di Concentrazione",
+        "damage": {
+          "Label": "Ferito"
+        },
+        "spell": {
+          "Label": "Distratto da un incantesimo"
+        },
+        "grappled": {
+          "Label": "In Lotta o Immobilizzato"
+        },
+        "motion": {
+          "Label": "Movimento vigoroso"
+        },
+        "weather": {
+          "Label": "T. Atmosferico Violento"
+        },
+        "defensive": {
+          "Label": "Lanciare sulla difensiva"
+        },
+        "entangled": {
+          "Label": "Intralciato"
+        }
       }
     },
     "ConcentrationBonusFormula": "Formula Bonus Concentrazione",
     "ConcentrationCheck": "Prova di Concentrazione",
     "ConcentrationNotes": "Note Concentrazione",
     "ConditionPlural": "Condizioni",
-    "Conditionals": "Modificatori Condizionali",
+    "Conditionals": {
+      "Plural": "Modificatori Condizionali",
+      "Delete": {
+        "Title": "Elimina Modificatore Condizionale: {conditional}",
+        "Confirm": "Sei sicuro di voler eliminare questo modificatore condizionale da {item}?"
+      },
+      "Modifiers": {
+        "Delete": {
+          "Title": "Elimina Effetto: {effect}",
+          "Confirm": "Sei sicuro di voler eliminare questo effetto da {item}?"
+        }
+      }
+    },
     "Confirm": "Conferma",
     "ConsumableType": "Tipo di Consumabile",
-    "ContextNotes": "Note Contestuali",
+    "ContextNotes": {
+      "Plural": "Note Contestuali",
+      "Empty": "Nessuna Nota Contestuale.",
+      "Delete": {
+        "Title": "Elimina Nota Contestuale",
+        "Confirm": "Sei sicuro di voler eliminare questa nota contestuale da {item}?"
+      }
+    },
     "ConvertCurrency": "Converti Monete",
     "CostGP": "Costo (MO)",
     "CreateAttack": "Crea Attacco",
@@ -308,7 +372,8 @@
       },
       "ModifierFormula": "Formula Modificatore Attacco",
       "ModifierTooltip": "<code>@formulaicAttack</code> può essere utilizzato per indicare quanti attacchi ci sono in sequenza.",
-      "UnFlurry": "Raffica di Colpi (Rivisitato)"
+      "UnFlurry": "Raffica di Colpi (Rivisitato)",
+      "FlurryBonus": "Raffica Iterattiva"
     },
     "FastHealing": "Guarigione Rapida",
     "FeatPlural": "Talenti",
@@ -375,7 +440,8 @@
         "hour": "A Ora",
         "day": "Al Giorno",
         "week": "Alla Settimana",
-        "charges": "Cariche"
+        "charges": "Cariche",
+        "combat": "Per Combattimento"
       }
     },
     "LinkHelpCharges": "Gli elementi collegati ereditano e condividono le cariche dall'elemento padre collegato (questo elemento).",
@@ -384,7 +450,27 @@
     "LinkTypeCharges": "Cariche",
     "LinkTypeChildren": "Figli",
     "LinkTypeClassAssociations": "Associazione di Classe",
-    "Links": "Collegamenti",
+    "Links": {
+      "Label": "Collegamenti",
+      "Empty": "Nessun elemento collegato.",
+      "charges": {
+        "Label": "Cariche",
+        "Help": "Gli elementi collegati ereditano le cariche da questo elemento. Gestisci il collegamento nella configurazione delle cariche dell'articolo padre."
+      },
+      "children": {
+        "Label": "Figlio",
+        "Help": "Gli elementi figlio collegati vengono rimossi dall'attore quando viene eliminato l'elemento padre collegato (questo elemento)."
+      },
+      "supplements": {
+        "Label": "Supplementi",
+        "Help": "Gli elementi supplementari vengono aggiunti insieme a questo elemento quando viene aggiunto a un attore.",
+        "LevelHint": "Livello al quale questo elemento viene aggiunto."
+      },
+      "Delete": {
+        "Title": "Rimuovi Collegamneto",
+        "Confirm": "Sei sicuro di voler eliminare questo collegamento da {item}?"
+      }
+    },
     "LongTermCare": "Cura a Lungo Termine",
     "Low": "Basso",
     "MagicItems": "Oggetti Magici",
@@ -775,7 +861,8 @@
         "Label": "Riepilogo",
         "AdventureSkills": "Gradi di abilità avventura",
         "BackgroundSkills": "Gadi abilità di Background"
-      }
+      },
+      "NoHDGain": "Nessun dado vita ottenuto."
     },
     "FavouredClassBonus": {
       "Label": "Bonus Classe Preferita",
@@ -962,7 +1049,9 @@
         "Latest": "Ultimo",
         "Major": "Maggiore",
         "Legacy": "Legacy",
-        "Version": "Versione {version}"
+        "Version": "Versione {version}",
+        "Progress": "Download e analisi del Changelog; {received} di {total} kB",
+        "Loading": "Caricamento..."
       },
       "DamageResistanceSelector": {
         "Resisted": "Contro",
@@ -1114,7 +1203,66 @@
       "ActionUse": {
         "PlacingTemplateXOfY": "Posizionamento del modello {current} di {total}. Shift-click per terminare il posizionamento.",
         "TemplatePlacementAborted": "Inserimento del modello interrotto. Azione annullata.",
-        "TemplatePlacementCountIsZeroOrNegative": "Il conteggio dei posizionamenti del modello è zero o negativo. L'azione è stata annullata."
+        "TemplatePlacementCountIsZeroOrNegative": "Il conteggio dei posizionamenti del modello è zero o negativo. L'azione è stata annullata.",
+        "NoAmmo": "Niente",
+        "SetAllAmmo": "Tutti gli attacchi impostati per utilizzare {ammo}",
+        "SetDefaultAmmo": "Munizioni predefinite impostate su {ammo} per {item}",
+        "ClearDefaultAmmo": "Munizioni predefinite rimosse da {item}"
+      },
+      "Action": {
+        "Targets": {
+          "enabled": "Token Target",
+          "disposition": {
+            "Label": "Disposizione",
+            "everyone": "Tutti",
+            "friendly": "Amichevole",
+            "hostile": "Ostile"
+          },
+          "limit": {
+            "Label": "Formula Massimo",
+            "Hint": "Numero massimo di bersagli interessati."
+          }
+        }
+      },
+      "CreateConsumable": {
+        "WandChargesHint": "Cariche rimanenti. Solo per le bacchette.",
+        "PotionHint": "50 × (Livello Incantesimo, min .5) × Livello Incantatore + Costo Materiali",
+        "WandHint": "750 × (Livello Incantesimo, min .5) × Livello Incantatore + (Costo Materiali × Utilizzi)",
+        "ScrollHint": "25 × (Livello Incantesimo, min .5) × Livello Incantatore + Costo Materiali",
+        "ScribeHint": "(LI² × 10), min 5"
+      },
+      "MacroWizard": {
+        "Title": "Macro Wizard",
+        "ActionName": "{item} ({action})",
+        "Type": {
+          "use": "Usa",
+          "card": "Mostra Card",
+          "sheet": "Apri Scheda",
+          "roll": "Tira",
+          "toggle": "Toggle"
+        },
+        "Name": {
+          "use": "Usa {name}",
+          "card": "Mostra Card {name}",
+          "sheet": "Apri Scheda {name}",
+          "toggle": "Toggle {name}",
+          "skill": "Prova {skill}",
+          "defenses": "Mostra Difese",
+          "cmb": "Bonus Prova BMC",
+          "cl": "Prova LI ({book})",
+          "concentration": "Prova Concentrazione ({book})",
+          "bab": "Prova BAB",
+          "save": "Tiro Salvezza {type}",
+          "initiative": "Prova Iniziativa",
+          "ability": "Prova {ability}",
+          "meleeAttack": "Prova Attacco in Mischia",
+          "rangedAttack": "Prova Attacco a Distanza"
+        },
+        "Options": {
+          "SkipDialog": "Salta Dialog",
+          "AnyActor": "Generico (qualsiasi attore)",
+          "SelectedTokens": "Tutti i selezionati"
+        }
       }
     },
     "Bright": "Intensa",
@@ -1187,6 +1335,14 @@
         "Progress": "Migrazione Compendi: <b>{pack}</b> [{count} document(s)]",
         "Server": "Chiamata di migrazione lato server <b>{pack}</b> [{count} document(s)]",
         "Fetching": "Recupero del contenuto del compendio: <b>{pack}</b> [{count} document(s)]"
+      },
+      "InProgressGM": "La migrazione del sistema PF1 è in corso da parte del GM. Attendere il completamento.",
+      "Unsupported": "La migrazione da PF1 {version} NON è supportata!",
+      "Mitigation": {
+        "InProgress": "Attendere prego. Consolidamento dei dati in corso per evitare il danneggiamento dei dati..."
+      },
+      "Scene": {
+        "Tokens": "Migrazione della scena: <b>{scene}</b> [{count} tokens]"
       }
     },
     "NewClassFeaturePlural": "Nuovi Privilegi di Classe",
@@ -1251,6 +1407,11 @@
       "Delete": {
         "Title": "Elimina Chiamata script: {script}",
         "Confirm": "Sei sicuro di voler eliminare questa chiamata allo script da {item}?"
+      },
+      "Control": {
+        "Create": "Crea chiamata script",
+        "Delete": "Elimina chiamata script",
+        "Edit": "Modifica chiamata script"
       }
     },
     "Help": {
@@ -1430,7 +1591,12 @@
         "tn": "N",
         "cg": "CB",
         "ne": "NM",
-        "ce": "CM"
+        "ce": "CM",
+        "l": "L",
+        "c": "C",
+        "g": "B",
+        "e": "M",
+        "n": "N"
       },
       "ng": "Neutrale Buono",
       "ce": "Caotico Malvagio",
@@ -1442,7 +1608,8 @@
       "ne": "Neutrale Malvagio",
       "e": "Male",
       "lg": "Legale Buono",
-      "ln": "Legale Neutrale"
+      "ln": "Legale Neutrale",
+      "n": "Neutrale"
     },
     "DuplicateAction": "Duplica Azione",
     "DeleteAction": "Elimina Azione",
@@ -1710,6 +1877,32 @@
           "cybertech": {
             "Single": "Cybertecnologia"
           }
+        },
+        "ammo": {
+          "arrow": {
+            "Single": "Freccia"
+          },
+          "bolt": {
+            "Single": "Quadrello"
+          },
+          "repeatingBolt": {
+            "Single": "Quadrello (Ripetizione)"
+          },
+          "slingBullet": {
+            "Single": "Proiettile (Fionda)"
+          },
+          "gunBullet": {
+            "Single": "Proiettile (Arma da Fuoco)"
+          },
+          "dragoonBullet": {
+            "Single": "Pallottola (Dragone)"
+          },
+          "dart": {
+            "Single": "Dardo"
+          },
+          "siege": {
+            "Single": "Assedio"
+          }
         }
       }
     },
@@ -1819,6 +2012,9 @@
         },
         "perm": {
           "Label": "Permanente"
+        },
+        "combat": {
+          "Short": "Fine del combattimento"
         }
       },
       "Format": "{value} {unit}",
@@ -1850,6 +2046,22 @@
         "skill": "Abilità",
         "alt": "Alt",
         "hp": "Punti Ferita"
+      },
+      "Label": {
+        "one": "Bonus Classe Preferita",
+        "many": "Bonus Classe Preferita"
+      },
+      "hp": {
+        "one": "Punto Ferita",
+        "many": "Punti Ferita"
+      },
+      "skill": {
+        "one": "Abilità",
+        "many": "Abilità"
+      },
+      "alt": {
+        "one": "Alternativa",
+        "many": "Alternative"
       }
     },
     "CompendiumBrowser": {
@@ -1871,6 +2083,12 @@
         "asc": "Ascendente",
         "desc": "Discendente",
         "relevance": "Rilevanza"
+      },
+      "Total": "{count} Elementi Totali",
+      "Results": "{count} Elementi Filtrati",
+      "ViewMode": {
+        "grid": "Visuale Griglia",
+        "list": "Visuale Lista"
       }
     },
     "WeaponProperty": {
@@ -1917,7 +2135,23 @@
       "MediumArmorFullSpeed": "Velocità Massima in Armatura Media",
       "HeavyArmorFullSpeed": "Velocità Massima in Armatura Pesante",
       "LowLightVision": "Visione Crepuscolare",
-      "SeeInDarkness": "Vedere nel Buio"
+      "SeeInDarkness": "Vedere nel Buio",
+      "Empty": "Nessun flag.",
+      "immuneToMoraleEffects": "Immune a Effetti di Morale",
+      "loseDexToAC": "Perdi Des a CA",
+      "noMediumEncumbrance": "Non influenzato da ingombro medio",
+      "noHeavyEncumbrance": "Non influenzato da Ingombro Pesante",
+      "mediumArmorFullSpeed": "Velocità massima in Armatura Media",
+      "heavyArmorFullSpeed": "Velocità massima in Armatura Pesante",
+      "lowLightVision": "Visione Crepuscolare",
+      "seeInvisibility": "Vedere Invisibilità",
+      "seeInDarkness": "Vedere nell'Oscurità",
+      "noAblScore.str": "Nessun Punteggio di Forza",
+      "noAblScore.dex": "Nessun Punteggio di Destrezza",
+      "noAblScore.con": "Nessun Punteggio di Costituzione",
+      "noAblScore.int": "Nessun Punteggio di Intelligenza",
+      "noAblScore.wis": "Nessun Punteggio di Saggezza",
+      "noAblScore.cha": "Nessun Punteggio di Carisma"
     },
     "Error": {
       "NoInitOnDuplicateCombatant": "Non è stato possibile determinare per quale combattente lanciare l'iniziativa.",
@@ -1952,7 +2186,9 @@
       "ItemNotFound": "Elemento con ID {id} non trovato",
       "NoDefenseCard": "Impossibile visualizzare la scheda di difesa. L'attore non la supporta?",
       "NoSave": "Tiro salvezza fallito. L'attore non lo supporta?",
-      "UUIDNotFound": "UUID \"{uuid}\" non ha portato a nulla di rilevante."
+      "UUIDNotFound": "UUID \"{uuid}\" non ha portato a nulla di rilevante.",
+      "InvalidIdentifier": "L'identificativo \"{id}\" non è valido.",
+      "InvalidTextDrop": "Nessun contenuto valido nei dati di rilascio."
     },
     "Activation": {
       "standard": {
@@ -2082,6 +2318,10 @@
         "action": {
           "Single": "Azione",
           "Plural": "Azioni"
+        },
+        "act": {
+          "Single": "Azione",
+          "Plural": "Azioni"
         }
       }
     },
@@ -2132,7 +2372,9 @@
       "NoConditionalTargetOptions": "Nessuna opzione di target condizionale disponibile.",
       "SameSourceCopy": "Non è consentita la copia dalla stessa fonte.",
       "SortIntoItself": "Non può ordinarsi in se stesso.",
-      "InvalidSort": "Impossibile determinare la posizione di ordinamento."
+      "InvalidSort": "Impossibile determinare la posizione di ordinamento.",
+      "CannotSelfLink": "Impossibile collegare l'elemento a se stesso.",
+      "InvalidFormula": "Formula non valida"
     },
     "Sense": {
       "tremorsense": "Percezione Tellurica",
@@ -2224,7 +2466,8 @@
       "OpenSlots": "Slot Liberi",
       "InsufficientAbility": "Punteggio di Caratteristica Insufficiente",
       "InsufficientLevel": "Livello Insufficiente",
-      "Known": "Conosciuti"
+      "Known": "Conosciuti",
+      "LimitedCantrips": "Trucchetti Limitati"
     },
     "LoadingItemsFromIndexes": "Caricamento di {items} elementi da {indexes} indici…",
     "CopyUuidToClipboard": "Copia UUID negli appunti",
@@ -2342,7 +2585,28 @@
       "grioth": "Grioth",
       "migo": "Mi-Go",
       "shae": "Shae",
-      "yithian": "Yithian"
+      "yithian": "Yithian",
+      "brethedan": "Brethedano",
+      "canto": "Canto",
+      "dtang": "Dtang",
+      "ekekeh": "Ekekeh",
+      "erutaki": "Erutaki",
+      "firstspeech": "Prima Narrazione",
+      "gholgan": "Ghol-Gan",
+      "gug": "Gug",
+      "honla": "Hon-La",
+      "hwan": "Hwan",
+      "iobaran": "Iobaran",
+      "jandelayan": "Jandelayan",
+      "minatan": "Minatano",
+      "minkaian": "Minkaiano",
+      "nagaji": "Nagaji",
+      "sakvroth": "Sakvroth",
+      "senzar": "Senzar",
+      "shobhad": "Shobhad",
+      "urdefhan": "Urdefhan",
+      "varki": "Varki",
+      "wayang": "Wayang"
     },
     "CreatureSubTypes": {
       "shapechanger": "Mutaforma",
@@ -2528,7 +2792,10 @@
     },
     "ThrownWeaponDamage": "Danno Arma da Lancio",
     "Reach": "Portata",
-    "Resizing": "Ridimensionamento",
+    "Resizing": {
+      "Label": "Ridimensionamento",
+      "Hint": "L'oggetto si ridimensiona per adattarsi alle dimensioni della creatura."
+    },
     "ActorSize": {
       "fine": "Piccolissima",
       "dim": "Minuta",
@@ -2668,13 +2935,16 @@
         "Abbr": "T"
       },
       "cold": {
-        "Label": "Freddo"
+        "Label": "Freddo",
+        "Abbr": "Fr"
       },
       "fire": {
-        "Label": "Fuoco"
+        "Label": "Fuoco",
+        "Abbr": "Fu"
       },
       "electricity": {
-        "Label": "Elettricità"
+        "Label": "Elettricità",
+        "Abbr": "E"
       },
       "sonic": {
         "Label": "Sonoro"
@@ -2810,7 +3080,8 @@
       "CMDStoppedMotion": "DMC (Fermo)",
       "Cargo": "Carico",
       "Passengers": "Occupanti",
-      "Metal": "Metallo"
+      "Metal": "Metallo",
+      "WarnNoDriver": "Nessun Guidatore!"
     },
     "NaturalArmor": "Armatura Naturale",
     "Copy": "Copia",
@@ -2870,7 +3141,10 @@
         "Label": "Prova"
       },
       "Bonus": "Bonus Prova",
-      "BonusHint": "es. 1d6[Ispirazione] + 2[Aiuto] + 1"
+      "BonusHint": "es. 1d6[Ispirazione] + 2[Aiuto] + 1",
+      "Action": {
+        "Label": "Azione"
+      }
     },
     "EnhancementInline": "+{bonus} Potenziamento",
     "Dismissable": "Interrompibile",
@@ -3338,9 +3612,14 @@
       "Autofill": "Autocompilato dal registro della fonte.",
       "DateFormat": "YYYY-MM-DD",
       "Errors": {
-        "DuplicateID": "Esiste già una voce di fonte con lo stesso ID."
+        "DuplicateID": "Esiste già una voce di fonte con lo stesso ID.",
+        "InvalidFormat": "Formato non valido",
+        "InvalidSource": "ID sorgente non trovato nel registro."
       },
-      "NewEntry": "Nuova Fonte"
+      "NewEntry": "Nuova Fonte",
+      "Warnings": {
+        "UnorderedPages": "Le pagine sono fuori servizio."
+      }
     },
     "StaticSizeHint": "Se abilitata, le dimensioni e la scala del token non vengono regolate automaticamente per adattarsi alle dimensioni del carattere.",
     "CustomVisionRules": {
@@ -3517,7 +3796,10 @@
       }
     },
     "Check": "Prova {type}",
-    "NonHumanoid": "Non Umanoide",
+    "NonHumanoid": {
+      "Label": "Non-Umanoide",
+      "Hint": "Armature e scudi per creature non umanoidi hanno costi diversi."
+    },
     "GrantedProtectionsWeaknesses": "Protezioni e debolezze concesse",
     "CombatManeuvers": {
       "drag": "Trascinare",
@@ -3987,10 +4269,118 @@
         "emulateAlignment": {
           "Label": "Emulare un Allineamento"
         }
-      }
+      },
+      "Label": "Azioni Abilità"
     },
     "ActionUsage": "Attivazione",
-    "NaturalVision": "Visione Naturale"
+    "NaturalVision": "Visione Naturale",
+    "Rename": "Rinomina",
+    "RenameWhat": "Rinomina {nome}",
+    "AbilityActions": {
+      "str": {
+        "breakDoor": {
+          "Label": "Abbattere una porta"
+        }
+      },
+      "con": {
+        "drowning": {
+          "Label": "Annegamento"
+        },
+        "forcedMarch": {
+          "Label": "Marcia Forzata"
+        },
+        "stabilize": {
+          "Label": "Stabilizzare"
+        },
+        "starvation": {
+          "Label": "Fame"
+        },
+        "suffocation": {
+          "Label": "Soffocamento"
+        },
+        "run": {
+          "Label": "Correre"
+        },
+        "thirst": {
+          "Label": "Sete"
+        }
+      }
+    },
+    "InventoryAmmo": "Munizioni",
+    "CardNotes": {
+      "effect": {
+        "One": "Nota sull'Effetto",
+        "Plural": "Note sull'Effetto",
+        "Hint": "Vengono visualizzate delle note per ogni singola istanza, ad esempio per ogni singolo attacco, in relazione ai propri effetti."
+      },
+      "footer": {
+        "One": "Nota \"a piè di pagina\"",
+        "Plural": "Note \"a piè di pagina\"",
+        "Hint": "Note visualizzate solo in fondo alla scheda della chat."
+      },
+      "Delete": {
+        "Title": "Elimina la nota della scheda",
+        "Confirm": "Sei sicuro di voler eliminare questa nota dalla scheda {item}?"
+      }
+    },
+    "Actions": {
+      "Empty": "Nessuna azione."
+    },
+    "ArmorBonus": "Bonus Armatura",
+    "Replace": "Sostituisci",
+    "NoSummary": "Nessun sommario.",
+    "ItemCreation": {
+      "Title": "Costruzione",
+      "NoDetails": "Nessun dettaglio costruzione.",
+      "CraftDC": "CD Creazione"
+    },
+    "HDProgression": {
+      "Label": "Progressione DV",
+      "Types": {
+        "normal": "Normale",
+        "animal": "1 + 3/4 (Compagno Animale)",
+        "eidolon": "3/4 (Eidolon, Fantasma e Drago)",
+        "custom": "Personalizzato"
+      }
+    },
+    "SpecialPlural": "Speciali",
+    "WeightMult": "Moltiplicatore di Peso",
+    "MaxDexBonusShort": "Max Bonus Des",
+    "ActorType": "Tipo Attore",
+    "Spellbooks": {
+      "primary": "Primario",
+      "secondary": "Secondario",
+      "tertiary": "Terziario",
+      "spelllike": "Capacità Magiche"
+    },
+    "RangeIncrement": "Incremento di Gittata",
+    "RangePenalty": "Penalità Gittata",
+    "RangeMinFormat": "{distance} {units} min.",
+    "StartingAttack": "Attacco Iniziale",
+    "ActivationTime": "Tempo di Attivazione",
+    "Cost": "Costo",
+    "OtherSource": "Ottenuto da un'altra fonte.",
+    "ChargeSourceHint": "Un elemento collegato che fornisce cariche a questo elemento. Se presente, l'origine gestirà tutto ciò che riguarda l'utilizzo di questo elemento, ad eccezione della formula di calcolo del costo in cariche.",
+    "Inherited": "Ereditato",
+    "Filter": {
+      "component": {
+        "verbal": "Filtra escludendo la componente verbale.",
+        "somatic": "Filtra escludendo la componente somatica.",
+        "material": "Filtra escludendo il componente materiale.",
+        "emotion": "Filtra escludendo la componente emotiva.",
+        "thought": "Filtra escludendo la componente del pensiero."
+      }
+    },
+    "Technology": "Tecnologia",
+    "CompendiumEntry": "Voce del Compendio",
+    "ResourceTooltip": "Seleziona l'elemento della risorsa padre",
+    "ResourcePlaceholder": "Identificatore/Tag della risorsa",
+    "SheetModes": {
+      "Edit": "Modifica",
+      "EditHint": "In modalità Modifica<br>Fai clic per passare alla modalità Riproduzione.",
+      "Play": "Riproduci",
+      "PlayHint": "In modalità Riproduzione<br>Fai clic per passare alla modalità modifica."
+    }
   },
   "TOKEN": {
     "VisionLowLight": "Visione Crepuscolare",
