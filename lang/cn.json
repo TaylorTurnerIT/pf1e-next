@@ -439,7 +439,8 @@
     "SpellLevel": "法术等级",
     "SpellSchool": "法术学派",
     "SpellComponents": {
-      "Label": "法术成分"
+      "Label": "法术成分",
+      "Misc": "杂项组件"
     },
     "SpellResistance": "法术抗力",
     "SpellEffect": "特殊效果",
