@@ -1622,7 +1622,8 @@
       "kmShort": "km",
       "in": "Polegadas",
       "cm": "Centímetros",
-      "cmShort": "cm"
+      "cmShort": "cm",
+      "inShort": "polegada"
     },
     "SpellDescriptors": {
       "acid": "ácido",
@@ -1799,7 +1800,9 @@
       "seeInvis": "Ver Invisibilidade",
       "seeInDark": "Ver na escuridão",
       "scent": "Odor",
-      "vision": "Visão"
+      "vision": "Visão",
+      "lifesense": "Sentir Vida",
+      "thoughtsense": "Sentir Pensamentos"
     },
     "BuffTarNaturalAttack": "Rolagens de Ataque Natural",
     "BuffTarThrownAttack": "Rolagens de Ataque de Arremesso",
@@ -1987,7 +1990,10 @@
       "trip": "Derrubar",
       "reposition": "Reposicionar",
       "steal": "Furtar",
-      "sunder": "Separar"
+      "sunder": "Separar",
+      "dirtyTrick": "Truque Sujo",
+      "drag": "Arrastar",
+      "overrun": "Atropelar"
     },
     "PACKS": {
       "rules": "Regras de Pathfinder 1e"
@@ -2051,6 +2057,82 @@
         },
         "highJump": {
           "Label": "Salto em Altura"
+        },
+        "deliberateFall": {
+          "Label": "Queda Intencional"
+        }
+      },
+      "apr": {
+        "itemValue": {
+          "Label": "Determine o valor do item"
+        },
+        "mostValuable": {
+          "Label": "Determine o objeto de maior valor"
+        }
+      },
+      "blf": {
+        "fool": {
+          "Label": "Enganar alguém"
+        },
+        "feint": {
+          "Label": "Fintar"
+        },
+        "simpleMessage": {
+          "Label": "Transmita a mensagem secreta (simples)"
+        },
+        "complexMessage": {
+          "Label": "Transmita mensagem secreta (complexa)"
+        }
+      },
+      "clm": {
+        "fabricateHolds": {
+          "Label": "Faça apoios para as mãos e para os pés"
+        },
+        "catchFall": {
+          "Label": "Pegar"
+        },
+        "catchOther": {
+          "Label": "Pegar o personagem que está caindo"
+        }
+      },
+      "dip": {
+        "changeAttitude": {
+          "Label": "Alterar a atitude inicial"
+        },
+        "makeRequest": {
+          "Label": "Fazer solicitação"
+        },
+        "gatherKnowledge": {
+          "Label": "Obter conhecimento"
+        }
+      },
+      "dev": {
+        "rig": {
+          "Label": "Plataforma"
+        }
+      },
+      "dis": {
+        "create": {
+          "Label": "Criar disfarce"
+        }
+      },
+      "esc": {
+        "ropes": {
+          "Label": "Cordas"
+        },
+        "tightSpace": {
+          "Label": "Atravessar um espaço apertado"
+        },
+        "grappler": {
+          "Label": "Escapar de Agarrão/Imobilização"
+        }
+      },
+      "fly": {
+        "slow": {
+          "Label": "Desloque-se a menos da metade do deslocamento e mantenha-se em voo"
+        },
+        "hover": {
+          "Label": "Pairar"
         }
       }
     }
