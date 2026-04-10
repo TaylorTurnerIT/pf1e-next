@@ -1216,7 +1216,7 @@ export class ActorBasePF extends Actor {
    */
   _finalizeItems() {
     for (const item of this.items) {
-      item.system._finalizeData();
+      item._finalizeData();
       this._updateItemResources(item, { warnOnDuplicate: false });
     }
   }
