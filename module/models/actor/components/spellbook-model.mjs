@@ -40,7 +40,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
       concentrationNotes: new fields.StringField(),
       clNotes: new fields.StringField(),
       ability: new fields.StringField({ ...optional, initial: "int" }),
-      autoSpellLevelCalculation: new fields.BooleanField({ required: false, initial: true }),
+      autoSlots: new fields.BooleanField({ required: false, initial: true }),
       abilityScoreBonusSlots: new fields.BooleanField({ required: false, initial: true }),
       arcaneSpellFailure: new fields.BooleanField({ required: false, initial: true }),
       hasCantrips: new fields.BooleanField({ required: false, initial: true }),
@@ -104,7 +104,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
     if (source.spontaneous !== undefined) {
       const wasSpontaneous = source.spontaneous;
 
-      const usesAuto = source.autoSpellLevelCalculation ?? false;
+      const usesAuto = source.autoSlots ?? false;
       const usesSpellpoints = source.spellPoints?.useSystem === true;
       if (!usesAuto && !usesSpellpoints) {
         // Set prep type to match old spontaneous toggle
@@ -158,6 +158,12 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
       source.abilityScoreBonusSlots ??= source.autoSpellLevels;
     }
 
+    // Migrate autoSpellLevelCalculation to autoSlots
+    // Added with PF1 vNEXT
+    if (source.autoSpellLevelCalculation !== undefined) {
+      source.autoSlots ??= source.autoSpellLevelCalculation;
+    }
+
     return super.migrateData(source);
   }
 
@@ -185,6 +191,21 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
         // TODO: Prune .value for non-prepared
       }
     }
+  }
+
+  /**
+   * @deprecated
+   */
+  get autoSpellLevelCalculation() {
+    foundry.utils.logCompatibilityWarning(
+      "Spellbook#autoSpellLevelCalculation is deprecated in favor of Spellbook#autoSlots",
+      {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      }
+    );
+
+    return this.autoSlots;
   }
 
   /**
@@ -425,7 +446,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
     );
 
     // Set auto spell level calculation offset
-    if (this.autoSpellLevelCalculation && this.cl.offsetFormula) {
+    if (this.autoSlots && this.cl.offsetFormula) {
       const ch = new pf1.components.ItemChange({
         formula: this.cl.offsetFormula,
         target: clTarget,
@@ -544,7 +565,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
     }
 
     // Set auto spell level calculation offset
-    if (this.autoSpellLevelCalculation) {
+    if (this.autoSlots) {
       const clOffsetFormula = this.cl.offsetFormula || "0";
       const clOffsetBonus = RollPF.safeRollSync(clOffsetFormula, rollData).total ?? 0;
       const autoTotal = Math.clamp(classLevelTotal + clOffsetBonus, 1, 20); // TODO: Epic levels
@@ -596,7 +617,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
     const getAbilityBonus = (level) => this.constructor.getAbilitySlotMod(spellSlotAbilityMod, level);
 
     // Spell slots
-    const useAuto = this.autoSpellLevelCalculation;
+    const useAuto = this.autoSlots;
 
     // Turn off spell points with auto slots
     if (useAuto) this.spellPoints.useSystem = false;

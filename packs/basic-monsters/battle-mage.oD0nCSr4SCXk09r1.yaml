@@ -2528,7 +2528,7 @@ system:
     primary:
       ability: int
       arcaneSpellFailure: true
-      autoSpellLevelCalculation: true
+      autoSlots: true
       abilityScoreBonusSlots: true
       casterType: high
       class: wizard

@@ -1898,7 +1898,7 @@ system:
     primary:
       ability: wis
       arcaneSpellFailure: false
-      autoSpellLevelCalculation: true
+      autoSlots: true
       abilityScoreBonusSlots: true
       casterType: high
       class: cleric

@@ -354,7 +354,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
 
     const min = book.hasCantrips ? 0 : 1;
     let max = 9;
-    if (book.autoSpellLevelCalculation) {
+    if (book.autoSlots) {
       const cl = book.cl.class;
 
       const castsPerDay = pf1.config.casterProgression.castsPerDay[book.mode]?.[book.casterType]?.[cl - 1];

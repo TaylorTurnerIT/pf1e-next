@@ -222,7 +222,7 @@ export class SpellbookManager extends HandlebarsApplicationMixin(DocumentSheetV2
     const spellbookConfig = { inUse: true, hasCantrips: true, class: result.class };
     // Create spell-like spellbook
     if (result.class === "_hd") {
-      spellbookConfig.autoSpellLevelCalculation = false;
+      spellbookConfig.autoSlots = false;
       spellbookConfig.abilityScoreBonusSlots = false;
       spellbookConfig.limitedCantrips = true;
       spellbookConfig.arcaneSpellFailure = false;

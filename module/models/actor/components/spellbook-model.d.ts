@@ -17,7 +17,7 @@ declare module "./spellbook-model.mjs" {
     concentrationNotes: string;
     clNotes: string;
     ability: string;
-    autoSpellLevelCalculation: boolean;
+    autoSlots: boolean;
     abilityScoreBonusSlots: boolean;
     arcaneSpellFailure: boolean;
     hasCantrips: boolean;

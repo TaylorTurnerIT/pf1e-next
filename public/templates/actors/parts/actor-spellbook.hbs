@@ -155,7 +155,7 @@
         </div>
         {{/if}}
 
-        {{#if spellbook.autoSpellLevelCalculation}}
+        {{#if spellbook.autoSlots}}
         <div class="help-text">
         <i class="help-icon fa-solid fa-info-circle"></i> {{localize "PF1.AutoSpellClassLevelOffset.InfoBox"}}
         </div>
@@ -176,19 +176,17 @@
         </label>
         <div class="flexrow stacked autoslots">
           <label class="checkbox">
-            <input type="checkbox" name="system.spells.{{bookId}}.autoSpellLevelCalculation"
-              {{checked spellbook.autoSpellLevelCalculation}}> {{localize "PF1.AutoCalculateSpellSlots"}}
+            <input type="checkbox" name="system.spells.{{bookId}}.autoSlots" {{checked spellbook.autoSlots}}> {{localize "PF1.AutoCalculateSpellSlots"}}
           </label>
-          <label class="checkbox" {{#if (not spellbook.autoSpellLevelCalculation)}}data-tooltip="PF1.RequiresAutoSlots"{{/if}}>
+          <label class="checkbox" {{#if (not spellbook.autoSlots)}}data-tooltip="PF1.RequiresAutoSlots"{{/if}}>
             <input type="checkbox" name="system.spells.{{bookId}}.abilityScoreBonusSlots"
-              {{disabled (not spellbook.autoSpellLevelCalculation)}}
               {{checked spellbook.abilityScoreBonusSlots}}> {{localize "PF1.AutomaticSpellSlots"}}
           </label>
         </div>
-        <label class="checkbox" {{#if spellbook.autoSpellLevelCalculation}}data-tooltip="PF1.AutoSlotIncompatible"{{/if}}>
-          <input type="checkbox" name="system.spells.{{bookId}}.spellPoints.useSystem"
-            {{disabled spellbook.autoSpellLevelCalculation}}
-            {{checked spellbook.spellPoints.useSystem}}> {{localize "PF1.UseSpellPoints"}}
+        <label class="checkbox" {{#if spellbook.autoSlots}}data-tooltip="PF1.AutoSlotIncompatible" {{/if}}>
+            <input type="checkbox" name="system.spells.{{bookId}}.spellPoints.useSystem"
+              {{disabled spellbook.autoSlots}}
+              {{checked spellbook.spellPoints.useSystem}}> {{localize "PF1.UseSpellPoints"}}
         </label>
         <div class="flexrow stacked special">
           <label class="checkbox">
