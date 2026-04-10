@@ -71,7 +71,7 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(NoAutoc
       width: 350,
     },
     sheetConfig: false,
-    empty: "",
+    empty: true,
   };
 
   /** @hidden */
