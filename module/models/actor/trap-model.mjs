@@ -220,4 +220,45 @@ export class TrapModel extends BaseActorModel {
     // Reset experience value
     this.details.xp.value = pf1.utils.CR.getXP(this.cr.total);
   }
+
+  /* ----- Roll Data ----- */
+
+  /** @inheritDoc */
+  // eslint-disable-next-line unicorn/no-object-as-default-parameter
+  getRollData(options = { refresh: false, cache: true }) {
+    const cache = this._rollData?.deref();
+
+    // Return cached data, if applicable
+    const skipRefresh = !options.refresh && cache && options.cache;
+
+    const result = { ...(skipRefresh ? cache : pf1.utils.deepClone(this)) };
+
+    pf1.utils.rollData.addStatic(result);
+
+    // Clear certain fields if not refreshing
+    if (skipRefresh) {
+      for (const key of pf1.config.temporaryRollDataFields.actor) {
+        delete result[key];
+      }
+    }
+
+    // Add combat round, if in combat
+    if (game.combats?.viewed) {
+      result.combat = {
+        round: game.combat.round || 0,
+      };
+    }
+
+    // Spoof size as Medium instead of letting it fail to Fine
+    result.size = 4;
+
+    // Spoof range as medium tall creature
+    result.range = pf1.documents.actor.ActorPF.getReach();
+
+    if (options.cache) {
+      this._rollData = new WeakRef(result);
+    }
+
+    return result;
+  }
 }

@@ -36,13 +36,6 @@ export class ActorBasePF extends Actor {
    */
   _initialize(options) {
     Object.defineProperties(this, {
-      // Reset roll data cache if it exists.
-      _rollData: {
-        value: null,
-        enumerable: false,
-        writable: true,
-        configurable: false,
-      },
       // For preventing items initializing certain data too early
       _initialized: {
         value: false,
@@ -95,11 +88,6 @@ export class ActorBasePF extends Actor {
         writable: false,
         enumerable: false,
         configurable: true, // Needed to reset
-      },
-      _rollData: {
-        value: null,
-        enumerable: false,
-        writable: true,
       },
       _visionSharingSheet: {
         value: null,
@@ -1253,11 +1241,6 @@ export class ActorBasePF extends Actor {
   prepareDerivedData() {
     super.prepareDerivedData();
 
-    // Reset roll data cache
-    // Some changes act wonky without this
-    // Example: `@skills.hea.rank >= 10 ? 6 : 3` doesn't work well without this
-    this._rollData = null;
-
     // Update dependant data
     for (const item of this.items) {
       item._prepareDependentData();
@@ -1271,9 +1254,6 @@ export class ActorBasePF extends Actor {
     }
 
     this.system._preparePostChanges();
-
-    // Reset roll data cache again to include processed info
-    this._rollData = null;
 
     this._finalizeProtectionsAndWeaknesses();
     this._finalizeItems();
@@ -1326,7 +1306,42 @@ export class ActorBasePF extends Actor {
    * @category Foundry
    */
   getRollData(options) {
-    return this.system.getRollData?.(options) ?? this.system;
+    const result = this.system.getRollData?.(options) ?? this.system;
+
+    // @since PF1 v10
+    result.alignment = this.alignment;
+
+    // Add class info
+    result.classes = foundry.utils.deepClone(this.classes);
+    const negLevels = result.attributes?.energyDrain ?? 0;
+    if (negLevels > 0) {
+      for (const cls of Object.values(result.classes)) {
+        if (cls.isMythic) continue;
+        cls.level = Math.max(0, cls.unlevel - negLevels);
+      }
+    }
+
+    // Add more info for formulas
+    result.armor = { type: 0, total: 0, ac: 0, enh: 0, metal: false };
+    result.shield = { type: 0, total: 0, ac: 0, enh: 0, metal: false };
+
+    // Determine equipped armor type
+    const eqData = this.equipment;
+    if (eqData) {
+      this._prepareArmorData(eqData.armor, result.armor);
+      this._prepareArmorData(eqData.shield, result.shield);
+    }
+
+    // Add item dictionary/boolean flags
+    result.dFlags = this.itemFlags.dictionary ?? {};
+    result.bFlags = Object.fromEntries(
+      Object.entries(this.itemFlags.boolean ?? {}).map(([key, { sources }]) => [key, sources.length > 0 ? 1 : 0])
+    );
+
+    // Call hook
+    if (Hooks.events.pf1GetRollData?.length > 0) Hooks.callAll("pf1GetRollData", this, result);
+
+    return result;
   }
 
   /**

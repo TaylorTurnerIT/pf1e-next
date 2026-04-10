@@ -2917,4 +2917,112 @@ export class BaseCharacterModel extends BaseActorModel {
 
     return spellTargets;
   }
+
+  /* ----- Roll Data ----- */
+
+  /**
+   * Retrieve data used to fill in roll variables.
+   *
+   * @example
+   * ```js
+   * await new Roll("1d20 + @abilities.wis.mod[Wis]", actor.getRollData()).toMessage();
+   * ```
+   *
+   * @override
+   * @hidden
+   * @param {object} [options] - Additional options
+   * @param {boolean} [options.refresh] - Refresh cache
+   * @param {boolean} [options.cache] - Use cache. If set to false, new fresh copy is returned without caching it.
+   * @returns {object} - Roll data object
+   */
+  // eslint-disable-next-line unicorn/no-object-as-default-parameter
+  getRollData(options = { refresh: false, cache: true }) {
+    const cache = this._rollData?.deref();
+    const actor = this.parent;
+
+    // Return cached data, if applicable
+    const skipRefresh = !options.refresh && cache && options.cache;
+
+    const result = { ...(skipRefresh ? cache : pf1.utils.deepClone(this)) };
+
+    pf1.utils.rollData.addStatic(result);
+
+    // Clear certain fields if not refreshing
+    if (skipRefresh) {
+      for (const key of pf1.config.temporaryRollDataFields.actor) {
+        // Cleanup has no deep paths, so we can directly delete them
+        // TODO: Move this cleanup to whatever adds the data
+        delete result[key];
+      }
+    }
+
+    // Add combat round, if in combat
+    if (game.combats?.viewed) {
+      result.combat = {
+        round: game.combat.round || 0,
+      };
+    }
+
+    // Initialize conditions
+    result.conditions = Object.create(null);
+    for (const condId of actor.statuses) {
+      result.conditions[condId] = true;
+    }
+
+    // Add denied Dex to AC as condition
+    result.conditions.loseDexToAC = actor.changeFlags.has("loseDexToAC");
+
+    // Return cached data, if applicable
+    if (skipRefresh) return result;
+
+    // Sync health values
+    for (const hpKey of ["hp", "wounds", "vigor"]) {
+      const hp = result.attributes[hpKey];
+      hp.value = hp.max + hp.offset;
+      /*
+      // Supporting values
+      const thp = hp.temp ?? 0;
+      hp.effective = hp.value + thp;
+      hp.ratio = hp.effective / (hp.max + thp);
+      */
+    }
+
+    // Set size index
+    result.size = Math.clamp(result.traits.size.value, 0, pf1.utils.Size.max);
+
+    // Set age category index
+    const ageCategories = Object.keys(pf1.config.ageCategories);
+    const maxAgeOffset = ageCategories.length - 1;
+    const ageCategory = result.traits?.ageCategory;
+    result.ageCategory = {
+      value: Math.clamp(ageCategory?.value, 0, maxAgeOffset),
+      physical: Math.clamp(ageCategory?.physical, 0, maxAgeOffset),
+      mental: Math.clamp(ageCategory?.mental, 0, maxAgeOffset),
+    };
+
+    // Add spellbook info
+    for (const book of Object.values(result.spells)) {
+      if (book.inUse !== true) continue;
+
+      book.abilityMod = result.abilities[book.ability]?.mod ?? 0;
+      // Add alias
+      if (book.class && book.class !== "_hd") result.spells[book.class] ??= book;
+    }
+
+    result.range = this.traits?.reach?.total ?? { melee: NaN, reach: NaN };
+
+    // Map HP ability
+    const hpAbility = result.abilities[result.attributes.hpAbility];
+    Object.defineProperty(result.attributes, "hpAbility", {
+      get() {
+        return hpAbility;
+      },
+    });
+
+    if (options.cache) {
+      this._rollData = new WeakRef(result);
+    }
+
+    return result;
+  }
 }

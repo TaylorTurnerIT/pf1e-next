@@ -9,10 +9,24 @@ import { CompactingMixin } from "@models/mixins/compacting-mixin.mjs";
  */
 export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataModel) {
   prepareBaseData() {
+    Object.defineProperties(this, {
+      _rollData: {
+        value: null,
+        enumerable: false,
+        writable: true,
+        configurable: false,
+      },
+    });
+
     this.resources = Object.create(null);
   }
 
   prepareDerivedData() {
+    // Reset roll data cache
+    // Some changes act wonky without this
+    // Example: `@skills.hea.rank >= 10 ? 6 : 3` doesn't work well without this
+    this._rollData = null;
+
     this._updateResources(true);
   }
 
@@ -39,7 +53,9 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
    * @abstract
    * @category Extension API
    */
-  _preparePostChanges() {}
+  _preparePostChanges() {
+    this._rollData = null; // Reset again
+  }
 
   /**
    * Prepare data post embedded documents have been prepared.
@@ -113,6 +129,14 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
    * @returns {object}
    */
   getInitiativeOptions() {}
+
+  /* ----- Roll Data ----- */
+
+  /**
+   * @abstract
+   * @category Extension API
+   */
+  getRollData() {}
 
   /* ----- Resources ----- */
 
