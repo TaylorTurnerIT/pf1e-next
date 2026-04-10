@@ -1928,24 +1928,26 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     const collator = pf1.utils.i18n.sortCollator;
     const sortTuple = (arr) => arr.sort(([_0, a], [_1, b]) => collator.compare(a, b));
 
+    const { options: optionsId } = target.dataset;
+
     let choices;
     if (target.dataset.options in pf1.registry) {
-      let entries = pf1.registry[target.dataset.options];
+      let entries = pf1.registry[optionsId];
       if (target.dataset.resist) entries = entries.filter((e) => e.resist);
       choices = entries.map((e) => [e.id, e.name]);
       sortTuple(choices);
       options.choices = Object.fromEntries(choices);
-    } else if (target.dataset.options in pf1.config) {
-      options.choices = pf1.config[target.dataset.options];
-    } else if (target.dataset.options === "subschool") {
+    } else if (optionsId in pf1.config) {
+      options.choices = pf1.config[optionsId];
+    } else if (optionsId === "subschool") {
       const school = target.dataset.school;
       const subs = new Set([...pf1.config.spellSubschoolsMap[school], ...this.item.system.subschool.base]);
       const choices = {};
       for (const key of subs) {
-        choices[key] = pf1.config.spellSubschools[key];
+        choices[key] = pf1.config.spellSubschools[key] ?? key;
       }
       options.choices = choices;
-    } else if (target.dataset.options === "classSkills") {
+    } else if (optionsId === "classSkills") {
       if (this.item.actor) {
         options.choices = Object.fromEntries(
           this.item.actor.allSkills
@@ -1953,8 +1955,13 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
             .sort(([_0, a], [_1, b]) => collator.compare(a, b))
         );
       } else {
-        options.choices = pf1.config.skills;
+        options.choices = Object.fromEntries(Object.entries(pf1.config.skills).map(([key, info]) => [key, info.label]));
       }
+    }
+
+    // Preserve abnormal entries
+    for (const key of this.item.system._source[optionsId] ?? []) {
+      options.choices[key] ??= key;
     }
 
     let app = Object.values(this.item.apps).find(
