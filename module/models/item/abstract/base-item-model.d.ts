@@ -36,6 +36,9 @@ declare module "./base-item-model.mjs" {
     };
     sources: Array<pf1.models.components.SourceModel>;
 
-    parent?: ItemPF;
+    /**
+     * @hidden
+     */
+    parent: ItemPF;
   }
 }

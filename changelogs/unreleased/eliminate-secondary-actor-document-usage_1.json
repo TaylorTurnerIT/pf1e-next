@@ -1,0 +1,5 @@
+{
+  "issue": "4598",
+  "type": "API",
+  "message": "⚠️ `ActorHauntPF#auraStrength` and `ActorTrapPF#rollPerception() are deprecated in favor of `HauntModel#auraStrength` and `TrapModel#rollPerception()` respectively."
+}

@@ -8,5 +8,10 @@ declare module "./base-actor-model.mjs" {
     constructor: typeof BaseActorModel;
 
     resources: {};
+
+    /**
+     * @hidden
+     */
+    parent: ActorPF;
   }
 }

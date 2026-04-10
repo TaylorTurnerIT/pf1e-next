@@ -261,4 +261,77 @@ export class TrapModel extends BaseActorModel {
 
     return result;
   }
+
+  /* ----- Utility ----- */
+
+  /**
+   * Get the perception modifier for the trap to detect triggers
+   *
+   * @internal
+   * @category Internal
+   * @returns {number} The perception modifier for the trap
+   */
+  getPerceptionModifier() {
+    const { type } = this.trigger;
+
+    if (type === "visual") {
+      return pf1.config.trapPerceptionModifiers.vision[this.trigger.vision] ?? 0;
+    } else {
+      return pf1.config.trapPerceptionModifiers[type] ?? 0;
+    }
+  }
+
+  /**
+   * Roll a perception check for the trap
+   *
+   * @param {ActorRollOptions} options Options for the roll
+   * @returns {Promise<ChatMessage|object|void>} - The chat message if one was created, or its data if not. `void` if the roll was cancelled.
+   */
+  async rollPerception(options = {}) {
+    const actor = this.parent;
+    if (!actor.isOwner) {
+      return void ui.notifications.warn("PF1.Error.NoActorPermissionAlt", { format: { name: actor.name } });
+    }
+
+    const rollData = actor.getRollData();
+    const token = options.token ?? actor.token;
+
+    // Add metadata about the skill
+    const metadata = { rank: 0 };
+
+    const rollOptions = {
+      ...options,
+      parts: [`(${this.getPerceptionModifier()})[${game.i18n.localize("PF1.SkillPer")}]`],
+      rollData,
+      flavor: game.i18n.format("PF1.Check", { type: pf1.config.skills.per.label }),
+      // chatTemplateData: { properties: props },
+      compendium: { entry: pf1.config.skills.per.journal, type: "JournalEntry" },
+      subject: { skill: "per" },
+      speaker: ChatMessage.implementation.getSpeaker({ actor, token }),
+      messageData: {
+        system: {
+          subject: { skill: "per" },
+          config: metadata,
+        },
+      },
+    };
+
+    if (Hooks.call("pf1PreActorRollPerception", actor, rollOptions) === false) return;
+    if (!rollOptions.skipDialog) {
+      const formData = await pf1.dice.dialog.prompt({
+        ...rollOptions,
+        // Checking for null or undefined values but accepting 0
+        isStatic: !!rollOptions.staticRoll || Number.isNumeric(rollOptions.staticRoll),
+        rollTermFormula: rollOptions.dice,
+      });
+
+      if (formData === null) return;
+      rollOptions.formData = formData;
+    }
+
+    const result = await pf1.dice.d20Roll(rollOptions);
+    if (result) Hooks.call("pf1PostActorRollPerception", actor, rollOptions, result);
+
+    return result;
+  }
 }

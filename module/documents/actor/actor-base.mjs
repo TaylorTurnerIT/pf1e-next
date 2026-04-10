@@ -1909,4 +1909,49 @@ export class ActorBasePF extends Actor {
   getItemByTag(tag) {
     return this.items.find((o) => o.system.tag === tag);
   }
+
+  /* ----- !!! DEPRECATIONS !!! ----- */
+
+  /**
+   * @deprecated - Use TrapModel#getPerceptionModifier() instead.
+   */
+  getPerceptionModifier() {
+    foundry.utils.logCompatibilityWarning(
+      "ActorTrapPF#getPerceptionModifier() is deprecated in favor of TrapModel#getPerceptionModifier()",
+      {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      }
+    );
+    return this.system.getPerceptionModifier();
+  }
+
+  /**
+   * @param options
+   * @deprecated - Use TrapModel#rollPerception() instead.
+   */
+  async rollPerception(options = {}) {
+    foundry.utils.logCompatibilityWarning(
+      "ActorTrapPF#rollPerception() is deprecated in favor of TrapModel#rollPerception()",
+      {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      }
+    );
+    return this.system.rollPerception(options);
+  }
+
+  /**
+   * @deprecated - Use HauntModel#auraStrength instead.
+   */
+  get auraStrength() {
+    foundry.utils.logCompatibilityWarning(
+      "ActorHauntPF#auraStrength is deprecated in favor of HauntModel#auraStrength",
+      {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      }
+    );
+    return this.system.auraStrength || 0;
+  }
 }

@@ -79,10 +79,12 @@ export class TrapSheetPF extends ActorSheetPF {
   async _prepareContext(options) {
     const isOwner = this.document.isOwner;
 
+    const system = this.actor.system;
+
     const context = {
       ...(await super._prepareContext(options)),
       hasHD: false,
-      perception: this.actor.getPerceptionModifier(),
+      perception: system.getPerceptionModifier(),
     };
 
     // Trigger Types
@@ -207,7 +209,7 @@ export class TrapSheetPF extends ActorSheetPF {
    * @param {HTMLElement} target
    */
   static _onRollPerception(event, target) {
-    this.actor.rollPerception({ token: this.token });
+    this.actor.system.rollPerception({ token: this.token });
   }
 
   /**
