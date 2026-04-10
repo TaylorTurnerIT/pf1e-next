@@ -102,7 +102,8 @@
       "Action": "Subir Nvl",
       "NewLevel": "Nuevo nivel",
       "NewTier": "Nuevo nivel mítico",
-      "SkipHint": "Añadir nivel de clase como es, ignorando las opciones de subida de nivel de este menú. Las asociaciones de clase y otras mejoras básicas (como el At. Base) se añadirán igualmente."
+      "SkipHint": "Añadir nivel de clase como es, ignorando las opciones de subida de nivel de este menú. Las asociaciones de clase y otras mejoras básicas (como el At. Base) se añadirán igualmente.",
+      "NoHDGain": "No se obtiene dado de golpe."
     },
     "General": "General",
     "Apply": "Aplicar",
@@ -294,7 +295,14 @@
     "CMDNotes": "Notas de DMC",
     "EffectNotes": "Notas de Efecto",
     "SpellResistanceNotes": "Notas de Resistencia a Conjuros",
-    "ContextNotes": "Notas de Contexto",
+    "ContextNotes": {
+      "Plural": "Notas de contexto",
+      "Empty": "Sin notas de contexto.",
+      "Delete": {
+        "Title": "Borrar nota de contexto",
+        "Confirm": "¿Estás seguro de querer borrar esta nota de contexto de {item}?"
+      }
+    },
     "ACNotes": "Notas de CA",
     "SaveNotes": "Notas de Salvaciones",
     "CLNotes": "Notas de Nivel de Lanzador",
@@ -412,9 +420,29 @@
     "Biography": "Biografía",
     "Buffs": "Potenc. (Buffs)",
     "Change": "Cambio",
-    "Changes": "Cambios",
+    "Changes": {
+      "Singular": "Cambio",
+      "Plural": "Cambios",
+      "Empty": "Sin cambios.",
+      "Delete": {
+        "Title": "Borrar cambio",
+        "Confirm": "¿Estás seguro de querer borrar este cambio de {item}?"
+      }
+    },
     "ClassAbilities": "Habilidades de Clase",
-    "Conditionals": "Modificadores Condicionales",
+    "Conditionals": {
+      "Plural": "Modificadores condicionales",
+      "Delete": {
+        "Title": "Borrar modificador condicional: {conditional}",
+        "Confirm": "¿Estás seguro de querer borrar este modificador condicional de {item}?"
+      },
+      "Modifiers": {
+        "Delete": {
+          "Title": "Borrar efecto: {effect}",
+          "Confirm": "¿Estás seguro de querer borrar este efecto de {item}?"
+        }
+      }
+    },
     "ConImm": "Inmunidades a Estados y Efectos",
     "ConRes": "Resistencias a Estados",
     "Critical": "Crítico",
@@ -607,8 +635,8 @@
     "SavingThrowButtonLabel": "{type} CD {dc}",
     "SpellResistanceNote": "Resistencia a Conjuros {value}",
     "ImmunityPlural": "Inmunidades",
-    "BABAbbr": "BAB",
-    "BAB": "Bonus de Ataque Base",
+    "BABAbbr": "At. Base",
+    "BAB": "Bonificador de Ataque Base",
     "CMBAbbr": "BMC",
     "CMB": "Bonus de Maniobras de Combate",
     "CMDAbbr": "DMC",
@@ -698,6 +726,30 @@
         "entangled": {
           "Label": "Enmarañado/a"
         }
+      },
+      "Actions": {
+        "Label": "Acciones de concentración",
+        "damage": {
+          "Label": "Herido/a"
+        },
+        "spell": {
+          "Label": "Afectado/a por un conjuro"
+        },
+        "grappled": {
+          "Label": "Apresado/a o sujeto/a"
+        },
+        "motion": {
+          "Label": "Movimiento intenso"
+        },
+        "weather": {
+          "Label": "Clima violento"
+        },
+        "defensive": {
+          "Label": "Lanzar a la defensiva"
+        },
+        "entangled": {
+          "Label": "Enmarañado/a"
+        }
       }
     },
     "ConcentrationBonusFormula": "Fórmula de Bonus a la Concentración",
@@ -735,7 +787,7 @@
       "Standard": "Iteraciones",
       "Advanced": "Iteraciones + Personalizado",
       "Flurry": "Ráfaga de golpes",
-      "UnFlurry": "Ráfaga de gopes (Unchained)",
+      "UnFlurry": "Ráfaga de golpes (Unchained)",
       "FlurryFlavor": "Ráfaga",
       "Custom": "Personalizado",
       "Add": "Añadir ataque adicional",
@@ -747,7 +799,8 @@
         "LabelTooltip": "Inserta <code>{0}</code> para mostrar el número de iteración actual.",
         "Count": "Formula de conteo de ataques"
       },
-      "FlurryAttack": "Ráfaga #{0}"
+      "FlurryAttack": "Ráfaga #{0}",
+      "FlurryBonus": "Iterativos de ráfaga"
     },
     "HPAbility": "Característica para los PG",
     "Name": "Nombre",
@@ -815,7 +868,8 @@
         "week": "A la semana",
         "charges": "Cargas",
         "hour": "Por hora",
-        "minute": "Por minuto"
+        "minute": "Por minuto",
+        "combat": "Por combate"
       }
     },
     "MaximumUsesFormula": "Fórmula de Usos Máximos",
@@ -903,7 +957,27 @@
     "Use": "Usar",
     "Regeneration": "Regeneración",
     "FastHealing": "Curación Rápida",
-    "Links": "Enlaces",
+    "Links": {
+      "Label": "Enlaces",
+      "charges": {
+        "Label": "Cargas",
+        "Help": "Los elementos enlazados heredan cargas desde este elemento. Puedes gestionar los enlaces en la configuración del elemento que hereda."
+      },
+      "children": {
+        "Label": "Hijos",
+        "Help": "Los hijos enlazados son eliminados del actor cuando el padre del enlace (este elemento) es eliminado."
+      },
+      "supplements": {
+        "Label": "Suplementos",
+        "Help": "Los elementos suplementarios son añadidos junto con este cuando se añade a un actor.",
+        "LevelHint": "Nivel al cual el elemento es añadido."
+      },
+      "Empty": "Sin artículos enlazados.",
+      "Delete": {
+        "Title": "Borrar enlace",
+        "Confirm": "¿Estás seguro de querer borrar este enlace de {item}?"
+      }
+    },
     "Confirm": "Confirmar",
     "CROffset": "Valor de Desafío Adicional",
     "Haste": "Acelerar",
@@ -1104,7 +1178,11 @@
         "ResistancePlaceholder": "Introducir entrada de resistencia",
         "ResistanceHint": "Tipos de daño individuales que no se ven afectados por esta reducción",
         "NoResistanceEntries": "Sin entradas de resistencia.",
-        "ResistanceCustom": "Tipo personalizado"
+        "ResistanceCustom": "Tipo personalizado",
+        "NoTypes": "Sin tipos",
+        "TypePlaceholder": "Introducir un tipo",
+        "DRHint": "Tipos de daño individuales que no se ven afectados por esta reducción",
+        "CustomHint": "Tipo personalizado"
       },
       "TraitSelector": {
         "CustomHint": "Puede separar entradas distintas con punto y coma (;). Pulsar Backspace dos veces cuando la caja de texto esté vacía borra la última entrada.",
@@ -1272,7 +1350,7 @@
             "Hint": "Utiliza las reglas opcionales de Heridas y Vigor para este tipo de actor."
           },
           "WoundThresholds": {
-            "Label": "Umbrales de heridas",
+            "Label": "Umbrales de herida",
             "Hint": "Utilizar el conjunto de reglas opcionales de umbral de heridas para este tipo de actor.",
             "VigorConflict": "Los Umbrales de Herida no tienen efecto con la regla opcional de Heridas y Vigor también activada.",
             "Disabled": "Desactivado",
@@ -1331,9 +1409,28 @@
           "Hint": "Configura el filtrado de fuentes por defecto para el CompendiumBrowser.",
           "Reset": "Guardar los cambios y confirmar la restauración.",
           "ToggleAll": "Alternar todo",
-          "ToggleHint": "Sin filtros por defecto, todas las fuentes están permitidas por defecto."
+          "ToggleHint": "Sin filtros por defecto, todas las fuentes están permitidas por defecto.",
+          "NoMatches": "La búsqueda no encontró resultados.",
+          "DefaultHint": "Sin filtros definidos, todas las fuentes están permitidas."
         },
-        "ResetConfirm": "Restablecer {title} a los valores por defecto, guardar para confirmar."
+        "ResetConfirm": "Restablecer {title} a los valores por defecto, guardar para confirmar.",
+        "Campaign": {
+          "Title": "Configuración de Pathfinder",
+          "PostSetup": "Más opciones y algunas con mayor precisión de ajuste y descripciones más detalladas están disponibles a través de los ajustes del sistema.",
+          "Description": "Configuración rápida del sistema en el primer acceso.",
+          "Basics": "Básicos",
+          "Optional": "Reglas opcionales",
+          "Transparency": "Transparencia",
+          "HouseRules": "Reglas de la casa",
+          "Health": {
+            "PC": "Salud de PJ",
+            "NPC": "Salud de PNJ",
+            "max": "Maximizada",
+            "avg": "Promedio",
+            "manual": "Tiradas manuales"
+          },
+          "Dismiss": "Descartar"
+        }
       },
       "Damage": {
         "Instances": "Instancias",
@@ -1362,7 +1459,8 @@
       },
       "DocumentSelector": {
         "Title": "Selector de documentos",
-        "None": "Ninguno"
+        "None": "Ninguno",
+        "SelectedCount": "{count} de {max} seleccionados."
       },
       "MaterialSelector": {
         "Label": "Selector de material",
@@ -1417,6 +1515,67 @@
         "WandHint": "750 × (Nivel conj., mín .5) × NL + (Coste material × Usos)",
         "ScrollHint": "25 × (Nivel conj., mín .5) × NL + Coste material",
         "ScribeHint": "(Nivel conj.² × 10), mín .5"
+      },
+      "SpellbookManager": {
+        "Title": "Gestor de libro de conjuros",
+        "SpellCount": "{count} conjuro(s)",
+        "DeleteBook": "Borrar libro: {name}",
+        "DeleteConfirm": "¿Estás seguro de que quieres borrar este libro de conjuros?",
+        "DeleteSideEffects": "Esto también borrará {count} conjuro(s).",
+        "NoSpellbooks": "No hay libros de conjuros."
+      },
+      "AlignmentChangeEditor": {
+        "Title": "Editar cambio de alineamiento",
+        "Type": {
+          "Label": "Tipo",
+          "Options": {
+            "none": "Sin cambios",
+            "absolute": "Absoluto",
+            "relative": "Relativo"
+          }
+        },
+        "NewAlignment": {
+          "Label": "Nuevo alineamiento"
+        },
+        "StepSize": {
+          "Label": "Tamaño del paso",
+          "Options": {
+            "1": "Un paso",
+            "2": "Dos pasos"
+          }
+        },
+        "Towards": {
+          "Label": "Hacia"
+        },
+        "ShiftedBy": {
+          "1": "1 paso hacia {value}",
+          "2": "2 pasos hacia {value}"
+        }
+      },
+      "Action": {
+        "Targets": {
+          "enabled": "Marcar objetivos",
+          "disposition": {
+            "Label": "Disposición",
+            "everyone": "Todo el mundo",
+            "friendly": "Amistoso/a",
+            "hostile": "Hostil"
+          },
+          "limit": {
+            "Label": "Fórmula para el máximo",
+            "Hint": "Número máximo de objetivos afectados."
+          }
+        }
+      },
+      "TokenSelector": {
+        "Title": "Selector de ficha (token)",
+        "Section": {
+          "Allies": "Aliados",
+          "Enemies": "Enemigos",
+          "Neutral": "Neutrales",
+          "Secret": "Secretos",
+          "Other": "Otro"
+        }
       }
     },
     "Info": {
@@ -1536,6 +1695,11 @@
       "DuplicateLink": {
         "Title": "Enlace duplicado",
         "Confirm": "¿Estás seguro de que quieres incluir un enlace duplicado?"
+      },
+      "ReplaceItem": {
+        "Title": "¿Reemplazar artículo?",
+        "Content": "¿Quieres reemplazar el <strong>{name}</strong> existente?",
+        "ContentWithNames": "¿Quieres reemplazar <strong>{old}</strong> por <strong>{new}</strong>?"
       }
     },
     "Identifier": "Identificador",
@@ -1626,7 +1790,14 @@
       "DisplayStyle": {
         "grid": "Vista de cuadrícula",
         "list": "Vista de lista"
-      }
+      },
+      "Total": "{count} entradas en total",
+      "Results": "{count} entradas filtradas",
+      "ViewMode": {
+        "grid": "Vista de cuadrícula",
+        "list": "Vista de lista"
+      },
+      "Browse": "Buscar"
     },
     "CompendiumBrowserTitle": "Navegadores de Compendio: {type}",
     "FilterBooleanOperatorHint": "Cambie entre requerir que un elemento coincida con todos los filtros o con uno solo.",
@@ -1805,7 +1976,8 @@
       "Metal": "Metal",
       "MagicallyHardened": "Endurecido mágicamente",
       "Squares": "Casillas",
-      "Full": "Lleno"
+      "Full": "Lleno",
+      "WarnNoDriver": "¡Sin conductor!"
     },
     "Trigger": "Disparador",
     "SpellDescriptors": {
@@ -1961,8 +2133,14 @@
         "cn": "CN",
         "le": "LM",
         "ne": "NM",
-        "ce": "CM"
-      }
+        "ce": "CM",
+        "l": "L",
+        "c": "C",
+        "g": "B",
+        "e": "M",
+        "n": "N"
+      },
+      "n": "Neutral"
     },
     "DamageAlignment": {
       "Override": "Sobreescribe el objeto padre",
@@ -1998,11 +2176,11 @@
         "SellValue": "Valor de venta del contenido",
         "Take": "Sacar del contenedor"
       },
-      "TotalValue": "Valor total: {gp} PO, {sp} PP, {cp} PC",
-      "SellValue": "Valor de venta: {gp} PO, {sp} PP, {cp} PC"
+      "TotalValue": "Valor total: {currencies}",
+      "SellValue": "Valor de venta: {currencies}"
     },
     "SplitValue": "{gp} PO, {sp} PP, {cp} PC",
-    "TotalItemValue": "Valor total de los objetos: {gp} PO, {sp} PP, {cp} PC",
+    "TotalItemValue": "Valor total de los objetos: {currencies}",
     "WeightReduction": {
       "Label": "Reducción de peso",
       "Percentage": "Porcentaje",
@@ -2247,6 +2425,32 @@
           "heavy": {
             "Single": "Pesada"
           }
+        },
+        "ammo": {
+          "arrow": {
+            "Single": "Flecha"
+          },
+          "bolt": {
+            "Single": "Virote"
+          },
+          "repeatingBolt": {
+            "Single": "Virote de repetición"
+          },
+          "slingBullet": {
+            "Single": "Bala (honda)"
+          },
+          "gunBullet": {
+            "Single": "Bala (arma de fuego)"
+          },
+          "dragoonBullet": {
+            "Single": "Bala (arma de fuego de dragón)"
+          },
+          "dart": {
+            "Single": "Dardo"
+          },
+          "siege": {
+            "Single": "Asedio"
+          }
         }
       }
     },
@@ -2315,6 +2519,9 @@
         },
         "perm": {
           "Label": "Permanente"
+        },
+        "combat": {
+          "Short": "Fin del combate"
         }
       },
       "Turn": {
@@ -2327,7 +2534,8 @@
       "Known": "Conocido",
       "OpenSlots": "Espacios libres",
       "InsufficientAbility": "Puntuación de característica insuficiente",
-      "InsufficientLevel": "Nivel insuficiente"
+      "InsufficientLevel": "Nivel insuficiente",
+      "LimitedCantrips": "Trucos limitados"
     },
     "WeaponProperty": {
       "Automatic": "Automática",
@@ -2583,7 +2791,32 @@
       "SeeInvisibility": "Ver lo invisible",
       "LowLightVision": "Visión en la penumbra",
       "ImmuneToMoraleEffects": "Inmune a los efectos de moral",
-      "SeeInDarkness": "Ver en la oscuridad"
+      "SeeInDarkness": "Ver en la oscuridad",
+      "noAblScore.str": "Sin puntuación de Fuerza",
+      "noAblScore.dex": "Sin puntuación de Destreza",
+      "noAblScore.con": "Sin puntuación de Constitución",
+      "noAblScore.int": "Sin puntuación de Inteligencia",
+      "noAblScore.wis": "Sin puntuación de Sabiduría",
+      "noAblScore.cha": "Sin puntuación de Carisma",
+      "Empty": "Sin indicadores.",
+      "immuneToMoraleEffects": "Inmune a los efectos de moral",
+      "loseDexToAC": "Pierde el bon. de Des. a la CA",
+      "noMediumEncumbrance": "No se ve afectado/a por la impendimeta intermedia",
+      "noHeavyEncumbrance": "No se ve afectado/a por la impendimeta pesada",
+      "mediumArmorFullSpeed": "Velocidad completa con armadura intermedia",
+      "heavyArmorFullSpeed": "Velocidad completa con armadura pesada",
+      "lowLightVision": "Visión en la penumbra",
+      "seeInvisibility": "Ver lo invisible",
+      "seeInDarkness": "Ver en la oscuridad",
+      "haste": "Acelerar",
+      "pointBlankShot": "Disparo a bocajarro",
+      "manyshot": "Disparo múltiple",
+      "rapidShot": "Disparo rápido",
+      "weaponFinesse": "Sutileza con las armas",
+      "doubleSlice": "Doble tajo",
+      "powerAttack": "Ataque poderoso",
+      "piranhaStrike": "Golpe piraña",
+      "deadlyAim": "Puntería mortal"
     },
     "Error": {
       "GenericPermission": "No estás autorizado/a para realizar esta acción",
@@ -2593,7 +2826,7 @@
       "NoFormula": "¡{name} no tiene fórmula!",
       "TooManyConditionSources": "Demasiadas fuentes del estado a editar.",
       "ItemNoOwner": "Este objeto no tiene propietario",
-      "SpellbookExists": "Ya existe este libro de conjuros",
+      "SpellbookExists": "El libro de conjuro \"{book}\" ya existe",
       "NoFreeSpellbooks": "No hay libros de conjuros libres",
       "NoGiftTargets": "No hay objetivos válidos a los que dar algo.",
       "ItemFormula": "Hay un error en la fórmula del objeto \"{item}\" en el actor \"{actor}\"",
@@ -2619,7 +2852,8 @@
       "NoDefenseCard": "Error al intentar mostrar la tarjeta de defensas. ¿Puede ser que el actor no tenga soporte?",
       "NoSave": "Error al realizar una tirada de salvación. ¿Puede ser que el actor no tenga soporte para esta?",
       "UUIDNotFound": "UUID \"{uuid}\" no resolvió nada relevante.",
-      "InvalidTextDrop": "No hay contenido válido en los datos de envío."
+      "InvalidTextDrop": "No hay contenido válido en los datos de envío.",
+      "InvalidIdentifier": "El identificador \"{id}\" no es válido."
     },
     "Warning": {
       "NoSizeDie": "No se pudo determinar el dado del tamaño apropiado para {formula}, estandarizando la tirada a {fallback}",
@@ -2649,7 +2883,8 @@
       "SortIntoItself": "No se puede ordenar dentro de sí mismo.",
       "InvalidSort": "No se puede determinar la posición de orden.",
       "SameSourceCopy": "No se permite copiar desde la misma fuente.",
-      "CannotSelfLink": "No puedes enlazar un elemento a sí mismo."
+      "CannotSelfLink": "No puedes enlazar un elemento a sí mismo.",
+      "InvalidFormula": "Fórmula inválida"
     },
     "Footnotes": "Notas a pie de página",
     "FootnotesHint": "Notas que solo se reflejan en la parte inferior de los mensajes del chat.",
@@ -2728,7 +2963,28 @@
       "grioth": "Grioth",
       "migo": "Mi-Go",
       "shae": "Shae",
-      "yithian": "Yithiano"
+      "yithian": "Yithiano",
+      "dtang": "Dtang",
+      "honla": "Hon-La",
+      "hwan": "Hwan",
+      "minatan": "Minatan",
+      "minkaian": "Minkaian",
+      "nagaji": "Nagaji",
+      "senzar": "Senzar",
+      "wayang": "Wayang",
+      "brethedan": "Brethedan",
+      "canto": "Canto",
+      "ekekeh": "Ekekeh",
+      "erutaki": "Erutaki",
+      "firstspeech": "Primer habla",
+      "gholgan": "Ghol-Gan",
+      "gug": "Gug",
+      "iobaran": "Iobaran",
+      "jandelayan": "Jandelayan",
+      "sakvroth": "Sakvroth",
+      "shobhad": "Shobhad",
+      "urdefhan": "Urdefhan",
+      "varki": "Varki"
     },
     "CreatureTypes": {
       "aberration": "Aberración",
@@ -2959,11 +3215,11 @@
       "col": "Colosal"
     },
     "StackDetails": {
-      "Base": "Base: {value}",
-      "Stack": "Pila: {value}",
-      "Contents": "Contenido: {value}",
-      "Total": "Total: {value}",
-      "PerItem": "Por objeto: {value}"
+      "Base": "Base",
+      "Stack": "Pila",
+      "Contents": "Contenido",
+      "Total": "Total",
+      "PerItem": "Por objeto"
     },
     "Splash": "Dispersión",
     "SpellResistanceAbbr": "RC",
@@ -3025,7 +3281,7 @@
     "NoOverride": "Sin sobreescritura",
     "Finish": "Finalizar",
     "Quickbar": "Acceso rápido",
-    "QuickbarHint": "Se ve en el HUD del token y en el sumario de acciones rápidas.",
+    "QuickbarHint": "Incluir en el HUD del token y en el Resumen de acciones rápidas.",
     "AmmunitionType": "Tipo de munición",
     "AmmunitionPerAttack": "Coste de munición (por ataque)",
     "ChargesDepleted": "¡Sin cargas!",
@@ -3184,9 +3440,9 @@
         "RequiresSelectionHint": "Cuando se activa, los jugadores que no tienen un token seleccionado NO se beneficiarán de la visión en penumbra ni visión en la oscuridad de ninguno de sus tokens."
       },
       "VariantRules": {
-        "BackgroundSkills": "Usar habilidades de trasfondo",
+        "BackgroundSkills": "Habilidades de trasfondo",
         "BackgroundSkillsHint": "Usar las reglas opcionales de Habilidades de Trasfondo (Pathfinder Unchained)",
-        "FractionalBaseBonuses": "Utilizar bonificaciones de base fraccionaria",
+        "FractionalBaseBonuses": "Bonificaciones de base fraccionaria",
         "FractionalBaseBonusesHint": "Usar las reglas opcionales de bonificaciones de base fraccionaria"
       },
       "Token": {
@@ -3230,7 +3486,7 @@
       "Chat": {
         "ObscureInlineRolls": "Ofuscar las tiradas",
         "ObscureInlineRollsHint": "Ocultar las tiradas y detalles de los jugadores sin al menos permisos de observador.",
-        "ObscureSaveDCs": "Ocultar CDs",
+        "ObscureSaveDCs": "Ofusca CDs",
         "ObscureSaveDCsHint": "Oculte los valores de CD de los mensajes de chat de los jugadores.",
         "AutoCollapse": "Contraer mensajes de Objetos",
         "AutoCollapseHint": "Contraer automáticamente las descripciones de los mensajes de Objetos en el Chat.",
@@ -3364,6 +3620,24 @@
         "Label": "Permiso de flotante de salud",
         "AnyPermission": "Cualquiera, transparencia total",
         "Hint": "Nivel de permiso mínimo necesario para ver los flotantes relacionados con la salud (puntos de vida, daño de característica, niveles negativos, etc.) en las fichas."
+      },
+      "RulesAsInterpreted": {
+        "ArmorMultiplierToWeapons": "Multiplicador de armadura para armas",
+        "ArmorMultiplierToWeaponsHint": "Usar el multiplicador de peso y coste de armaduras con armas."
+      },
+      "SkipDialogs": {
+        "Action": "Saltar ventanas de Acción",
+        "ActionHint": "Salta ventanas de acción. Shift-click invierte este comportamiento siempre.",
+        "Roll": "Saltar ventanas de Tirada de dados",
+        "RollHint": "Salta ventanas de tirada de dados (habilidad, salvación, iniciativa, etc...). Shift-click invierte este comportamiento siempre.",
+        "ApplyDamage": "Saltar ventanas de Aplicar daño",
+        "ApplyDamageHint": "Salta ventana de configuración de daño, aplicando el valor tal y como está. Shift-click invierte este comportamiento siempre.",
+        "Destructive": "Saltar ventanas Destructivas",
+        "DestructiveHint": "Salta ventanas destructivas (como aquellas que salen al borrar elementos). Shift-click invierte este comportamiento siempre."
+      },
+      "CompendiumBrowser": {
+        "ViewMode": "Vista del buscador de compendios (Compendium Browser)",
+        "ViewModeHint": "Modo de visualización por defecto para los buscadores de compendios (Compendium Browsers)."
       }
     },
     "RacePoints": "Puntos de raza",
@@ -3649,7 +3923,7 @@
         },
         "ItemsDetails": {
           "Title": "Detalles y opciones del artículo",
-          "Content": "Puede pasar el ratón por encima de cada uno de los iconos de la cabecera del grupo (<i class='icon-pf text-icon icon-inventory-slot'></i>, <i class='icon-pf text-icon icon-gears'></i>, <i class='icon-pf text-icon icon-weight'></i>, <i class='icon-pf text-icon icon-magnifying-glass'></i>, ...) para obtener más información sobre su significado."
+          "Content": "Puede pasar el ratón por encima de cada uno de los iconos de la cabecera del grupo (<i class='pf-icon text-icon pf-inventory-slot'></i>, <i class='pf-icon text-icon pf-gears'></i>, <i class='pf-icon text-icon pf-weight'></i>, <i class='pf-icon text-icon pf-magnifying-glass'></i>, ...) para obtener más información sobre su significado."
         },
         "FeaturesTab": {
           "Title": "Pestaña de dotes y habilidades de clase",
@@ -3722,7 +3996,7 @@
     "HighGround": "Terreno elevado",
     "Charge": "Carga",
     "QuickCombat": "Pestaña de combate",
-    "QuickCombatHint": "Incluye este elemento también en la pestaña de combate.",
+    "QuickCombatHint": "Incluir en la pestaña de combate.",
     "FilterEmpty": "Filtra las secciones vacías.",
     "RecoveredAmmo": "Munición recuperada {count}",
     "Instructions": "Instrucciones",
@@ -4297,7 +4571,8 @@
         "date": {
           "Label": "Determinar la fecha aproximada de un acontecimiento específico"
         }
-      }
+      },
+      "Label": "Acciones de habilidad"
     },
     "ActorType": "Tipo de actor",
     "StartingAttack": "Ataque de inicio",
@@ -4342,7 +4617,8 @@
         "thirst": {
           "Label": "Sed"
         }
-      }
+      },
+      "Label": "Acciones de característica"
     },
     "NoSummary": "Sin resumen.",
     "RangeIncrement": "Incremento de alcance",
@@ -4353,6 +4629,76 @@
       "secondary": "Secundario",
       "tertiary": "Terciario",
       "spelllike": "Aptitudes sortílegas"
+    },
+    "InventoryAmmo": "Municiones",
+    "Filter": {
+      "component": {
+        "verbal": "Filtrar excluyendo componente verbal.",
+        "somatic": "Filtrar excluyendo componente somático.",
+        "material": "Filtrar excluyendo componente material.",
+        "emotion": "Filtrar excluyendo componente de emoción.",
+        "thought": "Filtrar excluyendo el componente de pensamiento."
+      }
+    },
+    "Rename": "Renombrar",
+    "RenameWhat": "Renombrar {name}",
+    "HDProgression": {
+      "Label": "Progresión de DG",
+      "Types": {
+        "normal": "Normal",
+        "animal": "1 + 3/4 (Compañero animal)",
+        "eidolon": "3/4 (Eidolon, Fantasma & Draco [Drake])",
+        "custom": "Personalizado"
+      }
+    },
+    "CardNotes": {
+      "effect": {
+        "Plural": "Notas de efecto",
+        "Hint": "Notas que se reflejan en cada instancia, por ejemplo: en cada ataque individual hablando de los efectos de este.",
+        "One": "Nota de efecto"
+      },
+      "footer": {
+        "Plural": "Notas al pie",
+        "Hint": "Notas que solo se reflejan en la parte inferior de los mensajes del chat.",
+        "One": "Nota a pie de página"
+      },
+      "Delete": {
+        "Title": "Borrar nota de la tarjeta",
+        "Confirm": "¿Estás seguro de querer borrar esta nota de tarjeta de {item}?"
+      }
+    },
+    "Actions": {
+      "Empty": "Sin acciones."
+    },
+    "ItemCreation": {
+      "Title": "Construcción",
+      "NoDetails": "Sin detalles de construcción.",
+      "CraftDC": "CD de Artesanía"
+    },
+    "Cost": "Coste",
+    "Technology": "Tecnología",
+    "SheetModes": {
+      "Edit": "Edición",
+      "EditHint": "En modo Edición<br>Haz click para cambiar a modo Juego.",
+      "Play": "Juego",
+      "PlayHint": "En modo Juego<br>Haz click para cambiar a modo Edición.",
+      "Lock": "Bloqueada",
+      "LockHint": "En modo Bloqueada<br>El acceso está bloqueado o el actor está en un compendio bloqueado.",
+      "View": "Visualización",
+      "ViewHint": "En modo Visualización<br>No tienes suficientes permisos para modo Juego o Edición."
+    },
+    "Replace": "Reemplazar",
+    "SouceInfo": {
+      "Class": {
+        "Base": "{class} (Base)",
+        "FCB": "{class} (Clase favorita)"
+      }
+    },
+    "SourceInfo": {
+      "Class": {
+        "Base": "{class} (Base)",
+        "FCB": "{class} (Clase favorita)"
+      }
     }
   },
   "TOKEN": {
@@ -4387,7 +4733,8 @@
       "attack": "Ataque",
       "race": "Raza",
       "implant": "Implante",
-      "container": "Contenedor, Mochila, Kit, etc."
+      "container": "Contenedor, Mochila, Kit, etc.",
+      "ammo": "Munición"
     }
   },
   "EFFECT": {
