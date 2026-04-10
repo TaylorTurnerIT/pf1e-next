@@ -1,0 +1,5 @@
+{
+  "message": "_Skill_, _Concentration_, _Ability_, and _Combat Maneuver_ checks now support specifying sub-actions, such as _long-term care_ for _heal_, _cast defensively_ for _concentration_, and _stabilize_ for _constitution_, as well as change targets for them.",
+  "type": "Changelog",
+  "issue": "3222,4142,4504,4520,4854"
+}
