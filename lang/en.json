@@ -3604,7 +3604,7 @@
           "ComputeAuto": "Auto",
           "ComputeManual": "Manual",
 
-          "AutoConfig": "Automated Health Configuration",
+          "AdditionalConfig": "Additional Health Options",
           "MaximizedLimit": "Maximized HD Limit",
           "Rounding": "Health Rounding",
           "RoundingHint": "Health values must be whole numbers. Which way to round them?",
