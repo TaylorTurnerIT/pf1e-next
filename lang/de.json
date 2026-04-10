@@ -2408,7 +2408,7 @@
       "OverlandVariantL": "Berechnungsvariante für die Geschwindkeit auf dem Landweg für metrische Distanzen.",
       "OverlandMetricExact": "Exakt (Spanisch)",
       "HideTokenConditionsN": "Verstecke Token-Zustände",
-      "CoreEffectsH": "Zeige nur PF1-Zustände (angehakt) auf Tokens oder auch Icons von Foundry (unangehakt)",
+      "CoreEffectsH": "Zeige nur PF1-Zustände (deaktiviert) auf Tokens oder auch Icons von Foundry (aktiviert)",
       "OverlandMetricRounded": "Gerundet (Deutsch & Französisch)",
       "TokenTooltip": {
         "UpdateInfo": "Tooltip-Einstellungen anwenden.",
