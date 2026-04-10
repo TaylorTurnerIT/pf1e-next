@@ -1,0 +1,5 @@
+{
+  "message": "⚠️ `spellbook.autoSpellLevels` is deprecated in favor of `spellbook.abilityScoreBonusSlots`",
+  "type": "API",
+  "issue": "2120"
+}

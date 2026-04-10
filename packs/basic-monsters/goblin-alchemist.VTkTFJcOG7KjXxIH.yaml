@@ -1915,7 +1915,7 @@ system:
       ability: int
       arcaneSpellFailure: false
       autoSpellLevelCalculation: true
-      autoSpellLevels: true
+      abilityScoreBonusSlots: true
       casterType: med
       class: alchemist
       domainSlotValue: 0

@@ -2656,7 +2656,7 @@ system:
       ability: int
       arcaneSpellFailure: true
       autoSpellLevelCalculation: true
-      autoSpellLevels: true
+      abilityScoreBonusSlots: true
       casterType: high
       class: wizard
       domainSlotValue: 0
@@ -2668,7 +2668,7 @@ system:
       ability: int
       arcaneSpellFailure: true
       autoSpellLevelCalculation: false
-      autoSpellLevels: true
+      abilityScoreBonusSlots: true
       casterType: low
       class: ''
       domainSlotValue: null

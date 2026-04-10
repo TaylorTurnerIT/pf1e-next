@@ -41,7 +41,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
       clNotes: new fields.StringField(),
       ability: new fields.StringField({ ...optional, initial: "int" }),
       autoSpellLevelCalculation: new fields.BooleanField({ required: false, initial: true }),
-      autoSpellLevels: new fields.BooleanField({ required: false, initial: true }),
+      abilityScoreBonusSlots: new fields.BooleanField({ required: false, initial: true }),
       arcaneSpellFailure: new fields.BooleanField({ required: false, initial: true }),
       hasCantrips: new fields.BooleanField({ required: false, initial: true }),
       limitedCantrips: new fields.BooleanField({ required: false, initial: undefined }),
@@ -152,6 +152,12 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
       source.kind = "psychic";
     }
 
+    // Migrate autoSpellLevels to abilityScoreBonusSlots
+    // Added with PF1 vNEXT
+    if (source.autoSpellLevels !== undefined) {
+      source.abilityScoreBonusSlots ??= source.autoSpellLevels;
+    }
+
     return super.migrateData(source);
   }
 
@@ -179,6 +185,21 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
         // TODO: Prune .value for non-prepared
       }
     }
+  }
+
+  /**
+   * @deprecated
+   */
+  get autoSpellLevels() {
+    foundry.utils.logCompatibilityWarning(
+      "Spellbook#autoSpellLevels is deprecated in favor of Spellbook#abilityScoreBonusSlots",
+      {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      }
+    );
+
+    return this.abilityScoreBonusSlots;
   }
 
   /**
@@ -580,7 +601,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
     // Turn off spell points with auto slots
     if (useAuto) this.spellPoints.useSystem = false;
     // Turn off bonus slots from ability score without auto slots
-    else this.autoSpellLevels = false;
+    else this.abilityScoreBonusSlots = false;
 
     // Invalid caster type
     if (!castsPerDayTables) {
@@ -700,7 +721,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
         if (Number.isNaN(base) || base === null) {
           levelData.base = null;
           levelData.max = 0;
-        } else if (this.autoSpellLevels && base >= 0) {
+        } else if (this.abilityScoreBonusSlots && base >= 0) {
           base += getAbilityBonus(level);
           levelData.max = base;
         } else {

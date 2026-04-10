@@ -2529,7 +2529,7 @@ system:
       ability: int
       arcaneSpellFailure: true
       autoSpellLevelCalculation: true
-      autoSpellLevels: true
+      abilityScoreBonusSlots: true
       casterType: high
       class: wizard
       domainSlotValue: null

@@ -180,9 +180,9 @@
               {{checked spellbook.autoSpellLevelCalculation}}> {{localize "PF1.AutoCalculateSpellSlots"}}
           </label>
           <label class="checkbox" {{#if (not spellbook.autoSpellLevelCalculation)}}data-tooltip="PF1.RequiresAutoSlots"{{/if}}>
-            <input type="checkbox" name="system.spells.{{bookId}}.autoSpellLevels"
+            <input type="checkbox" name="system.spells.{{bookId}}.abilityScoreBonusSlots"
               {{disabled (not spellbook.autoSpellLevelCalculation)}}
-              {{checked spellbook.autoSpellLevels}}> {{localize "PF1.AutomaticSpellSlots"}}
+              {{checked spellbook.abilityScoreBonusSlots}}> {{localize "PF1.AutomaticSpellSlots"}}
           </label>
         </div>
         <label class="checkbox" {{#if spellbook.autoSpellLevelCalculation}}data-tooltip="PF1.AutoSlotIncompatible"{{/if}}>

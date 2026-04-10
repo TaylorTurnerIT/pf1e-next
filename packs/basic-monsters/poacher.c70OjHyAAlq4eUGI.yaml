@@ -1573,7 +1573,7 @@ system:
       ability: wis
       arcaneSpellFailure: false
       autoSpellLevelCalculation: true
-      autoSpellLevels: true
+      abilityScoreBonusSlots: true
       casterType: low
       cl:
         offsetFormula: '-3'
