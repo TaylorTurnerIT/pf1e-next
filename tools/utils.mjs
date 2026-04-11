@@ -111,6 +111,7 @@ export function getProperty(object, path) {
  */
 export function unsetProperty(obj, path, recursive = true) {
   if (!Array.isArray(path)) path = path.split(".");
+  if (obj === undefined) return; // Already unset
 
   const key = path.shift();
 
