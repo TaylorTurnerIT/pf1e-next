@@ -10,10 +10,12 @@
     "BuffName": "Nome do Bônus",
     "SkillName": "Nome da Perícia",
     "Active": "Ativar",
-    "SpellBookPrimary": "Primária",
-    "SpellBookSecondary": "Secundária",
-    "SpellBookTertiary": "Terciária",
-    "SpellBookSpelllike": "Semelhante a Magia",
+    "Spellbooks": {
+      "primary": "Primária",
+      "secondary": "Secundária",
+      "tertiary": "Terciária",
+      "spelllike": "Semelhante a Magia"
+    },
     "SpellLevel": "Nível de Magia",
     "SpellSchool": "Escola de Magia",
     "SpellComponents": {
@@ -464,9 +466,6 @@
     },
     "Confirm": "Confirmar",
     "Offsets": "Modificar",
-    "Haste": "Rapidez",
-    "Manyshot": "Tiro Múltiplo",
-    "RapidShot": "Tiro Rápido",
     "UsesAmmo": "Usa Munição",
     "Priority": "Prioridade",
     "Creatures": "Criaturas",
@@ -528,7 +527,6 @@
     "Masterwork": "Obra-prima",
     "ConsumableType": "Tipo de Consumível",
     "AttackUsage": "Uso de Ataque",
-    "PointBlankShot": "Tiro à queima-roupa",
     "Vision": "Visão",
     "ReducedMovementSpeed": "Velocidade de movimento reduzida",
     "SpellsKnown": "Magias Conhecidas",
@@ -1453,68 +1451,70 @@
     "QuantitySub": "Diminuir quantidade<br><br>Clique: -1<br>Shift + Clique: -5<br>Ctrl + Clique: -10",
     "StartingWealth": "Riqueza Inicial",
     "Activation": {
-      "aoo": {
-        "Plural": "Ataques de Oportunidade",
-        "Single": "Ataque de Oportunidade"
-      },
-      "passive": {
-        "Single": "Passivo",
-        "Plural": "Passivos"
-      },
-      "free": {
-        "Single": "Livre",
-        "Plural": "Ações Livres"
-      },
-      "swift": {
-        "Single": "Rápida",
-        "Plural": "Ações Rápidas"
-      },
-      "immediate": {
-        "Single": "Imediata",
-        "Plural": "Ações Imediatas"
-      },
-      "move": {
-        "Single": "Movimento",
-        "Plural": "Ações de Movimento"
-      },
-      "standard": {
-        "Single": "Padrão",
-        "Plural": "Ações Padrões"
-      },
-      "fullRound": {
-        "Single": "Rodada completa",
-        "Plural": "Ações de Rodada Completa"
-      },
-      "attack": {
-        "Single": "Ataque",
-        "Plural": "Ações de Ataque"
-      },
-      "round": {
-        "Single": "Rodada",
-        "Plural": "Rodadas"
-      },
-      "minute": {
-        "Single": "Minuto",
-        "Plural": "Minutos"
-      },
-      "hour": {
-        "Single": "Hora",
-        "Plural": "Horas"
-      },
-      "special": {
-        "Single": "Especial",
-        "Plural": "Especiais"
-      },
-      "nonaction": {
-        "Single": "Não ação"
-      },
-      "reaction": {
-        "Single": "Reação",
-        "Plural": "Reações"
-      },
-      "action": {
-        "Single": "Ação",
-        "Plural": "Ações"
+      "Types": {
+        "aoo": {
+          "many": "Ataques de Oportunidade",
+          "one": "Ataque de Oportunidade"
+        },
+        "passive": {
+          "one": "Passivo",
+          "many": "Passivos"
+        },
+        "free": {
+          "one": "Livre",
+          "many": "Ações Livres"
+        },
+        "swift": {
+          "one": "Rápida",
+          "many": "Ações Rápidas"
+        },
+        "immediate": {
+          "one": "Imediata",
+          "many": "Ações Imediatas"
+        },
+        "move": {
+          "one": "Movimento",
+          "many": "Ações de Movimento"
+        },
+        "standard": {
+          "one": "Padrão",
+          "many": "Ações Padrões"
+        },
+        "fullRound": {
+          "one": "Rodada completa",
+          "many": "Ações de Rodada Completa"
+        },
+        "attack": {
+          "one": "Ataque",
+          "many": "Ações de Ataque"
+        },
+        "round": {
+          "one": "Rodada",
+          "many": "Rodadas"
+        },
+        "minute": {
+          "one": "Minuto",
+          "many": "Minutos"
+        },
+        "hour": {
+          "one": "Hora",
+          "many": "Horas"
+        },
+        "special": {
+          "one": "Especial",
+          "many": "Especiais"
+        },
+        "nonaction": {
+          "one": "Não ação"
+        },
+        "reaction": {
+          "one": "Reação",
+          "many": "Reações"
+        },
+        "action": {
+          "one": "Ação",
+          "many": "Ações"
+        }
       }
     },
     "Proficiency": {
@@ -1555,11 +1555,15 @@
       }
     },
     "ChangeFlags": {
-      "NoHeavyEncumbrance": "Não afetado por sobrecarga pesada",
-      "LoseDexToAC": "Perde Des para CA",
-      "NoMediumEncumbrance": "Não afetado por sobrecarga média",
-      "MediumArmorFullSpeed": "Velocidade máxima em armadura média",
-      "HeavyArmorFullSpeed": "Velocidade máxima em armadura pesada"
+      "noHeavyEncumbrance": "Não afetado por sobrecarga pesada",
+      "loseDexToAC": "Perde Des para CA",
+      "noMediumEncumbrance": "Não afetado por sobrecarga média",
+      "mediumArmorFullSpeed": "Velocidade máxima em armadura média",
+      "heavyArmorFullSpeed": "Velocidade máxima em armadura pesada",
+      "haste": "Rapidez",
+      "manyshot": "Tiro Múltiplo",
+      "rapidShot": "Tiro Rápido",
+      "pointBlankShot": "Tiro à queima-roupa"
     },
     "RacialTraitCategories": {
       "defense": "Defesa",

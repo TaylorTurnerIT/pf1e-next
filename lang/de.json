@@ -516,10 +516,12 @@
     "SkillName": "Fertigkeitsname",
     "Active": "Aktiv",
     "SpellBookPlural": "Zauberbücher",
-    "SpellBookPrimary": "Primär",
-    "SpellBookSecondary": "Sekundär",
-    "SpellBookTertiary": "Tertiär",
-    "SpellBookSpelllike": "Zauberähnlich",
+    "Spellbooks": {
+      "primary": "Primär",
+      "secondary": "Sekundär",
+      "tertiary": "Tertiär",
+      "spelllike": "Zauberähnlich"
+    },
     "SpellLevel": "Zaubergrad",
     "SpellSchool": "Zauberschule",
     "SpellEffect": "Zaubereffekt",
@@ -665,10 +667,6 @@
     "Links": "Verknüpfungen",
     "Confirm": "Bestätigen",
     "Offsets": "Offsets",
-    "Haste": "Hast",
-    "Manyshot": "Mehrfachschuss",
-    "RapidShot": "Schnelles Schießen",
-    "PointBlankShot": "Kernschuss",
     "UsesAmmo": "Benutzt Munition",
     "Priority": "Priorität",
     "Creatures": "Kreaturen",
@@ -1406,68 +1404,70 @@
       "eyes": "Augen"
     },
     "Activation": {
-      "reaction": {
-        "Single": "Reaktion",
-        "Plural": "Reaktionen"
-      },
-      "aoo": {
-        "Plural": "Gelegenheitsangriffe",
-        "Single": "Gelegenheitsangriff"
-      },
-      "passive": {
-        "Single": "Passiv",
-        "Plural": "Passiv"
-      },
-      "free": {
-        "Plural": "Freie Aktionen",
-        "Single": "Frei"
-      },
-      "move": {
-        "Single": "Bewegung",
-        "Plural": "Bewegungaktionen"
-      },
-      "swift": {
-        "Single": "Schnell",
-        "Plural": "Schnelle Aktionen"
-      },
-      "immediate": {
-        "Single": "Augenblicklich",
-        "Plural": "Augenblickliche Aktionen"
-      },
-      "action": {
-        "Single": "Aktion",
-        "Plural": "Aktionen"
-      },
-      "standard": {
-        "Single": "Standard",
-        "Plural": "Standardaktionen"
-      },
-      "fullRound": {
-        "Single": "Voll",
-        "Plural": "Volle Aktionen"
-      },
-      "attack": {
-        "Single": "Angriff",
-        "Plural": "Angriffsaktionen"
-      },
-      "round": {
-        "Single": "Runde",
-        "Plural": "Runden"
-      },
-      "minute": {
-        "Single": "Minute",
-        "Plural": "Minuten"
-      },
-      "hour": {
-        "Single": "Stunde",
-        "Plural": "Stunden"
-      },
-      "special": {
-        "Single": "Speziell",
-        "Plural": "Speziell"
-      },
-      "nonaction": {
-        "Single": "Keine Aktion"
+      "Types": {
+        "reaction": {
+          "one": "Reaktion",
+          "many": "Reaktionen"
+        },
+        "aoo": {
+          "many": "Gelegenheitsangriffe",
+          "one": "Gelegenheitsangriff"
+        },
+        "passive": {
+          "one": "Passiv",
+          "many": "Passiv"
+        },
+        "free": {
+          "many": "Freie Aktionen",
+          "one": "Frei"
+        },
+        "move": {
+          "one": "Bewegung",
+          "many": "Bewegungaktionen"
+        },
+        "swift": {
+          "one": "Schnell",
+          "many": "Schnelle Aktionen"
+        },
+        "immediate": {
+          "one": "Augenblicklich",
+          "many": "Augenblickliche Aktionen"
+        },
+        "action": {
+          "one": "Aktion",
+          "many": "Aktionen"
+        },
+        "standard": {
+          "one": "Standard",
+          "many": "Standardaktionen"
+        },
+        "fullRound": {
+          "one": "Voll",
+          "many": "Volle Aktionen"
+        },
+        "attack": {
+          "one": "Angriff",
+          "many": "Angriffsaktionen"
+        },
+        "round": {
+          "one": "Runde",
+          "many": "Runden"
+        },
+        "minute": {
+          "one": "Minute",
+          "many": "Minuten"
+        },
+        "hour": {
+          "one": "Stunde",
+          "many": "Stunden"
+        },
+        "special": {
+          "one": "Speziell",
+          "many": "Speziell"
+        },
+        "nonaction": {
+          "one": "Keine Aktion"
+        }
       }
     },
     "SpellLevels": {
@@ -2686,15 +2686,19 @@
       "Penalty": "Eingebüßte Kenntnisse"
     },
     "ChangeFlags": {
-      "LoseDexToAC": "Verliere GE-Bonus auf RK",
-      "NoMediumEncumbrance": "Unbeeinflusst durch mittelschwere Belastung",
-      "NoHeavyEncumbrance": "Unbeeinflusst durch schwere Belastung",
-      "HeavyArmorFullSpeed": "Volle Geschwindigkeit in schwerer Rüstung",
-      "MediumArmorFullSpeed": "Volle Geschwindigkeit in mittelschwerer Rüstung",
-      "LowLightVision": "Dämmersicht",
-      "SeeInvisibility": "Unsichtbares sehen",
-      "ImmuneToMoraleEffects": "Immun gegen Moral Effekte",
-      "SeeInDarkness": "Im Dunkeln sehen"
+      "loseDexToAC": "Verliere GE-Bonus auf RK",
+      "noMediumEncumbrance": "Unbeeinflusst durch mittelschwere Belastung",
+      "noHeavyEncumbrance": "Unbeeinflusst durch schwere Belastung",
+      "heavyArmorFullSpeed": "Volle Geschwindigkeit in schwerer Rüstung",
+      "mediumArmorFullSpeed": "Volle Geschwindigkeit in mittelschwerer Rüstung",
+      "lowLightVision": "Dämmersicht",
+      "seeInvisibility": "Unsichtbares sehen",
+      "immuneToMorale": "Immun gegen Moral Effekte",
+      "seeInDarkness": "Im Dunkeln sehen",
+      "haste": "Hast",
+      "manyshot": "Mehrfachschuss",
+      "rapidShot": "Schnelles Schießen",
+      "pointBlankShot": "Kernschuss"
     },
     "Error": {
       "GenericPermission": "Du bist nicht authorisiert diese Aktion durchzuführen",

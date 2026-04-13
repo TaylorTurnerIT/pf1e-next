@@ -350,10 +350,12 @@
     "SkillName": "Nom de la compétence",
     "Active": "Actif",
     "SpellBookPlural": "Grimoires",
-    "SpellBookPrimary": "Primaire",
-    "SpellBookSecondary": "Secondaire",
-    "SpellBookTertiary": "Tertiaire",
-    "SpellBookSpelllike": "Pouvoirs magiques",
+    "Spellbooks": {
+      "primary": "Primaire",
+      "secondary": "Secondaire",
+      "tertiary": "Tertiaire",
+      "spelllike": "Pouvoirs magiques"
+    },
     "SpellLevel": "Niveau du sort",
     "SpellSchool": "École de magie",
     "SpellComponents": {
@@ -614,10 +616,6 @@
     },
     "Confirm": "Confirmer",
     "Offsets": "Équilibrages",
-    "Haste": "Rapidité",
-    "Manyshot": "Feu nourri",
-    "RapidShot": "Tir rapide",
-    "PointBlankShot": "Tir à bout portant",
     "UsesAmmo": "Utilise des munitions",
     "Priority": "Priorité",
     "Creatures": "Créatures",
@@ -1848,69 +1846,6 @@
       "weakness": "Faiblesse"
     },
     "Activation": {
-      "move": {
-        "Plural": "Mouvements",
-        "Single": "Mouvement"
-      },
-      "fullRound": {
-        "Single": "Complexe",
-        "Plural": "Complexes"
-      },
-      "attack": {
-        "Single": "Attaque",
-        "Plural": "Attaques"
-      },
-      "round": {
-        "Single": "Round",
-        "Plural": "Rounds"
-      },
-      "minute": {
-        "Single": "Minute",
-        "Plural": "Minutes"
-      },
-      "hour": {
-        "Single": "Heure",
-        "Plural": "Heures"
-      },
-      "special": {
-        "Single": "Spécial",
-        "Plural": "Spéciaux"
-      },
-      "standard": {
-        "Plural": "Simples",
-        "Single": "Simple"
-      },
-      "passive": {
-        "Single": "Passif",
-        "Plural": "Passifs"
-      },
-      "free": {
-        "Single": "Libre",
-        "Plural": "Libres"
-      },
-      "swift": {
-        "Single": "Rapide",
-        "Plural": "Rapides"
-      },
-      "immediate": {
-        "Single": "Immédiate",
-        "Plural": "Immédiates"
-      },
-      "aoo": {
-        "Single": "Attaque d'Opportunité",
-        "Plural": "Attaque d'Opportunités"
-      },
-      "action": {
-        "Single": "Action",
-        "Plural": "Actions"
-      },
-      "reaction": {
-        "Single": "Réaction",
-        "Plural": "Réactions"
-      },
-      "nonaction": {
-        "Single": "Aucun"
-      },
       "Label": "Activation",
       "Types": {
         "passive": {
@@ -2059,15 +1994,19 @@
     },
     "EffectNotesHint": "Notes affichées pour chaque instance, par exemple pour chaque attaque individuelle concernant ses effets.",
     "ChangeFlags": {
-      "LowLightVision": "Vision nocturne",
-      "SeeInDarkness": "Vision dans les ténèbres",
-      "SeeInvisibility": "Détection de l'invisibilité",
-      "ImmuneToMoraleEffects": "Immunisé aux Effets de Moral",
-      "LoseDexToAC": "Perte de la Dex. à la CA",
-      "NoMediumEncumbrance": "Non affecté par une Charge Intermédiaire",
-      "NoHeavyEncumbrance": "Non affecté par une Charge Lourde",
-      "MediumArmorFullSpeed": "Pleine vitesse en Armure Intermédiaire",
-      "HeavyArmorFullSpeed": "Pleine vitesse en Armure Lourde"
+      "lowLightVision": "Vision nocturne",
+      "seeInDarkness": "Vision dans les ténèbres",
+      "seeInvisibility": "Détection de l'invisibilité",
+      "immuneToMorale": "Immunisé aux Effets de Moral",
+      "loseDexToAC": "Perte de la Dex. à la CA",
+      "noMediumEncumbrance": "Non affecté par une Charge Intermédiaire",
+      "noHeavyEncumbrance": "Non affecté par une Charge Lourde",
+      "mediumArmorFullSpeed": "Pleine vitesse en Armure Intermédiaire",
+      "heavyArmorFullSpeed": "Pleine vitesse en Armure Lourde",
+      "haste": "Rapidité",
+      "manyshot": "Feu nourri",
+      "rapidShot": "Tir rapide",
+      "pointBlankShot": "Tir à bout portant"
     },
     "Error": {
       "DisallowedActionType": "Acteur \"{name}\" n'est pas autorisé à effectuer ce type d'action.",

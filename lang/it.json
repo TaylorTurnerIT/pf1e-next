@@ -461,7 +461,6 @@
     "Other": "Altro",
     "Penalty": "Penalità",
     "Permanent": "Permanente",
-    "PointBlankShot": "Tiro Ravvicinato",
     "Poor": "Scarso",
     "PowerAttack": "Attacco Poderoso",
     "Prepared": "Preparato",
@@ -478,7 +477,6 @@
     "RacialTraitPlural": "Tratti Razziali",
     "RangeNote": "Gittata: {distance} {units}",
     "Ranged": "A Distanza",
-    "RapidShot": "Tiro Rapido",
     "Recover": "Recupero",
     "ReducedMovementSpeed": "Velocità di Movimento Ridotta",
     "Refresh": "Aggiorna",
@@ -724,7 +722,6 @@
       "AddClassDialog_Desc": "Scegliendo Normale si apre un breve Wizard, mentre scegliendo RAW si aggiungerà la classe senza alterazioni.",
       "NotFunctioning": "Il sistema (al momento) non usa questa funzionalità"
     },
-    "Haste": "Velocità",
     "DisableLightLowLightVision": "Disabilita Vista Crepuscolare per la fonte di luce",
     "Defense": "Difesa",
     "Action_DisplayDefenses": "Mostra Difese",
@@ -1109,7 +1106,6 @@
     "Horizontal": "Orizzontale",
     "Iterative": "Iterattivo",
     "Key_Control": "Controllo",
-    "Manyshot": "Tiro Multiplo",
     "Migration": {
       "End": "Migrazione Sistema PF1 alla versione {version} completato!",
       "Ongoing": "Migrazione in corso. Prego attendere.",
@@ -1895,7 +1891,11 @@
       "noAblScore.int": "Nessun Punteggio di Intelligenza",
       "noAblScore.wis": "Nessun Punteggio di Saggezza",
       "noAblScore.cha": "Nessun Punteggio di Carisma",
-      "immuneToMorale": "Immune a Effetti di Morale"
+      "immuneToMorale": "Immune a Effetti di Morale",
+      "haste": "Velocità",
+      "pointBlankShot": "Tiro Ravvicinato",
+      "rapidShot": "Tiro Rapido",
+      "manyshot": "Tiro Multiplo"
     },
     "Error": {
       "NoInitOnDuplicateCombatant": "Non è stato possibile determinare per quale combattente lanciare l'iniziativa.",
@@ -1935,69 +1935,6 @@
       "InvalidTextDrop": "Nessun contenuto valido nei dati di rilascio."
     },
     "Activation": {
-      "standard": {
-        "Plural": "Azioni Standard",
-        "Single": "Standard"
-      },
-      "aoo": {
-        "Single": "Attacco di Opportunità",
-        "Plural": "Attacchi di Opportunità"
-      },
-      "move": {
-        "Single": "Movimento",
-        "Plural": "Azioni di Movimento"
-      },
-      "fullRound": {
-        "Single": "Round Completo",
-        "Plural": "Azioni Round Completo"
-      },
-      "attack": {
-        "Single": "Attacco",
-        "Plural": "Azioni Attacco"
-      },
-      "round": {
-        "Single": "Round",
-        "Plural": "Round"
-      },
-      "minute": {
-        "Single": "Minuto",
-        "Plural": "Minuti"
-      },
-      "hour": {
-        "Single": "Ora",
-        "Plural": "Ore"
-      },
-      "special": {
-        "Single": "Speciale",
-        "Plural": "Speciali"
-      },
-      "nonaction": {
-        "Single": "Non Azione"
-      },
-      "reaction": {
-        "Single": "Reazione",
-        "Plural": "Reazioni"
-      },
-      "action": {
-        "Single": "Azione",
-        "Plural": "Azioni"
-      },
-      "passive": {
-        "Single": "Passivo",
-        "Plural": "Passivi"
-      },
-      "free": {
-        "Single": "Gratuito",
-        "Plural": "Gratuiti"
-      },
-      "swift": {
-        "Single": "Veloce",
-        "Plural": "Azioni Veloci"
-      },
-      "immediate": {
-        "Single": "Immediata",
-        "Plural": "Azioni Immediate"
-      },
       "Label": "Attivazione",
       "Types": {
         "passive": {
@@ -2479,10 +2416,12 @@
     "Subtype": "Sottotipo",
     "JoinAnd": "e",
     "JoinOr": "o",
-    "SpellBookPrimary": "Primario",
-    "SpellBookSecondary": "Secondario",
-    "SpellBookTertiary": "Terziario",
-    "SpellBookSpelllike": "Capacità Magiche",
+    "Spellbooks": {
+      "primary": "Primario",
+      "secondary": "Secondario",
+      "tertiary": "Terziario",
+      "spelllike": "Capacità Magiche"
+    },
     "Subschool": "Sottoscuola",
     "SubschoolExample": "es. convocazione, compulsione",
     "Immune": "Immune",

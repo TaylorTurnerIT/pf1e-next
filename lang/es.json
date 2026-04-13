@@ -2337,69 +2337,6 @@
       }
     },
     "Activation": {
-      "passive": {
-        "Single": "Pasiva",
-        "Plural": "Pasivas"
-      },
-      "free": {
-        "Single": "Gratuita",
-        "Plural": "Acciones gratuitas"
-      },
-      "swift": {
-        "Single": "Rápida",
-        "Plural": "Acciones rápidas"
-      },
-      "immediate": {
-        "Single": "Inmediata",
-        "Plural": "Acciones inmediatas"
-      },
-      "move": {
-        "Single": "Movimiento",
-        "Plural": "Acciones de movimiento"
-      },
-      "standard": {
-        "Single": "Estándar",
-        "Plural": "Acciones estándar"
-      },
-      "fullRound": {
-        "Single": "Asalto completo",
-        "Plural": "Asaltos completos"
-      },
-      "attack": {
-        "Single": "Ataque",
-        "Plural": "Ataques"
-      },
-      "round": {
-        "Single": "Asalto",
-        "Plural": "Asaltos"
-      },
-      "minute": {
-        "Single": "Minuto",
-        "Plural": "Minutos"
-      },
-      "hour": {
-        "Single": "Hora",
-        "Plural": "Horas"
-      },
-      "special": {
-        "Single": "Especial",
-        "Plural": "Especiales"
-      },
-      "nonaction": {
-        "Single": "Sin acción"
-      },
-      "aoo": {
-        "Single": "Ataque de oportunidad",
-        "Plural": "Ataques de oportunidad"
-      },
-      "reaction": {
-        "Single": "Reacción",
-        "Plural": "Reacciones"
-      },
-      "action": {
-        "Single": "Acción",
-        "Plural": "Acciones"
-      },
       "Label": "Activación",
       "Types": {
         "passive": {
