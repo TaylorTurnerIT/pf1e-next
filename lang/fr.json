@@ -139,72 +139,26 @@
       "NewTier": "Nouveau Tier",
       "NewLevel": "Nouveau Niveau",
       "SkipHint": "Ajouter le niveau de classe comme tel, en ignorant ce menu. Les associations de classes et les bonus de bases (comme la BBA) seront toujours ajoutés.",
-      "Action": "Gain Niv."
+      "Action": "Gain Niv.",
+      "NewFeatures": "Nouvelles capacités de classe"
     },
     "General": "Général",
-    "Apply": "Appliquer",
-    "ApplyHalf": "Appliquer moitié",
-    "ApplyDamage": "Appliquer dégâts",
     "ApplyCriticalDamage": "Appl. dégâts critiques",
-    "ApplyHealing": "Appliquer soins",
     "ApplyCriticalHealing": "Appl. soins critiques",
-    "ApplyToAll": "Appliquer à tout",
     "ReduceBy": "Réduit par",
     "SwapSelected": "Échanger la sélection",
     "ClearReduction": "Annuler la réduction",
-    "Roll": "Lancer",
     "TakeX": "Faire {number}",
     "Flags": "Flags",
     "FlagsBoolean": "Flags Booléens",
     "FlagsDictionary": "Flags Dictionnaires",
-    "AbilityDamage": "Dégâts de Carac",
-    "AbilityDrain": "Diminution de Carac",
-    "CreateItem": "Créer un objet",
-    "EditItem": "Éditer l’Objet",
-    "DuplicateItem": "Dupliquer l’Objet",
-    "DeleteItem": "Effacer l’Objet",
-    "DeleteItemTitle": "Effacer objet : {name}",
-    "DeleteItemConfirmation": "Êtes vous certain de vouloir effacer cet objet ?",
-    "EditSkill": "Éditer la compétence",
-    "DeleteSkill": "Supprimer la compétence",
-    "DeleteSkillTitle": "Supprimer compétence : {name}",
-    "DeleteSkillConfirmation": "Êtes vous certain de vouloir effacer cette compétence ?",
     "LinkTypeChildren": "Enfants",
     "LinkTypeCharges": "Charges",
     "LinkTypeClassAssociations": "Associations de classe",
     "LinkHelpChildren": "Les sous-liens sont supprimés de l’acteur lorsque le lien parent (cet objet) est supprimé.",
     "LinkHelpCharges": "Les objets liés de cette manière partagent leur compte de charges avec le lien parent (cet objet).",
     "LinkHelpClassAssociations": "Les objets liés de cette manière sont automatiquement ajoutés à l’acteur au niveau de classe approprié. Contrairement aux autres liens d'objets, ceux-ci doivent être liés depuis un compendium.",
-    "HelpSellMultiplierN": "Taux de vente",
-    "HelpSellMultiplier": "Le taux de vente des objets. Les produits de consommation courante sont revendus à leur prix total.",
-    "AbilityStr": "Force",
-    "AbilityDex": "Dextérité",
-    "AbilityCon": "Constitution",
-    "AbilityInt": "Intelligence",
-    "AbilityWis": "Sagesse",
-    "AbilityCha": "Charisme",
-    "AbilityStrMod": "Modificateur de Force",
-    "AbilityDexMod": "Modificateur de Dextérité",
-    "AbilityConMod": "Modificateur de Constitution",
-    "AbilityIntMod": "Modificateur de Intelligence",
-    "AbilityWisMod": "Modificateur de Sagesse",
-    "AbilityChaMod": "Modificateur de Charisme",
-    "AbilityShortStr": "For",
-    "AbilityShortDex": "Dex",
-    "AbilityShortCon": "Con",
-    "AbilityShortInt": "Int",
-    "AbilityShortWis": "Sag",
-    "AbilityShortCha": "Cha",
-    "SavingThrowFort": "Vigueur",
-    "SavingThrowRef": "Réflexes",
-    "SavingThrowWill": "Volonté",
-    "ACNormal": "CA",
-    "ACTouch": "Contact",
-    "ACFlatFooted": "Pris au dépourvu",
-    "CMDFlatFooted": "DMD au dépourvu",
     "WeaponHoldTypeNormal": "Normal",
-    "WeaponHoldTypeTwoHanded": "À deux mains",
-    "WeaponHoldTypeOffhand": "Main non-directrice",
     "CostGP": "Coût (po)",
     "ClassType": "Type de classe",
     "Alignment": "Alignement",
@@ -231,80 +185,9 @@
         "sp": "PA",
         "cp": "PC"
       },
-      "Convert": {
-        "NoChange": "La conversion n'a eu aucun effet sur la trésorerie."
-      }
+      "Convert": "Convertir en monnaie"
     },
     "BuffTarAC": "CA",
-    "BuffTarACGeneric": "CA générique",
-    "BuffTarACArmor": "Amure",
-    "BuffTarACShield": "Bouclier",
-    "BuffTarACNatural": "Armure naturelle",
-    "BuffTarACTouch": "CA au contact",
-    "BuffTarACFlatFooted": "CA pris au dépourvu",
-    "BuffTarStrSkills": "Comp. basées sur la Force",
-    "BuffTarDexSkills": "Comp. basées sur la Dextérité",
-    "BuffTarConSkills": "Comp. basées sur la Constitution",
-    "BuffTarIntSkills": "Comp. basées sur l’Intelligence",
-    "BuffTarWisSkills": "Comp. basées sur la Sagesse",
-    "BuffTarChaSkills": "Comp. basées sur le Charisme",
-    "BuffTarSpecificSkill": "Compétence spécifique",
-    "BuffTarAbilityChecks": "Tests de caractéristique",
-    "BuffTarStrChecks": "Tests de Force",
-    "BuffTarDexChecks": "Tests de Dextérité",
-    "BuffTarConChecks": "Tests de Constitution",
-    "BuffTarIntChecks": "Tests d’Intelligence",
-    "BuffTarWisChecks": "Tests de Sagesse",
-    "BuffTarChaChecks": "Tests de Charisme",
-    "BuffTarBonusSkillRanks": "Rangs de compétence supplémentaires",
-    "BuffTarBonusFeats": "Dons supplémentaires",
-    "BuffTarAllAttackRolls": "Tous les jets d'attaque",
-    "BuffTarAllDamageRolls": "Tous les jets de dégâts",
-    "BuffTarAllSavingThrows": "Tous les jets de sauvegarde",
-    "BuffTarAllSkills": "Toutes les compétences",
-    "BuffTarAllAbilityChecks": "Tous les tests de carac",
-    "BuffTarAllSpeeds": "Toutes les vitesses",
-    "BuffTarMeleeAttack": "Jets d'Attaque au Corps-à-Corps",
-    "BuffTarRangedAttack": "Jets d'Attaque à Distance",
-    "BuffTarSpells": "Sorts",
-    "SkillAcr": "Acrobaties",
-    "SkillApr": "Estimation",
-    "SkillArt": "Création artistique",
-    "SkillBlf": "Bluff",
-    "SkillClm": "Escalade",
-    "SkillCrf": "Artisanat",
-    "SkillDip": "Diplomatie",
-    "SkillDev": "Sabotage",
-    "SkillDis": "Déguisement",
-    "SkillEsc": "Évasion",
-    "SkillFly": "Vol",
-    "SkillHan": "Dressage",
-    "SkillHea": "Premiers secours",
-    "SkillInt": "Intimidation",
-    "SkillKAr": "Connaissances (mystères)",
-    "SkillKDu": "Connaissances (exploration souterraine)",
-    "SkillKEn": "Connaissances (ingénierie)",
-    "SkillKGe": "Connaissances (géographie)",
-    "SkillKHi": "Connaissances (histoire)",
-    "SkillKLo": "Connaissances (folklore local)",
-    "SkillKNa": "Connaissances (nature)",
-    "SkillKNo": "Connaissances (noblesse)",
-    "SkillKPl": "Connaissances (plans)",
-    "SkillKRe": "Connaissances (religion)",
-    "SkillLin": "Linguistique",
-    "SkillLor": "Savoir",
-    "SkillPer": "Perception",
-    "SkillPrf": "Représentation",
-    "SkillPro": "Profession",
-    "SkillRid": "Équitation",
-    "SkillSen": "Psychologie",
-    "SkillSlt": "Escamotage",
-    "SkillSpl": "Art de la magie",
-    "SkillSte": "Discrétion",
-    "SkillSur": "Survie",
-    "SkillSwm": "Natation",
-    "SkillUMD": "Utilisation d’objets magiques",
-    "AddSkill": "Ajouter une compétence",
     "SpellPrepAtWill": "À volonté",
     "SpellPrepPrepared": "Préparé",
     "SpellPrepSpontaneous": "Spontané",
@@ -326,7 +209,8 @@
         "Divine": "Divine",
         "Psychic": "Psychique",
         "Alchemy": "Alchimique"
-      }
+      },
+      "EmbeddedNote": "Les sorts sont configurés dans l'onglet Sorts lorsque la classe a déjà été ajoutée au caractère. Ceci ne couvre seulement la configuration initiale lorsque la classe est ajoutée à un caractère."
     },
     "AutoSpellClassLevelOffset": {
       "Formula": "Modification du niveau de classe",
@@ -338,9 +222,7 @@
     "WeaponTypeSimple": "Courante",
     "WeaponTypeMartial": "De guerre",
     "WeaponTypeExotic": "Exotique",
-    "WeaponTypeSplash": "À aspersion",
     "WeaponSubtype": "Sous-type d’arme",
-    "WeaponSubtypeRanged": "À distance",
     "FavouredClassBonus": {
       "Label": "Bonus de classe de prédilection",
       "HP": "Point de vie",
@@ -348,29 +230,16 @@
       "Alt": "Bonus alternatif"
     },
     "Key_Control": "Contrôle",
-    "InventoryWeapons": "Armes",
-    "InventoryConsumables": "Consommables",
-    "InventoryContainers": "Contenants",
     "Undefined": "Indéfini",
-    "NotificationCreatedAttack": "Attaque créée pour {item}",
     "Action_DisplayDefenses": "Lancer les défenses",
-    "Info_FirstClass": "Glisser-déposer depuis {html}<br>ou cliquer sur le bouton '{create}' ci-dessus.",
-    "Info_FirstClass_Compendium": "Compendium de classe",
-    "Info_MissingClass": "Votre personnage n’a pas de classe. Allez à la section Classes dans l’onglet Sommaire de votre Fiche de personnage.",
-    "CMDNotes": "Notes sur le DMD",
     "EffectNotes": "Notes sur les effets",
     "SpellResistanceNotes": "Notes sur la Résistance à la magie",
-    "ContextNotes": {
-      "Plural": "Notes de contexte"
-    },
     "ACNotes": "Notes sur la CA",
     "SaveNotes": "Notes sur les Jets de sauvegarde",
     "CLNotes": "Notes NLS",
     "NonApplicable": "N/A",
     "SkillTypeAdventure": "Compétences d'aventure",
     "SkillTypeBackground": "Compétences contextuelles",
-    "ACP": "MAT",
-    "ACPLong": "Malus d’armure aux tests",
     "ACPTooltip": "Malus d’armure aux tests",
     "CS": "CC",
     "CSTooltip": "Compétence de classe",
@@ -384,10 +253,6 @@
     "BrowseClasses": "Nav. Classes",
     "BrowseRaces": "Nav. Races",
     "BrowseBuffs": "Nav. Effets",
-    "Rest": "Se reposer",
-    "RestoreHealth": "Récup. vie",
-    "RestoreDailyUses": "Récup. utilisations quotidiennes",
-    "LongTermCare": "Repos prolongé",
     "RollSkillMacroName": "{actor} : Lance {skill}",
     "DisplayDefensesMacroName": "{actor} : Afficher Défenses",
     "RollCMBMacroName": "{actor} : Lance Bonus de manœuvre offensive",
@@ -402,68 +267,6 @@
     },
     "SourceInfoSkillRank_ClassBase": "{className} (Base)",
     "SourceInfoSkillRank_ClassFC": "{className} (Classe de préd.)",
-    "CreateItemForSpell": "Créer un objet pour {name}",
-    "CreateItemWand": "Baguette",
-    "CreateItemScroll": "Parchemin",
-    "CreateItemPotion": "Potion",
-    "CreateItemWandOf": "Baguette de {name}",
-    "CreateItemScrollOf": "Parchemin de {name}",
-    "CreateItemPotionOf": "Potion de {name}",
-    "CombatInfo_Header": "Combat",
-    "CombatInfo_Round": "Round {round}",
-    "ScriptCalls": {
-      "Name": "Appel de script",
-      "NewName": "Nouvel appel de script",
-      "Use": {
-        "Name": "Utiliser",
-        "Info": "Appelé lorsque l'objet est 'utilisé' (attaquer, boire une potion, etc). Inclut la variable tableau <code>attacks</code> (attaques), un regroupement des jets d'attaque de l'action, le cas échéant."
-      },
-      "Equip": {
-        "Name": "Équiper",
-        "Info": "Appelé lorsque l'objet est équipé ou dé-équipé. Inclut la variable booléenne <code>equipped</code> (équippé)."
-      },
-      "Toggle": {
-        "Name": "Basculer",
-        "Info": "Appelé lorsque l'objet est activé ou désactivé. Inclut la variable booléenne <code>state</code> (état)."
-      },
-      "ChangeQuantity": {
-        "Name": "Changer la quantité",
-        "Info": "Appelé lorsque la quantité de l'objet est modifiée. Inclut les variables numériques <code>quantity.previous</code> (quantité précédente) et <code>quantity.new</code> (nouvelle quantité)."
-      },
-      "ChangeLevel": {
-        "Name": "Changer le niveau",
-        "Info": "Appelé lorsque le niveau de l'objet est modifié. Inclut les variables numériques <code>level.previous</code>' (quantité précédente) et <code>level.new</code> (nouvelle quantité)."
-      },
-      "Create": "Créer un appel de script intégré",
-      "PostUse": {
-        "Name": "Après Utilisation",
-        "Info": "Exécuté après que l'objet ait été 'utilisé' et que tous les processus pertinents du système se sont terminés."
-      },
-      "Implant": {
-        "Name": "Implant",
-        "Info": "Exécuté après que l'objet ait été implémenté ou désimplanté. Inclut la variable booléenne <code>implanted</code>."
-      },
-      "Errors": {
-        "InvalidCategory": "Catégorie Invalide",
-        "InvalidJS": "Javascript Invalide",
-        "NoMacroEdit": "Vous n'avez pas les permissions pour éditer le code de la macro liée, ou elle se trouve dans compendium verrouillé."
-      },
-      "MacroHint": "Vous éditez d'une macro liée. Les valeurs ci-dessus altèrent les données de l'objet. Modifier le script ci-dessous modifie la macro source.",
-      "Category": "Catégorie",
-      "SelectCategory": "Sélectionnez une Catégorie",
-      "Title": "Appels d'un Script",
-      "Label": "Appel d'un Script",
-      "MacroOrigin": "Macro d'origine",
-      "Delete": {
-        "Title": "Supprimer l'appel de script : {script}",
-        "Confirm": "Êtes vous sûr de vouloir supprimer cet appel de script de {item} ?"
-      },
-      "Control": {
-        "Create": "Créer un appel de script",
-        "Delete": "Supprimer un appel de script",
-        "Edit": "Éditer un appel de script"
-      }
-    },
     "Abundant": "Abondance",
     "AbundantDesc": "Ne diminue jamais cette munition lorsqu'elle est utilisée.",
     "AddClass": "Ajouter une classe",
@@ -475,32 +278,21 @@
     "HideConditions": "Cacher les états",
     "HideClothing": "Cacher les vêtements",
     "HideName": "Cacher le nom",
-    "Action": "Action",
     "All": "Tous",
-    "Attack": "Attaque",
     "AddEffect": "Ajouter un effet",
     "AddConditional": "Ajouter une condition",
     "AddChange": "Ajouter un changement",
     "AddNote": "Ajouter une note",
     "AddEntry": "Ajouter une entrée",
     "Attributes": "Attributs",
-    "ArmorClass": "Classes d’Armure",
-    "Attacks": "Attaques",
     "Biography": "Biographie",
     "Buffs": "Effets",
     "Change": "Changement",
-    "Changes": {
-      "Plural": "Changements"
-    },
     "ClassAbilities": "Capacités de classe",
     "Conditionals": "Modificateurs conditionnels",
     "ConImm": "Immunités aux états et effets",
     "ConRes": "Résistances aux états",
     "Copy": "Copie",
-    "Critical": "Critique",
-    "CriticalConfirmation": "Confirmation de critique",
-    "Damage": "Dégâts",
-    "DamageCritical": "Dégâts critiques",
     "DamageRoll": "Jet de dégâts",
     "DamImm": "Immunités aux dégâts",
     "DamRed": "Réduction de dégâts",
@@ -513,33 +305,18 @@
     "Descriptor": "Registre",
     "DescriptorPlural": "Registres",
     "Details": "Détails",
-    "Edit": "Éditer",
     "Enchantments": "Enchantements",
     "EnRes": "Résistances aux énergies",
     "Equipped": "Équipé",
     "NotEquipped": "Pas équipé",
     "Carried": "Transporté",
-    "Identified": "Identifié",
     "Iterative": "Itératif",
-    "Unidentified": "Non-identifié",
-    "Health": "Santé",
-    "Healing": "Soins",
-    "Wounds": "Blessures",
-    "Vigor": "Vitalité",
-    "HitDice": "Dés de vie",
-    "HitDie": "Dé de vie",
-    "CustomHitDice": "Dés de vie personnalisés",
-    "CustomHitDiceHint": "Entrez une formule, ex : floor(@item.level / 2)",
     "InfoShort": "Info",
-    "Inventory": "Inventaire",
-    "Feature": "Capacité",
-    "Features": "Capacités",
     "FullRoundAttack": "Attaque à outrance",
     "Languages": "Langues",
     "LevelDrain": "Diminution de niveau",
     "None": "Aucune",
     "Notes": "Notes",
-    "Operator": "Opérateur",
     "Quadruped": "Quadrupède",
     "Senses": "Sens",
     "Save": "Jets de sauvegarde",
@@ -550,12 +327,7 @@
     },
     "Special": "Spéciale",
     "Spells": "Sorts",
-    "Stature": "Stature",
-    "StatureLong": "Longueur",
-    "StatureTall": "Hauteur",
     "Items": "Objets",
-    "Skill": "Compétence",
-    "Skills": "Compétences",
     "CharacterName": "Nom du Personnage",
     "Level": "Niveau",
     "Gender": "Genre",
@@ -564,30 +336,19 @@
     "RaceSubtypePlural": "Sous-types",
     "Age": "Âge",
     "Height": "Taille",
-    "Weight": "Poids",
     "ItemWeight": "Poids",
     "Base": "Base",
-    "TempShort": "Temp.",
-    "TempHP": "Points de Vie Temporaires",
     "Nonlethal": "Non létal",
     "Precision": "Précision",
-    "Initiative": "Initiative",
     "Tiebreaker": "Départage",
-    "MaxDexShort": "Max. Dex",
     "Type": "Type",
     "Subtype": "Sous-type",
-    "ActionPlural": "Actions",
-    "ChargePlural": "Charges",
     "ConditionPlural": "États préjudiciables",
     "Add": "Ajouter",
     "ItemName": "Nom de l’objet",
     "BuffName": "Nom de l'effet",
     "SkillName": "Nom de la compétence",
-    "AttackName": "Nom de l’attaque",
-    "CreateAttack": "Créer une attaque",
-    "CreateSpellbook": "Créer un grimoire",
     "Active": "Actif",
-    "SpellBook": "Grimoire",
     "SpellBookPlural": "Grimoires",
     "SpellBookPrimary": "Primaire",
     "SpellBookSecondary": "Secondaire",
@@ -634,9 +395,9 @@
         "MDF": "M/FD",
         "FDF": "F/FD"
       },
-      "Misc": "Composants divers"
+      "Misc": "Composants divers",
+      "Short": "Composantes"
     },
-    "SpellResistance": "Résistance à la magie",
     "SpellEffect": "Effet du sort",
     "SubSchool": "Branche",
     "SubSchoolExample": "ex : convocation, coercition",
@@ -644,51 +405,29 @@
     "SpellTypesExample": "ex : acide, mal",
     "SpellEffectExample": "ex : un globe d’acide",
     "Area": {
-      "Label": "Zone d’effet"
+      "Label": "Zone d’effet",
+      "TemplateType": "Type de modèle",
+      "Template": "Modèle de mesure",
+      "SizeFormula": "Formule de Taille (ft)",
+      "SizeFormulaHint": "Défini la distance du cône et du rayon, le rayon du cercle, et le côté du rectangle.",
+      "CountFormula": "Formule de Quantité",
+      "CountFormulaHint": "Définit le nombre de modèles à créer.",
+      "Custom": {
+        "Color": "Couleur personnalisée",
+        "Texture": "Texture personnalisée"
+      }
     },
     "Melee": "Corps à corps",
-    "MeleeWeapon": "Arme au corps à corps",
-    "MeleeSpell": "Sort au corps à corps",
     "Ranged": "À distance",
-    "RangedWeapon": "Arme à distance",
-    "RangedSpell": "Sort à distance",
-    "WeaponDamage": "Dégâts de l’arme",
-    "SpellDamage": "Dégât du sort",
-    "AttackRollPlural": "Jets d’attaque",
     "DamageRollPlural": "Jets de dégâts",
-    "AbilityScore": "Valeur de caractéristique",
-    "AbilityScoreLinks": "Liens des valeurs de caractéristique",
-    "SavingThrow": "Jet de sauvegarde",
-    "SavingThrowPlural": "Jets de sauvegarde",
     "SavingThrowEffect": "Effet du jet de sauvegarde",
-    "SavingThrowGoodFractionalBonus": "Bonus au jet de sauvegarde fort",
-    "Misc": "Divers",
-    "MiscShort": "Div.",
-    "HitPoints": "Points de Vie",
     "VulnerableTo": "Vulnérable au/à {vulnerability}",
     "ImmuneTo": "Immunisé contre le/la {immunity}",
     "AbilityTest": "Test de caractéristique : {ability}",
     "SkillCheck": "Test de compétence : {skill}",
-    "SavingThrowRoll": "Jet de sauvegarde : {save}",
-    "SavingThrowButtonLabel": "{type} DD {dc}",
-    "SavingThrowButtonLabelGMSensitive": "Jet de {save}",
-    "SpellResistanceNote": "Résistance à la magie {value}",
     "ImmunityPlural": "Immunités",
-    "BABAbbr": "BBA",
-    "BAB": "Bonus de Base à l’Attaque",
-    "CMBAbbr": "BMO",
-    "CMB": "Bonus de Manœuvre Offensive",
-    "CMDAbbr": "DMD",
-    "CMDFFAbbr": "DMD Dép",
-    "CMD": "Degré de Manœuvre Défensive",
     "Untrained": "Non-entraîné",
-    "Range": "Portée",
-    "MinRange": "Portée minimale",
     "RangeNote": "Portée : {distance} {units}",
-    "Target": "Cible",
-    "Targets": "Cibles",
-    "Effect": "Effet",
-    "Effects": "Effets",
     "AmountPrepared": "{count} Préparé(s)",
     "Prepared": "Préparé(s)",
     "Unprepared": "Non préparé",
@@ -696,38 +435,23 @@
     "ClassPlural": "Classes",
     "FeatPlural": "Dons",
     "ClassFeaturePlural": "Capacités de classe",
-    "NewClassFeaturePlural": "Nouvelles capacités de classe",
     "TraitPlural": "Traits",
     "RacialTraitPlural": "Traits raciaux",
-    "TemplatePlural": "Archétypes de créature",
     "Temporary": "Temporaire",
     "Permanent": "Permanent",
     "Item": "Objet",
     "WeaponSize": "Taille de l'arme",
     "WeaponProperties": "Attributs spéciaux d'arme",
-    "EnhancementBonus": "Bonus d’altération",
-    "EnhancementBonusOverride": "Bonus d'altération (modifié)",
     "BaseWeaponDamage": "Dégâts de base de l’arme",
     "BaseWeaponCritical": "Dégâts critiques de base de l’arme",
     "SpellPreparationType": "Type de préparation de sort",
     "Preparation": "Préparation",
     "CastsLeft": "Utilisations restantes",
-    "CasterLevelOffset": "Niveau de lanceur compensé",
-    "CasterLevelCheck": "Test de niveau de lanceur de sorts",
-    "CasterLevel": "Niveau de lanceur de sorts",
-    "CasterLevelBonusFormula": "Formule de Bonus au NLS",
     "CasterLevelNotes": "Notes sur le NLS",
     "School": "École",
     "Domain": "Domaine",
     "SubDomain": "Sous-domaine",
     "CastingTime": "Temps d’incantation",
-    "Components": "Composantes",
-    "SpellRangeShort": "7.5m + 1.5m/2 niveaux",
-    "SpellRangeMedium": "30m + 3m/niveau",
-    "SpellRangeLong": "120m + 12m/niveau",
-    "SpellRangeShortMetric": "7.5 m + 1.5 m/2 niveaux",
-    "SpellRangeMediumMetric": "30 m + 3 m/niveau",
-    "SpellRangeLongMetric": "120 m + 12 m/niveau",
     "Unknown": "Inconnu",
     "ElementalSchool": "École élémentaire",
     "Bloodline": "Lignage",
@@ -757,27 +481,17 @@
         "entangled": {
           "Label": "Enchevêtrement"
         }
-      }
+      },
+      "Notes": "Notes sur la Concentration",
+      "BonusFormula": "Formule de Bonus à la concentration"
     },
-    "ConcentrationBonusFormula": "Formule de Bonus à la concentration",
-    "ConcentrationNotes": "Notes sur la Concentration",
     "SpellLevelOffset": "Niveau de sort compensé",
-    "SpellSlotCost": "Coût en emplacement de sort",
-    "SpellCasting": "Lancement de sort",
-    "SpellcastingClass": "Classe utilisant la magie",
-    "SpellcastingAbility": "Caractéristique d'incantation",
     "SpellEffects": "Effets de sort",
-    "Usage": "Utilisation",
     "Slot": "Emplacement",
-    "MaxDexterityModifier": "Modificateur de Dex. Max.",
     "ArmorCheckPenalty": "Malus d'armure aux tests",
-    "ArcaneSpellFailure": "Risque d’échec (profane)",
-    "AutoCalculateSpellSlots": "Calcul automatique des emplacements de sort",
-    "HasCantrips": "a des tours/oraisons",
     "Modifications": "Modifications",
     "PreparePerDay": "Préparations par jour",
     "CastPerDay": "Sorts par jour",
-    "SkillsPerLevel": "Rangs de compétence/Niv",
     "Source": "Source",
     "Unlimited": "Illimité",
     "Requirements": "Conditions",
@@ -786,17 +500,10 @@
     "FormulaResult": "Résultat de la formule",
     "ActionType": "Type d’action",
     "AttackRollBonus": "Bonus au jet d’attaque",
-    "CriticalThreatRange": "Zone de critique",
-    "CriticalMultiplier": "Facteur de critique",
-    "CriticalConfirmBonus": "Bonus de confirmation de critique",
-    "AttackAbility": "Caractéristique à l’attaque",
     "ExtraAttacks": {
       "Label": "Attaques supplémentaires",
       "ModifierTooltip": "<code>@formulaicAttack</code> peut être utilisé pour référer quelle est l'attaque de la séquence.",
       "Standard": "Itératifs",
-      "Advanced": "Itératifs + Personnalisé",
-      "Flurry": "Déluge de Coups (Chained)",
-      "UnFlurry": "Déluge de Coups (Unchained)",
       "FlurryFlavor": "Déluge",
       "FlurryAttack": "Déluge#{0}",
       "Custom": "Personnalisé",
@@ -807,7 +514,13 @@
         "Count": "Formule de Compteur d'Attaque"
       },
       "Add": "Ajouter une Attaque Supplémentaire",
-      "ModifierFormula": "Formule de Modificateur d'Attaque"
+      "ModifierFormula": "Formule de Modificateur d'Attaque",
+      "Types": {
+        "unflurry": "Déluge de Coups (Unchained)",
+        "flurry": "Déluge de Coups (Chained)",
+        "standard": "Standard",
+        "advanced": "Itératifs + Personnalisé"
+      }
     },
     "HPAbility": "Capacité PV",
     "Name": "Nom",
@@ -816,9 +529,6 @@
     "BonusDamageFormula": "Formule de Bonus aux dégâts",
     "BonusAttackFormula": "Formule de Bonus d’attaque",
     "HealingFormula": "Formule de Soins",
-    "DamageType": "Type de dégâts",
-    "DamageModifiers": "Modificateurs aux dégâts",
-    "DamageBonus": "Bonus aux dégâts",
     "ActivationCost": "Coût d’activation",
     "Duration": "Durée",
     "LimitedUses": {
@@ -833,51 +543,22 @@
         "charges": "Charges"
       }
     },
-    "MaximumUsesFormula": "Formule de Limite d’utilisations maximale",
     "CheckFlags": "À cocher",
     "Quantity": "Quantité",
-    "Price": "Prix",
-    "PricePerCharge": "Prix par charge",
-    "HPShort": "PV",
     "Hardness": "Solidité",
     "SituationalBonus": "Bonus situationnel",
-    "RollMode": "Visibilité",
     "UpdateActor": "Mettre à jour l'acteur",
     "UpdateItem": "Mettre à jour l’objet",
-    "BonusCarryStrength": "Bonus de Force au poids transportable",
-    "BonusCarryMultiplier": "Multiplicateur au poids transportable",
-    "CarryStrength": "Force au poids transportable",
-    "CarryMultiplier": "Multiplicateur au poids transportable",
     "Multiplier": "Multiplicateur",
     "AbilityMultiplier": "Multiplicateur de Carac.",
-    "CarryLightLoad": "Charge légère",
-    "CarryMediumLoad": "Charge intermédiaire",
-    "CarryHeavyLoad": "Charge lourde",
-    "CarryAboveHead": "Au dessus de la tête",
-    "CarryOffGround": "Soulever",
-    "CarryDragPush": "Tirer & Pousser",
-    "CarryLabel": "Charge {lbs}",
     "CarryLabelKg": "Charge de {kg} kg",
-    "SkillBonusRankFormula": "Formule de Rangs supplémentaires",
     "ToggleSkillLock": "Basculer le verouillage des parties rarement utilisées de la liste des compétences.",
-    "Rank": "Rang",
-    "SkillRankPlural": "Rangs de compétence",
-    "Used": "Utilisé",
-    "BGSkillRanks": "Rangs de compétence contextuelle",
-    "BGUsed": "Context. utilisés",
     "AllSkills": "Toutes les compétences",
-    "AutomaticSpellSlots": "Emplacement de sort automatique",
     "Uses": "Utilisations",
     "SeeText": "Voir texte",
-    "DC": "DD",
-    "DCOffset": "DD compensé",
-    "DCThreshold": "DD {threshold}",
-    "DCDescriptionExample": "ex : Réflexes 1/2 dégâts",
     "InitiativeBonus": "Bonus à l’initiative",
     "PowerAttack": "Attaque en puissance",
     "DeadlyAim": "Viser",
-    "PrimaryAttack": "Attaque primaire",
-    "SecondaryAttack": "Attaque secondaire",
     "Enabled": "Activé",
     "Disabled": "Désactivé",
     "Enable": "Activer",
@@ -891,30 +572,19 @@
     "Proficient": "Entraîné",
     "Masterwork": "Objet de maître",
     "ClassSkills": "Compétences de classe",
-    "MeasureTemplate": "Modèle de mesure",
-    "TemplateType": "Type de modèle",
     "LearnedAt": "Appris par",
     "EquipmentType": "Type d’équipement",
     "EquipmentSubtype": "Sous-type d'équipement",
     "ConsumableType": "Type de consommable",
-    "CreatureType": "Type de créature",
     "Override": "Écraser",
-    "CustomColor": "Couleur personnalisée",
-    "CustomTexture": "Texture personnalisée",
-    "FromSources": "Sources",
-    "UnidentifiedName": "Nom (non-identifié)",
-    "UnidentifiedPriceShort": "Prix (non-identifié)",
     "Yes": "Oui",
     "No": "Non",
     "Other": "Autre",
     "AutoDeductCharges": "Déduire automatiquement les charges",
-    "BaseDCFormula": "Formule de DD de base",
     "Lbs": "lbs.",
     "Kgs": "kg",
     "Category": "Catégorie",
     "ShowInQuickbar": "Afficher dans la barre d'accès rapide",
-    "Tag": "Étiquette",
-    "Tags": "Étiquettes",
     "Refresh": "Rafraîchir",
     "Reset": "Réinitialiser",
     "AttackDetails": "Détails de l'attaque",
@@ -924,7 +594,6 @@
     "SingleAttack": "Attaque simple",
     "FullAttack": "Attaque à outrance",
     "Cast": "Incanter",
-    "Use": "Utiliser",
     "Regeneration": "Régénération",
     "FastHealing": "Guérison accélérée",
     "Links": {
@@ -944,33 +613,22 @@
       }
     },
     "Confirm": "Confirmer",
-    "CROffset": "FP (compensé)",
     "Offsets": "Équilibrages",
     "Haste": "Rapidité",
     "Manyshot": "Feu nourri",
     "RapidShot": "Tir rapide",
     "PointBlankShot": "Tir à bout portant",
     "UsesAmmo": "Utilise des munitions",
-    "Ammunition": "Munitions",
-    "AmmunitionAbbr": "Munition",
-    "AmmoRemaining": "{0} munition(s) restante(s)",
-    "AmmoDepleted": "Plus de Munitions !",
     "Priority": "Priorité",
     "Creatures": "Créatures",
-    "ChargeCost": "Coût en charge",
-    "ChargeCostFormula": "Formule de Coût en charge(s)",
     "Value": "Valeur",
     "TotalItems": "{count} objets au total",
     "FilteredItems": "{count} objets filtrés",
-    "SearchFilterPlaceholder": "Filtre de recherche…",
     "QuickInfo": "Info rapide",
     "QuickActions": "Actions rapides",
-    "ConvertCurrency": "Convertir en monnaie",
     "SoundEffect": "Effet sonore",
     "Classes": "Classes",
-    "Races": "Races",
     "SetTo": "Réglé à {value}",
-    "Feats": "Dons",
     "ByLevel": "Par Niveau",
     "ByBonus": "par bonus",
     "Total": "Total",
@@ -978,37 +636,17 @@
     "Advanced": "Avancé",
     "LeftToPrepare": "Nombre d'emplacements restants à préparer",
     "SpellsTotalEachDay": "Total de sorts par jour (excluant les sorts libres comme ceux de domaine/d’école)",
-    "UseItem": "Utiliser l'objet",
-    "UseSpell": "Utiliser le sort",
-    "UseFeat": "Utiliser le don",
-    "PerformAttack": "Porter une attaque",
-    "UseSpellPoints": "Utiliser des points de sort",
-    "MaxFormula": "Formule maximale",
-    "SpellPoints": "Points de sort",
     "SpellPointsCurrent": "Points de sort actuels",
-    "SpellPointsMax": "Maximum de points de sort",
-    "SpellPointsCost": "Coût en point du sort",
-    "RestoredOnRest": "Récupéré lors du repos",
     "CMBAbility": "Capacité BMO",
     "Broken": "Brisé",
-    "Compendium": "Compendium",
     "Custom": "Personnalisé",
-    "RecoverChancePercentage": "% chance de Récupération",
-    "RecoverAmmunition": "Récupère des munitions",
     "Recover": "Récupère",
-    "ForceRecover": "Récupération (Forcer)",
     "Default": "Défaut",
     "Vision": "Vision",
-    "Held": "Tenu",
     "WeaponGroups": "Groupes d'arme",
     "GiveItem": "Donner objet",
     "SplitItem": "Diviser l'objet",
     "HideFromToken": "Cacher du jeton",
-    "ACPArmor": "MAT (Armure)",
-    "ACPShield": "MAT (Bouclier)",
-    "MaxDexArmor": "Bonus Max de Dex (armure)",
-    "MaxDexShield": "Bonus Max de Dex (bouclier)",
-    "Encumbrance": "Encombrement",
     "Raw": "Brut",
     "Normal": "Normal",
     "Changelog": "Journal des modifications",
@@ -1017,25 +655,15 @@
     "IdentifyDCNumber": "DD d'identification {dc}",
     "MagicItems": "Objets magiques",
     "Summary": "Sommaire",
-    "HitDieShort": "DV",
-    "ChallengeRatingShort": "FP",
-    "Experience": "Expérience",
     "Combat": "Combat",
     "Current": "Actuel",
-    "Maximum": "Maximum",
     "Minimum": "Minimum",
-    "Ability": "Caractéristique",
-    "Modifier": "Modificateur",
-    "ModifierAbbr": "Mod.",
     "Bonus": "Bonus",
     "OpenAssociatedCompendiumEntry": "Ouvre le compendium associé à l’entrée",
     "OpenCompendium": "Ouvrir le compendium",
     "Tier": "Tiers",
     "ReducedMovementSpeed": "Vitesse de déplacement réduite",
     "Settings": "Réglages",
-    "SpellbookUsage": "Usage du grimoire",
-    "SpellSlotAbilityBonus": "Emplacement bonus dû à une caractéristique élevée",
-    "SpellbookName": "Nom du grimoire",
     "StaticSize": "Taille statique",
     "CustomVisionRules": {
       "Label": "Règles de vision alternatives",
@@ -1043,13 +671,8 @@
       "ConfigHint": "Les sens gérés par le système se règlent dans l'onglet Attributs d'une fiche d'acteur.",
       "Warning": "Cette option n'a aucun effet tant que la vision contrôlée par le système est désactivée globalement ou sur le token. Veuillez désactiver les deux pour continuer à l'utiliser."
     },
-    "DomainSlotValue": "Nombre d'emplacements de domaine/d'école",
-    "DomainSlotValueDesc": "Nombre d’emplacements 'libres' un domaine/une école offre pour chaque niveau de sort.",
     "DisableLightLowLightVision": "Désactiver Vision nocturne pour la source lumineuse",
     "Command": "Commande",
-    "MaximumRangeIncrements": "Facteurs de portée maximum",
-    "DuplicateInitiative": "Dupliquer l’initiative",
-    "InitiativeOffset": "Initiative compensée",
     "NotImplemented": "Pas implémenté",
     "StepsRequired": "Étapes requises",
     "RemoveInfo": "Retirer les infos",
@@ -1128,9 +751,6 @@
       },
       "XPDistributor": {
         "Title": "Distributeur d'Expérience",
-        "Options": {
-          "BonusExperience": "Expérience supplémentaire"
-        },
         "SplitEvenly": "Distribuer équitablement",
         "GiveToAll": "Donner à tous",
         "TotalExperience": "Expérience totale",
@@ -1140,7 +760,10 @@
           "NoReward": "Aucune récompense définie."
         },
         "Result": "{xp} PX attribués.",
-        "Reward": "Récompense"
+        "Reward": "Récompense",
+        "Options": {
+          "Bonus": "Expérience supplémentaire"
+        }
       },
       "EntrySelector": {
         "Title": "Selection d'Entrée",
@@ -1186,22 +809,33 @@
       },
       "ChangeEditor": {
         "Operator": {
-          "Add": "Ajuster",
-          "SetHint": "Défini la propriété cible au résultat de la formule",
-          "AddVerb": "Ajuster",
-          "AddHint": "Ajuster la propriété cible selon la formule",
-          "Set": "Définir",
-          "SetVerb": "Définir",
-          "InvalidHint": "Opérateur inconnu."
+          "InvalidHint": "Opérateur inconnu.",
+          "add": {
+            "Label": "Ajuster",
+            "Verb": "Ajuster",
+            "Hint": "Ajuster la propriété cible selon la formule"
+          },
+          "set": {
+            "Label": "Définir",
+            "Verb": "Définir",
+            "Hint": "Défini la propriété cible au résultat de la formule"
+          },
+          "Label": "Opérateur"
         },
         "Help": {
-          "RollHint": "Prend en charge les éléments aléatoires comme les lancers de dés.",
           "Link": "Détails des changements",
-          "Value": "Valeur",
-          "ValueHint": "Doit être déterministe sans éléments aléatoires comme les lancers de dés.",
-          "Roll": "Dés",
-          "Simple": "Simple",
-          "SimpleHint": "Accepte uniquement des termes numériques, sans variables ni dés."
+          "Roll": {
+            "Label": "Dés",
+            "Hint": "Prend en charge les éléments aléatoires comme les lancers de dés."
+          },
+          "Value": {
+            "Label": "Valeur",
+            "Hint": "Doit être déterministe sans éléments aléatoires comme les lancers de dés."
+          },
+          "Simple": {
+            "Label": "Simple",
+            "Hint": "Accepte uniquement des termes numériques, sans variables ni dés."
+          }
         },
         "AsType": "Comme",
         "Label": "Changer d'éditeur",
@@ -1247,23 +881,11 @@
           "Label": "Configurer les options liés à la Vie",
           "Hint": "Configurer le calcul de la Vie pour les Acteurs.",
           "Reset": "Configuration des points de vie réinitialisée. Sauvegarder pour confirmer.",
-          "ContinuityHint": "Les points de vie peuvent être calculés de manière discrète ou continue.  Avec la santé discrète, l'arrondi s'effectue à chaque niveau, les créatures gagneront donc une quantité prévisible de points de vie par dé de vie.  Avec la santé continue, l'arrondi est fait après l'évaluation de chaque source de dé de vie, ce qui entraîne une variation des points de vie obtenus par dé de vie.",
-          "Compute": "Calculer",
           "Rate": "Taux",
           "CanMaximize": "Peut être maximisé",
           "CanMaximizeHint": "Pris en compte pour les dés de vie maximisés.",
-          "ComputeAuto": "Auto",
-          "ComputeManual": "Manuel",
           "AutoConfig": "Configuration des points de vie automatique",
           "MaximizedLimit": "Limite de DV maximisé",
-          "Rounding": "Arrondi des points de vie",
-          "RoundingHint": "Les points de vie doivent être des nombres entiers. Dans quel sens les arrondir ?",
-          "RoundingUp": "Vers le haut",
-          "RoundingDown": "Vers le bas",
-          "RoundingNearest": "Au plus proche",
-          "Continuity": "Continuité des points de vie",
-          "Continuous": "Continue",
-          "Discrete": "Discrète",
           "Class": {
             "base": "Base",
             "npc": "PNJ",
@@ -1280,6 +902,24 @@
             "Disabled": "Désactivé",
             "Normal": "Normal",
             "Gritty": "Mode difficile"
+          },
+          "Rounding": {
+            "Label": "Arrondi des points de vie",
+            "Hint": "Les points de vie doivent être des nombres entiers. Dans quel sens les arrondir ?",
+            "up": "Vers le haut",
+            "down": "Vers le bas",
+            "nearest": "Au plus proche"
+          },
+          "Continuity": {
+            "Label": "Continuité des points de vie",
+            "Hint": "Les points de vie peuvent être calculés de manière discrète ou continue.  Avec la santé discrète, l'arrondi s'effectue à chaque niveau, les créatures gagneront donc une quantité prévisible de points de vie par dé de vie.  Avec la santé continue, l'arrondi est fait après l'évaluation de chaque source de dé de vie, ce qui entraîne une variation des points de vie obtenus par dé de vie.",
+            "continuous": "Continue",
+            "discrete": "Discrète"
+          },
+          "Method": {
+            "Label": "Calculer",
+            "auto": "Auto",
+            "manual": "Manuel"
           }
         },
         "Player": "Joueur",
@@ -1291,10 +931,10 @@
             "CustomUsage": "La formule de progression personnalisée est cumulative. Par exemple, pour imiter le style d'expérience de PF2, il suffit d'entrer <code>1000</code>, puisque chaque niveau nécessite exactement 1000 points d'expérience. En revanche, en définissant <code>@level * 1000</code>, chaque niveau nécessitera 1000 d'expérience de plus que le précédent. Cette formule se base sur les données du personnage, avec l'ajout de <code>@level</code> pour représenter son niveau à atteindre.",
             "Label": "Progression d'Expérience",
             "Options": {
-              "Slow": "Lente",
-              "Medium": "Moyenne",
-              "Fast": "Rapide",
-              "Custom": "Personnalisée"
+              "Custom": "Personnalisée",
+              "slow": "Lente",
+              "medium": "Moyenne",
+              "fast": "Rapide"
             },
             "CustomPlaceholder": "ex. '@level * 1000'"
           },
@@ -1434,13 +1074,6 @@
           "AnyActor": "Générique (n'importe quel acteur)",
           "SelectedTokens": "Tous Sélectionnés"
         }
-      },
-      "CreateConsumable": {
-        "WandChargesHint": "Nombre de charges restantes. Baguettes seulement.",
-        "PotionHint": "50 × (Niv. sort, min .5) × NLS + Coût Matériel",
-        "WandHint": "750 × (Niv. sort, min .5) × NLS + (Coût Matériel × Utilisations)",
-        "ScrollHint": "25 × (Niv. Sort, min .5) × NLS + Coût Matériel",
-        "ScribeHint": "(Niv. sort² × 10), min 5"
       }
     },
     "Dialog": {
@@ -1469,22 +1102,15 @@
       "GoBack": "Cliquez pour revenir en arrière",
       "GoHome": "Cliquez pour retourner à la page d'accueil"
     },
-    "CompendiumBrowserTitle": "Explorateur de Compendium : {type}",
-    "ArcaneSpellFailureAbbr": "RE",
     "TraitType": "Type de trait",
     "TouchAttackShort": "Contact",
-    "CreateItemNamePlaceholder": "Baguette, parchemin ou potion",
     "FilterBooleanOperatorHint": "Est-ce que les résultats correspondent à Tous les filtres ou au moins Un.",
     "CastsPerDayUsedFormula": "Formule de Sorts Utilisés par Jour",
     "TouchAttack": "Attaque de Contact",
-    "BuffTarUntrainedSkills": "Compétences non formées",
-    "Enhancement": "+{bonus} Amélioration",
     "Any": "Tous",
-    "FilterNoChoices": "Aucun choix correspondant n'a été trouvé.",
     "SecondaryAttackModifier": "Modificateur d'attaque secondaire",
     "SecondaryAttackAbilityMultiplier": "Multiplicateur de capacité d'attaque secondaire",
     "ProficientAttack": "Compétent (Attaque)",
-    "ChargeSource": "Source de charge",
     "Troubleshooter": {
       "Actions": {
         "MigrateWorldHint": "La migration s'exécute normalement de façon automatique lorsque le MJ se connecte pour la première fois après une mise à jour du système Pathfinder 1e.<br>Une migration manuelle peut parfois résoudre des problèmes, comme par exemple avec des documents importés depuis une source qui n'a pas encore été migrée.",
@@ -1516,7 +1142,6 @@
       },
       "Prelude": "Voici certaines choses à faire lorsque vous rencontrez des problèmes."
     },
-    "UseBuff": "Utiliser Buff",
     "CompendiumBrowser": {
       "HiddenPack": "Compendium masqué dans le navigateur de compendiums",
       "ShowPack": "Afficher dans le navigateur de compendium",
@@ -1536,7 +1161,15 @@
         "asc": "Croissant",
         "desc": "Décroissant",
         "relevance": "Pertinence"
-      }
+      },
+      "Category": {
+        "feats": "Dons",
+        "races": "Races"
+      },
+      "Filter": {
+        "ActorType": "Type d'Acteur"
+      },
+      "Title": "Explorateur de Compendium : {type}"
     },
     "BaseSetup": "Configuration de base",
     "UtilityFunctions": "Fonctions utilitaires",
@@ -1545,9 +1178,7 @@
     "DisplayInChat": "Afficher dans le tchat",
     "Identify": "Identifier",
     "Unidentify": "Désidentifier",
-    "DCFormula": "Formule DD",
     "DCOffsetFormula": "Formule de Compensation du DD",
-    "RechargeFormula": "Formule de Recharge",
     "InitiativeCheck": "{name} : Test d'Initiative",
     "BaseTypes": {
       "Label": "Types d'Équipement de Base",
@@ -1557,8 +1188,6 @@
     "RollAbilityMacroName": "{actor } : Lance {ability}",
     "RollMeleeMacroName": "{actor} : Lance attaque au corps à corps",
     "RollRangedMacroName": "{actor} : Lance attaque à distance",
-    "HealthPerTier": "Vie par Grade",
-    "AbilityConPen": "Affaiblissement de Constitution",
     "Condition": {
       "panicked": "Paniqué",
       "deathEffects": "Effets de Mort",
@@ -1631,139 +1260,139 @@
       "Item": {
         "attack": {
           "racialAbility": {
-            "Single": "Aptitude Racial",
-            "Plural": "Aptitudes Raciaux"
+            "one": "Aptitude Racial",
+            "many": "Aptitudes Raciaux"
           },
           "ability": {
-            "Plural": "Capacités de Classe",
-            "Single": "Capacité de Classe"
+            "one": "Capacité de Classe",
+            "many": "Capacités de Classe"
           },
           "item": {
-            "Single": "Objet",
-            "Plural": "Objets"
+            "one": "Objet",
+            "many": "Objets"
           },
           "misc": {
-            "Single": "Divers",
-            "Plural": "Divers"
+            "one": "Divers",
+            "many": "Divers"
           },
           "weapon": {
-            "Single": "Attaque avec une Arme",
-            "Plural": "Attaques avec une Arme"
+            "one": "Attaque avec une Arme",
+            "many": "Attaques avec une Arme"
           },
           "natural": {
-            "Single": "Attaque Naturelle",
-            "Plural": "Attaques Naturelles"
+            "one": "Attaque Naturelle",
+            "many": "Attaques Naturelles"
           }
         },
         "loot": {
           "adventuring": {
-            "Plural": "Équipements d'Aventurier",
-            "Single": "Équipement d'Aventurier"
+            "one": "Équipement d'Aventurier",
+            "many": "Équipements d'Aventurier"
           },
           "gear": {
-            "Single": "Équipement",
-            "Plural": "Équipements"
+            "one": "Équipement",
+            "many": "Équipements"
           },
           "ammo": {
             "Single": "Munition",
             "Plural": "Munitions"
           },
           "tradeGoods": {
-            "Single": "Marchandise",
-            "Plural": "Marchandises"
+            "one": "Marchandise",
+            "many": "Marchandises"
           },
           "tool": {
-            "Single": "Outil",
-            "Plural": "Outils"
+            "one": "Outil",
+            "many": "Outils"
           },
           "food": {
-            "Single": "Nourriture",
-            "Plural": "Nourritures"
+            "one": "Nourriture",
+            "many": "Nourritures"
           },
           "herb": {
-            "Single": "Herbe",
-            "Plural": "Herbes"
+            "one": "Herbe",
+            "many": "Herbes"
           },
           "animal": {
-            "Single": "Animal/Monture",
-            "Plural": "Animaux/Montures"
+            "one": "Animal/Monture",
+            "many": "Animaux/Montures"
           },
           "animalGear": {
-            "Single": "Équipement d'Animal",
-            "Plural": "Équipement d'Animaux"
+            "one": "Équipement d'Animal",
+            "many": "Équipement d'Animaux"
           },
           "reagent": {
-            "Single": "Réactif Alchimique",
-            "Plural": "Réactifs Alchimiques"
+            "one": "Réactif Alchimique",
+            "many": "Réactifs Alchimiques"
           },
           "remedy": {
-            "Single": "Remède alchimique",
-            "Plural": "Remèdes alchimiques"
+            "one": "Remède alchimique",
+            "many": "Remèdes alchimiques"
           },
           "entertainment": {
-            "Single": "Jeu",
-            "Plural": "Jeux"
+            "one": "Jeu",
+            "many": "Jeux"
           },
           "treasure": {
-            "Single": "Trésor",
-            "Plural": "Trésors"
+            "one": "Trésor",
+            "many": "Trésors"
           },
           "vehicle": {
-            "Single": "Véhicule/Transport",
-            "Plural": "Véhicules/Transports"
+            "one": "Véhicule/Transport",
+            "many": "Véhicules/Transports"
           },
           "misc": {
-            "Single": "Divers",
-            "Plural": "Divers"
+            "one": "Divers",
+            "many": "Divers"
           }
         },
         "feat": {
           "misc": {
-            "Single": "Divers",
-            "Plural": "Divers"
+            "one": "Divers",
+            "many": "Divers"
           },
           "feat": {
-            "Single": "Don",
-            "Plural": "Dons"
+            "one": "Don",
+            "many": "Dons"
           },
           "classFeat": {
-            "Single": "Aptitude de Classe",
-            "Plural": "Aptitudes de Classe"
+            "one": "Aptitude de Classe",
+            "many": "Aptitudes de Classe"
           },
           "trait": {
-            "Plural": "Traits",
-            "Single": "Trait"
+            "one": "Trait",
+            "many": "Traits"
           },
           "racial": {
-            "Single": "Trait racial",
-            "Plural": "Traits raciaux"
+            "one": "Trait racial",
+            "many": "Traits raciaux"
           },
           "template": {
-            "Single": "Achétype",
-            "Plural": "Archétypes"
+            "one": "Achétype",
+            "many": "Archétypes"
           }
         },
         "weapon": {
-          "firearm": {
-            "Single": "Arme à Feu"
-          },
-          "martial": {
-            "Single": "De Guerre"
-          },
-          "exotic": {
-            "Single": "Exotique"
+          "misc": {
+            "one": "Divers"
           },
           "heavy": {
-            "Single": "Lourd"
-          },
-          "misc": {
-            "Single": "Divers"
+            "one": "Lourd"
           },
           "siege": {
-            "Single": "Siège"
+            "one": "Siège"
+          },
+          "exotic": {
+            "one": "Exotique"
           },
           "simple": {
-            "Single": "Courante"
+            "one": "Courante"
+          },
+          "firearm": {
+            "one": "Arme à Feu"
+          },
+          "martial": {
+            "one": "De Guerre"
           }
         },
         "equipment": {
@@ -1773,124 +1402,124 @@
               "light": "Armure Légère",
               "heavy": "Armure Lourde"
             },
-            "Single": "Armure",
-            "Plural": "Armures"
+            "one": "Armure",
+            "many": "Armures"
           },
           "shield": {
-            "Single": "Bouclier",
             "Types": {
               "light": "Rondache",
               "heavy": "Écu",
               "tower": "Pavois",
               "misc": "Bouclier Divers"
-            }
+            },
+            "one": "Bouclier"
           },
           "clothing": {
-            "Plural": "Vêtements",
-            "Single": "Vêtement"
+            "one": "Vêtement",
+            "many": "Vêtements"
           },
           "wondrous": {
-            "Single": "Merveilleux"
+            "one": "Merveilleux"
           }
         },
         "class": {
-          "base": {
-            "Single": "Classe de Base"
-          },
-          "prestige": {
-            "Single": "Classe de Prestige"
-          },
           "npc": {
-            "Single": "Classe de PNJ"
+            "one": "Classe de PNJ"
           },
-          "racial": {
-            "Single": "DV Racial"
+          "base": {
+            "one": "Classe de Base"
           },
           "mythic": {
-            "Single": "Voie Mythique"
+            "one": "Voie Mythique"
+          },
+          "racial": {
+            "one": "DV Racial"
+          },
+          "prestige": {
+            "one": "Classe de Prestige"
           }
         },
         "buff": {
           "temp": {
-            "Single": "Temporaire",
-            "Plural": "Temporaires"
+            "one": "Temporaire",
+            "many": "Temporaires"
           },
           "spell": {
-            "Single": "Sort",
-            "Plural": "Sorts"
+            "one": "Sort",
+            "many": "Sorts"
           },
           "feat": {
-            "Single": "Don",
-            "Plural": "Dons"
+            "one": "Don",
+            "many": "Dons"
           },
           "perm": {
-            "Single": "Permanent",
-            "Plural": "Permanents"
+            "one": "Permanent",
+            "many": "Permanents"
           },
           "item": {
-            "Single": "Objet",
-            "Plural": "Objets"
+            "one": "Objet",
+            "many": "Objets"
           },
           "misc": {
-            "Plural": "Divers",
-            "Single": "Divers"
+            "one": "Divers",
+            "many": "Divers"
+          }
+        },
+        "consumable": {
+          "rod": {
+            "one": "Sceptre"
+          },
+          "drug": {
+            "one": "Drogue"
+          },
+          "wand": {
+            "one": "Baguette"
+          },
+          "staff": {
+            "one": "Bâton"
+          },
+          "poison": {
+            "one": "Poison"
+          },
+          "potion": {
+            "one": "Potion/Huile"
+          },
+          "scroll": {
+            "one": "Parchemin"
+          },
+          "pharmaceutical": {
+            "one": "Médicament"
+          }
+        },
+        "ammo": {
+          "bolt": {
+            "one": "Carreau"
+          },
+          "dart": {
+            "one": "Fléchette"
+          },
+          "arrow": {
+            "one": "Flèche"
+          },
+          "siege": {
+            "one": "Siège"
+          },
+          "gunBullet": {
+            "one": "Balle (Arme à Feu)"
+          },
+          "slingBullet": {
+            "one": "Bille (Fronde)"
+          },
+          "dragoonBullet": {
+            "one": "Balle (Arme à Feu Dragon)"
+          },
+          "repeatingBolt": {
+            "one": "Carreau (À Répétition)"
           }
         },
         "implant": {
           "cybertech": {
-            "Single": "Cybertechnologie"
-          }
-        },
-        "consumable": {
-          "potion": {
-            "Single": "Potion/Huile"
-          },
-          "poison": {
-            "Single": "Poison"
-          },
-          "drug": {
-            "Single": "Drogue"
-          },
-          "scroll": {
-            "Single": "Parchemin"
-          },
-          "wand": {
-            "Single": "Baguette"
-          },
-          "rod": {
-            "Single": "Sceptre"
-          },
-          "staff": {
-            "Single": "Bâton"
-          },
-          "pharmaceutical": {
-            "Single": "Médicament"
-          }
-        },
-        "ammo": {
-          "arrow": {
-            "Single": "Flèche"
-          },
-          "bolt": {
-            "Single": "Carreau"
-          },
-          "repeatingBolt": {
-            "Single": "Carreau (À Répétition)"
-          },
-          "slingBullet": {
-            "Single": "Bille (Fronde)"
-          },
-          "gunBullet": {
-            "Single": "Balle (Arme à Feu)"
-          },
-          "dragoonBullet": {
-            "Single": "Balle (Arme à Feu Dragon)"
-          },
-          "dart": {
-            "Single": "Fléchette"
-          },
-          "siege": {
-            "Single": "Siège"
+            "one": "Cybertechnologie"
           }
         }
       }
@@ -1999,7 +1628,6 @@
       "summoning": "Convocation",
       "teleportation": "Téléportation"
     },
-    "BuffTarWeaponAttack": "Jets d'Attaque d'une Arme",
     "Time": {
       "Period": {
         "turn": {
@@ -2047,7 +1675,6 @@
       },
       "Format": "{value} {unit}"
     },
-    "AbilityStrPen": "Affaiblissement de Force",
     "TotalItemValue": "Valeur Totale des Objets : {gp} po, {sp} pa, {cp} pc",
     "Containers": {
       "Contents": {
@@ -2087,16 +1714,9 @@
     "ModifierOnlyShort": "Uniq. Mod.",
     "CheckOnly": "Uniquement Jet de Dés",
     "ModifierOnly": "Uniquement Modificateur",
-    "Delete": "Supprimer",
-    "Duplicate": "Dupliquer",
     "QuantitySub": "Réduire Quantité<br><br>Clique : 1<br>Shift + Clique : 5<br>Ctrl + Clique : 10",
     "LinkTypeSupplements": "Suppléments",
     "LinkHelpSupplements": "Les objets suppléments sont ajoutés avec cet objet lorsque ce dernier est ajouté à un acteur.",
-    "AbilityDexPen": "Affaiblissement de Dextérité",
-    "AbilityIntPen": "Affaiblissement d'Intelligence",
-    "AbilityWisPen": "Affaiblissement de Sagesse",
-    "AbilityChaPen": "Affaiblissement de Charisme",
-    "WeaponHoldTypeOneHanded": "À une main",
     "Alignments": {
       "l": "Loi",
       "c": "Chaos",
@@ -2124,27 +1744,28 @@
       "ce": "Chaotique Mauvais"
     },
     "SplitValue": "{gp} po, {sp} pa, {cp} pc",
-    "BuffTarSpellAttack": "Jet d'Attaque d'un Sort",
-    "BuffTarThrownAttack": "Jet d'Attaque Arme de Jet",
-    "BuffTarSpellEffect": "Effet du Sort",
     "AssociatedClass": "Classe associée",
     "Spellbook": {
       "Known": "Connu",
       "OpenSlots": "Emplacements Libres",
       "InsufficientAbility": "Caractéristique insuffisante",
       "InsufficientLevel": "Niveau insuffisant",
-      "LimitedCantrips": "Tours/oraisons limité"
-    },
-    "EditAction": "Éditer l'Action",
-    "DuplicateAction": "Dupliquer l'Action",
-    "DeleteAction": "Effacer l'Action",
-    "DeleteActionConfirmation": "Êtes vous certain de vouloir effacer cette action dans {name} ?",
-    "DeleteActionTitle": "Supprimer l'Action : {name}",
-    "AbilityPenalty": "Affaiblissement de Carac",
-    "WeightReduction": {
-      "Label": "Réduction du Poids",
-      "Percentage": "Pourcentage",
-      "Flat": "Absolue"
+      "LimitedCantrips": "Tours/oraisons limité",
+      "one": "Grimoire",
+      "Name": "Nom du grimoire",
+      "Usage": "Usage du grimoire",
+      "Config": {
+        "AbilitySlots": "Emplacement de sort automatique",
+        "AutoSlotsRequired": "Requiert les emplacements de sorts automatiques activés.",
+        "AutoSlotsConflict": "Requiert les emplacements de sorts automatiques désactivés.",
+        "Cantrips": "a des tours/oraisons",
+        "Auto": "Calcul automatique des emplacements de sort",
+        "NoAbilityLimit": "Ignorer la Limite de Caractéristique",
+        "SpellPoints": "Utiliser des points de sort",
+        "DomainSlots": "Nombre d'emplacements de domaine/d'école",
+        "DomainSlotsHint": "Nombre d’emplacements 'libres' un domaine/une école offre pour chaque niveau de sort.",
+        "AbilityBonus": "Emplacement bonus dû à une caractéristique élevée"
+      }
     },
     "Hands": "Mains nécessaires",
     "DamageAlignment": {
@@ -2153,14 +1774,12 @@
     },
     "StartingWealth": "Richesse de base",
     "DeleteChildLinks": "Le(s) objet(s) suivant(s) sera / seront aussi supprimé(s) à cause des sous liens ou autres associations",
-    "BuffTarNaturalAttack": "Jet d'Attaque Naturelle",
     "WoundLevel": {
       "healthy": "En bonne santé",
       "grazed": "Égratigné",
       "wounded": "Blessé",
       "critical": "Grièvement blessé"
     },
-    "BuffTarReach": "Allonge Naturelle",
     "EquipSlots": {
       "none": "Sans emplacement",
       "armor": "Armure",
@@ -2179,9 +1798,6 @@
       "feet": "Pieds",
       "shoulders": "Épaules"
     },
-    "WeaponSubtypeAssault": "Assaut",
-    "WeaponSubtypeDirect": "Tir Direct",
-    "WeaponSubtypeIndirect": "Tir Indirect",
     "Cybertech": {
       "Slots": {
         "eyes": "Yeux",
@@ -2218,7 +1834,8 @@
       "Acquired": "Acquis",
       "Inherited": "Hérité",
       "Simple": "Simple",
-      "UsableWithSummons": "Compatible avec les convocations"
+      "UsableWithSummons": "Compatible avec les convocations",
+      "many": "Archétypes de créature"
     },
     "RacialTraitCategories": {
       "defense": "Défense",
@@ -2297,78 +1914,75 @@
       "Label": "Activation",
       "Types": {
         "passive": {
-          "Single": "Passif",
-          "Plural": "Passif"
+          "one": "Passif",
+          "many": "Passif"
         },
         "free": {
-          "Single": "Libre",
-          "Plural": "Actions libres"
+          "one": "Libre",
+          "many": "Actions libres"
         },
         "swift": {
-          "Single": "Rapide",
-          "Plural": "Actions Rapides"
+          "one": "Rapide",
+          "many": "Actions Rapides"
         },
         "immediate": {
-          "Single": "Immédiate",
-          "Plural": "Actions Immédiates"
+          "one": "Immédiate",
+          "many": "Actions Immédiates"
         },
         "move": {
-          "Single": "Mouvement",
-          "Plural": "Actions de Mouvement"
+          "one": "Mouvement",
+          "many": "Actions de Mouvement"
         },
         "standard": {
-          "Single": "Simple",
-          "Plural": "Actions Simples"
+          "one": "Simple",
+          "many": "Actions Simples"
         },
         "fullRound": {
-          "Single": "Complexe",
-          "Plural": "Actions Complexes"
+          "one": "Complexe",
+          "many": "Actions Complexes"
         },
         "attack": {
-          "Single": "Attaque",
-          "Plural": "Actions d'Attaque"
+          "one": "Attaque",
+          "many": "Actions d'Attaque"
         },
         "round": {
-          "Single": "Round",
-          "Plural": "Rounds"
+          "one": "Round",
+          "many": "Rounds"
         },
         "minute": {
-          "Single": "Minute",
-          "Plural": "Minutes"
+          "one": "Minute",
+          "many": "Minutes"
         },
         "hour": {
-          "Single": "Heure",
-          "Plural": "Heures"
+          "one": "Heure",
+          "many": "Heures"
         },
         "special": {
-          "Single": "Spécial",
-          "Plural": "Spéciaux"
-        },
-        "nonaction": {
-          "Single": "Aucune action"
+          "one": "Spécial",
+          "many": "Spéciaux"
         },
         "aoo": {
-          "Single": "Attaque d'Opportunité",
-          "Plural": "Attaques d'Opportunité"
+          "one": "Attaque d'Opportunité",
+          "many": "Attaques d'Opportunité"
         },
         "reaction": {
-          "Single": "Réaction",
-          "Plural": "Réactions"
+          "one": "Réaction",
+          "many": "Réactions"
         },
         "action": {
-          "Single": "Action",
-          "Plural": "Actions"
+          "one": "Action",
+          "many": "Actions"
         },
         "act": {
-          "Single": "Acte",
-          "Plural": "Actes"
+          "one": "Acte",
+          "many": "Actes"
+        },
+        "nonaction": {
+          "one": "Aucune action"
         }
       }
     },
     "RacePoints": "Points de Race",
-    "WeaponSubtypeLight": "Légère",
-    "WeaponSubtypeOneHanded": "Une Main",
-    "WeaponSubtypeTwoHanded": "Deux Mains",
     "RaceType": "Type de Race",
     "RaceTypes": {
       "advanced": "Avancée",
@@ -2404,17 +2018,17 @@
         "light": "Armures Légères",
         "medium": "Armures Intermédiaires",
         "heavy": "Armures Lourdes",
-        "LabelPlural": "Formations aux Armures",
         "shield": "Boucliers",
-        "tower": "Pavois"
+        "tower": "Pavois",
+        "many": "Formations aux Armures"
       },
       "Weapon": {
-        "LabelPlural": "Formations aux Armes",
         "simple": "Armes courantes",
         "martial": "Armes de guerre",
         "firearm": "Armes à Feu",
         "siege": "Armes de Siège",
-        "heavy": "Armes Lourdes"
+        "heavy": "Armes Lourdes",
+        "many": "Formations aux Armes"
       },
       "Granted": "Formations accordées",
       "Penalty": "Malus de Formation"
@@ -2606,11 +2220,7 @@
     },
     "SkillJournalHint": "Glissez-déposez un journal ou une page de journal ici pour créer un lien.",
     "Footnotes": "Notes de bas de page",
-    "InventoryEquipment": "Équipement",
-    "InventoryImplants": "Implants",
     "CreatureTypes": {
-      "Single": "Type de Créature",
-      "Plural": "Types de Créature",
       "aberration": "Aberration",
       "construct": "Créature artificielle",
       "dragon": "Dragon",
@@ -2624,95 +2234,6 @@
       "undead": "Mort-vivant",
       "vermin": "Vermine",
       "animal": "Animal"
-    },
-    "CreatureSubTypes": {
-      "Plural": "Sous-types de Créature",
-      "Single": "Sous-type de Créature",
-      "adlet": "Adlet",
-      "changeling": "Changelin",
-      "chaotic": "Chaotique",
-      "clockwork": "Créature mécanique",
-      "cold": "Froid",
-      "colossus": "Colosse",
-      "daemon": "Daémon",
-      "darkFolk": "Obscurien",
-      "deepOne": "Profond",
-      "demon": "Démon",
-      "derro": "Derro",
-      "div": "Div",
-      "dwarf": "Nain",
-      "earth": "Terre",
-      "elemental": "Élémentaire",
-      "evil": "Mal",
-      "extraplanar": "Extraplanaire",
-      "fire": "Feu",
-      "giant": "Géant",
-      "gnome": "Gnome",
-      "goblinoid": "Goblinoïde",
-      "good": "Bien",
-      "gray": "Petit-gris",
-      "grippli": "Grippli",
-      "halfling": "Halfelin",
-      "hive": "Ruche",
-      "herald": "Héraut",
-      "human": "Humain",
-      "incorporeal": "Incorporel",
-      "inevitable": "Inévitable",
-      "demodand": "Démodande",
-      "devil": "Diable",
-      "greatOldOne": "Grand Ancien",
-      "behemoth": "Béhémoth",
-      "aeon": "Aéon",
-      "aether": "Éther",
-      "agathion": "Agathion",
-      "air": "Air",
-      "android": "Androïde",
-      "angel": "Ange",
-      "aquatic": "Aquatique",
-      "archon": "Archon",
-      "astomoi": "Astomoï",
-      "asura": "Asura",
-      "augmented": "Amélioré",
-      "azata": "Azata",
-      "blight": "Fléau (Blight)",
-      "catfolk": "Homme Félin",
-      "elf": "Elfe",
-      "kaiju": "Kaiju",
-      "kasatha": "Kasatha",
-      "kitsune": "Kitsune",
-      "kyton": "Kyton",
-      "lawful": "Loyal",
-      "leshy": "Léchi",
-      "kami": "Kami",
-      "manasaputra": "Manasaputra",
-      "munavri": "Munavri",
-      "mythic": "Mythique",
-      "native": "Natif",
-      "oni": "Oni",
-      "orc": "Orque",
-      "sahkil": "Sahkil",
-      "phantom": "Fantôme",
-      "protean": "Protéen",
-      "psychopomp": "Psychopompe",
-      "qlippoth": "Qlippoth",
-      "rakshasa": "Rakshasa",
-      "reptilian": "Reptilien",
-      "shapechanger": "Changeforme",
-      "skinwalker": "Changepeau",
-      "spawnOfRovagug": "Rejeton de Rovagug",
-      "swarm": "Nuée",
-      "troop": "Troupe",
-      "vanara": "Vanara",
-      "vishkanya": "Vishkanya",
-      "water": "Aquatique",
-      "robot": "Robot",
-      "samsaran": "Samsaran",
-      "sasquatch": "Sasquatch",
-      "wayang": "Wayang",
-      "ratfolk": "Hommes-rat",
-      "mortic": "Mortic",
-      "nightshade": "Ténébreux",
-      "wildHunt": "Chasse Sauvage"
     },
     "ModifierType": {
       "untypedPerm": "Non typé (Permanent)",
@@ -2801,8 +2322,6 @@
         "Short": "Mag"
       }
     },
-    "HalfBAB": "1/2 BBA",
-    "FullRestMessage": "{name} s'est reposé(e) pendant {hours} heures et a regagné ses utilisations quotidiennes.",
     "Materials": {
       "Label": "Matériaux",
       "Base": "Matériau de base",
@@ -2872,15 +2391,14 @@
       "Normal": "Matériau",
       "AddonOverride": "Substitution de complément"
     },
-    "RestMessage": "{name} s'est reposé(e) pendant {hours} heures.",
     "WoundThreshold": "Seuil de blessure",
     "Vehicles": {
       "ACStoppedMotion": "À l'arrêt",
       "Space": {
-        "Large": "2-6 cases",
-        "Huge": "7-12 cases",
-        "Gargantuan": "13-20 cases",
-        "Colossal": "21+ cases"
+        "lg": "2-6 cases",
+        "huge": "7-12 cases",
+        "grg": "13-20 cases",
+        "col": "21+ cases"
       },
       "Types": {
         "Land": "Terrestre",
@@ -2934,8 +2452,6 @@
       }
     },
     "DismissableMark": "(T)",
-    "EnhancementInline": "+{bonus} Altération",
-    "ACFFAbbr": "CA Dép",
     "Aura": {
       "Strength": {
         "moderate": "Modérée",
@@ -2943,8 +2459,8 @@
         "strong": "Puissante",
         "overwhelming": "Surpuissante"
       },
-      "Single": "Aura",
-      "Plural": "Auras"
+      "one": "Aura",
+      "many": "Auras"
     },
     "Trigger": "Déclencheur",
     "Haunt": {
@@ -3028,8 +2544,6 @@
     },
     "DefenseDC": "DD de Défense",
     "NoDescription": "Aucune description.",
-    "Instructions": "Instructions",
-    "NoInstrutions": "Aucune instruction n'a été fournie.",
     "ActiveFeedback": {
       "Deltas": {
         "Health": "{value} Points de Vie",
@@ -3049,8 +2563,8 @@
     "Reach": "Allonge",
     "AgeCategory": {
       "Base": "Catégorie d'Âge",
-      "Mental": "Catégorie d'Âge Mental",
-      "Physical": "Catégorie d'Âge Physique"
+      "mental": "Catégorie d'Âge Mental",
+      "physical": "Catégorie d'Âge Physique"
     },
     "AgeCategories": {
       "adult": "Adulte",
@@ -3070,24 +2584,11 @@
     "JoinAnd": "et",
     "Subschool": "Sous-école",
     "SubschoolExample": "ex : convocation, coercition",
-    "MeleeWeaponDamage": "Dégâts d'arme au corps à corps",
-    "RangedWeaponDamage": "Dégâts d'arme à distance",
-    "ThrownWeaponDamage": "Dégâts d'arme de jet",
-    "AllRangedDamage": "Tous les dégâts à distance",
-    "AllMeleeDamage": "Tous les dégâts au corps à corps",
-    "NaturalAttackDamage": "Dégâts d'attaque naturelle",
-    "CriticalHitPlural": "Coups Critiques",
-    "KeyAbility": "Caractéristique Clé",
-    "KeyAbilityRef": "Caractéristique Clé ({ability})",
     "Immune": "Immunisé",
     "Check": "Test de {type}",
-    "RangeFormat": "{distance} {units}",
     "MaxRangeNote": "Portée Maximale : {distance} {units}",
     "Radius": "Rayon",
-    "AttackAlignment": "Traits d'Alignement",
-    "AttackAlignmentOverride": "Substitution de Traits d'Alignement",
     "Harmless": "Inoffensif",
-    "CasterLevelAbbr": "NLS",
     "LevelOffset": "Ajustement de Niveau",
     "Dismissable": "Terminable",
     "JoinOr": "ou",
@@ -3102,54 +2603,25 @@
       "grg": "Gigantesque",
       "col": "Colossale"
     },
-    "SpellResistanceAbbr": "RM",
-    "BABOverride": "Substitution de BBA",
     "HealBonusHint": "ex : 1d6 + 6[Guérison Psychique]",
     "MaxAbilityHint": "Plus haut modificateur de Caractéristique autorisé. Limite appliquée avant le multiplicateur. Illimité si non défini.",
-    "RequiresAutoSlots": "Requiert les emplacements de sorts automatiques activés.",
-    "AutoSlotIncompatible": "Requiert les emplacements de sorts automatiques désactivés.",
-    "NoCastingAbilityLimit": "Ignorer la Limite de Caractéristique",
     "Infinite": "Infini",
-    "Rolls": {
-      "Check": {
-        "Label": "Test",
-        "OverrideHint": "ex : 2d20kl",
-        "Override": "Outrepasser le test"
-      },
-      "Bonus": "Bonus de Test",
-      "BonusHint": "ex : 1d6[Inspiration] + 2[Aide] + 1",
-      "Action": {
-        "Label": "Action",
-        "Plain": "Normal"
-      }
-    },
-    "AbilityBonus": "Bonus de Caractéristique",
     "BaseFormula": "Formule de Base",
-    "DamageFormulaHint": "ex : sizeRoll(1, 8, @size)",
     "OnCritBonusFormula": "Formule Bonus en cas de Coup Critique",
     "NonMultBonusFormula": "Formule de Bonus non Multiplié",
-    "DamageBonusHint": "ex : 1d4[Feu] + 2",
-    "HealBonus": "Bonus de Soin",
     "ConcentationDuration": "Concentration, jusqu'a {duration}",
     "ForDuration": "{subject} pour {duration}",
     "DurationEndTiming": "Timing de fin",
     "EnabledCheckFlags": "Flags activés",
-    "Transferred": "Transféré",
-    "DifficultyClass": "Degré de Difficulté",
     "SpellDC": "DD du Jet de Sauvegarde",
     "Success": "Succès",
     "Failure": "Echec",
     "Flanking": "Prise en Tenaille",
     "HighGround": "Position Surélevée",
-    "Charge": "Charge",
-    "TemplateSizeFormula": "Formule de Taille (ft)",
-    "TemplateSizeFormulaHint": "Défini la distance du cône et du rayon, le rayon du cercle, et le côté du rectangle.",
     "InheritAs": "Hérite ({inherited})",
-    "Standard": "Standard",
     "Manual": "Manuel",
     "CustomSkill": "Compétence Personnalisée",
     "ChargeCostItemFormulaHint": "Nombre de charges (ou utilisations, points de sort, etc.) consommées par défaut par cet objet. Les valeurs négatives restaurent des charges.",
-    "FromLevels": "À partir des Niveaux",
     "AutoBroken": "Brisé automatiquement en raison des PV restants.",
     "ContentSource": {
       "Info": {
@@ -3199,10 +2671,7 @@
     "QuickCombat": "Onglet de Combat",
     "QuickCombatHint": "Inclure également cet objet dans l'onglet de combat.",
     "AmmunitionType": "Type de Munitions",
-    "AmmunitionPerAttack": "Coût de Munitions (par attaque)",
-    "ChargesDepleted": "Plus de Charges !",
     "NotSelected": "Non Sélectionné",
-    "InvalidAmmoType": "Type de Minution Invalide",
     "Misfire": "Long Feu",
     "Capacity": "Capacité",
     "ChangePriority": {
@@ -3212,11 +2681,7 @@
     },
     "ChargeCostActionFormulaHint": "Nombre de charges (ou utilisations, points de sort, etc.) consommées par cette action. Les valeurs négatives restaurent les charges.",
     "PerAttack": "Par Attaque",
-    "RechargeFormulaHint": "Recharger met à jour les charges actuelles en fonction du résultat de la formule. Pour une recharge relative, utilisez <code>@item.uses.value</code> dans la formule.",
     "SellValue": "Valeur de Vente",
-    "FilterPrepared": "Exclure les non préparés.",
-    "FilterEmpty": "Exclure les sections vides.",
-    "FromMythic": "À partir du Mythique",
     "Missing": "Manquant",
     "Excess": "Excès",
     "CustomBonus": "Bonus Personnalisé",
@@ -3224,23 +2689,13 @@
     "Cursed": "Maudit",
     "Timeworn": "Vétuste",
     "Artifact": "Artefact",
-    "RecoveredAmmo": "{count} munitions récupérées",
     "DefaultRef": "Défaut ({value})",
-    "HeldMult": "Tenu (×{mult})",
     "ArmorOrShield": "Armure/Bouclier",
     "GiveItemToActor": "Donner objet à un acteur",
-    "MediumEncumbrance": "Charge Intermédiaire",
-    "HeavyEncumbrance": "Charge Lourde",
     "IdentifyCurseDC": "DD d'Identification d'une Malédiction",
-    "XPValue": "{value} PX",
-    "MaxShort": "Max",
-    "Average": "Moyen",
-    "AverageShort": "Moy.",
-    "AbilityPlural": "Caractéristiques",
     "StaticSizeHint": "Si activé, les dimensions et l'échelle du token ne sont pas ajustées automatiquement selon la taille du personnage.",
     "Select": "Sélectionner",
     "Driving": "Conduire",
-    "DefaultAmmo": "Minution par Défaut",
     "Tours": {
       "ActorSheet": {
         "DetailsInSheet": {
@@ -3439,7 +2894,6 @@
         "MeasureStyleHint": "Détermine si le style de mesure Pathfinder doit être utilisé plutôt que le style par défaut de FoundryVTT",
         "MeasureStyle": "Utiliser le style de mesure de Pathfinder"
       },
-      "CoreEffectsH": "Affiche exclusivement les états PF1 sur les tokens (désactivé) ou inclut aussi les icônes natives de FoundryVTT (activé)",
       "CybertechHint": "Active les fonctionnalités de Cybertechnologie même sans cybertechnologie installée, comme l'affichage de la capacité d'implantation.",
       "Token": {
         "PCDisposition": "Disposition d'un personnage joueur",
@@ -3447,11 +2901,6 @@
         "PCDispositionHint": "Remplace la disposition par défaut des jetons pour un personnage joueur.",
         "NPCDispositionHint": "Remplace la disposition par défaut des jetons pour un personnage non-joueur."
       },
-      "HideTokenConditionsN": "Cacher les Effets d'un Token",
-      "HideTokenConditionsH": "Détermine si les buffs doivent masquer leurs icônes dans les effets de statut des tokens",
-      "CoreEffectsN": "Configuration par défaut des États des Tokens",
-      "UnchainedActionEconomyN": "Gestion d'Actions Révisée",
-      "UnchainedActionEconomyH": "Utiliser les règles alternatives Gestion d'Actions Révisée.",
       "Cybertech": "Cybertechnologie",
       "CriticalConfirmHint": "Si désactivé, les jets de confirmation des critiques sont remplacés par le DD de Défense, comme spécifié dans les règles alternatives Armure comme RD.",
       "SkipActionDialogsN": "Ignorer les confirmations d'Action",
@@ -3498,7 +2947,6 @@
         "AutoCollapseCompacted": "Garder l'En-Tête",
         "AutoCollapseCollapsed": "Tout Réduire"
       },
-      "OverlandVariantL": "Variante du calcul de la vitesse sur de longue distance avec le système métrique.",
       "DragRulerUseElevationName": "Utiliser l'élévation pour déterminer le type de mouvement",
       "MeasureOnQuickUse": "Créer un gabarit lors d'une utilisation rapide",
       "DualHealDefault": "Double soin par défaut",
@@ -3509,12 +2957,29 @@
       },
       "DragRulerWalk": "marche",
       "DragRulerDash": "se dépêcher",
-      "OverlandVariantN": "Variante de la vitesse sur de longue distance",
-      "OverlandMetricRounded": "Arrondi (Allemand et Français)",
-      "OverlandMetricExact": "Exact (Espagnol)",
       "DragRulerUseElevationHint": "Utiliser l'élévation d'un token pour déterminer s'il vole ou se déplace sous terre (creusement).",
       "MeasureOnQuickUseHint": "Permettre le placement d'un gabarit lorsque la fenêtre d'action est ignorée.",
-      "DragRulerRun": "courir"
+      "DragRulerRun": "courir",
+      "OverlandVariant": {
+        "Hint": "Variante du calcul de la vitesse sur de longue distance avec le système métrique.",
+        "Label": "Variante de la vitesse sur de longue distance",
+        "metric": {
+          "rounded": "Arrondi (Allemand et Français)",
+          "exact": "Exact (Espagnol)"
+        }
+      },
+      "HideEffects": {
+        "Hint": "Détermine si les buffs doivent masquer leurs icônes dans les effets de statut des tokens",
+        "Label": "Cacher les Effets d'un Token"
+      },
+      "CoreEffects": {
+        "Label": "Configuration par défaut des États des Tokens",
+        "Hint": "Affiche exclusivement les états PF1 sur les tokens (désactivé) ou inclut aussi les icônes natives de FoundryVTT (activé)"
+      },
+      "RevisedActionEconomy": {
+        "Name": "Gestion d'Actions Révisée",
+        "Hint": "Utiliser les règles alternatives Gestion d'Actions Révisée."
+      }
     },
     "EnrichedText": {
       "Error": "Erreur",
@@ -3555,7 +3020,11 @@
       },
       "FocusReference": "Naviguer vers le Message Référencé",
       "SummaryReplacement": "Afficher uniquement le résumé dans le chat",
-      "SummaryReplacementHint": "Afficher uniquement le résumé dans le chat quand une action est utilisée, et non la description entière."
+      "SummaryReplacementHint": "Afficher uniquement le résumé dans le chat quand une action est utilisée, et non la description entière.",
+      "Buttons": {
+        "Save": "{type} DD {dc}",
+        "SaveMasked": "Jet de {save}"
+      }
     },
     "PACKS": {
       "companion-features": "Aptitudes de compagnon",
@@ -3580,8 +3049,6 @@
       "rules": "Règles Pathfinder 1e",
       "classes": "Classes"
     },
-    "UnidentifiedDescription": "Détails Superficiels",
-    "IdentifiedDescription": "Propriétés identifiées",
     "InvalidSpellLevelHint": "Niveau de sort invalide<br>Affichage forcé par les sorts attribués.",
     "Calendar": {
       "Label": "Calendrier de Golarion",
@@ -3630,6 +3097,9 @@
         "2": {
           "Name": "Marnedi"
         },
+        "3": {
+          "Name": "Mercantdi"
+        },
         "4": {
           "Name": "Juredi"
         },
@@ -3641,9 +3111,6 @@
         },
         "7": {
           "Name": "Solardi"
-        },
-        "3": {
-          "Name": "Mercantdi"
         }
       }
     },
@@ -3652,7 +3119,6 @@
       "Hint": "Les armures et les boucliers pour les créatures non-humanoïde ont un coût différent."
     },
     "GrantedProtectionsWeaknesses": "Protections et Faiblesses Accordées",
-    "SpellCastingEmbeddedClass": "Les sorts sont configurés dans l'onglet Sorts lorsque la classe a déjà été ajoutée au caractère. Ceci ne couvre seulement la configuration initiale lorsque la classe est ajoutée à un caractère.",
     "Speed": {
       "kmh": "Kilomètre par heure",
       "kmhShort": "km/h",
@@ -3668,6 +3134,15 @@
       },
       "Natural": {
         "Short": "Naturelle"
+      },
+      "Label": "Classes d’Armure",
+      "Abbr": "CA",
+      "FF": {
+        "Abbr": "CA Dép",
+        "Label": "Pris au dépourvu"
+      },
+      "Touch": {
+        "Label": "Contact"
       }
     },
     "CombatManeuvers": {
@@ -3684,8 +3159,6 @@
     },
     "GrantedTraits": "Traits Accordés",
     "AlwaysUsable": "Toujours Utilisable",
-    "CombatManeuver": "Manœuvres Offensives",
-    "SkillKnowledgeAll": "Connaissances",
     "SkillActions": {
       "acr": {
         "passThreatened": {
@@ -4124,22 +3597,12 @@
     "ActionUsage": "Activation",
     "ArmorBonus": "Bonus d'Armure",
     "SpecialPlural": "Spéciaux",
-    "WeightMult": "Multiplicateur de Poids",
-    "MaxDexBonusShort": "Bonus Max à la Dex",
-    "ActorType": "Type d'Acteur",
-    "RangeMinFormat": "{distance} {units} min.",
     "StartingAttack": "Attaque Initiale",
     "ActivationTime": "Temps d'Activation",
-    "TemplateCountFormula": "Formule de Quantité",
-    "TemplateCountFormulaHint": "Définit le nombre de modèles à créer.",
     "OtherSource": "Obtenu d'une autre source.",
-    "CompendiumEntry": "Entrée de Compendium",
-    "ChargeSourceHint": "Un objet lié fournissant des charges à cet objet. Si une source est présente, elle gère tout ce qui concerne les utilisations de cet objet, sauf la formule de coût par charge.",
     "ResourceTooltip": "Sélectionner l'objet de ressource parent",
     "ResourcePlaceholder": "Identifiant / Étiquette de la Ressource",
     "NoSummary": "Aucun sommaire.",
-    "RangeIncrement": "Facteur de Portée",
-    "RangePenalty": "Malus de Portée",
     "Inherited": "Héréditaire",
     "Rename": "Renommer",
     "RenameWhat": "Renommer {name}",
@@ -4172,6 +3635,860 @@
           "Label": "Soif"
         }
       }
+    },
+    "AbilityScore": {
+      "Long": {
+        "one": "Valeur de caractéristique"
+      },
+      "Links": "Liens des valeurs de caractéristique",
+      "one": "Caractéristique",
+      "Key": "Caractéristique Clé",
+      "Bonus": "Bonus de Caractéristique",
+      "Drain": "Diminution de Carac",
+      "Penalty": "Affaiblissement de Carac",
+      "Damage": "Dégâts de Carac",
+      "KeyRef": "Caractéristique Clé ({ability})"
+    },
+    "AbilityScores": {
+      "cha": {
+        "Label": "Charisme",
+        "Penalty": "Affaiblissement de Charisme",
+        "Modifier": "Modificateur de Charisme",
+        "Short": "Cha"
+      },
+      "con": {
+        "Label": "Constitution",
+        "Penalty": "Affaiblissement de Constitution",
+        "Modifier": "Modificateur de Constitution",
+        "Short": "Con"
+      },
+      "dex": {
+        "Label": "Dextérité",
+        "Penalty": "Affaiblissement de Dextérité",
+        "Modifier": "Modificateur de Dextérité",
+        "Short": "Dex"
+      },
+      "int": {
+        "Label": "Intelligence",
+        "Penalty": "Affaiblissement d'Intelligence",
+        "Modifier": "Modificateur de Intelligence",
+        "Short": "Int"
+      },
+      "str": {
+        "Label": "Force",
+        "Penalty": "Affaiblissement de Force",
+        "Modifier": "Modificateur de Force",
+        "Short": "For"
+      },
+      "wis": {
+        "Label": "Sagesse",
+        "Penalty": "Affaiblissement de Sagesse",
+        "Modifier": "Modificateur de Sagesse",
+        "Short": "Sag"
+      }
+    },
+    "Skill": {
+      "one": "Compétence",
+      "many": "Compétences",
+      "Add": "Ajouter une compétence",
+      "BGUsed": "Context. utilisés",
+      "BGRanks": "Rangs de compétence contextuelle",
+      "Rank": {
+        "one": "Rang",
+        "many": "Rangs de compétence",
+        "BonusFormula": "Formule de Rangs supplémentaires",
+        "Used": "Utilisé"
+      },
+      "Transferred": "Transféré"
+    },
+    "Skills": {
+      "acr": "Acrobaties",
+      "apr": "Estimation",
+      "art": "Création artistique",
+      "blf": "Bluff",
+      "clm": "Escalade",
+      "crf": "Artisanat",
+      "dev": "Sabotage",
+      "dip": "Diplomatie",
+      "dis": "Déguisement",
+      "esc": "Évasion",
+      "fly": "Vol",
+      "han": "Dressage",
+      "hea": "Premiers secours",
+      "int": "Intimidation",
+      "kar": "Connaissances (mystères)",
+      "kdu": "Connaissances (exploration souterraine)",
+      "ken": "Connaissances (ingénierie)",
+      "kge": "Connaissances (géographie)",
+      "khi": "Connaissances (histoire)",
+      "klo": "Connaissances (folklore local)",
+      "kna": "Connaissances (nature)",
+      "kno": "Connaissances (noblesse)",
+      "kpl": "Connaissances (plans)",
+      "kre": "Connaissances (religion)",
+      "lin": "Linguistique",
+      "lor": "Savoir",
+      "per": "Perception",
+      "prf": "Représentation",
+      "pro": "Profession",
+      "rid": "Équitation",
+      "sen": "Psychologie",
+      "slt": "Escamotage",
+      "spl": "Art de la magie",
+      "ste": "Discrétion",
+      "sur": "Survie",
+      "swm": "Natation",
+      "umd": "Utilisation d’objets magiques",
+      "knowledge": "Connaissances"
+    },
+    "ScriptCall": {
+      "Name": "Appel de script",
+      "NewName": "Nouvel appel de script",
+      "Create": "Créer un appel de script intégré",
+      "Errors": {
+        "InvalidCategory": "Catégorie Invalide",
+        "InvalidJS": "Javascript Invalide",
+        "NoMacroEdit": "Vous n'avez pas les permissions pour éditer le code de la macro liée, ou elle se trouve dans compendium verrouillé."
+      },
+      "MacroHint": "Vous éditez d'une macro liée. Les valeurs ci-dessus altèrent les données de l'objet. Modifier le script ci-dessous modifie la macro source.",
+      "Category": "Catégorie",
+      "SelectCategory": "Sélectionnez une Catégorie",
+      "MacroOrigin": "Macro d'origine",
+      "Delete": {
+        "Title": "Supprimer l'appel de script : {script}",
+        "Confirm": "Êtes vous sûr de vouloir supprimer cet appel de script de {item} ?"
+      },
+      "Control": {
+        "Create": "Créer un appel de script",
+        "Delete": "Supprimer un appel de script",
+        "Edit": "Éditer un appel de script"
+      },
+      "one": "Appel d'un Script",
+      "many": "Appels d'un Script"
+    },
+    "ScriptCalls": {
+      "use": {
+        "Name": "Utiliser",
+        "Info": "Appelé lorsque l'objet est 'utilisé' (attaquer, boire une potion, etc). Inclut la variable tableau <code>attacks</code> (attaques), un regroupement des jets d'attaque de l'action, le cas échéant."
+      },
+      "equip": {
+        "Name": "Équiper",
+        "Info": "Appelé lorsque l'objet est équipé ou dé-équipé. Inclut la variable booléenne <code>equipped</code> (équippé)."
+      },
+      "toggle": {
+        "Name": "Basculer",
+        "Info": "Appelé lorsque l'objet est activé ou désactivé. Inclut la variable booléenne <code>state</code> (état)."
+      },
+      "implant": {
+        "Name": "Implant",
+        "Info": "Exécuté après que l'objet ait été implémenté ou désimplanté. Inclut la variable booléenne <code>implanted</code>."
+      },
+      "postUse": {
+        "Name": "Après Utilisation",
+        "Info": "Exécuté après que l'objet ait été 'utilisé' et que tous les processus pertinents du système se sont terminés."
+      },
+      "changeLevel": {
+        "Name": "Changer le niveau",
+        "Info": "Appelé lorsque le niveau de l'objet est modifié. Inclut les variables numériques <code>level.previous</code>' (quantité précédente) et <code>level.new</code> (nouvelle quantité)."
+      },
+      "quantity": {
+        "Name": "Changer la quantité",
+        "Info": "Appelé lorsque la quantité de l'objet est modifiée. Inclut les variables numériques <code>quantity.previous</code> (quantité précédente) et <code>quantity.new</code> (nouvelle quantité)."
+      }
+    },
+    "Carry": {
+      "Strength": "Force au poids transportable",
+      "Load": {
+        "light": "Charge légère",
+        "heavy": "Charge lourde",
+        "medium": "Charge intermédiaire",
+        "aboveHead": "Au dessus de la tête",
+        "dragPush": "Tirer & Pousser",
+        "offGround": "Soulever"
+      },
+      "Label": "Charge {lbs}",
+      "Multiplier": "Multiplicateur au poids transportable",
+      "BonusStrength": "Bonus de Force au poids transportable",
+      "BonusMultiplier": "Multiplicateur au poids transportable"
+    },
+    "WeaponSubtypes": {
+      "light": "Légère",
+      "direct": "Tir Direct",
+      "ranged": "À distance",
+      "assault": "Assaut",
+      "indirect": "Tir Indirect",
+      "1h": "Une Main",
+      "2h": "Deux Mains",
+      "splash": "À aspersion"
+    },
+    "CreatureSubtypes": {
+      "adlet": "Adlet",
+      "changeling": "Changelin",
+      "chaotic": "Chaotique",
+      "clockwork": "Créature mécanique",
+      "cold": "Froid",
+      "colossus": "Colosse",
+      "daemon": "Daémon",
+      "darkFolk": "Obscurien",
+      "deepOne": "Profond",
+      "demon": "Démon",
+      "derro": "Derro",
+      "div": "Div",
+      "dwarf": "Nain",
+      "earth": "Terre",
+      "elemental": "Élémentaire",
+      "evil": "Mal",
+      "extraplanar": "Extraplanaire",
+      "fire": "Feu",
+      "giant": "Géant",
+      "gnome": "Gnome",
+      "goblinoid": "Goblinoïde",
+      "good": "Bien",
+      "gray": "Petit-gris",
+      "grippli": "Grippli",
+      "halfling": "Halfelin",
+      "hive": "Ruche",
+      "herald": "Héraut",
+      "human": "Humain",
+      "incorporeal": "Incorporel",
+      "inevitable": "Inévitable",
+      "demodand": "Démodande",
+      "devil": "Diable",
+      "greatOldOne": "Grand Ancien",
+      "behemoth": "Béhémoth",
+      "aeon": "Aéon",
+      "aether": "Éther",
+      "agathion": "Agathion",
+      "air": "Air",
+      "android": "Androïde",
+      "angel": "Ange",
+      "aquatic": "Aquatique",
+      "archon": "Archon",
+      "astomoi": "Astomoï",
+      "asura": "Asura",
+      "augmented": "Amélioré",
+      "azata": "Azata",
+      "blight": "Fléau (Blight)",
+      "catfolk": "Homme Félin",
+      "elf": "Elfe",
+      "kaiju": "Kaiju",
+      "kasatha": "Kasatha",
+      "kitsune": "Kitsune",
+      "kyton": "Kyton",
+      "lawful": "Loyal",
+      "leshy": "Léchi",
+      "kami": "Kami",
+      "manasaputra": "Manasaputra",
+      "munavri": "Munavri",
+      "mythic": "Mythique",
+      "native": "Natif",
+      "oni": "Oni",
+      "orc": "Orque",
+      "sahkil": "Sahkil",
+      "phantom": "Fantôme",
+      "protean": "Protéen",
+      "psychopomp": "Psychopompe",
+      "qlippoth": "Qlippoth",
+      "rakshasa": "Rakshasa",
+      "reptilian": "Reptilien",
+      "shapechanger": "Changeforme",
+      "skinwalker": "Changepeau",
+      "spawnOfRovagug": "Rejeton de Rovagug",
+      "swarm": "Nuée",
+      "troop": "Troupe",
+      "vanara": "Vanara",
+      "vishkanya": "Vishkanya",
+      "water": "Aquatique",
+      "robot": "Robot",
+      "samsaran": "Samsaran",
+      "sasquatch": "Sasquatch",
+      "wayang": "Wayang",
+      "ratfolk": "Hommes-rat",
+      "mortic": "Mortic",
+      "nightshade": "Ténébreux",
+      "wildHunt": "Chasse Sauvage"
+    },
+    "CreatureSubtype": {
+      "one": "Sous-type de Créature",
+      "many": "Sous-types de Créature"
+    },
+    "Changes": {
+      "many": "Changements",
+      "Target": {
+        "Damage": {
+          "All": "Tous les jets de dégâts",
+          "Spell": {
+            "All": "Dégât du sort"
+          },
+          "Melee": {
+            "All": "Tous les dégâts au corps à corps"
+          },
+          "Ranged": {
+            "All": "Tous les dégâts à distance"
+          },
+          "Weapon": {
+            "All": "Dégâts de l’arme",
+            "Ranged": "Dégâts d'arme à distance",
+            "Melee": "Dégâts d'arme au corps à corps",
+            "Thrown": "Dégâts d'arme de jet"
+          },
+          "Natural": {
+            "All": "Dégâts d'attaque naturelle"
+          }
+        },
+        "Attack": {
+          "Ranged": "Jets d'Attaque à Distance",
+          "Thrown": "Jet d'Attaque Arme de Jet",
+          "Natural": "Jet d'Attaque Naturelle",
+          "Melee": {
+            "All": "Jets d'Attaque au Corps-à-Corps"
+          },
+          "All": "Tous les jets d'attaque",
+          "Spell": {
+            "All": "Jet d'Attaque d'un Sort"
+          },
+          "Weapon": {
+            "All": "Jets d'Attaque d'une Arme"
+          }
+        },
+        "AC": {
+          "Natural": "Armure naturelle",
+          "Armor": "Amure",
+          "Touch": "CA au contact",
+          "All": "CA générique",
+          "Shield": "Bouclier",
+          "flatFooted": "CA pris au dépourvu"
+        },
+        "Skill": {
+          "All": "Toutes les compétences",
+          "Ranks": "Rangs de compétence supplémentaires",
+          "Untrained": "Compétences non formées"
+        },
+        "Speed": {
+          "All": "Toutes les vitesses"
+        },
+        "Reach": "Allonge Naturelle",
+        "Ability": {
+          "cha": {
+            "Check": "Tests de Charisme",
+            "Skill": "Comp. basées sur le Charisme"
+          },
+          "con": {
+            "Check": "Tests de Constitution",
+            "Skill": "Comp. basées sur la Constitution"
+          },
+          "dex": {
+            "Check": "Tests de Dextérité",
+            "Skill": "Comp. basées sur la Dextérité"
+          },
+          "int": {
+            "Check": "Tests d’Intelligence",
+            "Skill": "Comp. basées sur l’Intelligence"
+          },
+          "str": {
+            "Check": "Tests de Force",
+            "Skill": "Comp. basées sur la Force"
+          },
+          "wis": {
+            "Check": "Tests de Sagesse",
+            "Skill": "Comp. basées sur la Sagesse"
+          },
+          "all": {
+            "Check": "Tous les tests de carac"
+          }
+        },
+        "Save": {
+          "All": "Tous les jets de sauvegarde"
+        },
+        "BonusFeats": "Dons supplémentaires"
+      },
+      "Category": {
+        "Spells": "Sorts",
+        "SpecificSkill": "Compétence spécifique"
+      }
+    },
+    "ContextNotes": {
+      "many": "Notes de contexte",
+      "Target": {
+        "Spell": {
+          "Effect": "Effet du Sort",
+          "Ranged": "Sort à distance",
+          "Melee": "Sort au corps à corps"
+        },
+        "Weapon": {
+          "Melee": "Arme au corps à corps",
+          "Ranged": "Arme à distance"
+        }
+      }
+    },
+    "CreatureType": {
+      "one": "Type de créature",
+      "000oneDuplicate000deleteMe": "Type de Créature",
+      "many": "Types de Créature"
+    },
+    "Inventory": {
+      "Label": "Inventaire",
+      "Category": {
+        "weapon": "Armes",
+        "implant": "Implants",
+        "equipment": "Équipement",
+        "container": "Contenants",
+        "consumable": "Consommables"
+      }
+    },
+    "Charactermancer": {
+      "FirstClass": {
+        "Label": "Glisser-déposer depuis {html}<br>ou cliquer sur le bouton '{create}' ci-dessus.",
+        "Compendium": "Compendium de classe",
+        "Missing": "Votre personnage n’a pas de classe. Allez à la section Classes dans l’onglet Sommaire de votre Fiche de personnage."
+      }
+    },
+    "Notifications": {
+      "CreatedAttack": "Attaque créée pour {item}"
+    },
+    "Create": {
+      "Item": {
+        "Verb": "Créer un objet",
+        "wand": {
+          "Label": "Baguette",
+          "Name": "Baguette de {name}",
+          "ChargesHint": "Nombre de charges restantes. Baguettes seulement.",
+          "Hint": "750 × (Niv. sort, min .5) × NLS + (Coût Matériel × Utilisations)"
+        },
+        "potion": {
+          "Label": "Potion",
+          "Name": "Potion de {name}",
+          "Hint": "50 × (Niv. sort, min .5) × NLS + Coût Matériel"
+        },
+        "scroll": {
+          "Label": "Parchemin",
+          "Name": "Parchemin de {name}",
+          "Hint": "25 × (Niv. Sort, min .5) × NLS + Coût Matériel"
+        },
+        "Placeholder": "Baguette, parchemin ou potion",
+        "Label": "Créer un objet pour {name}",
+        "spell": {
+          "ScribeHint": "(Niv. sort² × 10), min 5"
+        }
+      },
+      "Attack": {
+        "Verb": "Créer une attaque"
+      },
+      "Spellbook": {
+        "Verb": "Créer un grimoire"
+      }
+    },
+    "Delete": {
+      "Verb": "Supprimer",
+      "Item": {
+        "Verb": "Effacer l’Objet",
+        "Title": "Effacer objet : {name}",
+        "Confirm": "Êtes vous certain de vouloir effacer cet objet ?"
+      },
+      "Action": {
+        "Verb": "Effacer l'Action",
+        "Title": "Supprimer l'Action : {name}",
+        "Confirm": "Êtes vous certain de vouloir effacer cette action dans {name} ?"
+      },
+      "Skill": {
+        "Verb": "Supprimer la compétence",
+        "Title": "Supprimer compétence : {name}",
+        "Confirm": "Êtes vous certain de vouloir effacer cette compétence ?"
+      }
+    },
+    "Duplicate": {
+      "Verb": "Dupliquer",
+      "Item": "Dupliquer l’Objet",
+      "Action": "Dupliquer l'Action",
+      "Initiative": "Dupliquer l’initiative"
+    },
+    "Edit": {
+      "Verb": "Éditer",
+      "Item": "Éditer l’Objet",
+      "Skill": "Éditer la compétence",
+      "Action": "Éditer l'Action"
+    },
+    "HitDie": {
+      "one": "Dé de vie",
+      "many": "Dés de vie",
+      "Abbr": {
+        "one": "DV"
+      },
+      "Custom": {
+        "Label": "Dés de vie personnalisés",
+        "Hint": "Entrez une formule, ex : floor(@item.level / 2)"
+      }
+    },
+    "Ability": {
+      "many": "Caractéristiques"
+    },
+    "AmmoUsage": {
+      "Label": "Munitions",
+      "Remaining": "{0} munition(s) restante(s)",
+      "Default": "Minution par Défaut",
+      "Depleted": "Plus de Munitions !",
+      "Invalid": "Type de Minution Invalide",
+      "Abbr": "Munition",
+      "Recover": {
+        "Verb": "Récupère des munitions",
+        "Result": "{count} munitions récupérées",
+        "Force": "Récupération (Forcer)",
+        "Chance": "% chance de Récupération"
+      },
+      "PerAttack": "Coût de Munitions (par attaque)",
+      "SetAll": "Appliquer à tout"
+    },
+    "Transaction": {
+      "SellRate": "Taux de vente",
+      "SellRateHint": "Le taux de vente des objets. Les produits de consommation courante sont revendus à leur prix total."
+    },
+    "SavingThrow": {
+      "one": "Jet de sauvegarde",
+      "many": "Jets de sauvegarde",
+      "ref": "Réflexes",
+      "fort": "Vigueur",
+      "GoodBonus": "Bonus au jet de sauvegarde fort",
+      "will": "Volonté",
+      "RollLabel": "Jet de sauvegarde : {save}"
+    },
+    "Damage": {
+      "Label": "Dégâts",
+      "Type": "Type de dégâts",
+      "Bonus": "Bonus aux dégâts",
+      "BonusHint": "ex : 1d4[Feu] + 2",
+      "Critical": "Dégâts critiques",
+      "Modifiers": "Modificateurs aux dégâts",
+      "Hint": "ex : sizeRoll(1, 8, @size)"
+    },
+    "Instructions": {
+      "Label": "Instructions",
+      "Empty": "Aucune instruction n'a été fournie."
+    },
+    "Stature": {
+      "Label": "Stature",
+      "long": "Longueur",
+      "tall": "Hauteur"
+    },
+    "Weight": {
+      "Label": "Poids",
+      "Multiplier": "Multiplicateur de Poids",
+      "Reduction": {
+        "Label": "Réduction du Poids",
+        "Percentage": "Pourcentage",
+        "Flat": "Absolue"
+      }
+    },
+    "Health": {
+      "Label": "Santé",
+      "Temp": {
+        "Label": "Points de Vie Temporaires",
+        "Short": "Temp."
+      },
+      "HitPoints": {
+        "Label": "Points de Vie",
+        "Abbr": "PV"
+      },
+      "Wounds": "Blessures",
+      "Vigor": "Vitalité"
+    },
+    "SpellResistance": {
+      "Label": "Résistance à la magie",
+      "Abbr": "RM",
+      "Note": "Résistance à la magie {value}"
+    },
+    "Range": {
+      "Label": "Portée",
+      "Min": "Portée minimale",
+      "Format": "{distance} {units}",
+      "Penalty": "Malus de Portée",
+      "Increment": "Facteur de Portée",
+      "MinFormat": "{distance} {units} min.",
+      "MaxIncrements": "Facteurs de portée maximum"
+    },
+    "Enhancement": {
+      "Label": "+{bonus} Amélioration",
+      "Bonus": "Bonus d’altération",
+      "Inline": "+{bonus} Altération",
+      "Override": "Bonus d'altération (modifié)"
+    },
+    "CasterLevel": {
+      "Label": "Niveau de lanceur de sorts",
+      "Abbr": "NLS",
+      "Check": "Test de niveau de lanceur de sorts",
+      "Offset": "Niveau de lanceur compensé",
+      "Bonus": "Formule de Bonus au NLS"
+    },
+    "SpellRange": {
+      "short": "7.5m + 1.5m/2 niveaux",
+      "medium": "30m + 3m/niveau",
+      "long": "120m + 12m/niveau",
+      "Metric": {
+        "long": "120 m + 12 m/niveau",
+        "short": "7.5 m + 1.5 m/2 niveaux",
+        "medium": "30 m + 3 m/niveau"
+      }
+    },
+    "SpellCasting": {
+      "Label": "Lancement de sort",
+      "Class": "Classe utilisant la magie",
+      "Ability": "Caractéristique d'incantation"
+    },
+    "ASF": {
+      "Label": "Risque d’échec (profane)",
+      "Abbr": "RE"
+    },
+    "ItemConfig": {
+      "Class": {
+        "SkillsPerLevel": "Rangs de compétence/Niv"
+      },
+      "class": {
+        "HealthPerTier": "Vie par Grade"
+      },
+      "spell": {
+        "SlotCost": "Coût en emplacement de sort"
+      }
+    },
+    "NaturalAttack": {
+      "Primary": "Attaque primaire",
+      "Secondary": "Attaque secondaire"
+    },
+    "Attack": {
+      "one": "Attaque",
+      "many": "Attaques",
+      "Name": "Nom de l’attaque",
+      "Ability": "Caractéristique à l’attaque"
+    },
+    "Context": {
+      "Attack": {
+        "All": "Jets d’attaque",
+        "Critical": "Coups Critiques"
+      }
+    },
+    "Target": {
+      "one": "Cible",
+      "many": "Cibles"
+    },
+    "Misc": {
+      "Label": "Divers",
+      "Short": "Div."
+    },
+    "BAB": {
+      "Label": "Bonus de Base à l’Attaque",
+      "Abbr": "BBA",
+      "Half": "1/2 BBA",
+      "Override": "Substitution de BBA"
+    },
+    "CMB": {
+      "Label": "Bonus de Manœuvre Offensive",
+      "Abbr": "BMO",
+      "Short": "Manœuvres Offensives"
+    },
+    "CMD": {
+      "Label": "Degré de Manœuvre Défensive",
+      "Abbr": "DMD",
+      "Notes": "Notes sur le DMD",
+      "FF": {
+        "Abbr": "DMD Dép",
+        "Label": "DMD au dépourvu"
+      }
+    },
+    "Effect": {
+      "one": "Effet",
+      "many": "Effets"
+    },
+    "Critical": {
+      "Label": "Critique",
+      "Multiplier": "Facteur de critique",
+      "Range": "Zone de critique",
+      "Confirm": "Confirmation de critique",
+      "ConfirmBonus": "Bonus de confirmation de critique"
+    },
+    "Sources": {
+      "From": "Sources",
+      "Mythic": "À partir du Mythique",
+      "Levels": "À partir des Niveaux"
+    },
+    "Usage": {
+      "Label": "Utilisation"
+    },
+    "Use": {
+      "Verb": "Utiliser",
+      "Item": {
+        "buff": "Utiliser Buff",
+        "feat": "Utiliser le don",
+        "spell": "Utiliser le sort",
+        "Generic": "Utiliser l'objet",
+        "attack": "Porter une attaque"
+      }
+    },
+    "SpellPoints": {
+      "Label": "Points de sort",
+      "Max": "Maximum de points de sort",
+      "MaxFormula": "Formule maximale",
+      "Cost": "Coût en point du sort",
+      "Restore": "Récupéré lors du repos"
+    },
+    "Rest": {
+      "Verb": "Se reposer",
+      "Options": {
+        "RestoreHealth": "Récup. vie",
+        "DailyUses": "Récup. utilisations quotidiennes",
+        "LongTermCare": "Repos prolongé"
+      },
+      "Message": {
+        "Basic": "{name} s'est reposé(e) pendant {hours} heures.",
+        "FullRestore": "{name} s'est reposé(e) pendant {hours} heures et a regagné ses utilisations quotidiennes."
+      }
+    },
+    "Card": {
+      "Combat": {
+        "Header": "Combat",
+        "Round": "Round {round}"
+      }
+    },
+    "ItemAlignments": {
+      "Label": "Traits d'Alignement",
+      "Override": "Substitution de Traits d'Alignement"
+    },
+    "MaxDex": {
+      "Short": "Bonus Max à la Dex",
+      "Armor": "Bonus Max de Dex (armure)",
+      "Shield": "Bonus Max de Dex (bouclier)",
+      "Mod": "Modificateur de Dex. Max."
+    },
+    "Encumbrance": {
+      "Label": "Encombrement",
+      "Heavy": "Charge Lourde",
+      "Medium": "Charge Intermédiaire"
+    },
+    "ACP": {
+      "Abbr": "MAT",
+      "Label": "Malus d’armure aux tests",
+      "Armor": "MAT (Armure)",
+      "Shield": "MAT (Bouclier)"
+    },
+    "Action": {
+      "one": "Action",
+      "many": "Actions"
+    },
+    "DC": {
+      "Abbr": "DD",
+      "Label": "Degré de Difficulté",
+      "Offset": "DD compensé",
+      "Formula": "Formule DD",
+      "BaseFormula": "Formule de DD de base",
+      "Threshold": "DD {threshold}",
+      "DescriptionExample": "ex : Réflexes 1/2 dégâts"
+    },
+    "Tag": {
+      "one": "Étiquette",
+      "many": "Étiquettes"
+    },
+    "CR": {
+      "Abbr": "FP",
+      "Offset": "FP (compensé)"
+    },
+    "Mac": {
+      "Label": "Maximum"
+    },
+    "Max": {
+      "Short": "Max"
+    },
+    "XP": {
+      "Value": "{value} PX",
+      "Label": "Expérience"
+    },
+    "Average": {
+      "Label": "Moyen",
+      "Short": "Moy."
+    },
+    "Modifier": {
+      "one": "Modificateur",
+      "Abbr": "Mod."
+    },
+    "Compendium": {
+      "one": "Compendium",
+      "Entry": {
+        "one": "Entrée de Compendium"
+      }
+    },
+    "Initiative": {
+      "Label": "Initiative",
+      "Offset": "Initiative compensée"
+    },
+    "Held": {
+      "Label": "Tenu",
+      "Multiplier": "Tenu (×{mult})",
+      "Types": {
+        "oh": "Main non-directrice",
+        "1h": "À une main",
+        "2h": "À deux mains"
+      }
+    },
+    "Identified": {
+      "Label": "Identifié",
+      "Description": "Propriétés identifiées"
+    },
+    "Unidentified": {
+      "Label": "Non-identifié",
+      "Name": "Nom (non-identifié)",
+      "Price": "Prix (non-identifié)",
+      "Description": "Détails Superficiels"
+    },
+    "Feature": {
+      "one": "Capacité",
+      "many": "Capacités"
+    },
+    "Charge": {
+      "one": "Charge",
+      "many": "Charges",
+      "Cost": "Coût en charge",
+      "Source": {
+        "Label": "Source de charge",
+        "Hint": "Un objet lié fournissant des charges à cet objet. Si une source est présente, elle gère tout ce qui concerne les utilisations de cet objet, sauf la formule de coût par charge."
+      },
+      "Depleted": "Plus de Charges !",
+      "CostFormula": "Formule de Coût en charge(s)",
+      "Recharge": {
+        "Formula": "Formule de Recharge",
+        "FormulaHint": "Recharger met à jour les charges actuelles en fonction du résultat de la formule. Pour une recharge relative, utilisez <code>@item.uses.value</code> dans la formule."
+      },
+      "MaxFormula": "Formule de Limite d’utilisations maximale"
+    },
+    "Price": {
+      "Label": "Prix",
+      "PerCharge": "Prix par charge"
+    },
+    "Filter": {
+      "Empty": "Exclure les sections vides.",
+      "Prepared": "Exclure les non préparés.",
+      "NoChoices": "Aucun choix correspondant n'a été trouvé.",
+      "Placeholder": "Filtre de recherche…"
+    },
+    "Roll": {
+      "Check": {
+        "Label": "Test",
+        "OverrideHint": "ex : 2d20kl",
+        "Override": "Outrepasser le test",
+        "Bonus": "Bonus de Test",
+        "BonusHint": "ex : 1d6[Inspiration] + 2[Aide] + 1"
+      },
+      "Action": {
+        "Label": "Action",
+        "Plain": "Normal"
+      },
+      "Label": "Lancer",
+      "Mode": "Visibilité"
+    },
+    "Heal": {
+      "Label": "Soins",
+      "Bonus": "Bonus de Soin"
+    },
+    "ApplyHealth": {
+      "Label": "Appliquer",
+      "Half": "Appliquer moitié",
+      "Damage": "Appliquer dégâts",
+      "Heal": "Appliquer soins"
     }
   },
   "TOKEN": {
