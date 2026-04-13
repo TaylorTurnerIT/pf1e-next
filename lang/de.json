@@ -432,7 +432,9 @@
     "CMDNotes": "KMV-Notizen",
     "EffectNotes": "Effektnotizen",
     "SpellResistanceNotes": "Zauberresistenz Notizen",
-    "ContextNotes": "Kontextnotizen",
+    "ContextNotes": {
+      "Plural": "Kontextnotizen"
+    },
     "ACNotes": "RK-Notizen",
     "SaveNotes": "Rettungswurfnotizen",
     "CLNotes": "Zauberstufenotizen",
@@ -555,7 +557,9 @@
     "Biography": "Biographie",
     "Buffs": "Zustände",
     "Change": "Änderung",
-    "Changes": "Änderungen",
+    "Changes": {
+      "Label": "Änderungen"
+    },
     "ClassAbilities": "Klassenfähigkeiten",
     "Conditionals": "Bedingte Modifikatoren",
     "ConImm": "Zustandsimmunitäten",
@@ -663,7 +667,9 @@
     "TypePlural": "Typen",
     "SpellTypesExample": "z.B. Säure, Böse",
     "SpellEffectExample": "z.B. ein Klumpen Säure",
-    "Area": "Bereich",
+    "Area": {
+      "Label": "Bereich"
+    },
     "Melee": "Nahkampf",
     "MeleeWeapon": "Nahkampfwaffe",
     "MeleeSpell": "Nahkampfzauber",
@@ -750,7 +756,9 @@
     "ElementalSchool": "Elementare Schule",
     "Bloodline": "Blutlinie",
     "ConcentrationCheck": "Konzentrationswurf",
-    "Concentration": "Konzentration",
+    "Concentration": {
+      "Label": "Konzentration"
+    },
     "ConcentrationBonusFormula": "Konzentrationsbonusformel",
     "ConcentrationNotes": "Konzentrationswurf-Notizen",
     "SpellLevelOffset": "Zaubergrad Offset",

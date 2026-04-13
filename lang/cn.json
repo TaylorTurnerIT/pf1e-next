@@ -259,7 +259,9 @@
     "CMDNotes": "CMD 备注",
     "EffectNotes": "效果备注",
     "SpellResistanceNotes": "法术抗力备注",
-    "ContextNotes": "备注",
+    "ContextNotes": {
+      "Plural": "备注"
+    },
     "ACNotes": "AC备注",
     "SaveNotes": "豁免备注",
     "CLNotes": "施法者等级备注",
@@ -350,7 +352,9 @@
     "Biography": "传记",
     "Buffs": "增益",
     "Change": "改变",
-    "Changes": "改变",
+    "Changes": {
+      "Plural": "改变"
+    },
     "ClassAbilities": "职业能力",
     "Conditionals": "特定调整值",
     "ConImm": "状态免疫",
@@ -449,7 +453,9 @@
     "TypePlural": "类型",
     "SpellTypesExample": "例：强酸, 邪恶",
     "SpellEffectExample": "例：一滴酸液",
-    "Area": "区域",
+    "Area": {
+      "Label": "区域"
+    },
     "Melee": "近战",
     "MeleeWeapon": "近战武器",
     "MeleeSpell": "近战法术",
@@ -533,7 +539,9 @@
     "ElementalSchool": "元素学派",
     "Bloodline": "血统",
     "ConcentrationCheck": "专注检定",
-    "Concentration": "专注",
+    "Concentration": {
+      "Label": "专注"
+    },
     "ConcentrationBonusFormula": "专注加值公式",
     "ConcentrationNotes": "专注备注",
     "SpellLevelOffset": "法术环位偏移",

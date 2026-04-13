@@ -360,7 +360,9 @@
     "CMDNotes": "Notes sur le DMD",
     "EffectNotes": "Notes sur les effets",
     "SpellResistanceNotes": "Notes sur la Résistance à la magie",
-    "ContextNotes": "Notes de contexte",
+    "ContextNotes": {
+      "Plural": "Notes de contexte"
+    },
     "ACNotes": "Notes sur la CA",
     "SaveNotes": "Notes sur les Jets de sauvegarde",
     "CLNotes": "Notes NLS",
@@ -487,7 +489,9 @@
     "Biography": "Biographie",
     "Buffs": "Effets",
     "Change": "Changement",
-    "Changes": "Changements",
+    "Changes": {
+      "Plural": "Changements"
+    },
     "ClassAbilities": "Capacités de classe",
     "Conditionals": "Modificateurs conditionnels",
     "ConImm": "Immunités aux états et effets",
@@ -639,7 +643,9 @@
     "TypePlural": "Types",
     "SpellTypesExample": "ex : acide, mal",
     "SpellEffectExample": "ex : un globe d’acide",
-    "Area": "Zone d’effet",
+    "Area": {
+      "Label": "Zone d’effet"
+    },
     "Melee": "Corps à corps",
     "MeleeWeapon": "Arme au corps à corps",
     "MeleeSpell": "Sort au corps à corps",

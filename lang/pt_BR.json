@@ -172,7 +172,9 @@
     "TypePlural": "Tipos",
     "SpellTypesExample": "ex.: ácido, mal",
     "SpellEffectExample": "ex.: Uma gota de ácido",
-    "Area": "Área",
+    "Area": {
+      "Label": "Área"
+    },
     "Melee": "Corpo a corpo",
     "MeleeWeapon": "Arma corpo a corpo",
     "MeleeSpell": "Magia corpo a corpo",
@@ -432,7 +434,9 @@
     "ElementalSchool": "Escola Elemental",
     "Bloodline": "Linhagem",
     "ConcentrationCheck": "Teste de Concentração",
-    "Concentration": "Concentração",
+    "Concentration": {
+      "Label": "Concentração"
+    },
     "ConcentrationBonusFormula": "Fórmula Bônus de Concentração",
     "SpellSlotCost": "Custo do Espaço de Magia",
     "SpellLevelOffset": "Modificar Nível da Magia",
@@ -830,7 +834,9 @@
     "CMDNotes": "Notas DMC",
     "EffectNotes": "Notas de Efeito",
     "SpellResistanceNotes": "Notas de Resistência a Magia",
-    "ContextNotes": "Notas de Contexto",
+    "ContextNotes": {
+      "Plural": "Notas de Contexto"
+    },
     "ACNotes": "Notas de CA",
     "CLNotes": "Notas de Nível de Conjurador",
     "SkillTypeAdventure": "Aventura",
@@ -856,7 +862,9 @@
     "DamVuln": "Vulnerabilidades de Danos",
     "Initiative": "Iniciativa",
     "ImmunityPlural": "Imunidades",
-    "Changes": "Alterações",
+    "Changes": {
+      "Plural": "Alterações"
+    },
     "DescriptorPlural": "Descritores",
     "Details": "Detalhes",
     "Edit": "Editar",
