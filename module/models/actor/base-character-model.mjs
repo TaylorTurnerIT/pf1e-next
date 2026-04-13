@@ -1613,7 +1613,7 @@ export class BaseCharacterModel extends BaseActorModel {
             formula: Math.floor(totalSave),
             target: a,
             type: "untypedPerm",
-            flavor: game.i18n.localize("PF1.Base"),
+            flavor: game.i18n.localize("PF1.ModifierType.Base"),
             builtIn: true,
           })
         );
@@ -1780,7 +1780,7 @@ export class BaseCharacterModel extends BaseActorModel {
           type: "base",
           operator: "set",
           priority: 1_001,
-          flavor: game.i18n.localize("PF1.Base"),
+          flavor: game.i18n.localize("PF1.ModifierType.Base"),
           builtIn: true,
         })
       );
@@ -1960,7 +1960,7 @@ export class BaseCharacterModel extends BaseActorModel {
         target: "carryMult",
         type: "base",
         priority: 1_000,
-        flavor: game.i18n.localize("PF1.Base"),
+        flavor: game.i18n.localize("PF1.ModifierType.Base"),
         builtIn: true,
       }),
       new pf1.components.ItemChange({
@@ -2637,7 +2637,7 @@ export class BaseCharacterModel extends BaseActorModel {
 
     // Get base
     const base = this.attributes.savingThrows[saveId]?.base;
-    if (base) parts.push(`${base}[${game.i18n.localize("PF1.Base")}]`);
+    if (base) parts.push(`${base}[${game.i18n.localize("PF1.ModifierType.Base")}]`);
 
     // Add changes
     const changes = actor.changes.filter((c) => ["allSavingThrows", saveId].includes(c.target));

@@ -2386,8 +2386,6 @@
     "Subtype": "Subtype",
     "ConditionPlural": "Conditions",
     "Add": "Add",
-    "ItemName": "Item Name",
-    "BuffName": "Buff Name",
     "Active": "Active",
     "Spellbooks": {
       "primary": "Primary",
@@ -2509,11 +2507,8 @@
     "Cost": "Cost",
     "Hardness": "Hardness",
     "SituationalBonus": "Situational Bonus",
-    "UpdateActor": "Update Actor",
-    "UpdateItem": "Update Item",
     "Multiplier": "Multiplier",
     "CarryLabelKg": "Carrying {kg} kg",
-    "ToggleSkillLock": "Toggle edit lock on rarely needed parts of the skill list.",
     "SeeText": "See Text",
     "SpellDC": "Spell DC",
     "DCOffsetFormula": "DC Offset Formula",
@@ -2567,7 +2562,6 @@
     "Manual": "Manual",
     "Override": "Override",
     "NoOverride": "No Override",
-    "CustomSkill": "Custom Skill",
     "Finish": "Finish",
     "Yes": "Yes",
     "No": "No",
@@ -2652,7 +2646,6 @@
     "ArmorOrShield": "Armor/Shield",
     "WeaponGroups": "Weapon Groups",
     "GiveItem": "Give Item",
-    "GiveItemToActor": "Give item to actor",
     "SplitItem": "Split Item",
     "HideFromToken": "Hide from token",
     "Normal": "Normal",
@@ -2955,7 +2948,6 @@
         "Label": "Vision Sharing"
       },
       "EntrySelector": {
-        "Title": "Entry Selector",
         "TitleIsolated": "{item} – {title}",
         "TitleOwned": "{item} – {actor} – {title}"
       },

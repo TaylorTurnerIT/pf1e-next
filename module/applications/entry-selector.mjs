@@ -162,7 +162,7 @@ export class EntrySelector extends AbstractListSelector {
   get title() {
     const item = this.document;
     const actor = item.actor;
-    const title = this.subtitle ?? game.i18n.localize("PF1.Application.EntrySelector.Title");
+    const title = this.subtitle;
     if (item) {
       if (actor) {
         return game.i18n.format("PF1.Application.EntrySelector.TitleOwned", {

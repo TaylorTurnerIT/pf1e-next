@@ -323,7 +323,7 @@ export class BaseCharacterPF extends ActorPF {
   getSourceDetails(path) {
     const sources = super.getSourceDetails(path);
 
-    const baseLabel = game.i18n.localize("PF1.Base");
+    const baseLabel = game.i18n.localize("PF1.ModifierType.Base");
 
     // Add base values to certain bonuses
     if (this.constructor.BASE_10_VALUES.has(path)) {

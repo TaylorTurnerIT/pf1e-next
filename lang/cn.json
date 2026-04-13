@@ -133,8 +133,6 @@
     "Type": "类型",
     "ConditionPlural": "状态",
     "Add": "添加",
-    "ItemName": "物品名",
-    "BuffName": "增益名",
     "Active": "激活",
     "SpellLevel": "法术等级",
     "SpellSchool": "法术学派",
@@ -209,11 +207,8 @@
     "Quantity": "数量",
     "Hardness": "硬度",
     "SituationalBonus": "环境加值",
-    "UpdateActor": "更新角色",
-    "UpdateItem": "更新物品",
     "Multiplier": "乘数",
     "CarryLabelKg": "携带 {kg} 公斤",
-    "ToggleSkillLock": "开关技能清单上几乎不需要部分的编辑锁。",
     "SeeText": "见正文",
     "Enabled": "已启用",
     "Disabled": "已禁用",
@@ -300,9 +295,6 @@
         "Options": {
           "Bonus": "奖励经验"
         }
-      },
-      "EntrySelector": {
-        "Title": "条目选择器"
       },
       "ChangeEditor": {
         "Operator": {

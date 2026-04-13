@@ -6,8 +6,6 @@
     "Subtype": "Subtipo",
     "ConditionPlural": "Condições",
     "Add": "Add",
-    "ItemName": "Nome do Item",
-    "BuffName": "Nome do Bônus",
     "Active": "Ativar",
     "Spellbooks": {
       "primary": "Primária",
@@ -134,7 +132,6 @@
         }
       },
       "EntrySelector": {
-        "Title": "Seletor de entrada",
         "TitleIsolated": "{item} – {title}",
         "TitleOwned": "{item} – {actor} – {title}"
       },
@@ -303,8 +300,6 @@
     "Quantity": "Quantidade",
     "Hardness": "Dureza",
     "SituationalBonus": "Bônus Situacional",
-    "UpdateActor": "Atualizar Ator",
-    "UpdateItem": "Atualizar Item",
     "Multiplier": "Multiplicador",
     "CarryLabelKg": "Carregando {kg} kg",
     "SeeText": "Ver texto",
@@ -396,7 +391,6 @@
       "ConfigHint": "Os sentidos controlados pelo sistema são configurados na guia de atributos da ficha do ator."
     },
     "Command": "Comando",
-    "ToggleSkillLock": "Alterne o bloqueio de edição em partes raramente necessárias da lista de perícias.",
     "TouchAttack": "Ataque de Toque",
     "Masterwork": "Obra-prima",
     "ConsumableType": "Tipo de Consumível",

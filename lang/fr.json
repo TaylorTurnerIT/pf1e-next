@@ -222,8 +222,6 @@
     "Subtype": "Sous-type",
     "ConditionPlural": "États préjudiciables",
     "Add": "Ajouter",
-    "ItemName": "Nom de l’objet",
-    "BuffName": "Nom de l'effet",
     "Active": "Actif",
     "Spellbooks": {
       "primary": "Primaire",
@@ -378,11 +376,8 @@
     "Quantity": "Quantité",
     "Hardness": "Solidité",
     "SituationalBonus": "Bonus situationnel",
-    "UpdateActor": "Mettre à jour l'acteur",
-    "UpdateItem": "Mettre à jour l’objet",
     "Multiplier": "Multiplicateur",
     "CarryLabelKg": "Charge de {kg} kg",
-    "ToggleSkillLock": "Basculer le verouillage des parties rarement utilisées de la liste des compétences.",
     "SeeText": "Voir texte",
     "Enabled": "Activé",
     "Disabled": "Désactivé",
@@ -559,7 +554,6 @@
         }
       },
       "EntrySelector": {
-        "Title": "Selection d'Entrée",
         "TitleIsolated": "{item} – {title}",
         "TitleOwned": "{item} – {actor} – {title}"
       },
@@ -2275,7 +2269,6 @@
     "HighGround": "Position Surélevée",
     "InheritAs": "Hérite ({inherited})",
     "Manual": "Manuel",
-    "CustomSkill": "Compétence Personnalisée",
     "ChargeCostItemFormulaHint": "Nombre de charges (ou utilisations, points de sort, etc.) consommées par défaut par cet objet. Les valeurs négatives restaurent des charges.",
     "AutoBroken": "Brisé automatiquement en raison des PV restants.",
     "ContentSource": {
@@ -2346,7 +2339,6 @@
     "Artifact": "Artefact",
     "DefaultRef": "Défaut ({value})",
     "ArmorOrShield": "Armure/Bouclier",
-    "GiveItemToActor": "Donner objet à un acteur",
     "IdentifyCurseDC": "DD d'Identification d'une Malédiction",
     "StaticSizeHint": "Si activé, les dimensions et l'échelle du token ne sont pas ajustées automatiquement selon la taille du personnage.",
     "Select": "Sélectionner",

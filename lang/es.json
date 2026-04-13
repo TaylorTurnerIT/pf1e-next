@@ -323,8 +323,6 @@
     "Type": "Tipo",
     "ConditionPlural": "Estados",
     "Add": "Añadir",
-    "ItemName": "Nombre del Objeto",
-    "BuffName": "Nombre del Buff",
     "Active": "Activar",
     "SpellLevel": "Nivel del Conjuro",
     "SpellSchool": "Escuela",
@@ -564,8 +562,6 @@
     "Quantity": "Cantidad",
     "Hardness": "Dureza",
     "SituationalBonus": "Bonus Situacional",
-    "UpdateActor": "Actualizar Personaje",
-    "UpdateItem": "Actualizar Objeto",
     "Multiplier": "Multiplicador",
     "CarryLabelKg": "Cargando {kg} kg",
     "SeeText": "Ver Texto",
@@ -733,7 +729,6 @@
         }
       },
       "EntrySelector": {
-        "Title": "Cambiar objetivo",
         "TitleIsolated": "{item} – {title}",
         "TitleOwned": "{item} – {actor} – {title}"
       },
@@ -1218,7 +1213,6 @@
     "UtilityFunctions": "Funciones de utilidad",
     "SecondaryAttackModifier": "Modificador de ataque secundario",
     "SecondaryAttackAbilityMultiplier": "Multiplicador de habilidad de ataque secundario",
-    "ToggleSkillLock": "Alterne el bloqueo de edición en partes que rara vez se necesitan de la lista de habilidades.",
     "ProficientAttack": "Competente (Ataque)",
     "Identify": "Identificar",
     "Bonus": "Bonificador",
@@ -2524,7 +2518,6 @@
     "Timeworn": "Desgastado por el tiempo",
     "Artifact": "Artefacto",
     "ArmorOrShield": "Armadura/Escudo",
-    "GiveItemToActor": "Dar objeto a Actor",
     "IdentifyCurseDC": "CD para identificar maldición",
     "StaticSizeHint": "Si se activa, las dimensiones y escala de token no se ajustarán automáticamente con el tamaño.",
     "Select": "Seleccionar",
@@ -2787,7 +2780,6 @@
       "rules": "Reglas de Pathfinder 1e"
     },
     "MaxRangeNote": "Rango máximo: {distance} {units}",
-    "CustomSkill": "Habilidad personalizada",
     "SpellSubschools": {
       "calling": "Llamada",
       "teleportation": "Teletransporte",

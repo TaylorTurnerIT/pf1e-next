@@ -385,8 +385,6 @@
     "Subtype": "Subtyp",
     "ConditionPlural": "Zustände",
     "Add": "Hinzufügen",
-    "ItemName": "Gegenstandsname",
-    "BuffName": "Zustandsname",
     "Active": "Aktiv",
     "Spellbooks": {
       "primary": "Primär",
@@ -460,11 +458,8 @@
     "Quantity": "Menge",
     "Hardness": "Härte",
     "SituationalBonus": "Situationsbonus",
-    "UpdateActor": "Akteur aktualisieren",
-    "UpdateItem": "Gegenstand aktualisieren",
     "Multiplier": "Multiplikator",
     "CarryLabelKg": "Aktuell {kg} kg getragen",
-    "ToggleSkillLock": "Schalte die Bearbeitungssperre für selten benötigte Felder der Fertigkeitenliste ein/aus.",
     "SeeText": "Siehe Text",
     "TouchAttack": "Berührungsangriff",
     "TouchAttackShort": "Berührung",
@@ -624,7 +619,6 @@
         }
       },
       "EntrySelector": {
-        "Title": "Eingabeauswahl",
         "TitleIsolated": "{item} – {title}",
         "TitleOwned": "{item} – {actor} – {title}"
       },
@@ -2339,7 +2333,6 @@
     "Infinite": "Unendlich",
     "SkillJournalHint": "Drag & Drop Journal oder Journalseite, um diese zu verlinken.",
     "MaxAbilityHint": "Maximal erlaubter Attributsmodifikator. Limit gilt vor dem Multiplikator. Unbegrenzt falls nicht definiert.",
-    "GiveItemToActor": "Gegenstand übergeben",
     "DurationEndTiming": "Endzeitpunkt",
     "RacePoints": "Volkspunkte",
     "RacialTraitCategories": {
@@ -2387,7 +2380,6 @@
       "rules": "Pathfinder 1e Regeln"
     },
     "MaxRangeNote": "Max. Reichweite: {distance} {units}",
-    "CustomSkill": "Benutzerdefinierter Skill",
     "SpellSubschools": {
       "calling": "Herbeizauberung",
       "charm": "Bezauberung",

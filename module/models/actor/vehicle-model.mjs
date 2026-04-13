@@ -421,7 +421,7 @@ export class VehicleModel extends BaseActorModel {
         const value = foundry.utils.getProperty(path.slice(0, -6));
 
         sources.push(
-          new pf1.components.SourceInfo(10, null, { name: game.i18n.localize("PF1.Base") }),
+          new pf1.components.SourceInfo(10, null, { name: game.i18n.localize("PF1.ModifierType.Base") }),
           new pf1.components.SourceInfo(sizeMod, null, { name: game.i18n.localize("PF1.Size"), type: "size" }),
           new pf1.components.SourceInfo(value.bonus, null, { name: game.i18n.localize("PF1.Modifications") })
         );
@@ -456,7 +456,10 @@ export class VehicleModel extends BaseActorModel {
       case "system.attributes.savingThrows.save.total": {
         const base = this.attributes.savingThrows.save.base;
         sources.push(
-          new pf1.components.SourceInfo(base, null, { name: game.i18n.localize("PF1.Base"), builtIn: true })
+          new pf1.components.SourceInfo(base, null, {
+            name: game.i18n.localize("PF1.ModifierType.Base"),
+            builtIn: true,
+          })
         );
         break;
       }
@@ -502,7 +505,7 @@ export class VehicleModel extends BaseActorModel {
 
     // Get base
     const base = this.attributes.savingThrows.save.base;
-    if (base) parts.push(`${base}[${game.i18n.localize("PF1.Base")}]`);
+    if (base) parts.push(`${base}[${game.i18n.localize("PF1.ModifierType.Base")}]`);
 
     // Add changes
     const changes = actor.changes.filter((c) => ["vehicle", savingThrowId].includes(c.target));
