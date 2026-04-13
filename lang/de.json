@@ -4,21 +4,6 @@
     "KEYBINDINGS": {
       "SkipConfirmPrompt": {
         "Name": "Bestätigungsdialog überspringen"
-      },
-      "HideTokenTooltip": {
-        "Name": "Token-Tooltip verstecken",
-        "Hint": "Versteckt den Token-Tooltip, während dieser Knopf gedrückt gehalten wird"
-      },
-      "HideTokenTooltipGMInfo": {
-        "Name": "Zeige Token-Tooltip als Spieler"
-      },
-      "ForceShowItem": {
-        "Name": "Erzwinge Gegenstand zeigen",
-        "Hint": "Ob der Gegenstand im Chat angezeigt werden soll, wenn ein Macro benutzt wird"
-      },
-      "StickyTokenTooltip": {
-        "Name": "Bleibendes Token-Tooltip",
-        "Hint": "Das Token-Tooltip soll weiter angezeigt werden, auch nachdem der Mauszeiger nicht mehr im Token verweilt."
       }
     },
     "SpellComponents": {
@@ -93,23 +78,12 @@
       "sonic": "Schall",
       "water": "Wasser"
     },
-    "OptionalAndVariantRules": "Optionale & Varianten Regeln",
-    "WoundThresholdOverride": "Wundgrenzenüberschreibung",
     "WoundLevel": {
       "healthy": "Gesunder Zustand",
       "grazed": "Angeschlagener Zustand",
       "wounded": "Verletzter Zustand",
       "critical": "Schwer verletzter Zustand"
     },
-    "ExperienceConfigName": "Erfahrungseinstellungen",
-    "ExperienceConfigLabel": "Erfahrung anpassen",
-    "ExperienceConfigHint": "Verändere Aspekte rund um das Aufsteigen.",
-    "AccessibilityConfigName": "Barrierefreiheitseinstellungen",
-    "AccessibilityConfigLabel": "Barrierefreiheit",
-    "AccessibilityConfigHint": "Ändere Einstellungen zur Barrierefreiheit",
-    "AccessibilityFontSize": "Schriftgröße",
-    "AccessibilityFontSizeHint": "Ändert die Schriftgröße an einigen Stellen im Spiel (z.B. in den Char-Karten der Angriffswürfe)",
-    "OnMouse": "Bei Maus",
     "Sheet": {
       "PC": "Spielercharakter (SC)",
       "NPC": "Nichtspielercharakter (NSC)",
@@ -118,15 +92,7 @@
       "Haunt": "Spukerscheinung",
       "Trap": "Falle",
       "Vehicle": "Fahrzeug",
-      "Item": "Generischer Gegenstand",
-      "Container": "Behälter",
       "TextPage": "Textseite (PF1)"
-    },
-    "Disposition": {
-      "None": "Keine",
-      "Hostile": "Feindselig",
-      "Non-Friendly": "Unfreundlich",
-      "All": "Alle"
     },
     "LevelUp": {
       "Add": "Hinzufügen {class}",
@@ -159,23 +125,6 @@
         }
       },
       "FC": {
-        "Label": "Bevorzugte Klasse",
-        "HP": {
-          "Label": "Trefferpunkte",
-          "Desc": "Du bekommst einen einzelnen Trefferpunkt."
-        },
-        "Skill": {
-          "Label": "Fertigkeitspunkt",
-          "Desc": "Du bekommst einen einzelnen Fertigkeitspunkt."
-        },
-        "Alt": {
-          "Label": "Alternativ",
-          "Desc": "Du bekommst etwas, das sich aus der Kombination deines Volkes und deiner Klasse ergibt."
-        },
-        "None": {
-          "Label": "Keine",
-          "Desc": "Du bekommst nichts, entweder weil deine Klasse keine Boni erhält oder du keinen Bonus gewählt hast."
-        },
         "hp": "Du erhältst einen einzelnen Trefferpunkt.",
         "skill": "Du erhältst einen einzelnen Fertigkeitspunkt.",
         "alt": "Du erhältst etwas Spezifisches für deine Klassen- und Volkskombination.",
@@ -188,14 +137,11 @@
           "Name": "Attributswerterhöhung",
           "Desc": "<p>Diese Funktion wird verwendet, um die Attributswerterhöhung beim Stufenaufstieg nachzuverfolgen.</p>"
         },
-        "Next": "Das nächste mal für Charakterstufe {level}.",
         "NextLevel": "Nächste Erhöhung auf Charakterlevel {level}.",
         "NextTier": "Nächste Erhöhung auf Legendenstufe {level}."
       },
       "Summary": {
-        "Label": "Zusammenfassung",
-        "AdventureSkills": "Abenteuerfertigkeitsränge",
-        "BackgroundSkills": "Hintergrundfertigkeitsränge"
+        "Label": "Zusammenfassung"
       },
       "Chat": {
         "Header": "Stufenaufstiegszusammenfassung",
@@ -205,9 +151,6 @@
           "Manual": "Manuell: {add}",
           "Auto": "Automatisch: {add}",
           "Static": "Statisch: {add}"
-        },
-        "FC": {
-          "Header": "Bonus für bevorzugte Klasse"
         },
         "AbilityScore": {
           "Header": "Attributswerterhöhung",
@@ -222,28 +165,12 @@
       "NewFeatures": "Neue Klassenmerkmale"
     },
     "General": "Allgemein",
-    "ApplyCriticalDamage": "Kritischen Schaden anwenden",
-    "ApplyCriticalHealing": "Kritische Heilung anwenden",
-    "ReduceBy": "Verringere um",
-    "SwapSelected": "Ausgewählte tauschen",
-    "ClearReduction": "Reduzierung löschen",
     "TakeX": "Nimm {number}",
     "Flags": "Flags",
     "FlagsBoolean": "Boolsche Flags",
     "FlagsDictionary": "Dictionary-Flags",
-    "LinkTypeChildren": "Kinder",
-    "LinkTypeCharges": "Aufladungen",
-    "LinkTypeClassAssociations": "Klassenverbindungen",
-    "LinkHelpChildren": "Verknüpfte Kinder werden vom Akteur gelöscht, wenn das übergeordnete Element (dieser Gegenstand) gelöscht wird.",
-    "LinkHelpCharges": "Gegenstände die so verbunden werden teilen sich ihre Aufladungen. Füge alle Verbindungen zu einem Hauptgegenstand hinzu.",
-    "LinkHelpClassAssociations": "Mit Klassen verknüpfte Gegenstände werden dem Akteur automatisch auf der entsprechenden Klassenstufe hinzugefügt. Im Gegensatz zu anderen Gegenstandsverknüpfungen müssen diese aus einem Kompendium verknüpft werden.",
-    "WeaponHoldTypeNormal": "Normal",
-    "CostGP": "Preis (GM)",
     "ClassType": "Klassentyp",
     "Alignment": "Gesinnung",
-    "ChatReqMats": "Benötigte Materialien",
-    "ChatOtherFormula": "Andere Formel",
-    "BuffTarAC": "Rüstungsklasse",
     "SpellPrepAtWill": "Beliebig",
     "SpellPrepPrepared": "Vorbereitet",
     "SpellPrepSpontaneous": "Spontan",
@@ -254,9 +181,6 @@
     "Spellcasting": {
       "Progression": {
         "Label": "Progression",
-        "LowHint": "Zaubergrade gehen bis 4.",
-        "HighHint": "Zaubergrade gehen bis 9.",
-        "MediumHint": "Zaubergrade gehen bis 6.",
         "Hint": "Hoch geht bis Level 9.<br>Mittel geht bis Level 6.<br>Niedrig geht bis Level 4."
       },
       "Type": {
@@ -275,9 +199,6 @@
     "LoadingItemsFromIndexes": "Lade {items} Gegenstände von {indexes} Indizes…",
     "CopyUuidToClipboard": "UUID in the Zwischenablage kopieren",
     "WeaponType": "Waffenart",
-    "WeaponTypeSimple": "Einfach",
-    "WeaponTypeMartial": "Krieg",
-    "WeaponTypeExotic": "Exotisch",
     "WeaponSubtype": "Waffenunterart",
     "TraitType": "Wesenszugskategorie",
     "Trait": {
@@ -297,16 +218,7 @@
       "family": "Familie",
       "mount": "Reittier"
     },
-    "FavouredClassBonus": {
-      "Label": "Bevorzugte-Klasse-Bonus",
-      "HP": "Trefferpunkt",
-      "Skill": "Fertigkeitsrang",
-      "Alt": "Alternativ"
-    },
-    "Key_Control": "Strg",
     "Undefined": "Undefiniert",
-    "Action_DisplayDefenses": "Verteidigungen zeigen",
-    "EffectNotes": "Effektnotizen",
     "SpellResistanceNotes": "Zauberresistenz Notizen",
     "ACNotes": "RK-Notizen",
     "SaveNotes": "Rettungswurfnotizen",
@@ -314,56 +226,27 @@
     "NonApplicable": "N/A",
     "SkillTypeAdventure": "Abenteuer",
     "SkillTypeBackground": "Hintergrund",
-    "ACPTooltip": "Rüstungsmalus",
     "CS": "KF",
     "CSTooltip": "Klassenfertigkeit",
     "RT": "NG",
     "RTTooltip": "Nur Geübt",
     "SkillModTooltip": "Fertigkeitsmodifikator",
-    "BrowseSpells": "Zauber durchsuchen",
-    "BrowseItems": "Gegenstände durchsuchen",
-    "BrowseBestiary": "Monsterhandbuch durchsuchen",
-    "BrowseFeats": "Fähigkeiten durchsuchen",
-    "BrowseClasses": "Klassen durchsuchen",
-    "BrowseRaces": "Völker durchsuchen",
-    "BrowseBuffs": "Buffs durchsuchen",
-    "RollSkillMacroName": "{actor}: Würfle {skill}",
-    "DisplayDefensesMacroName": "{actor}: Zeige Verteidigung",
-    "RollCMBMacroName": "{actor}: Kampfmanöverwurf",
-    "RollCLMacroName": "{actor}: Zauberstufenwurf ({book})",
-    "RollConcentrationMacroName": "{actor}: Konzentrationswurf ({book})",
-    "RollBABMacroName": "{actor}: Würfle Grundangriffsbonus",
-    "RollSaveMacroName": "{actor}: Rettungswurf {type}",
     "DamageTypeCategory": {
       "misc": "Sonstiges",
       "physical": "Physikalisch",
       "energy": "Energie"
     },
-    "SourceInfoSkillRank_ClassBase": "{className} (Basis)",
-    "SourceInfoSkillRank_ClassFC": "{className} (Bevorzugte Klasse)",
     "Abundant": "Reichlich",
     "AbundantDesc": "Entferne nie diese Munition nach Benutzung.",
-    "AddClass": "Klasse hinzufügen",
-    "Horizontal": "Horizontal",
-    "Vertical": "Vertikal",
-    "HideHeld": "Gehaltene Gegenstände verstecken",
-    "HideArmor": "Rüstung verstecken",
-    "HideBuffs": "Buffs verstecken",
-    "HideConditions": "Zustände verstecken",
-    "HideClothing": "Kleidung verstecken",
-    "HideName": "Namen verstecken",
     "All": "Alle",
     "AddEffect": "Effekt hinzufügen",
     "AddConditional": "Bedingten Modifikator hinzufügen",
-    "AddChange": "Änderung hinzufügen",
     "AddNote": "Notiz hinzufügen",
     "AddEntry": "Eintrag hinzufügen",
     "Attributes": "Attribute",
     "Biography": "Biographie",
     "Buffs": "Zustände",
-    "Change": "Änderung",
     "Changes": {
-      "Label": "Änderungen",
       "Target": {
         "Damage": {
           "All": "Alle Schadenswürfe",
@@ -457,12 +340,9 @@
         "SpecificSkill": "Spezifische Fertigkeiten"
       }
     },
-    "ClassAbilities": "Klassenfähigkeiten",
-    "Conditionals": "Bedingte Modifikatoren",
     "ConImm": "Zustandsimmunitäten",
     "ConRes": "Zustandsresistenzen",
     "Copy": "Kopieren",
-    "DamageRoll": "Schadenswurf",
     "DamImm": "Schadensimmunitäten",
     "DamRed": "Schadensreduzierung",
     "DamVuln": "Schadensschwächen",
@@ -474,23 +354,18 @@
     "Descriptor": "Kategorie",
     "DescriptorPlural": "Kategorien",
     "Details": "Details",
-    "Enchantments": "Verzauberungen",
     "EnRes": "Energieresistenz",
     "Equipped": "Ausgerüstet",
-    "NotEquipped": "Nicht ausgerüstet",
     "Carried": "Getragen",
     "Iterative": "Iterativ",
     "InfoShort": "Info",
-    "FullRoundAttack": "Voller Angriff",
     "Languages": "Sprachen",
-    "LevelDrain": "Stufenentzug",
     "None": "Keine",
     "Notes": "Notizen",
     "Quadruped": "Vierbeiner",
     "Senses": "Sinne",
     "Save": "Speichern",
     "Size": "Größenkategorie",
-    "Resizing": "Größenänderung",
     "Special": "Speziell",
     "Spells": "Zauber",
     "Items": "Gegenstände",
@@ -502,7 +377,6 @@
     "RaceSubtypePlural": "Unterart",
     "Age": "Alter",
     "Height": "Größe",
-    "ItemWeight": "Gewicht",
     "Base": "Basis",
     "Nonlethal": "Nichttödlich",
     "Precision": "Präzision",
@@ -513,9 +387,7 @@
     "Add": "Hinzufügen",
     "ItemName": "Gegenstandsname",
     "BuffName": "Zustandsname",
-    "SkillName": "Fertigkeitsname",
     "Active": "Aktiv",
-    "SpellBookPlural": "Zauberbücher",
     "Spellbooks": {
       "primary": "Primär",
       "secondary": "Sekundär",
@@ -524,11 +396,7 @@
     },
     "SpellLevel": "Zaubergrad",
     "SpellSchool": "Zauberschule",
-    "SpellEffect": "Zaubereffekt",
-    "SubSchool": "Unterschule",
-    "SubSchoolExample": "z.B. Lebens, Beeinflussung",
     "TypePlural": "Typen",
-    "SpellTypesExample": "z.B. Säure, Böse",
     "SpellEffectExample": "z.B. ein Klumpen Säure",
     "Area": {
       "Label": "Bereich",
@@ -543,32 +411,20 @@
     },
     "Melee": "Nahkampf",
     "Ranged": "Fernkampf",
-    "DamageRollPlural": "Schadenswürfe",
     "SavingThrowEffect": "Rettungswurfeffekt",
     "VulnerableTo": "Anfällig für {vulnerability}",
     "ImmuneTo": "Immun zu {immunity}",
-    "AbilityTest": "{ability} Attributswurf",
-    "SkillCheck": "{skill} Fertigkeitswurf",
     "ImmunityPlural": "Immunitäten",
     "Untrained": "Ungeübt",
     "RangeNote": "Reichweite: {distance} {units}",
-    "AmountPrepared": "{count} Vorbereitet",
     "Prepared": "Vorbereitet",
     "Unprepared": "Unvorbereitet",
     "InitiallyPrepared": "Ursprünglich vorbereitet",
     "ClassPlural": "Klassen",
-    "FeatPlural": "Talente",
-    "ClassFeaturePlural": "Klassenmerkmale",
-    "TraitPlural": "Wesenszüge",
-    "RacialTraitPlural": "Volksmerkmale",
     "Temporary": "Temporär",
     "Permanent": "Permanent",
     "Item": "Gegenstand",
-    "WeaponSize": "Waffengröße",
     "WeaponProperties": "Waffeneigenschaften",
-    "BaseWeaponDamage": "Waffenschaden",
-    "BaseWeaponCritical": "Kritischer Waffenschaden",
-    "SpellPreparationType": "Zaubervorbereitungtyp",
     "Preparation": "Vorbereiten",
     "CastsLeft": "Zauber verbleibend",
     "CasterLevelNotes": "Zauberstufenwurf-Notizen",
@@ -579,16 +435,13 @@
     "Unknown": "Unbekannt",
     "ElementalSchool": "Elementare Schule",
     "Bloodline": "Blutlinie",
-    "ConcentrationCheck": "Konzentrationswurf",
     "Concentration": {
       "Label": "Konzentration",
       "Notes": "Konzentrationswurf-Notizen",
       "BonusFormula": "Konzentrationsbonusformel"
     },
     "SpellLevelOffset": "Zaubergrad Offset",
-    "SpellEffects": "Zaubereffekte",
     "Slot": "Slot",
-    "ArmorCheckPenalty": "Rüstungsmalus",
     "Modifications": "Veränderungen",
     "PreparePerDay": "Vorbereiten/Tag",
     "CastPerDay": "Wirken/Tag",
@@ -597,16 +450,10 @@
     "Requirements": "Anforderungen",
     "Formula": "Formel",
     "BonusFormula": "Bonusformel",
-    "FormulaResult": "Formelergebnis",
     "ActionType": "Aktionstyp",
     "AttackRollBonus": "Angriffsbonus",
-    "HPAbility": "Trefferpunkte Attribut",
     "Name": "Name",
     "DamageAbility": "Schadensattribut",
-    "DamageFormula": "Schadensformel",
-    "BonusDamageFormula": "Schadensbonus-Formel",
-    "BonusAttackFormula": "Angriffsbonus-Formel",
-    "HealingFormula": "Heilformel",
     "ActivationCost": "Aktivierungskosten",
     "Duration": "Dauer",
     "CheckFlags": "Flags",
@@ -616,22 +463,13 @@
     "UpdateActor": "Akteur aktualisieren",
     "UpdateItem": "Gegenstand aktualisieren",
     "Multiplier": "Multiplikator",
-    "AbilityMultiplier": "Attributsmultiplikator",
     "CarryLabelKg": "Aktuell {kg} kg getragen",
     "ToggleSkillLock": "Schalte die Bearbeitungssperre für selten benötigte Felder der Fertigkeitenliste ein/aus.",
-    "AllSkills": "Alle Fertigkeiten",
-    "Uses": "Benutzt",
     "SeeText": "Siehe Text",
-    "InitiativeBonus": "Initiativebonus",
-    "PowerAttack": "Heftiger Angriff",
-    "DeadlyAim": "Tödliche Zielgenauigkeit",
     "TouchAttack": "Berührungsangriff",
     "TouchAttackShort": "Berührung",
     "Enabled": "Aktiviert",
     "Disabled": "Deaktiviert",
-    "Enable": "Aktivieren",
-    "Disable": "Deaktivieren",
-    "AttackPenalty": "Angriffsmalus",
     "Low": "Wenig",
     "Medium": "Mittel",
     "High": "Hoch",
@@ -648,32 +486,20 @@
     "Yes": "Ja",
     "No": "Nein",
     "Other": "Anderes",
-    "AutoDeductCharges": "Automatisch Aufladungen reduzieren",
     "Lbs": "Pfund",
     "Kgs": "kg",
     "Category": "Kategorie",
-    "ShowInQuickbar": "In Quickbar anzeigen",
-    "Refresh": "Aktualisieren",
     "Reset": "Zurücksetzen",
-    "AttackDetails": "Angriffsdetails",
     "AttackType": "Angriffstyp",
-    "AttackUsage": "Angriffsanwendung",
-    "AttackAction": "Angriffsaktion",
     "SingleAttack": "Einfacher Angriff",
     "FullAttack": "Voller Angriff",
-    "Cast": "Wirke",
     "Regeneration": "Regeneration",
     "FastHealing": "Schnelle Heilung",
-    "Links": "Verknüpfungen",
     "Confirm": "Bestätigen",
     "Offsets": "Offsets",
-    "UsesAmmo": "Benutzt Munition",
     "Priority": "Priorität",
     "Creatures": "Kreaturen",
     "Value": "Wert",
-    "TotalItems": "{count} Gegenstände gesamt",
-    "FilteredItems": "{count} Gegenstände gefiltert",
-    "QuickInfo": "Schnellinfo",
     "QuickActions": "Schnelle Aktionen",
     "SoundEffect": "Soundeffekt",
     "Classes": "Klassen",
@@ -685,23 +511,15 @@
     "Advanced": "Erweitert",
     "LeftToPrepare": "Noch vorbereitbar",
     "SpellsTotalEachDay": "Gesamt pro Tag",
-    "SpellPointsCurrent": "Aktuelle Zauberpunkte",
-    "CMBAbility": "KMB Attribut",
     "Broken": "Beschädigt",
     "Custom": "Eigen",
-    "Recover": "Zurückholen",
     "Default": "Standard",
-    "Vision": "Sicht",
     "WeaponGroups": "Waffengruppen",
     "GiveItem": "Gegenstand geben",
     "SplitItem": "Gegenstand aufteilen",
     "HideFromToken": "Von Token verstecken",
-    "Raw": "Roh",
     "Normal": "Normal",
-    "Changelog": "Changelog",
-    "DontShowAgain": "Changelog nach System-Updates nicht zeigen",
     "IdentifyDC": "Identifizierungs-SG",
-    "IdentifyDCNumber": "Identifizierungs-SG {dc}",
     "MagicItems": "Magische Gegenstände",
     "Summary": "Zusammenfassung",
     "Combat": "Kampf",
@@ -709,7 +527,6 @@
     "Minimum": "Minimum",
     "Bonus": "Bonus",
     "OpenAssociatedCompendiumEntry": "Öffne den dazugehörigen Komendiumseintrag",
-    "OpenCompendium": "Kompendium öffnen",
     "Tier": "Legendenstufe",
     "ReducedMovementSpeed": "Verringerte Bewegungsgeschwindigkeit",
     "Settings": "Einstellungen",
@@ -720,11 +537,7 @@
       "ConfigHint": "Sinne werden im Attributstab des Charakterbogens geändert.",
       "Warning": "Diese Einstellung hat keine Auswirkung solange die systemgesteuerte Sicht global oder im Token deaktiviert ist. Bitte überprüfe deine Einstellungen."
     },
-    "DisableLightLowLightVision": "Deaktiviere Dämmersicht für diese Lichtquelle",
     "Command": "Befehl",
-    "NotImplemented": "Nicht implementiert",
-    "StepsRequired": "Schritte benötigt",
-    "RemoveInfo": "Info entfernen",
     "CustomRollDesc": "Dieser Wurf nutzt nicht die Standardformel",
     "Hidden": "Versteckt",
     "Bright": "Hell",
@@ -739,7 +552,6 @@
     "Properties": "Eigenschaften",
     "Migration": {
       "Start": "Starte PF1 System-Migration für Version {version}. Bitte warten.",
-      "Ongoing": "Migration läuft noch. Bitte warten bis diese abgeschlossen ist.",
       "End": "PF1 System-Migration auf Version {version} erfolgreich abgeschlossen!",
       "Dialog": {
         "Completed": "Migration abgeschlossen!",
@@ -824,49 +636,14 @@
       "DamageResistanceSelector": {
         "DRTitle": "Auswahl Schadensreduzierung",
         "Resisted": "Gegen",
-        "CombinationType": "Operator",
-        "CombinationOr": "oder",
-        "CombinationAnd": "und",
         "Bypassed": "Überwunden durch",
-        "CombinationFormattedAnd": "{type1} und {type2}",
         "ERTitle": "Auswahl Energieresistenz",
-        "DamageAmount": "Höhe",
-        "CombinationFormattedOr": "{type1} oder {type2}"
+        "DamageAmount": "Höhe"
       },
       "ItemSelector": {
         "Title": "Gegenstandsauswahl",
         "Items": "Gegenstände",
         "Quantity": "Anzahl"
-      },
-      "Integration": {
-        "Title": "Modulintegration",
-        "Modules": {
-          "drag-ruler": {
-            "Label": "Drag Ruler",
-            "Info": "Fügt Spielsystemintegration für Pathfinder 1e zu Drag Ruler hinzu."
-          },
-          "dice-so-nice": {
-            "Label": "Dice So Nice",
-            "Info": "Fügt eigene DSN-Aufrufe hinzu, um Würfe anstoßen wenn die Erkennung des Moduls fehlschlägt und um Würfe kontextabhängig zu gruppieren."
-          },
-          "enhanced-terrain-layer": {
-            "Info": "Verbessert <em>Drag Ruler</em>-Integration.",
-            "Label": "Enhanced Terrain Layer"
-          }
-        },
-        "Label": "Konfiguriere Integration",
-        "Hint": "Ändere für welche Module das System spezielle Funktionalität bereithält."
-      },
-      "Performance": {
-        "Button": "Leistungseinstellungen",
-        "Title": "Leistungskonfiguration",
-        "Options": {
-          "reachLimit": {
-            "Hint": "Maximale Reichweite in Felder für die ein Highlight gezeichnet werden soll. Default ist 60 (90 m). Die Grundreichweite wird trotzdem vollständig angezeigt. Werte unter 10 deaktivieren Reichweitenhighlights komplett.",
-            "Label": "Begrenzung des Reichweitenhighlights"
-          }
-        },
-        "Hint": "Passe Einstellungen an, die die Leistung beeinflussen."
       },
       "CurrencyTransfer": {
         "Failed": "Geldtransfer gescheitert: ",
@@ -921,8 +698,6 @@
         },
         "Help": {
           "Link": "Informationen über die Änderungen",
-          "Deterministic": "Deterministisch",
-          "DeterministicHint": "Gewähltes Ziel unterstützt keine Zufallselemente wie Würfel.",
           "Roll": {
             "Label": "Wurf",
             "Hint": "Unterstützt Zufallselemente wie Würfelwürfe."
@@ -939,8 +714,7 @@
         "Label": "Änderungseditor",
         "AddChange": "Füge Änderung hinzu",
         "Invalid": "Ungültig",
-        "AsType": "Als",
-        "CopyId": "Kopiere ID der Änderung"
+        "AsType": "Als"
       },
       "VisionSharing": {
         "Label": "Sicht Teilen"
@@ -952,9 +726,7 @@
         "Title": "Änderungsprotokoll",
         "DontShowAgain": "Änderungsprotokoll nach Aktualisierungen nicht anzeigen",
         "OpenInBrowser": "Im Browser öffnen",
-        "Latest": "Neuste",
-        "Legacy": "Altversion",
-        "Major": "Hauptversion"
+        "Legacy": "Altversion"
       },
       "PartyRest": {
         "Rested": "Gruppe von {people} sind voll ausgeruht! {hours} Stunde(n) sind vergangen.",
@@ -976,20 +748,11 @@
         "Integration": {
           "Label": "Konfiguriere Integration",
           "Title": "Modulintegration",
-          "Reset": "Setze Integrationskonfiguration auf den Standardwert zurück.",
           "Hint": "Passe an welche Module Funktionen im System ergänzen.",
           "Modules": {
             "dice-so-nice": {
               "Label": "Dice So Nice",
               "Info": "Löst DSN aus, wobei das System Würfeldaten verschleiert und Würfelwürfe nach Kontext gruppiert."
-            },
-            "drag-ruler": {
-              "Info": "Fügt Geschwindigkeit zu Drag Ruler hinzu.",
-              "Label": "Drag Ruler"
-            },
-            "enhanced-terrain-layer": {
-              "Label": "Enhanced Terrain Layer",
-              "Info": "Verbessert die <em>Drag Ruler</em> Integration."
             },
             "babele": {
               "Label": "Babele",
@@ -997,13 +760,10 @@
             }
           }
         },
-        "World": "Welt",
-        "Player": "Spieler",
         "Performance": {
           "Title": "Performance Konfiguration",
           "Button": "Performance Einstellungen",
           "Hint": "Anpassung Liestungsbeeinträchtigender Einstellungen.",
-          "Reset": "Setzt die Performance-Konfiguration auf die Standardwerte zurück.",
           "Options": {
             "reachLimit": {
               "Label": "Highlight-Limit erreicht",
@@ -1014,42 +774,29 @@
         "Health": {
           "WoundThresholds": {
             "VigorConflict": "Verletzungsstufen haben keinen Effekt wenn die optionalen Regeln für Wunden und Vitalität aktiv sind.",
-            "NPC": "Verletzungsstufen für NSCs",
             "Disabled": "Deaktiviert",
             "Normal": "Normal",
             "Gritty": "Gnadenlos",
-            "PCHint": "Verwende die optionalen Regeln für Verletzungsstufen bei Spielercharakteren.",
-            "PC": "Verletzungsstufen für SCs (Spielercharaktere)",
-            "NPCHint": "Verwende die optionalen Regeln für Verletzungsstufen bei Nicht-Spieler-Charakteren.",
             "Label": "Verletzungsstufen",
             "Hint": "Verwende das optionale Regelwerk „Verletzungsstufen“ für diesen Akteurstyp."
           },
-          "TabBase": "Basis",
-          "TabVariant": "Optionale Regeln",
           "Rate": "Rate",
           "CanMaximize": "Kann maximiert werden",
           "CanMaximizeHint": "Zählt zu maximierten Trefferwürfeln.",
           "Instructions": "Trefferpunkteberechnung für die verschiedenen Klassentypen. Zum Vergleich verwendet die Pathfinder Society die folgende Konfiguration für Spielercharaktere: automatische Berechnung, Rate 0,5, ein maximierter Trefferwürfel (HD), Aufrunden und diskrete Kontinuität.",
-          "Reset": "Setzt die Trefferpunktekonfiguration auf die Standardwerte zurück. Speichern, um zu bestätigen.",
           "Title": "Trefferpunktekonfiguration",
           "Label": "Trefferpunkte konfigurieren",
           "Hint": "Konfiguriere Trefferpunkteberechnungen für Akteure.",
           "WoundsAndVigor": {
-            "NPCHint": "Verwende die optionalen Regeln für Wunden und Vitalität für Nicht-Spieler-Charaktere.",
-            "PCHint": "Verwende die optionalen Regeln für Wunden und Vitalität für Spielercharaktere.",
-            "NPC": "Wunden und Vitalität für NSCs",
-            "PC": "Wunden und Vitalität für SCs",
             "Label": "Wunden und Vitalität",
             "Hint": "Verwende das optionale Regelwerk „Wunden und Vitalität“ für diesen Akteurstyp."
           },
           "MaximizedLimit": "Limit für maximierte TW",
           "Class": {
-            "pc": "SC",
             "npc": "NSC",
             "racial": "Volk",
             "base": "Basis"
           },
-          "AutoConfig": "Automatisierte Gesundheitskonfiguration",
           "Rounding": {
             "Label": "Trefferpunkterundung",
             "Hint": "Trefferpunkte müssen ganze Zahlen sein. In welche Richtung sollen sie gerundet werden?",
@@ -1087,7 +834,6 @@
           "Name": "Erfahrungskonfiguration",
           "Label": "Erfahrung konfigurieren",
           "Hint": "Aspekte des Stufenaufstiegs konfigurieren.",
-          "Reset": "Setzt die Erfahrungskonfiguration auf die Standardwerte zurück.",
           "DisableHint": "Deaktiviert Funktionen zur Erfahrungsverfolgung im System, wie z. B. Erfahrungsbalken, Stufenaufstiegs-Erkennung, XP-Schwellenwerte usw.",
           "Distributor": "Öffne EP Verteiler",
           "DistributorHint": "Öffnet den EP Verteiler am Ende des Kampfes, es sei den Shift wird gedrückt wenn der Kampf beendet wird"
@@ -1097,7 +843,6 @@
           "Hint": "Standardquellenfilterung für den Kompendiumbrowser konfigurieren.",
           "Reset": "Änderungen speichern, um das Zurücksetzen zu bestätigen.",
           "ToggleAll": "Alle umschalten",
-          "ToggleHint": "Ohne Standardfilter sind alle Quellen standardmäßig erlaubt.",
           "Title": "Quellkonfiguration"
         },
         "ResetConfirm": "{title} auf Standardwerte zurücksetzen, zum Bestätigen speichern."
@@ -1137,8 +882,6 @@
       }
     },
     "Info": {
-      "AddClassDialog": "Du kannst Shift gedrückt halten um diesen Dialog zu unterdrücken.",
-      "AddClassDialog_Desc": "Normal öffnen einen kurzen Anpassungsassistenten, während Roh die Klasse ohne Anpassungen hinzufügt.",
       "NotFunctioning": "Diese Funktion wird (momentan) vom System nicht benutzt"
     },
     "Help": {
@@ -1158,7 +901,6 @@
     "CompendiumBrowser": {
       "ShowPack": "Zeige in Kompendium-Browser",
       "HidePack": "Verstecke in Kompendium-Browser",
-      "HiddenPack": "Paket versteckt in Kompendium-Browser",
       "ClearFilters": "Filter löschen",
       "ReloadPacks": "Pakete neu laden",
       "ActiveFilters": "Aktive Filter<br><br>Klicken zum Entfernen",
@@ -1201,20 +943,13 @@
     },
     "Identify": "Identifizieren",
     "Unidentify": "Unidentifizieren",
-    "InitiativeCheck": "Initiativewurf",
     "RollSkill": "Würfle Fertigkeitswurf",
     "Identifier": "Identifikator",
     "BaseTypes": {
       "Label": "Ausrüstungsgrundtypen",
       "Description": "Für Fähigkeiten, die für spezifische Ausrüstungstypen gelten, wie zum Beispiel Waffenfokus oder Waffengeübtheiten (wie Umgang mit exotischen Waffen), oder wenn der Gegenstandsname vom Grundgegenstand abweicht.<p>Beispiel: die Schicksalsklinge hat den Grundtyp eines Dolches."
     },
-    "RollAbilityMacroName": "{actor}: Würfle {ability}",
-    "RollRangedMacroName": "{actor}: Würfle Fernkampfangriff",
-    "RollInitiativeMacroName": "{actor}: Initiativewurf",
-    "RollMeleeMacroName": "{actor}: Würfle Nahkampfangriff",
-    "BaseSetup": "Grundeinstellungen",
     "UtilityFunctions": "Hilfsmittel",
-    "NewItem": "Neue/r {type}",
     "Haunt": {
       "Destruction": "Zerstörung",
       "Notice": "Bemerken",
@@ -1264,7 +999,6 @@
       "CurrentSpeed": "Aktuelle Geschwindigkeit",
       "Cargo": "Ladung",
       "DriverSkill": "Lenkfertigkeit",
-      "DriverSkillBonus": "Fertigkeitsbonus des Fahrzeuglenkers",
       "ACStoppedMotion": "Gestoppt",
       "CMDStoppedMotion": "KMV (Gestoppt)",
       "Metal": "Metall",
@@ -1275,11 +1009,6 @@
     },
     "Trigger": "Auslöser",
     "Trap": {
-      "Type": "Art",
-      "PerceptionDC": "Wahrnehmung SG",
-      "DisableDeviceDC": "Mechanismus ausschalten SG",
-      "EffectsDetails": "Effekt",
-      "Trigger": "Auslöser",
       "Labels": {
         "Bypass": "Umgehen",
         "DisableDeviceDC": "Mechanismus ausschalten SG",
@@ -1484,67 +1213,6 @@
     },
     "Materials": {
       "Types": {
-        "Greenwood": "Grünholz",
-        "Inubrix": "Inubrix",
-        "Mithral": "Mithral",
-        "Paueliel": "Paueliel",
-        "Siccatite": "Siccatit",
-        "PyreSteel": "Pyrstahl",
-        "Silversheen": "Silberschein",
-        "SingingSteel": "Singender Stahl",
-        "SpireSteel": "Turmstahl",
-        "Sunsilk": "Sonnenseide",
-        "FireForgedSteel": "Feuergeschmiedeter Stahl",
-        "FrostForgedSteel": "Eisgeschmiedeter Stahl",
-        "Lazurite": "Lazurit",
-        "Leather": "Leder",
-        "LiquidGlass": "Flüssiges Glas",
-        "LivingSteel": "Lebendstahl",
-        "Steel": "Stahl",
-        "Sunsilver": "Sonnensilber",
-        "Throneglass": "Thronglas",
-        "HeatstonePlating": "Hitzsteinpanzerung",
-        "Voidglass": "Leereglas",
-        "DarkleafCloth": "Schwarzblattstoff",
-        "Cryptstone": "Gruftstein",
-        "Blackwood": "Dunkelholz",
-        "ColdIron": "Kalteisen",
-        "Darkwood": "Schwarzholz",
-        "ElysianBronze": "Elysische Bronze",
-        "GriffonMane": "Greifenmähne",
-        "IrespanBasalt": "Zornspannbasalt",
-        "NexvaranSteel": "Nexavar-Stahl",
-        "Noqual": "Noqual",
-        "Caphorite": "Caphorit",
-        "Viridium": "Viridium",
-        "Cloth": "Stoff",
-        "Horacalcum": "Horacalcum",
-        "Adamantine": "Adamant",
-        "AlchemicalSilver": "Alchemistensilber",
-        "AngelSkin": "Engelhaut",
-        "Aszite": "Aszit",
-        "Abysium": "Abysium",
-        "BloodCrystal": "Blutkristall",
-        "BuletteArmor": "Landhaifellrüstung",
-        "Whipwood": "Peitschenholz",
-        "Wyroot": "Trauerwurz",
-        "Bone": "Knochen",
-        "Bronze": "Bronze",
-        "Glass": "Glas",
-        "Gold": "Gold",
-        "Obsidian": "Obsidian",
-        "Stone": "Stein",
-        "Wood": "Holz",
-        "Dragonhide": "Drachenhaut",
-        "EelHide": "Aalhaut",
-        "Glaucite": "Glauzit",
-        "Druchite": "Druchit",
-        "Magic": "Magie",
-        "Epic": "Episch",
-        "Silver": "Silber",
-        "BlightQuartz": "Todesquarz",
-        "NexavarianSteel": "Nexavar-Stahl",
-        "NexavaranSteel": "Nexavar Stahl",
         "adamantine": "Adamant",
         "alchemicalSilver": "Alchemistensilber",
         "angelSkin": "Engelhaut",
@@ -1692,10 +1360,6 @@
           "gear": {
             "one": "Ausrüstung",
             "many": "Ausrüstung"
-          },
-          "ammo": {
-            "Single": "Munition",
-            "Plural": "Munition"
           },
           "misc": {
             "one": "Verschiedenes",
@@ -1928,7 +1592,6 @@
         }
       }
     },
-    "ModifierOnlyShort": "Nur Mod.",
     "LimitedUses": {
       "Label": "Begrenzte Nutzungen",
       "Periods": {
@@ -1977,14 +1640,6 @@
     },
     "NoDescription": "Keine Beschreibung.",
     "SETTINGS": {
-      "DiagonalRule": {
-        "Label": "Diagonale Bewegungsregel",
-        "Options": {
-          "Core": "1.5/3/1.5",
-          "Simple": "1.5/1.5/1.5"
-        },
-        "Hint": "Konfiguriere, welche Diagonalbewegungsregel für Spiele innerhalb dieses Systems verwendet werden soll."
-      },
       "InitTiebreaker": {
         "Label": "Initiative Geschicklichkeit",
         "Hint": "Anfügen der Geschicklichkeit, um in der Initiative ein Unentschieden besser zu erkennen."
@@ -2019,10 +1674,8 @@
         "MeasureStyle": "Benutze Pathfinder-Messmethodenstil",
         "MeasureStyleHint": "Verwende den Messungsstil von Pathfinder anstelle des Standardstils von FoundryVTT"
       },
-      "SkipActionDialogsN": "Überspringe Aktionsdialoge",
       "MeasureOnQuickUse": "Reichweitenmessschablone bei schneller Benutzung",
       "MeasureOnQuickUseHint": "Aktiviert die Reichweitenmessschablone wenn der Aktionsdialog übersprungen wird.",
-      "SkipActionDialogsH": "Überspringe Aktionsdialoge (wie die von Angriffen und Rettungswürfen) es sei denn die Aktion wird mit Shift-Klick ausgelöst",
       "Sheet": {
         "InvertFilters": "Inventarfilterverhalten invertieren",
         "InvertFiltersHint": "Invertiert das Shift-Klick Verhalten von Typfiltern in (Gegenstands-)Abschnitten."
@@ -2051,60 +1704,6 @@
         "AutoCollapseHint": "Objektbeschreibungen im Chat-Protokoll automatisch zusammenklappen",
         "NoTargetsHint": "Zeige die angezielten Tokens nicht in den Attack-Chat-Karten"
       },
-      "Health": {
-        "Title": "TP-Konfiguration",
-        "Button": "Konfiguriere TP",
-        "Hint": "Passe die TP-Berechnung für Aktoren an.",
-        "TabBase": "Grundregeln",
-        "TabVariant": "Alternativregeln",
-        "Compute": "Berechne",
-        "Rate": "Halbiert",
-        "ComputeAuto": "Automatisch",
-        "ComputeManual": "Manuell",
-        "Rounding": "TP Runden",
-        "RoundingHint": "TP-Werte müssen ganze Zahlen sein. Wie soll gerundet werden?",
-        "RoundingUp": "Auf",
-        "RoundingDown": "Ab",
-        "RoundingNearest": "Nächstliegend",
-        "Continuity": "TP-Kontinuität",
-        "Continuous": "Kontinuierlich",
-        "Discrete": "Diskret",
-        "WoundsAndVigor": {
-          "PC": "Wunden und Vitalität für SCs",
-          "PCHint": "Benutze die optionalen Wunden- und Vitalitätsregeln für Spielercharaktere.",
-          "NPC": "Wunden und Vitalität für NSCs",
-          "NPCHint": "Benutze die optionalen Wunden- und Vitalitätsregeln für Nichtspielercharaktere."
-        },
-        "WoundThresholds": {
-          "PC": "Wundgrenzen für SCs",
-          "NPC": "Wundgrenzen für NSCs",
-          "NPCHint": "Benutze die optionalen Regeln für Wundgrenzen für Nichtspielercharaktere.",
-          "PCOverride": "Wundgrenzenüberschreibung bei SCs",
-          "NPCOverride": "Wundgrenzenüberschreibung bei NSCs",
-          "Disabled": "Deaktiviert",
-          "Normal": "Normal",
-          "Gritty": "Gnadenlos",
-          "PCHint": "Benutze die optionalen Regeln für Wundgrenzen für Spielercharaktere.",
-          "PCOverrideHint": "Erlaubt es, die Wundgrenze eines Spielercharakters in the Charaktereinstellungen zu überschreiben. ",
-          "NPCOverrideHint": "Erlaubt es, die Wundgrenze eines Nichtspielercharakters in the Charaktereinstellungen zu überschreiben ",
-          "VigorConflict": "Verletzungsstufen haben keinen Effekt wenn die optionalen Regeln für Wunden und Vitalität aktiv sind."
-        },
-        "Instructions": "TP-Berechnung für die verschiedenen Arten von Klassen. Die Pathfinder Society kennt folgende Konfigurationen für Spielercharaktere: automatisch, halber Anteil, erster TW maximiert, aufgerundet, diskrete Kontinuität.",
-        "ContinuityHint": "TP kann diskret oder kontinuierlich berechnet werden. Diskrete TP werden bei jedem Stufenaufstieg gerundet, d.h. dass Kreaturen jedesmal eine feste Anzahl an TP bekommen. Kontinuierliche TP werden erst am Ende gerundet, nachdem alle Trefferwürfel evaluiert wurden, d.h. dass Kreaturen jedesmal eine schwankende Anzahl an TP bekommen.",
-        "CanMaximize": "Kann maximieren",
-        "MaximizedLimit": "Obergrenze maximierte TW",
-        "CanMaximizeHint": "Zählt zu den maximierten Trefferwürfeln.",
-        "Class": {
-          "racial": "Volk",
-          "pc": "SC",
-          "npc": "NSC"
-        }
-      },
-      "DragRulerWalk": "Gehen",
-      "DragRulerDash": "Eilen",
-      "DragRulerRun": "Rennen",
-      "DragRulerUseElevationName": "Höhe bestimmt Bewegungsart",
-      "DragRulerUseElevationHint": "Benutze die Erhebung des Tokens über dem Boden um zu bestimmen, ob ein Token fliegt oder gräbt",
       "Units": {
         "SystemHint": "Einheitensystem welches in der Welt verwendet werden soll",
         "Imperial": "Angloamerikanisch (Fuß, Pfund)",
@@ -2119,65 +1718,10 @@
         "ImperialWeight": "Angloamerikanisch (Pfund)",
         "DistanceHint": "Überschreibe des Einheitensystem welches für Entfernungen benutzt wird."
       },
-      "TokenTooltip": {
-        "UpdateInfo": "Tooltip-Einstellungen anwenden.",
-        "Anchor": "Tooltip-Anker",
-        "Hide": {
-          "Buffs": "Alle Buffs verstecken",
-          "BuffsHint": "Verstecke Buffs vor allen Spielern",
-          "Conditions": "Alle Zustände verstecken",
-          "ArmorHint": "Verstecke Rüstung vor allen Spielern",
-          "ConditionsHint": "Verstecke Zustände vor allen Spielern",
-          "Clothing": "Alle Kleidung verstecken",
-          "ActorName": {
-            "ByDispositionHint": "Verstecke Aktornamen vor allen Spielen bei schlechterer Einstellung des Aktors.",
-            "ByDisposition": "Alle Aktornamen verstecken",
-            "MinimumPermission": "Minimalrechte für Namen",
-            "Replacement": "Ersatzname für versteckte Aktornamen",
-            "MinimumPermissionHint": "Benötigte Minimalrechte um den echten Namen des Tokens zu sehen."
-          },
-          "Portraits": "Alle Portraits verstecken",
-          "Held": "Alle gehaltenen Gegenstände verstecken",
-          "HeldHint": "Verstecke gehaltene Gegenstände vor allen Spielern",
-          "Armor": "Alle Rüstungen verstecken",
-          "ClothingHint": "Verstecke Kleidung vor allen Spielern"
-        },
-        "Name": "Konfiguration Token-Tooltip",
-        "HideWithoutKey": "Verstecke sofern nicht {key} gedrückt",
-        "World": {
-          "Name": "Globale Konfiguration Token-Tooltip",
-          "Label": "Globale Konfiguration",
-          "Hint": "Ändere Tooltip-Einstellungen für alle Nutzer"
-        },
-        "Label": "Token-Tooltip",
-        "Hint": "Tooltip-Einstellungen ändern",
-        "ResetInfo": "Tooltip-Einstellungen zurücksetzen.",
-        "Offset": "Tooltip-Offset",
-        "MaxPortraitSize": "Maximale Portraitgröße",
-        "Disable": "Tooltips ausschalten"
-      },
       "CriticalConfirm": "Kritische Bestätigungswurfe",
       "CriticalConfirmHint": "Wenn deaktiviert, wird der Bestätigungswurf für kritische Treffer durch die Anzeige des Verteidigung-SG ersetzt, um Rüstung als SR als optionale Regel zu nutzen.",
       "Cybertech": "Kybernetik",
       "CybertechHint": "Aktiviere kybernetische Fertigkeiten, wie zum Beispiel das Anzeigen von Implantatskapazitäten, sogar ohne installierte Kybernetik.",
-      "Experience": {
-        "DisableHint": "Deaktiviert den Erfahrungspunktefortschritt im system, wie Erfahrungspunkteleiste, Stufenaufstiegserkennung, etc.",
-        "Track": {
-          "Label": "Aufstiegsgeschwindigkeit",
-          "Hint": "Die Rate mit welcher dein Charakter Stufen aufsteigt.",
-          "Options": {
-            "Slow": "Langsam",
-            "Medium": "Mittel",
-            "Fast": "Schnell",
-            "Custom": "Eigen"
-          },
-          "CustomPlaceholder": "z.b. '@level * 1000'",
-          "CustomUsage": "Die Formel für benutzerdefinierte Erfahrung ist kumulativ. Das bedeutet zum Beispiel, dass man, um Erfahrung im Stil von PF2 zu imitieren, einfach <code>1000</code> eingeben würde, da jede einzelne Stufe genau 1000 Erfahrung erfordert, während die Einstellung auf <code>@level * 1000</code> bedeuten würde, dass jede einzelne Stufe tausend mehr als die letzte erfordert. Verwende die normalen Wurfdaten des Charakters und fügt <code>@level</code> für die aktuelle Stufe hinzu."
-        },
-        "Disable": "Erfahrungspunktefortschritt deaktivieren",
-        "Distributor": "Öffne EP Verteiler",
-        "DistributorHint": "Öffnet den EP Verteiler am Ende des Kampfes, es sei den Shift wird gedrückt wenn der Kampf beendet wird."
-      },
       "DisableLLV": {
         "Hint": "Verhindert, dass der Radius dieser Lichtquelle von Dämmersicht beeinflusst wird.",
         "Label": "Deaktiviere Dämmersicht"
@@ -2215,23 +1759,11 @@
     "Containers": {
       "Contents": {
         "Label": "Inhalt",
-        "Weight": "Gewicht des Inhalts",
         "Value": "Wert des Inhalts",
-        "SellValue": "Verkaufswert des Inhalts",
         "Take": "Aus Behälter nehmen"
       },
       "TotalValue": "Gesamtwert: {gp} GM, {sp} SM, {cp} KM",
       "SellValue": "Verkaufswert: {gp} GM, {sp} SM, {cp} KM"
-    },
-    "AmmoType": {
-      "arrow": "Pfeil",
-      "bolt": "Bolzen",
-      "repeatingBolt": "Bolzen (repetierend)",
-      "dart": "Wurfpfeil",
-      "siege": "Belagerungswaffen",
-      "slingBullet": "Kugel (Schleuder)",
-      "gunBullet": "Kugel (Feuerwaffe)",
-      "dragoonBullet": "Kugel (Dragoner)"
     },
     "Time": {
       "Period": {
@@ -2306,8 +1838,6 @@
       "rwak": "Fernkampfwaffenangriff",
       "twak": "Wurfwaffenangriff"
     },
-    "LinkTypeSupplements": "Beigaben",
-    "LinkHelpSupplements": "Ergänzende Gegenstände werden zusammen mit diesem Gegenstand hinzugefügt, wenn er einem Akteur hinzugefügt wird.",
     "DamageAlignment": {
       "Override": "Überschreibt Ausgangsgegenstand",
       "Inherit": "Erbt von Ausgangsgegenstand"
@@ -2318,7 +1848,6 @@
       "Toggle": "Schalte {value} um",
       "Browse": "Durchblätter {value}",
       "AsSpeaker": "Handle als Sprecher",
-      "Roll": "Würfle",
       "Error": "Fehler",
       "Condition": {
         "Duration": "Dauer: {period} {unit}"
@@ -2332,8 +1861,6 @@
         "NoActors": "Kein valider Akteur gefunden."
       },
       "Health": {
-        "Heal": "Heile {value} {mod}",
-        "Damage": "Schaden {value} {mod}",
         "NL": "NT",
         "Wounds": "(Wunden)",
         "Format": "{value} {mod}"
@@ -2608,9 +2135,6 @@
       }
     },
     "Manual": "Manuell",
-    "Footnotes": "Fußnoten",
-    "FootnotesHint": "Anmerkungen, die nur am unteren Rand von Chatkarten angezeigt werden.",
-    "EffectNotesHint": "Anmerkungen, die bei jedem Vorkommen angezeigt werden, z.B. für einen jeden individuellen Angriff.",
     "Finish": "Fertig",
     "SpellDC": "Zauber-SG",
     "Chat": {
@@ -2627,7 +2151,6 @@
       }
     },
     "DefenseDC": "Verteidigung-SG",
-    "SplitValue": "{gp} GM, {sp} SM, {cp} KM",
     "Quickbar": "Quickbar",
     "AutoBroken": "Automatisch beschädigt wegen den verbleibenden Trefferpunkten.",
     "Splash": "Flächenwirkung",
@@ -2657,14 +2180,6 @@
       "Fragile": "Zerbrechlich",
       "Trip": "Zu-Fall-bringen"
     },
-    "FavouredClass": {
-      "Bonuses": {
-        "skill": "Fertigkeiten",
-        "hp": "Trefferpunkte",
-        "alt": "Alternativ",
-        "Label": "Bevorzugte-Klasse-Boni"
-      }
-    },
     "Proficiency": {
       "Armor": {
         "light": "Leichte Rüstungen",
@@ -2682,7 +2197,6 @@
         "heavy": "Schwere Waffen",
         "many": "Umgang mit Waffen"
       },
-      "Granted": "Gewährte Kenntnisse",
       "Penalty": "Eingebüßte Kenntnisse"
     },
     "ChangeFlags": {
@@ -2701,23 +2215,13 @@
       "pointBlankShot": "Kernschuss"
     },
     "Error": {
-      "GenericPermission": "Du bist nicht authorisiert diese Aktion durchzuführen",
       "NoActorPermission": "Du bist nicht berechtigt, diesen Akteur zu steuern",
       "NoActorPermissionAlt": "Du bist nicht autorisiert, den Akteur \"{name}\" zu steuern",
-      "NoFormula": "{name} hat keine Wurfformel!",
       "ItemNoOwner": "Dieser Gegenstand hat keinen Besitzer",
       "SpellbookExists": "Zauberbuch existiert schon",
-      "NoFreeSpellbooks": "Keine freien Zauberbücher",
-      "ItemFormula": "Es liegt ein Formelfehler im Gegenstand \"{item}\" beim Akteur \"{actor}\" vor",
-      "ActionFormula": "Es liegt ein Formelfehler in der Aktion \"{action}\" im Gegenstand \"{item}\" beim Akteur \"{actor}\" vor",
-      "NoCharges": "{name} hat keine Aufladungen mehr",
       "InsufficientCharges": "{name} hat nicht genug Aufladungen",
       "NoQuantity": "Du hast davon keine weiteren Gegenstände mehr",
-      "NoSpellsLeft": "Du hast keine Zauber dieses Typs mehr",
-      "ActorNotFound": "Akteur mit ID {id} nicht gefunden",
       "CantIdentify": "Du bist nicht befugt Gegenstände zu identifizieren",
-      "NoApplicableActorFoundForAction": "Kein passender Akteur für Aktion '{name}' gefunden",
-      "CouldNotFindActorByName": "Kein Akteur mit Namen '{name}' gefunden",
       "FeatDisabled": "Dieses Talent ist deaktiviert",
       "NoMacroID": "Kein Makro mit ID '{id}' gefunden",
       "EmptySkillTag": "Fertigkeits-Tag darf nicht leer sein",
@@ -2743,19 +2247,15 @@
       "NoSizeDie": "Konnte {formula} nicht auf die gewünschte Größe anpassen, würfle stattdessen {fallback}",
       "DuplicateDFlag": "Konflikt im Dictionary-Flag \"{key}\" für Gegenstand \"{item}\" (mit Identifikator \"{tag}\") im Akteur \"{actor}\".",
       "DuplicateTag": "Gegenstand \"{item}\" in Akteur \"{actor}\" hat den gleichen Identifikator \"{tag}\".",
-      "InsufficientAmmunition": "Du hast nicht genug Munition vom Typ {type}",
-      "MissingAmmunition": "Zum Angriff verknüpfte Munition fehlt.",
       "ConditionalRoll": "Formel-Wurf Nr {number} von Bedingtem Modifikator {name} hat einen Fehler verursacht",
       "NoItemOnActor": "Akteur \"{actor}\" hat keinen Gegenstand \"{item}\"",
       "NoActionInItem": "Gegenstand \"{item}\" hat keine Aktion \"{action}\"",
-      "InvalidUUID": "Ungültige UUID \"{uuid}\"",
       "CannotCreateChargeLink2": "Konnte {taget} keine Ladungen von {source} vererben, da {target} bereits von {deeptarget} erbt",
       "NoCombatantFound": "Kein Kampfteilnehmer gefunden",
       "ImmuneToCondition": "{name} ist immun gegen den Zustand {condition}.",
       "FormulaMustBeSimple": "Formel muss einfach sein (keine Variablen, Würfelwürfe oder andere nicht mathematischen Elemente).",
       "InvalidItemSheetDrop": "Ungültiger Beutetyp \"{type}\" erhalten.",
       "LinkOnlyUnowned": "Kann keine eigenen Gegenstände verknüpfen.",
-      "LinkOnlyCompendium": "Kann keine Gegenstände außerhalb von Kompendien verknüpfen.",
       "LinkOwnerMismatch": "Kann keine Verknüpfung mit Gegenstand eines anderen Besitzers erstellen.",
       "NoMultiLink": "Kann den selben Gegenstand nicht mehrfach verknüpfen.",
       "NoConditionalTargetOptions": "Keine bedingten Zieloptionen verfügbar.",
@@ -2775,7 +2275,6 @@
     "ArmorOrShield": "Rüstung/Schild",
     "Cybertech": {
       "Implantation": "Implantation",
-      "Disabled": "Ausgeschaltet",
       "Slots": {
         "none": "Keiner",
         "arm": "Arm",
@@ -2869,8 +2368,6 @@
       "classes": "Klassen",
       "class-abilities": "Klassenfähigkeiten",
       "companion-features": "Begleiter Fähigkeiten",
-      "mythicpaths": "Legendenpfade",
-      "commonbuffs": "Häufige Buffs",
       "spells": "Zauber",
       "feats": "Talente",
       "armors-and-shields": "Rüstungen & Schilde",
@@ -2878,13 +2375,10 @@
       "technology": "Technologie",
       "monster-abilities": "Monsterfähigkeiten",
       "monsters": "Einfache Monster",
-      "racialhd": "Kreaturenarten",
       "races": "Völker",
       "monster-templates": "Monsterschablonen",
-      "sample-macros": "Beispielmacros",
       "roll-tables": "Würfeltabellen",
       "ultimate-equipment": "Ausrüstungskompendium",
-      "pf1e-rules": "Pathfinder 1e Regeln",
       "buffs": "Häufige Buffs",
       "mythic-paths": "Legendenpfade",
       "racial-hd": "Volks-TW",
@@ -2912,7 +2406,6 @@
       "pattern": "Täuschung"
     },
     "JoinOr": "oder",
-    "SubschoolExample": "z.B. Beschwörung, Zwang",
     "JoinAnd": "und",
     "Subschool": "Unterschule",
     "AgeCategory": {
@@ -3090,8 +2583,7 @@
           "Title": "Einstellungen",
           "Content": "Hier kannst du konfigurieren, welche Attribute für bestimmte Berechnungen verwendet werden sollen (z. B. <em>Charisma</em> statt <em>Konstitution</em> für Untote) sowie die Zauberbücher anpassen.<br><br>Zusätzlich kannst du den <code>Punkt-Kauf-Rechner</code> jederzeit nutzen, nicht nur bei der Charaktererstellung."
         }
-      },
-      "RestartTutorialWarning": "Etwas ist während des Tutorials schiefgelaufen. Bitte starte die Tour neu."
+      }
     },
     "ConcentationDuration": "Konzentration, bis zu {duration}",
     "ChangePriority": {
@@ -3186,7 +2678,6 @@
       },
       "Label": "Golarischer Kalender"
     },
-    "NonHumanoid": "Nicht-Humanoide",
     "AlwaysUsable": "Immer einsetzbar",
     "AC": {
       "Armor": {
@@ -3359,9 +2850,7 @@
       "knowledge": "Wissen"
     },
     "ScriptCall": {
-      "Name": "Skriptaufrufe",
       "NewName": "Neuer Script Call",
-      "Create": "Erzeuge eingebetteten Scriptaufruf",
       "Category": "Kategorie",
       "MacroOrigin": "Ursprungsmakro",
       "MacroHint": "Du bearbeitest ein verknüpftes Makro. Nur die obigen Werte verändern die objektspezifischen Informationen. Das Bearbeiten des Codes unten verändert die ursprüngliche Makro.",
@@ -3999,8 +3488,7 @@
       "npc": "Nichtspielercharakter (NSC)",
       "haunt": "Spukerscheinung",
       "trap": "Falle",
-      "vehicle": "Fahrzeug",
-      "basic": "Basic (für Module)"
+      "vehicle": "Fahrzeug"
     },
     "Item": {
       "class": "Klasse",

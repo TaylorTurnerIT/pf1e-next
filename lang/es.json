@@ -1,17 +1,6 @@
 {
   "PF1": {
     "Title": "Pathfinder 1e",
-    "OptionalAndVariantRules": "Reglas Opcionales y Alternativas",
-    "WoundThresholdOverride": "Anular Umbrales de Herida",
-    "ExperienceConfigName": "Configuración de Experiencia",
-    "ExperienceConfigLabel": "Configurar Experiencia",
-    "ExperienceConfigHint": "Configurar aspectos sobre subida de nivel.",
-    "AccessibilityConfigName": "Configuración de Accesibilidad",
-    "AccessibilityConfigLabel": "Accesibilidad",
-    "AccessibilityConfigHint": "Camiar opciones de accesibilidad",
-    "AccessibilityFontSize": "Tamaño de Fuente",
-    "AccessibilityFontSizeHint": "Cambia el tamaño de la fuente en ciertas partes del juego (Como los Mensajes de Ataque)",
-    "OnMouse": "Bajo el Ratón",
     "LevelUp": {
       "Chat": {
         "Header": "Resumen de Subida de Nivel",
@@ -21,9 +10,6 @@
           "Manual": "PdV Manuales: {add}",
           "Auto": "Automático: {add}",
           "Static": "Estático: {add}"
-        },
-        "FC": {
-          "Header": "Bono de Clase Favorita"
         },
         "Extra": {
           "Header": "Extra",
@@ -36,9 +22,7 @@
         }
       },
       "Summary": {
-        "Label": "Sumario",
-        "AdventureSkills": "Habilidades de aventura",
-        "BackgroundSkills": "Habilidades de trasfondo"
+        "Label": "Sumario"
       },
       "Health": {
         "Roll": {
@@ -64,23 +48,6 @@
         }
       },
       "FC": {
-        "Skill": {
-          "Desc": "Obtendrás un único rango de habilidad para gastar libremente como su bonificación de clase favorita para este nivel.",
-          "Label": "Rango de habilidad"
-        },
-        "Alt": {
-          "Desc": "Obtendrá algo específico para su combinación de clase y raza como su bonificación de clase favorita para este nivel.",
-          "Label": "Alternativo"
-        },
-        "Label": "Bonificación de clase favorita",
-        "HP": {
-          "Desc": "Obtendrás un único punto de golpe como bonificación de tu clase favorita para este nivel.",
-          "Label": "Punto de Golpe"
-        },
-        "None": {
-          "Label": "Ninguno",
-          "Desc": "No obtendrás ninguna bonificación de clase favorita para este nivel."
-        },
         "hp": "Obtienes un único punto de golpe.",
         "skill": "Obtienes un único rango de habilidad para gastar donde quieras.",
         "alt": "Obtienes algo específico para tu combinación de clase y raza.",
@@ -93,7 +60,6 @@
           "Name": "Puntuaciones de habilidad añadidos",
           "Desc": "<p>Esta función se utiliza para realizar un seguimiento de los cambios en la puntuación de habilidad al obtener un dado de golpe.</p>"
         },
-        "Next": "El siguiente punto de característica se obtendrá a nivel de personaje {level}.",
         "NextLevel": "Se obtiene la siguiente puntuación de característica al nivel {level} de personaje.",
         "NextTier": "Se obtiene la siguiente puntuación de característica al rango mítico {tier}."
       },
@@ -107,26 +73,11 @@
       "NewFeatures": "Nuevas Aptitudes de Clase"
     },
     "General": "General",
-    "ApplyCriticalDamage": "Aplicar Daño Crítico",
-    "ApplyCriticalHealing": "Aplicar Curación Crítica",
-    "ReduceBy": "Reducir en",
-    "SwapSelected": "Intercambiar Seleccionados",
-    "ClearReduction": "Limpiar Reducción",
     "Flags": "Indicadores",
     "FlagsBoolean": "Indicadores booleanos",
     "FlagsDictionary": "Diccionario de indicadores (Flags)",
-    "LinkTypeChildren": "Hijos",
-    "LinkTypeCharges": "Cargas",
-    "LinkTypeClassAssociations": "Asociaciones de Clase",
-    "LinkHelpChildren": "Los hijos enlazados son eliminados del personaje cuando el padre enlazado es eliminado.",
-    "LinkHelpCharges": "Los objetos enlazados comparten sus cargas. Agrega todos los enlaces a un solo objeto maestro.",
-    "LinkHelpClassAssociations": "Los objetos enlazados así son agregados automáticamente a los personajes al llegar al nivel apropiado.",
-    "WeaponHoldTypeNormal": "Normal",
-    "CostGP": "Coste (PO)",
     "ClassType": "Tipo de Clase",
     "Alignment": "Alineamiento",
-    "ChatReqMats": "Materiales Requeridos",
-    "ChatOtherFormula": "Otra fórmula",
     "Currency": {
       "Label": "Monedas",
       "Weightless": "Divisa sin peso",
@@ -150,7 +101,6 @@
       },
       "Convert": "Convertir Monedas"
     },
-    "BuffTarAC": "CA",
     "SpellPrepAtWill": "A Voluntad",
     "SpellPrepPrepared": "Preparado",
     "SpellPrepSpontaneous": "Espontáneo",
@@ -162,19 +112,7 @@
       "InfoBox": "Si posees una clase de prestigio que altere tu nivel de clase, agrégalo aquí (Ej: @classes.mysticTheurge.level)"
     },
     "WeaponType": "Tipo de Arma",
-    "WeaponTypeSimple": "Simple",
-    "WeaponTypeMartial": "Marcial",
-    "WeaponTypeExotic": "Exótica",
     "WeaponSubtype": "Subtipo de Arma",
-    "FavouredClassBonus": {
-      "Label": "Bonus de Clase Favorita",
-      "HP": "Puntos de Golpe",
-      "Skill": "Habilidades",
-      "Alt": "Alternativo"
-    },
-    "Key_Control": "Control",
-    "Action_DisplayDefenses": "Tirar Defensas",
-    "EffectNotes": "Notas de Efecto",
     "SpellResistanceNotes": "Notas de Resistencia a Conjuros",
     "ContextNotes": {
       "Empty": "Sin notas de contexto.",
@@ -201,45 +139,18 @@
     "NonApplicable": "N/A",
     "SkillTypeAdventure": "Aventura",
     "SkillTypeBackground": "Trasfondo",
-    "ACPTooltip": "Penalizadores de Armadura",
     "CS": "HC",
     "CSTooltip": "Habilidad de Clase",
     "RT": "RE",
     "RTTooltip": "Requiere Entrenamiento",
     "SkillModTooltip": "Modificador de Habilidad",
-    "BrowseSpells": "Buscar Conjuros",
-    "BrowseItems": "Buscar Objetos",
-    "BrowseBestiary": "Buscar Bestiario",
-    "BrowseFeats": "Buscar Aptitudes",
-    "BrowseClasses": "Buscar Clases",
-    "BrowseRaces": "Buscar Razas",
-    "BrowseBuffs": "Buscar Buffs",
-    "RollSkillMacroName": "{actor}: Tira {skill}",
-    "DisplayDefensesMacroName": "{actor}: Tira defensas",
-    "RollCMBMacroName": "{actor}: Tira BMC",
-    "RollCLMacroName": "{actor}: Tira Nivel de Lanzador ({book})",
-    "RollConcentrationMacroName": "{actor}: Tira Concentración ({book})",
-    "RollBABMacroName": "{actor}: Tira BAB",
-    "SourceInfoSkillRank_ClassBase": "{className} (Base)",
-    "SourceInfoSkillRank_ClassFC": "{className} (Clase favorita)",
-    "AddClass": "Agregar Clase",
-    "Horizontal": "Horizontal",
-    "Vertical": "Vertical",
-    "HideHeld": "Ocultar Objetos en Posesión",
-    "HideArmor": "Ocultar Armadura",
-    "HideBuffs": "Ocultar Buffs",
-    "HideConditions": "Ocultar Condiciones",
-    "HideClothing": "Ocultar Vestiduras",
-    "HideName": "Ocultar Nombre",
     "All": "Todo",
     "AddEffect": "Agregar Efecto",
     "AddConditional": "Agregar Condicional",
-    "AddChange": "Agregar Cambio",
     "AddNote": "Agregar Nota",
     "Attributes": "Características",
     "Biography": "Biografía",
     "Buffs": "Potenc. (Buffs)",
-    "Change": "Cambio",
     "Changes": {
       "Empty": "Sin cambios.",
       "Delete": {
@@ -341,7 +252,6 @@
         "SpecificSkill": "Habilidad Específica"
       }
     },
-    "ClassAbilities": "Habilidades de Clase",
     "Conditionals": {
       "Delete": {
         "Title": "Borrar modificador condicional: {conditional}",
@@ -357,7 +267,6 @@
     },
     "ConImm": "Inmunidades a Estados y Efectos",
     "ConRes": "Resistencias a Estados",
-    "DamageRoll": "Tirada de Daño",
     "DamImm": "Inmunidades al Daño",
     "DamRed": "Reducción de Daño",
     "DamVuln": "Vulnerabilidades al Daño",
@@ -367,16 +276,12 @@
     "Defenses": "Defensas",
     "Description": "Descripción",
     "Details": "Detalles",
-    "Enchantments": "Mejoras",
     "EnRes": "Resistencias a la Energía",
     "Equipped": "Equipado",
-    "NotEquipped": "No Equipado",
     "Carried": "Encima",
     "Iterative": "Iterativo",
     "InfoShort": "Info",
-    "FullRoundAttack": "Ataque de Asalto Completo",
     "Languages": "Idiomas",
-    "LevelDrain": "Denado de Nivel",
     "None": "Ninguno",
     "Notes": "Notas",
     "Proficiency": {
@@ -396,7 +301,6 @@
         "heavy": "Armamento pesado",
         "many": "Competencia con armas"
       },
-      "Granted": "Competencias adquiridas",
       "Penalty": "Penalizador por competencia"
     },
     "Quadruped": "Cuadrúpedo",
@@ -414,7 +318,6 @@
     "RaceSubtypePlural": "Subtipos",
     "Age": "Edad",
     "Height": "Altura",
-    "ItemWeight": "Peso",
     "Base": "Base",
     "Nonlethal": "No Letal",
     "Type": "Tipo",
@@ -422,9 +325,7 @@
     "Add": "Añadir",
     "ItemName": "Nombre del Objeto",
     "BuffName": "Nombre del Buff",
-    "SkillName": "Nombre de la Habilidad",
     "Active": "Activar",
-    "SpellBookPlural": "Libros de Conjuros",
     "SpellLevel": "Nivel del Conjuro",
     "SpellSchool": "Escuela",
     "SpellComponents": {
@@ -469,11 +370,7 @@
       },
       "Short": "Componentes"
     },
-    "SpellEffect": "Efecto del Conjuro",
-    "SubSchool": "Subescuela",
-    "SubSchoolExample": "Ej. Convocación, Compulsión",
     "TypePlural": "Tipos",
-    "SpellTypesExample": "Ej. Ácido, Maligno",
     "SpellEffectExample": "Ej. Un globo de ácido",
     "Area": {
       "Label": "Área",
@@ -501,32 +398,20 @@
     },
     "Melee": "Cuerpo a Cuerpo",
     "Ranged": "A Distancia",
-    "DamageRollPlural": "Tiradas de Daño",
     "SavingThrowEffect": "Efecto de Tirada de Salvación",
     "VulnerableTo": "Vulnerable a {vulnerability}",
     "ImmuneTo": "Inmune a {immunity}",
-    "AbilityTest": "Prueba de {ability}",
-    "SkillCheck": "Tirada de {skill}",
     "ImmunityPlural": "Inmunidades",
     "Untrained": "Sin entrenar",
     "RangeNote": "Alcance: {distance} {units}",
-    "AmountPrepared": "{count} preparados",
     "Prepared": "Preparado",
     "Unprepared": "Sin preparar",
     "InitiallyPrepared": "Inicialmente preparado",
     "ClassPlural": "Clases",
-    "FeatPlural": "Dotes",
-    "ClassFeaturePlural": "Aptitudes de Clase",
-    "TraitPlural": "Rasgos",
-    "RacialTraitPlural": "Rasgos Raciales",
     "Temporary": "Temporal",
     "Permanent": "Permanente",
     "Item": "Objeto",
-    "WeaponSize": "Tamaño del Arma",
     "WeaponProperties": "Propiedades del Arma",
-    "BaseWeaponDamage": "Daño Base del Arma",
-    "BaseWeaponCritical": "Crítico Base del Arma",
-    "SpellPreparationType": "Tipo de Preparación de Conjuros",
     "CastsLeft": "Lanzamientos Restantes",
     "CasterLevelNotes": "Notas de Nivel de Lanzador",
     "School": "Escuela",
@@ -545,32 +430,10 @@
     },
     "ElementalSchool": "Escuela Elemental",
     "Bloodline": "Linaje",
-    "ConcentrationCheck": "Prueba de Concentración",
     "Concentration": {
       "Label": "Concentración",
       "Check": {
-        "Label": "Prueba de concentración",
-        "damage": {
-          "Label": "Herido/a"
-        },
-        "spell": {
-          "Label": "Afectado por un conjuro"
-        },
-        "grappled": {
-          "Label": "Apresado/a o sujeto/a"
-        },
-        "motion": {
-          "Label": "Movimiento intenso"
-        },
-        "weather": {
-          "Label": "Clima violento"
-        },
-        "defensive": {
-          "Label": "Lanzar a la defensiva"
-        },
-        "entangled": {
-          "Label": "Enmarañado/a"
-        }
+        "Label": "Prueba de concentración"
       },
       "Actions": {
         "Label": "Acciones de concentración",
@@ -600,9 +463,7 @@
       "BonusFormula": "Fórmula de Bonus a la Concentración"
     },
     "SpellLevelOffset": "Niveles de Conjuro Adicionales",
-    "SpellEffects": "Efectos del Conjuro",
     "Slot": "Espacio",
-    "ArmorCheckPenalty": "Penalizador de Armadura",
     "Modifications": "Modificaciones",
     "PreparePerDay": "Preparaciones al Día",
     "CastPerDay": "Lanzamientos al Día",
@@ -610,7 +471,6 @@
     "Unlimited": "Ilimitado",
     "Requirements": "Requerimientos",
     "Formula": "Fórmula",
-    "FormulaResult": "Resultado de la Fórmula",
     "ActionType": "Tipo de Acción",
     "AttackRollBonus": "Bonus a la Tirada de Ataque",
     "ExtraAttacks": {
@@ -636,13 +496,8 @@
         "advanced": "Iteraciones + Personalizado"
       }
     },
-    "HPAbility": "Característica para los PG",
     "Name": "Nombre",
     "DamageAbility": "Característica del Daño",
-    "DamageFormula": "Fórmula de Daño",
-    "BonusDamageFormula": "Fórmula del Daño Adicional",
-    "BonusAttackFormula": "Fórmula de Ataque Adicional",
-    "HealingFormula": "Fórmula de a Curación",
     "DamageTypes": {
       "untyped": {
         "Label": "Sin tipo"
@@ -713,17 +568,9 @@
     "UpdateItem": "Actualizar Objeto",
     "Multiplier": "Multiplicador",
     "CarryLabelKg": "Cargando {kg} kg",
-    "AllSkills": "Todas las Habilidades",
-    "Uses": "Usos",
     "SeeText": "Ver Texto",
-    "InitiativeBonus": "Bonus de Iniciativa",
-    "PowerAttack": "Ataque Poderoso",
-    "DeadlyAim": "Puntería Mortal",
     "Enabled": "Activado",
     "Disabled": "Desactivado",
-    "Enable": "Activar",
-    "Disable": "Desactivar",
-    "AttackPenalty": "Penalizador de Ataque",
     "Low": "Bajo",
     "Medium": "Intermedio",
     "High": "Grande",
@@ -739,19 +586,12 @@
     "Yes": "Sí",
     "No": "No",
     "Other": "Otro",
-    "AutoDeductCharges": "Restar Cargas Automáticamente",
     "Lbs": "lbs",
     "Kgs": "kg",
     "Category": "Categoría",
-    "ShowInQuickbar": "Mostrar en Barra Rápida",
-    "Refresh": "Recargar",
-    "AttackDetails": "Detalles del Ataque",
     "AttackType": "Tipo de Ataque",
-    "AttackUsage": "Uso de Ataque",
-    "AttackAction": "Acción de Ataque",
     "SingleAttack": "Ataque Único",
     "FullAttack": "Ataque Completo",
-    "Cast": "Lanzar",
     "Regeneration": "Regeneración",
     "FastHealing": "Curación Rápida",
     "Links": {
@@ -776,16 +616,9 @@
       }
     },
     "Confirm": "Confirmar",
-    "Haste": "Acelerar",
-    "Manyshot": "Disp. Múltiple",
-    "RapidShot": "Disp. Rápido",
-    "PointBlankShot": "Dips. a Bocajarro",
     "Priority": "Prioridad",
     "Creatures": "Criaturas",
     "Value": "Valor",
-    "TotalItems": "{count} Objetos en Total",
-    "FilteredItems": "{count} Objetos Filtrados",
-    "QuickInfo": "Info Rápida",
     "QuickActions": "Acciones Rápidas",
     "SoundEffect": "Efecto de Sonido",
     "Classes": "Clases",
@@ -797,43 +630,29 @@
     "Advanced": "Avanzado",
     "LeftToPrepare": "Cantidad a Preparar",
     "SpellsTotalEachDay": "Cantidad de conjuros al día (Excluyendo conjuros gratuitos como los de dominio y escuela)",
-    "SpellPointsCurrent": "Puntos de Conjuro Disponibles",
-    "CMBAbility": "Característica para el BMC",
     "Broken": "Roto",
     "Custom": "Personalizado",
-    "Recover": "Recuperar",
     "Default": "Por Defecto",
-    "Vision": "Visión",
     "GiveItem": "Dar Objeto",
     "HideFromToken": "Ocultar del Token",
-    "Raw": "En bruto (Raw)",
     "Normal": "Normal",
-    "Changelog": "Changelog",
-    "DontShowAgain": "No mostrar el registro de cambios después de las actualizaciones del sistema",
     "IdentifyDC": "CD para Identificar",
-    "IdentifyDCNumber": "CD para Identificar {dc}",
     "MagicItems": "Objetos Mágicos",
     "Summary": "Resumen",
     "Combat": "Combate",
     "Current": "Actual",
     "OpenAssociatedCompendiumEntry": "Abrir la entrada del compendio asociado",
-    "OpenCompendium": "Abrir Compendio",
     "Tier": "Nivel",
     "ReducedMovementSpeed": "Velocidad de Movimiento Reducida",
     "Settings": "Opciones",
     "StaticSize": "Tamaño Estático",
-    "DisableLightLowLightVision": "Desactivar Visión en la Penumbra para la Fuente de Luz",
     "Command": "Comando",
-    "NotImplemented": "Sin Implementar",
-    "StepsRequired": "Pasos Requeridos",
-    "RemoveInfo": "Quitar Info",
     "CustomRollDesc": "Esta tirada usa una fórmula personalizada",
     "Hidden": "Oculto",
     "Bright": "Claro",
     "Dim": "Tenue",
     "Migration": {
       "Start": "Aplicando Migración del Sistema PF1 para la versión {version}. Por favor, espere.",
-      "Ongoing": "Migración en marcha. Por favor espere a que finalice.",
       "End": "¡La Migración del Sistema de PF1 a la versión {version} a sido un éxito!",
       "InProgress": "Migración del sistema PF1 en proceso. Por favor, espere a que termine.",
       "Dialog": {
@@ -920,19 +739,10 @@
       },
       "DamageResistanceSelector": {
         "DRTitle": "Selección de reducción de daños",
-        "CombinationAnd": "y",
-        "CombinationFormattedOr": "{type1} o {type2}",
-        "CombinationFormattedAnd": "{type1} y {type2}",
-        "CombinationOr": "o",
         "DamageAmount": "Suma",
         "Bypassed": "anulado por",
         "Resisted": "Contra",
-        "CombinationType": "Operador",
         "ERTitle": "Selección de resistencia de energía",
-        "ResistancePlaceholder": "Introducir entrada de resistencia",
-        "ResistanceHint": "Tipos de daño individuales que no se ven afectados por esta reducción",
-        "NoResistanceEntries": "Sin entradas de resistencia.",
-        "ResistanceCustom": "Tipo personalizado",
         "NoTypes": "Sin tipos",
         "TypePlaceholder": "Introducir un tipo",
         "DRHint": "Tipos de daño individuales que no se ven afectados por esta reducción",
@@ -980,8 +790,6 @@
         },
         "Help": {
           "Link": "Información sobre Cambios",
-          "Deterministic": "Determinista",
-          "DeterministicHint": "El objetivo especificado no soporta valores aleatorios, como dados.",
           "Roll": {
             "Label": "Tirada",
             "Hint": "Permite elementos aleatorios, como las tiradas dados."
@@ -995,38 +803,7 @@
             "Hint": "Sólo admite términos numéricos, sin variables ni tiradas de dados."
           }
         },
-        "AsType": "Como",
-        "CopyId": "Copiar el ID del Cambio"
-      },
-      "Integration": {
-        "Title": "Integración con módulos",
-        "Label": "Configurar integración con otros módulos",
-        "Hint": "Modifica los módulos para los que el sistema añade funciones especiales.",
-        "Modules": {
-          "dice-so-nice": {
-            "Label": "Dice So Nice",
-            "Info": "Añade llamadas personalizadas para activar las tiradas de DSN donde la detección del módulo falla y agrupa las tiradas por contexto."
-          },
-          "drag-ruler": {
-            "Label": "Drag Ruler",
-            "Info": "Añade un proveedor de velocidad para el módulo Drag Ruler."
-          },
-          "enhanced-terrain-layer": {
-            "Label": "Enhanced Terrain Layer",
-            "Info": "Mejora el soporte de integración con <em>Drag Ruler</em>."
-          }
-        }
-      },
-      "Performance": {
-        "Title": "Configuración de rendimiento",
-        "Button": "Ajustes de rendimiento",
-        "Hint": "Ajusta la configuración de impacto en el rendimiento.",
-        "Options": {
-          "reachLimit": {
-            "Label": "Límite del resaltado del alcance",
-            "Hint": "Alcance máximo en cuadrículas en las que se dibuja el resaltado de alcance. Por defecto es 60 (300 pies). El primer incremento se muestra completamente independientemente de este ajuste. Los valores inferiores a 10 desactivan completamente el resaltado de alcance."
-          }
-        }
+        "AsType": "Como"
       },
       "GetNumber": {
         "Title": "Introducir número",
@@ -1062,8 +839,6 @@
         "Title": "Registro de cambios",
         "DontShowAgain": "No enseñar el registro de cambios tras actualizar el sistema",
         "OpenInBrowser": "Abrir en el navegador",
-        "Latest": "Últimos cambios",
-        "Major": "Mayor",
         "Legacy": "Heredado (Legacy)",
         "Version": "Versión {version}",
         "Progress": "Descarga y análisis del registro de cambios; {received} de {total} kB",
@@ -1079,8 +854,7 @@
           },
           "Title": "Configuración de rendimiento",
           "Button": "Ajustes de rendimiento",
-          "Hint": "Ajusta la configuración de impacto en el rendimiento.",
-          "Reset": "Restablecer la configuración de rendimiento a los valores por defecto."
+          "Hint": "Ajusta la configuración de impacto en el rendimiento."
         },
         "Health": {
           "Hint": "Configurar cálculos de salud para actores.",
@@ -1095,9 +869,7 @@
             "racial": "Racial",
             "base": "Base"
           },
-          "Reset": "Restablecer la configuración de salud a los valores por defecto. Guardar para confirmar.",
           "CanMaximize": "Se puede maximizar",
-          "AutoConfig": "Configuración de Salud automatizada",
           "WoundsAndVigor": {
             "Label": "Heridas y vigor",
             "Hint": "Utiliza las reglas opcionales de Heridas y Vigor para este tipo de actor."
@@ -1146,22 +918,16 @@
           "Name": "Configuración de Experiencia",
           "Label": "Configurar Experiencia",
           "Hint": "Configurar aspectos sobre subida de nivel.",
-          "Reset": "Restablecer la configuración de la experiencia a los valores por defecto.",
           "Disable": "Desactivar el seguimiento de experiencia",
           "DisableHint": "Desactiva el Seguimiento de Experiencia del sistema, así como barras de experiencia, detectores de subida de nivel, categorías de avance de personaje, etc.",
           "Distributor": "Abrir el distribuidor de experiencia",
           "DistributorHint": "Abre el distribuidor de PX al final del combate a menos que se mantenga presionada la tecla de Shift cuando se confirme la eliminación del combate."
         },
         "Integration": {
-          "Reset": "Restablecer la configuración de integración a los valores por defecto.",
           "Modules": {
             "dice-so-nice": {
               "Label": "Dice So Nice",
               "Info": "Activa DSN donde el sistema ofusca los datos de las tiradas y las agrupa por contexto."
-            },
-            "drag-ruler": {
-              "Label": "Drag Ruler",
-              "Info": "Añade un proveedor de velocidad para el módulo Drag Ruler."
             },
             "babele": {
               "Label": "Babele",
@@ -1172,15 +938,12 @@
           "Label": "Configurar integración",
           "Hint": "Modifica los módulos para los que el sistema añade funciones especiales."
         },
-        "Player": "Jugador",
-        "World": "Mundo",
         "Sources": {
           "Title": "Configuración de fuentes",
           "Button": "Configurar fuentes",
           "Hint": "Configura el filtrado de fuentes por defecto para el CompendiumBrowser.",
           "Reset": "Guardar los cambios y confirmar la restauración.",
           "ToggleAll": "Alternar todo",
-          "ToggleHint": "Sin filtros por defecto, todas las fuentes están permitidas por defecto.",
           "NoMatches": "La búsqueda no encontró resultados.",
           "DefaultHint": "Sin filtros definidos, todas las fuentes están permitidas."
         },
@@ -1343,8 +1106,6 @@
       }
     },
     "Info": {
-      "AddClassDialog": "Puedes mantener presionado Shift para saltearte este paso.",
-      "AddClassDialog_Desc": "Presionando Normal se abrirá un corto asistente, mientras que Raw agregará la clase sin ningún cambio.",
       "NotFunctioning": "El sistema (actualmente) no utiliza esta función"
     },
     "Help": {
@@ -1358,18 +1119,10 @@
       "NPC": "Personaje no jugador (PNJ)",
       "NPCLite": "PNJ Lite",
       "NPCLoot": "Botín",
-      "Item": "Objeto genérico",
-      "Container": "Contenedor",
       "Haunt": "Aparición",
       "Trap": "Trampa",
       "Vehicle": "Vehiculo",
       "TextPage": "Página de texto (PF1)"
-    },
-    "Disposition": {
-      "None": "Ninguno",
-      "Hostile": "Hostil",
-      "Non-Friendly": "No amistoso",
-      "All": "Todo"
     },
     "Troubleshooter": {
       "Actions": {
@@ -1405,28 +1158,11 @@
     "KEYBINDINGS": {
       "SkipConfirmPrompt": {
         "Name": "Omitir mensaje de confirmación"
-      },
-      "HideTokenTooltip": {
-        "Hint": "Ocultar Tooltip del token mientras se mantiene la tecla",
-        "Name": "Esconder Tooltip del Token"
-      },
-      "HideTokenTooltipGMInfo": {
-        "Name": "Mostrar Tooltip del Token como Jugador"
-      },
-      "ForceShowItem": {
-        "Name": "Forzar mostrar Objeto",
-        "Hint": "Si el elemento debe mostrarse en el chat cuando se usa una macro"
-      },
-      "StickyTokenTooltip": {
-        "Name": "Tooltip del Token fijo",
-        "Hint": "Mantiene el Tooltip del Token activo incluso tras mover el ratón fuera del token."
       }
     },
     "TakeX": "Toma {number}",
-    "BaseSetup": "Configuración basica",
     "Unknown": "Desconocido",
     "BonusFormula": "Fórmula de bonus",
-    "AbilityMultiplier": "Multiplicador de Habilidad",
     "TouchAttackShort": "Toque",
     "TouchAttack": "Ataque de toque",
     "Offsets": "Compensaciones",
@@ -1459,13 +1195,11 @@
       }
     },
     "Identifier": "Identificador",
-    "InitiativeCheck": "{name}: Chequeo de iniciativa",
     "Reset": "Rearme",
     "Override": "Anular",
     "Preparation": "Preparación",
     "CastsPerDayUsedFormula": "Fórmula de conjuros diarios",
     "DCOffsetFormula": "Fórmula de compensación CD",
-    "UsesAmmo": "Usa munución",
     "BaseTypes": {
       "Label": "Tipos de equipamiento base",
       "Description": "<p>Para las características que funcionan en un tipo específico, como la Soltura con un arma o la competencia específica con un arma (como la competencia con armas exóticas), o cuando el nombre del artículo se desvía de su base.<p>Por ejemplo, la Espada del destino tiene el tipo base de Daga."
@@ -1498,16 +1232,12 @@
         "Arcane": "Arcano"
       },
       "Progression": {
-        "HighHint": "Los niveles de hechizo suben a 9.",
         "Label": "Progresión",
-        "MediumHint": "Los niveles de hechizo suben a 6.",
-        "LowHint": "Los niveles de hechizo suben a 4.",
         "Hint": "Alto va hasta nivel 9.<br>Intermedio va hasta nivel 6.<br>Bajo va hasta nivel 4."
       },
       "EmbeddedNote": "El lanzamiento de conjuros se configura en la pestaña Conjuros cuando ya se ha añadido la clase a un personaje. Esto solo cubre la configuración inicial cuando se añade la clase a un personaje."
     },
     "CompendiumBrowser": {
-      "HiddenPack": "Pack oculto en navegadores de compendios",
       "HidePack": "Ocultar en navegadores de compendio",
       "ShowPack": "Mostrar en navegadores de compendio",
       "ClearFilters": "Restaurar filtros",
@@ -1526,10 +1256,6 @@
         "relevance": "Relevancia"
       },
       "IncludeWorld": "Incluir contenido del mundo",
-      "DisplayStyle": {
-        "grid": "Vista de cuadrícula",
-        "list": "Vista de lista"
-      },
       "Total": "{count} entradas en total",
       "Results": "{count} entradas filtradas",
       "ViewMode": {
@@ -1571,8 +1297,6 @@
       "religion": "Religión",
       "drawback": "Desventaja"
     },
-    "RollMeleeMacroName": "{actor}: Tira ataque cuerpo a cuerpo",
-    "RollRangedMacroName": "{actor}:Tira ataque a distancia",
     "DamageTypeCategory": {
       "misc": "Miscelánea",
       "physical": "Física",
@@ -1580,7 +1304,6 @@
     },
     "Any": "Cualquiera",
     "Subtype": "Subtipo",
-    "SpellBookTertiary": "Terciario",
     "Undefined": "Indefinido",
     "Psychic": "Psiquico",
     "AbundantDesc": "Nunca elimines esta munición cuando la usas.",
@@ -1590,18 +1313,11 @@
       "Hint": "El objeto cambia de tamaño para adaptarse al tamaño de la criatura."
     },
     "Tiebreaker": "Desempate",
-    "SpellBookPrimary": "Primario",
-    "RollInitiativeMacroName": "{actor}: Tira iniciativa",
     "Abundant": "Abundante",
     "Copy": "Copiar",
-    "RollSaveMacroName": "{actor}: Tira {type} Salvación",
-    "RollAbilityMacroName": "{actor}: Tira {ability}",
-    "NewItem": "Nuevo {type}",
     "Descriptor": "Descriptor",
     "DescriptorPlural": "Descriptores",
     "Precision": "Precisión",
-    "SpellBookSecondary": "Secundario",
-    "SpellBookSpelllike": "Aptitudes sortílegas",
     "Haunt": {
       "Notice": "Advertir",
       "Weakness": "Debilidad",
@@ -1626,11 +1342,6 @@
       }
     },
     "Trap": {
-      "Type": "Tipo",
-      "DisableDeviceDC": "CD de Inutilizar mecanismo",
-      "EffectsDetails": "Efectos",
-      "Trigger": "Disparador",
-      "PerceptionDC": "CD Percepción",
       "Tooltips": {
         "Reset": {
           "Period": "Periodo de rearme",
@@ -1711,7 +1422,6 @@
       "CurrentSpeed": "Velocidad actual",
       "SelectDriver": "Seleccione un conductor",
       "DriverSkill": "Habilidad del conductor",
-      "DriverSkillBonus": "Bonificador por habilidad del conductor",
       "Passengers": "Pasajeros",
       "ACStoppedMotion": "Parado",
       "CMDStoppedMotion": "DMC (Parado)",
@@ -1760,12 +1470,9 @@
       "critical": "Crítico"
     },
     "ModifierOnly": "Solo en el modificador",
-    "ModifierOnlyShort": "Solo mod.",
     "CheckOnly": "Solo en la prueba",
     "QuantityAdd": "Incrementar la cantidad<br/><br/>Click: 1<br/>Shift + Click: 5<br/>Ctrl + Click: 10",
     "QuantitySub": "Reducir la cantidad<br/><br/>Click: -1<br/>Shift + Click: -5<br/>Ctrl + Click: -10",
-    "LinkTypeSupplements": "Suplementos",
-    "LinkHelpSupplements": "Los objetos suplementarios son añadidos junto con este cuando se añade al Actor.",
     "WeaponGroup": {
       "axes": "Hachas",
       "bladesHeavy": "Espadas, pesadas",
@@ -1906,15 +1613,12 @@
     "Containers": {
       "Contents": {
         "Label": "Contenido",
-        "Weight": "Peso",
         "Value": "Valor del contenido",
-        "SellValue": "Valor de venta del contenido",
         "Take": "Sacar del contenedor"
       },
       "TotalValue": "Valor total: {currencies}",
       "SellValue": "Valor de venta: {currencies}"
     },
-    "SplitValue": "{gp} PO, {sp} PP, {cp} PC",
     "TotalItemValue": "Valor total de los objetos: {currencies}",
     "Subtypes": {
       "Item": {
@@ -1966,10 +1670,6 @@
           "gear": {
             "one": "Equipo",
             "many": "Equipo"
-          },
-          "ammo": {
-            "Single": "Munición",
-            "Plural": "Municiones"
           },
           "tradeGoods": {
             "one": "Mercancía",
@@ -2184,16 +1884,6 @@
         }
       }
     },
-    "AmmoType": {
-      "arrow": "Flecha",
-      "bolt": "Virote",
-      "repeatingBolt": "Virote de repetición",
-      "slingBullet": "Bala (honda)",
-      "gunBullet": "Bala (arma de fuego)",
-      "dragoonBullet": "Bala (arma de fuego de dragón)",
-      "dart": "Dardo",
-      "siege": "Asedio"
-    },
     "Sense": {
       "blindsense": "Sentido ciego",
       "blindsight": "Vista ciega",
@@ -2324,7 +2014,6 @@
     "Cybertech": {
       "Implantation": "Implantación",
       "Install": "CD de instalación",
-      "Disabled": "Desactivado",
       "Slots": {
         "none": "Sin espacio",
         "arm": "Brazo",
@@ -2432,12 +2121,6 @@
       "9": "9no nivel"
     },
     "FavouredClass": {
-      "Bonuses": {
-        "Label": "Bonificaciones de clase favorita",
-        "hp": "Puntos de golpe",
-        "skill": "Rangos de habilidad",
-        "alt": "Alternativos"
-      },
       "Label": {
         "one": "Bonificación de clase favorita",
         "many": "Bonificaciones de clase favorita"
@@ -2456,15 +2139,6 @@
       }
     },
     "ChangeFlags": {
-      "LoseDexToAC": "Pierde la Des. en la CA",
-      "NoMediumEncumbrance": "No se ve afectado/a por la impendimeta intermedia",
-      "NoHeavyEncumbrance": "No se ve afectado/a por la impendimeta pesada",
-      "MediumArmorFullSpeed": "Velocidad completa con armadura intermedia",
-      "HeavyArmorFullSpeed": "Velocidad completa con armadura pesada",
-      "SeeInvisibility": "Ver lo invisible",
-      "LowLightVision": "Visión en la penumbra",
-      "ImmuneToMoraleEffects": "Inmune a los efectos de moral",
-      "SeeInDarkness": "Ver en la oscuridad",
       "noAblScore.str": "Sin puntuación de Fuerza",
       "noAblScore.dex": "Sin puntuación de Destreza",
       "noAblScore.con": "Sin puntuación de Constitución",
@@ -2492,27 +2166,17 @@
       "immuneToMorale": "Inmune a los efectos de moral"
     },
     "Error": {
-      "GenericPermission": "No estás autorizado/a para realizar esta acción",
       "NoActorPermission": "No estás autorizado/a para controlar este actor",
       "NoActorPermissionAlt": "No estás autorizado/a para controlar el actor '{name}'",
       "NoItemPermission": "No estás autorizado/a para modificar este objeto.",
-      "NoFormula": "¡{name} no tiene fórmula!",
       "TooManyConditionSources": "Demasiadas fuentes del estado a editar.",
       "ItemNoOwner": "Este objeto no tiene propietario",
       "SpellbookExists": "El libro de conjuro \"{book}\" ya existe",
-      "NoFreeSpellbooks": "No hay libros de conjuros libres",
       "NoGiftTargets": "No hay objetivos válidos a los que dar algo.",
-      "ItemFormula": "Hay un error en la fórmula del objeto \"{item}\" en el actor \"{actor}\"",
-      "ActionFormula": "Hay un error en la fórmula del la acción \"{action}\" del objeto \"{item}\" en el actor \"{actor}\"",
-      "NoCharges": "No quedan cargas en {name}",
       "InsufficientCharges": "No quedan suficientes cargas en {name}",
       "InsufficientPreparation": "{name} no ha sido preparado o no se conoce.",
       "NoQuantity": "No te queda más de ese objeto",
-      "NoSpellsLeft": "No te quedan más conjuros de ese tipo",
-      "ActorNotFound": "No se ha encontrado al Actor con ID {id}",
       "CantIdentify": "No estás autorizado/a para identificar objetos",
-      "NoApplicableActorFoundForAction": "No se encontro un actor apropiado para la acción '{name}'",
-      "CouldNotFindActorByName": "No se encontro un actor con el nombre '{name}'",
       "FeatDisabled": "Esta dote/rasgo está desactivada",
       "NoMacroID": "No se ha encontrado el marco con ID '{id}'",
       "EmptySkillTag": "La etiqueta de habilidad no puede estar vacía",
@@ -2533,12 +2197,9 @@
       "DuplicateDFlag": "Etiqueta de diccionario conflictiva \"{key}\" en el objeto \"{item}\" (con el identificador \"{tag}\") en el actor \"{actor}\"",
       "DuplicateTag": "Se encontró una etiqueta de elemento duplicada \"{tag}\" en el elemento \"{item}\" en el actor \"{actor}\".",
       "NoDiceAllowedInFormula": "No se permiten tiradas de dados en la fórmula '{formula}' para {context}",
-      "InsufficientAmmunition": "No tienes suficiente munición del tipo {type}",
-      "MissingAmmunition": "Faltan municiones relacionadas con el ataque.",
       "ConditionalRoll": "La tirada de la fórmula condicional № {number} del condicional {name} causó un error",
       "NoItemOnActor": "El Personaje {actor} no posee el objeto {item}",
       "NoActionInItem": "El item \"{item}\" no posee la acción \"{action}\"",
-      "InvalidUUID": "UUID Invalido \"{uuid}\"",
       "CannotCreateChargeLink": "No se pudo hacer que {target} heredara las Cargas de {source} porque {target} ya está compartiendo sus cargas.",
       "CannotCreateChargeLink2": "No se pudo hacer que {target} heredara Cargas de {source} porque {source} ya está heredando de {deeptarget}",
       "NoCombatantFound": "No se encontró un combatiente",
@@ -2549,7 +2210,6 @@
       "NoActorSelected": "No hay actor(es) seleccionado(s) para la acción.",
       "LinkOnlyUnowned": "No se pueden vincular artículos propios.",
       "LinkOwnerMismatch": "No se puede vincular un artículo con un dueño diferente.",
-      "LinkOnlyCompendium": "No se pueden vincular objetos fuera de los compendios.",
       "NoMultiLink": "No se puede vincular el mismo artículo varias veces.",
       "FormulaMustBeSimple": "La fórmula debe ser simple (sin variables, tiradas de dados u otros elementos no matemáticos).",
       "NoConditionalTargetOptions": "No hay opciones de objetivo condicional disponibles.",
@@ -2559,9 +2219,6 @@
       "CannotSelfLink": "No puedes enlazar un elemento a sí mismo.",
       "InvalidFormula": "Fórmula inválida"
     },
-    "Footnotes": "Notas a pie de página",
-    "FootnotesHint": "Notas que solo se reflejan en la parte inferior de los mensajes del chat.",
-    "EffectNotesHint": "Notas que se reflejan en cada instacia, por ejemplo: en cada ataque individual hablando de los efectos de este.",
     "SkillJournalHint": "Arrastra y suelta los diarios o las páginas del diario aquí para enlazarlos.",
     "Language": {
       "aboleth": "Aboleth",
@@ -2722,67 +2379,6 @@
       "NormalOverride": "Sobreescritura del material",
       "AddonOverride": "Sobreescritura del añadido",
       "Types": {
-        "Abysium": "Abysium",
-        "Adamantine": "Adamantita",
-        "AlchemicalSilver": "Plata alquímica",
-        "AngelSkin": "Piel de ángel",
-        "Aszite": "Aszite",
-        "Blackwood": "Madera negra",
-        "BloodCrystal": "Cristal de sangre",
-        "BuletteArmor": "Armadura de bulette",
-        "Caphorite": "Caphorite",
-        "Cloth": "Tela",
-        "ColdIron": "Hierro frío",
-        "Cryptstone": "Piedra de cripta",
-        "DarkleafCloth": "Tela de hojaoscura",
-        "Darkwood": "Madera oscura",
-        "Dragonhide": "Piel de dragón",
-        "Druchite": "Druchite",
-        "EelHide": "Piel de anguila",
-        "ElysianBronze": "Bronce eliseo",
-        "FireForgedSteel": "Acero forjado al fuego",
-        "FrostForgedSteel": "Acero forjado en escarcha",
-        "Glaucite": "Glaucita",
-        "Greenwood": "Madera verde",
-        "GriffonMane": "Melena de grifo",
-        "HeatstonePlating": "Chapado de piedra de calor",
-        "Horacalcum": "Horacalcum",
-        "Inubrix": "Inubrix",
-        "IrespanBasalt": "Basalto Irespan",
-        "Lazurite": "Lazurite",
-        "Leather": "Cuero",
-        "LiquidGlass": "Cristal líquido",
-        "LivingSteel": "Acero vivo",
-        "Mithral": "Mithril",
-        "NexvaranSteel": "Acero nexvarano",
-        "Noqual": "Noqual",
-        "Paueliel": "Paueliel",
-        "PyreSteel": "Acero de pira",
-        "Siccatite": "Siccatite",
-        "Silversheen": "Plata luminosa",
-        "SingingSteel": "Acero cantor",
-        "SpireSteel": "Acero de Spire",
-        "Steel": "Acero",
-        "Sunsilk": "Seda solar",
-        "Sunsilver": "Plata solar",
-        "Throneglass": "Crital de trono",
-        "Viridium": "Viridio",
-        "Voidglass": "Cristal del Vacío",
-        "Whipwood": "Látigo de madera",
-        "Wyroot": "Wyroot",
-        "Bone": "Hueso",
-        "Bronze": "Bronce",
-        "Glass": "Cristal",
-        "Gold": "Oro",
-        "Obsidian": "Obsidiana",
-        "Stone": "Piedra",
-        "Wood": "Madera",
-        "Magic": "Mágica",
-        "Epic": "Épica",
-        "Silver": "Plata",
-        "NexavarianSteel": "Acero nexavariano",
-        "BlightQuartz": "Cuarzo marchito",
-        "NexavaranSteel": "Acero nexavarano",
         "abysium": "Abysium",
         "blackwood": "Maderanegra",
         "dragonhide": "Piel de dragón",
@@ -2976,7 +2572,6 @@
       "Toggle": "Activar {value}",
       "Browse": "Buscar {value}",
       "AsSpeaker": "Actuar como el hablante",
-      "Roll": "Tirar",
       "Error": "Error",
       "Condition": {
         "Duration": "Duración: {period} {unit}"
@@ -2990,8 +2585,6 @@
         "NoActors": "No se han encontrado actores válidos."
       },
       "Health": {
-        "Heal": "Sanar {value} {NL}",
-        "Damage": "Daño {value} {NL}",
         "NL": "NL",
         "Format": "{value} {mod}",
         "Wounds": "(Heridas)"
@@ -3016,35 +2609,9 @@
       }
     },
     "SETTINGS": {
-      "DiagonalRule": {
-        "Label": "Regla de movimiento diagonal",
-        "Hint": "Configura qué regla de movimiento diagona debería ser usada en este sistema.",
-        "Options": {
-          "Core": "5/10/5",
-          "Simple": "5/5/5"
-        }
-      },
       "InitTiebreaker": {
         "Label": "Desempate de iniciativa",
         "Hint": "Añade la iniciativa total dividida por 100 para desempatar la Iniciativa."
-      },
-      "Experience": {
-        "Track": {
-          "Label": "Seguimiento de Experiencia",
-          "Hint": "La velocidad a la que los personajes suben de nivel",
-          "Options": {
-            "Slow": "Lento",
-            "Medium": "Medio",
-            "Fast": "Rápido",
-            "Custom": "Personalizado"
-          },
-          "CustomPlaceholder": "ej: '@level * 1000'",
-          "CustomUsage": "La fórmula de experiencia personalizada es acumulativa. Esto significa que, por ejemplo, para imitar la experiencia al estilo de PF2, simplemente tendrías que introducir <code>1000</code>, ya que cada nivel requiere 1000 de experiencia exactamente, mientras que establecerlo en <code>@nivel * 1000</code> significaría que cada nivel requiere mil más que el anterior. Utiliza los datos de la tirada normal del personaje añadiendo <code>@nivel</code> para el nivel actual."
-        },
-        "Disable": "Desactivar el seguimiento de experiencia",
-        "DisableHint": "Desactiva el Seguimiento de Experiencia del sistema, así como barras de experiencia, detectores de subida de nivel, categorías de avance de personaje, etc.",
-        "Distributor": "Distribuidor de experiencia",
-        "DistributorHint": "Abre el distribuidor de PX al final del combate a menos que se mantenga presionada la tecla de Shift cuando se confirme la eliminación del combate."
       },
       "Vision": {
         "Sharing": "Visión compartida",
@@ -3080,8 +2647,6 @@
       "CybertechHint": "Habilita funciones de cibertecnología incluso sin cibertecnología instalada, como la visualización de la capacidad de implantación.",
       "CriticalConfirm": "Tiradas de confirmación de crítico",
       "CriticalConfirmHint": "Si se desactiva, las tiradas de confirmación de críticos se sustituyen por la visualización de la CD de la Defensa, para Armadura como regla opcional de RD.",
-      "SkipActionDialogsN": "Saltar ventanas de Acción",
-      "SkipActionDialogsH": "Salta la ventana de acción (como las de Ataques y Salvaciones) a menos que uses Shift + Click",
       "MeasureOnQuickUse": "Medir plantilla en uso rápido",
       "MeasureOnQuickUseHint": "Activa la colocación de plantillas de medidas cuando se omite el diálogo de acción.",
       "Sheet": {
@@ -3115,97 +2680,6 @@
         "AutoCollapseCompacted": "Mantener cabecera",
         "AutoCollapseCollapsed": "Contraer todo"
       },
-      "TokenTooltip": {
-        "Label": "Tooltip del Token",
-        "Name": "Configuración de Tooltips del Token",
-        "Hint": "Cambiar opciones de tooltip",
-        "ResetInfo": "Reiniciar la configuración de los tooltips.",
-        "UpdateInfo": "Configuración de los tooltips actualizada.",
-        "Anchor": "Ancho del tooltip",
-        "Offset": "Alto del tooltip",
-        "MaxPortraitSize": "Tamaño máximo del retrato",
-        "Disable": "Desactivar tooltips",
-        "HideWithoutKey": "Ocultar a menos que se presione {key}",
-        "World": {
-          "Name": "Configuración global del Tooltip del Token",
-          "Label": "Configuración global",
-          "Hint": "Cambia la configuración de Tooltip para todos los usuarios"
-        },
-        "Hide": {
-          "Portraits": "Ocultar retratos",
-          "Held": "Ocultar objetos",
-          "HeldHint": "Ocultar objetos poseídos de todos los jugadores",
-          "Armor": "Ocultar armadura",
-          "ArmorHint": "Ocultar armadura de todos los jugadores",
-          "Buffs": "Ocultar potenc. (buffs)",
-          "BuffsHint": "Ocultar potenc. (buffs) de todos los jugadores",
-          "Conditions": "Ocultar estados",
-          "ConditionsHint": "Ocultar estados de todos los jugadores",
-          "Clothing": "Ocultar vestimenta",
-          "ClothingHint": "Ocultar vestimenta de todos los jugadores",
-          "ActorName": {
-            "ByDisposition": "Ocultar nombre del actor por disposición",
-            "ByDispositionHint": "Ocultar nombre del actor cuando la disposición del token es peor a la configurada.",
-            "MinimumPermission": "Permiso mínimo para nombres",
-            "MinimumPermissionHint": "Permiso minimo para ver el nombre real de los token.",
-            "Replacement": "Sustitución del nombre en oculto"
-          }
-        }
-      },
-      "Health": {
-        "Title": "Configuración de Salud",
-        "Button": "Configurar Salud",
-        "Hint": "Configurar cálculos de salud para personajes.",
-        "TabBase": "Base",
-        "TabVariant": "Reglas Alternativas",
-        "Instructions": "Configura los parámetros para el cálculo de salud para varios tipos de personaje. Como referencia, la Sociedad Pathfinder usa la siguiente configuración para sus personajes jugadores: Cálculo automático, escala de 0,5, un dado de golpe maximizado, redondeado hacia arriba, continuidad discreta.",
-        "Compute": "Calcular",
-        "Rate": "Proporción",
-        "CanMaximize": "Se puede maximizar",
-        "CanMaximizeHint": "Cuenta hacia el dado de golpe maximizado.",
-        "MaximizedLimit": "Límite del DG maximizado",
-        "ComputeAuto": "Automático",
-        "ComputeManual": "Manual",
-        "Rounding": "Redondeo de Salud",
-        "RoundingHint": "La Salud debe ser un valor entero. ¿Redondear hacia arriba, al más cercano, o hacia abajo?",
-        "RoundingUp": "Hacia arriba",
-        "RoundingDown": "Hacia abajo",
-        "RoundingNearest": "Al más cercano",
-        "Continuity": "Continuidad de Salud",
-        "ContinuityHint": "La Salud se puede calcular de forma Discreta o Continua. Discreta redondea la salud a cada nivel, otorgándole a las criaturas una cantidad estable de salud con cada DG. Continuamente se redondea luego de que cada fuente del dado de golpe es evaluada, es decir, que las criaturas reciben una cantidad fluctuante de Salud con cada DG.",
-        "Continuous": "Continua",
-        "Discrete": "Discreta",
-        "Class": {
-          "pc": "PJ",
-          "npc": "PNJ",
-          "racial": "Racial"
-        },
-        "WoundsAndVigor": {
-          "PC": "Heridas y Vigor para PJs",
-          "PCHint": "Usar las reglas opcionales de Heridas y Vigor para personajes jugadores.",
-          "NPC": "Heridas y Vigor para PNJs",
-          "NPCHint": "Usar las reglas opcionales de Heridas y Vigor para personajes no jugadores."
-        },
-        "WoundThresholds": {
-          "PC": "Umbrales de Heridas para PJs",
-          "PCHint": "Usar las reglas opcionales de Umbrales de Heridas para personajes jugadores.",
-          "NPC": "Umbrales de Heridas para PNJs",
-          "NPCHint": "Usar las reglas opcionales de Umbrales de Heridas para personajes no jugadores.",
-          "PCOverride": "Permitir anular los Umbrales de Herida para PJs",
-          "PCOverrideHint": "Permite anular, por personaje, el cambio de la regla de umbrales de herida para personajes jugadores en las opciones del personaje.",
-          "NPCOverride": "Permitir anular los Umbrales de Herida para PNJs",
-          "NPCOverrideHint": "Permite anular, por personaje, el cambio de la regla de umbrales de herida para personajes no jugadores en las opciones del personaje.",
-          "VigorConflict": "Los Umbrales de Herida no tienen efecto con la regla opional de Heridas y Vigor también activada.",
-          "Disabled": "Desactivado",
-          "Normal": "Normal",
-          "Gritty": "Áspero"
-        }
-      },
-      "DragRulerWalk": "caminar",
-      "DragRulerDash": "esquivar",
-      "DragRulerRun": "correr",
-      "DragRulerUseElevationName": "Use la elevación para determinar el tipo de movimiento",
-      "DragRulerUseElevationHint": "Use la elevación de la ficha sobre el suelo para determinar si una ficha vuela o excava",
       "Units": {
         "System": "Sistema de unidades",
         "SystemHint": "Sistema de unidades que se usará en el mundo",
@@ -3294,8 +2768,6 @@
       "races": "Razas",
       "companion-features": "Rasgos de compañero",
       "ultimate-equipment": "Equipo definitivo",
-      "mythicpaths": "Sendas Míticas",
-      "commonbuffs": "Buffs comunes",
       "spells": "Conjuros",
       "feats": "Dotes",
       "items": "Objetos",
@@ -3304,12 +2776,9 @@
       "technology": "Tecnología",
       "monster-abilities": "Habilidades de los monstruos",
       "monsters": "Monstruos básicos",
-      "racialhd": "DG raciales",
       "class-abilities": "Habilidades de clase",
       "monster-templates": "Plantillas de los monstruos",
-      "sample-macros": "Macros de ejemplo",
       "roll-tables": "Tablas aleatorias",
-      "pf1e-rules": "Reglas de Pathfinder 1e",
       "template-abilities": "Aptitudes de plantilla",
       "macros": "Macros de ejemplo",
       "mythic-paths": "Sendas Míticas",
@@ -3494,8 +2963,7 @@
           "Title": "Opciones",
           "Content": "Aquí podrás configurar qué características usar para cálculos específicos (por ejemplo <em>Carisma</em> en lugar de <em>Constitución</em> para Muertos vivientes) así como los libros de conjuros.<br/><br/>Además podrás hacer uso de la <code>Calculadora de Puntos de Compra</code> en cualquier momento, no sólo en la creación del personaje."
         }
-      },
-      "RestartTutorialWarning": "Algo ha ido mal durante el tutorial. Por favor, reinicie el tour."
+      }
     },
     "ChangePriority": {
       "Early": "Pronto",
@@ -3504,7 +2972,6 @@
     },
     "Driving": "Conduciendo",
     "Subschool": "Subescuela",
-    "SubschoolExample": "ej. convocación, compulsión",
     "Reach": "Alcance",
     "AgeCategory": {
       "Base": "Categoría de edad",
@@ -3615,7 +3082,6 @@
       "Label": "No humanoide",
       "Hint": "Las armaduras y escudos para criaturas no humanoides tienen costes diferentes."
     },
-    "GrantedProtectionsWeaknesses": "Protecciones y debilidades concedidas",
     "AC": {
       "Armor": {
         "Short": "Armadura"
@@ -4200,12 +3666,6 @@
       "ViewHint": "En modo Visualización<br>No tienes suficientes permisos para modo Juego o Edición."
     },
     "Replace": "Reemplazar",
-    "SouceInfo": {
-      "Class": {
-        "Base": "{class} (Base)",
-        "FCB": "{class} (Clase favorita)"
-      }
-    },
     "AbilityScore": {
       "Long": {
         "one": "Puntuación de Característica"
@@ -4312,9 +3772,7 @@
       "knowledge": "Saberes"
     },
     "ScriptCall": {
-      "Name": "Llamadas de Script",
       "NewName": "Nueva Llamada de Script",
-      "Create": "Generar llamada de script incrustado",
       "Category": "Categoría",
       "SelectCategory": "Selecciona categoría",
       "Delete": {
@@ -4934,8 +4392,7 @@
         "BonusHint": "ej: 1d6[Inspiración] + 2[Auxilio divino] + 1"
       },
       "Action": {
-        "Label": "Acción",
-        "Plain": "Plana"
+        "Label": "Acción"
       },
       "Label": "Lanza",
       "Mode": "Modo de Tirada"
@@ -4968,8 +4425,7 @@
       "npc": "Personaje no jugador (PNJ)",
       "haunt": "Aparición",
       "trap": "Trampa",
-      "vehicle": "Vehículo",
-      "basic": "Básico (para módulos)"
+      "vehicle": "Vehículo"
     },
     "Item": {
       "weapon": "Arma",

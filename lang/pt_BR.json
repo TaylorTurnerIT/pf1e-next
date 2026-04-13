@@ -8,7 +8,6 @@
     "Add": "Add",
     "ItemName": "Nome do Item",
     "BuffName": "Nome do Bônus",
-    "SkillName": "Nome da Perícia",
     "Active": "Ativar",
     "Spellbooks": {
       "primary": "Primária",
@@ -60,19 +59,10 @@
       },
       "Short": "Componentes"
     },
-    "SpellBookPlural": "Livros de Magia",
     "FlagsBoolean": "Bandeiras Booleanas",
     "FlagsDictionary": "Bandeiras de Dicionário",
-    "LinkTypeChildren": "Herança",
-    "LinkTypeCharges": "Cargas",
-    "LinkTypeClassAssociations": "Associações de classe",
-    "LinkHelpCharges": "Os itens vinculados herdam e compartilham as responsabilidades do pai do link (este item).",
-    "WeaponHoldTypeNormal": "Normal",
-    "CostGP": "Custo (PO)",
     "ClassType": "Tipo de Classe",
     "Alignment": "Alinhamento",
-    "ChatReqMats": "Materiais Requeridos",
-    "ChatOtherFormula": "Outra Fórmula",
     "Currency": {
       "Label": "Moeda",
       "Full": {
@@ -96,12 +86,7 @@
       },
       "Convert": "Converter Moeda"
     },
-    "BuffTarAC": "CA",
-    "SpellEffect": "Efeito da Magia",
-    "SubSchool": "Subescola",
-    "SubSchoolExample": "ex.: invocação, compulsão",
     "TypePlural": "Tipos",
-    "SpellTypesExample": "ex.: ácido, mal",
     "SpellEffectExample": "ex.: Uma gota de ácido",
     "Area": {
       "Label": "Área",
@@ -114,7 +99,6 @@
     },
     "Melee": "Corpo a corpo",
     "Ranged": "Distância",
-    "DamageRollPlural": "Rolagem de Dano",
     "SavingThrowEffect": "Efeito da Jogada de Salvamento",
     "CustomRollDesc": "Esta jogada usa uma fórmula não padrão",
     "Hidden": "Escondido",
@@ -128,7 +112,6 @@
     "Drink": "Beber",
     "Properties": "Propriedades",
     "Migration": {
-      "Ongoing": "A migração está em andamento. Aguarde até que termine.",
       "End": "Migração do Sistema PF1 para a versão {version} concluída!",
       "Start": "Aplicando a migração do sistema PF1 para a versão {version}. Por favor espere."
     },
@@ -163,12 +146,7 @@
         "DamageAmount": "Quantidade",
         "DRTitle": "Seleção de Redução de Dano",
         "Bypassed": "Ignorado por",
-        "Resisted": "Contra",
-        "CombinationType": "Operador",
-        "CombinationOr": "ou",
-        "CombinationAnd": "e",
-        "CombinationFormattedOr": "{type1} ou {type2}",
-        "CombinationFormattedAnd": "{type1} e {type2}"
+        "Resisted": "Contra"
       },
       "ChangeEditor": {
         "Operator": {
@@ -182,62 +160,26 @@
       }
     },
     "Info": {
-      "AddClassDialog": "Você pode segurar Shift para ignorar esta caixa de diálogo.",
-      "AddClassDialog_Desc": "Pressionar Normal abre um pequeno assistente, enquanto pressionar Regra Escrita adicionará a classe sem nenhuma alteração.",
       "NotFunctioning": "O sistema (atualmente) não usa esse recurso"
     },
     "Help": {
       "Label": "Documentação"
     },
-    "LinkHelpChildren": "Os filhos vinculados são excluídos do ator quando o pai do link (este item) é excluído.",
-    "LinkHelpClassAssociations": "Os itens vinculados à associação de classe são adicionados automaticamente ao ator no nível de classe apropriado. Ao contrário de outros vínculos de itens, eles devem ser vinculados a um compêndio.",
     "ChooseAnAction": "Escolha uma ação",
     "KEYBINDINGS": {
       "SkipConfirmPrompt": {
         "Name": "Ignorar prompt de confirmação"
-      },
-      "HideTokenTooltip": {
-        "Name": "Ocultar dica de ferramenta de token",
-        "Hint": "Ocultar dicas de ferramenta de token enquanto esta tecla é pressionada"
-      },
-      "HideTokenTooltipGMInfo": {
-        "Name": "Mostrar dica de ferramenta de token como Jogador"
-      },
-      "ForceShowItem": {
-        "Name": "Forçar Mostrar Item",
-        "Hint": "Se o item deve ser mostrado para o bate-papo ao usar uma macro para ele"
-      },
-      "StickyTokenTooltip": {
-        "Name": "Dica de Ferramenta do Token Fixa",
-        "Hint": "Manter a dica de ferramenta do token aberta mesmo após retirar o cursor do token."
       }
     },
-    "OptionalAndVariantRules": "Regras Opcionais e Variantes",
-    "WoundThresholdOverride": "Substituição do Limite de Ferimento",
-    "ExperienceConfigName": "Configuração da experiência",
-    "ExperienceConfigLabel": "Configurar experiência",
-    "ExperienceConfigHint": "Configurar aspectos sobre subir de nível.",
-    "AccessibilityConfigName": "Configuração de Acessibilidade",
-    "AccessibilityConfigLabel": "Acessibilidade",
-    "AccessibilityConfigHint": "Alterar configurações de acessibilidade",
     "Sheet": {
       "PC": "Personagem Jogador (PJ)",
       "NPC": "Personagem do Mestre (PdM)",
       "NPCLite": "PdM Leve",
       "NPCLoot": "Espólios",
-      "Item": "Item Genérico",
-      "Container": "Recipiente",
       "Haunt": "Assombração",
       "Trap": "Armadilha",
       "Vehicle": "Veículo",
       "TextPage": "Página de texto (PF1)"
-    },
-    "OnMouse": "No mouse",
-    "Disposition": {
-      "None": "Nenhum",
-      "Hostile": "Hostil",
-      "Non-Friendly": "Não Amigável",
-      "All": "Todos"
     },
     "LevelUp": {
       "Health": {
@@ -264,23 +206,6 @@
         }
       },
       "FC": {
-        "HP": {
-          "Desc": "Você ganhará um único ponto de vida como seu bônus de classe favorito para este nível.",
-          "Label": "Ponto de Vida"
-        },
-        "Alt": {
-          "Desc": "Você ganhará algo específico para sua combinação de classe e raça como seu bônus de classe favorito para este nível.",
-          "Label": "Alternativo"
-        },
-        "Label": "Bônus de Classe Favorita",
-        "Skill": {
-          "Desc": "Você ganhará uma única graduação de perícia para gastar livremente como seu bônus de classe favorita para este nível.",
-          "Label": "Ponto de Perícia"
-        },
-        "None": {
-          "Desc": "Você não ganha nada porque esta classe não pode ter BCF ou você não escolheu um bônus.",
-          "Label": "Nenhum"
-        },
         "hp": "Você ganha um ponto de vida.",
         "skill": "Você ganha um ponto de habilidade para usar livremente.",
         "alt": "Você ganha algo específico para a sua classe social e combinação de raça.",
@@ -297,9 +222,7 @@
         "NextTier": "Próximo ganho no nível mítico {tier}."
       },
       "Summary": {
-        "Label": "Resumo",
-        "AdventureSkills": "Níveis de perícia de aventura",
-        "BackgroundSkills": "Níveis de perícia de antecedente"
+        "Label": "Resumo"
       },
       "Chat": {
         "Header": "Relatório de Subida de Nível",
@@ -309,9 +232,6 @@
           "Roll": "Vida rolada: {add}",
           "Auto": "Automático: {add}",
           "Static": "Estático: {add}"
-        },
-        "FC": {
-          "Header": "Bônus de Classe Favorita"
         },
         "AbilityScore": {
           "Header": "Aumento de ponto de atributo",
@@ -332,11 +252,6 @@
       "NewFeatures": "Novas Habilidades de Classe"
     },
     "General": "Geral",
-    "ApplyCriticalDamage": "Aplicar Dano Crítico",
-    "ApplyCriticalHealing": "Aplicar Cura Crítica",
-    "ReduceBy": "Reduzir por",
-    "SwapSelected": "Trocar Selecionado",
-    "ClearReduction": "Limpar Redução",
     "TakeX": "Pegue {number}",
     "Flags": "Bandeiras",
     "CasterLevelNotes": "Notas de Nível de Conjurador",
@@ -347,7 +262,6 @@
     "Unknown": "Desconhecido",
     "ElementalSchool": "Escola Elemental",
     "Bloodline": "Linhagem",
-    "ConcentrationCheck": "Teste de Concentração",
     "Concentration": {
       "Label": "Concentração",
       "Notes": "Notas de Concentração",
@@ -355,9 +269,7 @@
     },
     "SpellLevelOffset": "Modificar Nível da Magia",
     "CastsPerDayUsedFormula": "Fórmula de uso da magia por dia",
-    "SpellEffects": "Efeitos da Magia",
     "Slot": "Espaço",
-    "ArmorCheckPenalty": "Penalidade de Teste de Armadura",
     "Modifications": "Modificações",
     "PreparePerDay": "Preparar por dia",
     "CastPerDay": "Gastar por dia",
@@ -366,19 +278,13 @@
     "Requirements": "Requisitos",
     "Formula": "Fórmula",
     "BonusFormula": "Fórmula Bônus",
-    "FormulaResult": "Resultado da Fórmula",
     "ActionType": "Tipo da Ação",
     "AttackRollBonus": "Bônus de Jogada de Ataque",
     "ExtraAttacks": {
       "Label": "Ataques extras"
     },
-    "HPAbility": "Atributo de ponto de vida",
     "Name": "Nome",
     "DamageAbility": "Atributo de Dano",
-    "DamageFormula": "Fórmula de Dano",
-    "BonusDamageFormula": "Fórmula Bônus de Dano",
-    "BonusAttackFormula": "Fórmula Bônus de Ataque",
-    "HealingFormula": "Fórmula de Cura",
     "ActivationCost": "Custo de Ativação",
     "Duration": "Duração",
     "LimitedUses": {
@@ -400,20 +306,11 @@
     "UpdateActor": "Atualizar Ator",
     "UpdateItem": "Atualizar Item",
     "Multiplier": "Multiplicador",
-    "AbilityMultiplier": "Multiplicador de Atributo",
     "CarryLabelKg": "Carregando {kg} kg",
-    "AllSkills": "Todas as Perícias",
-    "Uses": "Usos",
     "SeeText": "Ver texto",
-    "InitiativeBonus": "Bônus de Iniciativa",
-    "PowerAttack": "Ataque Poderoso",
-    "DeadlyAim": "Mira Letal",
     "TouchAttackShort": "Toque",
     "Enabled": "Habilitado",
     "Disabled": "Desabilitado",
-    "Enable": "Habilitar",
-    "Disable": "Desativar",
-    "AttackPenalty": "Penalidade de Ataque",
     "Low": "Baixo",
     "Medium": "Médio",
     "High": "Alto",
@@ -428,19 +325,13 @@
     "Yes": "Sim",
     "No": "Não",
     "Other": "Outro",
-    "AutoDeductCharges": "Deduzir cargas automaticamente",
     "Lbs": "lbs",
     "Kgs": "kg",
     "Category": "Categoria",
-    "ShowInQuickbar": "Mostrar na barra rápida",
-    "Refresh": "Atualizar",
     "Reset": "Reiniciar",
-    "AttackDetails": "Detalhes do Ataque",
     "AttackType": "Tipo de Ataque",
-    "AttackAction": "Ação de Ataque",
     "SingleAttack": "Ataque Único",
     "FullAttack": "Ataque Total",
-    "Cast": "Lançar",
     "Regeneration": "Regeneração",
     "FastHealing": "Cura Rápida",
     "Links": {
@@ -466,13 +357,9 @@
     },
     "Confirm": "Confirmar",
     "Offsets": "Modificar",
-    "UsesAmmo": "Usa Munição",
     "Priority": "Prioridade",
     "Creatures": "Criaturas",
     "Value": "Valor",
-    "TotalItems": "{count} Itens Totais",
-    "FilteredItems": "{count} Itens Filtrados",
-    "QuickInfo": "Informação rápida",
     "QuickActions": "Ações rápidas",
     "SoundEffect": "Efeito sonoro",
     "Classes": "Classes",
@@ -484,21 +371,15 @@
     "Advanced": "Avançado",
     "LeftToPrepare": "Quantidade restante para preparar",
     "SpellsTotalEachDay": "Total de magias por dia",
-    "SpellPointsCurrent": "Pontos de Magia Atuais",
-    "CMBAbility": "Habilidade BMC",
     "Broken": "Quebrado",
     "Custom": "Personalizado",
-    "Recover": "Recuperar",
     "Default": "Padrão",
     "WeaponGroups": "Grupos de armas",
     "GiveItem": "Dar item",
     "SplitItem": "Dividir item",
     "HideFromToken": "Ocultar do token",
     "Normal": "Normal",
-    "Changelog": "Log de alterações",
-    "DontShowAgain": "Não mostrar log de alterações após atualizações do sistema",
     "IdentifyDC": "Identificar CD",
-    "IdentifyDCNumber": "Identificar CD {dc}",
     "MagicItems": "Itens Mágicos",
     "Summary": "Resumo",
     "Combat": "Combate",
@@ -506,7 +387,6 @@
     "Minimum": "Mínimo",
     "Bonus": "Bônus",
     "OpenAssociatedCompendiumEntry": "Abrir entrada de compêndio associada",
-    "OpenCompendium": "Abrir Compêndio",
     "Tier": "Nível",
     "Settings": "Configurações",
     "StaticSize": "Tamanho Estático",
@@ -515,19 +395,11 @@
       "Description": "Prevenir o sistema de controlar a visão, permitindo personalizá-la.",
       "ConfigHint": "Os sentidos controlados pelo sistema são configurados na guia de atributos da ficha do ator."
     },
-    "DisableLightLowLightVision": "Desativar visão na penumbra para fonte de luz",
     "Command": "Comando",
-    "NotImplemented": "Não implementado",
-    "StepsRequired": "Etapas Necessárias",
-    "RemoveInfo": "Remover informações",
-    "AccessibilityFontSize": "Tamanho da fonte",
-    "AccessibilityFontSizeHint": "Altera o tamanho da fonte em certos aspectos do jogo (como em cartões de chat de ataque)",
     "ToggleSkillLock": "Alterne o bloqueio de edição em partes raramente necessárias da lista de perícias.",
     "TouchAttack": "Ataque de Toque",
     "Masterwork": "Obra-prima",
     "ConsumableType": "Tipo de Consumível",
-    "AttackUsage": "Uso de Ataque",
-    "Vision": "Visão",
     "ReducedMovementSpeed": "Velocidade de movimento reduzida",
     "SpellsKnown": "Magias Conhecidas",
     "Spellcasting": {
@@ -539,10 +411,7 @@
         "Psychic": "Psíquica"
       },
       "Progression": {
-        "Label": "Progressão",
-        "HighHint": "Os níveis de magia vão até 9.",
-        "MediumHint": "Os níveis de magia vão até 6.",
-        "LowHint": "Os níveis de magia vão até 4."
+        "Label": "Progressão"
       }
     },
     "AutoSpellClassLevelOffset": {
@@ -556,70 +425,42 @@
     "RedMantisAssassin": "Assassino Louva-a-Deus Vermelho",
     "Psychic": "Psíquico",
     "WeaponSubtype": "Subtipo da Arma",
-    "FavouredClassBonus": {
-      "Label": "Bônus de Classe Favorita",
-      "HP": "Ponto de Vida",
-      "Skill": "Perícia",
-      "Alt": "Alternativo"
-    },
     "LoadingItemsFromIndexes": "Carregando {items} itens de {indexes} índices…",
     "CopyUuidToClipboard": "Copiar IDUU para a área de transferência",
     "WeaponType": "Tipo da Arma",
-    "WeaponTypeSimple": "Simples",
-    "WeaponTypeMartial": "Marcial",
-    "WeaponTypeExotic": "Exótica",
     "TraitType": "Tipo de Traço",
-    "Key_Control": "Ctrl",
     "Undefined": "Indefinido",
     "Any": "Qualquer",
     "FilterBooleanOperatorHint": "Alterne entre exigir que um item corresponda a todos os filtros ou a qualquer um deles.",
-    "BrowseBestiary": "Procurar no Bestiário",
-    "BrowseFeats": "Procurar Recursos",
     "SaveNotes": "Notas de Salvamento",
     "NonApplicable": "N/A",
-    "Action_DisplayDefenses": "Exibir Defesas",
-    "EffectNotes": "Notas de Efeito",
     "SpellResistanceNotes": "Notas de Resistência a Magia",
     "ACNotes": "Notas de CA",
     "CLNotes": "Notas de Nível de Conjurador",
     "SkillTypeAdventure": "Aventura",
     "SkillTypeBackground": "Biografia",
-    "BrowseItems": "Procurar Itens",
-    "BrowseClasses": "Procurar Classes",
-    "BrowseRaces": "Procurar Raças",
-    "BrowseBuffs": "Procurar Buffs",
-    "ACPTooltip": "Penalidades de Armadura",
     "CS": "PdC",
     "CSTooltip": "Perícia de Classe",
     "RT": "RT",
     "RTTooltip": "Requer Treinamento",
     "SkillModTooltip": "Modificador de Perícia",
-    "BrowseSpells": "Procurar Magias",
     "ConRes": "Resistências de condição",
     "DamVuln": "Vulnerabilidades de Danos",
     "ImmunityPlural": "Imunidades",
     "DescriptorPlural": "Descritores",
     "Details": "Detalhes",
-    "Enchantments": "Encantamentos",
     "EnRes": "Resistências de energia",
     "Equipped": "Equipado",
-    "RollSkillMacroName": "{actor}: Joga {skill}",
-    "RollConcentrationMacroName": "{actor}: Teste de Concentração ({book})",
-    "RollBABMacroName": "{actor}: Joga o Bônus Base de Ataque",
     "DamageTypeCategory": {
       "misc": "Diversos",
       "energy": "Energia",
       "physical": "Físico"
     },
-    "SourceInfoSkillRank_ClassFC": "{className} (Classe Favorita)",
     "Iterative": "Iterativo",
-    "FullRoundAttack": "Ataque de rodada completa",
     "Languages": "Línguas",
-    "LevelDrain": "Dreno de Nível",
     "None": "Nenhum",
     "InfoShort": "Informação",
     "Size": "Tamanho",
-    "Resizing": "Redimensionar",
     "Quadruped": "Quadrúpede",
     "Senses": "Sentidos",
     "Special": "Especial",
@@ -636,39 +477,18 @@
     "Height": "Altura",
     "VulnerableTo": "Vulnerável a {vulnerability}",
     "ImmuneTo": "Imune a {immunity}",
-    "AbilityTest": "Teste de Atributo {ability}",
-    "SkillCheck": "Teste de Perícia {skill}",
     "AbundantDesc": "Nunca remova esta munição quando usada.",
-    "Horizontal": "Horizontal",
     "Abundant": "Abundante",
-    "AddClass": "Adicionar Classe",
-    "HideBuffs": "Esconder Buffs",
-    "HideConditions": "Esconder Condições",
-    "Vertical": "Vertical",
-    "HideHeld": "Ocultar itens segurados",
-    "HideArmor": "Esconder Armadura",
-    "AddChange": "Adicionar mudança",
     "AddNote": "Adicionar Nota",
     "AddConditional": "Adicionar Condicional",
     "AddEntry": "Adicionar Entrada",
-    "DisplayDefensesMacroName": "{actor}: Exibir Defesas",
-    "RollCMBMacroName": "{actor}: Joga Bônus em Manobra de Combate",
-    "RollCLMacroName": "{actor}: Joga Nível de Conjurador ({book})",
-    "RollSaveMacroName": "{actor}: Joga Salvamento de {type}",
-    "SourceInfoSkillRank_ClassBase": "{className} (Base)",
-    "HideClothing": "Esconder Roupa",
-    "HideName": "Esconder Nome",
     "All": "Todos",
     "AddEffect": "Adicionar efeito",
     "Attributes": "Atributos",
     "Biography": "Biografia",
     "Buffs": "Buffs",
-    "Change": "Alterar",
-    "ClassAbilities": "Habilidades de Classe",
-    "Conditionals": "Modificadores condicionais",
     "ConImm": "Imunidades de Condição e Efeito",
     "Copy": "Copiar",
-    "DamageRoll": "Jogada de Dano",
     "DamImm": "Imunidade a Danos",
     "DamRed": "Redução de danos",
     "Drain": "Dreno",
@@ -677,41 +497,28 @@
     "Defenses": "Defesas",
     "Description": "Descrição",
     "Descriptor": "Descritor",
-    "NotEquipped": "Não Equipado",
     "Carried": "Carregado",
     "Notes": "Notas",
-    "ItemWeight": "Peso",
     "Base": "Base",
     "Nonlethal": "Não Letal",
     "Precision": "Precisão",
-    "AmountPrepared": "{count} Preparado",
-    "RacialTraitPlural": "Traços Raciais",
     "CastsLeft": "Magias Sobrando",
-    "Raw": "Regra Escrita",
-    "FeatPlural": "Talentos",
     "Untrained": "Não treinado",
     "RangeNote": "Alcance: {distance} {units}",
     "Prepared": "Preparado",
     "InitiallyPrepared": "Inicialmente preparado",
     "Unprepared": "Não preparado",
     "ClassPlural": "Classes",
-    "ClassFeaturePlural": "Habilidades de Classe",
-    "TraitPlural": "Traços",
     "Temporary": "Temporário",
     "Permanent": "Permanente",
     "Item": "Item",
-    "WeaponSize": "Tamanho da arma",
     "WeaponProperties": "Propriedades da arma",
-    "BaseWeaponDamage": "Dano Base da Arma",
-    "BaseWeaponCritical": "Crítico Base da Arma",
-    "SpellPreparationType": "Tipo de preparação de magia",
     "Preparation": "Preparação",
     "SecondaryAttackAbilityMultiplier": "Multiplicador de Habilidades de Ataque Secundário",
     "SecondaryAttackModifier": "Modificador de Ataque Secundário",
     "ProficientAttack": "Proficiente (Ataque)",
     "CompendiumBrowser": {
       "ShowPack": "Mostrar em navegadores de compêndio",
-      "HiddenPack": "Pacote oculto em navegadores de compêndio",
       "HidePack": "Ocultar em navegadores de compêndio",
       "ClearFilters": "Limpar Filtros",
       "ReloadPacks": "Recarregar Pacotes",
@@ -755,19 +562,12 @@
     "Identify": "Identificar",
     "Unidentify": "Não identificado",
     "RollSkill": "Rolar Jogada de Perícia",
-    "InitiativeCheck": "{name}: Jogada de Iniciativa",
-    "BaseSetup": "Configuração Básica",
     "UtilityFunctions": "Funções de Utilidade",
     "Identifier": "Identificador",
     "BaseTypes": {
       "Label": "Tipos Básicos de Equipamentos",
       "Description": "<p>Para características que funcionam em um tipo específico, como Foco em Arma ou proficiência em arma específica (como proficiência em arma exótica), ou quando o nome do item se desvia de sua base.<p>Por exemplo, a Lâmina do Destino tem tipo base Adaga."
     },
-    "RollInitiativeMacroName": "{actor}: Rolar Iniciativa",
-    "RollAbilityMacroName": "{actor}: Rolar {ability}",
-    "RollMeleeMacroName": "{actor}: Rolar Ataque Corpo a Corpo",
-    "RollRangedMacroName": "{actor}: Rolar Ataque à Distância",
-    "NewItem": "Novo {type}",
     "Trigger": "Ativação",
     "Haunt": {
       "Notice": "Perceber",
@@ -775,11 +575,6 @@
       "Destruction": "Destruição"
     },
     "Trap": {
-      "Type": "Tipo",
-      "PerceptionDC": "CD de Percepção",
-      "DisableDeviceDC": "CD de Desativar Dispositivo",
-      "EffectsDetails": "Efeitos",
-      "Trigger": "Ativação",
       "Vision": {
         "TrueSeeing": "Visão Verdadeira"
       }
@@ -826,7 +621,6 @@
     "AddBaseInstance": "Adicionar Instância Base",
     "AddOnCritInstance": "Adicionar Instância em Caso de Crítico",
     "AddNonMultInstance": "Adicionar Instância que Não Multiplica",
-    "ModifierOnlyShort": "Apenas Mod",
     "ActionTypes": {
       "mwak": "Ataque com Arma Corpo-a-corpo",
       "msak": "Ataque Mágico Corpo a Corpo",
@@ -840,8 +634,6 @@
       "twak": "Ataque com Arma de Arremesso",
       "other": "Outro"
     },
-    "LinkTypeSupplements": "Suplementos",
-    "LinkHelpSupplements": "Itens suplementares são adicionados ao lado deste item quando adicionados a um ator.",
     "Subtypes": {
       "Item": {
         "class": {
@@ -889,10 +681,6 @@
           }
         },
         "loot": {
-          "ammo": {
-            "Plural": "Munições",
-            "Single": "Munição"
-          },
           "gear": {
             "one": "Equipamento",
             "many": "Equipamentos"
@@ -1118,10 +906,8 @@
       "TotalValue": "Valor Total: {currencies}",
       "SellValue": "Valor de Venda: {currencies}",
       "Contents": {
-        "Weight": "Peso dos Conteúdos",
         "Value": "Valor dos Conteúdos",
         "Label": "Conteúdos",
-        "SellValue": "Valor de Venda dos Conteúdos",
         "Take": "Retirar do Recipiente"
       }
     },
@@ -1305,7 +1091,6 @@
       "Thrown": "Arremesso",
       "Trip": "Derrubar"
     },
-    "SplitValue": "{gp} po, {sp} pp, {cp} pc",
     "Time": {
       "Format": "{value} {unit}",
       "Period": {
@@ -1381,8 +1166,7 @@
         "legs": "Pernas"
       },
       "Implantation": "Implantação",
-      "Install": "CD Instalação",
-      "Disabled": "Desabilitado"
+      "Install": "CD Instalação"
     },
     "Trait": {
       "cosmic": "Cósmico",
@@ -1402,16 +1186,6 @@
       "drawback": "Desvantagem"
     },
     "QuantityAdd": "Aumentar Quantidade<br><br>Clique: 1<br>Shift + Clique: 5<br>Ctrl + Clique: 10",
-    "AmmoType": {
-      "gunBullet": "Bala (arma de fogo)",
-      "arrow": "Flecha",
-      "bolt": "Seta",
-      "repeatingBolt": "Seta (Repetição)",
-      "slingBullet": "Bala (Estilingue)",
-      "dragoonBullet": "Bala (arma de fogo dragão)",
-      "siege": "Cerco",
-      "dart": "Dardo"
-    },
     "Sense": {
       "blindsense": "Percepção às Cegas",
       "blindsight": "Sentido às Cegas",
@@ -1532,7 +1306,6 @@
         "tower": "Escudos Torre",
         "many": "Proficiências em Armadura"
       },
-      "Granted": "Proficiências Concedidas",
       "Penalty": "Penalidade de Proficiência"
     },
     "SpellSchools": {
@@ -1545,14 +1318,6 @@
       "ill": "Ilusão",
       "nec": "Necromancia",
       "tra": "Transmutação"
-    },
-    "FavouredClass": {
-      "Bonuses": {
-        "Label": "Bônus de Classe Favorecida",
-        "hp": "Pontos de Vida",
-        "skill": "Perícias",
-        "alt": "Alternativo"
-      }
     },
     "ChangeFlags": {
       "noHeavyEncumbrance": "Não afetado por sobrecarga pesada",
@@ -1852,9 +1617,7 @@
       "knowledge": "Conhecimento"
     },
     "ScriptCall": {
-      "Name": "Chamadas de script",
-      "NewName": "Nova chamada de script",
-      "Create": "Criar chamada de script incorporada"
+      "NewName": "Nova chamada de script"
     },
     "ScriptCalls": {
       "use": {
@@ -2444,7 +2207,6 @@
       "npc": "Personagem Não-Jogador (PNJ)",
       "haunt": "Assombração",
       "vehicle": "Veículo",
-      "basic": "Básico (para módulos)",
       "trap": "Armadilha"
     },
     "Item": {
