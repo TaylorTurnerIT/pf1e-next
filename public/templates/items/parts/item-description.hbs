@@ -6,11 +6,11 @@
       <div class="unidentified-description {{#unless @root.system.description.unidentified}}empty{{/unless}}">
         {{#if @root.showBothDescriptions}}
         <h3 class="form-header flexrow">
-          <span>{{localize "PF1.UnidentifiedDescription"}}</span>
+          <span>{{localize "PF1.Unidentified.Description"}}</span>
           <div class="icons"></div>
           <div class="controls">
             {{#if @root.editable}}
-            <a class="html-editor control" data-action="editText" data-path="system.description.unidentified" data-tooltip="PF1.Edit" data-title="PF1.UnidentifiedDescription"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+            <a class="html-editor control" data-action="editText" data-path="system.description.unidentified" data-tooltip="PF1.Edit.Verb" data-title="PF1.Unidentified.Description"><i class="fa-solid fa-edit fa-fw" inert></i></a>
             {{/if}}
           </div>
         </h3>
@@ -26,13 +26,13 @@
       <div class="identified-description {{#unless system.description.identified}}empty{{/unless}}">
         {{#if @root.showBothDescriptions}}
         <h3 class="form-header flexrow">
-          <span>{{localize "PF1.IdentifiedDescription"}}</span>
+          <span>{{localize "PF1.Identified.Description"}}</span>
           <div class="icons">
             {{#if (not @root.isIdentified)}} <i class="header-icon unidentified fa-solid fa-eye-slash" data-tooltip="PF1.Hidden"></i>{{/if}}
           </div>
           <div class="controls">
             {{#if @root.editable}}
-            <a class="html-editor control" data-action="editText" data-path="system.description.value" data-tooltip="PF1.Edit" data-title="PF1.IdentifiedDescription"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+            <a class="html-editor control" data-action="editText" data-path="system.description.value" data-tooltip="PF1.Edit.Verb" data-title="PF1.Identified.Description"><i class="fa-solid fa-edit fa-fw" inert></i></a>
             {{/if}}
           </div>
         </h3>

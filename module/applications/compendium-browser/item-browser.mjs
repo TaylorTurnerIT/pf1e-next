@@ -26,12 +26,12 @@ export class ItemBrowser extends CompendiumBrowser {
     ...super.sortOrders,
     price: {
       property: "system.price",
-      label: "PF1.Price",
+      label: "PF1.Price.Label",
       numeric: true,
     },
     cl: {
       property: "system.cl",
-      label: "PF1.CasterLevel",
+      label: "PF1.CasterLevel.Label",
       numeric: true,
     },
   };
@@ -68,7 +68,7 @@ export class ItemBrowser extends CompendiumBrowser {
       result.details.push({
         id: "price",
         icon: "fa-solid fa-coins",
-        label: "PF1.Price",
+        label: "PF1.Price.Label",
         value: pf1.utils.i18n.numberFormat(result.system.price ?? 0),
         unit,
       });

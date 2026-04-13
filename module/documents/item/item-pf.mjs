@@ -566,7 +566,7 @@ export class ItemPF extends ItemBasePF {
         if (range) {
           const distance = `<span class="value">${range}</span>`;
           const units = `<span class="unit">${context.action.unit}</span>`;
-          context.action.range = game.i18n.format("PF1.RangeFormat", { distance, units });
+          context.action.range = game.i18n.format("PF1.Range.Format", { distance, units });
         }
       }
 
@@ -575,7 +575,7 @@ export class ItemPF extends ItemBasePF {
         if (minRange > 0) {
           const distance = `<span class="value">${minRange}</span>`;
           const units = `<span class="unit">${context.action.unit}</span>`;
-          context.action.rangeMin = game.i18n.format("PF1.RangeMinFormat", { distance, units });
+          context.action.rangeMin = game.i18n.format("PF1.Range.MinFormat", { distance, units });
         }
       }
     }
@@ -1068,7 +1068,7 @@ export class ItemPF extends ItemBasePF {
         } else {
           const msg = game.i18n.format("PF1.Warning.NoDiceAllowedInFormula", {
             formula: maxFormula,
-            context: game.i18n.localize("PF1.ChargePlural"),
+            context: game.i18n.localize("PF1.Charge.many"),
           });
           ui.notifications.warn(msg, { console: false });
           console.warn(msg, this);
@@ -1185,10 +1185,10 @@ export class ItemPF extends ItemBasePF {
 
       const combatProps = [];
       // Add round info
-      combatProps.push({ text: game.i18n.format("PF1.CombatInfo_Round", { round: game.combat.round }) });
+      combatProps.push({ text: game.i18n.format("PF1.Card.Combat.Round", { round: game.combat.round }) });
 
       templateData.properties.push({
-        header: game.i18n.localize("PF1.CombatInfo_Header"),
+        header: game.i18n.localize("PF1.Card.Combat.Header"),
         value: combatProps,
         css: "combat-properties",
       });
@@ -1397,7 +1397,7 @@ export class ItemPF extends ItemBasePF {
       // Enhancement Bonus
       const enhBonus = actionData.enh?.value ?? rollData.item.enh ?? 0;
       if (enhBonus > 0) {
-        generalProps.push({ text: game.i18n.format("PF1.EnhancementInline", { bonus: enhBonus }) });
+        generalProps.push({ text: game.i18n.format("PF1.Enhancement.Inline", { bonus: enhBonus }) });
       }
     }
 
@@ -1414,11 +1414,11 @@ export class ItemPF extends ItemBasePF {
           const max = this.maxCharges;
           // Finite max charges
           if (Number.isFinite(max) && !isSingleUse) {
-            generalProps.push({ text: `${game.i18n.localize("PF1.ChargePlural")}: ${charges}/${max}` });
+            generalProps.push({ text: `${game.i18n.localize("PF1.Charge.many")}: ${charges}/${max}` });
           }
           // Infinite max charges
           else {
-            generalProps.push({ text: `${game.i18n.localize("PF1.ChargePlural")}: ${charges}` });
+            generalProps.push({ text: `${game.i18n.localize("PF1.Charge.many")}: ${charges}` });
           }
         }
       }
@@ -2199,7 +2199,7 @@ export class ItemPF extends ItemBasePF {
     const virtualEnh = action.enhancementBonus ?? (itemData.masterwork ? 1 : 0);
     if (!effectiveChanges.some((i) => i.type === "enh" && i.value > virtualEnh)) {
       if (Number.isFinite(action.enhancementBonus) && action.enhancementBonus !== 0) {
-        describePart(action.enhancementBonus, game.i18n.localize("PF1.EnhancementBonus"), "enh", -300, "enhancement");
+        describePart(action.enhancementBonus, game.i18n.localize("PF1.Enhancement.Bonus"), "enh", -300, "enhancement");
       } else if (itemData.masterwork) {
         describePart(1, game.i18n.localize("PF1.Masterwork"), "enh", -300, "masterwork");
       }
@@ -2223,7 +2223,14 @@ export class ItemPF extends ItemBasePF {
     if (action.naturalAttack.primary !== true && itemData.subType === "natural") {
       const attackBonus = action.naturalAttack?.secondary?.attackBonus || pf1.config.naturalAttacks.secondary.penalty;
       const secondaryModifier = RollPF.safeRollSync(`${attackBonus}`, rollData).total ?? 0;
-      describePart(secondaryModifier, game.i18n.localize("PF1.SecondaryAttack"), "untyped", -400, this.unsetFlag, true);
+      describePart(
+        secondaryModifier,
+        game.i18n.localize("PF1.NaturalAttack.Secondary"),
+        "untyped",
+        -400,
+        this.unsetFlag,
+        true
+      );
     }
 
     // Conditional modifiers

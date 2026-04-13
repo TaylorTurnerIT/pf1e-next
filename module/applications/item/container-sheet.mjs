@@ -537,11 +537,11 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
 
       const confirm = await foundry.applications.api.DialogV2.confirm({
         window: {
-          title: game.i18n.format("PF1.DeleteItemTitle", { name: item.name }),
+          title: game.i18n.format("PF1.Delete.Item.Title", { name: item.name }),
           icon: "fa-solid fa-trash",
         },
         classes: ["pf1", "delete-prompt", "delete-item"],
-        content: `<p>${game.i18n.localize("PF1.DeleteItemConfirmation")}</p>`,
+        content: `<p>${game.i18n.localize("PF1.Delete.Item.Confirm")}</p>`,
         modal: true, // Require dialog to be resolved
       });
 

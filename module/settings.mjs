@@ -284,14 +284,14 @@ export function registerSystemSettings() {
    * Overland speed variant for metric.
    */
   game.settings.register("pf1", "overlandMetricVariant", {
-    name: "PF1.SETTINGS.OverlandVariantN",
-    hint: "PF1.SETTINGS.OverlandVariantL",
+    name: "PF1.SETTINGS.OverlandVariant.Label",
+    hint: "PF1.SETTINGS.OverlandVariant.Hint",
     scope: "world",
     config: true,
     default: "rounded",
     choices: {
-      rounded: "PF1.SETTINGS.OverlandMetricRounded",
-      exact: "PF1.SETTINGS.OverlandMetricExact",
+      rounded: "PF1.SETTINGS.OverlandVariant.metric.rounded",
+      exact: "PF1.SETTINGS.OverlandVariant.metric.exact",
     },
     onChange: (/** @type {boolean} */ value) => {
       pf1.settings.overlandVariant = value;
@@ -348,8 +348,8 @@ export function registerSystemSettings() {
    * Unchained action economy
    */
   game.settings.register("pf1", "unchainedActionEconomy", {
-    name: "PF1.SETTINGS.UnchainedActionEconomyN",
-    hint: "PF1.SETTINGS.UnchainedActionEconomyH",
+    name: "PF1.SETTINGS.RevisedActionEconomy.Name",
+    hint: "PF1.SETTINGS.RevisedActionEconomy.Hint",
     scope: "world",
     config: true,
     default: false,
@@ -627,8 +627,8 @@ export function registerSystemSettings() {
    * Display default token conditions alongside system ones
    */
   game.settings.register("pf1", "coreEffects", {
-    name: "PF1.SETTINGS.CoreEffectsN",
-    hint: "PF1.SETTINGS.CoreEffectsH",
+    name: "PF1.SETTINGS.CoreEffects.Label",
+    hint: "PF1.SETTINGS.CoreEffects.Hint",
     scope: "world",
     config: true,
     default: false,
@@ -640,8 +640,8 @@ export function registerSystemSettings() {
    * Hide token conditions
    */
   game.settings.register("pf1", "hideTokenConditions", {
-    name: "PF1.SETTINGS.HideTokenConditionsN",
-    hint: "PF1.SETTINGS.HideTokenConditionsH",
+    name: "PF1.SETTINGS.HideEffects.Label",
+    hint: "PF1.SETTINGS.HideEffects.Hint",
     scope: "world",
     config: true,
     default: false,

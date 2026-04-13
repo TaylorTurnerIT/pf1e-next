@@ -58,7 +58,7 @@ export class ChatLogPF1 extends CONFIG.ui.chat {
         },
       },
       {
-        name: "PF1.CasterLevelCheck",
+        name: "PF1.CasterLevel.Check",
         id: "pf1-roll-caster-level",
         icon: '<i class="fa-solid fa-wand-magic-sparkles context-icon pf1 caster-level"></i>',
         condition: (html) => isOwnedSpellCard(getMessage(html)),

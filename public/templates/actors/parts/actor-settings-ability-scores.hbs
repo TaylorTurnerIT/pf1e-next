@@ -1,6 +1,6 @@
 {{!-- Ability Score Linking --}}
 <div class="ability-scores">
-  <h2>{{localize "PF1.AbilityScoreLinks"}}</h2>
+  <h2>{{localize "PF1.AbilityScore.Links"}}</h2>
 
   <div class="links">
     {{!-- General --}}
@@ -8,7 +8,7 @@
       <h3>{{localize "PF1.General"}}</h3>
 
       {{!-- Hit Points --}}
-      <label>{{#if @root.useWoundsAndVigor}}{{localize "PF1.Vigor"}}{{else}}{{localize "PF1.HitPoints"}}{{/if}}</label>
+      <label>{{#if @root.useWoundsAndVigor}}{{localize "PF1.Health.Vigor"}}{{else}}{{localize "PF1.Health.HitPoints.Label"}}{{/if}}</label>
       <select name="system.attributes.hpAbility">
         {{selectOptions @root.config.abilities selected=system.attributes.hpAbility blank=(localize "PF1.None")}}
       </select>
@@ -16,7 +16,7 @@
 
     {{!-- Saving Throws --}}
     <div class="saving-throws">
-      <h3>{{localize "PF1.SavingThrowPlural"}}</h3>
+      <h3>{{localize "PF1.SavingThrow.many"}}</h3>
 
       {{#each system.attributes.savingThrows}}
       <label>{{label}}</label>
@@ -31,13 +31,13 @@
       <h3>{{localize "PF1.Combat"}}</h3>
 
       {{!-- Initiative --}}
-      <label>{{localize "PF1.Initiative"}}</label>
+      <label>{{localize "PF1.Initiative.Label"}}</label>
       <select name="system.attributes.init.ability">
         {{selectOptions @root.config.abilities selected=system.attributes.init.ability blank=(localize "PF1.None")}}
       </select>
 
       {{!-- CMB --}}
-      <label>{{localize "PF1.CMB"}}</label>
+      <label>{{localize "PF1.CMB.Label"}}</label>
       <select name="system.attributes.cmbAbility">
         {{selectOptions @root.config.abilities selected=system.attributes.cmbAbility blank=(localize "PF1.None")}}
       </select>
@@ -57,22 +57,22 @@
     <div class="defenses">
       <h3>{{localize "PF1.Defense"}}</h3>
 
-      <label>{{localize "PF1.ArmorClass"}}</label>
+      <label>{{localize "PF1.AC.Label"}}</label>
       <select name="system.attributes.ac.normal.ability">
         {{selectOptions @root.config.abilities selected=system.attributes.ac.normal.ability blank=(localize "PF1.None")}}
       </select>
 
-      <label>{{localize "PF1.ACTouch"}}</label>
+      <label>{{localize "PF1.AC.Touch.Label"}}</label>
       <select name="system.attributes.ac.touch.ability">
         {{selectOptions @root.config.abilities selected=system.attributes.ac.touch.ability blank=(localize "PF1.None")}}
       </select>
 
-      <label>{{localize "PF1.CMDAbbr"}} ({{localize "PF1.AbilityStr"}})</label>
+      <label>{{localize "PF1.CMD.Abbr"}} ({{localize "PF1.AbilityScores.str.Label"}})</label>
       <select name="system.attributes.cmd.strAbility">
         {{selectOptions @root.config.abilities selected=system.attributes.cmd.strAbility blank=(localize "PF1.None")}}
       </select>
 
-      <label>{{localize "PF1.CMDAbbr"}} ({{localize "PF1.AbilityDex"}})</label>
+      <label>{{localize "PF1.CMD.Abbr"}} ({{localize "PF1.AbilityScores.dex.Label"}})</label>
       <select name="system.attributes.cmd.dexAbility">
         {{selectOptions @root.config.abilities selected=system.attributes.cmd.dexAbility blank=(localize "PF1.None")}}
       </select>

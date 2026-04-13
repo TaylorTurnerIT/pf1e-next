@@ -32,7 +32,7 @@ export class SkillEditor extends DocumentSheet {
    * @override
    */
   get title() {
-    return `${game.i18n.localize("PF1.EditSkill")}: ${this.skillName} – ${this.actor.name}`;
+    return `${game.i18n.localize("PF1.Edit.Skill")}: ${this.skillName} – ${this.actor.name}`;
   }
 
   /** @type {ActorPF} */

@@ -1,13 +1,13 @@
 {{!-- Apply Damage button/widget --}}
 {{#*inline "applyDamageButton"}}
   {{!-- Apply full damage --}}
-  <a class="inline-action" data-action="applyDamage" data-type="{{type}}" data-value="{{#if isHealing}}-{{/if}}{{damage.total}}" data-ratio="1" data-tooltip="{{#if isHealing}}PF1.ApplyHealing{{else}}PF1.ApplyDamage{{/if}}"
+  <a class="inline-action" data-action="applyDamage" data-type="{{type}}" data-value="{{#if isHealing}}-{{/if}}{{damage.total}}" data-ratio="1" data-tooltip="{{#if isHealing}}PF1.ApplyHealth.Heal{{else}}PF1.ApplyHealth.Damage{{/if}}"
       data-tags="{{#if nonlethal}}nonlethal{{/if}}">
     <i class="fa-solid fa-hammer" inert></i>
     <i class="absolute fa-solid fa-plus" inert></i>
   </a>
   {{!-- Apply half damage --}}
-  <a class="inline-action" data-action="applyDamage" data-type="{{type}}" data-value="{{#if isHealing}}-{{/if}}{{damage.half}}" data-ratio="0.5" data-tooltip="PF1.ApplyHalf"
+  <a class="inline-action" data-action="applyDamage" data-type="{{type}}" data-value="{{#if isHealing}}-{{/if}}{{damage.half}}" data-ratio="0.5" data-tooltip="PF1.ApplyHealth.Half"
       data-tags="{{#if nonlethal}}nonlethal{{/if}}">
     <i class="fa-solid fa-hammer" inert></i>
     <i class="absolute" inert>½</i>
@@ -156,7 +156,7 @@
 
   {{!-- Ammo --}}
   {{#if atk.ammo}}
-    <div class="ammo group-container" data-ammo-id="{{atk.ammo.id}}" data-ammo-quantity="{{atk.ammo.quantity}}" data-tooltip aria-label="{{localize "PF1.AmmoRemaining" quantity=atk.ammo.remaining}}">
+    <div class="ammo group-container" data-ammo-id="{{atk.ammo.id}}" data-ammo-quantity="{{atk.ammo.quantity}}" data-tooltip aria-label="{{localize "PF1.AmmoUsage.Remaining" quantity=atk.ammo.remaining}}">
       <label class="group-title">{{localize "TYPES.Item.ammo"}}</label>
       <img src="{{atk.ammo.img}}">
       {{#if (gt atk.ammo.quantity 1)}}
@@ -165,12 +165,12 @@
       <span class="name">{{atk.ammo.name}}</span>
 
       {{!-- Recover --}}
-      <a class="inline-action" data-action="recoverAmmo" data-tooltip="PF1.RecoverAmmunition">
+      <a class="inline-action" data-action="recoverAmmo" data-tooltip="PF1.AmmoUsage.Recover.Verb">
         <i class="fa-solid fa-rocket" inert></i>
       </a>
 
       {{!-- Force Recover --}}
-      <a class="inline-action" data-action="forceRecoverAmmo" data-tooltip="PF1.ForceRecover">
+      <a class="inline-action" data-action="forceRecoverAmmo" data-tooltip="PF1.AmmoUsage.Recover.Force">
         <i class="fa-solid fa-rocket" inert></i>
         <i class="absolute fa-solid fa-plus" inert></i>
       </a>

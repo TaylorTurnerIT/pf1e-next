@@ -2,14 +2,14 @@
 <header class="statistics">
   <div class="attack">
     {{#if damage}}
-    <div class="damage detail"><label>{{localize "PF1.Damage"}}</label> <span class="value">{{damage}}</span> {{#if size}}<span class="size">{{size}}</span>{{/if}}</div>
+    <div class="damage detail"><label>{{localize "PF1.Damage.Label"}}</label> <span class="value">{{damage}}</span> {{#if size}}<span class="size">{{size}}</span>{{/if}}</div>
     {{/if}}
     {{#if critical}}
-    <div class="critical detail"><label>{{localize "PF1.Critical"}}</label> <span class="value">{{critical}}</span></div>
+    <div class="critical detail"><label>{{localize "PF1.Critical.Label"}}</label> <span class="value">{{critical}}</span></div>
     {{/if}}
     {{#if range}}
     <div class="range detail">
-      <label>{{localize "PF1.Range"}}</label>
+      <label>{{localize "PF1.Range.Label"}}</label>
       {{{range}}}
       {{~#if rangeMin~}}
       <span class="min-range detail">{{{rangeMin}}}</span>

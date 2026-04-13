@@ -32,7 +32,7 @@
 
     {{#if (and showIdentified (gt system.armor.enh 0))}}
     <label class="enhancement">
-      <span>{{localize "PF1.Enhancement"}}</span>
+      <span>{{localize "PF1.Enhancement.Label"}}</span>
       <span class="value">{{numberFormat system.armor.enh sign=true}}</span>
     </label>
     {{/if}}
@@ -46,7 +46,7 @@
       <h5>{{localize "PF1.Details"}}</h5>
       {{#if labels.armor}}
       <label class="armor-class">
-        <span>{{localize "PF1.ACNormal"}}</span>
+        <span>{{localize "PF1.AC.Abbr"}}</span>
         {{#if labels.broken}}
         <span class="value effective">{{labels.armorValueEffective}}</span>
         <span class="value original">{{labels.armorValue}}</span>
@@ -57,19 +57,19 @@
       {{/if}}
       {{#if labels.acp}}
       <label class="acp">
-        <span>{{localize "PF1.ACP"}}</span>
+        <span>{{localize "PF1.ACP.Abbr"}}</span>
         <span class="value">{{labels.acpEffective}}</span>
       </label>
       {{/if}}
       {{#if labels.mdex}}
       <label class="mdex">
-        <span>{{localize "PF1.MaxDexShort"}}</span>
+        <span>{{localize "PF1.MaxDex.Short"}}</span>
         <span class="value">{{numberFormat system.armor.dex sign=true}}</span>
       </label>
       {{/if}}
       {{#if system.spellFailure}}
       <label class="asf">
-        <span>{{localize "PF1.ArcaneSpellFailureAbbr"}}</span>
+        <span>{{localize "PF1.ASF.Abbr"}}</span>
         <span class="value">{{system.spellFailure}}%</span>
       </label>
       {{/if}}
@@ -155,7 +155,7 @@
 
       {{!-- Armor Class --}}
       <div class="form-group">
-        <label>{{localize "PF1.ArmorClass"}}</label>
+        <label>{{localize "PF1.AC.Label"}}</label>
         <div class="form-fields">
           <input type="number" name="system.armor.value" value="{{source.armor.value}}" min="0" step="1" placeholder="0">
         </div>
@@ -164,7 +164,7 @@
       {{!-- Enhancement Bonus --}}
       {{#if showIdentified}}
       <div class="form-group">
-        <label>{{localize "PF1.EnhancementBonus"}}</label>
+        <label>{{localize "PF1.Enhancement.Bonus"}}</label>
         <div class="form-fields">
           <input type="number" name="system.armor.enh" value="{{source.armor.enh}}" min="0" step="1" placeholder="0">
         </div>
@@ -173,7 +173,7 @@
 
       {{!-- Dexterity Modifier --}}
       <div class="form-group">
-        <label>{{localize "PF1.MaxDexterityModifier"}}</label>
+        <label>{{localize "PF1.MaxDex.Mod"}}</label>
         <div class="form-fields">
           <input type="number" name="system.armor.dex" value="{{source.armor.dex}}" placeholder="{{localize "PF1.Unlimited"}}" step="1">
         </div>
@@ -181,7 +181,7 @@
 
       {{!-- Armor Check Penalty --}}
       <div class="form-group">
-        <label>{{localize "PF1.ACPLong"}}</label>
+        <label>{{localize "PF1.ACP.Label"}}</label>
         <div class="form-fields">
           <input type="number" name="system.armor.acp" value="{{source.armor.acp}}" placeholder="0" min="0" step="1">
         </div>
@@ -189,7 +189,7 @@
 
       {{!-- Spell Failure --}}
       <div class="form-group">
-        <label>{{localize "PF1.ArcaneSpellFailure"}}</label>
+        <label>{{localize "PF1.ASF.Label"}}</label>
         <div class="form-fields">
           <input type="number" name="system.spellFailure" value="{{source.spellFailure}}" placeholder="0" min="0" step="1">
         </div>
@@ -223,7 +223,7 @@
         {{> "systems/pf1/templates/items/parts/item-materials.hbs" reference="system.armor.material" material=system.armor.material hasBase=true}}
       {{/if}}
 
-      <h3 class="form-header">{{localize "PF1.Misc"}}</h3>
+      <h3 class="form-header">{{localize "PF1.Misc.Label"}}</h3>
 
       <div class="form-group stacked">
         <label class="checkbox">

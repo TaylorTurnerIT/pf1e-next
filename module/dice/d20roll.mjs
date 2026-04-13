@@ -629,7 +629,7 @@ export class D20RollPF extends RollPF {
     if (d20?.constructor.name === "Die") {
       // Add in flavor for base check if missing
       d20.options ??= {};
-      d20.options.flavor ||= game.i18n.localize("PF1.Rolls.Check.Label");
+      d20.options.flavor ||= game.i18n.localize("PF1.Roll.Check.Label");
     }
 
     return super.getTooltip();

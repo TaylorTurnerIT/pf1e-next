@@ -1,15 +1,15 @@
 
 {{#*inline "magicItemTable"}}
-<h2>{{localize "PF1.MagicItems"}} ({{#if identified}}{{localize "PF1.Identified"}}{{else}}{{localize "PF1.Unidentified"}}{{/if}})</h2>
+<h2>{{localize "PF1.MagicItems"}} ({{#if identified}}{{localize "PF1.Identified.Label"}}{{else}}{{localize "PF1.Unidentified.Label"}}{{/if}})</h2>
 <table class="magic-items-table">
   <thead>
     <tr>
       <th class="name">{{localize "PF1.Item"}}</th>
-      <th class="aura">{{localize "PF1.Aura.Single"}}</th>
-      <th class="cl">{{localize "PF1.CasterLevel"}}</th>
+      <th class="aura">{{localize "PF1.Aura.one"}}</th>
+      <th class="cl">{{localize "PF1.CasterLevel.Label"}}</th>
       {{#if isGM}}
       <th class="identify-dc">{{localize "PF1.IdentifyDC"}}</th>
-      <th class="identify"><i class="pf-icon pf-magnifying-glass" data-tooltip="PF1.Identified"></i></th>
+      <th class="identify"><i class="pf-icon pf-magnifying-glass" data-tooltip="PF1.Identified.Label"></i></th>
       {{/if}}
     </tr>
   </thead>

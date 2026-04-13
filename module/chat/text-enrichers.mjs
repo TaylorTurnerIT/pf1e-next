@@ -410,7 +410,7 @@ export function generateTooltip(el, { prefix, ...allowed } = {}) {
 
   if (name) tooltip.push(name);
   if (roll) {
-    if (/d\d+/.test(roll)) tooltip.push(game.i18n.localize("PF1.Roll") + `: ${roll}`);
+    if (/d\d+/.test(roll)) tooltip.push(game.i18n.localize("PF1.Roll.Label") + `: ${roll}`);
     else tooltip.push(game.i18n.format("PF1.TakeX", { number: roll }));
   } else if (formula) {
     const fel = document.createElement("code");
@@ -1095,14 +1095,14 @@ export const enrichers = [
       if (label) {
         a.append(label);
       } else {
-        const title = dc?.length ? game.i18n.format("PF1.SavingThrowButtonLabel", { type: name, dc }) : name;
+        const title = dc?.length ? game.i18n.format("PF1.Chat.Buttons.Save", { type: name, dc }) : name;
         a.append(title);
       }
 
       a.dataset.type = save;
       if (dc?.length) a.dataset.sensitiveLabel = name;
 
-      generateTooltip(a, { prefix: game.i18n.format("PF1.SavingThrowRoll", { save: name }) });
+      generateTooltip(a, { prefix: game.i18n.format("PF1.SavingThrow.RollLabel", { save: name }) });
       setIcon(a, "fa-solid fa-shield-halved");
 
       return a;
@@ -1141,7 +1141,7 @@ export const enrichers = [
         a.append(label);
       } else {
         if (act) name = act.name;
-        const title = dc?.length ? game.i18n.format("PF1.SavingThrowButtonLabel", { type: name, dc }) : name;
+        const title = dc?.length ? game.i18n.format("PF1.Chat.Buttons.Save", { type: name, dc }) : name;
         a.append(title);
       }
       if (dc?.length) a.dataset.sensitiveLabel = name;
@@ -1190,7 +1190,7 @@ export const enrichers = [
         a.append(label);
       } else {
         if (act) name = act.name;
-        const title = dc?.length ? game.i18n.format("PF1.SavingThrowButtonLabel", { type: name, dc }) : name;
+        const title = dc?.length ? game.i18n.format("PF1.Chat.Buttons.Save", { type: name, dc }) : name;
         a.append(title);
       }
       if (dc?.length) a.dataset.sensitiveLabel = name;
@@ -1317,7 +1317,10 @@ export const enrichers = [
         );
       }
 
-      generateTooltip(a, { card: true, prefix: game.i18n.localize(command === "Heal" ? "PF1.Healing" : "PF1.Damage") });
+      generateTooltip(a, {
+        card: true,
+        prefix: game.i18n.localize(command === "Heal" ? "PF1.Heal.Label" : "PF1.Damage.Label"),
+      });
 
       const card = a.dataset.card === "true";
 

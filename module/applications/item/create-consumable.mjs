@@ -90,7 +90,7 @@ export class CreateConsumablePrompt extends HandlebarsApplicationMixin(Applicati
    */
   get title() {
     const name = this.#itemData.name;
-    return game.i18n.format("PF1.CreateItemForSpell", { name });
+    return game.i18n.format("PF1.Create.Item.Label", { name });
   }
 
   /** @hidden */
@@ -193,7 +193,7 @@ export class CreateConsumablePrompt extends HandlebarsApplicationMixin(Applicati
         action: "create",
         type: "potion",
         icon: "fa-solid fa-flask",
-        label: "PF1.CreateItemPotion",
+        label: "PF1.Create.Item.potion.Label",
         preview: {
           price: this._getPrice("potion"),
           get formattedPrice() {
@@ -206,7 +206,7 @@ export class CreateConsumablePrompt extends HandlebarsApplicationMixin(Applicati
         action: "create",
         type: "wand",
         icon: "fa-solid fa-wand-magic-sparkles",
-        label: "PF1.CreateItemWand",
+        label: "PF1.Create.Item.wand.Label",
         preview: {
           price: this._getPrice("wand"),
           get formattedPrice() {
@@ -219,7 +219,7 @@ export class CreateConsumablePrompt extends HandlebarsApplicationMixin(Applicati
         action: "create",
         type: "scroll",
         icon: "fa-solid fa-scroll",
-        label: "PF1.CreateItemScroll",
+        label: "PF1.Create.Item.scroll.Label",
         preview: {
           price: this._getPrice("scroll"),
           get formattedPrice() {

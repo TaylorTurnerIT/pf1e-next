@@ -18,7 +18,7 @@
     {{!-- Action Description --}}
     <div class="tab description {{tabs.description.cssClass}}" data-group="primary" data-tab="description">
       <div class="form-group">
-        <label>{{localize "PF1.Tag"}}</label>
+        <label>{{localize "PF1.Tag.one"}}</label>
         <div class="form-fields">
           <input type="text" placeholder="{{action.tag}}" value="{{source.tag}}" name="tag">
         </div>
@@ -38,17 +38,17 @@
 
     {{!-- Miscellaneous --}}
     <div class="tab misc {{tabs.misc.cssClass}}" data-group="primary" data-tab="misc">
-      <h3 class="form-header">{{localize "PF1.MeasureTemplate"}}</h3>
+      <h3 class="form-header">{{localize "PF1.Area.Template"}}</h3>
 
       {{> "systems/pf1/templates/apps/action/template.hbs"}}
 
-      <h3 class="form-header">{{localize "PF1.Targets"}}</h3>
+      <h3 class="form-header">{{localize "PF1.Target.many"}}</h3>
 
       {{> "systems/pf1/templates/apps/action/targets.hbs"}}
 
       {{!-- Action Type --}}
 
-      <h3 class="form-header">{{localize "PF1.Misc"}}</h3>
+      <h3 class="form-header">{{localize "PF1.Misc.Label"}}</h3>
 
       {{!-- Sound Effect --}}
       <div class="form-group">

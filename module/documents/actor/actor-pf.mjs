@@ -754,9 +754,9 @@ export class ActorPF extends ActorBasePF {
 
     const rollOptions = {
       ...options,
-      parts: [`${this.system.attributes.bab.total}[${game.i18n.localize("PF1.BABAbbr")}]`],
+      parts: [`${this.system.attributes.bab.total}[${game.i18n.localize("PF1.BAB.Abbr")}]`],
       subject: { core: "bab" },
-      flavor: game.i18n.format("PF1.Check", { type: game.i18n.localize("PF1.BABAbbr") }),
+      flavor: game.i18n.format("PF1.Check", { type: game.i18n.localize("PF1.BAB.Abbr") }),
       speaker: ChatMessage.implementation.getSpeaker({ actor: this, token }),
     };
 
@@ -882,7 +882,7 @@ export class ActorPF extends ActorBasePF {
     const atk = new Item.implementation(
       {
         type: "attack",
-        name: maneuver ? game.i18n.localize("PF1.CMBAbbr") : game.i18n.localize("TYPES.Item.weapon"),
+        name: maneuver ? game.i18n.localize("PF1.CMB.Abbr") : game.i18n.localize("TYPES.Item.weapon"),
         system: {
           actions: actions.map((a) => a.toObject()),
         },
@@ -945,7 +945,7 @@ export class ActorPF extends ActorBasePF {
       parts,
       rollData,
       subject: { core: "cl", spellbook: bookId },
-      flavor: game.i18n.localize("PF1.CasterLevelCheck"),
+      flavor: game.i18n.localize("PF1.CasterLevel.Check"),
       chatTemplateData: { properties },
       properties,
       speaker: ChatMessage.implementation.getSpeaker({ actor: this, token }),
@@ -1110,11 +1110,11 @@ export class ActorPF extends ActorBasePF {
     }
     // Spell Resistance
     if (system.attributes.sr.total > 0) {
-      misc.push({ text: game.i18n.format("PF1.SpellResistanceNote", { value: system.attributes.sr.total }) });
+      misc.push({ text: game.i18n.format("PF1.SpellResistance.Note", { value: system.attributes.sr.total }) });
     }
 
     if (misc.length > 0) {
-      headers.push({ header: game.i18n.localize("PF1.MiscShort"), value: misc, id: "misc" });
+      headers.push({ header: game.i18n.localize("PF1.Misc.Short"), value: misc, id: "misc" });
     }
 
     return headers;
@@ -2243,7 +2243,7 @@ export class ActorPF extends ActorBasePF {
     Hooks.callAll("pf1ActorRest", this, options, updateData, itemUpdates);
 
     if (verbose) {
-      const message = restoreDailyUses ? "PF1.FullRestMessage" : "PF1.RestMessage";
+      const message = restoreDailyUses ? "PF1.Rest.Message.FullRestore" : "PF1.Rest.Message.Basic";
       ui.notifications.info(message, { format: { name: this.token?.name ?? this.name, hours } });
     }
 

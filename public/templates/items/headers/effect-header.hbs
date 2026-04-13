@@ -6,16 +6,16 @@
   </div>
   {{/if}}
   <div class="effects">
-    {{#if labels.range}}<label>{{localize "PF1.Range"}}</label> <span class="value">{{{labels.range}}}</span><br>{{/if}}
+    {{#if labels.range}}<label>{{localize "PF1.Range.Label"}}</label> <span class="value">{{{labels.range}}}</span><br>{{/if}}
     {{#if labels.area}}<label>{{localize "PF1.Area.Label"}}</label> <span class="value">{{{labels.area}}}</span><br>{{/if}}
-    {{#if labels.target}}<label>{{localize "PF1.Targets"}}</label> <span class="value">{{{labels.target}}}</span><br>{{/if}}
-    {{#if labels.effect}}<label>{{localize "PF1.Effect"}}</label> <span class="value">{{{labels.effect}}}</span><br>{{/if}}
+    {{#if labels.target}}<label>{{localize "PF1.Target.many"}}</label> <span class="value">{{{labels.target}}}</span><br>{{/if}}
+    {{#if labels.effect}}<label>{{localize "PF1.Effect.one"}}</label> <span class="value">{{{labels.effect}}}</span><br>{{/if}}
     {{#if labels.duration}}<label>{{localize "PF1.Duration"}}</label> <span class="value">{{{labels.duration}}}</span><br>{{/if}}
     {{#if labels.useDCandSR}}
     <div class="resist">
-      <div class="detail"><label>{{localize "PF1.SavingThrow"}}</label> <span class="value">{{{labels.saveType}}}</span></div>
+      <div class="detail"><label>{{localize "PF1.SavingThrow.one"}}</label> <span class="value">{{{labels.saveType}}}</span></div>
       {{#if labels.sr}}
-      <div class="detail"><label>{{localize "PF1.SpellResistance"}}</label> <span class="value">{{{labels.sr}}}</span></div>
+      <div class="detail"><label>{{localize "PF1.SpellResistance.Label"}}</label> <span class="value">{{{labels.sr}}}</span></div>
       {{/if}}
       {{~#if labels.harmless}}<div class="detail"><label>{{localize "PF1.Harmless"}}</label> <span class="value">{{{labels.harmless}}}</span></div>{{/if}}
     </div>

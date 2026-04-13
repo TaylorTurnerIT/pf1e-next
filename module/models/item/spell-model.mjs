@@ -770,7 +770,7 @@ export class SpellModel extends ActionItemModel {
         description: {},
         identified: identified ?? true,
         unidentified: {
-          name: unidentifiedName || game.i18n.localize(`PF1.CreateItem${type.capitalize()}`),
+          name: unidentifiedName || game.i18n.localize(`PF1.Create.Item.Verb${type.capitalize()}`),
         },
         cl, // Caster level
         aura: { school: origData.system.school },
@@ -821,8 +821,8 @@ export class SpellModel extends ActionItemModel {
     const overrides = { cl, sl, uses };
 
     if (isWand) {
-      itemData.name = game.i18n.format("PF1.CreateItemWandOf", { name: origData.name });
-      defaultAction.name = game.i18n.localize("PF1.Use");
+      itemData.name = game.i18n.format("PF1.Create.Item.wand.Name", { name: origData.name });
+      defaultAction.name = game.i18n.localize("PF1.Use.Verb");
       itemData.img = "systems/pf1/icons/items/inventory/wand-star.jpg";
       itemData.system.price = 0;
       itemData.system.uses.pricePerUse = this.getConsumablePrice(origData, "wand", overrides);
@@ -835,14 +835,14 @@ export class SpellModel extends ActionItemModel {
       itemData.system.uses.max = 50;
       itemData.system.uses.per = "charges";
     } else if (isPotion) {
-      itemData.name = game.i18n.format("PF1.CreateItemPotionOf", { name: origData.name });
+      itemData.name = game.i18n.format("PF1.Create.Item.potion.Name", { name: origData.name });
       defaultAction.name = game.i18n.localize("PF1.Drink");
       itemData.img = "systems/pf1/icons/items/potions/minor-blue.jpg";
       itemData.system.price = this.getConsumablePrice(origData, "potion", overrides);
       itemData.system.hardness = 1;
     } else if (isScroll) {
-      itemData.name = game.i18n.format("PF1.CreateItemScrollOf", { name: origData.name });
-      defaultAction.name = game.i18n.localize("PF1.Use");
+      itemData.name = game.i18n.format("PF1.Create.Item.scroll.Name", { name: origData.name });
+      defaultAction.name = game.i18n.localize("PF1.Use.Verb");
       itemData.img = "systems/pf1/icons/items/inventory/scroll-magic.jpg";
       itemData.system.price = this.getConsumablePrice(origData, "scroll", overrides);
     }
@@ -896,9 +896,9 @@ export class SpellModel extends ActionItemModel {
       // Set save
       if (action.save?.type) {
         const oldSaveDC = action.save.dc;
-        action.save.dc = `10 + ${sl}[${game.i18n.localize("PF1.SpellLevel")}] + ${Math.floor(sl / 2)}[${game.i18n.localize("PF1.SpellcastingAbility")}]`;
+        action.save.dc = `10 + ${sl}[${game.i18n.localize("PF1.SpellLevel")}] + ${Math.floor(sl / 2)}[${game.i18n.localize("PF1.SpellCasting.Ability")}]`;
         // Add DC offset
-        if (oldSaveDC?.length) action.save.dc += ` + (${oldSaveDC})[${game.i18n.localize("PF1.DCOffset")}]`;
+        if (oldSaveDC?.length) action.save.dc += ` + (${oldSaveDC})[${game.i18n.localize("PF1.DC.Offset")}]`;
       }
 
       convertNotes(action.notes, ["effect", "footer"]);
@@ -932,7 +932,7 @@ export class SpellModel extends ActionItemModel {
     return string
       .replaceAll("@sl", `${rollData.sl}[${game.i18n.localize("PF1.SpellLevel")}]`)
       .replaceAll("@cl", "@item.cl")
-      .replaceAll("@ablMod", `${rollData.ablMod}[${game.i18n.localize("PF1.AbilityScore")}]`);
+      .replaceAll("@ablMod", `${rollData.ablMod}[${game.i18n.localize("PF1.AbilityScore.Long.one")}]`);
   }
 
   /**

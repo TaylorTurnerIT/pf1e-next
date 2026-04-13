@@ -7,11 +7,11 @@
   <div class="defense">
     <div class="info-box-joined ac">
       <div class="info-box">
-        <h5>{{localize "PF1.ACNormal"}}</h5>
+        <h5>{{localize "PF1.AC.Abbr"}}</h5>
         <span class="value">{{normal}}</span>
       </div>
       <div class="info-box">
-        <h5>{{localize "PF1.ACTouch"}}</h5>
+        <h5>{{localize "PF1.AC.Touch.Label"}}</h5>
         <span class="value">{{touch}}</span>
       </div>
       {{#if (eq @root.type "sea")}}
@@ -30,7 +30,7 @@
   <div class="defense">
     <div class="info-box-joined cmd">
       <div class="info-box cmd normal">
-        <h5>{{localize "PF1.CMDAbbr"}}</h5>
+        <h5>{{localize "PF1.CMD.Abbr"}}</h5>
         <span class="value">{{cmd.normal}}</span>
       </div>
       {{#if (eq type "sea")}}
@@ -42,7 +42,7 @@
     </div>
   </div>
 
-  {{> "systems/pf1/templates/chat/parts/item-notes.hbs" header=(localize "PF1.CMDNotes") notes=cmd.notes}}
+  {{> "systems/pf1/templates/chat/parts/item-notes.hbs" header=(localize "PF1.CMD.Notes") notes=cmd.notes}}
   {{/if}}
 
 
@@ -68,11 +68,11 @@
 
   <div class="saving-throws flexrow">
     <button data-action="defense-save" data-save="fort">
-      <label>{{localize "PF1.SavingThrowFort"}}</label>
+      <label>{{localize "PF1.SavingThrow.fort"}}</label>
       <span>{{numberFormat saves.save sign=true}}</span>
     </button>
     <button data-action="defense-save" data-save="ref">
-      <label>{{localize "PF1.SavingThrowRef"}}</label>
+      <label>{{localize "PF1.SavingThrow.ref"}}</label>
       <span>{{numberFormat saves.save sign=true}}</span>
     </button>
   </div>

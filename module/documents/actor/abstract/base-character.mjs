@@ -347,13 +347,13 @@ export class BaseCharacterPF extends ActorPF {
         case "mod":
           if (abl.damage > 0) {
             sources.push({
-              name: game.i18n.localize("PF1.AbilityDamage"),
+              name: game.i18n.localize("PF1.AbilityScore.Damage"),
               value: -Math.floor(Math.abs(abl.damage) / 2),
             });
           }
           if (abl.userPenalty > 0) {
             sources.push({
-              name: game.i18n.localize("PF1.AbilityPenalty"),
+              name: game.i18n.localize("PF1.AbilityScore.Penalty"),
               value: -Math.floor(Math.abs(abl.userPenalty) / 2),
             });
           }

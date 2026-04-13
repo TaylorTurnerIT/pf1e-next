@@ -1,17 +1,17 @@
 <section class="form-body {{cssClass}}" data-tooltip-class="pf1">
   {{! Operator }}
   <div class="form-group operator">
-    <label>{{localize "PF1.Operator"}}</label>
+    <label>{{localize "PF1.Application.ChangeEditor.Operator.Label"}}</label>
     <div class="form-fields radio">
       <input id="change-operator-set-{{change.id}}" type="radio" value="add" name="change.operator" {{checked isAdd}}>
-      <label for="change-operator-set-{{change.id}}" data-tooltip="PF1.Application.ChangeEditor.Operator.AddHint">
+      <label for="change-operator-set-{{change.id}}" data-tooltip="PF1.Application.ChangeEditor.Operator.add.Hint">
         <i class="fa-solid fa-plus-minus" inert></i>
-        {{localize "PF1.Application.ChangeEditor.Operator.Add"}}
+        {{localize "PF1.Application.ChangeEditor.Operator.add.Label"}}
       </label>
       <input id="change-operator-add-{{change.id}}" type="radio" value="set" name="change.operator" {{checked isSet}}>
-      <label for="change-operator-add-{{change.id}}" data-tooltip="PF1.Application.ChangeEditor.Operator.SetHint">
+      <label for="change-operator-add-{{change.id}}" data-tooltip="PF1.Application.ChangeEditor.Operator.set.Hint">
         <i class="fa-solid fa-equals" inert></i>
-        {{localize "PF1.Application.ChangeEditor.Operator.Set"}}
+        {{localize "PF1.Application.ChangeEditor.Operator.set.Label"}}
       </label>
       {{#unless isValidOp}}
         <label class="invalid">
@@ -24,7 +24,7 @@
 
   {{! Target }}
   <div class="form-group target">
-    <label>{{localize "PF1.Target"}}</label>
+    <label>{{localize "PF1.Target.one"}}</label>
     <div class="form-fields">
       <span class="value button change-target{{#unless isValid}} invalid{{/unless}}" data-action="selectTarget">
         {{#if isValid}}
@@ -49,17 +49,17 @@
     <div class="form-fields formula-container">
       <div class="formula-type">
         {{#if change.isSimple}}
-          <span data-tooltip="PF1.Application.ChangeEditor.Help.SimpleHint">
-            {{localize "PF1.Application.ChangeEditor.Help.Simple"}}
+          <span data-tooltip="PF1.Application.ChangeEditor.Help.Simple.Hint">
+            {{localize "PF1.Application.ChangeEditor.Help.Simple.Label"}}
           </span>
         {{else change.isDeferred}}
-          <span data-tooltip="PF1.Application.ChangeEditor.Help.RollHint">
+          <span data-tooltip="PF1.Application.ChangeEditor.Help.Roll.Hint">
             <i class="fa-solid fa-dice-d20"></i>
-            {{localize "PF1.Application.ChangeEditor.Help.Roll"}}
+            {{localize "PF1.Application.ChangeEditor.Help.Roll.Label"}}
           </span>
         {{else}}
-          <span data-tooltip="PF1.Application.ChangeEditor.Help.ValueHint">
-            {{localize "PF1.Application.ChangeEditor.Help.Value"}}
+          <span data-tooltip="PF1.Application.ChangeEditor.Help.Value.Hint">
+            {{localize "PF1.Application.ChangeEditor.Help.Value.Label"}}
           </span>
         {{/if}}
 

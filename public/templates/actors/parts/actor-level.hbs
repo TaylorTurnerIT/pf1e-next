@@ -3,7 +3,7 @@
     <div class="info-box-joined level">
       {{#if hasHD}}
       <div class="info-box level">
-        <h5>{{#if isCharacter}}{{localize "PF1.Level"}}{{else}}{{localize "PF1.HitDieShort"}}{{/if}}</h5>
+        <h5>{{#if isCharacter}}{{localize "PF1.Level"}}{{else}}{{localize "PF1.HitDie.Abbr.one"}}{{/if}}</h5>
         <span class="value">{{system.attributes.hd.total}}</span>
       </div>
       {{/if}}
@@ -17,7 +17,7 @@
 
       {{#unless isCharacter}}
       <div class="info-box challenge-rating">
-        <h5>{{localize "PF1.ChallengeRatingShort"}}</h5>
+        <h5>{{localize "PF1.CR.Abbr"}}</h5>
         <span name="system.details.cr.offset" data-dtype="Number" readonly class="value {{#if @root.edit}}text-box cr-input complex-input{{/if}}" data-user-value="{{@root.userValues.cr}}">{{labels.cr}}</span>
       </div>
       {{/unless}}
@@ -25,7 +25,7 @@
 
     {{#unless disableExperience}}
     <div class="info-box experience">
-      <h5>{{localize "PF1.Experience"}}</h5>
+      <h5>{{localize "PF1.XP.Label"}}</h5>
 
       <div class="value flexrow">
         {{#if isCharacter}}

@@ -152,7 +152,7 @@ export class ItemEquipmentPF extends ItemPhysicalPF {
     if (showIdentified) ac += itemData.armor?.enh || 0;
 
     if (ac > 0) {
-      labels.armor = `${ac} ${game.i18n.localize("PF1.ACNormal")}`;
+      labels.armor = `${ac} ${game.i18n.localize("PF1.AC.Abbr")}`;
       labels.armorValue = ac;
       if (labels.broken) {
         labels.armorValueEffective = Math.floor(ac / 2);

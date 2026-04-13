@@ -462,7 +462,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     } else {
       context.buttons.push({
         type: "submit",
-        label: "PF1.Use",
+        label: "PF1.Use.Verb",
         action: "fullAttack",
         class: "use full",
       });

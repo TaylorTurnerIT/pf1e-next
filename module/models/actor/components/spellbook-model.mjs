@@ -409,7 +409,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
           new pf1.components.ItemChange({
             target: clTarget,
             formula: "@attributes.hd.total",
-            flavor: game.i18n.localize("PF1.HitDie"),
+            flavor: game.i18n.localize("PF1.HitDie.one"),
           })
         );
       }
@@ -430,7 +430,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
       const ch = new pf1.components.ItemChange({
         target: clTarget,
         formula: this.cl.formula,
-        flavor: game.i18n.localize("PF1.CasterLevelBonusFormula"),
+        flavor: game.i18n.localize("PF1.CasterLevel.Bonus"),
       });
       ch.setAliases(aliases);
       changes.push(ch);
@@ -467,7 +467,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
       new pf1.components.ItemChange({
         target: concnTarget,
         formula: `@spells.${this.id}.cl.total`,
-        flavor: game.i18n.localize("PF1.CasterLevel"),
+        flavor: game.i18n.localize("PF1.CasterLevel.Label"),
         builtIn: true,
       })
     );
@@ -477,7 +477,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
         new pf1.components.ItemChange({
           target: concnTarget,
           formula: `@abilities.${this.ability}.mod`,
-          flavor: game.i18n.localize("PF1.SpellcastingAbility"),
+          flavor: game.i18n.localize("PF1.SpellCasting.Ability"),
           builtIn: true,
         })
       );

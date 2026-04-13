@@ -38,7 +38,7 @@
           {{! Cost }}
           <li>
             <label for="cost-{{appId}}">
-              {{localize "PF1.Price"}}
+              {{localize "PF1.Price.Label"}}
               <span class="unit">{{labels.currency}}</span>
             </label>
             <input id="cost-{{appId}}" name="system.details.cost" type="number" value="{{system.details.cost}}"
@@ -82,7 +82,7 @@
         <div class="health info-box-header" data-tooltip-extended="hp">
           <h3>
             <i class="fa-solid fa-heart-pulse" inert></i>
-            {{localize "PF1.HitPoints"}}
+            {{localize "PF1.Health.HitPoints.Label"}}
           </h3>
 
           <div class="info-box-joined">
@@ -93,7 +93,7 @@
               </span>
             </div>
             <div class="info-box hp-max">
-              <h5>{{localize "PF1.Maximum"}}</h5>
+              <h5>{{localize "PF1.Mac.Label"}}</h5>
               <span class="value">
                 <span class="{{#if @root.edit}}text-box direct{{/if}} hp-max-input" name="system.attributes.hp.bonus" type="number" data-dtype="Number">{{system.attributes.hp.max}}</span>
               </span>
@@ -138,14 +138,14 @@
         </h3>
         {{!-- AC --}}
         <div class="info-box ac-mobile" data-tooltip-extended="ac.normal">
-          <h5>{{localize "PF1.ACNormal"}}</h5>
+          <h5>{{localize "PF1.AC.Abbr"}}</h5>
           <span class="value text-box direct" name="system.attributes.ac.normal.bonus" data-dtype="number" step="1">
             {{system.attributes.ac.normal.total}}
           </span>
         </div>
         {{!-- AC Base --}}
         <div class="info-box ac-touch" data-tooltip-extended="ac.touch">
-          <h5>{{localize "PF1.ACTouch"}}</h5>
+          <h5>{{localize "PF1.AC.Touch.Label"}}</h5>
           <span class="value text-box direct" name="system.attributes.ac.touch.bonus" data-dtype="number" step="1">
             {{system.attributes.ac.touch.total}}
           </span>
@@ -168,7 +168,7 @@
         </div>
         {{!-- Saving Throw --}}
         <div class="info-box save" data-tooltip-extended="save">
-          <h5><a class="{{#if @root.play}}rollable{{else}}disabled{{/if}}" {{#if @root.play}}data-action="rollSave"{{/if}}>{{localize "PF1.SavingThrow"}}</a></h5>
+          <h5><a class="{{#if @root.play}}rollable{{else}}disabled{{/if}}" {{#if @root.play}}data-action="rollSave"{{/if}}>{{localize "PF1.SavingThrow.one"}}</a></h5>
           <span class="value {{#if @root.edit}}text-box direct{{/if}}" name="system.attributes.savingThrows.save.base" data-dtype="Number" step="1">
             {{system.attributes.savingThrows.save.total}}
           </span>
@@ -181,14 +181,14 @@
 
         {{! CMB }}
         <div class="info-box attribute attack cmb" data-tooltip-extended="cmb">
-          <h5><a class="{{#if @root.play}}rollable{{else}}disabled{{/if}}" data-type="cmb" data-ranged="false">{{localize "PF1.CMBAbbr"}}</a></h5>
+          <h5><a class="{{#if @root.play}}rollable{{else}}disabled{{/if}}" data-type="cmb" data-ranged="false">{{localize "PF1.CMB.Abbr"}}</a></h5>
           <span class="value">
             <span data-dtype="Number">{{system.attributes.cmb.total}}</span>
           </span>
         </div>
         {{! CMD }}
         <div class="info-box cmd-mobile" data-tooltip-extended="cmd.total">
-          <h5>{{localize "PF1.CMDAbbr"}}</h5>
+          <h5>{{localize "PF1.CMD.Abbr"}}</h5>
           <span class="value">
             <span name="system.attributes.cmd.value" data-dtype="Number">{{system.attributes.cmd.total}}</span>
           </span>
@@ -230,7 +230,7 @@
           <div class="flexcol driver-skill">
             <label {{#if @root.play}}class="rollable" data-action="rollDriverSkill"{{/if}}>{{localize "PF1.Vehicles.DriverSkill"}} (<i class="fa-solid fa-dice-d20"></i>{{numberFormat driver.skillBonus decimals=0 sign=true}})</label>
             <select name="system.driver.skill" class="live" {{disabled @root.play}}>
-              {{selectOptions driver.skills selected=system.driver.skill blank="PF1.AbilityWis" localize=true}}
+              {{selectOptions driver.skills selected=system.driver.skill blank="PF1.AbilityScores.wis.Label" localize=true}}
             </select>
           </div>
         </div>
@@ -324,25 +324,25 @@
               {{#if showTypes}}<div class="item-detail item-type"><i class="pf-icon pf-magic-palm" data-tooltip="PF1.Type"></i></div>{{/if}}
 
               <div class="item-detail item-attacks">
-                <label>{{localize "PF1.Attacks"}}</label>
+                <label>{{localize "PF1.Attack.many"}}</label>
               </div>
 
               <div class="item-detail item-damage">
-                  <label>{{localize "PF1.Damage"}}</label>
+                  <label>{{localize "PF1.Damage.Label"}}</label>
               </div>
 
               <div class="item-detail item-range">
-                  <label>{{localize "PF1.Range"}}</label>
+                  <label>{{localize "PF1.Range.Label"}}</label>
               </div>
 
-              <div class="item-detail item-actions"><i class="pf-icon pf-gears" data-tooltip="PF1.ActionPlural"></i></div>
+              <div class="item-detail item-actions"><i class="pf-icon pf-gears" data-tooltip="PF1.Action.many"></i></div>
 
-              <div class="item-detail item-uses"><i class="pf-icon pf-battery-pack" data-tooltip="PF1.ChargePlural"></i></div>
+              <div class="item-detail item-uses"><i class="pf-icon pf-battery-pack" data-tooltip="PF1.Charge.many"></i></div>
 
               {{#if (and @root.owner @root.edit)}}
               <div class="item-controls">
                 {{#if interface.create}}
-                <a class="item-control item-create" data-action="createItem" data-tooltip="PF1.CreateItem" data-create="{{path}}">
+                <a class="item-control item-create" data-action="createItem" data-tooltip="PF1.Create.Item.Verb" data-create="{{path}}">
                   <i class="fa-solid fa-plus" inert></i>
                 </a>
                 {{/if}}
@@ -384,7 +384,7 @@
               <div class="item-detail item-actions">
                 <div class="item-action">
                   {{#if hasAction}}
-                  <a class="item-control item-action action roll {{#if @root.edit}}disabled{{/if}}" data-action="useItem" data-tooltip="PF1.PerformAttack">
+                  <a class="item-control item-action action roll {{#if @root.edit}}disabled{{/if}}" data-action="useItem" data-tooltip="PF1.Use.Item.attack">
                     <i class="fa-solid fa-dice-d20" inert></i>
                   </a>
                   {{/if}}
@@ -405,10 +405,10 @@
 
               {{#if (and @root.owner @root.edit)}}
               <div class="item-controls">
-                <a class="item-control item-edit" data-action="editItem" data-tooltip="PF1.EditItem"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+                <a class="item-control item-edit" data-action="editItem" data-tooltip="PF1.Edit.Item"><i class="fa-solid fa-edit fa-fw" inert></i></a>
                 {{#if ../interface.create}}
-                <a class="item-control item-duplicate" data-action="dupeItem" data-tooltip="PF1.DuplicateItem"><i class="fa-solid fa-copy fa-fw" inert></i></a>
-                <a class="item-control item-delete" data-action="deleteItem" data-tooltip="PF1.DeleteItem"><i class="fa-solid fa-trash fa-fw" inert></i></a>
+                <a class="item-control item-duplicate" data-action="dupeItem" data-tooltip="PF1.Duplicate.Item"><i class="fa-solid fa-copy fa-fw" inert></i></a>
+                <a class="item-control item-delete" data-action="deleteItem" data-tooltip="PF1.Delete.Item.Verb"><i class="fa-solid fa-trash fa-fw" inert></i></a>
                 {{/if}}
               </div>
               {{/if}}

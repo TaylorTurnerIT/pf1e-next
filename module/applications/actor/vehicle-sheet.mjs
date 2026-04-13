@@ -433,11 +433,11 @@ export class VehicleSheetPF extends ActorSheetPF {
         content: `<p>${game.i18n.localize("PF1.Dialog.VehicleSave.Message")}</p>`,
         buttons: [
           {
-            label: game.i18n.localize("PF1.SavingThrowFort"),
+            label: game.i18n.localize("PF1.SavingThrow.fort"),
             action: "fort",
           },
           {
-            label: game.i18n.localize("PF1.SavingThrowRef"),
+            label: game.i18n.localize("PF1.SavingThrow.ref"),
             action: "ref",
           },
         ],
@@ -556,7 +556,7 @@ export class VehicleSheetPF extends ActorSheetPF {
       value: carriedWeight,
       carryLabel: pf1.settings.weight.metric
         ? game.i18n.format("PF1.CarryLabelKg", { kg: weightLabel })
-        : game.i18n.format("PF1.CarryLabel", { lbs: weightLabel }),
+        : game.i18n.format("PF1.Carry.Label", { lbs: weightLabel }),
     };
   }
 

@@ -44,7 +44,7 @@ export class ActorRestDialog extends HandlebarsApplicationMixin(DocumentSheetV2)
    */
   async _prepareContext(options) {
     return {
-      buttons: [{ type: "submit", label: "PF1.Rest", icon: "fa-solid fa-bed" }],
+      buttons: [{ type: "submit", label: "PF1.Rest.Verb", icon: "fa-solid fa-bed" }],
     };
   }
 
@@ -70,7 +70,7 @@ export class ActorRestDialog extends HandlebarsApplicationMixin(DocumentSheetV2)
    * @type {string}
    */
   get title() {
-    return `${game.i18n.localize("PF1.Rest")}: ${this.actor.name}`;
+    return `${game.i18n.localize("PF1.Rest.Verb")}: ${this.actor.name}`;
   }
 
   /* -------------------------------------------- */

@@ -632,9 +632,9 @@ export class ActorBasePF extends Actor {
       }
 
       if (encMaxDex !== null) {
-        const encLabel = game.i18n.localize("PF1.Encumbrance");
+        const encLabel = game.i18n.localize("PF1.Encumbrance.Label");
         let maxDexLabel = new Intl.NumberFormat(undefined, { signDisplay: "always" }).format(encMaxDex);
-        maxDexLabel = `${game.i18n.localize("PF1.MaxDexShort")} ${maxDexLabel}`;
+        maxDexLabel = `${game.i18n.localize("PF1.MaxDex.Short")} ${maxDexLabel}`;
         sources.push(
           new pf1.components.SourceInfo(maxDexLabel, null, {
             name: encLabel,
@@ -657,7 +657,7 @@ export class ActorBasePF extends Actor {
           encACPPenalty = 6;
           break;
       }
-      const encLabel = game.i18n.localize("PF1.Encumbrance");
+      const encLabel = game.i18n.localize("PF1.Encumbrance.Label");
       if (encACPPenalty !== null) {
         sources.push(new pf1.components.SourceInfo(encACPPenalty, null, { name: encLabel, negative: true }));
       }
@@ -803,7 +803,7 @@ export class ActorBasePF extends Actor {
         for (const entry of [armor, shield]) {
           if (Number.isFinite(entry.value)) {
             let maxDexLabel = new Intl.NumberFormat(undefined, { signDisplay: "always" }).format(entry.value);
-            maxDexLabel = `${game.i18n.localize("PF1.MaxDexShort")} ${maxDexLabel}`;
+            maxDexLabel = `${game.i18n.localize("PF1.MaxDex.Short")} ${maxDexLabel}`;
             sources.push(
               new pf1.components.SourceInfo(maxDexLabel, null, {
                 raw: entry.value,

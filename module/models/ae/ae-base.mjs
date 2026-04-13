@@ -24,7 +24,7 @@ export class AEBaseModel extends foundry.abstract.TypeDataModel {
         required: false,
         initial: undefined, // HACK: Without unlinked actors start erroring about nulls
         nullable: false,
-        label: "PF1.Initiative",
+        label: "PF1.Initiative.Label",
       }),
       // Arbitrary level
       level: new fields.NumberField({

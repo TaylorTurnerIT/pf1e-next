@@ -68,6 +68,6 @@ export class WeaponSheetPF extends PhysicalItemSheetPF {
     await item.createItemLink("children", newAttack, undefined, { interactive: true });
 
     // Notify user
-    ui.notifications.success("PF1.NotificationCreatedAttack", { format: { item: item.name } });
+    ui.notifications.success("PF1.Notifications.CreatedAttack", { format: { item: item.name } });
   }
 }

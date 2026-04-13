@@ -8,7 +8,7 @@
 
     {{! Caster Level }}
     <div class="info-box spellcasting-cl draggable" data-action="rollCasterLevel" data-drag="cl" data-tooltip-extended="spellbook.{{bookId}}.level">
-      <h5 class="rollable">{{localize "PF1.CasterLevel"}}</h5>
+      <h5 class="rollable">{{localize "PF1.CasterLevel.Label"}}</h5>
       <span class="value">{{numberFormat spellbook.cl.total sign=true decimals=0}}</span>
     </div>
 
@@ -16,7 +16,7 @@
     {{#if @root.asf}}
     {{! TODO: Make sure this book suffers from ASF }}
     <div class="info-box asf" data-tooltip-extended="asf">
-      <h5>{{localize "PF1.ArcaneSpellFailureAbbr"}}</h5>
+      <h5>{{localize "PF1.ASF.Abbr"}}</h5>
       <span class="value">{{@root.asf.total}}%</span>
     </div>
     {{/if}}
@@ -53,24 +53,24 @@
   <div class="hide spellbook-config spellbook-info_{{bookId}} {{#if (lookup @root.hiddenElems (concat "spellbook-info_" bookId))}}collapsed{{/if}}">
     <div class="spellbook-info">
     <h3>{{localize "PF1.Concentration.Label"}}</h3>
-    <h3>{{localize "PF1.CasterLevel"}}</h3>
+    <h3>{{localize "PF1.CasterLevel.Label"}}</h3>
     <div class="form-group spellcasting-bonus-formulas">
       <h3>{{localize "PF1.BonusFormula"}}</h3>
       <div class="form-fields">
         <input class="formula" type="text" name="system.spells.{{bookId}}.concentrationFormula"
-          value="{{spellbook.concentrationFormula}}" placeholder="{{localize "PF1.ConcentrationBonusFormula"}}">
+          value="{{spellbook.concentrationFormula}}" placeholder="{{localize "PF1.Concentration.BonusFormula"}}">
       </div>
     </div>
     <div class="form-group spellcasting-bonus-formulas">
       <h3>{{localize "PF1.BonusFormula"}}</h3>
       <div class="form-fields">
         <input class="formula" type="text" name="system.spells.{{bookId}}.cl.formula"
-          value="{{spellbook.cl.formula}}" placeholder="{{localize "PF1.CasterLevelBonusFormula"}}">
+          value="{{spellbook.cl.formula}}" placeholder="{{localize "PF1.CasterLevel.Bonus"}}">
       </div>
     </div>
     {{! Notes }}
     <div class="flexrow spellcasting-notes">
-      <textarea name="system.spells.{{bookId}}.concentrationNotes" placeholder="{{localize "PF1.ConcentrationNotes"}}">{{spellbook.concentrationNotes}}</textarea>
+      <textarea name="system.spells.{{bookId}}.concentrationNotes" placeholder="{{localize "PF1.Concentration.Notes"}}">{{spellbook.concentrationNotes}}</textarea>
     </div>
     <div class="flexrow spellcasting-notes">
       <textarea name="system.spells.{{bookId}}.clNotes" placeholder="{{localize "PF1.CasterLevelNotes"}}">{{spellbook.clNotes}}</textarea>
@@ -78,7 +78,7 @@
 
     <div class="spell-settings">
         <div class="form-group spellcasting-class" data-tooltip-extended="spellbook.{{bookId}}.class">
-          <h3>{{localize "PF1.SpellcastingClass"}}</h3>
+          <h3>{{localize "PF1.SpellCasting.Class"}}</h3>
           <div class="form-fields">
             <select name="system.spells.{{bookId}}.class">
               <option value="">{{localize "PF1.None"}}</option>
@@ -88,7 +88,7 @@
         </div>
 
         <div class="form-group spellcasting-ability" data-tooltip-extended="spellbook.{{bookId}}.ability">
-          <h3>{{localize "PF1.SpellcastingAbility"}}</h3>
+          <h3>{{localize "PF1.SpellCasting.Ability"}}</h3>
           <div class="form-fields">
             <select name="system.spells.{{bookId}}.ability">
               {{selectOptions @root.config.abilities selected=spellbook.ability}}
@@ -106,7 +106,7 @@
         </div>
 
         <div class="form-group formulas">
-          <h3>{{localize "PF1.BaseDCFormula"}}</h3>
+          <h3>{{localize "PF1.DC.BaseFormula"}}</h3>
           <div class="form-fields">
             <input class="formula" type="text" name="system.spells.{{bookId}}.baseDCFormula"
               value="{{spellbook.baseDCFormula}}" placeholder="10 + @sl + @ablMod">
@@ -114,7 +114,7 @@
         </div>
 
         <div class="form-group spell-slot-ability-bonus">
-          <h3>{{localize "PF1.SpellSlotAbilityBonus"}}</h3>
+          <h3>{{localize "PF1.Spellbook.Config.AbilityBonus"}}</h3>
           <div class="form-fields">
             <input class="formula" type="text" name="system.spells.{{bookId}}.spellSlotAbilityBonusFormula"
               value="{{spellbook.spellSlotAbilityBonusFormula}}" placeholder="{{localize "PF1.Formula"}}">
@@ -122,7 +122,7 @@
         </div>
 
         <div class="form-group alt-name">
-          <h3>{{localize "PF1.SpellbookName"}}</h3>
+          <h3>{{localize "PF1.Spellbook.Name"}}</h3>
           <div class="form-fields">
             <input type="text" name="system.spells.{{bookId}}.name"
               value="{{spellbook.name}}" placeholder="{{spellbook.label}}">
@@ -130,27 +130,27 @@
         </div>
 
         <div class="form-group domain-slot-value">
-          <h3>{{localize "PF1.DomainSlotValue"}}</h3>
+          <h3>{{localize "PF1.Spellbook.Config.DomainSlots"}}</h3>
           <div class="form-fields">
             <input type="number" min="0" step="1"
               name="system.spells.{{bookId}}.domainSlotValue" placeholder="0"
-              value="{{spellbook.domainSlotValue}}" data-tooltip="PF1.DomainSlotValueDesc">
+              value="{{spellbook.domainSlotValue}}" data-tooltip="PF1.Spellbook.Config.DomainSlotsHint">
           </div>
         </div>
 
         {{#if spellbook.spellPoints.useSystem}}
         <div class="form-group spell-points">
-          <h3>{{localize "PF1.SpellPoints"}}</h3>
+          <h3>{{localize "PF1.SpellPoints.Label"}}</h3>
           <div class="form-fields">
             <input class="formula" type="text" name="system.spells.{{bookId}}.spellPoints.maxFormula"
-            value="{{spellbook.spellPoints.maxFormula}}" placeholder="{{localize "PF1.MaxFormula"}}" data-tooltip="PF1.MaxFormula">
+            value="{{spellbook.spellPoints.maxFormula}}" placeholder="{{localize "PF1.SpellPoints.MaxFormula"}}" data-tooltip="PF1.SpellPoints.MaxFormula">
           </div>
         </div>
         <div class="form-group spell-points-rest">
-          <h3>└ {{localize "PF1.RestoredOnRest"}}</h3>
+          <h3>└ {{localize "PF1.SpellPoints.Restore"}}</h3>
           <div class="form-fields">
             <input class="formula" type="text" name="system.spells.{{bookId}}.spellPoints.restoreFormula"
-              value="{{spellbook.spellPoints.restoreFormula}}" placeholder="{{localize "PF1.SpellPointsMax"}}" data-tooltip="PF1.Formula">
+              value="{{spellbook.spellPoints.restoreFormula}}" placeholder="{{localize "PF1.SpellPoints.Max"}}" data-tooltip="PF1.Formula">
           </div>
         </div>
         {{/if}}
@@ -172,26 +172,26 @@
     <div class="spell-settings">
         <label class="checkbox">
           <input type="checkbox" name="system.spells.{{bookId}}.arcaneSpellFailure"
-            {{checked spellbook.arcaneSpellFailure}}> {{localize "PF1.ArcaneSpellFailure"}}
+            {{checked spellbook.arcaneSpellFailure}}> {{localize "PF1.ASF.Label"}}
         </label>
         <div class="flexrow stacked autoslots">
           <label class="checkbox">
-            <input type="checkbox" name="system.spells.{{bookId}}.autoSlots" {{checked spellbook.autoSlots}}> {{localize "PF1.AutoCalculateSpellSlots"}}
+            <input type="checkbox" name="system.spells.{{bookId}}.autoSlots" {{checked spellbook.autoSlots}}> {{localize "PF1.Spellbook.Config.Auto"}}
           </label>
-          <label class="checkbox" {{#if (not spellbook.autoSlots)}}data-tooltip="PF1.RequiresAutoSlots"{{/if}}>
+          <label class="checkbox" {{#if (not spellbook.autoSlots)}}data-tooltip="PF1.Spellbook.Config.AutoSlotsRequired"{{/if}}>
             <input type="checkbox" name="system.spells.{{bookId}}.abilityScoreBonusSlots"
-              {{checked spellbook.abilityScoreBonusSlots}}> {{localize "PF1.AutomaticSpellSlots"}}
+              {{checked spellbook.abilityScoreBonusSlots}}> {{localize "PF1.Spellbook.Config.AbilitySlots"}}
           </label>
         </div>
-        <label class="checkbox" {{#if spellbook.autoSlots}}data-tooltip="PF1.AutoSlotIncompatible" {{/if}}>
+        <label class="checkbox" {{#if spellbook.autoSlots}}data-tooltip="PF1.Spellbook.Config.AutoSlotsConflict" {{/if}}>
             <input type="checkbox" name="system.spells.{{bookId}}.spellPoints.useSystem"
               {{disabled spellbook.autoSlots}}
-              {{checked spellbook.spellPoints.useSystem}}> {{localize "PF1.UseSpellPoints"}}
+              {{checked spellbook.spellPoints.useSystem}}> {{localize "PF1.Spellbook.Config.SpellPoints"}}
         </label>
         <div class="flexrow stacked special">
           <label class="checkbox">
             <input type="checkbox" name="system.spells.{{bookId}}.hasCantrips"
-              {{checked spellbook.hasCantrips}}> {{localize "PF1.HasCantrips"}}
+              {{checked spellbook.hasCantrips}}> {{localize "PF1.Spellbook.Config.Cantrips"}}
           </label>
           <label class="checkbox">
             <input type="checkbox" name="system.spells.{{bookId}}.limitedCantrips"
@@ -200,7 +200,7 @@
           </label>
           <label class="checkbox">
             <input type="checkbox" name="system.spells.{{bookId}}.noAbilityLimit"
-              {{checked spellbook.noAbilityLimit}}> {{localize "PF1.NoCastingAbilityLimit"}}
+              {{checked spellbook.noAbilityLimit}}> {{localize "PF1.Spellbook.Config.NoAbilityLimit"}}
           </label>
         </div>
         <div class="form-group">
@@ -319,7 +319,7 @@
 {{! Spell Point display }}
 {{#if spellbook.spellPoints.useSystem}}
 <div class="spell-points-current" data-tooltip-extended="spellbook.{{bookId}}.spellPoints">
-  <h3>{{localize "PF1.SpellPoints"}}</h3>
+  <h3>{{localize "PF1.SpellPoints.Label"}}</h3>
   <span class="value text-box direct allow-relative wheel-adjust" name="system.spells.{{bookId}}.spellPoints.value"
     data-dtype="Number">{{spellbook.spellPoints.value}}</span>
   <span class="sep"> / </span>
@@ -368,11 +368,11 @@
       </div>
       {{/unless}}
 
-      <div class="item-detail item-actions"><i class="pf-icon pf-gears" data-tooltip="PF1.ActionPlural"></i></div>
+      <div class="item-detail item-actions"><i class="pf-icon pf-gears" data-tooltip="PF1.Action.many"></i></div>
 
       <div class="item-detail spell-activation"><i class="pf-icon pf-hourglass" data-tooltip="PF1.ActivationTime"></i></div>
 
-      <div class="item-detail spell-components"><i class="pf-icon pf-expense" data-tooltip="PF1.Components"></i></div>
+      <div class="item-detail spell-components"><i class="pf-icon pf-expense" data-tooltip="PF1.SpellComponents.Short"></i></div>
 
       <div class="item-detail spell-school"><i class="pf-icon pf-spell-book" data-tooltip="PF1.SpellSchool"></i></div>
 
@@ -380,7 +380,7 @@
       <div class="item-controls">
         {{#if valid}}
         {{#if interface.create}}
-        <a class="item-control item-create" data-action="createItem" data-tooltip="PF1.CreateItem" data-create="{{path}}" data-level="{{level}}" data-book="{{../bookId}}">
+        <a class="item-control item-create" data-action="createItem" data-tooltip="PF1.Create.Item.Verb" data-create="{{path}}" data-level="{{level}}" data-book="{{../bookId}}">
           <i class="fa-solid fa-plus" inert></i>
         </a>
         {{/if}}
@@ -431,7 +431,7 @@
         {{#if ../valid}}
         <div class="item-action">
           <a class="item-control item-action action roll {{#if @root.edit}}disabled{{/if}}" data-action="useItem"
-            data-tooltip-html="{{localize "PF1.UseSpell"}}
+            data-tooltip-html="{{localize "PF1.Use.Item.spell"}}
               {{#if labels.range}}<br>{{labels.range}}{{/if}}
               {{#if labels.save}}<br>{{labels.save}}{{/if}}">
             <i class="fa-solid fa-dice-d20" inert></i>
@@ -451,9 +451,9 @@
 
       {{#if (and @root.owner @root.edit)}}
       <div class="item-controls">
-        <a class="item-control item-edit" data-action="editItem" data-tooltip="PF1.EditItem"><i class="fa-solid fa-edit fa-fw" inert></i></a>
-        <a class="item-control item-duplicate" data-action="dupeItem" data-tooltip="PF1.DuplicateItem"><i class="fa-solid fa-copy fa-fw" inert></i></a>
-        <a class="item-control item-delete" data-action="deleteItem" data-tooltip="PF1.DeleteItem"><i class="fa-solid fa-trash fa-fw" inert></i></a>
+        <a class="item-control item-edit" data-action="editItem" data-tooltip="PF1.Edit.Item"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+        <a class="item-control item-duplicate" data-action="dupeItem" data-tooltip="PF1.Duplicate.Item"><i class="fa-solid fa-copy fa-fw" inert></i></a>
+        <a class="item-control item-delete" data-action="deleteItem" data-tooltip="PF1.Delete.Item.Verb"><i class="fa-solid fa-trash fa-fw" inert></i></a>
       </div>
       {{/if}}
     </li>

@@ -30,7 +30,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       controls: [
         {
           icon: "fa-solid fa-dice-d20",
-          label: "PF1.Use",
+          label: "PF1.Use.Verb",
           action: "use",
           visible: function () {
             return this.item.actions?.size > 0;
@@ -182,7 +182,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       tabs: [
         { id: "description", label: "PF1.Description" },
         { id: "details", label: "PF1.Details" },
-        { id: "changes", label: "PF1.Changes.Plural", identified: true },
+        { id: "changes", label: "PF1.Changes.many", identified: true },
         { id: "links", label: "PF1.Links.Label" },
         { id: "advanced", label: "PF1.Advanced", identified: true },
       ],

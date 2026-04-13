@@ -315,7 +315,7 @@ export const registerActorItemAttackTests = () => {
         it("should not be able to attack without arrows", async () => {
           const usage = await items.longbow.use({ skipDialog: true });
           expect(usage.code).to.equal(pf1.actionUse.ERR_REQUIREMENT.INSUFFICIENT_AMMO, "out of ammo error");
-          expect(errorNotifications.pop()).to.be.equal(game.i18n.localize("PF1.AmmoDepleted"));
+          expect(errorNotifications.pop()).to.be.equal(game.i18n.localize("PF1.AmmoUsage.Depleted"));
         });
 
         describe("attack without ammo usage", () => {

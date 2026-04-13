@@ -6,21 +6,21 @@
         <h3>{{label}}</h3>
       </div>
 
-      {{#if interface.actions}}<div class="item-detail item-actions"><i class="pf-icon pf-gears" data-tooltip="PF1.ActionPlural"></i></div>{{/if}}
+      {{#if interface.actions}}<div class="item-detail item-actions"><i class="pf-icon pf-gears" data-tooltip="PF1.Action.many"></i></div>{{/if}}
 
       {{#if interface.value}}
       <div class="item-detail item-value"><i class="pf-icon pf-coins" data-tooltip="PF1.Value"></i></div>
       {{/if}}
-      <div class="item-detail item-weight"><i class="pf-icon pf-weight" src="systems/pf1/icons/actions/weight.svg" data-tooltip="PF1.Weight"></i></div>
+      <div class="item-detail item-weight"><i class="pf-icon pf-weight" src="systems/pf1/icons/actions/weight.svg" data-tooltip="PF1.Weight.Label"></i></div>
       {{#if @root.isGM}}
-      <div class="item-detail item-identified"><i class="pf-icon pf-magnifying-glass" data-tooltip="PF1.Identified"></i></div>
+      <div class="item-detail item-identified"><i class="pf-icon pf-magnifying-glass" data-tooltip="PF1.Identified.Label"></i></div>
       {{/if}}
-      <div class="item-detail item-uses"><i class="pf-icon pf-battery-pack" data-tooltip="PF1.ChargePlural"></i></div>
+      <div class="item-detail item-uses"><i class="pf-icon pf-battery-pack" data-tooltip="PF1.Charge.many"></i></div>
 
       {{#if @root.owner}}
       <div class="item-controls">
         {{#if interface.create}}
-        <a class="item-control item-create" data-action="createItem" data-tooltip="PF1.CreateItem" data-create="{{path}}">
+        <a class="item-control item-create" data-action="createItem" data-tooltip="PF1.Create.Item.Verb" data-create="{{path}}">
           <i class="fa-solid fa-plus" inert></i>
         </a>
         <a data-action="browse" data-category="items" data-tooltip="PF1.CompendiumBrowser.Browse"><i class="fa-solid fa-folder-plus" inert></i></a>
@@ -42,7 +42,7 @@
         <div class="item-action">
           {{#if showIdentified}}
           {{#if hasAction}}
-          <a class="item-control item-action action roll {{#if @root.edit}}disabled{{/if}}" data-action="useItem" data-tooltip="PF1.UseItem">
+          <a class="item-control item-action action roll {{#if @root.edit}}disabled{{/if}}" data-action="useItem" data-tooltip="PF1.Use.Item.Generic">
             <i class="fa-solid fa-dice-d20" inert></i>
           </a>
           {{/if}}
@@ -82,10 +82,10 @@
       <div class="item-controls">
         <a class="item-control item-quantity-add" data-action="adjustQuantity" data-quantity="1" data-tooltip="PF1.QuantityAdd"><i class="fa-solid fa-plus fa-fw" inert></i></a>
         <a class="item-control item-quantity-subtract{{#if isEmpty}} disabled{{/if}}" data-action="adjustQuantity" data-quantity="-1" data-tooltip="PF1.QuantitySub"><i class="fa-solid fa-minus fa-fw" inert></i></a>
-        <a class="item-control item-edit" data-action="editItem" data-tooltip="PF1.EditItem"><i class="fa-solid fa-edit fa-fw" inert></i></a>
-        <a class="item-control item-duplicate" data-action="dupeItem"  data-tooltip="PF1.DuplicateItem"><i class="fa-solid fa-copy fa-fw" inert></i></a>
+        <a class="item-control item-edit" data-action="editItem" data-tooltip="PF1.Edit.Item"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+        <a class="item-control item-duplicate" data-action="dupeItem"  data-tooltip="PF1.Duplicate.Item"><i class="fa-solid fa-copy fa-fw" inert></i></a>
         {{#if @root.owned}}<a class="item-control item-take" data-action="takeItem" data-tooltip="PF1.Containers.Contents.Take"><i class="fa-solid fa-arrow-alt-circle-down fa-fw" inert></i></a>{{/if}}
-        <a class="item-control item-delete" data-action="deleteItem" data-tooltip="PF1.DeleteItem"><i class="fa-solid fa-trash fa-fw" inert></i></a>
+        <a class="item-control item-delete" data-action="deleteItem" data-tooltip="PF1.Delete.Item.Verb"><i class="fa-solid fa-trash fa-fw" inert></i></a>
       </div>
       {{/if}}
     </li>

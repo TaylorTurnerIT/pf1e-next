@@ -152,7 +152,7 @@ export const createSaveMacro = async (saveId, uuid, slot) => {
   const actor = fromUuidSync(uuid);
   if (!actor) return;
 
-  const saveName = game.i18n.localize("PF1.SavingThrow" + saveId.capitalize());
+  const saveName = game.i18n.localize("PF1.SavingThrow.one" + saveId.capitalize());
 
   const command = `fromUuidSync("${actor.uuid}")\n\t.rollSavingThrow("${saveId}");`;
   const name = game.i18n.format("PF1.RollSaveMacroName", { actor: actor.name, type: saveName });

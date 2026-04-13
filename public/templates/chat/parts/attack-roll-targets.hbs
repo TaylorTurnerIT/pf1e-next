@@ -1,18 +1,18 @@
 <div class="attack-targets">
-  <h2>{{localize "PF1.Targets"}}</h2>
+  <h2>{{localize "PF1.Target.many"}}</h2>
   {{#each targets}}
     <div class="target" data-uuid="{{uuid}}">
       {{!-- Saving Throws --}}
       <div class="saving-throws" data-gm-sensitive-uuid="{{uuid}}">
-        <div class="fort" data-action="save" data-save="fort" data-tooltip="PF1.SavingThrowFort">
+        <div class="fort" data-action="save" data-save="fort" data-tooltip="PF1.SavingThrow.fort">
           <i class="pf-icon pf-heart-plus"></i>
           <span class="value"></span>
         </div>
-        <div class="ref" data-action="save" data-save="ref" data-tooltip="PF1.SavingThrowRef">
+        <div class="ref" data-action="save" data-save="ref" data-tooltip="PF1.SavingThrow.ref">
           <i class="pf-icon pf-divert"></i>
           <span class="value"></span>
         </div>
-        <div class="will" data-action="save" data-save="will" data-tooltip="PF1.SavingThrowWill">
+        <div class="will" data-action="save" data-save="will" data-tooltip="PF1.SavingThrow.will">
           <i class="pf-icon pf-brain"></i>
           <span class="value"></span>
         </div>
@@ -24,26 +24,26 @@
       {{!-- AC --}}
       {{#if @root.action.isCombatManeuver}}
       <div class="cmd" data-gm-sensitive-uuid="{{uuid}}">
-        <div class="normal" data-tooltip="PF1.CMDAbbr">
+        <div class="normal" data-tooltip="PF1.CMD.Abbr">
           <i class="fa-solid fa-shield-alt" inert></i>
           <span class="value">{{actor.system.attributes.cmd.total}}</span>
         </div>
-        <div class="flatFooted" data-tooltip="PF1.CMDFlatFooted">
+        <div class="flatFooted" data-tooltip="PF1.CMD.FF.Label">
           <i class="fa-solid fa-shoe-prints" inert></i>
           <span class="value">{{actor.system.attributes.cmd.flatFootedTotal}}</span>
         </div>
       </div>
       {{else}}
       <div class="ac" data-action="showDefenses" data-gm-sensitive-uuid="{{uuid}}">
-        <div class="normal" data-tooltip="PF1.ACNormal">
+        <div class="normal" data-tooltip="PF1.AC.Abbr">
           <i class="fa-solid fa-shield-alt" inert></i>
           <span class="value">{{actor.system.attributes.ac.normal.total}}</span>
         </div>
-        <div class="touch" data-tooltip="PF1.ACTouch">
+        <div class="touch" data-tooltip="PF1.AC.Touch.Label">
           <i class="fa-solid fa-hand-point-up" inert></i>
           <span class="value">{{actor.system.attributes.ac.touch.total}}</span>
         </div>
-        <div class="flatFooted" data-tooltip="PF1.ACFlatFooted">
+        <div class="flatFooted" data-tooltip="PF1.AC.FF.Label">
           <i class="fa-solid fa-shoe-prints" inert></i>
           <span class="value">{{actor.system.attributes.ac.flatFooted.total}}</span>
         </div>

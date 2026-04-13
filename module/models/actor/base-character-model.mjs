@@ -1573,7 +1573,7 @@ export class BaseCharacterModel extends BaseActorModel {
           formula: `-@abilities.${a}.drain`,
           target: `~${a}Drain`,
           type: "untyped",
-          flavor: game.i18n.localize("PF1.AbilityDrain"),
+          flavor: game.i18n.localize("PF1.AbilityScore.Drain"),
           priority: -750,
         })
       );
@@ -1628,7 +1628,7 @@ export class BaseCharacterModel extends BaseActorModel {
             formula: total,
             target: a,
             type: "untypedPerm",
-            flavor: game.i18n.localize("PF1.SavingThrowGoodFractionalBonus"),
+            flavor: game.i18n.localize("PF1.SavingThrow.GoodBonus"),
             builtIn: true,
           })
         );
@@ -1677,7 +1677,7 @@ export class BaseCharacterModel extends BaseActorModel {
             operator: "add",
             target: "wounds",
             type: "untyped",
-            flavor: game.i18n.localize("PF1.AbilityDamage"),
+            flavor: game.i18n.localize("PF1.AbilityScore.Damage"),
             builtIn: true,
           }),
           // > When a creature takes a penalty to its Constitution score or its Constitution is drained,
@@ -1687,7 +1687,7 @@ export class BaseCharacterModel extends BaseActorModel {
             operator: "add",
             target: "wounds",
             type: "untyped",
-            flavor: game.i18n.localize(`PF1.Ability${hpAbility.capitalize()}Pen`),
+            flavor: game.i18n.localize(`PF1.AbilityScore.one${hpAbility.capitalize()}Pen`),
             builtIn: true,
           }),
           new pf1.components.ItemChange({
@@ -1695,7 +1695,7 @@ export class BaseCharacterModel extends BaseActorModel {
             operator: "add",
             target: "wounds",
             type: "untyped",
-            flavor: game.i18n.localize("PF1.AbilityDrain"),
+            flavor: game.i18n.localize("PF1.AbilityScore.Drain"),
             builtIn: true,
           })
         );
@@ -1716,7 +1716,7 @@ export class BaseCharacterModel extends BaseActorModel {
             target: `skill.~${target}`,
             type: "base",
             operator: "add",
-            flavor: game.i18n.localize("PF1.SkillRankPlural"),
+            flavor: game.i18n.localize("PF1.Skill.Rank.many"),
           })
         );
         if (skill.cs) {
@@ -1756,7 +1756,7 @@ export class BaseCharacterModel extends BaseActorModel {
             target: `skill.~${target}`,
             type: "untyped",
             operator: "add",
-            flavor: game.i18n.localize("PF1.ACPLong"),
+            flavor: game.i18n.localize("PF1.ACP.Label"),
           })
         );
       }
@@ -1795,7 +1795,7 @@ export class BaseCharacterModel extends BaseActorModel {
         operator: "add",
         target: "~attackCore",
         type: "untypedPerm",
-        flavor: game.i18n.localize("PF1.BAB"),
+        flavor: game.i18n.localize("PF1.BAB.Label"),
         builtIn: true,
       }),
       // Negative levels to attack
@@ -1813,7 +1813,7 @@ export class BaseCharacterModel extends BaseActorModel {
         operator: "add",
         target: "~attackCore",
         type: "untyped",
-        flavor: game.i18n.localize("PF1.ACPLong"),
+        flavor: game.i18n.localize("PF1.ACP.Label"),
         builtIn: true,
       }),
       // Add variables to CMD
@@ -1823,7 +1823,7 @@ export class BaseCharacterModel extends BaseActorModel {
         operator: "add",
         target: "cmd",
         type: "untypedPerm",
-        flavor: game.i18n.localize("PF1.BAB"),
+        flavor: game.i18n.localize("PF1.BAB.Label"),
         builtIn: true,
       })
     );
@@ -1877,7 +1877,7 @@ export class BaseCharacterModel extends BaseActorModel {
           target: "init",
           type: "untyped",
           priority: -100,
-          flavor: game.i18n.localize("PF1.ACPLong"),
+          flavor: game.i18n.localize("PF1.ACP.Label"),
           builtIn: true,
         })
       );
@@ -2146,7 +2146,7 @@ export class BaseCharacterModel extends BaseActorModel {
           formula: this.details.bonusSkillRankFormula,
           target: "bonusSkillRanks",
           type: "untyped",
-          flavor: game.i18n.localize("PF1.SkillBonusRankFormula"),
+          flavor: game.i18n.localize("PF1.Skill.Rank.BonusFormula"),
         })
       );
     }
@@ -2423,12 +2423,12 @@ export class BaseCharacterModel extends BaseActorModel {
         if (encLevel >= encLevels.heavy) {
           if (!chFlags.has("noHeavyEncumbrance")) {
             reducedSpeed = true;
-            sInfo.name = game.i18n.localize("PF1.HeavyEncumbrance");
+            sInfo.name = game.i18n.localize("PF1.Encumbrance.Heavy");
           }
         } else if (encLevel >= encLevels.medium) {
           if (!chFlags.has("noMediumEncumbrance")) {
             reducedSpeed = true;
-            sInfo.name = game.i18n.localize("PF1.MediumEncumbrance");
+            sInfo.name = game.i18n.localize("PF1.Encumbrance.Medium");
           }
         }
       }
@@ -2675,7 +2675,7 @@ export class BaseCharacterModel extends BaseActorModel {
       ...options,
       parts,
       rollData,
-      flavor: game.i18n.format("PF1.SavingThrowRoll", { save: label }),
+      flavor: game.i18n.format("PF1.SavingThrow.RollLabel", { save: label }),
       subject: { save: saveId },
       chatTemplateData: { properties },
       properties,

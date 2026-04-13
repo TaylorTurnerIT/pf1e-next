@@ -9,8 +9,8 @@ async function duplicateCombatantInitiativeDialog(combatantId) {
   if (!combatant) return void ui.notifications.warn(game.i18n.localize("PF1.Warning.NoCombatantFound"));
 
   const offset = await pf1.utils.dialog.getNumber({
-    title: `${game.i18n.localize("PF1.DuplicateInitiative")}: ${combatant.name}`,
-    label: game.i18n.localize("PF1.InitiativeOffset"),
+    title: `${game.i18n.localize("PF1.Duplicate.Initiative")}: ${combatant.name}`,
+    label: game.i18n.localize("PF1.Initiative.Offset"),
     initial: 0,
     classes: ["duplicate-initiative"],
   });
@@ -28,7 +28,7 @@ async function duplicateCombatantInitiativeDialog(combatantId) {
  */
 function addCombatTrackerContextOptions(html, entries) {
   entries.push({
-    name: "PF1.DuplicateInitiative",
+    name: "PF1.Duplicate.Initiative",
     icon: '<i class="fa-solid fa-dice-d20"></i>',
     callback: (/** @type {HTMLLIElement} */ li) => {
       duplicateCombatantInitiativeDialog(li.dataset.combatantId);
@@ -111,7 +111,7 @@ export class CombatPF extends Combat {
 
       // Produce an initiative roll for the Combatant
       const roll = combatant.getInitiativeRoll(formula, d20, bonus);
-      roll.options.flavor = game.i18n.format("PF1.Check", { type: game.i18n.localize("PF1.Initiative") });
+      roll.options.flavor = game.i18n.format("PF1.Check", { type: game.i18n.localize("PF1.Initiative.Label") });
 
       // Produce an initiative roll for the Combatant
       await roll.evaluate();
@@ -205,7 +205,8 @@ export class CombatPF extends Combat {
       window: {
         icon: "fa-solid fa-dice-d20",
         title:
-          (name ? name + " – " : "") + game.i18n.format("PF1.Check", { type: game.i18n.localize("PF1.Initiative") }),
+          (name ? name + " – " : "") +
+          game.i18n.format("PF1.Check", { type: game.i18n.localize("PF1.Initiative.Label") }),
       },
       position: { width: 420 },
       content: await foundry.applications.handlebars.renderTemplate(template, dialogData),
@@ -214,7 +215,7 @@ export class CombatPF extends Combat {
           action: "roll",
           default: true,
           icon: "fa-solid fa-dice-d20",
-          label: game.i18n.localize("PF1.Roll"),
+          label: game.i18n.localize("PF1.Roll.Label"),
           callback: (event, button) => new foundry.applications.ux.FormDataExtended(button.form).object,
         },
       ],

@@ -7,7 +7,7 @@ export class NumberRangeFilter extends TextFilter {
   /** @inheritdoc */
   static inputs = [
     { key: "min", label: "PF1.Minimum", placeholder: "0", type: "number" },
-    { key: "max", label: "PF1.Maximum", placeholder: "∞", type: "number" },
+    { key: "max", label: "PF1.Mac.Label", placeholder: "∞", type: "number" },
   ];
 
   /** @inheritdoc */

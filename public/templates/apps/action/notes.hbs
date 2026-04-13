@@ -13,7 +13,7 @@
     <li class="note" data-index="{{@index}}">
       <input type="text" value="{{this}}" name="{{../name}}.{{@index}}">
       <div class="controls entry" data-index="{{@index}}">
-        <a class="delete-entry" data-action="deleteCardNote" data-index="{{@index}}" data-name="{{../name}}" data-tooltip="PF1.Delete"><i class="fa-solid fa-minus fa-fw" inert></i></a>
+        <a class="delete-entry" data-action="deleteCardNote" data-index="{{@index}}" data-name="{{../name}}" data-tooltip="PF1.Delete.Verb"><i class="fa-solid fa-minus fa-fw" inert></i></a>
       </div>
     </li>
   {{/each}}
@@ -25,6 +25,6 @@
 <h3 class="form-header">{{localize "PF1.Notes"}}</h3>
 
 {{!-- Effect Notes --}}
-{{~> "actionNotes" name="notes.effect" title="PF1.CardNotes.effect.Plural" hint="PF1.CardNotes.effect.Hint" notes=action.notes.effect css="effect"}}
+{{~> "actionNotes" name="notes.effect" title="PF1.CardNotes.effect.many" hint="PF1.CardNotes.effect.Hint" notes=action.notes.effect css="effect"}}
 {{!-- Footnotes --}}
-{{~> "actionNotes" name="notes.footer" title="PF1.CardNotes.footer.Plural" hint="PF1.CardNotes.footer.Hint" notes=action.notes.footer css="footnotes"}}
+{{~> "actionNotes" name="notes.footer" title="PF1.CardNotes.footer.many" hint="PF1.CardNotes.footer.Hint" notes=action.notes.footer css="footnotes"}}

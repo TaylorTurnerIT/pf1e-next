@@ -352,7 +352,7 @@ export class VehicleModel extends BaseActorModel {
         operator: "add",
         target: "~attackCore",
         type: "untypedPerm",
-        flavor: game.i18n.localize("PF1.BAB"),
+        flavor: game.i18n.localize("PF1.BAB.Label"),
         builtIn: true,
       })
     );
@@ -428,7 +428,7 @@ export class VehicleModel extends BaseActorModel {
 
         if (key === "stopped") {
           sources.push(
-            new pf1.components.SourceInfo(-5, null, { name: game.i18n.localize("PF1.AbilityDex") }),
+            new pf1.components.SourceInfo(-5, null, { name: game.i18n.localize("PF1.AbilityScores.dex.Label") }),
             new pf1.components.SourceInfo(-2, null, { name: game.i18n.localize("PF1.Vehicles.ACStoppedMotion") })
           );
         }
@@ -448,7 +448,7 @@ export class VehicleModel extends BaseActorModel {
 
         sources.push(
           new pf1.components.SourceInfo(sizeModSpecial, null, { name: game.i18n.localize("PF1.Size"), type: "size" }),
-          new pf1.components.SourceInfo(-5, null, { name: game.i18n.localize("PF1.AbilityDex") }),
+          new pf1.components.SourceInfo(-5, null, { name: game.i18n.localize("PF1.AbilityScores.dex.Label") }),
           new pf1.components.SourceInfo(-2, null, { name: game.i18n.localize("PF1.Vehicles.ACStoppedMotion") })
         );
         break;
@@ -526,8 +526,8 @@ export class VehicleModel extends BaseActorModel {
         header: game.i18n.localize("PF1.ConRes"),
         value: [
           { text: pf1.registry.conditions.get("bleed").name.toLowerCase() },
-          { text: game.i18n.localize("PF1.AbilityDamage").toLowerCase() },
-          { text: game.i18n.localize("PF1.AbilityDrain").toLowerCase() },
+          { text: game.i18n.localize("PF1.AbilityScore.Damage").toLowerCase() },
+          { text: game.i18n.localize("PF1.AbilityScore.Drain").toLowerCase() },
         ],
       },
     ];
@@ -541,7 +541,7 @@ export class VehicleModel extends BaseActorModel {
       ...options,
       parts,
       rollData,
-      flavor: game.i18n.format("PF1.SavingThrowRoll", { save: label }),
+      flavor: game.i18n.format("PF1.SavingThrow.RollLabel", { save: label }),
       subject: { save: savingThrowId },
       chatTemplateData: { properties },
       properties,
@@ -591,8 +591,8 @@ export class VehicleModel extends BaseActorModel {
     // Conditions
     const conditions = {
       bleed: pf1.registry.conditions.get("bleed").name,
-      abilityDamage: game.i18n.localize("PF1.AbilityDamage"),
-      abilityDrain: game.i18n.localize("PF1.AbilityDrain"),
+      abilityDamage: game.i18n.localize("PF1.AbilityScore.Damage"),
+      abilityDrain: game.i18n.localize("PF1.AbilityScore.Drain"),
     };
 
     // Get actor's token

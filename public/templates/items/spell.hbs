@@ -47,7 +47,7 @@
     {{/if}}
 
     <ul class="property-list components tags">
-      <h5>{{localize "PF1.Components"}}</h5>
+      <h5>{{localize "PF1.SpellComponents.Short"}}</h5>
       {{#if components.verbal}}
         <li class="property generic-tag">{{localize "PF1.SpellComponents.Type.verbal.Label"}}</li>
       {{/if}}
@@ -146,12 +146,12 @@
       {{!-- Descriptors --}}
       {{> "systems/pf1/templates/items/parts/spell-descriptors.hbs"}}
 
-      <h3 class="form-header">{{localize "PF1.SpellBook"}}</h3>
+      <h3 class="form-header">{{localize "PF1.Spellbook.one"}}</h3>
 
       {{!-- Spellbook --}}
       {{#if owned}}
       <div class="form-group">
-        <label>{{localize "PF1.SpellBook"}}</label>
+        <label>{{localize "PF1.Spellbook.one"}}</label>
         <div class="form-fields">
           <select name="system.spellbook">
             {{selectOptions spellbookChoices selected=source.spellbook}}
@@ -177,7 +177,7 @@
       <div class="form-group stacked">
         <div class="data-selector">
           <a class="entry-selector" data-action="editMap" data-for="system.learnedAt.class" data-fields="TYPES.Item.class;PF1.Level" data-type="number" data-title="PF1.LearnedAt"><i class="fa-solid fa-edit fa-fw" inert></i></a>
-          <label>{{localize "PF1.CasterLevel"}}</label>
+          <label>{{localize "PF1.CasterLevel.Label"}}</label>
         </div>
 
         <div class="data-selector">
@@ -197,17 +197,17 @@
       </div>
 
       {{!-- Misc --}}
-      <h3 class="form-header">{{localize "PF1.Misc"}}</h3>
+      <h3 class="form-header">{{localize "PF1.Misc.Label"}}</h3>
 
       <div class="spell-misc form-group stacked">
         <label class="checkbox">
           <input type="checkbox" name="system.sr" {{checked system.sr}}>
-          {{localize "PF1.SpellResistance"}}
+          {{localize "PF1.SpellResistance.Label"}}
         </label>
 
         <label class="checkbox">
           <input type="checkbox" name="system.clCheck" {{checked system.clCheck}}>
-          {{localize "PF1.CasterLevelCheck"}}
+          {{localize "PF1.CasterLevel.Check"}}
         </label>
 
         <label class="checkbox">
@@ -351,7 +351,7 @@
       {{/if}}
       {{#if usesSpellpoints}}
       <div class="form-group spellpoint-cost" data-tooltip="PF1.ChargeCostItemFormulaHint">
-        <label>{{localize "PF1.SpellPointsCost"}}</label>
+        <label>{{localize "PF1.SpellPoints.Cost"}}</label>
         <div class="form-fields">
           <input type="text" class="formula roll" name="system.spellPoints.cost" value="{{system.spellPoints.cost}}" placeholder="{{defaultChargeFormula}}">
         </div>
@@ -363,7 +363,7 @@
 
       {{!-- Caster Level Offset --}}
       <div class="form-group">
-        <label>{{localize "PF1.CasterLevelOffset"}}</label>
+        <label>{{localize "PF1.CasterLevel.Offset"}}</label>
         <div class="form-fields">
           <input type="number" name="system.clOffset" value="{{system.clOffset}}" placeholder="0" step="1">
         </div>
@@ -380,7 +380,7 @@
       {{!-- Spell Slot Cost --}}
       {{#if standardSlots}}
       <div class="form-group">
-        <label>{{localize "PF1.SpellSlotCost"}}</label>
+        <label>{{localize "PF1.ItemConfig.spell.SlotCost"}}</label>
         <div class="form-fields">
           <input type="number" name="system.slotCost" value="{{system.slotCost}}" placeholder="1" min="0" data-dtype="Number">
         </div>

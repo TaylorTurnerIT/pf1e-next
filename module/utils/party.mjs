@@ -180,7 +180,7 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
       buttons: [
         {
           type: "button",
-          label: "PF1.Rest",
+          label: "PF1.Rest.Verb",
           icon: "fa-solid fa-bed",
           action: "rest",
         },

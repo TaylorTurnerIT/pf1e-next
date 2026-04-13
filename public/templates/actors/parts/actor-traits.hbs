@@ -17,7 +17,7 @@
   </div>
 
   <div class="info-box stature" data-tooltip-extended="stature">
-    <h5>{{localize "PF1.Stature"}}</h5>
+    <h5>{{localize "PF1.Stature.Label"}}</h5>
     <span class="value">
       <select name="system.traits.stature" class="live" {{disabled @root.play}}>
         {{selectOptions config.actorStatures selected=system.traits.stature}}
@@ -51,7 +51,7 @@
   </li>
 
   <li class="trait aura {{#unless system.traits.aura.custom}}inactive{{/unless}}" data-tooltip-extended="aura">
-    <label>{{localize "PF1.Aura.Plural"}}</label>
+    <label>{{localize "PF1.Aura.many"}}</label>
     <div class="trait-fields">
       <input type="text" name="system.traits.aura.custom" value="{{system.traits.aura.custom}}" placeholder="{{localize "PF1.None"}}">
     </div>
@@ -159,7 +159,7 @@
 
   {{#if hasProficiencies}}
     <li class="trait weapon-proficiency {{traits.weaponProf.cssClass}}" data-tooltip-extended="proficiency.weapon">
-      <label>{{localize "PF1.Proficiency.Weapon.LabelPlural"}}</label>
+      <label>{{localize "PF1.Proficiency.Weapon.many"}}</label>
       <div class="trait-fields">
         <ul class="traits-list tag-list">
         {{#each traits.weaponProf.selected}}
@@ -167,11 +167,11 @@
         {{/each}}
         </ul>
       </div>
-      <a class="trait-control trait-selector" data-action="editTraits" data-for="system.traits.weaponProf" data-title="PF1.Proficiency.Weapon.LabelPlural" data-options="weaponProficiencies"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+      <a class="trait-control trait-selector" data-action="editTraits" data-for="system.traits.weaponProf" data-title="PF1.Proficiency.Weapon.many" data-options="weaponProficiencies"><i class="fa-solid fa-edit fa-fw" inert></i></a>
     </li>
 
     <li class="trait armor-proficiency {{traits.armorProf.cssClass}}" data-tooltip-extended="proficiency.armor">
-      <label>{{localize "PF1.Proficiency.Armor.LabelPlural"}}</label>
+      <label>{{localize "PF1.Proficiency.Armor.many"}}</label>
       <div class="trait-fields">
         <ul class="traits-list tag-list">
         {{#each traits.armorProf.selected}}
@@ -179,7 +179,7 @@
         {{/each}}
         </ul>
       </div>
-      <a class="trait-control trait-selector" data-action="editTraits" data-for="system.traits.armorProf" data-title="PF1.Proficiency.Armor.LabelPlural" data-options="armorProficiencies"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+      <a class="trait-control trait-selector" data-action="editTraits" data-for="system.traits.armorProf" data-title="PF1.Proficiency.Armor.many" data-options="armorProficiencies"><i class="fa-solid fa-edit fa-fw" inert></i></a>
     </li>
   {{/if}}
 

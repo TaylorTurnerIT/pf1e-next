@@ -53,7 +53,7 @@ export class LootSheetPF extends ActorSheetPF {
     primary: {
       initial: "inventory",
       tabs: [
-        { id: "inventory", label: "PF1.Inventory" },
+        { id: "inventory", label: "PF1.Inventory.Label" },
         { id: "notes", label: "PF1.Notes" },
       ],
     },
@@ -125,7 +125,7 @@ export class LootSheetPF extends ActorSheetPF {
       value: encumbrance.carriedWeight,
       carryLabel: pf1.settings.weight.metric
         ? game.i18n.format("PF1.CarryLabelKg", { kg: carriedWeight })
-        : game.i18n.format("PF1.CarryLabel", { lbs: carriedWeight }),
+        : game.i18n.format("PF1.Carry.Label", { lbs: carriedWeight }),
     };
   }
 }

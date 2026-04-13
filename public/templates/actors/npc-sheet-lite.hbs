@@ -25,7 +25,7 @@
       {{!-- Health --}}
       {{#unless useWoundsAndVigor}}
       <div class="health base-health info-box-header">
-        <h3>{{localize "PF1.HitPoints"}}</h3>
+        <h3>{{localize "PF1.Health.HitPoints.Label"}}</h3>
         <div class="info-box-joined current-max">
           <div class="info-box current">
             <h5>{{localize "PF1.Current"}}</h5>
@@ -35,14 +35,14 @@
           </div>
 
           <div class="info-box maximum">
-            <h5>{{localize "PF1.Maximum"}}</h5>
+            <h5>{{localize "PF1.Mac.Label"}}</h5>
             <span class="value {{#if @root.edit}}text-box direct{{/if}}" name="system.attributes.hp.base">
               {{system.attributes.hp.max}}
             </span>
           </div>
 
           <div class="info-box temporary">
-            <h5>{{localize "PF1.TempShort"}}</h5>
+            <h5>{{localize "PF1.Health.Temp.Short"}}</h5>
             <span class="value text-box direct allow-relative" name="system.attributes.hp.temp" data-dtype="Number">
               {{#if system.attributes.hp.temp}}{{system.attributes.hp.temp}}{{/if}}
             </span>
@@ -61,7 +61,7 @@
       {{!-- Wounds & Vigor --}}
       <div class="health wounds-vigor">
         <div class="vigor info-box-header">
-          <h3>{{localize "PF1.Vigor"}}</h3>
+          <h3>{{localize "PF1.Health.Vigor"}}</h3>
 
           <div class="info-box-joined current-max vigor">
             <div class="info-box current">
@@ -71,13 +71,13 @@
               </span>
             </div>
             <div class="info-box maximum">
-              <h5>{{localize "PF1.Maximum"}}</h5>
+              <h5>{{localize "PF1.Mac.Label"}}</h5>
               <span class="value {{#if @root.edit}}text-box direct{{/if}}" name="system.attributes.vigor.base">
                 {{system.attributes.vigor.max}}
               </span>
             </div>
             <div class="info-box temp">
-              <h5>{{localize "PF1.TempShort"}}</h5>
+              <h5>{{localize "PF1.Health.Temp.Short"}}</h5>
               <span class="value text-box direct allow-relative" name="system.attributes.vigor.temp" data-dtype="Number">
                 {{#if system.attributes.vigor.temp}}{{system.attributes.vigor.temp}}{{/if}}
               </span>
@@ -86,7 +86,7 @@
         </div>
 
         <div class="wounds info-box-header">
-          <h3>{{localize "PF1.Wounds"}}</h3>
+          <h3>{{localize "PF1.Health.Wounds"}}</h3>
 
           <div class="info-box-joined current-max wounds">
             <div class="info-box current">
@@ -96,7 +96,7 @@
               </span>
             </div>
             <div class="info-box maximum">
-              <h5>{{localize "PF1.Maximum"}}</h5>
+              <h5>{{localize "PF1.Mac.Label"}}</h5>
               <span class="value {{#if @root.edit}}text-box direct{{/if}}" name="system.attributes.wounds.base">
                 {{system.attributes.wounds.max}}
               </span>
@@ -109,7 +109,7 @@
       <div class="defenses">
         {{!-- Armor Class --}}
         <div class="info-box">
-          <h5>{{localize "PF1.ACNormal"}}</h5>
+          <h5>{{localize "PF1.AC.Abbr"}}</h5>
           <span class="value {{#if @root.edit}}text-box direct allow-null armor-class-input{{/if}}" name="system.attributes.ac.normal.value">
             {{system.attributes.ac.normal.total}}
           </span>
@@ -117,7 +117,7 @@
 
         {{!-- CMD --}}
         <div class="info-box">
-          <h5>{{localize "PF1.CMDAbbr"}}</h5>
+          <h5>{{localize "PF1.CMD.Abbr"}}</h5>
           <span class="value {{#if @root.edit}}text-box direct allow-null armor-class-input{{/if}}" name="system.attributes.cmd.value">
             {{system.attributes.cmd.total}}
           </span>
@@ -139,7 +139,7 @@
       <div class="miscellaneous">
         {{!-- BAB --}}
         <div class="info-box">
-          <h5><a {{#if @root.play}}class="rollable" data-action="rollBAB"{{/if}}>{{localize "PF1.BABAbbr"}}</a></h5>
+          <h5><a {{#if @root.play}}class="rollable" data-action="rollBAB"{{/if}}>{{localize "PF1.BAB.Abbr"}}</a></h5>
           <span class="value {{#if @root.edit}}text-box direct allow-null bab-input{{/if}}" name="system.attributes.bab.value">
             {{system.attributes.bab.total}}
           </span>
@@ -147,7 +147,7 @@
 
         {{!-- Initiative --}}
         <div class="info-box attribute initiative draggable">
-          <h5><a {{#if @root.play}}class="rollable" data-action="rollInit"{{/if}}>{{localize "PF1.Initiative"}}</a></h5>
+          <h5><a {{#if @root.play}}class="rollable" data-action="rollInit"{{/if}}>{{localize "PF1.Initiative.Label"}}</a></h5>
           <span class="value {{#if @root.edit}}text-box direct allow-null allow-relative{{/if}}" name="system.attributes.init.value" data-dtype="Number">
             {{system.attributes.init.total}}
           </span>
@@ -165,7 +165,7 @@
 
         {{!-- Stature --}}
         <div class="info-box attribute">
-          <h5>{{localize "PF1.Stature"}}</h5>
+          <h5>{{localize "PF1.Stature.Label"}}</h5>
           <div class="value">
             <select name="system.traits.stature" class="live" {{disabled @root.play}}>
               {{selectOptions config.actorStatures selected=system.traits.stature}}
@@ -186,14 +186,14 @@
 
               {{#if showTypes}}<div class="item-detail item-type"><i class="pf-icon pf-magic-palm" data-tooltip="PF1.Type"></i></div>{{/if}}
 
-              <div class="item-detail item-actions"><i class="pf-icon pf-gears" data-tooltip="PF1.ActionPlural"></i></div>
+              <div class="item-detail item-actions"><i class="pf-icon pf-gears" data-tooltip="PF1.Action.many"></i></div>
 
-              <div class="item-detail item-uses"><i class="pf-icon pf-battery-pack" data-tooltip="PF1.ChargePlural"></i></div>
+              <div class="item-detail item-uses"><i class="pf-icon pf-battery-pack" data-tooltip="PF1.Charge.many"></i></div>
 
               {{#if (and @root.owner @root.edit)}}
               <div class="item-controls">
                 {{#if interface.create}}
-                <a class="item-control item-create" data-action="createItem" data-tooltip="PF1.CreateItem" data-create="{{path}}">
+                <a class="item-control item-create" data-action="createItem" data-tooltip="PF1.Create.Item.Verb" data-create="{{path}}">
                   <i class="fa-solid fa-plus" inert></i>
                 </a>
                 {{/if}}
@@ -217,7 +217,7 @@
               <div class="item-detail item-actions">
                 <div class="item-action">
                   {{#if hasAction}}
-                  <a class="item-control item-action action roll {{#if @root.edit}}disabled{{/if}}" data-action="useItem" data-tooltip="PF1.PerformAttack">
+                  <a class="item-control item-action action roll {{#if @root.edit}}disabled{{/if}}" data-action="useItem" data-tooltip="PF1.Use.Item.attack">
                     <i class="fa-solid fa-dice-d20" inert></i>
                   </a>
                   {{/if}}
@@ -236,9 +236,9 @@
 
               {{#if (and @root.owner @root.edit)}}
               <div class="item-controls">
-                <a class="item-control item-edit" data-action="editItem" data-tooltip="PF1.EditItem"><i class="fa-solid fa-edit fa-fw" inert></i></a>
-                <a class="item-control item-duplicate" data-action="dupeItem" data-tooltip="PF1.DuplicateItem"><i class="fa-solid fa-copy fa-fw" inert></i></a>
-                <a class="item-control item-delete" data-action="deleteItem" data-tooltip="PF1.DeleteItem"><i class="fa-solid fa-trash fa-fw" inert></i></a>
+                <a class="item-control item-edit" data-action="editItem" data-tooltip="PF1.Edit.Item"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+                <a class="item-control item-duplicate" data-action="dupeItem" data-tooltip="PF1.Duplicate.Item"><i class="fa-solid fa-copy fa-fw" inert></i></a>
+                <a class="item-control item-delete" data-action="deleteItem" data-tooltip="PF1.Delete.Item.Verb"><i class="fa-solid fa-trash fa-fw" inert></i></a>
               </div>
               {{/if}}
             </li>

@@ -17,24 +17,24 @@
  * @enum {string}
  */
 export const abilities = /** @type {const} */ ({
-  str: "PF1.AbilityStr",
-  dex: "PF1.AbilityDex",
-  con: "PF1.AbilityCon",
-  int: "PF1.AbilityInt",
-  wis: "PF1.AbilityWis",
-  cha: "PF1.AbilityCha",
+  str: "PF1.AbilityScores.str.Label",
+  dex: "PF1.AbilityScores.dex.Label",
+  con: "PF1.AbilityScores.con.Label",
+  int: "PF1.AbilityScores.int.Label",
+  wis: "PF1.AbilityScores.wis.Label",
+  cha: "PF1.AbilityScores.cha.Label",
 });
 
 /**
  * The set of Ability Scores used within the system in short form
  */
 export const abilitiesShort = /** @type {const} */ ({
-  str: "PF1.AbilityShortStr",
-  dex: "PF1.AbilityShortDex",
-  con: "PF1.AbilityShortCon",
-  int: "PF1.AbilityShortInt",
-  wis: "PF1.AbilityShortWis",
-  cha: "PF1.AbilityShortCha",
+  str: "PF1.AbilityScores.str.Short",
+  dex: "PF1.AbilityScores.dex.Short",
+  con: "PF1.AbilityScores.con.Short",
+  int: "PF1.AbilityScores.int.Short",
+  wis: "PF1.AbilityScores.wis.Short",
+  cha: "PF1.AbilityScores.cha.Short",
 });
 
 /**
@@ -138,15 +138,15 @@ export const levelAbilityScoreFeature = /** @type {const} */ ({
  */
 export const savingThrows = /** @type {const} */ ({
   fort: {
-    label: "PF1.SavingThrowFort",
+    label: "PF1.SavingThrow.fort",
     ability: "con",
   },
   ref: {
-    label: "PF1.SavingThrowRef",
+    label: "PF1.SavingThrow.ref",
     ability: "dex",
   },
   will: {
-    label: "PF1.SavingThrowWill",
+    label: "PF1.SavingThrow.will",
     ability: "wis",
   },
 });
@@ -155,11 +155,11 @@ export const savingThrows = /** @type {const} */ ({
  * The types of classes
  */
 export const classTypes = /** @type {const} */ ({
-  base: "PF1.Subtypes.Item.class.base.Single",
-  prestige: "PF1.Subtypes.Item.class.prestige.Single",
-  npc: "PF1.Subtypes.Item.class.npc.Single",
-  racial: "PF1.Subtypes.Item.class.racial.Single",
-  mythic: "PF1.Subtypes.Item.class.mythic.Single",
+  base: "PF1.Subtypes.Item.class.base.one",
+  prestige: "PF1.Subtypes.Item.class.prestige.one",
+  npc: "PF1.Subtypes.Item.class.npc.one",
+  racial: "PF1.Subtypes.Item.class.racial.one",
+  mythic: "PF1.Subtypes.Item.class.mythic.one",
 });
 
 /**
@@ -294,9 +294,9 @@ export const favouredClassBonusIcons = /** @type {const} */ ({
  * The set of Armor Classes
  */
 export const ac = /** @type {const} */ ({
-  normal: "PF1.ACNormal",
-  touch: "PF1.ACTouch",
-  flatFooted: "PF1.ACFlatFooted",
+  normal: "PF1.AC.Abbr",
+  touch: "PF1.AC.Touch.Label",
+  flatFooted: "PF1.AC.FF.Label",
 });
 
 /* -------------------------------------------- */
@@ -373,36 +373,36 @@ export const weaponProficiencies = /** @type {const} */ ({
  * This describes the ways that an ability can be activated.
  */
 export const abilityActivationTypes = /** @type {const} */ ({
-  nonaction: "PF1.Activation.Types.nonaction.Single",
-  passive: "PF1.Activation.Types.passive.Single",
-  free: "PF1.Activation.Types.free.Single",
-  swift: "PF1.Activation.Types.swift.Single",
-  immediate: "PF1.Activation.Types.immediate.Single",
-  move: "PF1.Activation.Types.move.Single",
-  standard: "PF1.Activation.Types.standard.Single",
-  full: "PF1.Activation.Types.fullRound.Single",
-  attack: "PF1.Activation.Types.attack.Single",
-  aoo: "PF1.Activation.Types.aoo.Single",
-  round: "PF1.Activation.Types.round.Single",
-  minute: "PF1.Activation.Types.minute.Single",
-  hour: "PF1.Activation.Types.hour.Single",
-  special: "PF1.Activation.Types.special.Single",
+  nonaction: "PF1.Activation.Types.nonaction.one",
+  passive: "PF1.Activation.Types.passive.one",
+  free: "PF1.Activation.Types.free.one",
+  swift: "PF1.Activation.Types.swift.one",
+  immediate: "PF1.Activation.Types.immediate.one",
+  move: "PF1.Activation.Types.move.one",
+  standard: "PF1.Activation.Types.standard.one",
+  full: "PF1.Activation.Types.fullRound.one",
+  attack: "PF1.Activation.Types.attack.one",
+  aoo: "PF1.Activation.Types.aoo.one",
+  round: "PF1.Activation.Types.round.one",
+  minute: "PF1.Activation.Types.minute.one",
+  hour: "PF1.Activation.Types.hour.one",
+  special: "PF1.Activation.Types.special.one",
 });
 
 /**
  * This describes plurals for activation types.
  */
 export const abilityActivationTypesPlurals = /** @type {const} */ ({
-  free: "PF1.Activation.Types.free.Plural",
-  swift: "PF1.Activation.Types.swift.Plural",
-  immediate: "PF1.Activation.Types.immediate.Plural",
-  move: "PF1.Activation.Types.move.Plural",
-  standard: "PF1.Activation.Types.standard.Plural",
-  full: "PF1.Activation.Types.fullRound.Plural",
-  attack: "PF1.Activation.Types.attack.Plural",
-  round: "PF1.Activation.Types.round.Plural",
-  minute: "PF1.Activation.Types.minute.Plural",
-  hour: "PF1.Activation.Types.hour.Plural",
+  free: "PF1.Activation.Types.free.many",
+  swift: "PF1.Activation.Types.swift.many",
+  immediate: "PF1.Activation.Types.immediate.many",
+  move: "PF1.Activation.Types.move.many",
+  standard: "PF1.Activation.Types.standard.many",
+  full: "PF1.Activation.Types.fullRound.many",
+  attack: "PF1.Activation.Types.attack.many",
+  round: "PF1.Activation.Types.round.many",
+  minute: "PF1.Activation.Types.minute.many",
+  hour: "PF1.Activation.Types.hour.many",
 });
 
 /**
@@ -410,16 +410,16 @@ export const abilityActivationTypesPlurals = /** @type {const} */ ({
  * Unchained rules.
  */
 export const abilityActivationTypes_unchained = /** @type {const} */ ({
-  nonaction: "PF1.Activation.Types.nonaction.Single",
-  passive: "PF1.Activation.Types.passive.Single",
-  free: "PF1.Activation.Types.free.Single",
-  reaction: "PF1.Activation.Types.reaction.Single",
-  action: "PF1.Activation.Types.act.Single",
-  attack: "PF1.Activation.Types.attack.Single",
-  aoo: "PF1.Activation.Types.aoo.Single",
-  minute: "PF1.Activation.Types.minute.Single",
-  hour: "PF1.Activation.Types.hour.Single",
-  special: "PF1.Activation.Types.special.Single",
+  nonaction: "PF1.Activation.Types.nonaction.one",
+  passive: "PF1.Activation.Types.passive.one",
+  free: "PF1.Activation.Types.free.one",
+  reaction: "PF1.Activation.Types.reaction.one",
+  action: "PF1.Activation.Types.act.one",
+  attack: "PF1.Activation.Types.attack.one",
+  aoo: "PF1.Activation.Types.aoo.one",
+  minute: "PF1.Activation.Types.minute.one",
+  hour: "PF1.Activation.Types.hour.one",
+  special: "PF1.Activation.Types.special.one",
 });
 
 /**
@@ -427,13 +427,13 @@ export const abilityActivationTypes_unchained = /** @type {const} */ ({
  * using Unchained rules.
  */
 export const abilityActivationTypesPlurals_unchained = /** @type {const} */ ({
-  passive: "PF1.Activation.Types.passive.Plural",
-  free: "PF1.Activation.Types.free.Plural",
-  reaction: "PF1.Activation.Types.reaction.Plural",
-  action: "PF1.Activation.Types.act.Plural",
-  minute: "PF1.Activation.Types.minute.Plural",
-  hour: "PF1.Activation.Types.hour.Plural",
-  special: "PF1.Activation.Types.special.Plural",
+  passive: "PF1.Activation.Types.passive.many",
+  free: "PF1.Activation.Types.free.many",
+  reaction: "PF1.Activation.Types.reaction.many",
+  action: "PF1.Activation.Types.act.many",
+  minute: "PF1.Activation.Types.minute.many",
+  hour: "PF1.Activation.Types.hour.many",
+  special: "PF1.Activation.Types.special.many",
 });
 
 /**
@@ -733,19 +733,19 @@ export const vehicles = /** @type {const} */ ({
   size: {
     lg: {
       label: "PF1.ActorSize.lg",
-      space: "PF1.Vehicles.Space.Large",
+      space: "PF1.Vehicles.Space.lg",
     },
     huge: {
       label: "PF1.ActorSize.huge",
-      space: "PF1.Vehicles.Space.Huge",
+      space: "PF1.Vehicles.Space.huge",
     },
     grg: {
       label: "PF1.ActorSize.grg",
-      space: "PF1.Vehicles.Space.Gargantuan",
+      space: "PF1.Vehicles.Space.grg",
     },
     col: {
       label: "PF1.ActorSize.col",
-      space: "PF1.Vehicles.Space.Colossal",
+      space: "PF1.Vehicles.Space.col",
     },
   },
   type: {
@@ -1147,9 +1147,9 @@ export const abilityDamageHeldMultipliers = /** @type {const} */ ({
  * Weapon hold types
  */
 export const weaponHoldTypes = /** @type {const} */ ({
-  "1h": "PF1.WeaponHoldTypeOneHanded",
-  "2h": "PF1.WeaponHoldTypeTwoHanded",
-  oh: "PF1.WeaponHoldTypeOffhand",
+  "1h": "PF1.Held.Types.1h",
+  "2h": "PF1.Held.Types.2h",
+  oh: "PF1.Held.Types.oh",
 });
 
 /* -------------------------------------------- */
@@ -1221,23 +1221,23 @@ export const limitedUsePeriodOrder = /** @type {const} */ (["round", "minute", "
  */
 export const equipmentTypes = /** @type {const} */ ({
   armor: {
-    _label: "PF1.Subtypes.Item.equipment.armor.Single",
+    _label: "PF1.Subtypes.Item.equipment.armor.one",
     lightArmor: "PF1.Subtypes.Item.equipment.armor.Types.light",
     mediumArmor: "PF1.Subtypes.Item.equipment.armor.Types.medium",
     heavyArmor: "PF1.Subtypes.Item.equipment.armor.Types.heavy",
   },
   shield: {
-    _label: "PF1.Subtypes.Item.equipment.shield.Single",
+    _label: "PF1.Subtypes.Item.equipment.shield.one",
     lightShield: "PF1.Subtypes.Item.equipment.shield.Types.light",
     heavyShield: "PF1.Subtypes.Item.equipment.shield.Types.heavy",
     towerShield: "PF1.Subtypes.Item.equipment.shield.Types.tower",
     other: "PF1.Subtypes.Item.equipment.shield.Types.misc",
   },
   wondrous: {
-    _label: "PF1.Subtypes.Item.equipment.wondrous.Single",
+    _label: "PF1.Subtypes.Item.equipment.wondrous.one",
   },
   clothing: {
-    _label: "PF1.Subtypes.Item.equipment.clothing.Single",
+    _label: "PF1.Subtypes.Item.equipment.clothing.one",
   },
   other: {
     _label: "PF1.Other",
@@ -1286,7 +1286,7 @@ export const slottedEquipmentTypes = new Set(/** @type {const} */ (["wondrous", 
  * Implant Types
  */
 export const implantTypes = /** @type {const} */ ({
-  cybertech: "PF1.Subtypes.Item.implant.cybertech.Single",
+  cybertech: "PF1.Subtypes.Item.implant.cybertech.one",
 });
 
 /**
@@ -1309,20 +1309,20 @@ export const implantSlots = /** @type {const} */ ({
  * The subtypes for loot items
  */
 export const lootTypes = /** @type {const} */ ({
-  gear: "PF1.Subtypes.Item.loot.gear.Plural",
-  tool: "PF1.Subtypes.Item.loot.tool.Plural",
-  food: "PF1.Subtypes.Item.loot.food.Plural",
-  herb: "PF1.Subtypes.Item.loot.herb.Plural",
-  adventuring: "PF1.Subtypes.Item.loot.adventuring.Plural",
-  animal: "PF1.Subtypes.Item.loot.animal.Plural",
-  animalGear: "PF1.Subtypes.Item.loot.animalGear.Plural",
-  reagent: "PF1.Subtypes.Item.loot.reagent.Plural",
-  remedy: "PF1.Subtypes.Item.loot.remedy.Plural",
-  treasure: "PF1.Subtypes.Item.loot.treasure.Plural",
-  tradeGoods: "PF1.Subtypes.Item.loot.tradeGoods.Plural",
-  vehicle: "PF1.Subtypes.Item.loot.vehicle.Plural",
-  entertainment: "PF1.Subtypes.Item.loot.entertainment.Plural",
-  misc: "PF1.Subtypes.Item.loot.misc.Plural",
+  gear: "PF1.Subtypes.Item.loot.gear.many",
+  tool: "PF1.Subtypes.Item.loot.tool.many",
+  food: "PF1.Subtypes.Item.loot.food.many",
+  herb: "PF1.Subtypes.Item.loot.herb.many",
+  adventuring: "PF1.Subtypes.Item.loot.adventuring.many",
+  animal: "PF1.Subtypes.Item.loot.animal.many",
+  animalGear: "PF1.Subtypes.Item.loot.animalGear.many",
+  reagent: "PF1.Subtypes.Item.loot.reagent.many",
+  remedy: "PF1.Subtypes.Item.loot.remedy.many",
+  treasure: "PF1.Subtypes.Item.loot.treasure.many",
+  tradeGoods: "PF1.Subtypes.Item.loot.tradeGoods.many",
+  vehicle: "PF1.Subtypes.Item.loot.vehicle.many",
+  entertainment: "PF1.Subtypes.Item.loot.entertainment.many",
+  misc: "PF1.Subtypes.Item.loot.misc.many",
 });
 
 /**
@@ -1349,14 +1349,14 @@ export const saleRatios = /** @type {const} */ ({
  * The subtypes for ammo type loot items
  */
 export const ammoTypes = /** @type {const} */ ({
-  arrow: "PF1.Subtypes.Item.ammo.arrow.Single",
-  bolt: "PF1.Subtypes.Item.ammo.bolt.Single",
-  repeatingBolt: "PF1.Subtypes.Item.ammo.repeatingBolt.Single",
-  slingBullet: "PF1.Subtypes.Item.ammo.slingBullet.Single",
-  gunBullet: "PF1.Subtypes.Item.ammo.gunBullet.Single",
-  dragoonBullet: "PF1.Subtypes.Item.ammo.dragoonBullet.Single",
-  dart: "PF1.Subtypes.Item.ammo.dart.Single",
-  siege: "PF1.Subtypes.Item.ammo.siege.Single",
+  arrow: "PF1.Subtypes.Item.ammo.arrow.one",
+  bolt: "PF1.Subtypes.Item.ammo.bolt.one",
+  repeatingBolt: "PF1.Subtypes.Item.ammo.repeatingBolt.one",
+  slingBullet: "PF1.Subtypes.Item.ammo.slingBullet.one",
+  gunBullet: "PF1.Subtypes.Item.ammo.gunBullet.one",
+  dragoonBullet: "PF1.Subtypes.Item.ammo.dragoonBullet.one",
+  dart: "PF1.Subtypes.Item.ammo.dart.one",
+  siege: "PF1.Subtypes.Item.ammo.siege.one",
 });
 
 /* -------------------------------------------- */
@@ -1365,15 +1365,15 @@ export const ammoTypes = /** @type {const} */ ({
  * Enumerate the valid consumable types which are recognized by the system
  */
 export const consumableTypes = /** @type {const} */ ({
-  potion: "PF1.Subtypes.Item.consumable.potion.Single",
-  poison: "PF1.Subtypes.Item.consumable.poison.Single",
-  drug: "PF1.Subtypes.Item.consumable.drug.Single",
-  scroll: "PF1.Subtypes.Item.consumable.scroll.Single",
-  wand: "PF1.Subtypes.Item.consumable.wand.Single",
-  rod: "PF1.Subtypes.Item.consumable.rod.Single",
-  staff: "PF1.Subtypes.Item.consumable.staff.Single",
-  pharmaceutical: "PF1.Subtypes.Item.consumable.pharmaceutical.Single",
-  misc: "PF1.Misc",
+  potion: "PF1.Subtypes.Item.consumable.potion.one",
+  poison: "PF1.Subtypes.Item.consumable.poison.one",
+  drug: "PF1.Subtypes.Item.consumable.drug.one",
+  scroll: "PF1.Subtypes.Item.consumable.scroll.one",
+  wand: "PF1.Subtypes.Item.consumable.wand.one",
+  rod: "PF1.Subtypes.Item.consumable.rod.one",
+  staff: "PF1.Subtypes.Item.consumable.staff.one",
+  pharmaceutical: "PF1.Subtypes.Item.consumable.pharmaceutical.one",
+  misc: "PF1.Misc.Label",
 });
 
 /**
@@ -1385,22 +1385,22 @@ export const spellCosts = /** @type {const} */ ({
   // Create potion
   potion: {
     formula: "50 * max(0.5, @sl) * @cl",
-    hint: "PF1.Application.CreateConsumable.PotionHint",
+    hint: "PF1.Create.Item.potion.Hint",
   },
   // Create wand
   wand: {
     formula: "750 * max(0.5, @sl) * @cl",
-    hint: "PF1.Application.CreateConsumable.WandHint",
+    hint: "PF1.Create.Item.wand.Hint",
   },
   // Create scroll
   scroll: {
     formula: "25 * max(0.5, @sl) * @cl",
-    hint: "PF1.Application.CreateConsumable.ScrollHint",
+    hint: "PF1.Create.Item.scroll.Hint",
   },
   // Scribe spell
   scribe: {
     formula: "max(5, pow(@sl, 2) * 10)",
-    hint: "PF1.Application.CreateConsumable.ScribeHint",
+    hint: "PF1.Create.Item.spell.ScribeHint",
   },
 });
 
@@ -1408,35 +1408,35 @@ export const spellCosts = /** @type {const} */ ({
  * Attack Item Types
  */
 export const attackTypes = /** @type {const} */ ({
-  weapon: "PF1.Subtypes.Item.attack.weapon.Single",
-  natural: "PF1.Subtypes.Item.attack.natural.Single",
-  ability: "PF1.Subtypes.Item.attack.ability.Single",
-  racialAbility: "PF1.Subtypes.Item.attack.racialAbility.Single",
+  weapon: "PF1.Subtypes.Item.attack.weapon.one",
+  natural: "PF1.Subtypes.Item.attack.natural.one",
+  ability: "PF1.Subtypes.Item.attack.ability.one",
+  racialAbility: "PF1.Subtypes.Item.attack.racialAbility.one",
   item: "PF1.Item",
-  misc: "PF1.Misc",
+  misc: "PF1.Misc.Label",
 });
 
 /**
  * Feature Types
  */
 export const featTypes = /** @type {const} */ ({
-  feat: "PF1.Subtypes.Item.feat.feat.Single",
-  classFeat: "PF1.Subtypes.Item.feat.classFeat.Single",
-  trait: "PF1.Subtypes.Item.feat.trait.Single",
-  racial: "PF1.Subtypes.Item.feat.racial.Single",
-  misc: "PF1.Misc",
-  template: "PF1.Subtypes.Item.feat.template.Single",
+  feat: "PF1.Subtypes.Item.feat.feat.one",
+  classFeat: "PF1.Subtypes.Item.feat.classFeat.one",
+  trait: "PF1.Subtypes.Item.feat.trait.one",
+  racial: "PF1.Subtypes.Item.feat.racial.one",
+  misc: "PF1.Misc.Label",
+  template: "PF1.Subtypes.Item.feat.template.one",
 });
 
 /**
  * Feature Types, plurals
  */
 export const featTypesPlurals = /** @type {const} */ ({
-  feat: "PF1.Subtypes.Item.feat.feat.Plural",
-  classFeat: "PF1.Subtypes.Item.feat.classFeat.Plural",
-  trait: "PF1.Subtypes.Item.feat.trait.Plural",
-  racial: "PF1.Subtypes.Item.feat.racial.Plural",
-  template: "PF1.Subtypes.Item.feat.template.Plural",
+  feat: "PF1.Subtypes.Item.feat.feat.many",
+  classFeat: "PF1.Subtypes.Item.feat.classFeat.many",
+  trait: "PF1.Subtypes.Item.feat.trait.many",
+  racial: "PF1.Subtypes.Item.feat.racial.many",
+  template: "PF1.Subtypes.Item.feat.template.many",
 });
 
 /**
@@ -1711,8 +1711,8 @@ export const weightUnitsShort = {
  * Actor Stature
  */
 export const actorStatures = /** @type {const} */ ({
-  tall: "PF1.StatureTall",
-  long: "PF1.StatureLong",
+  tall: "PF1.Stature.tall",
+  long: "PF1.Stature.long",
 });
 
 /* -------------------------------------------- */
@@ -1752,7 +1752,7 @@ export const effectDurations = /** @type {const} */ ({
  */
 export const durationEndEvents = /** @type {const} */ ({
   turnStart: "PF1.Time.Turn.Start",
-  initiative: "PF1.Initiative",
+  initiative: "PF1.Initiative.Label",
   turnEnd: "PF1.Time.Turn.End",
 });
 
@@ -2210,161 +2210,161 @@ export const senses = /** @type {const} */ ({
  */
 export const skills = /** @type {const} */ ({
   acr: {
-    label: "PF1.SkillAcr",
+    label: "PF1.Skills.acr",
     ability: "dex",
     journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.gGfJO90ZuRT4sZ9X",
     acp: true,
   },
   apr: {
-    label: "PF1.SkillApr",
+    label: "PF1.Skills.apr",
     ability: "int",
     journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.QGxoGsSIAOoe5dTW",
     background: true,
   },
   art: {
-    label: "PF1.SkillArt",
+    label: "PF1.Skills.art",
     ability: "int",
     journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.vH2PLto0QPzkG4io",
     background: true,
     subskills: true,
   },
   blf: {
-    label: "PF1.SkillBlf",
+    label: "PF1.Skills.blf",
     ability: "cha",
     journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.kRK5XwVBvcMi35w2",
   },
   clm: {
-    label: "PF1.SkillClm",
+    label: "PF1.Skills.clm",
     ability: "str",
     journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.ZAwjVOTwsBpZRgw4",
     acp: true,
   },
   crf: {
-    label: "PF1.SkillCrf",
+    label: "PF1.Skills.crf",
     ability: "crf",
     journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.3E8pxbjI8MD3JbfQ",
     background: true,
     subskills: true,
   },
   dip: {
-    label: "PF1.SkillDip",
+    label: "PF1.Skills.dip",
     ability: "cha",
     journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.uB9Fy36RUjibxqvt",
   },
   dev: {
-    label: "PF1.SkillDev",
+    label: "PF1.Skills.dev",
     ability: "dex",
     journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.cSdUATLHBFfw3v4s",
     rt: true,
     acp: true,
   },
   dis: {
-    label: "PF1.SkillDis",
+    label: "PF1.Skills.dis",
     ability: "cha",
     journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.xg25z3GIpS590NDW",
   },
   esc: {
-    label: "PF1.SkillEsc",
+    label: "PF1.Skills.esc",
     ability: "dex",
     journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.DTNlXXg77s3178WJ",
     acp: true,
   },
   fly: {
-    label: "PF1.SkillFly",
+    label: "PF1.Skills.fly",
     ability: "dex",
     journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.iH69GIwm8BjecrPN",
     acp: true,
   },
   han: {
-    label: "PF1.SkillHan",
+    label: "PF1.Skills.han",
     ability: "cha",
     journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.IrVgSeMcAM8rAh2B",
     background: true,
     rt: true,
   },
   hea: {
-    label: "PF1.SkillHea",
+    label: "PF1.Skills.hea",
     ability: "wis",
     journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.nHbYSOoe1SzqEO9w",
   },
   int: {
-    label: "PF1.SkillInt",
+    label: "PF1.Skills.int",
     ability: "cha",
     journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.KNn8uxHu23phKC0y",
   },
   kar: {
-    label: "PF1.SkillKAr",
+    label: "PF1.Skills.kar",
     ability: "int",
     journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.BWeqgXSZvUQl68vt",
     rt: true,
   },
   kdu: {
-    label: "PF1.SkillKDu",
+    label: "PF1.Skills.kdu",
     ability: "int",
     journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.BWeqgXSZvUQl68vt",
     rt: true,
   },
   ken: {
-    label: "PF1.SkillKEn",
+    label: "PF1.Skills.ken",
     ability: "int",
     journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.BWeqgXSZvUQl68vt",
     background: true,
     rt: true,
   },
   kge: {
-    label: "PF1.SkillKGe",
+    label: "PF1.Skills.kge",
     ability: "int",
     journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.BWeqgXSZvUQl68vt",
     background: true,
     rt: true,
   },
   khi: {
-    label: "PF1.SkillKHi",
+    label: "PF1.Skills.khi",
     ability: "int",
     journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.BWeqgXSZvUQl68vt",
     background: true,
     rt: true,
   },
   klo: {
-    label: "PF1.SkillKLo",
+    label: "PF1.Skills.klo",
     ability: "int",
     journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.BWeqgXSZvUQl68vt",
     rt: true,
   },
   kna: {
-    label: "PF1.SkillKNa",
+    label: "PF1.Skills.kna",
     ability: "int",
     journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.BWeqgXSZvUQl68vt",
     rt: true,
   },
   kno: {
-    label: "PF1.SkillKNo",
+    label: "PF1.Skills.kno",
     ability: "int",
     journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.BWeqgXSZvUQl68vt",
     background: true,
     rt: true,
   },
   kpl: {
-    label: "PF1.SkillKPl",
+    label: "PF1.Skills.kpl",
     ability: "int",
     journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.BWeqgXSZvUQl68vt",
     rt: true,
   },
   kre: {
-    label: "PF1.SkillKRe",
+    label: "PF1.Skills.kre",
     ability: "int",
     journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.BWeqgXSZvUQl68vt",
     rt: true,
   },
   lin: {
-    label: "PF1.SkillLin",
+    label: "PF1.Skills.lin",
     ability: "int",
     journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.SqLm3Deag2FpP8ty",
     background: true,
     rt: true,
   },
   lor: {
-    label: "PF1.SkillLor",
+    label: "PF1.Skills.lor",
     ability: "int",
     journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.rExcBHs5GTiWLlo8",
     background: true,
@@ -2372,19 +2372,19 @@ export const skills = /** @type {const} */ ({
     rt: true,
   },
   per: {
-    label: "PF1.SkillPer",
+    label: "PF1.Skills.per",
     ability: "wis",
     journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.2h6hz5AkTDxKPFxr",
   },
   prf: {
-    label: "PF1.SkillPrf",
+    label: "PF1.Skills.prf",
     ability: "cha",
     journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.emzBKDFNkNnC7N8u",
     background: true,
     subskills: true,
   },
   pro: {
-    label: "PF1.SkillPro",
+    label: "PF1.Skills.pro",
     ability: "wis",
     journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.224EaK0K72NhCeRi",
     background: true,
@@ -2392,18 +2392,18 @@ export const skills = /** @type {const} */ ({
     rt: true,
   },
   rid: {
-    label: "PF1.SkillRid",
+    label: "PF1.Skills.rid",
     ability: "dex",
     journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.xQbTtefpEfEaOYo7",
     acp: true,
   },
   sen: {
-    label: "PF1.SkillSen",
+    label: "PF1.Skills.sen",
     ability: "cha",
     journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.ka0VQGItdrWw3paO",
   },
   slt: {
-    label: "PF1.SkillSlt",
+    label: "PF1.Skills.slt",
     ability: "dex",
     journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.joza8kAIiImrPft7",
     background: true,
@@ -2411,30 +2411,30 @@ export const skills = /** @type {const} */ ({
     acp: true,
   },
   spl: {
-    label: "PF1.SkillSpl",
+    label: "PF1.Skills.spl",
     ability: "int",
     journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.VRD7jxiIAxKPt6EF",
     rt: true,
   },
   ste: {
-    label: "PF1.SkillSte",
+    label: "PF1.Skills.ste",
     ability: "dex",
     journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.wRWHk7tCUHR99PzD",
     acp: true,
   },
   sur: {
-    label: "PF1.SkillSur",
+    label: "PF1.Skills.sur",
     ability: "wis",
     journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.pLdYavy4nssLEoGV",
   },
   swm: {
-    label: "PF1.SkillSwm",
+    label: "PF1.Skills.swm",
     ability: "str",
     journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.xhmDhOXuBbfVcD0Q",
     acp: true,
   },
   umd: {
-    label: "PF1.SkillUMD",
+    label: "PF1.Skills.umd",
     ability: "cha",
     journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.A8j7nF6qHwuGEC2E",
   },
@@ -2636,43 +2636,43 @@ export const auraStrengths = /** @type {const} */ ({
  */
 export const weaponTypes = /** @type {const} */ ({
   simple: {
-    _label: "PF1.Subtypes.Item.weapon.simple.Single",
-    light: "PF1.WeaponSubtypeLight",
-    "1h": "PF1.WeaponSubtypeOneHanded",
-    "2h": "PF1.WeaponSubtypeTwoHanded",
-    ranged: "PF1.WeaponSubtypeRanged",
+    _label: "PF1.Subtypes.Item.weapon.simple.one",
+    light: "PF1.WeaponSubtypes.light",
+    "1h": "PF1.WeaponSubtypes.1h",
+    "2h": "PF1.WeaponSubtypes.2h",
+    ranged: "PF1.WeaponSubtypes.ranged",
   },
   martial: {
-    _label: "PF1.Subtypes.Item.weapon.martial.Single",
-    light: "PF1.WeaponSubtypeLight",
-    "1h": "PF1.WeaponSubtypeOneHanded",
-    "2h": "PF1.WeaponSubtypeTwoHanded",
-    ranged: "PF1.WeaponSubtypeRanged",
+    _label: "PF1.Subtypes.Item.weapon.martial.one",
+    light: "PF1.WeaponSubtypes.light",
+    "1h": "PF1.WeaponSubtypes.1h",
+    "2h": "PF1.WeaponSubtypes.2h",
+    ranged: "PF1.WeaponSubtypes.ranged",
   },
   exotic: {
-    _label: "PF1.Subtypes.Item.weapon.exotic.Single",
-    light: "PF1.WeaponSubtypeLight",
-    "1h": "PF1.WeaponSubtypeOneHanded",
-    "2h": "PF1.WeaponSubtypeTwoHanded",
-    ranged: "PF1.WeaponSubtypeRanged",
+    _label: "PF1.Subtypes.Item.weapon.exotic.one",
+    light: "PF1.WeaponSubtypes.light",
+    "1h": "PF1.WeaponSubtypes.1h",
+    "2h": "PF1.WeaponSubtypes.2h",
+    ranged: "PF1.WeaponSubtypes.ranged",
   },
   firearm: {
-    _label: "PF1.Subtypes.Item.weapon.firearm.Single",
-    ranged: "PF1.WeaponSubtypeRanged",
+    _label: "PF1.Subtypes.Item.weapon.firearm.one",
+    ranged: "PF1.WeaponSubtypes.ranged",
   },
   siege: {
-    _label: "PF1.Subtypes.Item.weapon.siege.Single",
-    assault: "PF1.WeaponSubtypeAssault",
-    indirect: "PF1.WeaponSubtypeIndirect",
-    direct: "PF1.WeaponSubtypeDirect",
+    _label: "PF1.Subtypes.Item.weapon.siege.one",
+    assault: "PF1.WeaponSubtypes.assault",
+    indirect: "PF1.WeaponSubtypes.indirect",
+    direct: "PF1.WeaponSubtypes.direct",
   },
   heavy: {
-    _label: "PF1.Subtypes.Item.weapon.heavy.Single",
-    ranged: "PF1.WeaponSubtypeRanged",
+    _label: "PF1.Subtypes.Item.weapon.heavy.one",
+    ranged: "PF1.WeaponSubtypes.ranged",
   },
   misc: {
-    _label: "PF1.Subtypes.Item.weapon.misc.Single",
-    splash: "PF1.WeaponTypeSplash",
+    _label: "PF1.Subtypes.Item.weapon.misc.one",
+    splash: "PF1.WeaponSubtypes.splash",
     other: "PF1.Other",
   },
 });
@@ -2756,7 +2756,7 @@ export const spellSchools = /** @type {const} */ ({
   nec: "PF1.SpellSchools.nec",
   trs: "PF1.SpellSchools.tra",
   uni: "PF1.SpellSchools.uni",
-  misc: "PF1.Misc",
+  misc: "PF1.Misc.Label",
 });
 
 /**
@@ -2845,12 +2845,12 @@ export const conditionTypes = /** @type {const} */ ({
 });
 
 export const buffTypes = /** @type {const} */ ({
-  temp: "PF1.Subtypes.Item.buff.temp.Single",
-  spell: "PF1.Subtypes.Item.buff.spell.Single",
-  feat: "PF1.Subtypes.Item.buff.feat.Single",
-  perm: "PF1.Subtypes.Item.buff.perm.Single",
-  item: "PF1.Subtypes.Item.buff.item.Single",
-  misc: "PF1.Subtypes.Item.buff.misc.Single",
+  temp: "PF1.Subtypes.Item.buff.temp.one",
+  spell: "PF1.Subtypes.Item.buff.spell.one",
+  feat: "PF1.Subtypes.Item.buff.feat.one",
+  perm: "PF1.Subtypes.Item.buff.perm.one",
+  item: "PF1.Subtypes.Item.buff.item.one",
+  misc: "PF1.Subtypes.Item.buff.misc.one",
 });
 
 /**
@@ -2903,7 +2903,7 @@ export const extraAttacks = /** @type {const} */ ({
   },
   // Advanced: BAB iteratives + manual extra attacks and custom formula
   advanced: {
-    label: "PF1.ExtraAttacks.Advanced",
+    label: "PF1.ExtraAttacks.Types.advanced",
     iteratives: true,
     manual: true,
     formula: true,
@@ -2911,7 +2911,7 @@ export const extraAttacks = /** @type {const} */ ({
   // Chained Monk's Flurry of Blows
   // Requires BAB override and class association
   flurry: {
-    label: "PF1.ExtraAttacks.Flurry",
+    label: "PF1.ExtraAttacks.Types.flurry",
     count: "ceil(@class.level / 7)",
     bonus: "-(@attackSetCount * 5)",
     bonusLabel: "PF1.ExtraAttacks.FlurryBonus",
@@ -2925,7 +2925,7 @@ export const extraAttacks = /** @type {const} */ ({
   // Unchained Monk's Flurry of Blows
   // Requires class association
   unflurry: {
-    label: "PF1.ExtraAttacks.UnFlurry",
+    label: "PF1.ExtraAttacks.Types.unflurry",
     count: "floor((@class.level + 9) / 10)",
     //bonus: "0",
     flavor: "PF1.ExtraAttacks.FlurryFlavor",
@@ -2950,31 +2950,31 @@ export const extraAttacks = /** @type {const} */ ({
  */
 export const conditionalTargets = /** @type {const} */ ({
   attack: {
-    _label: "PF1.AttackRollPlural",
+    _label: "PF1.Context.Attack.All",
     allAttack: "PF1.All",
     hasteAttack: "PF1.ChangeFlags.haste",
     rapidShotAttack: "PF1.ChangeFlags.rapidShot",
   },
   damage: {
-    _label: "PF1.Damage",
+    _label: "PF1.Damage.Label",
     allDamage: "PF1.All",
     hasteDamage: "PF1.ChangeFlags.haste",
     rapidShotDamage: "PF1.ChangeFlags.rapidShot",
   },
   enhancement: {
-    _label: "PF1.Enhancement",
+    _label: "PF1.Enhancement.Label",
   },
   size: {
     _label: "PF1.Size",
   },
   critMult: {
-    _label: "PF1.CriticalMultiplier",
+    _label: "PF1.Critical.Multiplier",
   },
   effect: {
-    _label: "PF1.Effects",
+    _label: "PF1.Effect.many",
   },
   misc: {
-    _label: "PF1.MiscShort",
+    _label: "PF1.Misc.Short",
   },
 });
 
@@ -2989,29 +2989,59 @@ const baseTypeFilters = () => ({ exclude: ["dodge", "deflection", "resist", "has
  * as well as a sort value that determines this buffTarget's priority when Changes are applied.
  */
 export const buffTargets = /** @type {const} */ ({
-  acpA: { label: "PF1.ACPArmor", category: "misc", sort: 10_000, filters: { ...baseActorFilters() }, untyped: true },
-  acpS: { label: "PF1.ACPShield", category: "misc", sort: 11_000, filters: { ...baseActorFilters() }, untyped: true },
-  mDexA: { label: "PF1.MaxDexArmor", category: "misc", sort: 20_000, untyped: true },
-  mDexS: { label: "PF1.MaxDexShield", category: "misc", sort: 21_000, untyped: true },
+  acpA: { label: "PF1.ACP.Armor", category: "misc", sort: 10_000, filters: { ...baseActorFilters() }, untyped: true },
+  acpS: { label: "PF1.ACP.Shield", category: "misc", sort: 11_000, filters: { ...baseActorFilters() }, untyped: true },
+  mDexA: { label: "PF1.MaxDex.Armor", category: "misc", sort: 20_000, untyped: true },
+  mDexS: { label: "PF1.MaxDex.Shield", category: "misc", sort: 21_000, untyped: true },
   // Ability scores
-  str: { label: "PF1.AbilityStr", category: "ability", sort: 30_000, types: { ...baseTypeFilters() } },
-  dex: { label: "PF1.AbilityDex", category: "ability", sort: 31_000, types: { ...baseTypeFilters() } },
-  con: { label: "PF1.AbilityCon", category: "ability", sort: 32_000, types: { ...baseTypeFilters() } },
-  int: { label: "PF1.AbilityInt", category: "ability", sort: 33_000, types: { ...baseTypeFilters() } },
-  wis: { label: "PF1.AbilityWis", category: "ability", sort: 34_000, types: { ...baseTypeFilters() } },
-  cha: { label: "PF1.AbilityCha", category: "ability", sort: 35_000, types: { ...baseTypeFilters() } },
-  strMod: { label: "PF1.AbilityStrMod", category: "ability", sort: 40_000, types: { ...baseTypeFilters() } },
-  dexMod: { label: "PF1.AbilityDexMod", category: "ability", sort: 41_000, types: { ...baseTypeFilters() } },
-  conMod: { label: "PF1.AbilityConMod", category: "ability", sort: 42_000, types: { ...baseTypeFilters() } },
-  intMod: { label: "PF1.AbilityIntMod", category: "ability", sort: 43_000, types: { ...baseTypeFilters() } },
-  wisMod: { label: "PF1.AbilityWisMod", category: "ability", sort: 44_000, types: { ...baseTypeFilters() } },
-  chaMod: { label: "PF1.AbilityChaMod", category: "ability", sort: 45_000, types: { ...baseTypeFilters() } },
-  strPen: { label: "PF1.AbilityStrPen", category: "ability", sort: 50_000, untyped: true },
-  dexPen: { label: "PF1.AbilityDexPen", category: "ability", sort: 51_000, untyped: true },
-  conPen: { label: "PF1.AbilityConPen", category: "ability", sort: 52_000, untyped: true },
-  intPen: { label: "PF1.AbilityIntPen", category: "ability", sort: 53_000, untyped: true },
-  wisPen: { label: "PF1.AbilityWisPen", category: "ability", sort: 54_000, untyped: true },
-  chaPen: { label: "PF1.AbilityChaPen", category: "ability", sort: 55_000, untyped: true },
+  str: { label: "PF1.AbilityScores.str.Label", category: "ability", sort: 30_000, types: { ...baseTypeFilters() } },
+  dex: { label: "PF1.AbilityScores.dex.Label", category: "ability", sort: 31_000, types: { ...baseTypeFilters() } },
+  con: { label: "PF1.AbilityScores.con.Label", category: "ability", sort: 32_000, types: { ...baseTypeFilters() } },
+  int: { label: "PF1.AbilityScores.int.Label", category: "ability", sort: 33_000, types: { ...baseTypeFilters() } },
+  wis: { label: "PF1.AbilityScores.wis.Label", category: "ability", sort: 34_000, types: { ...baseTypeFilters() } },
+  cha: { label: "PF1.AbilityScores.cha.Label", category: "ability", sort: 35_000, types: { ...baseTypeFilters() } },
+  strMod: {
+    label: "PF1.AbilityScores.str.Modifier",
+    category: "ability",
+    sort: 40_000,
+    types: { ...baseTypeFilters() },
+  },
+  dexMod: {
+    label: "PF1.AbilityScores.dex.Modifier",
+    category: "ability",
+    sort: 41_000,
+    types: { ...baseTypeFilters() },
+  },
+  conMod: {
+    label: "PF1.AbilityScores.con.Modifier",
+    category: "ability",
+    sort: 42_000,
+    types: { ...baseTypeFilters() },
+  },
+  intMod: {
+    label: "PF1.AbilityScores.int.Modifier",
+    category: "ability",
+    sort: 43_000,
+    types: { ...baseTypeFilters() },
+  },
+  wisMod: {
+    label: "PF1.AbilityScores.wis.Modifier",
+    category: "ability",
+    sort: 44_000,
+    types: { ...baseTypeFilters() },
+  },
+  chaMod: {
+    label: "PF1.AbilityScores.cha.Modifier",
+    category: "ability",
+    sort: 45_000,
+    types: { ...baseTypeFilters() },
+  },
+  strPen: { label: "PF1.AbilityScores.str.Penalty", category: "ability", sort: 50_000, untyped: true },
+  dexPen: { label: "PF1.AbilityScores.dex.Penalty", category: "ability", sort: 51_000, untyped: true },
+  conPen: { label: "PF1.AbilityScores.con.Penalty", category: "ability", sort: 52_000, untyped: true },
+  intPen: { label: "PF1.AbilityScores.int.Penalty", category: "ability", sort: 53_000, untyped: true },
+  wisPen: { label: "PF1.AbilityScores.wis.Penalty", category: "ability", sort: 54_000, untyped: true },
+  chaPen: { label: "PF1.AbilityScores.cha.Penalty", category: "ability", sort: 55_000, untyped: true },
   "~strDrain": { internal: true, sort: 56_100 },
   "~dexDrain": { internal: true, sort: 56_200 },
   "~conDrain": { internal: true, sort: 56_300 },
@@ -3019,9 +3049,9 @@ export const buffTargets = /** @type {const} */ ({
   "~wisDrain": { internal: true, sort: 56_500 },
   "~chaDrain": { internal: true, sort: 56_600 },
   // Carrying
-  carryStr: { label: "PF1.CarryStrength", category: "misc", sort: 60_000, filters: { ...baseActorFilters() } },
+  carryStr: { label: "PF1.Carry.Strength", category: "misc", sort: 60_000, filters: { ...baseActorFilters() } },
   carryMult: {
-    label: "PF1.CarryMultiplier",
+    label: "PF1.Carry.Multiplier",
     category: "misc",
     sort: 61_000,
     filters: { ...baseActorFilters() },
@@ -3036,7 +3066,7 @@ export const buffTargets = /** @type {const} */ ({
     simple: true,
     types: { ...baseTypeFilters() },
   },
-  reach: { label: "PF1.BuffTarReach", category: "misc", sort: 65_000, untyped: true },
+  reach: { label: "PF1.Changes.Target.Reach", category: "misc", sort: 65_000, untyped: true },
   // Age
   ageCategory: {
     label: "PF1.AgeCategory.Base",
@@ -3046,14 +3076,14 @@ export const buffTargets = /** @type {const} */ ({
     untyped: true,
   },
   ageCategoryPhysical: {
-    label: "PF1.AgeCategory.Physical",
+    label: "PF1.AgeCategory.physical",
     category: "misc",
     sort: 62_250,
     filters: { ...baseActorFilters() },
     untyped: true,
   },
   ageCategoryMental: {
-    label: "PF1.AgeCategory.Mental",
+    label: "PF1.AgeCategory.mental",
     category: "misc",
     sort: 62_500,
     filters: { ...baseActorFilters() },
@@ -3061,7 +3091,7 @@ export const buffTargets = /** @type {const} */ ({
   },
   // Skills
   skills: {
-    label: "PF1.BuffTarAllSkills",
+    label: "PF1.Changes.Target.Skill.All",
     category: "skills",
     sort: 75_000, // Specific skills inherit this number and go up from there
     deferred: true,
@@ -3069,7 +3099,7 @@ export const buffTargets = /** @type {const} */ ({
     types: { ...baseTypeFilters() },
   },
   unskills: {
-    label: "PF1.BuffTarUntrainedSkills",
+    label: "PF1.Changes.Target.Skill.Untrained",
     category: "skills",
     sort: 75_010,
     deferred: true,
@@ -3079,98 +3109,98 @@ export const buffTargets = /** @type {const} */ ({
   skill: { internal: true, sort: 75_020 },
   // Ability skills
   strSkills: {
-    label: "PF1.BuffTarStrSkills",
+    label: "PF1.Changes.Target.Ability.str.Skill",
     category: "skills",
     sort: 80_100,
     deferred: true,
     types: { ...baseTypeFilters() },
   },
   dexSkills: {
-    label: "PF1.BuffTarDexSkills",
+    label: "PF1.Changes.Target.Ability.dex.Skill",
     category: "skills",
     sort: 80_200,
     deferred: true,
     types: { ...baseTypeFilters() },
   },
   conSkills: {
-    label: "PF1.BuffTarConSkills",
+    label: "PF1.Changes.Target.Ability.con.Skill",
     category: "skills",
     sort: 80_300,
     deferred: true,
     types: { ...baseTypeFilters() },
   },
   intSkills: {
-    label: "PF1.BuffTarIntSkills",
+    label: "PF1.Changes.Target.Ability.int.Skill",
     category: "skills",
     sort: 80_400,
     deferred: true,
     types: { ...baseTypeFilters() },
   },
   wisSkills: {
-    label: "PF1.BuffTarWisSkills",
+    label: "PF1.Changes.Target.Ability.wis.Skill",
     category: "skills",
     sort: 80_500,
     deferred: true,
     types: { ...baseTypeFilters() },
   },
   chaSkills: {
-    label: "PF1.BuffTarChaSkills",
+    label: "PF1.Changes.Target.Ability.cha.Skill",
     category: "skills",
     sort: 80_600,
     deferred: true,
     types: { ...baseTypeFilters() },
   },
   "skill.knowledge": {
-    label: "PF1.SkillKnowledgeAll",
+    label: "PF1.Skills.knowledge",
     category: "skill",
     sort: 80_000,
     types: { ...baseTypeFilters() },
   },
   // Ability checks
   allChecks: {
-    label: "PF1.BuffTarAllAbilityChecks",
+    label: "PF1.Changes.Target.Ability.all.Check",
     category: "abilityChecks",
     sort: 81_000,
     deferred: true,
     types: { ...baseTypeFilters() },
   },
   strChecks: {
-    label: "PF1.BuffTarStrChecks",
+    label: "PF1.Changes.Target.Ability.str.Check",
     category: "abilityChecks",
     sort: 81_100,
     deferred: true,
     types: { ...baseTypeFilters() },
   },
   dexChecks: {
-    label: "PF1.BuffTarDexChecks",
+    label: "PF1.Changes.Target.Ability.dex.Check",
     category: "abilityChecks",
     sort: 81_200,
     deferred: true,
     types: { ...baseTypeFilters() },
   },
   conChecks: {
-    label: "PF1.BuffTarConChecks",
+    label: "PF1.Changes.Target.Ability.con.Check",
     category: "abilityChecks",
     sort: 81_300,
     deferred: true,
     types: { ...baseTypeFilters() },
   },
   intChecks: {
-    label: "PF1.BuffTarIntChecks",
+    label: "PF1.Changes.Target.Ability.int.Check",
     category: "abilityChecks",
     sort: 81_400,
     deferred: true,
     types: { ...baseTypeFilters() },
   },
   wisChecks: {
-    label: "PF1.BuffTarWisChecks",
+    label: "PF1.Changes.Target.Ability.wis.Check",
     category: "abilityChecks",
     sort: 81_500,
     deferred: true,
     types: { ...baseTypeFilters() },
   },
   chaChecks: {
-    label: "PF1.BuffTarChaChecks",
+    label: "PF1.Changes.Target.Ability.cha.Check",
     category: "abilityChecks",
     sort: 81_600,
     deferred: true,
@@ -3182,61 +3212,71 @@ export const buffTargets = /** @type {const} */ ({
   swimSpeed: { label: "PF1.Movement.Mode.swim", category: "speed", sort: 92_000, types: { ...baseTypeFilters() } },
   burrowSpeed: { label: "PF1.Movement.Mode.burrow", category: "speed", sort: 93_000, types: { ...baseTypeFilters() } },
   flySpeed: { label: "PF1.Movement.Mode.fly", category: "speed", sort: 94_000, types: { ...baseTypeFilters() } },
-  allSpeeds: { label: "PF1.BuffTarAllSpeeds", category: "speed", sort: 95_000, types: { ...baseTypeFilters() } },
+  allSpeeds: {
+    label: "PF1.Changes.Target.Speed.All",
+    category: "speed",
+    sort: 95_000,
+    types: { ...baseTypeFilters() },
+  },
   // Defenses
-  ac: { label: "PF1.BuffTarACGeneric", category: "defense", sort: 100_000 },
-  aac: { label: "PF1.BuffTarACArmor", category: "defense", sort: 101_000, types: { exclude: ["haste"] } },
-  sac: { label: "PF1.BuffTarACShield", category: "defense", sort: 102_000, types: { exclude: ["haste"] } },
-  nac: { label: "PF1.BuffTarACNatural", category: "defense", sort: 103_000, types: { exclude: ["haste"] } },
-  tac: { label: "PF1.BuffTarACTouch", category: "defense", sort: 104_000, types: { exclude: ["haste"] } },
-  ffac: { label: "PF1.BuffTarACFlatFooted", category: "defense", sort: 105_000, types: { exclude: ["haste"] } },
+  ac: { label: "PF1.Changes.Target.AC.All", category: "defense", sort: 100_000 },
+  aac: { label: "PF1.Changes.Target.AC.Armor", category: "defense", sort: 101_000, types: { exclude: ["haste"] } },
+  sac: { label: "PF1.Changes.Target.AC.Shield", category: "defense", sort: 102_000, types: { exclude: ["haste"] } },
+  nac: { label: "PF1.Changes.Target.AC.Natural", category: "defense", sort: 103_000, types: { exclude: ["haste"] } },
+  tac: { label: "PF1.Changes.Target.AC.Touch", category: "defense", sort: 104_000, types: { exclude: ["haste"] } },
+  ffac: {
+    label: "PF1.Changes.Target.AC.flatFooted",
+    category: "defense",
+    sort: 105_000,
+    types: { exclude: ["haste"] },
+  },
   // Offense
-  bab: { label: "PF1.BAB", category: "attack", sort: 111_000, untyped: true },
+  bab: { label: "PF1.BAB.Label", category: "attack", sort: 111_000, untyped: true },
   "~attackCore": { label: "", category: "attack", sort: 112_000, types: { exclude: ["haste"] } },
   attack: {
-    label: "PF1.BuffTarAllAttackRolls",
+    label: "PF1.Changes.Target.Attack.All",
     category: "attack",
     sort: 110_000,
     deferred: true,
     types: { exclude: ["deflect", "dodge", "resist"] },
   },
   wattack: {
-    label: "PF1.BuffTarWeaponAttack",
+    label: "PF1.Changes.Target.Attack.Weapon.All",
     category: "attack",
     sort: 111_000,
     deferred: true,
     types: { ...baseTypeFilters() },
   },
   sattack: {
-    label: "PF1.BuffTarSpellAttack",
+    label: "PF1.Changes.Target.Attack.Spell.All",
     category: "attack",
     sort: 112_000,
     deferred: true,
     types: { ...baseTypeFilters() },
   },
   mattack: {
-    label: "PF1.BuffTarMeleeAttack",
+    label: "PF1.Changes.Target.Attack.Melee.All",
     category: "attack",
     sort: 113_000,
     deferred: true,
     types: { ...baseTypeFilters() },
   },
   nattack: {
-    label: "PF1.BuffTarNaturalAttack",
+    label: "PF1.Changes.Target.Attack.Natural",
     category: "attack",
     sort: 114_000,
     deferred: true,
     types: { ...baseTypeFilters() },
   },
   rattack: {
-    label: "PF1.BuffTarRangedAttack",
+    label: "PF1.Changes.Target.Attack.Ranged",
     category: "attack",
     sort: 115_000,
     deferred: true,
     types: { ...baseTypeFilters() },
   },
   tattack: {
-    label: "PF1.BuffTarThrownAttack",
+    label: "PF1.Changes.Target.Attack.Thrown",
     category: "attack",
     sort: 116_000,
     deferred: true,
@@ -3244,77 +3284,77 @@ export const buffTargets = /** @type {const} */ ({
   },
   // Damage
   damage: {
-    label: "PF1.BuffTarAllDamageRolls",
+    label: "PF1.Changes.Target.Damage.All",
     category: "damage",
     sort: 120_000,
     deferred: true,
     types: { ...baseTypeFilters() },
   },
   wdamage: {
-    label: "PF1.WeaponDamage",
+    label: "PF1.Changes.Target.Damage.Weapon.All",
     category: "damage",
     sort: 121_000,
     deferred: true,
     types: { ...baseTypeFilters() },
   },
   mwdamage: {
-    label: "PF1.MeleeWeaponDamage",
+    label: "PF1.Changes.Target.Damage.Weapon.Melee",
     category: "damage",
     sort: 121_100,
     deferred: true,
     types: { ...baseTypeFilters() },
   },
   rwdamage: {
-    label: "PF1.RangedWeaponDamage",
+    label: "PF1.Changes.Target.Damage.Weapon.Ranged",
     category: "damage",
     sort: 121_200,
     deferred: true,
     types: { ...baseTypeFilters() },
   },
   twdamage: {
-    label: "PF1.ThrownWeaponDamage",
+    label: "PF1.Changes.Target.Damage.Weapon.Thrown",
     category: "damage",
     sort: 121_300,
     deferred: true,
     types: { ...baseTypeFilters() },
   },
   rdamage: {
-    label: "PF1.AllRangedDamage",
+    label: "PF1.Changes.Target.Damage.Ranged.All",
     category: "damage",
     sort: 122_100,
     deferred: true,
     types: { ...baseTypeFilters() },
   },
   mdamage: {
-    label: "PF1.AllMeleeDamage",
+    label: "PF1.Changes.Target.Damage.Melee.All",
     category: "damage",
     sort: 122_200,
     deferred: true,
     types: { ...baseTypeFilters() },
   },
   ndamage: {
-    label: "PF1.NaturalAttackDamage",
+    label: "PF1.Changes.Target.Damage.Natural.All",
     category: "damage",
     sort: 123_000,
     deferred: true,
     types: { ...baseTypeFilters() },
   },
   sdamage: {
-    label: "PF1.SpellDamage",
+    label: "PF1.Changes.Target.Damage.Spell.All",
     category: "damage",
     sort: 124_000,
     deferred: true,
     types: { ...baseTypeFilters() },
   },
   critConfirm: {
-    label: "PF1.CriticalConfirmation",
+    label: "PF1.Critical.Confirm",
     category: "attack",
     sort: 130_000,
     deferred: true,
     types: { ...baseTypeFilters() },
   },
   allSavingThrows: {
-    label: "PF1.BuffTarAllSavingThrows",
+    label: "PF1.Changes.Target.Save.All",
     category: "savingThrows",
     sort: 140_000,
     deferred: true,
@@ -3322,21 +3362,21 @@ export const buffTargets = /** @type {const} */ ({
   },
   // Saves
   fort: {
-    label: "PF1.SavingThrowFort",
+    label: "PF1.SavingThrow.fort",
     category: "savingThrows",
     sort: 141_000,
     deferred: true,
     types: { exclude: ["dodge", "deflection", "haste"] },
   },
   ref: {
-    label: "PF1.SavingThrowRef",
+    label: "PF1.SavingThrow.ref",
     category: "savingThrows",
     sort: 142_000,
     deferred: true,
     types: { exclude: ["dodge", "deflection"] },
   },
   will: {
-    label: "PF1.SavingThrowWill",
+    label: "PF1.SavingThrow.will",
     category: "savingThrows",
     sort: 143_000,
     deferred: true,
@@ -3344,24 +3384,41 @@ export const buffTargets = /** @type {const} */ ({
   },
   vehicleSave: { internal: true, sort: 144_000 },
   // Misc
-  cmb: { label: "PF1.CMB", category: "combatManeuver", sort: 150_000, types: { ...baseTypeFilters() } },
-  cmd: { label: "PF1.CMD", category: "combatManeuver", sort: 151_000, types: { exclude: ["haste"] } },
-  ffcmd: { label: "PF1.CMDFlatFooted", category: "combatManeuver", sort: 152_000, types: { exclude: ["haste"] } },
-  init: { label: "PF1.Initiative", category: "misc", sort: 160_000, types: { ...baseTypeFilters() } }, // TODO: Should be deferred
-  mhp: { label: "PF1.HitPoints", category: "health", sort: 170_000, untyped: true },
-  wounds: { label: "PF1.Wounds", category: "health", sort: 180_000, filters: { ...baseActorFilters() }, untyped: true },
-  vigor: { label: "PF1.Vigor", category: "health", sort: 181_000, filters: { ...baseActorFilters() }, untyped: true },
+  cmb: { label: "PF1.CMB.Label", category: "combatManeuver", sort: 150_000, types: { ...baseTypeFilters() } },
+  cmd: { label: "PF1.CMD.Label", category: "combatManeuver", sort: 151_000, types: { exclude: ["haste"] } },
+  ffcmd: { label: "PF1.CMD.FF.Label", category: "combatManeuver", sort: 152_000, types: { exclude: ["haste"] } },
+  init: { label: "PF1.Initiative.Label", category: "misc", sort: 160_000, types: { ...baseTypeFilters() } }, // TODO: Should be deferred
+  mhp: { label: "PF1.Health.HitPoints.Label", category: "health", sort: 170_000, untyped: true },
+  wounds: {
+    label: "PF1.Health.Wounds",
+    category: "health",
+    sort: 180_000,
+    filters: { ...baseActorFilters() },
+    untyped: true,
+  },
+  vigor: {
+    label: "PF1.Health.Vigor",
+    category: "health",
+    sort: 181_000,
+    filters: { ...baseActorFilters() },
+    untyped: true,
+  },
   woundThreshold: { sort: 185_000, internal: true },
-  spellResist: { label: "PF1.SpellResistance", category: "defense", sort: 190_000, types: { ...baseTypeFilters() } },
+  spellResist: {
+    label: "PF1.SpellResistance.Label",
+    category: "defense",
+    sort: 190_000,
+    types: { ...baseTypeFilters() },
+  },
   bonusFeats: {
-    label: "PF1.BuffTarBonusFeats",
+    label: "PF1.Changes.Target.BonusFeats",
     category: "misc",
     sort: 200_000,
     filters: { ...baseActorFilters() },
     untyped: true,
   },
   bonusSkillRanks: {
-    label: "PF1.BuffTarBonusSkillRanks",
+    label: "PF1.Changes.Target.Skill.Ranks",
     category: "skills",
     sort: 210_000,
     filters: { ...baseActorFilters() },
@@ -3375,7 +3432,7 @@ export const buffTargets = /** @type {const} */ ({
     filters: { ...baseActorFilters() },
     types: { ...baseTypeFilters() },
   },
-  cl: { label: "PF1.CasterLevel", category: "spell", sort: 230_000, untyped: true },
+  cl: { label: "PF1.CasterLevel.Label", category: "spell", sort: 230_000, untyped: true },
   concn: { deferred: true, sort: 235_000, internal: true }, // TODO: Refactor the target
   dc: { label: "PF1.SpellDC", category: "spell", sort: 240_000, untyped: true },
   // Senses
@@ -3407,20 +3464,20 @@ export const acpAbilityScores = new Set(/** @type {const} */ (["str", "dex"]));
  */
 export const buffTargetCategories = /** @type {const} */ ({
   defense: { label: "PF1.Defense" },
-  savingThrows: { label: "PF1.SavingThrowPlural" },
-  attack: { label: "PF1.Attack" },
-  damage: { label: "PF1.Damage" },
-  combatManeuver: { label: "PF1.CombatManeuver" },
-  ability: { label: "PF1.AbilityScore", filters: { ...baseActorFilters() } },
-  abilityChecks: { label: "PF1.BuffTarAbilityChecks", filters: { ...baseActorFilters() } },
+  savingThrows: { label: "PF1.SavingThrow.many" },
+  attack: { label: "PF1.Attack.one" },
+  damage: { label: "PF1.Damage.Label" },
+  combatManeuver: { label: "PF1.CMB.Short" },
+  ability: { label: "PF1.AbilityScore.Long.one", filters: { ...baseActorFilters() } },
+  abilityChecks: { label: "PF1.Changes.Target.Ability.all.Check", filters: { ...baseActorFilters() } },
   abilityAction: { label: "PF1.AbilityActions.Label", filters: { ...baseActorFilters() } },
-  health: { label: "PF1.Health", filters: { ...baseActorFilters() } },
-  skills: { label: "PF1.Skills", filters: { ...baseActorFilters() } },
-  skill: { label: "PF1.BuffTarSpecificSkill", filters: { ...baseActorFilters() } },
+  health: { label: "PF1.Health.Label", filters: { ...baseActorFilters() } },
+  skills: { label: "PF1.Skill.many", filters: { ...baseActorFilters() } },
+  skill: { label: "PF1.Changes.Category.SpecificSkill", filters: { ...baseActorFilters() } },
   skillAction: { label: "PF1.SkillActions.Label", filters: { ...baseActorFilters() } },
   speed: { label: "PF1.Movement.Speed" },
-  spell: { label: "PF1.BuffTarSpells", filters: { ...baseActorFilters() } },
-  misc: { label: "PF1.Misc" },
+  spell: { label: "PF1.Changes.Category.Spells", filters: { ...baseActorFilters() } },
+  misc: { label: "PF1.Misc.Label" },
   senses: { label: "PF1.Senses" },
 });
 
@@ -3428,66 +3485,66 @@ export const buffTargetCategories = /** @type {const} */ ({
  * Context Note targets
  */
 export const contextNoteTargets = /** @type {const} */ ({
-  attack: { label: "PF1.AttackRollPlural", category: "attacks" },
-  critical: { label: "PF1.CriticalHitPlural", category: "attacks" },
-  effect: { label: "PF1.Effects", category: "attacks" },
+  attack: { label: "PF1.Context.Attack.All", category: "attacks" },
+  critical: { label: "PF1.Context.Attack.Critical", category: "attacks" },
+  effect: { label: "PF1.Effect.many", category: "attacks" },
   melee: { label: "PF1.Melee", category: "attacks" },
-  meleeWeapon: { label: "PF1.MeleeWeapon", category: "attacks" },
-  meleeSpell: { label: "PF1.MeleeSpell", category: "attacks" },
+  meleeWeapon: { label: "PF1.ContextNotes.Target.Weapon.Melee", category: "attacks" },
+  meleeSpell: { label: "PF1.ContextNotes.Target.Spell.Melee", category: "attacks" },
   ranged: { label: "PF1.Ranged", category: "attacks" },
-  rangedWeapon: { label: "PF1.RangedWeapon", category: "attacks" },
-  rangedSpell: { label: "PF1.RangedSpell", category: "attacks" },
-  cmb: { label: "PF1.CMB", category: "combatManeuver" },
-  allSavingThrows: { label: "PF1.BuffTarAllSavingThrows", category: "savingThrows" },
-  fort: { label: "PF1.SavingThrowFort", category: "savingThrows" },
-  ref: { label: "PF1.SavingThrowRef", category: "savingThrows" },
-  will: { label: "PF1.SavingThrowWill", category: "savingThrows" },
-  skills: { label: "PF1.BuffTarAllSkills", category: "skills" },
-  strSkills: { label: "PF1.BuffTarStrSkills", category: "skills" },
-  dexSkills: { label: "PF1.BuffTarDexSkills", category: "skills" },
-  conSkills: { label: "PF1.BuffTarConSkills", category: "skills" },
-  intSkills: { label: "PF1.BuffTarIntSkills", category: "skills" },
-  wisSkills: { label: "PF1.BuffTarWisSkills", category: "skills" },
-  chaSkills: { label: "PF1.BuffTarChaSkills", category: "skills" },
-  allChecks: { label: "PF1.BuffTarAllAbilityChecks", category: "abilityChecks" },
-  strChecks: { label: "PF1.BuffTarStrChecks", category: "abilityChecks" },
-  dexChecks: { label: "PF1.BuffTarDexChecks", category: "abilityChecks" },
-  conChecks: { label: "PF1.BuffTarConChecks", category: "abilityChecks" },
-  intChecks: { label: "PF1.BuffTarIntChecks", category: "abilityChecks" },
-  wisChecks: { label: "PF1.BuffTarWisChecks", category: "abilityChecks" },
-  chaChecks: { label: "PF1.BuffTarChaChecks", category: "abilityChecks" },
-  spellEffect: { label: "PF1.BuffTarSpellEffect", category: "spell" },
+  rangedWeapon: { label: "PF1.ContextNotes.Target.Weapon.Ranged", category: "attacks" },
+  rangedSpell: { label: "PF1.ContextNotes.Target.Spell.Ranged", category: "attacks" },
+  cmb: { label: "PF1.CMB.Label", category: "combatManeuver" },
+  allSavingThrows: { label: "PF1.Changes.Target.Save.All", category: "savingThrows" },
+  fort: { label: "PF1.SavingThrow.fort", category: "savingThrows" },
+  ref: { label: "PF1.SavingThrow.ref", category: "savingThrows" },
+  will: { label: "PF1.SavingThrow.will", category: "savingThrows" },
+  skills: { label: "PF1.Changes.Target.Skill.All", category: "skills" },
+  strSkills: { label: "PF1.Changes.Target.Ability.str.Skill", category: "skills" },
+  dexSkills: { label: "PF1.Changes.Target.Ability.dex.Skill", category: "skills" },
+  conSkills: { label: "PF1.Changes.Target.Ability.con.Skill", category: "skills" },
+  intSkills: { label: "PF1.Changes.Target.Ability.int.Skill", category: "skills" },
+  wisSkills: { label: "PF1.Changes.Target.Ability.wis.Skill", category: "skills" },
+  chaSkills: { label: "PF1.Changes.Target.Ability.cha.Skill", category: "skills" },
+  allChecks: { label: "PF1.Changes.Target.Ability.all.Check", category: "abilityChecks" },
+  strChecks: { label: "PF1.Changes.Target.Ability.str.Check", category: "abilityChecks" },
+  dexChecks: { label: "PF1.Changes.Target.Ability.dex.Check", category: "abilityChecks" },
+  conChecks: { label: "PF1.Changes.Target.Ability.con.Check", category: "abilityChecks" },
+  intChecks: { label: "PF1.Changes.Target.Ability.int.Check", category: "abilityChecks" },
+  wisChecks: { label: "PF1.Changes.Target.Ability.wis.Check", category: "abilityChecks" },
+  chaChecks: { label: "PF1.Changes.Target.Ability.cha.Check", category: "abilityChecks" },
+  spellEffect: { label: "PF1.ContextNotes.Target.Spell.Effect", category: "spell" },
   concentration: { label: "PF1.Concentration.Label", category: "spell" },
-  cl: { label: "PF1.CasterLevel", category: "spell" },
-  ac: { label: "PF1.ACNormal", category: "defense" },
-  cmd: { label: "PF1.CMD", category: "combatManeuver" },
-  sr: { label: "PF1.SpellResistance", category: "defense" },
-  init: { label: "PF1.Initiative", category: "misc" },
+  cl: { label: "PF1.CasterLevel.Label", category: "spell" },
+  ac: { label: "PF1.AC.Abbr", category: "defense" },
+  cmd: { label: "PF1.CMD.Label", category: "combatManeuver" },
+  sr: { label: "PF1.SpellResistance.Label", category: "defense" },
+  init: { label: "PF1.Initiative.Label", category: "misc" },
   // Speeds
   landSpeed: { label: "PF1.Movement.Mode.land", category: "speed" },
   climbSpeed: { label: "PF1.Movement.Mode.climb", category: "speed" },
   swimSpeed: { label: "PF1.Movement.Mode.swim", category: "speed" },
   burrowSpeed: { label: "PF1.Movement.Mode.burrow", category: "speed" },
   flySpeed: { label: "PF1.Movement.Mode.fly", category: "speed" },
-  allSpeeds: { label: "PF1.BuffTarAllSpeeds", category: "speed" },
+  allSpeeds: { label: "PF1.Changes.Target.Speed.All", category: "speed" },
 });
 
 /**
  * Context Note categories
  */
 export const contextNoteCategories = /** @type {const} */ ({
-  attacks: { label: "PF1.Attacks" },
-  savingThrows: { label: "PF1.SavingThrowPlural" },
-  skills: { label: "PF1.Skills", filters: { ...baseActorFilters() } },
-  skill: { label: "PF1.BuffTarSpecificSkill", filters: { ...baseActorFilters() } },
+  attacks: { label: "PF1.Attack.many" },
+  savingThrows: { label: "PF1.SavingThrow.many" },
+  skills: { label: "PF1.Skill.many", filters: { ...baseActorFilters() } },
+  skill: { label: "PF1.Changes.Category.SpecificSkill", filters: { ...baseActorFilters() } },
   skillAction: { label: "PF1.SkillActions.Label", filters: { ...baseActorFilters() } },
-  abilityChecks: { label: "PF1.BuffTarAbilityChecks" },
+  abilityChecks: { label: "PF1.Changes.Target.Ability.all.Check" },
   abilityAction: { label: "PF1.AbilityActions.Label", filters: { ...baseActorFilters() } },
-  spell: { label: "PF1.BuffTarSpells", filters: { ...baseActorFilters() } },
+  spell: { label: "PF1.Changes.Category.Spells", filters: { ...baseActorFilters() } },
   defense: { label: "PF1.Defense" },
   speed: { label: "PF1.Movement.Speed" },
-  misc: { label: "PF1.Misc" },
-  combatManeuver: { label: "PF1.CombatManeuver" },
+  misc: { label: "PF1.Misc.Label" },
+  combatManeuver: { label: "PF1.CMB.Short" },
 });
 
 /**
@@ -3497,7 +3554,7 @@ export const changeFlags = /** @type {const} */ ({
   lowLightVision: "PF1.ChangeFlags.lowLightVision",
   seeInDarkness: "PF1.ChangeFlags.seeInDarkness",
   seeInvisibility: "PF1.ChangeFlags.seeInvisibility",
-  immuneToMorale: "PF1.ChangeFlags.immuneToMoraleEffects",
+  immuneToMorale: "PF1.ChangeFlags.immuneToMorale",
   loseDexToAC: "PF1.ChangeFlags.loseDexToAC",
   noMediumEncumbrance: "PF1.ChangeFlags.noMediumEncumbrance",
   noHeavyEncumbrance: "PF1.ChangeFlags.noHeavyEncumbrance",
@@ -3659,91 +3716,91 @@ export const creatureTypes = /** @type {const} */ ({
  * Creature subtypes
  */
 export const creatureSubtypes = /** @type {const} */ ({
-  adlet: "PF1.CreatureSubTypes.adlet",
-  aeon: "PF1.CreatureSubTypes.aeon",
-  aether: "PF1.CreatureSubTypes.aether",
-  agathion: "PF1.CreatureSubTypes.agathion",
-  air: "PF1.CreatureSubTypes.air",
-  android: "PF1.CreatureSubTypes.android",
-  angel: "PF1.CreatureSubTypes.angel",
-  aquatic: "PF1.CreatureSubTypes.aquatic",
-  archon: "PF1.CreatureSubTypes.archon",
-  astomoi: "PF1.CreatureSubTypes.astomoi",
-  asura: "PF1.CreatureSubTypes.asura",
-  augmented: "PF1.CreatureSubTypes.augmented",
-  azata: "PF1.CreatureSubTypes.azata",
-  behemoth: "PF1.CreatureSubTypes.behemoth",
-  blight: "PF1.CreatureSubTypes.blight",
-  catfolk: "PF1.CreatureSubTypes.catfolk",
-  changeling: "PF1.CreatureSubTypes.changeling",
-  chaotic: "PF1.CreatureSubTypes.chaotic",
-  clockwork: "PF1.CreatureSubTypes.clockwork",
-  cold: "PF1.CreatureSubTypes.cold",
-  colossus: "PF1.CreatureSubTypes.colossus",
-  daemon: "PF1.CreatureSubTypes.daemon",
-  darkFolk: "PF1.CreatureSubTypes.darkFolk",
-  deepOne: "PF1.CreatureSubTypes.deepOne",
-  demodand: "PF1.CreatureSubTypes.demodand",
-  demon: "PF1.CreatureSubTypes.demon",
-  derro: "PF1.CreatureSubTypes.derro",
-  devil: "PF1.CreatureSubTypes.devil",
-  div: "PF1.CreatureSubTypes.div",
-  dwarf: "PF1.CreatureSubTypes.dwarf",
-  earth: "PF1.CreatureSubTypes.earth",
-  elemental: "PF1.CreatureSubTypes.elemental",
-  elf: "PF1.CreatureSubTypes.elf",
-  evil: "PF1.CreatureSubTypes.evil",
-  extraplanar: "PF1.CreatureSubTypes.extraplanar",
-  fire: "PF1.CreatureSubTypes.fire",
-  giant: "PF1.CreatureSubTypes.giant",
-  gnome: "PF1.CreatureSubTypes.gnome",
-  goblinoid: "PF1.CreatureSubTypes.goblinoid",
-  good: "PF1.CreatureSubTypes.good",
-  gray: "PF1.CreatureSubTypes.gray",
-  greatOldOne: "PF1.CreatureSubTypes.greatOldOne",
-  grippli: "PF1.CreatureSubTypes.grippli",
-  halfling: "PF1.CreatureSubTypes.halfling",
-  hive: "PF1.CreatureSubTypes.hive",
-  herald: "PF1.CreatureSubTypes.herald",
-  human: "PF1.CreatureSubTypes.human",
-  incorporeal: "PF1.CreatureSubTypes.incorporeal",
-  inevitable: "PF1.CreatureSubTypes.inevitable",
-  kaiju: "PF1.CreatureSubTypes.kaiju",
-  kami: "PF1.CreatureSubTypes.kami",
-  kasatha: "PF1.CreatureSubTypes.kasatha",
-  kitsune: "PF1.CreatureSubTypes.kitsune",
-  kyton: "PF1.CreatureSubTypes.kyton",
-  lawful: "PF1.CreatureSubTypes.lawful",
-  leshy: "PF1.CreatureSubTypes.leshy",
-  manasaputra: "PF1.CreatureSubTypes.manasaputra",
-  mortic: "PF1.CreatureSubTypes.mortic",
-  munavri: "PF1.CreatureSubTypes.munavri",
-  mythic: "PF1.CreatureSubTypes.mythic",
-  native: "PF1.CreatureSubTypes.native",
-  nightshade: "PF1.CreatureSubTypes.nightshade",
-  oni: "PF1.CreatureSubTypes.oni",
-  orc: "PF1.CreatureSubTypes.orc",
-  phantom: "PF1.CreatureSubTypes.phantom",
-  protean: "PF1.CreatureSubTypes.protean",
-  psychopomp: "PF1.CreatureSubTypes.psychopomp",
-  qlippoth: "PF1.CreatureSubTypes.qlippoth",
-  rakshasa: "PF1.CreatureSubTypes.rakshasa",
-  ratfolk: "PF1.CreatureSubTypes.ratfolk",
-  reptilian: "PF1.CreatureSubTypes.reptilian",
-  robot: "PF1.CreatureSubTypes.robot",
-  sahkil: "PF1.CreatureSubTypes.sahkil",
-  samsaran: "PF1.CreatureSubTypes.samsaran",
-  sasquatch: "PF1.CreatureSubTypes.sasquatch",
-  shapechanger: "PF1.CreatureSubTypes.shapechanger",
-  skinwalker: "PF1.CreatureSubTypes.skinwalker",
-  spawnOfRovagug: "PF1.CreatureSubTypes.spawnOfRovagug",
-  swarm: "PF1.CreatureSubTypes.swarm",
-  troop: "PF1.CreatureSubTypes.troop",
-  vanara: "PF1.CreatureSubTypes.vanara",
-  vishkanya: "PF1.CreatureSubTypes.vishkanya",
-  water: "PF1.CreatureSubTypes.water",
-  wayang: "PF1.CreatureSubTypes.wayang",
-  wildHunt: "PF1.CreatureSubTypes.wildHunt",
+  adlet: "PF1.CreatureSubtypes.adlet",
+  aeon: "PF1.CreatureSubtypes.aeon",
+  aether: "PF1.CreatureSubtypes.aether",
+  agathion: "PF1.CreatureSubtypes.agathion",
+  air: "PF1.CreatureSubtypes.air",
+  android: "PF1.CreatureSubtypes.android",
+  angel: "PF1.CreatureSubtypes.angel",
+  aquatic: "PF1.CreatureSubtypes.aquatic",
+  archon: "PF1.CreatureSubtypes.archon",
+  astomoi: "PF1.CreatureSubtypes.astomoi",
+  asura: "PF1.CreatureSubtypes.asura",
+  augmented: "PF1.CreatureSubtypes.augmented",
+  azata: "PF1.CreatureSubtypes.azata",
+  behemoth: "PF1.CreatureSubtypes.behemoth",
+  blight: "PF1.CreatureSubtypes.blight",
+  catfolk: "PF1.CreatureSubtypes.catfolk",
+  changeling: "PF1.CreatureSubtypes.changeling",
+  chaotic: "PF1.CreatureSubtypes.chaotic",
+  clockwork: "PF1.CreatureSubtypes.clockwork",
+  cold: "PF1.CreatureSubtypes.cold",
+  colossus: "PF1.CreatureSubtypes.colossus",
+  daemon: "PF1.CreatureSubtypes.daemon",
+  darkFolk: "PF1.CreatureSubtypes.darkFolk",
+  deepOne: "PF1.CreatureSubtypes.deepOne",
+  demodand: "PF1.CreatureSubtypes.demodand",
+  demon: "PF1.CreatureSubtypes.demon",
+  derro: "PF1.CreatureSubtypes.derro",
+  devil: "PF1.CreatureSubtypes.devil",
+  div: "PF1.CreatureSubtypes.div",
+  dwarf: "PF1.CreatureSubtypes.dwarf",
+  earth: "PF1.CreatureSubtypes.earth",
+  elemental: "PF1.CreatureSubtypes.elemental",
+  elf: "PF1.CreatureSubtypes.elf",
+  evil: "PF1.CreatureSubtypes.evil",
+  extraplanar: "PF1.CreatureSubtypes.extraplanar",
+  fire: "PF1.CreatureSubtypes.fire",
+  giant: "PF1.CreatureSubtypes.giant",
+  gnome: "PF1.CreatureSubtypes.gnome",
+  goblinoid: "PF1.CreatureSubtypes.goblinoid",
+  good: "PF1.CreatureSubtypes.good",
+  gray: "PF1.CreatureSubtypes.gray",
+  greatOldOne: "PF1.CreatureSubtypes.greatOldOne",
+  grippli: "PF1.CreatureSubtypes.grippli",
+  halfling: "PF1.CreatureSubtypes.halfling",
+  hive: "PF1.CreatureSubtypes.hive",
+  herald: "PF1.CreatureSubtypes.herald",
+  human: "PF1.CreatureSubtypes.human",
+  incorporeal: "PF1.CreatureSubtypes.incorporeal",
+  inevitable: "PF1.CreatureSubtypes.inevitable",
+  kaiju: "PF1.CreatureSubtypes.kaiju",
+  kami: "PF1.CreatureSubtypes.kami",
+  kasatha: "PF1.CreatureSubtypes.kasatha",
+  kitsune: "PF1.CreatureSubtypes.kitsune",
+  kyton: "PF1.CreatureSubtypes.kyton",
+  lawful: "PF1.CreatureSubtypes.lawful",
+  leshy: "PF1.CreatureSubtypes.leshy",
+  manasaputra: "PF1.CreatureSubtypes.manasaputra",
+  mortic: "PF1.CreatureSubtypes.mortic",
+  munavri: "PF1.CreatureSubtypes.munavri",
+  mythic: "PF1.CreatureSubtypes.mythic",
+  native: "PF1.CreatureSubtypes.native",
+  nightshade: "PF1.CreatureSubtypes.nightshade",
+  oni: "PF1.CreatureSubtypes.oni",
+  orc: "PF1.CreatureSubtypes.orc",
+  phantom: "PF1.CreatureSubtypes.phantom",
+  protean: "PF1.CreatureSubtypes.protean",
+  psychopomp: "PF1.CreatureSubtypes.psychopomp",
+  qlippoth: "PF1.CreatureSubtypes.qlippoth",
+  rakshasa: "PF1.CreatureSubtypes.rakshasa",
+  ratfolk: "PF1.CreatureSubtypes.ratfolk",
+  reptilian: "PF1.CreatureSubtypes.reptilian",
+  robot: "PF1.CreatureSubtypes.robot",
+  sahkil: "PF1.CreatureSubtypes.sahkil",
+  samsaran: "PF1.CreatureSubtypes.samsaran",
+  sasquatch: "PF1.CreatureSubtypes.sasquatch",
+  shapechanger: "PF1.CreatureSubtypes.shapechanger",
+  skinwalker: "PF1.CreatureSubtypes.skinwalker",
+  spawnOfRovagug: "PF1.CreatureSubtypes.spawnOfRovagug",
+  swarm: "PF1.CreatureSubtypes.swarm",
+  troop: "PF1.CreatureSubtypes.troop",
+  vanara: "PF1.CreatureSubtypes.vanara",
+  vishkanya: "PF1.CreatureSubtypes.vishkanya",
+  water: "PF1.CreatureSubtypes.water",
+  wayang: "PF1.CreatureSubtypes.wayang",
+  wildHunt: "PF1.CreatureSubtypes.wildHunt",
 });
 
 /**
@@ -4040,12 +4097,12 @@ export const sheetSections = /** @type {const} */ ({
   },
   combat: {
     weapon: {
-      label: "PF1.InventoryWeapons",
+      label: "PF1.Inventory.Category.weapon",
       hideEmpty: true,
       sort: 1_000,
     },
     weaponLike: {
-      label: "PF1.Subtypes.Item.attack.weapon.Plural",
+      label: "PF1.Subtypes.Item.attack.weapon.many",
       filters: [{ type: "attack", subTypes: ["weapon"] }],
       interface: {
         create: true,
@@ -4054,7 +4111,7 @@ export const sheetSections = /** @type {const} */ ({
       sort: 1_100,
     },
     natural: {
-      label: "PF1.Subtypes.Item.attack.natural.Plural",
+      label: "PF1.Subtypes.Item.attack.natural.many",
       filters: [{ type: "attack", subTypes: ["natural"] }],
       interface: {
         create: true,
@@ -4063,12 +4120,12 @@ export const sheetSections = /** @type {const} */ ({
       sort: 2_000,
     },
     classFeat: {
-      label: "PF1.Subtypes.Item.feat.classFeat.Plural",
+      label: "PF1.Subtypes.Item.feat.classFeat.many",
       hideEmpty: true,
       sort: 3_000,
     },
     ability: {
-      label: "PF1.Subtypes.Item.attack.ability.Plural",
+      label: "PF1.Subtypes.Item.attack.ability.many",
       filters: [{ type: "attack", subTypes: ["ability"] }],
       interface: {
         create: true,
@@ -4077,17 +4134,17 @@ export const sheetSections = /** @type {const} */ ({
       sort: 3_100,
     },
     feat: {
-      label: "PF1.Subtypes.Item.feat.feat.Plural",
+      label: "PF1.Subtypes.Item.feat.feat.many",
       hideEmpty: true,
       sort: 3_200,
     },
     racial: {
-      label: "PF1.Subtypes.Item.feat.racial.Plural",
+      label: "PF1.Subtypes.Item.feat.racial.many",
       hideEmpty: true,
       sort: 4_000,
     },
     racialAbility: {
-      label: "PF1.Subtypes.Item.attack.racialAbility.Plural",
+      label: "PF1.Subtypes.Item.attack.racialAbility.many",
       filters: [{ type: "attack", subTypes: ["racialAbility"] }],
       interface: {
         create: true,
@@ -4101,7 +4158,7 @@ export const sheetSections = /** @type {const} */ ({
       sort: 8_000,
     },
     item: {
-      label: "PF1.Subtypes.Item.attack.item.Plural",
+      label: "PF1.Subtypes.Item.attack.item.many",
       filters: [{ type: "attack", subTypes: ["item"] }],
       interface: {
         create: true,
@@ -4110,22 +4167,22 @@ export const sheetSections = /** @type {const} */ ({
       sort: 10_000,
     },
     equipment: {
-      label: "PF1.InventoryEquipment",
+      label: "PF1.Inventory.Category.equipment",
       hideEmpty: true,
       sort: 10_500,
     },
     consumable: {
-      label: "PF1.InventoryConsumables",
+      label: "PF1.Inventory.Category.consumable",
       hideEmpty: true,
       sort: 10_700,
     },
     miscFeat: {
-      label: "PF1.Features", // "PF1.FeaturesSubtypes.Item.feat.misc.Plural", // BUG: Identical label with English to the following
+      label: "PF1.Feature.many", // "PF1.FeaturesSubtypes.Item.feat.misc.Plural", // BUG: Identical label with English to the following
       hideEmpty: true,
       sort: 15_000,
     },
     misc: {
-      label: "PF1.Subtypes.Item.attack.misc.Plural",
+      label: "PF1.Subtypes.Item.attack.misc.many",
       filters: [{ type: "attack", subTypes: ["misc"] }],
       interface: {
         create: true,
@@ -4136,7 +4193,7 @@ export const sheetSections = /** @type {const} */ ({
   },
   inventory: {
     weapon: {
-      label: "PF1.InventoryWeapons",
+      label: "PF1.Inventory.Category.weapon",
       filters: [{ type: "weapon" }],
       interface: {
         create: true,
@@ -4161,7 +4218,7 @@ export const sheetSections = /** @type {const} */ ({
       sort: 2_000,
     },
     equipment: {
-      label: "PF1.InventoryEquipment",
+      label: "PF1.Inventory.Category.equipment",
       filters: [{ type: "equipment", subTypes: ["wondrous", "other", "clothing"] }],
       interface: {
         create: true,
@@ -4174,7 +4231,7 @@ export const sheetSections = /** @type {const} */ ({
       sort: 3_000,
     },
     implants: {
-      label: "PF1.InventoryImplants",
+      label: "PF1.Inventory.Category.implant",
       filters: [{ type: "implant" }],
       interface: {
         create: true,
@@ -4190,7 +4247,7 @@ export const sheetSections = /** @type {const} */ ({
       sort: 4_000,
     },
     consumable: {
-      label: "PF1.InventoryConsumables",
+      label: "PF1.Inventory.Category.consumable",
       filters: [{ type: "consumable" }],
       interface: {
         create: true,
@@ -4202,7 +4259,7 @@ export const sheetSections = /** @type {const} */ ({
       sort: 5_000,
     },
     gear: {
-      label: "PF1.Subtypes.Item.loot.gear.Plural",
+      label: "PF1.Subtypes.Item.loot.gear.many",
       filters: [
         {
           type: "loot",
@@ -4219,7 +4276,7 @@ export const sheetSections = /** @type {const} */ ({
       sort: 6_000,
     },
     ammo: {
-      label: "PF1.InventoryAmmo",
+      label: "PF1.Inventory.Category.ammo",
       filters: [{ type: "ammo" }],
       interface: {
         create: true,
@@ -4231,7 +4288,7 @@ export const sheetSections = /** @type {const} */ ({
       sort: 8_000,
     },
     misc: {
-      label: "PF1.Subtypes.Item.loot.misc.Plural",
+      label: "PF1.Subtypes.Item.loot.misc.many",
       filters: [{ type: "loot", subTypes: ["misc", "food", "entertainment", "vehicle"] }],
       interface: {
         create: true,
@@ -4243,7 +4300,7 @@ export const sheetSections = /** @type {const} */ ({
       sort: 9_000,
     },
     tradeGoods: {
-      label: "PF1.Subtypes.Item.loot.tradeGoods.Plural",
+      label: "PF1.Subtypes.Item.loot.tradeGoods.many",
       filters: [{ type: "loot", subTypes: ["tradeGoods", "treasure"] }],
       interface: {
         create: true,
@@ -4256,7 +4313,7 @@ export const sheetSections = /** @type {const} */ ({
       sort: 15_000,
     },
     container: {
-      label: "PF1.InventoryContainers",
+      label: "PF1.Inventory.Category.container",
       filters: [{ type: "container" }],
       interface: {
         create: true,
@@ -4270,7 +4327,7 @@ export const sheetSections = /** @type {const} */ ({
   },
   features: {
     feat: {
-      label: "PF1.Subtypes.Item.feat.feat.Plural",
+      label: "PF1.Subtypes.Item.feat.feat.many",
       filters: [{ type: "feat", subTypes: ["feat"] }],
       interface: {
         create: true,
@@ -4282,7 +4339,7 @@ export const sheetSections = /** @type {const} */ ({
       sort: 2_000,
     },
     classFeat: {
-      label: "PF1.Subtypes.Item.feat.classFeat.Plural",
+      label: "PF1.Subtypes.Item.feat.classFeat.many",
       filters: [{ type: "feat", subTypes: ["classFeat"] }],
       interface: {
         create: true,
@@ -4294,7 +4351,7 @@ export const sheetSections = /** @type {const} */ ({
       sort: 1_000,
     },
     trait: {
-      label: "PF1.Subtypes.Item.feat.trait.Plural",
+      label: "PF1.Subtypes.Item.feat.trait.many",
       filters: [{ type: "feat", subTypes: ["trait"] }],
       interface: {
         create: true,
@@ -4306,7 +4363,7 @@ export const sheetSections = /** @type {const} */ ({
       sort: 3_000,
     },
     racial: {
-      label: "PF1.Subtypes.Item.feat.racial.Plural",
+      label: "PF1.Subtypes.Item.feat.racial.many",
       filters: [{ type: "feat", subTypes: ["racial"] }],
       interface: {
         create: true,
@@ -4318,7 +4375,7 @@ export const sheetSections = /** @type {const} */ ({
       sort: 4_000,
     },
     misc: {
-      label: "PF1.Subtypes.Item.feat.misc.Plural",
+      label: "PF1.Subtypes.Item.feat.misc.many",
       filters: [{ type: "feat", subTypes: ["misc"] }],
       interface: {
         create: true,
@@ -4330,7 +4387,7 @@ export const sheetSections = /** @type {const} */ ({
       sort: 15_000,
     },
     template: {
-      label: "PF1.Subtypes.Item.feat.template.Plural",
+      label: "PF1.Subtypes.Item.feat.template.many",
       filters: [{ type: "feat", subTypes: ["template"] }],
       interface: {
         create: true,
@@ -4343,7 +4400,7 @@ export const sheetSections = /** @type {const} */ ({
   },
   buffs: {
     feat: {
-      label: "PF1.Subtypes.Item.buff.feat.Plural",
+      label: "PF1.Subtypes.Item.buff.feat.many",
       filters: [{ type: "buff", subTypes: ["feat"] }],
       interface: {
         create: true,
@@ -4354,7 +4411,7 @@ export const sheetSections = /** @type {const} */ ({
       sort: 5_000,
     },
     item: {
-      label: "PF1.Subtypes.Item.buff.item.Plural",
+      label: "PF1.Subtypes.Item.buff.item.many",
       filters: [{ type: "buff", subTypes: ["item"] }],
       interface: {
         create: true,
@@ -4365,7 +4422,7 @@ export const sheetSections = /** @type {const} */ ({
       sort: 4_000,
     },
     misc: {
-      label: "PF1.Subtypes.Item.buff.misc.Plural",
+      label: "PF1.Subtypes.Item.buff.misc.many",
       filters: [{ type: "buff", subTypes: ["misc"] }],
       interface: {
         create: true,
@@ -4376,7 +4433,7 @@ export const sheetSections = /** @type {const} */ ({
       sort: 10_000,
     },
     perm: {
-      label: "PF1.Subtypes.Item.buff.perm.Plural",
+      label: "PF1.Subtypes.Item.buff.perm.many",
       filters: [{ type: "buff", subTypes: ["perm"] }],
       interface: {
         create: true,
@@ -4387,7 +4444,7 @@ export const sheetSections = /** @type {const} */ ({
       sort: 6_000,
     },
     spell: {
-      label: "PF1.Subtypes.Item.buff.spell.Plural",
+      label: "PF1.Subtypes.Item.buff.spell.many",
       filters: [{ type: "buff", subTypes: ["spell"] }],
       interface: {
         create: true,
@@ -4398,7 +4455,7 @@ export const sheetSections = /** @type {const} */ ({
       sort: 2_000,
     },
     temp: {
-      label: "PF1.Subtypes.Item.buff.temp.Plural",
+      label: "PF1.Subtypes.Item.buff.temp.many",
       filters: [{ type: "buff", subTypes: ["temp"] }],
       interface: {
         create: true,
@@ -4422,7 +4479,7 @@ export const sheetSections = /** @type {const} */ ({
   // Lite sheet and secondary sheet items
   combatlite: {
     attacks: {
-      label: "PF1.AbilityPlural",
+      label: "PF1.Ability.many",
       filters: [{ type: "attack" }],
       interface: {
         create: true,
@@ -4530,10 +4587,10 @@ export const crSteps = /** @type {const} */ ([0, 0.125, 0.1625, 0.25, 0.3375, 0.
  */
 export const chatNotes = /** @type {const} */ ({
   generic: { label: "PF1.Notes", sort: 1_000 },
-  action: { label: "PF1.Action", sort: 2_000 },
+  action: { label: "PF1.Action.one", sort: 2_000 },
   conditions: { label: "PF1.ConRes", sort: 3_000 },
   immunities: { label: "PF1.ImmunityPlural", sort: 4_000 },
-  misc: { label: "PF1.MiscShort", sort: 5_000 },
+  misc: { label: "PF1.Misc.Short", sort: 5_000 },
 });
 
 // Prepare sheet sections with data available later

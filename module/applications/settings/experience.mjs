@@ -37,9 +37,9 @@ export class ExperienceConfigModel extends foundry.abstract.DataModel {
 
   static get progressionOptions() {
     return /** @type {const} */ ({
-      fast: "PF1.Application.Settings.Experience.Track.Options.Fast",
-      medium: "PF1.Application.Settings.Experience.Track.Options.Medium",
-      slow: "PF1.Application.Settings.Experience.Track.Options.Slow",
+      fast: "PF1.Application.Settings.Experience.Track.Options.fast",
+      medium: "PF1.Application.Settings.Experience.Track.Options.medium",
+      slow: "PF1.Application.Settings.Experience.Track.Options.slow",
       custom: "PF1.Application.Settings.Experience.Track.Options.Custom",
     });
   }

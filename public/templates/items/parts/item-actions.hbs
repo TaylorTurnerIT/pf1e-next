@@ -15,9 +15,9 @@
   </div>
 
   <div class="action-controls item-controls">
-    <a class="edit-action" data-action="editAction" data-tooltip="PF1.EditAction"><i class="fa-solid fa-edit fa-fw" inert></i></a>
-    <a class="duplicate-action" data-action="duplicateAction" data-tooltip="PF1.DuplicateAction"><i class="fa-solid fa-copy fa-fw" inert></i></a>
-    <a class="delete-action" data-action="deleteAction" data-tooltip="PF1.DeleteAction"><i class="fa-solid fa-trash fa-fw" inert></i></a>
+    <a class="edit-action" data-action="editAction" data-tooltip="PF1.Edit.Action"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+    <a class="duplicate-action" data-action="duplicateAction" data-tooltip="PF1.Duplicate.Action"><i class="fa-solid fa-copy fa-fw" inert></i></a>
+    <a class="delete-action" data-action="deleteAction" data-tooltip="PF1.Delete.Action.Verb"><i class="fa-solid fa-trash fa-fw" inert></i></a>
   </div>
 </li>
 {{/inline}}
@@ -29,10 +29,10 @@
     {{!-- Header --}}
     <li class="item-list-header">
       <div class="item-name">
-        <h3>{{localize "PF1.ActionPlural"}}</h3>
+        <h3>{{localize "PF1.Action.many"}}</h3>
       </div>
 
-      <div class="item-detail item-uses"><i class="pf-icon pf-battery-pack" data-tooltip="PF1.ChargePlural"></i></div>
+      <div class="item-detail item-uses"><i class="pf-icon pf-battery-pack" data-tooltip="PF1.Charge.many"></i></div>
 
       <div class="action-controls item-controls">
         <a class="action-control add-action" data-action="createAction" data-tooltip="PF1.Add">
@@ -80,35 +80,35 @@
   </div>
 </div>
 {{#if (or isCharged isChargeLinked)}}
-<div class="form-group uses-source" data-tooltip="PF1.ChargeSourceHint">
-  <label>{{localize "PF1.ChargeSource"}}</label>
+<div class="form-group uses-source" data-tooltip="PF1.Charge.Source.Hint">
+  <label>{{localize "PF1.Charge.Source.Label"}}</label>
   <div class="form-fields item-link" {{#if chargeSource}}data-action="openDocumentContext" data-item-id="{{chargeSource.id}}"{{/if}}>
   {{#with chargeSource}}
     <img class="image" src="{{img}}" width="24" height="24">
     <label class="item-name">{{name}}</label>
     {{#if @root.owner}}
     <a class="link-control delete-resource" data-action="deleteResource"
-      data-tooltip="PF1.Delete"><i class="fa-solid fa-trash" inert></i></a>
+      data-tooltip="PF1.Delete.Verb"><i class="fa-solid fa-trash" inert></i></a>
     {{/if}}
   {{else}}
     <input type="text" name="system.uses.source" placeholder="{{localize "PF1.ResourcePlaceholder"}}" value="{{system.uses.source}}">
   {{/with}}
     <a class="item-selector" data-action="selectItem" data-category="charges" data-tooltip="PF1.ResourceTooltip"
-      data-name="system.uses.source" data-empty=true data-title="PF1.ChargeSource" {{disabled (not actor)}}>
+      data-name="system.uses.source" data-empty=true data-title="PF1.Charge.Source.Label" {{disabled (not actor)}}>
       <i class="fa-solid fa-edit fa-fw" inert></i>
     </a>
   </div>
 </div>
 {{#unless isChargeLinked}}
 <div class="form-group uses-per">
-  <label>{{localize "PF1.MaximumUsesFormula"}}</label>
+  <label>{{localize "PF1.Charge.MaxFormula"}}</label>
   <div class="form-fields">
     <input class="formula" type="text" name="system.uses.maxFormula" value="{{system.uses.maxFormula}}" placeholder="{{localize "PF1.Infinite"}}">
   </div>
 </div>
 {{/unless}}
 <div class="form-group charges-per-use" data-tooltip="PF1.ChargeCostItemFormulaHint">
-  <label>{{localize "PF1.ChargeCostFormula"}}</label>
+  <label>{{localize "PF1.Charge.CostFormula"}}</label>
   <div class="form-fields">
     <input class="formula roll" type="text" name="system.uses.cost"
       value="{{system.uses.cost}}" placeholder="{{defaultChargeFormula}}">
@@ -116,8 +116,8 @@
 </div>
 {{#if isRechargeable}}
 {{#unless isChargeLinked}}
-<div class="form-group charges-per-recharge" data-tooltip="PF1.RechargeFormulaHint">
-  <label>{{localize "PF1.RechargeFormula"}}</label>
+<div class="form-group charges-per-recharge" data-tooltip="PF1.Charge.Recharge.FormulaHint">
+  <label>{{localize "PF1.Charge.Recharge.Formula"}}</label>
   <div class="form-fields">
     <input class="formula roll" type="text" name="system.uses.rechargeFormula" value="{{system.uses.rechargeFormula}}"
       {{#if (eq system.uses.max null)}}
@@ -131,7 +131,7 @@
 {{/if}}
 {{#if (and isPhysical item.hasFiniteCharges)}}
   <div class="form-group">
-    <label>{{localize "PF1.PricePerCharge"}}</label>
+    <label>{{localize "PF1.Price.PerCharge"}}</label>
     <div class="form-fields">
       <input type="text" name="system.uses.pricePerUse" value="{{system.uses.pricePerUse}}" placeholder="0" type="Number">
     </div>

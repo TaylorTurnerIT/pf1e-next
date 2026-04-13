@@ -55,7 +55,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    */
   static metadata = Object.freeze({
     name: "Action",
-    label: "PF1.Action",
+    label: "PF1.Action.one",
   });
 
   /**
@@ -93,7 +93,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     const optionalString = { ...optional, blank: true };
 
     return {
-      ...super.defineSchema({ name: () => game.i18n.localize("PF1.Action") }),
+      ...super.defineSchema({ name: () => game.i18n.localize("PF1.Action.one") }),
       img: new fields.FilePathField({ categories: ["IMAGE"], ...optional }),
       sort: new fields.NumberField({ integer: true }),
       description: new fields.HTMLField({ ...optional }),
@@ -163,7 +163,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       attackName: new fields.StringField({ ...optionalString }),
       actionType: new fields.StringField({ ...optional }), // pf1.config.itemActionTypes
       maneuverType: new fields.StringField({
-        label: "PF1.CombatManeuver",
+        label: "PF1.CMB.Short",
         required: false,
         initial: undefined,
         blank: true,
@@ -1310,7 +1310,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     const enh = this.enhancementBonus;
     if (enh) {
       allChanges.push({
-        flavor: game.i18n.localize("PF1.EnhancementBonus"),
+        flavor: game.i18n.localize("PF1.Enhancement.Bonus"),
         value: enh,
         type: "enh",
         formula: enh.toString(),
@@ -1610,7 +1610,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     if (this.hasSave) {
       /** @type {number} */
       const totalDC = rollData.dc + (rollData.dcBonus ?? 0);
-      labels.save = game.i18n.format("PF1.DCThreshold", { threshold: totalDC });
+      labels.save = game.i18n.format("PF1.DC.Threshold", { threshold: totalDC });
       labels.saveDC = totalDC;
       labels.saveType = this.save.description || pf1.config.savingThrows[this.save.type]?.label;
     } else {
@@ -1648,7 +1648,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
           const isMetric = pf1.settings.distance.metric;
           // getRange() gives only feet or meters
           const [d, u] = pf1.utils.simplifyRange(range, isMetric ? "m" : "ft");
-          labels.range = game.i18n.format("PF1.RangeFormat", {
+          labels.range = game.i18n.format("PF1.Range.Format", {
             distance: new Intl.NumberFormat(undefined).format(d),
             units: pf1.config.measureUnitsShort[u],
           });
@@ -1667,17 +1667,17 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
         switch (rangeUnit) {
           case "close":
             labels.range = `${rangeLabel} (${game.i18n.localize(
-              isMetric ? "PF1.SpellRangeShortMetric" : "PF1.SpellRangeShort"
+              isMetric ? "PF1.SpellRange.Metric.short" : "PF1.SpellRange.short"
             )})`;
             break;
           case "medium":
             labels.range = `${rangeLabel} (${game.i18n.localize(
-              isMetric ? "PF1.SpellRangeMediumMetric" : "PF1.SpellRangeMedium"
+              isMetric ? "PF1.SpellRange.Metric.medium" : "PF1.SpellRange.medium"
             )})`;
             break;
           case "long":
             labels.range = `${rangeLabel} (${game.i18n.localize(
-              isMetric ? "PF1.SpellRangeLongMetric" : "PF1.SpellRangeLong"
+              isMetric ? "PF1.SpellRange.Metric.long" : "PF1.SpellRange.long"
             )})`;
             break;
         }
@@ -1810,7 +1810,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
           target: "attack",
           type: "enh",
           value: enh,
-          flavor: game.i18n.localize("PF1.EnhancementBonus"),
+          flavor: game.i18n.localize("PF1.Enhancement.Bonus"),
         })
       );
     }
@@ -1882,7 +1882,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     if (config.secondaryPenalty != 0) {
       const terms = RollPF.parse(config.secondaryPenalty);
       if (terms.length > 1) config.secondaryPenalty = `(${config.secondaryPenalty})`;
-      parts.push(`${config.secondaryPenalty}[${game.i18n.localize("PF1.SecondaryAttack")}]`);
+      parts.push(`${config.secondaryPenalty}[${game.i18n.localize("PF1.NaturalAttack.Secondary")}]`);
     }
 
     // biome-ignore lint/suspicious/noDoubleEquals: intentionally matching "0" and ""
@@ -2007,7 +2007,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
             target: "damage",
             type: "enh",
             value: enh,
-            flavor: game.i18n.localize("PF1.EnhancementBonus"),
+            flavor: game.i18n.localize("PF1.Enhancement.Bonus"),
           })
         );
       }
@@ -2136,7 +2136,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
         simple: true,
       },
       { id: "size", sort: 5_000, label: pf1.config.conditionalTargets.size._label, disabled: !hasDamage, simple: true },
-      { id: "dc", sort: 6_000, label: game.i18n.localize("PF1.DC"), disabled: !hasSave, simple: true },
+      { id: "dc", sort: 6_000, label: game.i18n.localize("PF1.DC.Abbr"), disabled: !hasSave, simple: true },
       {
         id: "effect",
         sort: 7_000,
@@ -2160,7 +2160,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       {
         id: "charges",
         sort: 9_000,
-        label: game.i18n.localize("PF1.ChargeCost"),
+        label: game.i18n.localize("PF1.Charge.Cost"),
         disabled: !this.isCharged,
         simple: true,
       },
@@ -2213,7 +2213,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       case "damage":
         // Add specific attacks
         if (this.hasAttack) {
-          entry.choices.attack_0 = `${game.i18n.localize("PF1.Attack")} 1`;
+          entry.choices.attack_0 = `${game.i18n.localize("PF1.Attack.one")} 1`;
 
           const exAtk = this.extraAttacks;
           if (exAtk?.manual?.length) {
@@ -2264,7 +2264,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     let result = {};
     // Attack bonuses can only apply as critical confirm bonus
     if (target === "attack") {
-      result = { ...result, normal: "PF1.Normal", crit: "PF1.CriticalConfirmBonus" };
+      result = { ...result, normal: "PF1.Normal", crit: "PF1.Critical.ConfirmBonus" };
     }
     // Damage bonuses can be multiplied or not
     if (target === "damage") {

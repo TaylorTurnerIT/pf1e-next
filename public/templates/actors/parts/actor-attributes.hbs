@@ -2,10 +2,10 @@
 <div class="ability-scores">
   <ul class="ability-table">
     <li class="header">
-      <h4>{{localize "PF1.Ability"}}</h4>
+      <h4>{{localize "PF1.AbilityScore.one"}}</h4>
       <h4>{{localize "PF1.Total"}}</h4>
-      <h4>{{localize "PF1.Modifier"}}</h4>
-      <h4>{{localize "PF1.Damage"}}</h4>
+      <h4>{{localize "PF1.Modifier.one"}}</h4>
+      <h4>{{localize "PF1.Damage.Label"}}</h4>
       <h4>{{localize "PF1.Drain"}}</h4>
       <h4>{{localize "PF1.Penalty"}}</h4>
     </li>
@@ -72,13 +72,13 @@
 <div class="armor-attributes">
   {{! ACP }}
   <div class="info-box acp" data-tooltip-extended="acp">
-    <h5>{{localize "PF1.ACP"}}</h5>
+    <h5>{{localize "PF1.ACP.Abbr"}}</h5>
     <span class="value">{{system.attributes.acp.total}}</span>
   </div>
 
   {{! Max Dex }}
   <div class="info-box maxdex" data-tooltip-extended="max-dex">
-    <h5>{{localize "PF1.MaxDexShort"}}</h5>
+    <h5>{{localize "PF1.MaxDex.Short"}}</h5>
     <span class="value">{{#if (ne system.attributes.maxDexBonus null)}}{{system.attributes.maxDexBonus}}{{else}}{{localize "PF1.Unlimited"}}{{/if}}</span>
   </div>
 
@@ -91,7 +91,7 @@
 
   {{#with asf}}
   <div class="info-box asf" data-tooltip-extended="asf">
-    <h5>{{localize "PF1.ArcaneSpellFailureAbbr"}}</h5>
+    <h5>{{localize "PF1.ASF.Abbr"}}</h5>
     <span class="value">{{total}}%</span>
   </div>
   {{/with}}

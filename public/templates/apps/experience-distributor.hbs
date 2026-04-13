@@ -19,7 +19,7 @@
         <label class="actor" data-id="{{id}}">
           <img alt="{{actor.name}}" class="portrait" src="{{actor.img}}">
           <span class="name">{{actor.name}}</span>
-          <span class="xp">{{localize "PF1.XPValue" value=xpLabel}}</span>
+          <span class="xp">{{localize "PF1.XP.Value" value=xpLabel}}</span>
           <input type="checkbox" data-id="{{id}}" {{checked selected}}>
         </label>
       {{/each}}
@@ -32,7 +32,7 @@
       <legend>{{localize "PF1.Options"}}</legend>
 
       <div class="bonus-xp form-group">
-        <label>{{localize "PF1.Application.XPDistributor.Options.BonusExperience"}}</label>
+        <label>{{localize "PF1.Application.XPDistributor.Options.Bonus"}}</label>
         <div class="form-fields">
           <input type="number" name="bonusXP" value="{{bonusXP}}" step="1">
         </div>

@@ -2,7 +2,7 @@
   <div class="filter-controls flexrow">
     {{#if filter.hasSearch}}
       <div class="choice-filter search-form control flexrow">
-        <input type="search" name="choice-query" value="{{choiceQuery}}" placeholder="{{localize "PF1.SearchFilterPlaceholder"}}" autocomplete="off">
+        <input type="search" name="choice-query" value="{{choiceQuery}}" placeholder="{{localize "PF1.Filter.Placeholder"}}" autocomplete="off">
         <i class="fa-solid fa-search" inert></i>
       </div>
     {{/if}}
@@ -32,4 +32,4 @@
     </li>
   {{/each}}
 </ul>
-<span class="no-choices hidden">{{localize "PF1.FilterNoChoices"}}</span>
+<span class="no-choices hidden">{{localize "PF1.Filter.NoChoices"}}</span>

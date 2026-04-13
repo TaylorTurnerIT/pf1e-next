@@ -75,7 +75,7 @@ export class SpellbookManager extends HandlebarsApplicationMixin(DocumentSheetV2
       const book = books[bookId];
       /*
       let cls = book.class;
-      if (cls === "_hd") cls = game.i18n.localize("PF1.HitDieShort");
+      if (cls === "_hd") cls = game.i18n.localize("PF1.HitDie.Abbr.one");
       else if (cls in this.document.classes) cls = this.document.classes[cls].name;
       else cls = "???";
       */
@@ -158,7 +158,7 @@ export class SpellbookManager extends HandlebarsApplicationMixin(DocumentSheetV2
       bookId: this._getAvailableBookId(),
       choices: {
         classes: {
-          _hd: game.i18n.localize("PF1.HitDieShort"),
+          _hd: game.i18n.localize("PF1.HitDie.Abbr.one"),
           ...Object.fromEntries(Object.entries(this.document.classes).map(([id, cls]) => [id, cls.name])),
         },
       },
@@ -174,7 +174,7 @@ export class SpellbookManager extends HandlebarsApplicationMixin(DocumentSheetV2
       id: "create-spellbook",
       classes: ["pf1", "create-spellbook"],
       window: {
-        title: game.i18n.localize("PF1.CreateSpellbook") + ": " + this.document.name,
+        title: game.i18n.localize("PF1.Create.Spellbook.Verb") + ": " + this.document.name,
         icon: "fa-solid fa-book",
       },
       content,

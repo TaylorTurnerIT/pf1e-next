@@ -23,7 +23,7 @@
 
     {{#if (and showIdentified (gt system.enh 0))}}
     <label class="enhancement">
-      <span>{{localize "PF1.Enhancement"}}</span>
+      <span>{{localize "PF1.Enhancement.Label"}}</span>
       <span class="value">{{numberFormat system.enh sign=true}}</span>
     </label>
     {{/if}}
@@ -76,7 +76,7 @@
       <div class="utility-buttons">
         <button type="button" class="create-attack" data-action="createLinkedAttack" {{disabled (not @root.editable)}}>
           <i class="fa-regular fa-square-plus" inert></i>
-          {{localize "PF1.CreateAttack"}}
+          {{localize "PF1.Create.Attack.Verb"}}
         </button>
       </div>
       {{/if}}
@@ -115,7 +115,7 @@
       {{!-- Weapon Hold Type --}}
       {{#unless isRanged}}
       <div class="form-group">
-        <label>{{localize "PF1.Held"}}</label>
+        <label>{{localize "PF1.Held.Label"}}</label>
         <div class="form-fields">
           <select name="system.held">
             {{selectOptions @root.config.weaponHoldTypes selected=system.held}}
@@ -127,7 +127,7 @@
       {{#if showIdentified}}
       {{!-- Enhancement Bonus --}}
       <div class="form-group" data-tooltip-text="@item.enh : {{system.enh}}">
-        <label>{{localize "PF1.EnhancementBonus"}}</label>
+        <label>{{localize "PF1.Enhancement.Bonus"}}</label>
         <div class="form-fields">
           <input type="number" name="system.enh" value="{{system.enh}}" placeholder="0" min="0" step="1">
         </div>
@@ -178,7 +178,7 @@
       </div>
       {{/if}}
 
-      <h3 class="form-header">{{localize "PF1.Misc"}}</h3>
+      <h3 class="form-header">{{localize "PF1.Misc.Label"}}</h3>
       <div class="form-group stacked">
         <label class="checkbox">
           <input type="checkbox" name="system.proficient" {{checked system.proficient}}> {{localize "PF1.Proficient"}}

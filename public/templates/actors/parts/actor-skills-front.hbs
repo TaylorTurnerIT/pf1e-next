@@ -4,7 +4,7 @@
   <div class="skill-config">
     {{! Arbitrary Bonus SKill Ranks}}
     <label class="skill-rank-formula">
-      {{localize "PF1.SkillBonusRankFormula"}}
+      {{localize "PF1.Skill.Rank.BonusFormula"}}
       <input class="formula" type="text" name="system.details.bonusSkillRankFormula" value="{{system.details.bonusSkillRankFormula}}" placeholder="{{localize "PF1.Formula"}}">
     </label>
   </div>
@@ -14,35 +14,35 @@
   <div class="flexrow skill-ranks">
     <div class="info-box-joined adventure" data-tooltip-extended="skills.adventure">
       <div class="info-box available">
-        <h5>{{localize "PF1.SkillRankPlural"}}</h5>
+        <h5>{{localize "PF1.Skill.Rank.many"}}</h5>
         <span class="value">{{skillRanks.allowed}}</span>
       </div>
       <div class="info-box used">
-        <h5>{{localize "PF1.Used"}}</h5>
+        <h5>{{localize "PF1.Skill.Rank.Used"}}</h5>
         <span class="value">{{skillRanks.used}}</span>
       </div>
     </div>
 
     {{#if useBGSkills}}
     <div class="info-box transferred">
-      <h5>{{localize "PF1.Transferred"}}</h5>
+      <h5>{{localize "PF1.Skill.Transferred"}}</h5>
       <span class="value">{{skillRanks.sentToBG}}</span>
     </div>
 
     <div class="info-box-joined background" data-tooltip-extended="skills.background">
       <div class="info-box available">
-        <h5>{{localize "PF1.BGSkillRanks"}}</h5>
+        <h5>{{localize "PF1.Skill.BGRanks"}}</h5>
         <span class="value">{{skillRanks.bgAllowed}}</span>
       </div>
       <div class="info-box used">
-        <h5>{{localize "PF1.BGUsed"}}</h5>
+        <h5>{{localize "PF1.Skill.BGUsed"}}</h5>
         <span class="value">{{skillRanks.bgUsed}}</span>
       </div>
     </div>
     {{/if}}
 
     <div class="info-box acp" data-tooltip-extended="acp">
-      <h5>{{localize "PF1.ACP"}}</h5>
+      <h5>{{localize "PF1.ACP.Abbr"}}</h5>
       <span class="value">{{system.attributes.acp.total}}</span>
     </div>
   </div>

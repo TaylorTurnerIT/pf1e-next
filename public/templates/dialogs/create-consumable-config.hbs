@@ -3,22 +3,22 @@
   {{formGroup fields.sl value=sl name="sl" placeholder="1" label="PF1.SpellLevel" localize=true}}
 
   {{!-- Caster Level --}}
-  {{formGroup fields.cl value=cl name="cl" placeholder="1" label="PF1.CasterLevel" localize=true autofocus=true}}
+  {{formGroup fields.cl value=cl name="cl" placeholder="1" label="PF1.CasterLevel.Label" localize=true autofocus=true}}
 
   {{formGroup fields.spellType value=spellType name="spellType" label=(localize "PF1.Spellcasting.Type.Label") blank=false}}
 
-  {{formGroup fields.uses value=uses name="uses" placeholder="50" max="50" label="PF1.ChargePlural" localize=true hint="PF1.Application.CreateConsumable.WandChargesHint"}}
+  {{formGroup fields.uses value=uses name="uses" placeholder="50" max="50" label="PF1.Charge.many" localize=true hint="PF1.Create.Item.wand.ChargesHint"}}
 
   {{#if isGM}}
   <div class="form-group stacked">
     <label class="checkbox">
       {{formInput fields.identified value=identified name="identified"}}
-      {{localize "PF1.Identified"}}
+      {{localize "PF1.Identified.Label"}}
     </label>
   </div>
 
   {{! Unidentified Name }}
-  {{formGroup fields.unidentifiedName name="unidentifiedName" label="PF1.UnidentifiedName" placeholder=(localize "PF1.CreateItemNamePlaceholder") localize=true}}
+  {{formGroup fields.unidentifiedName name="unidentifiedName" label="PF1.Unidentified.Name" placeholder=(localize "PF1.Create.Item.Placeholder") localize=true}}
   {{/if}}
 
   {{formGroup fields.materialPrice name="materialPrice" label="PF1.SpellComponents.Type.material.Value" localize=true readonly=true}}

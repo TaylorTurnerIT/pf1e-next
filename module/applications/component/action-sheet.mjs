@@ -40,7 +40,7 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
       controls: [
         {
           icon: "fa-solid fa-dice-d20",
-          label: "PF1.Use",
+          label: "PF1.Use.Verb",
           action: "use",
           ownership: "OWNER",
         },
@@ -127,19 +127,19 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
         },
         {
           id: "activation",
-          label: "PF1.Usage",
+          label: "PF1.Usage.Label",
         },
         {
           id: "action",
-          label: "PF1.Action",
+          label: "PF1.Action.one",
         },
         {
           id: "misc",
-          label: "PF1.Misc",
+          label: "PF1.Misc.Label",
         },
         {
           id: "conditionals",
-          label: "PF1.Conditionals.Plural",
+          label: "PF1.Conditionals.many",
         },
       ],
     },
@@ -410,12 +410,16 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
     const keyAbilityLabel = pf1.config.abilities[keyAbility];
 
     context.choices.ability = {
-      _key: game.i18n.format(keyAbility ? "PF1.KeyAbilityRef" : "PF1.KeyAbility", { ability: keyAbilityLabel }),
+      _key: game.i18n.format(keyAbility ? "PF1.AbilityScore.KeyRef" : "PF1.AbilityScore.Key", {
+        ability: keyAbilityLabel,
+      }),
       ...pf1.config.abilities,
     };
 
     context.choices.attackAbility = {
-      _key: game.i18n.format(keyAbility ? "PF1.KeyAbilityRef" : "PF1.KeyAbility", { ability: keyAbilityLabel }),
+      _key: game.i18n.format(keyAbility ? "PF1.AbilityScore.KeyRef" : "PF1.AbilityScore.Key", {
+        ability: keyAbilityLabel,
+      }),
       _default: game.i18n.format("PF1.DefaultRef", {
         value: pf1.config.abilities[action._defaultAttackAbility] || game.i18n.localize("PF1.None"),
       }),
@@ -423,7 +427,9 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
     };
 
     context.choices.damageAbility = {
-      _key: game.i18n.format(keyAbility ? "PF1.KeyAbilityRef" : "PF1.KeyAbility", { ability: keyAbilityLabel }),
+      _key: game.i18n.format(keyAbility ? "PF1.AbilityScore.KeyRef" : "PF1.AbilityScore.Key", {
+        ability: keyAbilityLabel,
+      }),
       _default: game.i18n.format("PF1.DefaultRef", {
         value: pf1.config.abilities[action._defaultDamageAbility] || game.i18n.localize("PF1.None"),
       }),

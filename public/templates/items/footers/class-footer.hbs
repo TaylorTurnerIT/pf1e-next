@@ -5,15 +5,15 @@
 
   <p class="hit-die">
     {{#if isMythic}}
-    <label>{{localize "PF1.HealthPerTier"}}</label>: {{health}}
+    <label>{{localize "PF1.ItemConfig.class.HealthPerTier"}}</label>: {{health}}
     {{else}}
-    <label>{{localize "PF1.HitDie"}}</label>: {{hitDie}}
+    <label>{{localize "PF1.HitDie.one"}}</label>: {{hitDie}}
     {{/if}}
   </p>
 
   {{#with wealth}}
   <p class="wealth">
-    <label>{{localize "PF1.StartingWealth"}}</label>: {{localize "PF1.Currency.Inline.gp" value=formula}} ({{localize "PF1.Average"}} {{localize "PF1.Currency.Inline.gp" value=average}})
+    <label>{{localize "PF1.StartingWealth"}}</label>: {{localize "PF1.Currency.Inline.gp" value=formula}} ({{localize "PF1.Average.Label"}} {{localize "PF1.Currency.Inline.gp" value=average}})
   </p>
   {{/with}}
 
@@ -28,19 +28,19 @@
 
   {{#if skillsPerLevel}}
   <p class="skills-per-level">
-    <label>{{localize "PF1.SkillsPerLevel"}}</label> {{skillsPerLevel}} + {{localize "PF1.AbilityShortInt"}}
+    <label>{{localize "PF1.ItemConfig.Class.SkillsPerLevel"}}</label> {{skillsPerLevel}} + {{localize "PF1.AbilityScores.int.Short"}}
   </p>
   {{/if}}
 
   {{#if weaponProficiencies}}
     <p class="proficiency weapon">
-      <label>{{localize "PF1.Proficiency.Weapon.LabelPlural"}}</label> {{weaponProficiencies}}
+      <label>{{localize "PF1.Proficiency.Weapon.many"}}</label> {{weaponProficiencies}}
     </p>
   {{/if}}
 
   {{#if armorProficiencies}}
     <p class="proficiency armor">
-      <label>{{localize "PF1.Proficiency.Armor.LabelPlural"}}</label> {{armorProficiencies}}
+      <label>{{localize "PF1.Proficiency.Armor.many"}}</label> {{armorProficiencies}}
     </p>
   {{/if}}
 </footer>

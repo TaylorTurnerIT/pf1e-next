@@ -351,7 +351,7 @@ export class Actions {
     promises.push(cm.setFlag("pf1", "ammoRecovery", { [attackIndex]: { [ammoId]: { recovered } } }));
 
     Promise.all(promises).then((_) => {
-      ui.notifications.info("PF1.RecoveredAmmo", { format: { count: recovered } });
+      ui.notifications.info("PF1.AmmoUsage.Recover.Result", { format: { count: recovered } });
     });
   }
 }

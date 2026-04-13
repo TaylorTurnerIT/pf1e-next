@@ -360,7 +360,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
    * @override
    */
   get title() {
-    return game.i18n.format("PF1.CompendiumBrowserTitle", { type: game.i18n.localize(this.constructor.typeName) });
+    return game.i18n.format("PF1.CompendiumBrowser.Title", { type: game.i18n.localize(this.constructor.typeName) });
   }
 
   /**

@@ -143,7 +143,7 @@ export class ChatAttack {
       {
         notes: this.effectNotes,
         css: "effect-notes",
-        header: game.i18n.localize("PF1.CardNotes.effect.Plural"),
+        header: game.i18n.localize("PF1.CardNotes.effect.many"),
       }
     );
 
@@ -179,9 +179,9 @@ export class ChatAttack {
         const critConfirm = this.action.critConfirmBonus;
         const parsedConfirmResult = RollPF.parse(critConfirm);
         if (parsedConfirmResult.length > 1)
-          extraParts.push(`(${critConfirm})[${game.i18n.localize("PF1.CriticalConfirmation")}]`);
+          extraParts.push(`(${critConfirm})[${game.i18n.localize("PF1.Critical.Confirm")}]`);
         else if (parsedConfirmResult[0].flavor) extraParts.push(critConfirm);
-        else extraParts.push(`${critConfirm}[${game.i18n.localize("PF1.CriticalConfirmation")}]`);
+        else extraParts.push(`${critConfirm}[${game.i18n.localize("PF1.Critical.Confirm")}]`);
       }
 
       extraChanges.push(...actor.changes.filter((c) => c.target === "critConfirm"));
@@ -206,7 +206,7 @@ export class ChatAttack {
         // Defense DC
         this.critConfirm = this.actionUse?.getDefenseDC(this.attack) ?? RollPF.safeRollSync("0");
         this.critConfirm.armorAsDR = true;
-        this.critConfirm.options.flavor = game.i18n.localize("PF1.Critical");
+        this.critConfirm.options.flavor = game.i18n.localize("PF1.Critical.Label");
         noAttack = true;
       }
     }
@@ -255,7 +255,7 @@ export class ChatAttack {
       }
 
       // Add tooltip
-      roll.options.flavor = critical ? game.i18n.localize("PF1.CriticalConfirmation") : this.label;
+      roll.options.flavor = critical ? game.i18n.localize("PF1.Critical.Confirm") : this.label;
     }
   }
 
@@ -289,9 +289,9 @@ export class ChatAttack {
     // Add normal data
     if (!flavor) {
       if (critical) {
-        flavor = game.i18n.localize("PF1.DamageCritical");
+        flavor = game.i18n.localize("PF1.Damage.Critical");
       } else {
-        flavor = this.isHealing ? game.i18n.localize("PF1.Healing") : game.i18n.localize("PF1.Damage");
+        flavor = this.isHealing ? game.i18n.localize("PF1.Heal.Label") : game.i18n.localize("PF1.Damage.Label");
       }
     }
 

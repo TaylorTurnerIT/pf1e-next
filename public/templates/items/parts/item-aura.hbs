@@ -1,9 +1,9 @@
 {{#if showIdentified}}
-<h3 class="form-header">{{localize "PF1.Aura.Single"}}</h3>
+<h3 class="form-header">{{localize "PF1.Aura.one"}}</h3>
 
 {{!-- Caster Level --}}
 <div class="form-group" data-tooltip-text="@item.cl : {{system.cl}}">
-  <label class="header">{{localize "PF1.CasterLevel"}}</label>
+  <label class="header">{{localize "PF1.CasterLevel.Label"}}</label>
   <div class="form-fields">
     <input type="number" class="select-on-click" name="system.cl" value="{{source.cl}}" placeholder="{{aura.cl}}" min="0" step="1">
     {{aura.strengthLabel}}
@@ -15,7 +15,7 @@
   <label class="header">{{localize "PF1.School"}}</label>
   <div class="form-fields">
     {{#if system.aura.custom}}
-    <input type="text" name="system.aura.school" value="{{source.aura.school}}" placeholder="{{localize "PF1.Aura.Single"}}">
+    <input type="text" name="system.aura.school" value="{{source.aura.school}}" placeholder="{{localize "PF1.Aura.one"}}">
     {{else}}
     <select name="system.aura.school">
       {{selectOptions config.spellSchools selected=source.aura.school blank=aura.default}}

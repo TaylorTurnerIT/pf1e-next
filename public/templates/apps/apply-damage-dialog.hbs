@@ -1,7 +1,7 @@
 <section>
   {{! Base Damage }}
   <div class="form-group value">
-    <label>{{#if isHealing}}{{localize "PF1.Healing"}}{{else}}{{localize "PF1.Damage"}}{{/if}}</label>
+    <label>{{#if isHealing}}{{localize "PF1.Heal.Label"}}{{else}}{{localize "PF1.Damage.Label"}}{{/if}}</label>
     <div class="form-fields">
       <input type="number" name="value" value="{{value}}" readonly>
     </div>
@@ -26,7 +26,7 @@
   {{! Tags }}
   {{#if tags.length}}
   <div class="form-group tags">
-    <label>{{localize "PF1.Tags"}}</label>
+    <label>{{localize "PF1.Tag.many"}}</label>
     <div class="form-fields">
       <ul class="tag-list">
       {{#each tags}}

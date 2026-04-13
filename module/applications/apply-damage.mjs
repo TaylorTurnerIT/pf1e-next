@@ -259,7 +259,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
 
   /** @hidden */
   get title() {
-    return this.isHealing ? game.i18n.localize("PF1.ApplyHealing") : game.i18n.localize("PF1.ApplyDamage");
+    return this.isHealing ? game.i18n.localize("PF1.ApplyHealth.Heal") : game.i18n.localize("PF1.ApplyHealth.Damage");
   }
 
   /** @hidden */
@@ -283,7 +283,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
           {
             action: "apply",
             type: "submit",
-            label: game.i18n.localize("PF1.Apply"),
+            label: game.i18n.localize("PF1.ApplyHealth.Label"),
             icon: "fa-solid fa-heart-pulse",
             default: true,
           },

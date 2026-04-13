@@ -14,7 +14,7 @@
     <div class="info-box-joined cmd-ff">
       {{! CMD }}
       <div class="info-box cmd" {{#unless system.config.noManeuvers}}data-tooltip-extended="cmd.total"{{/unless}}>
-        <h5>{{localize "PF1.CMDAbbr"}}</h5>
+        <h5>{{localize "PF1.CMD.Abbr"}}</h5>
         <span class="value">
           {{#if system.config.noManeuvers}}
           <i class="fa-solid fa-minus" inert></i>
@@ -26,7 +26,7 @@
 
       {{! FF CMD }}
       <div class="info-box ffcmd" {{#unless system.config.noManeuvers}}data-tooltip-extended="cmd.flatFootedTotal"{{/unless}}>
-        <h5>{{localize "PF1.CMDFFAbbr"}}</h5>
+        <h5>{{localize "PF1.CMD.FF.Abbr"}}</h5>
         <span class="value">
           {{#if system.config.noManeuvers}}
           <i class="fa-solid fa-minus" inert></i>
@@ -52,7 +52,7 @@
 
     {{! SR }}
     <div class="info-box sr" data-tooltip-extended="sr">
-      <h5>{{localize "PF1.SpellResistance"}}</h5>
+      <h5>{{localize "PF1.SpellResistance.Label"}}</h5>
       <span class="value">{{system.attributes.sr.total}}</span>
     </div>
   </div>

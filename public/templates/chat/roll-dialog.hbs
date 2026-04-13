@@ -1,10 +1,10 @@
 <form autocomplete="off" data-tooltip-class="pf1">
   {{#if check}}
   <div class="form-group">
-      <label>{{localize "PF1.Rolls.Check.Override"}}</label>
+      <label>{{localize "PF1.Roll.Check.Override"}}</label>
       <div class="form-fields">
         <i class="fa-solid fa-dice-d20 fa-fw" inert></i>
-        <input class="attribute" type="text" name="d20" value="{{d20}}" placeholder="{{localize "PF1.Rolls.Check.OverrideHint"}}">
+        <input class="attribute" type="text" name="d20" value="{{d20}}" placeholder="{{localize "PF1.Roll.Check.OverrideHint"}}">
       </div>
   </div>
   {{/if}}
@@ -13,7 +13,7 @@
     <label>{{localize "PF1.SituationalBonus"}}</label>
     <div class="form-fields">
       <i class="fa-solid fa-plus-minus fa-fw" inert></i>
-      <input type="text" name="bonus" value="{{bonus}}" placeholder="{{localize "PF1.Rolls.BonusHint"}}" autofocus>
+      <input type="text" name="bonus" value="{{bonus}}" placeholder="{{localize "PF1.Roll.Check.BonusHint"}}" autofocus>
     </div>
   </div>
 
@@ -22,7 +22,7 @@
   {{/if}}
 
   <div class="form-group">
-    <label>{{localize "PF1.DifficultyClass"}}</label>
+    <label>{{localize "PF1.DC.Label"}}</label>
     <div class="form-fields">
       <i class="fa-solid fa-vial-circle-check fa-fw" inert></i>
       {{#if visibleDC}}
@@ -37,7 +37,7 @@
   </div>
 
   <div class="form-group">
-    <label>{{localize "PF1.RollMode"}}</label>
+    <label>{{localize "PF1.Roll.Mode"}}</label>
     <div class="form-fields">
       <i class="fa-solid fa-eye-low-vision fa-fw" inert></i>
       <select name="rollMode">
@@ -50,7 +50,7 @@
   <div class="info">
     <a data-uuid="{{uuid}}" class="journal-entry" data-action="journal">
       <i class="fa-solid fa-book" inert></i>
-      {{localize "PF1.CompendiumEntry"}}
+      {{localize "PF1.Compendium.Entry.one"}}
     </a>
   </div>
   {{/with}}

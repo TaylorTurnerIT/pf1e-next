@@ -111,8 +111,8 @@ export class ActionItemSheetPF extends ItemSheetPF {
     }
 
     context.choices.notes = {
-      footer: game.i18n.localize("PF1.CardNotes.footer.One"),
-      effect: game.i18n.localize("PF1.CardNotes.effect.One"),
+      footer: game.i18n.localize("PF1.CardNotes.footer.one"),
+      effect: game.i18n.localize("PF1.CardNotes.effect.one"),
     };
 
     return context;
@@ -219,8 +219,8 @@ export class ActionItemSheetPF extends ItemSheetPF {
     event.preventDefault();
 
     const baseName = ["weapon", "attack"].includes(this.item.type)
-      ? game.i18n.localize("PF1.Attack")
-      : game.i18n.localize("PF1.Use");
+      ? game.i18n.localize("PF1.Attack.one")
+      : game.i18n.localize("PF1.Use.Verb");
 
     const newActionData = {
       name: this._getUniqueActionName(baseName),
@@ -287,11 +287,11 @@ export class ActionItemSheetPF extends ItemSheetPF {
       ? true
       : await foundry.applications.api.DialogV2.confirm({
           window: {
-            title: game.i18n.format("PF1.DeleteActionTitle", { name: action.name }),
+            title: game.i18n.format("PF1.Delete.Action.Title", { name: action.name }),
             icon: "fa-solid fa-trash",
           },
           classes: ["pf1", "delete-prompt", "delete-action"],
-          content: `<p>${game.i18n.format("PF1.DeleteActionConfirmation", { name: this.item.name })}</p>`,
+          content: `<p>${game.i18n.format("PF1.Delete.Action.Confirm", { name: this.item.name })}</p>`,
           modal: true, // Require dialog to be resolved
         });
 

@@ -41,9 +41,9 @@ export async function prompt(options = {}) {
     templateData.compendium = { uuid: options.compendium.entry };
   }
 
-  let title = options.title || game.i18n.localize("PF1.Roll");
+  let title = options.title || game.i18n.localize("PF1.Roll.Label");
   // Display DC, if allowed
-  if (hasDC && visibleDC) title += ` (${game.i18n.format("PF1.DCThreshold", { threshold: options.dc })})`;
+  if (hasDC && visibleDC) title += ` (${game.i18n.format("PF1.DC.Threshold", { threshold: options.dc })})`;
 
   const subjectIds = Object.entries(options.subject ?? {}).map(([type, id]) => `${type}-${id}`);
 

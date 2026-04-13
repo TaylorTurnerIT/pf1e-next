@@ -21,7 +21,7 @@
 
     {{#if (and showIdentified (gt system.enh 0))}}
     <label class="enhancement">
-      <span>{{localize "PF1.Enhancement"}}</span>
+      <span>{{localize "PF1.Enhancement.Label"}}</span>
       <span class="value">{{numberFormat system.enh sign=true}}</span>
     </label>
     {{/if}}
@@ -70,7 +70,7 @@
       {{! Recovery Chance}}
       {{#unless system.abundant}}
       <div class="form-group">
-        <label>{{localize "PF1.RecoverChancePercentage"}}</label>
+        <label>{{localize "PF1.AmmoUsage.Recover.Chance"}}</label>
         <div class="form-fields">
           <input type="number" name="system.recoverChance" placeholder="50" min="0" max="100" value="{{system.recoverChance}}">
         </div>
@@ -80,7 +80,7 @@
       {{#if showIdentified}}
       {{!-- Enhancement Bonus --}}
       <div class="form-group" data-tooltip-text="@item.enh : {{system.enh}}">
-        <label>{{localize "PF1.EnhancementBonus"}}</label>
+        <label>{{localize "PF1.Enhancement.Bonus"}}</label>
         <div class="form-fields">
           <input type="number" name="system.enh" value="{{system.enh}}" placeholder="0" min="0" step="1">
         </div>

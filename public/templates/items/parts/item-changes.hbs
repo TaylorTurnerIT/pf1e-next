@@ -6,7 +6,7 @@
 
       <div class="controls">
         <a class="control trait-selector" data-action="editTraits" data-title="PF1.CheckFlags"
-          data-options="changeFlags" data-for="system.changeFlags" data-tooltip="PF1.Edit">
+          data-options="changeFlags" data-for="system.changeFlags" data-tooltip="PF1.Edit.Verb">
           <i class="fa-solid fa-edit fa-fw" inert></i>
         </a>
       </div>
@@ -28,7 +28,7 @@
 <ol class="item-groups-list changes-list">
   <ol class="item-list changes">
     <li class="item-list-header change-header">
-      <h3>{{localize "PF1.Changes.Plural"}}</h3>
+      <h3>{{localize "PF1.Changes.many"}}</h3>
       <div class="controls">
         <a class="control change-control add-change" data-action="createChange" data-tooltip="PF1.Add">
           <i class="fa-solid fa-plus" inert></i>
@@ -40,10 +40,10 @@
     <li class="change flexrow draggable {{cssClass}}" data-change-id="{{id}}" data-action="editChangeRC">
       <span class="operator"
         {{#if isAdd}}
-        data-tooltip="PF1.Application.ChangeEditor.Operator.AddHint">
+        data-tooltip="PF1.Application.ChangeEditor.Operator.add.Hint">
         <i class="fa-solid fa-plus-minus fa-fw" inert></i>
         {{else if isSet}}
-        data-tooltip="PF1.Application.ChangeEditor.Operator.SetHint">
+        data-tooltip="PF1.Application.ChangeEditor.Operator.set.Hint">
         <i class="fa-solid fa-equals fa-fw" inert></i>
         {{else}}
         data-tooltip="PF1.Application.ChangeEditor.Operator.InvalidHint">
@@ -55,9 +55,9 @@
         <div class="target">
           <label>
             {{#if isAdd}}
-            {{localize "PF1.Application.ChangeEditor.Operator.AddVerb"}}
+            {{localize "PF1.Application.ChangeEditor.Operator.add.Verb"}}
             {{else if isSet}}
-            {{localize "PF1.Application.ChangeEditor.Operator.SetVerb"}}
+            {{localize "PF1.Application.ChangeEditor.Operator.set.Verb"}}
             {{/if}}
           </label>
           <span class="value{{#unless isValid}} invalid{{/unless}}">
@@ -125,10 +125,10 @@
   <ol class="item-list context-notes">
     <li class="item-list-header change-header flexrow">
       <div class="item-name">
-        <h3>{{localize "PF1.ContextNotes.Plural"}}</h3>
+        <h3>{{localize "PF1.ContextNotes.many"}}</h3>
       </div>
       <div class="item-target flexrow">
-        <h3>{{localize "PF1.Target"}}</h3>
+        <h3>{{localize "PF1.Target.one"}}</h3>
       </div>
       {{#if @root.owner}}
       <div class="controls basic">

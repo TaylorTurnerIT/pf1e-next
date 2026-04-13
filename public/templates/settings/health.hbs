@@ -8,7 +8,7 @@
         {{localize 'PF1.ClassType'}}
       </th>
       <th class="table-header">
-        {{localize "PF1.Application.Settings.Health.Compute"}}
+        {{localize "PF1.Application.Settings.Health.Method.Label"}}
       </th>
       <th class="table-header">
         {{localize "PF1.Application.Settings.Health.Rate"}}
@@ -32,11 +32,11 @@
                 name="{{fields.auto.fieldPath}}">
               <span class="switch-auto button">
                 <i class="fa-solid fa-gears" inert></i>
-                {{localize 'PF1.Application.Settings.Health.ComputeAuto'}}
+                {{localize 'PF1.Application.Settings.Health.Method.auto'}}
               </span>
               <span class="switch-manual button">
                 <i class="fa-solid fa-dice-d20" inert></i>
-                {{localize 'PF1.Application.Settings.Health.ComputeManual'}}
+                {{localize 'PF1.Application.Settings.Health.Method.manual'}}
               </span>
             </label>
           </div>
@@ -70,7 +70,7 @@
 
     <div class="form-group">
     <label for="{{id}}-health-continuity">
-      {{localize 'PF1.Application.Settings.Health.Continuity'}}
+      {{localize 'PF1.Application.Settings.Health.Continuity.Label'}}
     </label>
     <div class="form-fields">
       <select id="{{id}}-health-continuity" name="{{id}}.continuous" data-dtype="Boolean">
@@ -78,7 +78,7 @@
       </select>
     </div>
     <p class="hint">
-      {{localize 'PF1.Application.Settings.Health.ContinuityHint'}}
+      {{localize 'PF1.Application.Settings.Health.Continuity.Hint'}}
     </p>
   </div>
 </fieldset>
@@ -109,6 +109,6 @@
 
     {{formGroup fields.maximized value=settings.maximized label="PF1.Application.Settings.Health.MaximizedLimit" localize=true}}
 
-    {{formGroup fields.rounding value=settings.rounding label="PF1.Application.Settings.Health.Rounding" hint="PF1.Application.Settings.Health.RoundingHint" localize=true}}
+    {{formGroup fields.rounding value=settings.rounding label="PF1.Application.Settings.Health.Rounding.Label" hint="PF1.Application.Settings.Health.Rounding.Hint" localize=true}}
   </fieldset>
 </section>

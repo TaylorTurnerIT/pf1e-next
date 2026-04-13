@@ -2,7 +2,7 @@ import { CheckboxFilter } from "../checkbox.mjs";
 
 export class ActorTypeFilter extends CheckboxFilter {
   static id = "type";
-  static label = "PF1.ActorType";
+  static label = "PF1.CompendiumBrowser.Filter.ActorType";
   static indexField = "type";
 
   async prepareChoices() {

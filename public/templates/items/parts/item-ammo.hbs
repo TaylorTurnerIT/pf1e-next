@@ -13,17 +13,17 @@
 {{!-- Default Ammunition --}}
 {{#if @root.system.ammo.type}}
 <div class="form-group ammunition">
-  <label>{{localize "PF1.DefaultAmmo"}}</label>
+  <label>{{localize "PF1.AmmoUsage.Default"}}</label>
   <div class="form-fields item-link{{#if @root.invalidDefaultAmmo}} wrong-type{{/if}}" data-item-id="{{@root.defaultAmmo.id}}">
     {{#if @root.defaultAmmo}}
     <img class="image" src="{{@root.defaultAmmo.img}}" width="24" height="24">
     {{/if}}
     <label class="item-name">{{@root.defaultAmmo.name}}</label>
     {{#if @root.invalidDefaultAmmo}}
-    <i class="fa-solid fa-triangle-exclamation" data-tooltip="PF1.InvalidAmmoType"></i>
+    <i class="fa-solid fa-triangle-exclamation" data-tooltip="PF1.AmmoUsage.Invalid"></i>
     {{/if}}
     <a class="item-selector" data-action="selectItem" data-category="ammo" data-type="ammo" data-sub-type="{{@root.system.ammo.type}}"
-      data-name="system.ammo.default" data-empty=true data-title="PF1.Ammunition">
+      data-name="system.ammo.default" data-empty=true data-title="PF1.AmmoUsage.Label">
       <i class="fa-solid fa-edit fa-fw" inert></i>
     </a>
   </div>

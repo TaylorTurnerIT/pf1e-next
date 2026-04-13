@@ -1,19 +1,19 @@
 <section data-tooltip-class="pf1">
   {{#if hasAttack}}
   <div class="form-group">
-    <label>{{localize "PF1.Rolls.Check.Override"}}</label>
+    <label>{{localize "PF1.Roll.Check.Override"}}</label>
     <div class="form-fields">
       <i class="fa-solid fa-dice-d20 fa-fw" inert></i>
       <input class="attribute" type="text" name="d20"
-        value="{{draft.d20}}" placeholder="{{localize "PF1.Rolls.Check.OverrideHint"}}">
+        value="{{draft.d20}}" placeholder="{{localize "PF1.Roll.Check.OverrideHint"}}">
     </div>
   </div>
   <div class="form-group">
-    <label>{{localize "PF1.Rolls.Bonus"}}</label>
+    <label>{{localize "PF1.Roll.Check.Bonus"}}</label>
     <div class="form-fields">
       <i class="fa-solid fa-plus-minus fa-fw" inert></i>
       <input class="attribute" type="text" name="attackBonus"
-        value="{{draft.attackBonus}}" placeholder="{{localize "PF1.Rolls.BonusHint"}}" autofocus>
+        value="{{draft.attackBonus}}" placeholder="{{localize "PF1.Roll.Check.BonusHint"}}" autofocus>
     </div>
   </div>
   {{#if canMultiAttack}}
@@ -30,7 +30,7 @@
   {{/if}}
   {{#if hasDamage}}
   <div class="form-group">
-    <label>{{#if isHealing}}{{localize "PF1.HealBonus"}}{{else}}{{localize "PF1.DamageBonus"}}{{/if}}</label>
+    <label>{{#if isHealing}}{{localize "PF1.Heal.Bonus"}}{{else}}{{localize "PF1.Damage.Bonus"}}{{/if}}</label>
     <div class="form-fields">
       {{#if isHealing}}
       <i class="fa-solid fa-heart-pulse fa-fw" inert></i>
@@ -38,14 +38,14 @@
       <i class="fa-solid fa-heart-crack fa-fw" inert></i>
       {{/if}}
       <input class="attribute" type="text" name="damageBonus"
-        value="{{draft.damageBonus}}" placeholder="{{#if isHealing}}{{localize "PF1.HealBonusHint"}}{{else}}{{localize "PF1.DamageBonusHint"}}{{/if}}">
+        value="{{draft.damageBonus}}" placeholder="{{#if isHealing}}{{localize "PF1.HealBonusHint"}}{{else}}{{localize "PF1.Damage.BonusHint"}}{{/if}}">
     </div>
   </div>
   {{/if}}
 
   {{#if (gt maxIncrement 1)}}
   <div class="form-group range-increment">
-    <label>{{localize "PF1.RangeIncrement"}}</label>
+    <label>{{localize "PF1.Range.Increment"}}</label>
     <div class="form-fields">
       <i class="pf-icon pf-archer" inert></i>
       {{formInput fields.number name="rangeIncrement" value=draft.rangeIncrement min=1 max=maxIncrement step=1}}
@@ -58,7 +58,7 @@
 
   {{!-- Flags --}}
   {{#if hasFlags}}
-  <h5>{{localize "PF1.Misc"}}</h5>
+  <h5>{{localize "PF1.Misc.Label"}}</h5>
   <div class="form-group stacked flags">
     {{#if isMelee}}
     <label class="checkbox">
@@ -67,7 +67,7 @@
     </label>
     <label class="checkbox">
       <input type="checkbox" class="flag" name="charge" {{checked features.charge.value}}>
-      {{localize "PF1.Charge"}}
+      {{localize "PF1.Charge.one"}}
     </label>
     <label class="checkbox">
       <input type="checkbox" class="flag" name="highGround" {{checked features.highGround.value}}>
@@ -128,7 +128,7 @@
     {{#if isNaturalAttack}}
     <label class="checkbox">
       <input type="checkbox" class="flag" {{checked draft.primaryAttack}} name="primaryAttack">
-      {{localize "PF1.PrimaryAttack"}}
+      {{localize "PF1.NaturalAttack.Primary"}}
     </label>
     {{/if}}
   </div>
@@ -136,7 +136,7 @@
 
   {{!-- Conditionals --}}
   {{#if action.conditionals.size}}
-  <h5>{{localize "PF1.Conditionals.Plural"}}</h5>
+  <h5>{{localize "PF1.Conditionals.many"}}</h5>
   <div class="form-group stacked conditionals">
     {{#each conditionals}}
     <label class="checkbox">
@@ -153,7 +153,7 @@
       <i class="fa-solid fa-explosion fa-fw" inert></i>
       <select name="damageAbilityMultiplier" data-dtype="Number">
         {{#if @root.held.inheritable}}
-        <option value="">{{localize "PF1.HeldMult" mult=@root.held.mult}}</option>
+        <option value="">{{localize "PF1.Held.Multiplier" mult=@root.held.mult}}</option>
         {{/if}}
         {{selectOptions config.abilityDamageMultipliers selected=draft.damageAbilityMultiplier valueAttr="value" labelAttr="label"}}
       </select>
@@ -163,7 +163,7 @@
 
   {{#if @root.held.configurable}}
   <div class="form-group select">
-    <label>{{localize "PF1.Held"}}</label>
+    <label>{{localize "PF1.Held.Label"}}</label>
     <div class="form-fields">
       <i class="fa-solid fa-hands fa-fw" inert></i>
       <select name="held">
@@ -178,7 +178,7 @@
 
   {{#if isSpell}}
   <div class="form-group">
-    <label>{{localize "PF1.CasterLevelOffset"}}</label>
+    <label>{{localize "PF1.CasterLevel.Offset"}}</label>
     <div class="form-fields">
       <input class="attribute" type="number" value="{{draft.clOffset}}" name="clOffset" step="1">
     </div>
@@ -199,7 +199,7 @@
   </div>
 
   <div class="form-group">
-    <label>{{localize "PF1.CasterLevelCheck"}}</label>
+    <label>{{localize "PF1.CasterLevel.Check"}}</label>
     <div class="form-fields">
       <input type="checkbox" class="flag" name="clCheck" {{checked draft.clCheck}}>
     </div>
@@ -210,10 +210,10 @@
   {{#if hasAttack}}
   <div class="attacks">
     <div class='attack-header'>
-      <h4 class='name'>{{localize "PF1.Attack"}}</h4>
-      <h4 class='bonus'>{{localize "PF1.ModifierAbbr"}}</h4>
+      <h4 class='name'>{{localize "PF1.Attack.one"}}</h4>
+      <h4 class='bonus'>{{localize "PF1.Modifier.Abbr"}}</h4>
       {{#if @root.usesAmmo}}
-      <h4 class='ammo'>{{localize "PF1.AmmunitionAbbr"}}</h4>
+      <h4 class='ammo'>{{localize "PF1.AmmoUsage.Abbr"}}</h4>
       {{/if}}
     </div>
     {{#each attacks as |atk idx|}}
@@ -239,7 +239,7 @@
 
             <div class="controls">
               <!--a class="setDefault" data-action="setDefaultAmmo"  data-tooltip="PF1.Default"><i class="fa-solid fa-cog" inert></i></a-->
-              <a class="setAll" data-action="setAllAmmo" data-tooltip="PF1.ApplyToAll"><i class="fa-solid fa-plus" inert></i></a>
+              <a class="setAll" data-action="setAllAmmo" data-tooltip="PF1.AmmoUsage.SetAll"><i class="fa-solid fa-plus" inert></i></a>
             </div>
           </li>
           {{!-- Ammo items --}}
@@ -252,7 +252,7 @@
             </span>
             <div class="controls">
               <a class="setDefault" data-action="setDefaultAmmo" data-tooltip="PF1.Default"><i class="fa-solid fa-cog" inert></i></a>
-              <a class="setAll" data-action="setAllAmmo" data-tooltip="PF1.ApplyToAll"><i class="fa-solid fa-plus" inert></i></a>
+              <a class="setAll" data-action="setAllAmmo" data-tooltip="PF1.AmmoUsage.SetAll"><i class="fa-solid fa-plus" inert></i></a>
             </div>
           </li>
           {{/each}}
@@ -267,13 +267,13 @@
     {{#if hasTemplate}}
     <label class="checkbox">
       <input type="checkbox" class="flag" name="measureTemplate" {{checked draft.measureTemplate}}>
-      {{localize "PF1.MeasureTemplate"}} ({{draft.measureTemplateCount}})
+      {{localize "PF1.Area.Template"}} ({{draft.measureTemplateCount}})
     </label>
     {{/if}}
   </div>
 
   <div class="form-group">
-    <label>{{localize "PF1.RollMode"}}</label>
+    <label>{{localize "PF1.Roll.Mode"}}</label>
     <div class="form-fields">
       <i class="fa-solid fa-eye-low-vision fa-fw" inert></i>
       <select name="rollMode">
@@ -286,7 +286,7 @@
   <div class="info">
     <a class="journal-entry" data-action="journal" data-journal="{{journal}}">
       <i class="fa-solid fa-book" inert></i>
-      {{localize "PF1.CompendiumEntry"}}
+      {{localize "PF1.Compendium.Entry.one"}}
     </a>
   </div>
   {{/if}}

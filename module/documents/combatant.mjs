@@ -88,7 +88,7 @@ export class CombatantPF extends Combatant {
     if (options.check !== false) {
       defaultParts.push(d20 || pf1.dice.D20RollPF.standardRoll);
     }
-    defaultParts.push(`@attributes.init.total[${game.i18n.localize("PF1.Initiative")}]`);
+    defaultParts.push(`@attributes.init.total[${game.i18n.localize("PF1.Initiative.Label")}]`);
 
     const actor = this.actor;
     if (actor && game.settings.get("pf1", "initiativeTiebreaker"))

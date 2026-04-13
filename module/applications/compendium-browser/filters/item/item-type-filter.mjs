@@ -14,7 +14,7 @@ export class ItemTypeFilter extends CheckboxFilter {
         { key: "equipment", label: game.i18n.localize("TYPES.Item.equipment") },
         { key: "consumable", label: game.i18n.localize("TYPES.Item.consumable") },
         { key: "container", label: game.i18n.localize("TYPES.Item.container") },
-        { key: "loot", label: game.i18n.localize("PF1.Misc") },
+        { key: "loot", label: game.i18n.localize("PF1.Misc.Label") },
         { key: "implant", label: game.i18n.localize("TYPES.Item.implant") },
         { key: "ammo", label: game.i18n.localize("TYPES.Item.ammo") },
       ].map((choice) => [choice.key, choice])

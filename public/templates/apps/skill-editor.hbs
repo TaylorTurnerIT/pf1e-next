@@ -8,7 +8,7 @@
 
   {{#unless skill.static}}
   <div class="form-group">
-    <label>{{localize "PF1.Tag"}}</label>
+    <label>{{localize "PF1.Tag.one"}}</label>
     <div class="form-fields">
       <input type="text" name="tag" value="{{skill.tag}}" required>
     </div>
@@ -18,14 +18,14 @@
   {{/unless}}
 
   <div class="form-group">
-    <label>{{localize "PF1.Rank"}}</label>
+    <label>{{localize "PF1.Skill.Rank.one"}}</label>
     <div class="form-fields">
       <input type="number" name="skill.rank" value="{{skill.rank}}" min="0" step="1">
     </div>
   </div>
 
   <div class="form-group">
-    <label>{{localize "PF1.ACPLong"}}</label>
+    <label>{{localize "PF1.ACP.Label"}}</label>
     <div class="form-fields">
       <input type="checkbox" name="skill.acp" {{checked skill.acp}}>
     </div>
@@ -39,7 +39,7 @@
   </div>
 
   <div class="form-group">
-    <label>{{localize "PF1.Ability"}}</label>
+    <label>{{localize "PF1.AbilityScore.one"}}</label>
     <div class="form-fields">
       <select class="skill-ability" name="skill.ability">
         {{selectOptions @root.config.abilities selected=skill.ability blank="PF1.None" localize=true}}

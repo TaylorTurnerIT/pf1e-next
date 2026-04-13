@@ -3,7 +3,7 @@ import { CheckboxFilter } from "../checkbox.mjs";
 export class PackFilter extends CheckboxFilter {
   static id = "pack";
 
-  static label = "PF1.Compendium";
+  static label = "PF1.Compendium.one";
   static indexField = "__pack";
 
   /** @override */

@@ -12,7 +12,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
       controls: [
         {
           icon: "fa-solid fa-bed",
-          label: "PF1.Rest",
+          label: "PF1.Rest.Verb",
           action: "rest",
           ownership: "OWNER",
         },
@@ -34,9 +34,9 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
         { id: "summary", label: "PF1.Summary" },
         { id: "attributes", label: "PF1.Attributes" },
         { id: "combat", label: "PF1.Combat" },
-        { id: "inventory", label: "PF1.Inventory" },
-        { id: "feats", label: "PF1.Features" },
-        { id: "skills", label: "PF1.Skills" },
+        { id: "inventory", label: "PF1.Inventory.Label" },
+        { id: "feats", label: "PF1.Feature.many" },
+        { id: "skills", label: "PF1.Skill.many" },
         { id: "spellbook", label: "PF1.Spells" },
         { id: "buffs", label: "PF1.Buffs" },
         { id: "biography", label: "PF1.Biography" },
@@ -489,7 +489,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
       const allClasses = this.actor.itemTypes.class
         .map((cls) => [cls.system.tag, cls.name])
         .sort(([_0, a], [_1, b]) => collator.compare(a, b));
-      allClasses.unshift(["_hd", game.i18n.localize("PF1.HitDie")]);
+      allClasses.unshift(["_hd", game.i18n.localize("PF1.HitDie.one")]);
       context.classList = Object.fromEntries(allClasses);
     }
 
@@ -639,7 +639,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
       value: encumbrance.carriedWeight,
       carryLabel: pf1.settings.weight.metric
         ? game.i18n.format("PF1.CarryLabelKg", { kg: carriedWeight })
-        : game.i18n.format("PF1.CarryLabel", { lbs: carriedWeight }),
+        : game.i18n.format("PF1.Carry.Label", { lbs: carriedWeight }),
     };
 
     context.encumbrance = enc;

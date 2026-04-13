@@ -7,11 +7,11 @@
   <div class="defense">
     <div class="info-box-joined ac">
       <div class="info-box ac">
-        <h5>{{localize "PF1.ACNormal"}}</h5>
+        <h5>{{localize "PF1.AC.Abbr"}}</h5>
         <span class="value">{{ac.normal}}</span>
       </div>
       <div class="info-box cmd">
-        <h5>{{localize "PF1.CMDAbbr"}}</h5>
+        <h5>{{localize "PF1.CMD.Abbr"}}</h5>
         <span class="value">{{cmd.normal}}</span>
       </div>
     </div>
@@ -21,15 +21,15 @@
   <div class="defense">
     <div class="info-box-joined ac">
       <div class="info-box">
-        <h5>{{localize "PF1.ACNormal"}}</h5>
+        <h5>{{localize "PF1.AC.Abbr"}}</h5>
         <span class="value">{{normal}}</span>
       </div>
       <div class="info-box">
-        <h5>{{localize "PF1.ACTouch"}}</h5>
+        <h5>{{localize "PF1.AC.Touch.Label"}}</h5>
         <span class="value">{{touch}}</span>
       </div>
       <div class="info-box">
-        <h5>{{localize "PF1.ACFFAbbr"}}</h5>
+        <h5>{{localize "PF1.AC.FF.Abbr"}}</h5>
         <span class="value">{{flatFooted}}</span>
       </div>
     </div>
@@ -43,28 +43,28 @@
     {{#if cmd}}
     <div class="info-box-joined cmd">
       <div class="info-box cmd normal">
-        <h5>{{localize "PF1.CMDAbbr"}}</h5>
+        <h5>{{localize "PF1.CMD.Abbr"}}</h5>
         <span class="value">{{cmd.normal}}</span>
       </div>
       <div class="info-box cmd flatfooted">
-        <h5>{{localize "PF1.CMDFFAbbr"}}</h5>
+        <h5>{{localize "PF1.CMD.FF.Abbr"}}</h5>
         <span class="value">{{cmd.flatFooted}}</span>
       </div>
     </div>
     {{/if}}
     {{#if misc.sr}}
     <div class="info-box sr">
-      <h5>{{localize "PF1.SpellResistanceAbbr"}}</h5>
+      <h5>{{localize "PF1.SpellResistance.Abbr"}}</h5>
       <span class="value">{{misc.sr}}</span>
     </div>
     {{/if}}
   </div>
 
-  {{> "systems/pf1/templates/chat/parts/item-notes.hbs" header=(localize "PF1.CMDNotes") notes=cmd.notes}}
+  {{> "systems/pf1/templates/chat/parts/item-notes.hbs" header=(localize "PF1.CMD.Notes") notes=cmd.notes}}
   {{/if}}
   {{/if}}{{! /Lite }}
 
-  {{> "systems/pf1/templates/chat/parts/item-notes.hbs" header=(localize "PF1.SpellResistance") notes=misc.srNotes}}
+  {{> "systems/pf1/templates/chat/parts/item-notes.hbs" header=(localize "PF1.SpellResistance.Label") notes=misc.srNotes}}
 
   {{> "systems/pf1/templates/chat/parts/item-notes.hbs" header=(localize "PF1.DamRed") notes=misc.drNotes}}
 
@@ -96,15 +96,15 @@
 
   <div class="saving-throws flexrow">
     <button data-action="save" data-save="fort" data-as="speaker">
-      <label>{{localize "PF1.SavingThrowFort"}}</label>
+      <label>{{localize "PF1.SavingThrow.fort"}}</label>
       <span>{{numberFormat saves.fort sign=true}}</span>
     </button>
     <button data-action="save" data-save="ref" data-as="speaker">
-      <label>{{localize "PF1.SavingThrowRef"}}</label>
+      <label>{{localize "PF1.SavingThrow.ref"}}</label>
       <span>{{numberFormat saves.ref sign=true}}</span>
     </button>
     <button data-action="save" data-save="will" data-as="speaker">
-      <label>{{localize "PF1.SavingThrowWill"}}</label>
+      <label>{{localize "PF1.SavingThrow.will"}}</label>
       <span>{{numberFormat saves.will sign=true}}</span>
     </button>
   </div>

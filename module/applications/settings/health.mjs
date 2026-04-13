@@ -163,16 +163,16 @@ export class HealthConfigModel extends foundry.abstract.DataModel {
 
   static get healthRoundingOptions() {
     return {
-      up: "PF1.Application.Settings.Health.RoundingUp",
-      nearest: "PF1.Application.Settings.Health.RoundingNearest",
-      down: "PF1.Application.Settings.Health.RoundingDown",
+      up: "PF1.Application.Settings.Health.Rounding.up",
+      nearest: "PF1.Application.Settings.Health.Rounding.nearest",
+      down: "PF1.Application.Settings.Health.Rounding.down",
     };
   }
 
   static get healthContinuityOptions() {
     return {
-      true: "PF1.Application.Settings.Health.Continuous",
-      false: "PF1.Application.Settings.Health.Discrete",
+      true: "PF1.Application.Settings.Health.Continuity.continuous",
+      false: "PF1.Application.Settings.Health.Continuity.discrete",
     };
   }
 

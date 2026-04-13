@@ -18,7 +18,7 @@
 {{/each}}
 
 {{#if sources.length}}
-  <h4>{{#if subHeader}}{{subHeader}}{{else}}{{localize "PF1.FromSources"}}{{/if}}</h4>
+  <h4>{{#if subHeader}}{{subHeader}}{{else}}{{localize "PF1.Sources.From"}}{{/if}}</h4>
   {{#each sources}}
     {{#if label}}
     <h5>{{label}}</h5>
@@ -48,7 +48,7 @@
 
 {{#if notes.length}}
 <ul class="notes">
-  <h4>{{localize "PF1.ContextNotes.Plural"}}</h4>
+  <h4>{{localize "PF1.ContextNotes.many"}}</h4>
   {{#each notes}}
     <li class="note">{{{this}}}</li>
   {{/each}}

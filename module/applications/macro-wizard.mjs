@@ -579,7 +579,7 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
         }
         case "save": {
           const { save: saveId } = this.options.dropData;
-          const saveName = game.i18n.localize("PF1.SavingThrow" + saveId.capitalize());
+          const saveName = game.i18n.localize("PF1.SavingThrow.one" + saveId.capitalize());
           return game.i18n.format("PF1.Application.MacroWizard.Name.save", { type: saveName });
         }
         case "skill": {

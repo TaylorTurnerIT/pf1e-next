@@ -300,7 +300,7 @@ export class ActionUse {
 
     // Range Penalty, if any
     if (formData.rangePenalty && this.action.isRanged) {
-      this.shared.attackBonus.push(`-${formData.rangePenalty}[${game.i18n.localize("PF1.RangePenalty")}]`);
+      this.shared.attackBonus.push(`-${formData.rangePenalty}[${game.i18n.localize("PF1.Range.Penalty")}]`);
     }
 
     // Point-Blank Shot
@@ -322,7 +322,7 @@ export class ActionUse {
     }
 
     if (formData.charge) {
-      this.shared.attackBonus.push(`2[${game.i18n.localize("PF1.Charge")}]`);
+      this.shared.attackBonus.push(`2[${game.i18n.localize("PF1.Charge.one")}]`);
       this.shared.charge = true;
     }
 
@@ -430,7 +430,7 @@ export class ActionUse {
       let damageMult = rollData.action.naturalAttack?.secondary?.damageMult ?? 0.5;
       // Allow dialog override to work
       if (abilityDamageMultOverride) damageMult = abilityDamageMultOverride;
-      this.shared.attackBonus.push(`(${attackBonus})[${game.i18n.localize("PF1.SecondaryAttack")}]`);
+      this.shared.attackBonus.push(`(${attackBonus})[${game.i18n.localize("PF1.NaturalAttack.Secondary")}]`);
       rollData.action.ability.damageMult = damageMult;
     }
 
@@ -1273,7 +1273,7 @@ export class ActionUse {
       chatData.sound = CONFIG.sounds.dice;
 
     // Get extra text
-    const extraText = await this.enrichNotes(templateData.footnotes, "PF1.CardNotes.footer.Plural", "footnotes");
+    const extraText = await this.enrichNotes(templateData.footnotes, "PF1.CardNotes.footer.many", "footnotes");
 
     // Enrich effect notes
     await this.enrichEffectNotes();
@@ -1308,7 +1308,7 @@ export class ActionUse {
 
       if (combatProps.length > 0) {
         properties.push({
-          header: game.i18n.localize("PF1.CombatInfo_Header"),
+          header: game.i18n.localize("PF1.Card.Combat.Header"),
           value: formatTextNotes(combatProps),
           css: "combat-properties",
         });
@@ -1375,11 +1375,11 @@ export class ActionUse {
       save: {
         dc: this.shared.saveDC,
         type: this.shared.save,
-        label: game.i18n.format("PF1.SavingThrowButtonLabel", {
+        label: game.i18n.format("PF1.Chat.Buttons.Save", {
           type: pf1.config.savingThrows[this.shared.save]?.label,
           dc: this.shared.saveDC.toString(),
         }),
-        gmSensitiveLabel: game.i18n.format("PF1.SavingThrowButtonLabelGMSensitive", {
+        gmSensitiveLabel: game.i18n.format("PF1.Chat.Buttons.SaveMasked", {
           save: pf1.config.savingThrows[this.shared.save]?.label,
         }),
       },
@@ -1405,7 +1405,7 @@ export class ActionUse {
       const rangeUnits = this.action.range.units;
       if (["melee", "touch", "reach", "close", "medium", "long"].includes(rangeUnits)) {
         templateData.rangeLabel = pf1.config.distanceUnits[rangeUnits];
-        templateData.rangeLabel += ` (${game.i18n.format("PF1.RangeFormat", { distance: maxRange, units })})`;
+        templateData.rangeLabel += ` (${game.i18n.format("PF1.Range.Format", { distance: maxRange, units })})`;
         templateData.rangeLabel = game.i18n.format("PF1.RangeNote", {
           distance: templateData.rangeLabel,
           units: "", // HACK
@@ -1505,9 +1505,9 @@ export class ActionUse {
     const cost = this.shared.totalChargeCost;
     if (cost && !this.item.system.atWill) {
       if (this.item.type === "spell" && this.item.system.usesSpellPoints) {
-        properties.push(`${game.i18n.localize("PF1.SpellPointsCost")}: ${cost}`);
+        properties.push(`${game.i18n.localize("PF1.SpellPoints.Cost")}: ${cost}`);
       } else {
-        properties.push(`${game.i18n.localize("PF1.ChargeCost")}: ${cost}`);
+        properties.push(`${game.i18n.localize("PF1.Charge.Cost")}: ${cost}`);
       }
     }
 
@@ -1575,7 +1575,7 @@ export class ActionUse {
 
     // Add Armor Check Penalty's application to attack rolls info
     if (this.item.hasAttack && this.shared.rollData.attributes?.acp?.attackPenalty > 0)
-      properties.push(game.i18n.localize("PF1.ACPLong"));
+      properties.push(game.i18n.localize("PF1.ACP.Label"));
 
     // Add conditional names to tags
     for (const condId of this.shared.conditionals) {
@@ -1600,7 +1600,7 @@ export class ActionUse {
     const properties = [];
 
     // Add round info
-    properties.push(game.i18n.format("PF1.CombatInfo_Round", { round: game.combat.round }));
+    properties.push(game.i18n.format("PF1.Card.Combat.Round", { round: game.combat.round }));
 
     return properties;
   }
@@ -1853,12 +1853,12 @@ export class ActionUse {
 
     // Determine check
     const check = attack.d20.total;
-    parts.push(`${check}[${game.i18n.localize("PF1.Rolls.Check.Label")}]`);
+    parts.push(`${check}[${game.i18n.localize("PF1.Roll.Check.Label")}]`);
 
     // Locate used BAB (accounts for overrides)
-    const babIdent = game.i18n.localize("PF1.BAB");
+    const babIdent = game.i18n.localize("PF1.BAB.Label");
     const bab = attack.terms.find((t) => t.flavor === babIdent)?.number ?? 0;
-    parts.push(`${Math.floor(bab / 2)}[${game.i18n.localize("PF1.HalfBAB")}]`);
+    parts.push(`${Math.floor(bab / 2)}[${game.i18n.localize("PF1.BAB.Half")}]`);
 
     return parts;
   }
@@ -1934,7 +1934,7 @@ export class ActionUse {
     if (action.ammo.type && action.ammo?.cost > 0) {
       shared.attacks = shared.attacks.filter((o) => o.hasAmmo || this.action.alwaysUsable);
       if (shared.attacks.length === 0) {
-        ui.notifications.error(game.i18n.localize("PF1.AmmoDepleted"));
+        ui.notifications.error(game.i18n.localize("PF1.AmmoUsage.Depleted"));
         return { err: pf1.actionUse.ERR_REQUIREMENT, code: pf1.actionUse.ERR_REQUIREMENT.INSUFFICIENT_AMMO };
       }
     }
@@ -1971,7 +1971,7 @@ export class ActionUse {
 
       shared.attacks = shared.attacks.filter((o) => o.chargeCost !== null || this.action.alwaysUsable);
       if (shared.attacks.length === 0) {
-        ui.notifications.error(game.i18n.localize("PF1.ChargesDepleted"));
+        ui.notifications.error(game.i18n.localize("PF1.Charge.Depleted"));
         return { err: pf1.actionUse.ERR_REQUIREMENT, code: pf1.actionUse.ERR_REQUIREMENT.INSUFFICIENT_CHARGES };
       }
     }

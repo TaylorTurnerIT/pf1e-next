@@ -1,18 +1,18 @@
 {{#if @root.showIdentified}}
 <fieldset class="instructions{{#unless descriptionHTML.instructions}} placeholder{{/unless}}">
-  <legend><i class="icon fa-solid fa-circle-info fa-fw" inert></i> {{localize "PF1.Instructions"}}</legend>
+  <legend><i class="icon fa-solid fa-circle-info fa-fw" inert></i> {{localize "PF1.Instructions.Label"}}</legend>
 
   {{#if @root.descriptionHTML.instructions}}
   <div class="instruction-content">
     {{{@root.descriptionHTML.instructions}}}
   </div>
   {{else}}
-  <label class="placeholder">{{localize "PF1.NoInstrutions"}}</label>
+  <label class="placeholder">{{localize "PF1.Instructions.Empty"}}</label>
   {{/if}}
 
   <div class="controls">
     {{#if @root.editable}}
-    <a class="html-editor control" data-action="editText" data-path="system.description.instructions" data-tooltip="PF1.Edit" data-title="PF1.Instructions"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+    <a class="html-editor control" data-action="editText" data-path="system.description.instructions" data-tooltip="PF1.Edit.Verb" data-title="PF1.Instructions.Label"><i class="fa-solid fa-edit fa-fw" inert></i></a>
     {{/if}}
   </div>
 </fieldset>

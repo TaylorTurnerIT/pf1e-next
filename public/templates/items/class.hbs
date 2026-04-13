@@ -35,32 +35,32 @@
     </header>
 
     <label class="hit-die health">
-      <span>{{#if isMythic}}{{localize "PF1.HealthPerTier"}}{{else}}{{localize "PF1.HitDie"}}{{/if}}</span>
+      <span>{{#if isMythic}}{{localize "PF1.ItemConfig.class.HealthPerTier"}}{{else}}{{localize "PF1.HitDie.one"}}{{/if}}</span>
       <span class="value">{{labels.hitDie}}</span>
     </label>
 
     <label class="bab">
-      <span>{{localize "PF1.BABAbbr"}}</span>
+      <span>{{localize "PF1.BAB.Abbr"}}</span>
       <span class="value">{{labels.bab}}</span>
     </label>
 
     <label class="save fort">
-      <span>{{localize "PF1.SavingThrowFort"}}</span>
+      <span>{{localize "PF1.SavingThrow.fort"}}</span>
       <span class="value">{{labels.saves.fort}}</span>
     </label>
     <label class="save ref">
-      <span>{{localize "PF1.SavingThrowRef"}}</span>
+      <span>{{localize "PF1.SavingThrow.ref"}}</span>
       <span class="value">{{labels.saves.ref}}</span>
     </label>
     <label class="save will">
-      <span>{{localize "PF1.SavingThrowWill"}}</span>
+      <span>{{localize "PF1.SavingThrow.will"}}</span>
       <span class="value">{{labels.saves.will}}</span>
     </label>
 
     {{#if system.skillsPerLevel}}
     <label>
-      <span>{{localize "PF1.SkillsPerLevel"}}</span>
-      <span class="value">{{system.skillsPerLevel}} + {{localize "PF1.AbilityShortInt"}}</span>
+      <span>{{localize "PF1.ItemConfig.Class.SkillsPerLevel"}}</span>
+      <span class="value">{{system.skillsPerLevel}} + {{localize "PF1.AbilityScores.int.Short"}}</span>
     </label>
     {{/if}}
 
@@ -107,7 +107,7 @@
 
       {{!-- HD --}}
       <div class="form-group" data-tooltip-text="@classes.{{system.tag}}.hd : {{system.hd}}">
-        <label>{{#if isMythicPath}}{{localize "PF1.HealthPerTier"}}{{else}}{{localize "PF1.HitDie"}}{{/if}}</label>
+        <label>{{#if isMythicPath}}{{localize "PF1.ItemConfig.class.HealthPerTier"}}{{else}}{{localize "PF1.HitDie.one"}}{{/if}}</label>
         <div class="form-fields">
           {{#if isMythicPath}}
           <input type="number" name="system.hd" value="{{system.hd}}" min="0" step="1">
@@ -131,9 +131,9 @@
       </div>
       {{#if (eq system.progression "custom")}}
       <div class="form-group">
-        <label>{{localize "PF1.CustomHitDice"}}</label>
+        <label>{{localize "PF1.HitDie.Custom.Label"}}</label>
         <div class="form-fields">
-          <input type="text" class="formula" name="system.customHD" value="{{system.customHD}}" placeholder="{{localize "PF1.CustomHitDiceHint"}}">
+          <input type="text" class="formula" name="system.customHD" value="{{system.customHD}}" placeholder="{{localize "PF1.HitDie.Custom.Hint"}}">
         </div>
       </div>
       {{else}}
@@ -144,7 +144,7 @@
       {{!-- Hit Points --}}
       {{#unless healthConfig.auto}}
       <div class="form-group">
-        <label>{{#if @root.actorHealthConfig.rules.useWoundsAndVigor}}{{localize "PF1.Vigor"}}{{else}}{{localize "PF1.HitPoints"}}{{/if}}</label>
+        <label>{{#if @root.actorHealthConfig.rules.useWoundsAndVigor}}{{localize "PF1.Health.Vigor"}}{{else}}{{localize "PF1.Health.HitPoints.Label"}}{{/if}}</label>
         <div class="form-fields">
           <input type="text" name="system.hp" value="{{source.hp}}" data-dtype="Number" placeholder="0">
         </div>
@@ -153,7 +153,7 @@
 
       {{!-- BAB --}}
       <div class="form-group" data-tooltip-text="@classes.{{system.tag}}.babBase : {{numberFormatAlt system.babBase fraction=true}}">
-        <label>{{localize "PF1.BABAbbr"}}</label>
+        <label>{{localize "PF1.BAB.Abbr"}}</label>
         <div class="form-fields">
           <select name="system.bab">
             {{selectOptions config.classBAB selected=system.bab blank=(localize "PF1.None")}}
@@ -167,7 +167,7 @@
 
       {{!-- Skills/Level --}}
       <div class="form-group">
-        <label>{{localize "PF1.SkillsPerLevel"}}</label>
+        <label>{{localize "PF1.ItemConfig.Class.SkillsPerLevel"}}</label>
         <div class="form-fields">
           <input type="number" name="system.skillsPerLevel" value="{{system.skillsPerLevel}}" min="0" step="1" placeholder="0">
         </div>
@@ -188,14 +188,14 @@
           <input type="text" class="formula roll" name="system.wealth" value="{{system.wealth}}" placeholder="{{localize "PF1.Formula"}}">
           {{#if wealth}}
           <span class="average">
-            {{localize "PF1.AverageShort"}}
+            {{localize "PF1.Average.Short"}}
             {{localize "PF1.Currency.Inline.gp" value=wealth.average}}
           </span>
           {{/if}}
         </div>
       </div>
 
-      <h3 class="form-header">{{localize "PF1.SavingThrowPlural"}}</h3>
+      <h3 class="form-header">{{localize "PF1.SavingThrow.many"}}</h3>
 
       {{!-- Saving Throws --}}
       {{#each system.savingThrows}}
@@ -214,12 +214,12 @@
       {{/each}}
 
       {{! Spellcasting Configuration }}
-      <h3 class="form-header">{{localize "PF1.SpellCasting"}}</h3>
+      <h3 class="form-header">{{localize "PF1.SpellCasting.Label"}}</h3>
 
       {{#if @root.embedded}}
       <p class="info">
         <i class="fa-solid fa-circle-info" inert></i>
-        {{localize "PF1.SpellCastingEmbeddedClass"}}
+        {{localize "PF1.Spellcasting.EmbeddedNote"}}
       </p>
       {{/if}}
 
@@ -245,7 +245,7 @@
       </div>
 
       <div class="form-group spellcasting-ability">
-        <label>{{localize "PF1.SpellcastingAbility"}}</label>
+        <label>{{localize "PF1.SpellCasting.Ability"}}</label>
         <div class="form-fields">
           <select name="system.casting.ability" {{disabled @root.embedded}}>
             {{selectOptions config.abilities selected=system.casting.ability}}
@@ -264,7 +264,7 @@
       </div>
 
       <div class="form-group spellcasting-domain">
-        <label>{{localize "PF1.DomainSlotValue"}}</label>
+        <label>{{localize "PF1.Spellbook.Config.DomainSlots"}}</label>
         <div class="form-fields">
           <input type="number" name="system.casting.domain" value="{{system.casting.domain}}" min="0" step="1" placeholder="0" {{disabled @root.embedded}}>
         </div>
@@ -280,7 +280,7 @@
       <div class="form-group stacked spellcasting-cantrips">
         <label class="checkbox">
           <input type="checkbox" name="system.casting.cantrips" {{checked system.casting.cantrips}} {{disabled @root.embedded}}>
-          {{localize "PF1.HasCantrips"}}
+          {{localize "PF1.Spellbook.Config.Cantrips"}}
         </label>
       </div>
 
@@ -291,7 +291,7 @@
         {{~#if missingSpellbook}}
         <button class="create-spellbook" data-action="createSpellbook" type="button">
           <i class="fa-solid fa-book fa-fw" inert></i>
-          {{localize "PF1.CreateSpellbook"}}
+          {{localize "PF1.Create.Spellbook.Verb"}}
         </button>
         {{/if~}}
       </div>

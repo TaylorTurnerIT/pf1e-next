@@ -33,7 +33,7 @@
     </header>
 
     {{#if (and showIdentified (gt system.enh 0))}}
-    <h4 class="enhancement">{{localize "PF1.Enhancement" bonus=system.enh}}</h4>
+    <h4 class="enhancement">{{localize "PF1.Enhancement.Label" bonus=system.enh}}</h4>
     {{/if}}
 
     {{> "systems/pf1/templates/items/parts/item-sidebar-inputs.hbs"}}
@@ -117,7 +117,7 @@
       {{#unless isNaturalAttack}}
       {{!-- Weapon Hold Type --}}
       <div class="form-group">
-        <label>{{localize "PF1.Held"}}</label>
+        <label>{{localize "PF1.Held.Label"}}</label>
         <div class="form-fields">
           <select name="system.held">
             {{selectOptions @root.config.weaponHoldTypes selected=system.held}}
@@ -127,7 +127,7 @@
       {{/unless}}
 
       <div class="form-group">
-        <label>{{localize "PF1.EnhancementBonus"}}</label>
+        <label>{{localize "PF1.Enhancement.Bonus"}}</label>
         <div class="form-fields">
           <input type="number" name="system.enh" value="{{system.enh}}" min="0" step="1" placeholder="0">
         </div>

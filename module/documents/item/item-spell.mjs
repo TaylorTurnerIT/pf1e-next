@@ -25,7 +25,7 @@ export class ItemSpellPF extends ItemPF {
     // Add Caster Level target
     targets.push({
       id: "cl",
-      label: game.i18n.localize("PF1.CasterLevel"),
+      label: game.i18n.localize("PF1.CasterLevel.Label"),
       simple: true,
       sort: (targets.find((e) => e.id === "dc").sort ?? 5_000) + 100, // Sort after DC
     });
@@ -33,7 +33,7 @@ export class ItemSpellPF extends ItemPF {
     const charges = targets.find((t) => t.id === "charges");
 
     // Relabel for spellpoints
-    if (this.system.usesSpellPoints) charges.label = game.i18n.localize("PF1.SpellPointsCost");
+    if (this.system.usesSpellPoints) charges.label = game.i18n.localize("PF1.SpellPoints.Cost");
     else charges.disabled = true; // Non-spellpoint spells do not use charges
   }
 
@@ -44,15 +44,17 @@ export class ItemSpellPF extends ItemPF {
     const commonProps = result.properties.find((i) => i.id === "common").value;
 
     if (this.system.sr) {
-      commonProps.push({ text: game.i18n.localize("PF1.SpellResistance") });
+      commonProps.push({ text: game.i18n.localize("PF1.SpellResistance.Label") });
     }
 
     // Add charges
     if (this.isCharged && !this.system.atWill) {
       if (this.system.usesSpellPoints) {
-        commonProps.push({ text: `${game.i18n.localize("PF1.SpellPoints")}: ${this.charges}/${this.maxCharges}` });
+        commonProps.push({
+          text: `${game.i18n.localize("PF1.SpellPoints.Label")}: ${this.charges}/${this.maxCharges}`,
+        });
       } else {
-        commonProps.push({ text: `${game.i18n.localize("PF1.ChargePlural")}: ${this.charges}/${this.maxCharges}` });
+        commonProps.push({ text: `${game.i18n.localize("PF1.Charge.many")}: ${this.charges}/${this.maxCharges}` });
       }
     }
 
