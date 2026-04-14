@@ -29,7 +29,7 @@
       "@actionUse/*": ["./module/action-use/*"],
       "@utils/*": ["./module/utils/*"]
     },
-    "types": ["@ethaks/fvtt-quench"]
+    "types": []
   },
   "include": [
     "pf1.mjs",
