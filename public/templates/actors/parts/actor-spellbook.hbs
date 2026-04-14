@@ -222,7 +222,7 @@
           </div>
         </div>
 
-        {{#if spellbook.autoSpellLevelCalculation}}
+        {{#if spellbook.autoSlots}}
         <hr>
         <section class="spell-level-mod-container {{#if (eq spellbook.mode "prepared")}}hide-cpd{{/if}}">
           <h3>{{localize "PF1.Modifications"}}</h3>
@@ -355,7 +355,7 @@
         <span class="sep"> / </span>
         {{/unless}}
         <div class="spell-max" data-tooltip="PF1.SpellsTotalEachDay">
-          <span class="base-slots {{#if ../spellbook.autoSpellLevelCalculation}}spell-input-readonly{{else}}text-box{{/if}}" data-dtype="Number" name="system.spells.{{../bookId}}.levels.{{level}}.base">{{slots.max}}</span>
+          <span class="base-slots {{#if ../spellbook.autoSlots}}spell-input-readonly{{else}}text-box{{/if}}" data-dtype="Number" name="system.spells.{{../bookId}}.levels.{{level}}.base">{{slots.max}}</span>
           {{#if (gt preparation.domain 0)}}
           <span class="domain-bonus-slots">{{numberFormat preparation.domain sign=true}}</span>
           {{/if}}
