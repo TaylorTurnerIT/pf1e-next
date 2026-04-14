@@ -9,7 +9,7 @@ import { FormulaField } from "@datafields/formula-field.mjs";
 /**
  * Conditional modifier bundle.
  *
- * @hideconstructor
+ * @extends foundry.abstract.DataModel<ConditionalData>
  */
 export class ItemConditional extends ReplaceableSourceMixin(CompactingMixin(PreparedModel)) {
   /**
@@ -265,6 +265,7 @@ export class ItemConditional extends ReplaceableSourceMixin(CompactingMixin(Prep
  * Individual modifier in a conditional bundle.
  *
  * @hideconstructor
+ * @extends foundry.abstract.DataModel<ConditionalModifierData>
  */
 export class ItemConditionalModifier extends ReplaceableSourceMixin(CompactingMixin(PreparedModel)) {
   /**

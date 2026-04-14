@@ -6,7 +6,6 @@
  * @see https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/2784
  *
  * @internal
- * @hideconstructor
  */
 export class SourceInfo {
   value;

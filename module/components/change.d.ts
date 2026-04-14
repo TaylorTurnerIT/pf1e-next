@@ -8,23 +8,54 @@ declare module "./change.mjs" {
      * @defaultValue `add`
      */
     operator: "add" | "set";
-    target: BuffTarget;
+    /**
+     * Target
+     */
+    target?: BuffTarget;
     /**
      * Target category.
      */
     category: string;
 
+    /**
+     * Bonus type.
+     *
+     * @defaultValue `untyped`
+     */
     type: ModifierType;
     /**
+     * Priority.
+     *
+     * Higher value means earlier evaluation. Negative values are valid.
+     *
      * @defaultValue `0`
      */
     priority: number;
     /**
-     * @defaultValue `0`
+     * Resolved value or description.
+     *
+     * @remarks - Not saved.
      */
-    value: number;
+    value: number | string;
+
+    /**
+     * Label.
+     *
+     * @remarks - Not saved.
+     */
     flavor?: string;
-    continuous?: boolean;
+    /**
+     * Is this continuously applied change.
+     *
+     * @remarks - Not saved.
+     */
+    continuous: boolean;
+    /**
+     * Is this built-in value (e.g. base value or something produced on fly).
+     *
+     * @remarks - Not saved.
+     */
+    builtIn: boolean;
     /**
      * @category Document
      */
@@ -41,51 +72,11 @@ declare module "./change.mjs" {
      * @defaultValue Randomized
      */
     _id: string;
-    /**
-     *
-     */
-    formula: string;
-    /**
-     * @defaultValue `add`
-     */
-    operator: "add" | "set";
-    /**
-     * Target
-     */
-    target: keyof typeof pf1.config.buffTargets;
-    /**
-     * Bonus type.
-     *
-     * @defaultValue `untyped`
-     */
-    type: ModifierType;
-    /**
-     * @defaultValue `0`
-     */
-    priority: number;
-    /**
-     * Resolved value or description.
-     *
-     * @remarks - Not saved.
-     */
-    value: number | string;
-    /**
-     * Label.
-     *
-     * @remarks - Not saved.
-     */
-    flavor: string;
-    /**
-     * Is this continuously applied change.
-     *
-     * @remarks - Not saved.
-     */
-    continuous: boolean;
-    /**
-     * Is this built-in value (e.g. base value or something produced on fly).
-     *
-     * @remarks - Not saved.
-     */
-    builtIn: boolean;
-  }>;
+  }> &
+    Partial<
+      Pick<
+        ItemChange,
+        "formula" | "operator" | "target" | "type" | "priority" | "value" | "flavor" | "continuous" | "builtIn"
+      >
+    >;
 }

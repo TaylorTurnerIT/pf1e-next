@@ -15,8 +15,6 @@ declare module "./action.mjs" {
   }
 
   interface Action {
-    /** @internal */
-    _id: string;
     img?: string;
     description: string;
     tag?: string;
@@ -59,10 +57,12 @@ declare module "./action.mjs" {
       color?: string;
       texture?: string;
     };
-    bab: string;
-    attackName: string;
-    actionType: string;
-    attackBonus: string;
+    bab: Formula;
+    attackName?: string;
+    actionType: keyof typeof pf1.config.itemActionTypes;
+    maneuverType?: keyof typeof pf1.registry.actions.CombatManeuvers._defaultData;
+    attackBonus: Formula;
+    critConfirmBonus: Formula;
     damage: {
       parts: pf1.models.action.DamagePartModel[];
       critParts: pf1.models.action.DamagePartModel[];
@@ -95,6 +95,9 @@ declare module "./action.mjs" {
       effect: string[];
       footer: string[];
     };
+    /**
+     * Path to sound effect file
+     */
     soundEffect: string;
     powerAttack: {
       multiplier: number;
@@ -114,9 +117,21 @@ declare module "./action.mjs" {
      * Check source value for if this is inherited from item or not.
      */
     held: WeaponHoldType;
+    /**
+     * @defaultValue `false`
+     */
     nonlethal: boolean;
+    /**
+     * @defaultValue `false`
+     */
     splash: boolean;
+    /**
+     * @defaultValue `false`
+     */
     touch: boolean;
+    /**
+     * @defaultValue `false`
+     */
     alwaysUsable: boolean;
     ammo: {
       type: AmmoType | null;
@@ -147,12 +162,26 @@ declare module "./action.mjs" {
       evil: boolean;
     };
     parent?: ItemPF;
-    maneuverType?: string;
+    /**
+     * Arbitrary flags
+     *
+     * Primarily for module augmentation of action data.
+     *
+     * @category Extension API
+     */
+    flags: object;
   }
 
   type ActionData = {
     name: string;
   } & Partial<{
+    /**
+     * ID
+     *
+     * MUST match the TOF key.
+     *
+     * @defaultValue Randomized
+     */
     _id: string;
     /**
      * @defaultValue `null` - Inherit from parent item.
@@ -163,7 +192,6 @@ declare module "./action.mjs" {
      */
     sort: number;
     description: HTML;
-    tag: string;
     activation: Activation;
     duration: {
       value: string;
@@ -203,12 +231,6 @@ declare module "./action.mjs" {
       color: string;
       texture: string;
     };
-    bab: Formula;
-    attackName: string;
-    actionType: keyof typeof pf1.config.itemActionTypes;
-    maneuverType: string;
-    attackBonus: Formula;
-    critConfirmBonus: Formula;
     damage: {
       parts: Array<DamagePartData>;
       critParts: Array<DamagePartData>;
@@ -241,10 +263,6 @@ declare module "./action.mjs" {
       effect: Array<string>;
       footer: Array<string>;
     };
-    /**
-     * Path to sound effect file
-     */
-    soundEffect: string;
     powerAttack: {
       multiplier: number;
       damageBonus: number;
@@ -257,30 +275,11 @@ declare module "./action.mjs" {
         damageMult: Number;
       };
     };
-    held: keyof typeof pf1.config.weaponHoldTypes;
-    /**
-     * @defaultValue `false`
-     */
-    nonlethal: boolean;
-    /**
-     * @defaultValue `false`
-     */
-    splash: boolean;
-    /**
-     * @defaultValue `false`
-     */
-    touch: boolean;
-    /**
-     * @defaultValue `false`
-     */
-    alwaysUsable: boolean;
     ammo: {
       type: keyof typeof pf1.config.ammoTypes;
       cost: number;
       misfire: number | null;
     };
-    effect: string;
-    area: string;
     conditionals: Array<ConditionalData>;
     enh: {
       value: number | null;
@@ -303,6 +302,26 @@ declare module "./action.mjs" {
       good: boolean;
       evil: boolean;
     };
-    flags: object;
-  }>;
+  }> &
+    Partial<
+      Pick<
+        Action,
+        | "effect"
+        | "area"
+        | "alwaysUsable"
+        | "soundEffect"
+        | "tag"
+        | "bab"
+        | "attackName"
+        | "actionType"
+        | "maneuverType"
+        | "attackBonus"
+        | "critConfirmBonus"
+        | "held"
+        | "nonlethal"
+        | "splash"
+        | "touch"
+        | "flags"
+      >
+    >;
 }

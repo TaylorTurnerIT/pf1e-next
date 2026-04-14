@@ -12,6 +12,7 @@ import { FormulaField } from "@datafields/formula-field.mjs";
  * Change datamodel
  *
  * @hideconstructor
+ * @extends foundry.abstract.DataModel<ChangeData>
  */
 export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeModel)) {
   category = this.category;
@@ -41,6 +42,7 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       target: new fields.StringField({ blank: true, required: false }),
       type: new fields.StringField({ blank: false, required: false, initial: "untyped" }),
       priority: new fields.NumberField({ required: false }),
+      // Derived only fields
       value: new fields.NumberField({ required: false, persist: false }),
       flavor: new fields.StringField({ blank: true, initial: undefined, required: false, persist: false }),
       continuous: new fields.BooleanField({ initial: undefined, required: false, persist: false }),
@@ -171,6 +173,8 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     this.flavor ||= this.document?.name.replaceAll(/\[|\]/g, "") || this.type;
 
     this.category = this.target?.split(".").shift();
+    this.builtIn ??= false;
+    this.continuous ??= false;
 
     Object.defineProperty(this, "active", {
       value: this.target && this.formula,
