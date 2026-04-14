@@ -985,7 +985,8 @@ export class BaseCharacterModel extends BaseActorModel {
     }
 
     for (const ability of Object.values(this.abilities)) {
-      ability.base = 0;
+      ability.base = ability.value;
+      ability.penalty = 0;
     }
 
     this.attributes.bab ??= {};
