@@ -243,6 +243,11 @@ export class ActorBasePF extends foundry.documents.Actor {
   _prepareChanges() {
     /** @type {ItemChange[]} */
     const changes = [];
+
+    // From Actor model
+    this.system._prepareChanges(changes);
+
+    // From embedded items
     for (const item of this.items) {
       if (item.isActive && item.changes?.size) {
         changes.push(...item.changes);
@@ -265,8 +270,6 @@ export class ActorBasePF extends foundry.documents.Actor {
         this.changeFlags.add(flag);
       }
     }
-
-    this.system._prepareChanges(changes);
 
     // Call hook
     if (Hooks.events.pf1AddDefaultChanges?.length) {
