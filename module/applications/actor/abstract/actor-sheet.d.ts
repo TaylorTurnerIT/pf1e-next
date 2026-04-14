@@ -37,7 +37,7 @@ declare module "./actor-sheet.mjs" {
 
   interface ActorSheetPF {
     constructor: typeof ActorSheetPF;
-    actor: ActorPF;
-    document: ActorPF;
+    actor: pf1.documents.actor.ActorPF;
+    document: pf1.documents.actor.ActorPF;
   }
 }

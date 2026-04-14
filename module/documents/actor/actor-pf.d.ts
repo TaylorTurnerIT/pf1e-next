@@ -1,4 +1,111 @@
-export {};
+export type MovementType = "walk" | "fly" | "prone" | "burrow" | "crawl";
+
+export type Defenses = {
+  /**
+   * Damage Reduction
+   */
+  dr: any;
+  /**
+   * Energy Resistances
+   */
+  er: any;
+  /**
+   * Vulnerabilities
+   */
+  dv: any;
+  /**
+   * Immunities
+   */
+  di: any;
+  /**
+   * Hardness
+   */
+  h: number;
+};
+
+export type MovementInfo = {
+  speed: number;
+  run: boolean;
+};
+
+export type SourceInfoGroup = {
+  negative: SourceInfo[];
+  positive: SourceInfo[];
+};
+
+/**
+ * Additional functionality added to {@link Actor.itemTypes} arrays.
+ */
+interface ItemTypesExtensions {
+  /**
+   * Get item by name
+   */
+  getName(name: string);
+  /**
+   * Get item by identifier (tag)
+   */
+  getIdentifier(id: string);
+}
+
+/**
+ * All items sorted by type.
+ *
+ * Also includes any module introduced types.
+ */
+export type ItemTypesMap = {
+  /**
+   * Attacks
+   */
+  attack: pf1.documents.item.ItemPF<pf1.models.item.AttackModel>[] & ItemTypesExtensions;
+  /**
+   * Ammunition
+   */
+  ammo: pf1.documents.item.ItemPF<pf1.models.item.AmmoModel>[] & ItemTypesExtensions;
+  /**
+   * Buffs
+   */
+  buff: pf1.documents.item.ItemPF<pf1.models.item.BuffModel>[] & ItemTypesExtensions;
+  /**
+   * Classes
+   */
+  class: pf1.documents.item.ItemPF<pf1.models.item.ClassModel>[] & ItemTypesExtensions;
+  /**
+   * Consumables
+   */
+  consumable: pf1.documents.item.ItemPF<pf1.models.item.ConsumableModel>[] & ItemTypesExtensions;
+  /**
+   * Containers
+   */
+  container: pf1.documents.item.ItemPF<pf1.models.item.ConsumableModel>[] & ItemTypesExtensions;
+  /**
+   * Equipment
+   */
+  equipment: pf1.documents.item.ItemPF<pf1.models.item.EquipmentModel>[] & ItemTypesExtensions;
+  /**
+   * Implants
+   */
+  implant: pf1.documents.item.ItemPF<pf1.models.item.ImplantModel>[] & ItemTypesExtensions;
+  /**
+   * Feats/Features
+   */
+  feat: pf1.documents.item.ItemPF<pf1.models.item.FeatModel>[] & ItemTypesExtensions;
+  /**
+   * Loot
+   */
+  loot: pf1.documents.item.ItemPF<pf1.models.item.LootModel>[] & ItemTypesExtensions;
+  /**
+   * Race
+   */
+  race: pf1.documents.item.ItemPF<pf1.models.item.RaceModel>[] & ItemTypesExtensions;
+  /**
+   * Spells
+   */
+  spell: pf1.documents.item.ItemPF<pf1.models.item.SpellModel>[] & ItemTypesExtensions;
+  /**
+   * Weapons
+   */
+  weapon: pf1.documents.item.ItemPF<pf1.models.item.WeaponModel>[] & ItemTypesExtensions;
+};
 
 declare module "./actor-pf.mjs" {
   interface ClassInfo {
@@ -35,9 +142,74 @@ declare module "./actor-pf.mjs" {
     };
   }
 
+  type QuickAction = Readonly<{
+    item: pf1.documents.item.ItemPF;
+    name: string;
+    id: string;
+    type: string;
+    img: string;
+    isSingleUse: boolean;
+    haveAnyCharges: boolean;
+    maxCharge: number;
+    charges: number;
+    /**
+     * Result of charges/chargeCost
+     */
+    uses: number;
+    /**
+     * Result of maxCharge/chargeCost
+     */
+    max: number;
+    /**
+     * Will this action regain charges instead of lose them?
+     */
+    recharging: boolean;
+  }>;
+
   interface ActorPF {
+    constructor: typeof ActorPF;
+
     classes: Record<string, ClassInfo>;
+
     system: pf1.models.actor.abstract.BaseActorModel;
+
+    /**
+     * All changes from carried items and virtual ones.
+     */
+    changes: Collection<ItemChange>;
+
+    /**
+     * Source info
+     *
+     * Partial duplicate of {@link changes} and manual adjustments.
+     *
+     * @todo This structure should be removed in favor of storing the info in changes.
+     */
+    sourceInfo: Record<string, SourceInfoGroup>;
+
+    /**
+     * Change flags
+     */
+    changeFlags: Set<ChangeFlag>;
+
+    /**
+     * Overrides applied by {@link pf1.components.ItemChange changes}
+     */
+    changeOverrides: Record<string, Record<"add" | "set", Record<ModifierType, { value: number | null }>>>;
+
+    /**
+     * Item dictionary and boolean flags
+     */
+    itemFlags: {
+      boolean: Record<string, { sources: Array<ItemPF> }>;
+      dictionary: Record<string, Record<any>>;
+    };
+
+    /**
+     * @hidden
+     * @category Foundry API
+     */
+    items: Collection<ItemPF>;
   }
 
   type ActorRestData = {

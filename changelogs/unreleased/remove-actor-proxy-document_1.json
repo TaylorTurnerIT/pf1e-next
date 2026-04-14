@@ -1,0 +1,5 @@
+{
+  "issue": "4598",
+  "type": "API",
+  "message": "⚠️ Actor sub-documents and their support removed, only `ActorPF` remains."
+}

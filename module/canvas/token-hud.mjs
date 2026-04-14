@@ -107,12 +107,12 @@ export class TokenHUDPF extends CONFIG.Token.hudClass {
   /**
    * Add quick action buttons to token HUD.
    *
-   * @param {TokenHUD} app - HUD app
+   * @param {TokenHUDPF} app - HUD app
    * @param {HTMLElement} html - HUD element
    */
   async addQuickActions(app, html) {
     const token = app.object;
-    const actor = token.actor;
+    const actor = app.actor;
 
     const quickActions = actor?.getQuickActions?.();
 
@@ -145,7 +145,7 @@ export class TokenHUDPF extends CONFIG.Token.hudClass {
     if (!showReach) return;
 
     const token = this.object;
-    /** @type {Actor} */
+    /** @type {ActorPF} */
     const actor = this.actor;
     if (!actor) return;
 
@@ -169,10 +169,11 @@ export class TokenHUDPF extends CONFIG.Token.hudClass {
    * @returns {void}
    */
   static _onUseItem(event, target) {
-    const token = this.object;
-    /** @type {Actor} */
+    /** @type {ActorPF} */
     const actor = this.actor;
     if (!actor) return;
+
+    const token = this.document;
 
     const isLeftCLick = event.button === 0;
 
@@ -180,10 +181,10 @@ export class TokenHUDPF extends CONFIG.Token.hudClass {
       const item = actor.items.get(target.dataset.itemId);
 
       if (event.ctrlKey) {
-        return item.displayCard({ token: token.document });
+        return item.displayCard({ token });
       } else {
         const skipDialog = pf1.utils.internal.getSkipDialog("skipActionDialogs", event.shiftKey);
-        return item.use({ ev: event, token: token.document, skipDialog });
+        return item.use({ ev: event, token, skipDialog });
       }
     }
     // Right-click

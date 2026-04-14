@@ -215,7 +215,14 @@ export class CharacterModel extends BaseCharacterModel {
     return baseTypes.some((type) => aprof.custom.has(type));
   }
 
-  /** @inheritDoc */
+  /**
+   *
+   * @remarks
+   * - Natural attacks incorrectly do not count as proficient.
+   *
+   * @bug MUST move to base character model so NPCs can have working proficiencies, too.
+   * @inheritDoc
+   */
   hasWeaponProficiency(item, { override = true } = {}) {
     if (override && item.system.proficient) return true; // Explicitly marked as proficient
 

@@ -19,7 +19,7 @@ import { moduleToObject } from "@root/utils/internal.mjs";
 import { initializeSocket } from "@root/socket.mjs";
 import * as chatUtils from "@root/utils/chat.mjs";
 import { initializeModuleIntegration } from "@root/modules.mjs";
-import { ActorPFProxy } from "@actor/actor-proxy.mjs";
+import { ActorPF } from "./module/documents/actor/actor-pf.mjs";
 import { ItemPFProxy } from "@item/item-proxy.mjs";
 import * as tours from "@root/tours.mjs";
 
@@ -138,7 +138,7 @@ Hooks.once("init", function pf1Init() {
   CONFIG.Token.documentClass = documents.TokenDocumentPF;
 
   // Document classes
-  CONFIG.Actor.documentClass = ActorPFProxy;
+  CONFIG.Actor.documentClass = ActorPF;
   CONFIG.Actor.documentClasses = {
     character: documents.actor.ActorCharacterPF,
     npc: documents.actor.ActorNPCPF,

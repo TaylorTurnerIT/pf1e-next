@@ -631,6 +631,8 @@ export class BaseCharacterModel extends BaseActorModel {
     const { system } = changed;
     if (!system) return;
 
+    if (context.diff === false || context.recursive === false) return; // Don't diff if we were told not to diff
+
     // .value to .offset transformation
     const { attributes } = system;
     if (attributes) {
@@ -658,6 +660,31 @@ export class BaseCharacterModel extends BaseActorModel {
     }
 
     this._detectHealthChange(changed, context);
+
+    if (changed.system.attributes?.quadruped !== undefined) {
+      const quad = changed.system.attributes.quadruped;
+      const quadRace = this.race?.system.quadruped ?? false;
+      // Null if setting quadruped to same as race (no override)
+      if (quad === quadRace) changed.system.attributes.quadruped = null;
+    }
+
+    // Adjust spellbook data
+    const books = changed.system.spells;
+    if (books) {
+      const oldBooks = this.spells;
+      for (const [bookId, bookData] of Object.entries(books)) {
+        const oldBook = oldBooks[bookId];
+        if (!oldBook) continue;
+        if (!bookData.mode) continue;
+        // Mode swap
+        if (bookData.mode !== oldBook.mode) {
+          const prog = bookData.casterType || oldBook.casterType;
+          const progs = pf1.config.casterProgression.castsPerDay[bookData.mode] ?? {};
+          // Reset invalid progression to first choice
+          if (!progs[prog]) bookData.casterType = Object.keys(progs)[0];
+        }
+      }
+    }
   }
 
   /** @inheritDoc */
@@ -2915,6 +2942,181 @@ export class BaseCharacterModel extends BaseActorModel {
     if (sourceUser && changed?.system?.traits?.size) {
       this.parent._updateTokenSize();
     }
+
+    this._onDeltaUpdates(context.pf1?.deltas);
+  }
+
+  /**
+   * Handle Deltas in update context
+   *
+   * Produces scrolling text for health changes.
+   *
+   * @param {Promise<object>} deltas
+   */
+  async _onDeltaUpdates(deltas) {
+    if (!deltas) return;
+
+    // TODO: Maybe allow if the token has visible HP bar regardless?
+    if (!game.user.isGM && !this.parent.testUserPermission(game.user, game.settings.get("pf1", "healthPermission")))
+      return;
+
+    // TODO: Support multiple tokens?
+    const scene = game.scenes.viewed;
+    if (!scene) return;
+
+    let token = this.parent.getDependentTokens({ scenes: [scene] })[0];
+    if (!token) return;
+
+    if (!game.user.isGM && !token.object.isVisible) token = null;
+
+    const deltaLabels = {
+      hp: {
+        offset: {
+          label: "PF1.ActiveFeedback.Deltas.Health",
+          color: pf1.config.feedback.deltas.hp,
+        },
+        temp: {
+          label: "PF1.ActiveFeedback.Deltas.TempHP",
+          color: pf1.config.feedback.deltas.temp,
+        },
+        nonlethal: {
+          label: "PF1.ActiveFeedback.Deltas.Nonlethal",
+          color: pf1.config.feedback.deltas.nonlethal,
+        },
+      },
+      wounds: {
+        offset: {
+          label: "PF1.ActiveFeedback.Deltas.Wounds",
+          color: pf1.config.feedback.deltas.wounds,
+        },
+      },
+      vigor: {
+        offset: {
+          label: "PF1.ActiveFeedback.Deltas.Vigor",
+          color: pf1.config.feedback.deltas.vigor,
+        },
+        temp: {
+          label: "PF1.ActiveFeedback.Deltas.TempVigor",
+          color: pf1.config.feedback.deltas.temp,
+        },
+      },
+      energyDrain: {
+        label: "PF1.ActiveFeedback.Deltas.NegativeLevel",
+        color: pf1.config.feedback.deltas.energyDrain,
+      },
+      ability: {
+        damage: {
+          label: "PF1.ActiveFeedback.Deltas.AbilityDamage",
+          color: pf1.config.feedback.deltas.abilityScore,
+        },
+        drain: {
+          label: "PF1.ActiveFeedback.Deltas.AbilityDrain",
+          color: pf1.config.feedback.deltas.abilityScore,
+        },
+        userPenalty: {
+          label: "PF1.ActiveFeedback.Deltas.AbilityPenalty",
+          color: pf1.config.feedback.deltas.abilityScore,
+        },
+      },
+    };
+
+    const formatter = new Intl.NumberFormat(undefined, { signDisplay: "always" }).format;
+
+    for (const key of Object.keys(deltas)) {
+      const labels = [];
+      switch (key) {
+        case "hp":
+        case "wounds":
+        case "vigor":
+          for (const [hpKey, value] of Object.entries(deltas[key])) {
+            const conf = deltaLabels[key][hpKey];
+            if (conf) {
+              const positive = value > 0;
+              const color = positive ? conf.color.positive : conf.color.negative;
+              labels.push({
+                label: game.i18n.format(conf.label, { value: formatter(value) }),
+                positive,
+                color,
+                value,
+                key: `${key}.${hpKey}`,
+              });
+            } else console.debug("Unrecognized delta:", key, hpKey, value);
+          }
+          break;
+        case "energyDrain": {
+          const diff = deltas[key];
+          const conf = deltaLabels.energyDrain;
+          const positive = diff < 0;
+          const color = positive ? conf.color.positive : conf.color.negative;
+          labels.push({
+            label: game.i18n.format(conf.label, { value: formatter(diff) }),
+            positive,
+            color,
+            value: diff,
+            key,
+          });
+          break;
+        }
+        default:
+          if (key in pf1.config.abilities) {
+            for (const [dmgKey, diff] of Object.entries(deltas[key])) {
+              const ablName = pf1.config.abilities[key];
+              const conf = deltaLabels.ability[dmgKey];
+              if (ablName && conf) {
+                const positive = diff < 0;
+                const color = positive ? conf.color.positive : conf.color.negative;
+                labels.push({
+                  label: game.i18n.format(conf.label, { value: formatter(diff), ability: ablName }),
+                  positive,
+                  color,
+                  value: diff,
+                  key: `${key}.${dmgKey}`,
+                });
+              } else {
+                console.debug("Unrecognized ability score delta:", key, dmgKey, deltas[key]?.[dmgKey]);
+              }
+            }
+          } else {
+            console.warn("Unrecognized delta:", key, deltas[key]);
+          }
+          break;
+      }
+
+      // Print the actual message.
+      let t0 = 0;
+      for (const options of labels) {
+        const { positive, color } = options;
+
+        // Roughly scale based on canvas resolution with some lower end clamping
+        // TODO: Adjust size based on how "large" the change was
+        const fontSize = Math.max(canvas.grid.size / 3, 24);
+
+        const textData = {
+          anchor: CONST.TEXT_ANCHOR_POINTS.CENTER,
+          direction: positive ? CONST.TEXT_ANCHOR_POINTS.TOP : CONST.TEXT_ANCHOR_POINTS.BOTTOM,
+          // duration: 2_000,
+          fontSize,
+          fill: color,
+          stroke: 0x000000,
+          strokeThickness: 2.5,
+          jitter: 0.5,
+        };
+
+        if (Hooks.call("pf1HealthDeltaRender", this, options, textData) === false) continue;
+
+        const t1 = performance.now();
+
+        // Prevent scrolling text from overlapping too much
+        const sinceLast = t1 - t0;
+        if (sinceLast < 200) {
+          await new Promise((resolve) => setTimeout(() => resolve(), Math.max(10, 200 - sinceLast)));
+        }
+        t0 = t1;
+
+        console.debug("PF1 |", options.label, "|", this.parent.uuid);
+        canvas.interface.createScrollingText(token.object.center, options.label, textData);
+      }
+    }
   }
 
   /* ----- Change System ----- */
@@ -3042,5 +3244,105 @@ export class BaseCharacterModel extends BaseActorModel {
     }
 
     return result;
+  }
+
+  static BASE_10_VALUES = new Set(
+    /** @type {const} */ ([
+      "system.attributes.ac.normal.total",
+      "system.attributes.ac.touch.total",
+      "system.attributes.ac.flatFooted.total",
+      "system.attributes.cmd.total",
+      "system.attributes.cmd.flatFootedTotal",
+    ])
+  );
+
+  /**
+   * Retrieve source details regarding a change target.
+   *
+   * @category Advanced
+   * @example
+   * ```js
+   * actor.system.getSourceDetails("system.attributes.hp.max");
+   * ```
+   * @todo - Merge `sourceInfo` into the change system to reduce underlying system complexity
+   * @param {string} path - Change target path
+   * @returns {SourceInfo[]}
+   */
+  getSourceDetails(path) {
+    const sources = super.getSourceDetails(path);
+
+    const baseLabel = game.i18n.localize("PF1.ModifierType.base");
+
+    // Add base values to certain bonuses
+    if (this.constructor.BASE_10_VALUES.has(path)) {
+      if (this._isLite) {
+        const userInput = path.replace(/\.total$/, ".value");
+        const userValue = foundry.utils.getProperty(this, userInput);
+        sources.push({ name: baseLabel, value: userValue ?? 10, enabled: true, builtIn: true });
+      } else {
+        sources.push({ name: baseLabel, value: 10, enabled: true, builtIn: true });
+      }
+    }
+
+    const ablRE = /^system\.abilities\.(?<key>\w+)\.(?<detail>\w+)$/.exec(path);
+    if (ablRE) {
+      const { key, detail } = ablRE.groups;
+      const abl = this.abilities[key];
+      switch (detail) {
+        case "total":
+          break;
+        case "mod":
+          if (abl.damage > 0) {
+            sources.push({
+              name: game.i18n.localize("PF1.AbilityScore.Damage"),
+              value: -Math.floor(Math.abs(abl.damage) / 2),
+            });
+          }
+          if (abl.userPenalty > 0) {
+            sources.push({
+              name: game.i18n.localize("PF1.AbilityScore.Penalty"),
+              value: -Math.floor(Math.abs(abl.userPenalty) / 2),
+            });
+          }
+          break;
+      }
+    }
+
+    // Add wound threshold data
+    /** @type {pf1.applications.settings.HealthConfigModel} */
+    const hpConfig = game.settings.get("pf1", "healthConfig");
+    const actorHpConfig = hpConfig.getActorConfig(this);
+
+    if (actorHpConfig.rules.useWoundThresholds !== 0) {
+      const wtData = this.getWoundThresholdData({ healthConfig: actorHpConfig });
+      if (wtData.valid) {
+        const penalty = -wtData.penalty;
+        for (const fk of pf1.config.woundThresholdChangeTargets) {
+          const paths = pf1.documents.actor.changes.getChangeFlat(this, fk, "untyped", penalty);
+          if (paths.includes(path)) {
+            sources.push({
+              name: pf1.config.woundThresholdConditions[wtData.level],
+              value: penalty,
+              id: "woundThreshold",
+            });
+          }
+        }
+      }
+    }
+
+    return sources;
+  }
+
+  /**
+   * @internal
+   * @experimental
+   * @param {Item[]} items
+   */
+  async _onCreateDescendantItems(items) {
+    // Apply race size to actor
+    const race = items.find((d) => d.type === "race");
+    if (race?.system.size) {
+      if (this.traits.size?.base !== race.system.size) this.parent.update({ "system.traits.size": race.system.size });
+    }
   }
 }
