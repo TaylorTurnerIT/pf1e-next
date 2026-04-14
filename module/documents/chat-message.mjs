@@ -5,7 +5,7 @@
  *
  * @hideconstructor
  */
-export class ChatMessagePF extends CONFIG.ChatMessage.documentClass {
+export class ChatMessagePF extends foundry.documents.ChatMessage {
   /**
    * Additional templates to load for rendering.
    *

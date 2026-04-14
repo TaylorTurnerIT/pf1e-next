@@ -4,8 +4,9 @@
  * From which all other item documents inherit from.
  *
  * @hideconstructor
+ * @extends foundry.documents.Item
  */
-export class ItemBasePF extends Item {
+export class ItemBasePF extends foundry.documents.Item {
   /**
    * Add default artwork.
    *

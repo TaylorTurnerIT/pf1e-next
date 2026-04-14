@@ -8,8 +8,9 @@ import { RollPF } from "@dice/roll.mjs";
  * Provides only caching of .itemTypes and nothing else.
  *
  * @hideconstructor
+ * @extends foundry.documents.Actor
  */
-export class ActorBasePF extends Actor {
+export class ActorBasePF extends foundry.documents.Actor {
   /**
    * Add default artwork.
    *

@@ -109,6 +109,8 @@ export type ItemTypesMap = {
 
 declare module "./actor-base.mjs" {
   interface ActorBasePF {
+    constructor: typeof ActorBasePF;
+
     /**
      * All changes from carried items and virtual ones.
      */
@@ -140,5 +142,11 @@ declare module "./actor-base.mjs" {
       boolean: Record<string, { sources: Array<ItemPF> }>;
       dictionary: Record<string, Record<any>>;
     };
+
+    /**
+     * @hidden
+     * @category Foundry API
+     */
+    items: Collection<ItemPF>;
   }
 }
