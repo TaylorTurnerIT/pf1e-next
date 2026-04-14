@@ -1566,9 +1566,17 @@ export class BaseCharacterModel extends BaseActorModel {
 
     this._prepareHealth(allClasses, changes);
 
-    // Apply ability drain
+    // Ability Scores
     for (const a of Object.keys(this.abilities)) {
+      // Base
       changes.push(
+        new pf1.components.ItemChange({
+          formula: `@abilities.${a}.value`,
+          target: a,
+          type: "base",
+          flavor: pf1.config.bonusTypes.base,
+        }),
+        // Ability Drain
         new pf1.components.ItemChange({
           formula: `-@abilities.${a}.drain`,
           target: `~${a}Drain`,

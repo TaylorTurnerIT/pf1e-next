@@ -342,7 +342,6 @@ export class BaseCharacterPF extends ActorPF {
       const abl = this.system.abilities[key];
       switch (detail) {
         case "total":
-          sources.push({ name: baseLabel, value: abl.value });
           break;
         case "mod":
           if (abl.damage > 0) {
