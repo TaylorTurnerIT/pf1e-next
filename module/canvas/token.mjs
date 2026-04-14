@@ -173,17 +173,13 @@ export class TokenPF extends foundry.canvas.placeables.Token {
    * @returns {Point[]} - Occupied cell coordinates.
    */
   getOccupiedCells({ center = false } = {}) {
-    const gridSizePx = this.scene.grid.size ?? 1;
-
-    // Offset for returning cell center
-    // Does this work on hex?
-    const offset = center ? gridSizePx / 2 : 0;
-
+    const grid = this.scene.grid;
     const positions = this.document.getOccupiedGridSpaceOffsets();
 
     for (const pos of positions) {
-      pos.x = pos.j * gridSizePx + offset;
-      pos.y = pos.i * gridSizePx + offset;
+      const point = center ? grid.getCenterPoint(pos) : grid.getTopLeftPoint(pos);
+      pos.x = point.x;
+      pos.y = point.y;
     }
 
     return positions;
