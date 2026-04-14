@@ -276,4 +276,49 @@ export class WeaponModel extends PhysicalItemModel {
       canFinesse,
     };
   }
+
+  /** @inheritDoc */
+  getLabels(labels, options) {
+    super.getLabels(labels, options);
+
+    const { weaponTypes } = pf1.config;
+
+    // Type and subtype labels
+    let wType = this.subType;
+    const typeKeys = Object.keys(weaponTypes);
+    if (!typeKeys.includes(wType)) wType = typeKeys[0];
+
+    const wTypeInfo = weaponTypes[wType];
+
+    let wSubtype = this.weaponSubtype;
+    const subtypeKeys = Object.keys(wTypeInfo).filter((o) => !o.startsWith("_"));
+    if (!subtypeKeys.includes(wSubtype)) wSubtype = subtypeKeys[0];
+
+    labels.subType = wTypeInfo._label;
+    labels.childType = wTypeInfo[wSubtype];
+
+    labels.properties = Object.entries(this.properties ?? {})
+      .filter(([_, enabled]) => enabled)
+      .map(([id]) => pf1.config.weaponProperties[id] || id);
+
+    // Add weapon groups
+    if (this.weaponGroups?.base?.size) {
+      const groups = this.weaponGroups.names;
+      labels.weaponGroups = pf1.utils.i18n.join(groups);
+    }
+
+    // Add weapon properties as specials
+    if (this.properties) {
+      const specials = [];
+      for (const [key, enabled] of Object.entries(this.properties)) {
+        if (enabled) specials.push(pf1.config.weaponProperties[key] || key);
+      }
+
+      labels.weaponSpecials = pf1.utils.i18n.join(specials);
+    }
+
+    // Add siege flag and size
+    labels.isSiege = this.subType === "siege";
+    labels.size = pf1.config.actorSizes[this.size];
+  }
 }

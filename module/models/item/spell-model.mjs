@@ -1040,6 +1040,8 @@ export class SpellModel extends ActionItemModel {
 
   /** @inheritDoc */
   getRollData(result) {
+    super.getRollData(result);
+
     result.sl = this.effectiveLevel || 0;
 
     const spellbook = this.spellbook;

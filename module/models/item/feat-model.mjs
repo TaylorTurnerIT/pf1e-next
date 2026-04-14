@@ -154,6 +154,8 @@ export class FeatModel extends ActionItemModel {
 
   /** @inheritDoc */
   getRollData(result) {
+    super.getRollData(result);
+
     // Add fake CL based on associated class level or HD
     result.cl = result.class?.level || result.attributes?.hd?.total;
   }
@@ -197,6 +199,51 @@ export class FeatModel extends ActionItemModel {
     // Remove items associated to this class
     else if (newLevel < curLevel) {
       await pf1.models.item.utils.level.removeItems(this, actor, newLevel, { event });
+    }
+  }
+
+  /** @inheritDoc */
+  get alignmentChangePriority() {
+    return 100;
+  }
+
+  /** @inheritDoc */
+  getLabels(labels, options) {
+    super.getLabels(labels, options);
+
+    /** @type {{subType: FeatType, abilityType: AbilityType}} */
+    const { subType, abilityType } = this.system;
+
+    labels.subType = pf1.config.featTypes[subType];
+    labels.featType = pf1.config.featTypes[subType];
+
+    labels.abilityType = pf1.config.abilityTypes[this.system.abilityType]?.short;
+    if (this.subType === "trait") {
+      labels.traitType = pf1.config.traitTypes[this.system.traitType];
+    } else if (this.subType === "racial") {
+      labels.raceType = pf1.config.raceTypes[this.system.traitType];
+      labels.traitCategory = pf1.config.racialTraitCategories[this.system.traitCategory];
+    }
+
+    // Ability type
+    if (abilityType && abilityType !== "none") {
+      labels.abilityType = pf1.config.abilityTypes[abilityType].short;
+      labels.abilityTypeLong = pf1.config.abilityTypes[abilityType].long;
+    } else if (labels.abilityType) {
+      delete labels.abilityType;
+    }
+
+    // Subtype specific data
+    if (subType === "template") {
+      labels.acquired = this.system.acquired ? game.i18n.localize("PF1.Yes") : game.i18n.localize("PF1.No");
+      labels.inherited = this.system.inherited ? game.i18n.localize("PF1.Yes") : game.i18n.localize("PF1.No");
+      labels.simpleTemplate = this.system.simple ? game.i18n.localize("PF1.Yes") : game.i18n.localize("PF1.No");
+      labels.usableWithSummons = this.system.summons ? game.i18n.localize("PF1.Yes") : game.i18n.localize("PF1.No");
+    }
+
+    if (this.system.abilityType === "sp") {
+      // TODO: Need actual ability to specify this
+      labels.sr = game.i18n.localize("PF1.Yes");
     }
   }
 }

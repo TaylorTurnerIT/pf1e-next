@@ -822,7 +822,9 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
    * @param {object} [options.rollData]
    * @param {boolean} [options.isolated]
    */
-  getLabels(labels, { rollData, isolated } = {}) {}
+  getLabels(labels, { rollData, isolated } = {}) {
+    // NOP
+  }
 
   /**
    * DataModel specific roll data
@@ -830,7 +832,24 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
    * @abstract
    * @param {object} result - Roll data
    */
-  getRollData(result) {}
+  getRollData(result) {
+    result.item = pf1.utils.deepClone(this);
+
+    // Add @class
+    if ("class" in this.schema.fields) {
+      if (this.class) result.class = result.classes?.[this.class];
+    }
+
+    if ("flags" in this.schema.fields) {
+      // Add dictionary flag
+      const tag = this.tag;
+      result.item.dFlags = this.flags.dictionary;
+      result.item.bFlags = {};
+      for (const bFlag of this.flags.boolean) {
+        result.item.bFlags[bFlag] = true;
+      }
+    }
+  }
 
   // LIMITED USES
 
@@ -1163,5 +1182,35 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
    */
   get capabilities() {
     return {};
+  }
+
+  /**
+   * Aura strength as number from 0 to 4.
+   *
+   * @see {@link pf1.config.auraStrengths}
+   *
+   * @type {number}
+   */
+  get auraStrength() {
+    const cl = this.effectiveCL ?? 0;
+    if (cl < 1) {
+      return 0;
+    } else if (cl < 6) {
+      return 1;
+    } else if (cl < 12) {
+      return 2;
+    } else if (cl < 21) {
+      return 3;
+    }
+    return 4;
+  }
+
+  /**
+   * @deprecated
+   * @todo REMOVE BEFORE RELEASE
+   */
+  get system() {
+    console.error("INVALID SYSTEM ACCESS IN TYPEDATAMODEL");
+    return this;
   }
 }

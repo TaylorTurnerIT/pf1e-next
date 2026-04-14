@@ -5,13 +5,4 @@ import { ItemPF } from "./item-pf.mjs";
  *
  * @deprecated
  */
-export class ItemRacePF extends ItemPF {
-  /**
-   * @override
-   */
-  static system = Object.freeze({
-    ...super.system,
-    hasIdentifier: false,
-    hasActions: false,
-  });
-}
+export class ItemRacePF extends ItemPF {}

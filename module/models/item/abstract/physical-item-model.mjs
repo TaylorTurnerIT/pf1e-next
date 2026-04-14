@@ -600,11 +600,26 @@ export class PhysicalItemModel extends ActionItemModel {
 
   /** @inheritDoc */
   getRollData(result) {
+    super.getRollData(result);
+
     // Convert size string to number
-    result.item.size = pf1.utils.Size.getIndex(result.item.size);
+    result.item.size = pf1.utils.Size.getIndex(this.size);
 
     // Overwrite broken state
     result.item.broken = this.isBroken;
+
+    // Set aura strength
+    result.item.auraStrength = this.auraStrength;
+    result.item.cl = this.effectiveCL;
+
+    // Resize item
+    if (this.resizing && result.size !== undefined) {
+      result.item.size = result.size;
+    }
+
+    // Add caster level
+    // TODO: Replace with associated class level if higher?
+    result.cl = this.cl;
   }
 
   // MODEL SPECIFIC FUNCTIONS
@@ -836,5 +851,38 @@ export class PhysicalItemModel extends ActionItemModel {
   /** @inheritDoc */
   static get isPhysical() {
     return true;
+  }
+
+  /** @inheritDoc */
+  getLabels(labels, options) {
+    super.getLabels(labels, options);
+
+    labels.broken = this.isBroken;
+
+    // Equipped label
+    const checkYes = '<i class="fa-solid fa-check"></i>';
+    const checkNo = '<i class="fa-solid fa-times"></i>';
+    const checkDisabled = '<i class="fa-solid fa-dash"></i>';
+
+    labels.equipped = "";
+    if (!this.quantity) labels.equipped = checkDisabled;
+    else if (this.equipped === true) labels.equipped = checkYes;
+    else labels.equipped = checkNo;
+
+    // Carried label
+    labels.carried = "";
+    if (!this.quantity) labels.carried = checkDisabled;
+    else if (this.carried === true) labels.carried = checkYes;
+    else labels.carried = checkNo;
+
+    // Identified label
+    labels.identified = "";
+    if (this.identified === true) labels.identified = checkYes;
+    else labels.identified = checkNo;
+
+    // Remove activation with no actions
+    if (this.actions.size === 0) {
+      delete labels.activation;
+    }
   }
 }

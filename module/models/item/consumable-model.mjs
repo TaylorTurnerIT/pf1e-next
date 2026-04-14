@@ -70,4 +70,11 @@ export class ConsumableModel extends PhysicalItemModel {
   }
 
   // SYSTEM FUNCTION OVERRIDES
+
+  /** @inheritDoc */
+  getLabels(labels, options) {
+    super.getLabels(labels, options);
+
+    labels.subType = pf1.config.consumableTypes[this.subType];
+  }
 }

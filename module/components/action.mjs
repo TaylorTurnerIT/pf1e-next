@@ -798,7 +798,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    * @type {ItemPF|undefined}
    */
   get item() {
-    return this.parent;
+    return this.parent?.parent;
   }
 
   /**

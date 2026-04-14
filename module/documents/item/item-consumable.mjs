@@ -7,18 +7,4 @@ import { ItemPhysicalPF } from "./item-physical.mjs";
  *
  * @deprecated
  */
-export class ItemConsumablePF extends ItemPhysicalPF {
-  /** @inheritDoc */
-  static system = Object.freeze({ ...super.system, subtypeName: true });
-
-  /**
-   * @inheritDoc
-   */
-  getLabels({ actionId, rollData } = {}) {
-    const labels = super.getLabels({ actionId, rollData });
-
-    labels.subType = pf1.config.consumableTypes[this.subType];
-
-    return labels;
-  }
-}
+export class ItemConsumablePF extends ItemPhysicalPF {}

@@ -3,9 +3,9 @@ import { RollPF } from "@dice/roll.mjs";
 /** @import { MovementType, Defenses, MovementInfo, SourceInfoGroup, ItemTypesMap } from "./actor-base"; */
 
 /**
- * Base actor class with minimal functionality.
+ * Actor Document
  *
- * Provides only caching of .itemTypes and nothing else.
+ * Provides baseline support for system datamodels and module added subtypes.
  *
  * @hideconstructor
  * @extends foundry.documents.Actor

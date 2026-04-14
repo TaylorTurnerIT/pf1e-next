@@ -10,9 +10,6 @@ import { renderCachedTemplate } from "@utils/handlebars/templates.mjs";
  */
 export class ItemImplantPF extends ItemPhysicalPF {
   /** @inheritDoc */
-  static system = Object.freeze({ ...super.system, subtypeName: true });
-
-  /** @inheritDoc */
   async getDescriptionData(options = {}) {
     const context = await super.getDescriptionData(options);
 
@@ -51,24 +48,5 @@ export class ItemImplantPF extends ItemPhysicalPF {
     }
 
     return headerContent + separator + bodyContent;
-  }
-
-  /** @inheritDoc */
-  getLabels({ actionId, rollData } = {}) {
-    const labels = super.getLabels({ actionId, rollData });
-
-    labels.subType = pf1.config.implantTypes[this.subType];
-
-    switch (this.subType) {
-      case "cybertech":
-        labels.slot = pf1.config.implantSlots.cybertech[this.system.slot] ?? pf1.config.implantSlots.cybertech.none;
-        break;
-    }
-
-    const checkYes = '<i class="fa-solid fa-check"></i>';
-    const checkNo = '<i class="fa-solid fa-times"></i>';
-    labels.equipped = this.system.implanted ? checkYes : checkNo;
-
-    return labels;
   }
 }

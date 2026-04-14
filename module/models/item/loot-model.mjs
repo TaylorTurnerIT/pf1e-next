@@ -85,4 +85,13 @@ export class LootModel extends PhysicalItemModel {
     if (pf1.config.unequippableLoot.has(this.subType)) return true;
     return this.equipped === true;
   }
+
+  /** @inheritDoc */
+  getLabels(labels, options) {
+    super.getLabels(labels, options);
+
+    if (this.showIdentified) {
+      labels.subType = pf1.config.lootTypes[this.subType];
+    }
+  }
 }

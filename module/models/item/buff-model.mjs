@@ -150,7 +150,7 @@ export class BuffModel extends ActionItemModel {
 
     // Remove old AE
     if (isActive) {
-      const aeData = await this.parent.getRawEffectData();
+      const aeData = await this.parent.getEffectData();
       aeData.active = isActive;
       aeData.transfer = true;
       foundry.utils.setProperty(aeData, "flags.pf1.tracker", true);
@@ -233,7 +233,9 @@ export class BuffModel extends ActionItemModel {
 
   /** @inheritDoc */
   getRollData(result) {
-    // Add fake CL based on buff level
+    super.getRollData(result);
+
+    // Fake CL based on buff level
     result.cl = this.level;
   }
 
@@ -299,5 +301,98 @@ export class BuffModel extends ActionItemModel {
    */
   get effect() {
     return this.parent.effects.find((ae) => ae.type === "buff" && ae.getFlag("pf1", "tracker") === true);
+  }
+
+  /** @inheritDoc */
+  get alignmentChangePriority() {
+    switch (this.subType) {
+      case "perm":
+        return 2_100;
+      default:
+        return 2_200;
+      case "temporary":
+        return 2_300;
+    }
+  }
+
+  /**
+   * @experimental
+   * @param {object} createData
+   * @param {object} options
+   * @param {object} options.rollData
+   */
+  async _augmentEffectData(createData, options) {
+    await super.getEffectData(createData, options);
+
+    createData.type = "buff";
+
+    if (this.conditions?.size) createData.statuses = [...this.conditions];
+
+    // Add buff durations
+    const duration = this.duration;
+
+    /** @type {pf1.models.ae.AEBaseModel["end"]} */
+    let endTiming = this.duration.end || "turnStart";
+
+    let seconds;
+    if (duration.units === "turn") {
+      endTiming = "turnEnd";
+      seconds = 0;
+    } else if (duration.units === "combat") {
+      seconds = undefined;
+      endTiming = "combat";
+    } else if (duration.value) {
+      seconds = await this.getDuration({ rollData: options.rollData });
+    }
+
+    if (Number.isFinite(seconds)) {
+      createData.duration.seconds = seconds;
+    }
+
+    // Record timing
+    createData.system ??= {};
+    createData.system.end = endTiming;
+    createData.system.initiative = game.combat?.initiative;
+  }
+
+  /** @inheritDoc */
+  getLabels(labels, options) {
+    super.getLabels(labels, options);
+
+    let rollData = options.rollData;
+
+    const itemData = this.system;
+    labels.subType = pf1.config.buffTypes[itemData.subType];
+
+    if (this.system.duration) {
+      const duration = this.system.duration;
+      const unit = pf1.config.effectDurations[duration.units];
+      if (duration.units === "turn") {
+        labels.duration = game.i18n.format("PF1.Time.Format", { value: 1, unit });
+      } else if (duration.units === "combat") {
+        labels.duration = pf1.config.effectDurations.combat;
+      } else if (unit && duration.value) {
+        try {
+          // TODO: Durations can be variable, variable durations need to be supported.
+          rollData ??= this.getRollData();
+          const roll = RollPF.safeRollSync(
+            duration.value,
+            rollData,
+            { formula: duration.value, item: this },
+            {},
+            { maximize: true }
+          );
+          let value;
+          if (roll.isDeterministic) {
+            value = roll.total ?? 0;
+          } else {
+            value = pf1.utils.formula.simplify(duration.value, rollData);
+          }
+          labels.duration = game.i18n.format("PF1.Time.Format", { value, unit });
+        } catch (e) {
+          console.warn(`Error with buff duration formula "${duration.value}"`, this, e);
+        }
+      }
+    }
   }
 }

@@ -55,45 +55,4 @@ export class ItemAttackPF extends ItemPF {
 
     return headerContent + bodyContent;
   }
-
-  /** @inheritDoc */
-  getLabels({ actionId, rollData } = {}) {
-    const labels = super.getLabels({ actionId, rollData });
-
-    const itemData = this.system;
-    labels.subType = pf1.config.attackTypes[this.subType];
-
-    if (this.subType === "weapon") {
-      // Type and subtype labels
-      const wcat = itemData.weapon?.category || "simple";
-      const wtype = itemData.weapon?.type || "light";
-
-      labels.weapon ??= {};
-      const cat = pf1.config.weaponTypes[wcat];
-      labels.weapon.category = cat?._label;
-      labels.weapon.type = cat?.[wtype];
-
-      labels.properties = Object.entries(this.system.properties ?? {})
-        .filter(([_, enabled]) => enabled)
-        .map(([id]) => pf1.config.weaponProperties[id] || id);
-    }
-
-    // Add weapon groups
-    if (this.system.weaponGroups?.base?.size) {
-      const groups = this.system.weaponGroups.names;
-      labels.weaponGroups = pf1.utils.i18n.join(groups);
-    }
-
-    // Add weapon properties as specials
-    if (this.system.properties) {
-      const specials = [];
-      for (const [key, enabled] of Object.entries(this.system.properties)) {
-        if (enabled) specials.push(pf1.config.weaponProperties[key] || key);
-      }
-
-      labels.weaponSpecials = pf1.utils.i18n.join(specials);
-    }
-
-    return labels;
-  }
 }

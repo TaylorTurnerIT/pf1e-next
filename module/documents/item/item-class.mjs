@@ -10,48 +10,6 @@ import { renderCachedTemplate } from "@utils/handlebars/templates.mjs";
  * @deprecated
  */
 export class ItemClassPF extends ItemPF {
-  /** @override */
-  static system = Object.freeze({
-    ...super.system,
-    hasActions: false,
-    subtypeName: true,
-  });
-
-  /**
-   * Hit Dice
-   *
-   * @deprecated
-   * @type {number}
-   */
-  get hitDice() {
-    foundry.utils.logCompatibilityWarning("ItemClassPF#hitDice is deprecated in favor of ClassMode#hitDice", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
-    });
-    return this.system.hitDice;
-  }
-
-  /**
-   * Mythic Tier
-   *
-   * @deprecated
-   * @type {number}
-   */
-  get mythicTier() {
-    foundry.utils.logCompatibilityWarning("ItemClassPF#mythicTier is deprecated in favor of ClassMode#mythicTier", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
-    });
-    return this.system.mythicTier;
-  }
-
-  /** @inheritDoc */
-  getLabels({ rollData, isolated } = {}) {
-    const labels = super.getLabels({ rollData, isolated });
-
-    return this.system.getLabels(labels, { rollData, isolated });
-  }
-
   /** @inheritDoc */
   async getDescription({
     chatcard = false,

@@ -183,4 +183,21 @@ export class ImplantModel extends PhysicalItemModel {
   async setActive(active, context) {
     return this.parent.update({ "system.implanted": active }, context);
   }
+
+  /** @inheritDoc */
+  getLabels(labels, options) {
+    super.getLabels(labels, options);
+
+    labels.subType = pf1.config.implantTypes[this.subType];
+
+    switch (this.subType) {
+      case "cybertech":
+        labels.slot = pf1.config.implantSlots.cybertech[this.slot] ?? pf1.config.implantSlots.cybertech.none;
+        break;
+    }
+
+    const checkYes = '<i class="fa-solid fa-check"></i>';
+    const checkNo = '<i class="fa-solid fa-times"></i>';
+    labels.equipped = this.implanted ? checkYes : checkNo;
+  }
 }

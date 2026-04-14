@@ -130,8 +130,6 @@ export class NPCModel extends BaseCharacterModel {
 
     super.prepareBaseData();
 
-    this.details.cr.total = this.getCR();
-
     // Lite sheet correction
     if (this._isLite) {
       // TODO: Move this to change preparation?
@@ -178,8 +176,7 @@ export class NPCModel extends BaseCharacterModel {
   prepareDerivedData() {
     super.prepareDerivedData();
 
-    // Reset CR
-    // Why?
+    // Set CR
     this.details.cr.total = this.getCR();
 
     // Reset experience value

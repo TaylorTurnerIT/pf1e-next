@@ -302,36 +302,6 @@ export class ItemSpellPF extends ItemPF {
     return result;
   }
 
-  /** @inheritDoc */
-  getLabels({ actionId, rollData, isolated } = {}) {
-    const labels = super.getLabels({ actionId, rollData, isolated });
-
-    const system = this.system;
-
-    // Spell Level, School, and Components
-    labels.level = pf1.config.spellLevels[system.level];
-    labels.school = pf1.config.spellSchools[system.school];
-    labels.subschool = pf1.utils.i18n.join([...(system.subschool.names ?? [])]);
-    labels.components = this.system.getSpellComponents({ compact: true }).join(" ");
-    labels.descriptors = pf1.utils.i18n.join([...(system.descriptors.names ?? [])], "conjunction", false);
-
-    labels.sr = (system.sr === true ? game.i18n.localize("PF1.Yes") : game.i18n.localize("PF1.No")).toLocaleLowerCase();
-
-    return labels;
-  }
-
-  /**
-   * @deprecated Use {@link pf1.models.item.SpellModel#slotCost} instead.
-   * @type {number}
-   */
-  get slotCost() {
-    foundry.utils.logCompatibilityWarning("ItemSpellPF#slotCost is deprecated in favor of SpellModel#slotCost", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
-    });
-    return this.system.slotCost;
-  }
-
   /**
    * @deprecated Use {@link pf1.models.item.SpellModel#getConcentrationDC} instead.
    * @param {...any} args

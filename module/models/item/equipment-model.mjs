@@ -342,7 +342,7 @@ export class EquipmentModel extends PhysicalItemModel {
    * - Null if no relevant proficiency found. Possibly an error.
    *
    * @type {keyof typeof pf1.config.armorProficiencies | null}
-   * @throws - If used on item that is not an armor or a shield.
+   * @throws {Error} - If used on item that is not an armor or a shield.
    * @since PF1 v10
    */
   get baseArmorProficiency() {
@@ -452,5 +452,67 @@ export class EquipmentModel extends PhysicalItemModel {
     if (this.quantity === 0) return false;
     if (this.hp.value <= 0) return false; // Destroyed
     return this.equipped === true;
+  }
+
+  /** @inheritDoc */
+  getLabels(labels, options) {
+    super.getLabels(labels, options);
+
+    let eType = this.subType;
+    const typeKeys = Object.keys(pf1.config.equipmentTypes);
+    if (!typeKeys.includes(eType)) eType = typeKeys[0];
+
+    let eSubtype = this.equipmentSubtype;
+    const subtypeKeys = Object.keys(pf1.config.equipmentTypes[eType]).filter((o) => !o.startsWith("_"));
+    if (!subtypeKeys.includes(eSubtype)) eSubtype = subtypeKeys[0];
+
+    const showIdentified = this.showIdentified !== false;
+
+    const isArmor = this.isArmor;
+    const isOrdinary = isArmor || this.subType === "clothing";
+
+    const subtypeLabels = pf1.config.equipmentTypes[eType];
+    labels.subType = subtypeLabels._label;
+    if (showIdentified || isOrdinary) {
+      labels.childType = subtypeLabels[eSubtype];
+    } else {
+      // Obfuscate wondrous as other
+      if (this.subType === "wondrous") labels.subType = pf1.config.equipmentTypes.other._label;
+    }
+
+    if (isArmor && labels.childType) {
+      labels.childTypeDistinct = true;
+    }
+
+    let ac = this.armor.value || 0;
+    if (showIdentified) ac += this.armor?.enh || 0;
+
+    if (ac > 0) {
+      labels.armor = `${ac} ${game.i18n.localize("PF1.AC.Abbr")}`;
+      labels.armorValue = ac;
+      if (labels.broken) {
+        labels.armorValueEffective = Math.floor(ac / 2);
+      }
+    }
+
+    const acp = this.armor?.acp || 0;
+    if (acp > 0) {
+      labels.acp = true;
+      labels.acpEffective = Math.max(0, acp + (this.masterwork ? -1 : 0));
+    }
+    const mdex = this.armor?.dex ?? null;
+    if (Number.isFinite(mdex)) labels.mdex = true;
+
+    if (this.hasSlots || this.isArmor) {
+      if (this.subType === "armor") {
+        labels.slot = pf1.config.equipmentSlots.armor.armor;
+      } else if (this.subType === "shield") {
+        labels.slot = pf1.config.equipmentSlots.shield.shield;
+      } else {
+        labels.slot = pf1.config.equipmentSlots.wondrous[this.slot];
+      }
+    }
+
+    return labels;
   }
 }

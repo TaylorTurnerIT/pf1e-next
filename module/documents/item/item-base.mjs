@@ -1,12 +1,23 @@
+import { RollPF } from "@dice/roll.mjs";
+
 /**
- * Base item
+ * Item Document
  *
- * From which all other item documents inherit from.
+ * Provides baseline support for system datamodels and module added subtypes.
  *
  * @hideconstructor
  * @extends foundry.documents.Item
  */
 export class ItemBasePF extends foundry.documents.Item {
+  /**
+   * The item's subtype, or `null` if the item has no subtype
+   *
+   * @type {ItemSubtypes | null}
+   */
+  get subType() {
+    return this.system.subType ?? null;
+  }
+
   /**
    * Add default artwork.
    *
@@ -612,6 +623,8 @@ export class ItemBasePF extends foundry.documents.Item {
     throw new Error(`Item type "${this.type}" does not support setActive()`);
   }
 
+  /* --- Data Preparation --- */
+
   /**
    * @override
    * @hidden
@@ -628,6 +641,16 @@ export class ItemBasePF extends foundry.documents.Item {
   }
 
   /**
+   * @override
+   * @hidden
+   */
+  prepareBaseData() {
+    super.prepareBaseData();
+
+    if (this.inContainer) this.system.adjustContained?.();
+  }
+
+  /**
    * Prepare data dependent on other items
    *
    * This should be run in Item.prepareDerivedData() if no actor is present,
@@ -639,6 +662,19 @@ export class ItemBasePF extends foundry.documents.Item {
   _prepareDependentData() {
     this.system._prepareDependentData();
 
+    // Update changes
+    if ("changes" in this.system.schema.fields) {
+      this.changes = this._refreshCollection(this.changes, this.system.changes, pf1.components.ItemChange);
+    }
+
+    if ("scriptCalls" in this.system.schema.fields) {
+      this.scriptCalls = this._refreshCollection(
+        this.scriptCalls,
+        this.system.scriptCalls,
+        pf1.components.ItemScriptCall
+      );
+    }
+
     // Update maximum uses
     this._updateMaxUses();
 
@@ -646,8 +682,90 @@ export class ItemBasePF extends foundry.documents.Item {
     this._updateProtectionsAndWeaknesses();
   }
 
+  /**
+   * Finalize data after actor and items are guaranteed to be ready.
+   *
+   * Other items may not have yet run _finalizeData() however.
+   *
+   * @protected
+   */
   _finalizeData() {
+    this.system._finalizeData?.();
+
+    if ("actions" in this.system.schema.fields) {
+      this.actions = this._refreshCollection(this.actions, this.system.actions, pf1.components.Action);
+    }
     this.system._finalizeData();
+  }
+
+  /**
+   * Refresh collection of stable references.
+   * The collection itself is not guaranteed to be stable.
+   *
+   * @hidden
+   * @internal
+   * @template {foundry.abstract.DataModel} T
+   * @param {Collection} prior - Old collection
+   * @param {Record<any,object>} entries - Record of current entries
+   * @param {new (...args:any[]) => T} cls - DataModel to initialize entries
+   * @returns {Collection<T>} - Collection to replace the old
+   */
+  _refreshCollection(prior, entries, cls) {
+    const collection = new Collection();
+
+    for (const [id, entry] of Object.entries(entries)) {
+      const old = prior.get(id);
+      if (old) {
+        old.replaceSource({ ...entry._source, _id: id });
+        collection.set(id, old);
+      } else {
+        collection.set(id, new cls({ ...entry._source, _id: id }, { parent: this.system, strict: false }));
+      }
+    }
+
+    for (const e of prior) {
+      if (!collection.has(e.id)) {
+        e._onDelete?.();
+      }
+    }
+
+    return collection;
+  }
+
+  /**
+   * Updates protections and weaknesses with processed formulas.
+   *
+   * Called in {@link _prepareDependentData()}
+   *
+   * @protected
+   * @internal
+   */
+  _updateProtectionsAndWeaknesses() {
+    const traits = this.system;
+
+    const traitsList = ["dr", "eres"];
+
+    for (const traitKey of traitsList) {
+      if (!traits[traitKey]) continue;
+
+      const rollData = this.getRollData();
+      traits[traitKey] = traits[traitKey].map((/** @type {ParsedResistanceEntry} */ e) => {
+        if (!e.formula?.length) {
+          e.amount = 0;
+          return e;
+        }
+
+        const roll = RollPF.safeRollSync(
+          e.formula,
+          rollData,
+          { formula: e.formula, item: this, entry: e },
+          { suppressError: !this.isOwner }
+        );
+        e.amount = roll.total;
+
+        return e;
+      });
+    }
   }
 
   /**
@@ -655,7 +773,18 @@ export class ItemBasePF extends foundry.documents.Item {
    * @override
    */
   getRollData(options) {
-    return this.system.getRollData?.(options) ?? this.system;
+    const actor = this.actor;
+    const result = { ...actor?.getRollData(options) };
+
+    if (!actor) pf1.utils.rollData.addStatic(result);
+
+    if (typeof this.system.getRollData === "function") {
+      this.system.getRollData(result, options);
+    }
+
+    if (Hooks.events.pf1GetRollData?.length > 0) Hooks.callAll("pf1GetRollData", this, result);
+
+    return result;
   }
 
   /**
@@ -665,6 +794,425 @@ export class ItemBasePF extends foundry.documents.Item {
    */
   get canUse() {
     return this.system.canUse ?? this.system.isActive;
+  }
+
+  /**
+   * @type {number}
+   */
+  get alignmentChangePriority() {
+    return this.system.alignmentChangePriority ?? 1_000;
+  }
+
+  /**
+   * @type {object|null}
+   */
+  get alignmentChange() {
+    return this.system.alignmentChange
+      ? Object.assign(pf1.utils.deepClone(this.system.alignmentChange), {
+          priority: this.alignmentChangePriority || 0,
+        })
+      : null;
+  }
+
+  /**
+   * Determines the starting data for an ActiveEffect based off this item.
+   *
+   * @param {object} options - Additional options
+   * @param {object} options.rollData - Roll data
+   * @returns {Promise<object>} - Active Effect creation data
+   */
+  async getEffectData(options = {}) {
+    const result = {
+      name: this.name,
+      img: this.img,
+      origin: this.getRelativeUUID(this.actor),
+      duration: {
+        startTime: game.time.worldTime,
+      },
+      disabled: !this.system.isActive,
+    };
+
+    await this.system._augmentEffectData?.(result, options);
+
+    return result;
+  }
+
+  /**
+   * Aura strength as number from 0 to 4.
+   *
+   * @see {@link pf1.config.auraStrengths}
+   *
+   * @type {number}
+   */
+  get auraStrength() {
+    return this.system.auraStrength ?? 0;
+  }
+
+  /**
+   * HACK: Exists only to handle containers.
+   *
+   * @hidden
+   */
+  get uuid() {
+    if (this.parentItem) return this.parentItem.uuid + `.Item.${this.id}`;
+    return super.uuid;
+  }
+
+  /**
+   * Returns labels for this item
+   *
+   * @param {object} [options={}] - Additional options
+   * @param {string} [options.actionId] - ID of one of this item's actions to get labels for; defaults to first action
+   * @param {object} [options.rollData] - Roll data to use.
+   * @param {boolean} [options.isolated] - Is this isolated use? If true, more data is included.
+   * @returns {Record<string, string>} This item's labels
+   */
+  getLabels({ actionId, ...options } = {}) {
+    const { rollData, isolated } = options;
+
+    const action = actionId ? this.actions.get(actionId) : this.defaultAction;
+
+    const labels = action?.getLabels(options) ?? {};
+
+    labels.activation ||= pf1.config.abilityActivationTypes.passive; // Default passive if no action is present
+    if (!action) labels.noAction = true;
+    if (!action || action.activation.type === "passive") labels.isPassive = true;
+    labels.hasEffect = Boolean(
+      labels.range || labels.area || labels.target || labels.effect || labels.duration || labels.savingThrow
+    );
+
+    // Get labels from model
+    this.system.getLabels?.(labels, { actionId, rollData, isolated });
+
+    return labels;
+  }
+
+  /* ----- GENERICS ----- */
+
+  /**
+   * Base material
+   *
+   * @type {string | null}
+   */
+  get baseMaterial() {
+    return this.system.baseMaterial || null;
+  }
+
+  /**
+   * The item's actual material.
+   *
+   * @type {string | null}
+   */
+  get normalMaterial() {
+    return this.system.normalMaterial || null;
+  }
+
+  /**
+   * The item's material addons.
+   *
+   * @type {Set<string>}
+   */
+  get addonMaterial() {
+    return this.system.addonMaterial ?? new Set();
+  }
+
+  /**
+   * The item's alignment attributes, or `null` if the item has no alignment attributes
+   *
+   * @type {string|null}
+   */
+  get alignments() {
+    return this.system.alignments ?? null;
+  }
+
+  /** @type {pf1.components.Action|undefined} */
+  get defaultAction() {
+    const actions = [...this.actions].sort((a, b) => a.sort - b.sort);
+    return actions[0];
+  }
+
+  /**
+   * Returns `true` if any of this item's actions have an attack, see {@link Action#hasAttack}.
+   *
+   * @type {boolean}
+   */
+  get hasAttack() {
+    return this.actions?.some((o) => o.hasAttack) ?? false;
+  }
+
+  /**
+   * Returns `true` if any of this item's actions have a damage roll, see {@link Action#hasDamage}.
+   *
+   * @type {boolean}
+   */
+  get hasDamage() {
+    return this.actions?.some((o) => o.hasDamage) ?? false;
+  }
+
+  /** @type {boolean} */
+  get hasAction() {
+    return this.actions?.size > 0;
+  }
+
+  /** @type {boolean} */
+  get isSingleUse() {
+    return this.system.isSingleUse;
+  }
+
+  /** @type {boolean} */
+  get isCharged() {
+    return this.system.isCharged;
+  }
+
+  /**
+   * Finite charges
+   *
+   * @type {boolean}
+   */
+  get hasFiniteCharges() {
+    return this.system.hasFiniteCharges;
+  }
+
+  /**
+   * Remaining charges
+   *
+   * @type {number}
+   */
+  get charges() {
+    return this.system.charges;
+  }
+
+  /**
+   * Consumes or adds charges by default.
+   *
+   * @type {boolean}
+   */
+  get autoDeductCharges() {
+    return this.getDefaultChargeCost() !== 0;
+  }
+
+  /**
+   * Get default charge cost for all actions.
+   *
+   * @deprecated
+   * @param {object} [options] Additional options
+   * @param {object} [options.rollData] Roll data instance
+   * @returns {number} Number for default cost.
+   */
+  getDefaultChargeCost(options) {
+    return this.system.getDefaultChargeCost?.(options) || 0;
+  }
+
+  /**
+   * Default charge formula.
+   *
+   * @deprecated
+   * @returns {string} Charge formula
+   */
+  getDefaultChargeFormula() {
+    return this.system.getDefaultChargeFormula?.() || "0";
+  }
+
+  /**
+   * Maximum possible charges this item can have.
+   *
+   * @deprecated
+   * @remarks
+   * - Can return zero. Usually signifying something has reduced the potential uses below usability.
+   * - Can return infinity, signifying lack of limits.
+   * @type {number}
+   */
+  get maxCharges() {
+    return this.system.maxCharges;
+  }
+  /**
+   * Recharges item's uses, if any.
+   *
+   * @deprecated
+   * @param {object} options - Options
+   * @param {"round"|"minute"|"hour"|"day"|"week"|"combat"|"any"} [options.period="day"] Recharge period. Use "any" to ignore item's configuration.
+   * @param {boolean} [options.exact=false] - Use exact time period. Otherwise "week" for example will also recharge items with "day" period.
+   * @param {number} [options.value] - Recharge to specific value, respecting maximum and minimum bounds.
+   * @param {boolean} [options.maximize=false] - Recharge to full regardless of recharge formula.
+   * @param {boolean} [options.commit=true] - Commit update directly. If false, returns the update data instead.
+   * @param {object} [options.rollData] - Roll data instance to use for formulas.
+   * @param {object} [options.context] - Update context
+   * @returns {Promise<this|object|undefined>} - Promise for the update, update data object, or undefined (no update needed).
+   */
+  async recharge(options) {
+    return this.system.recharge?.(options);
+  }
+
+  /**
+   * @deprecated
+   * @abstract
+   * @param {boolean} [weapon=true] - Get proficiency as a weapon. Armor otherwise.
+   * @returns {boolean} - Whether or not the owner of the item is proficient.
+   * @throws {Error} - If item type does not support proficiency.
+   * @since PF1 v10
+   */
+  getProficiency(weapon = true) {
+    foundry.utils.logCompatibilityWarning(
+      "ItemPF#getProficiency() is deprecated in favor of ActionItemModel#getProficiency()",
+      {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      }
+    );
+
+    if (typeof this.system.getProficiency === "function") {
+      return this.system.getProficiency(weapon);
+    } else {
+      throw new TypeError(`Item type ${this.type} has no concept of proficiency`);
+    }
+  }
+
+  /**
+   * Is the owning actor proficiency at using this as weapon.
+   *
+   * @deprecated
+   * @abstract
+   * @type {boolean}
+   * @since PF1 v10
+   */
+  get isProficient() {
+    foundry.utils.logCompatibilityWarning(
+      "ItemPF#isProficient is deprecated in favor of ActionItemModel#isProficient",
+      {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      }
+    );
+    return this.system.isProficient ?? true;
+  }
+
+  /**
+   * An active effect associated with this item.
+   *
+   * @remarks
+   * - Most item types don't have associated effect.
+   *
+   * @abstract
+   * @type {ActiveEffect|null}
+   */
+  get effect() {
+    return null;
+  }
+
+  /**
+   * An array containing all action types from this item's actions.
+   *
+   * @see {@link config.itemActionTypes}
+   * @type {string[]}
+   */
+  get actionTypes() {
+    const actionTypes = this.actions?.map((action) => action.actionType).filter(Boolean) ?? [];
+    return [...new Set(actionTypes)];
+  }
+
+  /**
+   * Linked ammunition item if any.
+   *
+   * @type {Item|undefined}
+   */
+  get defaultAmmo() {
+    return this.actor?.items.get(this.system.ammo?.default);
+  }
+
+  /* ----- FOUNDRY API EXTENSIONS ----- */
+
+  /**
+   * Configure item before data preparation.
+   *
+   * @override
+   * @hidden
+   * @param {object} options - Data model options
+   */
+  _configure(options = {}) {
+    super._configure(options);
+
+    /**
+     * An object containing links to other items.
+     *
+     * @type {Record<string, ItemPF>}
+     */
+    this.links = Object.create(null);
+    Object.defineProperty(this.links, "charges", {
+      get: () => {
+        const sourceId = this.system.uses?.source;
+        if (!sourceId?.length) return null;
+        if (!this.actor) return null;
+
+        return this.actor.system.resources?.[sourceId]?.item;
+      },
+    });
+
+    /** @type {Collection<pf1.components.Action>} */
+    this.actions = new Collection();
+
+    /** @type {Collection<pf1.components.ItemScriptCall>} */
+    this.scriptCalls = new Collection();
+
+    /** @type {Collection<pf1.components.ItemChange>} */
+    this.changes = new Collection();
+  }
+
+  /**
+   * @override
+   * @hidden
+   * @param {object} data - Update data
+   * @param {object} context - Context
+   * @returns {Promise<Item>} - Updated item
+   */
+  async update(data, context = {}) {
+    // Avoid regular update flow for explicitly non-recursive update calls
+    if (context.recursive === false) {
+      if (this.inContainer) {
+        this.rootItem.update(this._transformContainerUpdateData(data, { recursive: true }), context);
+      } else {
+        return super.update(data, context);
+      }
+    }
+
+    data = foundry.utils.expandObject(data);
+
+    const parentItem = this.parentItem;
+    if (parentItem) {
+      // Update parent item
+      context.pf1 ??= {};
+      context.pf1.containerItem = this.id;
+      await parentItem.update(this._transformContainerUpdateData(data), context);
+      return this;
+    } else {
+      return super.update(data, context);
+    }
+  }
+
+  /**
+   * Transform given data so it becomes valid update data within parent item.
+   *
+   * This can, for example, be used to generate batched update to the real item.
+   *
+   * @example
+   * ```js
+   * _transformContainerUpdateData({ name: "new name" })
+   * // => { system: { items: { [itemID]: { name: "new name" } } } }
+   * ```
+   *
+   * @internal
+   * @param {object} data Update data
+   * @param {object} [options] - Additional options
+   * @param {boolean} [options.recursive=false] - Create data recursively, meant for the real item document.
+   * @returns {object} - Transformed update data
+   */
+  _transformContainerUpdateData(data, { recursive = false } = {}) {
+    const parentItem = this.parentItem;
+    if (parentItem) {
+      const baseUpdate = { system: { items: { [this.id]: data } } };
+      if (recursive) return parentItem._transformContainerUpdateData(baseUpdate, { recursive });
+      else return baseUpdate;
+    }
+    return data;
   }
 
   /**
@@ -686,5 +1234,218 @@ export class ItemBasePF extends foundry.documents.Item {
     }
 
     return super.getEmbeddedDocument(embeddedName, id, options);
+  }
+
+  /* ----- DEPRECATIONS ----- */
+
+  /**
+   * Determines the starting data for an ActiveEffect based off this item.
+   *
+   * @deprecated
+   */
+
+  async getRawEffectData(options) {
+    foundry.utils.logCompatibilityWarning(
+      "ItemPF#getRawEffectData() is deprecated in favor of ItemPF#getEffectData()",
+      {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      }
+    );
+    return this.getEffectData(options);
+  }
+
+  /**
+   * Duration of the buff in seconds.
+   *
+   * @internal
+   * @deprecated
+   * @param {object} [options] - Additional options
+   * @param {boolean} [options.interactive=false] - Directly triggered from user interaction
+   * @param {object} [options.rollData] - Roll data
+   * @returns {Promise<number|null>} Duration in seconds or null if if it has no duration.
+   */
+  async getDuration(options) {
+    foundry.utils.logCompatibilityWarning(
+      "ItemBuffPF#getDuration() is deprecated in favor of BuffModel#getDuration()",
+      {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      }
+    );
+
+    return this.system.getDuration(options);
+  }
+
+  /**
+   * Whether the item is tangible physical object in reality.
+   *
+   * @deprecated
+   * @type {boolean}
+   */
+  static get isPhysical() {
+    foundry.utils.logCompatibilityWarning("ItemPF.isPhysical is deprecated with no replacement", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+
+    return this.system.isPhysical;
+  }
+
+  /**
+   * Whether or not this is a physical item.
+   *
+   * This queries `system.isPhysical` for actual truth.
+   *
+   * @returns {boolean}
+   */
+  get isPhysical() {
+    return this.system.isPhysical ?? false;
+  }
+
+  /**
+   * @deprecated
+   * @type {boolean}
+   */
+  static get hasChanges() {
+    foundry.utils.logCompatibilityWarning("ItemPF.hasChanges is deprecated with no replacement", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+    return this.system.hasChanges;
+  }
+
+  /**
+   * @deprecated
+   * @type {boolean}
+   */
+  get hasChanges() {
+    foundry.utils.logCompatibilityWarning("ItemPF#hasChanges is deprecated with no replacement", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+    return this.constructor.hasChanges;
+  }
+
+  /**
+   * @deprecated
+   */
+  static get hasActions() {
+    foundry.utils.logCompatibilityWarning("ItemPF.hasActions is deprecated with no replacement", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+
+    return this.system.hasChanges;
+  }
+
+  /**
+   * {@inheritDoc ItemPF.hasActions:getter}
+   *
+   * @deprecated
+   */
+  get hasActions() {
+    foundry.utils.logCompatibilityWarning("ItemPF.hasActions is deprecated with no replacement", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+
+    return this.constructor.hasActions;
+  }
+
+  /**
+   * Should the item show unidentified data
+   *
+   * @deprecated Use {@link pf1.models.item.abstract.PhysicalItemModel.showIdentified} instead.
+   * @type {boolean}
+   */
+  get showUnidentifiedData() {
+    foundry.utils.logCompatibilityWarning(
+      "ItemPF#showUnidentifiedData is deprecated in favor of PhysicalItemModel#showIdentified",
+      {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      }
+    );
+    return this.system.showIdentified !== true;
+  }
+
+  /**
+   * @deprecated Use {@link pf1.models.item.SpellModel#slotCost} instead.
+   * @type {number}
+   */
+  get slotCost() {
+    foundry.utils.logCompatibilityWarning("ItemSpellPF#slotCost is deprecated in favor of SpellModel#slotCost", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+    return this.system.slotCost;
+  }
+
+  /**
+   * Hit Dice
+   *
+   * @deprecated
+   * @type {number}
+   */
+  get hitDice() {
+    foundry.utils.logCompatibilityWarning("ItemClassPF#hitDice is deprecated in favor of ClassMode#hitDice", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+    return this.system.hitDice;
+  }
+
+  /**
+   * Mythic Tier
+   *
+   * @deprecated
+   * @type {number}
+   */
+  get mythicTier() {
+    foundry.utils.logCompatibilityWarning("ItemClassPF#mythicTier is deprecated in favor of ClassMode#mythicTier", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+    return this.system.mythicTier;
+  }
+
+  /**
+   * Does the equipment subtype use slots.
+   *
+   * @deprecated
+   * @type {boolean}
+   */
+  get hasSlots() {
+    foundry.utils.logCompatibilityWarning(
+      "ItemEquipmentPF#hasSlots is deprecated in favor of EquipmentModel#hasSlots",
+      {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      }
+    );
+    return this.system.hasSlots ?? false;
+  }
+
+  /**
+   * Retrieve armor proficiency type required by this item.
+   *
+   * @deprecated
+   * @remarks
+   * - Null if no relevant proficiency found. Possibly an error.
+   *
+   * @type {keyof typeof pf1.config.armorProficiencies | null}
+   * @throws {Error} - If used on item that is not an armor or a shield.
+   * @since PF1 v10
+   */
+  get baseArmorProficiency() {
+    foundry.utils.logCompatibilityWarning(
+      "ItemEquipmentPF#baseArmorProficiency is deprecated in favor of EquipmentModel#baseArmorProficiency",
+      {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      }
+    );
+    return this.system.baseArmorProficiency ?? true;
   }
 }

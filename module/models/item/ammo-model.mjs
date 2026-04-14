@@ -79,4 +79,11 @@ export class AmmoModel extends PhysicalItemModel {
   get effectiveCL() {
     return this.cl ?? this.enh * 3;
   }
+
+  /** @inheritDoc */
+  getLabels(labels, options) {
+    super.getLabels(labels, options);
+
+    labels.subType = pf1.config.ammoTypes[this.subType];
+  }
 }

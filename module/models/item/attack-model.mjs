@@ -260,4 +260,42 @@ export class AttackModel extends ActionItemModel {
       canFinesse,
     };
   }
+
+  /** @inheritDoc */
+  getLabels(labels, options) {
+    super.getLabels(labels, options);
+
+    labels.subType = pf1.config.attackTypes[this.subType];
+
+    if (this.subType === "weapon") {
+      // Type and subtype labels
+      const wcat = this.weapon?.category || "simple";
+      const wtype = this.weapon?.type || "light";
+
+      labels.weapon ??= {};
+      const cat = pf1.config.weaponTypes[wcat];
+      labels.weapon.category = cat?._label;
+      labels.weapon.type = cat?.[wtype];
+
+      labels.properties = Object.entries(this.properties ?? {})
+        .filter(([_, enabled]) => enabled)
+        .map(([id]) => pf1.config.weaponProperties[id] || id);
+    }
+
+    // Add weapon groups
+    if (this.weaponGroups.base?.size) {
+      const groups = this.weaponGroups.names;
+      labels.weaponGroups = pf1.utils.i18n.join(groups);
+    }
+
+    // Add weapon properties as specials
+    if (this.properties) {
+      const specials = [];
+      for (const [key, enabled] of Object.entries(this.properties)) {
+        if (enabled) specials.push(pf1.config.weaponProperties[key] || key);
+      }
+
+      labels.weaponSpecials = pf1.utils.i18n.join(specials);
+    }
+  }
 }
