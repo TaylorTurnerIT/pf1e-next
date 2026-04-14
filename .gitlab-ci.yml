@@ -1,5 +1,5 @@
-# Node v22 is current LTS (bleeding edge is used instead otherwise)
-image: node:22-alpine
+# Node v24 is current LTS (bleeding edge is used instead otherwise)
+image: node:24-alpine
 
 variables:
   # Name of the package; the build directory will be renamed to this, so the name should be free
@@ -92,6 +92,7 @@ pages:
   before_script:
     - *npm-ci
   script:
+    - npx typedoc --version
     - npm run build:docs
     - mv public moved-public
     - mv docs/api public
