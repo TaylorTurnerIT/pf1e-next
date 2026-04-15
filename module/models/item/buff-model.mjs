@@ -361,11 +361,10 @@ export class BuffModel extends ActionItemModel {
 
     let rollData = options.rollData;
 
-    const itemData = this.system;
-    labels.subType = pf1.config.buffTypes[itemData.subType];
+    labels.subType = pf1.config.buffTypes[this.subType];
 
-    if (this.system.duration) {
-      const duration = this.system.duration;
+    if (this.duration) {
+      const { duration } = this;
       const unit = pf1.config.effectDurations[duration.units];
       if (duration.units === "turn") {
         labels.duration = game.i18n.format("PF1.Time.Format", { value: 1, unit });

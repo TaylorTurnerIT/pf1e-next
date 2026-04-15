@@ -2817,7 +2817,7 @@ export class BaseCharacterModel extends BaseActorModel {
       },
     };
 
-    if (this.system.config?.noManeuvers) {
+    if (this.config?.noManeuvers) {
       delete templateData.cmd;
     }
 

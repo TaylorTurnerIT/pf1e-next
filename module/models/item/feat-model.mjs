@@ -212,17 +212,17 @@ export class FeatModel extends ActionItemModel {
     super.getLabels(labels, options);
 
     /** @type {{subType: FeatType, abilityType: AbilityType}} */
-    const { subType, abilityType } = this.system;
+    const { subType, abilityType } = this;
 
     labels.subType = pf1.config.featTypes[subType];
     labels.featType = pf1.config.featTypes[subType];
 
-    labels.abilityType = pf1.config.abilityTypes[this.system.abilityType]?.short;
+    labels.abilityType = pf1.config.abilityTypes[this.abilityType]?.short;
     if (this.subType === "trait") {
-      labels.traitType = pf1.config.traitTypes[this.system.traitType];
+      labels.traitType = pf1.config.traitTypes[this.traitType];
     } else if (this.subType === "racial") {
-      labels.raceType = pf1.config.raceTypes[this.system.traitType];
-      labels.traitCategory = pf1.config.racialTraitCategories[this.system.traitCategory];
+      labels.raceType = pf1.config.raceTypes[this.traitType];
+      labels.traitCategory = pf1.config.racialTraitCategories[this.traitCategory];
     }
 
     // Ability type
@@ -235,13 +235,13 @@ export class FeatModel extends ActionItemModel {
 
     // Subtype specific data
     if (subType === "template") {
-      labels.acquired = this.system.acquired ? game.i18n.localize("PF1.Yes") : game.i18n.localize("PF1.No");
-      labels.inherited = this.system.inherited ? game.i18n.localize("PF1.Yes") : game.i18n.localize("PF1.No");
-      labels.simpleTemplate = this.system.simple ? game.i18n.localize("PF1.Yes") : game.i18n.localize("PF1.No");
-      labels.usableWithSummons = this.system.summons ? game.i18n.localize("PF1.Yes") : game.i18n.localize("PF1.No");
+      labels.acquired = this.acquired ? game.i18n.localize("PF1.Yes") : game.i18n.localize("PF1.No");
+      labels.inherited = this.inherited ? game.i18n.localize("PF1.Yes") : game.i18n.localize("PF1.No");
+      labels.simpleTemplate = this.simple ? game.i18n.localize("PF1.Yes") : game.i18n.localize("PF1.No");
+      labels.usableWithSummons = this.summons ? game.i18n.localize("PF1.Yes") : game.i18n.localize("PF1.No");
     }
 
-    if (this.system.abilityType === "sp") {
+    if (this.abilityType === "sp") {
       // TODO: Need actual ability to specify this
       labels.sr = game.i18n.localize("PF1.Yes");
     }
