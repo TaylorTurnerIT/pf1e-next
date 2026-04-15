@@ -1811,6 +1811,7 @@ export class ActorPF extends ActorBasePF {
   /**
    * Get total currency in category.
    *
+   * @todo - Move implementation details to datamodels
    * @param {"currency"|"altCurrency"} [category="currency"] - Currency category.
    * @param {object} [options] - Additional options
    * @param {boolean} [options.inLowestDenomination=true] - Return result in lowest denomination (default copper). If false, returns standard currency (default gold) instead.

@@ -2863,8 +2863,8 @@ export class BaseCharacterModel extends BaseActorModel {
    */
   getTotalCurrency({ inLowestDenomination = true } = {}) {
     const total =
-      this.getCurrency("currency", { inLowestDenomination: true }) +
-      this.getCurrency("altCurrency", { inLowestDenomination: true });
+      this.parent.getCurrency("currency", { inLowestDenomination: true }) +
+      this.parent.getCurrency("altCurrency", { inLowestDenomination: true });
 
     return inLowestDenomination ? total : total / pf1.config.currency.standardRate;
   }

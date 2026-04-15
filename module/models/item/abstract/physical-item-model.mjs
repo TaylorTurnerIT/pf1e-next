@@ -879,10 +879,5 @@ export class PhysicalItemModel extends ActionItemModel {
     labels.identified = "";
     if (this.identified === true) labels.identified = checkYes;
     else labels.identified = checkNo;
-
-    // Remove activation with no actions
-    if (this.actions.size === 0) {
-      delete labels.activation;
-    }
   }
 }

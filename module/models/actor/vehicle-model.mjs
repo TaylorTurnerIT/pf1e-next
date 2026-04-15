@@ -416,9 +416,9 @@ export class VehicleModel extends BaseActorModel {
       case "system.attributes.ac.stopped.total": {
         const sizeMod = pf1.config.sizeMods[this.traits.size.base];
 
-        const parts = path.split(".");
-        const key = parts.at(-2);
-        const value = foundry.utils.getProperty(path.slice(0, -6));
+        const parts = path.split(".").slice(1, -1); // Remove system prefix and .total postfix
+        const key = parts.at(-1);
+        const value = foundry.utils.getProperty(this, parts.join("."));
 
         sources.push(
           new pf1.components.SourceInfo(10, null, { name: game.i18n.localize("PF1.ModifierType.base") }),
@@ -659,7 +659,7 @@ export class VehicleModel extends BaseActorModel {
    * @inheritDoc
    */
   getTotalCurrency({ inLowestDenomination = true } = {}) {
-    const total = this.getCurrency("currency", { inLowestDenomination: true });
+    const total = this.parent.getCurrency("currency", { inLowestDenomination: true });
     return inLowestDenomination ? total : total / pf1.config.currency.standardRate;
   }
 

@@ -625,6 +625,9 @@ export class ActorBasePF extends foundry.documents.Actor {
     const validItems = this.items.filter((i) => i.isactive);
 
     const addMaxDex = () => {
+      // TODO: Move this to base character model
+      if (!["character", "npc"].includes(this.type)) return;
+
       let encMaxDex = null;
       switch (this.system.attributes.encumbrance.level) {
         case pf1.config.encumbranceLevels.medium:
@@ -697,8 +700,10 @@ export class ActorBasePF extends foundry.documents.Actor {
           // TODO: Shift this to change system
           const type = path.split(".").at(-2);
           const key = this.system.attributes.ac[type].ability;
-          const mod = this.system.attributes.ac[type].abilityMod;
-          sources.push(new pf1.components.SourceInfo(mod, null, { name: pf1.config.abilities[key], builtIn: true }));
+          if (key) {
+            const mod = this.system.attributes.ac[type].abilityMod;
+            sources.push(new pf1.components.SourceInfo(mod, null, { name: pf1.config.abilities[key], builtIn: true }));
+          }
         }
 
         addMaxDex();
@@ -712,8 +717,10 @@ export class ActorBasePF extends foundry.documents.Actor {
       }
       case "system.attributes.cmd.total": {
         const key = this.system.attributes.cmd.dexAbility;
-        const mod = this.system.attributes.cmd.abilityMod;
-        sources.push(new pf1.components.SourceInfo(mod, null, { name: pf1.config.abilities[key], builtIn: true }));
+        if (key) {
+          const mod = this.system.attributes.cmd.abilityMod;
+          sources.push(new pf1.components.SourceInfo(mod, null, { name: pf1.config.abilities[key], builtIn: true }));
+        }
         break;
       }
       case "system.attributes.cmd.flatFootedTotal": {
