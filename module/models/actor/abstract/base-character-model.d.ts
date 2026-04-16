@@ -1,5 +1,5 @@
-import { SkillModel } from "./components/skill-model.mjs";
-import { SpellbookModel } from "./components/spellbook-model.mjs";
+import { SkillModel } from "../components/skill-model.mjs";
+import { SpellbookModel } from "../components/spellbook-model.mjs";
 
 export {};
 

@@ -1,6 +1,6 @@
 import { BaseActorModel } from "./base-actor-model.mjs";
-import { SpellbookModel } from "./components/spellbook-model.mjs";
-import { SkillModel } from "./components/skill-model.mjs";
+import { SpellbookModel } from "../components/spellbook-model.mjs";
+import { SkillModel } from "../components/skill-model.mjs";
 import { Spellbook } from "@actor/utils/spellbook.mjs";
 import { getHighestChanges } from "@actor/utils/apply-changes.mjs";
 import { RollPF } from "@dice/roll.mjs";
@@ -8,6 +8,7 @@ import { RollPF } from "@dice/roll.mjs";
 /**
  * Base data model for character-type actors (Character & NPC)
  *
+ * @abstract
  * @hideconstructor
  */
 export class BaseCharacterModel extends BaseActorModel {

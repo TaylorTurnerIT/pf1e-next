@@ -1,4 +1,4 @@
-import { BaseActorModel } from "./base-actor-model.mjs";
+import { BaseActorModel } from "./abstract/base-actor-model.mjs";
 
 /**
  * Trap actor data model

@@ -5,6 +5,7 @@ import { CompactingMixin } from "@models/mixins/compacting-mixin.mjs";
  *
  * Shared by all other actors
  *
+ * @abstract
  * @hideconstructor
  */
 export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataModel) {

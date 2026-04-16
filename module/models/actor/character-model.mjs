@@ -1,4 +1,4 @@
-import { BaseCharacterModel } from "./base-character-model.mjs";
+import { BaseCharacterModel } from "./abstract/base-character-model.mjs";
 import { RollPF } from "@dice/roll.mjs";
 
 /**
