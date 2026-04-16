@@ -5,46 +5,34 @@
  */
 class HighlightManager {
   name;
-  origin;
   borderColor;
   fillColor;
-  _squares = [];
+  _points = [];
   _id = foundry.utils.randomID();
 
   /** @type {GridLayer} */
   grid;
-  gridSize;
 
   /**
-   * @param {Point} origin
-   * @param {number} fillColor
-   * @param {number} borderColor
-   * @param {string} name
+   * @param {number} fillColor - Highlight fill color.
+   * @param {number} borderColor - Highlight border color.
+   * @param {string} name - Highlight layer name.
    */
-  constructor(origin, fillColor = 0x00ff00, borderColor = 0x000000, name) {
-    this.origin = origin;
+  constructor(fillColor = 0x00ff00, borderColor = 0x000000, name) {
     this.borderColor = borderColor;
     this.fillColor = fillColor;
-
     this.name = name;
 
     /** @type {GridLayer} */
     this.grid = canvas.interface.grid;
     this.layer = this.grid.addHighlightLayer(this.name);
-
-    this.gridSize = canvas.grid.size;
   }
 
   /**
-   * @param {number} x
-   * @param {number} y
+   * @param {Point} point - Top-left pixel point for one grid cell.
    */
-  addSquare(x, y) {
-    this._squares.push({ x, y });
-  }
-
   add(point) {
-    this._squares.push(point);
+    this._points.push(point);
   }
 
   clear() {
@@ -54,21 +42,21 @@ class HighlightManager {
   async render() {
     this.clear();
 
-    const gridSize = this.gridSize;
-
     const sceneRect = canvas.dimensions.sceneRect;
 
-    // Highlight squares
     const hlname = this.layer.name;
     const ig = this.grid;
-    for (const s of this._squares) {
-      const x = Math.floor(this.origin.x - s.x) * gridSize;
-      const y = Math.floor(this.origin.y - s.y) * gridSize;
-
+    for (const p of this._points) {
+      const { x, y } = p;
       // Ignore points outside playable area
       if (!sceneRect.contains(x, y)) continue;
 
-      ig.highlightPosition(hlname, { x, y, border: this.borderColor, color: this.fillColor });
+      ig.highlightPosition(hlname, {
+        x,
+        y,
+        border: this.borderColor,
+        color: this.fillColor,
+      });
     }
   }
 }
@@ -302,15 +290,50 @@ class GridlessHighlight extends RangeHighlight {
   }
 }
 
+class GridHighlight extends RangeHighlight {
+  /** @type {{cells:Array<{x:number,y:number}>,height?:number,width?:number}} */
+  _token;
+
+  /** @type {AttackReachHighlight|undefined} */
+  _currentHighlight;
+
+  /** @override */
+  get isValid() {
+    if (!(this._range.normal > 0)) return false;
+    return !!this._currentHighlight;
+  }
+
+  clear() {
+    if (!this._currentHighlight) return;
+
+    this._currentHighlight.normal.clear();
+    for (const h of this._currentHighlight.extra) {
+      h.clear();
+    }
+    this._currentHighlight = undefined;
+  }
+
+  async render() {
+    if (!this._currentHighlight) return;
+
+    const ps = [];
+
+    ps.push(this._currentHighlight.normal.render());
+
+    for (const h of this._currentHighlight.extra) {
+      ps.push(h.render());
+    }
+
+    return Promise.all(ps);
+  }
+}
+
 /**
  * Highlight handler for square grid
  */
-class SquareGridHighlight extends RangeHighlight {
+class SquareGridHighlight extends GridHighlight {
   /** @type {foundry.grid.SquareGrid} */
   gridAlt;
-
-  /** @type {{squares:Array<{x:number,y:number}>,height:number,width:number}} */
-  #token;
 
   constructor(...opts) {
     super(...opts);
@@ -323,19 +346,24 @@ class SquareGridHighlight extends RangeHighlight {
     });
   }
 
+  _determineTokenCells() {
+    const token = this.token;
+    const gridSize = this.grid.size;
+
+    const tokenWidth = Math.floor(token.w / gridSize),
+      tokenHeight = Math.floor(token.h / gridSize);
+
+    this._token = {
+      width: tokenWidth,
+      height: tokenHeight,
+      cells: this.token.getOccupiedCells().map((c) => ({ x: c.j, y: c.i })),
+    };
+  }
+
   dispose() {
     super.dispose();
 
     this.gridAlt = undefined;
-  }
-
-  /** @type {AttackReachHighlight|undefined} */
-  #currentHighlight;
-
-  /** @override */
-  get isValid() {
-    if (!(this._range.normal > 0)) return false;
-    return !!this.#currentHighlight;
   }
 
   async calculate(rollData) {
@@ -357,7 +385,7 @@ class SquareGridHighlight extends RangeHighlight {
     if (!this.constructor.SUPPORTED_RANGE_TYPES.has(rangeKey)) return;
     const isFeet = rangeKey === "ft";
 
-    this._determineTokenSquares();
+    this._determineTokenCells();
 
     // Determine minimum range
     const minRange = this._range.min;
@@ -395,12 +423,15 @@ class SquareGridHighlight extends RangeHighlight {
     const color = pf1.config.attackReach.colors[0];
 
     const result = {
-      normal: new HighlightManager(origin, color.fill, color.border, this.name + ".base"),
+      normal: new HighlightManager(color.fill, color.border, this.name + ".base"),
       extra: [],
     };
 
-    for (const s of squares.normal) {
-      result.normal.addSquare(s[0], s[1]);
+    for (const [x, y] of squares.normal) {
+      result.normal.add({
+        x: Math.floor(origin.x - x) * gridSize,
+        y: Math.floor(origin.y - y) * gridSize,
+      });
     }
 
     const colors = pf1.config.attackReach.colors;
@@ -411,51 +442,17 @@ class SquareGridHighlight extends RangeHighlight {
 
       const color = colors[(a + 1) % colors.length];
 
-      const hl = new HighlightManager(origin, color.fill, color.border, this.name + `.${a}`);
+      const hl = new HighlightManager(color.fill, color.border, this.name + `.${a}`);
       for (const [x, y] of squaresExtra) {
-        hl.addSquare(x, y);
+        hl.add({
+          x: Math.floor(origin.x - x) * gridSize,
+          y: Math.floor(origin.y - y) * gridSize,
+        });
       }
       result.extra.push(hl);
     }
 
-    this.#currentHighlight = result;
-  }
-
-  _determineTokenSquares() {
-    const token = this.token;
-    const gridSize = this.grid.size;
-
-    // Determine token squares
-    /** @type {Array<{x:number,y:number}>} */
-    const tokenSquares = [];
-    const tokenWidth = Math.floor(token.w / gridSize),
-      tokenHeight = Math.floor(token.h / gridSize);
-
-    // Add square center
-    const addSquare = (x, y) => {
-      // Add cell centers
-      x = Math.floor((token.x + gridSize * 0.5) / gridSize + x);
-      y = Math.floor((token.y + gridSize * 0.5) / gridSize + y);
-      tokenSquares.push({ x, y });
-    };
-
-    // Top and bottom edges
-    for (let x = 0; x < tokenWidth; x++) {
-      addSquare(x, 0);
-      if (tokenHeight > 1) addSquare(x, tokenHeight - 1);
-    }
-
-    // Add left and right edges, ignoring corners
-    for (let y = 1; y < tokenHeight - 1; y++) {
-      addSquare(0, y);
-      if (tokenWidth > 1) addSquare(tokenWidth - 1, y);
-    }
-
-    this.#token = {
-      width: tokenWidth,
-      height: tokenHeight,
-      squares: tokenSquares,
-    };
+    this._currentHighlight = result;
   }
 
   /**
@@ -473,6 +470,8 @@ class SquareGridHighlight extends RangeHighlight {
     const token = this.token;
     const grid = this.grid;
     if (grid.type !== CONST.GRID_TYPES.SQUARE) return result;
+
+    const occupied = new Set(this._token.cells.map((c) => `${c.x}:${c.y}`));
 
     range = pf1.utils.convertDistance(range)[0];
     if (typeof minRange === "number") minRange = pf1.utils.convertDistance(minRange)[0];
@@ -494,19 +493,17 @@ class SquareGridHighlight extends RangeHighlight {
     // Gather potential squares
     const squareRange = Math.ceil(range / gridDist);
     const tl0start = tokenX - squareRange,
-      tl0end = tokenX + this.#token.width + squareRange,
+      tl0end = tokenX + this._token.width + squareRange,
       tl1start = tokenY - squareRange,
-      tl1end = tokenY + this.#token.height + squareRange;
+      tl1end = tokenY + this._token.height + squareRange;
 
     for (let ox = tl0start; ox < tl0end; ox++) {
       for (let oy = tl1start; oy < tl1end; oy++) {
-        if (this.#shouldAddReachSquare(ox, oy, range, minRange, useReachRule)) {
-          const rx = ox - tokenX;
-          const ry = oy - tokenY;
-          if (token.shape.contains(rx * gridSize, ry * gridSize)) continue;
+        if (occupied.has(`${ox}:${oy}`)) continue;
 
-          result.push([rx, ry]);
-        }
+        if (!this.#shouldAddReachSquare(ox, oy, range, minRange, useReachRule)) continue;
+
+        result.push([ox - tokenX, oy - tokenY]);
       }
     }
 
@@ -520,7 +517,7 @@ class SquareGridHighlight extends RangeHighlight {
     let nearest,
       closest = Infinity;
 
-    for (const s of this.#token.squares) {
+    for (const s of this._token.cells) {
       const dist = Math.hypot(s.x - x, s.y - y);
       if (dist < closest) {
         nearest = s;
@@ -544,7 +541,10 @@ class SquareGridHighlight extends RangeHighlight {
     const closestTokenSquare = this.getClosestSquare(x, y);
 
     const gridSize = canvas.grid.size;
-    const p0 = { x: closestTokenSquare.x * gridSize, y: closestTokenSquare.y * gridSize };
+    const p0 = {
+      x: closestTokenSquare.x * gridSize,
+      y: closestTokenSquare.y * gridSize,
+    };
     const p1 = { x: x * gridSize, y: y * gridSize };
 
     // Special rule for 10-ft. reach
@@ -558,29 +558,126 @@ class SquareGridHighlight extends RangeHighlight {
     // BUG: This will fail if user is using non 1/2/1 diagonals
     return dist <= range && dist > minRange;
   }
+}
 
-  clear() {
-    if (this.#currentHighlight) {
-      this.#currentHighlight.normal.clear();
-      for (const h of this.#currentHighlight.extra) {
-        h.clear();
-      }
-      this.#currentHighlight = undefined;
-    }
+/**
+ * Highlight handler for hex grids
+ */
+class HexGridHighlight extends GridHighlight {
+  _determineTokenCells() {
+    const cells = this.token.getOccupiedCells({ center: true }).map((cell) => ({ x: cell.x, y: cell.y }));
+    this._token = { cells };
   }
 
-  async render() {
-    if (!this.#currentHighlight) return;
+  async calculate(rollData) {
+    await super.calculate(rollData);
 
-    const ps = [];
+    const rangeKey = this._range.units;
+    if (!this.constructor.SUPPORTED_RANGE_TYPES.has(rangeKey)) return;
+    const isFeet = rangeKey === "ft";
 
-    ps.push(this.#currentHighlight.normal.render());
+    this._determineTokenCells();
+    if (!this._token?.cells?.length) return;
 
-    for (const h of this.#currentHighlight.extra) {
-      ps.push(h.render());
+    const minRange = this._range.min;
+    const r = this._range.normal;
+
+    const hexes = {
+      normal: [],
+      extra: [],
+    };
+
+    hexes.normal = this.#getReachHexes(r, minRange);
+
+    if (isFeet) {
+      const ftDistance = pf1.utils.convertDistance(r)[0];
+      const maxHexRange = Math.min(
+        this.userLimit,
+        Math.max(
+          canvas.dimensions.width / canvas.dimensions.distancePixels,
+          canvas.dimensions.height / canvas.dimensions.distancePixels
+        ) + ftDistance
+      );
+      const rangeIncrements = this._range.maxIncrements;
+      for (let a = 1; a < rangeIncrements; a++) {
+        if ((a + 1) * ftDistance > maxHexRange) continue;
+
+        const range = (a + 1) * r;
+        const minRange = a * r;
+        hexes.extra.push(this.#getReachHexes(range, minRange));
+      }
     }
 
-    return Promise.all(ps);
+    const color = pf1.config.attackReach.colors[0];
+    const result = {
+      normal: new HighlightManager(color.fill, color.border, this.name + ".base"),
+      extra: [],
+    };
+
+    for (const p of hexes.normal) {
+      result.normal.add(p);
+    }
+
+    const colors = pf1.config.attackReach.colors;
+    for (let a = 0; a < hexes.extra.length; a++) {
+      const hexesExtra = hexes.extra[a];
+      const color = colors[(a + 1) % colors.length];
+      const hl = new HighlightManager(color.fill, color.border, this.name + `.${a}`);
+      for (const p of hexesExtra) {
+        hl.add(p);
+      }
+      result.extra.push(hl);
+    }
+
+    this._currentHighlight = result;
+  }
+
+  /**
+   * @param {number} range - Maximum range in scene distance units.
+   * @param {number} [minRange] - Minimum range in scene distance units.
+   * @returns {Point[]} Top-left points for hexes in range.
+   */
+  #getReachHexes(range, minRange = 0) {
+    const result = [];
+
+    const grid = this.grid;
+    if (!grid.isHexagonal) return result;
+
+    range = pf1.utils.convertDistance(range)[0];
+    if (typeof minRange === "number") minRange = pf1.utils.convertDistance(minRange)[0];
+
+    const tokenPoints = this._token.cells;
+    const tokenPointSet = new Set(tokenPoints.map((p) => `${p.x}:${p.y}`));
+
+    const radius = Math.ceil(range / grid.distance);
+
+    const tokenBounds = this.token.bounds.clone();
+    tokenBounds.pad(radius * grid.size);
+
+    const [i0, j0, i1, j1] = grid.getOffsetRange(tokenBounds);
+    for (let i = i0; i < i1; i++) {
+      for (let j = j0; j < j1; j++) {
+        const offset = { i, j };
+        const center = grid.getCenterPoint(offset);
+        const centerKey = `${center.x}:${center.y}`;
+
+        // Ignore hexes occupied by the origin token.
+        if (tokenPointSet.has(centerKey)) continue;
+
+        let dist = Infinity;
+        for (const source of tokenPoints) {
+          const d = grid.measurePath([source, center]).distance;
+          if (d < dist) dist = d;
+          if (dist <= minRange) break;
+        }
+
+        if (dist <= range && dist > minRange) {
+          result.push(grid.getTopLeftPoint(offset));
+        }
+      }
+    }
+
+    return result;
   }
 }
 
@@ -653,7 +750,20 @@ export function showAttackReach(token, action) {
  * @returns {RangeHighlight}
  */
 export function getHighlightClass(token) {
-  return token.scene.grid.type === CONST.GRID_TYPES.SQUARE ? SquareGridHighlight : GridlessHighlight;
+  const gridType = token.scene.grid.type;
+  switch (gridType) {
+    case CONST.GRID_TYPES.SQUARE:
+      return SquareGridHighlight;
+
+    case CONST.GRID_TYPES.HEXEVENQ:
+    case CONST.GRID_TYPES.HEXEVENR:
+    case CONST.GRID_TYPES.HEXODDQ:
+    case CONST.GRID_TYPES.HEXODDR:
+      return HexGridHighlight;
+
+    default:
+      return GridlessHighlight;
+  }
 }
 
 /**
@@ -724,7 +834,13 @@ const _onPointerEnter = (event) => {
   if (!action && max === undefined && base === undefined)
     return void console.debug("PF1 | Range information missing for range highlight.");
 
-  pf1.canvas.attackReach.render(token, action, { min, max, base, units, increments });
+  pf1.canvas.attackReach.render(token, action, {
+    min,
+    max,
+    base,
+    units,
+    increments,
+  });
 };
 
 /**

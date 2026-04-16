@@ -1,0 +1,5 @@
+{
+  "issue": "3734",
+  "type": "Changelog",
+  "message": "Range highlight now supports hex grids"
+}
