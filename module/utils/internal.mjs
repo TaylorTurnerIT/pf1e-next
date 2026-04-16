@@ -181,6 +181,7 @@ export function getBuffTargets(type, { actor, item } = {}) {
         concn: "PF1.Concentration.Label",
         "cl.book": "PF1.CasterLevel.Label",
         "cl.school": "PF1.CasterLevel.Abbr",
+        asf: "PF1.ASF.Label",
       }[fullKey]
     );
 

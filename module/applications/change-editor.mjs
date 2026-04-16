@@ -138,7 +138,7 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
       isAdd: change.operator === "add",
       isSet: change.operator === "set",
       isValid: !!target,
-      isCustom: ["skill", "cl", "sl", "concn"].includes(change.target?.split(".")?.[0]),
+      isCustom: ["skill", "cl", "sl", "concn", "asf"].includes(change.target?.split(".")?.[0]),
       isValidOp: ["add", "set"].includes(change.operator),
       isSimple: change.isSimple,
       isDeferred: change.isDeferred,

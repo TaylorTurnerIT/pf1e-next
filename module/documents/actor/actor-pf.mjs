@@ -15,9 +15,7 @@ export class ActorPF extends ActorBasePF {
    * @type {number}
    */
   get spellFailure() {
-    return this.itemTypes.equipment
-      .filter((o) => o.system.equipped === true)
-      .reduce((cur, o) => cur + (o.system.spellFailure || 0), 0);
+    return this.system.asf.base;
   }
 
   /**
@@ -31,7 +29,7 @@ export class ActorPF extends ActorBasePF {
     // Add caster level and concentration to targets
     for (const [bookId, bookData] of Object.entries(this._source.system.spells ?? {})) {
       if (bookData.inUse) {
-        spellTargets.push(`cl.book.${bookId}`, `concn.${bookId}`);
+        spellTargets.push(`cl.book.${bookId}`, `concn.${bookId}`, `asf.${bookId}`);
       }
     }
     return spellTargets;
@@ -506,7 +504,7 @@ export class ActorPF extends ActorBasePF {
         mode: casting.type,
         casterType: casting.progression,
         ability: casting.ability,
-        arcaneSpellFailure: casting.spells === "arcane",
+        asf: casting.spells === "arcane",
         hasCantrips: casting.cantrips,
         domainSlotValue: casting.domain,
         "cl.formula": casting.offset ? `${casting.offset}` : "",

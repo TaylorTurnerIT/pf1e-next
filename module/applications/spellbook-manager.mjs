@@ -225,7 +225,7 @@ export class SpellbookManager extends HandlebarsApplicationMixin(DocumentSheetV2
       spellbookConfig.autoSlots = false;
       spellbookConfig.abilityScoreBonusSlots = false;
       spellbookConfig.limitedCantrips = true;
-      spellbookConfig.arcaneSpellFailure = false;
+      spellbookConfig.asf = false;
       spellbookConfig.kind = "arcane";
       spellbookConfig.ability = "cha";
       spellbookConfig.casterType = "high";

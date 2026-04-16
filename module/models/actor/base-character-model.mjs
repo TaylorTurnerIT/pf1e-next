@@ -2033,6 +2033,14 @@ export class BaseCharacterModel extends BaseActorModel {
             type: "enh",
           },
           { parent: item }
+        ),
+        new pf1.components.ItemChange(
+          {
+            formula: item.system.spellFailure || 0,
+            target: "asf",
+            type: "untyped",
+          },
+          { parent: item }
         )
       );
     }

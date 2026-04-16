@@ -1210,6 +1210,13 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     const { id, detail } = re?.groups ?? {};
 
     switch (id) {
+      case "asf":
+        paths.push({ path: "@asf.base", value: lazy.rollData.asf.base, unit: "%" });
+        sources.push({
+          sources: actor.getSourceDetails("system.asf.base"),
+          untyped: true,
+        });
+        break;
       case "alignment": {
         /** @type {Alignment} alignment */
         const alignment = lazy.rollData.alignment;
@@ -1630,21 +1637,6 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
             untyped: true,
           }
         );
-        break;
-      }
-      case "asf": {
-        // TODO: Make ASF proper change target
-        const asfSources = [];
-        const equipment = this.actor.itemTypes.equipment.filter((item) => item.isActive);
-
-        for (const item of equipment) {
-          const itemASF = item.system.spellFailure || 0;
-          if (itemASF > 0) asfSources.push({ name: item.name, value: `${itemASF}%` });
-        }
-
-        if (asfSources.length > 0) {
-          sources.push({ sources: asfSources, untyped: true });
-        }
         break;
       }
       case "implants": {
@@ -2198,6 +2190,25 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
             );
             break;
           }
+          case "asf":
+            paths.push(
+              {
+                path: "@asf.base",
+                value: actor.spellFailure,
+                unit: "%",
+              },
+              {
+                path: `@spells.${bookId}.asf.total`,
+                value: spellbook.asf.total,
+                unit: "%",
+              }
+            );
+            sources.push({
+              sources: actor.getSourceDetails(`system.spells.${bookId}.asf.total`),
+              untyped: true,
+            });
+            notes = await getNotes(`spell.asf.${bookId}`);
+            break;
           case "level":
             paths.push({
               path: `@spells.${bookId}.cl.total`,

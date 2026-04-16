@@ -89,12 +89,12 @@
   </div>
   {{/with}}
 
-  {{#with asf}}
+  {{#if asf}}
   <div class="info-box asf" data-tooltip-extended="asf">
     <h5>{{localize "PF1.ASF.Abbr"}}</h5>
-    <span class="value">{{total}}%</span>
+    <span class="value">{{asf}}%</span>
   </div>
-  {{/with}}
+  {{/if}}
 </div>
 
 {{!-- Traits --}}

@@ -1418,15 +1418,15 @@ export class ActionUse {
     // Add spell info
     if (this.item.type === "spell" && actor) {
       // Spell failure
-      if (actor.spellFailure > 0 && this.item.system.components.somatic) {
+      if (this.item.system.components.somatic) {
         /** @type {pf1.models.actor.components.SpellbookModel} */
         const spellbook = this.item.system.spellbook;
-        if (spellbook && spellbook.arcaneSpellFailure) {
+        if (spellbook?.asf?.enabled && spellbook?.asf?.total > 0) {
           const roll = await RollPF.safeRoll("1d100");
           templateData.spellFailureRate = actor.spellFailure;
           templateData.spellFailure = roll.total;
           templateData.spellFailureRoll = roll;
-          templateData.spellFailureSuccess = roll.total > actor.spellFailure;
+          templateData.spellFailureSuccess = roll.total > spellbook.asf.total;
         }
       }
       // Caster Level Check

@@ -597,6 +597,12 @@ export function getChangeFlat(actor, target, modifierType, value) {
       }
       break;
     }
+    case "asf":
+      result.push(`system.asf.base`);
+      for (const book in actor.system.spells) {
+        result.push(`system.spells.${book}.asf.total`);
+      }
+      break;
     case "cl": {
       const books = actor.system.spells;
       const bookIds = Object.keys(actor.system._source.spells ?? {});
@@ -676,6 +682,13 @@ export function getChangeFlat(actor, target, modifierType, value) {
       // Format: concn.ID
       const bookId = parts[0];
       if (bookId) result.push(`system.spells.${bookId}.concentration.total`);
+      break;
+    }
+    case "asf": {
+      // Per book arcane spell failure target
+      // Format: asf.ID
+      const bookId = parts[0];
+      if (bookId) result.push(`system.spells.${bookId}.asf.total`);
       break;
     }
     case "skill": {

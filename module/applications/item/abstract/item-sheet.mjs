@@ -432,7 +432,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
 
     // Prepare stuff for changes
     if (item.changes?.size) {
-      const customTargets = new Set(["skill", "cl", "sl", "concn"]);
+      const customTargets = new Set(["skill", "cl", "sl", "concn", "asf"]);
 
       const buffTargets = pf1.utils.internal.getBuffTargets("buffs", { actor, item });
       let showPriority = false;

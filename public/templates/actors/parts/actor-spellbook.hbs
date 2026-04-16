@@ -13,11 +13,10 @@
     </div>
 
     {{! ASF }}
-    {{#if @root.asf}}
-    {{! TODO: Make sure this book suffers from ASF }}
-    <div class="info-box asf" data-tooltip-extended="asf">
+    {{#if spellbook.asf.enabled}}
+    <div class="info-box asf" data-tooltip-extended="spellbook.{{bookId}}.asf">
       <h5>{{localize "PF1.ASF.Abbr"}}</h5>
-      <span class="value">{{@root.asf.total}}%</span>
+      <span class="value">{{spellbook.asf.total}}%</span>
     </div>
     {{/if}}
 
@@ -171,8 +170,8 @@
 
     <div class="spell-settings">
         <label class="checkbox">
-          <input type="checkbox" name="system.spells.{{bookId}}.arcaneSpellFailure"
-            {{checked spellbook.arcaneSpellFailure}}> {{localize "PF1.ASF.Label"}}
+          <input type="checkbox" name="system.spells.{{bookId}}.asf"
+            {{checked spellbook.asf.enabled}}> {{localize "PF1.ASF.Label"}}
         </label>
         <div class="flexrow stacked autoslots">
           <label class="checkbox">

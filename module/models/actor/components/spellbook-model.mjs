@@ -42,7 +42,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
       ability: new fields.StringField({ ...optional, initial: "int" }),
       autoSlots: new fields.BooleanField({ required: false, initial: true }),
       abilityScoreBonusSlots: new fields.BooleanField({ required: false, initial: true }),
-      arcaneSpellFailure: new fields.BooleanField({ required: false, initial: true }),
+      asf: new fields.BooleanField({ required: false, initial: true }),
       hasCantrips: new fields.BooleanField({ required: false, initial: true }),
       limitedCantrips: new fields.BooleanField({ required: false, initial: undefined }),
       mode: new fields.StringField({ ...optional, initial: "spontaneous" }),
@@ -150,6 +150,12 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
     // Added with PF1 vNEXT
     if (source.psychic && source.kind === undefined) {
       source.kind = "psychic";
+    }
+
+    // Migrate arcaneSpellFailure to asf
+    // Added with PF1 vNEXT
+    if (source.arcaneSpellFailure !== undefined) {
+      source.asf = source.arcaneSpellFailure;
     }
 
     // Migrate autoSpellLevels to abilityScoreBonusSlots
@@ -296,6 +302,11 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
     this.spellPoints ??= {};
     this.spellPoints.useSystem ??= false;
     this.spellPoints.value ??= 0;
+
+    this.asf = {
+      total: 0,
+      enabled: this.asf,
+    };
 
     // Deprecations
     Object.defineProperty(this.cl, "autoSpellLevelCalculationFormula", {

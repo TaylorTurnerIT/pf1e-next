@@ -443,7 +443,6 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
     if (cspells) cspells.items = spells.filter((i) => i.document.system.showInCombat);
 
     // Organize Spellbook
-    let hasASF = false;
     let hasSpellbooks = false;
     const spellbookSections = {};
     const spellbooksIds = Object.keys(this.actor.system._source.spells ?? {});
@@ -468,20 +467,9 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
       book.rollData = context.rollData.spells[bookId];
       book.classId = spellbook.class;
       book.class = context.rollData.classes[spellbook.class];
-      if (spellbook.arcaneSpellFailure) hasASF = true;
     }
 
-    if (hasASF) {
-      // TODO: Make ASF proper change target
-
-      const asf = this.actor.itemTypes.equipment
-        .filter((item) => item.isActive)
-        .reduce((total, item) => total + (item.system.spellFailure || 0), 0);
-
-      context.asf = {
-        total: asf,
-      };
-    }
+    context.asf = context.document.spellFailure;
 
     // Class selection list, only used by spellbooks
     if (hasSpellbooks) {
