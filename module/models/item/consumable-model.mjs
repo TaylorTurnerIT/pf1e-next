@@ -27,6 +27,7 @@ export class ConsumableModel extends PhysicalItemModel {
 
     const schema = {
       ...super.defineSchema({ subType: "potion", changes: false }),
+      spellType: new fields.StringField(),
       ...pf1.models.item.factory.resource(),
     };
 
