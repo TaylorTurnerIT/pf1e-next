@@ -5,11 +5,9 @@ import { normalizePath } from "vite";
 import { defineConfig } from "vite";
 import { visualizer } from "rollup-plugin-visualizer";
 import { copy } from "@guanghechen/rollup-plugin-copy";
-import tsconfigPaths from "vite-tsconfig-paths"; // Resolves path aliases
 
 import { resolveUrl, FOUNDRY_CONFIG } from "./tools/foundry-config.mjs";
 import handlebarsReload from "./tools/vite/handlebars-reload.mjs";
-import forceMinifyEsm from "./tools/vite/minify.mjs";
 import syncStaticFiles from "./tools/vite/sync-static-files.mjs";
 import restartAfterSleep from "./tools/vite/restart-after-sleep.mjs";
 import bundleCSS from "./tools/vite/bundle-css.mjs";
@@ -42,21 +40,19 @@ const config = defineConfig(({ command, mode }) => {
       },
     },
     build: {
-      minify: false,
-      target: "es2022",
+      minify: mode === "production" ? "terser" : false,
+      terserOptions: {
+        keep_classnames: true,
+        keep_fnames: true,
+        module: true,
+        compress: { unsafe: true },
+      },
+      target: "es2024",
       outDir: "dist",
       emptyOutDir: true,
       sourcemap: true,
-      rollupOptions: {
-        external: /^(..\/..\/)?(fonts|ui|icons)\//,
-        output: {
-          sourcemapPathTransform: (relative) => {
-            // Relative paths start with a `../`, which moves the path out of the `systems/pf1` directory.
-            if (relative.startsWith("../")) relative = relative.replace("../", "");
-            return relative;
-          },
-          assetFileNames: "[name]-[hash][extname]", // Force dev-mode files to have more arbitrary names
-        },
+      rolldownOptions: {
+        external: /^(..\/..\/)?(fonts|ui|icons)\//, // No longer needed?
       },
       cssCodeSplit: true, // Ensures dev-mode CSS doesn't look something meant for release
       reportCompressedSize: true,
@@ -67,17 +63,18 @@ const config = defineConfig(({ command, mode }) => {
         fileName: () => "pf1.js",
       },
     },
+    resolve: {
+      tsconfigPaths: true,
+    },
     plugins: [
-      tsconfigPaths({
-        root: normalizePath(path.resolve(".")),
-        projects: ["tsconfig.json"],
-        loose: true, // Allows tsconfig path aliases to work without allowJS:true
-      }),
-      forceMinifyEsm(),
-      visualizer({
-        sourcemap: true,
-        template: "treemap",
-      }),
+      {
+        ...visualizer({
+          sourcemap: true,
+          template: "treemap",
+        }),
+        // Run only in production builds
+        apply: (config, { command, mode }) => command === "build" && mode === "production",
+      },
       copy({ targets: [{ src: COPY_FILES, dest: normalizePath(path.resolve("dist")) }], hook: "writeBundle" }),
       langCopy(),
       bundleCSS(),
