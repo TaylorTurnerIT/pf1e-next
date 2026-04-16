@@ -182,10 +182,7 @@ export class TokenHUDPF extends CONFIG.Token.hudClass {
       if (event.ctrlKey) {
         return item.displayCard({ token: token.document });
       } else {
-        // TODO (#3392): this logic is repeated a lot and could be refactored
-        /** @type {boolean} */
-        const skipDialogSetting = game.settings.get("pf1", "skipActionDialogs");
-        const skipDialog = event.shiftKey ? !skipDialogSetting : skipDialogSetting;
+        const skipDialog = pf1.utils.internal.getSkipDialog("skipActionDialogs", event.shiftKey);
         return item.use({ ev: event, token: token.document, skipDialog });
       }
     }

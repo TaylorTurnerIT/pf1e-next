@@ -690,11 +690,9 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
     notes.splice(index, 1);
     const updateData = { [name]: notes };
 
-    // TODO (#3392): this logic is repeated a lot and could be refactored
-    /** @type {boolean} */
-    const skipDialogSetting = game.settings.get("pf1", "skipDestructivePrompts");
     // We want to skip the dialog if the note is empty
-    const effectiveSkipDialog = toDeleteNote?.length === 0 || (event.shiftKey ? !skipDialogSetting : skipDialogSetting);
+    const isEmpty = toDeleteNote?.length === 0;
+    const effectiveSkipDialog = isEmpty || pf1.utils.internal.getSkipDialog("skipDestructivePrompts", event.shiftKey);
     const confirmed = effectiveSkipDialog
       ? true
       : await foundry.applications.api.DialogV2.confirm({
@@ -744,10 +742,7 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
 
     const isEmpty = !conditional.modifiers?.size;
 
-    // TODO (#3392): this logic is repeated a lot and could be refactored
-    /** @type {boolean} */
-    const skipDialogSetting = game.settings.get("pf1", "skipDestructivePrompts");
-    const effectiveSkipDialog = isEmpty || (event.shiftKey ? !skipDialogSetting : skipDialogSetting);
+    const effectiveSkipDialog = isEmpty || pf1.utils.internal.getSkipDialog("skipDestructivePrompts", event.shiftKey);
     const confirmed = effectiveSkipDialog
       ? true
       : await foundry.applications.api.DialogV2.confirm({
@@ -803,10 +798,8 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
 
     if (!modifier) throw new Error(`Conditional Modifier Effect ${modifierId} not found!`);
 
-    // TODO (#3392): this logic is repeated a lot and could be refactored
-    /** @type {boolean} */
-    const skipDialogSetting = game.settings.get("pf1", "skipDestructivePrompts");
-    const effectiveSkipDialog = modifier.isEmpty || (event.shiftKey ? !skipDialogSetting : skipDialogSetting);
+    const effectiveSkipDialog =
+      modifier.isEmpty || pf1.utils.internal.getSkipDialog("skipDestructivePrompts", event.shiftKey);
     const confirmed = effectiveSkipDialog
       ? true
       : await foundry.applications.api.DialogV2.confirm({

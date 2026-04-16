@@ -524,10 +524,7 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
 
     const li = event.target.closest(".item");
 
-    // TODO (#3392): this logic is repeated a lot and could be refactored
-    /** @type {boolean} */
-    const skipDialogSetting = game.settings.get("pf1", "skipApplyDamageDialogs");
-    const effectiveSkipDialog = event.shiftKey ? !skipDialogSetting : skipDialogSetting;
+    const effectiveSkipDialog = pf1.utils.internal.getSkipDialog("skipApplyDamageDialogs", event.shiftKey);
     if (effectiveSkipDialog) {
       this.item.deleteContainerContent(li.dataset.itemId);
     } else {

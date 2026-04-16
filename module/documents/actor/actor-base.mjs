@@ -1884,9 +1884,8 @@ export class ActorBasePF extends foundry.documents.Actor {
       options.dialog ??= options.forceDialog;
     }
 
-    // TODO (#3392): this logic is repeated a lot and could be refactored
     // Use provided setting or fall back to default setting
-    let showDialog = options.dialog ?? !game.settings.get("pf1", "skipApplyDamageDialogs");
+    let showDialog = pf1.utils.internal.getSkipDialog("skipApplyDamageDialogs", options.dialog);
     // Invert choice if shift is held
     // Calling code should not supply event option if this is not desirable.
     if (options.event?.shiftKey) showDialog = !showDialog;

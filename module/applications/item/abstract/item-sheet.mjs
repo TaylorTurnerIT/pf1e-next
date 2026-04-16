@@ -1478,10 +1478,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
 
     if (!script) throw new Error(`Script Call "${scriptId}" not found!`);
 
-    // TODO (#3392): this logic is repeated a lot and could be refactored
-    /** @type {boolean} */
-    const skipDialogSetting = game.settings.get("pf1", "skipDestructivePrompts");
-    const effectiveSkipDialog = event.shiftKey ? !skipDialogSetting : skipDialogSetting;
+    const effectiveSkipDialog = pf1.utils.internal.getSkipDialog("skipDestructivePrompts", event.shiftKey);
     const confirmed = effectiveSkipDialog
       ? true
       : await foundry.applications.api.DialogV2.confirm({
@@ -2096,10 +2093,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
 
     const updateData = { "system.links": { [type]: links } };
 
-    // TODO (#3392): this logic is repeated a lot and could be refactored
-    /** @type {boolean} */
-    const skipDialogSetting = game.settings.get("pf1", "skipDestructivePrompts");
-    const effectiveSkipDialog = event.shiftKey ? !skipDialogSetting : skipDialogSetting;
+    const effectiveSkipDialog = pf1.utils.internal.getSkipDialog("skipDestructivePrompts", event.shiftKey);
     const confirmed = effectiveSkipDialog
       ? true
       : await foundry.applications.api.DialogV2.confirm({
@@ -2462,10 +2456,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
 
     if (!change) throw new Error(`Change "${changeId}" not found!`);
 
-    // TODO (#3392): this logic is repeated a lot and could be refactored
-    /** @type {boolean} */
-    const skipDialogSetting = game.settings.get("pf1", "skipDestructivePrompts");
-    const effectiveSkipDialog = change.isEmpty || (event.shiftKey ? !skipDialogSetting : skipDialogSetting);
+    const effectiveSkipDialog = pf1.utils.internal.getSkipDialog("skipDestructivePrompts", event.shiftKey);
     const confirmed = effectiveSkipDialog
       ? true
       : await foundry.applications.api.DialogV2.confirm({
@@ -2532,10 +2523,8 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     const note = this.item.system.contextNotes?.[key];
     if (!note) throw new Error(`Context note with key "${key}" not found!`);
 
-    // TODO (#3392): this logic is repeated a lot and could be refactored
-    /** @type {boolean} */
-    const skipDialogSetting = game.settings.get("pf1", "skipDestructivePrompts");
-    const effectiveSkipDialog = !note?.text || (event.shiftKey ? !skipDialogSetting : skipDialogSetting);
+    const effectiveSkipDialog =
+      !note?.text || pf1.utils.internal.getSkipDialog("skipDestructivePrompts", event.shiftKey);
 
     const confirmed = effectiveSkipDialog
       ? true
@@ -2676,11 +2665,8 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     const toDeleteNote = this.item.system.notes[key];
     const updateData = { [`system.notes.-=${key}`]: null };
 
-    // TODO (#3392): this logic is repeated a lot and could be refactored
-    /** @type {boolean} */
-    const skipDialogSetting = game.settings.get("pf1", "skipDestructivePrompts");
     const effectiveSkipDialog =
-      toDeleteNote.text.length === 0 || (event.shiftKey ? !skipDialogSetting : skipDialogSetting);
+      toDeleteNote.text.length === 0 || pf1.utils.internal.getSkipDialog("skipDestructivePrompts", event.shiftKey);
     const confirmed = effectiveSkipDialog
       ? true
       : await foundry.applications.api.DialogV2.confirm({

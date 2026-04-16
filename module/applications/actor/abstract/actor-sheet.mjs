@@ -2963,10 +2963,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
     const bookId = target.closest("[data-tab]").dataset.tab;
 
-    // TODO (#3392): this logic is repeated a lot and could be refactored
-    /** @type {boolean} */
-    const setting = game.settings.get("pf1", "skipRollDialogs");
-    const skipDialog = event.shiftKey ? !setting : setting;
+    const skipDialog = pf1.utils.internal.getSkipDialog("skipRollDialogs", event.shiftKey);
 
     this.actor.rollConcentration(bookId, { token: this.token, skipDialog });
   }
@@ -2982,10 +2979,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
     const bookId = target.closest("[data-tab]").dataset.tab;
 
-    // TODO (#3392): this logic is repeated a lot and could be refactored
-    /** @type {boolean} */
-    const setting = game.settings.get("pf1", "skipRollDialogs");
-    const skipDialog = event.shiftKey ? !setting : setting;
+    const skipDialog = pf1.utils.internal.getSkipDialog("skipRollDialogs", event.shiftKey);
 
     this.actor.rollCL(bookId, { token: this.token, skipDialog });
   }
@@ -3239,10 +3233,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
     let confirm = true;
 
-    // TODO (#3392): this logic is repeated a lot and could be refactored
-    // TODO (jsdoc): investigate if we can automate types discovery on setting
-    const skipDialogSetting = /** @type {boolean} */ (game.settings.get("pf1", "skipDestructivePrompts"));
-    const effectiveSkipDialog = event.shiftKey ? !skipDialogSetting : skipDialogSetting;
+    const effectiveSkipDialog = pf1.utils.internal.getSkipDialog("skipDestructivePrompts", event.shiftKey);
     if (!effectiveSkipDialog) {
       confirm = await foundry.applications.api.DialogV2.confirm({
         window: {
@@ -3743,10 +3734,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
     target.disabled = true;
     try {
-      // TODO (#3392): this logic is repeated a lot and could be refactored
-      /** @type {boolean} */
-      const skipDialogSetting = game.settings.get("pf1", "skipDestructivePrompts");
-      const effectiveSkipDialog = event.shiftKey ? !skipDialogSetting : skipDialogSetting;
+      const effectiveSkipDialog = pf1.utils.internal.getSkipDialog("skipDestructivePrompts", event.shiftKey);
       if (effectiveSkipDialog) return item.delete();
 
       // Find linked items that would be deleted with this
@@ -3912,10 +3900,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   static _onRollAbilityTest(event, target) {
     event.preventDefault();
 
-    // TODO (#3392): this logic is repeated a lot and could be refactored
-    /** @type {boolean} */
-    const setting = game.settings.get("pf1", "skipRollDialogs");
-    const skipDialog = event.shiftKey ? !setting : setting;
+    const skipDialog = pf1.utils.internal.getSkipDialog("skipRollDialogs", event.shiftKey);
 
     /** @type {AbilityId} */
     const ability = target.closest(".ability[data-ability]").dataset.ability;
@@ -3933,10 +3918,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   static _onRollBAB(event, target) {
     event.preventDefault();
 
-    // TODO (#3392): this logic is repeated a lot and could be refactored
-    /** @type {boolean} */
-    const setting = game.settings.get("pf1", "skipRollDialogs");
-    const skipDialog = event.shiftKey ? !setting : setting;
+    const skipDialog = pf1.utils.internal.getSkipDialog("skipRollDialogs", event.shiftKey);
 
     this.actor.rollBAB({ token: this.token, event, skipDialog });
   }
@@ -3957,10 +3939,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     const maneuver = target.dataset.type === "cmb";
     const ranged = target.dataset.range === "ranged";
 
-    // TODO (#3392): this logic is repeated a lot and could be refactored
-    /** @type {boolean} */
-    const setting = game.settings.get("pf1", "skipRollDialogs");
-    const skipDialog = event.shiftKey ? !setting : setting;
+    const skipDialog = pf1.utils.internal.getSkipDialog("skipRollDialogs", event.shiftKey);
 
     this.actor.rollAttack({ maneuver, ranged, token: this.token, skipDialog });
   }
@@ -3976,10 +3955,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   static _onRollInitiative(event, target) {
     event.preventDefault();
 
-    // TODO (#3392): this logic is repeated a lot and could be refactored
-    /** @type {boolean} */
-    const setting = game.settings.get("pf1", "skipRollDialogs");
-    const skipDialog = event.shiftKey ? !setting : setting;
+    const skipDialog = pf1.utils.internal.getSkipDialog("skipRollDialogs", event.shiftKey);
 
     this.actor.rollInitiative({
       createCombatants: true,
@@ -4004,10 +3980,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     /** @type {SaveId} */
     const saveId = target.dataset.save;
 
-    // TODO (#3392): this logic is repeated a lot and could be refactored
-    /** @type {boolean} */
-    const setting = game.settings.get("pf1", "skipRollDialogs");
-    const skipDialog = event.shiftKey ? !setting : setting;
+    const skipDialog = pf1.utils.internal.getSkipDialog("skipRollDialogs", event.shiftKey);
 
     this.actor.rollSavingThrow(saveId, { token: this.token, skipDialog });
   }
@@ -4317,10 +4290,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     const subSkill = target.dataset.subSkill;
     const skillId = subSkill ? `${skill}.${subSkill}` : skill;
 
-    // TODO (#3392): this logic is repeated a lot and could be refactored
-    /** @type {boolean} */
-    const setting = game.settings.get("pf1", "skipRollDialogs");
-    const skipDialog = event.shiftKey ? !setting : setting;
+    const skipDialog = pf1.utils.internal.getSkipDialog("skipRollDialogs", event.shiftKey);
 
     this.actor.rollSkill(skillId, { token: this.token, event, skipDialog });
   }

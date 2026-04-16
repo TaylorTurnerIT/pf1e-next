@@ -511,3 +511,17 @@ export function decimalPlaces(n) {
   while ((n /= 10) >= 1) d++;
   return d;
 }
+
+/**
+ * Given a setting we want to return whether to skip or not the dialog based on an operator
+ * (usually an Event with the `shiftKey` property).
+ *
+ * @param {string} key - The setting from where to get the current expected behavior.
+ * @param {Boolean} [reverse=false] - The source of truth indicating whether to invert the setting behavior.
+ * @returns {Boolean} Whether to skip or not the dialog.
+ */
+export function getSkipDialog(key, reverse) {
+  /** @type {boolean} */
+  const setting = game.settings.get("pf1", key);
+  return reverse ? !setting : setting;
+}
