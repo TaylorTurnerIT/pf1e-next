@@ -43,10 +43,10 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentL
       type: new fields.StringField({ blank: false, required: false, initial: "untyped" }),
       priority: new fields.NumberField({ required: false }),
       // Derived only fields
-      value: new fields.NumberField({ required: false, persist: false }),
-      flavor: new fields.StringField({ blank: true, initial: undefined, required: false, persist: false }),
-      continuous: new fields.BooleanField({ initial: undefined, required: false, persist: false }),
-      builtIn: new fields.BooleanField({ initial: undefined, required: false, persist: false }),
+      value: new fields.NumberField({ required: false, persisted: false }),
+      flavor: new fields.StringField({ blank: true, initial: undefined, required: false, persisted: false }),
+      continuous: new fields.BooleanField({ initial: undefined, required: false, persisted: false }),
+      builtIn: new fields.BooleanField({ initial: undefined, required: false, persisted: false }),
     };
   }
 
@@ -653,7 +653,7 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentL
 
     // Cleanup: Following are never meant to be stored
     for (const [key, field] of Object.entries(this.schema.fields)) {
-      if (field.options.persist === false) {
+      if (field.options.persisted === false) {
         delete data[key];
       }
     }
