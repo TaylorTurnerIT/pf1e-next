@@ -4,8 +4,10 @@ import { RollPF } from "@dice/roll.mjs";
 import { ActionUse } from "@actionUse/action-use.mjs";
 
 /**
- * Override and extend the basic :class:`Item` implementation
+ * Item document extension
  *
+ * @template Model
+ * @extends ItemBasePF
  * @hideconstructor
  */
 export class ItemPF extends ItemBasePF {

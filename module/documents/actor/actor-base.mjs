@@ -1106,6 +1106,7 @@ export class ActorBasePF extends foundry.documents.Actor {
     // Support toggling buffs via token HUD
     const [, buffId] = statusId?.split("buff-") ?? [];
     if (buffId) {
+      /** @type {ItemPF<pf1.models.item.BuffModel>} */
       const buff = this.items.get(buffId);
       if (!buff) throw new Error(`Buff not found to toggle: ${buffId}`);
       const isActive = buff.activeState;

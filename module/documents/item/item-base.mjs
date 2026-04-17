@@ -5,8 +5,9 @@ import { RollPF } from "@dice/roll.mjs";
  *
  * Provides baseline support for system datamodels and module added subtypes.
  *
- * @hideconstructor
+ * @template Model
  * @extends foundry.documents.Item
+ * @hideconstructor
  */
 export class ItemBasePF extends foundry.documents.Item {
   /**

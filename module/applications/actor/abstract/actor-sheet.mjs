@@ -4466,7 +4466,6 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   async _onDropItem(event, sourceItem) {
     if (!this.actor.isOwner) return void ui.notifications.warn("PF1.Error.NoActorPermission", { localize: true });
 
-    const isRace = sourceItem.type === "race";
     const sourceActor = sourceItem.actor;
     const sameActor = sourceItem.actor === this.actor && !sourceItem.containerId;
 
@@ -4482,14 +4481,44 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       clearSort: !sameActor,
     });
 
+    // Make item unidentified if ALT is held
+    // Alt is used for this as it also hides tokens when placed on scene
+    if (sourceItem.isPhysical && game.user.isGM && event.altKey) {
+      if (itemData.system.identified !== false) {
+        console.debug("PF1 | User Input: Alt | Force unidentifying added item:", itemData.name);
+        itemData.system.identified = false;
+      }
+    }
+
+    this._alterDropItemData(itemData, sourceItem);
+    // Create the owned item
+    const rv = await this._onDropItemCreate(event, itemData, sourceItem);
+
+    // Remove from container if item was successfully created
+    if (sourceItem.containerId && rv?.length && sourceActor === this.actor) {
+      const container = this.actor.allItems.find((o) => o.id === sourceItem.containerId);
+      if (container) container.deleteContainerContent(sourceItem.itemId);
+    }
+
+    return rv;
+  }
+
+  /**
+   * Replace Item Handling
+   *
+   * @param {object} itemData
+   * @param {ItemPF} sourceItem
+   * @returns {boolean} - True if this function handled the item, false otherwise.
+   */
+  async _replaceItem(itemData, sourceItem) {
     /**
-     * Existent item for later replacement if any.
+     * Existing items matching current item.
      *
-     * @type {ItemPF | false | null | undefined}
+     * @type {Array<ItemPF>|ItemPF}
      */
-    let existentItem =
+    const priorItems =
       !sourceItem.isPhysical &&
-      this.actor.itemTypes[sourceItem.type]?.find((/** @type {ItemPF} */ it) => {
+      this.actor.itemTypes[sourceItem.type]?.filter((/** @type {ItemPF} */ it) => {
         return (
           it.name === sourceItem.name &&
           it.subType === sourceItem.subType &&
@@ -4497,13 +4526,21 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
         );
       });
 
+    /** @type {ItemPF} */
+    let existingItem;
+    // Ignore existing items if there's more than 1 matching
+    if (priorItems.length > 1) existingItem = null;
+    // Otherwise limit to the found existing item
+    else existingItem = priorItems[0];
+
     // Race needs special handling
-    if (isRace) existentItem = this.actor.race;
+    const isRace = itemData.type === "race";
+    if (isRace) existingItem = this.actor.race;
 
     /** @type {"replace" | "cancel" | "copy" | null} */
-    let dialogResult = existentItem ? "copy" : "replace";
-    if (existentItem) {
-      let content = game.i18n.format("PF1.Dialog.ReplaceItem.Content", { name: existentItem.name });
+    let dialogResult = existingItem ? "copy" : "replace";
+    if (existingItem) {
+      let content = game.i18n.format("PF1.Dialog.ReplaceItem.Content", { name: existingItem.name });
       const buttons = [
         {
           action: "replace",
@@ -4527,7 +4564,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
       if (isRace) {
         content = game.i18n.format("PF1.Dialog.ReplaceItem.ContentWithNames", {
-          old: existentItem.name,
+          old: existingItem.name,
           new: sourceItem.name,
         });
         // Only display this button when the item is not a race
@@ -4545,35 +4582,21 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       });
     }
 
-    if (!["replace", "copy"].includes(dialogResult)) return;
-
-    // Make item unidentified if ALT is held
-    // Alt is used for this as it also hides tokens when placed on scene
-    if (sourceItem.isPhysical && game.user.isGM && event.altKey) {
-      if (itemData.system.identified !== false) {
-        console.debug("PF1 | User Input: Alt | Force unidentifying added item:", itemData.name);
-        itemData.system.identified = false;
-      }
-    }
-
-    this._alterDropItemData(itemData, sourceItem);
-    if (dialogResult === "replace" && existentItem && !isRace) {
-      // On replacement we want to keep some data
-      this._adjustReplacementItem(itemData, existentItem);
-
-      const rv = await existentItem.update({ "==system": itemData.system });
-      return rv;
-    } else {
-      // Create the owned item
-      const rv = await this._onDropItemCreate(event, itemData, sourceItem);
-
-      // Remove from container if item was successfully created
-      if (sourceItem.containerId && rv?.length && sourceActor === this.actor) {
-        const container = this.actor.allItems.find((o) => o.id === sourceItem.containerId);
-        if (container) container.deleteContainerContent(sourceItem.itemId);
-      }
-
-      return rv;
+    switch (dialogResult) {
+      case "replace":
+        if (existingItem && !isRace) {
+          // On replacement we want to keep some data
+          this._adjustReplacementItem(itemData, existingItem);
+          await existingItem.update({ "==system": itemData.system });
+          return true;
+        }
+        return false;
+      case "copy":
+        return false;
+      case null:
+      case "cancel":
+      default:
+        return true;
     }
   }
 
@@ -4780,6 +4803,10 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
         }
         // else continue with regular spell creation
       }
+
+      // Replace item prompt
+      const handled = await this._replaceItem(itemData, source);
+      if (handled) continue;
 
       const newItem = new Item.implementation(itemData, { parent: this.actor });
       this._sortNewItem(newItem);
