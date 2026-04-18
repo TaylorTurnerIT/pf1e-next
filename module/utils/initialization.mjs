@@ -8,21 +8,24 @@ export function getConditions() {
   let sys = pf1.registry.conditions.map((condition) => {
     const status = condition.toStatusEffect();
 
-    // Copy of Foundry's deprecation code
-    for (const [oldKey, newKey] of Object.entries({ label: "name", icon: "img" })) {
-      const msg = `StatusEffectConfig#${oldKey} has been deprecated in favor of StatusEffectConfig#${newKey}`;
-      Object.defineProperty(status, oldKey, {
-        get() {
-          foundry.utils.logCompatibilityWarning(msg, { since: 12, until: 14, once: true });
-          return this[newKey];
-        },
-        set(value) {
-          foundry.utils.logCompatibilityWarning(msg, { since: 12, until: 14, once: true });
-          this[newKey] = value;
-        },
-        enumerable: false,
-        configurable: true,
-      });
+    if (game.release.generation <= 13) {
+      // Copy of Foundry's deprecation code
+      // See: https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/work_items/4532
+      for (const [oldKey, newKey] of Object.entries({ label: "name", icon: "img" })) {
+        const msg = `StatusEffectConfig#${oldKey} has been deprecated in favor of StatusEffectConfig#${newKey}`;
+        Object.defineProperty(status, oldKey, {
+          get() {
+            foundry.utils.logCompatibilityWarning(msg, { since: 12, until: 14, once: true });
+            return this[newKey];
+          },
+          set(value) {
+            foundry.utils.logCompatibilityWarning(msg, { since: 12, until: 14, once: true });
+            this[newKey] = value;
+          },
+          enumerable: false,
+          configurable: true,
+        });
+      }
     }
 
     return status;
