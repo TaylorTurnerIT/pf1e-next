@@ -1,10 +1,15 @@
 import { ViteLoggerPF } from "../vite-logger.mjs";
-import process from "node:process";
 
 /**
- * Plugin for restarting vite automatically after system returns from sleep state.
+ * Hibernation Watcher Plugin
  *
  * This is a lightweight `setInterval()`-based watchdog.
+ *
+ * For forcing Vite restart directly or indirectly when system returns from sleep state
+ * since NodeJS file watchers are in broken state (that is, they emit no events) after hibernation on Windows at least.
+ *
+ * If interval took significantly longer than expected, assume system was sleeping.
+ * Even if this is not from actual sleep, we can assume the system was significantly impaired that shutting down Vite is a good idea.
  *
  * @returns {import("vite").Plugin}
  */
@@ -26,11 +31,15 @@ export default function restartAfterSleep() {
     if (delta > threshold) {
       clearInterval(timer);
       timer = undefined;
-      logger.info(`System hibernation detected! Stopping Vite.`);
+
+      const delay = Math.floor(delta - threshold) / 1_000;
+      let delayLabel = `${delay}s`;
+      if (delay / 3_600 > 0.5) delayLabel = `${(delay / 3_600).toFixed(1)}h`;
+
+      logger.warn(`System hibernation detected based on ${delayLabel} delay in watchdog! Stopping Vite.`);
+
       // server.restart() doesn't actually restart the watchers which are in broken state
-      //setTimeout(() => server.restart(), 5_000);
-      // eslint-disable-next-line unicorn/no-process-exit
-      setTimeout(() => process.exit(0), 5_000);
+      server.close();
     }
   }
 
