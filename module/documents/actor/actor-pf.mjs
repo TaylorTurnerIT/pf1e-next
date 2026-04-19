@@ -480,7 +480,6 @@ export class ActorPF extends foundry.documents.Actor {
    * Called just before the first change is applied, and after every change is applied.
    * Sets additional variables (such as spellbook range)
    *
-   * @abstract
    * @internal
    * @category Internal
    */

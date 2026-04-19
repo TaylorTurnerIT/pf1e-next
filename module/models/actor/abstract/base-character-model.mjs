@@ -884,6 +884,9 @@ export class BaseCharacterModel extends BaseActorModel {
         medium: 0,
         heavy: 0,
       },
+      get maxDexBonus() {
+        return this.maxDex;
+      },
     };
 
     this.attributes.energyDrain ??= 0;
@@ -963,8 +966,6 @@ export class BaseCharacterModel extends BaseActorModel {
     this.attributes.attack.thrown = 0;
     this.attributes.attack.shared = 0;
     this.attributes.attack.critConfirm = 0;
-
-    this.attributes.encumbrance ??= {};
 
     this.traits ??= {};
     this.traits.dr ??= [];
@@ -1493,11 +1494,10 @@ export class BaseCharacterModel extends BaseActorModel {
    * @returns {MobilityPenaltyResult} The resulting penalties from encumbrance.
    */
   _computeEncumbrance() {
-    // Init base data
-    this.attributes.encumbrance ??= {};
     const { encumbrance } = this.attributes;
 
     const carry = this.getCarryCapacity();
+
     // Set levels
     encumbrance.levels = carry;
     encumbrance.levels.overhead = carry.heavy;
@@ -1527,16 +1527,6 @@ export class BaseCharacterModel extends BaseActorModel {
         encumbrance.maxDex = null;
     }
 
-    if (!("maxDexBonus" in encumbrance)) {
-      Object.defineProperties(encumbrance, {
-        maxDexBonus: {
-          get() {
-            return this.maxDex;
-          },
-        },
-      });
-    }
-
     return encumbrance;
   }
 
@@ -1549,18 +1539,18 @@ export class BaseCharacterModel extends BaseActorModel {
     // Determine carrying capacity
     const carryCapacity = this.details.carryCapacity;
     // TODO: Make the carry ability score configurable
-    const carryStr = this.abilities.str.total + carryCapacity.bonus.total;
+    const carryStr = carryCapacity.bonus.total;
     let carryMultiplier = carryCapacity.multiplier?.total;
     const size = pf1.utils.Size.getKey(this.traits.size.value);
     if (this.attributes.quadruped) carryMultiplier *= pf1.config.encumbranceMultipliers.quadruped[size];
     else carryMultiplier *= pf1.config.encumbranceMultipliers.normal[size];
     const table = pf1.config.encumbranceLoads;
-
     let heavy = Math.floor(table[carryStr] * carryMultiplier);
     if (carryStr >= table.length) {
       const multiplierCount = (carryStr - (table.length - 1)) / 10;
       heavy = Math.floor(table.at(-1) * 4 ** multiplierCount * carryMultiplier);
     }
+
     // Convert to world unit system
     // TODO: Do not pre-convert
     heavy = pf1.utils.convertWeight(heavy);
@@ -1963,8 +1953,9 @@ export class BaseCharacterModel extends BaseActorModel {
         })
       );
     }
-    // Negative level to saves
+
     changes.push(
+      // Negative level to saves
       new pf1.components.ItemChange({
         formula: "-@attributes.energyDrain",
         operator: "add",
@@ -1984,7 +1975,15 @@ export class BaseCharacterModel extends BaseActorModel {
       }),
       // Carry capacity strength bonus
       new pf1.components.ItemChange({
-        formula: this.details.carryCapacity.bonus.user || 0,
+        formula: "@abilities.str.total",
+        target: "carryStr",
+        type: "base",
+        priority: 0,
+        flavor: game.i18n.localize("PF1.ModifierType.base"),
+        builtIn: true,
+      }),
+      new pf1.components.ItemChange({
+        formula: this.details.carryCapacity.bonus.user,
         target: "carryStr",
         type: "untyped",
         priority: 1_000,
@@ -1993,7 +1992,7 @@ export class BaseCharacterModel extends BaseActorModel {
       }),
       // Carry capacity multiplier
       new pf1.components.ItemChange({
-        formula: this.details.carryCapacity.multiplier.base ?? 1,
+        formula: this.details.carryCapacity.multiplier.base,
         target: "carryMult",
         type: "base",
         priority: 1_000,
@@ -2001,7 +2000,7 @@ export class BaseCharacterModel extends BaseActorModel {
         builtIn: true,
       }),
       new pf1.components.ItemChange({
-        formula: this.details.carryCapacity.multiplier.user || 0,
+        formula: this.details.carryCapacity.multiplier.user,
         target: "carryMult",
         type: "untyped",
         priority: 1_000,
