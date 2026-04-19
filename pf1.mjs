@@ -84,8 +84,6 @@ globalThis.pf1 = moduleToObject({
   ux,
   sidebar,
   chat,
-  // Initialize skip confirm prompt value
-  skipConfirmPrompt: false,
 });
 
 /* -------------------------------------------- */
@@ -304,9 +302,6 @@ Hooks.once("init", function pf1Init() {
   CONFIG.specialStatusEffects.SWIM = "swim";
   CONFIG.specialStatusEffects.UNCONSCIOUS = "unconscious";
   CONFIG.specialStatusEffects.DEAD = "dead";
-
-  // Register controls
-  documents.controls.registerSystemControls();
 
   // Register compendium browsers
   pf1.applications.compendiumBrowser.CompendiumBrowser.registerDefault();
@@ -936,12 +931,3 @@ Hooks.on("canvasReady", async (canvas) => {
     });
   }
 });
-
-// Refresh skip state (alleviates sticky modifier issue #1572)
-globalThis.addEventListener(
-  "focus",
-  () => {
-    pf1.skipConfirmPrompt = false;
-  },
-  { passive: true }
-);

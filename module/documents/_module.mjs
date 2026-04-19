@@ -3,7 +3,6 @@ export { ChatMessagePF } from "./chat-message.mjs";
 export { CombatPF } from "./combat.mjs";
 export { CombatantPF } from "./combatant.mjs";
 export * as components from "./components/_module.mjs";
-export * as controls from "./controls.mjs";
 export * as macros from "./macros.mjs";
 export { TokenDocumentPF } from "./token.mjs";
 
