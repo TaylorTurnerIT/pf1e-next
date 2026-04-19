@@ -3737,37 +3737,10 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       const effectiveSkipDialog = pf1.utils.internal.getSkipDialog("skipDestructivePrompts", event.shiftKey);
       if (effectiveSkipDialog) return item.delete();
 
-      // Find linked items that would be deleted with this
-      const linked = new Set();
-      /**
-       * @param {ItemPF} item
-       */
-      const findAllLinks = (item) => {
-        linked.add(item);
-        const links = item.getLinkedItemsSync("children");
-        for (const i of links) {
-          if (linked.has(i)) continue;
-          findAllLinks(i);
-        }
-      };
-      findAllLinks(item);
-      // Find class associations
-      const associations = item.getFlag("pf1", "links.classAssociations");
-      if (associations) {
-        for (const itemId of Object.keys(associations)) {
-          const item = this.actor.items.get(itemId);
-          if (item) linked.add(item);
-        }
-      }
-      linked.delete(item); // Don't notify about self
-
+      const entries = this._getItemRemovalConsequences(item);
       const templateData = {
-        entries: [...linked].map((i) => ({
-          name: i.name,
-          uuid: i.uuid,
-          type: game.i18n.localize(CONFIG.Item.typeLabels[i.type]),
-        })),
-        header: game.i18n.localize("PF1.Delete.Item.Confirm"),
+        entries,
+        header: game.i18n.localize("PF1.Delete.Item"),
         notice: game.i18n.localize("PF1.DeleteChildLinks"),
       };
 
@@ -3986,6 +3959,49 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   }
 
   /* -------------------------------------------- */
+
+  /**
+   * Given an item, it returns a list of items that will be removed alongside.
+   *
+   * @protected
+   * @param {ItemPF} item - Item to remove from actor.
+   * @returns {Array<{ name: string, uuid: string, type: string }>} List of items that will be also removed.
+   */
+  _getItemRemovalConsequences(item) {
+    // Find linked items that would be deleted with this
+
+    /** @type {Set<ItemPF>} */
+    const linked = new Set();
+    /**
+     * @param {ItemPF} item
+     */
+    const findAllLinks = (item) => {
+      linked.add(item);
+      const links = item.getLinkedItemsSync("children");
+      for (const i of links) {
+        if (linked.has(i)) continue;
+        findAllLinks(i);
+      }
+    };
+    findAllLinks(item);
+    // Find class associations
+    const associations = item.getFlag("pf1", "links.classAssociations");
+    if (associations) {
+      for (const itemId of Object.keys(associations)) {
+        const item = this.actor.items.get(itemId);
+        if (item) linked.add(item);
+      }
+    }
+    linked.delete(item); // Don't notify about self
+
+    const entries = [...linked].map((i) => ({
+      name: i.name,
+      uuid: i.uuid,
+      type: game.i18n.localize(CONFIG.Item.typeLabels[i.type]),
+    }));
+
+    return entries;
+  }
 
   /**
    * Filters item by {@link pf1.config.sheetSections sheet section} config.
@@ -4514,7 +4530,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     /**
      * Existing items matching current item.
      *
-     * @type {Array<ItemPF>|ItemPF}
+     * @type {Array<ItemPF>}
      */
     const priorItems =
       !sourceItem.isPhysical &&
@@ -4526,7 +4542,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
         );
       });
 
-    /** @type {ItemPF} */
+    /** @type {ItemPF | pf1.documents.item.ItemRacePF | null} */
     let existingItem;
     // Ignore existing items if there's more than 1 matching
     if (priorItems.length > 1) existingItem = null;
@@ -4540,7 +4556,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     /** @type {"replace" | "cancel" | "copy" | null} */
     let dialogResult = existingItem ? "copy" : "replace";
     if (existingItem) {
-      let content = game.i18n.format("PF1.Dialog.ReplaceItem.Content", { name: existingItem.name });
+      let content = `<p>${game.i18n.format("PF1.Dialog.ReplaceItem.Content", { name: existingItem.name })}</p>`;
       const buttons = [
         {
           action: "replace",
@@ -4563,10 +4579,20 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       ];
 
       if (isRace) {
-        content = game.i18n.format("PF1.Dialog.ReplaceItem.ContentWithNames", {
-          old: existingItem.name,
-          new: sourceItem.name,
-        });
+        const entries = this._getItemRemovalConsequences(existingItem);
+        const templateData = {
+          entries,
+          header: game.i18n.format("PF1.Dialog.ReplaceItem.ContentWithNames", {
+            old: existingItem.name,
+            new: sourceItem.name,
+          }),
+          notice: game.i18n.localize("PF1.DeleteChildLinks"),
+        };
+
+        content = await foundry.applications.handlebars.renderTemplate(
+          "systems/pf1/templates/internal/consequence-list.hbs",
+          templateData
+        );
         // Only display this button when the item is not a race
         buttons.findSplice((element) => element.action === "copy");
       }
@@ -4576,7 +4602,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
           title: "PF1.Dialog.ReplaceItem.Title",
           icon: "fa-solid fa-arrows-rotate",
         },
-        content: `<p>${content}</p>`,
+        classes: ["pf1", "replace-prompt"],
+        content,
         modal: true, // Prevent other interactions until this dialog is resolved,
         buttons,
       });

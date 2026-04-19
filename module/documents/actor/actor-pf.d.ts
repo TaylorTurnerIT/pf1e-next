@@ -37,7 +37,7 @@ declare module "./actor-pf.mjs" {
 
   interface ActorPF {
     classes: Record<string, ClassInfo>;
-    system: pf1.models.actor.BaseActorModel;
+    system: pf1.models.actor.abstract.BaseActorModel;
   }
 
   type ActorRestData = {

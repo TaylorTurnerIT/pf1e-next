@@ -3,11 +3,9 @@
 @import "set-editor.css";
 @import "map-editor.css";
 @import "apply-damage.css";
-@import "delete-item.css";
-@import "delete-prompt.css";
+@import "prompt.css";
 @import "create-item.css";
 @import "create-consumable.css";
 @import "currency-transfer.css";
-@import "roll-prompt.css";
 
 @import "actor-rest.css";
