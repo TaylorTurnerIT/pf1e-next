@@ -819,7 +819,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
       return;
     }
 
-    this._initDragDrop(html);
+    this._initDragDrop();
 
     this._initLazyScrolling(html);
 
@@ -1026,16 +1026,8 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
    * @hidden
    * @override
    */
-  _canDragStart(_selector) {
-    return true;
-  }
-
-  /**
-   * @hidden
-   * @override
-   */
-  _onDragStart(event) {
-    const { uuid } = event.currentTarget.dataset;
+  _onDragStart(event, target) {
+    const { uuid } = target.dataset;
 
     event.dataTransfer.setData(
       "text/plain",
@@ -1127,17 +1119,33 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
     }
   }
 
+  #dragController;
+
   /**
-   * @param {HTMLElement} html
+   * @protected
    */
-  _initDragDrop(html) {
-    this._dragDrop = new foundry.applications.ux.DragDrop.implementation({
-      dragSelector: ".draggable",
-      dropSelector: null,
-      callbacks: {
-        dragstart: this._onDragStart.bind(this),
+  _initDragDrop() {
+    this.#dragController?.abort();
+    this.#dragController = new AbortController();
+
+    /** @type {HTMLElement} */
+    const listing = this.element.querySelector(".directory-list");
+    listing.addEventListener(
+      "dragstart",
+      (event) => {
+        /** @type {HTMLElement} */
+        const target = event.target;
+
+        /** @type {HTMLElement|undefined} */
+        const li = target.closest(".directory-item[data-uuid]");
+        if (!listing?.contains(li)) return;
+
+        this._onDragStart(event, li);
+
+        event.stopPropagation();
       },
-    }).bind(html);
+      { signal: this.#dragController.signal }
+    );
   }
 
   /**
@@ -1147,7 +1155,9 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
    * @param {HTMLElement} html - The HTML element to initialize lazy loading for
    */
   _initLazyScrolling(html) {
-    const listEnd = html.querySelector(".directory-bottom");
+    const listing = html.querySelector(".directory-list");
+
+    const listEnd = listing.querySelector(".directory-bottom");
     if (listEnd) {
       new IntersectionObserver(
         async ([entry], observer) => {
@@ -1161,7 +1171,6 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
             } else {
               const newHtml = await this.constructor._renderEntries(newEntries);
               listEnd.insertAdjacentHTML("beforebegin", newHtml);
-              this._dragDrop.bind(html);
             }
           }
         },

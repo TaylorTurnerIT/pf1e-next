@@ -1,5 +1,5 @@
 {{#each entries}}
-<li class="directory-item draggable {{#if __hidden}}hidden{{/if}}" data-uuid="{{uuid}}"
+<li class="directory-item {{#if __hidden}}hidden{{/if}}" draggable="true" data-uuid="{{uuid}}"
   {{#if system.description.summary}}data-tooltip-text="{{system.description.summary}}"{{/if}}>
   <img class="profile" src="{{img}}" loading="lazy">
   <div class="entry-details">
