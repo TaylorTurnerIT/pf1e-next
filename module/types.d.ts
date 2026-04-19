@@ -56,3 +56,14 @@ type Slug = string & { __brand?: "Slug" };
 
 type ActorTypes = keyof typeof MODELS.ACTOR;
 type ItemTypes = keyof typeof MODELS.ITEM;
+
+/**
+ * Generic data in all documents.
+ *
+ * @category Foundry API
+ */
+type BaseDocumentData = {
+  name: string;
+  img: string;
+  system: object;
+};

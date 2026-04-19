@@ -704,7 +704,7 @@ export class SpellModel extends ActionItemModel {
    * @param {number} [options.uses]
    * @param {boolean} [options.identified]
    * @param options.item
-   * @returns {Promise<object|null>} - Item data for appropriate consumable, or null if dialog option was used and it was cancelled.
+   * @returns {Promise<ConsumableSpellData | null>} - Item data for appropriate consumable, or null if dialog option was used and it was cancelled.
    */
   static async toConsumable(
     origData,
@@ -761,6 +761,7 @@ export class SpellModel extends ActionItemModel {
     sl ??= minLevel ?? 1;
     cl ??= minCl ?? 1;
 
+    /** @type {ConsumableSpellData} */
     const itemData = {
       type: "consumable",
       name: origData.name,
