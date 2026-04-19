@@ -88,16 +88,18 @@ export function getBuffTargets(type, { actor, item } = {}) {
     // If we have an actor, and this change target has actor filters, validate
     if (filters.actor && actor) {
       const actorFilters = filters.actor;
-      if (actorFilters.include && !actorFilters.include.includes(actor.type)) return false;
-      if (actorFilters.exclude && actorFilters.exclude.includes(actor.type)) return false;
+      if (actorFilters.include?.length && !actorFilters.include.includes(actor.type)) return false;
+      if (actorFilters.exclude?.length && actorFilters.exclude.includes(actor.type)) return false;
     }
 
     // If we have an item, and this change target has item filters, validate
     if (filters.item && item) {
       const itemFilters = filters.item;
-      if (itemFilters.include && !itemFilters.include.includes(item.type)) return false;
-      if (itemFilters.exclude && itemFilters.exclude.includes(item.type)) return false;
+      if (itemFilters.include?.length && !itemFilters.include.includes(item.type)) return false;
+      if (itemFilters.exclude?.length && itemFilters.exclude.includes(item.type)) return false;
     }
+
+    return true;
   };
 
   const buffTargets = foundry.utils.deepClone(
@@ -517,8 +519,8 @@ export function decimalPlaces(n) {
  * (usually an Event with the `shiftKey` property).
  *
  * @param {string} key - The setting from where to get the current expected behavior.
- * @param {Boolean} [reverse=false] - The source of truth indicating whether to invert the setting behavior.
- * @returns {Boolean} Whether to skip or not the dialog.
+ * @param {boolean} [reverse=false] - The source of truth indicating whether to invert the setting behavior.
+ * @returns {boolean} Whether to skip or not the dialog.
  */
 export function getSkipDialog(key, reverse) {
   /** @type {boolean} */
