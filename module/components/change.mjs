@@ -121,7 +121,7 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentL
    * Parent document
    *
    * @category Document
-   * @type {Actor|Item|undefined}
+   * @type {ActorPF | ItemPF | undefined}
    */
   get document() {
     const parent = this.parent;
@@ -508,7 +508,6 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentL
     // Prepare change targets
     targets ??= this.getTargets(actor);
 
-    /** @type {ItemPF | ActorPF} */
     const parent = this.document;
     rollData ??= parent ? parent.getRollData({ refresh: true }) : actor.getRollData({ refresh: true });
 

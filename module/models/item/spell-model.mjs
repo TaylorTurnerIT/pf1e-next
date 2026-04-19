@@ -909,9 +909,6 @@ export class SpellModel extends ActionItemModel {
     const itemCls = getDocumentClass("Item");
 
     // Set description
-    /** @type {ItemSpellPF} */
-    const spell = new itemCls(origData);
-    spell.reset();
     const embedUuid = origData.uuid ?? origData._stats?.compendiumSource ?? itemData._stats?.compendiumSource;
     // TODO: Make range and duration appear as inline rolls that scale on item CL?
     itemData.system.description.value = `<p>@Embed[${embedUuid} header=true cite=false caption=false]</p>`;

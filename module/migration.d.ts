@@ -1,5 +1,3 @@
-import { ItemTypesMap } from "./documents/actor/actor-base";
-
 /**
  * This is a placeholder for the PF1 system data model. Right now it allows
  * for any arbitrary data to be stored in the system document but it is meant
@@ -18,12 +16,12 @@ export interface ItemData {
       };
     } & { [key: string]: any };
   };
-  type: keyof ItemTypesMap | string;
+  type: ItemTypes;
   system?: SystemData;
 }
 
 export interface UpdateData {
   flags?: { pf1?: { abundant: boolean } & { [key: string]: any } };
-  type: keyof ItemTypesMap | string;
+  type: ItemTypes;
   system?: SystemData;
 }

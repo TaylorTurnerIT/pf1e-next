@@ -166,7 +166,6 @@ export class TrapSheetPF extends ActorSheetPF {
    * @returns {Promise<void>}
    */
   async _getTooltipContext(fullId, context) {
-    /** @type {pf1.documents.actor.ActorTrapPF} */
     const actor = this.actor;
 
     // Lazy roll data
@@ -204,7 +203,7 @@ export class TrapSheetPF extends ActorSheetPF {
    * Roll Perception
    *
    * @private
-   * @this {ActorSheetPFTrap}
+   * @this {TrapSheetPF}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
    */

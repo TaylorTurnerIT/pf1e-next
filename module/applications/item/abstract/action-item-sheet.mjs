@@ -177,7 +177,7 @@ export class ActionItemSheetPF extends ItemSheetPF {
    * Use Item
    *
    * @private
-   * @this {ItemSheetPF}
+   * @this {ActionItemSheetPF}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
    */
@@ -301,7 +301,7 @@ export class ActionItemSheetPF extends ItemSheetPF {
    * Handle ambiguous clicks on actions
    *
    * @private
-   * @this {ItemSheetPF}
+   * @this {ActionItemSheetPF}
    * @param {PointerEvent} event - The click event on the item
    * @param {HTMLElementEventMap} target
    */
@@ -320,7 +320,7 @@ export class ActionItemSheetPF extends ItemSheetPF {
    * Toggle inline display of an item's summary/description by expanding or hiding info div
    *
    * @private
-   * @this {ItemSheetPF}
+   * @this {ActionItemSheetPF}
    * @param {PointerEvent} event - The click event on the item
    * @param {HTMLElementEventMap} target
    */

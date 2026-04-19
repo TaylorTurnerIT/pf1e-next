@@ -32,12 +32,7 @@ export class RaceSheetPF extends ItemSheetPF {
     const context = await super._prepareContext(options);
     context.isRace = true;
 
-    /** @type {ActorPF} */
-    const actor = this.actor;
-
-    /** @type {ItemPF} */
     const item = this.item;
-    /** @type {pf1.models.item.RaceModel} */
     const system = item.system;
 
     // Speeds

@@ -259,11 +259,9 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   async _prepareContext(options) {
     const collator = pf1.utils.i18n.sortCollator;
 
-    /** @type {ItemPF} */
     const item = this.item,
       system = item.system;
 
-    /** @type {ActorPF} */
     const actor = item.actor,
       actorData = actor?.system;
 
@@ -1696,7 +1694,6 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
 
     if (!type) return void console.warn("PF1 | Unrecognized drop data received"); // Weird drop, just bail out on it
 
-    /** @type {ItemPF} */
     const item = this.item;
 
     const srcDoc = uuid ? await fromUuid(uuid) : null;

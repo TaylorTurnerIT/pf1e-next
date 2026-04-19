@@ -53,3 +53,6 @@ type DataPath = string & { __brand?: "Data Path" };
  * Simple string with no spaces, special character and does not start with a number.
  */
 type Slug = string & { __brand?: "Slug" };
+
+type ActorTypes = keyof typeof MODELS.ACTOR;
+type ItemTypes = keyof typeof MODELS.ITEM;

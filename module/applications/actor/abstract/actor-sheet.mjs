@@ -1007,7 +1007,6 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       throw new Error(`Unsupported wheel update scope: ${scope}`);
 
     if (scope === "item") {
-      /** @type {ItemPF} */
       const item = this.actor.items.get(id);
       if (!item) throw new Error(`Item "${id}" not found!`);
 
@@ -3642,6 +3641,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     const createData = foundry.utils.deepClone(pf1.config.sheetSections[categoryId]?.[sectionId]?.create);
     if (!createData) throw new Error(`No creation data found for "${categoryId}.${sectionId}"`);
 
+    /** @type {ItemTypes} */
     const type = createData.type || target.dataset.type;
     const subType = createData.system?.subType;
 
@@ -4534,7 +4534,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
      */
     const priorItems =
       !sourceItem.isPhysical &&
-      this.actor.itemTypes[sourceItem.type]?.filter((/** @type {ItemPF} */ it) => {
+      this.actor.itemTypes[sourceItem.type]?.filter((it) => {
         return (
           it.name === sourceItem.name &&
           it.subType === sourceItem.subType &&

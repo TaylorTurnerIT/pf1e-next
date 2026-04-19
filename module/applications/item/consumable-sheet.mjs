@@ -29,12 +29,7 @@ export class ConsumableSheetPF extends PhysicalItemSheetPF {
     const context = await super._prepareContext(options);
     context.isConsumable = true;
 
-    /** @type {ActorPF} */
-    const actor = this.actor;
-
     const item = this.item;
-    /** @type {pf1.models.item.ConsumableModel} */
-    const system = item.system;
 
     context.hasSpellType = pf1.const.spellLikeConsumables.has(item.subType);
 

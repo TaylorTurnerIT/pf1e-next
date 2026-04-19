@@ -1,8 +1,6 @@
 import { RollPF } from "@dice/roll.mjs";
 import { getChangeFlat, getHighestChanges } from "@actor/utils/apply-changes.mjs";
 
-/** @import { MovementType, Defenses, MovementInfo, SourceInfoGroup, ItemTypesMap } from "./actor-base"; */
-
 /**
  * Actor Document
  *
@@ -1052,7 +1050,6 @@ export class ActorPF extends foundry.documents.Actor {
   /**
    * Cached override
    *
-   * @internal
    * @hidden
    * @override
    * @category Foundry API
@@ -1152,7 +1149,7 @@ export class ActorPF extends foundry.documents.Actor {
 
     // Effects that have timed out
     const expiredEffects = [];
-    for (/** @type {pf1.documents.ActiveEffectPF} */ const ae of this.allApplicableEffects()) {
+    for (const ae of this.allApplicableEffects()) {
       if (ae.isExpired(event, { combat, initiative, worldTime })) expiredEffects.push(ae);
     }
 
@@ -3335,7 +3332,7 @@ export class ActorPF extends foundry.documents.Actor {
     }
 
     // Generate temporary item
-    /** @type {pf1.documents.item.ItemAttackPF} */
+    /** @type {pf1.documents.item.ItemPF<pf1.models.item.AttackModel>} */
     const atk = new Item.implementation(
       {
         type: "attack",

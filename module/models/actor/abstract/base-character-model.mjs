@@ -1457,7 +1457,7 @@ export class BaseCharacterModel extends BaseActorModel {
     return skills;
   }
 
-  /** ̣{@inheritDoc pf1.documents.actor.ActorBasePF} */
+  /** ̣{@inheritDoc pf1.documents.actor.ActorPF} */
   _refreshDerivedData() {
     // Reset maximum dexterity bonus
     this.attributes.maxDexBonus = null;

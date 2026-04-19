@@ -48,12 +48,8 @@ export class ClassSheetPF extends ItemSheetPF {
     const context = await super._prepareContext(options);
     context.isClass = true;
 
-    /** @type {ActorPF} */
     const actor = this.actor;
-
-    /** @type {ItemPF} */
     const item = this.item;
-    /** @type {pf1.models.item.ClassModel} */
     const system = item.system;
 
     context.isClass = true;
@@ -86,10 +82,10 @@ export class ClassSheetPF extends ItemSheetPF {
       custom: game.i18n.localize("PF1.HDProgression.Types.custom"),
     };
 
-    context.isMythic = this.item.subType === "mythic";
+    context.isMythic = item.subType === "mythic";
 
     if (system.wealth) {
-      const context = { formula: system.wealth, item: this.item };
+      const context = { formula: system.wealth, item };
       const max = Roll.defaultImplementation.safeRollSync(system.wealth, undefined, context, undefined, {
         maximize: true,
       })?.total;
@@ -121,7 +117,7 @@ export class ClassSheetPF extends ItemSheetPF {
 
     /** @type {pf1.applications.settings.HealthConfigModel} */
     const healthConfig = game.settings.get("pf1", "healthConfig");
-    context.healthConfig = actor ? healthConfig.getClassHD(this.item, actor.type) : null;
+    context.healthConfig = actor ? healthConfig.getClassHD(item, actor.type) : null;
     context.actorHealthConfig = healthConfig.getActorConfig(actor);
 
     return context;

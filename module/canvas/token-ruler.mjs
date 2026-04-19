@@ -1,3 +1,5 @@
+/** @import {MovementInfo} from "@actor/actor-pf" */
+
 /**
  * Extends `CONFIG.Token.rulerClass`
  */

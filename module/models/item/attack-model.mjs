@@ -195,7 +195,7 @@ export class AttackModel extends ActionItemModel {
    * @remarks - Only supports weapon item type.
    * @param {Item} item - Source item
    * @throws {Error} - On unsupported type
-   * @returns {object} - Attack item data
+   * @returns {{type:"attack", system:AttackData}} - Attack item data
    */
   static fromItem(item) {
     if (item.type !== "weapon") throw new Error(`Unsupported item type "${item.type}"`);

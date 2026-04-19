@@ -22,7 +22,7 @@ export class PF1ActorSheetTour extends PF1Tour {
       throw new Error(`Actor with ID ${this.config.actorId} not found in compendium ${this.config.compendiumId}`);
     }
 
-    /** @type {ActorSheet | undefined} */
+    /** @type {foundry.applications.sheets.ActorSheet | undefined} */
     const sheet = actor.sheet;
     if (sheet instanceof foundry.applications.api.ApplicationV2) {
       await sheet.render({ ...options, force: true, focus: true });

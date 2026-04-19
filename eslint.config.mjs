@@ -106,8 +106,7 @@ export default [
       "no-restricted-syntax": [
         "error",
         {
-          selector:
-            "ClassDeclaration[id.name='/^(ActorBasePF|ActorPF|ActorNPCPF|ActorCharacterPF|BaseCharacterPF)$/'] PropertyDefinition[static=false]",
+          selector: "ClassDeclaration[id.name='/^ActorPF$/'] PropertyDefinition[static=false]",
           message: "Do not define class fields. Unlinked actors break.",
         },
       ],

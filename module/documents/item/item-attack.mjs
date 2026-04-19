@@ -14,7 +14,7 @@ export class ItemAttackPF extends ItemPF {
    * @remarks - Only supports weapon item type.
    * @param {Item} item - Source item
    * @throws {Error} - On unsupported type
-   * @returns {object} - Attack item data
+   * @returns {AttackData} - Attack item data
    */
   static fromItem(item) {
     foundry.utils.logCompatibilityWarning("ItemAttackPF.fromItem() is deprecated in favor of AttackModel#fromItem()", {

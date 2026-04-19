@@ -957,7 +957,8 @@ export async function onApply(event, target) {
  * @param {HTMLElement} target - Triggered element
  */
 export async function onToggle(event, target) {
-  const { name, level, enable, disable, type, vars } = target.dataset;
+  /** @type {OnToggleData} */
+  const { name, level, enable, disable, vars, type } = target.dataset;
 
   const actors = getRelevantActors(target);
   if (actors.length === 0) return;
@@ -971,7 +972,6 @@ export async function onToggle(event, target) {
   let rollData = targetRollData ? null : getSpeakerRollData(message);
 
   for (const actor of actors) {
-    //
     let items = actor.items;
     if (type) items = actor.itemTypes[type];
     const item = items?.getName(name);

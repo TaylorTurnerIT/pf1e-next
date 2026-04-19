@@ -31,14 +31,12 @@ export class SpellSheetPF extends ActionItemSheetPF {
 
     const collator = pf1.utils.i18n.sortCollator;
 
-    /** @type {ActorPF} */
     const actor = this.actor;
 
     const item = this.item;
-    /** @type {pf1.models.item.SpellModel} */
     const system = item.system;
 
-    /** @type {pf1.models.actor.components.SpellbookModel|null} */
+    /** @type {pf1.models.actor.components.SpellbookModel | null} */
     let spellbook = null;
     if (actor) spellbook = system.spellbook;
 
@@ -46,7 +44,7 @@ export class SpellSheetPF extends ActionItemSheetPF {
     context.isPreparedSpell = !context.isSpontaneousLike;
     context.usesSpellpoints = spellbook?.spellPoints?.useSystem ?? false;
     context.standardSlots = !context.usesSpellpoints;
-    if (!this.item.actor) {
+    if (!actor) {
       // Pretend this uses everything when not on an actor
       context.usesSpellpoints = true;
       context.standardSlots = true;

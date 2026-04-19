@@ -151,3 +151,11 @@ interface LabelObject {
   label: string;
   source?: string;
 }
+
+declare module "./item-pf.mjs" {
+  interface ItemPF<Model = pf1.models.item.abstract.BaseItemModel> {
+    actor: pf1.documents.actor.ActorPF | null;
+
+    apps: Record<string, foundry.applications.api.ApplicationV2>;
+  }
+}

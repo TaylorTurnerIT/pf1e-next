@@ -6,7 +6,7 @@ export class CreateConsumablePrompt extends HandlebarsApplicationMixin(Applicati
     return this.#resolvers.promise;
   }
 
-  /** @type {ItemSpellPF} */
+  /** @type {pf1.documents.item.ItemPF<pf1.models.item.SpellModel>} */
   #document;
   get item() {
     return this.#document;

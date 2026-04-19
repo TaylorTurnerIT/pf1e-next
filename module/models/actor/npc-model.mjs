@@ -121,7 +121,7 @@ export class NPCModel extends BaseCharacterModel {
     // Must be defined before call to super
     Object.defineProperties(this, {
       _isLite: {
-        value: this.parent.flags.core?.sheetClass === "pf1.ActorSheetPFNPCLite",
+        value: this.parent.flags.core?.sheetClass === "pf1.NPCLiteSheetPF",
         enumerable: false,
         writable: false,
         configurable: false,

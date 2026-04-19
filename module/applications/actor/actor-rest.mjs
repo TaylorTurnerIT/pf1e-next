@@ -36,8 +36,6 @@ export class ActorRestDialog extends HandlebarsApplicationMixin(DocumentSheetV2)
     },
   };
 
-  /* -------------------------------------------- */
-
   /**
    * @hidden
    * @override
@@ -47,8 +45,6 @@ export class ActorRestDialog extends HandlebarsApplicationMixin(DocumentSheetV2)
       buttons: [{ type: "submit", label: "PF1.Rest.Verb", icon: "fa-solid fa-bed" }],
     };
   }
-
-  /* -------------------------------------------- */
 
   /**
    * Alias the document property to actor
@@ -60,8 +56,6 @@ export class ActorRestDialog extends HandlebarsApplicationMixin(DocumentSheetV2)
     return this.document;
   }
 
-  /* -------------------------------------------- */
-
   /**
    * Configure the title of the actor rest window to include the Actor name
    *
@@ -72,8 +66,6 @@ export class ActorRestDialog extends HandlebarsApplicationMixin(DocumentSheetV2)
   get title() {
     return `${game.i18n.localize("PF1.Rest.Verb")}: ${this.actor.name}`;
   }
-
-  /* -------------------------------------------- */
 
   /**
    * Trigger the actor rest with the provided form input as options.

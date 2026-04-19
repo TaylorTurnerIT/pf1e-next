@@ -14,13 +14,14 @@ declare module "./item-base.mjs" {
     | keyof typeof pf1.config.implantTypes
     | keyof typeof pf1.config.buffTypes;
 
-  interface ItemBasePF {
+  interface ItemBasePF<Model = pf1.models.item.abstract.BaseItemModel> {
+    type: keyof typeof MODELS.ITEM;
     actions: Collection<string, pf1.components.Action>;
     changes: Collection<string, pf1.components.ItemChange>;
     scriptCalls: Collection<string, pf1.components.ItemScriptCall>;
     links: {
       charges: ItemPF | null;
     };
-    system: pf1.models.item.abstract.BaseItemModel;
+    system: Model;
   }
 }

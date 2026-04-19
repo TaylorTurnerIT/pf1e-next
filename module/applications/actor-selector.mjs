@@ -1,7 +1,5 @@
 import { AbstractDocumentSelector } from "@app/abstract-document-selector.mjs";
 
-/** @import { ActorSelectorOptions } from "./actor-selector" */
-
 /**
  * A specialized form application for selecting an Actor from a list of available choices
  *

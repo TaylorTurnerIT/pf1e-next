@@ -50,4 +50,30 @@ declare global {
   type Prettify<T> = {
     [K in keyof T]: T[K];
   } & {};
+
+  const MODELS = {
+    ACTOR: {
+      character: pf1.models.actor.CharacterModel,
+      npc: pf1.models.actor.NPCModel,
+      haunt: pf1.models.actor.HauntModel,
+      trap: pf1.models.actor.TrapModel,
+      vehicle: pf1.models.actor.VehicleModel,
+    },
+
+    ITEM: {
+      class: pf1.models.item.ClassModel,
+      race: pf1.models.item.RaceModel,
+      feat: pf1.models.item.FeatModel,
+      attack: pf1.models.item.AttackModel,
+      spell: pf1.models.item.SpellModel,
+      loot: pf1.models.item.LootModel,
+      weapon: pf1.models.item.WeaponModel,
+      equipment: pf1.models.item.EquipmentModel,
+      implant: pf1.models.item.ImplantModel,
+      consumable: pf1.models.item.ConsumableModel,
+      container: pf1.models.item.ContainerModel,
+      buff: pf1.models.item.BuffModel,
+      ammo: pf1.models.item.AmmoModel,
+    },
+  };
 }

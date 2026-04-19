@@ -207,7 +207,7 @@ export class VehicleModel extends BaseActorModel {
   }
 
   /**
-   * Called by  {@link ActorBasePF.getDefenses}
+   * Called by  {@link ActorPF.getDefenses}
    */
   getDefenses() {
     return {

@@ -119,7 +119,6 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
     const context = await super._prepareContext(options);
     context.isContainer = true;
 
-    /** @type {pf1.models.item.ContainerModel} */
     const system = this.item.system;
 
     context.units = {
@@ -269,7 +268,7 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
     // Re-open item summaries
     for (const itemId of this._expandedItems) {
       // Only display summaries of items that are still present
-      if (this.document.items.has(itemId)) {
+      if (this.item.items.has(itemId)) {
         const elem = html.querySelector(`.item-list > .item[data-item-id="${itemId}"]`);
         if (elem) this._toggleItemSummary(null, elem, { animation: false });
       } else {
@@ -530,7 +529,7 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
     } else {
       target.disabled = true;
 
-      const item = this.document.items.get(li.dataset.itemId);
+      const item = this.item.items.get(li.dataset.itemId);
 
       const confirm = await foundry.applications.api.DialogV2.confirm({
         window: {

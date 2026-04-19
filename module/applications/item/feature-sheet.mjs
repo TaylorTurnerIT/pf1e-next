@@ -29,12 +29,7 @@ export class FeatureSheetPF extends ActionItemSheetPF {
     const context = await super._prepareContext(options);
     context.isFeature = true;
 
-    /** @type {ActorPF} */
-    const actor = this.actor;
-
-    /** @type {ItemPF} */
     const item = this.item;
-    /** @type {pf1.models.item.FeatModel} */
     const system = item.system;
 
     context.isClassFeature = system.subType === "classFeat";

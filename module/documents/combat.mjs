@@ -528,7 +528,7 @@ export class CombatPF extends Combat {
   async _onExit(combatant) {
     await super._onExit(combatant);
 
-    /** @type {pf1.documents.actor.ActorBasePF | null} */
+    /** @type {pf1.documents.actor.ActorPF | null} */
     const actor = combatant.actor;
     if (!actor) return;
 

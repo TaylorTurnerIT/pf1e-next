@@ -30,7 +30,6 @@ export class AttackSheetPF extends ActionItemSheetPF {
     context.isAttack = true;
 
     const item = this.item;
-    /** @type {pf1.models.item.AttackModel} */
     const system = item.system;
 
     const isWeaponLike = system.subType === "weapon";

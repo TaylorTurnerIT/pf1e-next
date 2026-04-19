@@ -41,18 +41,18 @@ export class WeaponSheetPF extends PhysicalItemSheetPF {
    * Create Linked Attack
    *
    * @private
-   * @this {ItemSheetPF}
+   * @this {WeaponSheetPF}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
    */
   static async _onCreateLinkedAttack(event, target) {
     if (!this.actor) throw new Error(game.i18n.localize("PF1.Error.ItemNoOwner"));
 
-    if (this.item.type !== "weapon") throw new Error("Only weapons can be created linked attacks from!");
-
     const item = this.item;
 
-    const attackItem = pf1.documents.item.ItemAttackPF.fromItem(item);
+    if (item.type !== "weapon") throw new Error("Only weapons can be created linked attacks from!");
+
+    const attackItem = pf1.models.item.AttackModel.fromItem(item);
 
     // Show in quickbar only if if the original item is there
     attackItem.system.showInQuickbar = item.system.showInQuickbar;

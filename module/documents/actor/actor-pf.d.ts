@@ -1,38 +1,3 @@
-export type MovementType = "walk" | "fly" | "prone" | "burrow" | "crawl";
-
-export type Defenses = {
-  /**
-   * Damage Reduction
-   */
-  dr: any;
-  /**
-   * Energy Resistances
-   */
-  er: any;
-  /**
-   * Vulnerabilities
-   */
-  dv: any;
-  /**
-   * Immunities
-   */
-  di: any;
-  /**
-   * Hardness
-   */
-  h: number;
-};
-
-export type MovementInfo = {
-  speed: number;
-  run: boolean;
-};
-
-export type SourceInfoGroup = {
-  negative: SourceInfo[];
-  positive: SourceInfo[];
-};
-
 /**
  * Additional functionality added to {@link Actor.itemTypes} arrays.
  */
@@ -47,68 +12,43 @@ interface ItemTypesExtensions {
   getIdentifier(id: string);
 }
 
-/**
- * All items sorted by type.
- *
- * Also includes any module introduced types.
- */
-export type ItemTypesMap = {
-  /**
-   * Attacks
-   */
-  attack: pf1.documents.item.ItemPF<pf1.models.item.AttackModel>[] & ItemTypesExtensions;
-  /**
-   * Ammunition
-   */
-  ammo: pf1.documents.item.ItemPF<pf1.models.item.AmmoModel>[] & ItemTypesExtensions;
-  /**
-   * Buffs
-   */
-  buff: pf1.documents.item.ItemPF<pf1.models.item.BuffModel>[] & ItemTypesExtensions;
-  /**
-   * Classes
-   */
-  class: pf1.documents.item.ItemPF<pf1.models.item.ClassModel>[] & ItemTypesExtensions;
-  /**
-   * Consumables
-   */
-  consumable: pf1.documents.item.ItemPF<pf1.models.item.ConsumableModel>[] & ItemTypesExtensions;
-  /**
-   * Containers
-   */
-  container: pf1.documents.item.ItemPF<pf1.models.item.ConsumableModel>[] & ItemTypesExtensions;
-  /**
-   * Equipment
-   */
-  equipment: pf1.documents.item.ItemPF<pf1.models.item.EquipmentModel>[] & ItemTypesExtensions;
-  /**
-   * Implants
-   */
-  implant: pf1.documents.item.ItemPF<pf1.models.item.ImplantModel>[] & ItemTypesExtensions;
-  /**
-   * Feats/Features
-   */
-  feat: pf1.documents.item.ItemPF<pf1.models.item.FeatModel>[] & ItemTypesExtensions;
-  /**
-   * Loot
-   */
-  loot: pf1.documents.item.ItemPF<pf1.models.item.LootModel>[] & ItemTypesExtensions;
-  /**
-   * Race
-   */
-  race: pf1.documents.item.ItemPF<pf1.models.item.RaceModel>[] & ItemTypesExtensions;
-  /**
-   * Spells
-   */
-  spell: pf1.documents.item.ItemPF<pf1.models.item.SpellModel>[] & ItemTypesExtensions;
-  /**
-   * Weapons
-   */
-  weapon: pf1.documents.item.ItemPF<pf1.models.item.WeaponModel>[] & ItemTypesExtensions;
+export type MovementInfo = {
+  speed: number;
+  run: boolean;
 };
 
 declare module "./actor-pf.mjs" {
-  interface ClassInfo {
+  type MovementType = "walk" | "fly" | "prone" | "burrow" | "crawl";
+
+  type Defenses = {
+    /**
+     * Damage Reduction
+     */
+    dr: any;
+    /**
+     * Energy Resistances
+     */
+    er: any;
+    /**
+     * Vulnerabilities
+     */
+    dv: any;
+    /**
+     * Immunities
+     */
+    di: any;
+    /**
+     * Hardness
+     */
+    h: number;
+  };
+
+  type SourceInfoGroup = {
+    negative: SourceInfo[];
+    positive: SourceInfo[];
+  };
+
+  type ClassInfo = {
     _id: string;
     level: number;
     unlevel: number;
@@ -140,7 +80,7 @@ declare module "./actor-pf.mjs" {
       skill: number;
       alt: number;
     };
-  }
+  };
 
   type QuickAction = Readonly<{
     item: pf1.documents.item.ItemPF;
@@ -166,17 +106,29 @@ declare module "./actor-pf.mjs" {
     recharging: boolean;
   }>;
 
-  interface ActorPF {
+  /**
+   * All items sorted by type.
+   *
+   * Also includes any module introduced types.
+   */
+  type ItemTypesMap = {
+    [K in keyof typeof MODELS.ITEM]: Array<pf1.documents.item.ItemPF<InstanceType<(typeof MODELS.ITEM)[K]>>> &
+      ItemTypesExtensions;
+  };
+
+  interface ActorPF<Model = pf1.models.actor.abstract.BaseActorModel> {
     constructor: typeof ActorPF;
+
+    type: keyof typeof MODELS.ACTOR;
 
     classes: Record<string, ClassInfo>;
 
-    system: pf1.models.actor.abstract.BaseActorModel;
+    system: Model;
 
     /**
      * All changes from carried items and virtual ones.
      */
-    changes: Collection<ItemChange>;
+    changes: foundry.utils.Collection<string, ItemChange>;
 
     /**
      * Source info
@@ -209,7 +161,9 @@ declare module "./actor-pf.mjs" {
      * @hidden
      * @category Foundry API
      */
-    items: Collection<ItemPF>;
+    items: foundry.abstract.EmbeddedCollection<pf1.documents.item.ItemPF>;
+
+    itemTypes: ItemTypesMap;
   }
 
   type ActorRestData = {

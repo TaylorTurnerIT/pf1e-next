@@ -7,7 +7,7 @@ import { ActionUse } from "@actionUse/action-use.mjs";
  * Item document extension
  *
  * @template Model
- * @extends ItemBasePF
+ * @extends ItemBasePF<Model>
  * @hideconstructor
  */
 export class ItemPF extends ItemBasePF {

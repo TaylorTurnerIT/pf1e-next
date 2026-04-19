@@ -29,12 +29,7 @@ export class ImplantSheetPF extends PhysicalItemSheetPF {
     const context = await super._prepareContext(options);
     context.isImplant = true;
 
-    /** @type {ActorPF} */
-    const actor = this.actor;
-
     const item = this.item;
-    /** @type {pf1.models.item.ImplantModel} */
-    const system = item.system;
 
     context.subTypes = pf1.config.implantTypes;
 

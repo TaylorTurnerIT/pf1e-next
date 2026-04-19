@@ -29,11 +29,7 @@ export class BuffSheetPF extends ActionItemSheetPF {
     const context = await super._prepareContext(options);
     context.isBuff = true;
 
-    /** @type {ActorPF} */
-    const actor = this.actor;
-
     const item = this.item;
-    /** @type {pf1.models.item.BuffModel} */
     const system = item.system;
 
     context.noDurationTiming = !system.duration.units || ["turn", "combat"].includes(system.duration.units);

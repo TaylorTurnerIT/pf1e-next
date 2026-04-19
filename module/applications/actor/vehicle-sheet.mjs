@@ -183,7 +183,6 @@ export class VehicleSheetPF extends ActorSheetPF {
    * @returns {Promise<void>}
    */
   async _getTooltipContext(fullId, context) {
-    /** @type {ActorPF} */
     const actor = this.actor,
       system = actor.system;
 
@@ -365,7 +364,7 @@ export class VehicleSheetPF extends ActorSheetPF {
    * Select Driver
    *
    * @private
-   * @this {ActorSheetPFVehicle}
+   * @this {VehicleSheetPF}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
    */
@@ -394,7 +393,7 @@ export class VehicleSheetPF extends ActorSheetPF {
    * Edit Driver
    *
    * @private
-   * @this {ActorSheetPFVehicle}
+   * @this {VehicleSheetPF}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
    */
@@ -407,7 +406,7 @@ export class VehicleSheetPF extends ActorSheetPF {
    * Remove Driver
    *
    * @private
-   * @this {ActorSheetPFVehicle}
+   * @this {VehicleSheetPF}
    * @param {PointerEvent} _event
    * @param {HTMLElement} _target
    */
@@ -420,7 +419,7 @@ export class VehicleSheetPF extends ActorSheetPF {
    * Roll Saving Throw
    *
    * @private
-   * @this {ActorSheetPFVehicle}
+   * @this {VehicleSheetPF}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
    */
@@ -455,14 +454,14 @@ export class VehicleSheetPF extends ActorSheetPF {
    * Roll Driving Skill
    *
    * @private
-   * @this {ActorSheetPFVehicle}
+   * @this {VehicleSheetPF}
    * @param {PointerEvent} event
    * @param {HTMLElement} _target
    */
   static _onRollDriverSkill(event, _target) {
     event.preventDefault();
 
-    /** @type {ActorPF} */
+    /** @type {ActorPF<pf1.models.actor.abstract.BaseCharacterModel>} */
     const driver = fromUuidSync(this.actor.system.driver.uuid);
 
     if (!driver) {

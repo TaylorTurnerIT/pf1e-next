@@ -36,7 +36,7 @@ export function registerWoundThresholdsTests() {
         const cpack = game.packs.get("pf1.classes");
 
         const indexEntry = cpack.index.getName("Wizard");
-        /** @type {pf1.documents.item.ItemClassPF} */
+        /** @type {pf1.documents.item.ItemPF<pf1.models.item.ClassModel>} */
         const wizDoc = await cpack.getDocument(indexEntry._id);
 
         const cwiz = wizDoc.toObject();
