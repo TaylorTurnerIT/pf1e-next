@@ -844,6 +844,10 @@ export class BaseCharacterModel extends BaseActorModel {
     this._prepareSkills();
     this._prepareBooks();
 
+    this.asf = {
+      base: 0,
+    };
+
     // Deprecations
 
     this.attributes.spells ??= {};
