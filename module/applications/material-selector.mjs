@@ -17,11 +17,12 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
       submitOnChange: false,
       closeOnSubmit: false,
     },
-    classes: ["pf1", "material-selector", "standard-form"],
+    classes: ["pf1", "material-selector"],
     window: {
       icon: "fa-solid fa-list-check",
       minimizable: false,
       resizable: false,
+      contentClasses: ["standard-form"],
     },
     position: {
       width: 380,

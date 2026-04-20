@@ -3,7 +3,7 @@
   <label>{{localize label}}</label>
   <div class="form-fields">
     {{#if custom}}
-      <input type="text" name="{{value_ref}}" value="{{value}}" placeholder="{{localize label}}" {{disabled disabled}}>
+      <input type="text" name="{{value_ref}}" value="{{value}}" placeholder="{{localize label}}" {{disabled disabled}} required>
     {{else}}
       <select name="{{value_ref}}" {{disabled disabled}}>
         {{selectOptions choices selected=value blank=(localize "PF1.None")}}
@@ -39,7 +39,7 @@
 </div>
 {{/inline}}
 
-<section class="form-body {{cssClass}}" data-tooltip-class="pf1">
+<section class="main-content" data-tooltip-class="pf1">
   {{!-- Base Material --}}
   {{> "material" label="PF1.Materials.Base" value_ref=materials.basic.normal.ref value=materials.basic.normal.value custom_ref=materials.basic.custom.ref custom=materials.basic.custom.value choices=choices.basics disabled=(not hasBase)}}
 
@@ -49,5 +49,5 @@
   {{!-- Material Addon --}}
   {{#if choices.addons.length}}
     {{> "addons" label="PF1.Materials.Addon" reference=materials.addons.ref}}
-  {{/if}}
+  {{/if}} 
 </section>

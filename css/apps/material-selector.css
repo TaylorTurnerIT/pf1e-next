@@ -1,8 +1,15 @@
 .application.pf1.material-selector {
-  .window-content {
+  :where(.window-content) {
+    .main-content {
+      display: flex;
+      flex-flow: column nowrap;
+      gap: 0.3rem;
+    }
+
     .material-list {
       list-style: none;
       padding: 0;
+      margin: 0;
     }
   }
 }
