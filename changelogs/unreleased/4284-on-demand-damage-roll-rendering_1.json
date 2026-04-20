@@ -1,0 +1,5 @@
+{
+  "issue": "4284",
+  "type": "Changelog",
+  "message": "`/damage` and `/heal` cards now render their result on-demand instead of pre-baking it."
+}

@@ -140,6 +140,7 @@ export class ChatMessagePF extends foundry.documents.ChatMessage {
         else this.title = title;
         break;
       }
+      case "damage":
       case "check":
         break;
     }
@@ -182,6 +183,9 @@ export class ChatMessagePF extends foundry.documents.ChatMessage {
     switch (this.type) {
       case "check":
         html.classList.add("basic-check", "pf1");
+        break;
+      case "damage":
+        html.classList.add("damage-card", "pf1");
         break;
       case "item":
         html.classList.add("item-card", "pf1");
@@ -305,6 +309,9 @@ Hooks.on("renderChatMessageHTML", function messageHookPriorityHack(msg, html) {
 
         html.querySelector(".message-content").append(template.content);
       }
+      break;
+    case "damage":
+      html.classList.add("damage-card", "pf1");
       break;
     case "item":
       html.classList.add("item-card", "pf1");

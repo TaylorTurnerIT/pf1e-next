@@ -394,7 +394,8 @@
       },
       "action": {
         "htmlFields": ["item.description", "action.description"]
-      }
+      },
+      "damage": {}
     }
   },
   "compatibility": {

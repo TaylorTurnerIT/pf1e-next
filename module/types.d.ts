@@ -56,6 +56,7 @@ type Slug = string & { __brand?: "Slug" };
 
 type ActorTypes = keyof typeof MODELS.ACTOR;
 type ItemTypes = keyof typeof MODELS.ITEM;
+type MessageTypes = keyof typeof MODELS.MESSAGE;
 
 /**
  * Generic data in all documents.

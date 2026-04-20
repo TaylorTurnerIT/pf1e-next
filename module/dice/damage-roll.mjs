@@ -30,6 +30,8 @@ export class DamageRoll extends RollPF {
     }
   }
 
+  static CHAT_TEMPLATE = "systems/pf1/templates/chat/damage-roll.hbs";
+
   /**
    * Types of damage rolls with regard to their critical status.
    *
@@ -69,5 +71,30 @@ export class DamageRoll extends RollPF {
    */
   get isCritical() {
     return this.type === this.constructor.TYPES.CRITICAL;
+  }
+
+  async render({ flavor, template = this.constructor.CHAT_TEMPLATE, isPrivate = false } = {}) {
+    if (!this._evaluated) await this.evaluate({ allowInteractive: !isPrivate });
+
+    const isHealing = this.options.healing ?? false;
+
+    const templateData = {
+      formula: isPrivate ? "???" : this.formula,
+      flavor: isPrivate ? null : (flavor ?? this.options.flavor),
+      user: game.user.id,
+      details: isPrivate ? "" : await this.getTooltip(),
+      get tooltip() {
+        return this.details;
+      },
+      total: isPrivate ? "?" : pf1.utils.limitPrecision(this.total, 2),
+      hasDetails: isPrivate ? false : true,
+      value: {
+        total: this.total * (isHealing ? -1 : 1),
+        half: Math.floor(this.total / 2) * (isHealing ? -1 : 1),
+      },
+      isHealing: this.options.healing,
+    };
+
+    return foundry.applications.handlebars.renderTemplate(template, templateData);
   }
 }

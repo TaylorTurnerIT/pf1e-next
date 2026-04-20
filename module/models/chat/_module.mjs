@@ -1,4 +1,5 @@
-export { BaseMessageModel } from "./base-message.mjs";
-export { ItemMessageModel } from "./item-message.mjs";
-export { ActionMessageModel } from "./action-message.mjs";
-export { CheckMessageModel } from "./check-message.mjs";
+export * from "./base-message.mjs";
+export * from "./item-message.mjs";
+export * from "./action-message.mjs";
+export * from "./check-message.mjs";
+export * from "./damage-message.mjs";

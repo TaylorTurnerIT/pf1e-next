@@ -2,6 +2,10 @@
 .chat-message.pf1 {
   .message-content {
     .dice-result {
+      .part-formula {
+        text-align: left;
+      }
+
       .roll-total {
         &.dice-total {
           font-family: var(--font-sans);

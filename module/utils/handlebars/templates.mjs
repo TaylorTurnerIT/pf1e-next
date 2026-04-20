@@ -27,6 +27,8 @@ const templatePaths = /** @type {const} */ ([
 
   // Chat
   "systems/pf1/templates/chat/roll-ext.hbs",
+  "systems/pf1/templates/chat/damage-roll.hbs",
+
   "systems/pf1/templates/chat/defense-card.hbs",
   "systems/pf1/templates/chat/defense-card-vehicle.hbs",
 

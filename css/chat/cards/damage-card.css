@@ -1,12 +1,14 @@
 .chat-message {
   .pf1.damage-card {
-    text-align: center;
-
     h2 {
+      margin: 0;
+
       background-color: var(--pf1-bg-dark-05);
       font-size: var(--font-size-18);
       font-variant: small-caps;
       font-weight: bold;
+
+      text-align: center;
 
       /* Following are to match v12 and earlier style */
       line-height: 1.2;
@@ -16,14 +18,21 @@
 
     .roll-total {
       border: none;
-
       font-size: var(--font-size-20);
     }
 
-    .inline-roll {}
+    .dice-result {
+      order: unset; /* Fix Foundry styling */
+    }
 
     .card-buttons {
-      order: 5; /* Fix Foundry styling */
+      display: flex;
+      flex-flow: row nowrap;
+      gap: 3px;
+
+      > button {
+        flex: 1;
+      }
     }
   }
 }

@@ -204,10 +204,13 @@ Hooks.once("init", function pf1Init() {
   // Chat
   CONFIG.ChatMessage.documentClass = documents.ChatMessagePF;
 
-  CONFIG.ChatMessage.dataModels.base = models.chat.BaseMessageModel;
-  CONFIG.ChatMessage.dataModels.item = models.chat.ItemMessageModel;
-  CONFIG.ChatMessage.dataModels.action = models.chat.ActionMessageModel;
-  CONFIG.ChatMessage.dataModels.check = models.chat.CheckMessageModel;
+  Object.assign(CONFIG.ChatMessage.dataModels, {
+    base: models.chat.BaseMessageModel,
+    item: models.chat.ItemMessageModel,
+    action: models.chat.ActionMessageModel,
+    check: models.chat.CheckMessageModel,
+    damage: models.chat.CheckMessageModel,
+  });
 
   // UI classes
   CONFIG.ui.items = applications.ItemDirectoryPF;

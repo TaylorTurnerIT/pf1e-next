@@ -75,5 +75,12 @@ declare global {
       buff: pf1.models.item.BuffModel,
       ammo: pf1.models.item.AmmoModel,
     },
+    MESSAGE: {
+      base: pf1.models.chat.BaseMessageModel,
+      item: pf1.models.chat.ItemMessageModel,
+      action: pf1.models.chat.ActionMessageModel,
+      check: pf1.models.chat.CheckMessageModel,
+      damage: pf1.models.chat.DamageMessageModel,
+    },
   };
 }

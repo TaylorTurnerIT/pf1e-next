@@ -7,7 +7,7 @@
  * @param {object} options - Additional options
  */
 export async function command(command, message, comment, options) {
-  command = command.toLowerCase();
+  command = command.normalize("NFD").toLowerCase();
 
   console.debug("PF1 | Chat Command:", { command, formula: message, comment });
 
@@ -24,37 +24,20 @@ export async function command(command, message, comment, options) {
       case "h":
       case "heal": {
         rollData ??= actor?.getRollData() ?? {};
-        const roll = await new Roll(message, rollData).evaluate();
+        const roll = await new pf1.dice.DamageRoll(message, rollData).evaluate();
 
-        const isHealing = /^H/i.test(command);
-        const content = await foundry.applications.handlebars.renderTemplate(
-          "systems/pf1/templates/chat/simple-damage.hbs",
-          {
-            actor,
-            token,
-            isHealing,
-            css: isHealing ? "heal" : "damage",
-            value: {
-              total: roll.total * (isHealing ? -1 : 1),
-              half: Math.floor(roll.total / 2) * (isHealing ? -1 : 1),
-            },
-            roll,
-            total: roll.total,
-            details: await roll.getTooltip(),
-            hasDetails: roll.terms.length > 1 || !roll.isDeterministic,
-          }
-        );
+        const isHealing = command.startsWith("h");
+        roll.options.healing = isHealing;
 
         const chatOptions = {
-          // TODO: Apply custom message type
+          type: "damage",
           rolls: [roll],
           flavor: comment,
           sound: CONFIG.sounds.dice,
           speaker,
           rollMode: game.settings.get("core", "rollMode"),
-          content,
           system: {
-            subject: { health: isHealing ? "healing" : "damage" },
+            healing: isHealing,
           },
         };
 
