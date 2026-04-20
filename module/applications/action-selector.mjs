@@ -76,7 +76,7 @@ export class ActionSelector extends HandlebarsApplicationMixin(DocumentSheetV2) 
 
   /**
    * @param {object} options - Options
-   * @param {ItemPF} options.document - Item to select action for.
+   * @param {pf1.documents.item.ItemPF<pf1.models.item.abstract.ActionItemModel>} options.document - Item to select action for.
    * @param {object} renderOptions - Options passed to application rendering
    * @returns {Promise<ChatMessage|object|undefined>} - Result of ItemPF.use() for selected action
    */

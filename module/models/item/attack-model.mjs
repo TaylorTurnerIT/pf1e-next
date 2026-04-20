@@ -1,6 +1,10 @@
 import { ActionItemModel } from "./abstract/action-item-model.mjs";
 
 /**
+ * Attack item
+ *
+ * Non-specific combat related actions. Mainly used to populate the combat tab.
+ *
  * @hideconstructor
  */
 export class AttackModel extends ActionItemModel {

@@ -163,7 +163,7 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
     return `${this.item.name}: ${this.action.name}`;
   }
 
-  /** @type {ItemPF} */
+  /** @type {pf1.documents.item.ItemPF<pf1.models.item.abstract.ActionItemModel>} */
   get item() {
     return this.action.item;
   }
@@ -406,7 +406,7 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
     // TODO: Should be allowed for most things eventually that can be class linked and once class key ability can be configured.
     context.choices ??= {};
     context.hasKeyAbility = this.item?.type === "spell";
-    const keyAbility = this.item?.spellbook?.ability;
+    const keyAbility = this.item?.system.spellbook?.ability;
     const keyAbilityLabel = pf1.config.abilities[keyAbility];
 
     context.choices.ability = {

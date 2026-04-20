@@ -5,5 +5,17 @@
       flex-flow: column nowrap;
       gap: 0.5rem;
     }
+
+    header.information {
+      img.image {
+        flex: 0 24px;
+      }
+
+      .container {
+        .form-fields {
+          justify-content: flex-start;
+        }
+      }
+    }
   }
 }

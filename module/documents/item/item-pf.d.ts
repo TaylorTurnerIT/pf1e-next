@@ -153,9 +153,57 @@ interface LabelObject {
 }
 
 declare module "./item-pf.mjs" {
-  interface ItemPF<Model = pf1.models.item.abstract.BaseItemModel> {
-    actor: pf1.documents.actor.ActorPF | null;
+  /**
+   * All available subtypes for items.
+   *
+   * @hidden
+   */
+  type ItemSubtypes =
+    | ConsumableType
+    | FeatType
+    | AmmoType
+    | keyof typeof pf1.config.attackTypes
+    | keyof typeof pf1.config.classTypes
+    | keyof typeof pf1.config.weaponTypes
+    | keyof typeof pf1.config.implantTypes
+    | keyof typeof pf1.config.buffTypes;
 
+  interface ItemPF<Model = pf1.models.item.abstract.BaseItemModel> {
+    constructor: typeof ItemPF;
+
+    /**
+     * @hidden
+     */
+    name: string;
+    /**
+     * @hidden
+     */
+    readonly id: string;
+    /**
+     * @hidden
+     */
+    sort: number;
+
+    /**
+     * @hidden
+     */
+    actor: pf1.documents.actor.ActorPF | null;
+    system: Model;
+    /**
+     * @hidden
+     */
     apps: Record<string, foundry.applications.api.ApplicationV2>;
+    /**
+     * @hidden
+     */
+    effects: foundry.utils.Collection<string, pf1.documents.ActiveEffectPF>;
+
+    type: ItemTypes;
+    actions: foundry.utils.Collection<string, pf1.components.Action>;
+    changes: foundry.utils.Collection<string, pf1.components.ItemChange>;
+    scriptCalls: foundry.utils.Collection<string, pf1.components.ItemScriptCall>;
+    links: {
+      charges: ItemPF | null;
+    };
   }
 }

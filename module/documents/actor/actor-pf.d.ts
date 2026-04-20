@@ -107,7 +107,7 @@ declare module "./actor-pf.mjs" {
   }>;
 
   /**
-   * All items sorted by type.
+   * All items sorted by type for `.itemTypes`.
    *
    * Also includes any module introduced types.
    */
@@ -119,7 +119,7 @@ declare module "./actor-pf.mjs" {
   interface ActorPF<Model = pf1.models.actor.abstract.BaseActorModel> {
     constructor: typeof ActorPF;
 
-    type: keyof typeof MODELS.ACTOR;
+    type: ActorTypes;
 
     classes: Record<string, ClassInfo>;
 

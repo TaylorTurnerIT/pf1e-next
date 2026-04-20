@@ -1,6 +1,10 @@
 import { ActionItemModel } from "./abstract/action-item-model.mjs";
 
 /**
+ * Feature item model
+ *
+ * Class features, feats, traits, templates, racial traits, etc.
+ *
  * @hideconstructor
  */
 export class FeatModel extends ActionItemModel {

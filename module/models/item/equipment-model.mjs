@@ -1,6 +1,10 @@
 import { PhysicalItemModel } from "./abstract/physical-item-model.mjs";
 
 /**
+ * Equipment item
+ *
+ * Armor, shields, wondrous items, etc.
+ *
  * @hideconstructor
  */
 export class EquipmentModel extends PhysicalItemModel {

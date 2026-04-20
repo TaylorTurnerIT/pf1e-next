@@ -1300,7 +1300,7 @@ export class BaseCharacterModel extends BaseActorModel {
    *
    * @deprecated
    * @internal
-   * @returns {{spells:ItemSpellPF[], books:Record<string,Spellbook>}} Spellbook cache
+   * @returns {{spells:pf1.documents.item.ItemPF<pf1.models.item.SpellModel>[], books:Record<string,Spellbook>}} Spellbook cache
    */
   _generateSpellbookCache() {
     const bookKeys = new Set(Object.keys(this.spells));
@@ -1335,7 +1335,7 @@ export class BaseCharacterModel extends BaseActorModel {
    * Checks if there's any matching proficiency
    *
    * @abstract
-   * @param {pf1.document.item.ItemEquipmentPF} item - The item to check for.
+   * @param {pf1.document.item.ItemPF<pf1.models.item.EquipmentModel>} item - The item to check for.
    * @returns {boolean} Whether the actor is proficient with that item.
    */
   hasArmorProficiency(item) {
@@ -1346,7 +1346,7 @@ export class BaseCharacterModel extends BaseActorModel {
    * Test if actor is proficient with specified weapon.
    *
    * @abstract
-   * @param {ItemPF} item - Item to test
+   * @param {pf1.documents.item.ItemPF} item - Item to test
    * @param {object} [options] - Additional options
    * @param {boolean} [options.override=true] - Allow item's proficiency override to influence the result.
    * @returns {boolean} - Proficiency state
@@ -2254,7 +2254,7 @@ export class BaseCharacterModel extends BaseActorModel {
 
     /**
      * @param {number} value - Amount of health to add
-     * @param {ItemPF} source - Source item
+     * @param {pf1.documents.item.ItemPF<pf1.models.item.ClassModel>} source - Source item
      */
     function pushHealth(value = 0, source) {
       const fcb = pf1.config.favoredClassTypes.has(source.subType) ? source.system.fc?.hp?.value || 0 : 0;
@@ -2302,7 +2302,7 @@ export class BaseCharacterModel extends BaseActorModel {
     }
 
     /**
-     * @param {ItemPF} source - Source item
+     * @param {pf1.documents.item.ItemPF<pf1.models.item.ClassModel>} source - Source item
      */
     function manualHealth(source) {
       let health = source.system.hp;
@@ -2312,7 +2312,7 @@ export class BaseCharacterModel extends BaseActorModel {
     }
 
     /**
-     * @param {ItemPF} source - Class granting health
+     * @param {pf1.documents.item.ItemPF<pf1.models.item.ClassModel>} source - Class granting health
      * @param {object} config - Class type configuration
      * @param {number} config.rate - Automatic HP rate
      * @param {boolean} config.maximized - Is this class allowed to grant maximized HP
@@ -2355,7 +2355,7 @@ export class BaseCharacterModel extends BaseActorModel {
     /**
      * Compute and push health, tracking the remaining maximized levels.
      *
-     * @param {ItemPF[]} sources - Health source classes
+     * @param {pf1.documents.item.ItemPF<pf1.models.item.ClassModel>[]} sources - Health source classes
      * @param {object} config - Configuration for this class type
      * @param {boolean} config.auto - Automatic health enabled
      * @param {object} state - State tracker for auto health

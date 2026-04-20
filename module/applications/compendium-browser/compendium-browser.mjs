@@ -304,7 +304,13 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
    *
    * @abstract
    */
-  static _prepareIndexing() {}
+  static _prepareIndexing() {
+    const containerPath = "flags.pf1.container";
+
+    if (!CONFIG.Item.compendiumIndexFields.includes(containerPath)) {
+      CONFIG.Item.compendiumIndexFields.push(containerPath);
+    }
+  }
 
   /**
    * Map an entry from a compendium to the format used by the browser.
@@ -318,6 +324,9 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
 
     // NOTE: This decouples the entry from the compendium; it will no longer be refreshed automatically, but changes will stick
     const result = isDocument ? entry.toObject() : foundry.utils.deepClone(entry);
+
+    const container = pf1.documents.item.ItemPF.getContainer(result, pack);
+    if (container) return null;
 
     /** @type {foundry.abstract.TypeDataModel} */
     const model = CONFIG[this.documentName].dataModels[entry.type];
@@ -578,6 +587,9 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
       metadata: {
         label: collection.name,
         packageType: "world",
+      },
+      get(id) {
+        return game.items.get(id);
       },
     };
 

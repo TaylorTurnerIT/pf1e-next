@@ -76,7 +76,7 @@ export function isValidChangeTarget(data, { actor, item } = {}) {
  * @param {"buffs"|"contextNotes"} type - Type of targets to fetch
  * @param {object} context - Additional context
  * @param {ActorPF} [context.actor] - Actor for which to specifically get buff targets.
- * @param {ItemPF} [context.item] - Item on which this change is on.
+ * @param {pf1.documents.item.ItemPF} [context.item] - Item on which this change is on.
  * @returns {Record<string, BuffTargetItem>} The resulting array of buff targets.
  */
 export function getBuffTargets(type, { actor, item } = {}) {
@@ -526,4 +526,24 @@ export function getSkipDialog(key, reverse) {
   /** @type {boolean} */
   const setting = game.settings.get("pf1", key);
   return reverse ? !setting : setting;
+}
+
+/**
+ * Get Unique ID within collection
+ *
+ * For generating an ID viable for Keep ID.
+ *
+ * @param {foundry.documents.abstract.DocumentCollection} collection
+ * @param {string} [id] - Starting ID
+ * @param {Set<string>} [ids] - Disallowed IDs
+ * @returns {string} - Unique ID
+ */
+export function getUniqueId(collection, id = foundry.utils.randomID(), ids = new Set()) {
+  // Use index for compendium collections
+  if (collection instanceof foundry.documents.collections.CompendiumCollection) {
+    collection = collection.index;
+  }
+
+  while (collection.has(id) || ids.has(id)) id = foundry.utils.randomID();
+  return id;
 }

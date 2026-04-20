@@ -62,7 +62,7 @@ export class AlignmentChangeEditor extends HandlebarsApplicationMixin(DocumentSh
   }
 
   /**
-   * @type {ItemPF}
+   * @type {pf1.documents.item.ItemPF}
    */
   get item() {
     return this.document;

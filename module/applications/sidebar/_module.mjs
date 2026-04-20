@@ -1,2 +1,3 @@
 export * from "./actor-directory.mjs";
 export * from "./item-directory.mjs";
+export * from "./compendium.mjs";

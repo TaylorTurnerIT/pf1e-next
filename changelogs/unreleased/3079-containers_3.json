@@ -1,0 +1,5 @@
+{
+  "issue": "3079",
+  "type": "API",
+  "message": "⚠️ Items in containers now show up in the main item collections and require additional handling to avoid. `ItemPF#inContainer`, `ItemPF#container` and some other utility features were added to help this along."
+}

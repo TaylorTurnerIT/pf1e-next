@@ -158,7 +158,7 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
    *
    * @internal
    * @category Document
-   * @param {ItemPF} item - the item to add to the actor's resources
+   * @param {pf1.documents.item.ItemPF} item - the item to add to the actor's resources
    * @param {object} [options] - extra options
    * @param {boolean} [options.warnOnDuplicate] - Skips warning if item tag already exists in dictionary flags
    * @returns {boolean} True if resources were set
@@ -197,7 +197,7 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
    *
    * @experimental
    * @abstract
-   * @param {ItemPF} item
+   * @param {pf1.documents.item.ItemPF} item
    */
   _onItemReady(item) {
     this._updateResource(item, { warnOnDuplicate: false });

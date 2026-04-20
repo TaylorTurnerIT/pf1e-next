@@ -33,7 +33,8 @@ const MUST_COMMIT = /** @type {const} */ ({
     Actor: [...PRIMARY_ACTORS],
     // .links.classAssociations -> .links.supplements
     // .effectNotes & .attackNotes -> .notes
-    Item: ["class", ...ACTION_ITEMS],
+    // .items unfolding
+    Item: ["class", "container", ...ACTION_ITEMS],
   },
 });
 
@@ -1138,7 +1139,12 @@ export async function migrateItem(item) {
     await item.update(updateData, contextMarker());
   }
 
-  await migrateItemActiveEffects(item);
+  const updates = await migrateItemActiveEffects(item);
+  updated ||= updates?.length > 0;
+
+  if (item.type === "container") {
+    await migrateContainer(item);
+  }
 
   return updated ? item : null;
 }
@@ -1146,7 +1152,7 @@ export async function migrateItem(item) {
 /**
  * Migrate active effects on an item.
  *
- * @param {Item} item
+ * @param {foundry.documents.Item} item
  * @returns {Promise<ActiveEffect[]|null>} - Updated active effects, or null if no updates were needed.
  */
 export async function migrateItemActiveEffects(item) {
@@ -1280,10 +1286,6 @@ export async function migrateItemData(itemData, actor = null, { item, _depth = 0
     _migrateClassAssociationsToSupplements(itemData, updateData, systemUpdate);
   }
 
-  if (itemData.type === "container") {
-    await migrateContainer(itemData, { updateData, systemUpdate, item });
-  }
-
   await _migrateItemDataActiveEffects(itemData, updateData);
 
   // Migrate actions
@@ -1388,61 +1390,118 @@ function _migrateSpellPreparation(itemData, actorData) {
 /**
  * Migrate Container Item
  *
- * @param {object} itemData - Item data
- * @param {object} options - Additional options
- * @param {pf1.documents.item.ItemContainerPF} options.item - Item document
- * @param {number} [options._depth] - Internal tracker
- * @param {object} [options.updateData] - Update data
- * @param options.systemUpdate
- * @returns {object} - Update data
+ * @param {pf1.documents.item.ItemPF} container - Container document
+ * @returns {object | void} - Update data
+ * @since v10
  */
-export async function migrateContainer(itemData, { updateData, systemUpdate, item, _depth = 0 } = {}) {
-  if (itemData.type !== "container") return;
+export async function migrateContainer(container) {
+  const ids = new Set();
 
-  const oldItems = itemData.flags?.pf1?.pendingMigration?.inventoryItems;
-  if (!oldItems) return;
+  const items = getOldContainerContents(container);
+  if (!items?.length) return;
 
-  // Migrate container .inventoryItems array to .items map
-  // Introduced with PF1 v10
-  if (!Array.isArray(oldItems)) return;
+  console.debug('PF1 | Migration | Unfolding container "%s" [%s]', container.name, container.uuid);
 
-  const actor = item?.actor;
-
-  const items = {};
-
-  for (const rawOldItem of oldItems) {
-    // Deal with corrupt items or v9 or older items
-    rawOldItem._id ||= foundry.utils.randomID(16);
-
-    try {
-      // Apply Foundry's own migrations in case this is outdated
-      const oldItem = await Item.fromImport(rawOldItem, { strict: false });
-
-      // System migration
-      const newData = oldItem.toObject();
-      const itemUpdateData = await migrateItemData(oldItem.toObject(), actor, { _depth: 0 });
-      foundry.utils.mergeObject(newData, itemUpdateData, { performDeletions: true });
-
-      items[newData._id] = newData;
-    } catch {
-      console.error("Failed to migrate container content:", { item: rawOldItem, parent: item, actor });
-    }
+  const rootItems = [...items];
+  for (const item of rootItems) {
+    migrateContainerContents(container, item, items, ids, container.collection);
   }
 
-  updateData ??= {};
-  foundry.utils.setProperty(updateData, "flags.pf1.-=pendingMigration", null);
+  const context = { keepId: true };
 
-  if (_depth === 0) {
-    if (updateData["==system"]) {
-      systemUpdate.items = items;
-    } else {
-      systemUpdate["==items"] = items;
-    }
+  // Actor
+  if (container.actor) context.parent = container.actor;
+  // Compendium
+  else if (container.pack) context.pack = container.pack;
+  // Items directory works as is
+
+  // Clear data
+  const itemUpdate = {
+    flags: { pf1: { pendingMigration: { "-=items": null, "-=inventoryItems": null } } },
+    "==system": container.system.toObject(),
+  };
+
+  const created = await Item.create(items, context);
+  if (created?.length === items.length) {
+    await container.update(itemUpdate);
   } else {
-    systemUpdate.items = items;
+    console.error(
+      "PF1 | Migration | Failed to unfold all contained items from %s [%s]",
+      container.name,
+      container.uuid
+    );
   }
 
-  return updateData;
+  return [container, ...created];
+}
+
+/**
+ * @param {pf1.documents.item.ItemPF | object} container
+ * @param {object} item
+ * @param {object[]} items
+ * @param {Set<string>} ids
+ * @param {foundry.utils.Collection} collection
+ * @param _depth
+ * @since PF1 vNEXT
+ */
+function migrateContainerContents(container, item, items, ids, collection, _depth = 0) {
+  // Mark parent item
+  foundry.utils.setProperty(item, "flags.pf1.container", container._id);
+
+  // Inherit folder if outside of actors, otherwise delete folder
+  if (collection instanceof foundry.abstract.EmbeddedCollection) {
+    delete item.folder;
+  } else {
+    item.folder = container.folder?.id ?? container.folder;
+  }
+
+  // Ensure unique ID
+  item._id = pf1.utils.internal.getUniqueId(collection, item._id, ids);
+  ids.add(item._id);
+
+  if (item.type !== "container") return;
+
+  const oldItems = getOldContainerContents(item);
+
+  if (!(item instanceof Item)) {
+    delete item.system?.inventoryItems;
+    delete item.system?.items;
+  }
+
+  delete item.flags.pf1.pendingMigration?.inventoryItems;
+  delete item.flags.pf1.pendingMigration?.items;
+
+  for (const cItem of oldItems) {
+    migrateContainerContents(item, cItem, items, ids, collection, _depth + 1);
+    items.push(cItem);
+  }
+}
+
+/**
+ * Get Container contents needing migration
+ *
+ * @param {object} container - Container item data
+ * @returns {object[]}
+ * @since PF1 vNEXT
+ */
+function getOldContainerContents(container) {
+  // Convert to temporary document to invoke migrateData()
+  if (!(container instanceof Item)) container = new Item.implementation(foundry.utils.deepClone(container));
+
+  if (!container.flags.pf1?.pendingMigration) return [];
+
+  // v10 and prior array inventory
+  const oldItems = container.flags.pf1.pendingMigration.inventoryItems ?? [];
+  // v11 record inventory
+  const oldItemsV11 = container.flags.pf1.pendingMigration.items;
+  if (oldItemsV11 && Object.keys(oldItemsV11).length) {
+    for (const [key, cItemData] of Object.entries(oldItemsV11)) {
+      cItemData._id = key;
+      oldItems.push(cItemData);
+    }
+  }
+
+  return oldItems;
 }
 
 // Added with PF1 v10

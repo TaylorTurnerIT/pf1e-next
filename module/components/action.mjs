@@ -749,7 +749,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    * @category Document
    * @param {ActionData | ActionData[]} data - Data to initialize the action(s) with.
    * @param {object} context - An object containing update context information.
-   * @param {ItemPF} [context.parent] - The parent entity to create the action within.
+   * @param {pf1.documents.item.ItemPF<pf1.models.item.abstract.ActionItemModel>} [context.parent] - The parent entity to create the action within.
    * @throws {Error} - If the action has no parent
    * @returns {Promise<Action[]>} - The resulting actions
    */
@@ -795,7 +795,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    * Parent item
    *
    * @category Document
-   * @type {ItemPF|undefined}
+   * @type {pf1.documents.item.ItemPF<pf1.models.item.abstract.ActionItemModel> | void}
    */
   get item() {
     return this.parent?.parent;

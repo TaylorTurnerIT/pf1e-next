@@ -334,7 +334,11 @@ export class ActionItemSheetPF extends ItemSheetPF {
     const rollData = action.getRollData();
 
     // For actions (embedded into a parent item), show only the action's summary instead of a complete one
-    const { actionDescription, properties } = await action.getChatData({ chatcard: false, rollData });
+    const { actionDescription, properties } = await action.item.system.getChatData({
+      chatcard: false,
+      rollData,
+      actionId: action.id,
+    });
 
     // Toggle summary
     if (li.classList.contains("expanded")) {

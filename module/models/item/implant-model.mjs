@@ -1,6 +1,10 @@
 import { PhysicalItemModel } from "./abstract/physical-item-model.mjs";
 
 /**
+ * Implant item model
+ *
+ * Cybernetics, magic tattoos, necrografts, demonic implants, piercings, etc.
+ *
  * @hideconstructor
  */
 export class ImplantModel extends PhysicalItemModel {

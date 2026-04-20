@@ -1,7 +1,9 @@
 import { PhysicalItemModel } from "./abstract/physical-item-model.mjs";
 
 /**
- * Datamodel for `loot` items
+ *  Loot item model
+ *
+ * Gear, trade goods, etc.
  *
  * @hideconstructor
  */

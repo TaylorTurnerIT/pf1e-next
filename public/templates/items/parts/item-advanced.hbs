@@ -1,3 +1,14 @@
+<header class="information">
+  {{#with container}}
+  <div class="form-group container">
+    <label>{{localize "TYPES.Item.container"}}</label>
+    <div class="form-fields" data-container-item-id="{{id}}">
+      <img class="image" src="{{img}}" width="24" height="24">
+      <label class="item-name">{{name}}</label>
+    </div>
+  {{/with}}
+</header>
+
 {{! Configuration }}
 <div class="configuration form-group stacked">
   {{! Hide From Token }}

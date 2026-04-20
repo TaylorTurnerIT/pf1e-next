@@ -2,6 +2,10 @@ import { PhysicalItemModel } from "./abstract/physical-item-model.mjs";
 import { fixFields } from "../utils.mjs";
 
 /**
+ * Consumable item
+ *
+ * For potions, wands, scrolls, drugs, etc.
+ *
  * @hideconstructor
  */
 export class ConsumableModel extends PhysicalItemModel {

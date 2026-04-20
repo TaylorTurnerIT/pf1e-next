@@ -1,0 +1,5 @@
+{
+  "issue": "3079",
+  "type": "Changelog",
+  "message": "Container handling refactored from ground up. Many common interactions are now drastically faster and more reliable, while some are slower (notably copying or moving a container)."
+}

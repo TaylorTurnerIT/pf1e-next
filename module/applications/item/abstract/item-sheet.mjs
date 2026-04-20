@@ -319,9 +319,6 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       }
     }
 
-    // Include sub-items
-    context.items = item.items?.map((i) => i.toObject()) ?? [];
-
     context.canShareResource = pf1.const.chargeSharingItems.has(item.type);
     context.chargeSource = item.links.charges;
     context.isChargeLinked = item.system.uses?.source?.length;
@@ -601,6 +598,9 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     } else if (actorData?.resources?.[system.tag]) {
       context.resourceTag = system.tag;
     }
+
+    // Container info
+    context.container = this.item.container;
 
     return context;
   }
@@ -1635,7 +1635,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
    * Handle item drop events
    *
    * @param {Event} event     - The originating drop event
-   * @param {ItemPF} srcDoc   - The dropped item document
+   * @param {pf1.documents.item.ItemPF} srcDoc   - The dropped item document
    * @param {object} dropData - The drop data
    * @returns {Promise<void>}
    */
@@ -1703,7 +1703,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       case pf1.const.dragTypes.action: {
         const actionData = srcDoc.toObject();
 
-        /** @type {ItemPF} */
+        /** @type {pf1.documents.item.ItemPF<pf1.models.item.abstract.ActionItemModel>} */
         const parentItem = srcDoc.item;
 
         const actionId = actionData._id || dropData.actionId;
@@ -2284,6 +2284,8 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       if (type && item.type !== type) return false;
       if (subType && item.subType !== subType) return false;
 
+      if (item.inContainer) return false; // TODO (#3080): Allow access under certain circumstances
+
       if (isCharge) {
         if (!pf1.const.chargeSharingItems.has(item.type)) return false;
         if (!item.system.tag) return false; // Untagged items do not have resources
@@ -2604,7 +2606,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     const change = await fromUuid(data.uuid);
     const chData = change.toObject();
 
-    /** @type {ItemPF} */
+    /** @type {pf1.documents.item.ItemPF} */
     const parentItem = change.document;
 
     const changeId = chData._id || data.changeId;

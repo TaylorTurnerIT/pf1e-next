@@ -216,7 +216,7 @@ export class SpellModel extends ActionItemModel {
   /**
    * @hidden
    * @override
-   * @param {ItemPF & {system:SpellModel}} changed - Changed data
+   * @param {object & {system:SpellModel}} changed - Changed data
    * @param {object} context - Context
    * @param {User} user - Triggering user
    */
@@ -232,7 +232,7 @@ export class SpellModel extends ActionItemModel {
    * Constrains and alters prepared slot updates to result in meaningful end results.
    *
    * @private
-   * @param {ItemPF & {system:SpellModel}} changed Change data in pre-update
+   * @param {object & {system:SpellModel}} changed Change data in pre-update
    */
   _preparationPreUpdate(changed) {
     const prep = changed.system.preparation;
@@ -694,7 +694,7 @@ export class SpellModel extends ActionItemModel {
   /**
    * Convert spell into a consumable item.
    *
-   * @param {object | ItemSpellPF} origData - Spell item data or spell item document
+   * @param {object | pf1.documents.item.ItemPF<pf1.models.item.SpellModel>} origData - Spell item data or spell item document
    * @param {"wand"|"scroll"|"potion"} type - Consumable type
    * @param {object} [options] - Options & overrides
    * @param {string} [options.spellType="arcane"] - Spell type
@@ -938,12 +938,12 @@ export class SpellModel extends ActionItemModel {
    *
    * Automatically calls {@link toConsumable()} as appropriate.
    *
-   * @param {object | ItemSpellPF} itemData - Spell item data or spell item
+   * @param {object | pf1.documents.item.ItemPF<pf1.models.item.SpellModel>} itemData - Spell item data or spell item
    * @param {object} [options] - Additional options
    * @param {boolean} [options.allowSpell=true] - Allow spell creation
    * @param {string} [options.spellType="arcane"] - Spell type
    * @param {object} [options.actor=undefined] - The actor the consumable is being created on.
-   * @param {ItemPF} [options.item=undefined] - Source item document
+   * @param {pf1.documents.item.ItemPF<pf1.models.item.SpellModel>} [options.item=undefined] - Source item document
    * @param {boolean} [options.identified] - Initial identified state
    * @returns {Promise<null|false|object>} - Returns null if cancelled, false if no conversion is to take place (spell chosen), or converted data.
    */

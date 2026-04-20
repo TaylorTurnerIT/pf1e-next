@@ -9,7 +9,7 @@ export class Resource {
     return this._id;
   }
 
-  /** @type {ItemPF} */
+  /** @type {pf1.documents.item.ItemPF} */
   #item;
   get item() {
     return this.#item;

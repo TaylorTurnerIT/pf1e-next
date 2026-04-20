@@ -222,7 +222,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
    *
    * @abstract
    * @protected
-   * @param {ItemPF} [item] - Temporary document
+   * @param {pf1.documents.item.ItemPF} [item] - Temporary document
    * @param {object} [data] - Creation data
    * @param {boolean} [override=false] - Override values even if defined
    */
@@ -719,14 +719,6 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     }
   }
 
-  prepareDerivedData() {
-    // Trigger finalization if this is not on actor
-    if (!this.parent?.actor) {
-      this._prepareDependentData();
-      this._finalizeData();
-    }
-  }
-
   /**
    * Prepare data dependent on other items
    *
@@ -822,9 +814,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
    * @param {object} [options.rollData]
    * @param {boolean} [options.isolated]
    */
-  getLabels(labels, { rollData, isolated } = {}) {
-    // NOP
-  }
+  getLabels(labels, { rollData, isolated } = {}) {}
 
   /**
    * Get full description.
@@ -1268,7 +1258,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     options.rollData ??= action?.getRollData() ?? this.getRollData();
 
     context.rollData = options.rollData;
-    context.labels = this.getLabels(options);
+    context.labels = this.parent.getLabels(options);
 
     const fullInfo = game.user.isGM ? true : (this.identified ?? true);
 
@@ -1387,7 +1377,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     rollData ??= action ? action.getRollData() : this.getRollData();
     const actionData = rollData.action ?? action ?? {};
 
-    const labels = this.getLabels({ actionId, rollData });
+    const labels = this.parent.getLabels({ actionId, rollData });
 
     const generalProps = [];
 

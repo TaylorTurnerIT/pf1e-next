@@ -20,14 +20,14 @@
     {{> "systems/pf1/templates/items/parts/item-sidebar-aura.hbs"}}
 
     <div class="weight-reduction">
-      <h5>{{localize "PF1.WeightReduction.Label"}}</h5>
+      <h5>{{localize "PF1.Weight.Reduction.Label"}}</h5>
       <label class="percentage">
-        <span>{{localize "PF1.WeightReduction.Percentage"}}</span>
+        <span>{{localize "PF1.Weight.Reduction.Percentage"}}</span>
         <input type="text" class="select-on-click relative" value="{{system.weight.reduction.percent}}" name="system.weight.reduction.percent" placeholder="0">%
       </label>
 
       <label class="flat">
-        <span>{{localize "PF1.WeightReduction.Flat"}}</span>
+        <span>{{localize "PF1.Weight.Reduction.Flat"}}</span>
         <input data-action="protectedInput" type="text" class="select-on-click relative"
           value="{{system.weight.converted.reduction}}"
           data-input-value="{{system.weight.converted.reduction}}"

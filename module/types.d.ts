@@ -54,8 +54,19 @@ type DataPath = string & { __brand?: "Data Path" };
  */
 type Slug = string & { __brand?: "Slug" };
 
+/**
+ * Actor type IDs
+ */
 type ActorTypes = keyof typeof MODELS.ACTOR;
+
+/**
+ * Item type IDs
+ */
 type ItemTypes = keyof typeof MODELS.ITEM;
+
+/**
+ * Chat message type IDs.
+ */
 type MessageTypes = keyof typeof MODELS.MESSAGE;
 
 /**
@@ -66,13 +77,26 @@ type MessageTypes = keyof typeof MODELS.MESSAGE;
 type BaseDocumentData = {
   name: string;
   img: string;
+  _id: string;
   system: object;
 };
 
+/**
+ * Damage type IDs
+ */
 type DamageTypes = keyof typeof pf1.registry.DamageTypes._defaultData;
 
+/**
+ * Condition IDs
+ */
 type Conditions = keyof typeof pf1.registry.Conditions._defaultData;
 
+/**
+ * Creature type IDs
+ */
 type CreatureTypes = keyof typeof pf1.config.creatureTypes;
 
+/**
+ * Creature subtype IDs
+ */
 type CreatureSubtypes = keyof typeof pf1.config.creatureSubtypes;

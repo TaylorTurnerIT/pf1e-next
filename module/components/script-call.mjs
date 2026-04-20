@@ -142,7 +142,7 @@ export class ItemScriptCall extends CompactingMixin(ReplaceableSourceMixin(Prepa
    * @category Document
    * @param {ScriptData | ScriptData[]} data - Data to initialize the script call(s) with.
    * @param {object} context - An object containing context information.
-   * @param {ItemPF} [context.parent] - The parent entity to create the script call within.
+   * @param {pf1.documents.item.ItemPF} [context.parent] - The parent entity to create the script call within.
    * @returns {Promise<ItemScriptCall[]>} - The resulting script calls, or an empty array if nothing was created.
    */
   static async create(data, context) {
@@ -240,7 +240,7 @@ export class ItemScriptCall extends CompactingMixin(ReplaceableSourceMixin(Prepa
    */
   async execute(shared, extraParams = {}) {
     // Add variables to the evaluation scope
-    /** @type {ItemPF} */
+    /** @type {pf1.documents.item.ItemPF} */
     const item = this.parent;
     /** @type {ActorPF | undefined} */
     const actor = item.actor;

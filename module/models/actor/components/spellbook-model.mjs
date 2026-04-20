@@ -798,7 +798,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
       });
 
       // Slot usage
-      /** @type {pf1.documents.item.ItemSpellPF[]} */
+      /** @type {pf1.documents.item.ItemPF<pf1.models.item.SpellModel>[]} */
       const levelSpells = bookInfo.level[spellLevel]?.spells ?? [];
       const lvlSlots = slots[spellLevel];
 
@@ -1018,7 +1018,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
   /**
    * Retrieve associated spell items
    *
-   * @type {pf1.documents.ItemSpellPF[]}
+   * @type {pf1.documents.ItemPF<pf1.models.item.SpellModel>[]}
    */
   get items() {
     const bookId = this.id;

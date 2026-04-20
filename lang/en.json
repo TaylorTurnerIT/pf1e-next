@@ -1607,6 +1607,7 @@
       "NoDefenseCard": "Failed to display defense card. Actor does not support it?",
       "NoSave": "Failed to roll saving throw. Actor does not support it?",
       "ItemNoOwner": "This item has no owner",
+      "NoSelfContainment": "Can not place item inside itself.",
       "SpellbookExists": "Spellbook \"{book}\" already exists",
       "InvalidIdentifier": "Identifier \"{id}\" is not valid.",
       "UUIDNotFound": "UUID \"{uuid}\" did not resolve to anything relevant.",

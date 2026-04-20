@@ -237,7 +237,7 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
     const actorSheet = pf1.applications.actor.abstract.ActorSheetPF;
 
     // The item's items
-    context.items = this.item.items
+    context.items = this.item.system.items
       .map((item) => actorSheet._prepareItem(item))
       .sort((a, b) => (a.sort || 0) - (b.sort || 0));
 
@@ -268,7 +268,7 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
     // Re-open item summaries
     for (const itemId of this._expandedItems) {
       // Only display summaries of items that are still present
-      if (this.item.items.has(itemId)) {
+      if (this.item.system.items.has(itemId)) {
         const elem = html.querySelector(`.item-list > .item[data-item-id="${itemId}"]`);
         if (elem) this._toggleItemSummary(null, elem, { animation: false });
       } else {
@@ -285,6 +285,11 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
   _onRender(context, options) {
     super._onRender(context, options);
 
+    // HACK: Re-render if this was done with partial data
+    if (options.isFirstRender) {
+      this.#refreshPartialData();
+    }
+
     const html = this.element.querySelector(".window-content");
 
     // Search box
@@ -300,17 +305,26 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
     }
   }
 
+  async #refreshPartialData() {
+    if ([...this.item.system.items.values()].every((i) => i instanceof Item)) return;
+
+    // TODO: Add notification in case this takes a while
+    await this.item.system.getItems();
+    this.item.reset();
+    this.item.render();
+  }
+
   static WHEEL_UPDATE_SCOPES = ["item"];
 
   /** @inheritDoc */
-  _onFinishWheelUpdate(target) {
+  async _onFinishWheelUpdate(target) {
     const unhandled = super._onFinishWheelUpdate(target);
     if (!unhandled) return;
 
     const { scope, id, subject, value } = unhandled;
 
     if (scope === "item") {
-      const item = this.item.items.get(id);
+      const item = await this.item.system.getItem(id);
       if (!item) throw new Error(`Item "${id}" not found!`);
 
       switch (subject) {
@@ -325,12 +339,12 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
   }
 
   /** @inheritDoc */
-  _onChange(event, target) {
+  async _onChange(event, target) {
     const updateTarget = target.dataset.for;
     const [scope, id, subject] = updateTarget.split(".");
 
     if (scope === "item") {
-      const item = this.item.items.get(id);
+      const item = await this.item.system.getItem(id);
 
       switch (subject) {
         case "uses": {
@@ -352,23 +366,39 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
    * @this {ContainerSheetPF}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
-   * @returns {void}
+   * @returns {Promise<pf1.documents.item.ItemPF>}
    */
-  static _onCreateItem(event, target) {
+  static async _onCreateItem(event, target) {
     event.preventDefault();
 
     const [categoryId, sectionId] = target.dataset.create?.split(".") ?? [];
-    const createData = foundry.utils.deepClone(pf1.config.sheetSections[categoryId]?.[sectionId]?.create);
+    const createData = foundry.utils.deepClone(pf1.config.sheetSections[categoryId]?.[sectionId]?.create ?? {});
     if (!createData) throw new Error(`No creation data found for "${categoryId}.${sectionId}"`);
 
     const type = createData.type || target.dataset.type;
     const subType = createData.system?.subType;
 
     createData.name = Item.implementation.defaultName({ type, subType });
-    const newItem = new Item.implementation(createData);
+
+    return this._onCreateContainedItem(createData);
+  }
+
+  /**
+   * General Item Creation
+   *
+   * @param {object} itemData
+   * @param {object} [context]
+   * @returns {Promise<pf1.documents.item.ItemPF<pf1.models.item.abstract.PhysicalItemModel>>}
+   */
+  async _onCreateContainedItem(itemData, context = {}) {
+    const container = this.item;
+
+    const newItem = new Item.implementation(itemData);
 
     // Get old items of same general category
-    const oldItems = this.item.items
+    /** @type {pf1.documents.item.ItemPF<pf1.models.item.abstract.PhysicalItemModel>[]} */
+    let oldItems = await container.system.getItems();
+    oldItems = oldItems
       .filter((oldItem) => pf1.utils.isItemSameSubGroup(newItem, oldItem))
       .sort((a, b) => (b.sort || 0) - (a.sort || 0));
 
@@ -385,9 +415,24 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
 
     // Add to the end of the list of old items
     const sort = oldItems.length ? Math.max(...oldItems.map((i) => i.sort || 0)) + CONST.SORT_INTEGER_DENSITY : 0;
-    newItem.updateSource({ sort });
 
-    return this.item.createContainerContent(newItem.toObject(), { renderSheet: true });
+    newItem.updateSource({
+      sort,
+      folder: container.folder?.id,
+      flags: {
+        pf1: {
+          container: container.id,
+        },
+      },
+    });
+
+    // Actor
+    if (container.actor) context.parent = container.actor;
+    // Compendium
+    else if (container.pack) context.pack = container.pack;
+    // Items directory works as is
+
+    return Item.create(newItem.toObject(), context);
   }
 
   /**
@@ -398,12 +443,12 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
    * @param {PointerEvent} event
    * @param {HTMLElement} target
    */
-  static _onEditItem(event, target) {
+  static async _onEditItem(event, target) {
     event.preventDefault();
 
     const itemId = target.closest(".item[data-item-id]").dataset.itemId;
-    /** @type {ItemPF} */
-    const item = this.item.items.get(itemId);
+    /** @type {pf1.documents.item.ItemPF<pf1.models.item.abstract.PhysicalItemModel>} */
+    const item = await this.item.system.getItem(itemId);
 
     item.sheet.render(true, { focus: true, editable: this.isEditable });
   }
@@ -461,8 +506,7 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
   async _toggleItemSummary(event, elem, { animation = true, rollData } = {}) {
     // Check whether pseudo-item belongs to another collection
     const itemId = elem.dataset.itemId;
-    /** @type {ItemPF} */
-    const item = this.item.items.get(itemId);
+    const item = await this.item.system.getItem(itemId);
 
     const listEl = elem.closest(".item-list[data-list]");
     const list = listEl?.dataset.list;
@@ -522,14 +566,14 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
     if (target.disabled) return;
 
     const li = event.target.closest(".item");
+    /** @type {pf1.documents.item.ItemPF<pf1.models.item.abstract.PhysicalItemModel>} */
+    const item = await fromUuid(this.item.system.items.get(li.dataset.itemId).uuid);
 
-    const effectiveSkipDialog = pf1.utils.internal.getSkipDialog("skipApplyDamageDialogs", event.shiftKey);
-    if (effectiveSkipDialog) {
-      this.item.deleteContainerContent(li.dataset.itemId);
+    const skipDialog = pf1.utils.internal.getSkipDialog("skipDestructivePrompts", event.shiftKey);
+    if (skipDialog) {
+      item.delete();
     } else {
       target.disabled = true;
-
-      const item = this.item.items.get(li.dataset.itemId);
 
       const confirm = await foundry.applications.api.DialogV2.confirm({
         window: {
@@ -541,7 +585,7 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
         modal: true, // Require dialog to be resolved
       });
 
-      if (confirm) this.item.deleteContainerContent(li.dataset.itemId);
+      if (confirm) item.delete();
 
       target.disabled = false;
     }
@@ -563,20 +607,26 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
     if (!this.actor) throw new Error("Can not take items from containers that are not owned by an actor.");
 
     const itemId = target.closest(".item[data-item-id]").dataset.itemId;
-    const item = this.item.items.get(itemId);
+    const item = await this.item.system.getItem(itemId);
 
-    const newItem = await Item.implementation.create(item.toObject(), { parent: this.actor });
-
-    if (newItem) {
-      await this.item.deleteContainerContent(item._id, { pf1: { moved: newItem.uuid } });
-    }
+    return item.update(
+      {
+        "flags.pf1.-=container": null,
+      },
+      {
+        pf1: {
+          action: "takeItem",
+          container: this.item.uuid,
+        },
+      }
+    );
   }
 
   /**
    * @override
    * @param {DragEvent} event
    */
-  _onDragStart(event) {
+  async _onDragStart(event) {
     // Create drag data for an owned item
     const elem = event.currentTarget;
     let dragData;
@@ -587,16 +637,16 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
         alt: elem.classList.contains("alt-currency"),
         currency: [...elem.classList].find((o) => /[pgsc]p/.test(o)),
         containerId: this.item.id,
+        uuid: this.item.uuid,
         amount: parseInt(elem.nextElementSibling.textContent || elem.nextElementSibling.value),
       };
     } else if (elem.dataset.itemId) {
-      const item = this.item.items.get(elem.dataset.itemId);
+      const item = await this.item.system.getItem(elem.dataset.itemId);
       dragData = {
         type: "Item",
-        data: item.toObject(),
+        uuid: item.uuid,
         containerId: this.item.id,
       };
-      dragData.itemId = item.id;
     } else {
       return super._onDragStart(event);
     }
@@ -648,7 +698,7 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
     const sourceActor = await fromUuid(data.actorUuid || "");
 
     return pf1.applications.CurrencyTransfer.wait(
-      { actor: sourceActor, container: data.containerId, alt: data.alt },
+      { actor: sourceActor, container: data.container, alt: data.alt },
       {
         actor: this.actor,
         container: this.item,
@@ -666,53 +716,91 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
   async _onDropItem(event, data) {
     if (!this.item.isOwner) return void ui.notifications.warn("PF1.Error.NoItemPermission", { localize: true });
 
-    const { actorUuid, containerId } = data;
+    const container = this.item;
+    /** @type {pf1.documents.item.ItemPF<pf1.models.item.abstract.PhysicalItemModel | pf1.models.item.SpellModel>} */
     const droppedItem = await Item.implementation.fromDropData(data);
-    let sourceActor = actorUuid ? await fromUuid(actorUuid) : null;
-    sourceActor ??= droppedItem.actor;
+    const sameSource = droppedItem.collection === this.item.collection;
 
-    if (droppedItem === this.item || droppedItem === this.item.rootItem)
-      throw new Error("Can not place item into itself");
+    // Handle container drops
+    if (droppedItem.type === "container") {
+      // Prevent circular containment
+      // TODO: This should be prevented elsewhere, too.
+      if (sameSource) {
+        const visited = new Set([this.item.id]);
 
-    const sameActor = sourceActor && sourceActor === this.actor;
+        let container = await this.item.getContainer();
+        while (container) {
+          if (visited.has(container.id)) throw new Error(`Container loop detected in ${this.item.uuid}`);
+          visited.add(container.id);
+
+          if (container === droppedItem) {
+            ui.notifications.error(game.i18n.localize("PF1.Error.NoSelfContainment"), { console: false });
+            throw new Error("Can not place item inside itself");
+          }
+
+          container = await container.getContainer();
+        }
+      } else {
+        return this._onContainerDrop(event, droppedItem);
+      }
+    }
 
     const itemData = game.items.fromCompendium(droppedItem, {
       clearFolder: true,
-      keepId: sameActor,
-      clearSort: !sameActor,
+      clearSort: !sameSource,
     });
-
-    // Sort item
-    if (sameActor && containerId === this.item.id) {
-      return this._onSortItem(event, itemData);
-    }
 
     // Create consumable from spell
     if (itemData.type === "spell") {
-      const resultData = await pf1.documents.item.ItemSpellPF.toConsumablePrompt(itemData, {
+      const resultData = await pf1.models.item.SpellModel.toConsumablePrompt(itemData, {
         allowSpell: false,
         actor: this.actor,
         item: droppedItem,
       });
-      if (resultData) return this.item.createContainerContent(resultData);
+      if (resultData) return this._onCreateContainedItem(resultData);
       else return false;
     }
 
-    // Create or transfer item
-    if (droppedItem.isPhysical) {
-      await this.item.createContainerContent(itemData, { renderSheet: !sameActor });
-      // TODO: Verify item was created so we don't delete source item without reason
+    if (!droppedItem.isPhysical) return false;
 
-      if (sameActor) {
-        if (containerId) {
-          sourceActor.containerItems
-            .find((i) => i.id === data.itemId && i.parentItem?.id === containerId)
-            ?.parentItem.deleteContainerContent(data.itemId);
-        } else {
-          sourceActor.items.get(droppedItem.id)?.delete();
-        }
-      }
+    // Sort item when dropped into the same container
+    if (sameSource && droppedItem.container === this.item) {
+      return this._onSortItem(event, droppedItem);
     }
+
+    // Transfer item when moved in same collection
+    if (sameSource) {
+      // Update to move here.
+      return droppedItem.update({ "flags.pf1.container": container.id, folder: container.folder?.id });
+    }
+    // Create new item otherwise
+    else {
+      return this._onCreateContainedItem(itemData, { renderSheet: !sameSource });
+    }
+  }
+
+  /**
+   *
+   * @param {Event} event
+   * @param {pf1.documents.item.ItemPF<pf1.models.item.ContainerModel>} item
+   */
+  async _onContainerDrop(event, item) {
+    const updates = await pf1.applications.utils.getContainerDropData(item, this.item.collection);
+
+    // Sync folder
+    const folder = this.item.folder?.id;
+    for (const itemData of updates) {
+      itemData.folder = folder;
+    }
+
+    foundry.utils.setProperty(updates[0], "flags.pf1.container", this.item.id);
+
+    // Create documents
+    const context = { keepId: true, pf1: { action: "importContainer", origin: item.uuid } };
+    if (this.item.actor) context.parent = this.item.actor;
+    if (this.item.pack) context.pack = this.item.pack;
+
+    return Item.createDocuments(updates, context);
   }
 
   /**
@@ -731,7 +819,7 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
     }
 
     const itemId = target.closest(".item[data-item-id]").dataset.itemId;
-    const item = this.item.items.get(itemId);
+    const item = await this.item.system.getItem(itemId);
 
     if (!item.isPhysical) throw new Error("Non-physical items can not be identified.");
 
@@ -754,8 +842,8 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
     event.preventDefault();
 
     const itemId = target.closest(".item[data-item-id]").dataset.itemId;
-    /** @type {ItemPF} */
-    const item = this.item.items.get(itemId);
+    /** @type {pf1.documents.item.ItemPF<pf1.models.item.abstract.PhysicalItemModel>} */
+    const item = await this.item.system.getItem(itemId);
 
     const itemData = item.toObject();
 
@@ -767,12 +855,11 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
 
     delete itemData._id;
     itemData.name = `${itemData.name} (${game.i18n.localize("PF1.Copy")})`;
-    if (item.isPhysical && !item.system.identified) {
+    if (!item.system.identified) {
       itemData.system.unidentified.name = `${item.system.unidentified.name} (${game.i18n.localize("PF1.Copy")})`;
     }
-    if (itemData.system.links?.children) delete itemData.system.links.children;
 
-    return this.item.createContainerContent(itemData);
+    return this._onCreateContainedItem(itemData);
   }
 
   /**
@@ -793,7 +880,7 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
     if (event.ctrlKey) add *= 10;
 
     const itemId = target.closest(".item[data-item-id]").dataset.itemId;
-    const item = this.item.items.get(itemId);
+    const item = await this.item.system.getItem(itemId);
     if (!item.isPhysical) throw new Error(`Item "${itemId}" is not physical!`);
 
     const curQuantity = item.system.quantity || 0;
@@ -815,12 +902,12 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
    * @param {PointerEvent} event - The originating click event
    * @param {HTMLElement} target
    */
-  static _onUseItem(event, target) {
+  static async _onUseItem(event, target) {
     event.preventDefault();
 
     const itemId = target.closest(".item[data-item-id]").attr("data-item-id");
-    /** @type {ItemPF} */
-    const item = this.item.items.get(itemId);
+    /** @type {pf1.documents.item.ItemPF<pf1.models.item.abstract.ActionItemModel>} */
+    const item = await this.item.system.getItem(itemId);
 
     item.use({ ev: event });
   }
@@ -861,27 +948,30 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
     return this.item.update({ system: { currency } });
   }
 
-  /** @override */
-  _onSortItem(event, itemData) {
-    const items = this.document.items;
-
-    // Get the drag source and its siblings
-    const source = items.get(itemData._id);
-
+  /**
+   * @hidden
+   * @override
+   * @category Foundry API
+   * @param {Event} event
+   * @param {pf1.documents.item.ItemPF} droppedItem
+   */
+  async _onSortItem(event, droppedItem) {
     // Get the drop target
     const dropTarget = event.target.closest(".item");
     const targetId = dropTarget ? dropTarget.dataset.itemId : null;
-    const target = items.get(targetId);
-
     // Don't sort on yourself
-    if (targetId === source.id) return;
+    if (droppedItem.id === targetId) return;
+
+    const items = await this.item.system.getItems();
+    const source = items.find((i) => i.id === droppedItem._id);
+    const target = items.find((i) => i.id === targetId);
 
     // Identify sibling items based on adjacent HTML elements
     const siblings = [];
     for (const el of dropTarget.parentElement.children) {
       const siblingId = el.dataset.itemId;
       if (siblingId && siblingId !== source.id) {
-        const item = items.get(el.dataset.itemId);
+        const item = items.find((i) => i.id === el.dataset.itemId);
         // Only take same typed siblings
         if (item.type !== source.type) continue;
         siblings.push(item);
@@ -900,7 +990,11 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
     });
 
     // Perform the update
-    return this.item.updateContainerContents(updateData);
+    const context = {};
+    if (this.item.actor) context.parent = this.item.actor;
+    else if (this.item.pack) context.pack = this.item.pack;
+
+    return Item.updateDocuments(updateData, context);
   }
 
   /**
@@ -911,12 +1005,12 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
    * @param {PointerEvent} event
    * @param {HTMLElement} target
    */
-  static _onItemCard(event, target) {
+  static async _onItemCard(event, target) {
     event.preventDefault();
     event.stopPropagation();
 
     const itemId = target.closest(".item[data-item-id]").dataset.itemId;
-    const item = this.item.items.get(itemId);
+    const item = await this.item.system.getItem(itemId);
 
     return item.displayCard(undefined, { token: this.actor?.token });
   }
@@ -931,11 +1025,10 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
    */
   #onSearchFilter(event, query, rgx, content) {
     for (const el of content.querySelectorAll(".item-list .item")) {
-      if (query.length === 0) {
-        el.classList.remove("hidden");
-      }
+      if (query.length === 0) el.classList.remove("hidden");
 
-      const item = this.item.items.get(el.dataset.itemId);
+      // BUG: Does not support unidentified items in compendiums
+      const item = this.item.system.items.get(el.dataset.itemId);
       if (!item) continue;
 
       el.classList.toggle("hidden", !rgx.test(item.name));

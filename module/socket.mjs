@@ -15,6 +15,8 @@ async function runSocketFunction(msg, senderId) {
     switch (msg.eventType) {
       case "currencyTransfer": {
         if (!isFirstGM) return;
+        // TODO: Query user if they actually want it
+
         let source = await fromUuid(msg.data.sourceActor);
         let dest = await fromUuid(msg.data.destActor);
 
@@ -27,14 +29,21 @@ async function runSocketFunction(msg, senderId) {
       }
       case "giveItem": {
         if (!isFirstGM) return;
-        const item = await fromUuid(msg.item);
-        const sourceActor = item.actor;
-        if (!sourceActor.testUserPermission(sender, "OWNER")) return;
-        const targetActor = await fromUuid(msg.targetActor);
-        const itemData = item.toObject();
-        const newItem = await Item.implementation.create(itemData, { parent: targetActor });
-        if (newItem) {
-          await sourceActor.deleteEmbeddedDocuments("Item", [item.id]);
+        // TODO: Query user if they actually want it
+
+        const sourceItem = await fromUuid(msg.uuid);
+        const targetActor = await fromUuid(msg.target);
+
+        const updates = await pf1.applications.utils.getContainerDropData(sourceItem, targetActor.items);
+
+        const created = await Item.implementation.createDocuments(updates, {
+          parent: targetActor,
+          keepId: true,
+          pf1: { action: "importContainer", origin: sourceItem.uuid },
+        });
+
+        if (created?.length) {
+          await sourceItem.delete();
         }
         break;
       }

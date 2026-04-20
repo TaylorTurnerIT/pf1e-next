@@ -19,8 +19,6 @@ import { moduleToObject } from "@root/utils/internal.mjs";
 import { initializeSocket } from "@root/socket.mjs";
 import * as chatUtils from "@root/utils/chat.mjs";
 import { initializeModuleIntegration } from "@root/modules.mjs";
-import { ActorPF } from "./module/documents/actor/actor-pf.mjs";
-import { ItemPFProxy } from "@item/item-proxy.mjs";
 import * as tours from "@root/tours.mjs";
 
 // New API
@@ -36,7 +34,6 @@ import * as dice from "@dice/_module.mjs";
 import * as calendar from "@root/calendar.mjs";
 import * as components from "@root/components/_module.mjs";
 import * as ux from "@root/ux/_module.mjs";
-import * as sidebar from "@root/sidebar/_module.mjs";
 import * as utils from "@root/utils/_module.mjs";
 import * as registry from "@root/registry/_module.mjs";
 import * as migrations from "@root/migration.mjs";
@@ -63,7 +60,6 @@ export {
   tours,
   utils,
   ux,
-  sidebar,
   chat,
 };
 
@@ -82,7 +78,6 @@ globalThis.pf1 = moduleToObject({
   registry,
   utils,
   ux,
-  sidebar,
   chat,
 });
 
@@ -118,106 +113,83 @@ Hooks.once("init", function pf1Init() {
   CONFIG.ChatMessage.popoutClass = pf1.chat.ChatPopoutPF1;
 
   // Extend items and actors directories
-  CONFIG.ui.actors = pf1.sidebar.ActorDirectoryPF;
-  CONFIG.ui.items = pf1.sidebar.ItemDirectoryPF;
+  CONFIG.ui.actors = pf1.applications.sidebar.ActorDirectoryPF;
+  CONFIG.ui.items = pf1.applications.sidebar.ItemDirectoryPF;
+  CONFIG.Item.collection = pf1.documents.collections.ItemsPF;
 
   // Text Editor
   CONFIG.ux.TextEditor = pf1.ux.TextEditorPF1;
 
   // Canvas
-  CONFIG.Canvas.layers.templates.layerClass = _canvas.TemplateLayerPF;
+  CONFIG.Canvas.layers.templates.layerClass = pf1.canvas.TemplateLayerPF;
 
   // Measured Template
-  CONFIG.MeasuredTemplate.objectClass = _canvas.MeasuredTemplatePF;
+  CONFIG.MeasuredTemplate.objectClass = pf1.canvas.MeasuredTemplatePF;
   CONFIG.MeasuredTemplate.defaults.originalAngle = CONFIG.MeasuredTemplate.defaults.angle;
   CONFIG.MeasuredTemplate.defaults.angle = 90; // PF1 uses 90 degree angles
 
   // Token
-  CONFIG.Token.objectClass = _canvas.TokenPF;
-  CONFIG.Token.hudClass = _canvas.TokenHUDPF;
-  CONFIG.Token.documentClass = documents.TokenDocumentPF;
+  CONFIG.Token.objectClass = pf1.canvas.TokenPF;
+  CONFIG.Token.hudClass = pf1.canvas.TokenHUDPF;
+  CONFIG.Token.documentClass = pf1.documents.TokenDocumentPF;
 
-  // Document classes
-  CONFIG.Actor.documentClass = ActorPF;
-  CONFIG.Actor.documentClasses = {
-    character: documents.actor.ActorCharacterPF,
-    npc: documents.actor.ActorNPCPF,
-    haunt: documents.actor.ActorHauntPF,
-    trap: documents.actor.ActorTrapPF,
-    vehicle: documents.actor.ActorVehiclePF,
-  };
+  // Actor
+  CONFIG.Actor.documentClass = pf1.documents.actor.ActorPF;
+  CONFIG.Actor.defaultType = "character";
 
   Object.assign(CONFIG.Actor.dataModels, {
-    character: models.actor.CharacterModel,
-    npc: models.actor.NPCModel,
-    haunt: models.actor.HauntModel,
-    trap: models.actor.TrapModel,
-    vehicle: models.actor.VehicleModel,
+    character: pf1.models.actor.CharacterModel,
+    npc: pf1.models.actor.NPCModel,
+    haunt: pf1.models.actor.HauntModel,
+    trap: pf1.models.actor.TrapModel,
+    vehicle: pf1.models.actor.VehicleModel,
   });
 
-  CONFIG.Item.documentClass = ItemPFProxy;
-  CONFIG.Item.documentClasses = {
-    attack: documents.item.ItemAttackPF,
-    buff: documents.item.ItemBuffPF,
-    class: documents.item.ItemClassPF,
-    consumable: documents.item.ItemConsumablePF,
-    container: documents.item.ItemContainerPF,
-    equipment: documents.item.ItemEquipmentPF,
-    feat: documents.item.ItemFeatPF,
-    loot: documents.item.ItemLootPF,
-    race: documents.item.ItemRacePF,
-    spell: documents.item.ItemSpellPF,
-    weapon: documents.item.ItemWeaponPF,
-    implant: documents.item.ItemImplantPF,
-    ammo: documents.item.ItemAmmunitionPF,
-  };
-
-  Object.assign(CONFIG.Item.dataModels, {
-    class: models.item.ClassModel,
-    race: models.item.RaceModel,
-    feat: models.item.FeatModel,
-    attack: models.item.AttackModel,
-    spell: models.item.SpellModel,
-    loot: models.item.LootModel,
-    weapon: models.item.WeaponModel,
-    equipment: models.item.EquipmentModel,
-    implant: models.item.ImplantModel,
-    consumable: models.item.ConsumableModel,
-    container: models.item.ContainerModel,
-    buff: models.item.BuffModel,
-    ammo: models.item.AmmoModel,
-  });
-
-  // Set document default types
-  CONFIG.Actor.defaultType = "character";
+  // Item
+  CONFIG.Item.documentClass = pf1.documents.item.ItemPF;
   CONFIG.Item.defaultType = "feat";
 
-  // Active Effects
-  CONFIG.ActiveEffect.documentClass = documents.ActiveEffectPF;
-  CONFIG.ActiveEffect.dataModels.base = models.ae.AEBaseModel;
-  CONFIG.ActiveEffect.dataModels.buff = models.ae.AEBuffModel;
-
-  // Combat
-  CONFIG.Combat.documentClass = documents.CombatPF;
-  CONFIG.Combatant.documentClass = documents.CombatantPF;
-
-  // Chat
-  CONFIG.ChatMessage.documentClass = documents.ChatMessagePF;
-
-  Object.assign(CONFIG.ChatMessage.dataModels, {
-    base: models.chat.BaseMessageModel,
-    item: models.chat.ItemMessageModel,
-    action: models.chat.ActionMessageModel,
-    check: models.chat.CheckMessageModel,
-    damage: models.chat.CheckMessageModel,
+  Object.assign(CONFIG.Item.dataModels, {
+    class: pf1.models.item.ClassModel,
+    race: pf1.models.item.RaceModel,
+    feat: pf1.models.item.FeatModel,
+    attack: pf1.models.item.AttackModel,
+    spell: pf1.models.item.SpellModel,
+    loot: pf1.models.item.LootModel,
+    weapon: pf1.models.item.WeaponModel,
+    equipment: pf1.models.item.EquipmentModel,
+    implant: pf1.models.item.ImplantModel,
+    consumable: pf1.models.item.ConsumableModel,
+    container: pf1.models.item.ContainerModel,
+    buff: pf1.models.item.BuffModel,
+    ammo: pf1.models.item.AmmoModel,
   });
 
-  // UI classes
-  CONFIG.ui.items = applications.ItemDirectoryPF;
+  // Active Effects
+  CONFIG.ActiveEffect.documentClass = pf1.documents.ActiveEffectPF;
+  Object.assign(CONFIG.ActiveEffect.dataModels, {
+    base: pf1.models.ae.AEBaseModel,
+    buff: pf1.models.ae.AEBuffModel,
+  });
+
+  // Combat
+  CONFIG.Combat.documentClass = pf1.documents.CombatPF;
+  CONFIG.Combatant.documentClass = pf1.documents.CombatantPF;
+
+  // Chat
+  CONFIG.ChatMessage.documentClass = pf1.documents.ChatMessagePF;
+
+  Object.assign(CONFIG.ChatMessage.dataModels, {
+    base: pf1.models.chat.BaseMessageModel,
+    item: pf1.models.chat.ItemMessageModel,
+    action: pf1.models.chat.ActionMessageModel,
+    check: pf1.models.chat.CheckMessageModel,
+    damage: pf1.models.chat.CheckMessageModel,
+  });
 
   // Dice config
-  CONFIG.Dice.rolls.unshift(dice.RollPF);
-  CONFIG.Dice.rolls.push(dice.D20RollPF, dice.DamageRoll);
+  CONFIG.Dice.rolls.unshift(pf1.dice.RollPF);
+  CONFIG.Dice.rolls.push(pf1.dice.D20RollPF, pf1.dice.DamageRoll);
 
   /**
    * Add custom resolver for Take X
@@ -351,6 +323,19 @@ Hooks.once("init", function pf1Init() {
 });
 
 function markDeprecations() {
+  Object.defineProperties(pf1, {
+    sidebar: {
+      get() {
+        foundry.utils.logCompatibilityWarning("pf1.sidebar is deprecated in favor of pf1.applications.sidebar", {
+          since: "PF1 vNEXT",
+          until: "PF1 vNEXT+1",
+        });
+        return pf1.applications.sidebar;
+      },
+      enumerable: false,
+    },
+  });
+
   Object.defineProperties(pf1.applications.component, {
     ItemActionSheet: {
       get() {
@@ -438,20 +423,6 @@ function markDeprecations() {
       },
     },
   });
-
-  // Deprecate CONFIG.<Actor|Item>.documentClasses
-  // TODO: Remove with PF1 vNEXT+1
-  const documentClassesHandler = {
-    set(obj, prop, value) {
-      foundry.utils.logCompatibilityWarning("CONFIG.<Actor|Item>.documentClasses is no longer used", {
-        since: "PF1 vNEXT",
-        until: "PF1 vNEXT+1",
-      });
-      obj[prop] = value;
-    },
-  };
-  CONFIG.Item.documentClasses = new Proxy(CONFIG.Item.documentClasses, documentClassesHandler);
-  CONFIG.Actor.documentClasses = new Proxy(CONFIG.Actor.documentClasses, documentClassesHandler);
 }
 
 /**
@@ -673,6 +644,12 @@ Hooks.once("i18nInit", function pf1i18nInit() {
  */
 Hooks.once("setup", function pf1Setup() {
   calendar.finalize();
+
+  // Replace default compendium class
+  for (const pack of game.packs) {
+    if (pack.documentName !== "Item") continue;
+    pack.applicationClass = pf1.applications.sidebar.CompendiumPF;
+  }
 
   Hooks.callAll("pf1PostSetup");
 });

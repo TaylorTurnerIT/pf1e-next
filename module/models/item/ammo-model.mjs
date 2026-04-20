@@ -1,6 +1,8 @@
 import { PhysicalItemModel } from "./abstract/physical-item-model.mjs";
 
 /**
+ * Ammunition item model
+ *
  * @hideconstructor
  */
 export class AmmoModel extends PhysicalItemModel {

@@ -7,7 +7,8 @@ declare module "./container-model.mjs" {
      */
     constructor: typeof ContainerModel;
 
-    items: Collection<pf1.documents.item.ItemPhysicalPF>;
+    items: foundry.utils.Collection<string, pf1.documents.item.ItemPF<pf1.models.item.abstract.PhysicalItemModel>>;
+
     weight: pf1.models.item.PhysicalItemModel["weight"] & {
       /**
        * Capacity limit

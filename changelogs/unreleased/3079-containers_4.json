@@ -1,0 +1,5 @@
+{
+  "issue": "4598",
+  "type": "API",
+  "message": "⚠️ _Actor_ and _Item_ polymorphism has been removed with no backwards compatibility, `ActorPF` and `ItemPF` is all that remains."
+}

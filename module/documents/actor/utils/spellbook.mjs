@@ -39,7 +39,7 @@ export class Spellbook {
   /**
    * Add spell to the spellbook and to its appropriate level.
    *
-   * @param {ItemSpellPF} spell
+   * @param {pf1.documents.item.ItemPF<pf1.models.item.SpellModel>} spell
    */
   addSpell(spell) {
     this.spells.push(spell);

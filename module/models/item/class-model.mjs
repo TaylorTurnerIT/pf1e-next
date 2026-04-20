@@ -3,6 +3,10 @@ import { BaseItemModel } from "./abstract/base-item-model.mjs";
 import { RollPF } from "@dice/roll.mjs";
 
 /**
+ * Class-like item model
+ *
+ * For base classes, NPC classes, racial HD, and mythic paths.
+ *
  * @hideconstructor
  */
 export class ClassModel extends BaseItemModel {

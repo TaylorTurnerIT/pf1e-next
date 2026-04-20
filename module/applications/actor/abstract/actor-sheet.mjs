@@ -387,7 +387,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
         metric: pf1.settings.distance.metric,
       },
       tabs: {},
-      labels: this.actor.getLabels(),
+      labels: this.actor.getLabels() ?? {},
     };
 
     for (const groupId of Object.keys(this.constructor.TABS)) {
@@ -455,13 +455,14 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     const system = item.system;
 
     const defaultAction = item.defaultAction;
-    const rollData = defaultAction?.getRollData() ?? item.getRollData();
+    const rollData = defaultAction?.getRollData() ?? item.getRollData?.() ?? {};
 
     const typeLabelId = `PF1.Subtypes.Item.${type}.${subType}.Single`;
 
     const result = {
       name,
       id,
+      _id: item._id,
       img,
       type,
       subType,
@@ -478,8 +479,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       isSingleUse: system.isSingleUse,
       isCharged: system.isCharged,
 
-      labels: item.getLabels({ actionId: defaultAction?.id, rollData }),
-      hasAction: !!defaultAction || item.scriptCalls.some((sc) => ["use", "postUse"].includes(sc.category)),
+      labels: item.getLabels?.({ actionId: defaultAction?.id, rollData }) ?? {},
+      hasAction: !!defaultAction || item.scriptCalls?.some((sc) => ["use", "postUse"].includes(sc.category)) || false,
       showIdentified: system.showIdentified !== false,
       // Some non-physical items simulate broken state
       isBroken: system.isBroken ?? false,
@@ -1097,11 +1098,10 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    */
   async _onWeightTooltip(event, target) {
     const { itemId } = target.closest("[data-item-id]").dataset;
-    /** @type {ItemPF} */
+    /** @type {pf1.documents.item.ItemPF<pf1.models.item.abstract.PhysicalItemModel>} */
     const item = this.actor.items.get(itemId);
     if (!item?.isPhysical) return;
 
-    /** @type {pf1.models.item.abstract.PhysicalItemModel} */
     const system = item.system;
 
     const unit = pf1.settings.weight.metric ? pf1.config.weightUnitsShort.kg : pf1.config.weightUnitsShort.lbs;
@@ -1778,9 +1778,10 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
         break;
       case "item": {
         const [itemId, target] = detail.split(".");
-        /** @type {ItemPF} */
+        /** @type {pf1.documents.item.ItemPF<pf1.models.item.ClassModel | pf1.models.item.abstract.ActionItemModel>} */
         const item = this.actor.items.get(itemId);
         if (!item) return;
+
         const tag = item.system.tag;
         switch (target) {
           case "level":
@@ -2561,7 +2562,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     const [scope, id, subject] = target.dataset.for.split(".");
     if (scope !== "item") throw new Error(`Unsupported update scope: ${scope}`);
 
-    /** @type {ItemPF} */
+    /** @type {pf1.documents.item.ItemPF} */
     const item = this.actor.items.get(id);
 
     // Shortcut for charges
@@ -3064,7 +3065,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     else {
       this._expandedItems.add(expandedId);
 
-      const templateData = await item.getChatData({ chatcard: false, extended: true, rollData });
+      const templateData = await item.system.getChatData?.({ chatcard: false, extended: true, rollData });
 
       // Clear empty prop lists
       templateData.properties = templateData.properties.filter((p) => p.value);
@@ -3348,7 +3349,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     if (this.isEdit) return;
 
     const itemId = target.closest(".item[data-item-id]").dataset.itemId;
-    /** @type {ItemPF} */
+    /** @type {pf1.documents.item.ItemPF<pf1.models.item.abstract.ActionItemModel>} */
     const item = this.actor.items.get(itemId);
 
     item.use({ ev: event, token: this.token });
@@ -3505,7 +3506,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * @param {object} itemData
    * @param {object} options
    * @param {boolean} [options.rename]
-   * @param {ItemPF} [options.original]
+   * @param {pf1.documents.item.ItemPF} [options.original]
    */
   _prepareDuplicateItem(itemData, { rename = true, original } = {}) {
     delete itemData._id;
@@ -3799,14 +3800,21 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     if (recipient.isOwner) {
       const itemData = item.toObject();
       delete itemData.system?.links?.children;
-      const newItem = await Item.implementation.create(itemData, { parent: recipient });
+
+      const updates = await pf1.applications.utils.getContainerDropData(item, recipient.items);
+      const created = await Item.implementation.createDocuments(updates, {
+        parent: recipient,
+        keepId: true,
+        pf1: { action: "importContainer", origin: item.uuid },
+      });
+
       // Delete only if item was successfully created
-      if (newItem) await item.delete();
+      if (created?.length) await item.delete();
     } else {
       game.socket.emit("system.pf1", {
         eventType: "giveItem",
-        targetActor: recipient.uuid,
-        item: item.uuid,
+        target: recipient.uuid,
+        uuid: item.uuid,
       });
       // Deleting will be performed on the gm side as well to prevent race conditions
     }
@@ -3964,16 +3972,16 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * Given an item, it returns a list of items that will be removed alongside.
    *
    * @protected
-   * @param {ItemPF} item - Item to remove from actor.
+   * @param {pf1.documents.item.ItemPF} item - Item to remove from actor.
    * @returns {Array<{ name: string, uuid: string, type: string }>} List of items that will be also removed.
    */
   _getItemRemovalConsequences(item) {
     // Find linked items that would be deleted with this
 
-    /** @type {Set<ItemPF>} */
+    /** @type {Set<pf1.documents.item.ItemPF>} */
     const linked = new Set();
     /**
-     * @param {ItemPF} item
+     * @param {pf1.documents.item.ItemPF} item
      */
     const findAllLinks = (item) => {
       linked.add(item);
@@ -4029,6 +4037,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    */
   _prepareItems(context) {
     context.items = this.actor.items
+      .filter((i) => i.inContainer !== true)
       .map((item) => this.constructor._prepareItem(item))
       .sort((a, b) => (a.sort || 0) - (b.sort || 0));
 
@@ -4042,11 +4051,11 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     }
 
     // Partition items by category
-    /** @type {pf1.documents.item.ItemPhysicalPF[]} */
+    /** @type {pf1.documents.item.ItemPF<pf1.models.item.abstract.PhysicalModel>[]} */
     const items = [],
-      /** @type {pf1.documents.item.ItemSpellPF[]} */
+      /** @type {pf1.documents.item.ItemPF<pf1.models.item.SpellModel>[]} */
       spells = [],
-      /** @type {ItemPF[]} */
+      /** @type {pf1.documents.item.ItemPF} */
       other = [];
 
     for (const item of context.items) {
@@ -4446,14 +4455,41 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * @hidden
    * @param {DragEvent} event
    */
-  _onDrop(event) {
+  async _onDrop(event) {
     const data = CONFIG.ux.TextEditor.getDragEventData(event);
 
-    if (data.type === pf1.const.dragTypes.currency) {
-      return this._onDropCurrency(event, data);
+    switch (data.type) {
+      case pf1.const.dragTypes.currency:
+        return this._onDropCurrency(event, data);
+      case "Item": {
+        // Handle containers from elsewhere
+        const item = await Item.implementation.fromDropData(data);
+        // TODO: Support any item containing other items
+        if (item.collection !== this.actor.items && item.type === "container") {
+          return this._onContainerDrop(event, item);
+        }
+        break;
+      }
     }
 
     return super._onDrop(event);
+  }
+
+  /**
+   * Handle container drop
+   *
+   * @internal
+   * @category Containers
+   * @param {Event} event
+   * @param {pf1.documents.item.ItemPF<pf1.models.item.ContainerModel>} item
+   */
+  async _onContainerDrop(event, item) {
+    const updates = await pf1.applications.utils.getContainerDropData(item, this.actor.items);
+
+    await this.actor.createEmbeddedDocuments("Item", updates, {
+      keepId: true,
+      pf1: { action: "importContainer", origin: item.uuid },
+    });
   }
 
   /**
@@ -4477,24 +4513,29 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * @override
    * @hidden
    * @param {DragEvent} event
-   * @param {ItemPF} sourceItem
+   * @param {pf1.documents.item.ItemPF} sourceItem
    */
   async _onDropItem(event, sourceItem) {
     if (!this.actor.isOwner) return void ui.notifications.warn("PF1.Error.NoActorPermission", { localize: true });
 
-    const sourceActor = sourceItem.actor;
-    const sameActor = sourceItem.actor === this.actor && !sourceItem.containerId;
+    const sameSource = this.actor.items === sourceItem.collection;
 
-    // Handle item sorting within the same actor
-    if (sameActor) {
-      const result = this._onSortItem(event, sourceItem);
-      return result?.length ? sourceItem : null;
+    // Handle drops within same collection
+    if (sameSource) {
+      // Remove from container
+      if (sourceItem.container) {
+        sourceItem.update({ "flags.pf1.-=container": null });
+      }
+      // Sort otherwise
+      else {
+        const result = this._onSortItem(event, sourceItem);
+        return result?.length ? sourceItem : null;
+      }
     }
 
     const itemData = game.items.fromCompendium(sourceItem, {
       clearFolder: true,
-      keepId: sameActor,
-      clearSort: !sameActor,
+      clearSort: !sameSource,
     });
 
     // Make item unidentified if ALT is held
@@ -4507,30 +4548,23 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     }
 
     this._alterDropItemData(itemData, sourceItem);
-    // Create the owned item
-    const rv = await this._onDropItemCreate(event, itemData, sourceItem);
 
-    // Remove from container if item was successfully created
-    if (sourceItem.containerId && rv?.length && sourceActor === this.actor) {
-      const container = this.actor.allItems.find((o) => o.id === sourceItem.containerId);
-      if (container) container.deleteContainerContent(sourceItem.itemId);
-    }
-
-    return rv;
+    // Create new embedded item
+    return this._onDropItemCreate(event, itemData, sourceItem);
   }
 
   /**
    * Replace Item Handling
    *
    * @param {object} itemData
-   * @param {ItemPF} sourceItem
+   * @param {pf1.documents.item.ItemPF} sourceItem
    * @returns {boolean} - True if this function handled the item, false otherwise.
    */
   async _replaceItem(itemData, sourceItem) {
     /**
      * Existing items matching current item.
      *
-     * @type {Array<ItemPF>}
+     * @type {Array<pf1.documents.item.ItemPF>}
      */
     const priorItems =
       !sourceItem.isPhysical &&
@@ -4542,7 +4576,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
         );
       });
 
-    /** @type {ItemPF | pf1.documents.item.ItemRacePF | null} */
+    /** @type {pf1.documents.item.ItemPF | pf1.documents.item.ItemPF<pf1.models.item.RaceModel> | null} */
     let existingItem;
     // Ignore existing items if there's more than 1 matching
     if (priorItems.length > 1) existingItem = null;
@@ -4674,7 +4708,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * Sort item at the bottom of the list instead of seemingly random position
    *
    * @private
-   * @param {ItemPF} item - Temporary item to do sorting on.
+   * @param {pf1.documents.item.ItemPF} item - Temporary item to do sorting on.
    */
   _sortNewItem(item) {
     const type = item.type;
@@ -4696,7 +4730,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    *
    * @internal
    * @param data
-   * @param {ItemPF} item - Temporary item document before creation
+   * @param {pf1.documents.item.ItemPF} item - Temporary item document before creation
    */
   _adjustNewItem(item, data) {
     item.system.constructor._adjustNewItem?.(item, data, true);
@@ -4711,7 +4745,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * @protected
    *
    * @param {object} itemData - The data that will later update the item to create.
-   * @param {ItemPF} sourceItem - The existent item in the actor.
+   * @param {pf1.documents.item.ItemPF} sourceItem - The existent item in the actor.
    * @returns {void}
    */
   _adjustReplacementItem(itemData, sourceItem) {
@@ -4758,8 +4792,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * @internal
    * @param {DragEvent} event - Drop event
    * @param {object} itemData - Item data
-   * @param {ItemPF} [sourceItem] - Source item document
-   * @returns {Promise<ItemPF[] | void>} - Created items
+   * @param {pf1.documents.item.ItemPF} [sourceItem] - Source item document
+   * @returns {Promise<pf1.documents.item.ItemPF[] | void>} - Created items
    */
   async _onDropItemCreate(event, itemData, sourceItem) {
     const itemDatas = Array.isArray(itemData) ? itemData : [itemData];
@@ -4813,7 +4847,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
         const spells = this.actor.system.spells ?? {};
         const spellType = spells[this.tabGroups.spellbooks]?.kind || "arcane";
 
-        const resultData = await pf1.documents.item.ItemSpellPF.toConsumablePrompt(itemData, {
+        const resultData = await pf1.models.item.SpellModel.toConsumablePrompt(itemData, {
           spellType,
           actor: this.actor,
           allowSpell: Object.values(spells).some((s) => s.inUse),
@@ -4929,7 +4963,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   }
 
   calculateSellItemValue({ inLowestDenomination = false, recursive = false } = {}) {
-    /** @type {ItemPF} */
+    /** @type {pf1.documents.item.ItemPF<pf1.models.item.abstract.PhysicalItemModel>} */
     const items = this.actor.items.filter((o) => o.isPhysical);
 
     const sellMultiplier = this.actor.getFlag("pf1", "sellMultiplier") ?? 1;

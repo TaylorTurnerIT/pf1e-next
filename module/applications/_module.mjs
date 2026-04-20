@@ -14,6 +14,8 @@ export * as compendiumBrowser from "./compendium-browser/_module.mjs";
 export * as journal from "./journal/_module.mjs";
 export * as mixin from "./mixins/_module.mjs";
 export * as html from "./html/_module.mjs";
+export * as sidebar from "./sidebar/_module.mjs";
+export * as utils from "./utils/_module.mjs";
 
 export { ActionSelector } from "./action-selector.mjs";
 export { TokenSelector } from "./token-selector.mjs";
@@ -46,7 +48,6 @@ export { ExperienceDistributor } from "./experience-distributor.mjs";
 export { ChangeEditor } from "./change-editor.mjs";
 export * from "./item-creation-editor.mjs";
 
-export { ItemDirectoryPF } from "./sidebar/items-directory.mjs";
 export { Troubleshooter } from "./troubleshooter.mjs";
 
 export { ActorSelector } from "./actor-selector.mjs";

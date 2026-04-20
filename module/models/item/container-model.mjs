@@ -1,9 +1,16 @@
 import { PhysicalItemModel } from "./abstract/physical-item-model.mjs";
 
 /**
+ * Container item
+ *
+ * Bags, backpacks, chests, etc.
+ *
  * @hideconstructor
  */
 export class ContainerModel extends PhysicalItemModel {
+  /** @type {foundry.utils.Collection<string, pf1.documents.item.ItemPF<pf1.models.item.abstract.PhysicalItemModel>>} */
+  items = this.items;
+
   /**
    * @category Document
    * @internal
@@ -13,6 +20,7 @@ export class ContainerModel extends PhysicalItemModel {
     ...super.metadata,
     type: "container",
     label: "CONFIG.Item.typeLabels.container",
+    container: true, // Physically contains other items
   });
 
   /**
@@ -26,10 +34,6 @@ export class ContainerModel extends PhysicalItemModel {
 
     const schema = {
       ...super.defineSchema({ action: false }),
-      // Contained items
-      // This is not correct definition but there's no point in wasting effort for it
-      // https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/3079
-      items: new fields.ObjectField({ ...optional }),
       weight: new fields.SchemaField(
         {
           value: new fields.NumberField({ min: 0, ...optional }),
@@ -76,17 +80,58 @@ export class ContainerModel extends PhysicalItemModel {
     if (!changed.system) return;
     if (context.recursive === false || context.diff === false) return;
 
-    // Ensure contained item updates adhere to reason
-    const items = changed.system.items;
-    if (items) {
-      for (const [itemId, itemData] of Object.entries(items)) {
-        await this._containedItemUpdate(itemId, itemData, items, context);
-      }
-    }
-
     if (changed.system.quantity !== undefined) {
+      // TODO: Modify datamodel instead?
       changed.system.quantity = Math.clamp(changed.system.quantity, 0, 1);
     }
+  }
+
+  _onDelete(context, userId) {
+    super._onDelete(context, userId);
+
+    if (game.user.id !== userId) return;
+
+    this._onDeleteRemoveContents();
+  }
+
+  /**
+   * Remove contents also when the container itself is deleted.
+   *
+   * @todo
+   * - Make this optional.
+   *
+   * @internal
+   */
+  async _onDeleteRemoveContents() {
+    const container = this.parent;
+
+    const collection = container.collection;
+    const tree = pf1.documents.item.ItemPF.getContainerTree(container, [...collection], collection);
+
+    const containedIds = new Set();
+    async function visitLeaf(leaf) {
+      /** @type {pf1.documents.item.ItemPF} */
+      let item = leaf.entry;
+      if (!(item instanceof Item)) item = await fromUuid(item.uuid);
+
+      containedIds.add(item.id);
+
+      for (const child of leaf.children) {
+        await visitLeaf(child);
+      }
+    }
+    await visitLeaf(tree);
+
+    containedIds.delete(container.id);
+
+    if (containedIds.size === 0) return;
+
+    const sContext = {};
+    if (container.actor) sContext.parent = container.actor;
+    if (container.pack) sContext.pack = container.pack;
+
+    console.debug("PF1 | Deleting %d items contained in %s", containedIds.size, container.name);
+    Item.deleteDocuments([...containedIds], sContext);
   }
 
   /**
@@ -113,6 +158,10 @@ export class ContainerModel extends PhysicalItemModel {
     return source;
   }
 
+  /**
+   * @hidden
+   * @param {object} source
+   */
   static migrateParentData(source) {
     if (!source.type || !source._id || !source.system) return;
 
@@ -121,6 +170,12 @@ export class ContainerModel extends PhysicalItemModel {
       source.flags.pf1 ??= {};
       source.flags.pf1.pendingMigration ??= {};
       source.flags.pf1.pendingMigration.inventoryItems ??= source.system.inventoryItems;
+    }
+    if (source.system.items && Object.keys(source.system.items).length) {
+      source.flags ??= {};
+      source.flags.pf1 ??= {};
+      source.flags.pf1.pendingMigration ??= {};
+      source.flags.pf1.pendingMigration.items = source.system.items;
     }
   }
 
@@ -154,7 +209,8 @@ export class ContainerModel extends PhysicalItemModel {
   prepareBaseData() {
     super.prepareBaseData();
 
-    this.items ??= {};
+    /** @type {foundry.utils.Collection<string, pf1.documents.item.ItemPF<pf1.models.item.abstract.PhysicalItemModel>>} */
+    this.items = new Collection();
 
     this.currency ??= {};
 
@@ -169,65 +225,6 @@ export class ContainerModel extends PhysicalItemModel {
 
     // Set base weight to weight of coins, which can be calculated without knowing contained items
     if (this.weight.reduction.ratio !== 1) this.weight.currency *= this.weight.reduction.ratio;
-
-    // Add persistent items collection on parent document
-    if (!("items" in this.parent)) {
-      Object.defineProperties(this.parent, {
-        items: {
-          value: new Collection(),
-          writable: false,
-          enumerable: false,
-        },
-      });
-    }
-  }
-
-  /** @override */
-  prepareDerivedData() {
-    this._prepareInventory();
-
-    super.prepareDerivedData();
-  }
-
-  /**
-   * Prepare .items collection for contained items.
-   *
-   * @private
-   */
-  _prepareInventory() {
-    const items = this.parent.items;
-
-    const excess = new Set(items.keys());
-
-    const actor = this.parent.actor;
-
-    for (const [itemId, itemData] of Object.entries(this._source.items ?? {})) {
-      try {
-        let item = items.get(itemId);
-
-        if (item) {
-          item.updateSource(new Item.implementation(itemData, { strict: false }).toObject(), { recursive: false });
-        } else {
-          // Guard against corrupt data
-          itemData.name ||= "INVALID";
-          itemData._id ||= itemId;
-          itemData.type ||= "loot";
-
-          // Create false item
-          item = new Item.implementation(itemData, { parent: actor, strict: false });
-          item.parentItem = this.parent;
-          items.set(itemId, item);
-        }
-        excess.delete(itemId);
-      } catch (err) {
-        console.error("Error preparing contained item:", { id: itemId, data: itemData }, this);
-        throw err;
-      }
-    }
-
-    // Remove no longer valid items
-    for (const id of excess) items.delete(id);
-    excess.clear();
   }
 
   /**
@@ -236,25 +233,38 @@ export class ContainerModel extends PhysicalItemModel {
    * @inheritDoc
    */
   _prepareDependentData() {
-    // Update dependant data and resources
-    for (const item of this.parent.items) {
-      item._prepareDependentData();
+    const collection = this.parent.collection;
+    const isIndex = collection instanceof foundry.documents.collections.CompendiumCollection;
+    const allItems = isIndex ? collection.index : collection;
+
+    // Prepare inventory
+    for (const entry of allItems) {
+      const item = collection.get(entry._id) ?? entry;
+      const container = pf1.documents.item.ItemPF.getContainer(item, collection);
+      if (container?._id !== this.parent.id) continue;
+      this.items.set(item._id, item);
+
+      // Update dependant data and resources
+      item._prepareDependentData?.();
     }
 
     super._prepareDependentData();
   }
 
   _finalizeData() {
-    for (const item of this.parent.items) {
-      item._finalizeData();
+    for (const item of this.items) {
+      item._finalizeData?.();
     }
 
     super._finalizeData();
   }
 
   /** @inheritDoc */
-  _prepareWeight() {
+  _prepareWeight(visited = new Set()) {
     super._prepareWeight();
+
+    if (visited.has(this.parent.id)) throw new Error("Containers linked in a loop");
+    visited.add(this.parent.id);
 
     // Percentile weight reduction
     const weightMult = (100 - (this.weight.reduction?.percent || 0)) / 100;
@@ -263,8 +273,19 @@ export class ContainerModel extends PhysicalItemModel {
     this.weight.currency = currencyWeight * weightMult;
 
     // Total unreduced weight of contents
-    this.weight.contents = this.parent.items.reduce((total, item) => total + item.system.weight.total, 0);
-    this.weight.contents += currencyWeight;
+    let contentsWeight = 0;
+    for (const item of this.items) {
+      if (item instanceof Item) {
+        // HACK: Ensure sub-containers have their weight prepared in before
+        // This re-prep is required to allow cascading weight handling to work correctly
+        if (item.system.constructor.metadata?.container === true) {
+          item.system._refreshWeight(visited);
+        }
+        contentsWeight += item.system.weight.total;
+      }
+    }
+    contentsWeight += currencyWeight;
+    this.weight.contents = contentsWeight;
 
     const reductionFlat = this.weight.reduction?.value ?? 0;
     this.weight.total += Math.max(0, this.weight.contents * weightMult - reductionFlat);
@@ -275,6 +296,20 @@ export class ContainerModel extends PhysicalItemModel {
     this.weight.converted.reduction = pf1.utils.convertWeight(reductionFlat);
     this.weight.converted.contents = pf1.utils.convertWeight(this.weight.contents);
     this.weight.converted.currency = pf1.utils.convertWeight(this.weight.currency);
+  }
+
+  /**
+   * Refresh prepared weight. Needed for weight reduction to work correctly when containers are nested.
+   *
+   * This function should only exist on items that can contain other items.
+   *
+   * Not called if `metadata.container` is not `true`
+   *
+   * @internal
+   * @param {Set<string>} visited
+   */
+  _refreshWeight(visited) {
+    this._prepareWeight(visited);
   }
 
   // SYSTEM FUNCTION OVERRIDES
@@ -291,8 +326,10 @@ export class ContainerModel extends PhysicalItemModel {
     result += this.getTotalCurrency({ inLowestDenomination });
 
     // Add item's content items' values
-    for (const item of this.parent.items) {
-      result += item.system.getValue(fullOptions);
+    for (const item of this.items) {
+      if (item instanceof Item) {
+        result += item.system.getValue(fullOptions);
+      }
     }
 
     return result;
@@ -337,85 +374,6 @@ export class ContainerModel extends PhysicalItemModel {
     return sum / divisor;
   }
 
-  // CONTAINER INVENTORY HANDLING
-
-  /**
-   * Handle contained item CRUD
-   *
-   * @internal
-   * @param {string} itemId - Item ID
-   * @param {object|null} itemData - Item's update data
-   * @param {object} items - Parent's items update object
-   * @param {object} context - Context
-   */
-  async _containedItemUpdate(itemId, itemData, items, context) {
-    // Deletion
-    if (itemId.startsWith("-=")) {
-      /** @type {ItemPF} */
-      const oldItem = this.parent.items.get(itemId.replace(/^-=/, ""));
-
-      if (oldItem) {
-        await oldItem._preDelete(context, game.user);
-        // TODO: Run pre-delete on everything contained by this
-      }
-      return;
-    }
-
-    /** @type {ItemPF} */
-    const oldItem = this.parent.items.get(itemId);
-
-    let diff;
-    // Existing contained item
-    if (oldItem) {
-      await oldItem._preUpdate(itemData, context, game.user);
-      diff = oldItem.updateSource(itemData, { dryRun: true, fallback: false });
-      // Remove lingering .data if present, the above line prunes this out if done externally
-      if ("data" in this.items[itemId]) diff["-=data"] = null;
-    }
-    // New contained item
-    else {
-      /** @type {ItemPF} */
-      const temp = new Item.implementation(itemData);
-      await temp._preCreate(itemData, context, game.user);
-      diff = temp.toObject();
-    }
-
-    items[itemId] = diff;
-  }
-
-  /**
-   * @override
-   * @hidden
-   * @param {object} changed - Changed data
-   * @param {object} context - Context
-   * @param {string} userId - Triggering user ID
-   */
-  _onUpdate(changed, context, userId) {
-    // Call various document workflows for changed items
-    const items = changed.system?.items;
-    if (items) {
-      for (const [itemId, itemData] of Object.entries(items)) {
-        const item = this.parent.items.get(itemId);
-        try {
-          if (itemId.startsWith("-=")) {
-            // TODO: Item reference is no longer available for _onDelete workflow
-            // item._onDelete(options, userId);
-          } else if (itemData._id) {
-            item._onCreate(itemData, context, userId);
-          } else {
-            item._onUpdate(itemData, context, userId);
-          }
-        } catch (err) {
-          console.error(err, { parent: this.parent, itemId, item });
-        }
-
-        // TODO: createDocument, deleteDocument, updateDocument hooks
-      }
-    }
-
-    super._onUpdate(changed, context, userId);
-  }
-
   /* ----- Description ----- */
 
   /** @inheritDoc */
@@ -446,5 +404,40 @@ export class ContainerModel extends PhysicalItemModel {
     );
 
     return result;
+  }
+
+  /**
+   * Get Contained Items
+   *
+   * This is reliable way to get contained items as documents instead of what the items collection may have.
+   *
+   * @experimental
+   * @returns {Promise<pf1.documents.item.ItemPF<pf1.models.item.abstract.PhysicalItemModel>[]>}
+   */
+  async getItems() {
+    if (!this.items.some((i) => !(i instanceof Item))) return [...this.items.values()];
+
+    /** @type {pf1.documents.item.ItemPF[]} */
+    const items = await Promise.all(this.items.map((i) => fromUuid(i.uuid)));
+
+    // Reset if this item is in compendium
+    if (this.parent.collection instanceof foundry.documents.collections.CompendiumCollection) {
+      this.parent.reset();
+    }
+
+    return items;
+  }
+
+  /**
+   * Get Item Document
+   *
+   * @experimental
+   * @param {string} id
+   * @returns {Promise<pf1.documents.item.ItemPF<pf1.models.item.abstract.PhysicalItemModel>>}
+   */
+  async getItem(id) {
+    const item = this.items.get(id);
+    if (item instanceof Item) return item;
+    return fromUuid(item.uuid);
   }
 }

@@ -112,7 +112,7 @@ export class SetEditor extends HandlebarsApplicationMixin(Application) {
       const documentName = pack.metadata.documentName;
 
       /**
-       * Some documents such as {@link pf1.documents.item.ItemFeatPF} rely on the item.type to set the subType
+       * Some item types such as {@link pf1.models.item.FeatModel Feats} rely on the item.type to set the subType
        * so we need to check whether the subType exists on the document and match it.
        *
        * The function {@link pf1.utils.isItemSameSubGroup} does not support index entries so this function is

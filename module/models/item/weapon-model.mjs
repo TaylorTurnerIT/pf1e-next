@@ -186,7 +186,7 @@ export class WeaponModel extends PhysicalItemModel {
    * @todo
    * - Strict rules where we don't infer.
    *
-   * @see {@link pf1.documents.item.ItemEquipmentPF.getWeightMultiplier}
+   * @see {@link pf1.models.item.EquipmentModel#getWeightMultiplier}
    */
   getWeightMultiplier() {
     // Siege weapons follow their own rules
@@ -213,7 +213,7 @@ export class WeaponModel extends PhysicalItemModel {
    * @todo
    * - Strict rules where we don't infer.
    *
-   * @see {@link pf1.documents.item.ItemEquipmentPF.getWeightMultiplier}
+   * @see {@link pf1.models.item.EquipmentModel#getWeightMultiplier}
    */
   getCostMultiplier() {
     // Siege weapons follow their own rules

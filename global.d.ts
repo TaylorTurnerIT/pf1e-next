@@ -5,7 +5,10 @@ export {};
 declare const game: foundry.Game; // fixes vscode preferring Game/Gamepad over Foundry game global
 
 declare global {
-  export import pf1 = _pf1;
+  export import pf1 = _pf1; // Foundry globals
+
+  const Item = foundry.documents.Item;
+  const Actor = foundry.documents.Actor;
 
   // Document classes
   export import ActorPF = pf1.documents.actor.ActorPF;
@@ -75,6 +78,7 @@ declare global {
       buff: pf1.models.item.BuffModel,
       ammo: pf1.models.item.AmmoModel,
     },
+
     MESSAGE: {
       base: pf1.models.chat.BaseMessageModel,
       item: pf1.models.chat.ItemMessageModel,

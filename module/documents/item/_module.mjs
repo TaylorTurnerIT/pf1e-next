@@ -1,16 +1,1 @@
-export { ItemBasePF } from "./item-base.mjs";
-export { ItemAttackPF } from "./item-attack.mjs";
-export { ItemBuffPF } from "./item-buff.mjs";
-export { ItemClassPF } from "./item-class.mjs";
-export { ItemConsumablePF } from "./item-consumable.mjs";
-export { ItemContainerPF } from "./item-container.mjs";
-export { ItemEquipmentPF } from "./item-equipment.mjs";
-export { ItemFeatPF } from "./item-feat.mjs";
-export { ItemLootPF } from "./item-loot.mjs";
-export { ItemPF } from "./item-pf.mjs";
-export { ItemPhysicalPF } from "./item-physical.mjs";
-export { ItemRacePF } from "./item-race.mjs";
-export { ItemSpellPF } from "./item-spell.mjs";
-export { ItemWeaponPF } from "./item-weapon.mjs";
-export { ItemImplantPF } from "./item-implant.mjs";
-export { ItemAmmunitionPF } from "./item-ammunition.mjs";
+export * from "./item-pf.mjs";

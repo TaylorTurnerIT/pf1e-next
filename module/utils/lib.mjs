@@ -1186,8 +1186,8 @@ export function limitPrecision(number, decimals = 2, method = "floor") {
  *
  * This does not test main grouping (that is, item type itself).
  *
- * @param {ItemPF} item0 - First item to test
- * @param {ItemPF} item1 - Second item to test
+ * @param {pf1.documents.item.ItemPF} item0 - First item to test
+ * @param {pf1.documents.item.ItemPF} item1 - Second item to test
  * @returns {boolean} - Equivalency
  */
 export function isItemSameSubGroup(item0, item1) {

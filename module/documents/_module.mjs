@@ -8,3 +8,4 @@ export { TokenDocumentPF } from "./token.mjs";
 
 export * as actor from "./actor/_module.mjs";
 export * as item from "./item/_module.mjs";
+export * as collections from "./collections/_module.mjs";

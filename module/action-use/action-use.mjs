@@ -44,7 +44,7 @@ export class ActionUse {
   /**
    * The item this action use is based on.
    *
-   * @type {ItemPF}
+   * @type {pf1.documents.item.ItemPF<pf1.models.item.abstract.ActionItemModel>}
    */
   item;
 
@@ -546,6 +546,7 @@ export class ActionUse {
    * @returns {boolean} - Whether the provide ammo is valid.
    */
   _filterAmmo(item, ammoCost = 1) {
+    if (item.inContainer) return false; // TODO (#3080): Allow access under certain circumstances
     if (item.type !== "ammo") return false;
     if (item.system.quantity < ammoCost) return false;
 

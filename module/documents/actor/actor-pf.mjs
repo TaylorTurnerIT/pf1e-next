@@ -1625,40 +1625,10 @@ export class ActorPF extends foundry.documents.Actor {
 
   /**
    * @deprecated
-   * @returns {ItemPF[]} All items on this actor, including those in containers.
+   * @returns {pf1.documents.item.ItemPF[]} All items on this actor, including those in containers.
    */
   get allItems() {
-    return [...this.containerItems, ...this.items];
-  }
-
-  /**
-   * All items this actor is holding in containers.
-   *
-   * @deprecated
-   * @internal
-   * @type {ItemPF[]}
-   */
-  get containerItems() {
-    /** @type {Array<ItemPF>} */
-    const items = [];
-
-    /**
-     * @param {pf1.documents.item.ItemContainerPF} container - Item doc
-     */
-    function getContainerContents(container) {
-      if (container.type !== "container") return;
-
-      for (const item of container.items) {
-        items.push(item);
-        getContainerContents(item);
-      }
-    }
-
-    for (const container of this.itemTypes.container) {
-      getContainerContents(container);
-    }
-
-    return items;
+    return [...this.items];
   }
 
   /**
@@ -1715,7 +1685,7 @@ export class ActorPF extends foundry.documents.Actor {
    * Actor's current race item.
    *
    * @category User
-   * @type {pf1.documents.item.ItemRacePF|null}
+   * @type {pf1.documents.item.ItemPF<pf1.models.item.RaceModel> | null}
    */
   get race() {
     return this.itemTypes.race[0] ?? null;
@@ -1786,7 +1756,7 @@ export class ActorPF extends foundry.documents.Actor {
   /**
    * Checks if there's any matching proficiency
    *
-   * @param {pf1.document.item.ItemEquipmentPF} item - The item to check for.
+   * @param {pf1.document.item.ItemPF<pf1.models.item.EquipmentModel>} item - The item to check for.
    * @returns {boolean} Whether the actor is proficient with that item.
    */
   hasArmorProficiency(item) {
@@ -1799,7 +1769,7 @@ export class ActorPF extends foundry.documents.Actor {
    * @remarks
    * - Calls system.hasWeaponProficiency()
    *
-   * @param {ItemPF} item - Item to test
+   * @param {pf1.documents.item.ItemPF<pf1.models.item.abstract.ActionItemModel>} item - Item to test
    * @param {object} [options] - Additional options
    * @param {boolean} [options.override=true] - Allow item's proficiency override to influence the result.
    * @returns {boolean} - Proficiency state
@@ -2646,6 +2616,9 @@ export class ActorPF extends foundry.documents.Actor {
     for (const item of this.items) {
       if (item.isPhysical !== true) continue;
       if (item.system.carried === false) continue;
+      // The item's container handles weight for this
+      // BUG?: Nesting containers may work weirdly here
+      if (item.container?.system.constructor.metadata?.container === true) continue;
 
       // TODO: Make the item determine if it has weight or not. Necessary once containers are reworked.
       // TODO: Query function on the datamodel instead of assuming data format here.
@@ -3959,6 +3932,17 @@ export class ActorPF extends foundry.documents.Actor {
   }
 
   /* ----- !!! DEPRECATIONS !!! ----- */
+
+  /**
+   * All items this actor is holding in containers.
+   *
+   * @internal
+   * @deprecated - Does not provide anything notable anymore
+   * @type {pf1.documents.item.ItemPF<pf1.models.item.ContainerModel>[]}
+   */
+  get containerItems() {
+    return this.items.filter((i) => i.inContainer);
+  }
 
   /**
    * Helper function for actor energy resistance and damage reduction feedback.

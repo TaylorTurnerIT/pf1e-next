@@ -30,7 +30,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
 
   /***
    * @internal
-   * @type {pf1.documents.item.ItemClassPF}
+   * @type {pf1.documents.item.ItemPF<pf1.models.item.ClassModel>}
    */
   #item;
 
@@ -39,7 +39,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   }
 
   set item(cls) {
-    if (!(cls instanceof pf1.documents.item.ItemClassPF)) throw new Error("Can not level-up non-class items.");
+    if (cls.type !== "class") throw new Error("Can not level-up non-class items.");
     this.#item = cls;
     this.levelUp.isMythic = cls.subType === "mythic";
   }
@@ -64,7 +64,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
    * Temporary clone of the class to simulate changes.
    *
    * @internal
-   * @type {pf1.documents.item.ItemClassPF}
+   * @type {pf1.documents.item.ItemPF<pf1.models.item.ClassModel>}
    */
   _mold;
 
@@ -471,12 +471,12 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
      * Gets all supplements from a given item and returns them as an object with `uuid` and result
      * from `fromUuid`.
      *
-     * @param {ItemPF} item - The item from where to retrieve the supplements and flat it.
+     * @param {pf1.documents.item.ItemPF} item - The item from where to retrieve the supplements and flat it.
      * @param {(a: pf1.models.components.LinkModel) => boolean} [filterFunc] - An optional filter function to filter supplements.
      * @param {string} [parentItem] - The parent item uuid, used for recursion on display.
      */
     const addItemAssociations = async (item, filterFunc, parentItem) => {
-      /** @type {ItemPF} */
+      /** @type {pf1.documents.item.ItemPF} */
       const currentItem = { ...(await fromUuid(item.uuid)), uuid: item.uuid, parent: parentItem };
       classAssocs.push(currentItem);
 
