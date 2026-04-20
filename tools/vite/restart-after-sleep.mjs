@@ -39,7 +39,8 @@ export default function restartAfterSleep() {
       logger.warn(`System hibernation detected based on ${delayLabel} delay in watchdog! Stopping Vite.`);
 
       // server.restart() doesn't actually restart the watchers which are in broken state
-      server.close();
+      //server.close() does not work, causes hang but process does not end
+      throw new Error(`System hibernation detected based on ${delayLabel} delay in watchdog! Stopping Vite.`);
     }
   }
 
