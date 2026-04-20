@@ -671,6 +671,9 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     return rv;
   }
 
+  #ALL_DAMAGE_TYPES;
+  #COMMON_TYPES;
+
   /**
    *
    * @param {ActorPF} actor               - The actor to retrieve resistances for
@@ -684,9 +687,10 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     const res = defs?.[resistanceType];
     if (!res) return [];
 
+    /** @type {ParsedResistanceEntry[]} */
     const resistances = pf1.utils.deepClone(defs[resistanceType] ?? []);
 
-    const allDamageTypes = new Set(this.instances.flatMap((i) => [...i.types]));
+    this.#ALL_DAMAGE_TYPES = new Set(this.instances.flatMap((i) => [...i.types]));
 
     // Types common to all instances
     const commonTypes = new Set();
@@ -695,79 +699,97 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     // Has relevant material?
     for (const material of this.materials) commonTypes.add(material);
 
-    for (const type of commonTypes) allDamageTypes.add(type);
+    for (const type of commonTypes) this.#ALL_DAMAGE_TYPES.add(type);
+    this.#COMMON_TYPES = commonTypes;
 
-    // Get type information
-    const getType = (typeId) =>
-      pf1.registry.damageTypes.get(typeId) ??
-      pf1.registry.materials.get(typeId) ?? { name: pf1.config.damageResistances[typeId] ?? typeId };
-
-    // Add in data used by this dialog
-    const enrichResistance = (/** @type {ParsedResistanceEntry} */ res) => {
-      res.types =
-        res.types
-          ?.map((t) => {
-            const type = getType(t);
-            return {
-              id: t,
-              name: type.shortName || type.name,
-              data: type,
-            };
-          })
-          ?.filter((t) => t?.id) ?? [];
-
-      res.value = res.amount;
-      res.active = false; // Toggled
-      res.typeIds = new Set(res.types.map((t) => t.id));
-      res.visible = true; // Shown
-      res.isDR = resistanceType === "dr";
-      res.isER = !res.isDR;
-      res.custom = !res.types?.some((t) => t.id);
-      //res.enabled = true; // UNUSED; Available for toggling
-      res.hasGeneric = res.isDR && (res.typeIds.size === 0 || res.typeIds.has(""));
-      res.label = pf1.utils.internal.formatResistanceEntry(
-        res.amount,
-        res.types.map((t) => t.name),
-        resistanceType
-      );
-
-      for (const type of res.typeIds) this.resistanceIds.add(type);
-
-      // Set generic resistances to be active by default
-      if (res.hasGeneric) {
-        res.active = true;
-      }
-      // Make custom resistance always available but not enabled by default
-      else if (res.custom) {
-        // NOP, don't disable but don't activate either
-      }
-      // DR is exclusive
-      // TODO: Make this mess cleaner and more clear in what it does
-      else if (res.isDR) {
-        // if any of the resistance types are in the damage types, the resistance is overcome
-        res.active = !res.typeIds.some((t) => allDamageTypes.has(t));
-        res.active ||= this.instances.every((i) => !res.typeIds.intersects(i.typeIds.union(commonTypes)));
-
-        // Consider resistances that weren't activated for disabling entirely
-        if (!res.active) {
-          // If all types are listed in general types, disable choice
-          res.disabled = res.typeIds.every((t) => commonTypes.has(t));
-          // Also if the types are present in every instance
-          res.disabled ||= this.instances.every((i) => res.typeIds.intersects(i.typeIds));
-        }
-      }
-      // ER is inclusive
-      else if (res.isER) {
-        res.active = res.typeIds.some((t) => allDamageTypes.has(t));
-
-        // ER not activated by default is not relevant to display
-        if (!res.active) res.disabled = true;
-      }
-    };
-
-    for (const res of resistances) enrichResistance(res);
+    for (const res of resistances) {
+      this.#enrichResistance(res, resistanceType);
+    }
 
     return resistances;
+  }
+
+  /**
+   * Get Type information
+   *
+   * @param {string} typeId
+   * @returns {object}
+   */
+  #getType(typeId) {
+    return (
+      pf1.registry.damageTypes.get(typeId) ??
+      pf1.registry.materials.get(typeId) ?? { name: pf1.config.damageResistances[typeId] ?? typeId }
+    );
+  }
+
+  /**
+   * Enrich Resistance entry with more information
+   *
+   * @param res
+   * @param resistanceType
+   */
+  #enrichResistance(res, resistanceType) {
+    // Add in data used by this dialog
+    res.types ??= [];
+    res.types =
+      [...res.types]
+        .map((typeId) => {
+          const type = this.#getType(typeId);
+          return {
+            id: typeId,
+            name: type.shortName || type.name,
+            data: type,
+          };
+        })
+        .filter((t) => t?.id) ?? [];
+
+    res.value = res.amount;
+    res.active = false; // Toggled
+    res.typeIds = new Set(res.types.map((t) => t.id));
+    res.visible = true; // Shown
+    res.isDR = resistanceType === "dr";
+    res.isER = !res.isDR;
+    res.custom = !res.types?.some((t) => t.id);
+    //res.enabled = true; // UNUSED; Available for toggling
+    res.hasGeneric = res.isDR && (res.typeIds.size === 0 || res.typeIds.has(""));
+    res.label = pf1.utils.internal.formatResistanceEntry(
+      res.amount,
+      res.types.map((t) => t.name),
+      resistanceType
+    );
+
+    for (const type of res.typeIds) this.resistanceIds.add(type);
+
+    // Set generic resistances to be active by default
+    if (res.hasGeneric) {
+      res.active = true;
+    }
+    // Make custom resistance always available but not enabled by default
+    else if (res.custom) {
+      // NOP, don't disable but don't activate either
+    }
+    // DR is exclusive
+    // TODO: Make this mess cleaner and more clear in what it does
+    else if (res.isDR) {
+      // if any of the resistance types are in the damage types, the resistance is overcome
+      res.active = !res.typeIds.some((t) => this.#ALL_DAMAGE_TYPES.has(t));
+      res.active ||= this.instances.every((i) => !res.typeIds.intersects(i.typeIds.union(this.#COMMON_TYPES)));
+
+      // Consider resistances that weren't activated for disabling entirely
+      if (!res.active) {
+        // If all types are listed in general types, disable choice
+        res.disabled = res.typeIds.every((t) => this.#COMMON_TYPES.has(t));
+        // Also if the types are present in every instance
+        res.disabled ||= this.instances.every((i) => res.typeIds.intersects(i.typeIds));
+      }
+    }
+    // ER is inclusive
+    else if (res.isER) {
+      res.active = res.typeIds.some((t) => this.#ALL_DAMAGE_TYPES.has(t));
+
+      // ER not activated by default is not relevant to display
+      if (!res.active) res.disabled = true;
+    }
   }
 
   /**
