@@ -1,5 +1,3 @@
-import { renderCachedTemplate } from "@utils/handlebars/templates.mjs";
-
 /**
  * Extension of core Token HUD
  *
@@ -123,7 +121,10 @@ export class TokenHUDPF extends CONFIG.Token.hudClass {
     };
 
     const template = document.createElement("template");
-    template.innerHTML = renderCachedTemplate("systems/pf1/templates/hud/quick-actions.hbs", templateData);
+    template.innerHTML = pf1.utils.handlebars.renderCachedTemplate(
+      "systems/pf1/templates/hud/quick-actions.hbs",
+      templateData
+    );
     const fragment = template.content;
 
     this.addQuickActionListeners(fragment);

@@ -261,6 +261,8 @@ export class AttackModel extends ActionItemModel {
     };
   }
 
+  /* ----- Description ----- */
+
   /** @inheritDoc */
   getLabels(labels, options) {
     super.getLabels(labels, options);
@@ -297,5 +299,35 @@ export class AttackModel extends ActionItemModel {
 
       labels.weaponSpecials = pf1.utils.i18n.join(specials);
     }
+  }
+
+  /** @inheritDoc */
+  async getDescription({
+    chatcard = false,
+    data = {},
+    actionId,
+    rollData,
+    header = true,
+    body = true,
+    isolated = false,
+  } = {}) {
+    const headerContent = header
+      ? pf1.utils.handlebars.renderCachedTemplate("systems/pf1/templates/items/headers/attack-header.hbs", {
+          ...data,
+          ...(await this._getDescriptionData({ rollData, actionId, isolated })),
+          chatcard: chatcard === true,
+        })
+      : "";
+
+    let bodyContent = "";
+    if (body) {
+      bodyContent = this.description.value;
+      if (!bodyContent?.length) {
+        const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoDescription") + "</p>";
+        bodyContent = noDesc;
+      }
+    }
+
+    return headerContent + bodyContent;
   }
 }

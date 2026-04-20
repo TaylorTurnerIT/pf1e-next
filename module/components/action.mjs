@@ -1486,12 +1486,17 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    * Generates {@link ChatData} for this action's parent item, but with this action's data,
    * regardless of whether it is the first action or not.
    *
+   * @deprecated
    * @see {@link ItemPF#getChatData}
    * @param {object} [options] - Options passed to {@link ItemPF#getChatData} affecting the chat data
    * @returns {Promise<ChatData>} Chat data for this action's parent and this action
    */
   async getChatData(options = {}) {
-    return this.item.getChatData({ ...options, actionId: this.id });
+    foundry.utils.logCompatibilityWarning("Action#getChatData() is deprecated with no direct replacement.", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+    return this.item.system.getChatData?.({ ...options, actionId: this.id }) ?? {};
   }
 
   /**
@@ -2168,7 +2173,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     ];
 
     // Add additional item-specific targets
-    this.item.getConditionalTargets(results);
+    this.item.system.getConditionalTargets?.(results);
 
     // Fill in sub-targets
     for (const entry of results) {
@@ -2228,7 +2233,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
         break;
     }
 
-    this.item.getConditionalSubTargets?.(entry);
+    this.item.system.getConditionalSubTargets?.(entry);
 
     return entry;
   }

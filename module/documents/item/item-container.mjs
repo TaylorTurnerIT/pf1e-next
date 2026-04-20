@@ -10,13 +10,6 @@ import { ItemPhysicalPF } from "./item-physical.mjs";
  * @deprecated
  */
 export class ItemContainerPF extends ItemPhysicalPF {
-  /** @override */
-  static system = Object.freeze({
-    ...super.system,
-    hasIdentifier: true,
-    hasActions: false,
-  });
-
   /**
    * @protected
    * @param {object[]} itemsData Item creation data
@@ -147,89 +140,5 @@ export class ItemContainerPF extends ItemPhysicalPF {
     }
 
     await this.update(updateData, { pf1: { updateContained: actuallyUpdated } });
-  }
-
-  /**
-   * @deprecated Use {@link pf1.models.item.ContainerModel.getTotalCurrency} instead.
-   * @param {object} [options] - Additional options affecting how the value is returned
-   * @param {boolean} [options.inLowestDenomination=false] - Whether to return the value in copper, or in gold (default)
-   * @returns {number} The total amount of currency this item contains, in gold pieces
-   */
-  getTotalCurrency({ inLowestDenomination = false } = {}) {
-    foundry.utils.logCompatibilityWarning(
-      "ItemContainerPF#getTotalCurrency() is deprecated in favor of ContainerModel#getTotalCurrency()",
-      {
-        since: "PF1 vNEXT",
-        until: "PF1 vNEXT+1",
-      }
-    );
-    return this.system.getTotalCurrency({ inLowestDenomination });
-  }
-
-  /**
-   * Converts currencies to the given currency type
-   *
-   * @deprecated
-   * @param {CoinType} type - Converts as much currency as possible to this type.
-   * @param {object} [options] - Additional options
-   * @param {boolean} [options.interactive] - Was this from user interaction?
-   * @returns {Promise<this>} The updated item
-   */
-  convertCurrency(type = "pp", options = {}) {
-    foundry.utils.logCompatibilityWarning("ItemContainerPF#convertCurrency() is deprecated with no replacement", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
-    });
-
-    const cp = this.getTotalCurrency({ inLowestDenomination: true });
-
-    const currency = pf1.utils.currency.convert(cp, type, { pad: true });
-
-    return this.update({ system: { currency } });
-  }
-
-  /**
-   * @deprecated Use {@link pf1.models.item.ContainerModel.getCoinWeight()} instead.
-   */
-  _calculateCoinWeight() {
-    foundry.utils.logCompatibilityWarning(
-      "ItemContainerPF#_calculateCoinWeight() is deprecated in favor of ContainerModel#getCoinWeight()",
-      {
-        since: "PF1 vNEXT",
-        until: "PF1 vNEXT+1",
-      }
-    );
-
-    return this.system.getCoinWeight();
-  }
-
-  /** @inheritDoc */
-  async getChatData(options = {}) {
-    const result = await super.getChatData(options);
-
-    const commonProps = result.properties.find((i) => i.id === "common").value;
-
-    const currency = pf1.utils.currency.merge(this.system.currency, pf1.config.currency.base);
-
-    // Contents value
-    const cpValueAll = this.system.getValue?.({ recursive: true, inLowestDenomination: true }) ?? 0;
-    const cpValueSelf = this.system.getValue?.({ recursive: false, inLowestDenomination: true }) ?? 0;
-    const cpValue = cpValueAll - cpValueSelf - currency;
-
-    const baseUnit = pf1.config.currency.base;
-
-    commonProps.push(
-      // Contents value
-      {
-        text:
-          game.i18n.localize("PF1.Containers.Contents.Value") +
-          ": " +
-          pf1.utils.currency.format({ [baseUnit]: cpValue }),
-      },
-      // Currency
-      { text: game.i18n.localize("PF1.Currency.Label") + ": " + pf1.utils.currency.format(currency) }
-    );
-
-    return result;
   }
 }

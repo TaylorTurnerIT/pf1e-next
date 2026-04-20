@@ -80,6 +80,8 @@ export class AmmoModel extends PhysicalItemModel {
     return this.cl ?? this.enh * 3;
   }
 
+  /* ----- Description ----- */
+
   /** @inheritDoc */
   getLabels(labels, options) {
     super.getLabels(labels, options);

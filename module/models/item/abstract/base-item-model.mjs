@@ -105,7 +105,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     if (this.isActive) {
       // Simulate toggling a feature or buff on
       if (["buff", "feat"].includes(this.parent.type)) {
-        this.parent.executeScriptCalls("toggle", { state: true });
+        this.parent._executeScriptCalls("toggle", { state: true });
       }
     }
   }
@@ -203,7 +203,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
         new: this.level,
       };
 
-      this.parent.executeScriptCalls("changeLevel", { level });
+      this.parent._executeScriptCalls("changeLevel", { level });
     }
   }
 
@@ -827,6 +827,39 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
   }
 
   /**
+   * Get full description.
+   *
+   * @abstract
+   * @param {object} options - Item type dependant options for rendering the description.
+   * @param {boolean} [options.chatcard=false] - Instruct template to render chat card in mind.
+   * @param {object} [options.data={}] - Template data for rendering
+   * @param {object} [options.rollData] - Roll data for transforming description
+   * @param {boolean} [options.header] - Include header if such exists.
+   * @param {boolean} [options.body] - Include main description body if such exists.
+   * @param {boolean} [options.identified] - Enforce identified description retrieval
+   * @param {string} [options.actionId] - Action ID
+   * @param {boolean} [options.isolated] - Passed to {@link _getDescriptionData}
+   * @returns {Promise<string>} - Full description.
+   */
+  async getDescription({
+    chatcard = false,
+    data = {},
+    actionId,
+    rollData,
+    header = true,
+    body = true,
+    isolated = false,
+    identified = false,
+  } = {}) {
+    if (body) {
+      if (identified) return this._source.description?.value;
+      return this.description.value;
+    }
+
+    return "";
+  }
+
+  /**
    * DataModel specific roll data
    *
    * @abstract
@@ -1213,4 +1246,310 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     console.error("INVALID SYSTEM ACCESS IN TYPEDATAMODEL");
     return this;
   }
+
+  /* ----- Description ----- */
+
+  /**
+   * Description Data
+   *
+   * Required to be async due to spell associated class map building.
+   *
+   * @protected
+   * @param {object} options - Additional options
+   * @param {object} [options.rollData] - Roll data instance
+   * @param {boolean} [options.isolated] - Include extra data to reflect it not being so easily available in context.
+   * @param {string} [options.actionId] - ID of an action. Default action is used if undefined.
+   * @returns {Promise<object>} - Description context data
+   */
+  async _getDescriptionData(options = {}) {
+    const context = { system: this };
+
+    const action = this.parent.actions.get(options.actionId) ?? this.defaultAction;
+    options.rollData ??= action?.getRollData() ?? this.getRollData();
+
+    context.rollData = options.rollData;
+    context.labels = this.getLabels(options);
+
+    const fullInfo = game.user.isGM ? true : (this.identified ?? true);
+
+    // Attack data, for attacks and weapons primarily
+    if (!action) return context;
+
+    context.action = {
+      hasAttack: action.hasAttack,
+      hasRange: action.hasRange,
+      hasDamage: action.hasDamage,
+      unit: undefined,
+    };
+
+    context.action.unit = pf1.settings.distance.metric
+      ? pf1.config.measureUnitsShort.m
+      : pf1.config.measureUnitsShort.ft;
+
+    if (action.hasDamage) {
+      const firstDamage = action.damage?.parts?.[0]?.formula;
+      // Spoof sizeRoll() to work based on weapon size instead of actor size
+      /** @type {keyof pf1.config.actorSizes} */
+      const sizeKey = this.size || "med";
+      context.action.size = pf1.config.actorSizes[sizeKey] || pf1.config.actorSizes.med;
+
+      context.action.damage = pf1.utils.formula.simplify(firstDamage || "0", {
+        ...options.rollData,
+        size: pf1.utils.Size.getIndex(sizeKey),
+      });
+
+      const critMult = action?.ability?.critMult || 1;
+      const critRange = action.critRange;
+      if (critMult > 1 && critRange > 0) {
+        if (critRange === 20) context.action.critical = `×${critMult}`;
+        else context.action.critical = `${critRange}-20/×${critMult}`;
+      }
+
+      const damageTypes = fullInfo
+        ? action.damage?.parts?.flatMap((part) => part.parsed.all.map((t) => t.name || t))
+        : (action.damage?.parts?.[0].parsed.all.map((t) => t.name || t) ?? []);
+
+      context.action.damageTypes = pf1.utils.i18n.join(damageTypes);
+    }
+
+    // Range
+    if (action.hasRange) {
+      const isMeleeOrReach = ["melee", "reach"].includes(action.range?.units);
+
+      // HTML is generated here as otherwise it would not be able to be enriched thus
+      // TODO: Use `@Distance` to format it on demand?
+
+      if (isMeleeOrReach) context.action.range = '<span class="value">–</span>';
+      else if (["ft"].includes(action.range?.units)) {
+        const range = action.getRange({ single: true });
+        if (range) {
+          const distance = `<span class="value">${range}</span>`;
+          const units = `<span class="unit">${context.action.unit}</span>`;
+          context.action.range = game.i18n.format("PF1.Range.Format", { distance, units });
+        }
+      }
+
+      if (!isMeleeOrReach) {
+        const minRange = action.getRange({ type: "min", rollData: options.rollData });
+        if (minRange > 0) {
+          const distance = `<span class="value">${minRange}</span>`;
+          const units = `<span class="unit">${context.action.unit}</span>`;
+          context.action.rangeMin = game.i18n.format("PF1.Range.MinFormat", { distance, units });
+        }
+      }
+    }
+
+    if (action.ammo.type && action.ammo.cost) {
+      const ammo = this.ammo ?? {};
+      const misfire = ammo.misfire || 0;
+      const capacity = ammo.capacity || 0;
+      context.action.ammo = {
+        misfire: misfire > 1 ? `1–${misfire}` : misfire > 0 ? misfire : null,
+        capacity: capacity > 0 ? capacity : "–",
+        enabled: misfire > 0 || capacity > 0,
+        radius: pf1.utils.convertDistance(ammo.explode || 0)[0],
+        radiusUnit: pf1.settings.distance.metric ? pf1.config.measureUnitsShort.m : pf1.config.measureUnitsShort.ft,
+      };
+    }
+
+    return context;
+  }
+
+  /* ----- Chat Cards ----- */
+
+  /**
+   * Generates {@link ChatData} for this item, either in a default configuration or for a specific action.
+   *
+   * @protected
+   * @param {object} [options] - Options affecting how descriptions are enriched.
+   * @param {boolean} [options.chatcard=false] - Is this actually for chat card.
+   * @param {boolean} [options.extended=false] - Include extended information that may not be useful in all circumstances.
+   * @param {string} [options.actionId] - The ID of an action on this item to generate chat data for, defaults to {@link ItemPF.defaultAction}
+   * @param {object} [options.rollData] - Defaults to {@link Action#getRollData}/{@link ItemPF#getRollData}.
+   * @param {boolean} [options.interactive=false] - Was this from user interaction (allowing farther interactions)
+   * @param {boolean} [options.body] - Include main description
+   * @param {boolean} [options.header] - Include header if it exists
+   * @param {boolean} [options.footer] - Include footer if it exists
+   * @returns {Promise<ChatData>} The chat data for this item (+action)
+   */
+  async getChatData({
+    chatcard = false,
+    actionId = null,
+    rollData,
+    extended = false,
+    interactive = false,
+    body = true,
+    header = true,
+    footer = true,
+  } = {}) {
+    const action = actionId ? this.parent.actions.get(actionId) : this.defaultAction;
+
+    rollData ??= action ? action.getRollData() : this.getRollData();
+    const actionData = rollData.action ?? action ?? {};
+
+    const labels = this.getLabels({ actionId, rollData });
+
+    const generalProps = [];
+
+    /** @type {ChatData} */
+    const context = {
+      properties: [
+        {
+          id: "common",
+          header: game.i18n.localize("PF1.InfoShort"),
+          value: generalProps,
+          css: "common-notes",
+        },
+      ],
+      action,
+      item: this,
+      rollData,
+      labels,
+    };
+
+    const descriptionOptions = {
+      chatcard,
+      rollData,
+      header: false,
+      footer: false,
+      body: false,
+      isolated: extended,
+      identified: true,
+    };
+
+    context.summaryOnly = chatcard === true && this.config?.chatSummary === true && extended !== true;
+    // TODO: Enrich?
+    context.summary = this.description?.summary;
+
+    // Normal description
+    if (!context.summaryOnly) {
+      // Rich text descriptions
+      if (body) {
+        context.identifiedDescription = await this.getDescription({
+          ...descriptionOptions,
+          rollData,
+          body: true,
+          header: false,
+          footer: false,
+        });
+        context.unidentifiedDescription = this.description.unidentified;
+      }
+
+      if (header) {
+        context.headerDescription = await this.getDescription({
+          ...descriptionOptions,
+          rollData,
+          header: true,
+          body: false,
+        });
+      }
+      if (footer) {
+        context.footerDescription = await this.getDescription({
+          ...descriptionOptions,
+          rollData,
+          footer: true,
+          body: false,
+        });
+      }
+    }
+
+    context.isIdentified = this.identified ?? true;
+    context.showIdentified = this.showIdentified !== false;
+    context.description = context.showIdentified ? context.identifiedDescription : context.unidentifiedDescription;
+    context.actionDescription = actionData.description;
+
+    // General equipment properties
+
+    if (chatcard !== true) {
+      if (labels.subType && labels.childTypeDistinct !== true) generalProps.push({ text: labels.subType });
+      if (labels.childType) generalProps.push({ text: labels.childType });
+    }
+
+    if (this.showIdentified !== false) {
+      if (labels.activation) generalProps.push({ text: labels.activation });
+
+      // Range
+      if (action?.hasRange && !pf1.const.indefiniteRanges.has(actionData.range?.units)) {
+        const range = action.getRange({ type: "max", rollData }),
+          units = actionData.range.units === "mi" ? "mi" : "ft";
+
+        if (range > 0) {
+          const distanceValues = pf1.utils.convertDistance(range, units);
+          // TODO: Display range increment and max range instead of just the latter when max increment is higher than 1
+          const rangeLabel = game.i18n.format("PF1.MaxRangeNote", { distance: range, units: distanceValues[1] });
+          generalProps.push({ text: rangeLabel });
+        }
+      }
+
+      // Add Difficulty Class (DC) label
+      if (labels.save) {
+        generalProps.push({ text: labels.save });
+        const saveDesc = actionData.save?.description;
+        if (saveDesc) generalProps.push({ text: saveDesc });
+      }
+
+      // Duration
+      if (actionData?.duration) {
+        let duration;
+        if (actionData.duration.units === "spec") {
+          duration = actionData.duration.value;
+        } else if (!pf1.const.indefiniteDurations.has(actionData.duration.units)) {
+          const roll = await RollPF.safeRoll(actionData.duration.value || "0", rollData, undefined, undefined, {
+            allowInteractive: interactive,
+          });
+          const value = roll.total;
+          duration = [value, pf1.config.timePeriods[actionData.duration.units]].filterJoin(" ");
+        }
+        if (duration) generalProps.push({ text: duration });
+      }
+
+      // Enhancement Bonus
+      const enhBonus = actionData.enh?.value ?? rollData.item.enh ?? 0;
+      if (enhBonus > 0) {
+        generalProps.push({ text: game.i18n.format("PF1.Enhancement.Inline", { bonus: enhBonus }) });
+      }
+    }
+
+    const usesPer = this.uses?.per;
+    if (usesPer && this.showIdentified !== false) {
+      const isSingleUse = usesPer === "single";
+
+      // No charges for single-use physical items, but quantity instead
+      if (isSingleUse && this.isPhysical) {
+        generalProps.push({ text: `${game.i18n.localize("PF1.Quantity")}: ${this.quantity}` });
+      } else if (this.isCharged) {
+        const charges = this.charges;
+        if (Number.isFinite(charges)) {
+          const max = this.maxCharges;
+          // Finite max charges
+          if (Number.isFinite(max) && !isSingleUse) {
+            generalProps.push({ text: `${game.i18n.localize("PF1.Charge.many")}: ${charges}/${max}` });
+          }
+          // Infinite max charges
+          else {
+            generalProps.push({ text: `${game.i18n.localize("PF1.Charge.many")}: ${charges}` });
+          }
+        }
+      }
+    }
+
+    const harmless = actionData.save?.harmless;
+    if (harmless) generalProps.push({ text: game.i18n.localize("PF1.Harmless") });
+
+    if (this.isBroken) generalProps.push({ text: game.i18n.localize("PF1.Broken") });
+
+    return context;
+  }
+
+  /* ----- Changes ----- */
+
+  /**
+   * Item model specific conditional targets.
+   *
+   * @abstract
+   * @param {Record<string, object>} results - Key to target mapping.
+   */
+  getConditionalTargets(results) {}
+
+  /* ----- CRUD ----- */
 }

@@ -277,6 +277,8 @@ export class WeaponModel extends PhysicalItemModel {
     };
   }
 
+  /* ----- Description ----- */
+
   /** @inheritDoc */
   getLabels(labels, options) {
     super.getLabels(labels, options);
@@ -320,5 +322,50 @@ export class WeaponModel extends PhysicalItemModel {
     // Add siege flag and size
     labels.isSiege = this.subType === "siege";
     labels.size = pf1.config.actorSizes[this.size];
+  }
+
+  /** @inheritDoc */
+  async getDescription({
+    chatcard = false,
+    data = {},
+    actionId,
+    rollData,
+    header = true,
+    body = true,
+    isolated = false,
+    identified = false,
+  } = {}) {
+    const headerContent = header
+      ? pf1.utils.handlebars.renderCachedTemplate("systems/pf1/templates/items/headers/attack-header.hbs", {
+          ...data,
+          ...(await this._getDescriptionData({ rollData, actionId, isolated })),
+          chatcard: chatcard === true,
+        })
+      : "";
+
+    let bodyContent = "";
+    if (body) bodyContent = identified ? this.description.value : this.description.unidentified;
+
+    let separator = "";
+    if (header && body) {
+      separator = `<h3 class="description-header">${game.i18n.localize("PF1.Description")}</h3>`;
+      bodyContent = `<div class="description-body">${bodyContent}</div>`;
+    }
+
+    return headerContent + separator + bodyContent;
+  }
+
+  /** @inheritDoc */
+  async getChatData(options) {
+    const result = await super.getChatData(options);
+
+    if (this.showIdentified !== false) {
+      if (result.labels.weaponSubtype) {
+        const commonProps = result.properties.find((i) => i.id === "common").value;
+        commonProps.push({ text: result.labels.weaponSubtype });
+      }
+    }
+
+    return result;
   }
 }

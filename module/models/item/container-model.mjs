@@ -415,4 +415,36 @@ export class ContainerModel extends PhysicalItemModel {
 
     super._onUpdate(changed, context, userId);
   }
+
+  /* ----- Description ----- */
+
+  /** @inheritDoc */
+  async getChatData(options = {}) {
+    const result = await super.getChatData(options);
+
+    const commonProps = result.properties.find((i) => i.id === "common").value;
+
+    const currency = pf1.utils.currency.merge(this.currency, pf1.config.currency.base);
+
+    // Contents value
+    const cpValueAll = this.getValue({ recursive: true, inLowestDenomination: true }) ?? 0;
+    const cpValueSelf = this.getValue({ recursive: false, inLowestDenomination: true }) ?? 0;
+    const cpValue = cpValueAll - cpValueSelf - currency;
+
+    const baseUnit = pf1.config.currency.base;
+
+    commonProps.push(
+      // Contents value
+      {
+        text:
+          game.i18n.localize("PF1.Containers.Contents.Value") +
+          ": " +
+          pf1.utils.currency.format({ [baseUnit]: cpValue }),
+      },
+      // Currency
+      { text: game.i18n.localize("PF1.Currency.Label") + ": " + pf1.utils.currency.format(currency) }
+    );
+
+    return result;
+  }
 }

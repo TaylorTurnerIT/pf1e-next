@@ -140,13 +140,13 @@ export class PhysicalItemModel extends ActionItemModel {
 
     // Simulate equipping items    {
     if (this.equipped === true) {
-      this.parent.executeScriptCalls("equip", { equipped: true });
+      this.parent._executeScriptCalls("equip", { equipped: true });
     }
 
     // Quantity change
     const quantity = this.quantity || 0;
     if (quantity > 0) {
-      this.parent.executeScriptCalls("changeQuantity", { quantity: { previous: 0, new: quantity } });
+      this.parent._executeScriptCalls("changeQuantity", { quantity: { previous: 0, new: quantity } });
     }
   }
 
@@ -163,7 +163,7 @@ export class PhysicalItemModel extends ActionItemModel {
     // Call 'equip' script calls
     const equipped = changed.system?.equipped;
     if (equipped != null) {
-      this.parent.executeScriptCalls("equip", { equipped });
+      this.parent._executeScriptCalls("equip", { equipped });
     }
 
     const oldQuantity = context.pf1?.memorized?.[this.parent.id]?.quantity;
@@ -173,7 +173,7 @@ export class PhysicalItemModel extends ActionItemModel {
         new: this.quantity,
       };
 
-      this.parent.executeScriptCalls("changeQuantity", { quantity });
+      this.parent._executeScriptCalls("changeQuantity", { quantity });
     }
   }
 
@@ -188,11 +188,11 @@ export class PhysicalItemModel extends ActionItemModel {
 
     if (game.users.get(userId)?.isSelf) {
       if (this.equipped === true) {
-        this.parent.executeScriptCalls("equip", { equipped: false });
+        this.parent._executeScriptCalls("equip", { equipped: false });
       }
 
       if (this.quantity > 0) {
-        this.parent.executeScriptCalls("changeQuantity", { quantity: { previous: this.quantity, new: 0 } });
+        this.parent._executeScriptCalls("changeQuantity", { quantity: { previous: this.quantity, new: 0 } });
       }
     }
   }
@@ -879,5 +879,12 @@ export class PhysicalItemModel extends ActionItemModel {
     labels.identified = "";
     if (this.identified === true) labels.identified = checkYes;
     else labels.identified = checkNo;
+  }
+
+  /** @inheritDoc */
+  async getDescription({ body = true, identified = false } = {}) {
+    let bodyContent = "";
+    if (body) bodyContent = identified ? this.description.value : this.description.unidentified;
+    return bodyContent;
   }
 }

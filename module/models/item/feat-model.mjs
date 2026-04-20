@@ -64,7 +64,7 @@ export class FeatModel extends ActionItemModel {
 
     if (game.users.get(userId)?.isSelf) {
       if (this.isActive) {
-        this.parent.executeScriptCalls("toggle", { state: false });
+        this.parent._executeScriptCalls("toggle", { state: false });
       }
     }
   }
@@ -207,6 +207,8 @@ export class FeatModel extends ActionItemModel {
     return 100;
   }
 
+  /* ----- Description ----- */
+
   /** @inheritDoc */
   getLabels(labels, options) {
     super.getLabels(labels, options);
@@ -245,5 +247,76 @@ export class FeatModel extends ActionItemModel {
       // TODO: Need actual ability to specify this
       labels.sr = game.i18n.localize("PF1.Yes");
     }
+  }
+
+  /** @inheritDoc */
+  async getDescription({
+    chatcard = false,
+    data = {},
+    actionId,
+    rollData,
+    header = true,
+    body = true,
+    isolated = false,
+  } = {}) {
+    let headerContent = header
+      ? pf1.utils.handlebars.renderCachedTemplate("systems/pf1/templates/items/headers/effect-header.hbs", {
+          ...data,
+          ...(await this._getDescriptionData({ rollData, actionId, isolated })),
+          chatcard: chatcard === true,
+        })
+      : "";
+
+    if (this.subType === "template") {
+      headerContent += header
+        ? pf1.utils.handlebars.renderCachedTemplate("systems/pf1/templates/items/headers/template-header.hbs", {
+            ...data,
+            ...(await this._getDescriptionData({ rollData, actionId, isolated })),
+            chatcard: chatcard === true,
+          })
+        : "";
+    }
+
+    let bodyContent = "";
+    if (body) {
+      bodyContent = this.description.value;
+      if (!bodyContent?.length) {
+        const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoDescription") + "</p>";
+        bodyContent = noDesc;
+      }
+    }
+
+    let separator = "";
+    if (header && body) {
+      separator = `<h3 class="description-header">${game.i18n.localize("PF1.Description")}</h3>`;
+      bodyContent = `<div class="description-body">${bodyContent}</div>`;
+    }
+
+    return headerContent + separator + bodyContent;
+  }
+
+  /** @inheritDoc */
+  async _getDescriptionData(options = {}) {
+    const defaultAction = this.defaultAction;
+
+    options.rollData ??= defaultAction?.getRollData() ?? this.getRollData();
+    const context = await super._getDescriptionData(options);
+    context.labels = this.getLabels(options);
+
+    return context;
+  }
+
+  /** @inheritDoc */
+  async getChatData(options) {
+    const result = await super.getChatData(options);
+
+    const commonProps = result.properties.find((i) => i.id === "common").value;
+
+    // Add ability type label
+    if (result.labels.abilityType) {
+      commonProps.push({ text: result.labels.abilityType });
+    }
+
+    return result;
   }
 }

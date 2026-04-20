@@ -72,6 +72,8 @@ export class ConsumableModel extends PhysicalItemModel {
 
   // SYSTEM FUNCTION OVERRIDES
 
+  /* ----- Description ----- */
+
   /** @inheritDoc */
   getLabels(labels, options) {
     super.getLabels(labels, options);

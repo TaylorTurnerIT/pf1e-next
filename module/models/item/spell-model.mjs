@@ -1234,4 +1234,114 @@ export class SpellModel extends ActionItemModel {
 
     return updateData;
   }
+
+  /* ----- Description ----- */
+
+  /** @inheritDoc */
+  async getDescription({
+    chatcard = false,
+    data = {},
+    actionId,
+    rollData,
+    header = true,
+    body = true,
+    isolated = false,
+  } = {}) {
+    let bodyContent = "";
+    if (body) {
+      bodyContent = this.description.value;
+      if (!bodyContent?.length) {
+        const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoDescription") + "</p>";
+        bodyContent = noDesc;
+      }
+    }
+
+    let headerContent = "";
+    if (header) {
+      headerContent = pf1.utils.handlebars.renderCachedTemplate(
+        "systems/pf1/templates/items/headers/spell-header.hbs",
+        {
+          ...data,
+          ...(await this._getDescriptionData({ rollData, actionId, isolated })),
+          chatcard: chatcard === true,
+        }
+      );
+    }
+
+    let separator = "";
+    if (header && body) {
+      separator = `<h3 class="description-header">${game.i18n.localize("PF1.Description")}</h3>`;
+      bodyContent = `<div class="description-body">${bodyContent}</div>`;
+    }
+
+    return headerContent + separator + bodyContent;
+  }
+
+  /** @inheritDoc */
+  async _getDescriptionData(options = {}) {
+    const result = await super._getDescriptionData(options);
+
+    options.rollData ||= result.rollData;
+
+    result.labels = this.getLabels(options);
+
+    // Set information about when the spell is learned
+    result.learnedAt = {};
+    const classNames = pf1.utils.packs.classIdMap;
+    for (const category of ["class", "domain", "subDomain", "elementalSchool", "bloodline"]) {
+      const learnedAt = this.learnedAt[category];
+      if (!learnedAt) continue;
+      if (!Object.keys(learnedAt).length) continue;
+      result.learnedAt[category] = pf1.utils.i18n.join(
+        Object.entries(learnedAt).map(([classId, level]) => `${classNames[classId] || classId} ${level}`)
+      );
+    }
+
+    return result;
+  }
+
+  /** @inheritDoc */
+  async getChatData(options) {
+    const result = await super.getChatData(options);
+
+    const commonProps = result.properties.find((i) => i.id === "common").value;
+
+    if (this.sr) {
+      commonProps.push({ text: game.i18n.localize("PF1.SpellResistance.Label") });
+    }
+
+    // Add charges
+    if (this.isCharged && !this.atWill) {
+      if (this.usesSpellPoints) {
+        commonProps.push({
+          text: `${game.i18n.localize("PF1.SpellPoints.Label")}: ${this.charges}/${this.maxCharges}`,
+        });
+      } else {
+        commonProps.push({ text: `${game.i18n.localize("PF1.Charge.many")}: ${this.charges}/${this.maxCharges}` });
+      }
+    }
+
+    return result;
+  }
+
+  /* ----- Changes ----- */
+
+  /** @inheritDoc */
+  getConditionalTargets(targets) {
+    super.getConditionalTargets(targets);
+
+    // Add Caster Level target
+    targets.push({
+      id: "cl",
+      label: game.i18n.localize("PF1.CasterLevel.Label"),
+      simple: true,
+      sort: (targets.find((e) => e.id === "dc").sort ?? 5_000) + 100, // Sort after DC
+    });
+
+    const charges = targets.find((t) => t.id === "charges");
+
+    // Relabel for spellpoints
+    if (this.usesSpellPoints) charges.label = game.i18n.localize("PF1.SpellPoints.Cost");
+    else charges.disabled = true; // Non-spellpoint spells do not use charges
+  }
 }

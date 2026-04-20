@@ -454,6 +454,8 @@ export class EquipmentModel extends PhysicalItemModel {
     return this.equipped === true;
   }
 
+  /* ----- Description ----- */
+
   /** @inheritDoc */
   getLabels(labels, options) {
     super.getLabels(labels, options);
@@ -514,5 +516,111 @@ export class EquipmentModel extends PhysicalItemModel {
     }
 
     return labels;
+  }
+
+  /**
+   * @inheritDoc
+   */
+  async getDescription({
+    chatcard = false,
+    data = {},
+    actionId,
+    rollData,
+    header = true,
+    body = true,
+    isolated = false,
+    identified = false,
+  } = {}) {
+    const headerContent = header
+      ? pf1.utils.handlebars.renderCachedTemplate("systems/pf1/templates/items/headers/equipment-header.hbs", {
+          ...data,
+          ...(await this._getDescriptionData({ rollData, actionId, isolated })),
+          chatcard: chatcard === true,
+        })
+      : "";
+
+    let bodyContent = "";
+    if (body) bodyContent = identified ? this.description.value : this.description.unidentified;
+
+    let separator = "";
+    if (header && body) {
+      separator = `<h3 class="description-header">${game.i18n.localize("PF1.Description")}</h3>`;
+      bodyContent = `<div class="description-body">${bodyContent}</div>`;
+    }
+
+    return headerContent + separator + bodyContent;
+  }
+
+  /** @inheritDoc */
+  async _getDescriptionData(options = {}) {
+    const context = await super._getDescriptionData(options);
+
+    const masterwork = this.masterwork;
+    const armor = this.armor;
+
+    /** @type {ActorPF} */
+    let actor = this.parent.actor;
+
+    // Change flags from actor or item
+    const flags = actor?.changeFlags ?? new Set();
+    if (!actor) {
+      for (const f of this.changeFlags) {
+        flags.add(f);
+      }
+    }
+
+    const isArmor = this.subType === "armor";
+    const isShield = this.subType === "shield";
+
+    let speed;
+
+    if (isArmor) {
+      actor ??= game.user.character;
+      speed = actor?.system.attributes?.speed?.land?.unhindered ?? 30;
+      if (speed === 0 && !this.actor) speed = 30; // Reset to default
+
+      if (this.equipmentSubtype === "mediumArmor" && flags.mediumArmorFullSpeed !== true)
+        speed = pf1.documents.actor.ActorPF.getReducedMovementSpeed(speed);
+      else if (this.equipmentSubtype === "heavyArmor" && flags.heavyArmorFullSpeed !== true)
+        speed = pf1.documents.actor.ActorPF.getReducedMovementSpeed(speed);
+    }
+
+    const isIdentified = this.showIdentified !== false;
+
+    let acBonus = armor.value ?? 0;
+    if (isIdentified) acBonus += armor.enh ?? 0;
+
+    context.armor = {
+      bonus: acBonus,
+      maxDex: armor.dex,
+      maxDexActive: Number.isNumeric(armor.dex),
+      acp: -Math.max(0, (armor.acp ?? 0) + (masterwork ? -1 : 0)),
+      speed: pf1.utils.convertDistance(speed)[0],
+    };
+
+    context.asf = this.spellFailure ?? 0;
+
+    context.isArmor = isArmor;
+    context.isShield = isShield;
+    context.isArmorLike = isArmor || isShield;
+    context.unit = pf1.settings.distance.metric ? pf1.config.measureUnitsShort.m : pf1.config.measureUnitsShort.ft;
+
+    // Clear armor data if nothing was added
+    if (!context.armor.bonus && !context.armor.maxDexActive && !context.armor.acp && !context.isArmorLike) {
+      delete context.armor;
+    }
+
+    if (isIdentified && this.cl > 0) {
+      const school = this.school || this.defaultSchool;
+      const strength = this.auraStrength;
+      context.aura = {
+        cl: this.cl,
+        school: pf1.config.spellSchools[school] || school,
+        strength,
+        label: pf1.config.auraStrengths[strength],
+      };
+    }
+
+    return context;
   }
 }

@@ -51,7 +51,7 @@ export class ImplantModel extends PhysicalItemModel {
 
     // Simulate equipping items    {
     if (this.implanted === true) {
-      this.parent.executeScriptCalls("implant", { implanted: true });
+      this.parent._executeScriptCalls("implant", { implanted: true });
     }
   }
 
@@ -66,7 +66,7 @@ export class ImplantModel extends PhysicalItemModel {
 
     if (game.users.get(userId)?.isSelf) {
       if (this.implanted === true) {
-        this.parent.executeScriptCalls("implant", { implanted: false });
+        this.parent._executeScriptCalls("implant", { implanted: false });
       }
     }
   }
@@ -84,7 +84,7 @@ export class ImplantModel extends PhysicalItemModel {
     // Call 'implant' script calls
     const implanted = changed.system?.implanted;
     if (implanted != null) {
-      this.parent.executeScriptCalls("implant", { implanted });
+      this.parent._executeScriptCalls("implant", { implanted });
     }
   }
 
@@ -184,6 +184,8 @@ export class ImplantModel extends PhysicalItemModel {
     return this.parent.update({ "system.implanted": active }, context);
   }
 
+  /* ----- Description ----- */
+
   /** @inheritDoc */
   getLabels(labels, options) {
     super.getLabels(labels, options);
@@ -199,5 +201,46 @@ export class ImplantModel extends PhysicalItemModel {
     const checkYes = '<i class="fa-solid fa-check"></i>';
     const checkNo = '<i class="fa-solid fa-times"></i>';
     labels.equipped = this.implanted ? checkYes : checkNo;
+  }
+
+  /** @inheritDoc */
+  async getDescription({
+    chatcard = false,
+    data = {},
+    actionId,
+    rollData,
+    header = true,
+    body = true,
+    isolated = false,
+  } = {}) {
+    const headerContent = header
+      ? pf1.utils.handlebars.renderCachedTemplate("systems/pf1/templates/items/headers/implant-header.hbs", {
+          ...data,
+          ...(await this._getDescriptionData({ rollData, actionId, isolated })),
+          chatcard: chatcard === true,
+        })
+      : "";
+
+    let bodyContent = "";
+    if (body) bodyContent = this.description.value;
+
+    let separator = "";
+    if (header && body) {
+      separator = `<h3 class="description-header">${game.i18n.localize("PF1.Description")}</h3>`;
+      bodyContent = `<div class="description-body">${bodyContent}</div>`;
+    }
+
+    return headerContent + separator + bodyContent;
+  }
+
+  /** @inheritDoc */
+  async _getDescriptionData(options = {}) {
+    const context = await super._getDescriptionData(options);
+
+    context.installDC = this.install;
+    context.implantation = this.implant;
+    context.slot = pf1.config.implantSlots.cybertech[this.slot];
+
+    return context;
   }
 }

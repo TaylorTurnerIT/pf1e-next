@@ -234,7 +234,7 @@ export class ItemScriptCall extends CompactingMixin(ReplaceableSourceMixin(Prepa
   /**
    * Executes the script.
    *
-   * @param {object} shared - An object passed between script calls, and which is passed back as a result of ItemPF.executeScriptCalls.
+   * @param {object} shared - An object passed between script calls, and which is passed back as a result of {@link ItemPF._executeScriptCalls}.
    * @param {object} extraParams - A dictionary containing extra parameters to pass on to the call.
    * @returns {Promise<*>} - Script return value if any
    */

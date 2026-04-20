@@ -1687,7 +1687,7 @@ export class ActionUse {
   async executeScriptCalls(category = "use") {
     const shared = this.shared;
 
-    const rv = await this.item.executeScriptCalls(category, {}, shared);
+    const rv = await this.item._executeScriptCalls(category, {}, shared);
 
     if (category === "use") this.shared.scriptData = rv;
   }

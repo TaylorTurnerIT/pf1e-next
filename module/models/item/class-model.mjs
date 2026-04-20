@@ -405,6 +405,8 @@ export class ClassModel extends BaseItemModel {
 
   // SYSTEM FUNCTION OVERRIDES
 
+  /* ----- Description ----- */
+
   /** @inheritDoc */
   getLabels(labels, { rollData, isolated } = {}) {
     labels.subType = pf1.config.classTypes[this.subType];
@@ -424,6 +426,90 @@ export class ClassModel extends BaseItemModel {
     delete labels.activation;
 
     return labels;
+  }
+
+  /** @inheritDoc */
+  async getDescription({
+    chatcard = false,
+    data = {},
+    rollData,
+    header = true,
+    body = true,
+    footer = true,
+    isolated = false,
+  } = {}) {
+    let bodyContent = "";
+    if (body) {
+      bodyContent = this.description.value;
+      if (!bodyContent?.length) {
+        const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoDescription") + "</p>";
+        bodyContent = noDesc;
+      }
+    }
+
+    const footerContent = footer
+      ? pf1.utils.handlebars.renderCachedTemplate("systems/pf1/templates/items/footers/class-footer.hbs", {
+          ...data,
+          ...(await this._getDescriptionData({ rollData, isolated })),
+          chatcard: chatcard === true,
+        })
+      : "";
+
+    if (body && footer) {
+      bodyContent = `<div class="description-body">` + bodyContent + "</div>";
+    }
+
+    return bodyContent + footerContent;
+  }
+
+  /** @inheritDoc */
+  async _getDescriptionData({ rollData, isolated = false } = {}) {
+    const context = await super._getDescriptionData({ rollData, isolated });
+    rollData ||= context.rollData;
+
+    // Hit Die / Health
+    context.isMythic = this.subType === "mythic";
+    if (context.isMythic) context.health = this.hd;
+    else context.hitDie = game.i18n.format("PF1.DieSize", { size: this.hd });
+
+    const collator = pf1.utils.i18n.sortCollator;
+
+    // Class skills
+    context.classSkills = [...this.classSkills]
+      .map((key) => {
+        const skill = this.actor?.getSkillInfo(key) ?? { name: pf1.config.skills[key]?.label || key };
+        return {
+          ...skill,
+          key,
+        };
+      })
+      .sort((a, b) => collator.compare(a.name, b.name));
+
+    // Wealth
+    if (this.wealth) {
+      const minWealth = RollPF.safeRollSync(this.wealth, rollData, undefined, undefined, { minimize: true }).total;
+      const maxWealth = RollPF.safeRollSync(this.wealth, rollData, undefined, undefined, { maximize: true }).total;
+      context.wealth = {
+        formula: this.wealth.replaceAll("*", "×").replaceAll("/", "÷"),
+        min: minWealth,
+        max: maxWealth,
+        average: Math.floor((minWealth + maxWealth) / 2),
+      };
+    }
+
+    // Alignment
+    context.alignment = this.alignment;
+
+    // Skills/Level
+    context.skillsPerLevel = this.skillsPerLevel;
+
+    // Weapons proficiencies
+    context.weaponProficiencies = pf1.utils.i18n.join(this.weaponProf.names, "c", false);
+
+    // Armor proficiencies
+    context.armorProficiencies = pf1.utils.i18n.join(this.armorProf.names, "c", false);
+
+    return context;
   }
 
   // OUTER DATA OPERATION HANDLERS

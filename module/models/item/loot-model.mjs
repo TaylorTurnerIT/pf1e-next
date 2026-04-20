@@ -86,6 +86,8 @@ export class LootModel extends PhysicalItemModel {
     return this.equipped === true;
   }
 
+  /* ----- Description ----- */
+
   /** @inheritDoc */
   getLabels(labels, options) {
     super.getLabels(labels, options);

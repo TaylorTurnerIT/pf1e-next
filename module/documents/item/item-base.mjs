@@ -10,6 +10,10 @@ import { RollPF } from "@dice/roll.mjs";
  * @hideconstructor
  */
 export class ItemBasePF extends foundry.documents.Item {
+  static get system() {
+    throw new Error("ItemPF.system is no longer supported!");
+  }
+
   /**
    * The item's subtype, or `null` if the item has no subtype
    *
@@ -151,6 +155,23 @@ export class ItemBasePF extends foundry.documents.Item {
     return super.migrateData(source);
   }
 
+  /* ----- CRUD ----- */
+
+  /**
+   * @override
+   * @hidden
+   * @category CRUD
+   */
+  _onCreate(data, options, userId) {
+    super._onCreate(data, options, userId);
+
+    // Handle size change affecting actor
+    // TODO: Move this to actor so it's done only once
+    if (this.actor && this.adjustsSize) {
+      this.actor._updateTokenSize();
+    }
+  }
+
   /**
    * On-Create Operation
    *
@@ -158,6 +179,7 @@ export class ItemBasePF extends foundry.documents.Item {
    *
    * @override
    * @hidden
+   * @category CRUD
    * @param {pf1.documents.item.ItemPF[]} documents - Documents
    * @param {*} operation  - Operations and context data
    * @param {User} user - Triggering user
@@ -255,13 +277,57 @@ export class ItemBasePF extends foundry.documents.Item {
   /**
    * @override
    * @hidden
+   * @category CRUD
    */
-  _onUpdate(changed, context, user) {
-    super._onUpdate(changed, context, user);
+  _onUpdate(changed, context, userId) {
+    super._onUpdate(changed, context, userId);
+
+    if (userId !== game.user.id) return;
 
     if (this.flags.pf1?.pendingMigration) {
       // TODO: Finalize soft migration
       console.log("PF1 | Pending migration for %s [%s]", this.name, this.uuid);
+    }
+
+    // Call 'toggle' script calls
+    let state = null;
+    if (this.type === "buff") state = changed.system?.active;
+    else if (this.type === "feat" && changed.system?.disabled !== undefined)
+      state = changed.system.disabled === true ? false : true;
+    if (state != null) {
+      const startTime = this.effect?.duration.startTime ?? game.time.worldTime;
+      this._executeScriptCalls("toggle", { state, startTime });
+    }
+
+    if (this.actor) {
+      // Handle Size Change
+      // TODO: Move this to actor to handle it only once
+      const activeChanged = this.system._activeStateChange?.(changed);
+      const adjustsSize = this.adjustsSize;
+      if (
+        // Item contains a size change and active state was toggled
+        (activeChanged !== undefined && adjustsSize) ||
+        // Item contains a new or updated size change
+        this.constructor._hasSizeUpdate(changed) ||
+        // Item contained a size change that was removed
+        (context.adjustedSize && !adjustsSize)
+      ) {
+        this.actor._updateTokenSize();
+      }
+
+      // Vision updates
+      if (
+        // Item contains a vision change and active state was toggled
+        (changed?.system?.active !== undefined && this.adjustsVision) ||
+        // Item contains a new or updated vision change
+        this.constructor._hasVisionUpdate(changed) ||
+        // Item contained a vision change that was removed
+        (context.adjustedVision && !this.adjustsVision)
+      ) {
+        const initializeVision = true;
+        const refreshLighting = this.system.changeFlags.has("lowLightVision");
+        this.actor.updateVision(initializeVision, refreshLighting);
+      }
     }
   }
 
@@ -272,6 +338,7 @@ export class ItemBasePF extends foundry.documents.Item {
    *
    * @override
    * @hidden
+   * @category CRUD
    * @param {pf1.documents.item.ItemPF[]} documents - Documents
    * @param {*} operation  - Operations and context data
    * @param {User} user - Triggering user
@@ -342,12 +409,46 @@ export class ItemBasePF extends foundry.documents.Item {
   }
 
   /**
+   * @override
+   * @hidden
+   * @category CRUD
+   */
+  _onDelete(context, userId) {
+    super._onDelete(context, userId);
+
+    for (const act of this.actions) {
+      act._onDelete();
+    }
+
+    const actor = this.actor;
+    if (!actor) return;
+
+    // Remove special charge sharing links that don't clear on their own
+    const links = this.getLinkedItemsSync("charges");
+    if (links.length > 0) {
+      for (const link of links) {
+        if (link.links.charges) {
+          delete link.links.charges;
+          link.reset();
+        }
+      }
+    }
+
+    // Handle Size Change no longer affecting actor
+    // TODO: Move this to actor so it's done only once
+    if (this.adjustsSize) {
+      this.actor?._updateTokenSize();
+    }
+  }
+
+  /**
    * On-Delete Operation
    *
    * Post-delete processing so awaiting the original operation has all secondary updates completed when it returns.
    *
    * @hidden
    * @override
+   * @category CRUD
    * @param {pf1.documents.item.ItemPF[]} documents - Documents
    * @param {*} operation  - Operations and context data
    * @param {User} user - Triggering user
@@ -566,15 +667,191 @@ export class ItemBasePF extends foundry.documents.Item {
     await actor.updateEmbeddedDocuments("Item", [...updates]);
   }
 
+  /* ----- General Functionality ----- */
+
   /**
    * Item name
    *
+   * @category Advanced
    * @param {boolean} [asPlayer=false] - If true, return value players see.
    * @returns {string} - Item name
    */
-
   getName(asPlayer = false) {
     return this.system.getName?.(asPlayer) ?? this.name;
+  }
+
+  /**
+   * Use
+   *
+   * Triggers action use workflow.
+   *
+   * @category User
+   * @see {@link SharedActionData}
+   * @param {object} options - Options
+   * @param {string} [options.actionId=""] - The ID of the action to use, defaults to the first action
+   * @param {number} [options.cost=null] - Cost override. Replaces charge cost or slot cost as appropriate.
+   * @param {PointerEvent | null} [options.ev=null] - The event that triggered the use, if any
+   * @param {boolean} [options.skipDialog=game.settings.get("pf1", "skipActionDialogs")] - Whether to skip the dialog for this action
+   * @param {boolean} [options.chatMessage=true] - Whether to send a chat message for this action
+   * @param {string} [options.dice=pf1.dice.D20RollPF.standardRoll] - The base dice to roll for this action
+   * @param {string} [options.rollMode] - The roll mode to use for the chat message
+   * @param {TokenDocument} [options.token] Token this action is for, if any.
+   * @param {UseOptions} [options.options={}] Additional use options.
+   * @throws {Error} - On some invalid inputs.
+   * @returns {Promise<ActionUse | SharedActionData | void>} - Action use, shared data, or nothing.
+   */
+  async use({
+    actionId = "",
+    cost = null,
+    ev = null,
+    skipDialog = game.settings.get("pf1", "skipActionDialogs"),
+    chatMessage = true,
+    dice = pf1.dice.D20RollPF.standardRoll,
+    rollMode,
+    token,
+    options = {},
+  } = {}) {
+    if (ev?.shiftKey) skipDialog = !skipDialog;
+
+    rollMode ||= game.settings.get("core", "rollMode");
+
+    const scene = game.scenes.viewed;
+    if (scene) {
+      token ||= this.actor?.getDependentTokens({ scenes: [scene] })[0];
+    }
+
+    if (ev?.originalEvent) ev = ev.originalEvent;
+
+    if (cost !== null && !Number.isSafeInteger(cost)) throw new Error(`Invalid value for cost override: ${cost}`);
+
+    if (options.held) {
+      // Convert human friendly options to internal types
+      if (options.held === "twohanded") options.held = "2h";
+      else if (options.held === "offhand") options.held = "oh";
+    }
+
+    // Prepare variables
+    /** @type {SharedActionData} */
+    const shared = {
+      event: ev,
+      action: null,
+      item: null,
+      token: null,
+      rollData: {},
+      formData: {},
+      skipDialog,
+      chatMessage,
+      dice,
+      cost,
+      fullAttack: true,
+      useOptions: options,
+      attackBonus: [],
+      damageBonus: [],
+      attacks: [],
+      chatAttacks: [],
+      rollMode,
+      useMeasureTemplate: false,
+      useTargets: false,
+      conditionals: null,
+      conditionalPartsCommon: {},
+      casterLevelCheck: false, // TODO: Move to use-options
+      concentrationCheck: false, // TODO: Move to use-options
+      scriptData: {},
+    };
+
+    // Prevent reassigning the ActionUse's item and token
+    Object.defineProperties(shared, {
+      item: { value: this, writable: false, enumerable: true },
+      token: { value: token, writable: false, enumerable: true },
+    });
+
+    // Old use method
+    if (!this.hasAction) {
+      await this._executeScriptCalls("use", {}, shared);
+      rollMode = shared.rollMode || rollMode;
+      if (shared.reject) return shared;
+
+      // Deduct charges
+      if (this.isCharged) {
+        const chargeCost = cost ?? this.getDefaultChargeCost();
+        if (this.charges < chargeCost) {
+          if (this.isSingleUse) {
+            return void ui.notifications.warn(game.i18n.localize("PF1.Error.NoQuantity"));
+          }
+          return void ui.notifications.warn("PF1.Error.InsufficientCharges", { format: { name: this.name } });
+        }
+
+        await this.addCharges(-chargeCost);
+      }
+
+      if (shared.hideChat !== true && chatMessage) {
+        shared.descriptionOnly = true;
+        shared.message = await this.displayCard({ rollMode });
+      }
+
+      await this._executeScriptCalls("postUse", {}, shared);
+
+      return shared;
+    }
+
+    /** @type {Action | undefined} */
+    let action;
+    if (actionId) {
+      action = this.actions.get(actionId);
+      if (!action) throw new Error(`Could not find action by ID "${actionId}"`);
+    } else if (this.actions.size > 1 && skipDialog !== true) {
+      const actionId = await pf1.applications.ActionSelector.open({ document: this });
+      action = this.actions.get(actionId);
+    } else {
+      action = this.defaultAction;
+    }
+
+    if (!action) {
+      console.debug(`PF1 | Cancelled use of "${this.name}"`);
+      return null; // No action chosen
+    }
+
+    // Prevent reassigning the ActionUse's action
+    Object.defineProperties(shared, {
+      action: { value: action, writable: false, enumerable: true },
+    });
+
+    if (shared.useOptions.ammo) {
+      if (action.usesAmmo) {
+        await this.update({ "system.ammo.default": shared.useOptions.ammo });
+      } else {
+        console.error("Attempted to set ammo for action that does not use ammo");
+      }
+    }
+
+    // TODO: Remove this variable usage
+    shared.useMeasureTemplate = action.hasTemplate && game.settings.get("pf1", "placeMeasureTemplateOnQuickRolls");
+    shared.useTargets = action.hasTargets;
+
+    return new pf1.actionUse.ActionUse(shared).process({ skipDialog });
+  }
+
+  /**
+   * Generic charge addition (or subtraction) function that either adds charges
+   * or quantity, based on item data.
+   *
+   * @category User
+   * @param {number} value - The amount of charges to add.
+   * @returns {Promise<this | void>} - Updated document or undefined if no update is possible.
+   */
+  async addCharges(value = 0) {
+    if (value === 0) return;
+
+    // Add link charges
+    const link = this.links.charges;
+    if (link) return link.addCharges(value);
+
+    // Add own charges
+    if (this.isSingleUse && this.isPhysical) {
+      return this.update({ "system.quantity": (this.system.quantity || 0) + value });
+    } else {
+      return this.update({ "system.uses.value": (this.system.uses?.value || 0) + value });
+    }
   }
 
   /**
@@ -583,6 +860,7 @@ export class ItemBasePF extends foundry.documents.Item {
    * This returns composite result of if the item is equipped, has quantity, is not disabled, is not out of charges, etc.
    * and is not representative if the item can be set active or not via {@link setActive}.
    *
+   * @category User
    * @see {@link activeState}
    * @see {@link pf1.models.item.abstract.BaseItemModel.isActive}
    * @remarks
@@ -598,6 +876,7 @@ export class ItemBasePF extends foundry.documents.Item {
    *
    * {@link isActive} can return variable state independent of the toggle that {@link setActive} controls, this returns .
    *
+   * @category User
    * @see {@link pf1.models.item.abstract.BaseItemModel.activeState}
    * @remarks
    * - This queries `this.system.activeState` for the actual state.
@@ -611,6 +890,7 @@ export class ItemBasePF extends foundry.documents.Item {
   /**
    * Set item's active state.
    *
+   * @category User
    * @see {@link pf1.models.item.abstract.BaseItemModel.setActive()}
    * @param {boolean} active - Active state
    * @param {object} [context] - Optional update context
@@ -622,6 +902,29 @@ export class ItemBasePF extends foundry.documents.Item {
     if (typeof this.system.setActive === "function") return this.system.setActive(active, context);
 
     throw new Error(`Item type "${this.type}" does not support setActive()`);
+  }
+
+  /**
+   * Is this item inside a container?
+   *
+   * @category Advanced
+   * @type {boolean}
+   */
+  get inContainer() {
+    return !!this.parentItem;
+  }
+
+  /**
+   * Root item.
+   *
+   * Specifically the item at bottom of the container tree.
+   *
+   * @internal
+   * @category Advanced
+   * @type {Item}
+   */
+  get rootItem() {
+    return this.parentItem?.rootItem ?? this;
   }
 
   /* --- Data Preparation --- */
@@ -681,6 +984,60 @@ export class ItemBasePF extends foundry.documents.Item {
 
     // Prepare DR/ER entries
     this._updateProtectionsAndWeaknesses();
+  }
+
+  /**
+   * Update max uses
+   *
+   * @internal
+   */
+  _updateMaxUses() {
+    const uses = this.system.uses;
+    if (!uses) return;
+
+    const { per } = uses;
+
+    // No charges? No charges!
+    if (!per) return;
+
+    // Do not evaluate inherited charges
+    if (uses.source) return;
+
+    const maxFormula = uses.maxFormula;
+    if (per === "single") {
+      uses.max = 1;
+    } else if (maxFormula) {
+      try {
+        const isDeterministic = Roll.parse(maxFormula).every((t) => t.isDeterministic);
+        if (isDeterministic) {
+          const rollData = this.getRollData();
+          const roll = RollPF.safeRollSync(
+            maxFormula,
+            rollData,
+            { formula: maxFormula, item: this },
+            { suppressError: !this.isOwner }
+          );
+          uses.max = roll.total;
+
+          // Update any items inheriting our charges
+          const linked = this.getLinkedItemsSync("charges");
+          for (const item of linked) {
+            item.system._updateInheritedCharges?.(this);
+          }
+        } else {
+          const msg = game.i18n.format("PF1.Warning.NoDiceAllowedInFormula", {
+            formula: maxFormula,
+            context: game.i18n.localize("PF1.Charge.many"),
+          });
+          ui.notifications.warn(msg, { console: false });
+          console.warn(msg, this);
+        }
+      } catch (err) {
+        console.error("Invalid max uses formula:", { formula: maxFormula, item: this }, err);
+      }
+    } else {
+      uses.max = null;
+    }
   }
 
   /**
@@ -886,6 +1243,159 @@ export class ItemBasePF extends foundry.documents.Item {
     this.system.getLabels?.(labels, { actionId, rollData, isolated });
 
     return labels;
+  }
+
+  /**
+   * Get full description.
+   *
+   * @abstract
+   * @category Advanced
+   * @param {object} options - Item type dependant options for rendering the description.
+   * @param {boolean} [options.chatcard=false] - Instruct template to render chat card in mind.
+   * @param {object} [options.data={}] - Template data for rendering
+   * @param {object} [options.rollData] - Roll data for transforming description
+   * @param {boolean} [options.header] - Include header if such exists.
+   * @param {boolean} [options.body] - Include main description body if such exists.
+   * @param {boolean} [options.identified] - Enforce identified description retrieval
+   * @param {string} [options.actionId] - Action ID
+   * @param {boolean} [options.isolated] - Passed to {@link getDescriptionData}
+   * @returns {Promise<string>} - Full description.
+   */
+  async getDescription(options = {}) {
+    return this.system.getDescription?.(options) ?? "";
+  }
+
+  /**
+   * Display the chat card for an Item as a message in chat
+   *
+   * @todo Move functionality to datamodels
+   * @category User
+   * @param {object} [messageData={}] - Optional data that will be merged into the message data.
+   * @param {object} [options=[]] Additional options.
+   * @param {TokenDocument} [options.token] Relevant token if any.
+   * @returns {Promise<ChatMessage | void>} Chat message instance if one was created.
+   */
+  async displayCard(messageData = {}, { token } = {}) {
+    const actor = this.actor;
+    if (actor && !actor.isOwner) {
+      return void ui.notifications.warn("PF1.Error.NoActorPermissionAlt", { format: { name: actor.name } });
+    }
+
+    // Basic template rendering data
+    token ??= actor?.token;
+
+    const action = this.defaultAction;
+    const rollData = action?.getRollData() ?? this.getRollData();
+
+    // HBS context for content
+    const templateData = await this.getChatData({
+      chatcard: true,
+      rollData,
+      extended: true,
+      interactive: true,
+      footer: false,
+      header: false,
+      body: false,
+    });
+
+    templateData.item = this;
+    templateData.actor = this.actor;
+
+    const enrichOptions = {
+      rollData,
+      secrets: this.isOwner,
+      relativeTo: this.actor,
+      embeds: false,
+    };
+
+    const identified = this.isIdentified;
+
+    // If the item was unidentified, store data for GM info box containing identified info
+    const system = {
+      item: {
+        identified,
+        id: this.id,
+      },
+    };
+
+    if (identified === false) {
+      const name = this._source.name;
+      templateData.name = name;
+      system.item.name = name;
+      // TODO: Remove storage of description? Use @Embed instead
+      // It should not be relevant after the item is deleted and the description can be fetched from the item.
+      system.item.description = await CONFIG.ux.TextEditor.enrichHTML(
+        templateData.identifiedDescription,
+        enrichOptions
+      );
+    } else {
+      templateData.name = this.name;
+    }
+
+    // Add combat info
+    if (game.combat) {
+      system.combat = game.combat.id;
+
+      const combatProps = [];
+      // Add round info
+      combatProps.push({ text: game.i18n.format("PF1.Card.Combat.Round", { round: game.combat.round }) });
+
+      templateData.properties.push({
+        header: game.i18n.localize("PF1.Card.Combat.Header"),
+        value: combatProps,
+        css: "combat-properties",
+      });
+    }
+
+    // Basic chat message data
+    const msgData = foundry.utils.mergeObject(
+      {
+        type: "item",
+        system,
+        style: CONST.CHAT_MESSAGE_STYLES.OTHER,
+        speaker: ChatMessage.implementation.getSpeaker({ actor, token }),
+        flags: {
+          core: {
+            canPopout: true,
+          },
+        },
+      },
+      messageData
+    );
+
+    const hookData = {
+      template: `systems/pf1/templates/chat/items/item-card.hbs`,
+      templateData,
+      msgData,
+      get chatData() {
+        foundry.utils.logCompatibilityWarning("chatData is deprecated in pf1DisplayCard hook in favor of msgData", {
+          since: "PF1 vNEXT",
+          until: "PF1 vNEXT+1",
+        });
+        return this.msgData;
+      },
+      set chatData(v) {
+        foundry.utils.logCompatibilityWarning("chatData is deprecated in pf1DisplayCard hook in favor of msgData", {
+          since: "PF1 vNEXT",
+          until: "PF1 vNEXT+1",
+        });
+        this.msgData = v;
+      },
+    };
+
+    const resume = Hooks.call("pf1DisplayCard", this, hookData);
+    const template = hookData.template;
+    if (resume === false) return;
+
+    // Create the chat message
+    const content = await foundry.applications.handlebars.renderTemplate(template, templateData);
+    msgData.content = await CONFIG.ux.TextEditor.enrichHTML(content, enrichOptions);
+
+    // Apply roll mode
+    msgData.rollMode ??= game.settings.get("core", "rollMode");
+    ChatMessage.implementation.applyRollMode(msgData, msgData.rollMode);
+
+    return ChatMessage.implementation.create(msgData);
   }
 
   /* ----- GENERICS ----- */
@@ -1237,6 +1747,749 @@ export class ItemBasePF extends foundry.documents.Item {
     return super.getEmbeddedDocument(embeddedName, id, options);
   }
 
+  /**
+   * @hidden
+   * @override
+   * @category Embeds
+   */
+  async _buildEmbedHTML(config, options = {}) {
+    const embed = await super._buildEmbedHTML(config, options);
+    if (!embed) {
+      return this._embedDescription(config, options);
+    }
+    return embed;
+  }
+
+  /**
+   * @category Embeds
+   * @override
+   * @hidden
+   */
+  async _createInlineEmbed(content, config, options) {
+    const { cite, caption, inline, label } = config ?? {};
+
+    // Turn into book-like reference representation
+    // If caption is not disabled or this is not explicitly inline (figure embed uses inline embed internally)
+    if (caption === false || inline !== true) {
+      return super._createInlineEmbed(content, config, options);
+    }
+
+    // Use explicit label or item name with ability type if it has one
+    const displayName =
+      label ??
+      (this.system.abilityType
+        ? `${this.getName()} (${pf1.config.abilityTypes[this.system.abilityType]?.short})`
+        : this.getName());
+
+    // Include content link to match `@Embed` behavior
+    /**
+     * @type {HTMLLinkElement}
+     */
+    const enrichedHeader = cite === false ? displayName : this.toAnchor({ name: displayName });
+
+    /** @type {HTMLElement | undefined} */
+    const firstElement = content.firstElementChild;
+
+    if (firstElement instanceof HTMLParagraphElement) {
+      // If the first child is a paragraph, we need to insert the header at start of it (so we don't break it)
+      firstElement.prepend(enrichedHeader, ": ");
+    } else if (firstElement) {
+      // For any other HTML tag case we just create a paragraph and insert the header
+      const paragraph = document.createElement("p");
+      paragraph.append(enrichedHeader, ": ");
+      content.prepend(paragraph);
+    } else {
+      // Abnormal content likely due to manual update, validity not important
+      if (content.textContent) {
+        content.prepend(enrichedHeader, ": ");
+      } else {
+        content.append(enrichedHeader);
+      }
+    }
+
+    // See Document#_createInlineEmbed
+    const embed = new foundry.applications.elements.HTMLDocumentEmbedElement();
+    if (content instanceof HTMLCollection) embed.append(...content);
+    else embed.append(content);
+    return embed;
+  }
+
+  /**
+   * Copy from {@link foundry.documents.JournalEntryPage#_embedTextPage}
+   *
+   * @override
+   * @hidden
+   * @category Embeds
+   * @param config
+   * @param options
+   * @see {@link foundry.documents.JournalEntryPage#_embedTextPage}
+   */
+  async _embedDescription(config, options = {}) {
+    options = { ...options, relativeTo: this };
+
+    const {
+      secrets = options.secrets ?? this.isOwner,
+      documents = options.documents,
+      links = options.links,
+      rolls = options.rolls,
+      embeds = options.embeds,
+      header = config.header ?? false,
+    } = config;
+
+    foundry.utils.mergeObject(options, { secrets, documents, links, rolls, embeds });
+
+    const template = document.createElement("template");
+    const content = await this.getDescription({ header, identified: false });
+    template.innerHTML = await foundry.applications.ux.TextEditor.implementation.enrichHTML(content, options);
+
+    // Append identified description if it can be shown
+    if (this.system.isPhysical && this.system.showIdentified) {
+      const blockQuote = document.createElement("blockquote");
+      blockQuote.className = "identified-properties";
+      const identifiedDescription = await this.getDescription({ header: false, identified: true });
+
+      // Do not append blockquote if there's nothing to show
+      if (identifiedDescription.length) {
+        blockQuote.innerHTML = await foundry.applications.ux.TextEditor.implementation.enrichHTML(
+          identifiedDescription,
+          options
+        );
+        template.content.append(blockQuote);
+      }
+    }
+
+    return template.content;
+  }
+
+  /* ----- Changes ----- */
+
+  /**
+   * Finds, filters and alters changes relevant to a context, and returns the result (as an array)
+   *
+   * @remarks - Always returns empty array if no actor is present.
+   * @param {"mattack"|"rattack"|"nattack"|"tattack"|"wdamage"|"sdamage"|"rwdamage"|"twdamage"|"mwdamage"|"ndamage"|"rdamage"|"tdamage"|"mdamage"} context - The given context.
+   * @returns {ItemChange[]} - The matching changes.
+   */
+  getContextChanges(context = ["attack"]) {
+    if (!this.actor) return [];
+    const targets = this.getContextStack(context);
+    return this.actor.changes.filter((c) => targets.has(c.target));
+  }
+
+  /**
+   * Retrieve stack of contexts related to the one given.
+   *
+   * @private
+   * @param {Array<string>} contexts Context subtarget ID array.
+   * @returns {Set<string>} - Modified context array.
+   */
+  getContextStack(contexts) {
+    const result = new Set(contexts);
+    for (const context of contexts) {
+      switch (context) {
+        case "sattack":
+        case "wattack":
+        case "mattack":
+        case "rattack":
+        case "nattack":
+        case "tattack":
+          result.add("attack");
+          break;
+        case "wdamage":
+        case "sdamage":
+          result.add("damage");
+          break;
+        case "mwdamage":
+        case "rwdamage":
+        case "twdamage":
+          result.add("damage");
+          result.add("wdamage");
+          break;
+      }
+    }
+
+    // Add generic ranged damage for ranged weapon damage and thrown weapon damage
+    if (result.has("rwdamage") || result.has("twdamage")) {
+      result.add("rdamage");
+    }
+
+    return result;
+  }
+
+  /**
+   * Generates lists of change targets this item can have.
+   *
+   * @param {string} target - The target key, as defined in PF1.buffTargets.
+   * @returns {Record<string, string>} A list of changes
+   */
+  getChangeTargets(target) {
+    const result = {};
+    // Add specific skills
+    if (target === "skill") {
+      if (this.actor) {
+        const skills = this.actor.allSkills;
+        for (const skillId of skills) {
+          const skl = this.actor.getSkillInfo(skillId);
+          if (skl.subSkills) {
+            for (const [subSklId, subSkl] of Object.entries(skl.subSkills)) {
+              result[`skill.${skillId}.${subSklId}`] = `${skl.name} (${subSkl.name})`;
+            }
+          } else {
+            result[`skill.${skillId}`] = skl.name || pf1.config.skills[skillId]?.label || skillId;
+          }
+        }
+      } else {
+        for (const [sklId, skl] of Object.entries(pf1.config.skills)) {
+          result[`skill.${sklId}`] = skl.label;
+        }
+      }
+    }
+    // Add static subtargets
+    else if (foundry.utils.hasProperty(pf1.config.buffTargets, target)) {
+      for (const [k, v] of Object.entries(pf1.config.buffTargets[target])) {
+        if (!k.startsWith("_") && !k.startsWith("~")) result[k] = v;
+      }
+    }
+
+    return result;
+  }
+
+  /* ----- CRUD Side Effects  ----- */
+
+  /**
+   * @override
+   * @hidden
+   */
+  render(force, context) {
+    super.render(force, context);
+
+    // Render actions, but only if system data was changed
+    if (context?.renderContext === "updateItem" && "system" in context.renderData) {
+      for (const action of this.actions) {
+        action.render(force, foundry.utils.deepClone(context));
+      }
+    }
+  }
+
+  /**
+   * Determine whether this item adjusts actor size
+   *
+   * @type {boolean}
+   * @readonly
+   * @private
+   */
+  get adjustsSize() {
+    return this.changes.some((change) => change.target === "size") ?? false;
+  }
+
+  /**
+   * Determine whether a given change set affects size
+   *
+   * @internal
+   * @param {object} data - Item data
+   * @returns {boolean} - Contains size targeting change
+   */
+  static _hasSizeUpdate(data) {
+    const changes = data.system?.changes;
+    if (!changes) return false;
+    return Object.values(changes).some((change) => change?.target === "size");
+  }
+
+  /**
+   * Determine whether a given change set affect senses
+   *
+   * @internal
+   * @param {object} updateData - An object containing changeFlags and changes to be inspected.
+   * @returns {boolean} - Vision alteration detected
+   */
+  static _hasVisionUpdate(updateData) {
+    if (
+      updateData.system?.changeFlags?.includes("lowLightVision") ||
+      updateData.system?.changeFlags?.includes("seeInvisibility") ||
+      updateData.system?.changeFlags?.includes("seeInDarkness") ||
+      updateData.system?.creatureSubtypes !== undefined // Possible "Aquatic" subtype tremorsense update
+    ) {
+      return true;
+    }
+
+    const changes = updateData.system?.changes;
+    if (!changes) return false;
+
+    return Object.values(changes).some(
+      (change) => change && pf1.config.buffTargets[change.target]?.category === "senses"
+    );
+  }
+
+  /**
+   * Determine whether this item adjusts senses
+   *
+   * @type {boolean}
+   * @readonly
+   * @private
+   */
+  get adjustsVision() {
+    const flags = this.system.changeFlags;
+    if (flags?.size && (flags.has("lowLightVision") || flags.has("seeInvisibility") || flags.has("seeInDarkness"))) {
+      return true;
+    }
+
+    // Aquatic subtype grants tremorsense against swimming targets
+    if (this.system.creatureSubtypes?.standard?.has("aquatic")) return true;
+
+    return this.changes.some((change) => pf1.config.buffTargets[change.target]?.category === "senses") ?? false;
+  }
+
+  /* ----- Dictionary & Boolean Flags ----- */
+
+  /**
+   * Sets a boolean flag on this item.
+   *
+   * @category Flags
+   * @param {string} flagName - The name/key of the flag to set.
+   * @param {object} context Update context
+   * @returns {Promise<boolean>} Whether something was changed.
+   */
+  async addItemBooleanFlag(flagName, context = {}) {
+    flagName = String(flagName)
+      .replaceAll(/[^\w_-]/g, "-")
+      .replace(/^-+/, "_");
+
+    const flagData = this.system.toObject().flags?.boolean ?? [];
+    const flags = new Set(flagData);
+
+    if (!flags.has(flagName)) {
+      flags.add(flagName);
+      await this.update({ "system.flags.boolean": [...flags] }, context);
+      return true;
+    }
+
+    return false;
+  }
+
+  /**
+   * Removes a boolean flag from this item.
+   *
+   * @category Flags
+   * @param {string} flagName - The name/key of the flag to remove.
+   * @param {object} context Update context
+   * @returns {Promise<boolean>} Whether something was changed.
+   */
+  async removeItemBooleanFlag(flagName, context = {}) {
+    const flagData = this.system.toOBject().flags?.boolean ?? [];
+    const flags = new Set(flagData);
+
+    if (flags.has(flagName)) {
+      flags.delete(flagName);
+      await this.update({ "system.flags.boolean": [...flags] }, context);
+      return true;
+    }
+
+    return false;
+  }
+
+  /**
+   * @category Flags
+   * @param {string} flagName - The name/key of the flag on this item.
+   * @returns {boolean} Whether the flag was found on this item.
+   */
+  hasItemBooleanFlag(flagName) {
+    const flags = this.system.flags?.boolean ?? new Set();
+    return flags.has(flagName);
+  }
+
+  /**
+   * Get all item boolean flags as array.
+   *
+   * @category Flags
+   * @returns {string[]} - Flag keys
+   */
+  getItemBooleanFlags() {
+    const flags = new Set(this.system.toObject().flags?.boolean ?? []);
+
+    return [...flags];
+  }
+
+  /**
+   * Sets a dictionary flag value on this item.
+   *
+   * @category Flags
+   * @param {string} flagName - The name/key of the flag to set.
+   * @param {number|string} value - The flag's new value.
+   * @param {object} context Update context
+   * @returns {Promise<boolean>} Whether something was changed.
+   */
+  async setItemDictionaryFlag(flagName, value, context = {}) {
+    flagName = String(flagName)
+      .replaceAll(/[^\w_-]/g, "-")
+      .replace(/^-+/, "_");
+    const flags = this.system.flags?.dictionary ?? {};
+
+    if (flags[flagName] !== value) {
+      await this.update({ [`system.flags.dictionary.${flagName}`]: value }, context);
+      return true;
+    }
+
+    return false;
+  }
+
+  /**
+   * Removes a dictionary flag from this item.
+   *
+   * @category Flags
+   * @param {string} flagName - The name/key of the flag to remove.
+   * @param {object} context Update context
+   * @returns {Promise<boolean>} Whether something was changed.
+   */
+  async removeItemDictionaryFlag(flagName, context = {}) {
+    const flags = this.system.flags?.dictionary ?? {};
+
+    if (flags[flagName] !== undefined) {
+      await this.update({ [`system.flags.dictionary.-=${flagName}`]: null }, context);
+      return true;
+    }
+
+    return false;
+  }
+
+  /**
+   * @category Flags
+   * @param {string} flagName - The name/key of the flag to get.
+   * @returns {string|number|undefined} The value stored in the flag.
+   */
+  getItemDictionaryFlag(flagName) {
+    const flags = this.system.flags?.dictionary || {};
+    return flags[flagName];
+  }
+
+  /**
+   * Get all item dictionary flags as array of objects.
+   *
+   * @category Flags
+   * @returns {Record<string, *>} - All dictionary flags
+   */
+  getItemDictionaryFlags() {
+    const flags = this.system.flags?.dictionary || {};
+    return flags;
+  }
+
+  /* ----- Script Calls ----- */
+
+  /**
+   * Executes all script calls on this item of a specified category.
+   *
+   * @internal
+   * @category Internal
+   * @param {string} category - The category of script calls to call.
+   * @param {Record<string, *>} [extraParams={}] - A dictionary of extra parameters to pass as variables for use in the script.
+   * @param {object} [shared={}] - Shared data object
+   * @returns {Promise<object>} The shared object between calls which may have been given data.
+   */
+  async _executeScriptCalls(category, extraParams = {}, shared = {}) {
+    const categoryInfo = pf1.registry.scriptCalls.get(category);
+    if (!categoryInfo) throw new Error(`Invalid script call category attempted execution: "${category}"`);
+
+    /** @type {pf1.components.ItemScriptCall[]} */
+    const scripts = (this.scriptCalls?.filter((o) => o.category === category) ?? []).sort(
+      (a, b) => b.priority - a.priority
+    );
+
+    shared.category = category;
+
+    try {
+      for (const s of scripts) {
+        await s.execute(shared, extraParams);
+        if (categoryInfo.cancelable && shared.reject) {
+          console.debug(
+            `PF1 | Script call "${category}" execution for "${this.name} (${shared.action?.name})" canceled by script: "${s.name}"`
+          );
+          break;
+        }
+      }
+    } catch (error) {
+      console.error(`Script call execution failed\n`, error, this);
+      // Rethrow to ensure everything cancels
+      throw new Error("Error occurred while executing a script call", { cause: error });
+    }
+
+    return shared;
+  }
+
+  /* ----- Link Data ----- */
+
+  /**
+   * Test if specified link can be created.
+   *
+   * @internal
+   * @category Links
+   * @param {string} type - The type of link.
+   * @param {Item} item - The target item to link to.
+   * @param {object} [options] - Additional options
+   * @returns {Promise<boolean>} Whether a link to the item is possible here.
+   */
+  async _canCreateItemLink(type, item, options = {}) {
+    if (!(item instanceof Item)) throw new Error("Item must be instance of Item document");
+
+    if (!["children", "supplements", "classAssociations"].includes(type))
+      throw new Error(`Invalid link type: "${type}"`);
+
+    // Don't create link to self
+    if (item === this) return false;
+
+    const sameActor = this.actor && item.actor === this.actor;
+
+    // Link happens between items on same actor?
+    const linkOnActor = type === "children";
+    if (linkOnActor && !sameActor) {
+      ui.notifications.warn("PF1.Warning.LinkOwnerMismatch", { localize: true });
+      return false;
+    }
+
+    // Don't re-create existing links
+    const links = this.system.links?.[type] || [];
+    for (const link of links) {
+      // Use slow matching method to ensure old style links aren't ignored
+      const ti = await fromUuid(link.uuid, { relative: this.actor });
+
+      // Duplicate
+      if (ti === item) {
+        if (type === "supplements" && options.interactive) {
+          const templateData = {
+            entries: [
+              {
+                name: ti.name,
+                uuid: ti.uuid,
+                type: game.i18n.localize(CONFIG.Item.typeLabels[ti.type]),
+              },
+            ],
+            header: game.i18n.localize("PF1.Dialog.DuplicateLink.Confirm"),
+          };
+
+          const msg = await foundry.applications.handlebars.renderTemplate(
+            "systems/pf1/templates/internal/consequence-list.hbs",
+            templateData
+          );
+
+          const keep = await foundry.applications.api.DialogV2.confirm({
+            window: { title: "PF1.Dialog.DuplicateLink.Title", icon: "fa-solid fa-clone" },
+            classes: ["pf1", "duplicate-link"],
+            content: msg,
+            modal: true,
+          });
+
+          if (!keep) return false;
+          break;
+        } else {
+          ui.notifications.warn("PF1.Warning.NoMultiLink", { localize: true });
+          return false;
+        }
+      }
+    }
+
+    switch (type) {
+      case "supplements":
+        // Must NOT be on actor
+        if (item.actor) {
+          ui.notifications.error("PF1.Warning.LinkOnlyUnowned", { localize: true });
+          return false;
+        }
+        return true;
+      case "children":
+        return true;
+    }
+
+    return false;
+  }
+
+  /**
+   * @internal
+   * @category Links
+   * @param {string} type - The type of link.
+   * @param {object} item - The target item to link to.
+   * @param {string} uuid - The link identifier for the item.
+   * @returns {Array} An array to insert into this item's link data.
+   */
+  _generateLinkData(type, item, uuid) {
+    const result = {
+      name: item.name,
+      uuid,
+    };
+
+    // Remove name for various links
+    switch (type) {
+      case "supplements":
+        // System packs are assumed static
+        if (game.packs.get(item.pack)?.metadata.packageType === "system") {
+          delete result.name;
+        }
+        break;
+      case "children":
+        // Actor local links
+        delete result.name;
+        break;
+    }
+
+    return result;
+  }
+
+  /**
+   * Creates a link to another item.
+   *
+   * @category Links
+   * @param {"children"|"charges"|"supplement"|"classAssociations"} type - The type of link.
+   * @param {Item} item - The target item to link into this.
+   * @param {object} [extraData] - Additional data to store int he link
+   * @param {object} [options] - Additional options
+   * @returns {Promise<boolean>} - Whether a link was created.
+   */
+  async createItemLink(type, item, extraData, options = {}) {
+    if (!(await this._canCreateItemLink(type, item, options))) {
+      console.warn(`Can not create "${type}" link for ${item.name} [${item.uuid}] in ${this.name}`);
+      return false;
+    }
+
+    const links = this.toObject().system.links?.[type] ?? [];
+
+    const uuid = this.actor ? item.getRelativeUUID(this.actor) : item.uuid;
+
+    const linkData = this._generateLinkData(type, item, uuid);
+    if (extraData) foundry.utils.mergeObject(linkData, extraData);
+    links.push(linkData);
+
+    const itemUpdate = { _id: this.id, [`system.links.${type}`]: links };
+
+    if (this.actor) {
+      await this.actor.updateEmbeddedDocuments("Item", [itemUpdate]);
+    } else {
+      await this.update(itemUpdate);
+    }
+
+    // Call link creation hook
+    Hooks.callAll("pf1CreateItemLink", this, linkData, type);
+
+    return true;
+  }
+
+  /**
+   * Get item links of type
+   *
+   * @category Links
+   * @param {string} type - Link type
+   * @param {boolean} includeLinkData - Include link data, return value changes from item array to object array
+   * @param {object} [options={}] - Additional options
+   * @param {Set} [options._results] - Internal use only.
+   * @param {boolean} [options.recursive=false] - Retrieved linked items recursively.
+   * @returns {Promise<Item[]|object[]>} - Linked items, or objects with linked items and additional data
+   */
+  async getLinkedItems(type, includeLinkData = false, { recursive = false, _results } = {}) {
+    const items = this.system.links?.[type];
+    if (!items) return [];
+
+    const results = _results ?? new Set();
+    for (const l of items) {
+      if (!l.uuid) continue;
+      const item = await fromUuid(l.uuid, { relative: this.actor });
+      if (item) {
+        if (includeLinkData) {
+          if (results.some((i) => i.item === item)) continue;
+        } else if (results.has(item)) continue;
+
+        if (includeLinkData) results.add({ item, linkData: l });
+        else results.add(item);
+
+        // Recursive
+        if (type !== "charges" && recursive) {
+          await item.getLinkedItems(type, { recursive, includeLinkData, _results: results });
+        }
+      }
+    }
+
+    return [...results];
+  }
+
+  /**
+   * Retrieve list of linked items for a type, synchronously.
+   * Intended mainly for fetching child or charge links quickly.
+   *
+   * @example
+   * ```js
+   * const childItems = item.getLinkedItemsSync("children");
+   * ```
+   *
+   * @category Links
+   * @param {string} type Link type, e.g. "children", "charges", or "classAssociations"
+   * @param {object} [options={}] - Additional options
+   * @param {boolean} [options.recursive=false] - Retrieve links recursively.
+   * @param {Set<string>} [options._results] - Internal use only
+   * @returns {Item[]|object[]} Linked items or their compendium index data
+   */
+  getLinkedItemsSync(type, { recursive = false, _results } = {}) {
+    const links = this.system.links?.[type];
+    if (!links) return [];
+
+    const results = _results ?? new Set();
+    for (const linkData of links) {
+      if (!linkData.uuid) continue;
+
+      const parsed = foundry.utils.parseUuid(linkData.uuid, { relative: this.actor });
+      const item = this.actor?.items.get(parsed?.id);
+      if (!item || results.has(item)) continue;
+      results.add(item);
+
+      // Recursive
+      if (type !== "charges" && recursive) {
+        item.getLinkedItemsSync(type, { recursive, _results: results });
+      }
+    }
+
+    return [...results];
+  }
+
+  /**
+   * Get all items linked by any means.
+   *
+   * @category Links
+   * @returns {Promise<Item[]>} - Linked items
+   */
+  async getAllLinkedItems() {
+    const result = [];
+
+    for (const items of Object.values(this.system.links ?? {})) {
+      for (const l of items) {
+        if (!l.uuid) continue;
+        const item = await fromUuid(l.uuid, { relative: this.actor });
+        if (item) result.push(item);
+      }
+    }
+
+    return result;
+  }
+
+  /**
+   * Removes all link references to an item.
+   *
+   * @category Links
+   * @param {string} uuid - The UUID of the item to remove links to.
+   * @param {object} [options={}] - Additional options
+   * @param {boolean} [options.commit=true] - Commit changes to database. If false, resulting update data is returned instead.
+   * @returns {Promise<Item|object|undefined>} - Updated document, update data, or undefined
+   */
+  async removeItemLink(uuid, { commit = true } = {}) {
+    const updateData = {};
+    for (const [type, linkItems] of Object.entries(this.system.links ?? {})) {
+      const items = foundry.utils.deepClone(linkItems);
+      const idx = items.findIndex((item) => item.uuid === uuid);
+      if (idx !== -1) {
+        items.splice(idx, 1);
+        updateData[`system.links.${type}`] = items;
+      }
+    }
+
+    if (!foundry.utils.isEmpty(updateData)) {
+      if (commit) return this.update(updateData);
+      return updateData;
+    }
+  }
+
   /* ----- DEPRECATIONS ----- */
 
   /**
@@ -1303,6 +2556,8 @@ export class ItemBasePF extends foundry.documents.Item {
   get isPhysical() {
     return this.system.isPhysical ?? false;
   }
+
+  /* ----- DEPRECATED ----- */
 
   /**
    * @deprecated
@@ -1448,5 +2703,511 @@ export class ItemBasePF extends foundry.documents.Item {
       }
     );
     return this.system.baseArmorProficiency ?? true;
+  }
+
+  /**
+   * Creates attack from provided item.
+   *
+   * @deprecated
+   * @remarks - Only supports weapon item type.
+   * @param {Item} item - Source item
+   * @throws {Error} - On unsupported type
+   * @returns {AttackData} - Attack item data
+   */
+  static fromItem(item) {
+    foundry.utils.logCompatibilityWarning("ItemAttackPF.fromItem() is deprecated in favor of AttackModel#fromItem()", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+
+    // also pf1.models.item.AttackModel.fromItem(item)
+    return CONFIG.Item.dataModels.attack.fromItem(item);
+  }
+
+  /**
+   * @deprecated
+   */
+  get fullDescription() {
+    foundry.utils.logCompatibilityWarning("ItemPF#fullDescription is deprecated with no replacement", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+
+    return this.system.description.value;
+  }
+
+  /**
+   * @deprecated Use {@link pf1.models.item.SpellModel#effectiveLevel} instead.
+   */
+  get spellLevel() {
+    foundry.utils.logCompatibilityWarning(
+      "ItemSpellPF#spellLevel is deprecated in favor of SpellModel#effectiveLevel",
+      {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      }
+    );
+    return this.system.effectiveLevel;
+  }
+
+  /**
+   * @deprecated Use {@link pf1.models.item.SpellModel#casterLevel} instead.
+   */
+  get casterLevel() {
+    foundry.utils.logCompatibilityWarning("ItemSpellPF#casterLevel is deprecated in favor of SpellModel#casterLevel", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+    return this.system.casterLevel;
+  }
+
+  /**
+   * Linked spellbook
+   *
+   * @deprecated Use {@link pf1.models.item.SpellModel#spellbook} instead.
+   * @type {object|undefined}
+   */
+  get spellbook() {
+    foundry.utils.logCompatibilityWarning("ItemSpellPF#spellbook is deprecated in favor of SpellModel#spellbook()", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+    const book = this.system.spellbook;
+    if (typeof book !== "string") return book;
+  }
+
+  /**
+   * @deprecated Use {@link pf1.models.item.SpellModel#getUses} instead.
+   * @param {...any} args
+   */
+  getSpellUses(...args) {
+    foundry.utils.logCompatibilityWarning("ItemSpellPF#getSpellUses() is deprecated in favor of SpellModel#getUses()", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+    return this.system.getUses(...args);
+  }
+
+  /**
+   * @deprecated Use {@link pf1.models.item.SpellModel#usesSpellPoints} instead.
+   */
+  usesSpellPoints() {
+    foundry.utils.logCompatibilityWarning(
+      "ItemSpellPF#usesSpellPoints is deprecated in favor of SpellModel#usesSpellPoints",
+      {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      }
+    );
+    return this.system.usesSpellPoints;
+  }
+
+  /**
+   * Spell components
+   *
+   * @example
+   * Example with Discern Lies on Cleric
+   * ```js
+   * spell.getSpellComponents(); // => ["V", "S", "M/DF"]
+   * ```
+   * Same with compacted components
+   * ```js
+   * spell.getSpellComponents({compact:true}); // => ["V","S", "DF"]
+   * ```
+   *
+   * @deprecated
+   * @param {object} options - Additional options
+   * @param {boolean} [options.compact] - Remove redundant components (e.g. M/DF becomes DF for divine caster)
+   * @returns {string[]} - Component keys
+   */
+  getSpellComponents(options) {
+    foundry.utils.logCompatibilityWarning(
+      "ItemSpellPF#getSpellComponents() is deprecated in favor of SpellModel#getSpellComponents()",
+      {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      }
+    );
+    return this.system.getSpellComponents(options);
+  }
+
+  /**
+   * @deprecated
+   * @param {object} itemData - A spell item's data.
+   * @returns {[number,number]} - A tuple containing the spell level and caster level in order.
+   */
+  static getMinimumCasterLevelBySpellData(itemData) {
+    foundry.utils.logCompatibilityWarning(
+      "ItemSpellPF.getMinimumCasterLevelBySpellData() is deprecated in favor of SpellModel.getMinCLFromData()",
+      {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      }
+    );
+    return CONFIG.Item.dataModels.spell.getMinCLFromData(itemData);
+  }
+
+  /**
+   * Get the price of a consumable given the spell level and caster level.
+   *
+   * @deprecated Use {@link pf1.models.item.SpellModel.getConsumablePrice} instead.
+   * @param {...any} args
+   */
+  static getConsumablePrice(...args) {
+    foundry.utils.logCompatibilityWarning(
+      "ItemSpellPF.getConsumablePrice() is deprecated in favor of SpellModel.getConsumablePrice()",
+      {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      }
+    );
+    return CONFIG.Item.dataModels.spell.getConsumablePrice(...args);
+  }
+
+  /**
+   * Convert spell into a consumable item.
+   *
+   * @deprecated Use {@link pf1.models.item.SpellModel.toConsumable} instead.
+   * @param {...any} args
+   */
+  static async toConsumable(...args) {
+    foundry.utils.logCompatibilityWarning(
+      "ItemSpellPF.toConsumable() is deprecated in favor of SpellModel.toConsumable()",
+      {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      }
+    );
+    return CONFIG.Item.dataModels.spell.toConsumable(...args);
+  }
+
+  /**
+   * Open Consumable conversion dialog.
+   *
+   * @deprecated Use {@link pf1.models.item.SpellModel.toConsumablePrompt} instead.
+   * @param {...any} args
+   */
+  static async toConsumablePrompt(...args) {
+    foundry.utils.logCompatibilityWarning(
+      "ItemSpellPF.toConsumablePrompt() is deprecated in favor of SpellModel.toConsumablePrompt()",
+      {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      }
+    );
+    return CONFIG.Item.dataModels.spell.toConsumablePrompt(...args);
+  }
+
+  /**
+   * Determine if this spell is domain/school spell.
+   *
+   * @deprecated Use {@link pf1.models.item.SpellModel#domain} instead.
+   * @type {boolean}
+   */
+  get isDomain() {
+    foundry.utils.logCompatibilityWarning("ItemSpellPF#isDomain is deprecated in favor of SpellModel#domain", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+    return this.system.domain === true;
+  }
+
+  /**
+   * @deprecated Use {@link pf1.models.item.SpellModel#getConcentrationDC} instead.
+   * @param {...any} args
+   */
+  getConcentrationDC(...args) {
+    foundry.utils.logCompatibilityWarning(
+      "ItemSpellPF#getConcentrationDC() is deprecated in favor of SpellModel#getConcentrationDC()",
+      {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      }
+    );
+    this.system.getConcentrationDC(...args);
+  }
+
+  /**
+   * Returns the displayed value of an item according to multiple options
+   *
+   * @deprecated Use {@link pf1.models.item.abstract.PhysicalItemModel.getValue} instead.
+   * @param {object} [options] - Various optional parameters affecting value calculations
+   * @param {boolean} [options.recursive=true] - Whether the value of contained items should be included
+   * @param {number} [options.sellValue=0.5] - The sell value multiplier
+   * @param {boolean} [options.inLowestDenomination=false] - Whether the value should be returned in the lowest denomination
+   * @param {boolean} [options.forceUnidentified=false] - Override whether the value should use the unidentified price
+   * @param {boolean} [options.single=false] - Return value of singular item instead of the actual stack. Disables recursive option.
+   * @param {boolean} [options.identical=false] - Treat all items in stack as identical (same number of charges).
+   * @param {boolean} [options.maximized=false] - Pretend as if the items were fresh  (full charges)
+   * @returns {number} The item's value
+   */
+  getValue(options = {}) {
+    foundry.utils.logCompatibilityWarning(
+      "ItemPhysicalPF#getValue() is deprecated in favor of PhysicalItemModel#getValue()",
+      {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      }
+    );
+    if (options.sellValue !== 1) {
+      options.type = "resale"; // Assume default resale handling
+      foundry.utils.logCompatibilityWarning("PhysicalItemModel#getValue() does not use sellValue option", {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      });
+    }
+    return this.system.getValue(options);
+  }
+
+  /**
+   * Can equip currently?
+   *
+   * @deprecated
+   * @type {boolean}
+   */
+  get canEquip() {
+    foundry.utils.logCompatibilityWarning(
+      "ItemPhysicalPF#canEquip is deprecated in favor of PhysicalItemModel#canEquip",
+      {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      }
+    );
+    return this.system.canEquip;
+  }
+
+  /**
+   * @deprecated
+   * @type {boolean}
+   */
+  get isBroken() {
+    foundry.utils.logCompatibilityWarning(
+      "ItemPhysicalPF#isBroken is deprecated in favor of PhysicalItemModel#isBroken",
+      {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      }
+    );
+    return this.system.isBroken;
+  }
+
+  /**
+   * @deprecated
+   */
+  getWeightMultiplier() {
+    return this.system.getWeightMultiplier();
+  }
+
+  /**
+   * @deprecated
+   */
+  getCostMultiplier() {
+    return this.system.getCostMultiplier();
+  }
+
+  /**
+   * @deprecated Use {@link pf1.models.item.ContainerModel.getTotalCurrency} instead.
+   * @param {object} [options] - Additional options affecting how the value is returned
+   * @param {boolean} [options.inLowestDenomination=false] - Whether to return the value in copper, or in gold (default)
+   * @returns {number} The total amount of currency this item contains, in gold pieces
+   */
+  getTotalCurrency({ inLowestDenomination = false } = {}) {
+    foundry.utils.logCompatibilityWarning(
+      "ItemContainerPF#getTotalCurrency() is deprecated in favor of ContainerModel#getTotalCurrency()",
+      {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      }
+    );
+    return this.system.getTotalCurrency({ inLowestDenomination });
+  }
+
+  /**
+   * Converts currencies to the given currency type
+   *
+   * @deprecated
+   * @param {CoinType} type - Converts as much currency as possible to this type.
+   * @param {object} [options] - Additional options
+   * @param {boolean} [options.interactive] - Was this from user interaction?
+   * @returns {Promise<this>} The updated item
+   */
+  convertCurrency(type = "pp", options = {}) {
+    foundry.utils.logCompatibilityWarning("ItemContainerPF#convertCurrency() is deprecated with no replacement", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+
+    const cp = this.getTotalCurrency({ inLowestDenomination: true });
+
+    const currency = pf1.utils.currency.convert(cp, type, { pad: true });
+
+    return this.update({ system: { currency } });
+  }
+
+  /**
+   * @deprecated Use {@link pf1.models.item.ContainerModel.getCoinWeight()} instead.
+   */
+  _calculateCoinWeight() {
+    foundry.utils.logCompatibilityWarning(
+      "ItemContainerPF#_calculateCoinWeight() is deprecated in favor of ContainerModel#getCoinWeight()",
+      {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      }
+    );
+
+    return this.system.getCoinWeight();
+  }
+
+  /**
+   * Attack sources for a specific action.
+   *
+   * @deprecated
+   * @param {string} actionId Action ID
+   * @param {object} [options={}] - Additional options
+   * @param {object} [options.rollData] - Roll data instance
+   * @returns {object[]|undefined} Array of value and label pairs for attack bonus sources on the main attack, or undefined if the action is missing.
+   */
+  getAttackSources(actionId, { rollData } = {}) {
+    actionId ??= this.defaultAction?.id;
+
+    /** @type {pf1.components.Action} */
+    const action = this.actions.get(actionId);
+    if (!action) return;
+
+    const sources = [];
+
+    const actorData = this.actor?.system,
+      itemData = this.system;
+
+    if (!actorData) return sources;
+    rollData ??= action.getRollData();
+
+    const describePart = (value, name, modifier, sort = 0, id, builtIn = false) => {
+      // biome-ignore lint/suspicious/noDoubleEquals: MAY be catching strings also?
+      if (value == 0) return;
+      sources.push({ value, name, modifier, sort, id, builtIn });
+    };
+
+    const isManeuver = action.isCombatManeuver;
+
+    // Unreliable melee/ranged identification
+    const sizeBonus = Object.values(isManeuver ? pf1.config.sizeSpecialMods : pf1.config.sizeMods)[rollData.size] || 0;
+
+    // Add size bonus
+    if (sizeBonus !== 0) describePart(sizeBonus, game.i18n.localize("PF1.Size"), "size", -20);
+
+    const changeSources = action.attackSources;
+
+    const effectiveChanges = pf1.documents.actor.changes.getHighestChanges(changeSources);
+    for (const ic of effectiveChanges) {
+      let value = ic.value;
+      // BAB override
+      if (action.bab && ic._id === "_bab") {
+        value = RollPF.safeRollSync(ic.formula, rollData).total || 0;
+      }
+      describePart(value, ic.flavor, ic.type, -800);
+    }
+
+    if (action.ability.attack) {
+      const ablMod = actorData.abilities?.[action.ability.attack]?.mod ?? 0;
+      describePart(ablMod, pf1.config.abilities[action.ability.attack], "untyped", -50);
+    }
+
+    // Attack bonus formula
+    // TODO: Don't pre-eval
+    const bonusRoll = RollPF.safeRollSync(action.attackBonus || "0", rollData, undefined, undefined, {
+      minimize: true,
+    });
+    if (bonusRoll.total !== 0)
+      describePart(bonusRoll.total, bonusRoll.flavor ?? game.i18n.localize("PF1.AttackRollBonus"), "untyped", -100);
+
+    // Masterwork or enhancement bonus
+    // Only add them if there's no larger enhancement bonus from some other source
+    const virtualEnh = action.enhancementBonus ?? (itemData.masterwork ? 1 : 0);
+    if (!effectiveChanges.some((i) => i.type === "enh" && i.value > virtualEnh)) {
+      if (Number.isFinite(action.enhancementBonus) && action.enhancementBonus !== 0) {
+        describePart(action.enhancementBonus, game.i18n.localize("PF1.Enhancement.Bonus"), "enh", -300, "enhancement");
+      } else if (itemData.masterwork) {
+        describePart(1, game.i18n.localize("PF1.Masterwork"), "enh", -300, "masterwork");
+      }
+    }
+
+    // Add proficiency penalty
+    try {
+      if (!this.system.getProficiency(true)) {
+        describePart(-4, game.i18n.localize("PF1.Proficiency.Penalty"), "untyped", -500, undefined, true);
+      }
+    } catch {
+      // Ignore proficiency incompatibility.
+    }
+
+    // Broken condition
+    if (this.system.isBroken) {
+      describePart(-2, game.i18n.localize("PF1.Broken"), "untyped", -500, undefined, true);
+    }
+
+    // Add secondary natural attack penalty
+    if (action.naturalAttack.primary !== true && itemData.subType === "natural") {
+      const attackBonus = action.naturalAttack?.secondary?.attackBonus || pf1.config.naturalAttacks.secondary.penalty;
+      const secondaryModifier = RollPF.safeRollSync(`${attackBonus}`, rollData).total ?? 0;
+      describePart(
+        secondaryModifier,
+        game.i18n.localize("PF1.NaturalAttack.Secondary"),
+        "untyped",
+        -400,
+        this.unsetFlag,
+        true
+      );
+    }
+
+    // Conditional modifiers
+    const conditionals = action.conditionals.filter(
+      (c) => c.default && c.modifiers.find((sc) => sc.target === "attack")
+    );
+    for (const c of conditionals) {
+      for (const cc of c.modifiers) {
+        if (cc.subTarget === "allAttack") {
+          const bonusRoll = RollPF.safeRollSync(cc.formula, rollData, undefined, undefined, { minimize: true });
+          if (bonusRoll.err) {
+            console.error("PF1 | Bad Conditional Formula:", cc.formula, "\n", cc, "\n", bonusRoll.err);
+          }
+          const isRng = !bonusRoll.isDeterministic;
+          if (bonusRoll.total === 0 && !isRng) continue;
+          const value = isRng ? bonusRoll.formula : bonusRoll.total;
+          describePart(value, c.name, cc.type, -5_000, undefined, cc.builtIn);
+        }
+      }
+    }
+
+    return sources.sort((a, b) => b.sort - a.sort);
+  }
+
+  /**
+   * Return attack sources for default action.
+   *
+   * @deprecated
+   * @returns {object[]|undefined} Array of value and label pairs for attack bonus sources on the main attack.
+   */
+  get attackSources() {
+    return this.getAttackSources(this.defaultAction.id);
+  }
+
+  /**
+   * @param actionId
+   * @deprecated
+   */
+  getAllDamageSources(actionId) {
+    return this.actions.get(actionId)?.allDamageSources;
+  }
+
+  /**
+   * Generic damage source retrieval for default action, includes default conditionals and other item specific modifiers.
+   *
+   * @deprecated
+   * @returns {ItemChange[]|undefined} All relevant changes, or undefined if action was not found.
+   */
+  get allDamageSources() {
+    return this.getAllDamageSources(this.defaultAction.id);
   }
 }
