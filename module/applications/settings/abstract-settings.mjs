@@ -34,9 +34,8 @@ export class AbstractSettingsApplication extends HandlebarsApplicationMixin(NoAu
       width: 520,
     },
     sheetConfig: false,
+    requiresReload: false,
   };
-
-  /* -------------------------------------------- */
 
   /**
    * @override
@@ -45,8 +44,6 @@ export class AbstractSettingsApplication extends HandlebarsApplicationMixin(NoAu
   get title() {
     return game.i18n.localize(this.options.phraseKey + ".Title");
   }
-
-  /* -------------------------------------------- */
 
   /**
    * Initialize the configuration for this application. Override the default ID to be unique to this
@@ -67,8 +64,6 @@ export class AbstractSettingsApplication extends HandlebarsApplicationMixin(NoAu
     return options;
   }
 
-  /* -------------------------------------------- */
-
   /**
    * @override
    * @hidden
@@ -84,8 +79,6 @@ export class AbstractSettingsApplication extends HandlebarsApplicationMixin(NoAu
 
     return context;
   }
-
-  /* -------------------------------------------- */
 
   /**
    * @override
@@ -115,8 +108,6 @@ export class AbstractSettingsApplication extends HandlebarsApplicationMixin(NoAu
     return context;
   }
 
-  /* -------------------------------------------- */
-
   /**
    * The event handler for changes to form input elements
    *
@@ -131,8 +122,6 @@ export class AbstractSettingsApplication extends HandlebarsApplicationMixin(NoAu
     this.settings.updateSource({ [name]: type === "checkbox" ? checked : value });
     this.render({ parts: ["form"] });
   }
-
-  /* -------------------------------------------- */
 
   /**
    * The event handler that is fired when the form is reset to its original values
@@ -153,8 +142,6 @@ export class AbstractSettingsApplication extends HandlebarsApplicationMixin(NoAu
     this.render({ parts: ["form"] });
   }
 
-  /* -------------------------------------------- */
-
   /**
    * Update the game settings with the new configuration
    *
@@ -169,6 +156,15 @@ export class AbstractSettingsApplication extends HandlebarsApplicationMixin(NoAu
   static async _onCommitChanges(event, form, formData) {
     formData = foundry.utils.expandObject(formData.object);
 
+    const oldData = pf1.utils.deepClone(game.settings.get("pf1", this.options.configKey) ?? {});
     await game.settings.set("pf1", this.options.configKey, formData);
+    const newData = pf1.utils.deepClone(game.settings.get("pf1", this.options.configKey) ?? {});
+
+    if (this.options.requiresReload) {
+      const diff = foundry.utils.diffObject(oldData, newData);
+      if (!foundry.utils.isEmpty(diff)) {
+        foundry.applications.settings.SettingsConfig.reloadConfirm({ world: true });
+      }
+    }
   }
 }

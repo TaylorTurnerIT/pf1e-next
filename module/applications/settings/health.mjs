@@ -199,6 +199,7 @@ export class HealthConfig extends AbstractSettingsApplication {
     window: {
       icon: "fa-solid fa-heartbeat",
     },
+    requiresReload: true,
   };
 
   /** @hidden */
