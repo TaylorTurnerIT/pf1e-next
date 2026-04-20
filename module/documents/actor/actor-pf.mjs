@@ -1269,9 +1269,9 @@ export class ActorPF extends foundry.documents.Actor {
    * @returns {Set<string>} - Set of immunity IDs.
    */
   getConditionImmunities() {
-    /** @type {string[]} */
-    const ci = this.system.traits?.ci?.total ?? [];
-    const list = new Set(ci);
+    const defs = this.system.getDefenses?.() ?? {};
+
+    const ci = new Set(defs.ci);
 
     // Map immunities to actual conditions
     // TODO: Unify the IDs where possible
@@ -1286,13 +1286,14 @@ export class ActorPF extends foundry.documents.Actor {
       petrify: ["petrified"],
       stun: ["stunned"],
     };
+
     for (const [key, conditions] of Object.entries(condToImmMap)) {
-      if (list.has(key)) {
-        for (const cond of conditions) list.add(cond);
+      if (ci.has(key)) {
+        for (const cond of conditions) ci.add(cond);
       }
     }
 
-    return list;
+    return ci;
   }
 
   /**

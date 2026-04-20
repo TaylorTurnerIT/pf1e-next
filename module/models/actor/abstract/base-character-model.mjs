@@ -1365,6 +1365,7 @@ export class BaseCharacterModel extends BaseActorModel {
       di: this.traits.di,
       dv: this.traits.dv,
       h: this.traits.hardness,
+      ci: this.traits.ci.total,
     };
   }
 
@@ -2643,6 +2644,25 @@ export class BaseCharacterModel extends BaseActorModel {
       if (abl.value === null) {
         flags.add(`noAblScore.${ablKey}`);
       }
+    }
+
+    this._applyConditionImmunities();
+  }
+
+  /**
+   * Apply Condition Immunities
+   *
+   * Must be called before _prepareChanges() to avoid condition effects from being applied.
+   *
+   * @internal
+   * @experimental
+   */
+  _applyConditionImmunities() {
+    const condImmunities = this.parent.getConditionImmunities();
+
+    const statuses = this.parent.statuses;
+    for (const condId of condImmunities) {
+      if (statuses.has(condId)) statuses.delete(condId);
     }
   }
 

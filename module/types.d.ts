@@ -68,3 +68,11 @@ type BaseDocumentData = {
   img: string;
   system: object;
 };
+
+type DamageTypes = keyof typeof pf1.registry.DamageTypes._defaultData;
+
+type Conditions = keyof typeof pf1.registry.Conditions._defaultData;
+
+type CreatureTypes = keyof typeof pf1.config.creatureTypes;
+
+type CreatureSubtypes = keyof typeof pf1.config.creatureSubtypes;

@@ -1,5 +1,6 @@
 import { SkillModel } from "../components/skill-model.mjs";
 import { SpellbookModel } from "../components/spellbook-model.mjs";
+import { Trait } from "@documents/components/trait.mjs";
 
 export {};
 
@@ -217,12 +218,14 @@ declare module "./base-character-model.mjs" {
       eres: Array<ParsedResistanceEntry>;
       dr: Array<ParsedResistanceEntry>;
       fastHealing: FreeText;
-      languages: Set<Language>;
-      di: Set<string>;
-      dv: Set<string>;
-      ci: Set<string>;
-      weaponProf: Set<WeaponType>;
-      armorProf: Set<ArmorType>;
+      languages: Trait<Language>;
+      di: Trait<DamageTypes>;
+      dv: Trait<DamageTypes>;
+      ci: Trait<Conditions>;
+      weaponProf: Trait<WeaponType>;
+      armorProf: Trait<ArmorType>;
+      creatureTypes: Trait<CreatureTypes>;
+      creatureSubtypes: Trait<CreatureSubtypes>;
       stature: keyof typeof pf1.config.actorStatures;
     };
     currency: Record<string, number>;

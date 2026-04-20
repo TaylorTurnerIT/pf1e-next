@@ -1,0 +1,5 @@
+{
+  "issue": "4181",
+  "type": "Bug Fixes",
+  "message": "Secondary conditions could slip through condition immunities."
+}
