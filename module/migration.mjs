@@ -69,6 +69,16 @@ export const moved = /** @type {const} */ ({
   "Compendium.pf1.class-abilities.Item.TTn7hey3SfqaTsLr": "Compendium.pf1.class-abilities.Item.8VUae7CIgCidvSfg",
 });
 
+export const SHEET_RENAMES = /** @type {const} */ ({
+  ActorSheetPFCharacter: "CharacterSheetPF ",
+  ActorSheetPFNPC: "NPCSheetPF",
+  ActorSheetPFNPCLoot: "LootSheetPF",
+  ActorSheetPFNPCLite: "NPCLiteSheetPF",
+  ActorSheetPFVehicle: "VehicleSheetPF",
+  ActorSheetPFTrap: "TrapSheetPF",
+  ActorSheetPFHaunt: "HauntSheetPF",
+});
+
 export const compendiumRenames = /** @type {const}*/ ({
   racialhd: "racial-hd",
   commonbuffs: "buffs",
@@ -1069,6 +1079,7 @@ export async function migrateActorData(actorData, token, { actor, prune = false,
 
   // Do other less important migrations
   migrateActorSystemData(actorData, updateData, token, actor);
+  _migrateActorSheetSelection(actorData, updateData);
 
   // Migrate Owned Items
   const items = [];
@@ -2111,6 +2122,24 @@ function _migrateActorFlags(actorData, updateData) {
     updateData.flags ??= {};
     updateData.flags.pf1 = flagUpdates;
   }
+}
+
+/**
+ * Update non-default sheet choices to match new sheet names.
+ *
+ * @param actorData
+ * @param updateData
+ */
+function _migrateActorSheetSelection(actorData, updateData) {
+  const forcedSheet = actorData.flags?.core?.sheetClass;
+  if (!forcedSheet?.startsWith("pf1.")) return;
+
+  const sheetName = forcedSheet.split(".").pop();
+
+  const newName = SHEET_RENAMES[sheetName];
+  if (!newName) return;
+
+  foundry.utils.setProperty(updateData, "flags.core.sheetClass", `pf1.${newName}`);
 }
 
 function _migrateItemMaterials(itemData, updateData) {
