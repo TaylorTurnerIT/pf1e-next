@@ -1,6 +1,6 @@
 <div class="pf1 defense-card" data-actor-id="{{actor.id}}"{{#if tokenUuid}} data-token-uuid="{{tokenUuid}}"{{/if}}>
   <header class="card-header type-color defenses flexrow">
-    <h3 class="actor-name">{{localize "PF1.Defenses"}}</h3>
+    <h3>{{localize "PF1.Defenses"}}</h3>
   </header>
 
   {{#with ac}}
@@ -66,7 +66,7 @@
   </div>
   {{/if}}
 
-  <div class="saving-throws flexrow">
+  <div class="saving-throws hidden">
     <button data-action="defense-save" data-save="fort">
       <label>{{localize "PF1.SavingThrow.fort"}}</label>
       <span>{{numberFormat saves.save sign=true}}</span>

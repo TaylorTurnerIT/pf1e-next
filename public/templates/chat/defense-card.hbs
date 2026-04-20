@@ -1,6 +1,6 @@
 <div class="pf1 defense-card" data-actor-id="{{actor.id}}"{{#if tokenUuid}} data-token-uuid="{{tokenUuid}}"{{/if}}>
   <header class="card-header type-color defenses flexrow">
-    <h3 class="actor-name">{{localize "PF1.Defenses"}}</h3>
+    <h3>{{localize "PF1.Defenses"}}</h3>
   </header>
 
   {{#if lite}}
@@ -94,7 +94,7 @@
 
   {{> "systems/pf1/templates/chat/parts/item-notes.hbs" header=(localize "PF1.ConditionPlural") notes=misc.conditions}}
 
-  <div class="saving-throws flexrow">
+  <div class="saving-throws">
     <button data-action="save" data-save="fort" data-as="speaker">
       <label>{{localize "PF1.SavingThrow.fort"}}</label>
       <span>{{numberFormat saves.fort sign=true}}</span>

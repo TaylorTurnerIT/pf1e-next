@@ -1,42 +1,50 @@
-.chat-message {
-  .pf1.defense-card {
+.chat-message .pf1.defense-card {
+  display: flex;
+  flex-flow: column;
+  gap: 1px;
+
+  .defense {
     display: flex;
-    flex-flow: column;
-    gap: 1px;
+    flex-flow: row;
+    gap: 3px;
 
-    .defense {
+    h5 {
+      flex: 1;
+    }
+
+    .value {
+      flex: 0;
+    }
+
+    > .cmd {
+      flex: 2;
+    }
+  }
+
+  .saving-throws {
+    display: flex;
+    flex-direction: row nowrap;
+    gap: 2px;
+
+    button {
       display: flex;
-      flex-flow: row;
-      gap: 3px;
+      flex-flow: column nowrap;
+      gap: 0;
 
-      h5 {
-        flex: 1;
-      }
+      height: unset; /* Undo Foundry v13 */
 
-      .value {
-        flex: 0;
-      }
-
-      > .cmd {
-        flex: 2;
-      }
+      line-height: 1;
+      align-items: center;
     }
+  }
 
-    .saving-throws {
-      button {
-        display: flex;
-        flex-flow: column nowrap;
-        gap: 0;
+  .tag-list {
+    margin-bottom: 2px;
+  }
 
-        height: unset; /* Undo Foundry v13 */
-
-        line-height: unset;
-        align-items: center;
-      }
-    }
-
-    .tag-list {
-      margin-bottom: 2px;
+  .property-group {
+    label {
+      color: var(--color-text-secondary);
     }
   }
 }
