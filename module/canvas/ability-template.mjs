@@ -20,6 +20,13 @@ export class AbilityTemplate extends MeasuredTemplatePF {
   static SUPPORTED_TYPES = new Set(/** @type {const} */ (["cone", "circle", "rect", "ray"]));
 
   /**
+   * Targeting settings stored on the template's flags
+   *
+   * @returns {{ enabled: boolean, disposition: CONST.TOKEN_DISPOSITIONS }|undefined} Targeting settings, or undefined if not set
+   */
+  targeting = this.document.getFlag("pf1", "targeting");
+
+  /**
    * A factory method to create an AbilityTemplate instance using provided data
    *
    * @param {object} data - Data used to create the template
@@ -153,8 +160,14 @@ export class AbilityTemplate extends MeasuredTemplatePF {
   }
 
   _previewTargets() {
+    const targeting = this.targeting;
+    if (targeting?.enabled === false) return [];
+
     const targets = this.getTokensWithin().filter(
-      (t) => t.visible && t.document.disposition !== CONST.TOKEN_DISPOSITIONS.SECRET
+      (t) =>
+        t.visible &&
+        t.document.disposition !== CONST.TOKEN_DISPOSITIONS.SECRET &&
+        (targeting?.disposition === undefined || t.document.disposition === targeting.disposition)
     );
 
     // Simulate targets (local only)

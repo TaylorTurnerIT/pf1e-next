@@ -126,6 +126,16 @@ export class ActionUse {
       rollMode: this.shared.rollMode || game.settings.get("core", "rollMode"),
     };
 
+    // Get either actual token or prototype token for origin disposition
+    const sourceDisp = this.token?.disposition ?? this.actor?.prototypeToken.disposition;
+    const hostile = CONST.TOKEN_DISPOSITIONS.HOSTILE;
+    const friendly = CONST.TOKEN_DISPOSITIONS.FRIENDLY;
+    const targetDisp = this.action.targets?.disposition;
+    const disposition =
+      targetDisp && [hostile, friendly].includes(sourceDisp)
+        ? pf1.applications.TokenSelector.getRelativeDisposition(sourceDisp, targetDisp)
+        : undefined;
+
     Object.defineProperties(this.shared, {
       baseline: {
         value: Object.freeze(baseline),
@@ -144,6 +154,10 @@ export class ActionUse {
           action: this.shared.action,
           item: this.shared.item,
         },
+        enumerable: true,
+      },
+      targetDisposition: {
+        value: disposition,
         enumerable: true,
       },
     });
@@ -1158,6 +1172,10 @@ export class ActionUse {
           origin: {
             uuid: this.action.uuid,
           },
+          targeting: {
+            enabled: this.shared.useTargets,
+            disposition: this.shared.targetDisposition,
+          },
         },
       },
     };
@@ -1783,18 +1801,8 @@ export class ActionUse {
     targets = targets.filter((t) => t.combatant?.isDefeated !== true);
 
     // Filter by disposition
-    const targetDisp = this.action.targets?.disposition;
-    if (targetDisp) {
-      // Get either actual token or prototype token for origin disposition
-      const sourceDisp = this.token?.disposition ?? this.actor?.prototypeToken.disposition;
-      const hostile = CONST.TOKEN_DISPOSITIONS.HOSTILE;
-      const friendly = CONST.TOKEN_DISPOSITIONS.FRIENDLY;
-      if ([hostile, friendly].includes(sourceDisp)) {
-        targets = targets.filter(
-          (t) =>
-            t.document.disposition === pf1.applications.TokenSelector.getRelativeDisposition(sourceDisp, targetDisp)
-        );
-      }
+    if (this.shared.targetDisposition) {
+      targets = targets.filter((t) => t.document.disposition === this.shared.targetDisposition);
     }
 
     // Filter by target limit and prompt dialog if exceeded

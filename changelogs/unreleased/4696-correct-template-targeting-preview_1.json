@@ -1,0 +1,5 @@
+{
+  "issue": "4696",
+  "type": "API",
+  "message": "Ability template targeting functionality can now be controlled with `targeting` flag"
+}
