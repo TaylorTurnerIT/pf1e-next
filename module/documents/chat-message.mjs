@@ -275,7 +275,7 @@ export class ChatMessagePF extends foundry.documents.ChatMessage {
  * Replace this with proper functionality once Foundry supports it.
  * Ref: https://github.com/foundryvtt/foundryvtt/issues/12602
  */
-Hooks.on("renderChatMessageHTML", function messageHookPriorityHack(msg, html) {
+Hooks.on("renderChatMessageHTML", function messageHookPriorityHack(/** @type {ChatMessagePF} */ msg, html) {
   switch (msg.type) {
     case "check":
       html.classList.add("basic-check", "pf1");
@@ -318,6 +318,12 @@ Hooks.on("renderChatMessageHTML", function messageHookPriorityHack(msg, html) {
       break;
     case "action":
       html.classList.add("action-card", "pf1");
+      if (!msg.actionSource?.actor?.isOwner) {
+        const recoverAmmoButtons = html.querySelectorAll("[data-action*=recoverAmmo i]");
+        for (const button of recoverAmmoButtons) {
+          button.remove();
+        }
+      }
       break;
     default:
       if (msg.isRoll) html.classList.add("basic-roll", "pf1");
