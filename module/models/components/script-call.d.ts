@@ -1,11 +1,11 @@
 export {};
 
 declare module "./script-call.mjs" {
-  interface ItemScriptCall {
+  interface ScriptCall {
     /**
      * @hidden
      */
-    constructor: typeof ItemScriptCall;
+    constructor: typeof ScriptCall;
 
     /**
      * Internal ID.

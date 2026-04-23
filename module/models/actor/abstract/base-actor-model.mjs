@@ -42,7 +42,7 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
    *
    * @abstract
    * @category Extension API
-   * @param {pf1.components.ItemChange[]} changes
+   * @param {pf1.models.components.Change[]} changes
    */
   _prepareChanges(changes) {}
 

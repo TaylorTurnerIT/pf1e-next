@@ -1,0 +1,5 @@
+{
+  "issue": "4925",
+  "type": "API",
+  "message": "⚠️ `ItemAction`, `ItemChange`, `ItemConditional`, `ItemConditionalModifier`, `ItemScriptCall`, and `ContextNote` were moved from `pf1.components` to `pf1.models.components` with `Item` prefix removed."
+}

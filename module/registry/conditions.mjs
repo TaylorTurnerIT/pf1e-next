@@ -1,6 +1,6 @@
 import { Registry, RegistryEntry } from "./base-registry.mjs";
 
-import { ItemChange } from "@component/change.mjs";
+import { Change } from "@root/models/components/change.mjs";
 
 const omitFields = (obj, keys) => {
   for (const key of keys) delete obj[key];
@@ -81,7 +81,7 @@ export class Condition extends RegistryEntry {
       }),
       mechanics: new fields.SchemaField({
         changes: new fields.ArrayField(
-          new fields.SchemaField({ ...omitFields(ItemChange.defineSchema(), ["_id", "value", "flavor"]) })
+          new fields.SchemaField({ ...omitFields(Change.defineSchema(), ["_id", "value", "flavor"]) })
         ),
         flags: new fields.SetField(new fields.StringField({ blank: false, required: true })),
         contexts: new fields.SetField(new fields.StringField({ blank: false, required: true })),

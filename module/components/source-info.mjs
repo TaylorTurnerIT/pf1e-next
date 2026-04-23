@@ -35,7 +35,7 @@ export class SourceInfo {
   /**
    *
    * @param {number} value
-   * @param {pf1.components.ItemChange} [change]
+   * @param {pf1.models.components.Change} [change]
    * @param {SourceInfoOptions} [options]
    */
   constructor(value, change = null, options = {}) {

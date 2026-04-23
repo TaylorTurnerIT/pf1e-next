@@ -20,13 +20,12 @@
       "@root/*": ["./module/*"],
       "@actor/*": ["./module/documents/actor/*"],
       "@item/*": ["./module/documents/item/*"],
-      "@component/*": ["./module/components/*"],
+      "@components/*": ["./module/components/*"],
       "@documents/*": ["./module/documents/*"],
       "@datafields/*": ["./module/models/fields/*"],
       "@models/*": ["./module/models/*"],
       "@app/*": ["./module/applications/*"],
       "@dice/*": ["./module/dice/*"],
-      "@actionUse/*": ["./module/action-use/*"],
       "@utils/*": ["./module/utils/*"]
     },
     "types": []

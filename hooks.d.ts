@@ -21,12 +21,10 @@
  */
 import { ActorPF } from "@actor/actor-pf.mjs";
 import { ItemPF } from "@item/item-pf.mjs";
-import { ItemBuffPF } from "@item/item-buff.mjs";
-import { ItemSheetPF_Container } from "./module/applications/item/container-sheet.mjs";
-import { Action } from "@component/action.mjs";
-import { ItemChange } from "@component/change.mjs";
-import { ItemClassPF } from "@item/item-class.mjs";
-import { ActionUse } from "@actionUse/action-use.mjs";
+import { ContainerSheetPF } from "./module/applications/item/container-sheet.mjs";
+import { Action } from "@models/components/action.mjs";
+import { Change } from "@models/components/change.mjs";
+import { ActionUse } from "@root/components/action-use.mjs";
 
 import * as actorPF from "@actor/actor-pf.mjs";
 import * as itemPF from "@item/item-pf.mjs";
@@ -95,7 +93,7 @@ declare global {
        * @param item - The buff whose active state has changed.
        * @param state - The new state of the buff.
        */
-      pf1ToggleActorBuff: (actor: ActorPF, item: ItemBuffPF, state: boolean) => void;
+      pf1ToggleActorBuff: (actor: ActorPF, item: ItemPF<pf1.models.item.BuffModel>, state: boolean) => void;
 
       /**
        * Extended tooltip render hook just before tooltip is activated.
@@ -392,7 +390,12 @@ declare global {
        * @param currentLevel - The current level of the class item.
        * @param newLevel - The new level of the class item.
        */
-      pf1ClassLevelChange: (actor: ActorPF, classItem: ItemClassPF, currentLevel: number, newLevel: number) => void;
+      pf1ClassLevelChange: (
+        actor: ActorPF,
+        classItem: ItemPF<pf1.models.item.ClassModel>,
+        currentLevel: number,
+        newLevel: number
+      ) => void;
 
       /**
        * A hook event fired by the system when an item's chat card is to be displayed.
@@ -475,7 +478,7 @@ declare global {
        * @param rollData - Roll data
        * @param rollOptions - Options to be passed to D20RollPF
        * @param parts - Individual Roll parts added to formula
-       * @param changes - The {@link pf1.components.ItemChange ItemChange}s applicable to this attack before they're reduced to the highest bonus of each type
+       * @param changes - The {@link pf1.models.components.Change Change}s applicable to this attack before they're reduced to the highest bonus of each type
        */
       pf1PreAttackRoll: (
         action: Action,
@@ -483,7 +486,7 @@ declare global {
         rollData: object,
         rollOptions: object,
         parts: string[],
-        changes: ItemChange[]
+        changes: Change[]
       ) => void;
 
       /**
@@ -501,9 +504,9 @@ declare global {
        * @param action - Action triggering the attack roll
        * @param rollData - Roll data
        * @param parts - Individual DamageParts added to formula (only the first's `extra` is used)
-       * @param changes - The ItemChanges applicable to this attack before they're reduced to the highest bonus of each type
+       * @param changes - The Changes applicable to this attack before they're reduced to the highest bonus of each type
        */
-      pf1PreDamageRoll: (action: Action, rollData: object, parts: DamagePart[], changes: ItemChange[]) => void;
+      pf1PreDamageRoll: (action: Action, rollData: object, parts: DamagePart[], changes: Change[]) => void;
 
       // ------------------------- //
       //          Changes          //
@@ -511,7 +514,7 @@ declare global {
       /**
        * A hook event fired by the system when the system determines which data fields a change target should affect,
        * i.e. flattens the change target to target data fields.
-       * This is called for every {@link pf1.components.ItemChange ItemChange} on every actor for every data preparation,
+       * This is called for every {@link pf1.models.components.Change Change} on every actor for every data preparation,
        * so callbacks should be efficient.
        *
        * @group Changes
@@ -534,9 +537,9 @@ declare global {
        * ```
        * @param result - An array of target data fields.
        * @param target - The change target as per the change's `target` property,
-       *   see {@link pf1.components.ItemChange.target ItemChange#target} and {@link pf1.config.buffTargets change targets}.
+       *   see {@link pf1.models.components.Change.target Change#target} and {@link pf1.config.buffTargets change targets}.
        * @param modifierType - The change type as per the change's `modifier` property,
-       *   see {@link pf1.components.ItemChange.type ItemChange#type} and {@link pf1.config.bonusTypes change types}.
+       *   see {@link pf1.models.components.Change.type Change#type} and {@link pf1.config.bonusTypes change types}.
        * @param value - The numerical change value, if any.
        * @param actor - The actor the change is being applied to.
        */
@@ -557,8 +560,8 @@ declare global {
        * ```js
        * Hooks.on("pf1AddDefaultChanges", (actor, changes) => {
        *   changes.push(
-       *     new pf1.components.ItemChange({
-       *       subTarget: "str",
+       *     new pf1.models.components.Change({
+       *       target: "str",
        *       formula: "2",
        *     })
        *   );
@@ -567,7 +570,7 @@ declare global {
        * @param actor - The actor whose data is being prepared.
        * @param changes - An array of default changes to be applied to the actor.
        */
-      pf1AddDefaultChanges: (actor: ActorPF, changes: ItemChange[]) => void;
+      pf1AddDefaultChanges: (actor: ActorPF, changes: Change[]) => void;
 
       // ------------------------- //
       //         Migration         //
@@ -591,7 +594,7 @@ declare global {
       //        Sheet Events       //
       // ------------------------- //
       /**
-       * A hook event fired by the system when data is dropped onto an  {@link ItemSheetPF_Container}.
+       * A hook event fired by the system when data is dropped onto an  {@link ContainerSheetPF}.
        *
        * @group Sheet Events
        * @remarks Called by {@link Hooks.call}
@@ -601,8 +604,8 @@ declare global {
        * @returns Explicitly return `false` to prevent the drop event from being handled.
        */
       pf1DropContainerSheetData: (
-        item: ItemContainerPF,
-        sheet: ItemSheetPF_Container,
+        item: ItemPF<pf1.models.item.ContainerModel>,
+        sheet: ContainerSheetPF,
         data: Record<string, unknown>
       ) => boolean;
 

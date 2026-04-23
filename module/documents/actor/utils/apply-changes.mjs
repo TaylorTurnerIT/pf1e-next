@@ -17,7 +17,7 @@ const CACHE = {
  * @param {boolean} [options.simple] - Process only simple changes
  */
 export const applyChanges = (actor, { simple = false } = {}) => {
-  /** @type {ItemChange[]} */
+  /** @type {pf1.models.components.Change[]} */
   const changes = actor.changes.filter(
     (change) => change.target?.length && !!pf1.config.buffTargets[change.target]?.simple === simple
   );
@@ -31,8 +31,8 @@ export const applyChanges = (actor, { simple = false } = {}) => {
    * Currently priority overrides all other considerations, making priority become its own separate processing queue
    * Any alteration of this can however completely break how users use changes.
    *
-   * @param {pf1.components.ItemChange} a
-   * @param {pf1.components.ItemChange} b
+   * @param {pf1.models.components.Change} a
+   * @param {pf1.models.components.Change} b
    */
   const _sortChanges = (a, b) => {
     const prio = b.priority - a.priority;
@@ -749,8 +749,8 @@ export function getChangeFlat(actor, target, modifierType, value) {
 }
 
 /**
- * @param {ItemChange[]} changes - An array containing all changes to check. Must be called after they received a value (by ItemChange.applyChange)
- * @returns {ItemChange[]} - A list of processed changes, excluding the lower-valued ones inserted (if they don't stack)
+ * @param {pf1.models.components.Change[]} changes - An array containing all changes to check. Must be called after they received a value (by {@link Change.applyChange()})
+ * @returns {pf1.models.components.Change[]} - A list of processed changes, excluding the lower-valued ones inserted (if they don't stack)
  */
 export function getHighestChanges(changes) {
   const highest = Object.create(null);

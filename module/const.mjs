@@ -166,3 +166,19 @@ export const traitKeys = new Set(
     "creatureSubtypes",
   ])
 );
+
+/**
+ * Error states for when an item does not meet the requirements for an attack.
+ *
+ * @enum {number}
+ * @readonly
+ */
+export const ACTION_ERRORS = Object.freeze({
+  NO_ACTOR_PERM: 1,
+  DISABLED: 2,
+  INSUFFICIENT_QUANTITY: 3,
+  INSUFFICIENT_CHARGES: 4,
+  MISSING_AMMO: 5,
+  INSUFFICIENT_AMMO: 6,
+  DISALLOWED_ACTION_TYPE: 7,
+});

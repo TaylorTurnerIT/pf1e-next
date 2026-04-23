@@ -156,7 +156,7 @@ interface SourceInfo {
   /**
    * Parent change
    */
-  change: ItemChange;
+  change: Change;
 }
 
 interface ParsedResistanceEntry {

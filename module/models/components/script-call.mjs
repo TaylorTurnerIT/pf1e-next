@@ -1,5 +1,5 @@
 import { PreparedModel } from "@models/abstract/prepared-model.mjs";
-import { CompactingMixin } from "../models/mixins/compacting-mixin.mjs";
+import { CompactingMixin } from "../mixins/compacting-mixin.mjs";
 import { ReplaceableSourceMixin } from "@models/mixins/replaceable-source.mjs";
 
 /**
@@ -8,7 +8,7 @@ import { ReplaceableSourceMixin } from "@models/mixins/replaceable-source.mjs";
  * @hideconstructor
  * @extends foundry.abstract.DataModel<ScriptData>
  */
-export class ItemScriptCall extends CompactingMixin(ReplaceableSourceMixin(PreparedModel)) {
+export class ScriptCall extends CompactingMixin(ReplaceableSourceMixin(PreparedModel)) {
   /**
    * @category Document
    * @type {string}
@@ -143,7 +143,7 @@ export class ItemScriptCall extends CompactingMixin(ReplaceableSourceMixin(Prepa
    * @param {ScriptData | ScriptData[]} data - Data to initialize the script call(s) with.
    * @param {object} context - An object containing context information.
    * @param {pf1.documents.item.ItemPF} [context.parent] - The parent entity to create the script call within.
-   * @returns {Promise<ItemScriptCall[]>} - The resulting script calls, or an empty array if nothing was created.
+   * @returns {Promise<ScriptCall[]>} - The resulting script calls, or an empty array if nothing was created.
    */
   static async create(data, context) {
     const { parent } = context;
@@ -153,7 +153,7 @@ export class ItemScriptCall extends CompactingMixin(ReplaceableSourceMixin(Prepa
     if (!Array.isArray(data)) data = [data];
 
     // Prepare data
-    data = data.map((dataObj) => ItemScriptCall.cleanData(dataObj));
+    data = data.map((dataObj) => ScriptCall.cleanData(dataObj));
 
     // Ensure unique IDs
     for (const sc of data) {
@@ -244,7 +244,7 @@ export class ItemScriptCall extends CompactingMixin(ReplaceableSourceMixin(Prepa
     const item = this.parent;
     /** @type {ActorPF | undefined} */
     const actor = item.actor;
-    /** @type {pf1.components.Action | null} */
+    /** @type {pf1.models.components.Action | null} */
     const action = shared.action ?? null;
 
     /** @type {Scene} */

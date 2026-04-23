@@ -645,7 +645,7 @@ export function onUseContextMenu(event, target) {
  *
  * @param {pf1.documents.item.ItemPF} item - The item from which to find the action.
  * @param {string} actionIdent - The action identifier.
- * @returns {pf1.components.Action | undefined} - The action if found.
+ * @returns {pf1.models.components.Action | undefined} - The action if found.
  */
 function _actionHandlerFindAction(item, actionIdent) {
   const re = /^(?:tag:(?<actionTag>.*?)|id:(?<actionId>.*?))$/.exec(actionIdent);

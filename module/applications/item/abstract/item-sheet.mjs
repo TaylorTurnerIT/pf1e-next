@@ -1392,7 +1392,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     const [scope, id, subject] = target.dataset.for.split(".");
     if (scope !== "action") throw new Error(`Unsupported update scope: ${scope}`);
 
-    /** @type {pf1.components.Action} */
+    /** @type {pf1.models.components.Action} */
     const action = this.item.actions.get(id);
 
     const isInput = target instanceof HTMLInputElement;
@@ -1452,9 +1452,12 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       name = `${baseName} (${i++})`;
     }
 
-    const newScripts = await pf1.components.ItemScriptCall.create([{ name, category: category.id, type: "script" }], {
-      parent: this.item,
-    });
+    const newScripts = await pf1.models.components.ScriptCall.create(
+      [{ name, category: category.id, type: "script" }],
+      {
+        parent: this.item,
+      }
+    );
 
     if (newScripts) for (const script of newScripts) script.edit();
   }
@@ -1471,7 +1474,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     if (!this.isEditable) return;
 
     const scriptId = target.closest("[data-script-id]").dataset.scriptId;
-    /** @type {pf1.components.ItemScriptCall} */
+    /** @type {pf1.models.components.ScriptCall} */
     const script = this.item.scriptCalls.get(scriptId);
 
     if (!script) throw new Error(`Script Call "${scriptId}" not found!`);
@@ -1502,7 +1505,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
    */
   static _onEditScriptCall(event, target) {
     const scriptId = target.closest("[data-script-id]").dataset.scriptId;
-    /** @type {pf1.components.ItemScriptCall} */
+    /** @type {pf1.models.components.ScriptCall} */
     const script = this.item.scriptCalls.get(scriptId);
 
     if (!script) throw new Error(`Script Call "${scriptId}" not found!`);
@@ -1521,7 +1524,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
    */
   static _onHideScriptCall(event, target) {
     const scriptId = target.closest("[data-script-id]").dataset.scriptId;
-    /** @type {pf1.components.ItemScriptCall} */
+    /** @type {pf1.models.components.ScriptCall} */
     const script = this.item.scriptCalls.get(scriptId);
 
     if (!script) throw new Error(`Script Call "${scriptId}" not found!`);
@@ -1590,7 +1593,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     // Drag action
     const actionId = elem.dataset.actionId;
     if (actionId) {
-      /** @type {pf1.components.Action} */
+      /** @type {pf1.models.components.Action} */
       const action = this.item.actions.get(actionId);
       const obj = { type: pf1.const.dragTypes.action, uuid: action.uuid, actionId: action.id, data: action.toObject() };
       event.dataTransfer.setData("text/plain", JSON.stringify(obj));
@@ -1600,7 +1603,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     // Drag Change
     const changeId = elem.dataset.changeId;
     if (changeId) {
-      /** @type {pf1.components.ItemChange} */
+      /** @type {pf1.models.components.Change} */
       const ch = this.item.changes.get(changeId);
       const obj = { type: pf1.const.dragTypes.change, data: ch.toObject(), changeId, uuid: ch.uuid };
       event.dataTransfer.setData("text/plain", JSON.stringify(obj));
@@ -1719,7 +1722,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
           // Dropped onto self, ignore.
           if (targetActionId === actionId) return void console.debug(`Action [${uuid}] dropped onto itself; ignoring`);
 
-          /** @type {pf1.components.Action[]} */
+          /** @type {pf1.models.components.Action[]} */
           const siblings = item.actions.filter((a) => a.id !== srcDoc.id);
 
           const sortResults = foundry.utils.performIntegerSort(srcDoc, { target, siblings });
@@ -1735,7 +1738,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
         // Add to another item
         else {
           delete actionData._id;
-          return pf1.components.Action.create([actionData], { parent: this.item });
+          return pf1.models.components.Action.create([actionData], { parent: this.item });
         }
         break;
       }
@@ -1804,7 +1807,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
 
         const { category, priority } = result;
 
-        await pf1.components.ItemScriptCall.create(
+        await pf1.models.components.ScriptCall.create(
           [
             {
               type: "macro",
@@ -2431,7 +2434,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     const cdata = change.toObject();
     delete cdata._id;
 
-    return pf1.components.ItemChange.create(cdata, { parent: this.item });
+    return pf1.models.components.Change.create(cdata, { parent: this.item });
   }
 
   /**
@@ -2482,7 +2485,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   static async _onCreateChange(event, target) {
     event.preventDefault();
 
-    const [change] = await pf1.components.ItemChange.create([{ modifier: "untyped" }], { parent: this.item });
+    const [change] = await pf1.models.components.Change.create([{ modifier: "untyped" }], { parent: this.item });
 
     if (change) pf1.applications.ChangeEditor.wait({ change, document: this.item });
   }
@@ -2592,7 +2595,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   }
 
   /**
-   * Handle {@link pf1.components.ItemChange} drop events.
+   * Handle {@link pf1.models.components.Change} drop events.
    *
    * @internal
    * @param {DragEvent} event - The originating drop event
@@ -2602,7 +2605,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   async _onDropChange(event, data) {
     const item = this.item;
 
-    /** @type {pf1.components.ItemChange} */
+    /** @type {pf1.models.components.Change} */
     const change = await fromUuid(data.uuid);
     const chData = change.toObject();
 
@@ -2623,7 +2626,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     // Duplicate
     else {
       delete chData._id;
-      return pf1.components.ItemChange.create([chData], { parent: item });
+      return pf1.models.components.Change.create([chData], { parent: item });
     }
   }
 

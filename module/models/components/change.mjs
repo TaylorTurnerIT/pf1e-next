@@ -1,7 +1,7 @@
 import { getChangeFlat } from "@actor/utils/apply-changes.mjs";
 import { RollPF } from "@dice/roll.mjs";
 
-import { DocumentLikeModel } from "../models/abstract/document-like-model.mjs";
+import { DocumentLikeModel } from "../abstract/document-like-model.mjs";
 import { ReplaceableSourceMixin } from "@models/mixins/replaceable-source.mjs";
 import { CompactingMixin } from "@models/mixins/compacting-mixin.mjs";
 
@@ -14,7 +14,7 @@ import { FormulaField } from "@datafields/formula-field.mjs";
  * @hideconstructor
  * @extends foundry.abstract.DataModel<ChangeData>
  */
-export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeModel)) {
+export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeModel)) {
   category = this.category;
 
   /**
@@ -202,7 +202,7 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentL
    * @param {ChangeData | ChangeData[]} data - Data to initialize the change(s) with.
    * @param {object} context - An object containing context information.
    * @param {pf1.documents.item.ItemPF} [context.parent] - The parent entity to create the change within.
-   * @returns {Promise<ItemChange[]>} The resulting changes, or an empty array if nothing was created.
+   * @returns {Promise<Change[]>} The resulting changes, or an empty array if nothing was created.
    */
   static async create(data, { parent = null } = {}) {
     if (!Array.isArray(data)) data = [data];
@@ -245,7 +245,7 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentL
    */
   async update(changes, options = {}, context = {}) {
     const item = this.document;
-    if (!(item instanceof Item)) throw new Error("ItemChange has no parent to update.");
+    if (!(item instanceof Item)) throw new Error("Change has no parent to update.");
 
     this._preUpdate(changes);
 
@@ -339,7 +339,7 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentL
    * @hidden
    */
   get source() {
-    console.warn("ItemChange.source does not exist");
+    console.warn("Change.source does not exist");
     return null;
   }
 
@@ -393,7 +393,7 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentL
    * Safely apply this change to an actor, catching any errors.
    *
    * @internal
-   * @see {@link ItemChange#applyChange}
+   * @see {@link Change#applyChange}
    * @param {ActorPF} actor - The actor to apply the change's data to.
    * @param {string[]} [targets] - Property paths to target on the actor's data.
    * @param {object} [options] - Optional options to change the behavior of this function.
@@ -411,14 +411,14 @@ export class ItemChange extends ReplaceableSourceMixin(CompactingMixin(DocumentL
         const msgSourceReference = parent
           ? `from ${parent.name} [${parent.uuid}] to ${actor.name}`
           : `to ${actor.name} [${actor.uuid}]]`;
-        const errorMessage = `Failed to apply ItemChange ${this.id} ${msgSourceReference}`;
+        const errorMessage = `Failed to apply Change ${this.id} ${msgSourceReference}`;
         const errorData = {
           change: this,
           parent: parent,
           actor,
           targets,
         };
-        Hooks.onError("ItemChange#applyChange", error, {
+        Hooks.onError("Change#applyChange", error, {
           msg: errorMessage,
           log: "error",
           data: errorData,

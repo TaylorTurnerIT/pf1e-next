@@ -63,9 +63,9 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
     return this.document.item ?? this.document;
   }
 
-  /** @type {pf1.components.Action | void} */
+  /** @type {pf1.models.components.Action | void} */
   get action() {
-    if (this.document instanceof pf1.components.Action) return this.document;
+    if (this.document instanceof pf1.models.components.Action) return this.document;
   }
 
   /**
@@ -183,9 +183,9 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
    */
   get title() {
     return game.i18n.format(
-      `PF1.Application.MaterialSelector.Title${this.document instanceof pf1.components.Action ? "Override" : ""}`,
+      `PF1.Application.MaterialSelector.Title${this.document instanceof pf1.models.components.Action ? "Override" : ""}`,
       {
-        item: this.document instanceof pf1.components.Action ? this.document.item.name : this.document.name,
+        item: this.document instanceof pf1.models.components.Action ? this.document.item.name : this.document.name,
         action: this.document.name,
       }
     );
@@ -217,7 +217,7 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
    * @type {boolean}
    */
   get hasBase() {
-    return !(this.document instanceof pf1.components.Action);
+    return !(this.document instanceof pf1.models.components.Action);
   }
 
   /**
@@ -419,7 +419,7 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
     const updateData = {
       [this.path]: {
         normal,
-        addon: this.document instanceof pf1.components.Action ? addons : [...addons],
+        addon: this.document instanceof pf1.models.components.Action ? addons : [...addons],
       },
     };
 

@@ -132,7 +132,7 @@ export function getActionDefaultData() {
 }
 
 /**
- * Return the default data for an `ItemChange` component, akin to the template data used for documents like `Item` and `Actor`.
+ * Return the default data for an `Change` component, akin to the template data used for documents like `Item` and `Actor`.
  *
  * @returns {object} - Default change data
  */

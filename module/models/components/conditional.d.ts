@@ -1,0 +1,27 @@
+export {};
+
+declare module "./conditional.mjs" {
+  interface Conditional {
+    _id: string;
+    name?: string;
+    /**
+     * @defaultValue `false`
+     */
+    default: boolean;
+    modifiers: Collection<ItemConditionalModifier>;
+    /**
+     * @category Document
+     */
+    parent: ItemAction;
+  }
+
+  /**
+   * Raw Conditional data
+   */
+  type ConditionalData = Partial<{
+    _id: string;
+    name: string;
+    default: boolean;
+    modifiers: Array<ConditionalModifierData>;
+  }>;
+}

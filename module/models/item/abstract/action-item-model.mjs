@@ -30,7 +30,9 @@ export class ActionItemModel extends BaseItemModel {
         }),
         { ...optional }
       ),
-      actions: new fields.TypedObjectField(new fields.EmbeddedDataField(pf1.components.Action), { required: false }),
+      actions: new fields.TypedObjectField(new fields.EmbeddedDataField(pf1.models.components.Action), {
+        required: false,
+      }),
     };
 
     return schema;
@@ -94,7 +96,7 @@ export class ActionItemModel extends BaseItemModel {
         delete source.actions;
       } else {
         for (const act of Object.values(source.actions)) {
-          pf1.components.Action.pruneData(act);
+          pf1.models.components.Action.pruneData(act);
         }
       }
     }

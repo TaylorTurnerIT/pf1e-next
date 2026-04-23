@@ -326,7 +326,7 @@ export function addListeners(cm, html) {
  * Parses activation for later use in the chat message.
  *
  * @internal
- * @param {import("@component/action.d.ts").Activation} activation - Activation object.
+ * @param {import("@root/models/components/action").Activation} activation - Activation object.
  * @returns {string} Activation type string.
  */
 export function parseActivationLabel(activation) {

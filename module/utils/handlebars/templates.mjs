@@ -110,7 +110,7 @@ export async function preload() {
 
   preloadApp(pf1.canvas.TokenHUDPF, templates);
 
-  templates.push(...pf1.actionUse.ActionUse.TEMPLATES);
+  templates.push(...pf1.components.ActionUse.TEMPLATES);
 
   return foundry.applications.handlebars.loadTemplates([...new Set(templates)]);
 }

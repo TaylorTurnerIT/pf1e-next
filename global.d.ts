@@ -20,8 +20,8 @@ declare global {
   export import CombatantPF = pf1.documents.CombatantPF;
 
   // Component classes
-  export import ItemChange = pf1.components.ItemChange;
-  export import Action = pf1.components.Action;
+  export import Change = pf1.models.components.Change;
+  export import Action = pf1.models.components.Action;
 
   // Canvas classes
   export import TokenPF = pf1.canvas.TokenPF;

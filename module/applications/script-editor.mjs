@@ -13,7 +13,7 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     return this.#resolvers.promise;
   }
 
-  /** @type {pf1.components.ItemScriptCall} */
+  /** @type {pf1.models.components.ScriptCall} */
   get scriptCall() {
     return this.options.scriptCall;
   }

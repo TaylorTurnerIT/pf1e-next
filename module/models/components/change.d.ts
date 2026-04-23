@@ -1,7 +1,7 @@
 export {};
 
 declare module "./change.mjs" {
-  interface ItemChange {
+  interface Change {
     _id: string;
     formula: string;
     /**
@@ -75,7 +75,7 @@ declare module "./change.mjs" {
   }> &
     Partial<
       Pick<
-        ItemChange,
+        Change,
         "formula" | "operator" | "target" | "type" | "priority" | "value" | "flavor" | "continuous" | "builtIn"
       >
     >;

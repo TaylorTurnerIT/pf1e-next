@@ -226,7 +226,7 @@ export class ActionItemSheetPF extends ItemSheetPF {
       name: this._getUniqueActionName(baseName),
     };
 
-    const newActions = await pf1.components.Action.create(newActionData, { parent: this.item });
+    const newActions = await pf1.models.components.Action.create(newActionData, { parent: this.item });
     for (const action of newActions) action.sheet.render(true);
   }
 
@@ -262,7 +262,7 @@ export class ActionItemSheetPF extends ItemSheetPF {
     action.name = this._getUniqueActionName(action.name);
     delete action._id;
 
-    const [change] = await pf1.components.Action.create(action, { parent: this.item });
+    const [change] = await pf1.models.components.Action.create(action, { parent: this.item });
 
     change.sheet.render(true);
   }

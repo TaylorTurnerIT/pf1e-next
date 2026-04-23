@@ -33,7 +33,7 @@ export function convertDistance(value, type) {
  *
  * @group Handlebars
  * @internal
- * @param {pf1.components.Action} action
+ * @param {pf1.models.components.Action} action
  * @param {object} rollData
  * @returns {string}
  */

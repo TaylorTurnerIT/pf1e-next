@@ -61,7 +61,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
         },
         { required: false }
       ),
-      scriptCalls: new fields.TypedObjectField(new fields.EmbeddedDataField(pf1.components.ItemScriptCall), {
+      scriptCalls: new fields.TypedObjectField(new fields.EmbeddedDataField(pf1.models.components.ScriptCall), {
         required: false,
       }),
 
@@ -421,7 +421,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     }
 
     // @since PF vNEXT
-    // Convert ItemChange[] into Record<string,ItemChange>
+    // Convert Change[] into Record<string,Change>
     if (Array.isArray(source.changes)) {
       const changes = {};
       for (const ch of source.changes) {
@@ -456,14 +456,14 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
         delete source.changes;
       } else {
         for (const ch of Object.values(source.changes)) {
-          pf1.components.ItemChange.pruneData(ch);
+          pf1.models.components.Change.pruneData(ch);
         }
       }
     }
 
     // Context notes
     if (foundry.utils.isEmpty(source.contextNotes)) delete source.contextNotes;
-    //else data.contextNotes.forEach((cn) => pf1.components.ContextNote.pruneData(cn));
+    //else data.contextNotes.forEach((cn) => pf1.models.components.ContextNote.pruneData(cn));
 
     // Script calls
     if (source.scriptCalls) {
@@ -471,7 +471,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
         delete source.scriptCalls;
       } else {
         for (const sc of Object.values(source.scriptCalls)) {
-          pf1.components.ItemScriptCall.pruneData(sc);
+          pf1.models.components.ScriptCall.pruneData(sc);
         }
       }
     }

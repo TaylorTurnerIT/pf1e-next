@@ -27,7 +27,6 @@ import * as PF1CONST from "@root/const.mjs";
 import * as applications from "@root/applications/_module.mjs";
 import * as documents from "@root/documents/_module.mjs";
 import * as models from "@models/_module.mjs";
-import * as actionUse from "@actionUse/_module.mjs";
 import * as chat from "@root/chat/_module.mjs";
 import * as _canvas from "@root/canvas/_module.mjs";
 import * as dice from "@dice/_module.mjs";
@@ -46,7 +45,6 @@ import { settings, registerSystemSettings } from "@root/settings.mjs";
 // ESM exports, to be kept in sync with globalThis.pf1
 export {
   settings,
-  actionUse,
   applications,
   _canvas as canvas,
   components,
@@ -65,7 +63,6 @@ export {
 
 globalThis.pf1 = moduleToObject({
   settings,
-  actionUse,
   applications,
   canvas: _canvas,
   components,
@@ -334,6 +331,49 @@ function markDeprecations() {
       },
       enumerable: false,
     },
+    actionUse: {
+      get() {
+        foundry.utils.logCompatibilityWarning("pf1.actionUse is deprecated", {
+          since: "PF1 vNEXT",
+          until: "PF1 vNEXT+1",
+          once: true,
+        });
+
+        return {
+          get ActionUse() {
+            foundry.utils.logCompatibilityWarning(
+              "pf1.actionUse.ActionUse is deprecated in favor of pf1.models.components.ActionUse",
+              {
+                since: "PF1 vNEXT",
+                until: "PF1 vNEXT+1",
+              }
+            );
+            return pf1.models.components.ActionUse;
+          },
+          get ChatAttack() {
+            foundry.utils.logCompatibilityWarning(
+              "pf1.actionUse.ChatAttack is deprecated in favor of pf1.components.ChatAttack",
+              {
+                since: "PF1 vNEXT",
+                until: "PF1 vNEXT+1",
+              }
+            );
+            return pf1.components.ChatAttack;
+          },
+          get ERR_REQUIREMENT() {
+            foundry.utils.logCompatibilityWarning(
+              "pf1.actionUse.ERR_REQUIREMENT is deprecated in favor of pf1.const.ACTION_ERRORS",
+              {
+                since: "PF1 vNEXT",
+                until: "PF1 vNEXT+1",
+              }
+            );
+
+            return pf1.const.ACTION_ERRORS;
+          },
+        };
+      },
+    },
   });
 
   Object.defineProperties(pf1.applications.component, {
@@ -355,13 +395,73 @@ function markDeprecations() {
     ItemAction: {
       get() {
         foundry.utils.logCompatibilityWarning(
-          "pf1.components.ItemAction is deprecated in favor of pf1.components.Action",
+          "pf1.components.ItemAction is deprecated in favor of pf1.models.components.Action",
           {
             since: "PF1 vNEXT",
             until: "PF1 vNEXT+1",
           }
         );
-        return pf1.components.Action;
+        return pf1.models.components.Action;
+      },
+    },
+    ItemChange: {
+      get() {
+        foundry.utils.logCompatibilityWarning(
+          "pf1.models.components.Change is deprecated in favor of pf1.models.components.Change",
+          {
+            since: "PF1 vNEXT",
+            until: "PF1 vNEXT+1",
+          }
+        );
+        return pf1.models.components.Change;
+      },
+    },
+    ItemConditional: {
+      get() {
+        foundry.utils.logCompatibilityWarning(
+          "pf1.models.components.Conditional is deprecated in favor of pf1.models.components.Conditional",
+          {
+            since: "PF1 vNEXT",
+            until: "PF1 vNEXT+1",
+          }
+        );
+        return pf1.models.components.Conditional;
+      },
+    },
+    ItemConditionalModifier: {
+      get() {
+        foundry.utils.logCompatibilityWarning(
+          "pf1.models.components.ConditionalModifier is deprecated in favor of pf1.models.components.ConditionalModifier",
+          {
+            since: "PF1 vNEXT",
+            until: "PF1 vNEXT+1",
+          }
+        );
+        return pf1.models.components.ConditionalModifier;
+      },
+    },
+    ItemScriptCall: {
+      get() {
+        foundry.utils.logCompatibilityWarning(
+          "pf1.models.components.ScriptCall is deprecated in favor of pf1.models.components.ScriptCall",
+          {
+            since: "PF1 vNEXT",
+            until: "PF1 vNEXT+1",
+          }
+        );
+        return pf1.models.components.ScriptCall;
+      },
+    },
+    ContextNote: {
+      get() {
+        foundry.utils.logCompatibilityWarning(
+          "pf1.models.components.ContextNote is deprecated in favor of pf1.models.components.ContextNote",
+          {
+            since: "PF1 vNEXT",
+            until: "PF1 vNEXT+1",
+          }
+        );
+        return pf1.models.components.ContextNote;
       },
     },
   });

@@ -1,5 +1,5 @@
 import { RollPF } from "@dice/roll.mjs";
-import { ActionUse } from "@actionUse/action-use.mjs";
+import { ActionUse } from "@components/action-use.mjs";
 
 /**
  * Item document extension
@@ -863,7 +863,7 @@ export class ItemPF extends foundry.documents.Item {
     shared.useMeasureTemplate = action.hasTemplate && game.settings.get("pf1", "placeMeasureTemplateOnQuickRolls");
     shared.useTargets = action.hasTargets;
 
-    return new pf1.actionUse.ActionUse(shared).process({ skipDialog });
+    return new pf1.models.components.ActionUse(shared).process({ skipDialog });
   }
 
   /**
@@ -1130,14 +1130,14 @@ export class ItemPF extends foundry.documents.Item {
 
     // Update changes
     if ("changes" in this.system.schema.fields) {
-      this.changes = this._refreshCollection(this.changes, this.system.changes, pf1.components.ItemChange);
+      this.changes = this._refreshCollection(this.changes, this.system.changes, pf1.models.components.Change);
     }
 
     if ("scriptCalls" in this.system.schema.fields) {
       this.scriptCalls = this._refreshCollection(
         this.scriptCalls,
         this.system.scriptCalls,
-        pf1.components.ItemScriptCall
+        pf1.models.components.ScriptCall
       );
     }
 
@@ -1213,8 +1213,8 @@ export class ItemPF extends foundry.documents.Item {
     this.system._finalizeData?.();
 
     if ("actions" in this.system.schema.fields) {
-      /** @type {foundry.utils.Collection<string, pf1.components.Action>} */
-      this.actions = this._refreshCollection(this.actions, this.system.actions, pf1.components.Action);
+      /** @type {foundry.utils.Collection<string, pf1.models.components.Action>} */
+      this.actions = this._refreshCollection(this.actions, this.system.actions, pf1.models.components.Action);
     }
     this.system._finalizeData();
   }
@@ -1589,7 +1589,7 @@ export class ItemPF extends foundry.documents.Item {
     return this.system.alignments ?? null;
   }
 
-  /** @type {pf1.components.Action|undefined} */
+  /** @type {pf1.models.components.Action|undefined} */
   get defaultAction() {
     const actions = [...this.actions].sort((a, b) => a.sort - b.sort);
     return actions[0];
@@ -1772,7 +1772,7 @@ export class ItemPF extends foundry.documents.Item {
   /**
    * An array containing all action types from this item's actions.
    *
-   * @see {@link config.itemActionTypes}
+   * @see {@link pf1.config.itemActionTypes}
    * @type {string[]}
    */
   get actionTypes() {
@@ -1817,13 +1817,13 @@ export class ItemPF extends foundry.documents.Item {
       },
     });
 
-    /** @type {foundry.utils.Collection<string, pf1.components.Action>} */
+    /** @type {foundry.utils.Collection<string, pf1.models.components.Action>} */
     this.actions = new Collection();
 
-    /** @type {foundry.utils.Collection<pf1.components.ItemScriptCall>} */
+    /** @type {foundry.utils.Collection<pf1.models.components.ScriptCall>} */
     this.scriptCalls = new Collection();
 
-    /** @type {foundry.utils.Collection<pf1.components.ItemChange>} */
+    /** @type {foundry.utils.Collection<pf1.models.components.Change>} */
     this.changes = new Collection();
   }
 
@@ -1837,11 +1837,11 @@ export class ItemPF extends foundry.documents.Item {
    */
   getEmbeddedDocument(embeddedName, id, options) {
     switch (embeddedName) {
-      case pf1.components.Action.metadata.name:
+      case pf1.models.components.Action.metadata.name:
         return this.actions?.get(id);
-      case pf1.components.ItemChange.metadata.name:
+      case pf1.models.components.Change.metadata.name:
         return this.changes?.get(id);
-      case pf1.components.ItemScriptCall.metadata.name:
+      case pf1.models.components.ScriptCall.metadata.name:
         return this.scriptCalls?.get(id);
     }
 
@@ -1969,7 +1969,7 @@ export class ItemPF extends foundry.documents.Item {
    *
    * @remarks - Always returns empty array if no actor is present.
    * @param {"mattack"|"rattack"|"nattack"|"tattack"|"wdamage"|"sdamage"|"rwdamage"|"twdamage"|"mwdamage"|"ndamage"|"rdamage"|"tdamage"|"mdamage"} context - The given context.
-   * @returns {ItemChange[]} - The matching changes.
+   * @returns {pf1.models.components.Change[]} - The matching changes.
    */
   getContextChanges(context = ["attack"]) {
     if (!this.actor) return [];
@@ -2289,7 +2289,7 @@ export class ItemPF extends foundry.documents.Item {
     const categoryInfo = pf1.registry.scriptCalls.get(category);
     if (!categoryInfo) throw new Error(`Invalid script call category attempted execution: "${category}"`);
 
-    /** @type {pf1.components.ItemScriptCall[]} */
+    /** @type {pf1.models.components.ScriptCall[]} */
     const scripts = (this.scriptCalls?.filter((o) => o.category === category) ?? []).sort(
       (a, b) => b.priority - a.priority
     );
@@ -3208,7 +3208,7 @@ export class ItemPF extends foundry.documents.Item {
   getAttackSources(actionId, { rollData } = {}) {
     actionId ??= this.defaultAction?.id;
 
-    /** @type {pf1.components.Action} */
+    /** @type {pf1.models.components.Action} */
     const action = this.actions.get(actionId);
     if (!action) return;
 
@@ -3345,7 +3345,7 @@ export class ItemPF extends foundry.documents.Item {
    *
    * @deprecated
    * @category Deprecated
-   * @returns {ItemChange[]|undefined} All relevant changes, or undefined if action was not found.
+   * @returns {pf1.models.components.Change[] | undefined} All relevant changes, or undefined if action was not found.
    */
   get allDamageSources() {
     return this.getAllDamageSources(this.defaultAction.id);

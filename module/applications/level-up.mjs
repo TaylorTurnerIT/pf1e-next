@@ -1379,7 +1379,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
         }
         // Add new change
         else {
-          const change = new pf1.components.ItemChange({
+          const change = new pf1.models.components.Change({
             target,
             formula: `${value}`,
             type: "untypedPerm",
@@ -1404,7 +1404,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
         let id = foundry.utils.randomID();
         while (id in changes) id = foundry.utils.randomID();
 
-        changes[id] = new pf1.components.ItemChange({
+        changes[id] = new pf1.models.components.Change({
           target,
           formula: `${formula}`,
           type: "untypedPerm",

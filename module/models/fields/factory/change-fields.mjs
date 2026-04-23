@@ -3,11 +3,11 @@ export function changes() {
 
   return {
     // Changes tab
-    changes: new fields.TypedObjectField(new fields.EmbeddedDataField(pf1.components.ItemChange), {
+    changes: new fields.TypedObjectField(new fields.EmbeddedDataField(pf1.models.components.Change), {
       required: false,
     }),
     changeFlags: new fields.SetField(new fields.StringField({ blank: false, required: true }), { required: false }),
-    contextNotes: new fields.TypedObjectField(new fields.EmbeddedDataField(pf1.components.ContextNote), {
+    contextNotes: new fields.TypedObjectField(new fields.EmbeddedDataField(pf1.models.components.ContextNote), {
       required: false,
     }),
 

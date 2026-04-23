@@ -1,4 +1,4 @@
-import { AttackInstance } from "@actionUse/action-use.mjs";
+import { AttackInstance } from "@components/action-use.mjs";
 import { RollPF } from "@dice/roll.mjs";
 import { NoAutocomplete } from "@app/mixins/no-autocomplete.mjs";
 
@@ -58,7 +58,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   /**
    * @override
    * @param {object} options - Application options
-   * @param {pf1.actionUse.ActionUse} options.actionUse - Action Use instance
+   * @param {pf1.models.components.ActionUse} options.actionUse - Action Use instance
    * @param {object} _oldOptions - @deprecated
    */
   constructor(options, _oldOptions) {
@@ -103,12 +103,12 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     return this.actionUse.shared;
   }
 
-  /** @type {pf1.actionUse.ActionUse} */
+  /** @type {pf1.models.components.ActionUse} */
   get actionUse() {
     return this.options.actionUse;
   }
 
-  /** @type {pf1.components.Action} */
+  /** @type {pf1.models.components.Action} */
   get action() {
     return this.actionUse.action;
   }
@@ -1061,7 +1061,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
    *
    * This simply initializes the application with provided options, renders it and returns `app.promise`
    *
-   * @param {pf1.actionUse.ActionUse} actionUse - Action Use instance
+   * @param {pf1.models.components.ActionUse} actionUse - Action Use instance
    * @param {object} [options] - Application options
    * @returns {Promise<object|void>} - Resolved configuration, or void if cancelled.
    */

@@ -258,7 +258,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       ),
       effect: new fields.StringField({ ...optional }),
       area: new fields.StringField({ ...optionalString }),
-      conditionals: new fields.ArrayField(new fields.EmbeddedDataField(pf1.components.ItemConditional), {
+      conditionals: new fields.ArrayField(new fields.EmbeddedDataField(pf1.models.components.Conditional), {
         ...optional,
       }),
       enh: new fields.SchemaField(
@@ -457,12 +457,12 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    * @param {string} embeddedName
    * @param {string} id
    * @param {object} options
-   * @returns {pf1.components.ItemConditional|undefined}
+   * @returns {pf1.models.components.Conditional|undefined}
    */
   getEmbeddedDocument(embeddedName, id, options = {}) {
     let result;
     switch (embeddedName) {
-      case pf1.components.ItemConditional.metadata.name:
+      case pf1.models.components.Conditional.metadata.name:
         result = this.conditionals?.get(id);
         break;
     }
@@ -1241,7 +1241,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
   /**
    * An array of changes affecting this action's damage
    *
-   * @type {ItemChange[]}
+   * @type {pf1.models.components.Change[]}
    */
   get damageSources() {
     // Build damage context
@@ -1258,7 +1258,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
   /**
    * All relevant Changes to the action's damage.
    *
-   * @type {ItemChange[]}
+   * @type {pf1.models.components.Change[]}
    */
   get allDamageSources() {
     const conds = this.conditionals
@@ -1386,12 +1386,12 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
 
     const excess = new Set(conditionals.keys());
     for (const condData of source) {
-      /** @type {pf1.components.ItemConditional} */
+      /** @type {pf1.models.components.Conditional} */
       let conditional = conditionals.get(condData._id);
       if (conditional) {
         conditional.replaceSource(condData);
       } else {
-        conditional = new pf1.components.ItemConditional(condData, { parent: this, strict: false });
+        conditional = new pf1.models.components.Conditional(condData, { parent: this, strict: false });
         conditionals.set(conditional.id, conditional);
       }
 
@@ -1406,7 +1406,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     excess.clear();
 
     // Replace conditionals with collection
-    /** @type {Collection<pf1.components.ItemConditional>} */
+    /** @type {Collection<pf1.models.components.Conditional>} */
     this.conditionals = conditionals;
   }
 
@@ -1748,7 +1748,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    * @param {Array<string>} [options.extraParts] - Additional attack parts
    * @param {string} [options.bonus] - Additional attack bonus
    * @param {boolean} [options.primary=true] - Treat as primary natural attack
-   * @param {pf1.components.ItemChange[]} [options.extraChanges] - Additional changes
+   * @param {pf1.models.components.Change[]} [options.extraChanges] - Additional changes
    * @param {SharedActionData} [options.shared] - Shared action data.
    * @returns {Promise<D20RollPF>}
    */
@@ -1790,7 +1790,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     // Add masterwork bonus to changes (if applicable)
     if (["mwak", "rwak", "twak", "mcman", "rcman"].includes(this.actionType) && this.item.system.masterwork) {
       changes.push(
-        new pf1.components.ItemChange({
+        new pf1.models.components.Change({
           formula: "1",
           operator: "add",
           target: "attack",
@@ -1810,7 +1810,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       shared.baseline?.enhancement + shared.conditionalPartsCommon.enhancement?.reduce((a, b) => a + b, 0);
     if (enh > 0) {
       changes.push(
-        new pf1.components.ItemChange({
+        new pf1.models.components.Change({
           formula: `${enh}`,
           operator: "add",
           target: "attack",
@@ -1991,7 +1991,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     /**
      * Initialize changes to empty array so mods can still add changes for healing "attacks" via the pre-roll hook below
      *
-     * @type {ItemChange[]}
+     * @type {pf1.models.components.Change[]}
      */
     let changes = [];
     if (!this.isHealing) {
@@ -2007,7 +2007,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
         shared.baseline?.enhancement + shared.conditionalPartsCommon.enhancement?.reduce((a, b) => a + b, 0);
       if (enh > 0) {
         changes.push(
-          new pf1.components.ItemChange({
+          new pf1.models.components.Change({
             formula: `${enh}`,
             operator: "add",
             target: "damage",
@@ -2752,7 +2752,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
 
     if (source.conditionals?.length) {
       for (const cond of source.conditionals) {
-        pf1.components.ItemConditional.pruneData(cond);
+        pf1.models.components.Conditional.pruneData(cond);
       }
     } else {
       delete source.conditionals;

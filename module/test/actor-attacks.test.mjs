@@ -207,7 +207,7 @@ export const registerActorItemAttackTests = () => {
                 subType: "natural",
                 primaryAttack: true,
                 actions: [
-                  new pf1.components.Action({
+                  new pf1.models.components.Action({
                     name: "Bite",
                     actionType: "mwak",
                     damage: {
@@ -314,7 +314,7 @@ export const registerActorItemAttackTests = () => {
 
         it("should not be able to attack without arrows", async () => {
           const usage = await items.longbow.use({ skipDialog: true });
-          expect(usage.code).to.equal(pf1.actionUse.ERR_REQUIREMENT.INSUFFICIENT_AMMO, "out of ammo error");
+          expect(usage.code).to.equal(pf1.components.ERR_REQUIREMENT.INSUFFICIENT_AMMO, "out of ammo error");
           expect(errorNotifications.pop()).to.be.equal(game.i18n.localize("PF1.AmmoUsage.Depleted"));
         });
 

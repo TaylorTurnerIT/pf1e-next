@@ -43,7 +43,7 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
     },
   };
 
-  /** @type {ItemChange} */
+  /** @type {pf1.models.components.Change} */
   get change() {
     return this.options.change;
   }
@@ -376,7 +376,7 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
 
   /**
    * @param {object} options - Application options
-   * @param {ItemChange} options.change - Change to modify
+   * @param {pf1.models.components.Change} options.change - Change to modify
    * @param {object} oldOptions - Deprecated application options
    * @returns {Promise<void>} - Promise that resolves when the app is closed.
    */

@@ -199,9 +199,9 @@ declare module "./item-pf.mjs" {
     effects: foundry.utils.Collection<string, pf1.documents.ActiveEffectPF>;
 
     type: ItemTypes;
-    actions: foundry.utils.Collection<string, pf1.components.Action>;
-    changes: foundry.utils.Collection<string, pf1.components.ItemChange>;
-    scriptCalls: foundry.utils.Collection<string, pf1.components.ItemScriptCall>;
+    actions: foundry.utils.Collection<string, pf1.models.components.Action>;
+    changes: foundry.utils.Collection<string, pf1.models.components.Change>;
+    scriptCalls: foundry.utils.Collection<string, pf1.models.components.ScriptCall>;
     links: {
       charges: ItemPF | null;
     };

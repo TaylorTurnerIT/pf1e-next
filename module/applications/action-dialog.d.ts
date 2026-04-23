@@ -1,4 +1,4 @@
-import { AttackAmmo } from "../action-use/action-use.mjs";
+import { AttackAmmo } from "../components/action-use.mjs";
 
 export {};
 

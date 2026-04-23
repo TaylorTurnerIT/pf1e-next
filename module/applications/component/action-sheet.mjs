@@ -20,7 +20,7 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
     return this.#controllers.content?.signal;
   }
 
-  /** @type {pf1.components.Action} */
+  /** @type {pf1.models.components.Action} */
   get action() {
     return this.document;
   }
@@ -617,7 +617,7 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
         // Renew conditional ID
         delete conditional._id;
 
-        await pf1.components.ItemConditional.create(conditional, { parent: this.action });
+        await pf1.models.components.Conditional.create(conditional, { parent: this.action });
       }
     }
   }
@@ -720,7 +720,7 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
   static async _onCreateConditional(event, target) {
     event.preventDefault();
 
-    return pf1.components.ItemConditional.create([{}], { parent: this.action });
+    return pf1.models.components.Conditional.create([{}], { parent: this.action });
   }
 
   /**
@@ -773,10 +773,10 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
     event.preventDefault();
 
     const conditionalId = target.closest("[data-conditional]").dataset.conditional;
-    /** @type {pf1.components.ItemConditional} */
+    /** @type {pf1.models.components.Conditional} */
     const conditional = this.action.conditionals.get(conditionalId);
 
-    return pf1.components.ItemConditionalModifier.create([{}], { parent: conditional });
+    return pf1.models.components.ConditionalModifier.create([{}], { parent: conditional });
   }
 
   /**
@@ -908,10 +908,10 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
     if (modfifierEl) {
       const { conditional: conditionalId, modifier: modifierId } = modfifierEl.dataset;
 
-      /** @type {ItemConditional} */
+      /** @type {pf1.models.components.Conditional} */
       const conditional = this.action.conditionals.get(conditionalId);
 
-      /** @type {ItemConditionalModifier} */
+      /** @type {pf1.models.components.ConditionalModifier} */
       const modifier = conditional?.modifiers.get(modifierId);
       if (!modifier) return void console.warn("Conditional modifier not found!");
 

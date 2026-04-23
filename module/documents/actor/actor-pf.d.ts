@@ -128,7 +128,7 @@ declare module "./actor-pf.mjs" {
     /**
      * All changes from carried items and virtual ones.
      */
-    changes: foundry.utils.Collection<string, ItemChange>;
+    changes: foundry.utils.Collection<string, Change>;
 
     /**
      * Source info
@@ -145,7 +145,7 @@ declare module "./actor-pf.mjs" {
     changeFlags: Set<ChangeFlag>;
 
     /**
-     * Overrides applied by {@link pf1.components.ItemChange changes}
+     * Overrides applied by {@link pf1.models.components.Change changes}
      */
     changeOverrides: Record<string, Record<"add" | "set", Record<ModifierType, { value: number | null }>>>;
 

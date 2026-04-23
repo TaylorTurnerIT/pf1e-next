@@ -211,7 +211,7 @@ export class HauntModel extends BaseActorModel {
   _prepareChanges(changes) {
     // BAB
     changes.push(
-      new pf1.components.ItemChange({
+      new pf1.models.components.Change({
         _id: "_bab", // HACK: Force ID to be special
         formula: "@attributes.bab.total",
         operator: "add",

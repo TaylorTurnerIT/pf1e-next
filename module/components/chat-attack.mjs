@@ -6,7 +6,7 @@ export class ChatAttack {
   /** @type {Action} */
   action;
 
-  /** @type {pf1.actionUse.ActionUse} */
+  /** @type {pf1.models.components.ActionUse} */
   actionUse;
 
   /** @type {SharedActionData} */
@@ -49,7 +49,7 @@ export class ChatAttack {
    * @param {string} options.label
    * @param {object} options.rollData
    * @param {Token[]} options.targets
-   * @param {pf1.actionUse.ActionUse} options.actionUse
+   * @param {pf1.models.components.ActionUse} options.actionUse
    * @param options.shared
    */
   constructor(action, { label = "", rollData = {}, targets = null, actionUse = null } = {}) {
@@ -162,7 +162,7 @@ export class ChatAttack {
    * @param {string} [options.bonus]
    * @param {string[]} [options.extraParts]
    * @param {boolean} [options.critical]
-   * @param {import("@actionUse/action-use").ConditionalParts} [options.conditionalParts]
+   * @param {import("@root/components/action-use").ConditionalParts} [options.conditionalParts]
    */
   async addAttack({ noAttack = false, bonus = null, extraParts = [], critical = false, conditionalParts = {} } = {}) {
     if (!this.action.item) return;

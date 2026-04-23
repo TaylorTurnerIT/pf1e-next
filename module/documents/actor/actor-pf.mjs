@@ -362,7 +362,7 @@ export class ActorPF extends foundry.documents.Actor {
    * @category Internal
    */
   _prepareChanges() {
-    /** @type {ItemChange[]} */
+    /** @type {pf1.models.components.Change[]} */
     const changes = [];
 
     // From Actor model
@@ -383,7 +383,7 @@ export class ActorPF extends foundry.documents.Actor {
 
       // Add changes
       for (const change of mechanics.changes) {
-        changes.push(new pf1.components.ItemChange({ ...change, flavor: condition.name }));
+        changes.push(new pf1.models.components.Change({ ...change, flavor: condition.name }));
       }
 
       // Set flags
@@ -2997,7 +2997,7 @@ export class ActorPF extends foundry.documents.Actor {
       }
 
       // Soft add change for attacks
-      const ch = new pf1.components.ItemChange({
+      const ch = new pf1.models.components.Change({
         _id: "woundThreshold",
         formula: `-${penalty}`,
         flavor: pf1.config.woundThresholdConditions[wt.level],
@@ -3266,7 +3266,7 @@ export class ActorPF extends foundry.documents.Actor {
     // Any maneuver
     if (maneuver === true) {
       const parsedCombatManeuvers = pf1.registry.actions.maneuver.map((combatManeuver) => {
-        return new pf1.components.Action({
+        return new pf1.models.components.Action({
           ...foundry.utils.deepClone(atkData),
           name: combatManeuver.name,
           img: combatManeuver.img,
@@ -3278,7 +3278,7 @@ export class ActorPF extends foundry.documents.Actor {
       parsedCombatManeuvers.sort((a, b) => collator.compare(a.name, b.name));
 
       actions = [
-        new pf1.components.Action({
+        new pf1.models.components.Action({
           ...foundry.utils.deepClone(atkData),
           name: game.i18n.localize("PF1.Undefined"),
         }),
@@ -3290,7 +3290,7 @@ export class ActorPF extends foundry.documents.Actor {
       const maneuverEntry = pf1.registry.actions.maneuver.get(maneuver);
 
       actions = [
-        new pf1.components.Action({
+        new pf1.models.components.Action({
           ...foundry.utils.deepClone(atkData),
           name: maneuverEntry.name,
           img: maneuverEntry.img,
@@ -3301,7 +3301,7 @@ export class ActorPF extends foundry.documents.Actor {
     }
     // Regular attack
     else {
-      actions = [new pf1.components.Action(foundry.utils.deepClone(atkData))];
+      actions = [new pf1.models.components.Action(foundry.utils.deepClone(atkData))];
     }
 
     // Generate temporary item

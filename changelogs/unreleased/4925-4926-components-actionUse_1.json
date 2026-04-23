@@ -1,0 +1,5 @@
+{
+  "issue": "4926",
+  "type": "API",
+  "message": "⚠️ `pf1.actionUse` namespace is deprecated in favor of `pf1.components`"
+}

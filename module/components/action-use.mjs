@@ -1,22 +1,6 @@
 import { ChatAttack } from "./chat-attack.mjs";
 import { RollPF } from "@dice/roll.mjs";
 
-/**
- * Error states for when an item does not meet the requirements for an attack.
- *
- * @enum {number}
- * @readonly
- */
-export const ERR_REQUIREMENT = Object.freeze({
-  NO_ACTOR_PERM: 1,
-  DISABLED: 2,
-  INSUFFICIENT_QUANTITY: 3,
-  INSUFFICIENT_CHARGES: 4,
-  MISSING_AMMO: 5,
-  INSUFFICIENT_AMMO: 6,
-  DISALLOWED_ACTION_TYPE: 7,
-});
-
 const formatTextNotes = (notes) => notes?.map((text) => ({ text })) ?? [];
 
 export class ActionUse {
@@ -216,24 +200,24 @@ export class ActionUse {
   }
 
   /**
-   * @returns {Promise<number>} - 0 when successful, otherwise one of the ERR_REQUIREMENT constants.
+   * @returns {Promise<number>} - 0 when successful, otherwise one of the {@link pf1.const.ACTION_ERRORS} constants.
    */
   checkRequirements() {
     const actor = this.actor;
 
     if (actor && !actor.isOwner) {
       ui.notifications.warn("PF1.Error.NoActorPermissionAlt", { format: { name: actor.name } });
-      return ERR_REQUIREMENT.NO_ACTOR_PERM;
+      return pf1.const.ACTION_ERRORS.NO_ACTOR_PERM;
     }
 
     if (this.action.isCombatManeuver && actor.system.config?.noManeuvers) {
       ui.notifications.warn("PF1.Error.DisallowedActionType", { format: { name: actor.name } });
-      return ERR_REQUIREMENT.DISALLOWED_ACTION_TYPE;
+      return pf1.const.ACTION_ERRORS.DISALLOWED_ACTION_TYPE;
     }
 
     if (this.item.type === "feat" && this.item.system.disabled) {
       ui.notifications.warn("PF1.Error.FeatDisabled", { localize: true });
-      return ERR_REQUIREMENT.DISABLED;
+      return pf1.const.ACTION_ERRORS.DISABLED;
     }
 
     // Cost override set to 0 or to increase charges/quantity
@@ -245,7 +229,7 @@ export class ActionUse {
       const itemQuantity = this.item.system.quantity || 0;
       if (itemQuantity <= 0) {
         ui.notifications.warn("PF1.Error.NoQuantity", { localize: true });
-        return ERR_REQUIREMENT.INSUFFICIENT_QUANTITY;
+        return pf1.const.ACTION_ERRORS.INSUFFICIENT_QUANTITY;
       }
     }
 
@@ -253,7 +237,7 @@ export class ActionUse {
       ui.notifications.warn("PF1.Error.InsufficientCharges", {
         format: { name: `${this.item.name}: ${this.action.name}` },
       });
-      return ERR_REQUIREMENT.INSUFFICIENT_CHARGES;
+      return pf1.const.ACTION_ERRORS.INSUFFICIENT_CHARGES;
     }
 
     return 0;
@@ -687,7 +671,7 @@ export class ActionUse {
             /**
              * Used for later enhancement override at rollAttack
              *
-             * @see {@link pf1.components.Action.rollAttack}
+             * @see {@link pf1.models.components.Action.rollAttack}
              */
             this.shared.conditionalPartsCommon.enhancement = [
               ...(this.shared.conditionalPartsCommon.enhancement ?? []),
@@ -737,7 +721,7 @@ export class ActionUse {
   /**
    * Checks all requirements to make the attack. This is after the attack dialog's data has been parsed.
    *
-   * @returns {Promise<number> | number} 0 if successful, otherwise one of the ERR_REQUIREMENT constants.
+   * @returns {Promise<number> | number} 0 if successful, otherwise one of the {@link pf1.const.ACTION_ERRORS} constants.
    */
   checkAttackRequirements() {
     let cost = this.rollData.chargeCost;
@@ -760,7 +744,7 @@ export class ActionUse {
         } else {
           ui.notifications.warn("PF1.Error.InsufficientCharges", { format: { name: this.item.name } });
         }
-        return ERR_REQUIREMENT.INSUFFICIENT_CHARGES;
+        return pf1.const.ACTION_ERRORS.INSUFFICIENT_CHARGES;
       }
     }
 
@@ -1906,7 +1890,14 @@ export class ActionUse {
 
     // Check requirements for item
     let reqErr = await this.checkRequirements();
-    if (reqErr > 0) return { err: pf1.actionUse.ERR_REQUIREMENT, code: reqErr };
+    if (reqErr > 0) {
+      return {
+        error: reqErr,
+        get code() {
+          return this.error;
+        },
+      };
+    }
 
     await this.autoSelectAmmo();
 
@@ -1944,7 +1935,12 @@ export class ActionUse {
       shared.attacks = shared.attacks.filter((o) => o.hasAmmo || this.action.alwaysUsable);
       if (shared.attacks.length === 0) {
         ui.notifications.error(game.i18n.localize("PF1.AmmoUsage.Depleted"));
-        return { err: pf1.actionUse.ERR_REQUIREMENT, code: pf1.actionUse.ERR_REQUIREMENT.INSUFFICIENT_AMMO };
+        return {
+          error: pf1.const.ACTION_ERRORS.INSUFFICIENT_AMMO,
+          get code() {
+            return this.error;
+          },
+        };
       }
     }
 
@@ -1981,13 +1977,24 @@ export class ActionUse {
       shared.attacks = shared.attacks.filter((o) => o.chargeCost !== null || this.action.alwaysUsable);
       if (shared.attacks.length === 0) {
         ui.notifications.error(game.i18n.localize("PF1.Charge.Depleted"));
-        return { err: pf1.actionUse.ERR_REQUIREMENT, code: pf1.actionUse.ERR_REQUIREMENT.INSUFFICIENT_CHARGES };
+        return {
+          error: pf1.const.ACTION_ERRORS.INSUFFICIENT_CHARGES,
+          get code() {
+            return this.error;
+          },
+        };
       }
     }
 
     // Check attack requirements, post-dialog
     reqErr = await this.checkAttackRequirements();
-    if (reqErr > 0) return { err: pf1.actionUse.ERR_REQUIREMENT, code: reqErr };
+    if (reqErr > 0)
+      return {
+        error: reqErr,
+        get code() {
+          return this.code;
+        },
+      };
 
     // Prompt measure template
     const measureResult = await this.promptMeasureTemplates();
