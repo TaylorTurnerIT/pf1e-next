@@ -1154,6 +1154,16 @@ export class BaseCharacterModel extends BaseActorModel {
     }
   }
 
+  /**
+   * Called by actor after items are prepared but before changes are applied
+   *
+   * @experimental
+   */
+  _preparePostEmbedded() {
+    const carriedWeight = Math.max(0, this.parent.getCarriedWeight());
+    this.attributes.encumbrance.carriedWeight = pf1.utils.limitPrecision(carriedWeight, 1);
+  }
+
   /** @override */
   prepareDerivedData() {
     super.prepareDerivedData();
@@ -1470,23 +1480,24 @@ export class BaseCharacterModel extends BaseActorModel {
     this.abilities.dex.maxBonus = this.abilities.dex.mod;
 
     // Compute encumbrance
-    const encPen = this._computeEncumbrance();
+    this._computeEncumbrance();
+    const { encumbrance } = this.attributes;
 
     // Apply armor penalties
-    const gearPen = this.parent._applyArmorPenalties();
+    const gear = this.parent._applyArmorPenalties();
 
     // Set armor check penalty
-    this.attributes.acp.encumbrance = encPen.acp;
-    this.attributes.acp.gear = gearPen.acp.total;
-    this.attributes.acp.total = Math.max(encPen.acp, gearPen.acp.total);
+    this.attributes.acp.encumbrance = encumbrance.acp;
+    this.attributes.acp.gear = gear.acp.total;
+    this.attributes.acp.total = Math.max(encumbrance.acp, gear.acp.total);
     // Broken gear affects only skills
-    this.attributes.acp.skill = Math.max(encPen.acp, gearPen.acp.skill);
+    this.attributes.acp.skill = Math.max(encumbrance.acp, gear.acp.skill);
 
     // Set maximum dexterity bonus
-    if (encPen.maxDex != null || gearPen.maxDex.total != null) {
+    if (encumbrance.maxDex != null || gear.maxDex.total != null) {
       this.attributes.maxDexBonus = Math.min(
-        encPen.maxDex ?? Number.POSITIVE_INFINITY,
-        gearPen.maxDex.total ?? Number.POSITIVE_INFINITY
+        encumbrance.maxDex ?? Number.POSITIVE_INFINITY,
+        gear.maxDex.total ?? Number.POSITIVE_INFINITY
       );
       this.abilities.dex.maxBonus = Math.min(this.abilities.dex.maxBonus, this.attributes.maxDexBonus);
     }
@@ -1501,22 +1512,15 @@ export class BaseCharacterModel extends BaseActorModel {
   _computeEncumbrance() {
     const { encumbrance } = this.attributes;
 
-    const carry = this.getCarryCapacity();
-
-    // Set levels
-    encumbrance.levels = carry;
-    encumbrance.levels.overhead = carry.heavy;
-    encumbrance.levels.carry = carry.heavy * 2;
-    encumbrance.levels.drag = carry.heavy * 5;
-
-    const carriedWeight = Math.max(0, this.parent.getCarriedWeight());
-    encumbrance.carriedWeight = pf1.utils.limitPrecision(carriedWeight, 1);
+    this._computeCarryCapacity();
 
     // Determine load level
-    let encLevel = pf1.config.encumbranceLevels.light;
-    if (carriedWeight > encumbrance.levels.medium) encLevel = pf1.config.encumbranceLevels.heavy;
-    else if (carriedWeight > encumbrance.levels.light) encLevel = pf1.config.encumbranceLevels.medium;
-    encumbrance.level = encLevel;
+    encumbrance.level = pf1.config.encumbranceLevels.light;
+    if (encumbrance.carriedWeight > encumbrance.levels.medium) {
+      encumbrance.level = pf1.config.encumbranceLevels.heavy;
+    } else if (encumbrance.carriedWeight > encumbrance.levels.light) {
+      encumbrance.level = pf1.config.encumbranceLevels.medium;
+    }
 
     switch (encumbrance.level) {
       case pf1.config.encumbranceLevels.medium:
@@ -1531,13 +1535,12 @@ export class BaseCharacterModel extends BaseActorModel {
         encumbrance.acp = 0;
         encumbrance.maxDex = null;
     }
-
-    return encumbrance;
   }
 
   /**
    * Calculate current carry capacity limits.
    *
+   * @deprecated - Only for backwards compatibiltiy with ActorPF#getCarryCapacity()
    * @returns {{light:number,medium:number,heavy:number}} - Capacity info
    */
   getCarryCapacity() {
@@ -1545,7 +1548,7 @@ export class BaseCharacterModel extends BaseActorModel {
     const carryCapacity = this.details.carryCapacity;
     // TODO: Make the carry ability score configurable
     const carryStr = carryCapacity.bonus.total;
-    let carryMultiplier = carryCapacity.multiplier?.total;
+    let carryMultiplier = carryCapacity.multiplier.total;
     const size = pf1.utils.Size.getKey(this.traits.size.value);
     if (this.attributes.quadruped) carryMultiplier *= pf1.config.encumbranceMultipliers.quadruped[size];
     else carryMultiplier *= pf1.config.encumbranceMultipliers.normal[size];
@@ -1565,6 +1568,33 @@ export class BaseCharacterModel extends BaseActorModel {
       medium: Math.floor((heavy / 3) * 2),
       heavy,
     };
+  }
+
+  _computeCarryCapacity() {
+    // Determine carrying capacity
+    const carryCapacity = this.details.carryCapacity;
+    // TODO: Make the carry ability score configurable
+    const carryStr = carryCapacity.bonus.total;
+    let carryMultiplier = carryCapacity.multiplier.total;
+    const size = pf1.utils.Size.getKey(this.traits.size.value);
+    if (this.attributes.quadruped) carryMultiplier *= pf1.config.encumbranceMultipliers.quadruped[size];
+    else carryMultiplier *= pf1.config.encumbranceMultipliers.normal[size];
+    const table = pf1.config.encumbranceLoads;
+    let heavy = Math.floor(table[carryStr] * carryMultiplier);
+    if (carryStr >= table.length) {
+      const multiplierCount = (carryStr - (table.length - 1)) / 10;
+      heavy = Math.floor(table.at(-1) * 4 ** multiplierCount * carryMultiplier);
+    }
+
+    // Set levels
+    const levels = this.attributes.encumbrance.levels;
+
+    levels.heavy = heavy;
+    levels.overhead = heavy;
+    levels.light = Math.floor(heavy / 3);
+    levels.medium = Math.floor((heavy / 3) * 2);
+    levels.carry = heavy * 2;
+    levels.drag = heavy * 5;
   }
 
   /**

@@ -116,7 +116,7 @@ export class LootSheetPF extends ActorSheetPF {
   }
 
   _prepareEncumbrance(context) {
-    /** @type {pf1.models.actor.BaseCharacterModel} */
+    /** @type {pf1.models.actor.abstract.BaseCharacterModel} */
     const system = this.actor.system;
     const { encumbrance } = system.attributes;
     const carriedWeight = encumbrance.carriedWeight;

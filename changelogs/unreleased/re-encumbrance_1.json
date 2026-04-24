@@ -1,0 +1,5 @@
+{
+  "issue": "",
+  "type": "API",
+  "message": "⚠️ `actor.system.attributes.encumbrance` values are now always in imperial units."
+}

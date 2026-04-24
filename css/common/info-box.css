@@ -39,9 +39,11 @@
     .value {
       flex: 1;
       display: flex;
-      flex-flow: column;
+      flex-flow: row nowrap;
       align-items: center;
       justify-content: center;
+
+      gap: 0.3rem;
 
       padding: 1px 3px;
 

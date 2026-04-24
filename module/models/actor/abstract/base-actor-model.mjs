@@ -9,6 +9,10 @@ import { CompactingMixin } from "@models/mixins/compacting-mixin.mjs";
  * @hideconstructor
  */
 export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataModel) {
+  /**
+   * @hidden
+   * @category Foundry API
+   */
   prepareBaseData() {
     Object.defineProperties(this, {
       _rollData: {
@@ -22,6 +26,18 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
     this.resources = Object.create(null);
   }
 
+  /**
+   * Called by actor after items are prepared but before changes are applied
+   *
+   * @experimental
+   * @abstract
+   */
+  _preparePostEmbedded() {}
+
+  /**
+   * @hidden
+   * @category Foundry API
+   */
   prepareDerivedData() {
     // Reset roll data cache
     // Some changes act wonky without this

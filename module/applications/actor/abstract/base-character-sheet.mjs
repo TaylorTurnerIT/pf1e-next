@@ -637,19 +637,25 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
 
   /* INVENTORY */
 
-  /** @inheritDoc */
+  /**
+   * @inheritDoc
+   * @param {ReturnType<typeof this._prepareContext>} context
+   */
   _prepareEncumbrance(context) {
-    /** @type {pf1.models.actor.BaseCharacterModel} */
+    /** @type {pf1.models.actor.abstract.BaseCharacterModel} */
     const system = this.actor.system;
     const { encumbrance } = system.attributes;
-    const carriedWeight = encumbrance.carriedWeight;
+    const carriedWeight = pf1.utils.convertWeight(encumbrance.carriedWeight);
+
+    const heavy = pf1.utils.convertWeight(system.attributes.encumbrance.levels.heavy);
+
     const load = {
-      light: encumbrance.levels.light,
-      medium: encumbrance.levels.medium,
-      heavy: encumbrance.levels.heavy,
+      heavy: heavy,
+      medium: Math.floor((heavy / 3) * 2),
+      light: Math.floor(heavy / 3),
     };
 
-    const enc = {
+    context.encumbrance = {
       pct: {
         light: Math.clamp((carriedWeight * 100) / load.light, 0, 99.5),
         medium: Math.clamp(((carriedWeight - load.light) * 100) / (load.medium - load.light), 0, 99.5),
@@ -661,16 +667,14 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
         heavy: encumbrance.carriedWeight >= encumbrance.levels.heavy,
       },
       ...load,
-      aboveHead: encumbrance.levels.overhead,
-      offGround: encumbrance.levels.carry,
-      dragPush: encumbrance.levels.drag,
+      aboveHead: pf1.utils.i18n.numberFormat(heavy),
+      offGround: pf1.utils.i18n.numberFormat(heavy * 2),
+      dragPush: pf1.utils.i18n.numberFormat(heavy * 5),
       value: encumbrance.carriedWeight,
       carryLabel: pf1.settings.weight.metric
-        ? game.i18n.format("PF1.CarryLabelKg", { kg: carriedWeight })
-        : game.i18n.format("PF1.Carry.Label", { lbs: carriedWeight }),
+        ? game.i18n.format("PF1.CarryLabelKg", { kg: pf1.utils.i18n.numberFormat(carriedWeight) })
+        : game.i18n.format("PF1.Carry.Label", { lbs: pf1.utils.i18n.numberFormat(carriedWeight) }),
     };
-
-    context.encumbrance = enc;
   }
 
   /**

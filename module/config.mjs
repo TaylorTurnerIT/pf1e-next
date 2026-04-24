@@ -1020,7 +1020,7 @@ export const encumbranceLoads = /** @type {const} */ ([
 /**
  * Encumbrance levels for light, medium, and heavy loads.
  *
- * @see {@link pf1.models.actor.BaseCharacterModel._computeEncumbrance}
+ * @see {@link pf1.models.actor.abstract.BaseCharacterModel._computeEncumbrance}
  * @readonly
  * @enum {number}
  */

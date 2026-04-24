@@ -340,9 +340,16 @@ export class ActorPF extends foundry.documents.Actor {
       writable: false,
     });
 
+    // Update data dependant on other items
+    for (const item of this.items) {
+      item._prepareDependentData();
+    }
+
+    this.system._preparePostEmbedded?.();
+
     this._prepareChangeFlags();
 
-    // Prepare data for system datamodels to use
+    // Prepare data for system data models to use
     this._prepareItemFlags();
 
     // Prepare changes
@@ -863,7 +870,7 @@ export class ActorPF extends foundry.documents.Actor {
       case "system.traits.dr": {
         /** @type {"eres"|"dr"} */
         const traitId = path.split(".").pop();
-        /** @type {pf1.models.actor.BaseCharacterModel} */
+        /** @type {pf1.models.actor.abstract.BaseCharacterModel} */
         const system = this.system;
 
         const entries = system.traits[traitId];
@@ -1404,11 +1411,6 @@ export class ActorPF extends foundry.documents.Actor {
    */
   prepareDerivedData() {
     super.prepareDerivedData();
-
-    // Update dependant data
-    for (const item of this.items) {
-      item._prepareDependentData();
-    }
 
     pf1.documents.actor.changes.applyChanges(this);
     this._refreshDerivedData();
@@ -2608,7 +2610,7 @@ export class ActorPF extends foundry.documents.Actor {
    * Total Carried Weight
    *
    * @category Inventory Management
-   * @returns {number} - kg or lbs of all carried things, including currency
+   * @returns {number} - lbs of all carried things, including currency
    */
   getCarriedWeight() {
     let weight = this.system.getCoinWeight?.() ?? 0;
@@ -2625,8 +2627,7 @@ export class ActorPF extends foundry.documents.Actor {
       weight += item.system.weight.total;
     }
 
-    // TODO: Do not pre-convert. Always return internal lbs value instead
-    return pf1.utils.convertWeight(weight);
+    return weight;
   }
 
   /* ----- Currency ----- */

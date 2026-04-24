@@ -179,15 +179,15 @@
   <div class="info-box-joined lift">
     <div class="info-box overhead">
       <h5>{{localize "PF1.Carry.Load.aboveHead"}}</h5>
-      <span class="value">{{aboveHead}}</span>
+      <span class="value">{{aboveHead}} <span class="unit">{{@root.units.weight}}</span></span>
     </div>
     <div class="info-box offground">
       <h5>{{localize "PF1.Carry.Load.offGround"}}</h5>
-      <span class="value">{{offGround}}</span>
+      <span class="value">{{offGround}} <span class="unit">{{@root.units.weight}}</span></span>
     </div>
     <div class="info-box drag-push">
       <h5>{{localize "PF1.Carry.Load.dragPush"}}</h5>
-      <span class="value">{{dragPush}}</span>
+      <span class="value">{{dragPush}} <span class="unit">{{@root.units.weight}}</span></span>
     </div>
   </div>
 {{/with}}

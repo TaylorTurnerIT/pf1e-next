@@ -114,6 +114,8 @@ declare module "./base-character-model.mjs" {
       encumbrance: {
         carriedWeight: number;
         level: number;
+        acp: number;
+        maxDex: number | null;
         levels: {
           light: number;
           medium: number;

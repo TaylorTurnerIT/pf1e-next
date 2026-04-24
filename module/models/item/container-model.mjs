@@ -248,6 +248,7 @@ export class ContainerModel extends PhysicalItemModel {
       item._prepareDependentData?.();
     }
 
+    // Late super call to prepare contained items before we prep our own weight
     super._prepareDependentData();
   }
 
