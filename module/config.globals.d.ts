@@ -140,6 +140,14 @@ type Alignment = keyof typeof pf1.config.alignments;
  * Spell school
  */
 type SpellSchool = keyof typeof pf1.config.spellSchools;
+/**
+ * Spell Sub-school
+ */
+type SpellSubschool = keyof typeof pf1.config.spellSubschools;
+/**
+ * Spell Descriptor
+ */
+type SpellDescriptor = keyof typeof pf1.config.spellDescriptors;
 
 type SpellKind = keyof typeof pf1.config.spellcasting.spells;
 

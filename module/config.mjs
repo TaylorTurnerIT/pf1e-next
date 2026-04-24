@@ -1,12 +1,14 @@
 /**
- * PF1 Configuration Values
+ * Global Configuration
  *
- * A dictionary of dictionaries providing configuration data like formulae,
- * translation keys, and other configuration values. Translations keys are
- * assumed to get replaced by their proper translation when the system is loaded.
- *
+ * Various configuration options for establishing house rules or homebrew.
  * These may be adjusted to influence the system's behaviour during runtime.
- * It is available as `pf1.config` as well as through `CONFIG.PF1`.
+ *
+ * Includes various formula, values, lookup tables, labels, etc.
+ *
+ * Translations keys are almost always replaced by their proper translation when the system is loaded.
+ *
+ * The values here are accessible via `pf1.config` at runtime.
  *
  * @module
  */
@@ -1403,6 +1405,15 @@ export const spellCosts = /** @type {const} */ ({
     hint: "PF1.Create.Item.spell.ScribeHint",
   },
 });
+
+/**
+ * Restricted Spell Slot Multiplier
+ *
+ * For opposition schools and similar.
+ *
+ * @group Homebrew
+ */
+export const restrictedSpellSlotMultiplier = 2;
 
 /**
  * Attack Item Types

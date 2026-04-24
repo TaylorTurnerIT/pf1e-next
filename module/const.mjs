@@ -1,11 +1,12 @@
 /**
- * PF1 Constant Values
+ * Constants
  *
- * These are not intended to be modified.
+ * These are not intended to be modified, but exist for consistent usage.
  *
- * These are available via `pf1.const`.
+ * These are available at runtime via `pf1.const`.
  *
  * @module
+ * @readonly
  */
 
 /**

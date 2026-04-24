@@ -17,9 +17,9 @@ declare module "./spell-model.mjs" {
     level: number;
     clOffset?: number;
     slOffset?: number;
-    school: keyof typeof pf1.config.spellSchools;
-    subschool: Set<string>;
-    descriptors: Set<keyof typeof pf1.config.spellDescriptors>;
+    school: SpellSchool;
+    subschool: Set<SpellSubschool>;
+    descriptors: Set<SpellDescriptor>;
     components: {
       value?: FreeText;
       verbal?: boolean;
@@ -54,6 +54,10 @@ declare module "./spell-model.mjs" {
      * @defaultValue `1`
      */
     slotCost: number;
+    /**
+     * Does this spell count as restricted? Opposition school or similar.
+     */
+    restricted: boolean;
   }
 
   type ConsumableSpellData = Prettify<

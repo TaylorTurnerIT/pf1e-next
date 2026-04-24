@@ -137,6 +137,13 @@
           </div>
         </div>
 
+        <div class="form-group restricted-schools">
+          <h3>{{localize "PF1.Spellbook.Config.RestrictedSchools"}}</h3>
+          <div class="form-fields">
+            {{formInput fields.restrictions value=model.restrictions options=@root.choices.schoolRestrictions name=paths.restrictions}}
+          </div>
+        </div>
+
         {{#if spellbook.spellPoints.useSystem}}
         <div class="form-group spell-points">
           <h3>{{localize "PF1.SpellPoints.Label"}}</h3>
@@ -394,6 +401,12 @@
       <div class="item-image" data-action="displayItemCard" style='background-image: url({{img}})' data-tooltip="PF1.DisplayInChat"></div>
       <div class="item-name" data-action="toggleItemSummary">
         <h4>{{name}}</h4>
+      </div>
+
+      <div class="symbols">
+        {{#if system.restricted}}
+        <i class="fa-solid fa-ban restricted" data-tooltip="PF1.ItemConfig.spell.RestrictedHint"></i>
+        {{/if}}
       </div>
 
       <div class="item-detail spell-uses flexrow">

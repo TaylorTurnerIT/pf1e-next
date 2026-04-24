@@ -1,0 +1,5 @@
+{
+  "issue": "3645",
+  "type": "Changelog",
+  "message": "Spellbooks can now configure opposition schools. These have no effect on spells that explicitly define their slot cost."
+}

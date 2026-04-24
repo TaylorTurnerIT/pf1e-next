@@ -83,6 +83,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
       spellSlotAbilityBonusFormula: new pf1.models.fields.FormulaField(),
       domainSlotValue: new fields.NumberField({ integer: true, min: 0, initial: 0 }),
       noAbilityLimit: new fields.BooleanField({ ...optional }),
+      restrictions: new fields.SetField(new fields.StringField({ blank: false })),
     };
   }
 

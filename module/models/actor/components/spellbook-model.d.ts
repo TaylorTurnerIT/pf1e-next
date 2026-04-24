@@ -41,6 +41,8 @@ declare module "./spellbook-model.mjs" {
     domainSlotValue: number;
     noAbilityLimit: boolean;
 
+    restrictions: Set<SpellSchool | SpellSubschool | SpellDescriptor>;
+
     parent: pf1.models.actor.BaseCharacterModel;
   }
 }

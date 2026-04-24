@@ -358,6 +358,8 @@ export class SpellModel extends ActionItemModel {
     this.spellbookId = this._source.spellbook;
 
     this.slotCost ??= 1;
+    this.restricted = false;
+
     this.atWill ??= false;
     if (this.atWill) this.slotCost = 0;
 
@@ -394,18 +396,30 @@ export class SpellModel extends ActionItemModel {
 
     // Linked spellbook
     if (this.spellbook?.length) {
-      /** @type {pf1.models.actor.components.SpellbookModel} */
       const book = this.getSpellbook();
-      if (book) {
-        this.spellbook = book;
-        this.spellPoints.enabled = book.spellPoints.useSystem;
+      if (!book) return;
 
-        // Soft set cantrips to zero default cost if parent spellbook has unlimited cantrips
-        if (this.level === 0 && this.spellbook.unlimitedCantrips) {
-          this.uses.cost = 0;
-          if (this.preparation.max > 1) this.preparation.max = 1;
-          if (this.preparation.value > 1) this.preparation.value = 1;
+      this.spellbook = book;
+      this.spellPoints.enabled = book.spellPoints.useSystem;
+
+      // Restricted schools
+      if (book.restrictions.size) {
+        this.restricted =
+          book.restrictions.has(this.school) ||
+          this.subschool.standard.intersects(book.restrictions) ||
+          this.descriptors.standard.intersects(book.restrictions);
+
+        // Adjust slot cost only if it has not been explicitly set
+        if (this.restricted && typeof this._source.slotCost !== "number") {
+          this.slotCost *= pf1.config.restrictedSpellSlotMultiplier;
         }
+      }
+
+      // Soft set cantrips to zero default cost if parent spellbook has unlimited cantrips
+      if (this.level === 0 && book.unlimitedCantrips) {
+        this.uses.cost = 0;
+        if (this.preparation.max > 1) this.preparation.max = 1;
+        if (this.preparation.value > 1) this.preparation.value = 1;
       }
     } else {
       this.spellPoints.enabled = false;
@@ -422,7 +436,7 @@ export class SpellModel extends ActionItemModel {
 
     if (!source.slOffset) delete source.slOffset;
     if (!source.clOffset) delete source.clOffset;
-    if (source.slotCost === 1) delete source.slotCost;
+    if (source.slotCost === null) delete source.slotCost;
 
     if (source.components) {
       if (source.components.emotion === false) delete source.components.emotion;

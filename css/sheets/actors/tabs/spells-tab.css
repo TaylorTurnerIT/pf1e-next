@@ -144,6 +144,18 @@
       flex: 0;
     }
 
+    .symbols {
+      flex: 0;
+
+      display: flex;
+      flex-flow: row nowrap;
+      align-items: center;
+
+      .restricted {
+        color: var(--color-text-subtle);
+      }
+    }
+
     .spell-points-current {
       flex: 0;
       display: flex;

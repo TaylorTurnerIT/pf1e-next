@@ -1259,6 +1259,7 @@
         "SpellPoints": "Use Spell Points",
         "DomainSlots": "Domain/School Slots",
         "DomainSlotsHint": "Number of bonus spell slots Domain/School spells have for each spell level.",
+        "RestrictedSchools": "Restricted Schools",
         "AbilityBonus": "Spell Slot Ability Bonus"
       }
     },
@@ -4161,7 +4162,9 @@
         "HealthPerTier": "Health Per Tier"
       },
       "spell": {
-        "SlotCost": "Spell Slot Cost"
+        "SlotCost": "Spell Slot Cost",
+        "Restricted": "Restricted",
+        "RestrictedHint": "Opposition School or similar restriction."
       }
     },
     "NaturalAttack": {

@@ -383,7 +383,10 @@
       <div class="form-group">
         <label>{{localize "PF1.ItemConfig.spell.SlotCost"}}</label>
         <div class="form-fields">
-          <input type="number" name="system.slotCost" value="{{system.slotCost}}" placeholder="1" min="0" data-dtype="Number">
+          <input type="number" name="system.slotCost" value="{{source.slotCost}}" placeholder="{{system.slotCost}}" min="0" data-dtype="Number">
+          {{#if system.restricted}}
+            <label class="info-tag" data-tooltip="PF1.ItemConfig.spell.RestrictedHint">{{localize "PF1.ItemConfig.spell.Restricted"}}</label>
+          {{/if}}
         </div>
       </div>
       {{/if}}
