@@ -159,8 +159,7 @@ export default [
   unicorn.configs.recommended,
   {
     rules: {
-      // desirable but is a large refactor, and foundry uses null
-      "unicorn/no-null": "off",
+      "unicorn/no-null": "off", // desirable but is a large refactor, and foundry uses null
       "unicorn/prevent-abbreviations": "off",
       "unicorn/switch-case-braces": ["error", "avoid"],
       "unicorn/catch-error-name": "off",
@@ -173,14 +172,9 @@ export default [
       "unicorn/escape-case": ["error", "lowercase"],
       "unicorn/no-nested-ternary": "off", // conflicts with prettier/biome
       "unicorn/no-lonely-if": "off", // kills readability when conditions become messy
-      // re-enable once the following are fixed
-      // https://github.com/sindresorhus/eslint-plugin-unicorn/issues/2734
-      // https://github.com/sindresorhus/eslint-plugin-unicorn/issues/2735
-      "unicorn/no-array-sort": "off",
+      "unicorn/no-array-sort": "off", // bad rule, devs refuse to make it smarter
       "unicorn/consistent-function-scoping": ["warn", { checkArrowFunctions: false }],
-      // Maybe re-enable once the following is fixed
-      // https://github.com/sindresorhus/eslint-plugin-unicorn/issues/2736
-      "unicorn/explicit-length-check": "off",
+      "unicorn/explicit-length-check": "off", // bad rule, devs refuse to make it smarter
       "unicorn/number-literal-case": "off", // conflicts with prettier/biome
       "unicorn/no-static-only-class": "off",
       "unicorn/no-array-callback-reference": "off", // BUG: fires incorrectly
