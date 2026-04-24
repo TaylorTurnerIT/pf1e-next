@@ -27,12 +27,12 @@ export class RaceModel extends BaseItemModel {
       // Race specific
       size: new fields.StringField({ initial: "med", blank: false }),
       speeds: new fields.SchemaField({
-        land: new fields.NumberField({ required: false }),
-        fly: new fields.NumberField({ required: false }),
+        land: new fields.NumberField({ required: false, integer: true, min: 0 }),
+        fly: new fields.NumberField({ required: false, integer: true, min: 0 }),
         flyManeuverability: new fields.StringField({ required: false }),
-        swim: new fields.NumberField({ required: false }),
-        climb: new fields.NumberField({ required: false }),
-        burrow: new fields.NumberField({ required: false }),
+        swim: new fields.NumberField({ required: false, integer: true, min: 0 }),
+        climb: new fields.NumberField({ required: false, integer: true, min: 0 }),
+        burrow: new fields.NumberField({ required: false, integer: true, min: 0 }),
       }),
     };
 
@@ -80,12 +80,23 @@ export class RaceModel extends BaseItemModel {
     return source;
   }
 
-  /** @override */
-  prepareBaseData() {
-    super.prepareBaseData();
+  /** @inheritDoc */
+  static pruneData(source) {
+    super.pruneData(source);
 
-    //
+    if (source.speeds) {
+      if (!source.speeds.burrow) delete source.speeds.burrow;
+      if (!source.speeds.climb) delete source.speeds.climb;
+      if (!source.speeds.fly) {
+        delete source.speeds.fly;
+        delete source.speed.flyManeuverability;
+      }
+      if (!source.speeds.land) delete source.speeds.land;
+      if (!source.speeds.swim) delete source.speeds.swim;
+    }
   }
+
+  /* ----- CRUD ----- */
 
   /**
    * @hidden
