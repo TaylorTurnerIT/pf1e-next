@@ -342,13 +342,13 @@ function markDeprecations() {
         return {
           get ActionUse() {
             foundry.utils.logCompatibilityWarning(
-              "pf1.actionUse.ActionUse is deprecated in favor of pf1.models.components.ActionUse",
+              "pf1.actionUse.ActionUse is deprecated in favor of pf1.components.ActionUse",
               {
                 since: "PF1 vNEXT",
                 until: "PF1 vNEXT+1",
               }
             );
-            return pf1.models.components.ActionUse;
+            return pf1.components.ActionUse;
           },
           get ChatAttack() {
             foundry.utils.logCompatibilityWarning(

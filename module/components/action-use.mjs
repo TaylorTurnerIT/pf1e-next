@@ -42,12 +42,12 @@ export class ActionUse {
   /**
    * The shared data object holding all relevant data for this action use.
    *
-   * @type {SharedActionData}
+   * @type {pf1.components.ActionData}
    */
   shared;
 
   /**
-   * @param {Partial<SharedActionData>} shared - The shared context for this action use
+   * @param {pf1.components.ActionData} shared - The shared context for this action use
    */
   constructor(shared) {
     Object.defineProperties(this, {
@@ -1261,11 +1261,12 @@ export class ActionUse {
       token = this.token ?? actor?.token;
 
     // Set chat data
-    this.shared.chatData = {
+    foundry.utils.mergeObject(this.shared.messageData, {
       type: "action",
       speaker: ChatMessage.implementation.getSpeaker({ actor, token }),
       rollMode: this.shared.rollMode,
-    };
+      system: {},
+    });
 
     const { chatData } = this.shared;
 
@@ -1698,7 +1699,7 @@ export class ActionUse {
   /**
    * Posts the attack's chat card.
    *
-   * @returns {Promise<ChatMessage | SharedActionData>}
+   * @returns {Promise<ChatMessage | pf1.components.ActionData>}
    */
   async postMessage() {
     if (Hooks.call("pf1PreDisplayActionUse", this) === false) return this.shared;
@@ -1720,12 +1721,13 @@ export class ActionUse {
       this.shared.templateData
     );
 
-    const { chatData } = this.shared;
+    const { messageData } = this.shared;
 
-    chatData.content = await CONFIG.ux.TextEditor.enrichHTML(content, enrichOptions);
+    messageData.content = await CONFIG.ux.TextEditor.enrichHTML(content, enrichOptions);
 
     // TODO: Enrich only on render
-    const metadata = chatData.system;
+    // TODO: @Embed descriptions instead of copying
+    const metadata = messageData.system;
     if (metadata.item?.description) {
       metadata.item.description = await CONFIG.ux.TextEditor.enrichHTML(metadata.item.description, enrichOptions);
     }
@@ -1734,10 +1736,10 @@ export class ActionUse {
     }
 
     // Apply roll mode
-    chatData.rollMode ??= game.settings.get("core", "rollMode");
-    ChatMessage.implementation.applyRollMode(chatData, chatData.rollMode);
+    messageData.rollMode ??= game.settings.get("core", "rollMode");
+    ChatMessage.implementation.applyRollMode(messageData, messageData.rollMode);
 
-    const result = await ChatMessage.implementation.create(chatData);
+    const result = await ChatMessage.implementation.create(messageData);
 
     this.shared.message = result;
 
@@ -1878,7 +1880,7 @@ export class ActionUse {
    *
    * @param {object} [options] - Additional options
    * @param {boolean} [options.skipDialog=false] - Skip dialog
-   * @returns {Promise<ActionUse | SharedActionData | void>}
+   * @returns {Promise<ActionUse | pf1.components.ActionData | void>}
    */
   async process({ skipDialog = false } = {}) {
     const shared = this.shared;

@@ -29,7 +29,7 @@ export async function command(command, message, comment, options) {
         const isHealing = command.startsWith("h");
         roll.options.healing = isHealing;
 
-        const chatOptions = {
+        const messageData = {
           type: "damage",
           rolls: [roll],
           flavor: comment,
@@ -41,7 +41,7 @@ export async function command(command, message, comment, options) {
           },
         };
 
-        ChatMessage.implementation.create(chatOptions);
+        ChatMessage.implementation.create(messageData);
       }
     }
   } catch (err) {

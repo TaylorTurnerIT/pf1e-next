@@ -721,9 +721,10 @@ export class ItemPF extends foundry.documents.Item {
    * Wrapper for {@link pf1.models.components.Action.use() Action.use()} with action selection.
    *
    * @category User
-   * @see {@link SharedActionData}
+   * @see {@link pf1.components.ActionData}
+   * @param options.actionId
    * @param {object} options - Options passed to {@link pf1.models.components.Action.use() Action#use()}
-   * @returns {Promise<ActionUse | SharedActionData | void>} - Action use, shared data, or nothing.
+   * @returns {Promise<ActionUse | pf1.components.ActionData | void>} - Action use, shared data, or nothing.
    */
   async use({ actionId, ...options } = {}) {
     if (this.actions.size === 0) {
@@ -1388,7 +1389,7 @@ export class ItemPF extends foundry.documents.Item {
     }
 
     // Basic chat message data
-    const msgData = foundry.utils.mergeObject(
+    messageData = foundry.utils.mergeObject(
       {
         type: "item",
         system,
@@ -1406,7 +1407,7 @@ export class ItemPF extends foundry.documents.Item {
     const hookData = {
       template: `systems/pf1/templates/chat/items/item-card.hbs`,
       templateData,
-      msgData,
+      msgData: messageData,
       get chatData() {
         foundry.utils.logCompatibilityWarning("chatData is deprecated in pf1DisplayCard hook in favor of msgData", {
           since: "PF1 vNEXT",
@@ -1429,13 +1430,13 @@ export class ItemPF extends foundry.documents.Item {
 
     // Create the chat message
     const content = await foundry.applications.handlebars.renderTemplate(template, templateData);
-    msgData.content = await CONFIG.ux.TextEditor.enrichHTML(content, enrichOptions);
+    messageData.content = await CONFIG.ux.TextEditor.enrichHTML(content, enrichOptions);
 
     // Apply roll mode
-    msgData.rollMode ??= game.settings.get("core", "rollMode");
-    ChatMessage.implementation.applyRollMode(msgData, msgData.rollMode);
+    messageData.rollMode ??= game.settings.get("core", "rollMode");
+    ChatMessage.implementation.applyRollMode(messageData, messageData.rollMode);
 
-    return ChatMessage.implementation.create(msgData);
+    return ChatMessage.implementation.create(messageData);
   }
 
   /* ----- GENERICS ----- */

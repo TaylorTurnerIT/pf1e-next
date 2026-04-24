@@ -1751,7 +1751,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    * @param {string} [options.bonus] - Additional attack bonus
    * @param {boolean} [options.primary=true] - Treat as primary natural attack
    * @param {pf1.models.components.Change[]} [options.extraChanges] - Additional changes
-   * @param {SharedActionData} [options.shared] - Shared action data.
+   * @param {pf1.components.ActionData} [options.shared] - Shared action data.
    * @returns {Promise<D20RollPF>}
    */
   async rollAttack({ data = null, extraParts = [], extraChanges = [], bonus = null, primary = true, ...options } = {}) {
@@ -1803,7 +1803,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       );
     }
 
-    /** @type {SharedActionData} */
+    /** @type {pf1.components.ActionData} */
     const shared = options.shared ?? {};
 
     // Add enhancement bonus to changes
@@ -1931,6 +1931,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    * @param {string[]} [options.extraParts] - Additional strings added to the roll formula
    * @param {object} [options.conditionalParts=[]] - Conditional data sets
    * @param {boolean} [options.primaryAttack] - Whether this is the primary attack
+   * @param {pf1.components.ActionData} options.shared
    * @returns {Promise<DamageRoll[]>} Created damage rolls, one roll per damage part
    */
   async rollDamage({
@@ -2000,7 +2001,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       // Gather changes
       changes = this.damageSources;
 
-      /** @type {SharedActionData} */
+      /** @type {pf1.components.ActionData} */
       const shared = options.shared ?? {};
 
       // Add enhancement bonus to changes
@@ -2548,8 +2549,10 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    * Use action.
    *
    * @category User
-   * @see {@link SharedActionData}
+   * @see {@link pf1.components.ActionData}
    * @param {object} options - Options
+   * @param {Event} [options.ev] - @deprecated
+   * @param {Event} [options.event] - Triggering event
    * @param {string} [options.actionId] - The ID of the action to use, defaults to the first action
    * @param {number} [options.cost=null] - Cost override. Replaces charge cost or slot cost as appropriate.
    * @param {PointerEvent | null} [options.ev=null] - The event that triggered the use, if any
@@ -2561,10 +2564,11 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    * @param {UseOptions} [options.options={}] Additional use options.
    * @throws {Error} - On some invalid inputs.
    * @throws {TypeError} - On values being wrong type
-   * @returns {Promise<ActionUse | SharedActionData | void>} - Action use, shared data, or nothing.
+   * @returns {Promise<ActionUse | pf1.components.ActionData | void>} - Action use, shared data, or nothing.
    */
   async use({
     cost = null,
+    ev = null,
     event = null,
     skipDialog = game.settings.get("pf1", "skipActionDialogs"),
     chatMessage = true,
@@ -2575,12 +2579,12 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
   } = {}) {
     options.actionId = this.id;
 
-    if (options.ev) {
+    if (ev) {
       foundry.utils.logCompatibilityWarning("`ev` parameter of Action#use() is deprecated in favor of `event`", {
         since: "PF1 vNEXT",
         until: "PF1 vNEXT+1",
       });
-      event ??= options.ev;
+      event ??= ev;
     }
 
     if (event?.shiftKey) skipDialog = !skipDialog;
@@ -2612,7 +2616,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       }
     }
 
-    return new pf1.models.components.ActionUse(shared).process({ skipDialog });
+    return new pf1.components.ActionUse(shared).process({ skipDialog });
   }
 
   /**

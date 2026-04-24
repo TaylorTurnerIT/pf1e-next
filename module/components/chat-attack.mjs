@@ -6,10 +6,10 @@ export class ChatAttack {
   /** @type {Action} */
   action;
 
-  /** @type {pf1.models.components.ActionUse} */
+  /** @type {pf1.components.ActionUse} */
   actionUse;
 
-  /** @type {SharedActionData} */
+  /** @type {pf1.components.ActionData} */
   get shared() {
     return this.actionUse.shared;
   }
@@ -49,7 +49,7 @@ export class ChatAttack {
    * @param {string} options.label
    * @param {object} options.rollData
    * @param {Token[]} options.targets
-   * @param {pf1.models.components.ActionUse} options.actionUse
+   * @param {pf1.components.ActionUse} options.actionUse
    * @param options.shared
    */
   constructor(action, { label = "", rollData = {}, targets = null, actionUse = null } = {}) {

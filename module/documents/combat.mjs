@@ -143,7 +143,7 @@ export class CombatPF extends Combat {
       };
 
       // Create base chat card data
-      let chatData = {
+      let messageData = {
         speaker: ChatMessage.implementation.getSpeaker({
           actor: combatant.actor,
           token: combatant.token,
@@ -152,21 +152,21 @@ export class CombatPF extends Combat {
         ...messageOptions,
       };
 
-      chatData.rollMode ||= cRollMode;
+      messageData.rollMode ||= cRollMode;
 
       // Mimic core Foundry data
-      foundry.utils.setProperty(chatData, "flags.core.initiativeRoll", true);
+      foundry.utils.setProperty(messageData, "flags.core.initiativeRoll", true);
 
       // Generate message proper via D20RollPF
-      chatData = await roll.toMessage(chatData, {
+      messageData = await roll.toMessage(messageData, {
         create: false,
         rollMode: cRollMode,
         subject: { core: "init" },
         chatTemplateData: templateData,
       });
 
-      if (i > 0) chatData.sound = null; // Only play 1 sound for the whole set
-      messages.push(chatData);
+      if (i > 0) messageData.sound = null; // Only play 1 sound for the whole set
+      messages.push(messageData);
     }
 
     if (updates.length === 0) return this;

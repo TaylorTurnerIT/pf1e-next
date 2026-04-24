@@ -58,7 +58,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   /**
    * @override
    * @param {object} options - Application options
-   * @param {pf1.models.components.ActionUse} options.actionUse - Action Use instance
+   * @param {pf1.components.ActionUse} options.actionUse - Action Use instance
    * @param {object} _oldOptions - @deprecated
    */
   constructor(options, _oldOptions) {
@@ -98,12 +98,12 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     return `${action.name} (${item.name})`;
   }
 
-  /** @type {SharedActionData} */
+  /** @type {pf1.components.ActionData} */
   get shared() {
     return this.actionUse.shared;
   }
 
-  /** @type {pf1.models.components.ActionUse} */
+  /** @type {pf1.components.ActionUse} */
   get actionUse() {
     return this.options.actionUse;
   }
@@ -1061,7 +1061,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
    *
    * This simply initializes the application with provided options, renders it and returns `app.promise`
    *
-   * @param {pf1.models.components.ActionUse} actionUse - Action Use instance
+   * @param {pf1.components.ActionUse} actionUse - Action Use instance
    * @param {object} [options] - Application options
    * @returns {Promise<object|void>} - Resolved configuration, or void if cancelled.
    */

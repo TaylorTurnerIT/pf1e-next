@@ -1,0 +1,5 @@
+{
+  "issue": "",
+  "type": "API",
+  "message": "⚠️ `ActionData#chatData` is deprecated in favor of `ActionData#messageData`"
+}

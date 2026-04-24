@@ -77,7 +77,17 @@ export class ActionData {
   /**
    * Data to be passed to {@link ChatMessage.create}, excluding `content` rendered using {@link templateData} and {@link template}.
    */
-  chatData = {};
+  messageData = {};
+  /**
+   * @deprecated
+   */
+  get chatData() {
+    foundry.utils.logCompatibilityWarning("ActionData#chatData is deprecated in favor of ActionData#messageData", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+2",
+    });
+    return this.messageData;
+  }
 
   /**
    * Base Dice

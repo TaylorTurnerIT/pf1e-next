@@ -630,7 +630,7 @@ export class VehicleModel extends BaseActorModel {
 
     rollMode ||= game.settings.get("core", "rollMode");
 
-    const chatData = {
+    const messageData = {
       content: await foundry.applications.handlebars.renderTemplate(
         "systems/pf1/templates/chat/defense-card-vehicle.hbs",
         templateData
@@ -648,9 +648,9 @@ export class VehicleModel extends BaseActorModel {
     };
 
     // Apply roll mode
-    ChatMessage.implementation.applyRollMode(chatData, rollMode);
+    ChatMessage.implementation.applyRollMode(messageData, rollMode);
 
-    return ChatMessage.implementation.create(chatData);
+    return ChatMessage.implementation.create(messageData);
   }
 
   /**
