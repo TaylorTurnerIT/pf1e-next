@@ -1,3 +1,4 @@
+import process from "node:process";
 import { ViteLoggerPF } from "../vite-logger.mjs";
 
 /**
@@ -28,20 +29,20 @@ export default function restartAfterSleep() {
     const now = Date.now();
     const delta = now - lastCheck;
     lastCheck = now;
-    if (delta > threshold) {
-      clearInterval(timer);
-      timer = undefined;
+    if (delta < threshold) return;
 
-      const delay = Math.floor(delta - threshold) / 1_000;
-      let delayLabel = `${delay}s`;
-      if (delay / 3_600 > 0.5) delayLabel = `${(delay / 3_600).toFixed(1)}h`;
+    clearInterval(timer);
+    timer = undefined;
 
-      logger.warn(`System hibernation detected based on ${delayLabel} delay in watchdog! Stopping Vite.`);
+    const delay = Math.floor(delta - threshold) / 1_000;
+    let delayLabel = `${delay}s`;
+    if (delay / 3_600 > 0.5) delayLabel = `${(delay / 3_600).toFixed(1)}h`;
 
-      // server.restart() doesn't actually restart the watchers which are in broken state
-      //server.close() does not work, causes hang but process does not end
-      throw new Error(`System hibernation detected based on ${delayLabel} delay in watchdog! Stopping Vite.`);
-    }
+    logger.warn(`System hibernation detected based on ${delayLabel} delay in watchdog! Stopping Vite.`);
+
+    // server.restart() doesn't actually restart the watchers which are in broken state
+    /* eslint-disable unicorn/no-process-exit -- false positive */
+    server.close().then(() => process.exit(1));
   }
 
   return {
