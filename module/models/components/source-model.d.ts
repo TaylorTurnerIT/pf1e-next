@@ -1,7 +1,12 @@
 export {};
 
 declare module "./source-model.mjs" {
-  interface SourceModel {}
+  interface SourceModel {
+    /**
+     * @hidden
+     */
+    constructor: typeof SourceModel;
+  }
 
   /**
    * Raw Source data

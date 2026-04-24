@@ -2,6 +2,11 @@ export {};
 
 declare module "./conditional-modifier.mjs" {
   interface ConditionalModifier {
+    /**
+     * @hidden
+     */
+    constructor: typeof ConditionalModifier;
+
     _id: string;
     formula: Formula;
     target: string;

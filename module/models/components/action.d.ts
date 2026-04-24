@@ -15,6 +15,11 @@ declare module "./action.mjs" {
   }
 
   interface Action {
+    /**
+     * @hidden
+     */
+    constructor: typeof Action;
+
     img?: string;
     description: string;
     tag?: string;

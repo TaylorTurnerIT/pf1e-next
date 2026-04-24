@@ -2,6 +2,11 @@ export {};
 
 declare module "./link-model.mjs" {
   interface LinkModel {
+    /**
+     * @hidden
+     */
+    constructor: typeof LinkModel;
+
     uuid: string;
     /**
      * Name of the linked item. Pruned if empty or undefined.

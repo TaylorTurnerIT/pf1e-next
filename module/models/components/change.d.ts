@@ -2,6 +2,11 @@ export {};
 
 declare module "./change.mjs" {
   interface Change {
+    /**
+     * @hidden
+     */
+    constructor: typeof Change;
+
     _id: string;
     formula: string;
     /**

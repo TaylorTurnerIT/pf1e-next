@@ -2,6 +2,11 @@ export {};
 
 declare module "./conditional.mjs" {
   interface Conditional {
+    /**
+     * @hidden
+     */
+    constructor: typeof Conditional;
+
     _id: string;
     name?: string;
     /**
