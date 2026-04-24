@@ -678,4 +678,27 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
 
     if (tabId) this.changeTab(tabId, "primary");
   }
+
+  /** @inheritDoc */
+  _getExistingEquivalentItem(event, item) {
+    if (this.tabGroups.primary !== "spellbook") return super._getExistingEquivalentItem(event, item);
+
+    // Special handling for spells
+    const bookId = this.tabGroups.spellbooks;
+
+    const priorItems = this.actor.itemTypes.spell.filter(
+      (i) =>
+        i.system._source.spellbook === bookId &&
+        i.name === item.name &&
+        i._stats.compendiumSource === item._stats.compendiumSource
+    );
+
+    let existingItem;
+    // Ignore existing items if there's more than 1 matching
+    if (priorItems.length > 1) existingItem = null;
+    // Otherwise limit to the found existing item
+    else existingItem = priorItems[0];
+
+    return existingItem;
+  }
 }

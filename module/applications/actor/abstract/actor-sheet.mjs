@@ -4538,36 +4538,15 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   /**
    * Replace Item Handling
    *
+   * @param {EVent} event
    * @param {object} itemData
    * @param {pf1.documents.item.ItemPF} sourceItem
    * @returns {boolean} - True if this function handled the item, false otherwise.
    */
-  async _replaceItem(itemData, sourceItem) {
-    /**
-     * Existing items matching current item.
-     *
-     * @type {Array<pf1.documents.item.ItemPF>}
-     */
-    const priorItems =
-      !sourceItem.isPhysical &&
-      this.actor.itemTypes[sourceItem.type]?.filter((it) => {
-        return (
-          it.name === sourceItem.name &&
-          it.subType === sourceItem.subType &&
-          it._stats.compendiumSource === itemData._stats.compendiumSource
-        );
-      });
+  async _replaceItem(event, itemData, sourceItem) {
+    const existingItem = this._getExistingEquivalentItem(event, sourceItem);
 
-    /** @type {pf1.documents.item.ItemPF | pf1.documents.item.ItemPF<pf1.models.item.RaceModel> | null} */
-    let existingItem;
-    // Ignore existing items if there's more than 1 matching
-    if (priorItems.length > 1) existingItem = null;
-    // Otherwise limit to the found existing item
-    else existingItem = priorItems[0];
-
-    // Race needs special handling
-    const isRace = itemData.type === "race";
-    if (isRace) existingItem = this.actor.race;
+    const isRace = sourceItem.type === "race";
 
     /** @type {"replace" | "cancel" | "copy" | null} */
     let dialogResult = existingItem ? "copy" : "replace";
@@ -4641,6 +4620,40 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       default:
         return true;
     }
+  }
+
+  /**
+   * @param {Event} event
+   * @param {pf1.documents.item.ItemPF} item
+   * @returns
+   */
+  _getExistingEquivalentItem(event, item) {
+    // Race needs special handling
+    if (item.type === "race") return this.actor.race;
+
+    /**
+     * Existing items matching current item.
+     *
+     * @type {Array<pf1.documents.item.ItemPF>}
+     */
+    const priorItems =
+      !item.isPhysical &&
+      this.actor.itemTypes[item.type]?.filter((it) => {
+        return (
+          it.name === item.name &&
+          it.subType === item.subType &&
+          it._stats.compendiumSource === item._stats.compendiumSource
+        );
+      });
+
+    /** @type {pf1.documents.item.ItemPF | pf1.documents.item.ItemPF<pf1.models.item.RaceModel> | null} */
+    let existingItem;
+    // Ignore existing items if there's more than 1 matching
+    if (priorItems.length > 1) existingItem = null;
+    // Otherwise limit to the found existing item
+    else existingItem = priorItems[0];
+
+    return existingItem;
   }
 
   /**
@@ -4848,7 +4861,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       }
 
       // Replace item prompt
-      const handled = await this._replaceItem(itemData, source);
+      const handled = await this._replaceItem(event, itemData, source);
       if (handled) continue;
 
       const newItem = new Item.implementation(itemData, { parent: this.actor });
