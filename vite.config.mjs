@@ -58,7 +58,7 @@ const config = defineConfig(({ command, mode }) => {
       reportCompressedSize: true,
       lib: {
         name: "pf1",
-        entry: "pf1.mjs",
+        entry: "module/pf1.mjs",
         formats: ["es"],
         fileName: () => "pf1.js",
       },

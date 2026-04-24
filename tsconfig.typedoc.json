@@ -1,8 +1,9 @@
 {
-  "extends": "./tsconfig.json",
+  "extends": "./module/tsconfig.json",
   "compilerOptions": {
     // Typedoc explodes if the following are enabled
     "composite": false,
     "declaration": false
-  }
+  },
+  "include": ["module/**/*.*"]
 }

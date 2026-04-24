@@ -1,0 +1,41 @@
+{
+  "compilerOptions": {
+    // For making TS happy even though it doesn't matter
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "outDir": "../.tsvoid",
+    "rootDir": ".",
+    // Actual config
+    "target": "esnext",
+    "lib": ["dom", "esnext"],
+    "allowJs": true,
+    "checkJs": false,
+    "moduleResolution": "bundler",
+    "esModuleInterop": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "paths": {
+      "@client/*": ["../foundry/client/*"],
+      "@common/*": ["../foundry/common/*"],
+      "@root/*": ["./*"],
+      "@actor/*": ["./documents/actor/*"],
+      "@item/*": ["./documents/item/*"],
+      "@components/*": ["./components/*"],
+      "@documents/*": ["./documents/*"],
+      "@datafields/*": ["./models/fields/*"],
+      "@models/*": ["./models/*"],
+      "@app/*": ["./applications/*"],
+      "@dice/*": ["./dice/*"],
+      "@utils/*": ["./utils/*"]
+    },
+    "types": []
+  },
+  "include": [
+    "**/*.mjs",
+    "../foundry/client/client.mjs",
+    "../foundry/client/global.d.mts",
+    "../foundry/common/primitives/global.d.mts",
+    "**/*.d.ts"
+  ],
+  "exclude": ["**/node_modules/*", "**/dist/*"]
+}

@@ -21,7 +21,7 @@
  */
 import { ActorPF } from "@actor/actor-pf.mjs";
 import { ItemPF } from "@item/item-pf.mjs";
-import { ContainerSheetPF } from "./module/applications/item/container-sheet.mjs";
+import { ContainerSheetPF } from "./applications/item/container-sheet.mjs";
 import { Action } from "@models/components/action.mjs";
 import { Change } from "@models/components/change.mjs";
 import { ActionUse } from "@root/components/action-use.mjs";

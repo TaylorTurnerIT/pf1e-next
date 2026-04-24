@@ -1,1 +1,1 @@
-import "./pf1.mjs";
+import "./module/pf1.mjs";

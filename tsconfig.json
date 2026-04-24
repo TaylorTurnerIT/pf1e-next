@@ -1,43 +1,7 @@
 {
   "compilerOptions": {
-    // For allowing modules to inherit types
-    "declaration": true,
-    "emitDeclarationOnly": true,
-    "composite": true,
-    "outDir": "./.tsvoid", // Unused but it makes TS happy
-    // Actual config
-    "target": "esnext",
-    "lib": ["dom", "esnext"],
-    "allowJs": true,
-    "checkJs": false,
-    "moduleResolution": "bundler",
-    "esModuleInterop": true,
-    "strict": true,
-    "skipLibCheck": true,
-    "paths": {
-      "@client/*": ["./foundry/client/*"],
-      "@common/*": ["./foundry/common/*"],
-      "@root/*": ["./module/*"],
-      "@actor/*": ["./module/documents/actor/*"],
-      "@item/*": ["./module/documents/item/*"],
-      "@components/*": ["./module/components/*"],
-      "@documents/*": ["./module/documents/*"],
-      "@datafields/*": ["./module/models/fields/*"],
-      "@models/*": ["./module/models/*"],
-      "@app/*": ["./module/applications/*"],
-      "@dice/*": ["./module/dice/*"],
-      "@utils/*": ["./module/utils/*"]
-    },
-    "types": []
+    "composite": true
   },
-  "include": [
-    "pf1.mjs",
-    "module/**/*.mjs",
-    "*.js",
-    "foundry/client/client.mjs",
-    "foundry/client/global.d.mts",
-    "foundry/common/primitives/global.d.mts",
-    "**/*.d.ts"
-  ],
-  "exclude": ["node_modules", "dist", "**/node_modules/*"]
+  "files": [],
+  "references": [{ "path": "./module" }]
 }

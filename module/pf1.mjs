@@ -6,7 +6,7 @@
 
 // Imports for side effects
 if (import.meta.env.DEV) {
-  import("./css/dev-mode.css");
+  import("../css/dev-mode.css");
   import("@root/dev-mode.mjs");
 }
 

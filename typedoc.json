@@ -5,14 +5,14 @@
   "name": "Pathfinder 1e for Foundry VTT",
   "logLevel": "Error",
   "emit": "docs",
-  "basePath": ".",
+  "basePath": "./module",
   "externalPattern": ["@foundry/**/*.mjs", "node_modules/**/*", "foundry/**/*.*"],
   "excludeExternals": true,
   "categorizeByGroup": false,
   "defaultCategory": "General",
   "categoryOrder": ["General", "Document"],
   "internalModule": "<types>",
-  "entryPoints": ["hooks.d.ts", "pf1.mjs"],
+  "entryPoints": ["module/hooks.d.ts", "module/pf1.mjs"],
   "plugin": ["typedoc-plugin-missing-exports", "./tools/typedoc/translations.mjs", "./tools/typedoc/next-version.mjs"],
   "compilerOptions": {
     "checkJs": false
