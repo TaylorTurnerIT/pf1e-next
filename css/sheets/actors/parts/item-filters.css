@@ -48,20 +48,24 @@
       .filter-rule {
         text-align: center;
         font-size: var(--font-size-12);
-        border-bottom: 3px solid var(--color-border);
+        border-bottom: 3px solid var(--pf1-filter-border, transparent);
         white-space: nowrap;
+
+        color: var(--color-text-subtle);
 
         &.special {
           flex: 0 1.25em;
         }
 
         &:hover {
+          color: var(--color-text-secondary);
           text-shadow: 0 0 4px red;
-          border-bottom: 3px solid var(--pf1-tan);
+          border-bottom: 3px solid var(--pf1-filter-hover-border, transparent);
         }
 
         &.active {
-          border-bottom: 3px solid var(--pf1-crimson);
+          color: var(--color-text-primary);
+          border-bottom: 3px solid var(--pf1-filter-active-border, transparent);
         }
       }
     }

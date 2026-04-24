@@ -8,6 +8,29 @@ declare module "./actor-sheet.mjs" {
     LOCKED = "locked",
   }
 
+  type SectionConfig = {
+    label: string;
+    filters: SectionFilter[];
+    interface: {
+      create: boolean;
+      actions: boolean;
+      equip: boolean | Function;
+      slots: boolean;
+      types: boolean;
+    };
+    browse: {
+      category: string;
+      type: string;
+    };
+    create?: object;
+    sort: number;
+  };
+
+  type SheetCategory = {
+    key: string;
+    sections: SectionConfig[];
+  };
+
   type SourceGroup = {
     sources: Array<pf1.components.SourceInfo>;
     label?: string;

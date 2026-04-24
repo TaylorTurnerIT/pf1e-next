@@ -4099,7 +4099,6 @@ export const sheetSections = /** @type {const} */ ({
   combat: {
     weapon: {
       label: "PF1.Inventory.Category.weapon",
-      hideEmpty: true,
       sort: 1_000,
     },
     weaponLike: {
@@ -4122,7 +4121,6 @@ export const sheetSections = /** @type {const} */ ({
     },
     classFeat: {
       label: "PF1.Subtypes.Item.feat.classFeat.many",
-      hideEmpty: true,
       sort: 3_000,
     },
     ability: {
@@ -4136,12 +4134,10 @@ export const sheetSections = /** @type {const} */ ({
     },
     feat: {
       label: "PF1.Subtypes.Item.feat.feat.many",
-      hideEmpty: true,
       sort: 3_200,
     },
     racial: {
       label: "PF1.Subtypes.Item.feat.racial.many",
-      hideEmpty: true,
       sort: 4_000,
     },
     racialAbility: {
@@ -4155,7 +4151,6 @@ export const sheetSections = /** @type {const} */ ({
     },
     spell: {
       label: "PF1.Spells",
-      hideEmpty: true,
       sort: 8_000,
     },
     item: {
@@ -4169,17 +4164,14 @@ export const sheetSections = /** @type {const} */ ({
     },
     equipment: {
       label: "PF1.Inventory.Category.equipment",
-      hideEmpty: true,
       sort: 10_500,
     },
     consumable: {
       label: "PF1.Inventory.Category.consumable",
-      hideEmpty: true,
       sort: 10_700,
     },
     miscFeat: {
       label: "PF1.Feature.many", // "PF1.FeaturesSubtypes.Item.feat.misc.Plural", // BUG: Identical label with English to the following
-      hideEmpty: true,
       sort: 15_000,
     },
     misc: {

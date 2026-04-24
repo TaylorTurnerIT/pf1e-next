@@ -30,12 +30,17 @@
   /* TODO: Make these colors more meaningful */
   /* in terms of what they're for rather than what color they are */
   --pf1-red: #da0000;
+  --pf1-pale-red: #9f2f31;
   --pf1-crimson: #44191a;
   --pf1-rust: #782e22;
   --pf1-olive: #4b4a44;
   --pf1-tan: #7a7971;
   --pf1-beige: #b5b3a4;
   --pf1-faint: #c9c7b8;
+
+  --pf1-filter-border: var(--pf1-beige);
+  --pf1-filter-active-border: var(--pf1-pale-red);
+  --pf1-filter-hover-border: var(--pf1-tan);
 
   --pf1-dark-ochre: #978100; /* NOT USED */
   --pf1-sienna: #d68a59; /* NOT USED */
@@ -129,6 +134,10 @@
     --pf1-border-dark: #333;
 
     --pf1-dark-bg-0: rgba(115, 97, 86, 0.2);
+
+    --pf1-filter-border: var(--pf1-olive);
+    --pf1-filter-active-border: var(--pf1-pale-red);
+    --pf1-filter-hover-border: var(--pf1-rust);
 
     --pf1-nav-bg: var(--table-header-bg-color);
     --pf1-control-color: var(--pf1-text-link);

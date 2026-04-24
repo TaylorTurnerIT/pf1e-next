@@ -296,6 +296,9 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
     return context;
   }
 
+  /**
+   * @param {ReturnType<typeof this._prepareContext>} context
+   */
   _buildMagicItemList(context) {
     // Create a table of magic items, only for GM
     if (game.user.isGM) {
@@ -431,16 +434,15 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
     });
   }
 
-  /**
-   * @protected
-   * @param {object} context - Context
-   */
-  _prepareSpellbooks(context) {
+  /** @inheritDoc */
+  _prepareItemSections(context) {
+    super._prepareItemSections(context);
+
     const spells = context.items.filter((i) => i.type === "spell");
 
     // Add to combat tab where appropriate
-    const cspells = context.attacks.find((c) => c.id === "spell");
-    if (cspells) cspells.items = spells.filter((i) => i.document.system.showInCombat);
+    const cSpells = context.attacks.find((c) => c.id === "spell");
+    if (cSpells) cSpells.items = spells.filter((i) => i.document.system.showInCombat);
 
     // Organize Spellbook
     let hasSpellbooks = false;
@@ -482,6 +484,14 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
     }
 
     context.spellbooks = spellbookSections;
+
+    if (context.spellbooks) {
+      for (const [bookId, sb] of Object.entries(context.spellbooks)) {
+        if (!sb.inUse) continue;
+        if (!sb.sections) console.warn(bookId, sb);
+        context.itemCategories.push({ key: `spellbook-${bookId}`, sections: sb.sections });
+      }
+    }
   }
 
   /* --- SKILLS --- */
@@ -490,7 +500,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
    * Prepare adventure/background skill distinction if needed.
    *
    * @internal
-   * @param {object} context
+   * @param {ReturnType<typeof this._prepareContext>} context
    */
   _prepareSkillsets(context) {
     const skills = context.skills;
@@ -525,7 +535,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
    * Calculate used and available skill ranks.
    *
    * @internal
-   * @param {object} context - HBS context
+   * @param {ReturnType<typeof this._prepareContext>} context
    */
   _prepareSkills(context) {
     context.useBGSkills = game.settings.get("pf1", "allowBackgroundSkills");
