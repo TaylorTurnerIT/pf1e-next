@@ -1,6 +1,47 @@
 export {};
 
 declare module "./base-item-model.mjs" {
+  /**
+   * Data required to render an item's summary or chat card, including descriptions and properties/tags/labels
+   */
+  type ChatData = object &
+    Partial<{
+      /**
+       * The item's enriched description as appropriate for the current user
+       */
+      description: string;
+
+      /**
+       * The item's full enriched description when identified
+       */
+      identifiedDescription: string;
+
+      /**
+       * The item's enriched description when unidentified
+       */
+      unidentifiedDescription: string;
+
+      /**
+       * Additional header
+       */
+      headerDescription: string;
+
+      /**
+       * Additional footer
+       */
+      footerDescription: string;
+
+      /**
+       * The enriched description of a specific action
+       */
+      actionDescription?: string;
+
+      /**
+       * Additional label groups for the item and the action
+       */
+      properties: LabelGroup[];
+    }>;
+
   interface BaseItemModel {
     /**
      * @hidden

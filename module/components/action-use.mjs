@@ -267,7 +267,7 @@ export class ActionUse {
   /**
    * Creates and renders an attack roll dialog, and returns a result.
    *
-   * @returns {Promise<ActionFormData|null>} - Attack dialog result or null if cancelled.
+   * @returns {Promise<ActionFormData | null>} - Attack dialog result or null if cancelled.
    */
   async promptUse() {
     return pf1.applications.ActionDialog.wait(this);
@@ -1701,8 +1701,6 @@ export class ActionUse {
    * @returns {Promise<ChatMessage | SharedActionData>}
    */
   async postMessage() {
-    this.shared.chatTemplate ||= "systems/pf1/templates/chat/attack-roll.hbs";
-
     if (Hooks.call("pf1PreDisplayActionUse", this) === false) return this.shared;
 
     // Return early if no chat message is to be provided

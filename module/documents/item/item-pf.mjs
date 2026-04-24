@@ -718,152 +718,39 @@ export class ItemPF extends foundry.documents.Item {
   /**
    * Use
    *
-   * Triggers action use workflow.
+   * Wrapper for {@link pf1.models.components.Action.use() Action.use()} with action selection.
    *
    * @category User
    * @see {@link SharedActionData}
-   * @param {object} options - Options
-   * @param {string} [options.actionId=""] - The ID of the action to use, defaults to the first action
-   * @param {number} [options.cost=null] - Cost override. Replaces charge cost or slot cost as appropriate.
-   * @param {PointerEvent | null} [options.ev=null] - The event that triggered the use, if any
-   * @param {boolean} [options.skipDialog=game.settings.get("pf1", "skipActionDialogs")] - Whether to skip the dialog for this action
-   * @param {boolean} [options.chatMessage=true] - Whether to send a chat message for this action
-   * @param {string} [options.dice=pf1.dice.D20RollPF.standardRoll] - The base dice to roll for this action
-   * @param {string} [options.rollMode] - The roll mode to use for the chat message
-   * @param {TokenDocument} [options.token] Token this action is for, if any.
-   * @param {UseOptions} [options.options={}] Additional use options.
-   * @throws {Error} - On some invalid inputs.
+   * @param {object} options - Options passed to {@link pf1.models.components.Action.use() Action#use()}
    * @returns {Promise<ActionUse | SharedActionData | void>} - Action use, shared data, or nothing.
    */
-  async use({
-    actionId = "",
-    cost = null,
-    ev = null,
-    skipDialog = game.settings.get("pf1", "skipActionDialogs"),
-    chatMessage = true,
-    dice = pf1.dice.D20RollPF.standardRoll,
-    rollMode,
-    token,
-    options = {},
-  } = {}) {
-    if (ev?.shiftKey) skipDialog = !skipDialog;
-
-    rollMode ||= game.settings.get("core", "rollMode");
-
-    const scene = game.scenes.viewed;
-    if (scene) {
-      token ||= this.actor?.getDependentTokens({ scenes: [scene] })[0];
-    }
-
-    if (ev?.originalEvent) ev = ev.originalEvent;
-
-    if (cost !== null && !Number.isSafeInteger(cost)) throw new Error(`Invalid value for cost override: ${cost}`);
-
-    if (options.held) {
-      // Convert human friendly options to internal types
-      if (options.held === "twohanded") options.held = "2h";
-      else if (options.held === "offhand") options.held = "oh";
-    }
-
-    // Prepare variables
-    /** @type {SharedActionData} */
-    const shared = {
-      event: ev,
-      action: null,
-      item: null,
-      token: null,
-      rollData: {},
-      formData: {},
-      skipDialog,
-      chatMessage,
-      dice,
-      cost,
-      fullAttack: true,
-      useOptions: options,
-      attackBonus: [],
-      damageBonus: [],
-      attacks: [],
-      chatAttacks: [],
-      rollMode,
-      useMeasureTemplate: false,
-      useTargets: false,
-      conditionals: null,
-      conditionalPartsCommon: {},
-      casterLevelCheck: false, // TODO: Move to use-options
-      concentrationCheck: false, // TODO: Move to use-options
-      scriptData: {},
-    };
-
-    // Prevent reassigning the ActionUse's item and token
-    Object.defineProperties(shared, {
-      item: { value: this, writable: false, enumerable: true },
-      token: { value: token, writable: false, enumerable: true },
-    });
-
-    // Old use method
-    if (!this.hasAction) {
-      await this._executeScriptCalls("use", {}, shared);
-      rollMode = shared.rollMode || rollMode;
-      if (shared.reject) return shared;
-
-      // Deduct charges
-      if (this.isCharged) {
-        const chargeCost = cost ?? this.getDefaultChargeCost();
-        if (this.charges < chargeCost) {
-          if (this.isSingleUse) {
-            return void ui.notifications.warn(game.i18n.localize("PF1.Error.NoQuantity"));
-          }
-          return void ui.notifications.warn("PF1.Error.InsufficientCharges", { format: { name: this.name } });
-        }
-
-        await this.addCharges(-chargeCost);
-      }
-
-      if (shared.hideChat !== true && chatMessage) {
-        shared.descriptionOnly = true;
-        shared.message = await this.displayCard({ rollMode });
-      }
-
-      await this._executeScriptCalls("postUse", {}, shared);
-
-      return shared;
+  async use({ actionId, ...options } = {}) {
+    if (this.actions.size === 0) {
+      ui.notifications.error("DEV! Can not use an item with no actions!");
     }
 
     /** @type {Action | undefined} */
     let action;
     if (actionId) {
       action = this.actions.get(actionId);
-      if (!action) throw new Error(`Could not find action by ID "${actionId}"`);
-    } else if (this.actions.size > 1 && skipDialog !== true) {
-      const actionId = await pf1.applications.ActionSelector.open({ document: this });
+    } else if (this.actions.size > 1 && options.skipDialog !== true) {
+      actionId = await pf1.applications.ActionSelector.open({ document: this });
+      if (!actionId) {
+        console.debug(`PF1 | User cancelled use of "${this.name}"`);
+        return null; // No action chosen
+      }
       action = this.actions.get(actionId);
     } else {
       action = this.defaultAction;
     }
 
     if (!action) {
-      console.debug(`PF1 | Cancelled use of "${this.name}"`);
-      return null; // No action chosen
+      ui.notifications.error(`DEV! Action ${actionId} not found!`);
+      throw new Error(`Could not find action by ID of "${actionId}"`);
     }
 
-    // Prevent reassigning the ActionUse's action
-    Object.defineProperties(shared, {
-      action: { value: action, writable: false, enumerable: true },
-    });
-
-    if (shared.useOptions.ammo) {
-      if (action.usesAmmo) {
-        await this.update({ "system.ammo.default": shared.useOptions.ammo });
-      } else {
-        console.error("Attempted to set ammo for action that does not use ammo");
-      }
-    }
-
-    // TODO: Remove this variable usage
-    shared.useMeasureTemplate = action.hasTemplate && game.settings.get("pf1", "placeMeasureTemplateOnQuickRolls");
-    shared.useTargets = action.hasTargets;
-
-    return new pf1.models.components.ActionUse(shared).process({ skipDialog });
+    return action.use(options);
   }
 
   /**

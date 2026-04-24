@@ -3,6 +3,92 @@ import { DamagePartData } from "@models/action/damage-part-model.mjs";
 
 export {};
 
+/**
+ * Additional options for (action) use.
+ */
+export type UseOptions = Partial<{
+  /**
+   * Set primary attack state
+   */
+  primaryAttack: boolean;
+
+  /**
+   * Set caster level check state
+   */
+  clCheck: boolean;
+
+  /**
+   * Set measure template state
+   */
+  measureTemplate: boolean;
+
+  /**
+   * Set power attack state
+   */
+  powerAttack: boolean;
+
+  /**
+   * Set held option
+   */
+  held: "normal" | "2h" | "twohanded" | "oh" | "offhand";
+
+  /**
+   * Ability score damage multiplier
+   */
+  abilityMult: number;
+
+  /**
+   * Ammo item ID to use.
+   */
+  ammo: string;
+
+  /**
+   * Enable _Haste_
+   */
+  haste: boolean;
+
+  /**
+   * Enable _Manyshot_
+   */
+  manyshot: boolean;
+
+  /**
+   * Enable _Rapid Shot_
+   */
+  rapidShot: boolean;
+
+  /**
+   * Enable _Point-Blank Shoot_
+   */
+  pointBlankShot: boolean;
+
+  /**
+   * Override _Enhancement Bonus_
+   */
+  enhancement: number;
+
+  /**
+   * Range increment
+   *
+   * Defaults to first increment where you get no penalties.
+   *
+   * @defaultValue `1`
+   */
+  rangeIncrement: number;
+
+  /**
+   * Penalty per increment exceeding the first.
+   *
+   * @defaultValue `2`
+   */
+  rangeIncrementPenalty: number;
+
+  /**
+   * Declare if targets should be shown on the chat card.
+   */
+  useTargets: boolean;
+}>;
+
 declare module "./action.mjs" {
   // TODO (jsdoc): document the properties as well as the scope of the interface
   interface ConditionalTargetEntry {

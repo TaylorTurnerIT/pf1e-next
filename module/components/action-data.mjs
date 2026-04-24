@@ -1,0 +1,232 @@
+/** @import { UseOptions } from "../models/components/action" */
+
+/**
+ * A common data object used to store and share data between stages of an action's usage.
+ *
+ * @see {@link ActionUse}
+ */
+export class ActionData {
+  /** @type {Event} */
+  #EVENT = null;
+  /** @type {pf1.models.components.Action} */
+  #ACTION = null;
+  /** @type {TokenDocumentPF} */
+  #TOKEN = null;
+
+  /**
+   * Triggering event if any.
+   *
+   * @type {Event | null}
+   */
+  get event() {
+    return this.#EVENT;
+  }
+
+  /**
+   * Action this usage is based on.
+   *
+   * @type {pf1.models.components.Action}
+   */
+  get action() {
+    return this.#ACTION;
+  }
+
+  /**
+   * Item this action belongs to.
+   *
+   * @type {pf1.documents.item.ItemPF | null}
+   */
+  get item() {
+    return this.action.item;
+  }
+
+  /**
+   * Token for the origin actor.
+   *
+   * @type {TokenDocumentPF | null}
+   */
+  get token() {
+    return this.#TOKEN;
+  }
+
+  /**
+   * @type {ActorPF | null}
+   */
+  get actor() {
+    return this.action.actor;
+  }
+
+  /**
+   *Roll data object used for all rolls in the action
+   */
+  rollData = {};
+  /**
+   * Whether a chat message should be created at the end of the action's usage.
+   *
+   * @defaultValue `true`
+   */
+  chatMessage = true;
+  /**
+   * Created chat message.
+   *
+   * Only available in post-use.
+   *
+   * @type {ChatMessagePF | null}
+   */
+  message = null;
+  /**
+   * Data to be passed to {@link ChatMessage.create}, excluding `content` rendered using {@link templateData} and {@link template}.
+   */
+  chatData = {};
+
+  /**
+   * Base Dice
+   *
+   * The base dice used for the action's attack rolls.
+   *
+   * @defaultValue Value of {@link pf1.dice.D20RollPF.standardRoll}
+   */
+  dice;
+  cost;
+  /**
+   * Whether the action is a full attack.
+   *
+   * @defaultValue `true`
+   */
+  fullAttack = true;
+  /**
+   * Bonus values to be added to the attack roll formula
+   *
+   * @type {Formula[]}
+   */
+  attackBonus = [];
+  /**
+   * Bonus values to be added to the damage roll formula
+   *
+   * @type {Formula[]}
+   */
+  damageBonus = [];
+  /**
+   * Array of attacks
+   *
+   * @type {AttackInstance}
+   */
+  attacks = [];
+  /**
+   * Array of chat attacks for this action's use
+   *
+   * @type {pf1.components.ChatAttack[]}
+   */
+  chatAttacks = [];
+  /**
+   * The roll mode to be used for the creation of the chat message.
+   *
+   * @defaultValue Value of `core.rollMode` setting.
+   */
+  rollMode;
+  /**
+   * Declares whether the action targets tokens.
+   */
+  useTargets = false;
+  /**
+   * Targeted tokens
+   *
+   * @type {Set<Token>}
+   */
+  targets = new Set();
+  /**
+   * Conditionals
+   *
+   * @type {object[] | null}
+   */
+  conditionals = null;
+  /**
+   * Common conditionals
+   */
+  conditionalPartsCommon = {};
+  /**
+   * Will caster level check be needed?
+   */
+  casterLevelCheck = false; // TODO= Move to use-options
+  /**
+   * Will concentration check be needed?
+   */
+  concentrationCheck = false; // TODO= Move to use-options
+  /**
+   * Return data from script calls
+   */
+  scriptData = {};
+
+  /**
+   * Whether to use a measure template
+   */
+  useMeasureTemplate = false;
+  /**
+   * Template documents after being placed.
+   *
+   * @type {foundry.documents.MeasuredTemplateDocument[]}
+   */
+  templates = [];
+  /**
+   * The number of templates to be used.
+   *
+   * @defaultValue 1
+   */
+  templateCount = 0;
+
+  /**
+   * The template to be used for the creation of the chat message.
+   */
+  chatTemplate = "systems/pf1/templates/chat/attack-roll.hbs";
+  /**
+   * Data used to render the chat card template.
+   */
+  templateData = {};
+
+  /**
+   * Usage options
+   *
+   * @type {UseOptions}
+   */
+  useOptions;
+  /**
+   * Baseline configuration
+   *
+   * @type {ActionFormData}
+   */
+  config = {};
+  /**
+   * Overrides
+   */
+  overrides = {};
+  /**
+   * Baseline values
+   */
+  baseline = {};
+  /**
+   * Form data
+   *
+   * @type {ActionFormData}
+   */
+  formData = {};
+
+  constructor(action, useOptions, context) {
+    const { token, event, rollMode } = context;
+
+    this.#ACTION = action;
+    this.#EVENT = event ?? null;
+    this.#TOKEN = token ?? null;
+
+    this.useOptions = useOptions;
+
+    this.useMeasureTemplate = action.hasTemplate;
+    this.useTargets = action.hasTargets;
+
+    this.rollMode = rollMode;
+
+    // Adjust measure template usage if skipping
+    if (this.useMeasureTemplate) {
+      if (useOptions.skipDialog) this.useMeasureTemplate = game.settings.get("pf1", "placeMeasureTemplateOnQuickRolls");
+    }
+  }
+}

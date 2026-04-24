@@ -1,0 +1,5 @@
+{
+  "issue": "",
+  "type": "API",
+  "message": "⚠️ `ItemPF#use()` functionality moved wholly to actions and can no longer be called for items with no actions."
+}

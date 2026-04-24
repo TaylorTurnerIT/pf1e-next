@@ -148,7 +148,7 @@ export default [
       "jsdoc/tag-lines": ["error", "any", { startLines: 1 }],
       "jsdoc/check-tag-names": [
         "error",
-        { definedTags: ["hidden", "alpha", "experimental", "since", "hooks", "category", "bug"] },
+        { definedTags: ["hidden", "alpha", "experimental", "since", "hooks", "category", "bug", "defaultValue"] },
       ],
       "jsdoc/no-defaults": "off",
       "jsdoc/require-jsdoc": "off", // ["warn", { enableFixer: false }],
