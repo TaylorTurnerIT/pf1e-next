@@ -4337,8 +4337,6 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     if (set.has(filter)) set.delete(filter);
     else set.add(filter);
 
-    console.log(this);
-
     this.render();
   }
 
