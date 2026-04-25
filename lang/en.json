@@ -1600,6 +1600,7 @@
       "immuneToMorale": "Immune to Morale Effects"
     },
     "Error": {
+      "NoActionUse": "Can not use items with no actions!",
       "NoActorPermission": "You are not authorized to control this actor",
       "NoActorPermissionAlt": "You are not authorized to control actor \"{name}\"",
       "NoItemPermission": "You are not authorized to modify this item.",

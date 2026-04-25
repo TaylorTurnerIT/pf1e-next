@@ -722,13 +722,15 @@ export class ItemPF extends foundry.documents.Item {
    *
    * @category User
    * @see {@link pf1.components.ActionData}
-   * @param options.actionId
+   * @param {string} [options.actionId]
    * @param {object} options - Options passed to {@link pf1.models.components.Action.use() Action#use()}
+   * @throws {Error} - If attempted to be used with no actions or invalid action ID
    * @returns {Promise<ActionUse | pf1.components.ActionData | void>} - Action use, shared data, or nothing.
    */
   async use({ actionId, ...options } = {}) {
     if (this.actions.size === 0) {
-      ui.notifications.error("DEV! Can not use an item with no actions!");
+      ui.notifications.error("PF1.Error.NoActionUse", { localize: true, console: false });
+      throw new Error("Can not use items with no actions!");
     }
 
     /** @type {Action | undefined} */
@@ -747,7 +749,9 @@ export class ItemPF extends foundry.documents.Item {
     }
 
     if (!action) {
-      ui.notifications.error(`DEV! Action ${actionId} not found!`);
+      ui.notifications.error("PF1.Warning.NoActionInItem", {
+        format: { item: this.name, action: actionId ?? game.i18n.localize("PF1.NonApplicable") },
+      });
       throw new Error(`Could not find action by ID of "${actionId}"`);
     }
 

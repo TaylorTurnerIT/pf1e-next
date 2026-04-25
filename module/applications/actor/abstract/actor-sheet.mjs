@@ -480,7 +480,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       isCharged: system.isCharged,
 
       labels: item.getLabels?.({ actionId: defaultAction?.id, rollData }) ?? {},
-      hasAction: !!defaultAction || item.scriptCalls?.some((sc) => ["use", "postUse"].includes(sc.category)) || false,
+      hasAction: !!defaultAction,
       showIdentified: system.showIdentified !== false,
       // Some non-physical items simulate broken state
       isBroken: system.isBroken ?? false,
