@@ -3790,7 +3790,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
     const recipient = await pf1.utils.dialog.getActor({
       window: {
-        title: game.i18n.localize("PF1.GiveItemToActor"),
+        title: "PF1.GiveItem",
       },
       actors: targets,
     });
