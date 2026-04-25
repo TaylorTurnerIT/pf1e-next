@@ -61,7 +61,7 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   _initializeApplicationOptions(options) {
     options = super._initializeApplicationOptions(options);
 
-    options.uniqueId = options.scriptCall.parent.uuid.replaceAll(".", "-") + "-" + options.scriptCall.id;
+    options.uniqueId = options.scriptCall.document.uuid.replaceAll(".", "-") + "-" + options.scriptCall.id;
 
     return options;
   }
@@ -72,7 +72,7 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
    * @returns {pf1.documents.item.ItemPF} - The item the scriptCall belongs to
    */
   get item() {
-    return this.scriptCall.parent;
+    return this.scriptCall.document;
   }
 
   /* -------------------------------------------- */

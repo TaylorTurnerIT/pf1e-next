@@ -1445,7 +1445,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
 
     // Find semi-unique name
     let i = 1;
-    const baseName = game.i18n.localize("PF1.ScriptCalls.NewName");
+    const baseName = game.i18n.localize("PF1.ScriptCall.NewName");
     let name = baseName;
     const names = new Set(this.item.scriptCalls?.map((s) => s.name) ?? []);
     while (names.has(name)) {

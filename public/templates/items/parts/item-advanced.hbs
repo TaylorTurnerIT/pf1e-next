@@ -101,29 +101,29 @@
   </h3>
 
   {{#each scriptCalls}}
-  <ol class="item-list" {{#each dataset}}data-{{@key}}="{{this}}"{{/each}}>
-    <li class="item-list-header">
-      {{#if tooltip}}
-      <i class="item-image no-hover fa-solid fa-info fa-fw item-info" data-tooltip="{{tooltip}}"></i>
-      {{/if}}
-      <div class="item-name">
-        <h3>{{name}}</h3>
-      </div>
-
-      <div class="item-detail item-priority">
-        <i class="fa-solid fa-sort-numeric-down-alt" data-tooltip="PF1.Priority"></i>
-      </div>
-
-      {{#if @root.isGM}}
-      <div class="item-detail item-hidden">
-        <i class="fa-solid fa-eye-slash" data-tooltip="PF1.Hidden"></i>
-      </div>
-      {{/if}}
-
-      <div class="item-controls"></div>
-    </li>
-
+  <ol class="item-groups-list" {{#each dataset}}data-{{@key}}="{{this}}"{{/each}}>
     <ol class="item-list">
+      <li class="item-list-header">
+        {{#if tooltip}}
+        <i class="item-image no-hover fa-solid fa-info fa-fw item-info" data-tooltip="{{tooltip}}"></i>
+        {{/if}}
+        <div class="item-name">
+          <h3>{{name}}</h3>
+        </div>
+
+        <div class="item-detail item-priority">
+          <i class="fa-solid fa-sort-numeric-down-alt" data-tooltip="PF1.Priority"></i>
+        </div>
+
+        {{#if @root.isGM}}
+        <div class="item-detail item-hidden">
+          <i class="fa-solid fa-eye-slash" data-tooltip="PF1.Hidden"></i>
+        </div>
+        {{/if}}
+
+        <div class="item-controls"></div>
+      </li>
+
       {{#each items}}
       <li class="item script flexrow" data-script-id="{{id}}">
         <div class="item-image no-hover" {{#if img}}style='background-image: url({{img}})'{{/if}}></div>

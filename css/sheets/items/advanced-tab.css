@@ -1,9 +1,10 @@
 .pf1.sheet.item .window-content {
   .tab.advanced {
-    > .flags {
+    > .flags,
+    .script-calls {
       display: flex;
       flex-flow: column nowrap;
-      gap: 0.5rem;
+      gap: 0.3rem;
     }
 
     header.information {

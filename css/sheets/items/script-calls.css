@@ -1,5 +1,5 @@
 .pf1.sheet.item {
-  .window-content {
+  :where(.window-content) {
     .script-calls {
       .form-header {
         display: flex;

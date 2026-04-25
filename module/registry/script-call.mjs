@@ -40,45 +40,45 @@ export class ScriptCalls extends Registry {
     // Use
     use: {
       itemTypes: ["attack", "buff", "feat", "loot", "equipment", "implant", "consumable", "spell", "weapon"],
-      name: "PF1.ScriptCalls.Use.Name",
-      info: "PF1.ScriptCalls.Use.Info",
+      name: "PF1.ScriptCalls.use.Name",
+      info: "PF1.ScriptCalls.use.Info",
       cancelable: true,
     },
     // Post-Use
     postUse: {
       itemTypes: ["attack", "buff", "feat", "loot", "equipment", "implant", "consumable", "spell", "weapon"],
-      name: "PF1.ScriptCalls.PostUse.Name",
-      info: "PF1.ScriptCalls.PostUse.Info",
+      name: "PF1.ScriptCalls.postUse.Name",
+      info: "PF1.ScriptCalls.postUse.Info",
     },
     // Equip
     equip: {
       itemTypes: ["weapon", "equipment", "loot"],
-      name: "PF1.ScriptCalls.Equip.Name",
-      info: "PF1.ScriptCalls.Equip.Info",
+      name: "PF1.ScriptCalls.equip.Name",
+      info: "PF1.ScriptCalls.equip.Info",
     },
     // Implant
     implant: {
       itemTypes: ["implant"],
-      name: "PF1.ScriptCalls.Implant.Name",
-      info: "PF1.ScriptCalls.Implant.Info",
+      name: "PF1.ScriptCalls.implant.Name",
+      info: "PF1.ScriptCalls.implant.Info",
     },
     // Toggle
     toggle: {
       itemTypes: ["buff", "feat"],
-      name: "PF1.ScriptCalls.Toggle.Name",
-      info: "PF1.ScriptCalls.Toggle.Info",
+      name: "PF1.ScriptCalls.toggle.Name",
+      info: "PF1.ScriptCalls.toggle.Info",
     },
     // Change Quantity
     changeQuantity: {
       itemTypes: ["loot", "equipment", "weapon", "implant", "consumable", "container"],
-      name: "PF1.ScriptCalls.ChangeQuantity.Name",
-      info: "PF1.ScriptCalls.ChangeQuantity.Info",
+      name: "PF1.ScriptCalls.changeQuantity.Name",
+      info: "PF1.ScriptCalls.changeQuantity.Info",
     },
     // Change Level
     changeLevel: {
       itemTypes: ["buff", "class"],
-      name: "PF1.ScriptCalls.ChangeLevel.Name",
-      info: "PF1.ScriptCalls.ChangeLevel.Info",
+      name: "PF1.ScriptCalls.changeLevel.Name",
+      info: "PF1.ScriptCalls.changeLevel.Info",
     },
   });
 }

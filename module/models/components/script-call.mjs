@@ -54,7 +54,7 @@ export class ScriptCall extends CompactingMixin(ReplaceableSourceMixin(PreparedM
         readonly: true,
         initial: () => foundry.utils.randomID(8),
       }),
-      name: new fields.StringField({ required: true, initial: () => game.i18n.localize("PF1.ScriptCalls.NewName") }),
+      name: new fields.StringField({ required: true, initial: () => game.i18n.localize("PF1.ScriptCall.NewName") }),
       img: new fields.FilePathField({ ...optional, blank: false, categories: ["IMAGE"] }),
       type: new fields.StringField({ ...optional, blank: false, nullable: false, choices: ["script", "macro"] }),
       value: new fields.StringField({ required: true, nullable: false, blank: true }),
@@ -91,6 +91,18 @@ export class ScriptCall extends CompactingMixin(ReplaceableSourceMixin(PreparedM
 
   get isMacro() {
     return this.type === "macro";
+  }
+
+  /**
+   * Parent document
+   *
+   * @category Document
+   * @type {ItemPF | undefined}
+   */
+  get document() {
+    const parent = this.parent;
+    if (parent instanceof foundry.abstract.TypeDataModel) return parent.parent;
+    return parent;
   }
 
   /**
