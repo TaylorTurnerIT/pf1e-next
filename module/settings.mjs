@@ -66,14 +66,15 @@ export class SystemOfUnits {
  * Register System Settings
  */
 export function registerSystemSettings() {
+  const { fields } = foundry.data;
+
   /**
    * Track the system version upon which point a migration was last applied
    */
   game.settings.register("pf1", "systemMigrationVersion", {
     scope: "world",
+    type: new fields.StringField({ initial: "0.0.0" }),
     config: false,
-    type: String,
-    default: "0.0.0",
     onChange: (value) => {
       // Remove interaction blocker if updated to current version
       if (value === game.system.version) {
@@ -87,9 +88,8 @@ export function registerSystemSettings() {
    */
   game.settings.register("pf1", "firstLaunch", {
     scope: "world",
+    type: new fields.BooleanField({ initial: true }),
     config: false,
-    type: Boolean,
-    default: true,
   });
 
   /**
@@ -97,18 +97,16 @@ export function registerSystemSettings() {
    */
   game.settings.register("pf1", "changelogVersion", {
     scope: "client",
+    type: new fields.StringField({ initial: "0.74.9" }),
     config: false,
-    type: String,
-    default: "0.74.9",
   });
   /**
    * Don't automatically show changelog
    */
   game.settings.register("pf1", "dontShowChangelog", {
     scope: "client",
+    type: new fields.BooleanField({ initial: false }),
     config: false,
-    type: Boolean,
-    default: false,
   });
 
   // Health configuration
@@ -209,9 +207,8 @@ export function registerSystemSettings() {
     name: "PF1.SETTINGS.Canvas.MeasureStyle",
     hint: "PF1.SETTINGS.Canvas.MeasureStyleHint",
     scope: "world",
+    type: new fields.BooleanField({ initial: true }),
     config: true,
-    default: true,
-    type: Boolean,
     onChange: (value) => {
       pf1.settings.measure = value;
     },
@@ -224,13 +221,16 @@ export function registerSystemSettings() {
     name: "PF1.SETTINGS.Units.System",
     hint: "PF1.SETTINGS.Units.SystemHint",
     scope: "world",
+    type: new fields.StringField({
+      initial: "imperial",
+      required: true,
+      blank: false,
+      choices: {
+        imperial: "PF1.SETTINGS.Units.Imperial",
+        metric: "PF1.SETTINGS.Units.Metric",
+      },
+    }),
     config: true,
-    default: "imperial",
-    type: String,
-    choices: {
-      imperial: "PF1.SETTINGS.Units.Imperial",
-      metric: "PF1.SETTINGS.Units.Metric",
-    },
     requiresReload: true,
     onChange: () => {
       pf1.settings.distance = new SystemOfUnits(pf1.utils.getDistanceSystem(), true);
@@ -245,14 +245,17 @@ export function registerSystemSettings() {
     name: "PF1.SETTINGS.Units.Distance",
     hint: "PF1.SETTINGS.Units.DistanceHint",
     scope: "world",
+    type: new fields.StringField({
+      initial: "default",
+      required: true,
+      blank: false,
+      choices: {
+        default: "PF1.Default",
+        imperial: "PF1.SETTINGS.Units.ImperialDistance",
+        metric: "PF1.SETTINGS.Units.MetricDistance",
+      },
+    }),
     config: true,
-    default: "default",
-    type: String,
-    choices: {
-      default: "PF1.Default",
-      imperial: "PF1.SETTINGS.Units.ImperialDistance",
-      metric: "PF1.SETTINGS.Units.MetricDistance",
-    },
     requiresReload: true,
     onChange: () => {
       pf1.settings.distance = new SystemOfUnits(pf1.utils.getDistanceSystem(), true);
@@ -266,14 +269,17 @@ export function registerSystemSettings() {
     name: "PF1.SETTINGS.Units.Weight",
     hint: "PF1.SETTINGS.Units.WeightHint",
     scope: "world",
+    type: new fields.StringField({
+      initial: "default",
+      required: true,
+      blank: false,
+      choices: {
+        default: "PF1.Default",
+        imperial: "PF1.SETTINGS.Units.ImperialWeight",
+        metric: "PF1.SETTINGS.Units.MetricWeight",
+      },
+    }),
     config: true,
-    default: "default",
-    type: String,
-    choices: {
-      default: "PF1.Default",
-      imperial: "PF1.SETTINGS.Units.ImperialWeight",
-      metric: "PF1.SETTINGS.Units.MetricWeight",
-    },
     requiresReload: true,
     onChange: () => {
       pf1.settings.weight = new SystemOfUnits(pf1.utils.getWeightSystem(), false);
@@ -287,12 +293,16 @@ export function registerSystemSettings() {
     name: "PF1.SETTINGS.OverlandVariant.Label",
     hint: "PF1.SETTINGS.OverlandVariant.Hint",
     scope: "world",
+    type: new fields.StringField({
+      initial: "rounded",
+      required: true,
+      blank: false,
+      choices: {
+        rounded: "PF1.SETTINGS.OverlandVariant.metric.rounded",
+        exact: "PF1.SETTINGS.OverlandVariant.metric.exact",
+      },
+    }),
     config: true,
-    default: "rounded",
-    choices: {
-      rounded: "PF1.SETTINGS.OverlandVariant.metric.rounded",
-      exact: "PF1.SETTINGS.OverlandVariant.metric.exact",
-    },
     onChange: (/** @type {boolean} */ value) => {
       pf1.settings.overlandVariant = value;
     },
@@ -307,9 +317,8 @@ export function registerSystemSettings() {
     name: "PF1.SETTINGS.VariantRules.BackgroundSkills",
     hint: "PF1.SETTINGS.VariantRules.BackgroundSkillsHint",
     scope: "world",
+    type: new fields.BooleanField({ initial: false }),
     config: true,
-    default: false,
-    type: Boolean,
     onChange: () => pf1.utils.refreshActors({ renderOnly: true }),
   });
 
@@ -320,9 +329,8 @@ export function registerSystemSettings() {
     name: "PF1.SETTINGS.VariantRules.FractionalBaseBonuses",
     hint: "PF1.SETTINGS.VariantRules.FractionalBaseBonusesHint",
     scope: "world",
+    type: new fields.BooleanField({ initial: false }),
     config: true,
-    default: false,
-    type: Boolean,
     requiresReload: true,
     onChange: (value) => {
       pf1.settings.fractional = value;
@@ -338,9 +346,8 @@ export function registerSystemSettings() {
     name: "PF1.SETTINGS.RulesAsInterpreted.ArmorMultiplierToWeapons",
     hint: "PF1.SETTINGS.RulesAsInterpreted.ArmorMultiplierToWeaponsHint",
     scope: "world",
+    type: new fields.BooleanField({ initial: true }),
     config: true,
-    default: true,
-    type: Boolean,
     onChange: () => pf1.utils.refreshActors(),
   });
 
@@ -351,9 +358,8 @@ export function registerSystemSettings() {
     name: "PF1.SETTINGS.RevisedActionEconomy.Name",
     hint: "PF1.SETTINGS.RevisedActionEconomy.Hint",
     scope: "world",
+    type: new fields.BooleanField({ initial: false }),
     config: true,
-    default: false,
-    type: Boolean,
     onChange: () => pf1.utils.refreshActors({ renderOnly: true }),
   });
 
@@ -364,9 +370,8 @@ export function registerSystemSettings() {
     name: "PF1.SETTINGS.Cybertech",
     hint: "PF1.SETTINGS.CybertechHint",
     scope: "world",
+    type: new fields.BooleanField({ initial: false }),
     config: true,
-    default: false,
-    type: Boolean,
     onChange: () => pf1.utils.refreshActors({ renderOnly: true }),
   });
 
@@ -379,8 +384,7 @@ export function registerSystemSettings() {
     name: "PF1.SETTINGS.CriticalConfirm",
     hint: "PF1.SETTINGS.CriticalConfirmHint",
     scope: "world",
-    type: Boolean,
-    default: true,
+    type: new fields.BooleanField({ initial: true }),
     config: true,
   });
 
@@ -391,15 +395,18 @@ export function registerSystemSettings() {
     name: "PF1.SETTINGS.HealthDisplay.Label",
     hint: "PF1.SETTINGS.HealthDisplay.Hint",
     scope: "world",
+    type: new fields.StringField({
+      initial: "OBSERVER",
+      required: true,
+      blank: false,
+      choices: {
+        NONE: "PF1.SETTINGS.HealthDisplay.AnyPermission",
+        LIMITED: "OWNERSHIP.LIMITED",
+        OBSERVER: "OWNERSHIP.OBSERVER",
+        OWNER: "OWNERSHIP.OWNER",
+      },
+    }),
     config: true,
-    default: "OBSERVER",
-    type: String,
-    choices: {
-      NONE: "PF1.SETTINGS.HealthDisplay.AnyPermission",
-      LIMITED: "OWNERSHIP.LIMITED",
-      OBSERVER: "OWNERSHIP.OBSERVER",
-      OWNER: "OWNERSHIP.OWNER",
-    },
   });
 
   // VISION
@@ -413,9 +420,8 @@ export function registerSystemSettings() {
     name: "PF1.SETTINGS.Vision.RequiresSelection",
     hint: "PF1.SETTINGS.Vision.RequiresSelectionHint",
     scope: "world",
+    type: new fields.BooleanField({ initial: true }),
     config: true,
-    default: true,
-    type: Boolean,
     onChange: () => {
       // Refresh canvas sight
       canvas.perception.update(
@@ -432,13 +438,14 @@ export function registerSystemSettings() {
     name: "PF1.SETTINGS.Vision.Sharing",
     hint: "PF1.SETTINGS.Vision.SharingHint",
     scope: "world",
+    type: new fields.NumberField({
+      initial: 0,
+      choices: {
+        0: "PF1.SETTINGS.Vision.SharingWithoutSelection",
+        1: "PF1.SETTINGS.Vision.SharingWithSelection",
+      },
+    }),
     config: false, // Hidden as it is unused; TODO: Re-implement #187's setting usage or remove setting/feature completely
-    default: 0,
-    type: Number,
-    choices: {
-      0: "PF1.SETTINGS.Vision.SharingWithoutSelection",
-      1: "PF1.SETTINGS.Vision.SharingWithSelection",
-    },
     onChange: () => canvas.perception.update({ refreshLighting: true, refreshVision: true }, true),
   });
 
@@ -446,13 +453,16 @@ export function registerSystemSettings() {
     name: "PF1.SETTINGS.Vision.Guaranteed",
     hint: "PF1.SETTINGS.Vision.GuaranteedHint",
     scope: "world",
+    type: new fields.StringField({
+      initial: "OBSERVER",
+      required: true,
+      blank: false,
+      choices: {
+        OBSERVER: "OWNERSHIP.OBSERVER",
+        OWNER: "OWNERSHIP.OWNER",
+      },
+    }),
     config: true,
-    default: "OBSERVER",
-    type: String,
-    choices: {
-      OBSERVER: "OWNERSHIP.OBSERVER",
-      OWNER: "OWNERSHIP.OWNER",
-    },
     onChange: () => canvas.perception.update({ refreshLighting: true, refreshVision: true }, true),
   });
 
@@ -463,36 +473,41 @@ export function registerSystemSettings() {
     name: "PF1.SETTINGS.Vision.PCDefault",
     hint: "PF1.SETTINGS.Vision.PCDefaultHint",
     scope: "world",
+    type: new fields.BooleanField({ initial: true }),
     config: true,
-    default: true,
-    type: Boolean,
   });
 
   game.settings.register("pf1", "pcDisposition", {
     name: "PF1.SETTINGS.Token.PCDisposition",
     hint: "PF1.SETTINGS.Token.PCDispositionHint",
-    type: String,
-    choices: {
-      NONE: "PF1.NoOverride",
-      FRIENDLY: "TOKEN.DISPOSITION.FRIENDLY",
-      NEUTRAL: "TOKEN.DISPOSITION.NEUTRAL",
-    },
-    default: "FRIENDLY",
     scope: "world",
+    type: new fields.StringField({
+      initial: "FRIENDLY",
+      required: true,
+      blank: false,
+      choices: {
+        NONE: "PF1.NoOverride",
+        FRIENDLY: "TOKEN.DISPOSITION.FRIENDLY",
+        NEUTRAL: "TOKEN.DISPOSITION.NEUTRAL",
+      },
+    }),
     config: true,
   });
 
   game.settings.register("pf1", "npcDisposition", {
     name: "PF1.SETTINGS.Token.NPCDisposition",
     hint: "PF1.SETTINGS.Token.NPCDispositionHint",
-    type: String,
-    choices: {
-      NONE: "PF1.NoOverride",
-      NEUTRAL: "TOKEN.DISPOSITION.NEUTRAL",
-      HOSTILE: "TOKEN.DISPOSITION.HOSTILE",
-    },
-    default: "NONE",
     scope: "world",
+    type: new fields.StringField({
+      initial: "NONE",
+      required: true,
+      blank: false,
+      choices: {
+        NONE: "PF1.NoOverride",
+        NEUTRAL: "TOKEN.DISPOSITION.NEUTRAL",
+        HOSTILE: "TOKEN.DISPOSITION.HOSTILE",
+      },
+    }),
     config: true,
   });
 
@@ -500,9 +515,8 @@ export function registerSystemSettings() {
     name: "PF1.SETTINGS.Vision.SystemControl",
     hint: "PF1.SETTINGS.Vision.SystemControlHint",
     scope: "world",
+    type: new fields.BooleanField({ initial: true }),
     config: true,
-    default: true,
-    type: Boolean,
     onChange: (value) => {
       pf1.settings.vision = value;
 
@@ -526,14 +540,15 @@ export function registerSystemSettings() {
     name: "PF1.SETTINGS.Chat.AutoCollapse",
     hint: "PF1.SETTINGS.Chat.AutoCollapseHint",
     scope: "client",
+    type: new fields.NumberField({
+      initial: 0,
+      choices: {
+        0: "PF1.SETTINGS.Chat.AutoCollapseExpanded",
+        1: "PF1.SETTINGS.Chat.AutoCollapseCompacted",
+        2: "PF1.SETTINGS.Chat.AutoCollapseCollapsed",
+      },
+    }),
     config: true,
-    default: 0,
-    type: Number,
-    choices: {
-      0: "PF1.SETTINGS.Chat.AutoCollapseExpanded",
-      1: "PF1.SETTINGS.Chat.AutoCollapseCompacted",
-      2: "PF1.SETTINGS.Chat.AutoCollapseCollapsed",
-    },
     onChange: () => ui.chat.render(), // BUG: This doesn't work
   });
 
@@ -544,9 +559,8 @@ export function registerSystemSettings() {
     name: "PF1.SETTINGS.Chat.HideButtons",
     hint: "PF1.SETTINGS.Chat.HideButtonsHint",
     scope: "client",
+    type: new fields.BooleanField({ initial: false }),
     config: true,
-    default: false,
-    type: Boolean,
     onChange: () => ui.chat.render(),
   });
 
@@ -559,9 +573,8 @@ export function registerSystemSettings() {
     name: "PF1.SETTINGS.Houserules.CoinDivisor",
     hint: "PF1.SETTINGS.Houserules.CoinDivisorHint",
     scope: "world",
+    type: new fields.NumberField({ initial: 50, integer: true, min: 0 }),
     config: true,
-    default: 50,
-    type: Number,
     requiresReload: true,
   });
 
@@ -572,9 +585,8 @@ export function registerSystemSettings() {
     name: "PF1.SETTINGS.Houserules.SpellPointCost",
     hint: "PF1.SETTINGS.Houserules.SpellPointCostHint",
     scope: "world",
+    type: new pf1.models.fields.FormulaField({ initial: "1 + @sl" }),
     config: true,
-    default: "1 + @sl",
-    type: String,
     onChange: () => pf1.utils.refreshSheets({ reset: false }),
   });
 
@@ -585,9 +597,8 @@ export function registerSystemSettings() {
     name: "PF1.SETTINGS.DualHealDefault",
     hint: "PF1.SETTINGS.DualHealDefaultHint",
     scope: "client",
+    type: new fields.BooleanField({ initial: false }),
     config: true,
-    default: false,
-    type: Boolean,
   });
 
   /**
@@ -597,9 +608,8 @@ export function registerSystemSettings() {
     name: "PF1.SETTINGS.Houserules.AltReach",
     hint: "PF1.SETTINGS.Houserules.AltReachHint",
     scope: "world",
+    type: new fields.BooleanField({ initial: false }),
     config: true,
-    default: false,
-    type: Boolean,
     onChange: (value) => {
       pf1.settings.altReach = value;
     },
@@ -612,13 +622,12 @@ export function registerSystemSettings() {
     name: "PF1.SETTINGS.Houserules.NPCProficiencies",
     hint: "PF1.SETTINGS.Houserules.NPCProficienciesHint",
     scope: "world",
+    type: new fields.BooleanField({ initial: false }),
     config: true,
-    default: false,
     onChange: (value) => {
       pf1.settings.npcProficiencies = value;
       pf1.utils.refreshSheets({ reset: false });
     },
-    type: Boolean,
   });
 
   // TOKENS / CONDITIONS
@@ -630,9 +639,8 @@ export function registerSystemSettings() {
     name: "PF1.SETTINGS.CoreEffects.Label",
     hint: "PF1.SETTINGS.CoreEffects.Hint",
     scope: "world",
+    type: new fields.BooleanField({ initial: false }),
     config: true,
-    default: false,
-    type: Boolean,
     requiresReload: true,
   });
 
@@ -643,9 +651,8 @@ export function registerSystemSettings() {
     name: "PF1.SETTINGS.HideEffects.Label",
     hint: "PF1.SETTINGS.HideEffects.Hint",
     scope: "world",
+    type: new fields.BooleanField({ initial: false }),
     config: true,
-    default: false,
-    type: Boolean,
     onChange: () => {
       if (!canvas.tokens?.placeables) return;
       for (const t of canvas.tokens.placeables) t._applyRenderFlags({ redrawEffects: true });
@@ -661,9 +668,8 @@ export function registerSystemSettings() {
     name: "PF1.SETTINGS.Chat.ObscureInlineRolls",
     hint: "PF1.SETTINGS.Chat.ObscureInlineRollsHint",
     scope: "world",
+    type: new fields.BooleanField({ initial: false }),
     config: true,
-    default: false,
-    type: Boolean,
     requiresReload: true,
   });
 
@@ -674,9 +680,8 @@ export function registerSystemSettings() {
     name: "PF1.SETTINGS.Chat.ObscureSaveDCs",
     hint: "PF1.SETTINGS.Chat.ObscureSaveDCsHint",
     scope: "world",
+    type: new fields.BooleanField({ initial: true }),
     config: true,
-    default: true,
-    type: Boolean,
     requiresReload: true,
   });
 
@@ -686,9 +691,8 @@ export function registerSystemSettings() {
     name: "PF1.SETTINGS.InitTiebreaker.Label",
     hint: "PF1.SETTINGS.InitTiebreaker.Hint",
     scope: "world",
+    type: new fields.BooleanField({ initial: true }),
     config: true,
-    default: true,
-    type: Boolean,
     requiresReload: true,
   });
 
@@ -701,9 +705,8 @@ export function registerSystemSettings() {
     name: "PF1.SETTINGS.SkipDialogs.Action",
     hint: "PF1.SETTINGS.SkipDialogs.ActionHint",
     scope: "client",
+    type: new fields.BooleanField({ initial: false }),
     config: true,
-    default: false,
-    type: Boolean,
   });
 
   /**
@@ -713,9 +716,8 @@ export function registerSystemSettings() {
     name: "PF1.SETTINGS.SkipDialogs.Roll",
     hint: "PF1.SETTINGS.SkipDialogs.RollHint",
     scope: "client",
+    type: new fields.BooleanField({ initial: false }),
     config: true,
-    default: false,
-    type: Boolean,
   });
 
   /**
@@ -725,9 +727,8 @@ export function registerSystemSettings() {
     name: "PF1.SETTINGS.SkipDialogs.Destructive",
     hint: "PF1.SETTINGS.SkipDialogs.DestructiveHint",
     scope: "client",
+    type: new fields.BooleanField({ initial: false }),
     config: true,
-    default: false,
-    type: Boolean,
   });
 
   /**
@@ -737,9 +738,8 @@ export function registerSystemSettings() {
     name: "PF1.SETTINGS.SkipDialogs.ApplyDamage",
     hint: "PF1.SETTINGS.SkipDialogs.ApplyDamageHint",
     scope: "client",
+    type: new fields.BooleanField({ initial: false }),
     config: true,
-    default: false,
-    type: Boolean,
   });
 
   /*
@@ -749,9 +749,8 @@ export function registerSystemSettings() {
     name: "PF1.SETTINGS.MeasureOnQuickUse",
     hint: "PF1.SETTINGS.MeasureOnQuickUseHint",
     scope: "client",
+    type: new fields.BooleanField({ initial: true }),
     config: true,
-    default: true,
-    type: Boolean,
   });
 
   /**
@@ -761,9 +760,8 @@ export function registerSystemSettings() {
     name: "PF1.SETTINGS.Sheet.InvertFilters",
     hint: "PF1.SETTINGS.Sheet.InvertFiltersHint",
     scope: "client",
+    type: new fields.BooleanField({ initial: false }),
     config: true,
-    default: false,
-    type: Boolean,
   });
 
   // TARGETING
@@ -775,9 +773,8 @@ export function registerSystemSettings() {
     name: "PF1.SETTINGS.Chat.NoTargets",
     hint: "PF1.SETTINGS.Chat.NoTargetsHint",
     scope: "world",
+    type: new fields.BooleanField({ initial: false }),
     config: true,
-    default: false,
-    type: Boolean,
   });
 
   /**
@@ -787,21 +784,23 @@ export function registerSystemSettings() {
     name: "PF1.SETTINGS.Chat.ClearTargets",
     hint: "PF1.SETTINGS.Chat.ClearTargetsHint",
     scope: "client",
+    type: new fields.BooleanField({ initial: false }),
     config: true,
-    default: false,
-    type: Boolean,
   });
 
   game.settings.register("pf1", "compendiumViewMode", {
-    name: "PF1.SETTINGS.CompendiumBrowser.ViewMode",
-    hint: "PF1.SETTINGS.CompendiumBrowser.ViewModeHint",
+    name: "PF1.CompendiumBrowser.Settings.ViewMode",
+    hint: "PF1.CompendiumBrowser.Settings.ViewModeHint",
     scope: "client",
-    default: "grid",
-    type: String,
-    choices: {
-      grid: "PF1.CompendiumBrowser.ViewMode.grid",
-      list: "PF1.CompendiumBrowser.ViewMode.list",
-    },
+    type: new fields.StringField({
+      initial: "grid",
+      required: true,
+      blank: false,
+      choices: {
+        grid: "PF1.CompendiumBrowser.ViewMode.grid",
+        list: "PF1.CompendiumBrowser.ViewMode.list",
+      },
+    }),
     config: true,
   });
 
@@ -809,10 +808,9 @@ export function registerSystemSettings() {
    * Compendiums hidden from Compendium Browser
    */
   game.settings.register("pf1", "hiddenCompendiums", {
-    config: false,
-    type: new foundry.data.fields.SetField(new foundry.data.fields.StringField({ blank: false, required: true })),
     scope: "world",
-    default: [],
+    type: new fields.SetField(new fields.StringField({ blank: false, required: true })),
+    config: false,
   });
 
   // Define setting cache
