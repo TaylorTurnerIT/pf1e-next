@@ -359,7 +359,7 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
     const hpBase = Math.max(1, nHpBase ?? oldData.system.hp?.base ?? 1);
 
     // Adjust only if the relevant field was edited
-    if (event.target.name === "system.hp.value") {
+    if (event.target?.name === "system.hp.value") {
       const realMax = this.item.system.hp?.max || 0;
       if (Number.isFinite(nHpVal) && hpVal > realMax) {
         foundry.utils.setProperty(system, "hp.base", hpBase + (hpVal - realMax));

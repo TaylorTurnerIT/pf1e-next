@@ -3801,7 +3801,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       const itemData = item.toObject();
       delete itemData.system?.links?.children;
 
-      const updates = await pf1.applications.utils.getContainerDropData(item, recipient.items);
+      const updates = await pf1.utils.container.getImportData(item, recipient.items);
       const created = await Item.implementation.createDocuments(updates, {
         parent: recipient,
         keepId: true,
@@ -4466,7 +4466,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * @param {pf1.documents.item.ItemPF<pf1.models.item.ContainerModel>} item
    */
   async _onContainerDrop(event, item) {
-    const updates = await pf1.applications.utils.getContainerDropData(item, this.actor.items);
+    const updates = await pf1.utils.container.getImportData(item, this.actor.items);
 
     await this.actor.createEmbeddedDocuments("Item", updates, {
       keepId: true,
@@ -4506,7 +4506,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     if (sameSource) {
       // Remove from container
       if (sourceItem.container) {
-        sourceItem.update({ "flags.pf1.-=container": null });
+        return pf1.utils.container.swap(sourceItem);
       }
       // Sort otherwise
       else {
@@ -4519,6 +4519,9 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       clearFolder: true,
       clearSort: !sameSource,
     });
+
+    // No matter where it is from, container must not persist
+    delete itemData.flags?.pf1?.container;
 
     // Make item unidentified if ALT is held
     // Alt is used for this as it also hides tokens when placed on scene

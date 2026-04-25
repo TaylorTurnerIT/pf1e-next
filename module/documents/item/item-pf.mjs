@@ -298,7 +298,7 @@ export class ItemPF extends foundry.documents.Item {
     if (userId !== game.user.id) return;
 
     if (changed.folder && this.type === "container") {
-      pf1.applications.utils.syncContainerFolder(this);
+      pf1.utils.container.syncFolder(this);
     }
 
     if (this.flags.pf1?.pendingMigration) {
@@ -928,38 +928,6 @@ export class ItemPF extends foundry.documents.Item {
    */
   static hasContainer(entry) {
     return entry.flags?.pf1?.container?.length > 0;
-  }
-
-  /**
-   * Get Container Tree
-   *
-   * @experimental
-   * @param {pf1.documents.item.ItemPF | object} item - Root item
-   * @param {pf1.documents.item.ItemPF[] | object[]} items - Items to limit searching nested items from
-   * @param {foundry.documents.abstract.DocumentCollection} collection - Collection the root item is in
-   * @param {Set<string>} [_ids] - Internal use
-   * @param {number} [_depth] - Internal use
-   * @returns {object}
-   */
-  static getContainerTree(item, items, collection, _ids = new Set(), _depth = 0) {
-    const tree = {
-      id: item.id,
-      name: item.name,
-      entry: item,
-      children: [],
-    };
-
-    _ids.add(tree.id);
-
-    for (const item of items) {
-      if (_ids.has(item._id)) continue;
-
-      if (item.flags?.pf1?.container === tree.id) {
-        tree.children.push(this.getContainerTree(item, items, collection, _ids, _depth + 1));
-      }
-    }
-
-    return tree;
   }
 
   /**

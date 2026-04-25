@@ -105,8 +105,7 @@ export class ContainerModel extends PhysicalItemModel {
   async _onDeleteRemoveContents() {
     const container = this.parent;
 
-    const collection = container.collection;
-    const tree = pf1.documents.item.ItemPF.getContainerTree(container, [...collection], collection);
+    const tree = pf1.utils.container.getTreeSync(container);
 
     const containedIds = new Set();
     async function visitLeaf(leaf) {

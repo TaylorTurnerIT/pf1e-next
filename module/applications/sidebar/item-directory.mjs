@@ -20,14 +20,6 @@ export class ItemDirectoryPF extends foundry.applications.sidebar.tabs.ItemDirec
     if (!data.type) return;
 
     switch (data.type) {
-      case "Item": {
-        // Handle containers from elsewhere
-        const item = await Item.implementation.fromDropData(data);
-        if (item.collection !== this.collection && item.type === "container") {
-          return this._onContainerDrop(event, item);
-        }
-        break;
-      }
       case pf1.const.dragTypes.currency:
         return this._onCurrencyDrop(event, data);
     }
@@ -36,18 +28,56 @@ export class ItemDirectoryPF extends foundry.applications.sidebar.tabs.ItemDirec
   }
 
   /**
-   * Handle container drop
+   * @override
+   * @hidden
+   * @param {HTMLElement} target
+   * @param {object} data - Drag data
+   * @returns
+   */
+  async _handleDroppedEntry(target, data) {
+    /** @type {pf1.documents.item.ItemPF} */
+    const item = await this.documentClass.fromDropData(data);
+    const sameSource = item.collection === this.collection;
+
+    if (sameSource && item.inContainer) {
+      // Create new item when dragging from container
+      console.debug('PF1 | Importing contained item "%s" [%s]', item.name, item.id);
+      return this._onImportContainer(target, item);
+    } else if (item.type === "container") {
+      console.debug('PF1 | Importing container "%s" [%s]', item.name, item.id);
+      // Always import as container when actual container
+      return this._onImportContainer(target, item);
+    }
+
+    return super._handleDroppedEntry(target, data);
+  }
+
+  /**
+   * @override
+   * @hidden
+   * @param {ItemPF} entry
+   * @param {object} updates
+   */
+  _createDroppedEntry(entry, updates = {}) {
+    if (entry.inContainer) {
+      foundry.utils.setProperty(updates, "flags.pf1.-=container", null);
+    }
+    return super._createDroppedEntry(entry, updates);
+  }
+
+  /**
+   * Find relative folder to event
+   *
+   * Partial copy of _handleDroppedEntry() from core.
    *
    * @internal
-   * @category Containers
-   * @param {Event} event
-   * @param {object} data
+   * @hidden
+   * @param {HTMLElement} target
+   * @returns {{folder:string, sort:number}}
    */
-  async _onContainerDrop(event, data) {
-    const target = event.target.closest(".directory-item") ?? null;
-
-    // Find folder and determine nice sort order
+  async _getRelativeEntryData(target) {
     const closestFolder = target?.closest(".directory-item.folder");
+
     let folder = await foundry.utils.fromUuid(closestFolder?.dataset.uuid);
 
     let sort;
@@ -61,11 +91,22 @@ export class ItemDirectoryPF extends foundry.applications.sidebar.tabs.ItemDirec
     }
     if (folder instanceof Folder) folder = folder.id;
 
-    const item = await Item.implementation.fromDropData(data);
+    return { folder, sort };
+  }
 
-    const updates = await pf1.applications.utils.getContainerDropData(item, this.collection);
+  /**
+   * Handle container drop
+   *
+   * @internal
+   * @category Containers
+   * @param {HTMLElement} target
+   * @param {object} item
+   */
+  async _onImportContainer(target, item) {
+    const updates = await pf1.utils.container.getImportData(item, this.collection);
 
     // Apply sort and folder to imported documents
+    const { folder, sort } = await this._getRelativeEntryData(target);
     for (const itemData of updates) {
       itemData.folder = folder;
       itemData.sort = sort;
@@ -87,5 +128,35 @@ export class ItemDirectoryPF extends foundry.applications.sidebar.tabs.ItemDirec
     if (!item) return;
 
     pf1.applications.CurrencyTransfer._onDirectoryDrop(event, data, item);
+  }
+
+  /**
+   * @override
+   * @hidden
+   * @param {*} context
+   * @param {*} options
+   */
+  _onFirstRender(context, options) {
+    super._onFirstRender(context, options);
+
+    this._refreshContainers();
+  }
+
+  /**
+   * Ensure containers presented here are initialized correctly
+   *
+   * Called on first render.
+   *
+   * @hidden
+   * @internal
+   */
+  _refreshContainers() {
+    console.debug("PF1 | Refreshing items directory containers...");
+    for (const item of this.collection) {
+      // Skip items in containers since they will be refresh as part of the tree refresh
+      if (item.inContainer) continue;
+
+      pf1.utils.container.refreshTree(item);
+    }
   }
 }

@@ -1,0 +1,305 @@
+/**
+ * Container Helpers
+ *
+ * Various utility functions to ease working with containers.
+ *
+ * @module
+ */
+
+/**
+ * Get Container Tree
+ *
+ * @experimental
+ * @param {pf1.documents.item.ItemPF | object} item - Root item
+ * @param {foundry.documents.abstract.DocumentCollection} collection - Collection the root item is in
+ * @param {pf1.documents.item.ItemPF[] | object[]} [items] - Items to limit searching nested items from
+ * @returns {object}
+ */
+export function getTreeSync(item, collection, items) {
+  collection ??= item.collection;
+
+  if (collection instanceof foundry.documents.collections.CompendiumCollection) {
+    collection = collection.index;
+  }
+
+  items ??= [...collection.values()];
+
+  return _getTreeSync(item, items, new Set());
+}
+
+/**
+ * @experimental
+ * @param {pf1.documents.item.ItemPF | object} item - Root item
+ * @param {pf1.documents.item.ItemPF[] | object[]} [items] - Items to limit searching nested items from
+ * @param {Set<string>} [_ids] - Internal use
+ * @param {number} [_depth] - Internal use
+ * @returns {object}
+ */
+function _getTreeSync(item, items, _ids, _depth = 0) {
+  const tree = {
+    id: item.id,
+    name: item.name,
+    entry: item,
+    children: [],
+  };
+
+  _ids.add(tree.id);
+
+  for (const item of items) {
+    if (_ids.has(item._id)) continue;
+
+    if (inContainer(item, tree.id)) {
+      tree.children.push(_getTreeSync(item, items, _ids, _depth + 1));
+    }
+  }
+
+  return tree;
+}
+
+/**
+ * Build item creation data from item
+ *
+ * Intended for providing creation data for dropping a container somewhere and having its contents accompany it.
+ *
+ * @remarks
+ * - `keepId:true` must be used
+ *
+ * @experimental
+ * @example Import container into an actor
+ * ```js
+ * const createData = await getImportData(item, actor.items);
+ * await Item.createDocuments(createData, { parent: actor, keepId:true });
+ * ```
+ * @example Import container into items directory
+ * ```js
+ * const createData = await getImportData(item, game.items);
+ * await Item.createDocuments(createData, { keepId:true });
+ * ```
+ * @example Import container into a pack
+ * ```js
+ * const createData = await getImportData(item, pack.collection);
+ * await Item.createDocuments(createData, { keepId:true, pack: pack.metadata.id });
+ * ```
+ * @param {pf1.documents.item.ItemPF<pf1.models.item.abstract.PhysicalItemModel>} item - Dropped container
+ * @param {foundry.documents.abstract.DocumentCollection} collection - Target collection
+ * @param {Set<string>} [ignoreIDs] - IDs that should not be used. This set is mutated.
+ * @returns {Array<object>} - Update data. First entry is the container provided.
+ */
+export async function getImportData(item, collection, ignoreIDs = new Set()) {
+  const tree = getTreeSync(item, item.collection);
+
+  const updates = [];
+  await _getLeafUpdates(tree, collection, updates, ignoreIDs);
+
+  return updates;
+}
+
+/**
+ * Helper function for {@link getImportData()}
+ *
+ * @param leaf
+ * @param collection
+ * @param updates
+ * @param ids
+ * @param parentId
+ * @param _depth
+ */
+async function _getLeafUpdates(leaf, collection, updates, ids, parentId, _depth = 0) {
+  let item = leaf.entry;
+  if (!(item instanceof Item)) item = await fromUuid(item.uuid);
+
+  // Basic data setup
+  const itemData = game.items.fromCompendium(item, { clearFolder: true, clearSort: true });
+  // Ensure we have unique ID for keepId to function and for container relations to persist
+  itemData._id = pf1.utils.internal.getUniqueId(collection, item.id, ids);
+  ids.add(itemData._id);
+
+  // Manage container references
+  if (parentId) foundry.utils.setProperty(itemData, "flags.pf1.container", parentId);
+  else foundry.utils.deleteProperty(itemData, "flags.pf1.container");
+  delete itemData.system?.links?.children;
+
+  updates.push(itemData);
+
+  for (const child of leaf.children) {
+    await _getLeafUpdates(child, collection, updates, ids, itemData._id, _depth + 1);
+  }
+}
+
+/**
+ * Synchronize Folder
+ *
+ * Ensures container contents all have the same folder as the container itself.
+ *
+ * @experimental
+ * @param {pf1.documents.item.ItemPF<pf1.models.item.ContainerModel>} item - Root container
+ * @returns {Promise<pf1.documents.item.ItemPF[]>} - Updated items
+ */
+export async function syncFolder(item) {
+  const folder = item.folder?.id;
+
+  const tree = getTreeSync(item, item.collection);
+
+  const updates = [];
+
+  async function visitLeaf(leaf) {
+    let item = leaf.entry;
+    if (!(item instanceof Item)) item = await fromUuid(item.uuid);
+
+    updates.push({ _id: item.id, folder });
+
+    for (const child of leaf.children) {
+      await visitLeaf(child);
+    }
+  }
+
+  await visitLeaf(tree);
+
+  const context = { pf1: { action: "syncFolder", origin: item.uuid } };
+  if (item.actor) context.parent = item.actor;
+  if (item.pack) context.pack = item.pack;
+
+  return Item.updateDocuments(updates, context);
+}
+
+/**
+ * Refresh origin and target containers
+ *
+ * @internal
+ * @bug - Does not refresh deeply
+ * @param {pf1.documents.item.ItemPF} item
+ * @param {object} context - CRUD context
+ */
+export async function refresh(item, context) {
+  // Update and refresh origin container when moving between containers
+  if (context?.pf1?.action === "swapContainer") {
+    const origin = item.collection.get(context.pf1.origin);
+    if (origin) {
+      if (!origin.actor) origin.reset();
+      origin.render();
+    }
+  }
+
+  if (!item.inContainer) {
+    if (item.collection === game.items) {
+      // Re-render items directory as otherwise it will not show the item
+      game.items.render();
+    }
+    return;
+  }
+
+  const container = await item.getContainer();
+  if (!container) return;
+
+  // Reset target container
+  if (!origin.actor) container.reset();
+  container.render();
+}
+
+/**
+ * Refresh entire container tree
+ *
+ * @internal
+ * @param {pf1.documents.item.ItemPF} item
+ * @param {Set} _visited - Internal use only.
+ */
+export async function refreshTree(item, _visited = new Set()) {
+  const itemId = item.id;
+
+  if (_visited.has(itemId)) return; // Shouldn't happen, but guard against it anyway. Prevents infinite loops
+  _visited.add(itemId);
+
+  const children = item.collection.filter((i) => inContainer(i, itemId));
+
+  // Reset children before resetting self
+  for (const item of children) {
+    await refreshTree(item, _visited);
+  }
+
+  item.reset();
+}
+
+/**
+ * Check if provided item is in specific container
+ *
+ * @param {ItemPF} child
+ * @param {ItemPF | string} container
+ * @returns {boolean}
+ */
+function inContainer(child, container) {
+  if (container instanceof Item) container = container.id;
+  return child.flags?.pf1?.container === container;
+}
+
+/**
+ * Swap container within same collection
+ *
+ * @example Move to different container
+ * ```js
+ * pf1.utils.container.swap(item, parent);
+ * ```
+ * @example Take item out
+ * ```js
+ * pf1.utils.container.swap(item, null);
+ * ```
+ * @param {ItemPF} item - Item to move
+ * @param {ItemPF} [target] - Target container.
+ * @param {object} [additionalData] - Optional extra update data
+ * @returns {ReturnType<typeof foundry.documents.Item.update>} - Result of item.update()
+ */
+export async function swap(item, target, additionalData) {
+  const context = { pf1: { action: "swapContainer" } };
+  if (item.inContainer) context.pf1.origin = item.flags.pf1.container;
+
+  const updateData = {};
+
+  if (target) {
+    foundry.utils.mergeObject(updateData, {
+      "flags.pf1.container": target.id,
+      folder: target.folder?.id,
+    });
+  } else {
+    foundry.utils.mergeObject(updateData, {
+      "flags.pf1.-=container": null,
+    });
+  }
+
+  if (additionalData) foundry.utils.mergeObject(updateData, additionalData);
+
+  return item.update(updateData, context);
+}
+
+/**
+ * Test if item is is within relative's downward tree
+ *
+ * This assumes you already have verified they're in the same collection.
+ *
+ * @example
+ * ```js
+ * if (item.collection === target.collection) {
+ *   const inside = await isDeepContained(item, target);
+ *   if (inside) throw new Error("Bad nesting");
+ * }
+ * ```
+ *
+ * @experimental
+ * @param {pf1.documents.item.ItemPF} item - Main item
+ * @param {pf1.documents.item.ItemPF} relative
+ * @param {Set} _visited - Internal use only.
+ * @returns {boolean}
+ */
+export async function isDeepContained(item, relative, _visited = new Set()) {
+  if (!relative) return false;
+
+  const relId = relative.id;
+  if (_visited.has(relId)) throw new Error(`Circular containment detected with ID ${relId}`);
+  _visited.add(relId);
+
+  if (item === relative) return true;
+  if (inContainer(item, relative)) return true;
+
+  if (relative.inContainer) return false;
+
+  const container = await relative.getContainer();
+  return isDeepContained(item, container, _visited);
+}

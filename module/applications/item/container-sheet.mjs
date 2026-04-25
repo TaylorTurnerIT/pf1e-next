@@ -716,7 +716,6 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
   async _onDropItem(event, data) {
     if (!this.item.isOwner) return void ui.notifications.warn("PF1.Error.NoItemPermission", { localize: true });
 
-    const container = this.item;
     /** @type {pf1.documents.item.ItemPF<pf1.models.item.abstract.PhysicalItemModel | pf1.models.item.SpellModel>} */
     const droppedItem = await Item.implementation.fromDropData(data);
     const sameSource = droppedItem.collection === this.item.collection;
@@ -726,23 +725,13 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
       // Prevent circular containment
       // TODO: This should be prevented elsewhere, too.
       if (sameSource) {
-        const visited = new Set([this.item.id]);
-
-        let container = await this.item.getContainer();
-        while (container) {
-          if (visited.has(container.id)) throw new Error(`Container loop detected in ${this.item.uuid}`);
-          visited.add(container.id);
-
-          if (container === droppedItem) {
-            ui.notifications.error(game.i18n.localize("PF1.Error.NoSelfContainment"), { console: false });
-            throw new Error("Can not place item inside itself");
-          }
-
-          container = await container.getContainer();
+        if (pf1.utils.container.isDeepContained(droppedItem, this.item)) {
+          ui.notifications.error(game.i18n.localize("PF1.Error.NoSelfContainment"), { console: false });
+          throw new Error("Can not place item inside itself");
         }
-      } else {
-        return this._onContainerDrop(event, droppedItem);
       }
+
+      return this._onContainerDrop(event, droppedItem);
     }
 
     const itemData = game.items.fromCompendium(droppedItem, {
@@ -769,9 +758,13 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
     }
 
     // Transfer item when moved in same collection
-    if (sameSource) {
-      // Update to move here.
-      return droppedItem.update({ "flags.pf1.container": container.id, folder: container.folder?.id });
+    // But only if it's in an actor or in a container already
+    // Otherwise duplicate
+    const inActor = !!this.item.actor;
+    const alreadyContained = !!droppedItem.container;
+
+    if (sameSource && (inActor || alreadyContained)) {
+      return pf1.utils.container.swap(droppedItem, this.item);
     }
     // Create new item otherwise
     else {
@@ -785,7 +778,7 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
    * @param {pf1.documents.item.ItemPF<pf1.models.item.ContainerModel>} item
    */
   async _onContainerDrop(event, item) {
-    const updates = await pf1.applications.utils.getContainerDropData(item, this.item.collection);
+    const updates = await pf1.utils.container.getImportData(item, this.item.collection);
 
     // Sync folder
     const folder = this.item.folder?.id;

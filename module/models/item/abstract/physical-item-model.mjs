@@ -1,5 +1,5 @@
 import { ActionItemModel } from "./action-item-model.mjs";
-import { fixFields } from "../../utils.mjs";
+import { fixFields } from "@models/utils.mjs";
 
 /**
  * Abstract model for physical items.
@@ -177,6 +177,8 @@ export class PhysicalItemModel extends ActionItemModel {
 
       this.parent._executeScriptCalls("changeQuantity", { quantity });
     }
+
+    pf1.utils.container.refresh(this.parent, context);
   }
 
   /**
@@ -197,6 +199,8 @@ export class PhysicalItemModel extends ActionItemModel {
         this.parent._executeScriptCalls("changeQuantity", { quantity: { previous: this.quantity, new: 0 } });
       }
     }
+
+    pf1.utils.container.refresh(this.parent);
   }
 
   /** @inheritDoc */

@@ -13,5 +13,6 @@ export * as party from "./party.mjs";
 export * as internal from "./internal.mjs";
 export * as dom from "./dom.mjs";
 export * as dev from "./dev.mjs";
+export * as container from "./containers.mjs";
 
 export * from "./lib.mjs";

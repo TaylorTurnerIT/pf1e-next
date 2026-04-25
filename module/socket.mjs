@@ -34,7 +34,7 @@ async function runSocketFunction(msg, senderId) {
         const sourceItem = await fromUuid(msg.uuid);
         const targetActor = await fromUuid(msg.target);
 
-        const updates = await pf1.applications.utils.getContainerDropData(sourceItem, targetActor.items);
+        const updates = await pf1.utils.container.getImportData(sourceItem, targetActor.items);
 
         const created = await Item.implementation.createDocuments(updates, {
           parent: targetActor,
