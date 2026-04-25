@@ -55,10 +55,10 @@
   {{! Variant Rules }}
   <div class="variant-rules">
     {{! Wounds & Vigor }}
-    {{formGroup fields.rules.fields.useWoundsAndVigor value=settings.rules.useWoundsAndVigor label="PF1.Application.Settings.Health.WoundsAndVigor.Label" hint="PF1.Application.Settings.Health.WoundsAndVigor.Hint" localize=true}}
+    {{formGroup fields.rules.fields.useWoundsAndVigor value=settings.rules.useWoundsAndVigor rootId=@root.id classes="wounds-and-vigor slim"}}
 
     {{! Wound Thresholds }}
-    {{formGroup fields.rules.fields.useWoundThresholds value=settings.rules.useWoundThresholds label="PF1.Application.Settings.Health.WoundThresholds.Label" hint="PF1.Application.Settings.Health.WoundThresholds.Hint" localize=true}}
+    {{formGroup fields.rules.fields.useWoundThresholds value=settings.rules.useWoundThresholds rootId=@root.id classes="wound-thresholds"}}
 
     {{#if (and settings.rules.useWoundsAndVigor settings.rules.useWoundThresholds)}}
     <p class="warning">
@@ -68,47 +68,37 @@
     {{/if}}
   </div>
 
-    <div class="form-group">
-    <label for="{{id}}-health-continuity">
-      {{localize 'PF1.Application.Settings.Health.Continuity.Label'}}
-    </label>
-    <div class="form-fields">
-      <select id="{{id}}-health-continuity" name="{{id}}.continuous" data-dtype="Boolean">
-        {{selectOptions @root.model.healthContinuityOptions selected=settings.continuous localize=true}}
-      </select>
-    </div>
-    <p class="hint">
-      {{localize 'PF1.Application.Settings.Health.Continuity.Hint'}}
-    </p>
-  </div>
+  {{! Continuous/Discrete }}
+  {{formGroup fields.continuous value=settings.continuous rootId=@root.id classes="continuous slim"}}
 </fieldset>
 {{/inline}}
+
 <section class="form-body scrollable" data-tooltip-class="pf1">
   <p>
     {{localize 'PF1.Application.Settings.Health.Instructions'}}
   </p>
 
-  {{! Actor Type }}
-  {{> "templates/generic/tab-navigation.hbs"}}
+  <section class="actor-type-config">
+    {{! Actor Type }}
+    {{> "templates/generic/tab-navigation.hbs"}}
 
-  {{! PC Tab }}
-  <section class="tab {{tabs.pc.cssClass}}" data-group="{{tabs.pc.group}}" data-tab="{{tabs.pc.id}}">
-    {{> "actorConfig" id="pc" settings=settings.pc fields=fields.pc.fields}}
+    {{! PC Tab }}
+    <section class="tab {{tabs.pc.cssClass}}" data-group="{{tabs.pc.group}}" data-tab="{{tabs.pc.id}}">
+      {{> "actorConfig" id="pc" settings=settings.pc fields=fields.pc.fields}}
+    </section>
+
+    {{! NPC Tab }}
+    <section class="tab {{tabs.npc.cssClass}}" data-group="{{tabs.npc.group}}" data-tab="{{tabs.npc.id}}">
+      {{> "actorConfig" id="npc" settings=settings.npc fields=fields.npc.fields}}
+    </section>
   </section>
-
-  {{! NPC Tab }}
-  <section class="tab {{tabs.npc.cssClass}}" data-group="{{tabs.npc.group}}" data-tab="{{tabs.npc.id}}">
-    {{> "actorConfig" id="npc" settings=settings.npc fields=fields.npc.fields}}
-  </section>
-
-  <hr>
 
   {{! Common Config }}
   <fieldset class="common-config">
     <legend>{{localize "PF1.Application.Settings.Health.AdditionalConfig"}}</legend>
 
-    {{formGroup fields.maximized value=settings.maximized label="PF1.Application.Settings.Health.MaximizedLimit" localize=true}}
+    {{formGroup fields.maximized value=settings.maximized rootId=@root.id classes="maximized-hd"}}
 
-    {{formGroup fields.rounding value=settings.rounding label="PF1.Application.Settings.Health.Rounding.Label" hint="PF1.Application.Settings.Health.Rounding.Hint" localize=true}}
+    {{formGroup fields.rounding value=settings.rounding blank=false rootId=@root.id classes="health-rounding"}}
   </fieldset>
 </section>

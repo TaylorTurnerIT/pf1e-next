@@ -110,8 +110,8 @@ export class CampaignSetup extends api.HandlebarsApplicationMixin(api.Applicatio
         max: "PF1.Application.Settings.Campaign.Health.max",
       },
       experience: {
-        disabled: "PF1.Disabled",
-        ...pf1.applications.settings.ExperienceConfigModel.progressionOptions,
+        disabled: game.i18n.localize("PF1.Disabled"),
+        ...pf1.applications.settings.ExperienceConfigModel.schema.fields.track.choices,
       },
       systemOfUnits: {
         imperial: "PF1.SETTINGS.Units.Imperial",

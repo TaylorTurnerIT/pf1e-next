@@ -12,7 +12,15 @@ export class PerformanceConfigModel extends foundry.abstract.DataModel {
     const fields = foundry.data.fields;
 
     return {
-      reachLimit: new fields.NumberField({ integer: true, min: 0, initial: 60, max: 300, step: 1 }),
+      reachLimit: new fields.NumberField({
+        integer: true,
+        min: 0,
+        initial: 60,
+        max: 300,
+        step: 1,
+        label: "PF1.Application.Settings.Performance.Options.reachLimit.Label",
+        hint: "PF1.Application.Settings.Performance.Options.reachLimit.Hint",
+      }),
     };
   }
 }

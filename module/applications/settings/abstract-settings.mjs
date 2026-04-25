@@ -71,6 +71,8 @@ export class AbstractSettingsApplication extends HandlebarsApplicationMixin(NoAu
   async _prepareContext(options) {
     const context = await super._prepareContext(options);
 
+    context.id = this.id;
+
     if (!this.settings) {
       const settings = game.settings.get("pf1", this.options.configKey);
       this.settings = new this.model(settings.toObject());

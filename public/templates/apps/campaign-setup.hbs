@@ -17,7 +17,7 @@
     <!-- Experience Track -->
     {{formGroup fields.string name="experience" classes="slim" rootId=rootId
       value=config.experience choices=choices.experience blank=false
-      label="PF1.Application.Settings.Experience.Track.Label" localize=true}}
+      label=(localize "PF1.Application.Settings.Experience.Track.Label") localize=false}}
 
     <!-- System of Units -->
     {{formGroup fields.string name="systemOfUnits" classes="slim" rootId=rootId

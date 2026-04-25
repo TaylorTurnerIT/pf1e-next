@@ -20,8 +20,21 @@ export class HealthConfigModel extends foundry.abstract.DataModel {
 
     const variantRules = () =>
       new fields.SchemaField({
-        useWoundsAndVigor: new fields.BooleanField({ initial: false }),
-        useWoundThresholds: new fields.NumberField({ initial: 0, choices: () => this.woundThresholdOptions }),
+        useWoundsAndVigor: new fields.BooleanField({
+          initial: false,
+          label: "PF1.Application.Settings.Health.WoundsAndVigor.Label",
+          hint: "PF1.Application.Settings.Health.WoundsAndVigor.Hint",
+        }),
+        useWoundThresholds: new fields.NumberField({
+          initial: 0,
+          choices: {
+            0: "PF1.Application.Settings.Health.WoundThresholds.Disabled",
+            1: "PF1.Application.Settings.Health.WoundThresholds.Normal",
+            2: "PF1.Application.Settings.Health.WoundThresholds.Gritty",
+          },
+          label: "PF1.Application.Settings.Health.WoundThresholds.Label",
+          hint: "PF1.Application.Settings.Health.WoundThresholds.Hint",
+        }),
       });
 
     return {
@@ -32,7 +45,11 @@ export class HealthConfigModel extends foundry.abstract.DataModel {
           npc: classType(),
         }),
         rules: variantRules(),
-        continuous: new fields.BooleanField({ initial: true }),
+        continuous: new fields.BooleanField({
+          initial: true,
+          label: "PF1.Application.Settings.Health.Continuity.Label",
+          hint: "PF1.Application.Settings.Health.Continuity.Hint",
+        }),
       }),
       npc: new fields.SchemaField({
         classes: new fields.SchemaField({
@@ -41,14 +58,30 @@ export class HealthConfigModel extends foundry.abstract.DataModel {
           npc: classType(),
         }),
         rules: variantRules(),
-        continuous: new fields.BooleanField({ initial: true }),
+        continuous: new fields.BooleanField({
+          initial: true,
+          label: "PF1.Application.Settings.Health.Continuity.Label",
+          hint: "PF1.Application.Settings.Health.Continuity.Hint",
+        }),
       }),
-      maximized: new fields.NumberField({ integer: true, min: 0, initial: 1, step: 1 }),
+      maximized: new fields.NumberField({
+        integer: true,
+        min: 0,
+        initial: 1,
+        step: 1,
+        label: "PF1.Application.Settings.Health.MaximizedLimit",
+      }),
       rounding: new fields.StringField({
         blank: false,
         nullable: false,
         initial: "down",
-        choices: () => this.healthRoundingOptions,
+        label: "PF1.Application.Settings.Health.Rounding.Label",
+        hint: "PF1.Application.Settings.Health.Rounding.Hint",
+        choices: {
+          up: "PF1.Application.Settings.Health.Rounding.up",
+          nearest: "PF1.Application.Settings.Health.Rounding.nearest",
+          down: "PF1.Application.Settings.Health.Rounding.down",
+        },
       }),
     };
   }
@@ -151,29 +184,6 @@ export class HealthConfigModel extends foundry.abstract.DataModel {
     }
 
     return super.migrateData(source);
-  }
-
-  static get woundThresholdOptions() {
-    return {
-      0: game.i18n.localize("PF1.Application.Settings.Health.WoundThresholds.Disabled"),
-      1: game.i18n.localize("PF1.Application.Settings.Health.WoundThresholds.Normal"),
-      2: game.i18n.localize("PF1.Application.Settings.Health.WoundThresholds.Gritty"),
-    };
-  }
-
-  static get healthRoundingOptions() {
-    return {
-      up: "PF1.Application.Settings.Health.Rounding.up",
-      nearest: "PF1.Application.Settings.Health.Rounding.nearest",
-      down: "PF1.Application.Settings.Health.Rounding.down",
-    };
-  }
-
-  static get healthContinuityOptions() {
-    return {
-      true: "PF1.Application.Settings.Health.Continuity.continuous",
-      false: "PF1.Application.Settings.Health.Continuity.discrete",
-    };
   }
 
   get continuous() {

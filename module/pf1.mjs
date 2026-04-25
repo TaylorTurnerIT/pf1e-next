@@ -37,6 +37,8 @@ import * as utils from "@root/utils/_module.mjs";
 import * as registry from "@root/registry/_module.mjs";
 import * as migrations from "@root/migration.mjs";
 
+import "./pre-localization.mjs";
+
 // Other
 import "@root/hotbar.mjs";
 import { initializeRegistries } from "@root/registries.mjs";

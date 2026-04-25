@@ -99,7 +99,7 @@
       "Add": "Add {class}",
       "Increase": "Level up {class}",
       "Action": "Level Up",
-      "NoHDGain": "No hitdice gained.",
+      "NoHDGain": "No hit dice gained.",
       "NewLevel": "New Level",
       "NewTier": "New Tier",
       "SkipHint": "Add class level as is, ignoring choices in this dialog. Class associations and other basic improvements (such as BAB) are still added.",
@@ -3067,10 +3067,8 @@
             "nearest": "Nearest"
           },
           "Continuity": {
-            "Label": "Health Continuity",
-            "Hint": "Health can be computed discretely or continuously.  Discrete health is rounded at each level, meaning creatures will receive a stable amount of health for each hitdie.  Continuous health is rounded after each source of hitdie is evaluated, meaning creatures will receive a fluctuating amount of health for each hitdie.",
-            "continuous": "Continuous",
-            "discrete": "Discrete"
+            "Label": "Continuous",
+            "Hint": "Health is rounded after each source of hit die is evaluated as a whole, meaning creatures will receive a fluctuating amount of health for each hit die. If disabled, health is rounded discretely at each level, meaning creatures will receive a stable amount of health for each hit die."
           },
           "Method": {
             "Label": "Compute",

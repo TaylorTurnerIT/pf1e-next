@@ -14,12 +14,34 @@ export class ExperienceConfigModel extends foundry.abstract.DataModel {
     const fields = foundry.data.fields;
 
     return {
-      disable: new fields.BooleanField({ initial: false }),
-      track: new fields.StringField({ initial: "medium", choices: ["fast", "medium", "slow", "custom"] }),
-      custom: new fields.SchemaField({
-        formula: new FormulaField(),
+      disable: new fields.BooleanField({
+        initial: false,
+        label: "PF1.Application.Settings.Experience.Disable",
+        hint: "PF1.Application.Settings.Experience.DisableHint",
       }),
-      openDistributor: new fields.BooleanField({ initial: true }),
+      track: new fields.StringField({
+        initial: "medium",
+        choices: {
+          fast: "PF1.Application.Settings.Experience.Track.Options.fast",
+          medium: "PF1.Application.Settings.Experience.Track.Options.medium",
+          slow: "PF1.Application.Settings.Experience.Track.Options.slow",
+          custom: "PF1.Application.Settings.Experience.Track.Options.Custom",
+        },
+        label: "PF1.Application.Settings.Experience.Track.Label",
+        hint: "PF1.Application.Settings.Experience.Track.Hint",
+      }),
+      custom: new fields.SchemaField({
+        formula: new FormulaField({
+          label: "PF1.Formula",
+          placeholder: "PF1.Application.Settings.Experience.Track.CustomPlaceholder",
+          hint: "PF1.Application.Settings.Experience.Track.CustomUsage",
+        }),
+      }),
+      openDistributor: new fields.BooleanField({
+        initial: true,
+        label: "PF1.Application.Settings.Experience.Distributor",
+        hint: "PF1.Application.Settings.Experience.DistributorHint",
+      }),
     };
   }
 
@@ -33,15 +55,6 @@ export class ExperienceConfigModel extends foundry.abstract.DataModel {
     source.openDistributor ??= source.openXpDistributor;
 
     return super.migrateData(source);
-  }
-
-  static get progressionOptions() {
-    return /** @type {const} */ ({
-      fast: "PF1.Application.Settings.Experience.Track.Options.fast",
-      medium: "PF1.Application.Settings.Experience.Track.Options.medium",
-      slow: "PF1.Application.Settings.Experience.Track.Options.slow",
-      custom: "PF1.Application.Settings.Experience.Track.Options.Custom",
-    });
   }
 }
 

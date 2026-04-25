@@ -11,8 +11,16 @@ export class IntegrationConfigModel extends foundry.abstract.DataModel {
   static defineSchema() {
     const fields = foundry.data.fields;
     return {
-      diceSoNice: new fields.BooleanField({ initial: true }),
-      babele: new fields.BooleanField({ initial: true }),
+      diceSoNice: new fields.BooleanField({
+        initial: true,
+        label: "PF1.Application.Settings.Integration.Modules.dice-so-nice.Label",
+        hint: "PF1.Application.Settings.Integration.Modules.dice-so-nice.Info",
+      }),
+      babele: new fields.BooleanField({
+        initial: true,
+        label: "PF1.Application.Settings.Integration.Modules.babele.Label",
+        hint: "PF1.Application.Settings.Integration.Modules.babele.Info",
+      }),
     };
   }
 }

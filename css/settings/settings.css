@@ -1,5 +1,15 @@
 .application.pf1.settings {
-  .window-content {
+  :where(.window-content) {
     gap: 0.5rem;
+
+    .form-body {
+      display: flex;
+      flex-flow: column nowrap;
+      gap: 0.5rem;
+    }
+
+    fieldset {
+      padding: 0.3rem;
+    }
   }
 }
