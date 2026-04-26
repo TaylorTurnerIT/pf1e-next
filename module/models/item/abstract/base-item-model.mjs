@@ -10,6 +10,15 @@ import { RollPF } from "@dice/roll.mjs";
  */
 export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataModel) {
   /**
+   * If present, prepareBaseData() has not run yet.
+   *
+   * Basic guard against attempting to prepare data fro contained items or the like before the item is ready for it.
+   *
+   * @internal
+   */
+  _dirty = true;
+
+  /**
    * @category Document
    * @internal
    * @readonly
@@ -694,6 +703,8 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     this._prepareTraits();
 
     this.#addShims();
+
+    delete this._dirty;
   }
 
   /** @internal */

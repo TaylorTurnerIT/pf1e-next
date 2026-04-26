@@ -232,6 +232,9 @@ export class ContainerModel extends PhysicalItemModel {
    * @inheritDoc
    */
   _prepareDependentData() {
+    // Called before base item prep is done (e.g. in items directory during world load)
+    if (this._dirty) return;
+
     const collection = this.parent.collection;
     const isIndex = collection instanceof foundry.documents.collections.CompendiumCollection;
     const allItems = isIndex ? collection.index : collection;
@@ -253,6 +256,7 @@ export class ContainerModel extends PhysicalItemModel {
 
   _finalizeData() {
     for (const item of this.items) {
+      if (item.system._dirty) continue;
       item._finalizeData?.();
     }
 
@@ -276,6 +280,8 @@ export class ContainerModel extends PhysicalItemModel {
     let contentsWeight = 0;
     for (const item of this.items) {
       if (item instanceof Item) {
+        if (item.system._dirty) continue; // Called before item is ready
+
         // HACK: Ensure sub-containers have their weight prepared in before
         // This re-prep is required to allow cascading weight handling to work correctly
         if (item.system.constructor.metadata?.container === true) {
@@ -309,6 +315,7 @@ export class ContainerModel extends PhysicalItemModel {
    * @param {Set<string>} visited
    */
   _refreshWeight(visited) {
+    if (this._dirty) return; // Called before base prep, likely during world launch in items directory
     this._prepareWeight(visited);
   }
 
