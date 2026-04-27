@@ -271,7 +271,7 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(NoAutoc
    * @param {FormDataExtended} formData           Processed data for the submitted form
    * @private
    */
-  static _onSubmit(_event, _form, { object: _formData }) {
+  static async _onSubmit(_event, _form, { object: _formData }) {
     // Resolve promise
     let result = this.selected;
 
@@ -281,6 +281,10 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(NoAutoc
         if (result.length === 0) result = false;
       } else {
         result = this.#map.get(result) || false;
+      }
+
+      if (!(result instanceof foundry.abstract.Document)) {
+        result = await foundry.utils.fromUuid(result.uuid);
       }
     }
 

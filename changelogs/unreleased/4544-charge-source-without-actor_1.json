@@ -1,0 +1,5 @@
+{
+  "issue": "4544",
+  "type": "Changelog",
+  "message": "Charge source for items can be designated to limited degree with items outside of actors."
+}

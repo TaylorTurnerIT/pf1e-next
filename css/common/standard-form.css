@@ -1,4 +1,8 @@
 /* Styling to correct Foundry's standard-form */
 .application.pf1.standard-form {
-  gap: unset; /* Only adds spacing between header and the content */
+  gap: unset; /* Only adds spacing between app header and the content */
+
+  :where(.window-content) {
+    gap: 0.5rem; /* Space between main content and footer buttons*/
+  }
 }

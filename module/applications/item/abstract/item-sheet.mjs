@@ -2275,13 +2275,12 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     event.preventDefault();
 
     if (!this.item.isOwner) return void ui.notifications.warn("PF1.Error.NoItemPermission", { localize: true });
-    // This function should never be called without an actor
-    if (!this.actor) throw new Error("No actor to find items from.");
 
     const { type, subType, category, empty, title, name } = target.dataset;
 
     const isAmmo = category === "ammo";
     const isCharge = category === "charges";
+    if (isAmmo && !this.item.actor) throw new Error("Can not select ammo outside of actor!");
 
     const filter = (item) => {
       if (type && item.type !== type) return false;
@@ -2306,9 +2305,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
 
     const options = {
       window: {
-        title: `${game.i18n.format("PF1.SelectSpecific", { specifier: game.i18n.localize(title) })} - ${
-          this.actor.name
-        }`,
+        title: `${game.i18n.format("PF1.SelectSpecific", { specifier: game.i18n.localize(title) })}`,
       },
       id: `${this.item.uuid}-item-selector`,
       actor: this.actor,
@@ -2317,12 +2314,28 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       selected: foundry.utils.getProperty(this.item, name),
     };
 
+    if (this.item.actor) {
+      options.window.title += ` ${this.actor.name}`;
+    }
+    // Actorless lookup
+    else {
+      if (this.collection instanceof foundry.documents.collections.CompendiumCollection) {
+        // TODO: Get relevant items
+        throw new Error("Can not retrieve relevant item list in compendium.");
+      } else {
+        if (isCharge) {
+          options.items = this.item.collection.filter((i) => pf1.const.chargeSharingItems.has(i.type));
+        }
+      }
+    }
+
     const item = await pf1.utils.dialog.getItem(options);
     if (item === null) return;
 
     // Validate charge source linking
     if (isCharge) {
-      if (!item.actor.system.resources[item.system.tag]) return; // Not a valid resource
+      if (item.type === "spell" || item.links.charges || !item.isCharged || item.isSingleUse || item.isPhysical)
+        return false; // Not a valid resource; this should not happen
 
       if (item.system.tag === this.item.system.tag) {
         ui.notifications.warn(game.i18n.localize("PF1.Warning.CannotSelfLink"));
