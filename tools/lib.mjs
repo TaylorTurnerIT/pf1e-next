@@ -74,8 +74,8 @@ export const debounceAsync = (fn, delay = 0) => {
  * Create folder. Ignore errors from it already existing.
  *
  * @param {string} path - Path to create
- * @returns {Promise<undefined>}
  * @throws
+ * @returns {Promise<undefined>}
  */
 export async function mkdir(path) {
   return fsp.mkdir(path).catch((err) => {

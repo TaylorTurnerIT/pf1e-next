@@ -9,9 +9,9 @@ export class CombatantPF extends Combatant {
    *
    * Required to deal with 0 values disappearing with core implementation
    *
-   * @category Foundry API
    * @override
    * @hidden
+   * @category Foundry API
    * @returns {*} Resource value.
    *
    * Synchronized with Foundry 13.351
@@ -42,9 +42,9 @@ export class CombatantPF extends Combatant {
   /**
    * Get unevaluated initiative roll instance.
    *
-   * @category Foundry API
-   * @hidden
    * @override
+   * @hidden
+   * @category Foundry API
    * @param {string} [formula] Initiative formula override
    * @param {string} [d20=null] D20 override. Non-standard option.
    * @param {number} [bonus=null] Bonus to initiative. Non-standard option.
@@ -72,10 +72,11 @@ export class CombatantPF extends Combatant {
    *
    * See Combat._getInitiativeFormula for more detail.
    *
-   * @category Foundry API
+   * @todo Build proper formula
+   *
    * @override
    * @hidden
-   * @todo Build proper formula
+   * @category Foundry API
    * @param {string} [d20=pf1.dice.D20RollPF.standardRoll] Default check roll
    * @returns {string} Initiative formula
    *

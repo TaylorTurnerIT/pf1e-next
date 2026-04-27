@@ -5,8 +5,8 @@ import { BaseItemModel } from "./abstract/base-item-model.mjs";
  */
 export class RaceModel extends BaseItemModel {
   /**
-   * @category Document
    * @internal
+   * @category Document
    * @readonly
    */
   static metadata = Object.freeze({
@@ -42,8 +42,8 @@ export class RaceModel extends BaseItemModel {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   static migrateData(source) {
     source = super.migrateData(source);
@@ -99,8 +99,8 @@ export class RaceModel extends BaseItemModel {
   /* ----- CRUD ----- */
 
   /**
-   * @hidden
    * @override
+   * @hidden
    * @param {object} data - Creation data
    * @param {object} context - Context
    * @param {User} user - Triggering user
@@ -123,8 +123,8 @@ export class RaceModel extends BaseItemModel {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    * @param {object} changed - Changed data
    * @param {object} context - Context
    * @param {User} user - Triggering user

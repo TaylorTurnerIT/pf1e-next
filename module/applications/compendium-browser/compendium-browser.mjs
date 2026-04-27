@@ -146,8 +146,8 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
   /**
    * Whether the browser and its data have been set up using {@link CompendiumBrowser.setup}.
    *
-   * @private
    * @internal
+   * @private
    * @type {boolean}
    */
   #setup = false;
@@ -206,8 +206,8 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
   };
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _initializeApplicationOptions(options) {
     options = super._initializeApplicationOptions(options);
@@ -279,8 +279,8 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
    * Request indexes of all packs of a document type to be loaded.
    * This method should only ever be called as {@link CompendiumBrowser.getIndexes} to ensure Promises are properly bundled.
    *
-   * @param {string[]} packNames - The names of the packs to load indexes for
    * @see {@link CompendiumBrowser.#indexingPromise}
+   * @param {string[]} packNames - The names of the packs to load indexes for
    * @returns {Promise<void>} A `Promise` that resolves once all indexes have been loaded
    */
   static getIndexes(packNames = []) {
@@ -365,8 +365,8 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   get title() {
     return game.i18n.format("PF1.CompendiumBrowser.Title", { type: game.i18n.localize(this.constructor.typeName) });
@@ -423,8 +423,8 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
   /**
    * Enable queued filters
    *
-   * @internal
    * @experimental
+   * @internal
    */
   _activateFilterQueue() {
     if (!this.#setup) return;
@@ -472,9 +472,9 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
    *
    * Only one filter bundle is ever queued.
    *
+   * @experimental
    * @internal
    * @param {object} filters
-   * @experimental
    */
   _queueFilters(filters) {
     // We add the missing filters to the queue
@@ -622,8 +622,8 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
    * Obfuscate Physical Item information if unidentified
    *
    * @protected
-   * @param {*} result
-   * @param {*} item
+   * @param {object} result
+   * @param {pf1.documents.item.ItemPF} item
    */
   _obfuscateItem(result, item) {
     if (!item.isPhysical) return;
@@ -688,8 +688,8 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _configureRenderOptions(options) {
     super._configureRenderOptions(options);
@@ -704,8 +704,8 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
   #VIEW_MODE;
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   async _prepareContext(options) {
     const context = await super._prepareContext(options);
@@ -802,8 +802,8 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   async _preRender(context, options) {
     clearTimeout(this.#purgeTimer);
@@ -813,8 +813,8 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _onRender(context, options) {
     super._onRender(context, options);
@@ -864,8 +864,8 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
   /* -------------------------------------------- */
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _onClose(options) {
     super._onClose(options);
@@ -945,8 +945,8 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
    * Flip the current sort direction.
    *
    * @protected
-   * @param {Event} _event The triggering event
    * @this {CompendiumBrowser}
+   * @param {Event} _event The triggering event
    */
   static _onChangeSortDirection(_event) {
     this.sort.direction = this.sort.direction === "asc" ? "desc" : "asc";
@@ -990,6 +990,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
    *
    * @private
    * @param {Event} event - The originating click Event
+   * @returns {Promise<void>}
    */
   async _onClickEntry(event) {
     const li = event.target.closest(".directory-item");
@@ -1003,8 +1004,8 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
   /**
    * Get the set of ContextMenu options which should be used for the compendium browser's entries.
    *
-   * @hidden
    * @override
+   * @hidden
    * @returns {object[]} - The Array of ContextMenu options
    */
   _getEntryContextOptions() {
@@ -1035,8 +1036,8 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _onDragStart(event, target) {
     const { uuid } = target.dataset;

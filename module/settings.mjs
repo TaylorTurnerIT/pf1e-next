@@ -579,7 +579,7 @@ export function registerSystemSettings() {
   });
 
   /**
-   * Default spellpoint cost
+   * Default spell point cost
    */
   game.settings.register("pf1", "spellPointCost", {
     name: "PF1.SETTINGS.Houserules.SpellPointCost",
@@ -845,7 +845,6 @@ export function registerSystemSettings() {
  * Settings cache
  *
  * @internal
- * @import {SettingsCache} from "./settings.d.ts"
  * @type {SettingsCache}
  */
 export const settings = {};

@@ -23,17 +23,18 @@ export class ActorDirectoryPF extends CONFIG.ui.actors {
   }
 
   /**
-   * @internal
    * @hidden
-   * @param event
-   * @param data
+   * @internal
+   * @param {Event} event
+   * @param {object} dropData
+   * @returns {void}
    */
-  _onCurrencyDrop(event, data) {
+  _onCurrencyDrop(event, dropData) {
     const target = event.target.closest(".actor[data-entry-id]");
     const actorId = target.dataset.entryId;
     const actor = game.actors.get(actorId);
     if (!actor) return;
 
-    pf1.applications.CurrencyTransfer._onDirectoryDrop(event, data, actor);
+    return pf1.applications.CurrencyTransfer._onDirectoryDrop(event, dropData, actor);
   }
 }

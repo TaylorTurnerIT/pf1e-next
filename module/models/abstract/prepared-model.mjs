@@ -20,8 +20,8 @@ export class PreparedModel extends foundry.abstract.DataModel {
   /**
    * Safely prepare data
    *
-   * @category Document
    * @internal
+   * @category Document
    */
   _safePrepareData() {
     try {
@@ -34,9 +34,9 @@ export class PreparedModel extends foundry.abstract.DataModel {
   /**
    * Prepare data after initialization or reset.
    *
-   * @category Document
    * @abstract
    * @protected
+   * @category Document
    */
   prepareData() {}
 }

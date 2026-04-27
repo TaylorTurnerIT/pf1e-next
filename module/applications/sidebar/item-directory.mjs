@@ -32,7 +32,7 @@ export class ItemDirectoryPF extends foundry.applications.sidebar.tabs.ItemDirec
    * @hidden
    * @param {HTMLElement} target
    * @param {object} data - Drag data
-   * @returns
+   * @returns {Promise<void>}
    */
   async _handleDroppedEntry(target, data) {
     /** @type {pf1.documents.item.ItemPF} */
@@ -70,8 +70,8 @@ export class ItemDirectoryPF extends foundry.applications.sidebar.tabs.ItemDirec
    *
    * Partial copy of _handleDroppedEntry() from core.
    *
-   * @internal
    * @hidden
+   * @internal
    * @param {HTMLElement} target
    * @returns {{folder:string, sort:number}}
    */
@@ -116,8 +116,8 @@ export class ItemDirectoryPF extends foundry.applications.sidebar.tabs.ItemDirec
   }
 
   /**
-   * @internal
    * @hidden
+   * @internal
    * @param {Event} event
    * @param {object} data
    */
@@ -133,8 +133,8 @@ export class ItemDirectoryPF extends foundry.applications.sidebar.tabs.ItemDirec
   /**
    * @override
    * @hidden
-   * @param {*} context
-   * @param {*} options
+   * @param {ReturnType<typeof this._prepareContext>} context
+   * @param {object} options
    */
   _onFirstRender(context, options) {
     super._onFirstRender(context, options);

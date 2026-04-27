@@ -118,8 +118,8 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _configureRenderOptions(options) {
     super._configureRenderOptions(options);
@@ -130,8 +130,8 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   async _preparePartContext(partId) {
     const editable = this.isEditable;
@@ -258,8 +258,8 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _onFirstRender(context, options) {
     super._onFirstRender(context, options);
@@ -270,8 +270,8 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
   /* -------------------------------------------- */
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _onClose(options) {
     super._onClose(options);
@@ -284,8 +284,8 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
   /**
    * Attach event listeners to the rendered application form.
    *
-   * @hidden
    * @override
+   * @hidden
    * @param {ApplicationRenderContext} context      Prepared context data
    * @param {RenderOptions} options                 Provided render options
    */
@@ -309,8 +309,8 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
   /**
    * The event handler for changes to form input elements
    *
-   * @hidden
    * @override
+   * @hidden
    * @param {ApplicationFormConfiguration} formConfig   The configuration of the form being changed
    * @param {Event} event                               The triggering event
    * @returns {void}

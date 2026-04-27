@@ -729,6 +729,7 @@ export async function render(token, action, options = {}) {
 
 /**
  * @deprecated
+ * @category Deprecated
  * @param token
  * @param action
  */
@@ -776,6 +777,8 @@ export function clear() {
 
 /**
  * @deprecated
+ * @category Deprecated
+ * @returns {void}
  */
 export function clearHighlight() {
   foundry.utils.logCompatibilityWarning(

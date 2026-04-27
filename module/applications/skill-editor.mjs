@@ -28,8 +28,8 @@ export class SkillEditor extends DocumentSheet {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   get title() {
     return `${game.i18n.localize("PF1.Edit.Skill")}: ${this.skillName} – ${this.actor.name}`;
@@ -68,8 +68,8 @@ export class SkillEditor extends DocumentSheet {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   async getData() {
     const context = Object.create(null);
@@ -202,8 +202,8 @@ export class SkillEditor extends DocumentSheet {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   async _onDrop(event) {
     // Retrieve the dropped Journal Entry Page
@@ -216,8 +216,8 @@ export class SkillEditor extends DocumentSheet {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    * @param html
    */
   activateListeners(html) {

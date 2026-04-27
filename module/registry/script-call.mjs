@@ -9,8 +9,8 @@ const fields = foundry.data.fields;
  */
 export class ScriptCallCategory extends RegistryEntry {
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   static defineSchema() {
     return {
@@ -26,9 +26,9 @@ export class ScriptCallCategory extends RegistryEntry {
  * The singleton registry of Script Calls/trigger events.
  * At runtime this registry is accessible as `pf1.registry.scriptCalls`.
  *
- * @group Script Calls
  * @see {@link Registry}
  * @see {@link ScriptCallCategory}
+ * @group Script Calls
  * @extends {Registry<ScriptCallCategory>}
  */
 export class ScriptCalls extends Registry {

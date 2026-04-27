@@ -51,8 +51,8 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
   };
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _syncPartState(partId, newElement, priorElement, state) {
     // HACK: Workaround for a bug in core root element handling for refocus
@@ -91,8 +91,8 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _initializeApplicationOptions(options) {
     options = super._initializeApplicationOptions(options);
@@ -107,8 +107,8 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
   }
 
   /**
-   * @internal
    * @hidden
+   * @internal
    */
   _initialize() {
     // Get current values
@@ -143,8 +143,8 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
   /* -------------------------------------------- */
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   async _preparePartContext(partId, context, options) {
     const editable = this.isEditable;
@@ -219,8 +219,8 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
   /**
    * Attach event listeners to the rendered application form.
    *
-   * @hidden
    * @override
+   * @hidden
    * @param {ApplicationRenderContext} context      Prepared context data
    * @param {RenderOptions} options                 Provided render options
    */
@@ -297,8 +297,8 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _onClose(options) {
     super._onClose(options);
@@ -326,8 +326,8 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    * @param {object} formConfig
    * @param {Event} event
    */

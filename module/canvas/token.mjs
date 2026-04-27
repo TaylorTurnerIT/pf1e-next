@@ -65,9 +65,9 @@ export class TokenPF extends foundry.canvas.placeables.Token {
   }
 
   /**
+   * @protected
    * @param {object} data         Resource data for this bar
    * @returns {number|null}       The number to boost the bar by, if any.
-   * @protected
    */
   _getBarBoost(data) {
     if (data.attribute === "attributes.hp") return { value: this.actor.system.attributes.hp.temp, color: 0xc0d6e4 };
@@ -79,9 +79,9 @@ export class TokenPF extends foundry.canvas.placeables.Token {
   /**
    * Determines the length of the underline (bottom half-height bar overlay) on a token bar.
    *
+   * @protected
    * @param {object} data         Resource data for this bar
    * @returns {number|null}       The value of the bar underline, if any.
-   * @protected
    */
   _getBarUnderline(data) {
     if (data.attribute === "attributes.hp")
@@ -92,10 +92,10 @@ export class TokenPF extends foundry.canvas.placeables.Token {
   /**
    * Draw a single resource bar, given provided data.
    *
+   * @protected
    * @param {number} number       The Bar number>
    * @param {PIXI.Graphics} bar   The Bar container.
    * @param {object} data         Resource data for this bar.
-   * @protected
    */
   _drawBar(number, bar, data) {
     // Get boost value (such as temporary hit points

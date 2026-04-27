@@ -8,8 +8,8 @@ import { RollPF } from "@dice/roll.mjs";
  */
 export class CharacterModel extends BaseCharacterModel {
   /**
-   * @hidden
    * @override
+   * @hidden
    * @param {object} data - Creation data
    * @param {object} context - Context
    * @param {User} user - Triggering user
@@ -42,8 +42,8 @@ export class CharacterModel extends BaseCharacterModel {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    * @param {object} changed - Changed data
    * @param {object} context - Context
    * @param {User} user - Triggering user
@@ -85,8 +85,8 @@ export class CharacterModel extends BaseCharacterModel {
    * @param {number} level - Desired level to level-up.
    * @param {object} [options] - Additional options
    * @param {object} [options.rollData] - Roll data instance
-   * @returns {number} - The XP required for next level.
    * @throws {Error} - If invalid level is provided.
+   * @returns {number} - The XP required for next level.
    */
   getLevelExp(level, { rollData = null } = {}) {
     if (!Number.isInteger(level) || !(level >= 0)) throw new Error(`Level "${level}" must be zero or greater integer.`);
@@ -216,12 +216,11 @@ export class CharacterModel extends BaseCharacterModel {
   }
 
   /**
-   *
-   * @remarks
-   * - Natural attacks incorrectly do not count as proficient.
+   * @inheritDoc
    *
    * @bug MUST move to base character model so NPCs can have working proficiencies, too.
-   * @inheritDoc
+   * @remarks
+   * - Natural attacks incorrectly do not count as proficient.
    */
   hasWeaponProficiency(item, { override = true } = {}) {
     if (override && item.system.proficient) return true; // Explicitly marked as proficient

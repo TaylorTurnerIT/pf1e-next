@@ -24,9 +24,9 @@ export const CompactingMixin = (Base) =>
     /**
      * Prune data
      *
-     * @category Document
-     * @abstract
      * @hidden
+     * @abstract
+     * @category Document
      * @param {object} source - Source data to prune
      * @returns {void}
      */

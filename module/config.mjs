@@ -1070,10 +1070,10 @@ export const itemEnhancementMods = /** @type {const} */ ({
 /**
  * Material equivalency of enhancement bonuses
  *
- * @experimental
- *
  * @todo
  * - Merge this info to material registry?
+ *
+ * @experimental
  */
 export const enhancementMaterialPenetration = /** @type {const} */ ({
   1: ["magic"],
@@ -2485,11 +2485,12 @@ export const backgroundSkillClasses = new Set(/** @type {const} */ (["base", "pr
 /**
  * Valid class types to grant favored class bonuses.
  *
+ * @see https://www.aonprd.com/Rules.aspx?ID=344
+ *
  * @remarks
  * - Prestige is included due to Favored Prestige Class feat.
  * - NPC is also valid as it is not omitted by any rules about favored class.
  * - Only mythic paths and racial HD are omitted.
- * @see https://www.aonprd.com/Rules.aspx?ID=344
  */
 export const favoredClassTypes = new Set(/** @type {const} */ (["base", "prestige", "npc"]));
 
@@ -2613,6 +2614,7 @@ export const spellDescriptors = /** @type {const} */ ({
 
 /**
  * @deprecated May be removed in the future without warning.
+ * @category Deprecated
  */
 export const magicAuraByLevel = /** @type {const} */ ({
   spell: [

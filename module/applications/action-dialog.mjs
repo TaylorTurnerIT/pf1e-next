@@ -88,7 +88,10 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     return options;
   }
 
-  /** @hidden */
+  /**
+   * @override
+   * @hidden
+   */
   get title() {
     const action = this.action,
       item = action.item,
@@ -144,7 +147,6 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
    */
   _initialize() {
     const action = this.action;
-    const item = this.item;
     const shared = this.shared;
 
     /**
@@ -300,8 +302,8 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   async _prepareContext(_options) {
     const action = this.action,
@@ -406,8 +408,8 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   async _preparePartContext(partId, context, options) {
     switch (partId) {
@@ -423,10 +425,10 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   }
 
   /**
-   * @internal
    * @hidden
-   * @param context
-   * @param options
+   * @internal
+   * @param {ReturnType<typeof this._prepareContext>} context
+   * @param {object} options
    */
   _prepareMainContext(context, options) {
     context.attackChoices = Object.fromEntries(this.attacks.map((atk, idx) => [idx, atk.label]));
@@ -435,10 +437,10 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   static DEFAULT_FULL_ATTACK = true;
 
   /**
-   * @internal
    * @hidden
-   * @param {*} context
-   * @param {*} options
+   * @internal
+   * @param {ReturnType<typeof this._prepareContext>} context
+   * @param {object} options
    */
   _prepareFooterContext(context, options) {
     const defaultFull = this.constructor.DEFAULT_FULL_ATTACK ?? true;
@@ -470,8 +472,8 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _onRender(context, options) {
     super._onRender(context, options);
@@ -530,8 +532,8 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   /**
    * Pointer Enter event delegate
    *
-   * @internal
    * @hidden
+   * @internal
    * @param {PointerEvent} event
    */
   _onPointerEnter(event) {
@@ -545,8 +547,8 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   /**
    * Pointer Leave event delegate
    *
-   * @internal
    * @hidden
+   * @internal
    * @param {PointerEvent} event
    */
   _onPointerLeave(event) {
@@ -596,8 +598,6 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
    * Visualize Extra Attacks State
    *
    * Dim extra attacks when hovering single attack button
-   *
-   * @param {PointerEvent} event
    */
   _visualizeExtraAttacks() {
     const html = this.element.querySelector(".window-content");
@@ -676,7 +676,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
       // Final order should always result in manyshot -> rapishot -> haste with this setup
       let place = 1;
       switch (type) {
-        // biome-ignore lint/suspicious/noFallthroughSwitchClause: <explanation>
+        // biome-ignore lint/suspicious/noFallthroughSwitchClause: intentional
         case "rapidShot":
           types.delete("haste"); // Rapid shot can be in front of haste
         case "haste":
@@ -1027,8 +1027,8 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _onClose(options) {
     super._onClose(options);
@@ -1040,6 +1040,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
 
   /**
    * @deprecated
+   * @category Deprecated
    * @returns {Promise<AttackDialogResult|null>} - Attack configuration object or null if rejected
    */
   show() {

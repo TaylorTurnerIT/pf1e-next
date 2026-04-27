@@ -13,8 +13,9 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
   };
 
   /**
-   * @internal
    * @hidden
+   * @internal
+   * @returns {AbortSignal}
    */
   get abortSignal() {
     return this.#controllers.content?.signal;
@@ -154,8 +155,8 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   get title() {
     const actor = this.actor;
@@ -218,8 +219,8 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   async _prepareContext(options) {
     const action = this.action;
@@ -484,17 +485,13 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
 
     this.#controllers.content?.abort();
     this.#controllers.content = new AbortController();
-
-    const editable = this.isEditable;
-
-    const html = this.element.querySelector(".window-content");
   }
 
   /**
    * Non-action button clicks
    *
-   * @protected
    * @hidden
+   * @protected
    * @param {PointerEvent} event - Triggering event
    * @param {HTMLElement} target - Click target
    * @returns {boolean} - True if this click was handled, false otherwise
@@ -534,8 +531,8 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _onDragStart(event) {
     const elem = event.currentTarget;
@@ -572,8 +569,8 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   async _onDrop(event) {
     event.preventDefault();
@@ -628,6 +625,7 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
    * @internal
    * @param {DragEvent} event
    * @param {object} dropData
+   * @returns {Promise<void>}
    */
   async _onTextDrop(event, dropData) {
     if (!dropData) return;
@@ -983,8 +981,8 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
    * Clone of item/actor sheet image editor callback.
    *
    * @private
-   * @param target
-   * @param {Event} event
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
    */
   static _onEditImage(event, target) {
     const path = target.dataset.edit;

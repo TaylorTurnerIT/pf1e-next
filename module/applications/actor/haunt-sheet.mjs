@@ -52,8 +52,8 @@ export class HauntSheetPF extends ActorSheetPF {
   };
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _configureRenderParts(options) {
     const parts = super._configureRenderParts(options);
@@ -70,8 +70,8 @@ export class HauntSheetPF extends ActorSheetPF {
   /* -------------------------------------------- */
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   async _prepareContext(options) {
     const isOwner = this.document.isOwner;
@@ -168,11 +168,11 @@ export class HauntSheetPF extends ActorSheetPF {
   }
 
   /**
+   * @override
    * @protected
    * @param {string} fullId - Target ID
    * @param {object} context - Context object to store data into
    * @throws {Error} - If provided ID is invalid.
-   * @override
    * @returns {Promise<void>}
    */
   async _getTooltipContext(fullId, context) {
@@ -219,9 +219,9 @@ export class HauntSheetPF extends ActorSheetPF {
   /**
    * Organize and classify Owned Items - We just need attacks
    *
-   * @param {object} context - The data object to render the sheet
-   * @private
    * @override
+   * @private
+   * @param {object} context - The data object to render the sheet
    * @returns {void}
    */
   _prepareItems(context) {
@@ -247,8 +247,8 @@ export class HauntSheetPF extends ActorSheetPF {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _processFormData(event, form, formData) {
     formData = super._processFormData(event, form, formData);

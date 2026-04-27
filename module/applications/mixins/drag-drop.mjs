@@ -15,8 +15,8 @@ export function DragDrop(BaseApplication) {
     /**
      * Create drag-and-drop workflow handlers for this Application
      *
-     * @returns {DragDrop[]}     An array of DragDrop handlers
      * @private
+     * @returns {DragDrop[]}     An array of DragDrop handlers
      */
     #createDragDropHandlers() {
       return (
@@ -41,8 +41,8 @@ export function DragDrop(BaseApplication) {
      * Actions performed after any render of the Application.
      * Post-render steps are not awaited by the render process.
      *
-     * @hidden
      * @override
+     * @hidden
      * @param {ApplicationRenderContext} context      Prepared context data
      * @param {RenderOptions} options                 Provided render options
      */

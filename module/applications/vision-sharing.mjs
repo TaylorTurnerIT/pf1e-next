@@ -60,8 +60,8 @@ export class VisionSharingSheet extends HandlebarsApplicationMixin(DocumentSheet
   };
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   get title() {
     let title = game.i18n.localize("PF1.Application.VisionSharing.Label") + `: ${this.actor.name}`;
@@ -80,8 +80,8 @@ export class VisionSharingSheet extends HandlebarsApplicationMixin(DocumentSheet
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   async _prepareContext(options) {
     const config = this._config ?? this.actor.getFlag("pf1", "visionSharing");

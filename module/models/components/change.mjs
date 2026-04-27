@@ -20,8 +20,8 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
   /**
    * Metadata mimicking Foundry documents
    *
-   * @category Document
    * @internal
+   * @category Document
    * @readonly
    */
   static metadata = Object.freeze({
@@ -51,8 +51,8 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   static migrateData(source) {
     if (Array.isArray(source)) {
@@ -163,8 +163,8 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
   /**
    * Prepare in-memory data.
    *
-   * @category Document
    * @internal
+   * @category Document
    */
   prepareData() {
     this.value ??= 0;
@@ -337,9 +337,10 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
   /**
    * @deprecated
    * @hidden
+   * @category Deprecated
    */
   get source() {
-    console.warn("Change.source does not exist");
+    console.warn("Change#source does not exist");
     return null;
   }
 
@@ -356,8 +357,8 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
   }
 
   /**
-   * @internal
    * @hidden
+   * @internal
    * @param {object} data - Data to update with
    */
   _preUpdate(data) {
@@ -392,8 +393,8 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
   /**
    * Safely apply this change to an actor, catching any errors.
    *
-   * @internal
    * @see {@link Change#applyChange}
+   * @internal
    * @param {ActorPF} actor - The actor to apply the change's data to.
    * @param {string[]} [targets] - Property paths to target on the actor's data.
    * @param {object} [options] - Optional options to change the behavior of this function.
@@ -466,8 +467,8 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    *
    * Automatically called by {@link _safeApplyChange}
    *
-   * @internal
    * @experimental
+   * @internal
    */
   reset() {
     this.#evaluated = false;
@@ -644,8 +645,8 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   toObject(source, prune) {
     const data = super.toObject(source, prune);

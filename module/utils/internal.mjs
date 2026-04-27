@@ -452,7 +452,6 @@ export function formatResistanceEntry(amount, types, resistanceType = "dr") {
  *
  * @internal
  * @param {object} obj - Object to cull
- * @param {object} [options] - Additional options
  * @param {string} [_path] - Internal path tracking
  */
 export function cullEmpty(obj, _path = "") {

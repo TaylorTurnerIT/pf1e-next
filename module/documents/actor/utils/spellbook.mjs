@@ -2,6 +2,7 @@
  * Spellbook details.
  *
  * @deprecated
+ * @category Deprecated
  */
 export class Spellbook {
   /**
@@ -63,6 +64,7 @@ export class Spellbook {
  * Spellbook leveled details.
  *
  * @deprecated
+ * @category Deprecated
  */
 export class SpellbookLevel {
   /**
@@ -82,6 +84,7 @@ export class SpellbookLevel {
 
 /**
  * @deprecated
+ * @category Deprecated
  */
 export class SpellbookSlots {
   level = 0;
@@ -118,6 +121,7 @@ export class SpellbookSlots {
 
 /**
  * @deprecated
+ * @category Deprecated
  */
 export class SpellRanges {
   close;

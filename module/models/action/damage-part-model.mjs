@@ -25,8 +25,8 @@ export class DamagePartModel extends CompactingMixin(PreparedModel) {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   static migrateData(source) {
     // Since v9, convert old array format of [formula, types] tuple into object

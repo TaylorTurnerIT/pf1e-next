@@ -1,7 +1,9 @@
 /* biome-ignore-all lint/suspicious/noDoubleEquals: entire file is deprecated */
+/* eslint-ignore  */
 
 /**
  * @deprecated
+ * @category Deprecated
  */
 export class SemanticVersion {
   constructor() {

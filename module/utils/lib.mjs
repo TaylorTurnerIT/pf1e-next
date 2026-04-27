@@ -357,8 +357,8 @@ export class Size {
   /**
    * Maximum Size Index
    *
-   * @default 8
    * @type {number}
+   * @defaultValue `8`
    */
   static get max() {
     return this.#max;
@@ -447,6 +447,7 @@ export function simplifyRange(range, type = "ft") {
  * Converts what the world is using as a measurement unit to feet.
  *
  * @deprecated
+ * @category Deprecated
  * @param {number} value - The value (in the world's measurement unit) to convert back.
  * @param {"ft"|"mi"|"in"} type - The target type to convert back to. Either 'ft' (feet, default),
  *                                'mi' (miles, in which case the expected given value should be in km (metric)),
@@ -732,6 +733,7 @@ export async function openJournal(uuid, options = {}) {
  *
  * @deprecated
  * @internal
+ * @category Deprecated
  * @template T
  * @param {T[]} searchArr - Sorted Array to be searched
  * @param {T} el - Element to be compared to array values
@@ -793,6 +795,7 @@ function uniquePermutations(perm) {
  * Exact matches excluding punctuation and case are prioritized before searching word order permutations.
  *
  * @deprecated
+ * @category Deprecated
  * @param {string} searchTerm - The name of the Document being searched for
  * @param {object} [options] - Provides a filter to limit search to specific packs or Document types
  * @param {string[]} [options.packs] - An array of packs to search in
@@ -865,11 +868,12 @@ export const findInCompendia = (searchTerm, { packs = [], type, docType, disable
 };
 
 /**
- * @deprecated
  * @see {@link pf1.ux.TextEditorPF1}
- * @param {*} content
- * @param {*} options
- * @returns
+ * @deprecated
+ * @category Deprecated
+ * @param {string} content
+ * @param {object} options
+ * @returns {Promise<string>}
  */
 export async function enrichHTMLUnrolled(content, options = {}) {
   foundry.utils.logCompatibilityWarning(
@@ -1090,7 +1094,7 @@ export function limit(callback, ms = 100) {
  * @param {boolean} [options.linked=true] - Get linked actors from scenes.
  * @param {boolean} [options.unlinked=true] - Get unlinked actors from scenes.
  * @param {Array<string|User>} [options.users=[game.user]] - Test specific users permission, either User instances or user IDs. Defaults to current user.
- * @param {*} [options.ownership=CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER] - What permission level (`CONST.DOCUMENT_OWNERSHIP_LEVELS`) to test user for, if user is defined.
+ * @param {string | number} [options.ownership=CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER] - What permission level (`CONST.DOCUMENT_OWNERSHIP_LEVELS`) to test user for, if user is defined.
  *
  * @yields {Actor} - Relevant actors
  */
@@ -1150,6 +1154,7 @@ export function* getActors({
  * Each alignment is either 0 or 1, except for neutral which can reach 2 for true neutral.
  *
  * @deprecated
+ * @category Deprecated
  * @param {string} align - Alignment string.
  * @returns {{lawful:number, evil:number, chaotic:number, good:number, neutral:number}}
  * @since PF1 v10
@@ -1213,12 +1218,13 @@ export function isItemSameSubGroup(item0, item1) {
  * - DataModels are extracted like objects with `parent` excluded
  * - Unsupported objects call .toObject() when present, otherwise as references
  *
- * @param {object} original - Original data
+ * @template T
+ * @param {T} original - Original data
  * @param {object} [options] - Additional options
  * @param {boolean} [options.strict=false] - Throw an error if a reference would be returned.
  * @param {boolean} [options.source=false] - Return source data instead for supporting data.
  * @throws {Error} - With strict mode if reference would be returned.
- * @returns {object} - Cloned object
+ * @returns {T} - Cloned data
  */
 export function deepClone(original, { strict = false, source = false } = {}) {
   return _deepClone(original, strict, source);
@@ -1229,11 +1235,12 @@ export function deepClone(original, { strict = false, source = false } = {}) {
  *
  * @hidden
  * @internal
- * @param {*} original - Original data
+ * @template T
+ * @param {T} original - Original data
  * @param {boolean} strict - Strict mode
  * @param {boolean} source - Clone source data
  * @param {number} _depth - Recursion depth
- * @returns {*} - Cloned data
+ * @returns {T} - Cloned data
  */
 function _deepClone(original, strict = false, source = false, _depth = 0) {
   if (_depth > 100) {

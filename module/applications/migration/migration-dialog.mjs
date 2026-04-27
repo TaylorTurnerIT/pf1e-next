@@ -38,8 +38,8 @@ export class MigrationDialog extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   get title() {
     const label = game.i18n.localize("PF1.Migration.Dialog.Title");
@@ -87,8 +87,8 @@ export class MigrationDialog extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _onRender(context, options) {
     super._onRender(context, options);
@@ -99,9 +99,8 @@ export class MigrationDialog extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   /**
-   * @param {Event} event
-   * @param {HTMLElement} target
    * @this {MigrationDialog}
+   * @param {PointerEvent} event
    */
   static _reloadClients(event) {
     event.preventDefault();
@@ -111,9 +110,8 @@ export class MigrationDialog extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   /**
-   * @param { Event } event
-   * @param { HTMLElement } target
    * @this {MigrationDialog}
+   * @param {PointerEvent} event
    */
   static _showDetails(event) {
     event.preventDefault();

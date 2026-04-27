@@ -45,8 +45,8 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
   tabGroups = { source: "source-0" };
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   get title() {
     const label = game.i18n.format("PF1.ContentSource.Title", { name: this.document.name });
@@ -77,8 +77,8 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    * @returns {object}
    */
   async _preparePartContext(partId, context, options) {
@@ -148,8 +148,9 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
 
   /**
    * @this {ContentSourceEditor}
-   * @param {Event} event
+   * @param {PointerEvent} event
    * @param {HTMLElement} target
+   * @returns {Promise<any | void>} - Updated document or nothing.
    */
   static async _onDeleteSource(event, target) {
     const el = target;
@@ -327,8 +328,8 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
   static INVALID_CSS = "fa-solid fa-square-xmark invalid";
 
   /**
-   * @hidden
    * @override
+   * @hidden
    * @param {string} selector
    * @returns {boolean}
    */
@@ -338,8 +339,8 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    * @param {string} selector
    * @returns {boolean}
    */
@@ -349,8 +350,8 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    * @param {DragEvent} event
    */
   _onDragStart(event) {
@@ -375,8 +376,8 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    * @param {DragEvent} event
    */
   async _onDrop(event) {
@@ -397,6 +398,7 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
    * @internal
    * @param {DragEvent} event
    * @param {object} dropData
+   * @returns {Promise<void>}
    */
   async _onDropContentSource(event, dropData) {
     let el = event.target;
@@ -462,9 +464,9 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
    * @param {Event} event
    * @param {HTMLElement} form
    * @param {object} formData
-   * @returns
+   * @returns {Promise<void>}
    */
-  static _onFormSubmit(event, form, formData) {
+  static async _onFormSubmit(event, form, formData) {
     formData = foundry.utils.expandObject(formData.object);
 
     formData.system.sources = Object.values(formData.system.sources);
@@ -487,8 +489,8 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _onPosition(position) {
     super._onPosition(position);

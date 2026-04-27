@@ -85,8 +85,8 @@ export class PointBuyCalculator extends HandlebarsApplicationMixin(DocumentSheet
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   async _prepareContext(options) {
     const usedPoints = this.spentPoints;
@@ -163,9 +163,9 @@ export class PointBuyCalculator extends HandlebarsApplicationMixin(DocumentSheet
    * subtract/add operations.
    *
    * @internal
-   * @param event
-   * @param target
    * @this {PointBuyCalculator}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
    * @returns {Promise<void>}
    */
   static async _onAbilityControl(event, target) {

@@ -95,8 +95,8 @@ export class SourcesConfig extends AbstractSettingsApplication {
    * Test Single Search Entry for a Match
    *
    * @private
-   * @param {string} query - Search query
    * @param {string} id - Entry ID
+   * @param {string} query - Search query
    * @param {HTMLElement} el - Name element
    * @returns {boolean} - True if matched, false otherwise
    */
@@ -142,10 +142,9 @@ export class SourcesConfig extends AbstractSettingsApplication {
   /**
    * Select / Unselect all sources.
    *
+   * @protected
    * @param {PointerEvent} event - The originating click event
    * @param {HTMLElement} _target - the capturing HTML element which defined a [data-action]
-   *
-   * @protected
    */
   static _onToggleAll(event, _target) {
     event.preventDefault();
@@ -163,8 +162,8 @@ export class SourcesConfig extends AbstractSettingsApplication {
   #CHOICES = Object.entries(this.#SOURCES).map(([id, label]) => ({ label, value: id }));
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   async _preparePartContext(partId, context) {
     context = await super._preparePartContext(partId, context);
@@ -178,8 +177,8 @@ export class SourcesConfig extends AbstractSettingsApplication {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   async _onRender(context, options) {
     super._onRender(context, options);

@@ -10,8 +10,8 @@ import { RollPF } from "@dice/roll.mjs";
  */
 export class BuffModel extends ActionItemModel {
   /**
-   * @category Document
    * @internal
+   * @category Document
    * @readonly
    */
   static metadata = Object.freeze({
@@ -50,8 +50,8 @@ export class BuffModel extends ActionItemModel {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    * @param {object} changed - Changed data
    * @param {object} context - Context
    * @param {User} user - Triggering user
@@ -171,8 +171,8 @@ export class BuffModel extends ActionItemModel {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    * @param {object} context - Context
    * @param {User} user - Triggering user
    */

@@ -11,6 +11,8 @@ export let classIdMap; // eslint-disable-line no-unassigned-vars
 
 /**
  * @deprecated
+ * @category Deprecated
+ * @returns {ReturnType<typeof pf1.utils.packs.generateClassIdMap>}
  */
 export async function getClassIDMap() {
   foundry.utils.logCompatibilityWarning(

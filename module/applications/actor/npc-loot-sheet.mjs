@@ -39,8 +39,8 @@ export class LootSheetPF extends ActorSheetPF {
   };
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _getHeaderControls() {
     const controls = super._getHeaderControls();
@@ -60,8 +60,8 @@ export class LootSheetPF extends ActorSheetPF {
   };
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _configureRenderParts(options) {
     const parts = super._configureRenderParts(options);
@@ -76,8 +76,8 @@ export class LootSheetPF extends ActorSheetPF {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   async _prepareContext(options) {
     const context = await super._prepareContext(options);

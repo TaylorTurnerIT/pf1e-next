@@ -18,8 +18,8 @@ export class TrapSheetPF extends ActorSheetPF {
   };
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   static DEFAULT_OPTIONS = {
     classes: ["trap"],
@@ -55,8 +55,8 @@ export class TrapSheetPF extends ActorSheetPF {
   };
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _configureRenderParts(options) {
     const parts = super._configureRenderParts(options);
@@ -73,8 +73,8 @@ export class TrapSheetPF extends ActorSheetPF {
   /* -------------------------------------------- */
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   async _prepareContext(options) {
     const isOwner = this.document.isOwner;
@@ -158,11 +158,11 @@ export class TrapSheetPF extends ActorSheetPF {
   }
 
   /**
+   * @override
    * @protected
    * @param {string} fullId - Target ID
    * @param {object} context - Context object to store data into
    * @throws {Error} - If provided ID is invalid.
-   * @override
    * @returns {Promise<void>}
    */
   async _getTooltipContext(fullId, context) {
@@ -214,9 +214,9 @@ export class TrapSheetPF extends ActorSheetPF {
   /**
    * Organize and classify Owned Items - We just need attacks
    *
-   * @param {object} context The rendering context
-   * @private
    * @override
+   * @private
+   * @param {object} context The rendering context
    */
   _prepareItems(context) {
     super._prepareItems(context);
@@ -241,8 +241,8 @@ export class TrapSheetPF extends ActorSheetPF {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _processFormData(event, form, formData) {
     formData = super._processFormData(event, form, formData);

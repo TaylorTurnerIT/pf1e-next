@@ -97,8 +97,8 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   async _prepareContext(options) {
     const context = await super._prepareContext(options);
@@ -365,7 +365,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
    * @param {ReturnType<typeof this._prepareContext>} context - The Actor data being prepared
    * @param {Array} spells - The spell data being prepared
    * @param {string} bookKey - The key of the spellbook being prepared
-   * @returns {object} - Spellbook data
+   * @returns {Array<object> | void} - Level data
    */
   _prepareSpellbookLevels(context, spells, bookKey) {
     /** @type {pf1.models.actor.components.SpellbookModel} */

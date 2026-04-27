@@ -1,14 +1,12 @@
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
-/** @import { VersionInfo } from "./change-log"; */
-
 /**
  * Changelog Fetcher
  *
  * Separate class to allow experimenting with different solutions.
  *
- * @hidden
  * @experimental
+ * @hidden
  */
 class MDFetch {
   #first = Promise.withResolvers();
@@ -63,7 +61,6 @@ class MDFetch {
    * Chunk Data Stream
    *
    * @param {Response} response - Fetch response
-   * @param {object} msg - Notification
    * @yields {object}
    */
   async *_readChunks(response) {
@@ -228,12 +225,9 @@ export class ChangeLog extends HandlebarsApplicationMixin(ApplicationV2) {
 
   /**
    * @private
-   * @type {object|null} - The error encountered while loading the changelog.
-   * @property {number} [number] - The HTTP status code of the error.
-   * @property {string} [message] - The error message.
-   * @property {string} [url] - The URL that was requested when the error occurred
+   * @type {ErrorEntry | null} - The error encountered while loading the changelog.
    */
-  _error;
+  _error = null;
 
   static TABS = {
     versions: {},
@@ -261,9 +255,9 @@ export class ChangeLog extends HandlebarsApplicationMixin(ApplicationV2) {
   /**
    * Configure the rendering options for the changelog dialog.
    *
-   * @hidden
    * @override
-   * @param {*} options - The options to configure.
+   * @hidden
+   * @param {object} options - The options to configure.
    */
   _configureRenderOptions(options) {
     super._configureRenderOptions(options);
@@ -498,5 +492,11 @@ export class ChangeLog extends HandlebarsApplicationMixin(ApplicationV2) {
    */
   static async _toggleUpdateDisplay(_event) {
     game.settings.set("pf1", "dontShowChangelog", !game.settings.get("pf1", "dontShowChangelog"));
+  }
+
+  static open() {
+    const app = foundry.applications.instances.get(this.DEFAULT_OPTIONS.id) ?? new this();
+    app.render(true);
+    return app;
   }
 }

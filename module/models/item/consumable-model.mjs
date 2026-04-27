@@ -10,8 +10,8 @@ import { fixFields } from "../utils.mjs";
  */
 export class ConsumableModel extends PhysicalItemModel {
   /**
-   * @category Document
    * @internal
+   * @category Document
    * @readonly
    */
   static metadata = Object.freeze({

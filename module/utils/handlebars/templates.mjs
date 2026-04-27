@@ -118,13 +118,14 @@ export async function preload() {
 /**
  * Synchronously render a cached Handlebars template using provided data.
  *
+ * @see {renderTemplate}
+ *
  * @internal
  * @private
- * @see {renderTemplate}
  * @param {CachedTemplatePath} path - The template identifier
  * @param {object} [data={}] - The data provided to the template
- * @returns {string} The rendered HTML
  * @throws {Error} If the requested template could not be found in the cache
+ * @returns {string} The rendered HTML
  */
 export function renderCachedTemplate(path, data = {}) {
   /** @type {Handlebars.TemplateDelegate|undefined} */

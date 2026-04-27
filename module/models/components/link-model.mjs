@@ -16,8 +16,8 @@ export class LinkModel extends CompactingMixin(foundry.abstract.DataModel) {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   static migrateData(source) {
     if (!source) return;

@@ -82,7 +82,7 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
    *
    * @param {Actor} actor
    * @param {object} config
-   * @returns {object|null}
+   * @returns {object | void}
    */
   static _initializeActor(actor, config) {
     if (["haunt", "vehicle", "trap"].includes(actor.type)) return;
@@ -137,12 +137,12 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
    * @param {boolean} updateTime
    */
   static _calculateHours(config, updateTime = true) {
-    const nowatch = config.watches === "none";
+    const noWatch = config.watches === "none";
     const duo = config.watches === "duo";
     const solo = !duo;
 
     // Count watchers and pretend zero watchers results in math related to single person sleeping
-    const active = nowatch ? 1 : Math.max(1, config.actors.filter((a) => a.watch).length);
+    const active = noWatch ? 1 : Math.max(1, config.actors.filter((a) => a.watch).length);
 
     const cfg = pf1.config.partyRest[active] ?? Object.values(pf1.config.partyRest).at(-1);
 
@@ -168,8 +168,8 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _prepareContext(_options) {
     const config = this.restConfig;
@@ -189,8 +189,8 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _onRender() {
     this.#controller?.abort();
@@ -204,8 +204,8 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
   /**
    * DragEvent drop handler
    *
-   * @hidden
    * @override
+   * @hidden
    * @param {DragEvent} event - Drag event
    * @throws {Error} - On invalid drop data
    */
@@ -350,8 +350,8 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _onClose(options) {
     super._onClose(options);

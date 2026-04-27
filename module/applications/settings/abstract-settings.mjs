@@ -6,7 +6,7 @@ const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
  * A generic application to render a settings modal.
  *
  * @abstract
- * @template {foundry.abstract.DataModel<any>} Model
+ * @template {foundry.abstract.DataModel} Model
  */
 export class AbstractSettingsApplication extends HandlebarsApplicationMixin(NoAutocomplete(ApplicationV2)) {
   /** @type {Model} */

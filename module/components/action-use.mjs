@@ -64,8 +64,8 @@ export class ActionUse {
   /**
    * Initial setup
    *
-   * @internal
    * @hidden
+   * @internal
    */
   _initialize() {
     // Baseline
@@ -1500,6 +1500,7 @@ export class ActionUse {
    * Adds generic property labels to an attack's chat card.
    *
    * @todo Object format
+   *
    * @returns {string[]} The resulting property labels.
    */
   addGenericPropertyLabels() {
@@ -1598,6 +1599,7 @@ export class ActionUse {
    * Adds combat property labels to an attack's chat card.
    *
    * @todo Object format
+   *
    * @returns {string[]} The resulting property labels.
    */
   addCombatPropertyLabels() {
@@ -2144,8 +2146,8 @@ export class AttackInstance {
   }
 
   /**
-   * @internal
    * @experimental
+   * @internal
    */
   _resolveBonuses() {
     // TODO: Don't merge here yet so later evaluation can do it instead
@@ -2168,9 +2170,9 @@ export class AttackInstance {
   }
 
   /**
-   * @param formula
-   * @internal
    * @experimental
+   * @internal
+   * @param {string} formula
    * @returns {boolean|number} - Number if deterministic, false otherwise
    */
   _resolveBonus(formula) {
@@ -2189,6 +2191,7 @@ export class AttackInstance {
 
   /**
    * @deprecated
+   * @category Deprecated
    * @type {string}
    */
   get attackBonus() {
@@ -2209,6 +2212,7 @@ export class AttackInstance {
 
   /**
    * @deprecated
+   * @category Deprecated
    */
   get formData() {
     foundry.utils.logCompatibilityWarning("ActionUse#formData is deprecated in favor of ActionUse#shared.formData", {

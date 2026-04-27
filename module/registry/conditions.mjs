@@ -62,8 +62,8 @@ export class StatusHudModel extends foundry.abstract.DataModel {
  */
 export class Condition extends RegistryEntry {
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   static defineSchema() {
     const fields = foundry.data.fields;
@@ -114,9 +114,9 @@ export class Condition extends RegistryEntry {
  * The singleton registry of condition types.
  * At runtime this registry is accessible as `pf1.registry.conditions`.
  *
- * @group Conditions
  * @see {@link Registry}
  * @see {@link Condition}
+ * @group Conditions
  * @extends {Registry<Condition>}
  */
 export class Conditions extends Registry {

@@ -46,8 +46,8 @@ export class ExperienceConfigModel extends foundry.abstract.DataModel {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   static migrateData(source) {
     source.disable ??= source.disableExperienceTracking;

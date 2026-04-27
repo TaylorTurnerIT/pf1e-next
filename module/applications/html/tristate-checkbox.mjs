@@ -20,13 +20,13 @@ export class TristateCheckbox extends HTMLInputElement {
   state;
 
   /**
-   * @internal
    * @hidden
+   * @internal
    */
   values = [null, true, false];
   /**
-   * @internal
    * @hidden
+   * @internal
    */
   states = { null: 0, true: 1, false: 2 };
 
@@ -87,8 +87,8 @@ export class TristateCheckbox extends HTMLInputElement {
   /**
    * Proper tristate value.
    *
-   * @internal
    * @hidden
+   * @internal
    * @returns {boolean|null}
    */
   getValue() {
@@ -98,8 +98,8 @@ export class TristateCheckbox extends HTMLInputElement {
   /**
    * Update visual state of the checkbox
    *
-   * @internal
    * @hidden
+   * @internal
    */
   updateVisualState() {
     this.checked = this.state === 1;

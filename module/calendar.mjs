@@ -22,7 +22,7 @@ export class GolarianCalendarData extends foundry.data.CalendarData {
    *
    * @experimental
    * @param {object} components - Components as accepted by `game.time.set()`
-   * @returns {Promise<*>} - Result from `game.time.set(...)`
+   * @returns {ReturnType<typeof game.time.set>} - Result from `game.time.set(...)`
    */
   async setEarthTime(components = {}) {
     if ("year" in components) components.year += this.constructor.YEAR_OFFSET;
@@ -32,7 +32,7 @@ export class GolarianCalendarData extends foundry.data.CalendarData {
   /**
    * Get current Earth time components
    *
-   * @returns {object}
+   * @returns {object} - Current time
    */
   getEarthTime() {
     // Construct time components structure from current
@@ -61,19 +61,19 @@ export class GolarianCalendarData extends foundry.data.CalendarData {
    *
    * Hours, minutes and seconds are preserved from current world time unless explicitly given.
    *
+   * @experimental
    * @param {object} [options] - Additional options
    * @param {number} [options.hour] - Exact hours
    * @param {number} [options.minute] - Exact minutes
    * @param {number} [options.second] - Exact seconds
-   * @experimental
-   * @returns {Promise<*>} - Result from `game.time.set(...)`
+   * @returns {Promise<ReturnType<typeof this.setEarthTime>>} - Result from `game.time.set(...)`
    */
   async setCanonical({ hour, minute, second } = {}) {
     // Preserve part of old time if undefined
-    const oldtime = game.time.components;
-    hour ??= oldtime.hour;
-    minute ??= oldtime.minute;
-    second ??= oldtime.second;
+    const currentTime = game.time.components;
+    hour ??= currentTime.hour;
+    minute ??= currentTime.minute;
+    second ??= currentTime.second;
 
     const components = this.getEarthTime();
     components.hour = hour;
@@ -94,8 +94,10 @@ export class GolarianCalendarData extends foundry.data.CalendarData {
   }
 
   /**
-   * @param options
    * @deprecated
+   * @category Deprecated
+   * @param {typeof this.setCanonical} options
+   * @returns {Promise<ReturnType<typeof this.setCanonical>>}
    */
   async syncCanonical(options) {
     foundry.utils.logCompatibilityWarning(

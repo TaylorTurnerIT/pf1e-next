@@ -12,8 +12,8 @@ export class ConditionalModifier extends ReplaceableSourceMixin(CompactingMixin(
   /**
    * Metadata mimicking Foundry documents
    *
-   * @category Document
    * @internal
+   * @category Document
    * @readonly
    */
   static metadata = Object.freeze({
@@ -22,8 +22,8 @@ export class ConditionalModifier extends ReplaceableSourceMixin(CompactingMixin(
   });
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   static defineSchema() {
     const fields = foundry.data.fields;
@@ -71,8 +71,8 @@ export class ConditionalModifier extends ReplaceableSourceMixin(CompactingMixin(
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   static migrateData(source) {
     if (!source) return;
@@ -223,8 +223,8 @@ export class ConditionalModifier extends ReplaceableSourceMixin(CompactingMixin(
    *
    * Used by {@link Action#update()} indirectly to determine if update is actually necessary.
    *
-   * @internal
    * @hidden
+   * @internal
    * @param {object} data
    * @returns {boolean} - False if no real modification happened
    */
@@ -240,8 +240,8 @@ export class ConditionalModifier extends ReplaceableSourceMixin(CompactingMixin(
   }
 
   /**
-   * @category Document
    * @internal
+   * @category Document
    * @param {object} source
    */
   static pruneData(source) {

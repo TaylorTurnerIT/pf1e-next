@@ -51,8 +51,8 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
   /**
    * Override to fix DocumentSheet ignoring get id
    *
-   * @hidden
    * @override
+   * @hidden
    * @param {object} options - App options
    */
   _initializeApplicationOptions(options) {
@@ -84,8 +84,8 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
   /* -------------------------------------------- */
 
   /**
-   * @hidden
    * @override
+   * @hidden
    * @type {string}
    */
   get title() {
@@ -98,8 +98,8 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
   /* -------------------------------------------- */
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   async _prepareContext(options) {
     const change = this.change,
@@ -173,6 +173,7 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
    * @this {ChangeEditor}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
+   * @returns {ReturnType<typeof pf1.applications.helpBrowser.openUrl>}
    */
   static async _onOpenHelp(event, target) {
     return pf1.applications.helpBrowser.openUrl(target.dataset.url);
@@ -320,8 +321,8 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
   /**
    * Attach event listeners to the rendered application form.
    *
-   * @hidden
    * @override
+   * @hidden
    * @param {ApplicationRenderContext} context      Prepared context data
    * @param {RenderOptions} options                 Provided render options
    */
@@ -344,8 +345,8 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _onClose(options) {
     super._onClose(options);
@@ -358,8 +359,8 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
    *
    * @hidden
    * @internal
-   * @param {PointerEvent} event - Triggering event
    * @this {ChangeEditor}
+   * @param {PointerEvent} event - Triggering event
    */
   static #onCopyUuid(event) {
     event.preventDefault();
@@ -377,7 +378,6 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
   /**
    * @param {object} options - Application options
    * @param {pf1.models.components.Change} options.change - Change to modify
-   * @param {object} oldOptions - Deprecated application options
    * @returns {Promise<void>} - Promise that resolves when the app is closed.
    */
   static async wait(options) {
@@ -409,10 +409,10 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
    * @param {FormDataExtended} formData           Processed data for the submitted form
    * @returns {Promise<void>}
    */
-  static _onSubmit(event, form, formData) {
+  static async _onSubmit(event, form, formData) {
     formData = formData.object;
     const updateData = foundry.utils.expandObject(formData).change;
 
-    this.change.update(updateData);
+    return this.change.update(updateData);
   }
 }

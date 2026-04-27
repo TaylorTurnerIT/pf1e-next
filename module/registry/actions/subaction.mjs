@@ -7,8 +7,8 @@ import { RegistryEntry } from "../base-registry.mjs";
  */
 export class SubAction extends RegistryEntry {
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   static defineSchema() {
     const { fields } = foundry.data;

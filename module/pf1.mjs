@@ -656,14 +656,14 @@ Hooks.once("i18nInit", function pf1i18nInit() {
 
     if (toSort.has(cat)) {
       // Sort simple strings, fall back to sorting by label for objects/categories
-      localized.sort(([akey, aval], [bkey, bval]) => {
+      localized.sort(([aKey, aValue], [bKey, bValue]) => {
         // Move misc to bottom of every list
-        if (akey === "misc") return 1;
-        else if (bkey === "misc") return -1;
+        if (aKey === "misc") return 1;
+        else if (bKey === "misc") return -1;
 
         // Regular sorting of localized strings
-        const labelA = typeof aval === "string" ? aval : aval._label;
-        const labelB = typeof bval === "string" ? bval : bval._label;
+        const labelA = typeof aValue === "string" ? aValue : aValue._label;
+        const labelB = typeof bValue === "string" ? bValue : bValue._label;
         return collator.compare(labelA, labelB);
       });
     }
@@ -878,10 +878,10 @@ async function addTokenConfigSettings(app, html) {
     visionTab.querySelector("select[name='sight.visionMode']").disabled = !enabled;
 
     // Disable detection mode fieldset
-    const dmfs = visionTab.querySelector(".detection-mode").parentElement;
-    dmfs.disabled = !enabled;
-    dmfs.inert = !enabled;
-    dmfs.classList.toggle("disabled", !enabled);
+    const elem = visionTab.querySelector(".detection-mode").parentElement;
+    elem.disabled = !enabled;
+    elem.inert = !enabled;
+    elem.classList.toggle("disabled", !enabled);
   };
 
   if (!enableCustomVision) toggleCustomVision(enableCustomVision);
@@ -939,10 +939,7 @@ Hooks.on("renderSettings", (app, html) => {
   </section>`;
 
   Object.assign(app.options.actions, {
-    "pf1-changelog": () => {
-      const chlog = foundry.applications.instances.get("pf1-changelog") ?? new pf1.applications.ChangeLog();
-      chlog.render(true);
-    },
+    "pf1-changelog": () => pf1.applications.ChangeLog.open(),
     "pf1-documentation": () => pf1.applications.helpBrowser.openUrl("Home"),
     "pf1-troubleshooter": () => pf1.applications.Troubleshooter.open(),
   });

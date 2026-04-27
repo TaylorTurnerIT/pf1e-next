@@ -77,8 +77,8 @@ export class MeasuredTemplatePF extends foundry.canvas.placeables.MeasuredTempla
   /**
    * Calculates a set of x & y coordinates that the template actually should have based on type and origin
    *
-   * @returns {{x: number, y: number}}
    * @private
+   * @returns {{x: number, y: number}}
    */
   _getTemplateSnapCoordinates() {
     let { x, y } = this.document;
@@ -151,8 +151,8 @@ export class MeasuredTemplatePF extends foundry.canvas.placeables.MeasuredTempla
    *
    * Supports only circle, cone and ray templates.
    *
-   * @protected
    * @override
+   * @protected
    * @returns {Point[]} - Array of grid coordinates
    */
   _getGridHighlightPositions() {

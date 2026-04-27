@@ -70,8 +70,8 @@ export class CreateConsumablePrompt extends HandlebarsApplicationMixin(Applicati
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _initializeApplicationOptions(options = {}) {
     options = super._initializeApplicationOptions(options);
@@ -85,8 +85,8 @@ export class CreateConsumablePrompt extends HandlebarsApplicationMixin(Applicati
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   get title() {
     const name = this.#itemData.name;
@@ -106,33 +106,37 @@ export class CreateConsumablePrompt extends HandlebarsApplicationMixin(Applicati
   };
 
   /**
-   * @hidden
    * @override
+   * @hidden
+   * @param {string} partId
+   * @param {ReturnType<typeof this._prepareContext>} context
+   * @param {object} options
    */
-  _preparePartContext(partId, options, context) {
+  async _preparePartContext(partId, context, options) {
+    context = await super._preparePartContext(partId, context, options);
+
     switch (partId) {
       case "config":
-        return this._prepareMainContext(options, context);
+        return this._prepareMainContext(context, options);
       case "footer":
-        return this._prepareFooterContext(options, context);
+        return this._prepareFooterContext(context, options);
     }
 
     return context;
   }
 
   /**
-   * @internal
    * @hidden
-   * @param {*} options
-   * @param {*} context
+   * @internal
+   * @param {ReturnType<typeof this._prepareContext>} context
+   * @param {object} options
    */
-  async _prepareMainContext(options, context) {
+  async _prepareMainContext(context, options) {
     const itemData = this.#itemData;
 
     const { fields } = foundry.data;
 
-    context = {
-      ...context,
+    Object.assign(context, {
       name: itemData.name,
       sl: this.sl,
       cl: this.cl,
@@ -155,7 +159,7 @@ export class CreateConsumablePrompt extends HandlebarsApplicationMixin(Applicati
           initial: itemData.system.materials?.value || game.i18n.localize("PF1.NonApplicable"),
         }),
       },
-    };
+    });
 
     return context;
   }
@@ -166,7 +170,7 @@ export class CreateConsumablePrompt extends HandlebarsApplicationMixin(Applicati
    * Rounds to standard currency precision
    *
    * @param {"wand"|"potion"|"scroll"|"scribe"} type
-   * @returns
+   * @returns {number}
    */
   _getPrice(type) {
     const overrides = {
@@ -181,10 +185,10 @@ export class CreateConsumablePrompt extends HandlebarsApplicationMixin(Applicati
   /**
    * @hidden
    * @internal
-   * @param options
    * @param context
+   * @param options
    */
-  _prepareFooterContext(options, context) {
+  _prepareFooterContext(context, options) {
     context.previewLabel = `PF1.Currency.Inline.${pf1.config.currency.standard}`;
 
     context.buttons = [
@@ -250,8 +254,8 @@ export class CreateConsumablePrompt extends HandlebarsApplicationMixin(Applicati
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    * @param {object} options
    * @param {Event} event
    */
@@ -323,8 +327,8 @@ export class CreateConsumablePrompt extends HandlebarsApplicationMixin(Applicati
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _onClose(options) {
     super._onClose(options);

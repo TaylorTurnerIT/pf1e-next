@@ -88,8 +88,8 @@ export class DamageTypeSelector extends HandlebarsApplicationMixin(NoAutocomplet
   /* -------------------------------------------- */
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   async _prepareContext(options) {
     const types = pf1.registry.damageTypes

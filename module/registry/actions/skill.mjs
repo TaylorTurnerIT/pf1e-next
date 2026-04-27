@@ -7,8 +7,8 @@ import { SubAction } from "./subaction.mjs";
  */
 export class SkillAction extends SubAction {
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   static defineSchema() {
     const fields = foundry.data.fields;

@@ -169,8 +169,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _initializeApplicationOptions(options) {
     options = super._initializeApplicationOptions(options);
@@ -275,8 +275,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _configureRenderParts(options) {
     const parts = super._configureRenderParts(options);
@@ -306,8 +306,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _tearDown(options) {
     super._tearDown(options);
@@ -345,8 +345,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   async _prepareContext(options) {
     const isOwner = this.actor.isOwner;
@@ -723,8 +723,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   static INPUT_LOCKOUT = 150;
 
   /**
-   * @hidden
    * @override
+   * @hidden
    * @param {ReturnType<typeof this._prepareContext>} context - Render context
    */
   async _onFirstRender(context, options) {
@@ -740,8 +740,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    * @param {ReturnType<typeof this._prepareContext>} context - Render context
    */
   _onRender(context, options) {
@@ -824,8 +824,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   /**
    * Non-action button clicks
    *
-   * @protected
    * @hidden
+   * @protected
    * @param {PointerEvent} event - Triggering event
    * @param {HTMLElement} target - Click target
    * @returns {boolean} - True if the click was handled, false otherwise
@@ -1040,8 +1040,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   /**
    * Pointer Enter event handler delegate
    *
-   * @internal
    * @hidden
+   * @internal
    * @param {PointerEvent} event
    */
   _onPointerEnter(event) {
@@ -1057,8 +1057,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   /**
    * Pointer Leave event handler delegate
    *
-   * @internal
    * @hidden
+   * @internal
    * @param {PointerEvent} event
    */
   _onPointerLeave(event) {
@@ -1091,8 +1091,9 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   /**
    * Weight Tooltips
    *
-   * @experimental
    * @todo Convert into extended tooltip?
+   *
+   * @experimental
    * @param {PointerEvent} event
    * @param {HTMLElement} target
    */
@@ -2530,8 +2531,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * @param {Event} event
    * @param {HTMLElement} target
    * @param {*} [newValue]
-   * @returns {Promise<void>}
    * @throws {Error}
+   * @returns {Promise<void>}
    */
   _onCommitSpanTextInput(event, target, newValue) {
     const isInput = target instanceof HTMLInputElement;
@@ -3358,8 +3359,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   /**
    * Activate Quick Use Item
    *
-   * @this {ActorSheetPF}
    * @private
+   * @this {ActorSheetPF}
    * @param {PointerEvent} event - Click event
    * @param {HTMLElement} target - Clicked element
    */
@@ -4311,7 +4312,6 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * @this {ActorSheetPF}
    * @param {Event} event - The click event which triggered the toggle
    * @param {HTMLElement} target - Clicked element
-   * @private
    */
   static _onToggleFilter(event, target) {
     event.preventDefault();
@@ -4917,8 +4917,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _onDragStart(event) {
     const elem = event.target;

@@ -1,11 +1,7 @@
 /**
- * @deprecated
- * @typedef Widget_ItemPicker_Item
- * @type {object}
- * @property {string} value
- * @property {string} label
+ * @deprecated To be removed with PF1 vNEXT+1
+ * @category Deprecated
  */
-
 export class Widget_ItemPicker {
   #controller = new AbortController();
 
@@ -87,8 +83,8 @@ export class Widget_ItemPicker {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   activateListeners(html) {
     // Click item callback

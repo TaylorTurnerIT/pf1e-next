@@ -80,8 +80,8 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _getTabsConfig(group) {
     const config = super._getTabsConfig(group);
@@ -112,8 +112,8 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   async _prepareContext(options) {
     const context = await super._prepareContext(options);
@@ -257,8 +257,8 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _syncPartState(partId, html, priorElement, state) {
     super._syncPartState(partId, html, priorElement, state);
@@ -279,8 +279,8 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _onRender(context, options) {
     super._onRender(context, options);
@@ -494,13 +494,10 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
    * Toggle Item Summary
    *
    * @internal
-   * @param event
+   * @param {PointerEvent} event
    * @param {HTMLElement} elem
    * @param {object} [options] - Additional options
    * @param {boolean} [options.animation=true]
-   * @param root0
-   * @param root0.animation
-   * @param root0.rollData
    * @param {object} [options.rollData]
    */
   async _toggleItemSummary(event, elem, { animation = true, rollData } = {}) {
@@ -599,7 +596,8 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
    * @private
    * @this {ContainerSheetPF}
    * @param {PointerEvent} event
-   * @param {HTMLElementEventMap} target
+   * @param {HTMLElement} target
+   * @returns {Promise<void>}
    */
   static async _onTakeItem(event, target) {
     event.preventDefault();
@@ -688,8 +686,8 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
   }
 
   /**
-   * @internal
    * @hidden
+   * @internal
    * @param {DragEvent} event
    * @param {object} data
    * @returns {void}
@@ -708,10 +706,11 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
   }
 
   /**
-   * @internal
    * @hidden
+   * @internal
    * @param {DragEvent} event
    * @param {object} data
+   * @returns {Promise<void>}
    */
   async _onDropItem(event, data) {
     if (!this.item.isOwner) return void ui.notifications.warn("PF1.Error.NoItemPermission", { localize: true });
@@ -776,6 +775,7 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
    *
    * @param {Event} event
    * @param {pf1.documents.item.ItemPF<pf1.models.item.ContainerModel>} item
+   * @returns {Promise<void>}
    */
   async _onContainerDrop(event, item) {
     const updates = await pf1.utils.container.getImportData(item, this.item.collection);
@@ -803,6 +803,7 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
    * @this {ContainerSheetPF}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
+   * @returns {Promise<void>}
    */
   static async _onToggleIdentified(event, target) {
     event.preventDefault();
@@ -830,6 +831,7 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
    * @this {ContainerSheetPF}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
+   * @returns {Promise<void>}
    */
   static async _onDuplicateItem(event, target) {
     event.preventDefault();
@@ -862,6 +864,7 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
    * @this {ContainerSheetPF}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
+   * @returns {Promise<void>}
    */
   static async _onAdjustItemQuantity(event, target) {
     event.preventDefault();
@@ -942,8 +945,8 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    * @category Foundry API
    * @param {Event} event
    * @param {pf1.documents.item.ItemPF} droppedItem
@@ -997,6 +1000,7 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
    * @this {ContainerSheetPF}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
+   * @returns {Promise<void>}
    */
   static async _onItemCard(event, target) {
     event.preventDefault();

@@ -83,8 +83,8 @@ export class TokenHUDPF extends CONFIG.Token.hudClass {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _onRender(context, options) {
     super._onRender(context, options);
@@ -139,6 +139,7 @@ export class TokenHUDPF extends CONFIG.Token.hudClass {
    *
    * @todo
    * - Convert click listeners to actions
+   *
    * @param {DocumentFragment} html - Quick actions element
    */
   addQuickActionListeners(html) {

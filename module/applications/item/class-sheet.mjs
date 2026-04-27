@@ -39,8 +39,8 @@ export class ClassSheetPF extends ItemSheetPF {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    * @param {object} options
    * @returns {object}
    */

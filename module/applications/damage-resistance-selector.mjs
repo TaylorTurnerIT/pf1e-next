@@ -99,8 +99,7 @@ export class DamageResistanceSelector extends DragDrop(AbstractListSelector) {
     /**
      * A list of key-value pairs for dropdown damage types
      *
-     * @property
-     * @type {Object<string, string>}
+     * @type {Record<string, string>}
      */
     this.damages = damages;
 
@@ -179,8 +178,8 @@ export class DamageResistanceSelector extends DragDrop(AbstractListSelector) {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   async _preparePartContext(partId, context, options) {
     const rv = await super._preparePartContext(partId, context, options);
@@ -246,14 +245,7 @@ export class DamageResistanceSelector extends DragDrop(AbstractListSelector) {
 
   /* -------------------------------------------- */
 
-  /**
-   * Provides default data for a new list entry
-   *
-   * @override
-   * @param event
-   * @protected
-   * @returns {object}
-   */
+  /** @inheritDoc */
   _getNewEntry(event) {
     return {
       formula: "",
@@ -266,8 +258,8 @@ export class DamageResistanceSelector extends DragDrop(AbstractListSelector) {
   /**
    * Attach event listeners to the rendered application form.
    *
-   * @hidden
    * @override
+   * @hidden
    * @param {ApplicationRenderContext} context      Prepared context data
    * @param {RenderOptions} options                 Provided render options
    */
@@ -311,8 +303,8 @@ export class DamageResistanceSelector extends DragDrop(AbstractListSelector) {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _onClose(options) {
     super._onClose(options);
@@ -427,9 +419,9 @@ export class DamageResistanceSelector extends DragDrop(AbstractListSelector) {
    * Delete an existing entry from the list
    *
    * @internal
-   * @param event
-   * @param target
    * @this {AbstractListSelector}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
    * @returns {Promise<void>}
    */
   static async _onDeleteEntry(event, target) {
@@ -563,10 +555,10 @@ export class DamageResistanceSelector extends DragDrop(AbstractListSelector) {
   /* ----- Drag & Drop  ----- */
 
   /**
-   * Return the dragdrop element type for this application
+   * Return the dragdrop data type for this application
    *
-   * @internal
    * @hidden
+   * @internal
    * @returns {string}
    */
   get dragDropType() {
@@ -629,8 +621,8 @@ export class DamageResistanceSelector extends DragDrop(AbstractListSelector) {
   }
 
   /**
-   * @internal
    * @hidden
+   * @internal
    */
   _clearDragHighlights() {
     for (const el of this.element.querySelectorAll("[data-entry]")) {

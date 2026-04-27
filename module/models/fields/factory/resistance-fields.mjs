@@ -19,6 +19,7 @@ export function resistances(dr = true) {
  *
  * @internal
  * @param {boolean} dr
+ * @returns {foundry.data.fields.SchemaField}
  */
 function resistance(dr = true) {
   const { fields } = foundry.data;

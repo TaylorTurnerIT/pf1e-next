@@ -23,8 +23,8 @@ export class WeaponSheetPF extends PhysicalItemSheetPF {
   };
 
   /**
-   * @hidden
    * @override
+   * @hidden
    * @param {object} options
    * @returns {object}
    */

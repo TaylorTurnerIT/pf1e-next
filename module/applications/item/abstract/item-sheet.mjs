@@ -13,8 +13,8 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   static DEFAULT_OPTIONS = {
     tag: "form",
@@ -100,8 +100,8 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   };
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _initializeApplicationOptions(options) {
     options = super._initializeApplicationOptions(options);
@@ -117,8 +117,8 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   static PRELOAD_TEMPLATES = [];
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   static PARTS = {
     form: {
@@ -174,8 +174,8 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   };
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   static TABS = {
     primary: {
@@ -228,8 +228,8 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _configureRenderParts(options) {
     const parts = super._configureRenderParts(options);
@@ -241,8 +241,8 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   get title() {
     const actor = this.actor;
@@ -253,8 +253,8 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   /* -------------------------------------------- */
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   async _prepareContext(options) {
     const collator = pf1.utils.i18n.sortCollator;
@@ -413,7 +413,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       context.traits[key] = trait.clone({ sheet: true });
     }
 
-    // Prepare changeflags
+    // Prepare change flags
     context.changeFlags = [];
     if (item.system.changeFlags?.size) {
       for (const id of item.system.changeFlags) {
@@ -913,8 +913,8 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   /**
    * Activate listeners for interactive item sheet events
    *
-   * @hidden
    * @override
+   * @hidden
    */
   _onRender(context, options) {
     super._onRender(context, options);
@@ -1036,11 +1036,11 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   /**
    * Non-action button clicks
    *
-   * @protected
    * @hidden
+   * @protected
    * @param {PointerEvent} event - Triggering event
    * @param {HTMLElement} target - Click target
-   * @returns {boolean} - True if this click was handled, false otherwise
+   * @returns {boolean | void} - True if this click was handled, false otherwise
    */
   _onClick(event, target) {
     if (target.dataset.action) return;
@@ -1191,8 +1191,8 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   /**
    * Pointer Enter event handler delegate
    *
-   * @internal
    * @hidden
+   * @internal
    * @param {PointerEvent} event
    */
   _onPointerEnter(event) {
@@ -1211,8 +1211,8 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   /**
    * Pointer Leave event handler delegate
    *
-   * @internal
    * @hidden
+   * @internal
    * @param {PointerEvent} event
    */
   _onPointerLeave(event) {
@@ -1385,8 +1385,8 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
    * @internal
    * @param {Event} event
    * @param {HTMLElement} target
-   * @returns {Promise<void>}
    * @throws {Error}
+   * @returns {Promise<void>}
    */
   _onCommitSpanTextInput(event, target) {
     const [scope, id, subject] = target.dataset.for.split(".");
@@ -1436,7 +1436,6 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
    * @private
    * @this {ItemSheetPF}
    * @param {PointerEvent} event
-   * @param {HTMLElement} target
    */
   static async _onCreateScriptCall(event) {
     // Find valid category
@@ -1583,8 +1582,8 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   /**
    * Override of drag start event handler
    *
-   * @internal
    * @override
+   * @internal
    * @param {DragEvent} event
    */
   _onDragStart(event) {
@@ -1836,6 +1835,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
    * @internal
    * @param {DragEvent} event
    * @param {object} dropData
+   * @returns {Promise<void>}
    */
   async _onDropText(event, dropData) {
     if (!dropData) return;
@@ -2072,7 +2072,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
    * @this {ItemSheetPF}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
-   * @returns {Promise<unknown>}
+   * @returns {Promise<void>}
    */
   static async _onDeleteLink(event, target) {
     if (!this.isEditable) return;
@@ -2270,6 +2270,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
    * @this {ItemSheetPF}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
+   * @returns {void}
    */
   static async _onItemSelector(event, target) {
     event.preventDefault();
@@ -2317,7 +2318,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     if (this.item.actor) {
       options.window.title += ` ${this.actor.name}`;
     }
-    // Actorless lookup
+    // No actor
     else {
       if (this.collection instanceof foundry.documents.collections.CompendiumCollection) {
         // TODO: Get relevant items
@@ -2527,7 +2528,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
    * @this {ItemSheetPF}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
-   * @returns {Promise<unknown>}
+   * @returns {Promise<void>}
    */
   static async _onDeleteContextNote(event, target) {
     if (!this.isEditable) return;
@@ -2624,8 +2625,6 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
 
     /** @type {pf1.documents.item.ItemPF} */
     const parentItem = change.document;
-
-    const changeId = chData._id || data.changeId;
 
     this.changeTab("changes", "primary", { event });
 
@@ -2733,8 +2732,8 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    * @param {Event} event        The form submission event
    * @param {HTMLFormElement} form The HTML form element
    * @param {FormDataExtended} formData    The object of form data to be applied to the update
@@ -2789,7 +2788,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
    * @param {object} [options] - Additional options
    * @param {number} [options.min] - Minimum allowed value
    * @param {number} [options.max] - Maximum allowed value
-   * @param {*} [options.current] - Current value
+   * @param {string|number} [options.current] - Current value
    * @param {number|null} [options.fallback] - Fallback value for odd values
    * @param {number} [options.decimals=0] - Allowed decimal precision
    * @returns {void}
@@ -2841,7 +2840,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   #INTERACT_COOLDOWN = 100; // ms
   #LAST_INTERACTION = -Infinity;
   /**
-   * Test if interaction should be blocked to eliminate doubleclicks or similar.
+   * Test if interaction should be blocked to eliminate double clicks or similar.
    *
    * @internal
    * @param {PointerEvent} event

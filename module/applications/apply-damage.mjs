@@ -81,7 +81,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   /**
    * Targets
    *
-   *  @type {Collection<ApplyDamageTarget>}
+   *  @type {foundry.utils.Collection<string,ApplyDamageTarget>}
    */
   targets;
 
@@ -141,14 +141,15 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
    *
    * @todo
    * - Move this datapoint elsewhere
+   *
    * @experimental
    */
   static ADAMANTINE_THRESHOLD = /** @type {const} */ (20);
   static ADAMANTINE_ID = /** @type {const} */ ("adamantine");
 
   /**
-   * @param options
    * @hidden
+   * @param {object} options
    */
   constructor(options) {
     super(options);
@@ -222,8 +223,8 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _initializeApplicationOptions(options) {
     options = super._initializeApplicationOptions(options);
@@ -257,7 +258,10 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     },
   };
 
-  /** @hidden */
+  /**
+   * @override
+   * @hidden
+   */
   get title() {
     return this.isHealing ? game.i18n.localize("PF1.ApplyHealth.Heal") : game.i18n.localize("PF1.ApplyHealth.Damage");
   }
@@ -273,8 +277,8 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   };
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   async _preparePartContext(partId, context, _options) {
     switch (partId) {
@@ -300,7 +304,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   /**
    * @hidden
    * @internal
-   * @param {*} context
+   * @param {ReturnType<typeof this._prepareContext>} context
    */
   _prepareFormContext(context) {
     context.value = this.value;
@@ -418,8 +422,8 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _onClose(options) {
     super._onClose(options);
@@ -676,9 +680,9 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
 
   /**
    *
-   * @param {ActorPF} actor               - The actor to retrieve resistances for
+   * @param {pf1.documents.actor.ActorPF} actor               - The actor to retrieve resistances for
    * @param {"dr"|"er"} resistanceType  - The type of resistance to retrieve
-   * @param defs
+   * @param {ReturnType<typeof pf1.documents.actor.ActorPF.getDefenses>} defs
    * @returns {EnrichedResistanceEntry[]} - Array of processed resistance entries with extra info
    */
   getResistances(actor, resistanceType = "dr", defs) {
@@ -725,8 +729,8 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   /**
    * Enrich Resistance entry with more information
    *
-   * @param res
-   * @param resistanceType
+   * @param {object} res
+   * @param {"dr"|"eres"} resistanceType
    */
   #enrichResistance(res, resistanceType) {
     // Add in data used by this dialog
@@ -942,7 +946,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   /**
    * Process reductions against available instances.
    *
-   * @param target
+   * @param {ApplyDamageTarget} target
    * @param {object[]} instances
    * @param {object[]} reductions
    * @param {boolean} dr - Are these DR or ER?
@@ -1136,9 +1140,9 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   /**
    * Apply health change
    *
+   * @this {ApplyDamage}
    * @param {Event} event
    * @param {HTMLElement} _target
-   * @this {ApplyDamage}
    */
   static async _onApply(event, _target) {
     event.preventDefault();
@@ -1242,8 +1246,8 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _onPosition(position) {
     super._onPosition(position);

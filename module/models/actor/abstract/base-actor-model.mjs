@@ -114,7 +114,7 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
 
   /**
    * @hidden
-   * @category Foundry
+   * @category Foundry API
    * @param {object} changed
    * @param {object} context
    * @param {string} userId
@@ -220,8 +220,8 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
   }
 
   /**
-   * @deprecated
    * @todo REMOVE BEFORE RELEASE
+   * @deprecated
    */
   get system() {
     console.error("INVALID SYSTEM ACCESS IN TYPEDATAMODEL");

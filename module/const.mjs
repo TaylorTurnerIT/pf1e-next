@@ -5,8 +5,8 @@
  *
  * These are available at runtime via `pf1.const`.
  *
- * @module
  * @readonly
+ * @module
  */
 
 /**
@@ -171,8 +171,8 @@ export const traitKeys = new Set(
 /**
  * Error states for when an item does not meet the requirements for an attack.
  *
- * @enum {number}
  * @readonly
+ * @enum {number}
  */
 export const ACTION_ERRORS = Object.freeze({
   NO_ACTOR_PERM: 1,

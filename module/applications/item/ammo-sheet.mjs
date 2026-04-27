@@ -20,8 +20,8 @@ export class AmmoSheetPF extends PhysicalItemSheetPF {
   };
 
   /**
-   * @hidden
    * @override
+   * @hidden
    * @param {object} options
    * @returns {object}
    */

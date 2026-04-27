@@ -37,17 +37,17 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(NoAutoc
   #multiple;
 
   /**
-   * Declares the maxium number of selections allowed.
+   * Declares the maximum number of selections allowed.
    *
    * @type {number | undefined}
    */
   #maximum;
 
   /**
-   * Tracks the amount of selected documents in multiple selection mode.
+   * Number of selected entries
    *
    * @hidden
-   * @returns {number}
+   * @type {number}
    */
   get selectedCount() {
     return this.selected.length;
@@ -93,7 +93,7 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(NoAutoc
   });
 
   /**
-   * @param options {AbstractDocumentSelectorOptions} - Options used to configure the Application instance.
+   * @param {AbstractDocumentSelectorOptions} options - Options used to configure the Application instance.
    */
   constructor(options) {
     super(options);
@@ -116,8 +116,8 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(NoAutoc
   /* -------------------------------------------- */
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   async _prepareContext(options) {
     if (!this.#map) {
@@ -193,8 +193,8 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(NoAutoc
   /**
    * Attach event listeners to the rendered application form.
    *
-   * @hidden
    * @override
+   * @hidden
    * @param {ApplicationRenderContext} context      Prepared context data
    * @param {RenderOptions} options                 Provided render options
    */
@@ -265,11 +265,11 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(NoAutoc
   /**
    * Submit the form selection and resolve the stored promise, if provided
    *
+   * @private
    * @this {AbstractDocumentSelector}
    * @param {SubmitEvent} _event                   The originating form submission event
    * @param {HTMLFormElement} _form                The form element that was submitted
    * @param {FormDataExtended} formData           Processed data for the submitted form
-   * @private
    */
   static async _onSubmit(_event, _form, { object: _formData }) {
     // Resolve promise
@@ -294,8 +294,8 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(NoAutoc
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _onClose(options) {
     super._onClose(options);

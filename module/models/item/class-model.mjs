@@ -11,8 +11,8 @@ import { RollPF } from "@dice/roll.mjs";
  */
 export class ClassModel extends BaseItemModel {
   /**
-   * @category Document
    * @internal
+   * @category Document
    * @readonly
    */
   static metadata = Object.freeze({
@@ -32,7 +32,6 @@ export class ClassModel extends BaseItemModel {
     const optional = { required: false };
     const optionalString = { ...optional, nullable: false };
     const optionalObject = { ...optional };
-    const optionalArray = { ...optional };
 
     const { FormulaField } = pf1.models.fields;
 
@@ -107,8 +106,8 @@ export class ClassModel extends BaseItemModel {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    * @param {object} changed - Changed data
    * @param {object} context - Context
    * @param {User} user - Triggering user
@@ -128,8 +127,8 @@ export class ClassModel extends BaseItemModel {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   static migrateData(source) {
     // .levels to .level

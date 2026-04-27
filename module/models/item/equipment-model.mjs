@@ -9,8 +9,8 @@ import { PhysicalItemModel } from "./abstract/physical-item-model.mjs";
  */
 export class EquipmentModel extends PhysicalItemModel {
   /**
-   * @category Document
    * @internal
+   * @category Document
    * @readonly
    */
   static metadata = Object.freeze({
@@ -57,8 +57,8 @@ export class EquipmentModel extends PhysicalItemModel {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    * @param {object} changed - Changed data
    * @param {object} context - Context
    * @param {User} user - Triggering user
@@ -104,8 +104,8 @@ export class EquipmentModel extends PhysicalItemModel {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   static migrateData(source) {
     source = super.migrateData(source);
@@ -345,8 +345,8 @@ export class EquipmentModel extends PhysicalItemModel {
    * @remarks
    * - Null if no relevant proficiency found. Possibly an error.
    *
-   * @type {keyof typeof pf1.config.armorProficiencies | null}
    * @throws {Error} - If used on item that is not an armor or a shield.
+   * @type {keyof typeof pf1.config.armorProficiencies | null}
    * @since PF1 v10
    */
   get baseArmorProficiency() {
@@ -395,9 +395,9 @@ export class EquipmentModel extends PhysicalItemModel {
   /**
    * @see {@link https://aonprd.com/Rules.aspx?Name=Armor%20for%20Unusual%20Creatures&Category=Armor}
    *
-   * @inheritdoc
    * @remarks - Only armor and shields get anything besides 1.
    * @since PF1 v10
+   * @inheritdoc
    */
   getWeightMultiplier() {
     if (!this.isArmor) return 1;
@@ -408,9 +408,9 @@ export class EquipmentModel extends PhysicalItemModel {
   /**
    * @see {@link https://aonprd.com/Rules.aspx?Name=Armor%20for%20Unusual%20Creatures&Category=Armor}
    *
-   * @inheritdoc
    * @remarks - Only armor and shields get anything besides 1.
    * @since PF1 vNEXT
+   * @inheritdoc
    */
   getCostMultiplier() {
     if (!this.isArmor) return 1;

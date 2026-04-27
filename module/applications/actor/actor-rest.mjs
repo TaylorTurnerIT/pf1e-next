@@ -37,8 +37,8 @@ export class ActorRestDialog extends HandlebarsApplicationMixin(DocumentSheetV2)
   };
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   async _prepareContext(options) {
     return {
@@ -70,8 +70,8 @@ export class ActorRestDialog extends HandlebarsApplicationMixin(DocumentSheetV2)
   /**
    * Trigger the actor rest with the provided form input as options.
    *
-   * @internal
    * @hidden
+   * @internal
    * @this {ActorRestDialog}
    * @param {SubmitEvent} event                                     The originating form submission event
    * @param {HTMLFormElement} form                                  The form element that was submitted

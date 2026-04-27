@@ -72,7 +72,6 @@ function toggleCompendiumVisibility(html, entries) {
         return hidden.has(packId);
       },
       callback: (li) => {
-        const pack = game.packs.get(li.dataset.pack);
         const { pack: packId } = li.dataset;
         const hidden = new Set(game.settings.get("pf1", "hiddenCompendiums"));
         hidden.delete(packId);

@@ -2,6 +2,8 @@
  * Helper functions to make development "better"
  *
  * These have no notable utility outside of system use.
+ *
+ * @module
  */
 
 /**
@@ -17,6 +19,7 @@ export function isPhysical(model) {
 /**
  * @internal
  * @param {pf1.models.item.abstract.BaseItemModel} model
+ * @returns {boolean}
  */
 export function isSpell(model) {
   return model instanceof pf1.models.item.SpellModel;
@@ -25,6 +28,7 @@ export function isSpell(model) {
 /**
  * @internal
  * @param {pf1.models.item.abstract.BaseItemModel} model
+ * @returns {boolean}
  */
 export function isFeature(model) {
   return model instanceof pf1.models.item.FeatModel;

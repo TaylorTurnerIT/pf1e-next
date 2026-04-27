@@ -38,30 +38,30 @@ export class HelpBrowserPF extends HandlebarsApplicationMixin(ApplicationV2) {
   };
 
   /**
-   * @type {HistoryEntry[]}
    * @private
+   * @type {HistoryEntry[]}
    */
   _backwardHistory = [];
 
   /**
-   * @type {HistoryEntry[]}
    * @private
+   * @type {HistoryEntry[]}
    */
   _forwardHistory = [];
 
   /**
    * The currently shown entry.
    *
-   * @type {HistoryEntry}
    * @private
+   * @type {HistoryEntry}
    */
   _currentPage = { url: "Home" };
 
   /**
    * The Markdown converter for this application.
    *
-   * @type {showdown.Converter}
    * @private
+   * @type {showdown.Converter}
    */
   #converter = new showdown.Converter({
     extensions: [HelpBrowserPF.defaultExtensions],
@@ -209,8 +209,8 @@ export class HelpBrowserPF extends HandlebarsApplicationMixin(ApplicationV2) {
   /**
    * Attach event listeners to the rendered application form.
    *
-   * @hidden
    * @override
+   * @hidden
    * @param {ApplicationRenderContext} context      Prepared context data
    * @param {RenderOptions} options                 Provided render options
    */
@@ -245,8 +245,8 @@ export class HelpBrowserPF extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _onClose(options) {
     super._onClose(options);

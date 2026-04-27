@@ -83,8 +83,8 @@ export class UserInteractionBlocker extends foundry.applications.api.HandlebarsA
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _onFirstRender(options) {
     super._onFirstRender(options);
@@ -92,8 +92,8 @@ export class UserInteractionBlocker extends foundry.applications.api.HandlebarsA
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   async _preparePartContext(partId, context, options) {
     context = await super._preparePartContext(partId, context, options);
@@ -141,8 +141,8 @@ export class UserInteractionBlocker extends foundry.applications.api.HandlebarsA
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _onClose(options) {
     super._onClose(options);

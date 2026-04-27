@@ -5,6 +5,7 @@ import { ActionItemModel } from "./abstract/action-item-model.mjs";
  * Validates key to be slug-like
  *
  * @param {string} key
+ * @returns {string}
  */
 function isSlug(key) {
   return pf1.utils.createTag(key, { camelCase: true }) === key;
@@ -24,7 +25,7 @@ function validateSlug(key) {
 /**
  * Validates key to be safe alphanumerical
  *
- * @param {*} key
+ * @param {string} key
  */
 function validateKey(key) {
   if (!/^[a-z][a-z0-9\s]+$/i.test(key)) {
@@ -39,8 +40,8 @@ export class SpellModel extends ActionItemModel {
   spellbookId;
 
   /**
-   * @category Document
    * @internal
+   * @category Document
    * @readonly
    */
   static metadata = Object.freeze({
@@ -160,8 +161,8 @@ export class SpellModel extends ActionItemModel {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    * @param {object} data Creation data
    * @param {object} options Context options
    * @param {User} user Triggering user
@@ -214,8 +215,8 @@ export class SpellModel extends ActionItemModel {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    * @param {object & {system:SpellModel}} changed - Changed data
    * @param {object} context - Context
    * @param {User} user - Triggering user
@@ -253,8 +254,8 @@ export class SpellModel extends ActionItemModel {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   static migrateData(source) {
     // Since 2023-01-05
@@ -511,9 +512,9 @@ export class SpellModel extends ActionItemModel {
   }
 
   /**
+   * @inheritDoc
    * @remarks
    * Checks for at-will and preparation status.
-   * @inheritDoc
    */
   get canUse() {
     if (this.atWill) return true;
@@ -717,7 +718,7 @@ export class SpellModel extends ActionItemModel {
    * @param {string} [options.unidentifiedName]
    * @param {number} [options.uses]
    * @param {boolean} [options.identified]
-   * @param options.item
+   * @param {pf1.documents.item.ItemPF} [options.item]
    * @returns {Promise<ConsumableSpellData | null>} - Item data for appropriate consumable, or null if dialog option was used and it was cancelled.
    */
   static async toConsumable(
@@ -876,7 +877,7 @@ export class SpellModel extends ActionItemModel {
     };
 
     // Adjust all actions
-    for (const [actionId, action] of Object.entries(itemData.system.actions)) {
+    for (const action of Object.values(itemData.system.actions)) {
       // Convert ranges
       // Special handling for potions
       if (isPotion && defaultAction === action) {
@@ -1187,12 +1188,11 @@ export class SpellModel extends ActionItemModel {
   }
 
   /**
+   * @inheritDoc
    * @remarks
    * - Recharging individual spells for spell point, spontaneous, or hybrid spellbooks has no effect.
    * @override
-   * @inheritDoc
    */
-
   async recharge(options = {}) {
     const updateData = {};
 
@@ -1209,7 +1209,9 @@ export class SpellModel extends ActionItemModel {
 
   /**
    * @internal
-   * @param options
+   * @category Internal
+   * @param {typeof this.recharge} options
+   * @returns {object | void} - Update data
    */
   _rechargePreparation(options) {
     const updateData = {};

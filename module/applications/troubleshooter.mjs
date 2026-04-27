@@ -45,8 +45,8 @@ export class Troubleshooter extends HandlebarsApplicationMixin(ApplicationV2) {
   /* -------------------------------------------- */
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   async _prepareContext(options) {
     return {
@@ -126,8 +126,8 @@ export class Troubleshooter extends HandlebarsApplicationMixin(ApplicationV2) {
   /**
    * The event handler for changes to form input elements
    *
-   * @hidden
    * @override
+   * @hidden
    * @param {ApplicationFormConfiguration} formConfig - The configuration of the form being changed
    * @param {Event} event - The triggering event
    */
@@ -149,8 +149,8 @@ export class Troubleshooter extends HandlebarsApplicationMixin(ApplicationV2) {
   #hooks = [];
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _onRender(context, options) {
     super._onRender(context, options);
@@ -182,8 +182,8 @@ export class Troubleshooter extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _onClose(options) {
     super._onClose(options);

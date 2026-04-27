@@ -19,10 +19,8 @@ export class ActorSelector extends AbstractDocumentSelector {
     },
   };
 
-  /* -------------------------------------------- */
-
   /**
-   * @param options
+   * @override
    * @hidden
    */
   _initializeApplicationOptions(options) {

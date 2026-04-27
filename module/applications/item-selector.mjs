@@ -25,8 +25,8 @@ export class ItemSelector extends AbstractDocumentSelector {
   /* -------------------------------------------- */
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _initializeApplicationOptions(options) {
     options = super._initializeApplicationOptions(options);
@@ -43,8 +43,7 @@ export class ItemSelector extends AbstractDocumentSelector {
 
   async _getSections() {
     let itemList = this.options.filterFunc
-      ? // eslint-disable-next-line unicorn/no-array-callback-reference -- intentional
-        this.options.items.filter(this.options.filterFunc)
+      ? this.options.items.filter(this.options.filterFunc)
       : [...this.options.items];
 
     const collator = pf1.utils.i18n.sortCollator;

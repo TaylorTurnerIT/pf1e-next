@@ -5,9 +5,9 @@
  */
 export class ActiveEffectPF extends ActiveEffect {
   /**
-   * @category Foundry API
-   * @hidden
    * @override
+   * @hidden
+   * @category Foundry API
    * @param {object} data - Creation data
    * @param {object} context - Creation context
    * @param {User} user - Triggering user
@@ -46,10 +46,10 @@ export class ActiveEffectPF extends ActiveEffect {
   }
 
   /**
-   * @category Foundry API
    * @remarks BUG: Foundry v11 and older controls visibility through this.
    * @override
    * @hidden
+   * @category Foundry API
    * @type {boolean}
    */
   get isTemporary() {
@@ -76,8 +76,8 @@ export class ActiveEffectPF extends ActiveEffect {
    *
    * @todo Foundry v14: `showIcon`: https://github.com/foundryvtt/foundryvtt/issues/5695
    *
-   * @internal
    * @hidden
+   * @internal
    * @returns {boolean} - Has duration
    */
   get _hasDuration() {
@@ -111,9 +111,9 @@ export class ActiveEffectPF extends ActiveEffect {
   }
 
   /**
-   * @category Foundry API
    * @override
    * @hidden
+   * @category Foundry API
    */
   get isSuppressed() {
     if (this.parent instanceof Item) return this.parent.isActive === false;

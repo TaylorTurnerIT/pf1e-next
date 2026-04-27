@@ -9,8 +9,8 @@ const fields = foundry.data.fields;
  */
 export class DamageType extends RegistryEntry {
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   static defineSchema() {
     return {
@@ -59,9 +59,9 @@ export class DamageType extends RegistryEntry {
  *
  * At runtime this registry is accessible as `pf1.registry.damageTypes`.
  *
- * @group Damage Types
  * @see {@link Registry}
  * @see {@link DamageType}
+ * @group Damage Types
  * @extends {Registry<DamageType>}
  */
 export class DamageTypes extends Registry {

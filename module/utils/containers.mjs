@@ -61,10 +61,6 @@ function _getTreeSync(item, items, _ids, _depth = 0) {
  *
  * Intended for providing creation data for dropping a container somewhere and having its contents accompany it.
  *
- * @remarks
- * - `keepId:true` must be used
- *
- * @experimental
  * @example Import container into an actor
  * ```js
  * const createData = await getImportData(item, actor.items);
@@ -80,6 +76,10 @@ function _getTreeSync(item, items, _ids, _depth = 0) {
  * const createData = await getImportData(item, pack.collection);
  * await Item.createDocuments(createData, { keepId:true, pack: pack.metadata.id });
  * ```
+ * @remarks
+ * - `keepId:true` must be used
+ *
+ * @experimental
  * @param {pf1.documents.item.ItemPF<pf1.models.item.abstract.PhysicalItemModel>} item - Dropped container
  * @param {foundry.documents.abstract.DocumentCollection} collection - Target collection
  * @param {Set<string>} [ignoreIDs] - IDs that should not be used. This set is mutated.
@@ -97,12 +97,12 @@ export async function getImportData(item, collection, ignoreIDs = new Set()) {
 /**
  * Helper function for {@link getImportData()}
  *
- * @param leaf
- * @param collection
- * @param updates
- * @param ids
- * @param parentId
- * @param _depth
+ * @param {ReturnType<typeof getTreeSync>} leaf
+ * @param {foundry.documents.abstract.DocumentCollection} collection
+ * @param {Array<object>} updates
+ * @param {Set<string>} ids
+ * @param {string} parentId
+ * @param {number} [_depth]
  */
 async function _getLeafUpdates(leaf, collection, updates, ids, parentId, _depth = 0) {
   let item = leaf.entry;
@@ -165,8 +165,9 @@ export async function syncFolder(item) {
 /**
  * Refresh origin and target containers
  *
- * @internal
  * @bug - Does not refresh deeply
+ *
+ * @internal
  * @param {pf1.documents.item.ItemPF} item
  * @param {object} context - CRUD context
  */

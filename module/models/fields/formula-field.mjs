@@ -1,5 +1,3 @@
-import { RollPF } from "@dice/roll.mjs";
-
 /**
  * Formula Field
  */

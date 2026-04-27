@@ -24,8 +24,8 @@ export class CompendiumPF extends foundry.applications.sidebar.apps.Compendium {
    * Determine item visibility
    *
    * @experimental
-   * @protected
    * @hidden
+   * @protected
    * @param {TreeLeaf} leaf
    */
   _filterVisibleContent(leaf) {
@@ -41,8 +41,8 @@ export class CompendiumPF extends foundry.applications.sidebar.apps.Compendium {
   /**
    * Determine Entry Visibility
    *
-   * @protected
    * @hidden
+   * @protected
    * @param {IndexEntry} entry
    * @returns {boolean}
    */
@@ -55,7 +55,7 @@ export class CompendiumPF extends foundry.applications.sidebar.apps.Compendium {
    * @hidden
    * @param {HTMLElement} target
    * @param {object} data - Drag data
-   * @returns
+   * @returns {Promise<void>}
    */
   async _handleDroppedEntry(target, data) {
     /** @type {pf1.documents.item.ItemPF} */

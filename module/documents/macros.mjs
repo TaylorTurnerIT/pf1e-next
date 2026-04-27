@@ -2,6 +2,7 @@
  * Finds old macro with same name and command that user can execute and see.
  *
  * @deprecated
+ * @category Deprecated
  * @param {string} name - Macro name
  * @param {string} command - Macro command
  * @returns {Macro|undefined} - Old macro
@@ -25,6 +26,7 @@ function findOldMacro(name, command) {
  * Create a Macro from an Item drop, or get an existing one.
  *
  * @deprecated
+ * @category Deprecated
  * @param {object} uuid - UUID
  * @param {number} slot The hotbar slot to use
  * @returns {Promise<User>} The updated User
@@ -57,6 +59,7 @@ export const createItemMacro = async (uuid, slot) => {
  * Create action use macro from dropped action.
  *
  * @deprecated
+ * @category Deprecated
  * @param {string} uuid UUID to parent item
  * @param {number} slot Hotbar slot to assign to
  * @returns {Promise<User>} The updated User
@@ -100,6 +103,7 @@ export async function createActionMacro(uuid, slot) {
  * Create a Macro from skill data to roll an actor's skill, or get an existing one.
  *
  * @deprecated
+ * @category Deprecated
  * @param {string} skillId - The skill's identifier
  * @param {string} uuid - The actor's UUID
  * @param {number} slot - The hotbar slot to use
@@ -138,6 +142,7 @@ export const createSkillMacro = async (skillId, uuid, slot) => {
  * Create a Macro from save data to roll an actor's save, or get an existing one.
  *
  * @deprecated
+ * @category Deprecated
  * @param {string} saveId - The save's identifier
  * @param {string} uuid - The actor's UUID
  * @param {number} slot - The hotbar slot to use
@@ -177,6 +182,7 @@ export const createSaveMacro = async (saveId, uuid, slot) => {
  * Create a Macro to roll one of various checks for an actor
  *
  * @deprecated
+ * @category Deprecated
  * @param {string} type The type of macro to create
  * @param {string} uuid The actor's UUID
  * @param {number} slot The hotbar slot to use

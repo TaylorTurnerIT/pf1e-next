@@ -19,8 +19,8 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
   _dirty = true;
 
   /**
-   * @category Document
    * @internal
+   * @category Document
    * @readonly
    */
   static metadata = Object.freeze({
@@ -32,8 +32,8 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
   });
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   static defineSchema({ subType, changes = true } = {}) {
     const fields = foundry.data.fields;
@@ -120,8 +120,8 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    * @param {object} changed - Changed data
    * @param {object} context - Context
    * @param {User} user - Triggering user
@@ -243,19 +243,19 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
    *
    * This is a hack to allow item-type agnostic active state change detection.
    *
+   * @experimental
    * @abstract
    * @internal
-   * @experimental
    * @param {object} changed
-   * @returns
+   * @returns {boolean}
    */
   _activeStateChange(changed) {
     return false;
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   static migrateData(source) {
     // Subtype
@@ -746,8 +746,8 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
    *
    * Called at end of Item#prepareDerivedData() which is after TypeDataModel#prepareDerivedData()
    *
-   * @internal
    * @abstract
+   * @internal
    */
   _finalizeData() {}
 
@@ -876,7 +876,6 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
 
     if ("flags" in this.schema.fields) {
       // Add dictionary flag
-      const tag = this.tag;
       result.item.dFlags = this.flags.dictionary;
       result.item.bFlags = {};
       for (const bFlag of this.flags.boolean) {
@@ -1168,8 +1167,8 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
    * @abstract
    * @param {boolean} active - Active state
    * @param {object} [context] - Optional update context
-   * @returns {Promise<this>} - Update promise if item type supports the operation.
    * @throws {Error} - If item does not support the operation.
+   * @returns {Promise<this>} - Update promise if item type supports the operation.
    */
 
   async setActive(active, context) {
@@ -1240,8 +1239,9 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
   }
 
   /**
-   * @deprecated
    * @todo REMOVE BEFORE RELEASE
+   *
+   * @deprecated
    */
   get system() {
     console.error("INVALID SYSTEM ACCESS IN TYPEDATAMODEL");

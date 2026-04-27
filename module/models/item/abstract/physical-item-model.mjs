@@ -8,8 +8,8 @@ import { fixFields } from "@models/utils.mjs";
  */
 export class PhysicalItemModel extends ActionItemModel {
   /**
-   * @category Document
    * @internal
+   * @category Document
    * @readonly
    */
   static metadata = Object.freeze({
@@ -182,8 +182,8 @@ export class PhysicalItemModel extends ActionItemModel {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    * @param {object} context - Context
    * @param {string} userId - Triggering user ID
    */
@@ -209,8 +209,8 @@ export class PhysicalItemModel extends ActionItemModel {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    * @param {object} changed - Changed data
    * @param {object} context - Context
    * @param {User} user - Triggering user
@@ -270,8 +270,8 @@ export class PhysicalItemModel extends ActionItemModel {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   static migrateData(source) {
     source = super.migrateData(source);
@@ -556,9 +556,9 @@ export class PhysicalItemModel extends ActionItemModel {
   // ACTIVE STATE MANAGEMENT
 
   /**
+   *  @inheritDoc
    * @remarks
    * - Considers destroyed state, lacking quantity, and equipped status.
-   *  @inheritDoc
    */
   get isActive() {
     if (this.parent.inContainer) return false;
@@ -593,9 +593,9 @@ export class PhysicalItemModel extends ActionItemModel {
   // SYSTEM FUNCTION OVERRIDES
 
   /**
+   * @inheritDoc
    * @remarks
    * - Identified state is the only thing that can alter the result.
-   * @inheritDoc
    */
   getName(asPlayer = false) {
     if (asPlayer && game.user.isGM) {
@@ -641,7 +641,6 @@ export class PhysicalItemModel extends ActionItemModel {
    * @param {boolean} [options.identical=false] - Treat all items in stack as identical (same number of charges).
    * @param {boolean} [options.maximized=false] - Pretend as if the items were fresh  (full charges)
    * @param {boolean} [options.base] - Return only base value. This forces single & maximized to true.
-   * @param {boolean} [options.sell] - Return estimated sell value instead of actual value.
    * @param {null|"resale"} [options.type] - Type of value to return. Default is full value if not specified.
    * @throws {Error} - On invalid type.
    * @returns {number} The item's value
@@ -735,9 +734,9 @@ export class PhysicalItemModel extends ActionItemModel {
   // GETTER OVERRIDES
 
   /**
+   * @inheritDoc
    * @remarks
    * - Checks if the item is equipped and has quantity.
-   * @inheritDoc
    */
   get canUse() {
     return this.activeState && this.quantity > 0;

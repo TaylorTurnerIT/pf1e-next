@@ -18,8 +18,8 @@ export class NPCSheetPF extends BaseCharacterSheetPF {
   };
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   static DEFAULT_OPTIONS = {
     classes: ["npc"],
@@ -30,8 +30,8 @@ export class NPCSheetPF extends BaseCharacterSheetPF {
   };
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _configureRenderParts(options) {
     const parts = super._configureRenderParts(options);
@@ -48,8 +48,8 @@ export class NPCSheetPF extends BaseCharacterSheetPF {
   /* --- RENDERING --- */
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   async _prepareContext(options) {
     const context = await super._prepareContext(options);

@@ -55,8 +55,8 @@ export class CurrencyTransfer extends api.HandlebarsApplicationMixin(api.Applica
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   get title() {
     let title;
@@ -102,8 +102,8 @@ export class CurrencyTransfer extends api.HandlebarsApplicationMixin(api.Applica
   };
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _initializeApplicationOptions(options) {
     options = super._initializeApplicationOptions(options);
@@ -265,6 +265,7 @@ export class CurrencyTransfer extends api.HandlebarsApplicationMixin(api.Applica
    * Error message handler
    *
    * @param {string} i18nKey
+   * @returns {void}
    */
   static _onFail(i18nKey) {
     return void ui.notifications.error(
@@ -274,10 +275,11 @@ export class CurrencyTransfer extends api.HandlebarsApplicationMixin(api.Applica
 
   /**
    * @internal
-   * @alpha
    * @param {DragEvent} event - Drag event
    * @param {object} dropData - Drop data
    * @param {Item|Actor} target - Target document
+   * @returns {Promise<ReturnType<typeof this.wait>>}
+   * @alpha
    */
   static async _onDirectoryDrop(event, dropData, target) {
     if (!dropData.currency) return;
@@ -337,6 +339,7 @@ export class CurrencyTransfer extends api.HandlebarsApplicationMixin(api.Applica
     if (totalAmount > totalSource) return void this._onFail("PF1.Application.CurrencyTransfer.Insufficient");
 
     if (sourceCurrency) {
+      // BUG: Always true
       this.order.some((a) => {
         const newSource = sourceCurrency[a] - amount[a];
 
@@ -385,7 +388,7 @@ export class CurrencyTransfer extends api.HandlebarsApplicationMixin(api.Applica
   /**
    * Convert totalAmount to object
    *
-   * @param {object} limit currency object containing max number of coins. Falsey values will assume infinity
+   * @param {object} limit currency object containing max number of coins. Falsy values will assume infinity
    * @param {number|object} totalAmount currency as gold pieces. If provided as a currency object, will convert to gold
    * @returns {boolean|object} false if failed, currency object containing new amounts on conversion success
    */
@@ -424,7 +427,7 @@ export class CurrencyTransfer extends api.HandlebarsApplicationMixin(api.Applica
    *
    * @param source
    * @param dest
-   * @param options
+   * @param {object} options
    * @returns {Promise<void>}
    */
   static wait(source, dest, options) {
@@ -452,8 +455,8 @@ export class CurrencyTransfer extends api.HandlebarsApplicationMixin(api.Applica
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _onClose(options) {
     super._onClose(options);

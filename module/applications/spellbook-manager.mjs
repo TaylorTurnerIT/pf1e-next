@@ -32,8 +32,8 @@ export class SpellbookManager extends HandlebarsApplicationMixin(DocumentSheetV2
   };
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   get title() {
     return game.i18n.localize("PF1.Application.SpellbookManager.Title") + ": " + this.document.name;
@@ -48,8 +48,8 @@ export class SpellbookManager extends HandlebarsApplicationMixin(DocumentSheetV2
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _canRender(options) {
     if (options.renderContext === "updateActor") {
@@ -59,8 +59,8 @@ export class SpellbookManager extends HandlebarsApplicationMixin(DocumentSheetV2
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   async _prepareContext(options) {
     const context = await super._prepareContext(options);
@@ -130,8 +130,8 @@ export class SpellbookManager extends HandlebarsApplicationMixin(DocumentSheetV2
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _onChangeForm(formConfig, event) {
     super._onChangeForm(formConfig, event);

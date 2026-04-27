@@ -73,8 +73,8 @@ async function inc(importance) {
  * Commits current changes to the manifest to the current branch,
  * and creates a release tag on the version's release branch.
  *
- * @returns {Promise<void>} A promise that resolves when the commit and tag are complete
  * @throws {Error} If the version cannot be determined
+ * @returns {Promise<void>} A promise that resolves when the commit and tag are complete
  */
 async function commitTag() {
   const version = getTagVersion();

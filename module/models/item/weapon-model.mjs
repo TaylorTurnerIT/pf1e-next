@@ -5,8 +5,8 @@ import { PhysicalItemModel } from "./abstract/physical-item-model.mjs";
  */
 export class WeaponModel extends PhysicalItemModel {
   /**
-   * @category Document
    * @internal
+   * @category Document
    * @readonly
    */
   static metadata = Object.freeze({
@@ -45,8 +45,8 @@ export class WeaponModel extends PhysicalItemModel {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    * @param {object} changed - Changed data
    * @param {object} context - Context
    * @param {User} user - Triggering user
@@ -69,8 +69,8 @@ export class WeaponModel extends PhysicalItemModel {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   static migrateData(source) {
     source = super.migrateData(source);
@@ -179,14 +179,14 @@ export class WeaponModel extends PhysicalItemModel {
 
   /**
    * @inheritDoc
+   * @see {@link pf1.models.item.EquipmentModel#getWeightMultiplier}
+   * @todo
+   * - Strict rules where we don't infer.
+   *
    * @remarks
    * Not 100% RAW correct as this applies armor table to weapons,
    * but since Paizo did not provide a table for weapons
    * besides stating weapons for small are half weight, we assume they use the same table.
-   * @todo
-   * - Strict rules where we don't infer.
-   *
-   * @see {@link pf1.models.item.EquipmentModel#getWeightMultiplier}
    */
   getWeightMultiplier() {
     // Siege weapons follow their own rules
@@ -208,12 +208,12 @@ export class WeaponModel extends PhysicalItemModel {
 
   /**
    * @inheritDoc
-   * @remarks
-   * - Same issues as with {@link getWeightMultiplier weight multiplier}.
+   * @see {@link pf1.models.item.EquipmentModel#getWeightMultiplier}
    * @todo
    * - Strict rules where we don't infer.
    *
-   * @see {@link pf1.models.item.EquipmentModel#getWeightMultiplier}
+   * @remarks
+   * - Same issues as with {@link getWeightMultiplier weight multiplier}.
    */
   getCostMultiplier() {
     // Siege weapons follow their own rules

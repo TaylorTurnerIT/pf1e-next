@@ -100,8 +100,8 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
   #config = { type: undefined, skipDialog: false, generic: false };
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _initializeApplicationOptions(options) {
     switch (options.type) {
@@ -161,8 +161,8 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
   };
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   get title() {
     const parts = [super.title];
@@ -174,8 +174,8 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _prepareContext(options) {
     const doc = this.document;
@@ -191,8 +191,8 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _preparePartContext(partId, context, options) {
     switch (partId) {
@@ -210,7 +210,7 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
   /**
    * @hidden
    * @internal
-   * @param context
+   * @param {ReturnType<typeof this._prepareContext>} context
    */
   _prepareMainContext(context) {
     const document = this.document;
@@ -291,10 +291,9 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
   /**
    * Prepare Footer Context
    *
-   * @internal
    * @hidden
-   * @param {object} context
-   * @param options
+   * @internal
+   * @param {ReturnType<typeof this._prepareContext>} context
    */
   _prepareFooterContext(context) {
     context.buttons = [
@@ -631,8 +630,8 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _onClose(options) {
     super._onClose(options);
@@ -660,7 +659,6 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
    *
    * @public
    * @param {object} options - App options
-   * @param {object} [renderOptions] - Render options
    * @returns {object|null}
    */
   static wait(options = {}) {

@@ -47,11 +47,11 @@ export class PF1Tour extends foundry.nue.Tour {
    * In many steps we might need an specific {@link pf1.applications.compendiumBrowser.CompendiumBrowser} to be opened
    * to continue. This function opens the given type of compendium and stores it for later closing or referencing.
    *
-   * @param {string} compendium - The compendium to open.
-   * @param {object} [options={}] - Additional options to pass to the render function.
    * @see {@link pf1.applications.compendiumBrowser.CompendiumBrowser.initializeBrowsers}
    * @see {@link Application._render}
    *
+   * @param {string} compendium - The compendium to open.
+   * @param {object} [options={}] - Additional options to pass to the render function.
    * @returns {Promise<pf1.applications.compendiumBrowser.CompendiumBrowser>} The opened compendium.
    */
   async openCompendiumBrowser(compendium, options = {}) {
@@ -71,12 +71,12 @@ export class PF1Tour extends foundry.nue.Tour {
   /**
    * Same as {@link openCompendiumBrowser} but for {@link CompendiumCollection}.
    *
-   * @param {string} compendium - The compendium to open.
-   * @param {object} [options={}] - Additional options to pass to the render function.
    * @see {@link openCompendiumBrowser}
    * @see {@link Application._render}
    * @see {@link Compendium}
    *
+   * @param {string} compendium - The compendium to open.
+   * @param {object} [options={}] - Additional options to pass to the render function.
    * @returns {Promise<CompendiumCollection>} The opened compendium.
    */
   async openCompendium(compendium, options = {}) {
@@ -128,18 +128,18 @@ export class PF1Tour extends foundry.nue.Tour {
   }
 
   /**
+   * @see {@link _log}
    * @param {string} text The text to log.
    * @param  {...any} args Extra arguments to pass to {@link console.info}.
-   * @see {@link _log}
    */
   _debug(text, ...args) {
     this._log(text, "debug", ...args);
   }
 
   /**
+   * @see {@link _log}
    * @param {string} text The text to log.
    * @param  {...any} args Extra arguments to pass to {@link console.info}.
-   * @see {@link _log}
    */
   _warn(text, ...args) {
     this._log(text, "warn", ...args);

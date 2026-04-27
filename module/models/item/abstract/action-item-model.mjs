@@ -126,8 +126,8 @@ export class ActionItemModel extends BaseItemModel {
   /**
    * @abstract
    * @param {boolean} [_weapon=true] - Get proficiency as a weapon. Armor otherwise.
-   * @returns {boolean} - Whether or not the owner of the item is proficient.
    * @throws {Error} - If item type does not support proficiency.
+   * @returns {boolean} - Whether or not the owner of the item is proficient.
    * @since PF1 v10
    */
   getProficiency(_weapon = true) {
@@ -174,6 +174,8 @@ export class ActionItemModel extends BaseItemModel {
 
   /**
    * @deprecated
+   * @category Deprecated
+   * @returns {Array<NoteEntry>}
    */
   get attackNotes() {
     foundry.utils.logCompatibilityWarning(
@@ -190,6 +192,8 @@ export class ActionItemModel extends BaseItemModel {
 
   /**
    * @deprecated
+   * @category Deprecated
+   * @returns {Array<NoteEntry>}
    */
   get effectNotes() {
     foundry.utils.logCompatibilityWarning(

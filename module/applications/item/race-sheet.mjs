@@ -23,8 +23,8 @@ export class RaceSheetPF extends ItemSheetPF {
   };
 
   /**
-   * @hidden
    * @override
+   * @hidden
    * @param {object} options
    * @returns {object}
    */

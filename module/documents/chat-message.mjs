@@ -16,8 +16,8 @@ export class ChatMessagePF extends foundry.documents.ChatMessage {
   /**
    * Replaces all roll data object in a given object with {@link Roll} instances
    *
-   * @private
    * @hidden
+   * @private
    * @param {object} maybeRollObject - The object to replace roll data objects with {@link Roll} instances
    * @returns {object} The object with all roll data objects replaced with {@link Roll} instances
    */
@@ -115,8 +115,8 @@ export class ChatMessagePF extends foundry.documents.ChatMessage {
   /**
    * Soft assign chat card title if not present
    *
-   * @internal
    * @hidden
+   * @internal
    */
   _setTitle() {
     if (this.title) return;
@@ -147,8 +147,8 @@ export class ChatMessagePF extends foundry.documents.ChatMessage {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   prepareDerivedData() {
     super.prepareDerivedData();

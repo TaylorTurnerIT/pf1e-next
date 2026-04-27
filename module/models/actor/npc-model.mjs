@@ -62,9 +62,9 @@ export class NPCModel extends BaseCharacterModel {
   }
 
   /**
-   * @category Foundry API
-   * @hidden
    * @override
+   * @hidden
+   * @category Foundry API
    */
   static migrateData(source) {
     // Migrate old plain CR
@@ -88,9 +88,9 @@ export class NPCModel extends BaseCharacterModel {
   }
 
   /**
-   * @category Foundry API
-   * @hidden
    * @override
+   * @hidden
+   * @category Foundry API
    * @param {object} data - Creation data
    * @param {object} context - Context
    * @param {User} user - Triggering user
@@ -113,8 +113,8 @@ export class NPCModel extends BaseCharacterModel {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   prepareBaseData() {
     // Is Lite sheet
@@ -170,8 +170,8 @@ export class NPCModel extends BaseCharacterModel {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   prepareDerivedData() {
     super.prepareDerivedData();

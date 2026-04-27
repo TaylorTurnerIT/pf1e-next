@@ -16,8 +16,8 @@ export class ActorPF extends foundry.documents.Actor {
    *
    * @see {@link pf1.config.defaultIcons.actors}
    *
-   * @hidden
    * @override
+   * @hidden
    * @category Foundry API
    * @param {object} [actorData] - Actor data to guide creation if any
    * @returns {object} - Resulting data alterations
@@ -35,8 +35,8 @@ export class ActorPF extends foundry.documents.Actor {
   /**
    * Create a new Token document, not yet saved to the database, which represents the Actor, and apply actor size to it.
    *
-   * @hidden
    * @override
+   * @hidden
    * @category Foundry API
    * @param {object} [data={}]            Additional data, such as x, y, rotation, etc. for the created token data
    * @param {object} [options={}]         The options passed to the TokenDocument constructor
@@ -185,8 +185,8 @@ export class ActorPF extends foundry.documents.Actor {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    * @category Foundry API
    * @param {Item|Actor} parent - Parent document
    * @param {"items"|"effects"} collection - Collection name
@@ -253,8 +253,8 @@ export class ActorPF extends foundry.documents.Actor {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    * @category Foundry API
    * @param {*} parent - Parent document
    * @param {"items"|"effects"} collection - Collection name
@@ -571,12 +571,13 @@ export class ActorPF extends foundry.documents.Actor {
   /**
    * Retrieve source details regarding a change target.
    *
-   * @category Advanced
    * @example
    * ```js
    * actor.getSourceDetails("system.attributes.hp.max");
    * ```
    * @todo - Merge `sourceInfo` into the change system to reduce underlying system complexity
+   *
+   * @category Advanced
    * @param {string} path - Change target path
    * @returns {SourceInfo[]}
    */
@@ -752,8 +753,8 @@ export class ActorPF extends foundry.documents.Actor {
   /**
    * Get source details from items.
    *
-   * @internal
    * @experimental
+   * @internal
    * @category Internal
    * @param {string} path
    * @param {Array<SourceInfo>} sources
@@ -1056,8 +1057,8 @@ export class ActorPF extends foundry.documents.Actor {
   /**
    * Cached override
    *
-   * @hidden
    * @override
+   * @hidden
    * @category Foundry API
    * @type {ItemTypesMap}
    */
@@ -1222,9 +1223,10 @@ export class ActorPF extends foundry.documents.Actor {
    * Called by {@link pf1.canvas.TokenHUDPF TokenHUD}
    *
    * @todo Add separate listener for buffs
-   * @category Foundry API
+   *
    * @override
    * @hidden
+   * @category Foundry API
    * @param {string} statusId - Status/condition ID
    * @param {object} [options] - Additional options
    * @param {boolean} [options.active] - Force active state
@@ -1306,8 +1308,8 @@ export class ActorPF extends foundry.documents.Actor {
   /**
    * Per-actor type initiative options
    *
-   * @abstract
    * @experimental
+   * @abstract
    * @category Internal
    * @returns {object | undefined} - Options object
    */
@@ -1318,8 +1320,8 @@ export class ActorPF extends foundry.documents.Actor {
   /**
    * Initialization before system or document prepareBaseData()
    *
-   * @internal
    * @hidden
+   * @internal
    * @category Internal
    */
   _initData() {
@@ -1453,10 +1455,12 @@ export class ActorPF extends foundry.documents.Actor {
    *
    * Called in {@link prepareDerivedData()}
    *
-   * @deprecated
    * @todo Move to base character model
-   * @protected
+   *
+   * @deprecated
    * @abstract
+   * @protected
+   * @category Deprecated
    */
   _finalizeProtectionsAndWeaknesses() {
     const traits = this.system.traits;
@@ -1627,6 +1631,7 @@ export class ActorPF extends foundry.documents.Actor {
 
   /**
    * @deprecated
+   * @category Deprecated
    * @returns {pf1.documents.item.ItemPF[]} All items on this actor, including those in containers.
    */
   get allItems() {
@@ -1649,9 +1654,9 @@ export class ActorPF extends foundry.documents.Actor {
    * Get challenge rating.
    * Applies CR offset modifications from templates.
    *
-   * @internal
    * @deprecated
-   * @category User
+   * @internal
+   * @category Deprecated
    * @param {object} [options] - Additional options
    * @returns {number} - CR
    */
@@ -1696,8 +1701,9 @@ export class ActorPF extends foundry.documents.Actor {
   /**
    * All skill IDs relevant to this actor
    *
-   * @category User
    * @todo Move most functionality to base character datamodel
+   *
+   * @category User
    * @type {Array<string>}
    */
   get allSkills() {
@@ -1729,8 +1735,10 @@ export class ActorPF extends foundry.documents.Actor {
   /**
    * Spell Failure Percentage as number from 0 to 100.
    *
-   * @deprecated
    * @todo Move to base character datamodel
+   *
+   * @deprecated
+   * @category Deprecated
    * @type {number}
    */
   get spellFailure() {
@@ -1744,8 +1752,8 @@ export class ActorPF extends foundry.documents.Actor {
    * @param {object} [options={}] Additional options
    * @param {string | null} [options.rollMode=null]   The roll mode to use for the roll; defaults to the user's current preference when `null`.
    * @param {TokenDocument} [options.token] Relevant token if any.
-   * @returns {Promise<ChatMessage|undefined>} - Created message
    * @throws {Error}
+   * @returns {Promise<ChatMessage|undefined>} - Created message
    */
   async displayDefenseCard(options) {
     if (typeof this.system.displayDefenseCard !== "function") {
@@ -1859,7 +1867,6 @@ export class ActorPF extends foundry.documents.Actor {
   /**
    * Easy way to toggle a condition.
    *
-   * @category User
    * @example
    * Toggle Dazzled
    * ```js
@@ -1870,6 +1877,7 @@ export class ActorPF extends foundry.documents.Actor {
    * await actor.toggleCondition("blinded", { duration: { seconds: 18 } });
    * ```
    *
+   * @category User
    * @param {boolean} conditionId - A direct condition key, as per {@link pf1.registry.conditions}, such as `shaken` or `dazed`.
    * @param {object} [aeData] - Extra data to add to the AE if it's being enabled
    * @param {object} [context] - Additional context options to pass to {@link setCondition()}
@@ -1884,7 +1892,6 @@ export class ActorPF extends foundry.documents.Actor {
   /**
    * Easy way to set a condition.
    *
-   * @category User
    * @example
    * Enable Dazzled
    * ```js
@@ -1895,6 +1902,7 @@ export class ActorPF extends foundry.documents.Actor {
    * await actor.setCondition("sleep", { duration: { seconds: 60 } });
    * ```
    *
+   * @category User
    * @param {string} conditionId - A direct condition key, as per {@link pf1.registry.conditions}, such as `shaken` or `dazed`.
    * @param {object|boolean} enabled - Whether to enable (true) the condition, or disable (false) it. Or object for merging into the active effect as part of enabling.
    * @param {object} [context] Update context
@@ -1910,7 +1918,6 @@ export class ActorPF extends foundry.documents.Actor {
    * Set state of multiple conditions.
    * Also handles condition tracks to minimize number of updates.
    *
-   * @category User
    * @example
    * Enable Blinded and Shaken conditions but disable Sleeping
    * ```js
@@ -1923,6 +1930,7 @@ export class ActorPF extends foundry.documents.Actor {
    * @remarks
    * - If the interactive flag is not set, UI noise is reduced to avoid out of context notifications.
    *
+   * @category User
    * @param {object} conditions Condition ID to boolean (or update data) mapping of new condition states. See {@link setCondition()}
    * @param {object} [context] Update context
    * @returns {Record<string,boolean>} Condition ID to boolean mapping of actual updates.
@@ -2043,7 +2051,6 @@ export class ActorPF extends foundry.documents.Actor {
   /**
    * Easy way to determine whether this actor has a condition.
    *
-   * @category User
    * @example
    * Test if user is grappled
    * ```js
@@ -2051,6 +2058,7 @@ export class ActorPF extends foundry.documents.Actor {
    * ```
    *
    * @deprecated This is identical to `actor.statuses.has("conditionId")`
+   * @category Deprecated
    * @param {string} conditionId - A direct condition key, as per pf1.registry.conditions, such as `shaken` or `dazed`.
    * @returns {boolean} Condition state
    */
@@ -2072,7 +2080,6 @@ export class ActorPF extends foundry.documents.Actor {
    *
    * @see {@link ActorPF.applyDamage} - For more general use.
    *
-   * @category User
    * @example
    * Cause 10 damage
    * ```js
@@ -2090,6 +2097,7 @@ export class ActorPF extends foundry.documents.Actor {
    * @hooks
    * - `pf1ApplyDamage`
    *
+   * @category User
    * @param {number} value - Value to adjust health by. Positive values deal damage, negative values heal.
    * @param {ApplyDamageOptions} [options] Additional options. This object will be transformed in-place as the damage application is processed.
    * @returns {Promise<Actor|false>} - Updated actor or false.
@@ -2387,6 +2395,9 @@ export class ActorPF extends foundry.documents.Actor {
   /**
    * Perform all changes related to an actor resting, including restoring HP, ability scores, item uses, etc.
    *
+   * @see {@link hookEvents!pf1PreActorRest pf1PreActorRest hook}
+   * @see {@link hookEvents!pf1ActorRest pf1ActorRest hook}
+   *
    * @example
    * Rest with default settings
    * ```js
@@ -2401,8 +2412,6 @@ export class ActorPF extends foundry.documents.Actor {
    * - `pf1ActorRest` - Called after the changes have been committed.
    *
    * @category User
-   * @see {@link hookEvents!pf1PreActorRest pf1PreActorRest hook}
-   * @see {@link hookEvents!pf1ActorRest pf1ActorRest hook}
    * @param {Partial<ActorRestOptions>} options - Options affecting an actor's resting
    * @returns {Promise<ActorRestData | void>} Updates applied to the actor, if resting was completed
    */
@@ -2452,8 +2461,10 @@ export class ActorPF extends foundry.documents.Actor {
   /**
    * Get melee and reach maximum ranges.
    *
-   * @deprecated
    * @todo Move to utility functions
+   *
+   * @deprecated
+   * @category Deprecated
    * @param {ActorSize|number} size - Actor size as size key or number
    * @param {ActorStature} stature - Actor stature
    * @returns {{melee:number,reach:number}} - Ranges
@@ -2495,8 +2506,10 @@ export class ActorPF extends foundry.documents.Actor {
    * pf1.documents.actor.ActorPF.getReducedMovementSpeed(30); // => 20
    * ```
    *
-   * @deprecated
    * @todo Move to utility function
+   *
+   * @deprecated
+   * @category Deprecated
    * @param {number} value - The non-reduced movement speed.
    * @returns {number} The reduced movement speed.
    */
@@ -2580,8 +2593,8 @@ export class ActorPF extends foundry.documents.Actor {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    * @category Foundry API
    */
   static migrateData(source) {
@@ -2635,8 +2648,9 @@ export class ActorPF extends foundry.documents.Actor {
   /**
    * Get total currency in category.
    *
+   * @todo - Move implementation details to data models
+   *
    * @category Inventory Management
-   * @todo - Move implementation details to datamodels
    * @param {"currency"|"altCurrency"} [category="currency"] - Currency category.
    * @param {object} [options] - Additional options
    * @param {boolean} [options.inLowestDenomination=true] - Return result in lowest denomination (default copper). If false, returns standard currency (default gold) instead.
@@ -2667,7 +2681,7 @@ export class ActorPF extends foundry.documents.Actor {
    * Total coinage in both weighted and weightless.
    *
    * @deprecated - Since PF1 vNEXT
-   * @category Inventory Management
+   * @category Deprecated
    * @param {object} [options] - Additional options
    * @param {boolean} [options.inLowestDenomination=true] - Use copper for calculations, otherwise {@link pf1.config.currency.standard standard denomination} is used.
    * @returns {number} - The total amount of currency, in copper pieces.
@@ -2682,6 +2696,7 @@ export class ActorPF extends foundry.documents.Actor {
    * @see {@link pf1.utils.currency.convert}
    *
    * @deprecated - Since PF1 vNEXT
+   * @category Deprecated
    * @param {"currency"|"altCurrency"} [category="currency"] - Currency category, altCurrency is for weightless
    * @param {CoinType} [type="pp"] - Target currency.
    * @returns {Promise<this>|undefined} Updated document or undefined if no update occurred.
@@ -2902,8 +2917,9 @@ export class ActorPF extends foundry.documents.Actor {
   /**
    * Returns effective Wound Threshold multiplier with rules and overrides applied.
    *
-   * @protected
    * @todo Move to base character model
+   *
+   * @protected
    * @param {object} [options] - Additional options
    * @param {object} [options.healthConfig] - PC/NPC health config variant data
    * @returns {number} Multiplier
@@ -2917,8 +2933,9 @@ export class ActorPF extends foundry.documents.Actor {
   /**
    * Returns Wound Threshold relevant data.
    *
-   * @protected
    * @todo Move to base character model
+   *
+   * @protected
    * @param {object} [options] - Additional options
    * @param {object} [options.healthConfig] - PC/NPC health config variant data
    * @returns {{level:number,penalty:number,multiplier:number,valid:boolean}} - Wound threshold info
@@ -2945,6 +2962,7 @@ export class ActorPF extends foundry.documents.Actor {
    * Updates attributes.woundThresholds.level variable.
    *
    * @todo Move to base character model
+   *
    * @protected
    */
   updateWoundThreshold() {
@@ -3021,6 +3039,7 @@ export class ActorPF extends foundry.documents.Actor {
    * ```
    *
    * @todo Move most functionality to datamodels
+   *
    * @param {string} skillId - The skill id (e.g. "per", "prf.prf1", or "crf.alchemy")
    * @param {ActorRollOptions} [options={}] - Options which configure how the skill check is rolled
    * @returns {Promise<ChatMessage|object|void>} - The chat message if one was created, or its data if not. `void` if the roll was cancelled.
@@ -3167,8 +3186,9 @@ export class ActorPF extends foundry.documents.Actor {
   /**
    * Roll basic BAB check
    *
-   * @category User
    * @todo Move most functionality to datamodels
+   *
+   * @category User
    * @param {ActorRollOptions} [options] - Additional options
    * @returns {Promise<ChatMessage|object|void>} The chat message if one was created, or its data if not. `void` if the roll was cancelled.
    */
@@ -3330,8 +3350,9 @@ export class ActorPF extends foundry.documents.Actor {
    * await actor.rollCL("primary");
    * ```
    *
-   * @category User
    * @todo Move most functionality to datamodels
+   *
+   * @category User
    * @param {string} bookId Spellbook identifier
    * @param {ActorRollOptions} [options={}] Roll options
    * @returns {Promise<ChatMessage|object|void>} The chat message if one was created, or its data if not. `void` if the roll was cancelled.
@@ -3402,10 +3423,11 @@ export class ActorPF extends foundry.documents.Actor {
   /**
    * Roll a concentration check using a particular spellbook of this actor
    *
-   * @todo Add support for concentration check type, e.g. defensive casting
+   * @todo
+   * - Add support for concentration check type, e.g. defensive casting
+   * - Move most functionality to data models
    *
    * @category User
-   * @todo Move most functionality to datamodels
    * @param {string} bookId Spellbook identifier
    * @param {ActorRollOptions} [options={}] Roll options
    * @returns {Promise<ChatMessage|object|void>} The chat message if one was created, or its data if not. `void` if the roll was cancelled.
@@ -3496,6 +3518,7 @@ export class ActorPF extends foundry.documents.Actor {
    * If viewing a full Actor document, all Tokens which map to that actor will be targeted for initiative rolls.
    * If viewing a synthetic Token actor, only that particular Token will be targeted for an initiative roll.
    *
+   * @see {@link pf1.documents.CombatPF#rollInitiative}
    * @example
    * ```js
    * await actor.rollInitiative({ dice: "2d20kh", createCombatants: true, skipDialog: true });
@@ -3503,7 +3526,6 @@ export class ActorPF extends foundry.documents.Actor {
    *
    * @override
    * @category Foundry API
-   * @see {@link pf1.documents.CombatPF#rollInitiative}
    * @param {object} [options={}] Options which configure how initiative is rolled
    * @param {boolean} [options.createCombatants=false] - Create new Combatant entries for tokens associated with this actor.
    * @param {boolean} [options.rerollInitiative=false] - Reroll initiative for existing Combatants
@@ -3596,7 +3618,7 @@ export class ActorPF extends foundry.documents.Actor {
    * ```
    *
    * @deprecated
-   * @category User
+   * @category Deprecated
    * @param {SaveId} saveId Identifier for saving throw type.
    * @param {ActorRollOptions} [options={}] Roll options.
    * @returns {Promise<ChatMessage|object|void>} The chat message if one was created, or its data if not. `void` if the roll was cancelled.
@@ -3903,8 +3925,8 @@ export class ActorPF extends foundry.documents.Actor {
    * @todo Add option to update token size on all scenes.
    *
    * @internal
-   * @returns {Promise<TokenDocument[]|null>} - Updated token documents, or null if no update was performed.
    * @throws {Error} - On invalid parameters
+   * @returns {Promise<TokenDocument[]|null>} - Updated token documents, or null if no update was performed.
    */
   async _updateTokenSize() {
     const scene = canvas.scene;
@@ -3937,8 +3959,9 @@ export class ActorPF extends foundry.documents.Actor {
   /**
    * All items this actor is holding in containers.
    *
-   * @internal
    * @deprecated - Does not provide anything notable anymore
+   * @internal
+   * @category Deprecated
    * @type {pf1.documents.item.ItemPF<pf1.models.item.ContainerModel>[]}
    */
   get containerItems() {
@@ -3949,6 +3972,7 @@ export class ActorPF extends foundry.documents.Actor {
    * Helper function for actor energy resistance and damage reduction feedback.
    *
    * @deprecated Use {@link pf1.utils.internal.parseResistances} instead.
+   * @category Deprecated
    * @param {"dr"|"eres"} resistanceType Value to check resistances for.
    * @returns {Record<string,string>} Entry to label mapping of resistances or reductions.
    */
@@ -3978,8 +4002,9 @@ export class ActorPF extends foundry.documents.Actor {
    *
    * Primarily called from {@link parseResistances}
    *
-   * @internal
    * @deprecated
+   * @internal
+   * @category Deprecated
    * @param {object|string} entry
    * @param {"dr"|"er"} [resistanceType]
    * @returns {ParsedResistanceEntry}
@@ -3999,6 +4024,7 @@ export class ActorPF extends foundry.documents.Actor {
 
   /**
    * @deprecated - Use TrapModel#getPerceptionModifier() instead.
+   * @category Deprecated
    */
   getPerceptionModifier() {
     foundry.utils.logCompatibilityWarning(
@@ -4012,8 +4038,9 @@ export class ActorPF extends foundry.documents.Actor {
   }
 
   /**
-   * @param options
    * @deprecated - Use TrapModel#rollPerception() instead.
+   * @category Deprecated
+   * @param options
    */
   async rollPerception(options = {}) {
     foundry.utils.logCompatibilityWarning(
@@ -4028,6 +4055,7 @@ export class ActorPF extends foundry.documents.Actor {
 
   /**
    * @deprecated - Use HauntModel#auraStrength instead.
+   * @category Deprecated
    */
   get auraStrength() {
     foundry.utils.logCompatibilityWarning(
@@ -4049,11 +4077,12 @@ export class ActorPF extends foundry.documents.Actor {
    * ```
    *
    * @deprecated - Use .system.getLevelExp() instead
+   * @category Deprecated
    * @param {number} level - Desired level to level-up.
    * @param {object} [options] - Additional options
    * @param {object} [options.rollData] - Roll data instance
-   * @returns {number} - The XP required for next level.
    * @throws {Error} - If invalid level is provided.
+   * @returns {number} - The XP required for next level.
    */
   getLevelExp(level, options) {
     foundry.utils.logCompatibilityWarning(
@@ -4070,6 +4099,7 @@ export class ActorPF extends foundry.documents.Actor {
    * Calculate current carry capacity limits.
    *
    * @deprecated
+   * @category Deprecated
    * @returns {{light:number,medium:number,heavy:number}} - Capacity info
    */
   getCarryCapacity() {
@@ -4079,9 +4109,11 @@ export class ActorPF extends foundry.documents.Actor {
   /**
    * Change target paths for spellbooks on the actor.
    *
-   * @internal
-   * @deprecated
    * @todo Move to base character model
+   *
+   * @deprecated
+   * @internal
+   * @category Deprecated
    * @type {Array<string>}
    */
   get _spellbookTargets() {
@@ -4098,7 +4130,6 @@ export class ActorPF extends foundry.documents.Actor {
   /**
    * Return increased amount of spell slots by ability score modifier.
    *
-   * @deprecated
    * @example
    * ```js
    * pf1.documents.actor.ActorPF.getSpellSlotIncrease(2, 1); // => 1
@@ -4106,6 +4137,8 @@ export class ActorPF extends foundry.documents.Actor {
    * pf1.documents.actor.ActorPF.getSpellSlotIncrease(6, 7); // => 0
    * ```
    *
+   * @deprecated
+   * @category Deprecated
    * @param {number} mod - The associated ability modifier.
    * @param {number} level - Spell level.
    * @returns {number} Amount of spell levels to increase.
@@ -4127,9 +4160,10 @@ export class ActorPF extends foundry.documents.Actor {
   /**
    * Computes armor penalties for this actor.
    *
+   * @todo Move to base character model
+   *
    * @internal
    * @category REFACTOR ME
-   * @todo Move to base character model
    * @returns {MobilityPenaltyResult} The resulting penalties from armor.
    */
   _applyArmorPenalties() {
@@ -4144,8 +4178,6 @@ export class ActorPF extends foundry.documents.Actor {
   /**
    * Enable and configure a new spellbook.
    *
-   * @deprecated
-   * @todo Move to base character model
    * @example
    * Create spellbook for inquisitor
    * ```js
@@ -4160,6 +4192,10 @@ export class ActorPF extends foundry.documents.Actor {
    * });
    * ```
    *
+   * @todo Move to base character model
+   *
+   * @deprecated
+   * @category Deprecated
    * @param {object} [casting] - Book casting configuration
    * @param {"prepared"|"spontaneous"|"hybrid"} [casting.type="prepared"] - Spellbook type
    * @param {"high"|"med"|"low"} [casting.progression="high"] - Casting progression type
@@ -4242,6 +4278,7 @@ export class ActorPF extends foundry.documents.Actor {
    * ```
    *
    * @todo Move most functionality to base character model
+   *
    * @param {string} skillId - Skill ID
    * @param {object} [options] - Additional options
    * @param {{skills: Record<string, SkillData>}} [options.rollData] - Roll data instance to use.
@@ -4304,7 +4341,7 @@ export class ActorPF extends foundry.documents.Actor {
    * Restore spellbook used slots and spellpoints.
    *
    * @deprecated
-   * @category User
+   * @category Deprecated
    * @param {object} [options] Additional options
    * @param {boolean} [options.commit=true] If false, return update data object instead of directly updating the actor.
    * @param {object} [options.rollData] Roll data
@@ -4353,9 +4390,11 @@ export class ActorPF extends foundry.documents.Actor {
   }
 
   /**
-   * @protected
+   * @todo Move most functionality to data models
+   *
    * @deprecated
-   * @todo Move most functionality to datamodels
+   * @protected
+   * @category Deprecated
    * @param {object} [options] Additional options
    * @param {boolean} [options.damageResistances=true] If false, damage resistances (DR, ER) are omitted.
    * @param {boolean} [options.damageVulnerabilities=true] If false, damage vulnerabilities are omitted.

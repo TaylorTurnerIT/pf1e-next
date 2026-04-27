@@ -7,8 +7,8 @@ import { RegistryEntry } from "./base-registry.mjs";
 // PCh = Pathfinder Chronicles
 
 /**
- * @internal
  * @hidden
+ * @internal
  * @hideconstructor
  */
 class URLField extends foundry.data.fields.StringField {
@@ -21,8 +21,8 @@ class URLField extends foundry.data.fields.StringField {
 }
 
 /**
- * @internal
  * @hidden
+ * @internal
  * @hideconstructor
  */
 class DateField extends foundry.data.fields.StringField {
@@ -44,8 +44,8 @@ class DateField extends foundry.data.fields.StringField {
  */
 export class Source extends RegistryEntry {
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   static defineSchema() {
     const fields = foundry.data.fields;
@@ -101,9 +101,9 @@ export class Source extends RegistryEntry {
  *
  * At runtime this registry is accessible as `pf1.registry.sources`.
  *
- * @group Sources
  * @see {@link Registry}
  * @see {@link Source}
+ * @group Sources
  * @extends {Registry<Source>}
  */
 export class Sources extends Registry {

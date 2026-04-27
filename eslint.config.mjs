@@ -153,6 +153,59 @@ export default [
       "jsdoc/no-defaults": "off",
       "jsdoc/require-jsdoc": "off", // ["warn", { enableFixer: false }],
       "jsdoc/no-blank-blocks": ["error", { enableFixer: true }],
+      "jsdoc/require-param-description": "off", // Thousands of unhelpful descriptions that repeat param name
+      "jsdoc/require-returns-description": "off", // Commonly repeats the function description
+      "jsdoc/check-values": "off", // Too strict
+      "jsdoc/check-access": "error",
+      "jsdoc/sort-tags": [
+        "error",
+        {
+          alphabetizeExtras: false,
+          reportIntraTagGroupSpacing: false,
+          reportTagGroupSpacing: false,
+          linesBetween: 0,
+          tagExceptions: { todo: 1, example: 1 },
+          tagSequence: [
+            // Replaces everything
+            {
+              tags: ["inheritDoc"],
+            },
+            // Description
+            {
+              tags: ["see", "example", "todo", "bug", "remarks", "hooks"],
+            },
+            // Header
+            {
+              tags: [
+                "deprecated",
+                "experimental",
+                "override",
+                "hidden",
+                "abstract",
+                "internal",
+                "public",
+                "protected",
+                "private",
+                "category",
+                "group",
+                "readonly",
+              ],
+            },
+            // Typedefs
+            {
+              tags: ["typedef", "property"],
+            },
+            // General metadata about behaviour
+            {
+              tags: ["this", "template", "param", "throws", "returns", "yields", "type"],
+            },
+            // Trailing info
+            {
+              tags: ["defaultValue", "since"],
+            },
+          ],
+        },
+      ],
     },
   },
   // Unicorn

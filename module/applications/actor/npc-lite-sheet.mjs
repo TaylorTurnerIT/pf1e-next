@@ -18,8 +18,8 @@ export class NPCLiteSheetPF extends NPCSheetPF {
   };
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   static DEFAULT_OPTIONS = {
     classes: ["lite"],
@@ -50,8 +50,8 @@ export class NPCLiteSheetPF extends NPCSheetPF {
   };
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _configureRenderParts(options) {
     const parts = super._configureRenderParts(options);
@@ -66,8 +66,8 @@ export class NPCLiteSheetPF extends NPCSheetPF {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   async _prepareContext(options) {
     const context = await super._prepareContext(options);

@@ -86,8 +86,8 @@ export class TrapModel extends BaseActorModel {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   static migrateData(source) {
     // CR

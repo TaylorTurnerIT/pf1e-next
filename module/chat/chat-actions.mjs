@@ -36,8 +36,8 @@ export class Actions {
   /**
    * @internal
    * @param {ChatMessage} cm
-   * @returns {Item}
    * @throws {Error}
+   * @returns {Item}
    */
   static _getLinkedItem(cm) {
     const item = cm.itemSource;

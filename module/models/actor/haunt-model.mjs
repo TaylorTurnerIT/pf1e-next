@@ -109,8 +109,8 @@ export class HauntModel extends BaseActorModel {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   static migrateData(source) {
     // Migrate Alignment info
@@ -193,6 +193,7 @@ export class HauntModel extends BaseActorModel {
    * Add shims
    *
    * @todo - Remove the need for these
+   *
    * @internal
    */
   #addShims() {
@@ -292,8 +293,8 @@ export class HauntModel extends BaseActorModel {
 
   /* ----- Roll Data ----- */
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   // eslint-disable-next-line unicorn/no-object-as-default-parameter
   getRollData(options = { refresh: false, cache: true }) {

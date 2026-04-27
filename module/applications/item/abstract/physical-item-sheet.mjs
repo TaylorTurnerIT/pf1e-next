@@ -34,8 +34,8 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    * @param {object} options
    * @returns {object}
    */
@@ -288,8 +288,8 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _processFormData(event, form, formData) {
     formData = super._processFormData(event, form, formData);

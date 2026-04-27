@@ -89,8 +89,8 @@ export class MapEditor extends HandlebarsApplicationMixin(Application) {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   async _prepareContext(options) {
     const context = await super._prepareContext(options);

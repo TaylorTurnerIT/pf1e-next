@@ -9,8 +9,8 @@ const fields = foundry.data.fields;
  */
 export class Material extends RegistryEntry {
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   static defineSchema() {
     return {
@@ -201,9 +201,9 @@ export class Material extends RegistryEntry {
  *
  * At runtime this registry is accessible as `pf1.registry.materials`.
  *
- * @group Materials
  * @see {@link Registry}
  * @see {@link Material}
+ * @group Materials
  * @extends {Registry<Material>}
  */
 export class Materials extends Registry {

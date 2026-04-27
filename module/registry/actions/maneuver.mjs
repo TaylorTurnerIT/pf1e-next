@@ -6,8 +6,8 @@ import { SubAction } from "./subaction.mjs";
  */
 export class CombatManeuver extends SubAction {
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   static defineSchema() {
     const fields = foundry.data.fields;
@@ -30,8 +30,8 @@ export class CombatManeuver extends SubAction {
  *
  * @see {@link Registry}
  * @see {@link SubAction}
- * @extends {Registry<SubAction>}
  * @type {Registry<SubAction>}
+ * @extends {Registry<SubAction>}
  */
 export class CombatManeuvers extends Registry {
   /** @inheritDoc */

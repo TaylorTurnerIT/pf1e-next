@@ -7,8 +7,8 @@ const convertDistance = (d) => pf1.utils.convertDistance(d)[0];
  */
 export class TokenDocumentPF extends TokenDocument {
   /**
-   * @hidden
    * @override
+   * @hidden
    * @param {object} changed - Changed data
    * @param {object} context - Context
    * @param {User} user - Triggering user
@@ -279,6 +279,7 @@ export class TokenDocumentPF extends TokenDocument {
    *
    * @todo
    * - Hook this up in token HUD movement action selection.
+   *
    * @remarks
    * - Returns null if there's no restrictions (e.g. no actor).
    *
@@ -344,9 +345,10 @@ export class TokenDocumentPF extends TokenDocument {
   }
 
   /**
-   * @internal
-   * @experimental
    * @todo - Record this info in conditions registry.
+   *
+   * @experimental
+   * @internal
    */
   static MOVEMENT_DISABLING_CONDITIONS = new Set([
     "stunned",
@@ -360,6 +362,7 @@ export class TokenDocumentPF extends TokenDocument {
   /**
    * @todo
    * - Query actor itself for what it should do.
+   *
    * @override
    * @hidden
    */

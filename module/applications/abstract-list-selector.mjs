@@ -5,8 +5,9 @@ const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api
 /**
  * Offers a dynamic list selector that allows the user to add new entries and delete existing entries
  *
- * @abstract
  * @deprecated
+ * @abstract
+ * @category Deprecated
  */
 export class AbstractListSelector extends DragDrop(HandlebarsApplicationMixin(DocumentSheetV2)) {
   /** @hidden */
@@ -36,8 +37,6 @@ export class AbstractListSelector extends DragDrop(HandlebarsApplicationMixin(Do
 
   #controller = new AbortController();
 
-  /* -------------------------------------------- */
-
   /**
    * Return the dragdrop element type for this application
    *
@@ -48,8 +47,8 @@ export class AbstractListSelector extends DragDrop(HandlebarsApplicationMixin(Do
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _onClose(options) {
     super._onClose(options);
@@ -57,8 +56,6 @@ export class AbstractListSelector extends DragDrop(HandlebarsApplicationMixin(Do
     this.#controller.abort();
     this.#controller = null;
   }
-
-  /* -------------------------------------------- */
 
   /**
    * Prepare drag-drop data and highlight dragged element
@@ -96,8 +93,6 @@ export class AbstractListSelector extends DragDrop(HandlebarsApplicationMixin(Do
     });
   }
 
-  /* -------------------------------------------- */
-
   /**
    * Highlight position that the element will be inserted to on drop
    *
@@ -115,15 +110,11 @@ export class AbstractListSelector extends DragDrop(HandlebarsApplicationMixin(Do
     this.dragDropHighlightTimeout = setTimeout(() => this.clearDragHighlights(), 150);
   }
 
-  /* -------------------------------------------- */
-
   clearDragHighlights() {
     for (const el of this.element.querySelectorAll("[data-drop]")) {
       el.classList.remove("drag-over", "is-dragged");
     }
   }
-
-  /* -------------------------------------------- */
 
   /**
    * Inject dragged element into its new position
@@ -151,11 +142,9 @@ export class AbstractListSelector extends DragDrop(HandlebarsApplicationMixin(Do
     this.render();
   }
 
-  /* -------------------------------------------- */
-
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   async _preparePartContext(partId) {
     const editable = this.isEditable;
@@ -196,8 +185,6 @@ export class AbstractListSelector extends DragDrop(HandlebarsApplicationMixin(Do
     }
   }
 
-  /* -------------------------------------------- */
-
   /**
    * Alias the name property
    *
@@ -206,8 +193,6 @@ export class AbstractListSelector extends DragDrop(HandlebarsApplicationMixin(Do
   get attribute() {
     return this.options.name;
   }
-
-  /* -------------------------------------------- */
 
   /**
    * Get the list of fields
@@ -218,8 +203,6 @@ export class AbstractListSelector extends DragDrop(HandlebarsApplicationMixin(Do
     return this.options.fields.split(";");
   }
 
-  /* -------------------------------------------- */
-
   /**
    * Get the list of data types
    *
@@ -229,28 +212,17 @@ export class AbstractListSelector extends DragDrop(HandlebarsApplicationMixin(Do
     return this.options.dtypes.split(";");
   }
 
-  /* -------------------------------------------- */
-
-  /**
-   * Provides default data for a new list entry
-   *
-   * @abstract
-   * @param event
-   * @protected
-   * @returns {object}
-   */
+  /** @inheritDoc */
   _getNewEntry(event) {
     return {};
   }
-
-  /* -------------------------------------------- */
 
   /**
    * Add a new entry to the list
    *
    * @private
    * @this {AbstractListSelector}
-   * @param event
+   * @param {PointerEvent} event
    * @returns {Promise<void>}
    */
   static async _onAddEntry(event) {
@@ -259,14 +231,12 @@ export class AbstractListSelector extends DragDrop(HandlebarsApplicationMixin(Do
     return this.render();
   }
 
-  /* -------------------------------------------- */
-
   /**
    * Delete an existing entry from the list
    *
    * @internal
-   * @param event
    * @this {AbstractListSelector}
+   * @param {PointerEvent} event
    * @returns {Promise<void>}
    */
   static async _onDeleteEntry(event) {
@@ -279,22 +249,6 @@ export class AbstractListSelector extends DragDrop(HandlebarsApplicationMixin(Do
     return this.render();
   }
 
-  /* -------------------------------------------- */
-
-  /**
-   * Update internal data snapshot on form change
-   *
-   * @override
-   * @hidden
-   * @this {AbstractListSelector}
-   * @param formConfig
-   * @param event
-   * @returns {Promise<void>}
-   */
-  _onChangeForm(formConfig, event) {}
-
-  /* -------------------------------------------- */
-
   /**
    * Provides update data for saves
    *
@@ -305,8 +259,6 @@ export class AbstractListSelector extends DragDrop(HandlebarsApplicationMixin(Do
   _getUpdateData() {
     return {};
   }
-
-  /* -------------------------------------------- */
 
   /**
    * Save the new data back to the document.

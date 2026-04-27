@@ -4,6 +4,7 @@ import { AbstractListSelector } from "@app/abstract-list-selector.mjs";
  * An application that allows the user to configure change flags on an item
  *
  * @deprecated
+ * @category Deprecated
  */
 export class EntrySelector extends AbstractListSelector {
   /** @hidden */
@@ -86,8 +87,8 @@ export class EntrySelector extends AbstractListSelector {
    *
    * @see https://developer.mozilla.org/docs/Web/HTML/Element/datalist
    *
-   * @internal
    * @hidden
+   * @internal
    * @returns {Promise<Array<string, string> | Record<string, string>>}
    */
   async _initializeSelectorOptions() {
@@ -181,8 +182,8 @@ export class EntrySelector extends AbstractListSelector {
   /* -------------------------------------------- */
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   async _preRender(context, options) {
     await super._preRender(context, options);
@@ -190,8 +191,8 @@ export class EntrySelector extends AbstractListSelector {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   async _preparePartContext(partId, context, options) {
     let rv = await super._preparePartContext(partId, context, options);
@@ -227,14 +228,7 @@ export class EntrySelector extends AbstractListSelector {
 
   /* -------------------------------------------- */
 
-  /**
-   * Provides default data for a new list entry
-   *
-   * @override
-   * @param event
-   * @protected
-   * @returns {object}
-   */
+  /** @inheritDoc */
   _getNewEntry(event) {
     const a = event.currentTarget;
 
@@ -261,8 +255,8 @@ export class EntrySelector extends AbstractListSelector {
    * @override
    * @hidden
    * @this {EntrySelector}
-   * @param formConfig
-   * @param event
+   * @param {object} formConfig
+   * @param {Event} event
    */
   _onChangeForm(formConfig, event) {
     const a = event.target;
@@ -274,7 +268,7 @@ export class EntrySelector extends AbstractListSelector {
 
     if (a.dataset.dtype === "Number") {
       let v = parseFloat(value);
-      if (isNaN(v)) v = 0;
+      if (Number.isNaN(v)) v = 0;
       if (this.isFlat) this.entries[index] = pf1.utils.limitPrecision(v, 2, "floor");
       else this.entries[index][index2] = pf1.utils.limitPrecision(v, 2, "floor");
     } else {

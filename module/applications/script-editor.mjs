@@ -55,8 +55,8 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   };
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _initializeApplicationOptions(options) {
     options = super._initializeApplicationOptions(options);
@@ -96,8 +96,8 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   /* -------------------------------------------- */
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   get title() {
     const parts = [this.scriptCall.name];
@@ -126,8 +126,8 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   /* -------------------------------------------- */
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   async _onRender(context, options) {
     await super._onRender(context, options);
@@ -139,8 +139,8 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   /**
    * Disable or reenable all form fields in this application.
    *
-   * @param {boolean} disabled Should the fields be disabled?
    * @protected
+   * @param {boolean} disabled Should the fields be disabled?
    */
   _toggleDisabled(disabled) {
     const form = this.form;
@@ -163,11 +163,11 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   /**
    * Update the object with the new change data from the form.
    *
+   * @private
    * @this {ScriptEditor}
    * @param {SubmitEvent} event                   The originating form submission event
    * @param {HTMLFormElement} form                The form element that was submitted
    * @param {FormDataExtended} formData           Processed data for the submitted form
-   * @private
    */
   static async _onSubmit(event, form, formData) {
     formData = foundry.utils.expandObject(formData.object);
@@ -250,8 +250,8 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   /* -------------------------------------------- */
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   async _prepareContext(options) {
     return {
@@ -262,8 +262,8 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   async _preparePartContext(partId, context, options) {
     switch (partId) {
@@ -288,7 +288,7 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   /**
    * @hidden
    * @internal
-   * @param context
+   * @param {ReturnType<typeof this._prepareContext>} context
    */
   async _prepareMainContext(context) {
     context.script = this.scriptCall;
@@ -322,6 +322,7 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
 
   /**
    * @deprecated
+   * @category Deprecated
    * @returns {Promise<unknown>}
    */
   awaitResult() {
@@ -336,8 +337,8 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   /**
    * The event handler for changes to form input elements
    *
-   * @hidden
    * @override
+   * @hidden
    * @param {ApplicationFormConfiguration} formConfig   The configuration of the form being changed
    * @param {Event} event                               The triggering event
    * @returns {void}
@@ -395,8 +396,8 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _onClose(...args) {
     super._onClose(...args);
@@ -404,6 +405,12 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     this.#resolvers.resolve(null);
   }
 
+  /**
+   * Open and wait for editor to finish
+   *
+   * @param {object} options
+   * @returns {Promise<object | null>} - Update data or null
+   */
   static wait(options) {
     const app = new this(options);
     app.render(true);

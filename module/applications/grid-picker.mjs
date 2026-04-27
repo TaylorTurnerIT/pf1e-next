@@ -31,8 +31,8 @@ export class GridPicker extends HandlebarsApplicationMixin(ApplicationV2) {
   };
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _prepareContext(options) {
     let choices = this.options.choices;
@@ -84,8 +84,8 @@ export class GridPicker extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   async _onFirstRender(context, options) {
     await super._onFirstRender(context, options);
@@ -99,8 +99,8 @@ export class GridPicker extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _onRender(context, options) {
     super._onRender(context, options);
@@ -109,8 +109,8 @@ export class GridPicker extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _onClose(options) {
     super._onClose(options);
@@ -123,9 +123,10 @@ export class GridPicker extends HandlebarsApplicationMixin(ApplicationV2) {
   /**
    * Initialize, render & wait for picker to resolve
    *
-   * @param options.target
-   * @param {object} options
-   * @param {HTMLElement} [options.parent] - Parent element to align next to
+   * @param {object} args
+   * @param {HTMLElement} args.target
+   * @param {object} args.options
+   * @param {HTMLElement} [args.options.parent] - Parent element to align next to
    * @param {object} [renderOpts] - Render options
    * @returns {Promise<string | undefined>} - Choice
    */

@@ -33,8 +33,8 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
   static FALLBACK_IMAGE = /** @type {const} */ ("systems/pf1/icons/skills/gray_04.jpg");
 
   /**
-   * @type {string}
    * @category Document
+   * @type {string}
    */
   get documentName() {
     return this.constructor.documentName;
@@ -52,8 +52,8 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    *
    * Required by {@link pf1.applications.ActionSheet#_createDocumentIdLink}
    *
-   * @category Document
    * @internal
+   * @category Document
    * @readonly
    */
   static metadata = Object.freeze({
@@ -305,8 +305,8 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   static migrateData(source) {
     if (typeof source !== "object") return;
@@ -454,8 +454,8 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    *
    * Synced with Foundry v12.331
    *
-   * @hidden
    * @override
+   * @hidden
    * @param {string} embeddedName
    * @param {string} id
    * @param {object} options
@@ -527,8 +527,8 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
   /**
    * Data preparation
    *
-   * @category Document
    * @internal
+   * @category Document
    */
   prepareData() {
     this.sort ??= 0;
@@ -682,8 +682,8 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
   /**
    * Prepare data dependent on parent document readiness.
    *
-   * @category Document
    * @internal
+   * @category Document
    */
   _prepareDependentData() {
     const rollData = this.getRollData();
@@ -1378,8 +1378,8 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
   /**
    * Replace conditionals array with collection
    *
-   * @category Document
    * @internal
+   * @category Document
    */
   _prepareConditionals() {
     const conditionals = this._conditionals;
@@ -1488,8 +1488,10 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    * Generates {@link ChatData} for this action's parent item, but with this action's data,
    * regardless of whether it is the first action or not.
    *
-   * @deprecated
    * @see {@link ItemPF#getChatData}
+   *
+   * @deprecated
+   * @category Deprecated
    * @param {object} [options] - Options passed to {@link ItemPF#getChatData} affecting the chat data
    * @returns {Promise<ChatData>} Chat data for this action's parent and this action
    */
@@ -2548,8 +2550,8 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
   /**
    * Use action.
    *
-   * @category User
    * @see {@link pf1.components.ActionData}
+   * @category User
    * @param {object} options - Options
    * @param {Event} [options.ev] - @deprecated
    * @param {Event} [options.event] - Triggering event
@@ -2622,8 +2624,8 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
   /**
    * Prune data
    *
-   * @category Document
    * @internal
+   * @category Document
    * @param {ActionData} source - Raw data
    */
   static pruneData(source) {
@@ -2883,8 +2885,8 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
   /**
    * On-delete handling
    *
-   * @internal
    * @hidden
+   * @internal
    */
   _onDelete() {
     for (const app of Object.values(this.apps)) {

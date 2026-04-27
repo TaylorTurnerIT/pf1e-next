@@ -29,8 +29,8 @@ export class ItemPF extends foundry.documents.Item {
    *
    * @see {@link pf1.config.defaultIcons.items}
    *
-   * @hidden
    * @override
+   * @hidden
    * @param {object} [itemData] - Item data
    * @returns {{img:string}} - Default image
    */
@@ -44,9 +44,9 @@ export class ItemPF extends foundry.documents.Item {
   /**
    * Item create dialog.
    *
-   * @category Foundry API
    * @override
    * @hidden
+   * @category Foundry API
    * @param {object} data - Initial item data
    * @param {object} createOptions - Initial item data
    * @param {object} [context] - Additional options.
@@ -147,8 +147,8 @@ export class ItemPF extends foundry.documents.Item {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   static migrateData(source) {
     const model = CONFIG.Item.dataModels[source.type];
@@ -481,8 +481,8 @@ export class ItemPF extends foundry.documents.Item {
    *
    * Post-delete processing so awaiting the original operation has all secondary updates completed when it returns.
    *
-   * @hidden
    * @override
+   * @hidden
    * @category CRUD
    * @param {pf1.documents.item.ItemPF[]} documents - Documents
    * @param {*} operation  - Operations and context data
@@ -720,8 +720,8 @@ export class ItemPF extends foundry.documents.Item {
    *
    * Wrapper for {@link pf1.models.components.Action.use() Action.use()} with action selection.
    *
-   * @category User
    * @see {@link pf1.components.ActionData}
+   * @category User
    * @param {string} [options.actionId]
    * @param {object} options - Options passed to {@link pf1.models.components.Action.use() Action#use()}
    * @throws {Error} - If attempted to be used with no actions or invalid action ID
@@ -787,11 +787,11 @@ export class ItemPF extends foundry.documents.Item {
    * This returns composite result of if the item is equipped, has quantity, is not disabled, is not out of charges, etc.
    * and is not representative if the item can be set active or not via {@link setActive}.
    *
-   * @category User
    * @see {@link activeState}
    * @see {@link pf1.models.item.abstract.BaseItemModel.isActive}
    * @remarks
    * - This queries `this.system.isActive` for the actual state.
+   * @category User
    * @type {boolean}
    */
   get isActive() {
@@ -803,11 +803,11 @@ export class ItemPF extends foundry.documents.Item {
    *
    * {@link isActive} can return variable state independent of the toggle that {@link setActive} controls, this returns .
    *
-   * @category User
    * @see {@link pf1.models.item.abstract.BaseItemModel.activeState}
    * @remarks
    * - This queries `this.system.activeState` for the actual state.
    *
+   * @category User
    * @type {boolean}
    */
   get activeState() {
@@ -817,12 +817,13 @@ export class ItemPF extends foundry.documents.Item {
   /**
    * Set item's active state.
    *
-   * @category User
    * @see {@link pf1.models.item.abstract.BaseItemModel.setActive()}
+   *
+   * @category User
    * @param {boolean} active - Active state
    * @param {object} [context] - Optional update context
-   * @returns {Promise<this>} - Update promise if item type supports the operation.
    * @throws {Error} - If item does not support the operation.
+   * @returns {Promise<this>} - Update promise if item type supports the operation.
    */
 
   async setActive(active, context) {
@@ -883,8 +884,6 @@ export class ItemPF extends foundry.documents.Item {
   /**
    * Get Container for given Entry
    *
-   * @experimental
-   * @category Containers
    * @example Item directory
    * ```js
    * const container = ItemPF.getContainer(itemlike, game.items);
@@ -899,6 +898,8 @@ export class ItemPF extends foundry.documents.Item {
    * const soap = pack.index.getName("Soap");
    * const container = ItemPF.getContainer(soap, pack);
    * ```
+   * @experimental
+   * @category Containers
    * @param {pf1.documents.item.ItemPF | object} entry
    * @param {foundry.utils.Collection<string, pf1.documents.item.ItemPF>} collection
    * @returns {pf1.documents.item.ItemPF<pf1.models.item.abstract.PhysicalItemModel> | object | void}
@@ -919,13 +920,13 @@ export class ItemPF extends foundry.documents.Item {
   /**
    * Is this item inside a container?
    *
-   * @remarks
-   * - Does not distinguish from the container existing or not, only that the item claims to be so.
-   *
    * @example
    * ```js
    * const inContainer = ItemPF.hasContainer(itemlike);
    * ```
+   * @remarks
+   * - Does not distinguish from the container existing or not, only that the item claims to be so.
+   *
    * @category Containers
    * @param {ItemPF | object} - Item document or item data object
    * @type {boolean}
@@ -939,8 +940,8 @@ export class ItemPF extends foundry.documents.Item {
    *
    * Specifically the item at bottom of the container tree.
    *
-   * @internal
    * @deprecated - May no longer be needed.
+   * @internal
    * @category Deprecated
    * @type {pf1.documents.item.ItemPF}
    */
@@ -1118,8 +1119,8 @@ export class ItemPF extends foundry.documents.Item {
    *
    * Called in {@link _prepareDependentData()}
    *
-   * @protected
    * @internal
+   * @protected
    */
   _updateProtectionsAndWeaknesses() {
     const traits = this.system;
@@ -1150,8 +1151,8 @@ export class ItemPF extends foundry.documents.Item {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   getRollData(options) {
     const actor = this.actor;
@@ -1281,7 +1282,8 @@ export class ItemPF extends foundry.documents.Item {
   /**
    * Display the chat card for an Item as a message in chat
    *
-   * @todo Move functionality to datamodels
+   * @todo Move functionality to data models
+   *
    * @category User
    * @param {object} [messageData={}] - Optional data that will be merged into the message data.
    * @param {object} [options=[]] Additional options.
@@ -1542,11 +1544,11 @@ export class ItemPF extends foundry.documents.Item {
   /**
    * Maximum possible charges this item can have.
    *
-   * @deprecated
-   * @category Deprecated
    * @remarks
    * - Can return zero. Usually signifying something has reduced the potential uses below usability.
    * - Can return infinity, signifying lack of limits.
+   * @deprecated
+   * @category Deprecated
    * @type {number}
    */
   get maxCharges() {
@@ -1573,11 +1575,11 @@ export class ItemPF extends foundry.documents.Item {
 
   /**
    * @deprecated
-   * @category Deprecated
    * @abstract
+   * @category Deprecated
    * @param {boolean} [weapon=true] - Get proficiency as a weapon. Armor otherwise.
-   * @returns {boolean} - Whether or not the owner of the item is proficient.
    * @throws {Error} - If item type does not support proficiency.
+   * @returns {boolean} - Whether or not the owner of the item is proficient.
    * @since PF1 v10
    */
   getProficiency(weapon = true) {
@@ -1600,8 +1602,8 @@ export class ItemPF extends foundry.documents.Item {
    * Is the owning actor proficiency at using this as weapon.
    *
    * @deprecated
-   * @category Deprecated
    * @abstract
+   * @category Deprecated
    * @type {boolean}
    * @since PF1 v10
    */
@@ -1709,8 +1711,8 @@ export class ItemPF extends foundry.documents.Item {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    * @category Embeds
    */
   async _buildEmbedHTML(config, options = {}) {
@@ -1722,9 +1724,9 @@ export class ItemPF extends foundry.documents.Item {
   }
 
   /**
-   * @category Embeds
    * @override
    * @hidden
+   * @category Embeds
    */
   async _createInlineEmbed(content, config, options) {
     const { cite, caption, inline, label } = config ?? {};
@@ -1778,12 +1780,12 @@ export class ItemPF extends foundry.documents.Item {
   /**
    * Copy from {@link foundry.documents.JournalEntryPage#_embedTextPage}
    *
+   * @see {@link foundry.documents.JournalEntryPage#_embedTextPage}
    * @override
    * @hidden
    * @category Embeds
    * @param config
    * @param options
-   * @see {@link foundry.documents.JournalEntryPage#_embedTextPage}
    */
   async _embedDescription(config, options = {}) {
     options = { ...options, relativeTo: this };
@@ -1935,9 +1937,9 @@ export class ItemPF extends foundry.documents.Item {
   /**
    * Determine whether this item adjusts actor size
    *
-   * @type {boolean}
-   * @readonly
    * @private
+   * @readonly
+   * @type {boolean}
    */
   get adjustsSize() {
     return this.changes.some((change) => change.target === "size") ?? false;
@@ -1984,9 +1986,9 @@ export class ItemPF extends foundry.documents.Item {
   /**
    * Determine whether this item adjusts senses
    *
-   * @type {boolean}
-   * @readonly
    * @private
+   * @readonly
+   * @type {boolean}
    */
   get adjustsVision() {
     const flags = this.system.changeFlags;
@@ -2456,9 +2458,9 @@ export class ItemPF extends foundry.documents.Item {
   /**
    * Determines the starting data for an ActiveEffect based off this item.
    *
-   * @param options
    * @deprecated
    * @category Deprecated
+   * @param options
    */
   async getRawEffectData(options) {
     foundry.utils.logCompatibilityWarning(
@@ -2474,8 +2476,8 @@ export class ItemPF extends foundry.documents.Item {
   /**
    * Duration of the buff in seconds.
    *
-   * @internal
    * @deprecated
+   * @internal
    * @category Deprecated
    * @param {object} [options] - Additional options
    * @param {boolean} [options.interactive=false] - Directly triggered from user interaction
@@ -2659,13 +2661,13 @@ export class ItemPF extends foundry.documents.Item {
   /**
    * Retrieve armor proficiency type required by this item.
    *
-   * @deprecated
-   * @category Deprecated
    * @remarks
    * - Null if no relevant proficiency found. Possibly an error.
    *
-   * @type {keyof typeof pf1.config.armorProficiencies | null}
+   * @deprecated
+   * @category Deprecated
    * @throws {Error} - If used on item that is not an armor or a shield.
+   * @type {keyof typeof pf1.config.armorProficiencies | null}
    * @since PF1 v10
    */
   get baseArmorProficiency() {
@@ -2682,9 +2684,9 @@ export class ItemPF extends foundry.documents.Item {
   /**
    * Creates attack from provided item.
    *
+   * @remarks - Only supports weapon item type.
    * @deprecated
    * @category Deprecated
-   * @remarks - Only supports weapon item type.
    * @param {Item} item - Source item
    * @throws {Error} - On unsupported type
    * @returns {AttackData} - Attack item data
@@ -3192,9 +3194,9 @@ export class ItemPF extends foundry.documents.Item {
   }
 
   /**
-   * @param actionId
    * @deprecated
    * @category Deprecated
+   * @param actionId
    */
   getAllDamageSources(actionId) {
     return this.actions.get(actionId)?.allDamageSources;

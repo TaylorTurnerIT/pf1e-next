@@ -11,8 +11,8 @@ export class TextEditorPF1 extends CONFIG.ux.TextEditor {
   /**
    * Override to support unrolled enrichment.
    *
-   * @hidden
    * @override
+   * @hidden
    * @param {RegExpMatchArray} match - RegExp match
    * @param {object} rollData - Roll data
    * @param {EnrichmentOptions} options - Parser options
@@ -61,8 +61,8 @@ export class TextEditorPF1 extends CONFIG.ux.TextEditor {
    *
    * Only used by Noon's macros, so supporting this is a bit questionable.
    *
-   * @hidden
    * @override
+   * @hidden
    * @param {RegExpMatchArray} match - RegExp match
    * @param {EnrichmentOptions} options - Enricher options
    */

@@ -9,8 +9,8 @@ import { PhysicalItemModel } from "./abstract/physical-item-model.mjs";
  */
 export class ImplantModel extends PhysicalItemModel {
   /**
-   * @category Document
    * @internal
+   * @category Document
    * @readonly
    */
   static metadata = Object.freeze({
@@ -60,8 +60,8 @@ export class ImplantModel extends PhysicalItemModel {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    * @param {object} context - Context
    * @param {string} userId - Triggering user ID
    */

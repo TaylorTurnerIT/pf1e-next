@@ -88,8 +88,8 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   static migrateData(source) {
     // ⚠️ .cl.base merging to .cl.formula migration removed
@@ -202,6 +202,8 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
 
   /**
    * @deprecated
+   * @category Deprecated
+   * @type {boolean}
    */
   get autoSpellLevelCalculation() {
     foundry.utils.logCompatibilityWarning(
@@ -217,6 +219,8 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
 
   /**
    * @deprecated
+   * @category Deprecated
+   * @type {number}
    */
   get autoSpellLevels() {
     foundry.utils.logCompatibilityWarning(
@@ -232,6 +236,8 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
 
   /**
    * @deprecated
+   * @category Deprecated
+   * @type {object}
    */
   get spells() {
     foundry.utils.logCompatibilityWarning("Spellbook#spells is deprecated in favor of Spellbook#levels", {
@@ -248,6 +254,8 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
 
   /**
    * @deprecated
+   * @category Deprecated
+   * @type {keyof typeof pf1.config.caster.type}
    */
   get spellPreparationMode() {
     foundry.utils.logCompatibilityWarning("Spellbook#spellPreparationMode is deprecated in favor of Spellbook#mode", {
@@ -260,6 +268,8 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
 
   /**
    * @deprecated
+   * @category Deprecated
+   * @type {boolean}
    */
   get psychic() {
     foundry.utils.logCompatibilityWarning("Spellbook#psychic is deprecated in favor of Spellbook#kind", {
@@ -279,6 +289,8 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
 
   /**
    * Book ID
+   *
+   * @type {string}
    */
   get id() {
     return this.#id;
@@ -398,7 +410,6 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
   /**
    * @internal
    * @param {pf1.models.components.Change[]} changes
-   * @param rollData
    */
   _prepareChanges(changes) {
     if (!this.id) return;
@@ -518,7 +529,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
     // Do not process spellbooks that are not in use
     if (!this.inUse) return;
 
-    const actor = this.parent.parent; // traverse to typemodel and to actor
+    const actor = this.parent.parent; // traverse to type model and to actor
 
     const { isSpontaneous, isPrepared, isHybrid, isPure } = this;
 
@@ -737,7 +748,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
         if (!Number.isFinite(levelData.value)) levelData.value = levelData.max;
 
         // NaN everything if level is invalid
-        if (isNaN(levelData.max)) {
+        if (Number.isNaN(levelData.max)) {
           levelData.preparation.max = NaN;
           levelData.domain.max = NaN;
           levelData.known.max = NaN;
@@ -1003,7 +1014,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
       if (this.class === "_hd") return game.i18n.localize("PF1.Spellbooks.spelllike");
 
       /** @type {ActorPF} */
-      const actor = this.parent.parent; // traverse to typemodel and to actor
+      const actor = this.parent.parent; // traverse to type model and to actor
 
       // Get class name
       const className = actor.classes[this.class]?.name;

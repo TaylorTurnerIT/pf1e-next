@@ -35,7 +35,10 @@ export class ActionSelector extends HandlebarsApplicationMixin(DocumentSheetV2) 
     return this.document;
   }
 
-  /** @hidden */
+  /**
+   * @override
+   * @hidden
+   */
   get title() {
     return game.i18n.format("PF1.Application.ActionSelector.Title", {
       actor: this.item.actor.name,
@@ -44,8 +47,8 @@ export class ActionSelector extends HandlebarsApplicationMixin(DocumentSheetV2) 
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   async _prepareContext(options) {
     return {
@@ -77,7 +80,6 @@ export class ActionSelector extends HandlebarsApplicationMixin(DocumentSheetV2) 
   /**
    * @param {object} options - Options
    * @param {pf1.documents.item.ItemPF<pf1.models.item.abstract.ActionItemModel>} options.document - Item to select action for.
-   * @param {object} renderOptions - Options passed to application rendering
    * @returns {Promise<ChatMessage|object|undefined>} - Result of ItemPF.use() for selected action
    */
   static async open(options) {

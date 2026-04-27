@@ -381,8 +381,8 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   };
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _initializeApplicationOptions(options) {
     options = super._initializeApplicationOptions(options);
@@ -398,8 +398,8 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   get title() {
     if (this.isLevelUp)
@@ -520,8 +520,8 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   async _prepareContext(options) {
     if (options.isFirstRender) await this.#setup();
@@ -544,8 +544,8 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _preparePartContext(partId, context, options) {
     switch (partId) {
@@ -585,8 +585,8 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _onChangeForm(config, event) {
     super._onChangeForm(config, event);
@@ -708,8 +708,8 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _configureRenderOptions(options) {
     super._configureRenderOptions(options);
@@ -721,8 +721,8 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _onRender(context, options) {
     super._onRender(context, options);
@@ -782,8 +782,8 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   /**
    * Default hit points.
    *
-   * @internal
    * @hidden
+   * @internal
    * @returns {number}
    */
   _getDefaultHitPoints() {
@@ -792,8 +792,8 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   }
 
   /**
-   * @internal
    * @hidden
+   * @internal
    */
   _initHealth() {
     const actorHpConf = this.#HP_CONFIG.getActorConfig(this.item.actor);
@@ -877,8 +877,8 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
 
       // Background skills
       if (this.#useBackgroundSkills && pf1.config.backgroundSkillClasses.has(cls.subType)) {
-        const bgranks = hd * pf1.config.backgroundSkillsPerLevel;
-        if (bgranks > 0) bgSkillRanks += bgranks;
+        const bgRanks = hd * pf1.config.backgroundSkillsPerLevel;
+        if (bgRanks > 0) bgSkillRanks += bgRanks;
       }
     }
 
@@ -909,8 +909,9 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   }
 
   /**
-   * @returns {boolean} Whether this form's associated class is a favoured class.
    * @todo Add better logic for determining this <26-01-22, Furyspark>
+   *
+   * @returns {boolean} Whether this form's associated class is a favoured class.
    */
   isFavouredClass() {
     return pf1.config.favoredClassTypes.has(this.item.subType);
@@ -947,14 +948,14 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     // Determine by how much
     const value = this._adjustAbilityScoreValue(ablKey, add);
 
-    const abls = this.levelUp.abilityScore;
-    const upgrades = abls.upgrades[ablKey];
+    const abilities = this.levelUp.abilityScore;
+    const upgrades = abilities.upgrades[ablKey];
 
     const cost = this._adjustAbilityScoreCost(ablKey, value);
 
     upgrades.value += value;
     upgrades.added += cost;
-    abls.used += cost;
+    abilities.used += cost;
 
     this._simulacra.updateSource({ system: { abilities: { [ablKey]: { value: upgrades.value } } } });
 
@@ -1012,8 +1013,8 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   }
 
   /**
-   * @internal
    * @hidden
+   * @internal
    */
   _initChoices() {
     this._initFCBChoices();
@@ -1021,8 +1022,8 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   }
 
   /**
-   * @internal
    * @hidden
+   * @internal
    */
   _initFCBChoices() {
     const cfg = this.levelUp;
@@ -1045,8 +1046,8 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   }
 
   /**
-   * @internal
    * @hidden
+   * @internal
    */
   _initHPChoices() {
     this.levelUp.health.type = this._getDefaultHealthOption();
@@ -1113,8 +1114,8 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   /**
    * Get effective health roll formula.
    *
-   * @internal
    * @hidden
+   * @internal
    * @param {string} type
    * @returns {string}
    */
@@ -1131,8 +1132,8 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   /**
    * Spoof roll, for maximized, auto and manual health.
    *
-   * @internal
    * @hidden
+   * @internal
    * @param {Roll} roll
    * @param {number} value
    * @returns {Roll}
@@ -1147,8 +1148,8 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   /**
    * Generate roll instance for the health gain.
    *
-   * @internal
    * @hidden
+   * @internal
    * @param {string} type
    * @param {string} formula
    * @returns {Promise<pf1.dice.RollPF>}
@@ -1171,11 +1172,10 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   /**
    * Commit level-up
    *
-   * @internal
    * @hidden
+   * @internal
    * @this {LevelUpForm}
-   * @param {Event} event
-   * @param {LevelUpForm} this - HACK: Fixes typedoc thinking this.item is static
+   * @param {SubmitEvent} event
    */
   static async _onCommit(event) {
     this._disableSheet();
@@ -1303,8 +1303,8 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   /**
    * Skip wizard
    *
-   * @internal
    * @hidden
+   * @internal
    * @this {LevelUpForm}
    * @param {PointerEvent} event
    */
@@ -1349,6 +1349,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
 
   /**
    * @internal
+   * @returns {object | void}
    */
   _updateAbilityScore() {
     // No ability score upgrades this level
@@ -1361,8 +1362,6 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     }
 
     if (Object.keys(choices).length === 0) return;
-
-    const result = { choices };
 
     const item = this.actor.itemTypes.feat.find((o) => o.getFlag("pf1", "levelUp") === true);
 
@@ -1430,8 +1429,8 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
 
   /**
    * @internal
-   * @param {*} cardData
-   * @returns
+   * @param {object} cardData
+   * @returns {Promise<ReturnType<foundry.documents.ChatMessage.create>>}
    */
   async createChatMessage(cardData) {
     const templateData = {

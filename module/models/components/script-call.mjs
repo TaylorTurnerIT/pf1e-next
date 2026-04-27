@@ -19,6 +19,7 @@ export class ScriptCall extends CompactingMixin(ReplaceableSourceMixin(PreparedM
 
   /**
    * @category Document
+   * @returns {typeof this.metadata.name}
    */
   static get documentName() {
     return this.metadata.name;
@@ -29,8 +30,8 @@ export class ScriptCall extends CompactingMixin(ReplaceableSourceMixin(PreparedM
    *
    * Required by {@link pf1.applications.ScriptEditor}
    *
-   * @category Document
    * @internal
+   * @category Document
    * @readonly
    */
   static metadata = Object.freeze({
@@ -45,7 +46,7 @@ export class ScriptCall extends CompactingMixin(ReplaceableSourceMixin(PreparedM
   static defineSchema() {
     const fields = foundry.data.fields;
 
-    const optional = { required: false, initiall: undefined };
+    const optional = { required: false, initial: undefined };
 
     return {
       _id: new fields.StringField({
@@ -65,8 +66,8 @@ export class ScriptCall extends CompactingMixin(ReplaceableSourceMixin(PreparedM
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   static migrateData(source) {
     if (source.type === "macro") {
@@ -106,8 +107,8 @@ export class ScriptCall extends CompactingMixin(ReplaceableSourceMixin(PreparedM
   }
 
   /**
-   * @category Document
    * @internal
+   * @category Document
    */
   prepareData() {
     this.priority ??= 0;
@@ -188,10 +189,10 @@ export class ScriptCall extends CompactingMixin(ReplaceableSourceMixin(PreparedM
 
   /**
    * @category Document
-   * @param updateData - Changed data
-   * @param context
-   * @returns {Item | void} - Updated document if update was done, undefined if nothing was updated
+   * @param {object} updateData - Changed data
+   * @param {object} context
    * @throws {Error} - With no parent
+   * @returns {Item | void} - Updated document if update was done, undefined if nothing was updated
    */
   async update(updateData, context = {}) {
     if (!this.parent) throw new Error("Can not update script calls that don't have a parent");
@@ -215,8 +216,8 @@ export class ScriptCall extends CompactingMixin(ReplaceableSourceMixin(PreparedM
    *
    * @category Document
    * @param {object} context - Context options to pass to the update call
-   * @returns {Item | void} - Updated item or undefined if no update was done.
    * @throws {Error} - With no parent
+   * @returns {Item | void} - Updated item or undefined if no update was done.
    */
   async delete(context = {}) {
     if (!this.parent) throw new Error("Can not delete script calls that don't have a parent");
@@ -235,6 +236,7 @@ export class ScriptCall extends CompactingMixin(ReplaceableSourceMixin(PreparedM
    *
    * @param {object} [options]
    * @param {boolean} [options.editable=true]
+   * @returns {Promise<ReturnType<typeof pf1.applications.ScriptEditor.wait>>}
    */
   async edit({ editable = true } = {}) {
     return pf1.applications.ScriptEditor.wait({
@@ -272,9 +274,9 @@ export class ScriptCall extends CompactingMixin(ReplaceableSourceMixin(PreparedM
   }
 
   /**
-   * @category Document
-   * @internal
    * @hidden
+   * @internal
+   * @category Document
    * @param source
    */
   static pruneData(source) {

@@ -43,8 +43,8 @@ export class ItemCreationEditor extends foundry.applications.api.HandlebarsAppli
   };
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   get title() {
     const label = `${game.i18n.localize("PF1.ItemCreation.Title")} – ${this.item.name}`;
@@ -67,8 +67,8 @@ export class ItemCreationEditor extends foundry.applications.api.HandlebarsAppli
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    * @returns {object}
    */
   async _preparePartContext(partId, context, options) {
@@ -103,11 +103,11 @@ export class ItemCreationEditor extends foundry.applications.api.HandlebarsAppli
   }
 
   /**
-   * @this {ContentSourceEditor}
+   * @this {ItemCreationEditor}
    * @param {Event} event
    * @param {HTMLElement} form
    * @param {object} formData
-   * @returns
+   * @returns {ReturnType<typeof foundry.documents.Item.update>}
    */
   static _onFormSubmit(event, form, formData) {
     formData = foundry.utils.expandObject(formData.object);
@@ -128,9 +128,9 @@ export class ItemCreationEditor extends foundry.applications.api.HandlebarsAppli
   /**
    * Open editor application for defined document.
    *
-   * @param {Actor|Item} document Item or Actor reference
+   * @param {Actor|Item} document - Item or Actor reference
    * @param {object} [options] - Options passed to the application
-   * @returns {ContentSourceEditor} Reference to opened application.
+   * @returns {Promise<void>} - Promise that resolves once the dialog is closed.
    */
   static open(document, options = {}) {
     const app =

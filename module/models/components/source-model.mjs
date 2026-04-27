@@ -32,8 +32,9 @@ export class SourceModel extends CompactingMixin(foundry.abstract.DataModel) {
   }
 
   /**
-   * @internal
    * @todo Move this to data prep?
+   *
+   * @internal
    * @returns {object}
    */
   getFullInfo() {

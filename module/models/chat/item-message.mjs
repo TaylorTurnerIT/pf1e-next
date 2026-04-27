@@ -25,8 +25,8 @@ export class ItemMessageModel extends BaseMessageModel {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   static migrateData(source) {
     if (typeof source.item === "string") {

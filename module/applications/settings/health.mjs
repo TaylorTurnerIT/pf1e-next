@@ -131,8 +131,8 @@ export class HealthConfigModel extends foundry.abstract.DataModel {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   static migrateData(source) {
     if (!source) return;

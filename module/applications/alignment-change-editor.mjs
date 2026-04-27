@@ -100,8 +100,8 @@ export class AlignmentChangeEditor extends HandlebarsApplicationMixin(DocumentSh
   /**
    * Handle type switching
    *
-   * @param {Event} event - The triggering event
    * @private
+   * @param {Event} event - The triggering event
    */
   static _onSwitchType(event) {
     const { value: type } = event.target;
@@ -165,8 +165,8 @@ export class AlignmentChangeEditor extends HandlebarsApplicationMixin(DocumentSh
   /* -------------------------------------------- */
 
   /**
-   * @hidden
    * @override
+   * @hidden
    * @param {string} partId - The key of the form part
    * @returns {object} - The context data
    */

@@ -20,8 +20,8 @@ export class BuffSheetPF extends ActionItemSheetPF {
   };
 
   /**
-   * @hidden
    * @override
+   * @hidden
    * @param {object} options
    * @returns {object}
    */

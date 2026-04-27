@@ -61,8 +61,8 @@ export class TokenSelector extends AbstractDocumentSelector {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _onClose(options) {
     super._onClose(options);
@@ -74,8 +74,10 @@ export class TokenSelector extends AbstractDocumentSelector {
   /* -------------------------------------------- */
 
   /**
-   * @param options
+   * @override
    * @hidden
+   * @category Foundry API
+   * @param {object} options
    */
   _initializeApplicationOptions(options) {
     options = super._initializeApplicationOptions(options);
@@ -163,11 +165,11 @@ export class TokenSelector extends AbstractDocumentSelector {
    * Given a source disposition it returns a ternary that can be used for later filtering
    * allies and foes to the source.
    *
+   * @todo This does not handle neutral or secret dispositions. That might be added later with #3644
+   *
    * @param {number} sourceDisp - Source disposition.
    * @param {TargetDisposition} disposition - Desired target disposition relative to source.
    * @returns {number} - The disposition in which to filter targets.
-   *
-   * @todo This does not handle neutral or secret dispositions. That might be added later with #3644
    */
   static getRelativeDisposition(sourceDisp, disposition) {
     const hostile = CONST.TOKEN_DISPOSITIONS.HOSTILE;

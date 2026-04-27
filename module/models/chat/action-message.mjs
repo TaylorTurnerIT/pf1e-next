@@ -38,8 +38,8 @@ export class ActionMessageModel extends ItemMessageModel {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   static migrateData(source) {
     if (!source) return;

@@ -14,9 +14,9 @@ export class CategorizedItemPicker extends HandlebarsApplicationMixin(Applicatio
   /**
    * Previously selected category and item
    *
-   * @type {object}
    * @property {string} category Selected category.
    * @property {string} item Selected item in that category.
+   * @type {object}
    */
   get selected() {
     return this.options.selected;
@@ -62,8 +62,8 @@ export class CategorizedItemPicker extends HandlebarsApplicationMixin(Applicatio
    * Open configured picker
    *
    * @param {object} options
-   * @param {object} options.selected
-   * @param options.categories
+   * @param {object} [options.selected]
+   * @param {Array<object>} options.categories
    * @param {object} [options.render] - Optional render options
    * @returns {Promise<string|null>} - Selected option or null
    */
@@ -76,8 +76,8 @@ export class CategorizedItemPicker extends HandlebarsApplicationMixin(Applicatio
   /* -------------------------------------------- */
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   async _prepareContext(options) {
     /** @type {PickerCategory[]} */
@@ -138,8 +138,8 @@ export class CategorizedItemPicker extends HandlebarsApplicationMixin(Applicatio
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _onClose(options) {
     super._onClose(options);
@@ -160,8 +160,8 @@ export class CategorizedItemPicker extends HandlebarsApplicationMixin(Applicatio
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   async _onFirstRender(context, options) {
     // Scrolling doesn't do anything without the delay

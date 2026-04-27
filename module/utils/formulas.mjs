@@ -14,11 +14,11 @@ export const unflair = (formula) => formula.replaceAll(/\[[^\]]*]/g, "");
 /**
  * Combine formula with flair.
  *
- * @internal
  * @experimental
+ * @internal
  * @param {string} [formula]
  * @param {string} [flavor]
- * @returns {string|any}
+ * @returns {string}
  */
 export function combineFlavor(formula, flavor) {
   if (!formula || typeof formula !== "string") return formula;
@@ -250,8 +250,8 @@ function replaceZeroDice(terms) {
  * @param {object} [rollData={}] - Roll data
  * @param {object} [options] - Additional options
  * @param {boolean} [options.strict] - Attempt to return something even slightly valid even with bad formulas
- * @returns {string} - Simpler formula
  * @throws {Error} - On invalid formula
+ * @returns {string} - Simpler formula
  */
 export function simplify(formula, rollData = {}, { strict = true } = {}) {
   formula = compress(Roll.replaceFormulaData(unflair(formula), rollData, { missing: 0 }));

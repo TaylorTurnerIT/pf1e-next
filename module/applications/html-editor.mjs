@@ -40,8 +40,8 @@ export class HTMLEditor extends foundry.applications.api.DocumentSheetV2 {
   };
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _initializeApplicationOptions(options) {
     options = super._initializeApplicationOptions(options);
@@ -119,9 +119,10 @@ export class HTMLEditor extends foundry.applications.api.DocumentSheetV2 {
   /**
    * Wait for edit
    *
-   * @param {foundry.abstract.Document} options.document
-   * @param {object} options - Options
-   * @param {string} options.path - Path to the value
+   * @param {object} args
+   * @param {foundry.abstract.Document} args.document
+   * @param {string} args.path - Path to the value
+   * @param {object} args.options - Options
    * @returns {Promise<string | void>}
    */
   static wait({ document, path, ...options } = {}) {

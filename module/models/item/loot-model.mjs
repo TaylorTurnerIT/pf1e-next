@@ -9,8 +9,8 @@ import { PhysicalItemModel } from "./abstract/physical-item-model.mjs";
  */
 export class LootModel extends PhysicalItemModel {
   /**
-   * @category Document
    * @internal
+   * @category Document
    * @readonly
    */
   static metadata = Object.freeze({

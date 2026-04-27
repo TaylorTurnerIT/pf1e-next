@@ -18,8 +18,8 @@ export class JournalTextPageSheetPF1 extends foundry.applications.sheets.journal
   };
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   async _prepareContentContext(context, options) {
     await super._prepareContentContext(context, options);

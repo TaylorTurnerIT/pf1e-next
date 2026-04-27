@@ -207,9 +207,9 @@ function sizeRollFn(count, sides, target, initial) {
  * ifelse(@powerAttackPenalty, 4, 0)
  * ```
  *
- * @param {*} condition - Condition
- * @param {*} ifTrue - Result if condition is true
- * @param {*} ifFalse - Result if condition is false
+ * @param {number} condition - Condition
+ * @param {number} ifTrue - Result if condition is true
+ * @param {number} ifFalse - Result if condition is false
  * @returns {number} - Result
  */
 function ifelse(condition, ifTrue, ifFalse) {
@@ -221,8 +221,8 @@ function ifelse(condition, ifTrue, ifFalse) {
  *
  * Alias for ifelse() with last parameter defaulting to 0.
  *
- * @param {*} condition - Condition
- * @param {*} ifTrue - Result if condition is true
+ * @param {number} condition - Condition
+ * @param {number} ifTrue - Result if condition is true
  * @returns {number} - Result
  */
 function _if(condition, ifTrue) {
@@ -243,7 +243,7 @@ function _if(condition, ifTrue) {
  *
  * @param {number} condition - Condition
  * @param {number} fallback - Fallback if the condition goes out of range
- * @param  {...any} results - Potential results
+ * @param  {...number} results - Potential results
  * @returns {number} - Result
  */
 function lookup(condition, fallback, ...results) {

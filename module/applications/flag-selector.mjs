@@ -4,6 +4,7 @@ import { TraitSelector } from "@app/trait-selector.mjs";
  * A trait selector variant that reads and stores information into an object with boolean values.
  *
  * @deprecated
+ * @category Deprecated
  */
 export class FlagSelector extends TraitSelector {
   /** @hidden */
@@ -29,8 +30,8 @@ export class FlagSelector extends TraitSelector {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _initializeApplicationOptions(options) {
     options = super._initializeApplicationOptions(options);
@@ -45,8 +46,8 @@ export class FlagSelector extends TraitSelector {
   /**
    * Update the Actor object with new trait data processed from the form
    *
-   * @this {FlagSelector}
    * @private
+   * @this {FlagSelector}
    * @param {SubmitEvent} event                   The originating form submission event
    * @param {HTMLFormElement} form                The form element that was submitted
    * @param {FormDataExtended} formData           Processed data for the submitted form

@@ -372,8 +372,8 @@ export class BaseCharacterModel extends BaseActorModel {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   static migrateData(source) {
     // Boolean & Dictionary flags
@@ -621,8 +621,8 @@ export class BaseCharacterModel extends BaseActorModel {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    * @param {object} changed
    * @param {object} context
    * @param {User} user
@@ -803,8 +803,8 @@ export class BaseCharacterModel extends BaseActorModel {
   // DATA PREPARATION
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   prepareBaseData() {
     super.prepareBaseData();
@@ -1310,6 +1310,7 @@ export class BaseCharacterModel extends BaseActorModel {
    *
    * @deprecated
    * @internal
+   * @category Deprecated
    * @returns {{spells:pf1.documents.item.ItemPF<pf1.models.item.SpellModel>[], books:Record<string,Spellbook>}} Spellbook cache
    */
   _generateSpellbookCache() {
@@ -1541,6 +1542,7 @@ export class BaseCharacterModel extends BaseActorModel {
    * Calculate current carry capacity limits.
    *
    * @deprecated - Only for backwards compatibiltiy with ActorPF#getCarryCapacity()
+   * @category Deprecated
    * @returns {{light:number,medium:number,heavy:number}} - Capacity info
    */
   getCarryCapacity() {
@@ -2648,8 +2650,9 @@ export class BaseCharacterModel extends BaseActorModel {
   }
 
   /**
-   * @deprecated - This is for conversion compatibility and is not meant to work.
    * @todo - Remove before next release
+   * @deprecated - This is for conversion compatibility and is not meant to work.
+   * @category Deprecated
    */
   get sourceInfo() {
     console.warn("actor.system.sourceInfo is invalid, use actor.sourceInfo instead");
@@ -2684,8 +2687,8 @@ export class BaseCharacterModel extends BaseActorModel {
    *
    * Must be called before _prepareChanges() to avoid condition effects from being applied.
    *
-   * @internal
    * @experimental
+   * @internal
    */
   _applyConditionImmunities() {
     const condImmunities = this.parent.getConditionImmunities();
@@ -3312,12 +3315,12 @@ export class BaseCharacterModel extends BaseActorModel {
   /**
    * Retrieve source details regarding a change target.
    *
-   * @category Advanced
    * @example
    * ```js
    * actor.system.getSourceDetails("system.attributes.hp.max");
    * ```
    * @todo - Merge `sourceInfo` into the change system to reduce underlying system complexity
+   * @category Advanced
    * @param {string} path - Change target path
    * @returns {SourceInfo[]}
    */
@@ -3387,8 +3390,8 @@ export class BaseCharacterModel extends BaseActorModel {
   }
 
   /**
-   * @internal
    * @experimental
+   * @internal
    * @param {Item[]} items
    */
   async _onCreateDescendantItems(items) {

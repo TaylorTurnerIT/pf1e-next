@@ -33,8 +33,8 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _initializeApplicationOptions(options) {
     options = super._initializeApplicationOptions(options);
@@ -47,8 +47,8 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   get title() {
     return game.i18n.format("DOCUMENT.Create", { type: game.i18n.localize("DOCUMENT.Item") });
@@ -175,8 +175,8 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
   /**
    * Called by {@link _preparePartContext}
    *
-   * @internal
    * @hidden
+   * @internal
    * @param {object} context - Context
    * @param {object} _options - Render options
    * @returns {object} - Same as context param
@@ -289,6 +289,7 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
   /**
    * @internal
    * @param {object} data
+   * @returns {typeof this.createData}
    */
   _updateCreationData(data = {}) {
     // Fill in default type based on pack contents or use default type
@@ -333,8 +334,8 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _onClose(options) {
     super._onClose(options);

@@ -12,11 +12,11 @@ const SECONDARY_ACTORS = ["vehicle", "haunt", "trap"];
 const PHYSICAL_ITEMS = ["weapon", "equipment", "loot", "implant", "container", "consumable"];
 const ACTION_ITEMS = ["attack", "feat", "spell", "weapon", "equipment", "loot", "implant", "consumable"];
 
-/** @returns {string[]} */
+/** @returns {string[]} - Known system item type IDs */
 function getItemTypes() {
   return Object.keys(game.system.documentTypes.Item);
 }
-/** @returns {string[]} */
+/** @returns {string[]} - Known system actor type IDs */
 function getActorTypes() {
   return Object.keys(game.system.documentTypes.Actor);
 }
@@ -225,7 +225,7 @@ export async function migrateWorld({
 
   state.start();
 
-  const smsgId = ui.notifications.info("PF1.Migration.Start", {
+  const sMsgId = ui.notifications.info("PF1.Migration.Start", {
     format: { version: game.system.version },
     permanent: true,
     console: false,
@@ -283,7 +283,7 @@ export async function migrateWorld({
   await Promise.allSettled([itemMigration, packMigration, sceneMigration, chatMigration]);
 
   // Remove start message
-  ui.notifications.remove(smsgId);
+  ui.notifications.remove(sMsgId);
 
   ui.notifications.success("PF1.Migration.End", { format: { version: game.system.version }, console: false });
   console.log("PF1 | Migration | Completed!");
@@ -487,8 +487,8 @@ export async function migrateScenes({ fast, state, noHooks = false, dialog = nul
  * @param {boolean} [options.prune] - Prune excess data
  * @param {MigrationState} [options.state] - Migration state tracker
  * @param {object} [options.dialog=null] - Display migration dialog. Falsy disables.
- * @returns {Promise<void>} - Promise that resolves once all migrations are complete.
  * @throws {Error} - If defined pack is not found.
+ * @returns {Promise<void>} - Promise that resolves once all migrations are complete.
  */
 export async function migrateCompendiums(
   packs = null,
@@ -637,8 +637,8 @@ export async function migrateModules({ unlock = true, server = true, fast = true
  * @param {boolean} [options.marker=true] - Add migration marker to migrated documents.
  * @param {boolean} [options.server=false] - Call server-side migration. Developers only.
  * @param {boolean} [options.prune] - Prune excess data
- * @returns {Promise<void>} - Promise that resolves once migration is complete.
  * @throws {Error} - If defined pack is not found.
+ * @returns {Promise<void>} - Promise that resolves once migration is complete.
  */
 export async function migrateCompendium(
   pack,
@@ -825,7 +825,7 @@ async function _migrateWorldSettings() {}
  * @param {object} [options] - Additional options
  * @param {TokenDocument} [options.token] - Token document
  * @param {boolean} [options.marker=true] - Add migration marker
- * @returns {object}
+ * @returns {object} - Update data
  */
 export async function migrateTokenData(tokenData, { token, marker = true }) {
   const flags = tokenData.flags?.pf1 ?? {};
@@ -882,7 +882,7 @@ export async function migrateTokenData(tokenData, { token, marker = true }) {
 /**
  * Migrate data in token or prototype token into actor
  *
- * @param actor
+ * @param {pf1.documents.actor.ActorPF} actor
  */
 async function migrateTokenDataIntoActor(actor) {
   const actorUpdate = {};
@@ -908,9 +908,9 @@ async function migrateTokenDataIntoActor(actor) {
 /**
  * Migrate sense data in token into actor
  *
- * @param actor
- * @param tokenUpdate
- * @param actorUpdate
+ * @param {pf1.documents.actor.ActorPF} actor
+ * @param {object} tokenUpdate
+ * @param {object} actorUpdate
  */
 function _migrateActorSensesFromToken(actor, tokenUpdate, actorUpdate) {
   const token = actor.token ?? actor.prototypeToken;
@@ -1060,7 +1060,7 @@ export async function migrateActiveEffectsToItems(actor) {
  * @param {object} [options] - Additional options
  * @param {Actor} [options.actor] - Associated actor document
  * @param {boolean} [options.marker=true] - Add migration marker
- * @param options.prune
+ * @param {boolean} [options.prune=false] - Should data be pruned
  * @returns {object} - The updateData to apply
  */
 export async function migrateActorData(actorData, token, { actor, prune = false, marker = true } = {}) {
@@ -1069,7 +1069,7 @@ export async function migrateActorData(actorData, token, { actor, prune = false,
 
   const updateData = {};
 
-  // Handle datamodels
+  // Handle data models
   const model = CONFIG.Actor.dataModels[actorData.type];
   const isModel = !!model;
   if (isModel && prune) {
@@ -1171,9 +1171,10 @@ export async function migrateItemActiveEffects(item) {
 /**
  * Migrate active effects in item data
  *
- * @internal
  * @remarks
  *  - Exposed to allow system tests to run on it.
+ *
+ * @internal
  * @param {object} itemData - Item data
  * @param {object} updateData - Object to hold update data
  */
@@ -1203,10 +1204,10 @@ export async function _migrateItemDataActiveEffects(itemData, updateData) {
       }
 
       // End timing
-      const endTiminig = effect.flags?.pf1?.duration?.end;
-      if (endTiminig !== undefined) {
+      const endTiming = effect.flags?.pf1?.duration?.end;
+      if (endTiming !== undefined) {
         if (!effect.system?.end) {
-          foundry.utils.setProperty(updateData, "system.end", endTiminig);
+          foundry.utils.setProperty(updateData, "system.end", endTiming);
         }
       }
 
@@ -1237,7 +1238,7 @@ export async function _migrateItemDataActiveEffects(itemData, updateData) {
  * @param {number} [options._depth=0] - Internal only. Recursion depth tracking.
  * @param {Item} [options.item] - Item document
  * @param {boolean} [options.marker=true] - Add migration marker
- * @param options.prune
+ * @param {boolean} [options.prune=false] - Should data be pruned
  * @returns {object} - The updateData to apply
  */
 export async function migrateItemData(itemData, actor = null, { item, _depth = 0, prune = false, marker = true } = {}) {
@@ -1254,7 +1255,7 @@ export async function migrateItemData(itemData, actor = null, { item, _depth = 0
   /** @type {SystemData} */
   let systemUpdate = {};
 
-  // Handle datamodels
+  // Handle data models
   /** @type {foundry.abstract.TypeDataModel} */
   const model = CONFIG.Item.dataModels[itemData.type];
   const isModel = !!model;
@@ -1349,15 +1350,13 @@ function _migrateActorSpells(source) {
  * Added with PF1 v10
  *
  * @param {object} itemData
- * @param {object} updateData
- * @param {object} context
- * @param {Item} [context.item=null]
- * @param actorData
+ * @param {object} actorData
  */
 function _migrateSpellPreparation(itemData, actorData) {
   if (itemData.type !== "spell") return;
   if (!itemData.system?.preparation) return;
 
+  /** @type {pf1.models.actor.components.SpellbookData} */
   const spellbook = actorData.system.spells?.[itemData.spellbook];
   if (!spellbook) return;
 
@@ -1441,7 +1440,7 @@ export async function migrateContainer(container) {
  * @param {object[]} items
  * @param {Set<string>} ids
  * @param {foundry.utils.Collection} collection
- * @param _depth
+ * @param {number} [_depth] - Internal use only
  * @since PF1 vNEXT
  */
 function migrateContainerContents(container, item, items, ids, collection, _depth = 0) {
@@ -1481,7 +1480,7 @@ function migrateContainerContents(container, item, items, ids, collection, _dept
  * Get Container contents needing migration
  *
  * @param {object} container - Container item data
- * @returns {object[]}
+ * @returns {object[]} - Data for contained items
  * @since PF1 vNEXT
  */
 function getOldContainerContents(container) {
@@ -1545,7 +1544,7 @@ export function migrateActionData(actionData, options) {
 /**
  * Migrate singular scene document.
  *
- * @param {Scene} scene - Scene document to update.
+ * @param {foundry.documents.Scene} scene - Scene document to update.
  * @param {object} [options] - Additional options
  * @param {MigrationState} [options.state=null]
  * @param {MigrationCategory} [options.tracker=null]
@@ -1555,6 +1554,7 @@ export function migrateActionData(actionData, options) {
 export async function migrateScene(scene, { fast = true, state, tracker } = {}) {
   console.log(`PF1 | Migration | Scene: ${scene.name} | Starting...`);
 
+  /** @type {foundry.documents.TokenDocument[]} */
   const tokens = scene.tokens.filter((t) => t.isOwner);
   console.debug(`PF1 | Migration | Scene: ${scene.name} | Tokens:`, tokens.length);
 
@@ -1650,6 +1650,7 @@ export async function migrateScene(scene, { fast = true, state, tracker } = {}) 
  * Migrate tokens in a single scene.
  *
  * @deprecated
+ * @category Deprecated
  * @param {Scene} scene - The Scene to Update
  * @param {object} [options] - Additional options
  * @param {boolean} [options.fast=true] - Ignore already migrated documents.
@@ -1683,6 +1684,7 @@ export async function migrateSceneTokens(scene, { fast = true, state = null, tra
  * Migrate unlinked actors on a single scene.
  *
  * @deprecated
+ * @category Deprecated
  * @param {Scene} scene - Scene to migrate actors in.
  * @param {object} [options] - Additional options
  * @param {boolean} [options.fast=true] - Ignore already migrated documents.
@@ -1975,7 +1977,7 @@ function _migrateActionMaterials(action, itemData, options) {
  *
  * @param {object} action
  * @param {object} itemData
- * @param options
+ * @param {object} options
  */
 function _migrateActionExtraAttacks(action, itemData, options) {
   if (!action.extraAttacks) return;
@@ -2005,8 +2007,8 @@ function _migrateActionExtraAttacks(action, itemData, options) {
 }
 
 /**
- * @param itemData
- * @param updateData
+ * @param {object} itemData
+ * @param {object} updateData
  * @since PF1 v10
  */
 function _migrateItemLimitedUses(itemData, updateData) {
@@ -2051,7 +2053,8 @@ function _migrateActorSkillJournals(ent, updateData) {
 }
 
 /**
- * @param trait
+ * @param {object} trait - Old trait form
+ * @returns {Array<string>} - Migrated trait
  * @since PF1 v11
  */
 export function _migrateAnyTrait(trait) {
@@ -2081,8 +2084,8 @@ export function _migrateAnyTrait(trait) {
 }
 
 /**
- * @param actorData
- * @param updateData
+ * @param {object} actorData
+ * @param {object} updateData
  * @since PF1 v10
  */
 function _migrateActorFlags(actorData, updateData) {
@@ -2186,8 +2189,8 @@ function _migrateActorFlags(actorData, updateData) {
 /**
  * Update non-default sheet choices to match new sheet names.
  *
- * @param actorData
- * @param updateData
+ * @param {object} actorData
+ * @param {object} updateData
  */
 function _migrateActorSheetSelection(actorData, updateData) {
   const forcedSheet = actorData.flags?.core?.sheetClass;
@@ -2248,7 +2251,6 @@ function _migrateItemMaterials(itemData, updateData) {
  * @param {object} actorData - Actor data
  * @param {object} updateData - Update data
  * @param {Actor} [actor] - Actor document
- * @param actor
  */
 const _migrateActorActiveEffects = async (actorData, updateData, actor) => {
   // Migrate Active Effects
@@ -2269,6 +2271,7 @@ const _migrateActorActiveEffects = async (actorData, updateData, actor) => {
  *
  * @param {object} ae Active Effect data
  * @param {Actor} actor Actor
+ * @returns {object} - Update data
  */
 const migrateActiveEffectData = async (ae, actor) => {
   if (!actor) return;
@@ -2596,7 +2599,7 @@ export async function migrateMessage(cm, { commit = true, state } = {}) {
  * @param {object} options - Additional options
  * @param {boolean} [options.fast=true] - Skip already migrated documents.
  * @param {MigrationState} [options.state] - Internal only. State tracker.
- * @param {*} [options.dialog=null] - Dialog configuration.
+ * @param {object | null} [options.dialog=null] - Dialog configuration.
  * @param {boolean} [options.noHooks=false] - Emit hooks
  */
 export async function migrateMessages({ fast, state, dialog = null, noHooks = false } = {}) {
@@ -2770,7 +2773,7 @@ export async function mitigateDataCorruption({ force = false } = {}) {
 /**
  * Check for Migration Need
  *
- * @returns {{need:boolean,version:string}}
+ * @returns {{need:boolean,from:string}} - Details
  */
 export function check() {
   let previousMigration = game.settings.get("pf1", "systemMigrationVersion");

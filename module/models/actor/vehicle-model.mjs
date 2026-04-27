@@ -173,8 +173,8 @@ export class VehicleModel extends BaseActorModel {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   static migrateData(source) {
     if (!source.details) return;
@@ -654,9 +654,9 @@ export class VehicleModel extends BaseActorModel {
   }
 
   /**
+   * @inheritDoc
    * @remarks - Vehicles don't have weightless currency
    * @override
-   * @inheritDoc
    */
   getTotalCurrency({ inLowestDenomination = true } = {}) {
     const total = this.parent.getCurrency("currency", { inLowestDenomination: true });
@@ -666,8 +666,8 @@ export class VehicleModel extends BaseActorModel {
   /* ----- Roll Data ----- */
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   // eslint-disable-next-line unicorn/no-object-as-default-parameter
   getRollData(options = { refresh: false, cache: true }) {

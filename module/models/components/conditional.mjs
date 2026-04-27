@@ -16,8 +16,8 @@ export class Conditional extends ReplaceableSourceMixin(CompactingMixin(Prepared
   /**
    * Metadata mimicking Foundry documents
    *
-   * @category Document
    * @internal
+   * @category Document
    * @readonly
    */
   static metadata = Object.freeze({
@@ -96,8 +96,8 @@ export class Conditional extends ReplaceableSourceMixin(CompactingMixin(Prepared
   }
 
   /**
-   * @category Document
    * @internal
+   * @category Document
    */
   prepareData() {
     this.default ??= false;
@@ -106,8 +106,8 @@ export class Conditional extends ReplaceableSourceMixin(CompactingMixin(Prepared
   }
 
   /**
-   * @category Document
    * @internal
+   * @category Document
    */
   _prepareModifiers() {
     /** @type {Collection<string, pf1.models.components.ConditionalModifier>} */
@@ -163,8 +163,8 @@ export class Conditional extends ReplaceableSourceMixin(CompactingMixin(Prepared
   }
 
   /**
-   * @type {string}
    * @category Document
+   * @type {string}
    */
   get id() {
     return this._id;
@@ -212,8 +212,8 @@ export class Conditional extends ReplaceableSourceMixin(CompactingMixin(Prepared
    *
    * Used by {@link Action#update()} to determine if actual update is necessary.
    *
-   * @internal
    * @hidden
+   * @internal
    * @param {object} data
    * @returns {object}
    */
@@ -245,8 +245,8 @@ export class Conditional extends ReplaceableSourceMixin(CompactingMixin(Prepared
   }
 
   /**
-   * @category Document
    * @internal
+   * @category Document
    * @param {object} data
    */
   static pruneData(data) {

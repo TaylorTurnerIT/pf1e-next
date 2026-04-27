@@ -73,8 +73,8 @@ export class VehicleSheetPF extends ActorSheetPF {
   };
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _configureRenderParts(options) {
     const parts = super._configureRenderParts(options);
@@ -91,8 +91,8 @@ export class VehicleSheetPF extends ActorSheetPF {
   /* -------------------------------------------- */
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   async _prepareContext(options) {
     const isOwner = this.document.isOwner;
@@ -175,11 +175,11 @@ export class VehicleSheetPF extends ActorSheetPF {
   }
 
   /**
+   * @override
    * @protected
    * @param {string} fullId - Target ID
    * @param {object} context - Context object to store data into
    * @throws {Error} - If provided ID is invalid.
-   * @override
    * @returns {Promise<void>}
    */
   async _getTooltipContext(fullId, context) {
@@ -457,8 +457,9 @@ export class VehicleSheetPF extends ActorSheetPF {
    * @this {VehicleSheetPF}
    * @param {PointerEvent} event
    * @param {HTMLElement} _target
+   * @returns {Promise<void>}
    */
-  static _onRollDriverSkill(event, _target) {
+  static async _onRollDriverSkill(event, _target) {
     event.preventDefault();
 
     /** @type {ActorPF<pf1.models.actor.abstract.BaseCharacterModel>} */
@@ -471,9 +472,9 @@ export class VehicleSheetPF extends ActorSheetPF {
     const skill = this.actor.system.driver.skill;
 
     if (skill) {
-      driver.rollSkill(skill, { token: this.token, event });
+      return driver.rollSkill(skill, { token: this.token, event });
     } else {
-      driver.rollAbilityTest("wis", { token: this.token, event });
+      return driver.rollAbilityTest("wis", { token: this.token, event });
     }
   }
 
@@ -482,9 +483,9 @@ export class VehicleSheetPF extends ActorSheetPF {
   /**
    * Organize and classify Owned Items - We just need attacks
    *
-   * @param {object} context The rendering context
-   * @private
    * @override
+   * @private
+   * @param {object} context The rendering context
    */
   _prepareItems(context) {
     super._prepareItems(context);
@@ -565,8 +566,8 @@ export class VehicleSheetPF extends ActorSheetPF {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _processFormData(event, form, formData) {
     formData = super._processFormData(event, form, formData);

@@ -56,8 +56,8 @@ export class CheckboxFilter extends BaseFilter {
   /**
    * A string used to determine which choices are shown.
    *
-   * @type {string}
    * @private
+   * @type {string}
    */
   _choiceQuery = "";
 
@@ -183,8 +183,8 @@ export class CheckboxFilter extends BaseFilter {
    *
    * @param {string} key - The key of the choice to toggle
    * @param {boolean | null} [state=null] - The state to set the choice to. If null, the choice will be toggled.
-   * @returns {boolean} - The new state of the choice
    * @throws {Error} - If the choice does not exist in this filter
+   * @returns {boolean} - The new state of the choice
    */
   toggleChoice(key, state = null) {
     const choice = this.choices?.get(key);

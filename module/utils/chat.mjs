@@ -24,6 +24,7 @@ export function hideRollInfo(cm, html) {
 
 /**
  * @deprecated
+ * @category Deprecated
  * @typedef {object} ChatMessagePFIdentifiedInfo
  * @property {boolean} identified - True if item was identified when rolled.
  * @property {string} name - Name of the identified item.
@@ -69,6 +70,7 @@ export async function addExtraGMInfo(cm, html) {
  *
  * @param {ChatMessagePF} cm - Chat message
  * @param {HTMLElement} html - Chat message content
+ * @returns {void}
  */
 export function hideGMSensitiveInfo(cm, html) {
   // Handle adding of GM-sensitive info. No other processing for GM

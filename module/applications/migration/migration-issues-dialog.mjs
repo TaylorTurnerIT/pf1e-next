@@ -32,16 +32,16 @@ export class MigrationIssuesDialog extends HandlebarsApplicationMixin(Applicatio
   };
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   get title() {
     return game.i18n.localize("PF1.Migration.Dialog.Issues") + " – " + this.category.label;
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   async _prepareContext(_options) {
     /** @type {MigrationCategory} */
@@ -74,6 +74,7 @@ export class MigrationIssuesDialog extends HandlebarsApplicationMixin(Applicatio
    * Open Issues Dialog
    *
    * @param {MigrationCategory} category
+   * @returns {MigrationIssuesDialog}
    */
   static open(category) {
     const app = new this({ category });

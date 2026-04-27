@@ -64,8 +64,8 @@ export class SensesSelector extends HandlebarsApplicationMixin(DocumentSheetV2) 
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   async _preparePartContext(partId) {
     const editable = this.isEditable;
@@ -101,8 +101,8 @@ export class SensesSelector extends HandlebarsApplicationMixin(DocumentSheetV2) 
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _onRender(context, options) {
     super._onRender(context, options);
@@ -135,8 +135,8 @@ export class SensesSelector extends HandlebarsApplicationMixin(DocumentSheetV2) 
   /**
    * Configure the title of the vision configuration window to include the Actor name
    *
-   * @hidden
    * @override
+   * @hidden
    * @type {string}
    */
   get title() {

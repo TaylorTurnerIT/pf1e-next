@@ -12,8 +12,8 @@ export class ContainerModel extends PhysicalItemModel {
   items = this.items;
 
   /**
-   * @category Document
    * @internal
+   * @category Document
    * @readonly
    */
   static metadata = Object.freeze({
@@ -69,8 +69,8 @@ export class ContainerModel extends PhysicalItemModel {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    * @param {object} changed - Changed data
    * @param {object} context - Context
    * @param {User} user - Triggering user
@@ -134,8 +134,8 @@ export class ContainerModel extends PhysicalItemModel {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   static migrateData(source) {
     source = super.migrateData(source);
@@ -365,8 +365,8 @@ export class ContainerModel extends PhysicalItemModel {
   }
 
   /**
-   * @returns {number} Weight of coins on the item.
    * @private
+   * @returns {number} Weight of coins on the item.
    */
   getCoinWeight() {
     const divisor = game.settings.get("pf1", "coinWeight");

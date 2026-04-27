@@ -134,8 +134,8 @@ export class ExperienceDistributor extends DragDrop(HandlebarsApplicationMixin(N
   /**
    * Handle Drop Event
    *
-   * @hidden
    * @override
+   * @hidden
    * @param {DragEvent} event - The originating DragEvent
    */
   async _onDrop(event) {
@@ -182,7 +182,7 @@ export class ExperienceDistributor extends DragDrop(HandlebarsApplicationMixin(N
 
     if (el.name === "bonusXP") {
       this._bonusXP = el.valueAsNumber;
-      if (isNaN(this._bonusXP)) this._bonusXP = 0;
+      if (Number.isNaN(this._bonusXP)) this._bonusXP = 0;
     }
 
     this.render({ parts: ["form"] });
@@ -193,11 +193,13 @@ export class ExperienceDistributor extends DragDrop(HandlebarsApplicationMixin(N
   /**
    * Split reward for each
    *
+   * @this {ExperienceDistributor}
    * @param {Event} event
-   * @returns
+   * @returns {ReturnType<typeof this._giveExperience>}
    */
   static _doSplitReward(event) {
     event.preventDefault();
+
     return this._giveExperience(true);
   }
 
@@ -205,11 +207,13 @@ export class ExperienceDistributor extends DragDrop(HandlebarsApplicationMixin(N
    * Full reward for each
    *
    * @internal
+   * @this {ExperienceDistributor}
    * @param {Event} event
-   * @returns
+   * @returns {ReturnType<typeof this._giveExperience>}
    */
   static _doFullReward(event) {
     event.preventDefault();
+
     return this._giveExperience(false);
   }
 
@@ -217,7 +221,7 @@ export class ExperienceDistributor extends DragDrop(HandlebarsApplicationMixin(N
    * Distributes experience to all PC actors
    *
    * @internal
-   * @this {ExperienceDistributor} - XP distributor instance rather than the class.
+   * @this {ExperienceDistributor}
    * @param {boolean} splitEvenly - Should XP be split evenly?
    * @returns {Promise<void>}
    */

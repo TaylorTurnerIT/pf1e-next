@@ -9,8 +9,8 @@ import { ActionItemModel } from "./abstract/action-item-model.mjs";
  */
 export class FeatModel extends ActionItemModel {
   /**
-   * @category Document
    * @internal
+   * @category Document
    * @readonly
    */
   static metadata = Object.freeze({
@@ -86,8 +86,8 @@ export class FeatModel extends ActionItemModel {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   static migrateData(source) {
     // Remove tuples

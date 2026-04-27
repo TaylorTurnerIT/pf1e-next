@@ -32,8 +32,8 @@ export class BaseMessageModel extends CompactingMixin(foundry.abstract.TypeDataM
   }
 
   /**
-   * @category Document
    * @internal
+   * @category Document
    * @param source
    */
   static pruneData(source) {

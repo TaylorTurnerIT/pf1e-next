@@ -1,6 +1,8 @@
 /**
  * Convert Distance
  *
+ * @see {@link pf1.utils.convertDistance}
+ *
  * @example
  * With metric enabled
  * ```hbs
@@ -11,11 +13,11 @@
  * {{convertDistance 9 "m"}} -> 30
  * ```
  *
- * @see {@link pf1.utils.convertDistance}
  * @internal
  * @group Handlebars
  * @param {number} value
  * @param {string} [type]
+ * @returns {number}
  */
 export function convertDistance(value, type) {
   return Number.isFinite(value)
@@ -31,8 +33,8 @@ export function convertDistance(value, type) {
  * {{actionRange someAction actionRollData}} -> 30 ft
  * ```
  *
- * @group Handlebars
  * @internal
+ * @group Handlebars
  * @param {pf1.models.components.Action} action
  * @param {object} rollData
  * @returns {string}
@@ -58,13 +60,13 @@ export function actionRange(action, rollData) {
 /**
  * Action Damage
  *
+ * @see {@link pf1.utils.formula.actionDamage}
  * @example
  * ```hbs
  * {{actionDamage someAction}} -> 3d6
  * ```
- * @see {@link pf1.utils.formula.actionDamage}
- * @group Handlebars
  * @internal
+ * @group Handlebars
  * @param {Action} action - Action
  * @param {object} [_rollData] - Deprecated
  * @param {object} [options] - Additional options
@@ -90,9 +92,10 @@ export function actionDamage(action, _rollData, options) {
  * {{numberFormat 5 decimals=1}} -> 5.0
  * ```
  *
- * @group Handlebars
- * @internal
  * @deprecated
+ * @internal
+ * @category Deprecated
+ * @group Handlebars
  * @param {number} number
  * @param {object} [context]
  * @param {object} [context.hash]
@@ -126,8 +129,8 @@ export function localeNumber(number, { hash } = {}) {
 /**
  * Register Handlebars Helpers as part of system initialization
  *
- * @group Handlebars
  * @internal
+ * @group Handlebars
  */
 export function register() {
   const helpers = {

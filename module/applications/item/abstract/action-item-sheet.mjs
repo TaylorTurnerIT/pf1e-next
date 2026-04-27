@@ -48,8 +48,8 @@ export class ActionItemSheetPF extends ItemSheetPF {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   async _prepareContext(options) {
     const context = await super._prepareContext(options);
@@ -156,6 +156,8 @@ export class ActionItemSheetPF extends ItemSheetPF {
 
   /**
    * Prepare alignment data
+   *
+   * @returns {Record<string, object>}
    */
   _prepareAlignments() {
     const alignments = this.item.system.alignments ?? {};
@@ -180,8 +182,9 @@ export class ActionItemSheetPF extends ItemSheetPF {
    * @this {ActionItemSheetPF}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
+   * @returns {Promise<void>}
    */
-  static _onUse(event, target) {
+  static async _onUse(event, target) {
     const options = { event };
     if (event.shiftKey) options.skipDialog = true;
     return this.item.use(options);
@@ -192,6 +195,7 @@ export class ActionItemSheetPF extends ItemSheetPF {
    *
    * @internal
    * @param {string} base
+   * @returns {string}
    */
   _getUniqueActionName(base) {
     base = base.replace(/\s*\(\d+\)$/, ""); // Strip existing number

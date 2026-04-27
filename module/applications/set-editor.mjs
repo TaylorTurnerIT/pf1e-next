@@ -84,8 +84,8 @@ export class SetEditor extends HandlebarsApplicationMixin(Application) {
    *
    * @see https://developer.mozilla.org/docs/Web/HTML/Element/datalist
    *
-   * @internal
    * @hidden
+   * @internal
    * @returns {Promise<Array<string, string> | Record<string, string>>}
    */
   async _initializeDatalist() {
@@ -180,8 +180,8 @@ export class SetEditor extends HandlebarsApplicationMixin(Application) {
   /* -------------------------------------------- */
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   async _preRender(context, options) {
     await super._preRender(context, options);
@@ -189,8 +189,8 @@ export class SetEditor extends HandlebarsApplicationMixin(Application) {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   _onRender(context, options) {
     super._onRender(context, options);
@@ -205,8 +205,8 @@ export class SetEditor extends HandlebarsApplicationMixin(Application) {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   async _prepareContext(options) {
     const context = await super._prepareContext(options);

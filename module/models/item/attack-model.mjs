@@ -9,8 +9,8 @@ import { ActionItemModel } from "./abstract/action-item-model.mjs";
  */
 export class AttackModel extends ActionItemModel {
   /**
-   * @category Document
    * @internal
+   * @category Document
    * @readonly
    */
   static metadata = Object.freeze({
@@ -21,8 +21,8 @@ export class AttackModel extends ActionItemModel {
   });
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   static defineSchema() {
     const fields = foundry.data.fields;
@@ -100,8 +100,8 @@ export class AttackModel extends ActionItemModel {
   }
 
   /**
-   * @hidden
    * @override
+   * @hidden
    * @param {object} changed - Changed data
    * @param {object} context - Context
    * @param {User} user - Triggering user

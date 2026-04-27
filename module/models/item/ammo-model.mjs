@@ -7,8 +7,8 @@ import { PhysicalItemModel } from "./abstract/physical-item-model.mjs";
  */
 export class AmmoModel extends PhysicalItemModel {
   /**
-   * @category Document
    * @internal
+   * @category Document
    * @readonly
    */
   static metadata = Object.freeze({
@@ -18,8 +18,8 @@ export class AmmoModel extends PhysicalItemModel {
   });
 
   /**
-   * @hidden
    * @override
+   * @hidden
    */
   static defineSchema() {
     const fields = foundry.data.fields;

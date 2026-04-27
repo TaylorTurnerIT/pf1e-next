@@ -56,8 +56,8 @@ export class D20RollPF extends RollPF {
   /**
    * Apply static roll, such as Take 10/20
    *
-   * @param {boolean} [force] - Ignore evaluated state of the roll and apply static roll config anyway.
    * @protected
+   * @param {boolean} [force] - Ignore evaluated state of the roll and apply static roll config anyway.
    */
   _applyStaticRoll(force = false) {
     // Spoof only if check isn't disabled
@@ -113,24 +113,24 @@ export class D20RollPF extends RollPF {
   /**
    * The default handlebars template used to render the roll's dialog
    *
-   * @type {string}
    * @readonly
+   * @type {string}
    */
   static DIALOG_TEMPLATE = "systems/pf1/templates/chat/roll-dialog.hbs";
 
   /**
    * The default handlebars template used to render the roll's chat message
    *
-   * @type {string}
    * @readonly
+   * @type {string}
    */
   static CHAT_TEMPLATE = "systems/pf1/templates/chat/roll-ext.hbs";
 
   /**
    * Static roll results
    *
-   * @enum {number}
    * @readonly
+   * @enum {number}
    */
   static STATIC_ROLL = {
     TEN: 10,
@@ -140,8 +140,8 @@ export class D20RollPF extends RollPF {
   /**
    * The D20 die this roll is based on.
    *
-   * @type {foundry.dice.terms.Die}
    * @readonly
+   * @type {foundry.dice.terms.Die}
    */
   get d20() {
     // this.dice[0] returns wrong number if formula had, for example, a die roll inside parenthesis.
@@ -368,9 +368,10 @@ export class D20RollPF extends RollPF {
   }
 
   /**
+   * @deprecated Use {@link pf1.dice.dialog.prompt} instead.
+   * @category Deprecated
    * @param {pf1.dice.dialog.PromptOptions} [options]
    * @returns {Promise<pf1.dice.dialog.PromptFormData | null>}
-   * @deprecated Use {@link pf1.dice.dialog.prompt} instead.
    */
   async promptDialog(options = {}) {
     foundry.utils.logCompatibilityWarning(
@@ -456,9 +457,9 @@ export class D20RollPF extends RollPF {
   /**
    * Render a Roll instance to HTML
    *
-   * @category Foundry API
    * @override
    * @hidden
+   * @category Foundry API
    * @param {object} [options={}] - Options which affect how the Roll is rendered
    * @param {string} [options.flavor] - Flavor text to include
    * @param {string} [options.template] - A custom HTML template path
@@ -639,7 +640,6 @@ export class D20RollPF extends RollPF {
 /**
  * Performs a d20 roll.
  *
- * @param {Partial<D20ActorRollOptions>} [options] - Options
  * @example Rolling a 1d20 + an actor's BAB + 2 for good behavior
  * ```js
  * const actor = game.actors.getName("Righteous Paladin");
@@ -652,6 +652,7 @@ export class D20RollPF extends RollPF {
  *   rollMode: "gmroll", // Make roll only visible to user and GM
  * });
  * ```
+ * @param {Partial<D20ActorRollOptions>} [options] - Options
  * @returns {Promise<ChatMessage | object | undefined>} The created ChatMessage document, the object of data that would be used to create one, or undefined if cancelled
  */
 export async function d20Roll(options = {}) {
