@@ -69,7 +69,10 @@ export class ItemCreationEditor extends foundry.applications.api.HandlebarsAppli
   /**
    * @override
    * @hidden
-   * @returns {object}
+   * @param {string} partId
+   * @param {ReturnType<typeof this._prepareContext>} context
+   * @param {object} options
+   * @returns {Promise<object>}
    */
   async _preparePartContext(partId, context, options) {
     context = await super._preparePartContext(partId, context, options);
@@ -107,7 +110,7 @@ export class ItemCreationEditor extends foundry.applications.api.HandlebarsAppli
    * @param {Event} event
    * @param {HTMLElement} form
    * @param {object} formData
-   * @returns {ReturnType<typeof foundry.documents.Item.update>}
+   * @returns {ReturnType<foundry.documents.Item["update"]>}
    */
   static _onFormSubmit(event, form, formData) {
     formData = foundry.utils.expandObject(formData.object);

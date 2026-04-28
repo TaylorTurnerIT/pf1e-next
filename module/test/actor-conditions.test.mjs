@@ -4,6 +4,7 @@ import { createTestActor } from "./actor-utils.mjs";
  * @param {string} name
  * @param {number} value
  * @param {string} modifier
+ * @returns {object}
  */
 const createSourceInfo = (name, value, modifier) => ({ name, value, modifier });
 

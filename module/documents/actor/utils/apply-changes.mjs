@@ -33,6 +33,7 @@ export const applyChanges = (actor, { simple = false } = {}) => {
    *
    * @param {pf1.models.components.Change} a
    * @param {pf1.models.components.Change} b
+   * @returns {boolean}
    */
   const _sortChanges = (a, b) => {
     const prio = b.priority - a.priority;

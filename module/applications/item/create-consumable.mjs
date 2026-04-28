@@ -111,6 +111,7 @@ export class CreateConsumablePrompt extends HandlebarsApplicationMixin(Applicati
    * @param {string} partId
    * @param {ReturnType<typeof this._prepareContext>} context
    * @param {object} options
+   * @returns {Promise<object>}
    */
   async _preparePartContext(partId, context, options) {
     context = await super._preparePartContext(partId, context, options);
@@ -130,6 +131,7 @@ export class CreateConsumablePrompt extends HandlebarsApplicationMixin(Applicati
    * @internal
    * @param {ReturnType<typeof this._prepareContext>} context
    * @param {object} options
+   * @returns {object}
    */
   async _prepareMainContext(context, options) {
     const itemData = this.#itemData;
@@ -185,8 +187,9 @@ export class CreateConsumablePrompt extends HandlebarsApplicationMixin(Applicati
   /**
    * @hidden
    * @internal
-   * @param context
-   * @param options
+   * @param {ReturnType<typeof this._prepareContext>} context
+   * @param {object} options
+   * @returns {object}
    */
   _prepareFooterContext(context, options) {
     context.previewLabel = `PF1.Currency.Inline.${pf1.config.currency.standard}`;

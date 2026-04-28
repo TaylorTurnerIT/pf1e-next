@@ -79,7 +79,10 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
   /**
    * @override
    * @hidden
-   * @returns {object}
+   * @param {string} partId
+   * @param {ReturnType<typeof this._prepareContext>} context
+   * @param {object} options
+   * @returns {Promise<object>}
    */
   async _preparePartContext(partId, context, options) {
     context = await super._preparePartContext(partId, context, options);

@@ -20,6 +20,8 @@ export class JournalTextPageSheetPF1 extends foundry.applications.sheets.journal
   /**
    * @override
    * @hidden
+   * @param {ReturnType<typeof this._prepareContext>} context
+   * @param {object} options
    */
   async _prepareContentContext(context, options) {
     await super._prepareContentContext(context, options);

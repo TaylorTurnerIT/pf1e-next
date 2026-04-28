@@ -53,6 +53,9 @@ if (process.argv[1] === __filename) {
 
 /**
  * Get the data path of Foundry VTT based on what is configured in {@link FOUNDRY_CONFIG}.
+ *
+ * @throws {Error}
+ * @returns {string}
  */
 function getDataPath() {
   if (FOUNDRY_CONFIG?.dataPath) {
@@ -67,6 +70,9 @@ function getDataPath() {
 
 /**
  * Get the name/id of the package based on its manifest file.
+ *
+ * @throws {Error}
+ * @returns {string}
  */
 async function getPackageName() {
   const manifest = await import(path.join("public", `${PACKAGE_TYPE}.json`), { with: { type: "json" } });

@@ -145,8 +145,12 @@ export class AbstractListSelector extends DragDrop(HandlebarsApplicationMixin(Do
   /**
    * @override
    * @hidden
+   * @param {string} partId
+   * @param {ReturnType<typeof this._prepareContext>} context
+   * @param {object} options
+   * @returns {Promise<object>}
    */
-  async _preparePartContext(partId) {
+  async _preparePartContext(partId, context, options) {
     const editable = this.isEditable;
 
     switch (partId) {

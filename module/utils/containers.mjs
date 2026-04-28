@@ -246,7 +246,7 @@ function inContainer(child, container) {
  * @param {ItemPF} item - Item to move
  * @param {ItemPF} [target] - Target container.
  * @param {object} [additionalData] - Optional extra update data
- * @returns {ReturnType<typeof foundry.documents.Item.update>} - Result of item.update()
+ * @returns {ReturnType<foundry.documents.Item["update"]>} - Result of item.update()
  */
 export async function swap(item, target, additionalData) {
   const context = { pf1: { action: "swapContainer" } };

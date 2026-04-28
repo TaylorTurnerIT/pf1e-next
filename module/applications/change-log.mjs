@@ -381,7 +381,10 @@ export class ChangeLog extends HandlebarsApplicationMixin(ApplicationV2) {
   /**
    * @override
    * @hidden
-   * @property {string} partId - The part identifier to prepare context for
+   * @param {string} partId
+   * @param {ReturnType<typeof this._prepareContext>} context
+   * @param {object} options
+   * @returns {Promise<object>}
    */
   async _preparePartContext(partId) {
     const context = {};

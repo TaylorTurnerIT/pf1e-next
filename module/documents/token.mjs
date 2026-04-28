@@ -256,8 +256,9 @@ export class TokenDocumentPF extends TokenDocument {
 
   /**
    * @internal
-   * @param a
-   * @param b
+   * @param {object} a
+   * @param {object} b
+   * @returns {boolean}
    */
   static _sortDetectionModes(a, b) {
     const _detectMode = foundry.canvas.perception.DetectionMode;

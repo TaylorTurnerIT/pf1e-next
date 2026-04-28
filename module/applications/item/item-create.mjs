@@ -177,9 +177,9 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
    *
    * @hidden
    * @internal
-   * @param {object} context - Context
-   * @param {object} _options - Render options
-   * @returns {object} - Same as context param
+   * @param {ReturnType<typeof this._prepareContext>} context
+   * @param {object} _options
+   * @returns {object}
    */
   _prepareFormContext(context, _options) {
     const { parent, pack } = this.options.createOptions;
@@ -246,9 +246,9 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
    * @override
    * @hidden
    * @param {string} partId
-   * @param {object} context
+   * @param {ReturnType<typeof this._prepareContext>} context
    * @param {object} options
-   * @returns {object}
+   * @returns {Promise<object>}
    */
   _preparePartContext(partId, context, options) {
     switch (partId) {

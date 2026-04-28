@@ -11,7 +11,10 @@ export class SkillEditor extends DocumentSheet {
     this.subSkillId = subSkillId;
   }
 
-  /** @hidden */
+  /**
+   * @hidden
+   * @type {object}
+   */
   static get defaultOptions() {
     const options = super.defaultOptions;
     return {

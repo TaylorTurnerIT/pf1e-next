@@ -167,8 +167,10 @@ export class AlignmentChangeEditor extends HandlebarsApplicationMixin(DocumentSh
   /**
    * @override
    * @hidden
-   * @param {string} partId - The key of the form part
-   * @returns {object} - The context data
+   * @param {string} partId
+   * @param {ReturnType<typeof this._prepareContext>} context
+   * @param {object} options
+   * @returns {Promise<object>}
    */
   async _preparePartContext(partId) {
     const actor = this.actor,

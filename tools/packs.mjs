@@ -37,6 +37,7 @@ import manifest from "../public/system.json" with { type: "json" };
  * path.normalize() gives platform specific slashes which can become inconsistent with other posix paths.
  *
  * @param {string} fpath - Path
+ * @returns {string}
  */
 const normalizePath = (fpath) => fpath.replaceAll("\\", "/");
 
@@ -580,6 +581,7 @@ function sanitizeActiveEffect(ae) {
  *
  * @param {string} text
  * @param {boolean} html
+ * @returns {string}
  */
 function sanitizeHTML(text, html = true) {
   return text.replaceAll(" ", html ? "&nbsp;" : " ");

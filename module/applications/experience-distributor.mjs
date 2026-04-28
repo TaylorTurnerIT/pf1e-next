@@ -70,6 +70,10 @@ export class ExperienceDistributor extends DragDrop(HandlebarsApplicationMixin(N
   /**
    * @override
    * @hidden
+   * @param {string} partId
+   * @param {ReturnType<typeof this._prepareContext>} context
+   * @param {object} options
+   * @returns {Promise<object>}
    */
   _preparePartContext(partId, context) {
     switch (partId) {

@@ -1076,6 +1076,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * @experimental
    * @param {PointerEvent} event
    * @param {HTMLElement} target
+   * @returns {boolean} - If tooltip was handled
    */
   _onActivateSimpleTooltip(event, target) {
     // Dynamic tooltips
@@ -2739,8 +2740,9 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * @this {ActorSheetPF}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
+   * @returns {Promise<void>}
    */
-  static _onItemCard(event, target) {
+  static async _onItemCard(event, target) {
     event.preventDefault();
     event.stopPropagation();
 
@@ -2785,8 +2787,9 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * @this {ActorSheetPF}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
+   * @returns {Promise<void>}
    */
-  static _onToggleCondition(event, target) {
+  static async _onToggleCondition(event, target) {
     event.preventDefault();
 
     if (event.button === 2) return this.constructor._onEditCondition.call(this, event, target);
@@ -2804,7 +2807,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       );
     }
 
-    this.actor.toggleCondition(conditionId);
+    return this.actor.toggleCondition(conditionId);
   }
 
   /**
@@ -3012,8 +3015,9 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * @this {ActorSheetPF}
    * @param {PointerEvent} event - The click event on the item
    * @param {HTMLElement} target
+   * @returns {Promise<void>}
    */
-  static _onItemSummary(event, target) {
+  static async _onItemSummary(event, target) {
     event.preventDefault();
 
     // Right-click edits the item instead
@@ -3098,6 +3102,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * @this {ActorSheetPF}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
+   * @returns {Promise<void>}
    */
   static async _onCreateSkill(event, target) {
     event.preventDefault();
@@ -3193,6 +3198,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * @this {ActorSheetPF}
    * @param {Event} event
    * @param {HTMLElement} target
+   * @returns {Promise<void>}
    */
   static _onEditSkill(event, target) {
     event.preventDefault();
@@ -3363,6 +3369,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * @this {ActorSheetPF}
    * @param {PointerEvent} event - Click event
    * @param {HTMLElement} target - Clicked element
+   * @returns {Promise<void>}
    */
   static _onQuickUseItem(event, target) {
     switch (event.button) {
@@ -3413,6 +3420,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * @this {ActorSheetPF}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
+   * @throws {Error}
+   * @returns {Promise<void>}
    */
   static async _onEquipItem(event, target) {
     event.preventDefault();
@@ -3425,7 +3434,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     const isEquipped = item.system.equipped ?? false;
     if (!isEquipped && item.system.quantity <= 0) return void console.debug("PF1 | Can't equip zero quantity item.");
 
-    item.setActive(!isEquipped);
+    return item.setActive(!isEquipped);
   }
 
   /**
@@ -3435,6 +3444,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * @this {ActorSheetPF}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
+   * @throws {Error}
+   * @returns {Promise<void>}
    */
   static async _onCarryItem(event, target) {
     event.preventDefault();
@@ -3447,7 +3458,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     const isCarried = item.system.carried;
     if (!isCarried && item.system.quantity <= 0) return void console.debug("PF1 | Can't carry zero quantity item.");
 
-    item.update({ "system.carried": !isCarried });
+    return item.update({ "system.carried": !isCarried });
   }
 
   /**
@@ -3635,8 +3646,10 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * @this {ActorSheetPF}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
+   * @throws {Error}
+   * @returns {Promise<void>}
    */
-  static _onCreateItem(event, target) {
+  static async _onCreateItem(event, target) {
     event.preventDefault();
 
     const [categoryId, sectionId] = target.dataset.create?.split(".") ?? [];
@@ -4477,13 +4490,14 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   /**
    * @hidden
    * @internal
-   * @param event
-   * @param data
+   * @param {Event} event
+   * @param {object} dropData
+   * @returns {Promise<void>}
    */
-  async _onDropCurrency(event, data) {
-    const sourceActor = await fromUuid(data.actorUuid || "");
+  async _onDropCurrency(event, dropData) {
+    const sourceActor = await fromUuid(dropData.actorUuid || "");
 
-    const { currency, amount, containerId, alt } = data;
+    const { currency, amount, containerId, alt } = dropData;
 
     return pf1.applications.CurrencyTransfer.wait(
       { actor: sourceActor, container: containerId, alt },

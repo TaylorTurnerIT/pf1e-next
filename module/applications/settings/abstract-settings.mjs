@@ -85,8 +85,10 @@ export class AbstractSettingsApplication extends HandlebarsApplicationMixin(NoAu
   /**
    * @override
    * @hidden
-   * @param {string} partId - Part ID
-   * @param {ApplicationRenderContext} context - Context
+   * @param {string} partId
+   * @param {ReturnType<typeof this._prepareContext>} context
+   * @param {object} options
+   * @returns {Promise<object>}
    */
   async _preparePartContext(partId, context) {
     switch (partId) {

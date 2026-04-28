@@ -2213,6 +2213,7 @@ export class AttackInstance {
   /**
    * @deprecated
    * @category Deprecated
+   * @returns {typeof this.shared.formData}
    */
   get formData() {
     foundry.utils.logCompatibilityWarning("ActionUse#formData is deprecated in favor of ActionUse#shared.formData", {

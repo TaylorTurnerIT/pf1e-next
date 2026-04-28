@@ -1205,6 +1205,8 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
 
   /**
    * {@inheritDoc BaseItemModel#isPhysical}
+   *
+   * @returns {booolean}
    */
   static get isPhysical() {
     return false;
@@ -1212,6 +1214,8 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
 
   /**
    * @experimental
+   *
+   * @returns {object}
    */
   get capabilities() {
     return {};
@@ -1242,6 +1246,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
    * @todo REMOVE BEFORE RELEASE
    *
    * @deprecated
+   * @returns {this}
    */
   get system() {
     console.error("INVALID SYSTEM ACCESS IN TYPEDATAMODEL");

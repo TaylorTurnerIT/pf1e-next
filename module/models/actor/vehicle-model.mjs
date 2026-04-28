@@ -1,5 +1,4 @@
 import { BaseActorModel } from "./abstract/base-actor-model.mjs";
-import { applyChanges, getHighestChanges } from "@actor/utils/apply-changes.mjs";
 
 /**
  * Vehicle actor data model
@@ -206,9 +205,7 @@ export class VehicleModel extends BaseActorModel {
     return super.migrateData(source);
   }
 
-  /**
-   * Called by  {@link ActorPF.getDefenses}
-   */
+  /** @inheritDoc */
   getDefenses() {
     return {
       h: this.attributes.hardness.total || 0,
@@ -511,7 +508,8 @@ export class VehicleModel extends BaseActorModel {
     const changes = actor.changes.filter((c) => ["vehicle", savingThrowId].includes(c.target));
 
     // Get damage bonus
-    const changeBonus = getHighestChanges(changes.filter((c) => c.operator !== "set"))
+    const changeBonus = pf1.documents.actor.changes
+      .getHighestChanges(changes.filter((c) => c.operator !== "set"))
       .filter((c) => c.value)
       .map((c) => ({
         value: c.value,

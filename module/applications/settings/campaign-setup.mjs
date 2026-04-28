@@ -64,7 +64,13 @@ export class CampaignSetup extends api.HandlebarsApplicationMixin(api.Applicatio
     },
   };
 
-  /** @override */
+  /**
+   * @override
+   * @param {string} partId
+   * @param {ReturnType<typeof this._prepareContext>} context
+   * @param {object} options
+   * @returns {Promise<object>}
+   */
   async _preparePartContext(partId, context, options) {
     context = await super._preparePartContext(partId, context, options);
 
@@ -93,6 +99,11 @@ export class CampaignSetup extends api.HandlebarsApplicationMixin(api.Applicatio
     return context;
   }
 
+  /**
+   * @internal
+   * @param {ReturnType<typeof this._prepareContext>} context
+   * @param {object} options
+   */
   async _prepareMainContext(context, options) {
     context.config = this.config;
 

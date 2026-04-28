@@ -2650,13 +2650,13 @@ export class BaseCharacterModel extends BaseActorModel {
   }
 
   /**
-   * @todo - Remove before next release
+   * @todo - REMOVE BEFORE NEXT RELEASE
    * @deprecated - This is for conversion compatibility and is not meant to work.
    * @category Deprecated
+   * @throws {Error}
    */
   get sourceInfo() {
-    console.warn("actor.system.sourceInfo is invalid, use actor.sourceInfo instead");
-    return this.parent.sourceInfo;
+    throw new Error("actor.system.sourceInfo no longer exists");
   }
 
   /** @inheritDoc */

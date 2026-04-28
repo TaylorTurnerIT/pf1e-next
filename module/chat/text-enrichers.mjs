@@ -227,6 +227,7 @@ function setIcon(el, icon) {
  * Parses duration string into distinct time and unit.
  *
  * @param {string} duration
+ * @returns {[number,string,string]}
  */
 function parseDuration(duration) {
   const re = /^(?<time>\d+)(?<unit>[a-z]+)?$/.exec(duration);
@@ -664,6 +665,7 @@ function _actionHandlerFindAction(item, actionIdent) {
 /**
  * @param {Event} event - Triggering event
  * @param {HTMLElement} target - Triggered element
+ * @returns {Promise<void>}
  */
 export function onAction(event, target) {
   // Add additional options
@@ -689,12 +691,13 @@ export function onAction(event, target) {
     return void console.warn("PF1 | @Action |", msg, actor);
   }
 
-  action.use();
+  return action.use();
 }
 
 /**
  * @param {Event} event - Triggering event
  * @param {HTMLElement} target - Triggered element
+ * @returns {Promise<void>}
  */
 export function onActionContextMenu(event, target) {
   const { action: actionIdent } = target.dataset;
@@ -718,7 +721,7 @@ export function onActionContextMenu(event, target) {
     return void console.warn("PF1 | @Action |", msg, actor);
   }
 
-  action.sheet.render({ force: true });
+  return action.sheet.render({ force: true });
 }
 
 /**
@@ -890,6 +893,7 @@ export async function onCondition(event, target) {
 /**
  * @param {Event} event - Triggering event
  * @param {HTMLElement} target - Triggered element
+ * @returns {Promise<void>}
  */
 export async function onApply(event, target) {
   const { uuid, level, vars } = target.dataset;
@@ -928,6 +932,8 @@ export async function onApply(event, target) {
     itemData.system.level = roll.total;
   }
 
+  const promises = [];
+
   // Apply
   for (const actor of actors) {
     if (targetRollData && level?.length) {
@@ -943,12 +949,16 @@ export async function onApply(event, target) {
     if (old) {
       const activationData = { system: { active: true } };
       if (roll) activationData.system.level = roll.total;
-      old.update(activationData);
+      const p = old.update(activationData);
+      promises.push(p);
     }
     // Add new
     else {
-      Item.implementation.create(itemData, { parent: actor });
+      const p = Item.implementation.create(itemData, { parent: actor });
+      promises.push(p);
     }
+
+    return Promise.all(promises);
   }
 }
 

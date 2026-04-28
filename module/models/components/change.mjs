@@ -145,6 +145,8 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    * Quasi-unique ID within actors change set to avoid conflicts
    *
    * This is not actually guaranteed to be unique, just more so than base {@link id}
+   *
+   * @returns {string}
    */
   get uniqueId() {
     const parentId = this.document?.id ?? "__virtual";
@@ -262,7 +264,10 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
   }
 
   /**
+   * Delete Change from underlying document
+   *
    * @category Document
+   * @returns {ReturnType<pf1.documents.item.ItemPF["update"]>}
    */
   async delete() {
     const item = this.document;
@@ -335,13 +340,12 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
   }
 
   /**
-   * @deprecated
+   * @deprecated - Remove with PF1 vNEXT+1
    * @hidden
    * @category Deprecated
    */
   get source() {
-    console.warn("Change#source does not exist");
-    return null;
+    throw new Error("Change#source does not exist");
   }
 
   getSourceInfoTargets(actor) {

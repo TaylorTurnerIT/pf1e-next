@@ -131,15 +131,6 @@ declare module "./actor-pf.mjs" {
     changes: foundry.utils.Collection<string, Change>;
 
     /**
-     * Source info
-     *
-     * Partial duplicate of {@link changes} and manual adjustments.
-     *
-     * @todo This structure should be removed in favor of storing the info in changes.
-     */
-    sourceInfo: Record<string, SourceInfoGroup>;
-
-    /**
      * Change flags
      */
     changeFlags: Set<ChangeFlag>;

@@ -3754,6 +3754,7 @@ export class ActorPF extends foundry.documents.Actor {
   /**
    * @internal
    * @category Internal
+   * @returns {object}
    */
   _getEquipmentEffects() {
     // ACP to attack penalty from lacking proficiency. Stacks infinitely.
@@ -4025,6 +4026,7 @@ export class ActorPF extends foundry.documents.Actor {
   /**
    * @deprecated - Use TrapModel#getPerceptionModifier() instead.
    * @category Deprecated
+   * @returns {ReturnType<pf1.models.actor.TrapModel["getPerceptionModifier"]>}
    */
   getPerceptionModifier() {
     foundry.utils.logCompatibilityWarning(
@@ -4041,6 +4043,7 @@ export class ActorPF extends foundry.documents.Actor {
    * @deprecated - Use TrapModel#rollPerception() instead.
    * @category Deprecated
    * @param options
+   * @returns {ReturnType<pf1.models.actor.TrapModel["rollPerception"]>}
    */
   async rollPerception(options = {}) {
     foundry.utils.logCompatibilityWarning(
@@ -4056,6 +4059,7 @@ export class ActorPF extends foundry.documents.Actor {
   /**
    * @deprecated - Use HauntModel#auraStrength instead.
    * @category Deprecated
+   * @returns {ReturnType<pf1.models.actor.HauntModel["auraStrength"]>}
    */
   get auraStrength() {
     foundry.utils.logCompatibilityWarning(

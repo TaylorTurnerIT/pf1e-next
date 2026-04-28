@@ -148,6 +148,7 @@ export class SpellbookManager extends HandlebarsApplicationMixin(DocumentSheetV2
    * @this {SpellbookManager}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
+   * @returns {ReturnType<pf1.documents.actor.ActorPF["update"]> | void}
    */
   static async _onCreateBook(event, target) {
     const templateData = {
@@ -266,6 +267,7 @@ export class SpellbookManager extends HandlebarsApplicationMixin(DocumentSheetV2
    * @this {SpellbookManager}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
+   * @returns {Promise<void>}
    */
   static async _onRenameBook(event, target) {
     const { bookId: originalId } = target.dataset;

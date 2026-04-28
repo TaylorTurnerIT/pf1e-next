@@ -6,6 +6,14 @@
  * @bug Can not prevent folder auto-expansion meaningfully on search finding hidden content.
  */
 export class CompendiumPF extends foundry.applications.sidebar.apps.Compendium {
+  /**
+   * @override
+   * @hidden
+   * @param {string} partId
+   * @param {ReturnType<typeof this._prepareContext>} context
+   * @param {object} options
+   * @returns {Promise<object>}
+   */
   async _preparePartContext(partId, context, options) {
     if (partId === "directory" && options.isFirstRender) {
       await this.collection.getIndex({ fields: ["flags.pf1.container"] });

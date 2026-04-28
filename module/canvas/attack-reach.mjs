@@ -696,6 +696,7 @@ let _activeHighlight;
  * @param {pf1.models.components.Action} action - The action to calculate the reach for
  * @param {object} [options] - Additional options
  * @throws {Error} - In case the parameters are invalid
+ * @returns {Promise<void>}
  */
 export async function render(token, action, options = {}) {
   if (token instanceof TokenDocument) {
@@ -810,6 +811,7 @@ export function addMessageListeners(html) {
  * Handle display of reach when a chat card's reach element is hovered
  *
  * @param {PointerEvent} event - A `mouseEnter` event
+ * @returns {void}
  */
 const _onPointerEnter = (event) => {
   if (pf1.settings.performance.reachLimit < 10) return;

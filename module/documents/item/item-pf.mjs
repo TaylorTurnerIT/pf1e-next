@@ -577,6 +577,7 @@ export class ItemPF extends foundry.documents.Item {
      * @param {pf1.documents.item.ItemPF} item - The item from where to collect supplements.
      * @param {string} [classLink] - Class to link the supplements to.
      * @param {number} [_depth=0] - Recursion depth.
+     * @returns {Promise<void>}
      */
     const collect = async (item, classLink, _depth = 0) => {
       classLink ??= item.system.class;
@@ -2461,6 +2462,7 @@ export class ItemPF extends foundry.documents.Item {
    * @deprecated
    * @category Deprecated
    * @param options
+   * @returns {ReturnType<typeof this.getEffectData>}
    */
   async getRawEffectData(options) {
     foundry.utils.logCompatibilityWarning(
@@ -2554,6 +2556,7 @@ export class ItemPF extends foundry.documents.Item {
   /**
    * @deprecated
    * @category Deprecated
+   * @returns
    */
   static get hasActions() {
     foundry.utils.logCompatibilityWarning("ItemPF.hasActions is deprecated with no replacement", {
@@ -2561,7 +2564,7 @@ export class ItemPF extends foundry.documents.Item {
       until: "PF1 vNEXT+1",
     });
 
-    return this.system.hasChanges;
+    throw new Error("Can not statically determine if this model has actions.");
   }
 
   /**
@@ -2569,6 +2572,7 @@ export class ItemPF extends foundry.documents.Item {
    *
    * @deprecated
    * @category Deprecated
+   * @returns {boolean}
    */
   get hasActions() {
     foundry.utils.logCompatibilityWarning("ItemPF.hasActions is deprecated with no replacement", {
@@ -2576,7 +2580,7 @@ export class ItemPF extends foundry.documents.Item {
       until: "PF1 vNEXT+1",
     });
 
-    return this.constructor.hasActions;
+    return this.actions.size > 0;
   }
 
   /**
@@ -2704,6 +2708,7 @@ export class ItemPF extends foundry.documents.Item {
   /**
    * @deprecated
    * @category Deprecated
+   * @returns {string}
    */
   get fullDescription() {
     foundry.utils.logCompatibilityWarning("ItemPF#fullDescription is deprecated with no replacement", {
@@ -2717,6 +2722,7 @@ export class ItemPF extends foundry.documents.Item {
   /**
    * @deprecated Use {@link pf1.models.item.SpellModel#effectiveLevel} instead.
    * @category Deprecated
+   * @returns {ReturnType<pf1.models.item.SpellModel["effectiveLevel"]>}
    */
   get spellLevel() {
     foundry.utils.logCompatibilityWarning(
@@ -2732,6 +2738,7 @@ export class ItemPF extends foundry.documents.Item {
   /**
    * @deprecated Use {@link pf1.models.item.SpellModel#casterLevel} instead.
    * @category Deprecated
+   * @returns {ReturnType<pf1.models.item.SpellModel["casterLevel"]>}
    */
   get casterLevel() {
     foundry.utils.logCompatibilityWarning("ItemSpellPF#casterLevel is deprecated in favor of SpellModel#casterLevel", {
@@ -2761,6 +2768,7 @@ export class ItemPF extends foundry.documents.Item {
    * @deprecated Use {@link pf1.models.item.SpellModel#getUses} instead.
    * @category Deprecated
    * @param {...any} args
+   * @returns {ReturnType<pf1.models.item.SpellModel["getUses"]>}
    */
   getSpellUses(...args) {
     foundry.utils.logCompatibilityWarning("ItemSpellPF#getSpellUses() is deprecated in favor of SpellModel#getUses()", {
@@ -2773,6 +2781,7 @@ export class ItemPF extends foundry.documents.Item {
   /**
    * @deprecated Use {@link pf1.models.item.SpellModel#usesSpellPoints} instead.
    * @category Deprecated
+   * @returns {ReturnType<pf1.models.item.SpellModel["usesSpellPoints"]>}
    */
   usesSpellPoints() {
     foundry.utils.logCompatibilityWarning(
@@ -2837,7 +2846,8 @@ export class ItemPF extends foundry.documents.Item {
    *
    * @deprecated Use {@link pf1.models.item.SpellModel.getConsumablePrice} instead.
    * @category Deprecated
-   * @param {...any} args
+   * @param {...typeof pf1.models.item.SpellModel.getConsumablePrice} args
+   * @returns {ReturnType<pf1.models.item.SpellModel.getConsumablePrice>}
    */
   static getConsumablePrice(...args) {
     foundry.utils.logCompatibilityWarning(
@@ -2847,7 +2857,7 @@ export class ItemPF extends foundry.documents.Item {
         until: "PF1 vNEXT+1",
       }
     );
-    return CONFIG.Item.dataModels.spell.getConsumablePrice(...args);
+    return pf1.models.item.SpellModel.getConsumablePrice(...args);
   }
 
   /**
@@ -2855,7 +2865,8 @@ export class ItemPF extends foundry.documents.Item {
    *
    * @deprecated Use {@link pf1.models.item.SpellModel.toConsumable} instead.
    * @category Deprecated
-   * @param {...any} args
+   * @param {...typeof pf1.models.item.SpellModel.toConsumable} args
+   * @returns {ReturnType<pf1.models.item.SpellModel.toConsumable>}
    */
   static async toConsumable(...args) {
     foundry.utils.logCompatibilityWarning(
@@ -2865,7 +2876,7 @@ export class ItemPF extends foundry.documents.Item {
         until: "PF1 vNEXT+1",
       }
     );
-    return CONFIG.Item.dataModels.spell.toConsumable(...args);
+    return pf1.models.item.SpellModel.toConsumable(...args);
   }
 
   /**
@@ -2873,7 +2884,8 @@ export class ItemPF extends foundry.documents.Item {
    *
    * @deprecated Use {@link pf1.models.item.SpellModel.toConsumablePrompt} instead.
    * @category Deprecated
-   * @param {...any} args
+   * @param {...typeof pf1.models.item.SpellModel.toConsumablePrompt} args
+   * @returns {ReturnType<pf1.models.item.SpellModel.toConsumablePrompt>}
    */
   static async toConsumablePrompt(...args) {
     foundry.utils.logCompatibilityWarning(
@@ -2883,7 +2895,7 @@ export class ItemPF extends foundry.documents.Item {
         until: "PF1 vNEXT+1",
       }
     );
-    return CONFIG.Item.dataModels.spell.toConsumablePrompt(...args);
+    return pf1.models.item.SpellModel.toConsumablePrompt(...args);
   }
 
   /**
@@ -2987,6 +2999,7 @@ export class ItemPF extends foundry.documents.Item {
   /**
    * @deprecated
    * @category Deprecated
+   * @returns {ReturnType<pf1.models.item.abstract.PhysicalItemModel["getWeightMultiplier"]>}
    */
   getWeightMultiplier() {
     return this.system.getWeightMultiplier();
@@ -2995,6 +3008,7 @@ export class ItemPF extends foundry.documents.Item {
   /**
    * @deprecated
    * @category Deprecated
+   * @returns {ReturnType<pf1.models.item.abstract.PhysicalItemModel["getCostMultiplier"]>}
    */
   getCostMultiplier() {
     return this.system.getCostMultiplier();
@@ -3005,7 +3019,7 @@ export class ItemPF extends foundry.documents.Item {
    * @category Deprecated
    * @param {object} [options] - Additional options affecting how the value is returned
    * @param {boolean} [options.inLowestDenomination=false] - Whether to return the value in copper, or in gold (default)
-   * @returns {number} The total amount of currency this item contains, in gold pieces
+   * @returns {ReturnType<pf1.models.item.ContainerModel["getTotalCurrency"]>} - The total amount of currency this item contains, in gold pieces
    */
   getTotalCurrency({ inLowestDenomination = false } = {}) {
     foundry.utils.logCompatibilityWarning(
@@ -3044,6 +3058,7 @@ export class ItemPF extends foundry.documents.Item {
   /**
    * @deprecated Use {@link pf1.models.item.ContainerModel.getCoinWeight()} instead.
    * @category Deprecated
+   * @returns {ReturnType<pf1.models.item.ContainerModel["getCoinWeight"]>}
    */
   _calculateCoinWeight() {
     foundry.utils.logCompatibilityWarning(
@@ -3196,7 +3211,8 @@ export class ItemPF extends foundry.documents.Item {
   /**
    * @deprecated
    * @category Deprecated
-   * @param actionId
+   * @param {string} actionId
+   * @returns {ReturnType<pf1.models.components.Action["allDamageSources"]>}
    */
   getAllDamageSources(actionId) {
     return this.actions.get(actionId)?.allDamageSources;

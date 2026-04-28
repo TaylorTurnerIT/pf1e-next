@@ -176,6 +176,7 @@ export class Conditional extends ReplaceableSourceMixin(CompactingMixin(Prepared
    * @category Document
    * @param {object} updateData
    * @param {object} options
+   * @returns {ReturnType<pf1.models.components.Action["update"]>}
    */
   async update(updateData, options = {}) {
     if (options.dryRun) return this.updateSource(updateData, { dryRun: true });
@@ -200,6 +201,7 @@ export class Conditional extends ReplaceableSourceMixin(CompactingMixin(Prepared
    * Delete conditional
    *
    * @category Document
+   * @returns {ReturnType<pf1.models.components.Action["update"]>}
    */
   async delete() {
     const conditionals = this.parent.conditionals.map((c) => c.toObject());

@@ -193,6 +193,10 @@ export class EntrySelector extends AbstractListSelector {
   /**
    * @override
    * @hidden
+   * @param {string} partId
+   * @param {ReturnType<typeof this._prepareContext>} context
+   * @param {object} options
+   * @returns {Promise<object>}
    */
   async _preparePartContext(partId, context, options) {
     let rv = await super._preparePartContext(partId, context, options);

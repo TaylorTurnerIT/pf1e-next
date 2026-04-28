@@ -118,6 +118,7 @@ export class Actions {
   /**
    * @param {PointerEvent} event
    * @param {HTMLElement} target
+   * @returns {Promise<void>}
    */
   static async onRollSave(event, target) {
     const cm = Actions._getMessage(target);
@@ -189,6 +190,7 @@ export class Actions {
    *
    * @param {PointerEvent} event
    * @param {HTMLElement} target
+   * @returns {Promise<void>}
    */
   static async onApplyDamage(event, target) {
     const cm = Actions._getMessage(target);
@@ -284,6 +286,7 @@ export class Actions {
    *
    * @param {PointerEvent} event
    * @param {HTMLElement} target
+   * @returns {Promise<void>}
    */
   static async onRollCasterLevel(event, target) {
     const cm = Actions._getMessage(target);
@@ -299,6 +302,7 @@ export class Actions {
    *
    * @param {PointerEvent} event
    * @param {HTMLElement} target
+   * @returns {Promise<void>}
    */
   static onRecoverAmmo(event, target) {
     const cm = Actions._getMessage(target);
@@ -350,7 +354,7 @@ export class Actions {
     // Update chat card
     promises.push(cm.setFlag("pf1", "ammoRecovery", { [attackIndex]: { [ammoId]: { recovered } } }));
 
-    Promise.all(promises).then((_) => {
+    return Promise.all(promises).then((_) => {
       ui.notifications.info("PF1.AmmoUsage.Recover.Result", { format: { count: recovered } });
     });
   }

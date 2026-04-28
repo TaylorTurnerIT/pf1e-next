@@ -164,6 +164,10 @@ export class SourcesConfig extends AbstractSettingsApplication {
   /**
    * @override
    * @hidden
+   * @param {string} partId
+   * @param {ReturnType<typeof this._prepareContext>} context
+   * @param {object} options
+   * @returns {Promise<object>}
    */
   async _preparePartContext(partId, context) {
     context = await super._preparePartContext(partId, context);

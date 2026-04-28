@@ -89,6 +89,7 @@ export async function mkdir(path) {
  * @param {string} path
  * @param {object} [options]
  * @param {boolean} [options.recursive]
+ * @returns {string[]}
  */
 export async function readdir(path, { recursive = false } = {}) {
   try {

@@ -193,6 +193,10 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
   /**
    * @override
    * @hidden
+   * @param {string} partId
+   * @param {ReturnType<typeof this._prepareContext>} context
+   * @param {object} options
+   * @returns {Promise<object>}
    */
   _preparePartContext(partId, context, options) {
     switch (partId) {

@@ -524,6 +524,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
    * @internal
    * @param {object} [rollData] Roll data instance
    * @param {Spellbook} cache Pre-calculated data for re-use from _generateSpellbookCache
+   * @returns {void}
    */
   finalizeData(rollData, cache) {
     // Do not process spellbooks that are not in use

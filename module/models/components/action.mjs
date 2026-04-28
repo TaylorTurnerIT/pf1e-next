@@ -34,7 +34,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
 
   /**
    * @category Document
-   * @type {string}
+   * @type {typeof Action.documentName}
    */
   get documentName() {
     return this.constructor.documentName;
@@ -42,6 +42,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
 
   /**
    * @category Document
+   * @returns {typeof this.metadata.name}
    */
   static get documentName() {
     return this.metadata.name;
@@ -1439,6 +1440,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    *
    * @param {object} changes - Update data
    * @param {object} context - Update context
+   * @returns {ReturnType<pf1.documents.item.ItemPF["update"]>}
    */
   async update(changes, context = {}) {
     changes = foundry.utils.expandObject(changes);
@@ -1712,6 +1714,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    * Get all appropriate context changes for attack rolls.
    *
    * @see {@link ItemPF.getContextChanges}
+   * @returns {ReturnType<pf1.documents.item.ItemPF["getContextChanges"]>}
    */
   get attackSources() {
     const contexts = ["~attackCore"];

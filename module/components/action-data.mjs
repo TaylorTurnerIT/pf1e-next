@@ -81,6 +81,7 @@ export class ActionData {
   /**
    * @deprecated
    * @category Deprecated
+   * @returns {typeof this.messageData}
    */
   get chatData() {
     foundry.utils.logCompatibilityWarning("ActionData#chatData is deprecated in favor of ActionData#messageData", {
