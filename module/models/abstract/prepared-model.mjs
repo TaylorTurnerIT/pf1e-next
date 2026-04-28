@@ -3,6 +3,10 @@
  *
  * Calls {@link prepareData()} on initialization and on {@link reset()}
  *
+ * @remarks
+ * - This fails in several scenarios due to how JS class initialization works.
+ * - It is preferable to have custom handling than inheriting this, especially if #private fields are in play.
+ *
  * @hideconstructor
  */
 export class PreparedModel extends foundry.abstract.DataModel {
@@ -20,6 +24,7 @@ export class PreparedModel extends foundry.abstract.DataModel {
   /**
    * Safely prepare data
    *
+   * @hidden
    * @internal
    * @category Document
    */

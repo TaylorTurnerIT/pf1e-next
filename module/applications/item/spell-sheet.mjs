@@ -42,7 +42,7 @@ export class SpellSheetPF extends ActionItemSheetPF {
 
     context.isSpontaneousLike = spellbook?.spontaneous || spellbook?.spellPoints?.useSystem || false;
     context.isPreparedSpell = !context.isSpontaneousLike;
-    context.usesSpellpoints = spellbook?.spellPoints?.useSystem ?? false;
+    context.usesSpellpoints = spellbook?.spellPoints.useSystem ?? false;
     context.standardSlots = !context.usesSpellpoints;
     if (!actor) {
       // Pretend this uses everything when not on an actor
@@ -54,7 +54,6 @@ export class SpellSheetPF extends ActionItemSheetPF {
     context.spellbooks = actor?.system.spells ?? {};
     context.spellbookChoices = Object.fromEntries(
       Object.entries(context.spellbooks)
-        .filter(([_, { inUse }]) => inUse)
         .map(([key, { label }]) => [key, label])
         .sort(([_0, n0], [_1, n1]) => collator.compare(n0, n1))
     );

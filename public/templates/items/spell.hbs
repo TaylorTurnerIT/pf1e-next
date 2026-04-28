@@ -335,7 +335,7 @@
       {{else}}
       <div class="form-group stacked">
         <label class="checkbox">
-          <input type="checkbox" data-dtype="Number" value="1" name="system.preparation.value" {{checked system.preparation.value}}> {{localize "PF1.SpellPrepPrepared"}}
+          <input type="checkbox" name="system.preparation.value" {{checked system.preparation.value}}> {{localize "PF1.SpellPrepPrepared"}}
         </label>
       </div>
       {{/if}}
@@ -346,7 +346,7 @@
       <div class="form-group charge-cost" data-tooltip="PF1.ChargeCostActionFormulaHint">
         <label>{{localize "PF1.CastsPerDayUsedFormula"}}</label>
         <div class="form-fields">
-          <input type="text" class="formula roll" name="system.uses.cost" value="{{system.uses.cost}}" placeholder="{{defaultChargeFormula}}" {{disabled unlimitedCantrips}}>
+          <input type="text" class="formula roll" name="system.uses.cost" value="{{system.uses.cost}}" placeholder="{{defaultChargeFormula}}">
         </div>
       </div>
       {{/if}}

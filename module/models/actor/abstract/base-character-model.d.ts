@@ -27,6 +27,9 @@ declare module "./base-character-model.mjs" {
 
     abilities: Record<AbilityId, AbilityData>;
     attributes: {
+      hd: {
+        total: number;
+      };
       hpAbility: string;
       cmbAbility: string;
       naturalAC: number;
@@ -236,6 +239,6 @@ declare module "./base-character-model.mjs" {
       noManeuvers: boolean;
     };
 
-    parent: ActorPF;
+    parent: pf1.documents.actor.ActorPF<BaseCharacterModel>;
   }
 }

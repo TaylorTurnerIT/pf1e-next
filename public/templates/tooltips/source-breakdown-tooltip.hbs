@@ -2,6 +2,10 @@
 <h3>{{{header}}}</h3>
 {{/if}}
 
+{{#if hint}}
+<p class="hint">{{hint}}</p>
+{{/if}}
+
 {{#each details}}
   <span class="detail">{{key}}</span>
   <span class="value{{#if left}} left{{/if}}">{{value}}</span>

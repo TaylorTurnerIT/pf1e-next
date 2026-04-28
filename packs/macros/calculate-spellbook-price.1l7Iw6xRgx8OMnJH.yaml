@@ -138,7 +138,6 @@ command: >-
 
   if (actor) {
     for (let [bookId, book] of Object.entries(actor.system.attributes.spells.spellbooks)) {
-      if (book.inUse !== true) continue;
       spellbooks[bookId] = book.label;
     }
   }

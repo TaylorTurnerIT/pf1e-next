@@ -982,7 +982,8 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
    * @returns {string} - Charge formula
    */
   getDefaultChargeFormula() {
-    return this.uses.cost || "1";
+    if (this.uses.cost?.length) return this.uses.cost;
+    return "1";
   }
 
   /**

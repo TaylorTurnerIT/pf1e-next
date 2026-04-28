@@ -251,6 +251,11 @@ export class SpellModel extends ActionItemModel {
       } else if (prep.value !== undefined) {
         prep.max = left;
       }
+    } else {
+      // Reset max to zero also when marking spell not known/prepared for spontaneous
+      if (left < max && this.spellbook?.spontaneous) {
+        prep.max = 0;
+      }
     }
   }
 
@@ -369,14 +374,12 @@ export class SpellModel extends ActionItemModel {
     this.domain ??= false;
 
     this.preparation ??= {};
+    this.preparation.value ??= 0;
+    this.preparation.max ??= 0;
 
     this.school ??= "misc";
     this.subschool ??= new Set();
     this.descriptors ??= new Set();
-
-    this.preparation ??= {};
-    this.preparation.value ??= 0;
-    this.preparation.max ??= 0;
 
     this.learnedAt ??= {};
 
@@ -419,7 +422,7 @@ export class SpellModel extends ActionItemModel {
 
       // Soft set cantrips to zero default cost if parent spellbook has unlimited cantrips
       if (this.level === 0 && book.unlimitedCantrips) {
-        this.uses.cost = 0;
+        this.uses.cost = "0";
         if (this.preparation.max > 1) this.preparation.max = 1;
         if (this.preparation.value > 1) this.preparation.value = 1;
       }

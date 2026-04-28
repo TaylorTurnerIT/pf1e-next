@@ -48,6 +48,7 @@ export class RollPF extends Roll {
    * @returns {pf1.dice.RollPF} - Evaluated roll
    */
   static safeRollSync(formula, rollData = {}, context, { suppressError = false } = {}, evalOpts = {}) {
+    /** @type {RollPF} */
     let roll;
     try {
       roll = new this(formula, rollData).evaluateSync({ ...evalOpts });
@@ -87,7 +88,6 @@ export class RollPF extends Roll {
    * @returns {Promise<string>} The rendered HTML tooltip as a string
    */
   async getTooltip() {
-    // eslint-disable-next-line unicorn/no-array-callback-reference
     const parts = this.dice.filter((d) => d.results.some((r) => r.active)).map(this.constructor.getTermTooltipData);
     const numericParts = [];
 

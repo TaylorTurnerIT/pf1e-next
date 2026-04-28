@@ -192,7 +192,7 @@ export class ActionItemModel extends BaseItemModel {
 
   /**
    * @deprecated
-   * @category Deprecated
+   * @category Deprecated - use ActionItemModel#notes instead
    * @returns {Array<NoteEntry>}
    */
   get effectNotes() {

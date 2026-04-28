@@ -344,7 +344,6 @@ export class ActorPF extends foundry.documents.Actor {
     for (const item of this.items) {
       item._prepareDependentData();
     }
-
     this.system._preparePostEmbedded?.();
 
     this._prepareChangeFlags();
@@ -4124,9 +4123,7 @@ export class ActorPF extends foundry.documents.Actor {
     const spellTargets = [];
     // Add caster level and concentration to targets
     for (const [bookId, bookData] of Object.entries(this._source.system.spells ?? {})) {
-      if (bookData.inUse) {
-        spellTargets.push(`cl.book.${bookId}`, `concn.${bookId}`, `asf.${bookId}`);
-      }
+      spellTargets.push(`cl.book.${bookId}`, `concn.${bookId}`, `asf.${bookId}`);
     }
     return spellTargets;
   }
@@ -4222,7 +4219,7 @@ export class ActorPF extends foundry.documents.Actor {
 
     let [bookId, book] = oldBook ?? [];
 
-    if (book?.inUse) {
+    if (book) {
       // Reuse old book
       return void ui.notifications.warn("PF1.Error.SpellbookExists", { format: { boook: bookId } });
     }
@@ -4255,7 +4252,6 @@ export class ActorPF extends foundry.documents.Actor {
 
     const updateData = {
       [`system.spells.==${bookId}`]: {
-        inUse: true,
         kind: casting.spells,
         class: casting.class,
         mode: casting.type,
@@ -4360,8 +4356,6 @@ export class ActorPF extends foundry.documents.Actor {
 
     // Update spellbooks
     for (const [bookId, spellbook] of Object.entries(this.system.spells)) {
-      if (!spellbook.inUse) continue;
-
       // Restore spellbooks using spell points
       if (spellbook.spellPoints.useSystem) {
         // Try to roll restoreFormula, fall back to restoring max spell points

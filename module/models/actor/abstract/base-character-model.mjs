@@ -1,8 +1,6 @@
 import { BaseActorModel } from "./base-actor-model.mjs";
 import { SpellbookModel } from "../components/spellbook-model.mjs";
 import { SkillModel } from "../components/skill-model.mjs";
-import { Spellbook } from "@actor/utils/spellbook.mjs";
-import { getHighestChanges } from "@actor/utils/apply-changes.mjs";
 import { RollPF } from "@dice/roll.mjs";
 
 /**
@@ -1015,6 +1013,7 @@ export class BaseCharacterModel extends BaseActorModel {
       abl.damage ??= 0;
       abl.drain ??= 0;
       abl.userPenalty ??= 0;
+      abl.penalty ??= 0;
     }
 
     for (const ability of Object.values(this.abilities)) {
@@ -1154,14 +1153,62 @@ export class BaseCharacterModel extends BaseActorModel {
     }
   }
 
-  /**
-   * Called by actor after items are prepared but before changes are applied
-   *
-   * @experimental
-   */
+  /** @inheritDoc */
   _preparePostEmbedded() {
     const carriedWeight = Math.max(0, this.parent.getCarriedWeight());
     this.attributes.encumbrance.carriedWeight = pf1.utils.limitPrecision(carriedWeight, 1);
+
+    this._setSkillFlags();
+
+    // Update total level and mythic tier
+    const classes = this.parent.itemTypes.class;
+
+    let hd = 0,
+      mythic = 0,
+      level = 0;
+    for (const cls of classes) {
+      hd += cls.system.hitDice || 0;
+      if (!pf1.config.xpUnboundClasses.has(cls.subType)) {
+        level += cls.system.level || 0;
+      }
+      mythic += cls.system.mythicTier || 0;
+    }
+
+    this.attributes.hd.total = hd;
+    this.details.level.value = level;
+    this.details.mythicTier = mythic;
+
+    // Refresh ability scores
+    for (const ability of Object.values(this.abilities)) {
+      const value = ability.value;
+      if (value === null) {
+        ability.total = null;
+        ability.base = null;
+        ability.undrained = null;
+      } else {
+        // ability.undrained = value;
+        // ability.total = value;
+        ability.penalty -= ability.userPenalty;
+        // ability.base = ability.total;
+
+        // Refresh modifier
+        const penalty = ability.penalty || 0;
+        const damage = ability.damage || 0;
+        ability.mod = pf1.utils.getAbilityModifier(ability.total, { penalty, damage });
+      }
+    }
+
+    // Reset BAB
+    let babTotal = 0;
+    for (const cls of classes) {
+      babTotal += cls.system.babBase;
+    }
+
+    this.attributes.bab.total = Math.floor(babTotal);
+
+    for (const book of Object.values(this.spells)) {
+      book._prepareDependentData();
+    }
   }
 
   /** @override */
@@ -1295,51 +1342,11 @@ export class BaseCharacterModel extends BaseActorModel {
     const books = this.spells;
     if (!books) return;
 
-    // TODO: Remove the need for this cache, or simplify it so handling can be purely in the spellbook model
-    const cache = this._generateSpellbookCache();
-
     // Set spellbook info
     for (const book of Object.values(books)) {
       rollData = { ...rollData }; // Shallow top-level copy to remove need for clean-up.
-      book.finalizeData(rollData, cache);
+      book.finalizeData(rollData);
     }
-  }
-
-  /**
-   * Collect some basic spellbook info so it doesn't need to be gathered again for each spellbook.
-   *
-   * @deprecated
-   * @internal
-   * @category Deprecated
-   * @returns {{spells:pf1.documents.item.ItemPF<pf1.models.item.SpellModel>[], books:Record<string,Spellbook>}} Spellbook cache
-   */
-  _generateSpellbookCache() {
-    const bookKeys = new Set(Object.keys(this.spells));
-
-    const allSpells = this.parent.itemTypes.spell;
-
-    const cache = {
-      spells: allSpells,
-      /** @type {Record<string,Spellbook>} */
-      books: {},
-    };
-
-    // Prepare spellbooks
-    for (const bookKey of bookKeys) {
-      cache.books[bookKey] ??= new Spellbook(bookKey, this.parent);
-    }
-
-    // Spread out spells to books
-    for (const spell of allSpells) {
-      const bookKey = spell.system._source.spellbook;
-      if (!bookKeys.has(bookKey)) {
-        console.error("Spell has invalid spellbook", spell);
-        continue;
-      }
-      cache.books[bookKey].addSpell(spell);
-    }
-
-    return cache;
   }
 
   /**
@@ -2581,59 +2588,6 @@ export class BaseCharacterModel extends BaseActorModel {
     this.attributes.cmb.total = cmb;
   }
 
-  /** @inheritDoc */
-  _prepareDependentData() {
-    this._setSkillFlags();
-
-    // Update total level and mythic tier
-    const classes = this.parent.itemTypes.class;
-
-    let hd = 0,
-      mythic = 0,
-      level = 0;
-    for (const cls of classes) {
-      hd += cls.system.hitDice || 0;
-      if (!pf1.config.xpUnboundClasses.has(cls.subType)) {
-        level += cls.system.level || 0;
-      }
-      mythic += cls.system.mythicTier || 0;
-    }
-
-    this.attributes.hd.total = hd;
-    this.details.level.value = level;
-    this.details.mythicTier = mythic;
-
-    // Refresh ability scores
-    for (const ability of Object.values(this.abilities)) {
-      const value = ability.value;
-      if (value === null) {
-        ability.total = null;
-        ability.base = null;
-        ability.undrained = null;
-      } else {
-        ability.undrained = value;
-        ability.total = value;
-        ability.penalty = (ability.penalty || 0) - Math.abs(ability.userPenalty || 0);
-        ability.base = ability.total;
-      }
-    }
-
-    // Refresh ability modifiers
-    for (const abl of Object.values(this.abilities)) {
-      const penalty = abl.penalty || 0;
-      const damage = abl.damage || 0;
-      abl.mod = pf1.utils.getAbilityModifier(abl.total, { penalty, damage });
-    }
-
-    // Reset BAB
-    let babTotal = 0;
-    for (const cls of classes) {
-      babTotal += cls.system.babBase;
-    }
-
-    this.attributes.bab.total = Math.floor(babTotal);
-  }
-
   /**
    * Called at end of {@link ActorPF.prepareDerivedData()}
    */
@@ -2744,7 +2698,8 @@ export class BaseCharacterModel extends BaseActorModel {
     const changes = actor.changes.filter((c) => ["allSavingThrows", saveId].includes(c.target));
 
     // Get damage bonus
-    const changeBonus = getHighestChanges(changes.filter((c) => c.operator !== "set"))
+    const changeBonus = pf1.documents.actor.changes
+      .getHighestChanges(changes.filter((c) => c.operator !== "set"))
       .filter((c) => c.value)
       .map((c) => ({
         value: c.value,
@@ -3278,8 +3233,6 @@ export class BaseCharacterModel extends BaseActorModel {
 
     // Add spellbook info
     for (const book of Object.values(result.spells)) {
-      if (book.inUse !== true) continue;
-
       book.abilityMod = result.abilities[book.ability]?.mod ?? 0;
       // Add alias
       if (book.class && book.class !== "_hd") result.spells[book.class] ??= book;

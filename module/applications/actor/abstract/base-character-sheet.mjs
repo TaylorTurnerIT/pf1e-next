@@ -104,7 +104,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
     const context = await super._prepareContext(options);
 
     context.race = this.actor.race?.toObject();
-    context.usesAnySpellbook = Object.values(this.actor.system.spells ?? {}).some((book) => book.inUse);
+    context.usesAnySpellbook = !foundry.utils.isEmpty(this.actor.system.spells);
     context.skillsLocked = this._skillsLocked;
 
     context.inCharacterGeneration = this.inCharacterGeneration;
@@ -260,6 +260,8 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
       }
     }
 
+    context.asf = context.actor.spellFailure;
+
     // Armor Class
     context.ac = foundry.utils.deepClone(context.system.attributes.ac);
     for (const [key, ac] of Object.entries(context.ac)) {
@@ -363,13 +365,13 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
    *
    * @internal
    * @param {ReturnType<typeof this._prepareContext>} context - The Actor data being prepared
-   * @param {Array} spells - The spell data being prepared
-   * @param {string} bookKey - The key of the spellbook being prepared
+   * @param {Array<pf1.documents.item.ItemPF<pf1.models.item.SpellModel>>} spells - The spell data being prepared
+   * @param {string} bookId - The key of the spellbook being prepared
    * @returns {Array<object> | void} - Level data
    */
-  _prepareSpellbookLevels(context, spells, bookKey) {
+  _prepareSpellbookLevels(context, spells, bookId) {
     /** @type {pf1.models.actor.components.SpellbookModel} */
-    const book = this.actor.system.spells?.[bookKey];
+    const book = this.actor.system.spells?.[bookId];
     if (!book) return;
 
     const min = book.hasCantrips ? 0 : 1;
@@ -391,7 +393,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
       const levelData = book.levels[level];
       if (!levelData) continue; // Not valid spell level for this character
 
-      const valid = levelData.valid && !Number.isNaN(levelData.max);
+      const { valid } = levelData;
 
       levels[level] = {
         ...pf1.config.sheetSections.spells.spell,
@@ -405,21 +407,21 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
         label: pf1.config.spellLevels[level],
         items: [],
         uses: levelData.value || 0,
+        casts: levelData.casts,
         slots: levelData.slots,
-        hasIssues: valid && levelData.hasIssues,
-        lowAbilityScore: levelData.lowAbilityScore,
-        lowLevel: levelData.lowLevel,
         known: levelData.known,
         preparation: levelData.preparation,
-        invalidSlots: levelData.invalidSlots,
-        mismatchSlots: levelData.mismatchSlots,
-        invalidKnown: levelData.invalidKnown,
-        mismatchKnown: levelData.mismatchKnown,
         domain: levelData.domain,
-        data: levelData,
         isSchool: book.isSchool,
-        unlimitedCasts: level === 0 && book.unlimitedCantrips,
+        unlimitedCasts: levelData.max === Infinity,
+        problems: null,
       };
+
+      // Check for problems if valid spell level
+      if (valid) {
+        const issues = book._getIssues(level);
+        if (issues.any) levels[level].issues = issues;
+      }
     }
 
     // Add arbitrary level for collecting invalid spells
@@ -458,14 +460,14 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
   _prepareItemSections(context) {
     super._prepareItemSections(context);
 
+    /** @type {ReturnType<typeof this.constructor._prepareItem>[]} */
     const spells = context.items.filter((i) => i.type === "spell");
 
     // Add to combat tab where appropriate
     const cSpells = context.attacks.find((c) => c.id === "spell");
     if (cSpells) cSpells.items = spells.filter((i) => i.document.system.showInCombat);
 
-    // Organize Spellbook
-    let hasSpellbooks = false;
+    // Organize spellbooks
     const spellbookSections = {};
     const spellbooksIds = Object.keys(this.actor.system._source.spells ?? {});
     /** @type {Record<string, pf1.models.actor.components.SpellbookModel>} */
@@ -476,35 +478,27 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
 
       const tabConfig = context.tabs.spellbooks[bookId];
 
-      // Required for spellbook selection in settings
+      const bookSpells = spells.filter((obj) => obj.system.spellbookId === bookId);
+
       spellbookSections[bookId] = {
-        ...spellbook,
+        ...spellbook, // FIXME: Have more specific data instead of everything
+        model: spellbook,
+        fields: spellbook.schema.fields,
         label: spellbook.label,
         tab: tabConfig,
-      };
-
-      // The rest are unnecessary processing if spellbook is not enabled
-      if (!spellbook.inUse) continue;
-
-      hasSpellbooks = true;
-      const book = spellbookSections[bookId];
-      const spellbookSpells = spells.filter((obj) => obj.system.spellbookId === bookId);
-
-      book.sections = this._prepareSpellbookLevels(context, spellbookSpells, bookId);
-      book.rollData = context.rollData.spells[bookId];
-      book.classId = spellbook.class;
-      book.class = context.rollData.classes[spellbook.class];
-      book.model = spellbook;
-      book.fields = spellbook.schema.fields;
-      book.paths = {
-        restrictions: `system.spells.${bookId}.restrictions`,
+        rollData: context.rollData.spells[bookId], // FIXME: What is this for?
+        classId: spellbook.class,
+        class: context.rollData.classes[spellbook.class],
+        paths: {
+          restrictions: `system.spells.${bookId}.restrictions`,
+        },
+        sections: this._prepareSpellbookLevels(context, bookSpells, bookId),
+        range: spellbook.range,
       };
     }
 
-    context.asf = context.document.spellFailure;
-
     // Class selection list, only used by spellbooks
-    if (hasSpellbooks) {
+    if (spellbooksIds.length) {
       const collator = pf1.utils.i18n.sortCollator;
       const allClasses = this.actor.itemTypes.class
         .map((cls) => [cls.system.tag, cls.name])
@@ -517,7 +511,6 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
 
     if (context.spellbooks) {
       for (const [bookId, sb] of Object.entries(context.spellbooks)) {
-        if (!sb.inUse) continue;
         if (!sb.sections) console.warn(bookId, sb);
         context.itemCategories.push({ key: `spellbook-${bookId}`, sections: sb.sections });
       }

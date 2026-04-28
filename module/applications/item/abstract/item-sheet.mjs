@@ -325,6 +325,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     context.isCharged = item.system.isCharged;
     if (context.isCharged) {
       context.defaultChargeFormula = item.system.getDefaultChargeFormula();
+      console.log(context.defaultChargeFormula);
     }
 
     context.limitedUsePeriods = { ...pf1.config.limitedUsePeriods };

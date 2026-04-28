@@ -725,6 +725,7 @@ export class ActionUse {
    */
   checkAttackRequirements() {
     let cost = this.rollData.chargeCost;
+    console.log({ cost });
 
     const isSpell = this.item.type === "spell";
 

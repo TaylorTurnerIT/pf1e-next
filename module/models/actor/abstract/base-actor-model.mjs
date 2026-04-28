@@ -27,10 +27,13 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
   }
 
   /**
-   * Called by actor after items are prepared but before changes are applied
+   * Prepare data post embedded documents have been prepared.
+   *
+   * This is before changes and before prepareDerivedData()
    *
    * @experimental
    * @abstract
+   * @category Extension API
    */
   _preparePostEmbedded() {}
 
@@ -73,16 +76,6 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
   _preparePostChanges() {
     this._rollData = null; // Reset again
   }
-
-  /**
-   * Prepare data post embedded documents have been prepared.
-   *
-   * This is before changes and before prepareDerivedData()
-   *
-   * @abstract
-   * @category Extension API
-   */
-  _prepareDependentData() {}
 
   /**
    * Prepare `actor.changeFlags` alterations.

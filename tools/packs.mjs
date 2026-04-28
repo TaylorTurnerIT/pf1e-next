@@ -493,11 +493,7 @@ function sanitizeActor(entry) {
 
   if (entry.system.spells) {
     for (const [bookId, book] of Object.entries(entry.system.spells)) {
-      // Remove unused books
-      if (book.inUse !== true) {
-        delete entry.system.spells[bookId];
-        continue;
-      }
+      // TODO: Remove spellbooks with no spells?
 
       // Remove empty spell levels data
       const levels = Object.values(book.levels ?? {});
@@ -533,15 +529,7 @@ function sanitizeActor(entry) {
     if (value === defaultValue) utils.unsetProperty(entry.system, path);
   }
 
-  // Delete unused spellbooks
-  if (entry.system.books) {
-    for (const [bookId, book] of Object.entries(entry.system.spells)) {
-      if (!book) continue;
-      if (book.inUse !== true) {
-        delete entry.system.spells[bookId];
-      }
-    }
-  }
+  // TODO: Delete spellbooks with no spells?
 
   utils.cullEmpty(entry, [["system", "skills"]]);
 }

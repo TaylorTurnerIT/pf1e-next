@@ -1,49 +1,69 @@
 export {};
 
 declare module "./spellbook-model.mjs" {
+  type SpellLevelData = {
+    castPerDayOffsetFormula: Formula;
+    preparedOffsetFormula: Formula;
+    base: number;
+  };
+
+  type SpellLevelInfo = SpellLevelData & {
+    invalid: boolean;
+    valid: boolean;
+
+    value: number;
+    base: number | null;
+    casts: { unused: number; max: number };
+    known: { unused: number; max: number };
+    preparation: { unused: number; max: number; domain: number };
+    domain: { unused: number; max: number; used: number; excess: number };
+    slots: { used: number; max: number; ability: number; remaining: number; excess: number };
+  };
+
   interface SpellbookModel {
+    constructor: typeof SpellbookModel;
+
     name: string;
     inUse: boolean;
-    castPerDayAllOffsetFormula: string;
-    preparedAllOffsetFormula: string;
-    casterType: string;
+    castPerDayAllOffsetFormula: Formula;
+    preparedAllOffsetFormula: Formula;
+    mode: keyof typeof pf1.config.caster.type;
+    casterType: keyof typeof pf1.config.caster.progression;
     kind: string;
     class: string;
     cl: {
-      formula: string;
+      formula: Formula;
       offsetFormula: string;
+      total: number;
+      class: number;
     };
-    concentrationFormula: string;
+    concentrationFormula: Formula;
     concentrationNotes: string;
     clNotes: string;
-    ability: string;
+    ability: AbilityId;
     autoSlots: boolean;
     abilityScoreBonusSlots: boolean;
     arcaneSpellFailure: boolean;
     hasCantrips: boolean;
-    mode: string;
-    baseDCFormula: string;
+    baseDCFormula: Formula;
     spellPoints: {
       useSystem: boolean;
       value: number;
-      maxFormula: string;
+      maxFormula: Formula;
       restoreFormula: string;
     };
-    levels: Record<
-      string,
-      {
-        castPerDayOffsetFormula: string;
-        preparedOffsetFormula: string;
-        base: number;
-      }
-    >;
-    spellSlotAbilityBonusFormula: string;
+    levels: Record<string, SpellLevelInfo>;
+    spellSlotAbilityBonusFormula: Formula;
     domainSlotValue: number;
     noAbilityLimit: boolean;
 
     restrictions: Set<SpellSchool | SpellSubschool | SpellDescriptor>;
 
-    parent: pf1.models.actor.BaseCharacterModel;
+    isSchool: boolean;
+    minSpellLevel: number;
+    maxSpellLevel: number;
+
+    parent: pf1.models.actor.abstract.BaseCharacterModel;
   }
 
   /**
@@ -52,16 +72,16 @@ declare module "./spellbook-model.mjs" {
   type SpellbookData = {
     name: string;
     inUse: boolean;
-    castPerDayAllOffsetFormula: string;
-    preparedAllOffsetFormula: string;
+    castPerDayAllOffsetFormula: Formula;
+    preparedAllOffsetFormula: Formula;
     casterType: string;
     kind: string;
     class: string;
     cl: {
-      formula: string;
-      offsetFormula: string;
+      formula: Formula;
+      offsetFormula: Formula;
     };
-    concentrationFormula: string;
+    concentrationFormula: Formula;
     concentrationNotes: string;
     clNotes: string;
     ability: string;
@@ -70,21 +90,14 @@ declare module "./spellbook-model.mjs" {
     arcaneSpellFailure: boolean;
     hasCantrips: boolean;
     mode: string;
-    baseDCFormula: string;
+    baseDCFormula: Formula;
     spellPoints: {
       useSystem: boolean;
       value: number;
-      maxFormula: string;
+      maxFormula: Formula;
       restoreFormula: string;
     };
-    levels: Record<
-      string,
-      {
-        castPerDayOffsetFormula: string;
-        preparedOffsetFormula: string;
-        base: number;
-      }
-    >;
+    levels: Record<string, SpellLevelData>;
     spellSlotAbilityBonusFormula: string;
     domainSlotValue: number;
     noAbilityLimit: boolean;

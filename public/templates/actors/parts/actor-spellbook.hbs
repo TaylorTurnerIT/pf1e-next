@@ -16,7 +16,7 @@
     {{#if spellbook.asf.enabled}}
     <div class="info-box asf" data-tooltip-extended="spellbook.{{bookId}}.asf">
       <h5>{{localize "PF1.ASF.Abbr"}}</h5>
-      <span class="value">{{spellbook.asf.total}}%</span>
+      <span class="value">{{spellbook.asf.total}} %</span>
     </div>
     {{/if}}
 
@@ -25,19 +25,19 @@
       {{! Close }}
       <div class="info-box range close" data-tooltip-extended="spellbook.{{bookId}}.range.close">
         <h5>{{localize "PF1.Distance.close"}}</h5>
-        <span class="value">{{spellbook.range.close}}</span>
+        <span class="value">{{spellbook.range.close}} <span class="unit">{{@root.units.distance.tactical}}</span></span>
       </div>
 
       {{! Medium }}
       <div class="info-box range medium" data-tooltip-extended="spellbook.{{bookId}}.range.medium">
         <h5>{{localize "PF1.Distance.medium"}}</h5>
-        <span class="value">{{spellbook.range.medium}}</span>
+        <span class="value">{{spellbook.range.medium}} <span class="unit">{{@root.units.distance.tactical}}</span></span>
       </div>
 
       {{! Long }}
       <div class="info-box range long" data-tooltip-extended="spellbook.{{bookId}}.range.long">
         <h5>{{localize "PF1.Distance.long"}}</h5>
-        <span class="value">{{spellbook.range.long}}</span>
+        <span class="value">{{spellbook.range.long}} <span class="unit">{{@root.units.distance.tactical}}</span></span>
       </div>
     </div>
 
@@ -201,7 +201,7 @@
           </label>
           <label class="checkbox">
             <input type="checkbox" name="system.spells.{{bookId}}.limitedCantrips"
-              {{checked spellbook.limitedCantrips}} {{disabled (not spellbook.hasCantrips)}}>
+              {{checked spellbook.limitedCantrips}} {{disabled (or (not spellbook.hasCantrips) spontaneous)}}>
               {{localize "PF1.Spellbook.LimitedCantrips"}}
           </label>
           <label class="checkbox">
@@ -360,7 +360,7 @@
         </div>
         <span class="sep"> / </span>
         {{/unless}}
-        <div class="spell-max" data-tooltip="PF1.SpellsTotalEachDay">
+        <div class="spell-max" data-tooltip-extended="spellbook.{{../bookId}}.slots.{{level}}">
           <span class="base-slots {{#if ../spellbook.autoSlots}}spell-input-readonly{{else}}text-box{{/if}}" data-dtype="Number" name="system.spells.{{../bookId}}.levels.{{level}}.base">{{slots.max}}</span>
           {{#if (gt preparation.domain 0)}}
           <span class="domain-bonus-slots">{{numberFormat preparation.domain sign=true}}</span>
@@ -416,7 +416,7 @@
           {{else}}
             {{!-- Domain Marker --}}
             <div class="domain-slots">
-              {{#if domain}}
+              {{#if system.domain}}
               <i class="fa-solid fa-hand-sparkles spell-icon domain" data-tooltip aria-label="{{localize "PF1.Domain"}}/{{localize "PF1.School"}}"></i>
               {{/if}}
             </div>
@@ -472,56 +472,8 @@
     {{/each}}
 
     {{! Spell Level Issues }}
-    {{#if hasIssues}}
-      <div class="spell-notifications">
-      {{#if lowLevel}}
-        <div class="notification-box warning">
-          <h5>{{localize "PF1.Spellbook.InsufficientLevel"}}</h5>
-        </div>
-      {{/if}}
-      {{#if lowAbilityScore}}
-        <div class="notification-box warning">
-          <h5>{{localize "PF1.Spellbook.InsufficientAbility"}}</h5>
-          <span class="value">{{lookup (lookup @root.system.abilities ../spellbook.ability) 'total'}}</span>
-          <span class="label">{{lookup @root.config.abilitiesShort ../spellbook.ability}}</span>
-        </div>
-      {{/if}}
-      {{#if spontaneous}}
-        {{#if (and invalidKnown mismatchKnown)}}
-        <div class="notification-box{{#if (gt known.excess 0)}} warning{{/if}}">
-          <h5>{{localize "PF1.Spellbook.Known"}}</h5>
-          <span class="value">{{numberFormat mismatchKnown sign=true}}</span>
-        </div>
-        {{/if}}
-
-      {{/if}}
-      {{#if prepared}}
-        {{! Slot Issues }}
-        {{#if (and invalidSlots mismatchSlots)}}
-          <div class="notification-box{{#if (lt mismatchSlots 0)}} warning{{/if}}">
-            <h5>{{localize "PF1.Spellbook.OpenSlots"}}</h5>
-            <span class="value">
-              {{numberFormat mismatchSlots sign=true}}
-            </span>
-          </div>
-        {{/if}}
-      {{/if}}
-
-      {{! Available Domain slots }}
-      {{#if (gt domain.remaining 0)}}
-        <div class="notification-box">
-          <h5>{{#unless prepared}}{{localize "PF1.Spellbook.Known"}}{{else}}{{localize "PF1.Spellbook.OpenSlots"}}{{/unless}}</h5>
-          <span class="value">{{numberFormat domain.remaining sign=true}}</span>
-          <span class="label">
-            {{#if isSchool}}
-            {{localize 'PF1.School'}}
-            {{else}}
-            {{localize 'PF1.Domain'}}
-            {{/if}}
-          </span>
-        </div>
-      {{/if}}
-      </div>
+    {{#if issues.any}}
+    {{> "systems/pf1/templates/actors/parts/actor-spellbook-issues.hbs"}}
     {{/if}}
   </ol>
   {{/unless}}

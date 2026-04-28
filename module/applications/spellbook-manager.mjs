@@ -220,7 +220,7 @@ export class SpellbookManager extends HandlebarsApplicationMixin(DocumentSheetV2
       return void ui.notifications.warn("PF1.Error.SpellbookExists", { format: { book: bookId } });
     }
 
-    const spellbookConfig = { inUse: true, hasCantrips: true, class: result.class };
+    const spellbookConfig = { hasCantrips: true, class: result.class };
     // Create spell-like spellbook
     if (result.class === "_hd") {
       spellbookConfig.autoSlots = false;

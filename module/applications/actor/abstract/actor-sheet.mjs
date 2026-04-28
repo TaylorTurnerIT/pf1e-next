@@ -219,7 +219,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
         "systems/pf1/templates/actors/parts/actor-currency.hbs",
         "systems/pf1/templates/actors/parts/actor-item-nav-filters.hbs",
         "systems/pf1/templates/actors/parts/actor-features.hbs",
-        "systems/pf1/templates/actors/parts/actor-spellbook-front.hbs",
+        "systems/pf1/templates/actors/parts/actor-spellbook-tab.hbs",
+        "systems/pf1/templates/actors/parts/actor-spellbook-issues.hbs",
         "systems/pf1/templates/actors/parts/actor-spellbook.hbs",
         "systems/pf1/templates/actors/parts/actor-skills-front.hbs",
         "systems/pf1/templates/actors/parts/actor-skills.hbs",
@@ -449,7 +450,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * @returns {object} - Data fed to the sheet
    */
   static _prepareItem(item) {
-    const { name, id, img, sort, type, subType } = item;
+    const { name, _id, img, sort, type, subType } = item;
 
     /** @type {pf1.models.item.abstract.BaseItemModel} */
     const system = item.system;
@@ -461,8 +462,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
     const result = {
       name,
-      id,
-      _id: item._id,
+      id: _id,
       img,
       type,
       subType,
@@ -1150,6 +1150,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     if (
       !(
         context.header ||
+        context.hint ||
         context.paths?.length > 0 ||
         context.sources?.length > 0 ||
         context.details?.length > 0 ||
@@ -1198,7 +1199,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       return notes.map((n) => n.text);
     };
 
-    let header, subHeader;
+    let header, subHeader, hint;
     /** @type {Array<SourceDetail>} */
     const details = [];
     /** @type {Array<SourcePath>} */
@@ -2159,6 +2160,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       }
       case "spellbook": {
         const [bookId, target, subTarget] = detail.split(".");
+        /** @type {pf1.models.actor.components.SpellbookModel} */
         const spellbook = system.spells?.[bookId];
         switch (target) {
           case "class": {
@@ -2250,6 +2252,53 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
             );
 
             break;
+          case "slots": {
+            hint = game.i18n.localize("PF1.SpellsTotalEachDay");
+
+            const levelData = spellbook.levels[subTarget];
+
+            details.push(
+              {
+                key: game.i18n.localize("PF1.Normal"),
+                value: levelData.slots.max,
+              },
+              {
+                key: spellbook.isSchool ? game.i18n.localize("PF1.School") : game.i18n.localize("PF1.Domain"),
+                value: levelData.domain.max,
+              }
+            );
+
+            const slotSources = [
+              {
+                name: game.i18n.localize("PF1.Base"),
+                value: spellbook.isSpontaneous ? levelData.casts.base : levelData.preparation.base,
+              },
+              {
+                name: game.i18n.localize("PF1.AbilityScore.Bonus"),
+                value: levelData.slots.ability,
+              },
+            ];
+
+            if (levelData.offset) {
+              slotSources.push({
+                name: game.i18n.localize("PF1.CustomBonus"),
+                value: levelData.offset,
+              });
+            }
+            if (spellbook.castPerDayAllOffset) {
+              slotSources.push({
+                name: game.i18n.localize("PF1.Spellbook.Config.CustomAllLevels"),
+                value: spellbook.castPerDayAllOffset,
+              });
+            }
+
+            sources.push({
+              untyped: true,
+              sources: slotSources,
+            });
+
+            break;
+          }
         }
         break;
       }
@@ -2354,6 +2403,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     }
 
     context.header = header;
+    context.hint = hint;
     context.subHeader = subHeader;
     context.details = details;
     context.paths = paths;
@@ -4862,7 +4912,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
         const resultData = await pf1.models.item.SpellModel.toConsumablePrompt(itemData, {
           spellType,
           actor: this.actor,
-          allowSpell: Object.values(spells).some((s) => s.inUse),
+          allowSpell: !foundry.utils.isEmpty(spells),
           identified: this.actor.type !== "npc",
           item: source,
         });
