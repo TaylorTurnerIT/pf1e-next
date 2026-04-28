@@ -1170,68 +1170,58 @@ export class ActionUse {
   }
 
   /**
-   * Handles Dice So Nice integration.
+   * Dice So Nice (DSN) integration.
+   *
+   * @internal
+   * @category Module Integration
    */
   async handleDiceSoNice() {
     if (!game.settings.get("pf1", "integration").diceSoNice) return;
     if (!game.dice3d?.isEnabled()) return;
 
-    // Use try to make sure a chat card is rendered even if DsN fails
+    // Define fake chat message for DSN common visibility options for whole attack
+    const messageData = {};
+    ChatMessage.implementation.applyRollMode(messageData, this.shared.rollMode);
+
+    // Generate dice groups for DSN
+    /** @type {PoolTerm[]} */
+    const pools = [];
+
+    for (const atk of this.shared.chatAttacks) {
+      // Create PoolTerm for attack and damage rolls
+      const attackPool = new foundry.dice.terms.PoolTerm();
+      if (atk.attack) attackPool.rolls.push(atk.attack);
+      if (atk.damage?.rolls?.length) attackPool.rolls.push(...atk.damage.rolls);
+
+      // Create PoolTerm for crit confirmation and crit damage rolls
+      const critPool = new foundry.dice.terms.PoolTerm();
+      if (atk.hasCritConfirm) critPool.rolls.push(atk.critConfirm);
+      if (atk.critDamage?.rolls?.length) critPool.rolls.push(...atk.critDamage.rolls);
+
+      // Add non-empty pools to the array of rolls to be displayed
+      if (attackPool.rolls.length) pools.push(attackPool);
+      if (critPool.rolls.length) pools.push(critPool);
+    }
+
+    if (pools.length === 0) return;
+
+    const skipRolls = game.settings.get("dice-so-nice", "immediatelyDisplayChatMessages");
+    const mergeRolls = game.settings.get("dice-so-nice", "enabledSimultaneousRolls");
+
+    // Use try to make sure a chat card is rendered even if DsN fails. Unreliable.
     try {
-      // Define common visibility options for whole attack
-      const chatData = {};
-      ChatMessage.implementation.applyRollMode(chatData, this.shared.rollMode);
+      const whisper = messageData.whisper?.length ? messageData.whisper : undefined; // DSN does not like empty array for whisper
 
-      const mergeRolls = game.settings.get("dice-so-nice", "enabledSimultaneousRolls");
-      const skipRolls = game.settings.get("dice-so-nice", "immediatelyDisplayChatMessages");
+      const promises = [];
 
-      /**
-       * Visually roll dice
-       *
-       * @param {PoolTerm[]} pools - An array of PoolTerms to be rolled together
-       * @returns {Promise} A Promise that is resolved when all rolls have been displayed
-       */
-      const showRoll = async (pools) => {
-        const whisper = chatData.whisper?.length ? chatData.whisper : undefined; // DSN does not like empty array for whisper
-
-        if (mergeRolls) {
-          // All at once
-          return Promise.all(
-            pools.map((pool) => game.dice3d.showForRoll(pool, game.user, true, whisper, chatData.blind))
-          );
-        } else {
-          // Sequential
-          for (const pool of pools) {
-            await game.dice3d.showForRoll(pool, game.user, true, whisper, chatData.blind);
-          }
-        }
-      };
-
-      /** @type {PoolTerm[]} */
-      const pools = [];
-
-      for (const atk of this.shared.chatAttacks) {
-        // Create PoolTerm for attack and damage rolls
-        const attackPool = new foundry.dice.terms.PoolTerm();
-        if (atk.attack) attackPool.rolls.push(atk.attack);
-        attackPool.rolls.push(...(atk.damage?.rolls ?? []));
-
-        // Create PoolTerm for crit confirmation and crit damage rolls
-        const critPool = new foundry.dice.terms.PoolTerm();
-        if (atk.hasCritConfirm) critPool.rolls.push(atk.critConfirm);
-        critPool.rolls.push(...(atk.critDamage?.rolls ?? []));
-
-        // Add non-empty pools to the array of rolls to be displayed
-        if (attackPool.rolls.length) pools.push(attackPool);
-        if (critPool.rolls.length) pools.push(critPool);
+      for (const pool of pools) {
+        const p = game.dice3d.showForRoll(pool, game.user, true, whisper, messageData.blind);
+        if (mergeRolls === false) await p; // Wait in sequence
+        promises.push(p);
       }
 
-      if (pools.length) {
-        // Chat card is to be shown immediately
-        if (skipRolls) showRoll(pools);
-        // Wait for rolls to finish before showing the chat card
-        else await showRoll(pools);
-      }
+      // Wait for rolls to finish before showing the chat card
+      if (skipRolls === false) await Promise.all(promises);
     } catch (e) {
       console.error(e);
     }
