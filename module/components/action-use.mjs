@@ -1282,7 +1282,7 @@ export class ActionUse {
     // Enrich effect notes
     await this.enrichEffectNotes();
 
-    const itemChatData = await this.item.getChatData({
+    const itemChatData = await this.item.system.getChatData({
       actionId: this.action.id,
       chatcard: true,
       rollData: this.shared.rollData,

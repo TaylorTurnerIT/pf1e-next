@@ -2610,7 +2610,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     }
 
     // Prepare variables
-    const shared = pf1.components.ActionData(this, options, { event, token, rollMode });
+    const shared = new pf1.components.ActionData(this, options, { event, token, rollMode });
 
     if (shared.useOptions.ammo) {
       if (this.usesAmmo) {
