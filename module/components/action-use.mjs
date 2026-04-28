@@ -1268,13 +1268,13 @@ export class ActionUse {
       system: {},
     });
 
-    const { chatData } = this.shared;
+    const { messageData } = this.shared;
 
     // Set attack sound
-    if (this.action.soundEffect) chatData.sound = this.action.soundEffect;
+    if (this.action.soundEffect) messageData.sound = this.action.soundEffect;
     // Set dice sound if neither attack sound nor Dice so Nice are available
     else if (!game.settings.get("pf1", "integration").diceSoNice || !game.dice3d?.isEnabled())
-      chatData.sound = CONFIG.sounds.dice;
+      messageData.sound = CONFIG.sounds.dice;
 
     // Get extra text
     const extraText = await this.enrichNotes(templateData.footnotes, "PF1.CardNotes.footer.many", "footnotes");
@@ -1462,10 +1462,10 @@ export class ActionUse {
       metadata.action.description = itemChatData.actionDescription;
     }
 
-    chatData.system = metadata;
+    messageData.system = metadata;
 
     // Allow chat message pop-out
-    foundry.utils.setProperty(chatData, "flags.core.canPopout", true);
+    foundry.utils.setProperty(messageData, "flags.core.canPopout", true);
   }
 
   /**
