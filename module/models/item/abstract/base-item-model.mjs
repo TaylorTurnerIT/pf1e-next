@@ -986,6 +986,23 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
   }
 
   /**
+   * Add charges as the item model understands them.
+   *
+   * Negative values are valid.
+   *
+   * @category User
+   * @param {number} value - The amount of charges to add.
+   * @returns {Promise<ReturnType<typeof this.parent.update> | void>} - Updated document or undefined if no update is possible.
+   */
+  async addCharges(value = 0) {
+    if (value === 0) return;
+
+    if ("uses" in this.schema.fields) {
+      return this.parent.update({ "system.uses.value": this.uses.value + value });
+    }
+  }
+
+  /**
    * Recharges item's uses, if any.
    *
    * @param {object} options - Options
@@ -1556,6 +1573,4 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
    * @param {Record<string, object>} results - Key to target mapping.
    */
   getConditionalTargets(results) {}
-
-  /* ----- CRUD ----- */
 }

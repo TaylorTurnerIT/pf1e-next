@@ -99,7 +99,8 @@ export class ActionData {
    * @defaultValue Value of {@link pf1.dice.D20RollPF.standardRoll}
    */
   dice;
-  cost;
+
+  cost = null;
   /**
    * Whether the action is a full attack.
    *

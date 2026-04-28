@@ -1861,7 +1861,7 @@ export class ActionUse {
     let cost = baseCost + bonusCost;
 
     // Override cost
-    if (this.shared.cost !== null) cost = this.shared.cost;
+    if (Number.isFinite(this.shared.cost)) cost = this.shared.cost;
 
     // Save chargeCost as rollData entry for anything else
     this.rollData.chargeCost = cost;

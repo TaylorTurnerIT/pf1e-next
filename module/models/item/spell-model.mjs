@@ -37,6 +37,7 @@ function validateKey(key) {
  * @hideconstructor
  */
 export class SpellModel extends ActionItemModel {
+  /** @type {string} */
   spellbookId;
 
   /**
@@ -558,7 +559,7 @@ export class SpellModel extends ActionItemModel {
    * @returns {pf1.models.actor.components.SpellbookModel | void} - Spellbook
    */
   getSpellbook() {
-    return this.parent.actor?.system.spells?.[this._source.spellbook];
+    return this.parent.actor?.system.spells?.[this.spellbookId];
   }
 
   /**
@@ -1072,7 +1073,7 @@ export class SpellModel extends ActionItemModel {
       else result.class = result.classes?.[spellbook.class] ?? {};
 
       // Add @spellbook shortcut to @spells[bookId]
-      result.spellbook = result.spells[this._source.spellbook];
+      result.spellbook = result.spells[this.spellbookId];
 
       if (this.spellPoints.enabled) {
         result.sp = result.spellbook.spellPoints;
@@ -1093,46 +1094,41 @@ export class SpellModel extends ActionItemModel {
    *
    * @override
    * @param {number} value - Number of charges to add
-   * @param {object} [data=null] - Additional data to pass to the update
    * @returns {Promise<this | void>} Updated document or undefined if no update is possible or required.
    */
-  async addCharges(value, data = null) {
-    if (!this.parent.actor) return;
+  async addCharges(value) {
     if (this.atWill) return;
+    if (!this.parent.actor) return;
 
     /** @type {pf1.models.actor.components.SpellbookModel} */
     const spellbook = this.spellbook;
     if (!spellbook) return;
-    const isSpontaneous = spellbook.spontaneous,
-      spellbookKey = this._source.spellbook || "primary",
-      spellLevel = this.level;
+
+    const bookId = this.spellbookId;
+    if (!bookId) throw new Error(`Spell "${this.parent.name}" lacks associated spellbook.`);
 
     if (this.usesSpellPoints) {
-      const curUses = this.getSpellUses();
-      const updateData = {};
-      updateData[`system.spells.${spellbookKey}.spellPoints.value`] = curUses + value;
-      await this.parent.actor.update(updateData);
-      return this;
-    } else {
-      const newCharges = isSpontaneous
-        ? Math.max(0, (spellbook.levels?.[spellLevel]?.value || 0) + value)
-        : Math.max(0, (this.preparation?.value || 0) + value);
+      const oldValue = this.getUses();
+      const newValue = Math.max(0, oldValue + value);
+
+      const key = `system.spells.${bookId}.spellPoints.value`;
+      return this.parent.actor.update({ [key]: newValue });
+    }
+    // Normal
+    else {
+      const { spontaneous: isSpontaneous } = spellbook;
+      const { level } = this;
+
+      let oldValue;
+      if (isSpontaneous) oldValue = spellbook.levels[level].value;
+      else oldValue = this.preparation.value;
+      const newValue = Math.max(0, oldValue + value);
 
       if (isSpontaneous) {
-        const key = `system.spells.${spellbookKey}.levels.${spellLevel}.value`;
-        const actorUpdateData = {};
-        actorUpdateData[key] = newCharges;
-        await this.parent.actor.update(actorUpdateData);
-        return this;
+        const key = `system.spells.${bookId}.levels.${level}.value`;
+        return this.parent.actor.update({ [key]: newValue });
       } else {
-        const key = "system.preparation.value";
-        if (data == null) {
-          data = {};
-          data[key] = newCharges;
-          return this.parent.update(data);
-        } else {
-          data[key] = newCharges;
-        }
+        return this.parent.update({ "system.preparation.value": newValue });
       }
     }
   }

@@ -774,12 +774,7 @@ export class ItemPF extends foundry.documents.Item {
     const link = this.links.charges;
     if (link) return link.addCharges(value);
 
-    // Add own charges
-    if (this.isSingleUse && this.isPhysical) {
-      return this.update({ "system.quantity": (this.system.quantity || 0) + value });
-    } else {
-      return this.update({ "system.uses.value": (this.system.uses?.value || 0) + value });
-    }
+    return this.system.addCharges(value);
   }
 
   /**

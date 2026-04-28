@@ -592,6 +592,20 @@ export class PhysicalItemModel extends ActionItemModel {
 
   // SYSTEM FUNCTION OVERRIDES
 
+  /** @inheritDoc */
+  async addCharges(value = 0) {
+    if (value === 0) return;
+
+    // Add own charges
+    if (this.isSingleUse) {
+      return this.parent.update({ "system.quantity": this.quantity + value });
+    } else {
+      if ("uses" in this.schema.fields) {
+        return this.parent.update({ "system.uses.value": this.uses.value + value });
+      }
+    }
+  }
+
   /**
    * @inheritDoc
    * @remarks
