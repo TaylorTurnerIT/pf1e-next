@@ -905,7 +905,7 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
     /** @type {pf1.documents.item.ItemPF<pf1.models.item.abstract.ActionItemModel>} */
     const item = await this.item.system.getItem(itemId);
 
-    item.use({ ev: event });
+    item.use({ event });
   }
 
   /**

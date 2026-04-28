@@ -3359,7 +3359,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     /** @type {pf1.documents.item.ItemPF<pf1.models.item.abstract.ActionItemModel>} */
     const item = this.actor.items.get(itemId);
 
-    item.use({ ev: event, token: this.token });
+    item.use({ event, token: this.token });
   }
 
   /**
