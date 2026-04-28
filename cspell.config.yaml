@@ -1,0 +1,22 @@
+---
+$schema: https://raw.githubusercontent.com/streetsidesoftware/cspell/main/cspell.schema.json
+version: '0.2'
+dictionaryDefinitions:
+  - name: pf1-words
+    path: './cspell.dictionary'
+    addWords: true
+dictionaries:
+  - pf1-words
+ignorePaths:
+  - 'node_modules'
+  - 'dist'
+  - '/cspell.dictionary'
+ignoreRandomStrings: true
+minRandomLength: 16
+ignoreRegExpList:
+  - '_id: [a-zA-Z0-9]{16}'
+  - 'id: [a-zA-Z0-9]{16}'
+  # yaml only
+  - '_key: .*'
+  - '^[a-zA-Z0-9]{16}:$'
+  - 'actionType: .*'

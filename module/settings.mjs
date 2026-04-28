@@ -102,9 +102,11 @@ export function registerSystemSettings() {
     type: new fields.StringField({ initial: "0.74.9" }),
     config: false,
   });
+
   /**
    * Don't automatically show changelog
    */
+  // cSpell:disable-next-line
   game.settings.register("pf1", "dontShowChangelog", {
     scope: "client",
     type: new fields.BooleanField({ initial: false }),
