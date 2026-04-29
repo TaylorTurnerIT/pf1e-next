@@ -1,7 +1,8 @@
 import globals from "globals";
-import eslint from "@eslint/js";
+import js from "@eslint/js";
 import biome from "eslint-config-biome";
 import jsdoc from "eslint-plugin-jsdoc";
+import stylistic from "@stylistic/eslint-plugin";
 import unicorn from "eslint-plugin-unicorn";
 
 import pf1rules from "./tools/eslint-rules.mjs";
@@ -27,7 +28,38 @@ export default [
       "less/",
     ],
   },
-  eslint.configs.recommended,
+  stylistic.configs["disable-legacy"],
+  {
+    plugins: {
+      js,
+      stylistic,
+      pf1: pf1rules,
+      jsdoc,
+    },
+  },
+  stylistic.configs.recommended,
+  stylistic.configs.customize({
+    // This doesn't appear to work?
+    indent: 2,
+    quotes: "double",
+    semi: false,
+  }),
+  {
+    rules: {
+      // can not match biome's indent?
+      // "stylistic/indent": ["error", 2, { offsetTernaryExpressions: true }],
+      "stylistic/quotes": ["error", "double", { avoidEscape: true, allowTemplateLiterals: "avoidEscape" }],
+      "stylistic/semi": "error",
+      "stylistic/semi-spacing": "error",
+      "stylistic/quote-props": ["error", "as-needed"],
+      "stylistic/key-spacing": ["error", { beforeColon: false, afterColon: true }],
+      "stylistic/comma-spacing": ["error", { before: false, after: true }],
+      "stylistic/keyword-spacing": ["error", { before: true }],
+      "stylistic/object-curly-spacing": ["error", "always", { emptyObjects: "never" }],
+      "stylistic/space-before-blocks": "error",
+    },
+  },
+  js.configs.recommended,
   {
     files: ["vite.config.mjs", "tools/**/*.mjs", "getChangelog.js"],
     languageOptions: {
@@ -37,6 +69,7 @@ export default [
     },
   },
   {
+    files: ["module/**/*.mjs"],
     languageOptions: {
       globals: {
         ...globals.browser,
@@ -96,10 +129,6 @@ export default [
         },
       },
     },
-    plugins: {
-      pf1: pf1rules,
-      jsdoc,
-    },
     rules: {
       // Deny bad code
       // Temporary rule while Foundry has bug with unlinked actors initializing such to null without fail.
@@ -139,7 +168,6 @@ export default [
         // .d.ts solutions should be used instead
         // extends works in vscode at least
         tagNamePreference: {
-          //extends: false,
           augments: "extends",
         },
       },
