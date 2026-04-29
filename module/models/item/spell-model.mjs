@@ -624,9 +624,9 @@ export class SpellModel extends ActionItemModel {
       srcMaterials = this.materials ?? {};
 
     const kind = this.spellbook?.kind,
-      //isArcane = kind === "arcane",
-      //isPsychic = kind === "psychic",
-      //isAlchemical = kind === "alchemy",
+      // isArcane = kind === "arcane",
+      // isPsychic = kind === "psychic",
+      // isAlchemical = kind === "alchemy",
       isDivine = kind === "divine";
 
     const components = [];

@@ -671,7 +671,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     }
 
     // Apply abl mod
-    //result.health.value += result.health.ability.mod;
+    // result.health.value += result.health.ability.mod;
   }
 
   /**
@@ -1232,7 +1232,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     }
 
     if (cfg.fcb.choice === "alt" && cfg.fcb.notes?.length && !itemData.fc?.alt?.notes) {
-      foundry.utils.setProperty(updateData, `fc.alt.notes`, cfg.fcb.notes);
+      foundry.utils.setProperty(updateData, "fc.alt.notes", cfg.fcb.notes);
     }
 
     // Gather information

@@ -474,7 +474,7 @@ export class D20RollPF extends RollPF {
       bonus = this.bonus;
 
     const templateData = {
-      //onDemand: true,
+      // onDemand: true,
       isPrivate,
       formula: isPrivate ? "???" : this.formula,
       flavor: isPrivate ? null : (flavor ?? this.options.flavor),

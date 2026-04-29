@@ -93,7 +93,7 @@ export class TokenHUDPF extends CONFIG.Token.hudClass {
 
     // HACK: Add separator between buffs and conditions
     // This is to avoid need for replacing and syncing the entire HBS file
-    const palette = this.element.querySelector(`.palette[data-palette="effects"]`);
+    const palette = this.element.querySelector('.palette[data-palette="effects"]');
     const firstBuff = palette.querySelector("[data-status-id^='buff-']");
     if (firstBuff) {
       const hr = document.createElement("hr");

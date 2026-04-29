@@ -61,11 +61,11 @@ export class Troubleshooter extends HandlebarsApplicationMixin(ApplicationV2) {
         )}</a>`,
         foundry: {
           kb: `<a href="https://foundryvtt.com/kb/">${game.i18n.localize("PF1.Troubleshooter.Steps.FoundryLink")}</a>`,
-          discord: `<a href="https://discord.gg/foundryvtt">Foundry VTT</a>`,
+          discord: '<a href="https://discord.gg/foundryvtt">Foundry VTT</a>',
           channel: "#pf1",
         },
         faq: "https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/wikis/FAQs",
-        helpmodule: `<a href="https://foundryvtt.com/packages/find-the-culprit">Find the Culprit</a>`,
+        helpmodule: '<a href="https://foundryvtt.com/packages/find-the-culprit">Find the Culprit</a>',
       },
     };
   }

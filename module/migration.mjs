@@ -80,7 +80,7 @@ export const SHEET_RENAMES = /** @type {const} */ ({
   ActorSheetPFHaunt: "HauntSheetPF",
 });
 
-export const compendiumRenames = /** @type {const}*/ ({
+export const compendiumRenames = /** @type {const} */ ({
   racialhd: "racial-hd",
   commonbuffs: "buffs",
   mythicpaths: "mythic-paths",
@@ -2523,8 +2523,8 @@ export function migrateMessageData(cmData) {
     };
     for (const [oldIcon, newIcon] of Object.entries(raIconMap)) {
       for (const iconElement of html.querySelectorAll(`.ra.ra-${oldIcon}`)) {
-        iconElement.classList.remove(`icon-pf`, `ra-${oldIcon}`, `ra`);
-        iconElement.classList.add(`pf-${newIcon}`, `pf-icon`);
+        iconElement.classList.remove("icon-pf", `ra-${oldIcon}`, "ra");
+        iconElement.classList.add(`pf-${newIcon}`, "pf-icon");
         updated = true;
       }
     }
@@ -2554,8 +2554,8 @@ export function migrateMessageData(cmData) {
     };
     for (const [oldIcon, newIcon] of Object.entries(pfIconMap)) {
       for (const iconElement of html.querySelectorAll(`.icon-pf.${oldIcon}`)) {
-        iconElement.classList.remove(`icon-pf`, `${oldIcon}`);
-        iconElement.classList.add(`pf-${newIcon}`, `pf-icon`);
+        iconElement.classList.remove("icon-pf", `${oldIcon}`);
+        iconElement.classList.add(`pf-${newIcon}`, "pf-icon");
         updated = true;
       }
     }

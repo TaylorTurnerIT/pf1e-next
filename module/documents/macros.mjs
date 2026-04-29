@@ -205,12 +205,12 @@ export const createMiscActorMacro = async (type, uuid, slot, data) => {
     command = `fromUuidSync("${actor.uuid}")\n\t`;
   switch (type) {
     case "defenses":
-      command += `.displayDefenseCard();`;
+      command += ".displayDefenseCard();";
       name = game.i18n.format("PF1.DisplayDefensesMacroName", { actor: actor.name });
       img = "systems/pf1/icons/items/armor/shield-light-metal.png";
       break;
     case "cmb":
-      command += `.rollAttack({maneuver:true});`;
+      command += ".rollAttack({maneuver:true});";
       name = game.i18n.format("PF1.RollCMBMacroName", { actor: actor.name });
       img = "systems/pf1/icons/feats/improved-grapple.jpg";
       break;
@@ -229,7 +229,7 @@ export const createMiscActorMacro = async (type, uuid, slot, data) => {
       break;
     }
     case "bab":
-      command += `.rollBAB();`;
+      command += ".rollBAB();";
       name = game.i18n.format("PF1.RollBABMacroName", { actor: actor.name });
       img = "systems/pf1/icons/skills/yellow_08.jpg";
       break;

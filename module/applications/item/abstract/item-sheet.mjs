@@ -936,7 +936,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       },
       callbacks: {
         dragstart: this._onDragStart.bind(this),
-        //dragover: this._onDragOver.bind(this),
+        // dragover: this._onDragOver.bind(this),
         drop: this._onDrop.bind(this),
       },
     }).bind(this.element);
@@ -1178,7 +1178,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
 
       switch (subject) {
         case "uses":
-          //console.debug(`PF1 | Updating action "${action.id}" uses from`, action.uses?.self?.value || 0, "to", value);
+          // console.debug(`PF1 | Updating action "${action.id}" uses from`, action.uses?.self?.value || 0, "to", value);
           action.update({ "uses.self.value": value });
           return;
       }
@@ -1276,7 +1276,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
    */
   _onSpanTextInput(event, target) {
     // Replace span element with an input (text) element
-    const newEl = document.createElement(`INPUT`);
+    const newEl = document.createElement("INPUT");
     newEl.type = "text";
 
     // Copy data props

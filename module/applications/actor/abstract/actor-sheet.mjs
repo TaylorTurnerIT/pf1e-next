@@ -899,7 +899,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
       switch (subject) {
         case "active":
-          //console.debug(`PF1 | Updating item "${item.id}" active state from`, item.activeState, "to", target.checked);
+          // console.debug(`PF1 | Updating item "${item.id}" active state from`, item.activeState, "to", target.checked);
           if (target.type === "checkbox") {
             target.disabled = true;
             try {
@@ -1013,19 +1013,19 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
       switch (subject) {
         case "uses":
-          //console.debug(`PF1 | Updating item "${item.id}" uses from`, item.system.uses?.value || 0, "to", value);
+          // console.debug(`PF1 | Updating item "${item.id}" uses from`, item.system.uses?.value || 0, "to", value);
           item.addCharges(value - item.charges);
           return;
         case "level":
-          //console.debug(`PF1 | Updating item "${item.id}" level from`, item.system.level || 0, "to", value);
+          // console.debug(`PF1 | Updating item "${item.id}" level from`, item.system.level || 0, "to", value);
           item.update({ "system.level": value });
           return;
         case "casts":
-          //console.debug(`PF1 | Updating item "${item.id}" casts from`, item.system.preparation?.value || 0, "to", value);
+          // console.debug(`PF1 | Updating item "${item.id}" casts from`, item.system.preparation?.value || 0, "to", value);
           item.update({ "system.preparation.value": value });
           return;
         case "prepared":
-          //console.debug(`PF1 | Updating item "${item.id}" preparation from`, item.system.preparation?.max || 0, "to", value);
+          // console.debug(`PF1 | Updating item "${item.id}" preparation from`, item.system.preparation?.max || 0, "to", value);
           item.update({ "system.preparation.max": value });
           return;
         default:
@@ -1838,7 +1838,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
             const rollData = action.getRollData();
 
-            //header = dmgformula; // No different than on sheet
+            // header = dmgformula; // No different than on sheet
 
             const dmgSources = [];
 
@@ -1850,7 +1850,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
                 name: dmg.formula,
                 value: pf1.utils.formula.simplify(dmg.formula || "0", rollData, { strict: false }),
                 type: pf1.utils.i18n.join(dmg.names),
-                //unvalued: true,
+                // unvalued: true,
               });
             }
             for (const dmg of damage.nonCritParts ?? []) {
@@ -1858,7 +1858,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
                 name: dmg.formula,
                 value: pf1.utils.formula.simplify(dmg.formula || "0", rollData, { strict: false }),
                 type: pf1.utils.i18n.join(dmg.names),
-                //unvalued: true,
+                // unvalued: true,
               });
             }
 
@@ -2582,7 +2582,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     const name = paths[subject];
     if (!name) throw new Error(`Invalid indirect update subject: ${subject}`);
 
-    //console.debug("PF1 | Indirect update to", item.name, "at", name, value);
+    // console.debug("PF1 | Indirect update to", item.name, "at", name, value);
     return item.update({ [name]: value });
   }
 

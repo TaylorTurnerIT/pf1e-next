@@ -459,7 +459,7 @@ export class ClassModel extends BaseItemModel {
       : "";
 
     if (body && footer) {
-      bodyContent = `<div class="description-body">` + bodyContent + "</div>";
+      bodyContent = '<div class="description-body">' + bodyContent + "</div>";
     }
 
     return bodyContent + footerContent;

@@ -187,7 +187,7 @@ new Listr(
           });
         }
 
-        //Ensure everything finishes
+        // Ensure everything finishes
         await Promise.all(concurrent.values());
         discardQueue.push(undefined); // Signal end of data
 
@@ -197,7 +197,7 @@ new Listr(
     // Discard files
     {
       task: async (context, task) => {
-        task.title = `Discarding files...`;
+        task.title = "Discarding files...";
         while (true) {
           const paths = await discardQueue.pull(MAX_DISCARD);
           if (paths.length === 0) break; // Should not be possible

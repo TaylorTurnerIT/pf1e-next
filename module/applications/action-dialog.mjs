@@ -59,7 +59,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
    * @override
    * @param {object} options - Application options
    * @param {pf1.components.ActionUse} options.actionUse - Action Use instance
-   * @param {object} _oldOptions - @deprecated
+   * @param {object} _oldOptions - DEPRECATED
    */
   constructor(options, _oldOptions) {
     if (_oldOptions) {

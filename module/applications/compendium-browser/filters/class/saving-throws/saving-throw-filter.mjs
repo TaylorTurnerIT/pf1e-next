@@ -16,6 +16,7 @@ export class ClassSavingThrowFilter extends CheckboxFilter {
   static get label() {
     return pf1.config.savingThrows[this.savingThrow]?.label ?? this.savingThrow;
   }
+
   static get indexField() {
     return `system.savingThrows.${this.savingThrow}.value`;
   }

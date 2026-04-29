@@ -329,7 +329,7 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
 
       switch (subject) {
         case "uses":
-          //console.debug(`PF1 | Updating item "${item.id}" uses from`, item.system?.uses?.value || 0, "to", value);
+          // console.debug(`PF1 | Updating item "${item.id}" uses from`, item.system?.uses?.value || 0, "to", value);
           item.update({ "system.uses.value": value });
           return;
       }
@@ -350,7 +350,7 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
         case "uses": {
           const value = parseInt(target.value);
           console.debug(`PF1 | Updating item "${item.id}" uses from`, item.system.uses?.value || 0, "to", value);
-          //item.update({ "system.uses.value": value });
+          // item.update({ "system.uses.value": value });
           return true;
         }
       }

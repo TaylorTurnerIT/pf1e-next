@@ -238,7 +238,7 @@ if (import.meta.main) {
     .strict()
     .command({
       command: "init",
-      describe: `Initialize changelog structure`,
+      describe: "Initialize changelog structure",
       handler: async (argv) => {
         await initLogs();
       },

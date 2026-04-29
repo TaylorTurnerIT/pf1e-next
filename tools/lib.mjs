@@ -99,7 +99,7 @@ export async function readdir(path, { recursive = false } = {}) {
     }
     return results;
   } catch {
-    //console.error(err); // Happens when the folder doesn't exist, we don't care
+    // console.error(err); // Happens when the folder doesn't exist, we don't care
     return [];
   }
 }
@@ -136,7 +136,7 @@ export async function copyFile(origin, basePath, { logger, outDir, cc, verbose =
     const ccFile = normalizePath(path.join(cc, basePath));
     try {
       await mkdir(path.dirname(ccFile), { recursive: true });
-      //logger.info(`CC ${basePath} to /${cc}`);
+      // logger.info(`CC ${basePath} to /${cc}`);
       await copy(origin, ccFile);
     } catch (err) {
       logger.error(`Failed to CC ${basePath} to /${cc}`);

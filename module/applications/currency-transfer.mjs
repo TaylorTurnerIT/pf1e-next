@@ -414,7 +414,7 @@ export class CurrencyTransfer extends api.HandlebarsApplicationMixin(api.Applica
     totalAmount =
       // eslint-disable-next-line unicorn/no-array-reduce
       this.order.reduce((acc, cur, idx) => {
-        const minRequired = Math.min(limit[cur], Math.floor((acc % 10_000) / 10 ** (3 - idx))), //Start from left to allow clumping
+        const minRequired = Math.min(limit[cur], Math.floor((acc % 10_000) / 10 ** (3 - idx))), // Start from left to allow clumping
           inCopper = minRequired * 10 ** (3 - idx);
         amount[cur] = minRequired;
         limit[cur] -= minRequired;

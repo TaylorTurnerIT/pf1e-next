@@ -20,5 +20,6 @@ export class FeatBrowser extends CompendiumBrowser {
       CONFIG.Item.compendiumIndexFields.push(summaryPath);
     }
   }
+
   static icon = "pf-icon pf-hand";
 }

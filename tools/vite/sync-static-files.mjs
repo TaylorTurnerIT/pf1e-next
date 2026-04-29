@@ -28,7 +28,7 @@ export default function syncStaticFiles() {
     },
 
     async handleHotUpdate(ctx) {
-      //watcher = new Watcher("public", /(system|template)\.json$/i, { signal: ac.signal });
+      // watcher = new Watcher("public", /(system|template)\.json$/i, { signal: ac.signal });
       if (!ctx.file.startsWith(config.publicDir)) return;
       if (!/(system|template)\.json$/i.test(ctx.file)) return;
 

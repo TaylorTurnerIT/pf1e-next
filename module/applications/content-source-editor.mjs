@@ -202,7 +202,7 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
       },
       callbacks: {
         dragstart: this._onDragStart.bind(this),
-        //dragover: this._onDragOver.bind(this),
+        // dragover: this._onDragOver.bind(this),
         drop: this._onDrop.bind(this),
       },
     }).bind(this.element);

@@ -472,7 +472,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
 
     // Context notes
     if (foundry.utils.isEmpty(source.contextNotes)) delete source.contextNotes;
-    //else data.contextNotes.forEach((cn) => pf1.models.components.ContextNote.pruneData(cn));
+    // else data.contextNotes.forEach((cn) => pf1.models.components.ContextNote.pruneData(cn));
 
     // Script calls
     if (source.scriptCalls) {

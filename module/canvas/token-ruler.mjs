@@ -4,7 +4,7 @@
  * Extends `CONFIG.Token.rulerClass`
  */
 export class TokenRulerPF extends CONFIG.Token.rulerClass {
-  //static WAYPOINT_LABEL_TEMPLATE = "systems/pf1/templates/hud/waypoint-label.hbs";
+  // static WAYPOINT_LABEL_TEMPLATE = "systems/pf1/templates/hud/waypoint-label.hbs";
 
   /** @override */
   _getWaypointLabelContext(waypoint, state) {
@@ -15,7 +15,7 @@ export class TokenRulerPF extends CONFIG.Token.rulerClass {
     // Display distance for forced movement
     if (waypoint.action === "forced") {
       const dist = waypoint.measurement.backward.distance;
-      //context.distance.delta = `${dist}`; // Unused
+      // context.distance.delta = `${dist}`; // Unused
       context.cost.delta = `${dist}`;
     }
 
@@ -46,8 +46,8 @@ export class TokenRulerPF extends CONFIG.Token.rulerClass {
     move.speed /= pf1.const.step;
 
     // TODO: Homebrew for run speed modifier
-    //actor.changeFlags.noHeavyEncumbrance
-    //actor.changeFlags.heavyArmorFullSpeed
+    // actor.changeFlags.noHeavyEncumbrance
+    // actor.changeFlags.heavyArmorFullSpeed
 
     return move;
   }

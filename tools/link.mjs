@@ -64,7 +64,7 @@ function getDataPath() {
     }
     return FOUNDRY_CONFIG.dataPath;
   } else {
-    throw new Error(`No user data path defined in foundryconfig.json`);
+    throw new Error("No user data path defined in foundryconfig.json");
   }
 }
 

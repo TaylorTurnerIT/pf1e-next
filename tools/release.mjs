@@ -98,7 +98,7 @@ async function commitTag() {
     console.log(`Creating tag v${version}`);
     await simpleGit.addAnnotatedTag(`v${version}`, `Release v${version}`);
 
-    console.log(`Release creation complete!`);
+    console.log("Release creation complete!");
     console.log(`To publish, run: git push --follow-tags origin ${releaseBranchName}`);
   } else {
     throw new Error("Could not determine version!");

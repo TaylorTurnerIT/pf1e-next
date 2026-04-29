@@ -46,7 +46,7 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
     return types;
   }, {});
 
-  static DOCUMENT_DEFAULTS = /** @type {const}*/ ({
+  static DOCUMENT_DEFAULTS = /** @type {const} */ ({
     Item: {
       base: { toggle: true, use: true, card: true, sheet: true },
       class: { toggle: false, use: false },

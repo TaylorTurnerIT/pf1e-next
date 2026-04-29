@@ -9,5 +9,6 @@ export class CreatureBrowser extends CompendiumBrowser {
     filters.creature.ActorTypeFilter,
     filters.creature.CreatureCRFilter,
   ];
+
   static icon = "pf-icon pf-sea-dragon";
 }

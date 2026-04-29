@@ -1375,7 +1375,7 @@ export class ItemPF extends foundry.documents.Item {
     );
 
     const hookData = {
-      template: `systems/pf1/templates/chat/items/item-card.hbs`,
+      template: "systems/pf1/templates/chat/items/item-card.hbs",
       templateData,
       msgData: messageData,
       get chatData() {
@@ -1550,6 +1550,7 @@ export class ItemPF extends foundry.documents.Item {
   get maxCharges() {
     return this.system.maxCharges;
   }
+
   /**
    * Recharges item's uses, if any.
    *
@@ -2165,7 +2166,7 @@ export class ItemPF extends foundry.documents.Item {
         }
       }
     } catch (error) {
-      console.error(`Script call execution failed\n`, error, this);
+      console.error("Script call execution failed\n", error, this);
       // Rethrow to ensure everything cancels
       throw new Error("Error occurred while executing a script call", { cause: error });
     }

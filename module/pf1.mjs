@@ -84,7 +84,7 @@ globalThis.pf1 = moduleToObject({
 /*  Foundry VTT Initialization                  */
 /* -------------------------------------------- */
 Hooks.once("init", function pf1Init() {
-  console.log(`PF1 | Initializing Pathfinder 1 System`);
+  console.log("PF1 | Initializing Pathfinder 1 System");
 
   if (import.meta.env.DEV) {
     pf1.devMode = true;
@@ -270,7 +270,7 @@ Hooks.once("init", function pf1Init() {
   // Initialize registries with initial/built-in data
   initializeRegistries();
 
-  //Calculate conditions for world
+  // Calculate conditions for world
   CONFIG.statusEffects = pf1.utils.init.getConditions();
   // Add special condition constants for senses
   CONFIG.specialStatusEffects.SWIM = "swim";
@@ -868,7 +868,7 @@ async function addTokenConfigSettings(app, html) {
     .closest(".form-group")
     .insertAdjacentHTML("afterEnd", sizeContent);
 
-  const visionTab = html.querySelector(`.tab[data-tab="vision"]`);
+  const visionTab = html.querySelector('.tab[data-tab="vision"]');
 
   // Disable vision elements if custom vision is disabled
   const enableCustomVision = flags.customVisionRules === true || !systemVision;
@@ -902,7 +902,7 @@ async function addTokenConfigSettings(app, html) {
 
   // Add listener for custom vision rules checkbox
   // Soft toggle to work nicer with Foundry's preview behaviour
-  visionTab.querySelector(`input[name="flags.pf1.customVisionRules"]`).addEventListener(
+  visionTab.querySelector('input[name="flags.pf1.customVisionRules"]').addEventListener(
     "change",
     async (event) => {
       toggleCustomVision(event.target.checked);

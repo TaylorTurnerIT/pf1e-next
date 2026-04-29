@@ -124,7 +124,7 @@ export function registerSystemSettings() {
     type: HealthConfigModel,
     config: false,
     requiresReload: true,
-    //onChange: () => pf1.utils.refreshActors(), // Excessive if reloading instantly
+    // onChange: () => pf1.utils.refreshActors(), // Excessive if reloading instantly
   });
 
   // Experience configuration

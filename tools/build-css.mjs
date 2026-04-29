@@ -24,8 +24,8 @@ export function bundleCSS() {
     },
   });
 
-  //const css = new TextDecoder().decode(code);
-  //css += LINK_CSS; // BUG: https://github.com/parcel-bundler/lightningcss/issues/1167
+  // const css = new TextDecoder().decode(code);
+  // css += LINK_CSS; // BUG: https://github.com/parcel-bundler/lightningcss/issues/1167
 
   return { css: code, map };
 }

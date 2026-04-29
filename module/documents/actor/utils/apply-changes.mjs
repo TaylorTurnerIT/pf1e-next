@@ -599,7 +599,7 @@ export function getChangeFlat(actor, target, modifierType, value) {
       break;
     }
     case "asf":
-      result.push(`system.asf.base`);
+      result.push("system.asf.base");
       for (const book in actor.system.spells) {
         result.push(`system.spells.${book}.asf.total`);
       }
@@ -615,7 +615,7 @@ export function getChangeFlat(actor, target, modifierType, value) {
       break;
     }
     case "dc":
-      result.push(`system.magic.school.all.dc`);
+      result.push("system.magic.school.all.dc");
       break;
     case "senselv":
       result.push("system.traits.senses.lv.total");

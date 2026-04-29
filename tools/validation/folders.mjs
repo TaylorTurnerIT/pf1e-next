@@ -102,7 +102,7 @@ new Listr(
           const issues = await scanPack(pack);
 
           if (issues.length) {
-            //task.output = issues.join("\n");
+            // task.output = issues.join("\n");
             for (const issue of issues) {
               task.report(new Error(issue), ListrErrorTypes.HAS_FAILED);
             }

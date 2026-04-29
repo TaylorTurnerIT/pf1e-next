@@ -8,6 +8,7 @@ globalThis.Color = class {
   static from() {
     return this;
   }
+
   static multiply() {
     return this;
   }

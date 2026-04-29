@@ -475,11 +475,11 @@ export const woundThresholdChangeTargets = /** @type {const} */ ([
   "cl",
   "allSavingThrows",
   "ac",
-  //"cmd", // valid target but is inherited from "ac"
+  // "cmd", // valid target but is inherited from "ac"
   "skills",
   "allChecks",
-  //"init", // inherited from allChecks
-  //"abilityChecks", // inherited from allChecks
+  // "init", // inherited from allChecks
+  // "abilityChecks", // inherited from allChecks
 ]);
 
 /**
@@ -2940,7 +2940,7 @@ export const extraAttacks = /** @type {const} */ ({
   unflurry: {
     label: "PF1.ExtraAttacks.Types.unflurry",
     count: "floor((@class.level + 9) / 10)",
-    //bonus: "0",
+    // bonus: "0",
     flavor: "PF1.ExtraAttacks.FlurryFlavor",
     attackLabel: "PF1.ExtraAttacks.FlurryAttack",
     iteratives: true,

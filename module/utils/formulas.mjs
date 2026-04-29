@@ -288,7 +288,7 @@ export function simplify(formula, rollData = {}, { strict = true } = {}) {
   }
 
   // Old evaluation, fails with parenthetical terms followed by d6 or the like
-  //terms.forEach((term) => term.evaluateSync({ minimize: true }));
+  // terms.forEach((term) => term.evaluateSync({ minimize: true }));
   let terms = replaceZeroDice(roll.terms);
 
   // Negatives (combine - with the following term)

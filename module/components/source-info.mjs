@@ -14,11 +14,13 @@ export class SourceInfo {
   get change() {
     return this.#change?.deref();
   }
+
   #item;
   /** @type {Item | void} */
   get item() {
     return this.#item?.deref();
   }
+
   #type;
   #builtIn;
   #positive;

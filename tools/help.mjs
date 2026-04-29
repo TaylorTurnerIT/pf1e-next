@@ -29,7 +29,7 @@ async function buildHelp() {
     helpFiles.map(async (helpFile) => {
       const text = await fsp.readFile(helpFile, "utf8");
       const helpPath = helpFile
-        .replace(`help/en/`, "") // Remove initial path
+        .replace("help/en/", "") // Remove initial path
         .replace(".md", ""); // Omit extension
 
       return [helpPath, text];

@@ -2553,7 +2553,7 @@ export class ActorPF extends foundry.documents.Actor {
         if (qi.isCharged) {
           let chargeCost =
             item.defaultAction?.getChargeCostSync({ maximize: true })?.total ?? item.getDefaultChargeCost();
-          //if (chargeCost == 0) qi.isCharged = false;
+          // if (chargeCost == 0) qi.isCharged = false;
 
           qi.recharging = chargeCost < 0;
           chargeCost = Math.abs(chargeCost);
@@ -3078,7 +3078,7 @@ export class ActorPF extends foundry.documents.Actor {
     const details = this.getSourceDetails(`system.abilities.${skl.ability}.mod`);
     for (const { value, name } of details) {
       // TODO: Ability modifier should be restored so these can be set to correctly modify the roll
-      //parts.push(`${value}[${name}]`);
+      // parts.push(`${value}[${name}]`);
       notes.push({ text: `${value} ${name}` });
     }
 
@@ -3659,7 +3659,7 @@ export class ActorPF extends foundry.documents.Actor {
     const details = this.getSourceDetails(`system.abilities.${abilityId}.mod`);
     for (const { value, name } of details) {
       // TODO: Ability modifier should be restored so these can be set to correctly modify the roll
-      //parts.push(`${value}[${name}]`);
+      // parts.push(`${value}[${name}]`);
       notes.push({ text: `${value} ${name}` });
     }
 

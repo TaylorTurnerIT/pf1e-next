@@ -758,7 +758,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     res.isDR = resistanceType === "dr";
     res.isER = !res.isDR;
     res.custom = !res.types?.some((t) => t.id);
-    //res.enabled = true; // UNUSED; Available for toggling
+    // res.enabled = true; // UNUSED; Available for toggling
     res.hasGeneric = res.isDR && (res.typeIds.size === 0 || res.typeIds.has(""));
     res.label = pf1.utils.internal.formatResistanceEntry(
       res.amount,

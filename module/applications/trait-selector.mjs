@@ -20,7 +20,7 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
   /** @hidden */
   static DEFAULT_OPTIONS = {
     tag: "form",
-    id: `trait-selector-{id}`,
+    id: "trait-selector-{id}",
     form: {
       handler: this._updateDocument,
       submitOnChange: false,

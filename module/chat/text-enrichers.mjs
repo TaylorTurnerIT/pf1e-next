@@ -1316,7 +1316,7 @@ export const enrichers = [
       if (label) a.append(label);
       else {
         a.append(
-          game.i18n.format(`PF1.EnrichedText.Health.Format`, {
+          game.i18n.format("PF1.EnrichedText.Health.Format", {
             value: formula,
             mod: a.dataset.nonlethal
               ? game.i18n.localize("PF1.EnrichedText.Health.NL")

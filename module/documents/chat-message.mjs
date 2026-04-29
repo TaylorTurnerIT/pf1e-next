@@ -261,8 +261,8 @@ export class ChatMessagePF extends foundry.documents.ChatMessage {
     if (!Number.isFinite(check)) return;
 
     // Record the rolled save in the card that prompted it
-    //const defenses = refMsg.getFlag("pf1", "targetDefense") ?? {};
-    //const oldSave = foundry.utils.getProperty(defenses, uuid)?.save?.[saveId];
+    // const defenses = refMsg.getFlag("pf1", "targetDefense") ?? {};
+    // const oldSave = foundry.utils.getProperty(defenses, uuid)?.save?.[saveId];
     // This overwrites the save regardless who did it and why
     // Valid rerolls, GM rolling, etc. make it not viable for enforcement
     refMsg.setFlag("pf1", "targetDefense", { [token.uuid]: { save: { [saveId]: check } } });

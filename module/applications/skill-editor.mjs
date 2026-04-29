@@ -231,7 +231,7 @@ export class SkillEditor extends DocumentSheet {
     html.find(".compendium-controls a").on("click", this._onCompendiumControls.bind(this));
 
     // Submit
-    html.find(`button[type="submit"]`).on("click", (event) => {
+    html.find('button[type="submit"]').on("click", (event) => {
       event.preventDefault();
       const valid = this.element[0].querySelector("form").reportValidity();
       if (valid) this.close({ submit: true });

@@ -556,7 +556,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
         try {
           return this.constructor._mapEntry(entry, pack);
         } catch (err) {
-          Hooks.onError(`CompendiumBrowser#_mapEntry`, err, {
+          Hooks.onError("CompendiumBrowser#_mapEntry", err, {
             msg: `${this.constructor.name} failed to map entry ${entry.name} [${entry._id}] from pack ${pack.collection}`,
             log: "error",
             entry,
@@ -608,7 +608,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
         }
         yield result;
       } catch (err) {
-        Hooks.onError(`CompendiumBrowser#_mapEntry`, err, {
+        Hooks.onError("CompendiumBrowser#_mapEntry", err, {
           msg: `${this.constructor.name} failed to map entry ${entry.name} [${entry.id}] from ${collectionId}`,
           log: "error",
           entry,
@@ -734,7 +734,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
       ...this.sort,
       direction: this._query ? "relevance" : this.sort.direction,
       icon: this._query
-        ? `fa-arrow-down-wide-short`
+        ? "fa-arrow-down-wide-short"
         : `fa-arrow-down-${this.sort.direction === "asc" ? `${sortSymbols[0]}-${sortSymbols[1]}` : `${sortSymbols[1]}-${sortSymbols[0]}`}`,
     };
 
@@ -967,7 +967,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
 
     this.filters.get(filterId).reset();
 
-    //this.expandedFilters.delete(filterId); // Collapsing the category feels weird
+    // this.expandedFilters.delete(filterId); // Collapsing the category feels weird
     this.render();
   }
 

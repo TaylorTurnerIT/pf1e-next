@@ -11,10 +11,10 @@ const simplificationTestFormulas = [
   ["ifelse(gte(4,10), 0, ifelse(gte(4,5), -2, -4))", "-4"],
   ["sizeRoll(2, 6, 5) + 5 + 2", "3d6 + 7"],
   ["1d8+min(2,@attributes.dex.mod)", "1d8 + 2"],
-  //["-.5", "-0.5"], // Hacky support for this removed
+  // ["-.5", "-0.5"], // Hacky support for this removed
   ["(ceil(@attributes.hd.total / 5))d6", "2d6"],
   ["3d6x>=5", "3d6x>=5"], // bug#2175
-  //["(ceil(@classes.alchemist.level / 2) - 1)d6", "(-1)d6"], // This is expected to fail since Foundry breaks on this, omitted from system testing
+  // ["(ceil(@classes.alchemist.level / 2) - 1)d6", "(-1)d6"], // This is expected to fail since Foundry breaks on this, omitted from system testing
   ["4 + (max(0, (ceil(@classes.alchemist.level / 2) - 1)))d6", "4"], // incorrectly produces 4d6
   ["floor(((min(5, 23))d4) / 2)", "floor(5d4 / 2)"], // This is expected to forever fail
   ["@item.level * (1d4)", "5 * 1d4"],

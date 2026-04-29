@@ -85,7 +85,7 @@ if (process.argv[1] === __filename) {
     .strict()
     .command({
       command: "extract [packs...]",
-      describe: `Extract Foundry database contents into source yaml files.`,
+      describe: "Extract Foundry database contents into source yaml files.",
       builder: (yargs) =>
         yargs
           // Limit extraction to certain packs
@@ -119,7 +119,7 @@ if (process.argv[1] === __filename) {
     })
     .command({
       command: "compile [packs...]",
-      describe: `Compile yaml files from source into Foundry database.`,
+      describe: "Compile yaml files from source into Foundry database.",
       handler: async (argv) => {
         await compilePacks(argv.packs);
       },
@@ -240,7 +240,7 @@ async function extractPacks(packNames = [], options = {}) {
           }
 
           if (notifications.length > 0) {
-            task.title = `Extracted ${packDir.name} with notifications:\n${notifications.join(`\n`)}`;
+            task.title = `Extracted ${packDir.name} with notifications:\n${notifications.join("\n")}`;
           } else {
             task.title = `Extracted ${packDir.name}`;
           }

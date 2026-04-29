@@ -424,7 +424,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
 
     // Add arbitrary level for collecting invalid spells
     const invalidLevelData = {
-      id: `level-invalid`,
+      id: "level-invalid",
       level: 99,
       label: game.i18n.localize("PF1.Unknown"),
       valid: false,

@@ -88,7 +88,7 @@ export function registerD20RollTests() {
               await rollD20(formula);
             } catch (err) {
               expect(err instanceof Error).to.be.true;
-              //expect(err.message).to.equal(`Invalid D20RollPF formula provided: ${formula} `);
+              // expect(err.message).to.equal(`Invalid D20RollPF formula provided: ${formula} `);
               return;
             }
             console.log(Roll.defaultImplementation.parse(formula));

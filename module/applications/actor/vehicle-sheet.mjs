@@ -149,7 +149,7 @@ export class VehicleSheetPF extends ActorSheetPF {
 
     this._getCargoCapacity(context);
 
-    //context.sellMultiplier = this.actor.getFlag("pf1", "sellMultiplier");
+    // context.sellMultiplier = this.actor.getFlag("pf1", "sellMultiplier");
 
     const baseCurrency = this.actor.getTotalCurrency({ inLowestDenomination: true });
     context.hasCurrency = true; // Never fade currency field for this
@@ -280,17 +280,17 @@ export class VehicleSheetPF extends ActorSheetPF {
 
         paths.push(
           {
-            path: `@attributes.savingThrows.save.total`,
+            path: "@attributes.savingThrows.save.total",
             value: lazy.rollData.attributes.savingThrows.save.total,
           },
           {
-            path: `@attributes.savingThrows.save.base`,
+            path: "@attributes.savingThrows.save.base",
             value: lazy.rollData.attributes.savingThrows.save.base,
           }
         );
 
         sources.push({
-          sources: actor.getSourceDetails(`system.attributes.savingThrows.save.total`),
+          sources: actor.getSourceDetails("system.attributes.savingThrows.save.total"),
           untyped: true,
         });
 
@@ -298,7 +298,7 @@ export class VehicleSheetPF extends ActorSheetPF {
         break;
 
       case "acceleration": {
-        sources.push({ sources: actor.getSourceDetails(`system.details.acceleration`) });
+        sources.push({ sources: actor.getSourceDetails("system.details.acceleration") });
 
         // Add base speed
         const speed = system.details.acceleration;
@@ -306,12 +306,12 @@ export class VehicleSheetPF extends ActorSheetPF {
 
         const isMetricDist = pf1.settings.distance.metric;
         const tU = isMetricDist ? pf1.config.measureUnitsShort.m : pf1.config.measureUnitsShort.ft;
-        paths.push({ path: `@details.acceleration`, value: tD, unit: tU });
+        paths.push({ path: "@details.acceleration", value: tD, unit: tU });
 
         break;
       }
       case "currentSpeed": {
-        sources.push({ sources: actor.getSourceDetails(`system.details.currentSpeed`) });
+        sources.push({ sources: actor.getSourceDetails("system.details.currentSpeed") });
 
         // Add current speed
         const speed = system.details.currentSpeed;
@@ -320,17 +320,17 @@ export class VehicleSheetPF extends ActorSheetPF {
 
         const isMetricDist = pf1.settings.distance.metric;
         const tU = isMetricDist ? pf1.config.measureUnitsShort.m : pf1.config.measureUnitsShort.ft;
-        paths.push({ path: `@details.currentSpeed`, value: tD, unit: tU });
+        paths.push({ path: "@details.currentSpeed", value: tD, unit: tU });
 
         // Add overland speed
         const [oD] = pf1.utils.convertDistance(speedOverland.speed);
         const oU = isMetricDist ? pf1.config.measureUnitsShort.km : pf1.config.measureUnitsShort.mi;
-        paths.push({ path: `@details.currentSpeedOverland`, value: oD, unit: oU });
+        paths.push({ path: "@details.currentSpeedOverland", value: oD, unit: oU });
 
         break;
       }
       case "maxSpeed": {
-        sources.push({ sources: actor.getSourceDetails(`system.details.maxSpeed`) });
+        sources.push({ sources: actor.getSourceDetails("system.details.maxSpeed") });
 
         // Add base speed
         const speed = system.details.maxSpeed;
@@ -339,12 +339,12 @@ export class VehicleSheetPF extends ActorSheetPF {
 
         const isMetricDist = pf1.settings.distance.metric;
         const tU = isMetricDist ? pf1.config.measureUnitsShort.m : pf1.config.measureUnitsShort.ft;
-        paths.push({ path: `@details.maxSpeed`, value: tD, unit: tU });
+        paths.push({ path: "@details.maxSpeed", value: tD, unit: tU });
 
         // Add overland speed
         const [oD] = pf1.utils.convertDistance(speedOverland.speed);
         const oU = isMetricDist ? pf1.config.measureUnitsShort.km : pf1.config.measureUnitsShort.mi;
-        paths.push({ path: `@details.maxSpeedOverland`, value: oD, unit: oU });
+        paths.push({ path: "@details.maxSpeedOverland", value: oD, unit: oU });
 
         break;
       }
@@ -373,7 +373,7 @@ export class VehicleSheetPF extends ActorSheetPF {
 
     try {
       const newDriver = await pf1.utils.dialog.getActor({
-        //document: true,
+        // document: true,
         actors: game.actors.filter(
           (a) =>
             ["character", "npc"].includes(a.type) &&

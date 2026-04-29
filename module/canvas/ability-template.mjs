@@ -9,7 +9,7 @@ export class AbilityTemplate extends MeasuredTemplatePF {
   /** @type {boolean} */
   #isHexagonal = canvas.grid.isHexagonal;
   #isCone = this.document.t === CONST.MEASURED_TEMPLATE_TYPES.CONE;
-  //#isRect = this.document.t === "rect";
+  // #isRect = this.document.t === "rect";
 
   SNAP_MODE =
     CONST.GRID_SNAPPING_MODES.CENTER | CONST.GRID_SNAPPING_MODES.EDGE_MIDPOINT | CONST.GRID_SNAPPING_MODES.CORNER;

@@ -49,13 +49,13 @@ export class PF1ActorSheetTour extends PF1Tour {
     switch (this.previousStep?.id) {
       // Returning to the Compendium tab after opening the compendium
       case this.StepsEnum.GO_TO_BASIC_MONSTERS:
-        this._debug(`(previous) Closing Basic Monsters compendium to return to the compendium tab`);
+        this._debug("(previous) Closing Basic Monsters compendium to return to the compendium tab");
         await this.closeCompendium();
         // FIXME: Tear down sticky instructions. Seems like a Foundry bug.
         await this._postStep();
         break;
       case this.StepsEnum.HIGHLIGHT_STREET_MAGICIAN_IN_COMPENDIUM:
-        this._debug(`(previous) Closing sheet to return to the compendium`);
+        this._debug("(previous) Closing sheet to return to the compendium");
         await this.activeSheet?.close();
         break;
       default:
@@ -94,23 +94,23 @@ export class PF1ActorSheetTour extends PF1Tour {
     switch (this.currentStep?.id) {
       case this.StepsEnum.GO_TO_BASIC_MONSTERS:
         // We need to expand the Actors folder for the selector of this step to work
-        this._debug(`(_preStep) Expanding Actors folder`);
+        this._debug("(_preStep) Expanding Actors folder");
         this.expandCompendiumFolder(this.config.compendiumId);
         break;
       case this.StepsEnum.HIGHLIGHT_STREET_MAGICIAN_IN_COMPENDIUM:
         // We need to open the Basic Monsters compendium
-        this._debug(`(_preStep) Rendering Basic Monsters compendium`);
+        this._debug("(_preStep) Rendering Basic Monsters compendium");
         await this.openCompendium(this.config.compendiumId);
         break;
       case this.StepsEnum.SPELLBOOKS_CONFIGURATION:
         // Expand the Configuration section
-        this._debug(`(_preStep) Opening primary spellbook configuration`);
+        this._debug("(_preStep) Opening primary spellbook configuration");
         // At this point we don't have a targetElement so we need to find it by selector
         document.querySelector(this.currentStep?.selector)?.click();
         break;
       default:
         if (!this.currentStep?.id) {
-          this._warn(`(_preStep) The current step doesn't seem to have an ID.`);
+          this._warn("(_preStep) The current step doesn't seem to have an ID.");
           return;
         }
         break;
@@ -126,16 +126,16 @@ export class PF1ActorSheetTour extends PF1Tour {
     switch (this.currentStep?.id) {
       // After highlighting the entry in the compendium, we need to open the sheet
       case this.StepsEnum.HIGHLIGHT_STREET_MAGICIAN_IN_COMPENDIUM:
-        this._debug(`(_postStep) Closing Basic Monsters compendium`);
+        this._debug("(_postStep) Closing Basic Monsters compendium");
         this.closeCompendium(); // TODO: Make this more general and controlled by base tours
         break;
       case this.StepsEnum.SPELLBOOKS_CONFIGURATION:
-        this._debug(`(_postStep) Closing primary spellbook configuration`);
+        this._debug("(_postStep) Closing primary spellbook configuration");
         this.targetElement?.click();
         break;
       default:
         if (!this.currentStep?.id) {
-          this._warn(`(_postStep) The current step doesn't seem to have an ID.`);
+          this._warn("(_postStep) The current step doesn't seem to have an ID.");
           return;
         }
         break;

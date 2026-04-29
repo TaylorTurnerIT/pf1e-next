@@ -93,7 +93,7 @@ export class CharacterSheetPF extends BaseCharacterSheetPF {
         browser: `<a data-action="browse" data-category="classes" data-filters="${dataFilters}" data-tooltip="PF1.CompendiumBrowser.Browse"><i class="fa-solid fa-folder-plus"></i> ${game.i18n.localize(
           "PF1.Charactermancer.FirstClass.Compendium"
         )}</a>`,
-        create: `<i class="fa-solid fa-plus"></i>`,
+        create: '<i class="fa-solid fa-plus"></i>',
       });
     }
 
