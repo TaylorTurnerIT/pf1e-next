@@ -1573,7 +1573,6 @@ export class ActorPF extends foundry.documents.Actor {
       item._finalizeData();
       this.system._onItemReady?.(item);
     }
-    this._resourcesPrepared = true;
   }
 
   /**
