@@ -341,11 +341,13 @@ export class ChatAttack {
       }
     }
 
-    // Add item notes
-    if (item.system.effectNotes?.length) {
-      this.effectNotes.push(...item.system.effectNotes.map((text) => ({ text })));
-    }
-    // Add action notes
+    // Add item notes, no source due to originating from self
+    const itemEffectNotes = Object.values(item.system.notes ?? {})
+      .filter((n) => n.type === "effect")
+      .map((n) => ({ text: n.text }));
+    if (itemEffectNotes?.length) this.effectNotes.push(...itemEffectNotes);
+
+    // Add action notes, no source due to originating from self
     if (this.action.notes.effect.length) {
       this.effectNotes.push(...this.action.notes.effect.map((text) => ({ text })));
     }
@@ -359,6 +361,7 @@ export class ChatAttack {
         const unit = pf1.settings.distance.metric ? pf1.config.measureUnitsShort.m : pf1.config.measureUnitsShort.ft;
         label += ` (${radius} ${unit})`;
       }
+
       this.effectNotes.push({ text: label });
     }
   }
