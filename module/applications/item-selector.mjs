@@ -12,10 +12,6 @@ import { AbstractDocumentSelector } from "@app/abstract-document-selector.mjs";
 export class ItemSelector extends AbstractDocumentSelector {
   /** @hidden */
   static DEFAULT_OPTIONS = {
-    actor: undefined,
-    items: undefined,
-    filterFunc: undefined,
-    selected: null,
     window: {
       title: "PF1.Application.ItemSelector.Title",
     },

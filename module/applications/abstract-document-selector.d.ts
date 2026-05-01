@@ -10,6 +10,8 @@ declare module "./abstract-document-selector.mjs" {
   };
 
   interface AbstractDocumentSelector {
+    new (options: AbstractDocumentSelectorOptions): AbstractDocumentSelector;
+
     options: AbstractDocumentSelectorOptions;
   }
 }

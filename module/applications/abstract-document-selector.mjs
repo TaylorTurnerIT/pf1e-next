@@ -18,7 +18,7 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(NoAutoc
    *
    * @type {string | string[]}
    */
-  #selected;
+  #selected = this.options.selected;
   get selected() {
     if (this.#multiple && !Array.isArray(this.#selected)) {
       return this.#selected ? [this.#selected] : [];
@@ -34,14 +34,14 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(NoAutoc
    *
    * @type {boolean}
    */
-  #multiple;
+  #multiple = this.options.multiple;
 
   /**
    * Declares the maximum number of selections allowed.
    *
    * @type {number | undefined}
    */
-  #maximum;
+  #maximum = this.options.maximum;
 
   /**
    * Number of selected entries
@@ -71,7 +71,9 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(NoAutoc
       width: 350,
     },
     sheetConfig: false,
+    // Custom configuration
     empty: true,
+    multiple: false,
   };
 
   /** @hidden */
@@ -92,20 +94,18 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(NoAutoc
     inputSelector: ".document-list-search input[type='search']",
   });
 
-  /**
-   * @param {AbstractDocumentSelectorOptions} options - Options used to configure the Application instance.
-   */
-  constructor(options) {
-    super(options);
+  _initializeApplicationOptions(options) {
+    options = super._initializeApplicationOptions(options);
 
-    this.#multiple = options?.multiple ?? false;
-    this.#maximum = options?.maximum;
-    this.#selected = options?.selected || "";
+    options.selected ||= "";
 
-    if (this.#multiple && !Array.isArray(this.#selected)) {
+    if (options.multiple && Array.isArray(options.selected)) {
       // Ensure selected is an array. Empty array in case empty string was provided.
-      this.#selected = this.#selected.length ? [this.#selected] : [];
+      if (options.selected) options.selected = [options.selected];
+      else options.selected = [];
     }
+
+    return options;
   }
 
   /** @type {foundry.abstract.Document[]} */
@@ -142,7 +142,7 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(NoAutoc
     if (!this.options.empty) {
       const firstDoc = sections[0].documents[0];
       // #selected could be either a string, an array or not defined
-      if (this.#multiple && this.selected.length === 0) {
+      if (this.multiple && this.selected.length === 0) {
         this.#selected = [firstDoc.id];
       } else {
         this.#selected ||= firstDoc.id;

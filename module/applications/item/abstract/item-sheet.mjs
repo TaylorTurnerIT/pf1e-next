@@ -325,7 +325,6 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     context.isCharged = item.system.isCharged;
     if (context.isCharged) {
       context.defaultChargeFormula = item.system.getDefaultChargeFormula();
-      console.log(context.defaultChargeFormula);
     }
 
     context.limitedUsePeriods = { ...pf1.config.limitedUsePeriods };
@@ -2267,6 +2266,8 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   /**
    * Select Item
    *
+   * @todo Split into item selector and resource selector
+   *
    * @private
    * @this {ItemSheetPF}
    * @param {PointerEvent} event
@@ -2329,6 +2330,13 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
           options.items = this.item.collection.filter((i) => pf1.const.chargeSharingItems.has(i.type));
         }
       }
+    }
+
+    // Pre-select charge source
+    if (isCharge && options.selected) {
+      let selected = options.items?.find((i) => i.system.tag === options.selected);
+      selected ??= this.item.actor?.items.filter(filter).find((i) => i.system.tag === options.selected);
+      if (selected) options.selected = selected._id;
     }
 
     const item = await pf1.utils.dialog.getItem(options);
