@@ -162,7 +162,7 @@ Alters a damage roll to that of another size category.
 | `1`     | Diminutive |
 | `2`     | Tiny       |
 | `3`     | Small      |
-| `4`     | Small      |
+| `4`     | Medium     |
 | `5`     | Large      |
 | `6`     | Huge       |
 | `7`     | Gargantuan |
