@@ -148,7 +148,7 @@ export class ActionItemModel extends BaseItemModel {
   /**
    * Base material
    *
-   * @type {string|null}
+   * @type {string | null}
    */
   get baseMaterial() {
     return this.material?.base?.value || null;
@@ -157,7 +157,7 @@ export class ActionItemModel extends BaseItemModel {
   /**
    * The item's actual material.
    *
-   * @type {string|null}
+   * @type {string | null}
    */
   get normalMaterial() {
     return this.material?.normal?.value || this.baseMaterial;

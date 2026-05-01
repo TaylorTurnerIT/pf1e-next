@@ -5,7 +5,7 @@ export class PF1Tour extends foundry.nue.Tour {
    * This needs manual tracking from the classes that inherit from `PF1Tour` and
    * render the applications themselves.
    *
-   * @type {Map<Application|ApplicationV2>}
+   * @type {Map<Application | ApplicationV2>}
    */
   apps = new Map();
 
@@ -120,7 +120,7 @@ export class PF1Tour extends foundry.nue.Tour {
    * This log functions outputs the given text to the console with Tour ID in the log message.
    *
    * @param {string} text The text to log.
-   * @param {"log"|"debug"|"warn"} loglevel The log level to use.
+   * @param {"log" | "debug" | "warn"} loglevel The log level to use.
    * @param {...any} args Extra arguments to pass to {@link console.info}.
    */
   _log(text, loglevel = "log", ...args) {

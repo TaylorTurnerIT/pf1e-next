@@ -61,7 +61,7 @@ export class SourceModel extends CompactingMixin(foundry.abstract.DataModel) {
   }
 
   /**
-   * @returns {pf1.registry.Source|undefined}
+   * @returns {pf1.registry.Source | void}
    */
   getRegistry() {
     return pf1.registry.sources.get(this.id);

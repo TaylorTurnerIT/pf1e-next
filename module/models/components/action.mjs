@@ -460,7 +460,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    * @param {string} embeddedName
    * @param {string} id
    * @param {object} options
-   * @returns {pf1.models.components.Conditional|undefined}
+   * @returns {pf1.models.components.Conditional | void}
    */
   getEmbeddedDocument(embeddedName, id, options = {}) {
     let result;
@@ -722,7 +722,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    *
    * @remarks - Null if no material is configured in action or item.
    *
-   * @type {string|null}
+   * @type {string | null}
    */
   get normalMaterial() {
     return this.material.normal.value || this.item.normalMaterial || null;
@@ -808,7 +808,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    * Parent actor of the parent item
    *
    * @category Document
-   * @type {ActorPF|undefined}
+   * @type {pf1.documents.actor.ActorPF | void}
    */
   get actor() {
     return this.item?.actor;
@@ -941,7 +941,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    * @param {object} [options.rollData=null] - Pre-determined roll data to pass for determining the charge cost.
    * @param {boolean} [options.minimize=false]
    * @param {boolean} [options.maximize=false]
-   * @returns {Roll|null} - Cost in charges for this action. Null if not charged.
+   * @returns {RollPF | null} - Cost in charges for this action as roll instance. Null if not charged.
    */
   getChargeCostSync({ minimize = false, maximize = false, rollData = null } = {}) {
     if (!this.isCharged) return null;
@@ -997,9 +997,9 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
 
   /**
    * @param {object} [options] - Additional options to configure behavior.
-   * @param {"single"|"min"|"max"} [options.type="single"] - What type of range to query. Either "single" (for a single range increment), "max" or "min".
+   * @param {"single" | "min" | "max"} [options.type="single"] - What type of range to query. Either "single" (for a single range increment), "max" or "min".
    * @param {object} [options.rollData=null] - Specific roll data to pass.
-   * @returns {number|null} The given range, in system configured units, or `null` if no range is applicable.
+   * @returns {number | null} The given range, in system configured units, or `null` if no range is applicable.
    */
   getRange({ type = "single", rollData = null } = {}) {
     const baseRange = this.range.units;
@@ -1086,7 +1086,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    * @param options.primary
    * @param options.held
    * @param options.damageMult
-   * @param {"powerAttack"|"piranhaStrike"|"deadlyAim"} options.type
+   * @param {"powerAttack" | "piranhaStrike" | "deadlyAim"} options.type
    * @returns {number} - Effective multiplier
    */
   getPowerAttackMult({ primary = true, held, damageMult, type } = {}) {
@@ -1214,7 +1214,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    * @remarks
    * - Null if not enhanced.
    *
-   * @type {number|null}
+   * @type {number | null}
    */
   get enhancementBonus() {
     return this.enh?.value ?? this.item.system.enh ?? null;
@@ -2522,7 +2522,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       if (bonuses) {
         const sources = this.item.getAttackSources(this.id, { rollData });
         for (const src of sources) {
-          /** @type {number|string}} */
+          /** @type {number | string}} */
           let value = src.value;
           if (typeof value === "string") {
             const roll = RollPF.safeRollSync(value, rollData, undefined, undefined, { minimize: true });
@@ -2565,7 +2565,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    * @param {boolean} [options.chatMessage=true] - Whether to send a chat message for this action
    * @param {string} [options.dice=pf1.dice.D20RollPF.standardRoll] - The base dice to roll for this action
    * @param {string} [options.rollMode] - The roll mode to use for the chat message
-   * @param {TokenDocument} [options.token] Token this action is for, if any.
+   * @param {pf1.documents.TokenDocumentPF} [options.token] Token this action is for, if any.
    * @param {UseOptions} [options.options={}] Additional use options.
    * @throws {Error} - On some invalid inputs.
    * @throws {TypeError} - On values being wrong type

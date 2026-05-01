@@ -131,7 +131,7 @@ export class ItemCreationEditor extends foundry.applications.api.HandlebarsAppli
   /**
    * Open editor application for defined document.
    *
-   * @param {Actor|Item} document - Item or Actor reference
+   * @param {pf1.documents.item.ItemPF | pf1.documents.actor.ActorPF} document - Item or Actor reference
    * @param {object} [options] - Options passed to the application
    * @returns {Promise<void>} - Promise that resolves once the dialog is closed.
    */

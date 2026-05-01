@@ -53,7 +53,7 @@ export function merge({ ...currency } = {}, type) {
     value ??= 0;
     if (!Number.isFinite(value)) throw new Error(`Invalid currency value "${value}" for type "${type}"`);
     if (value === 0) continue;
-    /** @type {number|undefined} */
+    /** @type {number} */
     const rate = rates[type];
     if (rate) {
       copper += value * rate;

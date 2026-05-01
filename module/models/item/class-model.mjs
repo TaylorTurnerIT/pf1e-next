@@ -525,7 +525,7 @@ export class ClassModel extends BaseItemModel {
    * @param {number} curLevel Current level, before the change.
    * @param {number} newLevel New level, after the change.
    * @param {object} [options] - Additional options
-   * @param {"delete"|"update"|"create"} [options.event] - Relevant event
+   * @param {"delete" | "update" | "create"} [options.event] - Relevant event
    */
   async _onLevelChange(curLevel = 0, newLevel = 0, { event } = {}) {
     const actor = this.parent.actor;

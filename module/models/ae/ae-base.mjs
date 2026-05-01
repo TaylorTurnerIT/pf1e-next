@@ -47,7 +47,7 @@ export class AEBaseModel extends foundry.abstract.TypeDataModel {
   /**
    * Retrieve parent item
    *
-   * @type {Item|null}
+   * @type {pf1.documents.item.ItemPF | null}
    */
   get item() {
     const doc = this.parent?.parent;

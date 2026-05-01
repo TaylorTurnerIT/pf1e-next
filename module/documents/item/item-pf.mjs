@@ -50,11 +50,11 @@ export class ItemPF extends foundry.documents.Item {
    * @param {object} data - Initial item data
    * @param {object} createOptions - Initial item data
    * @param {object} [context] - Additional options.
-   * @param {Actor|null} [context.parent=null] - Parent parameter passed to Item.create() options
-   * @param {string|null} [context.pack=null] - Pack ID parameter passed to Item.create() options
+   * @param {pf1.documents.actor.ActorPF | null} [context.parent=null] - Parent parameter passed to Item.create() options
+   * @param {string | null} [context.pack=null] - Pack ID parameter passed to Item.create() options
    * @param {Array<string>} [context.types] - Item types to limit creation choices to.
    * @param {object} [context.options] - Dialog context options.
-   * @returns {Promise<Item|null>}
+   * @returns {Promise<pf1.documents.item.ItemPF | null>}
    *
    * Synchronized with Foundry VTT v13.347
    */
@@ -116,8 +116,8 @@ export class ItemPF extends foundry.documents.Item {
    * @param {object} context - Context where the name would be used
    * @param {string} [context.type] - Type
    * @param {string} [context.subType] - Document subtype. Nonstandard option.
-   * @param {Document|null} [context.parent] - Parent document
-   * @param {string|null} [context.pack] - Pack this would be within
+   * @param {foundry.abstract.Document | null} [context.parent] - Parent document
+   * @param {string | null} [context.pack] - Pack this would be within
    * @returns {string}
    * Synced with Foundry v13.351
    */
@@ -1182,7 +1182,7 @@ export class ItemPF extends foundry.documents.Item {
   }
 
   /**
-   * @type {object|null}
+   * @type {object | null}
    */
   get alignmentChange() {
     return this.system.alignmentChange
@@ -1283,7 +1283,7 @@ export class ItemPF extends foundry.documents.Item {
    * @category User
    * @param {object} [messageData={}] - Optional data that will be merged into the message data.
    * @param {object} [options=[]] Additional options.
-   * @param {TokenDocument} [options.token] Relevant token if any.
+   * @param {pf1.documents.TokenDocumentPF} [options.token] Relevant token if any.
    * @returns {Promise<ChatMessage | void>} Chat message instance if one was created.
    */
   async displayCard(messageData = {}, { token } = {}) {
@@ -1441,13 +1441,13 @@ export class ItemPF extends foundry.documents.Item {
   /**
    * The item's alignment attributes, or `null` if the item has no alignment attributes
    *
-   * @type {string|null}
+   * @type {string | null}
    */
   get alignments() {
     return this.system.alignments ?? null;
   }
 
-  /** @type {pf1.models.components.Action|undefined} */
+  /** @type {pf1.models.components.Action | void} */
   get defaultAction() {
     const actions = [...this.actions].sort((a, b) => a.sort - b.sort);
     return actions[0];
@@ -1557,14 +1557,14 @@ export class ItemPF extends foundry.documents.Item {
    * @deprecated
    * @category Deprecated
    * @param {object} options - Options
-   * @param {"round"|"minute"|"hour"|"day"|"week"|"combat"|"any"} [options.period="day"] Recharge period. Use "any" to ignore item's configuration.
+   * @param {"round" | "minute" | "hour" | "day" | "week" | "combat" | "any"} [options.period="day"] Recharge period. Use "any" to ignore item's configuration.
    * @param {boolean} [options.exact=false] - Use exact time period. Otherwise "week" for example will also recharge items with "day" period.
    * @param {number} [options.value] - Recharge to specific value, respecting maximum and minimum bounds.
    * @param {boolean} [options.maximize=false] - Recharge to full regardless of recharge formula.
    * @param {boolean} [options.commit=true] - Commit update directly. If false, returns the update data instead.
    * @param {object} [options.rollData] - Roll data instance to use for formulas.
    * @param {object} [options.context] - Update context
-   * @returns {Promise<this|object|undefined>} - Promise for the update, update data object, or undefined (no update needed).
+   * @returns {Promise<pf1.documents.ItemPF | object | void>} - Promise for the update, update data object, or undefined (no update needed).
    */
   async recharge(options) {
     return this.system.recharge?.(options);
@@ -1622,7 +1622,7 @@ export class ItemPF extends foundry.documents.Item {
    * - Most item types don't have associated effect.
    *
    * @abstract
-   * @type {ActiveEffect|null}
+   * @type {pf1.documents.ActiveEffectPF | null}
    */
   get effect() {
     return null;
@@ -1642,7 +1642,7 @@ export class ItemPF extends foundry.documents.Item {
   /**
    * Linked ammunition item if any.
    *
-   * @type {Item|undefined}
+   * @type {pf1.documents.item.ItemPF | void}
    */
   get defaultAmmo() {
     return this.actor?.items.get(this.system.ammo?.default);
@@ -1827,7 +1827,7 @@ export class ItemPF extends foundry.documents.Item {
    * Finds, filters and alters changes relevant to a context, and returns the result (as an array)
    *
    * @remarks - Always returns empty array if no actor is present.
-   * @param {"mattack"|"rattack"|"nattack"|"tattack"|"wdamage"|"sdamage"|"rwdamage"|"twdamage"|"mwdamage"|"ndamage"|"rdamage"|"tdamage"|"mdamage"} context - The given context.
+   * @param {"mattack" | "rattack" | "nattack" | "tattack" | "wdamage" | "sdamage" | "rwdamage" | "twdamage" | "mwdamage" | "ndamage" | "rdamage" | "tdamage" | "mdamage"} context - The given context.
    * @returns {pf1.models.components.Change[]} - The matching changes.
    */
   getContextChanges(context = ["attack"]) {
@@ -2074,7 +2074,7 @@ export class ItemPF extends foundry.documents.Item {
    *
    * @category Flags
    * @param {string} flagName - The name/key of the flag to set.
-   * @param {number|string} value - The flag's new value.
+   * @param {number | string} value - The flag's new value.
    * @param {object} context Update context
    * @returns {Promise<boolean>} Whether something was changed.
    */
@@ -2114,7 +2114,7 @@ export class ItemPF extends foundry.documents.Item {
   /**
    * @category Flags
    * @param {string} flagName - The name/key of the flag to get.
-   * @returns {string|number|undefined} The value stored in the flag.
+   * @returns {string | number | void} The value stored in the flag.
    */
   getItemDictionaryFlag(flagName) {
     const flags = this.system.flags?.dictionary || {};
@@ -2182,7 +2182,7 @@ export class ItemPF extends foundry.documents.Item {
    * @internal
    * @category Links
    * @param {string} type - The type of link.
-   * @param {Item} item - The target item to link to.
+   * @param {pf1.documents.item.ItemPF} item - The target item to link to.
    * @param {object} [options] - Additional options
    * @returns {Promise<boolean>} Whether a link to the item is possible here.
    */
@@ -2295,8 +2295,8 @@ export class ItemPF extends foundry.documents.Item {
    * Creates a link to another item.
    *
    * @category Links
-   * @param {"children"|"charges"|"supplement"|"classAssociations"} type - The type of link.
-   * @param {Item} item - The target item to link into this.
+   * @param {"children" | "charges" | "supplement" | "classAssociations"} type - The type of link.
+   * @param {pf1.documents.item.ItemPF} item - The target item to link into this.
    * @param {object} [extraData] - Additional data to store int he link
    * @param {object} [options] - Additional options
    * @returns {Promise<boolean>} - Whether a link was created.
@@ -2338,7 +2338,7 @@ export class ItemPF extends foundry.documents.Item {
    * @param {object} [options={}] - Additional options
    * @param {Set} [options._results] - Internal use only.
    * @param {boolean} [options.recursive=false] - Retrieved linked items recursively.
-   * @returns {Promise<Item[]|object[]>} - Linked items, or objects with linked items and additional data
+   * @returns {Promise<pf1.documents.item.ItemPF[] | object[]>} - Linked items, or objects with linked items and additional data
    */
   async getLinkedItems(type, includeLinkData = false, { recursive = false, _results } = {}) {
     const items = this.system.links?.[type];
@@ -2380,7 +2380,7 @@ export class ItemPF extends foundry.documents.Item {
    * @param {object} [options={}] - Additional options
    * @param {boolean} [options.recursive=false] - Retrieve links recursively.
    * @param {Set<string>} [options._results] - Internal use only
-   * @returns {Item[]|object[]} Linked items or their compendium index data
+   * @returns {pf1.documents.item.ItemPF[] | object[]} Linked items or their compendium index data
    */
   getLinkedItemsSync(type, { recursive = false, _results } = {}) {
     const links = this.system.links?.[type];
@@ -2408,7 +2408,7 @@ export class ItemPF extends foundry.documents.Item {
    * Get all items linked by any means.
    *
    * @category Links
-   * @returns {Promise<Item[]>} - Linked items
+   * @returns {Promise<pf1.documents.item.ItemPF[]>} - Linked items
    */
   async getAllLinkedItems() {
     const result = [];
@@ -2431,7 +2431,7 @@ export class ItemPF extends foundry.documents.Item {
    * @param {string} uuid - The UUID of the item to remove links to.
    * @param {object} [options={}] - Additional options
    * @param {boolean} [options.commit=true] - Commit changes to database. If false, resulting update data is returned instead.
-   * @returns {Promise<Item|object|undefined>} - Updated document, update data, or undefined
+   * @returns {Promise<pf1.documents.item.ItemPF | object | void>} - Updated document, update data, or undefined
    */
   async removeItemLink(uuid, { commit = true } = {}) {
     const updateData = {};
@@ -2480,7 +2480,7 @@ export class ItemPF extends foundry.documents.Item {
    * @param {object} [options] - Additional options
    * @param {boolean} [options.interactive=false] - Directly triggered from user interaction
    * @param {object} [options.rollData] - Roll data
-   * @returns {Promise<number|null>} Duration in seconds or null if if it has no duration.
+   * @returns {Promise<number | null>} Duration in seconds or null if if it has no duration.
    */
   async getDuration(options) {
     foundry.utils.logCompatibilityWarning(
@@ -2687,7 +2687,7 @@ export class ItemPF extends foundry.documents.Item {
    * @remarks - Only supports weapon item type.
    * @deprecated
    * @category Deprecated
-   * @param {Item} item - Source item
+   * @param {pf1.documents.item.ItemPF} item - Source item
    * @throws {Error} - On unsupported type
    * @returns {AttackData} - Attack item data
    */
@@ -2749,7 +2749,7 @@ export class ItemPF extends foundry.documents.Item {
    *
    * @deprecated Use {@link pf1.models.item.SpellModel#spellbook} instead.
    * @category Deprecated
-   * @type {object|undefined}
+   * @type {object | void}
    */
   get spellbook() {
     foundry.utils.logCompatibilityWarning("ItemSpellPF#spellbook is deprecated in favor of SpellModel#spellbook()", {

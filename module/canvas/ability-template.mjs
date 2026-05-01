@@ -37,7 +37,7 @@ export class AbilityTemplate extends MeasuredTemplatePF {
    * @param {object} [data.flags] - Additional flags stored on the template
    * @param {object} [options]
    * @param {pf1.models.components.Action} [options.action]
-   * @returns {AbilityTemplate|null} - The template object, or null if the data does not produce a template
+   * @returns {AbilityTemplate | null} - The template object, or null if the data does not produce a template
    */
   static fromData(data, { action } = {}) {
     const { type, distance, flags } = data;

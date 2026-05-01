@@ -50,7 +50,7 @@ export class MigrationState {
   }
 
   /**
-   * @param {MigrationCategory|MigrationState} category - Category or the overall state
+   * @param {MigrationCategory | MigrationState} category - Category or the overall state
    * @param {object} info - Category or state specific data
    */
   emit(category, info) {

@@ -147,7 +147,7 @@ export class MigrationCategory {
    * @remarks
    * - Null if no entry is being processed currently.
    *
-   * @type {string|null}
+   * @type {string | null}
    */
   get currentName() {
     const current = this.current;

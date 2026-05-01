@@ -264,7 +264,7 @@ export class BuffModel extends ActionItemModel {
    * @param {object} [options] - Additional options
    * @param {boolean} [options.interactive=false] - Directly triggered from user interaction
    * @param {object} [options.rollData] - Roll data
-   * @returns {Promise<number|null>} Duration in seconds or null if if it has no duration.
+   * @returns {Promise<number | null>} Duration in seconds or null if if it has no duration.
    */
   async getDuration({ rollData, interactive = false } = {}) {
     const { units, value: formula } = this.duration;
@@ -301,7 +301,7 @@ export class BuffModel extends ActionItemModel {
   /**
    * Retrieve associated tracking Active Effect
    *
-   * @type {ActiveEffect|undefined}
+   * @type {pf1.documents.ActiveEffectPF | void}
    */
   get effect() {
     return this.parent.effects.find((ae) => ae.type === "buff" && ae.getFlag("pf1", "tracker") === true);

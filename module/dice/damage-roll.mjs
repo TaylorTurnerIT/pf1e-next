@@ -58,7 +58,7 @@ export class DamageRoll extends RollPF {
    * The type of this damage roll.
    *
    * @see {@link DamageRoll.TYPES}
-   * @type {"normal"|"crit"|"nonCrit"}
+   * @type {"normal" | "crit" | "nonCrit"}
    */
   get type() {
     return this.options.type;

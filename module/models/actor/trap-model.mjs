@@ -285,7 +285,7 @@ export class TrapModel extends BaseActorModel {
    * Roll a perception check for the trap
    *
    * @param {ActorRollOptions} options Options for the roll
-   * @returns {Promise<ChatMessage|object|void>} - The chat message if one was created, or its data if not. `void` if the roll was cancelled.
+   * @returns {Promise<pf1.documents.ChatMessagePF | object | void>} - The chat message if one was created, or its data if not. `void` if the roll was cancelled.
    */
   async rollPerception(options = {}) {
     const actor = this.parent;

@@ -31,7 +31,7 @@ export class TokenRulerPF extends CONFIG.Token.rulerClass {
   /**
    * @experimental
    * @param {string} type
-   * @returns {MovementInfo|undefined}
+   * @returns {MovementInfo | void}
    */
   getMovement(type) {
     /** @type {TokenDocumentPF} */

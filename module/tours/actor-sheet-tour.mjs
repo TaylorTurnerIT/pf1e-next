@@ -2,7 +2,7 @@ import { PF1Tour } from "./base-tours.mjs";
 
 export class PF1ActorSheetTour extends PF1Tour {
   /**
-   * @type {Application|foundry.applications.api.ApplicationV2}
+   * @type {Application | foundry.applications.api.ApplicationV2}
    */
   activeSheet = null;
 

@@ -188,9 +188,9 @@ export class ActorPF extends foundry.documents.Actor {
    * @override
    * @hidden
    * @category Foundry API
-   * @param {Item|Actor} parent - Parent document
-   * @param {"items"|"effects"} collection - Collection name
-   * @param {Item[]|ActiveEffect[]} documents - Created documents
+   * @param {pf1.documents.item.ItemPF | pf1.documents.actor.ActorPF} parent - Parent document
+   * @param {"items" | "effects"} collection - Collection name
+   * @param {pf1.documents.item.ItemPF[] | pf1.documents.ActiveEffectPF[]} documents - Created documents
    * @param {object[]} result - Creation data for the documents
    * @param {object} context - Create context options
    * @param {string} userId - Triggering user's ID
@@ -216,7 +216,7 @@ export class ActorPF extends foundry.documents.Actor {
    *
    * @internal
    * @category Internal
-   * @param {ActiveEffect[]} documents - Updated active effect documents
+   * @param {pf1.documents.ActiveEffectPF[]} documents - Updated active effect documents
    * @returns {Promise<object>} - Result from {@link ActorPF.setConditions}
    */
   async _handleConditionTracks(documents) {
@@ -256,9 +256,9 @@ export class ActorPF extends foundry.documents.Actor {
    * @override
    * @hidden
    * @category Foundry API
-   * @param {*} parent - Parent document
-   * @param {"items"|"effects"} collection - Collection name
-   * @param {Item|ActiveEffect[]} documents - Document array
+   * @param {pf1.documents.actor.ActorPF} parent - Parent document
+   * @param {"items" | "effects"} collection - Collection name
+   * @param {pf1.documents.item.ItemPF[] | pf1.documents.ActiveEffectPF[]} documents - Document array
    * @param {string[]} ids - Document ID array
    * @param {object} context - Delete context
    * @param {string} userId - User ID
@@ -868,7 +868,7 @@ export class ActorPF extends foundry.documents.Actor {
       }
       case "system.traits.eres":
       case "system.traits.dr": {
-        /** @type {"eres"|"dr"} */
+        /** @type {"eres" | "dr"} */
         const traitId = path.split(".").pop();
         /** @type {pf1.models.actor.abstract.BaseCharacterModel} */
         const system = this.system;
@@ -1091,7 +1091,7 @@ export class ActorPF extends foundry.documents.Actor {
    * Returns first active owner, favoring players and uses active GM as fallback.
    *
    * @category Advanced
-   * @type {User|null}
+   * @type {foundry.documents.User | null}
    */
   get activeOwner() {
     const firstOwner =
@@ -1136,7 +1136,7 @@ export class ActorPF extends foundry.documents.Actor {
    * @param {Combat} [options.combat] Combat to expire data in, if relevant
    * @param {number} [options.worldTime] - World time
    * @param {number} [options.timeOffset=0] Time offset from world time
-   * @param {"turnStart"|"turnEnd"|"combat"|"time"} [options.event] - Expiration event
+   * @param {"turnStart" | "turnEnd" | "combat" | "time"} [options.event] - Expiration event
    * @param {number} [options.initiative] - Initiative based expiration marker
    * @param {DocumentModificationContext} [context] Document update context
    * @throws {Error} - With insufficient permissions to control the actor.
@@ -1231,7 +1231,7 @@ export class ActorPF extends foundry.documents.Actor {
    * @param {boolean} [options.active] - Force active state
    * @param {boolean} [options.overlay=false] - Overlay effect
    * @param {boolean} [options.interaction=true] - Nonstandard. Is this triggered by user interaction?
-   * @returns {Promise<ActiveEffect|boolean|undefined>}
+   * @returns {Promise<pf1.documents.ActiveEffectPF | boolean | void>}
    *
    * Synced with Foundry v13.342
    */
@@ -1622,7 +1622,7 @@ export class ActorPF extends foundry.documents.Actor {
    * @abstract
    * @category Advanced
    * @param {MovementType} type
-   * @returns {MovementInfo|undefined}
+   * @returns {MovementInfo | void}
    */
   getMovement(type) {
     return this.system.getMovement?.(type);
@@ -1668,8 +1668,8 @@ export class ActorPF extends foundry.documents.Actor {
    *
    * @internal
    * @category Internal
-   * @param {Item} classes - Class items. Must be already sorted as needed.
-   * @returns {Array<Item[]>} - Array of class groups in order of priority
+   * @param {pf1.documents.item.ItemPF} classes - Class items. Must be already sorted as needed.
+   * @returns {Array<pf1.documents.item.ItemPF[]>} - Array of class groups in order of priority
    */
   static _getCategorizedClasses(classes) {
     const pc = [],
@@ -1750,9 +1750,9 @@ export class ActorPF extends foundry.documents.Actor {
    * @category User
    * @param {object} [options={}] Additional options
    * @param {string | null} [options.rollMode=null]   The roll mode to use for the roll; defaults to the user's current preference when `null`.
-   * @param {TokenDocument} [options.token] Relevant token if any.
+   * @param {pf1.documents.TokenDocumentPF} [options.token] Relevant token if any.
    * @throws {Error}
-   * @returns {Promise<ChatMessage|undefined>} - Created message
+   * @returns {Promise<pf1.documents.ChatMessagePF | void>} - Created message
    */
   async displayDefenseCard(options) {
     if (typeof this.system.displayDefenseCard !== "function") {
@@ -1903,7 +1903,7 @@ export class ActorPF extends foundry.documents.Actor {
    *
    * @category User
    * @param {string} conditionId - A direct condition key, as per {@link pf1.registry.conditions}, such as `shaken` or `dazed`.
-   * @param {object|boolean} enabled - Whether to enable (true) the condition, or disable (false) it. Or object for merging into the active effect as part of enabling.
+   * @param {object | boolean} enabled - Whether to enable (true) the condition, or disable (false) it. Or object for merging into the active effect as part of enabling.
    * @param {object} [context] Update context
    * @returns {Promise<object>} Condition ID to boolean mapping of actual updates.
    */
@@ -2099,7 +2099,7 @@ export class ActorPF extends foundry.documents.Actor {
    * @category User
    * @param {number} value - Value to adjust health by. Positive values deal damage, negative values heal.
    * @param {ApplyDamageOptions} [options] Additional options. This object will be transformed in-place as the damage application is processed.
-   * @returns {Promise<Actor|false>} - Updated actor or false.
+   * @returns {Promise<pf1.documents.actor.ActorPF | false>} - Updated actor or false.
    */
   async applyDamage(value = 0, options = {}) {
     options = { ...options, value };
@@ -2236,7 +2236,7 @@ export class ActorPF extends foundry.documents.Actor {
    * @param {number} value - The amount of damage to deal. Negative values heal instead.
    * @param {TargetedApplyDamageOptions} [options] - Object containing default settings for overriding
    * @throws {Error} - If no valid targets are provided.
-   * @returns {Promise<false|Actor[]>} - False if cancelled or array of updated actors.
+   * @returns {Promise<pf1.documents.actor.ActorPF[] | false>} - False if cancelled or array of updated actors.
    */
   static async applyDamage(value = 0, options = {}) {
     // Get targets if none are provided
@@ -2326,7 +2326,7 @@ export class ActorPF extends foundry.documents.Actor {
    * @param {number} value - Value to add to temp HP
    * @param {object} [options] - Additional options
    * @param {boolean} [options.set] - If true, the temporary hit points are set to the provide value instead of added to existing.
-   * @returns {Promise<this|undefined>} - Updated document or undefined if no update occurred
+   * @returns {ReturnType<typeof this.update>} - Updated document or undefined if no update occurred
    */
   async addTempHP(value, { set = false } = {}) {
     /** @type {pf1.applications.settings.HealthConfigModel} */
@@ -2345,7 +2345,7 @@ export class ActorPF extends foundry.documents.Actor {
    *
    * @category User
    * @param {string} tag - Desired tag.
-   * @returns {Item|undefined} - Matching item or undefined if no item is found.
+   * @returns {pf1.documents.item.ItemPF | void} - Matching item or undefined if no item is found.
    */
   getItemByTag(tag) {
     return this.items.find((o) => o.system.tag === tag);
@@ -2368,7 +2368,7 @@ export class ActorPF extends foundry.documents.Actor {
    *
    * @category User
    * @param {RechargeActorItemsOptions} [options] - Additional options
-   * @returns {Promise<Item[]|object[]>} - Result of an update or the update data.
+   * @returns {Promise<pf1.documents.item.ItemPF[] | object[]>} - Result of an update or the update data.
    */
   async rechargeItems({ commit = true, ...rechargeOptions } = {}) {
     const itemUpdates = [];
@@ -2464,9 +2464,9 @@ export class ActorPF extends foundry.documents.Actor {
    *
    * @deprecated
    * @category Deprecated
-   * @param {ActorSize|number} size - Actor size as size key or number
+   * @param {ActorSize | number} size - Actor size as size key or number
    * @param {ActorStature} stature - Actor stature
-   * @returns {{melee:number,reach:number}} - Ranges
+   * @returns {{melee:number, reach:number}} - Ranges
    */
   static getReach(size = "med", stature = "tall") {
     let effectiveSize = typeof size === "number" ? size : pf1.utils.Size.getIndex(size);
@@ -2650,7 +2650,7 @@ export class ActorPF extends foundry.documents.Actor {
    * @todo - Move implementation details to data models
    *
    * @category Inventory Management
-   * @param {"currency"|"altCurrency"} [category="currency"] - Currency category.
+   * @param {"currency" | "altCurrency"} [category="currency"] - Currency category.
    * @param {object} [options] - Additional options
    * @param {boolean} [options.inLowestDenomination=true] - Return result in lowest denomination (default copper). If false, returns standard currency (default gold) instead.
    * @returns {number} - Total currency in category.
@@ -2696,7 +2696,7 @@ export class ActorPF extends foundry.documents.Actor {
    *
    * @deprecated - Since PF1 vNEXT
    * @category Deprecated
-   * @param {"currency"|"altCurrency"} [category="currency"] - Currency category, altCurrency is for weightless
+   * @param {"currency" | "altCurrency"} [category="currency"] - Currency category, altCurrency is for weightless
    * @param {CoinType} [type="pp"] - Target currency.
    * @returns {Promise<this>|undefined} Updated document or undefined if no update occurred.
    */
@@ -3041,7 +3041,7 @@ export class ActorPF extends foundry.documents.Actor {
    *
    * @param {string} skillId - The skill id (e.g. "per", "prf.prf1", or "crf.alchemy")
    * @param {ActorRollOptions} [options={}] - Options which configure how the skill check is rolled
-   * @returns {Promise<ChatMessage|object|void>} - The chat message if one was created, or its data if not. `void` if the roll was cancelled.
+   * @returns {Promise<pf1.documents.ChatMessagePF | object | void>} - The chat message if one was created, or its data if not. `void` if the roll was cancelled.
    */
   async rollSkill(skillId, options = {}) {
     if (!this.isOwner) {
@@ -3189,7 +3189,7 @@ export class ActorPF extends foundry.documents.Actor {
    *
    * @category User
    * @param {ActorRollOptions} [options] - Additional options
-   * @returns {Promise<ChatMessage|object|void>} The chat message if one was created, or its data if not. `void` if the roll was cancelled.
+   * @returns {Promise<pf1.documents.ChatMessagePF | object | void>} The chat message if one was created, or its data if not. `void` if the roll was cancelled.
    */
   async rollBAB(options = {}) {
     if (!this.isOwner) {
@@ -3242,7 +3242,7 @@ export class ActorPF extends foundry.documents.Actor {
    * @param {boolean | string} [options.maneuver=false] - Whether this is weapon or maneuver check.
    * @param {boolean} [options.ranged=false] - Melee or ranged.
    * @param {boolean} [options.ability] - Attack ability. If not defined, appropriate one is chosen based on the ranged option. Set to null to disable.
-   * @returns {Promise<ChatMessage|object|void>} The chat message if one was created, or its data if not. `void` if the roll was cancelled.
+   * @returns {Promise<pf1.documents.ChatMessagePF | object | void>} The chat message if one was created, or its data if not. `void` if the roll was cancelled.
    */
   async rollAttack({ maneuver = false, ranged = false, ability, ...options } = {}) {
     if (!this.isOwner) {
@@ -3354,7 +3354,7 @@ export class ActorPF extends foundry.documents.Actor {
    * @category User
    * @param {string} bookId Spellbook identifier
    * @param {ActorRollOptions} [options={}] Roll options
-   * @returns {Promise<ChatMessage|object|void>} The chat message if one was created, or its data if not. `void` if the roll was cancelled.
+   * @returns {Promise<pf1.documents.ChatMessagePF | object | void>} The chat message if one was created, or its data if not. `void` if the roll was cancelled.
    */
   async rollCL(bookId, options = {}) {
     const spellbook = this.system.spells[bookId];
@@ -3429,7 +3429,7 @@ export class ActorPF extends foundry.documents.Actor {
    * @category User
    * @param {string} bookId Spellbook identifier
    * @param {ActorRollOptions} [options={}] Roll options
-   * @returns {Promise<ChatMessage|object|void>} The chat message if one was created, or its data if not. `void` if the roll was cancelled.
+   * @returns {Promise<pf1.documents.ChatMessagePF | object | void>} The chat message if one was created, or its data if not. `void` if the roll was cancelled.
    */
   async rollConcentration(bookId, options = {}) {
     const spellbook = this.system.spells[bookId];
@@ -3529,12 +3529,12 @@ export class ActorPF extends foundry.documents.Actor {
    * @param {boolean} [options.createCombatants=false] - Create new Combatant entries for tokens associated with this actor.
    * @param {boolean} [options.rerollInitiative=false] - Reroll initiative for existing Combatants
    * @param {object} [options.initiativeOptions] - Options to pass to {@link CombatPF.rollInitiative()}
-   * @param {string|null} [options.dice=null] - Formula override for dice to roll
-   * @param {string|null} [options.bonus=null] - Formula for bonus to initiative
+   * @param {string | null} [options.dice=null] - Formula override for dice to roll
+   * @param {string | null} [options.bonus=null] - Formula for bonus to initiative
    * @param {boolean} [options.skipDialog] - Skip roll dialog
    * @param {string} [options.rollMode] - Roll mode override
    * @param {TokenDocumentPF} [options.token=this.token] - For which token this initiative roll is for
-   * @returns {Promise<pf1.documents.CombatPF|null>} The updated Combat document in which initiative was rolled, or null if no initiative was rolled
+   * @returns {Promise<pf1.documents.CombatPF | null>} The updated Combat document in which initiative was rolled, or null if no initiative was rolled
    */
   async rollInitiative({
     createCombatants = false,
@@ -3620,7 +3620,7 @@ export class ActorPF extends foundry.documents.Actor {
    * @category Deprecated
    * @param {SaveId} saveId Identifier for saving throw type.
    * @param {ActorRollOptions} [options={}] Roll options.
-   * @returns {Promise<ChatMessage|object|void>} The chat message if one was created, or its data if not. `void` if the roll was cancelled.
+   * @returns {Promise<pf1.documents.ChatMessagePF | object | void>} The chat message if one was created, or its data if not. `void` if the roll was cancelled.
    */
   async rollSavingThrow(saveId, options = {}) {
     return this.system.rollSave(saveId, options);
@@ -3638,7 +3638,7 @@ export class ActorPF extends foundry.documents.Actor {
    * @category User
    * @param {AbilityId} abilityId - The ability ID (e.g. "str")
    * @param {ActorRollOptions} [options={}] - Additional options
-   * @returns {Promise<ChatMessage|object|void>} The chat message if one was created, or its data if not. `void` if the roll was cancelled.
+   * @returns {Promise<pf1.documents.ChatMessagePF | object | void>} The chat message if one was created, or its data if not. `void` if the roll was cancelled.
    */
   async rollAbilityTest(abilityId, options = {}) {
     if (!this.isOwner) {
@@ -3926,7 +3926,7 @@ export class ActorPF extends foundry.documents.Actor {
    *
    * @internal
    * @throws {Error} - On invalid parameters
-   * @returns {Promise<TokenDocument[]|null>} - Updated token documents, or null if no update was performed.
+   * @returns {Promise<pf1.documents.TokenDocumentPF[] | null>} - Updated token documents, or null if no update was performed.
    */
   async _updateTokenSize() {
     const scene = canvas.scene;
@@ -3973,7 +3973,7 @@ export class ActorPF extends foundry.documents.Actor {
    *
    * @deprecated Use {@link pf1.utils.internal.parseResistances} instead.
    * @category Deprecated
-   * @param {"dr"|"eres"} resistanceType Value to check resistances for.
+   * @param {"dr" | "eres"} resistanceType Value to check resistances for.
    * @returns {Record<string,string>} Entry to label mapping of resistances or reductions.
    */
   parseResistances(resistanceType) {
@@ -4005,8 +4005,8 @@ export class ActorPF extends foundry.documents.Actor {
    * @deprecated
    * @internal
    * @category Deprecated
-   * @param {object|string} entry
-   * @param {"dr"|"er"} [resistanceType]
+   * @param {object | string} entry
+   * @param {"dr" | "er"} [resistanceType]
    * @returns {ParsedResistanceEntry}
    */
   _parseResistanceEntry(entry, resistanceType = "dr") {
@@ -4198,10 +4198,10 @@ export class ActorPF extends foundry.documents.Actor {
    * @deprecated
    * @category Deprecated
    * @param {object} [casting] - Book casting configuration
-   * @param {"prepared"|"spontaneous"|"hybrid"} [casting.type="prepared"] - Spellbook type
-   * @param {"high"|"med"|"low"} [casting.progression="high"] - Casting progression type
+   * @param {"prepared" | "spontaneous" | "hybrid"} [casting.type="prepared"] - Spellbook type
+   * @param {"high" | "med" | "low"} [casting.progression="high"] - Casting progression type
    * @param {string} [casting.ability="int"] - Spellcasting ability score ID
-   * @param {"arcane"|"divine"|"psychic"|"alchemy"} [casting.spells="arcane"] - Spell/spellcasting type
+   * @param {"arcane" | "divine" | "psychic" | "alchemy"} [casting.spells="arcane"] - Spell/spellcasting type
    * @param {string} [casting.class="_hd"] - Class tag
    * @param {boolean} [casting.cantrips=true] - Has cantrips?
    * @param {number} [casting.domain=1] - Domain/School slots
@@ -4282,7 +4282,7 @@ export class ActorPF extends foundry.documents.Actor {
    * @param {string} skillId - Skill ID
    * @param {object} [options] - Additional options
    * @param {{skills: Record<string, SkillData>}} [options.rollData] - Roll data instance to use.
-   * @returns {SkillInfo|null} - Skill information or null if the skill was not found
+   * @returns {SkillInfo | null} - Skill information or null if the skill was not found
    */
   getSkillInfo(skillId, { rollData } = {}) {
     const skillIdParts = skillId.split(".");
@@ -4345,7 +4345,7 @@ export class ActorPF extends foundry.documents.Actor {
    * @param {object} [options] Additional options
    * @param {boolean} [options.commit=true] If false, return update data object instead of directly updating the actor.
    * @param {object} [options.rollData] Roll data
-   * @returns {Promise<this|object>} Result of update or the update data.
+   * @returns {Promise<ReturnType<typeof this.update> | object | void>} Result of update or the update data.
    */
   async resetSpellbookUsage({ commit = true, rollData } = {}) {
     const updateData = {};
@@ -4396,7 +4396,7 @@ export class ActorPF extends foundry.documents.Actor {
    * @param {object} [options] Additional options
    * @param {boolean} [options.damageResistances=true] If false, damage resistances (DR, ER) are omitted.
    * @param {boolean} [options.damageVulnerabilities=true] If false, damage vulnerabilities are omitted.
-   * @returns {*} - Header data
+   * @returns {Array<*>} - Header data
    */
   getDefenseHeaders({ damageResistances = true, damageVulnerabilities = true } = {}) {
     const system = this.system;

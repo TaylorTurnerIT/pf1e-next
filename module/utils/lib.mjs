@@ -143,7 +143,7 @@ export class CR {
    * Return the amount of experience granted by killing a creature of a certain CR.
    *
    * @param {number} cr - The creature's challenge rating
-   * @returns {number|void} - The amount of experience granted per kill. Or undefined if the CR was invalid.
+   * @returns {number | void} - The amount of experience granted per kill. Or undefined if the CR was invalid.
    */
   static getXP(cr) {
     if (cr < 1) return Math.floor(Math.max(400 * cr, 0));
@@ -247,7 +247,7 @@ export class Alignment {
   /**
    * Returns the number of steps between two different alignments
    *
-   * @param {string|Alignment} alignment - The alignment to compare it to
+   * @param {string | Alignment} alignment - The alignment to compare it to
    * @returns {number} - The number of steps between the two alignments
    */
   stepsTo(alignment) {
@@ -304,8 +304,8 @@ export class Alignment {
   /**
    * Returns the number of steps between two different alignments.
    *
-   * @param {Alignment|string} alignment1 - The base alignment
-   * @param {Alignment|string} alignment2 - The alignment to compare it to
+   * @param {Alignment | string} alignment1 - The base alignment
+   * @param {Alignment | string} alignment2 - The alignment to compare it to
    * @returns {number} - The number of steps between the two alignments
    */
   static stepsBetween(alignment1, alignment2) {
@@ -315,7 +315,7 @@ export class Alignment {
   /**
    * Turn an arbitrary input into an alignment object, if possible.
    *
-   * @param {string|Alignment} align - Alignment string or instance.
+   * @param {string | Alignment} align - Alignment string or instance.
    * @returns {Alignment} - An alignment instance
    */
   static parse(align) {
@@ -383,7 +383,7 @@ export class Size {
  * ```
  *
  * @param {number} value - The value (in feet) to convert.
- * @param {"ft"|"mi"|"in"} type - The original type to convert from. Either 'ft' (feet, default),
+ * @param {"ft" | "mi" | "in"} type - The original type to convert from. Either 'ft' (feet, default),
  *                                'mi' (miles, in which case the result is in km (metric)),
  *                                or 'in' (inches, in which case the result is in cm (metric))
  * @returns {[range:number, unit:string]} An array containing the converted value in index 0 and the new unit key in index 1 (for use in {@link pf1.config.measureUnits}, for example)
@@ -449,10 +449,10 @@ export function simplifyRange(range, type = "ft") {
  * @deprecated
  * @category Deprecated
  * @param {number} value - The value (in the world's measurement unit) to convert back.
- * @param {"ft"|"mi"|"in"} type - The target type to convert back to. Either 'ft' (feet, default),
+ * @param {"ft" | "mi" | "in"} type - The target type to convert back to. Either 'ft' (feet, default),
  *                                'mi' (miles, in which case the expected given value should be in km (metric)),
  *                                or 'in' (inches, in which case the expected given value should be in cm (metric))
- * @returns {[range:number, unit:"ft"|"mi"|"in"]} The resulting value and unit
+ * @returns {[range:number, unit:"ft" | "mi" | "in"]} The resulting value and unit
  */
 export const convertDistanceBack = (value, type = "ft") => {
   foundry.utils.logCompatibilityWarning(
@@ -477,7 +477,7 @@ export const convertDistanceBack = (value, type = "ft") => {
  *
  * @param {number} value - Distance
  * @param {string} type - Input format. Defaults to currently active base unit (ft for imperial, m for metric).
- * @returns {[range:number, unit:"ft"|"mi"|"in"]} The resulting value and unit
+ * @returns {[range:number, unit:"ft" | "mi" | "in"]} The resulting value and unit
  */
 export function getStandardDistance(value, type) {
   value ??= 0;
@@ -506,10 +506,10 @@ export function getStandardDistance(value, type) {
  * pf1.utils.swapDistance(1, "in"); // => [2.5, "cm"]
  * ```
  * @param {number} value - A numeric value representing the length of the distance
- * @param {"ft"|"m"|"mi"|"in"|"cm"|"km"} type - The distance unit
+ * @param {"ft" | "m" | "mi" | "in" | "cm" | "km"} type - The distance unit
  * @param {boolean} exact - If true, conversions are by tactical map logic (5ft = 1.5m). If false, exact conversions are used.
  * @throws {Error} - On invalid parameters.
- * @returns {[range:number, unit:"ft"|"m"|"mi"|"in"|"cm"|"km"]} - The resulting value and unit
+ * @returns {[range:number, unit:"ft" | "m" | "mi" | "in" | "cm" | "km"]} - The resulting value and unit
  */
 export function swapDistance(value, type, exact = false) {
   if (!Number.isFinite(value)) throw new Error("value parameter must be a number");
@@ -569,7 +569,7 @@ export function getBaseDistance(value, type) {
  * pf1.utils.swapWeight(10, "lbs"); // => 5
  * ```
  * @param {number} value - Pounds or kilos
- * @param {"kg"|"lbs"} type - Type the value is in
+ * @param {"kg" | "lbs"} type - Type the value is in
  * @throws {Error} - On invalid parameters.
  * @returns {number} - Pounds or kilos, opposite of what set type was
  */
@@ -700,7 +700,7 @@ export const naturalSort = (
  *
  * @param {string} uuid - UUID to journal or journal page
  * @param {object} [options={}] - Additional rendering options
- * @returns {JournalEntry|JournalEntryPage|null} - Opened document
+ * @returns {foundry.documents.JournalEntry | foundry.documents.JournalEntryPage | null} - Opened document
  */
 export async function openJournal(uuid, options = {}) {
   const journal = await fromUuid(uuid);
@@ -725,7 +725,7 @@ export async function openJournal(uuid, options = {}) {
     journal.sheet.render(true, { editable: false, ...options });
   }
 
-  return journal;
+  return journal ?? null;
 }
 
 /**
@@ -799,7 +799,7 @@ function uniquePermutations(perm) {
  * @param {string} searchTerm - The name of the Document being searched for
  * @param {object} [options] - Provides a filter to limit search to specific packs or Document types
  * @param {string[]} [options.packs] - An array of packs to search in
- * @param {"Actor"|"Item"|"Scene"|"JournalEntry"|"Macro"|"RollTable"|"Playlist"} [options.type] - A Document type to limit which packs are searched in
+ * @param {"Actor" | "Item" | "Scene" | "JournalEntry" | "Macro" | "RollTable" | "Playlist"} [options.type] - A Document type to limit which packs are searched in
  * @param {string} [options.docType] - Document type, such as "loot" or "npc"
  * @param {boolean} [options.disabled=false] - Include packs disabled for compendium browser.
  * @returns {{pack: CompendiumCollection, index: object}|false} The index and pack containing it or undefined if no match is found
@@ -891,7 +891,7 @@ export async function enrichHTMLUnrolled(content, options = {}) {
  * Resolve range formula to numeric value.
  *
  * @param {string} [formula] Range formula. Only used with "mi", "ft", "m", "km" and similar types.
- * @param {"natural"|"melee"|"touch"|"reach"|"close"|"medium"|"long"|"mi"} [type="ft"] Formula type
+ * @param {"natural" | "melee" | "touch" | "reach" | "close" | "medium" | "long" | "mi"} [type="ft"] Formula type
  * @param {object} [rollData] Roll data for evaluating the formula
  * @returns {number} Range in feet for the defined formula
  */
@@ -1089,11 +1089,11 @@ export function limit(callback, ms = 100) {
  * @param {object} [options] - Options for which actors to fetch.
  * @param {Array<string>|null} [options.types] - Array of actor types to accept. Returns all if undefined.
  * @param {boolean} [options.base=true] - Return base actors (from game.actors).
- * @param {string|Scene|null} [options.scene] - Specific scene. Sets `scenes` and `base` to false.
+ * @param {string | foundry.documents.Scene | null} [options.scene] - Specific scene. Sets `scenes` and `base` to false.
  * @param {boolean} [options.scenes=false] - All scenes.
  * @param {boolean} [options.linked=true] - Get linked actors from scenes.
  * @param {boolean} [options.unlinked=true] - Get unlinked actors from scenes.
- * @param {Array<string|User>} [options.users=[game.user]] - Test specific users permission, either User instances or user IDs. Defaults to current user.
+ * @param {Array<string | foundry.documents.User>} [options.users=[game.user]] - Test specific users permission, either User instances or user IDs. Defaults to current user.
  * @param {string | number} [options.ownership=CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER] - What permission level (`CONST.DOCUMENT_OWNERSHIP_LEVELS`) to test user for, if user is defined.
  *
  * @yields {Actor} - Relevant actors
@@ -1178,7 +1178,7 @@ export function parseAlignment(align) {
  * @experimental
  * @param {number} number - Number to adjust
  * @param {number} [decimals] - Maximum number of decimals
- * @param {"floor"|"ceil"|"round"} [method] - Rounding method.
+ * @param {"floor" | "ceil" | "round"} [method] - Rounding method.
  * @returns {number} - Adjusted number
  */
 export function limitPrecision(number, decimals = 2, method = "floor") {

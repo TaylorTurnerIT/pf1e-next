@@ -10,7 +10,7 @@ import { TokenSelector } from "@root/applications/token-selector.mjs";
  * This is simplified interface to {@link pf1.applications.ActorSelector}
  *
  * @param {GetActorOptions} options - Selection options
- * @returns {Promise<Actor|string|null>} - Actor or null if cancelled.
+ * @returns {Promise<pf1.documents.actor.ActorPF | string | null>} - Actor or null if cancelled.
  */
 export async function getActor(options) {
   options.document ??= true;
@@ -25,7 +25,7 @@ export async function getActor(options) {
  *
  * @param {GetTargetOptions} options - Selection options
  * @param {Array<string>} [ignoreDisp] - Dispositions to ignore. By default secret disposition is ignored.
- * @returns {Promise<TokenDocument | TokenDocument[] | string | string[] | null>} - Target or null if cancelled.
+ * @returns {Promise<pf1.documents.TokenDocumentPF | pf1.documents.TokenDocumentPF[] | string | string[] | null>} - Target or null if cancelled.
  */
 export async function getToken(options, ignoreDisp = [CONST.TOKEN_DISPOSITIONS.SECRET]) {
   options.document ??= true;
@@ -52,7 +52,7 @@ export async function getToken(options, ignoreDisp = [CONST.TOKEN_DISPOSITIONS.S
  * This is simplified interface to {@link pf1.applications.ItemSelector}
  *
  * @param {GetItemOptions} options - Options
- * @returns {Promise<Item|string|null|false>} - Chosen item, null if cancelled, or false if none option was used.
+ * @returns {Promise<pf1.documents.item.ItemPF | string | null | false>} - Chosen item, null if cancelled, or false if none option was used.
  */
 export async function getItem(options = {}) {
   options.document ??= true;
@@ -102,7 +102,7 @@ export async function getItem(options = {}) {
  * @param {string[]} [options.classes=[]] CSS classes to add.
  * @param {Function} [options.render] Render callback. Passed onto DialogV2.
  * @param {object} [options.dialog={}] Additional dialog options. Merged with the other DialogV2 options.
- * @returns {Promise<number|null>} Provided value or null if dialog was cancelled.
+ * @returns {Promise<number | null>} Provided value or null if dialog was cancelled.
  */
 export async function getNumber({
   title,

@@ -87,7 +87,7 @@ export async function addItems(model, actor, curLevel = 0, newLevel = 0, { assoc
  * @param {pf1.documents.actor.ActorPF} actor - Actor document to which add the items.
  * @param {number} [newLevel=0] New level, after the change.
  * @param {object} [options] - Additional options
- * @param {"delete"|"update"|"create"} [options.event] - Relevant event.
+ * @param {"delete" | "update" | "create"} [options.event] - Relevant event.
  */
 export async function removeItems(model, actor, newLevel = 0, { event } = {}) {
   // TODO (#2877): check whether we want to maintain `classAssociations` name or change it to `supplements`

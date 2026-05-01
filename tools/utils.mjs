@@ -106,7 +106,7 @@ export function getProperty(object, path) {
  * Delete property at the declared path.
  *
  * @param {object} obj - Object
- * @param {string|string[]} path - Path or path parts.
+ * @param {string | string[]} path - Path or path parts.
  * @param {boolean} recursive - If true, parent objects are also deleted if they no longer hold anything
  */
 export function unsetProperty(obj, path, recursive = true) {

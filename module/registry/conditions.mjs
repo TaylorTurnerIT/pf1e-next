@@ -870,7 +870,7 @@ export class Conditions extends Registry {
    *
    * @experimental
    * @param {string} id
-   * @returns {Condition|void}
+   * @returns {Condition | void}
    */
   getAliased(id) {
     // TODO: Cache alias-to-condition mapping?

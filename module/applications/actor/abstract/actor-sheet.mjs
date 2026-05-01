@@ -982,7 +982,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    *
    * @protected
    * @param {HTMLElement} target
-   * @returns {object|undefined} - object with wheel element info, undefined if this is not valid element
+   * @returns {object | void} - object with wheel element info, undefined if this is not valid element
    */
   async _onFinishWheelUpdate(target) {
     const updateTarget = target.dataset.for;
@@ -2684,7 +2684,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * @hidden
    * @internal
    * @param {DragEvent} event - Drag start event
-   * @param {"bab"|"cmb"|"defenses"|"concentration"|"cl"|"initiative"|"abilityScore"|"attack"} type
+   * @param {"bab" | "cmb" | "defenses" | "concentration" | "cl" | "initiative" | "abilityScore" | "attack"} type
    * @param {string} [subType] - Type specific subtype
    * @param {object} [dataset] - Whole dataset
    */
@@ -3668,7 +3668,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * @see {@link pf1.utils.currency.convert}
    *
    * @internal
-   * @param {"currency"|"altCurrency"} [category="currency"] - Currency category, altCurrency is for weightless
+   * @param {"currency" | "altCurrency"} [category="currency"] - Currency category, altCurrency is for weightless
    * @param {CoinType} [type="pp"] - Target currency.
    * @returns {Promise<this>|undefined} Updated document or undefined if no update occurred.
    */
@@ -4079,7 +4079,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * Filters item by {@link pf1.config.sheetSections sheet section} config.
    *
    * @internal
-   * @param {Item} item - Item to filter
+   * @param {pf1.documents.item.ItemPF} item - Item to filter
    * @param {object} section - Section to filter by
    * @returns {boolean}
    */
@@ -4962,7 +4962,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    *
    * @abstract
    * @protected
-   * @param {Item|object} item - Item document or raw data for such
+   * @param {pf1.documents.item.ItemPF | object} item - Item document or raw data for such
    */
   _focusTabByItem(item) {}
 

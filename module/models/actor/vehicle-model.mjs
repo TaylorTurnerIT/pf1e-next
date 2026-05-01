@@ -292,7 +292,7 @@ export class VehicleModel extends BaseActorModel {
 
   _prepareDriverData() {
     // BUG: UUID based handling is bad and can cause documents to be prepared multiple times on world load
-    /** @type {ActorPF|null} */
+    /** @type {pf1.documents.actor.ActorPF | null} */
     const driver = this.driver.uuid ? fromUuidSync(this.driver.uuid) : null;
     if (!driver) return;
 
@@ -486,7 +486,7 @@ export class VehicleModel extends BaseActorModel {
    *
    * @param {SaveId} savingThrowId Identifier for saving throw type.
    * @param {ActorRollOptions} [options={}] Roll options.
-   * @returns {Promise<ChatMessage|object|void>} The chat message if one was created, or its data if not. `void` if the roll was cancelled.
+   * @returns {Promise<pf1.documents.ChatMessagePF | object | void>} The chat message if one was created, or its data if not. `void` if the roll was cancelled.
    */
   async rollSave(savingThrowId, options = {}) {
     const actor = this.parent;
@@ -573,8 +573,8 @@ export class VehicleModel extends BaseActorModel {
    *
    * @param {object} [options={}] Additional options
    * @param {string | null} [options.rollMode=null]   The roll mode to use for the roll; defaults to the user's current preference when `null`.
-   * @param {TokenDocument} [options.token] Relevant token if any.
-   * @returns {Promise<ChatMessage|undefined>} - Created message
+   * @param {pf1.documents.TokenDocumentPF} [options.token] Relevant token if any.
+   * @returns {Promise<pf1.documents.ChatMessagePF | void>} - Created message
    */
   async displayDefenseCard({ rollMode = null, token } = {}) {
     /** @type {ActorPF} */

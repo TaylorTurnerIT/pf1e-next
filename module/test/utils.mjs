@@ -4,7 +4,7 @@
  * @param {string} packName - Pack in which the entry can be found
  * @param {string} entryName - Name of the entry
  * @param {boolean} [dataOnly] - Whether the entry's source data should be returned
- * @returns {Promise<object|ItemPF>} The entry's document or raw data
+ * @returns {Promise<object | pf1.documents.item.ItemPF>} The entry's document or raw data
  */
 export const fetchPackEntryData = async (packName, entryName, dataOnly = false) => {
   const pack = game.packs.get(packName);

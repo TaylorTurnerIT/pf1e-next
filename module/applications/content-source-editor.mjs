@@ -452,7 +452,7 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
   /**
    * Open editor application for defined document.
    *
-   * @param {Actor|Item} document Item or Actor reference
+   * @param {pf1.documents.item.ItemPF | pf1.documents.actor.ActorPF} document Item or Actor reference
    * @returns {ContentSourceEditor} Reference to opened application.
    */
   static open(document) {

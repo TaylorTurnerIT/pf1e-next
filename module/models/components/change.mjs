@@ -243,7 +243,7 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    * @param {object} options - Additional options
    * @param {object} context - Update context
    * @throws {Error} - If change has no parent to update or the change does not exist on parent.
-   * @returns {Promise<Item|void>} - Updated parent, or undefined if no update was performed
+   * @returns {Promise<pf1.documents.item.ItemPF | void>} - Updated parent, or undefined if no update was performed
    */
   async update(changes, options = {}, context = {}) {
     const item = this.document;

@@ -89,7 +89,7 @@ export class TristateCheckbox extends HTMLInputElement {
    *
    * @hidden
    * @internal
-   * @returns {boolean|null}
+   * @returns {boolean | null}
    */
   getValue() {
     return this.values[this.state];

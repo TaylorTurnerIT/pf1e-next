@@ -128,7 +128,7 @@ export async function preload() {
  * @returns {string} The rendered HTML
  */
 export function renderCachedTemplate(path, data = {}) {
-  /** @type {Handlebars.TemplateDelegate|undefined} */
+  /** @type {Handlebars.TemplateDelegate | undefined} */
   const template = Handlebars.partials[path];
   if (!template) throw new Error(`Template ${path} not found in cache`);
 

@@ -281,7 +281,7 @@ export class CurrencyTransfer extends api.HandlebarsApplicationMixin(api.Applica
    * @internal
    * @param {DragEvent} event - Drag event
    * @param {object} dropData - Drop data
-   * @param {Item|Actor} target - Target document
+   * @param {pf1.documents.item.ItemPF | pf1.documents.actor.ActorPF} target - Target document
    * @returns {Promise<ReturnType<typeof this.wait>>}
    * @alpha
    */
@@ -314,11 +314,11 @@ export class CurrencyTransfer extends api.HandlebarsApplicationMixin(api.Applica
    *
    * @param {Document} sourceDoc ActorPF or ItemPF with currency
    * @param {Document} destDoc ActorPF or ItemPF with currency
-   * @param {object|number} amount currency object containing transferred amount. Undefined keys will be assumed to be zero. Providing just a number will assume just gold
+   * @param {object | number} amount currency object containing transferred amount. Undefined keys will be assumed to be zero. Providing just a number will assume just gold
    * @param {boolean} sourceAlt Use alt currency on source
    * @param {boolean} destAlt Use alt currency on destination
    * @param {number} [allowConversion=false] Attempts to make change with sourceDoc's currency limit
-   * @returns {Promise<boolean|object>} false if failed, object containing amount transferred on success
+   * @returns {Promise<boolean | object>} false if failed, object containing amount transferred on success
    */
   static async transfer(sourceDoc, destDoc, amount, sourceAlt = false, destAlt = false, allowConversion = false) {
     if ((!sourceDoc && !game.user.isGM) || !destDoc || !amount) return false;
@@ -393,8 +393,8 @@ export class CurrencyTransfer extends api.HandlebarsApplicationMixin(api.Applica
    * Convert totalAmount to object
    *
    * @param {object} limit currency object containing max number of coins. Falsy values will assume infinity
-   * @param {number|object} totalAmount currency as gold pieces. If provided as a currency object, will convert to gold
-   * @returns {boolean|object} false if failed, currency object containing new amounts on conversion success
+   * @param {number | object} totalAmount currency as gold pieces. If provided as a currency object, will convert to gold
+   * @returns {boolean | object} false if failed, currency object containing new amounts on conversion success
    */
   static convert(limit, totalAmount) {
     if (limit) {

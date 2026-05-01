@@ -74,6 +74,10 @@ declare module "./base-item-model.mjs" {
     links: {
       children: Array<pf1.models.components.LinkModel>;
       supplements: Array<pf1.models.components.LinkModel>;
+      /**
+       * Items inheriting charges from this one.
+       */
+      charges: Array<object>;
     };
     sources: Array<pf1.models.components.SourceModel>;
 

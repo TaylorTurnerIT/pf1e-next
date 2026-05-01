@@ -1,6 +1,6 @@
 /**
  * @internal
- * @typedef {RollTerm|FormulaPart} AnyTerm
+ * @typedef {foundry.dice.terms.RollTerm | FormulaPart} AnyTerm
  */
 
 /**

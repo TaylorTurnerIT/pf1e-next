@@ -37,7 +37,7 @@ export class ActiveEffectPF extends ActiveEffect {
    * - Null if no parent exists.
    *
    * @internal
-   * @type {Actor|null}
+   * @type {pf1.documents.actor.ActorPF | null}
    */
   get actor() {
     const parent = this.parent;
@@ -91,7 +91,7 @@ export class ActiveEffectPF extends ActiveEffect {
    *
    * Present only if the AE was started during combat
    *
-   * @type {number|undefined}
+   * @type {number | void}
    */
   get initiative() {
     return this.system.initiative;
@@ -126,7 +126,7 @@ export class ActiveEffectPF extends ActiveEffect {
    * @param {keyof typeof pf1.config.durationEndEvents} event
    * @param {object} options
    * @param {CombatPF} [options.combat]
-   * @param {number|null} [options.initiative]
+   * @param {number | null} [options.initiative]
    * @param {number} options.worldTime
    * @returns
    */

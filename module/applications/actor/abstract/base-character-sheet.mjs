@@ -674,7 +674,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
    * Focuses certain tab based on provided item.
    *
    * @internal
-   * @param {Item|object} item - Item document or raw data for such
+   * @param {pf1.documents.item.ItemPF | object} item - Item document or raw data for such
    */
   _focusTabByItem(item) {
     let tabId;

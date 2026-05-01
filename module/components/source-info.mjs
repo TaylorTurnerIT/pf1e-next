@@ -136,7 +136,7 @@ export class SourceInfo {
   /**
    * Item type label
    *
-   * @type {string|null}
+   * @type {string | null}
    */
   get itemType() {
     const item = this.item;

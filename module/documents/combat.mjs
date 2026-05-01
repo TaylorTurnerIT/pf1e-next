@@ -545,7 +545,7 @@ export class CombatPF extends Combat {
    * This is alias to `combat.combatant?.initiative`
    *
    * @private
-   * @type {number|undefined}
+   * @type {number | void}
    */
   get initiative() {
     return this.combatant?.initiative;

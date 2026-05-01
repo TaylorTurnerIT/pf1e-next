@@ -26,7 +26,7 @@ export class Actions {
   /**
    * @internal
    * @param {HTMLElement} elem
-   * @returns {ChatMessage|undefined}
+   * @returns {pf1.documents.ChatMessagePF | void}
    */
   static _getMessage(elem) {
     const cmId = elem.closest(".chat-message[data-message-id]")?.dataset.messageId;
@@ -37,7 +37,7 @@ export class Actions {
    * @internal
    * @param {ChatMessage} cm
    * @throws {Error}
-   * @returns {Item}
+   * @returns {pf1.documents.item.ItemPF}
    */
   static _getLinkedItem(cm) {
     const item = cm.itemSource;
@@ -50,9 +50,10 @@ export class Actions {
    *
    * @internal
    * @param {string} uuid
-   * @returns {Actor|undefined}
+   * @returns {pf1.documents.actor.ActorPF | void}
    */
   static _getActor(uuid) {
+    /** @type {pf1.documents.TokenDocumentPF | pf1.documents.actor.ActorPF} */
     let doc = fromUuidSync(uuid);
     if (doc instanceof TokenDocument) doc = doc.actor;
     return doc;
@@ -63,7 +64,7 @@ export class Actions {
    *
    * @internal
    * @param {string} uuid
-   * @returns {Token|undefined}
+   * @returns {pf1.canvas.TokenPF | undefined}
    */
   static _getPlaceable(uuid) {
     return fromUuidSync(uuid)?.object;

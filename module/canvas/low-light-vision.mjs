@@ -34,7 +34,7 @@ export function addLowLightVisionToLightConfig(app, html) {
 }
 
 /**
- * @param {TokenDocument} token
+ * @param {pf1.documents.TokenDocumentPF} token
  * @returns {boolean}
  */
 const hasSystemVision = (token) => token.getFlag("pf1", "customVisionRules") !== true;

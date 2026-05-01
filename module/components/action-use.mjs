@@ -21,7 +21,7 @@ export class ActionUse {
   /**
    * The actor's token this action use is based on.
    *
-   * @type {TokenDocument}
+   * @type {pf1.documents.TokenDocumentPF}
    */
   token;
 
@@ -525,7 +525,7 @@ export class ActionUse {
    * Determine if item is valid for use as ammo.
    *
    * @private
-   * @param {Item} item - Item to filter
+   * @param {pf1.documents.item.ItemPF} item - Item to filter
    * @param {number} ammoCost - Ammo usage per attack
    * @returns {boolean} - Whether the provide ammo is valid.
    */
@@ -1127,7 +1127,7 @@ export class ActionUse {
   /**
    * Prompts the user for an area, based on the attack's measure template.
    *
-   * @returns {Promise<MeasureTemplateResult|false|null>} Whether an area was selected, false if template placement is skipped, null if cancelled.
+   * @returns {Promise<MeasureTemplateResult | false | null>} Whether an area was selected, false if template placement is skipped, null if cancelled.
    */
   async promptMeasureTemplate() {
     const mt = this.action.measureTemplate;
@@ -1678,7 +1678,7 @@ export class ActionUse {
   /**
    * Executes the item's script calls.
    *
-   * @param {"use"|"postUse"} [category="use"] Script call category
+   * @param {"use" | "postUse"} [category="use"] Script call category
    */
   async executeScriptCalls(category = "use") {
     const shared = this.shared;
@@ -1786,6 +1786,7 @@ export class ActionUse {
     if (this.action.targets?.limit) {
       const limit = RollPF.safeRollSync(this.action.targets.limit, this.rollData).total;
       if (limit && targets.size > limit) {
+        /** @type {pf1.documents.TokenDocumentPF[]} */
         let selectedTargets = await pf1.utils.dialog.getToken(
           {
             reference: this.token,
@@ -1805,7 +1806,7 @@ export class ActionUse {
         if (selectedTargets) {
           // `multiple: true` should always ensure an array is returned but just in case
           if (!Array.isArray(selectedTargets)) selectedTargets = [selectedTargets];
-          targets = new Set(selectedTargets.map((/** @type {TokenDocument} */ t) => t.object).filter(Boolean));
+          targets = new Set(selectedTargets.map((t) => t.object).filter(Boolean));
         }
       }
     }
@@ -2088,7 +2089,7 @@ export class ActionUse {
  * @internal
  */
 export class AttackInstance {
-  /** @type {string|null} */
+  /** @type {string | null} */
   type;
 
   /** @type {string} */
@@ -2109,7 +2110,7 @@ export class AttackInstance {
   /** @type {boolean} */
   abstract;
 
-  /** @type {AttackAmmo|null} */
+  /** @type {AttackAmmo | null} */
   ammo = null;
 
   /** @type {number} */
@@ -2163,7 +2164,7 @@ export class AttackInstance {
    * @experimental
    * @internal
    * @param {string} formula
-   * @returns {boolean|number} - Number if deterministic, false otherwise
+   * @returns {boolean | number} - Number if deterministic, false otherwise
    */
   _resolveBonus(formula) {
     // Ignore formulas with variables

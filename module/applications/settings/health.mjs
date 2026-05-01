@@ -111,7 +111,7 @@ export class HealthConfigModel extends foundry.abstract.DataModel {
   /**
    * Get actor type specific config
    *
-   * @param {Actor|string} actor - Actor document or type string
+   * @param {pf1.documents.actor.ActorPF | ActorTypes} actor - Actor document or type string
    * @returns {ActorTypeHealthConfig}
    */
   getActorConfig(actor) {

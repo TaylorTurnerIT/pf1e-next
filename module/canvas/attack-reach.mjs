@@ -291,10 +291,10 @@ class GridlessHighlight extends RangeHighlight {
 }
 
 class GridHighlight extends RangeHighlight {
-  /** @type {{cells:Array<{x:number,y:number}>,height?:number,width?:number}} */
+  /** @type {{cells:Array<{x:number,y:number}>, height?:number, width?:number}} */
   _token;
 
-  /** @type {AttackReachHighlight|undefined} */
+  /** @type {AttackReachHighlight | undefined} */
   _currentHighlight;
 
   /** @override */
@@ -684,7 +684,7 @@ class HexGridHighlight extends GridHighlight {
 /**
  * Current active highlight
  *
- * @type {RangeHighlight|undefined}
+ * @type {RangeHighlight}
  */
 let _activeHighlight;
 
@@ -692,7 +692,7 @@ let _activeHighlight;
  * Calculates and renders the {@link AttackReachHighlight} for a token's attack.
  * If a highlight already exists, it will be removed.
  *
- * @param {Token|TokenDocument} token - The token to calculate the attack reach for
+ * @param {foundry.canvas.placeables.Token | pf1.documents.TokenDocumentPF} token - The token to calculate the attack reach for
  * @param {pf1.models.components.Action} action - The action to calculate the reach for
  * @param {object} [options] - Additional options
  * @throws {Error} - In case the parameters are invalid

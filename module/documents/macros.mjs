@@ -5,7 +5,7 @@
  * @category Deprecated
  * @param {string} name - Macro name
  * @param {string} command - Macro command
- * @returns {Macro|undefined} - Old macro
+ * @returns {foundry.documents.Macro | void} - Old macro
  */
 function findOldMacro(name, command) {
   foundry.utils.logCompatibilityWarning("findOldMacro() is deprecated with no replacement.", {
@@ -187,7 +187,7 @@ export const createSaveMacro = async (saveId, uuid, slot) => {
  * @param {string} uuid The actor's UUID
  * @param {number} slot The hotbar slot to use
  * @param {object} [data] Additional context data
- * @returns {Promise<User|void>} The updated User, if an update is triggered
+ * @returns {Promise<foundry.documents.User | void>} The updated User, if an update is triggered
  */
 export const createMiscActorMacro = async (type, uuid, slot, data) => {
   foundry.utils.logCompatibilityWarning("createMiscActorMacro() is deprecated with no replacement.", {

@@ -7,7 +7,7 @@ const negatory = new Set(["no", "false", "0", "n"]);
  * Basic item filter function for {@link findItem}
  *
  * @internal
- * @param {Item|object} item - Item or index entry to match
+ * @param {pf1.documents.item.ItemPF | object} item - Item or index entry to match
  * @param {object} query - Query data
  * @returns {boolean}
  */
@@ -23,7 +23,7 @@ export function matchItem(item, query) {
  * @param {string} name - Item name to search for
  * @param {object} [options] - Additional options
  * @param {string} [options.type] - Document type, such as "buff"
- * @returns {string|null} - Most appropriate matching item's UUID
+ * @returns {string | null} - Most appropriate matching item's UUID
  */
 export async function findItem(name, { type } = {}) {
   // Items directory has priority
@@ -293,7 +293,7 @@ export function createElement({ icon, click = false, drag = false, handler, opti
  *
  * @param {HTMLElement} target
  * @param {ChatMessage} [message]
- * @returns {Actor|undefined}
+ * @returns {pf1.documents.actor.ActorPF | void}
  */
 function getSpeaker(target, message) {
   const speaker = getSpeakerData(target, message);
@@ -305,8 +305,8 @@ function getSpeaker(target, message) {
  * Get card's speaker data
  *
  * @param {HTMLElement} target - Element to search message card from.
- * @param {ChatMessage} [message]
- * @returns {object|undefined} - Message's speaker data or undefined
+ * @param {pf1.documents.ChatMessagePF} [message]
+ * @returns {object | void} - Message's speaker data or undefined
  */
 function getSpeakerData(target, message) {
   message ??= getMessage(target);
@@ -317,7 +317,7 @@ function getSpeakerData(target, message) {
  * Get Chat Message
  *
  * @param {HTMLElement} target
- * @returns {ChatMessagePF|undefined}
+ * @returns {pf1.documents.ChatMessagePF | void}
  */
 function getMessage(target) {
   const messageId = target.closest("[data-message-id]")?.dataset.messageId;
@@ -328,7 +328,7 @@ function getMessage(target) {
  * Get sheet actor
  *
  * @param {HTMLElement} target
- * @returns {Actor|undefined}
+ * @returns {pf1.documents.actor.ActorPF | void}
  */
 function getSheetActor(target) {
   return getSheet(target)?.actor;
@@ -336,7 +336,7 @@ function getSheetActor(target) {
 
 /**
  * @param {HTMLElement} target
- * @returns {foundry.applications.api.ApplicationV2|Application}
+ * @returns {foundry.applications.api.ApplicationV2 | Application}
  */
 function getSheet(target) {
   const el = target.closest(".app[data-appid],.application");
@@ -352,7 +352,7 @@ function getSheet(target) {
  *
  * @param {HTMLElement} button - Clicked element.
  * @param {boolean} required - Error if no actors are found.
- * @returns {Set<ActorPF>} - Relevant actors
+ * @returns {Set<pf1.documents.actor.ActorPF>} - Relevant actors
  */
 export function getRelevantActors(button, required = true) {
   const actors = [];

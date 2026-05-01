@@ -478,7 +478,7 @@ export async function migrateScenes({ fast, state, noHooks = false, dialog = nul
  *
  * @see {@link migrateCompendium}
  *
- * @param {Array<string|WorldCollection>|null} [packs=null] - Array of pack IDs or packs to migrate. If null, all packs will be migrated.
+ * @param {Array<string | WorldCollection> | null} [packs=null] - Array of pack IDs or packs to migrate. If null, all packs will be migrated.
  * @param {object} [options={}] - Additional options to pass along.
  * @param {boolean} [options.unlock=false] - If false, locked compendiums are ignored.
  * @param {boolean} [options.noHooks=false] - If true, no migration hooks will be fired.
@@ -628,7 +628,7 @@ export async function migrateModules({ unlock = true, server = true, fast = true
 /**
  * Apply migration rules to all Documents within a single Compendium pack
  *
- * @param {CompendiumCollection|string} pack - Compendium (or its ID) to migrate
+ * @param {foundry.documents.collections.CompendiumCollection | string} pack - Compendium (or its ID) to migrate
  * @param {object} [options={}] - Additional options
  * @param {boolean} [options.unlock=false] - If false, locked compendium will be ignored.
  * @param {boolean} [options.fast=true] - Skip documents marked as migrated for current version.
@@ -721,7 +721,7 @@ export async function migrateCompendium(
     format: { pack: pack.collection, count: pack.index.size },
   });
 
-  /** @type {Actor[]|JournalEntry[]|Item[]} */
+  /** @type {ActorPF[]|JournalEntry[]|ItemPF[]} */
   const documents = await pack.getDocuments();
 
   progressBar.update({
@@ -823,7 +823,7 @@ async function _migrateWorldSettings() {}
  *
  * @param {object} tokenData Token data
  * @param {object} [options] - Additional options
- * @param {TokenDocument} [options.token] - Token document
+ * @param {pf1.documents.TokenDocumentPF} [options.token] - Token document
  * @param {boolean} [options.marker=true] - Add migration marker
  * @returns {object} - Update data
  */
@@ -939,8 +939,8 @@ function _migrateActorSensesFromToken(actor, tokenUpdate, actorUpdate) {
 /**
  * Migrate token.
  *
- * @param {TokenDocument} token - Token to migrate
- * @returns {Promise<TokenDocument|null>} - Promise to updated document,. or null if no update was done.
+ * @param {pf1.documents.TokenDocumentPF} token - Token to migrate
+ * @returns {Promise<pf1.documents.TokenDocumentPF | null>} - Promise to updated document,. or null if no update was done.
  */
 export async function migrateToken(token) {
   const tokenData = token.toObject();
@@ -1056,7 +1056,7 @@ export async function migrateActiveEffectsToItems(actor) {
  * Return an Object of updateData to be applied
  *
  * @param {ActorData} actorData   The actor data to derive an update from
- * @param {TokenDocument} token
+ * @param {pf1.documents.TokenDocumentPF} token
  * @param {object} [options] - Additional options
  * @param {Actor} [options.actor] - Associated actor document
  * @param {boolean} [options.marker=true] - Add migration marker
@@ -1128,8 +1128,8 @@ function migrateActorSystemData(actorData, updateData, token, actor) {
 /**
  *  Migrate singular item document.
  *
- * @param {Item} item - Item document to update.
- * @returns {Promise<Item|null>} - Promise to updated item document, or null if no update was performed.
+ * @param {pf1.documents.item.ItemPF} item - Item document to update.
+ * @returns {Promise<pf1.documents.item.ItemPF | null>} - Promise to updated item document, or null if no update was performed.
  */
 export async function migrateItem(item) {
   let updated = false;
@@ -1152,8 +1152,8 @@ export async function migrateItem(item) {
 /**
  * Migrate active effects on an item.
  *
- * @param {foundry.documents.Item} item
- * @returns {Promise<ActiveEffect[]|null>} - Updated active effects, or null if no updates were needed.
+ * @param {pf1.documents.item.ItemPF} item
+ * @returns {Promise<pf1.documents.ActiveEffectPF[] | null>} - Updated active effects, or null if no updates were needed.
  */
 export async function migrateItemActiveEffects(item) {
   const itemData = item.toObject();
@@ -1236,7 +1236,7 @@ export async function _migrateItemDataActiveEffects(itemData, updateData) {
  * @param {Actor} actor - Parent actor document
  * @param {object} [options] - Additional options
  * @param {number} [options._depth=0] - Internal only. Recursion depth tracking.
- * @param {Item} [options.item] - Item document
+ * @param {pf1.documents.item.ItemPF} [options.item] - Item document
  * @param {boolean} [options.marker=true] - Add migration marker
  * @param {boolean} [options.prune=false] - Should data be pruned
  * @returns {object} - The updateData to apply
@@ -1522,7 +1522,7 @@ function _migrateActionLimitedUses(action, itemData, options) {
  *
  * @param {object} actionData - The action's data, which also serves as the update data to pass on.
  * @param {object} [options] - Additional options
- * @param {Item} [options.item=null] - Parent item document this action is in.
+ * @param {pf1.documents.item.ItemPF} [options.item=null] - Parent item document this action is in.
  * @param {object} options.itemData - Parent item data
  * @returns {object} The resulting action data.
  */
@@ -1554,7 +1554,7 @@ export function migrateActionData(actionData, options) {
 export async function migrateScene(scene, { fast = true, state, tracker } = {}) {
   console.log(`PF1 | Migration | Scene: ${scene.name} | Starting...`);
 
-  /** @type {foundry.documents.TokenDocument[]} */
+  /** @type {pf1.documents.TokenDocumentPF[]} */
   const tokens = scene.tokens.filter((t) => t.isOwner);
   console.debug(`PF1 | Migration | Scene: ${scene.name} | Tokens:`, tokens.length);
 
@@ -2283,7 +2283,7 @@ const migrateActiveEffectData = async (ae, actor) => {
 
   /**
    * @param {string} origin Origin string
-   * @returns {string|undefined} Relative UUID, if origin was found
+   * @returns {string | void} Relative UUID, if origin was found
    */
   const getNewRelativeOrigin = async (origin) => {
     if (typeof origin !== "string") return; // Invalid origin type, recorded by SBC?
@@ -2329,7 +2329,7 @@ const migrateActiveEffectData = async (ae, actor) => {
  *
  * @param {object} roll JSON
  * @param {boolean} inplace - Update in-place, modifying the original object
- * @returns {object|void} - Updated roll object or undefined if nothing was changed
+ * @returns {object | void} - Updated roll object or undefined if nothing was changed
  */
 export function migrateRollData(roll, inplace = false) {
   roll = inplace ? roll : foundry.utils.deepClone(roll);
@@ -2570,11 +2570,11 @@ export function migrateMessageData(cmData) {
 
 /**
  *
- * @param {ChatMessage} cm - Chat Message document
+ * @param {pf1.documents.ChatMessagePF} cm - Chat Message document
  * @param {object} [options] - Additional options
  * @param {boolean} [options.commit=true] - If false, no update is performed. Returns update data instead.
  * @param {MigrationState} [options.state] - State tracker. Internal use only.
- * @returns {Promise<ChatMessage|object|null>} - Returns null if no update is needed, promise if commit is true, object otherwise.
+ * @returns {Promise<pf1.documents.ChatMessagePF | object | null>} - Returns null if no update is needed, promise if commit is true, object otherwise.
  */
 export async function migrateMessage(cm, { commit = true, state } = {}) {
   const updateData = foundry.utils.expandObject(migrateMessageData(cm.toObject()));
@@ -2681,8 +2681,8 @@ export async function migrateMessages({ fast, state, dialog = null, noHooks = fa
  *
  * Commits document data to ensure it is the truth. This removes hidden old data and prunes other excess data.
  *
- * @param {Item|Actor} doc - Document to consolidate data for.
- * @returns {Promise<Item|Actor|undefined>} - Result of update() call.
+ * @param {pf1.documents.item.ItemPF | pf1.documents.actor.ActorPF} doc - Document to consolidate data for.
+ * @returns {Promise<pf1.documents.item.ItemPF | pf1.documents.actor.ActorPF | void>} - Result of update() call.
  */
 export async function consolidate(doc) {
   if (!(doc instanceof Item || doc instanceof Actor)) throw new Error("doc must be Item or Actor");

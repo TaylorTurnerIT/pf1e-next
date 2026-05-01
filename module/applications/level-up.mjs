@@ -13,7 +13,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
    *
    * Resolves either into the added or updated class item, or null if cancelled.
    *
-   * @type {Promise<Item|null>}
+   * @type {Promise<pf1.documents.item.ItemPF | null>}
    */
   get promise() {
     return this.#resolvers.promise;
@@ -48,7 +48,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
    * Relevant token if any.
    *
    * @internal
-   * @type {TokenDocument}
+   * @type {pf1.documents.TokenDocumentPF}
    */
   #token;
 
@@ -144,7 +144,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
    * @param {object} options
    * @param {Actor} options.actor
    * @param {Token} options.token
-   * @param {Item} options.item
+   * @param {pf1.documents.item.ItemPF} options.item
    */
   constructor(options) {
     super(options);
@@ -420,10 +420,10 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
    *
    * @public
    * @param {Actor} actor - Owning actor
-   * @param {Item} item - Class item
+   * @param {pf1.documents.item.ItemPF} item - Class item
    * @param {object} [options={}] - Additional options
-   * @param {TokenDocument} [options.token] - Associated token
-   * @returns {Promise<Item|null|undefined>} - Updated class item if updated or null if process was cancelled. Undefined if this re-opened existing dialog.
+   * @param {pf1.documents.TokenDocumentPF} [options.token] - Associated token
+   * @returns {Promise<pf1.documents.item.ItemPF | null | void>} - Updated class item if updated or null if process was cancelled. Undefined if this re-opened existing dialog.
    */
   static async increaseLevel(actor, item, { token, ...options } = {}) {
     let app = foundry.applications.instances.values().find((o) => o instanceof LevelUpForm && o.item === item);
@@ -437,11 +437,11 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   /**
    * Add class to actor
    *
-   * @param {Actor} actor - Owning actor
+   * @param {pf1.documents.actor.ActorPF} actor - Owning actor
    * @param {object} itemData - Class item data
    * @param {object} [options={}] - Additional options
-   * @param {TokenDocument} [options.token] - Associated token
-   * @returns {Promise<Item | null>}
+   * @param {pf1.documents.TokenDocumentPF} [options.token] - Associated token
+   * @returns {Promise<pf1.documents.item.ItemPF | null>}
    */
   static async addClass(actor, itemData, { token } = {}) {
     // Add class item
@@ -749,7 +749,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
    * Get level at which next ability score is gained.
    *
    * @internal
-   * @returns {number|null}
+   * @returns {number | null}
    */
   _getNextAbilityScoreLandmark() {
     // Progression table
@@ -975,7 +975,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
    * @internal
    * @param {string} key - Ability score key
    * @param {string} op - Operator clicked
-   * @returns {-1|0|1} - Direction of adjustment
+   * @returns {-1 | 0 | 1} - Direction of adjustment
    */
   _adjustAbilityScore(key, op = null) {
     switch (op) {

@@ -186,7 +186,7 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
    * Filters item by {@link pf1.config.sheetSections sheet section} config.
    *
    * @internal
-   * @param {Item} item - Item to filter
+   * @param {pf1.documents.item.ItemPF} item - Item to filter
    * @param {object} section - Section to filter by
    * @returns {boolean}
    */

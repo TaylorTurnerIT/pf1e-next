@@ -1149,7 +1149,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
         /** @type {HTMLElement} */
         const target = event.target;
 
-        /** @type {HTMLElement|undefined} */
+        /** @type {HTMLElement} */
         const li = target.closest(".directory-item[data-uuid]");
         if (!listing?.contains(li)) return;
 

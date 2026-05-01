@@ -101,7 +101,7 @@ export function actionDamage(action, _rollData, options) {
  * @param {object} [context.hash]
  * @param {boolean} [context.hash.fraction] - Format as fractional.
  * @param {number} [context.hash.decimals] - Display up to this many decimals. Has no effect with fractional.
- * @returns {number|string} - Formatted number
+ * @returns {number | string} - Formatted number
  */
 export function numberFormatAlt(number, { hash } = {}) {
   if (hash.decimals) number = pf1.utils.limitPrecision(number, hash.decimals);

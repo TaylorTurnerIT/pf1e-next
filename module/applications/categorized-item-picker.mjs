@@ -65,7 +65,7 @@ export class CategorizedItemPicker extends HandlebarsApplicationMixin(Applicatio
    * @param {object} [options.selected]
    * @param {Array<object>} options.categories
    * @param {object} [options.render] - Optional render options
-   * @returns {Promise<string|null>} - Selected option or null
+   * @returns {Promise<string | null>} - Selected option or null
    */
   static wait({ selected, categories, render, ...options } = {}) {
     const app = new this({ selected, categories, ...options });

@@ -7,10 +7,10 @@
  *
  * @param {number} origCount - The original number of die to roll.
  * @param {number} origSides - The original number of sides per die to roll.
- * @param {string|number} [targetSize="M"] - The target size to change the die to.
+ * @param {string | number} [targetSize="M"] - The target size to change the die to.
  *   Can be a string of values "F", "D", "T", "S", "M", "L", "H", "G" or "C" for the different sizes.
  *   Can also be a number in the range of 0 to 8, where 4 is Medium.
- * @param {string|number} [initialSize="M"] - The initial size of the creature. See targetSize above.
+ * @param {string | number} [initialSize="M"] - The initial size of the creature. See targetSize above.
  * @returns {Die[]|NumericTerm[]} The resulting roll.
  */
 export function sizeRoll(origCount, origSides, targetSize = "M", initialSize = "M") {
@@ -156,9 +156,9 @@ export function alignmentSteps(alignment1, alignment2) {
  *
  * Return reach information for defined size and stature.
  *
- * @param {string|number} [size="M"] {@link pf1.config.sizeChart} key or offset
+ * @param {string | number} [size="M"] {@link pf1.config.sizeChart} key or offset
  * @param {boolean} [reach=false] Reach weapon
- * @param {"tall"|"long"} [stature="tall"] Character stature
+ * @param {ActorStature} [stature="tall"] Character stature
  * @returns {number} -
  */
 export const sizeReach = (size = "M", reach = false, stature = "tall") => {
@@ -174,8 +174,8 @@ export const sizeReach = (size = "M", reach = false, stature = "tall") => {
  * @internal
  * @param {number} count - Number of dice
  * @param {number} sides - Number of sides
- * @param {number|string} target - Target size
- * @param {number|string} initial - Initial size
+ * @param {number | string} target - Target size
+ * @param {number | string} initial - Initial size
  * @returns {number} - Ignore. Placeholder number.
  */
 function sizeRollFn(count, sides, target, initial) {

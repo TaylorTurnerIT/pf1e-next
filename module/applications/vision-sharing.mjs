@@ -71,8 +71,8 @@ export class VisionSharingSheet extends HandlebarsApplicationMixin(DocumentSheet
 
   /**
    * @internal
-   * @param {*} v
-   * @returns {boolean|void}
+   * @param {string | boolean} v
+   * @returns {boolean | void}
    */
   _getUniformValue(v) {
     if (v === "true" || v === "yes" || v === true) return true;

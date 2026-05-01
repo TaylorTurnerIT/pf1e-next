@@ -178,8 +178,8 @@ export class Material extends RegistryEntry {
   /**
    * Check if a given addon material is valid for the chosen material
    *
-   * @param {Material|string} material - Material or material ID for which to test if this addon is valid.
-   * @returns {boolean|null} - Null if the provided parameter is invalid, boolean otherwise.
+   * @param {Material | string} material - Material or material ID for which to test if this addon is valid.
+   * @returns {boolean | null} - Null if the provided parameter is invalid, boolean otherwise.
    */
   isValidAddon(material) {
     // Convert item and material IDs to actual material

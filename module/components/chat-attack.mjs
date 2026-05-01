@@ -29,7 +29,7 @@ export class ChatAttack {
   nonlethal = false;
   critDamage = new AttackDamage();
 
-  /** @type {AmmoUsage|null} */
+  /** @type {AmmoUsage | null} */
   ammo = null;
 
   hasCards = false;
@@ -64,7 +64,7 @@ export class ChatAttack {
   /**
    * Relevant method from `CONFIG.Dice.fulfillment.methods`
    *
-   * @type {object|undefined}
+   * @type {object | void}
    */
   get rollMethod() {
     return CONFIG.Dice.fulfillment.methods[this.attack.d20?.method];

@@ -714,7 +714,7 @@ export class SpellModel extends ActionItemModel {
    * Convert spell into a consumable item.
    *
    * @param {object | pf1.documents.item.ItemPF<pf1.models.item.SpellModel>} origData - Spell item data or spell item document
-   * @param {"wand"|"scroll"|"potion"} type - Consumable type
+   * @param {"wand" | "scroll" | "potion"} type - Consumable type
    * @param {object} [options] - Options & overrides
    * @param {string} [options.spellType="arcane"] - Spell type
    * @param {number} [options.cl] - Caster level
@@ -964,7 +964,7 @@ export class SpellModel extends ActionItemModel {
    * @param {object} [options.actor=undefined] - The actor the consumable is being created on.
    * @param {pf1.documents.item.ItemPF<pf1.models.item.SpellModel>} [options.item=undefined] - Source item document
    * @param {boolean} [options.identified] - Initial identified state
-   * @returns {Promise<null|false|object>} - Returns null if cancelled, false if no conversion is to take place (spell chosen), or converted data.
+   * @returns {Promise<null | false | object>} - Returns null if cancelled, false if no conversion is to take place (spell chosen), or converted data.
    */
   static async toConsumablePrompt(itemData, { allowSpell = true, spellType = "arcane", identified, item, actor } = {}) {
     const [sl, cl] = this.getMinCLFromData(itemData);
@@ -995,7 +995,7 @@ export class SpellModel extends ActionItemModel {
    * Get the price of a consumable given the spell level and caster level.
    *
    * @param {object} itemData - Spell item data.
-   * @param {"potion"|"wand"|"scroll"|"spell"} type - Consumable type.
+   * @param {"potion" | "wand" | "scroll" | "spell"} type - Consumable type.
    * @param {object} [overrides] - Data overrides
    * @param {number} [overrides.sl] - Spell level
    * @param {number} [overrides.cl] - Caster level

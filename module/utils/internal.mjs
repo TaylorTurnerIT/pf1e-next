@@ -73,7 +73,7 @@ export function isValidChangeTarget(data, { actor, item } = {}) {
  * Assembles an array of all possible buff targets.
  *
  * @internal
- * @param {"buffs"|"contextNotes"} type - Type of targets to fetch
+ * @param {"buffs" | "contextNotes"} type - Type of targets to fetch
  * @param {object} context - Additional context
  * @param {ActorPF} [context.actor] - Actor for which to specifically get buff targets.
  * @param {pf1.documents.item.ItemPF} [context.item] - Item on which this change is on.
@@ -233,10 +233,10 @@ export function getBuffTargets(type, { actor, item } = {}) {
  * Assembles an array of buff targets and their categories, ready to be inserted into {@link pf1.applications.CategorizedItemPicker}.
  *
  * @internal
- * @param {"buffs"|"contextNotes"} type - Type of targets to retrieve
+ * @param {"buffs" | "contextNotes"} type - Type of targets to retrieve
  * @param {object} context - Additional context
  * @param {Actor} [context.actor] - Actor for which to specifically get buff targets.
- * @param {Item} [context.item] - Item on which this change is on.
+ * @param {pf1.documents.item.ItemPF} [context.item] - Item on which this change is on.
  * @returns {CategorizedItemCategory[]}
  */
 export function getBuffTargetDictionary(type = "buffs", { actor, item } = {}) {
@@ -339,7 +339,7 @@ export function setDefaultSceneScaling(system) {
  * @internal
  * @param {string} uuid - UUID
  * @param {Actor} [parent] - Parent actor
- * @returns {object|Item}
+ * @returns {object | pf1.documents.item.ItemPF}
  */
 export function fromUuid(uuid, parent) {
   if (!parent?.pack) return fromUuidSync(uuid, { relative: parent });
@@ -358,8 +358,8 @@ export function fromUuid(uuid, parent) {
  * Converts relative UUIDs to full and old format UUIDs to current format.
  *
  * @param {string} uuid - UUID
- * @param {Actor|Item} [parent] - Parent document
- * @returns {string} - Long for UUID
+ * @param {pf1.documents.item.ItemPF | pf1.documents.actor.ActorPF} [parent] - Parent document
+ * @returns {string} - Long form UUID
  */
 export function uniformUuid(uuid, parent) {
   return foundry.utils.parseUuid(uuid, { relative: parent }).uuid;
@@ -395,7 +395,7 @@ const getResistanceType = (typeId) =>
  *
  * @internal
  * @param {Array<{amount:number,types:string[]}>} res - Resistance or reduction data
- * @param {"dr"|"eres"} resistanceType Value to check resistances for.
+ * @param {"dr" | "eres"} resistanceType Value to check resistances for.
  * @returns {string[]} - Parsed entries
  */
 export function parseResistances(res, resistanceType) {
@@ -414,7 +414,7 @@ export function parseResistances(res, resistanceType) {
  *
  * @internal
  * @param {{amount:number,types:string[]}} entry - Resistance or reduction data
- * @param {"dr"|"eres"} resistanceType Value to check resistances for.
+ * @param {"dr" | "eres"} resistanceType Value to check resistances for.
  * @returns {string} - Parsed and formatted entry
  */
 export function parseAndFormatResistanceEntry(entry, resistanceType) {

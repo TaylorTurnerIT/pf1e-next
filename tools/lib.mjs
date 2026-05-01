@@ -184,7 +184,7 @@ export class Watcher {
   /** @type {AsyncIterator} */
   #watcher;
 
-  /** @type {number|undefined} */
+  /** @type {number | undefined} */
   #delay;
 
   constructor(basePath, match, { signal, delay } = {}) {

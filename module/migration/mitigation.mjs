@@ -21,7 +21,7 @@ export const inProgress = false;
 /**
  * Check for potential need for data consolidation.
  *
- * @param {Item|Actor} doc - Document to test
+ * @param {pf1.documents.item.ItemPF | pf1.documents.actor.ActorPF} doc - Document to test
  * @param {boolean} deep - Check child documents
  * @returns {boolean} - Whether migration is needed or not
  */

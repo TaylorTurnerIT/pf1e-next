@@ -309,7 +309,7 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
    *
    * @internal
    * @param {object} config - Rest configuration
-   * @returns {Promise<boolean|void>} - False if cancelled, nothing otherwise.
+   * @returns {Promise<boolean>} - False if cancelled.
    */
   static async _performRest(config) {
     if (Hooks.call("pf1PrePartyRest", config) === false) return false;
@@ -330,6 +330,8 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
     if (hours > 0 && game.user.isGM) await game.time.advance(Math.floor(hours * 3_600));
 
     Hooks.callAll("pf1PartyRest", config);
+
+    return true;
   }
 
   /**
@@ -395,7 +397,7 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
    * Open Dialog
    *
    * @param {object} options - App options
-   * @returns {Promise<object|null>} - Used configuration for rest or null if cancelled.
+   * @returns {Promise<object | null>} - Used configuration for rest or null if cancelled.
    */
   static async open(options) {
     const rd = new PartyRestConfig(options);
@@ -417,7 +419,7 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
  * @param {boolean} [options.restoreUses] - Restore daily uses
  * @param {boolean} [options.longTermCare] - Apply long term care
  * @param {object} [options.restOptions] - Additional options to pass to {@link ActorPF.performRest}
- * @returns {object|null} - Object with configuration resting was performed with, null if cancelled.
+ * @returns {object | null} - Object with configuration resting was performed with, null if cancelled.
  */
 export async function rest({
   actors = [],

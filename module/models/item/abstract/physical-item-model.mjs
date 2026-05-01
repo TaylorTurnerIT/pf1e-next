@@ -655,7 +655,7 @@ export class PhysicalItemModel extends ActionItemModel {
    * @param {boolean} [options.identical=false] - Treat all items in stack as identical (same number of charges).
    * @param {boolean} [options.maximized=false] - Pretend as if the items were fresh  (full charges)
    * @param {boolean} [options.base] - Return only base value. This forces single & maximized to true.
-   * @param {null|"resale"} [options.type] - Type of value to return. Default is full value if not specified.
+   * @param {null | "resale"} [options.type] - Type of value to return. Default is full value if not specified.
    * @throws {Error} - On invalid type.
    * @returns {number} The item's value
    */
@@ -790,7 +790,7 @@ export class PhysicalItemModel extends ActionItemModel {
   /**
    * The default spell school of this items aura, if any
    *
-   * @type {string|null}
+   * @type {string | null}
    */
   get defaultSchool() {
     return null;

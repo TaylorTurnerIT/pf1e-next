@@ -787,7 +787,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
    * Update this item's charges based on provided item.
    *
    * @internal
-   * @param {Item} source - Charge source
+   * @param {pf1.documents.item.ItemPF} source - Charge source
    */
   _updateInheritedCharges(source) {
     if (!("uses" in this.schema.fields)) return;
@@ -1007,14 +1007,14 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
    * Recharges item's uses, if any.
    *
    * @param {object} options - Options
-   * @param {"round"|"minute"|"hour"|"day"|"week"|"any"} [options.period="day"] Recharge period. Use "any" to ignore item's configuration.
+   * @param {"round" | "minute" | "hour" | "day" | "week" | "any"} [options.period="day"] Recharge period. Use "any" to ignore item's configuration.
    * @param {boolean} [options.exact=false] - Use exact time period. Otherwise "week" for example will also recharge items with "day" period.
    * @param {number} [options.value] - Recharge to specific value, respecting maximum and minimum bounds.
    * @param {boolean} [options.maximize=false] - Recharge to full regardless of recharge formula.
    * @param {boolean} [options.commit=true] - Commit update directly. If false, returns the update data instead.
    * @param {object} [options.rollData] - Roll data instance to use for formulas.
    * @param {object} [options.context] - Update context
-   * @returns {Promise<this|object|undefined>} - Promise for the update, update data object, or undefined (no update needed).
+   * @returns {Promise<ReturnType<pf1.documents.item.ItemPF["update"]> | object | void>} - Promise for the update, update data object, or undefined (no update needed).
    */
   async recharge({ value, period = "day", exact = false, maximize = false, commit = true, rollData, context } = {}) {
     const updateData = (await this._rechargeUses({ value, period, exact, maximize, rollData })) ?? {};
@@ -1106,9 +1106,8 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
    * @param {string} [options.period] - Recharge only if matching this time period
    * @param {boolean} options.exact - Exact time period only
    * @param {object} [options.rollData] - Roll data
-   * @returns {object|undefined} - Update data or undefined if no update is needed.
+   * @returns {object | void} - Update data or undefined if no update is needed.
    */
-
   _rechargeActions({ period, exact, rollData } = {}) {
     if (!("actions" in this.schema.fields)) return;
     if (foundry.utils.isEmpty(this.actions)) return;

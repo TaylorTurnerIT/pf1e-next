@@ -85,7 +85,7 @@ export class TokenSelector extends AbstractDocumentSelector {
     return options;
   }
 
-  /** @type {TokenDocument[]} */
+  /** @type {pf1.documents.TokenDocumentPF[]} */
   get documents() {
     return this.options.tokens;
   }
@@ -115,7 +115,7 @@ export class TokenSelector extends AbstractDocumentSelector {
     /**
      * Convert TokenDocument array into DocumentSelectorDocument array.
      *
-     * @param {TokenDocument[]} documents - List of documents to convert into appropriate format.
+     * @param {pf1.documents.TokenDocumentPF[]} documents - List of documents to convert into appropriate format.
      * @returns {import("./abstract-document-selector.mjs").DocumentSelectorDocument[]}
      */
     const formatDocuments = (documents) =>

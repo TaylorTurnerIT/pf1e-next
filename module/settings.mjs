@@ -20,7 +20,7 @@ export class SystemOfUnits {
   /**
    * Current system of units ID.
    *
-   * @type {"metric"|"imperial"}
+   * @type {"metric" | "imperial"}
    */
   system;
   /**
@@ -37,7 +37,7 @@ export class SystemOfUnits {
   imperial;
 
   /**
-   * @param {"metric"|"imperial"} system
+   * @param {"metric" | "imperial"} system
    */
   constructor(system) {
     const isMetric = system === "metric";

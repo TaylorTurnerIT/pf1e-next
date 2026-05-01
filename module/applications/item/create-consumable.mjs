@@ -171,7 +171,7 @@ export class CreateConsumablePrompt extends HandlebarsApplicationMixin(Applicati
    *
    * Rounds to standard currency precision
    *
-   * @param {"wand"|"potion"|"scroll"|"scribe"} type
+   * @param {"wand" | "potion" | "scroll" | "scribe"} type
    * @returns {number}
    */
   _getPrice(type) {

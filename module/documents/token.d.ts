@@ -6,5 +6,7 @@ declare module "./token.mjs" {
      * @hidden
      */
     _initializedSenses: boolean;
+
+    actor?: pf1.documents.actor.ActorPF;
   }
 }

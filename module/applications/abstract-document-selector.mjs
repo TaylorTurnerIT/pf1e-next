@@ -310,7 +310,7 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(NoAutoc
    * Render selector and wait for it to resolve.
    *
    * @param {object} options - Options
-   * @returns {Promise<foundry.abstract.Document|string|null|false>} - Document or string for selected item, null if cancelled, or false or empty string if none were selected.
+   * @returns {Promise<foundry.abstract.Document | string | null | false>} - Document or string for selected item, null if cancelled, or false or empty string if none were selected.
    */
   static wait(options) {
     const app = new this(options);

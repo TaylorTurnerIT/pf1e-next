@@ -663,7 +663,7 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
    *
    * @public
    * @param {object} options - App options
-   * @returns {object|null}
+   * @returns {object | null}
    */
   static wait(options = {}) {
     const app = new this(options);

@@ -1157,7 +1157,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
    *
    * @protected
    * @param {HTMLElement} target
-   * @returns {object|undefined} - object with wheel element info, undefined if this is not valid element
+   * @returns {object | void} - object with wheel element info, undefined if this is not valid element
    */
   _onFinishWheelUpdate(target) {
     const updateTarget = target.dataset.for;
@@ -2789,8 +2789,8 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
    * @param {object} [options] - Additional options
    * @param {number} [options.min] - Minimum allowed value
    * @param {number} [options.max] - Maximum allowed value
-   * @param {string|number} [options.current] - Current value
-   * @param {number|null} [options.fallback] - Fallback value for odd values
+   * @param {string | number} [options.current] - Current value
+   * @param {number | null} [options.fallback] - Fallback value for odd values
    * @param {number} [options.decimals=0] - Allowed decimal precision
    * @returns {void}
    */

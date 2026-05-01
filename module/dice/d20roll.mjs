@@ -160,7 +160,7 @@ export class D20RollPF extends RollPF {
   /**
    * Is this roll a critical success? Returns undefined if roll isn't evaluated.
    *
-   * @type {boolean|void}
+   * @type {boolean | void}
    */
   get isCrit() {
     if (!this._evaluated) return;
@@ -171,7 +171,7 @@ export class D20RollPF extends RollPF {
   /**
    * Is this roll a natural 20? Returns undefined if roll isn't evaluated.
    *
-   * @type {boolean|void}
+   * @type {boolean | void}
    */
   get isNat20() {
     if (!this._evaluated) return;
@@ -181,7 +181,7 @@ export class D20RollPF extends RollPF {
   /**
    * Is this roll a natural 1? Returns undefined if roll isn't evaluated.
    *
-   * @type {boolean|void}
+   * @type {boolean | void}
    */
   get isNat1() {
     if (!this._evaluated) return;
@@ -191,7 +191,7 @@ export class D20RollPF extends RollPF {
   /**
    * Difficulty Class
    *
-   * @type {number|undefined}
+   * @type {number | void}
    */
   get dc() {
     return this.options.dc;
@@ -203,7 +203,7 @@ export class D20RollPF extends RollPF {
    * @remarks
    * - Returns undefined if no DC is known or if the roll is not evaluated yet.
    *
-   * @type {boolean|undefined}
+   * @type {boolean | void}
    */
   get isSuccess() {
     if (!this._evaluated) return;
@@ -219,7 +219,7 @@ export class D20RollPF extends RollPF {
    * @remarks
    * - Returns undefined if no DC is known or if the roll is not evaluated yet.
    *
-   * @type {boolean|undefined}
+   * @type {boolean | void}
    */
   get isFailure() {
     if (!this._evaluated) return;
@@ -260,7 +260,7 @@ export class D20RollPF extends RollPF {
   /**
    * Is this roll a misfire.
    *
-   * @type {boolean|void}
+   * @type {boolean | void}
    */
   get isMisfire() {
     if (!this._evaluated) return;
@@ -270,7 +270,7 @@ export class D20RollPF extends RollPF {
   /**
    * Natural roll value. Undefined if the roll isn't evaluated.
    *
-   * @type {number|void}
+   * @type {number | void}
    */
   get natural() {
     if (!this._evaluated) return;
@@ -316,7 +316,7 @@ export class D20RollPF extends RollPF {
   /**
    * Modifier on the roll besides natural roll. Undefined if the roll isn't evaluated.
    *
-   * @type {number|void}
+   * @type {number | void}
    */
   get bonus() {
     if (!this._evaluated) return;

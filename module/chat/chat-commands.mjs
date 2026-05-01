@@ -56,7 +56,7 @@ export async function command(command, message, comment, options) {
  * @param {ChatLog} app - Chat log
  * @param {string} msg - Chat message
  * @param {object} options - Options
- * @returns {boolean|void} - False if processing is to stop. Nothing otherwise.
+ * @returns {boolean | void} - False if processing is to stop. Nothing otherwise.
  */
 function handleChatInput(app, msg, options) {
   const re = /^\/(?<command>h|heal|d|damage)\s+(?<formula>.*?)(\s*#\s*(?<comment>.*))?$/i.exec(msg);

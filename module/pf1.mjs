@@ -997,7 +997,7 @@ Hooks.on("canvasReady", () => expireFromTokens());
 Hooks.on("canvasReady", async (canvas) => {
   if (!game.user.isGM) return;
 
-  /** @type {TokenDocument[]} */
+  /** @type {pf1.documents.TokenDocumentPF[]} */
   const tokens = canvas.scene?.tokens.filter((t) => t.actor);
   if (!tokens?.length) return;
 

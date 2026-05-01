@@ -653,7 +653,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   /**
    * Get relevant damage type information.
    *
-   * @param {"dv"|"di"} trait
+   * @param {"dv" | "di"} trait
    * @param {boolean} enable
    * @returns {Array<DamageTypeChoice>}
    */
@@ -685,7 +685,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   /**
    *
    * @param {pf1.documents.actor.ActorPF} actor               - The actor to retrieve resistances for
-   * @param {"dr"|"er"} resistanceType  - The type of resistance to retrieve
+   * @param {"dr" | "er"} resistanceType  - The type of resistance to retrieve
    * @param {ReturnType<typeof pf1.documents.actor.ActorPF.getDefenses>} defs
    * @returns {EnrichedResistanceEntry[]} - Array of processed resistance entries with extra info
    */
@@ -734,7 +734,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
    * Enrich Resistance entry with more information
    *
    * @param {object} res
-   * @param {"dr"|"eres"} resistanceType
+   * @param {"dr" | "eres"} resistanceType
    */
   #enrichResistance(res, resistanceType) {
     // Add in data used by this dialog
@@ -1241,7 +1241,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   /**
    * @param {object} options - Options passed to apply damage
    * @param {object} [renderOptions] - Render options passed to the application.
-   * @returns {Promise<null|object>} - Null if cancelled, object describing applied settings.
+   * @returns {Promise<null | object>} - Null if cancelled, object describing applied settings.
    */
   static async wait(options, renderOptions = {}) {
     const app = new this(options);

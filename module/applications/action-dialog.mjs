@@ -263,7 +263,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     if (config.rapidShot) this._toggleExtraAttack("rapidShot", true);
   }
 
-  /** @type {number|null} */
+  /** @type {number | null} */
   get damageMult() {
     let damageMult = this.shared.config.damageAbilityMultiplier;
 
@@ -1045,7 +1045,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   /**
    * @deprecated
    * @category Deprecated
-   * @returns {Promise<AttackDialogResult|null>} - Attack configuration object or null if rejected
+   * @returns {Promise<AttackDialogResult | null>} - Attack configuration object or null if rejected
    */
   show() {
     foundry.utils.logCompatibilityWarning(
@@ -1068,7 +1068,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
    *
    * @param {pf1.components.ActionUse} actionUse - Action Use instance
    * @param {object} [options] - Application options
-   * @returns {Promise<object|void>} - Resolved configuration, or void if cancelled.
+   * @returns {Promise<object | void>} - Resolved configuration, or void if cancelled.
    */
   static wait(actionUse, options = {}) {
     options.actionUse = actionUse;
