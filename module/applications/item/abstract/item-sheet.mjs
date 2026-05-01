@@ -2317,8 +2317,12 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       selected: foundry.utils.getProperty(this.item, name),
     };
 
+    // Append item name
+    options.window.title += ` – ${this.item.name}`;
+
     if (this.item.actor) {
-      options.window.title += ` ${this.actor.name}`;
+      // Appen actor name
+      options.window.title += ` – ${this.actor.name}`;
     }
     // No actor
     else {
