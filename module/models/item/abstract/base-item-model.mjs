@@ -737,9 +737,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
    *
    * @abstract
    */
-  _prepareDependentData() {
-    this._updateChargeLinking();
-  }
+  _prepareDependentData() {}
 
   /**
    * Finalize data after actor and other items are ready.
@@ -752,13 +750,74 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
   _finalizeData() {}
 
   /**
+   * Update max uses
+   *
+   * @internal
+   * @param rollData
+   */
+  _updateMaxUses(rollData) {
+    const { uses } = this;
+
+    // No charges? No charges!
+    if (!uses.per) return;
+
+    // Do not evaluate inherited charges
+    if (uses.source) return;
+
+    const item = this.parent;
+
+    const maxFormula = uses.maxFormula;
+    if (uses.per === "single") {
+      uses.max = 1;
+    } else if (!maxFormula) {
+      uses.max = null;
+      return;
+    }
+
+    let isDeterministic;
+    try {
+      isDeterministic = Roll.parse(maxFormula).every((t) => t.isDeterministic);
+    } catch (err) {
+      console.error("Invalid max uses formula:", { formula: maxFormula, item }, err);
+      uses.max = null;
+      return;
+    }
+
+    if (!isDeterministic) {
+      uses.max = null;
+      const msg = game.i18n.format("PF1.Warning.NoDiceAllowedInFormula", {
+        formula: maxFormula,
+        context: game.i18n.localize("PF1.Charge.many"),
+      });
+      ui.notifications.warn(msg, { console: false });
+      console.warn(msg, item);
+      return;
+    }
+
+    rollData ??= item.getRollData();
+    const roll = RollPF.safeRollSync(
+      maxFormula,
+      rollData,
+      { formula: maxFormula, item: item },
+      { suppressError: !this.isOwner }
+    );
+    uses.max = roll.total;
+
+    // Update any items inheriting our charges
+    const linked = item.getLinkedItemsSync("charges");
+    for (const item of linked) {
+      item.system._updateInheritedCharges?.(item);
+    }
+  }
+
+  /**
    * Update Charge Linking
    *
    * @internal
    */
   _updateChargeLinking() {
-    const links = this.parent.links;
-    if (!links) return; // Initialization has not happened
+    const item = this.parent;
+    if (!item.links) return; // Initialization has not happened
 
     if (!("uses" in this.schema.fields)) return;
 
@@ -766,20 +825,15 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     if (!this.uses.source?.length) return;
 
     // Don't bother with charge linking if not on actor
-    const actor = this.parent.actor;
+    const actor = item.actor;
     if (actor?._embeddedPrepared !== true) return;
 
-    const chargeSource = links.charges;
+    const chargeSource = item.links.charges;
 
     if (chargeSource) {
       this._updateInheritedCharges(chargeSource);
     } else {
-      console.warn(
-        '%s has invalid charge linking to "%s"\nUUID: %s',
-        this.parent.name,
-        this.uses.source,
-        this.parent.uuid
-      );
+      console.warn('%s has invalid charge linking to "%s"\nUUID: %s', item.name, this.uses.source, item.uuid);
     }
   }
 

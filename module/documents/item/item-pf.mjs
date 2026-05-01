@@ -998,65 +998,13 @@ export class ItemPF extends foundry.documents.Item {
       );
     }
 
-    // Update maximum uses
-    this._updateMaxUses();
+    if ("uses" in this.system.schema.fields) {
+      this.system._updateMaxUses?.();
+      this.system._updateChargeLinking?.();
+    }
 
     // Prepare DR/ER entries
     this._updateProtectionsAndWeaknesses();
-  }
-
-  /**
-   * Update max uses
-   *
-   * @internal
-   */
-  _updateMaxUses() {
-    const uses = this.system.uses;
-    if (!uses) return;
-
-    const { per } = uses;
-
-    // No charges? No charges!
-    if (!per) return;
-
-    // Do not evaluate inherited charges
-    if (uses.source) return;
-
-    const maxFormula = uses.maxFormula;
-    if (per === "single") {
-      uses.max = 1;
-    } else if (maxFormula) {
-      try {
-        const isDeterministic = Roll.parse(maxFormula).every((t) => t.isDeterministic);
-        if (isDeterministic) {
-          const rollData = this.getRollData();
-          const roll = RollPF.safeRollSync(
-            maxFormula,
-            rollData,
-            { formula: maxFormula, item: this },
-            { suppressError: !this.isOwner }
-          );
-          uses.max = roll.total;
-
-          // Update any items inheriting our charges
-          const linked = this.getLinkedItemsSync("charges");
-          for (const item of linked) {
-            item.system._updateInheritedCharges?.(this);
-          }
-        } else {
-          const msg = game.i18n.format("PF1.Warning.NoDiceAllowedInFormula", {
-            formula: maxFormula,
-            context: game.i18n.localize("PF1.Charge.many"),
-          });
-          ui.notifications.warn(msg, { console: false });
-          console.warn(msg, this);
-        }
-      } catch (err) {
-        console.error("Invalid max uses formula:", { formula: maxFormula, item: this }, err);
-      }
-    } else {
-      uses.max = null;
-    }
   }
 
   /**
@@ -1666,6 +1614,7 @@ export class ItemPF extends foundry.documents.Item {
      * @type {Record<string, pf1.documents.item.ItemPF>}
      */
     this.links = Object.create(null);
+    // Add .links.charges getter
     Object.defineProperty(this.links, "charges", {
       get: () => {
         const sourceId = this.system.uses?.source;

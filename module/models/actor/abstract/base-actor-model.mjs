@@ -22,8 +22,25 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
         configurable: false,
       },
     });
+  }
 
+  /**
+   * Prepare resource structure.
+   *
+   * Called after embedded data is ready but before any other preparation is done to them.
+   *
+   * @experimental
+   * @internal
+   * @category Extension API
+   */
+  _prepareResources() {
     this.resources = Object.create(null);
+
+    for (const item of this.parent.items) {
+      if ("uses" in item.system.schema.fields) {
+        this._updateResource(item, { warnOnDuplicate: true });
+      }
+    }
   }
 
   /**
@@ -35,20 +52,18 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
    * @abstract
    * @category Extension API
    */
-  _preparePostEmbedded() {}
+  _preparePostEmbedded() {
+    // Reset roll data cache
+    // Some changes act wonky without this
+    // Example: `@skills.hea.rank >= 10 ? 6 : 3` doesn't work well without this
+    this._rollData = null;
+  }
 
   /**
    * @hidden
    * @category Foundry API
    */
-  prepareDerivedData() {
-    // Reset roll data cache
-    // Some changes act wonky without this
-    // Example: `@skills.hea.rank >= 10 ? 6 : 3` doesn't work well without this
-    this._rollData = null;
-
-    this._updateResources(true);
-  }
+  prepareDerivedData() {}
 
   /**
    * @abstract
@@ -151,22 +166,10 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
   /* ----- Resources ----- */
 
   /**
-   * @internal
-   * @param {boolean} error
-   */
-  _updateResources(error) {
-    for (const item of this.parent.items) {
-      if ("uses" in item.system.schema.fields) {
-        this._updateResource(item, { warnOnDuplicate: error });
-      }
-    }
-  }
-
-  /**
    * Update Item Resource
    *
    * @internal
-   * @category Document
+   * @category Resource
    * @param {pf1.documents.item.ItemPF} item - the item to add to the actor's resources
    * @param {object} [options] - extra options
    * @param {boolean} [options.warnOnDuplicate] - Skips warning if item tag already exists in dictionary flags
@@ -174,7 +177,7 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
    */
   _updateResource(item, { warnOnDuplicate = true } = {}) {
     if (item.type === "spell") return false;
-    if (item.links.charges) return false; // Don't create resource for items that are inheriting charges
+    if (item.system.uses?.source) return false; // Don't create resource for items that are inheriting charges
     if (!item.isCharged) return false;
     if (item.isSingleUse) return false;
     if (item.isPhysical) return false;
@@ -208,9 +211,7 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
    * @abstract
    * @param {pf1.documents.item.ItemPF} item
    */
-  _onItemReady(item) {
-    this._updateResource(item, { warnOnDuplicate: false });
-  }
+  _onItemReady(item) {}
 
   /**
    * @todo REMOVE BEFORE RELEASE
