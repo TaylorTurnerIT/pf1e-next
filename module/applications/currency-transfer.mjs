@@ -281,7 +281,7 @@ export class CurrencyTransfer extends api.HandlebarsApplicationMixin(api.Applica
    * @internal
    * @param {DragEvent} event - Drag event
    * @param {object} dropData - Drop data
-   * @param {pf1.documents.item.ItemPF | pf1.documents.actor.ActorPF} target - Target document
+   * @param {pf1.documents.ItemPF | pf1.documents.ActorPF} target - Target document
    * @returns {Promise<ReturnType<typeof this.wait>>}
    * @alpha
    */

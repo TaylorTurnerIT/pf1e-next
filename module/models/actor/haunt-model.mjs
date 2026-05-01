@@ -280,8 +280,8 @@ export class HauntModel extends BaseActorModel {
 
   _prepareTemplates() {
     const labels = pf1.config.hauntTemplateLabels;
-    /** @type {pf1.documents.components.Trait<HauntTemplates>} */
-    this.templates = new pf1.documents.components.Trait(this.templates, labels);
+    /** @type {pf1.components.Trait<HauntTemplates>} */
+    this.templates = new pf1.components.Trait(this.templates, labels);
   }
 
   /** @inheritDoc */
@@ -337,7 +337,7 @@ export class HauntModel extends BaseActorModel {
     result.size = 4;
 
     // Add range info
-    result.range = pf1.documents.actor.ActorPF.getReach(this.traits.size);
+    result.range = pf1.documents.ActorPF.getReach(this.traits.size);
 
     // Wound Threshold isn't applicable
     result.attributes.woundThresholds = { level: 0 };

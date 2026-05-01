@@ -10,9 +10,9 @@
  * Get Container Tree
  *
  * @experimental
- * @param {pf1.documents.item.ItemPF | object} item - Root item
+ * @param {pf1.documents.ItemPF | object} item - Root item
  * @param {foundry.documents.abstract.DocumentCollection} collection - Collection the root item is in
- * @param {pf1.documents.item.ItemPF[] | object[]} [items] - Items to limit searching nested items from
+ * @param {pf1.documents.ItemPF[] | object[]} [items] - Items to limit searching nested items from
  * @returns {object}
  */
 export function getTreeSync(item, collection, items) {
@@ -29,8 +29,8 @@ export function getTreeSync(item, collection, items) {
 
 /**
  * @experimental
- * @param {pf1.documents.item.ItemPF | object} item - Root item
- * @param {pf1.documents.item.ItemPF[] | object[]} [items] - Items to limit searching nested items from
+ * @param {pf1.documents.ItemPF | object} item - Root item
+ * @param {pf1.documents.ItemPF[] | object[]} [items] - Items to limit searching nested items from
  * @param {Set<string>} [_ids] - Internal use
  * @param {number} [_depth] - Internal use
  * @returns {object}
@@ -80,7 +80,7 @@ function _getTreeSync(item, items, _ids, _depth = 0) {
  * - `keepId:true` must be used
  *
  * @experimental
- * @param {pf1.documents.item.ItemPF<pf1.models.item.abstract.PhysicalItemModel>} item - Dropped container
+ * @param {pf1.documents.ItemPF<pf1.models.item.abstract.PhysicalItemModel>} item - Dropped container
  * @param {foundry.documents.abstract.DocumentCollection} collection - Target collection
  * @param {Set<string>} [ignoreIDs] - IDs that should not be used. This set is mutated.
  * @returns {Array<object>} - Update data. First entry is the container provided.
@@ -132,8 +132,8 @@ async function _getLeafUpdates(leaf, collection, updates, ids, parentId, _depth 
  * Ensures container contents all have the same folder as the container itself.
  *
  * @experimental
- * @param {pf1.documents.item.ItemPF<pf1.models.item.ContainerModel>} item - Root container
- * @returns {Promise<pf1.documents.item.ItemPF[]>} - Updated items
+ * @param {pf1.documents.ItemPF<pf1.models.item.ContainerModel>} item - Root container
+ * @returns {Promise<pf1.documents.ItemPF[]>} - Updated items
  */
 export async function syncFolder(item) {
   const folder = item.folder?.id;
@@ -168,7 +168,7 @@ export async function syncFolder(item) {
  * @bug - Does not refresh deeply
  *
  * @internal
- * @param {pf1.documents.item.ItemPF} item
+ * @param {pf1.documents.ItemPF} item
  * @param {object} context - CRUD context
  */
 export async function refresh(item, context) {
@@ -201,7 +201,7 @@ export async function refresh(item, context) {
  * Refresh entire container tree
  *
  * @internal
- * @param {pf1.documents.item.ItemPF} item
+ * @param {pf1.documents.ItemPF} item
  * @param {Set} _visited - Internal use only.
  */
 export async function refreshTree(item, _visited = new Set()) {
@@ -284,8 +284,8 @@ export async function swap(item, target, additionalData) {
  * ```
  *
  * @experimental
- * @param {pf1.documents.item.ItemPF} item - Main item
- * @param {pf1.documents.item.ItemPF} relative
+ * @param {pf1.documents.ItemPF} item - Main item
+ * @param {pf1.documents.ItemPF} relative
  * @param {Set} _visited - Internal use only.
  * @returns {boolean}
  */

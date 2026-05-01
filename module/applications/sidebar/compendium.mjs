@@ -55,7 +55,7 @@ export class CompendiumPF extends foundry.applications.sidebar.apps.Compendium {
    * @returns {boolean}
    */
   _isEntryVisible(entry) {
-    return !pf1.documents.item.ItemPF.getContainer(entry, this.collection);
+    return !pf1.documents.ItemPF.getContainer(entry, this.collection);
   }
 
   /**
@@ -66,7 +66,7 @@ export class CompendiumPF extends foundry.applications.sidebar.apps.Compendium {
    * @returns {Promise<void>}
    */
   async _handleDroppedEntry(target, data) {
-    /** @type {pf1.documents.item.ItemPF} */
+    /** @type {pf1.documents.ItemPF} */
     const item = await this.documentClass.fromDropData(data);
     const sameSource = item.collection === this.collection;
 
@@ -87,9 +87,9 @@ export class CompendiumPF extends foundry.applications.sidebar.apps.Compendium {
    * @override
    * @hidden
    * @category Foundry API
-   * @param {pf1.documents.item.ItemPF} entry - Source item
+   * @param {pf1.documents.ItemPF} entry - Source item
    * @param {object} [updates] - Additional updates
-   * @returns {pf1.documents.item.ItemPF} - Created primary document
+   * @returns {pf1.documents.ItemPF} - Created primary document
    */
   async _createDroppedEntry(entry, updates = {}) {
     const isItemPack = this.collection.documentName === "Item";
@@ -109,9 +109,9 @@ export class CompendiumPF extends foundry.applications.sidebar.apps.Compendium {
    *
    * @hidden
    * @internal
-   * @param {pf1.documents.item.ItemPF<pf1.models.item.ContainerModel>} item
+   * @param {pf1.documents.ItemPF<pf1.models.item.ContainerModel>} item
    * @param {HTMLElement} target
-   * @returns {pf1.documents.item.ItemPF<pf1.models.item.ContainerModel>}
+   * @returns {pf1.documents.ItemPF<pf1.models.item.ContainerModel>}
    */
   async _onImportContainer(item, target) {
     const updates = await pf1.utils.container.getImportData(item, this.collection);

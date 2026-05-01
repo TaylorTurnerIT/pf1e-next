@@ -186,7 +186,7 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
    * Filters item by {@link pf1.config.sheetSections sheet section} config.
    *
    * @internal
-   * @param {pf1.documents.item.ItemPF} item - Item to filter
+   * @param {pf1.documents.ItemPF} item - Item to filter
    * @param {object} section - Section to filter by
    * @returns {boolean}
    */
@@ -366,7 +366,7 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
    * @this {ContainerSheetPF}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
-   * @returns {Promise<pf1.documents.item.ItemPF>}
+   * @returns {Promise<pf1.documents.ItemPF>}
    */
   static async _onCreateItem(event, target) {
     event.preventDefault();
@@ -388,7 +388,7 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
    *
    * @param {object} itemData
    * @param {object} [context]
-   * @returns {Promise<pf1.documents.item.ItemPF<pf1.models.item.abstract.PhysicalItemModel>>}
+   * @returns {Promise<pf1.documents.ItemPF<pf1.models.item.abstract.PhysicalItemModel>>}
    */
   async _onCreateContainedItem(itemData, context = {}) {
     const container = this.item;
@@ -396,7 +396,7 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
     const newItem = new Item.implementation(itemData);
 
     // Get old items of same general category
-    /** @type {pf1.documents.item.ItemPF<pf1.models.item.abstract.PhysicalItemModel>[]} */
+    /** @type {pf1.documents.ItemPF<pf1.models.item.abstract.PhysicalItemModel>[]} */
     let oldItems = await container.system.getItems();
     oldItems = oldItems
       .filter((oldItem) => pf1.utils.isItemSameSubGroup(newItem, oldItem))
@@ -447,7 +447,7 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
     event.preventDefault();
 
     const itemId = target.closest(".item[data-item-id]").dataset.itemId;
-    /** @type {pf1.documents.item.ItemPF<pf1.models.item.abstract.PhysicalItemModel>} */
+    /** @type {pf1.documents.ItemPF<pf1.models.item.abstract.PhysicalItemModel>} */
     const item = await this.item.system.getItem(itemId);
 
     item.sheet.render(true, { focus: true, editable: this.isEditable });
@@ -563,7 +563,7 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
     if (target.disabled) return;
 
     const li = event.target.closest(".item");
-    /** @type {pf1.documents.item.ItemPF<pf1.models.item.abstract.PhysicalItemModel>} */
+    /** @type {pf1.documents.ItemPF<pf1.models.item.abstract.PhysicalItemModel>} */
     const item = await fromUuid(this.item.system.items.get(li.dataset.itemId).uuid);
 
     const skipDialog = pf1.utils.internal.getSkipDialog("skipDestructivePrompts", event.shiftKey);
@@ -715,7 +715,7 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
   async _onDropItem(event, data) {
     if (!this.item.isOwner) return void ui.notifications.warn("PF1.Error.NoItemPermission", { localize: true });
 
-    /** @type {pf1.documents.item.ItemPF<pf1.models.item.abstract.PhysicalItemModel | pf1.models.item.SpellModel>} */
+    /** @type {pf1.documents.ItemPF<pf1.models.item.abstract.PhysicalItemModel | pf1.models.item.SpellModel>} */
     const droppedItem = await Item.implementation.fromDropData(data);
     const sameSource = droppedItem.collection === this.item.collection;
 
@@ -774,7 +774,7 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
   /**
    *
    * @param {Event} event
-   * @param {pf1.documents.item.ItemPF<pf1.models.item.ContainerModel>} item
+   * @param {pf1.documents.ItemPF<pf1.models.item.ContainerModel>} item
    * @returns {Promise<void>}
    */
   async _onContainerDrop(event, item) {
@@ -837,7 +837,7 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
     event.preventDefault();
 
     const itemId = target.closest(".item[data-item-id]").dataset.itemId;
-    /** @type {pf1.documents.item.ItemPF<pf1.models.item.abstract.PhysicalItemModel>} */
+    /** @type {pf1.documents.ItemPF<pf1.models.item.abstract.PhysicalItemModel>} */
     const item = await this.item.system.getItem(itemId);
 
     const itemData = item.toObject();
@@ -902,7 +902,7 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
     event.preventDefault();
 
     const itemId = target.closest(".item[data-item-id]").attr("data-item-id");
-    /** @type {pf1.documents.item.ItemPF<pf1.models.item.abstract.ActionItemModel>} */
+    /** @type {pf1.documents.ItemPF<pf1.models.item.abstract.ActionItemModel>} */
     const item = await this.item.system.getItem(itemId);
 
     item.use({ event });
@@ -949,7 +949,7 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
    * @hidden
    * @category Foundry API
    * @param {Event} event
-   * @param {pf1.documents.item.ItemPF} droppedItem
+   * @param {pf1.documents.ItemPF} droppedItem
    */
   async _onSortItem(event, droppedItem) {
     // Get the drop target

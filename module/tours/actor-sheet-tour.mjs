@@ -16,7 +16,7 @@ export class PF1ActorSheetTour extends PF1Tour {
   async openSheet(options = {}) {
     const comp = game.packs.get(this.config.compendiumId, { strict: true });
 
-    /** @type {pf1.documents.actor.ActorPF | undefined} */
+    /** @type {pf1.documents.ActorPF | undefined} */
     const actor = await comp.getDocument(this.config.actorId);
     if (!actor) {
       throw new Error(`Actor with ID ${this.config.actorId} not found in compendium ${this.config.compendiumId}`);

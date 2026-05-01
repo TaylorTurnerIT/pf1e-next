@@ -1,4 +1,4 @@
-import { getChangeFlat } from "@actor/utils/apply-changes.mjs";
+import { getChangeFlat } from "@root/utils/apply-changes.mjs";
 import { RollPF } from "@dice/roll.mjs";
 
 import { DocumentLikeModel } from "../abstract/document-like-model.mjs";
@@ -132,7 +132,7 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
   /**
    * Retrieve UUID
    *
-   * Relies on {@link pf1.documents.item.ItemBasePF.getEmbeddedDocument | Item#getEmbeddedDocument()} override to function with fromUuid() and similar functions.
+   * Relies on {@link pf1.documents.ItemBasePF.getEmbeddedDocument | Item#getEmbeddedDocument()} override to function with fromUuid() and similar functions.
    *
    * @category Document
    * @type {string}
@@ -203,7 +203,7 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    * @category Document
    * @param {ChangeData | ChangeData[]} data - Data to initialize the change(s) with.
    * @param {object} context - An object containing context information.
-   * @param {pf1.documents.item.ItemPF} [context.parent] - The parent entity to create the change within.
+   * @param {pf1.documents.ItemPF} [context.parent] - The parent entity to create the change within.
    * @returns {Promise<Change[]>} The resulting changes, or an empty array if nothing was created.
    */
   static async create(data, { parent = null } = {}) {
@@ -243,7 +243,7 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    * @param {object} options - Additional options
    * @param {object} context - Update context
    * @throws {Error} - If change has no parent to update or the change does not exist on parent.
-   * @returns {Promise<pf1.documents.item.ItemPF | void>} - Updated parent, or undefined if no update was performed
+   * @returns {Promise<pf1.documents.ItemPF | void>} - Updated parent, or undefined if no update was performed
    */
   async update(changes, options = {}, context = {}) {
     const item = this.document;
@@ -267,7 +267,7 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    * Delete Change from underlying document
    *
    * @category Document
-   * @returns {ReturnType<pf1.documents.item.ItemPF["update"]>}
+   * @returns {ReturnType<pf1.documents.ItemPF["update"]>}
    */
   async delete() {
     const item = this.document;

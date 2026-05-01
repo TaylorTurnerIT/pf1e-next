@@ -47,7 +47,7 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
    * @type {boolean}
    */
   get isEditable() {
-    /** @type {pf1.documents.item.ItemPF} */
+    /** @type {pf1.documents.ItemPF} */
     let item = this.document;
     if (!(item instanceof Item)) item = item.item;
     let editable = item.isOwner;
@@ -58,7 +58,7 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
     return editable;
   }
 
-  /** @type {pf1.documents.item.ItemPF} */
+  /** @type {pf1.documents.ItemPF} */
   get item() {
     return this.document.item ?? this.document;
   }

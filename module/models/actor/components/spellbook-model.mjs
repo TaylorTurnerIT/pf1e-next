@@ -845,7 +845,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
       if (spellLevel === 0) domain.max = 0;
 
       // Slot usage
-      /** @type {pf1.documents.item.ItemPF<pf1.models.item.SpellModel>[]} */
+      /** @type {pf1.documents.ItemPF<pf1.models.item.SpellModel>[]} */
       const levelSpells = spells.filter((spell) => spell.system.level === spellLevel);
 
       for (const spell of levelSpells) {

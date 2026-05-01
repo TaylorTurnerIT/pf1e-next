@@ -3,12 +3,12 @@
  *
  * Called from ItemBasePF._onXOperation functions.
  *
- * @see pf1.documents.item.ItemBasePF._onCreateOperation
- * @see pf1.documents.item.ItemBasePF._onUpdateOperation
- * @see pf1.documents.item.ItemBasePF._onDeleteOperation
+ * @see pf1.documents.ItemBasePF._onCreateOperation
+ * @see pf1.documents.ItemBasePF._onUpdateOperation
+ * @see pf1.documents.ItemBasePF._onDeleteOperation
  *
  * @param {pf1.models.item.abstract.BaseItemModel} model - Item system data from where to get the supplements.
- * @param {pf1.documents.actor.ActorPF} actor - Actor document to which add the items.
+ * @param {pf1.documents.ActorPF} actor - Actor document to which add the items.
  * @param {number} [curLevel=0] Current level, before the change.
  * @param {number} [newLevel=0] New level, after the change.
  * @param {object} [options] - Additional options
@@ -22,7 +22,7 @@ export async function addItems(model, actor, curLevel = 0, newLevel = 0, { assoc
 
   const newItems = [];
   for (const link of newAssociations) {
-    /** @type {pf1.documents.item.ItemPF | undefined} */
+    /** @type {pf1.documents.ItemPF | undefined} */
     const item = await fromUuid(link.uuid);
     if (!item) {
       const msg = `Could not find class association: ${link.uuid}`;
@@ -79,12 +79,12 @@ export async function addItems(model, actor, curLevel = 0, newLevel = 0, { assoc
  *
  * Called from ItemBasePF._onXOperation functions.
  *
- * @see pf1.documents.item.ItemBasePF._onCreateOperation
- * @see pf1.documents.item.ItemBasePF._onUpdateOperation
- * @see pf1.documents.item.ItemBasePF._onDeleteOperation
+ * @see pf1.documents.ItemBasePF._onCreateOperation
+ * @see pf1.documents.ItemBasePF._onUpdateOperation
+ * @see pf1.documents.ItemBasePF._onDeleteOperation
  *
  * @param {pf1.models.item.abstract.BaseItemModel} model - Item system data from where to get the supplements.
- * @param {pf1.documents.actor.ActorPF} actor - Actor document to which add the items.
+ * @param {pf1.documents.ActorPF} actor - Actor document to which add the items.
  * @param {number} [newLevel=0] New level, after the change.
  * @param {object} [options] - Additional options
  * @param {"delete" | "update" | "create"} [options.event] - Relevant event.

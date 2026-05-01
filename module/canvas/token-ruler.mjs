@@ -1,4 +1,4 @@
-/** @import {MovementInfo} from "@actor/actor-pf" */
+/** @import {MovementInfo} from "@root/documents/actor" */
 
 /**
  * Extends `CONFIG.Token.rulerClass`

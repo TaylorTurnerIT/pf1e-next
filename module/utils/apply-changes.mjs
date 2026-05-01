@@ -12,7 +12,7 @@ const CACHE = {
 };
 
 /**
- * @param {pf1.documents.actor.ActorPF} actor - Actor to apply changes to
+ * @param {pf1.documents.ActorPF} actor - Actor to apply changes to
  * @param {object} [options] - Additional options
  * @param {boolean} [options.simple] - Process only simple changes
  */

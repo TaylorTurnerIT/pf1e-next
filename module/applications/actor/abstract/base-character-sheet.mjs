@@ -283,7 +283,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
     };
 
     for (const key of pf1.const.traitKeys) {
-      /** @type {pf1.documents.components.Trait} */
+      /** @type {pf1.components.Trait} */
       const trait = context.system.traits[key];
       if (!trait || trait.empty) {
         context.traits[key] = { cssClass: "inactive" };
@@ -365,7 +365,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
    *
    * @internal
    * @param {ReturnType<typeof this._prepareContext>} context - The Actor data being prepared
-   * @param {Array<pf1.documents.item.ItemPF<pf1.models.item.SpellModel>>} spells - The spell data being prepared
+   * @param {Array<pf1.documents.ItemPF<pf1.models.item.SpellModel>>} spells - The spell data being prepared
    * @param {string} bookId - The key of the spellbook being prepared
    * @returns {Array<object> | void} - Level data
    */
@@ -674,7 +674,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
    * Focuses certain tab based on provided item.
    *
    * @internal
-   * @param {pf1.documents.item.ItemPF | object} item - Item document or raw data for such
+   * @param {pf1.documents.ItemPF | object} item - Item document or raw data for such
    */
   _focusTabByItem(item) {
     let tabId;

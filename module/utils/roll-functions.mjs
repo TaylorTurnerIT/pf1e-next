@@ -165,7 +165,7 @@ export const sizeReach = (size = "M", reach = false, stature = "tall") => {
   if (typeof size === "number") size = Object.values(pf1.config.sizeChart)[size];
   else size = pf1.config.sizeChart[size[0].toUpperCase()] || size;
 
-  return pf1.documents.actor.ActorPF.getReach(size, stature)[reach ? "reach" : "melee"];
+  return pf1.documents.ActorPF.getReach(size, stature)[reach ? "reach" : "melee"];
 };
 
 /**

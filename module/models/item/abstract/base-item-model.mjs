@@ -231,7 +231,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
    *
    * @abstract
    * @protected
-   * @param {pf1.documents.item.ItemPF} [item] - Temporary document
+   * @param {pf1.documents.ItemPF} [item] - Temporary document
    * @param {object} [data] - Creation data
    * @param {boolean} [override=false] - Override values even if defined
    */
@@ -725,7 +725,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
 
     for (const [key, labels] of Object.entries(map)) {
       if (key in this.schema.fields) {
-        this[key] = new pf1.documents.components.Trait(this[key], labels);
+        this[key] = new pf1.components.Trait(this[key], labels);
       }
     }
   }
@@ -841,7 +841,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
    * Update this item's charges based on provided item.
    *
    * @internal
-   * @param {pf1.documents.item.ItemPF} source - Charge source
+   * @param {pf1.documents.ItemPF} source - Charge source
    */
   _updateInheritedCharges(source) {
     if (!("uses" in this.schema.fields)) return;
@@ -1068,7 +1068,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
    * @param {boolean} [options.commit=true] - Commit update directly. If false, returns the update data instead.
    * @param {object} [options.rollData] - Roll data instance to use for formulas.
    * @param {object} [options.context] - Update context
-   * @returns {Promise<ReturnType<pf1.documents.item.ItemPF["update"]> | object | void>} - Promise for the update, update data object, or undefined (no update needed).
+   * @returns {Promise<ReturnType<pf1.documents.ItemPF["update"]> | object | void>} - Promise for the update, update data object, or undefined (no update needed).
    */
   async recharge({ value, period = "day", exact = false, maximize = false, commit = true, rollData, context } = {}) {
     const updateData = (await this._rechargeUses({ value, period, exact, maximize, rollData })) ?? {};

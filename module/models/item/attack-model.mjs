@@ -173,7 +173,7 @@ export class AttackModel extends ActionItemModel {
   /**
    * Is pretend broken?
    *
-   * @see {@link pf1.documents.item.ItemPhysicalPF.isBroken}
+   * @see {@link pf1.documents.ItemPhysicalPF.isBroken}
    * @type {boolean}
    */
   get isBroken() {
@@ -197,7 +197,7 @@ export class AttackModel extends ActionItemModel {
    * Creates attack from provided item.
    *
    * @remarks - Only supports weapon item type.
-   * @param {pf1.documents.item.ItemPF} item - Source item
+   * @param {pf1.documents.ItemPF} item - Source item
    * @throws {Error} - On unsupported type
    * @returns {{type:"attack", system:AttackData}} - Attack item data
    */

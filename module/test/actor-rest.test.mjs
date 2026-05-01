@@ -66,10 +66,9 @@ export const registerActorRestTests = () => {
         const items = {};
         before(async () => {
           items.wLongsword = await addCompendiumItemToActor(actor, "pf1.weapons-and-ammo", "Longsword");
-          items.aLongsword = await Item.implementation.create(
-            pf1.documents.item.ItemAttackPF.fromItem(items.wLongsword),
-            { parent: actor }
-          );
+          items.aLongsword = await Item.implementation.create(pf1.documents.ItemAttackPF.fromItem(items.wLongsword), {
+            parent: actor,
+          });
 
           items.sFireball = await addCompendiumItemToActor(actor, "pf1.spells", "Fireball", {
             system: { spellbook: "primary", level: 3 },

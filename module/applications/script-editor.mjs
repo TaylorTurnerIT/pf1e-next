@@ -69,7 +69,7 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   /* -------------------------------------------- */
 
   /**
-   * @returns {pf1.documents.item.ItemPF} - The item the scriptCall belongs to
+   * @returns {pf1.documents.ItemPF} - The item the scriptCall belongs to
    */
   get item() {
     return this.scriptCall.document;

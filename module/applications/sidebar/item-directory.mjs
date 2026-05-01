@@ -35,7 +35,7 @@ export class ItemDirectoryPF extends foundry.applications.sidebar.tabs.ItemDirec
    * @returns {Promise<void>}
    */
   async _handleDroppedEntry(target, data) {
-    /** @type {pf1.documents.item.ItemPF} */
+    /** @type {pf1.documents.ItemPF} */
     const item = await this.documentClass.fromDropData(data);
     const sameSource = item.collection === this.collection;
 

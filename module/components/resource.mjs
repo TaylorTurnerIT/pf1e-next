@@ -9,10 +9,10 @@ export class Resource {
     return this._id;
   }
 
-  /** @type {pf1.documents.item.ItemPF} */
+  /** @type {WeakRef<pf1.documents.ItemPF>} */
   #item;
   get item() {
-    return this.#item;
+    return this.#item.deref();
   }
 
   /**
@@ -24,7 +24,7 @@ export class Resource {
   }
 
   constructor(item) {
-    this.#item = item;
+    this.#item = new WeakRef(item);
     const tag = item.system.tag;
 
     Object.defineProperties(this, {

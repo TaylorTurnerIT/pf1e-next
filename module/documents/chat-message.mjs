@@ -63,7 +63,7 @@ export class ChatMessagePF extends foundry.documents.ChatMessage {
    * - Null is returned if no item is linked
    * - Undefined if item is not found
    *
-   * @type {pf1.documents.item.ItemPF | null | void}
+   * @type {pf1.documents.ItemPF | null | void}
    */
   get itemSource() {
     const itemId = this.system.item?.id;

@@ -28,7 +28,7 @@ export class ActionUse {
   /**
    * The item this action use is based on.
    *
-   * @type {pf1.documents.item.ItemPF<pf1.models.item.abstract.ActionItemModel>}
+   * @type {pf1.documents.ItemPF<pf1.models.item.abstract.ActionItemModel>}
    */
   item;
 
@@ -525,7 +525,7 @@ export class ActionUse {
    * Determine if item is valid for use as ammo.
    *
    * @private
-   * @param {pf1.documents.item.ItemPF} item - Item to filter
+   * @param {pf1.documents.ItemPF} item - Item to filter
    * @param {number} ammoCost - Ammo usage per attack
    * @returns {boolean} - Whether the provide ammo is valid.
    */

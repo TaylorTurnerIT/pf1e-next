@@ -38,7 +38,7 @@ export const createTestActor = async (data = {}) => {
  * @param {string} packName - The compendium's name in which the item can be found
  * @param {string} itemName - The name of the item to be added
  * @param {object} [extraData={}] - Additional data to be merged into the item's data
- * @returns {Promise<pf1.documents.item.ItemPF>} The item added to the actor
+ * @returns {Promise<pf1.documents.ItemPF>} The item added to the actor
  */
 export const addCompendiumItemToActor = async (actor, packName, itemName, extraData = {}) => {
   const packItemData = await fetchPackEntryData(packName, itemName, true);

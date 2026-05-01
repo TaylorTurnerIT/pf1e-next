@@ -76,7 +76,7 @@ export function isValidChangeTarget(data, { actor, item } = {}) {
  * @param {"buffs" | "contextNotes"} type - Type of targets to fetch
  * @param {object} context - Additional context
  * @param {ActorPF} [context.actor] - Actor for which to specifically get buff targets.
- * @param {pf1.documents.item.ItemPF} [context.item] - Item on which this change is on.
+ * @param {pf1.documents.ItemPF} [context.item] - Item on which this change is on.
  * @returns {Record<string, BuffTargetItem>} The resulting array of buff targets.
  */
 export function getBuffTargets(type, { actor, item } = {}) {
@@ -236,7 +236,7 @@ export function getBuffTargets(type, { actor, item } = {}) {
  * @param {"buffs" | "contextNotes"} type - Type of targets to retrieve
  * @param {object} context - Additional context
  * @param {Actor} [context.actor] - Actor for which to specifically get buff targets.
- * @param {pf1.documents.item.ItemPF} [context.item] - Item on which this change is on.
+ * @param {pf1.documents.ItemPF} [context.item] - Item on which this change is on.
  * @returns {CategorizedItemCategory[]}
  */
 export function getBuffTargetDictionary(type = "buffs", { actor, item } = {}) {
@@ -339,7 +339,7 @@ export function setDefaultSceneScaling(system) {
  * @internal
  * @param {string} uuid - UUID
  * @param {Actor} [parent] - Parent actor
- * @returns {object | pf1.documents.item.ItemPF}
+ * @returns {object | pf1.documents.ItemPF}
  */
 export function fromUuid(uuid, parent) {
   if (!parent?.pack) return fromUuidSync(uuid, { relative: parent });
@@ -358,7 +358,7 @@ export function fromUuid(uuid, parent) {
  * Converts relative UUIDs to full and old format UUIDs to current format.
  *
  * @param {string} uuid - UUID
- * @param {pf1.documents.item.ItemPF | pf1.documents.actor.ActorPF} [parent] - Parent document
+ * @param {pf1.documents.ItemPF | pf1.documents.ActorPF} [parent] - Parent document
  * @returns {string} - Long form UUID
  */
 export function uniformUuid(uuid, parent) {

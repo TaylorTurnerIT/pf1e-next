@@ -97,7 +97,7 @@ export class Material extends RegistryEntry {
   /**
    * Check if a given material is okay to be added to our materials list
    *
-   * @param {pf1.documents.item.ItemPF | pf1.models.components.Action} source - Whether we're checking weapons, equipment, or actions
+   * @param {pf1.documents.ItemPF | pf1.models.components.Action} source - Whether we're checking weapons, equipment, or actions
    * @param {string} altBaseMaterial - An alternative base material to check against
    * @param {string} altNormalMaterial - An alternative normal material to check against
    * @returns {boolean} - Whether the material is allowed for the given item or action

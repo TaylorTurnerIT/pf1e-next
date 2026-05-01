@@ -37,7 +37,7 @@ export class ActiveEffectPF extends ActiveEffect {
    * - Null if no parent exists.
    *
    * @internal
-   * @type {pf1.documents.actor.ActorPF | null}
+   * @type {pf1.documents.ActorPF | null}
    */
   get actor() {
     const parent = this.parent;

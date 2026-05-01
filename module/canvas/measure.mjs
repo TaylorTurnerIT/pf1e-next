@@ -346,7 +346,7 @@ export class MeasuredTemplatePF extends foundry.canvas.placeables.MeasuredTempla
   /**
    * Return origin item if any.
    *
-   * @type {pf1.documents.item.ItemPF | pf1.models.components.Action | void}
+   * @type {pf1.documents.ItemPF | pf1.models.components.Action | void}
    */
   get origin() {
     const { uuid, action: actionId } = this.document.getFlag("pf1", "origin") ?? {};

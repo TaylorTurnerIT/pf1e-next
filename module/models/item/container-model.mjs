@@ -8,7 +8,7 @@ import { PhysicalItemModel } from "./abstract/physical-item-model.mjs";
  * @hideconstructor
  */
 export class ContainerModel extends PhysicalItemModel {
-  /** @type {foundry.utils.Collection<string, pf1.documents.item.ItemPF<pf1.models.item.abstract.PhysicalItemModel>>} */
+  /** @type {foundry.utils.Collection<string, pf1.documents.ItemPF<pf1.models.item.abstract.PhysicalItemModel>>} */
   items = this.items;
 
   /**
@@ -109,7 +109,7 @@ export class ContainerModel extends PhysicalItemModel {
 
     const containedIds = new Set();
     async function visitLeaf(leaf) {
-      /** @type {pf1.documents.item.ItemPF} */
+      /** @type {pf1.documents.ItemPF} */
       let item = leaf.entry;
       if (!(item instanceof Item)) item = await fromUuid(item.uuid);
 
@@ -208,7 +208,7 @@ export class ContainerModel extends PhysicalItemModel {
   prepareBaseData() {
     super.prepareBaseData();
 
-    /** @type {foundry.utils.Collection<string, pf1.documents.item.ItemPF<pf1.models.item.abstract.PhysicalItemModel>>} */
+    /** @type {foundry.utils.Collection<string, pf1.documents.ItemPF<pf1.models.item.abstract.PhysicalItemModel>>} */
     this.items = new Collection();
 
     this.currency ??= {};
@@ -242,7 +242,7 @@ export class ContainerModel extends PhysicalItemModel {
     // Prepare inventory
     for (const entry of allItems) {
       const item = collection.get(entry._id) ?? entry;
-      const container = pf1.documents.item.ItemPF.getContainer(item, collection);
+      const container = pf1.documents.ItemPF.getContainer(item, collection);
       if (container?._id !== this.parent.id) continue;
       this.items.set(item._id, item);
 
@@ -419,12 +419,12 @@ export class ContainerModel extends PhysicalItemModel {
    * This is reliable way to get contained items as documents instead of what the items collection may have.
    *
    * @experimental
-   * @returns {Promise<pf1.documents.item.ItemPF<pf1.models.item.abstract.PhysicalItemModel>[]>}
+   * @returns {Promise<pf1.documents.ItemPF<pf1.models.item.abstract.PhysicalItemModel>[]>}
    */
   async getItems() {
     if (!this.items.some((i) => !(i instanceof Item))) return [...this.items.values()];
 
-    /** @type {pf1.documents.item.ItemPF[]} */
+    /** @type {pf1.documents.ItemPF[]} */
     const items = await Promise.all(this.items.map((i) => fromUuid(i.uuid)));
 
     // Reset if this item is in compendium
@@ -440,7 +440,7 @@ export class ContainerModel extends PhysicalItemModel {
    *
    * @experimental
    * @param {string} id
-   * @returns {Promise<pf1.documents.item.ItemPF<pf1.models.item.abstract.PhysicalItemModel>>}
+   * @returns {Promise<pf1.documents.ItemPF<pf1.models.item.abstract.PhysicalItemModel>>}
    */
   async getItem(id) {
     const item = this.items.get(id);

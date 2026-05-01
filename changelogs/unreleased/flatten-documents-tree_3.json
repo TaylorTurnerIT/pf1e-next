@@ -1,0 +1,5 @@
+{
+  "issue": "",
+  "type": "API",
+  "message": "⚠️ `pf1.documents.actor.changes` is deprecated in favor of `pf1.documents.utils`."
+}

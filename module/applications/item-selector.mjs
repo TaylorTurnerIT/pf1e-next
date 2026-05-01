@@ -30,7 +30,7 @@ export class ItemSelector extends AbstractDocumentSelector {
     return options;
   }
 
-  /** @type {pf1.documents.item.ItemPF[]} */
+  /** @type {pf1.documents.ItemPF[]} */
   get documents() {
     return this.options.items;
   }

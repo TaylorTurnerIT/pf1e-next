@@ -253,7 +253,7 @@ export class TrapModel extends BaseActorModel {
     result.size = 4;
 
     // Spoof range as medium tall creature
-    result.range = pf1.documents.actor.ActorPF.getReach();
+    result.range = pf1.documents.ActorPF.getReach();
 
     if (options.cache) {
       this._rollData = new WeakRef(result);

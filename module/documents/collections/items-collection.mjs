@@ -13,7 +13,7 @@ export class ItemsPF extends foundry.documents.collections.Items {
    * @hidden
    */
   _getVisibleTreeContents() {
-    /** @type {pf1.documents.item.ItemPF[]} */
+    /** @type {pf1.documents.ItemPF[]} */
     const contents = super._getVisibleTreeContents();
 
     // Hide items in containers

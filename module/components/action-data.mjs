@@ -34,7 +34,7 @@ export class ActionData {
   /**
    * Item this action belongs to.
    *
-   * @type {pf1.documents.item.ItemPF | null}
+   * @type {pf1.documents.ItemPF | null}
    */
   get item() {
     return this.action.item;

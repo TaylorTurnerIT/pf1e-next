@@ -164,7 +164,7 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
     return `${this.item.name}: ${this.action.name}`;
   }
 
-  /** @type {pf1.documents.item.ItemPF<pf1.models.item.abstract.ActionItemModel>} */
+  /** @type {pf1.documents.ItemPF<pf1.models.item.abstract.ActionItemModel>} */
   get item() {
     return this.action.item;
   }

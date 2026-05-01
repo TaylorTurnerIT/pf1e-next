@@ -292,7 +292,7 @@ export class VehicleModel extends BaseActorModel {
 
   _prepareDriverData() {
     // BUG: UUID based handling is bad and can cause documents to be prepared multiple times on world load
-    /** @type {pf1.documents.actor.ActorPF | null} */
+    /** @type {pf1.documents.ActorPF | null} */
     const driver = this.driver.uuid ? fromUuidSync(this.driver.uuid) : null;
     if (!driver) return;
 
@@ -508,7 +508,7 @@ export class VehicleModel extends BaseActorModel {
     const changes = actor.changes.filter((c) => ["vehicle", savingThrowId].includes(c.target));
 
     // Get damage bonus
-    const changeBonus = pf1.documents.actor.changes
+    const changeBonus = pf1.utils.changes
       .getHighestChanges(changes.filter((c) => c.operator !== "set"))
       .filter((c) => c.value)
       .map((c) => ({

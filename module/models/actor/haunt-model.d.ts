@@ -1,4 +1,4 @@
-import { Trait } from "@root/documents/components/trait.mjs";
+import { Trait } from "@root/components/trait.mjs";
 
 export {};
 

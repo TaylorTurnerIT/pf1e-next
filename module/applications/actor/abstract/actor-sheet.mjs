@@ -446,7 +446,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * Prepare item data for display.
    *
    * @protected
-   * @param {pf1.documents.item.ItemPF} item - Original document
+   * @param {pf1.documents.ItemPF} item - Original document
    * @returns {object} - Data fed to the sheet
    */
   static _prepareItem(item) {
@@ -1100,7 +1100,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    */
   async _onWeightTooltip(event, target) {
     const { itemId } = target.closest("[data-item-id]").dataset;
-    /** @type {pf1.documents.item.ItemPF<pf1.models.item.abstract.PhysicalItemModel>} */
+    /** @type {pf1.documents.ItemPF<pf1.models.item.abstract.PhysicalItemModel>} */
     const item = this.actor.items.get(itemId);
     if (!item?.isPhysical) return;
 
@@ -1781,7 +1781,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
         break;
       case "item": {
         const [itemId, target] = detail.split(".");
-        /** @type {pf1.documents.item.ItemPF<pf1.models.item.ClassModel | pf1.models.item.abstract.ActionItemModel>} */
+        /** @type {pf1.documents.ItemPF<pf1.models.item.ClassModel | pf1.models.item.abstract.ActionItemModel>} */
         const item = this.actor.items.get(itemId);
         if (!item) return;
 
@@ -2614,7 +2614,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     const [scope, id, subject] = target.dataset.for.split(".");
     if (scope !== "item") throw new Error(`Unsupported update scope: ${scope}`);
 
-    /** @type {pf1.documents.item.ItemPF} */
+    /** @type {pf1.documents.ItemPF} */
     const item = this.actor.items.get(id);
 
     // Shortcut for charges
@@ -3406,7 +3406,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     if (this.isEdit) return;
 
     const itemId = target.closest(".item[data-item-id]").dataset.itemId;
-    /** @type {pf1.documents.item.ItemPF<pf1.models.item.abstract.ActionItemModel>} */
+    /** @type {pf1.documents.ItemPF<pf1.models.item.abstract.ActionItemModel>} */
     const item = this.actor.items.get(itemId);
 
     item.use({ event, token: this.token });
@@ -3568,7 +3568,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * @param {object} itemData
    * @param {object} options
    * @param {boolean} [options.rename]
-   * @param {pf1.documents.item.ItemPF} [options.original]
+   * @param {pf1.documents.ItemPF} [options.original]
    */
   _prepareDuplicateItem(itemData, { rename = true, original } = {}) {
     delete itemData._id;
@@ -4036,16 +4036,16 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * Given an item, it returns a list of items that will be removed alongside.
    *
    * @protected
-   * @param {pf1.documents.item.ItemPF} item - Item to remove from actor.
+   * @param {pf1.documents.ItemPF} item - Item to remove from actor.
    * @returns {Array<{ name: string, uuid: string, type: string }>} List of items that will be also removed.
    */
   _getItemRemovalConsequences(item) {
     // Find linked items that would be deleted with this
 
-    /** @type {Set<pf1.documents.item.ItemPF>} */
+    /** @type {Set<pf1.documents.ItemPF>} */
     const linked = new Set();
     /**
-     * @param {pf1.documents.item.ItemPF} item
+     * @param {pf1.documents.ItemPF} item
      */
     const findAllLinks = (item) => {
       linked.add(item);
@@ -4079,7 +4079,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * Filters item by {@link pf1.config.sheetSections sheet section} config.
    *
    * @internal
-   * @param {pf1.documents.item.ItemPF} item - Item to filter
+   * @param {pf1.documents.ItemPF} item - Item to filter
    * @param {object} section - Section to filter by
    * @returns {boolean}
    */
@@ -4149,9 +4149,9 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     }
 
     // Partition items by category
-    /** @type {pf1.documents.item.ItemPF<pf1.models.item.abstract.PhysicalModel>[]} */
+    /** @type {pf1.documents.ItemPF<pf1.models.item.abstract.PhysicalModel>[]} */
     const items = [],
-      /** @type {pf1.documents.item.ItemPF} */
+      /** @type {pf1.documents.ItemPF} */
       other = [];
 
     for (const item of context.items) {
@@ -4526,7 +4526,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * @internal
    * @category Containers
    * @param {Event} event
-   * @param {pf1.documents.item.ItemPF<pf1.models.item.ContainerModel>} item
+   * @param {pf1.documents.ItemPF<pf1.models.item.ContainerModel>} item
    */
   async _onContainerDrop(event, item) {
     const updates = await pf1.utils.container.getImportData(item, this.actor.items);
@@ -4559,7 +4559,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * @override
    * @hidden
    * @param {DragEvent} event
-   * @param {pf1.documents.item.ItemPF} sourceItem
+   * @param {pf1.documents.ItemPF} sourceItem
    */
   async _onDropItem(event, sourceItem) {
     if (!this.actor.isOwner) return void ui.notifications.warn("PF1.Error.NoActorPermission", { localize: true });
@@ -4607,7 +4607,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    *
    * @param {EVent} event
    * @param {object} itemData
-   * @param {pf1.documents.item.ItemPF} sourceItem
+   * @param {pf1.documents.ItemPF} sourceItem
    * @returns {boolean} - True if this function handled the item, false otherwise.
    */
   async _replaceItem(event, itemData, sourceItem) {
@@ -4691,7 +4691,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
   /**
    * @param {Event} event
-   * @param {pf1.documents.item.ItemPF} item
+   * @param {pf1.documents.ItemPF} item
    * @returns
    */
   _getExistingEquivalentItem(event, item) {
@@ -4701,7 +4701,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     /**
      * Existing items matching current item.
      *
-     * @type {Array<pf1.documents.item.ItemPF>}
+     * @type {Array<pf1.documents.ItemPF>}
      */
     const priorItems =
       !item.isPhysical &&
@@ -4713,7 +4713,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
         );
       });
 
-    /** @type {pf1.documents.item.ItemPF | pf1.documents.item.ItemPF<pf1.models.item.RaceModel> | null} */
+    /** @type {pf1.documents.ItemPF | pf1.documents.ItemPF<pf1.models.item.RaceModel> | null} */
     let existingItem;
     // Ignore existing items if there's more than 1 matching
     if (priorItems.length > 1) existingItem = null;
@@ -4726,7 +4726,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   /**
    * @internal
    * @param {object} data - Item data
-   * @param {pf1.documents.item.ItemPF} source - Source item
+   * @param {pf1.documents.ItemPF} source - Source item
    */
   _alterDropItemData(data, source) {
     // Identify source location
@@ -4770,7 +4770,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * Sort item at the bottom of the list instead of seemingly random position
    *
    * @private
-   * @param {pf1.documents.item.ItemPF} item - Temporary item to do sorting on.
+   * @param {pf1.documents.ItemPF} item - Temporary item to do sorting on.
    */
   _sortNewItem(item) {
     const type = item.type;
@@ -4792,7 +4792,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    *
    * @internal
    * @param data
-   * @param {pf1.documents.item.ItemPF} item - Temporary item document before creation
+   * @param {pf1.documents.ItemPF} item - Temporary item document before creation
    */
   _adjustNewItem(item, data) {
     item.system.constructor._adjustNewItem?.(item, data, true);
@@ -4807,7 +4807,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * @protected
    *
    * @param {object} itemData - The data that will later update the item to create.
-   * @param {pf1.documents.item.ItemPF} sourceItem - The existent item in the actor.
+   * @param {pf1.documents.ItemPF} sourceItem - The existent item in the actor.
    * @returns {void}
    */
   _adjustReplacementItem(itemData, sourceItem) {
@@ -4854,8 +4854,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * @internal
    * @param {DragEvent} event - Drop event
    * @param {object} itemData - Item data
-   * @param {pf1.documents.item.ItemPF} [sourceItem] - Source item document
-   * @returns {Promise<pf1.documents.item.ItemPF[] | void>} - Created items
+   * @param {pf1.documents.ItemPF} [sourceItem] - Source item document
+   * @returns {Promise<pf1.documents.ItemPF[] | void>} - Created items
    */
   async _onDropItemCreate(event, itemData, sourceItem) {
     const itemDatas = Array.isArray(itemData) ? itemData : [itemData];
@@ -4962,7 +4962,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    *
    * @abstract
    * @protected
-   * @param {pf1.documents.item.ItemPF | object} item - Item document or raw data for such
+   * @param {pf1.documents.ItemPF | object} item - Item document or raw data for such
    */
   _focusTabByItem(item) {}
 
@@ -5025,7 +5025,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   }
 
   calculateSellItemValue({ inLowestDenomination = false, recursive = false } = {}) {
-    /** @type {pf1.documents.item.ItemPF<pf1.models.item.abstract.PhysicalItemModel>} */
+    /** @type {pf1.documents.ItemPF<pf1.models.item.abstract.PhysicalItemModel>} */
     const items = this.actor.items.filter((o) => o.isPhysical);
 
     const sellMultiplier = this.actor.getFlag("pf1", "sellMultiplier") ?? 1;

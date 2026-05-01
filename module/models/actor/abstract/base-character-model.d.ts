@@ -1,6 +1,6 @@
 import { SkillModel } from "../components/skill-model.mjs";
 import { SpellbookModel } from "../components/spellbook-model.mjs";
-import { Trait } from "@documents/components/trait.mjs";
+import { Trait } from "@root/components/trait.mjs";
 
 export {};
 

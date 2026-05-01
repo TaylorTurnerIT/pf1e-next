@@ -133,7 +133,7 @@ Hooks.once("init", function pf1Init() {
   CONFIG.Token.documentClass = pf1.documents.TokenDocumentPF;
 
   // Actor
-  CONFIG.Actor.documentClass = pf1.documents.actor.ActorPF;
+  CONFIG.Actor.documentClass = pf1.documents.ActorPF;
   CONFIG.Actor.defaultType = "character";
 
   Object.assign(CONFIG.Actor.dataModels, {
@@ -145,7 +145,7 @@ Hooks.once("init", function pf1Init() {
   });
 
   // Item
-  CONFIG.Item.documentClass = pf1.documents.item.ItemPF;
+  CONFIG.Item.documentClass = pf1.documents.ItemPF;
   CONFIG.Item.defaultType = "feat";
 
   Object.assign(CONFIG.Item.dataModels, {
@@ -322,6 +322,54 @@ Hooks.once("init", function pf1Init() {
 });
 
 function markDeprecations() {
+  Object.defineProperties(pf1.documents, {
+    actor: {
+      get() {
+        foundry.utils.logCompatibilityWarning("pf1.documents.actor is deprecated in favor of pf1.documents", {
+          since: "PF1 vNEXT",
+          until: "PF1 vNEXT+1",
+        });
+        return pf1.documents;
+      },
+    },
+    item: {
+      get() {
+        foundry.utils.logCompatibilityWarning("pf1.documents.item is deprecated in favor of pf1.documents", {
+          since: "PF1 vNEXT",
+          until: "PF1 vNEXT+1",
+        });
+        return pf1.documents;
+      },
+    },
+  });
+
+  Object.defineProperties(pf1.documents, {
+    components: {
+      get() {
+        foundry.utils.logCompatibilityWarning(
+          "pf1.documents.actor.components is deprecated in favor of pf1.components",
+          {
+            since: "PF1 vNEXT",
+            until: "PF1 vNEXT+1",
+          }
+        );
+        return pf1.components;
+      },
+    },
+    changes: {
+      get() {
+        foundry.utils.logCompatibilityWarning(
+          "pf1.documents.actor.changes is deprecated in favor of pf1.utils.changes",
+          {
+            since: "PF1 vNEXT",
+            until: "PF1 vNEXT+1",
+          }
+        );
+        return pf1.utils.changes;
+      },
+    },
+  });
+
   Object.defineProperties(pf1, {
     sidebar: {
       get() {

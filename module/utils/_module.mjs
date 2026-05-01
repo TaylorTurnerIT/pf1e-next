@@ -1,3 +1,4 @@
+export * as changes from "./apply-changes.mjs";
 export * as handlebars from "./handlebars/_module.mjs";
 export * as chat from "./chat.mjs";
 export * as dialog from "./dialog.mjs";

@@ -81,7 +81,7 @@ export class ScriptCall extends CompactingMixin(ReplaceableSourceMixin(PreparedM
   /**
    * Retrieve UUID
    *
-   * Relies on {@link pf1.documents.item.ItemBasePF.getEmbeddedDocument | Item#getEmbeddedDocument()} override to function with fromUuid() and similar functions.
+   * Relies on {@link pf1.documents.ItemBasePF.getEmbeddedDocument | Item#getEmbeddedDocument()} override to function with fromUuid() and similar functions.
    *
    * @category Document
    * @type {string}
@@ -155,7 +155,7 @@ export class ScriptCall extends CompactingMixin(ReplaceableSourceMixin(PreparedM
    * @category Document
    * @param {ScriptData | ScriptData[]} data - Data to initialize the script call(s) with.
    * @param {object} context - An object containing context information.
-   * @param {pf1.documents.item.ItemPF} [context.parent] - The parent entity to create the script call within.
+   * @param {pf1.documents.ItemPF} [context.parent] - The parent entity to create the script call within.
    * @returns {Promise<ScriptCall[]>} - The resulting script calls, or an empty array if nothing was created.
    */
   static async create(data, context) {
@@ -254,7 +254,7 @@ export class ScriptCall extends CompactingMixin(ReplaceableSourceMixin(PreparedM
    */
   async execute(shared, extraParams = {}) {
     // Add variables to the evaluation scope
-    /** @type {pf1.documents.item.ItemPF} */
+    /** @type {pf1.documents.ItemPF} */
     const item = this.parent;
     /** @type {ActorPF | undefined} */
     const actor = item.actor;

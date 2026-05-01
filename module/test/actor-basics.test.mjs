@@ -215,7 +215,7 @@ export const registerActorBasicTests = () => {
           describe("with ACP and ranks and class skill", () => {
             /** @type {pf1.documents.ChatMessagePF} */
             let msg;
-            /** @type {pf1.documents.item.ItemPF} */
+            /** @type {pf1.documents.ItemPF} */
             const items = [];
             before(async () => {
               items.push(

@@ -1,7 +1,7 @@
 // Test actor static functions
 
 export const registerActorStaticTests = () => {
-  const actorCls = pf1.documents.actor.ActorPF;
+  const actorCls = pf1.documents.ActorPF;
 
   quench.registerBatch(
     "pf1.actor.static-tests",

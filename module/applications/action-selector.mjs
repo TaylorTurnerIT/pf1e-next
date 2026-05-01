@@ -30,7 +30,7 @@ export class ActionSelector extends HandlebarsApplicationMixin(DocumentSheetV2) 
     },
   };
 
-  /** @type {pf1.documents.item.ItemPF} */
+  /** @type {pf1.documents.ItemPF} */
   get item() {
     return this.document;
   }
@@ -79,7 +79,7 @@ export class ActionSelector extends HandlebarsApplicationMixin(DocumentSheetV2) 
 
   /**
    * @param {object} options - Options
-   * @param {pf1.documents.item.ItemPF<pf1.models.item.abstract.ActionItemModel>} options.document - Item to select action for.
+   * @param {pf1.documents.ItemPF<pf1.models.item.abstract.ActionItemModel>} options.document - Item to select action for.
    * @returns {Promise<pf1.documents.ChatMessagePF | object | void>} - Result of ItemPF.use() for selected action
    */
   static async open(options) {

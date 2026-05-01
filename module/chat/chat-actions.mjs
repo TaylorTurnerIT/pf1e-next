@@ -37,7 +37,7 @@ export class Actions {
    * @internal
    * @param {ChatMessage} cm
    * @throws {Error}
-   * @returns {pf1.documents.item.ItemPF}
+   * @returns {pf1.documents.ItemPF}
    */
   static _getLinkedItem(cm) {
     const item = cm.itemSource;
@@ -50,10 +50,10 @@ export class Actions {
    *
    * @internal
    * @param {string} uuid
-   * @returns {pf1.documents.actor.ActorPF | void}
+   * @returns {pf1.documents.ActorPF | void}
    */
   static _getActor(uuid) {
-    /** @type {pf1.documents.TokenDocumentPF | pf1.documents.actor.ActorPF} */
+    /** @type {pf1.documents.TokenDocumentPF | pf1.documents.ActorPF} */
     let doc = fromUuidSync(uuid);
     if (doc instanceof TokenDocument) doc = doc.actor;
     return doc;
@@ -247,7 +247,7 @@ export class Actions {
       interactive: true,
     };
 
-    await pf1.documents.actor.ActorPF.applyDamage(value, applyDamageOptions);
+    await pf1.documents.ActorPF.applyDamage(value, applyDamageOptions);
     target.disabled = false;
   }
 

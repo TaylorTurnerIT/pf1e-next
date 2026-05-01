@@ -1129,7 +1129,7 @@ export class BaseCharacterModel extends BaseActorModel {
     ];
 
     for (const [key, labels] of traitsMap) {
-      traits[key] = new pf1.documents.components.Trait(traits[key], labels);
+      traits[key] = new pf1.components.Trait(traits[key], labels);
     }
   }
 
@@ -1244,7 +1244,7 @@ export class BaseCharacterModel extends BaseActorModel {
     // Prepare base natural reach
     const { reach } = this.traits;
 
-    reach.base = pf1.documents.actor.ActorPF.getReach(this.traits.size.value, this.traits.stature);
+    reach.base = pf1.documents.ActorPF.getReach(this.traits.size.value, this.traits.stature);
 
     // Reset values
     reach.natural = reach.base;
@@ -1364,7 +1364,7 @@ export class BaseCharacterModel extends BaseActorModel {
    * Test if actor is proficient with specified weapon.
    *
    * @abstract
-   * @param {pf1.documents.item.ItemPF} item - Item to test
+   * @param {pf1.documents.ItemPF} item - Item to test
    * @param {object} [options] - Additional options
    * @param {boolean} [options.override=true] - Allow item's proficiency override to influence the result.
    * @returns {boolean} - Proficiency state
@@ -1481,7 +1481,7 @@ export class BaseCharacterModel extends BaseActorModel {
     return skills;
   }
 
-  /** ̣{@inheritDoc pf1.documents.actor.ActorPF} */
+  /** ̣{@inheritDoc pf1.documents.ActorPF} */
   _refreshDerivedData() {
     // Reset maximum dexterity bonus
     this.attributes.maxDexBonus = null;
@@ -2293,7 +2293,7 @@ export class BaseCharacterModel extends BaseActorModel {
 
     /**
      * @param {number} value - Amount of health to add
-     * @param {pf1.documents.item.ItemPF<pf1.models.item.ClassModel>} source - Source item
+     * @param {pf1.documents.ItemPF<pf1.models.item.ClassModel>} source - Source item
      */
     function pushHealth(value = 0, source) {
       const fcb = pf1.config.favoredClassTypes.has(source.subType) ? source.system.fc?.hp?.value || 0 : 0;
@@ -2341,7 +2341,7 @@ export class BaseCharacterModel extends BaseActorModel {
     }
 
     /**
-     * @param {pf1.documents.item.ItemPF<pf1.models.item.ClassModel>} source - Source item
+     * @param {pf1.documents.ItemPF<pf1.models.item.ClassModel>} source - Source item
      */
     function manualHealth(source) {
       let health = source.system.hp;
@@ -2351,7 +2351,7 @@ export class BaseCharacterModel extends BaseActorModel {
     }
 
     /**
-     * @param {pf1.documents.item.ItemPF<pf1.models.item.ClassModel>} source - Class granting health
+     * @param {pf1.documents.ItemPF<pf1.models.item.ClassModel>} source - Class granting health
      * @param {object} config - Class type configuration
      * @param {number} config.rate - Automatic HP rate
      * @param {boolean} config.maximized - Is this class allowed to grant maximized HP
@@ -2394,7 +2394,7 @@ export class BaseCharacterModel extends BaseActorModel {
     /**
      * Compute and push health, tracking the remaining maximized levels.
      *
-     * @param {pf1.documents.item.ItemPF<pf1.models.item.ClassModel>[]} sources - Health source classes
+     * @param {pf1.documents.ItemPF<pf1.models.item.ClassModel>[]} sources - Health source classes
      * @param {object} config - Configuration for this class type
      * @param {boolean} config.auto - Automatic health enabled
      * @param {object} state - State tracker for auto health
@@ -2544,7 +2544,7 @@ export class BaseCharacterModel extends BaseActorModel {
         speeds[speedKey].unhindered = speedValue; // @since PF1 v10
 
         if (reducedSpeed && speedValue > 0) {
-          speeds[speedKey].total = pf1.documents.actor.ActorPF.getReducedMovementSpeed(speedValue);
+          speeds[speedKey].total = pf1.documents.ActorPF.getReducedMovementSpeed(speedValue);
         }
       }
     }
@@ -2698,7 +2698,7 @@ export class BaseCharacterModel extends BaseActorModel {
     const changes = actor.changes.filter((c) => ["allSavingThrows", saveId].includes(c.target));
 
     // Get damage bonus
-    const changeBonus = pf1.documents.actor.changes
+    const changeBonus = pf1.utils.changes
       .getHighestChanges(changes.filter((c) => c.operator !== "set"))
       .filter((c) => c.value)
       .map((c) => ({
@@ -3327,7 +3327,7 @@ export class BaseCharacterModel extends BaseActorModel {
       if (wtData.valid) {
         const penalty = -wtData.penalty;
         for (const fk of pf1.config.woundThresholdChangeTargets) {
-          const paths = pf1.documents.actor.changes.getChangeFlat(this, fk, "untyped", penalty);
+          const paths = pf1.utils.changes.getChangeFlat(this, fk, "untyped", penalty);
           if (paths.includes(path)) {
             sources.push({
               name: pf1.config.woundThresholdConditions[wtData.level],
@@ -3345,7 +3345,7 @@ export class BaseCharacterModel extends BaseActorModel {
   /**
    * @experimental
    * @internal
-   * @param {pf1.documents.item.ItemPF[]} items
+   * @param {pf1.documents.ItemPF[]} items
    */
   async _onCreateDescendantItems(items) {
     // Apply race size to actor

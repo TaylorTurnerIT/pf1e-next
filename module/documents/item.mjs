@@ -50,11 +50,11 @@ export class ItemPF extends foundry.documents.Item {
    * @param {object} data - Initial item data
    * @param {object} createOptions - Initial item data
    * @param {object} [context] - Additional options.
-   * @param {pf1.documents.actor.ActorPF | null} [context.parent=null] - Parent parameter passed to Item.create() options
+   * @param {pf1.documents.ActorPF | null} [context.parent=null] - Parent parameter passed to Item.create() options
    * @param {string | null} [context.pack=null] - Pack ID parameter passed to Item.create() options
    * @param {Array<string>} [context.types] - Item types to limit creation choices to.
    * @param {object} [context.options] - Dialog context options.
-   * @returns {Promise<pf1.documents.item.ItemPF | null>}
+   * @returns {Promise<pf1.documents.ItemPF | null>}
    *
    * Synchronized with Foundry VTT v13.347
    */
@@ -183,7 +183,7 @@ export class ItemPF extends foundry.documents.Item {
    * @override
    * @hidden
    * @category CRUD
-   * @param {pf1.documents.item.ItemPF[]} documents - Documents
+   * @param {pf1.documents.ItemPF[]} documents - Documents
    * @param {*} operation  - Operations and context data
    * @param {User} user - Triggering user
    */
@@ -372,7 +372,7 @@ export class ItemPF extends foundry.documents.Item {
    * @override
    * @hidden
    * @category CRUD
-   * @param {pf1.documents.item.ItemPF[]} documents - Documents
+   * @param {pf1.documents.ItemPF[]} documents - Documents
    * @param {*} operation  - Operations and context data
    * @param {User} user - Triggering user
    */
@@ -382,7 +382,7 @@ export class ItemPF extends foundry.documents.Item {
     if (!user.isSelf) return;
 
     // Operation parent can be ActorDelta, so we try to get the synthetic actor if it exists.
-    /** @type {pf1.documents.actor.ActorPF} */
+    /** @type {pf1.documents.ActorPF} */
     const actor = operation.parent?.syntheticActor ?? operation.parent;
     if (!(actor instanceof Actor)) return;
 
@@ -484,7 +484,7 @@ export class ItemPF extends foundry.documents.Item {
    * @override
    * @hidden
    * @category CRUD
-   * @param {pf1.documents.item.ItemPF[]} documents - Documents
+   * @param {pf1.documents.ItemPF[]} documents - Documents
    * @param {*} operation  - Operations and context data
    * @param {User} user - Triggering user
    */
@@ -566,15 +566,15 @@ export class ItemPF extends foundry.documents.Item {
    * Collect information on supplemental items and create them
    *
    * @internal
-   * @param {Array<pf1.documents.item.ItemPF>} items - Array of items to draw supplemental data from
-   * @param {pf1.documents.actor.ActorPF} actor - Owner
+   * @param {Array<pf1.documents.ItemPF>} items - Array of items to draw supplemental data from
+   * @param {pf1.documents.ActorPF} actor - Owner
    */
   static async _createSupplements(items, actor) {
     const allSupplements = new Collection();
 
     let t0 = performance.now();
     /**
-     * @param {pf1.documents.item.ItemPF} item - The item from where to collect supplements.
+     * @param {pf1.documents.ItemPF} item - The item from where to collect supplements.
      * @param {string} [classLink] - Class to link the supplements to.
      * @param {number} [_depth=0] - Recursion depth.
      * @returns {Promise<void>}
@@ -850,7 +850,7 @@ export class ItemPF extends foundry.documents.Item {
    * Returns index entry for items in compendiums if the actual item is not cached.
    *
    * @category Containers
-   * @returns {pf1.documents.item.ItemPF<pf1.models.item.ContainerModel> | object | void}
+   * @returns {pf1.documents.ItemPF<pf1.models.item.ContainerModel> | object | void}
    */
   get container() {
     const containerId = this.flags?.pf1?.container;
@@ -868,7 +868,7 @@ export class ItemPF extends foundry.documents.Item {
    * Unlike {@link container} this ensures the returned value is a document or nothing.
    *
    * @category Containers
-   * @returns {Promise<pf1.documents.item.ItemPF<pf1.models.item.ContainerModel> | void>}
+   * @returns {Promise<pf1.documents.ItemPF<pf1.models.item.ContainerModel> | void>}
    */
   async getContainer() {
     const container = this.container;
@@ -896,9 +896,9 @@ export class ItemPF extends foundry.documents.Item {
    * ```
    * @experimental
    * @category Containers
-   * @param {pf1.documents.item.ItemPF | object} entry
-   * @param {foundry.utils.Collection<string, pf1.documents.item.ItemPF>} collection
-   * @returns {pf1.documents.item.ItemPF<pf1.models.item.abstract.PhysicalItemModel> | object | void}
+   * @param {pf1.documents.ItemPF | object} entry
+   * @param {foundry.utils.Collection<string, pf1.documents.ItemPF>} collection
+   * @returns {pf1.documents.ItemPF<pf1.models.item.abstract.PhysicalItemModel> | object | void}
    */
   static getContainer(entry, collection) {
     const containerId = entry.flags?.pf1?.container;
@@ -939,7 +939,7 @@ export class ItemPF extends foundry.documents.Item {
    * @deprecated - May no longer be needed.
    * @internal
    * @category Deprecated
-   * @type {pf1.documents.item.ItemPF}
+   * @type {pf1.documents.ItemPF}
    */
   get rootItem() {
     const container = this.container;
@@ -1590,7 +1590,7 @@ export class ItemPF extends foundry.documents.Item {
   /**
    * Linked ammunition item if any.
    *
-   * @type {pf1.documents.item.ItemPF | void}
+   * @type {pf1.documents.ItemPF | void}
    */
   get defaultAmmo() {
     return this.actor?.items.get(this.system.ammo?.default);
@@ -1611,7 +1611,7 @@ export class ItemPF extends foundry.documents.Item {
     /**
      * An object containing links to other items.
      *
-     * @type {Record<string, pf1.documents.item.ItemPF>}
+     * @type {Record<string, pf1.documents.ItemPF>}
      */
     this.links = Object.create(null);
     // Add .links.charges getter
@@ -2131,7 +2131,7 @@ export class ItemPF extends foundry.documents.Item {
    * @internal
    * @category Links
    * @param {string} type - The type of link.
-   * @param {pf1.documents.item.ItemPF} item - The target item to link to.
+   * @param {pf1.documents.ItemPF} item - The target item to link to.
    * @param {object} [options] - Additional options
    * @returns {Promise<boolean>} Whether a link to the item is possible here.
    */
@@ -2245,7 +2245,7 @@ export class ItemPF extends foundry.documents.Item {
    *
    * @category Links
    * @param {"children" | "charges" | "supplement" | "classAssociations"} type - The type of link.
-   * @param {pf1.documents.item.ItemPF} item - The target item to link into this.
+   * @param {pf1.documents.ItemPF} item - The target item to link into this.
    * @param {object} [extraData] - Additional data to store int he link
    * @param {object} [options] - Additional options
    * @returns {Promise<boolean>} - Whether a link was created.
@@ -2287,7 +2287,7 @@ export class ItemPF extends foundry.documents.Item {
    * @param {object} [options={}] - Additional options
    * @param {Set} [options._results] - Internal use only.
    * @param {boolean} [options.recursive=false] - Retrieved linked items recursively.
-   * @returns {Promise<pf1.documents.item.ItemPF[] | object[]>} - Linked items, or objects with linked items and additional data
+   * @returns {Promise<pf1.documents.ItemPF[] | object[]>} - Linked items, or objects with linked items and additional data
    */
   async getLinkedItems(type, includeLinkData = false, { recursive = false, _results } = {}) {
     const items = this.system.links?.[type];
@@ -2329,7 +2329,7 @@ export class ItemPF extends foundry.documents.Item {
    * @param {object} [options={}] - Additional options
    * @param {boolean} [options.recursive=false] - Retrieve links recursively.
    * @param {Set<string>} [options._results] - Internal use only
-   * @returns {pf1.documents.item.ItemPF[] | object[]} Linked items or their compendium index data
+   * @returns {pf1.documents.ItemPF[] | object[]} Linked items or their compendium index data
    */
   getLinkedItemsSync(type, { recursive = false, _results } = {}) {
     const links = this.system.links?.[type];
@@ -2357,7 +2357,7 @@ export class ItemPF extends foundry.documents.Item {
    * Get all items linked by any means.
    *
    * @category Links
-   * @returns {Promise<pf1.documents.item.ItemPF[]>} - Linked items
+   * @returns {Promise<pf1.documents.ItemPF[]>} - Linked items
    */
   async getAllLinkedItems() {
     const result = [];
@@ -2380,7 +2380,7 @@ export class ItemPF extends foundry.documents.Item {
    * @param {string} uuid - The UUID of the item to remove links to.
    * @param {object} [options={}] - Additional options
    * @param {boolean} [options.commit=true] - Commit changes to database. If false, resulting update data is returned instead.
-   * @returns {Promise<pf1.documents.item.ItemPF | object | void>} - Updated document, update data, or undefined
+   * @returns {Promise<pf1.documents.ItemPF | object | void>} - Updated document, update data, or undefined
    */
   async removeItemLink(uuid, { commit = true } = {}) {
     const updateData = {};
@@ -2636,7 +2636,7 @@ export class ItemPF extends foundry.documents.Item {
    * @remarks - Only supports weapon item type.
    * @deprecated
    * @category Deprecated
-   * @param {pf1.documents.item.ItemPF} item - Source item
+   * @param {pf1.documents.ItemPF} item - Source item
    * @throws {Error} - On unsupported type
    * @returns {AttackData} - Attack item data
    */
@@ -3058,7 +3058,7 @@ export class ItemPF extends foundry.documents.Item {
 
     const changeSources = action.attackSources;
 
-    const effectiveChanges = pf1.documents.actor.changes.getHighestChanges(changeSources);
+    const effectiveChanges = pf1.utils.changes.getHighestChanges(changeSources);
     for (const ic of effectiveChanges) {
       let value = ic.value;
       // BAB override

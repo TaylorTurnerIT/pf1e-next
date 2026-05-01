@@ -10,7 +10,7 @@ import { TokenSelector } from "@root/applications/token-selector.mjs";
  * This is simplified interface to {@link pf1.applications.ActorSelector}
  *
  * @param {GetActorOptions} options - Selection options
- * @returns {Promise<pf1.documents.actor.ActorPF | string | null>} - Actor or null if cancelled.
+ * @returns {Promise<pf1.documents.ActorPF | string | null>} - Actor or null if cancelled.
  */
 export async function getActor(options) {
   options.document ??= true;
@@ -52,7 +52,7 @@ export async function getToken(options, ignoreDisp = [CONST.TOKEN_DISPOSITIONS.S
  * This is simplified interface to {@link pf1.applications.ItemSelector}
  *
  * @param {GetItemOptions} options - Options
- * @returns {Promise<pf1.documents.item.ItemPF | string | null | false>} - Chosen item, null if cancelled, or false if none option was used.
+ * @returns {Promise<pf1.documents.ItemPF | string | null | false>} - Chosen item, null if cancelled, or false if none option was used.
  */
 export async function getItem(options = {}) {
   options.document ??= true;

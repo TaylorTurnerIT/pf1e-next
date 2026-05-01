@@ -1,5 +1,5 @@
 import { RollPF } from "@dice/roll.mjs";
-import { getChangeFlat, getHighestChanges } from "@actor/utils/apply-changes.mjs";
+import { getChangeFlat, getHighestChanges } from "@root/utils/apply-changes.mjs";
 
 /**
  * Actor Document
@@ -10,6 +10,7 @@ import { getChangeFlat, getHighestChanges } from "@actor/utils/apply-changes.mjs
  * @extends foundry.documents.Actor
  * @hideconstructor
  */
+
 export class ActorPF extends foundry.documents.Actor {
   /**
    * Add default artwork.
@@ -72,7 +73,7 @@ export class ActorPF extends foundry.documents.Actor {
     const current = foundry.utils.getProperty(this.system, attribute),
       updates = {};
 
-    const isResource = current instanceof pf1.documents.actor.components.Resource;
+    const isResource = current instanceof pf1.components.Resource;
     if (isResource) doc = current.item;
 
     if (!doc) return;
@@ -188,9 +189,9 @@ export class ActorPF extends foundry.documents.Actor {
    * @override
    * @hidden
    * @category Foundry API
-   * @param {pf1.documents.item.ItemPF | pf1.documents.actor.ActorPF} parent - Parent document
+   * @param {pf1.documents.ItemPF | pf1.documents.ActorPF} parent - Parent document
    * @param {"items" | "effects"} collection - Collection name
-   * @param {pf1.documents.item.ItemPF[] | pf1.documents.ActiveEffectPF[]} documents - Created documents
+   * @param {pf1.documents.ItemPF[] | pf1.documents.ActiveEffectPF[]} documents - Created documents
    * @param {object[]} result - Creation data for the documents
    * @param {object} context - Create context options
    * @param {string} userId - Triggering user's ID
@@ -256,9 +257,9 @@ export class ActorPF extends foundry.documents.Actor {
    * @override
    * @hidden
    * @category Foundry API
-   * @param {pf1.documents.actor.ActorPF} parent - Parent document
+   * @param {pf1.documents.ActorPF} parent - Parent document
    * @param {"items" | "effects"} collection - Collection name
-   * @param {pf1.documents.item.ItemPF[] | pf1.documents.ActiveEffectPF[]} documents - Document array
+   * @param {pf1.documents.ItemPF[] | pf1.documents.ActiveEffectPF[]} documents - Document array
    * @param {string[]} ids - Document ID array
    * @param {object} context - Delete context
    * @param {string} userId - User ID
@@ -359,7 +360,7 @@ export class ActorPF extends foundry.documents.Actor {
 
     // Partial change application
     // Why does the simple set exist?
-    pf1.documents.actor.changes.applyChanges(this, { simple: true });
+    pf1.utils.changes.applyChanges(this, { simple: true });
 
     this._prepareLinks();
   }
@@ -435,7 +436,7 @@ export class ActorPF extends foundry.documents.Actor {
     const validTargets = pf1.utils.internal.getBuffTargets("buffs", { actor: this });
     for (const [buffTarget, targetInfo] of Object.entries(validTargets)) {
       if (targetInfo.internal) continue;
-      const flats = pf1.documents.actor.changes.getChangeFlat(this, buffTarget);
+      const flats = pf1.utils.changes.getChangeFlat(this, buffTarget);
       for (const f of flats) {
         allOverrides[f] = createOverride();
       }
@@ -1416,7 +1417,7 @@ export class ActorPF extends foundry.documents.Actor {
   prepareDerivedData() {
     super.prepareDerivedData();
 
-    pf1.documents.actor.changes.applyChanges(this);
+    pf1.utils.changes.applyChanges(this);
     this._refreshDerivedData();
 
     if (Hooks.events.pf1PrepareDerivedActorData?.length) {
@@ -1634,7 +1635,7 @@ export class ActorPF extends foundry.documents.Actor {
   /**
    * @deprecated
    * @category Deprecated
-   * @returns {pf1.documents.item.ItemPF[]} All items on this actor, including those in containers.
+   * @returns {pf1.documents.ItemPF[]} All items on this actor, including those in containers.
    */
   get allItems() {
     return [...this.items];
@@ -1671,8 +1672,8 @@ export class ActorPF extends foundry.documents.Actor {
    *
    * @internal
    * @category Internal
-   * @param {pf1.documents.item.ItemPF} classes - Class items. Must be already sorted as needed.
-   * @returns {Array<pf1.documents.item.ItemPF[]>} - Array of class groups in order of priority
+   * @param {pf1.documents.ItemPF} classes - Class items. Must be already sorted as needed.
+   * @returns {Array<pf1.documents.ItemPF[]>} - Array of class groups in order of priority
    */
   static _getCategorizedClasses(classes) {
     const pc = [],
@@ -1694,7 +1695,7 @@ export class ActorPF extends foundry.documents.Actor {
    * Actor's current race item.
    *
    * @category User
-   * @type {pf1.documents.item.ItemPF<pf1.models.item.RaceModel> | null}
+   * @type {pf1.documents.ItemPF<pf1.models.item.RaceModel> | null}
    */
   get race() {
     return this.itemTypes.race[0] ?? null;
@@ -1781,7 +1782,7 @@ export class ActorPF extends foundry.documents.Actor {
    * @remarks
    * - Calls system.hasWeaponProficiency()
    *
-   * @param {pf1.documents.item.ItemPF<pf1.models.item.abstract.ActionItemModel>} item - Item to test
+   * @param {pf1.documents.ItemPF<pf1.models.item.abstract.ActionItemModel>} item - Item to test
    * @param {object} [options] - Additional options
    * @param {boolean} [options.override=true] - Allow item's proficiency override to influence the result.
    * @returns {boolean} - Proficiency state
@@ -2102,7 +2103,7 @@ export class ActorPF extends foundry.documents.Actor {
    * @category User
    * @param {number} value - Value to adjust health by. Positive values deal damage, negative values heal.
    * @param {ApplyDamageOptions} [options] Additional options. This object will be transformed in-place as the damage application is processed.
-   * @returns {Promise<pf1.documents.actor.ActorPF | false>} - Updated actor or false.
+   * @returns {Promise<pf1.documents.ActorPF | false>} - Updated actor or false.
    */
   async applyDamage(value = 0, options = {}) {
     options = { ...options, value };
@@ -2239,7 +2240,7 @@ export class ActorPF extends foundry.documents.Actor {
    * @param {number} value - The amount of damage to deal. Negative values heal instead.
    * @param {TargetedApplyDamageOptions} [options] - Object containing default settings for overriding
    * @throws {Error} - If no valid targets are provided.
-   * @returns {Promise<pf1.documents.actor.ActorPF[] | false>} - False if cancelled or array of updated actors.
+   * @returns {Promise<pf1.documents.ActorPF[] | false>} - False if cancelled or array of updated actors.
    */
   static async applyDamage(value = 0, options = {}) {
     // Get targets if none are provided
@@ -2348,7 +2349,7 @@ export class ActorPF extends foundry.documents.Actor {
    *
    * @category User
    * @param {string} tag - Desired tag.
-   * @returns {pf1.documents.item.ItemPF | void} - Matching item or undefined if no item is found.
+   * @returns {pf1.documents.ItemPF | void} - Matching item or undefined if no item is found.
    */
   getItemByTag(tag) {
     return this.items.find((o) => o.system.tag === tag);
@@ -2357,7 +2358,7 @@ export class ActorPF extends foundry.documents.Actor {
   /**
    * Recharge all owned items.
    *
-   * @see {@link pf1.documents.item.ItemPF.recharge}
+   * @see {@link pf1.documents.ItemPF.recharge}
    *
    * @example
    * Recharge items with default settings.
@@ -2371,7 +2372,7 @@ export class ActorPF extends foundry.documents.Actor {
    *
    * @category User
    * @param {RechargeActorItemsOptions} [options] - Additional options
-   * @returns {Promise<pf1.documents.item.ItemPF[] | object[]>} - Result of an update or the update data.
+   * @returns {Promise<pf1.documents.ItemPF[] | object[]>} - Result of an update or the update data.
    */
   async rechargeItems({ commit = true, ...rechargeOptions } = {}) {
     const itemUpdates = [];
@@ -2505,7 +2506,7 @@ export class ActorPF extends foundry.documents.Actor {
    *
    * @example
    * ```js
-   * pf1.documents.actor.ActorPF.getReducedMovementSpeed(30); // => 20
+   * pf1.documents.ActorPF.getReducedMovementSpeed(30); // => 20
    * ```
    *
    * @todo Move to utility function
@@ -3328,7 +3329,7 @@ export class ActorPF extends foundry.documents.Actor {
     }
 
     // Generate temporary item
-    /** @type {pf1.documents.item.ItemPF<pf1.models.item.AttackModel>} */
+    /** @type {pf1.documents.ItemPF<pf1.models.item.AttackModel>} */
     const atk = new Item.implementation(
       {
         type: "attack",
@@ -3849,7 +3850,7 @@ export class ActorPF extends foundry.documents.Actor {
   /**
    * @internal
    * @category Internal
-   * @param {pf1.documents.item.ItemPF[]} items - Item documents to clean links to.
+   * @param {pf1.documents.ItemPF[]} items - Item documents to clean links to.
    * @returns {Promise<Document[]>} - Updated documents
    */
   async _cleanItemLinksTo(items) {
@@ -3965,7 +3966,7 @@ export class ActorPF extends foundry.documents.Actor {
    * @deprecated - Does not provide anything notable anymore
    * @internal
    * @category Deprecated
-   * @type {pf1.documents.item.ItemPF<pf1.models.item.ContainerModel>[]}
+   * @type {pf1.documents.ItemPF<pf1.models.item.ContainerModel>[]}
    */
   get containerItems() {
     return this.items.filter((i) => i.inContainer);
@@ -4136,9 +4137,9 @@ export class ActorPF extends foundry.documents.Actor {
    *
    * @example
    * ```js
-   * pf1.documents.actor.ActorPF.getSpellSlotIncrease(2, 1); // => 1
-   * pf1.documents.actor.ActorPF.getSpellSlotIncrease(6, 1); // => 2
-   * pf1.documents.actor.ActorPF.getSpellSlotIncrease(6, 7); // => 0
+   * pf1.documents.ActorPF.getSpellSlotIncrease(2, 1); // => 1
+   * pf1.documents.ActorPF.getSpellSlotIncrease(6, 1); // => 2
+   * pf1.documents.ActorPF.getSpellSlotIncrease(6, 7); // => 0
    * ```
    *
    * @deprecated

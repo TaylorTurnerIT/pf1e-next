@@ -116,7 +116,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     return this.actionUse.action;
   }
 
-  /**  @type {pf1.documents.item.ItemPF | void} */
+  /**  @type {pf1.documents.ItemPF | void} */
   get item() {
     return this.actionUse.item;
   }
@@ -842,7 +842,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     const ammoItem = target.closest(".ammo-item");
     if (ammoId !== "null") ammoItem.classList.add("default");
 
-    /** @type {pf1.documents.item.ItemPF<pf1.models.item.AmmoModel>} */
+    /** @type {pf1.documents.ItemPF<pf1.models.item.AmmoModel>} */
     const ammo = this.actor.items.get(ammoId);
     if (ammo)
       ui.notifications.success("PF1.Application.ActionUse.SetDefaultAmmo", {
@@ -871,7 +871,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
       this.setAttackAmmo(atkIndex, ammoId);
     }
 
-    /** @type {pf1.documents.item.ItemPF<pf1.models.item.AmmoModel>} */
+    /** @type {pf1.documents.ItemPF<pf1.models.item.AmmoModel>} */
     const ammo = this.actor.items.get(ammoId);
     ui.notifications.success("PF1.Application.ActionUse.SetAllAmmo", {
       format: { ammo: ammo?.name || game.i18n.localize("PF1.Application.ActionUse.NoAmmo") },

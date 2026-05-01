@@ -13,7 +13,7 @@ export const registerContainerItemTests = () => {
        * @type {object}
        */
       const shared = {};
-      /** @type {pf1.documents.actor.ActorPF} */
+      /** @type {pf1.documents.ActorPF} */
       let actor;
       const messages = [];
       const items = {};

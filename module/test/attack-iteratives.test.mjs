@@ -75,11 +75,11 @@ export const registerAttackIterativesTests = () => {
     async (context) => {
       const { describe, it, expect, before, after } = context;
 
-      /** @type {pf1.documents.item.ItemPF<pf1.models.item.AttackModel>} */
+      /** @type {pf1.documents.ItemPF<pf1.models.item.AttackModel>} */
       let unarmed;
-      /** @type {pf1.documents.actor.ActorPF} */
+      /** @type {pf1.documents.ActorPF} */
       let actor;
-      /** @type {pf1.documents.item.ItemPF<pf1.models.item.ClassModel>} */
+      /** @type {pf1.documents.ItemPF<pf1.models.item.ClassModel>} */
       let cls;
 
       let unchainedWasEnabled;

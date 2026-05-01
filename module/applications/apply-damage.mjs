@@ -684,9 +684,9 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
 
   /**
    *
-   * @param {pf1.documents.actor.ActorPF} actor               - The actor to retrieve resistances for
+   * @param {pf1.documents.ActorPF} actor               - The actor to retrieve resistances for
    * @param {"dr" | "er"} resistanceType  - The type of resistance to retrieve
-   * @param {ReturnType<typeof pf1.documents.actor.ActorPF.getDefenses>} defs
+   * @param {ReturnType<typeof pf1.documents.ActorPF.getDefenses>} defs
    * @returns {EnrichedResistanceEntry[]} - Array of processed resistance entries with extra info
    */
   getResistances(actor, resistanceType = "dr", defs) {

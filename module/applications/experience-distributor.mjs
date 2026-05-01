@@ -149,7 +149,7 @@ export class ExperienceDistributor extends DragDrop(HandlebarsApplicationMixin(N
     if (data.type !== "Actor") return;
 
     // Add actor
-    const actor = await pf1.documents.actor.ActorPF.fromDropData(data);
+    const actor = await pf1.documents.ActorPF.fromDropData(data);
 
     // Prevent duplicate characters (not NPCs)
     if (actor.type !== "character" || !this._actors.some((o) => o.actor === actor)) {

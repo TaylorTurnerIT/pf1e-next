@@ -1637,7 +1637,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
    * Handle item drop events
    *
    * @param {Event} event     - The originating drop event
-   * @param {pf1.documents.item.ItemPF} srcDoc   - The dropped item document
+   * @param {pf1.documents.ItemPF} srcDoc   - The dropped item document
    * @param {object} dropData - The drop data
    * @returns {Promise<void>}
    */
@@ -1705,7 +1705,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       case pf1.const.dragTypes.action: {
         const actionData = srcDoc.toObject();
 
-        /** @type {pf1.documents.item.ItemPF<pf1.models.item.abstract.ActionItemModel>} */
+        /** @type {pf1.documents.ItemPF<pf1.models.item.abstract.ActionItemModel>} */
         const parentItem = srcDoc.item;
 
         const actionId = actionData._id || dropData.actionId;
@@ -2636,7 +2636,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     const change = await fromUuid(data.uuid);
     const chData = change.toObject();
 
-    /** @type {pf1.documents.item.ItemPF} */
+    /** @type {pf1.documents.ItemPF} */
     const parentItem = change.document;
 
     this.changeTab("changes", "primary", { event });

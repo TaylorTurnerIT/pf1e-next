@@ -584,9 +584,9 @@ export class EquipmentModel extends PhysicalItemModel {
       if (speed === 0 && !this.actor) speed = 30; // Reset to default
 
       if (this.equipmentSubtype === "mediumArmor" && flags.mediumArmorFullSpeed !== true)
-        speed = pf1.documents.actor.ActorPF.getReducedMovementSpeed(speed);
+        speed = pf1.documents.ActorPF.getReducedMovementSpeed(speed);
       else if (this.equipmentSubtype === "heavyArmor" && flags.heavyArmorFullSpeed !== true)
-        speed = pf1.documents.actor.ActorPF.getReducedMovementSpeed(speed);
+        speed = pf1.documents.ActorPF.getReducedMovementSpeed(speed);
     }
 
     const isIdentified = this.showIdentified !== false;

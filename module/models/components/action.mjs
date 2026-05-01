@@ -1,4 +1,4 @@
-import { getHighestChanges } from "@actor/utils/apply-changes.mjs";
+import { getHighestChanges } from "@root/utils/apply-changes.mjs";
 import { RollPF } from "@dice/roll.mjs";
 import { DamageRoll } from "@dice/damage-roll.mjs";
 
@@ -441,7 +441,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
   /**
    * Retrieve UUID
    *
-   * Relies on {@link pf1.documents.item.ItemBasePF.getEmbeddedDocument} override to function with fromUuid() and similar functions.
+   * Relies on {@link pf1.documents.ItemBasePF.getEmbeddedDocument} override to function with fromUuid() and similar functions.
    *
    * @category Document
    * @type {string}
@@ -752,7 +752,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    * @category Document
    * @param {ActionData | ActionData[]} data - Data to initialize the action(s) with.
    * @param {object} context - An object containing update context information.
-   * @param {pf1.documents.item.ItemPF<pf1.models.item.abstract.ActionItemModel>} [context.parent] - The parent entity to create the action within.
+   * @param {pf1.documents.ItemPF<pf1.models.item.abstract.ActionItemModel>} [context.parent] - The parent entity to create the action within.
    * @throws {Error} - If the action has no parent
    * @returns {Promise<Action[]>} - The resulting actions
    */
@@ -798,7 +798,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    * Parent item
    *
    * @category Document
-   * @type {pf1.documents.item.ItemPF<pf1.models.item.abstract.ActionItemModel> | void}
+   * @type {pf1.documents.ItemPF<pf1.models.item.abstract.ActionItemModel> | void}
    */
   get item() {
     return this.parent?.parent;
@@ -808,7 +808,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    * Parent actor of the parent item
    *
    * @category Document
-   * @type {pf1.documents.actor.ActorPF | void}
+   * @type {pf1.documents.ActorPF | void}
    */
   get actor() {
     return this.item?.actor;
@@ -819,7 +819,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    *
    * Returns false if any known criteria for use limitation fails. Calls owning item's canUse functionality also.
    *
-   * @see {@link pf1.documents.item.ItemBasePF.canUse}
+   * @see {@link pf1.documents.ItemBasePF.canUse}
    *
    * @type {boolean}
    */
@@ -1440,7 +1440,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    *
    * @param {object} changes - Update data
    * @param {object} context - Update context
-   * @returns {ReturnType<pf1.documents.item.ItemPF["update"]>}
+   * @returns {ReturnType<pf1.documents.ItemPF["update"]>}
    */
   async update(changes, context = {}) {
     changes = foundry.utils.expandObject(changes);
@@ -1714,7 +1714,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    * Get all appropriate context changes for attack rolls.
    *
    * @see {@link ItemPF.getContextChanges}
-   * @returns {ReturnType<pf1.documents.item.ItemPF["getContextChanges"]>}
+   * @returns {ReturnType<pf1.documents.ItemPF["getContextChanges"]>}
    */
   get attackSources() {
     const contexts = ["~attackCore"];

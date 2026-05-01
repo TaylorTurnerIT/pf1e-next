@@ -75,7 +75,7 @@ export async function createActionMacro(uuid, slot) {
 
   if (!action) return void ui.notifications.error("PF1.Error.UUIDNotFound", { format: { uuid } });
 
-  /** @type {pf1.documents.item.ItemPF<pf1.models.item.abstract.ActionItemModel>} */
+  /** @type {pf1.documents.ItemPF<pf1.models.item.abstract.ActionItemModel>} */
   const item = action.parent;
 
   const command = `fromUuidSync("${uuid}")\n\t.use();`;

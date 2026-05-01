@@ -13,7 +13,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
    *
    * Resolves either into the added or updated class item, or null if cancelled.
    *
-   * @type {Promise<pf1.documents.item.ItemPF | null>}
+   * @type {Promise<pf1.documents.ItemPF | null>}
    */
   get promise() {
     return this.#resolvers.promise;
@@ -30,7 +30,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
 
   /***
    * @internal
-   * @type {pf1.documents.item.ItemPF<pf1.models.item.ClassModel>}
+   * @type {pf1.documents.ItemPF<pf1.models.item.ClassModel>}
    */
   #item;
 
@@ -64,7 +64,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
    * Temporary clone of the class to simulate changes.
    *
    * @internal
-   * @type {pf1.documents.item.ItemPF<pf1.models.item.ClassModel>}
+   * @type {pf1.documents.ItemPF<pf1.models.item.ClassModel>}
    */
   _mold;
 
@@ -144,7 +144,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
    * @param {object} options
    * @param {Actor} options.actor
    * @param {Token} options.token
-   * @param {pf1.documents.item.ItemPF} options.item
+   * @param {pf1.documents.ItemPF} options.item
    */
   constructor(options) {
     super(options);
@@ -420,10 +420,10 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
    *
    * @public
    * @param {Actor} actor - Owning actor
-   * @param {pf1.documents.item.ItemPF} item - Class item
+   * @param {pf1.documents.ItemPF} item - Class item
    * @param {object} [options={}] - Additional options
    * @param {pf1.documents.TokenDocumentPF} [options.token] - Associated token
-   * @returns {Promise<pf1.documents.item.ItemPF | null | void>} - Updated class item if updated or null if process was cancelled. Undefined if this re-opened existing dialog.
+   * @returns {Promise<pf1.documents.ItemPF | null | void>} - Updated class item if updated or null if process was cancelled. Undefined if this re-opened existing dialog.
    */
   static async increaseLevel(actor, item, { token, ...options } = {}) {
     let app = foundry.applications.instances.values().find((o) => o instanceof LevelUpForm && o.item === item);
@@ -437,11 +437,11 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   /**
    * Add class to actor
    *
-   * @param {pf1.documents.actor.ActorPF} actor - Owning actor
+   * @param {pf1.documents.ActorPF} actor - Owning actor
    * @param {object} itemData - Class item data
    * @param {object} [options={}] - Additional options
    * @param {pf1.documents.TokenDocumentPF} [options.token] - Associated token
-   * @returns {Promise<pf1.documents.item.ItemPF | null>}
+   * @returns {Promise<pf1.documents.ItemPF | null>}
    */
   static async addClass(actor, itemData, { token } = {}) {
     // Add class item
@@ -471,12 +471,12 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
      * Gets all supplements from a given item and returns them as an object with `uuid` and result
      * from `fromUuid`.
      *
-     * @param {pf1.documents.item.ItemPF} item - The item from where to retrieve the supplements and flat it.
+     * @param {pf1.documents.ItemPF} item - The item from where to retrieve the supplements and flat it.
      * @param {(a: pf1.models.components.LinkModel) => boolean} [filterFunc] - An optional filter function to filter supplements.
      * @param {string} [parentItem] - The parent item uuid, used for recursion on display.
      */
     const addItemAssociations = async (item, filterFunc, parentItem) => {
-      /** @type {pf1.documents.item.ItemPF} */
+      /** @type {pf1.documents.ItemPF} */
       const currentItem = { ...(await fromUuid(item.uuid)), uuid: item.uuid, parent: parentItem };
       classAssocs.push(currentItem);
 

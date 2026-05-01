@@ -352,7 +352,7 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
    *
    * @param {object} [options] Options to pass to the constructor.
    * @param {object} renderOptions - Options to render call
-   * @returns {Promise<pf1.documents.item.ItemPF | null>} Created item or null.
+   * @returns {Promise<pf1.documents.ItemPF | null>} Created item or null.
    */
   static wait(options = {}, renderOptions = {}) {
     const app = new this(options);

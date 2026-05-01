@@ -325,7 +325,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
     // NOTE: This decouples the entry from the compendium; it will no longer be refreshed automatically, but changes will stick
     const result = isDocument ? entry.toObject() : foundry.utils.deepClone(entry);
 
-    const container = pf1.documents.item.ItemPF.getContainer(result, pack);
+    const container = pf1.documents.ItemPF.getContainer(result, pack);
     if (container) return null;
 
     /** @type {foundry.abstract.TypeDataModel} */
@@ -623,7 +623,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
    *
    * @protected
    * @param {object} result
-   * @param {pf1.documents.item.ItemPF} item
+   * @param {pf1.documents.ItemPF} item
    */
   _obfuscateItem(result, item) {
     if (!item.isPhysical) return;

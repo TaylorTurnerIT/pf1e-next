@@ -7,7 +7,7 @@ const negatory = new Set(["no", "false", "0", "n"]);
  * Basic item filter function for {@link findItem}
  *
  * @internal
- * @param {pf1.documents.item.ItemPF | object} item - Item or index entry to match
+ * @param {pf1.documents.ItemPF | object} item - Item or index entry to match
  * @param {object} query - Query data
  * @returns {boolean}
  */
@@ -293,7 +293,7 @@ export function createElement({ icon, click = false, drag = false, handler, opti
  *
  * @param {HTMLElement} target
  * @param {ChatMessage} [message]
- * @returns {pf1.documents.actor.ActorPF | void}
+ * @returns {pf1.documents.ActorPF | void}
  */
 function getSpeaker(target, message) {
   const speaker = getSpeakerData(target, message);
@@ -328,7 +328,7 @@ function getMessage(target) {
  * Get sheet actor
  *
  * @param {HTMLElement} target
- * @returns {pf1.documents.actor.ActorPF | void}
+ * @returns {pf1.documents.ActorPF | void}
  */
 function getSheetActor(target) {
   return getSheet(target)?.actor;
@@ -352,7 +352,7 @@ function getSheet(target) {
  *
  * @param {HTMLElement} button - Clicked element.
  * @param {boolean} required - Error if no actors are found.
- * @returns {Set<pf1.documents.actor.ActorPF>} - Relevant actors
+ * @returns {Set<pf1.documents.ActorPF>} - Relevant actors
  */
 export function getRelevantActors(button, required = true) {
   const actors = [];
@@ -601,11 +601,11 @@ export function onUseContextMenu(event, target) {
   /**
    * Renders the item sheet for a specific item name and actor.
    *
-   * @param {pf1.documents.actor.ActorPF} actor - The actor from where to retrieve the item.
+   * @param {pf1.documents.ActorPF} actor - The actor from where to retrieve the item.
    * @param {string} itemIdentifier - The name of the item to look for.
    */
   const renderItemSheet = async (actor, itemIdentifier) => {
-    /** @type {pf1.documents.item.ItemPF | undefined} */
+    /** @type {pf1.documents.ItemPF | undefined} */
     let item = await fromUuid(itemIdentifier);
 
     if (!item) {
@@ -644,7 +644,7 @@ export function onUseContextMenu(event, target) {
 /**
  * Returns item action from message data and target dataset.
  *
- * @param {pf1.documents.item.ItemPF} item - The item from which to find the action.
+ * @param {pf1.documents.ItemPF} item - The item from which to find the action.
  * @param {string} actionIdent - The action identifier.
  * @returns {pf1.models.components.Action | undefined} - The action if found.
  */
@@ -787,7 +787,7 @@ export async function onHealth(event, target) {
   });
   damagePart.value = Math.abs(value);
 
-  await pf1.documents.actor.ActorPF.applyDamage(value, {
+  await pf1.documents.ActorPF.applyDamage(value, {
     ...options,
     event,
     element: target,

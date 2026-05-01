@@ -75,7 +75,7 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
   /* -------------------------------------------- */
 
   /**
-   * @type {pf1.documents.item.ItemPF}
+   * @type {pf1.documents.ItemPF}
    */
   get item() {
     return this.document;

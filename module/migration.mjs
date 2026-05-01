@@ -882,7 +882,7 @@ export async function migrateTokenData(tokenData, { token, marker = true }) {
 /**
  * Migrate data in token or prototype token into actor
  *
- * @param {pf1.documents.actor.ActorPF} actor
+ * @param {pf1.documents.ActorPF} actor
  */
 async function migrateTokenDataIntoActor(actor) {
   const actorUpdate = {};
@@ -908,7 +908,7 @@ async function migrateTokenDataIntoActor(actor) {
 /**
  * Migrate sense data in token into actor
  *
- * @param {pf1.documents.actor.ActorPF} actor
+ * @param {pf1.documents.ActorPF} actor
  * @param {object} tokenUpdate
  * @param {object} actorUpdate
  */
@@ -1128,8 +1128,8 @@ function migrateActorSystemData(actorData, updateData, token, actor) {
 /**
  *  Migrate singular item document.
  *
- * @param {pf1.documents.item.ItemPF} item - Item document to update.
- * @returns {Promise<pf1.documents.item.ItemPF | null>} - Promise to updated item document, or null if no update was performed.
+ * @param {pf1.documents.ItemPF} item - Item document to update.
+ * @returns {Promise<pf1.documents.ItemPF | null>} - Promise to updated item document, or null if no update was performed.
  */
 export async function migrateItem(item) {
   let updated = false;
@@ -1152,7 +1152,7 @@ export async function migrateItem(item) {
 /**
  * Migrate active effects on an item.
  *
- * @param {pf1.documents.item.ItemPF} item
+ * @param {pf1.documents.ItemPF} item
  * @returns {Promise<pf1.documents.ActiveEffectPF[] | null>} - Updated active effects, or null if no updates were needed.
  */
 export async function migrateItemActiveEffects(item) {
@@ -1236,7 +1236,7 @@ export async function _migrateItemDataActiveEffects(itemData, updateData) {
  * @param {Actor} actor - Parent actor document
  * @param {object} [options] - Additional options
  * @param {number} [options._depth=0] - Internal only. Recursion depth tracking.
- * @param {pf1.documents.item.ItemPF} [options.item] - Item document
+ * @param {pf1.documents.ItemPF} [options.item] - Item document
  * @param {boolean} [options.marker=true] - Add migration marker
  * @param {boolean} [options.prune=false] - Should data be pruned
  * @returns {object} - The updateData to apply
@@ -1389,7 +1389,7 @@ function _migrateSpellPreparation(itemData, actorData) {
 /**
  * Migrate Container Item
  *
- * @param {pf1.documents.item.ItemPF} container - Container document
+ * @param {pf1.documents.ItemPF} container - Container document
  * @returns {object | void} - Update data
  * @since v10
  */
@@ -1435,7 +1435,7 @@ export async function migrateContainer(container) {
 }
 
 /**
- * @param {pf1.documents.item.ItemPF | object} container
+ * @param {pf1.documents.ItemPF | object} container
  * @param {object} item
  * @param {object[]} items
  * @param {Set<string>} ids
@@ -1522,7 +1522,7 @@ function _migrateActionLimitedUses(action, itemData, options) {
  *
  * @param {object} actionData - The action's data, which also serves as the update data to pass on.
  * @param {object} [options] - Additional options
- * @param {pf1.documents.item.ItemPF} [options.item=null] - Parent item document this action is in.
+ * @param {pf1.documents.ItemPF} [options.item=null] - Parent item document this action is in.
  * @param {object} options.itemData - Parent item data
  * @returns {object} The resulting action data.
  */
@@ -2681,8 +2681,8 @@ export async function migrateMessages({ fast, state, dialog = null, noHooks = fa
  *
  * Commits document data to ensure it is the truth. This removes hidden old data and prunes other excess data.
  *
- * @param {pf1.documents.item.ItemPF | pf1.documents.actor.ActorPF} doc - Document to consolidate data for.
- * @returns {Promise<pf1.documents.item.ItemPF | pf1.documents.actor.ActorPF | void>} - Result of update() call.
+ * @param {pf1.documents.ItemPF | pf1.documents.ActorPF} doc - Document to consolidate data for.
+ * @returns {Promise<pf1.documents.ItemPF | pf1.documents.ActorPF | void>} - Result of update() call.
  */
 export async function consolidate(doc) {
   if (!(doc instanceof Item || doc instanceof Actor)) throw new Error("doc must be Item or Actor");
