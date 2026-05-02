@@ -319,14 +319,9 @@ export class BuffModel extends ActionItemModel {
     }
   }
 
-  /**
-   * @experimental
-   * @param {object} createData
-   * @param {object} options
-   * @param {object} options.rollData
-   */
+  /** @inheritDoc */
   async _augmentEffectData(createData, options) {
-    await super.getEffectData(createData, options);
+    await super._augmentEffectData(createData, options);
 
     createData.type = "buff";
 

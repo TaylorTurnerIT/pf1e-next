@@ -1618,6 +1618,19 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     return context;
   }
 
+  /* ----- Active Effects ----- */
+
+  /**
+   * Augment Effect Data
+   *
+   * @experimental
+   * @abstract
+   * @param {object} createData
+   * @param {object} options
+   * @param {object} options.rollData
+   */
+  _augmentEffectData(createData, options) {}
+
   /* ----- Changes ----- */
 
   /**
