@@ -1483,11 +1483,11 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       ? true
       : await foundry.applications.api.DialogV2.confirm({
           window: {
-            title: game.i18n.format("PF1.ScriptCalls.Delete.Title", { script: script.name }),
+            title: game.i18n.format("PF1.ScriptCall.Delete.Title", { script: script.name }),
             icon: "fa-solid fa-trash",
           },
           classes: ["pf1", "delete-prompt", "delete-script-call"],
-          content: `<p>${game.i18n.format("PF1.ScriptCalls.Delete.Confirm", { item: this.item.name })}</p>`,
+          content: `<p>${game.i18n.format("PF1.ScriptCall.Delete.Confirm", { item: this.item.name })}</p>`,
           modal: true, // Require dialog to be resolved
         });
 

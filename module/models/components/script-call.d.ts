@@ -31,7 +31,7 @@ declare module "./script-call.mjs" {
      */
     hidden?: boolean;
 
-    parent: ItemPF;
+    parent: pf1.models.item.abstract.BaseItemModel;
   }
 
   type ScriptData = Partial<{

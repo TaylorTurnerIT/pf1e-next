@@ -228,7 +228,7 @@ export class ScriptCall extends CompactingMixin(ReplaceableSourceMixin(PreparedM
     // Update parent item
     const itemUpdate = { system: { scriptCalls: { [`-=${this.id}`]: null } } };
 
-    return this.parent.update(itemUpdate, context);
+    return this.parent.parent.update(itemUpdate, context);
   }
 
   /**

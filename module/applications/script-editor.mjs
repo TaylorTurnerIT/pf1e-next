@@ -102,7 +102,7 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   get title() {
     const parts = [this.scriptCall.name];
     if (this.item) parts.push(this.item.name);
-    parts.push(game.i18n.localize("PF1.ScriptCalls.Label"));
+    parts.push(game.i18n.localize("PF1.ScriptCall.one"));
     return parts.join(" – ");
   }
 
