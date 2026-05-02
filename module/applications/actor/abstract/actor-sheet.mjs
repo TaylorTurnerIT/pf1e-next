@@ -3804,7 +3804,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       const entries = this._getItemRemovalConsequences(item);
       const templateData = {
         entries,
-        header: game.i18n.localize("PF1.Delete.Item"),
+        header: game.i18n.localize("PF1.Delete.Item.Verb"),
         notice: game.i18n.localize("PF1.DeleteChildLinks"),
       };
 
