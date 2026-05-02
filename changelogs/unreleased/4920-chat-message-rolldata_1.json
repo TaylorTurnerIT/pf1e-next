@@ -1,0 +1,5 @@
+{
+  "issue": "4920",
+  "type": "Changelog",
+  "message": "Chat messages now use action or item roll data instead of actor if found."
+}

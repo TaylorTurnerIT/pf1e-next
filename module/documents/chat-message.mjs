@@ -267,6 +267,23 @@ export class ChatMessagePF extends foundry.documents.ChatMessage {
     // Valid rerolls, GM rolling, etc. make it not viable for enforcement
     refMsg.setFlag("pf1", "targetDefense", { [token.uuid]: { save: { [saveId]: check } } });
   }
+
+  /**
+   * Provide more contextual roll data to chat mesage.
+   *
+   * @todo - Cache some values during use and merge them into this, if relevant.
+   *
+   * @override
+   * @hidden
+   */
+  getRollData() {
+    const action = this.actionSource;
+    if (action) return action.getRollData();
+    const item = this.itemSource;
+    if (item) return item.getRollData();
+
+    return super.getRollData();
+  }
 }
 
 /**
