@@ -114,6 +114,7 @@ Hooks.once("init", function pf1Init() {
   // Extend items and actors directories
   CONFIG.ui.actors = pf1.applications.sidebar.ActorDirectoryPF;
   CONFIG.ui.items = pf1.applications.sidebar.ItemDirectoryPF;
+  CONFIG.ui.combat = pf1.applications.sidebar.CombatTrackerPF;
   CONFIG.Item.collection = pf1.documents.collections.ItemsPF;
 
   // Text Editor

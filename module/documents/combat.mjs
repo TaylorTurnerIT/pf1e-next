@@ -57,13 +57,25 @@ export class CombatPF extends Combat {
    * @param {boolean} [options.updateTurn] - Adjust current turn if the new init would shift it
    * @param {object} [options.messageOptions={}] - Additional data for created chat message
    * @param {boolean} [options.skipDialog=null] - Skip roll dialog
+   * @param {PointerEvent} [options.event] - Triggering event
    * Synced with Foundry v12.331
    */
   async rollInitiative(
     ids,
-    { formula = null, d20, bonus = null, rollMode, updateTurn = true, messageOptions = {}, skipDialog = null } = {}
+    {
+      formula = null,
+      d20,
+      bonus = null,
+      rollMode,
+      updateTurn = true,
+      messageOptions = {},
+      skipDialog = null,
+      event,
+    } = {}
   ) {
     skipDialog ??= game.settings.get("pf1", "skipRollDialogs");
+    if (event?.shiftKey) skipDialog = !skipDialog;
+
     // Structure input data
     ids = Array.isArray(ids) ? ids : [ids];
 
