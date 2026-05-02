@@ -1,7 +1,7 @@
 import { CheckboxFilter } from "../checkbox.mjs";
 
 export class EquipmentSubtypeFilter extends CheckboxFilter {
-  static id = "equipment-subtype";
+  static id = "equipmentSubtype";
   static label = "PF1.EquipmentSubtype";
   static indexField = "system.equipmentSubtype";
   static type = "equipment";

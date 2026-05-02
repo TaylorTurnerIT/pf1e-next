@@ -1,7 +1,7 @@
 import { CheckboxFilter, BOOLEAN_OPERATOR } from "../checkbox.mjs";
 
 export class CreatureSizeFilter extends CheckboxFilter {
-  static id = "creature-size";
+  static id = "creatureSize";
   static label = "PF1.Size";
   static type = "race";
   static indexField = "system.size";

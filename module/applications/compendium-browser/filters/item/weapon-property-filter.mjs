@@ -1,7 +1,7 @@
 import { CheckboxFilter } from "../checkbox.mjs";
 
 export class WeaponPropertyFilter extends CheckboxFilter {
-  static id = "weapon-property";
+  static id = "weaponProperty";
   static label = "PF1.WeaponProperties";
   static indexField = "system.properties";
   static type = "weapon";

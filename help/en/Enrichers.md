@@ -100,6 +100,18 @@ Currently only supports raw IDs as they appear in `pf1.applications.compendiums`
 
 Unlike other enrichers, custom label replaces the text entirely.
 
+Built-in compendium browsers:
+
+| ID         | Description                          |
+| :--------- | :----------------------------------- |
+| `bestiary` | Bestiary; Actor compendiums.         |
+| `buffs`    | Buff item compendiums.               |
+| `classes`  | Class-type item compendiums.         |
+| `feats`    | Feature-type item compendiums.       |
+| `items`    | All physical item compendiums.       |
+| `races`    | Playable race-type item compendiums. |
+| `spells`   | Spell-type item compendiums.         |
+
 #### Special Options
 
 - `tag` for a tag to filter by. Can be repeated for multiple tags.

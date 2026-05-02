@@ -1,0 +1,5 @@
+{
+  "issue": "4942",
+  "type": "Changelog",
+  "message": "`@Browse` enricher now supports most internal filter types."
+}

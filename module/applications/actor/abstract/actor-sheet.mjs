@@ -1131,8 +1131,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * Async to reduce UX impact.
    *
    * @private
-   * @param target
    * @param {Event} event
+   * @param target
    */
   async _onActivateExtendedTooltip(event, target) {
     const id = target.dataset.tooltipExtended;
@@ -2988,8 +2988,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       }
     }
 
-    browser._queueFilters(filters);
-    browser.render({ focus: true, force: true });
+    browser.render({ focus: true, force: true, filters });
   }
 
   /**

@@ -421,37 +421,32 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
   }
 
   /**
-   * Enable queued filters
+   * Apply filter options passed to rendering
    *
    * @experimental
    * @internal
+   * @param {object & {filters:Record<string, string>}} options - Render options with filters
    */
-  _activateFilterQueue() {
+  _applyFilterOptions(options) {
     if (!this.#setup) return;
 
-    if (!this.#filterQueue) return;
+    const { filters } = options;
+    if (!filters) return;
+
+    // Apply configured source filters only on first render, ignore for re-renders
+    if (options.isFirstRender) {
+      filters.source ??= [...game.settings.get("pf1", "sources").sources];
+    }
 
     // Disable existing filters
     for (const filter of this.filters) {
       for (const choice of filter.choices) choice.active = false;
     }
 
-    const idToFilter = {
-      type: "ItemTypeFilter",
-      level: "SpellLevelFilter",
-      class: "SpellLearnedByClassFilter",
-      classType: "ClassTypeFilter",
-      buffType: "BuffTypeFilter",
-      featType: "FeatTypeFilter",
-      lootType: "MiscItemTypeFilter",
-      equipmentType: "EquipmentTypeFilter",
-      sources: "SourceFilter",
-      tags: "TagFilter",
-    };
+    for (let [filterId, choices] of Object.entries(filters)) {
+      if (!Array.isArray(choices)) choices = [choices];
 
-    for (const [filterId, choices] of Object.entries(this.#filterQueue)) {
-      const filterName = idToFilter[filterId];
-      const filter = this.filters.find((f) => f.constructor.name === filterName);
+      const filter = this.filters.find((f) => f.constructor.id === filterId);
       if (!filter) {
         console.warn(`Filter "${filterId}" not found.`);
         continue;
@@ -462,28 +457,6 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
         if (choice.active) this.expandedFilters.add(filter.id);
       }
     }
-
-    this.#filterQueue = null;
-  }
-
-  #filterQueue;
-  /**
-   * Queue filters to be processed by {@link _activateFilterQueue}
-   *
-   * Only one filter bundle is ever queued.
-   *
-   * @experimental
-   * @internal
-   * @param {object} filters
-   */
-  _queueFilters(filters) {
-    // We add the missing filters to the queue
-    filters = {
-      sources: [...(game.settings.get("pf1", "sources")?.sources ?? [])],
-      ...filters,
-    };
-
-    this.#filterQueue = filters;
   }
 
   /**
@@ -710,7 +683,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
   async _prepareContext(options) {
     const context = await super._prepareContext(options);
 
-    this._activateFilterQueue();
+    this._applyFilterOptions(options);
 
     context.id = this.id;
 
@@ -816,6 +789,20 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
    * @override
    * @hidden
    */
+  _canRender(options) {
+    // Prevent re-renders while indexing
+    // options.isFirstRender is not available in v13 yet
+    const isFirstRender = this.state <= ApplicationV2.RENDER_STATES.NONE;
+    if (!isFirstRender && this.#setup === false) {
+      console.debug("PF1 | Blocked compendium re-render during indexing");
+      return false;
+    }
+  }
+
+  /**
+   * @override
+   * @hidden
+   */
   _onRender(context, options) {
     super._onRender(context, options);
 
@@ -825,8 +812,9 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
     const html = this.element.querySelector(".window-content");
 
     // If the browser is not set up yet, start the process and render again once it is done
+    // Also preserve filters this render pass was started with
     if (!this.#setup) {
-      this.setup().then(() => this.render());
+      this.setup().then(() => this.render({ filters: options.filters }));
       // No listeners have to be activated yet, so we can return here
       return;
     }

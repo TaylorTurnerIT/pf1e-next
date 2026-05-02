@@ -1,7 +1,7 @@
 import { CheckboxFilter } from "../checkbox.mjs";
 
 export class ClassTypeFilter extends CheckboxFilter {
-  static id = "class-type";
+  static id = "classType";
   static label = "PF1.ClassType";
   static type = "class";
   static indexField = "system.subType";

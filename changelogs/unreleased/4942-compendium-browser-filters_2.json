@@ -1,0 +1,5 @@
+{
+  "issue": "4942",
+  "type": "API",
+  "message": "`CompendiumBrowser#render()` can now be passed `filters` option to automatically enable variety filters."
+}

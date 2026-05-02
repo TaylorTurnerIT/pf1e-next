@@ -800,19 +800,18 @@ export async function onHealth(event, target) {
  * @param {HTMLElement} target - Triggered element
  */
 export function onBrowse(event, target) {
-  const { category, options } = target.dataset;
+  const { category, options, handler, tooltipClass, ...filters } = target.dataset;
 
   // TODO: Configure browser filters with options.
   // TODO: Find closest browser via Sørensen–Dice coefficient or something.
 
   const browser = pf1.applications.compendiums[category];
 
-  const filters = {};
+  for (const [id, value] of Object.entries(filters)) {
+    filters[id] = value?.split(";").map((f) => f?.trim());
+  }
 
-  filters.tags = target.dataset.tag?.split(";").map((f) => f?.trim());
-  if (filters.tags?.length) browser._queueFilters(filters);
-
-  if (browser) browser.render({ force: true, focus: true });
+  if (browser) browser.render({ force: true, focus: true, filters });
   else ui.notifications.error("PF1.EnrichedText.Errors.BrowserNotFound", { format: { category } });
 }
 

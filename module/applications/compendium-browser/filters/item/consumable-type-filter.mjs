@@ -1,7 +1,7 @@
 import { CheckboxFilter } from "../checkbox.mjs";
 
 export class ConsumableTypeFilter extends CheckboxFilter {
-  static id = "consumable-type";
+  static id = "consumableType";
   static label = "PF1.ConsumableType";
   static indexField = "system.subType";
   static type = "consumable";
