@@ -1,0 +1,5 @@
+{
+  "issue": "4841",
+  "type": "Bug Fixes",
+  "message": "Buffs could end too early at round start."
+}

@@ -239,7 +239,6 @@ export class CombatPF extends Combat {
       context.pf1 ??= {};
       // Cache current world time in case it is repeatedly updated
       context.pf1.worldTime = game.time.worldTime;
-      context.pf1.timeOffset = context.worldTime?.delta ?? 0;
 
       this._onNewTurn(changed, context, userId);
     }
@@ -364,7 +363,7 @@ export class CombatPF extends Combat {
     const currentTurn = this.turn;
     const event = "turnEnd";
 
-    const { timeOffset, worldTime } = context.pf1;
+    const { worldTime } = context.pf1;
 
     const promises = [];
 
@@ -375,9 +374,9 @@ export class CombatPF extends Combat {
 
       // Adjust expiration time for those who come after in initiative (their expiration was for previous round)
       const turn = this.turns.indexOf(combatant);
-      const turnTimeOffset = turn > currentTurn ? -CONFIG.time.roundTime : 0;
+      const timeOffset = turn > currentTurn ? -CONFIG.time.roundTime : 0;
 
-      const p = actor.expireActiveEffects({ timeOffset: timeOffset + turnTimeOffset, worldTime, combat: this, event });
+      const p = actor.expireActiveEffects({ timeOffset, worldTime, combat: this, event });
       promises.push(p);
     }
 
@@ -402,13 +401,12 @@ export class CombatPF extends Combat {
     const owner = actor.activeOwner;
     if (!owner?.isSelf) return;
 
-    const { worldTime, timeOffset } = context.pf1;
+    const { worldTime } = context.pf1;
 
     try {
       await actor.expireActiveEffects({
         combat: this,
         worldTime,
-        timeOffset,
         event: "turnEnd",
       });
     } catch (error) {
@@ -431,14 +429,12 @@ export class CombatPF extends Combat {
     const owner = actor.activeOwner;
     if (!owner?.isSelf) return;
 
-    const timeOffset = context.worldTime?.delta ?? 0;
     const worldTime = context.pf1?.worldTime ?? game.time.worldTime;
 
     try {
       await actor.expireActiveEffects({
         combat: this,
         worldTime,
-        timeOffset,
         event: "turnStart",
       });
     } catch (error) {
@@ -463,7 +459,7 @@ export class CombatPF extends Combat {
   _processInitiative(context = {}) {
     if (!game.user.isActiveGM) return;
 
-    const { timeOffset, worldTime } = context.pf1;
+    const { worldTime } = context.pf1;
 
     const initiative = this.initiative;
     for (const combatant of this.combatants) {
@@ -471,7 +467,7 @@ export class CombatPF extends Combat {
       const actor = combatant.actor;
       if (!actor) continue;
 
-      actor.expireActiveEffects({ combat: this, initiative, timeOffset, worldTime });
+      actor.expireActiveEffects({ combat: this, initiative, worldTime, event: "initiative" });
     }
   }
 
