@@ -47,6 +47,11 @@ export class NPCSheetPF extends BaseCharacterSheetPF {
 
   /* --- RENDERING --- */
 
+  /** @inheritDoc */
+  get inCharacterGeneration() {
+    return false;
+  }
+
   /**
    * @override
    * @hidden
