@@ -325,9 +325,6 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
     // NOTE: This decouples the entry from the compendium; it will no longer be refreshed automatically, but changes will stick
     const result = isDocument ? entry.toObject() : foundry.utils.deepClone(entry);
 
-    const container = pf1.documents.ItemPF.getContainer(result, pack);
-    if (container) return null;
-
     /** @type {foundry.abstract.TypeDataModel} */
     const model = CONFIG[this.documentName].dataModels[entry.type];
 
@@ -348,7 +345,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
     result.uuid ||= entry.uuid;
 
     // Prepare `__name` field for fuzzy search optimisation
-    result.__name = fuzzysort.prepare(entry.name.normalize("NFKD"));
+    result.__name = fuzzysort.prepare(result.name.normalize("NFKD"));
 
     return result;
   }
@@ -524,7 +521,9 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
    */
   async loadPackIndex(pack) {
     return pack.index
-      .filter((entry) => this.handledTypes.has(entry.type))
+      .filter((entry) => this._preFilterEntry(entry, pack))
+      .map((entry) => this.constructor._transformEntry(entry))
+      .filter((entry) => this.constructor._filterEntry(entry, pack))
       .map((entry) => {
         try {
           return this.constructor._mapEntry(entry, pack);
@@ -539,6 +538,41 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
         }
       })
       .filter((entry) => entry !== null);
+  }
+
+  /**
+   * @protected
+   * @param {object | foundry.abstract.Document} entry
+   * @returns {object} - Consistent form for given entry
+   */
+  static _transformEntry(entry) {
+    const isDocument = entry instanceof foundry.abstract.Document;
+
+    // NOTE: This decouples the entry from the compendium; it will no longer be refreshed automatically, but changes will stick
+    return isDocument ? entry.toObject() : foundry.utils.deepClone(entry);
+  }
+
+  /**
+   * @protected
+   * @param {object | foundry.abstract.Document} entry
+   * @returns {boolean}
+   */
+  _preFilterEntry(entry) {
+    return this.handledTypes.has(entry.type);
+  }
+
+  /**
+   * @private
+   * @param {ReturnType<typeof this._transformEntry>} entry
+   * @param {CompendiumCollection} pack
+   * @returns {boolean}
+   */
+  static _filterEntry(entry, pack) {
+    // Ignore items in containers
+    const container = pf1.documents.ItemPF.getContainer(entry, pack);
+    if (container) return false;
+
+    return true;
   }
 
   /**
