@@ -94,6 +94,14 @@
     }
   }
 
+  /* Prevent read-only input reacting as if it was editable */
+  input[type="text"]:read-only:is(:focus, :hover) {
+    --input-border-color: transparent;
+    --input-box-shadow: none;
+    --input-focus-outline-color: none;
+    cursor: inherit;
+  }
+
   select:disabled {
     appearance: none;
     padding: 0 0.5rem;
