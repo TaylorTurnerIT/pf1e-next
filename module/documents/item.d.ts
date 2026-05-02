@@ -24,7 +24,7 @@ interface LabelObject {
   source?: string;
 }
 
-declare module "./item-pf.mjs" {
+declare module "./item.mjs" {
   /**
    * All available subtypes for items.
    *

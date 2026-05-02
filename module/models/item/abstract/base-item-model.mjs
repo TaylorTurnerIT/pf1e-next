@@ -1229,7 +1229,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
    * @type {boolean}
    */
   get activeState() {
-    return true;
+    return this.isActive;
   }
 
   /**

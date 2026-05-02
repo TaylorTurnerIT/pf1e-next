@@ -285,7 +285,7 @@ export type MovementInfo = {
   run: boolean;
 };
 
-declare module "./actor-pf.mjs" {
+declare module "./actor.mjs" {
   type MovementType = "walk" | "fly" | "prone" | "burrow" | "crawl";
 
   type Defenses = {
