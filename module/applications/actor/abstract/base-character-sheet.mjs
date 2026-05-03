@@ -511,7 +511,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
 
     if (context.spellbooks) {
       for (const [bookId, sb] of Object.entries(context.spellbooks)) {
-        if (!sb.sections) console.warn(bookId, sb);
+        if (!sb.sections) console.warn("Missing spell listing section in spellbook: %s", bookId);
         context.itemCategories.push({ key: `spellbook-${bookId}`, sections: sb.sections });
       }
     }
