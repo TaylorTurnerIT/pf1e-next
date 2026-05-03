@@ -1022,7 +1022,7 @@ export class BaseCharacterModel extends BaseActorModel {
     }
 
     this.attributes.bab ??= {};
-    this.attributes.bab.total ??= 0;
+    this.attributes.bab.total = 0;
 
     this.attributes.maxDexBonus = null;
 

@@ -157,15 +157,9 @@ export class NPCModel extends BaseCharacterModel {
       attr.ac.touch.total = attr.ac.normal.total;
       attr.ac.flatFooted.total = attr.ac.normal.total;
 
-      attr.bab.value ??= null;
-      attr.bab.total = attr.bab.value ?? 0;
-
       attr.cmd.value ??= null;
       attr.cmd.total = attr.cmd.value ?? 10;
       attr.cmd.flatFootedTotal = attr.cmd.total;
-
-      attr.init.value ??= null;
-      attr.init.total = attr.init.value ?? 0;
     }
   }
 
@@ -191,15 +185,41 @@ export class NPCModel extends BaseCharacterModel {
     // Lite sheet values
     if (this._isLite) {
       // Add .value for NPC lite sheet
-      // This overwrites all other modifications
-      const bab = this.attributes.bab;
-      if (bab.value) bab.total += bab.value;
-
       const attr = this.attributes;
 
       // Reset CMD, otherwise inherits BAB
       attr.cmd.total = attr.cmd.value ?? 10;
       attr.cmd.flatFootedTotal = attr.cmd.total;
+    }
+  }
+
+  /** @inheritDoc  */
+  _prepareChanges(changes) {
+    const attr = this.attributes;
+
+    // Add base override
+    if (attr.bab.value) {
+      changes.push(
+        new pf1.models.components.Change({
+          formula: "@attributes.bab.value",
+          operator: "add",
+          target: "bab",
+          type: "base",
+          flavor: game.i18n.localize("PF1.ModifierType.base"),
+        })
+      );
+    }
+
+    if (attr.init.value) {
+      changes.push(
+        new pf1.models.components.Change({
+          formula: "@attributes.init.value",
+          operator: "add",
+          target: "init",
+          type: "base",
+          flavor: game.i18n.localize("PF1.ModifierType.base"),
+        })
+      );
     }
   }
 
