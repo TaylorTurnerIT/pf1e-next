@@ -59,6 +59,11 @@ export class ActionUse {
     });
 
     this._initialize();
+    this._configure();
+
+    foundry.utils.mergeObject(this.shared.formData, this.shared.config);
+
+    this._addDeprecations();
   }
 
   /**
@@ -145,10 +150,34 @@ export class ActionUse {
         enumerable: true,
       },
     });
+  }
 
-    foundry.utils.mergeObject(this.shared.formData, config);
+  /**
+   * Configure values
+   *
+   * @hidden
+   * @internal
+   */
+  _configure() {
+    const config = this.shared.config;
 
-    this._addDeprecations();
+    // Disable power attack and its ilk when inappropriate
+    if (this.action.isRanged) {
+      config.piranhaStrike = false;
+      config.powerAttack = false;
+    } else {
+      config.deadlyAim = false;
+    }
+
+    if (!this.action.hasDamage) {
+      config.piranhaStrike = false;
+      config.powerAttack = false;
+      config.deadlyAim = false;
+    }
+
+    if (!this.action.isRanged) {
+      config.pointBlankShot = false;
+    }
   }
 
   /**
