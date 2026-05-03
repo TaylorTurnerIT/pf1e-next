@@ -441,7 +441,10 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    * @param {object} rollData - Roll data
    */
   evaluate(rollData) {
-    if (!this.formula) return;
+    if (!this.formula) {
+      this.#evaluated = true;
+      return;
+    }
     if (this.#evaluated) return;
 
     // Plain number

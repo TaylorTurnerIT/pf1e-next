@@ -356,6 +356,28 @@ export class ClassModel extends BaseItemModel {
     if (this.parent.actor?.system) this._registerOnActor();
   }
 
+  _prepareChanges() {
+    if (this.babBase) {
+      const id = "bab-base";
+      this.parent.changes.set(
+        id,
+        new pf1.models.components.Change(
+          {
+            _id: id,
+            value: this.babBase,
+            target: "bab",
+            // TODO: Force display to be human friendly fractional
+            type: "untyped",
+            builtIn: true,
+          },
+          {
+            parent: this.parent,
+          }
+        )
+      );
+    }
+  }
+
   /**
    * Register this item on actor in relevant places.
    *

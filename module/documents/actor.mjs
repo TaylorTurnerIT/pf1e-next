@@ -380,8 +380,11 @@ export class ActorPF extends foundry.documents.Actor {
 
     // From embedded items
     for (const item of this.items) {
-      if (item.isActive && item.changes?.size) {
-        changes.push(...item.changes);
+      if (item.isActive) {
+        item.system._prepareChanges();
+        if (item.changes.size) {
+          changes.push(...item.changes);
+        }
       }
     }
 
@@ -3200,11 +3203,25 @@ export class ActorPF extends foundry.documents.Actor {
       return void ui.notifications.warn("PF1.Error.NoActorPermissionAlt", { format: { name: this.name } });
     }
 
-    const token = options.token ?? this.token;
+    /*
+    // FIXME: This leaks information to players they shouldn't know about NPCs
+    const parts = [];
 
+    // Add changes
+    const changes = pf1.utils.changes
+      .getHighestChanges(this.changes.filter((c) => c.target === "bab" && c.operator !== "set" && c.value));
+
+    for (const c of changes) {
+      parts.push(`${c.value}[${pf1.utils.formula.safeFlair(c.flavor)}]`);
+    }
+    */
+    // HACK: To deal with above
+    const parts = [`${this.system.attributes.bab.total}[${game.i18n.localize("PF1.BAB.Abbr")}]`];
+
+    const token = options.token ?? this.token;
     const rollOptions = {
       ...options,
-      parts: [`${this.system.attributes.bab.total}[${game.i18n.localize("PF1.BAB.Abbr")}]`],
+      parts,
       subject: { core: "bab" },
       flavor: game.i18n.format("PF1.Check", { type: game.i18n.localize("PF1.BAB.Abbr") }),
       speaker: ChatMessage.implementation.getSpeaker({ actor: this, token }),
@@ -3369,7 +3386,6 @@ export class ActorPF extends foundry.documents.Actor {
     const parts = [];
 
     const sources = this.getSourceDetails(`system.spells.${bookId}.cl.total`);
-    sources.reverse();
 
     for (const src of sources) {
       const label = pf1.utils.formula.safeFlair(src.name);
@@ -3454,7 +3470,6 @@ export class ActorPF extends foundry.documents.Actor {
 
     const describePart = (value, label) => parts.push(`${value}[${pf1.utils.formula.safeFlair(label)}]`);
     const srcDetails = (/** @type {SourceInfo[]} */ s) => {
-      s.reverse();
       for (const d of s) describePart(d.value, d.name);
     };
     srcDetails(this.getSourceDetails(`system.spells.${bookId}.concentration.total`));

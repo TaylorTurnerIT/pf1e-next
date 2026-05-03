@@ -750,6 +750,15 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
   _finalizeData() {}
 
   /**
+   * Prepare virtual changes
+   *
+   * @abstract
+   * @protected
+   * @category Changes
+   */
+  _prepareChanges() {}
+
+  /**
    * Update max uses
    *
    * @internal
