@@ -7,7 +7,7 @@ declare module "./container-model.mjs" {
      */
     constructor: typeof ContainerModel;
 
-    items: foundry.utils.Collection<string, pf1.documents.item.ItemPF<pf1.models.item.abstract.PhysicalItemModel>>;
+    items: foundry.utils.Collection<string, pf1.documents.ItemPF<pf1.models.item.abstract.PhysicalItemModel>>;
 
     weight: pf1.models.item.PhysicalItemModel["weight"] & {
       /**

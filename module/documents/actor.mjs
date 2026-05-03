@@ -3553,6 +3553,7 @@ export class ActorPF extends foundry.documents.Actor {
     token ||= this.token;
 
     // Obtain (or create) a combat encounter
+    /** @type {pf1.documents.CombatPF} */
     let combat = game.combat;
     if (!combat) {
       if (game.user.isGM) {

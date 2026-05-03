@@ -1,5 +1,5 @@
 interface RechargeActorItemsOptions
-  extends Exclude<Partial<NonNullable<Parameters<pf1.documents.item.ItemPF["recharge"]>[0]>>, "commit"> {
+  extends Exclude<Partial<NonNullable<Parameters<pf1.documents.ItemPF["recharge"]>[0]>>, "commit"> {
   /**
    * If false, return update data object instead of directly updating the actor.
    *
@@ -351,7 +351,7 @@ declare module "./actor.mjs" {
   };
 
   type QuickAction = Readonly<{
-    item: pf1.documents.item.ItemPF;
+    item: pf1.documents.ItemPF;
     name: string;
     id: string;
     type: string;
@@ -380,7 +380,7 @@ declare module "./actor.mjs" {
    * Also includes any module introduced types.
    */
   type ItemTypesMap = {
-    [K in keyof typeof MODELS.ITEM]: Array<pf1.documents.item.ItemPF<InstanceType<(typeof MODELS.ITEM)[K]>>> &
+    [K in keyof typeof MODELS.ITEM]: Array<pf1.documents.ItemPF<InstanceType<(typeof MODELS.ITEM)[K]>>> &
       ItemTypesExtensions;
   };
 
@@ -420,7 +420,7 @@ declare module "./actor.mjs" {
      * @hidden
      * @category Foundry API
      */
-    items: foundry.abstract.EmbeddedCollection<pf1.documents.item.ItemPF>;
+    items: foundry.abstract.EmbeddedCollection<pf1.documents.ItemPF>;
 
     itemTypes: ItemTypesMap;
   }

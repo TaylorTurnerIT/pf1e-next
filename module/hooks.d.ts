@@ -167,7 +167,7 @@ declare global {
        *
        * @group Actor
        * @remarks Called by {@link Hooks.call}
-       * @see {@link pf1.documents.actor.ActorPF.performRest ActorPF#performRest}
+       * @see {@link pf1.documents.ActorPF.performRest ActorPF#performRest}
        * @param actor - The actor who is resting.
        * @param restOptions - The options passed to the method's call.
        *   Mutating this data will not affect the system's calculations, as they are finished when this hook is fired.
@@ -190,7 +190,7 @@ declare global {
        *
        * @group Actor
        * @remarks Called by {@link Hooks.callAll}
-       * @see {@link pf1.documents.actor.ActorPF.performRest ActorPF#performRest}
+       * @see {@link pf1.documents.ActorPF.performRest ActorPF#performRest}
        * @param actor - The actor who has rested.
        * @param restOptions - The options passed to the method's call.
        *   Mutating this data will not affect the system's calculations, as they are finished when this hook is fired.
@@ -399,7 +399,7 @@ declare global {
        *
        * @group Item
        * @remarks Called by {@link Hooks.call}
-       * @see {@link pf1.documents.item.ItemPF.displayCard ItemPF#displayCard}
+       * @see {@link pf1.documents.ItemPF.displayCard ItemPF#displayCard}
        * @param item - The item whose chat card is being displayed.
        * @param data - Data related to the item's use.
        * @returns Explicitly return `false` to prevent the item's chat card from being displayed.
@@ -648,8 +648,8 @@ declare global {
        *
        * @group Roll Data
        * @remarks Called by {@link Hooks.callAll}
-       * @see {@link pf1.documents.actor.ActorPF.getRollData ActorPF#getRollData}
-       * @see {@link pf1.documents.item.ItemPF.getRollData ItemPF#getRollData}
+       * @see {@link pf1.documents.ActorPF.getRollData ActorPF#getRollData}
+       * @see {@link pf1.documents.ItemPF.getRollData ItemPF#getRollData}
        * @see {@link pf1.models.item.BaseItemModel#getRollData BaseItemModel#getRollData}
        * @see {@link pf1.components.Action.getRollData ItemAction#getRollData}
        * @param document - The document or component whose roll data is to be created.

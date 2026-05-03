@@ -59,7 +59,7 @@ declare module "./item.mjs" {
     /**
      * @hidden
      */
-    actor: pf1.documents.actor.ActorPF | null;
+    actor: pf1.documents.ActorPF | null;
     system: Model;
     /**
      * @hidden

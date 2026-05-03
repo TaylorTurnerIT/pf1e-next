@@ -7,6 +7,6 @@ declare module "./token.mjs" {
      */
     _initializedSenses: boolean;
 
-    actor?: pf1.documents.actor.ActorPF;
+    actor?: pf1.documents.ActorPF;
   }
 }

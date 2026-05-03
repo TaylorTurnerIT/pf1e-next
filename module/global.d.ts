@@ -11,8 +11,8 @@ declare global {
   const Actor = foundry.documents.Actor;
 
   // Document classes
-  export import ActorPF = pf1.documents.actor.ActorPF;
-  export import ItemPF = pf1.documents.item.ItemPF;
+  export import ActorPF = pf1.documents.ActorPF;
+  export import ItemPF = pf1.documents.ItemPF;
   export import ChatMessagePF = pf1.documents.ChatMessagePF;
   export import TokenDocumentPF = pf1.documents.TokenDocumentPF;
   export import ActiveEffectPF = pf1.documents.ActiveEffectPF;
@@ -31,8 +31,8 @@ declare global {
     // Documents
     // Actor and Item types are not technically correct, as they are not the base classes.
     // They are however the base class for system-specific classes, and provide easier access to system-specific autocomplete.
-    Actor: typeof pf1.documents.actor.ActorPF;
-    Item: typeof pf1.documents.item.ItemPF;
+    Actor: typeof pf1.documents.ActorPF;
+    Item: typeof pf1.documents.ItemPF;
     ChatMessage: typeof pf1.documents.ChatMessagePF;
     TokenDocument: typeof pf1.documents.TokenDocumentPF;
   }

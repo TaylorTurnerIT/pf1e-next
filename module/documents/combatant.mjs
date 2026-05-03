@@ -92,10 +92,14 @@ export class CombatantPF extends Combatant {
     defaultParts.push(`@attributes.init.total[${game.i18n.localize("PF1.Initiative.Label")}]`);
 
     const actor = this.actor;
-    if (actor && game.settings.get("pf1", "initiativeTiebreaker"))
+    if (actor && game.settings.get("pf1", "initiativeTiebreaker")) {
       defaultParts.push(`(@attributes.init.total / 100)[${game.i18n.localize("PF1.Tiebreaker")}]`);
+    }
+
+    /** @type {string[]} */
     const parts = CONFIG.Combat.initiative.formula ? CONFIG.Combat.initiative.formula.split(/\s*\+\s*/) : defaultParts;
     if (!actor) return parts[0] || "0";
-    return parts.filter((p) => !!p).join(" + ");
+
+    return parts.filterJoin(" + ");
   }
 }

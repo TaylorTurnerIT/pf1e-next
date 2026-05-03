@@ -60,7 +60,7 @@ declare module "./actor-sheet.mjs" {
 
   interface ActorSheetPF {
     constructor: typeof ActorSheetPF;
-    actor: pf1.documents.actor.ActorPF;
-    document: pf1.documents.actor.ActorPF;
+    actor: pf1.documents.ActorPF;
+    document: pf1.documents.ActorPF;
   }
 }
