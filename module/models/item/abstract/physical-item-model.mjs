@@ -619,8 +619,8 @@ export class PhysicalItemModel extends ActionItemModel {
   }
 
   /** @inheritDoc */
-  getRollData(result) {
-    super.getRollData(result);
+  getRollData(result, options) {
+    super.getRollData(result, options);
 
     // Convert size string to number
     result.item.size = pf1.utils.Size.getIndex(this.size);

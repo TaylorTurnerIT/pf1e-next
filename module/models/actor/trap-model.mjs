@@ -208,9 +208,6 @@ export class TrapModel extends BaseActorModel {
   /** @override */
   prepareDerivedData() {
     this._prepareCR();
-
-    // Reset roll data cache again to include processed info
-    this._rollData = null;
   }
 
   _prepareCR() {
@@ -224,8 +221,7 @@ export class TrapModel extends BaseActorModel {
   /* ----- Roll Data ----- */
 
   /** @inheritDoc */
-  // eslint-disable-next-line unicorn/no-object-as-default-parameter
-  getRollData(options = { refresh: false, cache: true }) {
+  getRollData(options) {
     const cache = this._rollData?.deref();
 
     // Return cached data, if applicable
@@ -254,10 +250,6 @@ export class TrapModel extends BaseActorModel {
 
     // Spoof range as medium tall creature
     result.range = pf1.documents.ActorPF.getReach();
-
-    if (options.cache) {
-      this._rollData = new WeakRef(result);
-    }
 
     return result;
   }

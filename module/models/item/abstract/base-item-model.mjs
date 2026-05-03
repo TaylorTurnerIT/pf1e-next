@@ -927,9 +927,10 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
    * DataModel specific roll data
    *
    * @abstract
-   * @param {object} result - Roll data
+   * @param {object} result - Base roll data to add to
+   * @param {object} options - Options
    */
-  getRollData(result) {
+  getRollData(result, options) {
     result.item = pf1.utils.deepClone(this);
 
     // Add @class

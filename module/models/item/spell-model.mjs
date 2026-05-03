@@ -1056,8 +1056,8 @@ export class SpellModel extends ActionItemModel {
   // SYSTEM FUNCTION OVERRIDES
 
   /** @inheritDoc */
-  getRollData(result) {
-    super.getRollData(result);
+  getRollData(result, options) {
+    super.getRollData(result, options);
 
     result.sl = this.effectiveLevel || 0;
 

@@ -272,10 +272,6 @@ export class ActionUse {
     return 0;
   }
 
-  // TODO (jsdoc): incorrect return type. Also it might be useful to either inherit docs or document this method properly.
-  /**
-   * @returns {Promise<object>} The roll data object for this attack.
-   */
   getRollData() {
     const rollData = this.action.getRollData({ cache: false });
 

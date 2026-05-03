@@ -236,8 +236,8 @@ export class BuffModel extends ActionItemModel {
   // SYSTEM FUNCTION OVERRIDES
 
   /** @inheritDoc */
-  getRollData(result) {
-    super.getRollData(result);
+  getRollData(result, options) {
+    super.getRollData(result, options);
 
     // Fake CL based on buff level
     result.cl = this.level;

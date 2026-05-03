@@ -3151,24 +3151,9 @@ export class BaseCharacterModel extends BaseActorModel {
 
   /* ----- Roll Data ----- */
 
-  /**
-   * Retrieve data used to fill in roll variables.
-   *
-   * @example
-   * ```js
-   * await new Roll("1d20 + @abilities.wis.mod[Wis]", actor.getRollData()).toMessage();
-   * ```
-   *
-   * @override
-   * @hidden
-   * @param {object} [options] - Additional options
-   * @param {boolean} [options.refresh] - Refresh cache
-   * @param {boolean} [options.cache] - Use cache. If set to false, new fresh copy is returned without caching it.
-   * @returns {object} - Roll data object
-   */
-  // eslint-disable-next-line unicorn/no-object-as-default-parameter
-  getRollData(options = { refresh: false, cache: true }) {
-    const cache = this._rollData?.deref();
+  /** @inheritDoc */
+  getRollData(options) {
+    const cache = this.parent._rollData?.deref();
     const actor = this.parent;
 
     // Return cached data, if applicable
@@ -3247,10 +3232,6 @@ export class BaseCharacterModel extends BaseActorModel {
         return hpAbility;
       },
     });
-
-    if (options.cache) {
-      this._rollData = new WeakRef(result);
-    }
 
     return result;
   }

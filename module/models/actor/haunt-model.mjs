@@ -292,12 +292,9 @@ export class HauntModel extends BaseActorModel {
   }
 
   /* ----- Roll Data ----- */
-  /**
-   * @override
-   * @hidden
-   */
-  // eslint-disable-next-line unicorn/no-object-as-default-parameter
-  getRollData(options = { refresh: false, cache: true }) {
+
+  /** @inheritDoc */
+  getRollData(options) {
     const cache = this._rollData?.deref();
 
     // Return cached data, if applicable
@@ -344,10 +341,6 @@ export class HauntModel extends BaseActorModel {
 
     // Haunts don't have ACP
     result.attributes.acp = { attackPenalty: 0 };
-
-    if (options.cache) {
-      this._rollData = new WeakRef(result);
-    }
 
     return result;
   }

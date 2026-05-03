@@ -275,6 +275,7 @@ export class ChatMessagePF extends foundry.documents.ChatMessage {
    *
    * @override
    * @hidden
+   * @category Foundry API
    */
   getRollData() {
     const action = this.actionSource;

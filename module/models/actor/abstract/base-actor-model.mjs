@@ -10,21 +10,6 @@ import { CompactingMixin } from "@models/mixins/compacting-mixin.mjs";
  */
 export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataModel) {
   /**
-   * @hidden
-   * @category Foundry API
-   */
-  prepareBaseData() {
-    Object.defineProperties(this, {
-      _rollData: {
-        value: null,
-        enumerable: false,
-        writable: true,
-        configurable: false,
-      },
-    });
-  }
-
-  /**
    * Prepare resource structure.
    *
    * Called after embedded data is ready but before any other preparation is done to them.
@@ -52,12 +37,7 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
    * @abstract
    * @category Extension API
    */
-  _preparePostEmbedded() {
-    // Reset roll data cache
-    // Some changes act wonky without this
-    // Example: `@skills.hea.rank >= 10 ? 6 : 3` doesn't work well without this
-    this._rollData = null;
-  }
+  _preparePostEmbedded() {}
 
   /**
    * @hidden
@@ -88,9 +68,7 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
    * @abstract
    * @category Extension API
    */
-  _preparePostChanges() {
-    this._rollData = null; // Reset again
-  }
+  _preparePostChanges() {}
 
   /**
    * Prepare `actor.changeFlags` alterations.
@@ -158,10 +136,22 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
   /* ----- Roll Data ----- */
 
   /**
-   * @abstract
+   * Retrieve data used to fill in roll variables.
+   *
+   * @example
+   * ```js
+   * await new Roll("1d20 + @abilities.wis.mod[Wis]", actor.getRollData()).toMessage();
+   * ```
+   *
+   * @override
+   * @hidden
    * @category Extension API
+   * @param {object} [options] - Additional options
+   * @param {boolean} [options.refresh] - Refresh cache
+   * @param {boolean} [options.cache] - Use cache. If set to false, new fresh copy is returned without caching it.
+   * @returns {object} - Roll data object
    */
-  getRollData() {}
+  getRollData(options) {}
 
   /* ----- Resources ----- */
 

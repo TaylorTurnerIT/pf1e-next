@@ -348,6 +348,12 @@ export class ActorPF extends foundry.documents.Actor {
     for (const item of this.items) {
       item._prepareDependentData();
     }
+
+    // Reset roll data cache
+    // Some changes act wonky without this
+    // Example: `@skills.hea.rank >= 10 ? 6 : 3` doesn't work well without this
+    this._rollData = null;
+
     this.system._preparePostEmbedded?.();
 
     this._prepareChangeFlags();
@@ -1361,6 +1367,9 @@ export class ActorPF extends foundry.documents.Actor {
 
     // Call finalize data here to make it happen reliably at the end
     this.system._finalizeData?.();
+
+    // Final roll data invalidation
+    this._rollData = null;
   }
 
   /**
@@ -1373,6 +1382,15 @@ export class ActorPF extends foundry.documents.Actor {
    */
   prepareBaseData() {
     super.prepareBaseData();
+
+    Object.defineProperties(this, {
+      _rollData: {
+        value: null,
+        enumerable: false,
+        writable: true,
+        configurable: false,
+      },
+    });
 
     // Reset equipment info
     const equipment = Object.create(null);
@@ -1427,6 +1445,7 @@ export class ActorPF extends foundry.documents.Actor {
       Hooks.callAll("pf1PrepareDerivedActorData", this);
     }
 
+    this._rollData = null; // Reset again
     this.system._preparePostChanges();
 
     this._finalizeProtectionsAndWeaknesses();
@@ -1584,8 +1603,11 @@ export class ActorPF extends foundry.documents.Actor {
    * @hidden
    * @category Foundry API
    */
-  getRollData(options) {
-    const result = this.system.getRollData?.(options) ?? this.system;
+  getRollData(options = {}) {
+    options.cache ??= true;
+    options.refresh ??= false;
+
+    const result = this.system.getRollData?.(options) ?? { ...this.system };
 
     // @since PF1 v10
     result.alignment = this.alignment;
@@ -1619,6 +1641,10 @@ export class ActorPF extends foundry.documents.Actor {
 
     // Call hook
     if (Hooks.events.pf1GetRollData?.length > 0) Hooks.callAll("pf1GetRollData", this, result);
+
+    if (options.cache) {
+      this._rollData = new WeakRef(result);
+    }
 
     return result;
   }

@@ -1097,16 +1097,15 @@ export class ItemPF extends foundry.documents.Item {
   /**
    * @override
    * @hidden
+   * @category Foundry API
    */
-  getRollData(options) {
+  getRollData(options = {}) {
     const actor = this.actor;
     const result = { ...actor?.getRollData(options) };
 
     if (!actor) pf1.utils.rollData.addStatic(result);
 
-    if (typeof this.system.getRollData === "function") {
-      this.system.getRollData(result, options);
-    }
+    this.system.getRollData?.(result, options);
 
     if (Hooks.events.pf1GetRollData?.length > 0) Hooks.callAll("pf1GetRollData", this, result);
 
