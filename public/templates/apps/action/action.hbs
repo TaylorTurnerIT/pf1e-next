@@ -317,7 +317,13 @@
 
 {{!-- Power Attack/Deadly Aim properties --}}
 {{#if hasAttack}}
-<h3 class="form-header">{{localize "PF1.PowerAttack"}}/{{localize "PF1.DeadlyAim"}}</h3>
+<h3 class="form-header">
+  {{#if isRanged}}
+    {{localize "PF1.ChangeFlags.deadlyAim"}}
+  {{else}}
+    {{localize "PF1.ChangeFlags.powerAttack"}} / {{localize "PF1.ChangeFlags.piranhaStrike"}}
+  {{/if}}
+</h3>
 <div class="form-group">
   <label>{{localize "PF1.Multiplier"}}</label>
   <div class="form-fields">

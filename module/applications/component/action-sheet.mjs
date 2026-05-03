@@ -300,9 +300,6 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
       }
     }
     context.defaultChargeFormula = item.system.getDefaultChargeFormula();
-    console.log(context.defaultChargeFormula);
-    console.log(item.getDefaultChargeFormula());
-    console.log(item.system.getDefaultChargeFormula());
     context.owned = actor != null;
     context.parentOwned = actor != null;
     context.owner = item.isOwner;
