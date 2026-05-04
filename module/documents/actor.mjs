@@ -2449,6 +2449,8 @@ export class ActorPF extends foundry.documents.Actor {
    */
   async performRest(options = {}) {
     const { restoreHealth = true, longTermCare = false, restoreDailyUses = true, hours = 8, verbose = false } = options;
+    // Ensure options exist
+    options = { ...options, restoreHealth, longTermCare, restoreDailyUses, hours, verbose };
 
     const updateData = {};
     // Restore health and ability damage

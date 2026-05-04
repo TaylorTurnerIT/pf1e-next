@@ -1453,7 +1453,7 @@ export class BaseCharacterModel extends BaseActorModel {
       updateData["system.attributes.vigor.value"] = Math.min(vigor.value + heal.vigor, vigor.max);
     }
 
-    return updateData;
+    return foundry.utils.expandObject(updateData);
   }
 
   /**
