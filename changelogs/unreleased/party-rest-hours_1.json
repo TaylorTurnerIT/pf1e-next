@@ -1,0 +1,5 @@
+{
+  "issue": "",
+  "type": "Bug Fixes",
+  "message": "Party rest dialog incorretly enforced autocalculated time instead of allowing the configured time to be used."
+}

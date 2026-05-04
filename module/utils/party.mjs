@@ -6,6 +6,9 @@ const { HandlebarsApplicationMixin, ApplicationV2 } = foundry.applications.api;
  * Party Rest Configuration Dialog
  */
 export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(ApplicationV2)) {
+  /** @type {RestConfig} */
+  restConfig;
+
   #resolvers = Promise.withResolvers();
   get promise() {
     return this.#resolvers.promise;
@@ -17,11 +20,12 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
   constructor(config, options) {
     super(options);
 
+    this.constructor._initializeConfig(config);
     this.restConfig = config;
 
     this.constructor._initializeActors(config);
 
-    this.constructor._calculateHours(config, config.hours === undefined);
+    this.constructor._calculateHours(config, config.hours === null);
   }
 
   /** @hidden */
@@ -58,6 +62,25 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
       template: "templates/generic/form-footer.hbs",
     },
   };
+
+  static _initializeConfig(config) {
+    foundry.utils.mergeObject(
+      config,
+      {
+        actors: [],
+        watches: true,
+        hours: null,
+        restoreHealth: true,
+        restoreUses: true,
+        longTermCare: false,
+        skipDialog: false,
+        restOptions: {},
+      },
+      {
+        overwrite: false,
+      }
+    );
+  }
 
   /**
    * Prepare actors
@@ -275,9 +298,6 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
   static async _onRest(event, _el) {
     event.pf1NoRender = true;
 
-    // Ensure current state is submitted
-    await this._onSubmitForm(this.options.form, event);
-
     const config = this.restConfig;
 
     // Disable inputs
@@ -384,9 +404,9 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
   } = {}) {
     const config = { actors, hours, restoreUses, restoreHealth, longTermCare, restOptions, watches };
 
+    this._initializeConfig(config);
     this._initializeActors(config);
-
-    this._calculateHours(config, hours === undefined);
+    this._calculateHours(config, config.hours === null);
 
     await this._performRest(config);
 
