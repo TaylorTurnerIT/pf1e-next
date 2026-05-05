@@ -1,11 +1,12 @@
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
+import { Singleton } from "./mixins/singleton.mjs";
 
 /** @import { HistoryEntry } from "./help-browser"; */
 
 /**
  * An application for displaying system documentation.
  */
-export class HelpBrowserPF extends HandlebarsApplicationMixin(ApplicationV2) {
+export class HelpBrowserPF extends Singleton(HandlebarsApplicationMixin(ApplicationV2)) {
   /** @type {AbortController} */
   #controller;
 

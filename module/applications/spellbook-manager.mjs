@@ -286,11 +286,11 @@ export class SpellbookManager extends HandlebarsApplicationMixin(DocumentSheetV2
     );
 
     const result = await foundry.applications.api.DialogV2.input({
+      id: "rename-spellbook",
       window: {
         title: game.i18n.format("PF1.RenameWhat", { name: originalId }) + ": " + this.document.name,
         icon: "fa-solid fa-signature",
       },
-      id: "rename-spellbook",
       classes: ["pf1", "rename-spellbook"],
       content,
       render: (event, app) => {

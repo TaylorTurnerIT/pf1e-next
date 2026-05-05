@@ -1,9 +1,10 @@
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
+import { Singleton } from "./mixins/singleton.mjs";
 
 /**
  * @hideconstructor
  */
-export class Troubleshooter extends HandlebarsApplicationMixin(ApplicationV2) {
+export class Troubleshooter extends Singleton(HandlebarsApplicationMixin(ApplicationV2)) {
   static PRELOAD = false;
 
   /** @hidden */
@@ -193,9 +194,15 @@ export class Troubleshooter extends HandlebarsApplicationMixin(ApplicationV2) {
     }
   }
 
-  /* -------------------------------------------- */
-
+  /**
+   * Open troubleshooter
+   *
+   * @category Advanced
+   * @returns {Troubleshooter}
+   */
   static open() {
-    new Troubleshooter().render(true);
+    const app = foundry.applications.instances.get(this.DEFAULT_OPTIONS.id) ?? new this();
+    app.render(true);
+    return app;
   }
 }

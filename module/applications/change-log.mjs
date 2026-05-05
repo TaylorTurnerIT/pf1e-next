@@ -1,4 +1,5 @@
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
+import { Singleton } from "./mixins/singleton.mjs";
 
 /**
  * Changelog Fetcher
@@ -167,7 +168,7 @@ class MDFetch {
  *
  * @hideconstructor
  */
-export class ChangeLog extends HandlebarsApplicationMixin(ApplicationV2) {
+export class ChangeLog extends Singleton(HandlebarsApplicationMixin(ApplicationV2)) {
   static PRELOAD = false;
 
   static SOURCE = "systems/pf1/CHANGELOG.md";
