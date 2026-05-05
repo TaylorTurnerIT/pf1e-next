@@ -117,6 +117,7 @@ const materialChanges = {
   griffonmane: "griffonMane",
   liquidglass: "liquidGlass",
   livingsteel: "livingSteel",
+  pyresteel: "pyreSteel",
   singingsteel: "singingSteel",
   spiresteel: "spireSteel",
 };

@@ -889,7 +889,7 @@ export class Materials extends Registry {
         multiplier: 0.5,
       },
     },
-    pyresteel: {
+    pyreSteel: {
       baseMaterial: ["steel"],
       hardness: 10,
       healthPerInch: 15,
