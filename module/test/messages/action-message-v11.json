@@ -1,0 +1,199 @@
+{
+  "_mirgationNotes": "PF1v11 action chat message for migrating message actions. Generated from Fireball use. Content is mildly pruned of some non-essential core data.",
+  "type": "action",
+  "speaker": {
+    "scene": "dzOh9HdX8tuZ4t1y",
+    "actor": "xrcmcrU7cOtcywiM",
+    "token": null,
+    "alias": "test"
+  },
+  "system": {
+    "actor": "Actor.xrcmcrU7cOtcywiM",
+    "item": {
+      "id": "Vg7gSkoBUBJa7dCS"
+    },
+    "action": {
+      "id": "u5zwxkvmw4l9e0fd"
+    },
+    "template": "Scene.dzOh9HdX8tuZ4t1y.MeasuredTemplate.jQVIMTPYO1cLeVnc",
+    "rolls": {
+      "attacks": [
+        {
+          "attack": null,
+          "damage": [
+            {
+              "class": "DamageRoll",
+              "options": {
+                "damageType": ["fire"],
+                "type": "normal",
+                "appearance": {
+                  "colorset": "fire",
+                  "texture": "fire"
+                }
+              },
+              "dice": [],
+              "formula": "(min(10,15))d6",
+              "terms": [
+                {
+                  "class": "Die",
+                  "options": {
+                    "flavor": null,
+                    "appearance": {
+                      "colorset": "fire",
+                      "texture": "fire"
+                    }
+                  },
+                  "evaluated": true,
+                  "number": 10,
+                  "faces": 6,
+                  "modifiers": [],
+                  "results": [
+                    {
+                      "result": 1,
+                      "active": true,
+                      "indexThrow": 0
+                    },
+                    {
+                      "result": 3,
+                      "active": true,
+                      "indexThrow": 0
+                    },
+                    {
+                      "result": 4,
+                      "active": true,
+                      "indexThrow": 0
+                    },
+                    {
+                      "result": 1,
+                      "active": true,
+                      "indexThrow": 0
+                    },
+                    {
+                      "result": 2,
+                      "active": true,
+                      "indexThrow": 0
+                    },
+                    {
+                      "result": 6,
+                      "active": true,
+                      "indexThrow": 0
+                    },
+                    {
+                      "result": 3,
+                      "active": true,
+                      "indexThrow": 0
+                    },
+                    {
+                      "result": 2,
+                      "active": true,
+                      "indexThrow": 0
+                    },
+                    {
+                      "result": 5,
+                      "active": true,
+                      "indexThrow": 0
+                    },
+                    {
+                      "result": 2,
+                      "active": true,
+                      "indexThrow": 0
+                    }
+                  ],
+                  "_number": {
+                    "class": "RollPF",
+                    "options": {},
+                    "dice": [],
+                    "formula": "(min(10,15))",
+                    "terms": [
+                      {
+                        "class": "ParentheticalTerm",
+                        "options": {
+                          "flavor": null
+                        },
+                        "evaluated": true,
+                        "term": "min(10,15)",
+                        "roll": {
+                          "class": "RollPF",
+                          "options": {},
+                          "dice": [],
+                          "formula": "min(10,15)",
+                          "terms": [
+                            {
+                              "class": "FunctionTerm",
+                              "options": {
+                                "flavor": null
+                              },
+                              "evaluated": true,
+                              "fn": "min",
+                              "terms": ["10", "15"],
+                              "rolls": [
+                                {
+                                  "class": "RollPF",
+                                  "options": {},
+                                  "dice": [],
+                                  "formula": "10",
+                                  "terms": [
+                                    {
+                                      "class": "NumericTerm",
+                                      "options": {
+                                        "flavor": null
+                                      },
+                                      "evaluated": true,
+                                      "number": 10
+                                    }
+                                  ],
+                                  "total": 10,
+                                  "evaluated": true
+                                },
+                                {
+                                  "class": "RollPF",
+                                  "options": {},
+                                  "dice": [],
+                                  "formula": "15",
+                                  "terms": [
+                                    {
+                                      "class": "NumericTerm",
+                                      "options": {
+                                        "flavor": null
+                                      },
+                                      "evaluated": true,
+                                      "number": 15
+                                    }
+                                  ],
+                                  "total": 15,
+                                  "evaluated": true
+                                }
+                              ],
+                              "result": 10
+                            }
+                          ],
+                          "total": 10,
+                          "evaluated": true
+                        }
+                      }
+                    ],
+                    "total": 10,
+                    "evaluated": true
+                  }
+                }
+              ],
+              "total": 29,
+              "evaluated": true
+            }
+          ]
+        }
+      ]
+    },
+    "targets": ["Scene.dzOh9HdX8tuZ4t1y.Token.XYBsxyYhfnDRKdR7"],
+    "config": {
+      "critMult": 1,
+      "cl": 15,
+      "sl": 3
+    },
+    "save": {
+      "dc": 13,
+      "type": "ref"
+    }
+  },
+  "content": "<div class=\"pf1 chat-card item-card\" data-actor-id=\"xrcmcrU7cOtcywiM\" data-item-id=\"Vg7gSkoBUBJa7dCS\" data-action-id=\"u5zwxkvmw4l9e0fd\"><header class=\"card-header type-color type-spell flexrow\">\n  <img src=\"icons/magic/fire/projectile-fireball-orange-yellow.webp\" width=\"36\" height=\"36\" />\n  <h3 class=\"item-name\">Fireball (Use)</h3>\n</header>\n\n<div class=\"card-content\">\n  <section class=\"item-description\">\n    <div class=\"spell-description\">\n  <p>\n  <strong>School</strong> Evocation [fire];\n    <strong>Level</strong> 3\n  </p>\n  <p>\n  <strong>Casting Time</strong> Standard<br />\n  <strong>Components</strong> V, S, M (a ball of bat guano and sulfur)<br />\n  </p>\n  <p>\n  <strong>Range</strong> 1,000 ft (Long)<br />\n  <strong>Area</strong> 20-ft.-radius spread<br />\n  \n  \n  <strong>Duration</strong> <span>Instantaneous</span><br />\n    <strong>Saving Throw</strong> Reflex half;\n    <strong>Spell Resistance</strong> yes\n    <br />\n  </p>\n</div>\n<h3 class=\"description-header\">Description</h3><div class=\"description-body\"><p>A <i>fireball</i> spell generates a searing explosion of flame that detonates with a low roar and deals 1d6 points of fire damage per caster level (maximum 10d6) to every creature within the area.</p><p>Unattended objects also take this damage. The explosion creates almost no pressure.</p><p>You point your finger and determine the range (distance and height) at which the <i>fireball</i> is to burst. A glowing, pea-sized bead streaks from the pointing digit and, unless it impacts upon a material body or solid barrier prior to attaining the prescribed range, blossoms into the <i>fireball</i> at that point. An early impact results in an early detonation. If you attempt to send the bead through a narrow passage, such as through an arrow slit, you must \"hit\" the opening with a ranged touch attack, or else the bead strikes the barrier and detonates prematurely.</p><p>The <i>fireball</i> sets fire to combustibles and damages objects in the area. It can melt metals with low melting points, such as lead, gold, copper, silver, and bronze. If the damage caused to an interposing barrier shatters or breaks through it, the <i>fireball</i> may continue beyond the barrier if the area permits; otherwise it stops at the barrier just as any other spell effect does.</p></div>\n  </section>\n</div>\n\n<div class=\"card-range gm-sensitive\" data-range=\"1000\">\n  Range: Long (1000 ft) \n</div>\n\n  <div class=\"attack-targets\">\n    <h2>Targets</h2>\n      <div class=\"target\" data-uuid=\"Scene.dzOh9HdX8tuZ4t1y.Token.XYBsxyYhfnDRKdR7\">\n        <div class=\"saving-throws\" data-gm-sensitive-uuid=\"Scene.dzOh9HdX8tuZ4t1y.Token.XYBsxyYhfnDRKdR7\">\n          <div class=\"fort click\" data-save=\"fort\" data-tooltip=\"PF1.SavingThrowFort\">\n            <i class=\"icon-pf icon-heart-plus\"></i>\n            <span class=\"value\"></span>\n          </div>\n          <div class=\"ref click\" data-save=\"ref\" data-tooltip=\"PF1.SavingThrowRef\">\n            <i class=\"icon-pf icon-divert\"></i>\n            <span class=\"value\"></span>\n          </div>\n          <div class=\"will click\" data-save=\"will\" data-tooltip=\"PF1.SavingThrowWill\">\n            <i class=\"icon-pf icon-brain\"></i>\n            <span class=\"value\"></span>\n          </div>\n        </div>\n  \n        <img class=\"target-image\" src=\"icons/svg/mystery-man.svg\" />\n  \n        <div class=\"ac\" data-gm-sensitive-uuid=\"Scene.dzOh9HdX8tuZ4t1y.Token.XYBsxyYhfnDRKdR7\">\n          <div class=\"normal\" data-tooltip=\"PF1.ACNormal\">\n            <i class=\"fa-solid fa-shield-alt\" inert></i>\n            <span class=\"value\">10</span>\n          </div>\n          <div class=\"touch\" data-tooltip=\"PF1.ACTouch\">\n            <i class=\"fa-solid fa-hand-point-up\" inert></i>\n            <span class=\"value\">10</span>\n          </div>\n          <div class=\"flatFooted\" data-tooltip=\"PF1.ACFlatFooted\">\n            <i class=\"fa-solid fa-shoe-prints\" inert></i>\n            <span class=\"value\">10</span>\n          </div>\n        </div>\n      </div>\n  </div>\n\n  <div class=\"chat-attack\" data-index=\"0\">\n        <table>\n          <thead>\n            <tr>\n              <th class=\"attack-damage\" colspan=\"2\">\n                Damage\n                <a class=\"attack-damage total fake-inline-roll inline-result\" data-tooltip=\"PF1.Total\">\n                  29\n                </a>\n                  <a class=\"inline-action\" data-action=\"applyDamage\" data-type data-value=\"29\" data-ratio=\"1\" data-tooltip=\"PF1.ApplyDamage\" data-tags>\n                    <i class=\"fa-solid fa-hammer\" inert></i>\n                    <i class=\"absolute fa-solid fa-plus\" inert></i>\n                  </a>\n                  <a class=\"inline-action\" data-action=\"applyDamage\" data-type data-value=\"14\" data-ratio=\"0.5\" data-tooltip=\"PF1.ApplyHalf\" data-tags>\n                    <i class=\"fa-solid fa-hammer\" inert></i>\n                    <i class=\"absolute\" inert>½</i>\n                  </a>\n              </th>\n            </tr>\n          </thead>\n    \n          <tbody>\n    \n                <tr>\n                    <td class=\"roll damage normal\">\n                      <a class=\"inline-roll inline-result inline-dsn-hidden\" data-tooltip-text=\"(min(10,15))d6\" data-roll=\"%7B%22class%22%3A%22DamageRoll%22%2C%22options%22%3A%7B%22damageType%22%3A%5B%22fire%22%5D%2C%22type%22%3A%22normal%22%2C%22appearance%22%3A%7B%22colorset%22%3A%22fire%22%2C%22texture%22%3A%22fire%22%7D%7D%2C%22dice%22%3A%5B%5D%2C%22formula%22%3A%22%28min%2810%2C15%29%29d6%22%2C%22terms%22%3A%5B%7B%22class%22%3A%22Die%22%2C%22options%22%3A%7B%22flavor%22%3Anull%2C%22appearance%22%3A%7B%22colorset%22%3A%22fire%22%2C%22texture%22%3A%22fire%22%7D%7D%2C%22evaluated%22%3Atrue%2C%22number%22%3A10%2C%22faces%22%3A6%2C%22modifiers%22%3A%5B%5D%2C%22results%22%3A%5B%7B%22result%22%3A1%2C%22active%22%3Atrue%2C%22indexThrow%22%3A0%7D%2C%7B%22result%22%3A3%2C%22active%22%3Atrue%2C%22indexThrow%22%3A0%7D%2C%7B%22result%22%3A4%2C%22active%22%3Atrue%2C%22indexThrow%22%3A0%7D%2C%7B%22result%22%3A1%2C%22active%22%3Atrue%2C%22indexThrow%22%3A0%7D%2C%7B%22result%22%3A2%2C%22active%22%3Atrue%2C%22indexThrow%22%3A0%7D%2C%7B%22result%22%3A6%2C%22active%22%3Atrue%2C%22indexThrow%22%3A0%7D%2C%7B%22result%22%3A3%2C%22active%22%3Atrue%2C%22indexThrow%22%3A0%7D%2C%7B%22result%22%3A2%2C%22active%22%3Atrue%2C%22indexThrow%22%3A0%7D%2C%7B%22result%22%3A5%2C%22active%22%3Atrue%2C%22indexThrow%22%3A0%7D%2C%7B%22result%22%3A2%2C%22active%22%3Atrue%2C%22indexThrow%22%3A0%7D%5D%2C%22_number%22%3A%7B%22class%22%3A%22RollPF%22%2C%22options%22%3A%7B%7D%2C%22dice%22%3A%5B%5D%2C%22formula%22%3A%22%28min%2810%2C15%29%29%22%2C%22terms%22%3A%5B%7B%22class%22%3A%22ParentheticalTerm%22%2C%22options%22%3A%7B%22flavor%22%3Anull%7D%2C%22evaluated%22%3Atrue%2C%22term%22%3A%22min%2810%2C15%29%22%2C%22roll%22%3A%7B%22class%22%3A%22RollPF%22%2C%22options%22%3A%7B%7D%2C%22dice%22%3A%5B%5D%2C%22formula%22%3A%22min%2810%2C15%29%22%2C%22terms%22%3A%5B%7B%22class%22%3A%22FunctionTerm%22%2C%22options%22%3A%7B%22flavor%22%3Anull%7D%2C%22evaluated%22%3Atrue%2C%22fn%22%3A%22min%22%2C%22terms%22%3A%5B%2210%22%2C%2215%22%5D%2C%22rolls%22%3A%5B%7B%22class%22%3A%22RollPF%22%2C%22options%22%3A%7B%7D%2C%22dice%22%3A%5B%5D%2C%22formula%22%3A%2210%22%2C%22terms%22%3A%5B%7B%22class%22%3A%22NumericTerm%22%2C%22options%22%3A%7B%22flavor%22%3Anull%7D%2C%22evaluated%22%3Atrue%2C%22number%22%3A10%7D%5D%2C%22total%22%3A10%2C%22evaluated%22%3Atrue%7D%2C%7B%22class%22%3A%22RollPF%22%2C%22options%22%3A%7B%7D%2C%22dice%22%3A%5B%5D%2C%22formula%22%3A%2215%22%2C%22terms%22%3A%5B%7B%22class%22%3A%22NumericTerm%22%2C%22options%22%3A%7B%22flavor%22%3Anull%7D%2C%22evaluated%22%3Atrue%2C%22number%22%3A15%7D%5D%2C%22total%22%3A15%2C%22evaluated%22%3Atrue%7D%5D%2C%22result%22%3A10%7D%5D%2C%22total%22%3A10%2C%22evaluated%22%3Atrue%7D%7D%5D%2C%22total%22%3A10%2C%22evaluated%22%3Atrue%7D%7D%5D%2C%22total%22%3A29%2C%22evaluated%22%3Atrue%7D\"><i class=\"fa-solid fa-dice-d20\" inert></i>29</a>\n                    </td>\n                    <td class=\"damage-types\"><div class=\"damage-type-visual\">\n                <span class=\"damage-type\" data-tooltip=\"Fire\">\n                  <i class=\"ra ra-fire icon-pf\" style=\"color:orange\"></i>\n                  <span class=\"name\">Fire</span>\n                </span>\n              </div>\n              </td>\n              \n                </tr>\n          </tbody>\n        </table>\n    \n\n    <div class=\"card-button-group flexcol\">\n      <button data-action=\"save\" data-dc=\"13\" data-save=\"ref\" data-gm-sensitive-inner=\"Reflex Save\" data-tags>Reflex DC 13</button>\n    </div>\n\n    \n  </div>\n<footer class=\"card-footer\">\n\n\n  <div class=\"flexcol property-group gm-sensitive common-notes general-notes\">\n  \t<label>Info</label>\n  \t<div class=\"flexrow tag-list\">\n      <span class=\"tag\">Standard</span>\n      <span class=\"tag\">Max range: 1000 ft</span>\n      <span class=\"tag\">DC 13</span>\n      <span class=\"tag\">Reflex half</span>\n      <span class=\"tag\">Spell Resistance</span>\n      <span class=\"tag\">Charges: 2/3</span>\n      <span class=\"tag\">Charge Cost: 1</span>\n  \t</div>\n  </div>\n  </footer></div>"
+}

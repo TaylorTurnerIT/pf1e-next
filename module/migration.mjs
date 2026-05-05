@@ -4,6 +4,7 @@ import { MigrationState } from "./migration/migration-state.mjs";
 export { movedAssets as assets } from "./migration/asset-moves.mjs";
 
 export * as mitigation from "./migration/mitigation.mjs";
+import * as chat from "./migration/chat-migration.mjs";
 
 /** @import {SystemData,UpdateData,ItemData} from "./migration" */
 
@@ -2569,7 +2570,7 @@ export function migrateMessageData(cmData) {
 }
 
 /**
- *
+ * @internal
  * @param {pf1.documents.ChatMessagePF} cm - Chat Message document
  * @param {object} [options] - Additional options
  * @param {boolean} [options.commit=true] - If false, no update is performed. Returns update data instead.
@@ -2586,6 +2587,9 @@ export async function migrateMessage(cm, { commit = true, state } = {}) {
 
     conformTypeUpdate(updateData, cm.toObject());
   }
+
+  const msgActionUpdate = chat.handleChatActions(cm);
+  if (msgActionUpdate) foundry.utils.mergeObject(updateData, msgActionUpdate);
 
   if (foundry.utils.isEmpty(updateData)) return null;
 

@@ -3,7 +3,7 @@
   {{#each targets}}
     <div class="target" data-uuid="{{uuid}}">
       {{!-- Saving Throws --}}
-      <div class="saving-throws" data-gm-sensitive-uuid="{{uuid}}">
+      <div class="saving-throws">
         <div class="fort" data-action="save" data-save="fort" data-tooltip="PF1.SavingThrow.fort">
           <i class="pf-icon pf-heart-plus"></i>
           <span class="value"></span>
@@ -23,7 +23,7 @@
 
       {{!-- AC --}}
       {{#if @root.action.isCombatManeuver}}
-      <div class="cmd" data-gm-sensitive-uuid="{{uuid}}">
+      <div class="cmd">
         <div class="normal" data-tooltip="PF1.CMD.Abbr">
           <i class="fa-solid fa-shield-alt" inert></i>
           <span class="value">{{actor.system.attributes.cmd.total}}</span>
@@ -34,7 +34,7 @@
         </div>
       </div>
       {{else}}
-      <div class="ac" data-action="showDefenses" data-gm-sensitive-uuid="{{uuid}}">
+      <div class="ac" data-action="showDefenses">
         <div class="normal" data-tooltip="PF1.AC.Abbr">
           <i class="fa-solid fa-shield-alt" inert></i>
           <span class="value">{{actor.system.attributes.ac.normal.total}}</span>

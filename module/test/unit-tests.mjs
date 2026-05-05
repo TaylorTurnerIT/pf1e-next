@@ -14,13 +14,14 @@ import { registerD20RollTests } from "./d20roll.test.mjs";
 import { registerFormulaParsingTests } from "./formula.test.mjs";
 import { registerSizeRollTests } from "./roll-terminology.test.mjs";
 import { registerActorRestTests } from "./actor-rest.test.mjs";
-import { registerActorStaticTests } from "./actor-static.tests.mjs";
+import { registerActorStaticTests } from "./actor-static.test.mjs";
 import { registerConfigTests } from "./config.test.mjs";
 import { registerCurrencyTests } from "./currency.test.mjs";
 import { registerWoundThresholdsTests } from "./wound-thresholds.test.mjs";
 import { registerMaterialTests } from "./material.test.mjs";
 import { registerSpellSlotTests } from "./spell-slots.test.mjs";
 import { registerMigrationTests } from "./migration.test.mjs";
+import { registerChatMigrationTests } from "./migrate.chat.test.mjs";
 import { registerUnitConversionTests } from "./unit-conversions.test.mjs";
 
 // Registers all `Quench` tests
@@ -50,5 +51,6 @@ Hooks.on("quenchReady", () => {
   // Misc
   registerCurrencyTests();
   registerMigrationTests();
+  registerChatMigrationTests();
   registerUnitConversionTests();
 });

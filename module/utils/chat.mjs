@@ -77,21 +77,23 @@ export function hideGMSensitiveInfo(cm, html) {
   if (game.user.isGM) return addExtraGMInfo(cm, html);
 
   // Hide info about unowned tokens
-  for (const elem of html.querySelectorAll("[data-gm-sensitive-uuid]")) {
+  for (const elem of html.querySelectorAll(".target :is(.ac,.cmd,.saving-throws)")) {
     // Quickly hide element
     elem.classList.add("hidden");
 
     // Then check for stuff
-    const uuid = elem.dataset.gmSensitiveUuid;
+    const uuid = elem.closest(".target[data-uuid]")?.dataset.uuid;
     if (!uuid) continue;
 
-    const actor = fromUuidSync(uuid);
+    /** @type {pf1.documents.TokenDocumentPF | pf1.documents.ActorPF} */
+    let actor = fromUuidSync(uuid);
+    if (actor instanceof foundry.documents.TokenDocument) actor = actor.actor;
 
     //  Show element again, since we have permission
     if (actor?.testUserPermission?.(game.user, "OBSERVER")) {
       elem.classList.remove("hidden");
     }
-    // Remove element completely, since we don't have permission
+    // Remove element completely, since we don't have permission or target is missing and can't know
     else {
       elem.remove();
     }
