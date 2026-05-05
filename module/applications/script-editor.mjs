@@ -366,7 +366,8 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
    */
   static _openHelpBrowser(event, button) {
     event.preventDefault();
-    pf1.applications.helpBrowser.openUrl(button.dataset.url);
+
+    ui.pf1Help.openUrl(button.dataset.url);
   }
 
   static async _onOpenMacro(event, button) {

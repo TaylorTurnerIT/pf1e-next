@@ -173,10 +173,10 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
    * @this {ChangeEditor}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
-   * @returns {ReturnType<typeof pf1.applications.helpBrowser.openUrl>}
+   * @returns {ReturnType<typeof pf1.applications.HelpBrowserPF["openUrl"]>}
    */
   static async _onOpenHelp(event, target) {
-    return pf1.applications.helpBrowser.openUrl(target.dataset.url);
+    return ui.pf1Help.openUrl(target.dataset.url);
   }
 
   /**

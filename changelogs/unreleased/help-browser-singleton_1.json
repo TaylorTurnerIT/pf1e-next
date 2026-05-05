@@ -1,0 +1,5 @@
+{
+  "issue": "",
+  "type": "API",
+  "message": "⚠️ `pf1.applications.helpBrowser` is deprecated in favor of `ui.pf1Help`"
+}

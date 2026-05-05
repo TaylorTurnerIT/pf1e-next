@@ -29,7 +29,7 @@ export { EntrySelector } from "./entry-selector.mjs";
 export * from "./set-editor.mjs";
 export * from "./map-editor.mjs";
 export { ItemSelector } from "./item-selector.mjs";
-export { HelpBrowserPF } from "./help-browser.mjs";
+export * from "./help-browser.mjs";
 export { Widget_ItemPicker } from "./item-picker.mjs";
 export { GridPicker } from "./grid-picker.mjs";
 export { LevelUpForm } from "./level-up.mjs";
@@ -65,4 +65,3 @@ export { MacroWizard } from "./macro-wizard.mjs";
  * @type {Record<string, CompendiumBrowser>}
  */
 export const compendiums = {};
-export { helpBrowser } from "./help-browser.mjs";

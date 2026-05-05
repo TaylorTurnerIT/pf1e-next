@@ -1543,7 +1543,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   static _onHelpBrowser(event, target) {
     event.preventDefault();
 
-    pf1.applications.helpBrowser.openUrl(target.dataset.url);
+    ui.pf1Help.openUrl(target.dataset.url);
   }
 
   /**

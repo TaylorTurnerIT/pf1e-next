@@ -277,8 +277,3 @@ export class HelpBrowserPF extends Singleton(HandlebarsApplicationMixin(Applicat
     ];
   }
 }
-
-/**
- * The singleton instance of the {@link HelpBrowserPF} available at runtime.
- */
-export const helpBrowser = new HelpBrowserPF();

@@ -43,8 +43,6 @@ export class Troubleshooter extends Singleton(HandlebarsApplicationMixin(Applica
   // Migration state
   migrating = { world: false, modules: false };
 
-  /* -------------------------------------------- */
-
   /**
    * @override
    * @hidden
@@ -70,8 +68,6 @@ export class Troubleshooter extends Singleton(HandlebarsApplicationMixin(Applica
       },
     };
   }
-
-  /* -------------------------------------------- */
 
   /**
    * @param {Event} event - Triggering event
@@ -114,15 +110,12 @@ export class Troubleshooter extends Singleton(HandlebarsApplicationMixin(Applica
     button.classList.add("finished");
   }
 
-  /* -------------------------------------------- */
-
   /**
    * @param {Event} _event - Triggering event
    */
   static _openHelp(_event) {
-    pf1.applications.helpBrowser.openUrl("Home");
+    ui.pf1Help.openUrl("Home");
   }
-  /* -------------------------------------------- */
 
   /**
    * The event handler for changes to form input elements
@@ -144,8 +137,6 @@ export class Troubleshooter extends Singleton(HandlebarsApplicationMixin(Applica
         break;
     }
   }
-
-  /* -------------------------------------------- */
 
   #hooks = [];
 

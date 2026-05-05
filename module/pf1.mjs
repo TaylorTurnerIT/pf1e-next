@@ -117,6 +117,9 @@ Hooks.once("init", function pf1Init() {
   CONFIG.ui.combat = pf1.applications.sidebar.CombatTrackerPF;
   CONFIG.Item.collection = pf1.documents.collections.ItemsPF;
 
+  // Register system singleton apps
+  CONFIG.ui.pf1Help = pf1.applications.HelpBrowserPF;
+
   // Text Editor
   CONFIG.ux.TextEditor = pf1.ux.TextEditorPF1;
 
@@ -323,6 +326,18 @@ Hooks.once("init", function pf1Init() {
 });
 
 function markDeprecations() {
+  Object.defineProperties(pf1.applications, {
+    helpBrowser: {
+      get() {
+        foundry.utils.logCompatibilityWarning("pf1.applications.helpBrowser is deprecated in favor of ui.pf1Help", {
+          since: "PF1 vNEXT",
+          until: "PF1 vNEXT+1",
+        });
+        return ui.pf1Help;
+      },
+    },
+  });
+
   Object.defineProperties(pf1.documents, {
     actor: {
       get() {
@@ -989,7 +1004,7 @@ Hooks.on("renderSettings", (app, html) => {
 
   Object.assign(app.options.actions, {
     "pf1-changelog": () => pf1.applications.ChangeLog.open(),
-    "pf1-documentation": () => pf1.applications.helpBrowser.openUrl("Home"),
+    "pf1-documentation": () => ui.pf1Help.openUrl("Home"),
     "pf1-troubleshooter": () => pf1.applications.Troubleshooter.open(),
   });
 
