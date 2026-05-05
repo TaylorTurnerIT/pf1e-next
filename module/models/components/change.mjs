@@ -15,8 +15,6 @@ import { FormulaField } from "@datafields/formula-field.mjs";
  * @extends foundry.abstract.DataModel<ChangeData>
  */
 export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeModel)) {
-  category = this.category;
-
   /**
    * Metadata mimicking Foundry documents
    *
@@ -174,7 +172,6 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     this.operator ||= "add";
     this.flavor ||= this.document?.name.replaceAll(/\[|\]/g, "") || this.type;
 
-    this.category = this.target?.split(".").shift();
     this.builtIn ??= false;
     this.continuous ??= false;
 
@@ -346,6 +343,11 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    */
   get source() {
     throw new Error("Change#source does not exist");
+  }
+
+  /** @type {keyof typeof pf1.config.buffTargets} */
+  get category() {
+    return this.target.split(".")[0];
   }
 
   getSourceInfoTargets(actor) {

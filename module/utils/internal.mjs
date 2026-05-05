@@ -77,7 +77,7 @@ export function isValidChangeTarget(data, { actor, item } = {}) {
  * @param {object} context - Additional context
  * @param {ActorPF} [context.actor] - Actor for which to specifically get buff targets.
  * @param {pf1.documents.ItemPF} [context.item] - Item on which this change is on.
- * @returns {Record<string, BuffTargetItem>} The resulting array of buff targets.
+ * @returns {Record<keyof typeof pf1.config.buffTargets, BuffTargetItem>} The resulting array of buff targets.
  */
 export function getBuffTargets(type, { actor, item } = {}) {
   const filterFunction = (changeTarget) => {
@@ -174,13 +174,16 @@ export function getBuffTargets(type, { actor, item } = {}) {
 
     let subLabel;
     if (category === "school") subLabel = pf1.config.spellSchools[subKey];
-    else subLabel = books[subKey]?.label || subKey;
+    else if (category === "action") {
+      subLabel = pf1.registry.actions.concentration.get(subKey)?.name ?? subKey;
+    } else subLabel = books[subKey]?.label || subKey;
 
     const fullKey = category ? `${key}.${category}` : key;
     const mainLabel = game.i18n.localize(
       {
         "dc.school": "PF1.DC.Abbr",
-        concn: "PF1.Concentration.Label",
+        "concentration.book": "PF1.Concentration.Label",
+        "concentration.action": "PF1.Concentration.Label",
         "cl.book": "PF1.CasterLevel.Label",
         "cl.school": "PF1.CasterLevel.Abbr",
         asf: "PF1.ASF.Label",
@@ -191,13 +194,13 @@ export function getBuffTargets(type, { actor, item } = {}) {
       label: `${mainLabel} (${subLabel})`,
       category: "spell",
       valid: allowSpells,
-      untyped: key !== "concn",
+      untyped: key !== "concentration",
     };
   }
 
   // Concentration Actions Targets
   for (const [key, label] of Object.entries(pf1.registry.actions.concentration.getLabels())) {
-    buffTargets[`concn.action.${key}`] = {
+    buffTargets[`concentration.action.${key}`] = {
       label: `${game.i18n.localize("PF1.Concentration.Label")} — ${label}`,
       category: "spell",
       valid: allowSpells,

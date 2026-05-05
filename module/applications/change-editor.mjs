@@ -138,7 +138,7 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
       isAdd: change.operator === "add",
       isSet: change.operator === "set",
       isValid: !!target,
-      isCustom: ["skill", "cl", "sl", "concn", "asf"].includes(change.target?.split(".")?.[0]),
+      isCustom: ["skill", "cl", "sl", "concentration", "asf"].includes(change.target?.split(".")?.[0]),
       isValidOp: ["add", "set"].includes(change.operator),
       isSimple: change.isSimple,
       isDeferred: change.isDeferred,
@@ -202,8 +202,8 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
       category.items.sort((a, b) => collator.compare(a.label, b.label));
     }
 
-    let part1 = this.change?.target?.split(".")[0];
-    if (part1 === "concn") part1 = "concentration"; // HACK: Fixes spellbook concentration pointing wrong
+    const part1 = this.change?.target?.split(".")[0];
+
     const category = pf1.config.buffTargets[part1]?.category ?? part1;
 
     // Show widget

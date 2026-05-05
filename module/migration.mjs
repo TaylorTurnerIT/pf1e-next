@@ -1279,6 +1279,7 @@ export async function migrateItemData(itemData, actor = null, { item, _depth = 0
   _migrateItemLimitedUses(itemData, systemUpdate);
   _migrateItemMaterials(itemData, systemUpdate);
   _migrateItemDefaultAmmo(itemData, systemUpdate);
+  _migrateItemChangeTargets(itemData, systemUpdate);
 
   if (itemData.type === "loot" && itemData.system?.subType === "ammo") {
     _migrateLootToAmmo(itemData, updateData, systemUpdate);
@@ -1781,6 +1782,24 @@ function _migrateItemDefaultAmmo(itemData, updateData) {
     foundry.utils.setProperty(updateData, "system.ammo.default", ammoId);
   }
   foundry.utils.setProperty(updateData, "flags.pf1.-=defaultAmmo", null);
+}
+
+/**
+ * @param {object} itemData
+ * @param {object} updateData
+ * @since PF1 vNEXT
+ */
+function _migrateItemChangeTargets(itemData, updateData) {
+  if (!itemData.system.changes) return;
+
+  for (const [key, change] of Object.entries(itemData.system.changes)) {
+    // concn.bookId -> concentration.book.bookId
+    if (change.target?.startsWith("concn.")) {
+      const target = change.target.split(".");
+      const newTarget = ["concentration", "book", target.at(-1)].join(".");
+      foundry.utils.setProperty(updateData, `changes.${key}.target`, newTarget);
+    }
+  }
 }
 
 function _migrateSavingThrowTypes(ent, updateData) {

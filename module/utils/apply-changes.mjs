@@ -672,24 +672,32 @@ export function getChangeFlat(actor, target, modifierType, value) {
         if (bookId) result.push(`system.spells.${bookId}.cl.total`);
       }
       break;
-    case "concn": {
-      if (parts[0] === "action") {
-        // Concentration action for all spells
-        const actionId = parts[1];
-        if (actionId) result.push(`system.spells.concentration.${actionId}`);
-        break;
+    case "concentration":
+      switch (parts[0]) {
+        case "action": {
+          // Concentration action for all spells
+          const actionId = parts[1];
+          if (actionId) result.push(`system.spells.concentration.${actionId}`);
+          break;
+        }
+        case "book": {
+          // Per book concentration target
+          // Format: concentration.book.ID
+          const bookId = parts[1];
+          if (bookId && bookId in actor.system.spells) result.push(`system.spells.${bookId}.concentration.total`);
+          break;
+        }
       }
-      // Per book concentration target
-      // Format: concn.ID
-      const bookId = parts[0];
-      if (bookId) result.push(`system.spells.${bookId}.concentration.total`);
       break;
-    }
     case "asf": {
       // Per book arcane spell failure target
       // Format: asf.ID
       const bookId = parts[0];
-      if (bookId) result.push(`system.spells.${bookId}.asf.total`);
+      if (bookId && "spells" in actor.system) {
+        if (bookId in actor.system.spells) {
+          result.push(`system.spells.${bookId}.asf.total`);
+        }
+      }
       break;
     }
     case "skill": {

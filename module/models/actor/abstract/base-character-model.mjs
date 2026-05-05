@@ -3162,7 +3162,7 @@ export class BaseCharacterModel extends BaseActorModel {
 
     // Add caster level and concentration to targets
     for (const bookId of Object.keys(this._source.spells ?? {})) {
-      spellTargets.push(`cl.book.${bookId}`, `concn.${bookId}`);
+      spellTargets.push(`cl.book.${bookId}`, `concentration.book.${bookId}`);
     }
 
     return spellTargets;

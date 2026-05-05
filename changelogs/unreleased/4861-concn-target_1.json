@@ -1,0 +1,5 @@
+{
+  "issue": "4861",
+  "type": "API",
+  "message": "⚠️ `concn.*` change target was renamed to `concentration.book.*`"
+}

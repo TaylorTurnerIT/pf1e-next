@@ -3437,16 +3437,15 @@ export const buffTargets = /** @type {const} */ ({
     filters: { ...baseActorFilters() },
     untyped: true,
   },
+  cl: { label: "PF1.CasterLevel.Label", category: "spell", sort: 220_000, untyped: true },
   concentration: {
     label: "PF1.Concentration.Label",
     category: "spell",
-    sort: 220_000,
+    sort: 230_000,
     deferred: true,
     filters: { ...baseActorFilters() },
     types: { ...baseTypeFilters() },
   },
-  cl: { label: "PF1.CasterLevel.Label", category: "spell", sort: 230_000, untyped: true },
-  concn: { deferred: true, sort: 235_000, internal: true }, // TODO: Refactor the target
   dc: { label: "PF1.SpellDC", category: "spell", sort: 240_000, untyped: true },
   asf: { label: "PF1.ArcaneSpellFailure", category: "spell", sort: 250_000, untyped: true },
   // Senses

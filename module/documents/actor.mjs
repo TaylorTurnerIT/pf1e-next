@@ -2847,7 +2847,7 @@ export class ActorPF extends foundry.documents.Actor {
           case "concentration": {
             const bookId = parts.shift();
             const targets = ["concentration"];
-            if (bookId) targets.push(`concn.${bookId}`);
+            if (bookId) targets.push(`concentration.book.${bookId}`);
 
             for (const noteSource of result) {
               noteSource.notes = noteSource.notes.filter((n) => targets.includes(n.target)).map((n) => n.text);
@@ -3546,7 +3546,7 @@ export class ActorPF extends foundry.documents.Actor {
         // Action Context Notes
         properties.push({
           id: "action",
-          value: await this.getContextNotesParsed(`concn.action.${formData.action}`, {
+          value: await this.getContextNotesParsed(`concentration.action.${formData.action}`, {
             rollData,
           }),
         });
@@ -4171,7 +4171,7 @@ export class ActorPF extends foundry.documents.Actor {
     const spellTargets = [];
     // Add caster level and concentration to targets
     for (const [bookId, bookData] of Object.entries(this._source.system.spells ?? {})) {
-      spellTargets.push(`cl.book.${bookId}`, `concn.${bookId}`, `asf.${bookId}`);
+      spellTargets.push(`cl.book.${bookId}`, `concentration.book.${bookId}`, `asf.${bookId}`);
     }
     return spellTargets;
   }

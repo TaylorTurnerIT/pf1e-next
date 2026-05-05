@@ -599,10 +599,10 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
     }
 
     // CONCENTRATION
-    const concnTarget = `concn.${this.id}`;
+    const concentrationTarget = `concentration.book.${this.id}`;
     changes.push(
       new pf1.models.components.Change({
-        target: concnTarget,
+        target: concentrationTarget,
         formula: `@spells.${this.id}.cl.total`,
         flavor: game.i18n.localize("PF1.CasterLevel.Label"),
         builtIn: true,
@@ -612,7 +612,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
     if (this.ability) {
       changes.push(
         new pf1.models.components.Change({
-          target: concnTarget,
+          target: concentrationTarget,
           formula: `@abilities.${this.ability}.mod`,
           flavor: game.i18n.localize("PF1.SpellCasting.Ability"),
           builtIn: true,
@@ -622,7 +622,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
 
     if (this.concentrationFormula) {
       const ch = new pf1.models.components.Change({
-        target: concnTarget,
+        target: concentrationTarget,
         formula: this.concentrationFormula,
         flavor: game.i18n.localize("PF1.ByBonus"),
         builtIn: true,
