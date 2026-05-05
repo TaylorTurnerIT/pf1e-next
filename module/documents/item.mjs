@@ -1246,15 +1246,16 @@ export class ItemPF extends foundry.documents.Item {
     const rollData = action?.getRollData() ?? this.getRollData();
 
     // HBS context for content
-    const templateData = await this.getChatData({
-      chatcard: true,
-      rollData,
-      extended: true,
-      interactive: true,
-      footer: false,
-      header: false,
-      body: false,
-    });
+    const templateData =
+      (await this.system.getChatData?.({
+        chatcard: true,
+        rollData,
+        extended: true,
+        interactive: true,
+        footer: false,
+        header: false,
+        body: false,
+      })) ?? {};
 
     templateData.item = this;
     templateData.actor = this.actor;

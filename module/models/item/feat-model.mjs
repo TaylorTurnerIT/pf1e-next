@@ -303,7 +303,7 @@ export class FeatModel extends ActionItemModel {
   async _getDescriptionData(options = {}) {
     const defaultAction = this.defaultAction;
 
-    options.rollData ??= defaultAction?.getRollData() ?? this.getRollData();
+    options.rollData ??= defaultAction?.getRollData() ?? this.parent.getRollData();
     const context = await super._getDescriptionData(options);
     context.labels = this.getLabels(options);
 

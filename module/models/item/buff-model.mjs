@@ -374,7 +374,7 @@ export class BuffModel extends ActionItemModel {
       } else if (unit && duration.value) {
         try {
           // TODO: Durations can be variable, variable durations need to be supported.
-          rollData ??= this.getRollData();
+          rollData ??= this.parent.getRollData();
           const roll = RollPF.safeRollSync(
             duration.value,
             rollData,

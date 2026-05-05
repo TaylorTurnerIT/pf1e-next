@@ -1351,8 +1351,8 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
   async _getDescriptionData(options = {}) {
     const context = { system: this };
 
-    const action = this.parent.actions.get(options.actionId) ?? this.defaultAction;
-    options.rollData ??= action?.getRollData() ?? this.getRollData();
+    const action = this.parent.actions.get(options.actionId) ?? this.parent.defaultAction;
+    options.rollData ??= action?.getRollData() ?? this.parent.getRollData();
 
     context.rollData = options.rollData;
     context.labels = this.parent.getLabels(options);
@@ -1471,7 +1471,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
   } = {}) {
     const action = actionId ? this.parent.actions.get(actionId) : this.defaultAction;
 
-    rollData ??= action ? action.getRollData() : this.getRollData();
+    rollData ??= action ? action.getRollData() : this.parent.getRollData();
     const actionData = rollData.action ?? action ?? {};
 
     const labels = this.parent.getLabels({ actionId, rollData });
