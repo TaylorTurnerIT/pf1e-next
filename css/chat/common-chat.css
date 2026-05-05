@@ -54,6 +54,10 @@
       margin: 0.5rem 0;
     }
 
+    --font-h3-size: var(--font-size-18);
+    --font-h4-size: var(--font-size-16);
+    --font-h5-size: var(--font-size-15);
+
     .item-name,
     .action-name {
       font: var(--modesto);
