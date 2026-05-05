@@ -40,6 +40,7 @@ export class ActionItemModel extends BaseItemModel {
 
   static migrateData(source) {
     // Added with PF1 vNEXT
+    // attackNotes & effectNotes to singular notes record
     if ((source.notes === undefined && source.attackNotes?.length) || source.effectNotes?.length) {
       source.notes = {};
 
@@ -52,6 +53,7 @@ export class ActionItemModel extends BaseItemModel {
     }
 
     // Added with PF1 vNEXT
+    // Action array to record
     if (Array.isArray(source.actions)) {
       const actions = {};
       let sort = 0;

@@ -135,8 +135,6 @@ export class HealthConfigModel extends foundry.abstract.DataModel {
    * @hidden
    */
   static migrateData(source) {
-    if (!source) return;
-
     if (source.continuity) {
       source.continuous ??= source.continuity === "continuous";
       delete source.continuity;

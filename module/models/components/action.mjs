@@ -123,7 +123,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
         {
           value: new fields.StringField({ ...optional, ...blankToNull }),
           units: new fields.StringField({ ...blankToNull }),
-          maxIncrements: new fields.NumberField({ ...optional, integer: true, nullable: false }),
+          maxIncrements: new fields.NumberField({ ...optional, integer: true, min: 1, nullable: false }),
           minValue: new fields.StringField({ ...optional, ...blankToNull }),
           minUnits: new fields.StringField({ ...optional, ...blankToNull }),
         },
@@ -310,8 +310,6 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    * @hidden
    */
   static migrateData(source) {
-    if (typeof source !== "object") return;
-
     if (source.ammoType) {
       source.ammo ??= {};
       source.ammo.type ??= source.ammoType;
@@ -349,9 +347,6 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       source.activation.unchained = source.unchainedAction.activation;
     }
 
-    // Inconsistent held option (PF1 v11)
-    if (source.held === "normal") source.held = "1h";
-
     // Migrate invalid string activation cost to 1.
     if (typeof source.activation.cost === "string") source.activation.cost = 1;
     if (typeof source.activation.unchained?.cost === "string") source.activation.unchained.cost = 1;
@@ -381,11 +376,6 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     // Added with v10
     source.area ||= source.spellArea;
 
-    // Migrate unlimited to empty selection, as the two are identical in meaning
-    if (source.uses?.self?.per === "unlimited") {
-      delete source.uses.self.per;
-    }
-
     const mt = source.measureTemplate;
     if (mt) {
       mt.color ||= mt.customColor;
@@ -395,10 +385,6 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     // Action duration
     // @since v10
     if (source.duration) {
-      if (source.duration.value === "null") {
-        source.duration.value = "";
-      }
-
       if (source.duration.units === "" && source.duration.value?.length) {
         source.duration.units = "spec";
       }
@@ -410,7 +396,6 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     }
 
     // @since v11
-    if (source.range?.maxIncrements === null || source.range?.maxIncrements < 1) source.range.maxIncrements = 1;
     if (source.spellEffect && !source.effect) source.effect = source.spellEffect;
     if (source.naturalAttack?.primaryAttack !== undefined && source.naturalAttack?.primary === undefined) {
       source.naturalAttack.primary = source.naturalAttack?.primaryAttack;

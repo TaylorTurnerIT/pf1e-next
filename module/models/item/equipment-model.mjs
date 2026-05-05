@@ -148,24 +148,7 @@ export class EquipmentModel extends PhysicalItemModel {
         }
       }
 
-      // Convert string armor max dex to number.
-      // @since v10
-      let maxDex = source.armor.dex;
-      if (maxDex === null || maxDex === undefined || typeof maxDex === "number") {
-        // Do nothing
-      } else if (typeof maxDex === "string") {
-        // Convert string to number
-        maxDex = parseInt(maxDex);
-        if (Number.isInteger(maxDex)) {
-          source.armor.dex = maxDex;
-        }
-        // Assume corrupt value otherwise
-        else {
-          delete source.armor.dex;
-        }
-      }
-
-      // Fix negative ACP
+      // Fix negative ACP. Was never supported but was allowed.
       // @since v11.4
       if (source.armor.acp < 0) {
         source.armor.acp = Math.floor(Math.abs(source.armor.acp));

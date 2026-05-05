@@ -1280,7 +1280,10 @@ export async function migrateItemData(itemData, actor = null, { item, _depth = 0
   _migrateItemLimitedUses(itemData, systemUpdate);
   _migrateItemMaterials(itemData, systemUpdate);
   _migrateItemDefaultAmmo(itemData, systemUpdate);
-  _migrateItemChangeTargets(itemData, systemUpdate);
+  _migrateItemChanges(itemData, systemUpdate);
+  _migrateItemProficiencies(itemData, systemUpdate);
+  _migrateItemLinkUUIDs(itemData, systemUpdate);
+  _migrateItemContextNoteTargets(itemData, systemUpdate);
 
   if (itemData.type === "loot" && itemData.system?.subType === "ammo") {
     _migrateLootToAmmo(itemData, updateData, systemUpdate);
@@ -1537,6 +1540,22 @@ export function migrateActionData(actionData, options) {
   _migrateActionExtraAttacks(actionData, itemData, options);
   _migrateActionDuration(actionData, itemData, options);
   _migrateActionMaterials(actionData, itemData, options);
+  _migrateActionConditionals(actionData, itemData, options);
+
+  // Misc migrations
+
+  // Inconsistent held option (PF1 v11)
+  if (actionData.held === "normal") actionData.held = "1h";
+
+  // Migrate unlimited to empty selection, as the two are identical in meaning
+  if (actionData.uses?.self?.per === "unlimited") {
+    actionData.uses.self.per = "";
+  }
+
+  // @since v10
+  if (actionData.duration.value === "null") {
+    actionData.duration.value = "";
+  }
 
   // Migrated update data
   return actionData;
@@ -1786,19 +1805,111 @@ function _migrateItemDefaultAmmo(itemData, updateData) {
 }
 
 /**
+ * Migrate sim/mar to simple/martial
+ *
+ * @param {object & { system: { weaponProf: Array<WeaponProficiency>} }} itemData
+ * @param {*} updateData
+ * @since PF1 v10
+ */
+function _migrateItemProficiencies(itemData, updateData) {
+  const wprof = itemData.system.weaponProf;
+
+  if (wprof?.length) {
+    const wprofmap = {
+      sim: "simple",
+      mar: "martial",
+    };
+
+    const oldKeys = new Set(Object.keys(wprofmap));
+    if (wprof.some((p) => oldKeys.has(p))) {
+      foundry.utils.setProperty(
+        updateData,
+        "system.weaponProf",
+        wprof.map((p) => wprofmap[p] || p)
+      );
+    }
+  }
+}
+
+/**
+ * Migrate old UUIDs according to moved records.
+ *
+ * @param {object & { system: { links: Record<string, Array<pf1.models.components.LinkData>> } } } itemData
+ * @param {object} updateData
+ */
+function _migrateItemLinkUUIDs(itemData, updateData) {
+  for (const [category, links] of Object.entries(itemData.system.links)) {
+    let modified = false;
+    const newLinks = foundry.utils.deepClone(links);
+    for (const link of newLinks) {
+      if (link.uuid in pf1.migrations.moved) {
+        link.uuid = pf1.migrations.moved[link.uuid];
+        modified = true;
+      }
+    }
+
+    if (modified) {
+      foundry.utils.setProperty(updateData, `system.links.${category}`, newLinks);
+    }
+  }
+}
+
+/**
+ * Migrate skill targets with .subSkills. to ones without
+ *
+ * @param {object & { system: { contextNotes: Record<string, pf1.models.components.ContextNoteData> } } } itemData
+ * @param {object} updateData
+ * @since PF1 v10
+ */
+function _migrateItemContextNoteTargets(itemData, updateData) {
+  if (!itemData.system?.contextNotes) return;
+
+  for (const [key, note] of Object.entries(itemData.system.contextNotes)) {
+    if (!note.target) continue;
+
+    if (/^skill\..+\.subSkills\..+$/.test(note.target)) {
+      const newTarget = note.target.replace(".subSkills.", ".");
+      foundry.utils.setProperty(updateData, `system.contextNotes.${key}.target`, newTarget);
+    }
+  }
+}
+
+/**
  * @param {object} itemData
  * @param {object} updateData
  * @since PF1 vNEXT
  */
-function _migrateItemChangeTargets(itemData, updateData) {
+function _migrateItemChanges(itemData, updateData) {
   if (!itemData.system.changes) return;
 
+  const operatorMap = { "+": "add", "=": "set", script: "add" };
+
   for (const [key, change] of Object.entries(itemData.system.changes)) {
+    if (change.operator in operatorMap) {
+      foundry.utils.setProperty(updateData, `changes.${key}.operator`, operatorMap[change.operator]);
+    }
+
     // concn.bookId -> concentration.book.bookId
     if (change.target?.startsWith("concn.")) {
       const target = change.target.split(".");
       const newTarget = ["concentration", "book", target.at(-1)].join(".");
       foundry.utils.setProperty(updateData, `changes.${key}.target`, newTarget);
+    }
+    // Replace targets with .subSkills. for ones without
+    // @since PF1 v10
+    else if (change.target?.includes(".subSkills.")) {
+      const newTarget = change.target.replace(".subSkills.", ".");
+      foundry.utils.setProperty(updateData, `changes.${key}.target`, newTarget);
+    }
+
+    // Remove use of penalty modifier type
+    // @since PF1 v10
+    if (change.type === "penalty") {
+      // Convert the special ability score case to specific target
+      if (change.target?.length) {
+        change.target = `${change.target}Pen`;
+      }
+      change.type = "untyped";
     }
   }
 }
@@ -1990,6 +2101,52 @@ function _migrateActionMaterials(action, itemData, options) {
   if (newMat) {
     action.material.normal ??= {};
     action.material.normal.value = newMat;
+  }
+}
+
+/**
+ *
+ * @param {pf1.models.components.ActionData} action
+ * @param {object} itemData
+ * @param {object} options
+ */
+function _migrateActionConditionals(action, itemData, options) {
+  if (!Array.isArray(action.conditionals)) return;
+
+  for (const cond of action.conditionals) {
+    if (!Array.isArray(cond.modifiers)) continue;
+
+    for (const mod of cond.modifiers) {
+      _migrateConditionalModifier(mod);
+    }
+  }
+}
+
+function _migrateConditionalModifier(mod) {
+  if (mod.subtTarget?.length) {
+    // Convert subtarget
+    const reResult = /^attack\.(?<iter>\d+)/.exec(mod.subTarget);
+    if (reResult) mod.subTarget = `attack_${reResult.groups.iter}`;
+  }
+
+  if (mod.target) {
+    // Move effect.dc and effect.cl to dc and cl
+    if (mod.target === "effect") {
+      if (["dc", "cl"].includes(mod.subTarget)) {
+        mod.target = mod.subTarget;
+        delete mod.subTarget;
+      }
+    }
+
+    // Remove redundant subtarget
+    if (["cl", "dc"].includes(mod.target)) delete mod.subTarget;
+    // Move misc.charges to charges
+    if (mod.target === "misc") {
+      if (mod.subTarget === "charges") {
+        mod.target = mod.subTarget;
+        delete mod.subTarget;
+      }
+    }
   }
 }
 

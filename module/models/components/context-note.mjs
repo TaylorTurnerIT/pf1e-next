@@ -20,6 +20,7 @@ export class ContextNote extends foundry.abstract.DataModel {
   /**
    * @override
    * @hidden
+   * @param {ContextNoteData} source
    */
   static migrateData(source) {
     // Tuple to object
@@ -36,14 +37,6 @@ export class ContextNote extends foundry.abstract.DataModel {
       // Otherwise transfer subtarget to target
       else {
         source.target = source.subTarget;
-      }
-    }
-
-    if (source.target) {
-      // Replace targets with .subSkills. for ones without
-      // @since PF1 v10
-      if (/^skill\..+\.subSkills\..+$/.test(source.target)) {
-        source.target = source.target.replace(".subSkills.", ".");
       }
     }
 

@@ -27,6 +27,6 @@ declare module "./conditional.mjs" {
     _id: string;
     name: string;
     default: boolean;
-    modifiers: Array<ConditionalModifierData>;
+    modifiers: Array<pf1.models.components.ConditionalModifierData>;
   }>;
 }

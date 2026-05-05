@@ -161,7 +161,7 @@ export class ContainerModel extends PhysicalItemModel {
    * @hidden
    * @param {object} source
    */
-  static migrateParentData(source) {
+  static _migrateParentData(source) {
     if (!source.type || !source._id || !source.system) return;
 
     if (source.system.inventoryItems?.length) {

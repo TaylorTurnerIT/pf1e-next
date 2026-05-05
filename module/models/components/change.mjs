@@ -53,6 +53,7 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    * @hidden
    */
   static migrateData(source) {
+    // Tuple to object
     if (Array.isArray(source)) {
       source = {
         formula: source[0],
@@ -67,40 +68,10 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       source.target = source.subTarget;
       delete source.subTarget;
     }
+
     if (source.modifier) {
       source.type = source.modifier;
       delete source.modifier;
-    }
-
-    // Script operator is no longer supported
-    // And migrate legacy operators
-    switch (source.operator) {
-      case "script":
-        source.operator = "add";
-        break;
-      case "+":
-        source.operator = "add";
-        break;
-      case "=":
-        source.operator = "set";
-        break;
-      // No default
-    }
-
-    // Replace targets with .subSkills. for ones without
-    // @since PF1 v10
-    if (source.target?.includes(".subSkills.")) {
-      source.target = source.target.replace(".subSkills.", ".");
-    }
-
-    // Remove use of penalty bonus type
-    // @since PF1 v10
-    if (source.type === "penalty") {
-      // Convert the special ability score case to specific target
-      if (source.target in pf1.config.abilities) {
-        source.target = `${source.target}Pen`;
-      }
-      source.type = "untyped";
     }
 
     return super.migrateData(source);

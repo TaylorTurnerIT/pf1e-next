@@ -224,7 +224,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
    * @abstract
    * @param {object} _source - Document source data
    */
-  static migrateParentData(_source) {}
+  static _migrateParentData(_source) {}
 
   /**
    * Adjust temporary item before creation
@@ -256,6 +256,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
   /**
    * @override
    * @hidden
+   * @returns {object}
    */
   static migrateData(source) {
     // Subtype
@@ -295,10 +296,8 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
 
     // Flatten tuple tags
     // @since PF1 v9
-    if (source.tags?.length) {
-      if (typeof source.tags[0] !== "string") {
-        source.tags = source.tags.flat();
-      }
+    if (source.tags?.length && typeof source.tags[0] !== "string") {
+      source.tags = source.tags.flat();
     }
 
     // @since PF1 v11
@@ -309,20 +308,6 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
       if (!trait) continue;
       const update = pf1.migrations._migrateAnyTrait(trait);
       if (update) source[key] = update;
-    }
-
-    // Added with PF1 v10
-    // Migrate sim/mar to simple/martial
-    if (source.weaponProf?.length) {
-      const wprofmap = {
-        sim: "simple",
-        mar: "martial",
-      };
-
-      const oldKeys = new Set(Object.keys(wprofmap));
-      if (source.weaponProf.some((p) => oldKeys.has(p))) {
-        source.weaponProf = source.weaponProf.map((p) => wprofmap[p] || p);
-      }
     }
 
     // Class skills Record<string,boolean> to Set<string>

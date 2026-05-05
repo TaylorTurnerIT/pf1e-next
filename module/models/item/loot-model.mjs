@@ -32,7 +32,7 @@ export class LootModel extends PhysicalItemModel {
     return schema;
   }
 
-  static migrateParentData(source) {
+  static _migrateParentData(source) {
     if (!source.type || !source._id || !source.system) return;
 
     if (source.system.subType === "ammo") {

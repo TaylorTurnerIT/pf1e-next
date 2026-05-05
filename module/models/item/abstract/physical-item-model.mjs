@@ -276,6 +276,7 @@ export class PhysicalItemModel extends ActionItemModel {
   static migrateData(source) {
     source = super.migrateData(source);
 
+    // absolute hp to offset
     // Since 2024-10-30
     if (source.hp) {
       if (source.hp.max > 0) {
@@ -319,12 +320,6 @@ export class PhysicalItemModel extends ActionItemModel {
           .filter(([_, chosen]) => chosen)
           .map(([key]) => key);
       }
-    }
-
-    if (source.hp) {
-      // Fix invalid data type
-      if (typeof source.hp.max === "string") source.hp.max = parseInt(source.hp.max);
-      if (typeof source.hp.value === "string") source.hp.value = parseInt(source.hp.value);
     }
 
     return source;

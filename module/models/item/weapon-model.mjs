@@ -85,6 +85,7 @@ export class WeaponModel extends PhysicalItemModel {
       }
     }
 
+    // Convert ancient weaponType to modern data
     if (source.weaponType) {
       const type = source.weaponType;
       switch (type) {
@@ -104,6 +105,7 @@ export class WeaponModel extends PhysicalItemModel {
           break;
       }
 
+      // Convert light and two-handed properties into weapon subtypes
       if (source.properties) {
         // Change light property
         if (source.properties.lgt) {

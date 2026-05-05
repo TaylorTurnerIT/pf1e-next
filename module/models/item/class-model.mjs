@@ -137,8 +137,6 @@ export class ClassModel extends BaseItemModel {
       source.level ??= source.levels;
     }
 
-    if (source.level < 0) source.level = 0;
-
     // @since Aug 2022 (0.81.3)
     if (typeof source.bab === "number") {
       source.bab = "low";
@@ -162,7 +160,7 @@ export class ClassModel extends BaseItemModel {
     return super.migrateData(source);
   }
 
-  static migrateParentData(source) {
+  static _migrateParentData(source) {
     if (!source.type || !source._id || !source.system) return;
 
     /**

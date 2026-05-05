@@ -265,6 +265,7 @@ export class SpellModel extends ActionItemModel {
    */
   static migrateData(source) {
     // Since 2023-01-05
+    // Remove autoDeductCharges to plain charge cost
     if (source.uses) {
       const toggle = source.uses.autoDeductCharges;
       if (toggle !== undefined) {

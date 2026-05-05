@@ -75,14 +75,6 @@ export class ConditionalModifier extends ReplaceableSourceMixin(CompactingMixin(
    * @hidden
    */
   static migrateData(source) {
-    if (!source) return;
-
-    // Convert subtarget
-    const reResult = source.subTarget?.match(/^attack\.([0-9]+)/);
-    if (reResult) {
-      source.subTarget = `attack_${reResult[1]}`;
-    }
-
     if (source.damageType && !Array.isArray(source.damageType)) {
       const custom =
         source.damageType.custom
@@ -91,23 +83,6 @@ export class ConditionalModifier extends ReplaceableSourceMixin(CompactingMixin(
           .filter((t) => !!t) ?? [];
       const standard = source.damageType.values ?? [];
       source.damageType = [...standard, ...custom];
-    }
-
-    // Move effect.dc and effect.cl to dc and cl
-    if (source.target === "effect") {
-      if (["dc", "cl"].includes(source.subTarget)) {
-        source.target = source.subTarget;
-        source.subTarget = undefined;
-      }
-    }
-    // Remove redundant subtarget
-    if (["cl", "dc"].includes(source.target)) source.subTarget = undefined;
-    // Move misc.charges to charges
-    if (source.target === "misc") {
-      if (source.subTarget === "charges") {
-        source.target = source.subTarget;
-        source.subTarget = undefined;
-      }
     }
 
     if (source.target === "damage") {

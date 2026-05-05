@@ -152,7 +152,9 @@ export class ItemPF extends foundry.documents.Item {
    */
   static migrateData(source) {
     const model = CONFIG.Item.dataModels[source.type];
-    model?.migrateParentData?.(source);
+
+    model?._migrateParentData?.(source);
+
     return super.migrateData(source);
   }
 

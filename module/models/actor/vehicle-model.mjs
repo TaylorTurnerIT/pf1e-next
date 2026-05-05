@@ -176,30 +176,30 @@ export class VehicleModel extends BaseActorModel {
    * @hidden
    */
   static migrateData(source) {
-    if (!source.details) return;
+    if (source.details) {
+      // Migrate Hardness
+      if (typeof source.details.hardness === "number") {
+        source.attributes.hardness ??= {
+          base: source.details.hardness,
+          bonus: 0,
+        };
 
-    // Migrate Hardness
-    if (typeof source.details.hardness === "number") {
-      source.attributes.hardness ??= {
-        base: source.details.hardness,
-        bonus: 0,
-      };
+        delete source.details.hardness;
+      }
 
-      delete source.details.hardness;
-    }
+      // Migrate Crew
+      if (Number.isInteger(source.details.crew)) {
+        source.details.crew = {
+          value: source.details.crew,
+          max: source.details.crew,
+          passengers: 0,
+        };
+      }
 
-    // Migrate Crew
-    if (Number.isInteger(source.details.crew)) {
-      source.details.crew = {
-        value: source.details.crew,
-        max: source.details.crew,
-        passengers: 0,
-      };
-    }
-
-    // Migrate Notes
-    if (typeof source.details?.notes?.value === "string") {
-      source.details.notes = source.details.notes.value;
+      // Migrate Notes
+      if (typeof source.details?.notes?.value === "string") {
+        source.details.notes = source.details.notes.value;
+      }
     }
 
     return super.migrateData(source);

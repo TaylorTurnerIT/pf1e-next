@@ -42,8 +42,6 @@ export class ActionMessageModel extends ItemMessageModel {
    * @hidden
    */
   static migrateData(source) {
-    if (!source) return;
-
     // Old flag metadata
     if (typeof source.action === "string") {
       source.action = { id: source.action };

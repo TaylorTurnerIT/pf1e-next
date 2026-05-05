@@ -21,9 +21,9 @@ declare module "./link-model.mjs" {
   /**
    * Raw Link data
    */
-  type LinkData = {
+  type LinkData = Prettify<{
     name?: string;
     uuid: UUID;
     level?: number;
-  };
+  }>;
 }

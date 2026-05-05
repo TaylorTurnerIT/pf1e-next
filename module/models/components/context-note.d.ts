@@ -13,12 +13,12 @@ declare module "./context-note.mjs" {
 
   type ContextNoteData = Partial<{
     /**
-     * Note text
+     * Text
      */
     text: string;
     /**
-     * Note source.
+     * Context
      */
-    source: string;
+    target: string;
   }>;
 }

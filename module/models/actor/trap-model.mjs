@@ -95,66 +95,63 @@ export class TrapModel extends BaseActorModel {
       source.cr.offset = pf1.utils.CR.getStep(source.cr.base || 0);
     }
 
-    if (!source.details) return;
-
-    // Migrate CR
-    if (source.details.cr) {
-      source.cr ??= {};
-      source.cr.offset ??= pf1.utils.CR.getStep(source.details.cr.base);
-    }
-
-    // Migrate flat fields
-    for (const key of ["disarm", "effect", "perception"]) {
-      if (source.details[key]) {
-        source[key] ??= source.details[key];
+    if (source.details) {
+      // Migrate CR
+      if (source.details.cr) {
+        source.cr ??= {};
+        source.cr.offset ??= pf1.utils.CR.getStep(source.details.cr.base);
       }
-    }
 
-    // Make sure the type is lowercase (actor breaks if type was "Magic" instead of "magic", for example)
-    if (source.details.type) {
-      const old = source.details.type;
-      for (const [key, value] of Object.entries(pf1.config.traps.types)) {
-        if (value === old) {
-          source.type ??= key;
-          break;
+      // Migrate flat fields
+      for (const key of ["disarm", "effect", "perception"]) {
+        if (source.details[key]) {
+          source[key] ??= source.details[key];
         }
       }
-      source.type ??= old;
-    }
 
-    // Migrate Duration
-    if (source.details.duration) {
-      source.duration ??= {
-        value: source.details.duration,
-        units: "",
-      };
-    }
+      // Make sure the type is lowercase (actor breaks if type was "Magic" instead of "magic", for example)
+      if (source.details.type) {
+        const old = source.details.type;
+        for (const [key, value] of Object.entries(pf1.config.traps.types)) {
+          if (value === old) {
+            source.type ??= key;
+            break;
+          }
+        }
+        source.type ??= old;
+      }
 
-    // Migrate Reset
-    if (source.details.reset) {
-      source.reset ??= {
-        type: "automatic",
-        value: source.details.reset,
-        units: "",
-      };
-    }
+      // Migrate Duration
+      if (source.details.duration) {
+        source.duration ??= {
+          value: source.details.duration,
+          units: "",
+        };
+      }
 
-    // Migrate Trigger
-    if (source.details.trigger) {
-      source.duration ??= {
-        type: "location",
-        value: source.details.trigger,
-        units: "",
-      };
-    }
+      // Migrate Reset
+      if (source.details.reset) {
+        source.reset ??= {
+          type: "automatic",
+          value: source.details.reset,
+          units: "",
+        };
+      }
 
-    // Migrate Notes
-    if (typeof source.details?.notes?.value === "string") {
-      source.notes = source.details.notes.value;
-    }
+      // Migrate Trigger
+      if (source.details.trigger) {
+        source.duration ??= {
+          type: "location",
+          value: source.details.trigger,
+          units: "",
+        };
+      }
 
-    // Clean up the Details
-    delete source.details;
+      // Migrate Notes
+      if (typeof source.details?.notes?.value === "string") {
+        source.notes = source.details.notes.value;
+      }
+    }
 
     return super.migrateData(source);
   }

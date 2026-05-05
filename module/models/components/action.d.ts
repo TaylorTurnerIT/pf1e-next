@@ -373,7 +373,7 @@ declare module "./action.mjs" {
       cost: number;
       misfire: number | null;
     };
-    conditionals: Array<ConditionalData>;
+    conditionals: Array<pf1.models.components.ConditionalData>;
     enh: {
       value: number | null;
     };
