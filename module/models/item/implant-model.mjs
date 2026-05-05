@@ -226,15 +226,22 @@ export class ImplantModel extends PhysicalItemModel {
       : "";
 
     let bodyContent = "";
-    if (body) bodyContent = this.description.value;
+    if (body) {
+      bodyContent = this.description.value;
 
-    let separator = "";
-    if (header && body) {
-      separator = `<h3 class="description-header">${game.i18n.localize("PF1.Description")}</h3>`;
-      bodyContent = `<div class="description-body">${bodyContent}</div>`;
+      const elem = document.createElement("section");
+      elem.classList.add("description-content");
+      elem.innerHTML = bodyContent;
+
+      if (header) {
+        const separator = `<h3 class="description-header">${game.i18n.localize("PF1.Description")}</h3>`;
+        elem.insertAdjacentHTML("afterbegin", separator);
+      }
+
+      bodyContent = elem.outerHTML;
     }
 
-    return headerContent + separator + bodyContent;
+    return headerContent + bodyContent;
   }
 
   /** @inheritDoc */

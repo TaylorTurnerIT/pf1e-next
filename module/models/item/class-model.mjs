@@ -468,6 +468,11 @@ export class ClassModel extends BaseItemModel {
         const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoDescription") + "</p>";
         bodyContent = noDesc;
       }
+
+      const elem = document.createElement("section");
+      elem.classList.add("description-content");
+      elem.innerHTML = bodyContent;
+      bodyContent = elem.outerHTML;
     }
 
     const footerContent = footer
@@ -477,10 +482,6 @@ export class ClassModel extends BaseItemModel {
           chatcard: chatcard === true,
         })
       : "";
-
-    if (body && footer) {
-      bodyContent = '<div class="description-body">' + bodyContent + "</div>";
-    }
 
     return bodyContent + footerContent;
   }

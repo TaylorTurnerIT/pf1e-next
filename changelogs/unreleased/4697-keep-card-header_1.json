@@ -1,0 +1,5 @@
+{
+  "issue": "4697",
+  "type": "Changelog",
+  "message": "Added _Keep Item Header_ setting that alters chat card collapsing to keep the item header instead of fully collapsing. Enabled by default."
+}

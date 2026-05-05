@@ -890,9 +890,12 @@ Hooks.on(
     // Alter target defense options
     chatUtils.alterTargetDefense(cm, html);
 
-    // Optionally collapse the content
-    if (game.settings.get("pf1", "autoCollapseItemCards")) {
-      html.querySelector(".card-content")?.classList.add("hidden");
+    // Automatically collapse the content if user has enabled it
+    const autoCollapse = game.settings.get("pf1", "autoCollapseItemCards");
+    if (autoCollapse) {
+      const keepHeader = game.settings.get("pf1", "keepCardHeader");
+      if (keepHeader) html.querySelector(".card-content .description-content")?.classList.add("hidden");
+      else html.querySelector(".card-content")?.classList.add("hidden");
     }
 
     // Optionally hide chat buttons

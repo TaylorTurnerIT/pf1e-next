@@ -177,13 +177,23 @@ export class Actions {
     const cm = Actions._getMessage(target);
 
     /** @type {HTMLElement} */
-    const content = target.closest(".message-content");
-    const desc = content.querySelector(".card-content");
-    cm._collapsedDescription = desc.classList.toggle("hidden");
+    const msgContent = target.closest(".message-content");
+    const content = msgContent.querySelector(".card-content");
+    const desc = content.querySelector(".description-content");
+    if (desc.classList.contains("hidden")) {
+      desc.classList.toggle("hidden");
+    } else if (content.classList.contains("hidden")) {
+      content.classList.toggle("hidden");
+    } else {
+      // Collapse
+      const keepHeader = game.settings.get("pf1", "keepCardHeader");
+      if (keepHeader) desc.classList.toggle("hidden");
+      else content.classList.toggle("hidden");
+    }
 
     // Update chat popout size
-    const popout = content.closest(".chat-popout");
-    ui.windows[popout?.dataset.appid]?.setPosition();
+    const popout = msgContent.closest(".chat-popout");
+    foundry.applications.instances.get(popout?.dataset.id)?.setPosition();
   }
 
   /**

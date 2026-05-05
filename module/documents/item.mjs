@@ -1765,7 +1765,8 @@ export class ItemPF extends foundry.documents.Item {
           identifiedDescription,
           options
         );
-        template.content.append(blockQuote);
+
+        template.content.lastElementChild.append(blockQuote);
       }
     }
 

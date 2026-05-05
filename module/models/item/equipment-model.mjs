@@ -527,15 +527,22 @@ export class EquipmentModel extends PhysicalItemModel {
       : "";
 
     let bodyContent = "";
-    if (body) bodyContent = identified ? this.description.value : this.description.unidentified;
+    if (body) {
+      bodyContent = identified ? this.description.value : this.description.unidentified;
 
-    let separator = "";
-    if (header && body) {
-      separator = `<h3 class="description-header">${game.i18n.localize("PF1.Description")}</h3>`;
-      bodyContent = `<div class="description-body">${bodyContent}</div>`;
+      const elem = document.createElement("section");
+      elem.classList.add("description-content");
+      elem.innerHTML = bodyContent;
+
+      if (header) {
+        const separator = `<h3 class="description-header">${game.i18n.localize("PF1.Description")}</h3>`;
+        elem.insertAdjacentHTML("afterbegin", separator);
+      }
+
+      bodyContent = elem.outerHTML;
     }
 
-    return headerContent + separator + bodyContent;
+    return headerContent + bodyContent;
   }
 
   /** @inheritDoc */

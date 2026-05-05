@@ -540,14 +540,16 @@ export function registerSystemSettings() {
     name: "PF1.SETTINGS.Chat.AutoCollapse",
     hint: "PF1.SETTINGS.Chat.AutoCollapseHint",
     scope: "client",
-    type: new fields.NumberField({
-      initial: 0,
-      choices: {
-        0: "PF1.SETTINGS.Chat.AutoCollapseExpanded",
-        1: "PF1.SETTINGS.Chat.AutoCollapseCompacted",
-        2: "PF1.SETTINGS.Chat.AutoCollapseCollapsed",
-      },
-    }),
+    type: new fields.BooleanField({ initial: true }),
+    config: true,
+    onChange: () => ui.chat.render(), // BUG: This doesn't work
+  });
+
+  game.settings.register("pf1", "keepCardHeader", {
+    name: "PF1.SETTINGS.Chat.KeepHeader",
+    hint: "PF1.SETTINGS.Chat.KeepHeaderHint",
+    scope: "client",
+    type: new fields.BooleanField({ initial: true }),
     config: true,
     onChange: () => ui.chat.render(), // BUG: This doesn't work
   });
