@@ -180,14 +180,14 @@ export class Actions {
     const msgContent = target.closest(".message-content");
     const content = msgContent.querySelector(".card-content");
     const desc = content.querySelector(".description-content");
-    if (desc.classList.contains("hidden")) {
+    if (desc?.classList.contains("hidden")) {
       desc.classList.toggle("hidden");
     } else if (content.classList.contains("hidden")) {
       content.classList.toggle("hidden");
     } else {
       // Collapse
       const keepHeader = game.settings.get("pf1", "keepCardHeader");
-      if (keepHeader) desc.classList.toggle("hidden");
+      if (keepHeader && desc) desc.classList.toggle("hidden");
       else content.classList.toggle("hidden");
     }
 

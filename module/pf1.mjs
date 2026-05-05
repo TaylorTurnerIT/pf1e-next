@@ -894,7 +894,8 @@ Hooks.on(
     const autoCollapse = game.settings.get("pf1", "autoCollapseItemCards");
     if (autoCollapse) {
       const keepHeader = game.settings.get("pf1", "keepCardHeader");
-      if (keepHeader) html.querySelector(".card-content .description-content")?.classList.add("hidden");
+      const desc = html.querySelector(".card-content .description-content");
+      if (keepHeader && desc) desc?.classList.add("hidden");
       else html.querySelector(".card-content")?.classList.add("hidden");
     }
 
