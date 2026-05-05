@@ -316,6 +316,74 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
   }
 
   /**
+   * Prepare context.labels.senses data
+   *
+   * @protected
+   * @returns {object}
+   */
+  _prepareSenseLabels() {
+    const result = {};
+
+    for (const [key, value] of Object.entries(this.actor.system.traits.senses)) {
+      switch (key) {
+        // Low-light is special
+        case "ll":
+          if (value.enabled) {
+            result[key] = {
+              label: pf1.config.senses[key],
+              cssId: key,
+            };
+          }
+          break;
+        // See invisibility & See in darkness are booleans
+        case "si":
+        case "sid":
+          if (value) {
+            result[key] = {
+              label: pf1.config.senses[key],
+              cssId: key,
+            };
+          }
+          break;
+        // Custom needs special handling
+        case "custom":
+          if (value?.length > 0) {
+            const values = value
+              .split(pf1.const.re.traitSeparator)
+              .map((c) => c.trim())
+              .filter(Boolean);
+            let idx = 0;
+            for (const value of values) {
+              result[`custom${idx++}`] = {
+                label: value,
+                cssId: pf1.utils.createTag(value, { allowUpperCase: true, camelCase: true }),
+                custom: true,
+                cssClass: "custom",
+              };
+            }
+          }
+          break;
+        // All others conform
+        default:
+          if (value.total > 0) {
+            const [distance, units] = pf1.utils.convertDistance(value.total);
+            const range = game.i18n.format("PF1.Range.Format", {
+              distance,
+              units: pf1.config.measureUnitsShort[units],
+            });
+            result[key] = {
+              label: `${pf1.config.senses[key]} ${range}`, // TODO: i18n
+              cssId: key,
+            };
+          }
+          break;
+      }
+    }
+
+    return result;
+  }
+
+  /**
    * @param {ReturnType<typeof this._prepareContext>} context
    */
   _buildMagicItemList(context) {

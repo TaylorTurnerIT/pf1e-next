@@ -343,7 +343,7 @@ export class ItemPF extends foundry.documents.Item {
       ) {
         const initializeVision = true;
         const refreshLighting = this.system.changeFlags.has("lowLightVision");
-        this.actor.updateVision(initializeVision, refreshLighting);
+        this.actor._updateVision(initializeVision, refreshLighting);
       }
     }
   }

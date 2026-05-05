@@ -792,6 +792,27 @@ export class BaseCharacterModel extends BaseActorModel {
       }
     }
 
+    if (source.traits) {
+      // Clear unused senses
+      if (source.traits.senses) {
+        if (source.traits.senses.ll?.enabled === false) {
+          delete source.traits.senses.ll;
+        }
+        if (source.traits.senses.sid === false) delete source.traits.senses.sid;
+        if (source.traits.senses.si === false) delete source.traits.senses.si;
+        if (source.traits.senses.sc?.value <= 0) delete source.traits.senses.sc;
+        if (source.traits.senses.ths?.value <= 0) delete source.traits.senses.ths;
+        if (source.traits.senses.tr?.value <= 0) delete source.traits.senses.tr;
+        if (source.traits.senses.ls?.value <= 0) delete source.traits.senses.ls;
+        if (source.traits.senses.lv?.value === null) delete source.traits.senses.lv;
+        if (source.traits.senses.bs?.value <= 0) delete source.traits.senses.bs;
+        if (source.traits.senses.bse?.value <= 0) delete source.traits.senses.bse;
+        if (source.traits.senses.ts?.value <= 0) delete source.traits.senses.ts;
+        if (source.traits.senses.dv?.value <= 0) delete source.traits.senses.dv;
+        if (!source.traits.senses.custom) delete source.traits.senses.custom;
+      }
+    }
+
     if (source.config) {
       if (source.config.noManeuvers === false) delete source.config.noManeuvers;
       if (foundry.utils.isEmpty(source.config)) delete source.config;
@@ -838,6 +859,7 @@ export class BaseCharacterModel extends BaseActorModel {
     };
 
     this._prepareTraits();
+    this._prepareSenses();
 
     this._prepareSkills();
     this._prepareBooks();
@@ -986,11 +1008,11 @@ export class BaseCharacterModel extends BaseActorModel {
     this.traits.senses.bs ??= {};
     this.traits.senses.bse ??= {};
     this.traits.senses.dv ??= {};
-    this.traits.senses.llv ??= {};
-    this.traits.senses.llv.enabled ??= false;
-    this.traits.senses.llv.multiplier ??= {};
-    this.traits.senses.llv.multiplier.dim ??= 2;
-    this.traits.senses.llv.multiplier.bright ??= 2;
+    this.traits.senses.ll ??= {};
+    this.traits.senses.ll.enabled ??= false;
+    this.traits.senses.ll.multiplier ??= {};
+    this.traits.senses.ll.multiplier.dim ??= 2;
+    this.traits.senses.ll.multiplier.bright ??= 2;
     this.traits.senses.ls ??= {};
     this.traits.senses.lv ??= {};
     this.traits.senses.lv.value ??= null;
@@ -1133,21 +1155,18 @@ export class BaseCharacterModel extends BaseActorModel {
     }
   }
 
-  /** @inheritDoc */
+  /**
+   * Prepare traits.senses
+   */
   _prepareSenses() {
     for (const [senseId, sense] of Object.entries(this.traits.senses)) {
-      if (typeof sense !== "object") {
-        console.log("---", senseId, sense);
-        continue;
-      }
+      if (typeof sense !== "object") continue;
 
       switch (senseId) {
         case "ll":
-        case "si":
-        case "sid":
           break;
         default:
-          sense.total = sense.value;
+          sense.total = sense.value ?? 0;
           break;
       }
     }
@@ -2944,7 +2963,7 @@ export class BaseCharacterModel extends BaseActorModel {
         if (changed.system.traits.senses.ll) {
           refreshLighting = true;
         }
-        this.parent.updateVision(true, refreshLighting);
+        this.parent._updateVision(true, refreshLighting);
       }
     }
 

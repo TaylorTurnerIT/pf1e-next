@@ -650,69 +650,6 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     }
   }
 
-  _prepareSenseLabels() {
-    const result = {};
-
-    const senses = this.actor.system.traits.senses ?? {};
-
-    for (const [key, value] of Object.entries(senses)) {
-      switch (key) {
-        case "ll":
-          if (senses[key].enabled) {
-            result[key] = {
-              label: pf1.config.senses[key],
-              cssId: key,
-            };
-          }
-          break;
-
-        case "si":
-        case "sid":
-          if (senses[key]) {
-            result[key] = {
-              label: pf1.config.senses[key],
-              cssId: key,
-            };
-          }
-          break;
-
-        case "custom":
-          if (value?.length > 0) {
-            const values = value
-              .split(pf1.const.re.traitSeparator)
-              .map((c) => c.trim())
-              .filter(Boolean);
-            let idx = 0;
-            for (const value of values) {
-              result[`custom${idx++}`] = {
-                label: value,
-                cssId: pf1.utils.createTag(value, { allowUpperCase: true, camelCase: true }),
-                custom: true,
-                cssClass: "custom",
-              };
-            }
-          }
-          break;
-
-        default:
-          if (value.total > 0) {
-            const [distance, units] = pf1.utils.convertDistance(value.total);
-            const range = game.i18n.format("PF1.Range.Format", {
-              distance,
-              units: pf1.config.measureUnitsShort[units],
-            });
-            result[key] = {
-              label: `${pf1.config.senses[key]} ${range}`, // TODO: i18n
-              cssId: key,
-            };
-          }
-          break;
-      }
-    }
-
-    return result;
-  }
-
   /* -------------------------------------------- */
   /*  Event Listeners and Handlers
   /* -------------------------------------------- */
