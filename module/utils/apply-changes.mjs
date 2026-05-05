@@ -677,7 +677,7 @@ export function getChangeFlat(actor, target, modifierType, value) {
         case "action": {
           // Concentration action for all spells
           const actionId = parts[1];
-          if (actionId) result.push(`system.spells.concentration.${actionId}`);
+          if (actionId) result.push(`system.magic.concentration.${actionId}`);
           break;
         }
         case "book": {

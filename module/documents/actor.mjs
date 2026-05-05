@@ -3541,7 +3541,7 @@ export class ActorPF extends foundry.documents.Actor {
 
       if (formData.action) {
         // Action Changes
-        srcDetails(this.getSourceDetails(`system.spells.concentration.${formData.action}`));
+        srcDetails(this.getSourceDetails(`system.magic.concentration.${formData.action}`));
 
         // Action Context Notes
         properties.push({
