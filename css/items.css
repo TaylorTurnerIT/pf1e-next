@@ -114,51 +114,6 @@
       }
     }
 
-    .tab.changes {
-      .context-notes {
-        list-style: none;
-        margin: 0;
-        padding: 0;
-        display: block;
-
-        .context-note {
-          flex: 0 0 100%;
-          padding: 1px;
-
-          .context-note-target {
-            border: 1px solid var(--pf1-tan);
-            background: var(--pf1-bg-dark-0);
-            white-space: nowrap;
-            overflow: hidden;
-            height: 24px;
-            line-height: 24px;
-            border-radius: 4px;
-            text-align: center;
-            cursor: pointer;
-            font-size: var(--font-size-12);
-
-            &:hover {
-              box-shadow: 0 0 8px var(--pf1-red);
-            }
-
-            &.invalid {
-              border: var(--pf1-invalid-input-border);
-              background: var(--icon-warning) no-repeat 95% 50% var(--pf1-bg-dark-0);
-              background-size: contain;
-            }
-          }
-        }
-      }
-
-      .traits {
-        > * {
-          flex: 0 0 24px;
-          margin: 0;
-          padding-left: 0.5rem;
-        }
-      }
-    }
-
     .controls {
       a {
         flex: 0;

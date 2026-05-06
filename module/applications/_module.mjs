@@ -44,7 +44,8 @@ export { FlagSelector } from "./flag-selector.mjs";
 export { SpeedEditor } from "./speed-editor.mjs";
 export { VisionSharingSheet } from "./vision-sharing.mjs";
 export { ExperienceDistributor } from "./experience-distributor.mjs";
-export { ChangeEditor } from "./change-editor.mjs";
+export * from "./change-editor.mjs";
+export * from "./context-note-editor.mjs";
 export * from "./item-creation-editor.mjs";
 
 export { Troubleshooter } from "./troubleshooter.mjs";

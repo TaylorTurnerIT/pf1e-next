@@ -4,6 +4,7 @@ const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api
  * Change Editor
  *
  * @since PF1 v10
+ * @hideconstructor
  */
 export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
   #resolvers = Promise.withResolvers();
@@ -22,6 +23,7 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
     },
     classes: ["pf1", "change-editor", "standard-form"],
     window: {
+      icon: "fa-solid fa-pen-clip",
       minimizable: false,
       resizable: true,
     },
@@ -378,21 +380,21 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
   /**
    * @param {object} options - Application options
    * @param {pf1.models.components.Change} options.change - Change to modify
+   * @param {pf1.documents.ItemPF} [options.document] - Parent item document
    * @returns {Promise<void>} - Promise that resolves when the app is closed.
    */
   static async wait(options) {
-    const old = Object.values(foundry.applications.instances).find(
-      (app) => app instanceof this && app.change === options.change
-    );
-
-    if (old) {
-      old.render({ focus: true, force: true });
-      return old.promise;
-    }
+    if (!(options.change instanceof pf1.models.components.Change))
+      throw new Error("change parameter must be an instance of Change");
 
     options.document ??= options.change.document;
 
-    const app = new this(options);
+    let app = foundry.applications.instances
+      .values()
+      .find((app) => app instanceof this && app.change === options.change);
+
+    app ??= new this(options);
+
     app.render({ focus: true, force: true });
     return app.promise;
   }

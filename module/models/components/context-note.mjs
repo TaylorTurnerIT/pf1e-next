@@ -12,7 +12,7 @@ export class ContextNote extends foundry.abstract.DataModel {
   static defineSchema() {
     const fields = foundry.data.fields;
     return {
-      text: new fields.StringField({ initial: undefined, nullable: false, blank: true }),
+      text: new fields.HTMLField({ initial: undefined, nullable: false, blank: true }),
       target: new fields.StringField({ initial: undefined, nullable: false, blank: true }),
     };
   }
@@ -41,5 +41,28 @@ export class ContextNote extends foundry.abstract.DataModel {
     }
 
     return super.migrateData(source);
+  }
+
+  /**
+   * Is this context note functional?
+   *
+   * Does note test for valid target, only that target is defined and that the note actually has content.
+   *
+   * @type {boolean}
+   */
+  get isActive() {
+    return this.target?.length && this.text?.length;
+  }
+
+  /**
+   * Parent document
+   *
+   * @category Document
+   * @type {ItemPF | void}
+   */
+  get document() {
+    const parent = this.parent;
+    if (parent instanceof foundry.abstract.TypeDataModel) return parent.parent;
+    return parent;
   }
 }

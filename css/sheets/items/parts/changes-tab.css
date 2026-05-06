@@ -1,0 +1,30 @@
+.pf1.sheet.item :where(.window-content) {
+  .tab.changes {
+    .context-notes {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: block;
+
+      .context-note {
+        padding: 3px;
+
+        label {
+          font-weight: bold;
+          margin-left: 0.3rem;
+        }
+        blockquote {
+          padding: 0.3rem 1rem;
+        }
+      }
+    }
+
+    .traits {
+      > * {
+        flex: 0 0 24px;
+        margin: 0;
+        padding-left: 0.5rem;
+      }
+    }
+  }
+}

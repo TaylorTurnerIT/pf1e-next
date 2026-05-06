@@ -3,6 +3,8 @@
 @import "content-source.css";
 @import "sidepanel.css";
 
+@import "changes-tab.css";
+
 @import "description.css";
 @import "details.css";
 @import "changes.css";

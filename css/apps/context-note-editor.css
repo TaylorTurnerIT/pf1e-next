@@ -1,0 +1,42 @@
+.pf1.application.context-note-editor {
+  min-height: 200px;
+
+  :where(.window-content) {
+    > section {
+      flex: 1;
+
+      display: flex;
+      flex-flow: column nowrap;
+      gap: 0.5rem;
+    }
+
+    .note-target {
+      height: var(--input-height);
+      line-height: var(--input-height);
+      font-size: var(--font-size-14);
+      white-space: nowrap;
+      text-align: center;
+      overflow: hidden;
+
+      border-radius: 4px;
+      text-align: center;
+      cursor: pointer;
+
+      font-size: var(--font-size-12);
+
+      &:hover {
+        box-shadow: 0 0 8px var(--pf1-red);
+      }
+
+      &.invalid {
+        border: var(--pf1-invalid-input-border);
+        background: var(--icon-warning) no-repeat 95% 50% var(--pf1-bg-dark-0);
+        background-size: contain;
+      }
+    }
+
+    textarea {
+      flex: 1;
+    }
+  }
+}

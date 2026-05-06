@@ -74,9 +74,9 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       hideScriptCall: this._onHideScriptCall,
 
       // Context Notes
+      editContextNote: this._onEditContextNote,
       createContextNote: this._onCreateContextNote,
       deleteContextNote: this._onDeleteContextNote,
-      selectContextNoteTarget: this._onSelectContextNoteTarget,
 
       // Links
       deleteLink: this._onDeleteLink,
@@ -465,11 +465,15 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       context.contextNotes = {};
       for (const [key, note] of Object.entries(system.contextNotes)) {
         const target = noteTargets[note.target];
+        const category = pf1.config.contextNoteCategories[target?.category];
+        let label = category ? category.label + " – " : "";
+        label += target?.label || note.target;
+
         context.contextNotes[key] = {
           ...note,
           note,
           isValid: !!target,
-          label: target?.label ?? note.target,
+          label,
         };
       }
     }
@@ -2530,9 +2534,35 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   static async _onCreateContextNote(event, target) {
     event.preventDefault();
 
-    const updateData = { "system.contextNotes": { [foundry.utils.randomID()]: { text: "" } } };
+    const item = this.item;
+    const notes = item.system.contextNotes;
 
-    this.item.update(updateData);
+    // Ensure ID uniqueness so this does not arbitrarily overwrite existing notes ever
+    let noteId;
+    do {
+      noteId = foundry.utils.randomID();
+    } while (noteId in notes);
+
+    // Create note
+    await this.item.update({ "system.contextNotes": { [noteId]: { text: "" } } });
+
+    // Open editor for created note
+    return pf1.applications.ContextNoteEditor.wait({ document: item, noteId });
+  }
+
+  /**
+   * Edit Context Note
+   *
+   * @private
+   * @this {ItemSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   * @returns {void}
+   */
+  static async _onEditContextNote(event, target) {
+    const { contextNoteId } = target.dataset;
+
+    return pf1.applications.ContextNoteEditor.wait({ document: this.item, noteId: contextNoteId });
   }
 
   /**
@@ -2571,54 +2601,6 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     if (!confirmed) return;
 
     const updateData = { "system.contextNotes": { [`-=${key}`]: null } };
-    this.item.update(updateData);
-  }
-
-  /**
-   * Select Context Note Target
-   *
-   * @private
-   * @this {ItemSheetPF}
-   * @param {PointerEvent} event
-   * @param {HTMLElement} target
-   */
-  static async _onSelectContextNoteTarget(event, target) {
-    event.preventDefault();
-
-    if (!this.isEditable) return;
-
-    const li = target.closest(".context-note[data-key]");
-    const { key } = li.dataset;
-    const note = this.item.system.contextNotes[key];
-    if (!note) throw new Error(`Context note with key "${key}" not found!`);
-
-    // Prepare categories and changes to display
-    const categories = pf1.utils.internal.getBuffTargetDictionary("contextNotes", {
-      actor: this.item.actor,
-      item: this.item,
-    });
-
-    // Sort specific categories
-    const sortable = new Set(["skill", "skillAction", "abilityAction"]);
-    const collator = pf1.utils.i18n.sortCollator;
-    for (const category of categories) {
-      if (!sortable.has(category.key)) continue;
-      category.items.sort((a, b) => collator.compare(a.label, b.label));
-    }
-
-    const part1 = note?.target?.split(".")[0];
-    const category = pf1.config.contextNoteTargets[part1]?.category ?? part1;
-
-    // Show widget
-    const result = await pf1.applications.CategorizedItemPicker.wait({
-      window: { title: "PF1.Application.ContextNoteTargetSelector.Title" },
-      categories,
-      selected: { category, item: note?.target },
-    });
-
-    if (!result) return;
-
-    const updateData = { [`system.contextNotes.${key}.target`]: result };
     this.item.update(updateData);
   }
 

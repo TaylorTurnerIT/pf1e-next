@@ -1,0 +1,26 @@
+<section data-tooltip-class="pf1">
+  {{log this}}
+  {{! Target }}
+  <div class="form-group target">
+    <label>{{localize "PF1.Target.one"}}</label>
+
+    <div class="form-fields">
+      <span class="value button note-target{{#unless isValid}} invalid{{/unless}}" data-action="selectTarget">
+        {{#if isValid}}
+          {{label}}
+        {{else}}
+          <i class="fa-solid fa-triangle-exclamation" inert></i>
+          {{#if isCustom}}
+          {{localize "PF1.Missing"}}
+          {{else}}
+          {{localize "PF1.Application.ChangeEditor.Invalid"}}
+          {{/if}}
+          {{#if label}} ({{label}}){{/if}}
+        {{/if}}
+      </span>
+    </div>
+  </div>
+
+  {{! Note }}
+  <textarea name="system.contextNotes.{{noteId}}.text">{{note.text}}</textarea>
+</section>

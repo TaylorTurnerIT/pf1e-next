@@ -124,12 +124,8 @@
 <ol class="item-groups-list contextnotes-list">
   <ol class="item-list context-notes">
     <li class="item-list-header change-header flexrow">
-      <div class="item-name">
-        <h3>{{localize "PF1.ContextNotes.many"}}</h3>
-      </div>
-      <div class="item-target flexrow">
-        <h3>{{localize "PF1.Target.one"}}</h3>
-      </div>
+      <h3>{{localize "PF1.ContextNotes.many"}}</h3>
+
       {{#if @root.owner}}
       <div class="controls basic">
         <a class="control add-note" data-action="createContextNote" data-tooltip="PF1.Add">
@@ -140,19 +136,26 @@
     </li>
 
     {{#each contextNotes}}
-    <li class="item context-note flexrow" data-key="{{@key}}">
-      <div class="item-name flexrow">
-        <textarea class="context-note-text context-text" name="system.contextNotes.{{@key}}.text" placeholder="{{localize "PF1.Notes"}}">{{{text}}}</textarea>
-      </div>
+    <li class="item context-note flexrow {{#if isActive}}active{{else}}invalid{{/if}}" data-key="{{@key}}">
+      <div class="context-note-details">
+        <div class="context-note-target">
+          <label>{{localize "PF1.Target.one"}}</label>
+          <span class="target-label">{{#if target}}{{label}}{{else}}{{localize "PF1.NotSpecified"}}{{/if}}</span>
+        </div>
 
-      <div class="item-target flexrow">
-        <span class="context-note-target{{#unless isValid}} invalid{{/unless}}" data-action="selectContextNoteTarget">{{label}}</span>
-        <input type="hidden" name="system.contextNotes.{{@key}}.target" value="{{target}}">
+        <blockquote class="{{#if (not text.length)}}placeholder{{/if}}">
+          {{#if text.length}}
+            {{{text}}}
+          {{else}}
+            {{localize "PF1.NoDescription"}}
+          {{/if}}
+        </blockquote>
       </div>
 
       <div class="controls basic">
         {{#if @root.owner}}
-        <a class="control delete-note" data-action="deleteContextNote"><i class="fa-solid fa-trash fa-fw" inert></i></a>
+        <a class="control edit-note" data-action="editContextNote" data-context-note-id="{{@key}}"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+        <a class="control delete-note" data-action="deleteContextNote" data-context-note-id="{{@key}}"><i class="fa-solid fa-trash fa-fw" inert></i></a>
         {{/if}}
       </div>
     </li>

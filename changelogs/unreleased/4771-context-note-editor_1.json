@@ -1,0 +1,5 @@
+{
+  "issue": "4771",
+  "type": "Changelog",
+  "message": "Added context note editor to move their editing to dedicated application."
+}

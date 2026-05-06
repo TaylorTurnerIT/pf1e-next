@@ -1700,6 +1700,7 @@
     "SourceNote": "Source: {source}",
     "NonApplicable": "N/A",
     "Undefined": "Undefined",
+    "NotSpecified": "Not Specified",
     "None": "None",
     "SkillTypeAdventure": "Adventure",
     "SkillTypeBackground": "Background",
@@ -3005,6 +3006,9 @@
           }
         },
         "AsType": "As"
+      },
+      "ContextNoteEditor": {
+        "Label": "Context Note Editor"
       },
       "Settings": {
         "ResetConfirm": "Reset {title} to default values, save to confirm.",
