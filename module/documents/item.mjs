@@ -1636,10 +1636,10 @@ export class ItemPF extends foundry.documents.Item {
     /** @type {foundry.utils.Collection<string, pf1.models.components.Action>} */
     this.actions = new Collection();
 
-    /** @type {foundry.utils.Collection<pf1.models.components.ScriptCall>} */
+    /** @type {foundry.utils.Collection<string, pf1.models.components.ScriptCall>} */
     this.scriptCalls = new Collection();
 
-    /** @type {foundry.utils.Collection<pf1.models.components.Change>} */
+    /** @type {foundry.utils.Collection<string, pf1.models.components.Change>} */
     this.changes = new Collection();
   }
 
