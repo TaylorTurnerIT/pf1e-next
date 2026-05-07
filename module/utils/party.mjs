@@ -219,9 +219,10 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
     this.#controller?.abort();
     this.#controller = new AbortController();
 
-    /** @type {HTMLElement} */
-    const content = this.element.querySelector(".window-content");
-    content.addEventListener("drop", this._onDrop.bind(this), { signal: this.#controller.signal, passive: true });
+    this.window.content.addEventListener("drop", this._onDrop.bind(this), {
+      signal: this.#controller.signal,
+      passive: true,
+    });
   }
 
   /**
@@ -301,7 +302,7 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
     const config = this.restConfig;
 
     // Disable inputs
-    const content = this.element.querySelector(".window-content");
+    const content = this.window.content;
     content.classList.add("resting");
     for (const el of content.querySelectorAll("input,button")) {
       el.disabled = true;

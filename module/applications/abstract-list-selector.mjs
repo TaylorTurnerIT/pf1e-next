@@ -183,7 +183,7 @@ export class AbstractListSelector extends DragDrop(HandlebarsApplicationMixin(Do
 
     // Disable form if not editable
     if (!this.isEditable) {
-      for (const el of this.element.querySelectorAll(".window-content :is(input,button,select)")) {
+      for (const el of this.window.content.querySelectorAll(":is(input,button,select)")) {
         el.disabled = true;
       }
     }

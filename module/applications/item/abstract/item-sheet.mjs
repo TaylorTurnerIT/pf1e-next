@@ -931,7 +931,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     this.#controller?.abort();
     this.#controller = new AbortController();
 
-    const html = this.element.querySelector(".window-content");
+    const html = this.window.content;
 
     new foundry.applications.ux.DragDrop.implementation({
       dragSelector: ".draggable",

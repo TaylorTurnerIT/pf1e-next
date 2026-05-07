@@ -286,7 +286,7 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
   _onRender(context, options) {
     super._onRender(context, options);
 
-    const html = this.element.querySelector(".window-content");
+    const html = this.window.content;
 
     const editable = this.isEditable;
 

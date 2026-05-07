@@ -184,7 +184,7 @@ export class CampaignSetup extends api.HandlebarsApplicationMixin(api.Applicatio
    * @param {foundry.applications.ux.FormDataExtended} formData
    */
   static async #onSave(event, form, formData) {
-    for (const el of this.element.querySelectorAll(".window-content :is(input,select,button)")) {
+    for (const el of this.window.content.querySelectorAll(":is(input,select,button)")) {
       el.disabled = true;
     }
 

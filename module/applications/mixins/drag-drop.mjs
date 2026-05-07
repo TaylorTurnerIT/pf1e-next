@@ -49,7 +49,7 @@ export function DragDrop(BaseApplication) {
     _onRender(context, options) {
       super._onRender(context, options);
 
-      const content = this.element.querySelector(".window-content");
+      const content = this.window.content;
       for (const d of this.#dragDrop) d.bind(content);
     }
 

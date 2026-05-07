@@ -486,7 +486,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     this.#controller = new AbortController();
 
     /** @type {HTMLElement} */
-    const html = this.element.querySelector(".window-content");
+    const html = this.window.content;
 
     /** @type {HTMLElement} */
     const footer = html.querySelector("footer");
@@ -604,7 +604,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
    * Dim extra attacks when hovering single attack button
    */
   _visualizeExtraAttacks() {
-    const html = this.element.querySelector(".window-content");
+    const html = this.window.content;
     const attacksEl = html.querySelector(".attacks");
     for (const el of attacksEl.querySelectorAll(".attack[data-index]")) {
       const index = parseInt(el.dataset.index);
@@ -619,7 +619,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
    * Undim extra attacks when single attack button hover ends
    */
   _resetExtraAttackVisualization() {
-    const html = this.element.querySelector(".window-content");
+    const html = this.window.content;
     const attacksEl = html.querySelector(".attacks");
     for (const el of attacksEl.querySelectorAll(".attack[data-index]")) {
       const index = parseInt(el.dataset.index);

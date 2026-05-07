@@ -86,7 +86,7 @@ export class SourcesConfig extends AbstractSettingsApplication {
       if (matched) matches++;
     }
 
-    this.element.querySelector(".window-content .no-matches").classList.toggle("hidden", matches > 0);
+    this.window.content.querySelector(".no-matches").classList.toggle("hidden", matches > 0);
   }
 
   /**
@@ -186,7 +186,7 @@ export class SourcesConfig extends AbstractSettingsApplication {
     super._onRender(context, options);
 
     // Bind search filter
-    this.#searchFilter.bind(this.element.querySelector(".window-content"));
+    this.#searchFilter.bind(this.window.content);
   }
 
   _tearDown(options) {

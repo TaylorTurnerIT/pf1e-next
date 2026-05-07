@@ -167,9 +167,7 @@ export class CategorizedItemPicker extends HandlebarsApplicationMixin(Applicatio
     // Scrolling doesn't do anything without the delay
     requestAnimationFrame(() => {
       // Scroll previously  selected option into view
-      this.element
-        .querySelector(".window-content .pre-selected")
-        ?.scrollIntoView({ block: "center", behaviour: "instant" });
+      this.window.content.querySelector(".pre-selected")?.scrollIntoView({ block: "center", behaviour: "instant" });
     });
   }
 

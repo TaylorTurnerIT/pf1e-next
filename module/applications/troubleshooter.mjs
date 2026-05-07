@@ -70,6 +70,7 @@ export class Troubleshooter extends Singleton(HandlebarsApplicationMixin(Applica
   }
 
   /**
+   * @this {Troubleshooter}
    * @param {Event} event - Triggering event
    * @param {HTMLElement} button - Source button
    */
@@ -85,7 +86,7 @@ export class Troubleshooter extends Singleton(HandlebarsApplicationMixin(Applica
     button.classList.add("active");
 
     const target = button.dataset.target;
-    const top = button.closest(".window-content").getBoundingClientRect().top + 20;
+    const top = this.window.content.getBoundingClientRect().top + 20;
 
     switch (target) {
       case "world":
@@ -104,7 +105,7 @@ export class Troubleshooter extends Singleton(HandlebarsApplicationMixin(Applica
         throw new Error(`Unrecognized migration target: "${target}"`);
     }
 
-    this.element?.querySelector(".form-body").classList.remove("migrating");
+    this.window.content.classList.remove("migrating");
     button.disabled = false;
     button.classList.remove("active");
     button.classList.add("finished");
@@ -171,6 +172,8 @@ export class Troubleshooter extends Singleton(HandlebarsApplicationMixin(Applica
       });
       this.#hooks.push(["pf1MigrationFinished", hid]);
     }
+
+    this.window.content.classList.toggle("migrating", this.migrating.world || this.migrating.modules);
   }
 
   /**

@@ -340,7 +340,7 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
 
     // Disable form if not editable
     if (!this.isEditable) {
-      for (const el of this.element.querySelectorAll(".window-content :is(input,select)")) {
+      for (const el of this.window.content.querySelectorAll(":is(input,select)")) {
         el.disabled = true;
       }
     }

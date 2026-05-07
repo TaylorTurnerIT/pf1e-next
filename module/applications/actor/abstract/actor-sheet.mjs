@@ -663,7 +663,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   async _onFirstRender(context, options) {
     await super._onFirstRender(context, options);
 
-    const html = this.element.querySelector(".window-content");
+    const html = this.window.content;
     html.dataset.tooltipClass = "pf1";
 
     this.form.inert = true;
@@ -689,7 +689,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     const editable = this.isEditable;
     const system = this.actor.system;
 
-    const html = this.element.querySelector(".window-content");
+    const html = this.window.content;
 
     // Generic listeners
     html.addEventListener("click", this.#onClick.bind(this), { signal: this.#controller.signal });

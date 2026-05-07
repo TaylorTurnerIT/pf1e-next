@@ -147,9 +147,9 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     if (!this.form) return;
     const framed = this.options.window.frame;
     for (const element of form.elements) {
-      if (!framed || element.closest(".window-content")) element.disabled = disabled;
+      element.disabled = disabled;
     }
-    const contentEl = framed ? form.querySelector(".window-content") : form;
+    const contentEl = this.window.content;
     for (const input of contentEl.querySelectorAll("input[type=image]")) {
       input.disabled = disabled; // By specification, these are not included in a HTMLFormControlsCollection
     }

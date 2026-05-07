@@ -290,7 +290,7 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
       this.#refreshPartialData();
     }
 
-    const html = this.element.querySelector(".window-content");
+    const html = this.window.content;
 
     // Search box
     if (!this.#searchFilter) {

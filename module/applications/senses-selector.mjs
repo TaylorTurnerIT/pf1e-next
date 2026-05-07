@@ -111,13 +111,13 @@ export class SensesSelector extends HandlebarsApplicationMixin(DocumentSheetV2) 
   _onRender(context, options) {
     super._onRender(context, options);
 
-    const html = this.element.querySelector(".window-content");
+    const html = this.window.content;
 
     html.classList.toggle("locked", this.isEditable !== true);
 
     // Disable form if not editable
     if (!this.isEditable) {
-      for (const el of this.element.querySelectorAll(".window-content :is(input,button)")) {
+      for (const el of this.window.content.querySelectorAll(":is(input,button)")) {
         el.disabled = true;
       }
     }

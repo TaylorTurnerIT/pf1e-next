@@ -273,7 +273,7 @@ export class DamageResistanceSelector extends DragDrop(AbstractListSelector) {
     this.#controller?.abort();
     this.#controller = new AbortController();
 
-    const html = this.element.querySelector(".window-content");
+    const html = this.window.content;
 
     const editable = this.isEditable;
 

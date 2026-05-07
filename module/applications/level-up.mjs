@@ -732,7 +732,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     super._onRender(context, options);
 
     // Update state of commit button here instead of re-rendering the footer
-    this.element.querySelector(".window-content footer button[data-action='commit']").disabled = !context.ready;
+    this.window.content.querySelector("footer button[data-action='commit']").disabled = !context.ready;
   }
 
   /**
@@ -1346,7 +1346,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
    * Disable all buttons and inputs and set progress indicator
    */
   _disableSheet() {
-    const form = this.element.querySelector(".window-content");
+    const form = this.window.content;
     form.classList.add("saving");
 
     for (const button of form.querySelectorAll("button,input,select,a")) {

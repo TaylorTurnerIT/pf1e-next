@@ -213,7 +213,7 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
     if (this.#STATE.newSource) {
       this.#STATE.newSource = false;
 
-      const html = this.element.querySelector(".window-content");
+      const html = this.window.content;
       const idEl = html.querySelector(".tab.active [autofocus]");
       idEl.focus();
     }

@@ -842,8 +842,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
 
     this._startGlobalListeners();
 
-    /** @type {HTMLElement} */
-    const html = this.element.querySelector(".window-content");
+    const html = this.window.content;
 
     // If the browser is not set up yet, start the process and render again once it is done
     // Also preserve filters this render pass was started with

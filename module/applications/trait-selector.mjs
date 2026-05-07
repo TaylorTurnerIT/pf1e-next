@@ -234,7 +234,7 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
     this.#controller?.abort();
     this.#controller = new AbortController();
 
-    const html = this.element.querySelector(".window-content");
+    const html = this.window.content;
 
     const editable = this.isEditable;
 
@@ -262,8 +262,9 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
    * @internal
    */
   _markExternallySourcedChoices() {
-    const html = this.element.querySelector(".window-content");
+    const html = this.window.content;
 
+    /** @type {pf1.components.Trait} */
     const trait = foundry.utils.getProperty(this.document, this.path);
 
     // Find choices present on actor if this is item sheet
