@@ -46,8 +46,9 @@ export class LootModel extends PhysicalItemModel {
     }
   }
 
+  /** @inheritDoc */
   static defaultName({ subType } = {}) {
-    if (subType) return `PF1.Subtypes.Item.loot.${subType}.Single`;
+    if (subType) return `PF1.Subtypes.Item.loot.${subType}.one`;
     return null;
   }
 

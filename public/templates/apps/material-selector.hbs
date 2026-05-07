@@ -3,14 +3,14 @@
   <label>{{localize label}}</label>
   <div class="form-fields">
     {{#if custom}}
-      <input type="text" name="{{value_ref}}" value="{{value}}" placeholder="{{localize label}}" {{disabled disabled}} required>
+      <input type="text" name="{{value_name}}" value="{{value}}" placeholder="{{localize label}}" {{disabled disabled}} required>
     {{else}}
-      <select name="{{value_ref}}" {{disabled disabled}}>
+      <select name="{{value_name}}" {{disabled disabled}}>
         {{selectOptions choices selected=value blank=(localize "PF1.None")}}
       </select>
     {{/if}}
     <label class="checkbox">
-      <input type="checkbox" class="custom" name="{{custom_ref}}" {{checked custom}} {{disabled disabled}}>
+      <input type="checkbox" class="custom" name="{{custom_name}}" {{checked custom}} {{disabled disabled}}>
       {{localize "PF1.Custom"}}
     </label>
   </div>
@@ -27,11 +27,11 @@
     {{/if}}
   </h4>
   <ul class="material-list">
-    {{#each choices.addons}}
+    {{#each choices.addon}}
     <li data-material="{{key}}">
       <label class="checkbox">
-        <input type="checkbox" class="addon" value="{{key}}" name="{{../reference}}.{{key}}" {{checked (lookup @root.materialAddons key)}}>
-        {{name}}
+        <input type="checkbox" class="addon" value="{{value}}" name="{{../name}}.{{value}}" {{checked selected}}>
+        {{label}}
       </label>
     </li>
     {{/each}}
@@ -41,13 +41,13 @@
 
 <section class="main-content" data-tooltip-class="pf1">
   {{!-- Base Material --}}
-  {{> "material" label="PF1.Materials.Base" value_ref=materials.basic.normal.ref value=materials.basic.normal.value custom_ref=materials.basic.custom.ref custom=materials.basic.custom.value choices=choices.basics disabled=(not hasBase)}}
+  {{> "material" label="PF1.Materials.Base" value_name=materials.basic.normal.name value=materials.basic.normal.value custom_name=materials.basic.custom.name custom=materials.basic.custom.value choices=choices.base disabled=(not hasBase)}}
 
   {{!-- Chosen Material --}}
-  {{> "material" label="PF1.Materials.Normal" value_ref=materials.normal.normal.ref value=materials.normal.normal.value custom_ref=materials.normal.custom.ref custom=materials.normal.custom.value custom=normalCustom choices=choices.materials}}
+  {{> "material" label="PF1.Materials.Normal" value_name=materials.normal.normal.name value=materials.normal.normal.value custom_name=materials.normal.custom.name custom=materials.normal.custom.value custom=normalCustom choices=choices.materials}}
 
   {{!-- Material Addon --}}
-  {{#if choices.addons.length}}
-    {{> "addons" label="PF1.Materials.Addon" reference=materials.addons.ref}}
-  {{/if}} 
+  {{#if choices.addon.length}}
+    {{> "addons" label="PF1.Materials.Addon" name=materials.addons.name}}
+  {{/if}}
 </section>

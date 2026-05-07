@@ -49,7 +49,7 @@
   </section>
 
   {{#if @root.edit}}
-  <div class="hide spellbook-config spellbook-info_{{bookId}} {{#if (lookup @root.hiddenElems (concat "spellbook-info_" bookId))}}collapsed{{/if}}">
+  <div class="hide spellbook-config spellbook-info_{{bookId}} {{#if hiddenConfig}}collapsed{{/if}}">
     <div class="spellbook-info">
     <h3>{{localize "PF1.Concentration.Label"}}</h3>
     <h3>{{localize "PF1.CasterLevel.Label"}}</h3>

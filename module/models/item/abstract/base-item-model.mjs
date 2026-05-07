@@ -32,6 +32,22 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
   });
 
   /**
+   * Item default name
+   *
+   * Called by system override of {@link pf1.documents.ItemPF.defaultName Item.defaultName()}
+   *
+   * @protected
+   * @param {object} options
+   * @param {string} options.type
+   * @param {string} [options.subType]
+   * @returns {string | null}
+   */
+  static defaultName({ type, subType } = {}) {
+    if (subType) return `PF1.Subtypes.Item.${type}.${subType}.one`;
+    return null;
+  }
+
+  /**
    * @override
    * @hidden
    */

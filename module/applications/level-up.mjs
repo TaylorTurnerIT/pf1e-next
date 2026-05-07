@@ -849,6 +849,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     this.levelUp.health.ability = {
       key: hpAbl,
       mod: this._simulacra.system.abilities[hpAbl]?.mod ?? 0,
+      label: pf1.config.abilities[hpAbl],
     };
   }
 
@@ -1228,7 +1229,11 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
       const value = itemData.fc[key]?.value ?? 0;
       foundry.utils.setProperty(updateData, `fc.${key}.value`, value + 1);
 
-      cardData.fc = { type: key, label: `PF1.FavouredClass.${key}.one` };
+      cardData.fc = {
+        type: key,
+        label: `PF1.FavouredClass.${key}.one`,
+        icon: pf1.config.favouredClassBonusIcons[key],
+      };
     }
 
     if (cfg.fcb.choice === "alt" && cfg.fcb.notes?.length && !itemData.fc?.alt?.notes) {
@@ -1254,9 +1259,8 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
         if (added === 0) continue;
         cardData.ability[key] = {
           value: added,
-          get formatted() {
-            return formatter(this.value);
-          },
+          formatted: formatter(added),
+          label: pf1.config.abilities[key],
         };
       }
     }

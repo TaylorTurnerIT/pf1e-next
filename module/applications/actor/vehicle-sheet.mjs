@@ -97,19 +97,24 @@ export class VehicleSheetPF extends ActorSheetPF {
   async _prepareContext(options) {
     const isOwner = this.document.isOwner;
 
+    const actor = this.actor,
+      system = actor.system;
+
     const context = {
       ...(await super._prepareContext(options)),
       owner: isOwner,
       appId: this.appId,
-      system: this.actor.system,
+      actor,
+      system,
+      token: this.token ?? actor.token,
       limited: this.document.limited,
       editable: this.isEditable,
-      rollData: this.actor.getRollData(),
+      rollData: actor.getRollData(),
       cssClass: isOwner ? "editable" : "locked",
       config: pf1.config,
       isGM: game.user.isGM,
       isLootSheet: true, // inventory include unwanted data otherwise,
-      fields: this.actor.system.schema.fields,
+      fields: actor.system.schema.fields,
       settings: {
         metric: pf1.settings.distance.metric,
       },
@@ -125,7 +130,7 @@ export class VehicleSheetPF extends ActorSheetPF {
     const enrichHTMLOptions = {
       secrets: isOwner,
       rollData: context.rollData,
-      relativeTo: this.actor,
+      relativeTo: actor,
       evaluate: false,
     };
 
@@ -143,15 +148,11 @@ export class VehicleSheetPF extends ActorSheetPF {
     });
     await Promise.all([pDesc, pNotes]);
 
-    // The Actor and its Items
-    context.actor = this.actor;
-    context.token = this.token;
-
     this._getCargoCapacity(context);
 
-    // context.sellMultiplier = this.actor.getFlag("pf1", "sellMultiplier");
+    // context.sellMultiplier = actor.getFlag("pf1", "sellMultiplier");
 
-    const baseCurrency = this.actor.getTotalCurrency({ inLowestDenomination: true });
+    const baseCurrency = actor.getTotalCurrency({ inLowestDenomination: true });
     context.hasCurrency = true; // Never fade currency field for this
 
     this._addItemsValue(context, baseCurrency);
@@ -166,6 +167,8 @@ export class VehicleSheetPF extends ActorSheetPF {
       }
       context.driver.skillBonus = 0;
     }
+
+    context.space = pf1.config.vehicles.size[system.traits.size.base]?.space;
 
     return context;
   }

@@ -30,7 +30,7 @@
             <label for="squares-{{appId}}">{{localize "PF1.Vehicles.Squares"}}</label>
             <input id="squares-{{appId}}" name="system.squares" type="number" value="{{system.squares}}"
               class="live" {{disabled @root.play}}
-              placeholder="{{#with (lookup config.vehicles.size system.traits.size.base)}}{{space}}{{/with}}"
+              placeholder="{{@root.space}}"
               data-tooltip="PF1.Vehicles.Squares" min="1" step="1">
           </li>
         </ul>
@@ -359,7 +359,7 @@
 
               {{#if ../showTypes}}
               <div class="item-detail item-type">
-                <span>{{lookup @root.config.attackTypes subType}}</span>
+                <span>{{labels.type}}</span>
               </div>
               {{/if}}
 

@@ -78,7 +78,6 @@ export class ItemCreationEditor extends foundry.applications.api.HandlebarsAppli
     context = await super._preparePartContext(partId, context, options);
 
     const item = this.item;
-    /** @type {pf1.models.item.abstract.PhysicalItemModel} */
     const system = item.system;
 
     context.uuid = item.uuid;

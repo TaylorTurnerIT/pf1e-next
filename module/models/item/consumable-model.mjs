@@ -41,8 +41,9 @@ export class ConsumableModel extends PhysicalItemModel {
     return schema;
   }
 
+  /** @inheritDoc */
   static defaultName({ subType } = {}) {
-    if (subType) return `PF1.Subtypes.Item.consumable.${subType}.Single`;
+    if (subType) return `PF1.Subtypes.Item.consumable.${subType}.one`;
     return null;
   }
 

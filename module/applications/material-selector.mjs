@@ -96,8 +96,6 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
     }
   }
 
-  /* -------------------------------------------- */
-
   #material;
 
   /**
@@ -109,8 +107,8 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
     if (!this.#material) {
       const material = foundry.utils.getProperty(this.document.toObject(), this.options.name);
       this.#material = {
-        base: material?.base ?? {},
-        normal: material?.normal ?? {},
+        base: material?.base ?? { value: undefined, custom: false },
+        normal: material?.normal ?? { value: undefined, custom: false },
         addons: new Set(material?.addon),
       };
     }
@@ -137,7 +135,9 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
    * @param {object} options
    * @returns {Promise<object>}
    */
-  async _preparePartContext(partId) {
+  async _preparePartContext(partId, context, options) {
+    context = await super._preparePartContext(partId, context, options);
+
     const editable = this.isEditable;
 
     switch (partId) {
@@ -145,38 +145,36 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
         const material = this.material;
 
         // Populate choices and source info
-        const materialCategories = this._prepareMaterialsAndAddons();
-        const addons = {};
-        if (material.addons.size > 0) {
-          for (const v of material.addons) {
-            addons[v] = true;
-          }
+        const choices = this._prepareMaterialsAndAddons();
+
+        // Mark selected addons
+        for (const addon of choices.addon) {
+          addon.selected = material.addons.has(addon.value);
         }
 
-        return {
+        Object.assign(context, {
           cssClass: editable ? "" : "locked",
           hasBase: this.hasBase,
-          choices: materialCategories,
-          materialAddons: addons,
+          choices,
           materials: this.getStructure(),
-        };
+        });
+        break;
       }
       case "footer":
-        if (!editable) return {}; // No update button if not editable
-
-        return {
-          buttons: [
+        // No update button if not editable
+        if (editable) {
+          context.buttons = [
             {
               type: "submit",
               label: "PF1.Save",
               icon: "fa-regular fa-floppy-disk",
             },
-          ],
-        };
+          ];
+        }
     }
-  }
 
-  /* -------------------------------------------- */
+    return context;
+  }
 
   /**
    * Configure the title of the trait selector window
@@ -194,8 +192,6 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
       }
     );
   }
-
-  /* -------------------------------------------- */
 
   /**
    * The Document instance associated with the application
@@ -232,33 +228,31 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
   getStructure() {
     const material = this.material;
 
-    const info = {
+    return {
       basic: {
         normal: {
-          ref: `${this.path}.base.value`,
+          name: `${this.path}.base.value`,
           value: material.base?.value ?? this.item?.baseMaterial,
         },
         custom: {
-          ref: `${this.path}.base.custom`,
+          name: `${this.path}.base.custom`,
           value: material.base?.custom,
         },
       },
       normal: {
         normal: {
-          ref: `${this.path}.normal.value`,
+          name: `${this.path}.normal.value`,
           value: material.normal?.value,
         },
         custom: {
-          ref: `${this.path}.normal.custom`,
+          name: `${this.path}.normal.custom`,
           value: material.normal?.custom,
         },
       },
       addons: {
-        ref: `${this.path}.addon`,
+        name: `${this.path}.addon`,
       },
     };
-
-    return info;
   }
 
   /**
@@ -271,8 +265,6 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
     this.document.apps[this.id] = this;
   }
 
-  /* -------------------------------------------- */
-
   /**
    * @override
    * @hidden
@@ -282,8 +274,6 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
 
     delete this.document.apps[this.id];
   }
-
-  /* -------------------------------------------- */
 
   /**
    * Attach event listeners to the rendered application form.
@@ -308,8 +298,6 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
     }
   }
 
-  /* -------------------------------------------- */
-
   /**
    * The event handler for changes to form input elements
    *
@@ -321,12 +309,12 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
    */
   _onChangeForm(formConfig, event) {
     const element = event.target;
-    const property = element.name;
+    const name = element.name;
 
     const material = this.material;
 
     // Update the material value
-    switch (property) {
+    switch (name) {
       case `${this.path}.base.value`:
         material.base.value = element.value;
         break;
@@ -356,42 +344,39 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
     this.render();
   }
 
-  /* -------------------------------------------- */
-
   _prepareMaterialsAndAddons() {
-    const materialList = {};
-    const addonList = [];
-    const basicList = {};
+    const materials = [];
+    const addon = [];
+    const base = [];
 
     const collator = pf1.utils.i18n.sortCollator;
-    const materials = [...pf1.registry.materials].sort((a, b) => collator.compare(a.name, b.name));
 
     const usedMaterial = this.material;
 
-    for (const material of materials) {
+    const registry = [...pf1.registry.materials].sort((a, b) => collator.compare(a.name, b.name));
+
+    for (const material of registry) {
+      const entry = { value: material.id, label: material.name };
+
+      // Base materials
       if (material.basic) {
-        // Filter basic materials
-        basicList[material.id] = material.name;
-      } else {
+        base.push(entry);
+      }
+      // Addons & normal materials
+      else {
         const isAllowed = material.isAllowed(this.document, usedMaterial.base?.value, usedMaterial.normal?.value);
         if (!isAllowed) continue;
 
         if (material.addon) {
-          addonList.push({ key: material.id, name: material.name });
+          addon.push(entry);
         } else {
-          materialList[material.id] = material.name;
+          materials.push(entry);
         }
       }
     }
 
-    return {
-      materials: materialList,
-      addons: addonList,
-      basics: basicList,
-    };
+    return { materials, addon, base };
   }
-
-  /* -------------------------------------------- */
 
   /**
    * Update the Actor object with new trait data processed from the form

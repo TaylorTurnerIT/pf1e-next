@@ -55,8 +55,6 @@ export class ActionItemSheetPF extends ItemSheetPF {
     const context = await super._prepareContext(options);
 
     const item = this.item;
-
-    /** @type {pf1.models.item.abstract.ActionItemModel} */
     const system = item.system;
 
     const isWeapon = item.type === "weapon";

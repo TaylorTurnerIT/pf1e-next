@@ -452,13 +452,10 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   static _prepareItem(item) {
     const { name, _id, img, sort, type, subType } = item;
 
-    /** @type {pf1.models.item.abstract.BaseItemModel} */
     const system = item.system;
 
     const defaultAction = item.defaultAction;
     const rollData = defaultAction?.getRollData() ?? item.getRollData?.() ?? {};
-
-    const typeLabelId = `PF1.Subtypes.Item.${type}.${subType}.Single`;
 
     const result = {
       name,
@@ -466,7 +463,6 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       img,
       type,
       subType,
-      typeLabel: game.i18n.has(typeLabelId) ? game.i18n.localize(typeLabelId) : undefined,
       sort,
       document: item,
       defaultAction,
@@ -4131,7 +4127,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
     for (const i of other) {
       const { abilityType } = i.system;
-      i.typelabel = pf1.config.abilityTypes[abilityType]?.short || pf1.config.abilityTypes.na.short;
+      i.abilityType = pf1.config.abilityTypes[abilityType]?.short || pf1.config.abilityTypes.na.short;
 
       const section = featureSections.find((section) => this._applySectionFilter(i, section));
       if (section) section.items.push(i);

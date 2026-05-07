@@ -1299,6 +1299,15 @@ export class SpellModel extends ActionItemModel {
   }
 
   /** @inheritDoc */
+  getLabels(labels, options) {
+    super.getLabels(labels, options);
+
+    if (this.components.divineFocus) {
+      labels.divineFocus = pf1.config.divineFocus[this.components.divineFocus];
+    }
+  }
+
+  /** @inheritDoc */
   async _getDescriptionData(options = {}) {
     const result = await super._getDescriptionData(options);
 

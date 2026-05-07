@@ -287,9 +287,9 @@ export const favouredClassBonuses = /** @type {const} */ ({
  * Icons used for favoured class bonus choices
  */
 export const favouredClassBonusIcons = /** @type {const} */ ({
-  hp: "fa-heartbeat",
-  skill: "fa-wrench",
-  alt: "fa-tag",
+  hp: "fa-solid fa-heartbeat",
+  skill: "fa-solid fa-wrench",
+  alt: "fa-solid fa-tag",
 });
 
 /**

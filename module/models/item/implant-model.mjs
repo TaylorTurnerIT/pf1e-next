@@ -97,8 +97,9 @@ export class ImplantModel extends PhysicalItemModel {
     return changed.system?.implanted;
   }
 
+  /** @inheritDoc */
   static defaultName({ subType } = {}) {
-    if (subType) return `PF1.Subtypes.Item.implant.${subType}.Single`;
+    if (subType) return `PF1.Subtypes.Item.implant.${subType}.one`;
     return null;
   }
 

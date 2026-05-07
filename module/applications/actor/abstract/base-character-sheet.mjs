@@ -562,6 +562,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
         },
         sections: this._prepareSpellbookLevels(context, bookSpells, bookId),
         range: spellbook.range,
+        hiddenConfig: this._hiddenElems[`spellbook-info_${bookId}`],
       };
     }
 

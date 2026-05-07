@@ -431,7 +431,9 @@ export class ClassModel extends BaseItemModel {
   /* ----- Description ----- */
 
   /** @inheritDoc */
-  getLabels(labels, { rollData, isolated } = {}) {
+  getLabels(labels, options) {
+    super.getLabels(labels, options);
+
     labels.subType = pf1.config.classTypes[this.subType];
 
     labels.bab = pf1.config.classBAB[this.bab];

@@ -81,7 +81,7 @@ export class FeatModel extends ActionItemModel {
 
   /** @inheritDoc */
   static defaultName({ subType } = {}) {
-    if (subType) return `PF1.Subtypes.Item.feat.${subType}.Single`;
+    if (subType) return `PF1.Subtypes.Item.feat.${subType}.one`;
     return null;
   }
 
@@ -308,7 +308,7 @@ export class FeatModel extends ActionItemModel {
 
     options.rollData ??= defaultAction?.getRollData() ?? this.parent.getRollData();
     const context = await super._getDescriptionData(options);
-    context.labels = this.getLabels(options);
+    context.labels = this.parent.getLabels(options);
 
     return context;
   }

@@ -98,8 +98,9 @@ export class EquipmentModel extends PhysicalItemModel {
     }
   }
 
+  /** @inheritDoc */
   static defaultName({ subType } = {}) {
-    if (subType) return `PF1.Subtypes.Item.equipment.${subType}.Single`;
+    if (subType) return `PF1.Subtypes.Item.equipment.${subType}.one`;
     return null;
   }
 

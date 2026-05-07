@@ -96,6 +96,17 @@ export class RaceModel extends BaseItemModel {
     }
   }
 
+  /* ----- Description ----- */
+
+  /** @inheritDoc */
+  getLabels(labels, options) {
+    super.getLabels(labels, options);
+
+    labels.size = pf1.config.actorSizes[this.size];
+
+    return labels;
+  }
+
   /* ----- CRUD ----- */
 
   /**

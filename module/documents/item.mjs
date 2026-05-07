@@ -119,21 +119,24 @@ export class ItemPF extends foundry.documents.Item {
    * @param {foundry.abstract.Document | null} [context.parent] - Parent document
    * @param {string | null} [context.pack] - Pack this would be within
    * @returns {string}
-   * Synced with Foundry v13.351
+   *
+   * Synced with Foundry v13.351 & v14 (except for _loc)
    */
   static defaultName({ type, subType, parent, pack } = {}) {
     const documentName = this.metadata.name;
     let collection;
     if (parent) collection = parent.getEmbeddedCollection(documentName);
-    else if (pack) collection = game.packs.get(pack);
+    else if (pack) collection = game.packs.get(pack).index;
     else collection = game.collections.get(documentName);
     const takenNames = new Set();
     for (const document of collection) takenNames.add(document.name);
     let baseNameKey = this.metadata.label;
-    if (type && this.hasTypeData) {
+    if (type) {
       let typeNameKey;
       // Let datamodel determine default name for itself
-      const name = CONFIG.Item.dataModels[type]?.defaultName?.({ subType });
+      /** @type {pf1.models.item.abstract.BaseItemModel} */
+      const model = CONFIG.Item.dataModels[type];
+      const name = model.defaultName({ type, subType });
       if (name?.length && game.i18n.has(name)) typeNameKey = name;
       // Fall back to basic type names
       typeNameKey ||= CONFIG.Item.typeLabels?.[type];
@@ -1197,6 +1200,9 @@ export class ItemPF extends foundry.documents.Item {
     labels.hasEffect = Boolean(
       labels.range || labels.area || labels.target || labels.effect || labels.duration || labels.savingThrow
     );
+
+    const typeLabelId = `PF1.Subtypes.Item.${this.type}.${this.subType}.one`;
+    labels.type = game.i18n.has(typeLabelId) ? game.i18n.localize(typeLabelId) : undefined;
 
     // Get labels from model
     this.system.getLabels?.(labels, { actionId, rollData, isolated });

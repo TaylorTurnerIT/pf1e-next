@@ -44,7 +44,7 @@
     <span class="value hit-die">{{localize "PF1.DieSize" size=health.hitDie}}{{#if (ne level.hd.delta 1)}} ×{{level.hd.delta}}{{/if}}</span>
     <br>
     {{#if health.ability.key}}
-    <label>{{lookup config.abilities health.ability.key}}</label>
+    <label>{{health.ability.label}}</label>
     <span class="value ability-mod">{{numberFormat health.ability.mod sign=true}}</span>
     <br>
     {{/if}}

@@ -117,11 +117,11 @@
       <header>
         <ol class="currency flexrow{{#if hasCurrency}} has-currency{{/if}}">
           <h3>{{localize "PF1.Currency.Label"}}</h3>
-          {{#each config.currencies}}
+          {{#each currency}}
           <li class="denomination currency-{{@key}} draggable" data-denomination="{{@key}}">
-            <label>{{this}}</label>
+            <label>{{label}}</label>
             <input type="text" class="select-on-click" name="system.currency.{{@key}}"
-              value="{{#if (lookup @root.system.currency @key)}}{{lookup @root.system.currency @key}}{{/if}}" placeholder="0">
+              value="{{#if value}}{{value}}{{/if}}" placeholder="0">
             <a class="convert-currency" data-action="convertCurrency" data-type="{{@key}}" data-category="currency" data-tooltip="PF1.Currency.Convert">
               <i class="fa-solid fa-long-arrow-alt-left" inert></i>
             </a>

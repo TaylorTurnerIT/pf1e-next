@@ -814,8 +814,8 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   }
 
   async _onHoverWeightTooltip(event, content) {
-    const item = this.document;
-    /** @type {pf1.models.item.abstract.PhysicalItemModel} */
+    /** @type {pf1.documents.ItemPF<pf1.models.item.abstract.PhysicalItemModel>} */
+    const item = this.item;
     const system = item.system;
 
     const unit = pf1.settings.weight.metric ? pf1.config.weightUnitsShort.kg : pf1.config.weightUnitsShort.lbs;

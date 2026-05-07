@@ -38,7 +38,7 @@
     <h2>{{localize "PF1.FavouredClass.Label.one"}}</h2>
 
     <span>
-      <i class="fa-solid{{lookup config.favouredClassBonusIcons fc.type}}" inert></i>
+      <i class="{{fc.icon}}" inert></i>
       {{localize fc.label}}
     </span>
   </div>
@@ -50,7 +50,7 @@
     <h2>{{localize "PF1.LevelUp.Chat.AbilityScore.Header"}}</h2>
 
     {{#each ability}}
-      <span>{{localize "PF1.LevelUp.Chat.AbilityScore.Gain" abl=(lookup @root.config.abilities @key) value=formatted}}</span>
+      <span>{{localize "PF1.LevelUp.Chat.AbilityScore.Gain" abl=label value=formatted}}</span>
     {{/each}}
   </div>
   {{/if}}
