@@ -1838,7 +1838,9 @@ function _migrateItemProficiencies(itemData, updateData) {
  * @param {object} updateData
  */
 function _migrateItemLinkUUIDs(itemData, updateData) {
-  for (const [category, links] of Object.entries(itemData.system.links)) {
+  for (const [category, links] of Object.entries(itemData.system.links ?? {})) {
+    if (!links) continue; // v14 can cause values to be undefined
+
     let modified = false;
     const newLinks = foundry.utils.deepClone(links);
     for (const link of newLinks) {
@@ -1930,8 +1932,9 @@ async function _migrateItemLinks(itemData, updateData, { item, actor }) {
   if (!linkData) return;
 
   for (const [linkType, oldLinks] of Object.entries(linkData)) {
+    if (!oldLinks) continue; // v14 can cause values to be undefined
+
     let updated = false;
-    if (!oldLinks) continue;
 
     const links = foundry.utils.deepClone(oldLinks);
     for (const link of links) {
