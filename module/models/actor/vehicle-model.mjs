@@ -175,7 +175,7 @@ export class VehicleModel extends BaseActorModel {
    * @override
    * @hidden
    */
-  static migrateData(source) {
+  static migrateData(source, ...args) {
     if (source.details) {
       // Migrate Hardness
       if (typeof source.details.hardness === "number") {
@@ -202,7 +202,7 @@ export class VehicleModel extends BaseActorModel {
       }
     }
 
-    return super.migrateData(source);
+    return super.migrateData(source, ...args);
   }
 
   /** @inheritDoc */

@@ -2748,6 +2748,9 @@
         "ID": "ID",
         "UUID": "UUID",
         "Message": "Message"
+      },
+      "Warnings": {
+        "NeedCommit": "Need Migration! Fragile soft migrations detected, please run proper migration to commit them."
       }
     },
     "ContentSource": {

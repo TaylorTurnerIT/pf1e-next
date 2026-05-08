@@ -19,7 +19,7 @@ export class LinkModel extends CompactingMixin(foundry.abstract.DataModel) {
    * @override
    * @hidden
    */
-  static migrateData(source) {
+  static migrateData(source, ...args) {
     // @since Jan 2023
     if (source.dataType === "world") {
       // Reconstruct world item UUID
@@ -33,7 +33,7 @@ export class LinkModel extends CompactingMixin(foundry.abstract.DataModel) {
       source.uuid ||= `.Item.${source.id}`;
     }
 
-    return super.migrateData(source);
+    return super.migrateData(source, ...args);
   }
 
   /** @inheritDoc */

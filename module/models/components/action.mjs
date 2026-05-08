@@ -309,7 +309,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    * @override
    * @hidden
    */
-  static migrateData(source) {
+  static migrateData(source, ...args) {
     if (source.ammoType) {
       source.ammo ??= {};
       source.ammo.type ??= source.ammoType;
@@ -424,7 +424,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       }
     }
 
-    return super.migrateData(source);
+    return super.migrateData(source, ...args);
   }
 
   /**

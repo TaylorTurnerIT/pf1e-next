@@ -131,14 +131,13 @@ export class ContextNoteEditor extends HandlebarsApplicationMixin(DocumentSheetV
 
     // Prepare stuff for items with context notes
     const noteTargets = pf1.utils.internal.getBuffTargets("contextNotes", { actor, item });
-    console.log(noteTargets);
+
     const targetId = note.target;
     const target = noteTargets[targetId];
     const category = pf1.config.contextNoteCategories[target?.category];
 
     let label = (category?.label || "") + " – ";
     label += target?.label || target;
-    console.log({ category, target });
 
     return {
       editable,
@@ -264,7 +263,7 @@ export class ContextNoteEditor extends HandlebarsApplicationMixin(DocumentSheetV
 
     // Disable form if not editable
     if (!this.isEditable) {
-      for (const el of this.window.content.querySelectorAll(":is(input,select)")) {
+      for (const el of this.window.content.querySelectorAll(":is(input,select,textarea)")) {
         el.disabled = true;
       }
     }

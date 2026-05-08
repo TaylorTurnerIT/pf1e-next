@@ -76,7 +76,8 @@ export class ContainerModel extends PhysicalItemModel {
    * @param {User} user - Triggering user
    */
   async _preUpdate(changed, context, user) {
-    await super._preUpdate(changed, context, user);
+    const result = await super._preUpdate(changed, context, user);
+    if (result === false) return false;
 
     if (!changed.system) return;
     if (context.recursive === false || context.diff === false) return;
@@ -138,8 +139,8 @@ export class ContainerModel extends PhysicalItemModel {
    * @override
    * @hidden
    */
-  static migrateData(source) {
-    source = super.migrateData(source);
+  static migrateData(source, options, ...args) {
+    source = super.migrateData(source, options, ...args);
 
     // .weightReduction to .weight.reduction.percent
     if (source.weightReduction !== undefined) {
@@ -155,28 +156,15 @@ export class ContainerModel extends PhysicalItemModel {
       source.unidentified.price ??= source.unidentified?.basePrice;
     }
 
+    // Migrate old style inventory
+    if (source.inventoryItems?.length) {
+      foundry.utils.setProperty(source.system, "_status.migration.inventoryItems", source.inventoryItems);
+    }
+    if (source.items && Object.keys(source.items).length) {
+      foundry.utils.setProperty(source, "_status.migration.items", source.items);
+    }
+
     return source;
-  }
-
-  /**
-   * @hidden
-   * @param {object} source
-   */
-  static _migrateParentData(source) {
-    if (!source.type || !source._id || !source.system) return;
-
-    if (source.system.inventoryItems?.length) {
-      source.flags ??= {};
-      source.flags.pf1 ??= {};
-      source.flags.pf1.pendingMigration ??= {};
-      source.flags.pf1.pendingMigration.inventoryItems ??= source.system.inventoryItems;
-    }
-    if (source.system.items && Object.keys(source.system.items).length) {
-      source.flags ??= {};
-      source.flags.pf1 ??= {};
-      source.flags.pf1.pendingMigration ??= {};
-      source.flags.pf1.pendingMigration.items = source.system.items;
-    }
   }
 
   /** @inheritDoc */

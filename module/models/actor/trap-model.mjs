@@ -89,7 +89,7 @@ export class TrapModel extends BaseActorModel {
    * @override
    * @hidden
    */
-  static migrateData(source) {
+  static migrateData(source, ...args) {
     // CR
     if (source.cr?.base !== undefined && source.cr?.offset === undefined) {
       source.cr.offset = pf1.utils.CR.getStep(source.cr.base || 0);
@@ -153,7 +153,7 @@ export class TrapModel extends BaseActorModel {
       }
     }
 
-    return super.migrateData(source);
+    return super.migrateData(source, ...args);
   }
 
   /**

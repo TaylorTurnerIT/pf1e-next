@@ -45,8 +45,8 @@ export class RaceModel extends BaseItemModel {
    * @override
    * @hidden
    */
-  static migrateData(source) {
-    source = super.migrateData(source);
+  static migrateData(source, ...args) {
+    source = super.migrateData(source, ...args);
 
     // Creature type to array
     // "humanoid" -> ["humanoid"]
@@ -141,7 +141,8 @@ export class RaceModel extends BaseItemModel {
    * @param {User} user - Triggering user
    */
   async _preUpdate(changed, context, user) {
-    await super._preUpdate(changed, context, user);
+    const result = await super._preUpdate(changed, context, user);
+    if (result === false) return false;
 
     if (!changed.system) return;
     if (context.diff === false || context.recursive === false) return; // Don't diff if we were told not to diff

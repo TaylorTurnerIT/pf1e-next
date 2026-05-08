@@ -149,18 +149,6 @@ export class ItemPF extends foundry.documents.Item {
     return name;
   }
 
-  /**
-   * @override
-   * @hidden
-   */
-  static migrateData(source) {
-    const model = CONFIG.Item.dataModels[source.type];
-
-    model?._migrateParentData?.(source);
-
-    return super.migrateData(source);
-  }
-
   /* ----- CRUD ----- */
 
   /**
@@ -306,7 +294,7 @@ export class ItemPF extends foundry.documents.Item {
       pf1.utils.container.syncFolder(this);
     }
 
-    if (this.flags.pf1?.pendingMigration) {
+    if (this.system._status?.migration) {
       // TODO: Finalize soft migration
       console.log("PF1 | Pending migration for %s [%s]", this.name, this.uuid);
     }

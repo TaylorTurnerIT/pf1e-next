@@ -89,7 +89,7 @@ export class FeatModel extends ActionItemModel {
    * @override
    * @hidden
    */
-  static migrateData(source) {
+  static migrateData(source, ...args) {
     // Remove tuples
     // @since PF1 v9
     const classAssociations = source.associations?.classes;
@@ -97,7 +97,7 @@ export class FeatModel extends ActionItemModel {
       source.associations.classes = classAssociations.flat();
     }
 
-    return super.migrateData(source);
+    return super.migrateData(source, ...args);
   }
 
   /** @override */

@@ -74,7 +74,7 @@ export class ConditionalModifier extends ReplaceableSourceMixin(CompactingMixin(
    * @override
    * @hidden
    */
-  static migrateData(source) {
+  static migrateData(source, ...args) {
     if (source.damageType && !Array.isArray(source.damageType)) {
       const custom =
         source.damageType.custom
@@ -92,7 +92,7 @@ export class ConditionalModifier extends ReplaceableSourceMixin(CompactingMixin(
       }
     }
 
-    return super.migrateData(source);
+    return super.migrateData(source, ...args);
   }
 
   /**

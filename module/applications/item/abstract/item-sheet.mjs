@@ -133,6 +133,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       ],
       templates: [
         "systems/pf1/templates/internal/content-source-view.hbs",
+        "systems/pf1/templates/internal/header-notifications.hbs",
         "systems/pf1/templates/items/parts/item-actions.hbs",
         "systems/pf1/templates/items/parts/item-advanced.hbs",
         "systems/pf1/templates/items/parts/item-alignments.hbs",
@@ -166,7 +167,6 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
         "systems/pf1/templates/items/parts/item-action-summary.hbs",
         "systems/pf1/templates/items/parts/item-resistances.hbs",
         "systems/pf1/templates/items/parts/item-summary.hbs",
-        "systems/pf1/templates/apps/script-category-select.hbs",
         "systems/pf1/templates/tooltips/item-weight-tooltip.hbs",
         "systems/pf1/templates/tooltips/item-price-tooltip.hbs",
       ],
@@ -273,6 +273,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
 
     const context = {
       ...(await super._prepareContext(options)),
+      notifications: [],
       actor,
       item,
       document: item, // Reference used by unknown data
@@ -301,6 +302,15 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       tabs: {},
       showIdentified: this.showIdentified,
     };
+
+    if (this.item.system._status?.migration) {
+      context.notifications.push({
+        id: "need-migration",
+        css: "migration error",
+        text: _loc("PF1.Migration.Warnings.NeedCommit"),
+        // TODO: Click handler for running migration on this document specifically?
+      });
+    }
 
     for (const groupId of Object.keys(this.constructor.TABS)) {
       context.tabs[groupId] = this._prepareTabs(groupId);
@@ -1575,6 +1585,19 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   }
 
   /**
+   * Override to declare sheet uneditable if there's fragile migrations pending.
+   *
+   * @override
+   * @hidden
+   * @category Foundry API
+   */
+  get isEditable() {
+    const editable = super.isEditable;
+    if (editable && this.item.system._status?.migration) return false;
+    return editable;
+  }
+
+  /**
    * By default, returns true only for GM
    *
    * @override
@@ -2282,6 +2305,8 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   static async _onItemSelector(event, target) {
     event.preventDefault();
 
+    if (this.isEditable) return;
+
     if (!this.item.isOwner) return void ui.notifications.warn("PF1.Error.NoItemPermission", { localize: true });
 
     const { type, subType, category, empty, title, name } = target.dataset;
@@ -2433,6 +2458,9 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
    */
   static _onEditChange(event, target) {
     event.preventDefault();
+
+    if (this.isEditable) return;
+
     const el = event.target;
     const changeId = el.closest("[data-change-id]").dataset.changeId;
     const change = this.item.changes.get(changeId);
@@ -2456,6 +2484,8 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
    */
   static _onDuplicateChange(event, target) {
     event.preventDefault();
+
+    if (this.isEditable) return;
 
     const tooltip = target.closest(".locked-tooltip");
     game.tooltip.dismissLockedTooltip(tooltip);
@@ -2518,6 +2548,8 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   static async _onCreateChange(event, target) {
     event.preventDefault();
 
+    if (this.isEditable) return;
+
     const [change] = await pf1.models.components.Change.create([{ modifier: "untyped" }], { parent: this.item });
 
     if (change) pf1.applications.ChangeEditor.wait({ change, document: this.item });
@@ -2534,6 +2566,8 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
    */
   static async _onCreateContextNote(event, target) {
     event.preventDefault();
+
+    if (!this.isEditable) return;
 
     const item = this.item;
     const notes = item.system.contextNotes;
@@ -2561,6 +2595,8 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
    * @returns {void}
    */
   static async _onEditContextNote(event, target) {
+    if (!this.isEditable) return;
+
     const { contextNoteId } = target.dataset;
 
     return pf1.applications.ContextNoteEditor.wait({ document: this.item, noteId: contextNoteId });

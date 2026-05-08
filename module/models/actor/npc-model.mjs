@@ -69,7 +69,7 @@ export class NPCModel extends BaseCharacterModel {
    * @hidden
    * @category Foundry API
    */
-  static migrateData(source) {
+  static migrateData(source, ...args) {
     // Migrate old plain CR
     const cr = source.details?.cr;
     if (cr) {
@@ -87,7 +87,7 @@ export class NPCModel extends BaseCharacterModel {
       }
     }
 
-    return super.migrateData(source);
+    return super.migrateData(source, ...args);
   }
 
   /**

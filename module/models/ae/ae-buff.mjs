@@ -35,7 +35,8 @@ export class AEBuffModel extends AEBaseModel {
    * @hidden
    */
   async _preUpdate(changed, context, user) {
-    await super._preUpdate(changed, context, user);
+    const result = await super._preUpdate(changed, context, user);
+    if (result === false) return false;
 
     // Buff trackers do not support disabling themselves.
     delete changed.disabled;

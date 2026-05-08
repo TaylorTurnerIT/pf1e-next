@@ -38,7 +38,7 @@ export class ActionItemModel extends BaseItemModel {
     return schema;
   }
 
-  static migrateData(source) {
+  static migrateData(source, ...args) {
     // Added with PF1 vNEXT
     // attackNotes & effectNotes to singular notes record
     if ((source.notes === undefined && source.attackNotes?.length) || source.effectNotes?.length) {
@@ -50,10 +50,12 @@ export class ActionItemModel extends BaseItemModel {
       for (const text of source.effectNotes ?? []) {
         source.notes[foundry.utils.randomID()] = { text, type: "effect" };
       }
+
+      foundry.utils.setProperty(source, "_status.migration.notes", true);
     }
 
-    // Added with PF1 vNEXT
-    // Action array to record
+    // @since PF1 vNEXT
+    // Convert Array<Action> to Record<string,Action>
     if (Array.isArray(source.actions)) {
       const actions = {};
       let sort = 0;
@@ -67,9 +69,10 @@ export class ActionItemModel extends BaseItemModel {
         actions[action._id] = action;
       }
       source.actions = actions;
+      foundry.utils.setProperty(source, "_status.migration.actions", true);
     }
 
-    return super.migrateData(source);
+    return super.migrateData(source, ...args);
   }
 
   /** @override */

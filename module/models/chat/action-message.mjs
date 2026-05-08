@@ -41,7 +41,7 @@ export class ActionMessageModel extends ItemMessageModel {
    * @override
    * @hidden
    */
-  static migrateData(source) {
+  static migrateData(source, ...args) {
     // Old flag metadata
     if (typeof source.action === "string") {
       source.action = { id: source.action };
@@ -53,7 +53,7 @@ export class ActionMessageModel extends ItemMessageModel {
       source.save.dc ??= source.action?.dc;
     }
 
-    return super.migrateData(source);
+    return super.migrateData(source, ...args);
   }
 
   static pruneData(source) {

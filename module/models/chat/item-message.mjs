@@ -28,7 +28,7 @@ export class ItemMessageModel extends BaseMessageModel {
    * @override
    * @hidden
    */
-  static migrateData(source) {
+  static migrateData(source, ...args) {
     if (typeof source.item === "string") {
       source.item = { id: source.item };
     }
@@ -37,7 +37,7 @@ export class ItemMessageModel extends BaseMessageModel {
       source.templates ??= [source.template];
     }
 
-    return super.migrateData(source);
+    return super.migrateData(source, ...args);
   }
 
   /** @inheritDoc */

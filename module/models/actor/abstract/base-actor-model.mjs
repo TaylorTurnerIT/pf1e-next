@@ -9,6 +9,43 @@ import { CompactingMixin } from "@models/mixins/compacting-mixin.mjs";
  * @hideconstructor
  */
 export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataModel) {
+  static defineSchema() {
+    return {
+      _status: new foundry.data.fields.ObjectField({
+        readonly: true,
+        initial: undefined,
+      }),
+    };
+  }
+
+  /**
+   * @override
+   * @hidden
+   * @category Foundry API
+   * @param {*} changed
+   * @param {*} context
+   * @param {*} user
+   * @returns
+   */
+  async _preUpdate(changed, context, user) {
+    const result = await super._preUpdate(changed, context, user);
+    if (result === false) return false;
+
+    if (!changed.system) return;
+    if (context.diff === false || context.recursive === false) return; // Don't diff if we were told not to diff
+
+    if (changed.system && this._status?.migration) {
+      if (!(changed.system instanceof foundry.data.operators.ForcedReplacement)) {
+        console.error(
+          "%s [%s] update prevented due to pending fragile migrations.",
+          this.parent.name,
+          this.parent.uuid
+        );
+        return false;
+      }
+    }
+  }
+
   /**
    * Prepare resource structure.
    *

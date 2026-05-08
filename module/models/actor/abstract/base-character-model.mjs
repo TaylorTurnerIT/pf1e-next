@@ -24,6 +24,7 @@ export class BaseCharacterModel extends BaseActorModel {
     const integer = true;
 
     return {
+      ...super.defineSchema(),
       abilities: new fields.TypedObjectField(
         new fields.SchemaField({
           value: new fields.NumberField({ integer, nullable, required: false, min: 0, initial: 10 }),
@@ -373,7 +374,7 @@ export class BaseCharacterModel extends BaseActorModel {
    * @override
    * @hidden
    */
-  static migrateData(source) {
+  static migrateData(source, options, ...args) {
     // Boolean & Dictionary flags
     if (source.flags) {
       // TODO: Convert bFlags to Set
@@ -613,9 +614,12 @@ export class BaseCharacterModel extends BaseActorModel {
     // BUG: This causes bad state until `==` update is run since server doesn't know any of this.
     if (source.attributes?.spells?.spellbooks) {
       source.spells ??= source.attributes?.spells?.spellbooks;
+      if (options.partial === false) {
+        foundry.utils.setProperty(source, "_status.migration.spells", true);
+      }
     }
 
-    return super.migrateData(source);
+    return super.migrateData(source, options, ...args);
   }
 
   /**

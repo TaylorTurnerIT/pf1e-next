@@ -223,7 +223,8 @@ export class SpellModel extends ActionItemModel {
    * @param {User} user - Triggering user
    */
   async _preUpdate(changed, context, user) {
-    await super._preUpdate(changed, context, user);
+    const result = await super._preUpdate(changed, context, user);
+    if (result === false) return false;
 
     if (!changed.system) return;
     if (context.diff === false || context.recursive === false) return; // Don't diff if we were told not to diff
@@ -264,7 +265,7 @@ export class SpellModel extends ActionItemModel {
    * @override
    * @hidden
    */
-  static migrateData(source) {
+  static migrateData(source, ...args) {
     // Since 2023-01-05
     // Remove autoDeductCharges to plain charge cost
     if (source.uses) {
@@ -357,7 +358,7 @@ export class SpellModel extends ActionItemModel {
       }
     }
 
-    return super.migrateData(source);
+    return super.migrateData(source, ...args);
   }
 
   /** @override */

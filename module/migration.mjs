@@ -973,6 +973,9 @@ export async function migrateActor(actor) {
   if (!foundry.utils.isEmpty(resourceUpdateData)) {
     await actor.updateEmbeddedDocuments("Item", resourceUpdateData, contextMarker());
   }
+
+  // TODO: Use modifyBatch()
+
   console.debug("PF1 | Migration | Finished |", actor.name, actor.uuid);
 }
 
@@ -1071,9 +1074,11 @@ export async function migrateActorData(actorData, token, { actor, prune = false,
 
   const updateData = {};
 
+  const isFragile = !!actorData.system?._status?.migration;
+
   // Handle data models
   const model = CONFIG.Actor.dataModels[actorData.type];
-  if (prune) {
+  if (prune || isFragile) {
     const systemData = actor?.toObject().system ?? new model(actorData.system).toObject();
     model.pruneData?.(systemData);
     updateData.system = _replace(systemData);
@@ -1258,10 +1263,12 @@ export async function migrateItemData(itemData, actor = null, { item, _depth = 0
   /** @type {SystemData} */
   let systemUpdate = {};
 
+  const isFragile = !!itemData.system?._status?.migration;
+
   // Handle data models
   /** @type {foundry.abstract.TypeDataModel} */
   const model = CONFIG.Item.dataModels[itemData.type];
-  if (prune) {
+  if (prune || isFragile) {
     const systemUpdate = item?.toObject().system ?? new model(itemData.system).toObject();
     model.pruneData(systemUpdate);
     itemData.system = systemUpdate;
@@ -1416,9 +1423,12 @@ export async function migrateContainer(container) {
   else if (container.pack) context.pack = container.pack;
   // Items directory works as is
 
+  const systemData = container.system.toObject();
+  delete systemData.system._stats?.migration?.inventoryItems;
+  delete systemData.system._stats?.migration?.items;
+
   // Clear data
   const itemUpdate = {
-    flags: { pf1: { pendingMigration: { items: _del, inventoryItems: _del } } },
     system: _replace(container.system.toObject()),
   };
 
@@ -1469,9 +1479,6 @@ function migrateContainerContents(container, item, items, ids, collection, _dept
     delete item.system?.items;
   }
 
-  delete item.flags.pf1.pendingMigration?.inventoryItems;
-  delete item.flags.pf1.pendingMigration?.items;
-
   for (const cItem of oldItems) {
     migrateContainerContents(item, cItem, items, ids, collection, _depth + 1);
     items.push(cItem);
@@ -1489,12 +1496,13 @@ function getOldContainerContents(container) {
   // Convert to temporary document to invoke migrateData()
   if (!(container instanceof Item)) container = new Item.implementation(foundry.utils.deepClone(container));
 
-  if (!container.flags.pf1?.pendingMigration) return [];
+  const migrations = container.system._stats?.migration;
+  if (!migrations) return [];
 
   // v10 and prior array inventory
-  const oldItems = container.flags.pf1.pendingMigration.inventoryItems ?? [];
+  const oldItems = migrations.inventoryItems ?? [];
   // v11 record inventory
-  const oldItemsV11 = container.flags.pf1.pendingMigration.items;
+  const oldItemsV11 = migrations.items;
   if (oldItemsV11 && Object.keys(oldItemsV11).length) {
     for (const [key, cItemData] of Object.entries(oldItemsV11)) {
       cItemData._id = key;
@@ -1748,24 +1756,23 @@ export async function migrateSceneActors(scene, { fast = true, state = null, tra
  *
  * @param {ItemData} itemData
  * @param {UpdateData} updateData
- * @param {SystemData} systemData
+ * @param {SystemData} systemUpdate
  *
  * @since PF1 vNEXT
  */
-function _migrateLootToAmmo(itemData, updateData, systemData) {
+function _migrateLootToAmmo(itemData, updateData, systemUpdate) {
   updateData.type = "ammo";
 
-  const pending = itemData.flags?.pf1?.pendingMigration;
+  const pending = itemData.system._status?.migration;
   if (pending) {
-    systemData.subType = pending.subType;
-    systemData.abundant = pending.abundant;
-    systemData.recoverChance = pending.recoverChance;
-    foundry.utils.setProperty(updateData, "flags.pf1.pendingMigration", _del); // Does nothing, this exists as soft migration
+    systemUpdate.subType = pending.subType;
+    systemUpdate.abundant = pending.abundant;
+    systemUpdate.recoverChance = pending.recoverChance;
   }
 
   const abundant = itemData.flags?.pf1?.abundant;
   if (abundant !== undefined) {
-    systemData.abundant ??= abundant;
+    systemUpdate.abundant ??= abundant;
     foundry.utils.setProperty(updateData, "flags.pf1.abundant", _del);
   }
 }
@@ -1776,38 +1783,38 @@ function _migrateLootToAmmo(itemData, updateData, systemData) {
  *
  * @param {ItemData} itemData
  * @param {UpdateData} updateData
- * @param {SystemData} systemData
+ * @param {SystemData} systemUpdate
  *
  * @since PF1 vNEXT
  */
-function _migrateClassAssociationsToSupplements(itemData, updateData, systemData) {
+function _migrateClassAssociationsToSupplements(itemData, updateData, systemUpdate) {
   const oldClassAssociations = itemData.flags?.pf1?.pendingMigration?.classAssociations;
   if (!oldClassAssociations) return;
 
-  systemData.links ??= {};
-  systemData.links.supplements = [...(systemData.links?.supplements ?? []), ...oldClassAssociations];
+  systemUpdate.links ??= {};
+  systemUpdate.links.supplements = [...(systemUpdate.links?.supplements ?? []), ...oldClassAssociations];
 
   foundry.utils.setProperty(updateData, "flags.pf1.pendingMigration", _del);
 }
 
-function _migrateItemDefaultAmmo(itemData, updateData) {
+function _migrateItemDefaultAmmo(itemData, systemUpdate) {
   const ammoId = itemData.flags?.pf1?.defaultAmmo;
   if (ammoId === undefined) return;
 
   if (!itemData.system?.ammo?.default) {
-    foundry.utils.setProperty(updateData, "system.ammo.default", ammoId);
+    foundry.utils.setProperty(systemUpdate, "system.ammo.default", ammoId);
   }
-  foundry.utils.setProperty(updateData, "flags.pf1.defaultAmmo", _del);
+  foundry.utils.setProperty(systemUpdate, "flags.pf1.defaultAmmo", _del);
 }
 
 /**
  * Migrate sim/mar to simple/martial
  *
  * @param {object & { system: { weaponProf: Array<WeaponProficiency>} }} itemData
- * @param {*} updateData
+ * @param {*} systemUpdate
  * @since PF1 v10
  */
-function _migrateItemProficiencies(itemData, updateData) {
+function _migrateItemProficiencies(itemData, systemUpdate) {
   const wprof = itemData.system.weaponProf;
 
   if (wprof?.length) {
@@ -1819,7 +1826,7 @@ function _migrateItemProficiencies(itemData, updateData) {
     const oldKeys = new Set(Object.keys(wprofmap));
     if (wprof.some((p) => oldKeys.has(p))) {
       foundry.utils.setProperty(
-        updateData,
+        systemUpdate,
         "system.weaponProf",
         wprof.map((p) => wprofmap[p] || p)
       );
@@ -1831,9 +1838,9 @@ function _migrateItemProficiencies(itemData, updateData) {
  * Migrate old UUIDs according to moved records.
  *
  * @param {object & { system: { links: Record<string, Array<pf1.models.components.LinkData>> } } } itemData
- * @param {object} updateData
+ * @param {object} systemUpdate
  */
-function _migrateItemLinkUUIDs(itemData, updateData) {
+function _migrateItemLinkUUIDs(itemData, systemUpdate) {
   for (const [category, links] of Object.entries(itemData.system.links ?? {})) {
     if (!links) continue; // v14 can cause values to be undefined
 
@@ -1847,7 +1854,7 @@ function _migrateItemLinkUUIDs(itemData, updateData) {
     }
 
     if (modified) {
-      foundry.utils.setProperty(updateData, `system.links.${category}`, newLinks);
+      foundry.utils.setProperty(systemUpdate, `system.links.${category}`, newLinks);
     }
   }
 }
@@ -1856,10 +1863,10 @@ function _migrateItemLinkUUIDs(itemData, updateData) {
  * Migrate skill targets with .subSkills. to ones without
  *
  * @param {object & { system: { contextNotes: Record<string, pf1.models.components.ContextNoteData> } } } itemData
- * @param {object} updateData
+ * @param {object} systemUpdate
  * @since PF1 v10
  */
-function _migrateItemContextNoteTargets(itemData, updateData) {
+function _migrateItemContextNoteTargets(itemData, systemUpdate) {
   if (!itemData.system?.contextNotes) return;
 
   for (const [key, note] of Object.entries(itemData.system.contextNotes)) {
@@ -1867,37 +1874,37 @@ function _migrateItemContextNoteTargets(itemData, updateData) {
 
     if (/^skill\..+\.subSkills\..+$/.test(note.target)) {
       const newTarget = note.target.replace(".subSkills.", ".");
-      foundry.utils.setProperty(updateData, `system.contextNotes.${key}.target`, newTarget);
+      foundry.utils.setProperty(systemUpdate, `system.contextNotes.${key}.target`, newTarget);
     }
   }
 }
 
 /**
  * @param {object} itemData
- * @param {object} updateData
+ * @param {object} systemUpdate
  * @since PF1 vNEXT
  */
-function _migrateItemChanges(itemData, updateData) {
+function _migrateItemChanges(itemData, systemUpdate) {
   if (!itemData.system.changes) return;
 
   const operatorMap = { "+": "add", "=": "set", script: "add" };
 
   for (const [key, change] of Object.entries(itemData.system.changes)) {
     if (change.operator in operatorMap) {
-      foundry.utils.setProperty(updateData, `changes.${key}.operator`, operatorMap[change.operator]);
+      foundry.utils.setProperty(systemUpdate, `changes.${key}.operator`, operatorMap[change.operator]);
     }
 
     // concn.bookId -> concentration.book.bookId
     if (change.target?.startsWith("concn.")) {
       const target = change.target.split(".");
       const newTarget = ["concentration", "book", target.at(-1)].join(".");
-      foundry.utils.setProperty(updateData, `changes.${key}.target`, newTarget);
+      foundry.utils.setProperty(systemUpdate, `changes.${key}.target`, newTarget);
     }
     // Replace targets with .subSkills. for ones without
     // @since PF1 v10
     else if (change.target?.includes(".subSkills.")) {
       const newTarget = change.target.replace(".subSkills.", ".");
-      foundry.utils.setProperty(updateData, `changes.${key}.target`, newTarget);
+      foundry.utils.setProperty(systemUpdate, `changes.${key}.target`, newTarget);
     }
 
     // Remove use of penalty modifier type
@@ -1912,18 +1919,18 @@ function _migrateItemChanges(itemData, updateData) {
   }
 }
 
-function _migrateSavingThrowTypes(ent, updateData) {
-  if (!ent.system?.save) return;
+function _migrateSavingThrowTypes(itemData, systemUpdate) {
+  if (!itemData.system?.save) return;
 
-  if (!ent.system.save.type && ent.system.save.description?.length) {
-    const desc = ent.system.save.description;
-    if (/REF/i.test(desc)) foundry.utils.setProperty(updateData, "save.type", "ref");
-    else if (/FORT/i.test(desc)) foundry.utils.setProperty(updateData, "save.type", "fort");
-    else if (/WILL/i.test(desc)) foundry.utils.setProperty(updateData, "save.type", "will");
+  if (!itemData.system.save.type && itemData.system.save.description?.length) {
+    const desc = itemData.system.save.description;
+    if (/REF/i.test(desc)) foundry.utils.setProperty(systemUpdate, "save.type", "ref");
+    else if (/FORT/i.test(desc)) foundry.utils.setProperty(systemUpdate, "save.type", "fort");
+    else if (/WILL/i.test(desc)) foundry.utils.setProperty(systemUpdate, "save.type", "will");
   }
 }
 
-async function _migrateItemLinks(itemData, updateData, { item, actor }) {
+async function _migrateItemLinks(itemData, systemUpdate, { item, actor }) {
   const linkData = itemData.system.links;
   if (!linkData) return;
 
@@ -2017,7 +2024,7 @@ async function _migrateItemLinks(itemData, updateData, { item, actor }) {
 
     if (updated) {
       foundry.utils.setProperty(
-        updateData,
+        systemUpdate,
         `links.${linkType}`,
         links.filter((i) => i._delete !== true)
       );
@@ -2185,18 +2192,18 @@ function _migrateActionExtraAttacks(action, itemData, options) {
 
 /**
  * @param {object} itemData
- * @param {object} updateData
+ * @param {object} systemUpdate
  * @since PF1 v10
  */
-function _migrateItemLimitedUses(itemData, updateData) {
+function _migrateItemLimitedUses(itemData, systemUpdate) {
   // Only physical items have single use, convert use cases to 1 charge
   const model = CONFIG.Item.dataModels[itemData.type];
   const isPhysical = model?.metadata?.isPhysical ?? false;
 
   if (!isPhysical) {
     if (itemData.system.uses?.per === "single") {
-      foundry.utils.setProperty(updateData, "uses.per", "charges");
-      foundry.utils.setProperty(updateData, "uses.maxFormula", "1");
+      foundry.utils.setProperty(systemUpdate, "uses.per", "charges");
+      foundry.utils.setProperty(systemUpdate, "uses.maxFormula", "1");
     }
   }
 }
@@ -2377,7 +2384,7 @@ function _migrateActorSheetSelection(actorData, updateData) {
   foundry.utils.setProperty(updateData, "flags.core.sheetClass", `pf1.${newName}`);
 }
 
-function _migrateItemMaterials(itemData, updateData) {
+function _migrateItemMaterials(itemData, systemUpdate) {
   for (const materialPath of ["material", "armor.material"]) {
     const material = foundry.utils.getProperty(itemData.system, materialPath);
     if (!material) continue;
@@ -2391,9 +2398,9 @@ function _migrateItemMaterials(itemData, updateData) {
       // Since PF1 v10.3
       if (addons.includes(tg)) {
         addons = addons.filter((ma) => ma !== tg);
-        foundry.utils.setProperty(updateData, `system.${materialPath}.addon`, addons);
+        foundry.utils.setProperty(systemUpdate, `system.${materialPath}.addon`, addons);
         if (!itemData.system.material?.normal?.value) {
-          foundry.utils.setProperty(updateData, `system.${materialPath}.normal.value`, tg);
+          foundry.utils.setProperty(systemUpdate, `system.${materialPath}.normal.value`, tg);
         }
       }
     }
@@ -2402,7 +2409,7 @@ function _migrateItemMaterials(itemData, updateData) {
     // Since PF1 v10.5
     if (addons?.some((ma) => !!materialChanges[ma])) {
       foundry.utils.setProperty(
-        updateData,
+        systemUpdate,
         `${materialPath}.addon`,
         addons.map((ma) => materialChanges[ma] ?? ma)
       );
@@ -2410,7 +2417,7 @@ function _migrateItemMaterials(itemData, updateData) {
 
     const newMat = materialChanges[material?.normal?.value];
     if (newMat) {
-      foundry.utils.setProperty(updateData, `${materialPath}.normal.value`, newMat);
+      foundry.utils.setProperty(systemUpdate, `${materialPath}.normal.value`, newMat);
     }
   }
 }

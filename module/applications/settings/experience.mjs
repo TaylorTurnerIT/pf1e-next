@@ -49,12 +49,12 @@ export class ExperienceConfigModel extends foundry.abstract.DataModel {
    * @override
    * @hidden
    */
-  static migrateData(source) {
+  static migrateData(source, ...args) {
     source.disable ??= source.disableExperienceTracking;
     if (source.track === "customFormula") source.track = "custom";
     source.openDistributor ??= source.openXpDistributor;
 
-    return super.migrateData(source);
+    return super.migrateData(source, ...args);
   }
 }
 

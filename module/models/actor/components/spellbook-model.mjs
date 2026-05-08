@@ -103,7 +103,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
    * @override
    * @hidden
    */
-  static migrateData(source) {
+  static migrateData(source, ...args) {
     // ⚠️ .cl.base merging to .cl.formula migration removed
     // It was added back on 2020-12-11 (0.76.8)
     // But would cause infinite migration loop adding the old value in until pruning was run.
@@ -183,7 +183,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
       source.autoSlots ??= source.autoSpellLevelCalculation;
     }
 
-    return super.migrateData(source);
+    return super.migrateData(source, ...args);
   }
 
   /** @inheritDoc */

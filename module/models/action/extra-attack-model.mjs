@@ -22,14 +22,14 @@ export class ExtraAttackModel extends CompactingMixin(foundry.abstract.DataModel
    * @override
    * @hidden
    */
-  static migrateData(source) {
+  static migrateData(source, ...args) {
     // Convert very old tuple format
     if (Array.isArray(source)) {
       const [formula, name] = source;
       source = { formula, name };
     }
 
-    return super.migrateData(source);
+    return super.migrateData(source, ...args);
   }
 
   /**

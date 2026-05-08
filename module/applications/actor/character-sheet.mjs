@@ -69,6 +69,26 @@ export class CharacterSheetPF extends BaseCharacterSheetPF {
 
     context.hasClasses = this.actor.itemTypes.class.length > 0;
 
+    if (!context.hasClasses) {
+      context.notifications.push({
+        id: "missing-classes",
+        css: "charactermancer warning",
+        text: game.i18n.localize("PF1.Charactermancer.FirstClass.Missing"),
+        // TODO: Click behaviour for launching some mini tutorial and focus summary tab?
+      });
+    }
+
+    context.notifications.push(
+      {
+        css: "error",
+        text: "Shit happens",
+      },
+      {
+        css: "warning",
+        text: "Things looking grim",
+      }
+    );
+
     // Add level up buttons to classes
     if (xpSettings.disable !== true && context.hasClasses) {
       const xp = this.actor.system.details?.xp;

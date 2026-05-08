@@ -32,18 +32,20 @@ export class LootModel extends PhysicalItemModel {
     return schema;
   }
 
-  static _migrateParentData(source) {
-    if (!source.type || !source._id || !source.system) return;
-
-    if (source.system.subType === "ammo") {
-      source.flags ??= {};
-      source.flags.pf1 ??= {};
-      source.flags.pf1.pendingMigration ??= {};
-
-      source.flags.pf1.pendingMigration.subType ??= source.system.extraType;
-      source.flags.pf1.pendingMigration.abundant ??= source.system.abundant ?? source.flags.pf1.abundant;
-      source.flags.pf1.pendingMigration.recoverChance ??= source.system.recoverChance;
+  static migrateData(source, options, ...args) {
+    if (options.partial === false) {
+      if (source.subType === "ammo") {
+        foundry.utils.setProperty(source, "_status.migration.ammo", true);
+      }
+      if (source.extraType) {
+        foundry.utils.setProperty(source, "_status.migration.subType", source.extraType);
+      }
+      if (source.recoverChance) {
+        foundry.utils.setProperty(source, "_status.migration.recoverChance", source.recoverChance);
+      }
     }
+
+    return super.migrateData(source, options, ...args);
   }
 
   /** @inheritDoc */

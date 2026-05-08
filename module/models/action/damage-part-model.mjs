@@ -28,7 +28,7 @@ export class DamagePartModel extends CompactingMixin(PreparedModel) {
    * @override
    * @hidden
    */
-  static migrateData(source) {
+  static migrateData(source, ...args) {
     // Since v9, convert old array format of [formula, types] tuple into object
     if (Array.isArray(source)) {
       const [formula, type] = source;
@@ -44,7 +44,7 @@ export class DamagePartModel extends CompactingMixin(PreparedModel) {
       }
     }
 
-    return super.migrateData(source);
+    return super.migrateData(source, ...args);
   }
 
   /**

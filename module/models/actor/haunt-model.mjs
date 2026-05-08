@@ -14,6 +14,7 @@ export class HauntModel extends BaseActorModel {
     const fields = foundry.data.fields;
 
     return {
+      ...super.defineSchema(),
       attributes: new fields.SchemaField({
         hp: new fields.SchemaField({
           base: new fields.NumberField({
@@ -112,7 +113,7 @@ export class HauntModel extends BaseActorModel {
    * @override
    * @hidden
    */
-  static migrateData(source) {
+  static migrateData(source, ...args) {
     // Migrate Alignment info
     const alignment = source.details?.alignment?.toLowerCase();
     if (alignment && alignment in pf1.config.alignments) {
@@ -161,7 +162,7 @@ export class HauntModel extends BaseActorModel {
       source.details.cr.offset = pf1.utils.CR.getStep(source.details.cr.base || 0);
     }
 
-    return super.migrateData(source);
+    return super.migrateData(source, ...args);
   }
 
   /**

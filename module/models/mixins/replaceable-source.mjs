@@ -22,7 +22,7 @@ export const ReplaceableSourceMixin = (Base) =>
       source = foundry.utils.deepClone(source);
 
       // Migrate
-      this.constructor.migrateData(source);
+      this.constructor.migrateData(source, { _pf1Replace: true });
       // Clean and prepare for replacement
       const cleanSource = this.constructor.cleanData(source);
 

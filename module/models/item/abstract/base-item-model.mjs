@@ -111,6 +111,10 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
         },
         { ...optional }
       ),
+      _status: new fields.ObjectField({
+        readonly: true,
+        initial: undefined,
+      }),
     };
   }
 
@@ -146,10 +150,23 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     context.adjustedSize = this.adjustsSize;
     context.adjustedVision = this.adjustsVision;
 
-    await super._preUpdate(changed, context, user);
+    const result = await super._preUpdate(changed, context, user);
+    if (result === false) return false;
 
     if (!changed.system) return;
     if (context.diff === false || context.recursive === false) return; // Don't diff if we were told not to diff
+
+    if (changed.system && this._status?.migration) {
+      console.log(changed, context);
+      if (!(changed.system instanceof foundry.data.operators.ForcedReplacement)) {
+        console.error(
+          "%s [%s] update prevented due to pending fragile migrations.",
+          this.parent.name,
+          this.parent.uuid
+        );
+        return false;
+      }
+    }
 
     // Ensure tag is not invalid
     // TODO: Move this to the field definition
@@ -227,16 +244,6 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
   }
 
   /**
-   * Parent datamodel (item document) migration
-   *
-   * AVOID USING THIS
-   *
-   * @abstract
-   * @param {object} _source - Document source data
-   */
-  static _migrateParentData(_source) {}
-
-  /**
    * Adjust temporary item before creation
    *
    * @abstract
@@ -268,7 +275,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
    * @hidden
    * @returns {object}
    */
-  static migrateData(source) {
+  static migrateData(source, ...args) {
     // Subtype
     // @since 2022-12-21
     // Abandoned migration as it depends on document type
@@ -410,6 +417,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
         notes[id] = note;
       }
       source.contextNotes = notes;
+      foundry.utils.setProperty(source, "_status.migration.contextNotes", true);
     }
 
     // @since PF vNEXT
@@ -422,10 +430,11 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
         scripts[id] = script;
       }
       source.scriptCalls = scripts;
+      foundry.utils.setProperty(source, "_status.migration.scripts", true);
     }
 
     // @since PF vNEXT
-    // Convert Change[] into Record<string,Change>
+    // Convert Array<Change> to Record<string,Change>
     if (Array.isArray(source.changes)) {
       const changes = {};
       for (const ch of source.changes) {
@@ -436,9 +445,10 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
         changes[id] = ch;
       }
       source.changes = changes;
+      foundry.utils.setProperty(source, "_status.migration.changes", true);
     }
 
-    return super.migrateData(source);
+    return super.migrateData(source, ...args);
   }
 
   /** @inheritDoc */

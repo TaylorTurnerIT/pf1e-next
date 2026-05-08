@@ -22,7 +22,7 @@ export class ContextNote extends foundry.abstract.DataModel {
    * @hidden
    * @param {ContextNoteData} source
    */
-  static migrateData(source) {
+  static migrateData(source, ...args) {
     // Tuple to object
     // Since ???
     if (Array.isArray(source)) {
@@ -40,7 +40,7 @@ export class ContextNote extends foundry.abstract.DataModel {
       }
     }
 
-    return super.migrateData(source);
+    return super.migrateData(source, ...args);
   }
 
   /**

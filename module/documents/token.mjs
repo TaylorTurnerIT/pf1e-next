@@ -14,7 +14,8 @@ export class TokenDocumentPF extends TokenDocument {
    * @param {User} user - Triggering user
    */
   async _preUpdate(changed, context, user) {
-    await super._preUpdate(changed, context, user);
+    const result = await super._preUpdate(changed, context, user);
+    if (result === false) return false;
 
     if (context.recursive === false) return;
 

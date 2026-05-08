@@ -113,7 +113,8 @@ export class ClassModel extends BaseItemModel {
    * @param {User} user - Triggering user
    */
   async _preUpdate(changed, context, user) {
-    await super._preUpdate(changed, context, user);
+    const result = await super._preUpdate(changed, context, user);
+    if (result === false) return false;
 
     if (!changed.system) return;
     if (context.diff === false || context.recursive === false) return; // Don't diff if we were told not to diff
@@ -132,7 +133,7 @@ export class ClassModel extends BaseItemModel {
    * @override
    * @hidden
    */
-  static migrateData(source) {
+  static migrateData(source, ...args) {
     // .levels to .level
     // Since 2022-08-02
     if (typeof source.levels === "number") {
@@ -159,27 +160,17 @@ export class ClassModel extends BaseItemModel {
       source.casting.domain ??= source.casting.domainSlots;
     }
 
-    return super.migrateData(source);
-  }
-
-  static _migrateParentData(source) {
-    if (!source.type || !source._id || !source.system) return;
-
-    /**
-     * Move classAssociations to supplements
-     *
-     * @since PF1 vNEXT
-     */
-    if (source.system.links?.classAssociations?.length) {
-      source.flags ??= {};
-      source.flags.pf1 ??= {};
-      source.flags.pf1.pendingMigration ??= {};
-      source.flags.pf1.pendingMigration.classAssociations ??= source.system.links.classAssociations;
-    }
-
     if (source.customHD?.length) {
-      source.progression ??= "custom";
+      source.progression ||= "custom";
     }
+
+    // Move classAssociations to supplements
+    // @since PF1 vNEXT
+    if (source.links?.classAssociations?.length) {
+      foundry.utils.setProperty(source, "_status.migration.classAssociations", source.links.classAssociations);
+    }
+
+    return super.migrateData(source, ...args);
   }
 
   /** @inheritDoc */

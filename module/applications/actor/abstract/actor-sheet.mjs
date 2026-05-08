@@ -356,6 +356,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
     const context = {
       ...(await super._prepareContext(options)),
+      notifications: [],
       edit: this.isEdit,
       play: this.isPlay,
       actor: this.actor,
@@ -390,6 +391,15 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       tabs: {},
       labels: this.actor.getLabels() ?? {},
     };
+
+    if (this.actor.system._status?.migration) {
+      context.notifications.push({
+        id: "need-migration",
+        css: "migration error",
+        text: _loc("PF1.Migration.Warnings.NeedCommit"),
+        // TODO: Click handler for running migration on this document specifically?
+      });
+    }
 
     for (const groupId of Object.keys(this.constructor.TABS)) {
       context.tabs[groupId] = this._prepareTabs(groupId);

@@ -69,13 +69,13 @@ export class ScriptCall extends CompactingMixin(ReplaceableSourceMixin(PreparedM
    * @override
    * @hidden
    */
-  static migrateData(source) {
+  static migrateData(source, ...args) {
     if (source.type === "macro") {
       source.name = "";
       source.img = "";
     }
 
-    return super.migrateData(source);
+    return super.migrateData(source, ...args);
   }
 
   /**

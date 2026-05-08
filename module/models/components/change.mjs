@@ -52,7 +52,7 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    * @override
    * @hidden
    */
-  static migrateData(source) {
+  static migrateData(source, ...args) {
     // Tuple to object
     if (Array.isArray(source)) {
       source = {
@@ -74,7 +74,7 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       delete source.modifier;
     }
 
-    return super.migrateData(source);
+    return super.migrateData(source, ...args);
   }
 
   /**

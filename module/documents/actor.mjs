@@ -2631,10 +2631,10 @@ export class ActorPF extends foundry.documents.Actor {
    * @hidden
    * @category Foundry API
    */
-  static migrateData(source) {
+  static migrateData(source, ...args) {
     pf1.migrations._preMigrateActorData(source);
 
-    return super.migrateData(source);
+    return super.migrateData(source, ...args);
   }
 
   /**
