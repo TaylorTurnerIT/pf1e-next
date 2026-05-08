@@ -114,11 +114,13 @@ export class ClassModel extends BaseItemModel {
    */
   async _preUpdate(changed, context, user) {
     await super._preUpdate(changed, context, user);
+
     if (!changed.system) return;
     if (context.diff === false || context.recursive === false) return; // Don't diff if we were told not to diff
 
     // Set level marker
-    if (changed.system.level !== undefined && changed.system.level !== this.level) {
+    // Must record it even if not changed in case of forced replacement
+    if (changed.system.level !== undefined) {
       context.pf1 ??= {};
       context.pf1.item ??= {};
       context.pf1.item[this.parent.id] ??= {};
