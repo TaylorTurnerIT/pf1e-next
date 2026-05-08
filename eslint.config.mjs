@@ -110,6 +110,9 @@ export default [
         pf1: "readonly",
         showdown: "readonly",
         ProseMirror: "readonly",
+        _del: "readonly",
+        _replace: "readonly",
+        _loc: "readonly",
       },
       ecmaVersion: 2025, // eslint-disable-line
       sourceType: "module",
