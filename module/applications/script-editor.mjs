@@ -224,8 +224,7 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
       // Delete name if it's the same as linked macro's
       // No need to cache it in the script call
       if (result.name === macro.name) {
-        delete scriptUpdate.name;
-        scriptUpdate["-=name"] = null;
+        scriptUpdate.name = _del;
       }
 
       this.scriptCall.update(scriptUpdate);

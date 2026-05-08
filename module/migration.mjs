@@ -177,12 +177,12 @@ function conformTypeUpdate(updateData, original) {
   if (!updateData.type) return;
   if (updateData.type === (original.type || "base")) return;
 
-  updateData["==system"] = foundry.utils.mergeObject(original.system, updateData.system, {
-    performDeletions: true,
-    inplace: false,
-  });
-
-  delete updateData.system;
+  updateData.system = _replace(
+    foundry.utils.mergeObject(original.system, updateData.system, {
+      performDeletions: true,
+      inplace: false,
+    })
+  );
 }
 
 /**
@@ -836,24 +836,24 @@ export async function migrateTokenData(tokenData, { token, marker = true }) {
 
   // Remove obsolete flags
   if (flags.lowLightVision !== undefined) {
-    updateData["flags.pf1.-=lowLightVision"] = null;
+    updateData["flags.pf1.lowLightVision"] = _del;
   }
   if (flags.lowLightVisionMultiplier !== undefined) {
-    updateData["flags.pf1.-=lowLightVisionMultiplier"] = null;
+    updateData["flags.pf1.lowLightVisionMultiplier"] = _del;
   }
   if (flags.lowLightVisionMultiplierBright !== undefined) {
-    updateData["flags.pf1.-=lowLightVisionMultiplierBright"] = null;
+    updateData["flags.pf1.lowLightVisionMultiplierBright"] = _del;
   }
 
   // Remove disabled but still in use flags
   if (flags.disableLowLight === false) {
-    updateData["flags.pf1.-=disableLowLight"] = null;
+    updateData["flags.pf1.disableLowLight"] = _del;
   }
   if (flags.staticSize === false) {
-    updateData["flags.pf1.-=staticSize"] = null;
+    updateData["flags.pf1.staticSize"] = _del;
   }
   if (flags.customVisionRules === false) {
-    updateData["flags.pf1.-=customVisionRules"] = null;
+    updateData["flags.pf1.customVisionRules"] = _del;
   }
 
   // Remove data from v9 vision handling
@@ -922,11 +922,11 @@ function _migrateActorSensesFromToken(actor, tokenUpdate, actorUpdate) {
 
   if (flags.lowLightVision) {
     foundry.utils.setProperty(actorUpdate, "system.traits.senses.ll.enabled", true);
-    foundry.utils.setProperty(tokenUpdate, "flags.pf1.-=lowLightVision", null);
+    foundry.utils.setProperty(tokenUpdate, "flags.pf1.lowLightVision", _del);
   }
   if (flags.lowLightVisionMultiplier > 0) {
     foundry.utils.setProperty(actorUpdate, "system.traits.senses.ll.multiplier.dim", flags.lowLightVisionMultiplier);
-    foundry.utils.setProperty(tokenUpdate, "flags.pf1.-=lowLightVisionMultiplier", null);
+    foundry.utils.setProperty(tokenUpdate, "flags.pf1.lowLightVisionMultiplier", _del);
   }
   if (flags.lowLightVisionMultiplierBright > 0) {
     foundry.utils.setProperty(
@@ -934,7 +934,7 @@ function _migrateActorSensesFromToken(actor, tokenUpdate, actorUpdate) {
       "system.traits.senses.ll.multiplier.bright",
       flags.lowLightVisionMultiplierBright
     );
-    foundry.utils.setProperty(tokenUpdate, "flags.pf1.-=lowLightVisionMultiplierBright", null);
+    foundry.utils.setProperty(tokenUpdate, "flags.pf1.lowLightVisionMultiplierBright", _del);
   }
 }
 
@@ -1003,7 +1003,7 @@ export async function migrateResourceLinkedItems(actor) {
       itemUpdates.push({ _id: child.id, "system.uses.source": item.system.tag });
     }
 
-    itemUpdates.push({ _id: item.id, "system.links.-=charges": null });
+    itemUpdates.push({ _id: item.id, "system.links.charges": _del });
   }
 
   return itemUpdates;
@@ -1073,15 +1073,16 @@ export async function migrateActorData(actorData, token, { actor, prune = false,
 
   // Handle data models
   const model = CONFIG.Actor.dataModels[actorData.type];
-  const isModel = !!model;
-  if (isModel && prune) {
-    if (actor) updateData["==system"] = actor.toObject().system;
-    else updateData["==system"] = new model(actorData.system).toObject();
-    model.pruneData?.(updateData["==system"]);
+  if (prune) {
+    const systemData = actor?.toObject().system ?? new model(actorData.system).toObject();
+    model.pruneData?.(systemData);
+    updateData.system = _replace(systemData);
+  } else {
+    updateData.system = {};
   }
 
   // Do other less important migrations
-  migrateActorSystemData(actorData, updateData, token, actor);
+  _migrateActorSystemData(actorData, updateData, token, actor);
   _migrateActorSheetSelection(actorData, updateData);
 
   // Migrate Owned Items
@@ -1120,7 +1121,7 @@ export async function migrateActorData(actorData, token, { actor, prune = false,
   return updateData;
 }
 
-function migrateActorSystemData(actorData, updateData, token, actor) {
+function _migrateActorSystemData(actorData, updateData, token, actor) {
   _migrateActorSkillJournals(actorData, updateData);
   _migrateActorFlags(actorData, updateData);
 }
@@ -1191,7 +1192,7 @@ export async function _migrateItemDataActiveEffects(itemData, updateData) {
     if (itemData.type === "buff") {
       if (effect.flags?.pf1?.tracker && effect.type === "base") {
         updateData.type = "buff";
-        updateData["flags.pf1.-=tracker"] = null;
+        updateData["flags.pf1.tracker"] = _del;
       }
     }
 
@@ -1213,7 +1214,7 @@ export async function _migrateItemDataActiveEffects(itemData, updateData) {
         }
       }
 
-      updateData["flags.pf1.-=duration"] = null;
+      updateData["flags.pf1.duration"] = _del;
     }
 
     if (!foundry.utils.isEmpty(updateData)) {
@@ -1260,19 +1261,14 @@ export async function migrateItemData(itemData, actor = null, { item, _depth = 0
   // Handle data models
   /** @type {foundry.abstract.TypeDataModel} */
   const model = CONFIG.Item.dataModels[itemData.type];
-  const isModel = !!model;
-  if (isModel) {
-    if (prune) {
-      if (item) updateData["==system"] = item.toObject().system;
-      else updateData["==system"] = new model(itemData.system).toObject();
-      model.pruneData(updateData["==system"]);
-      // Re-assign reference
-      itemData.system = updateData["==system"];
-      systemUpdate = updateData["==system"];
-    } else {
-      updateData.system = {};
-      systemUpdate = updateData.system;
-    }
+  if (prune) {
+    const systemUpdate = item?.toObject().system ?? new model(itemData.system).toObject();
+    model.pruneData(systemUpdate);
+    itemData.system = systemUpdate;
+    updateData.system = _replace(systemUpdate);
+  } else {
+    updateData.system = {};
+    systemUpdate = updateData.system;
   }
 
   _migrateSavingThrowTypes(itemData, systemUpdate);
@@ -1422,8 +1418,8 @@ export async function migrateContainer(container) {
 
   // Clear data
   const itemUpdate = {
-    flags: { pf1: { pendingMigration: { "-=items": null, "-=inventoryItems": null } } },
-    "==system": container.system.toObject(),
+    flags: { pf1: { pendingMigration: { items: _del, inventoryItems: _del } } },
+    system: _replace(container.system.toObject()),
   };
 
   const created = await Item.create(items, context);
@@ -1764,13 +1760,13 @@ function _migrateLootToAmmo(itemData, updateData, systemData) {
     systemData.subType = pending.subType;
     systemData.abundant = pending.abundant;
     systemData.recoverChance = pending.recoverChance;
-    foundry.utils.setProperty(updateData, "flags.pf1.-=pendingMigration", null); // Does nothing, this exists as soft migration
+    foundry.utils.setProperty(updateData, "flags.pf1.pendingMigration", _del); // Does nothing, this exists as soft migration
   }
 
   const abundant = itemData.flags?.pf1?.abundant;
   if (abundant !== undefined) {
     systemData.abundant ??= abundant;
-    foundry.utils.setProperty(updateData, "flags.pf1.-=abundant", null);
+    foundry.utils.setProperty(updateData, "flags.pf1.abundant", _del);
   }
 }
 
@@ -1791,7 +1787,7 @@ function _migrateClassAssociationsToSupplements(itemData, updateData, systemData
   systemData.links ??= {};
   systemData.links.supplements = [...(systemData.links?.supplements ?? []), ...oldClassAssociations];
 
-  foundry.utils.setProperty(updateData, "flags.pf1.-=pendingMigration", null);
+  foundry.utils.setProperty(updateData, "flags.pf1.pendingMigration", _del);
 }
 
 function _migrateItemDefaultAmmo(itemData, updateData) {
@@ -1801,7 +1797,7 @@ function _migrateItemDefaultAmmo(itemData, updateData) {
   if (!itemData.system?.ammo?.default) {
     foundry.utils.setProperty(updateData, "system.ammo.default", ammoId);
   }
-  foundry.utils.setProperty(updateData, "flags.pf1.-=defaultAmmo", null);
+  foundry.utils.setProperty(updateData, "flags.pf1.defaultAmmo", _del);
 }
 
 /**
@@ -2205,16 +2201,12 @@ function _migrateItemLimitedUses(itemData, updateData) {
   }
 }
 
-function _migrateActorSkillJournals(ent, updateData) {
+function _migrateActorSkillJournals(actorData, updateData) {
   // Adapt updates to existing update data
-  let systemUpdate = updateData["==system"] ?? updateData.system;
-  if (!systemUpdate) {
-    updateData.system = {};
-    systemUpdate = updateData.system;
-  }
+  const systemUpdate = updateData.system;
 
   const reOldJournalFormat = /^[a-zA-Z0-9]+$/;
-  for (const [skillKey, sklData] of Object.entries(ent.system.skills ?? {})) {
+  for (const [skillKey, sklData] of Object.entries(actorData.system.skills ?? {})) {
     if (!sklData) continue;
     for (const [subSkillKey, subSklData] of Object.entries(sklData.subSkills ?? {})) {
       if (!subSklData) continue;
@@ -2303,7 +2295,7 @@ function _migrateActorFlags(actorData, updateData) {
       delete flagUpdates.visionSharing.default;
     }
 
-    flagUpdates["-=visionPermission"] = null;
+    flagUpdates.visionPermission = _del;
   }
 
   // Cleanup vision sharing
@@ -2317,7 +2309,7 @@ function _migrateActorFlags(actorData, updateData) {
       // Remove redundant value
       if (_default !== true) {
         flagUpdates.visionSharing ??= {};
-        flagUpdates.visionSharing["-=default"] = null;
+        flagUpdates.visionSharing.default = _del;
         noDefault = true;
       }
       // Fix value
@@ -2335,7 +2327,7 @@ function _migrateActorFlags(actorData, updateData) {
       if (enabled === null || !game.users.get(uid)) {
         flagUpdates.visionSharing ??= {};
         flagUpdates.visionSharing.users ??= {};
-        flagUpdates.visionSharing.users[`-=${uid}`] = null;
+        flagUpdates.visionSharing.users[uid] = _del;
         users--;
       }
       // Fix value
@@ -2350,14 +2342,14 @@ function _migrateActorFlags(actorData, updateData) {
     if (!users) {
       delete flagUpdates.visionSharing?.users;
       flagUpdates.visionSharing ??= {};
-      flagUpdates.visionSharing["-=users"] = null;
+      flagUpdates.visionSharing.users = _del;
       noUsers = true;
     }
 
     // Delete flags if nothing is left
     if (noDefault && noUsers) {
       delete flagUpdates.visionSharing;
-      flagUpdates["-=visionSharing"] = null;
+      flagUpdates.visionSharing = _del;
     }
   }
 
@@ -2483,7 +2475,7 @@ const migrateActiveEffectData = async (ae, actor) => {
     }
     updateData.flags ??= {};
     updateData.flags.pf1 ??= {};
-    updateData.flags.pf1["-=origin"] = null;
+    updateData.flags.pf1.origin = _del;
   }
 
   // Convert origin to relative origin
@@ -2561,7 +2553,7 @@ export function migrateMessageData(cmData) {
 
     updateData.flags ??= {};
     updateData.flags.pf1 ??= {};
-    updateData.flags.pf1["-=metadata"] = null;
+    updateData.flags.pf1.metadata = _del;
     updateData.system = metadata;
 
     if (typeof updateData.system.item !== "object") updateData.system.item = { id: updateData.system.item };
@@ -2581,7 +2573,7 @@ export function migrateMessageData(cmData) {
 
     updateData.flags ??= {};
     updateData.flags.pf1 ??= {};
-    updateData.flags.pf1["-=identifiedInfo"] = null;
+    updateData.flags.pf1.identifiedInfo = _del;
   }
 
   // Speed is moved to config
@@ -2603,7 +2595,7 @@ export function migrateMessageData(cmData) {
     updateData.system.subject = flags.subject;
     updateData.flags ??= {};
     updateData.flags.pf1 ??= {};
-    updateData.flags.pf1["-=subject"] = null;
+    updateData.flags.pf1.subject = _del;
   }
 
   if (typeof updateData.system?.subject === "string") {
@@ -2872,16 +2864,17 @@ export async function consolidate(doc) {
   if (!(doc instanceof Item || doc instanceof Actor)) throw new Error("doc must be Item or Actor");
 
   const updateData = {
-    "==system": doc.system.toObject(),
+    system: _replace(doc.system.toObject()),
   };
 
   if (doc instanceof Actor) {
     updateData.items = doc.items.map((item) => ({
       _id: item.id,
-      "==system": item.system.toObject(),
+      system: _replace(item.system.toObject()),
     }));
   }
 
+  // TODO: Modify batch for actor updates
   return doc.update(updateData);
 }
 

@@ -3214,9 +3214,9 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     const deleteSkill = () => {
       const updateData = {};
       // Delete subskill
-      if (subSkillId) updateData[`system.skills.${mainSkillId}.subSkills.-=${subSkillId}`] = null;
+      if (subSkillId) updateData[`system.skills.${mainSkillId}.subSkills.${subSkillId}`] = _del;
       // Delete main skill
-      else updateData[`system.skills.-=${mainSkillId}`] = null;
+      else updateData[`system.skills.${mainSkillId}`] = _del;
       this.actor.update(updateData);
     };
 
@@ -4608,7 +4608,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
         if (existingItem && !isRace) {
           // On replacement we want to keep some data
           this._adjustReplacementItem(itemData, existingItem);
-          await existingItem.update({ "==system": itemData.system });
+          await existingItem.update({ system: _replace(itemData.system) });
           return true;
         }
         return false;

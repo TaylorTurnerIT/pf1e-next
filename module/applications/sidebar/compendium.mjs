@@ -94,7 +94,7 @@ export class CompendiumPF extends foundry.applications.sidebar.apps.Compendium {
   async _createDroppedEntry(entry, updates = {}) {
     const isItemPack = this.collection.documentName === "Item";
     if (isItemPack) {
-      foundry.utils.setProperty(updates, "flags.pf1.-=container", null);
+      foundry.utils.setProperty(updates, "flags.pf1.container", _del);
     }
 
     if (isItemPack && entry.type === "container") {

@@ -1416,7 +1416,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     }
     await Promise.all(promises);
 
-    const updateData = { "system.actions": { [`-=${this.id}`]: null } };
+    const updateData = { "system.actions": { [this.id]: _del } };
 
     // Delete action
     return this.item.update(updateData, { pf1: { action: "deleteAction", actionId: this.id } });

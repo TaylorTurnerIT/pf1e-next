@@ -89,12 +89,6 @@ export function registerMigrationTests() {
             expect(effectUpdate.type).does.not.equal("base");
             expect(effectUpdate.type).equals("buff");
           });
-
-          it("v13 compatible system update", () => {
-            expect(effectUpdate.system).is.undefined;
-            expect(effectUpdate["==system"], "includes system data").is.not.undefined;
-            expect(effectUpdate["==system"].level, "preserves system data").equals(5); // Entire system data is preserved
-          });
         });
 
         describe("Action chat message", () => {
@@ -122,12 +116,6 @@ export function registerMigrationTests() {
           it("update alters type", () => {
             expect(updateData.type).does.not.equal("base");
             expect(updateData.type).equals("action");
-          });
-
-          it("v13 compatible system update", () => {
-            expect(updateData.system).is.undefined;
-            expect(updateData["==system"]).is.not.undefined;
-            expect(updateData["==system"].config?.dodo).equals("doot"); // Entire system data is preserved
           });
         });
       });

@@ -56,31 +56,34 @@ export function gatherUpdates(doc, { types, force } = {}) {
   // Ignore types not being limited to
   if (types[doc.documentName]?.length && !types[doc.documentName].includes(doc.type)) return null;
 
-  const updates = {};
+  const result = {};
 
-  if (force !== true && checkNeed(doc, false)) {
-    updates["==system"] = doc.system.toObject();
-    setVersion(updates);
+  if (force === true || checkNeed(doc, false)) {
+    result.document = { _id: doc.id };
+
+    result.document["system"] = _replace(doc.system.toObject());
+
+    setVersion(result.document);
   }
 
   if (doc instanceof Actor) {
     const itemUpdates = [];
+
     for (const item of doc.items) {
       if (force !== true && !checkNeed(item, false)) continue;
 
-      const itemUpdate = { _id: item.id, "==system": item.system.toObject() };
+      const itemUpdate = { _id: item.id, system: _replace(item.system.toObject()) };
       setVersion(itemUpdate);
+
       itemUpdates.push(itemUpdate);
     }
-    updates.items = itemUpdates;
+
+    if (itemUpdates.length) result.items = itemUpdates;
   }
 
-  if (foundry.utils.isEmpty(updates)) {
-    return null;
-  } else {
-    updates._id = doc.id;
-    return updates;
-  }
+  if (foundry.utils.isEmpty(result)) return null;
+
+  return result;
 }
 
 async function commitUpdate(doc, updateData) {
@@ -102,13 +105,21 @@ async function processCollection(collection, options = {}) {
     collection: { max: collection.size },
   });
 
-  const updates = [];
+  const primaryUpdates = [];
+  const updates = [{ action: "update", documentName: collection.documentName, updates: primaryUpdates }];
+
   for (const doc of collection) {
     if (!doc.isOwner) continue;
     if (options.force !== true && !checkNeed(doc)) continue;
 
-    const updateData = gatherUpdates(doc, options);
-    if (updateData) updates.push(updateData);
+    const result = gatherUpdates(doc, options);
+    if (!result) continue;
+
+    const { document: updateData, items } = result;
+
+    if (updateData) primaryUpdates.push(updateData);
+
+    if (items) updates.push({ action: "update", documentName: "Item", updates: items, parent: doc });
   }
 
   options.state?.report?.({ category, count: updates.length });
@@ -120,9 +131,14 @@ async function processCollection(collection, options = {}) {
       collection.name
     );
 
-    const commits = await collection.documentClass.updateDocuments(updates, { _pf1Migration: true });
+    console.log(foundry.utils.deepClone(updates));
 
-    options.state?.report?.({ category, commits: commits?.length ?? 0 });
+    const updateCount = 0;
+
+    const commits = await foundry.documents.modifyBatch(updates);
+    console.log(commits);
+
+    options.state?.report?.({ category, commits: updateCount });
   }
 }
 
@@ -188,48 +204,14 @@ export async function consolidatePacks(options = {}) {
   const packCount = validPacks.length;
 
   for (const pack of validPacks) {
-    const wasLocked = pack.locked;
-    // Ignore locked compendiums if not GM
-    if (wasLocked && !game.user.isGM) continue;
-
-    const candidates = await pack.getDocuments();
-
-    const updates = [];
-    for (const doc of candidates) {
-      try {
-        if (options.force !== true && !checkNeed(doc)) continue;
-
-        const updateData = gatherUpdates(doc, options);
-        if (!updateData) continue;
-        updates.push(updateData);
-      } catch (err) {
-        console.error("Error reading %s from %s\n", doc.name, pack.collection, doc);
-        throw err;
-      }
-    }
+    const updates = await consolidatePack({ ...options, pack });
 
     options.state?.report?.({
       category: "packs",
       pack: pack.collection,
-      count: updates.length,
+      count: updates,
       collection: { value: ++packNumber, max: packCount },
     });
-
-    if (updates.length === 0) continue;
-
-    if (wasLocked) await pack.configure({ locked: false });
-
-    console.debug(
-      "PF1 | Committing %s soft migration(s) in %s compendium to backend database.",
-      updates.length,
-      pack.collection
-    );
-
-    const commits = await pack.documentClass.updateDocuments(updates, { pack: pack.collection, _pf1Migration: true });
-
-    options.state?.report?.({ category: "packs", pack: pack.collection, commits: commits?.length ?? 0 });
-
-    if (wasLocked) await pack.configure({ locked: true });
   }
 
   // Apply final report in case all were skipped
@@ -239,13 +221,71 @@ export async function consolidatePacks(options = {}) {
   });
 }
 
+export async function consolidatePack(options = {}) {
+  const { pack } = options;
+  if (!(pack instanceof foundry.documents.collections.CompendiumCollection))
+    throw new Error("Pack must be a compendium collection");
+
+  const wasLocked = pack.locked;
+  // Ignore locked compendiums if not GM
+  if (wasLocked && !game.user.isGM) return 0;
+
+  const candidates = await pack.getDocuments();
+
+  const updateOptions = { pack: pack.collection };
+
+  const primaryUpdates = [];
+  const updates = [{ action: "update", documentName: pack.documentName, updates: primaryUpdates, ...updateOptions }];
+
+  for (const doc of candidates) {
+    try {
+      if (options.force !== true && !checkNeed(doc)) continue;
+
+      const result = gatherUpdates(doc, options);
+      if (!result) continue;
+
+      const { document: updateData, items } = result;
+
+      if (updateData) primaryUpdates.push(updateData);
+      if (items)
+        updates.push({ action: "update", documentName: "Item", updates: items, parent: doc, ...updateOptions });
+    } catch (err) {
+      console.error("Error reading %s from %s\n", doc.name, pack.collection, doc);
+      throw err;
+    }
+  }
+
+  // Commit updates
+
+  if (updates.length === 0) return 0;
+
+  if (wasLocked) await pack.configure({ locked: false });
+
+  console.debug(
+    "PF1 | Committing %s soft migration(s) in %s compendium to backend database.",
+    updates.length,
+    pack.collection
+  );
+
+  console.log(foundry.utils.deepClone(updates));
+
+  const commits = await foundry.documents.modifyBatch(updates);
+  console.log({ commits });
+
+  options.state?.report?.({ category: "packs", pack: pack.collection, commits: commits?.length });
+
+  if (wasLocked) await pack.configure({ locked: true });
+
+  return updates.length;
+}
+
 /**
  * Consolidate All Documents
  *
  * @param {object} options
  * @param {Record<string,Array<string>>} [options.types] - Documents and their types to limit updates to
  */
-export async function consolidateAll(options) {
+export async function consolidateAll(options = {}) {
   const state = {
     done: false,
     actors: { done: false, count: 0 },
@@ -288,4 +328,33 @@ export async function consolidateAll(options) {
   state.done = true;
   state.app.close({ force: true });
   state.app = null;
+}
+
+/**
+ * Consolidate given document
+ *
+ * @param {pf1.documents.ItemPF | pf1.documents.ActorPF} doc
+ * @param {object} options
+ * @param {boolean} [options.force=false] - Force consolidation even if need is not detected.
+ * @returns {false | null} - False if update was not deemed necessary. Null if no update was attempted.
+ */
+export async function consolidate(doc, options) {
+  if (!doc.isOwner) throw new Error("Can not consolidate unowned documents");
+
+  if (options.force !== true && !checkNeed(doc)) return false;
+
+  const result = gatherUpdates(doc, options);
+  if (!result) return null;
+
+  const { document: updateData, items } = result;
+
+  const updateOptions = {};
+  if (doc.actor) updateOptions.parent = doc.actor;
+  else if (doc.pack) updateOptions.pack = doc.pack;
+
+  const updates = [];
+  if (updateData) updates.push({ action: "update", documentName: doc.documentName, updates: [updateData] });
+  if (items) updates.push({ action: "update", documentName: "Item", updates: items, parent: doc });
+
+  return foundry.documents.modifyBatch(updates);
 }

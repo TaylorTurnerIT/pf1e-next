@@ -304,7 +304,9 @@ export class EntrySelector extends AbstractListSelector {
       // Handle deletions
       const oldKeys = Object.keys(this.originalEntries);
       for (const key of oldKeys) {
-        if (!newKeys.has(key)) updateData[`${this.attribute}.-=${key}`] = null;
+        if (!newKeys.has(key)) {
+          updateData[`${this.attribute}.${key}`] = _del;
+        }
       }
     } else {
       updateData[this.attribute] = this.entries;

@@ -139,8 +139,7 @@ export class VisionSharingSheet extends HandlebarsApplicationMixin(DocumentSheet
       const enabled = this._getUniformValue(value);
       if (enabled) formData.users[userId] = true;
       else {
-        formData.users[`-=${userId}`] = null;
-        delete formData.users[userId];
+        formData.users[userId] = _del;
       }
     }
 
@@ -150,15 +149,14 @@ export class VisionSharingSheet extends HandlebarsApplicationMixin(DocumentSheet
     const oldUsers = this.actor.getFlag("pf1", "visionSharing")?.users ?? {};
     for (const userId of Object.keys(oldUsers)) {
       if (!game.users.get(userId)) {
-        formData.users[`-=${userId}`] = null;
+        formData.users[userId] = _del;
       }
     }
 
     // Delete users object entirely if it doesn't exist
-    const userUpdateKeys = Object.keys(formData.users);
-    if (userUpdateKeys.every((k) => k.startsWith("-="))) {
-      delete formData.users;
-      formData["-=users"] = null;
+    const userUpdateValues = Object.values(formData.users);
+    if (userUpdateValues.every((v) => v instanceof foundry.data.operators.ForcedDeletion)) {
+      formData.users = _del;
     }
 
     // Save if either default is true or have any user overrides

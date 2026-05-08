@@ -2119,7 +2119,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   static async _onDeleteResource(event, _target) {
     event.preventDefault();
 
-    const updateData = { "system.uses.-=source": null };
+    const updateData = { "system.uses.source": _del };
     this.item.update(updateData);
   }
 
@@ -2262,7 +2262,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     // TODO: use == update if most of the data has changed
     for (const key of Object.keys(oldMap)) {
       if (key in newMap) continue;
-      newMap[`-=${key}`] = null;
+      newMap[key] = _del;
     }
 
     this.item.update({ [options.path]: { ...newMap } });
@@ -2504,6 +2504,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
         });
 
     if (confirmed) change.delete();
+    else console.debug("PF1 | Cancelled deletion of Change: %s", change.uuid);
   }
 
   /**
@@ -2600,7 +2601,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
 
     if (!confirmed) return;
 
-    const updateData = { "system.contextNotes": { [`-=${key}`]: null } };
+    const updateData = { "system.contextNotes": { [key]: _del } };
     this.item.update(updateData);
   }
 
@@ -2673,7 +2674,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     const { key } = target.dataset;
 
     const toDeleteNote = this.item.system.notes[key];
-    const updateData = { [`system.notes.-=${key}`]: null };
+    const updateData = { [`system.notes.${key}`]: _del };
 
     const effectiveSkipDialog =
       toDeleteNote.text.length === 0 || pf1.utils.internal.getSkipDialog("skipDestructivePrompts", event.shiftKey);

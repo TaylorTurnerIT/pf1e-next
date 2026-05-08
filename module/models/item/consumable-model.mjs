@@ -1,5 +1,4 @@
 import { PhysicalItemModel } from "./abstract/physical-item-model.mjs";
-import { fixFields } from "../utils.mjs";
 
 /**
  * Consumable item
@@ -35,8 +34,9 @@ export class ConsumableModel extends PhysicalItemModel {
       ...pf1.models.item.factory.resource(),
     };
 
-    schema.uses.fields.pricePerUse = new fields.NumberField({ ...optional, min: 0 });
-    fixFields(schema.uses);
+    schema.uses.extendFields({
+      pricePerUse: new fields.NumberField({ ...optional, min: 0 }),
+    });
 
     return schema;
   }

@@ -480,8 +480,8 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
         const r = m.getRegistry();
         if (r) {
           m.updateSource({
-            "-=title": null,
-            "-=publisher": null,
+            title: _del,
+            publisher: _del,
           });
         }
         return m.toObject(true, true);

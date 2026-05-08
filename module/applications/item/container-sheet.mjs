@@ -609,7 +609,7 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
 
     return item.update(
       {
-        "flags.pf1.-=container": null,
+        "flags.pf1.container": _del,
       },
       {
         pf1: {

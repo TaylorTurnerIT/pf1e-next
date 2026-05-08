@@ -822,7 +822,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
 
     if (ammoId === "null") {
       if (this.item.system.ammo?.default) {
-        await this.item.update({ "system.ammo.-=default": null });
+        await this.item.update({ "system.ammo.default": _del });
         if (this.item.system.ammo?.default) return; // Failed to set ammo
       }
     } else {

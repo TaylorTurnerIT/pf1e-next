@@ -24,8 +24,7 @@ export class TokenDocumentPF extends TokenDocument {
       const deleteFlags = ["staticSize", "disableLowLight", "customVisionRules"];
       for (const flag of deleteFlags) {
         if (flags[flag] === false) {
-          flags[`-=${flag}`] = null;
-          delete flags[flag];
+          flags[flag] = _del;
         }
       }
     }

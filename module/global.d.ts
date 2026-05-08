@@ -2,13 +2,17 @@ import * as _pf1 from "./pf1.mjs";
 
 export {};
 
-declare const game: foundry.Game; // fixes vscode preferring Game/Gamepad over Foundry game global
-
 declare global {
   export import pf1 = _pf1; // Foundry globals
 
   const Item = foundry.documents.Item;
   const Actor = foundry.documents.Actor;
+
+  // Foundry globals
+  const game: foundry.Game; // fixes vscode preferring Game/Gamepad over Foundry game global
+  const _replace: foundry.data.operators.ForcedReplacement;
+  const _del: foundry.data.operators.ForcedDeletion;
+  const _loc: game.i18n.localize;
 
   // Document classes
   export import ActorPF = pf1.documents.ActorPF;

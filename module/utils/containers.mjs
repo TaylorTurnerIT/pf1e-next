@@ -255,14 +255,10 @@ export async function swap(item, target, additionalData) {
   const updateData = {};
 
   if (target) {
-    foundry.utils.mergeObject(updateData, {
-      "flags.pf1.container": target.id,
-      folder: target.folder?.id,
-    });
+    foundry.utils.setProperty(updateData, "flags.pf1.container", target.id);
+    updateData.folder = target.folder?.id;
   } else {
-    foundry.utils.mergeObject(updateData, {
-      "flags.pf1.-=container": null,
-    });
+    foundry.utils.setProperty(updateData, "flags.pf1.container", _del);
   }
 
   if (additionalData) foundry.utils.mergeObject(updateData, additionalData);

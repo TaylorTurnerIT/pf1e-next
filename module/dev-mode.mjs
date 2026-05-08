@@ -58,7 +58,8 @@ Hooks.on("renderApplicationV2", (app, html) => {
 Hooks.on("updateItem", (item, changes, context, userId) => {
   if (game.user.id !== userId) return;
   if (context.diff === false || context.recursive === false) return;
-  if (changes["==system"] !== undefined) return; // Avoid update loops
+  // Avoid update loops
+  if (changes.system instanceof foundry.data.operators.ForcedReplacement) return;
 
   const pack = game.packs.get(item.pack);
   if (pack?.metadata.packageType !== "system") return;
@@ -83,17 +84,15 @@ Hooks.on("createItem", (item, context, userId) => {
 });
 
 function pruneDocument(doc) {
+  if (!(doc.type in game.system.documentTypes.Item)) return;
+
   console.debug("PF1 | Pruning %s", doc.name);
 
   const model = CONFIG[doc.documentName].dataModels[doc.type];
-  if (!model) {
-    console.error("PF1 | Pruning cancelled, no datamodel for %s", doc.name, doc);
-    return;
-  }
-  const updateData = doc.toObject().system;
-  model.pruneData(updateData);
+  const replacementData = doc.system.toObject();
+  model.pruneData(replacementData);
 
-  doc.update({ "==system": updateData }).then(() => {
+  doc.update({ system: _replace(replacementData) }).then(() => {
     console.debug("PF1 | Done pruning %s", doc.name);
   });
 }

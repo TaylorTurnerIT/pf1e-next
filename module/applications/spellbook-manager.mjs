@@ -323,7 +323,7 @@ export class SpellbookManager extends HandlebarsApplicationMixin(DocumentSheetV2
     // Move book data to the new ID
     this.document.update({
       "system.spells": {
-        [`-=${originalId}`]: null,
+        [originalId]: _del,
         [bookId]: bookData,
       },
     });
@@ -363,7 +363,7 @@ export class SpellbookManager extends HandlebarsApplicationMixin(DocumentSheetV2
 
     if (confirm !== true) return;
 
-    this.document.update({ [`system.spells.-=${bookId}`]: null });
+    this.document.update({ [`system.spells.${bookId}`]: _del });
 
     this.document.deleteEmbeddedDocuments(
       "Item",

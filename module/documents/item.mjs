@@ -524,7 +524,7 @@ export class ItemPF extends foundry.documents.Item {
           const [bookId] = usedBook ?? [];
           if (!bookId) continue;
 
-          const p = actor.update({ [`system.spells.-=${bookId}`]: null });
+          const p = actor.update({ [`system.spells.${bookId}`]: _del });
           promises.push(p);
           break;
         }
@@ -2062,7 +2062,7 @@ export class ItemPF extends foundry.documents.Item {
     const flags = this.system.flags?.dictionary ?? {};
 
     if (flags[flagName] !== undefined) {
-      await this.update({ [`system.flags.dictionary.-=${flagName}`]: null }, context);
+      await this.update({ [`system.flags.dictionary.${flagName}`]: _del }, context);
       return true;
     }
 

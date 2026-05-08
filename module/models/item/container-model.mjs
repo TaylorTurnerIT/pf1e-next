@@ -77,6 +77,7 @@ export class ContainerModel extends PhysicalItemModel {
    */
   async _preUpdate(changed, context, user) {
     await super._preUpdate(changed, context, user);
+
     if (!changed.system) return;
     if (context.recursive === false || context.diff === false) return;
 

@@ -60,7 +60,7 @@ export class ItemDirectoryPF extends foundry.applications.sidebar.tabs.ItemDirec
    */
   _createDroppedEntry(entry, updates = {}) {
     if (entry.inContainer) {
-      foundry.utils.setProperty(updates, "flags.pf1.-=container", null);
+      foundry.utils.setProperty(updates, "flags.pf1.container", _del);
     }
     return super._createDroppedEntry(entry, updates);
   }

@@ -774,16 +774,6 @@ function enforceTemplate(object, template, options = {}) {
   }
 
   /* -------------------------------------------- */
-  /*  Handling special cases/cleanup              */
-  /* -------------------------------------------- */
-  for (const path of Object.keys(flattened)) {
-    // Delete erroneous keys containing paths to delete
-    if (path.includes(".-=")) {
-      delete flattened[path];
-    }
-  }
-
-  /* -------------------------------------------- */
   /*  Handling components                         */
   /* -------------------------------------------- */
   if ("actions" in flattened && Array.isArray(flattened.actions)) {

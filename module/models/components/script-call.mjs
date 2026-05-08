@@ -226,7 +226,7 @@ export class ScriptCall extends CompactingMixin(ReplaceableSourceMixin(PreparedM
     context.pf1 = { action: "deleteScript", scriptId: this.id };
 
     // Update parent item
-    const itemUpdate = { system: { scriptCalls: { [`-=${this.id}`]: null } } };
+    const itemUpdate = { system: { scriptCalls: { [this.id]: _del } } };
 
     return this.parent.parent.update(itemUpdate, context);
   }
@@ -257,11 +257,10 @@ export class ScriptCall extends CompactingMixin(ReplaceableSourceMixin(PreparedM
    */
   async execute(shared, extraParams = {}) {
     // Add variables to the evaluation scope
-    const item = shared.item ?? this.document ?? null;
+    const item = shared.item ?? this.document;
     const actor = shared.actor ?? item.actor ?? null;
     const action = shared.action ?? null;
 
-    /** @type {Scene} */
     const scene = game.scenes.viewed;
     /** @type {Token} */
     const token = scene ? actor?.getDependentTokens({ scenes: [scene] })[0]?.object : null;

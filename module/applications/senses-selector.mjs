@@ -176,10 +176,7 @@ export class SensesSelector extends HandlebarsApplicationMixin(DocumentSheetV2) 
     // But only for linked actor since otherwise you can not override them to be disabled
     if (!this.document.isToken) {
       for (const [key, value] of Object.entries(senses)) {
-        if (!value) {
-          delete senses[key];
-          senses[`-=${key}`] = null;
-        }
+        if (!value) senses[key] = _del;
       }
     }
 

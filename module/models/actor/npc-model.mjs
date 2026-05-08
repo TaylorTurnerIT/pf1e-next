@@ -1,6 +1,5 @@
 import { BaseCharacterModel } from "./abstract/base-character-model.mjs";
 import { RollPF } from "@dice/roll.mjs";
-import { fixFields } from "../utils.mjs";
 
 /**
  * NPC actor data model
@@ -19,44 +18,48 @@ export class NPCModel extends BaseCharacterModel {
 
     const optional = { required: false, initial: undefined };
 
-    schema.details.fields.cr = new fields.SchemaField(
-      {
-        base: new fields.NumberField({ ...optional, integer: true, min: 0 }),
-        offset: new fields.NumberField({ ...optional, integer: true, min: 0 }),
-      },
-      { ...optional }
-    );
-    fixFields(schema.details);
+    schema.details.extendFields({
+      cr: new fields.SchemaField(
+        {
+          base: new fields.NumberField({ ...optional, integer: true, min: 0 }),
+          offset: new fields.NumberField({ ...optional, integer: true, min: 0 }),
+        },
+        { ...optional }
+      ),
+    });
 
     // Add Lite Sheet fields
     // BAB
-    schema.attributes.fields.bab = new fields.SchemaField(
-      {
-        value: new fields.NumberField({
-          ...optional,
-          integer: true,
-          nullable: true,
-        }),
-      },
-      { ...optional }
-    );
-    fixFields(schema.attributes);
+    schema.attributes.extendFields({
+      bab: new fields.SchemaField(
+        {
+          value: new fields.NumberField({
+            ...optional,
+            integer: true,
+            nullable: true,
+          }),
+        },
+        { ...optional }
+      ),
+    });
 
     // AC
-    schema.attributes.fields.ac.fields.normal.fields.value = new fields.NumberField({
-      ...optional,
-      integer: true,
-      nullable: true,
+    schema.attributes.fields.ac.fields.normal.extendFields({
+      value: new fields.NumberField({
+        ...optional,
+        integer: true,
+        nullable: true,
+      }),
     });
-    fixFields(schema.attributes.fields.ac.fields.normal);
 
     // CMD
-    schema.attributes.fields.cmd.fields.value = new fields.NumberField({
-      ...optional,
-      integer: true,
-      nullable: true,
+    schema.attributes.fields.cmd.extendFields({
+      value: new fields.NumberField({
+        ...optional,
+        integer: true,
+        nullable: true,
+      }),
     });
-    fixFields(schema.attributes.fields.cmd);
 
     return schema;
   }

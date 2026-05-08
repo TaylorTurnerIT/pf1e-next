@@ -224,6 +224,7 @@ export class SpellModel extends ActionItemModel {
    */
   async _preUpdate(changed, context, user) {
     await super._preUpdate(changed, context, user);
+
     if (!changed.system) return;
     if (context.diff === false || context.recursive === false) return; // Don't diff if we were told not to diff
 

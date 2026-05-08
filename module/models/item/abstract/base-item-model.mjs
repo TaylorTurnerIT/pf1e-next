@@ -197,15 +197,10 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
 
     // If source is added/modified, delete secondary data
     if (uses.source?.length) {
-      // TODO: Simplify with v14
-      uses["-=value"] = null;
-      uses["-=maxFormula"] = null;
-      uses["-=per"] = null;
-      uses["-=rechargeFormula"] = null;
-      delete uses.value;
-      delete uses.maxFormula;
-      delete uses.per;
-      delete uses.rechargeFormula;
+      uses.value = _del;
+      uses.maxFormula = _del;
+      uses.per = _del;
+      uses.rechargeFormula = _del;
     }
   }
 

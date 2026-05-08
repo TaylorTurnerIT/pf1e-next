@@ -1,5 +1,4 @@
 import { ActionItemModel } from "./action-item-model.mjs";
-import { fixFields } from "@models/utils.mjs";
 
 /**
  * Abstract model for physical items.
@@ -92,9 +91,9 @@ export class PhysicalItemModel extends ActionItemModel {
       ),
     };
 
-    schema.description.fields.unidentified = new fields.HTMLField({ ...optional });
-
-    fixFields(schema.description);
+    schema.description.extendFields({
+      unidentified: new fields.HTMLField({ ...optional }),
+    });
 
     return schema;
   }

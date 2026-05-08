@@ -172,13 +172,13 @@ export class SkillEditor extends DocumentSheet {
       skillCoreUpdateData[skillId] = { subSkills: { [subSkillId]: newData } };
       // Delete old skill
       if (tagChanged) {
-        skillCoreUpdateData[skillId].subSkills[`-=${oldSubSkillId}`] = null;
+        skillCoreUpdateData[skillId].subSkills[oldSubSkillId] = _del;
       }
     } else {
       skillCoreUpdateData[skillId] = newData;
       // Delete old skill
       if (tagChanged) {
-        skillCoreUpdateData[`-=${oldSkillId}`] = null;
+        skillCoreUpdateData[oldSkillId] = _del;
       }
     }
 

@@ -243,7 +243,9 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
 
     const context = { pf1: { action: "deleteChange", changeId: this.id } };
 
-    const itemUpdate = { system: { changes: { [`-=${this.id}`]: null } } };
+    const itemUpdate = { system: { changes: { [this.id]: _del } } };
+
+    console.log(foundry.utils.deepClone(itemUpdate));
 
     return item.update(itemUpdate, context);
   }
