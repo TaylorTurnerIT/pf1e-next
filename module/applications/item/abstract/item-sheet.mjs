@@ -303,7 +303,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       showIdentified: this.showIdentified,
     };
 
-    if (this.item.system._status?.migration) {
+    if (!foundry.utils.isEmpty(this.item.system._pending)) {
       context.notifications.push({
         id: "need-migration",
         css: "migration error",
@@ -1593,7 +1593,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
    */
   get isEditable() {
     const editable = super.isEditable;
-    if (editable && this.item.system._status?.migration) return false;
+    if (editable && !foundry.utils.isEmpty(this.item.system._pending)) return false;
     return editable;
   }
 

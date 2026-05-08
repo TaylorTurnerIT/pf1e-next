@@ -62,6 +62,7 @@ export class BuffModel extends ActionItemModel {
 
     if (!changed.system) return;
     if (context.diff === false || context.recursive === false) return; // Don't diff if we were told not to diff
+    if (context.pf1?.action === "migration") return;
 
     // Add activation time when not present
     if (changed.system?.active && changed.system?.duration?.start === undefined) {

@@ -156,12 +156,19 @@ export class ContainerModel extends PhysicalItemModel {
       source.unidentified.price ??= source.unidentified?.basePrice;
     }
 
-    // Migrate old style inventory
-    if (source.inventoryItems?.length) {
-      foundry.utils.setProperty(source.system, "_status.migration.inventoryItems", source.inventoryItems);
-    }
+    // Pre-migrate old style inventory
+    // Requires separate hard migration pass
+    // v10 and prior array inventory
+    const oldItems = source.inventoryItems ?? [];
+    // v11 record inventory
     if (source.items && Object.keys(source.items).length) {
-      foundry.utils.setProperty(source, "_status.migration.items", source.items);
+      for (const [key, cItemData] of Object.entries(source.items)) {
+        cItemData._id = key;
+        oldItems.push(cItemData);
+      }
+    }
+    if (oldItems.length) {
+      foundry.utils.setProperty(source, "_pending.items", oldItems);
     }
 
     return source;

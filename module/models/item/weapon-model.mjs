@@ -59,6 +59,7 @@ export class WeaponModel extends PhysicalItemModel {
 
     if (!changed.system) return;
     if (context.diff === false || context.recursive === false) return; // Don't diff if we were told not to diff
+    if (context.pf1?.action === "migration") return;
 
     // Set weapon subtype if not present
     const newWeaponType = changed.system?.subType;

@@ -220,6 +220,7 @@ export class PhysicalItemModel extends ActionItemModel {
 
     if (!changed.system) return;
     if (context.diff === false || context.recursive === false) return;
+    if (context.pf1?.action === "migration") return;
 
     if (changed.system.quantity) {
       if (changed.system.quantity !== this.quantity) {

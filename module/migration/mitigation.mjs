@@ -12,9 +12,10 @@
  * - https://github.com/foundryvtt/foundryvtt/issues/8476
  */
 
-const SUPPORTED_DOCUMENT_TYPES = new Set(["Actor", "Item"]);
-
+import { setMigratedVersion } from "./migration-utils.mjs";
 export * from "./interaction-blocker.mjs";
+
+const SUPPORTED_DOCUMENT_TYPES = new Set(["Actor", "Item"]);
 
 export const inProgress = false;
 
@@ -38,15 +39,6 @@ export function checkNeed(doc, deep = true) {
   return false;
 }
 
-/**
- * Set migration version on update data
- *
- * @param {object} updateData
- */
-function setVersion(updateData) {
-  foundry.utils.setProperty(updateData, "flags.pf1.migration", game.system.version);
-}
-
 export function gatherUpdates(doc, { types, force } = {}) {
   if (!SUPPORTED_DOCUMENT_TYPES.has(doc.documentName)) return null;
 
@@ -63,7 +55,7 @@ export function gatherUpdates(doc, { types, force } = {}) {
 
     result.document["system"] = _replace(doc.system.toObject());
 
-    setVersion(result.document);
+    setMigratedVersion(result.document);
   }
 
   if (doc instanceof Actor) {
@@ -73,7 +65,7 @@ export function gatherUpdates(doc, { types, force } = {}) {
       if (force !== true && !checkNeed(item, false)) continue;
 
       const itemUpdate = { _id: item.id, system: _replace(item.system.toObject()) };
-      setVersion(itemUpdate);
+      setMigratedVersion(itemUpdate);
 
       itemUpdates.push(itemUpdate);
     }

@@ -111,8 +111,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
         },
         { ...optional }
       ),
-      _status: new fields.ObjectField({
-        readonly: true,
+      _pending: new fields.ObjectField({
         initial: undefined,
       }),
     };
@@ -147,23 +146,27 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
    * @param {User} user - Triggering user
    */
   async _preUpdate(changed, context, user) {
+    const result = await super._preUpdate(changed, context, user);
+    if (result === false) return false;
+    if (context.pf1?.action === "migration") return;
+
     context.adjustedSize = this.adjustsSize;
     context.adjustedVision = this.adjustsVision;
 
-    const result = await super._preUpdate(changed, context, user);
-    if (result === false) return false;
-
     if (!changed.system) return;
     if (context.diff === false || context.recursive === false) return; // Don't diff if we were told not to diff
+    if (context.pf1?.action === "migration") return;
 
-    if (changed.system && this._status?.migration) {
-      console.log(changed, context);
+    if (changed.system && !foundry.utils.isEmpty(this._pending)) {
       if (!(changed.system instanceof foundry.data.operators.ForcedReplacement)) {
+        console.log(this._pending);
+        console.log(changed.system);
         console.error(
           "%s [%s] update prevented due to pending fragile migrations.",
           this.parent.name,
           this.parent.uuid
         );
+        console.log(this);
         return false;
       }
     }
@@ -323,7 +326,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     for (const key of traitKeys) {
       const trait = source[key];
       if (!trait) continue;
-      const update = pf1.migrations._migrateAnyTrait(trait);
+      const update = pf1.migrations.model._migrateAnyTrait(trait);
       if (update) source[key] = update;
     }
 
@@ -379,7 +382,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
       if (!trait) continue; // Missing
       if (Array.isArray(trait)) continue;
 
-      const selections = pf1.migrations._migrateAnyTrait(trait);
+      const selections = pf1.migrations.model._migrateAnyTrait(trait);
       if (selections) source[key] = selections;
     }
 
@@ -417,7 +420,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
         notes[id] = note;
       }
       source.contextNotes = notes;
-      foundry.utils.setProperty(source, "_status.migration.contextNotes", true);
+      foundry.utils.setProperty(source, "_pending.contextNotes", true);
     }
 
     // @since PF vNEXT
@@ -430,7 +433,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
         scripts[id] = script;
       }
       source.scriptCalls = scripts;
-      foundry.utils.setProperty(source, "_status.migration.scripts", true);
+      foundry.utils.setProperty(source, "_pending.scripts", true);
     }
 
     // @since PF vNEXT
@@ -445,7 +448,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
         changes[id] = ch;
       }
       source.changes = changes;
-      foundry.utils.setProperty(source, "_status.migration.changes", true);
+      foundry.utils.setProperty(source, "_pending.changes", true);
     }
 
     return super.migrateData(source, ...args);
@@ -530,6 +533,9 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
           pf1.models.components.LinkModel.pruneData(link);
         }
       }
+
+      // Charges pre-migration move
+      if (source.links.charges) foundry.utils.setProperty(source, "_pending.charges", source.links.charges);
 
       if (foundry.utils.isEmpty(source.links?.children)) delete source.links.children;
       if (foundry.utils.isEmpty(source.links?.supplements)) delete source.links.supplements;

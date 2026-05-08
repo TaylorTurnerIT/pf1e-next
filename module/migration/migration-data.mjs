@@ -57,3 +57,66 @@ export const movedAssets = {
   "systems/pf1/icons/skills/blue_08.jpg": "icons/magic/water/orb-ice-glow.webp",
   "systems/pf1/icons/skills/blue_09.jpg": "icons/magic/nature/tree-spirit-blue.webp",
 };
+
+/**
+ * Material ID changes done with v10.5
+ */
+export const materialChanges = {
+  nexavarianSteel: "nexavaranSteel",
+  alchemicalsilver: "alchemicalSilver",
+  angelskin: "angelSkin",
+  bloodcrystal: "bloodCrystal",
+  coldiron: "coldIron",
+  darkleafcloth: "darkleafCloth",
+  eelhide: "eelHide",
+  elysianbronze: "elysianBronze",
+  fireforgedsteel: "fireForgedSteel",
+  frostforgedsteel: "frostForgedSteel",
+  griffonmane: "griffonMane",
+  liquidglass: "liquidGlass",
+  livingsteel: "livingSteel",
+  pyresteel: "pyreSteel",
+  singingsteel: "singingSteel",
+  spiresteel: "spireSteel",
+};
+
+/**
+ * Moved compendium content.
+ */
+export const moved = /** @type {const} */ ({
+  // Trapfinding (v10)
+  "Compendium.pf1.class-abilities.Item.OhHKCLQXoMlYNodk": "Compendium.pf1.class-abilities.Item.pEODJDoTk7uhCZY7",
+  // Trap Sense (v10)
+  "Compendium.pf1.class-abilities.Item.fb00TzBa32sSisGb": "Compendium.pf1.class-abilities.Item.BoEkMviJrW0PKmhj",
+  // Danger Sense (v10)
+  "Compendium.pf1.class-abilities.Item.4bcGnKYf9beV0nfa": "Compendium.pf1.class-abilities.Item.sTlu3zgAEDdJnER5",
+  // Fast Movement (v10)
+  "Compendium.pf1.class-abilities.Item.dvQdP8QfrDA9Lxzk": "Compendium.pf1.class-abilities.Item.9EX00obqhGHcrOdp",
+  // A Thousand Faces (v11)
+  "Compendium.pf1.class-abilities.Item.cBwQdqQ4KmVBck3t": "Compendium.pf1.class-abilities.Item.MXj2WoyW7vLxiVYw",
+  // Poison Use (v11)
+  "Compendium.pf1.class-abilities.Item.kKaz5A6XbuxgVvhO": "Compendium.pf1.class-abilities.Item.A54sLfcyoR5HGNbP",
+  "Compendium.pf1.class-abilities.Item.AmsnoKelAxLttUbj": "Compendium.pf1.class-abilities.Item.A54sLfcyoR5HGNbP",
+  // Trap Sense (V11)
+  "Compendium.pf1.class-abilities.Item.KbhRBQE5ZyYedJo6": "Compendium.pf1.class-abilities.Item.BoEkMviJrW0PKmhj",
+  // Still Mind (V12)
+  "Compendium.pf1.class-abilities.Item.TTn7hey3SfqaTsLr": "Compendium.pf1.class-abilities.Item.8VUae7CIgCidvSfg",
+});
+
+export const SHEET_RENAMES = /** @type {const} */ ({
+  ActorSheetPFCharacter: "CharacterSheetPF ",
+  ActorSheetPFNPC: "NPCSheetPF",
+  ActorSheetPFNPCLoot: "LootSheetPF",
+  ActorSheetPFNPCLite: "NPCLiteSheetPF",
+  ActorSheetPFVehicle: "VehicleSheetPF",
+  ActorSheetPFTrap: "TrapSheetPF",
+  ActorSheetPFHaunt: "HauntSheetPF",
+});
+
+export const compendiumRenames = /** @type {const} */ ({
+  racialhd: "racial-hd",
+  commonbuffs: "buffs",
+  mythicpaths: "mythic-paths",
+  "pf1e-rules": "rules",
+  "sample-macros": "macros",
+});

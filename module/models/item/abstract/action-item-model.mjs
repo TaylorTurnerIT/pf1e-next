@@ -51,7 +51,7 @@ export class ActionItemModel extends BaseItemModel {
         source.notes[foundry.utils.randomID()] = { text, type: "effect" };
       }
 
-      foundry.utils.setProperty(source, "_status.migration.notes", true);
+      foundry.utils.setProperty(source, "_pending.notes", true);
     }
 
     // @since PF1 vNEXT
@@ -69,7 +69,7 @@ export class ActionItemModel extends BaseItemModel {
         actions[action._id] = action;
       }
       source.actions = actions;
-      foundry.utils.setProperty(source, "_status.migration.actions", true);
+      foundry.utils.setProperty(source, "_pending.actions", true);
     }
 
     return super.migrateData(source, ...args);

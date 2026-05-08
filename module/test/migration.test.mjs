@@ -4,51 +4,6 @@ export function registerMigrationTests() {
     async (context) => {
       const { describe, before, it, expect } = context;
 
-      describe("Basics", () => {
-        const itemData = {
-          name: "dummy",
-          type: "weapon",
-          system: {
-            actionType: "mwak",
-            description: {
-              value: "stabby stick",
-            },
-            activation: {
-              type: "standard",
-            },
-            measureTemplate: {},
-            powerAttack: {
-              multiplier: "50",
-            },
-            flimflam: 500,
-          },
-        };
-
-        let updateData = {};
-        before(() => {
-          pf1.migrations._migrateItemActionToActions(itemData, updateData);
-          updateData = foundry.utils.expandObject(updateData);
-          console.log(updateData);
-        });
-
-        describe("pre-action activation data", () => {
-          let newData;
-          before(() => {
-            newData = foundry.utils.mergeObject(itemData, updateData, { inplace: false, performDeletions: true });
-          });
-
-          it("gained actions", () => {
-            expect(newData.system.actions).to.be.an("array").with.lengthOf(1);
-          });
-
-          // This is actually expected to fail since the old migration never included data removal
-          it("removed now unused item data", () => {
-            // Only description survived with added actions
-            expect(Object.keys(newData.system)).has.lengthOf(2);
-          });
-        });
-      });
-
       describe("Type shifting", async () => {
         const itemData = {
           name: "dummy",
@@ -78,14 +33,19 @@ export function registerMigrationTests() {
         describe("Buff state tracking active effect", () => {
           const updateData = {};
 
-          let effectUpdate;
+          let itemUpdate;
 
           before(async () => {
-            await pf1.migrations._migrateItemDataActiveEffects(itemData, updateData);
-            effectUpdate = updateData.effects[0];
+            console.log(itemData);
+            const item = new Item.implementation(foundry.utils.deepClone(itemData));
+            const updates = await pf1.migrations.item.migrate(item, { commit: false });
+            console.log(updates);
+            itemUpdate = updates[0].updates[0];
           });
 
           it("update alters type", () => {
+            expect(itemUpdate.effects).to.be.an("array").with.lengthOf(1);
+            const effectUpdate = itemUpdate.effects?.[0];
             expect(effectUpdate.type).does.not.equal("base");
             expect(effectUpdate.type).equals("buff");
           });
@@ -109,7 +69,7 @@ export function registerMigrationTests() {
           let updateData;
           before(async () => {
             msg = new ChatMessage.implementation(msgData);
-            updateData = await pf1.migrations.migrateMessage(msg, { commit: false });
+            updateData = await pf1.migrations.chat._migrateMessage(msg, { commit: false });
             console.log(msg, msgData, updateData);
           });
 

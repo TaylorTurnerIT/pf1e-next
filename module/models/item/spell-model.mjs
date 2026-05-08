@@ -230,6 +230,7 @@ export class SpellModel extends ActionItemModel {
 
     if (!changed.system) return;
     if (context.diff === false || context.recursive === false) return; // Don't diff if we were told not to diff
+    if (context.pf1?.action === "migration") return;
 
     this._preparationPreUpdate(changed);
   }
@@ -1067,7 +1068,7 @@ export class SpellModel extends ActionItemModel {
     result.sl = this.effectiveLevel || 0;
 
     const spellbook = this.spellbook;
-    if (spellbook) {
+    if (spellbook && this.parent.actor) {
       const spellAbility = spellbook.ability;
       let ablMod = "";
       if (spellAbility !== "") ablMod = result.abilities?.[spellAbility]?.mod;

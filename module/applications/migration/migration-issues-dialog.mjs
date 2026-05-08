@@ -15,6 +15,7 @@ export class MigrationIssuesDialog extends HandlebarsApplicationMixin(Applicatio
     window: {
       icon: "fa-solid fa-bug",
       resizable: true,
+      minimizable: false,
     },
     position: {
       width: 620,

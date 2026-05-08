@@ -54,6 +54,7 @@ export class CharacterModel extends BaseCharacterModel {
 
     if (!changed.system) return;
     if (context.diff === false || context.recursive === false) return; // Don't diff if we were told not to diff
+    if (context.pf1?.action === "migration") return;
 
     // Update experience
     this._updateExp(changed);

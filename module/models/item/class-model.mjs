@@ -167,7 +167,7 @@ export class ClassModel extends BaseItemModel {
     // Move classAssociations to supplements
     // @since PF1 vNEXT
     if (source.links?.classAssociations?.length) {
-      foundry.utils.setProperty(source, "_status.migration.classAssociations", source.links.classAssociations);
+      foundry.utils.setProperty(source, "_pending.classAssociations", source.links.classAssociations);
     }
 
     return super.migrateData(source, ...args);
@@ -217,11 +217,6 @@ export class ClassModel extends BaseItemModel {
     if (!source.wealth) delete source.wealth;
     if (!source.alignment) delete source.alignment;
 
-    // Class associations
-    if (source.links) {
-      if (foundry.utils.isEmpty(source.links.classAssociations)) delete source.links.classAssociations;
-    }
-
     if (!(source.hp > 0)) delete source.hp;
 
     super.pruneData(source);
@@ -245,7 +240,6 @@ export class ClassModel extends BaseItemModel {
     this.casting ??= {};
     this.flags ??= {};
     this.links ??= {};
-    this.links.classAssociations ??= [];
     this.links.children ??= [];
     this.links.supplements ??= [];
     this.classSkills ??= new Set();

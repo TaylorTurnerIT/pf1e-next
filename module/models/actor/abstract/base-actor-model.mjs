@@ -11,9 +11,10 @@ import { CompactingMixin } from "@models/mixins/compacting-mixin.mjs";
 export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataModel) {
   static defineSchema() {
     return {
-      _status: new foundry.data.fields.ObjectField({
+      _pending: new foundry.data.fields.ObjectField({
         readonly: true,
         initial: undefined,
+        persisted: false,
       }),
     };
   }
@@ -33,8 +34,9 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
 
     if (!changed.system) return;
     if (context.diff === false || context.recursive === false) return; // Don't diff if we were told not to diff
+    if (context.pf1?.action === "migration") return;
 
-    if (changed.system && this._status?.migration) {
+    if (changed.system && !foundry.utils.isEmpty(this._pending)) {
       if (!(changed.system instanceof foundry.data.operators.ForcedReplacement)) {
         console.error(
           "%s [%s] update prevented due to pending fragile migrations.",

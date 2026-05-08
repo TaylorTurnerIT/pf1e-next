@@ -35,7 +35,9 @@ import * as components from "@root/components/_module.mjs";
 import * as ux from "@root/ux/_module.mjs";
 import * as utils from "@root/utils/_module.mjs";
 import * as registry from "@root/registry/_module.mjs";
-import * as migrations from "@root/migration.mjs";
+import * as migrations from "@root/migration/_module.mjs";
+
+import { registerRedirects } from "./migration/migration-utils.mjs";
 
 import "./pre-localization.mjs";
 
@@ -92,7 +94,7 @@ Hooks.once("init", function pf1Init() {
 
   registerSystemSettings();
 
-  migrations.registerRedirects();
+  registerRedirects();
 
   // Temp store
   Object.defineProperty(pf1, "_temp", {

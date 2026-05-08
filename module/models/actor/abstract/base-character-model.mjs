@@ -604,7 +604,7 @@ export class BaseCharacterModel extends BaseActorModel {
         const trait = source.traits?.[key];
         if (!trait) continue; // Missing
 
-        const selections = pf1.migrations._migrateAnyTrait(trait);
+        const selections = pf1.migrations.model._migrateAnyTrait(trait);
         if (selections) source.traits[key] = selections;
       }
     }
@@ -615,7 +615,7 @@ export class BaseCharacterModel extends BaseActorModel {
     if (source.attributes?.spells?.spellbooks) {
       source.spells ??= source.attributes?.spells?.spellbooks;
       if (options.partial === false) {
-        foundry.utils.setProperty(source, "_status.migration.spells", true);
+        foundry.utils.setProperty(source, "_pending.spells", true);
       }
     }
 
@@ -629,11 +629,15 @@ export class BaseCharacterModel extends BaseActorModel {
    * @param {object} context
    * @param {User} user
    */
-  _preUpdate(changed, context, user) {
+  async _preUpdate(changed, context, user) {
+    const result = await super._preUpdate(changed, context, user);
+    if (result === false) return false;
+
     const { system } = changed;
     if (!system) return;
 
     if (context.diff === false || context.recursive === false) return; // Don't diff if we were told not to diff
+    if (context.pf1?.action === "migration") return;
 
     // .value to .offset transformation
     const { attributes } = system;

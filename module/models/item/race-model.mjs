@@ -148,6 +148,7 @@ export class RaceModel extends BaseItemModel {
 
     if (!changed.system) return;
     if (context.diff === false || context.recursive === false) return; // Don't diff if we were told not to diff
+    if (context.pf1?.action === "migration") return;
 
     const actor = this.parent.actor;
 

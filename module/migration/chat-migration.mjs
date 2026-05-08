@@ -1,3 +1,327 @@
+import { initializeStateAndDialog } from "./migration-utils.mjs";
+import { isMigrated } from "./migration-utils.mjs";
+
+/**
+ * Migrate Chat Message data
+ *
+ * @param {object} cmData - Chat message data (such as result of message.toObject())
+ * @returns {object} - Update data
+ */
+function _migrateData(cmData) {
+  const updateData = {};
+
+  const flags = cmData.flags?.pf1;
+
+  const metadata = flags?.metadata;
+  if (metadata) {
+    updateData.type = "action";
+
+    updateData.flags ??= {};
+    updateData.flags.pf1 ??= {};
+    updateData.flags.pf1.metadata = _del;
+    updateData.system = metadata;
+
+    if (typeof updateData.system.item !== "object") updateData.system.item = { id: updateData.system.item };
+    if (typeof updateData.system.action !== "object") updateData.system.action = { id: updateData.system.action };
+  }
+
+  const ident = flags?.identifiedInfo;
+  if (ident) {
+    updateData.system ??= {};
+    updateData.system.item ??= {};
+    updateData.system.item.identified = ident.identified ?? true;
+    updateData.system.item.name = ident.name;
+    updateData.system.item.description = ident.description;
+    updateData.system.action ??= {};
+    updateData.system.action.name = ident.actionName;
+    updateData.system.action.description = ident.actionDescription;
+
+    updateData.flags ??= {};
+    updateData.flags.pf1 ??= {};
+    updateData.flags.pf1.identifiedInfo = _del;
+  }
+
+  // Speed is moved to config
+  if (metadata?.speed) {
+    updateData.system ??= {};
+    updateData.system.config ??= {};
+    updateData.system.config.speed = metadata.speed;
+  }
+
+  // Skill rank reference is moved to config
+  if (metadata?.skill) {
+    updateData.system ??= {};
+    updateData.system.config ??= {};
+    updateData.system.config.rank = metadata.skill.rank;
+  }
+
+  if (flags?.subject) {
+    updateData.system ??= {};
+    updateData.system.subject = flags.subject;
+    updateData.flags ??= {};
+    updateData.flags.pf1 ??= {};
+    updateData.flags.pf1.subject = _del;
+  }
+
+  if (typeof updateData.system?.subject === "string") {
+    updateData.system.subject = { info: updateData.system.subject };
+  }
+
+  // Migrate rolls
+  if (cmData.rolls?.length) {
+    let updated = false;
+    const newRolls = [];
+    for (let roll of cmData.rolls) {
+      if (typeof roll !== "string") break; // Fail if the data is not in expected format
+      roll = JSON.parse(roll);
+      const newRoll = _migrateRollData(roll);
+      if (newRoll) {
+        roll = newRoll;
+        updated = true;
+      }
+      newRolls.push(JSON.stringify(roll));
+    }
+    if (updated) {
+      updateData.rolls = newRolls;
+    }
+  }
+
+  // TODO: Move .system?.rolls?.attacks to .rolls
+  if (cmData.system?.rolls?.attacks?.length) {
+    let updated = false;
+    const attacks = foundry.utils.deepClone(cmData.system.rolls.attacks);
+
+    for (const atk of attacks) {
+      if (atk.attack) {
+        const updateData = _migrateRollData(atk.attack); // D20RollPF
+        if (updateData) {
+          atk.attack = updateData;
+          updated = true;
+        }
+      }
+
+      const damages = atk.damage ?? [];
+      for (const [i, dmg] of damages.entries()) {
+        const updateData = _migrateRollData(dmg); // DamageRoll
+        if (updateData) {
+          damages[i] = updateData;
+          updated = true;
+        }
+      }
+    }
+
+    if (updated) {
+      foundry.utils.setProperty(updateData, "system.rolls.attacks", attacks);
+    }
+  }
+
+  // Migrate inline rolls
+  if (cmData.content?.length && cmData.content.includes("inline-roll inline-result")) {
+    const html = document.createElement("div");
+    html.innerHTML = cmData.content;
+    let updated = false;
+    for (const inlineRoll of html.querySelectorAll(".inline-roll.inline-result")) {
+      if (inlineRoll.dataset.roll?.length) continue;
+
+      const json = JSON.parse(decodeURIComponent(inlineRoll.dataset.roll));
+      const newRoll = _migrateRollData(json);
+      if (newRoll) {
+        inlineRoll.dataset.roll = encodeURIComponent(JSON.stringify(newRoll));
+        updated = true;
+      }
+    }
+    if (updated) {
+      updateData.content = html.innerHTML;
+    }
+  }
+
+  // Migrate icons
+  if (cmData.content?.length && (cmData.content.includes("ra-") || cmData.content.includes("icon-pf-"))) {
+    const content = updateData.content ?? cmData.content;
+    const html = document.createElement("div");
+    html.innerHTML = content;
+    let updated = false;
+
+    const raIconMap = {
+      "archery-target": "archery-target",
+      hand: "hand",
+      uncertainty: "uncertainty",
+      "bomb-explosion": "gooey-impact",
+      sword: "gladius",
+      "spear-head": "spear-head",
+      "large-hammer": "gavel",
+      fire: "small-fire",
+      "frost-emblem": "frozen-orb",
+      "lightning-bolt": "electric",
+      acid: "acid",
+      "horn-call": "bugle-call",
+      doubled: "doubled",
+      skull: "death-skull",
+      sunbeams: "sunbeams",
+    };
+    for (const [oldIcon, newIcon] of Object.entries(raIconMap)) {
+      for (const iconElement of html.querySelectorAll(`.ra.ra-${oldIcon}`)) {
+        iconElement.classList.remove("icon-pf", `ra-${oldIcon}`, "ra");
+        iconElement.classList.add(`pf-${newIcon}`, "pf-icon");
+        updated = true;
+      }
+    }
+
+    const pfIconMap = {
+      gladius: "gladius",
+      "all-for-one": "all-for-one",
+      "punch-blast": "punch-blast",
+      "icon-range": "arrow-drunk",
+      "icon-gears": "gears",
+      "icon-inventory-slot": "inventory-slot",
+      "icon-coins": "coins",
+      "icon-weight": "weight",
+      "icon-magnifying-glass": "magnifying-glass",
+      "icon-wheelbarrow": "wheelbarrow",
+      "icon-battle-gear": "battle-gear",
+      "icon-battery-pack": "battery-pack",
+      "icon-magic-palm": "magic-palm",
+      "icon-hand": "hand",
+      "icon-hourglass": "hourglass",
+      "icon-upgrade": "upgrade",
+      "icon-expense": "expense",
+      "icon-spell-book": "spell-book",
+      "icon-brain": "brain",
+      "icon-heart-plus": "heart-plus",
+      "icon-divert": "divert",
+    };
+    for (const [oldIcon, newIcon] of Object.entries(pfIconMap)) {
+      for (const iconElement of html.querySelectorAll(`.icon-pf.${oldIcon}`)) {
+        iconElement.classList.remove("icon-pf", `${oldIcon}`);
+        iconElement.classList.add(`pf-${newIcon}`, "pf-icon");
+        updated = true;
+      }
+    }
+
+    if (updated) {
+      updateData.content = html.innerHTML;
+    }
+  }
+
+  return updateData;
+}
+
+/**
+ * Migrate specific chat message.
+ *
+ * Exposed only for unit testing reasons.
+ *
+ * @internal
+ * @param {pf1.documents.ChatMessagePF} cm - Chat Message document
+ * @param {object} [options] - Additional options
+ * @param {boolean} [options.commit=true] - If false, no update is performed. Returns update data instead.
+ * @param {MigrationState} [options._state] - State tracker. Internal use only.
+ * @returns {Promise<pf1.documents.ChatMessagePF | object | null>} - Returns null if no update is needed, promise if commit is true, object otherwise.
+ */
+export async function _migrateMessage(cm, { commit = true, _state } = {}) {
+  const updateData = foundry.utils.expandObject(_migrateData(cm.toObject()));
+
+  if (updateData.type && updateData.type !== cm.type) {
+    if (_state) {
+      _state.typeChanges = true;
+    } else console.warn("Document type changed! Refresh required!");
+
+    const systemUpdate = foundry.utils.mergeObject(cm.system.toObject(), updateData.system, { applyOperators: true });
+    updateData.system = _replace(systemUpdate);
+  }
+
+  const msgActionUpdate = _migrateActions(cm);
+  if (msgActionUpdate) foundry.utils.mergeObject(updateData, msgActionUpdate);
+
+  if (foundry.utils.isEmpty(updateData)) return null;
+
+  if (commit) return cm.update(updateData);
+  return updateData;
+}
+
+/**
+ * Migrate chat messages.
+ *
+ * @param {object} options - Additional options
+ * @param {boolean} [options.fast=true] - Skip already migrated documents.
+ * @param {object | null} [options.dialog=null] - Dialog configuration.
+ * @param {boolean} [options.noHooks=false] - Emit hooks
+ * @param {MigrationState} [options._state] - Internal only. State tracker.
+ */
+export async function migrate({ fast, _state, dialog = null, noHooks = false } = {}) {
+  if (!noHooks) Hooks.callAll("pf1MigrationStarted", { scope: "chat" });
+
+  // Locally generated state tracker
+  const localState = !_state;
+  _state = await initializeStateAndDialog(_state, "PF1.Migration.Category.Chat", dialog);
+
+  if (localState) _state.start();
+
+  const tracker = _state.createCategory("chat", "PF1.Migration.Category.Chat", true);
+
+  console.log("PF1 | Migration | Chat log starting...");
+  tracker.start();
+
+  tracker.setTotal(game.messages.size);
+  tracker.setInvalid(game.messages.invalidDocumentIds.size);
+
+  // HACK: Yield thread for smooth dialog experience. Without this the dialog seems to hitch.
+  if (dialog) await pf1.utils.yieldRender();
+
+  const updates = [];
+
+  const applyUpdates = async () => {
+    try {
+      console.debug("PF1 | Migration | Chat Log | Applying updates to", updates.length, "chat message(s)");
+      await ChatMessage.updateDocuments(updates);
+    } catch (err) {
+      console.error("Error migrating chat messages\n", err, "\n", { updates });
+    }
+    updates.length = 0;
+
+    // HACK: Yield to keep UI somewhat responsive, without this it can become completely unresponsive for a long period of time
+    // This issue probably can happen with the other document types, but is especially prone to happening with messages
+    await pf1.utils.yieldRender();
+  };
+
+  // Do actual migration
+  // One by one migration, this is slow but works
+  for (const msg of game.messages) {
+    if (fast && isMigrated(msg)) {
+      tracker.ignoreEntry(msg);
+      continue;
+    }
+
+    tracker.startEntry(msg);
+    try {
+      const updateData = _migrateData(msg.toObject());
+      if (!foundry.utils.isEmpty(updateData)) {
+        updateData._id = msg.id;
+        updates.push(updateData);
+
+        if (_state && updateData.type && updateData.type !== msg.type) {
+          _state.typeChanges = true;
+        }
+      }
+    } catch (err) {
+      console.error(err, msg);
+      tracker.recordError(msg, err);
+    }
+    tracker.finishEntry(msg);
+
+    if (updates.length >= pf1.migrations.UPDATE_CHUNK_SIZE) await applyUpdates();
+  }
+
+  if (updates.length > 0) await applyUpdates();
+
+  // Migration complete
+  console.log("PF1 | Migration | Chat log complete!");
+  tracker.finish();
+  if (localState) _state.finish();
+
+  if (!noHooks) Hooks.callAll("pf1MigrationFinished", { scope: "chat" });
+}
+
 /**
  * Convert old chat actions to current ones
  *
@@ -5,7 +329,7 @@
  * @returns {object | null} - Update data
  * @since PF1 vNEXT
  */
-export function handleChatActions(msg) {
+function _migrateActions(msg) {
   const updateData = {};
 
   const dom = document.createElement("div");
@@ -77,4 +401,45 @@ export function handleChatActions(msg) {
   }
 
   return null;
+}
+
+/**
+ * Migrate Roll JSON
+ *
+ * Creates clone of the roll object.
+ *
+ * @param {object} roll JSON
+ * @param {boolean} inplace - Update in-place, modifying the original object
+ * @returns {object | void} - Updated roll object or undefined if nothing was changed
+ */
+function _migrateRollData(roll, inplace = false) {
+  roll = inplace ? roll : foundry.utils.deepClone(roll);
+  let updated = false;
+
+  // Fix corrupt roll class
+  if (["RollPF2", "RollPF$1"].includes(roll.class)) {
+    roll.class = "RollPF";
+    updated = true;
+  }
+
+  // Delve deeper into the roll object
+  for (const term of roll.terms ?? []) {
+    // _number used in Die terms
+    if (
+      term._number !== null &&
+      typeof term._number === "object" &&
+      "class" in term._number &&
+      "terms" in term._number
+    ) {
+      const updatedRoll = _migrateRollData(term._number, true);
+      if (updatedRoll) updated = true;
+    }
+    // roll used in parenthetical terms
+    if (term.roll !== null && typeof term.roll === "object" && "class" in term.roll && "terms" in term.roll) {
+      const updatedRoll = _migrateRollData(term.roll, true);
+      if (updatedRoll) updated = true;
+    }
+  }
+
+  return updated ? roll : undefined;
 }

@@ -58,14 +58,13 @@ Hooks.on("renderApplicationV2", (app, html) => {
 Hooks.on("updateItem", (item, changes, context, userId) => {
   if (game.user.id !== userId) return;
   if (context.diff === false || context.recursive === false) return;
+  if (!changes.system) return;
   // Avoid update loops
   if (changes.system instanceof foundry.data.operators.ForcedReplacement) return;
+  if (context.pf1?.action) return; // Any distinct system actions should not trigger pruning
 
   const pack = game.packs.get(item.pack);
   if (pack?.metadata.packageType !== "system") return;
-
-  // Skip pruning if only actions updated, as they're expected to be pruned directly
-  if (changes.system?.actions && Object.keys(changes.system).length === 1) return;
 
   pruneDocument(item);
 });
@@ -92,7 +91,7 @@ function pruneDocument(doc) {
   const replacementData = doc.system.toObject();
   model.pruneData(replacementData);
 
-  doc.update({ system: _replace(replacementData) }).then(() => {
+  doc.update({ system: _replace(replacementData) }, { pf1: { action: "prune" } }).then(() => {
     console.debug("PF1 | Done pruning %s", doc.name);
   });
 }

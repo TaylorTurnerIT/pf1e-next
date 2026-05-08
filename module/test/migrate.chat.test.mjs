@@ -53,7 +53,7 @@ export function registerChatMigrationTests() {
 
           before(async () => {
             const msg = new ChatMessage.implementation(foundry.utils.deepClone(pf1v11ActionCard));
-            const updateData = await pf1.migrations.migrateMessage(msg, { commit: false });
+            const updateData = await pf1.migrations.chat._migrateMessage(msg, { commit: false });
             const msgData = foundry.utils.mergeObject(msg.toObject(), updateData);
 
             dom = document.createElement("div");

@@ -294,9 +294,9 @@ export class ItemPF extends foundry.documents.Item {
       pf1.utils.container.syncFolder(this);
     }
 
-    if (this.system._status?.migration) {
+    if (!foundry.utils.isEmpty(this.system._pending)) {
       // TODO: Finalize soft migration
-      console.log("PF1 | Pending migration for %s [%s]", this.name, this.uuid);
+      console.log("PF1 | Pending migration for %s [%s]", this.name, this.uuid, this.system._pending);
     }
 
     // Call 'toggle' script calls
@@ -1032,7 +1032,7 @@ export class ItemPF extends foundry.documents.Item {
   _refreshCollection(prior, entries, cls) {
     const collection = new Collection();
 
-    for (const [id, entry] of Object.entries(entries)) {
+    for (const [id, entry] of Object.entries(entries ?? {})) {
       const old = prior.get(id);
       if (old) {
         old.replaceSource({ ...entry._source, _id: id });

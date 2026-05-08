@@ -35,13 +35,13 @@ export class LootModel extends PhysicalItemModel {
   static migrateData(source, options, ...args) {
     if (options.partial === false) {
       if (source.subType === "ammo") {
-        foundry.utils.setProperty(source, "_status.migration.ammo", true);
+        foundry.utils.setProperty(source, "_pending.ammo", true);
       }
       if (source.extraType) {
-        foundry.utils.setProperty(source, "_status.migration.subType", source.extraType);
+        foundry.utils.setProperty(source, "_pending.subType", source.extraType);
       }
       if (source.recoverChance) {
-        foundry.utils.setProperty(source, "_status.migration.recoverChance", source.recoverChance);
+        foundry.utils.setProperty(source, "_pending.recoverChance", source.recoverChance);
       }
     }
 

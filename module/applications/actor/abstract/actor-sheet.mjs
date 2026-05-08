@@ -392,7 +392,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       labels: this.actor.getLabels() ?? {},
     };
 
-    if (this.actor.system._status?.migration) {
+    if (!foundry.utils.isEmpty(this.actor.system._pending)) {
       context.notifications.push({
         id: "need-migration",
         css: "migration error",

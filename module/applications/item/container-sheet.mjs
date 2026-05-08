@@ -371,6 +371,8 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
   static async _onCreateItem(event, target) {
     event.preventDefault();
 
+    if (!this.isEditable) return;
+
     const [categoryId, sectionId] = target.dataset.create?.split(".") ?? [];
     const createData = foundry.utils.deepClone(pf1.config.sheetSections[categoryId]?.[sectionId]?.create ?? {});
     if (!createData) throw new Error(`No creation data found for "${categoryId}.${sectionId}"`);
