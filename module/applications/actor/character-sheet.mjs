@@ -78,17 +78,6 @@ export class CharacterSheetPF extends BaseCharacterSheetPF {
       });
     }
 
-    context.notifications.push(
-      {
-        css: "error",
-        text: "Shit happens",
-      },
-      {
-        css: "warning",
-        text: "Things looking grim",
-      }
-    );
-
     // Add level up buttons to classes
     if (xpSettings.disable !== true && context.hasClasses) {
       const xp = this.actor.system.details?.xp;
