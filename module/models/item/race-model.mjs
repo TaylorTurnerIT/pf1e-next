@@ -89,7 +89,7 @@ export class RaceModel extends BaseItemModel {
       if (!source.speeds.climb) delete source.speeds.climb;
       if (!source.speeds.fly) {
         delete source.speeds.fly;
-        delete source.speed.flyManeuverability;
+        delete source.speeds.flyManeuverability;
       }
       if (!source.speeds.land) delete source.speeds.land;
       if (!source.speeds.swim) delete source.speeds.swim;
