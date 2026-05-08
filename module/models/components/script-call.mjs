@@ -249,16 +249,16 @@ export class ScriptCall extends CompactingMixin(ReplaceableSourceMixin(PreparedM
    * Executes the script.
    *
    * @param {object} shared - An object passed between script calls, and which is passed back as a result of {@link ItemPF._executeScriptCalls}.
+   * @param {pf1.documents.ActorPF} [shared.actor] - Actor
+   * @param {pf1.documents.ItemPF} shared.item - Item
+   * @param {pf1.models.components.Action} [shared.action] - Action
    * @param {object} extraParams - A dictionary containing extra parameters to pass on to the call.
    * @returns {Promise<*>} - Script return value if any
    */
   async execute(shared, extraParams = {}) {
     // Add variables to the evaluation scope
-    /** @type {pf1.documents.ItemPF} */
-    const item = this.parent;
-    /** @type {ActorPF | undefined} */
-    const actor = item.actor;
-    /** @type {pf1.models.components.Action | null} */
+    const item = shared.item ?? this.document ?? null;
+    const actor = shared.actor ?? item.actor ?? null;
     const action = shared.action ?? null;
 
     /** @type {Scene} */

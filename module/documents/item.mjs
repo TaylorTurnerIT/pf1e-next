@@ -2111,6 +2111,8 @@ export class ItemPF extends foundry.documents.Item {
       (a, b) => b.priority - a.priority
     );
 
+    shared.item ??= this;
+    shared.actor ??= this.actor;
     shared.category = category;
 
     try {
