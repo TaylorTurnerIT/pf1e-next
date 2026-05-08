@@ -161,7 +161,6 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     /** @type {Array<pf1.models.components.LinkModel | undefined>} */
     const supplements = changed.system.links?.supplements;
     if (supplements?.length) {
-      for (const link of supplements) link.level;
       supplements.sort((a, b) => (a.level ?? 0) - (b.level ?? 0));
 
       changed.system.links.supplements = supplements;
