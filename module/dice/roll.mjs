@@ -1,4 +1,6 @@
 /**
+ * Roll extension
+ *
  * @hideconstructor
  */
 export class RollPF extends Roll {

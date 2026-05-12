@@ -1,7 +1,7 @@
 import { PhysicalItemModel } from "./abstract/physical-item-model.mjs";
 
 /**
- *  Loot item model
+ * Loot item data model
  *
  * Gear, trade goods, etc.
  *

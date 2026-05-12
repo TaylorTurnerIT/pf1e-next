@@ -1,4 +1,6 @@
 /**
+ * Compendium Browser button action handler
+ *
  * @param {PointerEvent} event - Triggering event
  * @param {HTMLElement} target - Button
  */
@@ -82,6 +84,8 @@ function toggleCompendiumVisibility(html, entries) {
 }
 
 /**
+ * Inject visibility marker to compendiums
+ *
  * @param {foundry.applications.sidebar.tabs.CompendiumDirectory} app
  * @param {HTMLElement} html
  */

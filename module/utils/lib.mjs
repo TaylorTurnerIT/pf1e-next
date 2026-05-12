@@ -868,6 +868,8 @@ export const findInCompendia = (searchTerm, { packs = [], type, docType, disable
 };
 
 /**
+ * Variant of enrichHTML()
+ *
  * @see {@link pf1.ux.TextEditorPF1}
  * @deprecated
  * @category Deprecated

@@ -1,6 +1,8 @@
 import { AbstractSettingsApplication } from "@app/settings/abstract-settings.mjs";
 
 /**
+ * Data model for integration settings
+ *
  * @hideconstructor
  */
 export class IntegrationConfigModel extends foundry.abstract.DataModel {

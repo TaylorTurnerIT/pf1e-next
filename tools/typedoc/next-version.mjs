@@ -23,6 +23,7 @@ function getVersion(offset = 0) {
 }
 
 /**
+ *  Handle page end event to replace vNEXT strings with naïve next version assumption
  *
  * @param {TypeDoc.PageEvent} page
  */
@@ -34,6 +35,8 @@ function onEndPage(page) {
 }
 
 /**
+ * Initialize plugin
+ *
  * @param {TypeDoc.Application} app
  */
 export function load(app) {

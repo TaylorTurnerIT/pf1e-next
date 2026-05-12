@@ -1,7 +1,7 @@
 import { PhysicalItemModel } from "./abstract/physical-item-model.mjs";
 
 /**
- * Container item
+ * Container item data model
  *
  * Bags, backpacks, chests, etc.
  *

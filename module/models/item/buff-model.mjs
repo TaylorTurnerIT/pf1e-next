@@ -2,7 +2,7 @@ import { ActionItemModel } from "./abstract/action-item-model.mjs";
 import { RollPF } from "@dice/roll.mjs";
 
 /**
- * Buff item model
+ * Buff item data model
  *
  * More or less ephemeral effects, such as spell buffs.
  *

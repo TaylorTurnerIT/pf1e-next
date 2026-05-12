@@ -3,6 +3,8 @@ import { AbstractSettingsApplication } from "@app/settings/abstract-settings.mjs
 import { FormulaField } from "@datafields/formula-field.mjs";
 
 /**
+ * Data model for Experience settings
+ *
  * @hideconstructor
  */
 export class ExperienceConfigModel extends foundry.abstract.DataModel {

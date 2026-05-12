@@ -1,4 +1,8 @@
 /**
+ * Shader for Tremorsense to hide token artwork
+ *
+ * @see Issue #1975
+ *
  * @internal
  * @hideconstructor
  */
@@ -74,8 +78,6 @@ export class MaskOutlineFilter extends foundry.canvas.rendering.filters.OutlineO
       }
     `;
   }
-
-  /* -------------------------------------------- */
 
   /**
    * Quality of the outline according to performance mode.

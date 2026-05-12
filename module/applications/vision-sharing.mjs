@@ -22,6 +22,8 @@ function addVisionSharingContextMenu(html, entries) {
 Hooks.on("getActorContextOptions", addVisionSharingContextMenu);
 
 /**
+ * Vision Sharing Configuration App
+ *
  * @hideconstructor
  */
 export class VisionSharingSheet extends HandlebarsApplicationMixin(DocumentSheetV2) {

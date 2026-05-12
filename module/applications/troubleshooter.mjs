@@ -2,6 +2,8 @@ const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 import { Singleton } from "./mixins/singleton.mjs";
 
 /**
+ * Troubleshooter App
+ *
  * @hideconstructor
  */
 export class Troubleshooter extends Singleton(HandlebarsApplicationMixin(ApplicationV2)) {

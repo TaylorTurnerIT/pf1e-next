@@ -3,6 +3,8 @@ import fuzzysort from "fuzzysort";
 import { AbstractSettingsApplication } from "@app/settings/abstract-settings.mjs";
 
 /**
+ * Sources settings data model
+ *
  * @hideconstructor
  */
 export class SourcesConfigModel extends foundry.abstract.DataModel {

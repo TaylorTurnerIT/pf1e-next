@@ -1,6 +1,8 @@
 import { AbstractSettingsApplication } from "@app/settings/abstract-settings.mjs";
 
 /**
+ * Data model for health settings
+ *
  * @hideconstructor
  */
 export class HealthConfigModel extends foundry.abstract.DataModel {
@@ -194,6 +196,8 @@ export class HealthConfigModel extends foundry.abstract.DataModel {
 }
 
 /**
+ * Health Configuration App
+ *
  * @hideconstructor
  */
 export class HealthConfig extends AbstractSettingsApplication {

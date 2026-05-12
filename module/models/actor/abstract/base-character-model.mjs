@@ -2315,6 +2315,8 @@ export class BaseCharacterModel extends BaseActorModel {
     const { continuous } = actorHealthConfig;
 
     /**
+     * Add health instance to Changes
+     *
      * @param {number} value - Amount of health to add
      * @param {pf1.documents.ItemPF<pf1.models.item.ClassModel>} source - Source item
      */
@@ -2364,6 +2366,8 @@ export class BaseCharacterModel extends BaseActorModel {
     }
 
     /**
+     * Handle manual health for a class
+     *
      * @param {pf1.documents.ItemPF<pf1.models.item.ClassModel>} source - Source item
      */
     function manualHealth(source) {
@@ -2374,6 +2378,8 @@ export class BaseCharacterModel extends BaseActorModel {
     }
 
     /**
+     * Handle automatic health for a class
+     *
      * @param {pf1.documents.ItemPF<pf1.models.item.ClassModel>} source - Class granting health
      * @param {object} config - Class type configuration
      * @param {number} config.rate - Automatic HP rate

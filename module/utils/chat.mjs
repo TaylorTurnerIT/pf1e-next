@@ -1,4 +1,6 @@
 /**
+ * Obfuscate roll details
+ *
  * @param {ChatMessage} cm - Chat message instance
  * @param {HTMLElement} html - HTML element
  */
@@ -178,6 +180,8 @@ export function hideGMSensitiveInfo(cm, html) {
 }
 
 /**
+ * Alter presented ammo recovery options
+ *
  * @param {ChatMessage} cm - Chat message instance
  * @param {HTMLElement} html - HTML element
  */
@@ -208,6 +212,8 @@ export function alterAmmoRecovery(cm, html) {
 }
 
 /**
+ * Render target defense results
+ *
  * @param {ChatMessage} cm - Chat message instance
  * @param {HTMLElement} html - HTML element
  */
@@ -232,6 +238,8 @@ export function alterTargetDefense(cm, html) {
 }
 
 /**
+ * Remove invisible targets
+ *
  * @param {ChatMessage} cm - Chat message instance
  * @param {HTMLElement} html - HTML element
  * @param {boolean} recursive - Is this recursive call?
@@ -292,6 +300,8 @@ export function panToToken(token, duration = 250) {
 }
 
 /**
+ * Add mouse hover interactions to targets
+ *
  * @param {ChatMessage} cm - Chat message instance
  * @param {HTMLElement} html - HTML element
  */
@@ -318,6 +328,8 @@ export function addTargetCallbacks(cm, html) {
 /* Card Listeners */
 
 /**
+ * Add listeners
+ *
  * @internal
  * @param {ChatMessagePF} cm
  * @param {HTMLElement} html
@@ -328,6 +340,8 @@ export function addListeners(cm, html) {
 
 /**
  * Parses activation for later use in the chat message.
+ *
+ * @todo Move to better location
  *
  * @internal
  * @param {import("@root/models/components/action").Activation} activation - Activation object.
@@ -347,7 +361,7 @@ export function parseActivationLabel(activation) {
   const activationType = activation.type || "nonaction";
   if (activation.type === "special") {
     return activationTypes.special;
-  } else if (activation.cost > 1 && !!activationTypesPlural[activationType]) {
+  } else if (activation.cost > 1 && activationTypesPlural[activationType]) {
     return [activation.cost.toString(), activationTypesPlural[activationType]].filterJoin(" ");
   } else {
     return [

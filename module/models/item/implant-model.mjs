@@ -1,7 +1,7 @@
 import { PhysicalItemModel } from "./abstract/physical-item-model.mjs";
 
 /**
- * Implant item model
+ * Implant item data model
  *
  * Cybernetics, magic tattoos, necrografts, demonic implants, piercings, etc.
  *

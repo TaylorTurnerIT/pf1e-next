@@ -7,6 +7,8 @@ import { RegistryEntry } from "./base-registry.mjs";
 // PCh = Pathfinder Chronicles
 
 /**
+ * URL data field
+ *
  * @hidden
  * @internal
  * @hideconstructor
@@ -21,6 +23,8 @@ class URLField extends foundry.data.fields.StringField {
 }
 
 /**
+ * Date data field
+ *
  * @hidden
  * @internal
  * @hideconstructor

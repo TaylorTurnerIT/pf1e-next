@@ -1,7 +1,7 @@
 import { ActionItemModel } from "./abstract/action-item-model.mjs";
 
 /**
- * Feature item model
+ * Feature item data model
  *
  * Class features, feats, traits, templates, racial traits, etc.
  *

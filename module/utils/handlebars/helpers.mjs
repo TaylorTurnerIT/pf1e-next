@@ -110,6 +110,8 @@ export function numberFormatAlt(number, { hash } = {}) {
 }
 
 /**
+ * Format Fractional in manner close to rulebooks
+ *
  * @example
  * ```hbs
  * {{fractional 5.5}} -> 5 1/2

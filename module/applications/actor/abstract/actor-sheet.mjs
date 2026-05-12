@@ -4067,23 +4067,25 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   }
 
   /**
+   * Clone section data and prepare it
+   *
+   * @param {SectionConfig} section
+   * @returns {SectionConfig & {items:ItemPF[]}}
+   */
+  #cloneSection(section) {
+    section = foundry.utils.deepClone(section);
+    section.items = [];
+    return section;
+  }
+
+  /**
    * @protected
    * @param {ReturnType<typeof this._prepareContext>} context - Render context
    */
   _prepareItemSections(context) {
-    /**
-     * @param {SectionConfig} section
-     * @returns {SectionConfig & {items:ItemPF[]}}
-     */
-    function cloneSection(section) {
-      section = foundry.utils.deepClone(section);
-      section.items = [];
-      return section;
-    }
-
     // Categorize items as inventory, spellbook, features, and classes
     const inventory = Object.values(pf1.config.sheetSections.inventory)
-      .map(cloneSection)
+      .map(this.#cloneSection)
       .sort((a, b) => a.sort - b.sort);
 
     for (const section of inventory) {
@@ -4132,7 +4134,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
     // Organize Features
     const featureSections = Object.values(pf1.config.sheetSections.features)
-      .map(cloneSection)
+      .map(this.#cloneSection)
       .sort((a, b) => a.sort - b.sort);
 
     for (const i of other) {
@@ -4158,7 +4160,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
     // Buffs
     const buffSections = Object.values(pf1.config.sheetSections.buffs)
-      .map(cloneSection)
+      .map(this.#cloneSection)
       .sort((a, b) => a.sort - b.sort);
 
     for (const i of other) {
@@ -4168,7 +4170,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
     // Attacks
     const attackSections = Object.values(pf1.config.sheetSections.combat)
-      .map(cloneSection)
+      .map(this.#cloneSection)
       .sort((a, b) => a.sort - b.sort);
 
     for (const i of other) {
@@ -4199,7 +4201,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     // Classes
     /** @type {SectionConfig[]} */
     const classSections = Object.values(pf1.config.sheetSections.classes)
-      .map(cloneSection)
+      .map(this.#cloneSection)
       .sort((a, b) => a.sort - b.sort);
 
     for (const i of other) {

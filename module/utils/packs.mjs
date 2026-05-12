@@ -10,6 +10,8 @@
 export let classIdMap; // eslint-disable-line no-unassigned-vars
 
 /**
+ * Generate class ID map
+ *
  * @deprecated
  * @category Deprecated
  * @returns {ReturnType<typeof pf1.utils.packs.generateClassIdMap>}

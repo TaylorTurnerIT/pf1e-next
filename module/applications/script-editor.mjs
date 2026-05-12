@@ -3,6 +3,10 @@ import { NoAutocomplete } from "@app/mixins/no-autocomplete.mjs";
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
 /**
+ * Script Editor
+ *
+ * For script calls.
+ *
  * @hideconstructor
  */
 export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(ApplicationV2)) {

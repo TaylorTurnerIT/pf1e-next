@@ -2,6 +2,8 @@ import { Registry } from "../base-registry.mjs";
 import { SubAction } from "./subaction.mjs";
 
 /**
+ * Action data model for skills
+ *
  * @experimental
  * @hideconstructor
  */

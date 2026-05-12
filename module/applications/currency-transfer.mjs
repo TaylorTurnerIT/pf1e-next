@@ -1,6 +1,8 @@
 const { api } = foundry.applications;
 
 /**
+ * Currency Transfer Dialog
+ *
  * @hideconstructor
  */
 export class CurrencyTransfer extends api.HandlebarsApplicationMixin(api.ApplicationV2) {

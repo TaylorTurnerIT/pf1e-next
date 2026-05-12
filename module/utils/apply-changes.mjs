@@ -97,6 +97,8 @@ const getSortChangePriority = (actor) => {
 };
 
 /**
+ * Get data paths a change target affects
+ *
  * @param {Actor} actor - Actor to get data from
  * @param {BuffTarget} target Target (e.g. "ac" or "skills")
  * @param {ModifierType} modifierType Type (e.g. "profane", "untyped", or "dodge"). If undefined, all valid targets will be returned.
@@ -758,6 +760,8 @@ export function getChangeFlat(actor, target, modifierType, value) {
 }
 
 /**
+ * Filter out changes from a set that would be disabled as per stacking rules
+ *
  * @param {pf1.models.components.Change[]} changes - An array containing all changes to check. Must be called after they received a value (by {@link Change.applyChange()})
  * @returns {pf1.models.components.Change[]} - A list of processed changes, excluding the lower-valued ones inserted (if they don't stack)
  */

@@ -38,13 +38,6 @@ function analyzePack(folders, entries) {
   return issues;
 }
 
-/**
- * @param {fs.Dirent} folder
- * @param folders
- * @param entries
- */
-async function scanFolder(folder, folders, entries) {}
-
 async function scanPack(pack) {
   const folders = new Map();
   const entries = new Map();
@@ -52,6 +45,8 @@ async function scanPack(pack) {
   const packPath = `packs/${pack.name}`;
 
   /**
+   * Analyze Pack Entry
+   *
    * @param {fs.Dirent} dirent
    * @param parent
    */

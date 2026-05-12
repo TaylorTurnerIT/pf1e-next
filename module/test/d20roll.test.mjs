@@ -1,4 +1,6 @@
 /**
+ * Create and evaluate D20RollPF instance
+ *
  * @param {string} formula - Formula
  * @param {Partial<RollTerm.EvaluationOptions> & D20RollConstructorOptions & {rollData?: object}} [options] - Roll options
  * @returns {Promise<D20RollPF>} - Resulting roll

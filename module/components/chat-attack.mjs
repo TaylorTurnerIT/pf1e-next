@@ -412,6 +412,8 @@ export class ChatAttack {
 }
 
 /**
+ * ChatAttack damage instance
+ *
  * @hideconstructor
  */
 class AttackDamage {

@@ -729,6 +729,9 @@ export async function render(token, action, options = {}) {
 }
 
 /**
+ * Show Attack Reach
+ * ... for action on token
+ *
  * @deprecated
  * @category Deprecated
  * @param token
@@ -777,6 +780,8 @@ export function clear() {
 }
 
 /**
+ * Clear attack reach highlight
+ *
  * @deprecated
  * @category Deprecated
  * @returns {void}

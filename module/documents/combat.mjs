@@ -1,4 +1,6 @@
 /**
+ * Duplicate Initiative context menu action handler
+ *
  * @internal
  * @param {string} combatantId - Combatant ID
  * @returns {Promise<Combatant>} - Result of {@link CombatantPF.duplicateWithData}

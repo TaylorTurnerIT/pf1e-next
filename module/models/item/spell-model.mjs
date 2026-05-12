@@ -34,6 +34,8 @@ function validateKey(key) {
 }
 
 /**
+ * Spell item data model
+ *
  * @hideconstructor
  */
 export class SpellModel extends ActionItemModel {

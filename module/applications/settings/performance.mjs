@@ -1,6 +1,8 @@
 import { AbstractSettingsApplication } from "@app/settings/abstract-settings.mjs";
 
 /**
+ * Data model for performance settings
+ *
  * @hideconstructor
  */
 export class PerformanceConfigModel extends foundry.abstract.DataModel {

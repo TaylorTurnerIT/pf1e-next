@@ -3,7 +3,7 @@ import { BaseItemModel } from "./abstract/base-item-model.mjs";
 import { RollPF } from "@dice/roll.mjs";
 
 /**
- * Class-like item model
+ * Class-like item data model
  *
  * For base classes, NPC classes, racial HD, and mythic paths.
  *

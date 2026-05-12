@@ -186,6 +186,10 @@ export default [
       "jsdoc/no-blank-blocks": ["error", { enableFixer: true }],
       "jsdoc/require-param-description": "off", // Thousands of unhelpful descriptions that repeat param name
       "jsdoc/require-returns-description": "off", // Commonly repeats the function description
+      "jsdoc/require-description": [
+        "warn",
+        { checkConstructors: false, contexts: ["FunctionDeclaration", "ClassDeclaration"] },
+      ],
       "jsdoc/check-values": "off", // Too strict
       "jsdoc/check-access": "error",
       "jsdoc/sort-tags": [

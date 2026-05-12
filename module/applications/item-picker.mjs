@@ -1,4 +1,6 @@
 /**
+ * Item Picker App
+ *
  * @deprecated To be removed with PF1 vNEXT+1
  * @category Deprecated
  */

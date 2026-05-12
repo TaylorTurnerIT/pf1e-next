@@ -1,6 +1,8 @@
 const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
 /**
+ * Content Source Editor
+ *
  * @hideconstructor
  */
 export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {

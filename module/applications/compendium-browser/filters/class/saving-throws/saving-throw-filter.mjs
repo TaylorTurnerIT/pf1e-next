@@ -1,6 +1,8 @@
 import { CheckboxFilter } from "../../checkbox.mjs";
 
 /**
+ * Saving Throw Filter
+ *
  * @abstract
  */
 export class ClassSavingThrowFilter extends CheckboxFilter {

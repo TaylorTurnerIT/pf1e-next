@@ -149,6 +149,8 @@ export function getChangeDefaultData() {
 }
 
 /**
+ * Token Default Data
+ *
  * @returns {object} - Token default data
  */
 export function getTokenDefaultData() {

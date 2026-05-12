@@ -912,6 +912,8 @@ Hooks.on(
 Hooks.on("renderChatMessageHTML", (cm, html) => pf1.utils.chat.addListeners(cm, html));
 
 /**
+ * Add system configuration to Token Config sheet
+ *
  * @param {TokenConfig} app - Config application
  * @param {HTMLElement} html - HTML element
  */

@@ -1,6 +1,8 @@
 import { RegistryEntry } from "../base-registry.mjs";
 
 /**
+ * Subaction data model
+ *
  * @experimental
  * @abstract
  * @hideconstructor

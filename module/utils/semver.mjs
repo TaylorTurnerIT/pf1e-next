@@ -2,6 +2,8 @@
 /* eslint-ignore  */
 
 /**
+ * Semantic Version helper class
+ *
  * @deprecated
  * @category Deprecated
  */

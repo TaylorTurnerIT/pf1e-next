@@ -1,7 +1,7 @@
 import { PhysicalItemModel } from "./abstract/physical-item-model.mjs";
 
 /**
- * Consumable item
+ * Consumable item data model
  *
  * For potions, wands, scrolls, drugs, etc.
  *

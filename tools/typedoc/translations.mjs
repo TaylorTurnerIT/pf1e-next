@@ -7,6 +7,8 @@ import translations from "../../lang/en.json" with { type: "json" };
 import { getProperty } from "../utils.mjs";
 
 /**
+ * Attempt Translation of a value
+ *
  * @param {TypeDoc.Reflection} reflection
  */
 function translateValue(reflection) {
@@ -20,6 +22,7 @@ function translateValue(reflection) {
 }
 
 /**
+ * Determine if reflection is potential translatable entry
  *
  * @param {TypeDoc.Context} context
  * @param {TypeDoc.Reflection} reflection

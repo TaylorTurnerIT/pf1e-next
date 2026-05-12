@@ -1,7 +1,7 @@
 import { ActionItemModel } from "./abstract/action-item-model.mjs";
 
 /**
- * Attack item
+ * Attack item data model
  *
  * Non-specific combat related actions. Mainly used to populate the combat tab.
  *

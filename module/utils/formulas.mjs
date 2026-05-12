@@ -78,6 +78,10 @@ export const compress = (formula) =>
 const isSimpleTerm = (t) => t instanceof foundry.dice.terms.NumericTerm || t?.simple || false;
 
 /**
+ * Formula Part
+ *
+ * Container for one or more terms
+ *
  * @hidden
  * @internal
  * @hideconstructor
@@ -171,6 +175,7 @@ function negativeTerms(terms) {
 }
 
 /**
+ * Combine string terms with adjacent terms
  *
  * @param {AnyTerm[]} terms - Terms to handle
  * @returns {Array<AnyTerm>} - Reduced terms

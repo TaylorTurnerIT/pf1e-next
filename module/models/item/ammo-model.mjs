@@ -1,7 +1,7 @@
 import { PhysicalItemModel } from "./abstract/physical-item-model.mjs";
 
 /**
- * Ammunition item model
+ * Ammunition item data model
  *
  * @hideconstructor
  */

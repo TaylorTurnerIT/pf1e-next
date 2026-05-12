@@ -5,6 +5,11 @@
  *
  * Extends `CONFIG.ux.TextEditor`
  *
+ * @example
+ * ```js
+ * foundry.applications.ux.TextEditor.implementation.enrichHTML(text, {evaluate:false})
+ * ```
+ *
  * @hideconstructor
  */
 export class TextEditorPF1 extends CONFIG.ux.TextEditor {

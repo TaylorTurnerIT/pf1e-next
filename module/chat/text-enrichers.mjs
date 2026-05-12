@@ -213,6 +213,8 @@ export class PF1TextEnricher {
 }
 
 /**
+ * Set icon element at start of given parent element
+ *
  * @param {HTMLElement} el
  * @param {string} icon
  */
@@ -335,6 +337,8 @@ function getSheetActor(target) {
 }
 
 /**
+ * Get application instance from target element
+ *
  * @param {HTMLElement} target
  * @returns {foundry.applications.api.ApplicationV2 | Application}
  */
@@ -449,6 +453,8 @@ export function setElementOptions(el, options, aliases = {}) {
 }
 
 /**
+ * `@Save` enricher click handler
+ *
  * @param {Event} event - Triggering event
  * @param {HTMLElement} target - Triggered element
  */
@@ -470,6 +476,8 @@ export function onSave(event, target) {
 }
 
 /**
+ * `@Ability` enricher click handler
+ *
  * @param {Event} event - Triggering event
  * @param {HTMLElement} target - Triggered element
  */
@@ -492,6 +500,8 @@ export function onAbility(event, target) {
 }
 
 /**
+ * `@Draw` enricher click handler
+ *
  * @param {Event} _event - Triggering event
  * @param {HTMLElement} target - Triggered element
  */
@@ -504,7 +514,11 @@ export async function onDraw(_event, target) {
   await table.draw({ roll: true, displayChat: true });
 }
 
-/** @type {EventHandler} */
+/**
+ * `@Skill` enricher click handler
+ *
+ * @type {EventHandler}
+ */
 export function onSkill(event, target) {
   // Add additional options
   const options = {};
@@ -530,7 +544,11 @@ export function onSkill(event, target) {
   }
 }
 
-/** @type {EventHandler} */
+/**
+ * `@Skill` enricher right click handler
+ *
+ * @type {EventHandler}
+ */
 export function onSkillContextMenu(event, target) {
   const { skill } = target.dataset;
   const journal = pf1.config.skills[skill]?.journal;
@@ -538,7 +556,11 @@ export function onSkillContextMenu(event, target) {
   return pf1.utils.openJournal(journal);
 }
 
-/** @type {EventHandler} */
+/**
+ * `@Use` enricher click handler
+ *
+ * @type {EventHandler}
+ */
 export function onUse(event, target) {
   // Add additional options
   const options = {};
@@ -587,7 +609,11 @@ export function onUse(event, target) {
   }
 }
 
-/** @type {EventHandler} */
+/**
+ * `@Use` enricher right-click handler
+ *
+ * @type {EventHandler}
+ */
 export function onUseContextMenu(event, target) {
   const { type, item: itemIdentifier, action: actionIdent, speaker } = target.dataset;
   if (!itemIdentifier) throw new Error("No item name or ID defined");
@@ -663,6 +689,8 @@ function _actionHandlerFindAction(item, actionIdent) {
 }
 
 /**
+ * `@Action` enricher click handler
+ *
  * @param {Event} event - Triggering event
  * @param {HTMLElement} target - Triggered element
  * @returns {Promise<void>}
@@ -695,6 +723,8 @@ export function onAction(event, target) {
 }
 
 /**
+ * `@Action` enricher right-click handler
+ *
  * @param {Event} event - Triggering event
  * @param {HTMLElement} target - Triggered element
  * @returns {Promise<void>}
@@ -725,6 +755,8 @@ export function onActionContextMenu(event, target) {
 }
 
 /**
+ * `@Heal` & `@Damage` enricher click handler
+ *
  * @param {Event} event - Triggering event
  * @param {HTMLElement} target - Triggered element
  */
@@ -796,6 +828,8 @@ export async function onHealth(event, target) {
 }
 
 /**
+ * `@Browse` enricher click handler
+ *
  * @param {Event} event - Triggering event
  * @param {HTMLElement} target - Triggered element
  */
@@ -890,6 +924,8 @@ export async function onCondition(event, target) {
 }
 
 /**
+ * `@Apply` enricher click handler
+ *
  * @param {Event} event - Triggering event
  * @param {HTMLElement} target - Triggered element
  * @returns {Promise<void>}
@@ -962,6 +998,8 @@ export async function onApply(event, target) {
 }
 
 /**
+ * `@Toggle` enricher click handler
+ *
  * @param {Event} event - Triggering event
  * @param {HTMLElement} target - Triggered element
  */

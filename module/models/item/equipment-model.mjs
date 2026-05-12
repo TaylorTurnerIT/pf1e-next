@@ -1,7 +1,7 @@
 import { PhysicalItemModel } from "./abstract/physical-item-model.mjs";
 
 /**
- * Equipment item
+ * Equipment item data model
  *
  * Armor, shields, wondrous items, etc.
  *

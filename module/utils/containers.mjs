@@ -28,6 +28,8 @@ export function getTreeSync(item, collection, items) {
 }
 
 /**
+ * Get container tree synchronously.
+ *
  * @experimental
  * @param {pf1.documents.ItemPF | object} item - Root item
  * @param {pf1.documents.ItemPF[] | object[]} [items] - Items to limit searching nested items from

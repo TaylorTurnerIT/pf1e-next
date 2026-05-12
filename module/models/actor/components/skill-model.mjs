@@ -1,4 +1,6 @@
 /**
+ * Main and Subskill common data
+ *
  * @hideconstructor
  */
 export class SkillData extends foundry.abstract.DataModel {
@@ -24,6 +26,8 @@ export class SkillData extends foundry.abstract.DataModel {
 }
 
 /**
+ * Skill entry data model
+ *
  * @hideconstructor
  */
 export class SkillModel extends SkillData {
