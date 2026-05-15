@@ -32,7 +32,7 @@
     "picocolors": "^1.1.1",
     "rollup-plugin-visualizer": "^6.0.3",
     "simple-git": "^3.28.0",
-    "svgtofont": "^6.4.0",
+    "svgtofont": "^6.5.2",
     "terser": "^5.47.1",
     "typedoc": "^0.28.19",
     "typedoc-plugin-missing-exports": "^4.1.0",

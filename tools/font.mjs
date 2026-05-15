@@ -46,11 +46,11 @@ async function assembleIcons(inDirectory, outDirectory) {
  * Generate CSS content for the icon font.
  *
  * @param {SvgToFontOptions} options - Configuration options for font generation
- * @param {*} unicodeObject - The Unicode object mapping icon names to their Unicode values
+ * @param {Awaited<ReturnType<createSVG>>} createSvgResult - The Unicode object mapping icon names to their Unicode values
  * @returns {string} - The CSS content as a string
  */
-async function generateStylesheet(options, unicodeObject) {
-  const iconClasses = Object.entries(unicodeObject)
+async function generateStylesheet(options, createSvgResult) {
+  const iconClasses = Object.entries(createSvgResult.unicodeObject)
     .map(([name, content]) => {
       // Trim Timestamp off name
       name = name.replace(/^\d+-/, "");
@@ -104,7 +104,7 @@ async function generateFont(options) {
   // Ensure output directory exist
   await mkdir(options.dist, { recursive: true });
 
-  const unicodeObject = await createSVG(options);
+  const createSvgResult = await createSVG(options);
   const ttf = await createTTF(options);
   await createWOFF2(options, ttf);
 
@@ -113,7 +113,7 @@ async function generateFont(options) {
   const outFilePath = path.posix.join(outputPath, "pf-icons.woff2");
   await cp(path.join(distPath, `${options.fontName}.woff2`), outFilePath);
 
-  await Promise.allSettled([generateStylesheet(options, unicodeObject), rm(tempDirectory, { recursive: true })]);
+  await Promise.allSettled([generateStylesheet(options, createSvgResult), rm(tempDirectory, { recursive: true })]);
 
   logger.info(`Wrote font file: ${outFilePath}`);
 }
