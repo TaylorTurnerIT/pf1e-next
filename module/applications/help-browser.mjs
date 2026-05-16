@@ -125,6 +125,7 @@ export class HelpBrowserPF extends Singleton(HandlebarsApplicationMixin(Applicat
    *
    * @public
    * @param {string} url - The help URL to open
+   * @returns {void}
    */
   openUrl(url) {
     if (url.startsWith("Help/")) url = url.replace("Help/", "");

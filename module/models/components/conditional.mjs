@@ -176,7 +176,7 @@ export class Conditional extends ReplaceableSourceMixin(CompactingMixin(Prepared
    * @category Document
    * @param {object} updateData
    * @param {object} options
-   * @returns {ReturnType<pf1.models.components.Action["update"]>}
+   * @returns {Awaited<ReturnType<pf1.models.components.Action["update"]>>}
    */
   async update(updateData, options = {}) {
     if (options.dryRun) return this.updateSource(updateData, { dryRun: true });

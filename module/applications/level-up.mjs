@@ -547,7 +547,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
    * @override
    * @hidden
    * @param {string} partId
-   * @param {ReturnType<typeof this._prepareContext>} context
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
    * @param {object} options
    * @returns {Promise<object>}
    */
@@ -1438,7 +1438,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   /**
    * @internal
    * @param {object} cardData
-   * @returns {Promise<ReturnType<foundry.documents.ChatMessage.create>>}
+   * @returns {ReturnType<typeof pf1.documents.ChatMessagePF.create>}
    */
   async createChatMessage(cardData) {
     const templateData = {

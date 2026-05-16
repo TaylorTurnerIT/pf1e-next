@@ -146,7 +146,7 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
    * @override
    * @hidden
    * @param {string} partId
-   * @param {ReturnType<typeof this._prepareContext>} context
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
    * @param {object} options
    * @returns {Promise<object>}
    */

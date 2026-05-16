@@ -14,6 +14,10 @@ declare global {
   const _del: foundry.data.operators.ForcedDeletion;
   const _loc: game.i18n.localize;
 
+  namespace ui {
+    const pf1Help: pf1.applications.HelpBrowserPF;
+  }
+
   // Document classes
   export import ActorPF = pf1.documents.ActorPF;
   export import ItemPF = pf1.documents.ItemPF;

@@ -1062,7 +1062,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
    *
    * @category User
    * @param {number} value - The amount of charges to add.
-   * @returns {Promise<ReturnType<typeof this.parent.update> | void>} - Updated document or undefined if no update is possible.
+   * @returns {ReturnType<typeof this.parent.update> | Promise<void>} - Updated document or undefined if no update is possible.
    */
   async addCharges(value = 0) {
     if (value === 0) return;
@@ -1083,7 +1083,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
    * @param {boolean} [options.commit=true] - Commit update directly. If false, returns the update data instead.
    * @param {object} [options.rollData] - Roll data instance to use for formulas.
    * @param {object} [options.context] - Update context
-   * @returns {Promise<ReturnType<pf1.documents.ItemPF["update"]> | object | void>} - Promise for the update, update data object, or undefined (no update needed).
+   * @returns {ReturnType<pf1.documents.ItemPF["update"]> | Promise<object | void>} - Promise for the update, update data object, or undefined (no update needed).
    */
   async recharge({ value, period = "day", exact = false, maximize = false, commit = true, rollData, context } = {}) {
     const updateData = (await this._rechargeUses({ value, period, exact, maximize, rollData })) ?? {};

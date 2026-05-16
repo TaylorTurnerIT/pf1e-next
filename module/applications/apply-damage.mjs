@@ -280,7 +280,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
    * @override
    * @hidden
    * @param {string} partId
-   * @param {ReturnType<typeof this._prepareContext>} context
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
    * @param {object} options
    * @returns {Promise<object>}
    */
@@ -308,7 +308,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   /**
    * @hidden
    * @internal
-   * @param {ReturnType<typeof this._prepareContext>} context
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
    */
   _prepareFormContext(context) {
     context.value = this.value;
@@ -686,7 +686,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
    *
    * @param {pf1.documents.ActorPF} actor               - The actor to retrieve resistances for
    * @param {"dr" | "er"} resistanceType  - The type of resistance to retrieve
-   * @param {ReturnType<typeof pf1.documents.ActorPF.getDefenses>} defs
+   * @param {ReturnType<pf1.documents.ActorPF["getDefenses"]>} defs
    * @returns {EnrichedResistanceEntry[]} - Array of processed resistance entries with extra info
    */
   getResistances(actor, resistanceType = "dr", defs) {

@@ -133,7 +133,7 @@ export class ItemDirectoryPF extends foundry.applications.sidebar.tabs.ItemDirec
   /**
    * @override
    * @hidden
-   * @param {ReturnType<typeof this._prepareContext>} context
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
    * @param {object} options
    */
   _onFirstRender(context, options) {

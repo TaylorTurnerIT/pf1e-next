@@ -383,13 +383,11 @@ export class ChangeLog extends Singleton(HandlebarsApplicationMixin(ApplicationV
    * @override
    * @hidden
    * @param {string} partId
-   * @param {ReturnType<typeof this._prepareContext>} context
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
    * @param {object} options
    * @returns {Promise<object>}
    */
-  async _preparePartContext(partId) {
-    const context = {};
-
+  async _preparePartContext(partId, context) {
     switch (partId) {
       case "main": {
         context.version = this.tabGroups.versions;

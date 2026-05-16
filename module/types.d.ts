@@ -100,3 +100,8 @@ type CreatureTypes = keyof typeof pf1.config.creatureTypes;
  * Creature subtype IDs
  */
 type CreatureSubtypes = keyof typeof pf1.config.creatureSubtypes;
+
+/**
+ * Material IDs
+ */
+type Materials = keyof typeof pf1.registry.Materials._defaultData;

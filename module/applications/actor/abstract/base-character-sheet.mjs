@@ -384,7 +384,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
   }
 
   /**
-   * @param {ReturnType<typeof this._prepareContext>} context
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
    */
   _buildMagicItemList(context) {
     // Create a table of magic items, only for GM
@@ -432,7 +432,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
    * Insert a spell into the spellbook object when rendering the character sheet
    *
    * @internal
-   * @param {ReturnType<typeof this._prepareContext>} context - The Actor data being prepared
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context - The Actor data being prepared
    * @param {Array<pf1.documents.ItemPF<pf1.models.item.SpellModel>>} spells - The spell data being prepared
    * @param {string} bookId - The key of the spellbook being prepared
    * @returns {Array<object> | void} - Level data
@@ -523,7 +523,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
 
   /**
    * @inheritDoc
-   * @param {ReturnType<typeof this._prepareContext>} context - Render context
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context - Render context
    */
   _prepareItemSections(context) {
     super._prepareItemSections(context);
@@ -592,7 +592,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
    * Prepare adventure/background skill distinction if needed.
    *
    * @internal
-   * @param {ReturnType<typeof this._prepareContext>} context
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
    */
   _prepareSkillsets(context) {
     const skills = context.skills;
@@ -627,7 +627,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
    * Calculate used and available skill ranks.
    *
    * @internal
-   * @param {ReturnType<typeof this._prepareContext>} context
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
    */
   _prepareSkills(context) {
     context.useBGSkills = game.settings.get("pf1", "allowBackgroundSkills");
@@ -701,7 +701,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
 
   /**
    * @inheritDoc
-   * @param {ReturnType<typeof this._prepareContext>} context
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
    */
   _prepareEncumbrance(context) {
     /** @type {pf1.models.actor.abstract.BaseCharacterModel} */

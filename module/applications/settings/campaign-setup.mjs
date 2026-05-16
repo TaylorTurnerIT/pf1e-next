@@ -67,7 +67,7 @@ export class CampaignSetup extends api.HandlebarsApplicationMixin(api.Applicatio
   /**
    * @override
    * @param {string} partId
-   * @param {ReturnType<typeof this._prepareContext>} context
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
    * @param {object} options
    * @returns {Promise<object>}
    */
@@ -101,7 +101,7 @@ export class CampaignSetup extends api.HandlebarsApplicationMixin(api.Applicatio
 
   /**
    * @internal
-   * @param {ReturnType<typeof this._prepareContext>} context
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
    * @param {object} options
    */
   async _prepareMainContext(context, options) {

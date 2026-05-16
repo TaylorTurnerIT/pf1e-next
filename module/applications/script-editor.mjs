@@ -268,7 +268,7 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
    * @override
    * @hidden
    * @param {string} partId
-   * @param {ReturnType<typeof this._prepareContext>} context
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
    * @param {object} options
    * @returns {Promise<object>}
    */
@@ -295,7 +295,7 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   /**
    * @hidden
    * @internal
-   * @param {ReturnType<typeof this._prepareContext>} context
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
    */
   async _prepareMainContext(context) {
     context.script = this.scriptCall;

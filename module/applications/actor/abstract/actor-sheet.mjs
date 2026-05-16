@@ -597,7 +597,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * @protected
    * @param {object} item - Item render data
    * @param {object} section - Item section
-   * @param {ReturnType<typeof this._prepareContext>} context - Render context
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context - Render context
    */
   _prepareItemForSection(item, section, context) {
     const template = `PF1.Currency.Inline.${this.itemValueDenomination}`;
@@ -668,7 +668,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   /**
    * @override
    * @hidden
-   * @param {ReturnType<typeof this._prepareContext>} context - Render context
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context - Render context
    */
   async _onFirstRender(context, options) {
     await super._onFirstRender(context, options);
@@ -685,7 +685,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   /**
    * @override
    * @hidden
-   * @param {ReturnType<typeof this._prepareContext>} context - Render context
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context - Render context
    */
   _onRender(context, options) {
     super._onRender(context, options);
@@ -4039,7 +4039,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * Organize and classify Owned Items
    *
    * @protected
-   * @param {ReturnType<typeof this._prepareContext>} context - Render context
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context - Render context
    */
   _prepareItems(context) {
     context.items = this.actor.items
@@ -4080,7 +4080,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
   /**
    * @protected
-   * @param {ReturnType<typeof this._prepareContext>} context - Render context
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context - Render context
    */
   _prepareItemSections(context) {
     // Categorize items as inventory, spellbook, features, and classes
@@ -4995,7 +4995,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   }
 
   /**
-   * @param {ReturnType<typeof this._prepareContext>} context - Render context
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context - Render context
    * @param valueAdjust
    */
   _addItemsValue(context, valueAdjust = 0) {

@@ -194,7 +194,7 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
    * @override
    * @hidden
    * @param {string} partId
-   * @param {ReturnType<typeof this._prepareContext>} context
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
    * @param {object} options
    * @returns {Promise<object>}
    */
@@ -214,7 +214,7 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
   /**
    * @hidden
    * @internal
-   * @param {ReturnType<typeof this._prepareContext>} context
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
    */
   _prepareMainContext(context) {
     const document = this.document;
@@ -297,7 +297,7 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
    *
    * @hidden
    * @internal
-   * @param {ReturnType<typeof this._prepareContext>} context
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
    */
   _prepareFooterContext(context) {
     context.buttons = [

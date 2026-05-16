@@ -71,7 +71,7 @@ export class ExperienceDistributor extends DragDrop(HandlebarsApplicationMixin(N
    * @override
    * @hidden
    * @param {string} partId
-   * @param {ReturnType<typeof this._prepareContext>} context
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
    * @param {object} options
    * @returns {Promise<object>}
    */
@@ -201,7 +201,7 @@ export class ExperienceDistributor extends DragDrop(HandlebarsApplicationMixin(N
    * @param {Event} event
    * @returns {ReturnType<typeof this._giveExperience>}
    */
-  static _doSplitReward(event) {
+  static async _doSplitReward(event) {
     event.preventDefault();
 
     return this._giveExperience(true);
@@ -215,7 +215,7 @@ export class ExperienceDistributor extends DragDrop(HandlebarsApplicationMixin(N
    * @param {Event} event
    * @returns {ReturnType<typeof this._giveExperience>}
    */
-  static _doFullReward(event) {
+  static async _doFullReward(event) {
     event.preventDefault();
 
     return this._giveExperience(false);

@@ -377,13 +377,7 @@ declare module "./action.mjs" {
     enh: {
       value: number | null;
     };
-    material: {
-      normal: {
-        value: string;
-        custom: boolean;
-      };
-      addon: Array<string>;
-    };
+    material: Prettify<Omit<MaterialData, "base">>;
     targets: {
       enabled: boolean;
       disposition: string;

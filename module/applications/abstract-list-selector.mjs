@@ -146,7 +146,7 @@ export class AbstractListSelector extends DragDrop(HandlebarsApplicationMixin(Do
    * @override
    * @hidden
    * @param {string} partId
-   * @param {ReturnType<typeof this._prepareContext>} context
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
    * @param {object} options
    * @returns {Promise<object>}
    */
@@ -155,7 +155,7 @@ export class AbstractListSelector extends DragDrop(HandlebarsApplicationMixin(Do
 
     switch (partId) {
       case "form":
-        return {
+        Object.assign(context, {
           editable,
           cssClass: editable ? "" : "locked",
           document: this.document,
@@ -163,15 +163,16 @@ export class AbstractListSelector extends DragDrop(HandlebarsApplicationMixin(Do
           entries: this.entries,
           fields: this.fields,
           dtypes: this.dtypes,
-        };
+        });
+        break;
       case "footer":
-        if (!editable) return {};
-        return {
-          buttons: [{ type: "submit", label: "PF1.Save", icon: "fa-regular fa-floppy-disk" }],
-        };
+        if (editable) {
+          context.buttons = [{ type: "submit", label: "PF1.Save", icon: "fa-regular fa-floppy-disk" }];
+        }
+        break;
     }
 
-    return {};
+    return context;
   }
 
   /**

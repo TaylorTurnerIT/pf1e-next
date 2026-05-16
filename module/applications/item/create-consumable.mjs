@@ -109,7 +109,7 @@ export class CreateConsumablePrompt extends HandlebarsApplicationMixin(Applicati
    * @override
    * @hidden
    * @param {string} partId
-   * @param {ReturnType<typeof this._prepareContext>} context
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
    * @param {object} options
    * @returns {Promise<object>}
    */
@@ -129,7 +129,7 @@ export class CreateConsumablePrompt extends HandlebarsApplicationMixin(Applicati
   /**
    * @hidden
    * @internal
-   * @param {ReturnType<typeof this._prepareContext>} context
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
    * @param {object} options
    * @returns {object}
    */
@@ -187,7 +187,7 @@ export class CreateConsumablePrompt extends HandlebarsApplicationMixin(Applicati
   /**
    * @hidden
    * @internal
-   * @param {ReturnType<typeof this._prepareContext>} context
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
    * @param {object} options
    * @returns {object}
    */

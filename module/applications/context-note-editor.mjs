@@ -161,7 +161,7 @@ export class ContextNoteEditor extends HandlebarsApplicationMixin(DocumentSheetV
    * @this {ContextNoteEditor}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
-   * @returns {ReturnType<typeof pf1.applications.HelpBrowserPF["openUrl"]>}
+   * @returns {ReturnType<pf1.applications.HelpBrowserPF["openUrl"]>}
    */
   static async _onOpenHelp(event, target) {
     return ui.pf1Help.openUrl(target.dataset.url);

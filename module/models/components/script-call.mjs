@@ -236,7 +236,7 @@ export class ScriptCall extends CompactingMixin(ReplaceableSourceMixin(PreparedM
    *
    * @param {object} [options]
    * @param {boolean} [options.editable=true]
-   * @returns {Promise<ReturnType<typeof pf1.applications.ScriptEditor.wait>>}
+   * @returns {ReturnType<typeof pf1.applications.ScriptEditor.wait>}
    */
   async edit({ editable = true } = {}) {
     return pf1.applications.ScriptEditor.wait({

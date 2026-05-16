@@ -66,7 +66,7 @@ export class GolarianCalendarData extends foundry.data.CalendarData {
    * @param {number} [options.hour] - Exact hours
    * @param {number} [options.minute] - Exact minutes
    * @param {number} [options.second] - Exact seconds
-   * @returns {Promise<ReturnType<typeof this.setEarthTime>>} - Result from `game.time.set(...)`
+   * @returns {ReturnType<typeof this.setEarthTime>} - Result from `game.time.set(...)`
    */
   async setCanonical({ hour, minute, second } = {}) {
     // Preserve part of old time if undefined
@@ -97,7 +97,7 @@ export class GolarianCalendarData extends foundry.data.CalendarData {
    * @deprecated
    * @category Deprecated
    * @param {typeof this.setCanonical} options
-   * @returns {Promise<ReturnType<typeof this.setCanonical>>}
+   * @returns {ReturnType<typeof this.setCanonical>}
    */
   async syncCanonical(options) {
     foundry.utils.logCompatibilityWarning(

@@ -77,5 +77,15 @@ declare module "./item.mjs" {
     links: {
       charges: ItemPF | null;
     };
+
+    collection: foundry.documents.abstract.DocumentCollection;
   }
+
+  type ItemData<SystemData = object> = Partial<{
+    _id: string;
+    name: string;
+    sort: string;
+    system: SystemData;
+    effects: Array<pf1.documents.EffectData>;
+  }>;
 }

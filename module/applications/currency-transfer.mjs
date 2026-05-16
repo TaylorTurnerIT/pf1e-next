@@ -146,7 +146,7 @@ export class CurrencyTransfer extends api.HandlebarsApplicationMixin(api.Applica
    * @override
    * @hidden
    * @param {string} partId
-   * @param {ReturnType<typeof this._prepareContext>} context
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
    * @param {object} options
    * @returns {Promise<object>}
    */
@@ -284,7 +284,7 @@ export class CurrencyTransfer extends api.HandlebarsApplicationMixin(api.Applica
    * @param {DragEvent} event - Drag event
    * @param {object} dropData - Drop data
    * @param {pf1.documents.ItemPF | pf1.documents.ActorPF} target - Target document
-   * @returns {Promise<ReturnType<typeof this.wait>>}
+   * @returns {ReturnType<typeof this.wait>}
    * @alpha
    */
   static async _onDirectoryDrop(event, dropData, target) {

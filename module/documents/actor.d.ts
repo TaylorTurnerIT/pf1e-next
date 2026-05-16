@@ -423,7 +423,18 @@ declare module "./actor.mjs" {
     items: foundry.abstract.EmbeddedCollection<pf1.documents.ItemPF>;
 
     itemTypes: ItemTypesMap;
+
+    collection: foundry.documents.abstract.DocumentCollection;
   }
+
+  type ItemData<SystemData = object> = Partial<{
+    _id: string;
+    name: string;
+    sort: string;
+    system: SystemData;
+    items: Array<pf1.documents.ItemData>;
+    effects: Array<pf1.documents.EffectData>;
+  }>;
 
   type ActorRestData = {
     /**

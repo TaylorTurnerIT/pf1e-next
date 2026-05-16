@@ -195,7 +195,7 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(NoAutoc
    *
    * @override
    * @hidden
-   * @param {ReturnType<typeof this._prepareContext>} context
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
    * @param {object} options
    */
   _onRender(context, options) {

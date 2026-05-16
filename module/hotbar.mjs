@@ -3,7 +3,7 @@
  *
  * @param {object} data
  * @param {number} slot
- * @returns {Promise<ReturnType<typeof game.user.assignHotbarMacro>>} - Upstream update return value for hotbar assignment
+ * @returns {ReturnType<typeof game.user.assignHotbarMacro>} - Upstream update return value for hotbar assignment
  */
 async function invokeMacroWizard(data, slot) {
   const { type, uuid } = data;
