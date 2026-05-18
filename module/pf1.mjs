@@ -855,7 +855,28 @@ Hooks.once("ready", async () => {
       pf1.applications.settings.CampaignSetup.open();
     }
   }
+
+  refreshContainers();
 });
+
+/**
+ * HACK: Ensure containers are in valid state at world launch
+ *
+ * This corrects issues caused by initialization order
+ */
+function refreshContainers() {
+  /** @type {pf1.documents.ItemPF<pf1.models.item.ContainerModel>[]} */
+  const containers = game.items.filter((i) => i.type === "container" && !i.inContainer);
+  if (containers.length === 0) return;
+
+  console.debug("PF1 | Resetting", containers.length, "container(s) to ensure correct state...");
+  const t0 = performance.now();
+  for (const item of containers) {
+    pf1.utils.container.refreshTree(item);
+  }
+  const t1 = performance.now();
+  console.debug("PF1 | Container reset completed in", Math.floor(t1 - t0) / 1_000, "s");
+}
 
 /* -------------------------------------------- */
 /*  Other Hooks                                 */

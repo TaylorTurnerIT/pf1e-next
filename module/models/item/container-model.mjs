@@ -228,11 +228,16 @@ export class ContainerModel extends PhysicalItemModel {
     const isIndex = collection instanceof foundry.documents.collections.CompendiumCollection;
     const allItems = isIndex ? collection.index : collection;
 
+    // HACK: Container contents are not guaranteed to be ready
+    if (!this.parent.actor && !game.ready) return;
+
     // Prepare inventory
+    // Must either be on actor or the game in ready state, otherwise there's no guarantees contained items can be handled
     for (const entry of allItems) {
       const item = collection.get(entry._id) ?? entry;
       const container = pf1.documents.ItemPF.getContainer(item, collection);
       if (container?._id !== this.parent.id) continue;
+
       this.items.set(item._id, item);
 
       // Update dependant data and resources

@@ -202,11 +202,13 @@ export async function refresh(item, context) {
 /**
  * Refresh entire container tree
  *
+ * @bug - Does not work for items in compendiums.
+ *
  * @internal
  * @param {pf1.documents.ItemPF} item
  * @param {Set} _visited - Internal use only.
  */
-export async function refreshTree(item, _visited = new Set()) {
+export function refreshTree(item, _visited = new Set()) {
   const itemId = item.id;
 
   if (_visited.has(itemId)) return; // Shouldn't happen, but guard against it anyway. Prevents infinite loops
@@ -216,7 +218,7 @@ export async function refreshTree(item, _visited = new Set()) {
 
   // Reset children before resetting self
   for (const item of children) {
-    await refreshTree(item, _visited);
+    refreshTree(item, _visited);
   }
 
   item.reset();
