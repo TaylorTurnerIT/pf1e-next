@@ -1,0 +1,5 @@
+{
+  "issue": "",
+  "type": "API",
+  "message": "⚠️ `Change` no longer directly supports extra in-memory only values, `MetaChange` must be used instead."
+}

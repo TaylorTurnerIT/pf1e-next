@@ -402,7 +402,7 @@ export class ActorPF extends foundry.documents.Actor {
 
       // Add changes
       for (const change of mechanics.changes) {
-        changes.push(new pf1.models.components.Change({ ...change, flavor: condition.name }));
+        changes.push(new pf1.models.components.MetaChange({ ...change, flavor: condition.name }));
       }
 
       // Set flags
@@ -3050,7 +3050,7 @@ export class ActorPF extends foundry.documents.Actor {
       }
 
       // Soft add change for attacks
-      const ch = new pf1.models.components.Change({
+      const ch = new pf1.models.components.MetaChange({
         _id: "woundThreshold",
         formula: `-${penalty}`,
         flavor: pf1.config.woundThresholdConditions[wt.level],

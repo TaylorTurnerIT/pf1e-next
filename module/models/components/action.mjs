@@ -1786,7 +1786,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     // Add masterwork bonus to changes (if applicable)
     if (["mwak", "rwak", "twak", "mcman", "rcman"].includes(this.actionType) && this.item.system.masterwork) {
       changes.push(
-        new pf1.models.components.Change({
+        new pf1.models.components.MetaChange({
           formula: "1",
           operator: "add",
           target: "attack",
@@ -1806,7 +1806,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       shared.baseline?.enhancement + shared.conditionalPartsCommon.enhancement?.reduce((a, b) => a + b, 0);
     if (enh > 0) {
       changes.push(
-        new pf1.models.components.Change({
+        new pf1.models.components.MetaChange({
           formula: `${enh}`,
           operator: "add",
           target: "attack",
@@ -2004,7 +2004,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
         shared.baseline?.enhancement + shared.conditionalPartsCommon.enhancement?.reduce((a, b) => a + b, 0);
       if (enh > 0) {
         changes.push(
-          new pf1.models.components.Change({
+          new pf1.models.components.MetaChange({
             formula: `${enh}`,
             operator: "add",
             target: "damage",

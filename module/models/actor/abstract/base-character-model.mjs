@@ -1656,14 +1656,14 @@ export class BaseCharacterModel extends BaseActorModel {
     for (const a of Object.keys(this.abilities)) {
       // Base
       changes.push(
-        new pf1.models.components.Change({
+        new pf1.models.components.MetaChange({
           formula: `@abilities.${a}.value`,
           target: a,
           type: "base",
           flavor: pf1.config.bonusTypes.base,
         }),
         // Ability Drain
-        new pf1.models.components.Change({
+        new pf1.models.components.MetaChange({
           formula: `-@abilities.${a}.drain`,
           target: `~${a}Drain`,
           type: "untyped",
@@ -1688,7 +1688,7 @@ export class BaseCharacterModel extends BaseActorModel {
         } else {
           // Add per class change
           changes.push(
-            new pf1.models.components.Change({
+            new pf1.models.components.MetaChange({
               formula: base,
               target: a,
               type: "untypedPerm",
@@ -1703,7 +1703,7 @@ export class BaseCharacterModel extends BaseActorModel {
       if (useFractional) {
         // Add shared change with fractional
         changes.push(
-          new pf1.models.components.Change({
+          new pf1.models.components.MetaChange({
             formula: Math.floor(totalSave),
             target: a,
             type: "untypedPerm",
@@ -1718,7 +1718,7 @@ export class BaseCharacterModel extends BaseActorModel {
         const goodSaveFormula = pf1.config.classFractionalSavingThrowFormulas.goodSaveBonus;
         const total = RollPF.safeRollSync(goodSaveFormula).total;
         changes.push(
-          new pf1.models.components.Change({
+          new pf1.models.components.MetaChange({
             formula: total,
             target: a,
             type: "untypedPerm",
@@ -1734,7 +1734,7 @@ export class BaseCharacterModel extends BaseActorModel {
     const hpAbility = this._source.attributes?.hpAbility;
     if (hpAbility) {
       changes.push(
-        new pf1.models.components.Change({
+        new pf1.models.components.MetaChange({
           formula: "@attributes.hpAbility.mod * @attributes.hd.total",
           operator: "add",
           target: "mhp",
@@ -1747,7 +1747,7 @@ export class BaseCharacterModel extends BaseActorModel {
       if (!this.attributes.wounds?.base) {
         changes.push(
           // > a creature has a number of wound points equal to twice its Constitution score.
-          new pf1.models.components.Change({
+          new pf1.models.components.MetaChange({
             formula: "@attributes.hpAbility.undrained * 2",
             operator: "add",
             target: "wounds",
@@ -1756,7 +1756,7 @@ export class BaseCharacterModel extends BaseActorModel {
             builtIn: true,
           }),
           // > It also has a wound threshold equal to its Constitution score.
-          new pf1.models.components.Change({
+          new pf1.models.components.MetaChange({
             formula: "@attributes.hpAbility.undrained",
             operator: "add",
             target: "woundThreshold",
@@ -1766,7 +1766,7 @@ export class BaseCharacterModel extends BaseActorModel {
           }),
           // https://www.aonprd.com/Rules.aspx?ID=1157
           // >  For each point of Constitution damage a creature takes, it loses 2 wound points
-          new pf1.models.components.Change({
+          new pf1.models.components.MetaChange({
             formula: "-(@attributes.hpAbility.damage * 2)",
             operator: "add",
             target: "wounds",
@@ -1776,7 +1776,7 @@ export class BaseCharacterModel extends BaseActorModel {
           }),
           // > When a creature takes a penalty to its Constitution score or its Constitution is drained,
           // > it loses 1 wound point per point of drain or per penalty
-          new pf1.models.components.Change({
+          new pf1.models.components.MetaChange({
             formula: "@attributes.hpAbility.penalty", // no minus since penalty is negative inherently
             operator: "add",
             target: "wounds",
@@ -1784,7 +1784,7 @@ export class BaseCharacterModel extends BaseActorModel {
             flavor: game.i18n.localize(`PF1.AbilityScore.one${hpAbility.capitalize()}Pen`),
             builtIn: true,
           }),
-          new pf1.models.components.Change({
+          new pf1.models.components.MetaChange({
             formula: "-@attributes.hpAbility.drain",
             operator: "add",
             target: "wounds",
@@ -1804,7 +1804,7 @@ export class BaseCharacterModel extends BaseActorModel {
     const addSKillChanges = (skill, target) => {
       if (skill.rank > 0) {
         changes.push(
-          new pf1.models.components.Change({
+          new pf1.models.components.MetaChange({
             formula: skill.rank,
             value: skill.rank,
             target: `skill.~${target}`,
@@ -1815,7 +1815,7 @@ export class BaseCharacterModel extends BaseActorModel {
         );
         if (skill.cs) {
           changes.push(
-            new pf1.models.components.Change({
+            new pf1.models.components.MetaChange({
               formula: pf1.config.classSkillBonus,
               value: pf1.config.classSkillBonus,
               target: `skill.~${target}`,
@@ -1830,7 +1830,7 @@ export class BaseCharacterModel extends BaseActorModel {
       // Add ability modifier
       if (skill.ability) {
         changes.push(
-          new pf1.models.components.Change({
+          new pf1.models.components.MetaChange({
             formula: `@abilities.${skill.ability}.mod`,
             target: `skill.~${target}`,
             operator: "add",
@@ -1845,7 +1845,7 @@ export class BaseCharacterModel extends BaseActorModel {
       // Add Armor Check Penalty
       if (skill.acp) {
         changes.push(
-          new pf1.models.components.Change({
+          new pf1.models.components.MetaChange({
             formula: "-@attributes.acp.skill",
             target: `skill.~${target}`,
             type: "untyped",
@@ -1868,7 +1868,7 @@ export class BaseCharacterModel extends BaseActorModel {
     // Add movement speed(s)
     for (const [mode, speed] of Object.entries(this.attributes.speed)) {
       changes.push(
-        new pf1.models.components.Change({
+        new pf1.models.components.MetaChange({
           formula: speed.base || 0,
           target: `${mode}Speed`,
           type: "base",
@@ -1883,7 +1883,7 @@ export class BaseCharacterModel extends BaseActorModel {
     // Add base attack modifiers shared by all attacks
     // BAB to attack
     changes.push(
-      new pf1.models.components.Change({
+      new pf1.models.components.MetaChange({
         _id: "_bab", // HACK: Force ID to be special
         formula: "@attributes.bab.total",
         operator: "add",
@@ -1893,7 +1893,7 @@ export class BaseCharacterModel extends BaseActorModel {
         builtIn: true,
       }),
       // Negative levels to attack
-      new pf1.models.components.Change({
+      new pf1.models.components.MetaChange({
         formula: "-@attributes.energyDrain",
         operator: "add",
         target: "~attackCore",
@@ -1902,7 +1902,7 @@ export class BaseCharacterModel extends BaseActorModel {
         builtIn: true,
       }),
       // ACP to attack
-      new pf1.models.components.Change({
+      new pf1.models.components.MetaChange({
         formula: "-@attributes.acp.attackPenalty",
         operator: "add",
         target: "~attackCore",
@@ -1912,7 +1912,7 @@ export class BaseCharacterModel extends BaseActorModel {
       }),
       // Add variables to CMD
       // BAB to CMD
-      new pf1.models.components.Change({
+      new pf1.models.components.MetaChange({
         formula: "@attributes.bab.total",
         operator: "add",
         target: "cmd",
@@ -1925,7 +1925,7 @@ export class BaseCharacterModel extends BaseActorModel {
     const strAbl = this.attributes.cmd.strAbility;
     if (strAbl in pf1.config.abilities) {
       changes.push(
-        new pf1.models.components.Change({
+        new pf1.models.components.MetaChange({
           formula: `@abilities.${strAbl}.mod`,
           target: "cmd",
           type: "untypedPerm",
@@ -1936,7 +1936,7 @@ export class BaseCharacterModel extends BaseActorModel {
     }
     // Negative levels to CMD
     changes.push(
-      new pf1.models.components.Change({
+      new pf1.models.components.MetaChange({
         formula: "-@attributes.energyDrain",
         operator: "add",
         target: "cmd",
@@ -1950,7 +1950,7 @@ export class BaseCharacterModel extends BaseActorModel {
     const abl = this.attributes.init.ability;
     if (abl) {
       changes.push(
-        new pf1.models.components.Change({
+        new pf1.models.components.MetaChange({
           formula: `@abilities.${abl}.mod`,
           operator: "add",
           target: "init",
@@ -1965,7 +1965,7 @@ export class BaseCharacterModel extends BaseActorModel {
     // Add ACP penalty
     if (pf1.config.acpAbilityScores.has(abl)) {
       changes.push(
-        new pf1.models.components.Change({
+        new pf1.models.components.MetaChange({
           formula: "-@attributes.acp.attackPenalty",
           operator: "add",
           target: "init",
@@ -1982,7 +1982,7 @@ export class BaseCharacterModel extends BaseActorModel {
     const fortAbl = this.attributes.savingThrows.fort.ability;
     if (fortAbl) {
       changes.push(
-        new pf1.models.components.Change({
+        new pf1.models.components.MetaChange({
           formula: `@abilities.${fortAbl}.mod`,
           operator: "add",
           target: "fort",
@@ -1996,7 +1996,7 @@ export class BaseCharacterModel extends BaseActorModel {
     const refAbl = this.attributes.savingThrows.ref.ability;
     if (abl) {
       changes.push(
-        new pf1.models.components.Change({
+        new pf1.models.components.MetaChange({
           formula: `@abilities.${refAbl}.mod`,
           operator: "add",
           target: "ref",
@@ -2010,7 +2010,7 @@ export class BaseCharacterModel extends BaseActorModel {
     const willAbl = this.attributes.savingThrows.will.ability;
     if (willAbl) {
       changes.push(
-        new pf1.models.components.Change({
+        new pf1.models.components.MetaChange({
           formula: `@abilities.${willAbl}.mod`,
           operator: "add",
           target: "will",
@@ -2023,7 +2023,7 @@ export class BaseCharacterModel extends BaseActorModel {
 
     changes.push(
       // Negative level to saves
-      new pf1.models.components.Change({
+      new pf1.models.components.MetaChange({
         formula: "-@attributes.energyDrain",
         operator: "add",
         target: "allSavingThrows",
@@ -2032,7 +2032,7 @@ export class BaseCharacterModel extends BaseActorModel {
         builtIn: true,
       }),
       // Spell Resistance
-      new pf1.models.components.Change({
+      new pf1.models.components.MetaChange({
         formula: this.attributes.sr.formula || 0,
         target: "spellResist",
         type: "untyped",
@@ -2041,7 +2041,7 @@ export class BaseCharacterModel extends BaseActorModel {
         builtIn: true,
       }),
       // Carry capacity strength bonus
-      new pf1.models.components.Change({
+      new pf1.models.components.MetaChange({
         formula: "@abilities.str.total",
         target: "carryStr",
         type: "base",
@@ -2049,7 +2049,7 @@ export class BaseCharacterModel extends BaseActorModel {
         flavor: game.i18n.localize("PF1.ModifierType.base"),
         builtIn: true,
       }),
-      new pf1.models.components.Change({
+      new pf1.models.components.MetaChange({
         formula: this.details.carryCapacity.bonus.user,
         target: "carryStr",
         type: "untyped",
@@ -2058,7 +2058,7 @@ export class BaseCharacterModel extends BaseActorModel {
         builtIn: true,
       }),
       // Carry capacity multiplier
-      new pf1.models.components.Change({
+      new pf1.models.components.MetaChange({
         formula: this.details.carryCapacity.multiplier.base,
         target: "carryMult",
         type: "base",
@@ -2066,7 +2066,7 @@ export class BaseCharacterModel extends BaseActorModel {
         flavor: game.i18n.localize("PF1.ModifierType.base"),
         builtIn: true,
       }),
-      new pf1.models.components.Change({
+      new pf1.models.components.MetaChange({
         formula: this.details.carryCapacity.multiplier.user,
         target: "carryMult",
         type: "untyped",
@@ -2079,7 +2079,7 @@ export class BaseCharacterModel extends BaseActorModel {
     // Natural armor
     const ac = this.attributes.naturalAC || 0;
     changes.push(
-      new pf1.models.components.Change({
+      new pf1.models.components.MetaChange({
         formula: ac,
         target: "nac",
         type: "untyped",
@@ -2110,7 +2110,7 @@ export class BaseCharacterModel extends BaseActorModel {
 
       // Add changes
       changes.push(
-        new pf1.models.components.Change(
+        new pf1.models.components.MetaChange(
           {
             formula: baseAC,
             value: baseAC,
@@ -2119,7 +2119,7 @@ export class BaseCharacterModel extends BaseActorModel {
           },
           { parent: item }
         ),
-        new pf1.models.components.Change(
+        new pf1.models.components.MetaChange(
           {
             formula: enhACEffective + brokenAdjust,
             value: enhACEffective + brokenAdjust,
@@ -2128,7 +2128,7 @@ export class BaseCharacterModel extends BaseActorModel {
           },
           { parent: item }
         ),
-        new pf1.models.components.Change(
+        new pf1.models.components.MetaChange(
           {
             formula: item.system.spellFailure || 0,
             target: "asf",
@@ -2146,7 +2146,7 @@ export class BaseCharacterModel extends BaseActorModel {
     if (flyKey != null) flyValue = pf1.config.flyManeuverabilityValues[flyKey];
     if (flyValue !== 0) {
       changes.push(
-        new pf1.models.components.Change({
+        new pf1.models.components.MetaChange({
           formula: flyValue,
           target: "skill.fly",
           type: "racial",
@@ -2157,7 +2157,7 @@ export class BaseCharacterModel extends BaseActorModel {
 
     // Add swim and climb skill bonuses based on having speeds for them
     changes.push(
-      new pf1.models.components.Change({
+      new pf1.models.components.MetaChange({
         formula: "(min(1, @attributes.speed.climb.total) * 8)",
         operator: "add",
         target: "skill.clm",
@@ -2165,7 +2165,7 @@ export class BaseCharacterModel extends BaseActorModel {
         priority: -1,
         flavor: game.i18n.localize("PF1.Movement.Mode.climb"),
       }),
-      new pf1.models.components.Change({
+      new pf1.models.components.MetaChange({
         formula: "(min(1, @attributes.speed.swim.total) * 8)",
         operator: "add",
         target: "skill.swm",
@@ -2174,7 +2174,7 @@ export class BaseCharacterModel extends BaseActorModel {
         flavor: game.i18n.localize("PF1.Movement.Mode.swim"),
       }),
       // Negative level to skills
-      new pf1.models.components.Change({
+      new pf1.models.components.MetaChange({
         formula: "-@attributes.energyDrain",
         operator: "add",
         target: "skills",
@@ -2184,7 +2184,7 @@ export class BaseCharacterModel extends BaseActorModel {
       }),
       // Wound Threshold to all skills
       // BUG: This does nothing since the penalty is calculated independent of the change system
-      new pf1.models.components.Change({
+      new pf1.models.components.MetaChange({
         formula: "-@attributes.woundThresholds.penalty",
         operator: "add",
         target: "skills",
@@ -2194,7 +2194,7 @@ export class BaseCharacterModel extends BaseActorModel {
       }),
       // Add size bonuses to various attributes
       // AC
-      new pf1.models.components.Change({
+      new pf1.models.components.MetaChange({
         formula: "lookup(@size + 1, 0, " + Object.values(pf1.config.sizeMods).join(", ") + ")",
         target: "ac",
         type: "size",
@@ -2203,7 +2203,7 @@ export class BaseCharacterModel extends BaseActorModel {
         priority: -1_000,
       }),
       // Stealth skill
-      new pf1.models.components.Change({
+      new pf1.models.components.MetaChange({
         formula: "lookup(@size + 1, 0, " + Object.values(pf1.config.sizeStealthMods).join(", ") + ")",
         target: "skill.ste",
         type: "size",
@@ -2212,7 +2212,7 @@ export class BaseCharacterModel extends BaseActorModel {
         priority: -1_000,
       }),
       // Fly skill
-      new pf1.models.components.Change({
+      new pf1.models.components.MetaChange({
         formula: "lookup(@size + 1, 0, " + Object.values(pf1.config.sizeFlyMods).join(", ") + ")",
         target: "skill.fly",
         type: "size",
@@ -2221,7 +2221,7 @@ export class BaseCharacterModel extends BaseActorModel {
         priority: -1_000,
       }),
       // CMD
-      new pf1.models.components.Change({
+      new pf1.models.components.MetaChange({
         formula: "lookup(@size + 1, 0, " + Object.values(pf1.config.sizeSpecialMods).join(", ") + ")",
         target: "cmd",
         type: "size",
@@ -2240,7 +2240,7 @@ export class BaseCharacterModel extends BaseActorModel {
         ageCategories.map((c) => c.modifiers[key]).join(", ") +
         ")";
       changes.push(
-        new pf1.models.components.Change({
+        new pf1.models.components.MetaChange({
           formula: `ifelse(gt(@abilities.${key}.base + ${lookupStatement}, 0), ${lookupStatement}, -@abilities.${key}.base + 1)`,
           target: key,
           type: "untyped",
@@ -2253,7 +2253,7 @@ export class BaseCharacterModel extends BaseActorModel {
     // Custom skill rank bonus from sheet
     if (this.details?.bonusSkillRankFormula) {
       changes.push(
-        new pf1.models.components.Change({
+        new pf1.models.components.MetaChange({
           formula: this.details.bonusSkillRankFormula,
           target: "bonusSkillRanks",
           type: "untyped",
@@ -2265,7 +2265,7 @@ export class BaseCharacterModel extends BaseActorModel {
     // Negative level to hit points and init
     if (this.attributes.energyDrain > 0) {
       changes.push(
-        new pf1.models.components.Change({
+        new pf1.models.components.MetaChange({
           formula: "-(@attributes.energyDrain * 5)",
           operator: "add",
           target: "mhp",
@@ -2274,7 +2274,7 @@ export class BaseCharacterModel extends BaseActorModel {
           flavor: game.i18n.localize("PF1.NegativeLevels"),
           builtIn: true,
         }),
-        new pf1.models.components.Change({
+        new pf1.models.components.MetaChange({
           formula: "-(@attributes.energyDrain * 5)",
           operator: "add",
           target: "vigor",
@@ -2330,14 +2330,14 @@ export class BaseCharacterModel extends BaseActorModel {
       value = round(value);
 
       changes.push(
-        new pf1.models.components.Change({
+        new pf1.models.components.MetaChange({
           formula: value,
           target: "mhp",
           type: "untypedPerm",
           flavor: source.name,
           builtIn: true,
         }),
-        new pf1.models.components.Change({
+        new pf1.models.components.MetaChange({
           formula: value,
           target: "vigor",
           type: "untypedPerm",
@@ -2347,14 +2347,14 @@ export class BaseCharacterModel extends BaseActorModel {
       );
       if (fcb !== 0) {
         changes.push(
-          new pf1.models.components.Change({
+          new pf1.models.components.MetaChange({
             formula: fcb,
             target: "mhp",
             type: "untypedPerm",
             flavor: game.i18n.format("PF1.SourceInfoSkillRank_ClassFC", { className: source.name }),
             builtIn: true,
           }),
-          new pf1.models.components.Change({
+          new pf1.models.components.MetaChange({
             formula: fcb,
             target: "vigor",
             type: "untypedPerm",

@@ -2759,7 +2759,7 @@ export function migrateMessageData(cmData) {
 export async function migrateMessage(cm, { commit = true, state } = {}) {
   const updateData = foundry.utils.expandObject(migrateMessageData(cm.toObject()));
 
-  if (!!updateData.type && updateData.type !== cm.type) {
+  if (updateData.type && updateData.type !== cm.type) {
     if (state) {
       state.typeChanges = true;
     } else console.warn("Document type changed! Refresh required!");

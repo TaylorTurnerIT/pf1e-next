@@ -543,7 +543,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
     if (this.class) {
       if (this.class === "_hd") {
         changes.push(
-          new pf1.models.components.Change({
+          new pf1.models.components.MetaChange({
             target: clTarget,
             formula: "@attributes.hd.total",
             flavor: game.i18n.localize("PF1.HitDie.one"),
@@ -553,7 +553,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
       // Add class levels
       else {
         changes.push(
-          new pf1.models.components.Change({
+          new pf1.models.components.MetaChange({
             target: clTarget,
             formula: `@classes.${this.class}.unlevel`,
             flavor: actor.classes[this.class]?.name,
@@ -564,7 +564,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
 
     // Add from bonus formula
     if (this.cl.formula) {
-      const ch = new pf1.models.components.Change({
+      const ch = new pf1.models.components.MetaChange({
         target: clTarget,
         formula: this.cl.formula,
         flavor: game.i18n.localize("PF1.CasterLevel.Bonus"),
@@ -574,7 +574,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
     }
 
     changes.push(
-      new pf1.models.components.Change({
+      new pf1.models.components.MetaChange({
         formula: "-@attributes.energyDrain",
         target: clTarget,
         flavor: game.i18n.localize("PF1.NegativeLevels"),
@@ -584,7 +584,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
 
     // Set auto spell level calculation offset
     if (this.autoSlots && this.cl.offsetFormula) {
-      const ch = new pf1.models.components.Change({
+      const ch = new pf1.models.components.MetaChange({
         formula: this.cl.offsetFormula,
         target: clTarget,
         flavor: game.i18n.localize("PF1.AutoSpellClassLevelOffset.Formula"),
@@ -601,7 +601,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
     // CONCENTRATION
     const concentrationTarget = `concentration.book.${this.id}`;
     changes.push(
-      new pf1.models.components.Change({
+      new pf1.models.components.MetaChange({
         target: concentrationTarget,
         formula: `@spells.${this.id}.cl.total`,
         flavor: game.i18n.localize("PF1.CasterLevel.Label"),
@@ -611,7 +611,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
 
     if (this.ability) {
       changes.push(
-        new pf1.models.components.Change({
+        new pf1.models.components.MetaChange({
           target: concentrationTarget,
           formula: `@abilities.${this.ability}.mod`,
           flavor: game.i18n.localize("PF1.SpellCasting.Ability"),
@@ -621,7 +621,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
     }
 
     if (this.concentrationFormula) {
-      const ch = new pf1.models.components.Change({
+      const ch = new pf1.models.components.MetaChange({
         target: concentrationTarget,
         formula: this.concentrationFormula,
         flavor: game.i18n.localize("PF1.ByBonus"),

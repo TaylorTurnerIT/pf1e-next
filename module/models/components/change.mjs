@@ -33,6 +33,7 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    */
   static defineSchema() {
     const fields = foundry.data.fields;
+
     return {
       _id: new IDField({ initial: () => foundry.utils.randomID(8) }),
       formula: new FormulaField(),
@@ -43,8 +44,8 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       // Derived only fields
       value: new fields.NumberField({ required: false, persisted: false }),
       flavor: new fields.StringField({ blank: true, initial: undefined, required: false, persisted: false }),
-      continuous: new fields.BooleanField({ initial: undefined, required: false, persisted: false }),
-      builtIn: new fields.BooleanField({ initial: undefined, required: false, persisted: false }),
+      continuous: new fields.BooleanField({ initial: false, required: false, persisted: false }),
+      builtIn: new fields.BooleanField({ initial: false, required: false, persisted: false }),
     };
   }
 
@@ -141,10 +142,7 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     this.value ??= 0;
     this.priority ??= 0;
     this.operator ||= "add";
-    this.flavor ||= this.document?.name.replaceAll(/\[|\]/g, "") || this.type;
-
-    this.builtIn ??= false;
-    this.continuous ??= false;
+    this.flavor ||= this.document?.name.replaceAll(/\[|\]/g, "");
 
     Object.defineProperty(this, "active", {
       value: this.target && this.formula,
@@ -616,30 +614,28 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     if (source.priority === null) delete source.priority;
     if (source.priority === 0) delete source.priority;
 
-    // Clear undefined values
-    for (const [key, value] of Object.entries(source)) {
-      if (value === undefined) delete source[key];
-    }
-
     if (source.operator === "add") delete source.operator;
 
     delete source.value;
   }
+}
 
-  /**
-   * @override
-   * @hidden
-   */
-  toObject(source, prune) {
-    const data = super.toObject(source, prune);
+/**
+ * Memory only Change that allows more data.
+ *
+ * Until core supports persisted:false having data
+ * - https://github.com/foundryvtt/foundryvtt/issues/14389
+ */
+export class MetaChange extends Change {
+  static defineSchema() {
+    const fields = foundry.data.fields;
 
-    // Cleanup: Following are never meant to be stored
-    for (const [key, field] of Object.entries(this.schema.fields)) {
-      if (field.options.persisted === false) {
-        delete data[key];
-      }
-    }
-
-    return data;
+    return {
+      ...super.defineSchema(),
+      value: new fields.NumberField({ required: false }),
+      flavor: new fields.StringField({ blank: true, initial: undefined, required: false }),
+      continuous: new fields.BooleanField({ initial: false, required: false }),
+      builtIn: new fields.BooleanField({ initial: false, required: false }),
+    };
   }
 }

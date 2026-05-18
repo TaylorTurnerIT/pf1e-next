@@ -352,7 +352,7 @@ export class ClassModel extends BaseItemModel {
       const id = "bab-base";
       this.parent.changes.set(
         id,
-        new pf1.models.components.Change(
+        new pf1.models.components.MetaChange(
           {
             _id: id,
             value: this.babBase,

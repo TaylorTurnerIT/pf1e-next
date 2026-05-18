@@ -343,7 +343,7 @@ export class VehicleModel extends BaseActorModel {
   _prepareChanges(changes) {
     changes.push(
       // BAB
-      new pf1.models.components.Change({
+      new pf1.models.components.MetaChange({
         _id: "_bab", // HACK: Force ID to be special
         formula: "@attributes.bab.total",
         operator: "add",
@@ -356,7 +356,7 @@ export class VehicleModel extends BaseActorModel {
 
     if (this.driver.uuid) {
       changes.push(
-        new pf1.models.components.Change({
+        new pf1.models.components.MetaChange({
           formula: "@driver.bonus",
           operator: "add",
           target: "cmb",
@@ -364,7 +364,7 @@ export class VehicleModel extends BaseActorModel {
           flavor: game.i18n.localize("PF1.Vehicles.DriverSkill"),
           builtIn: true,
         }),
-        new pf1.models.components.Change({
+        new pf1.models.components.MetaChange({
           formula: "@driver.bonus",
           operator: "add",
           target: "ac",
@@ -372,7 +372,7 @@ export class VehicleModel extends BaseActorModel {
           flavor: game.i18n.localize("PF1.Vehicles.DriverSkill"),
           builtIn: true,
         }),
-        new pf1.models.components.Change({
+        new pf1.models.components.MetaChange({
           formula: "@driver.bonus",
           operator: "add",
           target: "cmd",
@@ -380,7 +380,7 @@ export class VehicleModel extends BaseActorModel {
           flavor: game.i18n.localize("PF1.Vehicles.DriverSkill"),
           builtIn: true,
         }),
-        new pf1.models.components.Change({
+        new pf1.models.components.MetaChange({
           formula: "floor(@driver.bonus / 2)",
           operator: "add",
           target: "vehicleSave",

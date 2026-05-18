@@ -203,7 +203,7 @@ export class NPCModel extends BaseCharacterModel {
     // Add base override
     if (attr.bab.value) {
       changes.push(
-        new pf1.models.components.Change({
+        new pf1.models.components.MetaChange({
           formula: "@attributes.bab.value",
           operator: "add",
           target: "bab",
@@ -215,7 +215,7 @@ export class NPCModel extends BaseCharacterModel {
 
     if (attr.init.value) {
       changes.push(
-        new pf1.models.components.Change({
+        new pf1.models.components.MetaChange({
           formula: "@attributes.init.value",
           operator: "add",
           target: "init",
