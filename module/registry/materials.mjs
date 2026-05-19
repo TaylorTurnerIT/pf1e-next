@@ -332,6 +332,11 @@ export class Materials extends Registry {
         multiplier: 0.5,
       },
     },
+    blightburn: {
+      baseMaterial: ["glass", "steel", "wood", "stone"], // BUG: Does not actually state base material
+      // Paizo offers no stats
+      // Source: Heroes of the Darklands
+    },
     blightQuartz: {
       addon: true,
       allowed: {
@@ -732,7 +737,8 @@ export class Materials extends Registry {
       },
     },
     /* This is added for completeness' sake, but it's not an applicable material outside of constructs.
-    "irespanBasalt": {      baseMaterial: ["stone"],
+    "irespanBasalt": {
+      baseMaterial: ["stone"],
       allowed: {
         lightBlade: false,
         oneHandBlade: false,
