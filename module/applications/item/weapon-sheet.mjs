@@ -32,7 +32,15 @@ export class WeaponSheetPF extends PhysicalItemSheetPF {
     const context = await super._prepareContext(options);
     context.isWeapon = true;
 
+    const item = this.item;
+    const system = item.system;
+
     context.alignments = this._prepareAlignments();
+
+    context.weaponProperties = [...system.properties].map((key) => ({
+      id: key,
+      label: pf1.config.weaponProperties[key] || key,
+    }));
 
     return context;
   }

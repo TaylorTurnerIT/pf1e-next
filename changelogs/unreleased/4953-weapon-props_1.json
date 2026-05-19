@@ -1,0 +1,5 @@
+{
+  "issue": "4953",
+  "type": "API",
+  "message": "⚠️ Weapon and attack properties are now a Set instead of an object."
+}

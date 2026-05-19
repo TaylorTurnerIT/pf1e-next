@@ -46,7 +46,7 @@ export class AttackModel extends ActionItemModel {
       technology: new fields.BooleanField({ ...optional }),
       baseTypes: new fields.SetField(new fields.StringField({ blank: false, required: true }), { ...optional }),
       weaponGroups: new fields.SetField(new fields.StringField({ blank: false, required: true }), { ...optional }),
-      properties: new fields.TypeDataField(new fields.BooleanField(), { ...optional }),
+      properties: new fields.SetField(new fields.StringField({ blank: false, required: true }), { ...optional }),
       class: new fields.StringField({ ...optional }), // Associated class
       ...pf1.models.item.factory.material(),
       ...pf1.models.item.factory.ammo(),
@@ -58,6 +58,22 @@ export class AttackModel extends ActionItemModel {
     delete schema.showInCombat; // Attacks always show in combat tab
 
     return schema;
+  }
+
+  /**
+   * @override
+   * @hidden
+   */
+  static migrateData(source, ...args) {
+    source = super.migrateData(source, ...args);
+
+    if (source.properties && !Array.isArray(source.properties)) {
+      source.properties = Object.entries(source.properties)
+        .filter((_, enabled) => enabled)
+        .map(([key]) => key);
+    }
+
+    return source;
   }
 
   /** @inheritDoc */
@@ -78,10 +94,8 @@ export class AttackModel extends ActionItemModel {
     if (!source.baseTypes?.length) delete source.baseTypes;
     if (!source.weaponGroups?.length) delete source.weaponGroups;
 
-    if (source.properties) {
-      for (const [key, value] of Object.entries(source.properties)) {
-        if (value !== true) delete source.properties[key];
-      }
+    if (source.properties?.length === 0) {
+      delete source.properties;
     }
 
     if (!source.class) delete source.class;
@@ -134,7 +148,7 @@ export class AttackModel extends ActionItemModel {
     this.enh ??= null;
     this.technology ??= false;
 
-    this.properties ??= {};
+    this.properties ??= new Set();
 
     // Init weapon-like type if missing
     if (this.subType === "weapon") {
@@ -258,12 +272,20 @@ export class AttackModel extends ActionItemModel {
 
   /** @inheritDoc */
   get capabilities() {
-    const canFinesse = this.properties.fin ?? (this.subType === "weapon" && this.weapon.type === "light");
+    const canFinesse = this.properties.has("fin") || (this.subType === "weapon" && this.weapon.type === "light");
 
     return {
       ...super.capabilities,
       canFinesse,
     };
+  }
+
+  /** @inheritDoc */
+  getRollData(result, options) {
+    super.getRollData(result, options);
+
+    result.item.properties = {};
+    for (const key of this.properties) result.item.properties[key] = true;
   }
 
   /* ----- Description ----- */
@@ -284,9 +306,7 @@ export class AttackModel extends ActionItemModel {
       labels.weapon.category = cat?._label;
       labels.weapon.type = cat?.[wtype];
 
-      labels.properties = Object.entries(this.properties ?? {})
-        .filter(([_, enabled]) => enabled)
-        .map(([id]) => pf1.config.weaponProperties[id] || id);
+      labels.properties = [...this.properties].map((id) => pf1.config.weaponProperties[id] || id);
     }
 
     // Add weapon groups
@@ -296,10 +316,10 @@ export class AttackModel extends ActionItemModel {
     }
 
     // Add weapon properties as specials
-    if (this.properties) {
+    if (this.properties?.size) {
       const specials = [];
-      for (const [key, enabled] of Object.entries(this.properties)) {
-        if (enabled) specials.push(pf1.config.weaponProperties[key] || key);
+      for (const key of this.properties) {
+        specials.push(pf1.config.weaponProperties[key] || key);
       }
 
       labels.weaponSpecials = pf1.utils.i18n.join(specials);

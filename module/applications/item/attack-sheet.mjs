@@ -45,6 +45,11 @@ export class AttackSheetPF extends ActionItemSheetPF {
 
     context.alignments = this._prepareAlignments();
 
+    context.weaponProperties = [...system.properties].map((key) => ({
+      id: key,
+      label: pf1.config.weaponProperties[key] || key,
+    }));
+
     return context;
   }
 }

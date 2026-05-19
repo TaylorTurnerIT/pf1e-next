@@ -37,7 +37,7 @@ export class WeaponModel extends PhysicalItemModel {
       hands: new fields.NumberField({ integer: true, min: 0, ...optional }),
       baseTypes: new fields.SetField(new fields.StringField({ blank: false, required: true }), { ...optional }),
       weaponGroups: new fields.SetField(new fields.StringField({ blank: false, required: true }), { ...optional }),
-      properties: new fields.TypeDataField(new fields.BooleanField(), { ...optional }),
+      properties: new fields.SetField(new fields.StringField({ blank: false, required: true }), { ...optional }),
       ...pf1.models.item.factory.material(),
       ...pf1.models.item.factory.ammo(),
       ...pf1.models.item.factory.resource(),
@@ -78,47 +78,10 @@ export class WeaponModel extends PhysicalItemModel {
   static migrateData(source, ...args) {
     source = super.migrateData(source, ...args);
 
-    // Convert old weaponData
-    if (source.weaponData) {
-      if (source.weaponData.size) {
-        source.size ??= source.weaponData.size;
-      }
-      if (source.weaponData.isMelee === false) {
-        source.weaponSubtype = "ranged";
-      }
-    }
-
-    // Convert ancient weaponType to modern data
-    if (source.weaponType) {
-      const type = source.weaponType;
-      switch (type) {
-        case "misc":
-          source.subType ??= "misc";
-          source.weaponSubtype ??= "other";
-          break;
-        case "splash":
-          source.subType ??= "misc";
-          source.weaponSubtype ??= "splash";
-          break;
-        case "improv":
-          source.subType ??= "misc";
-          source.weaponSubtype ??= "other";
-          source.properties ??= {};
-          source.properties.imp = true;
-          break;
-      }
-
-      // Convert light and two-handed properties into weapon subtypes
-      if (source.properties) {
-        // Change light property
-        if (source.properties.lgt) {
-          source.weaponSubtype ??= "light";
-        }
-        // Change two-handed property
-        if (source.properties.two) {
-          source.weaponSubtype ??= "2h";
-        }
-      }
+    if (source.properties && !Array.isArray(source.properties)) {
+      source.properties = Object.entries(source.properties)
+        .filter((_, enabled) => enabled)
+        .map(([key]) => key);
     }
 
     return source;
@@ -141,10 +104,8 @@ export class WeaponModel extends PhysicalItemModel {
     if (!source.baseTypes?.length) delete source.baseTypes;
     if (!source.weaponGroups?.length) delete source.weaponGroups;
 
-    if (source.properties) {
-      for (const [key, value] of Object.entries(source.properties)) {
-        if (value !== true) delete source.properties[key];
-      }
+    if (source.properties?.length === 0) {
+      delete source.properties;
     }
 
     if (source.uses) {
@@ -177,7 +138,7 @@ export class WeaponModel extends PhysicalItemModel {
     this.masterwork ??= false;
     this.nonhumanoid ??= false;
 
-    this.properties ??= {};
+    this.properties ??= new Set();
   }
 
   // SYSTEM FUNCTION OVERRIDES
@@ -274,12 +235,20 @@ export class WeaponModel extends PhysicalItemModel {
 
   /** @inheritDoc */
   get capabilities() {
-    const canFinesse = this.properties.fin ?? this.weaponSubtype === "light";
+    const canFinesse = this.properties.has("fin") ?? this.weaponSubtype === "light";
 
     return {
       ...super.capabilities,
       canFinesse,
     };
+  }
+
+  /** @inheritDoc */
+  getRollData(result, options) {
+    super.getRollData(result, options);
+
+    result.item.properties = {};
+    for (const key of this.properties) result.item.properties[key] = true;
   }
 
   /* ----- Description ----- */
@@ -304,9 +273,7 @@ export class WeaponModel extends PhysicalItemModel {
     labels.subType = wTypeInfo._label;
     labels.childType = wTypeInfo[wSubtype];
 
-    labels.properties = Object.entries(this.properties ?? {})
-      .filter(([_, enabled]) => enabled)
-      .map(([id]) => pf1.config.weaponProperties[id] || id);
+    labels.properties = [...this.properties].map((id) => pf1.config.weaponProperties[id] || id);
 
     // Add weapon groups
     if (this.weaponGroups?.base?.size) {
@@ -317,8 +284,8 @@ export class WeaponModel extends PhysicalItemModel {
     // Add weapon properties as specials
     if (this.properties) {
       const specials = [];
-      for (const [key, enabled] of Object.entries(this.properties)) {
-        if (enabled) specials.push(pf1.config.weaponProperties[key] || key);
+      for (const key of this.properties) {
+        specials.push(pf1.config.weaponProperties[key] || key);
       }
 
       labels.weaponSpecials = pf1.utils.i18n.join(specials);

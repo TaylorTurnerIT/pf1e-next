@@ -34,7 +34,7 @@
 
     {{> "systems/pf1/templates/items/parts/item-sidebar-aura.hbs"}}
 
-    {{! Property Lists }}
+    {{! Weapon Groups }}
     {{#if system.weaponGroups.total.size}}
     <ul class="property-list weapon-groups">
       <h5>{{localize "PF1.WeaponGroups"}}</h5>
@@ -43,12 +43,13 @@
         {{/each}}
     </ul>
     {{/if}}
-    {{! Weapon Groups}}
-    {{#if labels.properties.length}}
+
+    {{! Weapon Properties }}
+    {{#if @root.weaponProperties.length}}
     <ul class="property-list weapon-groups">
       <h5>{{localize "PF1.Properties"}}</h5>
-        {{#each labels.properties}}
-        <li class="property">{{this}}</li>
+        {{#each @root.weaponProperties}}
+        <li class="property">{{label}}</li>
         {{/each}}
     </ul>
     {{/if}}
@@ -145,6 +146,21 @@
       {{!-- Weapon Groups --}}
       {{> "systems/pf1/templates/items/parts/item-weapon-groups.hbs"}}
 
+      {{#if showIdentified}}
+      {{!-- Weapon Properties --}}
+      <div class="weapon-properties form-group">
+        <label>{{localize "PF1.WeaponProperties"}}</label>
+        <div class="form-fields">
+          <ul class="traits-list tag-list">
+          {{#each @root.weaponProperties}}
+            <li class="tag weapon-property-{{id}}">{{label}}</li>
+          {{/each}}
+          </ul>
+          <a class="trait-selector" data-action="editTraits" data-title="PF1.WeaponProperties" data-options="weaponProperties" data-for="system.properties"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+        </div>
+      </div>
+      {{/if}}
+
       {{!-- Equipment Status --}}
       <h3 class="form-header">{{localize "PF1.Properties"}}</h3>
 
@@ -166,19 +182,6 @@
 
       {{!-- Material Info and Selector --}}
       {{> "systems/pf1/templates/items/parts/item-materials.hbs" reference="system.material" material=system.material hasBase=true}}
-
-      {{#if showIdentified}}
-      {{!-- Weapon Properties --}}
-      <h3 class="form-header">{{localize "PF1.WeaponProperties"}}</h3>
-      <div class="weapon-properties form-group stacked">
-        {{#each config.weaponProperties}}
-        <label class="checkbox">
-          <input type="checkbox" name="system.properties.{{@key}}" {{checked (lookup @root.system.properties @key)}}>
-          {{this}}
-        </label>
-        {{/each}}
-      </div>
-      {{/if}}
 
       <h3 class="form-header">{{localize "PF1.Misc.Label"}}</h3>
       <div class="form-group stacked">

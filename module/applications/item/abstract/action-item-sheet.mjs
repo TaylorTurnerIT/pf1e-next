@@ -75,7 +75,7 @@ export class ActionItemSheetPF extends ItemSheetPF {
           context.isRanged = true;
           break;
         default:
-          context.isRanged = wsubtype === "ranged" || system.properties?.thr === true;
+          context.isRanged = wsubtype === "ranged" || system.properties?.has("thr") === true;
           break;
       }
     }

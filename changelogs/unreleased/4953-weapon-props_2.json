@@ -1,0 +1,5 @@
+{
+  "issue": "",
+  "type": "Changelog",
+  "message": "Weapon properties now use a trait selector and editing was moved next to weapon groups."
+}

@@ -132,16 +132,6 @@
       }
     }
 
-    .weapon-properties {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(98px, 1fr));
-      gap: 2px 3px;
-
-      label.checkbox {
-        width: 100%;
-      }
-    }
-
     .tab.description {
       .description-content {
         .editor {

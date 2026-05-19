@@ -313,7 +313,7 @@ export class ChatAttack {
     }
 
     // Handle nonlethal attacks
-    if (this.rollData.action.nonlethal || this.action.item.system.properties?.nnl) {
+    if (this.rollData.action.nonlethal || this.action.item.system.properties?.has("nnl")) {
       this.nonlethal = true;
       flavor = game.i18n.localize("PF1.Nonlethal");
     }
