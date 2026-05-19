@@ -17,7 +17,7 @@ declare module "./conditional-modifier.mjs" {
     /**
      * @category Document
      */
-    parent: Conditional;
+    parent: pf1.models.components.Conditional;
   }
 
   /**

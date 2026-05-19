@@ -1,4 +1,4 @@
-import { PreparedModel } from "@models/abstract/prepared-model.mjs";
+import { DocumentLikeModel } from "../abstract/document-like-model.mjs";
 import { CompactingMixin } from "../mixins/compacting-mixin.mjs";
 import { ReplaceableSourceMixin } from "@models/mixins/replaceable-source.mjs";
 
@@ -8,7 +8,7 @@ import { ReplaceableSourceMixin } from "@models/mixins/replaceable-source.mjs";
  * @hideconstructor
  * @extends foundry.abstract.DataModel<ScriptData>
  */
-export class ScriptCall extends CompactingMixin(ReplaceableSourceMixin(PreparedModel)) {
+export class ScriptCall extends CompactingMixin(ReplaceableSourceMixin(DocumentLikeModel)) {
   /**
    * @category Document
    * @type {string}
@@ -78,32 +78,8 @@ export class ScriptCall extends CompactingMixin(ReplaceableSourceMixin(PreparedM
     return super.migrateData(source, ...args);
   }
 
-  /**
-   * Retrieve UUID
-   *
-   * Relies on {@link pf1.documents.ItemBasePF.getEmbeddedDocument | Item#getEmbeddedDocument()} override to function with fromUuid() and similar functions.
-   *
-   * @category Document
-   * @type {string}
-   */
-  get uuid() {
-    return this.parent.uuid + `.${this.constructor.metadata.name}.${this.id}`;
-  }
-
   get isMacro() {
     return this.type === "macro";
-  }
-
-  /**
-   * Parent document
-   *
-   * @category Document
-   * @type {ItemPF | undefined}
-   */
-  get document() {
-    const parent = this.parent;
-    if (parent instanceof foundry.abstract.TypeDataModel) return parent.parent;
-    return parent;
   }
 
   /**
@@ -120,11 +96,6 @@ export class ScriptCall extends CompactingMixin(ReplaceableSourceMixin(PreparedM
       this.name = macro?.name || `${game.i18n.localize("PF1.Unknown")} (${game.i18n.localize("DOCUMENT.Macro")})`;
       this.img = macro?.img || "icons/svg/hazard.svg";
     }
-  }
-
-  /** @type {string} */
-  get id() {
-    return this._id;
   }
 
   /** @type {boolean} */
@@ -195,20 +166,16 @@ export class ScriptCall extends CompactingMixin(ReplaceableSourceMixin(PreparedM
    * @returns {Item | void} - Updated document if update was done, undefined if nothing was updated
    */
   async update(updateData, context = {}) {
-    if (!this.parent) throw new Error("Can not update script calls that don't have a parent");
-
-    // Check if anything actually changed
-    // FIXME: Probably unnecessary with TOF conversion
-    const diff = this.updateSource(updateData, { dryRun: true });
-    if (foundry.utils.isEmpty(diff)) return;
+    const parent = this.document;
+    if (!parent) throw new Error("Can not update script calls that don't have a parent document");
 
     // @experimental API context messaging
     context.pf1 = { action: "updateScript", scriptId: this.id };
 
     // Update parent item
-    const itemUpdate = { system: { scriptCalls: { [this.id]: diff } } };
+    const itemUpdate = { system: { scriptCalls: { [this.id]: updateData } } };
 
-    return this.parent.update(itemUpdate, context);
+    return parent.update(itemUpdate, context);
   }
 
   /**
@@ -220,7 +187,7 @@ export class ScriptCall extends CompactingMixin(ReplaceableSourceMixin(PreparedM
    * @returns {Item | void} - Updated item or undefined if no update was done.
    */
   async delete(context = {}) {
-    if (!this.parent) throw new Error("Can not delete script calls that don't have a parent");
+    if (!this.document) throw new Error("Can not delete script calls that don't have a parent document");
 
     // @experimental API context messaging
     context.pf1 = { action: "deleteScript", scriptId: this.id };
@@ -228,7 +195,7 @@ export class ScriptCall extends CompactingMixin(ReplaceableSourceMixin(PreparedM
     // Update parent item
     const itemUpdate = { system: { scriptCalls: { [this.id]: _del } } };
 
-    return this.parent.parent.update(itemUpdate, context);
+    return this.document.update(itemUpdate, context);
   }
 
   /**

@@ -88,30 +88,6 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
   }
 
   /**
-   * Parent document
-   *
-   * @category Document
-   * @type {ActorPF | ItemPF | undefined}
-   */
-  get document() {
-    const parent = this.parent;
-    if (parent instanceof foundry.abstract.TypeDataModel) return parent.parent;
-    return parent;
-  }
-
-  /**
-   * Retrieve UUID
-   *
-   * Relies on {@link pf1.documents.ItemBasePF.getEmbeddedDocument | Item#getEmbeddedDocument()} override to function with fromUuid() and similar functions.
-   *
-   * @category Document
-   * @type {string}
-   */
-  get uuid() {
-    return this.document?.uuid + `.${this.constructor.metadata.name}.${this.id}`;
-  }
-
-  /**
    * Quasi-unique ID within actors change set to avoid conflicts
    *
    * This is not actually guaranteed to be unique, just more so than base {@link id}
@@ -120,7 +96,7 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    */
   get uniqueId() {
     const parentId = this.document?.id ?? "__virtual";
-    return `${parentId}-${this.id}`;
+    return [parentId, this.id].join("-");
   }
 
   /**
@@ -246,16 +222,6 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     console.log(foundry.utils.deepClone(itemUpdate));
 
     return item.update(itemUpdate, context);
-  }
-
-  /**
-   * Change ID
-   *
-   * @category Document
-   * @type {string}
-   */
-  get id() {
-    return this._id;
   }
 
   /**

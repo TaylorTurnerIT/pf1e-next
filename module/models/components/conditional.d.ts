@@ -13,11 +13,11 @@ declare module "./conditional.mjs" {
      * @defaultValue `false`
      */
     default: boolean;
-    modifiers: Collection<ItemConditionalModifier>;
+    modifiers: Collection<string, pf1.models.components.ConditionalModifier>;
     /**
      * @category Document
      */
-    parent: ItemAction;
+    parent: pf1.models.components.Action;
   }
 
   /**

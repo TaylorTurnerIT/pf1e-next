@@ -428,18 +428,6 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
   }
 
   /**
-   * Retrieve UUID
-   *
-   * Relies on {@link pf1.documents.ItemBasePF.getEmbeddedDocument} override to function with fromUuid() and similar functions.
-   *
-   * @category Document
-   * @type {string}
-   */
-  get uuid() {
-    return this.item.uuid + `.${this.constructor.metadata.name}.${this.id}`;
-  }
-
-  /**
    * For supporting conditionals in fromUuid()
    *
    * Synced with Foundry v12.331
@@ -790,7 +778,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    * @type {pf1.documents.ItemPF<pf1.models.item.abstract.ActionItemModel> | void}
    */
   get item() {
-    return this.parent?.parent;
+    return this.document;
   }
 
   /**

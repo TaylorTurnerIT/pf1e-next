@@ -39,4 +39,31 @@ export class DocumentLikeModel extends PreparedModel {
   get id() {
     return this._id;
   }
+
+  #UUID;
+  /**
+   * Retrieve UUID
+   *
+   * Relies on {@link pf1.documents.ItemBasePF.getEmbeddedDocument | Item#getEmbeddedDocument()} override to function with fromUuid() and similar functions.
+   *
+   * @category Document
+   * @type {string}
+   */
+  get uuid() {
+    if (!this.parent) return this.id ? [this.constructor.metadata.name, this.id].join(".") : null;
+    this.#UUID ??= [this.document.uuid, this.constructor.metadata.name, this.id].join(".");
+    return this.#UUID;
+  }
+
+  /**
+   * Parent document
+   *
+   * @category Document
+   * @type {pf1.documents.ItemPF | pf1.documents.ActorPF | void}
+   */
+  get document() {
+    const parent = this.parent;
+    if (parent instanceof foundry.abstract.TypeDataModel) return parent.parent;
+    return parent;
+  }
 }

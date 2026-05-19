@@ -40,6 +40,7 @@ export class Conditional extends ReplaceableSourceMixin(CompactingMixin(Prepared
     };
   }
 
+  #UUID;
   /**
    * Retrieve UUID
    *
@@ -49,7 +50,9 @@ export class Conditional extends ReplaceableSourceMixin(CompactingMixin(Prepared
    * @type {string}
    */
   get uuid() {
-    return this.parent.uuid + `.${this.constructor.metadata.name}.${this.id}`;
+    if (!this.parent) return this.id ? [this.constructor.metadata.name, this.id].join(".") : null;
+    this.#UUID ??= [this.parent.uuid, this.constructor.metadata.name, this.id].join(".");
+    return this.#UUID;
   }
 
   /**
