@@ -201,4 +201,15 @@ declare module "./d20roll.mjs" {
      */
     constructor: typeof D20RollPF;
   }
+
+  type D20RollResult = {
+    /**
+     * Resolved roll
+     */
+    roll: pf1.dice.D20RollPF;
+    /**
+     * Chat message instance or data for creating it.
+     */
+    message: pf1.documents.ChatMessagePF | object;
+  };
 }

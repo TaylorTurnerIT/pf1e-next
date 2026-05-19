@@ -319,7 +319,7 @@ export class TrapModel extends BaseActorModel {
     }
 
     const result = await pf1.dice.d20Roll(rollOptions);
-    if (result) Hooks.call("pf1PostActorRollPerception", actor, rollOptions, result);
+    if (result) Hooks.call("pf1PostActorRollPerception", actor, rollOptions, result.message);
 
     return result;
   }

@@ -653,7 +653,7 @@ export class D20RollPF extends RollPF {
  * });
  * ```
  * @param {Partial<D20ActorRollOptions>} [options] - Options
- * @returns {Promise<pf1.documents.ChatMessagePF | object | void>} The created ChatMessage document, the object of data that would be used to create one, or undefined if cancelled
+ * @returns {Promise<D20RollResult | null>} Object defining resolved roll and the message, or null if cancelled
  */
 export async function d20Roll(options = {}) {
   const {
@@ -694,13 +694,20 @@ export async function d20Roll(options = {}) {
 
   if (bonus) roll.addBonus(bonus);
 
-  if (Hooks.call("pf1PreD20Roll", roll, options) === false) return;
+  if (Hooks.call("pf1PreD20Roll", roll, options) === false) return null;
 
-  return roll.toMessage(
+  await roll.evaluate({ allowInteractive: options.interactive !== false });
+
+  const message = await roll.toMessage(
     {
       ...messageData,
       speaker,
     },
     { create: chatMessage, noSound, chatTemplateData, properties, compendium, subject, dc, reference, rollMode }
   );
+
+  return {
+    message,
+    roll,
+  };
 }

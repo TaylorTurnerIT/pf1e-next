@@ -563,7 +563,7 @@ export class VehicleModel extends BaseActorModel {
     }
 
     const result = await pf1.dice.d20Roll(rollOptions);
-    Hooks.callAll("pf1ActorRollSave", this, result, savingThrowId);
+    if (result) Hooks.callAll("pf1ActorRollSave", this, result.message, savingThrowId);
 
     return result;
   }

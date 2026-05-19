@@ -250,11 +250,10 @@ declare global {
        * @group Actor Rolls
        * @remarks Called by {@link Hooks.callAll}
        * @param actor - The actor who rolled a skill
-       * @param result - The roll result, either as {@link ChatMessage} if one was created, or as object containing
-       *  data that would have been used to create one.
+       * @param result - Result from {@link pf1.dice.d20Roll()}.
        * @param skill - The ID of the skill that was rolled
        */
-      pf1ActorRollSkill: (actor: ActorPF, result: ChatMessage | object, skill: string) => void;
+      pf1ActorRollSkill: (actor: ActorPF, result: Awaited<ReturnType<typeof pf1.dice.d20Roll>>, skill: string) => void;
 
       /**
        * A hook event fired by the system when an {@link ActorPF} rolls their BAB.
@@ -273,10 +272,9 @@ declare global {
        * @group Actor Rolls
        * @remarks Called by {@link Hooks.callAll}
        * @param actor - The actor who rolled their BAB
-       * @param result - The roll result, either as {@link ChatMessage} if one was created, or as object containing
-       *  data that would have been used to create one.
+       * @param result - Result from {@link pf1.dice.d20Roll()}.
        */
-      pf1ActorRollBab: (actor: ActorPF, result: ChatMessage | object) => void;
+      pf1ActorRollBab: (actor: ActorPF, result: Awaited<ReturnType<typeof pf1.dice.d20Roll>>) => void;
 
       /**
        * A hook event fired by the system when an {@link ActorPF} rolls a caster level check.
@@ -296,11 +294,10 @@ declare global {
        * @group Actor Rolls
        * @remarks Called by {@link Hooks.callAll}
        * @param actor - The actor who rolled a caster level check
-       * @param result - The roll result, either as {@link ChatMessage} if one was created, or as object containing
-       *  data that would have been used to create one.
+       * @param result - Result from {@link pf1.dice.d20Roll()}.
        * @param spellbook - The key of the spellbook whose caster level was rolled
        */
-      pf1ActorRollCl: (actor: ActorPF, result: ChatMessage | object, spellbook: string) => void;
+      pf1ActorRollCl: (actor: ActorPF, result: Awaited<ReturnType<typeof pf1.dice.d20Roll>>, spellbook: string) => void;
 
       /**
        * A hook event fired by the system when an {@link ActorPF} rolls a concentration check.
@@ -320,11 +317,14 @@ declare global {
        * @group Actor Rolls
        * @remarks Called by {@link Hooks.callAll}
        * @param actor - The actor who rolled a concentration check
-       * @param result - The roll result, either as {@link ChatMessage} if one was created, or as object containing
-       *  data that would have been used to create one.
+       * @param result - Result from {@link pf1.dice.d20Roll()}.
        * @param spellbook - The key of the spellbook whose concentration was rolled
        */
-      pf1ActorRollConcentration: (actor: ActorPF, result: ChatMessage | object, spellbook: string) => void;
+      pf1ActorRollConcentration: (
+        actor: ActorPF,
+        result: Awaited<ReturnType<typeof pf1.dice.d20Roll>>,
+        spellbook: string
+      ) => void;
 
       /**
        * A hook event fired by the system when an {@link ActorPF} rolls a save.
@@ -344,11 +344,14 @@ declare global {
        * @group Actor Rolls
        * @remarks Called by {@link Hooks.callAll}
        * @param actor - The actor who rolled a save
-       * @param result - The roll result, either as {@link ChatMessage} if one was created, or as object containing
-       *  data that would have been used to create one.
+       * @param result - Result from {@link pf1.dice.d20Roll()}.
        * @param save - The key of the save that was rolled
        */
-      pf1ActorRollSave: (actor: ActorPF, result: ChatMessage | object, save: "fort" | "ref" | "will") => void;
+      pf1ActorRollSave: (
+        actor: ActorPF,
+        result: Awaited<ReturnType<typeof pf1.dice.d20Roll>>,
+        save: "fort" | "ref" | "will"
+      ) => void;
 
       /**
        * A hook event fired by the system when an {@link ActorPF} rolls an ability check.
@@ -368,11 +371,14 @@ declare global {
        * @group Actor Rolls
        * @remarks Called by {@link Hooks.callAll}
        * @param actor - The actor who rolled an ability check
-       * @param result - The roll result, either as {@link ChatMessage} if one was created, or as object containing
-       *  data that would have been used to create one.
+       * @param result - Result from {@link pf1.dice.d20Roll()}.
        * @param ability - The key of the ability that was rolled
        */
-      pf1ActorRollAbility: (actor: ActorPF, result: ChatMessage | object, ability: string) => void;
+      pf1ActorRollAbility: (
+        actor: ActorPF,
+        result: Awaited<ReturnType<typeof pf1.dice.d20Roll>>,
+        ability: string
+      ) => void;
 
       // ------------------------- //
       //            Item           //

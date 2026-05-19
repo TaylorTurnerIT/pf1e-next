@@ -2782,7 +2782,7 @@ export class BaseCharacterModel extends BaseActorModel {
     }
 
     const result = await pf1.dice.d20Roll(rollOptions);
-    Hooks.callAll("pf1ActorRollSave", this, result, saveId);
+    if (result) Hooks.callAll("pf1ActorRollSave", this, result.message, saveId);
 
     return result;
   }

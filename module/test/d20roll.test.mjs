@@ -213,11 +213,12 @@ export function registerD20RollTests() {
         });
 
         it("should roll a d20 with only skipDialog set", async () => {
-          const message = await pf1.dice.d20Roll({ skipDialog: true });
+          const result = await pf1.dice.d20Roll({ skipDialog: true });
+          const { message, roll } = result;
           messages.push(message);
-          expect(message.rolls[0]).to.be.an.instanceof(pf1.dice.D20RollPF);
-          expect(message.rolls[0].total).to.be.within(1, 20);
-          expect(message.rolls[0].terms[0].formula).to.equal("1d20");
+          expect(roll).to.be.an.instanceof(pf1.dice.D20RollPF);
+          expect(roll.total).to.be.within(1, 20);
+          expect(roll.terms[0].formula).to.equal("1d20");
         });
 
         it("should render a dialog", async () => {
@@ -229,10 +230,10 @@ export function registerD20RollTests() {
             .find((w) => w instanceof foundry.applications.api.DialogV2 && "take10" in w.options.actions);
           expect(dialog).to.be.instanceof(foundry.applications.api.DialogV2);
           dialog.element.querySelector("[data-action='take10']").click();
-          const message = await messagePromise;
+          const { message, roll } = await messagePromise;
           messages.push(message);
           expect(message).to.be.an.instanceof(ChatMessage);
-          expect(message.rolls[0].formula).to.equal("1d20");
+          expect(roll.formula).to.equal("1d20");
         });
 
         it("should render a dialog with options set", async () => {
@@ -256,7 +257,7 @@ export function registerD20RollTests() {
           bonus.value = 3;
 
           element.querySelector("[data-action='normal']").click();
-          const message = await messagePromise;
+          const { message } = await messagePromise;
           messages.push(message);
 
           expect(message).to.be.an.instanceof(ChatMessage);

@@ -3077,7 +3077,7 @@ export class ActorPF extends foundry.documents.Actor {
    *
    * @param {string} skillId - The skill id (e.g. "per", "prf.prf1", or "crf.alchemy")
    * @param {ActorRollOptions} [options={}] - Options which configure how the skill check is rolled
-   * @returns {Promise<pf1.documents.ChatMessagePF | object | void>} - The chat message if one was created, or its data if not. `void` if the roll was cancelled.
+   * @returns {ReturnType<typeof pf1.dice.d20Roll>} Object with roll and message properties, or null if cancelled.
    */
   async rollSkill(skillId, options = {}) {
     if (!this.isOwner) {
@@ -3214,7 +3214,8 @@ export class ActorPF extends foundry.documents.Actor {
     rollOptions.parts = parts;
 
     const result = await pf1.dice.d20Roll(rollOptions);
-    if (result) Hooks.callAll("pf1ActorRollSkill", this, result, skillId);
+    if (result) Hooks.callAll("pf1ActorRollSkill", this, result.message, skillId);
+
     return result;
   }
 
@@ -3225,7 +3226,7 @@ export class ActorPF extends foundry.documents.Actor {
    *
    * @category User
    * @param {ActorRollOptions} [options] - Additional options
-   * @returns {Promise<pf1.documents.ChatMessagePF | object | void>} The chat message if one was created, or its data if not. `void` if the roll was cancelled.
+   * @returns {ReturnType<typeof pf1.dice.d20Roll>} Object with roll and message properties, or null if cancelled.
    */
   async rollBAB(options = {}) {
     if (!this.isOwner) {
@@ -3270,7 +3271,8 @@ export class ActorPF extends foundry.documents.Actor {
     }
 
     const result = await pf1.dice.d20Roll(rollOptions);
-    Hooks.callAll("pf1ActorRollBab", this, result);
+    if (result) Hooks.callAll("pf1ActorRollBab", this, result.message);
+
     return result;
   }
 
@@ -3292,7 +3294,7 @@ export class ActorPF extends foundry.documents.Actor {
    * @param {boolean | string} [options.maneuver=false] - Whether this is weapon or maneuver check.
    * @param {boolean} [options.ranged=false] - Melee or ranged.
    * @param {boolean} [options.ability] - Attack ability. If not defined, appropriate one is chosen based on the ranged option. Set to null to disable.
-   * @returns {Promise<pf1.documents.ChatMessagePF | object | void>} The chat message if one was created, or its data if not. `void` if the roll was cancelled.
+   * @returns {ReturnType<pf1.documents.ItemPF["use"]>} The chat message if one was created, or its data if not. `void` if the roll was cancelled.
    */
   async rollAttack({ maneuver = false, ranged = false, ability, ...options } = {}) {
     if (!this.isOwner) {
@@ -3404,7 +3406,7 @@ export class ActorPF extends foundry.documents.Actor {
    * @category User
    * @param {string} bookId Spellbook identifier
    * @param {ActorRollOptions} [options={}] Roll options
-   * @returns {Promise<pf1.documents.ChatMessagePF | object | void>} The chat message if one was created, or its data if not. `void` if the roll was cancelled.
+   * @returns {ReturnType<typeof pf1.dice.d20Roll>} Object with roll and message properties, or null if cancelled.
    */
   async rollCL(bookId, options = {}) {
     const spellbook = this.system.spells[bookId];
@@ -3464,7 +3466,8 @@ export class ActorPF extends foundry.documents.Actor {
     }
 
     const result = await pf1.dice.d20Roll(rollOptions);
-    Hooks.callAll("pf1ActorRollCl", this, result, bookId);
+    if (result) Hooks.callAll("pf1ActorRollCl", this, result.message, bookId);
+
     return result;
   }
 
@@ -3478,7 +3481,7 @@ export class ActorPF extends foundry.documents.Actor {
    * @category User
    * @param {string} bookId Spellbook identifier
    * @param {ActorRollOptions} [options={}] Roll options
-   * @returns {Promise<pf1.documents.ChatMessagePF | object | void>} The chat message if one was created, or its data if not. `void` if the roll was cancelled.
+   * @returns {ReturnType<typeof pf1.dice.d20Roll>} Object with roll and message properties, or null if cancelled.
    */
   async rollConcentration(bookId, options = {}) {
     const spellbook = this.system.spells[bookId];
@@ -3555,7 +3558,8 @@ export class ActorPF extends foundry.documents.Actor {
     }
 
     const result = await pf1.dice.d20Roll(rollOptions);
-    Hooks.callAll("pf1ActorRollConcentration", this, result, bookId);
+    if (result) Hooks.callAll("pf1ActorRollConcentration", this, result.message, bookId);
+
     return result;
   }
 
@@ -3765,16 +3769,7 @@ export class ActorPF extends foundry.documents.Actor {
     const rollResult = await pf1.dice.d20Roll(rollOptions);
     if (!rollResult) return null; // Cancelled
 
-    let message = rollResult,
-      roll = message.rolls[0];
-
-    if (rollResult instanceof ChatMessage) {
-      // message = rollResult;
-      // roll = message.rolls[0];
-    } else {
-      // message = rollResult;
-      roll = RollPF.fromData(JSON.parse(roll));
-    }
+    const { message, roll } = rollResult;
 
     const result = {
       combatant,
@@ -3806,7 +3801,7 @@ export class ActorPF extends foundry.documents.Actor {
    * @category Deprecated
    * @param {SaveId} saveId Identifier for saving throw type.
    * @param {ActorRollOptions} [options={}] Roll options.
-   * @returns {Promise<pf1.documents.ChatMessagePF | object | void>} The chat message if one was created, or its data if not. `void` if the roll was cancelled.
+   * @returns {ReturnType<typeof pf1.dice.d20Roll>} Object with roll and message properties, or null if cancelled.
    */
   async rollSavingThrow(saveId, options = {}) {
     return this.system.rollSave(saveId, options);
@@ -3824,7 +3819,7 @@ export class ActorPF extends foundry.documents.Actor {
    * @category User
    * @param {AbilityId} abilityId - The ability ID (e.g. "str")
    * @param {ActorRollOptions} [options={}] - Additional options
-   * @returns {Promise<pf1.documents.ChatMessagePF | object | void>} The chat message if one was created, or its data if not. `void` if the roll was cancelled.
+   * @returns {ReturnType<typeof pf1.dice.d20Roll>} Object with roll and message properties, or null if cancelled.
    */
   async rollAbilityTest(abilityId, options = {}) {
     if (!this.isOwner) {
@@ -3929,7 +3924,7 @@ export class ActorPF extends foundry.documents.Actor {
     rollOptions.parts = parts;
 
     const result = await pf1.dice.d20Roll(rollOptions);
-    Hooks.callAll("pf1ActorRollAbility", this, result, abilityId);
+    if (result) Hooks.callAll("pf1ActorRollAbility", this, result.message, abilityId);
 
     return result;
   }

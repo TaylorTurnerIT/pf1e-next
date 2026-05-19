@@ -1,0 +1,5 @@
+{
+  "issue": "4972",
+  "type": "API",
+  "message": "⚠️ `pf1.dice.d20Roll()` now always returns an object with roll and message properties, this is also reflected in actor roll function return values."
+}
