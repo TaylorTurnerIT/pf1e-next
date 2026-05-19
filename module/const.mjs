@@ -183,3 +183,14 @@ export const ACTION_ERRORS = Object.freeze({
   INSUFFICIENT_AMMO: 6,
   DISALLOWED_ACTION_TYPE: 7,
 });
+
+/**
+ * Error states relating to combat
+ *
+ * @readonly
+ * @enum {number}
+ */
+export const COMBAT_ERRORS = Object.freeze({
+  NO_COMBAT: 1,
+  NO_COMBATANT: 2,
+});

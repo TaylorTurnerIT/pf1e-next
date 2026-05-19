@@ -39,204 +39,105 @@ function addCombatTrackerContextOptions(html, entries) {
   });
 }
 
-Hooks.on("getCombatTrackerContextOptions", addCombatTrackerContextOptions); // v13
+Hooks.on("getCombatTrackerContextOptions", addCombatTrackerContextOptions);
 
 /**
- * Combat manager extension
+ * Combat document extension
  *
  * @hideconstructor
  */
-export class CombatPF extends Combat {
+export class CombatPF extends foundry.documents.Combat {
   /**
    * @override
    * @hidden
    * @param {string[]} ids Combatant IDs to roll initiative for.
-   * @param {object} [options={}] - Additional options
-   * @param {string} [options.formula] - Formula override. Passed to {@link Combatant.getInitiativeRoll}
-   * @param {string} [options.d20] - d20 override. Passed to {@link Combatant.getInitiativeRoll}
-   * @param {string} [options.bonus=null] - Formula for bonus to initiative
-   * @param {string} [options.rollMode] - Roll mode override.
+   * @param {object} [options] - Additional options
+   * @param {string} [options.rollMode] - Roll mode override (deprecated).
+   * @param {string} [options.messageMode] - Roll mode override.
    * @param {boolean} [options.updateTurn] - Adjust current turn if the new init would shift it
    * @param {object} [options.messageOptions={}] - Additional data for created chat message
    * @param {boolean} [options.skipDialog=null] - Skip roll dialog
    * @param {PointerEvent} [options.event] - Triggering event
-   * Synced with Foundry v12.331
+   *
+   * Synced with Foundry v14.361
    */
   async rollInitiative(
     ids,
-    {
-      formula = null,
-      d20,
-      bonus = null,
-      rollMode,
-      updateTurn = true,
-      messageOptions = {},
-      skipDialog = null,
-      event,
-    } = {}
+    { event, skipDialog = null, updateTurn = true, rollMode = null, messageOptions = {} } = {}
   ) {
+    ids = Array.isArray(ids) ? ids : [ids];
+
     skipDialog ??= game.settings.get("pf1", "skipRollDialogs");
     if (event?.shiftKey) skipDialog = !skipDialog;
 
-    // Structure input data
-    ids = Array.isArray(ids) ? ids : [ids];
-
-    const currentId = this.combatant?.id;
-
-    // Shift rollmode to foundry standard parameter
-    if (rollMode) messageOptions.rollMode = rollMode;
-    rollMode = messageOptions.rollMode || game.settings.get("core", "rollMode");
-
-    const roller = ids.length === 1 ? this.combatants.get(ids[0]) : null;
-    const rollerName = roller?.name ?? null;
-
-    // Show initiative dialog
-    if (!skipDialog) {
-      let check = true;
-      if (roller) {
-        const opts = roller.actor?.getInitiativeOptions() ?? {};
-        if (opts.check === false) check = false;
-      }
-
-      const dialogData = await this.constructor.showInitiativeDialog({
-        d20,
-        check,
-        bonus,
-        rollMode,
-        name: rollerName,
-      });
-      if (!dialogData) return this;
-
-      rollMode = dialogData.rollMode;
-      messageOptions.rollMode = rollMode;
-      bonus = dialogData.bonus || "";
-      d20 = dialogData.d20;
+    if (game.release.generation >= 14) {
+      messageOptions.messageMode = rollMode || game.settings.get("core", "messageMode");
+      messageOptions.messageMode = Roll._mapLegacyRollMode(messageOptions.messageMode);
+      messageOptions.rollMode = messageOptions.messageMode;
+    } else {
+      messageOptions.rollMode = rollMode || game.settings.get("core", "rollMode");
     }
 
-    // Iterate over Combatants, performing an initiative roll for each
     const updates = [];
     const messages = [];
 
+    // Iterate over Combatants, performing an initiative roll for each
     for (const [i, id] of ids.entries()) {
       // Get Combatant data (non-strictly)
-      /** @type {CombatantPF} */
+      /** @type {pf1.documents.CombatantPF} */
       const combatant = this.combatants.get(id);
       if (!combatant?.isOwner) continue;
 
-      // Produce an initiative roll for the Combatant
-      const roll = combatant.getInitiativeRoll(formula, d20, bonus);
-      roll.options.flavor = game.i18n.format("PF1.Check", { type: game.i18n.localize("PF1.Initiative.Label") });
-
-      // Produce an initiative roll for the Combatant
-      await roll.evaluate();
-      if (roll.err) ui.notifications.warn(roll.err.message);
-
-      updates.push({ _id: id, initiative: roll.total });
+      // TODO: Give basic d20 for combatants without actors?
+      if (!combatant.actor) continue; // Ignore combatants without actors
 
       // Per-combatant roll mode
-      let cRollMode = rollMode;
+      const rollOptions = {
+        createCombatants: false,
+        rerollInitiative: false,
+        skipDialog,
+        token: combatant.token,
+        combatant,
+        chatMessage: false,
+        rollMode: messageOptions.rollMode,
+      };
 
       // Hide initiative rolls for hidden combatants, unless explicit roll mode was requested
       const isHidden = combatant.token?.hidden || combatant.hidden;
-      if (isHidden && !messageOptions.rollMode && ["roll", CONST.DICE_ROLL_MODES.PUBLIC].includes(cRollMode)) {
-        cRollMode = messageOptions.rollMode || CONST.DICE_ROLL_MODES.PRIVATE;
+      if (isHidden && !rollMode && ["roll", CONST.DICE_ROLL_MODES.PUBLIC, "public"].includes(rollOptions.rollMode)) {
+        rollOptions.rollMode = CONST.DICE_ROLL_MODES.PRIVATE;
       }
 
-      const properties = [];
-      const notes = (await combatant.actor?.getContextNotesParsed?.("init")) ?? [];
-      if (notes.length > 0) {
-        properties.push({ header: game.i18n.localize("PF1.Notes"), value: notes });
+      const result = await combatant.actor.rollInitiative(rollOptions);
+      if (!result) continue;
+
+      if (result.error) {
+        // TODO: Better error delivery to user
+        continue;
       }
 
-      // Create card template data
-      const templateData = {
-        formula: roll.formula,
-        tooltip: await roll.getTooltip(),
-        total: roll.total,
-        properties,
-      };
+      updates.push({ _id: id, initiative: result.roll.total });
 
-      // Create base chat card data
-      let messageData = {
-        speaker: ChatMessage.implementation.getSpeaker({
-          actor: combatant.actor,
-          token: combatant.token,
-          alias: combatant.name, // Combatant name can differ from token name, so alias is needed here
-        }),
-        ...messageOptions,
-      };
-
-      messageData.rollMode ||= cRollMode;
-
-      // Mimic core Foundry data
-      foundry.utils.setProperty(messageData, "flags.core.initiativeRoll", true);
-
-      // Generate message proper via D20RollPF
-      messageData = await roll.toMessage(messageData, {
-        create: false,
-        rollMode: cRollMode,
-        subject: { core: "init" },
-        chatTemplateData: templateData,
-      });
-
-      if (i > 0) messageData.sound = null; // Only play 1 sound for the whole set
-      messages.push(messageData);
+      if (i > 0) result.message.sound = null;
+      messages.push(result.message);
     }
 
     if (updates.length === 0) return this;
 
-    // Update multiple combatants
-    await this.updateEmbeddedDocuments("Combatant", updates);
+    // Update combatants
+    const updateOptions = { turnEvents: false };
+    if (!updateTurn) updateOptions.combatTurn = this.turn;
+    await this.updateEmbeddedDocuments("Combatant", updates, updateOptions);
 
     // Ensure the turn order remains with the same combatant
-    if (updateTurn && currentId) {
+    const currentId = this.combatant?.id;
+    if (updateTurn && currentId && game.release.generation <= 13) {
       await this.update({ turn: this.turns.findIndex((t) => t.id === currentId) });
     }
 
-    // Create multiple chat messages
     await ChatMessage.implementation.create(messages);
 
     return this;
-  }
-
-  /**
-   * @param {object} [options] - Additional options
-   * @param {string} [options.d20] Formula override
-   * @param {boolean} [options.check=true] - If false, no base d20 check is provided
-   * @param {string} [options.bonus] Bonus formula override
-   * @param {string} options.name Name of the roller
-   * @returns {Promise<object>} - Result
-   */
-  static async showInitiativeDialog({ d20 = null, check = true, bonus = null, name } = {}) {
-    const rollMode = game.settings.get("core", "rollMode");
-
-    const template = "systems/pf1/templates/chat/roll-dialog.hbs";
-    const dialogData = { d20, check, bonus, rollMode, rollModes: CONFIG.Dice.rollModes };
-
-    // Show dialog
-    // TODO: Use D20RollPF's prompt instead
-    return foundry.applications.api.DialogV2.wait({
-      window: {
-        icon: "fa-solid fa-dice-d20",
-        title:
-          (name ? name + " – " : "") +
-          game.i18n.format("PF1.Check", { type: game.i18n.localize("PF1.Initiative.Label") }),
-      },
-      position: { width: 420 },
-      content: await foundry.applications.handlebars.renderTemplate(template, dialogData),
-      buttons: [
-        {
-          action: "roll",
-          default: true,
-          icon: "fa-solid fa-dice-d20",
-          label: game.i18n.localize("PF1.Roll.Label"),
-          callback: (event, button) => new foundry.applications.ux.FormDataExtended(button.form).object,
-        },
-      ],
-      close: () => null,
-      classes: ["pf1", "roll-prompt", "roll-initiative"],
-      subject: { core: "init" },
-    });
   }
 
   /**

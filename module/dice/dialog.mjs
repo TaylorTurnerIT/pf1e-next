@@ -1,13 +1,21 @@
 /**
- * Render a [Dialog]{@link https://foundryvtt.com/api/classes/foundry.applications.api.DialogV2.html} for the user to enter additional bonuses, set a static roll result, or take 10/20.
+ * Render a dialog for the user to enter additional bonuses, set a static roll result, or take 10/20.
  *
  * @param {PromptOptions} [options] - Additional options determining what options to show in the dialog
+ * @param {object} [context]
  * @returns {Promise<PromptFormData | null>} - A promise that resolves when the dialog is closed, representing dialog data, or null if cancelled.
  */
-export async function prompt(options = {}) {
+export async function prompt(options = {}, context = {}) {
   const { speaker, flavor = "" } = options;
 
-  options.title ??= speaker?.alias ? `${speaker.alias}: ${flavor}` : flavor;
+  const hasDC = Number.isFinite(options.dc);
+  const visibleDC = game.user.isGM || !hasDC || !game.settings.get("pf1", "obscureSaveDCs");
+
+  let title = options.title || speaker?.alias ? `${speaker.alias}: ${flavor}` : flavor;
+  // Display DC, if allowed
+  if (hasDC && visibleDC) title += ` (${game.i18n.format("PF1.DC.Threshold", { threshold: options.dc })})`;
+
+  options.classes ??= [];
 
   const rollMode = options.rollMode || game.settings.get("core", "rollMode");
   const template = options.template || "systems/pf1/templates/chat/roll-dialog.hbs";
@@ -15,17 +23,10 @@ export async function prompt(options = {}) {
   options.staticRoll ??= null;
   const d20 = options.isStatic ? options.staticRoll : options.rollTermFormula;
 
-  const hasDC = Number.isFinite(options.dc);
-  const visibleDC = game.user.isGM || !hasDC || !game.settings.get("pf1", "obscureSaveDCs");
-
   const action = options.action;
-
-  // Avoiding referencing undefined
-  options.rollData ??= {};
 
   const templateData = {
     check: true,
-    data: options.rollData,
     rollMode,
     rollModes: CONFIG.Dice.rollModes,
     // TODO: Move this standard roll obfuscation to dialog handling
@@ -33,6 +34,7 @@ export async function prompt(options = {}) {
     bonus: options.bonus,
     dc: options.dc,
     visibleDC,
+    noDC: options.noDC === true,
     action,
     actions: options.actions,
   };
@@ -40,10 +42,6 @@ export async function prompt(options = {}) {
   if (options.compendium?.entry) {
     templateData.compendium = { uuid: options.compendium.entry };
   }
-
-  let title = options.title || game.i18n.localize("PF1.Roll.Label");
-  // Display DC, if allowed
-  if (hasDC && visibleDC) title += ` (${game.i18n.format("PF1.DC.Threshold", { threshold: options.dc })})`;
 
   const subjectIds = Object.entries(options.subject ?? {}).map(([type, id]) => `${type}-${id}`);
 
@@ -53,7 +51,7 @@ export async function prompt(options = {}) {
     window: { title, icon: "fa-solid fa-dice-d20" },
     id: "d20roll-prompt-{id}-" + subjectIds.join("-"),
     position: { width: 420 },
-    classes: ["pf1", "roll-prompt", ...subjectIds],
+    classes: ["pf1", "roll-prompt", ...subjectIds, ...options.classes],
     content,
     actions: {
       journal: _onOpenJournal,
@@ -103,6 +101,8 @@ export async function prompt(options = {}) {
     },
     close: () => null,
     subject: options.subject,
+    rollOptions: options,
+    rollContext: context,
   };
 
   if (options.dialogOptions) {
@@ -145,6 +145,7 @@ function _onOpenJournal(event, target) {
  * @param {HTMLSelectElement} actionElement - The select element for the action.
  * @param {HTMLInputElement} dcElement - The input element for the DC.
  * @param {PromptOptions["actions"]} actions - The actions from where to get the action.
+ * @param rollData
  */
 const _changeActionPlaceholder = (actionElement, dcElement, actions, rollData) => {
   const action = actions?.find((action) => action.selectId === actionElement.value);

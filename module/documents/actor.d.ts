@@ -595,4 +595,19 @@ declare module "./actor.mjs" {
     notes: Array<pf1.components.ContextNote>;
     item: ItemPF;
   };
+
+  type InitiativeResult = {
+    /**
+     * Initiative roll
+     */
+    roll: pf1.dice.D20RollPF;
+    /**
+     * Combatant initiative was for
+     */
+    combatant: pf1.documents.CombatantPF;
+    /**
+     * Created chat message or data for it
+     */
+    message: pf1.documents.ChatMessagePF | object;
+  };
 }

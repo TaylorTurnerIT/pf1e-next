@@ -1,0 +1,5 @@
+{
+  "issue": "",
+  "type": "API",
+  "message": "⚠️ `ActorPF#rollInitiative()` now returns an object with various pieces of data relating to the roll."
+}

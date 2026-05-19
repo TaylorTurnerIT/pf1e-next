@@ -653,7 +653,7 @@ export class D20RollPF extends RollPF {
  * });
  * ```
  * @param {Partial<D20ActorRollOptions>} [options] - Options
- * @returns {Promise<ChatMessage | object | undefined>} The created ChatMessage document, the object of data that would be used to create one, or undefined if cancelled
+ * @returns {Promise<pf1.documents.ChatMessagePF | object | void>} The created ChatMessage document, the object of data that would be used to create one, or undefined if cancelled
  */
 export async function d20Roll(options = {}) {
   const {

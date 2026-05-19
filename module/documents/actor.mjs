@@ -1120,8 +1120,8 @@ export class ActorPF extends foundry.documents.Actor {
    * Get related combatants.
    *
    * @category Advanced
-   * @param {Combat} [combat=game.combat] Combat instance
-   * @returns {Combatant[]} Related combatants.
+   * @param {pf1.documents.CombatPF} [combat=game.combat] Combat instance
+   * @returns {pf1.documents.CombatantPF[]} Related combatants.
    */
   getCombatants(combat = game.combat) {
     return combat?.combatants.filter((c) => c.actor === this) ?? [];
@@ -1323,10 +1323,10 @@ export class ActorPF extends foundry.documents.Actor {
    * @experimental
    * @abstract
    * @category Internal
-   * @returns {object | undefined} - Options object
+   * @returns {object} - Options object
    */
   getInitiativeOptions() {
-    return this.system.getInitiativeOptions?.();
+    return this.system.getInitiativeOptions?.() ?? {};
   }
 
   /**
@@ -1602,6 +1602,7 @@ export class ActorPF extends foundry.documents.Actor {
    * @override
    * @hidden
    * @category Foundry API
+   * @returns {object}
    */
   getRollData(options = {}) {
     options.cache ??= true;
@@ -3559,47 +3560,55 @@ export class ActorPF extends foundry.documents.Actor {
   }
 
   /**
+   * Roll Initiative
+   *
    * Roll initiative for one or multiple Combatants associated with this actor.
-   * If no combat exists, GMs have the option to create one.
+   *
+   * If no combat exists, GM rolling initiative causes combat instance to be created.
+   *
    * If viewing a full Actor document, all Tokens which map to that actor will be targeted for initiative rolls.
    * If viewing a synthetic Token actor, only that particular Token will be targeted for an initiative roll.
    *
    * @see {@link pf1.documents.CombatPF#rollInitiative}
    * @example
    * ```js
-   * await actor.rollInitiative({ dice: "2d20kh", createCombatants: true, skipDialog: true });
+   * await actor.rollInitiative({ dice: "2d20kh", skipDialog: true });
    * ```
    *
-   * @override
-   * @category Foundry API
+   * @category User
    * @param {object} [options={}] Options which configure how initiative is rolled
-   * @param {boolean} [options.createCombatants=false] - Create new Combatant entries for tokens associated with this actor.
-   * @param {boolean} [options.rerollInitiative=false] - Reroll initiative for existing Combatants
-   * @param {object} [options.initiativeOptions] - Options to pass to {@link CombatPF.rollInitiative()}
    * @param {string | null} [options.dice=null] - Formula override for dice to roll
    * @param {string | null} [options.bonus=null] - Formula for bonus to initiative
+   * @param {pf1.documents.CombatantPF} [options.combatant=null] - Roll initiative for specific combatant.
    * @param {boolean} [options.skipDialog] - Skip roll dialog
    * @param {string} [options.rollMode] - Roll mode override
+   * @param {boolean} [options.updateCombat] - Update combat and/or combatant automatically. Setting this false disables also createCombatants.
+   * @param {boolean} [options.createCombatants=true] - Create Combatant entries for tokens associated with this actor if none exist.
+   * @param {boolean} [options.rerollInitiative=false] - Reroll initiative for existing Combatants
    * @param {TokenDocumentPF} [options.token=this.token] - For which token this initiative roll is for
-   * @returns {Promise<pf1.documents.CombatPF | null>} The updated Combat document in which initiative was rolled, or null if no initiative was rolled
+   * @param {Event} [options.event] - Triggering event
+   * @returns {Promise<InitiativeResult | null>} - Null if rolling was cancelled.
    */
-  async rollInitiative({
-    createCombatants = false,
-    rerollInitiative = false,
-    initiativeOptions = {},
-    dice = null,
-    bonus = null,
-    rollMode = null,
-    skipDialog,
-    token,
-  } = {}) {
-    token ||= this.token;
+  async rollInitiative(options = {}) {
+    options.token ||= this.token;
+
+    options.skipDialog ??= game.settings.get("pf1", "skipRollDialogs");
+    if (options.event?.shiftKey) options.skipDialog = !options.skipDialog;
+
+    options.tiebreaker ??= game.settings.get("pf1", "initiativeTiebreaker");
+
+    const { token = null, rerollInitiative = false, updateCombat = true } = options;
+
+    let { combatant, createCombatants = false } = options;
+    if (updateCombat === false) {
+      createCombatants = false;
+    }
 
     // Obtain (or create) a combat encounter
     /** @type {pf1.documents.CombatPF} */
-    let combat = game.combat;
+    let combat = combatant?.combat ?? game.combat;
     if (!combat) {
-      if (game.user.isGM) {
+      if (game.user.isGM && updateCombat) {
         const cls = getDocumentClass("Combat");
         combat = await cls.create({ scene: canvas.scene?.id, active: true });
       } else {
@@ -3608,52 +3617,181 @@ export class ActorPF extends foundry.documents.Actor {
       }
     }
 
+    // Fetch existing combatant
+    if (!combatant) {
+      const combatant_ = this.getCombatants(combat).find((c) => {
+        if (token && c.token !== token) return false;
+        return rerollInitiative || c.initiative === null;
+      });
+      combatant = combatant_;
+    }
+
     // Create new combatants
-    if (createCombatants) {
+    if (!combatant && createCombatants) {
       const scene = game.scenes.viewed;
-      const tokens = scene ? this.getDependentTokens({ scenes: [scene] }) : [];
+
+      let tokens = [];
+      if (token) tokens = [token];
+      else if (scene) tokens = this.getDependentTokens({ scenes: [scene] });
+
       const toCreate = [];
       if (tokens.length) {
         for (const t of tokens) {
           if (t.inCombat) continue;
-          toCreate.push({ tokenId: t.id, sceneId: scene.id, actorId: this.id, hidden: t.hidden });
+          toCreate.push({ actorId: this.id, sceneId: scene?.id, tokenId: t.id, hidden: t.hidden });
         }
       }
-      // No tokens on scene
+      // No tokens (on scene or explicitly defined)
       else {
-        const existing = combat.combatants.filter((t) => t.actor === this && !t.token);
-        if (!existing.length) {
-          toCreate.push({ actorId: this.id, sceneId: scene?.id, hidden: false });
-        }
+        toCreate.push({ actorId: this.id, sceneId: scene?.id, hidden: false });
       }
 
-      if (toCreate.length) await combat.createEmbeddedDocuments("Combatant", toCreate);
-    }
-
-    let untokened = 0;
-    // Roll initiative for combatants
-    let combatants = combat.combatants.filter((c) => {
-      if (c.actor?.id !== this.id) return false;
-      if (token && c.token?.id !== token.id) return false;
-      if (!c.token) untokened += 1;
-      return rerollInitiative || c.initiative === null;
-    });
-
-    // If more than one relevant combatants with no token present, prune list of valid combatants.
-    if (untokened > 1) {
-      combatants = combatants.filter((c) => !!c.token || c.initiative === null);
-      if (combatants.length === 0) ui.notifications.warn(game.i18n.localize("PF1.Error.NoInitOnDuplicateCombatant"));
+      if (toCreate.length) {
+        await combat.createEmbeddedDocuments("Combatant", toCreate);
+      }
     }
 
     // No combatants. Possibly from reroll being disabled.
-    if (combatants.length === 0) return combat;
+    if (!combatant) {
+      ui.notifications.warn("PF1.Error.NoInitOnDuplicateCombatant", { localize: true });
+      // TODO: Better erroring
+      return { error: pf1.const.COMBAT_ERRORS.NO_COMBATANT };
+    }
 
-    foundry.utils.mergeObject(initiativeOptions, { d20: dice, bonus, rollMode, skipDialog });
+    const parts = [];
 
-    return combat.rollInitiative(
-      combatants.map((c) => c.id),
-      initiativeOptions
-    );
+    const initOptions = this.getInitiativeOptions();
+    if (initOptions.check === false) {
+      options.dice = "10";
+    }
+
+    const rollData = this.getRollData();
+    const properties = [];
+
+    const notes = await this.getContextNotesParsed("init");
+    if (notes.length > 0) {
+      properties.push({ header: game.i18n.localize("PF1.Notes"), value: notes });
+    }
+
+    const rollOptions = {
+      d20: options.dice,
+      ...options,
+      parts,
+      rollData,
+      subject: { core: "init" },
+      flavor: game.i18n.localize("PF1.Initiative.Label"),
+      chatTemplateData: { properties },
+      properties,
+      speaker: ChatMessage.implementation.getSpeaker({
+        actor: this,
+        token,
+        alias: combatant?.name, // Combatant name can differ from token name, so alias is needed here
+      }),
+      messageData: {
+        flags: {
+          // Mimic core Foundry data
+          core: { initiativeRoll: true },
+        },
+      },
+    };
+
+    if (Hooks.call("pf1PreActorRollInitiative", this, rollOptions) === false) return;
+
+    if (!rollOptions.skipDialog) {
+      const formData = await pf1.dice.dialog.prompt({
+        ...rollOptions,
+        noDC: true,
+        // Checking for null or undefined values but accepting 0
+        isStatic: !!rollOptions.staticRoll || Number.isNumeric(rollOptions.staticRoll),
+        rollTermFormula: rollOptions.dice,
+        classes: ["roll-initiative"],
+      });
+
+      if (formData === null) return;
+      rollOptions.formData = formData;
+    }
+
+    /*
+    const template = "systems/pf1/templates/chat/roll-dialog.hbs";
+    const dialogData = { d20, check, bonus, rollMode, rollModes: CONFIG.Dice.rollModes };
+
+    // Show dialog
+    // TODO: Use D20RollPF's prompt instead
+    return foundry.applications.api.DialogV2.wait({
+      window: {
+        icon: "fa-solid fa-dice-d20",
+        title:
+          (name ? name + " – " : "") +
+          game.i18n.format("PF1.Check", { type: game.i18n.localize("PF1.Initiative.Label") }),
+      },
+      position: { width: 420 },
+      content: await foundry.applications.handlebars.renderTemplate(template, dialogData),
+      buttons: [
+        {
+          action: "roll",
+          default: true,
+          icon: "fa-solid fa-dice-d20",
+          label: game.i18n.localize("PF1.Roll.Label"),
+          callback: (event, button) => new foundry.applications.ux.FormDataExtended(button.form).object,
+        },
+      ],
+      close: () => null,
+      classes: ["pf1", "roll-prompt", "roll-initiative"],
+      subject: { core: "init" },
+    });
+    */
+
+    const validChanges = this.changes.filter((c) => c.isActive && c.target === "init");
+    const changes = getHighestChanges(validChanges);
+
+    // Add changes
+    for (const c of changes) {
+      if (!c.value) continue;
+      // Hide complex change formulas in parenthesis.
+      const label = pf1.utils.formula.safeFlair(c.flavor);
+      if (typeof c.value === "string" && RollPF.parse(c.value).length > 1) {
+        parts.push(`(${c.value})[${label}]`);
+      } else {
+        parts.push(`${c.value}[${label}]`);
+      }
+    }
+
+    if (options.tiebreaker) {
+      // BUG: The tiebreaker is not reflective of additional modifiers. Not a true problem.
+      parts.push(`(@attributes.init.total / 100)[${game.i18n.localize("PF1.Tiebreaker")}]`);
+    }
+
+    // TODO: Issue#4972 - d20roll return value
+    const rollResult = await pf1.dice.d20Roll(rollOptions);
+    if (!rollResult) return null; // Cancelled
+
+    let message = rollResult,
+      roll = message.rolls[0];
+
+    if (rollResult instanceof ChatMessage) {
+      // message = rollResult;
+      // roll = message.rolls[0];
+    } else {
+      // message = rollResult;
+      roll = RollPF.fromData(JSON.parse(roll));
+    }
+
+    const result = {
+      combatant,
+      token,
+      message,
+      roll,
+    };
+
+    Hooks.callAll("pf1.roll.initiative", this, result);
+
+    if (updateCombat) {
+      if (combatant.initiative !== null || rerollInitiative) {
+        combatant.update({ initiative: roll.total });
+      }
+    }
+
+    return result;
   }
 
   /**

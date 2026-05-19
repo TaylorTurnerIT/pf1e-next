@@ -1,0 +1,5 @@
+{
+  "issue": "3269",
+  "type": "Bug Fixes",
+  "message": "Initiative roll chat card did not include breakdown of bonuses."
+}

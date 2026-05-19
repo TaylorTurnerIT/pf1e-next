@@ -21,6 +21,7 @@
   {{> "systems/pf1/templates/apps/parts/actions.hbs"}}
   {{/if}}
 
+  {{#unless noDC}}
   <div class="form-group">
     <label>{{localize "PF1.DC.Label"}}</label>
     <div class="form-fields">
@@ -35,6 +36,7 @@
       {{/if}}
     </div>
   </div>
+  {{/unless}}
 
   <div class="form-group">
     <label>{{localize "PF1.Roll.Mode"}}</label>

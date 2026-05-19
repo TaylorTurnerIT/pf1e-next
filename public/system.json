@@ -282,7 +282,6 @@
     }
   ],
   "socket": true,
-  "initiative": "1d20 + @attributes.init.total + (@attributes.init.total / 100)",
   "grid": {
     "distance": 5,
     "diagonals": 4,

@@ -1,0 +1,5 @@
+{
+  "issue": "2031",
+  "type": "API",
+  "message": "Initiative rolling now has pre and post roll hooks like other actor rolls."
+}
