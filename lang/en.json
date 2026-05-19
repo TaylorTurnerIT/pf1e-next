@@ -3801,7 +3801,7 @@
     "ScriptCalls": {
       "use": {
         "Name": "Use",
-        "Info": "Called when the item has been 'used' (attack, drink potion, etc.). Has the extra array variable <code>attacks</code>, which contains the action's attack rolls, if any."
+        "Info": "Called when the item has been 'used' (attack, drink potion, etc.)."
       },
       "equip": {
         "Name": "Equip",
