@@ -12,6 +12,10 @@
       <select name="type">
         {{selectOptions choices.types selected=type}}
       </select>
+
+      {{#if typeHint}}
+      <p class="hint">{{localize typeHint}}</p>
+      {{/if}}
     </div>
   </div>
 

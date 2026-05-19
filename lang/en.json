@@ -4446,6 +4446,20 @@
       "implant": "Implant",
       "container": "Container",
       "ammo": "Ammunition"
+    },
+    "HINTS": {
+      "Actor": {
+        "npc": "Monsters and other NPCs. Includes utility sheet for loot hoards."
+      },
+      "Item": {
+        "buff": "Buffs, debuffs and other temporary or permanent conditions and effects.",
+        "class": "Base classes, prestige classes, mythic paths, and NPC classes.",
+        "consumable": "Potions, poisons, drugs, scrolls, etc.",
+        "equipment": "Armor, shields, wondrous items, etc.",
+        "feat": "Feats, class features, traits, etc.",
+        "implant": "Cybertech",
+        "loot": "Miscellaneous things: treasure, trade goods, gear, food, tools, etc."
+      }
     }
   },
   "EFFECT": {

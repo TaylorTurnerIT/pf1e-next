@@ -110,6 +110,7 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
     },
     position: {
       height: "auto",
+      width: 320,
     },
     classes: ["pf1", "dialog", "create-document", "create-item"],
   };
@@ -231,6 +232,7 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
     context.folder = createData.folder;
     context.type = createData.type;
     context.subtype = createData.system?.subType || null;
+    context.typeHint = CONFIG.Item.typeHints?.[context.type];
     context.choices = {
       folders,
       types,
