@@ -1086,9 +1086,12 @@ export class ActionUse {
       return false;
     }
 
-    const actorSheet = this.actor?.sheet;
-    const sheetRendered = actorSheet?._element != null;
-    if (sheetRendered) actorSheet.minimize();
+    const openAppsV1 = Object.values(ui.windows).filter((app) => app.popOut && !app._minimized);
+    const openAppsV2 = [...foundry.applications.instances.values()].filter(
+      (app) => app.hasFrame && app.rendered && !app.minimized
+    );
+    for (const app of openAppsV1) app.minimize();
+    for (const app of openAppsV2) app.minimize();
 
     let progressMessage;
     if (templatesToPlace > 1) {
@@ -1105,7 +1108,8 @@ export class ActionUse {
       // Clean up after template placement has been completed or cancelled
       canvas.stage.off("click", shiftClickTracker);
       if (progressMessage) progressMessage.remove();
-      if (sheetRendered) actorSheet.maximize();
+      for (const app of openAppsV1) app.maximize();
+      for (const app of openAppsV2) app.maximize();
     };
 
     let isSuccess = true;
