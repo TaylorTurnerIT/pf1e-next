@@ -885,8 +885,8 @@
             "nearest": "Al más cercano"
           },
           "Continuity": {
-            "Label": "Continuidad de Salud",
-            "Hint": "La Salud se puede calcular de forma Discreta o Continua.  Discreta redondea la salud a cada nivel, otorgándole a las criaturas una cantidad estable de salud con cada DG.  Continuamente se redondea luego de que cada fuente del dado de golpe es evaluada, es decir, que las criaturas reciben una cantidad fluctuante de Salud con cada DG.",
+            "Label": "Continuidad",
+            "Hint": "La salud se redondea una vez evaluada en su conjunto cada fuente de dado de golpe, lo que significa que las criaturas recibirán una cantidad variable de salud por cada dado de golpe. Si se desactiva, la salud se redondea de forma independiente en cada nivel, lo que significa que las criaturas recibirán una cantidad fija de salud por cada dado de golpe.",
             "continuous": "Continua",
             "discrete": "Discreta"
           },
@@ -894,7 +894,8 @@
             "Label": "Calcular",
             "auto": "Automático",
             "manual": "Manual"
-          }
+          },
+          "AdditionalConfig": "Opciones adicionales de salud"
         },
         "Experience": {
           "Track": {
@@ -1098,6 +1099,9 @@
           "Secret": "Secretos",
           "Other": "Otro"
         }
+      },
+      "ContextNoteEditor": {
+        "Label": "Editor de notas de contexto"
       }
     },
     "Info": {
@@ -1959,7 +1963,9 @@
         "SpellPoints": "Usar Puntos de Conjuro",
         "DomainSlots": "Espacios de dominio/escuela",
         "DomainSlotsHint": "Número de espacios de conjuros de bonificación que tienen los conjuros de Dominio/Escuela para cada nivel de conjuro.",
-        "AbilityBonus": "Mod. de Característica de Espacios de Conjuros"
+        "AbilityBonus": "Mod. de Característica de Espacios de Conjuros",
+        "RestrictedSchools": "Escuelas restringidas",
+        "CustomAllLevels": "Bonificador personalizado (Todos los niveles)"
       }
     },
     "WeaponProperty": {
@@ -2184,7 +2190,9 @@
       "NoSave": "Error al realizar una tirada de salvación. ¿Puede ser que el actor no tenga soporte para esta?",
       "UUIDNotFound": "UUID \"{uuid}\" no resolvió nada relevante.",
       "InvalidTextDrop": "No hay contenido válido en los datos de envío.",
-      "InvalidIdentifier": "El identificador \"{id}\" no es válido."
+      "InvalidIdentifier": "El identificador \"{id}\" no es válido.",
+      "NoActionUse": "¡No se pueden usar artículos sin acciones!",
+      "NoSelfContainment": "No puedes poner un artículo dentro de sí mismo."
     },
     "Warning": {
       "NoSizeDie": "No se pudo determinar el dado del tamaño apropiado para {formula}, estandarizando la tirada a {fallback}",
@@ -2431,7 +2439,8 @@
         "stone": "Piedra",
         "wood": "Madera",
         "magic": "Mágica",
-        "paueliel": "Paueliel"
+        "paueliel": "Paueliel",
+        "pyreSteel": "Acero de pira"
       }
     },
     "NaturalArmor": "Armadura natural",
@@ -2671,7 +2680,8 @@
         "ClearTargetsHint": "Elimina todos los objetivos después de la tirada de ataque.",
         "AutoCollapseExpanded": "Mantener todo",
         "AutoCollapseCompacted": "Mantener cabecera",
-        "AutoCollapseCollapsed": "Contraer todo"
+        "AutoCollapseCollapsed": "Contraer todo",
+        "KeepHeader": "Mantener encabezado del artículo"
       },
       "Units": {
         "System": "Sistema de unidades",
@@ -3789,7 +3799,7 @@
     "ScriptCalls": {
       "use": {
         "Name": "Usar",
-        "Info": "Llamada cuando el objeto se 'utiliza' (Ataque, Beber Poción, etc.). Tiene la variable extra <code>attacks</code>, un arreglo que contiene las tiradas de ataque de la acción, si las hubiera."
+        "Info": "Llamada cuando el objeto se 'utiliza' (Ataque, Beber Poción, etc.)."
       },
       "equip": {
         "Name": "Equipar",
@@ -4157,7 +4167,9 @@
         "HealthPerTier": "Salud por nivel"
       },
       "spell": {
-        "SlotCost": "Coste de Espacios de Conjuro"
+        "SlotCost": "Coste de Espacios de Conjuro",
+        "Restricted": "Restringidas",
+        "RestrictedHint": "Escuelas opuestas o restricción similar."
       }
     },
     "NaturalAttack": {
@@ -4398,7 +4410,8 @@
       "Half": "Aplicar Mitad",
       "Damage": "Aplicar Daño",
       "Heal": "Aplicar Curación"
-    }
+    },
+    "NotSpecified": "Sin especificar"
   },
   "TOKEN": {
     "VisionLowLight": "Visión en la Penumbra",
