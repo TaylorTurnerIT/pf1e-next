@@ -150,7 +150,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
    * @private
    * @type {boolean}
    */
-  #setup = false;
+  #ready = false;
 
   #purgeTimer;
 
@@ -425,7 +425,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
    * @param {object & {filters:Record<string, string>}} options - Render options with filters
    */
   _applyFilterOptions(options) {
-    if (!this.#setup) return;
+    if (!this.#ready) return;
 
     const { filters } = options;
     if (!filters) return;
@@ -480,6 +480,19 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
     return true;
   }
 
+  #semaphores = {
+    setup: new foundry.utils.Semaphore(),
+  };
+
+  /**
+   * Is indexing happening?
+   *
+   * @type {boolean}
+   */
+  get isIndexing() {
+    return this.#semaphores.setup.remaining > 0;
+  }
+
   /**
    * Perform the initial setup of the compendium browser.
    * This includes requesting the index of all relevant compendiums if necessary and preparing the filters.
@@ -487,7 +500,12 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
    * @returns {Promise<void>}
    */
   async setup() {
-    this.#setup = false;
+    if (this.isIndexing) return;
+    return this.#semaphores.setup.add(this.#setup.bind(this));
+  }
+
+  async #setup() {
+    this.#ready = false;
     this.entries?.clear();
 
     this.constructor._prepareIndexing();
@@ -509,7 +527,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
     }
 
     await Promise.all(this.filters.map((filter) => filter.setup()));
-    this.#setup = true;
+    this.#ready = true;
   }
 
   /**
@@ -745,7 +763,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
         : `fa-arrow-down-${this.sort.direction === "asc" ? `${sortSymbols[0]}-${sortSymbols[1]}` : `${sortSymbols[1]}-${sortSymbols[0]}`}`,
     };
 
-    if (this.#setup) {
+    if (this.#ready) {
       // Browser is set up, so we can render the entries
       this._entries = this.getFilteredEntries();
       context.entries = this._entries.slice(0, 100);
@@ -827,7 +845,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
     // Prevent re-renders while indexing
     // options.isFirstRender is not available in v13 yet
     const isFirstRender = this.state <= ApplicationV2.RENDER_STATES.NONE;
-    if (!isFirstRender && this.#setup === false) {
+    if (!isFirstRender && this.isIndexing) {
       console.debug("PF1 | Blocked compendium re-render during indexing");
       return false;
     }
@@ -846,7 +864,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
 
     // If the browser is not set up yet, start the process and render again once it is done
     // Also preserve filters this render pass was started with
-    if (!this.#setup) {
+    if (!this.#ready) {
       this.setup().then(() => this.render({ filters: options.filters }));
       // No listeners have to be activated yet, so we can return here
       return;
@@ -906,7 +924,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
 
     this.entries.clear();
     this._entries = null;
-    this.#setup = false;
+    this.#ready = false;
   }
 
   /* -------------------------------------------- */
@@ -1122,11 +1140,21 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
    * @private
    * @this {CompendiumBrowser}
    * @param {Event} _event - The originating click event
+   * @param {HTMLElement} target
    */
-  static async _onReloadPacks(_event) {
-    this.#setup = false;
-    this._initPacks();
-    this.render();
+  static async _onReloadPacks(_event, target) {
+    // Ignore reload request if already indexing
+    if (this.#ready === false || this.isIndexing) return;
+
+    this.#ready = false;
+    try {
+      target.disabled = true;
+      this._initPacks();
+      await this.setup();
+      this.render();
+    } finally {
+      target.disabled = false;
+    }
   }
 
   /**
