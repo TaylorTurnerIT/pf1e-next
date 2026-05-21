@@ -683,34 +683,27 @@ export class SpellModel extends ActionItemModel {
   // STATIC UTILITY METHODS
 
   /**
-   * @param {object} itemData - A spell item's data.
+   * Get minimum spell level and caster level for a spell.
+   *
+   * @param {pf1.documents.ItemData<SpellData>} itemData - A spell item's data.
    * @returns {[number,number]} - A tuple containing the spell level and caster level in order.
    */
   static getMinCLFromData(itemData) {
-    const learnedAt = [];
+    const learnedAt = Object.entries(itemData.system.learnedAt?.class ?? {});
 
-    for (const [classId, level] of Object.entries(itemData.system.learnedAt?.class ?? {})) {
-      const classes = classId.split("/");
-      for (const cls of classes) learnedAt.push([cls.trim(), Number(level)]);
-    }
-
+    let sl = 9;
+    let cl = 20;
     const result = [9, 20];
     for (const [classId, level] of learnedAt) {
-      result[0] = Math.min(result[0], level);
+      sl = Math.min(sl, level);
 
-      const tc = pf1.config.classCasterType[classId] || "high";
-      switch (tc) {
-        case "high":
-          result[1] = Math.min(result[1], 1 + Math.max(0, level - 1) * 2);
-          break;
-        case "med":
-          result[1] = Math.min(result[1], 1 + Math.max(0, level - 1) * 3);
-          break;
-        case "low":
-          result[1] = Math.min(result[1], 1 + Math.max(0, level) * 3);
-          break;
-        // No default
-      }
+      const pt = pf1.config.classCasterType[classId] || "high";
+
+      // Use caster progression table to support alterations
+      const table = pf1.config.casterProgression.spellsPreparedPerDay.prepared[pt];
+      const ncl = table?.findIndex((ls) => ls.length === level + 1) ?? Infinity;
+
+      cl = Math.min(cl, ncl);
     }
 
     return result;
@@ -744,7 +737,7 @@ export class SpellModel extends ActionItemModel {
       isPotion = type === "potion",
       isScroll = type === "scroll";
 
-    const [minLevel, minCl] = CONFIG.Item.dataModels.spell.getMinCLFromData(origData);
+    const [minLevel, minCl] = this.getMinCLFromData(origData);
 
     // Deprecated params
     const deprecatedOrigData = {
@@ -1088,7 +1081,7 @@ export class SpellModel extends ActionItemModel {
         result.sp = result.spellbook.spellPoints;
       }
     } else {
-      const [sl, cl] = CONFIG.Item.dataModels.spell.getMinCLFromData(this.parent);
+      const [sl, cl] = this.constructor.getMinCLFromData(this.parent);
 
       result.sl = sl;
       result.cl = cl;

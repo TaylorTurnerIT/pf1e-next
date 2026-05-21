@@ -8,7 +8,7 @@ declare module "./spell-model.mjs" {
     constructor: typeof SpellModel;
 
     learnedAt: {
-      class?: Record<Slug, number>;
+      class?: Record<keyof typeof pf1.config.classCasterType, number>;
       domain?: Record<Slug, number>;
       subDomain?: Record<Slug, number>;
       elementalSchool?: Record<Slug, number>;
@@ -59,6 +59,50 @@ declare module "./spell-model.mjs" {
      */
     restricted: boolean;
   }
+
+  type SpellData = {
+    learnedAt: {
+      class?: Record<keyof typeof pf1.config.classCasterType, number>;
+      domain?: Record<Slug, number>;
+      subDomain?: Record<Slug, number>;
+      elementalSchool?: Record<Slug, number>;
+      bloodline?: Record<Slug, number>;
+    };
+    level: number;
+    clOffset?: number;
+    slOffset?: number;
+    school: SpellSchool;
+    subschool: Array<SpellSubschool>;
+    descriptors: Array<SpellDescriptor>;
+    components: {
+      value?: FreeText;
+      verbal?: boolean;
+      somatic?: boolean;
+      thought?: boolean;
+      emotion?: boolean;
+      material?: boolean;
+      focus?: boolean;
+      divineFocus?: number;
+    };
+    materials: {
+      value?: FreeText;
+      focus?: FreeText;
+      gpValue?: number;
+    };
+    spellbook: Slug;
+    preparation: {
+      value: number;
+      max: number;
+    };
+    uses: {
+      autoDeductChargesCost?: Formula;
+    };
+    atWill: boolean;
+    sr: boolean;
+    domain: boolean;
+    slotCost: number;
+    restricted: boolean;
+  };
 
   type ConsumableSpellData = Prettify<
     {

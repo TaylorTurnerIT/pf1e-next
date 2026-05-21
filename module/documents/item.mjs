@@ -2782,7 +2782,7 @@ export class ItemPF extends foundry.documents.Item {
         until: "PF1 vNEXT+1",
       }
     );
-    return CONFIG.Item.dataModels.spell.getMinCLFromData(itemData);
+    return pf1.models.item.SpellModel.getMinCLFromData(itemData);
   }
 
   /**

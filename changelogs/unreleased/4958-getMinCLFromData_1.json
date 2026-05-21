@@ -1,0 +1,5 @@
+{
+  "issue": "",
+  "type": "Bug Fixes",
+  "message": "Consumable creation did not respect caster progression table alterations."
+}
