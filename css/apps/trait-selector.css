@@ -11,9 +11,15 @@
 
     /* Change [-] to [+] */
     /* And fixes for swapping from duotone to free */
-    input[type="checkbox"]:indeterminate::after {
-      color: inherit;
-      content: "\f0fe";
+    input[type="checkbox"]:indeterminate {
+      &::after {
+        color: inherit;
+        content: "\f0fe";
+        font-family: var(--font-awesome);
+      }
+      &::before {
+        color: inherit;
+      }
     }
 
     .trait-list {
