@@ -2316,11 +2316,12 @@ export class ActorPF extends foundry.documents.Actor {
       options.dialog ??= options.forceDialog;
     }
 
-    let showDialog = pf1.utils.internal.getSkipDialog("skipApplyDamageDialogs", options.dialog);
-    // Invert choice if shift is held; calling code should not supply event option if this is not desirable.
-    if (options.event?.shiftKey) showDialog = !showDialog;
+    let skipDialog;
+    // Explicit dialog denial or request overrides shift and default skip handling
+    if (typeof options.dialog === "boolean") skipDialog = options.dialog !== true;
+    skipDialog ??= pf1.utils.internal.getSkipDialog("skipApplyDamageDialogs", options.event?.shiftKey);
 
-    if (!showDialog) {
+    if (skipDialog) {
       const promises = options.targets.map((t) => {
         const tOptions = foundry.utils.deepClone(options);
         // Copy instances so modifying them doesn't alter instances on other targets
@@ -2333,7 +2334,7 @@ export class ActorPF extends foundry.documents.Actor {
     // Open dialog
     options.value = value;
 
-    // TODO: This does not return updated documents
+    // FIXME: This does not return updated documents
     const rv = await pf1.applications.ApplyDamage.wait(options);
     if (!rv) return false;
     return rv.updated;
