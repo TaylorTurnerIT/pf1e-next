@@ -23,7 +23,7 @@ People and credits are listed in no particular order.
 - [Dazzled](https://game-icons.net/1x1/lorc/laser-sparks.html)
 - [Divert](https://game-icons.net/1x1/lorc/divert.html)
 - [Dying](https://game-icons.net/1x1/lorc/pummeled.html)
-- [Embrassed Energy](https://game-icons.net/1x1/lorc/embrassed-energy.html)
+- [Embrassed Energy](https://game-icons.net/1x1/lorc/embrassed-energy.html) (renamed to _embraced energy_)
 - [Exhausted](https://game-icons.net/1x1/lorc/oppression.html)
 - [Flat-Footed](https://game-icons.net/1x1/lorc/footprint.html)
 - [Frozen Orb](https://game-icons.net/1x1/lorc/frozen-orb.html)

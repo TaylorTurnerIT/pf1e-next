@@ -11,5 +11,5 @@ export class BuffBrowser extends CompendiumBrowser {
     filters.common.TagFilter,
   ];
 
-  static icon = "pf-icon pf-embrassed-energy";
+  static icon = "pf-icon pf-embraced-energy";
 }
