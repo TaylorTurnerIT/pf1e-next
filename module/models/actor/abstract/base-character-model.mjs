@@ -118,13 +118,19 @@ export class BaseCharacterModel extends BaseActorModel {
           temp: new fields.NumberField({ ...number, min: 0 }),
           nonlethal: new fields.NumberField({ ...number, min: 0 }),
           offset: new fields.NumberField({ ...number }),
+          max: new fields.NumberField({ integer: true, persisted: false, initial: 0 }),
+          value: new fields.NumberField({ integer: true, required: false, initial: undefined }), // HACK: See Issue#4979
         }),
         wounds: new fields.SchemaField({
           offset: new fields.NumberField({ ...number }),
+          max: new fields.NumberField({ integer: true, persisted: false, initial: 0 }),
+          value: new fields.NumberField({ integer: true, required: false, initial: undefined }), // HACK: See Issue#4979
         }),
         vigor: new fields.SchemaField({
           temp: new fields.NumberField({ ...number, min: 0 }),
           offset: new fields.NumberField({ ...number }),
+          max: new fields.NumberField({ integer: true, persisted: false, initial: 0 }),
+          value: new fields.NumberField({ integer: true, required: false, initial: undefined }), // HACK: See Issue#4979
         }),
         init: new fields.SchemaField(
           {
@@ -649,6 +655,7 @@ export class BaseCharacterModel extends BaseActorModel {
           const max = hp.max ?? this.attributes[key]?.max ?? 0;
           hp.offset = hp.value - max;
         }
+        hp.value = _del; // HACK: Never allow .value to pass through; See Issue#4979
       }
 
       // Convert excess vigor damage to wounds

@@ -47,16 +47,10 @@ export class VehicleModel extends BaseActorModel {
           }),
         }),
         hp: new fields.SchemaField({
-          bonus: new fields.NumberField({
-            initial: 0,
-            nullable: false,
-            integer: true,
-          }),
-          offset: new fields.NumberField({
-            initial: 0,
-            nullable: false,
-            integer: true,
-          }),
+          bonus: new fields.NumberField({ integer: true, nullable: false, initial: 0 }),
+          offset: new fields.NumberField({ integer: true, nullable: false, initial: 0 }),
+          max: new fields.NumberField({ integer: true, nullable: false, initial: 0, persisted: false }),
+          value: new fields.NumberField({ integer: true, required: false, initial: undefined }), // HACK: See Issue#4979
         }),
         init: new fields.SchemaField({
           value: new fields.NumberField({
