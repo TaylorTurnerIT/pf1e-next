@@ -30,13 +30,12 @@ export async function migrate(actor, { commit = true, prune = false, marker = tr
   // Merge resource updates into item updates
   if (resourceUpdates?.length) {
     const _itemUpdates = itemUpdates.find((op) => op.operator === "update");
-    console.log("DEV!ResUpdates!", _itemUpdates, resourceUpdates);
+
     for (const resUpdate of resourceUpdates) {
       const ruData = resUpdate.updates[0];
       const op = _itemUpdates.find((e) => e._id === resUpdate._id);
       if (op) {
         foundry.utils.mergeObject(op, resUpdate);
-        console.log("DEV!MergeResUpdate:", op._id, op, resUpdate);
       } else {
         itemUpdates.push(resUpdate);
       }
@@ -45,11 +44,7 @@ export async function migrate(actor, { commit = true, prune = false, marker = tr
     // await actor.updateEmbeddedDocuments("Item", resourceUpdateData, contextMarker());
   }
 
-  console.log("DEV!actor:", actorUpdate);
-  console.log("DEV!items:", itemUpdates);
-  console.log("DEV!ae:   ", aeUpdates);
-  console.log("DEV!res:  ", resourceUpdates);
-
+  /** @type {Array<foundry.abstract.types.DatabaseUpdateOperation>} */
   const updates = [];
   // Actor itself
   if (actorUpdate) {
@@ -77,8 +72,6 @@ export async function migrate(actor, { commit = true, prune = false, marker = tr
   }
 
   if (itemUpdates.length) updates.push(...itemUpdates);
-
-  console.log(actor.uuid, "\nFINAL!\n", foundry.utils.deepClone(updates));
 
   if (updates.length === 0) return null;
 

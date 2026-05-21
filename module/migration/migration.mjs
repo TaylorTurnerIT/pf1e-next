@@ -245,9 +245,6 @@ export async function migrateActors({ fast, marker, _state, dialog = null, noHoo
     try {
       const updates = await _actors.migrate(actor, { marker, commit: false });
       if (updates?.length) {
-        console.log(foundry.utils.deepClone(updates));
-        if (updates.some((op) => op.documentName === "ActiveEffect") || actor.name.includes("Sattra"))
-          console.log("!!!!!!!!!!!!");
         console.debug(`PF1 | Migration | Actor: ${actor.name} [${actor.uuid}] | Applying updates...`);
         await foundry.documents.modifyBatch(updates);
       }
@@ -310,7 +307,6 @@ export async function migrateItems({ fast = true, _state, dialog = null, noHooks
       const updates = await _items.migrate(worldItem, { item: worldItem, reservedIds, commit: false });
       if (updates?.length) {
         console.debug(`PF1 | Migration | Item: ${worldItem.name} [${worldItem.uuid}] | Applying updates...`);
-        console.log(foundry.utils.deepClone(updates));
         await foundry.documents.modifyBatch(updates);
       }
     } catch (err) {
@@ -645,7 +641,6 @@ export async function migrateCompendium(
 
     // Commit updates
     try {
-      console.log(foundry.utils.deepClone(updates));
       await foundry.documents.modifyBatch(updates);
     } catch (err) {
       console.error(`PF1 | Migration | Pack: ${pack.collection}\nError:\n`, err);
@@ -870,7 +865,6 @@ export async function migrateScene(scene, { fast = true, marker = true, _state, 
       try {
         const updates = await _actors.migrate(actor, { marker, commit: false });
         if (updates?.length) {
-          console.log(foundry.utils.deepClone(updates));
           console.debug(`PF1 | Migration | Actor: ${actor.name} [${actor.uuid}] | Applying updates...`);
           await foundry.documents.modifyBatch(updates);
         }

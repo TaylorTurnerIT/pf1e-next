@@ -52,10 +52,6 @@ export async function migrate(item, { commit = true, prune = false, marker = tru
   }
 
   if (!foundry.utils.isEmpty(itemUpdate)) {
-    if (!foundry.utils.isEmpty(itemUpdate.system?._pending)) {
-      console.log("DEV!_pending:", itemUpdate.system?._pending);
-    }
-
     itemUpdate._id = item.id;
     if (marker) setMigratedVersion(itemUpdate);
 
@@ -192,10 +188,6 @@ async function _migrateData(item, { marker = true, prune = false, mutate = false
     updateData.system = _replace(systemUpdate);
   }
 
-  if (!foundry.utils.isEmpty(updateData.system?._pending)) {
-    console.log("DEV!_pending:", updateData.system?._pending);
-  }
-
   if (mutate) {
     item.updateSource(updateData);
 
@@ -238,7 +230,6 @@ export async function _migrateContainer(container, { actor, pack, reservedIds = 
   }
 
   let embeddedItems = _getOldContainerContents(container);
-  console.log("DEV!", { items: embeddedItems });
   if (embeddedItems === null) return null;
 
   console.debug('PF1 | Migration | Unfolding container "%s" [%s]', container.name, container.uuid);
