@@ -198,6 +198,8 @@ export class NPCModel extends BaseCharacterModel {
 
   /** @inheritDoc  */
   _prepareChanges(changes) {
+    super._prepareChanges(changes);
+
     const attr = this.attributes;
 
     // Add base override
