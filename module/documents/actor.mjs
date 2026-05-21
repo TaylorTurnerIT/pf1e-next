@@ -709,7 +709,7 @@ export class ActorPF extends foundry.documents.Actor {
           if (srcValue === 0 && src.ignoreNull !== true) continue;
 
           // Account for dex denied denying dodge bonuses
-          if (dexDenied && srcValue > 0 && src.modifier === "dodge" && src.change?.isAC) continue;
+          if (dexDenied && srcValue > 0 && src.type === "dodge" && src.change?.isAC) continue;
         }
 
         // Join array values
