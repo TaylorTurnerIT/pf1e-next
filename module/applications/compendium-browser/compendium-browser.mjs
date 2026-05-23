@@ -1089,6 +1089,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
       })
     );
 
+    if (this.window.windowId) return; // Don't do drag fade when detached
     const html = this.element;
     // Without the delay the following blocks the drag start
     setTimeout(() => html.classList.add("active-drag"), 0);
