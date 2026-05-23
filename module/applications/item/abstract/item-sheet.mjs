@@ -1685,9 +1685,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
    * @category Foundry API
    */
   get isEditable() {
-    const editable = super.isEditable;
-    if (editable && !foundry.utils.isEmpty(this.item.system._pending)) return false;
-    return editable;
+    return super.isEditable && foundry.utils.isEmpty(this.item.system._pending);
   }
 
   /**
@@ -2641,7 +2639,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   static async _onCreateChange(event, target) {
     event.preventDefault();
 
-    if (this.isEditable) return;
+    if (!this.isEditable) throw new Error("Not editable");
 
     const [change] = await pf1.models.components.Change.create([{ modifier: "untyped" }], { parent: this.item });
 
