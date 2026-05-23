@@ -146,7 +146,7 @@ export class ActionItemSheetPF extends ItemSheetPF {
           name: "system.masterwork",
           label: game.i18n.localize("PF1.Masterwork"),
           value: system.masterwork,
-          disabled: context.isNaturalAttack === true,
+          disabled: context.canMasterwork === false,
         });
       }
     }

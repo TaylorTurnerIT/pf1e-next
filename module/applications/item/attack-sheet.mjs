@@ -37,6 +37,8 @@ export class AttackSheetPF extends ActionItemSheetPF {
 
     const isWeaponLike = system.subType === "weapon";
 
+    context.canMasterwork = ["attack", "item", "misc"].includes(system.subType);
+
     // Prepare categories for weapons
     if (isWeaponLike) {
       /*

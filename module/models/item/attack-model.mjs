@@ -149,7 +149,7 @@ export class AttackModel extends ActionItemModel {
     this.technology ??= false;
 
     // Natural attacks can't be masterwork
-    if (this.subType === "natural") {
+    if (!["attack", "item", "misc"].includes(this.subType)) {
       this.masterwork = false;
     }
 

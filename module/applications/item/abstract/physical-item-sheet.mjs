@@ -63,6 +63,7 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
     const system = item.system;
 
     context.isPhysical = true;
+    context.canMasterwork = true;
 
     context.isIdentified = item.system.identified !== false;
     if (context.showIdentified) context.showBothDescriptions = true;
