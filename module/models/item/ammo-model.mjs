@@ -27,7 +27,7 @@ export class AmmoModel extends PhysicalItemModel {
     const optional = { required: false, initial: undefined };
 
     const schema = {
-      ...super.defineSchema({ subType: "arrow", action: false }),
+      ...super.defineSchema({ subType: "arrow", action: false, changes: false }),
       abundant: new fields.BooleanField({ ...optional }),
       enh: new fields.NumberField({ integer: true, min: 0, nullable: true, ...optional }),
       masterwork: new fields.BooleanField({ ...optional }),
