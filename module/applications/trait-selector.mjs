@@ -53,6 +53,7 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
   /**
    * @override
    * @hidden
+   * @category Foundry API
    */
   _syncPartState(partId, newElement, priorElement, state) {
     // HACK: Workaround for a bug in core root element handling for refocus
@@ -75,19 +76,14 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
    */
   static SEARCH_INCLUDE_ID = true;
 
-  /**
-   * Collator for sorting
-   *
-   * @internal
-   */
-  _collator = pf1.utils.i18n.sortCollator;
-
-  trait;
+  /** @type {TraitData} */
+  _trait;
 
   constructor(options) {
     super(options);
 
     this._initialize();
+    this._createSearchIndex();
   }
 
   /**
@@ -114,18 +110,20 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
     // Get current values
     const keys = foundry.utils.getProperty(this.document.toObject(), this.path) ?? [];
 
-    this.trait = {
+    this._trait = {
       standard: new Set(),
       custom: new Set(),
     };
 
     if (Array.isArray(keys)) {
       for (const key of keys) {
-        if (this.options.choices[key]) this.trait.standard.add(key);
-        else this.trait.custom.add(key);
+        if (this.options.choices[key]) this._trait.standard.add(key);
+        else this._trait.custom.add(key);
       }
     }
+  }
 
+  _createSearchIndex() {
     const searchIndex = new Map();
 
     for (const [id, label] of Object.entries(this.options.choices)) {
@@ -140,8 +138,6 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
     this.#searchIndex = searchIndex;
   }
 
-  /* -------------------------------------------- */
-
   /**
    * @override
    * @hidden
@@ -155,7 +151,12 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
 
     switch (partId) {
       case "form": {
-        const { standard, custom } = this.trait;
+        // Re-init if with new data
+        if (options.renderContext === `update${this.document.documentName}`) {
+          this._initialize();
+        }
+
+        const { standard, custom } = this._trait;
 
         // Populate choices
         const choices = foundry.utils.deepClone(this.options.choices);
@@ -181,8 +182,6 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
     return context;
   }
 
-  /* -------------------------------------------- */
-
   /**
    * @override
    * @hidden
@@ -192,8 +191,6 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
     return `${this.options.title}: ${this.document.name}`;
   }
 
-  /* -------------------------------------------- */
-
   /**
    * Data path to the trait
    *
@@ -202,8 +199,6 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
   get path() {
     return this.options.name;
   }
-
-  /* -------------------------------------------- */
 
   /**
    * Split a given value based on the configured separator
@@ -218,7 +213,18 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
       .filter((c) => !!c);
   }
 
-  /* -------------------------------------------- */
+  /**
+   * @override
+   * @hidden
+   * @category Foundry API
+   */
+  _canRender(options) {
+    if (options.renderContext === `update${this.document.documentName}`) {
+      return foundry.utils.hasProperty(options.renderData, this.path);
+    }
+
+    return true;
+  }
 
   /**
    * Attach event listeners to the rendered application form.
@@ -314,8 +320,6 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
     this.#resolvers.resolve();
   }
 
-  /* -------------------------------------------- */
-
   /**
    * The event handler for custom field input.
    *
@@ -346,8 +350,6 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
     }
   }
 
-  /* -------------------------------------------- */
-
   /**
    * The event handler for active keystrokes on the input field.
    *
@@ -364,7 +366,7 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
       case "Enter":
         event.preventDefault();
         if (target.value?.length) {
-          this.trait.custom.add(...this.splitCustom(target.value));
+          this._trait.custom.add(...this.splitCustom(target.value));
           target.value = "";
         }
         this.render();
@@ -378,7 +380,7 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
 
         if (last.classList.contains("pre-delete")) {
           const tag = last.dataset.customTag;
-          this.trait.custom = new Set(this.trait.custom.filter((t) => t !== tag));
+          this._trait.custom = new Set(this._trait.custom.filter((t) => t !== tag));
           last.remove();
           this.render();
         } else {
@@ -392,8 +394,6 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
     }
   }
 
-  /* -------------------------------------------- */
-
   /**
    * Delete Custom Entry
    *
@@ -405,11 +405,9 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
   static _onDeleteCustom(event, target) {
     const tag = target.dataset.customTag;
 
-    this.trait.custom.delete(tag);
+    this._trait.custom.delete(tag);
     this.render();
   }
-
-  /* -------------------------------------------- */
 
   /**
    * Run a search on the provided list of options.
@@ -484,8 +482,6 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
     }
   }
 
-  /* -------------------------------------------- */
-
   /**
    * @override
    * @hidden
@@ -514,9 +510,9 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
       .filter((c) => c.selected)
       .map((c) => c.value);
 
-    this.trait.standard = new Set(choices);
+    this._trait.standard = new Set(choices);
 
-    const newData = this.trait.standard.union(this.trait.custom);
+    const newData = this._trait.standard.union(this._trait.custom);
 
     // Check if this would actually change anything
     // Arrays are not diffed, so this can not be left to Foundry

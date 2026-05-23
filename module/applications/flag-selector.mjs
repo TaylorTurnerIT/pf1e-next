@@ -25,7 +25,7 @@ export class FlagSelector extends TraitSelector {
     const valueObject = foundry.utils.getProperty(options.document.toObject(), this.path) ?? {};
 
     for (const [k, v] of Object.entries(valueObject)) {
-      if (v) this.trait.standard.add(k);
+      if (v) this._trait.standard.add(k);
     }
   }
 
@@ -60,7 +60,7 @@ export class FlagSelector extends TraitSelector {
     const options = Object.keys(this.options.choices);
     const newValue = {};
     for (const o of options) {
-      newValue[o] = this.trait.standard.has(o);
+      newValue[o] = this._trait.standard.has(o);
     }
 
     const updateData = {
