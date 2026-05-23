@@ -1,0 +1,26 @@
+<section class="sidebar">
+  <header>
+    <h3 class="item-type">{{itemType}}</h3>
+
+    <h4 class="item-subtype">
+      {{labels.subType}}
+    </h4>
+
+    <h4 class="slot">{{labels.slot}}</h4>
+  </header>
+
+  {{> "systems/pf1/templates/items/parts/item-sidebar-inputs.hbs"}}
+
+  <label>
+    <span>{{localize "PF1.Cybertech.Implantation"}}</span>
+    <input type="number" name="system.implant" value="{{system.implant}}" placeholder="0" min="0" step="1">
+  </label>
+  <label>
+    <span>{{localize "PF1.Cybertech.Install"}}</span>
+    <input type="number" name="system.install" value="{{system.install}}" placeholder="0" min="0" step="1">
+  </label>
+
+  {{> "systems/pf1/templates/items/parts/item-sidebar-aura.hbs"}}
+
+  {{> "systems/pf1/templates/items/parts/item-sidebar-tags.hbs"}}
+</section>

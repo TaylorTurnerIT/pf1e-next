@@ -1,0 +1,51 @@
+<section class="sidebar">
+  <header>
+    <h3 class="item-type">{{itemType}}</h3>
+  </header>
+
+  {{> "systems/pf1/templates/items/parts/item-sidebar-inputs.hbs"}}
+
+  {{> "systems/pf1/templates/items/parts/item-sidebar-aura.hbs"}}
+
+  <div class="weight-reduction">
+    <h5>{{localize "PF1.Weight.Reduction.Label"}}</h5>
+    <label class="percentage">
+      <span>{{localize "PF1.Weight.Reduction.Percentage"}}</span>
+      <input type="text" class="select-on-click relative" value="{{system.weight.reduction.percent}}" name="system.weight.reduction.percent" placeholder="0">%
+    </label>
+
+    <label class="flat">
+      <span>{{localize "PF1.Weight.Reduction.Flat"}}</span>
+      <input data-action="protectedInput" type="text" class="select-on-click relative"
+        value="{{system.weight.converted.reduction}}"
+        data-input-value="{{system.weight.converted.reduction}}"
+        name="system.weight.reduction.value" placeholder="0" readonly>
+        {{units.weight}}
+    </label>
+  </div>
+
+  <div class="contents">
+    <h5>{{localize "PF1.Containers.Contents.Label"}}</h5>
+
+    <label class="weight">
+      <span>{{localize "PF1.Weight.Label"}}</span>
+      <span class="value">{{numberFormatAlt weight.contents decimals=2}}</span>
+      <span class="unit">{{weight.units}}</span>
+    </label>
+
+    <label class="total-value">
+      <span>{{localize "PF1.Value"}}</span>
+      <span class="value">{{labels.totalValue}}</span>
+    </label>
+
+    <label class="sell-value">
+      <span>{{localize "PF1.SellValue"}}</span>
+      <span class="value">{{labels.sellValue}}</span>
+    </label>
+
+    <label class="sell-value">
+      <span>{{localize "PF1.Currency.Label"}}</span>
+      <span class="value">{{labels.currency}}</span>
+    </label>
+  </div>
+</section>

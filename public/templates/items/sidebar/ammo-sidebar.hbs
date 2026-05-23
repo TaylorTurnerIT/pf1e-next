@@ -1,0 +1,21 @@
+<section class="sidebar">
+  <header>
+    <h3 class="item-type">{{itemType}}</h3>
+
+    <h4 class="item-subtype">{{labels.subType}}</h4>
+  </header>
+
+  {{#if (and showIdentified (gt system.enh 0))}}
+  <label class="enhancement">
+    <span>{{localize "PF1.Enhancement.Label"}}</span>
+    <span class="value">{{numberFormat system.enh sign=true}}</span>
+  </label>
+  {{/if}}
+
+
+  {{> "systems/pf1/templates/items/parts/item-sidebar-inputs.hbs" isActivatable=false}}
+
+  {{> "systems/pf1/templates/items/parts/item-sidebar-aura.hbs"}}
+
+  {{> "systems/pf1/templates/items/parts/item-sidebar-tags.hbs"}}
+</section>

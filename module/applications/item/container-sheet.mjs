@@ -9,6 +9,7 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
   static PRELOAD_TEMPLATES = [
     ...super.PRELOAD_TEMPLATES,
     "systems/pf1/templates/items/container.hbs",
+    "systems/pf1/templates/items/sidebar/container-sidebar.hbs",
     "systems/pf1/templates/actors/parts/actor-item-summary.hbs",
   ];
 
@@ -73,9 +74,9 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
    */
   _configureRenderParts(options) {
     const parts = super._configureRenderParts(options);
-    parts.form.scrollable ??= [];
-    parts.form.scrollable.push(".tab.contents .item-groups-list");
-    parts.form.templates.push("systems/pf1/templates/actors/parts/actor-item-summary.hbs");
+    parts.main.scrollable ??= [];
+    parts.main.scrollable.push(".tab.contents .item-groups-list");
+    parts.main.templates.push("systems/pf1/templates/actors/parts/actor-item-summary.hbs");
     return parts;
   }
 
@@ -140,6 +141,20 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
       units: pf1.settings.weight.metric ? pf1.config.weightUnitsShort.kg : pf1.config.weightUnitsShort.lbs,
     };
 
+    // Currency
+    context.currency = pf1.utils.currency.types();
+    for (const [cid, cdata] of Object.entries(context.currency)) {
+      cdata.value = system.currency[cid];
+      context.hasCurrency ||= cdata.value > 0;
+    }
+
+    return context;
+  }
+
+  _prepareSidebarContext(context, options) {
+    const item = this.item,
+      system = item.system;
+
     // Get contents value
     const coinage = pf1.utils.currency.merge(system.currency);
 
@@ -162,15 +177,6 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
     context.labels.currency = pf1.utils.currency.format({ [baseUnit]: coinage });
 
     context.labels.itemValue = `PF1.Currency.Inline.${pf1.config.currency.standard}`;
-
-    // Currency
-    context.currency = pf1.utils.currency.types();
-    for (const [cid, cdata] of Object.entries(context.currency)) {
-      cdata.value = system.currency[cid];
-      context.hasCurrency ||= cdata.value > 0;
-    }
-
-    return context;
   }
 
   /** @inheritDoc */

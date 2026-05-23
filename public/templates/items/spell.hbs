@@ -22,89 +22,8 @@
     </div>
   </header>
 
-    {{!-- Sidebar --}}
-  <section class="sidebar">
-    <header>
-      <h3 class="item-type">{{itemType}}</h3>
-
-      <h4 class="level">{{labels.level}}</h4>
-
-      <h4 class="school">
-        <span>{{labels.school}}</span>
-        {{#if system.subschool.total.size}}
-        <span class="subschools">
-          ({{#each system.subschool.names}}{{this}}{{#if (not @last)}}, {{/if}}{{/each}})
-        </span>
-        {{/if}}
-      </h4>
-    </header>
-
-    {{#if system.descriptors.total.size}}
-    <ul class="property-list descriptors tags">
-      <h5>{{localize "PF1.DescriptorPlural"}}</h5>
-      {{#each system.descriptors.names}}
-        <li class="property generic-tag descriptor-{{@key}}">{{this}}</li>
-      {{/each}}
-    </ul>
-    {{/if}}
-
-    <ul class="property-list components tags">
-      <h5>{{localize "PF1.SpellComponents.Short"}}</h5>
-      {{#if components.verbal}}
-        <li class="property generic-tag">{{localize "PF1.SpellComponents.Type.verbal.Label"}}</li>
-      {{/if}}
-      {{#if components.somatic}}
-        <li class="property generic-tag">{{localize "PF1.SpellComponents.Type.somatic.Label"}}</li>
-      {{/if}}
-      {{#if components.thought}}
-        <li class="property generic-tag">{{localize "PF1.SpellComponents.Type.thought.Label"}}</li>
-      {{/if}}
-      {{#if components.emotion}}
-        <li class="property generic-tag">{{localize "PF1.SpellComponents.Type.emotion.Label"}}</li>
-      {{/if}}
-      {{#if components.material}}
-        <li class="property generic-tag">{{localize "PF1.SpellComponents.Type.material.Label"}}</li>
-      {{/if}}
-      {{#if components.focus}}
-        <li class="property generic-tag">{{localize "PF1.SpellComponents.Type.focus.Label"}}</li>
-      {{/if}}
-      {{!-- Misc Components --}}
-      {{#if components.value}}
-        <li class="property generic-tag misc-component">{{system.components.value}}</li>
-      {{/if}}
-    </ul>
-
-    {{#if system.components.focus}}
-    <div class="descriptor focus wrap-value">
-      <label>{{localize "PF1.SpellComponents.Type.focus.Label"}}</label>
-      <span class="value">{{system.materials.focus}}</span>
-    </div>
-    {{/if}}
-
-    {{#if components.divineFocus}}
-      <div class="descriptor divine-focus wrap-value">
-        <label>{{localize "PF1.SpellComponents.Type.divineFocus.Label"}}</label>
-        <span class="value">{{labels.divineFocus}}</span>
-      </div>
-    {{/if}}
-
-    {{!-- Material Components --}}
-    {{#if components.material}}
-    <div class="descriptor material wrap-value">
-      <label>{{localize "PF1.SpellComponents.Type.material.Label"}}</label>
-      <span class="value">
-      {{system.materials.value}}
-      {{#if system.materials.gpValue}}
-      <span class="value">({{localize "PF1.Currency.Inline.gp" value=system.materials.gpValue}})</span>
-      {{/if}}
-      </span>
-    </div>
-    {{/if}}
-
-    {{> "systems/pf1/templates/items/parts/item-sidebar-inputs.hbs"}}
-
-    {{> "systems/pf1/templates/items/parts/item-sidebar-tags.hbs"}}
-  </section>
+  {{!-- Sidebar --}}
+  <template data-application-part="sidebar"></template>
 
   {{!-- Item Sheet Navigation --}}
   <nav class="sheet-navigation tabs" data-group="primary">
@@ -404,12 +323,10 @@
       {{~> "systems/pf1/templates/items/parts/item-tags.hbs"}}
     </div>
 
-    <div class="tab links {{tabs.primary.links.cssClass}}" data-group="primary" data-tab="links">
-      {{> "systems/pf1/templates/items/parts/item-links.hbs"}}
-    </div>
+    {{!-- Links Tab --}}
+    <template data-application-part="links"></template>
 
-    <div class="tab advanced {{tabs.primary.advanced.cssClass}}" data-group="primary" data-tab="advanced">
-      {{> "systems/pf1/templates/items/parts/item-advanced.hbs"}}
-    </div>
+    {{!-- Advanced Tab --}}
+    <template data-application-part="advanced"></template>
   </section>
 </section>

@@ -1,196 +1,198 @@
-{{!-- Flags --}}
-<div class="item-groups-list changeflags-list">
-  <ol class="item-list">
-    <li class="item-list-header">
-      <h3>{{localize "PF1.EnabledCheckFlags"}}</h3>
+<section class="tab changes {{tabs.primary.changes.cssClass}}" data-group="primary" data-tab="changes">
+  {{!-- Flags --}}
+  <div class="item-groups-list changeflags-list">
+    <ol class="item-list">
+      <li class="item-list-header">
+        <h3>{{localize "PF1.EnabledCheckFlags"}}</h3>
 
-      <div class="controls">
-        <a class="control trait-selector" data-action="editTraits" data-title="PF1.CheckFlags"
-          data-options="changeFlags" data-for="system.changeFlags" data-tooltip="PF1.Edit.Verb">
-          <i class="fa-solid fa-edit fa-fw" inert></i>
-        </a>
-      </div>
-    </li>
+        <div class="controls">
+          <a class="control trait-selector" data-action="editTraits" data-title="PF1.CheckFlags"
+            data-options="changeFlags" data-for="system.changeFlags" data-tooltip="PF1.Edit.Verb">
+            <i class="fa-solid fa-edit fa-fw" inert></i>
+          </a>
+        </div>
+      </li>
 
-    {{#each changeFlags}}
-      <li class="item change-flag flexrow">
-        <div class="item-name flag-name flexrow change-flag-{{id}}">
-          <h4>{{label}}</h4>
+      {{#each changeFlags}}
+        <li class="item change-flag flexrow">
+          <div class="item-name flag-name flexrow change-flag-{{id}}">
+            <h4>{{label}}</h4>
+          </div>
+        </li>
+      {{else}}
+        <p class="info placeholder">{{localize "PF1.ChangeFlags.Empty"}}</p>
+      {{/each}}
+    </ol>
+  </div>
+
+  {{!-- Changes --}}
+  <ol class="item-groups-list changes-list">
+    <ol class="item-list changes">
+      <li class="item-list-header change-header">
+        <h3>{{localize "PF1.Changes.many"}}</h3>
+        <div class="controls">
+          <a class="control change-control add-change" data-action="createChange" data-tooltip="PF1.Add">
+            <i class="fa-solid fa-plus" inert></i>
+          </a>
+        </div>
+      </li>
+
+    {{#each changes}}
+      <li class="change flexrow draggable {{cssClass}}" data-change-id="{{id}}" data-action="editChangeRC">
+        <span class="operator"
+          {{#if isAdd}}
+          data-tooltip="PF1.Application.ChangeEditor.Operator.add.Hint">
+          <i class="fa-solid fa-plus-minus fa-fw" inert></i>
+          {{else if isSet}}
+          data-tooltip="PF1.Application.ChangeEditor.Operator.set.Hint">
+          <i class="fa-solid fa-equals fa-fw" inert></i>
+          {{else}}
+          data-tooltip="PF1.Application.ChangeEditor.Operator.InvalidHint">
+          {{operator}}
+          {{/if}}
+        </span>
+
+        <div class="details">
+          <div class="target">
+            <label>
+              {{#if isAdd}}
+              {{localize "PF1.Application.ChangeEditor.Operator.add.Verb"}}
+              {{else if isSet}}
+              {{localize "PF1.Application.ChangeEditor.Operator.set.Verb"}}
+              {{/if}}
+            </label>
+            <span class="value{{#unless isValid}} invalid{{/unless}}">
+              {{#if isValid}}
+              {{label}}
+              {{else}}
+              <i class="fa-solid fa-triangle-exclamation" inert></i>
+                {{#if isCustom}}
+                {{localize "PF1.Missing"}}
+                {{else}}
+                {{localize "PF1.Application.ChangeEditor.Invalid"}}
+                {{/if}}
+                {{#if target}} ({{target}}){{/if}}
+              {{/if}}
+            </span>
+          </div>
+
+          <div class="type">
+            <label>{{localize "PF1.Application.ChangeEditor.AsType"}}</label>
+            <span class="type value{{#unless isValidType}} invalid{{/unless}}">
+              {{#if isValidType}}
+              {{typeLabel}}
+              {{else}}
+              <i class="fa-solid fa-triangle-exclamation" inert></i>
+              {{localize "PF1.Application.ChangeEditor.Invalid"}}{{#if modifier}} ({{modifier}}){{/if}}
+              {{/if}}
+            </span>
+          </div>
+
+          {{#if @root.changePriority}}
+          <div class="priority" data-tooltip aria-label="{{localize "PF1.Priority"}}: {{numberFormat priority sign=true}}">
+            <label>{{localize "PF1.Priority"}}</label>
+            <span>
+              {{#if (gt priority 0)}}
+              {{localize "PF1.ChangePriority.Early"}}
+              {{else if (lt priority 0)}}
+              {{localize "PF1.ChangePriority.Late"}}
+              {{else}}
+              {{localize "PF1.ChangePriority.Normal"}}
+              {{/if}}
+            </span>
+          </div>
+          {{/if}}
+        </div>
+
+        <div class="value">
+          <input class="formula {{cssClass}}"
+            type="text" value="{{formula}}" placeholder="0" readonly>
+        </div>
+
+        <div class="controls">
+          <a class="menu" data-change-id="{{id}}">
+            <i class="fa-solid fa-ellipsis-vertical fa-fw" inert></i>
+          </a>
         </div>
       </li>
     {{else}}
-      <p class="info placeholder">{{localize "PF1.ChangeFlags.Empty"}}</p>
+      <p class="info placeholder">{{localize "PF1.Changes.Empty"}}</p>
     {{/each}}
+    </ol>
   </ol>
-</div>
 
-{{!-- Changes --}}
-<ol class="item-groups-list changes-list">
-  <ol class="item-list changes">
-    <li class="item-list-header change-header">
-      <h3>{{localize "PF1.Changes.many"}}</h3>
-      <div class="controls">
-        <a class="control change-control add-change" data-action="createChange" data-tooltip="PF1.Add">
-          <i class="fa-solid fa-plus" inert></i>
-        </a>
-      </div>
-    </li>
+  {{! Context Notes }}
+  <ol class="item-groups-list contextnotes-list">
+    <ol class="item-list context-notes">
+      <li class="item-list-header change-header flexrow">
+        <h3>{{localize "PF1.ContextNotes.many"}}</h3>
 
-  {{#each changes}}
-    <li class="change flexrow draggable {{cssClass}}" data-change-id="{{id}}" data-action="editChangeRC">
-      <span class="operator"
-        {{#if isAdd}}
-        data-tooltip="PF1.Application.ChangeEditor.Operator.add.Hint">
-        <i class="fa-solid fa-plus-minus fa-fw" inert></i>
-        {{else if isSet}}
-        data-tooltip="PF1.Application.ChangeEditor.Operator.set.Hint">
-        <i class="fa-solid fa-equals fa-fw" inert></i>
-        {{else}}
-        data-tooltip="PF1.Application.ChangeEditor.Operator.InvalidHint">
-        {{operator}}
-        {{/if}}
-      </span>
-
-      <div class="details">
-        <div class="target">
-          <label>
-            {{#if isAdd}}
-            {{localize "PF1.Application.ChangeEditor.Operator.add.Verb"}}
-            {{else if isSet}}
-            {{localize "PF1.Application.ChangeEditor.Operator.set.Verb"}}
-            {{/if}}
-          </label>
-          <span class="value{{#unless isValid}} invalid{{/unless}}">
-            {{#if isValid}}
-            {{label}}
-            {{else}}
-            <i class="fa-solid fa-triangle-exclamation" inert></i>
-              {{#if isCustom}}
-              {{localize "PF1.Missing"}}
-              {{else}}
-              {{localize "PF1.Application.ChangeEditor.Invalid"}}
-              {{/if}}
-              {{#if target}} ({{target}}){{/if}}
-            {{/if}}
-          </span>
-        </div>
-
-        <div class="type">
-          <label>{{localize "PF1.Application.ChangeEditor.AsType"}}</label>
-          <span class="type value{{#unless isValidType}} invalid{{/unless}}">
-            {{#if isValidType}}
-            {{typeLabel}}
-            {{else}}
-            <i class="fa-solid fa-triangle-exclamation" inert></i>
-            {{localize "PF1.Application.ChangeEditor.Invalid"}}{{#if modifier}} ({{modifier}}){{/if}}
-            {{/if}}
-          </span>
-        </div>
-
-        {{#if @root.changePriority}}
-        <div class="priority" data-tooltip aria-label="{{localize "PF1.Priority"}}: {{numberFormat priority sign=true}}">
-          <label>{{localize "PF1.Priority"}}</label>
-          <span>
-            {{#if (gt priority 0)}}
-            {{localize "PF1.ChangePriority.Early"}}
-            {{else if (lt priority 0)}}
-            {{localize "PF1.ChangePriority.Late"}}
-            {{else}}
-            {{localize "PF1.ChangePriority.Normal"}}
-            {{/if}}
-          </span>
-        </div>
-        {{/if}}
-      </div>
-
-      <div class="value">
-        <input class="formula {{cssClass}}"
-          type="text" value="{{formula}}" placeholder="0" readonly>
-      </div>
-
-      <div class="controls">
-        <a class="menu" data-change-id="{{id}}">
-          <i class="fa-solid fa-ellipsis-vertical fa-fw" inert></i>
-        </a>
-      </div>
-    </li>
-  {{else}}
-    <p class="info placeholder">{{localize "PF1.Changes.Empty"}}</p>
-  {{/each}}
-  </ol>
-</ol>
-
-{{! Context Notes }}
-<ol class="item-groups-list contextnotes-list">
-  <ol class="item-list context-notes">
-    <li class="item-list-header change-header flexrow">
-      <h3>{{localize "PF1.ContextNotes.many"}}</h3>
-
-      {{#if @root.owner}}
-      <div class="controls basic">
-        <a class="control add-note" data-action="createContextNote" data-tooltip="PF1.Add">
-          <i class="fa-solid fa-plus" inert></i>
-        </a>
-      </div>
-      {{/if}}
-    </li>
-
-    {{#each contextNotes}}
-    <li class="item context-note flexrow {{#if isActive}}active{{else}}invalid{{/if}}" data-key="{{@key}}">
-      <div class="context-note-details">
-        <div class="context-note-target">
-          <label>{{localize "PF1.Target.one"}}</label>
-          <span class="target-label">{{#if target}}{{label}}{{else}}{{localize "PF1.NotSpecified"}}{{/if}}</span>
-        </div>
-
-        <blockquote class="{{#if (not text.length)}}placeholder{{/if}}">
-          {{#if text.length}}
-            {{{text}}}
-          {{else}}
-            {{localize "PF1.NoDescription"}}
-          {{/if}}
-        </blockquote>
-      </div>
-
-      <div class="controls basic">
         {{#if @root.owner}}
-        <a class="control edit-note" data-action="editContextNote" data-context-note-id="{{@key}}"><i class="fa-solid fa-edit fa-fw" inert></i></a>
-        <a class="control delete-note" data-action="deleteContextNote" data-context-note-id="{{@key}}"><i class="fa-solid fa-trash fa-fw" inert></i></a>
+        <div class="controls basic">
+          <a class="control add-note" data-action="createContextNote" data-tooltip="PF1.Add">
+            <i class="fa-solid fa-plus" inert></i>
+          </a>
+        </div>
         {{/if}}
-      </div>
-    </li>
-    {{else}}
-      <p class="info placeholder">{{localize "PF1.ContextNotes.Empty"}}</p>
-    {{/each}}
+      </li>
+
+      {{#each contextNotes}}
+      <li class="item context-note flexrow {{#if isActive}}active{{else}}invalid{{/if}}" data-key="{{@key}}">
+        <div class="context-note-details">
+          <div class="context-note-target">
+            <label>{{localize "PF1.Target.one"}}</label>
+            <span class="target-label">{{#if target}}{{label}}{{else}}{{localize "PF1.NotSpecified"}}{{/if}}</span>
+          </div>
+
+          <blockquote class="{{#if (not text.length)}}placeholder{{/if}}">
+            {{#if text.length}}
+              {{{text}}}
+            {{else}}
+              {{localize "PF1.NoDescription"}}
+            {{/if}}
+          </blockquote>
+        </div>
+
+        <div class="controls basic">
+          {{#if @root.owner}}
+          <a class="control edit-note" data-action="editContextNote" data-context-note-id="{{@key}}"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+          <a class="control delete-note" data-action="deleteContextNote" data-context-note-id="{{@key}}"><i class="fa-solid fa-trash fa-fw" inert></i></a>
+          {{/if}}
+        </div>
+      </li>
+      {{else}}
+        <p class="info placeholder">{{localize "PF1.ContextNotes.Empty"}}</p>
+      {{/each}}
+    </ol>
   </ol>
-</ol>
 
-<div class="item-groups-list granted-traits">
-  <div class="item-list-header">
-    <h3>{{localize "PF1.GrantedTraits"}}</h3>
-  </div>
-
-  <div class="traits flexcol">
-    <div class="form-group alignment-change">
-      <label>{{localize "PF1.Alignment"}}</label>
-      <div class="form-fields">
-        <ul class="trait-list tag-list"><li class="tag">{{@root.alignmentChange}}</li></ul>
-        <a class="alignment-change-editor" data-action="editAlignmentChange" data-title="PF1.Alignment">
-          <i class="fa-solid fa-edit fa-fw" inert></i>
-        </a>
-      </div>
+  <div class="item-groups-list granted-traits">
+    <div class="item-list-header">
+      <h3>{{localize "PF1.GrantedTraits"}}</h3>
     </div>
 
-    {{!-- Class Skills --}}
-    {{~> "systems/pf1/templates/items/parts/item-class-skills.hbs"}}
+    <div class="traits flexcol">
+      <div class="form-group alignment-change">
+        <label>{{localize "PF1.Alignment"}}</label>
+        <div class="form-fields">
+          <ul class="trait-list tag-list"><li class="tag">{{@root.alignmentChange}}</li></ul>
+          <a class="alignment-change-editor" data-action="editAlignmentChange" data-title="PF1.Alignment">
+            <i class="fa-solid fa-edit fa-fw" inert></i>
+          </a>
+        </div>
+      </div>
 
-    {{!-- Protections and Weaknesses --}}
-    {{~> "systems/pf1/templates/items/parts/item-resistances.hbs"}}
+      {{!-- Class Skills --}}
+      {{~> "systems/pf1/templates/items/parts/item-class-skills.hbs"}}
 
-    {{!-- Proficiencies --}}
-    {{~> "systems/pf1/templates/items/parts/item-proficiencies.hbs"}}
+      {{!-- Protections and Weaknesses --}}
+      {{~> "systems/pf1/templates/items/parts/item-resistances.hbs"}}
 
-    {{!-- Creature Type --}}
-    {{~> "systems/pf1/templates/items/parts/item-creature-type.hbs"}}
+      {{!-- Proficiencies --}}
+      {{~> "systems/pf1/templates/items/parts/item-proficiencies.hbs"}}
+
+      {{!-- Creature Type --}}
+      {{~> "systems/pf1/templates/items/parts/item-creature-type.hbs"}}
+    </div>
   </div>
-</div>
+</section>

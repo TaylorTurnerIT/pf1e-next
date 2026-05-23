@@ -30,22 +30,8 @@
     </div>
   </header>
 
-    {{!-- Sidebar --}}
-  <section class="sidebar">
-    <header>
-      <h3 class="item-type">{{itemType}}</h3>
-
-      <h4 class="item-subtype">{{labels.subType}}</h4>
-    </header>
-
-    {{> "systems/pf1/templates/items/parts/item-sidebar-inputs.hbs"}}
-
-    {{> "systems/pf1/templates/items/parts/item-sidebar-creatureTypes.hbs"}}
-
-    {{> "systems/pf1/templates/items/parts/item-sidebar-conditions.hbs"}}
-
-    {{> "systems/pf1/templates/items/parts/item-sidebar-tags.hbs"}}
-  </section>
+  {{!-- Sidebar --}}
+  <template data-application-part="sidebar"></template>
 
   {{!-- Item Sheet Navigation --}}
   <nav class="sheet-navigation tabs" data-group="primary">
@@ -116,16 +102,12 @@
     </div>
 
     {{!-- Changes Tab --}}
-    <div class="tab changes {{tabs.primary.changes.cssClass}}" data-group="primary" data-tab="changes">
-      {{~> "systems/pf1/templates/items/parts/item-changes.hbs"}}
-    </div>
+    <template data-application-part="changes"></template>
 
-    <div class="tab links {{tabs.primary.links.cssClass}}" data-group="primary" data-tab="links">
-      {{> "systems/pf1/templates/items/parts/item-links.hbs"}}
-    </div>
+    {{!-- Links Tab --}}
+    <template data-application-part="links"></template>
 
-    <div class="tab advanced {{tabs.primary.advanced.cssClass}}" data-group="primary" data-tab="advanced">
-      {{> "systems/pf1/templates/items/parts/item-advanced.hbs"}}
-    </div>
+    {{!-- Advanced Tab --}}
+    <template data-application-part="advanced"></template>
   </section>
 </section>

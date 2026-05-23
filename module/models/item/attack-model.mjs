@@ -148,6 +148,11 @@ export class AttackModel extends ActionItemModel {
     this.enh ??= null;
     this.technology ??= false;
 
+    // Natural attacks can't be masterwork
+    if (this.subType === "natural") {
+      this.masterwork = false;
+    }
+
     this.properties ??= new Set();
 
     // Init weapon-like type if missing

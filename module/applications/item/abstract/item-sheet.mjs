@@ -17,7 +17,6 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
    * @hidden
    */
   static DEFAULT_OPTIONS = {
-    tag: "form",
     id: "item-sheet-pf1-{id}",
     classes: ["pf1", "sheet", "item", "standard-form"],
     position: {
@@ -121,7 +120,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
    * @hidden
    */
   static PARTS = {
-    form: {
+    main: {
       root: true,
       scrollable: [
         ".tab.description .description-text",
@@ -135,28 +134,17 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
         "systems/pf1/templates/internal/content-source-view.hbs",
         "systems/pf1/templates/internal/header-notifications.hbs",
         "systems/pf1/templates/items/parts/item-actions.hbs",
-        "systems/pf1/templates/items/parts/item-advanced.hbs",
         "systems/pf1/templates/items/parts/item-alignments.hbs",
         "systems/pf1/templates/items/parts/item-ammo.hbs",
         "systems/pf1/templates/items/parts/item-aura.hbs",
         "systems/pf1/templates/items/parts/item-base-types.hbs",
-        "systems/pf1/templates/items/parts/item-changes.hbs",
         "systems/pf1/templates/items/parts/item-class-link.hbs",
         "systems/pf1/templates/items/parts/item-contents.hbs",
         "systems/pf1/templates/items/parts/item-description.hbs",
         "systems/pf1/templates/items/parts/item-instructions.hbs",
-        "systems/pf1/templates/items/parts/item-sidebar-inputs.hbs",
-        "systems/pf1/templates/items/parts/item-sidebar-creatureTypes.hbs",
-        "systems/pf1/templates/items/parts/item-sidebar-tags.hbs",
-        "systems/pf1/templates/items/parts/item-sidebar-conditions.hbs",
-        "systems/pf1/templates/items/parts/item-sidebar-aura.hbs",
-        "systems/pf1/templates/items/parts/item-links.hbs",
         "systems/pf1/templates/items/parts/item-materials.hbs",
         "systems/pf1/templates/items/parts/item-name.hbs",
         "systems/pf1/templates/items/parts/item-notes.hbs",
-        "systems/pf1/templates/items/parts/item-proficiencies.hbs",
-        "systems/pf1/templates/items/parts/item-class-skills.hbs",
-        "systems/pf1/templates/items/parts/item-creature-type.hbs",
         "systems/pf1/templates/items/parts/item-conditions.hbs",
         "systems/pf1/templates/items/parts/item-size.hbs",
         "systems/pf1/templates/items/parts/item-tag.hbs",
@@ -165,11 +153,35 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
         "systems/pf1/templates/items/parts/spell-descriptors.hbs",
         "systems/pf1/templates/items/parts/spell-subschool.hbs",
         "systems/pf1/templates/items/parts/item-action-summary.hbs",
-        "systems/pf1/templates/items/parts/item-resistances.hbs",
         "systems/pf1/templates/items/parts/item-summary.hbs",
+      ],
+    },
+    sidebar: {
+      templates: [
+        "systems/pf1/templates/items/parts/item-sidebar-inputs.hbs",
+        "systems/pf1/templates/items/parts/item-sidebar-creatureTypes.hbs",
+        "systems/pf1/templates/items/parts/item-sidebar-tags.hbs",
+        "systems/pf1/templates/items/parts/item-sidebar-conditions.hbs",
+        "systems/pf1/templates/items/parts/item-sidebar-aura.hbs",
         "systems/pf1/templates/tooltips/item-weight-tooltip.hbs",
         "systems/pf1/templates/tooltips/item-price-tooltip.hbs",
       ],
+    },
+    changes: {
+      template: "systems/pf1/templates/items/parts/item-changes.hbs",
+      templates: [
+        "systems/pf1/templates/items/parts/item-change-tooltip.hbs",
+        "systems/pf1/templates/items/parts/item-resistances.hbs",
+        "systems/pf1/templates/items/parts/item-proficiencies.hbs",
+        "systems/pf1/templates/items/parts/item-class-skills.hbs",
+        "systems/pf1/templates/items/parts/item-creature-type.hbs",
+      ],
+    },
+    links: {
+      template: "systems/pf1/templates/items/parts/item-links.hbs",
+    },
+    advanced: {
+      template: "systems/pf1/templates/items/parts/item-advanced.hbs",
     },
   };
 
@@ -235,7 +247,8 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     const parts = super._configureRenderParts(options);
 
     // Use item type specific sheet
-    parts.form.template = `systems/pf1/templates/items/${this.item.type}.hbs`;
+    parts.main.template = `systems/pf1/templates/items/${this.item.type}.hbs`;
+    parts.sidebar.template = `systems/pf1/templates/items/sidebar/${this.item.type}-sidebar.hbs`;
 
     return parts;
   }
@@ -276,6 +289,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       notifications: [],
       actor,
       item,
+      isolated,
       document: item, // Reference used by unknown data
       source: item.system._source, // Raw saved system data
       name: item.name,
@@ -348,8 +362,6 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
 
     context.unchainedActionEconomy = game.settings.get("pf1", "unchainedActionEconomy");
 
-    context.showInCombat = "showInCombat" in system.schema.fields;
-
     // Identification information
     context.identify ??= {};
     context.identify.dc = 0;
@@ -378,16 +390,6 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
         cl: 0,
         default: game.i18n.localize("PF1.None"), // BUG: Might be not none with CL increased, but none is correct until then
       };
-    }
-
-    this._addSidebarFields(context);
-    context.sidebarFields.sort((a, b) => a.sort - b.sort);
-
-    // Add skill list to items that support them
-    if (system.classSkills?.size) {
-      context.classSkills = [...system.classSkills]
-        .map((s) => this.actor?.getSkillInfo(s)?.name || pf1.config.skills[s]?.label || s)
-        .sort((a, b) => collator.compare(a, b));
     }
 
     const isEquipment = item.type === "equipment";
@@ -423,71 +425,6 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       context.traits[key] = trait.clone({ sheet: true });
     }
 
-    // Prepare change flags
-    context.changeFlags = [];
-    if (item.system.changeFlags?.size) {
-      for (const id of item.system.changeFlags) {
-        context.changeFlags.push({
-          id,
-          label: pf1.config.changeFlags[id] || id,
-        });
-      }
-      context.changeFlags.sort((a, b) => collator.compare(a.label, b.label));
-    }
-
-    // Prepare stuff for changes
-    if (item.changes?.size) {
-      const customTargets = new Set(["skill", "cl", "sl", "concentration", "asf"]);
-
-      const buffTargets = pf1.utils.internal.getBuffTargets("buffs", { actor, item });
-
-      let showPriority = false;
-      context.changes =
-        item.changes?.map((/** @type {pf1.models.components.Change} */ ch) => {
-          const target = buffTargets[ch.target];
-          const typeLabel = pf1.config.bonusTypes[ch.type];
-          const chData = {
-            change: ch,
-            isValid: !!target,
-            label: target?.label ?? ch.target,
-            isDeferred: ch.isDeferred,
-            isCustom: customTargets.has(ch.target?.split(".")?.[0]),
-            isSimple: ch.isSimple,
-            cssClass: ch.cssClass,
-            isAdd: ch.operator === "add",
-            isSet: ch.operator === "set",
-            ...ch,
-            isValidType: !!typeLabel,
-            typeLabel: typeLabel || ch.type,
-            id: ch.id,
-          };
-          chData.priority ||= 0;
-          if (chData.priority !== 0) showPriority = true;
-          return chData;
-        }) ?? [];
-
-      context.changePriority = showPriority;
-    }
-
-    // Prepare stuff for items with context notes
-    if (system.contextNotes) {
-      const noteTargets = pf1.utils.internal.getBuffTargets("contextNotes", { actor, item });
-      context.contextNotes = {};
-      for (const [key, note] of Object.entries(system.contextNotes)) {
-        const target = noteTargets[note.target];
-        const category = pf1.config.contextNoteCategories[target?.category];
-        let label = category ? category.label + " – " : "";
-        label += target?.label || note.target;
-
-        context.contextNotes[key] = {
-          ...note,
-          note,
-          isValid: !!target,
-          label,
-        };
-      }
-    }
-
     // Prepare condition display
     context.conditions = item.effects
       .filter((e) => !e.disabled && e.statuses.size)
@@ -510,9 +447,6 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       }
     }
 
-    // Add item flags
-    this._prepareItemFlags(context);
-
     // Add actions
     if (context.isActivatable) {
       context.actions = [...this.item.actions].sort((a, b) => a.sort - b.sort);
@@ -522,13 +456,53 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       ? pf1.config.measureUnitsShort.m
       : pf1.config.measureUnitsShort.ft;
 
-    // Prepare alignment change
-    if (this.item.alignmentChange) {
-      context.alignmentChange = pf1.utils.internal.formatAlignmentChange(this.item.alignmentChange);
-    }
-
     // Content source, fill in from registry
     this._prepareContentSource(context);
+
+    return context;
+  }
+
+  /**
+   * @override
+   * @hidden
+   * @category Foundry API
+   */
+  async _preparePartContext(partId, context, options) {
+    context = await super._preparePartContext(partId, context, options);
+
+    switch (partId) {
+      case "main":
+        await this._prepareMainContext(context, options);
+        break;
+      case "sidebar":
+        await this._prepareSidebarContext(context, options);
+        break;
+      case "changes":
+        this._prepareChangesContext(context, options);
+        break;
+      case "links":
+        await this._prepareLinksContext(context, options);
+        break;
+      case "advanced":
+        this._prepareAdvancedContext(context, options);
+        break;
+    }
+
+    return context;
+  }
+
+  /**
+   * Prepare Content Context
+   *
+   * @protected
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
+   * @param {object} options
+   */
+  async _prepareMainContext(context, options) {
+    const { rollData, isolated } = context;
+
+    const item = this.item;
+    const system = item.system;
 
     context.dr = pf1.utils.internal.parseResistances(this.item.system.dr, "dr");
     context.eres = pf1.utils.internal.parseResistances(this.item.system.eres, "eres");
@@ -600,79 +574,132 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
         context.descriptionHTML.footer = html;
       });
 
-    // Add script calls
-    const pScripts = this._prepareScriptCalls(context);
-
-    // Add links
-    const pLinks = await this._prepareLinks(context);
-
-    await Promise.all([pIdentDesc, pUnidentDesc, phDesc, pfDesc, pInstrDesc, pScripts, pLinks]);
+    await Promise.all([pIdentDesc, pUnidentDesc, phDesc, pfDesc, pInstrDesc]);
 
     if (context.isChargeLinked) {
       context.resourceTag = system.uses.source;
-    } else if (actorData?.resources?.[system.tag]) {
+    } else if (item.actor?.system.resources?.[system.tag]) {
       context.resourceTag = system.tag;
     }
-
-    // Container info
-    context.container = this.item.container;
-
-    return context;
-  }
-
-  get showIdentified() {
-    return true;
-  }
-
-  get canShowSource() {
-    return true;
   }
 
   /**
-   * Populate sidebar fields.
+   * Prepare Sidebar Context
    *
    * @protected
-   * @param {object} context
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
+   * @param {object} options
    */
-  _addSidebarFields(context) {
-    /** @type {SidebarField[]} */
-    context.sidebarFields = [];
+  _prepareSidebarContext(context, options) {
+    const item = this.item,
+      system = item.system;
+
+    context.showInCombat = "showInCombat" in system.schema.fields;
+
+    this._addSidebarFields(context);
+    context.sidebarFields.sort((a, b) => a.sort - b.sort);
   }
 
-  _prepareContentSource(context) {
-    if (!this.canShowSource) return;
+  /**
+   * Prepare Changes Tab Context
+   *
+   * @protected
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
+   * @param {object} options
+   */
+  _prepareChangesContext(context, options) {
+    const item = this.item,
+      system = item.system,
+      actor = item.actor;
 
-    const sources = this._getContentSources();
-    if (!sources?.length) return;
+    const collator = pf1.utils.i18n.sortCollator;
 
-    const main = this._selectContentSource(sources);
+    // Prepare alignment change
+    if (this.item.alignmentChange) {
+      context.alignmentChange = pf1.utils.internal.formatAlignmentChange(this.item.alignmentChange);
+    }
 
-    context.bookSources = {
-      all: sources,
-      main,
-      extras: sources.length > 1 ? sources.filter((s) => s !== main) : null,
-    };
+    // Add skill list to items that support them
+    if (system.classSkills?.size) {
+      context.classSkills = [...system.classSkills]
+        .map((s) => this.actor?.getSkillInfo(s)?.name || pf1.config.skills[s]?.label || s)
+        .sort((a, b) => collator.compare(a, b));
+    }
+
+    // Prepare change flags
+    context.changeFlags = [];
+    if (item.system.changeFlags?.size) {
+      for (const id of item.system.changeFlags) {
+        context.changeFlags.push({
+          id,
+          label: pf1.config.changeFlags[id] || id,
+        });
+      }
+      context.changeFlags.sort((a, b) => collator.compare(a.label, b.label));
+    }
+
+    // Prepare stuff for changes
+    if (item.changes?.size) {
+      const customTargets = new Set(["skill", "cl", "sl", "concentration", "asf"]);
+
+      const buffTargets = pf1.utils.internal.getBuffTargets("buffs", { actor, item });
+
+      let showPriority = false;
+      context.changes =
+        item.changes?.map((/** @type {pf1.models.components.Change} */ ch) => {
+          const target = buffTargets[ch.target];
+          const typeLabel = pf1.config.bonusTypes[ch.type];
+          const chData = {
+            change: ch,
+            isValid: !!target,
+            label: target?.label ?? ch.target,
+            isDeferred: ch.isDeferred,
+            isCustom: customTargets.has(ch.target?.split(".")?.[0]),
+            isSimple: ch.isSimple,
+            cssClass: ch.cssClass,
+            isAdd: ch.operator === "add",
+            isSet: ch.operator === "set",
+            ...ch,
+            isValidType: !!typeLabel,
+            typeLabel: typeLabel || ch.type,
+            id: ch.id,
+          };
+          chData.priority ||= 0;
+          if (chData.priority !== 0) showPriority = true;
+          return chData;
+        }) ?? [];
+
+      context.changePriority = showPriority;
+    }
+
+    // Prepare stuff for items with context notes
+    if (system.contextNotes) {
+      const noteTargets = pf1.utils.internal.getBuffTargets("contextNotes", { actor, item });
+      context.contextNotes = {};
+      for (const [key, note] of Object.entries(system.contextNotes)) {
+        const target = noteTargets[note.target];
+        const category = pf1.config.contextNoteCategories[target?.category];
+        let label = category ? category.label + " – " : "";
+        label += target?.label || note.target;
+
+        context.contextNotes[key] = {
+          ...note,
+          note,
+          isValid: !!target,
+          label,
+        };
+      }
+    }
   }
 
-  _selectContentSource(sources) {
-    if (!sources?.length) return null;
-
-    sources.sort((a, b) => b.datestamp - a.datestamp);
-
-    return sources[0];
-  }
-
-  _getContentSources() {
-    /** @type {pf1.models.components.SourceModel[]} */
-    const sources = this.item.system.sources ?? [];
-    return sources.map((source) => {
-      const info = source.getFullInfo();
-      info.title ||= source.id || game.i18n.localize("PF1.Unknown"); // Attempt to amend invalid/bad entries
-      return info;
-    });
-  }
-
-  async _prepareLinks(context) {
+  /**
+   * Prepare Links Tab Context
+   *
+   * @protected
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
+   * @param {object} options
+   */
+  _prepareLinksContext(context, options) {
     context.links = {
       list: [],
     };
@@ -751,14 +778,80 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     }
   }
 
-  _prepareItemFlags(context) {
+  /**
+   * Prepare Advanced Tab Context
+   *
+   * @protected
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
+   * @param {object} options
+   */
+  _prepareAdvancedContext(context, options) {
+    // Container info
+    context.container = this.item.container;
+
+    // Add item flags
     const flags = context.system.flags ?? {};
     context.flags ??= {};
     context.flags.boolean = flags.boolean ?? [];
     context.flags.dictionary = flags.dictionary ?? {};
+
+    // Add script calls
+    this._prepareScriptCalls(context);
   }
 
-  async _prepareScriptCalls(context) {
+  get showIdentified() {
+    return true;
+  }
+
+  get canShowSource() {
+    return true;
+  }
+
+  /**
+   * Populate sidebar fields.
+   *
+   * @protected
+   * @param {object} context
+   */
+  _addSidebarFields(context) {
+    /** @type {SidebarField[]} */
+    context.sidebarFields = [];
+  }
+
+  _prepareContentSource(context) {
+    if (!this.canShowSource) return;
+
+    const sources = this._getContentSources();
+    if (!sources?.length) return;
+
+    const main = this._selectContentSource(sources);
+
+    context.bookSources = {
+      all: sources,
+      main,
+      extras: sources.length > 1 ? sources.filter((s) => s !== main) : null,
+    };
+  }
+
+  _selectContentSource(sources) {
+    if (!sources?.length) return null;
+
+    sources.sort((a, b) => b.datestamp - a.datestamp);
+
+    return sources[0];
+  }
+
+  _getContentSources() {
+    /** @type {pf1.models.components.SourceModel[]} */
+    const sources = this.item.system.sources ?? [];
+    return sources.map((source) => {
+      const info = source.getFullInfo();
+      info.title ||= source.id || game.i18n.localize("PF1.Unknown"); // Attempt to amend invalid/bad entries
+      return info;
+    });
+  }
+
+  _prepareScriptCalls(context) {
     context.scriptCalls = null;
 
     const categories = pf1.registry.scriptCalls.filter((category) => category.itemTypes.has(this.item.type));

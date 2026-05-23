@@ -1,0 +1,15 @@
+<section class="sidebar">
+  <header>
+    <h3 class="item-type">{{itemType}}</h3>
+
+    {{#if @root.showIdentified}}
+    <h4 class="item-subtype">{{labels.subType}}</h4>
+    {{/if}}
+  </header>
+
+  {{> "systems/pf1/templates/items/parts/item-sidebar-inputs.hbs"}}
+
+  {{> "systems/pf1/templates/items/parts/item-sidebar-aura.hbs"}}
+
+  {{> "systems/pf1/templates/items/parts/item-sidebar-tags.hbs"}}
+</section>

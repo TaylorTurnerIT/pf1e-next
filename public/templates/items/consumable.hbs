@@ -13,22 +13,8 @@
     </div>
   </header>
 
-    {{!-- Sidebar --}}
-  <section class="sidebar">
-    <header>
-      <h3 class="item-type">{{itemType}}</h3>
-
-      {{#if @root.showIdentified}}
-      <h4 class="item-subtype">{{labels.subType}}</h4>
-      {{/if}}
-    </header>
-
-    {{> "systems/pf1/templates/items/parts/item-sidebar-inputs.hbs"}}
-
-    {{> "systems/pf1/templates/items/parts/item-sidebar-aura.hbs"}}
-
-    {{> "systems/pf1/templates/items/parts/item-sidebar-tags.hbs"}}
-  </section>
+  {{!-- Sidebar --}}
+  <template data-application-part="sidebar"></template>
 
   {{!-- Item Sheet Navigation --}}
   <nav class="sheet-navigation tabs" data-group="primary">
@@ -105,14 +91,10 @@
       {{/if}}
     </div>
 
-    <div class="tab links {{tabs.primary.links.cssClass}}" data-group="primary" data-tab="links">
-      {{> "systems/pf1/templates/items/parts/item-links.hbs"}}
-    </div>
+    {{!-- Links Tab --}}
+    <template data-application-part="links"></template>
 
-    {{#if showIdentified}}
-    <div class="tab advanced {{tabs.primary.advanced.cssClass}}" data-group="primary" data-tab="advanced">
-      {{> "systems/pf1/templates/items/parts/item-advanced.hbs"}}
-    </div>
-    {{/if}}
+    {{!-- Advanced Tab --}}
+    <template data-application-part="advanced"></template>
   </section>
 </section>

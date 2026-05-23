@@ -20,46 +20,7 @@
   </header>
 
   {{!-- Sidebar --}}
-  <section class="sidebar">
-    <header>
-      <h3 class="item-type">{{itemType}}</h3>
-
-      <h4 class="item-subtype">{{labels.subType}}</h4>
-
-      {{#if labels.weapon.category}}
-        <h4 class="weapon-category">{{labels.weapon.category}}</h4>
-        {{#if labels.weapon.type}}
-          <h4 class="weapon-type">{{labels.weapon.type}}</h4>
-        {{/if}}
-      {{/if}}
-    </header>
-
-    {{#if (and showIdentified (gt system.enh 0))}}
-    <h4 class="enhancement">{{localize "PF1.Enhancement.Label" bonus=system.enh}}</h4>
-    {{/if}}
-
-    {{> "systems/pf1/templates/items/parts/item-sidebar-inputs.hbs"}}
-
-    {{#if system.weaponGroups.total.size}}
-    <ul class="property-list weapon-groups">
-      <h5>{{localize "PF1.WeaponGroups"}}</h5>
-      {{#each system.weaponGroups.names}}
-      <li class="property weapon-group weapon-group-{{@key}}">{{this}}</li>
-      {{/each}}
-    </ul>
-    {{/if}}
-
-    {{#if @root.weaponProperties.length}}
-    <ul class="property-list weapon-groups">
-      <h5>{{localize "PF1.Properties"}}</h5>
-        {{#each @root.weaponProperties}}
-        <li class="property">{{label}}</li>
-        {{/each}}
-    </ul>
-    {{/if}}
-
-    {{> "systems/pf1/templates/items/parts/item-sidebar-tags.hbs"}}
-  </section>
+  <template data-application-part="sidebar"></template>
 
   {{!-- Item Sheet Navigation --}}
   <nav class="sheet-navigation tabs" data-group="primary">
@@ -198,12 +159,10 @@
       {{> "systems/pf1/templates/items/parts/item-class-link.hbs"}}
     </div>
 
-    <div class="tab links {{tabs.primary.links.cssClass}}" data-group="primary" data-tab="links">
-      {{> "systems/pf1/templates/items/parts/item-links.hbs"}}
-    </div>
+    {{!-- Links Tab --}}
+    <template data-application-part="links"></template>
 
-    <div class="tab advanced {{tabs.primary.advanced.cssClass}}" data-group="primary" data-tab="advanced">
-      {{> "systems/pf1/templates/items/parts/item-advanced.hbs"}}
-    </div>
+    {{!-- Advanced Tab --}}
+    <template data-application-part="advanced"></template>
   </section>
 </section>

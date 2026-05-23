@@ -29,47 +29,7 @@
   </header>
 
   {{!-- Sidebar --}}
-  <section class="sidebar">
-    <header>
-      <h3 class="item-type">{{itemType}}</h3>
-
-      <h4 class="item-subtype">{{labels.featType}} ({{labels.abilityType}})</h4>
-
-      {{#if labels.traitType}}
-      <h4 class="trait-type">{{labels.traitType}}</h4>
-      {{/if}}
-
-      {{#if labels.raceType}}
-      <h4 class="trait-racetype">{{labels.raceType}}</h4>
-      {{/if}}
-
-      {{#if labels.traitCategory}}
-      <h4 class="trait-category">{{labels.traitCategory}}</h4>
-      {{/if}}
-    </header>
-
-    {{> "systems/pf1/templates/items/parts/item-sidebar-inputs.hbs"}}
-
-    {{#if (and (eq system.subType "racial") system.racePoints)}}
-    <label class="race-points">
-      <span>{{localize "PF1.RacePoints"}}</span>
-      <span class="value">{{system.racePoints}}</span>
-    </label>
-    {{/if}}
-
-    {{#if system.associations.classes.length}}
-    <ul class="property-list classes">
-      <h5>{{localize "PF1.Classes"}}</h5>
-      {{#each system.associations.classes}}
-      <li class="property generic-tag">{{this}}</li>
-      {{/each}}
-    </ul>
-    {{/if}}
-
-    {{> "systems/pf1/templates/items/parts/item-sidebar-creatureTypes.hbs"}}
-
-    {{> "systems/pf1/templates/items/parts/item-sidebar-tags.hbs"}}
-  </section>
+  <template data-application-part="sidebar"></template>
 
   {{!-- Item Sheet Navigation --}}
   <nav class="sheet-navigation tabs" data-group="primary">
@@ -204,16 +164,12 @@
     </div>
 
     {{!-- Changes Tab --}}
-    <div class="tab changes {{tabs.primary.changes.cssClass}}" data-group="primary" data-tab="changes">
-      {{~> "systems/pf1/templates/items/parts/item-changes.hbs"}}
-    </div>
+    <template data-application-part="changes"></template>
 
-    <div class="tab links {{tabs.primary.links.cssClass}}" data-group="primary" data-tab="links">
-      {{> "systems/pf1/templates/items/parts/item-links.hbs"}}
-    </div>
+    {{!-- Links Tab --}}
+    <template data-application-part="links"></template>
 
-    <div class="tab advanced {{tabs.primary.advanced.cssClass}}" data-group="primary" data-tab="advanced">
-      {{> "systems/pf1/templates/items/parts/item-advanced.hbs"}}
-    </div>
+    {{!-- Advanced Tab --}}
+    <template data-application-part="advanced"></template>
   </section>
 </section>

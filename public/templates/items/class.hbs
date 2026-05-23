@@ -29,48 +29,7 @@
   </header>
 
   {{!-- Sidebar --}}
-  <section class="sidebar">
-    <header>
-      <h3 class="item-type">{{itemType}}</h3>
-      <h4 class="item-subtype">{{labels.type}}</h4>
-    </header>
-
-    <label class="hit-die health">
-      <span>{{#if isMythic}}{{localize "PF1.ItemConfig.class.HealthPerTier"}}{{else}}{{localize "PF1.HitDie.one"}}{{/if}}</span>
-      <span class="value">{{labels.hitDie}}</span>
-    </label>
-
-    <label class="bab">
-      <span>{{localize "PF1.BAB.Abbr"}}</span>
-      <span class="value">{{labels.bab}}</span>
-    </label>
-
-    <label class="save fort">
-      <span>{{localize "PF1.SavingThrow.fort"}}</span>
-      <span class="value">{{labels.saves.fort}}</span>
-    </label>
-    <label class="save ref">
-      <span>{{localize "PF1.SavingThrow.ref"}}</span>
-      <span class="value">{{labels.saves.ref}}</span>
-    </label>
-    <label class="save will">
-      <span>{{localize "PF1.SavingThrow.will"}}</span>
-      <span class="value">{{labels.saves.will}}</span>
-    </label>
-
-    {{#if system.skillsPerLevel}}
-    <label>
-      <span>{{localize "PF1.ItemConfig.Class.SkillsPerLevel"}}</span>
-      <span class="value">{{system.skillsPerLevel}} + {{localize "PF1.AbilityScores.int.Short"}}</span>
-    </label>
-    {{/if}}
-
-    {{> "systems/pf1/templates/items/parts/item-sidebar-inputs.hbs"}}
-
-    {{> "systems/pf1/templates/items/parts/item-sidebar-creatureTypes.hbs"}}
-
-    {{> "systems/pf1/templates/items/parts/item-sidebar-tags.hbs"}}
-  </section>
+  <template data-application-part="sidebar"></template>
 
   {{!-- Item Sheet Navigation --}}
   <nav class="sheet-navigation tabs" data-group="primary">
@@ -327,16 +286,13 @@
       {{~> "systems/pf1/templates/items/parts/item-tag.hbs"}}
     </div>
 
-    <div class="tab changes {{tabs.primary.changes.cssClass}}" data-group="primary" data-tab="changes">
-      {{~> "systems/pf1/templates/items/parts/item-changes.hbs"}}
-    </div>
+    {{!-- Changes Tab --}}
+    <template data-application-part="changes"></template>
 
-    <div class="tab links {{tabs.primary.links.cssClass}}" data-group="primary" data-tab="links">
-      {{> "systems/pf1/templates/items/parts/item-links.hbs"}}
-    </div>
+    {{!-- Links Tab --}}
+    <template data-application-part="links"></template>
 
-    <div class="tab advanced {{tabs.primary.advanced.cssClass}}" data-group="primary" data-tab="advanced">
-      {{> "systems/pf1/templates/items/parts/item-advanced.hbs"}}
-    </div>
+    {{!-- Advanced Tab --}}
+    <template data-application-part="advanced"></template>
   </section>
 </section>

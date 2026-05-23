@@ -6,7 +6,11 @@ import { PhysicalItemSheetPF } from "./abstract/physical-item-sheet.mjs";
  * @hideconstructor
  */
 export class ConsumableSheetPF extends PhysicalItemSheetPF {
-  static PRELOAD_TEMPLATES = [...super.PRELOAD_TEMPLATES, "systems/pf1/templates/items/consumable.hbs"];
+  static PRELOAD_TEMPLATES = [
+    ...super.PRELOAD_TEMPLATES,
+    "systems/pf1/templates/items/consumable.hbs",
+    "systems/pf1/templates/items/sidebar/consumable-sidebar.hbs",
+  ];
 
   static SHEET_CONFIG = {
     types: ["consumable"],
@@ -29,9 +33,7 @@ export class ConsumableSheetPF extends PhysicalItemSheetPF {
     const context = await super._prepareContext(options);
     context.isConsumable = true;
 
-    const item = this.item;
-
-    context.hasSpellType = pf1.const.spellLikeConsumables.has(item.subType);
+    context.hasSpellType = pf1.const.spellLikeConsumables.has(this.item.subType);
 
     return context;
   }

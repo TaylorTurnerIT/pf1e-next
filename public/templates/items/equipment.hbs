@@ -14,73 +14,7 @@
   </header>
 
   {{!-- Sidebar --}}
-  <section class="sidebar">
-    <header>
-      <h3 class="item-type">{{itemType}}</h3>
-
-      <h4 class="item-subtype">
-        {{#if labels.childTypeDistinct}}
-        {{labels.childType}}
-        {{else}}
-        {{labels.subType}}
-        {{/if}}
-      </h4>
-
-      {{#if hasMultipleSlots}}
-      <h4 class="slot">{{labels.slot}}</h4>
-      {{/if}}
-    </header>
-
-    {{#if (and showIdentified (gt system.armor.enh 0))}}
-    <label class="enhancement">
-      <span>{{localize "PF1.Enhancement.Label"}}</span>
-      <span class="value">{{numberFormat system.armor.enh sign=true}}</span>
-    </label>
-    {{/if}}
-
-    {{> "systems/pf1/templates/items/parts/item-sidebar-inputs.hbs"}}
-
-    {{> "systems/pf1/templates/items/parts/item-sidebar-aura.hbs"}}
-
-    {{#if (or labels.armor labels.mdex labels.acp)}}
-    <div class="details">
-      <h5>{{localize "PF1.Details"}}</h5>
-      {{#if labels.armor}}
-      <label class="armor-class">
-        <span>{{localize "PF1.AC.Abbr"}}</span>
-        {{#if labels.broken}}
-        <span class="value effective">{{labels.armorValueEffective}}</span>
-        <span class="value original">{{labels.armorValue}}</span>
-        {{else}}
-        <span class="value effective">{{labels.armorValue}}</span>
-        {{/if}}
-      </label>
-      {{/if}}
-      {{#if labels.acp}}
-      <label class="acp">
-        <span>{{localize "PF1.ACP.Abbr"}}</span>
-        <span class="value">{{labels.acpEffective}}</span>
-      </label>
-      {{/if}}
-      {{#if labels.mdex}}
-      <label class="mdex">
-        <span>{{localize "PF1.MaxDex.Short"}}</span>
-        <span class="value">{{numberFormat system.armor.dex sign=true}}</span>
-      </label>
-      {{/if}}
-      {{#if system.spellFailure}}
-      <label class="asf">
-        <span>{{localize "PF1.ASF.Abbr"}}</span>
-        <span class="value">{{system.spellFailure}}%</span>
-      </label>
-      {{/if}}
-    </div>
-    {{/if}}
-
-    {{> "systems/pf1/templates/items/parts/item-sidebar-creatureTypes.hbs"}}
-
-    {{> "systems/pf1/templates/items/parts/item-sidebar-tags.hbs"}}
-  </section>
+  <template data-application-part="sidebar"></template>
 
   {{!-- Item Sheet Navigation --}}
   <nav class="sheet-navigation tabs" data-group="primary">
@@ -247,20 +181,12 @@
     </div>
 
     {{!-- Changes Tab --}}
-    {{#if showIdentified}}
-    <div class="tab changes {{tabs.primary.changes.cssClass}}" data-group="primary" data-tab="changes">
-      {{~> "systems/pf1/templates/items/parts/item-changes.hbs"}}
-    </div>
-    {{/if}}
+    <template data-application-part="changes"></template>
 
-    <div class="tab links {{tabs.primary.links.cssClass}}" data-group="primary" data-tab="links">
-      {{> "systems/pf1/templates/items/parts/item-links.hbs"}}
-    </div>
+    {{!-- Links Tab --}}
+    <template data-application-part="links"></template>
 
-    {{#if showIdentified}}
-    <div class="tab advanced {{tabs.primary.advanced.cssClass}}" data-group="primary" data-tab="advanced">
-      {{> "systems/pf1/templates/items/parts/item-advanced.hbs"}}
-    </div>
-    {{/if}}
+    {{!-- Advanced Tab --}}
+    <template data-application-part="advanced"></template>
   </section>
 </section>

@@ -36,6 +36,23 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
   /**
    * @override
    * @hidden
+   * @category Foundry API
+   */
+  _configureRenderParts(options) {
+    const parts = super._configureRenderParts(options);
+
+    // Hide some tabs if not allowed to show identified data
+    if (this.item.system.showIdentified === false) {
+      delete parts.advanced;
+      delete parts.changes;
+    }
+
+    return parts;
+  }
+
+  /**
+   * @override
+   * @hidden
    * @param {object} options
    * @returns {object}
    */

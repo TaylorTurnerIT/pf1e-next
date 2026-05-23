@@ -6,7 +6,11 @@ import { PhysicalItemSheetPF } from "./abstract/physical-item-sheet.mjs";
  * @hideconstructor
  */
 export class WeaponSheetPF extends PhysicalItemSheetPF {
-  static PRELOAD_TEMPLATES = [...super.PRELOAD_TEMPLATES, "systems/pf1/templates/items/weapon.hbs"];
+  static PRELOAD_TEMPLATES = [
+    ...super.PRELOAD_TEMPLATES,
+    "systems/pf1/templates/items/weapon.hbs",
+    "systems/pf1/templates/items/sidebar/weapon-sidebar.hbs",
+  ];
 
   static SHEET_CONFIG = {
     types: ["weapon"],

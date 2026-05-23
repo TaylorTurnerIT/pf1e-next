@@ -1,0 +1,44 @@
+<section class="sidebar">
+  <header>
+    <h3 class="item-type">{{itemType}}</h3>
+
+    <h4 class="item-subtype">{{labels.subType}}</h4>
+
+    <h4 class="childtype">{{labels.childType}}</h4>
+  </header>
+
+  {{#if (and showIdentified (gt system.enh 0))}}
+  <label class="enhancement">
+    <span>{{localize "PF1.Enhancement.Label"}}</span>
+    <span class="value">{{numberFormat system.enh sign=true}}</span>
+  </label>
+  {{/if}}
+
+  {{> "systems/pf1/templates/items/parts/item-sidebar-inputs.hbs"}}
+
+  {{> "systems/pf1/templates/items/parts/item-sidebar-aura.hbs"}}
+
+  {{! Weapon Groups }}
+  {{#if system.weaponGroups.total.size}}
+  <ul class="property-list weapon-groups">
+    <h5>{{localize "PF1.WeaponGroups"}}</h5>
+      {{#each system.weaponGroups.names}}
+      <li class="property weapon-group weapon-group-{{@key}}">{{this}}</li>
+      {{/each}}
+  </ul>
+  {{/if}}
+
+  {{! Weapon Properties }}
+  {{#if @root.weaponProperties.length}}
+  <ul class="property-list weapon-groups">
+    <h5>{{localize "PF1.Properties"}}</h5>
+      {{#each @root.weaponProperties}}
+      <li class="property">{{label}}</li>
+      {{/each}}
+  </ul>
+  {{/if}}
+
+  {{> "systems/pf1/templates/items/parts/item-sidebar-creatureTypes.hbs"}}
+
+  {{> "systems/pf1/templates/items/parts/item-sidebar-tags.hbs"}}
+</section>

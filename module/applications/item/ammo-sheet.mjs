@@ -6,7 +6,11 @@ import { PhysicalItemSheetPF } from "./abstract/physical-item-sheet.mjs";
  * @hideconstructor
  */
 export class AmmoSheetPF extends PhysicalItemSheetPF {
-  static PRELOAD_TEMPLATES = [...super.PRELOAD_TEMPLATES, "systems/pf1/templates/items/ammo.hbs"];
+  static PRELOAD_TEMPLATES = [
+    ...super.PRELOAD_TEMPLATES,
+    "systems/pf1/templates/items/ammo.hbs",
+    "systems/pf1/templates/items/sidebar/ammo-sidebar.hbs",
+  ];
 
   static SHEET_CONFIG = {
     types: ["ammo"],
@@ -16,6 +20,18 @@ export class AmmoSheetPF extends PhysicalItemSheetPF {
   static DEFAULT_OPTIONS = {
     window: {
       icon: "pf-icon pf-spear-head",
+    },
+  };
+
+  /**
+   * @override
+   * @hidden
+   */
+  static PARTS = {
+    ...super.PARTS,
+    sidebar: {
+      ...super.PARTS.sidebar,
+      template: "systems/pf1/templates/items/sidebar/ammo-sidebar.hbs",
     },
   };
 

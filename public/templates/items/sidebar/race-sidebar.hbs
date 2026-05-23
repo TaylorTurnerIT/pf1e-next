@@ -1,0 +1,46 @@
+<section class="sidebar">
+  <header>
+    <h3 class="item-type">{{itemType}}</h3>
+
+    <h4 class="size">{{labels.size}}</h4>
+
+    {{#if traits.creatureTypes.total.size}}
+    {{#if (eq traits.creatureTypes.total.size 1)}}
+    <h4 class="creature-type">{{traits.creatureTypes.names.[0]}}</h4>
+    {{else}}
+    <ul class="property-list creature-types">
+      <h5>{{localize "PF1.TypePlural"}}</h5>
+
+      {{#each traits.creatureTypes.names}}
+      <li class="property creature-type">{{this}}</li>
+      {{/each}}
+    </ul>
+    {{/if}}
+    {{/if}}
+  </header>
+
+  <ul class="property-list creature-subtypes">
+    <h5>{{localize "PF1.RaceSubtypePlural"}}</h5>
+    {{#each traits.creatureSubtypes.names}}
+    <li class="property creature-subtype">{{this}}</li>
+    {{else}}
+    <li class="no-properties">{{localize "PF1.NonApplicable"}}</li>
+    {{/each}}
+  </ul>
+
+  {{! Languages }}
+  {{#if traits.languages.base.size}}
+  <ul class="property-list languages">
+    <h5>{{localize "PF1.Languages"}}</h5>
+    {{#each traits.languages.selected}}
+      <li class="property language language-{{cssId}}">{{label}}</li>
+    {{/each}}
+  </ul>
+  {{/if}}
+
+  {{! Speeds }}
+
+  {{> "systems/pf1/templates/items/parts/item-sidebar-inputs.hbs"}}
+
+  {{> "systems/pf1/templates/items/parts/item-sidebar-tags.hbs"}}
+</section>
