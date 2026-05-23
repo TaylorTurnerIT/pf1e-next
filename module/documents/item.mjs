@@ -806,7 +806,7 @@ export class ItemPF extends foundry.documents.Item {
   /**
    * Set item's active state.
    *
-   * @see {@link pf1.models.item.abstract.BaseItemModel.setActive()}
+   * @see {@link pf1.models.item.abstract.BaseItemModel.setActive}
    *
    * @category User
    * @param {boolean} active - Active state
