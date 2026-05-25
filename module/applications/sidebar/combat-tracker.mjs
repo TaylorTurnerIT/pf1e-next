@@ -7,6 +7,10 @@
  * @hideconstructor
  */
 export class CombatTrackerPF extends foundry.applications.sidebar.tabs.CombatTracker {
+  /**
+   * @override
+   * @hidden
+   */
   static DEFAULT_OPTIONS = {
     actions: {
       rollAll: this._onRollAll,
@@ -14,6 +18,27 @@ export class CombatTrackerPF extends foundry.applications.sidebar.tabs.CombatTra
       rollInitiative: this._onRollInitiative,
     },
   };
+
+  /**
+   * @override
+   * @hidden
+   * @category Foundry API
+   */
+  _getEntryContextOptions() {
+    const options = super._getEntryContextOptions();
+
+    // HACK: Foundry provides no identifiers for the context menu options
+    const reroll = options.find((e) => e.label === "COMBATANT.ACTIONS.Reroll");
+    if (!reroll) throw new Error("Could not locate reroll initiative context option");
+
+    // Provide extra data to roll initiative so it behaves like other system rolls.
+    reroll.onClick = (event, li) => {
+      const combatant = this.viewed.combatants.get(li.dataset.combatantId);
+      if (combatant) return this.viewed.rollInitiative([combatant.id], { event, reroll: true });
+    };
+
+    return options;
+  }
 
   /**
    * Roll Initiative for All

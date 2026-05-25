@@ -52,6 +52,7 @@ export class CombatPF extends foundry.documents.Combat {
    * @hidden
    * @param {string[]} ids Combatant IDs to roll initiative for.
    * @param {object} [options] - Additional options
+   * @param {boolean} [options.reroll=false] - Is this a reroll?
    * @param {string} [options.rollMode] - Roll mode override (deprecated).
    * @param {string} [options.messageMode] - Roll mode override.
    * @param {boolean} [options.updateTurn] - Adjust current turn if the new init would shift it
@@ -63,12 +64,11 @@ export class CombatPF extends foundry.documents.Combat {
    */
   async rollInitiative(
     ids,
-    { event, skipDialog = null, updateTurn = true, rollMode = null, messageOptions = {} } = {}
+    { event, skipDialog = null, updateTurn = true, rollMode = null, messageOptions = {}, reroll = false } = {}
   ) {
     ids = Array.isArray(ids) ? ids : [ids];
 
-    skipDialog ??= game.settings.get("pf1", "skipRollDialogs");
-    if (event?.shiftKey) skipDialog = !skipDialog;
+    skipDialog ??= pf1.utils.internal.getSkipDialog("skipRollDialogs", event?.shiftKey);
 
     if (game.release.generation >= 14) {
       messageOptions.messageMode = rollMode || game.settings.get("core", "messageMode");

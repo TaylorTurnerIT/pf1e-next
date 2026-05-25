@@ -524,10 +524,10 @@ export function decimalPlaces(n) {
  * @param {boolean} [reverse=false] - The source of truth indicating whether to invert the setting behavior.
  * @returns {boolean} Whether to skip or not the dialog.
  */
-export function getSkipDialog(key, reverse) {
+export function getSkipDialog(key, reverse = false) {
   /** @type {boolean} */
   const setting = game.settings.get("pf1", key);
-  return reverse ? !setting : setting;
+  return reverse === true ? !setting : setting;
 }
 
 /**
