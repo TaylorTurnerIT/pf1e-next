@@ -2469,7 +2469,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       newEl.remove();
     }
 
-    const submitValue = (event) => {
+    const submitValue = async (event) => {
       let newValue;
       if (newEl.value.length === 0) {
         if (allowNull) newValue = null;
@@ -2490,7 +2490,9 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       } else {
         newEl.disabled = true;
         try {
-          this._onCommitSpanTextInput(event, newEl, newValue);
+          const result = await this._onCommitSpanTextInput(event, newEl, newValue);
+          // Reset if no update happened
+          if (!result) resetSpanInput();
         } catch (err) {
           console.error("Error handling user input\n", err, "\n", target);
           resetSpanInput();
@@ -2524,9 +2526,9 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * @internal
    * @param {Event} event
    * @param {HTMLElement} target
-   * @param {*} [newValue]
+   * @param {string | number} [newValue]
    * @throws {Error}
-   * @returns {Promise<void>}
+   * @returns {ReturnType<pf1.documents.ItemPF["update"] | pf1.documents.ActorPF["update"]>}
    */
   _onCommitSpanTextInput(event, target, newValue) {
     const isInput = target instanceof HTMLInputElement;
