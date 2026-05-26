@@ -6,6 +6,7 @@ export class FeatBrowser extends CompendiumBrowser {
   static filterClasses = [
     filters.common.PackFilter,
     filters.feat.FeatTypeFilter,
+    filters.feat.TraitTypeFilter,
     filters.feat.FeatClassFilter,
     filters.common.SourceFilter,
     filters.common.TagFilter,
