@@ -483,7 +483,7 @@ export class D20RollPF extends RollPF {
       roll: this,
       d20, // Natural d20 roll
       total: isPrivate ? "?" : pf1.utils.limitPrecision(this.total, 2), // Total result
-      bonus, // Total bonus to the roll
+      bonus: pf1.utils.limitPrecision(bonus, 2, "round"), // Total bonus to the roll
       precision: Math.floor((this.total - Math.floor(this.total)) * 100), // Extra precision
       isCrit: this.isCrit,
       isMisfire: this.isMisfire,
