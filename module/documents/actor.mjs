@@ -3176,16 +3176,19 @@ export class ActorPF extends foundry.documents.Actor {
       rollOptions.formData = formData;
     }
 
+    // Gather Skill Actions Context notes
     // If the dialog is skipped our source of truth is the given options not the formData
     const actionId = rollOptions.skipDialog ? options.action : rollOptions.formData?.action;
-    const action = pf1.registry.actions.skill.get(`${skillId}.${actionId}`);
-
-    // Gather Skill Actions Context notes
-    properties.push({
-      id: "action",
-      header: action.name,
-      value: await this.getContextNotesParsed(`skillAction.${skillId}.${actionId}`, { rollData }),
-    });
+    if (actionId) {
+      const action = pf1.registry.actions.skill.get(`${skillId}.${actionId}`);
+      if (action) {
+        properties.push({
+          id: "action",
+          header: action.name,
+          value: await this.getContextNotesParsed(`skillAction.${skillId}.${actionId}`, { rollData }),
+        });
+      }
+    }
 
     // Gather changes
     const skillDataPathPart = subSkillId ? `${mainSkillId}.subSkills.${subSkillId}` : mainSkillId;
