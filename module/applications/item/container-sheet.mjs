@@ -266,8 +266,8 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
    * @override
    * @hidden
    */
-  _syncPartState(partId, html, priorElement, state) {
-    super._syncPartState(partId, html, priorElement, state);
+  _syncPartState(partId, newElement, priorElement, state) {
+    super._syncPartState(partId, newElement, priorElement, state);
 
     if (partId !== "contents") return;
 
@@ -275,7 +275,7 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
     for (const itemId of this._expandedItems) {
       // Only display summaries of items that are still present
       if (this.item.system.items.has(itemId)) {
-        const elem = html.querySelector(`.item-list > .item[data-item-id="${itemId}"]`);
+        const elem = newElement.querySelector(`.item-list > .item[data-item-id="${itemId}"]`);
         if (elem) this._toggleItemSummary(null, elem, { animation: false });
       } else {
         // Delete itemIds belonging to items no longer found in the actor

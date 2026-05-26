@@ -50,18 +50,6 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
     },
   };
 
-  /**
-   * @override
-   * @hidden
-   * @category Foundry API
-   */
-  _syncPartState(partId, newElement, priorElement, state) {
-    // HACK: Workaround for a bug in core root element handling for refocus
-    // priorElement is not used in core anyway, so this only ensures the input is found correctly.
-    // Check again with Foundry v14 if this is still necessary.
-    super._syncPartState(partId, priorElement, priorElement, state);
-  }
-
   /** @type {foundry.applications.ux.SearchFilter} */
   #searchFilter = new pf1.ux.SearchFilterPF1({
     callback: this.#onSearchFilter.bind(this),

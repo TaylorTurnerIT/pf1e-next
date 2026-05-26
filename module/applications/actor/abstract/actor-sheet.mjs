@@ -323,10 +323,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * @override
    * @hidden
    */
-  async _syncPartState(partId, htmlElement, priorElement, state) {
-    await super._syncPartState(partId, htmlElement, priorElement, state);
-
-    const html = htmlElement;
+  async _syncPartState(partId, newElement, priorElement, state) {
+    await super._syncPartState(partId, newElement, priorElement, state);
 
     // Re-open item summaries
     for (const expandedId of this._expandedItems) {
@@ -334,7 +332,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       // Only display summaries of items that are still present
       let elem;
       if (this.actor.items.has(itemId)) {
-        let parent = html.querySelector(`.tab[data-tab='${tab}']`);
+        let parent = newElement.querySelector(`.tab[data-tab='${tab}']`);
         if (listId) parent = parent.querySelector(`.item-list[data-list='${listId}']`);
         elem = parent?.querySelector(`.item[data-item-id="${itemId}"]`);
       }
