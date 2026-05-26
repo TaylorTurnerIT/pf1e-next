@@ -1792,7 +1792,7 @@ export class BaseCharacterModel extends BaseActorModel {
             operator: "add",
             target: "wounds",
             type: "untyped",
-            flavor: game.i18n.localize(`PF1.AbilityScore.one${hpAbility.capitalize()}Pen`),
+            flavor: game.i18n.localize(`PF1.AbilityScores.${hpAbility}.Penalty`),
             builtIn: true,
           }),
           new pf1.models.components.MetaChange({

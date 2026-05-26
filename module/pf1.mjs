@@ -626,7 +626,6 @@ Hooks.once("i18nInit", function pf1i18nInit() {
     "timePeriods",
     "effectDurations",
     "durationEndEvents",
-    "savingThrows",
     "ac",
     "featTypes",
     "featTypesPlurals",
@@ -715,8 +714,13 @@ Hooks.once("i18nInit", function pf1i18nInit() {
   const doLocalize = (obj, cat) => {
     // Create tuples of (key, localized object/string)
     const localized = Object.entries(obj).map(([key, value]) => {
-      if (typeof value === "string") return [key, game.i18n.localize(value)];
-      else if (typeof value === "object") return [key, doLocalize(value, `${cat}.${key}`)];
+      if (typeof value === "string") {
+        if (value === "") return [key, ""];
+        if (import.meta.env.DEV) {
+          if (!game.i18n.has(value)) console.warn(`${cat} : "${value}" is not valid i18n key`);
+        }
+        return [key, game.i18n.localize(value)];
+      } else if (typeof value === "object") return [key, doLocalize(value, `${cat}.${key}`)];
       return [key, value];
     });
 
@@ -772,6 +776,7 @@ Hooks.once("i18nInit", function pf1i18nInit() {
     "buffTargetCategories",
     "contextNoteTargets",
     "contextNoteCategories",
+    "savingThrows",
     "ageCategories",
     "chatNotes",
     "vehicleMaterials",

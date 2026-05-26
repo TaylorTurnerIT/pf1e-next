@@ -151,14 +151,6 @@ export function getBuffTargets(type, { actor, item } = {}) {
   // Append spell targets
   const allowSpells = isValidChangeTarget(pf1.config.buffTargetCategories.spell, { actor, item }).valid;
 
-  // BUG: This is no longer valid
-  const books = actor?.system.spells ?? {
-    primary: { label: game.i18n.localize("PF1.SpellBookPrimary") },
-    secondary: { label: game.i18n.localize("PF1.SpellBookSecondary") },
-    tertiary: { label: game.i18n.localize("PF1.SpellBookTertiary") },
-    spelllike: { label: game.i18n.localize("PF1.SpellBookSpelllike") },
-  };
-
   // Get actor specific spell targets
   const spellTargets = actor?._spellbookTargets ?? [];
 
@@ -166,6 +158,8 @@ export function getBuffTargets(type, { actor, item } = {}) {
   for (const schoolId of Object.keys(pf1.config.spellSchools)) {
     spellTargets.push(`dc.school.${schoolId}`, `cl.school.${schoolId}`);
   }
+
+  const books = actor?.system.spells ?? {};
 
   for (const s of spellTargets) {
     const re = /^(?<key>\w+)(?:\.(?<category>\w+))?\.(?<subKey>\w+)$/.exec(s);
