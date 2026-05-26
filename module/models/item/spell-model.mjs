@@ -1300,6 +1300,15 @@ export class SpellModel extends ActionItemModel {
   getLabels(labels, options) {
     super.getLabels(labels, options);
 
+    // Spell Level, School, and Components
+    labels.level = pf1.config.spellLevels[this.level];
+    labels.school = pf1.config.spellSchools[this.school];
+    labels.subschool = pf1.utils.i18n.join([...(this.subschool.names ?? [])]);
+    labels.components = this.getSpellComponents({ compact: true }).join(" ");
+    labels.descriptors = pf1.utils.i18n.join([...(this.descriptors.names ?? [])], "conjunction", false);
+
+    labels.sr = (this.sr === true ? game.i18n.localize("PF1.Yes") : game.i18n.localize("PF1.No")).toLocaleLowerCase();
+
     if (this.components.divineFocus) {
       labels.divineFocus = pf1.config.divineFocus[this.components.divineFocus];
     }
@@ -1311,7 +1320,7 @@ export class SpellModel extends ActionItemModel {
 
     options.rollData ||= result.rollData;
 
-    result.labels = this.getLabels(options);
+    result.labels = this.parent.getLabels(options);
 
     // Set information about when the spell is learned
     result.learnedAt = {};

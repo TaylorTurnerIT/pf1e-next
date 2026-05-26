@@ -1044,19 +1044,6 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
     return this.limitedCantrips !== true;
   }
 
-  getLabels(labels, options) {
-    super.getLabels(labels, options);
-
-    // Spell Level, School, and Components
-    labels.level = pf1.config.spellLevels[this.level];
-    labels.school = pf1.config.spellSchools[this.school];
-    labels.subschool = pf1.utils.i18n.join([...(this.subschool.names ?? [])]);
-    labels.components = this.getSpellComponents({ compact: true }).join(" ");
-    labels.descriptors = pf1.utils.i18n.join([...(this.descriptors.names ?? [])], "conjunction", false);
-
-    labels.sr = (this.sr === true ? game.i18n.localize("PF1.Yes") : game.i18n.localize("PF1.No")).toLocaleLowerCase();
-  }
-
   get inUse() {
     foundry.utils.logCompatibilityWarning("Spellbook#inUse is deprecated with no replacement.", {
       since: "PF1 vNEXT",
