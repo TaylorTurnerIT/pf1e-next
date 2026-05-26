@@ -339,7 +339,10 @@
 
         :is(.compendium-loading, .compendium-message) {
           display: flex;
-          line-height: 100px;
+          flex-flow: row nowrap;
+          line-height: 1.5;
+          gap: 0.3rem;
+
           font-size: var(--font-size-28);
           position: sticky;
           align-items: center;
