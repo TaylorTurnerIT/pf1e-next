@@ -812,8 +812,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
    * @param {object} state
    */
   _syncPartState(partId, newElement, priorElement, state) {
-    // HACK: Workaround for a bug in core root element handling for refocus
-    super._syncPartState(partId, priorElement, priorElement, state);
+    super._syncPartState(partId, newElement, priorElement, state);
 
     // Restore caret position for search input
     if (state.focus && state.focusRange?.length === 2) {
