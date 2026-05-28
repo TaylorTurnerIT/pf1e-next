@@ -315,6 +315,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       },
       tabs: {},
       showIdentified: this.showIdentified,
+      isEnhanced: system.getEnhancement?.().total > 0,
     };
 
     if (!foundry.utils.isEmpty(this.item.system._pending)) {
@@ -951,12 +952,33 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     const one = system.getValue({ single: true, forceUnidentified: !identified });
     const base = system.getValue({ base: true, forceUnidentified: !identified });
 
+    const parts = [];
+
+    if (system.masterwork) {
+      const mwkCost = system.getMasterworkCost();
+      parts.push({
+        label: game.i18n.localize("PF1.Masterwork"),
+        value: pf1.utils.currency.format({ [baseUnit]: mwkCost }),
+      });
+    }
+
+    if (identified) {
+      const enhCost = system.getEnhancementCost(0, true);
+      if (enhCost) {
+        parts.push({
+          label: game.i18n.localize("PF1.Enhancement.Label"),
+          value: pf1.utils.currency.format({ [baseUnit]: enhCost }),
+        });
+      }
+    }
+
     const html = await foundry.applications.handlebars.renderTemplate(
       "systems/pf1/templates/tooltips/item-price-tooltip.hbs",
       {
         quantity: system.quantity,
         one,
         base,
+        parts,
         labels: {
           base: pf1.utils.currency.format({ [baseUnit]: base }),
           one: pf1.utils.currency.format({ [baseUnit]: one }),

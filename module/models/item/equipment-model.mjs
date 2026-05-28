@@ -237,6 +237,11 @@ export class EquipmentModel extends PhysicalItemModel {
     this.armor.material.normal ??= {};
     this.armor.material.normal.custom ??= false;
     this.armor.material.addon ??= new Set();
+
+    // Ensure masterwork state is correct
+    if (this.masterwork === false) {
+      if (this.getEnhancement().total > 0) this.masterwork = true;
+    }
   }
 
   prepareDerivedData() {
@@ -371,6 +376,42 @@ export class EquipmentModel extends PhysicalItemModel {
   }
 
   // SYSTEM FUNCTION OVERRIDES
+
+  /** @inheritDoc */
+  getComponentsCost(base, identified) {
+    identified ??= this.showIdentified;
+
+    let value = super.getComponentsCost(base, identified);
+
+    if (identified) {
+      if (this.armor.enh > 0) {
+        value += this.getEnhancementCost(this.armor.enh);
+      }
+    }
+
+    return value;
+  }
+
+  /** @inheritDoc */
+  getEnhancementCost(bonus, additive = false) {
+    if (!this.isArmor) return 0;
+
+    if (additive) bonus += this.enh;
+    const enhCosts = pf1.config.itemEnhancement.cost.equipment;
+    const enhTyped = enhCosts[this.subType] ?? enhCosts.default;
+    return enhTyped[bonus - 1] ?? 0;
+  }
+
+  /** @inheritDoc */
+  getEnhancement() {
+    const enh = this.isArmor ? this.armor.enh : 0;
+
+    return {
+      bonus: enh,
+      virtual: enh,
+      total: enh,
+    };
+  }
 
   /** @inheritDoc */
   get isProficient() {

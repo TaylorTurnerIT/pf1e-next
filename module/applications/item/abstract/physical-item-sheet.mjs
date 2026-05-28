@@ -147,9 +147,9 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
           sort: 5_000,
           isNumber: true,
           isRelative: true,
-          name: "system.price",
+          name: "system.price.base",
           label: game.i18n.localize("PF1.Price.Label"),
-          value: item.system.getValue({ inLowestDenomination: false }),
+          value: system.getValue({ inLowestDenomination: false }),
           decimals: priceDecimals,
           tooltip: "price",
           id: "data-price",
@@ -162,9 +162,9 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
           sort: 6_000,
           isNumber: true,
           isRelative: true,
-          name: "system.unidentified.price",
+          name: "system.unidentified.price.base",
           label: game.i18n.localize("PF1.Unidentified.Price"),
-          value: item.system.getValue({ forceUnidentified: true, inLowestDenomination: false }),
+          value: system.getValue({ forceUnidentified: true, inLowestDenomination: false }),
           decimals: priceDecimals,
           tooltip: "unidprice",
           id: "data-unidentifiedPrice",
@@ -179,9 +179,9 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
         sort: 5_000,
         isNumber: true,
         isRelative: true,
-        name: "system.price",
+        name: "system.price.base",
         label: game.i18n.localize("PF1.Price.Label"),
-        value: item.system.getValue(),
+        value: system.getValue(),
         decimals: priceDecimals,
         tooltip: "price",
         id: "data-price",
@@ -198,7 +198,7 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
         name: "system.unidentified.price",
         fakeName: true,
         label: game.i18n.localize("PF1.Price.Label"),
-        value: item.system.getValue({ inLowestDenomination: false }),
+        value: system.getValue({ inLowestDenomination: false }),
         decimals: priceDecimals,
         tooltip: "price",
         id: "data-price",
@@ -261,7 +261,7 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
 
     let disableEquipping = false;
     if (item.inContainer) {
-      if (item.system.canEquip === false) disableEquipping = true;
+      if (system.canEquip === false) disableEquipping = true;
       else if (context.isImplant) disableEquipping = true;
     }
 
@@ -285,8 +285,8 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
         isBoolean: true,
         name: "system.carried",
         label: game.i18n.localize("PF1.Carried"),
-        value: system.carried || item.system.implanted || false,
-        disabled: item.inContainer || item.system.implanted || false,
+        value: system.carried || system.implanted || false,
+        disabled: item.inContainer || system.implanted || false,
       }
     );
 
@@ -358,8 +358,8 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
     const priceDecimals = pf1.utils.internal.decimalPlaces(pf1.config.currency.standardRate);
 
     // Adjust with quantity
-    this._relativeInput(name, "price", system, { min: 0, quantity: true, decimals: priceDecimals });
-    this._relativeInput(name, "unidentified.price", system, { min: 0, quantity: true, decimals: priceDecimals });
+    this._relativeInput(name, "price.base", system, { min: 0, quantity: true, decimals: priceDecimals });
+    this._relativeInput(name, "unidentified.price.base", system, { min: 0, quantity: true, decimals: priceDecimals });
 
     // Adjust current and max HP relatively
     this._relativeInput(name, "hp.value", system, { min: 0, current: this.item.system.hp?.value });

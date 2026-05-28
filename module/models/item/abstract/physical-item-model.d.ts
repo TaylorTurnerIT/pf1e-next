@@ -102,5 +102,7 @@ declare module "./physical-item-model.mjs" {
         unit?: CoinType;
       };
     };
+
+    parent: pf1.documents.ItemPF<PhysicalItemModel>;
   }
 }

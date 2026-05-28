@@ -6,4 +6,9 @@
     <label>{{localize "PF1.StackDetails.PerItem"}}</label>
     <span class="value">{{labels.one}}</span>
   {{/if}}
+
+  {{#each parts}}
+    <label>{{label}}</label>
+    <span class="value">{{value}}</span>
+  {{/each}}
 </section>

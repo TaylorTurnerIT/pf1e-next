@@ -1,5 +1,14 @@
 import { ActionItemModel } from "./action-item-model.mjs";
 
+function getPriceStructure() {
+  const fields = foundry.data.fields;
+
+  return new fields.SchemaField({
+    base: new fields.NumberField({ min: 0, required: false, initial: 0 }),
+    unit: new fields.StringField({ required: false, blank: false, initial: () => pf1.config.currency.standard }),
+  });
+}
+
 /**
  * Abstract model for physical items.
  *
@@ -46,7 +55,7 @@ export class PhysicalItemModel extends ActionItemModel {
         },
         { ...optional }
       ),
-      price: new fields.NumberField({ min: 0, ...optional }),
+      price: getPriceStructure(),
       size: new fields.StringField({ blank: false, ...optional }),
       resizing: new fields.BooleanField({ ...optional }),
       // Status
@@ -60,7 +69,7 @@ export class PhysicalItemModel extends ActionItemModel {
       identified: new fields.BooleanField({ ...optional }),
       unidentified: new fields.SchemaField(
         {
-          price: new fields.NumberField({ min: 0, ...optional }),
+          price: getPriceStructure(),
           name: new fields.StringField({ ...optional }),
         },
         { ...optional }
@@ -323,6 +332,20 @@ export class PhysicalItemModel extends ActionItemModel {
       }
     }
 
+    // price -> price.base
+    // @since PF1 vNEXT
+    if (typeof source.price === "number") {
+      source.price = { base: source.price };
+      source._pending ??= {};
+      source._pending.price = true;
+    }
+    // unidentified.price -> unidentified.price.base
+    if (typeof source.unidentified?.price === "number") {
+      source.unidentified.price = { base: source.unidentified.price };
+      source._pending ??= {};
+      source._pending.price = true;
+    }
+
     return source;
   }
 
@@ -330,7 +353,11 @@ export class PhysicalItemModel extends ActionItemModel {
   static pruneData(source) {
     if (source.quantity === 1) delete source.quantity;
 
-    if (!source.price) delete source.price;
+    if (source.price) {
+      if (!(source.price.base > 0)) {
+        delete source.price;
+      }
+    }
 
     if (source.aura) {
       if (!source.aura.custom) delete source.aura.custom;
@@ -361,7 +388,9 @@ export class PhysicalItemModel extends ActionItemModel {
 
     if (source.unidentified) {
       if (!source.unidentified.name) delete source.unidentified.name;
-      if (!source.unidentified.price) delete source.unidentified.price;
+      if (!(source.unidentified.price?.base > 0)) {
+        delete source.unidentified.price;
+      }
       if (foundry.utils.isEmpty(source.unidentified)) delete source.unidentified;
     }
 
@@ -411,9 +440,11 @@ export class PhysicalItemModel extends ActionItemModel {
     this.cursed ??= false;
     this.identified ??= true;
 
-    this.price ??= 0;
+    this.price.base ??= 0;
+
     this.unidentified ??= {};
-    this.unidentified.price ??= 0;
+    this.unidentified.price ??= {};
+    this.unidentified.price.base ??= 0;
     this.unidentified.name ||= this.parent.name;
 
     this.equipped ??= true;
@@ -671,30 +702,43 @@ export class PhysicalItemModel extends ActionItemModel {
       maximized = true;
     }
 
+    const standardUnit = pf1.config.currency.standard;
+
     const hasFiniteCharges = this.hasFiniteCharges;
     const maxChargesValue = hasFiniteCharges ? this.maxCharges : 0;
     const remainingCharges = hasFiniteCharges ? (maximized ? maxChargesValue : this.charges) : 0;
 
     const getActualValue = (identified = true, maxCharges = false) => {
       let value;
-      if (identified) value = this.price || 0;
-      else value = this.unidentified?.price || 0;
+      if (identified) {
+        const rate = pf1.config.currency.rate[this.price.unit || standardUnit] ?? 1;
+        value = this.price.base * rate;
+      } else {
+        const rate = pf1.config.currency.rate[this.unidentified.price.unit || standardUnit] ?? 1;
+        value = this.unidentified.price.base * rate;
+      }
 
       // Add charge price
       if (identified && hasFiniteCharges) {
         let charges = maxCharges ? maxChargesValue : remainingCharges;
         if (!Number.isFinite(charges) || charges < 0) charges = 0;
-        value += (this.uses?.pricePerUse ?? 0) * charges;
+        const chargeCost = this.uses?.pricePerUse ?? 0;
+        if (chargeCost) {
+          value += chargeCost * pf1.config.currency.standardRate * charges;
+        }
       }
-
-      // Do math in lowest unit to avoid rounding errors
-      value *= pf1.config.currency.standardRate;
 
       if (base) return value;
 
-      // Apply cost multiplier
+      const baseValue = value;
+
+      // Apply cost multiplier to the base value
       value *= this.getCostMultiplier();
 
+      // Add component values without above multiplication
+      value += this.getComponentsCost(baseValue, identified);
+
+      // Other cost multipliers that affect everything
       if (this.isBroken) value *= pf1.config.costMultipliers.broken;
       if (this.timeworn) {
         if (hasFiniteCharges && remainingCharges === 0) value *= pf1.config.costMultipliers.depleted;
@@ -731,6 +775,72 @@ export class PhysicalItemModel extends ActionItemModel {
 
     if (inLowestDenomination) return result;
     return result / pf1.config.currency.standardRate;
+  }
+
+  /**
+   * Get total cost of all components
+   *
+   * @experimental
+   * @protected
+   * @param {number} base - Base value
+   * @param {boolean} identified
+   * @returns {number} - Cost in lowest denomination
+   */
+  getComponentsCost(base, identified) {
+    let value = 0;
+
+    if (this.masterwork) {
+      value += this.getMasterworkCost();
+    }
+
+    // TODO: Material value
+
+    return value;
+  }
+
+  /**
+   * Get total enhancement cost for given bonus
+   *
+   * @experimental
+   * @abstract
+   * @protected
+   * @param {number} bonus
+   * @param {boolean} additive - Is the bonus additive to existing?
+   * @returns {number}
+   */
+  getEnhancementCost(bonus, additive = false) {
+    return 0;
+  }
+
+  /**
+   * Get value of masterwork component
+   *
+   * @todo - Turn masterwork toggle into a true component
+   * @experimental
+   * @protected
+   * @returns {number} - Cost in lowest denomination
+   */
+  getMasterworkCost() {
+    const mw = pf1.config.masterwork.cost;
+    const mwType = mw[this.parent.type];
+    const mwCost = mwType[this.subType] ?? mwType.default ?? mw.default ?? 0;
+    return mwCost * pf1.config.currency.standardRate;
+  }
+
+  /**
+   * Get Enhancement details
+   *
+   * @experimental
+   * @abstract
+   * @protected
+   * @returns {{bonus:number,virtual:number,total:number}}
+   */
+  getEnhancement() {
+    return {
+      bonus: 0,
+      virtual: 0,
+      total: 0,
+    };
   }
 
   /** @inheritDoc */

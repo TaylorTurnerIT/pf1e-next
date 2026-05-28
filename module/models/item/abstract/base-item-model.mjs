@@ -12,7 +12,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
   /**
    * If present, prepareBaseData() has not run yet.
    *
-   * Basic guard against attempting to prepare data fro contained items or the like before the item is ready for it.
+   * Basic guard against attempting to prepare data from contained items or the like before the item is ready for it.
    *
    * @internal
    */
@@ -111,6 +111,11 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
         },
         { ...optional }
       ),
+      /**
+       * Tracker for pending fragile migrations.
+       *
+       * Data is lost if these are not committed before alteration.
+       */
       _pending: new fields.ObjectField({
         initial: undefined,
       }),
@@ -715,6 +720,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
 
     this.#addShims();
 
+    if (foundry.utils.isEmpty(this._pending)) delete this._pending;
     delete this._dirty;
   }
 

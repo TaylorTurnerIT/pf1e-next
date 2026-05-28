@@ -1569,6 +1569,36 @@ export const currency = /** @type {const} */ ({
 });
 
 /**
+ * Masterworking details
+ */
+export const masterwork = /** @type {const} */ ({
+  cost: {
+    default: 0,
+    weapon: {
+      default: 30_0,
+    },
+    equipment: {
+      armor: 15_0,
+      shield: 15_0,
+    },
+  },
+});
+
+/**
+ * Item enhancement details
+ */
+export const itemEnhancement = /** @type {const} */ ({
+  cost: {
+    weapon: {
+      default: [2_000, 8_000, 18_000, 32_000, 50_000, 72_000, 98_000, 128_000, 162_000, 200_000],
+    },
+    equipment: {
+      default: [1_000, 4_000, 9_000, 16_000, 25_000, 36_000, 49_000, 64_000, 81_000, 100_000],
+    },
+  },
+});
+
+/**
  * Resultant armor types for an actor's worn armor as per their roll data
  *
  * @see {@link ActorPF.getRollData ActorRollData.armor.type}

@@ -139,10 +139,52 @@ export class WeaponModel extends PhysicalItemModel {
     this.masterwork ??= false;
     this.nonhumanoid ??= false;
 
+    // Ensure masterwork state is correct
+    if (this.masterwork === false) {
+      if (this.getEnhancement().total > 0) this.masterwork = true;
+    }
+
     this.properties ??= new Set();
   }
 
   // SYSTEM FUNCTION OVERRIDES
+
+  /** @inheritDoc */
+  getComponentsCost(base, identified) {
+    identified ??= this.showIdentified;
+
+    let value = super.getComponentsCost(base, identified);
+
+    if (identified) {
+      if (this.enh > 0) {
+        value += this.getEnhancementCost(this.enh);
+      }
+    }
+
+    return value;
+  }
+
+  /** @inheritDoc */
+  getEnhancementCost(bonus, additive = false) {
+    if (additive) bonus += this.enh;
+
+    const enhCosts = pf1.config.itemEnhancement.cost.weapon;
+    const enhTyped = enhCosts[this.subType] ?? enhCosts.default;
+    const enhCost = enhTyped[bonus - 1] ?? 0;
+
+    return enhCost * pf1.config.currency.standardRate;
+  }
+
+  /** @inheritDoc */
+  getEnhancement() {
+    const enh = this.enh;
+
+    return {
+      bonus: enh,
+      virtual: enh,
+      total: enh,
+    };
+  }
 
   /**
    * @inheritDoc
