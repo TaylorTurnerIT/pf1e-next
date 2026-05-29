@@ -569,6 +569,10 @@ export class EquipmentModel extends PhysicalItemModel {
     let bodyContent = "";
     if (body) {
       bodyContent = identified ? this.description.value : this.description.unidentified;
+      if (!bodyContent?.length) {
+        const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoDescription") + "</p>";
+        bodyContent = noDesc;
+      }
 
       const elem = document.createElement("section");
       elem.classList.add("description-content");

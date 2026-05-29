@@ -461,6 +461,7 @@ export class ClassModel extends BaseItemModel {
       const elem = document.createElement("section");
       elem.classList.add("description-content");
       elem.innerHTML = bodyContent;
+
       bodyContent = elem.outerHTML;
     }
 

@@ -229,6 +229,10 @@ export class ImplantModel extends PhysicalItemModel {
     let bodyContent = "";
     if (body) {
       bodyContent = this.description.value;
+      if (!bodyContent?.length) {
+        const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoDescription") + "</p>";
+        bodyContent = noDesc;
+      }
 
       const elem = document.createElement("section");
       elem.classList.add("description-content");

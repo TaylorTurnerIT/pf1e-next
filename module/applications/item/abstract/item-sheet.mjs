@@ -527,29 +527,28 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     };
 
     // Main descriptions
+    const descOpts = { rollData, header: false, footer: false, body: true, isolated, identified: true };
+
     const pIdentDesc = this.showIdentified
       ? await this.item
-          .getDescription({
-            rollData,
-            header: false,
-            footer: false,
-            body: true,
-            isolated,
-            identified: true,
-          })
+          .getDescription(descOpts)
           .then(async (desc) => await CONFIG.ux.TextEditor.enrichHTML(desc, enrichOptions))
           .then((html) => {
-            context.descriptionHTML.identified = html || noDesc;
+            context.descriptionHTML.identified = html;
           })
       : null;
 
-    const unidentDesc = system.description?.unidentified;
+    let pUnidentDesc;
+    if ("unidentified" in system.schema.fields.description.fields) {
+      const descOptsUnident = { ...descOpts, identified: false };
 
-    const pUnidentDesc = unidentDesc
-      ? CONFIG.ux.TextEditor.enrichHTML(unidentDesc, enrichOptions).then((html) => {
-          context.descriptionHTML.unidentified = html || noDesc;
-        })
-      : null;
+      pUnidentDesc = await this.item
+        .getDescription(descOptsUnident)
+        .then(async (desc) => await CONFIG.ux.TextEditor.enrichHTML(desc, enrichOptions))
+        .then((html) => {
+          context.descriptionHTML.unidentified = html;
+        });
+    }
 
     // Instructions
     const instrDesc = system.description?.instructions;

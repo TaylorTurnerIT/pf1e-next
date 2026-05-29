@@ -932,12 +932,23 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     isolated = false,
     identified = false,
   } = {}) {
+    let bodyContent = "";
+
     if (body) {
-      if (identified) return this._source.description?.value;
-      return this.description.value;
+      bodyContent = this.description.value;
+      if (!bodyContent?.length) {
+        const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoDescription") + "</p>";
+        bodyContent = noDesc;
+      }
+
+      const elem = document.createElement("section");
+      elem.classList.add("description-content");
+      elem.innerHTML = bodyContent;
+
+      bodyContent = elem.outerHTML;
     }
 
-    return "";
+    return bodyContent;
   }
 
   /**
