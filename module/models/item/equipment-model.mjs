@@ -241,6 +241,14 @@ export class EquipmentModel extends PhysicalItemModel {
     // Ensure masterwork state is correct
     if (this.masterwork === false) {
       if (this.getEnhancement().total > 0) this.masterwork = true;
+      else {
+        const material = pf1.registry.materials.get(this.normalMaterial);
+        if (material?.masterwork) this.masterwork = true;
+        else {
+          const addonMwk = this.addonMaterial.some((m) => pf1.registry.materials.get(m)?.masterwork);
+          if (addonMwk) this.masterwork = true;
+        }
+      }
     }
   }
 
@@ -378,28 +386,16 @@ export class EquipmentModel extends PhysicalItemModel {
   // SYSTEM FUNCTION OVERRIDES
 
   /** @inheritDoc */
-  getComponentsCost(base, identified) {
-    identified ??= this.showIdentified;
-
-    let value = super.getComponentsCost(base, identified);
-
-    if (identified) {
-      if (this.armor.enh > 0) {
-        value += this.getEnhancementCost(this.armor.enh);
-      }
-    }
-
-    return value;
-  }
-
-  /** @inheritDoc */
   getEnhancementCost(bonus, additive = false) {
     if (!this.isArmor) return 0;
 
     if (additive) bonus += this.enh;
     const enhCosts = pf1.config.itemEnhancement.cost.equipment;
     const enhTyped = enhCosts[this.subType] ?? enhCosts.default;
-    return enhTyped[bonus - 1] ?? 0;
+
+    const cost = enhTyped[bonus - 1] ?? 0;
+
+    return cost * pf1.config.currency.standardRate;
   }
 
   /** @inheritDoc */
@@ -439,7 +435,7 @@ export class EquipmentModel extends PhysicalItemModel {
    * @since PF1 vNEXT
    * @inheritdoc
    */
-  getCostMultiplier() {
+  getSizeCostMultiplier() {
     if (!this.isArmor) return 1;
 
     return this._getArmorCostMultiplier();

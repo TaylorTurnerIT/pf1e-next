@@ -709,13 +709,13 @@ export class PhysicalItemModel extends ActionItemModel {
     const remainingCharges = hasFiniteCharges ? (maximized ? maxChargesValue : this.charges) : 0;
 
     const getActualValue = (identified = true, maxCharges = false) => {
-      let value;
+      let baseValue;
       if (identified) {
         const rate = pf1.config.currency.rate[this.price.unit || standardUnit] ?? 1;
-        value = this.price.base * rate;
+        baseValue = this.price.base * rate;
       } else {
         const rate = pf1.config.currency.rate[this.unidentified.price.unit || standardUnit] ?? 1;
-        value = this.unidentified.price.base * rate;
+        baseValue = this.unidentified.price.base * rate;
       }
 
       // Add charge price
@@ -724,26 +724,32 @@ export class PhysicalItemModel extends ActionItemModel {
         if (!Number.isFinite(charges) || charges < 0) charges = 0;
         const chargeCost = this.uses?.pricePerUse ?? 0;
         if (chargeCost) {
-          value += chargeCost * pf1.config.currency.standardRate * charges;
+          baseValue += chargeCost * pf1.config.currency.standardRate * charges;
         }
       }
 
-      if (base) return value;
+      if (base) return baseValue;
 
-      const baseValue = value;
+      // Get price components
+      const parts = this.getPriceComponents({
+        base: baseValue,
+        identified,
+        depleted: hasFiniteCharges && remainingCharges === 0,
+      });
 
-      // Apply cost multiplier to the base value
-      value *= this.getCostMultiplier();
-
-      // Add component values without above multiplication
-      value += this.getComponentsCost(baseValue, identified);
-
-      // Other cost multipliers that affect everything
-      if (this.isBroken) value *= pf1.config.costMultipliers.broken;
-      if (this.timeworn) {
-        if (hasFiniteCharges && remainingCharges === 0) value *= pf1.config.costMultipliers.depleted;
-        else value *= pf1.config.costMultipliers.timeworn;
+      let value = 0;
+      for (const part of parts) {
+        // TODO
+        switch (part.type) {
+          case "flat":
+            value += part.value;
+            break;
+          case "mult":
+            value *= part.value;
+            break;
+        }
       }
+
       return value;
     };
 
@@ -778,24 +784,165 @@ export class PhysicalItemModel extends ActionItemModel {
   }
 
   /**
-   * Get total cost of all components
+   * Get price components
    *
    * @experimental
    * @protected
-   * @param {number} base - Base value
-   * @param {boolean} identified
-   * @returns {number} - Cost in lowest denomination
+   * @param {object} options
+   * @param {number} options.base - Base value
+   * @param {boolean} options.identified
+   * @param {boolean} options.depleted
+   * @returns {Array<PriceComponent>} - Components in order
    */
-  getComponentsCost(base, identified) {
-    let value = 0;
+  getPriceComponents({ base, identified = false, depleted = false } = {}) {
+    const parts = [
+      {
+        id: "base",
+        label: "PF1.Base", // TODO: i18n
+        type: "flat",
+        value: base,
+      },
+    ];
 
-    if (this.masterwork) {
-      value += this.getMasterworkCost();
+    // Size multiplier
+    const sizeMult = this.getSizeCostMultiplier();
+    if (sizeMult !== 1) {
+      parts.push({
+        id: "size",
+        label: "PF1.Size", // TODO: i18n
+        type: "mult",
+        value: sizeMult,
+      });
     }
 
-    // TODO: Material value
+    const material = pf1.registry.materials.get(this.normalMaterial);
+    const mprice = material?.getPrice(this.parent);
 
-    return value;
+    if (identified && material) {
+      // Price multiplier from material must be done before masterwork component
+      if (mprice.multiplier !== 1) {
+        parts.push({
+          id: "material.mult",
+          label: material.name,
+          detail: "PF1.Multiplier", // TODO: i18n
+          type: "mult",
+          value: mprice.multiplier,
+        });
+      }
+    }
+
+    // Mastework cost
+    if (this.masterwork) {
+      // Included with material
+      if (material?.price.masterwork) {
+        parts.push({
+          id: "masterwork",
+          label: "PF1.Masterwork", // TODO: i18n
+          type: "builtIn",
+        });
+      }
+      // Normal
+      else {
+        parts.push({
+          id: "masterwork",
+          label: "PF1.Masterwork", // TODO: i18n
+          type: "flat",
+          value: this.getMasterworkCost(),
+        });
+      }
+    }
+
+    const enh = this.getEnhancement();
+
+    if (identified) {
+      // Material
+      // TODO: Addons
+      if (material) {
+        // All material info is in gold
+        const sRate = pf1.config.currency.standardRate;
+
+        if (mprice.flat) {
+          parts.push({
+            id: "material.cost",
+            label: material.name,
+            detail: "PF1.Cost",
+            type: "flat",
+            value: mprice.flat * sRate,
+          });
+        } else if (mprice.perPound) {
+          parts.push({
+            id: "material.perPound",
+            label: material.name,
+            detail: "PF1.PerPound", // TODO: i18n
+            type: "flat",
+            value: this.weight.total * (mprice.perPound * sRate),
+          });
+        }
+        if (mprice.enhancement && enh.total > 0) {
+          parts.push({
+            id: "material.enh",
+            label: material.name,
+            detail: "PF1.Enhancement.Label", // TODO: i18n
+            type: "flat",
+            value: mprice.enhancement * sRate,
+          });
+        }
+      }
+
+      if (enh.total > 0) {
+        const enhCost = this.getEnhancementCost(enh.total);
+        parts.push({
+          id: "enh",
+          label: "PF1.Enhancement.Label",
+          detail: `+${enh.total}`,
+          type: "flat",
+          value: enhCost,
+        });
+      }
+
+      const addons = [...this.addonMaterial].map((m) => pf1.registry.materials.get(m));
+      for (const addon of addons) {
+        const amprice = addon?.getPrice(this.parent);
+        // TODO: Multiplier, masterwork, perPound, etc. handling for homebrew support?
+        if (amprice) {
+          parts.push({
+            id: "material.addon",
+            label: addon.name,
+            type: "flat",
+            value: amprice.flat,
+          });
+        }
+      }
+    }
+
+    // Other cost multipliers that affect everything
+    if (this.isBroken) {
+      parts.push({
+        id: "broken",
+        label: "PF1.Broken",
+        type: "mult",
+        value: pf1.config.costMultipliers.broken,
+      });
+    }
+    if (this.timeworn) {
+      if (depleted) {
+        parts.push({
+          id: "timeworn.depleted",
+          label: "Timeworn/Depleted",
+          type: "mult",
+          value: pf1.config.costMultipliers.depleted,
+        });
+      } else {
+        parts.push({
+          id: "timeworn",
+          label: "PF1.TimewornDepleted",
+          type: "mult",
+          value: pf1.config.costMultipliers.timeworn,
+        });
+      }
+    }
+
+    return parts;
   }
 
   /**
@@ -806,7 +953,7 @@ export class PhysicalItemModel extends ActionItemModel {
    * @protected
    * @param {number} bonus
    * @param {boolean} additive - Is the bonus additive to existing?
-   * @returns {number}
+   * @returns {number} - Cost in lowest denomination
    */
   getEnhancementCost(bonus, additive = false) {
     return 0;
@@ -958,10 +1105,16 @@ export class PhysicalItemModel extends ActionItemModel {
    *
    * @returns {number} - Multiplier, 1 for most items regardless of size.
    */
-  getCostMultiplier() {
+  getSizeCostMultiplier() {
     return 1;
   }
 
+  /**
+   * Called by {@link getSizeCostMultiplier}
+   *
+   * @internal
+   * @returns {number}
+   */
   _getArmorCostMultiplier() {
     // Scale weight for weapons, armor and shields
     const itemSize = this.size;

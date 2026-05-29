@@ -2952,10 +2952,10 @@ export class ItemPF extends foundry.documents.Item {
   /**
    * @deprecated
    * @category Deprecated
-   * @returns {ReturnType<pf1.models.item.abstract.PhysicalItemModel["getCostMultiplier"]>}
+   * @returns {ReturnType<pf1.models.item.abstract.PhysicalItemModel["getSizeCostMultiplier"]>}
    */
   getCostMultiplier() {
-    return this.system.getCostMultiplier();
+    return this.system.getSizeCostMultiplier();
   }
 
   /**

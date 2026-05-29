@@ -142,27 +142,20 @@ export class WeaponModel extends PhysicalItemModel {
     // Ensure masterwork state is correct
     if (this.masterwork === false) {
       if (this.getEnhancement().total > 0) this.masterwork = true;
+      else {
+        const material = pf1.registry.materials.get(this.normalMaterial);
+        if (material?.masterwork) this.masterwork = true;
+        else {
+          const addonMwk = this.addonMaterial.some((m) => pf1.registry.materials.get(m)?.masterwork);
+          if (addonMwk) this.masterwork = true;
+        }
+      }
     }
 
     this.properties ??= new Set();
   }
 
   // SYSTEM FUNCTION OVERRIDES
-
-  /** @inheritDoc */
-  getComponentsCost(base, identified) {
-    identified ??= this.showIdentified;
-
-    let value = super.getComponentsCost(base, identified);
-
-    if (identified) {
-      if (this.enh > 0) {
-        value += this.getEnhancementCost(this.enh);
-      }
-    }
-
-    return value;
-  }
 
   /** @inheritDoc */
   getEnhancementCost(bonus, additive = false) {
@@ -224,7 +217,7 @@ export class WeaponModel extends PhysicalItemModel {
    * @remarks
    * - Same issues as with {@link getWeightMultiplier weight multiplier}.
    */
-  getCostMultiplier() {
+  getSizeCostMultiplier() {
     // Siege weapons follow their own rules
     if (this.subType === "siege") return 1;
 

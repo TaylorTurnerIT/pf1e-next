@@ -31,7 +31,7 @@ export class Material extends RegistryEntry {
       healthPerInch: new fields.NumberField({ required: false, initial: null, integer: true, min: 0, nullable: true }),
       healthBonus: new fields.NumberField({ required: false, initial: 0, integer: true, min: 0 }),
       healthMultiplier: new fields.NumberField({ required: false, initial: 1, integer: false, positive: true }),
-      masterwork: new fields.BooleanField({ required: false, initial: false }),
+      masterwork: new fields.BooleanField({ required: false, initial: false, label: "Must be masterworked" }),
       allowed: new fields.SchemaField({
         lightBlade: new fields.BooleanField({ required: false, initial: true }),
         oneHandBlade: new fields.BooleanField({ required: false, initial: true }),
@@ -56,6 +56,7 @@ export class Material extends RegistryEntry {
         initial: [],
       }),
       price: new fields.SchemaField({
+        masterwork: new fields.BooleanField({ required: false, initial: false, label: "Masterwork cost is included" }),
         multiplier: new fields.NumberField({ required: false, initial: 1, integer: false, positive: true }),
         perPound: new fields.NumberField({ required: false, initial: 0, integer: false, positive: false }),
         ammunition: new fields.NumberField({ required: false, initial: 0, integer: false, positive: false }),
@@ -194,6 +195,71 @@ export class Material extends RegistryEntry {
 
     return !this.incompatible.has(material.id);
   }
+
+  /**
+   * Price
+   *
+   * @param {pf1.documents.ItemPF} item
+   * @returns {object} - Applicable price info
+   */
+  getPrice(item) {
+    const cat = this.getType(item);
+
+    const flat = this.price[cat];
+    const { perPound, multiplier } = this.price;
+
+    const enhancement = this.price.enhancement[item.type];
+
+    return {
+      flat,
+      perPound,
+      multiplier,
+      enhancement,
+    };
+  }
+
+  /**
+   * Material Target Type
+   *
+   * @param {pf1.documents.ItemPF} item
+   * @returns {MaterialTarget | null} - Precise type or null if none match
+   */
+  getType(item) {
+    switch (item.type) {
+      case "ammo":
+        return "ammunition";
+      case "spell":
+        return "spell";
+      case "weapon":
+      case "attack": {
+        const weaponCategory = item.type === "weapon" ? item.system.weaponSubtype : item.system.weapon?.type;
+
+        switch (weaponCategory) {
+          case "light":
+            return "lightBlade";
+          case "1h":
+            return "oneHandBlade";
+          case "2h":
+            return "twoHandBlade";
+          case "ranged":
+            return "rangedWeapon";
+        }
+        break;
+      }
+      case "equipment": {
+        /** @type {pf1.models.item.EquipmentModel} */
+        const system = item.system;
+        if (system.subType === "shield") {
+          if (system.equipmentSubtype === "other") return "buckler";
+          return "shield";
+        } else if (system.subType === "armor") {
+          return system.equipmentSubtype;
+        }
+      }
+    }
+
+    return null;
+  }
 }
 
 /**
@@ -210,7 +276,7 @@ export class Materials extends Registry {
   /** @inheritdoc */
   static model = Material;
 
-  /** @inheritdoc */
+  /** @inheritDoc */
   static _defaultData = /** @type {const} */ ({
     cloth: {
       hardness: 0,
@@ -228,6 +294,7 @@ export class Materials extends Registry {
       healthPerInch: 40,
       dr: true,
       masterwork: true,
+      masterworkIncluded: true,
       allowed: {
         buckler: false,
         lightShield: false,
@@ -279,6 +346,7 @@ export class Materials extends Registry {
       hardness: 5,
       healthPerInch: 5,
       masterwork: true,
+      masterworkIncluded: true,
       allowed: {
         lightBlade: false,
         oneHandBlade: false,
@@ -419,6 +487,7 @@ export class Materials extends Registry {
       hardness: 10,
       healthPerInch: 30,
       masterwork: true,
+      masterworkIncluded: true,
       allowed: {
         buckler: false,
         lightShield: false,
@@ -460,6 +529,7 @@ export class Materials extends Registry {
       },
       healthMultiplier: 4,
       price: {
+        masterwork: true,
         lightArmor: 750,
         mediumArmor: 1_500,
       },
@@ -541,6 +611,7 @@ export class Materials extends Registry {
         maxDex: 1,
       },
       price: {
+        masterwork: true,
         lightArmor: 1_200,
         mediumArmor: 1_800,
       },
@@ -579,6 +650,7 @@ export class Materials extends Registry {
         towerShield: false,
       },
       price: {
+        masterwork: true,
         ammunition: 15,
         lightWeapon: 600,
         oneHandWeapon: 600,
@@ -602,6 +674,7 @@ export class Materials extends Registry {
         towerShield: false,
       },
       price: {
+        masterwork: true,
         ammunition: 15,
         lightWeapon: 600,
         oneHandWeapon: 600,
@@ -702,6 +775,7 @@ export class Materials extends Registry {
       },
       healthMultiplier: 1.25, // Horacalcum actually has additional multiplier over health per inch
       price: {
+        masterwork: true,
         ammunition: 120,
         lightWeapon: 6_000,
         oneHandWeapon: 6_000,
@@ -827,6 +901,7 @@ export class Materials extends Registry {
         asf: -10,
       },
       price: {
+        masterwork: true,
         perPound: 500, // Non-armor/shield only
         shield: 1_000,
         lightArmor: 1_000,
@@ -945,6 +1020,7 @@ export class Materials extends Registry {
         heavyArmor: false,
       },
       price: {
+        masterwork: true,
         ammunition: 15,
         lightWeapon: 750,
         oneHandWeapon: 750,
@@ -970,6 +1046,7 @@ export class Materials extends Registry {
       },
       healthMultiplier: 0.67,
       price: {
+        masterwork: true,
         perPound: 600,
         ammunition: 120,
         lightWeapon: 6_000,
@@ -995,6 +1072,7 @@ export class Materials extends Registry {
         towerShield: false,
       },
       price: {
+        masterwork: true,
         ammunition: 10,
         lightWeapon: 2_000,
         oneHandWeapon: 2_000,

@@ -65,6 +65,9 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
     context.isPhysical = true;
     context.canMasterwork = true;
 
+    const material = pf1.registry.materials.get(system.normalMaterial);
+    if (material?.masterwork) context.canMasterwork = false;
+
     context.isIdentified = item.system.identified !== false;
     if (context.showIdentified) context.showBothDescriptions = true;
 
@@ -301,6 +304,99 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
         disabled: !game.user.isGM,
       });
     }
+  }
+
+  /** @inheritDoc */
+  async _getSidebarTooltipContent(event, target) {
+    const content = await super._getSidebarTooltipContent(event, target);
+
+    const type = event.target.dataset.tooltipType;
+    switch (type) {
+      case "weight":
+        await this._onHoverWeightTooltip(event, content);
+        break;
+      case "price":
+        await this._onHoverPriceTooltip(event, content);
+        break;
+      case "unidprice":
+        await this._onHoverPriceTooltip(event, content, false);
+        break;
+    }
+    return content;
+  }
+
+  async _onHoverWeightTooltip(event, content) {
+    /** @type {pf1.documents.ItemPF<pf1.models.item.abstract.PhysicalItemModel>} */
+    const item = this.item;
+    const system = item.system;
+
+    const unit = pf1.settings.weight.metric ? pf1.config.weightUnitsShort.kg : pf1.config.weightUnitsShort.lbs;
+
+    // TODO: better i18n support
+
+    // Base weight
+    const mult = this.item.getWeightMultiplier();
+
+    const html = await foundry.applications.handlebars.renderTemplate(
+      "systems/pf1/templates/tooltips/item-weight-tooltip.hbs",
+      {
+        quantity: system.quantity,
+        multiplier: mult,
+        haveMultiplier: mult !== 1,
+        unit,
+        ...system.weight.converted,
+      }
+    );
+
+    content.push(html);
+  }
+
+  async _onHoverPriceTooltip(event, content, identified = true) {
+    /** @type {pf1.models.item.abstract.PhysicalItemModel} */
+    const system = this.item.system;
+
+    const baseUnit = pf1.config.currency.base;
+    const standardUnit = pf1.config.currency.standard;
+
+    const one = system.getValue({ single: true, forceUnidentified: !identified });
+    const base = system.getValue({ base: true, forceUnidentified: !identified });
+
+    const parts = system.getPriceComponents({ base, identified }).map((part) => {
+      switch (part.type) {
+        case "flat":
+          part.formatted = pf1.utils.currency.format({ [baseUnit]: part.value }, { html: true });
+          part.css = "flat-cost";
+          break;
+        case "mult":
+          part.formatted = `×${part.value}`;
+          part.css = "multiplier";
+          break;
+        default:
+          part.formatted = "–";
+          part.css = "built-in";
+          break;
+      }
+
+      return part;
+    });
+
+    parts.shift(); // Remove base
+
+    const html = await foundry.applications.handlebars.renderTemplate(
+      "systems/pf1/templates/tooltips/item-price-tooltip.hbs",
+      {
+        quantity: system.quantity,
+        one,
+        base,
+        parts,
+        labels: {
+          base: pf1.utils.currency.format({ [baseUnit]: base }, { html: true }),
+          one: pf1.utils.currency.format({ [baseUnit]: one }, { html: true }),
+        },
+      }
+    );
+
+    content.push(html);
   }
 
   /**

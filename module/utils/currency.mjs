@@ -128,18 +128,46 @@ export function convert(cp, target, { pad = true } = {}) {
  * @param {Record<CoinType,number>} currency
  * @param {object} [options]
  * @param {boolean} [options.pad] - Add padding result if there's no currencies, by default "0 gp".
+ * @param {boolean} [options.html] - Wrap values and units in HTML elements
  * @returns {string}
  */
-export function format(currency, { pad = true } = {}) {
+export function format(currency, { pad = true, html = false } = {}) {
   const base = pf1.utils.currency.merge(currency, pf1.config.currency.base);
   const totalValue = pf1.utils.currency.uniform(base, { pad: false });
 
-  const inlined = Object.entries(totalValue).map(([key, value]) =>
-    game.i18n.format(`PF1.Currency.Inline.${key}`, { value: pf1.utils.i18n.numberFormat(value) })
-  );
+  const parts = Object.entries(totalValue).map(([key, value]) => {
+    let f = pf1.utils.i18n.numberFormat(value);
+    if (html) f = `<span class="value">${f}</span>`;
+    return game.i18n.format(`PF1.Currency.Inline.${key}`, { value: f });
+  });
 
-  if (inlined.length) return pf1.utils.i18n.join(inlined);
-  if (pad) return game.i18n.format(`PF1.Currency.Inline.${pf1.config.currency.standard}`, { value: 0 });
+  if (pad && parts.length === 0) {
+    let f = 0;
+    if (html) f = `<span class="value">${f}</span>`;
+    parts.push(game.i18n.format(`PF1.Currency.Inline.${pf1.config.currency.standard}`, { value: f }));
+  }
+
+  if (parts.length) {
+    // FIXME: Need better HTML handling
+    if (html) {
+      const div = document.createElement("div");
+      for (const [i, v] of parts.entries()) {
+        div.innerHTML = v;
+
+        for (const n of div.childNodes) {
+          if (n.nodeName === "#text") {
+            const s = document.createElement("span");
+            s.classList.add("unit");
+            s.textContent = n.textContent;
+            n.replaceWith(s);
+          }
+        }
+
+        parts[i] = div.innerHTML;
+      }
+    }
+    return pf1.utils.i18n.join(parts);
+  }
   return "";
 }
 

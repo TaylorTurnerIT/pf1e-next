@@ -83,6 +83,10 @@ declare module "./materials.mjs" {
      * Price modifiers
      */
     price: {
+      /**
+       * Is the masterwork component cost included in the cost of the material?
+       */
+      masterwork: boolean;
       multiplier: number;
       perPound: number;
       ammunition: number;
@@ -120,4 +124,17 @@ declare module "./materials.mjs" {
       bonusPerPound: number;
     };
   }
+
+  type MaterialTarget =
+    | "ammunition"
+    | "lightWeapon"
+    | "oneHandWeapon"
+    | "twoHandWeapon"
+    | "rangedOneHandWeapon"
+    | "rangedTwoHandWeapon"
+    | "shield"
+    | "lightArmor"
+    | "mediumArmor"
+    | "heavyArmor"
+    | "spell";
 }

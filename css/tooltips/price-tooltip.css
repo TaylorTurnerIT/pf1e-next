@@ -7,11 +7,32 @@ aside[role="tooltip"].pf1 {
     label {
       text-align: left;
     }
+
+    .detail {
+      color: var(--color-text-subtle);
+
+      &::before {
+        content: "(";
+      }
+      &::after {
+        content: ")";
+      }
+    }
+
     .multiplier,
     .value {
       text-align: right;
       color: gold;
       white-space: nowrap;
+
+      &.built-in {
+        color: goldenrod;
+      }
+    }
+
+    .unit {
+      text-align: left;
+      color: goldenrod;
     }
   }
 }

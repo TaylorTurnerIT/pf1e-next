@@ -180,6 +180,7 @@ async function _migrateData(item, { marker = true, prune = false, mutate = false
     delete systemUpdate._pending?.changes;
     delete systemUpdate._pending?.scripts;
     delete systemUpdate._pending?.preparation;
+    delete systemUpdate._pending?.price;
     if (foundry.utils.isEmpty(systemUpdate._pending)) {
       delete systemUpdate._pending;
     }

@@ -19,4 +19,6 @@ declare module "./base-registry.mjs" {
      */
     namespace: string;
   }
+
+  interface Registry<Model extends RegistryEntry = RegistryEntry> {}
 }

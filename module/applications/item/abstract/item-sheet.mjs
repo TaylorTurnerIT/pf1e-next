@@ -895,98 +895,15 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   /**
    * Get Sidebar Tooltip Content
    *
-   * @internal
+   * @abstract
+   * @protected
    * @param {PointerEvent} event
    * @param {HTMLElement} target
-   * @returns {string}
+   * @returns {Array<string>}
    */
   async _getSidebarTooltipContent(event, target) {
-    const type = event.target.dataset.tooltipType;
-    const content = [];
-    switch (type) {
-      case "weight":
-        await this._onHoverWeightTooltip(event, content);
-        break;
-      case "price":
-        await this._onHoverPriceTooltip(event, content);
-        break;
-      case "unidprice":
-        await this._onHoverPriceTooltip(event, content, false);
-        break;
-    }
-    return content.join("<br>");
-  }
-
-  async _onHoverWeightTooltip(event, content) {
-    /** @type {pf1.documents.ItemPF<pf1.models.item.abstract.PhysicalItemModel>} */
-    const item = this.item;
-    const system = item.system;
-
-    const unit = pf1.settings.weight.metric ? pf1.config.weightUnitsShort.kg : pf1.config.weightUnitsShort.lbs;
-
-    // TODO: better i18n support
-
-    // Base weight
-    const mult = this.item.getWeightMultiplier();
-
-    const html = await foundry.applications.handlebars.renderTemplate(
-      "systems/pf1/templates/tooltips/item-weight-tooltip.hbs",
-      {
-        quantity: system.quantity,
-        multiplier: mult,
-        haveMultiplier: mult !== 1,
-        unit,
-        ...system.weight.converted,
-      }
-    );
-
-    content.push(html);
-  }
-
-  async _onHoverPriceTooltip(event, content, identified = true) {
-    /** @type {pf1.models.item.abstract.PhysicalItemModel} */
-    const system = this.item.system;
-
-    const baseUnit = pf1.config.currency.base;
-
-    const one = system.getValue({ single: true, forceUnidentified: !identified });
-    const base = system.getValue({ base: true, forceUnidentified: !identified });
-
-    const parts = [];
-
-    if (system.masterwork) {
-      const mwkCost = system.getMasterworkCost();
-      parts.push({
-        label: game.i18n.localize("PF1.Masterwork"),
-        value: pf1.utils.currency.format({ [baseUnit]: mwkCost }),
-      });
-    }
-
-    if (identified) {
-      const enhCost = system.getEnhancementCost(0, true);
-      if (enhCost) {
-        parts.push({
-          label: game.i18n.localize("PF1.Enhancement.Label"),
-          value: pf1.utils.currency.format({ [baseUnit]: enhCost }),
-        });
-      }
-    }
-
-    const html = await foundry.applications.handlebars.renderTemplate(
-      "systems/pf1/templates/tooltips/item-price-tooltip.hbs",
-      {
-        quantity: system.quantity,
-        one,
-        base,
-        parts,
-        labels: {
-          base: pf1.utils.currency.format({ [baseUnit]: base }),
-          one: pf1.utils.currency.format({ [baseUnit]: one }),
-        },
-      }
-    );
-
-    content.push(html);
+    // const type = event.target.dataset.tooltipType;
+    return [];
   }
 
   /**
@@ -2194,10 +2111,10 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
    */
   async _onDisplaySidebarTooltip(event, target) {
     const content = await this._getSidebarTooltipContent(event, target);
-    if (!content) return;
+    if (!content?.length) return;
 
     const template = document.createElement("template");
-    template.innerHTML = content;
+    template.innerHTML = content.join("<br>");
 
     game.tooltip.activate(target, {
       html: template.content,

@@ -105,4 +105,11 @@ declare module "./physical-item-model.mjs" {
 
     parent: pf1.documents.ItemPF<PhysicalItemModel>;
   }
+
+  type PriceComponent = {
+    label: string;
+    detail?: string;
+    type: "flat" | "mult" | "builtIn";
+    value: number;
+  };
 }
