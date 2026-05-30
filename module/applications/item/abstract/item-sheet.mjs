@@ -122,14 +122,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   static PARTS = {
     main: {
       root: true,
-      scrollable: [
-        ".tab.description .description-text",
-        ".tab.description .editor-content",
-        ".tab.details",
-        ".tab.changes",
-        ".tab.advanced",
-        ".tab.links",
-      ],
+      scrollable: [".tab.description .description-content", ".tab.details"],
       templates: [
         "systems/pf1/templates/internal/content-source-view.hbs",
         "systems/pf1/templates/internal/header-notifications.hbs",
@@ -176,12 +169,15 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
         "systems/pf1/templates/items/parts/item-class-skills.hbs",
         "systems/pf1/templates/items/parts/item-creature-type.hbs",
       ],
+      scrollable: [""],
     },
     links: {
       template: "systems/pf1/templates/items/parts/item-links.hbs",
+      scrollable: [""],
     },
     advanced: {
       template: "systems/pf1/templates/items/parts/item-advanced.hbs",
+      scrollable: [""],
     },
   };
 
