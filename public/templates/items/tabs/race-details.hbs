@@ -1,0 +1,34 @@
+<section class="tab details {{tabs.primary.details.cssClass}}" data-group="primary" data-tab="details">
+  {{!-- Creature Type --}}
+  {{~> "systems/pf1/templates/items/parts/item-creature-type.hbs"}}
+
+  {{!-- Race Size --}}
+  {{> "systems/pf1/templates/items/parts/item-size.hbs" allowAutoResizing=false}}
+
+  <div class="form-group stacked">
+    {{! Quadruped }}
+    <label class="checkbox quadruped">
+      <input type="checkbox" name="system.quadruped" {{checked system.quadruped}}>
+      {{localize "PF1.Quadruped"}}
+    </label>
+  </div>
+
+  {{!-- Movement --}}
+  <div class="form-group movement">
+    <label>{{localize "PF1.Movement.Label"}}</label>
+    <div class="form-fields">
+      <ul class="traits-list tag-list">
+        {{#each speeds}}
+        <li class='speed {{mode}} tag'>{{localize "PF1.Movement.Short" speed=value mode=(localize label) unit=@root.distanceUnit}}{{#if descriptor}} ({{localize descriptor}}){{/if}}</li>
+        {{/each}}
+      </ul>
+      <a class="speed-editor" data-action="editSpeeds"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+    </div>
+  </div>
+
+  {{!-- Advanced --}}
+  <h3 class="form-header">{{localize "PF1.Advanced"}}</h3>
+
+  {{! Tags }}
+  {{~> "systems/pf1/templates/items/parts/item-tags.hbs"}}
+</section>

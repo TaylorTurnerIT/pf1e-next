@@ -14,17 +14,6 @@ const templatePaths = /** @type {const} */ ([
   "systems/pf1/templates/chat/roll-dialog.hbs",
   "systems/pf1/templates/apps/parts/actions.hbs",
 
-  // Item description headers & footers
-  "systems/pf1/templates/items/headers/spell-header.hbs",
-  "systems/pf1/templates/items/headers/attack-header.hbs",
-  "systems/pf1/templates/items/headers/equipment-header.hbs",
-  "systems/pf1/templates/items/headers/effect-header.hbs",
-  "systems/pf1/templates/items/headers/implant-header.hbs",
-  "systems/pf1/templates/items/headers/template-header.hbs",
-  "systems/pf1/templates/items/headers/spell-header.hbs",
-
-  "systems/pf1/templates/items/footers/class-footer.hbs",
-
   // Chat
   "systems/pf1/templates/chat/roll-ext.hbs",
   "systems/pf1/templates/chat/damage-roll.hbs",

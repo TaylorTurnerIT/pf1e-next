@@ -6,19 +6,46 @@ import { ActionItemSheetPF } from "./abstract/action-item-sheet.mjs";
  * @hideconstructor
  */
 export class BuffSheetPF extends ActionItemSheetPF {
-  static PRELOAD_TEMPLATES = [
-    "systems/pf1/templates/items/buff.hbs",
-    "systems/pf1/templates/items/sidebar/buff-sidebar.hbs",
-  ];
-
+  /** @inheritDoc */
   static SHEET_CONFIG = {
     types: ["buff"],
     makeDefault: true,
   };
 
+  /** @inheritDoc */
   static DEFAULT_OPTIONS = {
     window: {
       icon: "fa-solid fa-heart-pulse",
+    },
+  };
+
+  /** @inheritDoc */
+  static PARTS = {
+    ...super.PARTS,
+    header: {
+      ...super.PARTS.header,
+      templates: [...super.PARTS.header.templates, "systems/pf1/templates/items/headers/buff-header.hbs"],
+    },
+    sidebar: {
+      template: "systems/pf1/templates/items/sidebar/buff-sidebar.hbs",
+      templates: [...super.PARTS.sidebar.templates, "systems/pf1/templates/items/parts/item-sidebar-conditions.hbs"],
+    },
+    description: {
+      template: "systems/pf1/templates/items/tabs/immaterial-description.hbs",
+      templates: ["systems/pf1/templates/items/parts/item-instructions.hbs"],
+      scrollable: [""],
+    },
+    details: {
+      template: "systems/pf1/templates/items/tabs/buff-details.hbs",
+      templates: [
+        "systems/pf1/templates/items/parts/item-actions.hbs",
+        "systems/pf1/templates/items/parts/item-action-summary.hbs",
+        "systems/pf1/templates/items/parts/item-notes.hbs",
+        "systems/pf1/templates/items/parts/item-conditions.hbs",
+        "systems/pf1/templates/items/parts/item-tags.hbs",
+        "systems/pf1/templates/items/parts/item-tag.hbs",
+      ],
+      scrollable: [""],
     },
   };
 
@@ -36,6 +63,12 @@ export class BuffSheetPF extends ActionItemSheetPF {
       system = item.system;
 
     context.noDurationTiming = !system.duration.units || ["turn", "combat"].includes(system.duration.units);
+
+    return context;
+  }
+
+  async _preparePartContext(partId, context, options) {
+    context = await super._preparePartContext(partId, context, options);
 
     return context;
   }

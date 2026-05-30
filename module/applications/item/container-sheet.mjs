@@ -6,18 +6,6 @@ import { PhysicalItemSheetPF } from "./abstract/physical-item-sheet.mjs";
  * @hideconstructor
  */
 export class ContainerSheetPF extends PhysicalItemSheetPF {
-  static PRELOAD_TEMPLATES = [
-    ...super.PRELOAD_TEMPLATES,
-    "systems/pf1/templates/items/container.hbs",
-    "systems/pf1/templates/items/sidebar/container-sidebar.hbs",
-    "systems/pf1/templates/actors/parts/actor-item-summary.hbs",
-  ];
-
-  static SHEET_CONFIG = {
-    types: ["container"],
-    makeDefault: true,
-  };
-
   #searchFilter;
 
   /**
@@ -29,10 +17,13 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
    */
   _expandedItems = new Set();
 
-  /**
-   * @override
-   * @hidden
-   */
+  /** @inheritDoc */
+  static SHEET_CONFIG = {
+    types: ["container"],
+    makeDefault: true,
+  };
+
+  /** @inheritDoc */
   static DEFAULT_OPTIONS = {
     classes: ["pf1"],
     window: {
@@ -64,6 +55,38 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
 
       // Currency
       convertCurrency: this._onConvertCurrency,
+    },
+  };
+
+  /** @inheritDoc */
+  static PARTS = {
+    ...super.PARTS,
+    header: {
+      ...super.PARTS.header,
+      templates: [...super.PARTS.header.templates, "systems/pf1/templates/items/headers/container-header.hbs"],
+    },
+    sidebar: {
+      template: "systems/pf1/templates/items/sidebar/container-sidebar.hbs",
+      templates: [...super.PARTS.sidebar.templates],
+    },
+    details: {
+      template: "systems/pf1/templates/items/tabs/container-details.hbs",
+      templates: [
+        "systems/pf1/templates/items/parts/item-aura.hbs",
+        "systems/pf1/templates/items/parts/item-tags.hbs",
+        "systems/pf1/templates/items/parts/item-tag.hbs",
+      ],
+      scrollable: [""],
+    },
+    contents: {
+      template: "systems/pf1/templates/items/tabs/container-contents.hbs",
+      templates: [
+        "systems/pf1/templates/internal/item-search.hbs",
+        "systems/pf1/templates/items/parts/item-contents.hbs",
+        "systems/pf1/templates/items/parts/item-summary.hbs",
+        "systems/pf1/templates/actors/parts/actor-item-summary.hbs",
+      ],
+      scrollable: [""],
     },
   };
 
@@ -129,23 +152,23 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
     // Add filters
     context.filter = this.#searchFilter?.query;
 
-    // Show whether the item has currency
-    context.hasCurrency = Object.values(system.currency).some((o) => o > 0);
-
-    // Prepare inventory
-    this._prepareContents(context);
-
     // Get contents weight
     context.weight = {
       contents: system.weight.converted.contents,
       units: pf1.settings.weight.metric ? pf1.config.weightUnitsShort.kg : pf1.config.weightUnitsShort.lbs,
     };
 
-    // Currency
-    context.currency = pf1.utils.currency.types();
-    for (const [cid, cdata] of Object.entries(context.currency)) {
-      cdata.value = system.currency[cid];
-      context.hasCurrency ||= cdata.value > 0;
+    return context;
+  }
+
+  /** @inheritDoc */
+  async _preparePartContext(partId, context, options) {
+    context = await super._preparePartContext(partId, context, options);
+
+    switch (partId) {
+      case "contents":
+        this._prepareContents(context, options);
+        break;
     }
 
     return context;
@@ -166,15 +189,14 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
 
     context.totalValue = pf1.utils.currency.uniform(cpValue);
     context.sellValue = pf1.utils.currency.uniform(cpSellValue);
-    context.currency = pf1.utils.currency.uniform(coinage);
 
     const baseUnit = pf1.config.currency.base;
 
     // Set value labels
     context.labels ??= {};
-    context.labels.totalValue = pf1.utils.currency.format({ [baseUnit]: cpValue });
-    context.labels.sellValue = pf1.utils.currency.format({ [baseUnit]: cpSellValue });
-    context.labels.currency = pf1.utils.currency.format({ [baseUnit]: coinage });
+    context.labels.totalValue = pf1.utils.currency.format({ [baseUnit]: cpValue }, { html: true });
+    context.labels.sellValue = pf1.utils.currency.format({ [baseUnit]: cpSellValue }, { html: true });
+    context.labels.currency = pf1.utils.currency.format({ [baseUnit]: coinage }, { html: true });
 
     context.labels.itemValue = `PF1.Currency.Inline.${pf1.config.currency.standard}`;
   }
@@ -186,6 +208,48 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
     // Limit quantity input to 1
     const quantitySidebar = context.sidebarFields.find((sd) => sd.id === "data-quantity");
     quantitySidebar.constraints.max = 1;
+  }
+
+  /**
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
+   * @param {object} options
+   */
+  _prepareContents(context, options) {
+    const system = this.item.system;
+
+    // Categorize items as inventory, spellbook, features, and classes
+    const inventory = Object.values(pf1.config.sheetSections.inventory)
+      .map((data) => ({ ...data }))
+      .sort((a, b) => a.sort - b.sort);
+
+    // Use functionality from base actor sheet
+    const actorSheet = pf1.applications.actor.abstract.ActorSheetPF;
+
+    // The item's items
+    context.items = this.item.system.items
+      .map((item) => actorSheet._prepareItem(item))
+      .sort((a, b) => (a.sort || 0) - (b.sort || 0));
+
+    // Organize Inventory
+    for (const itemData of context.items) {
+      const section = inventory.find((section) => this._applySectionFilter(itemData, section));
+      if (section) {
+        this._prepareItemForSection(itemData, section);
+        section.items ??= [];
+        section.items.push(itemData);
+      } else {
+        console.warn(`Could not find section for item "${itemData.name}"`, itemData);
+      }
+    }
+
+    context.inventory = inventory;
+
+    // Currency
+    context.currency = pf1.utils.currency.types();
+    for (const [cid, cdata] of Object.entries(context.currency)) {
+      cdata.value = system.currency[cid];
+      context.hasCurrency ||= cdata.value > 0;
+    }
   }
 
   /**
@@ -227,39 +291,6 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
         }),
       };
     }
-  }
-
-  /**
-   * @protected
-   * @param {object} context - Render context
-   */
-  _prepareContents(context) {
-    // Categorize items as inventory, spellbook, features, and classes
-    const inventory = Object.values(pf1.config.sheetSections.inventory)
-      .map((data) => ({ ...data }))
-      .sort((a, b) => a.sort - b.sort);
-
-    // Use functionality from base actor sheet
-    const actorSheet = pf1.applications.actor.abstract.ActorSheetPF;
-
-    // The item's items
-    context.items = this.item.system.items
-      .map((item) => actorSheet._prepareItem(item))
-      .sort((a, b) => (a.sort || 0) - (b.sort || 0));
-
-    // Organize Inventory
-    for (const itemData of context.items) {
-      const section = inventory.find((section) => this._applySectionFilter(itemData, section));
-      if (section) {
-        this._prepareItemForSection(itemData, section);
-        section.items ??= [];
-        section.items.push(itemData);
-      } else {
-        console.warn(`Could not find section for item "${itemData.name}"`, itemData);
-      }
-    }
-
-    context.inventory = inventory;
   }
 
   /**

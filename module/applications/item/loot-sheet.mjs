@@ -6,20 +6,41 @@ import { PhysicalItemSheetPF } from "./abstract/physical-item-sheet.mjs";
  * @hideconstructor
  */
 export class LootSheetPF extends PhysicalItemSheetPF {
-  static PRELOAD_TEMPLATES = [
-    ...super.PRELOAD_TEMPLATES,
-    "systems/pf1/templates/items/loot.hbs",
-    "systems/pf1/templates/items/sidebar/loot-sidebar.hbs",
-  ];
-
+  /** @inheritDoc */
   static SHEET_CONFIG = {
     types: ["loot"],
     makeDefault: true,
   };
 
+  /** @inheritDoc */
   static DEFAULT_OPTIONS = {
     window: {
       icon: "fa-solid fa-gem",
+    },
+  };
+
+  static PARTS = {
+    ...super.PARTS,
+    header: {
+      ...super.PARTS.header,
+      templates: [...super.PARTS.header.templates, "systems/pf1/templates/items/headers/loot-header.hbs"],
+    },
+    sidebar: {
+      template: "systems/pf1/templates/items/sidebar/loot-sidebar.hbs",
+      templates: [...super.PARTS.sidebar.templates],
+    },
+    details: {
+      template: "systems/pf1/templates/items/tabs/loot-details.hbs",
+      templates: [
+        "systems/pf1/templates/items/parts/item-actions.hbs",
+        "systems/pf1/templates/items/parts/item-action-summary.hbs",
+        "systems/pf1/templates/items/parts/item-notes.hbs",
+        "systems/pf1/templates/items/parts/item-size.hbs",
+        "systems/pf1/templates/items/parts/item-aura.hbs",
+        "systems/pf1/templates/items/parts/item-tags.hbs",
+        "systems/pf1/templates/items/parts/item-tag.hbs",
+      ],
+      scrollable: [""],
     },
   };
 

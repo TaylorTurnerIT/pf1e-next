@@ -1284,7 +1284,7 @@ export class SpellModel extends ActionItemModel {
     let headerContent = "";
     if (header) {
       headerContent = pf1.utils.handlebars.renderCachedTemplate(
-        "systems/pf1/templates/items/headers/spell-header.hbs",
+        "systems/pf1/templates/items/description/spell-header.hbs",
         {
           ...data,
           ...(await this._getDescriptionData({ rollData, actionId, isolated })),

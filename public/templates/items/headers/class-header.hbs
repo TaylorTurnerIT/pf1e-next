@@ -1,0 +1,19 @@
+<h1 class="item-name">
+  <input name="name" type="text" value="{{item.name}}"
+    placeholder="{{localize "PF1.Name"}}" data-tooltip="PF1.Name">
+</h1>
+
+{{! Content Source }}
+{{~> "systems/pf1/templates/internal/content-source-view.hbs"}}
+
+{{! Summary }}
+{{> "systems/pf1/templates/items/parts/item-summary.hbs"}}
+
+<ul class="summary">
+  <li data-tooltip-html="@classes.{{system.tag}}.level : {{system.level}}<br>@item.level : {{system.level}}{{#unless isMythicPath}}<br>@classes.{{system.tag}}.hitDice : {{system.hitDice}}{{/unless}}">
+    <label>
+      {{#if isMythicPath}}{{localize "PF1.Tier"}}{{else}}{{localize "PF1.Level"}}{{/if}}:
+      <input type="number" class="value blended level" name="system.level" value="{{system.level}}" placeholder="0" min="0" step="1">
+    </label>
+  </li>
+</ul>

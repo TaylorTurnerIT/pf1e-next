@@ -1,0 +1,21 @@
+<section class="tab contents {{tabs.primary.contents.cssClass}}" data-group="primary" data-tab="contents">
+  <header>
+    <ol class="currency flexrow{{#if hasCurrency}} has-currency{{/if}}">
+      <h3>{{localize "PF1.Currency.Label"}}</h3>
+      {{#each currency}}
+      <li class="denomination currency-{{@key}} draggable" data-denomination="{{@key}}">
+        <label>{{label}}</label>
+        <input type="text" class="select-on-click" name="system.currency.{{@key}}"
+          value="{{#if value}}{{value}}{{/if}}" placeholder="0">
+        <a class="convert-currency" data-action="convertCurrency" data-type="{{@key}}" data-category="currency" data-tooltip="PF1.Currency.Convert">
+          <i class="fa-solid fa-long-arrow-alt-left" inert></i>
+        </a>
+      </li>
+      {{/each}}
+    </ol>
+
+    {{~> "systems/pf1/templates/internal/item-search.hbs" category="container"}}
+  </header>
+
+  {{> "systems/pf1/templates/items/parts/item-contents.hbs" sections=inventory}}
+</section>

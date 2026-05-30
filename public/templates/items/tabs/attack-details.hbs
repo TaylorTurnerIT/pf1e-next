@@ -1,0 +1,116 @@
+<section class="tab details {{tabs.primary.details.cssClass}}" data-group="primary" data-tab="details">
+  {{> "systems/pf1/templates/items/parts/item-actions.hbs"}}
+
+  {{!-- Attack Type --}}
+  <div class="form-group">
+    <label>{{localize "PF1.AttackType"}}</label>
+    <div class="form-fields">
+      <select name="system.subType">
+        {{selectOptions config.attackTypes selected=system.subType}}
+      </select>
+    </div>
+  </div>
+
+  {{#if (eq system.subType "weapon")}}
+  <div class="form-group">
+    <label>{{localize "PF1.Category"}}</label>
+    <div class="form-fields">
+      <select name="system.weapon.category">
+        {{selectOptions weaponCategories.types selected=system.weapon.category}}
+      </select>
+    </div>
+  </div>
+  <div class="form-group">
+    <label>{{localize "PF1.Type"}}</label>
+    <div class="form-fields">
+      <select name="system.weapon.type">
+        {{selectOptions weaponCategories.subTypes selected=system.weapon.type}}
+      </select>
+    </div>
+  </div>
+  {{else}}
+  <input type="hidden" name="system.weapon.category" value="">
+  <input type="hidden" name="system.weapon.type" value="">
+  {{/if}}
+
+  {{#unless isNaturalAttack}}
+  {{!-- Weapon Hold Type --}}
+  <div class="form-group">
+    <label>{{localize "PF1.Held.Label"}}</label>
+    <div class="form-fields">
+      <select name="system.held">
+        {{selectOptions @root.config.weaponHoldTypes selected=system.held}}
+      </select>
+    </div>
+  </div>
+  {{/unless}}
+
+  <div class="form-group">
+    <label>{{localize "PF1.Enhancement.Bonus"}}</label>
+    <div class="form-fields">
+      <input type="number" name="system.enh" value="{{system.enh}}" min="0" step="1" placeholder="0">
+    </div>
+  </div>
+
+  {{!-- Ammo Config --}}
+  {{> "systems/pf1/templates/items/parts/item-ammo.hbs"}}
+
+  {{!-- Base Types --}}
+  {{> "systems/pf1/templates/items/parts/item-base-types.hbs"}}
+
+  {{!-- Weapon Groups --}}
+  {{> "systems/pf1/templates/items/parts/item-weapon-groups.hbs"}}
+
+  {{!-- Weapon Properties --}}
+  <div class="weapon-properties form-group">
+    <label>{{localize "PF1.WeaponProperties"}}</label>
+    <div class="form-fields">
+      <ul class="traits-list tag-list">
+      {{#each @root.weaponProperties}}
+        <li class="tag weapon-property-{{id}}">{{label}}</li>
+      {{/each}}
+      </ul>
+      <a class="trait-selector" data-action="editTraits" data-title="PF1.WeaponProperties" data-options="weaponProperties" data-for="system.properties"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+    </div>
+  </div>
+
+  <h3 class="form-header">{{localize "PF1.Properties"}}</h3>
+
+  <div class="form-group stacked">
+    {{#unless isNaturalAttack}}
+    <label class="checkbox proficient">
+      <input type="checkbox" name="system.proficient" {{checked system.proficient}}> {{localize "PF1.Proficient"}}
+    </label>
+
+    <label class="checkbox artifact">
+      <input type="checkbox" name="system.artifact" {{checked system.artifact}}> {{localize "PF1.Artifact"}}
+    </label>
+    <label class="checkbox technology">
+      <input type="checkbox" name="system.technology" {{checked system.technology}}> {{localize "PF1.Technology"}}
+    </label>
+    {{#if system.technology}}
+    <label class="checkbox timeworn">
+      <input type="checkbox" name="system.timeworn" {{checked system.timeworn}}> {{localize "PF1.Timeworn"}}
+    </label>
+    {{/if}}
+    {{/unless}}
+  </div>
+
+  {{!-- Material Info and Selector --}}
+  {{> "systems/pf1/templates/items/parts/item-materials.hbs" reference="system.material" material=system.material hasBase=true}}
+
+  {{!-- Alignment Types --}}
+  {{> "systems/pf1/templates/items/parts/item-alignments.hbs" reference="system.alignments" value=system.alignments}}
+
+  {{!-- Advanced --}}
+  <h3 class="form-header">{{localize "PF1.Advanced"}}</h3>
+
+  {{! Tags }}
+  {{~> "systems/pf1/templates/items/parts/item-tags.hbs"}}
+
+  {{! Identifier Tag }}
+  {{~> "systems/pf1/templates/items/parts/item-tag.hbs"}}
+
+  {{!-- Associated Class --}}
+  {{> "systems/pf1/templates/items/parts/item-class-link.hbs"}}
+</section>

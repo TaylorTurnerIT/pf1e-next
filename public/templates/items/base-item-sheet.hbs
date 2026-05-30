@@ -1,0 +1,20 @@
+<section>
+  <template data-application-part="header"></template>
+  <template data-application-part="sidebar"></template>
+
+  {{!-- Main Navigation --}}
+  <nav class="sheet-navigation tabs" data-group="primary">
+    {{#each tabs.primary}}
+      <a class="item {{cssClass}}" data-tab="{{id}}" data-group="{{group}}" data-action="tab">{{localize label}}</a>
+    {{/each}}
+  </nav>
+
+  <section class="primary-body">
+    <template data-application-part="description"></template>
+    <template data-application-part="details"></template>
+    <template data-application-part="contents"></template>
+    <template data-application-part="changes"></template>
+    <template data-application-part="links"></template>
+    <template data-application-part="advanced"></template>
+  </section>
+</section>

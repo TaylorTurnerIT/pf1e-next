@@ -6,32 +6,41 @@ import { PhysicalItemSheetPF } from "./abstract/physical-item-sheet.mjs";
  * @hideconstructor
  */
 export class AmmoSheetPF extends PhysicalItemSheetPF {
-  static PRELOAD_TEMPLATES = [
-    ...super.PRELOAD_TEMPLATES,
-    "systems/pf1/templates/items/ammo.hbs",
-    "systems/pf1/templates/items/sidebar/ammo-sidebar.hbs",
-  ];
-
+  /** @inheritDoc */
   static SHEET_CONFIG = {
     types: ["ammo"],
     makeDefault: true,
   };
 
+  /** @inheritDoc */
   static DEFAULT_OPTIONS = {
     window: {
       icon: "pf-icon pf-spear-head",
     },
   };
 
-  /**
-   * @override
-   * @hidden
-   */
+  /** @inheritDoc */
   static PARTS = {
     ...super.PARTS,
+    header: {
+      ...super.PARTS.header,
+      templates: [...super.PARTS.header.templates, "systems/pf1/templates/items/headers/ammo-header.hbs"],
+    },
     sidebar: {
-      ...super.PARTS.sidebar,
       template: "systems/pf1/templates/items/sidebar/ammo-sidebar.hbs",
+      templates: [...super.PARTS.sidebar.templates],
+    },
+    details: {
+      template: "systems/pf1/templates/items/tabs/ammo-details.hbs",
+      templates: [
+        "systems/pf1/templates/items/parts/item-size.hbs",
+        "systems/pf1/templates/items/parts/item-materials.hbs",
+        "systems/pf1/templates/items/parts/item-aura.hbs",
+        "systems/pf1/templates/items/parts/item-alignments.hbs",
+        "systems/pf1/templates/items/parts/item-tags.hbs",
+        "systems/pf1/templates/items/parts/item-tag.hbs",
+      ],
+      scrollable: [""],
     },
   };
 

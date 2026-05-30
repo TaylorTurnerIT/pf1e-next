@@ -6,23 +6,58 @@ import { PhysicalItemSheetPF } from "./abstract/physical-item-sheet.mjs";
  * @hideconstructor
  */
 export class WeaponSheetPF extends PhysicalItemSheetPF {
-  static PRELOAD_TEMPLATES = [
-    ...super.PRELOAD_TEMPLATES,
-    "systems/pf1/templates/items/weapon.hbs",
-    "systems/pf1/templates/items/sidebar/weapon-sidebar.hbs",
-  ];
-
+  /** @inheritDoc */
   static SHEET_CONFIG = {
     types: ["weapon"],
     makeDefault: true,
   };
 
+  /**
+   * @override
+   * @hidden
+   * @category Foundry API
+   */
   static DEFAULT_OPTIONS = {
     window: {
       icon: "pf-icon pf-gavel",
     },
     actions: {
       createLinkedAttack: this._onCreateLinkedAttack,
+    },
+  };
+
+  /** @inheritDoc */
+  static PARTS = {
+    ...super.PARTS,
+    header: {
+      ...super.PARTS.header,
+      templates: [...super.PARTS.header.templates, "systems/pf1/templates/items/headers/weapon-header.hbs"],
+    },
+    sidebar: {
+      template: "systems/pf1/templates/items/sidebar/weapon-sidebar.hbs",
+      templates: [...super.PARTS.sidebar.templates],
+    },
+    description: {
+      ...super.PARTS.description,
+      templates: [...super.PARTS.description.templates, "systems/pf1/templates/items/description/attack-header.hbs"],
+    },
+    details: {
+      template: "systems/pf1/templates/items/tabs/weapon-details.hbs",
+      templates: [
+        "systems/pf1/templates/items/parts/item-actions.hbs",
+        "systems/pf1/templates/items/parts/item-action-summary.hbs",
+        "systems/pf1/templates/items/parts/item-notes.hbs",
+        "systems/pf1/templates/items/parts/item-size.hbs",
+        "systems/pf1/templates/items/parts/item-ammo.hbs",
+        "systems/pf1/templates/items/parts/item-base-types.hbs",
+        "systems/pf1/templates/items/parts/item-weapon-groups.hbs",
+        "systems/pf1/templates/items/parts/item-materials.hbs",
+        "systems/pf1/templates/items/parts/item-aura.hbs",
+        "systems/pf1/templates/items/parts/item-alignments.hbs",
+        "systems/pf1/templates/items/parts/item-tags.hbs",
+        "systems/pf1/templates/items/parts/item-tag.hbs",
+      ],
+      scrollable: [""],
     },
   };
 

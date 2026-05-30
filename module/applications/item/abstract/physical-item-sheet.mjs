@@ -6,11 +6,31 @@ import { ActionItemSheetPF } from "./action-item-sheet.mjs";
  * @hideconstructor
  */
 export class PhysicalItemSheetPF extends ActionItemSheetPF {
-  static PRELOAD_TEMPLATES = ["systems/pf1/templates/items/parts/item-creation.hbs"];
-
+  /** @inheritDoc */
   static DEFAULT_OPTIONS = {
     actions: {
       editCreation: this._onEditCreation,
+    },
+  };
+
+  static PARTS = {
+    ...super.PARTS,
+    sidebar: {
+      templates: [
+        ...super.PARTS.sidebar.templates,
+        "systems/pf1/templates/items/parts/item-sidebar-creatureTypes.hbs",
+        "systems/pf1/templates/items/parts/item-sidebar-aura.hbs",
+        "systems/pf1/templates/tooltips/item-weight-tooltip.hbs",
+        "systems/pf1/templates/tooltips/item-price-tooltip.hbs",
+      ],
+    },
+    description: {
+      template: "systems/pf1/templates/items/tabs/physical-description.hbs",
+      templates: [
+        "systems/pf1/templates/items/parts/item-creation.hbs",
+        "systems/pf1/templates/items/parts/item-instructions.hbs",
+      ],
+      scrollable: [""],
     },
   };
 

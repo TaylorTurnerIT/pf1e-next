@@ -1,0 +1,150 @@
+<section class="tab details {{tabs.primary.details.cssClass}}" data-group="primary" data-tab="details">
+  {{> "systems/pf1/templates/items/parts/item-actions.hbs"}}
+
+  {{!-- Equipment Type --}}
+  {{#if showIdentified}}
+  <div class="form-group">
+    <label>{{localize "PF1.Type"}}</label>
+    <div class="form-fields">
+      <select name="system.subType">
+        {{selectOptions equipmentCategories.types selected=system.subType}}
+      </select>
+    </div>
+  </div>
+
+  {{!-- Equipment Subtype --}}
+  {{#if hasSubCategory}}
+  <div class="form-group">
+    <label>{{localize "PF1.Category"}}</label>
+    <div class="form-fields">
+      <select name="system.equipmentSubtype">
+        {{selectOptions equipmentCategories.subTypes selected=system.equipmentSubtype}}
+      </select>
+    </div>
+  </div>
+  {{/if}}
+
+  {{!-- Equipment Slot --}}
+  {{#if hasMultipleSlots}}
+  <div class="form-group">
+    <label>{{localize "PF1.Slot"}}</label>
+    <div class="form-fields">
+      <select name="system.slot">
+        {{selectOptions equipmentSlots selected=system.slot}}
+      </select>
+    </div>
+  </div>
+  {{else}}
+  <input type="hidden" name="system.slot" value="{{source.subType}}">
+  {{/if}}
+  {{/if}}
+
+  {{!-- Equipment Size --}}
+  {{> "systems/pf1/templates/items/parts/item-size.hbs" allowAutoResizing=true allowNonHumanoid=@root.isArmorOrShield}}
+
+  {{!-- Hands Needed--}}
+  {{#if variableHands}}
+  <div class="form-group">
+    <label>{{localize "PF1.Hands"}}</label>
+    <div class="form-fields">
+      <input type="number" name="system.hands" value="{{source.hands}}" min="0" step="1" placeholder="0">
+    </div>
+  </div>
+  {{/if}}
+
+  {{!-- Base Types --}}
+  {{> "systems/pf1/templates/items/parts/item-base-types.hbs"}}
+
+  <h3 class="form-header">{{localize "PF1.ArmorOrShield"}}</h3>
+
+  {{!-- Armor Class --}}
+  <div class="form-group">
+    <label>{{localize "PF1.AC.Label"}}</label>
+    <div class="form-fields">
+      <input type="number" name="system.armor.value" value="{{source.armor.value}}" min="0" step="1" placeholder="0">
+    </div>
+  </div>
+
+  {{!-- Enhancement Bonus --}}
+  {{#if showIdentified}}
+  <div class="form-group">
+    <label>{{localize "PF1.Enhancement.Bonus"}}</label>
+    <div class="form-fields">
+      <input type="number" name="system.armor.enh" value="{{source.armor.enh}}" min="0" step="1" placeholder="0">
+    </div>
+  </div>
+  {{/if}}
+
+  {{!-- Dexterity Modifier --}}
+  <div class="form-group">
+    <label>{{localize "PF1.MaxDex.Mod"}}</label>
+    <div class="form-fields">
+      <input type="number" name="system.armor.dex" value="{{source.armor.dex}}" placeholder="{{localize "PF1.Unlimited"}}" step="1">
+    </div>
+  </div>
+
+  {{!-- Armor Check Penalty --}}
+  <div class="form-group">
+    <label>{{localize "PF1.ACP.Label"}}</label>
+    <div class="form-fields">
+      <input type="number" name="system.armor.acp" value="{{source.armor.acp}}" placeholder="0" min="0" step="1">
+    </div>
+  </div>
+
+  {{!-- Spell Failure --}}
+  <div class="form-group">
+    <label>{{localize "PF1.ASF.Label"}}</label>
+    <div class="form-fields">
+      <input type="number" name="system.spellFailure" value="{{source.spellFailure}}" placeholder="0" min="0" step="1">
+    </div>
+  </div>
+
+  <h3 class="form-header">{{localize "PF1.Properties"}}</h3>
+
+  {{!-- Equipment Status --}}
+  <div class="form-group stacked">
+    {{#if @root.showIdentified}}
+    <label class="checkbox artifact">
+      <input type="checkbox" name="system.artifact" {{checked system.artifact}}> {{localize "PF1.Artifact"}}
+    </label>
+    {{/if}}
+    <label class="checkbox technology">
+      <input type="checkbox" name="system.technology" {{checked system.technology}}> {{localize "PF1.Technology"}}
+    </label>
+    {{#if (and @root.showIdentified system.technology)}}
+    <label class="checkbox timeworn">
+      <input type="checkbox" name="system.timeworn" {{checked system.timeworn}}> {{localize "PF1.Timeworn"}}
+    </label>
+    {{/if}}
+    <label class="checkbox nonlethal">
+      <input type="checkbox" name="system.nonlethal" {{checked system.nonlethal}}> {{localize "PF1.Nonlethal"}}
+    </label>
+  </div>
+
+  {{!-- Equipment Materials --}}
+  {{#if (or (eq item.subType "armor") (eq item.subType "shield"))}}
+    {{!-- Material Info and Selector --}}
+    {{> "systems/pf1/templates/items/parts/item-materials.hbs" reference="system.armor.material" material=system.armor.material hasBase=true}}
+  {{/if}}
+
+  <h3 class="form-header">{{localize "PF1.Misc.Label"}}</h3>
+
+  <div class="form-group stacked">
+    <label class="checkbox">
+      <input type="checkbox" name="system.proficient" {{checked system.proficient}}> {{localize "PF1.ProficientAttack"}}
+    </label>
+  </div>
+
+  {{> "systems/pf1/templates/items/parts/item-aura.hbs"}}
+
+  {{!-- Advanced --}}
+  {{#if showIdentified}}
+  <h3 class="form-header">{{localize "PF1.Advanced"}}</h3>
+
+  {{! Tags }}
+  {{~> "systems/pf1/templates/items/parts/item-tags.hbs"}}
+
+  {{! Identifier Tag }}
+  {{~> "systems/pf1/templates/items/parts/item-tag.hbs"}}
+  {{/if}}
+</section>

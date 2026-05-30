@@ -6,19 +6,59 @@ import { ActionItemSheetPF } from "./abstract/action-item-sheet.mjs";
  * @hideconstructor
  */
 export class SpellSheetPF extends ActionItemSheetPF {
-  static PRELOAD_TEMPLATES = [
-    "systems/pf1/templates/items/spell.hbs",
-    "systems/pf1/templates/items/sidebar/spell-sidebar.hbs",
-  ];
-
+  /** @inheritDoc */
   static SHEET_CONFIG = {
     types: ["spell"],
     makeDefault: true,
   };
 
+  /**
+   * @override
+   * @hidden
+   * @category Foundry API
+   */
   static DEFAULT_OPTIONS = {
     window: {
       icon: "fa-solid fa-hand-sparkles",
+    },
+  };
+
+  /** @inheritDoc */
+  static PARTS = {
+    ...super.PARTS,
+    header: {
+      ...super.PARTS.header,
+      templates: [
+        ...super.PARTS.header.templates,
+        "systems/pf1/templates/items/headers/spell-header.hbs",
+        "systems/pf1/templates/items/parts/item-summary.hbs",
+      ],
+    },
+    sidebar: {
+      template: "systems/pf1/templates/items/sidebar/spell-sidebar.hbs",
+      templates: [...super.PARTS.sidebar.templates],
+    },
+    description: {
+      template: "systems/pf1/templates/items/tabs/spell-description.hbs",
+      templates: [
+        "systems/pf1/templates/items/parts/item-instructions.hbs",
+        "systems/pf1/templates/items/description/spell-header.hbs",
+      ],
+      scrllable: [""],
+    },
+    details: {
+      template: "systems/pf1/templates/items/tabs/spell-details.hbs",
+      templates: [
+        "systems/pf1/templates/items/parts/item-actions.hbs",
+        "systems/pf1/templates/items/parts/item-action-summary.hbs",
+        "systems/pf1/templates/items/parts/item-notes.hbs",
+        "systems/pf1/templates/items/parts/spell-subschool.hbs",
+        "systems/pf1/templates/items/parts/spell-descriptors.hbs",
+        "systems/pf1/templates/items/parts/item-materials.hbs",
+        "systems/pf1/templates/items/parts/item-alignments.hbs",
+        "systems/pf1/templates/items/parts/item-tags.hbs",
+      ],
+      scrollable: [""],
     },
   };
 

@@ -15,6 +15,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   /**
    * @override
    * @hidden
+   * @category Foundry API
    */
   static DEFAULT_OPTIONS = {
     id: "item-sheet-pf1-{id}",
@@ -113,53 +114,32 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     return options;
   }
 
-  static PRELOAD_TEMPLATES = [];
-
   /**
    * @override
    * @hidden
+   * @category Foundry API
    */
   static PARTS = {
     main: {
       root: true,
-      scrollable: [".tab.description .description-content", ".tab.details"],
+      template: "systems/pf1/templates/items/base-item-sheet.hbs",
       templates: [
         "systems/pf1/templates/internal/content-source-view.hbs",
         "systems/pf1/templates/internal/header-notifications.hbs",
-        "systems/pf1/templates/items/parts/item-actions.hbs",
-        "systems/pf1/templates/items/parts/item-alignments.hbs",
-        "systems/pf1/templates/items/parts/item-ammo.hbs",
-        "systems/pf1/templates/items/parts/item-aura.hbs",
-        "systems/pf1/templates/items/parts/item-base-types.hbs",
-        "systems/pf1/templates/items/parts/item-class-link.hbs",
-        "systems/pf1/templates/items/parts/item-contents.hbs",
-        "systems/pf1/templates/items/parts/item-description.hbs",
-        "systems/pf1/templates/items/parts/item-instructions.hbs",
-        "systems/pf1/templates/items/parts/item-materials.hbs",
         "systems/pf1/templates/items/parts/item-name.hbs",
-        "systems/pf1/templates/items/parts/item-notes.hbs",
-        "systems/pf1/templates/items/parts/item-conditions.hbs",
-        "systems/pf1/templates/items/parts/item-size.hbs",
-        "systems/pf1/templates/items/parts/item-tag.hbs",
-        "systems/pf1/templates/items/parts/item-tags.hbs",
-        "systems/pf1/templates/items/parts/item-weapon-groups.hbs",
-        "systems/pf1/templates/items/parts/spell-descriptors.hbs",
-        "systems/pf1/templates/items/parts/spell-subschool.hbs",
-        "systems/pf1/templates/items/parts/item-action-summary.hbs",
-        "systems/pf1/templates/items/parts/item-summary.hbs",
       ],
+    },
+    header: {
+      template: "systems/pf1/templates/items/headers/common-item-header.hbs",
+      templates: ["systems/pf1/templates/internal/content-source-view.hbs"],
     },
     sidebar: {
       templates: [
         "systems/pf1/templates/items/parts/item-sidebar-inputs.hbs",
-        "systems/pf1/templates/items/parts/item-sidebar-creatureTypes.hbs",
         "systems/pf1/templates/items/parts/item-sidebar-tags.hbs",
-        "systems/pf1/templates/items/parts/item-sidebar-conditions.hbs",
-        "systems/pf1/templates/items/parts/item-sidebar-aura.hbs",
-        "systems/pf1/templates/tooltips/item-weight-tooltip.hbs",
-        "systems/pf1/templates/tooltips/item-price-tooltip.hbs",
       ],
     },
+    description: {},
     changes: {
       template: "systems/pf1/templates/items/parts/item-changes.hbs",
       templates: [
@@ -310,6 +290,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
         summary: "summary" in system.schema.fields.description.fields,
       },
       tabs: {},
+      parts: {},
       showIdentified: this.showIdentified,
       isEnhanced: system.getEnhancement?.().total > 0,
     };
@@ -444,17 +425,9 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       }
     }
 
-    // Add actions
-    if (context.isActivatable) {
-      context.actions = [...this.item.actions].sort((a, b) => a.sort - b.sort);
-    }
-
     context.distanceUnit = pf1.settings.distance.metric
       ? pf1.config.measureUnitsShort.m
       : pf1.config.measureUnitsShort.ft;
-
-    // Content source, fill in from registry
-    this._prepareContentSource(context);
 
     return context;
   }
@@ -471,8 +444,23 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       case "main":
         await this._prepareMainContext(context, options);
         break;
+      case "header":
+        context.parts.header = `systems/pf1/templates/items/headers/${this.item.type}-header.hbs`;
+        // Content source, fill in from registry
+        this._prepareContentSource(context);
+        break;
+      case "description":
+        context.has.instructions = "instructions" in this.item.system.schema.fields.description.fields;
+        await this._prepareDescription(context, options);
+        break;
+      case "details":
+        // Add actions
+        if (context.isActivatable) {
+          context.actions = [...this.item.actions].sort((a, b) => a.sort - b.sort);
+        }
+        break;
       case "sidebar":
-        await this._prepareSidebarContext(context, options);
+        this._prepareSidebarContext(context, options);
         break;
       case "changes":
         this._prepareChangesContext(context, options);
@@ -496,13 +484,25 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
    * @param {object} options
    */
   async _prepareMainContext(context, options) {
+    const item = this.item;
+    const system = item.system;
+
+    if (context.isChargeLinked) {
+      context.resourceTag = system.uses.source;
+    } else if (item.actor?.system.resources?.[system.tag]) {
+      context.resourceTag = system.tag;
+    }
+  }
+
+  /**
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
+   * @param {object} options
+   */
+  async _prepareDescription(context, options) {
     const { rollData, isolated } = context;
 
     const item = this.item;
     const system = item.system;
-
-    context.dr = pf1.utils.internal.parseResistances(this.item.system.dr, "dr");
-    context.eres = pf1.utils.internal.parseResistances(this.item.system.eres, "eres");
 
     // Trailing async awaits to ensure they're all awaited in one go instead of sequentially
 
@@ -571,12 +571,6 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       });
 
     await Promise.all([pIdentDesc, pUnidentDesc, phDesc, pfDesc, pInstrDesc]);
-
-    if (context.isChargeLinked) {
-      context.resourceTag = system.uses.source;
-    } else if (item.actor?.system.resources?.[system.tag]) {
-      context.resourceTag = system.tag;
-    }
   }
 
   /**
@@ -609,6 +603,9 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       actor = item.actor;
 
     const collator = pf1.utils.i18n.sortCollator;
+
+    context.dr = pf1.utils.internal.parseResistances(this.item.system.dr, "dr");
+    context.eres = pf1.utils.internal.parseResistances(this.item.system.eres, "eres");
 
     // Prepare alignment change
     if (this.item.alignmentChange) {

@@ -1,0 +1,28 @@
+<header class="statistics">
+  {{#with aura}}
+  <div class="aura">
+    <label>{{localize "PF1.Aura.one"}}</label>
+    <span class="strength">{{label}}</span>
+    <span class="school">{{school}}</span>
+    <label>{{localize "PF1.CasterLevel.Abbr"}}</label>
+    <span class="cl">{{cl}}</span>
+  </div>
+  {{/with}}
+
+  {{#with armor}}
+  <div class="armor">
+    <div class="armor-bonus detail"><label>{{localize "PF1.ArmorBonus"}}</label> <span class="value">{{numberFormat bonus sign=true}}</span></div>
+    <div class="max-dex detail"><label>{{localize "PF1.MaxDex.Short"}}</label> <span class="value">{{#if maxDexActive}}{{numberFormat maxDex sign=true}}{{else}}–{{/if}}</span></div>
+    <div class="check-penalty detail"><label>{{localize "PF1.ACP.Label"}}</label> <span class="value">{{numberFormat acp sign=true}}</span></div>
+  </div>
+  {{/with}}
+
+  <div class="detriments">
+    {{#if (or asf isArmorLike)}}
+    <div class="spell-failure detail"><label>{{localize "PF1.ASF.Label"}}</label> <span class="value">{{asf}}%</span></div>
+    {{/if}}
+    {{#if (or armor.speed isArmorLike)}}
+    <div class="speed-malus detail"><label>{{localize "PF1.Movement.Speed"}}</label> <span class="value">{{armor.speed}}</span> <span class="unit">{{unit}}</span></div>
+    {{~/if}}
+  </div>
+</header>

@@ -6,22 +6,49 @@ import { ItemSheetPF } from "./abstract/item-sheet.mjs";
  * @hideconstructor
  */
 export class ClassSheetPF extends ItemSheetPF {
-  static PRELOAD_TEMPLATES = [
-    "systems/pf1/templates/items/class.hbs",
-    "systems/pf1/templates/items/sidebar/class-sidebar.hbs",
-  ];
-
+  /** @inheritDoc */
   static SHEET_CONFIG = {
     types: ["class"],
     makeDefault: true,
   };
 
+  /** @inheritDoc */
   static DEFAULT_OPTIONS = {
     window: {
       icon: "fa-solid fa-graduation-cap",
     },
     actions: {
       createSpellbook: this._onCreateSpellbook,
+    },
+  };
+
+  /** @inheritDoc */
+  static PARTS = {
+    ...super.PARTS,
+    header: {
+      ...super.PARTS.header,
+      templates: [
+        ...super.PARTS.header.templates,
+        "systems/pf1/templates/items/headers/class-header.hbs",
+        "systems/pf1/templates/items/parts/item-summary.hbs",
+      ],
+    },
+    sidebar: {
+      template: "systems/pf1/templates/items/sidebar/class-sidebar.hbs",
+      templates: [...super.PARTS.sidebar.templates],
+    },
+    description: {
+      template: "systems/pf1/templates/items/tabs/immaterial-description.hbs",
+      templates: [
+        "systems/pf1/templates/items/parts/item-instructions.hbs",
+        "systems/pf1/templates/items/description/class-footer.hbs",
+      ],
+      scrollable: [""],
+    },
+    details: {
+      template: "systems/pf1/templates/items/tabs/class-details.hbs",
+      templates: ["systems/pf1/templates/items/parts/item-tags.hbs", "systems/pf1/templates/items/parts/item-tag.hbs"],
+      scrollable: [""],
     },
   };
 

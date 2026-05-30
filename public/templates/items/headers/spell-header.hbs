@@ -1,38 +1,12 @@
-<header class="statistics spell">
-  <div class="type">
-    <div class="detail">
-      <label>{{localize "PF1.School"}}</label> <span class="value">{{{labels.school}}}</span>{{#if labels.subschool}} <span class="subschool">{{{labels.subschool}}}</span>{{/if}}{{#if labels.descriptors}} <span class="descriptors">{{{labels.descriptors}}}</span>{{/if~}}
-    </div>
-    {{~#unless chatcard}}
-      {{~#if learnedAt.class}}<div class="detail"><label>{{localize "PF1.Level"}}</label> <span class="value">{{{learnedAt.class}}}</span></div>{{/if}}
-      {{~#if learnedAt.domain}}<div class="detail"><label>{{localize "PF1.Domain"}}</label> <span class="value">{{{learnedAt.domain}}}</span></div>{{/if}}
-      {{~#if learnedAt.subDomain}}<div class="detail"><label>{{localize "PF1.SubDomain"}}</label> <span class="value">{{{learnedAt.subDomain}}}</span></div>{{/if}}
-      {{~#if learnedAt.elementalSchool}}<div class="detail"><label>{{localize "PF1.ElementalSchool"}}</label> <span class="value">{{{learnedAt.elementalSchool}}}</span></div>{{/if}}
-      {{~#if learnedAt.bloodline}}<div class="detail"><label>{{localize "PF1.Bloodline"}}</label> <span class="value">{{{learnedAt.bloodline}}}</span></div>{{/if}}
-    {{else}}
-      <div class="detail">
-        <label>{{localize "PF1.Level"}}</label> <span class="value">{{system.level}}</span>
-      </div>
-    {{/unless}}
-  </div>
-  {{#if (or labels.activation labels.components)}}
-  <div class="casting">
-    {{#if labels.activation}}<label>{{localize "PF1.CastingTime"}}</label> <span>{{{labels.activation}}}</span><br>{{/if}}
-    {{#if labels.components}}<label>{{localize "PF1.SpellComponents.Short"}}</label> <span>{{{labels.components}}}</span>{{/if}}
-  </div>
-  {{/if}}
-  <div class="effects">
-    {{#if labels.range}}<label>{{localize "PF1.Range.Label"}}</label> <span class="value">{{{labels.range}}}</span><br>{{/if}}
-    {{#if labels.targets}}<label>{{localize "PF1.Target.one"}}</label> <span class="value">{{{labels.targets}}}</span><br>{{/if}}
-    {{#if labels.area}}<label>{{localize "PF1.Area.Label"}}</label> <span class="value">{{{labels.area}}}</span><br>{{/if}}
-    {{#if labels.effect}}<label>{{localize "PF1.Effect.one"}}</label> <span class="value">{{{labels.effect}}}</span><br>{{/if}}
-    {{#if labels.duration}}<strong>{{localize "PF1.Duration"}}</strong> <span class="value"{{#if labels.durationFormula}} data-tooltip aria-label="{{localize "PF1.Formula"}}: {{labels.durationFormula}}"{{/if}}>{{#if variableDuration}}≈{{/if}}{{{labels.duration}}}</span><br>{{/if}}
-    {{#if labels.useDCandSR}}
-    <div class="resist">
-      <div class="detail"><label>{{localize "PF1.SavingThrow.one"}}</label> <span class="value">{{{labels.saveType}}}</span></div>
-      <div class="detail"><label>{{localize "PF1.SpellResistance.Label"}}</label> <span class="value">{{{labels.sr}}}</span></div>
-      {{~#if labels.harmless}}<div class="detail"><label>{{localize "PF1.Harmless"}}</label> <span class="value">{{{labels.harmless}}}</span></div>{{/if}}
-    </div>
-    {{/if}}
-  </div>
-</header>
+<h1 class="item-name">
+  <input name="name" type="text" value="{{item.name}}"
+    placeholder="{{localize "PF1.Name"}}" data-tooltip="PF1.Name">
+</h1>
+
+{{! Content Source }}
+{{~> "systems/pf1/templates/internal/content-source-view.hbs"}}
+
+{{! Summary }}
+{{> "systems/pf1/templates/items/parts/item-summary.hbs"}}
+
+<ul class="summary"></ul>

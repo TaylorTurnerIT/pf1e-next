@@ -1,0 +1,21 @@
+<h1 class="item-name">
+  <input name="name" type="text" value="{{item.name}}" placeholder="{{localize "PF1.Name"}}">
+</h1>
+
+{{! Content Source }}
+{{~> "systems/pf1/templates/internal/content-source-view.hbs"}}
+
+<ul class="summary">
+  <li data-tooltip-text="@item.level : {{#if system.level}}{{system.level}}{{else}}0{{/if}}">
+    <label>
+      {{localize "PF1.Level"}}:
+      <input class="value level blended" type="number" name="system.level" value="{{system.level}}" step="1" placeholder="0">
+    </label>
+  </li>
+  <li>
+    <label class="checkbox">
+      <input type="checkbox" name="system.active" {{checked system.active}}>
+      {{localize "PF1.Active"}}
+    </label>
+  </li>
+</ul>

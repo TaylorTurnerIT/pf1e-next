@@ -342,7 +342,7 @@ export class AttackModel extends ActionItemModel {
     isolated = false,
   } = {}) {
     const headerContent = header
-      ? pf1.utils.handlebars.renderCachedTemplate("systems/pf1/templates/items/headers/attack-header.hbs", {
+      ? pf1.utils.handlebars.renderCachedTemplate("systems/pf1/templates/items/description/attack-header.hbs", {
           ...data,
           ...(await this._getDescriptionData({ rollData, actionId, isolated })),
           chatcard: chatcard === true,

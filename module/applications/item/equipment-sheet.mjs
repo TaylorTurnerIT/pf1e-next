@@ -6,20 +6,47 @@ import { PhysicalItemSheetPF } from "./abstract/physical-item-sheet.mjs";
  * @hideconstructor
  */
 export class EquipmentSheetPF extends PhysicalItemSheetPF {
-  static PRELOAD_TEMPLATES = [
-    ...super.PRELOAD_TEMPLATES,
-    "systems/pf1/templates/items/equipment.hbs",
-    "systems/pf1/templates/items/sidebar/equipment-sidebar.hbs",
-  ];
-
+  /** @inheritDoc */
   static SHEET_CONFIG = {
     types: ["equipment"],
     makeDefault: true,
   };
 
+  /** @inheritDoc */
   static DEFAULT_OPTIONS = {
     window: {
       icon: "pf-icon pf-battle-gear",
+    },
+  };
+
+  /** @inheritDoc */
+  static PARTS = {
+    ...super.PARTS,
+    header: {
+      ...super.PARTS.header,
+      templates: [...super.PARTS.header.templates, "systems/pf1/templates/items/headers/equipment-header.hbs"],
+    },
+    description: {
+      ...super.PARTS.description,
+      templates: [...super.PARTS.description.templates, "systems/pf1/templates/items/description/equipment-header.hbs"],
+    },
+    sidebar: {
+      template: "systems/pf1/templates/items/sidebar/equipment-sidebar.hbs",
+      templates: [...super.PARTS.sidebar.templates],
+    },
+    details: {
+      template: "systems/pf1/templates/items/tabs/equipment-details.hbs",
+      templates: [
+        "systems/pf1/templates/items/parts/item-actions.hbs",
+        "systems/pf1/templates/items/parts/item-action-summary.hbs",
+        "systems/pf1/templates/items/parts/item-notes.hbs",
+        "systems/pf1/templates/items/parts/item-size.hbs",
+        "systems/pf1/templates/items/parts/item-base-types.hbs",
+        "systems/pf1/templates/items/parts/item-aura.hbs",
+        "systems/pf1/templates/items/parts/item-tags.hbs",
+        "systems/pf1/templates/items/parts/item-tag.hbs",
+      ],
+      scrollable: [""],
     },
   };
 

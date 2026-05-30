@@ -6,22 +6,45 @@ import { ItemSheetPF } from "./abstract/item-sheet.mjs";
  * @hideconstructor
  */
 export class RaceSheetPF extends ItemSheetPF {
-  static PRELOAD_TEMPLATES = [
-    "systems/pf1/templates/items/race.hbs",
-    "systems/pf1/templates/items/sidebar/race-sidebar.hbs",
-  ];
-
+  /** @inheritDoc */
   static SHEET_CONFIG = {
     types: ["race"],
     makeDefault: true,
   };
 
+  /** @inheritDoc */
   static DEFAULT_OPTIONS = {
     window: {
       icon: "fa-solid fa-children", // FIXME: Something more relating to race/species
     },
     actions: {
       editSpeeds: this._onEditSpeeds,
+    },
+  };
+
+  static PARTS = {
+    ...super.PARTS,
+    header: {
+      ...super.PARTS.header,
+      templates: [...super.PARTS.header.templates, "systems/pf1/templates/items/headers/race-header.hbs"],
+    },
+    sidebar: {
+      template: "systems/pf1/templates/items/sidebar/race-sidebar.hbs",
+      templates: [...super.PARTS.sidebar.templates, "systems/pf1/templates/items/parts/item-sidebar-creatureTypes.hbs"],
+    },
+    description: {
+      template: "systems/pf1/templates/items/tabs/immaterial-description.hbs",
+      templates: ["systems/pf1/templates/items/parts/item-instructions.hbs"],
+      scrollable: [""],
+    },
+    details: {
+      template: "systems/pf1/templates/items/tabs/race-details.hbs",
+      templates: [
+        "systems/pf1/templates/items/parts/item-creature-type.hbs",
+        "systems/pf1/templates/items/parts/item-size.hbs",
+        "systems/pf1/templates/items/parts/item-tags.hbs",
+      ],
+      scrollable: [""],
     },
   };
 

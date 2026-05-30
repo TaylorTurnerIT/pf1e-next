@@ -1,0 +1,231 @@
+<section class="tab details {{tabs.primary.details.cssClass}}" data-group="primary" data-tab="details">
+  {{!-- Class Type --}}
+  <div class="form-group">
+    <label>{{localize "PF1.ClassType"}}</label>
+    <div class="form-fields">
+      <select name="system.subType">
+        {{selectOptions config.classTypes selected=system.subType}}
+      </select>
+    </div>
+  </div>
+
+  {{!-- HD --}}
+  <div class="form-group" data-tooltip-text="@classes.{{system.tag}}.hd : {{system.hd}}">
+    <label>{{#if isMythicPath}}{{localize "PF1.ItemConfig.class.HealthPerTier"}}{{else}}{{localize "PF1.HitDie.one"}}{{/if}}</label>
+    <div class="form-fields">
+      {{#if isMythicPath}}
+      <input type="number" name="system.hd" value="{{system.hd}}" min="0" step="1">
+      {{else}}
+      <select name="system.hd" data-dtype="Number">
+        {{selectOptions @root.hitDieSizes selected=system.hd}}
+      </select>
+      {{/if}}
+    </div>
+  </div>
+
+  {{!-- HD count --}}
+  {{#unless isMythicPath}}
+  <div class="form-group">
+    <label>{{localize "PF1.HDProgression.Label"}}</label>
+    <div class="form-fields">
+      <select name="system.progression">
+        {{selectOptions choices.hdProgressionTypes selected=system.progression blank=(localize "PF1.HDProgression.Types.normal")}}
+      </select>
+    </div>
+  </div>
+  {{#if (eq system.progression "custom")}}
+  <div class="form-group">
+    <label>{{localize "PF1.HitDie.Custom.Label"}}</label>
+    <div class="form-fields">
+      <input type="text" class="formula" name="system.customHD" value="{{system.customHD}}" placeholder="{{localize "PF1.HitDie.Custom.Hint"}}">
+    </div>
+  </div>
+  {{else}}
+  <input type="hidden" name="system.customHD" value="">
+  {{/if}}
+  {{/unless}}
+
+  {{!-- Hit Points --}}
+  {{#unless healthConfig.auto}}
+  <div class="form-group">
+    <label>{{#if @root.actorHealthConfig.rules.useWoundsAndVigor}}{{localize "PF1.Health.Vigor"}}{{else}}{{localize "PF1.Health.HitPoints.Label"}}{{/if}}</label>
+    <div class="form-fields">
+      <input type="text" name="system.hp" value="{{source.hp}}" data-dtype="Number" placeholder="0">
+    </div>
+  </div>
+  {{/unless}}
+
+  {{!-- BAB --}}
+  <div class="form-group" data-tooltip-text="@classes.{{system.tag}}.babBase : {{numberFormatAlt system.babBase fraction=true}}">
+    <label>{{localize "PF1.BAB.Abbr"}}</label>
+    <div class="form-fields">
+      <select name="system.bab">
+        {{selectOptions config.classBAB selected=system.bab blank=(localize "PF1.None")}}
+      </select>
+      {{#if (eq system.bab "custom")}}
+      <label>{{localize "PF1.Formula"}}</label>
+      <input type="text" class="formula" name="system.babFormula" value="{{system.babFormula}}" placeholder="0">
+      {{/if}}
+    </div>
+  </div>
+
+  {{!-- Skills/Level --}}
+  <div class="form-group">
+    <label>{{localize "PF1.ItemConfig.Class.SkillsPerLevel"}}</label>
+    <div class="form-fields">
+      <input type="number" name="system.skillsPerLevel" value="{{system.skillsPerLevel}}" min="0" step="1" placeholder="0">
+    </div>
+  </div>
+
+  {{! Alignment }}
+  <div class="form-group">
+    <label>{{localize "PF1.Alignment"}}</label>
+    <div class="form-fields">
+      <input type="text" name="system.alignment" value="{{system.alignment}}" placeholder="{{localize "PF1.Any"}}">
+    </div>
+  </div>
+
+  {{! Starting Wealth }}
+  <div class="form-group">
+    <label>{{localize "PF1.StartingWealth"}}</label>
+    <div class="form-fields">
+      <input type="text" class="formula roll" name="system.wealth" value="{{system.wealth}}" placeholder="{{localize "PF1.Formula"}}">
+      {{#if wealth}}
+      <span class="average">
+        {{localize "PF1.Average.Short"}}
+        {{localize "PF1.Currency.Inline.gp" value=wealth.average}}
+      </span>
+      {{/if}}
+    </div>
+  </div>
+
+  <h3 class="form-header">{{localize "PF1.SavingThrow.many"}}</h3>
+
+  {{!-- Saving Throws --}}
+  {{#each system.savingThrows}}
+  <div class="form-group"  data-tooltip-text="@classes.{{@root.system.tag}}.savingThrows.{{@key}} : {{numberFormatAlt base fraction=true}}">
+    <label>{{label}}</label>
+    <div class="form-fields">
+      <select name="system.savingThrows.{{@key}}.value">
+        {{selectOptions @root.config.classSavingThrows selected=value blank=(localize "PF1.None")}}
+      </select>
+      {{#if (eq value "custom")}}
+      <label>{{localize "PF1.Formula"}}</label>
+      <input name="system.savingThrows.{{@key}}.custom" class="formula" type="text" value="{{custom}}" placeholder="0">
+      {{/if}}
+    </div>
+  </div>
+  {{/each}}
+
+  {{! Spellcasting Configuration }}
+  <h3 class="form-header">{{localize "PF1.SpellCasting.Label"}}</h3>
+
+  {{#if @root.embedded}}
+  <p class="info">
+    <i class="fa-solid fa-circle-info" inert></i>
+    {{localize "PF1.Spellcasting.EmbeddedNote"}}
+  </p>
+  {{/if}}
+
+  <div class="form-group spellcasting-type">
+    <label>{{localize "PF1.Type"}}</label>
+    <div class="form-fields">
+      <select name="system.casting.type" {{disabled @root.embedded}}>
+        <option value="">{{localize "PF1.None"}}</option>
+        {{selectOptions casting.types selected=system.casting.type}}
+      </select>
+    </div>
+  </div>
+
+  {{#if system.casting.type}}
+  <div class="form-group spellcasting-progression">
+    <label>{{localize "PF1.Spellcasting.Progression.Label"}}</label>
+    <div class="form-fields">
+      <select name="system.casting.progression" {{disabled @root.embedded}}>
+        <option value="">{{localize "PF1.None"}}</option>
+        {{selectOptions casting.progression selected=system.casting.progression localize=true}}
+      </select>
+    </div>
+  </div>
+
+  <div class="form-group spellcasting-ability">
+    <label>{{localize "PF1.SpellCasting.Ability"}}</label>
+    <div class="form-fields">
+      <select name="system.casting.ability" {{disabled @root.embedded}}>
+        {{selectOptions config.abilities selected=system.casting.ability}}
+      </select>
+    </div>
+  </div>
+
+  <div class="form-group spellcasting-spells">
+    <label>{{localize "PF1.Spellcasting.Type.Label"}}</label>
+    <div class="form-fields">
+      <select name="system.casting.spells" {{disabled @root.embedded}}>
+        <option value="">{{localize "PF1.None"}}</option>
+        {{selectOptions casting.spells selected=system.casting.spells}}
+      </select>
+    </div>
+  </div>
+
+  <div class="form-group spellcasting-domain">
+    <label>{{localize "PF1.Spellbook.Config.DomainSlots"}}</label>
+    <div class="form-fields">
+      <input type="number" name="system.casting.domain" value="{{system.casting.domain}}" min="0" step="1" placeholder="0" {{disabled @root.embedded}}>
+    </div>
+  </div>
+
+  <div class="form-group spellcasting-offset">
+    <label>{{localize "PF1.LevelOffset"}}</label>
+    <div class="form-fields">
+      <input type="number" name="system.casting.offset" value="{{system.casting.offset}}" step="1" placeholder="0" {{disabled @root.embedded}}>
+    </div>
+  </div>
+
+  <div class="form-group stacked spellcasting-cantrips">
+    <label class="checkbox">
+      <input type="checkbox" name="system.casting.cantrips" {{checked system.casting.cantrips}} {{disabled @root.embedded}}>
+      {{localize "PF1.Spellbook.Config.Cantrips"}}
+    </label>
+  </div>
+
+  {{/if}}
+
+
+  <div class="utility-buttons">
+    {{~#if missingSpellbook}}
+    <button class="create-spellbook" data-action="createSpellbook" type="button">
+      <i class="fa-solid fa-book fa-fw" inert></i>
+      {{localize "PF1.Create.Spellbook.Verb"}}
+    </button>
+    {{/if~}}
+  </div>
+
+  {{#if isBaselikeClass}}
+  <h3 class="form-header">{{localize "PF1.FavouredClass.Label.many"}}</h3>
+
+  {{!-- Favoured Class Bonuses --}}
+  {{#each system.fc}}
+  <div class="form-group" data-tooltip-text="@classes.{{@root.system.tag}}.fc.{{@key}} : {{value}}">
+    <label>{{label}}</label>
+    <div class="form-fields">
+      <input type="number" name="system.fc.{{@key}}.value" value="{{value}}" min="0" step="1" placeholder="0">
+    </div>
+  </div>
+  {{/each}}
+  <div class="form-group">
+    <label>{{localize "PF1.Notes"}}</label>
+    <div class="form-fields">
+      <input type="text" name="system.fc.alt.notes" value="{{system.fc.alt.notes}}">
+    </div>
+  </div>
+  {{/if}}
+
+  {{!-- Advanced --}}
+  <h3 class="form-header">{{localize "PF1.Advanced"}}</h3>
+
+  {{! Tags }}
+  {{~> "systems/pf1/templates/items/parts/item-tags.hbs"}}
+
+  {{! Identifier Tag }}
+  {{~> "systems/pf1/templates/items/parts/item-tag.hbs"}}
+</section>

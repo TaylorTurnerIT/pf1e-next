@@ -1,0 +1,32 @@
+<section class="tab details {{tabs.primary.details.cssClass}}" data-group="primary" data-tab="details">
+  <h3 class="form-header">{{localize "PF1.Properties"}}</h3>
+
+  <div class="form-group stacked">
+    {{#if @root.showIdentified}}
+    <label class="checkbox artifact">
+      <input type="checkbox" name="system.artifact" {{checked system.artifact}}> {{localize "PF1.Artifact"}}
+    </label>
+    {{/if}}
+    <label class="checkbox technology">
+      <input type="checkbox" name="system.technology" {{checked system.technology}}> {{localize "PF1.Technology"}}
+    </label>
+    {{#if (and @root.showIdentified system.technology)}}
+    <label class="checkbox timeworn">
+      <input type="checkbox" name="system.timeworn" {{checked system.timeworn}}> {{localize "PF1.Timeworn"}}
+    </label>
+    {{/if}}
+  </div>
+
+  {{> "systems/pf1/templates/items/parts/item-aura.hbs"}}
+
+  {{!-- Advanced --}}
+  {{#if showIdentified}}
+  <h3 class="form-header">{{localize "PF1.Advanced"}}</h3>
+
+  {{! Tags }}
+  {{~> "systems/pf1/templates/items/parts/item-tags.hbs"}}
+
+  {{! Identifier Tag }}
+  {{~> "systems/pf1/templates/items/parts/item-tag.hbs"}}
+  {{/if}}
+</section>

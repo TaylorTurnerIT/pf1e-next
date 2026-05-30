@@ -1,0 +1,49 @@
+<section class="tab details {{tabs.primary.details.cssClass}}" data-group="primary" data-tab="details">
+  {{> "systems/pf1/templates/items/parts/item-actions.hbs"}}
+
+  {{! Buff Subtype }}
+  <div class="form-group">
+    <label>{{localize "PF1.Category"}}</label>
+    <div class="form-fields">
+      <select name="system.subType">
+      {{selectOptions config.buffTypes selected=system.subType}}
+      </select>
+    </div>
+  </div>
+
+  {{!-- Duration --}}
+  <div class="form-group input-select">
+    <label>{{localize "PF1.Duration"}}</label>
+    <div class="form-fields">
+      {{#unless noDurationTiming}}
+      <input class="formula roll" type="text" name="system.duration.value" value="{{system.duration.value}}" placeholder="{{localize "PF1.Formula"}}">
+      {{/unless}}
+      <select name="system.duration.units">
+        {{selectOptions config.effectDurations selected=system.duration.units blank=(localize "PF1.Infinite")}}
+      </select>
+    </div>
+  </div>
+
+  {{#unless noDurationTiming}}
+  <div class="form-group">
+    <label>{{localize "PF1.DurationEndTiming"}}</label>
+    <div class="form-fields">
+      <select name="system.duration.end">
+        {{selectOptions config.durationEndEvents selected=system.duration.end}}
+      </select>
+    </div>
+  </div>
+  {{/unless}}
+
+  {{! Conditions }}
+  {{~> "systems/pf1/templates/items/parts/item-conditions.hbs"}}
+
+  {{!-- Advanced --}}
+  <h3 class="form-header">{{localize "PF1.Advanced"}}</h3>
+
+  {{! Tags }}
+  {{~> "systems/pf1/templates/items/parts/item-tags.hbs"}}
+
+  {{! Identifier Tag }}
+  {{~> "systems/pf1/templates/items/parts/item-tag.hbs"}}
+</section>
