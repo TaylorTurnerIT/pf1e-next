@@ -6,10 +6,7 @@ import { BaseCharacterSheetPF } from "./abstract/base-character-sheet.mjs";
  * @hideconstructor
  */
 export class CharacterSheetPF extends BaseCharacterSheetPF {
-  static PRELOAD_TEMPLATES = [
-    "systems/pf1/templates/actors/character-sheet.hbs",
-    "systems/pf1/templates/actors/limited-sheet.hbs",
-  ];
+  static PRELOAD_TEMPLATES = ["systems/pf1/templates/actors/limited-sheet.hbs"];
 
   static SHEET_CONFIG = {
     label: "PF1.Sheet.PC",
@@ -29,6 +26,14 @@ export class CharacterSheetPF extends BaseCharacterSheetPF {
     },
   };
 
+  static PARTS = {
+    ...super.PARTS,
+    main: {
+      ...super.PARTS.main,
+      template: "systems/pf1/templates/actors/character-sheet.hbs",
+    },
+  };
+
   /**
    * @override
    * @hidden
@@ -36,10 +41,8 @@ export class CharacterSheetPF extends BaseCharacterSheetPF {
   _configureRenderParts(options) {
     const parts = super._configureRenderParts(options);
 
-    parts.form.template = "systems/pf1/templates/actors/character-sheet.hbs";
-
-    if (!game.user.isGM && this.actor.limited) {
-      parts.form.template = "systems/pf1/templates/actors/limited-sheet.hbs";
+    if (this.actor.limited) {
+      parts.main.template = "systems/pf1/templates/actors/limited-sheet.hbs";
     }
 
     return parts;

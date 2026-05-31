@@ -1,0 +1,230 @@
+<section class="tab summary {{@root.tabs.primary.summary.cssClass}}" data-group="primary" data-tab="summary">
+  {{!-- HD/XP reward --}}
+  {{> "systems/pf1/templates/actors/parts/actor-level.hbs"}}
+
+  {{!-- Health --}}
+  {{#unless useWoundsAndVigor}}
+  <div class="health base-health info-box-header">
+    <h3>{{localize "PF1.Health.HitPoints.Label"}}</h3>
+    <div class="info-box-joined current-max">
+      <div class="info-box current">
+        <h5>{{localize "PF1.Current"}}</h5>
+        <span class="value text-box direct allow-relative" name="system.attributes.hp.value" data-dtype="Number">
+          {{system.attributes.hp.value}}
+        </span>
+      </div>
+
+      <div class="info-box maximum">
+        <h5>{{localize "PF1.Mac.Label"}}</h5>
+        <span class="value {{#if @root.edit}}text-box direct{{/if}}" name="system.attributes.hp.base">
+          {{system.attributes.hp.max}}
+        </span>
+      </div>
+
+      <div class="info-box temporary">
+        <h5>{{localize "PF1.Health.Temp.Short"}}</h5>
+        <span class="value text-box direct allow-relative" name="system.attributes.hp.temp" data-dtype="Number">
+          {{#if system.attributes.hp.temp}}{{system.attributes.hp.temp}}{{/if}}
+        </span>
+      </div>
+    </div>
+
+    <div class="info-box nonlethal">
+      <h5>{{localize "PF1.Nonlethal"}}</h5>
+      <span class="value text-box direct allow-relative" name="system.attributes.hp.nonlethal" data-dtype="Number">
+        {{#if system.attributes.hp.nonlethal}}{{system.attributes.hp.nonlethal}}{{/if}}
+      </span>
+    </div>
+  </div>
+
+  {{else}}
+  {{!-- Wounds & Vigor --}}
+  <div class="health wounds-vigor">
+    <div class="vigor info-box-header">
+      <h3>{{localize "PF1.Health.Vigor"}}</h3>
+
+      <div class="info-box-joined current-max vigor">
+        <div class="info-box current">
+          <h5>{{localize "PF1.Current"}}</h5>
+          <span class="value text-box direct allow-relative" name="system.attributes.vigor.value" data-dtype="Number">
+            {{system.attributes.vigor.value}}
+          </span>
+        </div>
+        <div class="info-box maximum">
+          <h5>{{localize "PF1.Mac.Label"}}</h5>
+          <span class="value {{#if @root.edit}}text-box direct{{/if}}" name="system.attributes.vigor.base">
+            {{system.attributes.vigor.max}}
+          </span>
+        </div>
+        <div class="info-box temp">
+          <h5>{{localize "PF1.Health.Temp.Short"}}</h5>
+          <span class="value text-box direct allow-relative" name="system.attributes.vigor.temp" data-dtype="Number">
+            {{#if system.attributes.vigor.temp}}{{system.attributes.vigor.temp}}{{/if}}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="wounds info-box-header">
+      <h3>{{localize "PF1.Health.Wounds"}}</h3>
+
+      <div class="info-box-joined current-max wounds">
+        <div class="info-box current">
+          <h5>{{localize "PF1.Current"}}</h5>
+          <span class="value text-box direct allow-relative" name="system.attributes.wounds.value" data-dtype="Number">
+            {{system.attributes.wounds.value}}
+          </span>
+        </div>
+        <div class="info-box maximum">
+          <h5>{{localize "PF1.Mac.Label"}}</h5>
+          <span class="value {{#if @root.edit}}text-box direct{{/if}}" name="system.attributes.wounds.base">
+            {{system.attributes.wounds.max}}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+  {{/unless}}
+
+  <div class="defenses">
+    {{!-- Armor Class --}}
+    <div class="info-box">
+      <h5>{{localize "PF1.AC.Abbr"}}</h5>
+      <span class="value {{#if @root.edit}}text-box direct allow-null armor-class-input{{/if}}" name="system.attributes.ac.normal.value">
+        {{system.attributes.ac.normal.total}}
+      </span>
+    </div>
+
+    {{!-- CMD --}}
+    <div class="info-box">
+      <h5>{{localize "PF1.CMD.Abbr"}}</h5>
+      <span class="value {{#if @root.edit}}text-box direct allow-null armor-class-input{{/if}}" name="system.attributes.cmd.value">
+        {{system.attributes.cmd.total}}
+      </span>
+    </div>
+
+    {{!-- Saving Throws --}}
+    <div class="info-box-joined saves">
+      {{#each saves}}
+      <div class="info-box saving-throw draggable" data-save="{{@key}}">
+        <h5><a {{#if @root.play}}class="rollable" data-action="rollSave"{{/if}} data-save="{{@key}}">{{label}}</a></h5>
+        <span class="value {{#if @root.edit}}text-box direct{{/if}} savingthrow-{{@key}}-input" name="system.attributes.savingThrows.{{@key}}.base">
+          {{total}}
+        </span>
+      </div>
+      {{/each}}
+    </div>
+  </div>
+
+  <div class="miscellaneous">
+    {{!-- BAB --}}
+    <div class="info-box">
+      <h5><a {{#if @root.play}}class="rollable" data-action="rollBAB"{{/if}}>{{localize "PF1.BAB.Abbr"}}</a></h5>
+      <span class="value {{#if @root.edit}}text-box direct allow-null bab-input{{/if}}" name="system.attributes.bab.value">
+        {{system.attributes.bab.total}}
+      </span>
+    </div>
+
+    {{!-- Initiative --}}
+    <div class="info-box attribute initiative draggable">
+      <h5><a {{#if @root.play}}class="rollable" data-action="rollInit"{{/if}}>{{localize "PF1.Initiative.Label"}}</a></h5>
+      <span class="value {{#if @root.edit}}text-box direct allow-null allow-relative{{/if}}" name="system.attributes.init.value" data-dtype="Number">
+        {{system.attributes.init.total}}
+      </span>
+    </div>
+
+    {{!-- Size --}}
+    <div class="info-box attribute">
+      <h5>{{localize "PF1.Size"}}</h5>
+      <div class="value">
+        <select name="system.traits.size" class="live" {{disabled @root.play}}>
+          {{selectOptions config.actorSizes selected=system.traits.size.base}}
+        </select>
+      </div>
+    </div>
+
+    {{!-- Stature --}}
+    <div class="info-box attribute">
+      <h5>{{localize "PF1.Stature.Label"}}</h5>
+      <div class="value">
+        <select name="system.traits.stature" class="live" {{disabled @root.play}}>
+          {{selectOptions config.actorStatures selected=system.traits.stature}}
+        </select>
+      </div>
+    </div>
+  </div>
+
+  {{!-- Actions --}}
+  <section class="attacks-body">
+    {{#each attacks}}
+    <ol class="item-groups-list sub-scroll scroll-attacks" data-list="{{id}}"  data-type="{{create.type}}" data-subtype="{{create.system.subType}}">
+      <ol class="item-list">
+        <li class="item-list-header">
+          <div class="item-name">
+            <h3>{{label}}</h3>
+          </div>
+
+          {{#if showTypes}}<div class="item-detail item-type"><i class="pf-icon pf-magic-palm" data-tooltip="PF1.Type"></i></div>{{/if}}
+
+          <div class="item-detail item-actions"><i class="pf-icon pf-gears" data-tooltip="PF1.Action.many"></i></div>
+
+          <div class="item-detail item-uses"><i class="pf-icon pf-battery-pack" data-tooltip="PF1.Charge.many"></i></div>
+
+          {{#if (and @root.owner @root.edit)}}
+          <div class="item-controls">
+            {{#if interface.create}}
+            <a class="item-control item-create" data-action="createItem" data-tooltip="PF1.Create.Item.Verb" data-create="{{path}}">
+              <i class="fa-solid fa-plus" inert></i>
+            </a>
+            {{/if}}
+          </div>
+          {{/if}}
+        </li>
+
+        {{#each items}}
+        <li class="item flexrow draggable" data-item-id="{{id}}">
+          <div class="item-image" data-action="displayItemCard" style='background-image: url({{img}})' data-tooltip="PF1.DisplayInChat"></div>
+          <div class="item-name" data-action="toggleItemSummary">
+            <h4>{{name}}</h4>
+          </div>
+
+          {{#if showTypes}}
+          <div class="item-detail item-type">
+            <span>{{labels.type}}</span>
+          </div>
+          {{/if}}
+
+          <div class="item-detail item-actions">
+            <div class="item-action">
+              {{#if hasAction}}
+              <a class="item-control item-action action roll {{#if @root.edit}}disabled{{/if}}" data-action="useItem" data-tooltip="PF1.Use.Item.attack">
+                <i class="fa-solid fa-dice-d20" inert></i>
+              </a>
+              {{/if}}
+            </div>
+          </div>
+
+          <div class="item-detail item-uses flexrow" data-tooltip-extended="item.{{id}}.resources">
+            {{#if isCharged}}
+            <span class="text-box value allow-relative wheel-adjust" data-wheel-step="1" data-for="item.{{id}}.uses" data-dtype="Number">{{uses.value}}</span>
+            {{#unless uses.unlimited}}
+            <span class="sep"> / </span>
+            <span class="max">{{uses.max}}</span>
+            {{/unless}}
+            {{/if}}
+          </div>
+
+          {{#if (and @root.owner @root.edit)}}
+          <div class="item-controls">
+            <a class="item-control item-edit" data-action="editItem" data-tooltip="PF1.Edit.Item"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+            <a class="item-control item-duplicate" data-action="dupeItem" data-tooltip="PF1.Duplicate.Item"><i class="fa-solid fa-copy fa-fw" inert></i></a>
+            <a class="item-control item-delete" data-action="deleteItem" data-tooltip="PF1.Delete.Item.Verb"><i class="fa-solid fa-trash fa-fw" inert></i></a>
+          </div>
+          {{/if}}
+        </li>
+        {{/each}}
+      </ol>
+    </ol>
+    {{/each}}
+  </section>
+</section>

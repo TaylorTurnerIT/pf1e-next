@@ -1,0 +1,103 @@
+<section class="tab attributes {{@root.tabs.primary.attributes.cssClass}}" data-group="primary" data-tab="attributes">
+  {{!-- Ability Scores --}}
+  <div class="ability-scores">
+    <ul class="ability-table">
+      <li class="header">
+        <h4>{{localize "PF1.AbilityScore.one"}}</h4>
+        <h4>{{localize "PF1.Total"}}</h4>
+        <h4>{{localize "PF1.Modifier.one"}}</h4>
+        <h4>{{localize "PF1.Damage.Label"}}</h4>
+        <h4>{{localize "PF1.Drain"}}</h4>
+        <h4>{{localize "PF1.Penalty"}}</h4>
+      </li>
+
+      {{#each abilities}}
+      <li class="ability" data-ability="{{@key}}" data-tooltip-extended="abilityScore.{{@key}}">
+        {{! Label }}
+        <h5 class="label">
+          <a class="ability-name {{#if @root.play}}rollable{{/if}} draggable" {{#if @root.play}}data-action="rollAbility"{{/if}}>{{label}}</a>
+        </h5>
+
+        {{! Total }}
+        <div class="total">
+          <span class="{{#if @root.edit}}text-box direct allow-null{{/if}}" name="system.abilities.{{@key}}.value" data-dtype="String">{{totalLabel}}</span>
+        </div>
+
+        {{! Modifier }}
+        <div class="modifier">{{numberFormat mod decimals=0 sign=true}}</div>
+
+        {{! Damage }}
+        <div class="damage">
+          {{#if enabled}}
+          <span class="text-box direct allow-relative" name="system.abilities.{{@key}}.damage"
+            data-dtype="Number">{{#if damage}}{{damage}}{{/if}}</span>
+          {{/if}}
+        </div>
+
+        {{! Drain }}
+        <div class="drain">
+          {{#if enabled}}
+          <span class="text-box direct allow-relative" name="system.abilities.{{@key}}.drain"
+            data-dtype="Number">{{#if drain}}{{drain}}{{/if}}</span>
+          {{/if}}
+        </div>
+
+        {{! Penalty }}
+        <div class="penalty">
+          {{#if enabled}}
+          <span class="text-box direct allow-relative" name="system.abilities.{{@key}}.userPenalty"
+            data-dtype="Number">{{#if userPenalty}}{{userPenalty}}{{/if}}</span>
+          {{/if}}
+        </div>
+      </li>
+      {{/each}}
+    </ul>
+
+    {{!-- Point Buy Calculator (Temporary) --}}
+    {{#if @root.inCharacterGeneration}}
+    <div class="temporary-functions">
+      <button type="button" class="pointbuy-calculator" data-action="pointBuy">
+        <i class="fa-solid fa-calculator fa-fw" inert></i>
+        {{localize "PF1.Application.PointBuy.Title"}}
+      </button>
+      <p class="hint">
+        <i class="fa-solid fa-triangle-exclamation fa-fw" inert></i>
+        {{localize "PF1.Application.PointBuy.SetupHint"}}
+      </p>
+    </div>
+    {{/if}}
+  </div>
+
+  <hr>
+
+  <div class="armor-attributes">
+    {{! ACP }}
+    <div class="info-box acp" data-tooltip-extended="acp">
+      <h5>{{localize "PF1.ACP.Abbr"}}</h5>
+      <span class="value">{{system.attributes.acp.total}}</span>
+    </div>
+
+    {{! Max Dex }}
+    <div class="info-box maxdex" data-tooltip-extended="max-dex">
+      <h5>{{localize "PF1.MaxDex.Short"}}</h5>
+      <span class="value">{{#if (ne system.attributes.maxDexBonus null)}}{{system.attributes.maxDexBonus}}{{else}}{{localize "PF1.Unlimited"}}{{/if}}</span>
+    </div>
+
+    {{#with implants}}
+    <div class="info-box implants" data-tooltip-extended="implants">
+      <h5>{{localize "PF1.Cybertech.Implantation"}}</h5>
+      <span class="value">{{load}} / {{max}}</span>
+    </div>
+    {{/with}}
+
+    {{#if asf}}
+    <div class="info-box asf" data-tooltip-extended="asf">
+      <h5>{{localize "PF1.ASF.Abbr"}}</h5>
+      <span class="value">{{asf}} %</span>
+    </div>
+    {{/if}}
+  </div>
+
+  {{!-- Traits --}}
+  {{> "systems/pf1/templates/actors/character/character-traits.hbs"}}
+</section>

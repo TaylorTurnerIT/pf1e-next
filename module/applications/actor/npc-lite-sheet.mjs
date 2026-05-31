@@ -6,21 +6,17 @@ import { NPCSheetPF } from "./npc-sheet.mjs";
  * @hideconstructor
  */
 export class NPCLiteSheetPF extends NPCSheetPF {
-  static PRELOAD_TEMPLATES = [
-    "systems/pf1/templates/actors/npc-sheet-lite.hbs",
-    "systems/pf1/templates/actors/limited-sheet.hbs",
-  ];
+  /** @inheritDoc */
+  static PRELOAD_TEMPLATES = ["systems/pf1/templates/actors/limited-sheet.hbs"];
 
+  /** @inheritDoc */
   static SHEET_CONFIG = {
     label: "PF1.Sheet.NPCLite",
     types: ["npc"],
     makeDefault: false,
   };
 
-  /**
-   * @override
-   * @hidden
-   */
+  /** @inheritDoc */
   static DEFAULT_OPTIONS = {
     classes: ["lite"],
     window: {
@@ -32,13 +28,29 @@ export class NPCLiteSheetPF extends NPCSheetPF {
     },
   };
 
+  /** @inheritDoc */
   static PARTS = {
-    form: {
+    main: {
       root: true,
+      template: "systems/pf1/templates/actors/npc-sheet-lite.hbs",
+    },
+    header: {
+      template: "systems/pf1/templates/actors/npc-lite/npc-lite-header.hbs",
+      templates: ["systems/pf1/templates/internal/header-notifications.hbs"],
+    },
+    // Tabs
+    summary: {
+      template: "systems/pf1/templates/actors/npc-lite/npc-lite-summary.hbs",
       scrollable: [".item-groups-list"],
+    },
+    notes: {
+      template: "systems/pf1/templates/actors/npc-lite/npc-lite-notes.hbs",
+      templates: ["systems/pf1/templates/internal/table_magic-items.hbs"],
+      scrollable: [""],
     },
   };
 
+  /** @inheritDoc */
   static TABS = {
     primary: {
       initial: "summary",
@@ -56,10 +68,8 @@ export class NPCLiteSheetPF extends NPCSheetPF {
   _configureRenderParts(options) {
     const parts = super._configureRenderParts(options);
 
-    parts.form.template = "systems/pf1/templates/actors/npc-sheet-lite.hbs";
-
-    if (!game.user.isGM && this.actor.limited) {
-      parts.form.template = "systems/pf1/templates/actors/limited-sheet.hbs";
+    if (this.actor.limited) {
+      parts.main.template = "systems/pf1/templates/actors/limited-sheet.hbs";
     }
 
     return parts;

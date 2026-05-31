@@ -6,10 +6,7 @@ import { ActorSheetPF } from "./abstract/actor-sheet.mjs";
  * @hideconstructor
  */
 export class VehicleSheetPF extends ActorSheetPF {
-  static PRELOAD_TEMPLATES = [
-    "systems/pf1/templates/actors/vehicle-sheet.hbs",
-    "systems/pf1/templates/actors/limited-sheet.hbs",
-  ];
+  static PRELOAD_TEMPLATES = ["systems/pf1/templates/actors/limited-sheet.hbs"];
 
   static SHEET_CONFIG = {
     label: "PF1.Sheet.Vehicle",
@@ -54,9 +51,28 @@ export class VehicleSheetPF extends ActorSheetPF {
   };
 
   static PARTS = {
-    form: {
+    main: {
       root: true,
+      template: "systems/pf1/templates/actors/vehicle-sheet.hbs",
       scrollable: [".inventory-body"],
+    },
+    header: {
+      template: "systems/pf1/templates/actors/vehicle/vehicle-header.hbs",
+    },
+    summary: {
+      template: "systems/pf1/templates/actors/vehicle/vehicle-summary.hbs",
+      scrollable: [""],
+    },
+    cargo: {
+      template: "systems/pf1/templates/actors/vehicle/vehicle-cargo.hbs",
+      templates: ["systems/pf1/templates/actors/parts/actor-inventory.hbs"],
+      scrollable: [".inventory-body"],
+    },
+    description: {
+      template: "systems/pf1/templates/actors/vehicle/vehicle-description.hbs",
+    },
+    notes: {
+      template: "systems/pf1/templates/actors/vehicle/vehicle-notes.hbs",
     },
   };
 
@@ -79,16 +95,12 @@ export class VehicleSheetPF extends ActorSheetPF {
   _configureRenderParts(options) {
     const parts = super._configureRenderParts(options);
 
-    parts.form.template = "systems/pf1/templates/actors/vehicle-sheet.hbs";
-
-    if (!game.user.isGM && this.actor.limited) {
-      parts.form.template = "systems/pf1/templates/actors/limited-sheet.hbs";
+    if (this.actor.limited) {
+      parts.main.template = "systems/pf1/templates/actors/limited-sheet.hbs";
     }
 
     return parts;
   }
-
-  /* -------------------------------------------- */
 
   /**
    * @override
@@ -100,8 +112,9 @@ export class VehicleSheetPF extends ActorSheetPF {
     const actor = this.actor,
       system = actor.system;
 
-    const context = {
-      ...(await super._prepareContext(options)),
+    const context = await super._prepareContext(options);
+
+    Object.assign(context, {
       owner: isOwner,
       appId: this.appId,
       actor,
@@ -113,62 +126,84 @@ export class VehicleSheetPF extends ActorSheetPF {
       cssClass: isOwner ? "editable" : "locked",
       config: pf1.config,
       isGM: game.user.isGM,
-      isLootSheet: true, // inventory include unwanted data otherwise,
       fields: actor.system.schema.fields,
       settings: {
         metric: pf1.settings.distance.metric,
       },
-    };
+      choices: {},
+    });
 
-    context.labels.currency = game.i18n.localize(`PF1.Currency.Abbr.${this.itemValueDenomination}`);
+    return context;
+  }
 
-    context.vehicleSizes = Object.fromEntries(
-      Object.entries(pf1.config.vehicles.size).map(([key, data]) => [key, data.label])
-    );
+  /** @inheritDoc */
+  async _preparePartContext(partId, context, options) {
+    context = await super._preparePartContext(partId, context, options);
+
+    const actor = this.actor;
+    const system = actor.system;
 
     // Enrich descriptions
     const enrichHTMLOptions = {
-      secrets: isOwner,
+      secrets: actor.isOwner,
       rollData: context.rollData,
       relativeTo: actor,
       evaluate: false,
     };
 
-    const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoDescription") + "</p>";
+    switch (partId) {
+      case "header":
+        context.space = pf1.config.vehicles.size[system.traits.size.base]?.space;
+        context.vehicleSizes = Object.fromEntries(
+          Object.entries(pf1.config.vehicles.size).map(([key, data]) => [key, data.label])
+        );
+        break;
+      case "summary":
+        // Compute Driver data
+        context.driver = this._computeDriverData(context.system.driver.uuid, context.system.driver.skill);
+        context.driver.driverSkill = context.system.driver.skill;
+        if (!context.driver.uuid) {
+          context.driver.skills = pf1.utils.deepClone(context.config.skills);
+          if (context.driver.driverSkill && !context.driver.skills[context.driver.driverSkill]) {
+            context.driver.skills[context.driver.driverSkill] = context.driver.driverSkill;
+          }
+          context.driver.skillBonus = 0;
+        }
+        break;
+      case "cargo": {
+        context.isLootSheet = true; // inventory includes unwanted data otherwise since this inherits from actor sheet handling
 
-    const desc = context.system.details?.description;
-    const pDesc = desc ? CONFIG.ux.TextEditor.enrichHTML(desc, enrichHTMLOptions) : Promise.resolve();
-    pDesc.then((html) => {
-      context.descriptionHTML = html || noDesc;
-    });
-    const notes = context.system.details?.notes;
-    const pNotes = notes ? CONFIG.ux.TextEditor.enrichHTML(notes, enrichHTMLOptions) : Promise.resolve();
-    pNotes.then((html) => {
-      context.notesHTML = html;
-    });
-    await Promise.all([pDesc, pNotes]);
+        const baseCurrency = system.getTotalCurrency();
+        context.hasCurrency = true; // Never fade currency field for this
 
-    this._getCargoCapacity(context);
+        this._getCargoCapacity(context);
 
-    // context.sellMultiplier = actor.getFlag("pf1", "sellMultiplier");
+        this._addItemsValue(context, baseCurrency);
 
-    const baseCurrency = actor.getTotalCurrency({ inLowestDenomination: true });
-    context.hasCurrency = true; // Never fade currency field for this
-
-    this._addItemsValue(context, baseCurrency);
-
-    // Compute Driver data
-    context.driver = this._computeDriverData(context.system.driver.uuid, context.system.driver.skill);
-    context.driver.driverSkill = context.system.driver.skill;
-    if (!context.driver.uuid) {
-      context.driver.skills = pf1.utils.deepClone(context.config.skills);
-      if (context.driver.driverSkill && !context.driver.skills[context.driver.driverSkill]) {
-        context.driver.skills[context.driver.driverSkill] = context.driver.driverSkill;
+        context.labels.currency = game.i18n.localize(`PF1.Currency.Abbr.${this.itemValueDenomination}`);
+        break;
       }
-      context.driver.skillBonus = 0;
+      case "description": {
+        const desc = context.system.details?.description;
+        if (desc) {
+          context.descriptionHTML = await CONFIG.ux.TextEditor.enrichHTML(desc, enrichHTMLOptions);
+        } else {
+          const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoDescription") + "</p>";
+          context.descriptionHTML = noDesc;
+        }
+        break;
+      }
+      case "notes": {
+        const notes = context.system.details?.notes;
+        if (notes) {
+          context.notesHTML = await CONFIG.ux.TextEditor.enrichHTML(notes, enrichHTMLOptions);
+        } else {
+          const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoNotes") + "</p>";
+          context.notesHTML = noDesc;
+        }
+        break;
+      }
     }
-
-    context.space = pf1.config.vehicles.size[system.traits.size.base]?.space;
 
     return context;
   }

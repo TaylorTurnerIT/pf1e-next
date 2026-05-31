@@ -26,6 +26,90 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
     },
   };
 
+  /**
+   * @override
+   * @hidden
+   * @category Foundry API
+   */
+  static PARTS = {
+    main: {
+      root: true,
+      template: null,
+      templates: [
+        // Needed by multiple sub-parts, but not the main
+        "systems/pf1/templates/actors/parts/actor-item-summary.hbs",
+        "systems/pf1/templates/internal/item-search.hbs",
+        "systems/pf1/templates/actors/parts/actor-item-nav-filters.hbs",
+        "systems/pf1/templates/tooltips/source-breakdown-tooltip.hbs",
+      ],
+    },
+    summary: {
+      template: "systems/pf1/templates/actors/character/character-summary.hbs",
+      templates: [
+        "systems/pf1/templates/actors/parts/actor-defenses_tables.hbs",
+        "systems/pf1/templates/actors/parts/actor-level.hbs",
+      ],
+      scrollable: [
+        // Classes
+        ".classes-body .item-groups-list",
+      ],
+    },
+    attributes: {
+      template: "systems/pf1/templates/actors/character/character-attributes.hbs",
+      templates: ["systems/pf1/templates/actors/character/character-traits.hbs"],
+      scrollable: [".traits"],
+    },
+    combat: {
+      template: "systems/pf1/templates/actors/character/character-combat.hbs",
+      templates: ["systems/pf1/templates/actors/parts/actor-defenses_tables.hbs"],
+      scrollable: [".item-groups-list"],
+    },
+    inventory: {
+      template: "systems/pf1/templates/actors/character/character-inventory.hbs",
+      templates: [
+        "systems/pf1/templates/actors/parts/actor-inventory-contents.hbs",
+        "systems/pf1/templates/tooltips/item-weight-tooltip.hbs",
+        "systems/pf1/templates/actors/parts/actor-currency.hbs",
+      ],
+      scrollable: [".item-groups-list"],
+    },
+    features: {
+      template: "systems/pf1/templates/actors/character/character-features.hbs",
+      scrollable: [".item-groups-list"],
+    },
+    skills: {
+      template: "systems/pf1/templates/actors/character/character-skills.hbs",
+      templates: ["systems/pf1/templates/actors/character/character-skill-list.hbs"],
+      scrollable: [".skills-list.adventure", ".skills-list.background"],
+    },
+    spells: {
+      template: "systems/pf1/templates/actors/character/character-spellbooks.hbs",
+      templates: [
+        "systems/pf1/templates/actors/character/character-spellbook.hbs",
+        "systems/pf1/templates/actors/parts/actor-spellbook-issues.hbs",
+      ],
+    },
+    buffs: {
+      template: "systems/pf1/templates/actors/character/character-buffs.hbs",
+      scrollable: [".item-groups-list"],
+    },
+    biography: {
+      template: "systems/pf1/templates/actors/character/character-biography.hbs",
+      scrollable: [""],
+    },
+    notes: {
+      template: "systems/pf1/templates/actors/character/character-notes.hbs",
+      templates: ["systems/pf1/templates/internal/table_magic-items.hbs"],
+      scrollable: [".editor-content"],
+    },
+    settings: {
+      template: "systems/pf1/templates/actors/character/character-settings.hbs",
+      templates: ["systems/pf1/templates/actors/parts/actor-settings-ability-scores.hbs"],
+      scrollable: [""],
+      mode: "edit",
+    },
+  };
+
   static TABS = {
     primary: {
       initial: "summary",
@@ -94,6 +178,39 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
     }
 
     return config;
+  }
+
+  /**
+   * @override
+   * @hidden
+   * @category Foundry API
+   */
+  _prepareTabs(group) {
+    const tabs = super._prepareTabs(group);
+
+    if (group === "primary") {
+      // Re-activeate summary tab if previously active tab has gone missing
+      if (!Object.values(tabs).some((tab) => tab.active)) {
+        tabs.summary.active = true;
+        tabs.summary.cssClass = [tabs.summary.cssClass, "active"].filterJoin(" ");
+      }
+    }
+
+    return tabs;
+  }
+
+  /**
+   * @override
+   * @hidden
+   */
+  _configureRenderParts(options) {
+    const parts = super._configureRenderParts(options);
+
+    for (const bookId of Object.keys(this.actor.system._source.spells ?? {})) {
+      parts.spells.scrollable.push(`.tab.spellbook-group[data-tab="${bookId}"] .item-groups-list`);
+    }
+
+    return parts;
   }
 
   /**
@@ -300,16 +417,30 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
       relativeTo: this.actor,
       evaluate: false,
     };
+
+    // Biography
     const bio = context.system.details?.biography?.value;
-    const pBio = bio ? CONFIG.ux.TextEditor.enrichHTML(bio, enrichHTMLOptions) : Promise.resolve();
-    pBio.then((html) => {
-      context.biographyHTML = html;
-    });
+    let pBio;
+    if (bio) {
+      pBio = CONFIG.ux.TextEditor.enrichHTML(bio, enrichHTMLOptions).then((html) => {
+        context.biographyHTML = html;
+      });
+    } else {
+      const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoDescription") + "</p>";
+      context.biographyHTML = noDesc;
+    }
+
+    // Notes
     const notes = context.system.details?.notes?.value;
-    const pNotes = notes ? CONFIG.ux.TextEditor.enrichHTML(notes, enrichHTMLOptions) : Promise.resolve();
-    pNotes.then((html) => {
-      context.notesHTML = html;
-    });
+    let pNotes;
+    if (notes) {
+      pNotes = CONFIG.ux.TextEditor.enrichHTML(notes, enrichHTMLOptions).then((html) => {
+        context.notesHTML = html;
+      });
+    } else {
+      const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoNotes") + "</p>";
+      context.notesHTML = noDesc;
+    }
     await Promise.all([pBio, pNotes]);
 
     return context;

@@ -6,10 +6,7 @@ import { ActorSheetPF } from "./abstract/actor-sheet.mjs";
  * @hideconstructor
  */
 export class HauntSheetPF extends ActorSheetPF {
-  static PRELOAD_TEMPLATES = [
-    "systems/pf1/templates/actors/haunt-sheet.hbs",
-    "systems/pf1/templates/actors/limited-sheet.hbs",
-  ];
+  static PRELOAD_TEMPLATES = ["systems/pf1/templates/actors/limited-sheet.hbs"];
 
   static SHEET_CONFIG = {
     label: "PF1.Sheet.Haunt",
@@ -35,9 +32,21 @@ export class HauntSheetPF extends ActorSheetPF {
   };
 
   static PARTS = {
-    form: {
+    main: {
       root: true,
+      template: "systems/pf1/templates/actors/haunt-sheet.hbs",
       scrollable: [".tab.summary"],
+    },
+    header: {
+      template: "systems/pf1/templates/actors/haunt/haunt-header.hbs",
+    },
+    summary: {
+      template: "systems/pf1/templates/actors/haunt/haunt-summary.hbs",
+      scrollable: [""],
+    },
+    notes: {
+      template: "systems/pf1/templates/actors/haunt/haunt-notes.hbs",
+      scrollable: [""],
     },
   };
 
@@ -58,16 +67,12 @@ export class HauntSheetPF extends ActorSheetPF {
   _configureRenderParts(options) {
     const parts = super._configureRenderParts(options);
 
-    parts.form.template = "systems/pf1/templates/actors/haunt-sheet.hbs";
-
-    if (!game.user.isGM && this.actor.limited) {
-      parts.form.template = "systems/pf1/templates/actors/limited-sheet.hbs";
+    if (this.actor.limited) {
+      parts.main.template = "systems/pf1/templates/actors/limited-sheet.hbs";
     }
 
     return parts;
   }
-
-  /* -------------------------------------------- */
 
   /**
    * @override
@@ -76,72 +81,82 @@ export class HauntSheetPF extends ActorSheetPF {
   async _prepareContext(options) {
     const isOwner = this.document.isOwner;
 
-    const context = {
-      ...(await super._prepareContext(options)),
+    const actor = this.actor,
+      system = actor.system;
+
+    const context = await super._prepareContext(options);
+
+    Object.assign(context, {
       owner: isOwner,
       limited: this.document.limited,
       editable: this.isEditable,
       cssClass: isOwner ? "editable" : "locked",
       config: pf1.config,
       isGM: game.user.isGM,
-      system: this.actor.system,
+      actor,
+      system,
+      token: this.token,
       measureTemplateTypes: pf1.utils.internal.getTemplateTypes(),
       hasHD: false,
       fields: this.actor.system.schema.fields,
       units: pf1.settings.distance.metric ? pf1.config.measureUnitsShort.m : pf1.config.measureUnitsShort.ft,
-    };
+      rollData: this.actor.getRollData(),
+      labels: {},
+      userValues: {},
+    });
 
-    const rollData = this.actor.getRollData();
-    context.rollData = rollData;
+    return context;
+  }
 
-    // Labels
-    context.labels = {
-      cr: pf1.utils.CR.fromNumber(context.system.details.cr.total),
-      alignment: context.config.alignments[context.system.details.alignment],
-    };
+  /** @inheritDoc */
+  async _preparePartContext(partId, context, options) {
+    context = await super._preparePartContext(partId, context, options);
 
-    // User edited values
-    context.userValues = {
-      cr: pf1.utils.CR.fromStep(this.actor.system.details?.cr?.offset ?? 0),
-    };
-
-    const auraStrength = context.rollData.auraStrength;
-    if (auraStrength) {
-      context.labels.auraStrength = pf1.config.auraStrengths[auraStrength];
+    switch (partId) {
+      case "header": {
+        const auraStrength = context.rollData.auraStrength;
+        if (auraStrength) {
+          context.labels.auraStrength = pf1.config.auraStrengths[auraStrength];
+        }
+        break;
+      }
+      case "summary":
+        await this._prepareSummary(context, options);
+        break;
+      case "notes": {
+        const notes = context.system.details?.notes;
+        if (notes) {
+          const enrichHTMLOptions = {
+            secrets: this.document.isOwner,
+            rollData: context.rollData,
+            relativeTo: this.actor,
+            evaluate: false,
+          };
+          context.notesHTML = await CONFIG.ux.TextEditor.enrichHTML(notes, enrichHTMLOptions);
+        } else {
+          const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoNotes") + "</p>";
+          context.notesHTML = noDesc;
+        }
+        break;
+      }
     }
 
-    // Enrich description and notes
-    const enrichHTMLOptions = {
-      secrets: isOwner,
-      rollData: context.rollData,
-      relativeTo: this.actor,
-      evaluate: false,
-    };
+    return context;
+  }
 
-    const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoDescription") + "</p>";
+  /**
+   * @protected
+   * @param context
+   * @param options
+   */
+  async _prepareSummary(context, options) {
+    const system = this.actor.system;
 
-    const destruction = context.system.details?.destruction;
-    const pDestruction = destruction
-      ? CONFIG.ux.TextEditor.enrichHTML(destruction, enrichHTMLOptions)
-      : Promise.resolve();
-    pDestruction.then((html) => {
-      context.destructionHTML = html || noDesc;
-    });
-    const effect = context.system.details?.effect;
-    const pEffect = effect ? CONFIG.ux.TextEditor.enrichHTML(effect, enrichHTMLOptions) : Promise.resolve();
-    pEffect.then((html) => {
-      context.effectHTML = html || noDesc;
-    });
-    const notes = context.system.details?.notes;
-    const pNotes = notes ? CONFIG.ux.TextEditor.enrichHTML(notes, enrichHTMLOptions) : Promise.resolve();
-    pNotes.then((html) => {
-      context.notesHTML = html;
-    });
-    await Promise.all([pDestruction, pEffect, pNotes]);
+    // User edited values
+    context.userValues.cr = pf1.utils.CR.fromStep(system.details.cr.offset);
 
-    // The Actor and its Items
-    context.actor = this.actor;
-    context.token = this.token;
+    context.labels.cr = pf1.utils.CR.fromNumber(system.details.cr.total);
+    context.labels.alignment = context.config.alignments[system.details.alignment];
 
     // Prepare Templates
     const trait = context.system.templates;
@@ -164,7 +179,30 @@ export class HauntSheetPF extends ActorSheetPF {
       };
     }
 
-    return context;
+    // Enrich description and notes
+    const enrichHTMLOptions = {
+      secrets: this.document.isOwner,
+      rollData: context.rollData,
+      relativeTo: this.actor,
+      evaluate: false,
+    };
+
+    const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoDescription") + "</p>";
+
+    const destruction = context.system.details?.destruction;
+    const pDestruction = destruction
+      ? CONFIG.ux.TextEditor.enrichHTML(destruction, enrichHTMLOptions)
+      : Promise.resolve();
+    pDestruction.then((html) => {
+      context.destructionHTML = html || noDesc;
+    });
+    const effect = context.system.details?.effect;
+    const pEffect = effect ? CONFIG.ux.TextEditor.enrichHTML(effect, enrichHTMLOptions) : Promise.resolve();
+    pEffect.then((html) => {
+      context.effectHTML = html || noDesc;
+    });
+
+    await Promise.all([pDestruction, pEffect]);
   }
 
   /**
@@ -212,9 +250,7 @@ export class HauntSheetPF extends ActorSheetPF {
     context.sources = sources;
   }
 
-  /* -------------------------------------------- */
-  /*  Event Listeners and Handlers                */
-  /* -------------------------------------------- */
+  /* ----- Event Listeners and Handlers ----- */
 
   /**
    * Organize and classify Owned Items - We just need attacks

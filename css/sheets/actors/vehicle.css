@@ -4,10 +4,27 @@
     min-height: 720px;
   }
 
-  .window-content {
+  :where(.window-content) {
+    display: grid;
+    grid:
+      "header" min-content
+      "navigation" min-content
+      "content" 1fr
+      / 1fr;
+
+    [data-application-part] {
+      grid-area: content;
+    }
+    > nav {
+      grid-area: navigation;
+    }
+    [data-application-part="header"] {
+      grid-area: header;
+    }
+
     > header {
       display: flex;
-      flex-flow: row;
+      flex-flow: row wrap;
 
       img.profile {
         flex: 0 0 100px;

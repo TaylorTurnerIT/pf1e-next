@@ -29,6 +29,19 @@
         border: 1px solid var(--pf1-notification-border);
 
         color: var(--pf1-notification-text);
+
+        &::before {
+          content: var(--icon-glyph);
+          font-family: var(--font-awesome);
+          font-weight: 900;
+          margin-right: 8px;
+        }
+        &.information {
+          --icon-glyph: "\f05a";
+        }
+        &.error {
+          --icon-glyph: "\f071";
+        }
       }
     }
   }
@@ -40,10 +53,14 @@
     &.sheet {
       :where(.window-content) {
         .header-notifications .notification {
+          &.information {
+            --pf1-notification-bg: #a1cfab;
+            --pf1-notification-border: #414e3e;
+          }
+
           &.warning {
             --pf1-notification-bg: #d89c41;
             --pf1-notification-border: #866a40;
-            --pf1-notification-text: var(--color-text-primary);
           }
 
           &.error {
@@ -63,16 +80,22 @@
     &.sheet {
       :where(.window-content) {
         .header-notifications .notification {
+          &.information {
+            --pf1-notification-bg: rgb(53, 65, 56);
+            --pf1-notification-border: rgb(103, 133, 103);
+            --pf1-notification-text: #ffe;
+          }
+
           &.warning {
-            --pf1-notification-bg: red;
-            --pf1-notification-border: red;
+            --pf1-notification-bg: rgb(83, 65, 39);
+            --pf1-notification-border: rgb(202, 180, 80);
             --pf1-notification-text: #ffe;
           }
 
           &.error {
-            --pf1-notification-bg: red;
-            --pf1-notification-border: red;
-            --pf1-notification-text: white;
+            --pf1-notification-bg: rgb(83, 39, 39);
+            --pf1-notification-border: rgb(230, 88, 88);
+            --pf1-notification-text: #ffe;
           }
         }
       }

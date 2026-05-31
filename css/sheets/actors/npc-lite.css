@@ -4,6 +4,27 @@
     min-height: 540px;
   }
 
+  :where(.window-content) {
+    display: grid;
+    grid:
+      "header" min-content
+      "navigation" min-content
+      "content" 1fr
+      / 1fr;
+
+    [data-application-part] {
+      grid-area: content;
+    }
+
+    [data-application-part="header"] {
+      grid-area: header;
+    }
+
+    > nav {
+      grid-area: navigation;
+    }
+  }
+
   .sheet-header {
     img.profile {
       flex: 0 0 100px;

@@ -8,7 +8,26 @@
     flex: unset;
   }
 
-  .window-content {
+  :where(.window-content) {
+    display: grid;
+    grid:
+      "header" min-content
+      "navigation" min-content
+      "content" 1fr
+      / 1fr;
+
+    > nav {
+      grid-area: navigation;
+    }
+
+    [data-application-part] {
+      grid-area: content;
+    }
+
+    [data-application-part="header"] {
+      grid-area: header;
+    }
+
     select {
       --input-border-color: transparent;
     }

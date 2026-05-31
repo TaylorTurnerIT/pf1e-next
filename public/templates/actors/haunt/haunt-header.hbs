@@ -1,0 +1,47 @@
+<header class="sheet-header">
+  {{> "systems/pf1/templates/internal/header-notifications.hbs"}}
+
+  <img class="profile" src="{{actor.img}}" {{#if @root.edit}}data-edit="img" data-action="editImage"{{/if}}>
+
+  <div class="header-details flexcol">
+      <h1 class="charname">
+        <input name="name" type="text" value="{{actor.name}}" class="live" {{disabled @root.play}}
+          placeholder="{{localize "PF1.Name"}}" data-tooltip="PF1.Name">
+      </h1>
+      <ul class="summary options">
+        {{!-- Alignment --}}
+        <li data-tooltip-extended="alignment" class="alignment flexrow">
+          {{#if labels.alignment}}<span>{{labels.alignment}}</span>{{else}}<span class="placeholder">{{localize "PF1.Alignment"}}</span>{{/if}}
+          <a class="control alignment" data-action="selectAlignment"><i class="fa-solid fa-cog" inert></i></a>
+        </li>
+        {{!-- Aura --}}
+        <li class="aura">
+          <label>{{localize "PF1.Aura.one"}}</label>
+          <div class="aura-fields">
+            {{#if labels.auraStrength}}
+            <label class="aura-strength">{{labels.auraStrength}}</label>
+            {{/if}}
+            {{#if system.details.aura.custom}}
+            <input type="text" name="system.details.aura.school" value="{{system.details.aura.school}}" class="live" {{disabled @root.play}}>
+            {{else}}
+            <select name="system.details.aura.school" class="live" {{disabled @root.play}}>
+              {{selectOptions config.spellSchools selected=system.details.aura.school blank=(localize "PF1.None")}}
+            </select>
+            {{/if}}
+            {{#if @root.edit}}
+            <label class="checkbox">
+              <input type="checkbox" name="system.details.aura.custom" {{checked system.details.aura.custom}}> {{localize "PF1.Custom"}}
+            </label>
+            {{/if}}
+          </div>
+        </li>
+        {{!-- Caster Level --}}
+        <li class="cl" data-tooltip-extended="cl">
+          <label>{{localize "PF1.CasterLevel.Label"}}</label>
+          <span class="value {{#if @root.edit}}text-box direct{{/if}}" name="system.details.cl" data-dtype="Number">
+            {{system.details.cl}}
+          </span>
+        </li>
+      </ul>
+  </div>
+</header>

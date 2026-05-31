@@ -4,71 +4,11 @@
   {{!-- Navigation --}}
   <nav class="sheet-navigation tabs" data-group="primary">
     {{#each @root.tabs.primary}}
-      <a class="item {{cssClass}}" data-tab="{{id}}" data-group="primary" data-action="tab">{{localize label}}</a>
+    <a class="item {{cssClass}}" data-tab="{{id}}" data-group="primary" data-action="tab">{{localize label}}</a>
     {{/each}}
   </nav>
 
-  <section class="primary-body">
-    {{!-- Details --}}
-    <div class="tab summary {{@root.tabs.primary.summary.cssClass}}" data-group="primary" data-tab="summary">
-      {{> "systems/pf1/templates/actors/parts/actor-summary.hbs"}}
-    </div>
-
-    <div class="tab attributes {{@root.tabs.primary.attributes.cssClass}}" data-group="primary" data-tab="attributes">
-      {{> "systems/pf1/templates/actors/parts/actor-attributes.hbs"}}
-    </div>
-
-    {{!-- Combat Tab --}}
-    <div class="tab combat {{@root.tabs.primary.combat.cssClass}}" data-group="primary" data-tab="combat">
-      {{~> "systems/pf1/templates/actors/parts/actor-combat.hbs" sections=attacks}}
-    </div>
-
-    {{!-- Inventory Tab --}}
-    <div class="tab inventory {{@root.tabs.primary.inventory.cssClass}}" data-group="primary" data-tab="inventory">
-      {{> "systems/pf1/templates/actors/parts/actor-inventory.hbs" sections=inventory}}
-    </div>
-
-    {{!-- Features Tab --}}
-    <div class="tab features {{@root.tabs.primary.feats.cssClass}}" data-group="primary" data-tab="feats">
-      {{> "systems/pf1/templates/actors/parts/actor-features.hbs" sections=features}}
-    </div>
-
-    {{!-- Skills Tab --}}
-    <div class="tab skills {{#if @root.skillsLocked}}locked{{/if}} {{@root.tabs.primary.skills.cssClass}}" data-group="primary" data-tab="skills">
-      {{> "systems/pf1/templates/actors/parts/actor-skills-front.hbs"}}
-    </div>
-
-    {{!-- Buffs Tab --}}
-    <div class="tab buffs {{@root.tabs.primary.buffs.cssClass}}" data-group="primary" data-tab="buffs">
-      {{> "systems/pf1/templates/actors/parts/actor-buffs.hbs" sections=buffs}}
-    </div>
-
-    {{!-- Spellbook Tab --}}
-    {{#if usesAnySpellbook}}
-    <div class="tab spellbook {{@root.tabs.primary.spellbook.cssClass}}" data-group="primary" data-tab="spellbook">
-      {{~> "systems/pf1/templates/actors/parts/actor-spellbook-tab.hbs"}}
-    </div>
-    {{/if}}
-
-    {{!-- Biography Tab --}}
-    <div class="tab biography {{@root.tabs.primary.biography.cssClass}}" data-group="primary" data-tab="biography">
-      {{formInput @root.schema.fields.details.fields.biography.fields.value value=system.details.biography.value enriched=biographyHTML toggled=true}}
-    </div>
-
-    {{!-- Notes Tab --}}
-    <div class="tab notes {{@root.tabs.primary.notes.cssClass}}" data-group="primary" data-tab="notes">
-      <div class="primary-content">
-        {{formInput @root.schema.fields.details.fields.notes.fields.value value=system.details.notes.value enriched=notesHTML toggled=true}}
-      </div>
-
-      {{#if magicItems}}
-      {{> "systems/pf1/templates/internal/table_magic-items.hbs" items=magicItems}}
-      {{/if}}
-    </div>
-
-    {{!-- Settings Tab --}}
-    <div class="tab settings {{@root.tabs.primary.settings.cssClass}}" data-group="primary" data-tab="settings">
-      {{> "systems/pf1/templates/actors/parts/actor-settings.hbs"}}
-    </div>
-  </section>
+  {{#each @root.tabs.primary}}
+    <template data-application-part="{{id}}"></template>
+  {{/each}}
 </section>

@@ -1,5 +1,24 @@
 .pf1.sheet.actor {
-  .window-content {
+  :where(.window-content) {
     gap: 3px;
+
+    display: grid;
+    grid:
+      "notifications" min-content
+      "navigation" min-content
+      "content" 1fr
+      / 1fr;
+
+    > nav {
+      grid-area: navigation;
+    }
+
+    [data-application-part] {
+      grid-area: content;
+    }
+
+    > .header-notifications {
+      grid-area: notifications;
+    }
   }
 }

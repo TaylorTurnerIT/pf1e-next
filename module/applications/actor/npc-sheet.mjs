@@ -29,6 +29,15 @@ export class NPCSheetPF extends BaseCharacterSheetPF {
     },
   };
 
+  /** @inheritDoc */
+  static PARTS = {
+    ...super.PARTS,
+    main: {
+      ...super.PARTS.main,
+      template: "systems/pf1/templates/actors/npc-sheet.hbs",
+    },
+  };
+
   /**
    * @override
    * @hidden
@@ -36,10 +45,8 @@ export class NPCSheetPF extends BaseCharacterSheetPF {
   _configureRenderParts(options) {
     const parts = super._configureRenderParts(options);
 
-    parts.form.template = "systems/pf1/templates/actors/npc-sheet.hbs";
-
-    if (!game.user.isGM && this.actor.limited) {
-      parts.form.template = "systems/pf1/templates/actors/limited-sheet.hbs";
+    if (this.actor.limited) {
+      parts.main.template = "systems/pf1/templates/actors/limited-sheet.hbs";
     }
 
     return parts;

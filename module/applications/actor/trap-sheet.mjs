@@ -6,10 +6,7 @@ import { ActorSheetPF } from "./abstract/actor-sheet.mjs";
  * @hideconstructor
  */
 export class TrapSheetPF extends ActorSheetPF {
-  static PRELOAD_TEMPLATES = [
-    "systems/pf1/templates/actors/trap-sheet.hbs",
-    "systems/pf1/templates/actors/limited-sheet.hbs",
-  ];
+  static PRELOAD_TEMPLATES = ["systems/pf1/templates/actors/limited-sheet.hbs"];
 
   static SHEET_CONFIG = {
     label: "PF1.Sheet.Trap",
@@ -38,9 +35,20 @@ export class TrapSheetPF extends ActorSheetPF {
   };
 
   static PARTS = {
-    form: {
+    main: {
       root: true,
-      scrollable: [".tab.summary"],
+      template: "systems/pf1/templates/actors/trap-sheet.hbs",
+    },
+    header: {
+      template: "systems/pf1/templates/actors/trap/trap-header.hbs",
+    },
+    summary: {
+      template: "systems/pf1/templates/actors/trap/trap-summary.hbs",
+      scrollable: [""],
+    },
+    notes: {
+      template: "systems/pf1/templates/actors/trap/trap-notes.hbs",
+      scrollable: [""],
     },
   };
 
@@ -61,16 +69,12 @@ export class TrapSheetPF extends ActorSheetPF {
   _configureRenderParts(options) {
     const parts = super._configureRenderParts(options);
 
-    parts.form.template = "systems/pf1/templates/actors/trap-sheet.hbs";
-
-    if (!game.user.isGM && this.actor.limited) {
-      parts.form.template = "systems/pf1/templates/actors/limited-sheet.hbs";
+    if (this.actor.limited) {
+      parts.main.template = "systems/pf1/templates/actors/limited-sheet.hbs";
     }
 
     return parts;
   }
-
-  /* -------------------------------------------- */
 
   /**
    * @override
@@ -81,11 +85,57 @@ export class TrapSheetPF extends ActorSheetPF {
 
     const system = this.actor.system;
 
-    const context = {
-      ...(await super._prepareContext(options)),
-      hasHD: false,
-      perception: system.getPerceptionModifier(),
-    };
+    const context = await super._prepareContext(options);
+    context.hasHD = false;
+
+    // The Actor and its Items
+    context.actor = this.actor;
+    context.token = this.token;
+
+    return context;
+  }
+
+  /** @inheritDoc */
+  async _preparePartContext(partId, context, options) {
+    context = await super._preparePartContext(partId, context, options);
+
+    switch (partId) {
+      case "summary":
+        await this._prepareSummary(context, options);
+        break;
+      case "notes": {
+        const notes = context.system.notes;
+        if (notes) {
+          const enrichHTMLOptions = {
+            secrets: this.document.isOwner,
+            rollData: context.rollData,
+            relativeTo: this.actor,
+            evaluate: false,
+          };
+          context.notesHTML = await CONFIG.ux.TextEditor.enrichHTML(notes, enrichHTMLOptions);
+        } else {
+          const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoNotes") + "</p>";
+          context.notesHTML = noDesc;
+        }
+        break;
+      }
+    }
+
+    return context;
+  }
+
+  /**
+   * @protected
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
+   * @param {object} options
+   */
+  async _prepareSummary(context, options) {
+    const system = this.actor.system;
+
+    context.perception = system.getPerceptionModifier();
+    // Challenge Rating
+    context.labels ??= {};
+    context.labels.cr = pf1.utils.CR.fromNumber(context.system.cr.total);
 
     // Trigger Types
     if (context.system.type in pf1.config.traps.types) {
@@ -97,11 +147,6 @@ export class TrapSheetPF extends ActorSheetPF {
       );
     }
 
-    // Challenge Rating
-    context.labels ??= {};
-    context.labels.cr = pf1.utils.CR.fromNumber(context.system.cr.total);
-
-    // User edited values
     // User edited values
     context.userValues ??= {};
     context.userValues.cr = pf1.utils.CR.fromStep(context.system.cr?.offset ?? 0);
@@ -114,33 +159,20 @@ export class TrapSheetPF extends ActorSheetPF {
     }
     context.hasPerceptionTrigger = ["electricEyes", "genetic", "sound", "visual"].includes(context.system.trigger.type);
 
-    // Enrich effects and notes
-    const enrichHTMLOptions = {
-      secrets: isOwner,
-      rollData: context.rollData,
-      relativeTo: this.actor,
-      evaluate: false,
-    };
-
-    const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoDescription") + "</p>";
-
     const effect = context.system.effect;
-    const pEffect = effect ? CONFIG.ux.TextEditor.enrichHTML(effect, enrichHTMLOptions) : Promise.resolve();
-    pEffect.then((html) => {
-      context.effectHTML = html || noDesc;
-    });
-    const notes = context.system.notes;
-    const pNotes = notes ? CONFIG.ux.TextEditor.enrichHTML(notes, enrichHTMLOptions) : Promise.resolve();
-    pNotes.then((html) => {
-      context.notesHTML = html;
-    });
-    await Promise.all([pEffect, pNotes]);
+    if (effect) {
+      const enrichHTMLOptions = {
+        secrets: this.document.isOwner,
+        rollData: context.rollData,
+        relativeTo: this.actor,
+        evaluate: false,
+      };
 
-    // The Actor and its Items
-    context.actor = this.actor;
-    context.token = this.token;
-
-    return context;
+      context.effectHTML = await CONFIG.ux.TextEditor.enrichHTML(effect, enrichHTMLOptions);
+    } else {
+      const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoDescription") + "</p>";
+      context.effectHTML = noDesc;
+    }
   }
 
   /** @inheritDoc */

@@ -1,0 +1,12 @@
+<header class="sheet-header flexrow">
+  {{> "systems/pf1/templates/internal/header-notifications.hbs"}}
+
+  <img class="profile" src="{{actor.img}}" {{#if @root.edit}}data-edit="img" data-action="editImage"{{/if}}>
+
+  <div class="header-details">
+    <h1 class="char-name">
+      <input name="name" type="text" value="{{actor.name}}" class="live" {{disabled @root.play}}
+        placeholder="{{localize "PF1.Name"}}" data-tooltip="PF1.Name">
+    </h1>
+  </div>
+</header>

@@ -4,7 +4,24 @@
     min-height: 420px;
   }
 
-  .window-content {
+  :where(.window-content) {
+    display: grid;
+    grid:
+      "header" min-content
+      "navigation" min-content
+      "content" 1fr
+      / 1fr;
+
+    [data-application-part] {
+      grid-area: content;
+    }
+    > nav {
+      grid-area: navigation;
+    }
+    [data-application-part="header"] {
+      grid-area: header;
+    }
+
     select {
       --input-border-color: transparent;
     }
@@ -17,7 +34,10 @@
       flex: 0;
     }
 
-    .sheet-header {
+    > header {
+      display: flex;
+      flex-flow: row wrap;
+
       img.profile {
         flex: 0 0 100px;
         max-width: 100px;
@@ -106,6 +126,10 @@
 
     .tab.summary {
       overflow: hidden auto;
+
+      .hd-level {
+        flex: 0;
+      }
 
       .inputs {
         gap: 1px 3px;

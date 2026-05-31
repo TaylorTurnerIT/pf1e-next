@@ -6,10 +6,7 @@ import { ActorSheetPF } from "./abstract/actor-sheet.mjs";
  * @hideconstructor
  */
 export class LootSheetPF extends ActorSheetPF {
-  static PRELOAD_TEMPLATES = [
-    "systems/pf1/templates/actors/npc-sheet-loot.hbs",
-    "systems/pf1/templates/actors/limited-sheet.hbs",
-  ];
+  static PRELOAD_TEMPLATES = ["systems/pf1/templates/actors/limited-sheet.hbs"];
 
   static SHEET_CONFIG = {
     label: "PF1.Sheet.NPCLoot",
@@ -35,6 +32,13 @@ export class LootSheetPF extends ActorSheetPF {
     position: {
       width: 620,
       height: 420,
+    },
+  };
+
+  static PARTS = {
+    main: {
+      root: true,
+      template: "systems/pf1/templates/actors/npc-sheet-loot.hbs",
     },
   };
 
@@ -66,10 +70,8 @@ export class LootSheetPF extends ActorSheetPF {
   _configureRenderParts(options) {
     const parts = super._configureRenderParts(options);
 
-    parts.form.template = "systems/pf1/templates/actors/npc-sheet-loot.hbs";
-
-    if (!game.user.isGM && this.actor.limited) {
-      parts.form.template = "systems/pf1/templates/actors/limited-sheet.hbs";
+    if (this.actor.limited) {
+      parts.main.template = "systems/pf1/templates/actors/limited-sheet.hbs";
     }
 
     return parts;

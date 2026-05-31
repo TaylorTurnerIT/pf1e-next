@@ -180,65 +180,6 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     return options;
   }
 
-  static PARTS = {
-    form: {
-      root: true,
-      template: null, // Defined in _configureRenderParts() instead
-      scrollable: [
-        // Classes
-        ".tab.summary .classes-body .item-groups-list",
-        // Traits
-        ".tab.attributes .traits",
-        // Combat
-        ".tab.combat .attacks-body .item-groups-list",
-        // Inventory
-        ".tab.inventory .inventory-body .item-groups-list",
-        // Features
-        ".tab.features .feats-body .item-groups-list",
-        // Skill lists
-        ".tab.skillset .skills-list.adventure",
-        ".tab.skillset .skills-list.background",
-        // Spells
-        // must be handled dynamically in _configureRenderParts()
-        // Buffs
-        ".tab.buffs .buffs-body .item-groups-list",
-        // Biography
-        ".tab.biography .editor-content",
-        ".tab.biography prose-mirror",
-        // Notes
-        ".tab.notes .editor-content",
-        ".tab.notes prose-mirror",
-        // Settings
-        ".tab.settings",
-      ],
-      templates: [
-        "systems/pf1/templates/actors/parts/actor-summary.hbs",
-        "systems/pf1/templates/actors/parts/actor-level.hbs",
-        "systems/pf1/templates/actors/parts/actor-traits.hbs",
-        "systems/pf1/templates/actors/parts/actor-inventory.hbs",
-        "systems/pf1/templates/actors/parts/actor-currency.hbs",
-        "systems/pf1/templates/actors/parts/actor-item-nav-filters.hbs",
-        "systems/pf1/templates/actors/parts/actor-features.hbs",
-        "systems/pf1/templates/actors/parts/actor-spellbook-tab.hbs",
-        "systems/pf1/templates/actors/parts/actor-spellbook-issues.hbs",
-        "systems/pf1/templates/actors/parts/actor-spellbook.hbs",
-        "systems/pf1/templates/actors/parts/actor-skills-front.hbs",
-        "systems/pf1/templates/actors/parts/actor-skills.hbs",
-        "systems/pf1/templates/actors/parts/actor-combat.hbs",
-        "systems/pf1/templates/actors/parts/actor-defenses_tables.hbs",
-        "systems/pf1/templates/actors/parts/actor-buffs.hbs",
-        "systems/pf1/templates/actors/parts/actor-attributes.hbs",
-        "systems/pf1/templates/actors/parts/actor-settings.hbs",
-        "systems/pf1/templates/actors/parts/actor-settings-ability-scores.hbs",
-        "systems/pf1/templates/actors/parts/actor-item-summary.hbs",
-        "systems/pf1/templates/internal/item-search.hbs",
-        "systems/pf1/templates/internal/table_magic-items.hbs",
-        "systems/pf1/templates/tooltips/source-breakdown-tooltip.hbs",
-        "systems/pf1/templates/tooltips/item-weight-tooltip.hbs",
-      ],
-    },
-  };
-
   /**
    * @override
    * @hidden
@@ -273,20 +214,6 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     }
 
     if (!this.isEditable) this.#EDIT = false;
-  }
-
-  /**
-   * @override
-   * @hidden
-   */
-  _configureRenderParts(options) {
-    const parts = super._configureRenderParts(options);
-
-    for (const bookId of Object.keys(this.actor.system._source.spells ?? {})) {
-      parts.form.scrollable.push(`.tab.spellbook-group[data-tab="${bookId}"] .item-groups-list`);
-    }
-
-    return parts;
   }
 
   #INTERACT_COOLDOWN = 100; // ms
@@ -690,6 +617,14 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
     this.#resetPending();
     this.#refreshMode();
+
+    // Empty out parts that are edit-mode only
+    if (this.isPlay) {
+      const parts = Object.entries(this.constructor.PARTS).filter(([_, part]) => part.mode === "edit");
+      for (const [id] of parts) {
+        this.window.content.querySelector(`[data-application-part="${id}"]`)?.replaceChildren();
+      }
+    }
 
     this.#controller?.abort();
     this.#controller = new AbortController();
