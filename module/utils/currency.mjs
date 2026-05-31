@@ -1,20 +1,45 @@
 /**
+ * Currency Helper Functions
+ *
+ * The documentation assumes standard currency, but {@link pf1.config.currency} allows customizing all of it.
+ *
+ * For homebrew alterations of currency:
+ * Assume `gold` and `gp` mentioned in the documentation here means _standard currency_ in the configiuration.
+ * Similarly assume `copper` and `cp` mentioned here mean the lowest valued currency.
+ *
+ * @module
+ */
+
+/**
  * Split copper currency into multiple currencies favoring the one with highest rates.
+ *
+ * @example
+ * ```js
+ * split(7521); // => { pp: 0, gp: 75, sp: 2, cp: 1 }
+ * split(7521, { standard: false }); // => { pp: 7, gp: 5, sp: 2, cp: 1 }
+ * split(7521, { omit: ["pp","gp"] }); // =>  { sp: 752, cp: 1 }
+ * split(500); // => { pp: 0, gp: 5, sp: 0, cp: 0 }
+ * split(500, { pad: false }); // => { gp: 5 }
+ * ```
  *
  * @param {number} cp - Copper
  * @param {object} [options] - Additional options
  * @param {CoinType[]} [options.omit=[]] - Omit these types from the result. Baseline currency can not be omitted.
  * @param {boolean} [options.pad=true] - Pad return value by including zeroed currencies
- * @param {boolean} [options.standard=true] - If true, no coinage of greater value than the {@link pf1.config.currency.standard standard currency} is included.
+ * @param {boolean} [options.standard=true] - If true, no coinage of greater value than the {@link pf1.config.currency.standard standard currency} is included. Same as highest="gp".
+ * @param {CoinType} [options.highest] - Highest coinage to allow.
  * @returns {Record<CoinType,number>} The various currencies.
  */
-export function split(cp, { omit = [], standard = true, pad = true } = {}) {
+export function split(cp, { omit = [], standard = true, highest, pad = true } = {}) {
   const cc = pf1.config.currency;
 
   const rates = Object.entries(cc.rate).filter(([key]) => !omit.includes(key));
   rates.sort((a, b) => b[1] - a[1]);
 
-  const maxRate = standard ? cc.standardRate : Infinity;
+  let maxRate;
+  if (highest) maxRate = rates.find(([u]) => u === highest)[1];
+  else if (standard) maxRate = cc.standardRate;
+  maxRate ??= Infinity;
 
   const currencies = {};
   for (const [key, rate] of rates) {
@@ -40,6 +65,12 @@ export function split(cp, { omit = [], standard = true, pad = true } = {}) {
 /**
  * Merges provided currencies into specified type.
  *
+ * @example
+ * ```js
+ * merge({ pp: 5, gp: 20, sp: 5, cp: 123 }, "sp"); // => 717.3
+ * merge({ pp: 4, gp: 3, sp: 2, cp: 1 }, "gp"); // => 43.21
+ * merge({ pp: 4 }, "sp"); // => 400
+ * ```
  * @param {object} currency - Currency object with keys according to {@link pf1.config.currencies}
  * @param {CoinType} [type] - Return coinage, defaults to {@link pf1.config.currency.base baseline currency}.
  * @returns {number} - Merged currency
@@ -70,6 +101,11 @@ export function merge({ ...currency } = {}, type) {
 /**
  * Convert given amount of copper to some other currency, excess is placed on less valuable coinage.
  *
+ * @example
+ * ```js
+ * convert(7531, "gp"); // => { pp: 0, gp: 75, sp: 3, cp: 1 }
+ * convert(7530, "sp", { pad:false }); // => { sp: 753 }
+ * ```
  * @param {number} cp - Copper quantity
  * @param {CoinType} [target] - Target unit. Defaults to {@link pf1.config.currency.standard standard currency}.
  * @param {object} [options] - Additional options
@@ -122,6 +158,7 @@ export function convert(cp, target, { pad = true } = {}) {
  * pf1.utils.currency.format({pp: 2, gp: 20, cp: 33}); // => "40 gp, 3 sp, 3 cp"
  * pf1.utils.currency.format({pp: 0}); // => "0 gp"
  * pf1.utils.currency.format({gp: 0}, {pad:false}); // => ""
+ * pf1.utils.currency.format({gp:5}, {html:true}); // => "<span class='value'>5</span> <span class='unit'>gp</span>"
  * ```
  *
  * @experimental
@@ -182,6 +219,16 @@ let _typesCache;
 /**
  * Generate mapping of currency types, ordered with highest valued to lowest.
  *
+ * @example
+ * Default output with no customization
+ * ```js
+ * {
+ *   pp: { label: 'PP', rate: 1000 },
+ *   gp: { label: 'GP', rate: 100 },
+ *   sp: { label: 'SP', rate: 10 },
+ *   cp: { label: 'CP', rate: 1 },
+ * }
+ * ```
  * @returns {Record<string, {label:string,rate:number}>}
  */
 export function types() {
@@ -215,12 +262,20 @@ export function types() {
 /**
  * Pad currency object with missing types
  *
- * @param {Record<CoinType,number>} currency
+ * @example
+ * ```js
+ * pad({ gp: 5 }); // => { gp: 5, sp: 0, cp: 0 }
+ * pad({ gp: 5 }, { standard:false }); // => { pp: 0, gp: 5, sp: 0, cp: 0 }
+ * pad({ sp: 5 }, { highest: "sp" }); // => { sp: 5, cp: 0 }
+ * ```
+ *
+ * @param {Record<CoinType,number>} currency - Currency object
  * @param {object} [options] - Additional options
- * @param {boolean} [options.standard=true] - Limit highest rate to standard currency.
+ * @param {boolean} [options.standard=true] - Limit highest rate to standard currency. Same as highest="gp"
+ * @param {string} [options.highest] - Highest unit to limit to.
  * @returns {Record<CoinType,number>}
  */
-export function pad(currency, { standard = true } = {}) {
+export function pad(currency, { standard = true, highest } = {}) {
   const values = { ...currency };
   for (const key of Object.keys(currency)) delete currency[key];
 
@@ -228,9 +283,10 @@ export function pad(currency, { standard = true } = {}) {
 
   // Limit maximum to standard rate
   let omit;
-  if (standard) {
-    const sr = pf1.config.currency.standard;
-    omit = new Set(types.slice(0, types.indexOf(sr)));
+  if (highest) {
+    omit = new Set(types.slice(0, types.indexOf(highest)));
+  } else if (standard) {
+    omit = new Set(types.slice(0, types.indexOf(pf1.config.currency.standard)));
   } else {
     omit = new Set();
   }
@@ -248,14 +304,25 @@ export function pad(currency, { standard = true } = {}) {
 /**
  * Uniform common format
  *
+ * Unlike {@link split} which has similar functionality, this does not fill in higher order currencies if they have nothing.
+ *
+ * If non-padded result is desired, {@link split} should be used directly as this would give identical result if the same option was supported.
+ *
+ * This is a wrapper around {@link split} and {@link pad} functions.
+ *
+ * @example
+ * ```js
+ * uniform(7530); // => { gp: 75, sp: 3, cp: 0 }
+ * uniform(30); // => { gp: 0, sp: 3, cp: 0 }
+ * uniform(30, { highest: "sp" }); // => { sp: 3, cp: 0 }
+ * ```
+ *
  * @param {number} cp - Copper
  * @param {object} options
- * @param {boolean} [options.standard] - Limit highest to standard currency
- * @param {boolean} [options.pad] - Pad with some missing units
+ * @param {CoinType} [options.highest] - Limit padding to this unit.
  * @returns {Record<CoinType,number>} - Currency object
  */
-export function uniform(cp, { standard = true, pad = true } = {}) {
-  const currency = pf1.utils.currency.split(cp, { standard, pad: false });
-  if (pad) return pf1.utils.currency.pad(currency, { standard });
-  return currency;
+export function uniform(cp, { highest } = {}) {
+  const currency = pf1.utils.currency.split(cp, { standard: true, highest, pad: false });
+  return pf1.utils.currency.pad(currency, { standard: true, highest });
 }

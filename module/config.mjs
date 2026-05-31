@@ -1530,6 +1530,8 @@ export const currencies = /** @type {const} */ ({
 
 /**
  * Currency
+ *
+ * Alters how {@link pf1.utils.currency} functions behave.
  */
 export const currency = /** @type {const} */ ({
   /**

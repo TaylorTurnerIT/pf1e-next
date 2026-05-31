@@ -1,0 +1,5 @@
+{
+  "issue": "",
+  "type": "API",
+  "message": "`pf1.utils.currency` now has extended functionality with `pad()`, `format()`, `types()` , and `uniform()` functions."
+}
