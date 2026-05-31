@@ -1,6 +1,6 @@
 .pf1.sheet.item {
-  .window-content {
-    section.primary-body {
+  :where(.window-content) {
+    .tab {
       padding: 0.3rem;
     }
   }

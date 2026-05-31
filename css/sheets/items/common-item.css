@@ -1,8 +1,11 @@
-form.pf1.sheet.item {
-  .window-content {
+.pf1.sheet.item {
+  :where(.window-content) {
     display: grid;
-    grid-template-columns: 2fr 6fr;
-    grid-template-rows: min-content min-content 1fr;
+    grid:
+      "header header" min-content
+      "sidebar navigation" min-content
+      "sidebar content" 1fr
+      / 2fr 6fr;
 
     .unit {
       color: var(--color-text-subtle);
@@ -22,6 +25,22 @@ form.pf1.sheet.item {
       a.material-selector {
         flex: 0 0 16px;
       }
+    }
+
+    [data-application-part] {
+      grid-area: content;
+    }
+
+    [data-application-part="header"] {
+      grid-area: header;
+    }
+
+    > nav {
+      grid-area: navigation;
+    }
+
+    [data-application-part="sidebar"] {
+      grid-area: sidebar;
     }
   }
 }

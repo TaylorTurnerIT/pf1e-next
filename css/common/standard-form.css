@@ -3,6 +3,6 @@
   gap: unset; /* Only adds spacing between app header and the content */
 
   :where(.window-content) {
-    gap: 0.5rem; /* Space between main content and footer buttons*/
+    gap: 0.3rem; /* Space between main content elements: header, sidebar, etc. */
   }
 }

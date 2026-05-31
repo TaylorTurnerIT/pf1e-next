@@ -219,20 +219,6 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
    * @override
    * @hidden
    */
-  _configureRenderParts(options) {
-    const parts = super._configureRenderParts(options);
-
-    // Use item type specific sheet
-    parts.main.template = `systems/pf1/templates/items/${this.item.type}.hbs`;
-    parts.sidebar.template = `systems/pf1/templates/items/sidebar/${this.item.type}-sidebar.hbs`;
-
-    return parts;
-  }
-
-  /**
-   * @override
-   * @hidden
-   */
   get title() {
     const actor = this.actor;
     if (actor) return `${this.item.name} – ${actor.name}`;

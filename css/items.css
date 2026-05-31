@@ -3,7 +3,7 @@
   min-height: 620px;
   max-height: calc(100% - 24px);
 
-  .window-content {
+  :where(.window-content) {
     /* General */
 
     :is(
@@ -141,19 +141,6 @@
           &.prosemirror {
             min-height: 16ch; /* Too high min height (e.g. 16rem) causes the layout to break */
           }
-        }
-      }
-
-      .description-content {
-        /* Ensure content is shown and scrollable */
-        display: flex;
-        flex-flow: column nowrap;
-        overflow: hidden scroll;
-        flex: 1;
-
-        &:has(.editor.prosemirror) {
-          /* Increase size when editor is active */
-          flex: 3;
         }
       }
 
