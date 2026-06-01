@@ -794,7 +794,7 @@ export class SpellModel extends ActionItemModel {
         cl, // Caster level
         aura: { school: origData.system.school },
         uses: { per: "single" },
-        price: 0,
+        price: { base: 0 },
         hardness: 0,
         hp: { value: 1, max: 1 },
         actions: origData.system.actions,
@@ -843,7 +843,7 @@ export class SpellModel extends ActionItemModel {
       itemData.name = game.i18n.format("PF1.Create.Item.wand.Name", { name: origData.name });
       defaultAction.name = game.i18n.localize("PF1.Use.Verb");
       itemData.img = "systems/pf1/icons/items/inventory/wand-star.jpg";
-      itemData.system.price = 0;
+      itemData.system.price.base = 0;
       itemData.system.uses.pricePerUse = this.getConsumablePrice(origData, "wand", overrides);
       itemData.system.hardness = 5;
       itemData.system.hp.max = 5;
@@ -857,13 +857,13 @@ export class SpellModel extends ActionItemModel {
       itemData.name = game.i18n.format("PF1.Create.Item.potion.Name", { name: origData.name });
       defaultAction.name = game.i18n.localize("PF1.Drink");
       itemData.img = "systems/pf1/icons/items/potions/minor-blue.jpg";
-      itemData.system.price = this.getConsumablePrice(origData, "potion", overrides);
+      itemData.system.price.base = this.getConsumablePrice(origData, "potion", overrides);
       itemData.system.hardness = 1;
     } else if (isScroll) {
       itemData.name = game.i18n.format("PF1.Create.Item.scroll.Name", { name: origData.name });
       defaultAction.name = game.i18n.localize("PF1.Use.Verb");
       itemData.img = "systems/pf1/icons/items/inventory/scroll-magic.jpg";
-      itemData.system.price = this.getConsumablePrice(origData, "scroll", overrides);
+      itemData.system.price.base = this.getConsumablePrice(origData, "scroll", overrides);
     }
 
     const convertNotes = (data, keys = []) => {
