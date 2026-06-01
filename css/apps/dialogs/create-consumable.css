@@ -1,4 +1,10 @@
-.application.pf1.create-consumable {
+.pf1.application.create-consumable :where(.window-content) {
+  > section {
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 0.2rem;
+  }
+
   .form-group {
     gap: 0 0.5rem;
   }
