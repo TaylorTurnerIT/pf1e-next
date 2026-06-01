@@ -693,7 +693,7 @@ export class SpellModel extends ActionItemModel {
 
     let sl = 9;
     let cl = 20;
-    const result = [9, 20];
+
     for (const [classId, level] of learnedAt) {
       sl = Math.min(sl, level);
 
@@ -701,12 +701,12 @@ export class SpellModel extends ActionItemModel {
 
       // Use caster progression table to support alterations
       const table = pf1.config.casterProgression.spellsPreparedPerDay.prepared[pt];
-      const ncl = table?.findIndex((ls) => ls.length === level + 1) ?? Infinity;
+      const ncl = (table?.findIndex((ls) => ls.length === level + 1) ?? Infinity) + 1;
 
-      cl = Math.min(cl, ncl);
+      cl = Math.min(cl, ncl ?? Infinity);
     }
 
-    return result;
+    return [sl, cl];
   }
 
   /**
