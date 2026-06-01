@@ -197,8 +197,8 @@ async function _migrateResourceLinkedItems(actor) {
   const itemUpdates = [];
 
   for (const item of actor.items) {
-    // Skip if there's no charges linked
-    const pending = item.system._pending.charges;
+    // Skip if there's no charges
+    const pending = item.system._pending?.charges;
     if (!pending) continue;
 
     for (const link of pending) {
