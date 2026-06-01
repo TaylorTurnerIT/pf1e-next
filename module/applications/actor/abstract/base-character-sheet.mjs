@@ -88,6 +88,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
         "systems/pf1/templates/actors/character/character-spellbook.hbs",
         "systems/pf1/templates/actors/parts/actor-spellbook-issues.hbs",
       ],
+      scrollable: [],
     },
     buffs: {
       template: "systems/pf1/templates/actors/character/character-buffs.hbs",
@@ -206,8 +207,10 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
   _configureRenderParts(options) {
     const parts = super._configureRenderParts(options);
 
-    for (const bookId of Object.keys(this.actor.system._source.spells ?? {})) {
-      parts.spells.scrollable.push(`.tab.spellbook-group[data-tab="${bookId}"] .item-groups-list`);
+    if (parts.spells) {
+      for (const bookId of Object.keys(this.actor.system._source.spells ?? {})) {
+        parts.spells.scrollable.push(`.tab.spellbook-group[data-tab="${bookId}"] .item-groups-list`);
+      }
     }
 
     return parts;
