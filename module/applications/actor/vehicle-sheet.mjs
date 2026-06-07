@@ -65,7 +65,7 @@ export class VehicleSheetPF extends ActorSheetPF {
     },
     cargo: {
       template: "systems/pf1/templates/actors/vehicle/vehicle-cargo.hbs",
-      templates: ["systems/pf1/templates/actors/parts/actor-inventory.hbs"],
+      templates: ["systems/pf1/templates/actors/parts/actor-inventory-contents.hbs"],
       scrollable: [".inventory-body"],
     },
     description: {
