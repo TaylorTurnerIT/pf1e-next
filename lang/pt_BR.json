@@ -1630,7 +1630,7 @@
         "Info": "Chamado quando o nível do item foi alterado. Possui as variáveis numéricas adicionais <code>level.previous</code> e <code>level.new</code>.",
         "Name": "Alterar Nível"
       },
-      "quantity": {
+      "changeQuantity": {
         "Name": "Alterar Quantidade",
         "Info": "Chamado quando a quantidade do item foi alterada. Possui as variáveis numéricas adicionais <code>quantity.previous</code> e <code>quantity.new</code>."
       }

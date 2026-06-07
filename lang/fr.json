@@ -3416,7 +3416,7 @@
         "Name": "Changer le niveau",
         "Info": "Appelé lorsque le niveau de l'objet est modifié. Inclut les variables numériques <code>level.previous</code>' (quantité précédente) et <code>level.new</code> (nouvelle quantité)."
       },
-      "quantity": {
+      "changeQuantity": {
         "Name": "Changer la quantité",
         "Info": "Appelé lorsque la quantité de l'objet est modifiée. Inclut les variables numériques <code>quantity.previous</code> (quantité précédente) et <code>quantity.new</code> (nouvelle quantité)."
       }

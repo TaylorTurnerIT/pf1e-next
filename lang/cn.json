@@ -483,7 +483,7 @@
         "Name": "改变等级",
         "Info": "当物品的等级被改变时调用。有额外的变量'quantity.previous'和'quantity.new'，两者均为数字。"
       },
-      "quantity": {
+      "changeQuantity": {
         "Name": "改变数量",
         "Info": "当物品的数量被改变时调用。有额外的变量'quantity.previous'和'quantity.new'，两者均为数字。"
       }

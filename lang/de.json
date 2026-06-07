@@ -2884,7 +2884,7 @@
         "Name": "Stufenänderung",
         "Info": "Wird aufgerufen, wenn sich die Stufe des Gegenstands ändert. Hat die zusätzlichen numerischen Variablen <code>quantity.previous</code> und <code>quantity.new</code>."
       },
-      "quantity": {
+      "changeQuantity": {
         "Name": "Mengenänderung",
         "Info": "Wird aufgerufen, wenn sich die Menge der Gegenstand ändert. Hat die zusätzlichen numerische Variablen <code>quantity.previous</code> und <code>quantity.new</code>."
       }

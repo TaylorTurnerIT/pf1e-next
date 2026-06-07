@@ -3827,7 +3827,7 @@
         "Name": "Change Level",
         "Info": "Called when the level of the item has been changed. Has the extra numeric variables <code>level.previous</code> and <code>level.new</code>."
       },
-      "quantity": {
+      "changeQuantity": {
         "Name": "Change Quantity",
         "Info": "Called when the quantity of the item has been changed. Has the extra numeric variables <code>quantity.previous</code> and <code>quantity.new</code>."
       }

@@ -3702,7 +3702,7 @@
         "Name": "Cambio Livello",
         "Info": "Richiamato quando viene cambiato il livello dell'oggetto. Prevede le variabili numeriche extra <code>level.previous</code> e <code>level.new</code>."
       },
-      "quantity": {
+      "changeQuantity": {
         "Name": "Cambio Quantità",
         "Info": "Richiamato quando vengono cambiate le quantità dell'oggetto. Prevede le variabili numeriche extra <code>quantity.previous</code> e <code>quantity.new</code>."
       }
