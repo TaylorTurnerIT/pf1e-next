@@ -40,6 +40,23 @@ export class LootSheetPF extends ActorSheetPF {
       root: true,
       template: "systems/pf1/templates/actors/npc-sheet-loot.hbs",
     },
+    header: {
+      template: "systems/pf1/templates/actors/npc-loot/npc-loot-header.hbs",
+    },
+    inventory: {
+      template: "systems/pf1/templates/actors/npc-loot/npc-loot-inventory.hbs",
+      templates: [
+        "systems/pf1/templates/actors/parts/actor-inventory-contents.hbs",
+        "systems/pf1/templates/tooltips/item-weight-tooltip.hbs",
+        "systems/pf1/templates/actors/parts/actor-currency.hbs",
+      ],
+      scrollable: [".item-groups-list"],
+    },
+    notes: {
+      template: "systems/pf1/templates/actors/npc-loot/npc-loot-notes.hbs",
+      templates: ["systems/pf1/templates/internal/table_magic-items.hbs"],
+      scrollable: [".editor-content"],
+    },
   };
 
   /**
@@ -85,28 +102,53 @@ export class LootSheetPF extends ActorSheetPF {
     const context = await super._prepareContext(options);
 
     context.isLootSheet = true;
-    context.sellMultiplier = this.actor.getFlag("pf1", "sellMultiplier");
-    context.defaultSellMultiplier = pf1.config.saleRatios.default ?? 1;
-
-    const baseCurrency = this.actor.getTotalCurrency({ inLowestDenomination: true });
-
-    this._addItemsValue(context, baseCurrency);
-
-    // Enrich descriptions
-    const notes = context.system.details?.notes?.value;
-    if (notes?.length) {
-      const enrichHTMLOptions = {
-        secrets: context.isOwner,
-        rollData: context.rollData,
-        relativeTo: this.actor,
-        evaluate: false,
-      };
-      context.notesHTML = await CONFIG.ux.TextEditor.enrichHTML(notes, enrichHTMLOptions);
-    }
-
-    this._prepareEncumbrance(context);
 
     return context;
+  }
+
+  /** @inheritDoc */
+  async _preparePartContext(partId, context, options) {
+    context = await super._preparePartContext(partId, context, options);
+
+    switch (partId) {
+      case "header":
+        context.sellMultiplier = this.actor.getFlag("pf1", "sellMultiplier");
+        context.defaultSellMultiplier = pf1.config.saleRatios.default ?? 1;
+        break;
+      case "inventory": {
+        this._prepareInventory(context);
+        const baseCurrency = this.actor.getTotalCurrency({ inLowestDenomination: true });
+        this._addItemsValue(context, baseCurrency);
+        this._prepareEncumbrance(context);
+        break;
+      }
+      case "notes":
+        await this._prepareNotes(context);
+        break;
+    }
+
+    return context;
+  }
+
+  /**
+   * @protected
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
+   */
+  async _prepareNotes(context) {
+    const enrichOptions = {
+      secrets: context.isOwner,
+      rollData: context.rollData,
+      relativeTo: this.actor,
+      evaluate: false,
+    };
+
+    const notes = context.system.details?.notes?.value;
+    if (notes) {
+      context.notesHTML = await CONFIG.ux.TextEditor.enrichHTML(notes, enrichOptions);
+    } else {
+      const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoNotes") + "</p>";
+      context.notesHTML = noDesc;
+    }
   }
 
   /** @inheritDoc */

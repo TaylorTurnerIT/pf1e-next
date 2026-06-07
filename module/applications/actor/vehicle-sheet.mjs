@@ -171,6 +171,8 @@ export class VehicleSheetPF extends ActorSheetPF {
         }
         break;
       case "cargo": {
+        this._prepareInventory(context);
+
         context.isLootSheet = true; // inventory includes unwanted data otherwise since this inherits from actor sheet handling
 
         const baseCurrency = system.getTotalCurrency();
@@ -569,10 +571,9 @@ export class VehicleSheetPF extends ActorSheetPF {
     }
 
     // Apply user filters
-    const invCat = { key: "inventory", sections: inventory };
     const set = this._filters.sections.inventory ?? new Set();
     for (const section of inventory) {
-      this._filterSection(invCat, section, set);
+      this._filterSection("inventory", section, set);
     }
 
     context.inventory = inventory;

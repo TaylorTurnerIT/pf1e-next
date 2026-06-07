@@ -1,56 +1,13 @@
 <section>
-  {{> "systems/pf1/templates/internal/header-notifications.hbs"}}
+  <template data-application-part="header"></template>
 
-  <header class="sheet-header flexrow">
-    <img class="profile" src="{{actor.img}}" {{#if @root.edit}}data-edit="img" data-action="editImage"{{/if}}>
-
-    <div class="header-details flexcol">
-      <div class="header-top flexrow">
-        <h1 class="char-name">
-          <input name="name" type="text" value="{{actor.name}}" class="live" {{disabled @root.play}}
-            placeholder="{{localize "PF1.Name"}}" data-tooltip="PF1.Name">
-        </h1>
-      </div>
-
-      {{!-- Options --}}
-      <div class="flexcol">
-        <ul class="summary options">
-          {{!-- Sell Multiplier --}}
-          <li>
-            <label data-tooltip="PF1.Transaction.SellRateHint">
-              {{localize "PF1.Transaction.SellRate"}}
-              <input class="value sell-rate blended live" placeholder="{{defaultSellMultiplier}}"
-                type="number" name="flags.pf1.sellMultiplier"
-                value="{{sellMultiplier}}" min="0" step="0.01"
-                {{disabled @root.play}}>
-            </label>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </header>
-
+  {{!-- Navigation --}}
   <nav class="sheet-navigation tabs" data-group="primary">
     {{#each @root.tabs.primary}}
       <a class="item {{cssClass}}" data-tab="{{id}}" data-group="primary" data-action="tab">{{localize label}}</a>
     {{/each}}
   </nav>
 
-  <section class="primary-body">
-    {{!-- Inventory Tab --}}
-    <div class="tab inventory flexcol {{@root.tabs.primary.inventory.cssClass}}" data-group="primary" data-tab="inventory">
-      {{> "systems/pf1/templates/actors/parts/actor-inventory.hbs" sections=inventory}}
-    </div>
-
-    {{!-- Notes Tab --}}
-    <div class="tab notes flexcol {{@root.tabs.primary.notes.cssClass}}" data-group="primary" data-tab="notes">
-      <div class="primary-content">
-        {{formInput @root.schema.fields.details.fields.notes.fields.value value=system.details.notes.value enriched=notesHTML toggled=true}}
-      </div>
-
-      {{#if magicItems}}
-      {{> "systems/pf1/templates/internal/table_magic-items.hbs" items=magicItems}}
-      {{/if}}
-    </div>
-  </section>
+  <template data-application-part="inventory"></template>
+  <template data-application-part="notes"></template>
 </section>

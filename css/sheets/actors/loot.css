@@ -5,6 +5,25 @@
   }
 
   .window-content {
+    display: grid;
+    grid:
+      "header" min-content
+      "navigation" min-content
+      "content" 1fr
+      / 1fr;
+
+    [data-application-part] {
+      grid-area: content;
+    }
+
+    [data-application-part="header"] {
+      grid-area: header;
+    }
+
+    > nav {
+      grid-area: navigation;
+    }
+
     .inventory-body {
       flex: 1;
 

@@ -223,162 +223,12 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
   async _prepareContext(options) {
     const context = await super._prepareContext(options);
 
+    const actor = this.actor,
+      system = actor.system;
+
     context.race = this.actor.race?.toObject();
-    context.usesAnySpellbook = !foundry.utils.isEmpty(this.actor.system.spells);
-    context.skillsLocked = this._skillsLocked;
 
     context.inCharacterGeneration = this.inCharacterGeneration;
-
-    context.hasProficiencies = context.isCharacter || pf1.settings.npcProficiencies;
-
-    // BAB iteratives
-    if (!context.unchainedActions) {
-      const bab = context.rollData.attributes?.bab?.total;
-      if (bab > 0) {
-        const numAttacks = 1 + RollPF.safeRollSync(pf1.config.iterativeExtraAttacks, { bab }).total || 0;
-        const iters = Array.fromRange(numAttacks).map(
-          (attackCount) => bab + RollPF.safeRollSync(pf1.config.iterativeAttackModifier, { attackCount }).total
-        );
-        context.iteratives = `+${iters.join(" / +")}`;
-      }
-    }
-
-    // Generic melee and ranged attack bonuses
-    {
-      const attributes = context.system.attributes,
-        /** @type {Record<string, AbilityScoreData>} */
-        abilities = context.system.abilities,
-        sizeModifier = Object.values(pf1.config.sizeMods)[context.system.traits.size.value],
-        baseBonus = attributes.attack.shared + attributes.attack.general + sizeModifier,
-        meleeAbility = abilities[attributes.attack.meleeAbility]?.mod ?? 0,
-        rangedAbility = abilities[attributes.attack.rangedAbility]?.mod ?? 0;
-
-      context.genericAttacks = {
-        melee: {
-          ability: attributes.attack.meleeAbility,
-          abilityMod: meleeAbility,
-          modifier: baseBonus + attributes.attack.melee + meleeAbility,
-        },
-        ranged: {
-          ability: attributes.attack.rangedAbility,
-          abilityMod: rangedAbility,
-          modifier: baseBonus + attributes.attack.ranged + rangedAbility,
-        },
-      };
-    }
-
-    // Ability Scores
-    context.abilities = foundry.utils.deepClone(context.system.abilities);
-    for (const [a, abl] of Object.entries(context.abilities)) {
-      abl.label = pf1.config.abilities[a];
-      abl.enabled = !this.actor.changeFlags.has(`noAblScore.${a}`);
-      abl.totalLabel = abl.enabled ? abl.total : "—";
-    }
-
-    // Update skill labels
-    context.skills = foundry.utils.deepClone(context.system.skills);
-    for (const [skillId, skill] of Object.entries(context.skills)) {
-      const sklConfig = pf1.config.skills[skillId];
-
-      skill.key = skillId;
-      skill.path = skillId;
-      skill.skillId = skillId;
-      skill.label = sklConfig?.label || skill.name || skillId;
-      skill.arbitrary = sklConfig?.subskills ?? false;
-      skill.compendiumEntry = sklConfig?.journal || skill.journal || null;
-      skill.untrained = skill.rt === true && !(skill.rank > 0);
-
-      if (skill.subSkills != null) {
-        for (const [subSkillId, subSkill] of Object.entries(skill.subSkills)) {
-          subSkill.key = `${skillId}.${subSkillId}`;
-          subSkill.path = `${skillId}.subSkills.${subSkillId}`;
-          subSkill.skillId = skillId;
-          subSkill.subSkillId = subSkillId;
-          subSkill.label ||= subSkill.name;
-          subSkill.compendiumEntry = subSkill.journal || null;
-          subSkill.untrained = subSkill.rt === true && !(subSkill.rank > 0);
-          subSkill.custom = true; // All subskills are custom
-        }
-      }
-    }
-
-    // Feat count
-    {
-      const feats = this.actor.getFeatCount();
-      // Additional values
-      feats.bonus = feats.formula + feats.changes;
-      feats.issues = 0;
-      if (feats.missing > 0 || feats.excess) feats.issues += 1;
-      if (feats.disabled > 0) feats.issues += 1;
-      context.featCount = feats;
-    }
-
-    // Prepare skillsets
-    this._prepareSkillsets(context);
-    this._prepareSkills(context);
-
-    this._buildMagicItemList(context);
-
-    const collator = pf1.utils.i18n.sortCollator;
-
-    // Conditions
-    // Conditions inherited from items
-    const inheritedEffects = this.actor.appliedEffects.filter(
-      (ae) => ae.parent instanceof Item && ae.statuses.size > 0
-    );
-    const condImmunities = this.actor.getConditionImmunities();
-
-    const racial = {};
-    if (this.actor.statuses.has("incorporeal")) {
-      if (this.actor.system.traits.creatureSubtypes.standard.has("incorporeal"))
-        racial.incorporeal = game.i18n.localize("PF1.Race");
-    }
-
-    context.conditions = pf1.registry.conditions
-      .filter((cond) => cond.showInBuffsTab)
-      .map((cond) => ({
-        id: cond.id,
-        img: cond.texture,
-        immune: condImmunities.has(cond.id),
-        active: this.actor.statuses.has(cond.id),
-        items: new Set(inheritedEffects.filter((ae) => ae.statuses.has(cond.id)).map((ae) => ae.parent)),
-        get inherited() {
-          return this.items.size > 0;
-        },
-        racial: racial[cond.id],
-        label: cond.name,
-        compendium: cond.journal,
-      }))
-      .sort((a, b) => collator.compare(a.label, b.label));
-
-    this._prepareEncumbrance(context);
-
-    // Spellbooks
-    if (context.usesAnySpellbook) {
-      context.choices.casterProgression = Object.fromEntries(
-        Object.entries(pf1.config.caster.progression).map(([key, data]) => [key, data.label])
-      );
-      context.choices.casterPreparation = Object.fromEntries(
-        Object.entries(pf1.config.caster.type).map(([key, data]) => [key, data.label])
-      );
-
-      if (context.editable) {
-        const restrictions = [];
-        const labelSchool = game.i18n.localize("PF1.School");
-        const labelSubschool = game.i18n.localize("PF1.Subschool");
-        const labelDescriptor = game.i18n.localize("PF1.Descriptor");
-        for (const [key, label] of Object.entries(pf1.config.spellSchools)) {
-          restrictions.push({ value: key, label, group: labelSchool });
-        }
-        for (const [key, label] of Object.entries(pf1.config.spellSubschools)) {
-          restrictions.push({ value: key, label, group: labelSubschool });
-        }
-        for (const [key, label] of Object.entries(pf1.config.spellDescriptors)) {
-          restrictions.push({ value: key, label, group: labelDescriptor });
-        }
-        context.choices.schoolRestrictions = restrictions;
-      }
-    }
 
     context.asf = context.actor.spellFailure;
 
@@ -392,6 +242,115 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
     context.saves = foundry.utils.deepClone(context.system.attributes.savingThrows);
     for (const [a, savingThrow] of Object.entries(context.saves)) {
       savingThrow.label = pf1.config.savingThrows[a]?.label;
+    }
+
+    // Implant capacity
+    // All implanted cybertech applies, even disabled as long as they're implanted
+    const cybertech = context.itemTypes.implant.filter((i) => i.subType === "cybertech" && i.system.implanted);
+    if (context.settings.cybertech || cybertech.length > 0) {
+      const load = cybertech.reduce((total, item) => total + (item.system.implant || 0), 0);
+      const abilities = system.abilities;
+      context.implants = {
+        load,
+        max: Math.min(abilities.int?.total, abilities.con?.total),
+      };
+    }
+
+    return context;
+  }
+
+  /** @inheritDoc */
+  async _preparePartContext(partId, context, options) {
+    context = await super._preparePartContext(partId, context, options);
+
+    switch (partId) {
+      case "combat":
+        this._prepareCombat(context);
+        break;
+      case "attributes":
+        this._prepareAttributes(context);
+        break;
+      case "features":
+        this._prepareFeatures(context);
+        break;
+      case "skills":
+        this._prepareSkills(context);
+        break;
+      case "notes":
+        await this._prepareNotes(context);
+        break;
+      case "biography":
+        await this._prepareBiography(context);
+        break;
+      case "spells":
+        this._prepareSpells(context);
+        break;
+    }
+
+    return context;
+  }
+
+  /**
+   * Biography tab context
+   *
+   * @protected
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
+   */
+  async _prepareBiography(context) {
+    const enrichOptions = {
+      secrets: context.isOwner,
+      rollData: context.rollData,
+      relativeTo: this.actor,
+      evaluate: false,
+    };
+
+    const bio = context.system.details?.biography?.value;
+    if (bio) {
+      context.biographyHTML = await CONFIG.ux.TextEditor.enrichHTML(bio, enrichOptions);
+    } else {
+      const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoDescription") + "</p>";
+      context.biographyHTML = noDesc;
+    }
+  }
+
+  /**
+   * Notes tab context
+   *
+   * @protected
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
+   */
+  async _prepareNotes(context) {
+    const enrichOptions = {
+      secrets: context.isOwner,
+      rollData: context.rollData,
+      relativeTo: this.actor,
+      evaluate: false,
+    };
+
+    const notes = context.system.details?.notes?.value;
+    if (notes) {
+      context.notesHTML = await CONFIG.ux.TextEditor.enrichHTML(notes, enrichOptions);
+    } else {
+      const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoNotes") + "</p>";
+      context.notesHTML = noDesc;
+    }
+
+    this._buildMagicItemList(context);
+  }
+
+  /**
+   * @protected
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
+   */
+  _prepareAttributes(context) {
+    context.hasProficiencies = context.isCharacter || pf1.settings.npcProficiencies;
+
+    // Ability Scores
+    context.abilities = foundry.utils.deepClone(context.system.abilities);
+    for (const [a, abl] of Object.entries(context.abilities)) {
+      abl.label = pf1.config.abilities[a];
+      abl.enabled = !this.actor.changeFlags.has(`noAblScore.${a}`);
+      abl.totalLabel = abl.enabled ? abl.total : "—";
     }
 
     // Traits
@@ -412,41 +371,150 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
 
       context.traits[key] = trait.clone({ sheet: true });
     }
+  }
 
-    // Enrich descriptions
-    const enrichHTMLOptions = {
-      secrets: context.isOwner,
-      rollData: context.rollData,
-      relativeTo: this.actor,
-      evaluate: false,
-    };
+  /**
+   * @protected
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
+   */
+  _prepareInventory(context) {
+    super._prepareInventory(context);
 
-    // Biography
-    const bio = context.system.details?.biography?.value;
-    let pBio;
-    if (bio) {
-      pBio = CONFIG.ux.TextEditor.enrichHTML(bio, enrichHTMLOptions).then((html) => {
-        context.biographyHTML = html;
-      });
-    } else {
-      const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoDescription") + "</p>";
-      context.biographyHTML = noDesc;
+    this._prepareEncumbrance(context);
+  }
+
+  /**
+   * @protected
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
+   */
+  _prepareFeatures(context) {
+    // Feat count
+    const feats = this.actor.getFeatCount();
+    // Additional values
+    feats.bonus = feats.formula + feats.changes;
+    feats.issues = 0;
+    if (feats.missing > 0 || feats.excess) feats.issues += 1;
+    if (feats.disabled > 0) feats.issues += 1;
+    context.featCount = feats;
+
+    // Organize Features
+    context.features = Object.values(pf1.config.sheetSections.features)
+      .map(this._cloneSection)
+      .sort((a, b) => a.sort - b.sort);
+
+    for (const i of context.abstractItems) {
+      const { abilityType } = i.system;
+      i.abilityType = pf1.config.abilityTypes[abilityType]?.short || pf1.config.abilityTypes.na.short;
+
+      const section = context.features.find((section) => this._applySectionFilter(i, section));
+      if (section) section.items.push(i);
     }
 
-    // Notes
-    const notes = context.system.details?.notes?.value;
-    let pNotes;
-    if (notes) {
-      pNotes = CONFIG.ux.TextEditor.enrichHTML(notes, enrichHTMLOptions).then((html) => {
-        context.notesHTML = html;
-      });
-    } else {
-      const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoNotes") + "</p>";
-      context.notesHTML = noDesc;
+    if (this.actor.itemTypes.feat.length > 0) {
+      const section = context.features.find((f) => f.path === "features.feat");
+      section.issues = {
+        found: context.featCount?.issues > 0,
+        missing: context.featCount?.missing || 0,
+        excess: context.featCount?.excess || 0,
+        get discrepancy() {
+          if (!pf1.config.featCount) return 0;
+          return Math.abs(this.missing - this.excess);
+        },
+      };
     }
-    await Promise.all([pBio, pNotes]);
 
-    return context;
+    this._applyItemSectionFilters("features", context.features);
+  }
+
+  /**
+   * @protected
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
+   */
+  _prepareSpells(context) {
+    context.usesAnySpellbook = !foundry.utils.isEmpty(this.actor.system.spells);
+
+    context.choices.casterProgression = Object.fromEntries(
+      Object.entries(pf1.config.caster.progression).map(([key, data]) => [key, data.label])
+    );
+    context.choices.casterPreparation = Object.fromEntries(
+      Object.entries(pf1.config.caster.type).map(([key, data]) => [key, data.label])
+    );
+
+    if (context.editable) {
+      const restrictions = [];
+      const labelSchool = game.i18n.localize("PF1.School");
+      const labelSubschool = game.i18n.localize("PF1.Subschool");
+      const labelDescriptor = game.i18n.localize("PF1.Descriptor");
+      for (const [key, label] of Object.entries(pf1.config.spellSchools)) {
+        restrictions.push({ value: key, label, group: labelSchool });
+      }
+      for (const [key, label] of Object.entries(pf1.config.spellSubschools)) {
+        restrictions.push({ value: key, label, group: labelSubschool });
+      }
+      for (const [key, label] of Object.entries(pf1.config.spellDescriptors)) {
+        restrictions.push({ value: key, label, group: labelDescriptor });
+      }
+      context.choices.schoolRestrictions = restrictions;
+    }
+
+    /** @type {ReturnType<typeof this.constructor._prepareItem>[]} */
+    const spells = context.items.filter((i) => i.type === "spell");
+
+    // Hide spellbook info
+    const spellbookIds = Object.keys(this.actor.system._source.spells ?? {});
+    for (const bookId of spellbookIds) {
+      const key = `spellbook-info_${bookId}`;
+      if (this._hiddenElems[key] == null) {
+        console.log("DEV!", key, "hidden");
+        this._hiddenElems[key] = true;
+      }
+    }
+
+    // Organize spellbooks
+    context.spellbooks = {};
+    const spellbooksIds = Object.keys(this.actor.system._source.spells ?? {});
+    /** @type {Record<string, pf1.models.actor.components.SpellbookModel>} */
+    const spellbooks = context.system.spells;
+
+    for (const bookId of spellbooksIds) {
+      const spellbook = spellbooks[bookId];
+
+      const tabConfig = context.tabs.spellbooks[bookId];
+
+      const bookSpells = spells.filter((obj) => obj.system.spellbookId === bookId);
+
+      context.spellbooks[bookId] = {
+        ...spellbook, // FIXME: Have more specific data instead of everything
+        model: spellbook,
+        fields: spellbook.schema.fields,
+        label: spellbook.label,
+        tab: tabConfig,
+        rollData: context.rollData.spells[bookId], // FIXME: What is this for?
+        classId: spellbook.class,
+        class: context.rollData.classes[spellbook.class],
+        paths: {
+          restrictions: `system.spells.${bookId}.restrictions`,
+        },
+        sections: this._prepareSpellbookLevels(context, bookSpells, bookId),
+        range: spellbook.range,
+        hiddenConfig: this._hiddenElems[`spellbook-info_${bookId}`],
+      };
+    }
+
+    // Class selection list, only used by spellbooks
+    if (spellbooksIds.length) {
+      const collator = pf1.utils.i18n.sortCollator;
+      const allClasses = this.actor.itemTypes.class
+        .map((cls) => [cls.system.tag, cls.name])
+        .sort(([_0, a], [_1, b]) => collator.compare(a, b));
+      allClasses.unshift(["_hd", game.i18n.localize("PF1.HitDie.one")]);
+      context.classList = Object.fromEntries(allClasses);
+    }
+
+    for (const [bookId, sb] of Object.entries(context.spellbooks)) {
+      const key = `spellbook-${bookId}`;
+      this._applyItemSectionFilters(key, sb.sections);
+    }
   }
 
   /**
@@ -655,71 +723,6 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
     });
   }
 
-  /**
-   * @inheritDoc
-   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context - Render context
-   */
-  _prepareItemSections(context) {
-    super._prepareItemSections(context);
-
-    /** @type {ReturnType<typeof this.constructor._prepareItem>[]} */
-    const spells = context.items.filter((i) => i.type === "spell");
-
-    // Add to combat tab where appropriate
-    const cSpells = context.attacks.find((c) => c.id === "spell");
-    if (cSpells) cSpells.items = spells.filter((i) => i.document.system.showInCombat);
-
-    // Organize spellbooks
-    const spellbookSections = {};
-    const spellbooksIds = Object.keys(this.actor.system._source.spells ?? {});
-    /** @type {Record<string, pf1.models.actor.components.SpellbookModel>} */
-    const spellbooks = context.system.spells;
-
-    for (const bookId of spellbooksIds) {
-      const spellbook = spellbooks[bookId];
-
-      const tabConfig = context.tabs.spellbooks[bookId];
-
-      const bookSpells = spells.filter((obj) => obj.system.spellbookId === bookId);
-
-      spellbookSections[bookId] = {
-        ...spellbook, // FIXME: Have more specific data instead of everything
-        model: spellbook,
-        fields: spellbook.schema.fields,
-        label: spellbook.label,
-        tab: tabConfig,
-        rollData: context.rollData.spells[bookId], // FIXME: What is this for?
-        classId: spellbook.class,
-        class: context.rollData.classes[spellbook.class],
-        paths: {
-          restrictions: `system.spells.${bookId}.restrictions`,
-        },
-        sections: this._prepareSpellbookLevels(context, bookSpells, bookId),
-        range: spellbook.range,
-        hiddenConfig: this._hiddenElems[`spellbook-info_${bookId}`],
-      };
-    }
-
-    // Class selection list, only used by spellbooks
-    if (spellbooksIds.length) {
-      const collator = pf1.utils.i18n.sortCollator;
-      const allClasses = this.actor.itemTypes.class
-        .map((cls) => [cls.system.tag, cls.name])
-        .sort(([_0, a], [_1, b]) => collator.compare(a, b));
-      allClasses.unshift(["_hd", game.i18n.localize("PF1.HitDie.one")]);
-      context.classList = Object.fromEntries(allClasses);
-    }
-
-    context.spellbooks = spellbookSections;
-
-    if (context.spellbooks) {
-      for (const [bookId, sb] of Object.entries(context.spellbooks)) {
-        if (!sb.sections) console.warn("Missing spell listing section in spellbook: %s", bookId);
-        context.itemCategories.push({ key: `spellbook-${bookId}`, sections: sb.sections });
-      }
-    }
-  }
-
   /* --- SKILLS --- */
 
   /**
@@ -729,7 +732,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
    * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
    */
   _prepareSkillsets(context) {
-    const skills = context.skills;
+    const { skills } = context;
 
     const sets = {
       all: { skills: {} },
@@ -764,6 +767,33 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
    * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
    */
   _prepareSkills(context) {
+    // Update skill labels
+    context.skills = foundry.utils.deepClone(context.system.skills);
+    for (const [skillId, skill] of Object.entries(context.skills)) {
+      const sklConfig = pf1.config.skills[skillId];
+
+      skill.key = skillId;
+      skill.path = skillId;
+      skill.skillId = skillId;
+      skill.label = sklConfig?.label || skill.name || skillId;
+      skill.arbitrary = sklConfig?.subskills ?? false;
+      skill.compendiumEntry = sklConfig?.journal || skill.journal || null;
+      skill.untrained = skill.rt === true && !(skill.rank > 0);
+
+      if (skill.subSkills != null) {
+        for (const [subSkillId, subSkill] of Object.entries(skill.subSkills)) {
+          subSkill.key = `${skillId}.${subSkillId}`;
+          subSkill.path = `${skillId}.subSkills.${subSkillId}`;
+          subSkill.skillId = skillId;
+          subSkill.subSkillId = subSkillId;
+          subSkill.label ||= subSkill.name;
+          subSkill.compendiumEntry = subSkill.journal || null;
+          subSkill.untrained = subSkill.rt === true && !(subSkill.rank > 0);
+          subSkill.custom = true; // All subskills are custom
+        }
+      }
+    }
+
     context.useBGSkills = game.settings.get("pf1", "allowBackgroundSkills");
 
     const abilities = context.system.abilities;
@@ -829,6 +859,8 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
     }
 
     context.skillRanks = skillRanks;
+
+    this._prepareSkillsets(context);
   }
 
   /* INVENTORY */

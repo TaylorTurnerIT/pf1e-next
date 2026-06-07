@@ -1,3 +1,5 @@
+import { RollPF } from "@dice/roll.mjs";
+
 /**
  * Abstract actor sheet for all actor types.
  *
@@ -279,24 +281,29 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
     const isMetricDist = pf1.settings.distance.metric;
 
+    const actor = this.actor,
+      system = actor.system;
+
     const context = {
       ...(await super._prepareContext(options)),
       notifications: [],
       edit: this.isEdit,
       play: this.isPlay,
-      actor: this.actor,
-      system: this.actor.system,
-      source: this.actor._source.system,
-      schema: this.actor.system.schema,
-      document: this.actor,
-      effects: this.actor.effects,
+      actor: actor,
+      token: this.token,
+      system: system,
+      source: actor._source.system,
+      schema: system.schema,
+      document: actor,
+      rollData: actor.getRollData(),
+      effects: actor.effects,
       options: this.options,
       owner: isOwner,
-      itemTypes: this.actor.itemTypes,
-      limited: this.actor.limited,
+      itemTypes: actor.itemTypes,
+      limited: actor.limited,
       editable: this.isEditable,
       cssClass: isOwner ? "editable" : "locked",
-      isCharacter: this.actor.type === "character",
+      isCharacter: actor.type === "character",
       hasHD: true,
       config: pf1.config,
       isGM: game.user.isGM,
@@ -312,9 +319,14 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       choices: {},
       settings: {
         metric: pf1.settings.distance.metric,
+        cybertech: game.settings.get("pf1", "cybertech"),
       },
       tabs: {},
       labels: this.actor.getLabels() ?? {},
+      items: this.actor.items
+        .filter((i) => i.inContainer !== true)
+        .map(this.constructor._prepareItem)
+        .sort((a, b) => (a.sort || 0) - (b.sort || 0)),
     };
 
     if (!foundry.utils.isEmpty(this.actor.system._pending)) {
@@ -326,55 +338,144 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       });
     }
 
+    // Partition items by category
+    /** @type {pf1.documents.ItemPF<pf1.models.item.abstract.PhysicalModel>[]} */
+    const physicalItems = [],
+      /** @type {pf1.documents.ItemPF} */
+      abstractItems = [];
+
+    for (const item of context.items) {
+      if (item.type === "spell") continue;
+      else if (item.isPhysical) physicalItems.push(item);
+      else abstractItems.push(item);
+    }
+
+    context.physicalItems = physicalItems;
+    context.abstractItems = abstractItems;
+
     for (const groupId of Object.keys(this.constructor.TABS)) {
       context.tabs[groupId] = this._prepareTabs(groupId);
     }
+
+    context.filters = this._filters;
 
     for (const items of Object.values(context.itemTypes)) {
       items.sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0));
     }
 
-    const rollData = this.actor.getRollData();
-    context.rollData = rollData;
+    // Return data to the sheet
+    return context;
+  }
 
-    // Currency
-    context.currency = pf1.utils.currency.types();
-    for (const [cid, cdata] of Object.entries(context.currency)) {
-      cdata.value = this.actor.system.currency?.[cid];
-      cdata.alt = this.actor.system.altCurrency?.[cid];
-      context.hasCurrency ||= cdata.value > 0;
-      context.hasAltCurrency ||= cdata.alt > 0;
+  /**
+   * @param {string} partId
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
+   * @param {object} options
+   * @returns {object} - Part context
+   */
+  async _preparePartContext(partId, context, options) {
+    context = await super._preparePartContext(partId, context, options);
+
+    switch (partId) {
+      case "summary":
+        this._prepareSummary(context);
+        break;
+      case "inventory":
+        this._prepareInventory(context);
+        break;
+      case "buffs":
+        this._prepareBuffs(context);
+        break;
+      case "notes":
+        this._prepareNotes(context);
+        break;
     }
 
-    // The Actor and its Items
-    context.token = this.token;
+    return context;
+  }
 
-    context.filters = this._filters;
+  /**
+   * Notes tab context
+   *
+   * @abstract
+   * @protected
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
+   */
+  async _prepareNotes(context) {}
 
-    // Add inventory value
-    {
-      const cpValue = this.calculateTotalItemValue({ inLowestDenomination: true, recursive: true });
-      const baseUnit = pf1.config.currency.base;
-      context.labels.totalValue = game.i18n.format("PF1.TotalItemValue", {
-        currencies: pf1.utils.currency.format({ [baseUnit]: cpValue }),
-      });
+  /**
+   * @protected
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
+   */
+  _prepareSummary(context) {
+    // Classes
+    /** @type {SectionConfig[]} */
+    context.classes = Object.values(pf1.config.sheetSections.classes)
+      .map(this._cloneSection)
+      .sort((a, b) => a.sort - b.sort);
+
+    for (const i of context.itemTypes.class) {
+      const section = context.classes.find((section) => this._applySectionFilter(i, section));
+      if (section) section.items.push(i);
     }
 
-    // Prepare owned items
-    this._prepareItems(context);
-
-    // Fetch the game settings relevant to sheet rendering.
     /** @type {pf1.applications.settings.HealthConfigModel} */
     const hpConfig = game.settings.get("pf1", "healthConfig");
     context.healthConfig = hpConfig.getActorConfig(this.actor);
     context.useWoundsAndVigor = context.healthConfig.rules.useWoundsAndVigor;
 
-    // Determine hidden elements
-    this._prepareHiddenElements();
-    context.hiddenElems = this._hiddenElems;
+    // Assign and return
+    context.quickActions = this.actor.getQuickActions();
+  }
 
-    // Return data to the sheet
-    return context;
+  /**
+   * @protected
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
+   */
+  _prepareBuffs(context) {
+    const collator = pf1.utils.i18n.sortCollator;
+
+    // Conditions
+    // Conditions inherited from items
+    const inheritedEffects = this.actor.appliedEffects.filter(
+      (ae) => ae.parent instanceof Item && ae.statuses.size > 0
+    );
+    const condImmunities = this.actor.getConditionImmunities();
+
+    const racial = {};
+    if (this.actor.statuses.has("incorporeal")) {
+      if (this.actor.system.traits.creatureSubtypes.standard.has("incorporeal"))
+        racial.incorporeal = game.i18n.localize("PF1.Race");
+    }
+
+    context.conditions = pf1.registry.conditions
+      .filter((cond) => cond.showInBuffsTab)
+      .map((cond) => ({
+        id: cond.id,
+        img: cond.texture,
+        immune: condImmunities.has(cond.id),
+        active: this.actor.statuses.has(cond.id),
+        items: new Set(inheritedEffects.filter((ae) => ae.statuses.has(cond.id)).map((ae) => ae.parent)),
+        get inherited() {
+          return this.items.size > 0;
+        },
+        racial: racial[cond.id],
+        label: cond.name,
+        compendium: cond.journal,
+      }))
+      .sort((a, b) => collator.compare(a.label, b.label));
+
+    // Items
+    context.buffs = Object.values(pf1.config.sheetSections.buffs)
+      .map(this._cloneSection)
+      .sort((a, b) => a.sort - b.sort);
+
+    for (const i of context.abstractItems) {
+      const section = context.buffs.find((section) => this._applySectionFilter(i, section));
+      if (section) section.items.push(i);
+    }
+
+    this._applyItemSectionFilters("buffs", context.buffs);
   }
 
   /**
@@ -570,15 +671,6 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       this.actor.system.attributes.hd.total <= 1 ||
       Object.values(this.actor.system.abilities).every((abl) => abl.value === 10)
     );
-  }
-
-  _prepareHiddenElements() {
-    // Hide spellbook info
-    const spellbooks = this.actor.system.spells ?? {};
-    for (const k of Object.keys(spellbooks)) {
-      const key = `spellbook-info_${k}`;
-      if (this._hiddenElems[key] == null) this._hiddenElems[key] = true;
-    }
   }
 
   /* -------------------------------------------- */
@@ -2692,18 +2784,20 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
     if (this._interactionBlock(event)) return;
 
+    const { for: sectionId } = target.dataset;
+
     /** @type {HTMLElement} */
-    const configEl = target.closest(".tab").querySelector(`.${target.dataset.for}`);
+    const configEl = target.closest(".tab").querySelector(`.${sectionId}`);
 
     const toggleCss = "collapsed";
 
     if (configEl.classList.contains(toggleCss)) {
-      this._hiddenElems[target.dataset.for] = false;
+      this._hiddenElems[sectionId] = false;
 
       await pf1.utils.dom.slideDown(configEl).finished;
       configEl.classList.remove(toggleCss);
     } else {
-      this._hiddenElems[target.dataset.for] = true;
+      this._hiddenElems[sectionId] = true;
 
       await pf1.utils.dom.slideUp(configEl).finished;
       configEl.classList.add(toggleCss);
@@ -3977,37 +4071,17 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * @param {Awaited<ReturnType<typeof this._prepareContext>>} context - Render context
    */
   _prepareItems(context) {
-    context.items = this.actor.items
-      .filter((i) => i.inContainer !== true)
-      .map((item) => this.constructor._prepareItem(item))
-      .sort((a, b) => (a.sort || 0) - (b.sort || 0));
-
-    context.itemCategories = [];
     this._prepareItemSections(context);
-
-    // Apply section filters
-    for (const cat of context.itemCategories) {
-      const set = this._filters.sections[cat.key];
-      if (!set) continue;
-
-      for (const section of cat.sections) {
-        if (!section) continue;
-
-        this._filterSection(cat, section, set);
-      }
-    }
-
-    // Assign and return
-    context.quickActions = this.actor.getQuickActions();
   }
 
   /**
    * Clone section data and prepare it
    *
+   * @protected
    * @param {SectionConfig} section
    * @returns {SectionConfig & {items:ItemPF[]}}
    */
-  #cloneSection(section) {
+  _cloneSection(section) {
     section = foundry.utils.deepClone(section);
     section.items = [];
     return section;
@@ -4018,15 +4092,6 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * @param {Awaited<ReturnType<typeof this._prepareContext>>} context - Render context
    */
   _prepareItemSections(context) {
-    // Categorize items as inventory, spellbook, features, and classes
-    const inventory = Object.values(pf1.config.sheetSections.inventory)
-      .map(this.#cloneSection)
-      .sort((a, b) => a.sort - b.sort);
-
-    for (const section of inventory) {
-      this._prepareSection(section);
-    }
-
     // Partition items by category
     /** @type {pf1.documents.ItemPF<pf1.models.item.abstract.PhysicalModel>[]} */
     const items = [],
@@ -4039,23 +4104,123 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       if (item.isPhysical) items.push(item);
       else other.push(item);
     }
+  }
 
-    // Implant capacity
-    const ct = game.settings.get("pf1", "cybertech");
-    // All implanted cybertech applies, even disabled as long as they're implanted
-    const cybertech = this.actor.itemTypes.implant.filter((i) => i.subType === "cybertech" && i.system.implanted);
-    if (ct || cybertech.length > 0) {
-      const load = cybertech.reduce((total, item) => total + (item.system.implant || 0), 0);
-      const abilities = this.actor.system.abilities ?? {};
-      context.implants = {
-        load,
-        max: Math.min(abilities.int?.total, abilities.con?.total),
-      };
+  /**
+   * @protected
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
+   */
+  _prepareCombat(context) {
+    // BAB iteratives
+    if (!context.unchainedActions) {
+      const bab = context.rollData.attributes?.bab?.total;
+      if (bab > 0) {
+        const numAttacks = 1 + RollPF.safeRollSync(pf1.config.iterativeExtraAttacks, { bab }).total || 0;
+        const iters = Array.fromRange(numAttacks).map(
+          (attackCount) => bab + RollPF.safeRollSync(pf1.config.iterativeAttackModifier, { attackCount }).total
+        );
+        context.iteratives = `+${iters.join(" / +")}`;
+      }
+    }
+
+    // Generic melee and ranged attack bonuses
+    const attributes = context.system.attributes,
+      /** @type {Record<string, AbilityScoreData>} */
+      abilities = context.system.abilities,
+      sizeModifier = Object.values(pf1.config.sizeMods)[context.system.traits.size.value],
+      baseBonus = attributes.attack.shared + attributes.attack.general + sizeModifier,
+      meleeAbility = abilities[attributes.attack.meleeAbility]?.mod ?? 0,
+      rangedAbility = abilities[attributes.attack.rangedAbility]?.mod ?? 0;
+
+    context.genericAttacks = {
+      melee: {
+        ability: attributes.attack.meleeAbility,
+        abilityMod: meleeAbility,
+        modifier: baseBonus + attributes.attack.melee + meleeAbility,
+      },
+      ranged: {
+        ability: attributes.attack.rangedAbility,
+        abilityMod: rangedAbility,
+        modifier: baseBonus + attributes.attack.ranged + rangedAbility,
+      },
+    };
+
+    context.attacks = Object.values(pf1.config.sheetSections.combat)
+      .map(this._cloneSection)
+      .sort((a, b) => a.sort - b.sort);
+
+    for (const i of context.abstractItems) {
+      const section = context.attacks.find((section) => this._applySectionFilter(i, section));
+      if (section) section.items.push(i);
+    }
+
+    /** @type {ReturnType<typeof this.constructor._prepareItem>[]} */
+    const spells = context.items.filter((i) => i.type === "spell");
+
+    // Add to combat tab where appropriate
+    const spellS = context.attacks.find((c) => c.id === "spell");
+    if (spellS) spellS.items = spells.filter((i) => i.document.system.showInCombat);
+
+    // Add secondary references to items in certain sections
+    // Unlike others, these are in addition to the normal locations instead of exclusive
+    // TODO: Refactor this to be controlled by the sections config
+    const weaponS = context.attacks.find((c) => c.id === "weapon");
+    if (weaponS)
+      weaponS.items = context.physicalItems.filter((i) => i.type === "weapon" && i.document.system.showInCombat);
+    const features = context.abstractItems.filter((i) => i.type === "feat" && i.document.system.showInCombat);
+    const featS = context.attacks.find((c) => c.id === "feat");
+    if (featS) featS.items = features.filter((i) => i.subType === "feat");
+    const classFeatureS = context.attacks.find((c) => c.id === "classFeat");
+    if (classFeatureS) classFeatureS.items = features.filter((i) => i.subType === "classFeat");
+    const racialS = context.attacks.find((c) => c.id === "racial");
+    if (racialS) racialS.items = features.filter((i) => i.subType === "racial");
+    const miscS = context.attacks.find((c) => c.id === "miscFeat");
+    if (miscS) miscS.items = features.filter((i) => i.subType === "misc");
+    const equipmentS = context.attacks.find((c) => c.id === "equipment");
+    if (equipmentS)
+      equipmentS.items = context.physicalItems.filter((i) => i.type === "equipment" && i.document.system.showInCombat);
+    const consumableS = context.attacks.find((c) => c.id === "consumable");
+    if (consumableS)
+      consumableS.items = context.physicalItems.filter(
+        (i) => i.type === "consumable" && i.document.system.showInCombat
+      );
+
+    this._applyItemSectionFilters("attacks", context.attacks);
+  }
+
+  /**
+   * @protected
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
+   */
+  _prepareInventory(context) {
+    // Currency
+    context.currency = pf1.utils.currency.types();
+    for (const [cid, cdata] of Object.entries(context.currency)) {
+      cdata.value = this.actor.system.currency?.[cid];
+      cdata.alt = this.actor.system.altCurrency?.[cid];
+      context.hasCurrency ||= cdata.value > 0;
+      context.hasAltCurrency ||= cdata.alt > 0;
+    }
+
+    // Add inventory value
+    const cpValue = this.calculateTotalItemValue({ inLowestDenomination: true, recursive: true });
+    const baseUnit = pf1.config.currency.base;
+    context.labels.totalValue = game.i18n.format("PF1.TotalItemValue", {
+      currencies: pf1.utils.currency.format({ [baseUnit]: cpValue }),
+    });
+
+    // Categorize items as inventory, spellbook, features, and classes
+    context.inventory = Object.values(pf1.config.sheetSections.inventory)
+      .map(this._cloneSection)
+      .sort((a, b) => a.sort - b.sort);
+
+    for (const section of context.inventory) {
+      this._prepareSection(section);
     }
 
     // Organize Inventory
-    for (const item of items) {
-      const section = inventory.find((section) => this._applySectionFilter(item, section));
+    for (const item of context.physicalItems) {
+      const section = context.inventory.find((section) => this._applySectionFilter(item, section));
       if (section) {
         this._prepareItemForSection(item, section, context);
         section.items.push(item);
@@ -4063,99 +4228,29 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     }
 
     // Remove implant section if cybertech is disabled and no implants are present
-    if (!ct && this.actor.itemTypes.implant.length === 0) {
-      inventory.findSplice((cat) => cat.id === "implants");
+    if (!context.settings.ct && this.actor.itemTypes.implant.length === 0) {
+      context.inventory.findSplice((cat) => cat.id === "implants");
     }
 
-    // Organize Features
-    const featureSections = Object.values(pf1.config.sheetSections.features)
-      .map(this.#cloneSection)
-      .sort((a, b) => a.sort - b.sort);
+    this._applyItemSectionFilters("inventory", context.inventory);
+  }
 
-    for (const i of other) {
-      const { abilityType } = i.system;
-      i.abilityType = pf1.config.abilityTypes[abilityType]?.short || pf1.config.abilityTypes.na.short;
+  /**
+   * Apply filters to item sections
+   *
+   * @hidden
+   * @internal
+   * @param {string} key - Category ID
+   * @param {object[]} sections
+   */
+  _applyItemSectionFilters(key, sections) {
+    // Apply section filters
+    const set = this._filters.sections[key];
+    if (!set) return;
 
-      const section = featureSections.find((section) => this._applySectionFilter(i, section));
-      if (section) section.items.push(i);
+    for (const section of sections) {
+      this._filterSection(key, section, set);
     }
-
-    if (this.actor.itemTypes.feat.length > 0) {
-      const section = featureSections.find((f) => f.path === "features.feat");
-      section.issues = {
-        found: context.featCount?.issues > 0,
-        missing: context.featCount?.missing || 0,
-        excess: context.featCount?.excess || 0,
-        get discrepancy() {
-          if (!pf1.config.featCount) return 0;
-          return Math.abs(this.missing - this.excess);
-        },
-      };
-    }
-
-    // Buffs
-    const buffSections = Object.values(pf1.config.sheetSections.buffs)
-      .map(this.#cloneSection)
-      .sort((a, b) => a.sort - b.sort);
-
-    for (const i of other) {
-      const section = buffSections.find((section) => this._applySectionFilter(i, section));
-      if (section) section.items.push(i);
-    }
-
-    // Attacks
-    const attackSections = Object.values(pf1.config.sheetSections.combat)
-      .map(this.#cloneSection)
-      .sort((a, b) => a.sort - b.sort);
-
-    for (const i of other) {
-      const section = attackSections.find((section) => this._applySectionFilter(i, section));
-      if (section) section.items.push(i);
-    }
-
-    // Add secondary references to items in certain sections
-    // Unlike others, these are in addition to the normal locations instead of exclusive
-    // TODO: Refactor this to be controlled by the sections config
-    const cWeapons = attackSections.find((c) => c.id === "weapon");
-    if (cWeapons) cWeapons.items = items.filter((i) => i.type === "weapon" && i.document.system.showInCombat);
-    const feats = other.filter((i) => i.type === "feat" && i.document.system.showInCombat);
-    const cFeat = attackSections.find((c) => c.id === "feat");
-    if (cFeat) cFeat.items = feats.filter((i) => i.subType === "feat");
-    const cClassFeat = attackSections.find((c) => c.id === "classFeat");
-    if (cClassFeat) cClassFeat.items = feats.filter((i) => i.subType === "classFeat");
-    const cRaceFeat = attackSections.find((c) => c.id === "racial");
-    if (cRaceFeat) cRaceFeat.items = feats.filter((i) => i.subType === "racial");
-    const miscFeat = attackSections.find((c) => c.id === "miscFeat");
-    if (miscFeat) miscFeat.items = feats.filter((i) => i.subType === "misc");
-    const cEquipment = attackSections.find((c) => c.id === "equipment");
-    if (cEquipment) cEquipment.items = items.filter((i) => i.type === "equipment" && i.document.system.showInCombat);
-    const cConsumables = attackSections.find((c) => c.id === "consumable");
-    if (cConsumables)
-      cConsumables.items = items.filter((i) => i.type === "consumable" && i.document.system.showInCombat);
-
-    // Classes
-    /** @type {SectionConfig[]} */
-    const classSections = Object.values(pf1.config.sheetSections.classes)
-      .map(this.#cloneSection)
-      .sort((a, b) => a.sort - b.sort);
-
-    for (const i of other) {
-      const section = classSections.find((section) => this._applySectionFilter(i, section));
-      if (section) section.items.push(i);
-    }
-
-    context.itemCategories.push(
-      { key: "inventory", sections: inventory },
-      { key: "features", sections: featureSections },
-      { key: "buffs", sections: buffSections },
-      { key: "attacks", sections: attackSections }
-    );
-
-    context.attacks = attackSections;
-    context.inventory = inventory;
-    context.features = featureSections;
-    context.buffs = buffSections;
-    context.classes = classSections;
   }
 
   /**
@@ -4164,11 +4259,11 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * Called in {@link _prepareItems()}
    *
    * @internal
-   * @param {object} category - Category data
+   * @param {string} categoryId - Category ID
    * @param {SectionConfig} section - Section data
    * @param {Set<string>} filters - Active filters
    */
-  _filterSection(category, section, filters) {
+  _filterSection(categoryId, section, filters) {
     // Get active filters that we care about here
     const activeFilters = new Set([
       "prepared",

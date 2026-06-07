@@ -1,0 +1,30 @@
+<header class="sheet-header flexrow">
+  {{> "systems/pf1/templates/internal/header-notifications.hbs"}}
+
+  <img class="profile" src="{{actor.img}}" {{#if @root.edit}}data-edit="img" data-action="editImage"{{/if}}>
+
+  <div class="header-details">
+    <div class="header-top">
+      <h1 class="char-name">
+        <input name="name" type="text" value="{{actor.name}}" class="live" {{disabled @root.play}}
+          placeholder="{{localize "PF1.Name"}}" data-tooltip="PF1.Name">
+      </h1>
+    </div>
+
+    {{!-- Options --}}
+    <div class="flexcol">
+      <ul class="summary options">
+        {{!-- Sell Multiplier --}}
+        <li>
+          <label data-tooltip="PF1.Transaction.SellRateHint">
+            {{localize "PF1.Transaction.SellRate"}}
+            <input class="value sell-rate blended live" placeholder="{{defaultSellMultiplier}}"
+              type="number" name="flags.pf1.sellMultiplier"
+              value="{{sellMultiplier}}" min="0" step="0.01"
+              {{disabled @root.play}}>
+          </label>
+        </li>
+      </ul>
+    </div>
+  </div>
+</header>
