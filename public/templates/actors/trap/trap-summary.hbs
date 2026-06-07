@@ -5,7 +5,8 @@
       <div class="info-box-joined level">
         <div class="info-box challenge-rating">
           <h5>{{localize "PF1.CR.Abbr"}}</h5>
-          <span name="system.cr.offset" data-dtype="Number" readonly class="value {{#if @root.edit}}text-box cr-input complex-input{{/if}}" data-user-value="{{@root.cr}}">{{labels.cr}}</span>
+          <span name="system.cr.offset" class="value {{#if @root.edit}}text-box cr-input complex-input{{/if}}"
+            data-user-value="{{userValues.cr}}" data-dtype="Number" readonly >{{labels.cr}}</span>
         </div>
       </div>
 

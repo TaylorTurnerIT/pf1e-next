@@ -149,7 +149,7 @@ export class TrapSheetPF extends ActorSheetPF {
 
     // User edited values
     context.userValues ??= {};
-    context.userValues.cr = pf1.utils.CR.fromStep(context.system.cr?.offset ?? 0);
+    context.userValues.cr = pf1.utils.CR.fromStep(context.system.cr.offset);
 
     // Trigger info
     if (["proximity", "visual", "timed"].includes(context.system.trigger.type)) {

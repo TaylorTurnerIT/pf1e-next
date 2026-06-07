@@ -205,6 +205,20 @@ export class HauntSheetPF extends ActorSheetPF {
     await Promise.all([pDestruction, pEffect]);
   }
 
+  /** @inheritDoc */
+  _preCommitSpanTextValue(name, value, str, el) {
+    switch (name) {
+      case "system.details.cr.offset": {
+        // Convert user input into CR steps
+        const cr = pf1.utils.CR.fromString(str);
+        const step = pf1.utils.CR.getStep(cr);
+        return step;
+      }
+    }
+
+    return super._preCommitSpanTextValue(name, value, str, el);
+  }
+
   /**
    * @override
    * @protected
