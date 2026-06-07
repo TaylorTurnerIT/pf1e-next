@@ -904,7 +904,7 @@ export class PhysicalItemModel extends ActionItemModel {
       for (const addon of addons) {
         const amprice = addon?.getPrice(this.parent);
         // TODO: Multiplier, masterwork, perPound, etc. handling for homebrew support?
-        if (amprice) {
+        if (amprice?.flat) {
           parts.push({
             id: "material.addon",
             label: addon.name,
