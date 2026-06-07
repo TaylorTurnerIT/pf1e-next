@@ -49,6 +49,7 @@ export function material() {
           },
           { required: false, initial: undefined }
         ),
+        addon: new fields.SetField(new fields.StringField({ required: true, blank: false })),
       },
       { required: false, initial: undefined }
     ),
