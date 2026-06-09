@@ -7,6 +7,7 @@ aside[role="tooltip"].pf1 {
     label {
       text-align: left;
     }
+
     .multiplier,
     .value {
       text-align: right;
@@ -20,6 +21,7 @@ aside[role="tooltip"].pf1 {
 
     .multiplier {
       &::before {
+        color: goldenrod;
         content: "×";
       }
     }

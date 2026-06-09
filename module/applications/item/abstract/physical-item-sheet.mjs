@@ -360,11 +360,28 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
     // Base weight
     const mult = this.item.getWeightMultiplier();
 
+    const parts = this.item.system._getWeightComponents().map((p) => {
+      switch (p.type) {
+        case "mult":
+          p.formatted = p.value;
+          p.css = "multiplier";
+          break;
+        case "flat":
+          p.formatted = pf1.utils.convertWeight(p.value);
+          p.unit = unit;
+          p.css = "flat-weight";
+          break;
+      }
+
+      return p;
+    });
+
     const html = await foundry.applications.handlebars.renderTemplate(
       "systems/pf1/templates/tooltips/item-weight-tooltip.hbs",
       {
         quantity: system.quantity,
         multiplier: mult,
+        parts,
         haveMultiplier: mult !== 1,
         unit,
         ...system.weight.converted,

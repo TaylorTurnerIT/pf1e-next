@@ -9,6 +9,12 @@
     <span></span>
   {{/if}}
 
+  {{#each parts}}
+    <label>{{label}}</label>
+    <span class="value {{css}}">{{formatted}}</span>
+    <span class="unit">{{unit}}</span>
+  {{/each}}
+
   {{#if (ne value one)}}
     <label>{{localize "PF1.StackDetails.PerItem"}}</label>
     <span class="value">{{one}}</span>

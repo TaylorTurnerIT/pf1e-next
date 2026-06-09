@@ -1032,6 +1032,7 @@ export class PhysicalItemModel extends ActionItemModel {
   /**
    * Total Weight
    *
+   * @category User
    * @returns {WeightInfo}
    */
   getWeight() {
@@ -1043,10 +1044,81 @@ export class PhysicalItemModel extends ActionItemModel {
     // Altering weight.value directly will corrupt the weight
     this.weight.one = this.weight.value * this.getWeightMultiplier();
 
+    const wcs = this._getWeightComponents();
+    let mult = 1,
+      perPound = 0;
+    for (const wc of wcs) {
+      switch (wc.type) {
+        case "mult":
+          mult *= wc.value;
+          break;
+        case "flat":
+          perPound += wc.value;
+          break;
+      }
+    }
+
+    this.weight.one *= mult;
+    this.weight.one += perPound;
+
     // Add in case child models did something
     this.weight.total += this.weight.one * this.quantity;
 
     return this.weight;
+  }
+
+  /**
+   * Apply Material Weight
+   *
+   * @internal
+   */
+  _getWeightComponents() {
+    const parts = [];
+
+    const m = pf1.registry.materials.get(this.normalMaterial);
+
+    const base = Math.floor(this.weight.one);
+
+    if (m && base) {
+      if (m.weight.multiplier !== 1) {
+        parts.push({
+          label: m.name,
+          type: "mult",
+          value: m.weight.multiplier,
+        });
+      }
+
+      const addons = [...this.addonMaterial].map((m) => pf1.registry.materials.get(m));
+      for (const addon of addons) {
+        if (addon) {
+          if (addon.weight.multiplier !== 1) {
+            parts.push({
+              label: addon.name,
+              type: "mult",
+              value: addon.weight.multiplier,
+            });
+          }
+
+          if (addon.weight.bonusPerPound) {
+            parts.push({
+              label: addon.name,
+              type: "flat",
+              value: base * addon.weight.bonusPerPound,
+            });
+          }
+        }
+      }
+
+      if (m.weight.bonusPerPound) {
+        parts.push({
+          label: m.name,
+          type: "flat",
+          value: base * m.weight.bonusPerPound,
+        });
+      }
+    }
+
+    return parts;
   }
 
   /**

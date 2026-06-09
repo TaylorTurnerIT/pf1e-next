@@ -1,0 +1,5 @@
+{
+  "issue": "4985,4990",
+  "type": "Changelog",
+  "message": "⚠️ Special materials now automatically adjust item cost and weight."
+}
