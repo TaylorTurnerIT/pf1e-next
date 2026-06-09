@@ -154,7 +154,6 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
 
     // Get contents weight
     context.weight = {
-      contents: system.weight.converted.contents,
       units: pf1.settings.weight.metric ? pf1.config.weightUnitsShort.kg : pf1.config.weightUnitsShort.lbs,
     };
 
@@ -174,7 +173,10 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
     return context;
   }
 
+  /** @inheritDoc */
   _prepareSidebarContext(context, options) {
+    super._prepareSidebarContext(context, options);
+
     const item = this.item,
       system = item.system;
 
@@ -199,6 +201,8 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
     context.labels.currency = pf1.utils.currency.format({ [baseUnit]: coinage }, { html: true });
 
     context.labels.itemValue = `PF1.Currency.Inline.${pf1.config.currency.standard}`;
+
+    context.weight.contents = system.weight.converted.contents;
   }
 
   /** @inheritDoc */

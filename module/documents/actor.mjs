@@ -341,6 +341,13 @@ export class ActorPF extends foundry.documents.Actor {
       writable: false,
     });
 
+    // Prepare item weight data
+    for (const item of this.items) {
+      if (item.isPhysical) {
+        item.system.getWeight();
+      }
+    }
+
     // Establish resource structure
     this.system._prepareResources?.();
 
@@ -2671,9 +2678,7 @@ export class ActorPF extends foundry.documents.Actor {
       // BUG?: Nesting containers may work weirdly here
       if (item.container?.system.constructor.metadata?.container === true) continue;
 
-      // TODO: Make the item determine if it has weight or not. Necessary once containers are reworked.
-      // TODO: Query function on the datamodel instead of assuming data format here.
-      weight += item.system.weight.total;
+      weight += item.system.getWeight().total;
     }
 
     return weight;

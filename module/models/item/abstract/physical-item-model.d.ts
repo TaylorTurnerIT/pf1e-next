@@ -1,6 +1,33 @@
 export {};
 
 declare module "./physical-item-model.mjs" {
+  type WeightInfo = {
+    /**
+     * The weight of a single item instance, in lbs
+     */
+    value: number;
+    /**
+     * The effective total weight of the item (including quantity and contents), in lbs
+     */
+    total: number;
+    /**
+     * Weight of one item in a stack.
+     */
+    one: number;
+    /**
+     * Effective weight of contained currency for containers, in lbs
+     */
+    currency?: number;
+    /**
+     * Weight of this item, converted to the current unit system
+     */
+    converted: {
+      value: number;
+      total: number;
+      one: number;
+    };
+  };
+
   interface PhysicalItemModel {
     /**
      * @hidden
@@ -16,34 +43,7 @@ declare module "./physical-item-model.mjs" {
     broken: boolean;
     hardness: number;
     quantity: number;
-    weight: {
-      /**
-       * The weight of a single item instance, in lbs
-       */
-
-      value: number;
-      /**
-       * The effective total weight of the item (including quantity and contents), in lbs
-       */
-      total: number;
-      /**
-       * Effective weight of contained currency for containers, in lbs
-       */
-
-      currency?: number;
-      /**
-       * Weight of contained items and currency, in lbs
-       */
-      contents?: number;
-      /**
-       * Weight of this item, converted to the current unit system
-       */
-      converted: {
-        value: number;
-        one: number;
-        total: number;
-      };
-    };
+    weight: WeightInfo;
     price?: number;
     size: keyof typeof pf1.config.actorSizes;
     resizing: boolean;

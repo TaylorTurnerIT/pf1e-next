@@ -213,6 +213,18 @@ export class ContainerModel extends PhysicalItemModel {
     this.weight.max ??= null;
     this.weight.currency = this.getCoinWeight();
 
+    Object.defineProperty(this.weight, "converted", {
+      get() {
+        return {
+          value: pf1.utils.convertWeight(this.value),
+          one: pf1.utils.convertWeight(this.one),
+          total: pf1.utils.convertWeight(this.total),
+          contents: pf1.utils.convertWeight(this.contents),
+          currency: pf1.utils.convertWeight(this.currency),
+        };
+      },
+    });
+
     this.weight.reduction ??= {};
     this.weight.reduction.value ??= 0;
     this.weight.reduction.percent ??= 0;
@@ -255,72 +267,36 @@ export class ContainerModel extends PhysicalItemModel {
     super._prepareDependentData();
   }
 
-  _finalizeData() {
-    for (const item of this.items) {
-      if (item.system._dirty) continue;
-      item._finalizeData?.();
-    }
-
-    super._finalizeData();
-  }
+  // SYSTEM FUNCTION OVERRIDES
 
   /** @inheritDoc */
-  _prepareWeight(visited = new Set()) {
-    super._prepareWeight();
+  getWeight() {
+    if (!Number.isNaN(this.weight.total)) return this.weight;
 
-    if (visited.has(this.parent.id)) throw new Error("Containers linked in a loop");
-    visited.add(this.parent.id);
+    super.getWeight();
 
     // Percentile weight reduction
-    const weightMult = (100 - (this.weight.reduction?.percent || 0)) / 100;
-
-    const currencyWeight = this.getCoinWeight();
-    this.weight.currency = currencyWeight * weightMult;
+    this.weight.currency = this.getCoinWeight() * this.weight.reduction.ratio;
 
     // Total unreduced weight of contents
-    let contentsWeight = 0;
-    for (const item of this.items) {
-      if (item instanceof Item) {
-        if (item.system._dirty) continue; // Called before item is ready
+    let contents = 0;
 
-        // HACK: Ensure sub-containers have their weight prepared in before
-        // This re-prep is required to allow cascading weight handling to work correctly
-        if (item.system.constructor.metadata?.container === true) {
-          item.system._refreshWeight(visited);
-        }
-        contentsWeight += item.system.weight.total;
+    for (const item of this.items) {
+      if (item instanceof Item && item.isPhysical) {
+        contents += item.system.getWeight().total;
       }
     }
-    contentsWeight += currencyWeight;
-    this.weight.contents = contentsWeight;
 
-    const reductionFlat = this.weight.reduction?.value ?? 0;
-    this.weight.total += Math.max(0, this.weight.contents * weightMult - reductionFlat);
+    contents += this.weight.currency;
+    this.weight.contents = contents;
 
-    // Apply quantity
-    this.weight.total *= this.quantity || 0;
+    const reductionFlat = this.weight.reduction.value;
+    this.weight.total += Math.max(0, this.weight.contents * this.weight.reduction.ratio - reductionFlat);
 
-    this.weight.converted.reduction = pf1.utils.convertWeight(reductionFlat);
-    this.weight.converted.contents = pf1.utils.convertWeight(this.weight.contents);
-    this.weight.converted.currency = pf1.utils.convertWeight(this.weight.currency);
+    this.weight.total *= this.quantity;
+
+    return this.weight;
   }
-
-  /**
-   * Refresh prepared weight. Needed for weight reduction to work correctly when containers are nested.
-   *
-   * This function should only exist on items that can contain other items.
-   *
-   * Not called if `metadata.container` is not `true`
-   *
-   * @internal
-   * @param {Set<string>} visited
-   */
-  _refreshWeight(visited) {
-    if (this._dirty) return; // Called before base prep, likely during world launch in items directory
-    this._prepareWeight(visited);
-  }
-
-  // SYSTEM FUNCTION OVERRIDES
 
   /** @inheritDoc */
   getValue({ recursive = false, inLowestDenomination = true, ...options } = {}) {

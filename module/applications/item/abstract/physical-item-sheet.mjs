@@ -122,8 +122,11 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
   _addSidebarFields(context) {
     super._addSidebarFields(context);
 
-    const item = this.item;
-    const system = item.system;
+    const item = this.item,
+      system = item.system;
+
+    this.item.system.getWeight(); // Refresh weight, just in case
+    const wtc = system.weight.converted;
 
     // Add quantity
     context.sidebarFields.push(
@@ -148,9 +151,9 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
         isRelative: true,
         name: "system.weight.value",
         label: game.i18n.localize("PF1.Weight.Label"),
-        value: system.weight.converted.total,
+        value: wtc.total,
         fakeValue: true,
-        inputValue: system.weight.converted.value,
+        inputValue: wtc.value,
         decimals: 2,
         tooltip: "weight",
         id: "data-weight-value",

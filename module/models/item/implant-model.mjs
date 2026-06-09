@@ -139,19 +139,23 @@ export class ImplantModel extends PhysicalItemModel {
   // SYSTEM FUNCTION OVERRIDES
 
   /** @inheritDoc */
-  _prepareWeight() {
-    super._prepareWeight();
+  getWeight() {
+    if (!Number.isNaN(this.weight.total)) return this.weight;
+
+    super.getWeight();
 
     // Implanted items weigh nothing
     if (this.implanted) {
-      // Implanted items weigh nothing
-      this.weight.total = 0;
-
-      // If there's more than 1 in stack, restore part of the weight
       if (this.quantity > 1) {
-        this.weight.total -= this.weight.base;
+        // If there's more than 1 in stack, restore part of the weight
+        this.weight.total -= this.weight.one;
+      } else {
+        // Implanted items weigh nothing
+        this.weight.total = 0;
       }
     }
+
+    return this.weight;
   }
 
   // SYSTEM FUNCTION OVERRIDES
