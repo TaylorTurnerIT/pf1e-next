@@ -170,7 +170,7 @@ export function convert(cp, target, { pad = true } = {}) {
  */
 export function format(currency, { pad = true, html = false } = {}) {
   const base = pf1.utils.currency.merge(currency, pf1.config.currency.base);
-  const totalValue = pf1.utils.currency.uniform(base, { pad: false });
+  const totalValue = pf1.utils.currency.split(base, { standard: true, pad: false });
 
   const parts = Object.entries(totalValue).map(([key, value]) => {
     let f = pf1.utils.i18n.numberFormat(value);
@@ -195,8 +195,11 @@ export function format(currency, { pad = true, html = false } = {}) {
           if (n.nodeName === "#text") {
             const s = document.createElement("span");
             s.classList.add("unit");
-            s.textContent = n.textContent;
+            s.textContent = n.textContent.trim();
             n.replaceWith(s);
+            // HACK: Fix spacing
+            if (n.textContent.startsWith(" ")) s.before(" ");
+            else if (n.textContent.endsWith(" ")) s.after(" ");
           }
         }
 
