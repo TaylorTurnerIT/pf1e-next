@@ -1692,6 +1692,31 @@
         }
       }
     },
+    "Components": {
+      "one": "Component",
+      "many": "Components",
+      "Empty": "No Components",
+      "Create": "Create Component",
+      "Edit": "Edit Component",
+      "Delete": {
+        "Title": "Delete Component",
+        "Confirm": "Are you sure you want to delete the component \"{name}\"?"
+      },
+      "Types": {
+        "basic": {
+          "Label": "Basic Component"
+        },
+        "magic": {
+          "Label": "Magical Quality"
+        },
+        "armor": {
+          "Label": "Armor Modification"
+        },
+        "weapon": {
+          "Label": "Weapon Modification"
+        }
+      }
+    },
     "ACNotes": "AC Notes",
     "SaveNotes": "Save Notes",
     "CLNotes": "Caster Level Notes",
@@ -4286,6 +4311,7 @@
     },
     "MaxDex": {
       "Short": "Max Dex Bonus",
+      "Abbr": "Max Dex",
       "Armor": "Max Dexterity Bonus (Armor)",
       "Shield": "Max Dexterity Bonus (Shield)",
       "Mod": "Max. Dexterity Modifier"

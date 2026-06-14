@@ -106,10 +106,39 @@ declare module "./physical-item-model.mjs" {
     parent: pf1.documents.ItemPF<PhysicalItemModel>;
   }
 
+  type EnhancementInfo = {
+    /**
+     * Enhancement Bonus
+     *
+     * Determines bonus to hit, damage, and DR penetration
+     */
+    bonus: number;
+    /**
+     * Virtual bonus
+     *
+     * Only affects pricing
+     */
+    virtual: number;
+    /**
+     * Total enhancement bonus
+     *
+     * Determines price and DR/epic penetration
+     */
+    total: number;
+  };
+
   type PriceComponent = {
+    id: string;
     label: string;
     detail?: string;
     type: "flat" | "mult" | "builtIn";
+    value: number;
+  };
+
+  type WeightComponent = {
+    id: string;
+    label: string;
+    type: "flat" | "mult";
     value: number;
   };
 }

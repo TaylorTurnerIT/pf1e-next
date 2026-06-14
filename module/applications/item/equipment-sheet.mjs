@@ -40,6 +40,7 @@ export class EquipmentSheetPF extends PhysicalItemSheetPF {
         "systems/pf1/templates/items/parts/item-actions.hbs",
         "systems/pf1/templates/items/parts/item-action-summary.hbs",
         "systems/pf1/templates/items/parts/item-notes.hbs",
+        "systems/pf1/templates/items/parts/item-components.hbs",
         "systems/pf1/templates/items/parts/item-size.hbs",
         "systems/pf1/templates/items/parts/item-base-types.hbs",
         "systems/pf1/templates/items/parts/item-aura.hbs",

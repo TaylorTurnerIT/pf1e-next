@@ -41,6 +41,13 @@ export class WeaponModel extends PhysicalItemModel {
       ...pf1.models.item.factory.material(),
       ...pf1.models.item.factory.ammo(),
       ...pf1.models.item.factory.resource(),
+      components: new fields.TypedObjectField(
+        new fields.TypedSchemaField({
+          basic: pf1.models.item.components.BasicComponent,
+          magic: pf1.models.item.components.MagicComponent,
+          weapon: pf1.models.item.components.WeaponModComponent,
+        })
+      ),
     };
 
     return schema;
@@ -141,7 +148,7 @@ export class WeaponModel extends PhysicalItemModel {
 
     // Ensure masterwork state is correct
     if (this.masterwork === false) {
-      if (this.getEnhancement().total > 0) this.masterwork = true;
+      if (this.getEnhancement().bonus > 0) this.masterwork = true;
       else {
         const material = pf1.registry.materials.get(this.normalMaterial);
         if (material?.masterwork) this.masterwork = true;
@@ -159,7 +166,10 @@ export class WeaponModel extends PhysicalItemModel {
 
   /** @inheritDoc */
   getEnhancementCost(bonus, additive = false) {
-    if (additive) bonus += this.enh;
+    if (additive) {
+      bonus += this.enh;
+      bonus += this._getComponentEnhancementMod();
+    }
 
     const enhCosts = pf1.config.itemEnhancement.cost.weapon;
     const enhTyped = enhCosts[this.subType] ?? enhCosts.default;
@@ -170,12 +180,14 @@ export class WeaponModel extends PhysicalItemModel {
 
   /** @inheritDoc */
   getEnhancement() {
-    const enh = this.enh;
+    const enh = this.enh ?? 0;
+
+    const mod = this._getComponentEnhancementMod();
 
     return {
       bonus: enh,
-      virtual: enh,
-      total: enh,
+      virtual: mod,
+      total: enh + mod,
     };
   }
 

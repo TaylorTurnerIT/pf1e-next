@@ -1,0 +1,5 @@
+{
+  "issue": "4974",
+  "type": "Changelog",
+  "message": "Weapon, Equipment and Attack items can now contain components that describe small additional details."
+}

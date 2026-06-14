@@ -74,6 +74,8 @@ export class AttackSheetPF extends ActionItemSheetPF {
 
     context.canMasterwork = ["attack", "item", "misc"].includes(system.subType);
 
+    context.enh = this.item.system.getEnhancement();
+
     // Prepare categories for weapons
     if (isWeaponLike) {
       /*

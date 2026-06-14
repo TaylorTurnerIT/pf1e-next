@@ -51,6 +51,12 @@ export class AttackModel extends ActionItemModel {
       ...pf1.models.item.factory.material(),
       ...pf1.models.item.factory.ammo(),
       ...pf1.models.item.factory.resource(),
+      components: new fields.TypedObjectField(
+        new fields.TypedSchemaField({
+          magic: pf1.models.item.components.MagicComponent,
+          weapon: pf1.models.item.components.WeaponModComponent,
+        })
+      ),
     };
 
     delete schema.tag; // No tag for attacks
@@ -168,6 +174,44 @@ export class AttackModel extends ActionItemModel {
 
   // SYSTEM FUNCTION OVERRIDES
 
+  /** @inheritDoc */
+  getEnhancement() {
+    const enh = this.enh ?? 0;
+
+    const mod = this._getComponentEnhancementMod();
+
+    return {
+      bonus: enh,
+      virtual: mod,
+      total: enh + mod,
+    };
+  }
+
+  /**
+   * Get Component Enhancement Modifier
+   *
+   * Adjustment to virtual enhancement bonus for determining cost.
+   *
+   * Called by {@link getEnhancement} and {@link getEnhancementCost}
+   *
+   * @experimental
+   * @internal
+   * @returns {number}
+   */
+  _getComponentEnhancementMod() {
+    let mod = 0;
+
+    if (this.components) {
+      for (const [cId, component] of Object.entries(this.components)) {
+        if (component.price?.enh) {
+          mod += component.price.enh;
+        }
+      }
+    }
+
+    return mod;
+  }
+
   /**
    * @inheritDoc
    */
@@ -264,6 +308,7 @@ export class AttackModel extends ActionItemModel {
         material: srcData.material,
         alignments: srcData.alignments,
         notes: srcData.notes,
+        components: srcData.components, // TODO: Remove incompatible components
       },
     };
 

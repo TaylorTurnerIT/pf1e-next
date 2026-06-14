@@ -28,5 +28,11 @@
         flex: 0 0 12em;
       }
     }
+
+    .item-components {
+      .item-controls {
+        flex: 0 64px;
+      }
+    }
   }
 }

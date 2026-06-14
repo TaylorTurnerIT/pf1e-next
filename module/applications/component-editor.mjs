@@ -1,0 +1,236 @@
+const { HandlebarsApplicationMixin, ApplicationV2 } = foundry.applications.api;
+
+/**
+ * Component Editor
+ *
+ * @hideconstructor
+ */
+export class ComponentEditor extends HandlebarsApplicationMixin(ApplicationV2) {
+  #resolvers = Promise.withResolvers();
+  get promise() {
+    return this.#resolvers.promise;
+  }
+
+  /** @type {pf1.documents.ItemPF} */
+  get document() {
+    return this.options.document;
+  }
+
+  /** @type {pf1.models.item.components.abstract.BaseComponent} */
+  get component() {
+    if (this.options.key) return this.document.system.components[this.options.key];
+    return null;
+  }
+
+  /**
+   * @override
+   * @hidden
+   * @category Foundry API
+   */
+  static DEFAULT_OPTIONS = {
+    tag: "form",
+    id: "component-editor-{id}",
+    window: {
+      icon: "fa-solid fa-puzzle-piece",
+      contentClasses: ["standard-form"],
+      resizable: true,
+      minimizable: false,
+    },
+    position: {
+      height: 520,
+      width: 420,
+    },
+    classes: ["pf1", "component-editor"],
+    form: {
+      handler: this._onSave,
+    },
+  };
+
+  /**
+   * @override
+   * @hidden
+   * @category Foundry API
+   */
+  static PARTS = {
+    main: {
+      template: "systems/pf1/templates/apps/component-editor.hbs",
+    },
+    fields: {
+      template: null,
+      templates: [
+        "systems/pf1/templates/apps/component-editor/magic-component.hbs",
+        "systems/pf1/templates/apps/component-editor/weapon-component.hbs",
+        "systems/pf1/templates/apps/component-editor/armor-component.hbs",
+      ],
+    },
+    footer: {
+      template: "templates/generic/form-footer.hbs",
+    },
+  };
+
+  /**
+   * @override
+   * @hidden
+   * @category Foundry API
+   */
+  get title() {
+    const parts = [this.document.name];
+
+    if (this.options.key) {
+      const c = this.document.system.components[this.options.key];
+      parts.unshift(game.i18n.localize("PF1.Components.Edit"), `${c.name} [${this.options.key}]`);
+    } else {
+      parts.unshift(game.i18n.localize("PF1.Components.Create"));
+    }
+
+    if (this.document.actor) parts.push(this.document.actor.name);
+
+    return parts.join(" – ");
+  }
+
+  /**
+   * @override
+   * @hidden
+   * @category Foundry API
+   */
+  _initializeApplicationOptions(options) {
+    options = super._initializeApplicationOptions(options);
+
+    const componentId = options.key ?? `create-${foundry.utils.randomID()}`;
+
+    options.uniqueId = `${options.document.uuid.replaceAll(".", "-")}-${componentId}`;
+
+    return options;
+  }
+
+  /**
+   * @override
+   * @hidden
+   * @category Foundry API
+   */
+  _configureRenderParts(options) {
+    const parts = super._configureRenderParts(options);
+
+    const type = this.component?.type ?? this.#PENDING?.type ?? "basic";
+    parts.fields.template = `systems/pf1/templates/apps/component-editor/${type}-component.hbs`;
+
+    return parts;
+  }
+
+  /**
+   * Pending component update data
+   */
+  #PENDING;
+
+  /**
+   * @override
+   * @hidden
+   * @category Foundry API
+   */
+  async _prepareContext(options) {
+    const context = await super._prepareContext(options);
+
+    this.#PENDING ??= this.component?.toObject() ?? { type: "basic" };
+
+    const schema = this.document.system.getFieldForProperty("components").element.types[this.#PENDING.type];
+
+    Object.assign(context, {
+      rootId: this.id,
+      key: this.options.key,
+      disabled: {
+        type: !!this.options.key,
+      },
+      component: this.#PENDING,
+      schema,
+      fields: {
+        string: new foundry.data.fields.StringField(),
+        html: new foundry.data.fields.HTMLField(),
+      },
+      choices: {
+        types: this.options.types,
+        price: pf1.utils.currency.types(),
+      },
+      units: {
+        weight: pf1.settings.weight.metric ? pf1.config.weightUnitsShort.kg : pf1.config.weightUnitsShort.lbs,
+      },
+      converted: {
+        weight: null,
+      },
+      buttons: [
+        {
+          icon: "fa-solid fa-save",
+          label: "PF1.Save",
+          type: "submit",
+          default: true,
+        },
+      ],
+    });
+
+    if ("weight" in schema.fields) {
+      context.converted.weight = pf1.utils.convertWeight(this.#PENDING.weight);
+    }
+
+    return context;
+  }
+
+  /**
+   * @override
+   * @hidden
+   * @category Foundry API
+   */
+  _onChangeForm(config, event) {
+    super._onChangeForm(config, event);
+
+    const { name } = event.target;
+    if (name) {
+      let { value } = event.target;
+      if (event.target.type === "number") value = parseFloat(value);
+
+      // TODO: Generalize
+      if (name === "weight") value = pf1.utils.convertWeightBack(value);
+
+      foundry.utils.setProperty(this.#PENDING, name, value);
+
+      if (name === "type") this.render();
+    }
+  }
+
+  /**
+   * @override
+   * @hidden
+   * @category Foundry API
+   */
+  _onClose(options) {
+    super._onClose(options);
+
+    this.#resolvers.resolve(null);
+  }
+
+  /**
+   * @protected
+   * @this {ComponentEditor}
+   * @param {SubmitEvent} event
+   * @param {HTMLFormElement} target
+   * @param {foundry.applications.ux.FormDataExtended} _formData
+   */
+  static _onSave(event, target, _formData) {
+    this.#resolvers.resolve(this.#PENDING);
+
+    this.close();
+  }
+
+  /**
+   * @protected
+   * @param {object} options
+   * @param {string} [options.key] - Component key
+   * @param {Array} options.types - Array of type choices
+   * @param {pf1.documents.ItemPF} options.document
+   * @param {object} [renderOptions]
+   * @returns {Promise<object | null>}
+   */
+  static async wait(options, renderOptions) {
+    const app = new this(options);
+    app.render(true, renderOptions);
+    return app.promise;
+  }
+}

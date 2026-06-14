@@ -195,6 +195,16 @@
     input:read-only {
       text-align: right;
     }
+
+    .value.effective {
+      color: var(--color-text-subtle);
+      &::before {
+        content: "[";
+      }
+      &::after {
+        content: "]";
+      }
+    }
   }
 
   label {
@@ -214,7 +224,6 @@
       &.value {
         flex: 0;
         text-align: right;
-        padding: 0 4px; /* Align with inputs */
         line-height: 1.5;
 
         &.original {

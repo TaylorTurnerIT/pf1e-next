@@ -764,6 +764,22 @@ export class PhysicalItemModel extends ActionItemModel {
       },
     ];
 
+    // Components
+    if (this.components) {
+      for (const [cId, component] of Object.entries(this.components)) {
+        if (component.constructor.metadata.identify && identified === false) continue;
+
+        if (component.price?.value) {
+          parts.push({
+            id: `component-${cId}`,
+            label: component.name,
+            type: "flat",
+            value: pf1.utils.currency.merge({ [component.price.unit]: component.price.value }),
+          });
+        }
+      }
+    }
+
     // Size multiplier
     const sizeMult = this.getSizeCostMultiplier();
     if (sizeMult !== 1) {
@@ -920,6 +936,31 @@ export class PhysicalItemModel extends ActionItemModel {
   }
 
   /**
+   * Get Component Enhancement Modifier
+   *
+   * Adjustment to virtual enhancement bonus for determining cost.
+   *
+   * Called by {@link getEnhancement} and {@link getEnhancementCost}
+   *
+   * @experimental
+   * @internal
+   * @returns {number}
+   */
+  _getComponentEnhancementMod() {
+    let mod = 0;
+
+    if (this.components) {
+      for (const [cId, component] of Object.entries(this.components)) {
+        if (component.price?.enh) {
+          mod += component.price.enh;
+        }
+      }
+    }
+
+    return mod;
+  }
+
+  /**
    * Get value of masterwork component
    *
    * @todo - Turn masterwork toggle into a true component
@@ -940,7 +981,7 @@ export class PhysicalItemModel extends ActionItemModel {
    * @experimental
    * @abstract
    * @protected
-   * @returns {{bonus:number,virtual:number,total:number}}
+   * @returns {EnhancementInfo}
    */
   getEnhancement() {
     return {
@@ -1044,7 +1085,7 @@ export class PhysicalItemModel extends ActionItemModel {
     // Altering weight.value directly will corrupt the weight
     this.weight.one = this.weight.value * this.getWeightMultiplier();
 
-    const wcs = this._getWeightComponents();
+    const wcs = this.getWeightComponents();
     let mult = 1,
       perPound = 0;
     for (const wc of wcs) {
@@ -1070,10 +1111,26 @@ export class PhysicalItemModel extends ActionItemModel {
   /**
    * Apply Material Weight
    *
+   * @experimental
    * @internal
+   * @returns {Array<WeightComponent>}
    */
-  _getWeightComponents() {
+  getWeightComponents() {
     const parts = [];
+
+    // Components
+    if (this.components) {
+      for (const [cId, component] of Object.entries(this.components)) {
+        if (component.weight) {
+          parts.push({
+            id: `component-${cId}`,
+            label: component.name,
+            type: "flat",
+            value: component.weight,
+          });
+        }
+      }
+    }
 
     const m = pf1.registry.materials.get(this.normalMaterial);
 

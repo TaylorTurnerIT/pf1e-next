@@ -1,0 +1,9 @@
+<section>
+  <div class="form-group weight">
+    <label for="{{rootId}}-weight">{{localize "PF1.Weight.Label"}}</label>
+    <div class="form-fields">
+      {{formInput schema.fields.weight value=converted.weight name="weight" placeholder="0" id=(concat rootId "-weight")}}
+      <label class="unit">{{units.weight}}</label>
+    </div>
+  </div>
+</section>

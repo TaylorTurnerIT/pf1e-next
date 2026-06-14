@@ -78,6 +78,11 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       createContextNote: this._onCreateContextNote,
       deleteContextNote: this._onDeleteContextNote,
 
+      // Components
+      editComponent: this._onEditComponent,
+      createComponent: this._onCreateComponent,
+      deleteComponent: this._onDeleteComponent,
+
       // Links
       deleteLink: this._onDeleteLink,
       deleteResource: this._onDeleteResource,
@@ -278,7 +283,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       tabs: {},
       parts: {},
       showIdentified: this.showIdentified,
-      isEnhanced: system.getEnhancement?.().total > 0,
+      isEnhanced: system.getEnhancement?.().bonus > 0,
     };
 
     if (!foundry.utils.isEmpty(this.item.system._pending)) {
@@ -444,6 +449,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
         if (context.isActivatable) {
           context.actions = [...this.item.actions].sort((a, b) => a.sort - b.sort);
         }
+        this._prepareDetails(context, options);
         break;
       case "sidebar":
         this._prepareSidebarContext(context, options);
@@ -477,6 +483,39 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       context.resourceTag = system.uses.source;
     } else if (item.actor?.system.resources?.[system.tag]) {
       context.resourceTag = system.tag;
+    }
+  }
+
+  /**
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
+   * @param {object} options
+   */
+  _prepareDetails(context, options) {
+    this._prepareComponents(context);
+  }
+
+  /**
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
+   * @param {object} options
+   */
+  _prepareComponents(context) {
+    /** @type {Record<string, pf1.models.item.components.abstract.BaseComponent>} */
+    const components = this.item.system.components ?? {};
+
+    context.components = Object.entries(components).map(([key, c]) => {
+      const info = {
+        ...c,
+        key,
+        component: c,
+        labels: c.getLabels(),
+        identify: c.constructor.metadata.identify,
+      };
+
+      return info;
+    });
+
+    if (context.showIdentified === false) {
+      context.components = context.components.filter((c) => c.identify === false);
     }
   }
 
@@ -1645,6 +1684,19 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       return;
     }
 
+    if (elem.dataset.componentId) {
+      const { componentId } = elem.dataset;
+      const component = this.item.system.components[componentId];
+      const dragData = {
+        type: pf1.const.dragTypes.component,
+        data: component.toObject(),
+        source: this.item.uuid,
+        componentId,
+      };
+      event.dataTransfer.setData("text/plain", JSON.stringify(dragData));
+      return;
+    }
+
     // Drag link
     if (elem.matches(".links-item .item-name")) {
       const el = elem.closest("[data-uuid]");
@@ -1779,6 +1831,8 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       }
       case pf1.const.dragTypes.change:
         return this._onDropChange(event, dropData);
+      case pf1.const.dragTypes.component:
+        return this._onDropComponent(event, dropData);
       case "Item":
         return this._onDropItem(event, srcDoc, dropData);
       case pf1.const.dragTypes.source: {
@@ -2650,6 +2704,106 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   }
 
   /**
+   * Edit Component
+   *
+   * @protected
+   * @this {ItemSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async _onEditComponent(event, target) {
+    const { componentId } = event.target.dataset;
+
+    const components = this.item.system.components;
+    if (!(componentId in components)) throw new Error(`Component "${componentId}" does not exist!`);
+
+    const result = await pf1.applications.ComponentEditor.wait({
+      types: this.#getComponentTypes(),
+      document: this.item,
+      key: componentId,
+    });
+
+    if (!result) return;
+
+    const updateData = { system: { components: { [componentId]: result } } };
+    this.item.update(updateData);
+  }
+
+  /**
+   * Create Component
+   *
+   * @protected
+   * @this {ItemSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async _onCreateComponent(event, target) {
+    if (!this.isEditable) return; // TODO: Notify lack of permission
+
+    const result = await pf1.applications.ComponentEditor.wait({
+      types: this.#getComponentTypes(),
+      document: this.item,
+      key: null,
+    });
+
+    if (!result) return;
+
+    const components = this.item.system.components;
+    const ids = new Set(Object.keys(components));
+
+    // Get unique ID
+    let id;
+    do id = foundry.utils.randomID();
+    while (ids.has(id));
+
+    const updateData = { system: { components: { [id]: result } } };
+    this.item.update(updateData);
+  }
+
+  /**
+   * Delete Component
+   *
+   * @protected
+   * @this {ItemSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async _onDeleteComponent(event, target) {
+    const { componentId } = event.target.dataset;
+
+    const components = this.item.system.components;
+    const component = components[componentId];
+    if (!component) throw new Error(`Component "${componentId}" does not exist!`);
+
+    const skipDialog = pf1.utils.internal.getSkipDialog("skipDestructivePrompts", event.shiftKey);
+
+    const confirmed = skipDialog
+      ? true
+      : await foundry.applications.api.DialogV2.confirm({
+          window: {
+            title: game.i18n.localize("PF1.Components.Delete.Title"),
+            icon: "fa-solid fa-trash",
+          },
+          classes: ["pf1", "delete-prompt", "delete-component"],
+          content: `<p>${game.i18n.format("PF1.Components.Delete.Confirm", { name: component.name })}</p>`,
+          modal: true, // Require dialog to be resolved
+        });
+
+    if (!confirmed) return;
+
+    this.item.update({ system: { components: { [componentId]: _del } } });
+  }
+
+  #getComponentTypes() {
+    const field = this.item.system.getFieldForProperty("components");
+
+    return Object.entries(field.element.types).map(([key, field]) => ({
+      value: key,
+      label: `PF1.Components.Types.${key}.Label`,
+    }));
+  }
+
+  /**
    * Handle {@link pf1.models.components.Change} drop events.
    *
    * @internal
@@ -2681,6 +2835,31 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       delete chData._id;
       return pf1.models.components.Change.create([chData], { parent: item });
     }
+  }
+
+  /**
+   * Handle component drop events.
+   *
+   * @internal
+   * @param {DragEvent} event - The originating drop event
+   * @param {object} dropData - The data extracted from the drop event
+   * @returns {Promise<void>}
+   */
+  _onDropComponent(event, dropData) {
+    this.changeTab("details", "primary", { event });
+    // TODO: Scroll to components
+
+    const components = this.item.system.components;
+    const ids = new Set(Object.keys(components));
+
+    // Get unique ID
+    let id;
+    do id = foundry.utils.randomID();
+    while (ids.has(id));
+
+    const component = dropData.data;
+
+    this.item.update({ system: { components: { [id]: component } } });
   }
 
   /**

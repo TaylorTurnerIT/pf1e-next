@@ -85,6 +85,8 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
     context.isPhysical = true;
     context.canMasterwork = true;
 
+    context.enh = this.item.system.getEnhancement();
+
     const material = pf1.registry.materials.get(system.normalMaterial);
     if (material?.masterwork) context.canMasterwork = false;
 
@@ -226,7 +228,7 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
         label: game.i18n.localize("PF1.Price.Label"),
         value: system.getValue({ inLowestDenomination: false }),
         decimals: priceDecimals,
-        tooltip: "price",
+        tooltip: "unidprice",
         id: "data-price",
         constraints: {
           min: 0,
@@ -360,7 +362,7 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
     // Base weight
     const mult = this.item.getWeightMultiplier();
 
-    const parts = this.item.system._getWeightComponents().map((p) => {
+    const parts = this.item.system.getWeightComponents().map((p) => {
       switch (p.type) {
         case "mult":
           p.formatted = p.value;

@@ -1,0 +1,33 @@
+.pf1.application.component-editor {
+  min-height: 500px;
+  min-width: 400px;
+
+  :where(.window-content) {
+    > section {
+      flex: 1;
+    }
+
+    [data-application-part] {
+      display: flex;
+      flex-flow: column nowrap;
+      gap: 0.3rem;
+    }
+
+    [data-application-part="footer"] {
+      flex-flow: row nowrap;
+    }
+
+    prose-mirror {
+      flex: 1;
+    }
+
+    select.unit {
+      flex: 0 3rem;
+      color: inherit;
+    }
+
+    template {
+      display: contents;
+    }
+  }
+}

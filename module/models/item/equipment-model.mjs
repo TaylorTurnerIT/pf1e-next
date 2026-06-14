@@ -51,6 +51,13 @@ export class EquipmentModel extends PhysicalItemModel {
       spellFailure: new fields.NumberField({ integer: true, min: 0, max: 100, ...optional }),
       ...pf1.models.item.factory.ammo(),
       ...pf1.models.item.factory.resource(),
+      components: new fields.TypedObjectField(
+        new fields.TypedSchemaField({
+          basic: pf1.models.item.components.BasicComponent,
+          magic: pf1.models.item.components.MagicComponent,
+          armor: pf1.models.item.components.ArmorModComponent,
+        })
+      ),
     };
 
     return schema;
@@ -239,8 +246,8 @@ export class EquipmentModel extends PhysicalItemModel {
     this.armor.material.addon ??= new Set();
 
     // Ensure masterwork state is correct
-    if (this.masterwork === false) {
-      if (this.getEnhancement().total > 0) this.masterwork = true;
+    if (this.masterwork === false && this.isArmor) {
+      if (this.getEnhancement().bonus > 0) this.masterwork = true;
       else {
         const material = pf1.registry.materials.get(this.normalMaterial);
         if (material?.masterwork) this.masterwork = true;
@@ -250,6 +257,20 @@ export class EquipmentModel extends PhysicalItemModel {
         }
       }
     }
+
+    // Component modifications
+    if (this.components) {
+      for (const component of Object.values(this.components)) {
+        if (component.ac) this.armor.value += component.ac;
+        if (component.acp) this.armor.acp += component.acp;
+        if (component.maxDex) this.armor.dex += component.maxDex;
+      }
+    }
+
+    // Constrain values
+    if (this.armor.value < 0) this.armor.value = 0;
+    if (this.armor.acp < 0) this.armor.acp = 0;
+    if (this.armor.dex < 0) this.armor.dex = 0;
   }
 
   prepareDerivedData() {
@@ -400,12 +421,14 @@ export class EquipmentModel extends PhysicalItemModel {
 
   /** @inheritDoc */
   getEnhancement() {
-    const enh = this.isArmor ? this.armor.enh : 0;
+    const enh = this.isArmor ? (this.armor.enh ?? 0) : 0;
+
+    const mod = this._getComponentEnhancementMod();
 
     return {
       bonus: enh,
-      virtual: enh,
-      total: enh,
+      virtual: mod,
+      total: enh + mod,
     };
   }
 
