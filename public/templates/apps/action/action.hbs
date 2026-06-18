@@ -327,7 +327,13 @@
 <div class="form-group">
   <label>{{localize "PF1.Multiplier"}}</label>
   <div class="form-fields">
-    <input type="number" name="powerAttack.multiplier" value="{{source.powerAttack.multiplier}}" placeholder="{{localize "PF1.Held.Multiplier" mult=paMultiplier}}" min="0">
+    <input type="number" name="powerAttack.multiplier"
+      {{#if isNaturalAttack}}
+      placeholder="{{localize "PF1.DefaultRef" value=(concat "×" paMultiplier)}}"
+      {{else}}
+      placeholder="{{localize "PF1.Held.Multiplier" mult=paMultiplier}}"
+      {{/if}}
+      value="{{source.powerAttack.multiplier}}" min="0">
   </div>
 </div>
 
