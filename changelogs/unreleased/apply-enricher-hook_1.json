@@ -1,0 +1,5 @@
+{
+  "issue": "",
+  "type": "API",
+  "message": "Added `pf1ApplyEnricher` hook allowing modifications to the Item applied via the `@Apply` text enricher"
+}

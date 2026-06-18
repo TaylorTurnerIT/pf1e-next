@@ -984,11 +984,25 @@ export async function onApply(event, target) {
     if (old) {
       const activationData = { system: { active: true } };
       if (roll) activationData.system.level = roll.total;
+      Hooks.callAll("pf1ApplyEnricher", activationData, {
+        actor,
+        dataset: target.dataset,
+        existing: old,
+        message,
+        rollData,
+      });
       const p = old.update(activationData);
       promises.push(p);
     }
     // Add new
     else {
+      Hooks.callAll("pf1ApplyEnricher", itemData, {
+        actor,
+        dataset: target.dataset,
+        existing: null,
+        message,
+        rollData,
+      });
       const p = Item.implementation.create(itemData, { parent: actor });
       promises.push(p);
     }

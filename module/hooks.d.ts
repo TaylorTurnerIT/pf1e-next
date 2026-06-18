@@ -645,6 +645,44 @@ declare global {
       ) => void;
 
       // ------------------------- //
+      //       Text Enrichers      //
+      // ------------------------- //
+
+      /**
+       * A hook event fired by the system when the `@Apply` text enricher writes a buff to an actor.
+       * Fires once per target actor. Listeners may mutate `itemData` before it is written.
+       *
+       * @group Text Enrichers
+       * @remarks Called by {@link Hooks.callAll}
+       * @example Set a dictionary flag from a custom bracket option
+       * ```js
+       * Hooks.on("pf1ApplyEnricher", (itemData, { dataset, actor, rollData }) => {
+       *   const formula = dataset.mydflag;
+       *   if (!formula) return;
+       *   const roll = RollPF.safeRollSync(formula, rollData ?? actor.getRollData());
+       *   foundry.utils.setProperty(itemData, "system.flags.dictionary.mydflag", roll.total);
+       * });
+       * ```
+       * @param itemData - Mutable payload. Full item data when `context.existing` is null, `Item#update` payload otherwise.
+       * @param context - Apply context.
+       * @param context.actor - The actor receiving the buff.
+       * @param context.dataset - The clicked enricher element's `dataset` (bracket keys lowercased).
+       * @param context.existing - The existing item being re-activated, or `null` when a new item is being created.
+       * @param context.message - The chat message containing the enricher, or `null`.
+       * @param context.rollData - Roll data used to resolve rolls.
+       */
+      pf1ApplyEnricher: (
+        itemData: Record<string, unknown>,
+        context: {
+          actor: pf1.documents.ActorPF;
+          dataset: DOMStringMap;
+          existing: pf1.documents.ItemPF | null;
+          message: pf1.documents.ChatMessagePF | null;
+          rollData: Record<string, unknown> | null;
+        }
+      ) => void;
+
+      // ------------------------- //
       //          Roll Data        //
       // ------------------------- //
 
@@ -826,6 +864,9 @@ export declare const pf1DropContainerSheetData: Hooks.StaticCallbacks["pf1DropCo
 // Item Links
 export declare const pf1CreateItemLink: Hooks.StaticCallbacks["pf1CreateItemLink"];
 export declare const pf1DeleteItemLink: Hooks.StaticCallbacks["pf1DeleteItemLink"];
+
+// Text Enrichers
+export declare const pf1ApplyEnricher: Hooks.StaticCallbacks["pf1ApplyEnricher"];
 
 // Roll Data
 export declare const pf1GetRollData: Hooks.StaticCallbacks["pf1GetRollData"];
