@@ -1,0 +1,5 @@
+{
+  "issue": "4957",
+  "type": "Bug Fixes",
+  "message": "Private chat messages could leak some information, such as success/failure of a roll if DC was defined."
+}

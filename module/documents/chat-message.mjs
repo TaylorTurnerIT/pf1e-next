@@ -307,7 +307,7 @@ Hooks.on("renderChatMessageHTML", function messageHookPriorityHack(/** @type {Ch
     case "check":
       html.classList.add("basic-check", "pf1");
 
-      if (!foundry.utils.isEmpty(msg.system.notes)) {
+      if (msg.isContentVisible && !foundry.utils.isEmpty(msg.system.notes)) {
         const noteGroups = [];
 
         for (const [key, notes] of Object.entries(msg.system.notes)) {

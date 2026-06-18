@@ -1,3 +1,5 @@
+export {};
+
 interface D20RollConstructorOptions extends RollTerm.EvaluationOptions, Pick<D20RollChatOptions, "subject"> {
   /**
    * The number on the d20 that is considered a critical success.
