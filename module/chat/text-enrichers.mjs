@@ -60,31 +60,6 @@ export async function findItem(name, { type } = {}) {
 }
 
 /**
- * Get most relevant roll data
- *
- * @param {ChatMessagePF} message
- * @returns {object} - Roll data
- */
-function getSpeakerRollData(message) {
-  if (!message) return null;
-
-  // Get action, item, or actor
-  let srcDoc = message.actionSource ?? message.itemSource;
-  srcDoc ??= message.speaker ? ChatMessage.getSpeakerActor(message.speaker) : null;
-  const rollData = srcDoc?.getRollData();
-
-  // Apply cached values
-  const cfg = message.system?.config;
-  if (cfg && rollData) {
-    if (cfg.cl !== undefined) rollData.cl = cfg.cl;
-    if (cfg.sl !== undefined) rollData.sl = cfg.sl;
-    if (cfg.critMult !== undefined) rollData.critMult = cfg.critMult;
-  }
-
-  return rollData;
-}
-
-/**
  * Parses the DC from the link dataset into a value and resolves the formula.
  *
  * @param {HTMLLinkElement} a - The enricher element to which parse the DC.
@@ -776,7 +751,7 @@ export async function onHealth(event, target) {
 
   const targetRollData = vars === "target";
   let rollData;
-  if (message) rollData = getSpeakerRollData(message);
+  if (message) rollData = message.getRollData();
   else rollData = getSheet(target)?.document?.getRollData() ?? {};
 
   const isHeal = command === "heal";
@@ -890,7 +865,7 @@ export async function onCondition(event, target) {
   let rollData;
 
   if (seconds && !Number.isFinite(seconds) && !targetRollData) {
-    rollData = getSpeakerRollData(getMessage(target));
+    rollData = getMessage(target)?.getRollData();
     const roll = await RollPF.safeRoll(seconds, rollData);
     seconds = roll.total * CONFIG.time.roundTime;
   }
@@ -961,7 +936,7 @@ export async function onApply(event, target) {
   let roll;
   const targetRollData = vars === "target";
   const message = getMessage(target);
-  let rollData = targetRollData ? null : getSpeakerRollData(message);
+  let rollData = targetRollData ? null : message?.getRollData();
   if (!targetRollData && level?.length) {
     roll = await RollPF.safeRoll(level, rollData);
     itemData.system.level = roll.total;
@@ -1030,7 +1005,7 @@ export async function onToggle(event, target) {
 
   const targetRollData = vars === "target";
   const message = getMessage(target);
-  let rollData = targetRollData ? null : getSpeakerRollData(message);
+  let rollData = targetRollData ? null : message?.getRollData();
 
   for (const actor of actors) {
     let items = actor.items;

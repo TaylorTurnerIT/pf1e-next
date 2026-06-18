@@ -1,0 +1,5 @@
+{
+  "issue": "",
+  "type": "API",
+  "message": "Added the `pf1GetMessageRollData` hook, fired by `ChatMessagePF#getRollData` for roll data extension."
+}

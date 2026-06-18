@@ -701,6 +701,17 @@ declare global {
        */
       pf1GetRollData: (document: ActorPF | ItemPF | Action, data: Record<string, unknown>) => void;
 
+      /**
+       * A hook event fired by the system when message roll data is created.
+       * The hook is fired at the end of the system's message roll data creation process.
+       *
+       * @group Roll Data
+       * @remarks Called by {@link Hooks.callAll}
+       * @param message - The chat message the roll data was derived from.
+       * @param data - The roll data that can be modified.
+       */
+      pf1GetMessageRollData: (message: pf1.documents.ChatMessagePF, data: Record<string, unknown>) => void;
+
       // ------------------------- //
       //        D20 Rolls          //
       // ------------------------- //
@@ -870,6 +881,7 @@ export declare const pf1ApplyEnricher: Hooks.StaticCallbacks["pf1ApplyEnricher"]
 
 // Roll Data
 export declare const pf1GetRollData: Hooks.StaticCallbacks["pf1GetRollData"];
+export declare const pf1GetMessageRollData: Hooks.StaticCallbacks["pf1GetMessageRollData"];
 
 // D20 Rolls
 export declare const pf1PreD20Roll: Hooks.StaticCallbacks["pf1PreD20Roll"];

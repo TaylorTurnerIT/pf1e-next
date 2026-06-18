@@ -269,21 +269,30 @@ export class ChatMessagePF extends foundry.documents.ChatMessage {
   }
 
   /**
-   * Provide more contextual roll data to chat mesage.
-   *
-   * @todo - Cache some values during use and merge them into this, if relevant.
+   * Provide more contextual roll data to chat message.
    *
    * @override
-   * @hidden
    * @category Foundry API
    */
   getRollData() {
-    const action = this.actionSource;
-    if (action) return action.getRollData();
-    const item = this.itemSource;
-    if (item) return item.getRollData();
+    const rollData = this.actionSource?.getRollData() ?? this.itemSource?.getRollData() ?? super.getRollData();
 
-    return super.getRollData();
+    if (rollData) {
+      // Apply cached values
+      const cfg = this.system?.config;
+      if (cfg) {
+        if (cfg.cl !== undefined) rollData.cl = cfg.cl;
+        if (cfg.sl !== undefined) rollData.sl = cfg.sl;
+        if (cfg.critMult !== undefined) rollData.critMult = cfg.critMult;
+      }
+
+      const hookId = "pf1GetMessageRollData";
+      if (hookId in Hooks.events) {
+        Hooks.callAll(hookId, this, rollData);
+      }
+    }
+
+    return rollData;
   }
 }
 
