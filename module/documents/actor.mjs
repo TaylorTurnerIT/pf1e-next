@@ -3136,7 +3136,7 @@ export class ActorPF extends foundry.documents.Actor {
 
     /** @type {D20RollChatOptions["properties"]} */
     const properties = [];
-    properties.push({ id: "generic", header: game.i18n.localize("PF1.Notes"), value: notes });
+    properties.push({ id: "generic", value: notes });
 
     const token = options.token ?? this.token;
 
@@ -3189,7 +3189,6 @@ export class ActorPF extends foundry.documents.Actor {
       if (action) {
         properties.push({
           id: "action",
-          header: action.name,
           value: await this.getContextNotesParsed(`skillAction.${skillId}.${actionId}`, { rollData }),
         });
       }
@@ -3446,7 +3445,7 @@ export class ActorPF extends foundry.documents.Actor {
     if (wT.valid) notes.push({ text: pf1.config.woundThresholdConditions[wT.level] });
 
     const properties = [];
-    if (notes.length) properties.push({ id: "generic", header: game.i18n.localize("PF1.Notes"), value: notes });
+    if (notes.length) properties.push({ id: "generic", value: notes });
 
     const token = options.token ?? this.token;
 
@@ -3683,7 +3682,7 @@ export class ActorPF extends foundry.documents.Actor {
 
     const notes = await this.getContextNotesParsed("init");
     if (notes.length > 0) {
-      properties.push({ header: game.i18n.localize("PF1.Notes"), value: notes });
+      properties.push({ id: "generic", value: notes });
     }
 
     const rollOptions = {
@@ -3867,7 +3866,7 @@ export class ActorPF extends foundry.documents.Actor {
 
     /** @type {D20RollChatOptions["properties"]} */
     const properties = [];
-    properties.push({ id: "generic", header: game.i18n.localize("PF1.Notes"), value: notes });
+    properties.push({ id: "generic", value: notes });
 
     const token = options.token ?? this.token;
 
