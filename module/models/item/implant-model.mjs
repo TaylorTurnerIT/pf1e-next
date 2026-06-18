@@ -54,7 +54,7 @@ export class ImplantModel extends PhysicalItemModel {
     super._onCreate(data, context, userId);
 
     // Simulate equipping items    {
-    if (this.implanted === true) {
+    if (this.implanted === true && game.user.id === userId) {
       this.parent._executeScriptCalls("implant", { implanted: true });
     }
   }
@@ -68,10 +68,8 @@ export class ImplantModel extends PhysicalItemModel {
   _onDelete(context, userId) {
     super._onDelete(context, userId);
 
-    if (game.users.get(userId)?.isSelf) {
-      if (this.implanted === true) {
-        this.parent._executeScriptCalls("implant", { implanted: false });
-      }
+    if (this.implanted === true && game.user.id === userId) {
+      this.parent._executeScriptCalls("implant", { implanted: false });
     }
   }
 
@@ -87,7 +85,7 @@ export class ImplantModel extends PhysicalItemModel {
 
     // Call 'implant' script calls
     const implanted = changed.system?.implanted;
-    if (implanted != null) {
+    if (implanted !== undefined && game.user.id === userId) {
       this.parent._executeScriptCalls("implant", { implanted });
     }
   }

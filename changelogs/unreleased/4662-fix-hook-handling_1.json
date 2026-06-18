@@ -1,0 +1,5 @@
+{
+  "issue": "",
+  "type": "Bug Fixes",
+  "message": "Some script calls were incorrectly executed on all users instead of being restricted to initiating user."
+}

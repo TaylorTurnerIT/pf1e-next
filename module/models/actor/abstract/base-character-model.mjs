@@ -2793,7 +2793,7 @@ export class BaseCharacterModel extends BaseActorModel {
     }
 
     const result = await pf1.dice.d20Roll(rollOptions);
-    if (result) Hooks.callAll("pf1ActorRollSave", this, result.message, saveId);
+    if (result) Hooks.callAll("pf1ActorRollSave", this.parent, result.message, saveId);
 
     return result;
   }
@@ -3153,7 +3153,7 @@ export class BaseCharacterModel extends BaseActorModel {
           jitter: 0.5,
         };
 
-        if (Hooks.call("pf1HealthDeltaRender", this, options, textData) === false) continue;
+        if (Hooks.call("pf1HealthDeltaRender", this.parent, options, textData) === false) continue;
 
         const t1 = performance.now();
 

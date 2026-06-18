@@ -132,10 +132,8 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
   _onCreate(data, context, userId) {
     super._onCreate(data, context, userId);
 
-    if (userId !== game.user.id) return;
-
     // TODO: Make this use metadata
-    if (this.isActive) {
+    if (this.isActive && game.user.id === userId) {
       // Simulate toggling a feature or buff on
       if (["buff", "feat"].includes(this.parent.type)) {
         this.parent._executeScriptCalls("toggle", { state: true });
@@ -226,28 +224,6 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
       uses.maxFormula = _del;
       uses.per = _del;
       uses.rechargeFormula = _del;
-    }
-  }
-
-  /**
-   * @override
-   * @hidden
-   * @param {object} changed - Changed data
-   * @param {object} context - Context
-   * @param {string} userId - Triggering user ID
-   */
-  _onUpdate(changed, context, userId) {
-    super._onUpdate(changed, context, userId);
-
-    // TODO: Base this on metadata
-    const oldLevel = context.pf1?.memorized?.[this.parent.id]?.level;
-    if (oldLevel !== undefined && oldLevel !== this.level) {
-      const level = {
-        previous: oldLevel,
-        new: this.level,
-      };
-
-      this.parent._executeScriptCalls("changeLevel", { level });
     }
   }
 

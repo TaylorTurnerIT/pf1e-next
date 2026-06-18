@@ -66,10 +66,8 @@ export class FeatModel extends ActionItemModel {
   _onDelete(context, userId) {
     super._onDelete(context, userId);
 
-    if (game.users.get(userId)?.isSelf) {
-      if (this.isActive) {
-        this.parent._executeScriptCalls("toggle", { state: false });
-      }
+    if (game.user.id === userId && this.isActive) {
+      this.parent._executeScriptCalls("toggle", { state: false });
     }
   }
 

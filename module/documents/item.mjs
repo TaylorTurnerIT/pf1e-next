@@ -388,7 +388,7 @@ export class ItemPF extends foundry.documents.Item {
       switch (item.type) {
         case "class": {
           // Update class associations if level changed
-          const oldLevel = operation.pf1?.item?.[item.id]?.oldLevel ?? 0;
+          const oldLevel = operation.pf1?.item?.[item.id]?.level ?? 0;
           const newLevel = changed.system?.level ?? 0;
           if (newLevel !== oldLevel) {
             const p = item.system._onLevelChange(oldLevel, newLevel, { event: "update" });

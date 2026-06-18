@@ -125,7 +125,30 @@ export class ClassModel extends BaseItemModel {
       context.pf1 ??= {};
       context.pf1.item ??= {};
       context.pf1.item[this.parent.id] ??= {};
-      context.pf1.item[this.parent.id].oldLevel = this.level;
+      context.pf1.item[this.parent.id].level = this.level;
+    }
+  }
+
+  /**
+   * @override
+   * @hidden
+   * @category Foundry API
+   */
+  _onUpdate(changed, context, userId) {
+    super._onUpdate(changed, context, userId);
+
+    const oldLevel = context.pf1?.item?.[this.parent.id]?.level;
+    if (oldLevel !== undefined && oldLevel !== this.level) {
+      const level = {
+        previous: oldLevel,
+        new: this.level,
+      };
+
+      Hooks.callAll("pf1ClassLevelChange", this.parent.actor, this.parent, oldLevel, this.level);
+
+      if (game.user.id === userId) {
+        this.parent._executeScriptCalls("changeLevel", { level });
+      }
     }
   }
 
@@ -552,8 +575,5 @@ export class ClassModel extends BaseItemModel {
     else if (newLevel < curLevel) {
       await pf1.models.item.utils.level.removeItems(this, actor, newLevel, { event });
     }
-
-    // Call level change hook
-    Hooks.callAll("pf1ClassLevelChange", this.parent.actor, this, curLevel, newLevel);
   }
 }

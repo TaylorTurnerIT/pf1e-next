@@ -543,7 +543,7 @@ export class VehicleModel extends BaseActorModel {
       speaker: ChatMessage.implementation.getSpeaker({ actor: this, token }),
     };
 
-    if (Hooks.call("pf1PreActorRollSave", this, rollOptions, savingThrowId) === false) return;
+    if (Hooks.call("pf1PreActorRollSave", this.parent, rollOptions, savingThrowId) === false) return;
     if (!rollOptions.skipDialog) {
       const formData = await pf1.dice.dialog.prompt({
         ...rollOptions,
@@ -557,7 +557,7 @@ export class VehicleModel extends BaseActorModel {
     }
 
     const result = await pf1.dice.d20Roll(rollOptions);
-    if (result) Hooks.callAll("pf1ActorRollSave", this, result.message, savingThrowId);
+    if (result) Hooks.callAll("pf1ActorRollSave", this.parent, result.message, savingThrowId);
 
     return result;
   }

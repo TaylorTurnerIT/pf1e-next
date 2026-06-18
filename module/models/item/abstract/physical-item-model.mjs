@@ -148,6 +148,8 @@ export class PhysicalItemModel extends ActionItemModel {
   _onCreate(data, context, userId) {
     super._onCreate(data, context, userId);
 
+    if (game.user.id !== userId) return;
+
     // Simulate equipping items    {
     if (this.equipped === true) {
       this.parent._executeScriptCalls("equip", { equipped: true });
@@ -170,20 +172,22 @@ export class PhysicalItemModel extends ActionItemModel {
   _onUpdate(changed, context, userId) {
     super._onUpdate(changed, context, userId);
 
-    // Call 'equip' script calls
-    const equipped = changed.system?.equipped;
-    if (equipped != null) {
-      this.parent._executeScriptCalls("equip", { equipped });
-    }
+    if (game.user.id === userId) {
+      // Call 'equip' script calls
+      const equipped = changed.system?.equipped;
+      if (equipped !== undefined) {
+        this.parent._executeScriptCalls("equip", { equipped });
+      }
 
-    const oldQuantity = context.pf1?.memorized?.[this.parent.id]?.quantity;
-    if (oldQuantity !== undefined && oldQuantity !== this.quantity) {
-      const quantity = {
-        previous: oldQuantity,
-        new: this.quantity,
-      };
+      const oldQuantity = context.pf1?.item?.[this.parent.id]?.quantity;
+      if (oldQuantity !== undefined && oldQuantity !== this.quantity) {
+        const quantity = {
+          previous: oldQuantity,
+          new: this.quantity,
+        };
 
-      this.parent._executeScriptCalls("changeQuantity", { quantity });
+        this.parent._executeScriptCalls("changeQuantity", { quantity });
+      }
     }
 
     pf1.utils.container.refresh(this.parent, context);
@@ -198,7 +202,7 @@ export class PhysicalItemModel extends ActionItemModel {
   _onDelete(context, userId) {
     super._onDelete(context, userId);
 
-    if (game.users.get(userId)?.isSelf) {
+    if (game.user.id === userId) {
       if (this.equipped === true) {
         this.parent._executeScriptCalls("equip", { equipped: false });
       }
@@ -233,7 +237,7 @@ export class PhysicalItemModel extends ActionItemModel {
 
     if (changed.system.quantity) {
       if (changed.system.quantity !== this.quantity) {
-        foundry.utils.setProperty(context, `pf1.memorized.${this.parent.id}.quantity`, this.quantity);
+        foundry.utils.setProperty(context, `pf1.item.${this.parent.id}.quantity`, this.quantity);
       }
     }
 
