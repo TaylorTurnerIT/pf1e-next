@@ -483,8 +483,7 @@ export class ActionUse {
       .map((atk) => new AttackInstance(atk.label, { bonuses: atk.bonuses }));
 
     // Set default ammo usage
-    const ammoType = this.action.ammo.type;
-    if (ammoType && action.hasAttack) {
+    if (this.usesAmmo) {
       const ammoId = this.item.system.ammo?.default;
       const availableAmmo = this.getAmmo();
       const ammo = availableAmmo.find((a) => a.id === ammoId);
@@ -505,15 +504,12 @@ export class ActionUse {
   }
 
   async autoSelectAmmo() {
-    if (!this.action.hasAttack) return;
+    if (!this.usesAmmo) return;
 
-    const ammoType = this.action.ammo.type;
-    if (!ammoType) return;
-
-    const ammoCost = this.action.ammo.cost;
+    const { type: ammoType, cost: ammoCost } = this.action.ammo;
 
     const item = this.item.defaultAmmo;
-    if (item && (item.system.quantity || 0) >= ammoCost) return;
+    if (item && item.system.quantity >= ammoCost) return;
 
     const ammo = this.actor.itemTypes.ammo
       .filter((i) => i.system.subType === ammoType && i.system.quantity >= ammoCost && i.system.identified !== false)
@@ -525,11 +521,22 @@ export class ActionUse {
   }
 
   /**
+   * Uses ammo
+   *
+   * @type {boolean}
+   */
+  get usesAmmo() {
+    return this.action.hasAttack && this.action.ammo.type;
+  }
+
+  /**
    * Fetch valid ammo items from actor.
    *
    * @returns {AttackAmmo[]} - Available ammo options
    */
   getAmmo() {
+    if (!this.usesAmmo) return [];
+
     const actor = this.actor;
     const ammoCost = this.action.ammo.cost;
     const availableAmmo = actor?.itemTypes.ammo.filter((item) => this._filterAmmo(item, ammoCost)) ?? [];
@@ -572,8 +579,7 @@ export class ActionUse {
    * @returns {Promise} - Promise that resolves once ammo update is complete.
    */
   async subtractAmmo(value = 1) {
-    if (!this.action.hasAttack) return;
-    if (!this.action.ammo.type) return;
+    if (!this.usesAmmo) return;
 
     const actor = this.actor;
 

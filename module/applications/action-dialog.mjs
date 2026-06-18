@@ -369,7 +369,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
       draft: this.shared.config,
       features,
       conditionals: this.conditionals,
-      usesAmmo: this.action.ammo.type?.length > 0,
+      usesAmmo: this.actionUse.usesAmmo,
       ammo: this.ammoUsage,
       maxIncrement: this.action.range.maxIncrements || 1,
       fields: {
@@ -924,7 +924,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     }
 
     // Set ammo usage; this resets the attack ammo association
-    if (this.action.ammo.type) {
+    if (this.actionUse.usesAmmo) {
       const defaultAmmoId = this.action.item.system.ammo?.default;
       for (let a = 0; a < this.attacks.length; a++) {
         const ammoId = a.ammo?.id ?? defaultAmmoId;
@@ -935,6 +935,8 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
 
   // Initializes ammo usage, which helps avoid being able to overuse ammo
   initAmmoUsage() {
+    if (!this.actionUse.usesAmmo) return [];
+
     // Init usage record
     for (const ammoData of this.actionUse.getAmmo()) {
       ammoData.used = 0;
@@ -961,7 +963,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
    * @param {string} ammoId
    */
   setAttackAmmo(attackIndex, ammoId = null) {
-    if (!this.action.ammo.type) return;
+    if (!this.actionUse.usesAmmo) return;
 
     // Check if ammo exists
     if (!this.ammoUsage[ammoId]) ammoId = null;

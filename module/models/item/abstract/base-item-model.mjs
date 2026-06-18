@@ -162,14 +162,11 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
 
     if (changed.system && !foundry.utils.isEmpty(this._pending)) {
       if (!(changed.system instanceof foundry.data.operators.ForcedReplacement)) {
-        console.log(this._pending);
-        console.log(changed.system);
         console.error(
           "%s [%s] update prevented due to pending fragile migrations.",
           this.parent.name,
           this.parent.uuid
         );
-        console.log(this);
         return false;
       }
     }
