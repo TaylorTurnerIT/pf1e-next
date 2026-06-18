@@ -1460,29 +1460,6 @@ export class ActorPF extends foundry.documents.Actor {
   }
 
   /**
-   * Prepare armor/shield data for roll data
-   *
-   * @internal
-   * @param {object} equipment Equipment info
-   * @param {string} equipment.id Item ID
-   * @param {string} equipment.type Armor/Shield type
-   * @param {object} armorData Armor data object
-   */
-  _prepareArmorData({ id, type } = {}, armorData) {
-    armorData.type = type ?? null;
-
-    const item = this.items.get(id);
-    if (!item) return;
-
-    armorData.ac = item.system.armor.value ?? 0;
-    armorData.enh = item.system.armor.enh ?? 0;
-    armorData.total = armorData.ac + armorData.enh;
-    armorData.metal = item.baseMaterial === "steel";
-
-    if (!Number.isFinite(armorData.total)) armorData.total = 0;
-  }
-
-  /**
    * Finalize preparing protections and weaknesses.
    *
    * Called in {@link prepareDerivedData()}
@@ -1628,17 +1605,6 @@ export class ActorPF extends foundry.documents.Actor {
         if (cls.isMythic) continue;
         cls.level = Math.max(0, cls.unlevel - negLevels);
       }
-    }
-
-    // Add more info for formulas
-    result.armor = { type: 0, total: 0, ac: 0, enh: 0, metal: false };
-    result.shield = { type: 0, total: 0, ac: 0, enh: 0, metal: false };
-
-    // Determine equipped armor type
-    const eqData = this.equipment;
-    if (eqData) {
-      this._prepareArmorData(eqData.armor, result.armor);
-      this._prepareArmorData(eqData.shield, result.shield);
     }
 
     // Add item dictionary/boolean flags

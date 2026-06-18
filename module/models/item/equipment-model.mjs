@@ -301,9 +301,9 @@ export class EquipmentModel extends PhysicalItemModel {
         else if (subtype === "lightShield" && shieldType < shieldTypes.light) shieldType = shieldTypes.light;
         else if (subtype === "heavyShield" && shieldType < shieldTypes.heavy) shieldType = shieldTypes.heavy;
         else if (subtype === "towerShield" && shieldType < shieldTypes.tower) shieldType = shieldTypes.tower;
-        if (actor.equipment.shield.type !== shieldType) {
+        if (shieldType >= actor.equipment.shield.type) {
           actor.equipment.shield.type = shieldType;
-          actor.equipment.shield.id = this.id;
+          actor.equipment.shield.id = this.parent.id;
         }
         break;
       }
@@ -314,9 +314,9 @@ export class EquipmentModel extends PhysicalItemModel {
         if (subtype === "lightArmor" && armorType < armorTypes.light) armorType = armorTypes.light;
         else if (subtype === "mediumArmor" && armorType < armorTypes.medium) armorType = armorTypes.medium;
         else if (subtype === "heavyArmor" && armorType < armorTypes.heavy) armorType = armorTypes.heavy;
-        if (armorType !== actor.equipment.armor.type) {
+        if (armorType >= actor.equipment.armor.type) {
           actor.equipment.armor.type = armorType;
-          actor.equipment.armor.id = this.id;
+          actor.equipment.armor.id = this.parent.id;
         }
         break;
       }

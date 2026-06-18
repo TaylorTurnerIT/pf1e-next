@@ -311,6 +311,17 @@ declare module "./actor.mjs" {
     h: number;
   };
 
+  type EquipmentInfo = {
+    armor: {
+      type: pf1.config.armorTypes;
+      id: string;
+    };
+    shield: {
+      type: pf1.config.shieldTypes;
+      id: string;
+    };
+  };
+
   type SourceInfoGroup = {
     negative: SourceInfo[];
     positive: SourceInfo[];
@@ -415,6 +426,8 @@ declare module "./actor.mjs" {
       boolean: Record<string, { sources: Array<ItemPF> }>;
       dictionary: Record<string, Record<any>>;
     };
+
+    equipment: EquipmentInfo;
 
     /**
      * @hidden

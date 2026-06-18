@@ -2561,9 +2561,7 @@ export class BaseCharacterModel extends BaseActorModel {
         }
       }
 
-      const armor = { type: 0 };
-      const eqData = this.equipment;
-      if (eqData) this._prepareArmorData(eqData.armor, armor);
+      const armor = this.parent.equipment.armor;
 
       // Wearing heavy armor
       if (armor.type === pf1.config.armorTypes.heavy && !chFlags.has("heavyArmorFullSpeed")) {
@@ -3243,6 +3241,15 @@ export class BaseCharacterModel extends BaseActorModel {
       */
     }
 
+    // Add more info for formulas
+    result.armor = { type: 0, total: 0, ac: 0, enh: 0, metal: false };
+    result.shield = { type: 0, total: 0, ac: 0, enh: 0, metal: false };
+
+    // Determine equipped armor type
+    const eqData = this.parent.equipment;
+    this.#prepareArmorData(eqData.armor, result.armor);
+    this.#prepareArmorData(eqData.shield, result.shield);
+
     // Set size index
     result.size = Math.clamp(result.traits.size.value, 0, pf1.utils.Size.max);
 
@@ -3274,6 +3281,30 @@ export class BaseCharacterModel extends BaseActorModel {
     });
 
     return result;
+  }
+
+  /**
+   * Prepare armor/shield data for roll data
+   *
+   * @internal
+   * @param {object} equipment Equipment info
+   * @param {string} equipment.id Item ID
+   * @param {string} equipment.type Armor/Shield type
+   * @param {object} armorData Armor data object
+   */
+  #prepareArmorData({ id, type } = {}, armorData) {
+    armorData.type = type ?? 0;
+
+    /** @type {pf1.documents.ItemPF<pf1.models.item.EquipmentModel>} */
+    const item = this.parent.items.get(id);
+    if (!item) return;
+
+    armorData.ac = item.system.armor.value ?? 0;
+    armorData.enh = item.system.getEnhancement?.().bonus ?? 0;
+    armorData.total = armorData.ac + armorData.enh;
+    armorData.metal = item.baseMaterial === "steel";
+
+    if (!Number.isFinite(armorData.total)) armorData.total = 0;
   }
 
   static BASE_10_VALUES = new Set(
