@@ -51,11 +51,11 @@ export class EquipmentModel extends PhysicalItemModel {
       spellFailure: new fields.NumberField({ integer: true, min: 0, max: 100, ...optional }),
       ...pf1.models.item.factory.ammo(),
       ...pf1.models.item.factory.resource(),
-      components: new fields.TypedObjectField(
+      mods: new fields.TypedObjectField(
         new fields.TypedSchemaField({
-          basic: pf1.models.item.components.BasicComponent,
-          magic: pf1.models.item.components.MagicComponent,
-          armor: pf1.models.item.components.ArmorModComponent,
+          basic: pf1.models.item.modifications.BasicModification,
+          magic: pf1.models.item.modifications.MagicQuality,
+          armor: pf1.models.item.modifications.ArmorModification,
         })
       ),
     };

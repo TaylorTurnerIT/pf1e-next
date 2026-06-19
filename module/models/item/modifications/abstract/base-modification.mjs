@@ -1,10 +1,10 @@
 /**
- * Base Component
+ * Base Modification
  *
  * @internal
  * @hideconstructor
  */
-export class BaseComponent extends foundry.abstract.DataModel {
+export class BaseModification extends foundry.abstract.DataModel {
   static metadata = Object.freeze({
     identify: false,
   });
@@ -28,7 +28,7 @@ export class BaseComponent extends foundry.abstract.DataModel {
   }
 
   get typeLabel() {
-    return `PF1.Components.Types.${this.type}.Label`;
+    return `PF1.Modification.Types.${this.type}.Label`;
   }
 
   /**

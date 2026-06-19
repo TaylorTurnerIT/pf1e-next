@@ -1,11 +1,11 @@
 const { HandlebarsApplicationMixin, ApplicationV2 } = foundry.applications.api;
 
 /**
- * Component Editor
+ * Modification Editor
  *
  * @hideconstructor
  */
-export class ComponentEditor extends HandlebarsApplicationMixin(ApplicationV2) {
+export class ModificationEditor extends HandlebarsApplicationMixin(ApplicationV2) {
   #resolvers = Promise.withResolvers();
   get promise() {
     return this.#resolvers.promise;
@@ -16,9 +16,9 @@ export class ComponentEditor extends HandlebarsApplicationMixin(ApplicationV2) {
     return this.options.document;
   }
 
-  /** @type {pf1.models.item.components.abstract.BaseComponent} */
-  get component() {
-    if (this.options.key) return this.document.system.components[this.options.key];
+  /** @type {pf1.models.item.modifications.abstract.BaseModification} */
+  get mod() {
+    if (this.options.key) return this.document.system.mods[this.options.key];
     return null;
   }
 
@@ -29,7 +29,7 @@ export class ComponentEditor extends HandlebarsApplicationMixin(ApplicationV2) {
    */
   static DEFAULT_OPTIONS = {
     tag: "form",
-    id: "component-editor-{id}",
+    id: "modification-editor-{id}",
     window: {
       icon: "fa-solid fa-puzzle-piece",
       contentClasses: ["standard-form"],
@@ -40,7 +40,7 @@ export class ComponentEditor extends HandlebarsApplicationMixin(ApplicationV2) {
       height: 520,
       width: 420,
     },
-    classes: ["pf1", "component-editor"],
+    classes: ["pf1", "modification-editor"],
     form: {
       handler: this._onSave,
     },
@@ -53,14 +53,14 @@ export class ComponentEditor extends HandlebarsApplicationMixin(ApplicationV2) {
    */
   static PARTS = {
     main: {
-      template: "systems/pf1/templates/apps/component-editor.hbs",
+      template: "systems/pf1/templates/apps/modification-editor.hbs",
     },
     fields: {
       template: null,
       templates: [
-        "systems/pf1/templates/apps/component-editor/magic-component.hbs",
-        "systems/pf1/templates/apps/component-editor/weapon-component.hbs",
-        "systems/pf1/templates/apps/component-editor/armor-component.hbs",
+        "systems/pf1/templates/apps/modification-editor/magic-quality.hbs",
+        "systems/pf1/templates/apps/modification-editor/weapon-modification.hbs",
+        "systems/pf1/templates/apps/modification-editor/armor-modification.hbs",
       ],
     },
     footer: {
@@ -77,10 +77,10 @@ export class ComponentEditor extends HandlebarsApplicationMixin(ApplicationV2) {
     const parts = [this.document.name];
 
     if (this.options.key) {
-      const c = this.document.system.components[this.options.key];
-      parts.unshift(game.i18n.localize("PF1.Components.Edit"), `${c.name} [${this.options.key}]`);
+      const c = this.document.system.mods[this.options.key];
+      parts.unshift(game.i18n.localize("PF1.Modification.Edit"), `${c.name} [${this.options.key}]`);
     } else {
-      parts.unshift(game.i18n.localize("PF1.Components.Create"));
+      parts.unshift(game.i18n.localize("PF1.Modification.Create"));
     }
 
     if (this.document.actor) parts.push(this.document.actor.name);
@@ -96,9 +96,9 @@ export class ComponentEditor extends HandlebarsApplicationMixin(ApplicationV2) {
   _initializeApplicationOptions(options) {
     options = super._initializeApplicationOptions(options);
 
-    const componentId = options.key ?? `create-${foundry.utils.randomID()}`;
+    const modId = options.key ?? `create-${foundry.utils.randomID()}`;
 
-    options.uniqueId = `${options.document.uuid.replaceAll(".", "-")}-${componentId}`;
+    options.uniqueId = `${options.document.uuid.replaceAll(".", "-")}-${modId}`;
 
     return options;
   }
@@ -111,16 +111,20 @@ export class ComponentEditor extends HandlebarsApplicationMixin(ApplicationV2) {
   _configureRenderParts(options) {
     const parts = super._configureRenderParts(options);
 
-    const type = this.component?.type ?? this.#PENDING?.type ?? "basic";
-    parts.fields.template = `systems/pf1/templates/apps/component-editor/${type}-component.hbs`;
+    const type = this.mod?.type ?? this.#PENDING?.type ?? "basic";
+    parts.fields.template = `systems/pf1/templates/apps/modification-editor/${type}-modification.hbs`;
 
     return parts;
   }
 
   /**
-   * Pending component update data
+   * Pending Modification update data
    */
   #PENDING;
+
+  #defaultType() {
+    return Object.keys(this.document.system.getFieldForProperty("mods").element.types)[0];
+  }
 
   /**
    * @override
@@ -130,9 +134,9 @@ export class ComponentEditor extends HandlebarsApplicationMixin(ApplicationV2) {
   async _prepareContext(options) {
     const context = await super._prepareContext(options);
 
-    this.#PENDING ??= this.component?.toObject() ?? { type: "basic" };
+    this.#PENDING ??= this.mod?.toObject() ?? { type: this.#defaultType() };
 
-    const schema = this.document.system.getFieldForProperty("components").element.types[this.#PENDING.type];
+    const schema = this.document.system.getFieldForProperty("mods").element.types[this.#PENDING.type];
 
     Object.assign(context, {
       rootId: this.id,
@@ -140,7 +144,7 @@ export class ComponentEditor extends HandlebarsApplicationMixin(ApplicationV2) {
       disabled: {
         type: !!this.options.key,
       },
-      component: this.#PENDING,
+      mod: this.#PENDING,
       schema,
       fields: {
         string: new foundry.data.fields.StringField(),
@@ -208,7 +212,7 @@ export class ComponentEditor extends HandlebarsApplicationMixin(ApplicationV2) {
 
   /**
    * @protected
-   * @this {ComponentEditor}
+   * @this {ModificationEditor}
    * @param {SubmitEvent} event
    * @param {HTMLFormElement} target
    * @param {foundry.applications.ux.FormDataExtended} _formData
@@ -222,7 +226,7 @@ export class ComponentEditor extends HandlebarsApplicationMixin(ApplicationV2) {
   /**
    * @protected
    * @param {object} options
-   * @param {string} [options.key] - Component key
+   * @param {string} [options.key] - Modification key
    * @param {Array} options.types - Array of type choices
    * @param {pf1.documents.ItemPF} options.document
    * @param {object} [renderOptions]

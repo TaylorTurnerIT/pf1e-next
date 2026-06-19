@@ -41,11 +41,11 @@ export class WeaponModel extends PhysicalItemModel {
       ...pf1.models.item.factory.material(),
       ...pf1.models.item.factory.ammo(),
       ...pf1.models.item.factory.resource(),
-      components: new fields.TypedObjectField(
+      mods: new fields.TypedObjectField(
         new fields.TypedSchemaField({
-          basic: pf1.models.item.components.BasicComponent,
-          magic: pf1.models.item.components.MagicComponent,
-          weapon: pf1.models.item.components.WeaponModComponent,
+          basic: pf1.models.item.modifications.BasicModification,
+          magic: pf1.models.item.modifications.MagicQuality,
+          weapon: pf1.models.item.modifications.WeaponModification,
         })
       ),
     };

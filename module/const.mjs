@@ -147,7 +147,7 @@ export const dragTypes = /** @type {const} */ ({
   source: "pf1Source",
   script: "pf1Script",
   conditional: "pf1Conditional",
-  component: "pf1Component",
+  modification: "pf1Modification",
 });
 
 /**

@@ -1,0 +1,47 @@
+<ul class="item-modifications item-list">
+  <li class="item-list-header">
+    <div class="item-name">
+      <h3>{{localize "PF1.Modification.many"}}</h3>
+    </div>
+    <div class="item-controls">
+      <a class="add-entry" data-action="createModification" data-tooltip="PF1.Add">
+        <i class="fa-solid fa-plus fa-fw" inert></i>
+      </a>
+    </div>
+  </li>
+
+  {{#each modifications}}
+    <li class="item-modification draggable" data-modification-id="{{key}}">
+      <div class="modification-info">
+        <h4 class="item-name">{{name}}</h4>
+        <div class="modification-details">
+          <label class="modification-type">{{localize modification.typeLabel}}</label>
+          <ul class="modification-tags">
+            {{#each labels.tags}}
+            <li class="modification-tag">
+              {{#if label}}
+              <label>{{localize label}}</label>
+              {{/if}}
+              <span class="value">{{value}}</span>
+            </li>
+            {{/each}}
+          </ul>
+        </div>
+        {{#if description}}
+        <blockquote class="item-description">{{{description}}}</blockquote>
+        {{/if}}
+      </div>
+
+      <div class="item-controls entry" data-modification-id="{{key}}">
+        <a class="edit-entry" data-action="editModification" data-modification-id="{{key}}" data-tooltip="PF1.Edit.Verb">
+          <i class="fa-solid fa-edit fa-fw" inert></i>
+        </a>
+        <a class="delete-entry" data-action="deleteModification" data-modification-id="{{key}}" data-tooltip="PF1.Delete.Verb">
+          <i class="fa-solid fa-minus fa-fw" inert></i>
+        </a>
+      </div>
+    </li>
+  {{else}}
+    <p class="info placeholder">{{localize "PF1.Modification.Empty"}}</p>
+  {{/each}}
+</ul>

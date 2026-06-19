@@ -1,12 +1,12 @@
-import { ModificationComponent } from "./abstract/modification-component.mjs";
+import { PhysicalModification } from "./abstract/physical-modification.mjs";
 
 /**
- * Weapon Modification Component
+ * Weapon Modification
  *
- * @category Item Component
+ * @category Item Modification
  * @hideconstructor
  */
-export class WeaponModComponent extends ModificationComponent {
+export class WeaponModification extends PhysicalModification {
   static metadata = Object.freeze({
     ...super.metadata,
     type: "weapon",

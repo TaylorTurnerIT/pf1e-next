@@ -51,10 +51,10 @@ export class AttackModel extends ActionItemModel {
       ...pf1.models.item.factory.material(),
       ...pf1.models.item.factory.ammo(),
       ...pf1.models.item.factory.resource(),
-      components: new fields.TypedObjectField(
+      mods: new fields.TypedObjectField(
         new fields.TypedSchemaField({
-          magic: pf1.models.item.components.MagicComponent,
-          weapon: pf1.models.item.components.WeaponModComponent,
+          magic: pf1.models.item.modifications.MagicQuality,
+          weapon: pf1.models.item.modifications.WeaponModification,
         })
       ),
     };
@@ -308,7 +308,7 @@ export class AttackModel extends ActionItemModel {
         material: srcData.material,
         alignments: srcData.alignments,
         notes: srcData.notes,
-        components: srcData.components, // TODO: Remove incompatible components
+        mods: srcData.mods, // TODO: Remove incompatible mods
       },
     };
 

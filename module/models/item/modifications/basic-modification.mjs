@@ -1,12 +1,12 @@
-import { BaseComponent } from "./abstract/base-component.mjs";
+import { BaseModification } from "./abstract/base-modification.mjs";
 
 /**
- * Basic Component
+ * Basic Modification
  *
- * @category Item Component
+ * @category Item Modification
  * @hideconstructor
  */
-export class BasicComponent extends BaseComponent {
+export class BasicModification extends BaseModification {
   static metadata = Object.freeze({
     ...super.metadata,
     type: "basic",

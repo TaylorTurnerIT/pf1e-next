@@ -1,6 +1,6 @@
 .pf1.sheet :where(.window-content) {
-  .item-components {
-    .item-component {
+  .item-modifications {
+    .item-modification {
       display: flex;
       flex-flow: row nowrap;
 
@@ -8,7 +8,7 @@
 
       align-items: center;
 
-      .component-info {
+      .modification-info {
         display: flex;
         flex-flow: column nowrap;
 
@@ -23,7 +23,7 @@
         }
       }
 
-      .component-details {
+      .modification-details {
         font-size: var(--font-size-11);
 
         display: flex;
@@ -34,7 +34,7 @@
 
         padding: 2px;
 
-        .component-tags {
+        .modification-tags {
           list-style: none;
           display: flex;
           flex-flow: row nowrap;
@@ -44,7 +44,7 @@
           padding: 0;
         }
 
-        .component-tag {
+        .modification-tag {
           display: inline-flex;
           line-height: 1.25;
 

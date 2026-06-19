@@ -1,0 +1,12 @@
+<section>
+  {{formGroup schema.fields.ac value=mod.ac name="ac" label="PF1.AC.Abbr" localize=true placeholder="0" rootId=rootId}}
+  {{formGroup schema.fields.acp value=mod.acp name="acp" label="PF1.ACP.Abbr" localize=true placeholder="0" rootId=rootId}}
+  {{formGroup schema.fields.maxDex value=mod.maxDex name="maxDex" label="PF1.MaxDex.Short" localize=true placeholder="0" rootId=rootId}}
+  <div class="form-group weight">
+    <label for="{{rootId}}-weight">{{localize "PF1.Weight.Label"}}</label>
+    <div class="form-fields">
+      {{formInput schema.fields.weight value=converted.weight name="weight" placeholder="0" id=(concat rootId "-weight")}}
+      <label class="unit">{{units.weight}}</label>
+    </div>
+  </div>
+</section>

@@ -1,12 +1,14 @@
-import { BaseComponent } from "./base-component.mjs";
+import { BaseModification } from "./base-modification.mjs";
 
 /**
- * Modification Component
+ * Physical Modification
+ *
+ * Alteration to physical properties. For example armor or weapon modification.
  *
  * @internal
  * @hideconstructor
  */
-export class ModificationComponent extends BaseComponent {
+export class PhysicalModification extends BaseModification {
   /**
    * @override
    * @hidden

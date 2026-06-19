@@ -47,7 +47,7 @@ export { ExperienceDistributor } from "./experience-distributor.mjs";
 export * from "./change-editor.mjs";
 export * from "./context-note-editor.mjs";
 export * from "./item-creation-editor.mjs";
-export * from "./component-editor.mjs";
+export * from "./modification-editor.mjs";
 
 export { Troubleshooter } from "./troubleshooter.mjs";
 

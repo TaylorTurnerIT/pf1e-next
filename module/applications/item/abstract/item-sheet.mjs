@@ -78,10 +78,10 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       createContextNote: this._onCreateContextNote,
       deleteContextNote: this._onDeleteContextNote,
 
-      // Components
-      editComponent: this._onEditComponent,
-      createComponent: this._onCreateComponent,
-      deleteComponent: this._onDeleteComponent,
+      // Modifications
+      editModification: this._onEditModification,
+      createModification: this._onCreateModification,
+      deleteModification: this._onDeleteModification,
 
       // Links
       deleteLink: this._onDeleteLink,
@@ -491,31 +491,31 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
    * @param {object} options
    */
   _prepareDetails(context, options) {
-    this._prepareComponents(context);
+    this._prepareModifications(context, options);
   }
 
   /**
    * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
    * @param {object} options
    */
-  _prepareComponents(context) {
-    /** @type {Record<string, pf1.models.item.components.abstract.BaseComponent>} */
-    const components = this.item.system.components ?? {};
+  _prepareModifications(context, options) {
+    /** @type {Record<string, pf1.models.item.modifications.abstract.BaseModification>} */
+    const mods = this.item.system.mods ?? {};
 
-    context.components = Object.entries(components).map(([key, c]) => {
+    context.modifications = Object.entries(mods).map(([key, mod]) => {
       const info = {
-        ...c,
+        ...mod,
         key,
-        component: c,
-        labels: c.getLabels(),
-        identify: c.constructor.metadata.identify,
+        modification: mod,
+        labels: mod.getLabels(),
+        identify: mod.constructor.metadata.identify,
       };
 
       return info;
     });
 
     if (context.showIdentified === false) {
-      context.components = context.components.filter((c) => c.identify === false);
+      context.modifications = context.modifications.filter((c) => c.identify === false);
     }
   }
 
@@ -1684,14 +1684,14 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       return;
     }
 
-    if (elem.dataset.componentId) {
-      const { componentId } = elem.dataset;
-      const component = this.item.system.components[componentId];
+    if (elem.dataset.modificationId) {
+      const { modificationId } = elem.dataset;
+      const component = this.item.system.mods[modificationId];
       const dragData = {
-        type: pf1.const.dragTypes.component,
+        type: pf1.const.dragTypes.modification,
         data: component.toObject(),
         source: this.item.uuid,
-        componentId,
+        modificationId,
       };
       event.dataTransfer.setData("text/plain", JSON.stringify(dragData));
       return;
@@ -1831,8 +1831,8 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       }
       case pf1.const.dragTypes.change:
         return this._onDropChange(event, dropData);
-      case pf1.const.dragTypes.component:
-        return this._onDropComponent(event, dropData);
+      case pf1.const.dragTypes.modification:
+        return this._onDropModification(event, dropData);
       case "Item":
         return this._onDropItem(event, srcDoc, dropData);
       case pf1.const.dragTypes.source: {
@@ -2704,76 +2704,76 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   }
 
   /**
-   * Edit Component
+   * Edit Modification
    *
    * @protected
    * @this {ItemSheetPF}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
    */
-  static async _onEditComponent(event, target) {
-    const { componentId } = event.target.dataset;
+  static async _onEditModification(event, target) {
+    const { modificationId: modId } = event.target.dataset;
 
-    const components = this.item.system.components;
-    if (!(componentId in components)) throw new Error(`Component "${componentId}" does not exist!`);
+    const mods = this.item.system.mods;
+    if (!(modId in mods)) throw new Error(`Modification "${modId}" does not exist!`);
 
-    const result = await pf1.applications.ComponentEditor.wait({
-      types: this.#getComponentTypes(),
+    const result = await pf1.applications.ModificationEditor.wait({
+      types: this.#getModificationTypes(),
       document: this.item,
-      key: componentId,
+      key: modId,
     });
 
     if (!result) return;
 
-    const updateData = { system: { components: { [componentId]: result } } };
+    const updateData = { system: { mods: { [modId]: result } } };
     this.item.update(updateData);
   }
 
   /**
-   * Create Component
+   * Create Modification
    *
    * @protected
    * @this {ItemSheetPF}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
    */
-  static async _onCreateComponent(event, target) {
+  static async _onCreateModification(event, target) {
     if (!this.isEditable) return; // TODO: Notify lack of permission
 
-    const result = await pf1.applications.ComponentEditor.wait({
-      types: this.#getComponentTypes(),
+    const result = await pf1.applications.ModificationEditor.wait({
+      types: this.#getModificationTypes(),
       document: this.item,
       key: null,
     });
 
     if (!result) return;
 
-    const components = this.item.system.components;
-    const ids = new Set(Object.keys(components));
+    const mods = this.item.system.mods;
+    const ids = new Set(Object.keys(mods));
 
     // Get unique ID
     let id;
     do id = foundry.utils.randomID();
     while (ids.has(id));
 
-    const updateData = { system: { components: { [id]: result } } };
+    const updateData = { system: { mods: { [id]: result } } };
     this.item.update(updateData);
   }
 
   /**
-   * Delete Component
+   * Delete Modification
    *
    * @protected
    * @this {ItemSheetPF}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
    */
-  static async _onDeleteComponent(event, target) {
-    const { componentId } = event.target.dataset;
+  static async _onDeleteModification(event, target) {
+    const { modificationId: modId } = event.target.dataset;
 
-    const components = this.item.system.components;
-    const component = components[componentId];
-    if (!component) throw new Error(`Component "${componentId}" does not exist!`);
+    const mods = this.item.system.mods;
+    const mod = mods[modId];
+    if (!mod) throw new Error(`Modification "${modId}" does not exist!`);
 
     const skipDialog = pf1.utils.internal.getSkipDialog("skipDestructivePrompts", event.shiftKey);
 
@@ -2781,25 +2781,25 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       ? true
       : await foundry.applications.api.DialogV2.confirm({
           window: {
-            title: game.i18n.localize("PF1.Components.Delete.Title"),
+            title: game.i18n.localize("PF1.Modification.Delete.Title"),
             icon: "fa-solid fa-trash",
           },
-          classes: ["pf1", "delete-prompt", "delete-component"],
-          content: `<p>${game.i18n.format("PF1.Components.Delete.Confirm", { name: component.name })}</p>`,
+          classes: ["pf1", "delete-prompt", "delete-modification"],
+          content: `<p>${game.i18n.format("PF1.Modification.Delete.Confirm", { name: mod.name })}</p>`,
           modal: true, // Require dialog to be resolved
         });
 
     if (!confirmed) return;
 
-    this.item.update({ system: { components: { [componentId]: _del } } });
+    this.item.update({ system: { mods: { [modId]: _del } } });
   }
 
-  #getComponentTypes() {
-    const field = this.item.system.getFieldForProperty("components");
+  #getModificationTypes() {
+    const field = this.item.system.getFieldForProperty("mods");
 
     return Object.entries(field.element.types).map(([key, field]) => ({
       value: key,
-      label: `PF1.Components.Types.${key}.Label`,
+      label: `PF1.Modification.Types.${key}.Label`,
     }));
   }
 
@@ -2838,28 +2838,28 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   }
 
   /**
-   * Handle component drop events.
+   * Handle Modification drop events.
    *
    * @internal
    * @param {DragEvent} event - The originating drop event
    * @param {object} dropData - The data extracted from the drop event
    * @returns {Promise<void>}
    */
-  _onDropComponent(event, dropData) {
+  _onDropModification(event, dropData) {
     this.changeTab("details", "primary", { event });
-    // TODO: Scroll to components
+    // TODO: Scroll to mods
 
-    const components = this.item.system.components;
-    const ids = new Set(Object.keys(components));
+    const mods = this.item.system.mods;
+    const ids = new Set(Object.keys(mods));
 
     // Get unique ID
     let id;
     do id = foundry.utils.randomID();
     while (ids.has(id));
 
-    const component = dropData.data;
+    const mod = dropData.data;
 
-    this.item.update({ system: { components: { [id]: component } } });
+    this.item.update({ system: { mods: { [id]: mod } } });
   }
 
   /**

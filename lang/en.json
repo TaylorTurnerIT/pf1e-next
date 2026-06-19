@@ -1692,19 +1692,19 @@
         }
       }
     },
-    "Components": {
-      "one": "Component",
-      "many": "Components",
-      "Empty": "No Components",
-      "Create": "Create Component",
-      "Edit": "Edit Component",
+    "Modification": {
+      "one": "Modification",
+      "many": "Modifications",
+      "Empty": "No Modifications",
+      "Create": "Create Modification",
+      "Edit": "Edit Modification",
       "Delete": {
-        "Title": "Delete Component",
-        "Confirm": "Are you sure you want to delete the component \"{name}\"?"
+        "Title": "Delete Modification",
+        "Confirm": "Are you sure you want to delete the modification \"{name}\"?"
       },
       "Types": {
         "basic": {
-          "Label": "Basic Component"
+          "Label": "Basic Modification"
         },
         "magic": {
           "Label": "Magical Quality"
