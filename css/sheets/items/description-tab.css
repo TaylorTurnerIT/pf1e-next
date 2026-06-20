@@ -17,6 +17,8 @@
 
       display: flex;
       flex-flow: column nowrap;
+
+      overflow: hidden auto;
     }
 
     flex: 1;
