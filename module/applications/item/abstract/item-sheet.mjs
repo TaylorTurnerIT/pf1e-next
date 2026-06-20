@@ -34,7 +34,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
           label: "PF1.Use.Verb",
           action: "use",
           visible: function () {
-            return this.item.actions?.size > 0;
+            return this.isSafeEditable && this.item.actions?.size > 0;
           },
           ownership: "OWNER",
         },
@@ -43,6 +43,15 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
           label: "PF1.DisplayInChat",
           action: "card",
           ownership: "OBSERVER",
+        },
+        {
+          icon: "fa-solid fa-screwdriver-wrench",
+          label: "PF1.Migration.Verb",
+          action: "migrate",
+          visible: function () {
+            return this.isEditable;
+          },
+          ownership: "OWNER",
         },
       ],
     },
@@ -102,6 +111,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       help: this._onHelpBrowser,
       openDocument: this._onOpenDocument,
       openDocumentContext: { handler: this._onOpenDocument, buttons: [2] }, // right-click
+      migrate: this._onMigrate,
     },
   };
 
@@ -231,7 +241,9 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     return this.item.name;
   }
 
-  /* -------------------------------------------- */
+  get isFragile() {
+    return !foundry.utils.isEmpty(this.item.system._pending);
+  }
 
   /**
    * @override
@@ -268,7 +280,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       owned: !!actor,
       embedded: !!actor, // On actor
       owner: item.isOwner,
-      editable: this.isEditable,
+      editable: this.isSafeEditable,
       disabled: false,
       isGM: game.user.isGM,
       labels: item.getLabels({ rollData, isolated }),
@@ -287,12 +299,17 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       isEnhanced: system.getEnhancement?.().bonus > 0,
     };
 
-    if (!foundry.utils.isEmpty(this.item.system._pending)) {
+    if (this.isFragile) {
       context.notifications.push({
         id: "need-migration",
         css: "migration error",
         text: _loc("PF1.Migration.Warnings.NeedCommit"),
-        // TODO: Click handler for running migration on this document specifically?
+        button: {
+          label: "PF1.Migration.Verb",
+          icon: "fa-solid fa-screwdriver-wrench",
+          action: "migrate",
+          visible: this.isEditable,
+        },
       });
     }
 
@@ -984,7 +1001,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   _onRender(context, options) {
     super._onRender(context, options);
 
-    const editable = this.isEditable;
+    const editable = this.isSafeEditable;
 
     this.#resetPending();
 
@@ -1321,7 +1338,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
    * @param {HTMLElement} _target - Click target
    */
   static _onEditAlignmentChange(event, _target) {
-    if (!this.isEditable) return;
+    if (!this.isSafeEditable) return;
 
     event.preventDefault();
 
@@ -1535,7 +1552,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
    * @param {HTMLElement} target
    */
   static async _onDeleteScriptCall(event, target) {
-    if (!this.isEditable) return;
+    if (!this.isSafeEditable) return;
 
     const scriptId = target.closest("[data-script-id]").dataset.scriptId;
     /** @type {pf1.models.components.ScriptCall} */
@@ -1574,7 +1591,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
 
     if (!script) throw new Error(`Script Call "${scriptId}" not found!`);
 
-    script.edit({ editable: this.isEditable });
+    script.edit({ editable: this.isSafeEditable });
   }
 
   /**
@@ -1631,18 +1648,17 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
    * @param {HTMLElement} target
    */
   static _onEditSources(event, target) {
-    pf1.applications.ContentSourceEditor.open(this.item, { editable: this.isEditable });
+    pf1.applications.ContentSourceEditor.open(this.item, { editable: this.isSafeEditable });
   }
 
   /**
-   * Override to declare sheet uneditable if there's fragile migrations pending.
+   * Is editable and doing so is safe
    *
-   * @override
-   * @hidden
-   * @category Foundry API
+   * @internal
+   * @type {boolean}
    */
-  get isEditable() {
-    return super.isEditable && foundry.utils.isEmpty(this.item.system._pending);
+  get isSafeEditable() {
+    return this.isEditable && !this.isFragile;
   }
 
   /**
@@ -1719,7 +1735,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
    * @hidden
    */
   _canDragDrop() {
-    return this.isEditable;
+    return this.isSafeEditable;
   }
 
   /**
@@ -1763,7 +1779,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
    * @param {DragEvent} event
    */
   async _onDrop(event) {
-    if (!this.isEditable) return;
+    if (!this.isSafeEditable) return;
 
     event.preventDefault();
     event.stopPropagation();
@@ -2004,7 +2020,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   static _onTraitSelector(event, target) {
     event.preventDefault();
 
-    if (!this.isEditable) return;
+    if (!this.isSafeEditable) return;
 
     const options = {
       name: target.dataset.for,
@@ -2110,6 +2126,21 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   }
 
   /**
+   * Migrate Document
+   *
+   * @private
+   * @this {ItemSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async _onMigrate(event, target) {
+    this._toggleDisabled(true);
+
+    await pf1.migrations.items.migrate(this.item, { prune: true });
+    ui.notifications.success("PF1.Migration.Dialog.Completed", { localize: true });
+  }
+
+  /**
    * Open Text Editor
    *
    * @private
@@ -2120,7 +2151,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   static async _onOpenTextEditor(event, target) {
     event.preventDefault();
 
-    if (!this.isEditable) throw new Error("Document is not editable!");
+    if (!this.isSafeEditable) throw new Error("Document is not editable!");
 
     const { path, title } = event.target.dataset;
 
@@ -2166,7 +2197,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
    * @returns {Promise<void>}
    */
   static async _onDeleteLink(event, target) {
-    if (!this.isEditable) return;
+    if (!this.isSafeEditable) return;
 
     event.preventDefault();
 
@@ -2296,7 +2327,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
    * @param {HTMLElement} target
    */
   static async _onEditSet(event, target) {
-    if (!this.isEditable) return;
+    if (!this.isSafeEditable) return;
 
     const options = {
       path: target.dataset.for,
@@ -2328,7 +2359,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
    * @param {HTMLElement} target
    */
   static async _onEditMap(event, target) {
-    if (!this.isEditable) return;
+    if (!this.isSafeEditable) return;
 
     const options = {
       path: target.dataset.for,
@@ -2368,7 +2399,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   static async _onItemSelector(event, target) {
     event.preventDefault();
 
-    if (this.isEditable) return;
+    if (this.isSafeEditable) return;
 
     if (!this.item.isOwner) return void ui.notifications.warn("PF1.Error.NoItemPermission", { localize: true });
 
@@ -2522,7 +2553,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   static _onEditChange(event, target) {
     event.preventDefault();
 
-    if (this.isEditable) return;
+    if (this.isSafeEditable) return;
 
     const el = event.target;
     const changeId = el.closest("[data-change-id]").dataset.changeId;
@@ -2548,7 +2579,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   static _onDuplicateChange(event, target) {
     event.preventDefault();
 
-    if (this.isEditable) return;
+    if (this.isSafeEditable) return;
 
     const tooltip = target.closest(".locked-tooltip");
     game.tooltip.dismissLockedTooltip(tooltip);
@@ -2571,7 +2602,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
    * @param {HTMLElement} target
    */
   static async _onDeleteChange(event, target) {
-    if (!this.isEditable) return;
+    if (!this.isSafeEditable) return;
 
     event.preventDefault();
 
@@ -2611,7 +2642,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   static async _onCreateChange(event, target) {
     event.preventDefault();
 
-    if (!this.isEditable) throw new Error("Not editable");
+    if (!this.isSafeEditable) throw new Error("Not editable");
 
     const [change] = await pf1.models.components.Change.create([{ modifier: "untyped" }], { parent: this.item });
 
@@ -2630,7 +2661,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   static async _onCreateContextNote(event, target) {
     event.preventDefault();
 
-    if (!this.isEditable) return;
+    if (!this.isSafeEditable) return;
 
     const item = this.item;
     const notes = item.system.contextNotes;
@@ -2658,7 +2689,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
    * @returns {void}
    */
   static async _onEditContextNote(event, target) {
-    if (!this.isEditable) return;
+    if (!this.isSafeEditable) return;
 
     const { contextNoteId } = target.dataset;
 
@@ -2675,7 +2706,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
    * @returns {Promise<void>}
    */
   static async _onDeleteContextNote(event, target) {
-    if (!this.isEditable) return;
+    if (!this.isSafeEditable) return;
 
     const li = target.closest(".context-note[data-key]");
     const { key } = li.dataset;
@@ -2739,7 +2770,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
    * @param {HTMLElement} target
    */
   static async _onCreateModification(event, target) {
-    if (!this.isEditable) return; // TODO: Notify lack of permission
+    if (!this.isSafeEditable) return; // TODO: Notify lack of permission
 
     const result = await pf1.applications.ModificationEditor.wait({
       types: this.#getModificationTypes(),
@@ -2891,7 +2922,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
    * @returns {Promise<unknown>}
    */
   static async _onDeleteCardNote(event, target) {
-    if (!this.isEditable) return;
+    if (!this.isSafeEditable) return;
 
     event.preventDefault();
 

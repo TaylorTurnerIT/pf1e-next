@@ -412,7 +412,7 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
   static async _onCreateItem(event, target) {
     event.preventDefault();
 
-    if (!this.isEditable) return;
+    if (!this.isSafeEditable) return;
 
     const [categoryId, sectionId] = target.dataset.create?.split(".") ?? [];
     const createData = foundry.utils.deepClone(pf1.config.sheetSections[categoryId]?.[sectionId]?.create ?? {});
@@ -493,7 +493,7 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
     /** @type {pf1.documents.ItemPF<pf1.models.item.abstract.PhysicalItemModel>} */
     const item = await this.item.system.getItem(itemId);
 
-    item.sheet.render(true, { focus: true, editable: this.isEditable });
+    item.sheet.render(true, { focus: true });
   }
 
   /**

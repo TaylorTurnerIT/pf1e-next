@@ -22,6 +22,25 @@
         color: inherit;
         background: inherit;
 
+        display: flex;
+        flex-flow: row nowrap;
+        align-items: center;
+
+        .notification-content {
+          display: inline-block;
+          flex: 1;
+        }
+
+        .controls {
+          display: inline-block;
+          flex: 0;
+
+          a.button {
+            border: 1px solid var(--pf1-notification-border);
+            color: var(--pf1-notification-text);
+          }
+        }
+
         border-radius: 0.3rem;
         padding: 0.2em 0.5em;
 

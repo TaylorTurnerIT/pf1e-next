@@ -2728,6 +2728,7 @@
       "InProgressGM": "PF1 System Migration is being performed by the GM. Please wait for it to finish.",
       "Unsupported": "Migration from PF1 {version} is NOT supported!",
       "End": "PF1 System Migration to version {version} completed!",
+      "Verb": "Migrate",
       "Mitigation": {
         "InProgress": "Please wait. Consolidating data to avoid data corruption..."
       },
