@@ -1,5 +1,5 @@
-form.pf1.action.sheet {
-  .window-content {
+.pf1.application.action {
+  :where(.window-content) {
     .tab.conditionals {
       input {
         &::placeholder {

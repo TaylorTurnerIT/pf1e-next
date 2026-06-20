@@ -6,6 +6,12 @@
       flex: 1;
     }
 
+    h3 {
+      .header-icon {
+        font-size: var(--font-size-16);
+      }
+    }
+
     .description-content {
       flex: 1;
 

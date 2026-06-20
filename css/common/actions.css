@@ -1,4 +1,4 @@
-.application.pf1 .window-content {
+.pf1.application :where(.window-content) {
   [data-action] {
     cursor: var(--cursor-pointer);
 
@@ -16,7 +16,7 @@
   .pf1,
   :scope.pf1 {
     --pf1-border-dark: #333;
-    .window-content {
+    :where(.window-content) {
       [data-action] {
         --pf1-disabled-action: gray;
         &.disabled {

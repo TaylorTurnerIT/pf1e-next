@@ -9,7 +9,7 @@
   }
 }
 
-.pf1.application .window-content {
+.pf1.application :where(.window-content) {
   :is(h1, h3) input[type="text"],
   :is(input[type="text"], input[type="number"]).blended {
     --input-background-color: none;
@@ -22,6 +22,7 @@
 
   select {
     padding: 0;
+    line-height: 1.5;
 
     &.slim {
       flex: 0 fit-content;
@@ -72,7 +73,7 @@
     &:hover {
       &:not(:disabled) {
         --input-border-color: var(--color-warm-2);
-        --input-box-shadow: 0 0 8px var(--pf1-color-primary);
+        --input-box-shadow: 0 0 0.3rem var(--pf1-color-primary);
       }
     }
 
@@ -97,7 +98,7 @@
   /* Prevent read-only input reacting as if it was editable */
   input[type="text"]:read-only:is(:focus, :hover) {
     --input-border-color: transparent;
-    --input-box-shadow: none;
+    --input-box-shadow: 0 0 1px transparent;
     --input-focus-outline-color: none;
     cursor: inherit;
   }

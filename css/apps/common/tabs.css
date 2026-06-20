@@ -1,5 +1,5 @@
 .pf1.application {
-  .window-content {
+  :where(.window-content) {
     nav.tabs,
     nav.sheet-navigation {
       flex: 0;
@@ -66,7 +66,7 @@
 @scope (.theme-dark) to (.themed) {
   .pf1,
   :scope.pf1 {
-    .window-content {
+    :where(.window-content) {
       nav.tabs {
         background: transparent;
 

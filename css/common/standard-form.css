@@ -1,8 +1,14 @@
 /* Styling to correct Foundry's standard-form */
-.application.pf1.standard-form {
+.pf1.application.standard-form {
   gap: unset; /* Only adds spacing between app header and the content */
 
   :where(.window-content) {
     gap: 0.3rem; /* Space between main content elements: header, sidebar, etc. */
+  }
+}
+
+.pf1.application {
+  :where(.window-content).standard-form {
+    gap: 0.3rem;
   }
 }

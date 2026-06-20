@@ -1,4 +1,4 @@
-.application.pf1.migration {
+.pf1.application.migration {
   min-width: 360px;
 
   .progress-tracking {
@@ -7,7 +7,7 @@
     gap: 0.7em;
   }
 
-  .window-content {
+  :where(.window-content) {
     .categories {
       display: grid;
       grid-template-columns: 5fr 2em 1em 2em 2em 2em 2em 2em;

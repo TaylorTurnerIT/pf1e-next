@@ -1,8 +1,8 @@
-.pf1.help-browser {
+.pf1.application.help-browser {
   min-height: 420px;
   min-width: 540px;
 
-  .window-content {
+  :where(.window-content) {
     padding: 0;
 
     section.form-body {

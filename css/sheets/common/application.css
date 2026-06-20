@@ -1,7 +1,8 @@
-.pf1.sheet:is(.actor, .item, .action) {
+.pf1.application {
   .window-content {
-    /* Reduce Foundry's excessive padding */
+    /* Reduce Foundry's excessive padding and gap */
     /* Sheets are designed for lesser padding */
     padding: 0.3rem;
+    gap: 0.3rem;
   }
 }

@@ -1,4 +1,4 @@
-.pf1.sheet.actor .window-content .tab.inventory {
+.pf1.sheet.actor :where(.window-content) .tab.inventory {
   footer {
     .carry-capacity {
       display: flex;

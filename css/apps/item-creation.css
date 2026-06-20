@@ -2,7 +2,7 @@
   min-height: 300px;
   min-width: 420px;
 
-  .window-content {
+  :where(.window-content) {
     > section {
       flex: 1;
 

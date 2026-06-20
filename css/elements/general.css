@@ -16,6 +16,7 @@
   :scope.pf1 {
     hr {
       background: linear-gradient(90deg, transparent 0%, #a19588 50%, transparent 100%);
+      border: none;
     }
   }
 }

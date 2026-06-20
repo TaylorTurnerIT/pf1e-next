@@ -1,5 +1,5 @@
-.pf1.sheet.action {
-  .window-content {
+.pf1.application.action {
+  :where(.window-content) {
     .main-content {
       > header {
         h3 {
@@ -16,10 +16,6 @@
             }
           }
         }
-      }
-
-      hr {
-        margin: 0.5rem;
       }
     }
   }

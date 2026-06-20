@@ -1,4 +1,4 @@
-.pf1.sheet.actor .window-content {
+.pf1.sheet.actor :where(.window-content) {
   .tab.attributes {
     overflow: hidden;
 

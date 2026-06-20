@@ -19,13 +19,14 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
    */
   static DEFAULT_OPTIONS = {
     id: "item-sheet-pf1-{id}",
-    classes: ["pf1", "sheet", "item", "standard-form"],
+    classes: ["pf1", "item"],
     position: {
       width: 800,
       height: 640,
     },
     window: {
       icon: "fa-solid fa-cube",
+      contentClasses: ["standard-form"],
       resizable: true,
       controls: [
         {

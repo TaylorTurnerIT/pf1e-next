@@ -4,7 +4,7 @@
   --pf1-notify-label-bg: #777;
 }
 
-.pf1.application .window-content .notification-box {
+.pf1.application :where(.window-content) .notification-box {
   display: inline-flex;
   flex: 0;
 
@@ -50,7 +50,7 @@
 @scope (.theme-dark) to (.themed) {
   .pf1,
   :scope.pf1 {
-    .window-content {
+    :where(.window-content) {
       --pf1-notify-value-bg: transparent;
       --pf1-notify-bad-value-bg: rgba(255, 0, 0, 0.4);
       --pf1-notify-label-bg: rgba(255, 255, 255, 0.1);

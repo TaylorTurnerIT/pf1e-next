@@ -49,7 +49,7 @@ dialog.pf1 {
   }
 
   &.roll-prompt {
-    .window-content {
+    :where(.window-content) {
       .info {
         text-align: center;
 

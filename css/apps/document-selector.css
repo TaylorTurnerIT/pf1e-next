@@ -1,7 +1,7 @@
 .pf1.application.document-selector {
   max-height: 720px;
 
-  .window-content > section {
+  :where(.window-content) > section {
     display: flex;
     flex-direction: column;
     overflow: hidden;

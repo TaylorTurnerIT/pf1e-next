@@ -1,59 +1,69 @@
-<div class="form-group energy-resistance {{#unless system.traits.eres}}inactive{{/unless}}" data-tooltip-extended="energyResistance">
+<li class="trait energy-resistance {{#unless system.traits.eres}}inactive{{/unless}}" data-tooltip-extended="energyResistance">
   <label>{{localize "PF1.EnRes"}}</label>
-  <div class="form-fields">
+  <div class="trait-fields">
     <ul class="traits-list tag-list">
     {{#each eres}}
       <li class="tag energy-resistance-{{@key}}">{{this}}</li>
     {{/each}}
     </ul>
+  </div>
+  <div class="controls">
     <a class="resistance-selector" data-action="editResistances" data-for="system.eres" data-title="PF1.EnRes" data-options="eres"><i class="fa-solid fa-edit fa-fw" inert></i></a>
   </div>
-</div>
+</li>
 
-<div class="form-group damage-reduction {{#unless system.traits.dr}}inactive{{/unless}}" data-tooltip-extended="damageReduction">
+<li class="trait damage-reduction {{#unless system.traits.dr}}inactive{{/unless}}" data-tooltip-extended="damageReduction">
   <label>{{localize "PF1.DamRed"}}</label>
-  <div class="form-fields">
+  <div class="trait-fields">
     <ul class="traits-list tag-list">
       {{#each dr}}
         <li class="tag damage-resistance-{{@key}}">{{this}}</li>
       {{/each}}
     </ul>
+  </div>
+  <div class="controls">
     <a class="resistance-selector" data-action="editResistances" data-for="system.dr" data-title="PF1.DamRed" data-options="dr"><i class="fa-solid fa-edit fa-fw" inert></i></a>
   </div>
-</div>
+</li>
 
-<div class="form-group damage-immunity {{traits.di.cssClass}}" data-tooltip-extended="damageImmunity">
+<li class="trait damage-immunity {{traits.di.cssClass}}" data-tooltip-extended="damageImmunity">
   <label>{{localize "PF1.DamImm"}}</label>
-  <div class="form-fields">
+  <div class="trait-fields">
     <ul class="traits-list tag-list">
     {{#each traits.di.selected}}
       <li class="tag damage-immunity-{{cssId}}">{{label}}</li>
     {{/each}}
     </ul>
+  </div>
+  <div class="controls">
     <a class="trait-selector" data-action="editTraits" data-title="PF1.DamImm" data-for="system.di" data-options="damageTypes" data-resist="true"><i class="fa-solid fa-edit fa-fw" inert></i></a>
   </div>
-</div>
+</li>
 
-<div class="form-group damage-vulnerability {{traits.dv.cssClass}}" data-tooltip-extended="damageVulnerability">
+<li class="trait damage-vulnerability {{traits.dv.cssClass}}" data-tooltip-extended="damageVulnerability">
   <label>{{localize "PF1.DamVuln"}}</label>
-  <div class="form-fields">
+  <div class="trait-fields">
     <ul class="traits-list tag-list">
     {{#each traits.dv.selected}}
       <li class="tag damage-vulnerability-{{cssId}}">{{label}}</li>
     {{/each}}
     </ul>
+  </div>
+  <div class="controls">
     <a class="trait-selector" data-action="editTraits" data-title="PF1.DamVuln" data-for="system.dv" data-options="damageTypes"><i class="fa-solid fa-edit fa-fw" inert></i></a>
   </div>
-</div>
+</li>
 
-<div class="form-group condition-immunity {{traits.ci.cssClass}}" data-tooltip-extended="conditionImmunity">
+<li class="trait condition-immunity {{traits.ci.cssClass}}" data-tooltip-extended="conditionImmunity">
   <label>{{localize "PF1.ConImm"}}</label>
-  <div class="form-fields">
+  <div class="trait-fields">
     <ul class="traits-list tag-list">
     {{#each traits.ci.selected}}
       <li class="tag condition-immunity-{{cssId}}">{{label}}</li>
     {{/each}}
     </ul>
+  </div>
+  <div class="controls">
     <a class="trait-selector" data-action="editTraits" data-title="PF1.ConImm" data-for="system.ci" data-options="conditionTypes"><i class="fa-solid fa-edit fa-fw" inert></i></a>
   </div>
-</div>
+</li>

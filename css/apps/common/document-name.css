@@ -1,7 +1,7 @@
 /**
  * Stylings common to all PF1 apps, be they sheets, widgets, dialogs, or anything else.
  */
-.application.pf1 {
+.pf1.application {
   .item-name h3 {
     border: unset;
   }

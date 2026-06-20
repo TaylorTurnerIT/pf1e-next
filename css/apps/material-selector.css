@@ -1,4 +1,4 @@
-.application.pf1.material-selector {
+.pf1.application.material-selector {
   :where(.window-content) {
     .main-content {
       display: flex;

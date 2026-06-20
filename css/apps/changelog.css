@@ -1,7 +1,7 @@
 .pf1.application.changelog {
   min-width: 500px;
 
-  .window-content {
+  :where(.window-content) {
     display: grid;
     grid-template-columns: 1fr 9fr;
     grid-template-rows: minmax(0, 1fr) 1rem;

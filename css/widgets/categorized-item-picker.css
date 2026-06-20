@@ -2,7 +2,7 @@
   min-width: 520px;
   min-height: 360px;
 
-  .window-content {
+  :where(.window-content) {
     padding: 0;
 
     display: flex;

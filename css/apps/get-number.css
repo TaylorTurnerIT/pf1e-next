@@ -1,4 +1,4 @@
-.application.pf1.get-number {
+.pf1.application.get-number {
   input {
     font-size: var(--font-size-24);
   }
@@ -20,7 +20,7 @@
     gap: 0.3rem;
   }
 
-  .window-content {
+  :where(.window-content) {
     gap: 0.5rem;
   }
 }

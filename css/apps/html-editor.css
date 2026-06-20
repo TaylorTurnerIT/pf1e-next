@@ -1,12 +1,14 @@
-form.application.pf1.html-editor {
+.pf1.application.html-editor {
   min-height: 360px;
   min-width: 480px;
 
-  prose-mirror {
-    flex: 1;
-  }
+  :where(.window-content) {
+    prose-mirror {
+      flex: 1;
+    }
 
-  .editor {
-    flex: 1;
+    .editor {
+      flex: 1;
+    }
   }
 }

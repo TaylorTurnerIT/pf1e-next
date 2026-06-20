@@ -1,6 +1,6 @@
 /* Shared by actor and container sheets */
 .pf1 {
-  :where(.window-content header) {
+  :where(.window-content) header {
     .currency {
       display: flex;
       flex-flow: nowrap;

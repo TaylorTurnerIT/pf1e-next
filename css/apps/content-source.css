@@ -1,8 +1,8 @@
-.application.pf1.content-source-editor {
+.pf1.application.content-source-editor {
   min-width: 580px;
   min-height: 320px;
 
-  .window-content {
+  :where(.window-content) {
     > section {
       display: flex;
       flex-flow: column nowrap;

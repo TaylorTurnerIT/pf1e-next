@@ -4,7 +4,7 @@
 
   min-width: 480px;
 
-  .window-content {
+  :where(.window-content) {
     & > section {
       display: flex;
       flex-flow: column nowrap;

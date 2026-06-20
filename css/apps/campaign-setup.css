@@ -1,13 +1,9 @@
 #campaign-setup.pf1-v2 {
   gap: 0;
 
-  .window-content {
+  :where(.window-content) {
     --input-height: 1.5rem;
     gap: 0.5rem;
-
-    input[type="checkbox"] {
-      /*--checkbox-size: var(--font-size-14);*/
-    }
 
     .info {
       margin: 0;

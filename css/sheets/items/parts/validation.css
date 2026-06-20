@@ -1,5 +1,5 @@
-.application.pf1 {
-  .window-content {
+.pf1.application {
+  :where(.window-content) {
     select,
     textarea,
     input[type="text"] {

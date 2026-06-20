@@ -1,4 +1,4 @@
-.pf1.sheet.item {
+.pf1.application.item {
   min-width: 580px;
   min-height: 620px;
   max-height: calc(100% - 24px);
@@ -128,25 +128,6 @@
 
         &.disabled {
           color: var(--pf1-disabled-action);
-        }
-      }
-    }
-
-    .tab.description {
-      .description-content {
-        .editor {
-          flex: 1;
-          min-height: 3rem; /* To fit the edit button */
-
-          &.prosemirror {
-            min-height: 16ch; /* Too high min height (e.g. 16rem) causes the layout to break */
-          }
-        }
-      }
-
-      h3 {
-        .header-icon {
-          font-size: var(--font-size-16);
         }
       }
     }

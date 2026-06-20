@@ -1,5 +1,5 @@
-.application.pf1.action-dialog {
-  .window-content {
+.pf1.application.action-dialog {
+  :where(.window-content) {
     gap: 1rem; /* separate buttons better from content */
 
     > section {

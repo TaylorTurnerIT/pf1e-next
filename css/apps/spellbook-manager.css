@@ -1,5 +1,5 @@
 .pf1.application.spellbook-manager {
-  .window-content {
+  :where(.window-content) {
     .spellbook-list {
       list-style: none;
       margin: 0;

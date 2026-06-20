@@ -1,7 +1,7 @@
-.application.pf1.create-item {
+.pf1.application.create-item {
   min-width: 320px;
 
-  .window-content {
+  :where(.window-content) {
     gap: 1rem;
 
     --input-height: revert;

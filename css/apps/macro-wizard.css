@@ -1,5 +1,5 @@
-.pf1.macro-wizard {
-  .window-content {
+.pf1.application.macro-wizard {
+  :where(.window-content) {
     display: flex;
     flex-flow: column nowrap;
 

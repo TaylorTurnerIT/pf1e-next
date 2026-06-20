@@ -1,13 +1,9 @@
-/* ----------------------------------------- */
-/* Level Up Dialog
-/* ----------------------------------------- */
-
-.pf1.level-up {
+.pf1.application.level-up {
   &:not(.minimized, .minimizing) {
     min-width: 820px;
   }
 
-  .window-content {
+  :where(.window-content) {
     padding: 0.5rem; /* Reduce Foundry padding */
 
     display: grid;

@@ -93,6 +93,15 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
     context.isIdentified = item.system.identified !== false;
     if (context.showIdentified) context.showBothDescriptions = true;
 
+    return context;
+  }
+
+  /** @inheritDoc */
+  async _prepareDescription(context, options) {
+    await super._prepareDescription(context, options);
+
+    const { system } = this.item;
+
     // Item creation
     context.creation = { empty: true };
     if (system.creation?.description) {
@@ -113,8 +122,6 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
       context.creation.cost = pf1.utils.currency.format({ [unit]: value });
       context.creation.empty = false;
     }
-
-    return context;
   }
 
   get showIdentified() {

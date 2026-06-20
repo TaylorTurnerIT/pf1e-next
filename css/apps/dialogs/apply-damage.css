@@ -1,7 +1,7 @@
-.pf1.apply-damage {
+.pf1.application.apply-damage {
   min-width: 300px;
 
-  .window-content {
+  :where(.window-content) {
     gap: 1rem;
 
     > section {
@@ -286,7 +286,7 @@
       }
 
       /* HACK: Fixes to PF1 AppV2 styling */
-      .window-content {
+      :where(.window-content) {
         .resistances {
           h6 {
             text-shadow: none;

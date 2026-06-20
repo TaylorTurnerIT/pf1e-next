@@ -21,9 +21,10 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
       submitOnChange: true,
       closeOnSubmit: false,
     },
-    classes: ["pf1", "change-editor", "standard-form"],
+    classes: ["pf1", "change-editor"],
     window: {
       icon: "fa-solid fa-pen-clip",
+      contentClasses: ["standard-form"],
       minimizable: false,
       resizable: true,
     },

@@ -1,4 +1,4 @@
-.application.pf1.settings {
+.pf1.application.settings {
   :where(.window-content) {
     gap: 0.5rem;
 

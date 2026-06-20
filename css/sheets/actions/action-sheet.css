@@ -1,8 +1,8 @@
-form.pf1.sheet.action {
+.pf1.application.action {
   min-width: 520px;
   min-height: 520px;
 
-  .window-content {
+  :where(.window-content) {
     .primary-body {
       display: flex;
       flex-flow: column nowrap;

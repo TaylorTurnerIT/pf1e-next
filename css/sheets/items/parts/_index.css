@@ -5,9 +5,9 @@
 
 @import "changes-tab.css";
 
-@import "description.css";
 @import "details.css";
 @import "changes.css";
+@import "traits.css";
 @import "modifications.css";
 @import "links.css";
 

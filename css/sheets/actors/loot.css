@@ -4,7 +4,7 @@
     min-width: 630px;
   }
 
-  .window-content {
+  :where(.window-content) {
     display: grid;
     grid:
       "header" min-content

@@ -1,5 +1,5 @@
 .pf1.item.sheet {
-  .window-content {
+  :where(.window-content) {
     > header {
       .item-name {
         :is(h1, h3) {

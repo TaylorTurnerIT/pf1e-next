@@ -1,7 +1,7 @@
 .pf1.application.trait-selector {
   max-height: 720px;
 
-  .window-content {
+  :where(.window-content) {
     --input-height: revert;
 
     display: flex;

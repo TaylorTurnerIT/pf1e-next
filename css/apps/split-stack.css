@@ -1,5 +1,5 @@
-.application.pf1.split-stack {
-  .window-content {
+.pf1.application.split-stack {
+  :where(.window-content) {
     .dialog-content {
       display: flex;
       flex-flow: column nowrap;

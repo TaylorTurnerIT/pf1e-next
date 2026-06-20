@@ -1,13 +1,15 @@
-<div class="form-group class-skill" data-tooltip-extended="classSkill">
+<li class="trait class-skill" data-tooltip-extended="classSkill">
   <label>{{localize "PF1.ClassSkills"}}</label>
-  <div class="form-fields">
+  <div class="trait-fields">
     <ul class="traits-list tag-list">
     {{#each classSkills}}
       <li class="tag class-skill-{{@key}}">{{this}}</li>
     {{/each}}
     </ul>
+  </div>
+  <div class="controls">
     <a class="trait-selector" data-action="editTraits" data-title="PF1.ClassSkills" data-has-custom="false" data-for="system.classSkills" data-options="classSkills">
       <i class="fa-solid fa-edit fa-fw" inert></i>
     </a>
   </div>
-</div>
+</li>

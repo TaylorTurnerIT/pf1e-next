@@ -1,4 +1,4 @@
-form.pf1.sheet.item .window-content {
+.pf1.sheet.item :where(.window-content) {
   .item-properties {
     input {
       background: unset;

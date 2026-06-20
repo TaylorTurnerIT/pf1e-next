@@ -1,4 +1,4 @@
-.pf1.sheet .window-content {
+.pf1.sheet :where(.window-content) {
   .sheet-header {
     --input-height: 1em;
 
