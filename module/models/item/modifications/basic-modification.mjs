@@ -7,10 +7,14 @@ import { BaseModification } from "./abstract/base-modification.mjs";
  * @hideconstructor
  */
 export class BasicModification extends BaseModification {
+  /** @inheritDoc */
   static metadata = Object.freeze({
     ...super.metadata,
     type: "basic",
   });
+
+  /** @inheritDoc */
+  static TEMPLATE = "systems/pf1/templates/apps/modification-editor/basic-modification.hbs";
 
   /**
    * @override

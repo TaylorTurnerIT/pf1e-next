@@ -22,6 +22,7 @@ export class PhysicalModification extends BaseModification {
     };
   }
 
+  /** @inheritDoc */
   getLabels() {
     const labels = super.getLabels();
 

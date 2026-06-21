@@ -7,10 +7,14 @@ import { PhysicalModification } from "./abstract/physical-modification.mjs";
  * @hideconstructor
  */
 export class ArmorModification extends PhysicalModification {
+  /** @inheritDoc */
   static metadata = Object.freeze({
     ...super.metadata,
     type: "armor",
   });
+
+  /** @inheritDoc */
+  static TEMPLATE = "systems/pf1/templates/apps/modification-editor/armor-modification.hbs";
 
   /**
    * @override
@@ -27,6 +31,7 @@ export class ArmorModification extends PhysicalModification {
     };
   }
 
+  /** @inheritDoc */
   getLabels() {
     const labels = super.getLabels();
 

@@ -5,7 +5,15 @@
  * @hideconstructor
  */
 export class BaseModification extends foundry.abstract.DataModel {
+  /**
+   * Metadata
+   *
+   * @internal
+   */
   static metadata = Object.freeze({
+    /**
+     * Does this modification require the item to be identified
+     */
     identify: false,
   });
 
@@ -27,6 +35,11 @@ export class BaseModification extends foundry.abstract.DataModel {
     };
   }
 
+  /**
+   * Label
+   *
+   * @type {string}
+   */
   get typeLabel() {
     return `PF1.Modification.Types.${this.type}.Label`;
   }

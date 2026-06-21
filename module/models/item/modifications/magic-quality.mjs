@@ -7,11 +7,15 @@ import { BaseModification } from "./abstract/base-modification.mjs";
  * @hideconstructor
  */
 export class MagicQuality extends BaseModification {
+  /** @inheritDoc */
   static metadata = Object.freeze({
     ...super.metadata,
     type: "magic",
     identify: true,
   });
+
+  /** @inheritDoc */
+  static TEMPLATE = "systems/pf1/templates/apps/modification-editor/magic-quality.hbs";
 
   /**
    * @override

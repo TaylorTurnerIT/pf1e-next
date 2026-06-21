@@ -7,10 +7,14 @@ import { PhysicalModification } from "./abstract/physical-modification.mjs";
  * @hideconstructor
  */
 export class WeaponModification extends PhysicalModification {
+  /** @inheritDoc */
   static metadata = Object.freeze({
     ...super.metadata,
     type: "weapon",
   });
+
+  /** @inheritDoc */
+  static TEMPLATE = "systems/pf1/templates/apps/modification-editor/weapon-modification.hbs";
 
   /**
    * @override

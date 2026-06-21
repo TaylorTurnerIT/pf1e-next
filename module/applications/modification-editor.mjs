@@ -1,3 +1,5 @@
+import * as mods from "@models/item/modifications/_module.mjs";
+
 const { HandlebarsApplicationMixin, ApplicationV2 } = foundry.applications.api;
 
 /**
@@ -57,11 +59,7 @@ export class ModificationEditor extends HandlebarsApplicationMixin(ApplicationV2
     },
     fields: {
       template: null,
-      templates: [
-        "systems/pf1/templates/apps/modification-editor/magic-quality.hbs",
-        "systems/pf1/templates/apps/modification-editor/weapon-modification.hbs",
-        "systems/pf1/templates/apps/modification-editor/armor-modification.hbs",
-      ],
+      templates: [mods.MagicQuality.TEMPLATE, mods.WeaponModification.TEMPLATE, mods.ArmorModification.TEMPLATE],
     },
     footer: {
       template: "templates/generic/form-footer.hbs",
@@ -112,7 +110,8 @@ export class ModificationEditor extends HandlebarsApplicationMixin(ApplicationV2
     const parts = super._configureRenderParts(options);
 
     const type = this.mod?.type ?? this.#PENDING?.type ?? "basic";
-    parts.fields.template = `systems/pf1/templates/apps/modification-editor/${type}-modification.hbs`;
+    const model = this.document.system.getFieldForProperty("mods").element.types[type].model;
+    parts.fields.template = model.TEMPLATE;
 
     return parts;
   }
