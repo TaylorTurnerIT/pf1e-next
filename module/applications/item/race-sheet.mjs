@@ -33,9 +33,10 @@ export class RaceSheetPF extends ItemSheetPF {
       templates: [...super.PARTS.sidebar.templates, "systems/pf1/templates/items/parts/item-sidebar-creatureTypes.hbs"],
     },
     description: {
+      ...super.PARTS.description,
       template: "systems/pf1/templates/items/tabs/immaterial-description.hbs",
       templates: ["systems/pf1/templates/items/parts/item-instructions.hbs"],
-      scrollable: [""],
+      scrollable: ["prose-mirror"],
     },
     details: {
       template: "systems/pf1/templates/items/tabs/race-details.hbs",

@@ -35,13 +35,14 @@ export class FeatureSheetPF extends ActionItemSheetPF {
       templates: [...super.PARTS.sidebar.templates],
     },
     description: {
+      ...super.PARTS.description,
       template: "systems/pf1/templates/items/tabs/immaterial-description.hbs",
       templates: [
         "systems/pf1/templates/items/parts/item-instructions.hbs",
         "systems/pf1/templates/items/description/effect-header.hbs",
         "systems/pf1/templates/items/description/template-header.hbs",
       ],
-      scrollable: [""],
+      scrollable: ["prose-mirror"],
     },
     details: {
       template: "systems/pf1/templates/items/tabs/feat-details.hbs",

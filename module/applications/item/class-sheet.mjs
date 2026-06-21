@@ -38,12 +38,13 @@ export class ClassSheetPF extends ItemSheetPF {
       templates: [...super.PARTS.sidebar.templates],
     },
     description: {
+      ...super.PARTS.description,
       template: "systems/pf1/templates/items/tabs/immaterial-description.hbs",
       templates: [
         "systems/pf1/templates/items/parts/item-instructions.hbs",
         "systems/pf1/templates/items/description/class-footer.hbs",
       ],
-      scrollable: [""],
+      scrollable: ["prose-mirror"],
     },
     details: {
       template: "systems/pf1/templates/items/tabs/class-details.hbs",

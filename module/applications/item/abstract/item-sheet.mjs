@@ -155,7 +155,9 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
         "systems/pf1/templates/items/parts/item-sidebar-tags.hbs",
       ],
     },
-    description: {},
+    description: {
+      scrollable: [".description-sections"],
+    },
     changes: {
       template: "systems/pf1/templates/items/parts/item-changes.hbs",
       templates: [

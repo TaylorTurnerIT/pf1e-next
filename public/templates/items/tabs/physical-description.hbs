@@ -1,7 +1,7 @@
 <section class="tab description{{#if @root.isIdentified}} identified{{/if}} {{@root.tabs.primary.description.cssClass}}" data-group="{{@root.tabs.primary.description.group}}" data-tab="{{@root.tabs.primary.description.id}}">
   {{{@root.descriptionHTML.header}}}
 
-  <div class="description-content">
+  <div class="description-sections">
     {{#if @root.isPhysical}}
       <div class="unidentified-description {{#unless @root.system.description.unidentified}}empty{{/unless}}">
         {{#if @root.showBothDescriptions}}

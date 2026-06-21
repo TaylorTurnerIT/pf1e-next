@@ -25,12 +25,12 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
       ],
     },
     description: {
+      ...super.PARTS.description,
       template: "systems/pf1/templates/items/tabs/physical-description.hbs",
       templates: [
         "systems/pf1/templates/items/parts/item-creation.hbs",
         "systems/pf1/templates/items/parts/item-instructions.hbs",
       ],
-      scrollable: [""],
     },
   };
 
