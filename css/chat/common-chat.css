@@ -53,6 +53,10 @@
       margin: 0;
     }
 
+    .description-content > document-embed > .content-embed {
+      margin: 0;
+    }
+
     hr {
       background: linear-gradient(90deg, transparent 0%, #a19588 50%, transparent 100%);
       margin: 0.5rem 0;
