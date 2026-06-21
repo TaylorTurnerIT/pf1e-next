@@ -24,7 +24,7 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    */
   static metadata = Object.freeze({
     name: "Change",
-    label: "Change", // TODO: i18n
+    label: "PF1.Changes.one",
   });
 
   /**
