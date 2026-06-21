@@ -257,8 +257,6 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * @param {object} state
    */
   async _syncPartState(partId, newElement, priorElement, state) {
-    await super._syncPartState(partId, newElement, priorElement, state);
-
     // Re-open item summaries
     for (const expandedId of this._expandedItems) {
       const [iPartId, tabGroup, tabId, listId, itemId] = expandedId.split(".");
@@ -273,10 +271,12 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
         elem = parent?.querySelector(`.item[data-item-id="${itemId}"]`);
       }
 
-      if (elem) this._toggleItemSummary(null, elem, { animation: false, id: expandedId, collapse: false });
+      if (elem) await this._toggleItemSummary(null, elem, { animation: false, id: expandedId, collapse: false });
       // Delete IDs belonging to items no longer found in the actor
       else this._expandedItems.delete(expandedId);
     }
+
+    super._syncPartState(partId, newElement, priorElement, state);
   }
 
   /**

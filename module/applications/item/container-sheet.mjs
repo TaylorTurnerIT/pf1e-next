@@ -301,22 +301,22 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
    * @override
    * @hidden
    */
-  _syncPartState(partId, newElement, priorElement, state) {
-    super._syncPartState(partId, newElement, priorElement, state);
-
-    if (partId !== "contents") return;
-
-    // Re-open item summaries
-    for (const itemId of this._expandedItems) {
-      // Only display summaries of items that are still present
-      if (this.item.system.items.has(itemId)) {
-        const elem = newElement.querySelector(`.item-list > .item[data-item-id="${itemId}"]`);
-        if (elem) this._toggleItemSummary(null, elem, { animation: false });
-      } else {
-        // Delete itemIds belonging to items no longer found in the actor
-        this._expandedItems.findSplice((o) => o === itemId);
+  async _syncPartState(partId, newElement, priorElement, state) {
+    if (partId === "contents") {
+      // Re-open item summaries
+      for (const itemId of this._expandedItems) {
+        // Only display summaries of items that are still present
+        if (this.item.system.items.has(itemId)) {
+          const elem = newElement.querySelector(`.item-list > .item[data-item-id="${itemId}"]`);
+          if (elem) await this._toggleItemSummary(null, elem, { animation: false, collapse: false });
+        } else {
+          // Delete itemIds belonging to items no longer found in the actor
+          this._expandedItems.findSplice((o) => o === itemId);
+        }
       }
     }
+
+    super._syncPartState(partId, newElement, priorElement, state);
   }
 
   /**
@@ -542,25 +542,19 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
    * @param {object} [options] - Additional options
    * @param {boolean} [options.animation=true]
    * @param {object} [options.rollData]
+   * @param {boolean} [options.collapse]
+   * @param options.id
    */
-  async _toggleItemSummary(event, elem, { animation = true, rollData } = {}) {
+  async _toggleItemSummary(event, elem, { animation = true, rollData, collapse } = {}) {
     // Check whether pseudo-item belongs to another collection
     const itemId = elem.dataset.itemId;
-    const item = await this.item.system.getItem(itemId);
 
-    const listEl = elem.closest(".item-list[data-list]");
-    const list = listEl?.dataset.list;
-    const tab = listEl?.closest(".tab[data-tab]").dataset.tab;
-    const expandedId = `${tab}.${list}.${itemId}`;
-
-    rollData ??= item.defaultAction?.getRollData() ?? item.getRollData();
-
-    const collapse = this._expandedItems.has(expandedId);
+    collapse ??= this._expandedItems.has(itemId);
     elem.classList.toggle("expanded", !collapse);
 
     // Close summary
     if (collapse) {
-      this._expandedItems.delete(expandedId);
+      this._expandedItems.delete(itemId);
 
       const summary = elem.querySelector(".item-summary");
       summary.inert = true;
@@ -569,7 +563,12 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
     }
     // Open summary
     else {
-      const templateData = await item.getChatData({ chatcard: false, extended: true, rollData });
+      this._expandedItems.add(itemId);
+
+      const item = await this.item.system.getItem(itemId);
+      rollData ??= item.defaultAction?.getRollData() ?? item.getRollData();
+
+      const templateData = await item.system.getChatData?.({ chatcard: false, extended: true, rollData });
 
       // Clear empty prop lists
       templateData.properties = templateData.properties.filter((p) => p.value);
@@ -583,12 +582,11 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
         rollData,
         secrets: this.item.isOwner,
         evaluate: false,
+        relativeTo: this.actor,
       });
 
       const summary = div.firstElementChild;
-      pf1.utils.dom.slideDown(summary, { animate: animation, parent: elem });
-
-      this._expandedItems.add(expandedId);
+      await pf1.utils.dom.slideDown(summary, { animate: animation, parent: elem }).finished;
     }
   }
 
