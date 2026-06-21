@@ -1741,6 +1741,9 @@ export class ItemPF extends foundry.documents.Item {
       header = config.header ?? false,
     } = config;
 
+    // Ensure class ID map is generated (needed by spells and consumables with embedded spell description)
+    if (!pf1.utils.packs.classIdMap) await pf1.utils.packs.generateClassIdMap();
+
     foundry.utils.mergeObject(options, { secrets, documents, links, rolls, embeds });
 
     const template = document.createElement("template");
