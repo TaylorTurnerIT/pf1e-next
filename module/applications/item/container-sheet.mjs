@@ -86,7 +86,7 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
         "systems/pf1/templates/items/parts/item-summary.hbs",
         "systems/pf1/templates/actors/parts/actor-item-summary.hbs",
       ],
-      scrollable: [""],
+      scrollable: [".item-groups-list"],
     },
   };
 
