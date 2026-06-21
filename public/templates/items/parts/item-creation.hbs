@@ -2,7 +2,9 @@
 <section class="item-creation {{#if creation.empty}}placeholder{{/if}}">
   <h3 class="form-header">
     <span>{{localize "PF1.ItemCreation.Title"}}</span>
-    <div class="icons"></div>
+    <div class="icons">
+      {{#if (not @root.isIdentified)}}<i class="header-icon unidentified fa-solid fa-eye-slash" data-tooltip="PF1.Hidden"></i>{{/if}}
+    </div>
 
     <div class="controls">
       {{#if @root.editable}}
