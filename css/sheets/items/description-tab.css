@@ -15,9 +15,6 @@
     .description-content {
       flex: 1;
 
-      display: flex;
-      flex-flow: column nowrap;
-
       overflow: hidden auto;
     }
 
