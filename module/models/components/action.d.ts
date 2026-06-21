@@ -8,6 +8,10 @@ export {};
  */
 export type UseOptions = Partial<{
   /**
+   * Is this a full attack?
+   */
+  fullAttack: boolean;
+  /**
    * Set primary attack state
    */
   primaryAttack: boolean;

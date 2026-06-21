@@ -1,0 +1,5 @@
+{
+  "issue": "",
+  "type": "API",
+  "message": "⚠️ `Action#use()` use options is now flattened to main options, for example `Action.use({options:{powerAttack:true}})` is now `Action.use({powerAttack:true})`."
+}

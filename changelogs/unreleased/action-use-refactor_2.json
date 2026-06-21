@@ -1,0 +1,5 @@
+{
+  "issue": "4998",
+  "type": "API",
+  "message": "`Action#use()` now has `fullAttack` option so single attacks can be done."
+}

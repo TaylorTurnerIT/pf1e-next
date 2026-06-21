@@ -8,10 +8,10 @@
 export class ActionData {
   /** @type {Event} */
   #EVENT = null;
-  /** @type {pf1.models.components.Action} */
-  #ACTION = null;
-  /** @type {TokenDocumentPF} */
-  #TOKEN = null;
+  /** @type {WeakRef<pf1.models.components.Action>} */
+  #ACTION;
+  /** @type {WeakRef<TokenDocumentPF> | null} */
+  #TOKEN;
 
   /**
    * Triggering event if any.
@@ -28,7 +28,7 @@ export class ActionData {
    * @type {pf1.models.components.Action}
    */
   get action() {
-    return this.#ACTION;
+    return this.#ACTION.deref();
   }
 
   /**
@@ -46,7 +46,7 @@ export class ActionData {
    * @type {TokenDocumentPF | null}
    */
   get token() {
-    return this.#TOKEN;
+    return this.#TOKEN?.deref() ?? null;
   }
 
   /**
@@ -224,11 +224,13 @@ export class ActionData {
   formData = {};
 
   constructor(action, useOptions, context) {
-    const { token, event, rollMode } = context;
+    const { token, event, rollMode, chatMessage } = context;
 
-    this.#ACTION = action;
+    useOptions.actionId = action.id;
+
+    this.#ACTION = new WeakRef(action);
     this.#EVENT = event ?? null;
-    this.#TOKEN = token ?? null;
+    this.#TOKEN = token ? new WeakRef(token) : null;
 
     this.useOptions = useOptions;
 
@@ -236,10 +238,46 @@ export class ActionData {
     this.useTargets = action.hasTargets;
 
     this.rollMode = rollMode;
+    this.chatMessage = chatMessage;
+
+    this.dice = useOptions.dice || pf1.dice.D20RollPF.standardRoll;
+
+    this.cost = useOptions.cost ?? null;
+    this.fullAttack = useOptions.fullAttack ?? true;
 
     // Adjust measure template usage if skipping
     if (this.useMeasureTemplate) {
       if (useOptions.skipDialog) this.useMeasureTemplate = game.settings.get("pf1", "placeMeasureTemplateOnQuickRolls");
+    }
+
+    // Adjust held option
+    if (useOptions.held) {
+      // Convert human friendly options to internal types
+      if (useOptions.held === "twohanded") useOptions.held = "2h";
+      else if (useOptions.held === "offhand") useOptions.held = "oh";
+    }
+  }
+
+  /**
+   * Prepare data
+   *
+   * @internal
+   */
+  async _prepare() {
+    if (this.cost !== null && !Number.isSafeInteger(this.cost))
+      throw new TypeError(`Invalid value for cost override: ${this.cost}`);
+
+    if (this.useOptions.held && pf1.config.weaponHoldTypes[this.useOptions.held] === undefined) {
+      throw new Error(`Unrecognized held option: "${this.useOptions.held}"`);
+    }
+
+    if (this.useOptions.ammo) {
+      if (this.item.usesAmmo) {
+        // FIXME: This should not change the default for all uses, only this
+        await this.item.update({ "system.ammo.default": this.useOptions.ammo });
+      } else {
+        console.error("Attempted to set ammo for action that does not use ammo");
+      }
     }
   }
 }

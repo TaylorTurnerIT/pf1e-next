@@ -2542,24 +2542,33 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    * @param {boolean} [options.chatMessage=true] - Whether to send a chat message for this action
    * @param {string} [options.dice=pf1.dice.D20RollPF.standardRoll] - The base dice to roll for this action
    * @param {string} [options.rollMode] - The roll mode to use for the chat message
-   * @param {pf1.documents.TokenDocumentPF} [options.token] Token this action is for, if any.
-   * @param {UseOptions} [options.options={}] Additional use options.
+   * @param {pf1.documents.TokenDocumentPF} [options.token] - Token this action is for, if any.
+   * @param {UseOptions} [options] - Additional use options.
    * @throws {Error} - On some invalid inputs.
    * @throws {TypeError} - On values being wrong type
    * @returns {Promise<ActionUse | pf1.components.ActionData | void>} - Action use, shared data, or nothing.
    */
   async use({
-    cost = null,
     ev = null,
     event = null,
     skipDialog = game.settings.get("pf1", "skipActionDialogs"),
     chatMessage = true,
-    dice = pf1.dice.D20RollPF.standardRoll,
     rollMode = game.settings.get("core", "rollMode"),
     token = this.actor?.token,
-    options = {},
+    ...useOptions
   } = {}) {
-    options.actionId = this.id;
+    if (typeof useOptions.options === "object") {
+      foundry.utils.logCompatibilityWarning(
+        "`options` parameter of Action#use() is deprecated in favor of including them directly.",
+        {
+          since: "PF1 vNEXT",
+          until: "PF1 vNEXT+1",
+        }
+      );
+      const deprecated = useOptions.options;
+      delete useOptions.options;
+      foundry.utils.mergeObject(useOptions, deprecated);
+    }
 
     if (ev) {
       foundry.utils.logCompatibilityWarning("`ev` parameter of Action#use() is deprecated in favor of `event`", {
@@ -2574,29 +2583,9 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     const scene = game.scenes.viewed;
     if (scene) token ??= this.actor?.getDependentTokens({ scenes: [scene] })[0];
 
-    if (cost !== null && !Number.isSafeInteger(cost)) throw new TypeError(`Invalid value for cost override: ${cost}`);
-
-    if (options.held) {
-      // Convert human friendly options to internal types
-      if (options.held === "twohanded") options.held = "2h";
-      else if (options.held === "offhand") options.held = "oh";
-
-      if (pf1.config.weaponHoldTypes[options.held] === undefined) {
-        throw new Error(`Unrecognized held option: "${options.held}"`);
-      }
-    }
-
     // Prepare variables
-    const shared = new pf1.components.ActionData(this, options, { event, token, rollMode });
-
-    if (shared.useOptions.ammo) {
-      if (this.usesAmmo) {
-        // FIXME: This should not change the default for all uses, only this
-        await this.update({ "system.ammo.default": shared.useOptions.ammo });
-      } else {
-        console.error("Attempted to set ammo for action that does not use ammo");
-      }
-    }
+    const shared = new pf1.components.ActionData(this, useOptions, { event, token, rollMode, chatMessage });
+    await shared._prepare();
 
     return new pf1.components.ActionUse(shared).process({ skipDialog });
   }

@@ -89,6 +89,7 @@ export class ActionUse {
     // Initialize flags from use options and change flags
     const config = {
       // Base action
+      fullAttack: useOptions.fullAttack ?? true,
       primaryAttack: useOptions.primaryAttack,
       damageAbilityMultiplier: useOptions.abilityMult ?? this.action._source.ability?.damageMult,
       skipAttacks: useOptions.skipAttacks ?? 0,
@@ -1939,7 +1940,6 @@ export class ActionUse {
     Hooks.callAll("pf1CreateActionUse", this);
 
     // Generate default attacks
-    shared.fullAttack = true;
     await this.generateAttacks(true);
 
     // Show attack dialog, if appropriate
