@@ -3104,10 +3104,10 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
       rollData ??= item.defaultAction?.getRollData() ?? item.getRollData();
 
-      const templateData = await item.system.getChatData?.({ chatcard: false, extended: true, rollData });
+      const templateData = (await item.system.getChatData?.({ chatcard: false, extended: true, rollData })) ?? {};
 
       // Clear empty prop lists
-      templateData.properties = templateData.properties.filter((p) => p.value);
+      templateData.properties = templateData.properties?.filter((p) => p.value);
 
       const content = await foundry.applications.handlebars.renderTemplate(
         "systems/pf1/templates/actors/parts/actor-item-summary.hbs",

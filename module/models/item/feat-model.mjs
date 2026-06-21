@@ -19,6 +19,7 @@ export class FeatModel extends ActionItemModel {
     label: "CONFIG.Item.typeLabels.feat",
     classAssociation: true,
     supplementLevel: true,
+    passive: false,
   });
 
   /**

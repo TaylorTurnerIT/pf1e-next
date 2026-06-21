@@ -17,6 +17,7 @@ export class LootModel extends PhysicalItemModel {
     ...super.metadata,
     type: "loot",
     label: "CONFIG.Item.typeLabels.loot",
+    passive: true,
   });
 
   /**

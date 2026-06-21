@@ -17,6 +17,7 @@ export class EquipmentModel extends PhysicalItemModel {
     ...super.metadata,
     type: "equipment",
     label: "CONFIG.Item.typeLabels.equipment",
+    passive: true,
   });
 
   /**

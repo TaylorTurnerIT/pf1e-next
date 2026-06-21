@@ -15,6 +15,7 @@ export class RaceModel extends BaseItemModel {
     ...super.metadata,
     type: "race",
     label: "CONFIG.Item.typeLabels.race",
+    passive: true,
   });
 
   /**

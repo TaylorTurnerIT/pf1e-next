@@ -18,6 +18,7 @@ export class BuffModel extends ActionItemModel {
     ...super.metadata,
     type: "buff",
     label: "CONFIG.Item.typeLabels.buff",
+    passive: true,
   });
 
   /**

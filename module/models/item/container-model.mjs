@@ -21,6 +21,7 @@ export class ContainerModel extends PhysicalItemModel {
     type: "container",
     label: "CONFIG.Item.typeLabels.container",
     container: true, // Physically contains other items
+    passive: true,
   });
 
   /**

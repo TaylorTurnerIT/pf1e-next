@@ -15,6 +15,7 @@ export class AmmoModel extends PhysicalItemModel {
     ...super.metadata,
     type: "ammo",
     label: "CONFIG.Item.typeLabels.ammo",
+    passive: true,
   });
 
   /**

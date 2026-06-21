@@ -20,6 +20,7 @@ export class ClassModel extends BaseItemModel {
     type: "class",
     label: "CONFIG.Item.typeLabels.class",
     supplementLevel: true,
+    passive: true,
   });
 
   /**

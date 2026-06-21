@@ -26,9 +26,16 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
   static metadata = Object.freeze({
     type: null,
     label: null,
+    /**
+     * Physical
+     */
     isPhysical: false,
     classAssociation: false,
     supplementLevel: false,
+    /**
+     * Naturally passive?
+     */
+    passive: false,
   });
 
   /**
@@ -1554,7 +1561,13 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     }
 
     if (this.showIdentified !== false) {
-      if (labels.activation) generalProps.push({ text: labels.activation });
+      if (labels.activation) {
+        if (foundry.utils.isEmpty(this.actions) && this.constructor.metadata?.passive === true) {
+          // Omit
+        } else {
+          generalProps.push({ text: labels.activation, id: "activation" });
+        }
+      }
 
       // Range
       if (action?.hasRange && !pf1.const.indefiniteRanges.has(actionData.range?.units)) {
