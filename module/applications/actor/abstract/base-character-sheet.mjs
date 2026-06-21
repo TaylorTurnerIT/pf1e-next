@@ -465,7 +465,6 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
     for (const bookId of spellbookIds) {
       const key = `spellbook-info_${bookId}`;
       if (this._hiddenElems[key] == null) {
-        console.log("DEV!", key, "hidden");
         this._hiddenElems[key] = true;
       }
     }

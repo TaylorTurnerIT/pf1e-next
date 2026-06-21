@@ -251,22 +251,29 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   /**
    * @override
    * @hidden
+   * @param {string} partId
+   * @param {HTMLElement} newElement
+   * @param {HTMLElement} priorElement
+   * @param {object} state
    */
   async _syncPartState(partId, newElement, priorElement, state) {
     await super._syncPartState(partId, newElement, priorElement, state);
 
     // Re-open item summaries
     for (const expandedId of this._expandedItems) {
-      const [tab, listId, itemId] = expandedId.split(".");
+      const [iPartId, tabGroup, tabId, listId, itemId] = expandedId.split(".");
+      if (partId !== iPartId) continue;
+
       // Only display summaries of items that are still present
       let elem;
       if (this.actor.items.has(itemId)) {
-        let parent = newElement.querySelector(`.tab[data-tab='${tab}']`);
+        const tabSelector = `.tab[data-tab='${tabId}']`;
+        let parent = newElement.matches(tabSelector) ? newElement : newElement.querySelector(tabSelector);
         if (listId) parent = parent.querySelector(`.item-list[data-list='${listId}']`);
         elem = parent?.querySelector(`.item[data-item-id="${itemId}"]`);
       }
 
-      if (elem) this._toggleItemSummary(null, elem, { animation: false });
+      if (elem) this._toggleItemSummary(null, elem, { animation: false, id: expandedId, collapse: false });
       // Delete IDs belonging to items no longer found in the actor
       else this._expandedItems.delete(expandedId);
     }
@@ -3062,21 +3069,25 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * @param root0.animation
    * @param root0.rollData
    * @param {boolean} [animation=true] - Whether to animate expansion and collapse or not.
+   * @param root0.id
+   * @param root0.collapse
    */
-  async _toggleItemSummary(event, elem, { animation = true, rollData } = {}) {
+  async _toggleItemSummary(event, elem, { animation = true, rollData, id, collapse } = {}) {
     // Check whether pseudo-item belongs to another collection
     const itemId = elem.dataset.itemId;
     const item = this.actor.items.get(itemId);
 
-    const listEl = elem.closest(".item-list[data-list]");
-    const list = listEl?.dataset.list;
-    const tabEl = listEl?.closest(".tab[data-tab]");
-    const { tab, group } = tabEl.dataset;
-    const expandedId = `${group}.${tab}.${list}.${itemId}`;
+    let expandedId = id;
+    if (!expandedId) {
+      const partId = elem.closest("[data-application-part").dataset.applicationPart;
+      const listEl = elem.closest(".item-list[data-list]");
+      const list = listEl?.dataset.list;
+      const tabEl = listEl?.closest(".tab[data-tab]");
+      const { tab, group } = tabEl.dataset;
+      expandedId = `${partId}.${group}.${tab}.${list}.${itemId}`;
+    }
 
-    rollData ??= item.defaultAction?.getRollData() ?? item.getRollData();
-
-    const collapse = this._expandedItems.has(expandedId);
+    collapse ??= this._expandedItems.has(expandedId);
     elem.classList.toggle("expanded", !collapse);
 
     // Close summary
@@ -3090,6 +3101,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     // Open summary
     else {
       this._expandedItems.add(expandedId);
+
+      rollData ??= item.defaultAction?.getRollData() ?? item.getRollData();
 
       const templateData = await item.system.getChatData?.({ chatcard: false, extended: true, rollData });
 
