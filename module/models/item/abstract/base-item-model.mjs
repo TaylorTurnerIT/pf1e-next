@@ -900,6 +900,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
    * @param {boolean} [options.identified] - Enforce identified description retrieval
    * @param {string} [options.actionId] - Action ID
    * @param {boolean} [options.isolated] - Passed to {@link _getDescriptionData}
+   * @param {boolean} [options.placeholder] - Include placeholder for no description
    * @returns {Promise<string>} - Full description.
    */
   async getDescription({
@@ -911,6 +912,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     body = true,
     isolated = false,
     identified = false,
+    placeholder = true,
   } = {}) {
     let bodyContent = "";
 

@@ -1201,18 +1201,9 @@ export class ItemPF extends foundry.documents.Item {
   /**
    * Get full description.
    *
-   * @abstract
    * @category Advanced
-   * @param {object} options - Item type dependant options for rendering the description.
-   * @param {boolean} [options.chatcard=false] - Instruct template to render chat card in mind.
-   * @param {object} [options.data={}] - Template data for rendering
-   * @param {object} [options.rollData] - Roll data for transforming description
-   * @param {boolean} [options.header] - Include header if such exists.
-   * @param {boolean} [options.body] - Include main description body if such exists.
-   * @param {boolean} [options.identified] - Enforce identified description retrieval
-   * @param {string} [options.actionId] - Action ID
-   * @param {boolean} [options.isolated] - Passed to {@link getDescriptionData}
-   * @returns {Promise<string>} - Full description.
+   * @param options - @see {@link pf1.models.item.abstract.BaseItemModel.getDescription}
+   * @returns {ReturnType<pf1.models.item.abstract.BaseItemModel["getDescription"]>}
    */
   async getDescription(options = {}) {
     return this.system.getDescription?.(options) ?? "";
@@ -1747,14 +1738,14 @@ export class ItemPF extends foundry.documents.Item {
     foundry.utils.mergeObject(options, { secrets, documents, links, rolls, embeds });
 
     const template = document.createElement("template");
-    const content = await this.getDescription({ header, identified: this.system.showIdentified });
+    const content = await this.getDescription({ header, identified: false });
     template.innerHTML = await foundry.applications.ux.TextEditor.implementation.enrichHTML(content, options);
 
     // Append identified description if it can be shown
     if (this.system.isPhysical && this.system.showIdentified) {
       const blockQuote = document.createElement("blockquote");
       blockQuote.className = "identified-properties";
-      const identifiedDescription = await this.getDescription({ header: false, identified: true });
+      const identifiedDescription = await this.getDescription({ header: false, identified: true, placeholder: false });
 
       // Do not append blockquote if there's nothing to show
       if (identifiedDescription.length) {

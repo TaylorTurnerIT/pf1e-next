@@ -113,6 +113,7 @@ export class LootModel extends PhysicalItemModel {
     body = true,
     isolated = false,
     identified = false,
+    placeholder = true,
   } = {}) {
     const headerContent =
       header && identified
@@ -126,7 +127,7 @@ export class LootModel extends PhysicalItemModel {
     let bodyContent = "";
     if (body) {
       bodyContent = identified ? this.description.value : this.description.unidentified;
-      if (!bodyContent?.length) {
+      if (!bodyContent?.length && placeholder) {
         const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoDescription") + "</p>";
         bodyContent = noDesc;
       }

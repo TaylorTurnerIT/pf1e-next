@@ -1273,12 +1273,12 @@ export class PhysicalItemModel extends ActionItemModel {
   }
 
   /** @inheritDoc */
-  async getDescription({ body = true, identified = false } = {}) {
+  async getDescription({ body = true, identified = false, placeholder = true } = {}) {
     let bodyContent = "";
 
     if (body) {
       bodyContent = identified ? this.description.value : this.description.unidentified;
-      if (!bodyContent?.length) {
+      if (!bodyContent?.length && placeholder) {
         const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoDescription") + "</p>";
         bodyContent = noDesc;
       }

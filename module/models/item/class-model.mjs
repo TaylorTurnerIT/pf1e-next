@@ -473,11 +473,12 @@ export class ClassModel extends BaseItemModel {
     body = true,
     footer = true,
     isolated = false,
+    placeholder = true,
   } = {}) {
     let bodyContent = "";
     if (body) {
       bodyContent = this.description.value;
-      if (!bodyContent?.length) {
+      if (!bodyContent?.length && placeholder) {
         const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoDescription") + "</p>";
         bodyContent = noDesc;
       }
