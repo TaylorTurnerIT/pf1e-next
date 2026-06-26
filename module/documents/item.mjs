@@ -1729,7 +1729,7 @@ export class ItemPF extends foundry.documents.Item {
       links = options.links,
       rolls = options.rolls,
       embeds = options.embeds,
-      header = config.header ?? false,
+      header = false,
     } = config;
 
     // Ensure class ID map is generated (needed by spells and consumables with embedded spell description)
@@ -1738,8 +1738,26 @@ export class ItemPF extends foundry.documents.Item {
     foundry.utils.mergeObject(options, { secrets, documents, links, rolls, embeds });
 
     const template = document.createElement("template");
-    const content = await this.getDescription({ header, identified: false });
-    template.innerHTML = await foundry.applications.ux.TextEditor.implementation.enrichHTML(content, options);
+
+    if (header) {
+      const headerContent = await this.getDescription({
+        header: true,
+        body: false,
+        identified: this.system.showIdentified,
+      });
+      if (headerContent?.length) {
+        const tempHeader = document.createElement("div");
+        tempHeader.innerHTML = headerContent;
+        template.content.append(...tempHeader.childNodes);
+      }
+    }
+
+    const content = await this.getDescription({ header: false, identified: false });
+    if (content) {
+      const tempBody = document.createElement("div");
+      tempBody.innerHTML = await foundry.applications.ux.TextEditor.implementation.enrichHTML(content, options);
+      template.content.append(...tempBody.childNodes);
+    }
 
     // Append identified description if it can be shown
     if (this.system.isPhysical && this.system.showIdentified) {
