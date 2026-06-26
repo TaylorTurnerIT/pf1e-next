@@ -2409,7 +2409,8 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   static async _onItemSelector(event, target) {
     event.preventDefault();
 
-    if (this.isSafeEditable) return;
+    if (!this.isSafeEditable)
+      return void ui.notifications.warn("PF1.Migration.Warnings.NeedCommit", { localize: true });
 
     if (!this.item.isOwner) return void ui.notifications.warn("PF1.Error.NoItemPermission", { localize: true });
 
@@ -2477,25 +2478,28 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       if (selected) options.selected = selected._id;
     }
 
+    console.log(options);
     const item = await pf1.utils.dialog.getItem(options);
-    if (item === null) return;
+    if (item === null) return void console.debug("PF1 | Item selection cancelled");
 
     // Validate charge source linking
     if (isCharge) {
-      if (item.type === "spell" || item.links.charges || !item.isCharged || item.isSingleUse || item.isPhysical)
-        return false; // Not a valid resource; this should not happen
+      if (item.type === "spell" || item.links.charges || !item.isCharged || item.isSingleUse || item.isPhysical) {
+        // Not a valid resource; this should not happen
+        throw new Error("Invalid charge source!");
+      }
 
       if (item.system.tag === this.item.system.tag) {
-        ui.notifications.warn(game.i18n.localize("PF1.Warning.CannotSelfLink"));
+        ui.notifications.warn("PF1.Warning.CannotSelfLink", { localize: true });
         return; // Same item
       }
 
       // this item is already sharing charges itself
       const targetLinks = this.item.system.links?.charges ?? [];
       if (targetLinks.length > 0) {
-        ui.notifications.warn(
-          game.i18n.format("PF1.Warning.CannotCreateChargeLink", { target: item.name, source: this.item.name })
-        );
+        ui.notifications.warn("PF1.Warning.CannotCreateChargeLink", {
+          format: { target: item.name, source: this.item.name },
+        });
         return;
       }
 
@@ -2563,7 +2567,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   static _onEditChange(event, target) {
     event.preventDefault();
 
-    if (this.isSafeEditable) return;
+    if (!this.isSafeEditable) return;
 
     const el = event.target;
     const changeId = el.closest("[data-change-id]").dataset.changeId;
@@ -2589,7 +2593,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   static _onDuplicateChange(event, target) {
     event.preventDefault();
 
-    if (this.isSafeEditable) return;
+    if (!this.isSafeEditable) return;
 
     const tooltip = target.closest(".locked-tooltip");
     game.tooltip.dismissLockedTooltip(tooltip);

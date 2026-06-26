@@ -530,6 +530,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
         max: null,
         unlimited: null,
         hasUses: false,
+        broken: false,
       },
 
       // Type specific data
@@ -548,6 +549,9 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       result.uses.value = system.charges;
       result.uses.max = system.maxCharges;
       result.uses.unlimited = !Number.isFinite(result.uses.max);
+    } else if (system.uses?.source) {
+      result.uses.broken = true;
+      result.uses.source = system.uses.source;
     }
 
     if (defaultAction) {
@@ -1118,6 +1122,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     await this._getTooltipContext(id, context);
 
     context.sources = context.sources?.filter((list) => list.sources?.length > 0);
+    if (!context.notes?.length) delete context.notes;
     // TODO: Filter out sources that give +0
     // TODO: Mark some sources to be kept despite +0
 
@@ -2377,13 +2382,15 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
         throw new Error(`Invalid extended tooltip identifier "${fullId}"`);
     }
 
-    context.header = header;
-    context.hint = hint;
-    context.subHeader = subHeader;
-    context.details = details;
-    context.paths = paths;
-    context.sources = sources;
-    context.notes = notes ?? [];
+    Object.assign(context, {
+      header,
+      hint,
+      subHeader,
+      details,
+      paths,
+      sources,
+      notes: notes ?? [],
+    });
   }
 
   /* -------------------------------------------- */

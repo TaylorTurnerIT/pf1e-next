@@ -36,7 +36,7 @@ const config = defineConfig(({ command, mode }) => {
         },
       },
       watch: {
-        ignored: ["**/docs/api/**", "**/public/packs/**", "**/css/**"],
+        ignored: ["**/docs/api/**", "**/public/packs/**"],
       },
     },
     optimizeDeps: {

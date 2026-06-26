@@ -24,7 +24,7 @@ aside[role="tooltip"].pf1.source-breakdown {
   > .notes,
   > .hint,
   > hr {
-    grid-column: span 4;
+    grid-column: 1 / -1;
     text-align: center;
   }
 

@@ -63,13 +63,21 @@
             </div>
           </div>
 
-          <div class="item-detail item-uses flexrow" data-tooltip-extended="item.{{id}}.resources">
+          <div class="item-detail item-uses flexrow"
+            {{#if uses.broken}}
+            data-tooltip aria-label="{{localize "PF1.Warning.BrokenChargeLink" resource=uses.source}}"
+            {{else}}
+            data-tooltip-extended="item.{{id}}.resources"
+            {{/if}}
+            >
             {{#if isCharged}}
             <span class="text-box value allow-relative wheel-adjust" data-wheel-step="1" data-for="item.{{id}}.uses" data-dtype="Number">{{uses.value}}</span>
               {{#unless uses.unlimited}}
               <span class="sep"> / </span>
               <span class="max">{{uses.max}}</span>
               {{/unless}}
+            {{else uses.broken}}
+              <i class="fa-solid fa-triangle-exclamation" inert></i>
             {{/if}}
           </div>
           <div class="item-detail item-usage">

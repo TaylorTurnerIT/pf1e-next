@@ -1646,6 +1646,7 @@
       "CannotCreateChargeLink": "Could not make {target} inherit Charges from {source}, because {target} is sharing its charges already.",
       "CannotCreateChargeLink2": "Could not make {target} inherit Charges from {source}, because {source} is inheriting from {deeptarget}",
       "CannotSelfLink": "Can not link item to itself.",
+      "BrokenChargeLink": "Charge link to \"{resource}\" broken.",
       "LinkOwnerMismatch": "Can not create link on item with different owner.",
       "LinkOnlyUnowned": "Can not link owned items.",
       "NoActorSelected": "No actor(s) selected for the action.",
