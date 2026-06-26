@@ -102,4 +102,47 @@ export class LootModel extends PhysicalItemModel {
       labels.subType = pf1.config.lootTypes[this.subType];
     }
   }
+
+  /** @inheritDoc */
+  async getDescription({
+    chatcard = false,
+    data = {},
+    actionId,
+    rollData,
+    header = true,
+    body = true,
+    isolated = false,
+    identified = false,
+  } = {}) {
+    const headerContent =
+      header && identified
+        ? pf1.utils.handlebars.renderCachedTemplate("systems/pf1/templates/items/description/attack-header.hbs", {
+            ...data,
+            ...(await this._getDescriptionData({ rollData, actionId, isolated })),
+            chatcard: chatcard === true,
+          })
+        : "";
+
+    let bodyContent = "";
+    if (body) {
+      bodyContent = identified ? this.description.value : this.description.unidentified;
+      if (!bodyContent?.length) {
+        const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoDescription") + "</p>";
+        bodyContent = noDesc;
+      }
+
+      const elem = document.createElement("section");
+      elem.classList.add("description-content");
+      elem.innerHTML = bodyContent;
+
+      if (headerContent) {
+        const separator = `<h3 class="description-header">${game.i18n.localize("PF1.Description")}</h3>`;
+        elem.insertAdjacentHTML("afterbegin", separator);
+      }
+
+      bodyContent = elem.outerHTML;
+    }
+
+    return headerContent + bodyContent;
+  }
 }

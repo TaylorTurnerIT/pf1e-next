@@ -567,12 +567,14 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       evaluate: false,
     };
 
-    // Main descriptions
-    const descOpts = { rollData, header: false, footer: false, body: true, isolated, identified: true };
+    const showIdentified = this.showIdentified;
 
-    const pIdentDesc = this.showIdentified
+    // Main descriptions
+    const descOpts = { rollData, header: false, footer: false, body: false, isolated, identified: showIdentified };
+
+    const pIdentDesc = showIdentified
       ? await this.item
-          .getDescription(descOpts)
+          .getDescription({ ...descOpts, body: true, identified: true })
           .then(async (desc) => await CONFIG.ux.TextEditor.enrichHTML(desc, enrichOptions))
           .then((html) => {
             context.descriptionHTML.identified = html;
@@ -581,7 +583,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
 
     let pUnidentDesc;
     if ("unidentified" in system.schema.fields.description.fields) {
-      const descOptsUnident = { ...descOpts, identified: false };
+      const descOptsUnident = { ...descOpts, body: true, identified: false };
 
       pUnidentDesc = await this.item
         .getDescription(descOptsUnident)
@@ -592,24 +594,28 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     }
 
     // Instructions
+    // TODO: Check schema if item has instructions
     const instrDesc = system.description?.instructions;
-    const pInstrDesc = instrDesc
-      ? CONFIG.ux.TextEditor.enrichHTML(instrDesc, enrichOptions).then((html) => {
-          context.descriptionHTML.instructions = html;
-        })
-      : null;
+    const pInstrDesc =
+      instrDesc && showIdentified
+        ? CONFIG.ux.TextEditor.enrichHTML(instrDesc, enrichOptions).then((html) => {
+            context.descriptionHTML.instructions = html;
+          })
+        : null;
 
     // Header
+    // TODO: Check metadata if item has header
     const phDesc = this.item
-      .getDescription({ rollData, header: true, body: false, footer: false })
+      .getDescription({ ...descOpts, header: true })
       .then((desc) => CONFIG.ux.TextEditor.enrichHTML(desc, enrichOptions))
       .then((html) => {
         context.descriptionHTML.header = html;
       });
 
     // Footer
+    // TODO: Check metadata if item has footer
     const pfDesc = this.item
-      .getDescription({ rollData, header: false, body: false, footer: true })
+      .getDescription({ ...descOpts, footer: true })
       .then((d) => CONFIG.ux.TextEditor.enrichHTML(d, enrichOptions))
       .then((html) => {
         context.descriptionHTML.footer = html;

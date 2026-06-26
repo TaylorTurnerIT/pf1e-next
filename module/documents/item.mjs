@@ -1747,7 +1747,7 @@ export class ItemPF extends foundry.documents.Item {
     foundry.utils.mergeObject(options, { secrets, documents, links, rolls, embeds });
 
     const template = document.createElement("template");
-    const content = await this.getDescription({ header, identified: false });
+    const content = await this.getDescription({ header, identified: this.system.showIdentified });
     template.innerHTML = await foundry.applications.ux.TextEditor.implementation.enrichHTML(content, options);
 
     // Append identified description if it can be shown
