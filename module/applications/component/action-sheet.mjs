@@ -362,22 +362,24 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
 
     // Prepare stuff for actions with conditionals
     if (context.action.conditionals?.size) {
-      context.conditionals = [...action.conditionals].map((c) => ({ ...c, _id: c.id }));
       const targets = action.getConditionalTargets();
-      context.conditionalTargets = targets;
+      context.choices.conditionalTargets = targets;
       context.hasConditionalTargets = !foundry.utils.isEmpty(targets);
-      for (const conditional of context.conditionals) {
-        if (!conditional.modifiers?.size) continue;
-        conditional.modifiers = [...conditional.modifiers].map((m) => ({ ...m, _id: m.id }));
-        for (const modifier of conditional.modifiers) {
-          modifier.targets = targets;
-          modifier.targetEntry = targets[modifier.target];
-          modifier.subTargets = modifier.targetEntry?.choices;
-          modifier.conditionalModifierTypes = action.getConditionalModifierTypes(modifier.target);
-          modifier.conditionalCritical = action.getConditionalCritical(modifier.target);
+      context.conditionals = [...action.conditionals].map((c) => ({ ...c, _id: c.id }));
+      for (const cond of context.conditionals) {
+        cond._path = `conditionals.${cond._id}`;
+        cond.modifiers = [...cond.modifiers].map((m) => ({ ...m, _id: m.id }));
+        for (const mod of cond.modifiers) {
+          mod._path = `${cond._path}.modifiers.${mod._id}`;
+          mod.targetEntry = targets[mod.target];
+          mod.subTargets = mod.targetEntry?.choices;
+          mod.choices = {
+            modifierTypes: action.getConditionalModifierTypes(mod.target),
+            critical: action.getConditionalCritical(mod.target),
+          };
 
           // Damage type supporting data
-          modifier.damage = new pf1.models.action.DamagePartModel({ types: modifier.damageType });
+          mod.damage = new pf1.models.action.DamagePartModel({ types: mod.damageType });
         }
       }
     }
@@ -902,9 +904,9 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
     }
 
     // Check for conditional damage
-    const modfifierEl = target.closest("[data-modifier]");
-    if (modfifierEl) {
-      const { conditional: conditionalId, modifier: modifierId } = modfifierEl.dataset;
+    const modifierEl = target.closest("[data-modifier]");
+    if (modifierEl) {
+      const { conditional: conditionalId, modifier: modifierId } = modifierEl.dataset;
 
       /** @type {pf1.models.components.Conditional} */
       const conditional = this.action.conditionals.get(conditionalId);
@@ -1028,36 +1030,6 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
 
     const oldData = this.action.toObject(true, false);
 
-    // Handle conditionals array, merging incomplete data with old data
-    if (formData.conditionals) {
-      // Preserve arrays
-      // Convert {0:{}} to [{}] keeping order of keys
-      const preserveArray = (obj) =>
-        Object.entries(obj ?? {})
-          .sort(([k0], [k1]) => k0 - k1)
-          .map(([_, data]) => data);
-
-      // Convert to arrays and merge old data
-      // mergeObject() does not do deep merging into arrays, so this is somewhat manual
-      const oldConds = oldData.conditionals ?? [];
-      const conditionals = preserveArray(formData.conditionals);
-      for (let ci = 0; ci < conditionals.length; ci++) {
-        const c = conditionals[ci];
-        c.modifiers = preserveArray(c.modifiers);
-
-        const oldC = oldConds[ci];
-        for (let mi = 0; mi < c.modifiers.length; mi++) {
-          const m = c.modifiers[mi];
-          const oldM = oldC.modifiers[mi];
-
-          c.modifiers[mi] = foundry.utils.mergeObject(oldM, m);
-        }
-        conditionals[ci] = foundry.utils.mergeObject(oldC, c);
-      }
-
-      formData.conditionals = conditionals;
-    }
-
     // Merge partial damage data to preserve overall data
     if (formData.damage) {
       for (const [key, array] of Object.entries(formData.damage)) {
@@ -1067,6 +1039,19 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
           damage[idx] = foundry.utils.mergeObject(damage[Number(idx)] ?? {}, data);
         }
         formData.damage[key] = damage;
+      }
+    }
+
+    // Conditionals & Modifiers
+    if (formData.conditionals) {
+      for (const [condId, cond] of Object.entries(formData.conditionals)) {
+        if (!cond.modifiers) continue;
+        for (const [modId, mod] of Object.entries(cond.modifiers)) {
+          for (const [key, value] of Object.entries(mod)) {
+            // Replace special __delete key with actual deletion
+            if (value === "__delete") mod[key] = _del;
+          }
+        }
       }
     }
 

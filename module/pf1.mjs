@@ -315,7 +315,7 @@ Hooks.once("init", function pf1Init() {
   Object.defineProperty(game.packs.constructor.prototype, "system", {
     get() {
       const packs = this.filter((pack) => pack.metadata.packageType === "system");
-      return new Collection(packs.map((p) => [p.metadata.name, p]));
+      return new foundry.utils.Collection(packs.map((p) => [p.metadata.name, p]));
     },
   });
 

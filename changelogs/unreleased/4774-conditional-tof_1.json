@@ -1,0 +1,5 @@
+{
+  "issue": "4774",
+  "type": "API",
+  "message": "⚠️ _Action_ conditionals and conditional modifiers are now stored as an _object_ instead of an _array_."
+}

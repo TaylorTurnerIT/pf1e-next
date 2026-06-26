@@ -171,12 +171,14 @@ function _migrateMaterials(action, itemData, options) {
  * @param {object} options
  */
 function _migrateConditionals(action, itemData, options) {
-  if (!Array.isArray(action.conditionals)) return;
+  if (foundry.utils.isEmpty(action.conditionals)) return;
 
-  for (const cond of action.conditionals) {
-    if (!Array.isArray(cond.modifiers)) continue;
+  for (const [condId, cond] of Object.entries(action.conditionals)) {
+    cond._id = condId;
 
-    for (const mod of cond.modifiers) {
+    if (!cond.modifiers) continue;
+    for (const [modId, mod] of Object.entries(cond.modifiers)) {
+      mod._id = modId;
       _migrateConditionalModifier(mod);
     }
   }

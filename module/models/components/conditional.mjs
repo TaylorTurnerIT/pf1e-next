@@ -36,8 +36,26 @@ export class Conditional extends ReplaceableSourceMixin(CompactingMixin(Prepared
       _id: new IDField(),
       name: new fields.StringField(),
       default: new fields.BooleanField({ required: false, initial: undefined }),
-      modifiers: new fields.ArrayField(new fields.EmbeddedDataField(pf1.models.components.ConditionalModifier)),
+      modifiers: new fields.TypedObjectField(new fields.EmbeddedDataField(pf1.models.components.ConditionalModifier)),
     };
+  }
+
+  static migrateData(source, ...args) {
+    // @since PF1 vNEXT
+    if (Array.isArray(source.modifiers)) {
+      const modifiers = {};
+      for (const mod of source.modifiers) {
+        let id = mod._id;
+        while (id in modifiers) {
+          id = foundry.utils.randomID(8);
+        }
+        mod._id = id;
+        modifiers[id] = mod;
+      }
+      source.modifiers = modifiers;
+    }
+
+    return super.migrateData(source, ...args);
   }
 
   #UUID;
@@ -113,23 +131,24 @@ export class Conditional extends ReplaceableSourceMixin(CompactingMixin(Prepared
    * @category Document
    */
   _prepareModifiers() {
-    /** @type {Collection<string, pf1.models.components.ConditionalModifier>} */
+    /** @type {foundry.utils.Collection<string, pf1.models.components.ConditionalModifier>} */
     const collection = this._modifiers;
     const prior = new Collection(collection.entries());
     collection.clear(); // TODO: Remove specific entries after the loop instead of full clear here
 
     // HACK: this causes modifier datamodels to be re-initialized
     // It would be better for the system if we didn't make this persistent reference guarantee
-    for (const mod of this.modifiers) {
-      let modifier;
-      if (prior && prior.has(mod.id)) {
-        modifier = prior.get(mod.id);
-        if (mod !== modifier) modifier.replaceSource(mod._source);
+    for (const [id, entry] of Object.entries(this.modifiers)) {
+      const old = prior.get(id);
+      if (old) {
+        old.replaceSource({ ...entry._source, _id: id });
+        collection.set(id, old);
       } else {
-        modifier = mod;
+        collection.set(
+          id,
+          new pf1.models.components.ConditionalModifier({ ...entry._source, _id: id }, { parent: this, strict: false })
+        );
       }
-
-      collection.set(modifier.id, modifier);
     }
 
     this.modifiers = collection;
@@ -153,16 +172,22 @@ export class Conditional extends ReplaceableSourceMixin(CompactingMixin(Prepared
 
     if (!Array.isArray(data)) data = [data];
 
-    // Prepare data
-    data = data.map((dataObj) => new this(dataObj).toObject());
-    const conditionals = parent.toObject().conditionals || [];
-    conditionals.push(...data);
+    const existing = new Set(parent.conditionals.keys());
+
+    const createData = {};
+    for (const entry of data) {
+      entry._id ??= foundry.utils.randomID(8);
+      while (existing.has(entry._id)) {
+        entry._id = foundry.utils.randomID(8);
+      }
+      createData[entry._id] = entry;
+    }
 
     // Update parent
-    await parent.update({ conditionals });
+    await parent.update({ conditionals: createData });
 
     // Return results
-    return data.map((o) => parent.conditionals.get(o._id));
+    return Object.keys(createData).map((key) => parent.conditionals.get(key));
   }
 
   /**
@@ -179,25 +204,18 @@ export class Conditional extends ReplaceableSourceMixin(CompactingMixin(Prepared
    * @category Document
    * @param {object} updateData
    * @param {object} options
-   * @returns {Awaited<ReturnType<pf1.models.components.Action["update"]>>}
+   * @returns {Promise<Conditional | object | undefined>} - Updated conditional or nothing if no update was performed.
    */
   async update(updateData, options = {}) {
-    if (options.dryRun) return this.updateSource(updateData, { dryRun: true });
-
-    // Check if anything changed
-    const diff = this._getDiff(updateData, { dryRun: true });
+    const diff = this.updateSource(updateData, { dryRun: true });
+    delete diff._id; // Prevent ID drift
+    if (options.dryRun) return diff;
     if (foundry.utils.isEmpty(diff)) return;
 
-    // Create update
-    const newData = new Conditional(this.toObject());
-    newData.updateSource(diff);
-
-    // Replace data in array
-    const conditionals = this.parent.conditionals.map((t) => t.toObject());
-    conditionals.findSplice((c) => c._id === this.id, newData.toObject());
-
     // Commit update
-    await this.parent.update({ conditionals });
+    updateData = { conditionals: { [this.id]: diff } };
+    await this.parent.update(updateData);
+    return this;
   }
 
   /**
@@ -207,46 +225,8 @@ export class Conditional extends ReplaceableSourceMixin(CompactingMixin(Prepared
    * @returns {ReturnType<pf1.models.components.Action["update"]>}
    */
   async delete() {
-    const conditionals = this.parent.conditionals.map((c) => c.toObject());
-    conditionals.findSplice((c) => c._id === this.id);
-    return this.parent.update({ conditionals });
-  }
-
-  /**
-   * Gets deeply tested diff
-   *
-   * Used by {@link Action#update()} to determine if actual update is necessary.
-   *
-   * @hidden
-   * @internal
-   * @param {object} data
-   * @returns {object}
-   */
-  _getDiff(data) {
-    const diff = this.updateSource(data, { dryRun: true });
-
-    // Check if modifiers actually changed
-    if (diff.modifiers && diff.modifiers.length === this.modifiers.size) {
-      let changed = false;
-
-      for (const m of diff.modifiers) {
-        const mod = this.modifiers.get(m._id);
-        if (!mod) {
-          changed = true;
-          break;
-        }
-
-        const mdiff = mod.updateSource(m, { dryRun: true });
-        if (!foundry.utils.isEmpty(mdiff)) {
-          changed = true;
-          break;
-        }
-      }
-
-      if (!changed) delete diff.modifiers;
-    }
-
-    return diff;
+    console.debug("PF1 | Deleting", this.uuid);
+    return this.parent.update({ conditionals: { [this.id]: _del } });
   }
 
   /**
@@ -257,12 +237,12 @@ export class Conditional extends ReplaceableSourceMixin(CompactingMixin(Prepared
   static pruneData(data) {
     if (!data.default) delete data.default;
 
-    if (data.modifiers?.length > 0) {
-      for (const m of data.modifiers) {
+    if (foundry.utils.isEmpty(data.modifiers)) {
+      delete data.modifiers;
+    } else {
+      for (const m of Object.values(data.modifiers)) {
         pf1.models.components.ConditionalModifier.pruneData(m);
       }
-    } else {
-      delete data.modifiers;
     }
   }
 }

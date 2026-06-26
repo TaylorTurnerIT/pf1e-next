@@ -141,22 +141,28 @@ export class ConditionalModifier extends ReplaceableSourceMixin(CompactingMixin(
    */
   static async create(data, context = {}) {
     const { parent } = context;
+
     if (!(parent instanceof pf1.models.components.Conditional))
       throw new Error("Conditional modifier's parent must be a Conditional");
 
     if (!Array.isArray(data)) data = [data];
 
-    const modifiers = parent.toObject().modifiers ?? [];
+    const existing = new Set(Object.keys(parent.toObject().modifiers ?? {}));
 
-    // Prepare data
-    data = data.map((dataObj) => new this(dataObj).toObject());
-    modifiers.push(...data);
+    const createData = {};
+    for (const entry of data) {
+      entry._id ??= foundry.utils.randomID(8);
+      while (existing.has(entry._id)) {
+        entry._id = foundry.utils.randomID(8);
+      }
+      createData[entry._id] = entry;
+    }
 
     // Update parent
-    await parent.update({ modifiers });
+    await parent.update({ modifiers: createData });
 
     // Return results
-    return data.map((o) => parent.modifiers.get(o._id));
+    return Object.keys(createData).map((key) => parent.modifiers.get(key));
   }
 
   /**
@@ -165,23 +171,18 @@ export class ConditionalModifier extends ReplaceableSourceMixin(CompactingMixin(
    * @category Document
    * @param {object} updateData
    * @param {object} [options]
-   * @returns {Promise<Action>} - Updated action
+   * @returns {Promise<ConditionalModifier | object | undefined>} - Updated modifier
    */
   async update(updateData, options = {}) {
-    if (options.dryRun) return this.updateSource(updateData, { dryRun: true });
-
-    const diff = this._getDiff(updateData);
+    const diff = this.updateSource(updateData, { dryRun: true });
+    delete diff._id; // Prevent ID drift
+    if (options.dryRun) return diff;
     if (foundry.utils.isEmpty(diff)) return;
 
-    const newData = new ConditionalModifier(this.toObject());
-    newData.updateSource(diff);
-
-    // Replace data
-    const modifiers = this.parent.modifiers.map((m) => m.toObject());
-    modifiers.findSplice((m) => m._id === this.id, newData.toObject());
-
     // Commit update
-    return this.parent.update({ modifiers });
+    updateData = { modifiers: { [this.id]: diff } };
+    await this.parent.update(updateData);
+    return this;
   }
 
   /**
@@ -191,9 +192,9 @@ export class ConditionalModifier extends ReplaceableSourceMixin(CompactingMixin(
    * @returns {Promise<Action>} - Updated action
    */
   async delete() {
-    const modifiers = this.parent.modifiers.map((m) => m.toObject());
-    modifiers.findSplice((m) => m._id === this.id);
-    return this.parent.update({ modifiers });
+    console.debug("PF1 | Deleting", this.uuid);
+
+    return this.parent.update({ modifiers: { [this.id]: _del } });
   }
 
   /**

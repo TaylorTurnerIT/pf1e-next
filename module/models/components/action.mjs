@@ -77,6 +77,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
         writable: false,
         enumerable: false,
       },
+      // Collection to preserve Conditional instances across resets
       // using #private for this causes datamodel initialization failures
       _conditionals: {
         value: new Collection(),
@@ -261,7 +262,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       ),
       effect: new fields.StringField({ ...optional }),
       area: new fields.StringField({ ...optionalString }),
-      conditionals: new fields.ArrayField(new fields.EmbeddedDataField(pf1.models.components.Conditional), {
+      conditionals: new fields.TypedObjectField(new fields.EmbeddedDataField(pf1.models.components.Conditional), {
         ...optional,
       }),
       enh: new fields.SchemaField(
@@ -422,6 +423,19 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       if (source.uses.autoDeductChargesCost !== undefined) {
         source.uses.cost ??= source.uses.autoDeductChargesCost;
       }
+    }
+
+    // @since PF1 vNEXT
+    if (Array.isArray(source.conditionals)) {
+      const conditionals = {};
+      for (const cond of source.conditionals) {
+        cond._id ??= foundry.utils.randomID(8);
+        while (cond._id in conditionals) {
+          cond._id = foundry.utils.randomID(8);
+        }
+        conditionals[cond._id] = cond;
+      }
+      source.conditionals = conditionals;
     }
 
     return super.migrateData(source, ...args);
@@ -1360,34 +1374,30 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    * @category Document
    */
   _prepareConditionals() {
-    const conditionals = this._conditionals;
+    const collection = this._conditionals;
 
-    const source = this._source.conditionals ?? [];
+    const existing = new Set(collection.keys());
 
-    const excess = new Set(conditionals.keys());
-    for (const condData of source) {
+    for (const [id, cond] of Object.entries(this.conditionals ?? {})) {
       /** @type {pf1.models.components.Conditional} */
-      let conditional = conditionals.get(condData._id);
-      if (conditional) {
-        conditional.replaceSource(condData);
+      let conditional = collection.get(id);
+      if (conditional && collection.has(id)) {
+        conditional.replaceSource(cond);
       } else {
-        conditional = new pf1.models.components.Conditional(condData, { parent: this, strict: false });
-        conditionals.set(conditional.id, conditional);
+        conditional = new pf1.models.components.Conditional(cond.toObject(), { parent: this, strict: false });
+        collection.set(id, conditional);
       }
-
-      excess.delete(conditional.id);
+      existing.delete(id);
     }
 
-    // Remove no longer valid conditionals
-    for (const id of excess) {
-      conditionals.delete(id);
+    // Remove lingering entries
+    for (const id of existing) {
+      collection.delete(id);
     }
-
-    excess.clear();
 
     // Replace conditionals with collection
-    /** @type {Collection<pf1.models.components.Conditional>} */
-    this.conditionals = conditionals;
+    /** @type {foundry.utils.Collection<string, pf1.models.components.Conditional>} */
+    this.conditionals = collection;
   }
 
   /**
@@ -1427,37 +1437,10 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
 
     const diff = this.updateSource(changes, { dryRun: true });
     delete diff._id; // Prevent ID drift
-
-    // Check if conditionals actually changed
-    if (diff.conditionals && diff.conditionals.length === this.conditionals.size) {
-      let changed = false;
-
-      for (const c of diff.conditionals) {
-        const cond = this.conditionals.get(c._id);
-        if (!cond) {
-          changed = true;
-          break;
-        }
-
-        const cdiff = cond._getDiff(c);
-        if (!foundry.utils.isEmpty(cdiff)) {
-          changed = true;
-          break;
-        }
-      }
-
-      if (!changed) {
-        delete diff.conditionals;
-      }
-    }
-
-    // Cancel update if nothing changed
     if (foundry.utils.isEmpty(diff)) return;
 
     const updateData = { system: { actions: { [this.id]: diff } } };
-
     context.pf1 = { action: "updateAction", actionId: this.id };
-
     return this.item.update(updateData, context);
   }
 
@@ -2782,12 +2765,12 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       }
     }
 
-    if (source.conditionals?.length) {
-      for (const cond of source.conditionals) {
+    if (foundry.utils.isEmpty(source.conditionals)) {
+      delete source.conditionals;
+    } else {
+      for (const cond of Object.values(source.conditionals)) {
         pf1.models.components.Conditional.pruneData(cond);
       }
-    } else {
-      delete source.conditionals;
     }
 
     if (source.ammo) {
