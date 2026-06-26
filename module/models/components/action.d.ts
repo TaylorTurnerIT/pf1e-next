@@ -234,7 +234,7 @@ declare module "./action.mjs" {
     };
     effect: string;
     area: string;
-    conditionals: Collection<pf1.components.ItemConditional>;
+    conditionals: foundry.utils.Collection<string, pf1.components.ItemConditional>;
     enh: {
       value?: number;
     };

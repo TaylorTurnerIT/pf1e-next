@@ -673,7 +673,7 @@ export class ItemPF extends foundry.documents.Item {
     const updates = new Collection();
     const allItems = [...items, ...newItems];
 
-    /** @type {Collection<Item>} */
+    /** @type {foundry.utils.Collection<string, pf1.documents.ItemPF>} */
     for (const item of newItems) {
       const source = pf1.utils.internal.uniformUuid(item.getFlag("pf1", "source"));
       const parent = allItems.find((i) =>
@@ -1024,10 +1024,10 @@ export class ItemPF extends foundry.documents.Item {
    * @hidden
    * @internal
    * @template {foundry.abstract.DataModel} T
-   * @param {Collection} prior - Old collection
+   * @param {foundry.utils.Collection<string, T>} prior - Old collection
    * @param {Record<any,object>} entries - Record of current entries
    * @param {new (...args:any[]) => T} cls - DataModel to initialize entries
-   * @returns {Collection<T>} - Collection to replace the old
+   * @returns {foundry.utils.Collection<string, T>} - Collection to replace the old
    */
   _refreshCollection(prior, entries, cls) {
     const collection = new Collection();

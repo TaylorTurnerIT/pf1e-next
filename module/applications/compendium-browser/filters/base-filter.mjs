@@ -84,7 +84,7 @@ export class BaseFilter {
   /**
    * A collection of choices for this filter.
    *
-   * @type {Collection<FilterChoice> | null}
+   * @type {foundry.utils.Collection<string, FilterChoice> | null}
    */
   choices = null;
 

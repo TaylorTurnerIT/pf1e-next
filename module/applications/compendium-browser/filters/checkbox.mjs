@@ -70,10 +70,10 @@ export class CheckboxFilter extends BaseFilter {
    * @param {object} [options={}] - Options determining how the choices are generated.
    * @param {string} [options.labelKey="_label"] - The key to use to determine the label if the configObject is a Record<string, object>; will be ignored if the configObject is a Record<string, string>.
    * @param {boolean} [options.innerSet=false] - Whether choices should be generated from direct properties of the configObject, or from the properties of the inner objects.
-   * @returns {Collection<FilterChoice>} - Resulting choices
+   * @returns {foundry.utils.Collection<string, FilterChoice>} - Resulting choices
    */
   static getChoicesFromConfig(configObject, { labelKey = "_label", innerSet = false } = {}) {
-    /** @type {Collection<FilterChoice>} */
+    /** @type {foundry.utils.Collection<string, FilterChoice>} */
     const choices = new foundry.utils.Collection();
     for (const [key, value] of Object.entries(configObject)) {
       if (innerSet) {

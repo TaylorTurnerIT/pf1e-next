@@ -79,7 +79,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
   /**
    * The set of filters to apply to the compendium index.
    *
-   * @type {Collection<BaseFilter>}
+   * @type {foundry.utils.Collection<string, BaseFilter>}
    */
   filters = new foundry.utils.Collection();
 
@@ -120,10 +120,10 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
   expandedFilters = new Set();
 
   /**
-   * The {@link Collection} of index entries this browser is aware of.
+   * The Collection of index entries this browser is aware of.
    *
    * @readonly
-   * @type {Collection<IndexEntry>}
+   * @type {foundry.utils.Collection<string, IndexEntry>}
    */
   entries;
 
@@ -169,7 +169,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
     /**
      * All index entries this compendium browser is aware of.
      *
-     * @type {Collection<object>}
+     * @type {foundry.utils.Collection<string, object>}
      */
     Object.defineProperty(this, "entries", { value: new Collection() });
 
