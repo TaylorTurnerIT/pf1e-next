@@ -44,7 +44,7 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
     switch (group) {
       case "primary":
         // Hide tabs requiring identified state
-        if (!game.user.isGM && this.item.system.showIdentified !== false) {
+        if (this.showIdentified === false) {
           config.tabs = config.tabs.filter((t) => t.identified !== true);
         }
         break;

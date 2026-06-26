@@ -168,6 +168,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
         "systems/pf1/templates/items/parts/item-creature-type.hbs",
       ],
       scrollable: [""],
+      identified: true,
     },
     links: {
       template: "systems/pf1/templates/items/parts/item-links.hbs",
@@ -176,6 +177,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     advanced: {
       template: "systems/pf1/templates/items/parts/item-advanced.hbs",
       scrollable: [""],
+      identified: true,
     },
   };
 
