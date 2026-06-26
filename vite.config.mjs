@@ -40,7 +40,9 @@ const config = defineConfig(({ command, mode }) => {
       },
     },
     optimizeDeps: {
-      noDiscovery: true, // Only fuzzysort is bundled and it's ESM already
+      // Only fuzzysort is bundled
+      noDiscovery: true,
+      include: ["fuzzysort"],
     },
     build: {
       minify: mode === "production" ? "terser" : false,
