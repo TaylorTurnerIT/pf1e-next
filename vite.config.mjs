@@ -39,6 +39,9 @@ const config = defineConfig(({ command, mode }) => {
         ignored: ["**/docs/api/**", "**/public/packs/**", "**/css/**"],
       },
     },
+    optimizeDeps: {
+      noDiscovery: true, // Only fuzzysort is bundled and it's ESM already
+    },
     build: {
       minify: mode === "production" ? "terser" : false,
       terserOptions: {
