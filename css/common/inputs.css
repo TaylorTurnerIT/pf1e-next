@@ -36,6 +36,9 @@
 
     /* Transition more than just outline color */
     transition: border-color 0.5s, outline-color 0.5s, box-shadow 0.5s;
+    &:is(:hover, :active) {
+      will-change: border, outline, box-shadow;
+    }
   }
 
   textarea {
