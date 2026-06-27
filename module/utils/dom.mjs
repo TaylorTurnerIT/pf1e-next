@@ -26,7 +26,6 @@ export function slideUp(elem, options = {}) {
     {
       duration: options.duration ?? 200,
       easing: "ease-in",
-      fill: "forwards",
     }
   );
 
@@ -49,16 +48,12 @@ export function slideUp(elem, options = {}) {
  */
 export function slideDown(elem, options = {}) {
   if (options.parent) {
-    elem.style.display = "none";
+    elem.style.display = ""; // Clear, in case it was set
     options.parent.append(elem);
   }
 
-  elem.style.display = "block";
   const height = elem.scrollHeight;
   if (options.animate === false) options.duration = 0;
-
-  // Assume flex instead of letting animate use default "block"
-  elem.style.display = "flex";
 
   const anim = elem.animate(
     [
@@ -68,17 +63,8 @@ export function slideDown(elem, options = {}) {
     {
       duration: options.duration ?? 200,
       easing: "ease-out",
-      fill: "forwards",
     }
   );
-
-  // Allow CSS to take over
-  anim.finished.then(() => {
-    anim.commitStyles();
-    anim.cancel();
-    elem.style.height = "auto";
-    elem.style.display = "";
-  });
 
   return anim;
 }
