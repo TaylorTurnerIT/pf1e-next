@@ -26,8 +26,7 @@
       grid-area: notifications;
     }
 
-    a.rollable {
-      display: inline-block;
+    .rollable {
       &::before {
         content: "\f522 ";
         font-family: var(--font-awesome);

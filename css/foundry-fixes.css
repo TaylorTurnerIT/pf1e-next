@@ -21,7 +21,7 @@
     &:hover {
       > button {
         &:not(:disabled) {
-          display: flex; /* Fix weird icon alignment */
+          display: flex; /* Fix weird icon alignment, seen in v14 */
         }
       }
     }
