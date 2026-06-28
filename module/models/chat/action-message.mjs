@@ -19,6 +19,7 @@ export class ActionMessageModel extends ItemMessageModel {
         nonlethal: new fields.BooleanField({ initial: false, required: false }),
         cl: new fields.NumberField({ initial: undefined, required: false, integer: true, min: 0 }),
         sl: new fields.NumberField({ initial: undefined, required: false, integer: true, min: 0 }),
+        material: new fields.SetField(new fields.StringField({ required: true, blank: false })),
       }),
       rolls: new fields.ObjectField(),
       targets: new fields.ArrayField(new fields.StringField({ ...nonEmpty })),

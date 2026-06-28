@@ -250,6 +250,7 @@ export class Actions {
       item,
       action,
       attackIndex,
+      material: cm.system.config.material,
       reference: cm.uuid,
       isCritical,
       critMult: isCritical ? (cm.system.config.critMult ?? 0) : 0,

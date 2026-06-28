@@ -56,6 +56,8 @@ export type ApplyDamageTarget = {
 
 declare module "./apply-damage.mjs" {
   interface ApplyDamage {
+    constructor: typeof ApplyDamage;
+
     targets: Collection<ApplyDamageTarget>;
   }
 }

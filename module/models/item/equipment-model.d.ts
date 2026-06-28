@@ -22,7 +22,7 @@ declare module "./equipment-model.mjs" {
       dex?: number | null;
       acp?: number;
       enh: number;
-      material: MaterialData;
+      material: Omit<MaterialData, "countAs">;
     };
     spellFailure: number;
     ammo: AmmoData;

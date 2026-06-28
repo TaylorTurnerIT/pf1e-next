@@ -114,6 +114,11 @@
           flex: 0 0 16px;
         }
       }
+
+      .counts-as-material {
+        border-style: dashed;
+        background: transparent;
+      }
     }
   }
 }

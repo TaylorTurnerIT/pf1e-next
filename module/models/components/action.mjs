@@ -281,6 +281,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
             { ...optional }
           ),
           addon: new fields.SetField(new fields.StringField({ nullable: false, blank: false, required: true })),
+          countAs: new fields.SetField(new fields.StringField({ nullable: false, blank: false, required: true })),
         },
         { ...optional }
       ),

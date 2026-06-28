@@ -57,6 +57,10 @@
 
     option {
       color: var(--color-text-primary);
+
+      &:disabled {
+        color: var(--color-text-subtle);
+      }
     }
   }
 

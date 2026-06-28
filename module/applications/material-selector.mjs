@@ -13,8 +13,8 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
     tag: "form",
     id: "material-selector-{id}",
     form: {
-      handler: this._updateDocument,
-      submitOnChange: false,
+      handler: this._onFormUpdate,
+      submitOnChange: true,
       closeOnSubmit: false,
     },
     classes: ["pf1", "material-selector"],
@@ -26,6 +26,9 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
     },
     position: {
       width: 380,
+    },
+    actions: {
+      save: this._onSave,
     },
     sheetConfig: false,
   };
@@ -87,13 +90,13 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
    * @hidden
    */
   _canRender(options) {
-    if (this.hasBase) return;
-
     // Re-render only if item material or actions have changed
     if (options?.renderContext === "updateItem" && "renderData" in options) {
       if (options.renderData.system?.material === undefined && options.renderData.system?.actions === undefined)
         return false;
     }
+
+    return true;
   }
 
   #material;
@@ -105,11 +108,12 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
    */
   get material() {
     if (!this.#material) {
-      const material = foundry.utils.getProperty(this.document.toObject(), this.options.name);
+      const material = foundry.utils.getProperty(this.document.toObject(), this.path);
       this.#material = {
         base: material?.base ?? { value: undefined, custom: false },
         normal: material?.normal ?? { value: undefined, custom: false },
         addons: new Set(material?.addon),
+        countAs: new Set(material?.countAs),
       };
     }
     return this.#material;
@@ -145,18 +149,64 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
         const material = this.material;
 
         // Populate choices and source info
-        const choices = this._prepareMaterialsAndAddons();
+        const choices = this._prepareChoices();
 
         // Mark selected addons
         for (const addon of choices.addon) {
           addon.selected = material.addons.has(addon.value);
         }
 
+        // Mark selected counts as materials
+        const baseMaterial = material.base?.value ?? this.item?.baseMaterial;
+        const specialMaterial = material.normal?.value;
+        for (const countAs of choices.countAs) {
+          countAs.selected = material.countAs.has(countAs.value);
+          countAs.disabled =
+            material.addons.has(countAs.value) || countAs.value === baseMaterial || countAs.value === specialMaterial;
+        }
+
+        const hasBase = this.hasBase;
+
+        const { fields } = foundry.data;
+
         Object.assign(context, {
           cssClass: editable ? "" : "locked",
-          hasBase: this.hasBase,
+          hasBase,
           choices,
-          materials: this.getStructure(),
+          fields: {
+            set: new fields.SetField(new fields.StringField({ required: true, blank: false })),
+          },
+          base: {
+            label: "PF1.Materials.Base",
+            choices: choices.base,
+            disabled: !hasBase,
+            normal: {
+              name: "base.value",
+              value: baseMaterial,
+            },
+            custom: {
+              name: "base.custom",
+              value: material.base?.custom,
+            },
+          },
+          special: {
+            label: "PF1.Materials.Normal",
+            choices: choices.materials,
+            normal: {
+              name: "normal.value",
+              value: specialMaterial,
+            },
+            custom: {
+              name: "normal.custom",
+              value: material.normal?.custom,
+            },
+          },
+          addons: {
+            name: "addon",
+          },
+          countAs: {
+            name: "countAs",
+          },
         });
         break;
       }
@@ -165,7 +215,8 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
         if (editable) {
           context.buttons = [
             {
-              type: "submit",
+              type: "button",
+              action: "save",
               label: "PF1.Save",
               icon: "fa-regular fa-floppy-disk",
             },
@@ -221,41 +272,6 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
   }
 
   /**
-   * Return the source information for the material selector
-   *
-   * @returns {object}
-   */
-  getStructure() {
-    const material = this.material;
-
-    return {
-      basic: {
-        normal: {
-          name: `${this.path}.base.value`,
-          value: material.base?.value ?? this.item?.baseMaterial,
-        },
-        custom: {
-          name: `${this.path}.base.custom`,
-          value: material.base?.custom,
-        },
-      },
-      normal: {
-        normal: {
-          name: `${this.path}.normal.value`,
-          value: material.normal?.value,
-        },
-        custom: {
-          name: `${this.path}.normal.custom`,
-          value: material.normal?.custom,
-        },
-      },
-      addons: {
-        name: `${this.path}.addon`,
-      },
-    };
-  }
-
-  /**
    * @override
    * @hidden
    */
@@ -286,65 +302,16 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
   _onRender(context, options) {
     super._onRender(context, options);
 
-    const html = this.window.content;
-
-    const editable = this.isEditable;
-
     // Disable form if not editable
-    if (!editable) {
+    if (!this.isEditable) {
+      const html = this.window.content;
       for (const el of html.querySelectorAll("input,button")) {
         el.disabled = true;
       }
     }
   }
 
-  /**
-   * The event handler for changes to form input elements
-   *
-   * @override
-   * @hidden
-   * @param {ApplicationFormConfiguration} formConfig   The configuration of the form being changed
-   * @param {Event} event                               The triggering event
-   * @returns {void}
-   */
-  _onChangeForm(formConfig, event) {
-    const element = event.target;
-    const name = element.name;
-
-    const material = this.material;
-
-    // Update the material value
-    switch (name) {
-      case `${this.path}.base.value`:
-        material.base.value = element.value;
-        break;
-      case `${this.path}.normal.value`:
-        material.normal.value = element.value;
-        break;
-      case `${this.path}.base.custom`:
-        material.base.custom = element.checked;
-        break;
-      case `${this.path}.normal.custom`:
-        material.normal.custom = element.checked;
-        break;
-      default:
-        // Handle other cases, such as addons
-        if (element.name.startsWith(`${this.path}.addon`)) {
-          const addonId = element.name.replace(`${this.path}.addon.`, "");
-          if (element.checked) {
-            material.addons.add(addonId);
-          } else {
-            material.addons.delete(addonId);
-          }
-        }
-        break;
-    }
-
-    // Re-render the application to reflect changes
-    this.render();
-  }
-
-  _prepareMaterialsAndAddons() {
+  _prepareChoices() {
     const materials = [];
     const addon = [];
     const base = [];
@@ -375,7 +342,42 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
       }
     }
 
-    return { materials, addon, base };
+    const countAs = [];
+    for (const m of pf1.registry.materials) {
+      countAs.push({ label: m.shortName || m.name, value: m.id });
+    }
+    countAs.sort((a, b) => collator.compare(a.label, b.label));
+
+    return { materials, addon, base, countAs };
+  }
+
+  /**
+   * @this {MaterialSelector}
+   * @param {Event} event
+   * @param {HTMLFormElement} form
+   * @param {foundry.applications.ux.FormDataExtended} formData
+   */
+  static _onFormUpdate(event, form, formData) {
+    this.#mergeFormData(foundry.utils.expandObject(formData.object));
+    this.render();
+  }
+
+  #mergeFormData(formData) {
+    formData.addons = new Set(
+      Object.entries(formData.addons ?? {})
+        .filter(([_, enabled]) => enabled)
+        .map(([id, enabled]) => id)
+    );
+    formData.countAs = new Set(formData.countAs);
+
+    // Remove duplicate materials from countAs
+    if (formData.countAs.size) {
+      formData.countAs.delete(formData.base);
+      formData.countAs.delete(formData.normal);
+      formData.countAs = formData.countAs.difference(formData.addons);
+    }
+
+    foundry.utils.mergeObject(this.material, formData);
   }
 
   /**
@@ -383,37 +385,27 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
    *
    * @private
    * @this {MaterialSelector}
-   * @param {SubmitEvent} event                   The originating form submission event
-   * @param {HTMLFormElement} form                The form element that was submitted
-   * @param {FormDataExtended} formData           Processed data for the submitted form
+   * @param {PointerEvent} event                   The originating form submission event
+   * @param {HTMLElement} target
    * @returns {Promise<void>}
    */
-  static async _updateDocument(event, form, formData) {
+  static async _onSave(event, target) {
     this.close({ force: true });
 
-    const materials = foundry.utils.getProperty(foundry.utils.expandObject(formData.object), this.path);
-    materials.addon ??= {};
+    const isAction = this.document instanceof pf1.models.components.Action;
 
-    materials.addon = Object.values(materials.addon).filter((v) => !!v);
+    const formData = new foundry.applications.ux.FormDataExtended(this.form);
+    this.#mergeFormData(foundry.utils.expandObject(formData.object));
 
-    const material = this.material;
-
-    foundry.utils.mergeObject(material, {
-      base: materials.base ?? {},
-      normal: materials.normal,
-      addons: new Set(materials.addon),
-    });
-
-    const { base, normal, addons } = material;
+    const { base, normal, addons, countAs } = this.material;
     const updateData = {
-      [this.path]: {
-        normal,
-        addon: this.document instanceof pf1.models.components.Action ? addons : [...addons],
-      },
+      normal,
+      addon: [...addons],
     };
 
-    if (this.hasBase) updateData[this.path].base = base;
+    if (this.hasBase) updateData.base = base;
+    else updateData.countAs = [...countAs];
 
-    await this.document.update(updateData);
+    await this.document.update({ [this.path]: updateData });
   }
 }

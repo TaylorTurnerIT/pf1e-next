@@ -1,13 +1,13 @@
 export type MaterialData = {
   base?: {
-    value?: Materials;
+    value?: MaterialTypes;
     custom?: boolean;
   };
   normal?: {
-    value?: Materials;
+    value?: MaterialTypes;
     custom?: boolean;
   };
-  addon?: Array<Materials>;
+  addon?: Array<MaterialTypes>;
 };
 
 export type AmmoData = {

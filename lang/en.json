@@ -1946,6 +1946,8 @@
       "Addon": "Add-on",
       "NormalOverride": "Material Override",
       "AddonOverride": "Add-on Overrides",
+      "NoAddons": "No available add-ons.",
+      "CountsAs": "Counts As",
       "Types": {
         "abysium": "Abysium",
         "adamantine": "Adamantine",

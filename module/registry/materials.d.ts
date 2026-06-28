@@ -15,7 +15,7 @@ declare module "./materials.mjs" {
      *
      * For example, mithral counts as silver in all regards, there is nothing that has DR penetrated by mithral specifically.
      */
-    treatedAs: string;
+    treatedAs: MaterialTypes;
     /**
      * Is add-on material
      */
@@ -35,7 +35,7 @@ declare module "./materials.mjs" {
     /**
      * Materials this can be added on top of
      */
-    baseMaterial: Set<string>;
+    baseMaterial: Set<MaterialTypes>;
     hardness: number;
     hardnessMultiplier: number;
     healthPerInch: number;

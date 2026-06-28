@@ -238,13 +238,7 @@ declare module "./action.mjs" {
     enh: {
       value?: number;
     };
-    material: {
-      normal: {
-        value: string;
-        custom: boolean;
-      };
-      addon: Set<String>;
-    };
+    material: Omit<MaterialInfo, "base">;
     targets?: {
       enabled?: boolean;
       disposition?: TargetDisposition;

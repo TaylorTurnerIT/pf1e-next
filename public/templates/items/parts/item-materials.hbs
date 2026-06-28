@@ -3,7 +3,7 @@
   <div class="form-fields">
     <ul class="traits-list tag-list">
       {{#if hasBase}}
-        {{!-- Base Material --}}
+        {{!-- Base --}}
         {{#if material.base.value.length}}
           <li class="tag" data-tooltip="PF1.Materials.Base">
             {{#if material.base.custom}}
@@ -15,9 +15,9 @@
         {{/if}}
       {{/if}}
 
-      {{!-- Normal Material --}}
+      {{!-- Special --}}
       {{#if material.normal.value.length}}
-        <li class="tag" data-tooltip="{{#unless isAction}}PF1.Materials.Normal{{else}}PF1.Materials.NormalOverride{{/unless}}">
+        <li class="tag normal-material" data-tooltip="{{#unless isAction}}PF1.Materials.Normal{{else}}PF1.Materials.NormalOverride{{/unless}}">
           {{#if material.normal.custom}}
             {{material.normal.value}}
           {{else}}
@@ -26,9 +26,16 @@
         </li>
       {{/if}}
 
-      {{!-- Material Addon --}}
+      {{!-- Addons --}}
       {{#each material.addon}}
-        <li class="tag" data-tooltip="{{#unless isAction}}PF1.Materials.Addon{{else}}PF1.Materials.AddonOverride{{/unless}}">
+        <li class="tag addon-material" data-tooltip="{{#unless isAction}}PF1.Materials.Addon{{else}}PF1.Materials.AddonOverride{{/unless}}">
+          {{localize (concat "PF1.Materials.Types." this)}}
+        </li>
+      {{/each}}
+
+      {{!-- Count As --}}
+      {{#each material.countAs}}
+        <li class="tag counts-as-material" data-tooltip="PF1.Materials.CountsAs">
           {{localize (concat "PF1.Materials.Types." this)}}
         </li>
       {{/each}}

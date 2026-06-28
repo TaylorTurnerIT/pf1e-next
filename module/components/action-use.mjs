@@ -1522,6 +1522,12 @@ export class ActionUse {
     return CONFIG.ux.TextEditor.enrichHTML(content, enrichOptions);
   }
 
+  #getMaterialName(materialId) {
+    const material = pf1.registry.materials.get(materialId);
+    if (material) return material.shortName || material.name;
+    return materialId;
+  }
+
   /**
    * Adds generic property labels to an attack's chat card.
    *
@@ -1566,14 +1572,19 @@ export class ActionUse {
     if (this.shared.touch) properties.push(game.i18n.localize("PF1.TouchAttackShort"));
 
     // Add info for material
-    const materialKey = this.action.normalMaterial;
-    if (materialKey) {
-      properties.push(pf1.registry.materials.get(materialKey)?.name ?? materialKey);
+    const materialId = this.action.normalMaterial;
+    if (materialId) {
+      properties.push(this.#getMaterialName(materialId));
     }
 
     const materialAddons = this.action.addonMaterial;
     if (materialAddons?.size) {
-      properties.push(...materialAddons.map((addon) => pf1.registry.materials.get(addon)?.name ?? addon));
+      properties.push([...materialAddons].map((addon) => this.#getMaterialName(addon)));
+    }
+
+    const countAs = this.action.material?.countAs;
+    if (countAs?.size) {
+      properties.push([...countAs].map((casm) => this.#getMaterialName(casm)));
     }
 
     // Add info for alignments
@@ -1655,8 +1666,23 @@ export class ActionUse {
       targets: this.shared.targets?.map((t) => t.document.uuid) || [],
       config: {
         critMult: this.shared.rollData.critMult,
+        material: undefined,
       },
     };
+
+    // Gather material info
+    const materials = new Set();
+    const materialId = this.action.normalMaterial;
+    if (materialId) materials.add(materialId);
+    const materialAddons = this.action.addonMaterial;
+    if (materialAddons.size) {
+      for (const madd of materialAddons) materials.add(madd);
+    }
+    const countAs = this.action.material.countAs;
+    if (countAs.size) {
+      for (const casm of countAs) materials.add(casm);
+    }
+    if (materials.size) metadata.config.material = [...materials];
 
     // Mark as nonlethal
     if (this.action.nonlethal) metadata.config.nonlethal = true;

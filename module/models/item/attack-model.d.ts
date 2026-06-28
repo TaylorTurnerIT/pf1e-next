@@ -27,7 +27,7 @@ declare module "./attack-model.mjs" {
     class?: Slug;
 
     // Factory produced fields
-    material: MaterialData;
+    material: Omit<MaterialInfo, "countAs">;
     ammo: AmmoData;
     uses: ResourceData;
   }
@@ -51,7 +51,7 @@ declare module "./attack-model.mjs" {
     class?: Slug;
 
     // Factory produced fields
-    material: MaterialData;
+    material: Omit<MaterialData, "countAs">;
     ammo: AmmoData;
     uses: ResourceData;
   };

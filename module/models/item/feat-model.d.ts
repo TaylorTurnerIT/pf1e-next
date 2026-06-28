@@ -26,7 +26,7 @@ declare module "./feat-model.mjs" {
     class?: Slug;
 
     // Factory provided types
-    material: MaterialData;
+    material: Omit<MaterialData, "countAs">;
     ammo: AmmoData;
     uses: ResourceData;
   }

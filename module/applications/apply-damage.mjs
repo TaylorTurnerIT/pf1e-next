@@ -511,19 +511,25 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
 
     // Handle materials
     const materials = this.materials;
-    // Base material
-    const material = pf1.registry.materials.get(action?.normalMaterial);
-    if (material) {
-      materials.add(material.id);
-      if (material.treatedAs) materials.add(material.treatedAs);
+    // Explicit materials given
+    if (this.options.material) {
+      for (const matId of this.options.material) materials.add(matId);
+    }
+    // Dig up materials from linked action
+    else {
+      const material = pf1.registry.materials.get(action?.normalMaterial);
+      if (material) materials.add(material.id);
+
+      for (const addonId of action.addonMaterial) {
+        const am = pf1.registry.materials.get(action?.normalMaterial);
+        if (am) materials.add(addonId);
+      }
     }
 
-    // Addon materials
-    for (const addon of action.addonMaterial) {
-      materials.add(addon);
-      /** @type {pf1.registry.Material} */
-      const am = pf1.registry.materials.get(addon);
-      if (am?.treatedAs) materials.add(am.treatedAs);
+    // Fill in treated-as materials
+    for (const matId of materials) {
+      const material = pf1.registry.materials.get(matId);
+      if (material?.treatedAs) materials.add(material.treatedAs);
     }
 
     // Add special marker for adamantine

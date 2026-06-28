@@ -1,0 +1,5 @@
+{
+  "issue": "4484,4605",
+  "type": "Changelog",
+  "message": "_Action_ material can have now additional _Counts As_ additons for what they behave as but aren't made of, for example monk unarmed strikes counting as silver."
+}

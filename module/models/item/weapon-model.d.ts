@@ -24,7 +24,7 @@ declare module "./weapon-model.mjs" {
     properties?: Record<WeaponProperty, boolean>;
 
     // Factory types
-    material: MaterialData;
+    material: Omit<MaterialData, "countAs">;
     ammo: AmmoData;
     uses: ResourceData;
   }

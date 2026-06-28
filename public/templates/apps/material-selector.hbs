@@ -2,52 +2,50 @@
 <div class="form-group material">
   <label>{{localize label}}</label>
   <div class="form-fields">
-    {{#if custom}}
-      <input type="text" name="{{value_name}}" value="{{value}}" placeholder="{{localize label}}" {{disabled disabled}} required>
+    {{#if custom.value}}
+      <input type="text" name="{{normal.name}}" value="{{normal.value}}" placeholder="{{localize label}}" {{disabled disabled}} required>
     {{else}}
-      <select name="{{value_name}}" {{disabled disabled}}>
-        {{selectOptions choices selected=value blank=(localize "PF1.None")}}
+      <select name="{{normal.name}}" {{disabled disabled}}>
+        {{selectOptions choices selected=normal.value blank=(localize "PF1.None")}}
       </select>
     {{/if}}
     <label class="checkbox">
-      <input type="checkbox" class="custom" name="{{custom_name}}" {{checked custom}} {{disabled disabled}}>
+      <input type="checkbox" class="custom" name="{{custom.name}}" {{checked custom.value}} {{disabled disabled}}>
       {{localize "PF1.Custom"}}
     </label>
   </div>
 </div>
 {{/inline}}
 
-{{#*inline "addons"}}
-<div class="addons">
-  <h4 class="form-header">
-    {{#if label}}
-      {{localize label}}
-    {{else}}
-      {{localize "PF1.Materials.Addon"}}
-    {{/if}}
-  </h4>
-  <ul class="material-list">
-    {{#each choices.addon}}
-    <li data-material="{{key}}">
-      <label class="checkbox">
-        <input type="checkbox" class="addon" value="{{value}}" name="{{../name}}.{{value}}" {{checked selected}}>
-        {{label}}
-      </label>
-    </li>
-    {{/each}}
-  </ul>
-</div>
-{{/inline}}
-
 <section class="main-content" data-tooltip-class="pf1">
   {{!-- Base Material --}}
-  {{> "material" label="PF1.Materials.Base" value_name=materials.basic.normal.name value=materials.basic.normal.value custom_name=materials.basic.custom.name custom=materials.basic.custom.value choices=choices.base disabled=(not hasBase)}}
+  {{> "material" base}}
 
-  {{!-- Chosen Material --}}
-  {{> "material" label="PF1.Materials.Normal" value_name=materials.normal.normal.name value=materials.normal.normal.value custom_name=materials.normal.custom.name custom=materials.normal.custom.value custom=normalCustom choices=choices.materials}}
+  {{!-- Special Material --}}
+  {{> "material" special}}
 
-  {{!-- Material Addon --}}
-  {{#if choices.addon.length}}
-    {{> "addons" label="PF1.Materials.Addon" name=materials.addons.name}}
-  {{/if}}
+  {{!-- Addons --}}
+  <div class="addons">
+    <h4>{{localize "PF1.Materials.Addon"}}</h4>
+    <ul class="material-list">
+      {{#each choices.addon}}
+      <li data-material="{{key}}">
+        <label class="checkbox">
+          <input type="checkbox" class="addon" value="{{value}}" name="addons.{{value}}" {{checked selected}}>
+          {{label}}
+        </label>
+      </li>
+      {{else}}
+      <p class="info">{{localize "PF1.Materials.NoAddons"}}</p>
+      {{/each}}
+    </ul>
+  </div>
+
+  {{! Count As }}
+  {{#unless hasBase}}
+  <div class="countAs">
+    <h4>{{localize "PF1.Materials.CountsAs"}}</h4>
+    {{formInput fields.set value=countAs.value name="countAs" options=choices.countAs}}
+  </div>
+  {{/unless}}
 </section>

@@ -219,6 +219,10 @@ interface TargetedApplyDamageOptions {
    */
   asWounds?: boolean;
   /**
+   * Material info
+   */
+  material?: Set<string>;
+  /**
    * Triggering event, if any.
    */
   event?: Event;
