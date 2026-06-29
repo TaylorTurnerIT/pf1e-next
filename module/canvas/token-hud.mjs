@@ -6,6 +6,9 @@
  * @since PF1 v11
  */
 export class TokenHUDPF extends CONFIG.Token.hudClass {
+  /** @type {AbortController} */
+  #controller;
+
   static PRELOAD_TEMPLATES = ["systems/pf1/templates/hud/quick-actions.hbs"];
 
   /** @hidden */
@@ -151,6 +154,9 @@ export class TokenHUDPF extends CONFIG.Token.hudClass {
     const actor = this.actor;
     if (!actor) return;
 
+    this.#controller?.abort();
+    this.#controller = new AbortController();
+
     for (const el of html.querySelectorAll(".token-quick-action")) {
       // Reach highlight on mouse hover
 
@@ -158,8 +164,14 @@ export class TokenHUDPF extends CONFIG.Token.hudClass {
       const action = item.defaultAction;
 
       if (action) {
-        el.addEventListener("pointerenter", () => pf1.canvas.attackReach.render(token, action), { passive: true });
-        el.addEventListener("pointerleave", () => pf1.canvas.attackReach.clear(), { passive: true });
+        el.addEventListener("pointerenter", () => pf1.canvas.attackReach.render(token, action), {
+          passive: true,
+          signal: this.#controller.signal,
+        });
+        el.addEventListener("pointerleave", () => pf1.canvas.attackReach.clear(), {
+          passive: true,
+          signal: this.#controller.signal,
+        });
       }
     }
   }
@@ -185,8 +197,7 @@ export class TokenHUDPF extends CONFIG.Token.hudClass {
       if (event.ctrlKey) {
         return item.displayCard({ token });
       } else {
-        const skipDialog = pf1.utils.internal.getSkipDialog("skipActionDialogs", event.shiftKey);
-        return item.use({ ev: event, token, skipDialog });
+        return item.use({ event, token });
       }
     }
     // Right-click
@@ -194,6 +205,18 @@ export class TokenHUDPF extends CONFIG.Token.hudClass {
       const item = actor.items.get(target.dataset.itemId);
       return item.sheet.render(true, { focus: true });
     }
+  }
+
+  /**
+   * @override
+   * @hidden
+   * @category Foundry API
+   */
+  _onClose(options) {
+    super._onClose(options);
+
+    this.#controller?.abort();
+    pf1.canvas.attackReach.clear();
   }
 
   /*

@@ -1,0 +1,5 @@
+{
+  "issue": "4901",
+  "type": "Bug Fixes",
+  "message": "Attack reach highlight could fail to clear when skipping action dialog."
+}
