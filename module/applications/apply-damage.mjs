@@ -847,10 +847,11 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
    * @param {ApplyDamageTarget} target - Target
    * @param {object} instance - Damage instance
    * @param {object} reduction - Reduction
+   * @param {number} available - Available reduction
    * @param {boolean} dr - Is this DR or ER?
    * @returns {number} - How much did this reduce?
    */
-  _applyReduction(target, instance, reduction, dr) {
+  _applyReduction(target, instance, reduction, dr = false) {
     if (instance.total <= 0) return 0;
     if (reduction.available <= 0) return 0;
 
@@ -866,7 +867,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
       overflow = Math.abs(reduction.available);
       reduction.available = 0; // Normalize to zero, meaningless detail as this makes no difference
     }
-    // No else, initial zero is correct if the damage was wholly consumed by reduction
+    // Nothing else, initial zero is correct if the damage was wholly consumed by reduction
 
     instance.total = overflow;
 
@@ -957,28 +958,43 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
    * Process reductions against available instances.
    *
    * @param {ApplyDamageTarget} target
-   * @param {object[]} instances
+   * @param {object[]} instances - Damage instances
    * @param {object[]} reductions
-   * @param {boolean} dr - Are these DR or ER?
+   * @param {boolean} [dr] - Are these DR or ER?
    * @returns {number} - Total reduction
    */
-  _processReductions(target, instances, reductions, dr) {
+  _processReductions(target, instances, reductions, dr = false) {
     let total = 0;
 
-    for (const r of reductions) {
-      if (!r.active) continue;
-      if (r.value <= 0) continue;
-      r.available = r.value;
+    let reductionLimit = 0;
+    if (dr) {
+      for (const r of reductions) {
+        if (r.value > reductionLimit) reductionLimit = r.value;
+      }
+    } else {
+      reductionLimit = Infinity;
+    }
+
+    for (const reduction of reductions) {
+      if (!reduction.active) continue;
+      if (reduction.value <= 0) continue;
+      reduction.available = Math.min(reduction.value, reductionLimit);
 
       for (const instance of instances) {
         if (instance.total <= 0) continue;
 
-        if (!this._isReducedBy(target, instance, r, dr)) continue;
+        if (!this._isReducedBy(target, instance, reduction, dr)) continue;
 
-        total += this._applyReduction(target, instance, r, dr);
+        // Already reduced more than this DR does
+        if (dr && reductionLimit <= 0) continue;
+
+        const reduced = this._applyReduction(target, instance, reduction, dr);
+        if (dr) reductionLimit -= reduced;
+
+        total += reduced;
 
         // Stop loop early if reduction ran out of juice
-        if (r.available <= 0) break;
+        if (reduction.available <= 0) break;
       }
     }
 
@@ -1069,6 +1085,8 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
 
       instance.typeIds = new Set(instance.types);
 
+      instance.reduced = 0;
+
       const types = instance.typeIds.map(
         (t) => pf1.registry.damageTypes.get(t) || { id: t, isPhysical: false, isEnergy: false }
       );
@@ -1109,7 +1127,8 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
 
       for (const instance of target.instances) {
         if (instance.isUntyped) continue;
-        hardness.reduced += this._applyReduction(target, instance, hardness);
+        const reduction = this._applyReduction(target, instance, hardness);
+        hardness.reduced += reduction;
         if (hardness.available <= 0) break;
       }
 

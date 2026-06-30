@@ -1,0 +1,5 @@
+{
+  "issue": "4996",
+  "type": "Bug Fixes",
+  "message": "Apply damage dialog incorrectly stacked DR instead of using the largest."
+}
