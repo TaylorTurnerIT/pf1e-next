@@ -585,6 +585,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     this.material.normal ??= {};
     this.material.normal.custom ??= false;
     this.material.addon ??= new Set();
+    this.material.countAs ??= new Set();
     this.alignments ??= {};
     this.alignments.lawful ??= null;
     this.alignments.chaotic ??= null;
