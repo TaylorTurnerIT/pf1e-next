@@ -9,7 +9,7 @@
 
 import { simpleGit } from "simple-git";
 import fs from "node:fs/promises";
-import yaml from "js-yaml";
+import * as yaml from "js-yaml";
 import { Listr } from "listr2";
 
 import * as utils from "./utils.mjs";

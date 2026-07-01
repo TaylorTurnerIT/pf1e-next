@@ -3,7 +3,7 @@
  */
 
 import fs from "node:fs";
-import YAML from "js-yaml";
+import * as yaml from "js-yaml";
 import { Listr, ListrErrorTypes } from "listr2";
 
 function scan(folder, recursive) {
@@ -55,9 +55,9 @@ async function scanPack(pack) {
 
     const entryPath = `${dirent.parentPath}/${dirent.name}`.replaceAll("\\", "/");
 
-    const data = await fs.promises.readFile(entryPath, { encoding: "utf8" });
-    const yaml = YAML.load(data);
-    const { _id: id, name, folder, _key } = yaml;
+    const contents = await fs.promises.readFile(entryPath, { encoding: "utf8" });
+    const yamlData = yaml.load(contents);
+    const { _id: id, name, folder, _key } = yamlData;
 
     const [_, collection] = _key.split("!");
 

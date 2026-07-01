@@ -5,7 +5,7 @@ import url from "node:url";
 import yargs from "yargs";
 import { Listr } from "listr2";
 import pc from "picocolors";
-import yaml from "js-yaml";
+import * as yaml from "js-yaml";
 import * as fvtt from "@foundryvtt/foundryvtt-cli";
 import { execFile } from "node:child_process";
 
