@@ -43,116 +43,102 @@
 
 {{!-- Attack table partial --}}
 {{#*inline "attackTable"}}
-  {{#unless atk.notesOnly}}
-    <table>
-      <thead>
-        {{#if atk.hasAttack}}
-        <tr>
-          <th class="attack-flavor" {{#if atk.hasCritConfirm}}colspan="4"{{else}}colspan="2"{{/if}}>
-            {{atk.attack.flavor}}
+  <table>
+    <thead>
+      {{#if atk.hasAttack}}
+      <tr>
+        <th class="attack-flavor" {{#if atk.hasCritConfirm}}colspan="4"{{else}}colspan="2"{{/if}}>
+          {{atk.attack.flavor}}
 
-            {{#if atk.attack.isStatic}}
-              {{! Take X }}
-              <i class="fa-solid fa-dice-d20" data-tooltip aria-label="{{localize "PF1.TakeX" number=atk.attack.natural}}"></i>
-            {{else if atk.attack.isAbnormal}}
-              {{! Something Weird }}
-              <i class="fa-solid fa-dice-d20" data-tooltip="PF1.CustomRollDesc"></i>
-            {{else}}
-              {{! Other Resolvers }}
-              {{#with atk.rollMethod}}
-                {{#if (and icon interactive)}}
-                <span class="method" data-tooltip aria-label="{{localize label}}">
-                  {{{icon}}}
-                </span>
-                {{/if}}
-              {{/with}}
-            {{/if}}
-          </th>
-        </tr>
+          {{#if atk.attack.isStatic}}
+            {{! Take X }}
+            <i class="fa-solid fa-dice-d20" data-tooltip aria-label="{{localize "PF1.TakeX" number=atk.attack.natural}}"></i>
+          {{else if atk.attack.isAbnormal}}
+            {{! Something Weird }}
+            <i class="fa-solid fa-dice-d20" data-tooltip="PF1.CustomRollDesc"></i>
+          {{else}}
+            {{! Other Resolvers }}
+            {{#with atk.rollMethod}}
+              {{#if (and icon interactive)}}
+              <span class="method" data-tooltip aria-label="{{localize label}}">
+                {{{icon}}}
+              </span>
+              {{/if}}
+            {{/with}}
+          {{/if}}
+        </th>
+      </tr>
+      {{#if atk.hasCritConfirm}}
+      <tr>
+        <th class="attack-flavor alt" colspan="2">{{atk.attack.flavor}}</th>
+        <th class="attack-flavor crit-confirm" colspan="2">{{atk.critConfirm.flavor}}</th>
+      </tr>
+      {{/if}}
+      {{else}}
+      <tr>
+        <th class="attack-damage" colspan="2">
+          {{atk.damage.flavor}}
+          <a class="attack-damage total fake-inline-roll inline-result" data-tooltip="PF1.Total">
+            {{atk.damage.total}}
+          </a>
+          {{> applyDamageButton damage=atk.damage isHealing=atk.isHealing nonlethal=atk.nonlethal}}
+        </th>
+      </tr>
+      {{/if}}
+    </thead>
+
+    <tbody>
+      {{#if atk.hasAttack}}
+      <tr class="attack">
+        <td {{#if atk.hasCritConfirm}}colspan="2"{{else}}colspan="4"{{/if}} class="roll normal">
+          {{{atk.attack.inlineRoll.outerHTML}}}
+        </td>
         {{#if atk.hasCritConfirm}}
-        <tr>
-          <th class="attack-flavor alt" colspan="2">{{atk.attack.flavor}}</th>
-          <th class="attack-flavor crit-confirm" colspan="2">{{atk.critConfirm.flavor}}</th>
-        </tr>
-        {{/if}}
-        {{else}}
-        <tr>
-          <th class="attack-damage" colspan="2">
-            {{atk.damage.flavor}}
-            <a class="attack-damage total fake-inline-roll inline-result" data-tooltip="PF1.Total">
-              {{atk.damage.total}}
-            </a>
-            {{> applyDamageButton damage=atk.damage isHealing=atk.isHealing nonlethal=atk.nonlethal}}
-          </th>
-        </tr>
-        {{/if}}
-      </thead>
-
-      <tbody>
-        {{#if atk.hasAttack}}
-        <tr class="attack">
-          <td {{#if atk.hasCritConfirm}}colspan="2"{{else}}colspan="4"{{/if}} class="roll normal">
-            {{{atk.attack.inlineRoll.outerHTML}}}
-          </td>
-          {{#if atk.hasCritConfirm}}
-          <td colspan="2" class="roll critical">
-            {{#if atk.critConfirm.armorAsDR}}
-            {{! Armor as DR – Defense DC }}
-            <span>{{localize "PF1.DefenseDC"}}:</span>
-            {{/if}}
-            {{{atk.critConfirm.inlineRoll.outerHTML}}}
-          </td>
+        <td colspan="2" class="roll critical">
+          {{#if atk.critConfirm.armorAsDR}}
+          {{! Armor as DR – Defense DC }}
+          <span>{{localize "PF1.DefenseDC"}}:</span>
           {{/if}}
-        </tr>
-
-        {{#if atk.hasDamage}}
-        <tr class="damage">
-          <th colspan="2" data-damage-type="normal">
-            {{atk.damage.flavor}}
-            <a class="fake-inline-roll inline-dsn-hidden inline-result" data-tooltip="PF1.Total">
-              {{atk.damage.total}}
-            </a>
-            {{> applyDamageButton damage=atk.damage isHealing=atk.isHealing nonlethal=atk.nonlethal type="normal"}}
-          </th>
-          {{#if atk.hasCritConfirm}}
-          <th colspan="2" data-damage-type="critical">
-            {{atk.critDamage.flavor}}
-            <a class="fake-inline-roll inline-dsn-hidden inline-result" data-tooltip="PF1.Total">
-              {{atk.critDamage.total}}
-            </a>
-            {{> applyDamageButton damage=atk.critDamage isHealing=atk.isHealing nonlethal=atk.nonlethal type="critical"}}
-          </th>
-          {{/if}}
-        </tr>
-
-        {{!-- Damage parts in an attack --}}
-        {{#each atk.damageRows as |dr|}}
-          {{> damageRow atk=../atk dr=dr}}
-        {{/each}}
+          {{{atk.critConfirm.inlineRoll.outerHTML}}}
+        </td>
         {{/if}}
+      </tr>
 
-        {{else}}
-
-        {{!-- Damage parts without an attack roll --}}
-        {{#each atk.damageRows as |dr|}}
-          {{> damageRow atk=../atk dr=dr}}
-        {{/each}}
+      {{#if atk.hasDamage}}
+      <tr class="damage">
+        <th colspan="2" data-damage-type="normal">
+          {{atk.damage.flavor}}
+          <a class="fake-inline-roll inline-dsn-hidden inline-result" data-tooltip="PF1.Total">
+            {{atk.damage.total}}
+          </a>
+          {{> applyDamageButton damage=atk.damage isHealing=atk.isHealing nonlethal=atk.nonlethal type="normal"}}
+        </th>
+        {{#if atk.hasCritConfirm}}
+        <th colspan="2" data-damage-type="critical">
+          {{atk.critDamage.flavor}}
+          <a class="fake-inline-roll inline-dsn-hidden inline-result" data-tooltip="PF1.Total">
+            {{atk.critDamage.total}}
+          </a>
+          {{> applyDamageButton damage=atk.critDamage isHealing=atk.isHealing nonlethal=atk.nonlethal type="critical"}}
+        </th>
         {{/if}}
-      </tbody>
-    </table>
-  {{else}}
-  {{#if atk.label}}
-    <table>
-      <thead>
-        <tr>
-          <th>
-            {{atk.label}}
-          </th>
-        </tr>
-      </thead>
-    </table>
-  {{/if}}
-  {{/unless}}
+      </tr>
+
+      {{!-- Damage parts in an attack --}}
+      {{#each atk.damageRows as |dr|}}
+        {{> damageRow atk=../atk dr=dr}}
+      {{/each}}
+      {{/if}}
+
+      {{else}}
+
+      {{!-- Damage parts without an attack roll --}}
+      {{#each atk.damageRows as |dr|}}
+        {{> damageRow atk=../atk dr=dr}}
+      {{/each}}
+      {{/if}}
+    </tbody>
+  </table>
 
   {{!-- Ammo --}}
   {{#if atk.ammo}}
@@ -187,13 +173,16 @@
 
   {{#each attacks as |atk idx|}}
   <div class="chat-attack" data-index="{{idx}}">
+    {{#unless atk.notesOnly}}
     {{> attackTable atk=atk}}
+    {{/unless}}
 
-    {{#if atk.hasCards}}
+    {{#if (or ../hasSave atk.hasCards)}}
     <hr>
 
     <div class="flexcol card-buttons">
-      {{#each atk.cards as |cardGroup|}}
+      {{#if atk.hasCards}}
+      {{~#each atk.cards as |cardGroup|}}
       <div class="card-button-group flexcol">
         <label>{{cardGroup.label}}</label>
         <div class="flexrow">
@@ -203,19 +192,13 @@
         </div>
       </div>
       {{/each}}
-      {{#if ../hasSave}}
+      {{/if}}
+
+      {{~#if ../hasSave}}
       <button data-action="save" data-dc="{{../save.dc}}" data-save="{{../save.type}}"
         {{#if ../save.gmSensitiveLabel}} data-gm-sensitive-inner="{{../save.gmSensitiveLabel}}"{{/if}}
         data-tags="{{item.tags}}">{{../save.label}}</button>
-      {{/if}}
-    </div>
-    {{else}}
-    <div class="card-button-group flexcol">
-      {{#if ../hasSave}}
-      <button data-action="save" data-dc="{{../save.dc}}" data-save="{{../save.type}}"
-        {{#if ../save.gmSensitiveLabel}} data-gm-sensitive-inner="{{../save.gmSensitiveLabel}}"{{/if}}
-        data-tags="{{item.tags}}">{{../save.label}}</button>
-      {{/if}}
+      {{/if~}}
     </div>
     {{/if}}
 

@@ -122,7 +122,7 @@ export class ActionData {
   /**
    * Array of attacks
    *
-   * @type {AttackInstance}
+   * @type {pf1.components.AttackInstance[]}
    */
   attacks = [];
   /**

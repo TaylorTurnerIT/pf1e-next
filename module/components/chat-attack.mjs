@@ -4,7 +4,12 @@ import { RollPF } from "@dice/roll.mjs";
 
 export class ChatAttack {
   /** @type {Action} */
-  action;
+  #action;
+  get action() {
+    return this.#action?.deref();
+  }
+
+  label;
 
   /** @type {pf1.components.ActionUse} */
   actionUse;
@@ -32,13 +37,24 @@ export class ChatAttack {
   /** @type {AmmoUsage | null} */
   ammo = null;
 
-  hasCards = false;
+  get hasCards() {
+    return !foundry.utils.isEmpty(this.cards);
+  }
+
   cards = {};
 
   /** @type {Array<ParsedContextNoteEntry>} */
   effectNotes = [];
   effectNotesHTML = "";
-  notesOnly = true;
+
+  /**
+   * Display notes instead of attack table
+   *
+   * @type {boolean}
+   */
+  get notesOnly() {
+    return !(this.hasDamage || this.hasAttack);
+  }
 
   targets = null;
 
@@ -102,11 +118,11 @@ export class ChatAttack {
   setAction(action) {
     if (action == null) {
       this.rollData = null;
-      this.action = null;
+      this.#action = null;
       return;
     }
 
-    this.action = action;
+    this.#action = new WeakRef(action);
     this.isHealing = action.isHealing;
 
     this.setRollData();
@@ -170,7 +186,6 @@ export class ChatAttack {
     const actor = this.action.actor;
 
     this.hasAttack = true;
-    this.notesOnly = false;
 
     const extraChanges = [];
 
@@ -263,9 +278,7 @@ export class ChatAttack {
     if (!this.action.item) return;
 
     this.hasDamage = true;
-    this.notesOnly = false;
-    let data = this.damage;
-    if (critical === true) data = this.critDamage;
+    const dmg = critical ? this.critDamage : this.damage;
 
     const rollData = foundry.utils.deepClone(this.rollData);
     // Enforce critical multiplier
@@ -275,7 +288,7 @@ export class ChatAttack {
     const repeatCount = critical ? Math.max(1, rollData.critMult - 1) : 1;
     for (let repeat = 0; repeat < repeatCount; ++repeat) {
       if (critical) rollData.critCount++;
-      data.rolls.push(
+      dmg.rolls.push(
         ...(await this.action.rollDamage({
           data: rollData,
           extraParts,
@@ -296,7 +309,7 @@ export class ChatAttack {
     }
 
     // Determine total damage
-    let totalDamage = data.rolls.reduce((cur, p) => {
+    let totalDamage = dmg.rolls.reduce((cur, p) => {
       return cur + p.total;
     }, 0);
     if (critical) {
@@ -319,8 +332,8 @@ export class ChatAttack {
     }
 
     // Finalize data
-    data.flavor = flavor;
-    data.total = totalDamage;
+    dmg.flavor = flavor;
+    dmg.total = totalDamage;
   }
 
   async addEffectNotes({ rollData } = {}) {
@@ -391,8 +404,6 @@ export class ChatAttack {
   }
 
   finalize() {
-    this.hasCards = Object.keys(this.cards).length > 0;
-
     // Determine damage rows for chat cards
     // this.damageRows = [];
     for (let a = 0; a < Math.max(this.damage.rolls.length, this.critDamage.rolls.length); a++) {

@@ -1,4 +1,3 @@
-import { AttackInstance } from "@components/action-use.mjs";
 import { RollPF } from "@dice/roll.mjs";
 import { NoAutocomplete } from "@app/mixins/no-autocomplete.mjs";
 
@@ -134,7 +133,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     return this.action;
   }
 
-  /** @type {AttackInstance[]} */
+  /** @type {pf1.components.AttackInstance[]} */
   get attacks() {
     return this.shared.attacks;
   }
@@ -689,7 +688,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
           break;
       }
 
-      const attack = new AttackInstance(this.LABELS[type], { abstract: true, type });
+      const attack = new pf1.components.AttackInstance(this.LABELS[type], { abstract: true, type });
       attack.attackBonusTotal = 0;
       this.attacks.splice(place, 0, attack);
       this.setAttackAmmo(place, this.action.item.system.ammo?.default);

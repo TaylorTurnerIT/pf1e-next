@@ -1,4 +1,3 @@
-import { ChatAttack } from "./chat-attack.mjs";
 import { RollPF } from "@dice/roll.mjs";
 
 const formatTextNotes = (notes) => notes?.map((text) => ({ text })) ?? [];
@@ -481,7 +480,7 @@ export class ActionUse {
     /** @type {Array<AttackInstance>} */
     const allAttacks = this.action
       .getAttacks({ full, rollData, conditionals: false, bonuses: false, resolve: false })
-      .map((atk) => new AttackInstance(atk.label, { bonuses: atk.bonuses }));
+      .map((atk) => new pf1.components.AttackInstance(atk.label, { bonuses: atk.bonuses }));
 
     // Set default ammo usage
     if (this.usesAmmo) {
@@ -616,7 +615,7 @@ export class ActionUse {
   }
 
   /**
-   * Update remaining ammo in {@link ChatAttack}s
+   * Update remaining ammo in {@link pf1.components.ChatAttack}s
    */
   updateAmmoUsage() {
     const actor = this.actor;
@@ -630,7 +629,8 @@ export class ActionUse {
       const chatAtk = atk.chatAttack;
       if (!chatAtk) continue;
 
-      const ammo = actor.items.get(ammoId)?.system.quantity || 0;
+      /** @type {number} */
+      const ammo = actor.items.get(ammoId)?.system.quantity;
       chatAtk.ammo.remaining = ammo;
       chatAtk.ammo.quantity = ammoCost;
     }
@@ -799,7 +799,6 @@ export class ActionUse {
     // Fill in ammo use details
     for (const attack of this.shared.attacks) {
       if (!attack.hasAmmo) continue;
-      /** @type {ChatAttack} */
       const atk = attack.chatAttack;
       if (!atk) continue;
 
@@ -874,7 +873,7 @@ export class ActionUse {
       rollData.attackCount = index + attackCountOffset;
 
       // Create attack object
-      const attack = new ChatAttack(this.action, {
+      const attack = new pf1.components.ChatAttack(this.action, {
         label: atk.label,
         rollData,
         targets: game.user.targets,
@@ -945,7 +944,7 @@ export class ActionUse {
       "damage.normal": this.shared.conditionalPartsCommon["damage.allDamage.normal"] ?? [],
     };
 
-    const attack = new ChatAttack(this.action, {
+    const attack = new pf1.components.ChatAttack(this.action, {
       rollData: this.rollData,
       primaryAttack: this.shared.primaryAttack,
       actionUse: this,
@@ -1018,7 +1017,7 @@ export class ActionUse {
   }
 
   async addEmptyAttack() {
-    const attack = new ChatAttack(this.action, {
+    const attack = new pf1.components.ChatAttack(this.action, {
       rollData: this.shared.rollData,
       primaryAttack: this.shared.primaryAttack,
       actionUse: this,
@@ -1696,38 +1695,38 @@ export class ActionUse {
     }
 
     // Add attack rolls
-    for (let attackIndex = 0; attackIndex < this.shared.chatAttacks.length; attackIndex++) {
-      const chatAttack = this.shared.chatAttacks[attackIndex];
-      const attackRolls = { attack: null, damage: [], critConfirm: null, critDamage: [] };
+    for (let idx = 0; idx < this.shared.chatAttacks.length; idx++) {
+      const atk = this.shared.chatAttacks[idx];
+      const rolls = { attack: null, damage: [], critConfirm: null, critDamage: [] };
       // Add attack roll
-      if (chatAttack.attack) attackRolls.attack = chatAttack.attack.toJSON();
+      if (atk.attack) rolls.attack = atk.attack.toJSON();
       // Add damage rolls
-      if (chatAttack.damage.rolls.length) {
-        for (let damageIndex = 0; damageIndex < chatAttack.damage.rolls.length; damageIndex++) {
-          const damageRoll = chatAttack.damage.rolls[damageIndex];
-          attackRolls.damage[damageIndex] = damageRoll.toJSON();
+      if (atk.damage.rolls.length) {
+        for (let dIdx = 0; dIdx < atk.damage.rolls.length; dIdx++) {
+          const damageRoll = atk.damage.rolls[dIdx];
+          rolls.damage[dIdx] = damageRoll.toJSON();
         }
       }
       // Add critical confirmation roll
-      if (chatAttack.critConfirm) attackRolls.critConfirm = chatAttack.critConfirm.toJSON();
+      if (atk.critConfirm) rolls.critConfirm = atk.critConfirm.toJSON();
       // Add critical damage rolls
-      if (chatAttack.critDamage.rolls.length) {
-        for (let damageIndex = 0; damageIndex < chatAttack.critDamage.rolls.length; damageIndex++) {
-          const damageRoll = chatAttack.critDamage.rolls[damageIndex];
-          attackRolls.critDamage[damageIndex] = damageRoll.toJSON();
+      if (atk.critDamage.rolls.length) {
+        for (let dIdx = 0; dIdx < atk.critDamage.rolls.length; dIdx++) {
+          const damageRoll = atk.critDamage.rolls[dIdx];
+          rolls.critDamage[dIdx] = damageRoll.toJSON();
         }
       }
 
       // Record used ammo ID and quantity
-      if (chatAttack.ammo?.id) {
-        attackRolls.ammo = {
-          id: chatAttack.ammo.id,
+      if (atk.ammo?.id) {
+        rolls.ammo = {
+          id: atk.ammo.id,
           quantity: this.action.ammo.cost,
-          misfire: chatAttack.ammo.misfire ?? false,
+          misfire: atk.ammo.misfire ?? false,
         };
       }
 
-      metadata.rolls.attacks[attackIndex] = attackRolls;
+      metadata.rolls.attacks[idx] = rolls;
     }
 
     // Add miscellaneous metadata
@@ -1981,7 +1980,7 @@ export class ActionUse {
       foundry.utils.mergeObject(this.shared.formData, form);
     }
 
-    // Alter roll data
+    // Apply configuration
     await this.applyConfig();
 
     // Filter out attacks without ammo usage (out of ammo)
@@ -2141,138 +2140,5 @@ export class ActionUse {
 
     console.debug('PF1 | Action "%s (%s)" completed.', this.item.name, this.action.name);
     return this;
-  }
-}
-
-/**
- * TODO: Remove this
- *
- * @internal
- */
-export class AttackInstance {
-  /** @type {string | null} */
-  type;
-
-  /** @type {string} */
-  label;
-
-  /** @type {Array<{value:string}>} */
-  bonuses = [];
-
-  /**
-   * Active Bonus Formulas
-   *
-   * @returns {Array<{value:string}>}
-   */
-  get activeBonuses() {
-    return this.bonuses.filter((b) => b.value !== null).map((b) => b.value);
-  }
-
-  /** @type {boolean} */
-  abstract;
-
-  /** @type {AttackAmmo | null} */
-  ammo = null;
-
-  /** @type {number} */
-  chargeCost = null;
-
-  /** @type {ChatAttack} */
-  chatAttack = null;
-
-  /** @type {boolean} */
-  get hasAmmo() {
-    return !!this.ammo;
-  }
-
-  constructor(label, { bonuses = [], ammo = null, abstract = false, type = null } = {}) {
-    this.label = label;
-
-    this.bonuses = bonuses;
-
-    this.ammo = ammo;
-    this.abstract = abstract ?? false;
-    this.type = type;
-
-    this._resolveBonuses();
-  }
-
-  /**
-   * @experimental
-   * @internal
-   */
-  _resolveBonuses() {
-    // TODO: Don't merge here yet so later evaluation can do it instead
-
-    for (const bonus of this.bonuses) {
-      bonus.result = this._resolveBonus(bonus.formula);
-      // Non-zero
-      if (bonus.result) {
-        bonus.value = pf1.utils.formula.combineFlavor(`${bonus.result}`, bonus.flavor);
-      }
-      // False (non-deterministic)
-      else if (bonus.result === false) {
-        bonus.value = pf1.utils.formula.combineFlavor(bonus.formula, bonus.flavor);
-      }
-      // Zero
-      else {
-        bonus.value = null;
-      }
-    }
-  }
-
-  /**
-   * @experimental
-   * @internal
-   * @param {string} formula
-   * @returns {boolean | number} - Number if deterministic, false otherwise
-   */
-  _resolveBonus(formula) {
-    // Ignore formulas with variables
-    const baseFormula = pf1.utils.formula.unflair(formula);
-    if (baseFormula.includes("@")) return false;
-
-    const roll = Roll.create(formula);
-
-    // Ignore bonuses with dice
-    if (!roll.isDeterministic) return false;
-
-    // Drop anything that resolves to zero
-    return roll.evaluateSync().total;
-  }
-
-  /**
-   * @deprecated
-   * @category Deprecated
-   * @type {string}
-   */
-  get attackBonus() {
-    foundry.utils.logCompatibilityWarning(
-      "AttackInstance#attackBonus is deprecated in favor of AttackInstance#bonuses and AttackInstance#activeBonuses",
-      {
-        since: "PF1 vNEXT",
-        until: "PF1 vNEXT+1",
-      }
-    );
-    // Attempt to return what old code expected
-    if (this.bonuses.length === 0) return "";
-    if (this.bonuses.length > 1) return `(${this.activeBonuses.join(" + ")})`;
-    return this.activeBonuses.at(-1);
-  }
-
-  /* ----- DEPRECATED ----- */
-
-  /**
-   * @deprecated
-   * @category Deprecated
-   * @returns {typeof this.shared.formData}
-   */
-  get formData() {
-    foundry.utils.logCompatibilityWarning("ActionUse#formData is deprecated in favor of ActionUse#shared.formData", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
-    });
-
-    return this.shared.formData;
   }
 }
