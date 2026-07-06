@@ -1754,7 +1754,12 @@ export class ItemPF extends foundry.documents.Item {
       }
     }
 
-    const content = await this.getDescription({ header: false, identified: false, rollData });
+    const content = await this.getDescription({
+      header: false,
+      identified: false,
+      rollData,
+      container: header !== false,
+    });
     if (content) {
       const tempBody = document.createElement("div");
       tempBody.innerHTML = await foundry.applications.ux.TextEditor.implementation.enrichHTML(content, options);

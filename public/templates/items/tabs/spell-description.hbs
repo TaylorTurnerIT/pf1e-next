@@ -1,10 +1,12 @@
 <section class="tab description {{tabs.primary.description.cssClass}}" data-group="primary" data-tab="description">
-  {{{descriptionHTML.header}}}
+  <div class="description-sections">
+    {{{descriptionHTML.header}}}
 
-  {{!-- Spell Description --}}
-  <h2>{{localize "PF1.Description"}}</h2>
+    {{!-- Spell Description --}}
+    <h2>{{localize "PF1.Description"}}</h2>
 
-  {{formInput @root.schema.fields.description.fields.value value=source.description.value enriched=@root.descriptionHTML.identified toggled=true disabled=@root.disabled}}
+    {{formInput @root.schema.fields.description.fields.value value=source.description.value enriched=@root.descriptionHTML.identified toggled=true disabled=@root.disabled}}
+  </div>
 
   {{> "systems/pf1/templates/items/parts/item-instructions.hbs"}}
 </section>

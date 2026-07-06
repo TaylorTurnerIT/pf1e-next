@@ -576,7 +576,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
 
     const pIdentDesc = showIdentified
       ? await this.item
-          .getDescription({ ...descOpts, body: true, identified: true })
+          .getDescription({ ...descOpts, body: true, identified: true, container: false })
           .then(async (desc) => await CONFIG.ux.TextEditor.enrichHTML(desc, enrichOptions))
           .then((html) => {
             context.descriptionHTML.identified = html;
@@ -585,7 +585,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
 
     let pUnidentDesc;
     if ("unidentified" in system.schema.fields.description.fields) {
-      const descOptsUnident = { ...descOpts, body: true, identified: false };
+      const descOptsUnident = { ...descOpts, body: true, identified: false, container: false };
 
       pUnidentDesc = await this.item
         .getDescription(descOptsUnident)

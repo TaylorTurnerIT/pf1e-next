@@ -114,6 +114,7 @@ export class LootModel extends PhysicalItemModel {
     isolated = false,
     identified = false,
     placeholder = true,
+    container = true,
   } = {}) {
     const headerContent =
       header && identified
@@ -132,16 +133,18 @@ export class LootModel extends PhysicalItemModel {
         bodyContent = noDesc;
       }
 
-      const elem = document.createElement("section");
-      elem.classList.add("description-content");
-      elem.innerHTML = bodyContent;
+      if (container) {
+        const elem = document.createElement("section");
+        elem.classList.add("description-body");
+        elem.innerHTML = bodyContent;
 
-      if (headerContent) {
-        const separator = `<h3 class="description-header">${game.i18n.localize("PF1.Description")}</h3>`;
-        elem.insertAdjacentHTML("afterbegin", separator);
+        if (headerContent) {
+          const separator = `<h3 class="description-header">${game.i18n.localize("PF1.Description")}</h3>`;
+          elem.insertAdjacentHTML("afterbegin", separator);
+        }
+
+        bodyContent = elem.outerHTML;
       }
-
-      bodyContent = elem.outerHTML;
     }
 
     return headerContent + bodyContent;

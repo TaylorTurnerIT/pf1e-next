@@ -30,7 +30,8 @@ a.pf1-enriched {
     word-break: break-all;
 
     background-color: var(--pf1-bg-dark-0);
-    padding: 0 3px;
+    padding: 0;
+    /* padding: 0 3px; */
     border-radius: 0.5em;
 
     cursor: initial;

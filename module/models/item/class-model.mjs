@@ -474,6 +474,7 @@ export class ClassModel extends BaseItemModel {
     footer = true,
     isolated = false,
     placeholder = true,
+    container = true,
   } = {}) {
     let bodyContent = "";
     if (body) {
@@ -483,11 +484,12 @@ export class ClassModel extends BaseItemModel {
         bodyContent = noDesc;
       }
 
-      const elem = document.createElement("section");
-      elem.classList.add("description-content");
-      elem.innerHTML = bodyContent;
-
-      bodyContent = elem.outerHTML;
+      if (container) {
+        const elem = document.createElement("section");
+        elem.classList.add("description-body");
+        elem.innerHTML = bodyContent;
+        bodyContent = elem.outerHTML;
+      }
     }
 
     const footerContent = footer

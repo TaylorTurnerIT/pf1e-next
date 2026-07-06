@@ -1,7 +1,5 @@
 .pf1.sheet.item {
   :where(.window-content) {
-    .tab {
-      padding: 0.3rem;
-    }
+    .tab {}
   }
 }

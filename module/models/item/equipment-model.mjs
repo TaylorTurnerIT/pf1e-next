@@ -569,9 +569,7 @@ export class EquipmentModel extends PhysicalItemModel {
     return labels;
   }
 
-  /**
-   * @inheritDoc
-   */
+  /** @inheritDoc */
   async getDescription({
     chatcard = false,
     data = {},
@@ -582,6 +580,7 @@ export class EquipmentModel extends PhysicalItemModel {
     isolated = false,
     identified = false,
     placeholder = true,
+    container = true,
   } = {}) {
     const headerContent = header
       ? pf1.utils.handlebars.renderCachedTemplate("systems/pf1/templates/items/description/equipment-header.hbs", {
@@ -599,16 +598,18 @@ export class EquipmentModel extends PhysicalItemModel {
         bodyContent = noDesc;
       }
 
-      const elem = document.createElement("section");
-      elem.classList.add("description-content");
-      elem.innerHTML = bodyContent;
+      if (container) {
+        const elem = document.createElement("section");
+        elem.classList.add("description-body");
+        elem.innerHTML = bodyContent;
 
-      if (header) {
-        const separator = `<h3 class="description-header">${game.i18n.localize("PF1.Description")}</h3>`;
-        elem.insertAdjacentHTML("afterbegin", separator);
+        if (header) {
+          const separator = `<h3 class="description-header">${game.i18n.localize("PF1.Description")}</h3>`;
+          elem.insertAdjacentHTML("afterbegin", separator);
+        }
+
+        bodyContent = elem.outerHTML;
       }
-
-      bodyContent = elem.outerHTML;
     }
 
     return headerContent + bodyContent;

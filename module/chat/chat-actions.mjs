@@ -179,7 +179,7 @@ export class Actions {
     /** @type {HTMLElement} */
     const msgContent = target.closest(".message-content");
     const content = msgContent.querySelector(".card-content");
-    const desc = content.querySelector(".description-content");
+    const desc = content.querySelector(".description-body");
     if (desc?.classList.contains("hidden")) {
       desc.classList.toggle("hidden");
     } else if (content.classList.contains("hidden")) {

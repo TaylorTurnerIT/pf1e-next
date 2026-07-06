@@ -220,6 +220,7 @@ export class ImplantModel extends PhysicalItemModel {
     body = true,
     isolated = false,
     placeholder = true,
+    container = true,
   } = {}) {
     const headerContent = header
       ? pf1.utils.handlebars.renderCachedTemplate("systems/pf1/templates/items/description/implant-header.hbs", {
@@ -237,16 +238,18 @@ export class ImplantModel extends PhysicalItemModel {
         bodyContent = noDesc;
       }
 
-      const elem = document.createElement("section");
-      elem.classList.add("description-content");
-      elem.innerHTML = bodyContent;
+      if (container) {
+        const elem = document.createElement("section");
+        elem.classList.add("description-body");
+        elem.innerHTML = bodyContent;
 
-      if (header) {
-        const separator = `<h3 class="description-header">${game.i18n.localize("PF1.Description")}</h3>`;
-        elem.insertAdjacentHTML("afterbegin", separator);
+        if (header) {
+          const separator = `<h3 class="description-header">${game.i18n.localize("PF1.Description")}</h3>`;
+          elem.insertAdjacentHTML("afterbegin", separator);
+        }
+
+        bodyContent = elem.outerHTML;
       }
-
-      bodyContent = elem.outerHTML;
     }
 
     return headerContent + bodyContent;

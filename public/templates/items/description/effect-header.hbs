@@ -1,5 +1,5 @@
+{{#if labels.hasEffect}}
 <header class="statistics effect">
-  {{#if labels.hasEffect}}
   {{#if labels.activation}}
   <div class="activation">
     {{#if labels.activation}}<div class="activation detail"><label>{{localize "PF1.ActionUsage"}}</label> <span>{{{labels.activation}}}</span></div>{{/if}}
@@ -21,5 +21,5 @@
     </div>
     {{/if}}
   </div>
-  {{/if}}
 </header>
+{{/if}}

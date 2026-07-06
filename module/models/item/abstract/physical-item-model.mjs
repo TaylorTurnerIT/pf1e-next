@@ -1273,7 +1273,7 @@ export class PhysicalItemModel extends ActionItemModel {
   }
 
   /** @inheritDoc */
-  async getDescription({ body = true, identified = false, placeholder = true } = {}) {
+  async getDescription({ body = true, identified = false, placeholder = true, container = true } = {}) {
     let bodyContent = "";
 
     if (body) {
@@ -1283,11 +1283,13 @@ export class PhysicalItemModel extends ActionItemModel {
         bodyContent = noDesc;
       }
 
-      const elem = document.createElement("section");
-      elem.classList.add("description-content");
-      elem.innerHTML = bodyContent;
+      if (container) {
+        const elem = document.createElement("section");
+        elem.classList.add("description-body");
+        elem.innerHTML = bodyContent;
 
-      bodyContent = elem.outerHTML;
+        bodyContent = elem.outerHTML;
+      }
     }
 
     return bodyContent;

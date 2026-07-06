@@ -12,7 +12,9 @@
       }
     }
 
-    .description-sections {
+    > .description-sections {
+      display: flex;
+      flex-flow: column nowrap;
       flex: 1;
 
       overflow: hidden auto;

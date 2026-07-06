@@ -386,6 +386,7 @@ export class AttackModel extends ActionItemModel {
     body = true,
     isolated = false,
     placeholder = true,
+    container = true,
   } = {}) {
     const headerContent = header
       ? pf1.utils.handlebars.renderCachedTemplate("systems/pf1/templates/items/description/attack-header.hbs", {
@@ -403,10 +404,12 @@ export class AttackModel extends ActionItemModel {
         bodyContent = noDesc;
       }
 
-      const elem = document.createElement("section");
-      elem.classList.add("description-content");
-      elem.innerHTML = bodyContent;
-      bodyContent = elem.outerHTML;
+      if (container) {
+        const elem = document.createElement("section");
+        elem.classList.add("description-body");
+        elem.innerHTML = bodyContent;
+        bodyContent = elem.outerHTML;
+      }
     }
 
     return headerContent + bodyContent;

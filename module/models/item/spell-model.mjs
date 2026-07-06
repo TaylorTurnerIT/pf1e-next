@@ -1261,6 +1261,7 @@ export class SpellModel extends ActionItemModel {
     body = true,
     isolated = false,
     placeholder = true,
+    container = true,
   } = {}) {
     let bodyContent = "";
     if (body) {
@@ -1270,16 +1271,18 @@ export class SpellModel extends ActionItemModel {
         bodyContent = noDesc;
       }
 
-      const elem = document.createElement("section");
-      elem.classList.add("description-content");
-      elem.innerHTML = bodyContent;
+      if (container) {
+        const elem = document.createElement("section");
+        elem.classList.add("description-body");
+        elem.innerHTML = bodyContent;
 
-      if (header) {
-        const separator = `<h3 class="description-header">${game.i18n.localize("PF1.Description")}</h3>`;
-        elem.insertAdjacentHTML("afterbegin", separator);
+        if (header) {
+          const separator = `<h3 class="description-header">${game.i18n.localize("PF1.Description")}</h3>`;
+          elem.insertAdjacentHTML("afterbegin", separator);
+        }
+
+        bodyContent = elem.outerHTML;
       }
-
-      bodyContent = elem.outerHTML;
     }
 
     let headerContent = "";

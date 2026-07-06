@@ -901,6 +901,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
    * @param {string} [options.actionId] - Action ID
    * @param {boolean} [options.isolated] - Passed to {@link _getDescriptionData}
    * @param {boolean} [options.placeholder] - Include placeholder for no description
+   * @param {boolean} [options.container] - Include containing elements.
    * @returns {Promise<string>} - Full description.
    */
   async getDescription({
@@ -913,6 +914,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     isolated = false,
     identified = false,
     placeholder = true,
+    container = true,
   } = {}) {
     let bodyContent = "";
 
@@ -923,11 +925,13 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
         bodyContent = noDesc;
       }
 
-      const elem = document.createElement("section");
-      elem.classList.add("description-content");
-      elem.innerHTML = bodyContent;
+      if (container) {
+        const elem = document.createElement("section");
+        elem.classList.add("description-body");
+        elem.innerHTML = bodyContent;
 
-      bodyContent = elem.outerHTML;
+        bodyContent = elem.outerHTML;
+      }
     }
 
     return bodyContent;
