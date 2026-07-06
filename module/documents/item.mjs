@@ -302,8 +302,7 @@ export class ItemPF extends foundry.documents.Item {
     // Call 'toggle' script calls
     let state = null;
     if (this.type === "buff") state = changed.system?.active;
-    else if (this.type === "feat" && changed.system?.disabled !== undefined)
-      state = changed.system.disabled === true ? false : true;
+    else if (this.type === "feat" && changed.system?.disabled !== undefined) state = changed.system.disabled !== true;
     if (state != null) {
       const startTime = this.effect?.duration.startTime ?? game.time.worldTime;
       this._executeScriptCalls("toggle", { state, startTime });
@@ -1735,6 +1734,8 @@ export class ItemPF extends foundry.documents.Item {
     // Ensure class ID map is generated (needed by spells and consumables with embedded spell description)
     if (!pf1.utils.packs.classIdMap) await pf1.utils.packs.generateClassIdMap();
 
+    const rollData = options.rollData;
+
     foundry.utils.mergeObject(options, { secrets, documents, links, rolls, embeds });
 
     const template = document.createElement("template");
@@ -1744,6 +1745,7 @@ export class ItemPF extends foundry.documents.Item {
         header: true,
         body: false,
         identified: this.system.showIdentified,
+        rollData,
       });
       if (headerContent?.length) {
         const tempHeader = document.createElement("div");
@@ -1752,7 +1754,7 @@ export class ItemPF extends foundry.documents.Item {
       }
     }
 
-    const content = await this.getDescription({ header: false, identified: false });
+    const content = await this.getDescription({ header: false, identified: false, rollData });
     if (content) {
       const tempBody = document.createElement("div");
       tempBody.innerHTML = await foundry.applications.ux.TextEditor.implementation.enrichHTML(content, options);
@@ -1763,7 +1765,12 @@ export class ItemPF extends foundry.documents.Item {
     if (this.system.isPhysical && this.system.showIdentified) {
       const blockQuote = document.createElement("blockquote");
       blockQuote.className = "identified-properties";
-      const identifiedDescription = await this.getDescription({ header: false, identified: true, placeholder: false });
+      const identifiedDescription = await this.getDescription({
+        header: false,
+        identified: true,
+        placeholder: false,
+        rollData,
+      });
 
       // Do not append blockquote if there's nothing to show
       if (identifiedDescription.length) {

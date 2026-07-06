@@ -789,7 +789,7 @@ export class SpellModel extends ActionItemModel {
         description: {},
         identified: identified ?? true,
         unidentified: {
-          name: unidentifiedName || game.i18n.format(`PF1.Create.Item.${type}.Label`),
+          name: unidentifiedName || game.i18n.localize(`PF1.Create.Item.${type}.Label`),
         },
         cl, // Caster level
         aura: { school: origData.system.school },
