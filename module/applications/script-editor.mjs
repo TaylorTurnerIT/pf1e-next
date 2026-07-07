@@ -202,7 +202,7 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
         "\n",
         invalid
       );
-      const msg = game.i18n.localize("PF1.ScriptCalls.Errors.InvalidJS");
+      const msg = game.i18n.localize("PF1.ScriptCall.Errors.InvalidJS");
       throw new Error(msg); // Prevent app close; Foundry causes this to be a notification
       // This will prevent the save close even if user has no permission to update the linked macro.
       // This is however FINE, as the error must be solved by someone and this dialog doesn't need to be that smart.

@@ -929,7 +929,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     const invalidSCs = scriptCalls.filter((sc) => !catIds.has(sc.category));
     if (invalidSCs.length) {
       context.scriptCalls._invalid = {
-        name: game.i18n.localize("PF1.ScriptCalls.Errors.InvalidCategory"),
+        name: game.i18n.localize("PF1.ScriptCall.Errors.InvalidCategory"),
         items: invalidSCs,
       };
     }
@@ -1900,7 +1900,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
         const preSelectCategory = event.target.closest(".script-calls [data-category]")?.dataset.category;
 
         const result = await foundry.applications.api.DialogV2.wait({
-          window: { title: game.i18n.format("PF1.ScriptCalls.SelectCategory") },
+          window: { title: game.i18n.format("PF1.ScriptCall.SelectCategory") },
           classes: ["pf1", "script-category-select", "standard-form"],
           content: await foundry.applications.handlebars.renderTemplate(
             "systems/pf1/templates/apps/script-category-select.hbs",

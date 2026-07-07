@@ -36,7 +36,7 @@ export class ScriptCall extends CompactingMixin(ReplaceableSourceMixin(DocumentL
    */
   static metadata = Object.freeze({
     name: "Script",
-    label: "PF1.ScriptCalls.Label",
+    label: "PF1.ScriptCall.one",
   });
 
   /**
