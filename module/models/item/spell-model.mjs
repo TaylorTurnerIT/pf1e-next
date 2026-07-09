@@ -578,7 +578,7 @@ export class SpellModel extends ActionItemModel {
    * @returns {number} - Uses
    */
   getUses(max = false) {
-    if (this.atWill) return Number.POSITIVE_INFINITY;
+    if (this.atWill) return Infinity;
 
     /** @type {pf1.models.actor.components.SpellbookModel} */
     const spellbook = this.spellbook;

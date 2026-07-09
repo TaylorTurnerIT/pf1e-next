@@ -3924,8 +3924,8 @@ export class ActorPF extends foundry.documents.Actor {
       shield: { value: 0, item: null },
     };
     const maxDex = {
-      armor: { value: Number.POSITIVE_INFINITY, item: null },
-      shield: { value: Number.POSITIVE_INFINITY, item: null },
+      armor: { value: Infinity, item: null },
+      shield: { value: Infinity, item: null },
     };
 
     const equipment = this.itemTypes.equipment;

@@ -482,7 +482,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
 
       const bookSpells = spells.filter((obj) => obj.system.spellbookId === bookId);
 
-      context.spellbooks[bookId] = {
+      const bookData = {
         ...spellbook, // FIXME: Have more specific data instead of everything
         model: spellbook,
         fields: spellbook.schema.fields,
@@ -497,7 +497,18 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
         sections: this._prepareSpellbookLevels(context, bookSpells, bookId),
         range: spellbook.range,
         hiddenConfig: this._hiddenElems[`spellbook-info_${bookId}`],
+        levelConfig: [],
       };
+
+      for (let level = bookData.minSpellLevel; level <= bookData.maxSpellLevel; level++) {
+        bookData.levelConfig.push({
+          label: `PF1.SpellLevels.${level}`,
+          path: `system.spells.${bookId}.levels.${level}`,
+          source: bookData.levels[level],
+        });
+      }
+
+      context.spellbooks[bookId] = bookData;
     }
 
     // Class selection list, only used by spellbooks

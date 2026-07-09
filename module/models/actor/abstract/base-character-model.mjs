@@ -1537,10 +1537,7 @@ export class BaseCharacterModel extends BaseActorModel {
 
     // Set maximum dexterity bonus
     if (encumbrance.maxDex != null || gear.maxDex.total != null) {
-      this.attributes.maxDexBonus = Math.min(
-        encumbrance.maxDex ?? Number.POSITIVE_INFINITY,
-        gear.maxDex.total ?? Number.POSITIVE_INFINITY
-      );
+      this.attributes.maxDexBonus = Math.min(encumbrance.maxDex ?? Infinity, gear.maxDex.total ?? Infinity);
       this.abilities.dex.maxBonus = Math.min(this.abilities.dex.maxBonus, this.attributes.maxDexBonus);
     }
   }

@@ -372,16 +372,21 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
 
     // Set caster type to sane default if configuration not found.
     /** @type {keyof typeof pf1.config.caster.type} */
-    const casterType = this.casterType;
+    let casterType = this.casterType;
     if (!castsPerDayTables[casterType]) {
-      console.error(`Invalid caster type in spellbook, auto-corrected to "${casterType}\n"`, this);
+      const origType = casterType;
+      casterType = Object.keys(castsPerDayTables)[0];
+      console.error(
+        `Unsupported progression in spellbook"\nValue "${origType}" auto-corrected to "${casterType}"\n`,
+        this
+      );
       return;
     }
 
+    this.hasProgressionChoices = Object.keys(castsPerDayTables).length > 1; // TODO: Move to sheet handling
     castsPerDayTables = castsPerDayTables[casterType];
 
     this.isSchool = this.kind !== "divine";
-    this.hasProgressionChoices = Object.keys(castsPerDayTables).length > 1; // TODO: Move to sheet handling
 
     // Prepare level data
     const castingPeak = castsPerDayTables.at(-1);

@@ -245,72 +245,13 @@
             <input class="formula cpdoffset" type="text" name="system.spells.{{bookId}}.castPerDayAllOffsetFormula" value="{{spellbook.castPerDayAllOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
           </div>
 
-          {{#if spellbook.hasCantrips}}
-          <h3>{{localize "PF1.SpellLevels.0"}}</h3>
+          {{#each levelConfig}}
+          <h3>{{localize label}}</h3>
           <div class="spell-mod-formulas">
-            <input class="formula ppdoffset" type="text" name="system.spells.{{bookId}}.levels.0.preparedOffsetFormula" value="{{spellbook.levels.0.preparedOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
-            <input class="formula cpdoffset" type="text" name="system.spells.{{bookId}}.levels.0.castPerDayOffsetFormula" value="{{spellbook.levels.0.castPerDayOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
+            <input class="formula ppdoffset" type="text" name="{{path}}.preparedOffsetFormula" value="{{source.preparedOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
+            <input class="formula cpdoffset" type="text" name="{{path}}.castPerDayOffsetFormula" value="{{source.castPerDayOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
           </div>
-          {{/if}}
-
-          <h3>{{localize "PF1.SpellLevels.1"}}</h3>
-          <div class="spell-mod-formulas">
-            <input class="formula ppdoffset" type="text" name="system.spells.{{bookId}}.levels.1.preparedOffsetFormula" value="{{spellbook.levels.1.preparedOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
-            <input class="formula cpdoffset" type="text" name="system.spells.{{bookId}}.levels.1.castPerDayOffsetFormula" value="{{spellbook.levels.1.castPerDayOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
-          </div>
-
-          <h3>{{localize "PF1.SpellLevels.2"}}</h3>
-          <div class="spell-mod-formulas">
-            <input class="formula ppdoffset" type="text" name="system.spells.{{bookId}}.levels.2.preparedOffsetFormula" value="{{spellbook.levels.2.preparedOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
-            <input class="formula cpdoffset" type="text" name="system.spells.{{bookId}}.levels.2.castPerDayOffsetFormula" value="{{spellbook.levels.2.castPerDayOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
-          </div>
-
-          <h3>{{localize "PF1.SpellLevels.3"}}</h3>
-          <div class="spell-mod-formulas">
-            <input class="formula ppdoffset" type="text" name="system.spells.{{bookId}}.levels.3.preparedOffsetFormula" value="{{spellbook.levels.3.preparedOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
-            <input class="formula cpdoffset" type="text" name="system.spells.{{bookId}}.levels.3.castPerDayOffsetFormula" value="{{spellbook.levels.3.castPerDayOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
-          </div>
-
-          <h3>{{localize "PF1.SpellLevels.4"}}</h3>
-          <div class="spell-mod-formulas">
-            <input class="formula ppdoffset" type="text" name="system.spells.{{bookId}}.levels.4.preparedOffsetFormula" value="{{spellbook.levels.4.preparedOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
-            <input class="formula cpdoffset" type="text" name="system.spells.{{bookId}}.levels.4.castPerDayOffsetFormula" value="{{spellbook.levels.4.castPerDayOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
-          </div>
-
-          {{#if (or (eq spellbook.casterType "med") (eq spellbook.casterType "high"))}}
-          <h3>{{localize "PF1.SpellLevels.5"}}</h3>
-          <div class="spell-mod-formulas">
-            <input class="formula ppdoffset" type="text" name="system.spells.{{bookId}}.levels.5.preparedOffsetFormula" value="{{spellbook.levels.5.preparedOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
-            <input class="formula cpdoffset" type="text" name="system.spells.{{bookId}}.levels.5.castPerDayOffsetFormula" value="{{spellbook.levels.5.castPerDayOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
-          </div>
-
-          <h3>{{localize "PF1.SpellLevels.6"}}</h3>
-          <div class="spell-mod-formulas">
-            <input class="formula ppdoffset" type="text" name="system.spells.{{bookId}}.levels.6.preparedOffsetFormula" value="{{spellbook.levels.6.preparedOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
-            <input class="formula cpdoffset" type="text" name="system.spells.{{bookId}}.levels.6.castPerDayOffsetFormula" value="{{spellbook.levels.6.castPerDayOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
-          </div>
-          {{/if}}
-
-          {{#if (eq spellbook.casterType "high")}}
-          <h3>{{localize "PF1.SpellLevels.7"}}</h3>
-          <div class="spell-mod-formulas">
-            <input class="formula ppdoffset" type="text" name="system.spells.{{bookId}}.levels.7.preparedOffsetFormula" value="{{spellbook.levels.7.preparedOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
-            <input class="formula cpdoffset" type="text" name="system.spells.{{bookId}}.levels.7.castPerDayOffsetFormula" value="{{spellbook.levels.7.castPerDayOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
-          </div>
-
-          <h3>{{localize "PF1.SpellLevels.8"}}</h3>
-          <div class="spell-mod-formulas">
-            <input class="formula ppdoffset" type="text" name="system.spells.{{bookId}}.levels.8.preparedOffsetFormula" value="{{spellbook.levels.8.preparedOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
-            <input class="formula cpdoffset" type="text" name="system.spells.{{bookId}}.levels.8.castPerDayOffsetFormula" value="{{spellbook.levels.8.castPerDayOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
-          </div>
-
-          <h3>{{localize "PF1.SpellLevels.9"}}</h3>
-          <div class="spell-mod-formulas">
-            <input class="formula ppdoffset" type="text" name="system.spells.{{bookId}}.levels.9.preparedOffsetFormula" value="{{spellbook.levels.9.preparedOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
-            <input class="formula cpdoffset" type="text" name="system.spells.{{bookId}}.levels.9.castPerDayOffsetFormula" value="{{spellbook.levels.9.castPerDayOffsetFormula}}" placeholder="{{localize "PF1.Formula"}}">
-          </div>
-          {{/if}}
-
+          {{/each}}
         </section>
         {{/if}}
       </div>

@@ -34,7 +34,7 @@ export class NumberRangeFilter extends TextFilter {
   applyFilter(entry) {
     const value = foundry.utils.getProperty(entry, this.constructor.indexField) ?? 0;
     const min = this.choices.get("min").value ?? 0;
-    const max = this.choices.get("max").value ?? Number.POSITIVE_INFINITY;
+    const max = this.choices.get("max").value ?? Infinity;
     if (value < min || value > max) return false;
     return true;
   }
@@ -45,7 +45,7 @@ export class NumberRangeFilter extends TextFilter {
     const max = this.choices.get("max");
 
     const minValue = min.value ?? 0;
-    const maxValue = max.value ?? Number.POSITIVE_INFINITY;
+    const maxValue = max.value ?? Infinity;
 
     if (minValue > maxValue) {
       switch (changedChoice) {
