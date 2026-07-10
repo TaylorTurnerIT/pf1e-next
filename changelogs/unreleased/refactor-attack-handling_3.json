@@ -1,0 +1,5 @@
+{
+  "issue": "",
+  "type": "Changelog",
+  "message": "Attack dialog now displays estimate of attack bonuses per attack instead of relative modifier."
+}

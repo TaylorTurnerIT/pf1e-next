@@ -4,8 +4,8 @@
     <label>{{localize "PF1.Roll.Check.Override"}}</label>
     <div class="form-fields">
       <i class="fa-solid fa-dice-d20 fa-fw" inert></i>
-      <input class="attribute" type="text" name="d20"
-        value="{{draft.d20}}" placeholder="{{localize "PF1.Roll.Check.OverrideHint"}}">
+      <input class="attribute" type="text" name="dice"
+        value="{{draft.dice}}" placeholder="{{localize "PF1.Roll.Check.OverrideHint"}}">
     </div>
   </div>
   <div class="form-group">
@@ -57,82 +57,23 @@
   {{/if}}
 
   {{!-- Flags --}}
-  {{#if hasFlags}}
-  <h5>{{localize "PF1.Misc.Label"}}</h5>
-  <div class="form-group stacked flags">
-    {{#if isMelee}}
-    <label class="checkbox">
-      <input type="checkbox" class="flag" name="flanking" {{checked features.flanking.value}}>
-      {{localize "PF1.Flanking"}}
-    </label>
-    <label class="checkbox">
-      <input type="checkbox" class="flag" name="charge" {{checked features.charge.value}}>
-      {{localize "PF1.Charge.one"}}
-    </label>
-    <label class="checkbox">
-      <input type="checkbox" class="flag" name="highGround" {{checked features.highGround.value}}>
-      {{localize "PF1.HighGround"}}
-    </label>
-    {{/if}}
-    {{#if features.haste.enabled}}
-    <label class="checkbox">
-      <input type="checkbox" class="flag" name="haste" {{checked features.haste.value}}>
-      {{localize "PF1.ChangeFlags.haste"}}
-    </label>
-    {{/if}}
-    {{#if touchToggle}}
-    <label class="checkbox">
-      <input type="checkbox" class="flag" name="touch" {{checked draft.touch}}>
-      {{localize "PF1.TouchAttackShort"}}
-    </label>
-    {{/if}}
-    {{#if isMeleeWeaponAttackAction}}
-    {{#if features.powerAttack.enabled}}
-    <label class="checkbox">
-      <input type="checkbox" class="flag" name="powerAttack" {{checked features.powerAttack.value}}>
-      {{localize "PF1.PowerAttack"}}
-    </label>
-    {{else if features.piranhaStrike.enabled}}
-    <label class="checkbox">
-      <input type="checkbox" class="flag" name="piranhaStrike" {{checked features.piranhaStrike.value}}>
-      {{localize "PF1.ChangeFlags.piranhaStrike"}}
-    </label>
-    {{/if}}
-    {{/if}}
-    {{#if isRangedWeaponAttackAction}}
-    {{#if features.deadlyAim.enabled}}
-    <label class="checkbox">
-      <input type="checkbox" class="flag" name="deadlyAim" {{checked features.deadlyAim.value}}>
-      {{localize "PF1.ChangeFlags.deadlyAim"}}
-    </label>
-    {{/if}}
-    {{#if features.manyshot.enabled}}
-    <label class="checkbox">
-      <input type="checkbox" class="flag" name="manyshot" {{checked features.manyshot.value}}>
-      {{localize "PF1.ChangeFlags.manyshot"}}
-    </label>
-    {{/if}}
-    {{#if features.rapidShot.enabled}}
-    <label class="checkbox">
-      <input type="checkbox" class="flag" name="rapidShot" {{checked features.rapidShot.value}}>
-      {{localize "PF1.ChangeFlags.rapidShot"}}
-    </label>
-    {{/if}}
-    {{#if features.pointBlankShot.enabled}}
-    <label class="checkbox">
-      <input type="checkbox" class="flag" name="pointBlankShot" {{checked features.pointBlankShot.value}} {{disabled features.pointBlankShot.disabled}}>
-      {{localize "PF1.ChangeFlags.pointBlankShot"}}
-    </label>
-    {{/if}}
-    {{/if}}
-    {{#if isNaturalAttack}}
-    <label class="checkbox">
-      <input type="checkbox" class="flag" {{checked draft.primaryAttack}} name="primaryAttack">
-      {{localize "PF1.NaturalAttack.Primary"}}
-    </label>
-    {{/if}}
+  <div class="flag-groups">
+    {{~#each flags}}
+      {{~#if entries.length}}
+      <fieldset>
+        <legend>{{localize label}}</legend>
+        <div class="form-group stacked flags">
+          {{#each entries}}
+            <label class="checkbox">
+              <input type="checkbox" class="flag" name="{{name}}" {{checked value}} {{disabled disabled}}>
+              {{localize label}}
+            </label>
+          {{/each}}
+        </div>
+      </fieldset>
+      {{/if~}}
+    {{/each~}}
   </div>
-  {{/if}}
 
   {{!-- Conditionals --}}
   {{#if action.conditionals.size}}
@@ -209,17 +150,17 @@
   {{!-- Attacks (preview only, for now) --}}
   {{#if hasAttack}}
   <div class="attacks">
-    <div class='attack-header'>
-      <h4 class='name'>{{localize "PF1.Attack.one"}}</h4>
-      <h4 class='bonus'>{{localize "PF1.Modifier.Abbr"}}</h4>
+    <div class="attack-header">
+      <h4 class="name">{{localize "PF1.Attack.one"}}</h4>
+      <h4 class="bonus" data-tooltip="PF1.AttackRollBonus">{{localize "PF1.Modifier.Abbr"}}</h4>
       {{#if @root.usesAmmo}}
-      <h4 class='ammo'>{{localize "PF1.AmmoUsage.Abbr"}}</h4>
+      <h4 class="ammo">{{localize "PF1.AmmoUsage.Abbr"}}</h4>
       {{/if}}
     </div>
     {{#each attacks as |atk idx|}}
     <div class="attack {{#if (lt idx @root.draft.skipAttacks)}}disabled{{/if}}" data-index="{{idx}}">
-      <label class="name" data-tooltip="PF1.Name">{{label}}</label>
-      <label class="bonus {{#if abstract}}abstract{{/if}}" data-tooltip="PF1.AttackRollBonus">{{numberFormat attackBonusTotal sign=true}}</label>
+      <label class="name">{{label}}</label>
+      <label class="bonus {{#if abstract}}abstract{{/if}}" data-tooltip="PF1.AttackRollBonus">{{numberFormat bonus sign=true}}</label>
       {{#if @root.usesAmmo}}
         <button type="button" class="ammo flexrow ammo-select" style="anchor-name: --anchor-{{@root.id}}-attack-{{@index}}" data-action="openAmmoSelect" popovertarget="{{@root.id}}-{{@index}}-ammo-select">
           {{#if ammo}}
@@ -267,7 +208,7 @@
     {{#if hasTemplate}}
     <label class="checkbox">
       <input type="checkbox" class="flag" name="measureTemplate" {{checked draft.measureTemplate}}>
-      {{localize "PF1.Area.Template"}} ({{draft.measureTemplateCount}})
+      {{localize "PF1.Area.Template"}} ({{shared.templateCount}})
     </label>
     {{/if}}
   </div>

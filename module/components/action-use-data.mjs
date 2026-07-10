@@ -5,7 +5,7 @@
  *
  * @see {@link ActionUse}
  */
-export class ActionData {
+export class ActionUseData {
   /** @type {Event} */
   #EVENT = null;
   /** @type {WeakRef<pf1.models.components.Action>} */
@@ -34,7 +34,7 @@ export class ActionData {
   /**
    * Item this action belongs to.
    *
-   * @type {pf1.documents.ItemPF | null}
+   * @type {pf1.documents.ItemPF<pf1.models.item.abstract.ActionItemModel> | null}
    */
   get item() {
     return this.action.item;
@@ -43,7 +43,7 @@ export class ActionData {
   /**
    * Token for the origin actor.
    *
-   * @type {TokenDocumentPF | null}
+   * @type {pf1.documents.TokenDocumentPF | null}
    */
   get token() {
     return this.#TOKEN?.deref() ?? null;
@@ -84,7 +84,7 @@ export class ActionData {
    * @returns {typeof this.messageData}
    */
   get chatData() {
-    foundry.utils.logCompatibilityWarning("ActionData#chatData is deprecated in favor of ActionData#messageData", {
+    foundry.utils.logCompatibilityWarning("ActionUseData#chatData is deprecated in favor of ActionUseData#messageData", {
       since: "PF1 vNEXT",
       until: "PF1 vNEXT+2",
     });
@@ -165,10 +165,6 @@ export class ActionData {
    * Will concentration check be needed?
    */
   concentrationCheck = false; // TODO= Move to use-options
-  /**
-   * Return data from script calls
-   */
-  scriptData = {};
 
   /**
    * Whether to use a measure template
@@ -183,7 +179,7 @@ export class ActionData {
   /**
    * The number of templates to be used.
    *
-   * @defaultValue 1
+   * @defaultValue `0`
    */
   templateCount = 0;
 
@@ -203,25 +199,34 @@ export class ActionData {
    */
   useOptions;
   /**
-   * Baseline configuration
+   * Active Configuration
    *
    * @type {ActionFormData}
    */
   config = {};
   /**
    * Overrides
+   *
+   * As provided in use options or otherwise.
    */
   overrides = {};
   /**
    * Baseline values
+   *
+   * Original unmodified values.
    */
   baseline = {};
   /**
-   * Form data
-   *
-   * @type {ActionFormData}
+   * @deprecated
    */
-  formData = {};
+  get formData() {
+    foundry.utils.logCompatibilityWarning("ActionUseData#formData is deprecated in favor of ActionUseData#config.", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+
+    return this.config;
+  }
 
   constructor(action, useOptions, context) {
     const { token, event, rollMode, chatMessage } = context;
@@ -280,5 +285,35 @@ export class ActionData {
         console.error("Attempted to set ammo for action that does not use ammo");
       }
     }
+  }
+
+  /**
+   * @deprecated
+   * @returns {this}
+   */
+  get scriptData() {
+    foundry.utils.logCompatibilityWarning("ActionUseData#scriptData is deprecated, access ActionUseData directly.", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+    return this;
+  }
+
+  /**
+   * @deprecated
+   */
+  set hideChat(v) {
+    this.chatMessage = !v;
+  }
+
+  /**
+   * @deprecated
+   * @returns {boolean} - {@link ActionUseData#chatMessage}
+   */
+  get hideChat() {
+    foundry.utils.logCompatibilityWarning("ActionUseData#hideChat is deprecated in favor of ActionUseData#chatMessage", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+2",
+    });
   }
 }

@@ -1,0 +1,5 @@
+{
+  "issue": "",
+  "type": "API",
+  "message": "⚠️ `shared.hideChat` deprecated in favor of `shared.chatMessage`"
+}

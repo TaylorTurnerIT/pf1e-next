@@ -1,7 +1,7 @@
 export {};
 
 declare module "./chat-message.mjs" {
-  interface ChatMessagePF {
+  interface ChatMessagePF<Model = pf1.models.chat.BaseMessageModel> {
     constructor: typeof ChatMessagePF;
 
     /**
@@ -11,6 +11,6 @@ declare module "./chat-message.mjs" {
     /**
      * @hidden
      */
-    system: pf1.models.chat.BaseMessageModel;
+    system: Model;
   }
 }

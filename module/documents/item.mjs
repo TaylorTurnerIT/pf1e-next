@@ -711,12 +711,12 @@ export class ItemPF extends foundry.documents.Item {
    *
    * Wrapper for {@link pf1.models.components.Action.use() Action.use()} with action selection.
    *
-   * @see {@link pf1.components.ActionData}
+   * @see {@link pf1.components.ActionUseData}
    * @category User
    * @param {string} [options.actionId]
    * @param {object} options - Options passed to {@link pf1.models.components.Action.use() Action#use()}
    * @throws {Error} - If attempted to be used with no actions or invalid action ID
-   * @returns {Promise<ActionUse | pf1.components.ActionData | void>} - Action use, shared data, or nothing.
+   * @returns {Promise<ActionUse | pf1.components.ActionUseData | void>} - Action use, shared data, or nothing.
    */
   async use({ actionId, ...options } = {}) {
     if (this.actions.size === 0) {
@@ -2100,8 +2100,8 @@ export class ItemPF extends foundry.documents.Item {
    * @category Internal
    * @param {string} category - The category of script calls to call.
    * @param {Record<string, *>} [extraParams={}] - A dictionary of extra parameters to pass as variables for use in the script.
-   * @param {object} [shared={}] - Shared data object
-   * @returns {Promise<object>} The shared object between calls which may have been given data.
+   * @param {object | pf1.components.ActionUseData} [shared={}] - Shared data object
+   * @returns {Promise<object | pf1.components.ActionUseData>} The shared object between calls which may have been given data.
    */
   async _executeScriptCalls(category, extraParams = {}, shared = {}) {
     const categoryInfo = pf1.registry.scriptCalls.get(category);
@@ -3060,7 +3060,7 @@ export class ItemPF extends foundry.documents.Item {
 
     /** @type {pf1.models.components.Action} */
     const action = this.actions.get(actionId);
-    if (!action) return;
+    if (!action) throw new Error(`Invalid action ID "${actionId}"`);
 
     const sources = [];
 

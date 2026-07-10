@@ -8,6 +8,10 @@ export {};
  */
 export type UseOptions = Partial<{
   /**
+   * d20 override
+   */
+  dice: string;
+  /**
    * Is this a full attack?
    */
   fullAttack: boolean;
@@ -86,6 +90,13 @@ export type UseOptions = Partial<{
    * @defaultValue `2`
    */
   rangeIncrementPenalty: number;
+
+  /**
+   * Final range penalty.
+   *
+   * @defaultValue `undefined`
+   */
+  rangePenalty: number;
 
   /**
    * Declare if targets should be shown on the chat card.

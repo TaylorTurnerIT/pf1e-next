@@ -67,7 +67,7 @@ export function actionRange(action, rollData) {
  * ```
  * @internal
  * @group Handlebars
- * @param {Action} action - Action
+ * @param {pf1.models.components.Action} action - Action
  * @param {object} [_rollData] - Deprecated
  * @param {object} [options] - Additional options
  * @returns {string} - Damage string

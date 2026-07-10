@@ -1,5 +1,5 @@
 {
   "issue": "",
   "type": "API",
-  "message": "⚠️ `ActionData#chatData` is deprecated in favor of `ActionData#messageData`"
+  "message": "⚠️ `shared.chatData` is deprecated in favor of `shared.messageData`"
 }

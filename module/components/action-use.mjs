@@ -34,19 +34,19 @@ export class ActionUse {
   /**
    * The action this action use is based on.
    *
-   * @type {Action}
+   * @type {pf1.models.components.Action}
    */
   action;
 
   /**
    * The shared data object holding all relevant data for this action use.
    *
-   * @type {pf1.components.ActionData}
+   * @type {pf1.components.ActionUseData}
    */
   shared;
 
   /**
-   * @param {pf1.components.ActionData} shared - The shared context for this action use
+   * @param {pf1.components.ActionUseData} shared - The shared context for this action use
    */
   constructor(shared) {
     Object.defineProperties(this, {
@@ -59,8 +59,6 @@ export class ActionUse {
 
     this._initialize();
     this._configure();
-
-    foundry.utils.mergeObject(this.shared.formData, this.shared.config);
 
     this._addDeprecations();
   }
@@ -81,18 +79,25 @@ export class ActionUse {
     const { useOptions } = this.shared;
     const overrides = {
       enhancement: useOptions.enhancement,
+      rangePenalty: useOptions.rangePenalty,
+      rangeIncrement: useOptions.rangeIncrement,
+      rangeIncrementPenalty: useOptions.rangeIncrementPenalty,
     };
 
     const chFlags = this.actor?.changeFlags ?? new Set();
 
     // Initialize flags from use options and change flags
     const config = {
+      dice: useOptions.dice,
       // Base action
       fullAttack: useOptions.fullAttack ?? true,
       primaryAttack: useOptions.primaryAttack,
       damageAbilityMultiplier: useOptions.abilityMult ?? this.action._source.ability?.damageMult,
       skipAttacks: useOptions.skipAttacks ?? 0,
       held: useOptions.held ?? this.action.held,
+      // Attack
+      attackBonus: "",
+      damageBonus: "",
       // Feats
       powerAttack: useOptions.powerAttack ?? chFlags.has("powerAttack"),
       deadlyAim: useOptions.deadlyAim ?? chFlags.has("deadlyAim"),
@@ -102,15 +107,19 @@ export class ActionUse {
       rapidShot: useOptions.rapidShot ?? chFlags.has("rapidShot"),
       pointBlankShot: useOptions.pointBlankShot ?? chFlags.has("pointBlankShot"),
       // Range
-      rangeIncrement: useOptions.rangeIncrement ?? 1,
-      rangeIncrementPenalty: useOptions.rangeIncrementPenalty ?? 2,
+      rangePenalty: overrides.rangePenalty,
+      rangeIncrement: Math.max(overrides.rangeIncrement || 1, 1),
+      rangeIncrementPenalty: overrides.rangeIncrementPenalty ?? 2,
       touch: useOptions.touch ?? this.action.touch,
       // Situation
       flanking: useOptions.flanking,
       highGround: useOptions.highGround,
       charge: useOptions.charge,
-      // Misc
+      // Magic
       clCheck: useOptions.clCheck ?? this.item?.system.clCheck === true,
+      clOffset: "0",
+      slOffset: "0",
+      // Misc
       measureTemplate: useOptions.measureTemplate,
       rollMode: this.shared.rollMode || game.settings.get("core", "rollMode"),
     };
@@ -276,10 +285,6 @@ export class ActionUse {
   getRollData() {
     const rollData = this.action.getRollData({ cache: false });
 
-    const d20 = this.shared.dice;
-    // TODO: Move this standard roll obfuscation to dialog handling
-    rollData.d20 = d20 === pf1.dice.D20RollPF.standardRoll ? "" : d20;
-
     // Init values
     rollData.dcBonus ||= 0;
     rollData.chargeCost ||= 0;
@@ -300,132 +305,110 @@ export class ActionUse {
   }
 
   /**
-   * Apply configuration from form data
+   * Apply {@link pf1.components.ActionUseData.config configuration}
    */
   applyConfig() {
-    const { formData, rollData, config } = this.shared;
+    const { rollData, config } = this.shared;
+    console.log(config);
+    // TODO: No Penalty Increments
+    config.rangePenalty ??= (config.rangeIncrement - 1) * config.rangeIncrementPenalty;
 
-    formData.rangePenalty ??= (formData.rangeIncrement - 1) * formData.rangeIncrementPenalty;
+    config.fullAttack ??= true;
 
-    formData.fullAttack ??= true;
-
-    if (formData.d20?.length) rollData.d20 = formData.d20;
-    const atkBonus = formData.attackBonus;
-    if (atkBonus) {
-      this.shared.attackBonus.push(atkBonus);
+    if (config.dice?.length) this.shared.dice = config.dice;
+    if (config.attackBonus) {
+      this.shared.attackBonus.push(config.attackBonus);
     }
-    const dmgBonus = formData.damageBonus;
-    if (dmgBonus) {
-      this.shared.damageBonus.push(dmgBonus);
+    if (config.damageBonus) {
+      this.shared.damageBonus.push(config.damageBonus);
     }
 
-    if (formData.rollMode) this.shared.rollMode = formData.rollMode;
-    if (formData.skipAttacks) this.shared.skipAttacks = formData.skipAttacks;
+    if (config.rollMode) this.shared.rollMode = config.rollMode;
+    if (config.skipAttacks) this.shared.skipAttacks = config.skipAttacks;
 
     // Range Penalty, if any
-    if (formData.rangePenalty && this.action.isRanged) {
-      this.shared.attackBonus.push(`-${formData.rangePenalty}[${game.i18n.localize("PF1.Range.Penalty")}]`);
+    if (config.rangePenalty && this.action.isRanged) {
+      this.shared.attackBonus.push(`${-config.rangePenalty}[${game.i18n.localize("PF1.Range.Penalty")}]`);
     }
 
+    // TODO: Make these numbers configurable
     // Point-Blank Shot
-    if (formData.pointBlankShot) {
+    if (config.pointBlankShot) {
       const label = game.i18n.localize("PF1.ChangeFlags.pointBlankShot");
       this.shared.attackBonus.push(`1[${label}]`);
       this.shared.damageBonus.push(`1[${label}]`);
       this.shared.pointBlankShot = true;
     }
 
-    if (formData.flanking) {
+    if (config.flanking) {
       this.shared.attackBonus.push(`2[${game.i18n.localize("PF1.Flanking")}]`);
       this.shared.flanking = true;
     }
 
-    if (formData.highGround) {
+    if (config.highGround) {
       this.shared.attackBonus.push(`1[${game.i18n.localize("PF1.HighGround")}]`);
       this.shared.highGround = true;
     }
 
-    if (formData.charge) {
+    if (config.charge) {
       this.shared.attackBonus.push(`2[${game.i18n.localize("PF1.Charge.one")}]`);
       this.shared.charge = true;
     }
 
-    this.shared.fullAttack = formData.fullAttack;
+    this.shared.fullAttack = config.fullAttack;
     rollData.fullAttack = this.shared.fullAttack ? 1 : 0;
 
     // Many-shot
-    if (this.shared.fullAttack && formData.manyshot) {
+    if (this.shared.fullAttack && config.manyshot) {
       this.shared.manyshot = true;
     }
 
     // Rapid Shot
-    if (this.shared.fullAttack && formData.rapidShot) {
+    if (this.shared.fullAttack && config.rapidShot) {
       this.shared.attackBonus.push(`-2[${game.i18n.localize("PF1.ChangeFlags.rapidShot")}]`);
       this.shared.rapidShot = true;
     }
 
     // Primary attack
-    if (formData.primaryAttack != null)
-      foundry.utils.setProperty(rollData, "action.naturalAttack.primary", formData.primaryAttack);
+    if (config.primaryAttack != null)
+      foundry.utils.setProperty(rollData, "action.naturalAttack.primary", config.primaryAttack);
 
     // Use measure template
-    if (formData.measureTemplate != null) this.shared.useMeasureTemplate = formData.measureTemplate;
+    if (config.measureTemplate !== undefined) this.shared.useMeasureTemplate = config.measureTemplate;
 
     // Set held type
-    const held = formData.held || this.action.held || this.item.held || "1h";
+    const held = config.held || this.action.held || this.item.held || "1h";
     rollData.action.held = held;
 
     // Set touch
-    const touch = formData.touch ?? this.action.touch;
+    const touch = config.touch ?? this.action.touch;
     this.shared.touch = touch;
 
     // Damage multiplier
-    const abilityDamageMultOverride = formData.damageAbilityMultiplier;
+    const abilityDamageMultOverride = config.damageAbilityMultiplier;
     if (abilityDamageMultOverride != null) {
       rollData.action.ability.damageMult = abilityDamageMultOverride;
     }
 
     // Power Attack-likes
-    const powerAttack = formData.powerAttack || formData.deadlyAim || formData.piranhaStrike || false;
+    const powerAttack = config.powerAttack || config.deadlyAim || config.piranhaStrike || false;
     if (powerAttack) {
-      const basePowerAttackBonus = rollData.action?.powerAttack?.damageBonus ?? 2;
-      let powerAttackBonus = (1 + Math.floor(rollData.attributes.bab.total / 4)) * basePowerAttackBonus;
+      const pa = this.getPowerAttack();
 
       let paLabel;
-      let type;
-      if (formData.powerAttack) {
-        type = "powerAttack";
+      if (config.powerAttack) {
         paLabel = game.i18n.localize("PF1.ChangeFlags.powerAttack");
       }
-      else if (formData.piranhaStrike) {
-        type = "piranhaStrike";
+      else if (config.piranhaStrike) {
         paLabel = game.i18n.localize("PF1.ChangeFlags.piranhaStrike");
       }
-      else if (formData.deadlyAim) {
-        type = "deadlyAim";
+      else if (config.deadlyAim) {
         paLabel = game.i18n.localize("PF1.ChangeFlags.deadlyAim");
       }
 
-      // Get multiplier
-      const paMult = this.action.getPowerAttackMult({
-        type,
-        primary: formData.primaryAttack,
-        damageMult: formData.damageAbilityMultiplier,
-        held: formData.held,
-      });
-
-      // Apply multiplier
-      powerAttackBonus = Math.floor(powerAttackBonus * paMult);
-
-      // Get penalty
-      const powerAttackPenalty = -(1 + Math.floor(rollData.bab / 4));
-
       // Add bonuses
-      rollData.powerAttackPenalty = powerAttackPenalty;
-      this.shared.attackBonus.push(`${powerAttackPenalty}[${paLabel}]`);
+      this.shared.attackBonus.push(`${pa.attack}[${paLabel}]`);
       this.shared.powerAttack = true;
-      rollData.powerAttackBonus = powerAttackBonus;
-      rollData.powerAttackPenalty = powerAttackPenalty;
     }
     else {
       rollData.powerAttackBonus = 0;
@@ -433,7 +416,7 @@ export class ActionUse {
     }
 
     // Conditionals
-    const { conditionals } = foundry.utils.expandObject(formData);
+    const { conditionals } = config;
 
     this.shared.conditionals = [];
     if (conditionals) {
@@ -462,10 +445,78 @@ export class ActionUse {
     }
 
     // CL check enabled
-    this.shared.casterLevelCheck = formData.clCheck;
+    this.shared.casterLevelCheck = config.clCheck;
 
     // Concentration enabled
-    this.shared.concentrationCheck = formData.concentration;
+    this.shared.concentrationCheck = config.concentration;
+  }
+
+  /**
+   * Get Power Attack attack and damage modifiers
+   *
+   * This also modifies the attached roll data.
+   *
+   * @experimental
+   * @returns {{attack:number,damage:number}}
+   */
+  getPowerAttack() {
+    const { config, rollData } = this.shared;
+
+    let type;
+    if (config.powerAttack)
+      type = "powerAttack";
+    else if (config.piranhaStrike)
+      type = "piranhaStrike";
+    else if (config.deadlyAim)
+      type = "deadlyAim";
+    else {
+      delete rollData.powerAttackBonus;
+      delete rollData.powerAttackPenalty;
+      return { attack: 0, damage: 0 };
+    }
+
+    const basePowerAttackBonus = rollData.action.powerAttack?.damageBonus ?? 2;
+    let damageBonus = (1 + Math.floor(rollData.attributes.bab.total / 4)) * basePowerAttackBonus;
+
+    // Get multiplier
+    const { primaryAttack: primary, damageAbilityMultiplier: damageMult, held } = config;
+    const paMult = this.action.getPowerAttackMult({ type, primary, damageMult, held });
+
+    // Apply multiplier
+    damageBonus = Math.floor(damageBonus * paMult);
+
+    // Get penalty
+    const attackPenalty = -(1 + Math.floor(rollData.bab / 4));
+
+    rollData.powerAttackBonus = damageBonus;
+    rollData.powerAttackPenalty = attackPenalty;
+
+    return {
+      attack: attackPenalty,
+      damage: damageBonus,
+    };
+  }
+
+  /**
+   * Get Current Range Penalty
+   *
+   * @experimental
+   * @returns {number} - Penalty, 0 or higher
+   */
+  getRangePenalty() {
+    const increment = Math.max(1, this.shared.config.rangeIncrement ?? 1);
+    const penalty = Math.max(this.shared.config.rangeIncrementPenalty ?? 2, 0);
+    return Math.max(0, increment - this.noPenaltyIncrements) * penalty;
+  }
+
+  /**
+   * Number of Increments with No Penalty
+   *
+   * @experimental
+   * @type {number} - Free increments, default 1.
+   */
+  get noPenaltyIncrements() {
+    return 1;
   }
 
   /**
@@ -481,7 +532,6 @@ export class ActionUse {
     // Use either natural fullAttack state, or force generation of all attacks via override
     const full = forceFullAttack || this.shared.fullAttack;
 
-    /** @type {Array<AttackInstance>} */
     const allAttacks = this.action.getAttacks({ full, rollData, conditionals: false, bonuses: false, resolve: false });
 
     // Set default ammo usage
@@ -820,43 +870,41 @@ export class ActionUse {
     this.shared.saveDC = this.action.getDC(this.rollData);
   }
 
+  #CONDITIONAL_TEMPLATES = [
+    ["attack.normal", "attack.<id>.normal"],
+    ["attack.crit", "attack.<id>.crit"],
+    ["damage.normal", "damage.<id>.normal"],
+    ["damage.crit", "damage.<id>.crit"],
+    ["damage.nonCrit", "damage.<id>.nonCrit"],
+  ];
+
   /**
    * Determines conditional parts used in a specific attack.
    *
-   * @param {AttackInstance} atk - The attack used.
+   * @param {pf1.components.AttackInstance} atk - The attack used.
    * @param {number} [index=0] - The index of the attack, in order of enabled attacks.
    * @returns {ConditionalParts} The conditional parts used.
    */
   _getConditionalParts(atk, { index = 0 }) {
     const result = {};
 
-    const conditionalTemplates = {
-      "attack.normal": "attack.;id;.normal",
-      "attack.crit": "attack.;id;.crit",
-      "damage.normal": "damage.;id;.normal",
-      "damage.crit": "damage.;id;.crit",
-      "damage.nonCrit": "damage.;id;.nonCrit",
-    };
-    const addPart = (id) => {
-      for (const [templateKey, templateStr] of Object.entries(conditionalTemplates)) {
-        if (!result[templateKey]) result[templateKey] = [];
+    const parts = [`attack_${index}`, "allAttack", "allDamage"];
 
-        const parsedStr = templateStr.replace(";id;", id);
-        result[templateKey].push(...(this.shared.conditionalPartsCommon[parsedStr] ?? []));
-      }
-    };
-
-    addPart(`attack_${index}`);
-    addPart("allAttack");
-    addPart("allDamage");
-
-    if (atk.type === "rapid-shot") {
-      addPart("rapidShotAttack");
-      addPart("rapidShotDamage");
+    if (atk.type === "rapidShot") {
+      parts.push("rapidShotAttack", "rapidShotDamage");
     }
-    else if (atk.type === "haste-attack") {
-      addPart("hasteAttack");
-      addPart("hasteDamage");
+    else if (atk.type === "haste") {
+      parts.push("hasteAttack", "hasteDamage");
+    }
+
+    for (const [templateKey, templateStr] of this.#CONDITIONAL_TEMPLATES) {
+      result[templateKey] ??= [];
+
+      for (const part of parts) {
+        const parsedStr = templateStr.replace("<id>", part);
+        const conds = this.shared.conditionalPartsCommon[parsedStr];
+        if (conds?.length) result[templateKey].push(...conds);
+      }
     }
 
     return result;
@@ -1090,7 +1138,7 @@ export class ActionUse {
 
     if (!this.shared.useMeasureTemplate || !canvas.scene) return true;
 
-    const templatesToPlace = this.shared.templateCount;
+    const templatesToPlace = this.shared.config.templateCount;
     if (templatesToPlace <= 0) {
       ui.notifications.warn("PF1.Application.ActionUse.TemplatePlacementCountIsZeroOrNegative", { localize: true });
       return false;
@@ -1747,27 +1795,24 @@ export class ActionUse {
    * Executes the item's script calls.
    *
    * @param {"use" | "postUse"} [category="use"] Script call category
+   * @returns {Awaited<ReturnType<pf1.documents.ItemPF["_executeScriptCalls"]>>}
    */
-  async executeScriptCalls(category = "use") {
-    const shared = this.shared;
+  async executeScriptCalls(category) {
+    if (!category) throw new Error("No script category specified!");
 
-    const rv = await this.item._executeScriptCalls(category, {}, shared);
-
-    if (category === "use") this.shared.scriptData = rv;
+    return this.item._executeScriptCalls(category, {}, this.shared);
   }
 
   /**
    * Posts the attack's chat card.
    *
-   * @returns {Promise<ChatMessage | pf1.components.ActionData>}
+   * @returns {Promise<void>}
    */
   async postMessage() {
-    if (Hooks.call("pf1PreDisplayActionUse", this) === false) return this.shared;
+    if (Hooks.call("pf1PreDisplayActionUse", this) === false) return;
 
     // Return early if no chat message is to be provided
-    if (!this.shared.chatMessage || this.shared.scriptData.hideChat) {
-      return this.shared;
-    }
+    if (!this.shared.chatMessage || this.shared.hideChat) return;
 
     // Show chat message
     const enrichOptions = {
@@ -1799,11 +1844,10 @@ export class ActionUse {
     messageData.rollMode ??= game.settings.get("core", "rollMode");
     ChatMessage.implementation.applyRollMode(messageData, messageData.rollMode);
 
+    /** @type {pf1.documents.ChatMessagePF<pf1.models.chat.ActionMessageModel>} */
     const result = await ChatMessage.implementation.create(messageData);
 
     this.shared.message = result;
-
-    return result;
   }
 
   /**
@@ -1941,7 +1985,7 @@ export class ActionUse {
    *
    * @param {object} [options] - Additional options
    * @param {boolean} [options.skipDialog=false] - Skip dialog
-   * @returns {Promise<ActionUse | pf1.components.ActionData | void>}
+   * @returns {Promise<ActionUse | pf1.components.ActionUseData | void>}
    */
   async process({ skipDialog = false } = {}) {
     const shared = this.shared;
@@ -1976,15 +2020,12 @@ export class ActionUse {
 
     // Show attack dialog, if appropriate
     if (!skipDialog) {
-      const form = await this.promptUse();
+      const result = await this.promptUse();
       // Stop if result is not an object (i.e. when closed is clicked on the dialog)
-      if (!form) {
+      if (!result) {
         console.debug('PF1 | Action "%s (%s)" use cancelled in attack prompt.', this.item.name, this.action.name);
         return;
       }
-
-      // Merge result into existing prepared formData
-      foundry.utils.mergeObject(this.shared.formData, form);
     }
 
     // Apply configuration
@@ -2087,8 +2128,9 @@ export class ActionUse {
     }
 
     // Call script calls
-    await this.executeScriptCalls();
-    if (shared.scriptData?.reject) {
+    await this.executeScriptCalls("use");
+
+    if (shared.reject) {
       await canvas.scene.deleteEmbeddedDocuments(
         "MeasuredTemplate",
         shared.templates.map((m) => m.id),
@@ -2128,9 +2170,9 @@ export class ActionUse {
     await this.getMessageData();
 
     // Post message
-    let result = Promise.resolve(null);
-    if (shared.scriptData?.hideChat !== true) {
-      result = this.postMessage();
+    let msgPromise = Promise.resolve(null);
+    if (shared.chatMessage) {
+      msgPromise = this.postMessage();
     }
 
     // Deselect targets
@@ -2139,7 +2181,7 @@ export class ActionUse {
     }
 
     // Wait for chat message to be created before continuing
-    await result;
+    await msgPromise;
 
     // Call post-use script calls
     await this.executeScriptCalls("postUse");
@@ -2153,16 +2195,16 @@ export class ActionUse {
   /* ----- DEPRECATED ----- */
 
   /**
-   * @deprecated - In favor of {@link ActionData#formData}. To be removed with PF1 vNEXT+1.
+   * @deprecated - In favor of {@link ActionUseData#config}. To be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @returns {typeof this.shared.formData}
    */
   get formData() {
-    foundry.utils.logCompatibilityWarning("ActionUse#formData is deprecated in favor of ActionUse#shared.formData", {
+    foundry.utils.logCompatibilityWarning("ActionUse#formData is deprecated in favor of ActionUse#shared.config", {
       since: "PF1 vNEXT",
       until: "PF1 vNEXT+1",
     });
 
-    return this.shared.formData;
+    return this.shared.config;
   }
 }

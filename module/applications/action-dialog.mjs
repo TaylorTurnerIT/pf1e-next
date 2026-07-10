@@ -100,7 +100,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     return `${action.name} (${item.name})`;
   }
 
-  /** @type {pf1.components.ActionData} */
+  /** @type {pf1.components.ActionUseData} */
   get shared() {
     return this.actionUse.shared;
   }
@@ -210,45 +210,20 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     this.initAmmoUsage();
     this.initAttacks();
 
-    const isNaturalAttack = action.item.subType === "natural",
-      isPrimaryAttack = isNaturalAttack ? action.naturalAttack.primary !== false : true;
-
     this.features = new Set(this.actor?.changeFlags).intersection(pf1.config.attackFlags);
 
     const { config } = this.shared;
 
     config.damageAbilityMultiplier ??= this.damageMult;
 
-    // Calculate distance between the actor and the first target, if any exists
-    let rangeIncrement = Math.max(1, config.rangeIncrement ?? 1);
-    const rangeIncrementPenalty = config.rangeIncrementPenalty
-      ? Math.abs(config.rangeIncrementPenalty ?? 2)
-      : undefined;
-
-    const maxIncrement = action.range.maxIncrements || 1;
+    const maxIncrement = action.range.maxIncrements;
     if (!config.rangeIncrement && maxIncrement > 1 && target) {
       const increment = action.getRange({ type: "single", rollData: shared.rollData });
       if (increment > 0) {
-        rangeIncrement = Math.min(Math.floor(tokenTargetDistance / increment), maxIncrement);
+        const incr = Math.min(Math.floor(tokenTargetDistance / increment), maxIncrement);
+        this.shared.config.rangeIncrement = incr;
       }
     }
-
-    // Rewrite flags
-    Object.assign(this.shared.config, {
-      d20: this.rollData.d20 ?? "",
-      attackBonus: "",
-      damageBonus: "",
-      clOffset: "0",
-      slOffset: "0",
-      rollMode: shared.rollMode || game.settings.get("core", "rollMode"),
-      measureTemplateCount: shared.templateCount,
-      rangeIncrement,
-      rangeIncrementPenalty,
-      rangePenalty:
-        config.rangeIncrement && config.rangeIncrementPenalty
-          ? (rangeIncrement - 1) * rangeIncrementPenalty
-          : undefined,
-    });
 
     for (const conditional of action.conditionals) {
       this.conditionals[`conditionals.${conditional.id}`] = {
@@ -260,6 +235,8 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     if (config.haste) this._toggleExtraAttack("haste", true);
     if (config.manyshot) this._toggleExtraAttack("manyshot", true);
     if (config.rapidShot) this._toggleExtraAttack("rapidShot", true);
+
+    this._refreshAttackBonuses();
   }
 
   /** @type {number | null} */
@@ -276,28 +253,6 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     }
 
     return damageMult;
-  }
-
-  /**
-   * Get Current Range Penalty
-   *
-   * @experimental
-   * @returns {number} - Penalty, 0 or higher
-   */
-  getRangePenalty() {
-    const increment = Math.max(1, this.shared.config.rangeIncrement ?? 1);
-    const penalty = Math.abs(this.shared.config.rangeIncrementPenalty ?? 2);
-    return Math.max(0, increment - this.noPenaltyIncrements) * penalty;
-  }
-
-  /**
-   * Number of Increments with No Penalty
-   *
-   * @experimental
-   * @type {number} - Free increments, default 1.
-   */
-  get noPenaltyIncrements() {
-    return 1;
   }
 
   /**
@@ -337,6 +292,15 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
       }
     }
 
+    // Circumstantial features
+    for (const f of pf1.config.circumstantialAttackFlags) {
+      features[f] = {
+        value: this.shared.config[f] ?? false,
+        enabled: this.features.has(f),
+        disabled: false,
+      };
+    }
+
     const { fields } = foundry.data;
 
     const context = {
@@ -350,7 +314,6 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
       hasAttack,
       hasDamage,
       hasDamageAbility: hasDamage && !!action.ability?.damage,
-      hasFlags: hasAttack || hasDamage,
       isNaturalAttack: item.system.subType === "natural",
       isWeaponAttack: item.system.subType === "weapon",
       isRanged: action.isRanged,
@@ -380,11 +343,18 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
         || this.features.has("haste")
         || this.features.has("rapidShot")
         || this.features.has("manyshot"),
+      flags: {
+        misc: {
+          label: "PF1.Misc.Label",
+          entries: [],
+          empty: true,
+        },
+      },
     };
 
     if (context.maxIncrement > 1) {
       context.rangePenalty = this.shared.config.rangePenalty; // Manual penalty
-      context.rangePenaltyPlaceholder = this.getRangePenalty();
+      context.rangePenaltyPlaceholder = this.actionUse.getRangePenalty();
     }
 
     context.isPureRanged = context.isRanged && !context.isThrown;
@@ -415,6 +385,8 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
    * @returns {Promise<object>}
    */
   async _preparePartContext(partId, context, options) {
+    context = await super._preparePartContext(partId, context, options);
+
     switch (partId) {
       case "main":
         this._prepareMainContext(context, options);
@@ -424,7 +396,8 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
         break;
     }
 
-    return super._preparePartContext(partId, context, options);
+    Hooks.callAll("pf1.dialog.action.context", this, partId, context, options);
+    return context;
   }
 
   /**
@@ -435,6 +408,8 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
    */
   _prepareMainContext(context, options) {
     context.attackChoices = Object.fromEntries(this.attacks.map((atk, idx) => [idx, atk.label]));
+
+    this._prepareFlags(context, options);
   }
 
   static DEFAULT_FULL_ATTACK = true;
@@ -471,6 +446,106 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
         label: "PF1.Use.Verb",
         action: "fullAttack",
         class: "use full",
+      });
+    }
+  }
+
+  /**
+   * @param {Awaited<ReturnType<ThisParameterType_prepareContext>>} context
+   * @param options
+   */
+  _prepareFlags(context, options) {
+    const entries = context.flags.misc.entries;
+    const { features } = context;
+
+    if (context.isMelee && context.hasAttack) {
+      entries.push({
+        label: "PF1.Flanking",
+        name: "flanking",
+        value: features.flanking.value,
+      },
+      {
+        label: "PF1.Charge.one",
+        name: "charge",
+        value: features.charge.value,
+      },
+      {
+        label: "PF1.HighGround",
+        name: "highGround",
+        value: features.highGround.value,
+      });
+    }
+
+    if (context.hasAttack && features.haste.enabled) {
+      entries.push({
+        label: "PF1.ChangeFlags.haste",
+        name: "haste",
+        value: features.haste.value,
+      });
+    }
+
+    if (context.hasAttack && context.touchToggle) {
+      entries.push({
+        label: "PF1.TouchAttackShort",
+        name: "touch",
+        value: context.draft.touch,
+      });
+    }
+
+    if (context.isMeleeWeaponAttackAction) {
+      if (features.powerAttack.enabled) {
+        features.push({
+          label: "PF1.PowerAttack",
+          name: "powerAttack",
+          vaue: features.powerAttack.value,
+        });
+      }
+      else if (features.piranhaStrike.enabled) {
+        features.push({
+          label: "PF1.ChangeFlags.piranhaStrike",
+          name: "piranhaStrike",
+          vaue: features.piranhaStrike.value,
+        });
+      }
+    }
+
+    if (context.isRangedWeaponAttackAction) {
+      if (features.deadlyAim.enabled) {
+        entries.push({
+          label: "PF1.ChangeFlags.deadlyAim",
+          name: "deadlyAim",
+          value: features.deadlyAim.value,
+        });
+      }
+      if (features.manyshot.enabled) {
+        entries.push({
+          label: "PF1.ChangeFlags.manyshot",
+          name: "manyshot",
+          value: features.manyshot.value,
+        });
+      }
+      if (features.rapidShot.enabled) {
+        entries.push({
+          label: "PF1.ChangeFlags.rapidShot",
+          name: "rapidShot",
+          value: features.rapidShot.value,
+        });
+      }
+      if (features.pointBlankShot.enabled) {
+        entries.push({
+          label: "PF1.ChangeFlags.pointBlankShot",
+          name: "pointBlankShot",
+          value: features.pointBlankShot.value,
+          disabled: features.pointBlankShot.disabled,
+        });
+      }
+    }
+
+    if (context.isNaturalAttack) {
+      entries.push({
+        label: "PF1.NaturalAttack.Primary",
+        name: "primaryAttack",
+        value: context.draft.primaryAttack,
       });
     }
   }
@@ -597,6 +672,8 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
         break;
     }
 
+    this._refreshAttackBonuses();
+
     this.render({ parts: ["main"] });
   }
 
@@ -646,7 +723,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
 
     // Disallow toggling flags for unowned features
     if (pf1.config.attackFlags.has(name) && !this.features.has(name)) {
-      console.log(name, "is attack flag but you don't have it");
+      console.warn(name, "is attack flag but you don't have it");
       return;
     }
 
@@ -691,7 +768,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
       }
 
       const attack = new pf1.components.AttackInstance(this.LABELS[type], { abstract: true, type });
-      attack.attackBonusTotal = 0;
+      attack.bonus = 0;
       this.attacks.splice(place, 0, attack);
       this.setAttackAmmo(place, this.action.item.system.ammo?.default);
     }
@@ -889,15 +966,19 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
    * @todo Relabel
    *
    * @param {PointerEvent} event
-   * @param {HTMLElement} target
+   * @param {HTMLInputElement} target
    */
   _onChangeAttribute(event, target) {
     event.preventDefault();
 
-    this.shared.config[target.name] = target.value;
+    this.shared.config[target.name] = target.type === "number" ? target.valueAsNumber : target.value;
 
     // Also change roll data, if appropriate
     switch (target.name) {
+      case "rangeIncrement":
+        // Reset manual penalty if increment is adjusted
+        this.shared.config.rangePenalty = undefined;
+        break;
       case "clOffset":
         this.rollData.cl = this.base.cl + parseInt(target.value);
         break;
@@ -919,10 +1000,10 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     const rollData = { ...this.rollData, fullAttack: 1 };
 
     for (const atk of this.attacks) {
-      atk.attackBonusTotal = 0;
+      atk.bonus = 0;
       for (const bonus of atk.activeBonuses) {
         const roll = RollPF.safeRollSync(bonus, rollData, undefined, undefined, { minimize: true });
-        atk.attackBonusTotal += roll.total;
+        atk.bonus += roll.total;
       }
     }
 
@@ -933,6 +1014,72 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
         const ammoId = a.ammo?.id ?? defaultAmmoId;
         this.setAttackAmmo(a, ammoId);
       }
+    }
+  }
+
+  _refreshAttackBonuses() {
+    const rollData = this.shared.rollData;
+
+    const attacks = this.attacks;
+
+    // Base Bonus
+    let totalBonus = 0;
+    const sources = this.item.getAttackSources(this.action.id, { rollData });
+    for (const src of sources) {
+      /** @type {number | string}} */
+      let value = src.value;
+      if (typeof value === "string") {
+        const roll = RollPF.safeRollSync(value, rollData, undefined, undefined, { minimize: true });
+        value = roll.total;
+      }
+      totalBonus += value;
+    }
+
+    totalBonus -= this.actionUse.getRangePenalty();
+
+    // TODO: Make these numbers configurable
+    if (this.shared.config.pointBlankShot) totalBonus += 1;
+    if (this.shared.config.flanking) totalBonus += 2;
+    if (this.shared.config.highGround) totalBonus += 1;
+    if (this.shared.config.charge) totalBonus += 2;
+    if (this.shared.config.rapidShot) totalBonus += -2;
+
+    const pa = this.actionUse.getPowerAttack();
+    totalBonus += pa.attack;
+
+    if (this.shared.config.attackBonus) {
+      const bonusRoll = RollPF.safeRollSync(this.shared.config.attackBonus, rollData, undefined, undefined, { minimize: true });
+      totalBonus += bonusRoll.total;
+    }
+
+    // Conditionals
+    const condBonuses = new Int16Array(attacks.length);
+    // Conditional modifiers
+    const conds = this.action.conditionals.filter((c) => c.default && c.modifiers.find((sc) => sc.target === "attack"));
+    for (const c of conds) {
+      for (const cc of c.modifiers) {
+        const bonusRoll = RollPF.safeRollSync(cc.formula, rollData, undefined, undefined, { minimize: true });
+        if (bonusRoll.total === 0) continue;
+        if (cc.subTarget?.match(/^attack\.(\d+)$/)) {
+          const atk = parseInt(RegExp.$1, 10);
+          if (atk in condBonuses) condBonuses[atk] += bonusRoll.total;
+        }
+      }
+    }
+
+    rollData.fullAttack = 1;
+
+    // Tally
+    for (const [i, atk] of attacks.entries()) {
+      rollData.attackCount = i;
+      atk.bonus = totalBonus + condBonuses[i];
+
+      for (const bonus of atk.bonuses) {
+        const roll = RollPF.safeRollSync(bonus.formula, rollData, undefined, undefined, { minimize: true });
+        atk.bonus += roll.total;
+      }
+
+      delete rollData.attackCount;
     }
   }
 
@@ -1013,7 +1160,9 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     const formData = new foundry.applications.ux.FormDataExtended(this.element).object;
     formData.fullAttack = fullAttack;
 
-    this.#resolvers.resolve(formData);
+    foundry.utils.mergeObject(this.shared.config, formData);
+
+    this.#resolvers.resolve(true);
 
     this.close();
   }
@@ -1082,8 +1231,11 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     return app.promise;
   }
 
-  /* ----- Deprecations ----- */
+  /* ----- DEPRECATIONS ----- */
 
+  /**
+   * @deprecated - Use `shared.config` instead
+   */
   get attributes() {
     foundry.utils.logCompatibilityWarning("ActionDialog#attributes is deprecated in favor of ActionUse#shared.config", {
       since: "PF1 vNEXT",

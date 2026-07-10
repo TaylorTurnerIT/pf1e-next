@@ -37,6 +37,7 @@ declare global {
     pointBlankShot: boolean;
     rangeIncrement: number;
     rangeIncrementPenalty: number;
+    rangePenalty: number;
     touch: boolean;
     flanking: boolean;
     highGround: boolean;

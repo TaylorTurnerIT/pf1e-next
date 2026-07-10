@@ -19,6 +19,8 @@ declare module "./action-dialog.mjs" {
   };
 
   interface ActionDialog {
+    constructor: typeof ActionDialog;
+
     base: {
       cl: number;
       sl: number;

@@ -3,7 +3,7 @@ import { RollPF } from "@dice/roll.mjs";
 /** @import { AmmoUsage } from "./chat-attack"; */
 
 export class ChatAttack {
-  /** @type {Action} */
+  /** @type {WeakRef<pf1.models.components.Action>} */
   #action;
   get action() {
     return this.#action?.deref();
@@ -14,7 +14,7 @@ export class ChatAttack {
   /** @type {pf1.components.ActionUse} */
   actionUse;
 
-  /** @type {pf1.components.ActionData} */
+  /** @type {pf1.components.ActionUseData} */
   get shared() {
     return this.actionUse.shared;
   }
@@ -60,7 +60,7 @@ export class ChatAttack {
 
   /**
    *
-   * @param {Action} action
+   * @param {pf1.models.components.Action} action
    * @param {object} options
    * @param {string} options.label
    * @param {object} options.rollData
@@ -113,7 +113,7 @@ export class ChatAttack {
   /**
    * Sets the attack's item reference.
    *
-   * @param {Action} action - The action to reference.
+   * @param {pf1.models.components.Action} action - The action to reference.
    */
   setAction(action) {
     if (action == null) {

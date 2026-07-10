@@ -3676,7 +3676,11 @@ export const changeFlags = /** @type {const} */ ({
 });
 
 /**
+ * Attack Flags
+ *
  * {@link changeFlags} used for controlling attack behaviour
+ *
+ * Character must own something that grants this flag to be allowed to use it.
  */
 export const attackFlags = new Set([
   "powerAttack",
@@ -3688,6 +3692,17 @@ export const attackFlags = new Set([
   "rapidShot",
   "manyshot",
   "pointBlankShot",
+]);
+
+/**
+ * Circumstantial Attack Flags
+ *
+ * Similar to {@link attackFlags} but character does not need to own anything.
+ */
+export const circumstantialAttackFlags = new Set([
+  "flanking",
+  "charge",
+  "highGround",
 ]);
 
 /**

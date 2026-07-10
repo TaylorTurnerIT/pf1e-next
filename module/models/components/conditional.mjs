@@ -161,7 +161,7 @@ export class Conditional extends ReplaceableSourceMixin(CompactingMixin(Prepared
    * @category Document
    * @param {ConditionalData | ConditionalData[]} data - Data to create conditional(s) from.
    * @param {object} context - Context data
-   * @param {Action} context.parent Parent action to add the conditional to.
+   * @param {pf1.models.components.Action} context.parent Parent action to add the conditional to.
    * @throws {Error} - If no valid parent is defined.
    * @returns {Proimise<Conditional[]>} - Created conditionals
    */

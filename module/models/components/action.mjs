@@ -18,7 +18,7 @@ import { FormulaField } from "@datafields/formula-field.mjs";
  */
 
 /**
- * Action pseudo-document
+ * Action pseudo-document for item activation
  *
  * @hideconstructor
  * @extends foundry.abstract.DataModel<ActionData>
@@ -555,7 +555,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     this.ability.damageMult ??= 1;
 
     this.range ??= {};
-    this.range.maxIncrements ??= 1;
+    this.range.maxIncrements ||= 1;
     this.measureTemplate ??= {};
     this.damage ??= {};
     this.damage.parts ??= [];
@@ -1729,7 +1729,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    * @param {string} [options.bonus] - Additional attack bonus
    * @param {boolean} [options.primary=true] - Treat as primary natural attack
    * @param {pf1.models.components.Change[]} [options.extraChanges] - Additional changes
-   * @param {pf1.components.ActionData} [options.shared] - Shared action data.
+   * @param {pf1.components.ActionUseData} [options.shared] - Shared action data.
    * @returns {Promise<D20RollPF>}
    */
   async rollAttack({ data = null, extraParts = [], extraChanges = [], bonus = null, primary = true, ...options } = {}) {
@@ -1781,7 +1781,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       );
     }
 
-    /** @type {pf1.components.ActionData} */
+    /** @type {pf1.components.ActionUseData} */
     const shared = options.shared ?? {};
 
     // Add enhancement bonus to changes
@@ -1882,7 +1882,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     }
 
     const roll = new pf1.dice.D20RollPF(
-      [rollData.d20 || pf1.dice.D20RollPF.standardRoll, ...parts.filter((p) => !!p)].join("+"),
+      [shared.dice || pf1.dice.D20RollPF.standardRoll, ...parts.filter((p) => !!p)].join("+"),
       rollData,
       rollOptions,
     );
@@ -1911,7 +1911,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    * @param {string[]} [options.extraParts] - Additional strings added to the roll formula
    * @param {object} [options.conditionalParts=[]] - Conditional data sets
    * @param {boolean} [options.primaryAttack] - Whether this is the primary attack
-   * @param {pf1.components.ActionData} options.shared
+   * @param {pf1.components.ActionUseData} options.shared
    * @returns {Promise<DamageRoll[]>} Created damage rolls, one roll per damage part
    */
   async rollDamage({
@@ -1929,7 +1929,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     const rollData = data ?? this.getRollData();
     /** @type {object} - Item "data" */
     const itemData = rollData.item;
-    /** @type {pf1.components.ActionData} - Action "data" */
+    /** @type {pf1.models.components.ActionData} - Action "data" */
     const actionData = rollData.action;
 
     const isNatural = this.item.subType === "natural";
@@ -1981,7 +1981,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       // Gather changes
       changes = this.damageSources;
 
-      /** @type {pf1.components.ActionData} */
+      /** @type {pf1.components.ActionUseData} */
       const shared = options.shared ?? {};
 
       // Add enhancement bonus to changes
@@ -2363,7 +2363,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     // Extra attacks
     if (full) {
       /** @type {boolean} */
-      const unchainedEconomy = game.settings.get("pf1", "unchainedActionEconomy");
+      const revisedActions = game.settings.get("pf1", "unchainedActionEconomy");
 
       let attackCount = 0;
 
@@ -2373,9 +2373,10 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
        * @param {string} bonusFormula  - Extra attack modifier
        * @param {string} label - Attack label
        * @param {*} bonusLabel - Modifier label
+       * @param {object} [options] - Additional attack instance options
        * @returns
        */
-      const parseAttacks = async (countFormula, bonusFormula, label, bonusLabel) => {
+      const parseAttacks = async (countFormula, bonusFormula, label, bonusLabel, options) => {
         // Soft assign zero formula to deal with empty string causing parameter init to fail
         countFormula ||= "0";
         bonusFormula ||= "0";
@@ -2412,6 +2413,8 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
                 // Continue counting if similar to initial attack name
                 // If formulaic attacks have a non-default name, number them with their own counter; otherwise, continue unnamed attack numbering
                 rollData: _rollData,
+                order: i,
+                ...options,
               }),
             );
           }
@@ -2421,14 +2424,16 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
         }
       };
 
-      if (exAtkCfg.iteratives && !unchainedEconomy) {
+      if (exAtkCfg.iteratives && !revisedActions) {
         parseAttacks(
           pf1.config.iterativeExtraAttacks,
           pf1.config.iterativeAttackModifier,
           null,
           game.i18n.localize("PF1.Iterative"),
+          { type: "iterative" },
         );
       }
+      // TODO: Revised Action Economy
 
       // Add attacks defined by configuration
       if (exAtkCfg.count) {
@@ -2444,7 +2449,9 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
           exAtkCfg.attackLabel ||= exAtkCfg.attackName;
         }
 
-        parseAttacks(exAtkCfg.count, exAtkCfg.bonus, exAtkCfg.attackLabel, exAtkCfg.bonusLabel || flavor);
+        parseAttacks(exAtkCfg.count, exAtkCfg.bonus, exAtkCfg.attackLabel, exAtkCfg.bonusLabel || flavor, {
+          type: "extra",
+        });
       }
 
       // Add manually entered explicit extra attacks
@@ -2466,7 +2473,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
             new pf1.components.AttackInstance(
               // Use defined label, or fall back to continuously numbered default attack name
               name || getUniqueName(),
-              { bonuses },
+              { bonuses, type: "manual" },
             ),
           );
         }
@@ -2475,7 +2482,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       // Add custom extra attack formula
       if (exAtkCfg.formula) {
         const formulaCfg = this.extraAttacks.formula ?? {};
-        parseAttacks(formulaCfg.count, formulaCfg.bonus, formulaCfg.label);
+        parseAttacks(formulaCfg.count, formulaCfg.bonus, formulaCfg.label, undefined, { type: "manual" });
       }
     }
 
@@ -2532,7 +2539,8 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
   /**
    * Use action.
    *
-   * @see {@link pf1.components.ActionData}
+   * @see {@link pf1.components.ActionUseData}
+   *
    * @category User
    * @param {object} options - Options
    * @param {Event} [options.ev] - @deprecated
@@ -2548,7 +2556,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    * @param {UseOptions} [options] - Additional use options.
    * @throws {Error} - On some invalid inputs.
    * @throws {TypeError} - On values being wrong type
-   * @returns {Promise<ActionUse | pf1.components.ActionData | void>} - Action use, shared data, or nothing.
+   * @returns {Promise<pf1.components.ActionUse | pf1.components.ActionUseData | void>} - Action use, shared data, or nothing.
    */
   async use({
     ev = null,
@@ -2586,7 +2594,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     if (scene) token ??= this.actor?.getDependentTokens({ scenes: [scene] })[0];
 
     // Prepare variables
-    const shared = new pf1.components.ActionData(this, useOptions, { event, token, rollMode, chatMessage });
+    const shared = new pf1.components.ActionUseData(this, useOptions, { event, token, rollMode, chatMessage });
     await shared._prepare();
 
     return new pf1.components.ActionUse(shared).process({ skipDialog });

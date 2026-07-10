@@ -137,4 +137,32 @@ export class AttackInstance {
     if (this.bonuses.length > 1) return `(${this.activeBonuses.join(" + ")})`;
     return this.activeBonuses.at(-1);
   }
+
+  /**
+   * @deprecated - Use `bonus` instead.
+   */
+  set attackBonusTotal(v) {
+    foundry.utils.logCompatibilityWarning(
+      "AttackInstance#attackBonusTotal is deprecated in favor of AttackInstance#bonus",
+      {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      },
+    );
+    this.bonus = v;
+  }
+
+  /**
+   * @deprecated - Use `bonus` instead.
+   */
+  get attackBonusTotal() {
+    foundry.utils.logCompatibilityWarning(
+      "AttackInstance#attackBonusTotal is deprecated in favor of AttackInstance#bonus",
+      {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      },
+    );
+    return this.bonus;
+  }
 }

@@ -11,13 +11,13 @@ In order to use Macros as Script Calls, simply drag a macro over from somewhere 
 The variable availability differs somewhat from what's available in regular Macros.
 Below you will find a list of variables which are present within Script Calls.
 
-| Name     | Description                                                                                                                                                                                   |
-| -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `item`   | The item from which this event was called.                                                                                                                                                    |
-| `actor`  | The actor which owns the calling item. Can be `null` if the item is not on an actor.                                                                                                          |
-| `action` | The action that triggered this. Can be `null` if there's no action.                                                                                                                           |
-| `token`  | Token associated with unlinked actor, or the first active token for linked actor on currently viewed scene.                                                                                   |
-| `shared` | An object which starts out as empty, but is shared between all script calls of a single event, after which it is returned to the calling function, which may or may not do something with it. |
+| Name     | Description                                                                                                           |
+| -------- | --------------------------------------------------------------------------------------------------------------------- |
+| `item`   | The item from which this event was called.                                                                            |
+| `actor`  | The actor which owns the calling item. Can be `null` if the item is not on an actor.                                  |
+| `action` | The action that triggered this. Can be `null` if there's no action.                                                   |
+| `token`  | Token associated with unlinked actor, or the first active token for linked actor on currently viewed scene.           |
+| `shared` | A shared object tracking action usage details. May be mostly empty object or `pf1.components.ActionUseData` instance. |
 
 ## Categories
 
@@ -27,11 +27,10 @@ Called when an item has been used.
 
 If an item has at least one script call under this category, it's usable no matter what.
 
-| Special Variables | Description                                                                         |
-| :---------------- | :---------------------------------------------------------------------------------- |
-| `action`          | refers to the specific action being used.                                           |
-| `shared.reject`   | can be set to `true` to cancel the item's use similar to cancelling the use dialog. |
-| `shared.hideChat` | can be set to `true` to eliminate the action's normal chat message creation.        |
+| Special Variables    | Description                                                                         |
+| :------------------- | :---------------------------------------------------------------------------------- |
+| `shared.reject`      | can be set to `true` to cancel the item's use similar to cancelling the use dialog. |
+| `shared.chatMessage` | can be set to `false` to eliminate the action's normal chat message creation.       |
 
 You can use `action.tag` to differentiate between actions.
 
