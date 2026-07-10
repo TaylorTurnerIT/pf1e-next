@@ -25,7 +25,7 @@ export default [
       // Non-scripts
       "public/templates/",
       "public/lang/",
-      "less/",
+      "css/",
     ],
   },
   stylistic.configs["disable-legacy"],
