@@ -38,7 +38,7 @@ export class Widget_ItemPicker {
       {
         since: "PF1 vNEXT",
         until: "PF1 vNEXT+1",
-      }
+      },
     );
   }
 

@@ -59,7 +59,7 @@ export const UPDATE_CHUNK_SIZE = 50;
  * @type {boolean}
  */
 // biome-ignore lint/style/useConst: changed at runtime
-export let isMigrating = false;
+export const isMigrating = false;
 
 /**
  * Count how many documents are being updated
@@ -248,7 +248,8 @@ export async function migrateActors({ fast, marker, _state, dialog = null, noHoo
         console.debug(`PF1 | Migration | Actor: ${actor.name} [${actor.uuid}] | Applying updates...`);
         await foundry.documents.modifyBatch(updates);
       }
-    } catch (err) {
+    }
+    catch (err) {
       _tracker.recordError(actor, err);
       console.error(`PF1 | Migration | Actor: ${actor.name} [${actor.uuid}]\nError:\n`, err);
     }
@@ -309,7 +310,8 @@ export async function migrateItems({ fast = true, _state, dialog = null, noHooks
         console.debug(`PF1 | Migration | Item: ${worldItem.name} [${worldItem.uuid}] | Applying updates...`);
         await foundry.documents.modifyBatch(updates);
       }
-    } catch (err) {
+    }
+    catch (err) {
       _tracker.recordError(worldItem, err);
       console.error(`PF1 | Migration | Item: ${worldItem.name} [${worldItem.uuid}]\nError:\n`, err);
     }
@@ -361,7 +363,8 @@ export async function migrateScenes({ fast, _state, noHooks = false, dialog = nu
       const done = await migrateScene(scene, { fast, _state, _tracker });
       if (done) _tracker.finishEntry(scene);
       else _tracker.ignoreEntry(scene);
-    } catch (err) {
+    }
+    catch (err) {
       _tracker.recordError(scene, err);
     }
   }
@@ -393,7 +396,7 @@ export async function migrateScenes({ fast, _state, noHooks = false, dialog = nu
  */
 export async function migrateCompendiums(
   packs = null,
-  { unlock = false, fast = true, _state, server = false, prune = false, noHooks = false, dialog = null } = {}
+  { unlock = false, fast = true, _state, server = false, prune = false, noHooks = false, dialog = null } = {},
 ) {
   if (!noHooks) Hooks.callAll("pf1MigrationStarted", { scope: "packs", packs: foundry.utils.deepClone(packs) });
 
@@ -432,7 +435,8 @@ export async function migrateCompendiums(
         _tracker?.ignoreEntry(pack);
         continue;
       }
-    } catch (err) {
+    }
+    catch (err) {
       console.error(`PF1 | Migration | Pack: ${pack.collection}\nError:\n`, err);
       _tracker?.recordError({ name: game.i18n.localize(pack.metadata.label), uuid: pack.metadata.id }, err);
     }
@@ -541,7 +545,7 @@ export async function migrateModules({ unlock = true, server = true, fast = true
  */
 export async function migrateCompendium(
   pack,
-  { unlock = false, fast = true, server = false, prune = false, marker = true, noHooks = false, _tracker } = {}
+  { unlock = false, fast = true, server = false, prune = false, marker = true, noHooks = false, _tracker } = {},
 ) {
   if (typeof pack === "string") {
     pack = game.packs.get(pack);
@@ -610,7 +614,8 @@ export async function migrateCompendium(
 
     await updateProgressBar(workPadding);
     console.debug(`PF1 | Migration | Pack: ${pack.collection} | Server-side migration done!`);
-  } else {
+  }
+  else {
     console.debug(`PF1 | Migration | Pack: ${pack.collection} | Skipped server-side migration`);
   }
 
@@ -642,7 +647,8 @@ export async function migrateCompendium(
     // Commit updates
     try {
       await foundry.documents.modifyBatch(updates);
-    } catch (err) {
+    }
+    catch (err) {
       console.error(`PF1 | Migration | Pack: ${pack.collection}\nError:\n`, err);
       _tracker?.recordError({ name: game.i18n.localize(pack.metadata.label), uuid: pack.metadata.id }, err);
     }
@@ -673,10 +679,12 @@ export async function migrateCompendium(
 
       if (updateData && !foundry.utils.isEmpty(updateData)) {
         updates.push(...updateData);
-      } else {
+      }
+      else {
         noUpdates += 1;
       }
-    } catch (err) {
+    }
+    catch (err) {
       _tracker?.recordError(document, err);
       console.error(`PF1 | Migration | Pack: ${pack.collection}\nError:\n`, err);
     }
@@ -694,7 +702,8 @@ export async function migrateCompendium(
 
   if (updates.length > 0) {
     await applyUpdates();
-  } else {
+  }
+  else {
     console.debug(`PF1 | Migration | Pack: ${pack.collection} | No updates needed`);
   }
 
@@ -810,13 +819,13 @@ export async function migrateScene(scene, { fast = true, marker = true, _state, 
 
   const actors = tokens.filter((t) => !t.isLinked && t.actor).map((t) => t.actor);
 
-  let progress = 0;
-  const progressTotal = tokens.length + actors.length + 1;
-
   if (tokens.length === 0) {
     console.log(`PF1 | Migration | Scene: ${scene.name} | Skipped!`);
     return false;
   }
+
+  let progress = 0;
+  const progressTotal = tokens.length + actors.length + 1;
 
   const progressBar = ui.notifications.info("PF1.Migration.Scene.Tokens", {
     progress: true,
@@ -848,7 +857,8 @@ export async function migrateScene(scene, { fast = true, marker = true, _state, 
 
       try {
         await migrateToken(token);
-      } catch (err) {
+      }
+      catch (err) {
         _tracker?.recordError(token, err);
         console.error(`PF1 | Migration | Scene: ${scene.name} | Token: ${actors.token.uuid}\nError:\n`, err);
       }
@@ -868,7 +878,8 @@ export async function migrateScene(scene, { fast = true, marker = true, _state, 
           console.debug(`PF1 | Migration | Actor: ${actor.name} [${actor.uuid}] | Applying updates...`);
           await foundry.documents.modifyBatch(updates);
         }
-      } catch (err) {
+      }
+      catch (err) {
         _tracker?.recordError(actor, err);
         console.error(`PF1 | Migration | Scene: ${scene.name} | Token: ${actor.uuid}\nError:\n`, err);
       }
@@ -879,7 +890,8 @@ export async function migrateScene(scene, { fast = true, marker = true, _state, 
 
     // Mark last migrated version
     if (game.user.isGM) await scene.setFlag("pf1", "migration", game.system.version);
-  } catch (err) {
+  }
+  catch (err) {
     _tracker?.recordError(scene, err);
     console.error(`PF1 | Migration | Scene: ${scene.name} | ${scene.uuid}\nError:\n`, err);
   }
@@ -905,7 +917,7 @@ export async function migrateSceneTokens(scene, { fast = true, _state = null, _t
     {
       since: "PF1 vNEXT",
       until: "PF1 vNEXT+1",
-    }
+    },
   );
 
   for (const token of scene.tokens) {
@@ -915,7 +927,8 @@ export async function migrateSceneTokens(scene, { fast = true, _state = null, _t
 
     try {
       await migrateToken(token);
-    } catch (err) {
+    }
+    catch (err) {
       _tracker?.recordError(token, err);
       console.error(`PF1 | Migration | Scene: ${scene.name} | Token: ${token.uuid}\nError:\n`, err);
     }
@@ -941,7 +954,7 @@ export async function migrateSceneActors(scene, { fast = true, marker = true, _s
     {
       since: "PF1 vNEXT",
       until: "PF1 vNEXT+1",
-    }
+    },
   );
 
   for (const token of scene.tokens) {
@@ -957,7 +970,8 @@ export async function migrateSceneActors(scene, { fast = true, marker = true, _s
         console.debug(`PF1 | Migration | Actor: ${actor.name} [${actor.uuid}] | Applying updates...`);
         await foundry.documents.modifyBatch(updates);
       }
-    } catch (err) {
+    }
+    catch (err) {
       _tracker?.recordError(token, err);
       console.error(`PF1 | Migration | Scene: ${scene.name} | Token: ${token.uuid}\nError:\n`, err);
     }

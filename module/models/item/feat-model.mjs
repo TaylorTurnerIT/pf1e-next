@@ -41,7 +41,7 @@ export class FeatModel extends ActionItemModel {
         {
           classes: new fields.SetField(new fields.StringField({ blank: false, required: true }), { ...optional }),
         },
-        { ...optional }
+        { ...optional },
       ),
       crOffset: new pf1.models.fields.FormulaField(),
       inherited: new fields.BooleanField({ ...optional }),
@@ -141,9 +141,11 @@ export class FeatModel extends ActionItemModel {
     if (source.uses) {
       if (source.uses.per) {
         // Nothing
-      } else if (source.uses.source) {
+      }
+      else if (source.uses.source) {
         // Nothing
-      } else {
+      }
+      else {
         source.uses = {};
       }
     }
@@ -223,7 +225,8 @@ export class FeatModel extends ActionItemModel {
     labels.abilityType = pf1.config.abilityTypes[this.abilityType]?.short;
     if (this.subType === "trait") {
       labels.traitType = pf1.config.traitTypes[this.traitType];
-    } else if (this.subType === "racial") {
+    }
+    else if (this.subType === "racial") {
       labels.raceType = pf1.config.raceTypes[this.traitType];
       labels.traitCategory = pf1.config.racialTraitCategories[this.traitCategory];
     }
@@ -232,7 +235,8 @@ export class FeatModel extends ActionItemModel {
     if (abilityType && abilityType !== "none") {
       labels.abilityType = pf1.config.abilityTypes[abilityType].short;
       labels.abilityTypeLong = pf1.config.abilityTypes[abilityType].long;
-    } else if (labels.abilityType) {
+    }
+    else if (labels.abilityType) {
       delete labels.abilityType;
     }
 

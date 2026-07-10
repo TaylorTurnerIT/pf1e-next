@@ -28,7 +28,7 @@ export class StatusHudModel extends foundry.abstract.DataModel {
           initial: [],
           required: false,
           label: "Required actor types.",
-        }
+        },
       ),
       exclude: new fields.SetField(
         new fields.StringField({ choices: () => Object.keys(game.model.Actor), required: true }),
@@ -36,7 +36,7 @@ export class StatusHudModel extends foundry.abstract.DataModel {
           initial: [],
           required: false,
           label: "Excluded actor types. Has no effect if include list is populated.",
-        }
+        },
       ),
     };
   }
@@ -81,7 +81,7 @@ export class Condition extends RegistryEntry {
       }),
       mechanics: new fields.SchemaField({
         changes: new fields.ArrayField(
-          new fields.SchemaField({ ...omitFields(Change.defineSchema(), ["_id", "value", "flavor"]) })
+          new fields.SchemaField({ ...omitFields(Change.defineSchema(), ["_id", "value", "flavor"]) }),
         ),
         flags: new fields.SetField(new fields.StringField({ blank: false, required: true })),
         contexts: new fields.SetField(new fields.StringField({ blank: false, required: true })),

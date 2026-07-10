@@ -24,7 +24,7 @@ export class NPCModel extends BaseCharacterModel {
           base: new fields.NumberField({ ...optional, integer: true, min: 0 }),
           offset: new fields.NumberField({ ...optional, integer: true, min: 0 }),
         },
-        { ...optional }
+        { ...optional },
       ),
     });
 
@@ -39,7 +39,7 @@ export class NPCModel extends BaseCharacterModel {
             nullable: true,
           }),
         },
-        { ...optional }
+        { ...optional },
       ),
     });
 
@@ -75,7 +75,8 @@ export class NPCModel extends BaseCharacterModel {
     if (cr) {
       if (typeof cr === "number") {
         source.details.cr = { offset: pf1.utils.CR.getStep(cr) };
-      } else if (cr === null) {
+      }
+      else if (cr === null) {
         source.details.cr = { offset: pf1.utils.CR.getStep(1) };
       }
 
@@ -211,7 +212,7 @@ export class NPCModel extends BaseCharacterModel {
           target: "bab",
           type: "base",
           flavor: game.i18n.localize("PF1.ModifierType.base"),
-        })
+        }),
       );
     }
 
@@ -223,7 +224,7 @@ export class NPCModel extends BaseCharacterModel {
           target: "init",
           type: "base",
           flavor: game.i18n.localize("PF1.ModifierType.base"),
-        })
+        }),
       );
     }
   }
@@ -247,7 +248,8 @@ export class NPCModel extends BaseCharacterModel {
       try {
         const mod = RollPF.safeRollSync(crOffset, item.getRollData()).total;
         crChange += mod;
-      } catch (err) {
+      }
+      catch (err) {
         console.error("Invalid CR offset formula: %s\nIn item:", crOffset, item, "\n", err);
       }
     }

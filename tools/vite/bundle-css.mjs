@@ -19,7 +19,7 @@ let logger,
   /** @type {import ("vite").ViteDevServer | undefined} */
   server;
 
-function hotReload(code) {
+function hotReload(_code) {
   if (!server) return;
 
   try {
@@ -39,7 +39,8 @@ function hotReload(code) {
     // Doesn't actually work
     server.ws.send(`42["hotReload", ${JSON.stringify(data)}]`);
     */
-  } catch (err) {
+  }
+  catch (err) {
     logger?.error(err);
   }
 }
@@ -60,7 +61,8 @@ async function rebuildCSS(devMode = true) {
     await Promise.all([writeFile(OUT_FILE, css), writeFile(`${OUT_FILE}.map`, map)]);
 
     if (devMode) hotReload(css);
-  } catch (err) {
+  }
+  catch (err) {
     logger.error(err.message);
   }
 }

@@ -19,7 +19,8 @@ export class CombatantPF extends Combatant {
   updateResource() {
     if (!this.actor || !this.combat) {
       this.resource = null;
-    } else {
+    }
+    else {
       this.resource = foundry.utils.getProperty(this.actor.system, this.parent.settings.resource) ?? null;
     }
     return this.resource;

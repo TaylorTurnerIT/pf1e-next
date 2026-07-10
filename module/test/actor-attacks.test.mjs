@@ -227,7 +227,7 @@ export const registerActorItemAttackTests = () => {
                 ],
               },
             },
-            { parent: actor }
+            { parent: actor },
           );
         });
 
@@ -401,6 +401,6 @@ export const registerActorItemAttackTests = () => {
         });
       });
     },
-    { displayName: "PF1: Actor – Attack Items" }
+    { displayName: "PF1: Actor – Attack Items" },
   );
 };

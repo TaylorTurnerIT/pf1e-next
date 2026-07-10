@@ -376,7 +376,8 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
 
       context.identify.dc = 15 + context.aura.cl;
       context.identify.curse = context.identify.dc + 10;
-    } else {
+    }
+    else {
       context.aura = {
         cl: 0,
         default: game.i18n.localize("PF1.None"), // BUG: Might be not none with CL increased, but none is correct until then
@@ -503,7 +504,8 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
 
     if (context.isChargeLinked) {
       context.resourceTag = system.uses.source;
-    } else if (item.actor?.system.resources?.[system.tag]) {
+    }
+    else if (item.actor?.system.resources?.[system.tag]) {
       context.resourceTag = system.tag;
     }
   }
@@ -569,7 +571,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       evaluate: false,
     };
 
-    const showIdentified = this.showIdentified;
+    const showIdentified = this.showIdeentified;
 
     // Main descriptions
     const descOpts = { rollData, header: false, footer: false, body: false, isolated, identified: showIdentified };
@@ -598,8 +600,8 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     // Instructions
     // TODO: Check schema if item has instructions
     const instrDesc = system.description?.instructions;
-    const pInstrDesc =
-      instrDesc && showIdentified
+    const pInstrDesc
+      = instrDesc && showIdentified
         ? CONFIG.ux.TextEditor.enrichHTML(instrDesc, enrichOptions).then((html) => {
             context.descriptionHTML.instructions = html;
           })
@@ -691,8 +693,8 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       const buffTargets = pf1.utils.internal.getBuffTargets("buffs", { actor, item });
 
       let showPriority = false;
-      context.changes =
-        item.changes?.map((/** @type {pf1.models.components.Change} */ ch) => {
+      context.changes
+        = item.changes?.map((/** @type {pf1.models.components.Change} */ ch) => {
           const target = buffTargets[ch.target];
           const typeLabel = pf1.config.bonusTypes[ch.type];
           const chData = {
@@ -700,7 +702,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
             isValid: !!target,
             label: target?.label ?? ch.target,
             isDeferred: ch.isDeferred,
-            isCustom: customTargets.has(ch.target?.split(".")?.[0]),
+            isCustom: customTargets.has(ch.target?.split(".", 1)?.[0]),
             isSimple: ch.isSimple,
             cssClass: ch.cssClass,
             isAdd: ch.operator === "add",
@@ -797,7 +799,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
         },
         items: [],
         canDeleteLink: true,
-      }
+      },
     );
 
     // Post process data
@@ -966,7 +968,8 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     try {
       roll = Roll.create(formula || "0");
       await roll.evaluate({ allowInteractive: false });
-    } catch (e) {
+    }
+    catch (e) {
       el.dataset.tooltip = e.message;
       el.classList.add("invalid");
       el.setCustomValidity(e.message);
@@ -1058,9 +1061,9 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
 
     // Mark proficiency in indeterminate state if not forced but actor has it.
     if (
-      hasActor &&
-      this.item.system.proficient !== true &&
-      ["weapon", "equipment", "attack"].includes(this.item.type)
+      hasActor
+      && this.item.system.proficient !== true
+      && ["weapon", "equipment", "attack"].includes(this.item.type)
     ) {
       if (this.item.system.isProficient) {
         const proficiency = html.querySelector("input[name='system.proficient']");
@@ -1214,7 +1217,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     if (!wheelStep || !subject) return;
 
     const isInput = target instanceof HTMLInputElement;
-    const value = isInput ? parseFloat(target.value) : parseFloat(target.textContent);
+    const value = parseFloat(isInput ? target.value : target.textContent);
     if (Number.isNaN(value)) return;
 
     const increase = -Math.sign(event.deltaY);
@@ -1226,8 +1229,9 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
 
     if (isInput) {
       target.value = newValue;
-    } else {
-      target.textContent = `${newValue}`;
+    }
+    else {
+      target.textContent = newValue;
     }
 
     if (!this.#PENDING.leave[subject]) {
@@ -1312,7 +1316,8 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
 
     if (target.matches(".details-tooltip")) {
       game.tooltip.deactivate();
-    } else if (target.matches(".change[data-change-id] a.menu")) {
+    }
+    else if (target.matches(".change[data-change-id] a.menu")) {
       game.tooltip.deactivate();
     }
   }
@@ -1333,7 +1338,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     const name = target.dataset.for;
 
     let app = Object.values(this.item.apps).find(
-      (o) => o instanceof pf1.applications.MaterialSelector && o.name === name && o.document === this.item
+      (o) => o instanceof pf1.applications.MaterialSelector && o.name === name && o.document === this.item,
     );
     app ??= new pf1.applications.MaterialSelector({ name, document: this.item });
     app.render({ force: true, focus: true });
@@ -1353,7 +1358,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     event.preventDefault();
 
     let app = Object.values(this.item.apps).find(
-      (o) => o instanceof pf1.applications.AlignmentChangeEditor && o.document === this.item
+      (o) => o instanceof pf1.applications.AlignmentChangeEditor && o.document === this.item,
     );
     app ??= new pf1.applications.AlignmentChangeEditor({ document: this.item });
     app.render({ force: true, focus: true });
@@ -1430,14 +1435,15 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
           parseFloat(prevValue),
           newEl.value,
           maxValue,
-          clearValue
+          clearValue,
         );
         newEl.value = number;
       }
 
       if (newEl.value.toString() === prevValue.toString()) {
         resetSpanInput();
-      } else {
+      }
+      else {
         this._onCommitSpanTextInput(event, newEl);
       }
     }
@@ -1451,14 +1457,15 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
           parseFloat(prevValue),
           newEl.value,
           maxValue,
-          clearValue
+          clearValue,
         );
         newEl.value = number;
       }
 
       if (newEl.value === prevValue) {
         resetSpanInput();
-      } else {
+      }
+      else {
         this._onCommitSpanTextInput(event, newEl);
       }
     }
@@ -1538,7 +1545,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     let i = 1;
     const baseName = game.i18n.localize("PF1.ScriptCall.NewName");
     let name = baseName;
-    const names = new Set(this.item.scriptCalls?.map((s) => s.name) ?? []);
+    const names = new Set(this.item.scriptCalls?.map((s) => s.name));
     while (names.has(name)) {
       name = `${baseName} (${i++})`;
     }
@@ -1547,7 +1554,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       [{ name, category: category.id, type: "script" }],
       {
         parent: this.item,
-      }
+      },
     );
 
     if (newScripts) for (const script of newScripts) script.edit();
@@ -1801,10 +1808,10 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     // Special case for charge link field
     const target = event.target;
     if (
-      target.matches("textarea,input[type='text']") &&
-      target.name !== "system.uses.source" &&
-      !target.disabled &&
-      !target.readOnly
+      target.matches("textarea,input[type='text']")
+      && target.name !== "system.uses.source"
+      && !target.disabled
+      && !target.readOnly
     ) {
       return this._onDropText(event, dropData);
     }
@@ -1908,7 +1915,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
               id: "add-macro-" + this.id,
               categories: categoryChoices,
               category: preSelectCategory,
-            }
+            },
           ),
           buttons: [
             {
@@ -1934,7 +1941,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
           ],
           {
             parent: this.item,
-          }
+          },
         );
 
         this.changeTab("advanced", "primary", { event });
@@ -1969,7 +1976,8 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     if (foundry.utils.isEmpty(dropData) || !dropData.type || !dropData.uuid) {
       text = event.dataTransfer.getData("text");
       if (!text) return void ui.notifications.warn("PF1.Error.InvalidTextDrop", { localize: true });
-    } else {
+    }
+    else {
       text = await CONFIG.ux.TextEditor.getContentLink(dropData, { relativeTo: this.actor });
       if (!text) return void ui.notifications.warn("PF1.Error.InvalidContentLinkDrop", { localize: true });
     }
@@ -1996,11 +2004,11 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
    * @param {object} data
    */
   async _onDropLink(event, data) {
-    const elem = event.target;
-    const category = elem.closest("[data-tab]").dataset.tab;
-
     // Try to extract the data
     if (!data.type) throw new Error("Invalid drop data received");
+
+    const elem = event.target;
+    const category = elem.closest("[data-tab]").dataset.tab;
 
     const targetItem = await fromUuid(data.uuid);
     if (!targetItem || !(targetItem instanceof Item))
@@ -2051,9 +2059,11 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       choices = entries.map((e) => [e.id, e.name]);
       sortTuple(choices);
       options.choices = Object.fromEntries(choices);
-    } else if (optionsId in pf1.config) {
+    }
+    else if (optionsId in pf1.config) {
       options.choices = pf1.config[optionsId];
-    } else if (optionsId === "subschool") {
+    }
+    else if (optionsId === "subschool") {
       const school = target.dataset.school;
       const subs = new Set([...pf1.config.spellSubschoolsMap[school], ...this.item.system.subschool.base]);
       const choices = {};
@@ -2061,14 +2071,16 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
         choices[key] = pf1.config.spellSubschools[key] ?? key;
       }
       options.choices = choices;
-    } else if (optionsId === "classSkills") {
+    }
+    else if (optionsId === "classSkills") {
       if (this.item.actor) {
         options.choices = Object.fromEntries(
           this.item.actor.allSkills
             .map((skill) => [skill, this.item.actor.getSkillInfo(skill).fullName])
-            .sort(([_0, a], [_1, b]) => collator.compare(a, b))
+            .sort(([_0, a], [_1, b]) => collator.compare(a, b)),
         );
-      } else {
+      }
+      else {
         options.choices = Object.fromEntries(Object.entries(pf1.config.skills).map(([key, info]) => [key, info.label]));
       }
     }
@@ -2079,7 +2091,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     }
 
     let app = Object.values(this.item.apps).find(
-      (o) => o instanceof pf1.applications.TraitSelector && o.options.name === options.name
+      (o) => o instanceof pf1.applications.TraitSelector && o.options.name === options.name,
     );
     app ??= new pf1.applications.TraitSelector({ ...options, document: this.item });
     app.render({ force: true, focus: true });
@@ -2104,13 +2116,14 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     };
 
     const app = Object.values(this.item.apps).find(
-      (app) => app instanceof pf1.applications.DamageResistanceSelector && app.options.name === options.name
+      (app) => app instanceof pf1.applications.DamageResistanceSelector && app.options.name === options.name,
     );
 
     if (app) {
       app.render(true);
       app.bringToFront();
-    } else {
+    }
+    else {
       new pf1.applications.DamageResistanceSelector({ document: this.item, ...options }).render(true);
     }
   }
@@ -2295,7 +2308,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
         const s = document.getSelection();
         if (s.anchorNode === target || s.anchorNode === target.parentElement) s.removeAllRanges();
       },
-      { once: true, passive: true, signal: this.#controller?.signal }
+      { once: true, passive: true, signal: this.#controller?.signal },
     );
   }
 
@@ -2322,7 +2335,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     };
 
     let app = Object.values(foundry.applications.instances).find(
-      (o) => o instanceof pf1.applications.EntrySelector && o.name === options.name && o.document.id === this.id
+      (o) => o instanceof pf1.applications.EntrySelector && o.name === options.name && o.document.id === this.id,
     );
     app ??= new pf1.applications.EntrySelector({ ...options, document: this.item });
     app.render({ force: true, focus: true });
@@ -2352,7 +2365,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     const newSet = new Set(result);
     newSet.delete(""); // Ensure new data doesn't include dupes
 
-    const oldSet = new Set(foundry.utils.getProperty(this.item.toObject(), options.path) ?? []);
+    const oldSet = new Set(foundry.utils.getProperty(this.item.toObject(), options.path));
 
     // Update only if different
     if (oldSet.difference(newSet).size !== 0 || newSet.difference(oldSet).size !== 0) {
@@ -2417,8 +2430,9 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     const { type, subType, category, empty, title, name } = target.dataset;
 
     const isAmmo = category === "ammo";
-    const isCharge = category === "charges";
     if (isAmmo && !this.item.actor) throw new Error("Can not select ammo outside of actor!");
+
+    const isCharge = category === "charges";
 
     const filter = (item) => {
       if (type && item.type !== type) return false;
@@ -2443,7 +2457,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
 
     const options = {
       window: {
-        title: `${game.i18n.format("PF1.SelectSpecific", { specifier: game.i18n.localize(title) })}`,
+        title: game.i18n.format("PF1.SelectSpecific", { specifier: game.i18n.localize(title) }),
       },
       id: `${this.item.uuid}-item-selector`,
       actor: this.actor,
@@ -2464,7 +2478,8 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       if (this.collection instanceof foundry.documents.collections.CompendiumCollection) {
         // TODO: Get relevant items
         throw new Error("Can not retrieve relevant item list in compendium.");
-      } else {
+      }
+      else {
         if (isCharge) {
           options.items = this.item.collection.filter((i) => pf1.const.chargeSharingItems.has(i.type));
         }
@@ -2529,7 +2544,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     const content = document.createElement("div");
     content.innerHTML = await foundry.applications.handlebars.renderTemplate(
       "systems/pf1/templates/items/parts/item-change-tooltip.hbs",
-      { changeId }
+      { changeId },
     );
 
     //  Map to sheet actions
@@ -2543,7 +2558,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
 
         handler?.call(this, event, button);
       },
-      { signal: this.abortSignal }
+      { signal: this.abortSignal },
     );
 
     await game.tooltip.activate(el, {
@@ -2574,7 +2589,6 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     const change = this.item.changes.get(changeId);
     if (!change) throw new Error(`Could not find change "${changeId}"`);
 
-    // eslint-disable-next-line unicorn/prefer-query-selector
     const tooltip = document.getElementById("tooltip");
     const isTooltip = tooltip.contains(target);
 
@@ -2728,8 +2742,8 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     const note = this.item.system.contextNotes?.[key];
     if (!note) throw new Error(`Context note with key "${key}" not found!`);
 
-    const effectiveSkipDialog =
-      !note?.text || pf1.utils.internal.getSkipDialog("skipDestructivePrompts", event.shiftKey);
+    const effectiveSkipDialog
+      = !note?.text || pf1.utils.internal.getSkipDialog("skipDestructivePrompts", event.shiftKey);
 
     const confirmed = effectiveSkipDialog
       ? true
@@ -2843,7 +2857,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   #getModificationTypes() {
     const field = this.item.system.getFieldForProperty("mods");
 
-    return Object.entries(field.element.types).map(([key, field]) => ({
+    return Object.keys(field.element.types).map((key) => ({
       value: key,
       label: `PF1.Modification.Types.${key}.Label`,
     }));
@@ -2945,8 +2959,8 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     const toDeleteNote = this.item.system.notes[key];
     const updateData = { [`system.notes.${key}`]: _del };
 
-    const effectiveSkipDialog =
-      toDeleteNote.text.length === 0 || pf1.utils.internal.getSkipDialog("skipDestructivePrompts", event.shiftKey);
+    const effectiveSkipDialog
+      = toDeleteNote.text.length === 0 || pf1.utils.internal.getSkipDialog("skipDestructivePrompts", event.shiftKey);
     const confirmed = effectiveSkipDialog
       ? true
       : await foundry.applications.api.DialogV2.confirm({
@@ -2991,7 +3005,8 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     const formData = new foundry.applications.ux.FormDataExtended(form, { readonly: false });
     try {
       await handler.call(this, event, form, formData);
-    } catch (err) {
+    }
+    catch (err) {
       ui.notifications.error(err, { console: true });
       return; // Do not close
     }

@@ -160,7 +160,7 @@ export class ChatAttack {
         notes: this.effectNotes,
         css: "effect-notes",
         header: game.i18n.localize("PF1.CardNotes.effect.many"),
-      }
+      },
     );
 
     const enrichOptions = {
@@ -203,7 +203,8 @@ export class ChatAttack {
 
       // Add conditionals for critical confirmation
       if (conditionalParts["attack.crit"]?.length) extraParts.push(...conditionalParts["attack.crit"]);
-    } else {
+    }
+    else {
       // Add conditional attack bonus
       if (conditionalParts["attack.normal"]?.length) extraParts.push(...conditionalParts["attack.normal"]);
     }
@@ -295,7 +296,7 @@ export class ChatAttack {
           critical,
           conditionalParts,
           shared: this.actionUse.shared,
-        }))
+        })),
       );
     }
 
@@ -303,7 +304,8 @@ export class ChatAttack {
     if (!flavor) {
       if (critical) {
         flavor = game.i18n.localize("PF1.Damage.Critical");
-      } else {
+      }
+      else {
         flavor = this.isHealing ? game.i18n.localize("PF1.Heal.Label") : game.i18n.localize("PF1.Damage.Label");
       }
     }

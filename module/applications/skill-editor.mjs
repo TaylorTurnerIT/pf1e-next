@@ -91,7 +91,7 @@ export class SkillEditor extends DocumentSheet {
         static: this.isStaticSkill,
         tag: this.skillTag,
       },
-      { inplace: false }
+      { inplace: false },
     );
 
     // Actor data
@@ -103,7 +103,8 @@ export class SkillEditor extends DocumentSheet {
       context.journal = document.toObject();
       context.journal.uuid = context.skill.journal;
       context.journal.documentType = document instanceof JournalEntryPage ? "JournalEntryPage" : "JournalEntry";
-    } catch {
+    }
+    catch {
       context.journal = undefined;
     }
 
@@ -174,7 +175,8 @@ export class SkillEditor extends DocumentSheet {
       if (tagChanged) {
         skillCoreUpdateData[skillId].subSkills[oldSubSkillId] = _del;
       }
-    } else {
+    }
+    else {
       skillCoreUpdateData[skillId] = newData;
       // Delete old skill
       if (tagChanged) {

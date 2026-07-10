@@ -36,7 +36,8 @@ export async function migrate(actor, { commit = true, prune = false, marker = tr
       const op = _itemUpdates.find((e) => e._id === resUpdate._id);
       if (op) {
         foundry.utils.mergeObject(op, resUpdate);
-      } else {
+      }
+      else {
         itemUpdates.push(resUpdate);
       }
     }
@@ -77,7 +78,8 @@ export async function migrate(actor, { commit = true, prune = false, marker = tr
 
   if (commit) {
     console.log(`PF1 | Migration | Actor | ${actor.uuid} | Applying updates...`);
-  } else {
+  }
+  else {
     // Do dry run if commit is disabled
     for (const op of updates) op.dryRun = true;
   }
@@ -87,7 +89,8 @@ export async function migrate(actor, { commit = true, prune = false, marker = tr
   if (commit) {
     // console.debug("PF1 | Migration | Finished |", actor.name, actor.uuid);
     return res;
-  } else {
+  }
+  else {
     for (const op of updates) delete op.dryRun;
     return updates;
   }
@@ -120,7 +123,8 @@ async function _migrateData(actor, { prune = false, marker = true } = {}) {
     const systemData = actorData.system;
     model.pruneData?.(systemData);
     updateData.system = _replace(systemData);
-  } else {
+  }
+  else {
     updateData.system = {};
   }
 
@@ -145,18 +149,19 @@ async function _migrateData(actor, { prune = false, marker = true } = {}) {
       if (oItemUpdates?.length) {
         itemUpdates.push(...oItemUpdates);
       }
-    } catch (err) {
+    }
+    catch (err) {
       console.error(
         `Error migrating Item "${item.name}" [${item.uuid}] on actor "${actorData.name}" [${
           actor?.uuid ?? actorData._id
-        }]`
+        }]`,
       );
       throw new Error(`Item "${item.name}" [${item.uuid}] | Failed migration: ${err.message}`, { cause: err });
     }
   }
 
   // Active Effects
-  const aeUpdates = await _migrateActiveEffects(actorData, updateData, actor);
+  const aeUpdates = await _migrateActiveEffects(actorData);
 
   if (foundry.utils.isEmpty(updateData.system)) delete updateData.system;
 
@@ -231,7 +236,7 @@ function _migrateSkillJournals(actorData, updateData) {
         foundry.utils.setProperty(
           systemUpdate,
           `skills.${skillKey}.subSkills.${subSkillKey}.journal`,
-          `JournalEntry.${subSklData.journal}`
+          `JournalEntry.${subSklData.journal}`,
         );
       }
     }
@@ -265,7 +270,7 @@ function _migrateFlags(actorData, updateData) {
   if (flags.visionPermission) {
     flagUpdates.visionSharing.default = getUniformValue(flags.visionPermission.default);
     flagUpdates.visionSharing.users = Object.fromEntries(
-      Object.entries(flags.visionPermission?.users ?? {}).map(([uid, data]) => [uid, getUniformValue(data.level)])
+      Object.entries(flags.visionPermission?.users ?? {}).map(([uid, data]) => [uid, getUniformValue(data.level)]),
     );
 
     // Cleanup pointless users

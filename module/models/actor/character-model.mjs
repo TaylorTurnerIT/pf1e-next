@@ -138,7 +138,8 @@ export class CharacterModel extends BaseCharacterModel {
     // Maxed out XP needs no math
     if (curXp >= maxExp) {
       this.details.xp.pct = 100;
-    } else {
+    }
+    else {
       const prior = this.getLevelExp(level - 1 || 0);
       this.details.xp.pct = ((Math.clamp(curXp, prior, maxExp) - prior) / (maxExp - prior)) * 100;
     }
@@ -237,7 +238,8 @@ export class CharacterModel extends BaseCharacterModel {
     let category;
     if (item.type === "weapon") {
       category = item.subType;
-    } else if (item.type === "attack") {
+    }
+    else if (item.type === "attack") {
       const subtype = item.subType;
       if (subtype === "natural") return true; // Natural weapons are always proficient
       category = subtype === "weapon" ? item.system.weapon?.category : null;

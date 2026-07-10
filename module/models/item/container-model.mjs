@@ -43,11 +43,11 @@ export class ContainerModel extends PhysicalItemModel {
               value: new fields.NumberField({ min: 0, ...optional }),
               percent: new fields.NumberField({ min: 0, ...optional }),
             },
-            { ...optional }
+            { ...optional },
           ),
           max: new fields.NumberField({ min: 0, nullable: true, ...optional }),
         },
-        { ...optional }
+        { ...optional },
       ),
       currency: new fields.TypedObjectField(
         new fields.NumberField({ integer: true, min: 0 }),
@@ -60,7 +60,7 @@ export class ContainerModel extends PhysicalItemModel {
               throw new Error("Currency ID must be latin a-z only");
             }
           },
-        }
+        },
       ),
     };
 
@@ -244,12 +244,12 @@ export class ContainerModel extends PhysicalItemModel {
     // Called before base item prep is done (e.g. in items directory during world load)
     if (this._dirty) return;
 
+    // HACK: Container contents are not guaranteed to be ready
+    if (!this.parent.actor && !game.ready) return;
+
     const collection = this.parent.collection;
     const isIndex = collection instanceof foundry.documents.collections.CompendiumCollection;
     const allItems = isIndex ? collection.index : collection;
-
-    // HACK: Container contents are not guaranteed to be ready
-    if (!this.parent.actor && !game.ready) return;
 
     // Prepare inventory
     // Must either be on actor or the game in ready state, otherwise there's no guarantees contained items can be handled
@@ -380,12 +380,12 @@ export class ContainerModel extends PhysicalItemModel {
       // Contents value
       {
         text:
-          game.i18n.localize("PF1.Containers.Contents.Value") +
-          ": " +
-          pf1.utils.currency.format({ [baseUnit]: cpValue }),
+          game.i18n.localize("PF1.Containers.Contents.Value")
+          + ": "
+          + pf1.utils.currency.format({ [baseUnit]: cpValue }),
       },
       // Currency
-      { text: game.i18n.localize("PF1.Currency.Label") + ": " + pf1.utils.currency.format(currency) }
+      { text: game.i18n.localize("PF1.Currency.Label") + ": " + pf1.utils.currency.format(currency) },
     );
 
     return result;
@@ -400,7 +400,7 @@ export class ContainerModel extends PhysicalItemModel {
    * @returns {Promise<pf1.documents.ItemPF<pf1.models.item.abstract.PhysicalItemModel>[]>}
    */
   async getItems() {
-    if (!this.items.some((i) => !(i instanceof Item))) return [...this.items.values()];
+    if (this.items.every((i) => i instanceof Item)) return [...this.items.values()];
 
     /** @type {pf1.documents.ItemPF[]} */
     const items = await Promise.all(this.items.map((i) => fromUuid(i.uuid)));

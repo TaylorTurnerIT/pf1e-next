@@ -68,7 +68,8 @@ const createFilter = (f) => {
     const end = f.lastIndexOf("/");
     const opts = f.slice(end + 1);
     return new RegExp(f.slice(1, end), opts || undefined);
-  } else {
+  }
+  else {
     return f;
   }
 };
@@ -133,11 +134,13 @@ function isWriteLocked(packpath) {
     const fd = fs.openSync(path.join(packpath, "LOCK"), "r+");
     fs.closeSync(fd);
     return false;
-  } catch (err) {
+  }
+  catch (err) {
     if (err.code === "ENOENT") return false;
     else if (["EBUSY", "EPERM", "EACCES"].includes(err.code)) {
       logger.error("Database locked by another process (e.g. Foundry)");
-    } else {
+    }
+    else {
       logger.error("Database is not accessible; cause unknown: " + err.code + "\n" + err.message);
     }
     return true;
@@ -182,7 +185,8 @@ async function extractPacks(packNames = [], options = {}) {
       if (p) packs.push(p);
       else logger.error(`"${name}" does not exist in packs.`);
     }
-  } else {
+  }
+  else {
     packs.push(...packDirs);
   }
 
@@ -195,7 +199,8 @@ async function extractPacks(packNames = [], options = {}) {
           let packResult;
           try {
             packResult = await extractPack(packDir.name, options);
-          } catch (err) {
+          }
+          catch (err) {
             // Pack is already opened by another process (e.g. Foundry)
             if (err.code === "LEVEL_ITERATOR_NOT_OPEN") {
               throw new Error(`Access denied to ${packDir.name}`, { cause: err });
@@ -203,27 +208,28 @@ async function extractPacks(packNames = [], options = {}) {
             throw err;
           }
 
-          const yellowSign = pc.yellow("\u26a0");
-          const redSign = pc.red("\u26a0");
+          const yellowSign = pc.yellow("\u{26a0}");
+          const redSign = pc.red("\u{26a0}");
           const notifications = [];
 
           const { addedFiles, removedFiles, conflicts } = packResult;
 
           if (addedFiles.length > 0) {
-            notifications.push(`${pc.green("\u26a0")} Added ${pc.bold(addedFiles.length)} files:`);
+            notifications.push(`${pc.green("\u{26a0}")} Added ${pc.bold(addedFiles.length)} files:`);
             const addedFilesMsg = addedFiles.map((f) => path.basename(f)).join(", ");
-            notifications.push(`${pc.dim(addedFilesMsg)}`);
+            notifications.push(pc.dim(addedFilesMsg));
           }
 
           if (removedFiles.size > 0 && !options.filters?.length && !options.required?.length) {
             if (options.reset) {
               notifications.push(`${yellowSign} Removed ${pc.bold(removedFiles.size)} files without DB entry:`);
-            } else {
+            }
+            else {
               notifications.push(`${yellowSign} Found ${pc.bold(removedFiles.size)} files without DB entry:`);
             }
             /** @type {string} */
             const removeFilesMsg = removedFiles.map((f) => path.basename(f)).join(", ");
-            notifications.push(`${pc.dim(removeFilesMsg)}`);
+            notifications.push(pc.dim(removeFilesMsg));
           }
 
           const conflictCount = Object.keys(conflicts).length;
@@ -241,14 +247,15 @@ async function extractPacks(packNames = [], options = {}) {
 
           if (notifications.length > 0) {
             task.title = `Extracted ${packDir.name} with notifications:\n${notifications.join("\n")}`;
-          } else {
+          }
+          else {
             task.title = `Extracted ${packDir.name}`;
           }
         },
       };
     }),
     // Collect errors is set to false to save resources on things that aren't handled
-    { concurrent: true, exitOnError: true, collectErrors: false }
+    { concurrent: true, exitOnError: true, collectErrors: false },
   );
   return tasks.run();
 }
@@ -348,12 +355,12 @@ async function extractPack(packName, options = {}) {
         if (idFromKey !== _id) throw new Error(`ID mismatch in ${file}: ${idFromKey} !== ${_id}`);
         if (docIds.has(_id)) docIds.get(_id).files.add(file);
         else docIds.set(_id, { files: new Set([file]) });
-      })
+      }),
   );
 
   // Array of Sets containing conflicting files
   // const conflicts = [...ids.values()].filter((f) => f.size > 1);
-  const conflicts = Object.fromEntries([...docIds.entries()].filter(([, { files }]) => files.size > 1));
+  const conflicts = Object.fromEntries([...docIds].filter(([, { files }]) => files.size > 1));
   const conflictingFileNames = new Set(Object.values(conflicts).flatMap(({ files }) => [...files].map((f) => f)));
 
   // Find all files that were added by this run
@@ -370,7 +377,7 @@ async function extractPack(packName, options = {}) {
     await Promise.all(
       [...removedFiles].map((f) => {
         if (f.endsWith(".yaml")) return fsp.unlink(f);
-      })
+      }),
     );
     // TODO: Remove directories if empty?
   }
@@ -478,26 +485,27 @@ function sanitizeActor(entry) {
 
         if (skl.rank === 0) delete skl.rank;
 
-        for (const [subKey, subSkl] of Object.entries(skl.subSkills ?? {})) {
+        for (const subSkl of Object.values(skl.subSkills ?? {})) {
           if (cfg?.rt === subSkl.rt) delete subSkl.rt;
           if (subSkl.rank === 0) delete subSkl.rank;
         }
 
         utils.cullEmpty(skl);
       }
-    } else {
+    }
+    else {
       // Remove skills structure if it has nothing with ranks
       delete entry.system.skills;
     }
   }
 
   if (entry.system.spells) {
-    for (const [bookId, book] of Object.entries(entry.system.spells)) {
+    for (const book of Object.values(entry.system.spells)) {
       // TODO: Remove spellbooks with no spells?
 
       // Remove empty spell levels data
       const levels = Object.values(book.levels ?? {});
-      if (!levels.some((lvl) => !utils.isEmpty(lvl))) {
+      if (levels.every((lvl) => utils.isEmpty(lvl))) {
         delete book.levels;
       }
     }
@@ -789,7 +797,7 @@ function enforceTemplate(object, template, options = {}) {
   if ("changes" in flattened && Array.isArray(flattened.changes)) {
     const defaultData = getChangeDefaultData();
     flattened.changes = flattened.changes.map((change) =>
-      enforceTemplate(change, defaultData, { documentName: "Component", componentName: "Change" })
+      enforceTemplate(change, defaultData, { documentName: "Component", componentName: "Change" }),
     );
     // Delete special cases
     for (const ch of flattened.changes) {
@@ -825,7 +833,8 @@ async function compilePacks(packs = null) {
 
   if (packs?.length) {
     packs = packs.filter((p) => knownPacks.includes(p));
-  } else {
+  }
+  else {
     packs = knownPacks;
   }
 

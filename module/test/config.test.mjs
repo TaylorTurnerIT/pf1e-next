@@ -25,11 +25,11 @@ export function registerConfigTests() {
             }
           }
 
-          Object.entries(flatConfig)
-            .filter(([path, value]) => typeof value === "string" && !ignorePaths.some((ign) => ign.test(path)))
-            .every(([path, value]) =>
-              expect(value).to.not.match(/^PF1\./, `"${value}" at "${path}" is not valid or translated.`)
-            );
+          const config = Object.entries(flatConfig)
+            .filter(([path, value]) => typeof value === "string" && ignorePaths.every((ign) => !ign.test(path)));
+          for (const [path, value] of config) {
+            expect(value).to.not.match(/^PF1\./, `"${value}" at "${path}" is not valid or translated.`);
+          }
 
           expect(fails).to.equal(0);
         });
@@ -65,7 +65,8 @@ export function registerConfigTests() {
 
             try {
               if (foundry.utils.parseUuid(value)) return false;
-            } catch {
+            }
+            catch {
               return false; // Embedded document link
             }
 
@@ -73,7 +74,8 @@ export function registerConfigTests() {
             try {
               Roll.defaultImplementation.parse(value);
               return false;
-            } catch {
+            }
+            catch {
               /* nop */
             }
 
@@ -81,14 +83,14 @@ export function registerConfigTests() {
             return true;
           });
 
-          configi18n.every(([path, value]) =>
-            expect(sysi18n).to.contain(value, `"${value}" at "${path}" is not valid.`)
-          );
+          for (const [path, value] of configi18n) {
+            expect(sysi18n).to.contain(value, `"${value}" at "${path}" is not valid.`);
+          }
         });
       });
     },
     {
       displayName: "PF1: Config Global",
-    }
+    },
   );
 }

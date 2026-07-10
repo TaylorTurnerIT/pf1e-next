@@ -152,7 +152,7 @@ export const registerItemWeightTests = () => {
         });
       }
     },
-    { displayName: "PF1: Item – Weight and Price" }
+    { displayName: "PF1: Item – Weight and Price" },
   );
 };
 
@@ -162,7 +162,7 @@ export const registerItemWeightTests = () => {
  * @param {number} weight - The weight for which a string is generated
  * @returns {string} The weight's presentation
  */
-const getPresentationForWeight = (weight) => `${pf1.utils.convertWeight(weight).toFixed(2)}`;
+const getPresentationForWeight = (weight) => pf1.utils.convertWeight(weight).toFixed(2);
 
 /**
  * Returns a weight's presentation as it its shown in the actor sheet's carried weight tag

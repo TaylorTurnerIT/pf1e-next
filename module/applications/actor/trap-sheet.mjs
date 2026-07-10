@@ -113,7 +113,8 @@ export class TrapSheetPF extends ActorSheetPF {
             evaluate: false,
           };
           context.notesHTML = await CONFIG.ux.TextEditor.enrichHTML(notes, enrichHTMLOptions);
-        } else {
+        }
+        else {
           const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoNotes") + "</p>";
           context.notesHTML = noDesc;
         }
@@ -135,31 +136,27 @@ export class TrapSheetPF extends ActorSheetPF {
     context.perception = system.getPerceptionModifier();
     // Challenge Rating
     context.labels ??= {};
-    context.labels.cr = pf1.utils.CR.fromNumber(context.system.cr.total);
+    context.labels.cr = pf1.utils.CR.fromNumber(system.cr.total);
 
     // Trigger Types
-    if (context.system.type in pf1.config.traps.types) {
-      context.trapTypes = pf1.config.traps.types;
-    } else {
-      context.trapTypes = foundry.utils.mergeObject(
-        { [`${context.system.type}`]: context.system.type },
-        pf1.config.traps.types
-      );
+    context.trapTypes = { ...pf1.config.traps.types };
+    if (system.type && !(system.type in pf1.config.traps.types)) {
+      context.trapTypes[system.type] = system.type;
     }
 
     // User edited values
     context.userValues ??= {};
-    context.userValues.cr = pf1.utils.CR.fromStep(context.system.cr.offset);
+    context.userValues.cr = pf1.utils.CR.fromStep(system.cr.offset);
 
     // Trigger info
-    if (["proximity", "visual", "timed"].includes(context.system.trigger.type)) {
+    if (["proximity", "visual", "timed"].includes(system.trigger.type)) {
       context.hasTriggerRange = true;
 
-      if (context.system.trigger.type === "timed") context.hasTriggerTime = true;
+      if (system.trigger.type === "timed") context.hasTriggerTime = true;
     }
-    context.hasPerceptionTrigger = ["electricEyes", "genetic", "sound", "visual"].includes(context.system.trigger.type);
+    context.hasPerceptionTrigger = ["electricEyes", "genetic", "sound", "visual"].includes(system.trigger.type);
 
-    const effect = context.system.effect;
+    const effect = system.effect;
     if (effect) {
       const enrichHTMLOptions = {
         secrets: this.document.isOwner,
@@ -169,7 +166,8 @@ export class TrapSheetPF extends ActorSheetPF {
       };
 
       context.effectHTML = await CONFIG.ux.TextEditor.enrichHTML(effect, enrichHTMLOptions);
-    } else {
+    }
+    else {
       const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoDescription") + "</p>";
       context.effectHTML = noDesc;
     }
@@ -264,7 +262,8 @@ export class TrapSheetPF extends ActorSheetPF {
       if (section) {
         section.items ??= [];
         section.items.push(i);
-      } else {
+      }
+      else {
         console.warn("Could not find a sheet section for", i.name);
       }
     }

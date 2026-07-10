@@ -1,4 +1,3 @@
-import { RollPF } from "@dice/roll.mjs";
 import { ActorSheetPF } from "./actor-sheet.mjs";
 
 /**
@@ -191,7 +190,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
 
     if (group === "primary") {
       // Re-activeate summary tab if previously active tab has gone missing
-      if (!Object.values(tabs).some((tab) => tab.active)) {
+      if (Object.values(tabs).every((tab) => !tab.active)) {
         tabs.summary.active = true;
         tabs.summary.cssClass = [tabs.summary.cssClass, "active"].filterJoin(" ");
       }
@@ -307,7 +306,8 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
     const bio = context.system.details?.biography?.value;
     if (bio) {
       context.biographyHTML = await CONFIG.ux.TextEditor.enrichHTML(bio, enrichOptions);
-    } else {
+    }
+    else {
       const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoDescription") + "</p>";
       context.biographyHTML = noDesc;
     }
@@ -330,7 +330,8 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
     const notes = context.system.details?.notes?.value;
     if (notes) {
       context.notesHTML = await CONFIG.ux.TextEditor.enrichHTML(notes, enrichOptions);
-    } else {
+    }
+    else {
       const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoNotes") + "</p>";
       context.notesHTML = noDesc;
     }
@@ -434,10 +435,10 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
     context.usesAnySpellbook = !foundry.utils.isEmpty(this.actor.system.spells);
 
     context.choices.casterProgression = Object.fromEntries(
-      Object.entries(pf1.config.caster.progression).map(([key, data]) => [key, data.label])
+      Object.entries(pf1.config.caster.progression).map(([key, data]) => [key, data.label]),
     );
     context.choices.casterPreparation = Object.fromEntries(
-      Object.entries(pf1.config.caster.type).map(([key, data]) => [key, data.label])
+      Object.entries(pf1.config.caster.type).map(([key, data]) => [key, data.label]),
     );
 
     if (context.editable) {
@@ -600,41 +601,41 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
    */
   _buildMagicItemList(context) {
     // Create a table of magic items, only for GM
-    if (game.user.isGM) {
-      context.magicItems = {
-        identified: [],
-        unidentified: [],
+    if (!game.user.isGM) return;
+
+    context.magicItems = {
+      identified: [],
+      unidentified: [],
+    };
+
+    const magicItems = this.actor.items.filter((o) => {
+      if (!o.isPhysical) return false;
+      if (!o.system.carried) return false;
+      if (o.system.quantity === 0) return false;
+
+      const school = o.system.aura?.school;
+      const cl = o.system.cl;
+      return school?.length > 0 && cl > 0;
+    });
+
+    for (const item of magicItems) {
+      const itemData = {
+        name: item.name,
+        unidentifiedName: item.system.unidentified?.name,
+        img: item.img,
+        id: item.id,
+        cl: item.system.cl,
+        aura: {
+          strength: pf1.config.auraStrengths[item.auraStrength],
+          school: pf1.config.spellSchools[item.system.aura?.school] || item.system.aura?.school,
+        },
+        identifyDC: 15 + item.system.cl,
+        identified: item.system.identified === true,
+        quantity: item.system.quantity || 0,
       };
 
-      const magicItems = this.actor.items.filter((o) => {
-        if (!o.isPhysical) return false;
-        if (!o.system.carried) return false;
-        if (o.system.quantity === 0) return false;
-
-        const school = o.system.aura?.school;
-        const cl = o.system.cl;
-        return school?.length > 0 && cl > 0;
-      });
-
-      for (const item of magicItems) {
-        const itemData = {
-          name: item.name,
-          unidentifiedName: item.system.unidentified?.name,
-          img: item.img,
-          id: item.id,
-          cl: item.system.cl,
-          aura: {
-            strength: pf1.config.auraStrengths[item.auraStrength],
-            school: pf1.config.spellSchools[item.system.aura?.school] || item.system.aura?.school,
-          },
-          identifyDC: 15 + item.system.cl,
-          identified: item.system.identified === true,
-          quantity: item.system.quantity || 0,
-        };
-
-        if (itemData.identified) context.magicItems.identified.push(itemData);
-        else context.magicItems.unidentified.push(itemData);
-      }
+      if (itemData.identified) context.magicItems.identified.push(itemData);
+      else context.magicItems.unidentified.push(itemData);
     }
   }
 
@@ -662,7 +663,8 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
       const castsPerDay = pf1.config.casterProgression.castsPerDay[book.mode]?.[book.casterType]?.[cl - 1];
       // Check against undefined protects against bad CL modifications.
       max = castsPerDay === undefined ? 0 : castsPerDay.length - 1;
-    } else {
+    }
+    else {
       if (book.casterType === "low") max = 4;
       else if (book.casterType === "med") max = 6;
     }
@@ -788,7 +790,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
       skill.label = sklConfig?.label || skill.name || skillId;
       skill.arbitrary = sklConfig?.subskills ?? false;
       skill.compendiumEntry = sklConfig?.journal || skill.journal || null;
-      skill.untrained = skill.rt === true && !(skill.rank > 0);
+      skill.untrained = skill.rt === true && skill.rank <= 0;
 
       if (skill.subSkills != null) {
         for (const [subSkillId, subSkill] of Object.entries(skill.subSkills)) {
@@ -798,7 +800,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
           subSkill.subSkillId = subSkillId;
           subSkill.label ||= subSkill.name;
           subSkill.compendiumEntry = subSkill.journal || null;
-          subSkill.untrained = subSkill.rt === true && !(subSkill.rank > 0);
+          subSkill.untrained = subSkill.rt === true && subSkill.rank <= 0;
           subSkill.custom = true; // All subskills are custom
         }
       }
@@ -818,14 +820,16 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
     for (const skl of Object.values(context.rollData.skills)) {
       if (context.useBGSkills && skl.background) {
         skillRanks.bgUsed += skl.rank;
-      } else {
+      }
+      else {
         skillRanks.used += skl.rank;
       }
 
       for (const subSkl of Object.values(skl.subSkills ?? {})) {
         if (context.useBGSkills && skl.background) {
           skillRanks.bgUsed += subSkl.rank;
-        } else {
+        }
+        else {
           skillRanks.used += subSkl.rank;
         }
       }
@@ -960,9 +964,9 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
 
     const priorItems = this.actor.itemTypes.spell.filter(
       (i) =>
-        i.system._source.spellbook === bookId &&
-        i.name === item.name &&
-        i._stats.compendiumSource === item._stats.compendiumSource
+        i.system._source.spellbook === bookId
+        && i.name === item.name
+        && i._stats.compendiumSource === item._stats.compendiumSource,
     );
 
     let existingItem;

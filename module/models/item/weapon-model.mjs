@@ -46,7 +46,7 @@ export class WeaponModel extends PhysicalItemModel {
           basic: pf1.models.item.modifications.BasicModification,
           magic: pf1.models.item.modifications.MagicQuality,
           weapon: pf1.models.item.modifications.WeaponModification,
-        })
+        }),
       ),
     };
 
@@ -119,9 +119,11 @@ export class WeaponModel extends PhysicalItemModel {
     if (source.uses) {
       if (source.uses.per) {
         // Nothing
-      } else if (source.uses.source) {
+      }
+      else if (source.uses.source) {
         // Nothing
-      } else {
+      }
+      else {
         source.uses = {};
       }
     }
@@ -330,11 +332,8 @@ export class WeaponModel extends PhysicalItemModel {
     }
 
     // Add weapon properties as specials
-    if (this.properties) {
-      const specials = [];
-      for (const key of this.properties) {
-        specials.push(pf1.config.weaponProperties[key] || key);
-      }
+    if (this.properties?.size) {
+      const specials = [...this.properties].map((key) => pf1.config.weaponProperties[key] || key);
 
       labels.weaponSpecials = pf1.utils.i18n.join(specials);
     }

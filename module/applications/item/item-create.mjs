@@ -194,7 +194,7 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
     // TODO: Visualize folder tree better
     // TODO: Respect visibility of folders?
     const folders = Object.fromEntries(
-      (collection?._formatFolderSelectOptions() ?? []).map(({ id, name }) => [id, name])
+      (collection?._formatFolderSelectOptions() ?? []).map(({ id, name }) => [id, name]),
     );
 
     const createData = this.createData;
@@ -204,13 +204,14 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
     if (subtypes) {
       const collator = pf1.utils.i18n.sortCollator;
       subtypes = Object.fromEntries(
-        Object.entries(subtypes).sort(([_key0, label0], [_key1, label1]) => collator.compare(label0, label1))
+        Object.entries(subtypes).sort(([_key0, label0], [_key1, label1]) => collator.compare(label0, label1)),
       );
 
       if (!subtypes[this.createData.system.subType]) {
         this.createData.system.subType = Object.keys(subtypes)[0];
       }
-    } else {
+    }
+    else {
       this.createData.system.subType = undefined;
     }
 
@@ -218,7 +219,7 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
     const types = Object.fromEntries(
       Object.entries(CONFIG.Item.typeLabels)
         .map(([key, label]) => [key, game.i18n.localize(label)])
-        .sort(([_key0, label0], [_key1, label1]) => collator.compare(label0, label1))
+        .sort(([_key0, label0], [_key1, label1]) => collator.compare(label0, label1)),
     );
     delete types.base; // base is Foundry's unusable default
     if (this.options.types) {
@@ -368,7 +369,7 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
       {
         since: "PF1 vNEXT",
         until: "PF1 vNEXT+1",
-      }
+      },
     );
     return this.wait(...args);
   }

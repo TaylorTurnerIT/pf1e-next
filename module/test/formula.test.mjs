@@ -68,6 +68,6 @@ export function registerFormulaParsingTests() {
     },
     {
       displayName: "PF1: Roll – Formula Parsing",
-    }
+    },
   );
 }

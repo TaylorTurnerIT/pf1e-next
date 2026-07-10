@@ -43,7 +43,8 @@ export class ItemDirectoryPF extends foundry.applications.sidebar.tabs.ItemDirec
       // Create new item when dragging from container
       console.debug('PF1 | Importing contained item "%s" [%s]', item.name, item.id);
       return this._onImportContainer(target, item);
-    } else if (!sameSource && item.type === "container") {
+    }
+    else if (!sameSource && item.type === "container") {
       console.debug('PF1 | Importing container "%s" [%s]', item.name, item.id);
       // Always import as container when actual container
       return this._onImportContainer(target, item);

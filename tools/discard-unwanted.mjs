@@ -221,5 +221,5 @@ new Listr(
   {
     concurrent: true,
     registerSignalListeners: true, // React to Ctrl-C
-  }
+  },
 ).run();

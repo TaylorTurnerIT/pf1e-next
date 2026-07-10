@@ -111,14 +111,14 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
           dismiss: new fields.BooleanField({ ...optional }),
           concentration: new fields.BooleanField({ ...optional }),
         },
-        { ...optional }
+        { ...optional },
       ),
       // Refactor into just .target string?
       target: new fields.SchemaField(
         {
           value: new fields.StringField({ ...optionalString }),
         },
-        { ...optional }
+        { ...optional },
       ),
       range: new fields.SchemaField(
         {
@@ -128,7 +128,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
           minValue: new fields.StringField({ ...optional, ...blankToNull }),
           minUnits: new fields.StringField({ ...optional, ...blankToNull }),
         },
-        { ...optional }
+        { ...optional },
       ),
       uses: new fields.SchemaField(
         {
@@ -140,11 +140,11 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
               maxFormula: new FormulaField(),
               per: new fields.StringField({ ...optionalString }),
             },
-            { ...optional }
+            { ...optional },
           ),
           spellPointCost: new FormulaField(),
         },
-        { ...optional }
+        { ...optional },
       ),
       measureTemplate: new fields.SchemaField(
         {
@@ -156,13 +156,13 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
               self: new fields.BooleanField({ ...optional }),
               center: new fields.BooleanField({ ...optional }),
             },
-            { ...optional }
+            { ...optional },
           ),
           count: new FormulaField(),
           color: new fields.ColorField({ ...optional }),
           texture: new fields.FilePathField({ categories: ["IMAGE", "VIDEO"], ...optional }),
         },
-        { ...optional }
+        { ...optional },
       ),
       bab: new FormulaField(),
       attackName: new fields.StringField({ ...optionalString }),
@@ -181,7 +181,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
           critParts: new fields.ArrayField(new fields.EmbeddedDataField(DamagePartModel), { ...optional }),
           nonCritParts: new fields.ArrayField(new fields.EmbeddedDataField(DamagePartModel), { ...optional }),
         },
-        { ...optional }
+        { ...optional },
       ),
       extraAttacks: new fields.SchemaField(
         {
@@ -193,10 +193,10 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
               bonus: new FormulaField(),
               label: new fields.StringField({ ...optionalString }),
             },
-            { ...optional }
+            { ...optional },
           ),
         },
-        { ...optional }
+        { ...optional },
       ),
       ability: new fields.SchemaField(
         {
@@ -207,7 +207,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
           critRange: new fields.NumberField({ ...optional, nullable: true, min: 0, integer: true }), // null => 0
           critMult: new fields.NumberField({ ...optional, nullable: true, min: 2, integer: true }),
         },
-        { ...optional }
+        { ...optional },
       ),
       save: new fields.SchemaField(
         {
@@ -216,14 +216,14 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
           description: new fields.StringField({ ...optional }),
           harmless: new fields.BooleanField({ ...optional }),
         },
-        { ...optional }
+        { ...optional },
       ),
       notes: new fields.SchemaField(
         {
           effect: new fields.ArrayField(new fields.StringField({ required: true }), { ...optional }),
           footer: new fields.ArrayField(new fields.StringField({ required: true }), { ...optional }),
         },
-        { ...optional }
+        { ...optional },
       ),
       soundEffect: new fields.FilePathField({ categories: ["AUDIO"], ...optional }),
       powerAttack: new fields.SchemaField(
@@ -232,7 +232,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
           damageBonus: new fields.NumberField({ ...optional, min: 0, integer: true }),
           critMultiplier: new fields.NumberField({ ...optional, min: 1, integer: true }),
         },
-        { ...optional }
+        { ...optional },
       ),
       naturalAttack: new fields.SchemaField(
         {
@@ -242,10 +242,10 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
               attackBonus: new FormulaField(),
               damageMult: new fields.NumberField({ ...optional, positive: true }),
             },
-            { ...optional }
+            { ...optional },
           ),
         },
-        { ...optional }
+        { ...optional },
       ),
       held: new fields.StringField({ ...optionalString }),
       nonlethal: new fields.BooleanField({ ...optional }),
@@ -258,7 +258,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
           cost: new fields.NumberField({ ...optional, integer: true, min: 0 }),
           misfire: new fields.NumberField({ ...optional, integer: true, min: 0, nullable: true }),
         },
-        { ...optional }
+        { ...optional },
       ),
       effect: new fields.StringField({ ...optional }),
       area: new fields.StringField({ ...optionalString }),
@@ -269,7 +269,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
         {
           value: new fields.NumberField({ ...optional, integer: true, min: 0, nullable: true }),
         },
-        { ...optional }
+        { ...optional },
       ),
       material: new fields.SchemaField(
         {
@@ -278,12 +278,12 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
               value: new fields.StringField(),
               custom: new fields.BooleanField({ ...optional }),
             },
-            { ...optional }
+            { ...optional },
           ),
           addon: new fields.SetField(new fields.StringField({ nullable: false, blank: false, required: true })),
           countAs: new fields.SetField(new fields.StringField({ nullable: false, blank: false, required: true })),
         },
-        { ...optional }
+        { ...optional },
       ),
       targets: new fields.SchemaField(
         {
@@ -291,7 +291,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
           disposition: new fields.StringField({ ...optional }),
           limit: new FormulaField(),
         },
-        { ...optional }
+        { ...optional },
       ),
       // Trinary alignments to allow inheriting from item and to explicitly disabling alignments
       alignments: new fields.SchemaField(
@@ -301,7 +301,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
           good: new fields.BooleanField({ ...optional, nullable: true }),
           evil: new fields.BooleanField({ ...optional, nullable: true }),
         },
-        { ...optional }
+        { ...optional },
       ),
       flags: new fields.ObjectField({ ...optional }),
     };
@@ -370,7 +370,8 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     if (source.uses) {
       if (source.uses.autoDeductCharges === false) {
         source.uses.cost = "0";
-      } else if (source.uses.autoDeductCharges === true) {
+      }
+      else if (source.uses.autoDeductCharges === true) {
         source.uses.cost = "1";
       }
     }
@@ -625,7 +626,8 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     const ammoType = this.ammo?.type;
     if (ammoType === "none") {
       this.ammo.type = null;
-    } else {
+    }
+    else {
       this.ammo.type = ammoType || item.system.ammo?.type || null;
     }
 
@@ -667,7 +669,8 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
         let held = this.held;
         if (held === "oh" && this.actor?.changeFlags.has("doubleSlice")) held = "1h";
         this.ability.damageMult ??= pf1.config.abilityDamageHeldMultipliers[held] ?? 1;
-      } else {
+      }
+      else {
         this.ability.damageMult = 1;
       }
     }
@@ -910,7 +913,8 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     let formula = isSpellpointSpell ? this.uses.spellPointCost : this.uses.cost;
     if (!formula) {
       formula = this.item.system.getDefaultChargeFormula();
-    } else if (typeof formula !== "string") {
+    }
+    else if (typeof formula !== "string") {
       console.warn(this.item.name, "action", this.name, "has invalid charge formula:", formula, this);
       formula = this.item.system.getDefaultChargeFormula();
     }
@@ -945,7 +949,8 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     let formula = isSpellpointSpell ? this.uses.spellPointCost : this.uses.cost;
     if (!formula) {
       formula = this.item.system.getDefaultChargeFormula();
-    } else if (typeof formula !== "string") {
+    }
+    else if (typeof formula !== "string") {
       console.warn(this.item.name, "action", this.name, "has invalid charge formula:", formula, this);
       formula = this.item.system.getDefaultChargeFormula();
     }
@@ -1093,9 +1098,11 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       // Determine type
       if (this.isRanged && !this.isCombatManeuver) {
         type = "deadlyAim";
-      } else if (this.item.system.capabilities?.canFinesse && held !== "2h") {
+      }
+      else if (this.item.system.capabilities?.canFinesse && held !== "2h") {
         type = "piranhaStrike";
-      } else {
+      }
+      else {
         type = "powerAttack";
       }
     }
@@ -1116,7 +1123,8 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       else {
         mult = 0.5;
       }
-    } else {
+    }
+    else {
       if (isPowerAttack && held === "2h") mult = 1.5;
       else if (held === "oh") mult = 0.5;
     }
@@ -1185,14 +1193,16 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
         const universalDCBonus = rollData.magic?.school?.all?.dc ?? 0;
 
         return RollPF.safeRollSync(formula, rollData).total + dcBonus + dcSchoolBonus + universalDCBonus;
-      } else {
+      }
+      else {
         // Assume standard base formula for spells with minimum required abilty score
         /** @type {number} */
         const level = spell.level ?? 1;
         const minAbl = Math.floor(level / 2);
         return 10 + level + minAbl + dcBonus;
       }
-    } else {
+    }
+    else {
       const dcFormula = this.save.dc?.toString() || "0";
       const result = RollPF.safeRollSync(dcFormula, rollData).total + dcBonus;
       return result;
@@ -1277,13 +1287,14 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
           roll = new RollPF(m.formula, rollData);
           isDeterministic = roll.isDeterministic;
           if (isDeterministic) roll.evaluateSync();
-        } catch (err) {
+        }
+        catch (err) {
           // This is very noisy but needed to help track down the problem
           console.error(
             "Invalid conditional formula:",
             { formula: m.formula, conditional: c, action: this, item: this.item },
             "\n",
-            err
+            err,
           );
         }
         const isValidModifierType = modTypes.has(m.type);
@@ -1385,7 +1396,8 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       let conditional = collection.get(id);
       if (conditional && collection.has(id)) {
         conditional.replaceSource(cond);
-      } else {
+      }
+      else {
         conditional = new pf1.models.components.Conditional(cond.toObject(), { parent: this, strict: false });
         collection.set(id, conditional);
       }
@@ -1410,11 +1422,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    */
   async delete() {
     // Preemptively close applications
-    const promises = [];
-    for (const app of Object.values(this.apps)) {
-      promises.push(app.close({ pf1: { action: "delete" }, submit: false, force: true }));
-    }
-    await Promise.all(promises);
+    await Promise.all(Object.values(this.apps).map((app) => app.close({ pf1: { action: "delete" }, submit: false, force: true })));
 
     const updateData = { "system.actions": { [this.id]: _del } };
 
@@ -1537,7 +1545,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
               foundry.utils.setProperty(_rollData, "class.level", 20);
               const maxroll = new RollPF(duration.value, _rollData);
               maxroll.evaluateSync({ maximize: true });
-              if (minroll.total === maxroll.total) value = `${minroll.total}`;
+              if (minroll.total === maxroll.total) value = String(minroll.total);
               else value = `${minroll.total} - ${maxroll.total}`;
             }
             // On actor
@@ -1545,7 +1553,8 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
               if (roll.isDeterministic) {
                 roll.evaluateSync();
                 value = roll.total;
-              } else {
+              }
+              else {
                 let formula = pf1.utils.formula.unflair(duration.value || "0");
                 formula = RollPF.replaceFormulaData(formula || "0", rollData);
                 value = pf1.utils.formula.compress(pf1.utils.formula.simplify(formula));
@@ -1553,12 +1562,13 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
             }
 
             labels.duration = game.i18n.format("PF1.Time.Format", { value, unit });
-          } catch (err) {
+          }
+          catch (err) {
             console.error(
               "Error in duration formula:",
               { formula: duration.value, rollData, roll },
               roll?.err ?? err,
-              this
+              this,
             );
           }
         }
@@ -1587,7 +1597,8 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       labels.save = game.i18n.format("PF1.DC.Threshold", { threshold: totalDC });
       labels.saveDC = totalDC;
       labels.saveType = this.save.description || pf1.config.savingThrows[this.save.type]?.label;
-    } else {
+    }
+    else {
       labels.saveType = game.i18n.localize("PF1.No").toLocaleLowerCase();
     }
 
@@ -1641,17 +1652,17 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
         switch (rangeUnit) {
           case "close":
             labels.range = `${rangeLabel} (${game.i18n.localize(
-              isMetric ? "PF1.SpellRange.Metric.short" : "PF1.SpellRange.short"
+              isMetric ? "PF1.SpellRange.Metric.short" : "PF1.SpellRange.short",
             )})`;
             break;
           case "medium":
             labels.range = `${rangeLabel} (${game.i18n.localize(
-              isMetric ? "PF1.SpellRange.Metric.medium" : "PF1.SpellRange.medium"
+              isMetric ? "PF1.SpellRange.Metric.medium" : "PF1.SpellRange.medium",
             )})`;
             break;
           case "long":
             labels.range = `${rangeLabel} (${game.i18n.localize(
-              isMetric ? "PF1.SpellRange.Metric.long" : "PF1.SpellRange.long"
+              isMetric ? "PF1.SpellRange.Metric.long" : "PF1.SpellRange.long",
             )})`;
             break;
         }
@@ -1766,7 +1777,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
           type: "enh",
           value: 1,
           flavor: game.i18n.localize("PF1.Masterwork"),
-        })
+        }),
       );
     }
 
@@ -1774,19 +1785,19 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     const shared = options.shared ?? {};
 
     // Add enhancement bonus to changes
-    const enh =
-      shared.overrides?.enhancement ??
-      shared.baseline?.enhancement + shared.conditionalPartsCommon.enhancement?.reduce((a, b) => a + b, 0);
+    const enh
+      = shared.overrides?.enhancement
+        ?? shared.baseline?.enhancement + shared.conditionalPartsCommon.enhancement?.reduce((a, b) => a + b, 0);
     if (enh > 0) {
       changes.push(
         new pf1.models.components.MetaChange({
-          formula: `${enh}`,
+          formula: String(enh),
           operator: "add",
           target: "attack",
           type: "enh",
           value: enh,
           flavor: game.i18n.localize("PF1.Enhancement.Bonus"),
-        })
+        }),
       );
     }
 
@@ -1801,7 +1812,8 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     // Add proficiency penalty
     try {
       config.proficient = this.item.system.getProficiency(true);
-    } catch {
+    }
+    catch {
       // Treat as proficient if there's proficiency incompatibility.
       config.proficient = true;
     }
@@ -1839,7 +1851,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
         // Should at minimum force reset the actor after action handling to clear out these modifications
         c.applyChange(this.actor);
         return c.operator !== "set";
-      })
+      }),
     );
 
     for (const c of hightest) {
@@ -1872,12 +1884,13 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     const roll = new pf1.dice.D20RollPF(
       [rollData.d20 || pf1.dice.D20RollPF.standardRoll, ...parts.filter((p) => !!p)].join("+"),
       rollData,
-      rollOptions
+      rollOptions,
     );
 
     try {
       await roll.evaluate();
-    } catch (err) {
+    }
+    catch (err) {
       throw new Error(`Attack roll evaluation failed:\n${roll.formula}\n`, { cause: err });
     }
 
@@ -1909,15 +1922,15 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     primaryAttack = true,
     ...options
   } = {}) {
-    const rollData = data ?? this.getRollData();
-    /** @type {object} - Item "data" */
-    const itemData = rollData.item;
-    /** @type {object} - Action "data" */
-    const actionData = rollData.action;
-
     if (!this.hasDamage) {
       throw new Error("You may not make a Damage Roll with this Action.");
     }
+
+    const rollData = data ?? this.getRollData();
+    /** @type {object} - Item "data" */
+    const itemData = rollData.item;
+    /** @type {pf1.components.ActionData} - Action "data" */
+    const actionData = rollData.action;
 
     const isNatural = this.item.subType === "natural";
 
@@ -1928,8 +1941,8 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     if (rollData.ablMult == null) {
       /** @type {string} */
       const held = actionData?.held || itemData?.held || "1h";
-      rollData.ablMult =
-        actionData?.ability.damageMult ?? (isNatural ? null : pf1.config.abilityDamageHeldMultipliers[held]) ?? 1;
+      rollData.ablMult
+        = actionData?.ability.damageMult ?? (isNatural ? null : pf1.config.abilityDamageHeldMultipliers[held]) ?? 1;
     }
 
     // Define Roll parts
@@ -1941,7 +1954,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
           extra: [],
           damageType: damage.types,
           type,
-        })) ?? [])
+        })) ?? []),
       );
 
       // add typed conditionals
@@ -1972,19 +1985,19 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       const shared = options.shared ?? {};
 
       // Add enhancement bonus to changes
-      const enh =
-        shared.overrides?.enhancement ??
-        shared.baseline?.enhancement + shared.conditionalPartsCommon.enhancement?.reduce((a, b) => a + b, 0);
+      const enh
+        = shared.overrides?.enhancement
+          ?? shared.baseline?.enhancement + shared.conditionalPartsCommon.enhancement?.reduce((a, b) => a + b, 0);
       if (enh > 0) {
         changes.push(
           new pf1.models.components.MetaChange({
-            formula: `${enh}`,
+            formula: String(enh),
             operator: "add",
             target: "damage",
             type: "enh",
             value: enh,
             flavor: game.i18n.localize("PF1.Enhancement.Bonus"),
-          })
+          }),
         );
       }
 
@@ -2005,7 +2018,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
         // Should at minimum force reset the actor after action handling to clear out these modifications
         c.applyChange(this.actor);
         return c.operator !== "set";
-      })
+      }),
     )) {
       let value = c.value;
       // Put in parenthesis if there's a chance it is more complex
@@ -2056,7 +2069,8 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
         roll = await new DamageRoll(formula, rollData, damageOpts).evaluate();
         // Add to result
         rolls.push(roll);
-      } catch (err) {
+      }
+      catch (err) {
         console.error("Error with damage formula:", formula, this);
         throw err;
       }
@@ -2197,7 +2211,8 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
               entry.choices[`attack_${index + 1}`] = part.name;
             }
           }
-        } else {
+        }
+        else {
           delete entry.choices.rapidShotDamage;
         }
         break;
@@ -2289,7 +2304,8 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
         if (template) {
           if (game.i18n.has(template)) label = game.i18n.format(template, { 0: unnamedAttack });
           else label = template.replace("{0}", unnamedAttack);
-        } else label = game.i18n.format("PF1.ExtraAttacks.Formula.LabelDefault", { 0: unnamedAttack });
+        }
+        else label = game.i18n.format("PF1.ExtraAttacks.Formula.LabelDefault", { 0: unnamedAttack });
       }
       unnamedAttackNames.add(label);
       return label;
@@ -2366,8 +2382,8 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
         // biome-ignore lint/suspicious/noDoubleEquals: intentionally matching "0" and ""
         if (!countFormula || countFormula == 0) return;
 
-        const exAtkCount =
-          RollPF.safeRollSync(countFormula, rollData, undefined, undefined, { minimized: true })?.total ?? 0;
+        const exAtkCount
+          = RollPF.safeRollSync(countFormula, rollData, undefined, undefined, { minimized: true })?.total ?? 0;
         if (exAtkCount <= 0) return;
 
         try {
@@ -2396,10 +2412,11 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
                 // Continue counting if similar to initial attack name
                 // If formulaic attacks have a non-default name, number them with their own counter; otherwise, continue unnamed attack numbering
                 rollData: _rollData,
-              })
+              }),
             );
           }
-        } catch (err) {
+        }
+        catch (err) {
           console.error(err);
         }
       };
@@ -2409,7 +2426,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
           pf1.config.iterativeExtraAttacks,
           pf1.config.iterativeAttackModifier,
           null,
-          game.i18n.localize("PF1.Iterative")
+          game.i18n.localize("PF1.Iterative"),
         );
       }
 
@@ -2422,7 +2439,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
             {
               since: "PF1 vNEXT",
               until: "PF1 vNEXT+1",
-            }
+            },
           );
           exAtkCfg.attackLabel ||= exAtkCfg.attackName;
         }
@@ -2449,8 +2466,8 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
             new pf1.components.AttackInstance(
               // Use defined label, or fall back to continuously numbered default attack name
               name || getUniqueName(),
-              { bonuses }
-            )
+              { bonuses },
+            ),
           );
         }
       }
@@ -2464,7 +2481,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
 
     // TODO: Move this to be part of the output data as formulas
     if (resolve) {
-      const condBonuses = Array.from({ length: attacks.length }).fill(0);
+      const condBonuses = Array.from({ length: attacks.length }, () => 0);
       if (conditionals) {
         // Conditional modifiers
         const conds = this.conditionals.filter((c) => c.default && c.modifiers.find((sc) => sc.target === "attack"));
@@ -2548,7 +2565,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
         {
           since: "PF1 vNEXT",
           until: "PF1 vNEXT+1",
-        }
+        },
       );
       const deprecated = useOptions.options;
       delete useOptions.options;
@@ -2620,7 +2637,8 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
           if (source.measureTemplate.origin.center === false) delete source.measureTemplate.origin.center;
           if (foundry.utils.isEmpty(source.measureTemplate.origin)) delete source.measureTemplate.origin;
         }
-      } else {
+      }
+      else {
         delete source.measureTemplate;
       }
     }
@@ -2636,7 +2654,8 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
         }
         if (!source.extraAttacks.label) delete source.extraAttacks.label;
         if (!source.extraAttacks.manual?.length) delete source.extraAttacks.manual;
-      } else {
+      }
+      else {
         // No type, the entire structure is pointless
         delete source.extraAttacks;
       }
@@ -2718,7 +2737,8 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     if (source.range?.units) {
       if (!source.range?.minUnits) delete source.range?.minValue;
       if (source.range?.maxIncrements === 1) delete source.range?.maxIncrements;
-    } else {
+    }
+    else {
       delete source.range;
     }
 
@@ -2753,7 +2773,8 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
           for (const part of parts) {
             pf1.models.action.DamagePartModel.pruneData(part);
           }
-        } else {
+        }
+        else {
           delete source.damage[partId];
         }
       }
@@ -2769,7 +2790,8 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
 
     if (foundry.utils.isEmpty(source.conditionals)) {
       delete source.conditionals;
-    } else {
+    }
+    else {
       for (const cond of Object.values(source.conditionals)) {
         pf1.models.components.Conditional.pruneData(cond);
       }
@@ -2810,7 +2832,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     if (!sheet) {
       // Make sure .apps doesn't have lingering old instance to re-use
       sheet = Object.values(this.apps).find(
-        (app) => app instanceof pf1.applications.component.ActionSheet && app.action === this
+        (app) => app instanceof pf1.applications.component.ActionSheet && app.action === this,
       );
       // Otherwise initialize new sheet
       sheet ??= new pf1.applications.component.ActionSheet({ document: this });

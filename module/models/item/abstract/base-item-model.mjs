@@ -78,7 +78,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
           instructions: new fields.HTMLField({ ...optionalString }),
           summary: new fields.StringField({ ...optionalString }),
         },
-        { ...optionalObject }
+        { ...optionalObject },
       ),
       tags: new fields.SetField(new fields.StringField({ blank: false, required: true }), { ...optionalArray }),
       sources: new fields.ArrayField(new fields.EmbeddedDataField(pf1.models.components.SourceModel), {
@@ -91,7 +91,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
           boolean: new fields.SetField(new fields.StringField({ blank: false, required: true }), { required: false }),
           dictionary: new fields.ObjectField({ required: false }), // TODO: Make this a TOF
         },
-        { required: false }
+        { required: false },
       ),
       scriptCalls: new fields.TypedObjectField(new fields.EmbeddedDataField(pf1.models.components.ScriptCall), {
         required: false,
@@ -110,13 +110,13 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
             required: false,
           }),
         },
-        { ...optionalObject }
+        { ...optionalObject },
       ),
       config: new fields.SchemaField(
         {
           chatSummary: new fields.BooleanField({ ...optional }),
         },
-        { ...optional }
+        { ...optional },
       ),
       /**
        * Tracker for pending fragile migrations.
@@ -172,7 +172,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
         console.error(
           "%s [%s] update prevented due to pending fragile migrations.",
           this.parent.name,
-          this.parent.uuid
+          this.parent.uuid,
         );
         return false;
       }
@@ -456,7 +456,8 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     if (source.changes) {
       if (foundry.utils.isEmpty(source.changes)) {
         delete source.changes;
-      } else {
+      }
+      else {
         for (const ch of Object.values(source.changes)) {
           pf1.models.components.Change.pruneData(ch);
         }
@@ -471,7 +472,8 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     if (source.scriptCalls) {
       if (foundry.utils.isEmpty(source.scriptCalls)) {
         delete source.scriptCalls;
-      } else {
+      }
+      else {
         for (const sc of Object.values(source.scriptCalls)) {
           pf1.models.components.ScriptCall.pruneData(sc);
         }
@@ -481,7 +483,8 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     // Sources
     if (source.sources?.length) {
       for (const s of source.sources) pf1.models.components.SourceModel.pruneData(s);
-    } else {
+    }
+    else {
       delete source.sources;
     }
 
@@ -548,7 +551,8 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
         delete source.uses.value;
         delete source.uses.maxFormula;
         delete source.uses.rechargeFormula;
-      } else if (source.uses.per) {
+      }
+      else if (source.uses.per) {
         delete source.uses.source;
 
         if (source.uses.value === null) delete source.uses.value;
@@ -558,7 +562,8 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
           delete source.uses.value;
         }
         if (!source.uses.rechargeFormula) delete source.uses.rechargeFormula;
-      } else {
+      }
+      else {
         // Can not clean this instance too much since spells depend on it
       }
 
@@ -775,7 +780,8 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     const maxFormula = uses.maxFormula;
     if (uses.per === "single") {
       uses.max = 1;
-    } else if (!maxFormula) {
+    }
+    else if (!maxFormula) {
       uses.max = null;
       return;
     }
@@ -783,7 +789,8 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     let isDeterministic;
     try {
       isDeterministic = Roll.parse(maxFormula).every((t) => t.isDeterministic);
-    } catch (err) {
+    }
+    catch (err) {
       console.error("Invalid max uses formula:", { formula: maxFormula, item }, err);
       uses.max = null;
       return;
@@ -805,7 +812,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
       maxFormula,
       rollData,
       { formula: maxFormula, item: item },
-      { suppressError: !this.isOwner }
+      { suppressError: !this.isOwner },
     );
     uses.max = roll.total;
 
@@ -838,7 +845,8 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
 
     if (chargeSource) {
       this._updateInheritedCharges(chargeSource);
-    } else {
+    }
+    else {
       console.warn('%s has invalid charge linking to "%s"\nUUID: %s', item.name, this.uses.source, item.uuid);
     }
   }
@@ -1130,7 +1138,8 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     if (["charges", "single"].includes(this.uses.per)) {
       // Only charge if time period is any
       if (period !== "any") return;
-    } else if (pf1.config.limitedUsePeriodOrder.includes(period) && !exact) {
+    }
+    else if (pf1.config.limitedUsePeriodOrder.includes(period) && !exact) {
       // Recharge lesser time periods when using inexact matching
       const idx = pf1.config.limitedUsePeriodOrder.indexOf(period);
       const validPeriods = pf1.config.limitedUsePeriodOrder.slice(0, idx + 1);
@@ -1153,7 +1162,8 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
         // Cancel if formula produced invalid value
         if (!Number.isFinite(value))
           return void console.warn(`Formula "${formula}" produced non-numeric value "${value}"`);
-      } else {
+      }
+      else {
         if (this.uses.max > 0) maximize = true;
       }
     }
@@ -1203,7 +1213,8 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
 
       if (["charges"].includes(uses.per)) {
         continue;
-      } else if (pf1.config.limitedUsePeriodOrder.includes(period) && !exact) {
+      }
+      else if (pf1.config.limitedUsePeriodOrder.includes(period) && !exact) {
         // Recharge lesser time periods when using inexact matching
         const idx = pf1.config.limitedUsePeriodOrder.indexOf(period);
         const validPeriods = pf1.config.limitedUsePeriodOrder.slice(0, idx + 1);
@@ -1327,11 +1338,14 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     const cl = this.effectiveCL ?? 0;
     if (cl < 1) {
       return 0;
-    } else if (cl < 6) {
+    }
+    else if (cl < 6) {
       return 1;
-    } else if (cl < 12) {
+    }
+    else if (cl < 12) {
       return 2;
-    } else if (cl < 21) {
+    }
+    else if (cl < 21) {
       return 3;
     }
     return 4;
@@ -1371,10 +1385,10 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     context.rollData = options.rollData;
     context.labels = this.parent.getLabels(options);
 
-    const fullInfo = game.user.isGM ? true : (this.identified ?? true);
-
     // Attack data, for attacks and weapons primarily
     if (!action) return context;
+
+    const fullInfo = game.user.isGM ? true : (this.identified ?? true);
 
     context.action = {
       hasAttack: action.hasAttack,
@@ -1445,7 +1459,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
       const misfire = ammo.misfire || 0;
       const capacity = ammo.capacity || 0;
       context.action.ammo = {
-        misfire: misfire > 1 ? `1–${misfire}` : misfire > 0 ? misfire : null,
+        misfire: misfire > 1 ? `1–${misfire}` : (misfire > 0 ? misfire : null),
         capacity: capacity > 0 ? capacity : "–",
         enabled: misfire > 0 || capacity > 0,
         radius: pf1.utils.convertDistance(ammo.explode || 0)[0],
@@ -1570,7 +1584,8 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
       if (labels.activation) {
         if (foundry.utils.isEmpty(this.actions) && this.constructor.metadata?.passive === true) {
           // Omit
-        } else {
+        }
+        else {
           generalProps.push({ text: labels.activation, id: "activation" });
         }
       }
@@ -1600,7 +1615,8 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
         let duration;
         if (actionData.duration.units === "spec") {
           duration = actionData.duration.value;
-        } else if (!pf1.const.indefiniteDurations.has(actionData.duration.units)) {
+        }
+        else if (!pf1.const.indefiniteDurations.has(actionData.duration.units)) {
           const roll = await RollPF.safeRoll(actionData.duration.value || "0", rollData, undefined, undefined, {
             allowInteractive: interactive,
           });
@@ -1624,7 +1640,8 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
       // No charges for single-use physical items, but quantity instead
       if (isSingleUse && this.isPhysical) {
         generalProps.push({ text: `${game.i18n.localize("PF1.Quantity")}: ${this.quantity}` });
-      } else if (this.isCharged) {
+      }
+      else if (this.isCharged) {
         const charges = this.charges;
         if (Number.isFinite(charges)) {
           const max = this.maxCharges;

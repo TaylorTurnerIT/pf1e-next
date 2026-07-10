@@ -82,6 +82,6 @@ export function registerMigrationTests() {
     },
     {
       displayName: "PF1: Migrations",
-    }
+    },
   );
 }

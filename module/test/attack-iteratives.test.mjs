@@ -183,6 +183,6 @@ export const registerAttackIterativesTests = () => {
         }
       });
     },
-    { displayName: "PF1: Item – Attack Iteratives" }
+    { displayName: "PF1: Item – Attack Iteratives" },
   );
 };

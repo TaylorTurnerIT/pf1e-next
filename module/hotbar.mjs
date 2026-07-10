@@ -32,7 +32,7 @@ async function invokeMacroWizard(data, slot) {
         },
       },
     },
-    { displaySheet: false }
+    { displaySheet: false },
   );
 
   return game.user.assignHotbarMacro(macro, slot);
@@ -45,9 +45,9 @@ Hooks.once("ready", () => {
 
     // Open macro wizard for supported types
     if (
-      uuid &&
-      (pf1.applications.MacroWizard.DOCUMENT_TYPES.includes(type) ||
-        pf1.applications.MacroWizard.DROP_TYPES.includes(type))
+      uuid
+      && (pf1.applications.MacroWizard.DOCUMENT_TYPES.includes(type)
+        || pf1.applications.MacroWizard.DROP_TYPES.includes(type))
     ) {
       invokeMacroWizard(data, slot);
       return false;

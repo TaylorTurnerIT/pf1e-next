@@ -22,7 +22,7 @@ export function activation(options = {}) {
           type: new fields.StringField({ initial: "nonaction" }), // pf1.config.abilityActivationTypes
         }),
       },
-      { ...options }
+      { ...options },
     ),
   };
 }

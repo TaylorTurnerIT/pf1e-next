@@ -64,7 +64,8 @@ async function inc(importance) {
       fileText: JSON.stringify(manifest, undefined, 2),
     });
     await fs.writeFile(SYSTEM_MANIFEST, formattedManifest);
-  } else {
+  }
+  else {
     throw new Error("Could not determine version!");
   }
 }
@@ -79,7 +80,7 @@ async function inc(importance) {
 async function commitTag() {
   const version = getTagVersion();
   if (version) {
-    const releaseBranchName = `v${version.split(".")[0]}.x`;
+    const releaseBranchName = `v${version.split(".", 1)[0]}.x`;
     const simpleGit = git();
 
     console.log(`Committing manifest and changelog for version ${version}`);
@@ -91,7 +92,8 @@ async function commitTag() {
     if (branches.current !== releaseBranchName) {
       if (branches.all.includes(releaseBranchName)) {
         await simpleGit.checkout(releaseBranchName);
-      } else {
+      }
+      else {
         await simpleGit.checkoutLocalBranch(releaseBranchName);
       }
     }
@@ -100,7 +102,8 @@ async function commitTag() {
 
     console.log("Release creation complete!");
     console.log(`To publish, run: git push --follow-tags origin ${releaseBranchName}`);
-  } else {
+  }
+  else {
     throw new Error("Could not determine version!");
   }
 }

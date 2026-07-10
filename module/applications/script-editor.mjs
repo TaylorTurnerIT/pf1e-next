@@ -148,8 +148,8 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
    */
   _toggleDisabled(disabled) {
     const form = this.form;
-    if (!this.form) return;
-    const framed = this.options.window.frame;
+    if (!form) return;
+
     for (const element of form.elements) {
       element.disabled = disabled;
     }
@@ -179,7 +179,7 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     const categories = this.validCategories;
 
     let category = formData.category;
-    if (!categories.some((cat) => cat.id === category)) {
+    if (categories.every((cat) => cat.id !== category)) {
       category = categories[0].id;
     }
 
@@ -200,7 +200,7 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
         "\nValidation errors:\n",
         invalid.message,
         "\n",
-        invalid
+        invalid,
       );
       const msg = game.i18n.localize("PF1.ScriptCall.Errors.InvalidJS");
       throw new Error(msg); // Prevent app close; Foundry causes this to be a notification
@@ -310,7 +310,8 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
       }
       context.macroLink = macro.toAnchor().outerHTML;
       context.placeholderName = macro.name;
-    } else {
+    }
+    else {
       context.command = context.script.value;
       context.placeholderName = this.scriptCall.name;
     }

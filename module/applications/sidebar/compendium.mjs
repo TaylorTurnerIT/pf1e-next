@@ -74,7 +74,8 @@ export class CompendiumPF extends foundry.applications.sidebar.apps.Compendium {
       // Create new item when dragging from container
       console.debug('PF1 | Importing contained item "%s" [%s]', item.name, item.id);
       return this._onImportContainer(item, target);
-    } else if (item.type === "container") {
+    }
+    else if (item.type === "container") {
       console.debug('PF1 | Importing container "%s" [%s]', item.name, item.id);
       // Always import as container when actual container
       return this._onImportContainer(item, target);
@@ -99,7 +100,8 @@ export class CompendiumPF extends foundry.applications.sidebar.apps.Compendium {
 
     if (isItemPack && entry.type === "container") {
       return this._createDroppedContainer(entry, updates);
-    } else {
+    }
+    else {
       return super._createDroppedEntry(entry, updates);
     }
   }

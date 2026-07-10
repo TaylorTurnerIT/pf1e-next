@@ -7,8 +7,8 @@ import * as inquirer from "@inquirer/prompts";
 
 const SOURCE_DIR = "changelogs/unreleased/";
 const OUTPUT_FILE = "CHANGELOG.md";
-const ISSUE_TEMPLATE =
-  "[{NUMBER}](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/{NUMBER})";
+const ISSUE_TEMPLATE
+  = "[{NUMBER}](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues/{NUMBER})";
 
 const LOG_TYPES = {
   "Bug Fixes": { description: "Corrects a detrimental issue." },
@@ -68,7 +68,8 @@ export async function releaseLog(newVersion, release = true) {
       try {
         validateLogFormat(content);
         changelogs.push(content);
-      } catch (err) {
+      }
+      catch (err) {
         formatErrors.push(`${file}: ${err.message}`);
       }
     }
@@ -98,7 +99,8 @@ export async function releaseLog(newVersion, release = true) {
             .map((number) => ISSUE_TEMPLATE.replaceAll("{NUMBER}", number.trim()))
             .join(", ");
           parsedText.push(`- ${message} (${link})`);
-        } else {
+        }
+        else {
           parsedText.push(`- ${message}`);
         }
       }
@@ -119,7 +121,8 @@ export async function releaseLog(newVersion, release = true) {
       fs.accessSync(filepath);
       fs.unlinkSync(filepath);
     }
-  } catch (error) {
+  }
+  catch (error) {
     console.info(error);
     // eslint-disable-next-line unicorn/no-process-exit
     process.exit(1);
@@ -195,10 +198,10 @@ async function addEntry() {
     validate: (value) => {
       if (value?.length === 0) return true;
       if (
-        !value
+        value
           .split(",")
           .map((n) => Number(n.trim()))
-          .every((n) => Number.isFinite(n) && n > 0)
+          .some((n) => !(Number.isFinite(n) && n > 0))
       ) {
         return "Issue numbers must be valid positive numbers.";
       }
@@ -221,8 +224,8 @@ async function addEntry() {
     issue: issueNumbers
       .split(",")
       .filter((n) => n.length)
-      .map((n) => Number(n.trim()))
-      .sort()
+      .map((n) => parseInt(n))
+      .sort((a, b) => a - b) // lowest to highest
       .join(","),
     type,
     message: formatMessage(message),
@@ -249,10 +252,12 @@ if (import.meta.main) {
       handler: async (argv) => {
         try {
           await addEntry();
-        } catch (error) {
+        }
+        catch (error) {
           if (error.name === "ExitPromptError") {
             console.log("Cancelled!");
-          } else {
+          }
+          else {
             throw error;
           }
         }

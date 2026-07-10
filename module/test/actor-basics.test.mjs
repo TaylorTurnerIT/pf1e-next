@@ -220,7 +220,7 @@ export const registerActorBasicTests = () => {
             before(async () => {
               items.push(
                 await addCompendiumItemToActor(actor, "pf1.armors-and-shields", "Full Plate"),
-                await addCompendiumItemToActor(actor, "pf1.classes", "Warpriest")
+                await addCompendiumItemToActor(actor, "pf1.classes", "Warpriest"),
               );
               await actor.update({ "system.skills.clm.rank": 3 });
               msg = await actor.rollSkill("clm", { skipDialog: true });
@@ -229,14 +229,14 @@ export const registerActorBasicTests = () => {
             after(async () => {
               await actor.deleteEmbeddedDocuments(
                 "Item",
-                items.map((i) => i.id)
+                items.map((i) => i.id),
               );
               await actor.update({ "system.skills.clm.rank": 0 });
             });
 
             it("should have the correct formula", () => {
               expect(msg.rolls[0].formula).to.equal(
-                "1d20 + 1[Strength] + 3[Skill Ranks] + 3[Class Skill] - 6[Armor Check Penalty]"
+                "1d20 + 1[Strength] + 3[Skill Ranks] + 3[Class Skill] - 6[Armor Check Penalty]",
               );
             });
 
@@ -291,6 +291,6 @@ export const registerActorBasicTests = () => {
         unitTest_renderActorSheet(shared, context);
       });
     },
-    { displayName: "PF1: Actor – Basics" }
+    { displayName: "PF1: Actor – Basics" },
   );
 };

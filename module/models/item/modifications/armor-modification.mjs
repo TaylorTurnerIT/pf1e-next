@@ -40,7 +40,7 @@ export class ArmorModification extends PhysicalModification {
     labels.tags.unshift(
       { label: "PF1.AC.Abbr", value: formatter(this.ac), id: "ac" },
       { label: "PF1.ACP.Abbr", value: formatter(this.acp), id: "acp" },
-      { label: "PF1.MaxDex.Abbr", value: formatter(this.maxDex), id: "maxdex" }
+      { label: "PF1.MaxDex.Abbr", value: formatter(this.maxDex), id: "maxdex" },
     );
 
     return labels;

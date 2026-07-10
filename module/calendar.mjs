@@ -105,7 +105,7 @@ export class GolarianCalendarData extends foundry.data.CalendarData {
       {
         since: "PF1 vNEXT",
         until: "PF1 vNEXT+1",
-      }
+      },
     );
     return this.setCanonical(options);
   }

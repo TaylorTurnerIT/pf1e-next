@@ -89,6 +89,6 @@ export function registerChatMigrationTests() {
     },
     {
       displayName: "PF1: Migrations: Chat",
-    }
+    },
   );
 }

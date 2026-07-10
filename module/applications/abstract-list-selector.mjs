@@ -65,8 +65,9 @@ export class AbstractListSelector extends DragDrop(HandlebarsApplicationMixin(Do
    * @param {DragEvent} event       The originating DragEvent
    */
   _onDragStart(event) {
-    const el = event.currentTarget;
     if ("link" in event.target.dataset) return;
+
+    const el = event.currentTarget;
 
     const row = el.closest("[data-index]");
     const index = row?.dataset?.index;

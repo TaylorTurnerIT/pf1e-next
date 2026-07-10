@@ -182,7 +182,7 @@ export class TrapModel extends BaseActorModel {
         type: "untypedPerm",
         flavor: game.i18n.localize("PF1.BAB.Label"),
         builtIn: true,
-      })
+      }),
     );
   }
 
@@ -265,7 +265,8 @@ export class TrapModel extends BaseActorModel {
 
     if (type === "visual") {
       return pf1.config.trapPerceptionModifiers.vision[this.trigger.vision] ?? 0;
-    } else {
+    }
+    else {
       return pf1.config.trapPerceptionModifiers[type] ?? 0;
     }
   }

@@ -53,6 +53,6 @@ export const registerActorItemRaceTests = () => {
         });
       });
     },
-    { displayName: "PF1: Actor – Race Items" }
+    { displayName: "PF1: Actor – Race Items" },
   );
 };

@@ -44,7 +44,8 @@ export async function command(command, message, comment, options) {
         ChatMessage.implementation.create(messageData);
       }
     }
-  } catch (err) {
+  }
+  catch (err) {
     ui.notifications.error("PF1.Error.CommandParse", { localize: true, console: false });
     console.error("Error handling chat command:", { command, formula: message, comment }, "\n", err);
   }

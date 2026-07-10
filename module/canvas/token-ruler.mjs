@@ -16,7 +16,7 @@ export class TokenRulerPF extends CONFIG.Token.rulerClass {
     if (waypoint.action === "forced") {
       const dist = waypoint.measurement.backward.distance;
       // context.distance.delta = `${dist}`; // Unused
-      context.cost.delta = `${dist}`;
+      context.cost.delta = String(dist);
     }
 
     /*

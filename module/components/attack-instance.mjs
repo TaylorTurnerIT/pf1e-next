@@ -86,7 +86,7 @@ export class AttackInstance {
       bonus.result = this._resolveBonus(bonus.formula);
       // Non-zero
       if (bonus.result) {
-        bonus.value = pf1.utils.formula.combineFlavor(`${bonus.result}`, bonus.flavor);
+        bonus.value = pf1.utils.formula.combineFlavor(String(bonus.result), bonus.flavor);
       }
       // False (non-deterministic)
       else if (bonus.result === false) {
@@ -130,7 +130,7 @@ export class AttackInstance {
       {
         since: "PF1 vNEXT",
         until: "PF1 vNEXT+1",
-      }
+      },
     );
     // Attempt to return what old code expected
     if (this.bonuses.length === 0) return "";

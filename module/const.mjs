@@ -166,7 +166,7 @@ export const traitKeys = new Set(
     "languages",
     "creatureTypes",
     "creatureSubtypes",
-  ])
+  ]),
 );
 
 /**

@@ -286,6 +286,6 @@ export const registerSpellSlotTests = () => {
         });
       });
     },
-    { displayName: "PF1: Actor – Spells – Slots" }
+    { displayName: "PF1: Actor – Spells – Slots" },
   );
 };

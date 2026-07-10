@@ -345,7 +345,7 @@ export class VehicleModel extends BaseActorModel {
         type: "untypedPerm",
         flavor: game.i18n.localize("PF1.BAB.Label"),
         builtIn: true,
-      })
+      }),
     );
 
     if (this.driver.uuid) {
@@ -381,7 +381,7 @@ export class VehicleModel extends BaseActorModel {
           type: "untyped",
           flavor: game.i18n.localize("PF1.Vehicles.DriverSkill"),
           builtIn: true,
-        })
+        }),
       );
     }
   }
@@ -393,11 +393,11 @@ export class VehicleModel extends BaseActorModel {
         const hp = this.attributes.hp;
         sources.push(
           new pf1.components.SourceInfo(hp.base, null, { name: game.i18n.localize("PF1.Materials.Normal") }),
-          new pf1.components.SourceInfo(hp.bonus, null, { name: game.i18n.localize("PF1.Modifications") })
+          new pf1.components.SourceInfo(hp.bonus, null, { name: game.i18n.localize("PF1.Modifications") }),
         );
         if (this.squares > 0 && this.material.magicallyHardened) {
           sources.push(
-            new pf1.components.SourceInfo("×2", null, { name: game.i18n.localize("PF1.Vehicles.MagicallyHardened") })
+            new pf1.components.SourceInfo("×2", null, { name: game.i18n.localize("PF1.Vehicles.MagicallyHardened") }),
           );
         }
         break;
@@ -414,13 +414,13 @@ export class VehicleModel extends BaseActorModel {
         sources.push(
           new pf1.components.SourceInfo(10, null, { name: game.i18n.localize("PF1.ModifierType.base") }),
           new pf1.components.SourceInfo(sizeMod, null, { name: game.i18n.localize("PF1.Size"), type: "size" }),
-          new pf1.components.SourceInfo(value.bonus, null, { name: game.i18n.localize("PF1.Modifications") })
+          new pf1.components.SourceInfo(value.bonus, null, { name: game.i18n.localize("PF1.Modifications") }),
         );
 
         if (key === "stopped") {
           sources.push(
             new pf1.components.SourceInfo(-5, null, { name: game.i18n.localize("PF1.AbilityScores.dex.Label") }),
-            new pf1.components.SourceInfo(-2, null, { name: game.i18n.localize("PF1.Vehicles.ACStoppedMotion") })
+            new pf1.components.SourceInfo(-2, null, { name: game.i18n.localize("PF1.Vehicles.ACStoppedMotion") }),
           );
         }
         break;
@@ -430,7 +430,7 @@ export class VehicleModel extends BaseActorModel {
         const sizeModSpecial = Object.values(pf1.config.sizeSpecialMods)[this.traits.size.value] ?? 0;
 
         sources.push(
-          new pf1.components.SourceInfo(sizeModSpecial, null, { name: game.i18n.localize("PF1.Size"), type: "size" })
+          new pf1.components.SourceInfo(sizeModSpecial, null, { name: game.i18n.localize("PF1.Size"), type: "size" }),
         );
         break;
       }
@@ -440,7 +440,7 @@ export class VehicleModel extends BaseActorModel {
         sources.push(
           new pf1.components.SourceInfo(sizeModSpecial, null, { name: game.i18n.localize("PF1.Size"), type: "size" }),
           new pf1.components.SourceInfo(-5, null, { name: game.i18n.localize("PF1.AbilityScores.dex.Label") }),
-          new pf1.components.SourceInfo(-2, null, { name: game.i18n.localize("PF1.Vehicles.ACStoppedMotion") })
+          new pf1.components.SourceInfo(-2, null, { name: game.i18n.localize("PF1.Vehicles.ACStoppedMotion") }),
         );
         break;
       }
@@ -450,7 +450,7 @@ export class VehicleModel extends BaseActorModel {
           new pf1.components.SourceInfo(base, null, {
             name: game.i18n.localize("PF1.ModifierType.base"),
             builtIn: true,
-          })
+          }),
         );
         break;
       }
@@ -458,11 +458,11 @@ export class VehicleModel extends BaseActorModel {
         const hardness = this.attributes.hardness;
         sources.push(
           new pf1.components.SourceInfo(hardness.base, null, { name: game.i18n.localize("PF1.Materials.Normal") }),
-          new pf1.components.SourceInfo(hardness.bonus, null, { name: game.i18n.localize("PF1.Modifications") })
+          new pf1.components.SourceInfo(hardness.bonus, null, { name: game.i18n.localize("PF1.Modifications") }),
         );
         if (this.material.magicallyHardened) {
           sources.push(
-            new pf1.components.SourceInfo("×2", null, { name: game.i18n.localize("PF1.Vehicles.MagicallyHardened") })
+            new pf1.components.SourceInfo("×2", null, { name: game.i18n.localize("PF1.Vehicles.MagicallyHardened") }),
           );
         }
         break;
@@ -625,7 +625,7 @@ export class VehicleModel extends BaseActorModel {
     const messageData = {
       content: await foundry.applications.handlebars.renderTemplate(
         "systems/pf1/templates/chat/defense-card-vehicle.hbs",
-        templateData
+        templateData,
       ),
       speaker: ChatMessage.implementation.getSpeaker({ actor, token }),
       rollMode,

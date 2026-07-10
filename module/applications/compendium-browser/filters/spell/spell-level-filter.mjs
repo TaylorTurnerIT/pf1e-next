@@ -22,7 +22,7 @@ export class SpellLevelFilter extends CheckboxFilter {
   /** @override */
   applyFilter(entry) {
     const activeLearnedAtFilters = this.compendiumBrowser.filters.filter(
-      (filter) => filter.active && filter.constructor.indexField.startsWith("system.learnedAt.")
+      (filter) => filter.active && filter.constructor.indexField.startsWith("system.learnedAt."),
     );
 
     // Fall back to checking whether _anything_ can learn the spell at that level

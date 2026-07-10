@@ -371,7 +371,8 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
           this._trait.custom = new Set(this._trait.custom.filter((t) => t !== tag));
           last.remove();
           this.render();
-        } else {
+        }
+        else {
           last.classList.add("pre-delete");
         }
         break;
@@ -464,10 +465,10 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
    * @param {HTMLElement} elem - Name element
    */
   _resetEntry(entry, elem) {
-    if (entry._dirty) {
-      elem.textContent = entry.name;
-      entry._dirty = false;
-    }
+    if (!entry._dirty) return;
+
+    elem.textContent = entry.name;
+    entry._dirty = false;
   }
 
   /**
@@ -505,7 +506,7 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
     // Check if this would actually change anything
     // Arrays are not diffed, so this can not be left to Foundry
     const oldData = foundry.utils.getProperty(this.document._source, this.path);
-    if (new Set(oldData ?? []).equals(newData)) return;
+    if (new Set(oldData).equals(newData)) return;
 
     const updateData = {
       [this.path]: [...newData],

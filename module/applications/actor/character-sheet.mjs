@@ -66,7 +66,7 @@ export class CharacterSheetPF extends BaseCharacterSheetPF {
         Math.max(0, (this.actor.system.details.level.value ?? 1) - 1),
         {
           rollData: context.rollData,
-        }
+        },
       );
     }
 
@@ -94,7 +94,8 @@ export class CharacterSheetPF extends BaseCharacterSheetPF {
           context.levelUp = false;
         }
       }
-    } else {
+    }
+    else {
       context.levelUp = true;
     }
 
@@ -103,7 +104,7 @@ export class CharacterSheetPF extends BaseCharacterSheetPF {
       const dataFilters = `classType=base${this.actor.type === "npc" ? ",npc,racial" : ""}`;
       context.labels.firstClass = game.i18n.format("PF1.Charactermancer.FirstClass.Label", {
         browser: `<a data-action="browse" data-category="classes" data-filters="${dataFilters}" data-tooltip="PF1.CompendiumBrowser.Browse"><i class="fa-solid fa-folder-plus"></i> ${game.i18n.localize(
-          "PF1.Charactermancer.FirstClass.Compendium"
+          "PF1.Charactermancer.FirstClass.Compendium",
         )}</a>`,
         create: '<i class="fa-solid fa-plus"></i>',
       });

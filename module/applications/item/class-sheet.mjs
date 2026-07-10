@@ -98,7 +98,7 @@ export class ClassSheetPF extends ItemSheetPF {
 
     if (actor && system.casting.type) {
       context.missingSpellbook = !Object.values(actor.system.spells ?? {}).some(
-        (book) => book.class?.length && book.class === system.tag
+        (book) => book.class?.length && book.class === system.tag,
       );
     }
 

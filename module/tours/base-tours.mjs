@@ -105,8 +105,8 @@ export class PF1Tour extends foundry.nue.Tour {
       .values()
       .filter(
         (app) =>
-          app instanceof pf1.applications.compendiumBrowser.CompendiumBrowser ||
-          app instanceof foundry.applications.sidebar.apps.Compendium
+          app instanceof pf1.applications.compendiumBrowser.CompendiumBrowser
+          || app instanceof foundry.applications.sidebar.apps.Compendium,
       );
 
     for (const app of compApps) {
@@ -161,7 +161,7 @@ export class PF1Tour extends foundry.nue.Tour {
 
     if (!folder) {
       this._debug(
-        "Couldn't find the folder ID for the Basic Monsters compendium. It could be that the compendium isn't in a folder."
+        "Couldn't find the folder ID for the Basic Monsters compendium. It could be that the compendium isn't in a folder.",
       );
       return;
     }

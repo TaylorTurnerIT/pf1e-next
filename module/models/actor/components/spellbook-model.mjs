@@ -46,7 +46,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
           formula: new pf1.models.fields.FormulaField(),
           offsetFormula: new pf1.models.fields.FormulaField(),
         },
-        { ...optional }
+        { ...optional },
       ),
       concentrationFormula: new pf1.models.fields.FormulaField(),
       concentrationNotes: new fields.StringField(),
@@ -66,7 +66,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
           maxFormula: new pf1.models.fields.FormulaField(),
           restoreFormula: new pf1.models.fields.FormulaField(),
         },
-        { ...optional }
+        { ...optional },
       ),
       levels: new fields.TypedObjectField(
         new fields.SchemaField({
@@ -90,7 +90,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
               throw new Error("Spell level key can only be a number.");
             }
           },
-        }
+        },
       ),
       spellSlotAbilityBonusFormula: new pf1.models.fields.FormulaField(),
       domainSlotValue: new fields.NumberField({ integer: true, min: 0, initial: 0 }),
@@ -223,7 +223,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
       {
         since: "PF1 vNEXT",
         until: "PF1 vNEXT+1",
-      }
+      },
     );
 
     return this.autoSlots;
@@ -240,7 +240,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
       {
         since: "PF1 vNEXT",
         until: "PF1 vNEXT+1",
-      }
+      },
     );
 
     return this.abilityScoreBonusSlots;
@@ -333,7 +333,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
             {
               since: "PF1 vNEXT",
               until: "PF1 vNEXT+1",
-            }
+            },
           );
           return this.class;
         },
@@ -359,7 +359,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
           {
             since: "PF1 vNEXT",
             until: "PF1 vNEXT+1",
-          }
+          },
         );
         return this.offsetFormula;
       },
@@ -378,7 +378,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
       casterType = Object.keys(castsPerDayTables)[0];
       console.error(
         `Unsupported progression in spellbook"\nValue "${origType}" auto-corrected to "${casterType}"\n`,
-        this
+        this,
       );
       return;
     }
@@ -552,7 +552,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
             target: clTarget,
             formula: "@attributes.hd.total",
             flavor: game.i18n.localize("PF1.HitDie.one"),
-          })
+          }),
         );
       }
       // Add class levels
@@ -562,7 +562,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
             target: clTarget,
             formula: `@classes.${this.class}.unlevel`,
             flavor: actor.classes[this.class]?.name,
-          })
+          }),
         );
       }
     }
@@ -584,7 +584,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
         target: clTarget,
         flavor: game.i18n.localize("PF1.NegativeLevels"),
         builtIn: true,
-      })
+      }),
     );
 
     // Set auto spell level calculation offset
@@ -611,7 +611,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
         formula: `@spells.${this.id}.cl.total`,
         flavor: game.i18n.localize("PF1.CasterLevel.Label"),
         builtIn: true,
-      })
+      }),
     );
 
     if (this.ability) {
@@ -621,7 +621,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
           formula: `@abilities.${this.ability}.mod`,
           flavor: game.i18n.localize("PF1.SpellCasting.Ability"),
           builtIn: true,
-        })
+        }),
       );
     }
 
@@ -700,8 +700,8 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
     // Prepared per day table (also known spells overall)
     // Prepared spells and known spells for each spell level
     /** @type {number[]} */
-    const preparedForLevels =
-      pf1.config.casterProgression.spellsPreparedPerDay[this.mode]?.[this.casterType]?.[classLevel - 1];
+    const preparedForLevels
+      = pf1.config.casterProgression.spellsPreparedPerDay[this.mode]?.[this.casterType]?.[classLevel - 1];
     if (!preparedForLevels) {
       this.invalid = true; // TODO: Surface this to user
       return;
@@ -779,14 +779,16 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
           levelData.known.max = isPrepared ? Infinity : levelData.preparation.max;
           if (isSpontaneous && level > 0) {
             levelData.known.domain = domainSlots;
-          } else {
+          }
+          else {
             levelData.known.domain = 0;
           }
         }
 
         if (isPrepared) {
           levelData.max = levelData.preparation.max;
-        } else {
+        }
+        else {
           levelData.max = levelData.casts.max;
         }
         levelData.slots.max = levelData.max;
@@ -813,10 +815,12 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
         if (maxSlots === null) {
           levelData.base = null;
           levelData.max = 0;
-        } else if (this.abilityScoreBonusSlots && maxSlots >= 0) {
+        }
+        else if (this.abilityScoreBonusSlots && maxSlots >= 0) {
           maxSlots += this.constructor.getAbilitySlotMod(spellSlotAbilityMod, level);
           levelData.max = maxSlots;
-        } else {
+        }
+        else {
           levelData.max = maxSlots || 0;
         }
 
@@ -861,7 +865,8 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
 
         if (spell.system.domain) {
           domain.used += used;
-        } else {
+        }
+        else {
           slots.used += used;
         }
       }
@@ -882,7 +887,8 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
 
       const roll = RollPF.safeRollSync(formula, rollData);
       this.spellPoints.max = roll.total;
-    } else {
+    }
+    else {
       this.spellPoints.max = 0;
     }
   }
@@ -953,12 +959,12 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
       },
     };
 
-    result.any =
-      result.lowLevel ||
-      result.ability.insufficient ||
-      result.known.invalid ||
-      result.slots.invalid ||
-      result.domain.invalid;
+    result.any
+      = result.lowLevel
+        || result.ability.insufficient
+        || result.known.invalid
+        || result.slots.invalid
+        || result.domain.invalid;
 
     return result;
   }
@@ -1072,9 +1078,11 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
     const castsForLevel = castsForProgression?.[classLevel - 1];
     if (!castsForMode) {
       issues.push({ subject: "casts.mode", text: `Invalid caster mode: ${this.mode}` });
-    } else if (!castsForProgression) {
+    }
+    else if (!castsForProgression) {
       issues.push({ subject: "casts.progression", text: `Invalid caster progression: ${this.casterType}` });
-    } else if (!castsForLevel) {
+    }
+    else if (!castsForLevel) {
       issues.push({ subject: "casts.level", text: `Invalid class level: ${classLevel}` });
     }
 
@@ -1083,9 +1091,11 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
     const prepforLevel = prepForProgression?.[classLevel - 1];
     if (!prepForMode) {
       issues.push({ subject: "preparation.mode", text: `Invalid caster mode: ${this.mode}` });
-    } else if (!prepForProgression) {
+    }
+    else if (!prepForProgression) {
       issues.push({ subject: "preparation.progression", text: `Invalid caster progression: ${this.casterType}` });
-    } else if (!prepforLevel) {
+    }
+    else if (!prepforLevel) {
       issues.push({ subject: "preparation.level", text: `Invalid class level: ${classLevel}` });
     }
   }

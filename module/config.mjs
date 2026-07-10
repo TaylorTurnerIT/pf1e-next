@@ -1182,7 +1182,7 @@ export const maneuverActionTypes = new Set(/** @type {const} */ (["mcman", "rcma
  * Action types that include attack roll.
  */
 export const attackActionTypes = new Set(
-  /** @type {const} */ (["mwak", "rwak", "twak", "msak", "rsak", "mcman", "rcman"])
+  /** @type {const} */ (["mwak", "rwak", "twak", "msak", "rsak", "mcman", "rcman"]),
 );
 
 /**
@@ -1331,7 +1331,7 @@ export const lootTypes = /** @type {const} */ ({
  * Loot subtypes that should not be equippable.
  */
 export const unequippableLoot = new Set(
-  /** @type {const} */ (["food", "herb", "reagent", "treasure", "tradeGoods", "vehicle", "entertainment"])
+  /** @type {const} */ (["food", "herb", "reagent", "treasure", "tradeGoods", "vehicle", "entertainment"]),
 );
 
 /**
@@ -1577,11 +1577,11 @@ export const masterwork = /** @type {const} */ ({
   cost: {
     default: 0,
     weapon: {
-      default: 30_0,
+      default: 300,
     },
     equipment: {
-      armor: 15_0,
-      shield: 15_0,
+      armor: 150,
+      shield: 150,
     },
   },
 });
@@ -1659,7 +1659,7 @@ export const bonusTypes = /** @type {const} */ ({
  * An array of stacking bonus types by their keys for {@link bonusTypes}
  */
 export const stackingBonusTypes = new Set(
-  /** @type {const} */ (["untyped", "untypedPerm", "dodge", "racial", "circumstance"])
+  /** @type {const} */ (["untyped", "untypedPerm", "dodge", "racial", "circumstance"]),
 );
 
 /* -------------------------------------------- */

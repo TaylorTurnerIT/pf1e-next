@@ -4,7 +4,7 @@
  * @hideconstructor
  */
 export class ItemCreationEditor extends foundry.applications.api.HandlebarsApplicationMixin(
-  foundry.applications.sheets.ItemSheet
+  foundry.applications.sheets.ItemSheet,
 ) {
   #resolvers = Promise.withResolvers();
   get promise() {
@@ -135,9 +135,9 @@ export class ItemCreationEditor extends foundry.applications.api.HandlebarsAppli
    * @returns {Promise<void>} - Promise that resolves once the dialog is closed.
    */
   static open(document, options = {}) {
-    const app =
-      Object.values(document.apps).find((app) => app instanceof this && app.object === document) ??
-      new this({ document, ...options });
+    const app
+      = Object.values(document.apps).find((app) => app instanceof this && app.object === document)
+        ?? new this({ document, ...options });
     app.render({ force: true, focus: true });
     return app.promise;
   }

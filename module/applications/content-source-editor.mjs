@@ -116,7 +116,7 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
       canAdd = false;
     }
     // Force first tab active if none are
-    else if (!sources.some((t) => t.active)) {
+    else if (sources.every((t) => !t.active)) {
       sources[0].active = true;
       sources[0].cssClass = "active";
     }
@@ -165,8 +165,8 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
     const src = this.document.system.sources[idx];
     if (!src) return void this.render(); // Not found; do nothing but refresh the dialog
 
-    const name =
-      src.title || pf1.registry.sources.get(src.id)?.name || game.i18n.localize("PF1.ContentSource.NewEntry");
+    const name
+      = src.title || pf1.registry.sources.get(src.id)?.name || game.i18n.localize("PF1.ContentSource.NewEntry");
 
     const confirm = await foundry.applications.api.DialogV2.confirm({
       window: { title: game.i18n.format("PF1.ContentSource.DelTitle", { entry: name }) },
@@ -252,18 +252,20 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
               if (valid) {
                 const numbers = parts.map((n) => parseInt(n));
                 // Test if it's all incremental
-                indeterminate = !numbers.every((v, i, a) => i === 0 || v > a[i - 1]);
+                indeterminate = numbers.some((v, i, a) => !(i === 0 || v > a[i - 1]));
                 if (indeterminate) {
                   console.warn("Source pages are not in order!", parts);
                   message = "PF1.ContentSource.Warnings.UnorderedPages";
                 }
-              } else {
+              }
+              else {
                 console.warn(`Source pages are in unexpected format: ${value}`, parts);
                 message = "PF1.ContentSource.Errors.InvalidFormat";
               }
 
               inputEl.value = parts.join(", "); // Reformat
-            } else {
+            }
+            else {
               indeterminate = true;
             }
             break;
@@ -275,7 +277,8 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
                 console.warn(`Source ID "${value}" was not found from source registry.`);
                 message = "PF1.ContentSource.Errors.InvalidSource";
               }
-            } else {
+            }
+            else {
               indeterminate = true;
             }
             break;
@@ -289,8 +292,8 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
             if (valid) {
               // Ensure the date result also reproduces the input
               const date = new Date(stamp);
-              const day = `${date.getDate()}`.padStart(2, "0");
-              const month = `${date.getMonth() + 1}`.padStart(2, "0");
+              const day = date.getDate().padStart(2, "0");
+              const month = String(date.getMonth() + 1).padStart(2, "0");
               const year = date.getFullYear();
               const dateStr = `${year}-${month}-${day}`;
               if (value !== dateStr) {
@@ -312,9 +315,9 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
 
         const css = indeterminate
           ? this.constructor.INDETERMINATE_CSS
-          : valid
-            ? this.constructor.VALID_CSS
-            : this.constructor.INVALID_CSS;
+          : (valid
+              ? this.constructor.VALID_CSS
+              : this.constructor.INVALID_CSS);
 
         const validator = inputEl.nextElementSibling;
         validator.classList.add(...css.split(" "));
@@ -339,8 +342,7 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
    * @returns {boolean}
    */
   _canDragStart(selector) {
-    if (this.document.inContainer) return false;
-    return true;
+    return !this.document.inContainer;
   }
 
   /**
@@ -458,8 +460,8 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
    * @returns {ContentSourceEditor} Reference to opened application.
    */
   static open(document) {
-    const app =
-      Object.values(ui.windows).find((app) => app instanceof this && app.object === document) ?? new this({ document });
+    const app
+      = Object.values(ui.windows).find((app) => app instanceof this && app.object === document) ?? new this({ document });
     app.render({ force: true, focus: true });
     return app;
   }

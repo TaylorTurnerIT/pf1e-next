@@ -77,7 +77,8 @@ export class ModificationEditor extends HandlebarsApplicationMixin(ApplicationV2
     if (this.options.key) {
       const c = this.document.system.mods[this.options.key];
       parts.unshift(game.i18n.localize("PF1.Modification.Edit"), `${c.name} [${this.options.key}]`);
-    } else {
+    }
+    else {
       parts.unshift(game.i18n.localize("PF1.Modification.Create"));
     }
 

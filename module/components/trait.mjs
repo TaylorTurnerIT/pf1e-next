@@ -47,7 +47,8 @@ export class Trait {
       if (this.#definitions instanceof pf1.registry.Registry) {
         cache = this.#definitions.getLabels({ sort: false });
         this.#labelCache = new WeakRef(cache);
-      } else {
+      }
+      else {
         return this.#definitions;
       }
     }

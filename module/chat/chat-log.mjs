@@ -68,7 +68,7 @@ export class ChatLogPF1 extends CONFIG.ui.chat {
           const actor = item?.actor;
           actor.rollCL(item.system.spellbook, { messageId: msg.id, reference: msg.uuid });
         },
-      }
+      },
       // TODO: Roll ASF option
     );
 

@@ -187,7 +187,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
     id: "pf1-compendium-browser-{id}",
     position: {
       width: 800,
-      height: globalThis.innerHeight - 60,
+      height: innerHeight - 60,
       top: 30,
       left: 40,
     },
@@ -412,7 +412,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
       indexCount: this.packs.length,
       entryCount: this.packs.reduce(
         (acc, pack) => acc + pack.index.contents.filter((entry) => this.handledTypes.has(entry.type)).length,
-        0
+        0,
       ),
     };
   }
@@ -545,7 +545,8 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
       .map((entry) => {
         try {
           return this.constructor._mapEntry(entry, pack);
-        } catch (err) {
+        }
+        catch (err) {
           Hooks.onError("CompendiumBrowser#_mapEntry", err, {
             msg: `${this.constructor.name} failed to map entry ${entry.name} [${entry._id}] from pack ${pack.collection}`,
             log: "error",
@@ -588,9 +589,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
   static _filterEntry(entry, pack) {
     // Ignore items in containers
     const container = pf1.documents.ItemPF.getContainer(entry, pack);
-    if (container) return false;
-
-    return true;
+    return !container;
   }
 
   /**
@@ -599,7 +598,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
    * @protected
    * @yields {object}
    */
-  *generateWorldIndex() {
+  * generateWorldIndex() {
     const collectionId = getDocumentClass(this.constructor.documentName).collectionName;
     const collection = game[collectionId];
 
@@ -632,7 +631,8 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
           this._obfuscateItem(result, entry);
         }
         yield result;
-      } catch (err) {
+      }
+      catch (err) {
         Hooks.onError("CompendiumBrowser#_mapEntry", err, {
           msg: `${this.constructor.name} failed to map entry ${entry.name} [${entry.id}] from ${collectionId}`,
           log: "error",
@@ -702,7 +702,8 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
           else return b.score - a.score;
         })
         .map((match) => match.obj);
-    } else {
+    }
+    else {
       pf1.utils.naturalSort(entries, this.constructor.sortOrders[this.sort.order].property, {
         ascending: this.sort.direction === "asc",
         numeric: this.constructor.sortOrders[this.sort.order].numeric,
@@ -750,7 +751,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
       }));
 
     context.sortOptions = Object.fromEntries(
-      Object.entries(this.constructor.sortOrders).map(([key, value]) => [key, value.label])
+      Object.entries(this.constructor.sortOrders).map(([key, value]) => [key, value.label]),
     );
 
     // Pass sort order/direction and assemble direction icon
@@ -769,7 +770,8 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
       context.entries = this._entries.slice(0, 100);
       context.itemCount = this.entries.size;
       context.filteredItemCount = this._entries.length;
-    } else {
+    }
+    else {
       // Browser is not set up, display a loading spinner
       context.loading = true;
       context.loadingInfo = this._loadingInfo;
@@ -859,8 +861,6 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
 
     this._startGlobalListeners();
 
-    const html = this.window.content;
-
     // If the browser is not set up yet, start the process and render again once it is done
     // Also preserve filters this render pass was started with
     if (!this.#ready) {
@@ -868,6 +868,8 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
       // No listeners have to be activated yet, so we can return here
       return;
     }
+
+    const html = this.window.content;
 
     this._initDragDrop();
 
@@ -945,7 +947,8 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
         if (value in this.constructor.sortOrders) {
           this.sort.order = value;
           this.render();
-        } else {
+        }
+        else {
           console.warn(`Invalid sort order "${value}" selected for compendium browser.`);
         }
         break;
@@ -1085,7 +1088,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
       JSON.stringify({
         type: this.constructor.documentName,
         uuid,
-      })
+      }),
     );
 
     if (this.window.windowId) return; // Don't do drag fade when detached
@@ -1110,7 +1113,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
 
     document.addEventListener("visibilitychange", boundReset, { passive: true, capture: true, signal });
     document.body.addEventListener("dragend", boundReset, { passive: true, capture: true, signal });
-    globalThis.addEventListener("pointerup", boundReset, { passive: true, capture: true, signal });
+    addEventListener("pointerup", boundReset, { passive: true, capture: true, signal });
   }
 
   _resetDragHide() {
@@ -1152,7 +1155,8 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
       this._initPacks();
       await this.setup();
       this.render();
-    } finally {
+    }
+    finally {
       target.disabled = false;
     }
   }
@@ -1174,7 +1178,8 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
       await pf1.utils.dom.slideUp(filterContents).finished;
       this.expandedFilters.delete(filterId);
       filter.classList.add("collapsed");
-    } else {
+    }
+    else {
       await pf1.utils.dom.slideDown(filterContents).finished;
       this.expandedFilters.add(filterId);
       filter.classList.remove("collapsed");
@@ -1206,7 +1211,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
 
         event.stopPropagation();
       },
-      { signal: this.#dragController.signal }
+      { signal: this.#dragController.signal },
     );
   }
 
@@ -1223,20 +1228,21 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
     if (listEnd) {
       new IntersectionObserver(
         async ([entry], observer) => {
-          if (entry.isIntersecting) {
-            // Append more entries to the list
-            const currentCount = html.querySelectorAll(".directory-item").length;
-            const newEntries = this._entries.slice(currentCount, currentCount + 50);
-            if (newEntries.length === 0) {
-              // No more entries to load with current filters
-              observer.unobserve(listEnd);
-            } else {
-              const newHtml = await this.constructor._renderEntries(newEntries);
-              listEnd.insertAdjacentHTML("beforebegin", newHtml);
-            }
+          if (!entry.isIntersecting) return;
+
+          // Append more entries to the list
+          const currentCount = html.querySelectorAll(".directory-item").length;
+          const newEntries = this._entries.slice(currentCount, currentCount + 50);
+          if (newEntries.length === 0) {
+            // No more entries to load with current filters
+            observer.unobserve(listEnd);
+          }
+          else {
+            const newHtml = await this.constructor._renderEntries(newEntries);
+            listEnd.insertAdjacentHTML("beforebegin", newHtml);
           }
         },
-        { root: html.querySelector(".directory-list"), rootMargin: "300px" }
+        { root: html.querySelector(".directory-list"), rootMargin: "300px" },
       ).observe(listEnd);
     }
   }

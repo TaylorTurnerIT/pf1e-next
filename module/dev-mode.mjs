@@ -7,7 +7,7 @@ console.debug(
   "color:orangered",
   "color:unset",
   "color:seagreen",
-  "color:unset"
+  "color:unset",
 );
 
 const actionBuiltIns = new Set(["tab", "close", "toggleControls"]);

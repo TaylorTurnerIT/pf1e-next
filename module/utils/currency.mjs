@@ -17,7 +17,7 @@
  * ```js
  * split(7521); // => { pp: 0, gp: 75, sp: 2, cp: 1 }
  * split(7521, { standard: false }); // => { pp: 7, gp: 5, sp: 2, cp: 1 }
- * split(7521, { omit: ["pp","gp"] }); // =>  { sp: 752, cp: 1 }
+ * split(7521, { omit: ["pp","gp"] }); // => { sp: 752, cp: 1 }
  * split(500); // => { pp: 0, gp: 5, sp: 0, cp: 0 }
  * split(500, { pad: false }); // => { gp: 5 }
  * ```
@@ -88,7 +88,8 @@ export function merge({ ...currency } = {}, type) {
     const rate = rates[type];
     if (rate) {
       copper += value * rate;
-    } else {
+    }
+    else {
       if (type === base) copper += value;
       else throw new Error(`Invalid currency type: "${type}"`);
     }
@@ -113,7 +114,7 @@ export function merge({ ...currency } = {}, type) {
  * @returns {Record<CoinType,number>} - Resulting conversion
  */
 export function convert(cp, target, { pad = true } = {}) {
-  if (!Number.isFinite(cp) || !(cp >= 0)) throw new Error(`Invalid currency quantity: ${cp}`);
+  if (!Number.isFinite(cp) || cp < 0) throw new Error(`Invalid currency quantity: ${cp}`);
 
   const cc = pf1.config.currency;
   target ||= cc.standard;
@@ -288,9 +289,11 @@ export function pad(currency, { standard = true, highest } = {}) {
   let omit;
   if (highest) {
     omit = new Set(types.slice(0, types.indexOf(highest)));
-  } else if (standard) {
+  }
+  else if (standard) {
     omit = new Set(types.slice(0, types.indexOf(pf1.config.currency.standard)));
-  } else {
+  }
+  else {
     omit = new Set();
   }
 

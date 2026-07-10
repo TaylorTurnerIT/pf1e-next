@@ -62,9 +62,11 @@ export class LootModel extends PhysicalItemModel {
     if (source.uses) {
       if (source.uses.per) {
         // Nothing
-      } else if (source.uses.source) {
+      }
+      else if (source.uses.source) {
         // Nothing
-      } else {
+      }
+      else {
         source.uses = {};
       }
     }
@@ -116,8 +118,8 @@ export class LootModel extends PhysicalItemModel {
     placeholder = true,
     container = true,
   } = {}) {
-    const headerContent =
-      header && identified
+    const headerContent
+      = header && identified
         ? pf1.utils.handlebars.renderCachedTemplate("systems/pf1/templates/items/description/attack-header.hbs", {
             ...data,
             ...(await this._getDescriptionData({ rollData, actionId, isolated })),

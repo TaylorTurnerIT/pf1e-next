@@ -23,7 +23,7 @@ declare module "./attack-model.mjs" {
     technology: boolean;
     baseTypes: Set<string>;
     weaponGroups: Set<WeaponGroup>;
-    properties: Record<WeaponProperty, boolean>;
+    properties: Set<WeaponProperty>;
     class?: Slug;
 
     // Factory produced fields
@@ -45,9 +45,9 @@ declare module "./attack-model.mjs" {
     held: keyof typeof pf1.config.abilityDamageHeldMultipliers;
     broken: boolean;
     technology: boolean;
-    baseTypes: Set<string>;
-    weaponGroups: Set<WeaponGroup>;
-    properties: Record<WeaponProperty, boolean>;
+    baseTypes: Array<string>;
+    weaponGroups: Array<WeaponGroup>;
+    properties: Array<WeaponProperty>;
     class?: Slug;
 
     // Factory produced fields

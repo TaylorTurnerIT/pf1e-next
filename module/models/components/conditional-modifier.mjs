@@ -79,8 +79,8 @@ export class ConditionalModifier extends ReplaceableSourceMixin(CompactingMixin(
    */
   static migrateData(source, ...args) {
     if (source.damageType && !Array.isArray(source.damageType)) {
-      const custom =
-        source.damageType.custom
+      const custom
+        = source.damageType.custom
           ?.split(";")
           .map((t) => t?.trim())
           .filter((t) => !!t) ?? [];
@@ -125,8 +125,8 @@ export class ConditionalModifier extends ReplaceableSourceMixin(CompactingMixin(
    */
   get isEmpty() {
     return (
-      (!this.formula || this.formula === this.schema.fields.formula.initial) &&
-      (!this.target || this.target === this.schema.fields.target.initial)
+      (!this.formula || this.formula === this.schema.fields.formula.initial)
+      && (!this.target || this.target === this.schema.fields.target.initial)
     );
   }
 
@@ -240,7 +240,8 @@ export class ConditionalModifier extends ReplaceableSourceMixin(CompactingMixin(
         source.damageType = [...new Set(source.damageType)].filter((t) => !!t);
       }
       if (!(source.damageType?.length > 0)) delete source.damageType;
-    } else {
+    }
+    else {
       delete source.damageType;
     }
 

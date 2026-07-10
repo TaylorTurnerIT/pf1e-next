@@ -38,8 +38,8 @@ export class TemplateLayerPF extends foundry.canvas.layers.TemplateLayer {
     // Snap the destination to the grid
     const snapToGrid = !event.shiftKey;
     if (snapToGrid) {
-      const snapMode =
-        CONST.GRID_SNAPPING_MODES.CENTER | CONST.GRID_SNAPPING_MODES.EDGE_MIDPOINT | CONST.GRID_SNAPPING_MODES.CORNER;
+      const snapMode
+        = CONST.GRID_SNAPPING_MODES.CENTER | CONST.GRID_SNAPPING_MODES.EDGE_MIDPOINT | CONST.GRID_SNAPPING_MODES.CORNER;
       interaction.destination = this.getSnappedPoint(interaction.destination, { mode: snapMode });
     }
 
@@ -63,7 +63,8 @@ export class TemplateLayerPF extends foundry.canvas.layers.TemplateLayer {
       const halfAngle = CONFIG.MeasuredTemplate.defaults.angle / 2;
       const baseDirection = Math.normalizeDegrees(Math.toDegrees(ray.angle));
       preview.document.direction = Math.floor((baseDirection + halfAngle / 2) / halfAngle) * halfAngle;
-    } else {
+    }
+    else {
       preview.document.direction = Math.normalizeDegrees(Math.toDegrees(ray.angle));
     }
     preview.document.distance = distance;
@@ -89,13 +90,15 @@ export class MeasuredTemplatePF extends foundry.canvas.placeables.MeasuredTempla
 
       if (angle <= 45 || angle >= 315) {
         x = Math.ceil(x / grid.size) * grid.size;
-      } else if (angle >= 135 && angle <= 225) {
+      }
+      else if (angle >= 135 && angle <= 225) {
         x = Math.floor(x / grid.size) * grid.size;
       }
 
       if (angle >= 45 && angle <= 135) {
         y = Math.ceil(y / grid.size) * grid.size;
-      } else if (angle >= 225 && angle <= 315) {
+      }
+      else if (angle >= 225 && angle <= 315) {
         y = Math.floor(y / grid.size) * grid.size;
       }
     }
@@ -254,8 +257,8 @@ export class MeasuredTemplatePF extends foundry.canvas.placeables.MeasuredTempla
     // Get tokens within max potential distance from the template
     const relevantTokens = new Set(
       canvas.tokens.placeables.filter(
-        (t) => new foundry.canvas.geometry.Ray(t.center, tCenter).distance - t.sizeErrorMargin <= maxDistance
-      )
+        (t) => new foundry.canvas.geometry.Ray(t.center, tCenter).distance - t.sizeErrorMargin <= maxDistance,
+      ),
     );
 
     const results = new Set();
@@ -291,7 +294,8 @@ export class MeasuredTemplatePF extends foundry.canvas.placeables.MeasuredTempla
         if (isLargeToken(t)) {
           const cells = t.getOccupiedCells({ center: true });
           if (cells.some((c) => withinRect(c, rect))) results.add(t);
-        } else {
+        }
+        else {
           if (withinRect(t.center, rect)) results.add(t);
         }
       }

@@ -112,5 +112,5 @@ new Listr(
     registerSignalListeners: true, // React to Ctrl-C
     exitOnError: false,
     renderer: "simple",
-  }
+  },
 ).run();

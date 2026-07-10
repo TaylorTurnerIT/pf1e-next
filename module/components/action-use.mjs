@@ -120,8 +120,8 @@ export class ActionUse {
     const hostile = CONST.TOKEN_DISPOSITIONS.HOSTILE;
     const friendly = CONST.TOKEN_DISPOSITIONS.FRIENDLY;
     const targetDisp = this.action.targets?.disposition;
-    const disposition =
-      targetDisp && [hostile, friendly].includes(sourceDisp)
+    const disposition
+      = targetDisp && [hostile, friendly].includes(sourceDisp)
         ? pf1.applications.TokenSelector.getRelativeDisposition(sourceDisp, targetDisp)
         : undefined;
 
@@ -165,7 +165,8 @@ export class ActionUse {
     if (this.action.isRanged) {
       config.piranhaStrike = false;
       config.powerAttack = false;
-    } else {
+    }
+    else {
       config.deadlyAim = false;
     }
 
@@ -395,10 +396,12 @@ export class ActionUse {
       if (formData.powerAttack) {
         type = "powerAttack";
         paLabel = game.i18n.localize("PF1.ChangeFlags.powerAttack");
-      } else if (formData.piranhaStrike) {
+      }
+      else if (formData.piranhaStrike) {
         type = "piranhaStrike";
         paLabel = game.i18n.localize("PF1.ChangeFlags.piranhaStrike");
-      } else if (formData.deadlyAim) {
+      }
+      else if (formData.deadlyAim) {
         type = "deadlyAim";
         paLabel = game.i18n.localize("PF1.ChangeFlags.deadlyAim");
       }
@@ -423,7 +426,8 @@ export class ActionUse {
       this.shared.powerAttack = true;
       rollData.powerAttackBonus = powerAttackBonus;
       rollData.powerAttackPenalty = powerAttackPenalty;
-    } else {
+    }
+    else {
       rollData.powerAttackBonus = 0;
       rollData.powerAttackPenalty = 0;
     }
@@ -448,8 +452,8 @@ export class ActionUse {
 
     // Apply secondary attack penalties
     if (rollData.item.subType === "natural" && rollData.action?.naturalAttack.primary === false) {
-      const attackBonus =
-        rollData.action.naturalAttack?.secondary?.attackBonus || pf1.config.naturalAttacks.secondary.penalty;
+      const attackBonus
+        = rollData.action.naturalAttack?.secondary?.attackBonus || pf1.config.naturalAttacks.secondary.penalty;
       let damageMult = rollData.action.naturalAttack?.secondary?.damageMult ?? 0.5;
       // Allow dialog override to work
       if (abilityDamageMultOverride) damageMult = abilityDamageMultOverride;
@@ -659,7 +663,7 @@ export class ActionUse {
         });
         if (conditionalRoll.err) {
           ui.notifications.warn(
-            game.i18n.format("PF1.Warning.ConditionalRoll", { number: modKey + 1, name: conditional.name })
+            game.i18n.format("PF1.Warning.ConditionalRoll", { number: modKey + 1, name: conditional.name }),
           );
           // Skip modifier to avoid multiple errors from one non-evaluating entry
           continue;
@@ -771,7 +775,8 @@ export class ActionUse {
         // Only spells have variable max uses
         if (isSpell && this.item.maxCharges <= 0) {
           ui.notifications.warn("PF1.Error.InsufficientPreparation", { format: { name: this.item.name } });
-        } else {
+        }
+        else {
           ui.notifications.warn("PF1.Error.InsufficientCharges", { format: { name: this.item.name } });
         }
         return pf1.const.ACTION_ERRORS.INSUFFICIENT_CHARGES;
@@ -848,7 +853,8 @@ export class ActionUse {
     if (atk.type === "rapid-shot") {
       addPart("rapidShotAttack");
       addPart("rapidShotDamage");
-    } else if (atk.type === "haste-attack") {
+    }
+    else if (atk.type === "haste-attack") {
       addPart("hasteAttack");
       addPart("hasteDamage");
     }
@@ -1002,7 +1008,7 @@ export class ActionUse {
     if (this.action.isCombatManeuver) {
       notes.push(
         ...((await actor?.getContextNotesParsed("cmb", { rollData })) ?? []),
-        ...((await actor?.getContextNotesParsed(`cmb.${this.action.maneuverType}`, { rollData })) ?? [])
+        ...((await actor?.getContextNotesParsed(`cmb.${this.action.maneuverType}`, { rollData })) ?? []),
       );
     }
 
@@ -1064,7 +1070,7 @@ export class ActionUse {
           {
             since: "PF1 vNEXT",
             until: "PF1 vNEXT+1",
-          }
+          },
         );
 
         return this.templates[0] || null;
@@ -1075,7 +1081,7 @@ export class ActionUse {
           {
             since: "PF1 vNEXT",
             until: "PF1 vNEXT+1",
-          }
+          },
         );
 
         this.templates[0] = value;
@@ -1092,7 +1098,7 @@ export class ActionUse {
 
     const openAppsV1 = Object.values(ui.windows).filter((app) => app.popOut && !app._minimized);
     const openAppsV2 = [...foundry.applications.instances.values()].filter(
-      (app) => app.hasFrame && app.rendered && !app.minimized
+      (app) => app.hasFrame && app.rendered && !app.minimized,
     );
     for (const app of openAppsV1) app.minimize();
     for (const app of openAppsV2) app.minimize();
@@ -1255,7 +1261,8 @@ export class ActionUse {
 
       // Wait for rolls to finish before showing the chat card
       if (skipRolls === false) await Promise.all(promises);
-    } catch (e) {
+    }
+    catch (e) {
       console.error(e);
     }
   }
@@ -1437,7 +1444,8 @@ export class ActionUse {
           distance: templateData.rangeLabel,
           units: "", // HACK
         });
-      } else {
+      }
+      else {
         templateData.rangeLabel = game.i18n.format("PF1.RangeNote", { distance: maxRange, units });
       }
     }
@@ -1467,8 +1475,8 @@ export class ActionUse {
 
     // Get target info
     if (!game.settings.get("pf1", "disableAttackCardTargets")) {
-      templateData.targets =
-        this.shared.targets?.map((t) => ({
+      templateData.targets
+        = this.shared.targets?.map((t) => ({
           img: t.document.texture.src,
           actor: t.actor,
           token: t.document,
@@ -1508,7 +1516,7 @@ export class ActionUse {
         notes,
         css,
         header: game.i18n.localize(title),
-      }
+      },
     );
 
     const enrichOptions = {
@@ -1540,7 +1548,8 @@ export class ActionUse {
     if (cost && !this.item.system.atWill) {
       if (this.item.type === "spell" && this.item.system.usesSpellPoints) {
         properties.push(`${game.i18n.localize("PF1.SpellPoints.Cost")}: ${cost}`);
-      } else {
+      }
+      else {
         properties.push(`${game.i18n.localize("PF1.Charge.Cost")}: ${cost}`);
       }
     }
@@ -1769,7 +1778,7 @@ export class ActionUse {
 
     const content = await foundry.applications.handlebars.renderTemplate(
       this.shared.chatTemplate,
-      this.shared.templateData
+      this.shared.templateData,
     );
 
     const { messageData } = this.shared;
@@ -1858,7 +1867,7 @@ export class ActionUse {
             selected: [...targets].slice(0, limit).map((t) => t.id),
           },
           // Ignore both neutral and secret
-          [CONST.TOKEN_DISPOSITIONS.NEUTRAL, CONST.TOKEN_DISPOSITIONS.SECRET]
+          [CONST.TOKEN_DISPOSITIONS.NEUTRAL, CONST.TOKEN_DISPOSITIONS.SECRET],
         );
 
         // If the user cancels (return `null`) we don't modify the targets
@@ -2000,11 +2009,12 @@ export class ActionUse {
     // Limit attacks to 1 if not full rounding
     if (!shared.fullAttack) {
       shared.attacks = shared.attacks.slice(shared.skipAttacks, shared.skipAttacks + 1);
-    } else if (shared.skipAttacks > 0) {
+    }
+    else if (shared.skipAttacks > 0) {
       shared.attacks = shared.attacks.slice(shared.skipAttacks);
 
       // Remove the manyshot label if we've skipped the first attack
-      if (shared.manyshot && !shared.attacks.some((atk) => atk.type === "manyshot")) {
+      if (shared.manyshot && shared.attacks.every((atk) => atk.type !== "manyshot")) {
         shared.manyshot = false;
       }
     }
@@ -2043,7 +2053,7 @@ export class ActionUse {
       return {
         error: reqErr,
         get code() {
-          return this.code;
+          return this.error;
         },
       };
 
@@ -2070,7 +2080,7 @@ export class ActionUse {
     if (Hooks.call("pf1PreActionUse", this) === false) {
       await canvas.scene.deleteEmbeddedDocuments(
         "MeasuredTemplate",
-        shared.templates.map((m) => m.id)
+        shared.templates.map((m) => m.id),
       );
       console.debug('PF1 | Action "%s (%s)" cancelled in pre-action use hook.', this.item.name, this.action.name);
       return;
@@ -2081,7 +2091,7 @@ export class ActionUse {
     if (shared.scriptData?.reject) {
       await canvas.scene.deleteEmbeddedDocuments(
         "MeasuredTemplate",
-        shared.templates.map((m) => m.id)
+        shared.templates.map((m) => m.id),
       );
       console.debug('PF1 | Action "%s (%s)" cancelled by script call.', this.item.name, this.action.name);
       return;

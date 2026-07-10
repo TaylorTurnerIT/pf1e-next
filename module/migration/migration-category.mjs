@@ -174,12 +174,8 @@ export class MigrationCategory {
         return [];
     }
 
-    const results = [];
-    for (const id of collection.invalidDocumentIds) {
-      results.push({ id, entry: collection.getInvalid(id) });
-    }
-
-    return results;
+    return [...collection.invalidDocumentIds]
+      .map((id) => ({ id, entry: collection.getInvalid(id) }));
   }
 
   getErrorEntries() {

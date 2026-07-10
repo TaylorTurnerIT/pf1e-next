@@ -152,7 +152,7 @@ export class ExperienceDistributor extends DragDrop(HandlebarsApplicationMixin(N
     const actor = await pf1.documents.ActorPF.fromDropData(data);
 
     // Prevent duplicate characters (not NPCs)
-    if (actor.type !== "character" || !this._actors.some((o) => o.actor === actor)) {
+    if (actor.type !== "character" || this._actors.every((o) => o.actor !== actor)) {
       // Add actor to list
       const actorData = this.constructor.getActorData(actor);
       actorData.selected = true;
@@ -239,7 +239,7 @@ export class ExperienceDistributor extends DragDrop(HandlebarsApplicationMixin(N
       return void ui.notifications.error("PF1.Application.XPDistributor.Warnings.NoRecipients", { localize: true });
     }
 
-    if (!(value > 0)) {
+    if (value <= 0) {
       return void ui.notifications.error("PF1.Application.XPDistributor.Warnings.NoReward", { localize: true });
     }
 
@@ -348,7 +348,8 @@ export class ExperienceDistributor extends DragDrop(HandlebarsApplicationMixin(N
 
     if (app.characters.length > 0) {
       app.render({ force: true });
-    } else {
+    }
+    else {
       app.close();
     }
 

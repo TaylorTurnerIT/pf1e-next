@@ -23,13 +23,13 @@ export default {
         const { raw, value } = node;
 
         if (
-          typeof value !== "number" ||
-          raw === undefined ||
-          raw.startsWith("0x") ||
-          raw.startsWith("0o") ||
-          raw.startsWith("0b") ||
-          raw.includes("e+") ||
-          raw.includes("e-")
+          typeof value !== "number"
+          || raw === undefined
+          || raw.startsWith("0x")
+          || raw.startsWith("0o")
+          || raw.startsWith("0b")
+          || raw.includes("e+")
+          || raw.includes("e-")
         ) {
           return;
         }

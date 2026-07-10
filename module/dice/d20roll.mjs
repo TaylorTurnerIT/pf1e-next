@@ -73,9 +73,11 @@ export class D20RollPF extends RollPF {
 
     if (isNumeric) {
       this.options.staticRoll = result;
-    } else if (isDie) {
+    }
+    else if (isDie) {
       /* NOP */
-    } else {
+    }
+    else {
       // Conflict between numeric term and static roll
       throw new Error(`Invalid D20RollPF formula provided: ${this._formula}`);
     }
@@ -209,8 +211,7 @@ export class D20RollPF extends RollPF {
     if (!this._evaluated) return;
     const dc = this.dc;
     if (!Number.isFinite(dc)) return;
-    if (dc <= this.total) return true;
-    return false;
+    return dc <= this.total;
   }
 
   /**
@@ -225,8 +226,7 @@ export class D20RollPF extends RollPF {
     if (!this._evaluated) return;
     const dc = this.dc;
     if (!Number.isFinite(dc)) return;
-    if (dc > this.total) return true;
-    return false;
+    return dc > this.total;
   }
 
   /**
@@ -379,7 +379,7 @@ export class D20RollPF extends RollPF {
       {
         since: "PF1 vNEXT",
         until: "PF1 vNEXT+1",
-      }
+      },
     );
 
     return pf1.dice.dialog.prompt(options);
@@ -415,7 +415,7 @@ export class D20RollPF extends RollPF {
 
     // d20 override
     if (formData.d20?.length || Number.isFinite(formData.d20)) {
-      const baseDice = this.constructor.parse(`${formData.d20}`, this.data);
+      const baseDice = this.constructor.parse(String(formData.d20), this.data);
       // d20 override is plain number, will be converted to die later
       if (baseDice[0] instanceof foundry.dice.terms.NumericTerm) {
         this.options.staticRoll = baseDice[0].total;
@@ -439,10 +439,12 @@ export class D20RollPF extends RollPF {
       if (dcRoll.err) {
         ui.notifications.warn("PF1.Warning.InvalidInput", { localize: true, console: false });
         console.error("Invalid DC formula:", formData.dc, "\n", dcRoll.err);
-      } else {
+      }
+      else {
         formData.dc = dcRoll.total;
       }
-    } else {
+    }
+    else {
       delete this.options.dc; // superfluous?
     }
 
@@ -538,7 +540,7 @@ export class D20RollPF extends RollPF {
           journal: options.compendium?.entry, // Unused due to Foundry limitations
         },
       },
-      messageData
+      messageData,
     );
 
     // Notes
@@ -561,7 +563,7 @@ export class D20RollPF extends RollPF {
             const note = { ...n };
             if (!note.source) delete note.source;
             return note;
-          })
+          }),
         );
       }
     }
@@ -595,7 +597,8 @@ export class D20RollPF extends RollPF {
 
     if (options.create ?? true) {
       return ChatMessage.implementation.create(messageData);
-    } else {
+    }
+    else {
       return messageData;
     }
   }
@@ -619,7 +622,7 @@ export class D20RollPF extends RollPF {
    * @param {string} bonus
    */
   addBonus(bonus) {
-    const bonusTerms = this.constructor.parse(`${bonus}`, this.data);
+    const bonusTerms = this.constructor.parse(String(bonus), this.data);
     if (bonusTerms[0].operator !== "+") bonusTerms.unshift(new foundry.dice.terms.OperatorTerm({ operator: "+" }));
     this.terms.push(...bonusTerms);
     this._formula = this.constructor.getFormula(this.terms);
@@ -682,7 +685,7 @@ export async function d20Roll(options = {}) {
     formula,
     rollData,
     { flavor, staticRoll, bonus, dc, subject, action },
-    { speaker }
+    { speaker },
   );
 
   if (formData) {
@@ -703,7 +706,7 @@ export async function d20Roll(options = {}) {
       ...messageData,
       speaker,
     },
-    { create: chatMessage, noSound, chatTemplateData, properties, compendium, subject, dc, reference, rollMode }
+    { create: chatMessage, noSound, chatTemplateData, properties, compendium, subject, dc, reference, rollMode },
   );
 
   return {

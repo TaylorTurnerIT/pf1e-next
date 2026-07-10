@@ -15,6 +15,7 @@ import langCopy from "./tools/vite/lang-copy.mjs";
 
 const COPY_FILES = ["CREDITS.md", "LICENSE.txt", "CHANGELOG.md", "OGL.txt", "lang"];
 
+// eslint-disable-next-line no-unused-vars
 const config = defineConfig(({ command, mode }) => {
   const port = FOUNDRY_CONFIG.port;
 

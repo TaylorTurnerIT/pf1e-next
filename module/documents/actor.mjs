@@ -80,7 +80,7 @@ export class ActorPF extends foundry.documents.Actor {
 
     // Hit points
     if (attribute === "attributes.hp") {
-      if (!isDelta) value = (current.temp + current.value - value) * -1;
+      if (!isDelta) value = -(current.temp + current.value - value);
       let dt = value;
       if (current.temp > 0 && value < 0) {
         dt = Math.min(0, current.temp + value);
@@ -90,7 +90,7 @@ export class ActorPF extends foundry.documents.Actor {
     }
     // Wounds & Vigor
     else if (attribute === "attributes.vigor") {
-      if (!isDelta) value = (current.temp + current.value - value) * -1;
+      if (!isDelta) value = -(current.temp + current.value - value);
       let dt = value;
       if (current.temp > 0 && value < 0) {
         dt = Math.min(0, current.temp + value);
@@ -102,7 +102,8 @@ export class ActorPF extends foundry.documents.Actor {
     else if (isDelta) {
       if (isResource) {
         updates["system.uses.value"] = Math.min(current.value + value, current.max);
-      } else {
+      }
+      else {
         if (isBar)
           updates[`system.${attribute}.value`] = Math.clamp(current.value + value, current.min || 0, current.max);
         else updates[`system.${attribute}`] = current + value;
@@ -112,7 +113,8 @@ export class ActorPF extends foundry.documents.Actor {
     else {
       if (isResource) {
         updates["system.uses.value"] = Math.clamp(value, 0, current.max);
-      } else {
+      }
+      else {
         if (isBar) updates[`system.${attribute}.value`] = Math.min(value, current.max);
         else updates[`system.${attribute}`] = value;
       }
@@ -637,9 +639,9 @@ export class ActorPF extends foundry.documents.Actor {
             // This is the case for `enhancement` and `base` entries otherwise sharing parent and target
             const oldEntry = group.find((infoEntry) => {
               const hasSameParent = ch.parent && infoEntry.change?.document === ch.document;
-              const isEnh =
-                (infoEntry.change?.type === "base" && ch.type === "enh") ||
-                (infoEntry.change?.type === "enh" && ch.type === "base");
+              const isEnh
+                = (infoEntry.change?.type === "base" && ch.type === "enh")
+                  || (infoEntry.change?.type === "enh" && ch.type === "base");
               const hasSameTarget = infoEntry.change?.target === ch.target;
               return hasSameParent && isEnh && hasSameTarget;
             });
@@ -649,7 +651,8 @@ export class ActorPF extends foundry.documents.Actor {
                 // This Change enhances an existing base
                 oldEntry.value += ch.value;
                 return;
-              } else {
+              }
+              else {
                 // This Change replaces an existing `enhancement` entry with its own `base` entry, using the sum of both values
                 sumValue += oldEntry.value;
                 // Check whether the combined entry should exist, or if another entry is already better than it
@@ -673,7 +676,8 @@ export class ActorPF extends foundry.documents.Actor {
                 if (!isSameType) continue;
                 if (oldEntry.value < sumValue) {
                   group.findSplice((v) => v === oldEntry);
-                } else {
+                }
+                else {
                   doAdd = false;
                 }
               }
@@ -698,11 +702,11 @@ export class ActorPF extends foundry.documents.Actor {
 
     for (const grp of [positive, negative]) {
       for (const src of grp) {
-        let srcValue =
-          src.value === undefined
+        let srcValue
+          = src.value === undefined
             ? RollPF.safeRollSync(src.change?.formula || "0", rollData, [path, src, this], {
-                suppressError: !this.isOwner,
-              }).total
+              suppressError: !this.isOwner,
+            }).total
             : src.value;
 
         if (src.operator === "set") {
@@ -746,7 +750,7 @@ export class ActorPF extends foundry.documents.Actor {
     }
 
     // Sort and disable entries
-    for (const [type, entries] of Object.entries(typeBonuses)) {
+    for (const entries of Object.values(typeBonuses)) {
       entries.sort((a, b) => b.value - a.value);
 
       // Build separate lists per target
@@ -805,7 +809,7 @@ export class ActorPF extends foundry.documents.Actor {
             negative: true,
             raw: encMaxDex,
             builtIn: true,
-          })
+          }),
         );
       }
     };
@@ -850,10 +854,11 @@ export class ActorPF extends foundry.documents.Actor {
                 name: i.name,
                 negative: true,
                 itemId: i.id,
-              })
+              }),
             );
           }
-        } else {
+        }
+        else {
           // TODO: Shift this to change system
           const type = path.split(".").at(-2);
           const key = this.system.attributes.ac[type].ability;
@@ -915,7 +920,7 @@ export class ActorPF extends foundry.documents.Actor {
               name: src.name,
               type: "untyped",
               itemId: src.itemId,
-            })
+            }),
           );
         }
         break;
@@ -940,7 +945,7 @@ export class ActorPF extends foundry.documents.Actor {
               negative: true,
               itemId: item.id,
               builtIn: true,
-            })
+            }),
           );
         }
         break;
@@ -959,7 +964,7 @@ export class ActorPF extends foundry.documents.Actor {
               negative: true,
               itemId: item.id,
               builtIn: true,
-            })
+            }),
           );
         }
         break;
@@ -978,7 +983,7 @@ export class ActorPF extends foundry.documents.Actor {
                 name: entry.item.name,
                 builtIn: true,
                 itemId: entry.item.id,
-              })
+              }),
             );
           }
         }
@@ -1068,7 +1073,7 @@ export class ActorPF extends foundry.documents.Actor {
       sources.push(
         new pf1.components.SourceInfo(pf1.utils.i18n.join([...additions]), null, {
           item,
-        })
+        }),
       );
     }
   }
@@ -1114,11 +1119,11 @@ export class ActorPF extends foundry.documents.Actor {
    * @type {foundry.documents.User | null}
    */
   get activeOwner() {
-    const firstOwner =
-      game.users
+    const firstOwner
+      = game.users
         .filter((u) => u.active && !u.isGM)
         .filter((u) => this.testUserPermission(u, "OWNER"))
-        .sort((a, b) => (a.id > b.id ? 1 : -1))[0] ?? null;
+        .sort((a, b) => pf1.utils.i18n.sortCollator(a.id, b.id))[0] ?? null;
 
     return firstOwner ?? game.users.activeGM;
   }
@@ -1164,7 +1169,7 @@ export class ActorPF extends foundry.documents.Actor {
    */
   async expireActiveEffects(
     { combat, timeOffset = 0, worldTime = null, event = null, initiative = null } = {},
-    context = {}
+    context = {},
   ) {
     if (!this.isOwner) throw new Error("Must be owner");
 
@@ -1194,15 +1199,18 @@ export class ActorPF extends foundry.documents.Actor {
       if (item) {
         if (item.type === "buff") {
           disableBuffs.push({ _id: item.id, "system.active": false });
-        } else {
+        }
+        else {
           // Ignore
           // TODO: Make this handling smarter?
           // System has no established concept for what non-buff AEs with duration mean however.
         }
-      } else {
+      }
+      else {
         if (ae.getFlag("pf1", "autoDelete")) {
           deleteActiveEffects.push(ae.id);
-        } else {
+        }
+        else {
           disableActiveEffects.push({ _id: ae.id, disabled: true });
         }
       }
@@ -1216,7 +1224,7 @@ export class ActorPF extends foundry.documents.Actor {
     if (deleteActiveEffects.length) {
       const deleteAEContext = foundry.utils.mergeObject(
         { render: !disableBuffs.length && !disableActiveEffects.length },
-        context
+        context,
       );
       const p = this.deleteEmbeddedDocuments("ActiveEffect", deleteActiveEffects, deleteAEContext);
       promises.push(p);
@@ -1496,7 +1504,7 @@ export class ActorPF extends foundry.documents.Actor {
           e.formula,
           rollData,
           { formula: e.formula, actor: this, entry: e },
-          { suppressError: !this.isOwner }
+          { suppressError: !this.isOwner },
         );
         e.amount = roll.total;
 
@@ -1550,8 +1558,8 @@ export class ActorPF extends foundry.documents.Actor {
       const links = item.system.links;
       if (!links) continue;
 
-      for (const type of Object.keys(links)) {
-        for (const link of links[type]) {
+      for (const [type, group] of Object.entries(links)) {
+        for (const link of group) {
           // HACK: fromUuid[Sync]() causes recursive synth actor initialization at world launch, so we do this instead
           if (!link.uuid) {
             console.warn(`"${item.name}" on "${this.name}" has invalid link in "${type}"`, { link, item });
@@ -1610,7 +1618,7 @@ export class ActorPF extends foundry.documents.Actor {
     // Add item dictionary/boolean flags
     result.dFlags = this.itemFlags.dictionary ?? {};
     result.bFlags = Object.fromEntries(
-      Object.entries(this.itemFlags.boolean ?? {}).map(([key, { sources }]) => [key, sources.length > 0 ? 1 : 0])
+      Object.entries(this.itemFlags.boolean ?? {}).map(([key, { sources }]) => [key, sources.length > 0 ? 1 : 0]),
     );
 
     // Call hook
@@ -1854,7 +1862,7 @@ export class ActorPF extends foundry.documents.Actor {
           formula: this.system.details?.bonusFeatFormula,
           actor: this,
         },
-        bonusRoll.err
+        bonusRoll.err,
       );
     }
 
@@ -1863,7 +1871,7 @@ export class ActorPF extends foundry.documents.Actor {
       this.changes.filter((c) => {
         if (c.target !== "bonusFeats") return false;
         return c.operator !== "set";
-      })
+      }),
     ).reduce((cur, c) => cur + c.value, 0);
     result.max += result.changes;
 
@@ -1993,7 +2001,8 @@ export class ActorPF extends foundry.documents.Actor {
       if (value) {
         if (oldAe) {
           delete conditions[conditionId];
-        } else {
+        }
+        else {
           const aeData = {
             flags: {
               pf1: {
@@ -2026,7 +2035,8 @@ export class ActorPF extends foundry.documents.Actor {
       else {
         if (oldAe) {
           toDelete.push(oldAe.id);
-        } else {
+        }
+        else {
           delete conditions[conditionId];
         }
       }
@@ -2074,7 +2084,7 @@ export class ActorPF extends foundry.documents.Actor {
       {
         since: "PF1 v11",
         until: "PF1 v13",
-      }
+      },
     );
     return this.statuses.has(conditionId);
   }
@@ -2135,9 +2145,6 @@ export class ActorPF extends foundry.documents.Actor {
 
     console.debug("PF1 | Apply Damage |", value, "to", this.name, `[${this.uuid}]`);
 
-    /** @type {pf1.applications.settings.HealthConfigModel} */
-    const healthConfig = game.settings.get("pf1", "healthConfig");
-
     if (value === 0) {
       console.warn("Attempting to apply 0 damage.");
       return false;
@@ -2147,6 +2154,9 @@ export class ActorPF extends foundry.documents.Actor {
       ui.notifications.warn("PF1.Error.NoActorPermissionAlt", { format: { name: this.name } });
       return false;
     }
+
+    /** @type {pf1.applications.settings.HealthConfigModel} */
+    const healthConfig = game.settings.get("pf1", "healthConfig");
 
     const useWoundsAndVigor = healthConfig.getActorConfig(this).rules?.useWoundsAndVigor ?? false,
       hp = useWoundsAndVigor ? this.system.attributes.vigor : this.system.attributes.hp;
@@ -2175,7 +2185,8 @@ export class ActorPF extends foundry.documents.Actor {
       if (asNonlethal && value > 0) {
         if (currentHealth > 0) {
           value = Math.min(currentHealth, value);
-        } else {
+        }
+        else {
           woundAdjust -= Math.max(critMult, 1);
           value = 0; // No other bleedover to wounds
         }
@@ -2284,7 +2295,7 @@ export class ActorPF extends foundry.documents.Actor {
         {
           since: "PF1 vNEXT",
           until: "PF1 vNEXT+1",
-        }
+        },
       );
       options.dialog ??= options.forceDialog;
     }
@@ -2395,7 +2406,8 @@ export class ActorPF extends foundry.documents.Actor {
 
     if (commit) {
       if (itemUpdates.length) return this.updateEmbeddedDocuments("Item", itemUpdates);
-    } else return itemUpdates;
+    }
+    else return itemUpdates;
     return [];
   }
 
@@ -2560,8 +2572,8 @@ export class ActorPF extends foundry.documents.Actor {
         // Fill in charge details
         qi.isCharged = qi.haveAnyCharges;
         if (qi.isCharged) {
-          let chargeCost =
-            item.defaultAction?.getChargeCostSync({ maximize: true })?.total ?? item.getDefaultChargeCost();
+          let chargeCost
+            = item.defaultAction?.getChargeCostSync({ maximize: true })?.total ?? item.getDefaultChargeCost();
           // if (chargeCost == 0) qi.isCharged = false;
 
           qi.recharging = chargeCost < 0;
@@ -2572,7 +2584,8 @@ export class ActorPF extends foundry.documents.Actor {
 
           if (!Number.isFinite(qi.max)) {
             delete qi.max; // Infinite
-          } else if (chargeCost !== 0) {
+          }
+          else if (chargeCost !== 0) {
             // Maximum charging
             if (qi.recharging) {
               qi.uses = Math.ceil((qi.max - qi.uses) / chargeCost);
@@ -2584,7 +2597,8 @@ export class ActorPF extends foundry.documents.Actor {
               qi.max = Math.floor(qi.max / chargeCost);
             }
           }
-        } else {
+        }
+        else {
           const action = item.defaultAction;
           // Add fake charges for ammo using items
           if (action?.ammo.type) {
@@ -2910,8 +2924,8 @@ export class ActorPF extends foundry.documents.Actor {
           ...note
             .split(/[\n\r]+/)
             .map((subnote) =>
-              CONFIG.ux.TextEditor.enrichHTML(subnote, { rollData, rolls: true, relativeTo: this, evaluate: !roll })
-            )
+              CONFIG.ux.TextEditor.enrichHTML(subnote, { rollData, rolls: true, relativeTo: this, evaluate: !roll }),
+            ),
         );
       }
 
@@ -3010,7 +3024,8 @@ export class ActorPF extends foundry.documents.Actor {
     // TODO: Convert to changes
     if (penalty === 0) {
       this.changes.delete("woundThreshold");
-    } else {
+    }
+    else {
       const changeFlatKeys = pf1.config.woundThresholdChangeTargets;
       for (const fk of changeFlatKeys) {
         if (fk === "cl") continue; // HACK: Handle CL change in spellbook update
@@ -3166,9 +3181,9 @@ export class ActorPF extends foundry.documents.Actor {
     const validChanges = this.changes.filter((c) => {
       const targets = c.getTargets(this);
       return (
-        targets.includes(`system.skills.${skillDataPathPart}.mod`) ||
+        targets.includes(`system.skills.${skillDataPathPart}.mod`)
         // Gather Skill Actions Changes
-        targets.includes(`system.skills.${skillId}.actions.${actionId}`)
+        || targets.includes(`system.skills.${skillId}.actions.${actionId}`)
       );
     });
     const changes = getHighestChanges(validChanges);
@@ -3180,7 +3195,8 @@ export class ActorPF extends foundry.documents.Actor {
       const label = pf1.utils.formula.safeFlair(c.flavor);
       if (typeof c.value === "string" && RollPF.parse(c.value).length > 1) {
         parts.push(`(${c.value})[${label}]`);
-      } else {
+      }
+      else {
         parts.push(`${c.value}[${label}]`);
       }
     }
@@ -3280,7 +3296,8 @@ export class ActorPF extends foundry.documents.Actor {
     let actionType;
     if (maneuver) {
       actionType = ranged ? "rcman" : "mcman";
-    } else {
+    }
+    else {
       actionType = ranged ? "rwak" : "mwak";
     }
 
@@ -3360,7 +3377,7 @@ export class ActorPF extends foundry.documents.Actor {
           actions: actions.map((a) => a.toObject()),
         },
       },
-      { parent: this }
+      { parent: this },
     );
 
     return atk.use(options);
@@ -3466,8 +3483,8 @@ export class ActorPF extends foundry.documents.Actor {
     rollData.damage = options?.damage ?? 0;
 
     if (
-      Hooks.call("actorRoll", "pf1PreActorRollConcentration", undefined, this, "concentration", bookId, options) ===
-      false
+      Hooks.call("actorRoll", "pf1PreActorRollConcentration", undefined, this, "concentration", bookId, options)
+      === false
     )
       return;
 
@@ -3589,7 +3606,8 @@ export class ActorPF extends foundry.documents.Actor {
       if (game.user.isGM && updateCombat) {
         const cls = getDocumentClass("Combat");
         combat = await cls.create({ scene: canvas.scene?.id, active: true });
-      } else {
+      }
+      else {
         ui.notifications.warn("COMBAT.NoneActive", { localize: true });
         return null;
       }
@@ -3729,7 +3747,8 @@ export class ActorPF extends foundry.documents.Actor {
       const label = pf1.utils.formula.safeFlair(c.flavor);
       if (typeof c.value === "string" && RollPF.parse(c.value).length > 1) {
         parts.push(`(${c.value})[${label}]`);
-      } else {
+      }
+      else {
         parts.push(`${c.value}[${label}]`);
       }
     }
@@ -3877,10 +3896,10 @@ export class ActorPF extends foundry.documents.Actor {
         const cf = c.getTargets(this);
 
         return (
-          cf.includes(`system.abilities.${abilityId}.checkMod`) ||
-          cf.includes(`system.abilities.${abilityId}.${actionId}`)
+          cf.includes(`system.abilities.${abilityId}.checkMod`)
+          || cf.includes(`system.abilities.${abilityId}.${actionId}`)
         );
-      })
+      }),
     );
 
     // Add changes
@@ -3890,7 +3909,8 @@ export class ActorPF extends foundry.documents.Actor {
       const label = pf1.utils.formula.safeFlair(c.flavor);
       if (typeof c.value === "string" && RollPF.parse(c.value).length > 1) {
         parts.push(`(${c.value})[${label}]`);
-      } else {
+      }
+      else {
         parts.push(`${c.value}[${label}]`);
       }
     }
@@ -3955,7 +3975,8 @@ export class ActorPF extends foundry.documents.Actor {
           attackACPPenalty += itemACP;
           attackACPPenaltySources.push({ value: itemACP, item });
         }
-      } catch {
+      }
+      catch {
         /* item does not support proficiency */
       }
 
@@ -4137,7 +4158,7 @@ export class ActorPF extends foundry.documents.Actor {
       {
         since: "PF1 vNEXT",
         until: "PF1 vNEXT+1",
-      }
+      },
     );
 
     const res = this.system.traits?.[resistanceType];
@@ -4146,7 +4167,7 @@ export class ActorPF extends foundry.documents.Actor {
     const result = {};
     let counter = 0;
     for (const entry of parsed) {
-      result[`${++counter}`] = entry;
+      result[String(++counter)] = entry;
     }
 
     return result;
@@ -4170,7 +4191,7 @@ export class ActorPF extends foundry.documents.Actor {
       {
         since: "PF1 vNEXT",
         until: "PF1 vNEXT+1",
-      }
+      },
     );
 
     const [result] = pf1.utils.internal.parseResistances([entry], resistanceType);
@@ -4188,7 +4209,7 @@ export class ActorPF extends foundry.documents.Actor {
       {
         since: "PF1 vNEXT",
         until: "PF1 vNEXT+1",
-      }
+      },
     );
     return this.system.getPerceptionModifier();
   }
@@ -4205,7 +4226,7 @@ export class ActorPF extends foundry.documents.Actor {
       {
         since: "PF1 vNEXT",
         until: "PF1 vNEXT+1",
-      }
+      },
     );
     return this.system.rollPerception(options);
   }
@@ -4221,7 +4242,7 @@ export class ActorPF extends foundry.documents.Actor {
       {
         since: "PF1 vNEXT",
         until: "PF1 vNEXT+1",
-      }
+      },
     );
     return this.system.auraStrength || 0;
   }
@@ -4248,7 +4269,7 @@ export class ActorPF extends foundry.documents.Actor {
       {
         since: "PF1 vNEXT",
         until: "PF1 vNEXT+1",
-      }
+      },
     );
     return this.system.getLevelExp(level, options);
   }
@@ -4277,7 +4298,7 @@ export class ActorPF extends foundry.documents.Actor {
   get _spellbookTargets() {
     const spellTargets = [];
     // Add caster level and concentration to targets
-    for (const [bookId, bookData] of Object.entries(this._source.system.spells ?? {})) {
+    for (const bookId of Object.keys(this._source.system.spells ?? {})) {
       spellTargets.push(`cl.book.${bookId}`, `concentration.book.${bookId}`, `asf.${bookId}`);
     }
     return spellTargets;
@@ -4305,7 +4326,7 @@ export class ActorPF extends foundry.documents.Actor {
       {
         since: "PF1 vNEXT",
         until: "PF1 vNEXT+1",
-      }
+      },
     );
 
     return pf1.models.actor.components.SpellbookModel.getAbilitySlotMod(mod, level);
@@ -4392,7 +4413,7 @@ export class ActorPF extends foundry.documents.Actor {
     casting.cantrips ??= true;
     casting.domain ??= 1;
     casting.offset ??= 0;
-    if (casting.offset !== 0) casting.offset = `${casting.offset}`;
+    if (casting.offset !== 0) casting.offset = String(casting.offset);
 
     // Determine new book ID
     let newId = casting.class;
@@ -4415,7 +4436,7 @@ export class ActorPF extends foundry.documents.Actor {
         asf: casting.spells === "arcane",
         hasCantrips: casting.cantrips,
         domainSlotValue: casting.domain,
-        "cl.formula": casting.offset ? `${casting.offset}` : "",
+        "cl.formula": casting.offset ? String(casting.offset) : "",
       },
     };
 
@@ -4450,9 +4471,10 @@ export class ActorPF extends foundry.documents.Actor {
           {
             since: "PF1 vNEXT",
             until: "PF1 vNEXT+1",
-          }
+          },
         );
-      } else {
+      }
+      else {
         throw new Error(`Invalid skill ID "${skillId}"`);
       }
     }
@@ -4483,7 +4505,8 @@ export class ActorPF extends foundry.documents.Actor {
     if (isSubSkill) {
       skill.fullName = `${parentSkill.name} (${skill.name})`;
       skill.parentSkill = parentSkill;
-    } else {
+    }
+    else {
       skill.fullName = skill.name;
     }
 
@@ -4503,9 +4526,9 @@ export class ActorPF extends foundry.documents.Actor {
    * @returns {Promise<ReturnType<typeof this.update> | object | void>} Result of update or the update data.
    */
   async resetSpellbookUsage({ commit = true, rollData } = {}) {
-    const updateData = {};
-
     if (!this.system.spells) return;
+
+    const updateData = {};
 
     rollData ??= this.getRollData();
 
@@ -4521,7 +4544,7 @@ export class ActorPF extends foundry.documents.Actor {
             rollData,
             undefined,
             undefined,
-            { allowInteractive: false }
+            { allowInteractive: false },
           );
           if (restoreRoll.err) console.error(restoreRoll.err, spellbook.spellPoints.restoreFormula);
           else restorePoints = Math.min(spellbook.spellPoints.value + restoreRoll.total, spellbook.spellPoints.max);

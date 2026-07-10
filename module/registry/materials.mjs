@@ -110,20 +110,22 @@ export class Material extends RegistryEntry {
     const isAction = source instanceof pf1.models.components.Action;
     const item = isAction ? source.item : source;
     const baseMaterial = altBaseMaterial || item.baseMaterial;
-    const normalMaterial = altNormalMaterial || source.normalMaterial;
 
     // Material requires base material but base material does not match
     if (this.baseMaterial.size > 0 && baseMaterial && !this.baseMaterial.has(baseMaterial)) {
       return false;
     }
 
+    const normalMaterial = altNormalMaterial || source.normalMaterial;
+
     let result = false;
 
     // If source is an action, check that first
     if (isAction) {
-      result =
-        this.allowed.lightBlade || this.allowed.oneHandBlade || this.allowed.twoHandBlade || this.allowed.rangedWeapon;
-    } else {
+      result
+        = this.allowed.lightBlade || this.allowed.oneHandBlade || this.allowed.twoHandBlade || this.allowed.rangedWeapon;
+    }
+    else {
       // Check whether the material is allowed for the given item
       switch (item.type) {
         case "spell":
@@ -147,11 +149,11 @@ export class Material extends RegistryEntry {
               result = this.allowed.rangedWeapon;
               break;
             case "all": // We're prepping an Attack and don't care (don't have the info anyways)
-              result =
-                this.allowed.lightBlade ||
-                this.allowed.oneHandBlade ||
-                this.allowed.twoHandBlade ||
-                this.allowed.rangedWeapon; // Essentially, filter out any that are armor-only.
+              result
+                = this.allowed.lightBlade
+                  || this.allowed.oneHandBlade
+                  || this.allowed.twoHandBlade
+                  || this.allowed.rangedWeapon; // Essentially, filter out any that are armor-only.
               break;
             default:
               // Shouldn't find this
@@ -162,7 +164,8 @@ export class Material extends RegistryEntry {
         case "equipment":
           if (item.system.subType === "shield" && item.system.equipmentSubtype === "other") {
             result = this.allowed.buckler;
-          } else {
+          }
+          else {
             result = this.allowed[item.system.equipmentSubtype];
           }
           break;
@@ -252,7 +255,8 @@ export class Material extends RegistryEntry {
         if (system.subType === "shield") {
           if (system.equipmentSubtype === "other") return "buckler";
           return "shield";
-        } else if (system.subType === "armor") {
+        }
+        else if (system.subType === "armor") {
           return system.equipmentSubtype;
         }
       }

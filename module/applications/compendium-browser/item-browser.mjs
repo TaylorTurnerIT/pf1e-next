@@ -48,7 +48,8 @@ export class ItemBrowser extends CompendiumBrowser {
       if (equipmentSubtypes.length === 0) {
         // Clear equipmentSubtype if subType has no equipmentSubtypes
         result.system.equipmentSubtype = "";
-      } else if (!equipmentSubtypes.includes(equipmentSubtype)) {
+      }
+      else if (!equipmentSubtypes.includes(equipmentSubtype)) {
         // Default to first equipmentSubtype if current equipmentSubtype is invalid
         result.system.equipmentSubtype = equipmentSubtypes.at(0);
       }

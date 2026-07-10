@@ -11,8 +11,8 @@ export class AbilityTemplate extends MeasuredTemplatePF {
   #isCone = this.document.t === CONST.MEASURED_TEMPLATE_TYPES.CONE;
   // #isRect = this.document.t === "rect";
 
-  SNAP_MODE =
-    CONST.GRID_SNAPPING_MODES.CENTER | CONST.GRID_SNAPPING_MODES.EDGE_MIDPOINT | CONST.GRID_SNAPPING_MODES.CORNER;
+  SNAP_MODE
+    = CONST.GRID_SNAPPING_MODES.CENTER | CONST.GRID_SNAPPING_MODES.EDGE_MIDPOINT | CONST.GRID_SNAPPING_MODES.CORNER;
 
   /**
    * Supported template types
@@ -57,9 +57,9 @@ export class AbilityTemplate extends MeasuredTemplatePF {
     switch (type) {
       case CONST.MEASURED_TEMPLATE_TYPES.CONE:
         templateData.angle = pf1.settings.measure
-          ? game.canvas.grid.isHexagonal
-            ? 60
-            : CONFIG.MeasuredTemplate.defaults.angle
+          ? (game.canvas.grid.isHexagonal
+              ? 60
+              : CONFIG.MeasuredTemplate.defaults.angle)
           : CONFIG.MeasuredTemplate.defaults.originalAngle;
         break;
       case CONST.MEASURED_TEMPLATE_TYPES.RECTANGLE:
@@ -165,9 +165,9 @@ export class AbilityTemplate extends MeasuredTemplatePF {
 
     const targets = this.getTokensWithin().filter(
       (t) =>
-        t.visible &&
-        t.document.disposition !== CONST.TOKEN_DISPOSITIONS.SECRET &&
-        (targeting?.disposition === undefined || t.document.disposition === targeting.disposition)
+        t.visible
+        && t.document.disposition !== CONST.TOKEN_DISPOSITIONS.SECRET
+        && (targeting?.disposition === undefined || t.document.disposition === targeting.disposition),
     );
 
     // Simulate targets (local only)
@@ -230,12 +230,14 @@ export class AbilityTemplate extends MeasuredTemplatePF {
     if (event.ctrlKey) {
       delta = canvas.dimensions.distance * -wheelDir;
       distance = Math.max(0, distance + delta); // Should limit to single grid cell instead
-    } else {
+    }
+    else {
       let snap;
       const isHex = this.#isHexagonal;
       if (pf1.settings.measure && this.#isCone) {
-        snap = event.shiftKey ? (isHex ? 60 : 90) : isHex ? 30 : 45;
-      } else {
+        snap = event.shiftKey ? (isHex ? 60 : 90) : (isHex ? 30 : 45);
+      }
+      else {
         snap = event.shiftKey ? 15 : 5;
       }
 

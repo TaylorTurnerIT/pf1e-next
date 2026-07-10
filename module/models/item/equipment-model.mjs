@@ -47,7 +47,7 @@ export class EquipmentModel extends PhysicalItemModel {
           enh: new fields.NumberField({ integer: true, min: 0, nullable: true, ...optional }),
           ...pf1.models.item.factory.material(),
         },
-        { ...optional }
+        { ...optional },
       ),
       spellFailure: new fields.NumberField({ integer: true, min: 0, max: 100, ...optional }),
       ...pf1.models.item.factory.ammo(),
@@ -57,7 +57,7 @@ export class EquipmentModel extends PhysicalItemModel {
           basic: pf1.models.item.modifications.BasicModification,
           magic: pf1.models.item.modifications.MagicQuality,
           armor: pf1.models.item.modifications.ArmorModification,
-        })
+        }),
       ),
     };
 
@@ -206,9 +206,11 @@ export class EquipmentModel extends PhysicalItemModel {
     if (source.uses) {
       if (source.uses.per) {
         // Nothing
-      } else if (source.uses.source) {
+      }
+      else if (source.uses.source) {
         // Nothing
-      } else {
+      }
+      else {
         source.uses = {};
       }
     }
@@ -528,7 +530,8 @@ export class EquipmentModel extends PhysicalItemModel {
     labels.subType = subtypeLabels._label;
     if (showIdentified || isOrdinary) {
       labels.childType = subtypeLabels[eSubtype];
-    } else {
+    }
+    else {
       // Obfuscate wondrous as other
       if (this.subType === "wondrous") labels.subType = pf1.config.equipmentTypes.other._label;
     }
@@ -559,9 +562,11 @@ export class EquipmentModel extends PhysicalItemModel {
     if (this.hasSlots || this.isArmor) {
       if (this.subType === "armor") {
         labels.slot = pf1.config.equipmentSlots.armor.armor;
-      } else if (this.subType === "shield") {
+      }
+      else if (this.subType === "shield") {
         labels.slot = pf1.config.equipmentSlots.shield.shield;
-      } else {
+      }
+      else {
         labels.slot = pf1.config.equipmentSlots.wondrous[this.slot];
       }
     }

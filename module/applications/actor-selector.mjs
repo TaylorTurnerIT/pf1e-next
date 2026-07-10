@@ -51,7 +51,7 @@ export class ActorSelector extends AbstractDocumentSelector {
 
     actorList = actorList.map((actor) => {
       const owners = game.users.players.filter((user) =>
-        actor.testUserPermission(user, CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER)
+        actor.testUserPermission(user, CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER),
       );
 
       return {
@@ -66,8 +66,8 @@ export class ActorSelector extends AbstractDocumentSelector {
             label: "PF1.Application.ActorSelector.Owner",
             value: pf1.utils.i18n.join(
               owners.map((user) =>
-                user.id === game.user.id ? game.i18n.localize("PF1.Application.ActorSelector.You") : user.name
-              )
+                user.id === game.user.id ? game.i18n.localize("PF1.Application.ActorSelector.You") : user.name,
+              ),
             ),
           },
         ],

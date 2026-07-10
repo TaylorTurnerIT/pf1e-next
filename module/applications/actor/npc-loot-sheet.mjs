@@ -145,7 +145,8 @@ export class LootSheetPF extends ActorSheetPF {
     const notes = context.system.details?.notes?.value;
     if (notes) {
       context.notesHTML = await CONFIG.ux.TextEditor.enrichHTML(notes, enrichOptions);
-    } else {
+    }
+    else {
       const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoNotes") + "</p>";
       context.notesHTML = noDesc;
     }

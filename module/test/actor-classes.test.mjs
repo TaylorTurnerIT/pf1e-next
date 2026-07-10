@@ -39,7 +39,7 @@ export const registerActorItemClassTests = () => {
           after(async () => {
             await actor.deleteEmbeddedDocuments(
               "Item",
-              Object.values(cls).map((cls) => cls.id)
+              Object.values(cls).map((cls) => cls.id),
             );
           });
 
@@ -92,8 +92,8 @@ export const registerActorItemClassTests = () => {
                       },
                     },
                   },
-                  { inplace: false }
-                )
+                  { inplace: false },
+                ),
               );
               actor.reset(); // Ensure setting change takes hold
             });
@@ -123,7 +123,7 @@ export const registerActorItemClassTests = () => {
           after(async () => {
             await actor.deleteEmbeddedDocuments(
               "Item",
-              Object.values(cls).map((cls) => cls.id)
+              Object.values(cls).map((cls) => cls.id),
             );
           });
 
@@ -168,8 +168,8 @@ export const registerActorItemClassTests = () => {
                       },
                     },
                   },
-                  { inplace: false }
-                )
+                  { inplace: false },
+                ),
               );
               actor.reset();
             });
@@ -202,8 +202,8 @@ export const registerActorItemClassTests = () => {
                   },
                   {
                     inplace: false,
-                  }
-                )
+                  },
+                ),
               );
               actor.reset();
             });
@@ -307,6 +307,6 @@ export const registerActorItemClassTests = () => {
         });
       });
     },
-    { displayName: "PF1: Actor – Class Items" }
+    { displayName: "PF1: Actor – Class Items" },
   );
 };

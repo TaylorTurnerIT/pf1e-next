@@ -272,6 +272,7 @@ export default [
       "unicorn/prefer-string-raw": "warn",
       "unicorn/no-top-level-side-effects": "warn",
       "unicorn/no-negated-array-predicate": "warn",
+      "unicorn/no-abusive-eslint-disable": "off",
       // Broken rules
       "unicorn/prefer-minimal-ternary": "off", // Triggers on things with nothing to change
       "unicorn/prefer-export-from": "off", // somewhat broken rule

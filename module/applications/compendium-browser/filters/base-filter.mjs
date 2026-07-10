@@ -153,16 +153,16 @@ export class BaseFilter {
    */
   registerIndexFields() {
     if (!this.compendiumBrowser) return;
-    const documentName = this.compendiumBrowser.constructor.documentName;
 
     // Fields with double underscore are added in the mapping process and not part of Foundry's index
     if (this.constructor.indexField.startsWith("__")) return;
 
+    const documentName = this.compendiumBrowser.constructor.documentName;
     const compendiumIndexFields = CONFIG[documentName]?.compendiumIndexFields;
     if (
-      compendiumIndexFields &&
-      this.constructor.indexField &&
-      !compendiumIndexFields.includes(this.constructor.indexField)
+      compendiumIndexFields
+      && this.constructor.indexField
+      && !compendiumIndexFields.includes(this.constructor.indexField)
     ) {
       compendiumIndexFields.push(this.constructor.indexField);
     }

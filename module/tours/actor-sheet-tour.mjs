@@ -26,7 +26,8 @@ export class PF1ActorSheetTour extends PF1Tour {
     const sheet = actor.sheet;
     if (sheet instanceof foundry.applications.api.ApplicationV2) {
       await sheet.render({ ...options, force: true, focus: true });
-    } else {
+    }
+    else {
       await sheet._render(true, { focus: true, ...options });
     }
 

@@ -29,7 +29,8 @@ export class FormulaField extends foundry.data.fields.StringField {
       try {
         const r = Roll.create(formula);
         r.evaluateSync({ strict: false });
-      } catch (err) {
+      }
+      catch (err) {
         console.warn(err.message, { path: config.name, formula });
         input.classList.add("error");
       }

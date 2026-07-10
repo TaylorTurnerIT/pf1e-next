@@ -85,7 +85,7 @@ function initData() {
   if (!lang_files.includes(SOURCE_FILE)) throw new Error(`${SOURCE_FILE} not found!`);
 
   for (const file of lang_files) {
-    const langId = file.split(".")[0];
+    const langId = file.split(".", 1)[0];
     const filepath = path.posix.join(SOURCE_DIR, file);
     console.log(`~ Reading ${langId}`);
 
@@ -295,7 +295,8 @@ function writeJSONs() {
       for (const [source, target] of MOVES) {
         try {
           moveEntry(json, source, target, false);
-        } catch (err) {
+        }
+        catch (err) {
           throw new Error(`Failed to move "${source}" to "${target}"`, { cause: err });
         }
       }
@@ -355,10 +356,7 @@ async function refactorFile(file, moves) {
  * Apply translation changes to JS/HBS files
  */
 async function refactorCodebase() {
-  const moves = new Map();
-  for (const [source, target] of MOVES) {
-    moves.set(source, target);
-  }
+  const moves = new Map(MOVES);
 
   const jsFiles = fs.promises.glob(JS_PATTERN);
   for await (const file of jsFiles) {
@@ -423,7 +421,8 @@ async function addEntries() {
         source = await querySource();
         target = await queryTarget(source);
       }
-    } catch (err) {
+    }
+    catch (err) {
       if (err.name !== "ExitPromptError") throw err;
       action = "undo"; // Revert action to undo, for smooth behaviour
       console.log("Add cancelled.\n");
@@ -483,7 +482,8 @@ try {
   if (action === "add") await addEntries();
 
   console.log("Done!");
-} catch (err) {
+}
+catch (err) {
   if (err.name !== "ExitPromptError") throw err;
   console.log("Aborted!");
 }

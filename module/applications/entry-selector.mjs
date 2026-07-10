@@ -40,7 +40,7 @@ export class EntrySelector extends AbstractListSelector {
       {
         since: "PF1 vNEXT",
         until: "PF1 vNEXT+1",
-      }
+      },
     );
 
     if (options.title) this.subtitle = game.i18n.localize(options.title);
@@ -126,7 +126,7 @@ export class EntrySelector extends AbstractListSelector {
       };
 
       indexEntries.push(
-        ...packDocuments.filter((document) => document.type === this.document.type && documentSubTypeMatch(document))
+        ...packDocuments.filter((document) => document.type === this.document.type && documentSubTypeMatch(document)),
       );
     }
 
@@ -171,10 +171,12 @@ export class EntrySelector extends AbstractListSelector {
           actor: actor.name,
           title,
         });
-      } else {
+      }
+      else {
         return game.i18n.format("PF1.Application.EntrySelector.TitleIsolated", { item: item.name, title });
       }
-    } else {
+    }
+    else {
       return title;
     }
   }
@@ -215,7 +217,8 @@ export class EntrySelector extends AbstractListSelector {
       let entries;
       if (this.isFlat) {
         entries = this.entries.map((entry) => makeEntry(entry, this.dtypes[entry]));
-      } else {
+      }
+      else {
         entries = this.entries.map((entry) => entry.map((o2, a) => makeEntry(o2, this.dtypes[a])));
       }
 
@@ -240,7 +243,8 @@ export class EntrySelector extends AbstractListSelector {
       const dataType = this.dtypes[a];
       if (dataType === "Number") return 0;
       return "";
-    } else {
+    }
+    else {
       const obj = [];
       for (let a = 0; a < this.fields.length; a++) {
         const dataType = this.dtypes[a];
@@ -275,7 +279,8 @@ export class EntrySelector extends AbstractListSelector {
       if (Number.isNaN(v)) v = 0;
       if (this.isFlat) this.entries[index] = pf1.utils.limitPrecision(v, 2, "floor");
       else this.entries[index][index2] = pf1.utils.limitPrecision(v, 2, "floor");
-    } else {
+    }
+    else {
       if (this.isFlat) this.entries[index] = value;
       else this.entries[index][index2] = value;
     }
@@ -308,7 +313,8 @@ export class EntrySelector extends AbstractListSelector {
           updateData[`${this.attribute}.${key}`] = _del;
         }
       }
-    } else {
+    }
+    else {
       updateData[this.attribute] = this.entries;
     }
 

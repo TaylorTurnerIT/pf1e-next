@@ -198,8 +198,8 @@ export class DetectionModeTremorPF extends foundry.canvas.perception.DetectionMo
 
     // Tremorsense only works while touching the ground
     if (
-      source.document.hasStatusEffect(CONFIG.specialStatusEffects.FLY) ||
-      source.document.hasStatusEffect(CONFIG.specialStatusEffects.HOVER)
+      source.document.hasStatusEffect(CONFIG.specialStatusEffects.FLY)
+      || source.document.hasStatusEffect(CONFIG.specialStatusEffects.HOVER)
     ) {
       return false;
     }
@@ -261,8 +261,8 @@ export class DetectionModeThoughtSensePF extends foundry.canvas.perception.Detec
       }
 
       if (
-        actor.statuses.has(CONFIG.specialStatusEffects.DEAD) ||
-        actor.statuses.has(CONFIG.specialStatusEffects.UNCONSCIOUS)
+        actor.statuses.has(CONFIG.specialStatusEffects.DEAD)
+        || actor.statuses.has(CONFIG.specialStatusEffects.UNCONSCIOUS)
       ) {
         return false;
       }

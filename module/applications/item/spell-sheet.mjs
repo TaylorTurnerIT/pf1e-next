@@ -99,7 +99,7 @@ export class SpellSheetPF extends ActionItemSheetPF {
     context.spellbookChoices = Object.fromEntries(
       Object.entries(context.spellbooks)
         .map(([key, { label }]) => [key, label])
-        .sort(([_0, n0], [_1, n1]) => collator.compare(n0, n1))
+        .sort(([_0, n0], [_1, n1]) => collator.compare(n0, n1)),
     );
 
     // Reverse mapping of pf1.config.divineFocus for readability
@@ -118,7 +118,8 @@ export class SpellSheetPF extends ActionItemSheetPF {
       if (isDivine) {
         if (df === dfVariants.FDF) c.focus = false;
         if (df === dfVariants.MDF) c.material = false;
-      } else {
+      }
+      else {
         c.divineFocus = false;
       }
     }

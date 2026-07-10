@@ -20,7 +20,7 @@ export function addLowLightVisionToLightConfig(app, html) {
     {
       name: "flags.pf1.disableLowLight",
       value: light.getFlag("pf1", "disableLowLight") ?? false,
-    }
+    },
   );
 
   // Create containing fieldset
@@ -71,7 +71,6 @@ export const LLVMixin = (Base) =>
      */
     getRadius(dim, bright) {
       const result = { dim, bright };
-      let multiplier = { dim: 1, bright: 1 };
 
       // System vision is disabled
       if (!pf1.settings.vision) return result;
@@ -85,12 +84,14 @@ export const LLVMixin = (Base) =>
       const relevantTokens = canvas.tokens.placeables.filter((token) => {
         const tokenDoc = token.document;
         return (
-          token.actor?.testUserPermission(game.user, "OBSERVER") &&
-          (requiresSelection ? token.controlled : true) &&
-          hasSystemVision(tokenDoc)
+          token.actor?.testUserPermission(game.user, "OBSERVER")
+          && (requiresSelection ? token.controlled : true)
+          && hasSystemVision(tokenDoc)
         );
       });
       const lowLightTokens = relevantTokens.filter((o) => o.actorVision.lowLight === true);
+
+      let multiplier = { dim: 1, bright: 1 };
 
       if (requiresSelection) {
         if (lowLightTokens.length > 0 && lowLightTokens.length === relevantTokens.length) {
@@ -101,7 +102,8 @@ export const LLVMixin = (Base) =>
             multiplier.bright = Math.min(multiplier.bright, tokenVision.lowLightMultiplierBright);
           }
         }
-      } else {
+      }
+      else {
         for (const t of lowLightTokens) {
           const tokenVision = t.actorVision;
           multiplier.dim = Math.max(multiplier.dim, tokenVision.lowLightMultiplier);
@@ -142,5 +144,5 @@ export function reinitLightSources() {
 export const debouncedLightSourceReInit = foundry.utils.debounce(reinitLightSources, 100);
 
 Hooks.on("renderAmbientLightConfig", (app, html) =>
-  pf1.canvas.lowLightVision.addLowLightVisionToLightConfig(app, html)
+  pf1.canvas.lowLightVision.addLowLightVisionToLightConfig(app, html),
 );

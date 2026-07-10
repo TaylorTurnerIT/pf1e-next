@@ -144,7 +144,8 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(NoAutoc
       // #selected could be either a string, an array or not defined
       if (this.multiple && this.selected.length === 0) {
         this.#selected = [firstDoc.id];
-      } else {
+      }
+      else {
         this.#selected ||= firstDoc.id;
       }
     }
@@ -155,7 +156,8 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(NoAutoc
       for (const doc of section.documents) {
         if (this.#multiple) {
           doc.selected = selected.includes(doc.id);
-        } else {
+        }
+        else {
           doc.selected = selected === doc.id;
         }
       }
@@ -178,13 +180,13 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(NoAutoc
         },
       },
       buttons: [{ type: "submit", label: "PF1.Select" }],
-      ...(this.#multiple &&
-        this.#maximum && {
-          selectionInfo: game.i18n.format("PF1.Application.DocumentSelector.SelectedCount", {
-            count: this.selectedCount,
-            max: this.#maximum,
-          }),
+      ...(this.#multiple
+        && this.#maximum && {
+        selectionInfo: game.i18n.format("PF1.Application.DocumentSelector.SelectedCount", {
+          count: this.selectedCount,
+          max: this.#maximum,
         }),
+      }),
     };
   }
 
@@ -216,7 +218,8 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(NoAutoc
     if (this.#multiple) {
       this.#selected = [...selectedItems].map((el) => el.value);
       this.render();
-    } else {
+    }
+    else {
       this.#selected = selectedItems[0]?.value;
     }
   }
@@ -233,7 +236,8 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(NoAutoc
       for (const el of list.querySelectorAll(".document")) {
         if (empty) {
           el.hidden = false;
-        } else {
+        }
+        else {
           const doc = this.#map.get(el.dataset.documentId);
           if (!doc) continue;
 
@@ -279,7 +283,8 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(NoAutoc
       if (this.#multiple) {
         result = this.selected.map((id) => this.#map.get(id));
         if (result.length === 0) result = false;
-      } else {
+      }
+      else {
         result = this.#map.get(result) || false;
       }
 

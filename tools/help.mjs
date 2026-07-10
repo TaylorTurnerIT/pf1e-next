@@ -33,13 +33,10 @@ async function buildHelp() {
         .replace(".md", ""); // Omit extension
 
       return [helpPath, text];
-    })
+    }),
   );
 
-  const result = {};
-  for (const [p, t] of helpStrings) {
-    result[p] = t;
-  }
+  const result = Object.fromEntries(helpStrings);
 
   logger.info(`Writing ${OUT_PATH}`);
   await writeFile(OUT_PATH, JSON.stringify(result, undefined, 2));

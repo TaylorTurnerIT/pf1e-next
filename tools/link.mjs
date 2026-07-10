@@ -63,7 +63,8 @@ function getDataPath() {
       throw new Error("User data path invalid, no Data directory found");
     }
     return FOUNDRY_CONFIG.dataPath;
-  } else {
+  }
+  else {
     throw new Error("No user data path defined in foundryconfig.json");
   }
 }
@@ -96,9 +97,11 @@ async function linkPackage(clean) {
   if (clean) {
     console.log(`Removing link to built package at ${linkDirectory}.`);
     await fsp.remove(linkDirectory);
-  } else if (fs.existsSync(linkDirectory)) {
+  }
+  else if (fs.existsSync(linkDirectory)) {
     console.warn("Target directory or link already exists.");
-  } else {
+  }
+  else {
     console.log(`Linking built package to ${linkDirectory}.`);
     await mkdir(path.resolve(linkDirectory, ".."));
     await fsp.symlink(DIST_DIRECTORY, linkDirectory);

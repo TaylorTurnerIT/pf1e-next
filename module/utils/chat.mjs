@@ -140,14 +140,15 @@ export function hideGMSensitiveInfo(cm, html) {
       let roll;
       try {
         roll = Roll.fromJSON(unescape(elem.dataset.roll));
-      } catch (err) {
+      }
+      catch (err) {
         console.error(`Inline roll in chat message ${cm.id} had invalid data`, err);
         continue;
       }
 
-      const nroll = Roll.defaultImplementation.safeRollSync(`${roll.total}`);
+      const nroll = Roll.defaultImplementation.safeRollSync(String(roll.total));
       elem.dataset.roll = escape(JSON.stringify(nroll));
-      elem.dataset.tooltipText = `${roll.total}`;
+      elem.dataset.tooltipText = String(roll.total);
       elem.classList.add("obfuscated");
     }
 
@@ -160,7 +161,7 @@ export function hideGMSensitiveInfo(cm, html) {
       const rollEls = result.querySelectorAll(".roll-total");
       for (const elem of rollEls) {
         elem.replaceChildren(
-          ...[...elem.children].filter((el) => el.classList.contains("total") || el.tagName === "I")
+          ...[...elem.children].filter((el) => el.classList.contains("total") || el.tagName === "I"),
         );
         elem.classList.add("obfuscated");
         elem.classList.remove("has-details");
@@ -255,7 +256,8 @@ export function hideInvisibleTargets(cm, html, recursive = false) {
     if (game.settings.get("core", "noCanvas")) {
       // Canvas disabled, remove targets
       targetsElem.remove();
-    } else {
+    }
+    else {
       Hooks.once("canvasReady", () => hideInvisibleTargets(cm, html, true));
     }
     return;
@@ -361,9 +363,11 @@ export function parseActivationLabel(activation) {
   const activationType = activation.type || "nonaction";
   if (activation.type === "special") {
     return activationTypes.special;
-  } else if (activation.cost > 1 && activationTypesPlural[activationType]) {
+  }
+  else if (activation.cost > 1 && activationTypesPlural[activationType]) {
     return [activation.cost.toString(), activationTypesPlural[activationType]].filterJoin(" ");
-  } else {
+  }
+  else {
     return [
       ["minute", "hour", "action"].includes(activationType) && activation.cost ? activation.cost.toString() : "",
       activationTypes[activationType],

@@ -16,8 +16,8 @@ export function _migrateAnyTrait(trait) {
   }
   // Convert older plain string custom traits to array
   if (typeof trait.custom === "string") {
-    trait.custom =
-      trait.custom
+    trait.custom
+      = trait.custom
         ?.split(pf1.const.re.traitSeparator)
         .map((x) => x.trim())
         .filter(Boolean) ?? [];

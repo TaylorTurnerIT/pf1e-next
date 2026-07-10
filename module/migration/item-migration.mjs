@@ -89,7 +89,8 @@ export async function migrate(item, { commit = true, prune = false, marker = tru
 
   if (commit) {
     return res;
-  } else {
+  }
+  else {
     for (const op of updates) delete op.dryRun;
     return updates;
   }
@@ -108,10 +109,10 @@ export async function migrate(item, { commit = true, prune = false, marker = tru
  * @returns {ItemMigrateDataResult | pf1.documents.ItemPF | null} - The update data to apply, the document itself if it was mutated directly, or null if nothing was changed.
  */
 async function _migrateData(item, { marker = true, prune = false, mutate = false } = {}) {
-  const actor = item.actor;
-
   // Ignore module types
   if (!game.system.documentTypes.Item[item.type]) return null;
+
+  const actor = item.actor;
 
   const origType = item.type;
 
@@ -147,7 +148,7 @@ async function _migrateData(item, { marker = true, prune = false, mutate = false
   }
 
   if (item.type === "class") {
-    _migrateClassAssociationsToSupplements(itemData, systemUpdate, updateData);
+    _migrateClassAssociationsToSupplements(itemData, systemUpdate);
   }
 
   // Migrate actions
@@ -286,7 +287,8 @@ function _extractEmbeddedContainerContents(container, item, items, ids, collecti
   // Inherit folder if outside of actors, otherwise delete folder
   if (collection instanceof foundry.abstract.EmbeddedCollection) {
     delete item.folder;
-  } else {
+  }
+  else {
     item.folder = container.folder?.id ?? container.folder;
   }
 
@@ -392,7 +394,7 @@ async function _migrateLinks(itemData, systemUpdate, { actor }) {
       foundry.utils.setProperty(
         systemUpdate,
         `links.${linkType}`,
-        links.filter((i) => i._delete !== true)
+        links.filter((i) => i._delete !== true),
       );
     }
   }
@@ -461,7 +463,7 @@ function _migrateMaterials(itemData, systemUpdate) {
       foundry.utils.setProperty(
         systemUpdate,
         `${materialPath}.addon`,
-        addons.map((ma) => materialChanges[ma] ?? ma)
+        addons.map((ma) => materialChanges[ma] ?? ma),
       );
     }
 
@@ -562,7 +564,7 @@ function _migrateProficiencies(itemData, systemUpdate) {
     foundry.utils.setProperty(
       systemUpdate,
       "system.weaponProf",
-      wprof.map((p) => wprofmap[p] || p)
+      wprof.map((p) => wprofmap[p] || p),
     );
   }
 }

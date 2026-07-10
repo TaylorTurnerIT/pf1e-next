@@ -210,7 +210,8 @@ export class CampaignSetup extends api.HandlebarsApplicationMixin(api.Applicatio
     const experience = game.settings.get("pf1", "experienceConfig").toObject();
     if (formData.experience === "disabled") {
       experience.disable = true;
-    } else {
+    }
+    else {
       experience.disable = false;
       experience.track = formData.experience;
     }

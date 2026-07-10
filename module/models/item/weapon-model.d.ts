@@ -21,7 +21,7 @@ declare module "./weapon-model.mjs" {
     hands: number;
     baseTypes?: Set<string>;
     weaponGroups?: Set<WeaponGroup>;
-    properties?: Record<WeaponProperty, boolean>;
+    properties?: Set<WeaponProperty>;
 
     // Factory types
     material: Omit<MaterialData, "countAs">;

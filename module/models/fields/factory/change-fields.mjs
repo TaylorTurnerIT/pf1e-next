@@ -31,7 +31,7 @@ export function changes() {
         }),
         step: new fields.NumberField({ min: 1, max: 2, required: false }),
       },
-      { required: false, nullable: true }
+      { required: false, nullable: true },
     ),
 
     // ER/DR

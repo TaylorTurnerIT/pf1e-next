@@ -75,7 +75,7 @@ export class FeatureSheetPF extends ActionItemSheetPF {
     context.isTemplate = system.subType === "template";
 
     context.abilityTypes = Object.fromEntries(
-      Object.entries(pf1.config.abilityTypes).map(([key, { short, long }]) => [key, `${long} (${short})`])
+      Object.entries(pf1.config.abilityTypes).map(([key, { short, long }]) => [key, `${long} (${short})`]),
     );
 
     context.showInCombat = ["feat", "classFeat", "racial", "misc"].includes(system.subType);

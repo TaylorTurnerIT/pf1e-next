@@ -57,7 +57,7 @@ export class TristateCheckbox extends HTMLInputElement {
 
         this.updateVisualState();
       },
-      { signal: this.#controller.signal, passive: true }
+      { signal: this.#controller.signal, passive: true },
     );
 
     // HACK: FormDataExtended doesn't like custom elements
@@ -67,7 +67,7 @@ export class TristateCheckbox extends HTMLInputElement {
       (e) => {
         e.formData.set(this.name, this.getValue());
       },
-      { signal: this.#controller.signal, passive: true }
+      { signal: this.#controller.signal, passive: true },
     );
 
     // Initialize value

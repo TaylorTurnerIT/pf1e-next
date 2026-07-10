@@ -62,7 +62,8 @@ export class Registry extends foundry.utils.Collection {
       try {
         const content = new this.model({ ...element, _id: id, namespace: "pf1" });
         super.set(content.id, content);
-      } catch (error) {
+      }
+      catch (error) {
         console.error(error);
       }
     }
@@ -145,7 +146,8 @@ export class Registry extends foundry.utils.Collection {
       const entry = this.get(id);
       if (entry && entry.namespace === namespace) this.delete(id);
       else throw new Error(`Registry '${this.name}' has no key '${id}'`);
-    } else {
+    }
+    else {
       for (const entry of this) {
         if (entry.namespace === namespace) this.delete(entry.id);
       }

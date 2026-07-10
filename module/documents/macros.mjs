@@ -49,7 +49,7 @@ export const createItemMacro = async (uuid, slot) => {
         command,
         flags: { "pf1.itemMacro": true },
       },
-      { displaySheet: false }
+      { displaySheet: false },
     );
   }
   return game.user.assignHotbarMacro(macro, slot);
@@ -92,7 +92,7 @@ export async function createActionMacro(uuid, slot) {
         command,
         flags: { pf1: { actionMacro: { uuid: action.uuid } } },
       },
-      { displaySheet: false }
+      { displaySheet: false },
     );
   }
 
@@ -131,7 +131,7 @@ export const createSkillMacro = async (skillId, uuid, slot) => {
         command,
         flags: { "pf1.skillMacro": true },
       },
-      { displaySheet: false }
+      { displaySheet: false },
     );
   }
 
@@ -171,7 +171,7 @@ export const createSaveMacro = async (saveId, uuid, slot) => {
         command,
         flags: { "pf1.saveMacro": true },
       },
-      { displaySheet: false }
+      { displaySheet: false },
     );
   }
 
@@ -269,7 +269,7 @@ export const createMiscActorMacro = async (type, uuid, slot, data) => {
       command,
       flags: { pf1: { type, actor: uuid } },
     },
-    { displaySheet: false }
+    { displaySheet: false },
   );
 
   return game.user.assignHotbarMacro(macro, slot);

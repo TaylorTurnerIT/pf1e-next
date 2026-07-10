@@ -17,7 +17,7 @@ export class BaseMessageModel extends CompactingMixin(foundry.abstract.TypeDataM
           new fields.SchemaField({
             text: new fields.StringField({ required: false, blank: false }),
             source: new fields.StringField({ required: false, blank: false }),
-          })
+          }),
         ),
         {
           validateKey: (key) => {
@@ -25,7 +25,7 @@ export class BaseMessageModel extends CompactingMixin(foundry.abstract.TypeDataM
               throw new Error("Notes key can only have latin a-z letters.");
             }
           },
-        }
+        },
       ),
       config: new fields.ObjectField(), // Details about the message use scenario
     };
@@ -52,7 +52,8 @@ export class BaseMessageModel extends CompactingMixin(foundry.abstract.TypeDataM
             if (!p.source) delete p.source;
             return p.text?.length > 0;
           });
-        } else {
+        }
+        else {
           delete source.notes[key];
         }
       }

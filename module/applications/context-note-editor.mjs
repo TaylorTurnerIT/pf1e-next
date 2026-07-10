@@ -197,7 +197,7 @@ export class ContextNoteEditor extends HandlebarsApplicationMixin(DocumentSheetV
       category.items.sort((a, b) => collator.compare(a.label, b.label));
     }
 
-    const part1 = note.target?.split(".")[0];
+    const part1 = note.target?.split(".", 1)[0];
     const category = pf1.config.contextNoteTargets[part1]?.category ?? part1;
 
     // Show widget

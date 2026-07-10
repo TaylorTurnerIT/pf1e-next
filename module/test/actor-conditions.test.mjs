@@ -244,6 +244,6 @@ export const registerActorConditionsTests = () => {
         });
       });
     },
-    { displayName: "PF1: Actor – Conditions" }
+    { displayName: "PF1: Actor – Conditions" },
   );
 };

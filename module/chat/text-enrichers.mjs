@@ -392,7 +392,8 @@ export function generateTooltip(el, { prefix, ...allowed } = {}) {
   if (roll) {
     if (/d\d+/.test(roll)) tooltip.push(game.i18n.localize("PF1.Roll.Label") + `: ${roll}`);
     else tooltip.push(game.i18n.format("PF1.TakeX", { number: roll }));
-  } else if (formula) {
+  }
+  else if (formula) {
     const fel = document.createElement("code");
     fel.textContent = formula;
     tooltip.push(fel.outerHTML);
@@ -578,7 +579,8 @@ export function onUse(event, target) {
       }
 
       itemAction.use();
-    } else {
+    }
+    else {
       item.use();
     }
   }
@@ -594,7 +596,7 @@ export function onUseContextMenu(event, target) {
   if (!itemIdentifier) throw new Error("No item name or ID defined");
 
   const actors = getRelevantActors(target).filter((actor) =>
-    actor.testUserPermission(game.user, CONST.DOCUMENT_OWNERSHIP_LEVELS.OBSERVER)
+    actor.testUserPermission(game.user, CONST.DOCUMENT_OWNERSHIP_LEVELS.OBSERVER),
   );
 
   const collator = pf1.utils.i18n.searchCollator;
@@ -630,7 +632,8 @@ export function onUseContextMenu(event, target) {
   if (actors.size === 1) {
     const actor = actors.first();
     renderItemSheet(actor, itemIdentifier);
-  } else {
+  }
+  else {
     // On the other hand, for multiple actors we might need to let the user decide from a list
     pf1.utils.dialog
       .getActor({
@@ -754,8 +757,6 @@ export async function onHealth(event, target) {
   if (message) rollData = message.getRollData();
   else rollData = getSheet(target)?.document?.getRollData() ?? {};
 
-  const isHeal = command === "heal";
-
   // Generate card
   if (card) {
     // For speaker
@@ -779,6 +780,8 @@ export async function onHealth(event, target) {
     }
     return;
   }
+
+  const isHeal = command === "heal";
 
   // Apply directly
   const roll = await RollPF.safeRoll(formula, rollData);
@@ -892,7 +895,8 @@ export async function onCondition(event, target) {
 
     if (toggle) {
       actor.toggleCondition(condition, enableConfig, { pf1: { interactive: true } });
-    } else {
+    }
+    else {
       actor.setCondition(condition, enableConfig, { pf1: { interactive: true } });
     }
   }
@@ -921,7 +925,7 @@ export async function onApply(event, target) {
   // TODO: Support more types (race, class, and few others should never be here)
   if (item.type !== "buff") {
     return void ui.notifications.error(
-      game.i18n.format("PF1.EnrichedText.Errors.UnsupportedItemType", { type: item.type })
+      game.i18n.format("PF1.EnrichedText.Errors.UnsupportedItemType", { type: item.type }),
     );
   }
 
@@ -954,7 +958,7 @@ export async function onApply(event, target) {
 
     // Activate existing item with same source
     const old = actor.itemTypes[item.type].find(
-      (i) => i._stats?.compendiumSource === uuid || i._stats?.duplicateSource === uuid
+      (i) => i._stats?.compendiumSource === uuid || i._stats?.duplicateSource === uuid,
     );
     if (old) {
       const activationData = { system: { active: true } };
@@ -1018,7 +1022,7 @@ export async function onToggle(event, target) {
       console.debug(
         `PF1 | @Toggle | Setting ${name} state to`,
         state ?? !item.activeState,
-        `on ${actor.name} [${actor.uuid}]`
+        `on ${actor.name} [${actor.uuid}]`,
       );
       // Special handling for buffs to assign level
       if (type === "buff" && level) {
@@ -1031,10 +1035,12 @@ export async function onToggle(event, target) {
             level: roll.total,
           },
         });
-      } else {
+      }
+      else {
         item.setActive(state ?? !item.activeState);
       }
-    } else {
+    }
+    else {
       console.debug(`PF1 | @Toggle | ${name} not found on ${actor.name} [${actor.uuid}]`);
       if (actors.size === 1) ui.notifications.error("PF1.EnrichedText.Errors.ItemNotFound", { localize: true });
     }
@@ -1078,7 +1084,7 @@ export const enrichers = [
     },
     {
       click: onApply,
-    }
+    },
   ),
   // @Toggle
   new PF1TextEnricher(
@@ -1104,7 +1110,7 @@ export const enrichers = [
     },
     {
       click: onToggle,
-    }
+    },
   ),
   // @Save
   new PF1TextEnricher(
@@ -1130,7 +1136,8 @@ export const enrichers = [
 
       if (label) {
         a.append(label);
-      } else {
+      }
+      else {
         const title = dc?.length ? game.i18n.format("PF1.Chat.Buttons.Save", { type: name, dc }) : name;
         a.append(title);
       }
@@ -1145,7 +1152,7 @@ export const enrichers = [
     },
     {
       click: onSave,
-    }
+    },
   ),
   // @Ability
   new PF1TextEnricher(
@@ -1175,7 +1182,8 @@ export const enrichers = [
 
       if (label) {
         a.append(label);
-      } else {
+      }
+      else {
         if (act) name = act.name;
         const title = dc?.length ? game.i18n.format("PF1.Chat.Buttons.Save", { type: name, dc }) : name;
         a.append(title);
@@ -1189,7 +1197,7 @@ export const enrichers = [
     },
     {
       click: onAbility,
-    }
+    },
   ),
   // @Skill
   new PF1TextEnricher(
@@ -1215,7 +1223,8 @@ export const enrichers = [
         const compendium = pf1.config.skills[skill]?.journal;
         if (!compendium) return;
         setIcon(a, "fa-solid fa-book");
-      } else {
+      }
+      else {
         setIcon(a, "fa-solid fa-hands-clapping");
       }
 
@@ -1224,7 +1233,8 @@ export const enrichers = [
 
       if (label) {
         a.append(label);
-      } else {
+      }
+      else {
         if (act) name = act.name;
         const title = dc?.length ? game.i18n.format("PF1.Chat.Buttons.Save", { type: name, dc }) : name;
         a.append(title);
@@ -1238,7 +1248,7 @@ export const enrichers = [
     {
       click: onSkill,
       contextMenu: onSkillContextMenu,
-    }
+    },
   ),
   // @Use
   new PF1TextEnricher(
@@ -1269,7 +1279,7 @@ export const enrichers = [
     {
       click: onUse,
       contextMenu: onUseContextMenu,
-    }
+    },
   ),
   // @Action
   new PF1TextEnricher(
@@ -1293,7 +1303,7 @@ export const enrichers = [
     {
       click: onAction,
       contextMenu: onActionContextMenu,
-    }
+    },
   ),
   // @Heal & @Damage
   new PF1TextEnricher(
@@ -1346,10 +1356,10 @@ export const enrichers = [
             value: formula,
             mod: a.dataset.nonlethal
               ? game.i18n.localize("PF1.EnrichedText.Health.NL")
-              : a.dataset.wounds
-                ? game.i18n.localize("PF1.EnrichedText.Health.Wounds")
-                : "",
-          })
+              : (a.dataset.wounds
+                  ? game.i18n.localize("PF1.EnrichedText.Health.Wounds")
+                  : ""),
+          }),
         );
       }
 
@@ -1367,14 +1377,15 @@ export const enrichers = [
         for (const damageType of damageTypes) {
           setIcon(a, pf1.registry.damageTypes.get(damageType).icon);
         }
-      } else if (a.dataset.command === "heal") setIcon(a, "fa-solid fa-heart-pulse");
+      }
+      else if (a.dataset.command === "heal") setIcon(a, "fa-solid fa-heart-pulse");
       else setIcon(a, "fa-solid fa-heart-crack");
 
       return a;
     },
     {
       click: onHealth,
-    }
+    },
   ),
   // @Browse
   new PF1TextEnricher(
@@ -1404,7 +1415,7 @@ export const enrichers = [
     },
     {
       click: onBrowse,
-    }
+    },
   ),
   // Weight
   new PF1TextEnricher("weight", /@Weight\[(?<formula>.+?)(?:;(?<options>.*?))?\]/g, (match, rollData) => {
@@ -1419,7 +1430,8 @@ export const enrichers = [
     if (unit === "kg") {
       a.dataset.metric = "true";
       delete a.dataset.imperial;
-    } else if (unit === "lbs") {
+    }
+    else if (unit === "lbs") {
       a.dataset.imperial = "true";
       delete a.dataset.metric;
     }
@@ -1444,7 +1456,8 @@ export const enrichers = [
     if (isDual) {
       if (isMetric) label = `${kgl} (${lbsl})`;
       else label = `${lbsl} (${kgl})`;
-    } else if (isMetric) label = kgl;
+    }
+    else if (isMetric) label = kgl;
     else label = lbsl;
 
     a.textContent = label;
@@ -1494,7 +1507,8 @@ export const enrichers = [
     let total;
     if (isFormula) {
       total = RollPF.safeRollSync(formula || "0", rollData).total;
-    } else {
+    }
+    else {
       total = Number(value);
     }
 
@@ -1505,7 +1519,8 @@ export const enrichers = [
 
     if (sourceMetric) {
       [imperial, imperialUnit] = pf1.utils.swapDistance(total, unit, exact);
-    } else {
+    }
+    else {
       [metric, metricUnit] = pf1.utils.swapDistance(total, unit, exact);
     }
 
@@ -1514,8 +1529,8 @@ export const enrichers = [
 
     const isMetric = pf1.settings.distance.metric;
 
-    a.textContent =
-      (isMetric ? metricLabel : imperialLabel) + (isDual ? ` (${isMetric ? imperialLabel : metricLabel})` : "");
+    a.textContent
+      = (isMetric ? metricLabel : imperialLabel) + (isDual ? ` (${isMetric ? imperialLabel : metricLabel})` : "");
     a.dataset.tooltip = formula;
 
     if (!hadUnit) a.dataset.tooltip += " " + unit;
@@ -1556,13 +1571,16 @@ export const enrichers = [
       if (a.dataset.info) {
         setIcon(a, "fa-solid fa-book");
         if (!cond?.journal) a.classList.add("broken");
-      } else if (a.dataset.remove) {
+      }
+      else if (a.dataset.remove) {
         setIcon(a, "fa-solid fa-minus");
         a.dataset.tooltip = game.i18n.format("PF1.EnrichedText.Remove", { value: text });
-      } else if (a.dataset.toggle) {
+      }
+      else if (a.dataset.toggle) {
         setIcon(a, "fa-solid fa-plus-minus");
         a.dataset.tooltip = game.i18n.format("PF1.EnrichedText.Toggle", { value: text });
-      } else {
+      }
+      else {
         setIcon(a, "fa-solid fa-plus");
         a.dataset.tooltip = game.i18n.format("PF1.EnrichedText.Add", { value: text });
       }
@@ -1587,7 +1605,7 @@ export const enrichers = [
     },
     {
       click: onCondition,
-    }
+    },
   ),
   // @Draw
   new PF1TextEnricher(
@@ -1627,7 +1645,7 @@ export const enrichers = [
     },
     {
       click: onDraw,
-    }
+    },
   ),
   // Source
   new PF1TextEnricher("source", /@Source\[(?<ident>\w+)(?:;(?<options>.*?))?]/g, async (match, _options) => {

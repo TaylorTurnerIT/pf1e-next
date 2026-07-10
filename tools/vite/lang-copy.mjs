@@ -5,9 +5,8 @@
 import path from "node:path/posix";
 import fsp from "node:fs/promises";
 import { ViteLoggerPF } from "../vite-logger.mjs";
-import { removePrefix } from "../foundry-config.mjs";
 
-import { readdir, debounce, copyFile } from "../lib.mjs";
+import { readdir, copyFile } from "../lib.mjs";
 
 /**
  * A plugin that watches the `publicDir` for changes to `.hbs` files, triggering a hot reload within Foundry
@@ -73,8 +72,8 @@ export default function langCopy() {
       // CC to public dir since Vite serves it from there
       await Promise.all(
         files.map((file) =>
-          copyFile(path.join("lang", file), file, { logger, outDir: OUT_DIR, cc: PUBLIC_DIR, verbose: false })
-        )
+          copyFile(path.join("lang", file), file, { logger, outDir: OUT_DIR, cc: PUBLIC_DIR, verbose: false }),
+        ),
       );
     },
 

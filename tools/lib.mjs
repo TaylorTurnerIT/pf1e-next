@@ -27,9 +27,11 @@ export const debounce = (fn, delay) => {
       try {
         const result = fn(...args);
         resolve(result);
-      } catch (err) {
+      }
+      catch (err) {
         reject(err);
-      } finally {
+      }
+      finally {
         resolvers = null;
       }
     }, delay);
@@ -61,7 +63,8 @@ export const debounceAsync = (fn, delay = 0) => {
         try {
           const result = await fn(...args);
           resolve(result);
-        } catch (err) {
+        }
+        catch (err) {
           reject(err);
         }
       })();
@@ -98,7 +101,8 @@ export async function readdir(path, { recursive = false } = {}) {
       return results.map((p) => p.replaceAll("\\", "/"));
     }
     return results;
-  } catch {
+  }
+  catch {
     // console.error(err); // Happens when the folder doesn't exist, we don't care
     return [];
   }
@@ -127,7 +131,8 @@ export async function copyFile(origin, basePath, { logger, outDir, cc, verbose =
   try {
     await mkdir(path.dirname(distributionFile), { recursive: true });
     await copy(origin, distributionFile);
-  } catch (err) {
+  }
+  catch (err) {
     logger.error(`Failed to sync ${basePath} to /${outDir}`);
     console.error(err);
   }
@@ -138,7 +143,8 @@ export async function copyFile(origin, basePath, { logger, outDir, cc, verbose =
       await mkdir(path.dirname(ccFile), { recursive: true });
       // logger.info(`CC ${basePath} to /${cc}`);
       await copy(origin, ccFile);
-    } catch (err) {
+    }
+    catch (err) {
       logger.error(`Failed to CC ${basePath} to /${cc}`);
       console.error(err);
     }
@@ -151,7 +157,8 @@ export function makeRetryFsFn(fn, logger = console) {
       try {
         await fn(...args);
         break;
-      } catch (error) {
+      }
+      catch (error) {
         // File removed. Possibly branch swapping
         if (error.code === "ENOENT") throw error;
         // Problems doing file operations
@@ -269,7 +276,8 @@ export class Watcher {
     // Test if the file exists, rename events could cause old name to be reported
     try {
       await fsp.access(filename);
-    } catch {
+    }
+    catch {
       return; // File doesn't exist
       // TODO: Delete the now non-existing file in dist or wherever?
     }
@@ -291,7 +299,8 @@ export class Watcher {
         const { eventType, filename } = event;
         this.onEvent(eventType, filename);
       }
-    } catch (err) {
+    }
+    catch (err) {
       if (err.name === "AbortError") {
         this.close();
         return;

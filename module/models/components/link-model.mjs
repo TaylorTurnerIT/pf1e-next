@@ -24,7 +24,8 @@ export class LinkModel extends CompactingMixin(foundry.abstract.DataModel) {
     if (source.dataType === "world") {
       // Reconstruct world item UUID
       source.uuid = source.id?.replace(/^world\./, "Item.");
-    } else if (source.dataType === "compendium") {
+    }
+    else if (source.dataType === "compendium") {
       // Reconstruct compendium UUID
       source.uuid = `Compendium.${source.id}`;
     }

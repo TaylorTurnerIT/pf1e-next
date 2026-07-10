@@ -120,7 +120,7 @@ export async function getNumber({
   const templateData = { value: initial, min, max, step, placeholder, label, hint };
   const content = await foundry.applications.handlebars.renderTemplate(
     "systems/pf1/templates/apps/get-number.hbs",
-    templateData
+    templateData,
   );
 
   const options = {

@@ -128,7 +128,7 @@ export class ChatMessagePF extends foundry.documents.ChatMessage {
       case "item": {
         const item = this.itemSource;
         if (user) this.title = `${item?.name} – ${user}`;
-        else this.title = `${item?.name}`;
+        else this.title = item?.name;
         break;
       }
       case "action": {
@@ -331,7 +331,7 @@ Hooks.on("renderChatMessageHTML", function messageHookPriorityHack(/** @type {Ch
           {
             message: msg,
             noteGroups,
-          }
+          },
         );
 
         html.querySelector(".message-content").append(template.content);

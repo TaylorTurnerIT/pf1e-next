@@ -40,7 +40,7 @@ export class BuffModel extends ActionItemModel {
           units: new fields.StringField({ ...optional }),
           end: new fields.StringField({ blank: false, ...optional }),
         },
-        { ...optional }
+        { ...optional },
       ),
       conditions: new fields.SetField(new fields.StringField({ blank: false, required: true }), { ...optional }),
       hideFromToken: new fields.BooleanField({ ...optional }),
@@ -236,9 +236,11 @@ export class BuffModel extends ActionItemModel {
     if (source.uses) {
       if (source.uses.per) {
         // Nothing
-      } else if (source.uses.source) {
+      }
+      else if (source.uses.source) {
         // Nothing
-      } else {
+      }
+      else {
         source.uses = {};
       }
     }
@@ -289,7 +291,8 @@ export class BuffModel extends ActionItemModel {
     let seconds = 0;
     if (units === "turn") {
       seconds = CONFIG.time.roundTime;
-    } else {
+    }
+    else {
       if (!formula) return null;
       // TODO: Make this roll somehow known
       const droll = await RollPF.safeRoll(formula, rollData, undefined, undefined, { allowInteractive: interactive });
@@ -350,10 +353,12 @@ export class BuffModel extends ActionItemModel {
     if (duration.units === "turn") {
       endTiming = "turnEnd";
       seconds = 0;
-    } else if (duration.units === "combat") {
+    }
+    else if (duration.units === "combat") {
       seconds = undefined;
       endTiming = "combat";
-    } else if (duration.value) {
+    }
+    else if (duration.value) {
       seconds = await this.getDuration({ rollData: options.rollData });
     }
 
@@ -382,9 +387,11 @@ export class BuffModel extends ActionItemModel {
       const unit = pf1.config.effectDurations[duration.units];
       if (duration.units === "turn") {
         labels.duration = game.i18n.format("PF1.Time.Format", { value: 1, unit });
-      } else if (duration.units === "combat") {
+      }
+      else if (duration.units === "combat") {
         labels.duration = pf1.config.effectDurations.combat;
-      } else if (unit && duration.value) {
+      }
+      else if (unit && duration.value) {
         try {
           // TODO: Durations can be variable, variable durations need to be supported.
           rollData ??= this.parent.getRollData();
@@ -393,16 +400,18 @@ export class BuffModel extends ActionItemModel {
             rollData,
             { formula: duration.value, item: this },
             {},
-            { maximize: true }
+            { maximize: true },
           );
           let value;
           if (roll.isDeterministic) {
             value = roll.total ?? 0;
-          } else {
+          }
+          else {
             value = pf1.utils.formula.simplify(duration.value, rollData);
           }
           labels.duration = game.i18n.format("PF1.Time.Format", { value, unit });
-        } catch (e) {
+        }
+        catch (e) {
           console.warn(`Error with buff duration formula "${duration.value}"`, this, e);
         }
       }

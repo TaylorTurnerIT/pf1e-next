@@ -45,8 +45,9 @@ export class TextEditorPF1 extends CONFIG.ux.TextEditor {
       const roll = new rollCls(resolvedFormula);
       if (roll.isDeterministic) {
         roll.evaluateSync();
-        pLabel = `${roll.total}`;
-      } else {
+        pLabel = String(roll.total);
+      }
+      else {
         pLabel = pf1.utils.formula.simplify(resolvedFormula);
       }
     }
@@ -82,7 +83,7 @@ export class TextEditorPF1 extends CONFIG.ux.TextEditor {
           since: "PF1 vNEXT",
           until: "PF1 vNEXT+1",
           once: true,
-        }
+        },
       );
 
       const args = name.split("::"),

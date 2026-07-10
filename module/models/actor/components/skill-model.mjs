@@ -52,7 +52,7 @@ export class SkillModel extends SkillData {
             }
           },
         },
-        { ...optional }
+        { ...optional },
       ),
     };
   }

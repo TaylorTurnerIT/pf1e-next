@@ -73,7 +73,8 @@ export class RaceModel extends BaseItemModel {
         const lowerCaseKey = subtype.charAt(0).toLowerCase() + subtype.slice(1).replace(" ", "");
         if (lowerCaseKey in pf1.config.creatureSubtypes) {
           subtypes.push(lowerCaseKey);
-        } else {
+        }
+        else {
           subtypes.push(subtype);
         }
       }

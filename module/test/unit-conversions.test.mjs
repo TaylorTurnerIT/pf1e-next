@@ -169,6 +169,6 @@ export function registerUnitConversionTests() {
     },
     {
       displayName: "PF1: Units – Conversions",
-    }
+    },
   );
 }

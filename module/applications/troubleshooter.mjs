@@ -58,7 +58,7 @@ export class Troubleshooter extends Singleton(HandlebarsApplicationMixin(Applica
       links: {
         help: `<a data-action='help'>${game.i18n.localize("PF1.Troubleshooter.Steps.HelpLink")}</a>`,
         report: `<a href="https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues">${game.i18n.localize(
-          "PF1.Troubleshooter.Steps.ReportLinkText"
+          "PF1.Troubleshooter.Steps.ReportLinkText",
         )}</a>`,
         foundry: {
           kb: `<a href="https://foundryvtt.com/kb/">${game.i18n.localize("PF1.Troubleshooter.Steps.FoundryLink")}</a>`,
@@ -77,11 +77,11 @@ export class Troubleshooter extends Singleton(HandlebarsApplicationMixin(Applica
    * @param {HTMLElement} button - Source button
    */
   static async _runMigration(event, button) {
-    const unlock = this.unlock ?? false;
-    const fast = !this.reprocess;
-
     /** @type {HTMLElement} */
     if (button.disabled) return;
+
+    const unlock = this.unlock ?? false;
+    const fast = !this.reprocess;
 
     button.classList.remove("finished");
     button.disabled = true;

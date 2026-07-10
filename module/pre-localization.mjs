@@ -20,7 +20,8 @@ function localizeDataModel(model) {
             // TODO: Group?
           }
         }
-      } else if (typeof choices === "object") {
+      }
+      else if (typeof choices === "object") {
         for (const [key, value] of Object.entries(choices)) {
           choices[key] = game.i18n.localize(value);
         }

@@ -36,7 +36,7 @@ export class DamageType extends RegistryEntry {
         {
           initial: undefined,
           required: false,
-        }
+        },
       ),
     };
   }

@@ -91,7 +91,8 @@ export class Actions {
     if (token.actor.isOwner) {
       if (token.controlled) {
         if (toggle) token.release();
-      } else {
+      }
+      else {
         token.control({ releaseOthers: !toggle });
       }
     }
@@ -110,7 +111,8 @@ export class Actions {
 
     try {
       await actor.displayDefenseCard({ rollMode: "selfroll" });
-    } catch (err) {
+    }
+    catch (err) {
       ui.notifications.error("PF1.Error.NoDefenseCard", { localize: true, console: false });
       throw new Error("Could not display defense card", { cause: err });
     }
@@ -182,9 +184,11 @@ export class Actions {
     const desc = content.querySelector(".description-body");
     if (desc?.classList.contains("hidden")) {
       desc.classList.toggle("hidden");
-    } else if (content.classList.contains("hidden")) {
+    }
+    else if (content.classList.contains("hidden")) {
       content.classList.toggle("hidden");
-    } else {
+    }
+    else {
       // Collapse
       const keepHeader = game.settings.get("pf1", "keepCardHeader");
       if (keepHeader && desc) desc.classList.toggle("hidden");
@@ -211,11 +215,11 @@ export class Actions {
     if (cm.system.config?.nonlethal) asNonlethal = true;
 
     // Damage instance is nonlethal (e.g. minimum damage rule)
-    const tags = new Set(target.dataset.tags?.split(";") ?? []);
+    const tags = new Set(target.dataset.tags?.split(";"));
     if (tags.has("nonlethal")) asNonlethal = true;
 
     const value = parseInt(target.dataset.value);
-    if (isNaN(value)) return void console.warn("Invalid damage value:", value, { button: target });
+    if (Number.isNaN(value)) return void console.warn("Invalid damage value:", value, { button: target });
 
     const attackIndex = parseInt(target.closest("[data-index]")?.dataset.index);
     const attackType = target.dataset.type;

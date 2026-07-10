@@ -24,7 +24,8 @@ export class RollPF extends Roll {
     let roll;
     try {
       roll = await this.create(formula, rollData).evaluate({ ...evalOpts });
-    } catch (err) {
+    }
+    catch (err) {
       roll = this.create("0", rollData).evaluateSync({ ...evalOpts });
       roll.err = err;
     }
@@ -54,7 +55,8 @@ export class RollPF extends Roll {
     let roll;
     try {
       roll = new this(formula, rollData).evaluateSync({ ...evalOpts });
-    } catch (err) {
+    }
+    catch (err) {
       roll = new this("0", rollData).evaluateSync({ ...evalOpts });
       roll.err = err;
     }
@@ -102,10 +104,10 @@ export class RollPF extends Roll {
 
       const prior = this.terms[idx - 1];
       if (
-        t instanceof foundry.dice.terms.NumericTerm &&
-        prior &&
-        prior instanceof foundry.dice.terms.OperatorTerm &&
-        prior.operator === "-"
+        t instanceof foundry.dice.terms.NumericTerm
+        && prior
+        && prior instanceof foundry.dice.terms.OperatorTerm
+        && prior.operator === "-"
       ) {
         ttdata.total = -ttdata.total;
       }

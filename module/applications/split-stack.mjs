@@ -88,7 +88,7 @@ export class SplitStack extends foundry.applications.api.DialogV2 {
             newStack.value = newValue;
             oldStack.value = total - newValue;
           },
-          { passive: true }
+          { passive: true },
         );
 
         newStack.addEventListener(
@@ -98,7 +98,8 @@ export class SplitStack extends foundry.applications.api.DialogV2 {
             if (newValue > max) {
               newStack.value = max;
               newValue = max;
-            } else if (newValue < 1) {
+            }
+            else if (newValue < 1) {
               newStack.value = 1;
               newValue = 1;
             }
@@ -108,7 +109,7 @@ export class SplitStack extends foundry.applications.api.DialogV2 {
           {
             passive: true,
             signal: app._controller.signal,
-          }
+          },
         );
 
         oldStack.addEventListener(
@@ -118,7 +119,8 @@ export class SplitStack extends foundry.applications.api.DialogV2 {
             if (newValue > total) {
               oldStack.value = max;
               newValue = 1;
-            } else if (newValue < 1) {
+            }
+            else if (newValue < 1) {
               oldStack.value = 1;
               newValue = max;
             }
@@ -128,7 +130,7 @@ export class SplitStack extends foundry.applications.api.DialogV2 {
           {
             passive: true,
             signal: app._controller.signal,
-          }
+          },
         );
       },
       close: () => null,

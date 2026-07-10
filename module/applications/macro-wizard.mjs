@@ -40,7 +40,6 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
 
   static MACRO_TYPES = ["use", "toggle", "card", "sheet"];
   /** @type {Record<string, boolean>} */
-  // eslint-disable-next-line
   #MACRO_TYPES = this.constructor.MACRO_TYPES.reduce((types, type) => {
     types[type] = false;
     return types;
@@ -229,7 +228,8 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
     if (defaultMacroTypeOptions) {
       macroTypeOptions = foundry.utils.mergeObject(macroTypes, defaultMacroTypeOptions?.base ?? {}, { inplace: false });
       macroTypeOptions = foundry.utils.mergeObject(macroTypeOptions, defaultMacroTypeOptions?.[document?.type] ?? {});
-    } else {
+    }
+    else {
       macroTypeOptions = foundry.utils.deepClone(defaultMacroTypeOptions);
     }
 
@@ -353,9 +353,11 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
     if (hasSingle && hasDouble) {
       // eslint-disable-next-line unicorn/prefer-string-raw
       return `"${name.replaceAll('"', '\\"')}"`;
-    } else if (hasDouble) {
+    }
+    else if (hasDouble) {
       return `'${name}'`;
-    } else {
+    }
+    else {
       return `"${name}"`;
     }
   }
@@ -373,7 +375,8 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
       .join(", ");
     if (opts) {
       return `{ ${opts} }`;
-    } else {
+    }
+    else {
       return "{}";
     }
   }
@@ -386,7 +389,8 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
   _generateScript() {
     if (this.document instanceof Actor) {
       return this._generateActorScript();
-    } else {
+    }
+    else {
       return this._generateDocumentScript();
     }
   }
@@ -550,17 +554,19 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
 
   _generalizeScript(script) {
     // Wrap macro targeting selected actors
-    if (this.#config.selected) {
-      for (let i = 0; i < script.length; i++) {
-        script[i] = "  " + script[i];
-      }
-      script.unshift(
-        "const actors = canvas.tokens.controlled.map(t => t.actor).filter(a => a?.isOwner);",
-        "",
-        "for (const actor of actors) {"
-      );
-      script.push("}");
+    if (!this.#config.selected) return;
+
+    // Indent
+    for (let i = 0; i < script.length; i++) {
+      script[i] = "  " + script[i];
     }
+    // Wrap
+    script.unshift(
+      "const actors = canvas.tokens.controlled.map(t => t.actor).filter(a => a?.isOwner);",
+      "",
+      "for (const actor of actors) {",
+    );
+    script.push("}");
   }
 
   /**
@@ -613,9 +619,9 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
           return game.i18n.localize(
             attack === "cmb"
               ? "PF1.Application.MacroWizard.Name.cmb"
-              : isMelee
-                ? "PF1.Application.MacroWizard.Name.meleeAttack"
-                : "PF1.Application.MacroWizard.Name.rangedAttack"
+              : (isMelee
+                  ? "PF1.Application.MacroWizard.Name.meleeAttack"
+                  : "PF1.Application.MacroWizard.Name.rangedAttack"),
           );
         }
         case "defenses":
@@ -623,7 +629,8 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
         default:
           throw new Error(`Failed to generate a name for "${this.options.type}" macro.`);
       }
-    } else {
+    }
+    else {
       let name = doc.name;
       if (doc.documentName === "Action") {
         name = game.i18n.format("PF1.Application.MacroWizard.ActionName", { item: doc.item.name, action: name });

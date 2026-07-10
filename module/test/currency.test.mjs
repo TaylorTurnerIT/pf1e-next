@@ -92,14 +92,14 @@ export function registerCurrencyTests() {
           it("copper", () => {
             const customCp = actor.getTotalCurrency();
             expect(customCp).to.equal(
-              currency.cp + currency.sp * cc.rate.sp + currency.gp * cc.rate.gp + currency.pp * cc.rate.pp
+              currency.cp + currency.sp * cc.rate.sp + currency.gp * cc.rate.gp + currency.pp * cc.rate.pp,
             );
           });
           it("gold", () => {
             const customGp = actor.getTotalCurrency({ inLowestDenomination: false });
             expect(customGp).to.equal(
-              (currency.cp + currency.sp * cc.rate.sp + currency.gp * cc.rate.gp + currency.pp * cc.rate.pp) /
-                cc.rate.gp
+              (currency.cp + currency.sp * cc.rate.sp + currency.gp * cc.rate.gp + currency.pp * cc.rate.pp)
+              / cc.rate.gp,
             );
           });
         });
@@ -107,6 +107,6 @@ export function registerCurrencyTests() {
     },
     {
       displayName: "PF1: Currency",
-    }
+    },
   );
 }

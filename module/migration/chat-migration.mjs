@@ -167,7 +167,7 @@ function _migrateData(cmData) {
       }
     }
 
-    const pfIconMap = {
+    const pfIconMap = /** @type {const} */ ({
       gladius: "gladius",
       "all-for-one": "all-for-one",
       "punch-blast": "punch-blast",
@@ -189,10 +189,10 @@ function _migrateData(cmData) {
       "icon-brain": "brain",
       "icon-heart-plus": "heart-plus",
       "icon-divert": "divert",
-    };
+    });
     for (const [oldIcon, newIcon] of Object.entries(pfIconMap)) {
       for (const iconElement of html.querySelectorAll(`.icon-pf.${oldIcon}`)) {
-        iconElement.classList.remove("icon-pf", `${oldIcon}`);
+        iconElement.classList.remove("icon-pf", oldIcon);
         iconElement.classList.add(`pf-${newIcon}`, "pf-icon");
         updated = true;
       }
@@ -224,7 +224,8 @@ export async function _migrateMessage(cm, { commit = true, _state } = {}) {
   if (updateData.type && updateData.type !== cm.type) {
     if (_state) {
       _state.typeChanges = true;
-    } else console.warn("Document type changed! Refresh required!");
+    }
+    else console.warn("Document type changed! Refresh required!");
 
     const systemUpdate = foundry.utils.mergeObject(cm.system.toObject(), updateData.system, { applyOperators: true });
     updateData.system = _replace(systemUpdate);
@@ -274,7 +275,8 @@ export async function migrate({ fast, _state, dialog = null, noHooks = false } =
     try {
       console.debug("PF1 | Migration | Chat Log | Applying updates to", updates.length, "chat message(s)");
       await ChatMessage.updateDocuments(updates);
-    } catch (err) {
+    }
+    catch (err) {
       console.error("Error migrating chat messages\n", err, "\n", { updates });
     }
     updates.length = 0;
@@ -303,7 +305,8 @@ export async function migrate({ fast, _state, dialog = null, noHooks = false } =
           _state.typeChanges = true;
         }
       }
-    } catch (err) {
+    }
+    catch (err) {
       console.error(err, msg);
       tracker.recordError(msg, err);
     }
@@ -335,14 +338,14 @@ function _migrateActions(msg) {
   const dom = document.createElement("div");
   dom.innerHTML = msg.content;
 
-  // Do not trust innerHTML to be good measure of actual changes
-  let modified = false;
-
   // Primary save button; unchanged
   // const save = dom.querySelector(".card-button-group [data-action='save']");
 
   const content = dom.querySelector(".pf1.chat-card");
   if (!content) return null;
+
+  // Do not trust innerHTML to be good measure of actual changes
+  let modified = false;
 
   // Add missing toggleDescription action to header
   const header = content.querySelector("header.card-header");
@@ -426,10 +429,10 @@ function _migrateRollData(roll, inplace = false) {
   for (const term of roll.terms ?? []) {
     // _number used in Die terms
     if (
-      term._number !== null &&
-      typeof term._number === "object" &&
-      "class" in term._number &&
-      "terms" in term._number
+      term._number !== null
+      && typeof term._number === "object"
+      && "class" in term._number
+      && "terms" in term._number
     ) {
       const updatedRoll = _migrateRollData(term._number, true);
       if (updatedRoll) updated = true;

@@ -426,7 +426,7 @@ export function registerSystemSettings() {
       // Refresh canvas sight
       canvas.perception.update(
         { initializeLighting: true, initializeVision: true, refreshLighting: true, refreshVision: true },
-        true
+        true,
       );
     },
   });

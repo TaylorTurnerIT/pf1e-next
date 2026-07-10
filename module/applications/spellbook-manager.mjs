@@ -168,7 +168,7 @@ export class SpellbookManager extends HandlebarsApplicationMixin(DocumentSheetV2
     const content = document.createElement("div");
     content.innerHTML = await foundry.applications.handlebars.renderTemplate(
       "systems/pf1/templates/dialogs/create-spellbook.hbs",
-      templateData
+      templateData,
     );
 
     const result = await foundry.applications.api.DialogV2.input({
@@ -188,10 +188,12 @@ export class SpellbookManager extends HandlebarsApplicationMixin(DocumentSheetV2
           const validatedId = this._getAvailableBookId(input.value);
           if (validatedId === input.value) {
             input.setCustomValidity("");
-          } else {
+          }
+          else {
             if (input.value in this.document.system.spells) {
               input.setCustomValidity(game.i18n.format("PF1.Error.SpellbookExists", { book: input.value }));
-            } else {
+            }
+            else {
               input.setCustomValidity(game.i18n.format("PF1.Error.InvalidIdentifier", { id: input.value }));
             }
           }
@@ -231,7 +233,8 @@ export class SpellbookManager extends HandlebarsApplicationMixin(DocumentSheetV2
       spellbookConfig.ability = "cha";
       spellbookConfig.casterType = "high";
       spellbookConfig.domainSlotValue = 0;
-    } else if (result.class?.length) {
+    }
+    else if (result.class?.length) {
       const clsId = this.document.classes[result.class]?._id;
       const casting = this.document.items.get(clsId)?.system.toObject().casting;
       if (casting) {
@@ -242,11 +245,13 @@ export class SpellbookManager extends HandlebarsApplicationMixin(DocumentSheetV2
         spellbookConfig.ability = casting.ability || "int";
         spellbookConfig.hasCantrips = casting.cantrips ?? true;
         spellbookConfig.domainSlotValue = casting.domain ?? 1;
+
+        casting.offset ??= 0;
+        if (casting.offset !== 0) casting.offset = String(casting.offset);
+
         spellbookConfig.cl = {
-          formula: casting.offset?.length ? `${casting.offset}` : "",
+          formula: casting.offset?.length ? String(casting.offset) : "",
         };
-        casting.offset ?? 0;
-        if (casting.offset !== 0) casting.offset = `${casting.offset}`;
       }
     }
 
@@ -254,7 +259,7 @@ export class SpellbookManager extends HandlebarsApplicationMixin(DocumentSheetV2
 
     this.document.update(
       { [`system.spells.${bookId}`]: spellbookConfig },
-      { pf1: { action: "createSpellbook", bookId } }
+      { pf1: { action: "createSpellbook", bookId } },
     );
   }
 
@@ -281,8 +286,8 @@ export class SpellbookManager extends HandlebarsApplicationMixin(DocumentSheetV2
           placeholder: originalId,
           rootId: "rename-spellbook",
           required: true,
-        }
-      )
+        },
+      ),
     );
 
     const result = await foundry.applications.api.DialogV2.input({
@@ -299,7 +304,8 @@ export class SpellbookManager extends HandlebarsApplicationMixin(DocumentSheetV2
           input.value = this.#getUniformBookId(input.value);
           if (input.value in this.document.system.spells) {
             input.setCustomValidity(game.i18n.format("PF1.Error.SpellbookExists", { book: input.value }));
-          } else {
+          }
+          else {
             input.setCustomValidity("");
           }
           input.reportValidity();
@@ -345,7 +351,7 @@ export class SpellbookManager extends HandlebarsApplicationMixin(DocumentSheetV2
     const associatedSpells = this.document.itemTypes.spell.filter((s) => s.system._source.spellbook === bookId);
     if (associatedSpells.length) {
       content.push(
-        `<p>${game.i18n.format("PF1.Application.SpellbookManager.DeleteSideEffects", { count: associatedSpells.length })}</p>`
+        `<p>${game.i18n.format("PF1.Application.SpellbookManager.DeleteSideEffects", { count: associatedSpells.length })}</p>`,
       );
     }
     content.push("</div>");
@@ -367,7 +373,7 @@ export class SpellbookManager extends HandlebarsApplicationMixin(DocumentSheetV2
 
     this.document.deleteEmbeddedDocuments(
       "Item",
-      associatedSpells.map((s) => s.id)
+      associatedSpells.map((s) => s.id),
     );
   }
 

@@ -264,7 +264,8 @@ export function registerSizeRollTests() {
 
           try {
             roll.evaluateSync();
-          } catch (error) {
+          }
+          catch (error) {
             expect(error).to.be.instanceof(Error);
             return;
           }
@@ -285,7 +286,8 @@ export function registerSizeRollTests() {
 
           try {
             roll.evaluateSync();
-          } catch (error) {
+          }
+          catch (error) {
             expect(error).to.be.instanceof(Error);
             return;
           }
@@ -295,6 +297,6 @@ export function registerSizeRollTests() {
     },
     {
       displayName: "PF1: Roll – Terminology",
-    }
+    },
   );
 }

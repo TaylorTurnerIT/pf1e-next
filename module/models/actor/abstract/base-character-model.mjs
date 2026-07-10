@@ -46,7 +46,7 @@ export class BaseCharacterModel extends BaseActorModel {
               throw new Error("Ability score ID may only be basic latin a-z letters");
             }
           },
-        }
+        },
       ),
       attributes: new fields.SchemaField({
         hpAbility: new fields.StringField({ ...optional, blank: true }),
@@ -61,21 +61,21 @@ export class BaseCharacterModel extends BaseActorModel {
               ability: new fields.StringField({ ...optional, blank: true }),
             }),
           },
-          { ...optional }
+          { ...optional },
         ),
         cmd: new fields.SchemaField(
           {
             strAbility: new fields.StringField({ ...optional, blank: true }),
             dexAbility: new fields.StringField({ ...optional, blank: true }),
           },
-          { ...optional }
+          { ...optional },
         ),
         // @deprecated
         sr: new fields.SchemaField(
           {
             formula: new pf1.models.fields.FormulaField(),
           },
-          { ...optional }
+          { ...optional },
         ),
         // @deprecated
         saveNotes: new fields.StringField({ ...optional, blank: true }),
@@ -90,7 +90,7 @@ export class BaseCharacterModel extends BaseActorModel {
             meleeAbility: new fields.StringField({ ...optional, blank: true }),
             rangedAbility: new fields.StringField({ ...optional, blank: true }),
           },
-          { ...optional }
+          { ...optional },
         ),
         energyDrain: new fields.NumberField({ ...optional, integer, nullable, min: 0 }),
         quadruped: new fields.BooleanField({ ...optional, nullable }),
@@ -112,7 +112,7 @@ export class BaseCharacterModel extends BaseActorModel {
                 throw new Error("Saving throw ID may only be basic latin a-z letters");
               }
             },
-          }
+          },
         ),
         hp: new fields.SchemaField({
           temp: new fields.NumberField({ ...number, min: 0 }),
@@ -137,32 +137,32 @@ export class BaseCharacterModel extends BaseActorModel {
             value: new fields.NumberField({ ...optional, integer }),
             ability: new fields.StringField({ ...optional, blank: true }),
           },
-          { ...optional }
+          { ...optional },
         ),
         speed: new fields.SchemaField({
           land: new fields.SchemaField(
             {
               base: new fields.NumberField({ ...optional, integer, nullable, min: 0, initial: 30 }),
             },
-            { ...optional }
+            { ...optional },
           ),
           climb: new fields.SchemaField(
             {
               base: new fields.NumberField({ ...optional, integer, nullable, min: 0 }),
             },
-            { ...optional }
+            { ...optional },
           ),
           swim: new fields.SchemaField(
             {
               base: new fields.NumberField({ ...optional, integer, nullable, min: 0 }),
             },
-            { ...optional }
+            { ...optional },
           ),
           burrow: new fields.SchemaField(
             {
               base: new fields.NumberField({ ...optional, integer, nullable, min: 0 }),
             },
-            { ...optional }
+            { ...optional },
           ),
           fly: new fields.SchemaField(
             {
@@ -172,7 +172,7 @@ export class BaseCharacterModel extends BaseActorModel {
                 choices: () => Object.keys(pf1.config.flyManeuverabilities),
               }),
             },
-            { ...optional }
+            { ...optional },
           ),
         }),
       }),
@@ -209,17 +209,17 @@ export class BaseCharacterModel extends BaseActorModel {
               {
                 user: new fields.NumberField({ ...optional, integer }),
               },
-              { ...optional }
+              { ...optional },
             ),
             multiplier: new fields.SchemaField(
               {
                 base: new fields.NumberField({ ...optional, integer, min: 1, initial: 1 }),
                 user: new fields.NumberField({ ...optional, integer, min: 0, initial: 0 }),
               },
-              { ...optional }
+              { ...optional },
             ),
           },
-          { ...optional }
+          { ...optional },
         ),
       }),
       skills: new fields.TypedObjectField(new fields.EmbeddedDataField(SkillModel), {
@@ -251,7 +251,7 @@ export class BaseCharacterModel extends BaseActorModel {
           {
             custom: new fields.StringField({ ...optional }),
           },
-          { ...optional }
+          { ...optional },
         ),
         senses: new fields.SchemaField(
           {
@@ -260,28 +260,28 @@ export class BaseCharacterModel extends BaseActorModel {
               {
                 value: new fields.NumberField({ ...number, ...optional, min: 0, nullable }),
               },
-              { ...optional }
+              { ...optional },
             ),
             // Tremorsense
             ts: new fields.SchemaField(
               {
                 value: new fields.NumberField({ ...number, ...optional, min: 0, nullable }),
               },
-              { ...optional }
+              { ...optional },
             ),
             // Blindsight
             bs: new fields.SchemaField(
               {
                 value: new fields.NumberField({ ...number, ...optional, min: 0, nullable }),
               },
-              { ...optional }
+              { ...optional },
             ),
             // Blindsense
             bse: new fields.SchemaField(
               {
                 value: new fields.NumberField({ ...number, ...optional, min: 0, nullable }),
               },
-              { ...optional }
+              { ...optional },
             ),
             // Low-light vision
             ll: new fields.SchemaField(
@@ -292,24 +292,24 @@ export class BaseCharacterModel extends BaseActorModel {
                     dim: new fields.NumberField({ ...number, min: 2, initial: 2 }),
                     bright: new fields.NumberField({ ...number, min: 2, initial: 2 }),
                   },
-                  { ...optional }
+                  { ...optional },
                 ),
               },
-              { ...optional }
+              { ...optional },
             ),
             // Limited vision range
             lv: new fields.SchemaField(
               {
                 value: new fields.NumberField({ ...number, nullable, min: 0, initial: undefined }),
               },
-              { ...optional }
+              { ...optional },
             ),
             // Lifesense
             ls: new fields.SchemaField(
               {
                 value: new fields.NumberField({ ...number, ...optional, min: 0, nullable }),
               },
-              { ...optional }
+              { ...optional },
             ),
             // See-in-darkness
             sid: new fields.BooleanField({ ...optional }),
@@ -318,7 +318,7 @@ export class BaseCharacterModel extends BaseActorModel {
               {
                 value: new fields.NumberField({ ...number, ...optional, min: 0, nullable }),
               },
-              { ...optional }
+              { ...optional },
             ),
             // See invisible
             si: new fields.BooleanField({ ...optional }),
@@ -327,18 +327,18 @@ export class BaseCharacterModel extends BaseActorModel {
               {
                 value: new fields.NumberField({ ...number, ...optional, min: 0, nullable }),
               },
-              { ...optional }
+              { ...optional },
             ),
             // Thoughtsense
             ths: new fields.SchemaField(
               {
                 value: new fields.NumberField({ ...number, ...optional, min: 0, nullable }),
               },
-              { ...optional }
+              { ...optional },
             ),
             custom: new fields.StringField({ ...optional }),
           },
-          { ...optional }
+          { ...optional },
         ),
         hardness: new fields.NumberField({ ...number, ...optional, nullable, min: 0 }),
         ...pf1.models.fields.factory.resistances(),
@@ -371,7 +371,7 @@ export class BaseCharacterModel extends BaseActorModel {
         {
           noManeuvers: new fields.BooleanField({ ...optional }),
         },
-        { ...optional }
+        { ...optional },
       ),
     };
   }
@@ -420,7 +420,8 @@ export class BaseCharacterModel extends BaseActorModel {
 
         if (typeof value === "number") {
           source.attributes.speed[key] = { base: value };
-        } else if (value === null) {
+        }
+        else if (value === null) {
           source.attributes.speed[key] = { base: null };
         }
       }
@@ -525,7 +526,7 @@ export class BaseCharacterModel extends BaseActorModel {
 
             return {
               types: [type],
-              formula: `${amount}`,
+              formula: String(amount),
             };
           });
       };
@@ -538,9 +539,10 @@ export class BaseCharacterModel extends BaseActorModel {
           const { amount, types } = e;
           const isAND = e.operator === false;
           if (isAND && e.types?.length > 1) {
-            newRes.push({ formula: `${amount}`, types: [types[0]] }, { formula: `${e.amount}`, types: [types[1]] });
-          } else {
-            newRes.push({ formula: `${amount}`, types });
+            newRes.push({ formula: String(amount), types: [types[0]] }, { formula: String(e.amount), types: [types[1]] });
+          }
+          else {
+            newRes.push({ formula: String(amount), types });
           }
         }
         return newRes;
@@ -562,7 +564,8 @@ export class BaseCharacterModel extends BaseActorModel {
         let newDR;
         if (typeof oldDR === "string") {
           newDR = transformStringRes(oldDR);
-        } else {
+        }
+        else {
           let customDR = transformStringRes(oldDR.custom);
           customDR = transformArrayRes(customDR).filter((dr) => !dr.types.includes("-") && dr.formula?.length);
 
@@ -584,7 +587,8 @@ export class BaseCharacterModel extends BaseActorModel {
         let newER;
         if (typeof oldER === "string") {
           newER = transformStringRes(oldER);
-        } else {
+        }
+        else {
           let customER = transformStringRes(oldER.custom);
           customER = transformArrayRes(customER).filter((er) => !er.types.includes("-") && er.formula.length > 0);
 
@@ -780,7 +784,7 @@ export class BaseCharacterModel extends BaseActorModel {
       }
 
       if (source.spells) {
-        for (const [bookId, book] of Object.entries(source.spells)) {
+        for (const book of Object.values(source.spells)) {
           pf1.models.actor.components.SpellbookModel.pruneData(book);
         }
       }
@@ -1219,7 +1223,8 @@ export class BaseCharacterModel extends BaseActorModel {
         ability.total = null;
         ability.base = null;
         ability.undrained = null;
-      } else {
+      }
+      else {
         // ability.undrained = value;
         // ability.total = value;
         ability.penalty -= ability.userPenalty;
@@ -1333,7 +1338,7 @@ export class BaseCharacterModel extends BaseActorModel {
     const background = new Set(
       Object.entries(pf1.config.skills)
         .filter(([, s]) => s.background)
-        .map(([k]) => k)
+        .map(([k]) => k),
     );
 
     for (const [skId, skill] of Object.entries(this.skills)) {
@@ -1504,7 +1509,7 @@ export class BaseCharacterModel extends BaseActorModel {
       // Add main skill
       skills.push(
         `skill.${sklKey}`, // Affects this and sub-skills
-        `skill.~${sklKey}` // Special extra target that does not affect sub-skills
+        `skill.~${sklKey}`, // Special extra target that does not affect sub-skills
       );
       // Add subskills if present
       for (const subSklKey of Object.keys(skl.subSkills ?? [])) {
@@ -1557,7 +1562,8 @@ export class BaseCharacterModel extends BaseActorModel {
     encumbrance.level = pf1.config.encumbranceLevels.light;
     if (encumbrance.carriedWeight > encumbrance.levels.medium) {
       encumbrance.level = pf1.config.encumbranceLevels.heavy;
-    } else if (encumbrance.carriedWeight > encumbrance.levels.light) {
+    }
+    else if (encumbrance.carriedWeight > encumbrance.levels.light) {
       encumbrance.level = pf1.config.encumbranceLevels.medium;
     }
 
@@ -1677,32 +1683,33 @@ export class BaseCharacterModel extends BaseActorModel {
           type: "untyped",
           flavor: game.i18n.localize("PF1.AbilityScore.Drain"),
           priority: -750,
-        })
+        }),
       );
     }
 
     // Add class data to saving throws
     const useFractional = pf1.settings.fractional;
-    for (const a of Object.keys(this.attributes.savingThrows)) {
+    for (const [saveId, save] of Object.entries(this.attributes.savingThrows)) {
       let hasGoodSave = false;
-      this.attributes.savingThrows[a].total = this.attributes.savingThrows[a]?.base ?? 0;
+      save.total = save.base ?? 0;
 
       let totalSave = 0;
       for (const cls of allClasses) {
-        const base = cls.system.savingThrows[a].base;
+        const base = cls.system.savingThrows[saveId].base;
 
         if (useFractional) {
-          if (cls.system.savingThrows[a].good === true) hasGoodSave = true;
-        } else {
+          if (cls.system.savingThrows[saveId].good === true) hasGoodSave = true;
+        }
+        else {
           // Add per class change
           changes.push(
             new pf1.models.components.MetaChange({
               formula: base,
-              target: a,
+              target: saveId,
               type: "untypedPerm",
               flavor: cls.name,
               builtIn: true,
-            })
+            }),
           );
         }
         totalSave += base;
@@ -1713,11 +1720,11 @@ export class BaseCharacterModel extends BaseActorModel {
         changes.push(
           new pf1.models.components.MetaChange({
             formula: Math.floor(totalSave),
-            target: a,
+            target: saveId,
             type: "untypedPerm",
             flavor: game.i18n.localize("PF1.ModifierType.base"),
             builtIn: true,
-          })
+          }),
         );
       }
 
@@ -1728,11 +1735,11 @@ export class BaseCharacterModel extends BaseActorModel {
         changes.push(
           new pf1.models.components.MetaChange({
             formula: total,
-            target: a,
+            target: saveId,
             type: "untypedPerm",
             flavor: game.i18n.localize("PF1.SavingThrow.GoodBonus"),
             builtIn: true,
-          })
+          }),
         );
       }
     }
@@ -1749,7 +1756,7 @@ export class BaseCharacterModel extends BaseActorModel {
           type: "base",
           flavor: pf1.config.abilities[hpAbility],
           builtIn: true,
-        })
+        }),
       );
 
       if (!this.attributes.wounds?.base) {
@@ -1799,7 +1806,7 @@ export class BaseCharacterModel extends BaseActorModel {
             type: "untyped",
             flavor: game.i18n.localize("PF1.AbilityScore.Drain"),
             builtIn: true,
-          })
+          }),
         );
       }
     }
@@ -1819,7 +1826,7 @@ export class BaseCharacterModel extends BaseActorModel {
             type: "base",
             operator: "add",
             flavor: game.i18n.localize("PF1.Skill.Rank.many"),
-          })
+          }),
         );
         if (skill.cs) {
           changes.push(
@@ -1830,7 +1837,7 @@ export class BaseCharacterModel extends BaseActorModel {
               type: "untyped",
               operator: "add",
               flavor: game.i18n.localize("PF1.CSTooltip"),
-            })
+            }),
           );
         }
       }
@@ -1846,7 +1853,7 @@ export class BaseCharacterModel extends BaseActorModel {
             flavor: pf1.config.abilities[skill.ability] || skill.ability,
             builtIn: true,
             priority: -10, // Stat buffing items don't work correctly without this
-          })
+          }),
         );
       }
 
@@ -1859,7 +1866,7 @@ export class BaseCharacterModel extends BaseActorModel {
             type: "untyped",
             operator: "add",
             flavor: game.i18n.localize("PF1.ACP.Label"),
-          })
+          }),
         );
       }
     };
@@ -1884,7 +1891,7 @@ export class BaseCharacterModel extends BaseActorModel {
           priority: 1_001,
           flavor: game.i18n.localize("PF1.ModifierType.base"),
           builtIn: true,
-        })
+        }),
       );
     }
 
@@ -1927,7 +1934,7 @@ export class BaseCharacterModel extends BaseActorModel {
         type: "untypedPerm",
         flavor: game.i18n.localize("PF1.BAB.Label"),
         builtIn: true,
-      })
+      }),
     );
     // Strength or substitute to CMD
     const strAbl = this.attributes.cmd.strAbility;
@@ -1939,7 +1946,7 @@ export class BaseCharacterModel extends BaseActorModel {
           type: "untypedPerm",
           flavor: pf1.config.abilities[strAbl],
           builtIn: true,
-        })
+        }),
       );
     }
     // Negative levels to CMD
@@ -1951,7 +1958,7 @@ export class BaseCharacterModel extends BaseActorModel {
         type: "untypedPerm",
         flavor: game.i18n.localize("PF1.NegativeLevels"),
         builtIn: true,
-      })
+      }),
     );
 
     // Add Dexterity Modifier to Initiative
@@ -1966,7 +1973,7 @@ export class BaseCharacterModel extends BaseActorModel {
           priority: -100,
           flavor: pf1.config.abilities[abl],
           builtIn: true,
-        })
+        }),
       );
     }
 
@@ -1981,7 +1988,7 @@ export class BaseCharacterModel extends BaseActorModel {
           priority: -100,
           flavor: game.i18n.localize("PF1.ACP.Label"),
           builtIn: true,
-        })
+        }),
       );
     }
 
@@ -1997,7 +2004,7 @@ export class BaseCharacterModel extends BaseActorModel {
           type: "untypedPerm",
           flavor: pf1.config.abilities[fortAbl],
           builtIn: true,
-        })
+        }),
       );
     }
     // Ability Mod to Reflex
@@ -2011,7 +2018,7 @@ export class BaseCharacterModel extends BaseActorModel {
           type: "untypedPerm",
           flavor: pf1.config.abilities[refAbl],
           builtIn: true,
-        })
+        }),
       );
     }
     // Ability Mod to Will
@@ -2025,7 +2032,7 @@ export class BaseCharacterModel extends BaseActorModel {
           type: "untypedPerm",
           flavor: pf1.config.abilities[willAbl],
           builtIn: true,
-        })
+        }),
       );
     }
 
@@ -2081,7 +2088,7 @@ export class BaseCharacterModel extends BaseActorModel {
         priority: 1_000,
         flavor: game.i18n.localize("PF1.Custom"),
         builtIn: true,
-      })
+      }),
     );
 
     // Natural armor
@@ -2093,7 +2100,7 @@ export class BaseCharacterModel extends BaseActorModel {
         type: "untyped",
         flavor: game.i18n.format("PF1.CustomBonusType", { type: game.i18n.localize("PF1.NaturalArmor") }),
         builtIn: true,
-      })
+      }),
     );
 
     // Add armor bonuses from equipment
@@ -2125,7 +2132,7 @@ export class BaseCharacterModel extends BaseActorModel {
             target: armorTarget,
             type: "base",
           },
-          { parent: item }
+          { parent: item },
         ),
         new pf1.models.components.MetaChange(
           {
@@ -2134,7 +2141,7 @@ export class BaseCharacterModel extends BaseActorModel {
             target: armorTarget,
             type: "enh",
           },
-          { parent: item }
+          { parent: item },
         ),
         new pf1.models.components.MetaChange(
           {
@@ -2142,8 +2149,8 @@ export class BaseCharacterModel extends BaseActorModel {
             target: "asf",
             type: "untyped",
           },
-          { parent: item }
-        )
+          { parent: item },
+        ),
       );
     }
 
@@ -2159,7 +2166,7 @@ export class BaseCharacterModel extends BaseActorModel {
           target: "skill.fly",
           type: "racial",
           flavor: game.i18n.localize("PF1.Movement.FlyManeuverability.Label"),
-        })
+        }),
       );
     }
 
@@ -2236,17 +2243,17 @@ export class BaseCharacterModel extends BaseActorModel {
         flavor: game.i18n.localize("PF1.ModifierType.size"),
         builtIn: true,
         priority: -1_000,
-      })
+      }),
     );
 
     // Add age modifiers to attributes
     const ageCategories = Object.values(pf1.config.ageCategories);
     for (const key of Object.keys(pf1.config.abilities)) {
       const ageCategoryIdentifier = pf1.config.physicalAbilityScores.has(key) ? "physical" : "mental";
-      const lookupStatement =
-        `lookup(@ageCategory.${ageCategoryIdentifier} + 1, 0, ` +
-        ageCategories.map((c) => c.modifiers[key]).join(", ") +
-        ")";
+      const lookupStatement
+        = `lookup(@ageCategory.${ageCategoryIdentifier} + 1, 0, `
+          + ageCategories.map((c) => c.modifiers[key]).join(", ")
+          + ")";
       changes.push(
         new pf1.models.components.MetaChange({
           formula: `ifelse(gt(@abilities.${key}.base + ${lookupStatement}, 0), ${lookupStatement}, -@abilities.${key}.base + 1)`,
@@ -2254,7 +2261,7 @@ export class BaseCharacterModel extends BaseActorModel {
           type: "untyped",
           flavor: game.i18n.localize("PF1.Age"),
           priority: 0,
-        })
+        }),
       );
     }
 
@@ -2266,7 +2273,7 @@ export class BaseCharacterModel extends BaseActorModel {
           target: "bonusSkillRanks",
           type: "untyped",
           flavor: game.i18n.localize("PF1.Skill.Rank.BonusFormula"),
-        })
+        }),
       );
     }
 
@@ -2290,7 +2297,7 @@ export class BaseCharacterModel extends BaseActorModel {
           priority: -750,
           flavor: game.i18n.localize("PF1.NegativeLevels"),
           builtIn: true,
-        })
+        }),
       );
     }
 
@@ -2351,7 +2358,7 @@ export class BaseCharacterModel extends BaseActorModel {
           type: "untypedPerm",
           flavor: source.name,
           builtIn: true,
-        })
+        }),
       );
       if (fcb !== 0) {
         changes.push(
@@ -2368,7 +2375,7 @@ export class BaseCharacterModel extends BaseActorModel {
             type: "untypedPerm",
             flavor: game.i18n.format("PF1.SourceInfoSkillRank_ClassFC", { className: source.name }),
             builtIn: true,
-          })
+          }),
         );
       }
     }
@@ -2439,7 +2446,8 @@ export class BaseCharacterModel extends BaseActorModel {
     function computeHealth(sources, config, state) {
       if (config.auto) {
         for (const cls of sources) autoHealth(cls, config, state);
-      } else {
+      }
+      else {
         for (const cls of sources) manualHealth(cls);
       }
     }
@@ -2550,7 +2558,8 @@ export class BaseCharacterModel extends BaseActorModel {
             reducedSpeed = true;
             sInfo.name = game.i18n.localize("PF1.Encumbrance.Heavy");
           }
-        } else if (encLevel >= encLevels.medium) {
+        }
+        else if (encLevel >= encLevels.medium) {
           if (!chFlags.has("noMediumEncumbrance")) {
             reducedSpeed = true;
             sInfo.name = game.i18n.localize("PF1.Encumbrance.Medium");
@@ -2571,15 +2580,15 @@ export class BaseCharacterModel extends BaseActorModel {
         sInfo.name = game.i18n.localize("PF1.Subtypes.Item.equipment.armor.Types.medium");
       }
 
-      const speeds = this.attributes.speed;
-      for (const speedKey of Object.keys(speeds)) {
-        const speedValue = speeds[speedKey].total;
+      const movement = this.attributes.speed;
+      for (const move of Object.values(movement)) {
+        const speed = move.total;
         // Save speed unaffected by speed maluses here (not counting negative changes)
         // TODO: Somehow make this ignore additional set operators
-        speeds[speedKey].unhindered = speedValue; // @since PF1 v10
+        move.unhindered = speed; // @since PF1 v10
 
-        if (reducedSpeed && speedValue > 0) {
-          speeds[speedKey].total = pf1.documents.ActorPF.getReducedMovementSpeed(speedValue);
+        if (reducedSpeed && speed > 0) {
+          move.total = pf1.documents.ActorPF.getReducedMovementSpeed(speed);
         }
       }
     }
@@ -2916,7 +2925,7 @@ export class BaseCharacterModel extends BaseActorModel {
     const messageData = {
       content: await foundry.applications.handlebars.renderTemplate(
         "systems/pf1/templates/chat/defense-card.hbs",
-        templateData
+        templateData,
       ),
       speaker: ChatMessage.implementation.getSpeaker({ actor, token }),
       rollMode,
@@ -2944,9 +2953,9 @@ export class BaseCharacterModel extends BaseActorModel {
    * @returns {number} - The total amount of currency, in copper pieces.
    */
   getTotalCurrency({ inLowestDenomination = true } = {}) {
-    const total =
-      this.parent.getCurrency("currency", { inLowestDenomination: true }) +
-      this.parent.getCurrency("altCurrency", { inLowestDenomination: true });
+    const total
+      = this.parent.getCurrency("currency", { inLowestDenomination: true })
+        + this.parent.getCurrency("altCurrency", { inLowestDenomination: true });
 
     return inLowestDenomination ? total : total / pf1.config.currency.standardRate;
   }
@@ -3068,13 +3077,13 @@ export class BaseCharacterModel extends BaseActorModel {
 
     const formatter = new Intl.NumberFormat(undefined, { signDisplay: "always" }).format;
 
-    for (const key of Object.keys(deltas)) {
+    for (const [key, diffs] of Object.entries(deltas)) {
       const labels = [];
       switch (key) {
         case "hp":
         case "wounds":
         case "vigor":
-          for (const [hpKey, value] of Object.entries(deltas[key])) {
+          for (const [hpKey, value] of Object.entries(diffs)) {
             const conf = deltaLabels[key][hpKey];
             if (conf) {
               const positive = value > 0;
@@ -3086,11 +3095,12 @@ export class BaseCharacterModel extends BaseActorModel {
                 value,
                 key: `${key}.${hpKey}`,
               });
-            } else console.debug("Unrecognized delta:", key, hpKey, value);
+            }
+            else console.debug("Unrecognized delta:", key, hpKey, value);
           }
           break;
         case "energyDrain": {
-          const diff = deltas[key];
+          const diff = diffs;
           const conf = deltaLabels.energyDrain;
           const positive = diff < 0;
           const color = positive ? conf.color.positive : conf.color.negative;
@@ -3105,7 +3115,7 @@ export class BaseCharacterModel extends BaseActorModel {
         }
         default:
           if (key in pf1.config.abilities) {
-            for (const [dmgKey, diff] of Object.entries(deltas[key])) {
+            for (const [dmgKey, diff] of Object.entries(diffs)) {
               const ablName = pf1.config.abilities[key];
               const conf = deltaLabels.ability[dmgKey];
               if (ablName && conf) {
@@ -3118,12 +3128,14 @@ export class BaseCharacterModel extends BaseActorModel {
                   value: diff,
                   key: `${key}.${dmgKey}`,
                 });
-              } else {
-                console.debug("Unrecognized ability score delta:", key, dmgKey, deltas[key]?.[dmgKey]);
+              }
+              else {
+                console.debug("Unrecognized ability score delta:", key, dmgKey, diffs?.[dmgKey]);
               }
             }
-          } else {
-            console.warn("Unrecognized delta:", key, deltas[key]);
+          }
+          else {
+            console.warn("Unrecognized delta:", key, diffs);
           }
           break;
       }
@@ -3311,7 +3323,7 @@ export class BaseCharacterModel extends BaseActorModel {
       "system.attributes.ac.flatFooted.total",
       "system.attributes.cmd.total",
       "system.attributes.cmd.flatFootedTotal",
-    ])
+    ]),
   );
 
   /**
@@ -3337,7 +3349,8 @@ export class BaseCharacterModel extends BaseActorModel {
         const userInput = path.replace(/\.total$/, ".value");
         const userValue = foundry.utils.getProperty(this, userInput);
         sources.push({ name: baseLabel, value: userValue ?? 10, enabled: true, builtIn: true });
-      } else {
+      }
+      else {
         sources.push({ name: baseLabel, value: 10, enabled: true, builtIn: true });
       }
     }

@@ -17,7 +17,10 @@ let rawFoundryConfig;
 try {
   const foundryConfigImport = await import("../foundryconfig.json", { with: { type: "json" } });
   rawFoundryConfig = foundryConfigImport?.default;
-} catch {}
+}
+catch {
+  // Ignore
+}
 
 /**
  * An object containing various configuration values related to Foundry VTT and the system's build process.

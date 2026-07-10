@@ -126,7 +126,7 @@ export class TokenHUDPF extends CONFIG.Token.hudClass {
     const template = document.createElement("template");
     template.innerHTML = pf1.utils.handlebars.renderCachedTemplate(
       "systems/pf1/templates/hud/quick-actions.hbs",
-      templateData
+      templateData,
     );
     const fragment = template.content;
 
@@ -196,7 +196,8 @@ export class TokenHUDPF extends CONFIG.Token.hudClass {
 
       if (event.ctrlKey) {
         return item.displayCard({ token });
-      } else {
+      }
+      else {
         return item.use({ event, token });
       }
     }

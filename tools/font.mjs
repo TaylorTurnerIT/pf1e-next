@@ -38,7 +38,7 @@ async function assembleIcons(inDirectory, outDirectory) {
 
       const created = log?.latest?.hash || Math.floor(Date.now() / 1_000);
       await cp(fullPath, path.posix.join(outDirectory, `${created}-${file}`));
-    })
+    }),
   );
 }
 
@@ -120,7 +120,8 @@ async function generateFont(options) {
 
 try {
   await generateFont(options);
-} catch (error) {
+}
+catch (error) {
   logger.error("Font generation failed");
   throw error;
 }

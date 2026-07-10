@@ -22,7 +22,7 @@ export async function getClassIDMap() {
     {
       since: "PF1 vNEXT",
       until: "PF1 vNEXT+1",
-    }
+    },
   );
 
   return pf1.utils.packs.generateClassIdMap();
@@ -106,7 +106,7 @@ export async function generateClassIdMap() {
       console.warn(
         'PF1 | Class identifier "%s" shared by multiple classes:\n -',
         tag,
-        entries.map((e) => `${e.name} [${e.uuid}]`).join("\n - ")
+        entries.map((e) => `${e.name} [${e.uuid}]`).join("\n - "),
       );
     }
     entries.length = 0;

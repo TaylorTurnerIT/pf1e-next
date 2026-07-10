@@ -20,7 +20,7 @@ export class PackFilter extends CheckboxFilter {
     const collator = pf1.utils.i18n.sortCollator;
 
     this.choices = new foundry.utils.Collection(
-      usedPacks.sort((a, b) => collator.compare(a.label, b.label)).map((pack) => [pack.key, pack])
+      usedPacks.sort((a, b) => collator.compare(a.label, b.label)).map((pack) => [pack.key, pack]),
     );
   }
 }

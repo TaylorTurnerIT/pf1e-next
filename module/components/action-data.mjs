@@ -275,7 +275,8 @@ export class ActionData {
       if (this.item.usesAmmo) {
         // FIXME: This should not change the default for all uses, only this
         await this.item.update({ "system.ammo.default": this.useOptions.ammo });
-      } else {
+      }
+      else {
         console.error("Attempted to set ammo for action that does not use ammo");
       }
     }

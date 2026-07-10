@@ -16,7 +16,8 @@ export function flattenObject(object, depth = 0) {
       for (const [ik, iv] of Object.entries(inner)) {
         flattened[`${k}.${ik}`] = iv;
       }
-    } else flattened[k] = v;
+    }
+    else flattened[k] = v;
   }
   return flattened;
 }
@@ -280,11 +281,7 @@ export function mergeObject(first, second) {
   }
   // Parse array
   if (Array.isArray(second)) {
-    const result = [];
-    for (const element of second) {
-      result.push(mergeObject({}, element));
-    }
-    return result;
+    return second.map((entry) => mergeObject({}, entry));
   }
   // Parse object
   const result = typeof first === "object" ? first : {};

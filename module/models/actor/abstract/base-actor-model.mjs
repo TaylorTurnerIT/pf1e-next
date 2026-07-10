@@ -41,7 +41,7 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
         console.error(
           "%s [%s] update prevented due to pending fragile migrations.",
           this.parent.name,
-          this.parent.uuid
+          this.parent.uuid,
         );
         return false;
       }

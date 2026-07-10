@@ -74,7 +74,8 @@ export class TokenDocumentPF extends TokenDocument {
     let data;
     try {
       data = super.getBarAttribute(barName, { alternative });
-    } catch {
+    }
+    catch {
       return null; // Foundry API uses null, though they don't test against it
     }
 

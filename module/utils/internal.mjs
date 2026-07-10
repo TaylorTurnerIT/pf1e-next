@@ -18,9 +18,11 @@ export const adjustNumberByStringCommand = (initialValue, cmdStr, maxValue, clea
     let value = parseInt(rawValue);
     if (isNegative) value = -value;
     result = isAbsolute ? value : initialValue + value;
-  } else if (cmdStr === "" && clearValue !== undefined) {
+  }
+  else if (cmdStr === "" && clearValue !== undefined) {
     result = clearValue;
-  } else {
+  }
+  else {
     result = parseFloat(cmdStr || "0");
   }
 
@@ -105,9 +107,9 @@ export function getBuffTargets(type, { actor, item } = {}) {
   const buffTargets = foundry.utils.deepClone(
     Object.fromEntries(
       Object.entries(type === "buffs" ? pf1.config.buffTargets : pf1.config.contextNoteTargets).filter(([_, value]) =>
-        filterFunction(value)
-      )
-    )
+        filterFunction(value),
+      ),
+    ),
   );
 
   // Append individual skills to buff targets
@@ -132,7 +134,8 @@ export function getBuffTargets(type, { actor, item } = {}) {
         };
       }
     }
-  } else {
+  }
+  else {
     for (const [key, { label }] of Object.entries(pf1.config.skills)) {
       buffTargets[`skill.${key}`] = { label, category: "skill", valid: allowSkills };
 
@@ -170,7 +173,8 @@ export function getBuffTargets(type, { actor, item } = {}) {
     if (category === "school") subLabel = pf1.config.spellSchools[subKey];
     else if (category === "action") {
       subLabel = pf1.registry.actions.concentration.get(subKey)?.name ?? subKey;
-    } else subLabel = books[subKey]?.label || subKey;
+    }
+    else subLabel = books[subKey]?.label || subKey;
 
     const fullKey = category ? `${key}.${category}` : key;
     const mainLabel = game.i18n.localize(
@@ -181,7 +185,7 @@ export function getBuffTargets(type, { actor, item } = {}) {
         "cl.book": "PF1.CasterLevel.Label",
         "cl.school": "PF1.CasterLevel.Abbr",
         asf: "PF1.ASF.Label",
-      }[fullKey]
+      }[fullKey],
     );
 
     buffTargets[s] = {
@@ -244,7 +248,7 @@ export function getBuffTargetDictionary(type = "buffs", { actor, item } = {}) {
     {
       buffs: pf1.config.buffTargetCategories,
       contextNotes: pf1.config.contextNoteCategories,
-    }[type]
+    }[type],
   );
 
   const categoryMap = {};
@@ -292,7 +296,8 @@ export function moduleToObject(module) {
   for (const key in module) {
     if (Object.prototype.toString.call(module[key]) === "[object Module]") {
       result[key] = moduleToObject(module[key]);
-    } else {
+    }
+    else {
       result[key] = module[key];
     }
   }
@@ -314,7 +319,8 @@ export function setDefaultSceneScaling(system) {
   if (system === "metric") {
     units = "m";
     scaling = 1.5;
-  } else {
+  }
+  else {
     units = "ft";
     scaling = 5;
   }
@@ -370,16 +376,16 @@ export function uniformUuid(uuid, parent) {
  */
 export function getTemplateTypes() {
   return Object.fromEntries(
-    Object.values(CONST.MEASURED_TEMPLATE_TYPES).map((id) => [id, game.i18n.localize(`TEMPLATE.TYPES.${id}`)])
+    Object.values(CONST.MEASURED_TEMPLATE_TYPES).map((id) => [id, game.i18n.localize(`TEMPLATE.TYPES.${id}`)]),
   );
 }
 
 // Get type or label
 const getResistanceType = (typeId) =>
-  pf1.registry.damageTypes.get(typeId) ??
-  pf1.registry.materials.get(typeId) ??
-  pf1.config.damageResistances[typeId] ??
-  typeId;
+  pf1.registry.damageTypes.get(typeId)
+  ?? pf1.registry.materials.get(typeId)
+  ?? pf1.config.damageResistances[typeId]
+  ?? typeId;
 
 /**
  * Helper function for actor and item energy resistance and damage reduction feedback.
@@ -421,7 +427,7 @@ export function parseAndFormatResistanceEntry(entry, resistanceType) {
       const typeInfo = getResistanceType(t);
       return typeInfo?.shortName || typeInfo?.name || typeInfo;
     }),
-    resistanceType
+    resistanceType,
   );
 }
 
@@ -459,7 +465,7 @@ export function cullEmpty(obj, _path = "") {
 
   if (Array.isArray(obj)) {
     for (const [index, entry] of obj.entries()) {
-      cullEmpty(entry, _path + `${index}`);
+      cullEmpty(entry, `${_path}${index}`);
     }
     return;
   }

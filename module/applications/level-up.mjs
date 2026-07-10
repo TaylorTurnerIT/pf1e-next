@@ -200,7 +200,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
             return this.added !== 0;
           },
         },
-      ])
+      ]),
     );
 
     // By default hide NPCs for GMs
@@ -304,7 +304,8 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     if (this.levelUp.isMythic) {
       const tier = this.levelUp.level.tier.total;
       this.levelUp.abilityScore.new = pf1.config.tierAbilityScores[tier] ?? 0;
-    } else {
+    }
+    else {
       const hd = this.levelUp.level.hd.total;
       this.levelUp.abilityScore.new = pf1.config.levelAbilityScores[hd] ?? 0;
     }
@@ -493,7 +494,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     await Promise.all(
       this.item.system.links?.supplements
         ?.filter(filterFunc)
-        ?.map((supplement) => addItemAssociations(supplement, filterFunc)) ?? []
+        ?.map((supplement) => addItemAssociations(supplement, filterFunc)) ?? [],
     );
 
     /**
@@ -507,13 +508,13 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
         .filter(
           (i) =>
             // Only items that allow supplement levels
-            i.system.constructor.metadata?.supplementLevel &&
+            i.system.constructor.metadata?.supplementLevel
             // Only items associated with this class
-            i.system.class === this.item.system.tag &&
+            && i.system.class === this.item.system.tag
             // Only items with at least one supplement gained at current level
-            i.system.links?.supplements?.some(filterFunc)
+            && i.system.links?.supplements?.some(filterFunc),
         )
-        .map((i) => addItemAssociations(i, filterFunc))
+        .map((i) => addItemAssociations(i, filterFunc)),
     );
 
     this.levelUp.associations = classAssocs;
@@ -762,8 +763,8 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     if (current > 0) return null;
 
     // Next ability score
-    const gains = Object.entries(table)
-      .map(([level, gained]) => Number(level))
+    const gains = Object.keys(table)
+      .map(Number)
       .find((level) => level > hdt);
 
     return gains;
@@ -1128,7 +1129,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     const dieSize = this.item.system.hd;
     switch (type) {
       case "static":
-        return `${dieSize}`;
+        return String(dieSize);
       default:
         return `1d${dieSize}`;
     }
@@ -1382,13 +1383,13 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
         // Update previous change
         if (change && /^\d+$/.test(change.formula)) {
           const prevValue = parseInt(change.formula);
-          changes[change.id] = { formula: `${prevValue + value}` };
+          changes[change.id] = { formula: String(prevValue + value) };
         }
         // Add new change
         else {
           const change = new pf1.models.components.Change({
             target,
-            formula: `${value}`,
+            formula: String(value),
             type: "untypedPerm",
           }).toObject();
 
@@ -1413,7 +1414,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
 
         changes[id] = new pf1.models.components.Change({
           target,
-          formula: `${formula}`,
+          formula: String(formula),
           type: "untypedPerm",
         }).toObject();
       }
@@ -1428,7 +1429,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
             },
           },
         },
-        { inplace: false }
+        { inplace: false },
       );
 
       return { itemData, update: false };
@@ -1453,7 +1454,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     const messageData = {
       content: await foundry.applications.handlebars.renderTemplate(
         "systems/pf1/templates/chat/level-up.hbs",
-        templateData
+        templateData,
       ),
       style: CONST.CHAT_MESSAGE_STYLES.OTHER,
       speaker: ChatMessage.implementation.getSpeaker({ actor: this.actor, token: this.#token }),

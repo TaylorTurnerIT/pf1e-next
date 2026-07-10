@@ -8,8 +8,8 @@
  * - U+000A is skipped since it's LF
  */
 
-// biome-ignore lint/suspicious/noControlCharactersInRegex: the very point of the expression
-const NONPRINTING_REGEX = /[\u0000-\u0009\u0010-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]/g;
+// eslint-disable-next-line no-control-regex
+const NONPRINTING_REGEX = /[\u{0}-\u{9}\u{10}-\u{1f}\u{7f}\u{200b}-\u{200f}\u{202a}-\u{202e}\u{2060}-\u{206f}\u{feff}]/gu;
 
 export default {
   meta: {
@@ -27,7 +27,6 @@ export default {
       Program(_node) {
         const source = context.sourceCode.getText();
         let match;
-        // biome-ignore lint/suspicious/noAssignInExpressions: too complex otherwise
         while ((match = NONPRINTING_REGEX.exec(source)) !== null) {
           const loc = context.sourceCode.getLocFromIndex(match.index);
           context.report({

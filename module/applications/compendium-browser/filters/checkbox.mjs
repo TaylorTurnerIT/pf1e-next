@@ -81,10 +81,12 @@ export class CheckboxFilter extends BaseFilter {
           if (innerKey === labelKey) continue;
           choices.set(innerKey, { key: innerKey, label: innerValue });
         }
-      } else {
+      }
+      else {
         if (typeof value === "object" && value[labelKey]) {
           choices.set(key, { key, label: value[labelKey] });
-        } else if (typeof value === "string") {
+        }
+        else if (typeof value === "string") {
           choices.set(key, { key, label: value });
         }
       }
@@ -154,7 +156,7 @@ export class CheckboxFilter extends BaseFilter {
         if (data == null) return [];
         if (typeof data === "string" && data.trim() === "") return [];
         return [data];
-      })
+      }),
     );
 
     const autoLocalize = this.constructor.localizeChoices;
@@ -174,7 +176,7 @@ export class CheckboxFilter extends BaseFilter {
       [...observedValues]
         .map((key) => ({ key, label: localize(key) }))
         .sort((a, b) => collator.compare(a.label, b.label))
-        .map((choice) => [`${choice.key}`, choice])
+        .map((choice) => [String(choice.key), choice]),
     );
   }
 
@@ -220,11 +222,14 @@ export class CheckboxFilter extends BaseFilter {
     const testMethod = this.booleanOperator === BOOLEAN_OPERATOR.OR ? "some" : "every";
     if (Array.isArray(data)) {
       return activeChoices[testMethod]((choice) => data.includes(choice.key));
-    } else if (data instanceof Set) {
+    }
+    else if (data instanceof Set) {
       return activeChoices[testMethod]((choice) => data.has(choice.key));
-    } else if (typeof data === "object" && data !== null) {
+    }
+    else if (typeof data === "object" && data !== null) {
       return activeChoices[testMethod]((choice) => choice.key in data && data[choice.key] !== false);
-    } else {
+    }
+    else {
       return activeChoices.some((choice) => data === choice.key);
     }
   }
@@ -258,13 +263,13 @@ export class CheckboxFilter extends BaseFilter {
       ?.addEventListener("input", (event) => this._debouncedFilterChoices(event, html));
 
     html.addEventListener("change", (event) => {
-      if (event.target.type === "checkbox") {
-        const checkbox = event.target;
-        const { key } = checkbox.dataset;
-        if (key) {
-          this.toggleChoice(key, checkbox.checked);
-          this.compendiumBrowser.render();
-        }
+      if (event.target.type !== "checkbox") return;
+
+      const checkbox = event.target;
+      const { key } = checkbox.dataset;
+      if (key) {
+        this.toggleChoice(key, checkbox.checked);
+        this.compendiumBrowser.render();
       }
     });
   }
@@ -289,7 +294,7 @@ export class CheckboxFilter extends BaseFilter {
         key: "label",
         threshold: 0.5,
       })
-      .map((result) => `${result.obj.key}`);
+      .map((result) => String(result.obj.key));
     const choiceSet = new Set(matchingChoices);
 
     for (const li of html.querySelectorAll("li.filter-choice")) {

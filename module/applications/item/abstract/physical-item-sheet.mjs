@@ -111,7 +111,7 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
       };
       context.descriptionHTML.creation = await CONFIG.ux.TextEditor.enrichHTML(
         system.creation.description,
-        enrichOptions
+        enrichOptions,
       );
       context.creation.empty = false;
     }
@@ -170,7 +170,7 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
           min: 0,
           step: 0.01,
         },
-      }
+      },
     );
 
     // Add price
@@ -207,9 +207,10 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
             min: 0,
             step: 0.01,
           },
-        }
+        },
       );
-    } else if (context.showIdentified) {
+    }
+    else if (context.showIdentified) {
       context.sidebarFields.push({
         sort: 5_000,
         isNumber: true,
@@ -225,7 +226,8 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
           step: 0.01,
         },
       });
-    } else {
+    }
+    else {
       context.sidebarFields.push({
         sort: 5_000,
         isNumber: true,
@@ -290,7 +292,7 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
             min: 0,
             step: 1,
           },
-        }
+        },
       );
     }
 
@@ -322,7 +324,7 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
         label: game.i18n.localize("PF1.Carried"),
         value: system.carried || system.implanted || false,
         disabled: item.inContainer || system.implanted || false,
-      }
+      },
     );
 
     // Add identified flag for GM
@@ -394,7 +396,7 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
         haveMultiplier: mult !== 1,
         unit,
         ...system.weight.converted,
-      }
+      },
     );
 
     content.push(html);
@@ -442,7 +444,7 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
           base: pf1.utils.currency.format({ [baseUnit]: base }, { html: true }),
           one: pf1.utils.currency.format({ [baseUnit]: one }, { html: true }),
         },
-      }
+      },
     );
 
     content.push(html);
@@ -473,7 +475,8 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
         const value = this._relativeInput(name, "weight.value", system, { current, decimals: 2, quantity: true });
         if (value === null) {
           system.weight.value = undefined;
-        } else {
+        }
+        else {
           system.weight.value = pf1.utils.convertWeightBack(system.weight.value);
         }
       }
@@ -483,7 +486,8 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
         const value = this._relativeInput(name, "weight.reduction.value", system, { min: 0, decimals: 2, current });
         if (value === null) {
           system.weight.reduction.value = undefined;
-        } else {
+        }
+        else {
           system.weight.reduction.value = pf1.utils.convertWeightBack(system.weight.reduction.value);
         }
       }

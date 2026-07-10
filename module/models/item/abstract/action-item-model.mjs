@@ -28,7 +28,7 @@ export class ActionItemModel extends BaseItemModel {
           text: new fields.HTMLField(),
           type: new fields.StringField({ choices: ["footer", "effect"], initial: "footer" }),
         }),
-        { ...optional }
+        { ...optional },
       ),
       actions: new fields.TypedObjectField(new fields.EmbeddedDataField(pf1.models.components.Action), {
         required: false,
@@ -99,7 +99,8 @@ export class ActionItemModel extends BaseItemModel {
     if (source.actions) {
       if (foundry.utils.isEmpty(source.actions)) {
         delete source.actions;
-      } else {
+      }
+      else {
         for (const act of Object.values(source.actions)) {
           pf1.models.components.Action.pruneData(act);
         }
@@ -188,7 +189,7 @@ export class ActionItemModel extends BaseItemModel {
       {
         since: "PF1 vNEXT",
         until: "PF1 vNEXT+1",
-      }
+      },
     );
     return Object.values(this.notes)
       .filter((n) => n.type === "footer")
@@ -206,7 +207,7 @@ export class ActionItemModel extends BaseItemModel {
       {
         since: "PF1 vNEXT",
         until: "PF1 vNEXT+1",
-      }
+      },
     );
     return Object.values(this.notes)
       .filter((n) => n.type === "effect")

@@ -53,10 +53,10 @@ export class SensesSelector extends HandlebarsApplicationMixin(DocumentSheetV2) 
   _canRender(options) {
     // Prevent render on document update
     if (
-      options?.renderContext === `update${this.document.documentName}` &&
-      options.renderData &&
+      options?.renderContext === `update${this.document.documentName}`
+      && options.renderData
       // Does not detect -= nor == logic
-      !foundry.utils.hasProperty(options.renderData, "system.traits.senses")
+      && !foundry.utils.hasProperty(options.renderData, "system.traits.senses")
     )
       return false;
 
@@ -92,10 +92,10 @@ export class SensesSelector extends HandlebarsApplicationMixin(DocumentSheetV2) 
           editable,
           actor: this.actor,
           noSystemVision:
-            !pf1.settings.vision ||
-            (actor.token?.getFlag("pf1", "customVisionRules") ??
-              actor.prototypeToken?.getFlag("pf1", "customVisionRules")) ||
-            false,
+            !pf1.settings.vision
+            || (actor.token?.getFlag("pf1", "customVisionRules")
+              ?? actor.prototypeToken?.getFlag("pf1", "customVisionRules"))
+            || false,
           senses,
           isMetric,
           gridUnits: isMetric ? pf1.config.measureUnitsShort.m : pf1.config.measureUnitsShort.ft,

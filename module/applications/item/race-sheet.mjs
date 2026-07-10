@@ -95,7 +95,7 @@ export class RaceSheetPF extends ItemSheetPF {
     event.preventDefault();
 
     let app = Object.values(this.item.apps).find(
-      (o) => o instanceof pf1.applications.SpeedEditor && o.document === this.item
+      (o) => o instanceof pf1.applications.SpeedEditor && o.document === this.item,
     );
     app ??= new pf1.applications.SpeedEditor({ document: this.item });
     app.render({ force: true, focus: true });

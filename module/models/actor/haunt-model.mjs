@@ -221,7 +221,7 @@ export class HauntModel extends BaseActorModel {
         type: "untypedPerm",
         flavor: game.i18n.localize("PF1.BAB.Label"),
         builtIn: true,
-      })
+      }),
     );
   }
 
@@ -272,7 +272,8 @@ export class HauntModel extends BaseActorModel {
     try {
       const crTotal = this.details.cr.total;
       newXP = pf1.utils.CR.getXP(crTotal);
-    } catch {
+    }
+    catch {
       newXP = pf1.utils.CR.getXP(1);
     }
 
@@ -359,11 +360,14 @@ export class HauntModel extends BaseActorModel {
     const cl = this.details.cl;
     if (cl < 1) {
       return 0;
-    } else if (cl < 6) {
+    }
+    else if (cl < 6) {
       return 1;
-    } else if (cl < 12) {
+    }
+    else if (cl < 12) {
       return 2;
-    } else if (cl < 21) {
+    }
+    else if (cl < 21) {
       return 3;
     }
     return 4;

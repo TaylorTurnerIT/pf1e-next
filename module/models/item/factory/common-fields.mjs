@@ -11,7 +11,7 @@ export function resource() {
         rechargeFormula: new pf1.models.fields.FormulaField(),
         source: new fields.StringField({ required: false }),
       },
-      { required: false, initial: undefined }
+      { required: false, initial: undefined },
     ),
   };
 }
@@ -26,7 +26,7 @@ export function ammo() {
         misfire: new fields.NumberField({ min: 0, integer: true, required: false, initial: undefined }),
         explode: new fields.NumberField({ min: 0, integer: true, required: false, initial: undefined }),
       },
-      { required: false, initial: undefined }
+      { required: false, initial: undefined },
     ),
   };
 }
@@ -40,18 +40,18 @@ export function material() {
             value: new fields.StringField({ required: false, initial: undefined }),
             custom: new fields.BooleanField({ required: false, initial: undefined }),
           },
-          { required: false, initial: undefined }
+          { required: false, initial: undefined },
         ),
         normal: new fields.SchemaField(
           {
             value: new fields.StringField({ required: false, initial: undefined }),
             custom: new fields.BooleanField({ required: false, initial: undefined }),
           },
-          { required: false, initial: undefined }
+          { required: false, initial: undefined },
         ),
         addon: new fields.SetField(new fields.StringField({ required: true, blank: false })),
       },
-      { required: false, initial: undefined }
+      { required: false, initial: undefined },
     ),
     alignments: new fields.TypeDataField(new fields.BooleanField({ required: false, initial: undefined }), {
       required: false,

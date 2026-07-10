@@ -47,13 +47,13 @@ if (import.meta.hot) {
       }
 
       pf1.utils.renderApplications({ systemOnly: true });
-    }
+    },
   );
 
   import.meta.hot.on("hotReload:pf1:css", () => {
     const path = "systems/pf1/pf1.css";
     // Partial copy of Foundry's CSS hot reload handling
-    const pathRegex = new RegExp(`@import "${path}(?:\\?[^"]+)?"`);
+    const pathRegex = new RegExp(String.raw`@import "${path}(?:\?[^"]+)?"`);
     for (const style of document.head.querySelectorAll("style")) {
       const [match] = style.textContent.match(pathRegex) ?? [];
       if (match) {
@@ -65,6 +65,7 @@ if (import.meta.hot) {
 
   import.meta.hot.on("vite:beforeFullReload", (payload) => {
     // HACK: Prevent _all_ full-reloading by redirecting reload to invalid path if reloads are disabled
+    // eslint-disable-next-line unicorn/prefer-early-return
     if (import.meta.env.VITE_NO_RELOAD) {
       payload.path = "noReload.html";
       throw "Reload prevented, VITE_NO_RELOAD is set"; // This no longer prevents reload, but signals to client it was attempted

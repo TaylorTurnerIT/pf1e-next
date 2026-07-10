@@ -43,7 +43,7 @@ export class PhysicalItemModel extends ActionItemModel {
           offset: new fields.NumberField({ integer: true, max: 0, ...optional }),
           base: new fields.NumberField({ integer: true, min: 0, ...optional }),
         },
-        { ...optional }
+        { ...optional },
       ),
       broken: new fields.BooleanField({ ...optional }),
       hardness: new fields.NumberField({ integer: true, min: 0, ...optional }),
@@ -53,7 +53,7 @@ export class PhysicalItemModel extends ActionItemModel {
         {
           value: new fields.NumberField({ min: 0 }, { ...optional }),
         },
-        { ...optional }
+        { ...optional },
       ),
       price: getPriceStructure(),
       size: new fields.StringField({ blank: false, ...optional }),
@@ -72,7 +72,7 @@ export class PhysicalItemModel extends ActionItemModel {
           price: getPriceStructure(),
           name: new fields.StringField({ ...optional }),
         },
-        { ...optional }
+        { ...optional },
       ),
       cl: new fields.NumberField({ integer: true, min: 0, nullable: true, ...optional }),
       aura: new fields.SchemaField(
@@ -80,7 +80,7 @@ export class PhysicalItemModel extends ActionItemModel {
           custom: new fields.BooleanField({ ...optional }),
           school: new fields.StringField({ ...optional }),
         },
-        { ...optional }
+        { ...optional },
       ),
       // Construction, alchemical recipe, etc.
       creation: new fields.SchemaField(
@@ -91,12 +91,12 @@ export class PhysicalItemModel extends ActionItemModel {
               value: new fields.NumberField({ min: 0 }),
               unit: new fields.StringField({ blank: false }),
             },
-            { ...optional }
+            { ...optional },
           ),
           description: new fields.HTMLField({ ...optional }),
           // TODO: Time, Tools, and others...
         },
-        { ...optional }
+        { ...optional },
       ),
     };
 
@@ -120,10 +120,10 @@ export class PhysicalItemModel extends ActionItemModel {
 
     // Items for NPCs should be unidentified by default if unknown
     if (
-      data.system?.identified === undefined &&
-      actor && // Has actor, ignore otherwise
-      actor.type !== "character" && // Any NPCs
-      !actor.hasPlayerOwner // Player owned actors ignore this
+      data.system?.identified === undefined
+      && actor // Has actor, ignore otherwise
+      && actor.type !== "character" // Any NPCs
+      && !actor.hasPlayerOwner // Player owned actors ignore this
     ) {
       extraData.identified = false;
     }
@@ -310,7 +310,8 @@ export class PhysicalItemModel extends ActionItemModel {
       if (Number.isFinite(weight)) {
         source.weight = {};
         source.weight.value = weight;
-      } else if (weight == null || typeof weight !== "object") {
+      }
+      else if (weight == null || typeof weight !== "object") {
         // Convert any other values to just 0 weight, e.g. null
         source.weight = {};
         source.weight.value = 0;
@@ -590,7 +591,8 @@ export class PhysicalItemModel extends ActionItemModel {
     // Add own charges
     if (this.isSingleUse) {
       return this.parent.update({ "system.quantity": this.quantity + value });
-    } else {
+    }
+    else {
       if ("uses" in this.schema.fields) {
         return this.parent.update({ "system.uses.value": this.uses.value + value });
       }
@@ -677,7 +679,8 @@ export class PhysicalItemModel extends ActionItemModel {
       if (identified) {
         const rate = pf1.config.currency.rate[this.price.unit || standardUnit] ?? 1;
         baseValue = this.price.base * rate;
-      } else {
+      }
+      else {
         const rate = pf1.config.currency.rate[this.unidentified.price.unit || standardUnit] ?? 1;
         baseValue = this.unidentified.price.base * rate;
       }
@@ -849,7 +852,8 @@ export class PhysicalItemModel extends ActionItemModel {
             type: "flat",
             value: mprice.flat * sRate,
           });
-        } else if (mprice.perPound) {
+        }
+        else if (mprice.perPound) {
           parts.push({
             id: "material.perPound",
             label: material.name,
@@ -912,7 +916,8 @@ export class PhysicalItemModel extends ActionItemModel {
           type: "mult",
           value: pf1.config.costMultipliers.depleted,
         });
-      } else {
+      }
+      else {
         parts.push({
           id: "timeworn",
           label: "PF1.TimewornDepleted",
@@ -954,7 +959,7 @@ export class PhysicalItemModel extends ActionItemModel {
     let mod = 0;
 
     if (this.components) {
-      for (const [cId, component] of Object.entries(this.components)) {
+      for (const component of Object.values(this.components)) {
         if (component.price?.enh) {
           mod += component.price.enh;
         }

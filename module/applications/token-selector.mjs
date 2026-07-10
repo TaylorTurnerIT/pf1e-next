@@ -47,7 +47,7 @@ export class TokenSelector extends AbstractDocumentSelector {
           const doc = this.documents.find((d) => d.id === documentId);
           doc?.object?._onHoverIn(event, { hoverOutOthers: false });
         },
-        { passive: true, signal: this.#controller.signal }
+        { passive: true, signal: this.#controller.signal },
       );
       el.addEventListener(
         "pointerleave",
@@ -55,7 +55,7 @@ export class TokenSelector extends AbstractDocumentSelector {
           const doc = this.documents.find((d) => d.id === documentId);
           doc?.object?._onHoverOut(event);
         },
-        { passive: true, signal: this.#controller.signal }
+        { passive: true, signal: this.#controller.signal },
       );
     }
   }
@@ -102,10 +102,10 @@ export class TokenSelector extends AbstractDocumentSelector {
     let allies, foes, neutral, secret;
     if (this.options.filter) {
       [targetList, allies] = targetList.partition(
-        (t) => this.options.filter?.(this.options.reference, t, "friendly") ?? true
+        (t) => this.options.filter?.(this.options.reference, t, "friendly") ?? true,
       );
       [targetList, foes] = targetList.partition(
-        (t) => this.options.filter?.(this.options.reference, t, "hostile") ?? true
+        (t) => this.options.filter?.(this.options.reference, t, "hostile") ?? true,
       );
     }
 
@@ -120,8 +120,8 @@ export class TokenSelector extends AbstractDocumentSelector {
      */
     const formatDocuments = (documents) =>
       documents.map((d) => {
-        const canDisplay =
-          d.isOwner || [CONST.TOKEN_DISPLAY_MODES.ALWAYS, CONST.TOKEN_DISPLAY_MODES.HOVER].includes(d.displayName);
+        const canDisplay
+          = d.isOwner || [CONST.TOKEN_DISPLAY_MODES.ALWAYS, CONST.TOKEN_DISPLAY_MODES.HOVER].includes(d.displayName);
 
         return {
           id: d.id,

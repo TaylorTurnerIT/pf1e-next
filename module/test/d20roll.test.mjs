@@ -88,7 +88,8 @@ export function registerD20RollTests() {
             const formula = "+";
             try {
               await rollD20(formula);
-            } catch (err) {
+            }
+            catch (err) {
               expect(err instanceof Error).to.be.true;
               // expect(err.message).to.equal(`Invalid D20RollPF formula provided: ${formula} `);
               return;
@@ -183,7 +184,7 @@ export function registerD20RollTests() {
                 subject: { test: true },
                 chatTemplateData: { properties: [{ header: "Tprops", value: [{ text: "proptest" }] }] },
                 noSound: true,
-              }
+              },
             );
             messages.push(message);
             expect(message).to.be.an.instanceof(ChatMessage);
@@ -199,7 +200,7 @@ export function registerD20RollTests() {
             expect(element.querySelector(".flavor-text").textContent).to.include("Test");
             expect(element.querySelector(".flavor-text i.abnormal.take-x")).to.exist;
             expect(element.querySelector(".flavor-text i.abnormal.take-x").dataset.tooltip).to.equal(
-              game.i18n.format("PF1.TakeX", { number: 12 })
+              game.i18n.format("PF1.TakeX", { number: 12 }),
             );
             expect(element.querySelector(".tag-list .tag").textContent).to.include("proptest");
           });
@@ -270,13 +271,13 @@ export function registerD20RollTests() {
           expect(messageElement.querySelector(".flavor-text").textContent).to.include("Test");
           expect(messageElement.querySelector(".flavor-text i.abnormal.take-x")).to.exist;
           expect(messageElement.querySelector(".flavor-text i.abnormal.take-x").dataset.tooltip).to.equal(
-            game.i18n.format("PF1.TakeX", { number: 13 })
+            game.i18n.format("PF1.TakeX", { number: 13 }),
           );
         });
       });
     },
     {
       displayName: "PF1: Roll – D20RollPF",
-    }
+    },
   );
 }

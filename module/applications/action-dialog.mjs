@@ -376,10 +376,10 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
         boolean: new fields.BooleanField(),
       },
       canMultiAttack:
-        this.attacks.length > 1 ||
-        this.features.has("haste") ||
-        this.features.has("rapidShot") ||
-        this.features.has("manyshot"),
+        this.attacks.length > 1
+        || this.features.has("haste")
+        || this.features.has("rapidShot")
+        || this.features.has("manyshot"),
     };
 
     if (context.maxIncrement > 1) {
@@ -462,9 +462,10 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
           label: "PF1.FullAttack",
           action: "fullAttack",
           class: "use full",
-        }
+        },
       );
-    } else {
+    }
+    else {
       context.buttons.push({
         type: "submit",
         label: "PF1.Use.Verb",
@@ -586,9 +587,11 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
       case "INPUT":
         if (target.classList.contains("attribute")) {
           this._onChangeAttribute(event, target);
-        } else if (target.classList.contains("flag")) {
+        }
+        else if (target.classList.contains("flag")) {
           this._onToggleFlag(event, target);
-        } else if (target.classList.contains("conditional")) {
+        }
+        else if (target.classList.contains("conditional")) {
           this._onToggleConditional(event, target);
         }
         break;
@@ -692,7 +695,8 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
       attack.attackBonusTotal = 0;
       this.attacks.splice(place, 0, attack);
       this.setAttackAmmo(place, this.action.item.system.ammo?.default);
-    } else {
+    }
+    else {
       this.attacks.findSplice((o) => o.type === type);
     }
   }
@@ -734,8 +738,8 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     if (isOpen && !CSS.supports("top", "anchor(bottom)")) {
       const rect = target.getBoundingClientRect();
       menu.style.position = "absolute";
-      menu.style.top = `${rect.bottom + globalThis.scrollY}px`;
-      menu.style.left = `${rect.left + globalThis.scrollX}px`;
+      menu.style.top = `${rect.bottom + scrollY}px`;
+      menu.style.left = `${rect.left + scrollX}px`;
     }
   }
 
@@ -824,7 +828,8 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
         await this.item.update({ "system.ammo.default": _del });
         if (this.item.system.ammo?.default) return; // Failed to set ammo
       }
-    } else {
+    }
+    else {
       if (this.item.system.ammo?.default !== ammoId) {
         await this.item.update({ "system.ammo.default": ammoId });
         if (this.item.system.ammo?.default !== ammoId) return; // Failed to set ammo
@@ -1054,7 +1059,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
       {
         since: "PF1 vNEXT",
         until: "PF1 vNEXT+1",
-      }
+      },
     );
 
     this.render(true);

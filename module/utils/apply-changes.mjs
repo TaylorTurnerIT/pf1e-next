@@ -19,7 +19,7 @@ const CACHE = {
 export const applyChanges = (actor, { simple = false } = {}) => {
   /** @type {pf1.models.components.Change[]} */
   const changes = actor.changes.filter(
-    (change) => change.target?.length && !!pf1.config.buffTargets[change.target]?.simple === simple
+    (change) => change.target?.length && !!pf1.config.buffTargets[change.target]?.simple === simple,
   );
 
   const targets = getSortChangePriority(actor);
@@ -178,7 +178,7 @@ export function getChangeFlat(actor, target, modifierType, value) {
       result.push(
         "system.traits.ageCategory.value",
         "system.traits.ageCategory.mental",
-        "system.traits.ageCategory.physical"
+        "system.traits.ageCategory.physical",
       );
       break;
     case "ageCategoryMental":
@@ -205,14 +205,14 @@ export function getChangeFlat(actor, target, modifierType, value) {
           result.push(
             "system.attributes.ac.flatFooted.total",
             "system.attributes.cmd.total",
-            "system.attributes.cmd.flatFootedTotal"
+            "system.attributes.cmd.flatFootedTotal",
           );
           break;
         case undefined:
           result.push(
             "system.attributes.ac.flatFooted.total",
             "system.attributes.cmd.total",
-            "system.attributes.cmd.flatFootedTotal"
+            "system.attributes.cmd.flatFootedTotal",
           );
           break;
         default:
@@ -324,7 +324,7 @@ export function getChangeFlat(actor, target, modifierType, value) {
       result.push(
         "system.attributes.savingThrows.fort.total",
         "system.attributes.savingThrows.ref.total",
-        "system.attributes.savingThrows.will.total"
+        "system.attributes.savingThrows.will.total",
       );
       break;
     case "fort":
@@ -376,7 +376,7 @@ export function getChangeFlat(actor, target, modifierType, value) {
         "system.skills.kna.mod",
         "system.skills.kno.mod",
         "system.skills.kpl.mod",
-        "system.skills.kre.mod"
+        "system.skills.kre.mod",
       );
       break;
     case "reach":
@@ -469,43 +469,43 @@ export function getChangeFlat(actor, target, modifierType, value) {
         "system.abilities.int.checkMod",
         "system.abilities.wis.checkMod",
         "system.abilities.cha.checkMod",
-        ...(system.attributes?.init?.ability ? ["system.attributes.init.total"] : [])
+        ...(system.attributes?.init?.ability ? ["system.attributes.init.total"] : []),
       );
       break;
     case "strChecks":
       result.push(
         "system.abilities.str.checkMod",
-        ...(system.attributes?.init?.ability === "str" ? ["system.attributes.init.total"] : [])
+        ...(system.attributes?.init?.ability === "str" ? ["system.attributes.init.total"] : []),
       );
       break;
     case "dexChecks":
       result.push(
         "system.abilities.dex.checkMod",
-        ...(system.attributes?.init?.ability === "dex" ? ["system.attributes.init.total"] : [])
+        ...(system.attributes?.init?.ability === "dex" ? ["system.attributes.init.total"] : []),
       );
       break;
     case "conChecks":
       result.push(
         "system.abilities.con.checkMod",
-        ...(system.attributes?.init?.ability === "con" ? ["system.attributes.init.total"] : [])
+        ...(system.attributes?.init?.ability === "con" ? ["system.attributes.init.total"] : []),
       );
       break;
     case "intChecks":
       result.push(
         "system.abilities.int.checkMod",
-        ...(system.attributes?.init?.ability === "int" ? ["system.attributes.init.total"] : [])
+        ...(system.attributes?.init?.ability === "int" ? ["system.attributes.init.total"] : []),
       );
       break;
     case "wisChecks":
       result.push(
         "system.abilities.wis.checkMod",
-        ...(system.attributes?.init?.ability === "wis" ? ["system.attributes.init.total"] : [])
+        ...(system.attributes?.init?.ability === "wis" ? ["system.attributes.init.total"] : []),
       );
       break;
     case "chaChecks":
       result.push(
         "system.abilities.cha.checkMod",
-        ...(system.attributes?.init?.ability === "cha" ? ["system.attributes.init.total"] : [])
+        ...(system.attributes?.init?.ability === "cha" ? ["system.attributes.init.total"] : []),
       );
       break;
     case "allSpeeds":
@@ -723,7 +723,8 @@ export function getChangeFlat(actor, target, modifierType, value) {
         if (skillData.subSkills?.[subSklKey]) {
           result.push(`system.skills.${sklKey}.subSkills.${subSklKey}.mod`);
         }
-      } else {
+      }
+      else {
         result.push(`system.skills.${sklKey}.mod`);
         if (spread) {
           for (const subSklKey of Object.keys(skillData.subSkills ?? {})) {

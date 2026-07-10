@@ -25,7 +25,7 @@ export const createTestActor = async (data = {}) => {
         },
       },
     },
-    data
+    data,
   );
 
   return Actor.implementation.create(createData);

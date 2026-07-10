@@ -97,7 +97,8 @@ export class MapEditor extends HandlebarsApplicationMixin(Application) {
 
     if (this.document) {
       this.entries ??= foundry.utils.getProperty(this.document.toObject(), this.path) ?? {};
-    } else {
+    }
+    else {
       this.entries ??= { ...this.options.entries };
     }
 

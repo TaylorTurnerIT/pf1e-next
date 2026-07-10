@@ -407,8 +407,8 @@ class SquareGridHighlight extends GridHighlight {
         this.userLimit, // arbitrary limit to enhance performance on large canvases
         Math.max(
           canvas.dimensions.width / canvas.dimensions.distancePixels,
-          canvas.dimensions.height / canvas.dimensions.distancePixels
-        ) + ftDistance
+          canvas.dimensions.height / canvas.dimensions.distancePixels,
+        ) + ftDistance,
       );
       const rangeIncrements = this._range.maxIncrements;
       for (let a = 1; a < rangeIncrements; a++) {
@@ -551,7 +551,8 @@ class SquareGridHighlight extends GridHighlight {
     let dist;
     if (useReachRule && range === this.#reachRule) {
       dist = this.gridAlt.measurePath([p0, p1]).distance;
-    } else {
+    }
+    else {
       dist = this.grid.measurePath([p0, p1]).distance;
     }
 
@@ -595,8 +596,8 @@ class HexGridHighlight extends GridHighlight {
         this.userLimit,
         Math.max(
           canvas.dimensions.width / canvas.dimensions.distancePixels,
-          canvas.dimensions.height / canvas.dimensions.distancePixels
-        ) + ftDistance
+          canvas.dimensions.height / canvas.dimensions.distancePixels,
+        ) + ftDistance,
       );
       const rangeIncrements = this._range.maxIncrements;
       for (let a = 1; a < rangeIncrements; a++) {
@@ -743,7 +744,7 @@ export function showAttackReach(token, action) {
     {
       since: "PF1 vNEXT",
       until: "PF1 vNEXT+1",
-    }
+    },
   );
   render(token, action);
 }
@@ -792,7 +793,7 @@ export function clearHighlight() {
     {
       since: "PF1 vNEXT",
       until: "PF1 vNEXT+1",
-    }
+    },
   );
 
   return clear();

@@ -69,22 +69,22 @@ export class ClassModel extends BaseItemModel {
               value: new fields.NumberField({ min: 0, integer: true, initial: 0 }),
               notes: new fields.StringField(),
             },
-            { ...optionalObject }
+            { ...optionalObject },
           ),
           hp: new fields.SchemaField(
             {
               value: new fields.NumberField({ min: 0, integer: true, initial: 0 }),
             },
-            { ...optionalObject }
+            { ...optionalObject },
           ),
           skill: new fields.SchemaField(
             {
               value: new fields.NumberField({ min: 0, integer: true, initial: 0 }),
             },
-            { ...optionalObject }
+            { ...optionalObject },
           ),
         },
-        { ...optionalObject }
+        { ...optionalObject },
       ),
       wealth: new FormulaField(), // Starting wealth
       alignment: new fields.StringField(), // Alignment restrictions
@@ -99,7 +99,7 @@ export class ClassModel extends BaseItemModel {
           offset: new fields.NumberField({ required: false, integer: true }),
           cantrips: new fields.BooleanField({ required: false, initial: true }),
         },
-        { ...optionalObject }
+        { ...optionalObject },
       ),
     };
 
@@ -329,7 +329,8 @@ export class ClassModel extends BaseItemModel {
       const saveType = saveData.value;
       if (saveType === "custom") {
         formula = saveData.custom || "0";
-      } else {
+      }
+      else {
         formula = saveFormulas[classType][saveType];
       }
       if (formula == null) formula = "0";
@@ -344,12 +345,14 @@ export class ClassModel extends BaseItemModel {
     let formula;
     if (this.bab === "custom") {
       formula = this.babFormula;
-    } else {
+    }
+    else {
       formula = babFormulas[this.bab];
     }
     if (formula?.length) {
       this.babBase = RollPF.safeRollSync(formula, { level: this.level, hitDice: this.hitDice }).total;
-    } else {
+    }
+    else {
       this.babBase = 0;
     }
   }
@@ -366,25 +369,25 @@ export class ClassModel extends BaseItemModel {
   }
 
   _prepareChanges() {
-    if (this.babBase) {
-      const id = "bab-base";
-      this.parent.changes.set(
-        id,
-        new pf1.models.components.MetaChange(
-          {
-            _id: id,
-            value: this.babBase,
-            target: "bab",
-            // TODO: Force display to be human friendly fractional
-            type: "untyped",
-            builtIn: true,
-          },
-          {
-            parent: this.parent,
-          }
-        )
-      );
-    }
+    if (!this.babBase) return;
+
+    const id = "bab-base";
+    this.parent.changes.set(
+      id,
+      new pf1.models.components.MetaChange(
+        {
+          _id: id,
+          value: this.babBase,
+          target: "bab",
+          // TODO: Force display to be human friendly fractional
+          type: "untyped",
+          builtIn: true,
+        },
+        {
+          parent: this.parent,
+        },
+      ),
+    );
   }
 
   /**

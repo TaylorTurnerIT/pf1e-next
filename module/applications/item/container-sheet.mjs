@@ -184,10 +184,10 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
     const coinage = pf1.utils.currency.merge(system.currency);
 
     const cpValue = system.getValue({ recursive: true }) - system.getValue({ recursive: false }) - coinage;
-    const cpSellValue =
-      system.getValue({ recursive: true, type: "resale" }) -
-      system.getValue({ recursive: false, type: "resale" }) -
-      coinage;
+    const cpSellValue
+      = system.getValue({ recursive: true, type: "resale" })
+        - system.getValue({ recursive: false, type: "resale" })
+        - coinage;
 
     context.totalValue = pf1.utils.currency.uniform(cpValue);
     context.sellValue = pf1.utils.currency.uniform(cpSellValue);
@@ -241,7 +241,8 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
         this._prepareItemForSection(itemData, section);
         section.items ??= [];
         section.items.push(itemData);
-      } else {
+      }
+      else {
         console.warn(`Could not find section for item "${itemData.name}"`, itemData);
       }
     }
@@ -309,7 +310,8 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
         if (this.item.system.items.has(itemId)) {
           const elem = newElement.querySelector(`.item-list > .item[data-item-id="${itemId}"]`);
           if (elem) await this._toggleItemSummary(null, elem, { animation: false, collapse: false });
-        } else {
+        }
+        else {
           // Delete itemIds belonging to items no longer found in the actor
           this._expandedItems.findSplice((o) => o === itemId);
         }
@@ -575,7 +577,7 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
 
       const content = await foundry.applications.handlebars.renderTemplate(
         "systems/pf1/templates/actors/parts/actor-item-summary.hbs",
-        templateData
+        templateData,
       );
       const div = document.createElement("div");
       div.innerHTML = await CONFIG.ux.TextEditor.enrichHTML(content, {
@@ -610,7 +612,8 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
     const skipDialog = pf1.utils.internal.getSkipDialog("skipDestructivePrompts", event.shiftKey);
     if (skipDialog) {
       item.delete();
-    } else {
+    }
+    else {
       target.disabled = true;
 
       const confirm = await foundry.applications.api.DialogV2.confirm({
@@ -657,7 +660,7 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
           action: "takeItem",
           container: this.item.uuid,
         },
-      }
+      },
     );
   }
 
@@ -679,14 +682,16 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
         uuid: this.item.uuid,
         amount: parseInt(elem.nextElementSibling.textContent || elem.nextElementSibling.value),
       };
-    } else if (elem.dataset.itemId) {
+    }
+    else if (elem.dataset.itemId) {
       const item = await this.item.system.getItem(elem.dataset.itemId);
       dragData = {
         type: "Item",
         uuid: item.uuid,
         containerId: this.item.id,
       };
-    } else {
+    }
+    else {
       return super._onDragStart(event);
     }
 
@@ -742,7 +747,7 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
         actor: this.actor,
         container: this.item,
         amount: Object.fromEntries([[data.currency, parseInt(data.amount)]]),
-      }
+      },
     );
   }
 

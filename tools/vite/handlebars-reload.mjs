@@ -1,7 +1,5 @@
-import path from "node:path/posix";
 import fsp from "node:fs/promises";
 import { ViteLoggerPF } from "../vite-logger.mjs";
-import { removePrefix } from "../foundry-config.mjs";
 
 import { debounce, copyFile } from "../lib.mjs";
 
@@ -13,8 +11,9 @@ import { debounce, copyFile } from "../lib.mjs";
 export default function handlebarsReload() {
   let logger,
     /** @type {import ("vite").ViteDevServer | undefined} */
-    server,
-    queue = new Map();
+    server;
+
+  const queue = new Map();
 
   /** @type {import ("vite").ResolvedConfig} */
   let config;
@@ -23,7 +22,7 @@ export default function handlebarsReload() {
    * Communicate to server the need to hot-reload file(s)
    */
   function hotReload() {
-    const updates = [...queue.entries()].map(([file, content]) => ({ file, content }));
+    const updates = [...queue].map(([file, content]) => ({ file, content }));
     queue.clear();
 
     server?.ws.send({

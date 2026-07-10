@@ -41,7 +41,8 @@ export function sizeRoll(origCount, origSides, targetSize = "M", initialSize = "
     if (origSides === 10) {
       if (targetSize < initialSize) {
         initialSize--;
-      } else {
+      }
+      else {
         origCount *= 2;
         initialSize++;
       }
@@ -77,7 +78,8 @@ export function sizeRoll(origCount, origSides, targetSize = "M", initialSize = "
     // Xd8: "find the next highest number of d8 on the chart and use that number of d6 as the original damage value"
     else if (origSides === 8) {
       shifted = fc.find(([c, s]) => c > origCount && s === origSides);
-    } else {
+    }
+    else {
       // Paizo has not provided instructions how to resolve this
     }
 
@@ -106,7 +108,8 @@ export function sizeRoll(origCount, origSides, targetSize = "M", initialSize = "
         index--;
         sizeOffset--;
         curSize--;
-      } else {
+      }
+      else {
         index -= 2;
         sizeOffset--;
         curSize--;
@@ -118,7 +121,8 @@ export function sizeRoll(origCount, origSides, targetSize = "M", initialSize = "
         index++;
         sizeOffset++;
         curSize++;
-      } else {
+      }
+      else {
         index += 2;
         sizeOffset++;
         curSize++;

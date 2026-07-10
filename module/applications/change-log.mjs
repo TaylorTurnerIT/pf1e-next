@@ -64,7 +64,7 @@ class MDFetch {
    * @param {Response} response - Fetch response
    * @yields {object}
    */
-  async *_readChunks(response) {
+  async* _readChunks(response) {
     const reader = response.body.getReader();
 
     const decoder = new TextDecoder("utf8");
@@ -397,7 +397,8 @@ export class ChangeLog extends Singleton(HandlebarsApplicationMixin(ApplicationV
           context.vi = vi;
           vi.content ??= this.#converter.makeHtml(vi.lines.join("\n").trim());
           delete vi.lines;
-        } else {
+        }
+        else {
           context.error = this._error;
         }
         break;
@@ -456,7 +457,8 @@ export class ChangeLog extends Singleton(HandlebarsApplicationMixin(ApplicationV
       await pf1.utils.dom.slideUp(versionList).finished;
       this._expanded.delete(version);
       versionGroup.classList.remove("expanded");
-    } else {
+    }
+    else {
       await pf1.utils.dom.slideDown(versionList).finished;
       this._expanded.add(version);
       versionGroup.classList.add("expanded");

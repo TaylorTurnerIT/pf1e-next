@@ -155,7 +155,7 @@ export class VehicleSheetPF extends ActorSheetPF {
       case "header":
         context.space = pf1.config.vehicles.size[system.traits.size.base]?.space;
         context.vehicleSizes = Object.fromEntries(
-          Object.entries(pf1.config.vehicles.size).map(([key, data]) => [key, data.label])
+          Object.entries(pf1.config.vehicles.size).map(([key, data]) => [key, data.label]),
         );
         break;
       case "summary":
@@ -189,7 +189,8 @@ export class VehicleSheetPF extends ActorSheetPF {
         const desc = context.system.details?.description;
         if (desc) {
           context.descriptionHTML = await CONFIG.ux.TextEditor.enrichHTML(desc, enrichHTMLOptions);
-        } else {
+        }
+        else {
           const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoDescription") + "</p>";
           context.descriptionHTML = noDesc;
         }
@@ -199,7 +200,8 @@ export class VehicleSheetPF extends ActorSheetPF {
         const notes = context.system.details?.notes;
         if (notes) {
           context.notesHTML = await CONFIG.ux.TextEditor.enrichHTML(notes, enrichHTMLOptions);
-        } else {
+        }
+        else {
           const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoNotes") + "</p>";
           context.notesHTML = noDesc;
         }
@@ -253,7 +255,7 @@ export class VehicleSheetPF extends ActorSheetPF {
           { path: "@attributes.hp.max", value: lazy.rollData.attributes.hp.max },
           { path: "@attributes.hp.base", value: lazy.rollData.attributes.hp.base || 0 },
           { path: "@attributes.hp.value", value: lazy.rollData.attributes.hp.value },
-          { path: "@attributes.hp.bonus", value: lazy.rollData.attributes.hp.bonus }
+          { path: "@attributes.hp.bonus", value: lazy.rollData.attributes.hp.bonus },
         );
 
         sources.push({ sources: actor.getSourceDetails("system.attributes.hp.max"), untyped: true });
@@ -264,7 +266,7 @@ export class VehicleSheetPF extends ActorSheetPF {
 
         paths.push(
           { path: "@attributes.ac.normal.total", value: lazy.rollData.attributes.ac.normal.total },
-          { path: "@attributes.ac.touch.total", value: lazy.rollData.attributes.ac.touch.total }
+          { path: "@attributes.ac.touch.total", value: lazy.rollData.attributes.ac.touch.total },
         );
         if (lazy.rollData.traits.type === "sea") {
           paths.push({ path: "@attributes.ac.stopped.total", value: lazy.rollData.attributes.ac.stopped.total });
@@ -295,7 +297,7 @@ export class VehicleSheetPF extends ActorSheetPF {
           },
           { sources: actor.getSourceDetails("system.attributes.attack.general") },
           { sources: actor.getSourceDetails("system.attributes.cmb.bonus") },
-          { sources: actor.getSourceDetails("system.attributes.attack.shared") }
+          { sources: actor.getSourceDetails("system.attributes.attack.shared") },
         );
 
         notes = [...(await getNotes("attack")), ...(await getNotes("melee")), ...(await getNotes("cmb"))];
@@ -309,7 +311,7 @@ export class VehicleSheetPF extends ActorSheetPF {
         paths.push(
           { path: "@attributes.hardness.total", value: lazy.rollData.attributes.hardness.total },
           { path: "@attributes.hardness.base", value: system.attributes.hardness.base },
-          { path: "@attributes.hardness.bonus", value: lazy.rollData.attributes.hardness.bonus }
+          { path: "@attributes.hardness.bonus", value: lazy.rollData.attributes.hardness.bonus },
         );
 
         sources.push({ sources: actor.getSourceDetails("system.attributes.hardness.total"), untyped: true });
@@ -326,7 +328,7 @@ export class VehicleSheetPF extends ActorSheetPF {
           {
             path: "@attributes.savingThrows.save.base",
             value: lazy.rollData.attributes.savingThrows.save.base,
-          }
+          },
         );
 
         sources.push({
@@ -416,15 +418,16 @@ export class VehicleSheetPF extends ActorSheetPF {
         // document: true,
         actors: game.actors.filter(
           (a) =>
-            ["character", "npc"].includes(a.type) &&
-            a.testUserPermission(game.user, CONST.DOCUMENT_OWNERSHIP_LEVELS.LIMITED)
+            ["character", "npc"].includes(a.type)
+            && a.testUserPermission(game.user, CONST.DOCUMENT_OWNERSHIP_LEVELS.LIMITED),
         ),
       });
 
       if (!newDriver) return;
 
       await this.actor.update({ "system.driver.uuid": newDriver.uuid });
-    } finally {
+    }
+    finally {
       target.disable = false;
     }
   }
@@ -485,7 +488,8 @@ export class VehicleSheetPF extends ActorSheetPF {
       if (!saveId) return;
 
       this.actor.rollSavingThrow(saveId, { token: this.token });
-    } finally {
+    }
+    finally {
       target.disabled = true;
     }
   }
@@ -513,7 +517,8 @@ export class VehicleSheetPF extends ActorSheetPF {
 
     if (skill) {
       return driver.rollSkill(skill, { token: this.token, event });
-    } else {
+    }
+    else {
       return driver.rollAbilityTest("wis", { token: this.token, event });
     }
   }
@@ -541,7 +546,8 @@ export class VehicleSheetPF extends ActorSheetPF {
       if (section) {
         section.items ??= [];
         section.items.push(i);
-      } else {
+      }
+      else {
         console.warn("Could not find a sheet section for", i.name);
       }
     }
@@ -655,7 +661,8 @@ export class VehicleSheetPF extends ActorSheetPF {
 
     if (isPhysical) {
       this.changeTab("inventory", "primary");
-    } else {
+    }
+    else {
       this.changeTab("summary", "primary");
     }
   }

@@ -6,7 +6,7 @@
  * @internal
  */
 export class UserInteractionBlocker extends foundry.applications.api.HandlebarsApplicationMixin(
-  foundry.applications.api.ApplicationV2
+  foundry.applications.api.ApplicationV2,
 ) {
   #resolvers = Promise.withResolvers();
   /** @type {Promise<void>} */
@@ -69,10 +69,12 @@ export class UserInteractionBlocker extends foundry.applications.api.HandlebarsA
       if (!this.state) {
         options.parts = ["header"];
       }
-    } else {
+    }
+    else {
       if (this.state) {
         options.parts = ["status"];
-      } else {
+      }
+      else {
         options.parts = [];
       }
     }

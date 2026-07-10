@@ -175,7 +175,8 @@ export class PointBuyCalculator extends HandlebarsApplicationMixin(DocumentSheet
 
     if (target.classList.contains("add")) {
       abl.value = Math.min(this.max, abl.value + 1);
-    } else if (target.classList.contains("subtract")) {
+    }
+    else if (target.classList.contains("subtract")) {
       abl.value = Math.max(this.min, abl.value - 1);
     }
     this.render();

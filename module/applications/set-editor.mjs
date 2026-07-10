@@ -131,7 +131,7 @@ export class SetEditor extends HandlebarsApplicationMixin(Application) {
       };
 
       entries.push(
-        ...packDocuments.filter((document) => document.type === this.document.type && entrySubTypeMatch(document))
+        ...packDocuments.filter((document) => document.type === this.document.type && entrySubTypeMatch(document)),
       );
     }
 
@@ -213,7 +213,8 @@ export class SetEditor extends HandlebarsApplicationMixin(Application) {
 
     if (this.document) {
       this.entries ??= foundry.utils.getProperty(this.document.toObject(), this.path) ?? [];
-    } else {
+    }
+    else {
       this.entries ??= [...this.options.entries];
     }
 
@@ -311,7 +312,8 @@ export class SetEditor extends HandlebarsApplicationMixin(Application) {
       data = event.dataTransfer.getData("application/json");
       data = JSON.parse(data);
       if (data._event !== this.#MAGIC_ID) return; // Ignore unsupported data drags
-    } else {
+    }
+    else {
       return; // Invalid drop
     }
 

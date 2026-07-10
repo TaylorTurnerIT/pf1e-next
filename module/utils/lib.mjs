@@ -29,7 +29,7 @@ export function createTag(
     replacement = "",
     allowInitialNumbers = false,
     allowUnderScore = true,
-  } = {}
+  } = {},
 ) {
   if (!str) return "";
 
@@ -66,7 +66,7 @@ export function createTag(
 export const fractionalToString = (n) => {
   const base = Math.floor(n);
   const f = pf1.utils.limitPrecision(n - base, 3, "round");
-  if (f === 0) return `${base}`;
+  if (f === 0) return String(base);
   const rv = [];
   if (base !== 0) rv.push(base);
   switch (f) {
@@ -460,14 +460,15 @@ export const convertDistanceBack = (value, type = "ft") => {
     {
       since: "PF1 vNEXT",
       until: "PF1 vNEXT+1",
-    }
+    },
   );
 
   // Mimic old behaviour
   if (pf1.settings.distance.metric) {
     const inType = type === "mi" ? "km" : "ft";
     return pf1.utils.getStandardDistance(value || 0, inType);
-  } else {
+  }
+  else {
     return [value, type];
   }
 };
@@ -680,7 +681,7 @@ export const convertWeightBack = (value) => {
 export const naturalSort = (
   arr,
   propertyKey = "",
-  { numeric = true, ignorePunctuation = false, ascending = true } = {}
+  { numeric = true, ignorePunctuation = false, ascending = true } = {},
 ) => {
   const collator = new Intl.Collator(game.i18n.lang, { numeric, ignorePunctuation });
 
@@ -718,10 +719,11 @@ export async function openJournal(uuid, options = {}) {
             height: 700,
           },
         },
-        options
-      )
+        options,
+      ),
     );
-  } else {
+  }
+  else {
     journal.sheet.render(true, { editable: false, ...options });
   }
 
@@ -748,9 +750,11 @@ export const binarySearch = (searchArr, el, compare_fn) => {
       cmp = compare_fn(el, searchArr[k]);
     if (cmp > 0) {
       m = k + 1;
-    } else if (cmp < 0) {
+    }
+    else if (cmp < 0) {
       n = k - 1;
-    } else {
+    }
+    else {
       return k;
     }
   }
@@ -783,7 +787,8 @@ function uniquePermutations(perm) {
       for (const element of rest) {
         total.add([perm[i], ...element]);
       }
-    } else {
+    }
+    else {
       total.add([perm[i]]);
     }
   }
@@ -883,7 +888,7 @@ export async function enrichHTMLUnrolled(content, options = {}) {
     {
       since: "PF1 vNEXT",
       until: "PF1 vNEXT+1",
-    }
+    },
   );
   options.evaluate = false;
   return CONFIG.ux.TextEditor.enrichHTML(content, options);
@@ -1011,9 +1016,9 @@ export async function renderApplications({ systemOnly = false, force } = {}) {
 export function refreshSheets({ reset = true, actor = true, item = true, action = true } = {}) {
   for (const app of Object.values(ui.windows)) {
     if (
-      (actor && app instanceof foundry.appv1.sheets.ActorSheet) ||
-      (item && app instanceof foundry.appv1.sheets.ItemSheet) ||
-      (action && app instanceof pf1.applications.component.ActionSheet)
+      (actor && app instanceof foundry.appv1.sheets.ActorSheet)
+      || (item && app instanceof foundry.appv1.sheets.ItemSheet)
+      || (action && app instanceof pf1.applications.component.ActionSheet)
     ) {
       if (reset && app.object instanceof Document) app.object.reset();
       app.render();
@@ -1127,7 +1132,8 @@ export function* getActors({
   if (scene) {
     if (scene instanceof Scene) sceneList = [scene];
     else sceneList = [game.scenes.get(scene)];
-  } else if (scenes) {
+  }
+  else if (scenes) {
     sceneList = [...game.scenes];
   }
 
@@ -1167,7 +1173,7 @@ export function parseAlignment(align) {
     {
       since: "PF1 vNEXT",
       until: "PF1 vNEXT+1",
-    }
+    },
   );
   return pf1.utils.Alignment.parse(align);
 }
@@ -1278,7 +1284,8 @@ function _deepClone(original, strict = false, source = false, _depth = 0) {
   if (original instanceof foundry.abstract.DataModel) {
     if (source) return original.toObject();
     // Otherwise treat as regular object
-  } else if (original.constructor && original.constructor !== Object) {
+  }
+  else if (original.constructor && original.constructor !== Object) {
     if (typeof original.toObject === "function") return original.toObject();
     else if (typeof original.toJSON === "function") return original.toJSON();
     if (strict) throw new Error(`Unsupported advanced object: ${original.constructor.name}`);
@@ -1287,8 +1294,8 @@ function _deepClone(original, strict = false, source = false, _depth = 0) {
 
   // DataModels and other plain objects
   const clone = {};
-  for (const k of Object.keys(original)) {
-    clone[k] = _deepClone(original[k], strict, source, _depth);
+  for (const [key, data] of Object.entries(original)) {
+    clone[key] = _deepClone(data, strict, source, _depth);
   }
 
   return clone;

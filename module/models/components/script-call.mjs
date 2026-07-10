@@ -115,7 +115,8 @@ export class ScriptCall extends CompactingMixin(ReplaceableSourceMixin(DocumentL
         command: this.value,
         name: this.name,
       });
-    } else {
+    }
+    else {
       return fromUuid(this.value);
     }
   }

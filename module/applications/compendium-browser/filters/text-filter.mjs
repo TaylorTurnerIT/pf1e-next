@@ -34,7 +34,7 @@ export class TextFilter extends baseFilter.BaseFilter {
           placeholder: input.placeholder ? game.i18n.localize(input.placeholder) : undefined,
           type: input.type ?? "text",
         },
-      ])
+      ]),
     );
   }
 

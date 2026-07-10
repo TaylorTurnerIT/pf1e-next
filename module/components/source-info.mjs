@@ -50,7 +50,8 @@ export class SourceInfo {
 
     if (options.item) {
       this.#item = options.item ? new WeakRef(options.item) : null;
-    } else if (change?.document instanceof Item) {
+    }
+    else if (change?.document instanceof Item) {
       this.#item = change.document ? new WeakRef(change.document) : null;
     }
     this.itemId = options.itemId ?? options.item?.id;

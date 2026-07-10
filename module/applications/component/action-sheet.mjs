@@ -450,7 +450,7 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
 
     // Prepare attack configuration
     context.extraAttacksTypes = Object.fromEntries(
-      Object.entries(pf1.config.extraAttacks).map(([key, { label }]) => [key, label])
+      Object.entries(pf1.config.extraAttacks).map(([key, { label }]) => [key, label]),
     );
 
     context.extraAttacksConfig = { ...pf1.config.extraAttacks[action.extraAttacks?.type] };
@@ -467,10 +467,10 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
 
     const choices = {};
 
-    for (const type of Object.keys(pf1.config.damageResistances)) {
+    for (const [type, label] of Object.entries(pf1.config.damageResistances)) {
       choices[type] = {
         id: type,
-        label: pf1.config.damageResistances[type],
+        label,
         value: alignments[type],
       };
     }
@@ -526,7 +526,7 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
     const name = target.dataset.for;
 
     let app = Object.values(this.action.apps).find(
-      (o) => o instanceof pf1.applications.MaterialSelector && o.name === name && o.document === this.action
+      (o) => o instanceof pf1.applications.MaterialSelector && o.name === name && o.document === this.action,
     );
     app ??= new pf1.applications.MaterialSelector({ name, document: this.action });
     app.render({ force: true, focus: true });
@@ -798,8 +798,8 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
 
     if (!modifier) throw new Error(`Conditional Modifier Effect ${modifierId} not found!`);
 
-    const effectiveSkipDialog =
-      modifier.isEmpty || pf1.utils.internal.getSkipDialog("skipDestructivePrompts", event.shiftKey);
+    const effectiveSkipDialog
+      = modifier.isEmpty || pf1.utils.internal.getSkipDialog("skipDestructivePrompts", event.shiftKey);
     const confirmed = effectiveSkipDialog
       ? true
       : await foundry.applications.api.DialogV2.confirm({
@@ -898,7 +898,7 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
             damageArray[damageIndex].types = update;
             this.action.update({ [damagePart]: damageArray });
           },
-        }
+        },
       );
       return app.render(true);
     }
@@ -1044,9 +1044,9 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
 
     // Conditionals & Modifiers
     if (formData.conditionals) {
-      for (const [condId, cond] of Object.entries(formData.conditionals)) {
+      for (const cond of Object.values(formData.conditionals)) {
         if (!cond.modifiers) continue;
-        for (const [modId, mod] of Object.entries(cond.modifiers)) {
+        for (const mod of Object.values(cond.modifiers)) {
           for (const [key, value] of Object.entries(mod)) {
             // Replace special __delete key with actual deletion
             if (value === "__delete") mod[key] = _del;

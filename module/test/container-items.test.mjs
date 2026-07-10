@@ -52,7 +52,7 @@ export const registerContainerItemTests = () => {
               name: "Some Container",
               type: "container",
             },
-            { parent: actor }
+            { parent: actor },
           );
         });
 
@@ -220,7 +220,7 @@ export const registerContainerItemTests = () => {
             });
             it("should add its weight to the actor", () => {
               expect(actor.system.attributes.encumbrance.carriedWeight).to.equal(
-                pf1.utils.limitPrecision(pf1.utils.convertWeight(11.5), 1, "round")
+                pf1.utils.limitPrecision(pf1.utils.convertWeight(11.5), 1, "round"),
               );
             });
             it("should add its value to the actor", () => {
@@ -253,6 +253,6 @@ export const registerContainerItemTests = () => {
         });
       }
     },
-    { displayName: "PF1: Item – Containers" }
+    { displayName: "PF1: Item – Containers" },
   );
 };

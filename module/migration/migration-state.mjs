@@ -57,7 +57,8 @@ export class MigrationState {
     for (const callback of Object.values(this.callbacks)) {
       try {
         callback(this, category, info);
-      } catch (err) {
+      }
+      catch (err) {
         console.error(err, callback);
       }
     }

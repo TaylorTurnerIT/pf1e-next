@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 /**
  * Data Corruption Mitigation
  *
@@ -53,7 +55,7 @@ export function gatherUpdates(doc, { types, force } = {}) {
   if (force === true || checkNeed(doc, false)) {
     result.document = { _id: doc.id };
 
-    result.document["system"] = _replace(doc.system.toObject());
+    result.document.system = _replace(doc.system.toObject());
 
     setMigratedVersion(result.document);
   }
@@ -81,7 +83,8 @@ export function gatherUpdates(doc, { types, force } = {}) {
 async function commitUpdate(doc, updateData) {
   try {
     await doc.update(updateData);
-  } catch (err) {
+  }
+  catch (err) {
     console.error("Failed to commit soft migrations for %s\nUUID: %s\n", doc.name, doc.uuid, err);
   }
 }
@@ -120,7 +123,7 @@ async function processCollection(collection, options = {}) {
     console.debug(
       "PF1 | Committing %s soft migration(s) in %s collection to backend database.",
       updates.length,
-      collection.name
+      collection.name,
     );
 
     console.log(foundry.utils.deepClone(updates));
@@ -241,7 +244,8 @@ export async function consolidatePack(options = {}) {
       if (updateData) primaryUpdates.push(updateData);
       if (items)
         updates.push({ action: "update", documentName: "Item", updates: items, parent: doc, ...updateOptions });
-    } catch (err) {
+    }
+    catch (err) {
       console.error("Error reading %s from %s\n", doc.name, pack.collection, doc);
       throw err;
     }
@@ -256,7 +260,7 @@ export async function consolidatePack(options = {}) {
   console.debug(
     "PF1 | Committing %s soft migration(s) in %s compendium to backend database.",
     updates.length,
-    pack.collection
+    pack.collection,
   );
 
   console.log(foundry.utils.deepClone(updates));

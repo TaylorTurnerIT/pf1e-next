@@ -99,7 +99,8 @@ export class NPCLiteSheetPF extends NPCSheetPF {
       if (section) {
         section.items ??= [];
         section.items.push(i);
-      } else {
+      }
+      else {
         console.warn("Could not find a sheet section for", i.name);
       }
     }

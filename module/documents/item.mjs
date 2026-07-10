@@ -61,7 +61,7 @@ export class ItemPF extends foundry.documents.Item {
   static async createDialog(
     data = {},
     createOptions = {},
-    { folders, types, template, context, ...dialogOptions } = {}
+    { folders, types, template, context, ...dialogOptions } = {},
   ) {
     // We don't support template option, so anyone using it will return to Foundry default handling
     if (template) {
@@ -85,10 +85,10 @@ export class ItemPF extends foundry.documents.Item {
     for (const [k, v] of Object.entries(createOptions)) {
       if (k in applicationOptions) {
         foundry.utils.logCompatibilityWarning(
-          "The ClientDocument.createDialog signature has changed. " +
-            "It now accepts database operation options in its second parameter, " +
-            "and options for DialogV2.prompt in its third parameter.",
-          { since: 13, until: 15, once: true }
+          "The ClientDocument.createDialog signature has changed. "
+          + "It now accepts database operation options in its second parameter, "
+          + "and options for DialogV2.prompt in its third parameter.",
+          { since: 13, until: 15, once: true },
         );
         const dialogOption = applicationOptions[k];
         if (dialogOption) foundry.utils.setProperty(dialogOptions, `${dialogOption}.${k}`, v);
@@ -315,11 +315,11 @@ export class ItemPF extends foundry.documents.Item {
       const adjustsSize = this.adjustsSize;
       if (
         // Item contains a size change and active state was toggled
-        (activeChanged !== undefined && adjustsSize) ||
+        (activeChanged !== undefined && adjustsSize)
         // Item contains a new or updated size change
-        this.constructor._hasSizeUpdate(changed) ||
+        || this.constructor._hasSizeUpdate(changed)
         // Item contained a size change that was removed
-        (context.adjustedSize && !adjustsSize)
+        || (context.adjustedSize && !adjustsSize)
       ) {
         this.actor._updateTokenSize();
       }
@@ -327,11 +327,11 @@ export class ItemPF extends foundry.documents.Item {
       // Vision updates
       if (
         // Item contains a vision change and active state was toggled
-        (changed?.system?.active !== undefined && this.adjustsVision) ||
+        (changed?.system?.active !== undefined && this.adjustsVision)
         // Item contains a new or updated vision change
-        this.constructor._hasVisionUpdate(changed) ||
+        || this.constructor._hasVisionUpdate(changed)
         // Item contained a vision change that was removed
-        (context.adjustedVision && !this.adjustsVision)
+        || (context.adjustedVision && !this.adjustsVision)
       ) {
         const initializeVision = true;
         const refreshLighting = this.system.changeFlags.has("lowLightVision");
@@ -399,8 +399,7 @@ export class ItemPF extends foundry.documents.Item {
               // class is already handled
               if (actorItem.type === "class") return false;
               if (actorItem.system.class !== item.system.tag) return false;
-              if (!actorItem.system.links?.supplements?.some((s) => s.level)) return false;
-              return true;
+              return !!actorItem.system.links?.supplements?.some((s) => s.level);
             });
 
             for (const supplement of supplements) {
@@ -676,7 +675,7 @@ export class ItemPF extends foundry.documents.Item {
     for (const item of newItems) {
       const source = pf1.utils.internal.uniformUuid(item.getFlag("pf1", "source"));
       const parent = allItems.find((i) =>
-        i.system.links?.supplements?.some((si) => pf1.utils.internal.uniformUuid(si.uuid) === source)
+        i.system.links?.supplements?.some((si) => pf1.utils.internal.uniformUuid(si.uuid) === source),
       );
       if (!parent) {
         console.warn(item.name, "parent not found!", source, allItems);
@@ -730,14 +729,16 @@ export class ItemPF extends foundry.documents.Item {
     let action;
     if (actionId) {
       action = this.actions.get(actionId);
-    } else if (this.actions.size > 1 && options.skipDialog !== true) {
+    }
+    else if (this.actions.size > 1 && options.skipDialog !== true) {
       actionId = await pf1.applications.ActionSelector.open({ document: this });
       if (!actionId) {
         console.debug(`PF1 | User cancelled use of "${this.name}"`);
         return null; // No action chosen
       }
       action = this.actions.get(actionId);
-    } else {
+    }
+    else {
       action = this.defaultAction;
     }
 
@@ -986,7 +987,7 @@ export class ItemPF extends foundry.documents.Item {
       this.scriptCalls = this._refreshCollection(
         this.scriptCalls,
         this.system.scriptCalls,
-        pf1.models.components.ScriptCall
+        pf1.models.components.ScriptCall,
       );
     }
 
@@ -1036,7 +1037,8 @@ export class ItemPF extends foundry.documents.Item {
       if (old) {
         old.replaceSource({ ...entry._source, _id: id });
         collection.set(id, old);
-      } else {
+      }
+      else {
         collection.set(id, new cls({ ...entry._source, _id: id }, { parent: this.system, strict: false }));
       }
     }
@@ -1077,7 +1079,7 @@ export class ItemPF extends foundry.documents.Item {
           e.formula,
           rollData,
           { formula: e.formula, item: this, entry: e },
-          { suppressError: !this.isOwner }
+          { suppressError: !this.isOwner },
         );
         e.amount = roll.total;
 
@@ -1185,7 +1187,7 @@ export class ItemPF extends foundry.documents.Item {
     if (!action) labels.noAction = true;
     if (!action || action.activation.type === "passive") labels.isPassive = true;
     labels.hasEffect = Boolean(
-      labels.range || labels.area || labels.target || labels.effect || labels.duration || labels.savingThrow
+      labels.range || labels.area || labels.target || labels.effect || labels.duration || labels.savingThrow,
     );
 
     const typeLabelId = `PF1.Subtypes.Item.${this.type}.${this.subType}.one`;
@@ -1232,8 +1234,8 @@ export class ItemPF extends foundry.documents.Item {
     const rollData = action?.getRollData() ?? this.getRollData();
 
     // HBS context for content
-    const templateData =
-      (await this.system.getChatData?.({
+    const templateData
+      = (await this.system.getChatData?.({
         chatcard: true,
         rollData,
         extended: true,
@@ -1271,9 +1273,10 @@ export class ItemPF extends foundry.documents.Item {
       // It should not be relevant after the item is deleted and the description can be fetched from the item.
       system.item.description = await CONFIG.ux.TextEditor.enrichHTML(
         templateData.identifiedDescription,
-        enrichOptions
+        enrichOptions,
       );
-    } else {
+    }
+    else {
       templateData.name = this.name;
     }
 
@@ -1305,7 +1308,7 @@ export class ItemPF extends foundry.documents.Item {
           },
         },
       },
-      messageData
+      messageData,
     );
 
     const hookData = {
@@ -1329,11 +1332,10 @@ export class ItemPF extends foundry.documents.Item {
     };
 
     const resume = Hooks.call("pf1DisplayCard", this, hookData);
-    const template = hookData.template;
     if (resume === false) return;
 
     // Create the chat message
-    const content = await foundry.applications.handlebars.renderTemplate(template, templateData);
+    const content = await foundry.applications.handlebars.renderTemplate(hookData.template, templateData);
     messageData.content = await CONFIG.ux.TextEditor.enrichHTML(content, enrichOptions);
 
     // Apply roll mode
@@ -1519,12 +1521,13 @@ export class ItemPF extends foundry.documents.Item {
       {
         since: "PF1 vNEXT",
         until: "PF1 vNEXT+1",
-      }
+      },
     );
 
     if (typeof this.system.getProficiency === "function") {
       return this.system.getProficiency(weapon);
-    } else {
+    }
+    else {
       throw new TypeError(`Item type ${this.type} has no concept of proficiency`);
     }
   }
@@ -1544,7 +1547,7 @@ export class ItemPF extends foundry.documents.Item {
       {
         since: "PF1 vNEXT",
         until: "PF1 vNEXT+1",
-      }
+      },
     );
     return this.system.isProficient ?? true;
   }
@@ -1670,11 +1673,11 @@ export class ItemPF extends foundry.documents.Item {
     }
 
     // Use explicit label or item name with ability type if it has one
-    const displayName =
-      label ??
-      (this.system.abilityType
-        ? `${this.getName()} (${pf1.config.abilityTypes[this.system.abilityType]?.short})`
-        : this.getName());
+    const displayName
+      = label
+        ?? (this.system.abilityType
+          ? `${this.getName()} (${pf1.config.abilityTypes[this.system.abilityType]?.short})`
+          : this.getName());
 
     // Include content link to match `@Embed` behavior
     /**
@@ -1688,16 +1691,19 @@ export class ItemPF extends foundry.documents.Item {
     if (firstElement instanceof HTMLParagraphElement) {
       // If the first child is a paragraph, we need to insert the header at start of it (so we don't break it)
       firstElement.prepend(enrichedHeader, ": ");
-    } else if (firstElement) {
+    }
+    else if (firstElement) {
       // For any other HTML tag case we just create a paragraph and insert the header
       const paragraph = document.createElement("p");
       paragraph.append(enrichedHeader, ": ");
       content.prepend(paragraph);
-    } else {
+    }
+    else {
       // Abnormal content likely due to manual update, validity not important
       if (content.textContent) {
         content.prepend(enrichedHeader, ": ");
-      } else {
+      }
+      else {
         content.append(enrichedHeader);
       }
     }
@@ -1781,7 +1787,7 @@ export class ItemPF extends foundry.documents.Item {
       if (identifiedDescription.length) {
         blockQuote.innerHTML = await foundry.applications.ux.TextEditor.implementation.enrichHTML(
           identifiedDescription,
-          options
+          options,
         );
 
         template.content.lastElementChild.append(blockQuote);
@@ -1864,11 +1870,13 @@ export class ItemPF extends foundry.documents.Item {
             for (const [subSklId, subSkl] of Object.entries(skl.subSkills)) {
               result[`skill.${skillId}.${subSklId}`] = `${skl.name} (${subSkl.name})`;
             }
-          } else {
+          }
+          else {
             result[`skill.${skillId}`] = skl.name || pf1.config.skills[skillId]?.label || skillId;
           }
         }
-      } else {
+      }
+      else {
         for (const [sklId, skl] of Object.entries(pf1.config.skills)) {
           result[`skill.${sklId}`] = skl.label;
         }
@@ -1934,10 +1942,10 @@ export class ItemPF extends foundry.documents.Item {
    */
   static _hasVisionUpdate(updateData) {
     if (
-      updateData.system?.changeFlags?.includes("lowLightVision") ||
-      updateData.system?.changeFlags?.includes("seeInvisibility") ||
-      updateData.system?.changeFlags?.includes("seeInDarkness") ||
-      updateData.system?.creatureSubtypes !== undefined // Possible "Aquatic" subtype tremorsense update
+      updateData.system?.changeFlags?.includes("lowLightVision")
+      || updateData.system?.changeFlags?.includes("seeInvisibility")
+      || updateData.system?.changeFlags?.includes("seeInDarkness")
+      || updateData.system?.creatureSubtypes !== undefined // Possible "Aquatic" subtype tremorsense update
     ) {
       return true;
     }
@@ -1946,7 +1954,7 @@ export class ItemPF extends foundry.documents.Item {
     if (!changes) return false;
 
     return Object.values(changes).some(
-      (change) => change && pf1.config.buffTargets[change.target]?.category === "senses"
+      (change) => change && pf1.config.buffTargets[change.target]?.category === "senses",
     );
   }
 
@@ -2034,7 +2042,7 @@ export class ItemPF extends foundry.documents.Item {
    * @returns {string[]} - Flag keys
    */
   getItemBooleanFlags() {
-    const flags = new Set(this.system.toObject().flags?.boolean ?? []);
+    const flags = new Set(this.system.toObject().flags?.boolean);
 
     return [...flags];
   }
@@ -2120,7 +2128,7 @@ export class ItemPF extends foundry.documents.Item {
 
     /** @type {pf1.models.components.ScriptCall[]} */
     const scripts = (this.scriptCalls?.filter((o) => o.category === category) ?? []).sort(
-      (a, b) => b.priority - a.priority
+      (a, b) => b.priority - a.priority,
     );
 
     shared.item ??= this;
@@ -2132,12 +2140,13 @@ export class ItemPF extends foundry.documents.Item {
         await s.execute(shared, extraParams);
         if (categoryInfo.cancelable && shared.reject) {
           console.debug(
-            `PF1 | Script call "${category}" execution for "${this.name} (${shared.action?.name})" canceled by script: "${s.name}"`
+            `PF1 | Script call "${category}" execution for "${this.name} (${shared.action?.name})" canceled by script: "${s.name}"`,
           );
           break;
         }
       }
-    } catch (error) {
+    }
+    catch (error) {
       console.error("Script call execution failed\n", error, this);
       // Rethrow to ensure everything cancels
       throw new Error("Error occurred while executing a script call", { cause: error });
@@ -2198,7 +2207,7 @@ export class ItemPF extends foundry.documents.Item {
 
           const msg = await foundry.applications.handlebars.renderTemplate(
             "systems/pf1/templates/internal/consequence-list.hbs",
-            templateData
+            templateData,
           );
 
           const keep = await foundry.applications.api.DialogV2.confirm({
@@ -2210,7 +2219,8 @@ export class ItemPF extends foundry.documents.Item {
 
           if (!keep) return false;
           break;
-        } else {
+        }
+        else {
           ui.notifications.warn("PF1.Warning.NoMultiLink", { localize: true });
           return false;
         }
@@ -2291,7 +2301,8 @@ export class ItemPF extends foundry.documents.Item {
 
     if (this.actor) {
       await this.actor.updateEmbeddedDocuments("Item", [itemUpdate]);
-    } else {
+    }
+    else {
       await this.update(itemUpdate);
     }
 
@@ -2323,7 +2334,8 @@ export class ItemPF extends foundry.documents.Item {
       if (item) {
         if (includeLinkData) {
           if (results.some((i) => i.item === item)) continue;
-        } else if (results.has(item)) continue;
+        }
+        else if (results.has(item)) continue;
 
         if (includeLinkData) results.add({ item, linkData: l });
         else results.add(item);
@@ -2438,7 +2450,7 @@ export class ItemPF extends foundry.documents.Item {
       {
         since: "PF1 vNEXT",
         until: "PF1 vNEXT+1",
-      }
+      },
     );
     return this.getEffectData(options);
   }
@@ -2460,7 +2472,7 @@ export class ItemPF extends foundry.documents.Item {
       {
         since: "PF1 vNEXT",
         until: "PF1 vNEXT+1",
-      }
+      },
     );
 
     return this.system.getDuration(options);
@@ -2564,7 +2576,7 @@ export class ItemPF extends foundry.documents.Item {
       {
         since: "PF1 vNEXT",
         until: "PF1 vNEXT+1",
-      }
+      },
     );
     return this.system.showIdentified !== true;
   }
@@ -2625,7 +2637,7 @@ export class ItemPF extends foundry.documents.Item {
       {
         since: "PF1 vNEXT",
         until: "PF1 vNEXT+1",
-      }
+      },
     );
     return this.system.hasSlots ?? false;
   }
@@ -2648,7 +2660,7 @@ export class ItemPF extends foundry.documents.Item {
       {
         since: "PF1 vNEXT",
         until: "PF1 vNEXT+1",
-      }
+      },
     );
     return this.system.baseArmorProficiency ?? true;
   }
@@ -2698,7 +2710,7 @@ export class ItemPF extends foundry.documents.Item {
       {
         since: "PF1 vNEXT",
         until: "PF1 vNEXT+1",
-      }
+      },
     );
     return this.system.effectiveLevel;
   }
@@ -2757,7 +2769,7 @@ export class ItemPF extends foundry.documents.Item {
       {
         since: "PF1 vNEXT",
         until: "PF1 vNEXT+1",
-      }
+      },
     );
     return this.system.usesSpellPoints;
   }
@@ -2787,7 +2799,7 @@ export class ItemPF extends foundry.documents.Item {
       {
         since: "PF1 vNEXT",
         until: "PF1 vNEXT+1",
-      }
+      },
     );
     return this.system.getSpellComponents(options);
   }
@@ -2804,7 +2816,7 @@ export class ItemPF extends foundry.documents.Item {
       {
         since: "PF1 vNEXT",
         until: "PF1 vNEXT+1",
-      }
+      },
     );
     return pf1.models.item.SpellModel.getMinCLFromData(itemData);
   }
@@ -2823,7 +2835,7 @@ export class ItemPF extends foundry.documents.Item {
       {
         since: "PF1 vNEXT",
         until: "PF1 vNEXT+1",
-      }
+      },
     );
     return pf1.models.item.SpellModel.getConsumablePrice(...args);
   }
@@ -2842,7 +2854,7 @@ export class ItemPF extends foundry.documents.Item {
       {
         since: "PF1 vNEXT",
         until: "PF1 vNEXT+1",
-      }
+      },
     );
     return pf1.models.item.SpellModel.toConsumable(...args);
   }
@@ -2861,7 +2873,7 @@ export class ItemPF extends foundry.documents.Item {
       {
         since: "PF1 vNEXT",
         until: "PF1 vNEXT+1",
-      }
+      },
     );
     return pf1.models.item.SpellModel.toConsumablePrompt(...args);
   }
@@ -2892,7 +2904,7 @@ export class ItemPF extends foundry.documents.Item {
       {
         since: "PF1 vNEXT",
         until: "PF1 vNEXT+1",
-      }
+      },
     );
     this.system.getConcentrationDC(...args);
   }
@@ -2918,7 +2930,7 @@ export class ItemPF extends foundry.documents.Item {
       {
         since: "PF1 vNEXT",
         until: "PF1 vNEXT+1",
-      }
+      },
     );
     if (options.sellValue !== 1) {
       options.type = "resale"; // Assume default resale handling
@@ -2943,7 +2955,7 @@ export class ItemPF extends foundry.documents.Item {
       {
         since: "PF1 vNEXT",
         until: "PF1 vNEXT+1",
-      }
+      },
     );
     return this.system.canEquip;
   }
@@ -2959,7 +2971,7 @@ export class ItemPF extends foundry.documents.Item {
       {
         since: "PF1 vNEXT",
         until: "PF1 vNEXT+1",
-      }
+      },
     );
     return this.system.isBroken;
   }
@@ -2995,7 +3007,7 @@ export class ItemPF extends foundry.documents.Item {
       {
         since: "PF1 vNEXT",
         until: "PF1 vNEXT+1",
-      }
+      },
     );
     return this.system.getTotalCurrency({ inLowestDenomination });
   }
@@ -3034,7 +3046,7 @@ export class ItemPF extends foundry.documents.Item {
       {
         since: "PF1 vNEXT",
         until: "PF1 vNEXT+1",
-      }
+      },
     );
 
     return this.system.getCoinWeight();
@@ -3059,8 +3071,7 @@ export class ItemPF extends foundry.documents.Item {
 
     const sources = [];
 
-    const actorData = this.actor?.system,
-      itemData = this.system;
+    const actorData = this.actor?.system;
 
     if (!actorData) return sources;
     rollData ??= action.getRollData();
@@ -3104,13 +3115,16 @@ export class ItemPF extends foundry.documents.Item {
     if (bonusRoll.total !== 0)
       describePart(bonusRoll.total, bonusRoll.flavor ?? game.i18n.localize("PF1.AttackRollBonus"), "untyped", -100);
 
+    const system = this.system;
+
     // Masterwork or enhancement bonus
     // Only add them if there's no larger enhancement bonus from some other source
-    const virtualEnh = action.enhancementBonus ?? (itemData.masterwork ? 1 : 0);
-    if (!effectiveChanges.some((i) => i.type === "enh" && i.value > virtualEnh)) {
+    const virtualEnh = action.enhancementBonus ?? (system.masterwork ? 1 : 0);
+    if (effectiveChanges.every((i) => !(i.type === "enh" && i.value > virtualEnh))) {
       if (Number.isFinite(action.enhancementBonus) && action.enhancementBonus !== 0) {
         describePart(action.enhancementBonus, game.i18n.localize("PF1.Enhancement.Bonus"), "enh", -300, "enhancement");
-      } else if (itemData.masterwork) {
+      }
+      else if (system.masterwork) {
         describePart(1, game.i18n.localize("PF1.Masterwork"), "enh", -300, "masterwork");
       }
     }
@@ -3120,7 +3134,8 @@ export class ItemPF extends foundry.documents.Item {
       if (!this.system.getProficiency(true)) {
         describePart(-4, game.i18n.localize("PF1.Proficiency.Penalty"), "untyped", -500, undefined, true);
       }
-    } catch {
+    }
+    catch {
       // Ignore proficiency incompatibility.
     }
 
@@ -3130,22 +3145,22 @@ export class ItemPF extends foundry.documents.Item {
     }
 
     // Add secondary natural attack penalty
-    if (action.naturalAttack.primary !== true && itemData.subType === "natural") {
+    if (action.naturalAttack.primary !== true && system.subType === "natural") {
       const attackBonus = action.naturalAttack?.secondary?.attackBonus || pf1.config.naturalAttacks.secondary.penalty;
-      const secondaryModifier = RollPF.safeRollSync(`${attackBonus}`, rollData).total ?? 0;
+      const secondaryModifier = RollPF.safeRollSync(String(attackBonus), rollData).total ?? 0;
       describePart(
         secondaryModifier,
         game.i18n.localize("PF1.NaturalAttack.Secondary"),
         "untyped",
         -400,
         this.unsetFlag,
-        true
+        true,
       );
     }
 
     // Conditional modifiers
     const conditionals = action.conditionals.filter(
-      (c) => c.default && c.modifiers.find((sc) => sc.target === "attack")
+      (c) => c.default && c.modifiers.find((sc) => sc.target === "attack"),
     );
     for (const c of conditionals) {
       for (const cc of c.modifiers) {

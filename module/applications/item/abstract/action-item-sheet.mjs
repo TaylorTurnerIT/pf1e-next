@@ -162,10 +162,10 @@ export class ActionItemSheetPF extends ItemSheetPF {
 
     const choices = {};
 
-    for (const type of Object.keys(pf1.config.damageResistances)) {
+    for (const [type, label] of Object.entries(pf1.config.damageResistances)) {
       choices[type] = {
         id: type,
-        label: pf1.config.damageResistances[type],
+        label: label,
         value: alignments[type] ?? false,
       };
     }
@@ -199,7 +199,7 @@ export class ActionItemSheetPF extends ItemSheetPF {
     base = base.replace(/\s*\(\d+\)$/, ""); // Strip existing number
 
     let name = base;
-    const names = new Set(this.item.actions?.map((act) => act.name) ?? []);
+    const names = new Set(this.item.actions?.map((act) => act.name));
     if (names.size === 0) return base;
 
     let iter = 1;
@@ -346,14 +346,15 @@ export class ActionItemSheetPF extends ItemSheetPF {
     if (li.classList.contains("expanded")) {
       const summary = li.querySelector(".action-summary");
       pf1.utils.dom.slideUp(summary, { remove: true });
-    } else {
+    }
+    else {
       const templateData = {
         description: actionDescription,
         properties,
       };
       const content = await foundry.applications.handlebars.renderTemplate(
         "systems/pf1/templates/items/parts/item-action-summary.hbs",
-        templateData
+        templateData,
       );
 
       const div = document.createElement("div");
@@ -375,13 +376,14 @@ export class ActionItemSheetPF extends ItemSheetPF {
 
     // Validate max uses formula and set current uses to maximum if null
     if (
-      formData.system.uses?.maxFormula &&
-      formData.system.uses?.maxFormula !== (this.item.system.uses?.maxFormula || "")
+      formData.system.uses?.maxFormula
+      && formData.system.uses?.maxFormula !== (this.item.system.uses?.maxFormula || "")
     ) {
       try {
         const roll = new pf1.dice.RollPF(formData.system.uses.maxFormula, this.item.getRollData()).evaluateSync();
         formData.system.uses.value ??= roll.total;
-      } catch (err) {
+      }
+      catch (err) {
         console.error("Max charges formula is invalid:", formData.system.uses?.maxFormula, "\n", err);
       }
     }

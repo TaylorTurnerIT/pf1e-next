@@ -134,14 +134,14 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
       // Alternative values
       values: {
         priority: {
-          early: earlyPriority ? change.priority : defaultPriority ? 1 : -change.priority,
-          late: latePriority ? change.priority : defaultPriority ? -1 : -change.priority,
+          early: earlyPriority ? change.priority : (defaultPriority ? 1 : -change.priority),
+          late: latePriority ? change.priority : (defaultPriority ? -1 : -change.priority),
         },
       },
       isAdd: change.operator === "add",
       isSet: change.operator === "set",
       isValid: !!target,
-      isCustom: ["skill", "cl", "sl", "concentration", "asf"].includes(change.target?.split(".")?.[0]),
+      isCustom: ["skill", "cl", "sl", "concentration", "asf"].includes(change.target?.split(".", 1)?.[0]),
       isValidOp: ["add", "set"].includes(change.operator),
       isSimple: change.isSimple,
       isDeferred: change.isDeferred,
@@ -157,13 +157,13 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
             {
               label: v,
               disabled:
-                target &&
-                (target.types?.include?.length
+                target
+                && (target.types?.include?.length
                   ? !target.types.include.includes(bt)
                   : target.types?.exclude?.includes(bt)),
             },
           ];
-        })
+        }),
       ),
     };
   }
@@ -205,7 +205,7 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
       category.items.sort((a, b) => collator.compare(a.label, b.label));
     }
 
-    const part1 = this.change?.target?.split(".")[0];
+    const part1 = this.change?.target?.split(".", 1)[0];
 
     const category = pf1.config.buffTargets[part1]?.category ?? part1;
 
@@ -230,9 +230,9 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
     let type = this.change.type;
 
     if (
-      target.untyped ||
-      target.types?.exclude?.includes(type) ||
-      (target.types?.include?.length && !target.types.include.includes(type))
+      target.untyped
+      || target.types?.exclude?.includes(type)
+      || (target.types?.include?.length && !target.types.include.includes(type))
     ) {
       type = "untyped";
     }
@@ -260,7 +260,8 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
     try {
       roll = Roll.create(formula);
       await roll.evaluate({ allowInteractive: false });
-    } catch (e) {
+    }
+    catch (e) {
       el.dataset.tooltip = e.message;
       el.setCustomValidity(e.message);
       return;

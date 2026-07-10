@@ -3,7 +3,7 @@
  */
 
 import noNonprinting from "./eslint-rules/no-nonprinting.mjs";
-import numericSeparators from "./eslint-rules/numeric-separators.mjs";
+// import numericSeparators from "./eslint-rules/numeric-separators.mjs";
 
 const pf1rules = {
   meta: {
@@ -15,13 +15,13 @@ const pf1rules = {
     recommended: {
       rules: {
         "pf1/no-nonprinting": "error",
-        "pf1/numeric-separators": "error",
+        // "pf1/numeric-separators": "error",
       },
     },
   },
   rules: {
     "no-nonprinting": noNonprinting,
-    "numeric-separators": numericSeparators,
+    // "numeric-separators": numericSeparators,
   },
 };
 

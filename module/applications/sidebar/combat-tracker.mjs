@@ -53,7 +53,8 @@ export class CombatTrackerPF extends foundry.applications.sidebar.tabs.CombatTra
     target.disabled = true;
     try {
       this.viewed.rollAll({ event });
-    } finally {
+    }
+    finally {
       target.disabled = false;
     }
   }
@@ -71,7 +72,8 @@ export class CombatTrackerPF extends foundry.applications.sidebar.tabs.CombatTra
     target.disabled = true;
     try {
       this.viewed.rollNPC({ event });
-    } finally {
+    }
+    finally {
       target.disabled = false;
     }
   }
@@ -93,7 +95,8 @@ export class CombatTrackerPF extends foundry.applications.sidebar.tabs.CombatTra
       if (!combatant) return;
 
       return this.viewed.rollInitiative([combatant.id], { event });
-    } finally {
+    }
+    finally {
       target.disabled = false;
     }
   }

@@ -261,7 +261,8 @@ export async function swap(item, target, additionalData) {
   if (target) {
     foundry.utils.setProperty(updateData, "flags.pf1.container", target.id);
     updateData.folder = target.folder?.id;
-  } else {
+  }
+  else {
     foundry.utils.setProperty(updateData, "flags.pf1.container", _del);
   }
 

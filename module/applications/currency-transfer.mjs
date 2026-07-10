@@ -33,11 +33,12 @@ export class CurrencyTransfer extends api.HandlebarsApplicationMixin(api.Applica
       source.amount = foundry.utils.mergeObject(source.container.system.currency, source.amount ?? {}, {
         inplace: false,
       });
-    } else if (source.actor) {
+    }
+    else if (source.actor) {
       source.amount = foundry.utils.mergeObject(
         source.alt ? source.actor.system.altCurrency : source.actor.system.currency,
         source.amount ?? {},
-        { inplace: false }
+        { inplace: false },
       );
     }
 
@@ -65,7 +66,8 @@ export class CurrencyTransfer extends api.HandlebarsApplicationMixin(api.Applica
     if (this.source.actor) {
       title = this.source.actor.name + " ";
       if (this.source.container) title += `(${this.source.container.name}) `;
-    } else {
+    }
+    else {
       if (this.source.container) title = this.source.container.name + " ";
       else title = "∞ ";
     }
@@ -76,7 +78,8 @@ export class CurrencyTransfer extends api.HandlebarsApplicationMixin(api.Applica
       if (this.dest.actor) {
         title += this.dest.actor.name;
         if (this.dest.container) title += ` (${this.dest.container.name})`;
-      } else {
+      }
+      else {
         title += this.dest.container.name;
       }
     }
@@ -229,7 +232,7 @@ export class CurrencyTransfer extends api.HandlebarsApplicationMixin(api.Applica
       transferAmount,
       this.source.alt,
       this.dest.alt,
-      2
+      2,
     );
 
     this.close();
@@ -275,7 +278,7 @@ export class CurrencyTransfer extends api.HandlebarsApplicationMixin(api.Applica
    */
   static _onFail(i18nKey) {
     return void ui.notifications.error(
-      game.i18n.localize("PF1.Application.CurrencyTransfer.Failed") + game.i18n.localize(i18nKey)
+      game.i18n.localize("PF1.Application.CurrencyTransfer.Failed") + game.i18n.localize(i18nKey),
     );
   }
 
@@ -307,7 +310,7 @@ export class CurrencyTransfer extends api.HandlebarsApplicationMixin(api.Applica
         amount: {
           [dropData.currency]: parseInt(dropData.amount),
         },
-      }
+      },
     );
   }
 
@@ -333,7 +336,7 @@ export class CurrencyTransfer extends api.HandlebarsApplicationMixin(api.Applica
       return void this._onFail("PF1.Application.CurrencyTransfer.Insufficient");
 
     let sourceCurrency = foundry.utils.deepClone(
-      sourceAlt ? sourceDoc?.system.altCurrency : sourceDoc?.system.currency
+      sourceAlt ? sourceDoc?.system.altCurrency : sourceDoc?.system.currency,
     );
     const destCurrency = foundry.utils.deepClone(destAlt ? destDoc.system.altCurrency : destDoc.system.currency);
     if ((!sourceCurrency && !game.user.isGM) || !destCurrency) return false;
@@ -353,7 +356,8 @@ export class CurrencyTransfer extends api.HandlebarsApplicationMixin(api.Applica
           amount = this.convert(originalSource, totalAmount, allowConversion);
           sourceCurrency = Object.fromEntries(this.order.map((o) => [o, originalSource[o] - amount[o]]));
           return true;
-        } else sourceCurrency[a] = newSource;
+        }
+        else sourceCurrency[a] = newSource;
       });
     }
 
@@ -401,7 +405,8 @@ export class CurrencyTransfer extends api.HandlebarsApplicationMixin(api.Applica
   static convert(limit, totalAmount) {
     if (limit) {
       limit = foundry.utils.deepClone(limit);
-    } else {
+    }
+    else {
       limit = Object.fromEntries(this.order.map((o) => [o, Infinity]));
     }
 
@@ -413,9 +418,9 @@ export class CurrencyTransfer extends api.HandlebarsApplicationMixin(api.Applica
 
     const amount = {};
 
-    totalAmount =
+    totalAmount
       // eslint-disable-next-line unicorn/no-array-reduce
-      this.order.reduce((acc, cur, idx) => {
+      = this.order.reduce((acc, cur, idx) => {
         const minRequired = Math.min(limit[cur], Math.floor((acc % 10_000) / 10 ** (3 - idx))), // Start from left to allow clumping
           inCopper = minRequired * 10 ** (3 - idx);
         amount[cur] = minRequired;

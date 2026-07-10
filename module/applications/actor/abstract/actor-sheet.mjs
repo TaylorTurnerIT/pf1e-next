@@ -6,7 +6,7 @@ import { RollPF } from "@dice/roll.mjs";
  * @hideconstructor
  */
 export class ActorSheetPF extends foundry.applications.api.HandlebarsApplicationMixin(
-  foundry.applications.sheets.ActorSheet
+  foundry.applications.sheets.ActorSheet,
 ) {
   #controller;
 
@@ -445,7 +445,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     // Conditions
     // Conditions inherited from items
     const inheritedEffects = this.actor.appliedEffects.filter(
-      (ae) => ae.parent instanceof Item && ae.statuses.size > 0
+      (ae) => ae.parent instanceof Item && ae.statuses.size > 0,
     );
     const condImmunities = this.actor.getConditionImmunities();
 
@@ -549,7 +549,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       result.uses.value = system.charges;
       result.uses.max = system.maxCharges;
       result.uses.unlimited = !Number.isFinite(result.uses.max);
-    } else if (system.uses?.source) {
+    }
+    else if (system.uses?.source) {
       result.uses.broken = true;
       result.uses.source = system.uses.source;
     }
@@ -679,8 +680,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    */
   get inCharacterGeneration() {
     return (
-      this.actor.system.attributes.hd.total <= 1 ||
-      Object.values(this.actor.system.abilities).every((abl) => abl.value === 10)
+      this.actor.system.attributes.hd.total <= 1
+      || Object.values(this.actor.system.abilities).every((abl) => abl.value === 10)
     );
   }
 
@@ -883,7 +884,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
             target.disabled = true;
             try {
               await item.setActive(target.checked);
-            } finally {
+            }
+            finally {
               // In case update failed, reset state
               target.disabled = false;
               target.checked = item.system.activeState;
@@ -935,8 +937,9 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
     if (isInput) {
       target.value = newValue;
-    } else {
-      target.textContent = `${newValue}`;
+    }
+    else {
+      target.textContent = newValue;
     }
 
     if (!this.#PENDING.leave[name]) {
@@ -1028,7 +1031,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
     if (target.dataset.tooltipExtended) {
       this._onActivateExtendedTooltip(event, target);
-    } else if (target.dataset.hover) {
+    }
+    else if (target.dataset.hover) {
       this._onActivateSimpleTooltip(event, target);
     }
   }
@@ -1094,7 +1098,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
         quantity: system.quantity,
         ...system.weight.converted,
         unit,
-      }
+      },
     );
 
     game.tooltip.activate(target, {
@@ -1129,12 +1133,12 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     // Ignore empty tooltips
     if (
       !(
-        context.header ||
-        context.hint ||
-        context.paths?.length > 0 ||
-        context.sources?.length > 0 ||
-        context.details?.length > 0 ||
-        context.notes?.length > 0
+        context.header
+        || context.hint
+        || context.paths?.length > 0
+        || context.sources?.length > 0
+        || context.details?.length > 0
+        || context.notes?.length > 0
       )
     ) {
       return;
@@ -1143,7 +1147,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     const template = document.createElement("template");
     template.innerHTML = await foundry.applications.handlebars.renderTemplate(
       "systems/pf1/templates/tooltips/source-breakdown-tooltip.hbs",
-      context
+      context,
     );
 
     Hooks.callAll("renderPF1ExtendedTooltip", this, id, template);
@@ -1210,7 +1214,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
           { path: "@alignment.lawful", value: alignment.lawful },
           { path: "@alignment.chaotic", value: alignment.chaotic },
           { path: "@alignment.neutral", value: alignment.neutral },
-          { path: "@alignment.trueNeutral", value: alignment.trueNeutral }
+          { path: "@alignment.trueNeutral", value: alignment.trueNeutral },
         );
 
         sources.push({
@@ -1246,7 +1250,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
           { path: "@attributes.hp.offset", value: hp.offset },
           { path: "@attributes.hp.max", value: hp.max },
           { path: "@attributes.hp.temp", value: hp.temp },
-          { path: "@attributes.hp.nonlethal", value: hp.nonlethal }
+          { path: "@attributes.hp.nonlethal", value: hp.nonlethal },
         );
         if (hp.base > 0) {
           // npc lite sheet forced max
@@ -1263,7 +1267,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
           { path: "@attributes.vigor.value", value: vigor.value },
           { path: "@attributes.vigor.offset", value: vigor.offset },
           { path: "@attributes.vigor.temp", value: vigor.temp },
-          { path: "@attributes.vigor.max", value: vigor.max }
+          { path: "@attributes.vigor.max", value: vigor.max },
         );
         if (vigor.base) {
           // npc lite sheet forced max
@@ -1283,7 +1287,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
           { path: "@attributes.wounds.value", value: wounds.value },
           { path: "@attributes.wounds.offset", value: wounds.offset },
           { path: "@attributes.wounds.max", value: wounds.max },
-          { path: "@attributes.wounds.threshold", value: wounds.threshold }
+          { path: "@attributes.wounds.threshold", value: wounds.threshold },
         );
         if (wounds.base) {
           // npc lite sheet forced max
@@ -1301,7 +1305,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
         sources.push(
           { sources: actor.getSourceDetails(`system.attributes.speed.${mode}.base`) },
-          { sources: actor.getSourceDetails(`system.attributes.speed.${mode}.total`) }
+          { sources: actor.getSourceDetails(`system.attributes.speed.${mode}.total`) },
         );
 
         // Add base speed
@@ -1315,7 +1319,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
         paths.push(
           { path: `@attributes.speed.${mode}.total`, value: tD, unit: tU },
           { path: `@attributes.speed.${mode}.base`, value: tB, unit: tU },
-          { path: `@attributes.speed.${mode}.unhindered`, value: tR, unit: tU }
+          { path: `@attributes.speed.${mode}.unhindered`, value: tR, unit: tU },
         );
         // Add overland speed
         const [oD] = pf1.utils.convertDistance(speed.overland);
@@ -1343,12 +1347,12 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
           paths.push(
             { path: "@ac.normal.total", value: lazy.rollData.ac?.normal?.total },
             { path: "@ac.shield.total", value: lazy.rollData.ac?.shield?.total },
-            { path: "@ac.natural.total", value: lazy.rollData.ac?.natural?.total }
+            { path: "@ac.natural.total", value: lazy.rollData.ac?.natural?.total },
           );
         }
         paths.push(
           { path: "@armor.type", value: lazy.rollData.armor?.type },
-          { path: "@shield.type", value: lazy.rollData.shield?.type }
+          { path: "@shield.type", value: lazy.rollData.shield?.type },
         );
 
         const common = [],
@@ -1497,7 +1501,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
         sources.push(
           { sources: actor.getSourceDetails("system.attributes.attack.general") },
           { sources: actor.getSourceDetails("system.attributes.cmb.bonus") },
-          { sources: actor.getSourceDetails("system.attributes.attack.shared") }
+          { sources: actor.getSourceDetails("system.attributes.attack.shared") },
         );
 
         notes = [...(await getNotes("attack")), ...(await getNotes("melee")), ...(await getNotes("cmb"))];
@@ -1526,7 +1530,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
         paths.push(
           { path: `@abilities.${abl}.total`, value: ability.total, sign: false },
           { path: `@abilities.${abl}.value`, value: ability.value, sign: false },
-          { path: `@abilities.${abl}.mod`, value: ability.mod, sign: true }
+          { path: `@abilities.${abl}.mod`, value: ability.mod, sign: true },
         );
 
         if (hasAbility) {
@@ -1537,7 +1541,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
             { path: `@abilities.${abl}.penalty`, value: ability.penalty, sign: false },
             { path: `@abilities.${abl}.base`, value: ability.base, sign: false },
             { path: `@abilities.${abl}.baseMod`, value: ability.baseMod, sign: true },
-            { path: `@abilities.${abl}.unmod`, value: ability.unmod, sign: true }
+            { path: `@abilities.${abl}.unmod`, value: ability.unmod, sign: true },
           );
         }
 
@@ -1552,7 +1556,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
             {
               label: game.i18n.localize("PF1.CheckOnly"),
               sources: actor.getSourceDetails(`system.abilities.${abl}.checkMod`),
-            }
+            },
           );
         }
 
@@ -1576,7 +1580,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
           {
             path: "@attributes.acp.gear",
             value: system.attributes.acp.gear,
-          }
+          },
         );
 
         sources.push(
@@ -1593,7 +1597,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
             label: game.i18n.localize("PF1.EquipSlots.shield"),
             sources: actor.getSourceDetails("system.attributes.acp.shieldBonus"),
             untyped: true,
-          }
+          },
         );
         break;
       case "max-dex": {
@@ -1617,7 +1621,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
             label: game.i18n.localize("PF1.EquipSlots.shield"),
             sources: actor.getSourceDetails("system.attributes.mDex.shieldBonus"),
             untyped: true,
-          }
+          },
         );
         break;
       }
@@ -1625,7 +1629,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
         const cybertech = this.actor.itemTypes.implant.filter((i) => i.subType === "cybertech" && i.system.implanted);
         paths.push(
           { path: "@abilities.int.total", value: lazy.rollData.abilities.int.total },
-          { path: "@abilities.con.total", value: lazy.rollData.abilities.con.total }
+          { path: "@abilities.con.total", value: lazy.rollData.abilities.con.total },
         );
         sources.push({
           untyped: true,
@@ -1639,7 +1643,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       case "size":
         paths.push(
           { path: "@traits.size.base", value: system.traits.size.base },
-          { path: "@size", value: lazy.rollData.size }
+          { path: "@size", value: lazy.rollData.size },
         );
         sources.push({
           sources: actor.getSourceDetails("system.traits.size.value"),
@@ -1650,7 +1654,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
           { path: "@traits.ageCategory.base", value: system.traits.ageCategory.base },
           { path: "@ageCategory.value", value: lazy.rollData.ageCategory.value },
           { path: "@ageCategory.physical", value: lazy.rollData.ageCategory.physical },
-          { path: "@ageCategory.mental", value: lazy.rollData.ageCategory.mental }
+          { path: "@ageCategory.mental", value: lazy.rollData.ageCategory.mental },
         );
         break;
       case "stature":
@@ -1661,7 +1665,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
           { path: "@traits.reach.total.melee", value: lazy.rollData.traits.reach.total.melee },
           { path: "@traits.reach.total.reach", value: lazy.rollData.traits.reach.total.reach },
           { path: "@traits.reach.natural.melee", value: lazy.rollData.traits.reach.natural.melee },
-          { path: "@traits.reach.natural.reach", value: lazy.rollData.traits.reach.natural.reach }
+          { path: "@traits.reach.natural.reach", value: lazy.rollData.traits.reach.natural.reach },
         );
 
         sources.push(
@@ -1674,7 +1678,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
               },
             ],
           },
-          { sources: actor.getSourceDetails("system.traits.reach.total.melee") }
+          { sources: actor.getSourceDetails("system.traits.reach.total.melee") },
         );
         break;
       case "senses":
@@ -1777,7 +1781,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
                 path: `@classes.${tag}.mythicTier`,
                 value: lazy.rollData.classes[tag].mythicTier,
               });
-            } else {
+            }
+            else {
               paths.push({
                 path: `@classes.${tag}.unlevel`,
                 value: lazy.rollData.classes[tag].unlevel,
@@ -1796,8 +1801,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
             const action = item.defaultAction;
             if (!action?.hasAttack) return;
 
-            const attacks =
-              action
+            const attacks
+              = action
                 ?.getAttacks({ full: true, resolve: true, conditionals: true, bonuses: true })
                 .map((atk) => atk.bonus) ?? [];
 
@@ -1852,8 +1857,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
               const dmgAblBaseMod = Math.min(abl?.mod ?? 0, ablMax);
               let held = action.held || item?.system.held || "1h";
               if (held === "oh" && this.actor?.changeFlags.has("doubleSlice")) held = "1h";
-              let ablDmgMult =
-                action.ability.damageMult ?? (isNatural ? null : pf1.config.abilityDamageHeldMultipliers[held]) ?? 1;
+              let ablDmgMult
+                = action.ability.damageMult ?? (isNatural ? null : pf1.config.abilityDamageHeldMultipliers[held]) ?? 1;
               if (isNatural && !(action.naturalAttack?.primary ?? true)) {
                 ablDmgMult = action.naturalAttack?.secondary?.damageMult ?? 0.5;
               }
@@ -1885,7 +1890,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
                     type,
                   };
                 }),
-              }
+              },
             );
 
             /*
@@ -1944,7 +1949,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
           {
             path: "@details.carryCapacity.multiplier.total",
             value: pf1.utils.limitPrecision(system.details.carryCapacity.multiplier.total, 2),
-          }
+          },
         );
 
         const bonusMults = [];
@@ -1973,7 +1978,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
             sources: [...actor.getSourceDetails("system.details.carryCapacity.multiplier.total"), ...bonusMults],
             decimals: 1,
             builtIn: true,
-          }
+          },
         );
         break;
       }
@@ -2089,7 +2094,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
                   bgUsed += subSkl.rank;
                 }
               }
-            } else if (skl.background) {
+            }
+            else if (skl.background) {
               bgUsed += skl.rank;
             }
           }
@@ -2112,7 +2118,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
           {
             sources: skillSources,
             untyped: true,
-          }
+          },
         );
         break;
       }
@@ -2129,7 +2135,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
         paths.push(
           { path: `@skills.${path}.mod`, value: skill.mod },
-          { path: `@skills.${path}.rank`, value: skill.rank }
+          { path: `@skills.${path}.rank`, value: skill.rank },
         );
 
         sources.push({ sources: actor.getSourceDetails(`system.skills.${path}.mod`) });
@@ -2146,7 +2152,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
           case "class": {
             paths.push(
               { path: "@cl", value: spellbook.cl.total },
-              { path: `@spells.${bookId}.cl.total`, value: spellbook.cl.total }
+              { path: `@spells.${bookId}.cl.total`, value: spellbook.cl.total },
             );
 
             let cls;
@@ -2170,7 +2176,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
               {
                 path: "@ablMod",
                 value: ablMod,
-              }
+              },
             );
             break;
           }
@@ -2185,7 +2191,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
                 path: `@spells.${bookId}.asf.total`,
                 value: spellbook.asf.total,
                 unit: "%",
-              }
+              },
             );
             sources.push({
               sources: actor.getSourceDetails(`system.spells.${bookId}.asf.total`),
@@ -2228,7 +2234,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
           case "spellPoints":
             paths.push(
               { path: `@spells.${bookId}.spellPoints.value`, value: spellbook.spellPoints.value },
-              { path: `@spells.${bookId}.spellPoints.max`, value: spellbook.spellPoints.max }
+              { path: `@spells.${bookId}.spellPoints.max`, value: spellbook.spellPoints.max },
             );
 
             break;
@@ -2245,7 +2251,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
               {
                 key: spellbook.isSchool ? game.i18n.localize("PF1.School") : game.i18n.localize("PF1.Domain"),
                 value: levelData.domain.max,
-              }
+              },
             );
 
             const slotSources = [
@@ -2342,7 +2348,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
             paths.push(
               { path: "@attributes.attack.shared", value: system.attributes.attack.shared },
               { path: "@attributes.attack.general", value: system.attributes.attack.general },
-              { path: `@attributes.attack.${subTarget}`, value: system.attributes.attack[subTarget] }
+              { path: `@attributes.attack.${subTarget}`, value: system.attributes.attack[subTarget] },
             );
 
             const abl = system.attributes.attack[`${subTarget}Ability`];
@@ -2368,7 +2374,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
                 ],
               },
               { sources: actor.getSourceDetails("system.attributes.attack.general") },
-              { sources: actor.getSourceDetails(`system.attributes.attack.${subTarget}`) }
+              { sources: actor.getSourceDetails(`system.attributes.attack.${subTarget}`) },
             );
 
             notes = [...(await getNotes("attack")), ...(await getNotes(subTarget))];
@@ -2452,7 +2458,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
         const maxName = name.replace(/\.value$/, ".max");
         maxValue = foundry.utils.getProperty(this.actor, maxName);
       }
-    } else {
+    }
+    else {
       if (!target.classList.contains("placeholder")) {
         if (isDirect) prevValue = foundry.utils.getProperty(this.actor, name);
         if (isNumber) prevValue = parseFloat(target.textContent || "0");
@@ -2470,8 +2477,9 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     if (allowNull && prevValue === null) {
       initial = "";
       newEl.value = "";
-    } else {
-      initial = `${prevValue || 0}`;
+    }
+    else {
+      initial = String(prevValue || 0);
       newEl.value = initial;
     }
 
@@ -2516,23 +2524,27 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
           newEl.value = "0";
           newValue = 0;
         }
-      } else if (allowRelative) {
+      }
+      else if (allowRelative) {
         newValue = pf1.utils.internal.adjustNumberByStringCommand(prevValue, newEl.value, maxValue, clearValue);
         newEl.value = newValue;
-      } else {
+      }
+      else {
         newValue = parseFloat(newEl.value || "0");
       }
 
       // Reset if nothing changed
       if (newEl.value === initial) {
         resetSpanInput();
-      } else {
+      }
+      else {
         newEl.disabled = true;
         try {
           const result = await this._onCommitSpanTextInput(event, newEl, newValue);
           // Reset if no update happened
           if (!result) resetSpanInput();
-        } catch (err) {
+        }
+        catch (err) {
           console.error("Error handling user input\n", err, "\n", target);
           resetSpanInput();
         }
@@ -2583,7 +2595,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       if (target.type === "number" || target.dataset.dtype === "Number") {
         value = parseFloat(value);
       }
-    } else {
+    }
+    else {
       value = newValue;
     }
 
@@ -2755,10 +2768,12 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       target.disabled = true;
       try {
         await this.actor.performRest({ verbose: true });
-      } finally {
+      }
+      finally {
         target.disabled = false;
       }
-    } else {
+    }
+    else {
       let app = Object.values(this.actor.apps).find((app) => app instanceof pf1.applications.actor.ActorRestDialog);
       app ??= new pf1.applications.actor.ActorRestDialog({ document: this.actor });
       app.render({ force: true, focus: true });
@@ -2810,7 +2825,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
       await pf1.utils.dom.slideDown(configEl).finished;
       configEl.classList.remove(toggleCss);
-    } else {
+    }
+    else {
       this._hiddenElems[sectionId] = true;
 
       await pf1.utils.dom.slideUp(configEl).finished;
@@ -2839,7 +2855,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
         game.i18n.format("PF1.Warning.ImmuneToCondition", {
           name: this.actor.name,
           condition: pf1.registry.conditions.get(conditionId)?.name || conditionId,
-        })
+        }),
       );
     }
 
@@ -3118,7 +3134,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
       const content = await foundry.applications.handlebars.renderTemplate(
         "systems/pf1/templates/actors/parts/actor-item-summary.hbs",
-        templateData
+        templateData,
       );
 
       const div = document.createElement("div");
@@ -3583,9 +3599,9 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       const subType = itemData.system?.subType;
       const relatedItems = this.actor.items.filter(
         (i) =>
-          i.type === itemData.type &&
-          (subType ? subType === i.system?.subType : true) &&
-          (itemData.type === "spell" ? itemData.system.level === i.system.level : true)
+          i.type === itemData.type
+          && (subType ? subType === i.system?.subType : true)
+          && (itemData.type === "spell" ? itemData.system.level === i.system.level : true),
       );
 
       const searchUnusedName = (name, existingNames) => {
@@ -3607,7 +3623,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       const unidentified = itemData.system.unidentified;
       const isPhysical = foundry.utils.isSubclass(
         CONFIG.Item.dataModels[itemData.type],
-        pf1.models.item.abstract.PhysicalItemModel
+        pf1.models.item.abstract.PhysicalItemModel,
       );
       if (unidentified?.name && isPhysical) {
         const unidentNames = new Set(relatedItems.map((i) => i.getName(true))); // Player visible names instead of unidentified names
@@ -3802,7 +3818,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
       const msg = await foundry.applications.handlebars.renderTemplate(
         "systems/pf1/templates/internal/consequence-list.hbs",
-        templateData
+        templateData,
       );
 
       const confirm = await foundry.applications.api.DialogV2.confirm({
@@ -3816,7 +3832,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       });
 
       if (confirm) item.delete();
-    } finally {
+    }
+    finally {
       target.disabled = false;
     }
   }
@@ -3836,10 +3853,10 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
     const item = this.actor.items.get(itemId);
 
-    if (!(item.system.quantity > 0)) return;
+    if (item.system.quantity <= 0) return;
 
     const targets = game.actors.filter(
-      (a) => a !== this.actor && a.testUserPermission(game.user, CONST.DOCUMENT_OWNERSHIP_LEVELS.LIMITED)
+      (a) => a !== this.actor && a.testUserPermission(game.user, CONST.DOCUMENT_OWNERSHIP_LEVELS.LIMITED),
     );
     if (targets.length === 0) ui.notifications.warn("PF1.Error.NoGiftTargets", { localize: true });
 
@@ -3865,7 +3882,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
       // Delete only if item was successfully created
       if (created?.length) await item.delete();
-    } else {
+    }
+    else {
       game.socket.emit("system.pf1", {
         eventType: "giveItem",
         target: recipient.uuid,
@@ -4137,7 +4155,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       if (bab > 0) {
         const numAttacks = 1 + RollPF.safeRollSync(pf1.config.iterativeExtraAttacks, { bab }).total || 0;
         const iters = Array.fromRange(numAttacks).map(
-          (attackCount) => bab + RollPF.safeRollSync(pf1.config.iterativeAttackModifier, { attackCount }).total
+          (attackCount) => bab + RollPF.safeRollSync(pf1.config.iterativeAttackModifier, { attackCount }).total,
         );
         context.iteratives = `+${iters.join(" / +")}`;
       }
@@ -4202,7 +4220,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     const consumableS = context.attacks.find((c) => c.id === "consumable");
     if (consumableS)
       consumableS.items = context.physicalItems.filter(
-        (i) => i.type === "consumable" && i.document.system.showInCombat
+        (i) => i.type === "consumable" && i.document.system.showInCombat,
       );
 
     this._applyItemSectionFilters("attacks", context.attacks);
@@ -4311,7 +4329,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
     if (hasItemFilters) {
       const componentFilters = new Set(["verbal", "somatic", "material", "emotion", "thought"]).intersection(
-        activeFilters
+        activeFilters,
       );
 
       const items = [];
@@ -4442,7 +4460,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       choices = entries.map((e) => [e.id, e.name]);
       sortTuple(choices);
       choices = Object.fromEntries(choices);
-    } else {
+    }
+    else {
       choices = pf1.config[target.dataset.options];
     }
 
@@ -4457,7 +4476,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     };
 
     let app = Object.values(this.actor.apps).find(
-      (app) => app instanceof pf1.applications.TraitSelector && app.options.name === options.name
+      (app) => app instanceof pf1.applications.TraitSelector && app.options.name === options.name,
     );
     app ??= new pf1.applications.TraitSelector({ ...options, document: this.actor });
     app.render({ force: true, focus: true });
@@ -4483,7 +4502,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     };
 
     let app = Object.values(this.actor.apps).find(
-      (app) => app instanceof pf1.applications.DamageResistanceSelector && app.options.name === options.name
+      (app) => app instanceof pf1.applications.DamageResistanceSelector && app.options.name === options.name,
     );
     app ??= new pf1.applications.DamageResistanceSelector({ document: this.actor, ...options });
     app.render({ force: true, focus: true });
@@ -4545,7 +4564,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
     return pf1.applications.CurrencyTransfer.wait(
       { actor: sourceActor, container: containerId, alt },
-      { actor: this.actor, amount: Object.fromEntries([[currency, parseInt(amount)]]) }
+      { actor: this.actor, amount: Object.fromEntries([[currency, parseInt(amount)]]) },
     );
   }
 
@@ -4647,7 +4666,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
         content = await foundry.applications.handlebars.renderTemplate(
           "systems/pf1/templates/internal/consequence-list.hbs",
-          templateData
+          templateData,
         );
         // Only display this button when the item is not a race
         buttons.findSplice((element) => element.action === "copy");
@@ -4697,15 +4716,15 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
      *
      * @type {Array<pf1.documents.ItemPF>}
      */
-    const priorItems =
-      !item.isPhysical &&
-      this.actor.itemTypes[item.type]?.filter((it) => {
-        return (
-          it.name === item.name &&
-          it.subType === item.subType &&
-          it._stats.compendiumSource === item._stats.compendiumSource
-        );
-      });
+    const priorItems
+      = !item.isPhysical
+        && this.actor.itemTypes[item.type]?.filter((it) => {
+          return (
+            it.name === item.name
+            && it.subType === item.subType
+            && it._stats.compendiumSource === item._stats.compendiumSource
+          );
+        });
 
     /** @type {pf1.documents.ItemPF | pf1.documents.ItemPF<pf1.models.item.RaceModel> | null} */
     let existingItem;
@@ -4730,14 +4749,14 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
     // Certain items for NPC should be unidentified by default
     if (
-      game.user.isGM && // Only do this as GM
-      !this.actor.hasPlayerOwner && // Only if the target sheet is not owned by player
-      this.actor.type !== "character" && // It's an NPC actor
-      source.isPhysical && // Physical item
-      fromCompendium && // From compendium, dragging between actors should be ignored
-      data.system.identified !== false && // Is not already unidentifed
+      game.user.isGM // Only do this as GM
+      && !this.actor.hasPlayerOwner // Only if the target sheet is not owned by player
+      && this.actor.type !== "character" // It's an NPC actor
+      && source.isPhysical // Physical item
+      && fromCompendium // From compendium, dragging between actors should be ignored
+      && data.system.identified !== false // Is not already unidentifed
       // We need to check if the item either have Caster Level beyond 0 or it's a drug or poison
-      (source.system?.cl > 0 || ["drug", "poison"].includes(source.system.subType))
+      && (source.system?.cl > 0 || ["drug", "poison"].includes(source.system.subType))
     ) {
       console.debug("PF1 | Force unidentifying magical/drug/poison item:", data.name);
       data.system.identified = false;
@@ -4914,7 +4933,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
         if (resultData) {
           creationData.push(resultData);
           continue;
-        } else if (resultData === null) {
+        }
+        else if (resultData === null) {
           console.debug("PF1 | User cancelled spell to consumable conversion for", sourceItem.name);
           continue;
         }
@@ -4993,17 +5013,23 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
         amount: currency[denomination],
       };
       event.dataTransfer.setData("text/plain", JSON.stringify(dragData));
-    } else if (elem.dataset?.skill) {
+    }
+    else if (elem.dataset?.skill) {
       this._onDragSkillStart(event);
-    } else if (elem.dataset?.attribute) {
+    }
+    else if (elem.dataset?.attribute) {
       this._onDragMiscStart(event, elem.dataset.attribute, undefined, elem.dataset);
-    } else if (elem.dataset?.drag) {
+    }
+    else if (elem.dataset?.drag) {
       this._onDragMiscStart(event, elem.dataset.drag);
-    } else if (elem.dataset?.save) {
+    }
+    else if (elem.dataset?.save) {
       this._onDragSaveStart(event, elem.dataset.save);
-    } else if (elem.dataset?.ability) {
+    }
+    else if (elem.dataset?.ability) {
       this._onDragMiscStart(event, "abilityScore", elem.dataset.ability);
-    } else {
+    }
+    else {
       super._onDragStart(event);
     }
   }
@@ -5129,9 +5155,11 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   get mode() {
     if (this.isLocked) {
       return "locked";
-    } else if (this.isView) {
+    }
+    else if (this.isView) {
       return "view";
-    } else {
+    }
+    else {
       return this.isEdit ? "edit" : "play";
     }
   }

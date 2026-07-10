@@ -36,7 +36,7 @@ export class AttackModel extends ActionItemModel {
           category: new fields.StringField({ ...optional }),
           type: new fields.StringField({ ...optional }),
         },
-        { ...optional }
+        { ...optional },
       ),
       proficient: new fields.BooleanField({ ...optional }), // Forced proficiency
       masterwork: new fields.BooleanField({ ...optional }),
@@ -55,7 +55,7 @@ export class AttackModel extends ActionItemModel {
         new fields.TypedSchemaField({
           magic: pf1.models.item.modifications.MagicQuality,
           weapon: pf1.models.item.modifications.WeaponModification,
-        })
+        }),
       ),
     };
 
@@ -109,9 +109,11 @@ export class AttackModel extends ActionItemModel {
     if (source.uses) {
       if (source.uses.per) {
         // Nothing
-      } else if (source.uses.source) {
+      }
+      else if (source.uses.source) {
         // Nothing
-      } else {
+      }
+      else {
         source.uses = {};
       }
     }
@@ -202,7 +204,7 @@ export class AttackModel extends ActionItemModel {
     let mod = 0;
 
     if (this.components) {
-      for (const [cId, component] of Object.entries(this.components)) {
+      for (const component of Object.values(this.components)) {
         if (component.price?.enh) {
           mod += component.price.enh;
         }
@@ -367,10 +369,7 @@ export class AttackModel extends ActionItemModel {
 
     // Add weapon properties as specials
     if (this.properties?.size) {
-      const specials = [];
-      for (const key of this.properties) {
-        specials.push(pf1.config.weaponProperties[key] || key);
-      }
+      const specials = [...this.properties].map((key) => pf1.config.weaponProperties[key] || key);
 
       labels.weaponSpecials = pf1.utils.i18n.join(specials);
     }

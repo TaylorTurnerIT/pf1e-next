@@ -94,7 +94,7 @@ export async function prompt(options = {}, context = {}) {
 
       // We listen to every change so we can adjust the DC placeholder
       actionEl.addEventListener("change", (_event) =>
-        _changeActionPlaceholder(actionEl, dcEl, options.actions, options.data)
+        _changeActionPlaceholder(actionEl, dcEl, options.actions, options.data),
       );
 
       dcEl.addEventListener("change", (ev) => _validateDCFormula(app, ev));

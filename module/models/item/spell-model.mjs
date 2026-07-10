@@ -71,38 +71,38 @@ export class SpellModel extends ActionItemModel {
             {
               ...optional,
               validateKey,
-            }
+            },
           ),
           domain: new fields.TypedObjectField(
             new fields.NumberField({ integer: true, min: 0, nullable: false, required: true }),
             {
               ...optional,
               validateKey,
-            }
+            },
           ),
           subDomain: new fields.TypedObjectField(
             new fields.NumberField({ integer: true, min: 0, nullable: false, required: true }),
             {
               ...optional,
               validateKey,
-            }
+            },
           ),
           elementalSchool: new fields.TypedObjectField(
             new fields.NumberField({ integer: true, min: 0, nullable: false, required: true }),
             {
               ...optional,
               validateKey,
-            }
+            },
           ),
           bloodline: new fields.TypedObjectField(
             new fields.NumberField({ integer: true, min: 0, nullable: false, required: true }),
             {
               ...optional,
               validateKey,
-            }
+            },
           ),
         },
-        { ...optional }
+        { ...optional },
       ),
       level: new fields.NumberField({ min: 0, integer: true, nullable: false, initial: 1, required: true }),
       clOffset: new fields.NumberField({ integer: true, ...optional }),
@@ -126,7 +126,7 @@ export class SpellModel extends ActionItemModel {
           focus: new fields.StringField({ ...optional }),
           gpValue: new fields.NumberField({ min: 0, ...optional }),
         },
-        { ...optional }
+        { ...optional },
       ),
       spellbook: new fields.StringField({ ...optional }),
       preparation: new fields.SchemaField(
@@ -134,13 +134,13 @@ export class SpellModel extends ActionItemModel {
           value: new fields.NumberField({ integer: true, min: 0, nullable: false, ...optional }),
           max: new fields.NumberField({ integer: true, min: 0, nullable: false, ...optional }),
         },
-        { ...optional }
+        { ...optional },
       ),
       uses: new fields.SchemaField(
         {
           cost: new pf1.models.fields.FormulaField({ ...optional }),
         },
-        { ...optional }
+        { ...optional },
       ),
       atWill: new fields.BooleanField({ ...optional }),
       sr: new fields.BooleanField({ ...optional }),
@@ -150,7 +150,7 @@ export class SpellModel extends ActionItemModel {
         {
           cost: new pf1.models.fields.FormulaField(),
         },
-        { ...optional }
+        { ...optional },
       ),
       // Additional Configs
       clCheck: new fields.BooleanField({ ...optional }),
@@ -253,10 +253,12 @@ export class SpellModel extends ActionItemModel {
     if (left > max) {
       if (prep.max !== undefined) {
         prep.value = max;
-      } else if (prep.value !== undefined) {
+      }
+      else if (prep.value !== undefined) {
         prep.max = left;
       }
-    } else {
+    }
+    else {
       // Reset max to zero also when marking spell not known/prepared for spontaneous
       if (left < max && this.spellbook?.spontaneous) {
         prep.max = 0;
@@ -310,11 +312,12 @@ export class SpellModel extends ActionItemModel {
       const entries = Object.entries(pf1.config.spellDescriptors);
       for (const desc of descriptors) {
         const exists = entries.find(
-          ([k, v]) => desc.toLowerCase() === k.toLowerCase() || desc.toLowerCase() === v.toLowerCase()
+          ([k, v]) => desc.toLowerCase() === k.toLowerCase() || desc.toLowerCase() === v.toLowerCase(),
         );
         if (exists) {
           value.push(exists[0]);
-        } else {
+        }
+        else {
           custom.push(desc);
         }
       }
@@ -415,10 +418,10 @@ export class SpellModel extends ActionItemModel {
 
       // Restricted schools
       if (book.restrictions.size) {
-        this.restricted =
-          book.restrictions.has(this.school) ||
-          this.subschool.standard.intersects(book.restrictions) ||
-          this.descriptors.standard.intersects(book.restrictions);
+        this.restricted
+          = book.restrictions.has(this.school)
+            || this.subschool.standard.intersects(book.restrictions)
+            || this.descriptors.standard.intersects(book.restrictions);
 
         // Adjust slot cost only if it has not been explicitly set
         if (this.restricted && typeof this._source.slotCost !== "number") {
@@ -432,7 +435,8 @@ export class SpellModel extends ActionItemModel {
         if (this.preparation.max > 1) this.preparation.max = 1;
         if (this.preparation.value > 1) this.preparation.value = 1;
       }
-    } else {
+    }
+    else {
       this.spellPoints.enabled = false;
     }
   }
@@ -594,13 +598,15 @@ export class SpellModel extends ActionItemModel {
         if (max) return Math.max(spellbook.spellPoints?.max ?? 0, prepared);
         return spellbook.spellPoints?.value ?? 0;
       }
-    } else if (isSpontaneous) {
+    }
+    else if (isSpontaneous) {
       if (prepared > 0) {
         const levelData = spellbook.levels[spellLevel];
         if (max) return Math.max(levelData?.max || 0, prepared);
         return levelData?.value || 0;
       }
-    } else {
+    }
+    else {
       if (max) return maxPrepared;
       return prepared;
     }
@@ -655,7 +661,8 @@ export class SpellModel extends ActionItemModel {
     if (isDivine && df === dfVariants.MDF && compact) {
       // Downgrade to DF since material is not used
       df = dfVariants.DF;
-    } else if (srcComponents.material) {
+    }
+    else if (srcComponents.material) {
       let material = labels.material;
       // Display indeterminate M/DF only if spellcasting kind is not known
       if ((!kind || !compact) && df === dfVariants.MDF) material = `${material}/${labels.divineFocus}`;
@@ -666,7 +673,8 @@ export class SpellModel extends ActionItemModel {
     if (isDivine && df === dfVariants.FDF && compact) {
       // Downgrade to DF since focus is not used
       df = dfVariants.DF;
-    } else if (srcComponents.focus) {
+    }
+    else if (srcComponents.focus) {
       let focus = labels.focus;
       // Display indeterminate F/DF only if spellcasting kind is not known
       if ((!kind || !compact) && df === dfVariants.FDF) focus = `${focus}/${labels.divineFocus}`;
@@ -727,7 +735,7 @@ export class SpellModel extends ActionItemModel {
   static async toConsumable(
     origData,
     type,
-    { spellType = "arcane", cl, sl, unidentifiedName, uses, identified, item } = {}
+    { spellType = "arcane", cl, sl, unidentifiedName, uses, identified, item } = {},
   ) {
     if (origData instanceof Item) {
       origData = origData.toObject();
@@ -754,7 +762,7 @@ export class SpellModel extends ActionItemModel {
           {
             since: "PF1 vNEXT",
             until: "PF1 vNEXT+1",
-          }
+          },
         );
 
         switch (key) {
@@ -815,7 +823,8 @@ export class SpellModel extends ActionItemModel {
         // Merge pages when same source already exists
         if (osrc.pages) osrc.pages += `, ${xsrc.pages}`;
         else osrc.pages = xsrc.pages;
-      } else {
+      }
+      else {
         itemData.system.sources.push(xsrc);
       }
     }
@@ -853,13 +862,15 @@ export class SpellModel extends ActionItemModel {
       itemData.system.uses.value = uses ?? 50;
       itemData.system.uses.max = 50;
       itemData.system.uses.per = "charges";
-    } else if (isPotion) {
+    }
+    else if (isPotion) {
       itemData.name = game.i18n.format("PF1.Create.Item.potion.Name", { name: origData.name });
       defaultAction.name = game.i18n.localize("PF1.Drink");
       itemData.img = "systems/pf1/icons/items/potions/minor-blue.jpg";
       itemData.system.price.base = this.getConsumablePrice(origData, "potion", overrides);
       itemData.system.hardness = 1;
-    } else if (isScroll) {
+    }
+    else if (isScroll) {
       itemData.name = game.i18n.format("PF1.Create.Item.scroll.Name", { name: origData.name });
       defaultAction.name = game.i18n.localize("PF1.Use.Verb");
       itemData.img = "systems/pf1/icons/items/inventory/scroll-magic.jpg";
@@ -1030,7 +1041,7 @@ export class SpellModel extends ActionItemModel {
     price += materials * uses;
 
     const rate = pf1.config.currency.standardRate;
-    const decimals = `${rate}`.length - 1;
+    const decimals = String(rate).length - 1;
 
     return pf1.utils.limitPrecision(price, decimals);
   }
@@ -1080,7 +1091,8 @@ export class SpellModel extends ActionItemModel {
       if (this.spellPoints.enabled) {
         result.sp = result.spellbook.spellPoints;
       }
-    } else {
+    }
+    else {
       const [sl, cl] = this.constructor.getMinCLFromData(this.parent);
 
       result.sl = sl;
@@ -1129,7 +1141,8 @@ export class SpellModel extends ActionItemModel {
       if (isSpontaneous) {
         const key = `system.spells.${bookId}.levels.${level}.value`;
         return this.parent.actor.update({ [key]: newValue });
-      } else {
+      }
+      else {
         return this.parent.update({ "system.preparation.value": newValue });
       }
     }
@@ -1137,8 +1150,7 @@ export class SpellModel extends ActionItemModel {
 
   /** @inheritDoc */
   get isCharged() {
-    if (this.atWill) return false;
-    return true;
+    return !this.atWill;
   }
 
   /** @inheritDoc */
@@ -1171,7 +1183,8 @@ export class SpellModel extends ActionItemModel {
       rollData ??= this.parent.getRollData();
       const formula = this.getDefaultChargeFormula();
       return RollPF.safeRollSync(formula, rollData).total;
-    } else {
+    }
+    else {
       return super.getDefaultChargeCost({ rollData });
     }
   }
@@ -1180,7 +1193,8 @@ export class SpellModel extends ActionItemModel {
   getDefaultChargeFormula() {
     if (this.spellPoints.enabled) {
       return this.spellPoints.cost || game.settings.get("pf1", "spellPointCost") || "0";
-    } else {
+    }
+    else {
       return super.getDefaultChargeFormula();
     }
   }
@@ -1293,7 +1307,7 @@ export class SpellModel extends ActionItemModel {
           ...data,
           ...(await this._getDescriptionData({ rollData, actionId, isolated })),
           chatcard: chatcard === true,
-        }
+        },
       );
     }
 
@@ -1334,7 +1348,7 @@ export class SpellModel extends ActionItemModel {
       if (!learnedAt) continue;
       if (!Object.keys(learnedAt).length) continue;
       result.learnedAt[category] = pf1.utils.i18n.join(
-        Object.entries(learnedAt).map(([classId, level]) => `${classNames[classId] || classId} ${level}`)
+        Object.entries(learnedAt).map(([classId, level]) => `${classNames[classId] || classId} ${level}`),
       );
     }
 
@@ -1357,7 +1371,8 @@ export class SpellModel extends ActionItemModel {
         commonProps.push({
           text: `${game.i18n.localize("PF1.SpellPoints.Label")}: ${this.charges}/${this.maxCharges}`,
         });
-      } else {
+      }
+      else {
         commonProps.push({ text: `${game.i18n.localize("PF1.Charge.many")}: ${this.charges}/${this.maxCharges}` });
       }
     }

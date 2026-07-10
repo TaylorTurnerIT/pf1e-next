@@ -52,8 +52,8 @@ export const registerActorRestTests = () => {
                 },
               },
             },
-            { inplace: false }
-          )
+            { inplace: false },
+          ),
         );
         actor = await createTestActor({ system: { abilities: { con: { value: 14 } } } });
       });
@@ -128,6 +128,6 @@ export const registerActorRestTests = () => {
         });
       });
     },
-    { displayName: "PF1: Actor – Resting" }
+    { displayName: "PF1: Actor – Resting" },
   );
 };

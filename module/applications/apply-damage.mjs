@@ -475,7 +475,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
 
     // Record all known damage type IDs
     for (const instance of this.instances) {
-      instance.typeIds = new Set(instance.types ?? []);
+      instance.typeIds = new Set(instance.types);
       for (const type of instance.typeIds) this.damageIds.add(type);
     }
   }
@@ -563,22 +563,22 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
       instance.label = pf1.utils.i18n.join(instance.names, "u", true);
     }
 
-    const unknownTypes =
-      instances.length === 0 ||
-      instances.some((i) => i.standard.some((t) => !["physical", "energy"].includes(t.category)));
+    const unknownTypes
+      = instances.length === 0
+        || instances.some((i) => i.standard.some((t) => !["physical", "energy"].includes(t.category)));
 
     Object.defineProperties(this, {
       hasPhysical: {
         value: this.isHealing
           ? false
-          : unknownTypes
-            ? true
-            : instances.some((i) => i.standard.some((t) => t.isPhysical)),
+          : (unknownTypes
+              ? true
+              : instances.some((i) => i.standard.some((t) => t.isPhysical))),
         enumerable: false,
         writable: false,
       },
       hasEnergy: {
-        value: this.isHealing ? false : unknownTypes ? true : instances.some((i) => i.standard.some((t) => t.isEnergy)),
+        value: this.isHealing ? false : (unknownTypes ? true : instances.some((i) => i.standard.some((t) => t.isEnergy))),
         enumerable: false,
         writable: false,
       },
@@ -731,8 +731,8 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
    */
   #getType(typeId) {
     return (
-      pf1.registry.damageTypes.get(typeId) ??
-      pf1.registry.materials.get(typeId) ?? { name: pf1.config.damageResistances[typeId] ?? typeId }
+      pf1.registry.damageTypes.get(typeId)
+      ?? pf1.registry.materials.get(typeId) ?? { name: pf1.config.damageResistances[typeId] ?? typeId }
     );
   }
 
@@ -745,8 +745,8 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   #enrichResistance(res, resistanceType) {
     // Add in data used by this dialog
     res.types ??= [];
-    res.types =
-      [...res.types]
+    res.types
+      = [...res.types]
         .map((typeId) => {
           const type = this.#getType(typeId);
           return {
@@ -769,7 +769,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     res.label = pf1.utils.internal.formatResistanceEntry(
       res.amount,
       res.types.map((t) => t.name),
-      resistanceType
+      resistanceType,
     );
 
     for (const type of res.typeIds) this.resistanceIds.add(type);
@@ -786,7 +786,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     // TODO: Make this mess cleaner and more clear in what it does
     else if (res.isDR) {
       // if any of the resistance types are in the damage types, the resistance is overcome
-      res.active = !res.typeIds.some((t) => this.#ALL_DAMAGE_TYPES.has(t));
+      res.active = res.typeIds.every((t) => !this.#ALL_DAMAGE_TYPES.has(t));
       res.active ||= this.instances.every((i) => !res.typeIds.intersects(i.typeIds.union(this.#COMMON_TYPES)));
 
       // Consider resistances that weren't activated for disabling entirely
@@ -882,11 +882,10 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
    * @returns {number}
    */
   _processVulnerabilities(target) {
-    let amplified = 0;
-
     const targetVulns = new Set(target.dv.filter((i) => i.active).map((i) => i.id));
     if (targetVulns.size === 0) return 0;
 
+    let amplified = 0;
     for (const instance of target.instances) {
       if (!instance.typeIds.intersects(targetVulns)) continue;
 
@@ -912,9 +911,9 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     let immunized = 0;
 
     for (const instance of target.instances) {
-      instance.immune =
-        instance.typeIds.some((t) => fullTargetImmunities.has(t)) ||
-        instance.typeIds.every((t) => conditionalTargetImmunities.has(t));
+      instance.immune
+        = instance.typeIds.some((t) => fullTargetImmunities.has(t))
+          || instance.typeIds.every((t) => conditionalTargetImmunities.has(t));
 
       if (instance.immune) {
         immunized += instance.total;
@@ -971,7 +970,8 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
       for (const r of reductions) {
         if (r.value > reductionLimit) reductionLimit = r.value;
       }
-    } else {
+    }
+    else {
       reductionLimit = Infinity;
     }
 
@@ -1088,7 +1088,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
       instance.reduced = 0;
 
       const types = instance.typeIds.map(
-        (t) => pf1.registry.damageTypes.get(t) || { id: t, isPhysical: false, isEnergy: false }
+        (t) => pf1.registry.damageTypes.get(t) || { id: t, isPhysical: false, isEnergy: false },
       );
 
       instance.isPhysical = types.some((t) => t.isPhysical);
@@ -1152,7 +1152,8 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
       target.reduction.general = gr.reduced;
       target.reduction.individual = tr.reduced;
       target.reduction.total += tr.reduced + gr.reduced;
-    } else {
+    }
+    else {
       target.reduction.general = 0;
       target.reduction.individual = 0;
     }
@@ -1209,7 +1210,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
           applyDamageOpts.reduction,
           "reduction to",
           target.actor.name,
-          `[${target.actor.uuid}]`
+          `[${target.actor.uuid}]`,
         );
         const p = target.actor.applyDamage(value, applyDamageOpts);
 
@@ -1225,10 +1226,12 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
       if (this.isHealing)
         ui.notifications.info("PF1.Application.Damage.ApplyHeal", { format: { targets: targetCount } });
       else ui.notifications.info("PF1.Application.Damage.ApplyDamage", { format: { targets: targetCount } });
-    } catch (err) {
+    }
+    catch (err) {
       ui.notifications.error(err.message, { console: false });
       throw err;
-    } finally {
+    }
+    finally {
       this.close();
 
       config.updated = updated;
@@ -1251,8 +1254,8 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
       ratio: target.ratio ?? 1,
       instances: target.instances.map((i) => {
         const ins = new pf1.models.action.DamagePartModel(pf1.utils.deepClone(i));
-        for (const k of Object.keys(i)) {
-          ins[k] = i[k];
+        for (const [k, value] of Object.entries(i)) {
+          ins[k] = value;
         }
         return ins;
       }),

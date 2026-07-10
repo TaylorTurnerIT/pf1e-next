@@ -371,6 +371,6 @@ export function registerMaterialTests() {
     },
     {
       displayName: "PF1: Materials",
-    }
+    },
   );
 }

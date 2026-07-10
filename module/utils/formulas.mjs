@@ -108,21 +108,22 @@ class FormulaPart {
 
     const f = this.terms
       .map((t) => {
-        if (t.isDeterministic) return `${t.total}`;
-        else if (t instanceof foundry.dice.terms.FunctionTerm) return `${t.simplify || t.expression}`;
+        if (t.isDeterministic) return String(t.total);
+        else if (t instanceof foundry.dice.terms.FunctionTerm) return String(t.simplify || t.expression);
         // Dice eat up prefix parentheticals in v12
         else if (
-          t instanceof foundry.dice.terms.Die &&
-          t._number instanceof Roll &&
-          t._number.terms.length === 1 &&
-          t._number.terms[0] instanceof foundry.dice.terms.ParentheticalTerm
+          t instanceof foundry.dice.terms.Die
+          && t._number instanceof Roll
+          && t._number.terms.length === 1
+          && t._number.terms[0] instanceof foundry.dice.terms.ParentheticalTerm
         ) {
           // Simplify prefix parenthetical part of (X)dY
           const formula = t._number.terms[0].roll.formula;
           const iformula = simplify(formula);
           t._number = new Roll.defaultImplementation(iformula).evaluateSync({ maximize: true });
           return t.formula;
-        } else {
+        }
+        else {
           return t.formula;
         }
       })
@@ -169,7 +170,8 @@ function negativeTerms(terms) {
         nterms.push(nt);
       }
       nterms.push(new FormulaPart([term, terms.shift()], true));
-    } else nterms.push(term);
+    }
+    else nterms.push(term);
   }
   return nterms;
 }
@@ -193,7 +195,8 @@ function stringTerms(terms) {
       else {
         nterms.push(new FormulaPart([term, terms.shift()]));
       }
-    } else nterms.push(term);
+    }
+    else nterms.push(term);
   }
   return nterms;
 }
@@ -269,9 +272,9 @@ export function simplify(formula, rollData = {}, { strict = true } = {}) {
         if (t.isDeterministic) {
           // Parenthetical term doesn't have separate evaluate calls yet
           t.evaluate({ minimize: true });
-          const v = t.total;
-          return `${v}`;
-        } else {
+          return String(t.total);
+        }
+        else {
           const iformula = simplify(t.roll.formula);
           const isSingleTerm = Roll.defaultImplementation.parse(iformula).length === 1;
           if (isSingleTerm) return iformula;
@@ -287,7 +290,8 @@ export function simplify(formula, rollData = {}, { strict = true } = {}) {
   // Evaluate
   try {
     roll.evaluateSync({ minimize: true });
-  } catch (err) {
+  }
+  catch (err) {
     if (strict) throw err;
     else return compress(formula);
   }
@@ -359,10 +363,11 @@ export function actionDamage(action, { simplify = true, strict = true } = {}) {
         }
         case "number":
           // biome-ignore lint/suspicious/noDoubleEquals: intentionally matching "0" and ""
-          if (formula != 0) parts.push(`${formula}`);
+          if (formula != 0) parts.push(String(formula));
           break;
       }
-    } catch (err) {
+    }
+    catch (err) {
       console.error(`Action damage formula parsing error with "${formula}"`, err, "\n", { action, change });
       parts.push("NaN");
     }
@@ -384,8 +389,8 @@ export function actionDamage(action, { simplify = true, strict = true } = {}) {
     const dmgAblBaseMod = Math.min(actorData?.abilities?.[dmgAbl]?.mod ?? 0, ablMax);
     let held = action.held || item?.system.held || "1h";
     if (held === "oh" && this.actor?.changeFlags.has("doubleSlice")) held = "1h";
-    let ablDmgMult =
-      action.ability.damageMult ?? (isNatural ? undefined : pf1.config.abilityDamageHeldMultipliers[held]) ?? 1;
+    let ablDmgMult
+      = action.ability.damageMult ?? (isNatural ? undefined : pf1.config.abilityDamageHeldMultipliers[held]) ?? 1;
     if (isNatural && !(action.naturalAttack?.primary ?? true)) {
       ablDmgMult = action.naturalAttack?.secondary?.damageMult ?? 0.5;
     }
@@ -415,7 +420,8 @@ export function actionDamage(action, { simplify = true, strict = true } = {}) {
     const rollData = semiFinal.includes("@") ? lazy.rollData : undefined;
     const final = pf1.utils.formula.simplify(semiFinal, rollData, { strict });
     return pf1.utils.formula.compress(final);
-  } catch (err) {
+  }
+  catch (err) {
     console.error("Invalid action damage formula:", parts.join(" + "), action, err);
     return "NaN";
   }

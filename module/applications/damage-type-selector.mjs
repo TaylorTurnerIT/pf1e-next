@@ -156,7 +156,8 @@ export class DamageTypeSelector extends HandlebarsApplicationMixin(NoAutocomplet
         .map((t) => t.trim())
         .filter((t) => !!t);
       this.customTypes = new Set(types);
-    } else {
+    }
+    else {
       // Predefined types
       if (this.types.has(value)) this.types.delete(value);
       else this.types.add(value);

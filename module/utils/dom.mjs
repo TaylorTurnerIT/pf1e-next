@@ -26,7 +26,7 @@ export function slideUp(elem, options = {}) {
     {
       duration: options.duration ?? 200,
       easing: "ease-in",
-    }
+    },
   );
 
   animation.finished.then(() => {
@@ -63,7 +63,7 @@ export function slideDown(elem, options = {}) {
     {
       duration: options.duration ?? 200,
       easing: "ease-out",
-    }
+    },
   );
 
   return anim;

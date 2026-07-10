@@ -133,7 +133,8 @@ export class HauntSheetPF extends ActorSheetPF {
             evaluate: false,
           };
           context.notesHTML = await CONFIG.ux.TextEditor.enrichHTML(notes, enrichHTMLOptions);
-        } else {
+        }
+        else {
           const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoNotes") + "</p>";
           context.notesHTML = noDesc;
         }
@@ -165,7 +166,7 @@ export class HauntSheetPF extends ActorSheetPF {
     const pTemplates = values.map((t) =>
       context.config.hauntTemplates[t]
         ? CONFIG.ux.TextEditor.enrichHTML(`@UUID[${context.config.hauntTemplates[t].uuid}]`)
-        : CONFIG.ux.TextEditor.enrichHTML(`@UUID[${t}]{${t}}`)
+        : CONFIG.ux.TextEditor.enrichHTML(`@UUID[${t}]{${t}}`),
     );
     const templateLinks = await Promise.all(pTemplates);
 
@@ -252,7 +253,7 @@ export class HauntSheetPF extends ActorSheetPF {
       case "health":
         paths.push(
           { path: "@attributes.hp.value", value: lazy.rollData.attributes.hp.value },
-          { path: "@attributes.hp.max", value: lazy.rollData.attributes.hp.max }
+          { path: "@attributes.hp.max", value: lazy.rollData.attributes.hp.max },
         );
         break;
       default:
@@ -288,7 +289,8 @@ export class HauntSheetPF extends ActorSheetPF {
       if (section) {
         section.items ??= [];
         section.items.push(i);
-      } else {
+      }
+      else {
         console.warn("Could not find a sheet section for", i.name);
       }
     }

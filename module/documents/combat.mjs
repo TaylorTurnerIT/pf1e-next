@@ -64,7 +64,7 @@ export class CombatPF extends foundry.documents.Combat {
    */
   async rollInitiative(
     ids,
-    { event, skipDialog = null, updateTurn = true, rollMode = null, messageOptions = {}, reroll = false } = {}
+    { event, skipDialog = null, updateTurn = true, rollMode = null, messageOptions = {}, reroll = false } = {},
   ) {
     ids = Array.isArray(ids) ? ids : [ids];
 
@@ -74,7 +74,8 @@ export class CombatPF extends foundry.documents.Combat {
       messageOptions.messageMode = rollMode || game.settings.get("core", "messageMode");
       messageOptions.messageMode = Roll._mapLegacyRollMode(messageOptions.messageMode);
       messageOptions.rollMode = messageOptions.messageMode;
-    } else {
+    }
+    else {
       messageOptions.rollMode = rollMode || game.settings.get("core", "rollMode");
     }
 
@@ -326,7 +327,8 @@ export class CombatPF extends foundry.documents.Combat {
         worldTime,
         event: "turnEnd",
       });
-    } catch (error) {
+    }
+    catch (error) {
       console.error(error, actor);
     }
   }
@@ -354,13 +356,15 @@ export class CombatPF extends foundry.documents.Combat {
         worldTime,
         event: "turnStart",
       });
-    } catch (error) {
+    }
+    catch (error) {
       console.error(error, actor);
     }
 
     try {
       await actor.rechargeItems?.({ period: "round", exact: true });
-    } catch (error) {
+    }
+    catch (error) {
       console.error(error, actor);
     }
   }
@@ -429,7 +433,8 @@ export class CombatPF extends foundry.documents.Combat {
     // Recharge Per Combat uses
     try {
       await actor.rechargeItems?.({ period: "combat", exact: true });
-    } catch (error) {
+    }
+    catch (error) {
       console.error(error, actor);
     }
   }

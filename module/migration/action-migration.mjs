@@ -65,8 +65,8 @@ function _migrateExtraAttacks(action, itemData, options) {
   if (!action.extraAttacks.type) {
     // Convert existing formulas to standard options
     if (
-      action.extraAttacks.formula?.count === "min(3, ceil(@attributes.bab.total / 5) - 1)" &&
-      action.extraAttacks.formula?.bonus === "@formulaicAttack * -5"
+      action.extraAttacks.formula?.count === "min(3, ceil(@attributes.bab.total / 5) - 1)"
+      && action.extraAttacks.formula?.bonus === "@formulaicAttack * -5"
     ) {
       action.extraAttacks.type = "standard";
       delete action.extraAttacks.formula.count;
@@ -75,10 +75,12 @@ function _migrateExtraAttacks(action, itemData, options) {
 
       if (action.extraAttacks.manual?.length) {
         action.extraAttacks.type = "advanced";
-      } else {
+      }
+      else {
         delete action.extraAttacks.manual;
       }
-    } else {
+    }
+    else {
       if (action.extraAttacks.formula?.count?.length || action.extraAttacks.manual?.length) {
         action.extraAttacks.type = "custom";
       }

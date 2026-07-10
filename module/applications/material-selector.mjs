@@ -161,8 +161,8 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
         const specialMaterial = material.normal?.value;
         for (const countAs of choices.countAs) {
           countAs.selected = material.countAs.has(countAs.value);
-          countAs.disabled =
-            material.addons.has(countAs.value) || countAs.value === baseMaterial || countAs.value === specialMaterial;
+          countAs.disabled
+            = material.addons.has(countAs.value) || countAs.value === baseMaterial || countAs.value === specialMaterial;
         }
 
         const hasBase = this.hasBase;
@@ -240,7 +240,7 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
       {
         item: this.document instanceof pf1.models.components.Action ? this.document.item.name : this.document.name,
         action: this.document.name,
-      }
+      },
     );
   }
 
@@ -336,17 +336,16 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
 
         if (material.addon) {
           addon.push(entry);
-        } else {
+        }
+        else {
           materials.push(entry);
         }
       }
     }
 
-    const countAs = [];
-    for (const m of pf1.registry.materials) {
-      countAs.push({ label: m.shortName || m.name, value: m.id });
-    }
-    countAs.sort((a, b) => collator.compare(a.label, b.label));
+    const countAs = pf1.registry.materials
+      .map((m) => ({ label: m.shortName || m.name, value: m.id }))
+      .sort((a, b) => collator.compare(a.label, b.label));
 
     return { materials, addon, base, countAs };
   }
@@ -366,7 +365,7 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
     formData.addons = new Set(
       Object.entries(formData.addons ?? {})
         .filter(([_, enabled]) => enabled)
-        .map(([id, enabled]) => id)
+        .map(([id, enabled]) => id),
     );
     formData.countAs = new Set(formData.countAs);
 

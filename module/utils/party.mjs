@@ -78,7 +78,7 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
       },
       {
         overwrite: false,
-      }
+      },
     );
   }
 
@@ -94,7 +94,7 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
       config.actors
         .map((a) => this._initializeActor(a, config))
         .filter((a) => !!a)
-        .map((a) => [a.uuid, a])
+        .map((a) => [a.uuid, a]),
     );
 
     config.actors = [...actors.values()];
@@ -181,7 +181,8 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
     if (active > 1) {
       const watchTime = Math.clamp(hours, 0, 24);
       config.watchTime = watchTime / (solo ? active : Math.floor(active / 2));
-    } else {
+    }
+    else {
       config.watchTime = 0;
     }
 
@@ -311,12 +312,13 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
     const rv = await this.constructor._performRest(config);
     if (rv === false) {
       config.cancelled = true;
-    } else {
+    }
+    else {
       ui.notifications.info(
         game.i18n.format("PF1.Application.PartyRest.Rested", {
           people: config.actors.length,
           hours: pf1.utils.limitPrecision(config.hours, 1),
-        })
+        }),
       );
     }
 
@@ -459,7 +461,8 @@ export async function rest({
 
   if (skipDialog) {
     return PartyRestConfig.quickRest({ actors, hours, restoreUses, restoreHealth, longTermCare, restOptions });
-  } else {
+  }
+  else {
     return PartyRestConfig.open({ actors, watches, hours, restoreUses, restoreHealth, longTermCare, restOptions });
   }
 }

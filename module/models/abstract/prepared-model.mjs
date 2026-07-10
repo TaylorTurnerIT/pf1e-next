@@ -31,7 +31,8 @@ export class PreparedModel extends foundry.abstract.DataModel {
   _safePrepareData() {
     try {
       this.prepareData();
-    } catch (err) {
+    }
+    catch (err) {
       console.error(err, this, { parent: this.parent });
     }
   }

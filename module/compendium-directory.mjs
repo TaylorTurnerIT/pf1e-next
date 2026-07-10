@@ -31,7 +31,7 @@ Hooks.on("renderCompendiumDirectory", async (app, html) => {
       id: key,
       name: browser.typeName,
       icon: browser.icon,
-    })
+    }),
   );
 
   // Fill last row if button list length is odd numbered
@@ -79,7 +79,7 @@ function toggleCompendiumVisibility(html, entries) {
         hidden.delete(packId);
         game.settings.set("pf1", "hiddenCompendiums", [...hidden]);
       },
-    }
+    },
   );
 }
 

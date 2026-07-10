@@ -65,6 +65,7 @@ export {
   chat,
 };
 
+// eslint-disable-next-line unicorn/no-global-object-property-assignment
 globalThis.pf1 = moduleToObject({
   settings,
   applications,
@@ -104,6 +105,7 @@ Hooks.once("init", function pf1Init() {
   });
 
   // Global exports
+  // eslint-disable-next-line unicorn/no-global-object-property-assignment
   globalThis.RollPF = dice.RollPF;
 
   // Record Configuration Values
@@ -369,7 +371,7 @@ function markDeprecations() {
           {
             since: "PF1 vNEXT",
             until: "PF1 vNEXT+1",
-          }
+          },
         );
         return pf1.components;
       },
@@ -381,7 +383,7 @@ function markDeprecations() {
           {
             since: "PF1 vNEXT",
             until: "PF1 vNEXT+1",
-          }
+          },
         );
         return pf1.utils.changes;
       },
@@ -414,7 +416,7 @@ function markDeprecations() {
               {
                 since: "PF1 vNEXT",
                 until: "PF1 vNEXT+1",
-              }
+              },
             );
             return pf1.components.ActionUse;
           },
@@ -424,7 +426,7 @@ function markDeprecations() {
               {
                 since: "PF1 vNEXT",
                 until: "PF1 vNEXT+1",
-              }
+              },
             );
             return pf1.components.ChatAttack;
           },
@@ -434,7 +436,7 @@ function markDeprecations() {
               {
                 since: "PF1 vNEXT",
                 until: "PF1 vNEXT+1",
-              }
+              },
             );
 
             return pf1.const.ACTION_ERRORS;
@@ -452,7 +454,7 @@ function markDeprecations() {
           {
             since: "PF1 vNEXT",
             until: "PF1 vNEXT+1",
-          }
+          },
         );
         return pf1.applications.component.ActionSheet;
       },
@@ -467,7 +469,7 @@ function markDeprecations() {
           {
             since: "PF1 vNEXT",
             until: "PF1 vNEXT+1",
-          }
+          },
         );
         return pf1.models.components.Action;
       },
@@ -479,7 +481,7 @@ function markDeprecations() {
           {
             since: "PF1 vNEXT",
             until: "PF1 vNEXT+1",
-          }
+          },
         );
         return pf1.models.components.Change;
       },
@@ -491,7 +493,7 @@ function markDeprecations() {
           {
             since: "PF1 vNEXT",
             until: "PF1 vNEXT+1",
-          }
+          },
         );
         return pf1.models.components.Conditional;
       },
@@ -503,7 +505,7 @@ function markDeprecations() {
           {
             since: "PF1 vNEXT",
             until: "PF1 vNEXT+1",
-          }
+          },
         );
         return pf1.models.components.ConditionalModifier;
       },
@@ -515,7 +517,7 @@ function markDeprecations() {
           {
             since: "PF1 vNEXT",
             until: "PF1 vNEXT+1",
-          }
+          },
         );
         return pf1.models.components.ScriptCall;
       },
@@ -527,7 +529,7 @@ function markDeprecations() {
           {
             since: "PF1 vNEXT",
             until: "PF1 vNEXT+1",
-          }
+          },
         );
         return pf1.models.components.ContextNote;
       },
@@ -573,7 +575,7 @@ function markDeprecations() {
           {
             since: "PF1 vNEXT",
             until: "PF1 vNEXT+1",
-          }
+          },
         );
         return this.ActionDialog;
       },
@@ -585,7 +587,7 @@ function markDeprecations() {
           {
             since: "PF1 vNEXT",
             until: "PF1 vNEXT+1",
-          }
+          },
         );
         return this.TraitSelector;
       },
@@ -720,7 +722,8 @@ Hooks.once("i18nInit", function pf1i18nInit() {
           if (!game.i18n.has(value)) console.warn(`${cat} : "${value}" is not valid i18n key`);
         }
         return [key, game.i18n.localize(value)];
-      } else if (typeof value === "object") return [key, doLocalize(value, `${cat}.${key}`)];
+      }
+      else if (typeof value === "object") return [key, doLocalize(value, `${cat}.${key}`)];
       return [key, value];
     });
 
@@ -934,7 +937,7 @@ Hooks.on(
 
     // Alter ammo recovery options
     chatUtils.alterAmmoRecovery(cm, html);
-  }
+  },
 );
 
 Hooks.on("renderChatMessageHTML", (cm, html) => pf1.utils.chat.addListeners(cm, html));
@@ -956,7 +959,7 @@ async function addTokenConfigSettings(app, html) {
   const sizingTemplateData = { flags, appId: app.id };
   const sizeContent = await foundry.applications.handlebars.renderTemplate(
     "systems/pf1/templates/foundry/token/token-sizing.hbs",
-    sizingTemplateData
+    sizingTemplateData,
   );
 
   const systemVision = pf1.settings.vision;
@@ -990,7 +993,7 @@ async function addTokenConfigSettings(app, html) {
       enabled: enableCustomVision || !systemVision,
       noSystemVision: !systemVision,
       appId: app.id,
-    }
+    },
   );
 
   visionTab.insertAdjacentHTML("beforeEnd", visionContent);
@@ -1005,7 +1008,7 @@ async function addTokenConfigSettings(app, html) {
     async (event) => {
       toggleCustomVision(event.target.checked);
     },
-    { signal: ac.signal }
+    { signal: ac.signal },
   );
 
   // Resize windows
@@ -1052,7 +1055,7 @@ Hooks.on("controlToken", () => {
     {
       initializeLighting: true,
     },
-    true
+    true,
   );
 });
 
@@ -1079,7 +1082,8 @@ function expireFromTokens() {
 
     try {
       t.actor.expireActiveEffects({ event: "time" });
-    } catch (err) {
+    }
+    catch (err) {
       console.error(`PF1 | Failed to expire active effects from token: ${t.name} [${t.document?.uuid}]\n`, err);
     }
   }

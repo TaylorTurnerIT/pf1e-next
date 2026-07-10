@@ -143,10 +143,11 @@ export class Conditional extends ReplaceableSourceMixin(CompactingMixin(Prepared
       if (old) {
         old.replaceSource({ ...entry._source, _id: id });
         collection.set(id, old);
-      } else {
+      }
+      else {
         collection.set(
           id,
-          new pf1.models.components.ConditionalModifier({ ...entry._source, _id: id }, { parent: this, strict: false })
+          new pf1.models.components.ConditionalModifier({ ...entry._source, _id: id }, { parent: this, strict: false }),
         );
       }
     }
@@ -239,7 +240,8 @@ export class Conditional extends ReplaceableSourceMixin(CompactingMixin(Prepared
 
     if (foundry.utils.isEmpty(data.modifiers)) {
       delete data.modifiers;
-    } else {
+    }
+    else {
       for (const m of Object.values(data.modifiers)) {
         pf1.models.components.ConditionalModifier.pruneData(m);
       }

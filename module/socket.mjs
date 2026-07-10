@@ -53,7 +53,8 @@ async function runSocketFunction(msg, senderId) {
         }
         break;
     }
-  } catch (err) {
+  }
+  catch (err) {
     console.log("PF1 | Socket Error:", err);
   }
 }

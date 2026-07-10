@@ -31,7 +31,7 @@ export class ViteLoggerPF {
    * @type {string}
    */
   static getTime() {
-    return `${pc.dim(new Date().toLocaleTimeString())}`;
+    return pc.dim(new Date().toLocaleTimeString());
   }
 
   /**

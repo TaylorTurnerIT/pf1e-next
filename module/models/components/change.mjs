@@ -284,7 +284,7 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
 
   /** @type {keyof typeof pf1.config.buffTargets} */
   get category() {
-    return this.target.split(".")[0];
+    return this.target.split(".", 1)[0];
   }
 
   getSourceInfoTargets(actor) {
@@ -349,7 +349,8 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
 
     try {
       this.applyChange(actor, targets);
-    } catch (error) {
+    }
+    catch (error) {
       const parent = this.document;
       if (actor.isOwner) {
         const msgSourceReference = parent
@@ -387,7 +388,7 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     if (this.#evaluated) return;
 
     // Plain number
-    if (!isNaN(this.formula)) {
+    if (!Number.isNaN(this.formula)) {
       this.value = parseFloat(this.formula);
     }
     // Deferred value handling
@@ -401,7 +402,7 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
         rollData,
         { formula: this.formula, change: this, rollData },
         { suppressError: parent && !parent.isOwner },
-        { maximize: true }
+        { maximize: true },
       ).total;
     }
 
@@ -513,7 +514,8 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
             foundry.utils.setProperty(actor, t, newValue);
             current.value ??= 0;
             current.value += value;
-          } else {
+          }
+          else {
             // Use higher value only
             const diff = current.value === null ? value : Math.max(0, value - (current.value ?? 0));
 

@@ -65,7 +65,8 @@ export class DamageResistanceSelector extends DragDrop(AbstractListSelector) {
         if (dType.category === "energy" || dType.category === "misc") {
           continue;
         }
-      } else {
+      }
+      else {
         // If we are looking for ER, we want to exclude types that are physical or untyped
         if (dType.category === "physical" || (dType.category === "misc" && dType.id === "untyped")) {
           continue;
@@ -76,20 +77,20 @@ export class DamageResistanceSelector extends DragDrop(AbstractListSelector) {
     }
 
     if (this.isDR) {
-      for (const dType of Object.keys(pf1.config.damageResistances)) {
-        damages[dType] = pf1.config.damageResistances[dType];
+      for (const [dType, label] of Object.entries(pf1.config.damageResistances)) {
+        damages[dType] = label;
       }
 
       const materials = [...pf1.registry.materials].sort((a, b) => collator.compare(a.name, b.name));
 
       for (const material of materials) {
         if (
-          material.dr &&
-          !material.treatedAs &&
-          (material.allowed.lightBlade ||
-            material.allowed.oneHandBlade ||
-            material.allowed.twoHandBlade ||
-            material.allowed.rangedWeapon)
+          material.dr
+          && !material.treatedAs
+          && (material.allowed.lightBlade
+            || material.allowed.oneHandBlade
+            || material.allowed.twoHandBlade
+            || material.allowed.rangedWeapon)
         ) {
           damages[material.id] = material.shortName || material.name;
         }
@@ -349,7 +350,8 @@ export class DamageResistanceSelector extends DragDrop(AbstractListSelector) {
         this._refreshIndexTypeNames(index);
         this.render();
       }
-    } else {
+    }
+    else {
       // No re-render required for ER
       this.entries[index].types = new Set([target.value.trim()]);
     }
@@ -406,7 +408,8 @@ export class DamageResistanceSelector extends DragDrop(AbstractListSelector) {
           this.entries[index].types.delete(tag);
           this._refreshIndexTypeNames(index);
           this.render();
-        } else {
+        }
+        else {
           last.classList.add("pre-delete");
         }
         break;

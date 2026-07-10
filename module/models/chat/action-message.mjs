@@ -33,7 +33,7 @@ export class ActionMessageModel extends ItemMessageModel {
           dc: new fields.NumberField({ initial: undefined, integer: true, nullable: false }),
           type: new fields.StringField(),
         },
-        { initial: undefined, required: false }
+        { initial: undefined, required: false },
       ),
     };
   }
@@ -65,7 +65,8 @@ export class ActionMessageModel extends ItemMessageModel {
           if (!atk.critDamage?.length) delete atk.critDamage;
           if (!atk.damage?.length) delete atk.damage;
         }
-      } else {
+      }
+      else {
         delete source.rolls.attacks;
       }
 

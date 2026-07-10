@@ -124,9 +124,11 @@ export class ImplantModel extends PhysicalItemModel {
     if (source.uses) {
       if (source.uses.per) {
         // Nothing
-      } else if (source.uses.source) {
+      }
+      else if (source.uses.source) {
         // Nothing
-      } else {
+      }
+      else {
         source.uses = {};
       }
     }
@@ -147,7 +149,8 @@ export class ImplantModel extends PhysicalItemModel {
       if (this.quantity > 1) {
         // If there's more than 1 in stack, restore part of the weight
         this.weight.total -= this.weight.one;
-      } else {
+      }
+      else {
         // Implanted items weigh nothing
         this.weight.total = 0;
       }

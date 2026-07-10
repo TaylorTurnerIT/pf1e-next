@@ -68,7 +68,8 @@ export class SourceFilter extends CheckboxFilter {
         const choice = collection.get(source.id);
         if (choice) {
           choice.count += 1;
-        } else {
+        }
+        else {
           collection.set(source.id, new SourceEntry(source.id, source.title));
         }
       }
@@ -80,12 +81,13 @@ export class SourceFilter extends CheckboxFilter {
   /** @override */
   applyFilter(entry) {
     const entries = new Set(
-      (foundry.utils.getProperty(entry, this.constructor.indexField) ?? []).map((source) => source.id)
+      (foundry.utils.getProperty(entry, this.constructor.indexField) ?? []).map((source) => source.id),
     );
     const testMethod = this.booleanOperator === BOOLEAN_OPERATOR.OR ? "some" : "every";
     return this.choices
       .filter((choice) => choice.active)
       .map((choice) => choice.key)
+      // eslint-disable-next-line no-unexpected-multiline
       [testMethod]((key) => entries.has(key));
   }
 }

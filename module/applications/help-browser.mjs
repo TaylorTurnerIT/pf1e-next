@@ -234,7 +234,7 @@ export class HelpBrowserPF extends Singleton(HandlebarsApplicationMixin(Applicat
           (event) => {
             event.stopImmediatePropagation();
           },
-          { signal: this.#controller.signal }
+          { signal: this.#controller.signal },
         );
         continue;
       }

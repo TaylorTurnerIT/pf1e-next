@@ -69,7 +69,7 @@ export class SpellBrowser extends CompendiumBrowser {
             const typeString = type.trim();
             if (seeTextRe.test(typeString)) return seeText?.trim();
             return typeString?.trim();
-          })
+          }),
         )
         .filter((typeString) => typeString?.length)
         .map((key) => {
@@ -87,7 +87,7 @@ export class SpellBrowser extends CompendiumBrowser {
     /** @type {Record<string, Record<string, number>>} */
     const learnedAtData = result.system.learnedAt ?? {};
     const learnedAtLevels = Object.values(learnedAtData).flatMap((learnedAtSource) =>
-      Object.values(learnedAtSource ?? {})
+      Object.values(learnedAtSource ?? {}),
     );
 
     if (typeof result.system.level === "number") learnedAtLevels.push(result.system.level);

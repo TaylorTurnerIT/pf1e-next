@@ -77,7 +77,8 @@ export class DamagePartModel extends CompactingMixin(PreparedModel) {
       const d = pf1.registry.damageTypes.get(type);
       if (d) {
         result.standard.add(d);
-      } else {
+      }
+      else {
         result.custom.add(type);
       }
     }
