@@ -35,19 +35,18 @@ lint:
     - *npm-ci
   script:
     - npx eslint -v
-    - npx biome --version
     - npm run lint:ci
   cache:
     <<: *global_cache
 
-# Run prettier & biome check
+# Run format checks
 format:
   stage: check
   before_script:
     - *npm-ci
   script:
-    - npx prettier -v
-    - npx biome --version
+    - npx eslint -v
+    - npx dprint -v
     - npm run format:check
   cache:
     <<: *global_cache

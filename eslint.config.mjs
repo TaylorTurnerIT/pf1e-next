@@ -1,6 +1,5 @@
 import globals from "globals";
 import js from "@eslint/js";
-import biome from "eslint-config-biome";
 import jsdoc from "eslint-plugin-jsdoc";
 import stylistic from "@stylistic/eslint-plugin";
 import unicorn from "eslint-plugin-unicorn";
@@ -38,30 +37,56 @@ export default [
     },
   },
   stylistic.configs.recommended,
-  stylistic.configs.customize({
-    // This doesn't appear to work?
-    indent: 2,
-    quotes: "double",
-    semi: false,
-  }),
   {
     rules: {
-      // can not match biome's indent?
-      // "stylistic/indent": ["error", 2, { offsetTernaryExpressions: true }],
-      "stylistic/quotes": ["error", "double", { avoidEscape: true, allowTemplateLiterals: "avoidEscape" }],
-      "stylistic/semi": "error",
-      "stylistic/semi-spacing": "error",
-      "stylistic/quote-props": ["error", "as-needed"],
-      "stylistic/key-spacing": ["error", { beforeColon: false, afterColon: true }],
-      "stylistic/comma-spacing": ["error", { before: false, after: true }],
-      "stylistic/keyword-spacing": ["error", { before: true }],
-      "stylistic/object-curly-spacing": ["error", "always", { emptyObjects: "never" }],
-      "stylistic/space-before-blocks": "error",
+      "@stylistic/arrow-parens": ["error", "always"],
+      "@stylistic/indent": ["error", 2, { offsetTernaryExpressions: true }],
+      "@stylistic/semi": ["error", "always"],
+      "@stylistic/semi-spacing": "error",
+      "@stylistic/quotes": ["error", "double", { avoidEscape: true, allowTemplateLiterals: "avoidEscape" }],
+      "@stylistic/quote-props": ["error", "as-needed"],
+      "@stylistic/key-spacing": ["error", { beforeColon: false, afterColon: true }],
+      "@stylistic/comma-spacing": ["error", { before: false, after: true }],
+      "@stylistic/keyword-spacing": ["error", { before: true }],
+      "@stylistic/object-curly-spacing": ["error", "always", { emptyObjects: "never" }],
+      "@stylistic/space-before-blocks": "error",
     },
   },
   js.configs.recommended,
   {
-    files: ["vite.config.mjs", "tools/**/*.mjs", "getChangelog.js"],
+    rules: {
+      "no-fallthrough": "warn",
+      // Deny bad code
+      // Temporary rule while Foundry has bug with unlinked actors initializing such to null without fail.
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector: "ClassDeclaration[id.name='/^ActorPF$/'] PropertyDefinition[static=false]",
+          message: "Do not define class fields. Unlinked actors break.",
+        },
+      ],
+
+      "no-useless-call": "error",
+      "no-underscore-dangle": "off",
+      "no-var": "error",
+      "no-unused-vars": ["warn", { argsIgnorePattern: "^_" }],
+      "no-restricted-globals": ["error", "event", "window"],
+
+      // Leniency
+      "no-mixed-operators": "off",
+      "getter-return": "off",
+
+      // Style
+      "prefer-const": ["error", { destructuring: "all" }],
+      "dot-notation": "error",
+      "no-lone-blocks": "error",
+
+      "linebreak-style": "off", // Moved to stylistic
+      "newline-per-chained-call": "off", // Moved to stylistic
+    },
+  },
+  {
+    files: ["vite.config.mjs", "tools/**/*.mjs"],
     languageOptions: {
       globals: {
         ...globals.node,
@@ -114,7 +139,7 @@ export default [
         _replace: "readonly",
         _loc: "readonly",
       },
-      ecmaVersion: 2025, // eslint-disable-line
+      ecmaVersion: 2025, // eslint-disable-line unicorn/numeric-separators-style
       sourceType: "module",
     },
     settings: {
@@ -131,35 +156,6 @@ export default [
           },
         },
       },
-    },
-    rules: {
-      // Deny bad code
-      // Temporary rule while Foundry has bug with unlinked actors initializing such to null without fail.
-      "no-restricted-syntax": [
-        "error",
-        {
-          selector: "ClassDeclaration[id.name='/^ActorPF$/'] PropertyDefinition[static=false]",
-          message: "Do not define class fields. Unlinked actors break.",
-        },
-      ],
-
-      "no-useless-call": "error",
-      "no-underscore-dangle": "off",
-      "no-var": "error",
-      "no-unused-vars": ["warn", { argsIgnorePattern: "^_" }],
-      "no-restricted-globals": ["error", "event", "window"],
-
-      // Leniency
-      "no-mixed-operators": "off",
-      "getter-return": "off",
-
-      // Style
-      "prefer-const": ["error", { destructuring: "all" }],
-      "dot-notation": "error",
-      "no-lone-blocks": "error",
-
-      "linebreak-style": "off", // Moved to stylistic
-      "newline-per-chained-call": "off", // Moved to stylistic
     },
   },
   // JSDoc
@@ -244,32 +240,43 @@ export default [
     },
   },
   // Unicorn
-  unicorn.configs.recommended,
+  unicorn.configs.unopinionated,
   {
     rules: {
-      "unicorn/no-null": "off", // desirable but is a large refactor, and foundry uses null
-      "unicorn/prevent-abbreviations": "off",
+      // Need refactor
+      "unicorn/no-negated-comparison": "warn",
+      // Customization
       "unicorn/switch-case-braces": ["error", "avoid"],
-      "unicorn/catch-error-name": "off",
-      "unicorn/prefer-export-from": "off", // somewhat broken rule
-      "unicorn/prefer-number-properties": "off",
-      // can't handle decimals separately
-      // re-enable with https://github.com/sindresorhus/eslint-plugin-unicorn/issues/2283
-      "unicorn/numeric-separators-style": "off",
-      "unicorn/prefer-ternary": "off", // causes unreadable single-liners
+      "unicorn/numeric-separators-style": ["error", { number: { minimumDigits: 0, fractionGroupLength: 5 }, hexadecimal: { minimumDigits: 8, groupLength: 4 } }],
+      "unicorn/number-literal-case": ["error", { hexadecimalValue: "lowercase" }],
       "unicorn/escape-case": ["error", "lowercase"],
-      "unicorn/no-nested-ternary": "off", // conflicts with prettier/biome
+      "unicorn/no-nested-ternary": "error",
+      "unicorn/consistent-function-scoping": ["warn", { checkArrowFunctions: false }],
+      "unicorn/no-static-only-class": "off",
+      // Bad rules
+      "unicorn/prefer-ternary": "off", // causes unreadable single-liners
       "unicorn/no-lonely-if": "off", // kills readability when conditions become messy
       "unicorn/no-array-sort": "off", // bad rule, devs refuse to make it smarter
-      "unicorn/consistent-function-scoping": ["warn", { checkArrowFunctions: false }],
-      "unicorn/explicit-length-check": "off", // bad rule, devs refuse to make it smarter
-      "unicorn/number-literal-case": "off", // conflicts with prettier/biome
-      "unicorn/no-static-only-class": "off",
-      "unicorn/no-array-callback-reference": "off", // BUG: fires incorrectly
-      "unicorn/no-array-method-this-argument": "off", // BUG: fires incorrectly
+      // Too insistent (harm readability or other problems)
+      "unicorn/prefer-number-properties": "off",
+      "unicorn/catch-error-name": "off",
       "unicorn/prefer-type-error": "off", // arbitrarily insisted
-      "unicorn/no-accessor-recursion": "off",
+      "unicorn/consistent-compound-words": "off",
+      "unicorn/require-css-escape": "off",
+      "unicorn/prefer-number-coercion": "off",
+      "unicorn/no-nonstandard-builtin-properties": "off", // fails on Foundry extensions
+      "unicorn/no-useless-switch-case": "off", // kills clarity in some cases
+      "unicorn/prefer-array-flat-map": "off",
+      "unicorn/prefer-await": "warn",
+      "unicorn/prefer-boolean-return": "warn",
+      "unicorn/prefer-string-raw": "warn",
+      "unicorn/no-top-level-side-effects": "warn",
+      "unicorn/no-negated-array-predicate": "warn",
+      // Broken rules
+      "unicorn/prefer-minimal-ternary": "off", // Triggers on things with nothing to change
+      "unicorn/prefer-export-from": "off", // somewhat broken rule
+      "unicorn/no-array-method-this-argument": "off", // BUG: fires incorrectly
+      "unicorn/text-encoding-identifier-case": "off", // Broken, configuration doesn't work
     },
   },
-  biome,
 ];
