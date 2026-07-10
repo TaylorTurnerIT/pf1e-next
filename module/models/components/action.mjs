@@ -1865,14 +1865,14 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     }
 
     // Convert config to roll part
-    // biome-ignore lint/suspicious/noDoubleEquals: intentionally matching "0" and ""
+    // intentionally matching "0" and ""
     if (config.secondaryPenalty != 0) {
       const terms = RollPF.parse(config.secondaryPenalty);
       if (terms.length > 1) config.secondaryPenalty = `(${config.secondaryPenalty})`;
       parts.push(`${config.secondaryPenalty}[${game.i18n.localize("PF1.NaturalAttack.Secondary")}]`);
     }
 
-    // biome-ignore lint/suspicious/noDoubleEquals: intentionally matching "0" and ""
+    // intentionally matching "0" and ""
     if (rollData.bonus != 0) {
       parts.push(`@bonus[${game.i18n.localize("PF1.SituationalBonus")}]`);
     }
@@ -2057,7 +2057,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       if (aIndex === 0) rollParts = [...part.extra, ...extraParts];
       const formula = [part.base, ...rollParts].join(" + ");
       // Skip empty formulas instead of erroring on them
-      // biome-ignore lint/suspicious/noDoubleEquals: intentionally matching "0" and ""
+      // intentionally matching "0" and ""
       if (formula == 0) continue;
       let roll;
       const damageOpts = {
@@ -2379,7 +2379,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
         // Soft assign zero formula to deal with empty string causing parameter init to fail
         countFormula ||= "0";
         bonusFormula ||= "0";
-        // biome-ignore lint/suspicious/noDoubleEquals: intentionally matching "0" and ""
+        // intentionally matching "0" and ""
         if (!countFormula || countFormula == 0) return;
 
         const exAtkCount

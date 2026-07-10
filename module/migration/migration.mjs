@@ -58,7 +58,6 @@ export const UPDATE_CHUNK_SIZE = 50;
  *
  * @type {boolean}
  */
-// biome-ignore lint/style/useConst: changed at runtime
 export const isMigrating = false;
 
 /**

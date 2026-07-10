@@ -682,7 +682,6 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
       // Final order should always result in manyshot -> rapishot -> haste with this setup
       let place = 1;
       switch (type) {
-        // biome-ignore lint/suspicious/noFallthroughSwitchClause: intentional
         case "rapidShot":
           types.delete("haste"); // Rapid shot can be in front of haste
         case "haste":

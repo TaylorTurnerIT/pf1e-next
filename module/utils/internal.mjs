@@ -511,7 +511,6 @@ export function formatAlignmentChange(alignmentChange) {
  */
 export function decimalPlaces(n) {
   let d = 0;
-  // biome-ignore lint/suspicious/noAssignInExpressions: much more complex without
   while ((n /= 10) >= 1) d++;
   return d;
 }

@@ -3077,7 +3077,6 @@ export class ItemPF extends foundry.documents.Item {
     rollData ??= action.getRollData();
 
     const describePart = (value, name, modifier, sort = 0, id, builtIn = false) => {
-      // biome-ignore lint/suspicious/noDoubleEquals: MAY be catching strings also?
       if (value == 0) return;
       sources.push({ value, name, modifier, sort, id, builtIn });
     };
