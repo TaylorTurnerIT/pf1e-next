@@ -478,9 +478,7 @@ export class ActionUse {
     const full = forceFullAttack || this.shared.fullAttack;
 
     /** @type {Array<AttackInstance>} */
-    const allAttacks = this.action
-      .getAttacks({ full, rollData, conditionals: false, bonuses: false, resolve: false })
-      .map((atk) => new pf1.components.AttackInstance(atk.label, { bonuses: atk.bonuses }));
+    const allAttacks = this.action.getAttacks({ full, rollData, conditionals: false, bonuses: false, resolve: false });
 
     // Set default ammo usage
     if (this.usesAmmo) {
@@ -2140,5 +2138,21 @@ export class ActionUse {
 
     console.debug('PF1 | Action "%s (%s)" completed.', this.item.name, this.action.name);
     return this;
+  }
+
+  /* ----- DEPRECATED ----- */
+
+  /**
+   * @deprecated
+   * @category Deprecated
+   * @returns {typeof this.shared.formData}
+   */
+  get formData() {
+    foundry.utils.logCompatibilityWarning("ActionUse#formData is deprecated in favor of ActionUse#shared.formData", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+
+    return this.shared.formData;
   }
 }

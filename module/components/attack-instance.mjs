@@ -4,14 +4,25 @@
  * @internal
  */
 export class AttackInstance {
-  /** @type {string | null} */
-  type;
-
   /** @type {string} */
   label;
 
-  /** @type {Array<{value:string}>} */
-  bonuses = [];
+  /**
+   * Total bonus, when resolved
+   *
+   * @type {number | void}
+   */
+  bonus;
+
+  /** @type {Array<{value?:number,formula:string,result?:number,flavor?:string}>} */
+  bonuses;
+
+  /**
+   * Special attack type
+   *
+   * @type {"haste" | "manyshot" | "rapidShot" | void}
+   */
+  type;
 
   /**
    * Active Bonus Formulas
@@ -25,14 +36,27 @@ export class AttackInstance {
   /** @type {boolean} */
   abstract;
 
-  /** @type {pf1.components.AttackAmmo | null} */
+  /**
+   * Ammo used
+   *
+   * @type {pf1.components.AttackAmmo | null}
+   */
   ammo = null;
 
-  /** @type {number} */
+  /** @type {number | null} */
   chargeCost = null;
 
   /** @type {pf1.components.ChatAttack | null} */
   chatAttack = null;
+
+  /**
+   * Roll data overrides specific to this attack
+   *
+   * Usually includes `attackCount`, `attackSetCount`, and `formulaicAttack`
+   *
+   * @type {object | void}
+   */
+  rollData;
 
   /** @type {boolean} */
   get hasAmmo() {
@@ -112,21 +136,5 @@ export class AttackInstance {
     if (this.bonuses.length === 0) return "";
     if (this.bonuses.length > 1) return `(${this.activeBonuses.join(" + ")})`;
     return this.activeBonuses.at(-1);
-  }
-
-  /* ----- DEPRECATED ----- */
-
-  /**
-   * @deprecated
-   * @category Deprecated
-   * @returns {typeof this.shared.formData}
-   */
-  get formData() {
-    foundry.utils.logCompatibilityWarning("ActionUse#formData is deprecated in favor of ActionUse#shared.formData", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
-    });
-
-    return this.shared.formData;
   }
 }

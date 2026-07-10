@@ -1,0 +1,5 @@
+{
+  "issue": "4646",
+  "type": "API",
+  "message": "`Action#getAttacks()` now returns `pf1.components.AttackInstance` array instead of plain objects."
+}

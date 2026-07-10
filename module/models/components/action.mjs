@@ -2261,7 +2261,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    * @param {boolean} [options.resolve=false] - If the bonuses are to be resolved directly.
    * @param {boolean} [options.conditionals=false] - Include conditional modifications. Requires `resolve` to be enabled.
    * @param {boolean} [options.bonuses=false] - Include other bonuses. Requires `resolve` to be enabled.
-   * @returns {Array<object>} - Array of attack data
+   * @returns {Array<pf1.components.AttackInstance>} - Array of attack data, with only name and basic bonuses filled.
    */
   getAttacks({ full = true, rollData, resolve = false, conditionals = false, bonuses = false } = {}) {
     rollData ||= this.getRollData();
@@ -2341,10 +2341,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     addFormulaPart(firstAttackBonuses, bonusToAll, flavor);
 
     const attacks = [
-      {
-        bonuses: firstAttackBonuses,
-        label: getUniqueName(this.attackName),
-      },
+      new pf1.components.AttackInstance(getUniqueName(this.attackName), { bonuses: firstAttackBonuses }),
     ];
 
     // Extra attacks
@@ -2393,13 +2390,14 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
             /** @type {string} */
             const alabel = game.i18n.has(label) ? game.i18n.format(label, { 0: i + 1 }) : label?.replace("{0}", i + 1);
 
-            attacks.push({
-              bonuses,
-              // Continue counting if similar to initial attack name
-              // If formulaic attacks have a non-default name, number them with their own counter; otherwise, continue unnamed attack numbering
-              label: getUniqueName(alabel, label),
-              rollData: _rollData,
-            });
+            attacks.push(
+              new pf1.components.AttackInstance(getUniqueName(alabel, label), {
+                bonuses,
+                // Continue counting if similar to initial attack name
+                // If formulaic attacks have a non-default name, number them with their own counter; otherwise, continue unnamed attack numbering
+                rollData: _rollData,
+              })
+            );
           }
         } catch (err) {
           console.error(err);
@@ -2447,11 +2445,13 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
             addFormulaPart(bonuses, replaceSpecificRollData(bonusToAll, _rollData));
           }
 
-          attacks.push({
-            bonuses,
-            // Use defined label, or fall back to continuously numbered default attack name
-            label: name || getUniqueName(),
-          });
+          attacks.push(
+            new pf1.components.AttackInstance(
+              // Use defined label, or fall back to continuously numbered default attack name
+              name || getUniqueName(),
+              { bonuses }
+            )
+          );
         }
       }
 
