@@ -1,22 +1,29 @@
+import pc from "picocolors";
 import svgtofont from "svgtofont";
 import { createSVG, createTTF, createWOFF2 } from "svgtofont/lib/utils";
 import { writeFile, mkdir, cp, readdir, rm } from "node:fs/promises";
 import path from "node:path";
 import { ViteLoggerPF } from "./vite-logger.mjs";
 import { tmpdir } from "node:os";
-import simpleGit from "simple-git";
+import simpleGit from "simple-git"; // TODO: create actual table of fonts instead of relying on inclusion order
+
+const CSS_FILE = "css/icon-font.css";
+const FONT_DIR = "fonts";
+const FONT_FORMAT = "woff2";
+const FONT_FILE_NAME = `pf-icons.${FONT_FORMAT}`;
+const ICON_ASSETS = "assets/icon-font";
 
 const logger = new ViteLoggerPF(console);
 
 /** @type {SvgToFontOptions} */
 const options = {
-  src: "assets/icon-font",
-  dist: "public/fonts",
+  dist: `public/${FONT_DIR}`,
   fontName: "pf",
   startUnicode: 0xea01,
   svgicons2svgfont: { fontHeight: 1_000, normalize: true },
   css: false,
   log: false,
+  excludeFormat: ["eot", "woff", "symbol.svg"],
 };
 
 /**
@@ -46,21 +53,23 @@ async function assembleIcons(inDirectory, outDirectory) {
  * Generate CSS content for the icon font.
  *
  * @param {SvgToFontOptions} options - Configuration options for font generation
- * @param {Awaited<ReturnType<createSVG>>} createSvgResult - The Unicode object mapping icon names to their Unicode values
+ * @param {Awaited<ReturnType<svgtofont>>} infoData - The Unicode object mapping icon names to their Unicode values
  * @returns {string} - The CSS content as a string
  */
-async function generateStylesheet(options, createSvgResult) {
-  const iconClasses = Object.entries(createSvgResult.unicodeObject)
-    .map(([name, content]) => {
+async function generateStylesheet(options, infoData) {
+  const iconClasses = Object.entries(infoData)
+    .map(([name, info]) => {
       // Trim Timestamp off name
-      name = name.replace(/^\d+-/, "");
-      return `.${options.fontName}-${name}:before { content: "${content}"; }`;
+      const nameparts = info.className.split("-");
+      nameparts.splice(1, 1); // Remove arbitrary number
+      name = nameparts.join("-");
+      return `.${name}:before { content: "${info.encodedCode}"; }`;
     })
     .join("\n");
 
   const fileContent = `@font-face {
   font-family: "Pathfinder 1e Icons";
-  src: url('fonts/pf-icons.woff2') format('woff2');
+  src: url('${FONT_DIR}/${FONT_FILE_NAME}') format('${FONT_FORMAT}');
   font-weight: normal;
   font-style: normal;
   font-display: block;
@@ -79,9 +88,8 @@ async function generateStylesheet(options, createSvgResult) {
 ${iconClasses}
 `;
 
-  const cssFile = "css/icon-font.css";
-  await writeFile(cssFile, fileContent);
-  logger.info(`Wrote CSS file: ${cssFile}`);
+  await writeFile(CSS_FILE, fileContent);
+  logger.info(`Generated ${pc.bold(CSS_FILE)}`);
 }
 
 /**
@@ -90,38 +98,35 @@ ${iconClasses}
  * @param {SvgToFontOptions} options - Configuration options for font generation
  */
 async function generateFont(options) {
-  const outputPath = options.dist;
+  logger.info("Generating icon font...");
 
   const tempDirectory = path.join(tmpdir(), `pf-icons-${Date.now().toString()}`);
+  options.src = path.join(tempDirectory, "icons");
+  options.dist = path.join(tempDirectory, "dist");
 
-  const iconPath = path.join(tempDirectory, "icons");
-  await assembleIcons(options.src, iconPath);
-
-  options.src = iconPath;
-  const distPath = path.join(tempDirectory, "dist");
-  options.dist = distPath;
+  // Copy temporary files to generate font from
+  await assembleIcons(ICON_ASSETS, options.src);
 
   // Ensure output directory exist
   await mkdir(options.dist, { recursive: true });
 
-  const createSvgResult = await createSVG(options);
-  const ttf = await createTTF(options);
-  await createWOFF2(options, ttf);
+  // Generate font
+  const fontInfo = await svgtofont(options);
 
-  await svgtofont(options);
+  // Copy temporary files to dist
+  const outFilePath = path.posix.join(options.dist, FONT_FILE_NAME);
+  await cp(path.join(options.dist, `${options.fontName}.${FONT_FORMAT}`), outFilePath);
 
-  const outFilePath = path.posix.join(outputPath, "pf-icons.woff2");
-  await cp(path.join(distPath, `${options.fontName}.woff2`), outFilePath);
+  // Generate CSS & remove temporary files
+  await Promise.all([generateStylesheet(options, fontInfo), rm(tempDirectory, { recursive: true })]);
 
-  await Promise.allSettled([generateStylesheet(options, createSvgResult), rm(tempDirectory, { recursive: true })]);
-
-  logger.info(`Wrote font file: ${outFilePath}`);
+  logger.info(`Generated ${pc.bold(path.basename(outFilePath))}`);
 }
 
 try {
   await generateFont(options);
 }
 catch (error) {
-  logger.error("Font generation failed");
+  logger.error("Font generation failed!");
   throw error;
 }
