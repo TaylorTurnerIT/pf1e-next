@@ -2,6 +2,7 @@
  * Build Help Browser Content
  */
 
+import pc from "picocolors";
 import fsp from "node:fs/promises";
 import path from "node:path/posix";
 import { normalizePath } from "vite";
@@ -18,9 +19,9 @@ const logger = new ViteLoggerPF(console);
 const writeFile = makeRetryFsFn(fsp.writeFile);
 
 async function buildHelp() {
-  readdir("help/en/", { recursive: true });
-  let files = await readdir(BASE_PATH, { recursive: true });
-  files ??= [];
+  readdir(BASE_PATH, { recursive: true });
+  const files = await readdir(BASE_PATH, { recursive: true });
+
   const helpFiles = files
     .filter((f) => f.endsWith(".md")) // Only MD
     .map((f) => normalizePath(path.join(BASE_PATH, f))); // Include base path
@@ -29,7 +30,7 @@ async function buildHelp() {
     helpFiles.map(async (helpFile) => {
       const text = await fsp.readFile(helpFile, "utf8");
       const helpPath = helpFile
-        .replace("help/en/", "") // Remove initial path
+        .replace(BASE_PATH, "") // Remove initial path
         .replace(".md", ""); // Omit extension
 
       return [helpPath, text];
@@ -38,7 +39,7 @@ async function buildHelp() {
 
   const result = Object.fromEntries(helpStrings);
 
-  logger.info(`Writing ${OUT_PATH}`);
+  logger.info(`Writing ${pc.bold(OUT_PATH)}`);
   await writeFile(OUT_PATH, JSON.stringify(result, undefined, 2));
 }
 

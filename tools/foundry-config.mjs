@@ -1,7 +1,3 @@
-import path from "node:path/posix";
-import url from "node:url";
-import fs from "node:fs";
-
 /**
  * An object containing various configuration values related to Foundry VTT and the system's build process.
  *

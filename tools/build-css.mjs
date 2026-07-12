@@ -1,6 +1,8 @@
 import fsp from "node:fs/promises";
+import pc from "picocolors";
 import { bundle } from "lightningcss";
 import { makeRetryFsFn } from "./lib.mjs";
+import { ViteLoggerPF } from "./vite-logger.mjs";
 
 const FILE = "pf1.css";
 
@@ -31,7 +33,8 @@ export function bundleCSS() {
 }
 
 if (import.meta.main) {
-  console.log(`Writing ${OUTPUT}`);
+  const log = new ViteLoggerPF(console);
+  log.info(`Writing ${pc.bold(FILE)} in dist/ & public/`);
 
   const { css, map } = bundleCSS();
 

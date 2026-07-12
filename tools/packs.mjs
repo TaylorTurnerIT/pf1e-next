@@ -141,7 +141,7 @@ function isWriteLocked(packpath) {
       logger.error("Database locked by another process (e.g. Foundry)");
     }
     else {
-      logger.error("Database is not accessible; cause unknown: " + err.code + "\n" + err.message);
+      logger.error("Database is not accessible; cause unknown: %s\n%s", pc.bold(err.code), err.message);
     }
     return true;
   }
@@ -183,7 +183,7 @@ async function extractPacks(packNames = [], options = {}) {
     for (const name of packNames) {
       const p = packDirs.find((p) => p.name === name);
       if (p) packs.push(p);
-      else logger.error(`"${name}" does not exist in packs.`);
+      else logger.error(`"${pc.bold(name)}" does not exist in packs.`);
     }
   }
   else {
@@ -299,7 +299,7 @@ async function extractPack(packName, options = {}) {
     if (p.path) return path.basename(p.path) === packName;
     else return p.name === packName;
   });
-  if (!packData) logger.warn(`No data found for package ${packName} within the system manifest.`);
+  if (!packData) logger.warn(`No data found for package ${pc.bold(packName)} within the system manifest.`);
 
   // Init filters
   await fvtt.extractPack(distPath, sourcePath, {
@@ -849,7 +849,7 @@ async function compilePacks(packs = null) {
  * @returns {Promise<void>}
  */
 async function compilePack(name) {
-  logger.info(`Creating pack: ${name}`);
+  logger.info(`Creating pack: ${pc.bold(name)}`);
   const cachePath = resolveCache(name);
   if (fs.existsSync(cachePath)) await fsp.rm(cachePath, { recursive: true });
   return fvtt.compilePack(resolveSource(name), cachePath, { recursive: true, yaml: true });

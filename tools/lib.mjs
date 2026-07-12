@@ -1,3 +1,4 @@
+import pc from "picocolors";
 import fsp from "node:fs/promises";
 import path from "node:path"; // Can't use posix paths since watcher doesn't heed that
 import { normalizePath } from "vite";
@@ -114,16 +115,16 @@ export async function readdir(path, { recursive = false } = {}) {
  * Makes changes persists past F5 since Foundry servers templates via Socket.IO that Vite doesn't see in its live serving.
  *
  * @param {string} origin - Full origin file path
- * @param {string} basePath - Path relative to destination root
+ * @param {string} target - Target path relative to destination root
  * @param {object} options - Options
  * @param {string} options.outDir - Target directory to copy to
  * @param {ViteLoggerPF} options.logger
  * @param {string} [options.cc] - Secondary target path to copy to
  * @param options.verbose
  */
-export async function copyFile(origin, basePath, { logger, outDir, cc, verbose = true } = {}) {
-  const distributionFile = normalizePath(path.join(outDir, basePath));
-  if (verbose) logger.info(`Syncing ${basePath} to /${outDir}`);
+export async function copyFile(origin, target, { logger, outDir, cc, verbose = true } = {}) {
+  const distributionFile = normalizePath(path.join(outDir, target));
+  if (verbose) logger.info(`Syncing ${pc.bold(target)} to /${outDir}`);
 
   const copy = makeRetryFsFn(fsp.copyFile, logger);
   const mkdir = makeRetryFsFn(fsp.mkdir, logger);
@@ -133,19 +134,19 @@ export async function copyFile(origin, basePath, { logger, outDir, cc, verbose =
     await copy(origin, distributionFile);
   }
   catch (err) {
-    logger.error(`Failed to sync ${basePath} to /${outDir}`);
+    logger.error(`Failed to sync ${pc.bold(target)} to /${outDir}`);
     console.error(err);
   }
 
   if (cc) {
-    const ccFile = normalizePath(path.join(cc, basePath));
+    const ccFile = normalizePath(path.join(cc, target));
     try {
       await mkdir(path.dirname(ccFile), { recursive: true });
       // logger.info(`CC ${basePath} to /${cc}`);
       await copy(origin, ccFile);
     }
     catch (err) {
-      logger.error(`Failed to CC ${basePath} to /${cc}`);
+      logger.error(`Failed to CC ${pc.bold(target)} to /${cc}`);
       console.error(err);
     }
   }
