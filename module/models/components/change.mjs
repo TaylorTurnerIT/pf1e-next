@@ -388,8 +388,9 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     if (this.#evaluated) return;
 
     // Plain number
-    if (!Number.isNaN(this.formula)) {
-      this.value = parseFloat(this.formula);
+    const rawNum = Number(this.formula);
+    if (!Number.isNaN(rawNum)) {
+      this.value = rawNum;
     }
     // Deferred value handling
     else if (this.isDeferred && RollPF.parse(this.formula).some((t) => !t.isDeterministic)) {
