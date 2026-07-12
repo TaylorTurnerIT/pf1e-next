@@ -548,3 +548,8 @@ export function getUniqueId(collection, id = foundry.utils.randomID(), ids = new
   while (collection.has(id) || ids.has(id)) id = foundry.utils.randomID();
   return id;
 }
+
+export function toInfinity(n) {
+  if (!Number.isNaN(n) && !Number.isFinite(n)) return game.i18n.localize("PF1.Infinite");
+  return n;
+}

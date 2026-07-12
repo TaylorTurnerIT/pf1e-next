@@ -2246,7 +2246,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
             details.push(
               {
                 key: game.i18n.localize("PF1.Normal"),
-                value: levelData.slots.max,
+                value: pf1.utils.internal.toInfinity(levelData.slots.max),
               },
               {
                 key: spellbook.isSchool ? game.i18n.localize("PF1.School") : game.i18n.localize("PF1.Domain"),
@@ -2257,7 +2257,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
             const slotSources = [
               {
                 name: game.i18n.localize("PF1.Base"),
-                value: spellbook.isSpontaneous ? levelData.casts.base : levelData.preparation.base,
+                value: pf1.utils.internal.toInfinity(spellbook.isSpontaneous ? levelData.casts.base : levelData.preparation.base),
               },
               {
                 name: game.i18n.localize("PF1.AbilityScore.Bonus"),

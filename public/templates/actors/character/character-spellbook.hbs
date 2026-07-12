@@ -302,7 +302,9 @@
         <span class="sep"> / </span>
         {{/unless}}
         <div class="spell-max" data-tooltip-extended="spellbook.{{../bookId}}.slots.{{level}}">
-          <span class="base-slots {{#if ../spellbook.autoSlots}}spell-input-readonly{{else}}text-box{{/if}}" data-dtype="Number" name="system.spells.{{../bookId}}.levels.{{level}}.base">{{slots.max}}</span>
+          <span class="base-slots {{#if ../spellbook.autoSlots}}spell-input-readonly{{else}}text-box{{/if}}" data-dtype="Number" name="system.spells.{{../bookId}}.levels.{{level}}.base">
+            {{numberFormatAlt slots.max}}
+          </span>
           {{#if (gt preparation.domain 0)}}
           <span class="domain-bonus-slots">{{numberFormat preparation.domain sign=true}}</span>
           {{/if}}

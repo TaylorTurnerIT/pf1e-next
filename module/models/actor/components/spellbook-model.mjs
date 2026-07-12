@@ -433,6 +433,9 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
         get remaining() {
           return this.max - this.used;
         },
+        get infinite() {
+          return !Number.isFinite(this.max) && !Number.isNaN(this.max);
+        },
       };
 
       // Domain slots

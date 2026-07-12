@@ -78,7 +78,7 @@ export function actionDamage(action, _rollData, options) {
 }
 
 /**
- * Alt numberFormat helper to provide non-fixed point decimals and pretty fractionals
+ * Alt numberFormat helper to provide non-fixed point decimals and pretty fractionals and localized infinity.
  *
  * @example
  * ```hbs
@@ -106,7 +106,7 @@ export function actionDamage(action, _rollData, options) {
 export function numberFormatAlt(number, { hash } = {}) {
   if (hash.decimals) number = pf1.utils.limitPrecision(number, hash.decimals);
   if (hash.fraction) return pf1.utils.fractionalToString(number);
-  return number;
+  return pf1.utils.internal.toInfinity(number);
 }
 
 /**
