@@ -47,7 +47,7 @@ export function slideUp(elem, options = {}) {
  * @returns {Animation} - Resulting animation
  */
 export function slideDown(elem, options = {}) {
-  elem.style.display = "block"; // Hitches without
+  elem.style.display = "flex"; // Hitches without
   if (options.parent) {
     options.parent.append(elem);
   }
