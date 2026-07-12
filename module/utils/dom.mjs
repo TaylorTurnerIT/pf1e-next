@@ -47,8 +47,8 @@ export function slideUp(elem, options = {}) {
  * @returns {Animation} - Resulting animation
  */
 export function slideDown(elem, options = {}) {
+  elem.style.display = "block"; // Hitches without
   if (options.parent) {
-    elem.style.display = ""; // Clear, in case it was set
     options.parent.append(elem);
   }
 
@@ -65,6 +65,10 @@ export function slideDown(elem, options = {}) {
       easing: "ease-out",
     },
   );
+
+  anim.finished.then(() => {
+    elem.style.display = "";
+  });
 
   return anim;
 }
