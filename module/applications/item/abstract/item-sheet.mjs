@@ -571,7 +571,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       evaluate: false,
     };
 
-    const showIdentified = this.showIdeentified;
+    const showIdentified = this.showIdentified;
 
     // Main descriptions
     const descOpts = { rollData, header: false, footer: false, body: false, isolated, identified: showIdentified };
