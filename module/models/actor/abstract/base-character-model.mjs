@@ -2983,7 +2983,7 @@ export class BaseCharacterModel extends BaseActorModel {
     const sourceUser = game.user.id === userId;
 
     if (changed.flags?.pf1?.visionSharing === undefined) {
-      if (foundry.utils.hasProperty(changed.system, "traits.senses")) {
+      if (changed.system?.traits?.senses !== undefined) {
         let refreshLighting = false;
         if (changed.system.traits.senses.ll) {
           refreshLighting = true;
