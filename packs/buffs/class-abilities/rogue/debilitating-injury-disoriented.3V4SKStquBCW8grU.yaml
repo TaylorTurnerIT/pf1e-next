@@ -24,7 +24,7 @@ system:
       <p>The target takes a –2 penalty on attack rolls. The target takes an
       additional –[[floor((@item.level + 2) / 6) * 2]] penalty to attack rolls
       against the rogue as per
-      @UUID[Compendium.pf1.class-abilities.Item.nL9Ds9nflmID84vo].</p><hr>
+      @UUID[Compendium.pf1.class-abilities.Item.nL9Ds9nflmID84vo].</p>
   duration:
     end: initiative
     units: round
