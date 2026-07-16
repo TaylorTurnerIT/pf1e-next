@@ -108,7 +108,7 @@ system:
               type: attack
               unchained:
                 type: attack
-            attackBonus: '-2[Improvised Weapon]'
+            attackBonus: -2[Improvised Weapon]
             damage:
               parts:
                 - formula: sizeRoll(1, 3, @size)

@@ -29,7 +29,7 @@ system:
         type: nonaction
         unchained:
           type: nonaction
-      attackBonus: '-@size[Size]'
+      attackBonus: -@size[Size]
       bab: '0'
       damage:
         parts:

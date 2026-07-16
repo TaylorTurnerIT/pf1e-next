@@ -36,7 +36,7 @@ system:
   contextNotes:
     7p5LodcDLfOv2G1L:
       target: conChecks
-      text: '-[[5]] penalty to assume humanoid form on new moon.'
+      text: -[[5]] penalty to assume humanoid form on new moon.
     oooKg8dKXhBSTTtm:
       target: conChecks
       text: +[[5]] morale bonus to assume hybrid or vermin form on new moon.

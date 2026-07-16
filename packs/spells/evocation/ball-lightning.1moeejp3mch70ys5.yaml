@@ -114,7 +114,7 @@ system:
     value: a small iron ring
   notes:
     CKP9kOo4XdpMf4uj:
-      text: '-4 penalty to the save for creatures wearing metal armor.'
+      text: -4 penalty to the save for creatures wearing metal armor.
       type: footer
   school: evo
   sources:

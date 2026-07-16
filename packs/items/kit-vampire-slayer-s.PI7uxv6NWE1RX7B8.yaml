@@ -121,7 +121,7 @@ system:
               type: attack
               unchained:
                 type: nonaction
-            attackBonus: '-2[Improvised Weapon]'
+            attackBonus: -2[Improvised Weapon]
             damage:
               parts:
                 - formula: sizeRoll(1, 4, @size)
