@@ -1,7 +1,7 @@
 _id: unY9jt1B8a5bbnzO
 _key: '!items!unY9jt1B8a5bbnzO'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 33jGfHlDL34jvwnX
 img: systems/pf1/icons/items/armor/chain-mail.png
 name: Chainmail
@@ -25,7 +25,9 @@ system:
   hardness: 10
   hp:
     base: 30
-  price: 150
+  price:
+    base: 150
+    unit: gp
   slot: armor
   sources:
     - id: PZO1110

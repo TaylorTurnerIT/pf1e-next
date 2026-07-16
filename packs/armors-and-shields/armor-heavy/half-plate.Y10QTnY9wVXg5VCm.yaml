@@ -1,7 +1,7 @@
 _id: Y10QTnY9wVXg5VCm
 _key: '!items!Y10QTnY9wVXg5VCm'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: cTxChlqZ2nSmuKP5
 img: systems/pf1/icons/items/armor/half-plate.png
 name: Half-Plate
@@ -27,7 +27,9 @@ system:
   hardness: 10
   hp:
     base: 40
-  price: 600
+  price:
+    base: 600
+    unit: gp
   slot: armor
   sources:
     - id: PZO1110

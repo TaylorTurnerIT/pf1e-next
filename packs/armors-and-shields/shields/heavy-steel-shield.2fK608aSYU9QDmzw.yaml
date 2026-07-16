@@ -1,7 +1,7 @@
 _id: 2fK608aSYU9QDmzw
 _key: '!items!2fK608aSYU9QDmzw'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: DtVJVwL87ELQxk7u
 img: systems/pf1/icons/items/armor/shield-heavy-metal.png
 name: Heavy Steel Shield
@@ -50,7 +50,9 @@ system:
   hardness: 10
   hp:
     base: 20
-  price: 20
+  price:
+    base: 20
+    unit: gp
   slot: shield
   sources:
     - id: PZO1110

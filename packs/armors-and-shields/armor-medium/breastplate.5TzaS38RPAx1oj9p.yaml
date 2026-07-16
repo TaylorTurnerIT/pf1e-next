@@ -1,7 +1,7 @@
 _id: 5TzaS38RPAx1oj9p
 _key: '!items!5TzaS38RPAx1oj9p'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 33jGfHlDL34jvwnX
 img: systems/pf1/icons/items/armor/breastplate.PNG
 name: Breastplate
@@ -26,7 +26,9 @@ system:
   hardness: 10
   hp:
     base: 30
-  price: 200
+  price:
+    base: 200
+    unit: gp
   slot: armor
   sources:
     - id: PZO1110

@@ -1,7 +1,7 @@
 _id: rqSC4rXoO3EaCxjw
 _key: '!items!rqSC4rXoO3EaCxjw'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: Scxh4HUdr1TDOW96
 img: systems/pf1/icons/items/armor/leather.PNG
 name: Armor of the Tireless Warrior
@@ -87,7 +87,9 @@ system:
   equipmentSubtype: lightArmor
   hardness: 2
   masterwork: true
-  price: 25900
+  price:
+    base: 25900
+    unit: gp
   slot: armor
   sources:
     - id: PZO9053
@@ -96,7 +98,9 @@ system:
   subType: armor
   unidentified:
     name: Horsehide Leather Armor
-    price: 10
+    price:
+      base: 10
+      unit: gp
   weight:
     value: 15
 type: equipment

@@ -1,7 +1,7 @@
 _id: aXXjidT6mFzdTsNT
 _key: '!items!aXXjidT6mFzdTsNT'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: Scxh4HUdr1TDOW96
 img: systems/pf1/icons/items/armor/hellknight-leather.PNG
 name: Elven Chain
@@ -30,7 +30,9 @@ system:
   hp:
     base: 30
   masterwork: true
-  price: 5150
+  price:
+    base: 5150
+    unit: gp
   slot: armor
   sources:
     - id: PZO1123
@@ -43,7 +45,9 @@ system:
     - Elf
   unidentified:
     name: Chainmail
-    price: 150
+    price:
+      base: 150
+      unit: gp
   weight:
     value: 20
 type: equipment

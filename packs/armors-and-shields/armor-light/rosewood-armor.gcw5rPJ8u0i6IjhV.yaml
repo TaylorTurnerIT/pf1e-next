@@ -1,7 +1,7 @@
 _id: gcw5rPJ8u0i6IjhV
 _key: '!items!gcw5rPJ8u0i6IjhV'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: LQyo9lDGQU29eyig
 img: systems/pf1/icons/items/armor/rosewood.png
 name: Rosewood Armor
@@ -24,7 +24,9 @@ system:
   hardness: 2
   hp:
     base: 10
-  price: 50
+  price:
+    base: 50
+    unit: gp
   slot: armor
   spellFailure: 10
   subType: armor

@@ -1,7 +1,7 @@
 _id: juheM3y42yQrYbB9
 _key: '!items!juheM3y42yQrYbB9'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: LQyo9lDGQU29eyig
 img: systems/pf1/icons/items/armor/dancing-scarves.png
 name: Varisian dancing scarves
@@ -28,7 +28,9 @@ system:
   equipmentSubtype: lightArmor
   hp:
     base: 10
-  price: 150
+  price:
+    base: 150
+    unit: gp
   slot: armor
   sources:
     - id: PZO9481

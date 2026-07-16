@@ -1,7 +1,7 @@
 _id: wVKTG7gN2I8jalGg
 _key: '!items!wVKTG7gN2I8jalGg'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 33jGfHlDL34jvwnX
 img: systems/pf1/icons/items/armor/mountain-pattern.PNG
 name: Mountain Pattern
@@ -25,7 +25,9 @@ system:
   hardness: 10
   hp:
     base: 30
-  price: 250
+  price:
+    base: 250
+    unit: gp
   slot: armor
   sources:
     - id: PZO1123

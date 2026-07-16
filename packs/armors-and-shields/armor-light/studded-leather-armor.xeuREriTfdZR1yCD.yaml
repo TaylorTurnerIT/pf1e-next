@@ -1,7 +1,7 @@
 _id: xeuREriTfdZR1yCD
 _key: '!items!xeuREriTfdZR1yCD'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: LQyo9lDGQU29eyig
 img: systems/pf1/icons/items/armor/studded-leather.PNG
 name: Studded Leather Armor
@@ -27,7 +27,9 @@ system:
   hardness: 2
   hp:
     base: 15
-  price: 25
+  price:
+    base: 25
+    unit: gp
   slot: armor
   sources:
     - id: PZO1110

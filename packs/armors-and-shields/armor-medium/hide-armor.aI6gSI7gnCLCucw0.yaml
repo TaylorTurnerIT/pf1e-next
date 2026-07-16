@@ -1,7 +1,7 @@
 _id: aI6gSI7gnCLCucw0
 _key: '!items!aI6gSI7gnCLCucw0'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 33jGfHlDL34jvwnX
 img: systems/pf1/icons/items/armor/hide-armor.PNG
 name: Hide Armor
@@ -27,7 +27,9 @@ system:
   hardness: 2
   hp:
     base: 20
-  price: 15
+  price:
+    base: 15
+    unit: gp
   slot: armor
   sources:
     - id: PZO1110

@@ -1,7 +1,7 @@
 _id: FHquac6fZEAhUy0q
 _key: '!items!FHquac6fZEAhUy0q'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: Scxh4HUdr1TDOW96
 img: systems/pf1/icons/items/armor/four-mirror.PNG
 name: Ghost Mirror Armor
@@ -99,7 +99,9 @@ system:
   equipmentSubtype: mediumArmor
   hardness: 10
   masterwork: true
-  price: 22675
+  price:
+    base: 22675
+    unit: gp
   slot: armor
   sources:
     - id: PZO9051
@@ -108,6 +110,9 @@ system:
   subType: armor
   unidentified:
     name: Ancient Four-Mirror Armor
+    price:
+      base: 0
+      unit: gp
   weight:
     value: 45
 type: equipment

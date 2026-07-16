@@ -1,7 +1,7 @@
 _id: l1qNkx4xGXelq6yY
 _key: '!items!l1qNkx4xGXelq6yY'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: DtVJVwL87ELQxk7u
 img: systems/pf1/icons/items/armor/shield-light-wood.png
 name: Light Wooden Shield
@@ -48,7 +48,9 @@ system:
   hardness: 5
   hp:
     base: 7
-  price: 3
+  price:
+    base: 3
+    unit: gp
   slot: shield
   sources:
     - id: PZO1110

@@ -1,7 +1,7 @@
 _id: olBieN7p2yJWgDW4
 _key: '!items!olBieN7p2yJWgDW4'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: Scxh4HUdr1TDOW96
 img: systems/pf1/icons/items/armor/studded-leather.PNG
 name: Armor of Insults
@@ -74,7 +74,9 @@ system:
   hardness: 2
   hp:
     base: 15
-  price: 16175
+  price:
+    base: 16175
+    unit: gp
   slot: armor
   sources:
     - id: PZO1123
@@ -85,7 +87,9 @@ system:
   subType: armor
   unidentified:
     name: Studded Leather Armor
-    price: 25
+    price:
+      base: 25
+      unit: gp
   uses:
     maxFormula: '1'
     per: day

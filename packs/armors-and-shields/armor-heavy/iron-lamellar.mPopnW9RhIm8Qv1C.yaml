@@ -1,7 +1,7 @@
 _id: mPopnW9RhIm8Qv1C
 _key: '!items!mPopnW9RhIm8Qv1C'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: cTxChlqZ2nSmuKP5
 img: systems/pf1/icons/items/armor/lamellar-iron.png
 name: Iron Lamellar
@@ -28,7 +28,9 @@ system:
   hardness: 10
   hp:
     base: 35
-  price: 200
+  price:
+    base: 200
+    unit: gp
   slot: armor
   sources:
     - id: PZO1123

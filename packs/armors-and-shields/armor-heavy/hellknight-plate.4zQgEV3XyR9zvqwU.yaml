@@ -1,7 +1,7 @@
 _id: 4zQgEV3XyR9zvqwU
 _key: '!items!4zQgEV3XyR9zvqwU'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: cTxChlqZ2nSmuKP5
 img: systems/pf1/icons/items/armor/hellknight-plate.png
 name: Hellknight Plate
@@ -26,7 +26,9 @@ system:
   hardness: 10
   hp:
     base: 45
-  price: 2000
+  price:
+    base: 2000
+    unit: gp
   slot: armor
   sources:
     - id: PZO1138

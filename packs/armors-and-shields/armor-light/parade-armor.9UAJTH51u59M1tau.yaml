@@ -1,7 +1,7 @@
 _id: 9UAJTH51u59M1tau
 _key: '!items!9UAJTH51u59M1tau'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: LQyo9lDGQU29eyig
 img: systems/pf1/icons/items/armor/parade-armor.png
 name: Parade Armor
@@ -31,7 +31,9 @@ system:
   hardness: 10
   hp:
     base: 15
-  price: 25
+  price:
+    base: 25
+    unit: gp
   slot: armor
   spellFailure: 15
   subType: armor

@@ -1,7 +1,7 @@
 _id: khCNizGc3q1SZsXg
 _key: '!items!khCNizGc3q1SZsXg'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: cTxChlqZ2nSmuKP5
 img: systems/pf1/icons/items/armor/stone-plate.png
 name: Stoneplate
@@ -25,7 +25,9 @@ system:
   hardness: 8
   hp:
     base: 45
-  price: 1800
+  price:
+    base: 1800
+    unit: gp
   slot: armor
   spellFailure: 35
   subType: armor

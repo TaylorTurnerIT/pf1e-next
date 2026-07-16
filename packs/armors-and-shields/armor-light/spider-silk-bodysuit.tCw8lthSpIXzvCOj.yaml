@@ -1,7 +1,7 @@
 _id: tCw8lthSpIXzvCOj
 _key: '!items!tCw8lthSpIXzvCOj'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: LQyo9lDGQU29eyig
 img: systems/pf1/icons/items/armor/spider-silk-bodysuit.PNG
 name: Spider-Silk Bodysuit
@@ -24,7 +24,9 @@ system:
   equipmentSubtype: lightArmor
   hp:
     base: 15
-  price: 850
+  price:
+    base: 850
+    unit: gp
   slot: armor
   spellFailure: 10
   subType: armor

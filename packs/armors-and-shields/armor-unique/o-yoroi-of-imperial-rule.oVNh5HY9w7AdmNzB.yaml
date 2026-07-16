@@ -1,7 +1,7 @@
 _id: oVNh5HY9w7AdmNzB
 _key: '!items!oVNh5HY9w7AdmNzB'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: Scxh4HUdr1TDOW96
 img: systems/pf1/icons/items/armor/o-yoroi.png
 name: O-Yoroi of Imperial Rule
@@ -55,7 +55,6 @@ system:
     cost:
       unit: gp
       value: 42550
-    dc: null
     description: <p>Craft Magic Arms and Armor, clenched fist, disguise self</p>
   description:
     unidentified: >-
@@ -97,7 +96,9 @@ system:
   hp:
     base: 13
   masterwork: true
-  price: 68400
+  price:
+    base: 68400
+    unit: gp
   slot: armor
   sources:
     - id: PZO9054
@@ -108,7 +109,9 @@ system:
     - Eastern
   unidentified:
     name: O-Yoroi
-    price: 1700
+    price:
+      base: 1700
+      unit: gp
   uses:
     maxFormula: '15'
     per: charges

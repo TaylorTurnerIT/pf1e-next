@@ -1,7 +1,7 @@
 _id: h8Jq6rEHJ8xc4SIn
 _key: '!items!h8Jq6rEHJ8xc4SIn'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: DtVJVwL87ELQxk7u
 img: systems/pf1/icons/items/armor/madu.png
 name: Steel Madu
@@ -57,7 +57,9 @@ system:
   hardness: 10
   hp:
     base: 10
-  price: 50
+  price:
+    base: 50
+    unit: gp
   slot: shield
   sources:
     - id: PZO1123

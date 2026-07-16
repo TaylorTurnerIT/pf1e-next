@@ -1,7 +1,7 @@
 _id: HpPFigQKr6C6Dej4
 _key: '!items!HpPFigQKr6C6Dej4'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: cTxChlqZ2nSmuKP5
 img: systems/pf1/icons/items/armor/banded-mail.PNG
 name: Banded Mail
@@ -26,7 +26,9 @@ system:
   hardness: 10
   hp:
     base: 35
-  price: 250
+  price:
+    base: 250
+    unit: gp
   slot: armor
   sources:
     - id: PZO1110

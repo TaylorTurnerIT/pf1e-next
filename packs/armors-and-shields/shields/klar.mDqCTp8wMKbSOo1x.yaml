@@ -1,7 +1,7 @@
 _id: mDqCTp8wMKbSOo1x
 _key: '!items!mDqCTp8wMKbSOo1x'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: DtVJVwL87ELQxk7u
 img: systems/pf1/icons/items/armor/klar.png
 name: Klar
@@ -50,7 +50,9 @@ system:
   hardness: 5
   hp:
     base: 5
-  price: 12
+  price:
+    base: 12
+    unit: gp
   slot: shield
   sources:
     - id: PZO1123

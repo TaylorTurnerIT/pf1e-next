@@ -1,7 +1,7 @@
 _id: 3mQTIhwAaZgvJq12
 _key: '!items!3mQTIhwAaZgvJq12'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: DtVJVwL87ELQxk7u
 img: systems/pf1/icons/items/armor/shield-tower.PNG
 name: Tower Shield
@@ -53,7 +53,9 @@ system:
   hardness: 5
   hp:
     base: 20
-  price: 30
+  price:
+    base: 30
+    unit: gp
   slot: shield
   sources:
     - id: PZO1123

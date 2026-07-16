@@ -1,7 +1,7 @@
 _id: Lq7YjIXW1SfV4EKr
 _key: '!items!Lq7YjIXW1SfV4EKr'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: DtVJVwL87ELQxk7u
 img: systems/pf1/icons/items/armor/shield-heavy-metal.png
 name: Steel Snarlshield
@@ -47,7 +47,9 @@ system:
   hardness: 10
   hp:
     base: 20
-  price: 50
+  price:
+    base: 50
+    unit: gp
   slot: shield
   sources:
     - id: PZO9481

@@ -1,7 +1,7 @@
 _id: WHTn1ouMVlmsEL1l
 _key: '!items!WHTn1ouMVlmsEL1l'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: cTxChlqZ2nSmuKP5
 img: systems/pf1/icons/items/armor/fortress-plate.PNG
 name: Alkenstar fortress plate
@@ -32,7 +32,9 @@ system:
   hardness: 10
   hp:
     base: 40
-  price: 2100
+  price:
+    base: 2100
+    unit: gp
   slot: armor
   sources:
     - id: PZO9481

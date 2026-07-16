@@ -1,7 +1,7 @@
 _id: 6gpjknDwY1HNvQcU
 _key: '!items!6gpjknDwY1HNvQcU'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: LQyo9lDGQU29eyig
 img: systems/pf1/icons/items/armor/quilted-cloth.PNG
 name: Quilted Cloth
@@ -25,7 +25,9 @@ system:
   equipmentSubtype: lightArmor
   hp:
     base: 5
-  price: 100
+  price:
+    base: 100
+    unit: gp
   slot: armor
   spellFailure: 10
   subType: armor

@@ -1,7 +1,7 @@
 _id: 6zjwZeZmhqmAFC82
 _key: '!items!6zjwZeZmhqmAFC82'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: DtVJVwL87ELQxk7u
 img: systems/pf1/icons/items/armor/shield-heavy-wood.png
 name: Heavy Wooden Shield
@@ -48,7 +48,9 @@ system:
   hardness: 5
   hp:
     base: 15
-  price: 7
+  price:
+    base: 7
+    unit: gp
   slot: shield
   sources:
     - id: PZO1110

@@ -1,7 +1,7 @@
 _id: kc4ZuOEIEx1ZlXgJ
 _key: '!items!kc4ZuOEIEx1ZlXgJ'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: DtVJVwL87ELQxk7u
 img: systems/pf1/icons/items/armor/madu.png
 name: Leather Madu
@@ -57,7 +57,9 @@ system:
   hardness: 2
   hp:
     base: 7
-  price: 40
+  price:
+    base: 40
+    unit: gp
   slot: shield
   sources:
     - id: PZO1123
