@@ -2740,7 +2740,7 @@
         "Tokens": "Migrating scene: <b>{scene}</b> [{count} tokens]"
       },
       "Compendium": {
-        "Progress": "Migrating compendium: <b>{pack}</b> [{count} document(s)]",
+        "Progress": "Migrating compendium: <b>{pack}</b> [{processed} / {count} document(s)]",
         "Server": "Calling server-side migration: <b>{pack}</b> [{count} document(s)]",
         "Fetching": "Fetching compendium content: <b>{pack}</b> [{count} document(s)]"
       },

@@ -589,7 +589,7 @@ export async function migrateCompendium(
     },
   });
 
-  const updateProgressBar = async (n) => {
+  const updateProgressBar = async (n, files) => {
     progress += n;
     progressBar.update({ pct: progress / totalWork });
 
@@ -631,6 +631,13 @@ export async function migrateCompendium(
     message: "PF1.Migration.Compendium.Progress",
     format: { pack: pack.collection, count: pack.index.size },
   });
+
+  const updateProgressBarLabel = (processed) => {
+    progressBar.update({
+      message: "PF1.Migration.Compendium.Progress",
+      format: { pack: pack.collection, count: pack.index.size, processed },
+    });
+  };
   await updateProgressBar(workPadding);
 
   console.debug(`PF1 | Migration | Pack: ${pack.collection} | Building update data...`);
@@ -657,8 +664,10 @@ export async function migrateCompendium(
     updates.length = 0; // Clear update array
   }
 
+  let processed = 0;
   let noUpdates = 0;
   while (documents.length > 0) {
+    processed += 1;
     const document = documents.shift();
     if (fast && isMigrated(document)) continue;
 
@@ -689,11 +698,13 @@ export async function migrateCompendium(
     }
 
     if (getBatchDocumentCount(updates) >= pf1.migrations.UPDATE_CHUNK_SIZE) {
+      updateProgressBarLabel(processed);
       await applyUpdates();
     }
 
     // Force progress bar to update even if no updates occur
     if (noUpdates > 10) {
+      updateProgressBarLabel(processed);
       await updateProgressBar(noUpdates);
       noUpdates = 0;
     }
