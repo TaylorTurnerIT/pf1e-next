@@ -1,7 +1,7 @@
 _id: bxBSIV2jddrvxhLO
 _key: '!items!bxBSIV2jddrvxhLO'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: gLSEwZjw2Ye98Q9f
 img: systems/pf1/icons/skills/yellow_08.jpg
 name: Vive
@@ -42,7 +42,9 @@ system:
       Fortitude saving throw.</p>
   hp:
     base: 10
-  price: 200
+  price:
+    base: 200
+    unit: gp
   sources:
     - id: PZO9272
       pages: '34'

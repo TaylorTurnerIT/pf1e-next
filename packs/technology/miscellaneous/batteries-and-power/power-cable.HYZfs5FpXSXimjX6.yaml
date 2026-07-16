@@ -1,7 +1,7 @@
 _id: HYZfs5FpXSXimjX6
 _key: '!items!HYZfs5FpXSXimjX6'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 2C15gO0uHVfUCCok
 img: icons/commodities/tech/wire-red.webp
 name: Power cable
@@ -27,7 +27,9 @@ system:
       62-63 for more information on generators.</p>
   hp:
     base: 10
-  price: 500
+  price:
+    base: 500
+    unit: gp
   sources:
     - id: PZO9272
       pages: '51'

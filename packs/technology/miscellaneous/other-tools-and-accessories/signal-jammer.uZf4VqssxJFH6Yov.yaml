@@ -1,7 +1,7 @@
 _id: uZf4VqssxJFH6Yov
 _key: '!items!uZf4VqssxJFH6Yov'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: InUvu8pSIVYU8kHo
 img: icons/commodities/tech/antenna-powered-purple.webp
 name: Signal jammer
@@ -41,7 +41,9 @@ system:
       page 43.</p>
   hp:
     base: 10
-  price: 10000
+  price:
+    base: 10000
+    unit: gp
   sources:
     - id: PZO9272
       pages: '52'

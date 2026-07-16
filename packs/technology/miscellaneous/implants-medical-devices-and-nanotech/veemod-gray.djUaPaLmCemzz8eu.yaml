@@ -1,7 +1,7 @@
 _id: djUaPaLmCemzz8eu
 _key: '!items!djUaPaLmCemzz8eu'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: tfzw8qvCDCdcwsgT
 img: icons/magic/perception/orb-crystal-ball-scrying-blue.webp
 name: Veemod (gray)
@@ -44,7 +44,9 @@ system:
   equipmentSubtype: lightArmor
   hp:
     base: 10
-  price: 6000
+  price:
+    base: 6000
+    unit: gp
   slot: slotless
   sources:
     - id: PZO9272

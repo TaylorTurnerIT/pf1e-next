@@ -1,7 +1,7 @@
 _id: zf260gyIOr7wRR0b
 _key: '!items!zf260gyIOr7wRR0b'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: InUvu8pSIVYU8kHo
 img: systems/pf1/icons/skills/ice_09.jpg
 name: Fire extinguisher
@@ -74,7 +74,9 @@ system:
     k9NiYl4NebHAOE88:
       text: Only applies to creatures of fire subtype
       type: effect
-  price: 6000
+  price:
+    base: 6000
+    unit: gp
   sources:
     - id: PZO9272
       pages: '44'

@@ -1,7 +1,7 @@
 _id: VwjRtVmRcfForvE7
 _key: '!items!VwjRtVmRcfForvE7'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: XzcgfkYgrzGgkdab
 img: icons/commodities/tech/metal-claws.webp
 name: Arms of the Iron God
@@ -69,6 +69,9 @@ system:
     base: 10
   implant: 4
   install: 38
+  price:
+    base: 0
+    unit: gp
   slot: arm
   sources:
     - id: PZO9090

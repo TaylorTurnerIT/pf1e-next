@@ -1,7 +1,7 @@
 _id: ZBccFdad7Mmb2cVg
 _key: '!items!ZBccFdad7Mmb2cVg'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: XzcgfkYgrzGgkdab
 img: icons/commodities/tech/console-steel.webp
 name: Autodoc
@@ -84,6 +84,9 @@ system:
       afflicting him removed. <em>Operation Time</em>: 10 minutes.</li></ul>
   hp:
     base: 10
+  price:
+    base: 0
+    unit: gp
   sources:
     - id: PZO9272
       pages: '60'

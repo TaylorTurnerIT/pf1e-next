@@ -1,7 +1,7 @@
 _id: FxJx9djhA2K1eWVl
 _key: '!items!FxJx9djhA2K1eWVl'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/commodities/currency/coins-plain-stack-silver.webp
 name: Destroyed Battery
 system:
@@ -19,7 +19,9 @@ system:
       circuitry seems to shimmer slightly when reflecting light.</p>
   hp:
     base: 10
-  price: 10
+  price:
+    base: 10
+    unit: gp
   sources:
     - id: PZO9272
       pages: '39'
@@ -27,6 +29,9 @@ system:
   technology: true
   unidentified:
     name: Silverdisk
+    price:
+      base: 0
+      unit: gp
   weight:
     value: 1
 type: loot

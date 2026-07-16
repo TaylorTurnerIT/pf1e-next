@@ -1,7 +1,7 @@
 _id: 1a2dHUy0QLVPuZxX
 _key: '!items!1a2dHUy0QLVPuZxX'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: AbsmFRkZuPUQXDbF
 img: icons/weapons/swords/greatsword-evil-green.webp
 name: Null blade
@@ -57,44 +57,52 @@ system:
         unchained:
           type: attack
       conditionals:
-        - _id: dw1k8EKznteHY7jF
+        RZXtPU3dh77WxJEY:
+          _id: RZXtPU3dh77WxJEY
           modifiers:
-            - _id: lA7iSSQJxwWFe2AX
-              formula: 2[Bane Eenhancement Bonus]
-              subTarget: allAttack
-              target: attack
-              type: enh
-            - _id: RIVJM6ySKBD3Fs75
-              damageType:
-                - slashing
-              formula: 2[Bane Enhancement Bonus]
-              subTarget: allDamage
-              target: damage
-            - _id: VI3OEWx1KSRzsHnR
-              critical: nonCrit
-              damageType:
-                - slashing
-              formula: 2d6[Bane (Construct)]
-              subTarget: allDamage
-              target: damage
-          name: Bane (Construct)
-        - _id: RZXtPU3dh77WxJEY
-          modifiers:
-            - _id: FcPQV7m6Ddnn2HjH
-              formula: '1'
-              target: charges
-            - _id: 7hfIzHVVIdgB9g8z
+            7hfIzHVVIdgB9g8z:
+              _id: 7hfIzHVVIdgB9g8z
               formula: 1[Active Blade Enhancement Bonus]
               subTarget: allAttack
               target: attack
               type: enh
-            - _id: Vn7fWnPGH0X44AmI
+            FcPQV7m6Ddnn2HjH:
+              _id: FcPQV7m6Ddnn2HjH
+              formula: '1'
+              target: charges
+            Vn7fWnPGH0X44AmI:
+              _id: Vn7fWnPGH0X44AmI
               damageType:
                 - slashing
               formula: 1[Active Blade Enhancement Bonus]
               subTarget: allDamage
               target: damage
           name: Active Blade
+        dw1k8EKznteHY7jF:
+          _id: dw1k8EKznteHY7jF
+          modifiers:
+            RIVJM6ySKBD3Fs75:
+              _id: RIVJM6ySKBD3Fs75
+              damageType:
+                - slashing
+              formula: 2[Bane Enhancement Bonus]
+              subTarget: allDamage
+              target: damage
+            VI3OEWx1KSRzsHnR:
+              _id: VI3OEWx1KSRzsHnR
+              critical: nonCrit
+              damageType:
+                - slashing
+              formula: 2d6[Bane (Construct)]
+              subTarget: allDamage
+              target: damage
+            lA7iSSQJxwWFe2AX:
+              _id: lA7iSSQJxwWFe2AX
+              formula: 2[Bane Eenhancement Bonus]
+              subTarget: allAttack
+              target: attack
+              type: enh
+          name: Bane (Construct)
       damage:
         parts:
           - formula: sizeRoll(1, 10, @size)
@@ -156,7 +164,9 @@ system:
   material:
     normal:
       value: adamantine
-  price: 59135
+  price:
+    base: 59135
+    unit: gp
   sources:
     - id: PZO9272
       pages: '20'

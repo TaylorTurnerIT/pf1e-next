@@ -1,7 +1,7 @@
 _id: 4v27mv8DbXnZnTZk
 _key: '!items!4v27mv8DbXnZnTZk'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: InUvu8pSIVYU8kHo
 img: icons/commodities/tech/detonator-timer.webp
 name: Radiation detector
@@ -49,7 +49,9 @@ system:
       screen.</p>
   hp:
     base: 10
-  price: 2000
+  price:
+    base: 2000
+    unit: gp
   sources:
     - id: PZO9272
       pages: '51'

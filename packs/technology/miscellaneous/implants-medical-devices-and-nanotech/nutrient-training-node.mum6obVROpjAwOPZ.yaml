@@ -1,7 +1,7 @@
 _id: mum6obVROpjAwOPZ
 _key: '!items!mum6obVROpjAwOPZ'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: tfzw8qvCDCdcwsgT
 img: icons/containers/boxes/crate-wooden-brown.webp
 name: Nutrient training node
@@ -52,7 +52,9 @@ system:
       as those that train Strength, are also rumored to exist.</p>
   hp:
     base: 10
-  price: 30000
+  price:
+    base: 30000
+    unit: gp
   sources:
     - id: PZO9087
       pages: '61'

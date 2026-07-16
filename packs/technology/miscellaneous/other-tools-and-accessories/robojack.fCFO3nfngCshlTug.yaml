@@ -1,7 +1,7 @@
 _id: fCFO3nfngCshlTug
 _key: '!items!fCFO3nfngCshlTug'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: InUvu8pSIVYU8kHo
 img: icons/commodities/tech/lever.webp
 name: Robojack
@@ -57,7 +57,9 @@ system:
       further charges from the robojack.</p>
   hp:
     base: 10
-  price: 30000
+  price:
+    base: 30000
+    unit: gp
   sources:
     - id: PZO9272
       pages: '51'

@@ -1,7 +1,7 @@
 _id: QSUr1uC2FvDWO0iV
 _key: '!items!QSUr1uC2FvDWO0iV'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: InUvu8pSIVYU8kHo
 img: icons/commodities/tech/metal-insert.webp
 name: Zipstick
@@ -49,7 +49,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 20
+  price:
+    base: 20
+    unit: gp
   sources:
     - id: PZO9272
       pages: '53'

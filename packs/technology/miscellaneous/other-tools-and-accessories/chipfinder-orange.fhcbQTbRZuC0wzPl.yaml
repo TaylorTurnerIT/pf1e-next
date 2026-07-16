@@ -1,7 +1,7 @@
 _id: fhcbQTbRZuC0wzPl
 _key: '!items!fhcbQTbRZuC0wzPl'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: InUvu8pSIVYU8kHo
 img: icons/skills/targeting/crosshair-bars-yellow.webp
 name: Chipfinder (orange)
@@ -51,7 +51,9 @@ system:
       <tr><td>Prismatic</td><td>500 miles</td></tr></tbody></table>
   hp:
     base: 10
-  price: 60000
+  price:
+    base: 60000
+    unit: gp
   sources:
     - id: PZO9272
       pages: '40'

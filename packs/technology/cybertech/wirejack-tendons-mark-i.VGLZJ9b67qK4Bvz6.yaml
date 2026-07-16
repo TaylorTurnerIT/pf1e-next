@@ -1,7 +1,7 @@
 _id: VGLZJ9b67qK4Bvz6
 _key: '!items!VGLZJ9b67qK4Bvz6'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: F4gjjlRdF1zLmV9R
 img: icons/commodities/tech/smoke-bomb-yellow.webp
 name: Wirejack Tendons (Mark I)
@@ -35,7 +35,9 @@ system:
     base: 10
   implant: 2
   install: 24
-  price: 8000
+  price:
+    base: 8000
+    unit: gp
   slot: body
   sources:
     - id: PZO9272

@@ -1,7 +1,7 @@
 _id: PYDaaCLRWqEJDgo8
 _key: '!items!PYDaaCLRWqEJDgo8'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: F4gjjlRdF1zLmV9R
 img: icons/commodities/tech/sensor-brown.webp
 name: Cybernetic Ear
@@ -41,7 +41,9 @@ system:
     base: 10
   implant: 1
   install: 28
-  price: 2000
+  price:
+    base: 2000
+    unit: gp
   quantity: 2
   slot: ears
   sources:

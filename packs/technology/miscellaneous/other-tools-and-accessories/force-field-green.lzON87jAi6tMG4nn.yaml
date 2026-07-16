@@ -1,7 +1,7 @@
 _id: lzON87jAi6tMG4nn
 _key: '!items!lzON87jAi6tMG4nn'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: InUvu8pSIVYU8kHo
 img: icons/magic/water/barrier-ice-shield.webp
 name: Force field (green)
@@ -75,7 +75,9 @@ system:
   links:
     supplements:
       - uuid: Compendium.pf1.buffs.Item.EDreDkg4ESQIwmEd
-  price: 80000
+  price:
+    base: 80000
+    unit: gp
   slot: wrists
   sources:
     - id: PZO9272

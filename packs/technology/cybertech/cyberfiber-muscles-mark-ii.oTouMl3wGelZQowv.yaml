@@ -1,7 +1,7 @@
 _id: oTouMl3wGelZQowv
 _key: '!items!oTouMl3wGelZQowv'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: F4gjjlRdF1zLmV9R
 img: icons/commodities/tech/smoke-bomb-red-yellow.webp
 name: Cyberfiber Muscles (Mark II)
@@ -34,7 +34,9 @@ system:
     base: 10
   implant: 4
   install: 28
-  price: 32000
+  price:
+    base: 32000
+    unit: gp
   slot: body
   sources:
     - id: PZO9272

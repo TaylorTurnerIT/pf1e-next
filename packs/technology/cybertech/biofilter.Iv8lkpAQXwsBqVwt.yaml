@@ -1,7 +1,7 @@
 _id: Iv8lkpAQXwsBqVwt
 _key: '!items!Iv8lkpAQXwsBqVwt'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: F4gjjlRdF1zLmV9R
 img: icons/commodities/tech/cylinder-blue.webp
 name: Biofilter
@@ -31,7 +31,9 @@ system:
     base: 10
   implant: 3
   install: 25
-  price: 16000
+  price:
+    base: 16000
+    unit: gp
   slot: body
   sources:
     - id: PZO9272

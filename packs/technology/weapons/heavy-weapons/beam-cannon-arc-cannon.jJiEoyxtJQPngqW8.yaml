@@ -1,7 +1,7 @@
 _id: jJiEoyxtJQPngqW8
 _key: '!items!jJiEoyxtJQPngqW8'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: qf1RdjYT0eba3ceg
 img: icons/skills/ranged/cannon-barrel-firing-orange.webp
 name: Beam cannon (arc cannon)
@@ -118,9 +118,11 @@ system:
   hardness: 10
   hp:
     base: 10
-  price: 40000
+  price:
+    base: 40000
+    unit: gp
   properties:
-    ato: true
+    - ato
   sources:
     - id: PZO9089
       pages: '62'

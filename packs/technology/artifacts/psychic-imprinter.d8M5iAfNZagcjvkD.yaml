@@ -1,7 +1,7 @@
 _id: d8M5iAfNZagcjvkD
 _key: '!items!d8M5iAfNZagcjvkD'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: XzcgfkYgrzGgkdab
 img: icons/commodities/tech/dial-meter-gauge-blue.webp
 name: Psychic Imprinter
@@ -42,6 +42,9 @@ system:
   equipmentSubtype: lightArmor
   hp:
     base: 10
+  price:
+    base: 0
+    unit: gp
   slot: head
   sources:
     - id: PZO9272

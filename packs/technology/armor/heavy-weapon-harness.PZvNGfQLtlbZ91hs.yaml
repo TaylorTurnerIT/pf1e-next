@@ -1,7 +1,7 @@
 _id: PZvNGfQLtlbZ91hs
 _key: '!items!PZvNGfQLtlbZ91hs'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: HFLxp79AxYLcggU0
 img: icons/equipment/chest/breastplate-layered-leather-studded-black.webp
 name: Heavy weapon harness
@@ -45,7 +45,9 @@ system:
   equipmentSubtype: lightArmor
   hp:
     base: 10
-  price: 9000
+  price:
+    base: 9000
+    unit: gp
   slot: armor
   sources:
     - id: PZO9272

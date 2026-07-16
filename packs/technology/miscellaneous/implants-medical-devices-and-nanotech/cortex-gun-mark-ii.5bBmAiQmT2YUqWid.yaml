@@ -1,7 +1,7 @@
 _id: 5bBmAiQmT2YUqWid
 _key: '!items!5bBmAiQmT2YUqWid'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: tfzw8qvCDCdcwsgT
 img: icons/weapons/guns/rifle-brown.webp
 name: Cortex gun (mark II)
@@ -71,7 +71,9 @@ system:
     yxc2gw0yA8UJ46ZE:
       text: Disposable after first use.
       type: effect
-  price: 60500
+  price:
+    base: 60500
+    unit: gp
   sources:
     - id: PZO9272
       pages: '42'

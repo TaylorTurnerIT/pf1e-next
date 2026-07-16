@@ -1,7 +1,7 @@
 _id: gnGIHmXb3UBwLEtU
 _key: '!items!gnGIHmXb3UBwLEtU'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: InUvu8pSIVYU8kHo
 img: icons/commodities/tech/dial-meter-gauge-blue.webp
 name: Tracker chip
@@ -33,7 +33,9 @@ system:
       be detected by a chipfinder for 1 week.</p>
   hp:
     base: 10
-  price: 500
+  price:
+    base: 500
+    unit: gp
   sources:
     - id: PZO9272
       pages: '52'

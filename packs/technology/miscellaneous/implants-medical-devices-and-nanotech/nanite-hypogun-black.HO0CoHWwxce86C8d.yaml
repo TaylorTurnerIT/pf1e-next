@@ -1,7 +1,7 @@
 _id: HO0CoHWwxce86C8d
 _key: '!items!HO0CoHWwxce86C8d'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: tfzw8qvCDCdcwsgT
 img: icons/magic/life/cross-explosion-burst-green.webp
 name: Nanite hypogun (black)
@@ -103,7 +103,9 @@ system:
       resurrection</em></td><td>16th</td></tr></tbody></table>
   hp:
     base: 10
-  price: 6000
+  price:
+    base: 6000
+    unit: gp
   sources:
     - id: PZO9272
       pages: '50'

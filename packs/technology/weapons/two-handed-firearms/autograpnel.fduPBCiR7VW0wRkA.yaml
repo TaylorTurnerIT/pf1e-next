@@ -1,7 +1,7 @@
 _id: fduPBCiR7VW0wRkA
 _key: '!items!fduPBCiR7VW0wRkA'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: Gm3et0ekwJWNXOw0
 img: icons/weapons/guns/gun-blunderbuss-gold.webp
 name: Autograpnel
@@ -77,10 +77,12 @@ system:
   hardness: 10
   hp:
     base: 10
-  price: 4000
+  price:
+    base: 4000
+    unit: gp
   properties:
-    grp: true
-    slf: true
+    - grp
+    - slf
   sources:
     - id: PZO9272
       pages: '21'

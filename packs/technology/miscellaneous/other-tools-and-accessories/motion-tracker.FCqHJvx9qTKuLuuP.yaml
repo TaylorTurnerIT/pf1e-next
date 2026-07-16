@@ -1,7 +1,7 @@
 _id: FCqHJvx9qTKuLuuP
 _key: '!items!FCqHJvx9qTKuLuuP'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: InUvu8pSIVYU8kHo
 img: icons/tools/scribal/lens-blue.webp
 name: Motion tracker
@@ -39,7 +39,9 @@ system:
       objects within 30 feet that are size Tiny or larger.</p>
   hp:
     base: 10
-  price: 10000
+  price:
+    base: 10000
+    unit: gp
   sources:
     - id: PZO9272
       pages: '49'

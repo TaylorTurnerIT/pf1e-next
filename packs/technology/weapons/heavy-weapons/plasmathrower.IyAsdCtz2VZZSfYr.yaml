@@ -1,7 +1,7 @@
 _id: IyAsdCtz2VZZSfYr
 _key: '!items!IyAsdCtz2VZZSfYr'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: qf1RdjYT0eba3ceg
 img: icons/weapons/guns/gun-worn-steel.webp
 name: Plasmathrower
@@ -123,11 +123,13 @@ system:
   hardness: 10
   hp:
     base: 10
-  price: 30000
+  price:
+    base: 30000
+    unit: gp
   properties:
-    ato: true
-    sct: true
-    slf: true
+    - ato
+    - sct
+    - slf
   sources:
     - id: PZO9272
       pages: '21'

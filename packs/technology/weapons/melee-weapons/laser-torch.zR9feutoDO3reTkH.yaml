@@ -1,7 +1,7 @@
 _id: zR9feutoDO3reTkH
 _key: '!items!zR9feutoDO3reTkH'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: AbsmFRkZuPUQXDbF
 img: icons/tools/smithing/furnace-fire-metal-orange.webp
 name: Laser torch
@@ -63,7 +63,9 @@ system:
   hardness: 10
   hp:
     base: 10
-  price: 6000
+  price:
+    base: 6000
+    unit: gp
   sources:
     - id: PZO9272
       pages: '20'

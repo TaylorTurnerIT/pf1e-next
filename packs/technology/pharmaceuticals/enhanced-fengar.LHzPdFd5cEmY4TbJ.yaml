@@ -1,7 +1,7 @@
 _id: LHzPdFd5cEmY4TbJ
 _key: '!items!LHzPdFd5cEmY4TbJ'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: gLSEwZjw2Ye98Q9f
 img: icons/consumables/fruit/dragonfruit-red-green.webp
 name: Enhanced Fengar
@@ -36,7 +36,9 @@ system:
       bonus on saving throws against electricity for 24 hours.</p>
   hp:
     base: 10
-  price: 750
+  price:
+    base: 750
+    unit: gp
   sources:
     - id: PZO9090
       pages: '63'

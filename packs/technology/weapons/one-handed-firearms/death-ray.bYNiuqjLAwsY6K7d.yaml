@@ -1,7 +1,7 @@
 _id: bYNiuqjLAwsY6K7d
 _key: '!items!bYNiuqjLAwsY6K7d'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: MJuhgQnGZJMPbWN6
 img: icons/weapons/guns/gun-purple.webp
 name: Death ray
@@ -82,9 +82,11 @@ system:
     MUirDEYwT5Phgs84:
       text: See text for charge costs
       type: effect
-  price: 140000
+  price:
+    base: 140000
+    unit: gp
   properties:
-    slf: true
+    - slf
   sources:
     - id: PZO9272
       pages: '21'

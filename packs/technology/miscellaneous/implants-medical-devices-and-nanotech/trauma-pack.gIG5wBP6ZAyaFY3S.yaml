@@ -1,7 +1,7 @@
 _id: gIG5wBP6ZAyaFY3S
 _key: '!items!gIG5wBP6ZAyaFY3S'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: tfzw8qvCDCdcwsgT
 img: icons/magic/life/cross-worn-green.webp
 name: Trauma pack
@@ -38,13 +38,14 @@ system:
       healing.</p>
   hp:
     base: 10
-  price: 1500
+  price:
+    base: 1500
+    unit: gp
   scriptCalls:
     xnfDAVH0SCi4wgy6:
       _id: fVsC4UU1pk9g41X2
       category: use
       hidden: false
-      img: null
       name: Use
       value: |-
         const target = game.user.targets.first();

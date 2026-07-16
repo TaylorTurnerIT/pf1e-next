@@ -1,7 +1,7 @@
 _id: WHKv023AcRKIDJvy
 _key: '!items!WHKv023AcRKIDJvy'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: HFLxp79AxYLcggU0
 img: icons/equipment/chest/breastplate-layered-leather-blue-gold.webp
 name: Scatterlight suit (gray)
@@ -52,7 +52,9 @@ system:
   links:
     supplements:
       - uuid: Compendium.pf1.buffs.Item.pDKUOiA1UuKAoAX5
-  price: 700
+  price:
+    base: 700
+    unit: gp
   slot: armor
   sources:
     - id: PZO9272

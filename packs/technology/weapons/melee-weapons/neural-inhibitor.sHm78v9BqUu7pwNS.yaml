@@ -1,7 +1,7 @@
 _id: sHm78v9BqUu7pwNS
 _key: '!items!sHm78v9BqUu7pwNS'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: AbsmFRkZuPUQXDbF
 img: icons/weapons/maces/mace-round-studded.webp
 name: Neural inhibitor
@@ -89,7 +89,9 @@ system:
   hardness: 10
   hp:
     base: 10
-  price: 2400
+  price:
+    base: 2400
+    unit: gp
   sources:
     - id: PZO9085
       pages: '60'

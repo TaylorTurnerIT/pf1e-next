@@ -1,7 +1,7 @@
 _id: PoMvi5JLRgBZgq2r
 _key: '!items!PoMvi5JLRgBZgq2r'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: gLSEwZjw2Ye98Q9f
 img: systems/pf1/icons/skills/red_22.jpg
 name: Hype
@@ -37,7 +37,9 @@ system:
       skill checks (with the exception of Perception).</p>
   hp:
     base: 10
-  price: 250
+  price:
+    base: 250
+    unit: gp
   sources:
     - id: PZO9272
       pages: '34'

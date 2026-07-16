@@ -1,7 +1,7 @@
 _id: 4dxQxCjdtYHzIAKQ
 _key: '!items!4dxQxCjdtYHzIAKQ'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: qf1RdjYT0eba3ceg
 img: icons/weapons/guns/gun-worn-steel.webp
 name: Grenade launcher
@@ -58,9 +58,11 @@ system:
   hardness: 10
   hp:
     base: 10
-  price: 8000
+  price:
+    base: 8000
+    unit: gp
   properties:
-    slf: true
+    - slf
   sources:
     - id: PZO9272
       pages: '21'

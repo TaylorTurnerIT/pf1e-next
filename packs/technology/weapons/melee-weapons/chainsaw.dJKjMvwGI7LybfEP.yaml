@@ -1,7 +1,7 @@
 _id: dJKjMvwGI7LybfEP
 _key: '!items!dJKjMvwGI7LybfEP'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: AbsmFRkZuPUQXDbF
 img: icons/commodities/tech/metal-jaws.webp
 name: Chainsaw
@@ -71,10 +71,12 @@ system:
   held: 2h
   hp:
     base: 10
-  price: 2700
+  price:
+    base: 2700
+    unit: gp
   properties:
-    dea: true
-    dst: true
+    - dea
+    - dst
   sources:
     - id: PZO9272
       pages: '21'

@@ -1,7 +1,7 @@
 _id: HWlPYAmdrsouj3oa
 _key: '!items!HWlPYAmdrsouj3oa'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: tfzw8qvCDCdcwsgT
 img: icons/weapons/wands/wand-carved-stone-shard.webp
 name: Medlance
@@ -64,7 +64,9 @@ system:
       device becomes useless.</p>
   hp:
     base: 10
-  price: 500
+  price:
+    base: 500
+    unit: gp
   sources:
     - id: PZO9272
       pages: '49'

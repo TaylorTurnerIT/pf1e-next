@@ -1,7 +1,7 @@
 _id: zb4c3Zp7M3V9W7yY
 _key: '!items!zb4c3Zp7M3V9W7yY'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: Gm3et0ekwJWNXOw0
 img: icons/weapons/guns/gun-blunderbuss-gold.webp
 name: Arc rifle
@@ -61,9 +61,11 @@ system:
   hardness: 10
   hp:
     base: 10
-  price: 20000
+  price:
+    base: 20000
+    unit: gp
   properties:
-    ato: true
+    - ato
   sources:
     - id: PZO9272
       pages: '21'

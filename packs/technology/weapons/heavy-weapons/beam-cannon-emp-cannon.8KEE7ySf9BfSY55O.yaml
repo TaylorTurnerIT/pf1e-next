@@ -1,7 +1,7 @@
 _id: 8KEE7ySf9BfSY55O
 _key: '!items!8KEE7ySf9BfSY55O'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: qf1RdjYT0eba3ceg
 img: icons/skills/ranged/cannon-barrel-firing-orange.webp
 name: Beam cannon (EMP cannon)
@@ -124,9 +124,11 @@ system:
   hardness: 10
   hp:
     base: 10
-  price: 58000
+  price:
+    base: 58000
+    unit: gp
   properties:
-    ato: true
+    - ato
   sources:
     - id: PZO9089
       pages: '62'

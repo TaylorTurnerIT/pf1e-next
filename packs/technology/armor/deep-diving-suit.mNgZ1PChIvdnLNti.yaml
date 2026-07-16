@@ -1,7 +1,7 @@
 _id: mNgZ1PChIvdnLNti
 _key: '!items!mNgZ1PChIvdnLNti'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: HFLxp79AxYLcggU0
 img: icons/equipment/chest/breastplate-layered-leather-blue.webp
 name: Deep diving suit
@@ -54,7 +54,9 @@ system:
   equipmentSubtype: lightArmor
   hp:
     base: 10
-  price: 26000
+  price:
+    base: 26000
+    unit: gp
   slot: armor
   sources:
     - id: PZO9272

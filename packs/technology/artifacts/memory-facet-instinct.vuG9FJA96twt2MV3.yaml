@@ -1,7 +1,7 @@
 _id: vuG9FJA96twt2MV3
 _key: '!items!vuG9FJA96twt2MV3'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: XzcgfkYgrzGgkdab
 img: icons/commodities/tech/metal-panel.webp
 name: Memory Facet (Instinct)
@@ -38,6 +38,9 @@ system:
   links:
     supplements:
       - uuid: Compendium.pf1.feats.Item.h9nHYLxXvIXBTmup
+  price:
+    base: 0
+    unit: gp
   slot: slotless
   sources:
     - id: PZO9090

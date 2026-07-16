@@ -1,7 +1,7 @@
 _id: 5G1mijzWxnxWhT9C
 _key: '!items!5G1mijzWxnxWhT9C'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: gLSEwZjw2Ye98Q9f
 img: systems/pf1/icons/skills/yellow_11.jpg
 name: Vitality Serum
@@ -37,7 +37,9 @@ system:
       drain caused by radiation poisoning.</p>
   hp:
     base: 10
-  price: 500
+  price:
+    base: 500
+    unit: gp
   sources:
     - id: PZO9085
       pages: '61'

@@ -1,7 +1,7 @@
 _id: Sd8DZwPCsPiOcFeW
 _key: '!items!Sd8DZwPCsPiOcFeW'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: tfzw8qvCDCdcwsgT
 img: icons/tools/smithing/furnace-fire-metal-orange.webp
 name: Chemalyzer
@@ -34,7 +34,9 @@ system:
       in the identification of magical effects or items like potions.</p>
   hp:
     base: 10
-  price: 2500
+  price:
+    base: 2500
+    unit: gp
   sources:
     - id: PZO9272
       pages: '40'

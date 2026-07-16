@@ -1,7 +1,7 @@
 _id: oWdvwcpord1iUbEf
 _key: '!items!oWdvwcpord1iUbEf'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: F4gjjlRdF1zLmV9R
 img: icons/equipment/feet/boots-armored-red.webp
 name: Cybernetic Leg
@@ -49,7 +49,9 @@ system:
     base: 10
   implant: 4
   install: 28
-  price: 4250
+  price:
+    base: 4250
+    unit: gp
   quantity: 2
   slot: legs
   sources:

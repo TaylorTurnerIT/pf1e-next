@@ -1,7 +1,7 @@
 _id: XfDTbAR1Lo6Iecva
 _key: '!items!XfDTbAR1Lo6Iecva'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: MJuhgQnGZJMPbWN6
 img: icons/weapons/guns/gun-purple.webp
 name: Mind burner
@@ -85,7 +85,9 @@ system:
   hardness: 10
   hp:
     base: 10
-  price: 8000
+  price:
+    base: 8000
+    unit: gp
   sources:
     - id: PZO9086
       pages: '63'

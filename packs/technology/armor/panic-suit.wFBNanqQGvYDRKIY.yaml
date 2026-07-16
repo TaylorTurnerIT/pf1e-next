@@ -1,7 +1,7 @@
 _id: wFBNanqQGvYDRKIY
 _key: '!items!wFBNanqQGvYDRKIY'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: HFLxp79AxYLcggU0
 img: icons/equipment/chest/breastplate-banded-leather-purple.webp
 name: Panic suit
@@ -53,7 +53,9 @@ system:
     rZdyT6yZAmHU6JJx:
       text: disposable once all charges are consumed
       type: effect
-  price: 2000
+  price:
+    base: 2000
+    unit: gp
   slot: armor
   sources:
     - id: PZO9272

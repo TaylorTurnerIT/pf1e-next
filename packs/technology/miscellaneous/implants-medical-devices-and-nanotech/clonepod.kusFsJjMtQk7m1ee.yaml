@@ -1,7 +1,7 @@
 _id: kusFsJjMtQk7m1ee
 _key: '!items!kusFsJjMtQk7m1ee'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: tfzw8qvCDCdcwsgT
 img: icons/commodities/materials/glass-orb-green.webp
 name: Clonepod
@@ -64,7 +64,9 @@ system:
       points.</p>
   hp:
     base: 10
-  price: 60000
+  price:
+    base: 60000
+    unit: gp
   sources:
     - id: PZO9272
       pages: '42'

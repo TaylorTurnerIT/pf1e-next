@@ -1,7 +1,7 @@
 _id: cyGIfo0XuNxxmh4j
 _key: '!items!cyGIfo0XuNxxmh4j'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: tfzw8qvCDCdcwsgT
 img: icons/consumables/potions/potion-tube-corked-bubbling-green.webp
 name: Goo Tube
@@ -29,7 +29,9 @@ system:
       nourishment for a day for one Medium-size creature.</p>
   hp:
     base: 10
-  price: 6
+  price:
+    base: 6
+    unit: gp
   sources:
     - id: PZO9272
       pages: '45'

@@ -1,7 +1,7 @@
 _id: 8YNJf9DyDpOWCCXB
 _key: '!items!8YNJf9DyDpOWCCXB'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: MJuhgQnGZJMPbWN6
 img: icons/weapons/guns/gun-purple.webp
 name: EMP pistol
@@ -63,9 +63,11 @@ system:
   hardness: 10
   hp:
     base: 10
-  price: 12000
+  price:
+    base: 12000
+    unit: gp
   properties:
-    sma: true
+    - sma
   sources:
     - id: PZO9272
       pages: '21'

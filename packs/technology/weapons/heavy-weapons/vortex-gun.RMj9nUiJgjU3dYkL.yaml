@@ -1,7 +1,7 @@
 _id: RMj9nUiJgjU3dYkL
 _key: '!items!RMj9nUiJgjU3dYkL'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: qf1RdjYT0eba3ceg
 img: icons/weapons/guns/gun-worn-steel.webp
 name: Vortex gun
@@ -78,10 +78,12 @@ system:
   hardness: 10
   hp:
     base: 10
-  price: 182000
+  price:
+    base: 182000
+    unit: gp
   properties:
-    sct: true
-    slf: true
+    - sct
+    - slf
   sources:
     - id: PZO9272
       pages: '21'

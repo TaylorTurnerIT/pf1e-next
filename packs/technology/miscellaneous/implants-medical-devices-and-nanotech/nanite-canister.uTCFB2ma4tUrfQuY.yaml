@@ -1,7 +1,7 @@
 _id: uTCFB2ma4tUrfQuY
 _key: '!items!uTCFB2ma4tUrfQuY'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: tfzw8qvCDCdcwsgT
 img: icons/consumables/potions/potion-bottle-corked-white.webp
 name: Nanite canister
@@ -39,7 +39,9 @@ system:
     VbtitzFjh8GwgeVF:
       text: Grants 10 charges.
       type: effect
-  price: 500
+  price:
+    base: 500
+    unit: gp
   sources:
     - id: PZO9272
       pages: '50'

@@ -1,7 +1,7 @@
 _id: hB3YDzK5iW7xxlk1
 _key: '!items!hB3YDzK5iW7xxlk1'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: gLSEwZjw2Ye98Q9f
 img: systems/pf1/icons/skills/light_07.jpg
 name: Torpinal
@@ -47,7 +47,9 @@ system:
       poison and mind-affecting effect.</p>
   hp:
     base: 10
-  price: 300
+  price:
+    base: 300
+    unit: gp
   sources:
     - id: PZO9272
       pages: '34'

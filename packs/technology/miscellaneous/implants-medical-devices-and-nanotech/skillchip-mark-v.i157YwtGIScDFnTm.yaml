@@ -1,7 +1,7 @@
 _id: i157YwtGIScDFnTm
 _key: '!items!i157YwtGIScDFnTm'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: tfzw8qvCDCdcwsgT
 img: icons/skills/trades/smithing-anvil-brown.webp
 name: Skillchip (mark V)
@@ -34,7 +34,9 @@ system:
   equipmentSubtype: lightArmor
   hp:
     base: 10
-  price: 10000
+  price:
+    base: 10000
+    unit: gp
   slot: slotless
   sources:
     - id: PZO9272

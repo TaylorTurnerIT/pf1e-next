@@ -1,7 +1,7 @@
 _id: 6mmV8f0EjpGjOFXo
 _key: '!items!6mmV8f0EjpGjOFXo'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: gLSEwZjw2Ye98Q9f
 img: systems/pf1/icons/skills/affliction_22.jpg
 name: Azonite Pellets
@@ -48,7 +48,9 @@ system:
         radiation poisoning, but doesn't cure Strength damage caused by any
         other effect.
       type: effect
-  price: 100
+  price:
+    base: 100
+    unit: gp
   sources:
     - id: PZO9089
       pages: '62'

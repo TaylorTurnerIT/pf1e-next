@@ -1,7 +1,7 @@
 _id: dALk8tzHMqQOQCkM
 _key: '!items!dALk8tzHMqQOQCkM'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: AbsmFRkZuPUQXDbF
 img: icons/weapons/misc/whip-red-yellow.webp
 name: Monowhip
@@ -64,7 +64,9 @@ system:
   hardness: 10
   hp:
     base: 10
-  price: 70000
+  price:
+    base: 70000
+    unit: gp
   sources:
     - id: PZO9272
       pages: '20'

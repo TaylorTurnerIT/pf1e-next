@@ -1,7 +1,7 @@
 _id: FxSU1zMExTPXHNLP
 _key: '!items!FxSU1zMExTPXHNLP'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: J04fmdLYZ0rufV2c
 img: systems/pf1/icons/items/inventory/bills.jpg
 name: Access card (blue)
@@ -35,7 +35,9 @@ system:
       protect more valuable or significant contents.</p>
   hp:
     base: 10
-  price: 360
+  price:
+    base: 360
+    unit: gp
   sources:
     - id: PZO9272
       pages: '39'

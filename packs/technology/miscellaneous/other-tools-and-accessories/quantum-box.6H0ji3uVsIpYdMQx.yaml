@@ -1,7 +1,7 @@
 _id: 6H0ji3uVsIpYdMQx
 _key: '!items!6H0ji3uVsIpYdMQx'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: InUvu8pSIVYU8kHo
 img: icons/containers/chest/chest-wooden-tied-white.webp
 name: Quantum box
@@ -36,7 +36,9 @@ system:
       effect works only if both quantum boxes are located on the same plane.</p>
   hp:
     base: 10
-  price: 40000
+  price:
+    base: 40000
+    unit: gp
   sources:
     - id: PZO9272
       pages: '51'

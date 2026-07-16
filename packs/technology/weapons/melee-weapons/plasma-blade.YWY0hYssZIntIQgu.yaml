@@ -1,7 +1,7 @@
 _id: YWY0hYssZIntIQgu
 _key: '!items!YWY0hYssZIntIQgu'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: AbsmFRkZuPUQXDbF
 img: icons/weapons/swords/sword-flanged-lightning.webp
 name: Plasma blade
@@ -36,12 +36,6 @@ system:
       touch: true
   baseTypes:
     - Plasma blade
-  creation:
-    cost:
-      unit: gp
-      value: null
-    dc: null
-    description: ''
   description:
     value: >-
       <h3>Statistics</h3><p><strong>Type</strong> one-handed melee;
@@ -62,7 +56,9 @@ system:
   hardness: 10
   hp:
     base: 10
-  price: 12000
+  price:
+    base: 12000
+    unit: gp
   sources:
     - id: PZO90100
       pages: '105'

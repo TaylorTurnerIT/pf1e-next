@@ -1,7 +1,7 @@
 _id: Z0MU6NYDPNIlTDW3
 _key: '!items!Z0MU6NYDPNIlTDW3'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: J04fmdLYZ0rufV2c
 img: systems/pf1/icons/items/inventory/lock.jpg
 name: Lock coder (black)
@@ -52,7 +52,9 @@ system:
       <tr><td>Prismatic</td><td>DC 60</td></tr></tbody></table>
   hp:
     base: 10
-  price: 2000
+  price:
+    base: 2000
+    unit: gp
   sources:
     - id: PZO9272
       pages: '49'

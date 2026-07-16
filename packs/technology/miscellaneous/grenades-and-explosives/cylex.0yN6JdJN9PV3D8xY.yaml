@@ -1,7 +1,7 @@
 _id: 0yN6JdJN9PV3D8xY
 _key: '!items!0yN6JdJN9PV3D8xY'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: qNFK7JR5XyV7kUIw
 img: icons/commodities/materials/liquid-green.webp
 name: Cylex
@@ -61,7 +61,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 3600
+  price:
+    base: 3600
+    unit: gp
   sources:
     - id: PZO9272
       pages: '43'

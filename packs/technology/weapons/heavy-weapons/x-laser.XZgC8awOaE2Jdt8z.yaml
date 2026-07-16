@@ -1,7 +1,7 @@
 _id: XZgC8awOaE2Jdt8z
 _key: '!items!XZgC8awOaE2Jdt8z'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: qf1RdjYT0eba3ceg
 img: icons/weapons/guns/gun-worn-steel.webp
 name: X-laser
@@ -70,7 +70,9 @@ system:
   hardness: 10
   hp:
     base: 10
-  price: 40000
+  price:
+    base: 40000
+    unit: gp
   sources:
     - id: PZO9272
       pages: '21'

@@ -1,7 +1,7 @@
 _id: CxDy5XDdVdlCC68u
 _key: '!items!CxDy5XDdVdlCC68u'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: XzcgfkYgrzGgkdab
 img: icons/commodities/tech/metal-panel.webp
 name: Memory Facet (Aggression)
@@ -42,6 +42,9 @@ system:
     supplements:
       - uuid: Compendium.pf1.feats.Item.K4FEFu94JKOP2l51
       - uuid: Compendium.pf1.feats.Item.FUW5mIXHNBBIQ1Sq
+  price:
+    base: 0
+    unit: gp
   slot: slotless
   sources:
     - id: PZO9086

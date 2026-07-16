@@ -1,7 +1,7 @@
 _id: hcqcp6ggD1tXo5Js
 _key: '!items!hcqcp6ggD1tXo5Js'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: InUvu8pSIVYU8kHo
 img: icons/magic/light/circle-window-clock-blue.webp
 name: Flashlight
@@ -45,7 +45,9 @@ system:
       flashlight has no effect in areas of magical darkness.</p>
   hp:
     base: 10
-  price: 30
+  price:
+    base: 30
+    unit: gp
   sources:
     - id: PZO9272
       pages: '45'

@@ -1,7 +1,7 @@
 _id: Jeh2OanGcKwqoNjj
 _key: '!items!Jeh2OanGcKwqoNjj'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: F4gjjlRdF1zLmV9R
 img: icons/commodities/tech/metal-blue.webp
 name: Implant Mesh
@@ -35,7 +35,9 @@ system:
     base: 10
   implant: 2
   install: 30
-  price: 5000
+  price:
+    base: 5000
+    unit: gp
   sources:
     - id: PZO9089
       pages: '63'

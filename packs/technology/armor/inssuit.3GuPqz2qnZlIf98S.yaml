@@ -1,7 +1,7 @@
 _id: 3GuPqz2qnZlIf98S
 _key: '!items!3GuPqz2qnZlIf98S'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: HFLxp79AxYLcggU0
 img: icons/equipment/chest/breastplate-layered-leather-black.webp
 name: Inssuit
@@ -43,7 +43,9 @@ system:
   equipmentSubtype: lightArmor
   hp:
     base: 10
-  price: 19250
+  price:
+    base: 19250
+    unit: gp
   slot: armor
   sources:
     - id: PZO9272

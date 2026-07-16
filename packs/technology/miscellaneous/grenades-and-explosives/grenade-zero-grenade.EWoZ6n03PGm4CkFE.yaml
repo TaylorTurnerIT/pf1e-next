@@ -1,7 +1,7 @@
 _id: EWoZ6n03PGm4CkFE
 _key: '!items!EWoZ6n03PGm4CkFE'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: qNFK7JR5XyV7kUIw
 img: icons/weapons/thrown/bomb-fuse-black-pink.webp
 name: Grenade (zero grenade)
@@ -93,7 +93,9 @@ system:
       points of cold damage.</p>
   hp:
     base: 10
-  price: 750
+  price:
+    base: 750
+    unit: gp
   sources:
     - id: PZO9272
       pages: '46'
@@ -101,6 +103,9 @@ system:
   technology: true
   unidentified:
     name: Cylindrical device
+    price:
+      base: 0
+      unit: gp
   uses:
     per: single
   weight:

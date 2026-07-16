@@ -1,7 +1,7 @@
 _id: qg7Wzv5L8Xq5KIOZ
 _key: '!items!qg7Wzv5L8Xq5KIOZ'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: XzcgfkYgrzGgkdab
 img: icons/commodities/tech/metal-panel.webp
 name: Memory Facet (Entropy)
@@ -42,6 +42,9 @@ system:
   equipmentSubtype: lightArmor
   hp:
     base: 10
+  price:
+    base: 0
+    unit: gp
   slot: slotless
   sources:
     - id: PZO9089

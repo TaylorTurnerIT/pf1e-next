@@ -1,7 +1,7 @@
 _id: qC4xLfQQUk6LmBfJ
 _key: '!items!qC4xLfQQUk6LmBfJ'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: gLSEwZjw2Ye98Q9f
 img: systems/pf1/icons/skills/green_19.jpg
 name: Cureall
@@ -43,7 +43,9 @@ system:
       equal drain or damage).</p>
   hp:
     base: 10
-  price: 1400
+  price:
+    base: 1400
+    unit: gp
   sources:
     - id: PZO9272
       pages: '33'

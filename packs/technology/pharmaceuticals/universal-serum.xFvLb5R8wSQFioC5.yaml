@@ -1,7 +1,7 @@
 _id: xFvLb5R8wSQFioC5
 _key: '!items!xFvLb5R8wSQFioC5'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: gLSEwZjw2Ye98Q9f
 img: systems/pf1/icons/skills/water_10.jpg
 name: Universal Serum
@@ -54,7 +54,9 @@ system:
       immediately becomes fatigued for 1 hour.</p>
   hp:
     base: 10
-  price: 400
+  price:
+    base: 400
+    unit: gp
   sources:
     - id: PZO9085
       pages: '61'

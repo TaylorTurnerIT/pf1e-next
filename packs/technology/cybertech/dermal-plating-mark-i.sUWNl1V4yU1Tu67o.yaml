@@ -1,7 +1,7 @@
 _id: sUWNl1V4yU1Tu67o
 _key: '!items!sUWNl1V4yU1Tu67o'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: F4gjjlRdF1zLmV9R
 img: icons/commodities/tech/frame-copper.webp
 name: Dermal Plating (Mark I)
@@ -41,7 +41,9 @@ system:
     base: 10
   implant: 2
   install: 24
-  price: 4000
+  price:
+    base: 4000
+    unit: gp
   slot: body
   sources:
     - id: PZO9272

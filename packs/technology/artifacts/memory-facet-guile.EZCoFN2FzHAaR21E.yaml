@@ -1,7 +1,7 @@
 _id: EZCoFN2FzHAaR21E
 _key: '!items!EZCoFN2FzHAaR21E'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: XzcgfkYgrzGgkdab
 img: icons/commodities/tech/metal-panel.webp
 name: Memory Facet (Guile)
@@ -46,6 +46,9 @@ system:
     supplements:
       - uuid: Compendium.pf1.feats.Item.0VM8AdwP25nHWnV8
       - uuid: Compendium.pf1.feats.Item.tocde3sKG1O3GKgd
+  price:
+    base: 0
+    unit: gp
   slot: slotless
   sources:
     - id: PZO9089

@@ -1,7 +1,7 @@
 _id: zXL8qYmKPOd1lSNF
 _key: '!items!zXL8qYmKPOd1lSNF'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: InUvu8pSIVYU8kHo
 img: systems/pf1/icons/skills/blue_35.jpg
 name: Hologram generator (green)
@@ -109,7 +109,9 @@ system:
       ft.</p></td><td><p>DC 23</p></td></tr></tbody></table>
   hp:
     base: 10
-  price: 30000
+  price:
+    base: 30000
+    unit: gp
   sources:
     - id: PZO9272
       pages: '47'

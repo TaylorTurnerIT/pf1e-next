@@ -1,7 +1,7 @@
 _id: 0lCUUuRDBXCA5Lsi
 _key: '!items!0lCUUuRDBXCA5Lsi'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: XzcgfkYgrzGgkdab
 img: icons/commodities/tech/metal-panel.webp
 name: Memory Facet (Ingenuity)
@@ -62,6 +62,9 @@ system:
     supplements:
       - uuid: Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk
       - uuid: Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf
+  price:
+    base: 0
+    unit: gp
   slot: slotless
   sources:
     - id: PZO9088

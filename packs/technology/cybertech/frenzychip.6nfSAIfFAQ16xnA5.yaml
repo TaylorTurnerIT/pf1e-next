@@ -1,7 +1,7 @@
 _id: 6nfSAIfFAQ16xnA5
 _key: '!items!6nfSAIfFAQ16xnA5'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: F4gjjlRdF1zLmV9R
 img: icons/commodities/tech/metal-panel.webp
 name: Frenzychip
@@ -42,7 +42,9 @@ system:
     base: 10
   implant: 1
   install: 32
-  price: 36400
+  price:
+    base: 36400
+    unit: gp
   slot: brain
   sources:
     - id: PZO9272

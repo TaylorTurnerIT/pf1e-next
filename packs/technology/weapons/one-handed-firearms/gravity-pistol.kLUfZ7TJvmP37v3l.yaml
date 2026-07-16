@@ -1,7 +1,7 @@
 _id: kLUfZ7TJvmP37v3l
 _key: '!items!kLUfZ7TJvmP37v3l'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: MJuhgQnGZJMPbWN6
 img: icons/weapons/guns/gun-purple.webp
 name: Gravity pistol
@@ -74,9 +74,11 @@ system:
   hardness: 10
   hp:
     base: 10
-  price: 95000
+  price:
+    base: 95000
+    unit: gp
   properties:
-    sma: true
+    - sma
   sources:
     - id: PZO9272
       pages: '21'

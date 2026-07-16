@@ -1,7 +1,7 @@
 _id: eCM9W1r1yfrcjvRo
 _key: '!items!eCM9W1r1yfrcjvRo'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: HFLxp79AxYLcggU0
 img: icons/equipment/chest/breastplate-gorget-steel-white.webp
 name: Spacesuit
@@ -49,7 +49,9 @@ system:
   equipmentSubtype: heavyArmor
   hp:
     base: 10
-  price: 90000
+  price:
+    base: 90000
+    unit: gp
   slot: armor
   sources:
     - id: PZO9272

@@ -1,7 +1,7 @@
 _id: LXOFqbMVnFYAImbB
 _key: '!items!LXOFqbMVnFYAImbB'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: qNFK7JR5XyV7kUIw
 img: icons/weapons/thrown/bomb-fuse-black-pink.webp
 name: Grenade (EMP grenade)
@@ -102,7 +102,9 @@ system:
       damage to cyborgs and androids, and no damage to other creatures.</p>
   hp:
     base: 10
-  price: 750
+  price:
+    base: 750
+    unit: gp
   sources:
     - id: PZO9272
       pages: '46'
@@ -110,6 +112,9 @@ system:
   technology: true
   unidentified:
     name: Cylindrical device
+    price:
+      base: 0
+      unit: gp
   uses:
     per: single
   weight:

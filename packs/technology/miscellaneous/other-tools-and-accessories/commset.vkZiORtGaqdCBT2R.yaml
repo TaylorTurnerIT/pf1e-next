@@ -1,7 +1,7 @@
 _id: vkZiORtGaqdCBT2R
 _key: '!items!vkZiORtGaqdCBT2R'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: InUvu8pSIVYU8kHo
 img: icons/commodities/tech/antenna-powered-purple.webp
 name: Commset
@@ -44,7 +44,9 @@ system:
       price and cost listed for this item are for a single commset.</p>
   hp:
     base: 10
-  price: 6000
+  price:
+    base: 6000
+    unit: gp
   sources:
     - id: PZO9272
       pages: '42'

@@ -1,7 +1,7 @@
 _id: sws12JpV7VXhhTI8
 _key: '!items!sws12JpV7VXhhTI8'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: gLSEwZjw2Ye98Q9f
 img: systems/pf1/icons/skills/blood_04.jpg
 name: Hemochem (Grade III)
@@ -40,7 +40,9 @@ system:
       V</td><td>5</td></tr></tbody></table>
   hp:
     base: 10
-  price: 750
+  price:
+    base: 750
+    unit: gp
   sources:
     - id: PZO9272
       pages: '34'

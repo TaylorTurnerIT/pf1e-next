@@ -1,7 +1,7 @@
 _id: IXwQAiQjxrCgYnRv
 _key: '!items!IXwQAiQjxrCgYnRv'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: gLSEwZjw2Ye98Q9f
 img: systems/pf1/icons/skills/violet_20.jpg
 name: Zortaphen
@@ -44,7 +44,9 @@ system:
       at a DC 15 Fortitude save or take 1d6 points of Constitution damage.</p>
   hp:
     base: 10
-  price: 2250
+  price:
+    base: 2250
+    unit: gp
   sources:
     - id: PZO9272
       pages: '34'

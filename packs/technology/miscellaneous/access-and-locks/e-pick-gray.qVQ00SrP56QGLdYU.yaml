@@ -1,7 +1,7 @@
 _id: qVQ00SrP56QGLdYU
 _key: '!items!qVQ00SrP56QGLdYU'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: J04fmdLYZ0rufV2c
 img: icons/skills/trades/security-locksmith-key-gray.webp
 name: E-pick (gray)
@@ -42,7 +42,9 @@ system:
       <tr><td>Orange</td><td>+7</td></tr><tr><td>Prismatic</td><td>+10</td></tr></tbody></table>
   hp:
     base: 10
-  price: 900
+  price:
+    base: 900
+    unit: gp
   sources:
     - id: PZO9272
       pages: '43'

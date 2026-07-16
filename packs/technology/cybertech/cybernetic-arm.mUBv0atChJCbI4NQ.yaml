@@ -1,7 +1,7 @@
 _id: mUBv0atChJCbI4NQ
 _key: '!items!mUBv0atChJCbI4NQ'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: F4gjjlRdF1zLmV9R
 img: icons/equipment/hand/gauntelet-tooled-blue.webp
 name: Cybernetic Arm
@@ -49,7 +49,9 @@ system:
     base: 10
   implant: 2
   install: 28
-  price: 4750
+  price:
+    base: 4750
+    unit: gp
   quantity: 2
   slot: arm
   sources:

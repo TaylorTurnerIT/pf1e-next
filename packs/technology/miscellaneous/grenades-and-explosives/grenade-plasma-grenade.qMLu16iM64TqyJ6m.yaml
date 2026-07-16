@@ -1,7 +1,7 @@
 _id: qMLu16iM64TqyJ6m
 _key: '!items!qMLu16iM64TqyJ6m'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: qNFK7JR5XyV7kUIw
 img: icons/weapons/thrown/bomb-fuse-black-pink.webp
 name: Grenade (plasma grenade)
@@ -97,7 +97,9 @@ system:
       4d6 points of fire damage and 4d6 points of electricity damage.</p>
   hp:
     base: 10
-  price: 1600
+  price:
+    base: 1600
+    unit: gp
   sources:
     - id: PZO9272
       pages: '46'
@@ -105,6 +107,9 @@ system:
   technology: true
   unidentified:
     name: Cylindrical device
+    price:
+      base: 0
+      unit: gp
   uses:
     per: single
   weight:

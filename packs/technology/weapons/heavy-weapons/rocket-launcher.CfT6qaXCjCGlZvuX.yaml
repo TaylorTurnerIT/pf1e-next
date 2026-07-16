@@ -1,7 +1,7 @@
 _id: CfT6qaXCjCGlZvuX
 _key: '!items!CfT6qaXCjCGlZvuX'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: qf1RdjYT0eba3ceg
 img: icons/skills/ranged/cannon-barrel-firing-orange.webp
 name: Rocket launcher
@@ -79,9 +79,11 @@ system:
   hardness: 10
   hp:
     base: 10
-  price: 10800
+  price:
+    base: 10800
+    unit: gp
   properties:
-    slf: true
+    - slf
   sources:
     - id: PZO9272
       pages: '21'

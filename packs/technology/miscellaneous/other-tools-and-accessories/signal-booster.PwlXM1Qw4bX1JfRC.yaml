@@ -1,7 +1,7 @@
 _id: PwlXM1Qw4bX1JfRC
 _key: '!items!PwlXM1Qw4bX1JfRC'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: InUvu8pSIVYU8kHo
 img: icons/skills/ranged/projectile-spiral-gray.webp
 name: Signal booster
@@ -42,7 +42,9 @@ system:
       Signals sidebar on page 43.</p>
   hp:
     base: 10
-  price: 9000
+  price:
+    base: 9000
+    unit: gp
   sources:
     - id: PZO9272
       pages: '51'

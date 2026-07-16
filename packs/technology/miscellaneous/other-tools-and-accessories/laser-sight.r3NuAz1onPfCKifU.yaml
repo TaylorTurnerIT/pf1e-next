@@ -1,7 +1,7 @@
 _id: r3NuAz1onPfCKifU
 _key: '!items!r3NuAz1onPfCKifU'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: InUvu8pSIVYU8kHo
 img: icons/skills/targeting/crosshair-triple-strike-orange.webp
 name: Laser sight
@@ -38,7 +38,9 @@ system:
       into melee by 2.</p>
   hp:
     base: 10
-  price: 8000
+  price:
+    base: 8000
+    unit: gp
   sources:
     - id: PZO9272
       pages: '48'

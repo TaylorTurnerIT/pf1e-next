@@ -1,7 +1,7 @@
 _id: LHf8L2FLFkiqYmSB
 _key: '!items!LHf8L2FLFkiqYmSB'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: qNFK7JR5XyV7kUIw
 img: icons/commodities/tech/detonator-radio.webp
 name: Detonator
@@ -37,7 +37,9 @@ system:
       others might be enhanced by a signal booster (see page 51).</p>
   hp:
     base: 10
-  price: 500
+  price:
+    base: 500
+    unit: gp
   sources:
     - id: PZO9272
       pages: '43'

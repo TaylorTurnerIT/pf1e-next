@@ -1,7 +1,7 @@
 _id: 4FRBfHoD1W9SsrDr
 _key: '!items!4FRBfHoD1W9SsrDr'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: InUvu8pSIVYU8kHo
 img: icons/skills/ranged/cannon-barrel-firing-orange.webp
 name: Jetpack
@@ -52,7 +52,9 @@ system:
   links:
     supplements:
       - uuid: Compendium.pf1.buffs.Item.aRpdBq0hSvter9wi
-  price: 18000
+  price:
+    base: 18000
+    unit: gp
   slot: shoulders
   sources:
     - id: PZO9272

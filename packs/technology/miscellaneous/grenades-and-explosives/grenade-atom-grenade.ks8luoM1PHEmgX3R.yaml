@@ -1,7 +1,7 @@
 _id: ks8luoM1PHEmgX3R
 _key: '!items!ks8luoM1PHEmgX3R'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: qNFK7JR5XyV7kUIw
 img: icons/weapons/thrown/bomb-fuse-black-pink.webp
 name: Grenade (atom grenade)
@@ -94,7 +94,9 @@ system:
       20-foot-radius area of medium radiation that persists for 24 hours.</p>
   hp:
     base: 10
-  price: 6000
+  price:
+    base: 6000
+    unit: gp
   sources:
     - id: PZO9272
       pages: '46'
@@ -102,6 +104,9 @@ system:
   technology: true
   unidentified:
     name: Cylindrical device
+    price:
+      base: 0
+      unit: gp
   uses:
     per: single
   weight:

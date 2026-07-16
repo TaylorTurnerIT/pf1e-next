@@ -1,7 +1,7 @@
 _id: aWVNiTcXy9YcRXD3
 _key: '!items!aWVNiTcXy9YcRXD3'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: F4gjjlRdF1zLmV9R
 img: icons/commodities/tech/tube-chamber-lightning.webp
 name: Thoracic Nanite Chamber (Mark II)
@@ -35,7 +35,9 @@ system:
     base: 10
   implant: 4
   install: 28
-  price: 32000
+  price:
+    base: 32000
+    unit: gp
   slot: body
   sources:
     - id: PZO9272

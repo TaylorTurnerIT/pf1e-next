@@ -1,7 +1,7 @@
 _id: 9CIYGYQjV8zcXqKo
 _key: '!items!9CIYGYQjV8zcXqKo'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: InUvu8pSIVYU8kHo
 img: icons/weapons/wands/wand-carved-stone-shard.webp
 name: Grip of death
@@ -17,7 +17,7 @@ system:
         type: standard
         unchained:
           type: action
-      attackBonus: '-@attributes.bab.total[Neutralize BAB] + 15'
+      attackBonus: -@attributes.bab.total[Neutralize BAB] + 15
       attackName: Combat Maneuver
       damage:
         parts:
@@ -63,7 +63,9 @@ system:
       negative levels fade after 10 hours.</p>
   hp:
     base: 10
-  price: 90000
+  price:
+    base: 90000
+    unit: gp
   sources:
     - id: PZO9088
       pages: '72'

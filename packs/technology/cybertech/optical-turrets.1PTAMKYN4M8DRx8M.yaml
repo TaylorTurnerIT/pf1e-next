@@ -1,7 +1,7 @@
 _id: 1PTAMKYN4M8DRx8M
 _key: '!items!1PTAMKYN4M8DRx8M'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: F4gjjlRdF1zLmV9R
 img: icons/commodities/tech/metal-insert.webp
 name: Optical Turrets
@@ -40,7 +40,9 @@ system:
     base: 10
   implant: 2
   install: 30
-  price: 6000
+  price:
+    base: 6000
+    unit: gp
   slot: eyes
   sources:
     - id: PZO9088

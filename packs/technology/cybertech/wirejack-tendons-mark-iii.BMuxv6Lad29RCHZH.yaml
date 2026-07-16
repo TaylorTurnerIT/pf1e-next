@@ -1,7 +1,7 @@
 _id: BMuxv6Lad29RCHZH
 _key: '!items!BMuxv6Lad29RCHZH'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: F4gjjlRdF1zLmV9R
 img: icons/commodities/tech/smoke-bomb-yellow.webp
 name: Wirejack Tendons (Mark III)
@@ -35,7 +35,9 @@ system:
     base: 10
   implant: 36
   install: 8
-  price: 72000
+  price:
+    base: 72000
+    unit: gp
   slot: body
   sources:
     - id: PZO9272

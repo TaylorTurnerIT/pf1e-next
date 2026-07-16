@@ -1,7 +1,7 @@
 _id: qs17OvjBN0iOKRWI
 _key: '!items!qs17OvjBN0iOKRWI'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: tfzw8qvCDCdcwsgT
 img: icons/equipment/neck/necklace-carved-stone-wood.webp
 name: Envoy's mouthpiece
@@ -53,7 +53,9 @@ system:
   equipmentSubtype: lightArmor
   hp:
     base: 10
-  price: 2000
+  price:
+    base: 2000
+    unit: gp
   slot: headband
   sources:
     - id: PZO9086

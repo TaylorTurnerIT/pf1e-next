@@ -1,7 +1,7 @@
 _id: 7HS9LZm3xFD3ad2p
 _key: '!items!7HS9LZm3xFD3ad2p'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: XzcgfkYgrzGgkdab
 img: icons/commodities/tech/metal-panel.webp
 name: Memory Facet (Intuition)
@@ -43,6 +43,9 @@ system:
     supplements:
       - uuid: Compendium.pf1.feats.Item.JreaiTHdyWFNj3Tb
       - uuid: Compendium.pf1.feats.Item.R7L4SlGRlnThqFrP
+  price:
+    base: 0
+    unit: gp
   slot: slotless
   sources:
     - id: PZO9090

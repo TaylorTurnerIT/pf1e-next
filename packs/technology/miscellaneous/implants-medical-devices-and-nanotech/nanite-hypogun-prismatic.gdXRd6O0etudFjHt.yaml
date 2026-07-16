@@ -1,7 +1,7 @@
 _id: gdXRd6O0etudFjHt
 _key: '!items!gdXRd6O0etudFjHt'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: tfzw8qvCDCdcwsgT
 img: icons/magic/life/cross-explosion-burst-green.webp
 name: Nanite hypogun (prismatic)
@@ -107,7 +107,9 @@ system:
       resurrection</em></td><td>16th</td></tr></tbody></table>
   hp:
     base: 10
-  price: 178000
+  price:
+    base: 178000
+    unit: gp
   sources:
     - id: PZO9272
       pages: '50'

@@ -1,7 +1,7 @@
 _id: ZNdHCQMCZRrEbfgc
 _key: '!items!ZNdHCQMCZRrEbfgc'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: qNFK7JR5XyV7kUIw
 img: icons/weapons/thrown/bomb-fuse-black-pink.webp
 name: Grenade (sonic grenade)
@@ -99,7 +99,9 @@ system:
       deafened for 1d4 rounds.</p>
   hp:
     base: 10
-  price: 1000
+  price:
+    base: 1000
+    unit: gp
   sources:
     - id: PZO9272
       pages: '46'
@@ -107,6 +109,9 @@ system:
   technology: true
   unidentified:
     name: Cylindrical device
+    price:
+      base: 0
+      unit: gp
   uses:
     per: single
   weight:
