@@ -26,8 +26,9 @@ import * as systemConfig from "../module/config.mjs";
 const logger = new ViteLoggerPF(console);
 const __filename = url.fileURLToPath(import.meta.url);
 const PACK_SRC = "packs";
-const PACK_CACHE = "public/packs";
-const PACK_DIST = "dist/packs";
+const PACK_DEST = "packs";
+const PACK_LIVE = `dist/${PACK_DEST}`;
+const PACK_PUBLIC = `public/${PACK_DEST}`;
 
 import manifest from "../public/system.json" with { type: "json" };
 
@@ -44,24 +45,30 @@ const normalizePath = (fpath) => fpath.replaceAll("\\", "/");
 /**
  * Helper function that resolves a path from the pack source directory
  *
+ * Where git backed YAML files are stored.
+ *
  * @param {...string} file - String path segments
  * @returns {string} The resolved path
  */
 const resolveSource = (...file) => path.join(PACK_SRC, ...file);
 /**
- * Helper function that resolves a path from the pack cache directory
+ * Helper function that resolves a path from the pack vite public directory
+ *
+ * Cached version of the packs exist here so they can be copied over on vite build without rebuilding the packs themselves.
  *
  * @param {...string} file - String path segments
  * @returns {string} The resolved path
  */
-const resolveCache = (...file) => path.join(PACK_CACHE, ...file);
+const resolvePublic = (...file) => path.join(PACK_PUBLIC, ...file);
 /**
- * Helper function that resolves a path from the pack dist directory
+ * Helper function that resolves a path from the live pack dist directory.
+ *
+ * This is where modifications happen.
  *
  * @param {...string} file - String path segments
  * @returns {string} The resolved path
  */
-const resolveDist = (...file) => path.join(PACK_DIST, ...file);
+const resolveDist = (...file) => path.join(PACK_LIVE, ...file);
 
 const createFilter = (f) => {
   if (f.startsWith("/")) {
@@ -158,7 +165,7 @@ async function formatPack(pack) {
 }
 
 /**
- * Extracts dbs from {@link PACK_CACHE} into {@link PACK_SRC}
+ * Extracts dbs from {@link PACK_DEST} into {@link PACK_SRC}
  * If no packs are specified, all packs are extracted.
  *
  * @param {string[]} packNames - The names of the packs to extract
@@ -272,7 +279,7 @@ async function extractPacks(packNames = [], options = {}) {
  * Extracts a single LevelDB, creating a directory with the db's name in {@link PACK_SRC},
  * and storing each entry in its own file.
  *
- * @param {string} packName - The directory name from {@link PACK_CACHE}
+ * @param {string} packName - The directory name from {@link PACK_DEST}
  * @param {object} [options={}] - Additional options to augment the behavior.
  * @param {boolean} [options.reset] - Whether to remove files not present in the db
  * @returns {Promise<PackResult>} The result of the extraction
@@ -809,23 +816,26 @@ function enforceTemplate(object, template, options = {}) {
 }
 
 /**
- * Compiles all directories in {@link PACK_SRC} into dbs in {@link PACK_CACHE}
+ * Compiles all directories in {@link PACK_SRC} into dbs in {@link PACK_PUBLIC}
  *
  * @param {string[]} packs
  * @returns {Promise<void>}
  */
 async function compilePacks(packs = null) {
-  await mkdir(resolveCache());
+  logger.info("Compiling packs...");
+  const t0 = performance.now();
+  const DEST = resolvePublic();
+  await mkdir(DEST);
 
-  const cacheDirEntries = await fsp.readdir(resolveCache());
+  const dirEntries = await fsp.readdir(DEST);
 
   // Test for running foundry if already built before
-  if (cacheDirEntries.length) {
-    const testPath = path.join("dist", "packs", cacheDirEntries[0]);
+  if (dirEntries.length) {
+    const testPath = path.join("dist", "packs", dirEntries[0]);
     if (isWriteLocked(testPath)) return;
   }
 
-  await Promise.all(cacheDirEntries.map(async (f) => fsp.rm(resolveCache(f), { recursive: true })));
+  await Promise.all(dirEntries.map(async (f) => fsp.rm(resolvePublic(f), { recursive: true })));
 
   const sourceDirEntries = await fsp.readdir(resolveSource(), { withFileTypes: true });
   const dirs = sourceDirEntries.filter((f) => f.isDirectory());
@@ -838,19 +848,24 @@ async function compilePacks(packs = null) {
     packs = knownPacks;
   }
 
-  return Promise.all(packs.map((d) => compilePack(d)));
+  await Promise.all(packs.map((d) => compilePack(d)));
+  const t1 = performance.now();
+  const t = Math.floor((t1 - t0) * 10) / 10;
+  logger.info("Pack compilation complete" + pc.dim(` (${t} ms)`));
 }
 
 /**
  * Compiles a directory containing yaml files into a leveldb
- * with the directory's name in {@link PACK_CACHE}
+ * with the directory's name in {@link PACK_DEST}
  *
  * @param {string} name - Name of the db
  * @returns {Promise<void>}
  */
 async function compilePack(name) {
-  logger.info(`Creating pack: ${pc.bold(name)}`);
-  const cachePath = resolveCache(name);
-  if (fs.existsSync(cachePath)) await fsp.rm(cachePath, { recursive: true });
-  return fvtt.compilePack(resolveSource(name), cachePath, { recursive: true, yaml: true });
+  const dn = PACK_DEST.replace("dist/", "");
+  logger.info(`Compiling ${pc.dim(dn + "/")}${pc.bold(name)}`);
+
+  const target = resolvePublic(name);
+  if (fs.existsSync(target)) await fsp.rm(target, { recursive: true });
+  await fvtt.compilePack(resolveSource(name), target, { recursive: true, yaml: true });
 }

@@ -1,4 +1,6 @@
 import fsp from "node:fs/promises";
+import path from "node:path";
+import pc from "picocolors";
 import { ViteLoggerPF } from "../vite-logger.mjs";
 import { debounceAsync, makeRetryFsFn } from "../lib.mjs";
 import { bundleCSS } from "../build-css.mjs";
@@ -6,8 +8,8 @@ import { bundleCSS } from "../build-css.mjs";
 const FILE = "pf1.css";
 
 const IN_FILE = `css/${FILE}`;
-const DEV_OUT = `public/${FILE}`;
-const BUILD_OUT = `dist/${FILE}`;
+const PUBLIC_OUT = `public/${FILE}`;
+const DIST_OUT = `dist/${FILE}`;
 
 // Data needed to link the CSS
 const LINK_CSS = `\n/*# sourceMappingURL=${FILE}.map */`;
@@ -53,14 +55,31 @@ async function rebuildCSS(devMode = true) {
   const writeFile = makeRetryFsFn(fsp.writeFile, logger);
 
   try {
+    const t0 = performance.now();
+
     const { css, map } = bundleCSS();
 
-    const OUT_FILE = DEV_MODE ? DEV_OUT : BUILD_OUT;
-    if (!devMode) logger.info(`Writing /${OUT_FILE}`);
+    // Write to dist
+    await Promise.all([
+      writeFile(DIST_OUT, css),
+      writeFile(`${DIST_OUT}.map`, map),
+    ]);
+    // Write also to public
+    if (!devMode) {
+      await Promise.all([
+        writeFile(PUBLIC_OUT, css),
+        writeFile(`${PUBLIC_OUT}.map`, map),
+      ]);
+    }
 
-    await Promise.all([writeFile(OUT_FILE, css), writeFile(`${OUT_FILE}.map`, map)]);
+    const t1 = performance.now();
 
     if (devMode) hotReload(css);
+    else {
+      const fn = path.basename(DIST_OUT);
+      const t = Math.floor((t1 - t0) * 10) / 10;
+      logger.info(`Bundled ${pc.bold(fn)}` + pc.dim(` (${t} ms)`));
+    }
   }
   catch (err) {
     logger.error(err.message);

@@ -61,6 +61,7 @@
     "packs:compile": "node ./tools/packs.mjs compile",
     "build:font": "node ./tools/font.mjs",
     "build:help": "node ./tools/help.mjs",
+    "build:packs": "npm run packs:compile",
     "build:docs": "typedoc",
     "lint": "eslint --quiet",
     "lint:fix": "eslint --quiet --fix",

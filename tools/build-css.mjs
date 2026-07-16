@@ -33,8 +33,8 @@ export function bundleCSS() {
 }
 
 if (import.meta.main) {
+  const t0 = performance.now();
   const log = new ViteLoggerPF(console);
-  log.info(`Writing ${pc.bold(FILE)} in dist/ & public/`);
 
   const { css, map } = bundleCSS();
 
@@ -46,4 +46,8 @@ if (import.meta.main) {
     writeFile(OUTPUT_DEV, css),
     writeFile(`${OUTPUT_DEV}.map`, map),
   ]);
+
+  const t1 = performance.now();
+  const t = Math.floor((t1 - t0) * 10) / 10;
+  log.info(`Bundled ${pc.bold(FILE)}` + pc.dim(` (${t} ms)`));
 }

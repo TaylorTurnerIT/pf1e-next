@@ -19,6 +19,8 @@ const logger = new ViteLoggerPF(console);
 const writeFile = makeRetryFsFn(fsp.writeFile);
 
 async function buildHelp() {
+  const t0 = performance.now();
+
   readdir(BASE_PATH, { recursive: true });
   const files = await readdir(BASE_PATH, { recursive: true });
 
@@ -39,8 +41,12 @@ async function buildHelp() {
 
   const result = Object.fromEntries(helpStrings);
 
-  logger.info(`Writing ${pc.bold(OUT_PATH)}`);
   await writeFile(OUT_PATH, JSON.stringify(result, undefined, 2));
+
+  const t1 = performance.now();
+  const t = Math.floor((t1 - t0) * 10) / 10;
+  const fn = path.basename(OUT_PATH);
+  logger.info(`Bundled ${pc.bold(fn)}` + pc.dim(` (${t} ms)`));
 }
 
 await buildHelp();

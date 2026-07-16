@@ -7,6 +7,7 @@
  * - ctrl-c to abort
  */
 
+import pc from "picocolors";
 import fs from "node:fs";
 import path from "node:path/posix";
 import process from "node:process";

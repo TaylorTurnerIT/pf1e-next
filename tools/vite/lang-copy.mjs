@@ -2,6 +2,7 @@
  * Placeholder until transition to Foundry's hot reload is done.
  */
 
+import pc from "picocolors";
 import path from "node:path/posix";
 import fsp from "node:fs/promises";
 import { ViteLoggerPF } from "../vite-logger.mjs";
@@ -66,7 +67,7 @@ export default function langCopy() {
     },
 
     async buildStart() {
-      logger.info(`Syncing languages to /${OUT_DIR} & /${PUBLIC_DIR}`);
+      const t0 = performance.now();
       const files = await readdir("lang/");
 
       // CC to public dir since Vite serves it from there
@@ -75,6 +76,10 @@ export default function langCopy() {
           copyFile(path.join("lang", file), file, { logger, outDir: OUT_DIR, cc: PUBLIC_DIR, verbose: false }),
         ),
       );
+
+      const t1 = performance.now();
+      const t = Math.floor((t1 - t0) * 10) / 10;
+      logger.info(`Synced ${pc.bold("lang")}${pc.dim("/**")}` + pc.dim(` (${t} ms)`));
     },
 
     buildEnd() {
