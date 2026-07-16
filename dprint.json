@@ -25,6 +25,7 @@
     "**/.gitlab-ci.yml",
     "/docs/api",
     "/assets",
+    "**/*.yaml",
     "**/*.json",
     "**/*.html",
     "**/*.hbs",

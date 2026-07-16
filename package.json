@@ -41,7 +41,6 @@
     "*.{mjs,js}": "eslint --quiet --fix",
     "*.d.ts": "eslint --quiet --fix",
     "*.json": "dprint fmt --allow-no-files",
-    "*.yaml": "dprint fmt",
     "*.css": "dprint fmt",
     "*.md": "dprint fmt"
   },
