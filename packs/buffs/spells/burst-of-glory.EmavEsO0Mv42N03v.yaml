@@ -1,7 +1,7 @@
 _id: EmavEsO0Mv42N03v
 _key: '!items!EmavEsO0Mv42N03v'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: abSp08elNrsecBYc
 img: systems/pf1/icons/skills/light_03.jpg
 name: Burst of Glory
@@ -32,7 +32,6 @@ system:
       _id: B8k44E2t
       category: toggle
       hidden: false
-      img: null
       name: Add Temporary Hit Points
       value: |-
         if (state) {

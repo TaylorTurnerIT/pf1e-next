@@ -1,7 +1,7 @@
 _id: zbwheXCZgoOYOYNm
 _key: '!items!zbwheXCZgoOYOYNm'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: lacW0cStFUR5cp5M
 img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Danger Ward (Reflex)
@@ -34,7 +34,6 @@ system:
       _id: t8Dsuo66
       category: postUse
       hidden: false
-      img: null
       name: Reroll Reflex
       value: 'actor.rollSavingThrow("ref", { skipDialog: true, bonus: 4 });'
   sources:

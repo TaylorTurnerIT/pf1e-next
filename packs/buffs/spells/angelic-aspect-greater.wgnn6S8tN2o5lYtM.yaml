@@ -1,7 +1,7 @@
 _id: wgnn6S8tN2o5lYtM
 _key: '!items!wgnn6S8tN2o5lYtM'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: abSp08elNrsecBYc
 img: icons/magic/holy/angel-winged-humanoid-blue.webp
 name: Angelic Aspect, Greater
@@ -63,7 +63,7 @@ system:
       invulnerability}, both with a radius of 20 feet.</p><p>Truespeech allows
       you to speak with any creature that has a language, as though using the
       @UUID[Compendium.pf1.spells.Item.m1rmcpcaixcpz9ib]{tongues} spell as per
-      @UUID[Compendium.pf1.spells.Item.ujykn701inq3hm2n].</p><hr />
+      @UUID[Compendium.pf1.spells.Item.ujykn701inq3hm2n].</p><hr>
   di:
     - acid
     - cold

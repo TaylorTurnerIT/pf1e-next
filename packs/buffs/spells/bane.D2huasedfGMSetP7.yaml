@@ -1,7 +1,7 @@
 _id: D2huasedfGMSetP7
 _key: '!items!D2huasedfGMSetP7'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: abSp08elNrsecBYc
 img: systems/pf1/icons/spells/evil-eye-eerie-1.jpg
 name: Bane
@@ -15,7 +15,7 @@ system:
   contextNotes:
     YkqlEVJPOI2ZUjkx:
       target: allSavingThrows
-      text: '-[[1]] vs Fear effects'
+      text: -[[1]] vs Fear effects
   description:
     instructions: <p>Set item level to caster level.</p>
     value: >-
