@@ -1,7 +1,7 @@
 _id: lcsiFYTpkBpIGeeF
 _key: '!items!lcsiFYTpkBpIGeeF'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/feats/combat-expertise.jpg
 name: Misdirection Tactics
 system:
@@ -33,7 +33,6 @@ system:
       _id: UkCBJ3Qe
       category: postUse
       hidden: false
-      img: null
       name: Use
       value: actor.rollSkill("blf", { skipDialog:true });
   sources:

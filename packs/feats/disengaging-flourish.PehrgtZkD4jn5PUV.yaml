@@ -1,7 +1,7 @@
 _id: PehrgtZkD4jn5PUV
 _key: '!items!PehrgtZkD4jn5PUV'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/armor_01.jpg
 name: Disengaging Flourish
 system:
@@ -38,7 +38,6 @@ system:
       _id: 58fu8D8E
       category: postUse
       hidden: false
-      img: null
       name: Bluff
       value: 'await actor.rollSkill("blf", { skipDialog: true });'
   sources:

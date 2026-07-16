@@ -1,7 +1,7 @@
 _id: mKrQhQAd4Xr3tB8Q
 _key: '!items!mKrQhQAd4Xr3tB8Q'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/mech_8.jpg
 name: Robot's Bane
 system:
@@ -10,7 +10,7 @@ system:
     value: >-
       <p><em>You have trained to avoid the attacks and effects employed by
       robots and technology and to combat them
-      effectively.</em></p><p><strong>Prerequisites</strong><br />Knowledge
+      effectively.</em></p><p><strong>Prerequisites</strong><br>Knowledge
       (engineering) 5 ranks</p><p><strong>Benefits</strong>: You gain a +1 bonus
       on attack and damage rolls against creatures with the robot subtype.
       Additionally, you gain a +1 dodge bonus to your AC and a +1 bonus on

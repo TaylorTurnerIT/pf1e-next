@@ -1,7 +1,7 @@
 _id: NJoSHKbpJj9aD84E
 _key: '!items!NJoSHKbpJj9aD84E'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/feats/empower-spell.jpg
 name: Empower Spell-Like Ability
 system:
@@ -24,8 +24,8 @@ system:
       not affected.</p><p>The creature can only select a spell-like ability
       duplicating a spell with a level less than or equal to 1/2 its caster
       level (round down) - 2. For a summary, see the table in the description of
-      the Quicken Spell-Like Ability.<br
-      /></p><table><tbody><tr><td><p><strong>Spell
+      the Quicken Spell-Like
+      Ability.<br></p><table><tbody><tr><td><p><strong>Spell
       Level</strong></p></td><td><p><strong>Caster Level to
       Empower</strong></p></td></tr><tr><td><p>0</p></td><td><p>4th</p></td></tr><tr><td><p>1st</p></td><td><p>6th</p></td></tr><tr><td><p>2nd</p></td><td><p>8th</p></td></tr><tr><td><p>3rd</p></td><td><p>10th</p></td></tr><tr><td><p>4th</p></td><td><p>12th</p></td></tr><tr><td><p>5th</p></td><td><p>14th</p></td></tr><tr><td><p>6th</p></td><td><p>16th</p></td></tr><tr><td><p>7th</p></td><td><p>18th</p></td></tr><tr><td><p>8th</p></td><td><p>20th</p></td></tr><tr><td><p>9th</p></td><td><p>-</p></td></tr></tbody></table><p><strong>Special</strong>:
       This feat can be taken multiple times. Each time it is taken, the creature

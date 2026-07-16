@@ -1,7 +1,7 @@
 _id: P4tmHYQVGowcstjO
 _key: '!items!P4tmHYQVGowcstjO'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/feats/quicken-spell.jpg
 name: Quicken Spell-Like Ability
 system:
@@ -35,8 +35,8 @@ system:
       only select a spell-like ability duplicating a spell with a level less
       than or equal to 1/2 its caster level (round down) - 4. For a summary, see
       the table below.</p><p>A spell-like ability that duplicates a spell with a
-      casting time greater than 1 full round cannot be quickened.<br
-      /></p><table><tbody><tr><td><p><strong>Spell
+      casting time greater than 1 full round cannot be
+      quickened.<br></p><table><tbody><tr><td><p><strong>Spell
       Level</strong></p></td><td><p><strong>Caster Level to
       Quicken</strong></p></td></tr><tr><td><p>0</p></td><td><p>8th</p></td></tr><tr><td><p>1st</p></td><td><p>10th</p></td></tr><tr><td><p>2nd</p></td><td><p>12th</p></td></tr><tr><td><p>3rd</p></td><td><p>14th</p></td></tr><tr><td><p>4th</p></td><td><p>16th</p></td></tr><tr><td><p>5th</p></td><td><p>18th</p></td></tr><tr><td><p>6th</p></td><td><p>20th</p></td></tr><tr><td><p>7th</p></td><td><p>--</p></td></tr><tr><td><p>8th</p></td><td><p>--</p></td></tr><tr><td><p>9th</p></td><td><p>--</p></td></tr></tbody></table><p><strong>Normal</strong>:
       The use of a spell-like ability normally requires a standard action (at

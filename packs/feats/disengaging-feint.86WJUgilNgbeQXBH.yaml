@@ -1,7 +1,7 @@
 _id: 86WJUgilNgbeQXBH
 _key: '!items!86WJUgilNgbeQXBH'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/feats/improved-feint.jpg
 name: Disengaging Feint
 system:
@@ -37,7 +37,6 @@ system:
       _id: HE9fckug
       category: postUse
       hidden: false
-      img: null
       name: Feint
       value: 'await actor.rollSkill("blf", { skipDialog: true, action: "feint" });'
   sources:

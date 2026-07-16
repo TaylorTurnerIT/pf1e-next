@@ -1,7 +1,7 @@
 _id: TEK26tHXdje9NV4Y
 _key: '!items!TEK26tHXdje9NV4Y'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/spells/wind-grasp-eerie-3.jpg
 name: Wave Strike
 system:
@@ -32,7 +32,6 @@ system:
       _id: GXhEslJC
       category: postUse
       hidden: false
-      img: null
       name: Feint
       value: 'await actor.rollSkill("blf", { skipDialog: true, action: "feint" });'
   sources:

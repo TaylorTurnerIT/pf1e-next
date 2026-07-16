@@ -1,7 +1,7 @@
 _id: 8rsFtye3PwM6CKli
 _key: '!items!8rsFtye3PwM6CKli'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/feats/point-blank-shot.jpg
 name: Point-Blank Shot
 system:
@@ -19,9 +19,8 @@ system:
       <p><em>You are especially accurate when making ranged attacks against
       close targets.</em></p><p><strong>Benefits</strong>: You get a +1 bonus on
       attack and damage rolls with ranged weapons at ranges of up to 30
-      feet.</p><p><b>Combat Trick</b><br />You can spend up to 6 stamina points
-      to increase this feat's range by 5 feet for each stamina point you
-      spent.</p>
+      feet.</p><p><b>Combat Trick</b><br>You can spend up to 6 stamina points to
+      increase this feat's range by 5 feet for each stamina point you spent.</p>
   sources:
     - id: PZO1110
       pages: 116, 131
