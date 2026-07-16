@@ -52,6 +52,7 @@ export class MigrationDialog extends HandlebarsApplicationMixin(ApplicationV2) {
     tag: "form",
     classes: ["pf1", "migration"],
     window: {
+      icon: "fa-solid fa-file-circle-check",
       resizable: true,
     },
     position: {
