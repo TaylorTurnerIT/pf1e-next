@@ -1,7 +1,7 @@
 _id: CbqPpYdIwqOOSTdR
 _key: '!items!CbqPpYdIwqOOSTdR'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/crossbow-crank.PNG
 name: Light Crank Crossbow
@@ -57,7 +57,9 @@ system:
   material:
     base:
       value: wood
-  price: 250
+  price:
+    base: 250
+    unit: gp
   sources:
     - id: PZO9452
       pages: '18'

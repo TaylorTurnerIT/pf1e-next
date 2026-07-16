@@ -1,7 +1,7 @@
 _id: V40BXJ7fUxfXI2H4
 _key: '!items!V40BXJ7fUxfXI2H4'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ojvASzhaCGmnx8xQ
 img: systems/pf1/icons/items/weapons/blowgun.PNG
 name: Sharpened Combat Scabbard
@@ -45,9 +45,11 @@ system:
   material:
     base:
       value: steel
-  price: 10
+  price:
+    base: 10
+    unit: gp
   properties:
-    spc: true
+    - spc
   sources:
     - id: PZO9410
       pages: '3'

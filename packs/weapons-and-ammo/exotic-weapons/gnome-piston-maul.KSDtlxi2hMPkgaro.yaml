@@ -1,7 +1,7 @@
 _id: KSDtlxi2hMPkgaro
 _key: '!items!KSDtlxi2hMPkgaro'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/piston-maul-gnome.png
 name: Gnome Piston Maul
@@ -52,9 +52,11 @@ system:
   material:
     base:
       value: steel
-  price: 70
+  price:
+    base: 70
+    unit: gp
   properties:
-    spc: true
+    - spc
   sources:
     - id: PZO9481
       pages: '9'

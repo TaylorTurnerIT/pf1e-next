@@ -1,7 +1,7 @@
 _id: abv8SSqPMJW1jrIM
 _key: '!items!abv8SSqPMJW1jrIM'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/axe-knuckle.PNG
 name: Knuckle Axe
@@ -47,11 +47,13 @@ system:
   material:
     base:
       value: steel
-  price: 9
+  price:
+    base: 9
+    unit: gp
   properties:
-    fin: true
-    mnk: true
-    prf: true
+    - fin
+    - mnk
+    - prf
   sources:
     - id: PZO1123
       pages: '20'

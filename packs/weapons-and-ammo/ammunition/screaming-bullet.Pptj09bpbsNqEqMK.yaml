@@ -1,7 +1,7 @@
 _id: Pptj09bpbsNqEqMK
 _key: '!items!Pptj09bpbsNqEqMK'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 0gW0aJOeBes695zU
 img: systems/pf1/icons/items/weapons/bullet.png
 name: Screaming Bullet
@@ -16,7 +16,9 @@ system:
   hardness: 5
   hp:
     base: 1
-  price: 20
+  price:
+    base: 20
+    unit: gp
   recoverChance: 0
   sources:
     - id: PZO9495

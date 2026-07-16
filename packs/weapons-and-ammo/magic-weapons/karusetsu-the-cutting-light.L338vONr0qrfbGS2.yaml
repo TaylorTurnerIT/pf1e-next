@@ -1,7 +1,7 @@
 _id: L338vONr0qrfbGS2
 _key: '!items!L338vONr0qrfbGS2'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 6XZWJB1Fu5AQ6KhP
 img: icons/weapons/swords/sword-katana-purple.webp
 name: Karusetsu, the Cutting Light
@@ -107,9 +107,11 @@ system:
   material:
     base:
       value: steel
-  price: 67500
+  price:
+    base: 67500
+    unit: gp
   properties:
-    brc: true
+    - brc
   sources:
     - id: PZO9054
       pages: '60'
@@ -118,6 +120,9 @@ system:
     - Eastern
   unidentified:
     name: Exquisite Nodachi
+    price:
+      base: 0
+      unit: gp
   weaponGroups:
     - bladesHeavy
     - polearms

@@ -1,7 +1,7 @@
 _id: QXs5iZ1gpobwCNp9
 _key: '!items!QXs5iZ1gpobwCNp9'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/helmet-dwarven-bolder.PNG
 name: Dwarven Boulder Helmet
@@ -54,10 +54,12 @@ system:
   material:
     base:
       value: steel
-  price: 20
+  price:
+    base: 20
+    unit: gp
   properties:
-    fin: true
-    spc: true
+    - fin
+    - spc
   sources:
     - id: PZO1121
       pages: '17'

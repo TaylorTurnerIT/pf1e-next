@@ -1,7 +1,7 @@
 _id: BiFLo26hRjGOA6Wp
 _key: '!items!BiFLo26hRjGOA6Wp'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: icons/commodities/treasure/statue-carved-figurehead.webp
 name: Firedrake
@@ -122,7 +122,9 @@ system:
   material:
     base:
       value: steel
-  price: 4000
+  price:
+    base: 4000
+    unit: gp
   size: huge
   sources:
     - id: PZO1118

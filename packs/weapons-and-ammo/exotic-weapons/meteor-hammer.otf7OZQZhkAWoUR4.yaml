@@ -1,7 +1,7 @@
 _id: otf7OZQZhkAWoUR4
 _key: '!items!otf7OZQZhkAWoUR4'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: icons/weapons/thrown/bolas-steel.webp
 name: Meteor Hammer
@@ -53,10 +53,12 @@ system:
   material:
     base:
       value: steel
-  price: 10
+  price:
+    base: 10
+    unit: gp
   properties:
-    rch: true
-    trp: true
+    - rch
+    - trp
   sources:
     - id: PZO1123
       pages: '21'

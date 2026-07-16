@@ -1,7 +1,7 @@
 _id: nU8nLU0HR7npPYH1
 _key: '!items!nU8nLU0HR7npPYH1'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/axe-gauntlet-dwarven-heavy.png
 name: Dwarven Heavy Axe-Gauntlet
@@ -55,10 +55,12 @@ system:
   material:
     base:
       value: steel
-  price: 21
+  price:
+    base: 21
+    unit: gp
   properties:
-    blc: true
-    dis: true
+    - blc
+    - dis
   sources:
     - id: PZO9491
       pages: '8'

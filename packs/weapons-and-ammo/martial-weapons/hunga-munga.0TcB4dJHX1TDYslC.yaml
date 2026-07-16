@@ -1,7 +1,7 @@
 _id: 0TcB4dJHX1TDYslC
 _key: '!items!0TcB4dJHX1TDYslC'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ojvASzhaCGmnx8xQ
 img: systems/pf1/icons/items/weapons/hunga-munga.PNG
 name: Hunga Munga
@@ -79,7 +79,9 @@ system:
   material:
     base:
       value: steel
-  price: 4
+  price:
+    base: 4
+    unit: gp
   sources:
     - id: PZO9452
       pages: '0'

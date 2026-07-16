@@ -1,7 +1,7 @@
 _id: 0amLz3l4v3ICwuSk
 _key: '!items!0amLz3l4v3ICwuSk'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: icons/weapons/polearms/pike-flared-brown.webp
 name: Doru
@@ -74,9 +74,11 @@ system:
   material:
     base:
       value: steel
-  price: 4
+  price:
+    base: 4
+    unit: gp
   properties:
-    brc: true
+    - brc
   sources:
     - id: PZO9285
       pages: '12'

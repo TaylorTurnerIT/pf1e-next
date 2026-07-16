@@ -1,7 +1,7 @@
 _id: zbU8bHW9kDSGfSbd
 _key: '!items!zbU8bHW9kDSGfSbd'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: qfsb9ZX9dovZTP5T
 img: icons/weapons/thrown/rocket.webp
 name: Rocket Springal Ammunition
@@ -15,7 +15,9 @@ system:
   hardness: 5
   hp:
     base: 10
-  price: 500
+  price:
+    base: 500
+    unit: gp
   sources:
     - id: PZO1118
       pages: '163'

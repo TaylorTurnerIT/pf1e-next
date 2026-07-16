@@ -1,7 +1,7 @@
 _id: xAxgFvkpvTgGRHZY
 _key: '!items!xAxgFvkpvTgGRHZY'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 0gW0aJOeBes695zU
 img: icons/weapons/ammunition/arrows-broadhead-white.webp
 name: Thorn Arrow
@@ -14,7 +14,9 @@ system:
   hardness: 5
   hp:
     base: 1
-  price: 0.05
+  price:
+    base: 0.05
+    unit: gp
   quantity: 20
   sources:
     - id: PZO9502

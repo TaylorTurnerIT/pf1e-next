@@ -1,7 +1,7 @@
 _id: PT81W3PcwSrepF3I
 _key: '!items!PT81W3PcwSrepF3I'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 4xIvyTbh6GAnTnPa
 img: icons/weapons/guns/gun-red.webp
 name: Dragon Pistol
@@ -57,9 +57,11 @@ system:
   material:
     base:
       value: steel
-  price: 1000
+  price:
+    base: 1000
+    unit: gp
   properties:
-    sct: true
+    - sct
   sources:
     - id: PZO1123
       pages: '43'

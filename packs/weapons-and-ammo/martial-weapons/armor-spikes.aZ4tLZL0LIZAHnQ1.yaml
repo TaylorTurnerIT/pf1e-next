@@ -1,7 +1,7 @@
 _id: aZ4tLZL0LIZAHnQ1
 _key: '!items!aZ4tLZL0LIZAHnQ1'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ojvASzhaCGmnx8xQ
 img: systems/pf1/icons/items/weapons/spiked-armor.png
 name: Armor Spikes
@@ -56,9 +56,11 @@ system:
   material:
     base:
       value: steel
-  price: 50
+  price:
+    base: 50
+    unit: gp
   properties:
-    fin: true
+    - fin
   sources:
     - id: PZO1110
       pages: 142, 148, 150, 151

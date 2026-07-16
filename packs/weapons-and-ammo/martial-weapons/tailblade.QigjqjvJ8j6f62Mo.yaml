@@ -1,7 +1,7 @@
 _id: QigjqjvJ8j6f62Mo
 _key: '!items!QigjqjvJ8j6f62Mo'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ojvASzhaCGmnx8xQ
 img: systems/pf1/icons/items/weapons/ratfolk-tail-blade.png
 name: Tailblade
@@ -60,9 +60,11 @@ system:
   material:
     base:
       value: steel
-  price: 11
+  price:
+    base: 11
+    unit: gp
   properties:
-    fin: true
+    - fin
   subType: martial
   weaponGroups:
     - bladesLight

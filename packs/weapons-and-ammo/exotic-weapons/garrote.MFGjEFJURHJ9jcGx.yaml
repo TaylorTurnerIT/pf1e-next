@@ -1,7 +1,7 @@
 _id: MFGjEFJURHJ9jcGx
 _key: '!items!MFGjEFJURHJ9jcGx'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/garrote.png
 name: Garrote
@@ -61,10 +61,12 @@ system:
   material:
     base:
       value: steel
-  price: 3
+  price:
+    base: 3
+    unit: gp
   properties:
-    grp: true
-    spc: true
+    - grp
+    - spc
   sources:
     - id: PZO9410
       pages: '3'

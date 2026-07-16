@@ -1,7 +1,7 @@
 _id: gkjYb2YKcFce5AQy
 _key: '!items!gkjYb2YKcFce5AQy'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: icons/weapons/maces/mace-flanged-steel-grey.webp
 name: Gnome Flick-Mace
@@ -45,10 +45,12 @@ system:
   material:
     base:
       value: steel
-  price: 20
+  price:
+    base: 20
+    unit: gp
   properties:
-    rch: true
-    trp: true
+    - rch
+    - trp
   sources:
     - id: PZO9411
       pages: '22'

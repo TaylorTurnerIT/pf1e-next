@@ -1,7 +1,7 @@
 _id: fygngW2uhIVwedwz
 _key: '!items!fygngW2uhIVwedwz'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: icons/weapons/clubs/club-banded-steel.webp
 name: Taiaha
@@ -49,9 +49,11 @@ system:
   material:
     base:
       value: steel
-  price: 10
+  price:
+    base: 10
+    unit: gp
   properties:
-    dbl: true
+    - dbl
   sources:
     - id: PZO1123
       pages: '20'

@@ -1,7 +1,7 @@
 _id: HAWfNGeslOUBDnsZ
 _key: '!items!HAWfNGeslOUBDnsZ'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ojvASzhaCGmnx8xQ
 img: systems/pf1/icons/items/weapons/terbutje-steel.PNG
 name: Steel Terbutje
@@ -45,7 +45,9 @@ system:
   material:
     base:
       value: steel
-  price: 20
+  price:
+    base: 20
+    unit: gp
   sources:
     - id: PZO9410
       pages: '5'

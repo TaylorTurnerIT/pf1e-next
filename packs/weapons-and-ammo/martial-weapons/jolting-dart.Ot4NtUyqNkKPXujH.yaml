@@ -1,7 +1,7 @@
 _id: Ot4NtUyqNkKPXujH
 _key: '!items!Ot4NtUyqNkKPXujH'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ojvASzhaCGmnx8xQ
 img: systems/pf1/icons/items/weapons/dart-jolting.png
 name: Jolting Dart
@@ -50,9 +50,11 @@ system:
   material:
     base:
       value: steel
-  price: 100
+  price:
+    base: 100
+    unit: gp
   properties:
-    spc: true
+    - spc
   sources:
     - id: PZO1121
       pages: '205'

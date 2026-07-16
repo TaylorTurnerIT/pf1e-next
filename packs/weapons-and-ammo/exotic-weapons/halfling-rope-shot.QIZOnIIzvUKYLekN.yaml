@@ -1,7 +1,7 @@
 _id: QIZOnIIzvUKYLekN
 _key: '!items!QIZOnIIzvUKYLekN'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/halfling-hope-shot.PNG
 name: Halfling Rope-Shot
@@ -53,10 +53,12 @@ system:
   material:
     base:
       value: steel
-  price: 1
+  price:
+    base: 1
+    unit: gp
   properties:
-    dis: true
-    fin: true
+    - dis
+    - fin
   sources:
     - id: PZO9455
       pages: '19'

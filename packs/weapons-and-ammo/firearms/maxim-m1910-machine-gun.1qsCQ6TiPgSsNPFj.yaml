@@ -1,7 +1,7 @@
 _id: 1qsCQ6TiPgSsNPFj
 _key: '!items!1qsCQ6TiPgSsNPFj'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 4xIvyTbh6GAnTnPa
 img: icons/weapons/guns/rifle-brown.webp
 name: Maxim M1910 Machine Gun
@@ -61,9 +61,11 @@ system:
   material:
     base:
       value: steel
-  price: 1500
+  price:
+    base: 1500
+    unit: gp
   properties:
-    ato: true
+    - ato
   sources:
     - id: PZO9071
       pages: '64'

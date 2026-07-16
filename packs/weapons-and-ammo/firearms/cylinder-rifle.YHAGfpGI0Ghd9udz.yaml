@@ -1,7 +1,7 @@
 _id: YHAGfpGI0Ghd9udz
 _key: '!items!YHAGfpGI0Ghd9udz'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 4xIvyTbh6GAnTnPa
 img: icons/weapons/guns/gun-wood.webp
 name: Cylinder Rifle
@@ -64,7 +64,9 @@ system:
   material:
     base:
       value: steel
-  price: 6000
+  price:
+    base: 6000
+    unit: gp
   sources:
     - id: PZO9486
       pages: '15'

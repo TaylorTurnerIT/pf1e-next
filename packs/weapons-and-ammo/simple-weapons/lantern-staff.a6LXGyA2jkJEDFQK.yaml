@@ -1,7 +1,7 @@
 _id: a6LXGyA2jkJEDFQK
 _key: '!items!a6LXGyA2jkJEDFQK'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 3BIbUnQy7dC6EWdX
 img: systems/pf1/icons/items/weapons/lantern-staff.png
 name: Lantern Staff
@@ -51,9 +51,11 @@ system:
   material:
     base:
       value: wood
-  price: 15
+  price:
+    base: 15
+    unit: gp
   properties:
-    spc: true
+    - spc
   sources:
     - id: PZO9481
       pages: '9'

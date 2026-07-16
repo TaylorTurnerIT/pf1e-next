@@ -1,7 +1,7 @@
 _id: VMZo6xAnkmOv5qop
 _key: '!items!VMZo6xAnkmOv5qop'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/kobold-tail-attachment.png
 name: Kobold Tail Attachment (Long Lash)
@@ -60,10 +60,12 @@ system:
   material:
     base:
       value: steel
-  price: 15
+  price:
+    base: 15
+    unit: gp
   properties:
-    fin: true
-    rch: true
+    - fin
+    - rch
   sources:
     - id: PZO1121
       pages: '135'

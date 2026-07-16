@@ -1,7 +1,7 @@
 _id: 6Dqqpyf2XpSsWYH8
 _key: '!items!6Dqqpyf2XpSsWYH8'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: kcvTVAG7Ax7g3UcQ
 img: icons/weapons/artillery/cannon-banded.webp
 name: Aasen Mortar
@@ -58,7 +58,7 @@ system:
         unchained:
           cost: 2
           type: action
-      attackBonus: '-4[direct-fire penalty]'
+      attackBonus: -4[direct-fire penalty]
       damage:
         parts:
           - formula: sizeRoll(6, 6, @size)
@@ -128,7 +128,9 @@ system:
   material:
     base:
       value: steel
-  price: 500
+  price:
+    base: 500
+    unit: gp
   sources:
     - id: PZO9071
       pages: '64'

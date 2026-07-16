@@ -1,7 +1,7 @@
 _id: 4SXdTVk6mXoxoJFR
 _key: '!items!4SXdTVk6mXoxoJFR'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/whip.png
 name: Nine-Section Whip
@@ -48,12 +48,14 @@ system:
   material:
     base:
       value: steel
-  price: 8
+  price:
+    base: 8
+    unit: gp
   properties:
-    blc: true
-    dst: true
-    mnk: true
-    trp: true
+    - blc
+    - dst
+    - mnk
+    - trp
   sources:
     - id: PZO1123
       pages: '20'

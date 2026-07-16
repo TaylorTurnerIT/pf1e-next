@@ -1,7 +1,7 @@
 _id: vA4IZffRD0XvqXnh
 _key: '!items!vA4IZffRD0XvqXnh'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ojvASzhaCGmnx8xQ
 img: icons/weapons/clubs/club-simple-barbed-grey.webp
 name: Greatclub
@@ -49,7 +49,9 @@ system:
   material:
     base:
       value: wood
-  price: 5
+  price:
+    base: 5
+    unit: gp
   sources:
     - id: PZO1110
       pages: '143'

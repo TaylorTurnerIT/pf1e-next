@@ -1,7 +1,7 @@
 _id: rXxv6Q9b6Px3qhFE
 _key: '!items!rXxv6Q9b6Px3qhFE'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ojvASzhaCGmnx8xQ
 img: icons/weapons/thrown/dagger-simple-wood.webp
 name: Tube Arrow Shooter
@@ -52,7 +52,9 @@ system:
   material:
     base:
       value: steel
-  price: 3
+  price:
+    base: 3
+    unit: gp
   sources:
     - id: PZO9452
       pages: '0'

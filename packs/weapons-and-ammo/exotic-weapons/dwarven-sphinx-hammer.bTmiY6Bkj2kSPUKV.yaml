@@ -1,7 +1,7 @@
 _id: bTmiY6Bkj2kSPUKV
 _key: '!items!bTmiY6Bkj2kSPUKV'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/dwarven-sphinx-hammer.PNG
 name: Dwarven Sphinx Hammer
@@ -76,7 +76,9 @@ system:
   material:
     base:
       value: steel
-  price: 45
+  price:
+    base: 45
+    unit: gp
   sources:
     - id: PZO9491
       pages: '8'

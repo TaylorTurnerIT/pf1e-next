@@ -1,7 +1,7 @@
 _id: ioPvNyyv6L4hv0aW
 _key: '!items!ioPvNyyv6L4hv0aW'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/sword-dueling.png
 name: Aldori Dueling Sword
@@ -51,9 +51,11 @@ system:
   material:
     base:
       value: steel
-  price: 20
+  price:
+    base: 20
+    unit: gp
   properties:
-    fin: true
+    - fin
   sources:
     - id: PZO1138
       pages: '24'

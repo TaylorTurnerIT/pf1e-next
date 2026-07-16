@@ -1,7 +1,7 @@
 _id: hk9XXmx25qaSgOUV
 _key: '!items!hk9XXmx25qaSgOUV'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: icons/weapons/staves/staff-simple-gold.webp
 name: Bo Staff
@@ -47,11 +47,13 @@ system:
   material:
     base:
       value: wood
-  price: 1
+  price:
+    base: 1
+    unit: gp
   properties:
-    blc: true
-    dbl: true
-    mnk: true
+    - blc
+    - dbl
+    - mnk
   sources:
     - id: PZO1123
       pages: '20'

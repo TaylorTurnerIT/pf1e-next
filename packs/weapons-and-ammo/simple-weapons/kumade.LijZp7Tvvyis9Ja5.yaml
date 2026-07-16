@@ -1,7 +1,7 @@
 _id: LijZp7Tvvyis9Ja5
 _key: '!items!LijZp7Tvvyis9Ja5'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 3BIbUnQy7dC6EWdX
 img: systems/pf1/icons/items/weapons/kumade.png
 name: Kumade
@@ -49,9 +49,11 @@ system:
   material:
     base:
       value: steel
-  price: 5
+  price:
+    base: 5
+    unit: gp
   properties:
-    grp: true
+    - grp
   sources:
     - id: PZO9455
       pages: '19'

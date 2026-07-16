@@ -1,7 +1,7 @@
 _id: pb50J3kYhQlN4XYB
 _key: '!items!pb50J3kYhQlN4XYB'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: kcvTVAG7Ax7g3UcQ
 img: icons/sundries/misc/bird-house.webp
 name: Colossal Gallery
@@ -36,7 +36,9 @@ system:
   material:
     base:
       value: wood
-  price: 2000
+  price:
+    base: 2000
+    unit: gp
   size: col
   sources:
     - id: PZO1118

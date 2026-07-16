@@ -1,7 +1,7 @@
 _id: tgIwUmP2Qyop5SzH
 _key: '!items!tgIwUmP2Qyop5SzH'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: icons/weapons/swords/sword-guard-flanged.webp
 name: Urumi
@@ -49,9 +49,11 @@ system:
   material:
     base:
       value: steel
-  price: 30
+  price:
+    base: 30
+    unit: gp
   properties:
-    dst: true
+    - dst
   sources:
     - id: PZO1123
       pages: '20'

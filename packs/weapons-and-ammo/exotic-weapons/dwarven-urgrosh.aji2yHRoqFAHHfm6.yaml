@@ -1,7 +1,7 @@
 _id: aji2yHRoqFAHHfm6
 _key: '!items!aji2yHRoqFAHHfm6'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/dwarven-urgrosh.PNG
 name: Dwarven Urgrosh
@@ -53,10 +53,12 @@ system:
   material:
     base:
       value: steel
-  price: 50
+  price:
+    base: 50
+    unit: gp
   properties:
-    brc: true
-    dbl: true
+    - brc
+    - dbl
   sources:
     - id: PZO1110
       pages: 143, 149

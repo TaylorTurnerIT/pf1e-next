@@ -1,7 +1,7 @@
 _id: u2LFMx6DOUSMUqCj
 _key: '!items!u2LFMx6DOUSMUqCj'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: kcvTVAG7Ax7g3UcQ
 img: icons/weapons/artillery/cannon-engraved-gold.webp
 name: Heavy Bombard
@@ -68,7 +68,9 @@ system:
   material:
     base:
       value: steel
-  price: 16000
+  price:
+    base: 16000
+    unit: gp
   size: grg
   sources:
     - id: PZO1118

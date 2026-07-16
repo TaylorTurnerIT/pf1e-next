@@ -1,7 +1,7 @@
 _id: IdkQOHJcRMq1Rm1r
 _key: '!items!IdkQOHJcRMq1Rm1r'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 3BIbUnQy7dC6EWdX
 img: systems/pf1/icons/items/weapons/gauntlet.png
 name: Gauntlet
@@ -49,9 +49,11 @@ system:
   material:
     base:
       value: steel
-  price: 2
+  price:
+    base: 2
+    unit: gp
   properties:
-    fin: true
+    - fin
   sources:
     - id: PZO1110
       pages: 142, 146

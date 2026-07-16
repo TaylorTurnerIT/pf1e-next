@@ -1,7 +1,7 @@
 _id: is6acl54UInDuIOr
 _key: '!items!is6acl54UInDuIOr'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 6XZWJB1Fu5AQ6KhP
 img: icons/weapons/daggers/dagger-curved-guard-blue.webp
 name: Deadly Kiss
@@ -108,16 +108,20 @@ system:
   material:
     base:
       value: steel
-  price: 10302
+  price:
+    base: 10302
+    unit: gp
   properties:
-    fin: true
+    - fin
   sources:
     - id: PZO9050
       pages: '60'
   subType: simple
   unidentified:
     name: Blue Metal Dagger
-    price: 2
+    price:
+      base: 2
+      unit: gp
   weaponGroups:
     - bladesLight
     - thrown

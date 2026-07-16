@@ -1,7 +1,7 @@
 _id: 0MFbQaJ3MUWV2fGM
 _key: '!items!0MFbQaJ3MUWV2fGM'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/crossbow-crank.PNG
 name: Heavy Crank Crossbow
@@ -60,7 +60,9 @@ system:
   material:
     base:
       value: wood
-  price: 400
+  price:
+    base: 400
+    unit: gp
   sources:
     - id: PZO9452
       pages: '18'

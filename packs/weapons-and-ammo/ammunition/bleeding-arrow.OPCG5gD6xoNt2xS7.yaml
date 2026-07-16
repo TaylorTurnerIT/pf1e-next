@@ -1,7 +1,7 @@
 _id: OPCG5gD6xoNt2xS7
 _key: '!items!OPCG5gD6xoNt2xS7'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 0gW0aJOeBes695zU
 img: systems/pf1/icons/items/weapons/arrow-special.PNG
 name: Bleeding Arrow
@@ -23,7 +23,9 @@ system:
   hardness: 5
   hp:
     base: 1
-  price: 360
+  price:
+    base: 360
+    unit: gp
   sources:
     - id: PZO9445
       pages: '20'

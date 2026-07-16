@@ -1,7 +1,7 @@
 _id: gdtr2WxIRgDdNMlg
 _key: '!items!gdtr2WxIRgDdNMlg'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/elven-branched-spear.png
 name: Elven Branched Spear
@@ -53,11 +53,13 @@ system:
   material:
     base:
       value: steel
-  price: 20
+  price:
+    base: 20
+    unit: gp
   properties:
-    brc: true
-    fin: true
-    rch: true
+    - brc
+    - fin
+    - rch
   sources:
     - id: PZO9455
       pages: '19'

@@ -1,7 +1,7 @@
 _id: lPysXmaoVEP6zB1L
 _key: '!items!lPysXmaoVEP6zB1L'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/wrist-launcher.PNG
 name: Wrist Launcher
@@ -49,7 +49,9 @@ system:
   material:
     base:
       value: steel
-  price: 200
+  price:
+    base: 200
+    unit: gp
   sources:
     - id: PZO1134
       pages: '232'

@@ -1,7 +1,7 @@
 _id: T5N66YUFkpdxXv3d
 _key: '!items!T5N66YUFkpdxXv3d'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 3BIbUnQy7dC6EWdX
 img: systems/pf1/icons/items/weapons/stingchuck.PNG
 name: Stingchuck
@@ -52,8 +52,11 @@ system:
   material:
     base:
       value: steel
+  price:
+    base: 0
+    unit: gp
   properties:
-    spc: true
+    - spc
   sources:
     - id: PZO9410
       pages: '5'

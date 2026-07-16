@@ -1,7 +1,7 @@
 _id: PeUTJgqI4cNADvyW
 _key: '!items!PeUTJgqI4cNADvyW'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ojvASzhaCGmnx8xQ
 img: systems/pf1/icons/items/weapons/shield-spikes.PNG
 name: Shield Spikes (Heavy)
@@ -49,7 +49,9 @@ system:
   material:
     base:
       value: steel
-  price: 10
+  price:
+    base: 10
+    unit: gp
   sources:
     - id: PZO1110
       pages: 142, 148, 151, 153

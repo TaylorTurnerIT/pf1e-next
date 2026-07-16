@@ -1,7 +1,7 @@
 _id: a6w5DSGKSZo6LvTN
 _key: '!items!a6w5DSGKSZo6LvTN'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/sickle-sword.png
 name: Sickle-Sword
@@ -51,10 +51,12 @@ system:
   material:
     base:
       value: steel
-  price: 20
+  price:
+    base: 20
+    unit: gp
   properties:
-    dst: true
-    spc: true
+    - dst
+    - spc
   sources:
     - id: PZO9481
       pages: '9'

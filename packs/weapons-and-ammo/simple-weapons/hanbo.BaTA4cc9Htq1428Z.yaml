@@ -1,7 +1,7 @@
 _id: BaTA4cc9Htq1428Z
 _key: '!items!BaTA4cc9Htq1428Z'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 3BIbUnQy7dC6EWdX
 img: icons/weapons/staves/staff-simple-brown.webp
 name: Hanbo
@@ -45,11 +45,13 @@ system:
   material:
     base:
       value: steel
-  price: 1
+  price:
+    base: 1
+    unit: gp
   properties:
-    fin: true
-    mnk: true
-    trp: true
+    - fin
+    - mnk
+    - trp
   sources:
     - id: PZO9410
       pages: '3'

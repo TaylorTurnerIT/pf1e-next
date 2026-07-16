@@ -1,7 +1,7 @@
 _id: hBB8NF2FxK4WRIAS
 _key: '!items!hBB8NF2FxK4WRIAS'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: icons/weapons/fist/punch-dagger-flared-brown.webp
 name: Pata
@@ -48,10 +48,12 @@ system:
   material:
     base:
       value: steel
-  price: 14
+  price:
+    base: 14
+    unit: gp
   properties:
-    fin: true
-    prf: true
+    - fin
+    - prf
   sources:
     - id: PZO1123
       pages: '20'

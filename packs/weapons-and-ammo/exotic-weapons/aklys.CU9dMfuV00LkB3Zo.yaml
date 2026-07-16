@@ -1,7 +1,7 @@
 _id: CU9dMfuV00LkB3Zo
 _key: '!items!CU9dMfuV00LkB3Zo'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/aklys.png
 name: Aklys
@@ -74,11 +74,13 @@ system:
   material:
     base:
       value: steel
-  price: 5
+  price:
+    base: 5
+    unit: gp
   properties:
-    fin: true
-    prf: true
-    trp: true
+    - fin
+    - prf
+    - trp
   sources:
     - id: PZO1123
       pages: '20'

@@ -1,7 +1,7 @@
 _id: aLVIoInaoRbufZfr
 _key: '!items!aLVIoInaoRbufZfr'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: kcvTVAG7Ax7g3UcQ
 img: icons/weapons/artillery/trebuchet-simple.webp
 name: Heavy Trebuchet
@@ -104,7 +104,9 @@ system:
   material:
     base:
       value: steel
-  price: 1500
+  price:
+    base: 1500
+    unit: gp
   size: grg
   sources:
     - id: PZO1118

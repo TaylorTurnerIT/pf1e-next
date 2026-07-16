@@ -1,7 +1,7 @@
 _id: PDVR2OAcIJTtYT21
 _key: '!items!PDVR2OAcIJTtYT21'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ojvASzhaCGmnx8xQ
 img: systems/pf1/icons/items/weapons/pickaxe.png
 name: Pickaxe
@@ -50,7 +50,9 @@ system:
   material:
     base:
       value: steel
-  price: 14
+  price:
+    base: 14
+    unit: gp
   sources:
     - id: PZO9014
       pages: '30'

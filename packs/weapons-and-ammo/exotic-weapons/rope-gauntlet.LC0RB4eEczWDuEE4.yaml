@@ -1,7 +1,7 @@
 _id: LC0RB4eEczWDuEE4
 _key: '!items!LC0RB4eEczWDuEE4'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/rope-gauntlets.png
 name: Rope Gauntlet
@@ -56,9 +56,11 @@ system:
   material:
     base:
       value: steel
-  price: 0.2
+  price:
+    base: 0.2
+    unit: gp
   properties:
-    fin: true
+    - fin
   sources:
     - id: PZO9410
       pages: '4'

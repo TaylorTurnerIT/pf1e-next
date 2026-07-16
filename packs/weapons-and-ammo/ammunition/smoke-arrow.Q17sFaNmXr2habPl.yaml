@@ -1,7 +1,7 @@
 _id: Q17sFaNmXr2habPl
 _key: '!items!Q17sFaNmXr2habPl'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 0gW0aJOeBes695zU
 img: systems/pf1/icons/items/weapons/arrow-special.PNG
 name: Smoke Arrow
@@ -16,7 +16,9 @@ system:
   hardness: 5
   hp:
     base: 1
-  price: 10
+  price:
+    base: 10
+    unit: gp
   sources:
     - id: PZO1123
       pages: '22'

@@ -1,7 +1,7 @@
 _id: edFuuYtoSE7rwAyw
 _key: '!items!edFuuYtoSE7rwAyw'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: kcvTVAG7Ax7g3UcQ
 img: icons/sundries/misc/ladder-improvised.webp
 name: Escalade Ladder, Gargantuan
@@ -31,7 +31,9 @@ system:
   material:
     base:
       value: steel
-  price: 50
+  price:
+    base: 50
+    unit: gp
   size: grg
   sources:
     - id: PZO1118

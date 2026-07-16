@@ -1,7 +1,7 @@
 _id: TGPELygeHlA4eDrj
 _key: '!items!TGPELygeHlA4eDrj'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/bolas.png
 name: Dire Bolas
@@ -51,10 +51,12 @@ system:
   material:
     base:
       value: steel
-  price: 20
+  price:
+    base: 20
+    unit: gp
   properties:
-    nnl: true
-    trp: true
+    - nnl
+    - trp
   sources:
     - id: PZO9453
       pages: '24'

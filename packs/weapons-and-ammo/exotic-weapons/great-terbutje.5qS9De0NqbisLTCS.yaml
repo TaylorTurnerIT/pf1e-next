@@ -1,7 +1,7 @@
 _id: 5qS9De0NqbisLTCS
 _key: '!items!5qS9De0NqbisLTCS'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: icons/weapons/clubs/club-barbed-square-black.webp
 name: Great Terbutje
@@ -47,9 +47,11 @@ system:
   material:
     base:
       value: steel
-  price: 12
+  price:
+    base: 12
+    unit: gp
   properties:
-    frg: true
+    - frg
   sources:
     - id: PZO1123
       pages: '20'

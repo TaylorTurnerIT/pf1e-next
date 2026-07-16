@@ -1,7 +1,7 @@
 _id: GSOV1nL3D76xqnKY
 _key: '!items!GSOV1nL3D76xqnKY'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 4xIvyTbh6GAnTnPa
 img: icons/weapons/guns/gun-wood.webp
 name: Dragoon Musket
@@ -56,7 +56,9 @@ system:
   material:
     base:
       value: steel
-  price: 2000
+  price:
+    base: 2000
+    unit: gp
   sources:
     - id: PZO1136
       pages: '57'

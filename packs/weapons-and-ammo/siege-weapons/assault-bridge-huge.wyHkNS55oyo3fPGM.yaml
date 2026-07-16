@@ -1,7 +1,7 @@
 _id: wyHkNS55oyo3fPGM
 _key: '!items!wyHkNS55oyo3fPGM'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: kcvTVAG7Ax7g3UcQ
 img: icons/sundries/misc/ladder.webp
 name: Assault Bridge, Huge
@@ -35,7 +35,9 @@ system:
   material:
     base:
       value: steel
-  price: 10
+  price:
+    base: 10
+    unit: gp
   size: huge
   sources:
     - id: PZO1118

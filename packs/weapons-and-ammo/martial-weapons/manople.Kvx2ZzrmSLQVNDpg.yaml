@@ -1,7 +1,7 @@
 _id: Kvx2ZzrmSLQVNDpg
 _key: '!items!Kvx2ZzrmSLQVNDpg'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ojvASzhaCGmnx8xQ
 img: systems/pf1/icons/items/weapons/manople.png
 name: Manople
@@ -50,10 +50,12 @@ system:
   material:
     base:
       value: steel
-  price: 17
+  price:
+    base: 17
+    unit: gp
   properties:
-    blc: true
-    dis: true
+    - blc
+    - dis
   sources:
     - id: PZO9455
       pages: '19'

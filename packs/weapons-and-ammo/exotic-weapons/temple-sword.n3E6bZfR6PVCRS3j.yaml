@@ -1,7 +1,7 @@
 _id: n3E6bZfR6PVCRS3j
 _key: '!items!n3E6bZfR6PVCRS3j'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/shotel.png
 name: Temple Sword
@@ -49,10 +49,12 @@ system:
   material:
     base:
       value: steel
-  price: 30
+  price:
+    base: 30
+    unit: gp
   properties:
-    mnk: true
-    trp: true
+    - mnk
+    - trp
   sources:
     - id: PZO1123
       pages: '20'

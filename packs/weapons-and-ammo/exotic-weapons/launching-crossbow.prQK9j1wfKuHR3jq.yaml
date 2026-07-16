@@ -1,7 +1,7 @@
 _id: prQK9j1wfKuHR3jq
 _key: '!items!prQK9j1wfKuHR3jq'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/crossbow-launching.PNG
 name: Launching Crossbow
@@ -11,7 +11,7 @@ system:
       _id: r2vsq2edqiulo2dm
       ability:
         attack: _default
-        critMult: 1
+        critMult: 2
         critRange: 20
       actionType: rwak
       activation:
@@ -42,7 +42,9 @@ system:
   material:
     base:
       value: wood
-  price: 75
+  price:
+    base: 75
+    unit: gp
   sources:
     - id: PZO9410
       pages: '4'

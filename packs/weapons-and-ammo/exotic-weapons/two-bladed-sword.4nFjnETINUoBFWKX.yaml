@@ -1,7 +1,7 @@
 _id: 4nFjnETINUoBFWKX
 _key: '!items!4nFjnETINUoBFWKX'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/sword-two-bladed.png
 name: Two-Bladed Sword
@@ -48,9 +48,11 @@ system:
   material:
     base:
       value: steel
-  price: 100
+  price:
+    base: 100
+    unit: gp
   properties:
-    dbl: true
+    - dbl
   sources:
     - id: PZO1110
       pages: 143, 149

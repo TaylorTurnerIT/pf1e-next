@@ -1,7 +1,7 @@
 _id: wA7uH5VQRP8r1Z1I
 _key: '!items!wA7uH5VQRP8r1Z1I'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 6XZWJB1Fu5AQ6KhP
 img: systems/pf1/icons/items/weapons/longbow.PNG
 name: Daikyu of Commanding Presence
@@ -124,7 +124,9 @@ system:
   material:
     base:
       value: wood
-  price: 26000
+  price:
+    base: 26000
+    unit: gp
   sources:
     - id: PZO9053
       pages: '60'
@@ -133,7 +135,9 @@ system:
     - Eastern
   unidentified:
     name: Laminated Bamboo Longbow
-    price: 100
+    price:
+      base: 100
+      unit: gp
   weaponGroups:
     - bows
   weaponSubtype: ranged

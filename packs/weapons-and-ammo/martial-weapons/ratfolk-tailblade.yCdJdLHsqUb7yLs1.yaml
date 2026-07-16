@@ -1,7 +1,7 @@
 _id: yCdJdLHsqUb7yLs1
 _key: '!items!yCdJdLHsqUb7yLs1'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ojvASzhaCGmnx8xQ
 img: systems/pf1/icons/items/weapons/kobold-tail-attachment.png
 name: Ratfolk Tailblade
@@ -55,9 +55,11 @@ system:
   material:
     base:
       value: steel
-  price: 11
+  price:
+    base: 11
+    unit: gp
   properties:
-    fin: true
+    - fin
   sources:
     - id: PZO1121
       pages: '154'

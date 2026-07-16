@@ -1,7 +1,7 @@
 _id: nq0b69zA7Q35n0oE
 _key: '!items!nq0b69zA7Q35n0oE'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ojvASzhaCGmnx8xQ
 img: systems/pf1/icons/items/weapons/sea-knife.png
 name: Sea-Knife
@@ -53,9 +53,11 @@ system:
   material:
     base:
       value: steel
-  price: 8
+  price:
+    base: 8
+    unit: gp
   properties:
-    fin: true
+    - fin
   sources:
     - id: PZO1121
       pages: '189'

@@ -1,7 +1,7 @@
 _id: gYFqEtGQkZFiPPmG
 _key: '!items!gYFqEtGQkZFiPPmG'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 4xIvyTbh6GAnTnPa
 img: icons/weapons/guns/gun-red.webp
 name: Dragoon Pistol
@@ -52,7 +52,9 @@ system:
   material:
     base:
       value: steel
-  price: 1500
+  price:
+    base: 1500
+    unit: gp
   sources:
     - id: PZO1136
       pages: '57'

@@ -1,7 +1,7 @@
 _id: oyUApQSVsAqzyjdz
 _key: '!items!oyUApQSVsAqzyjdz'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ojvASzhaCGmnx8xQ
 img: systems/pf1/icons/items/weapons/greatsword.PNG
 name: Greatsword
@@ -47,7 +47,9 @@ system:
   material:
     base:
       value: steel
-  price: 50
+  price:
+    base: 50
+    unit: gp
   sources:
     - id: PZO1110
       pages: 143, 146

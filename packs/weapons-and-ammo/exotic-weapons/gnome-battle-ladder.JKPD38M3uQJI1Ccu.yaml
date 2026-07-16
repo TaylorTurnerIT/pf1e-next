@@ -1,7 +1,7 @@
 _id: JKPD38M3uQJI1Ccu
 _key: '!items!JKPD38M3uQJI1Ccu'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/gnome-battle-ladder.png
 name: Gnome Battle Ladder
@@ -49,11 +49,13 @@ system:
   material:
     base:
       value: steel
-  price: 20
+  price:
+    base: 20
+    unit: gp
   properties:
-    dbl: true
-    spc: true
-    trp: true
+    - dbl
+    - spc
+    - trp
   sources:
     - id: PZO9481
       pages: '8'

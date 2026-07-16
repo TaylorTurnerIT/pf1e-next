@@ -1,7 +1,7 @@
 _id: Rk9RhWGqoKk0G55Z
 _key: '!items!Rk9RhWGqoKk0G55Z'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/crossbow-heavy.PNG
 name: Heavy Slaver's Crossbow
@@ -11,7 +11,7 @@ system:
       _id: ziicko2d09mon115
       ability:
         attack: _default
-        critMult: 1
+        critMult: 2
         critRange: 19
       actionType: rwak
       activation:
@@ -53,11 +53,13 @@ system:
   material:
     base:
       value: wood
-  price: 400
+  price:
+    base: 400
+    unit: gp
   properties:
-    nnl: true
-    spc: true
-    trp: true
+    - nnl
+    - spc
+    - trp
   sources:
     - id: PZO1130
       pages: '45'

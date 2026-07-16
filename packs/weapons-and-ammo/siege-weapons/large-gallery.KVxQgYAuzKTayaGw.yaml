@@ -1,7 +1,7 @@
 _id: KVxQgYAuzKTayaGw
 _key: '!items!KVxQgYAuzKTayaGw'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: kcvTVAG7Ax7g3UcQ
 img: icons/sundries/misc/bird-house.webp
 name: Large Gallery
@@ -36,7 +36,9 @@ system:
   material:
     base:
       value: steel
-  price: 250
+  price:
+    base: 250
+    unit: gp
   size: lg
   sources:
     - id: PZO1118

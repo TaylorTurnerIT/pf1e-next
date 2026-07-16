@@ -1,7 +1,7 @@
 _id: ge2hGHa9k1ly2hch
 _key: '!items!ge2hGHa9k1ly2hch'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 0gW0aJOeBes695zU
 img: systems/pf1/icons/items/weapons/arrow-special.PNG
 name: Raining Arrow
@@ -23,7 +23,9 @@ system:
   hardness: 5
   hp:
     base: 1
-  price: 30
+  price:
+    base: 30
+    unit: gp
   sources:
     - id: PZO9547
       pages: '13'

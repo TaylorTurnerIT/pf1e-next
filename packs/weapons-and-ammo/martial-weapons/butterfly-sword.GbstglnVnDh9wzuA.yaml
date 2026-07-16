@@ -1,7 +1,7 @@
 _id: GbstglnVnDh9wzuA
 _key: '!items!GbstglnVnDh9wzuA'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ojvASzhaCGmnx8xQ
 img: systems/pf1/icons/items/weapons/butterfly-knife.PNG
 name: Butterfly Sword
@@ -54,10 +54,12 @@ system:
   material:
     base:
       value: steel
-  price: 20
+  price:
+    base: 20
+    unit: gp
   properties:
-    fin: true
-    mnk: true
+    - fin
+    - mnk
   sources:
     - id: PZO1123
       pages: '18'

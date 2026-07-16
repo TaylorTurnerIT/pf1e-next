@@ -1,7 +1,7 @@
 _id: IxZC7La61pQSiK1r
 _key: '!items!IxZC7La61pQSiK1r'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/flying-blade.png
 name: Flying Blade
@@ -51,10 +51,12 @@ system:
   material:
     base:
       value: steel
-  price: 40
+  price:
+    base: 40
+    unit: gp
   properties:
-    prf: true
-    rch: true
+    - prf
+    - rch
   sources:
     - id: PZO9452
       pages: '33'

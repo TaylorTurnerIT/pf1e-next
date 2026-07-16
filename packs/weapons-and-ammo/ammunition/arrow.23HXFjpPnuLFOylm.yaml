@@ -1,7 +1,7 @@
 _id: 23HXFjpPnuLFOylm
 _key: '!items!23HXFjpPnuLFOylm'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 0gW0aJOeBes695zU
 img: systems/pf1/icons/items/weapons/arrow.PNG
 name: Arrow
@@ -17,7 +17,9 @@ system:
   hardness: 5
   hp:
     base: 1
-  price: 0.05
+  price:
+    base: 0.05
+    unit: gp
   quantity: 20
   sources:
     - id: PZO1110
@@ -26,7 +28,9 @@ system:
       pages: '22'
   subType: arrow
   unidentified:
-    price: 0.05
+    price:
+      base: 0.05
+      unit: gp
   weight:
     value: 0.15
 type: ammo

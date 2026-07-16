@@ -1,7 +1,7 @@
 _id: RZx5rSpxAw3P1lXl
 _key: '!items!RZx5rSpxAw3P1lXl'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: qfsb9ZX9dovZTP5T
 img: icons/weapons/ammunition/shot-round-blue.webp
 name: Heavy Bombard Ball
@@ -14,7 +14,9 @@ system:
   hardness: 10
   hp:
     base: 10
-  price: 45
+  price:
+    base: 45
+    unit: gp
   sources:
     - id: PZO1118
       pages: '161'

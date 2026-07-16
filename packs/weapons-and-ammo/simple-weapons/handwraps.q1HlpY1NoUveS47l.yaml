@@ -1,7 +1,7 @@
 _id: q1HlpY1NoUveS47l
 _key: '!items!q1HlpY1NoUveS47l'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 3BIbUnQy7dC6EWdX
 img: systems/pf1/icons/items/weapons/handwraps.png
 name: Handwraps
@@ -48,10 +48,12 @@ system:
   material:
     base:
       value: cloth
-  price: 0.1
+  price:
+    base: 0.1
+    unit: gp
   properties:
-    fin: true
-    spc: true
+    - fin
+    - spc
   sources:
     - id: PZO9493
       pages: '30'

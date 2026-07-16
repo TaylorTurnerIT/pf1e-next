@@ -1,7 +1,7 @@
 _id: 0Mkce8sScFXauUT6
 _key: '!items!0Mkce8sScFXauUT6'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 6XZWJB1Fu5AQ6KhP
 img: icons/weapons/swords/sword-katana.webp
 name: Whispering Shrike
@@ -43,10 +43,12 @@ system:
         unchained:
           type: attack
       conditionals:
-        - _id: wgSKMpZWA79QdiRn
+        wgSKMpZWA79QdiRn:
+          _id: wgSKMpZWA79QdiRn
           default: true
           modifiers:
-            - _id: CyPzJJtjkH7OOzcA
+            CyPzJJtjkH7OOzcA:
+              _id: CyPzJJtjkH7OOzcA
               formula: '-2'
               subTarget: allAttack
               target: attack
@@ -105,10 +107,12 @@ system:
   material:
     base:
       value: steel
-  price: 5940
+  price:
+    base: 5940
+    unit: gp
   properties:
-    dea: true
-    fin: true
+    - dea
+    - fin
   sources:
     - id: PZO9049
       pages: '61'
@@ -117,6 +121,9 @@ system:
     - Eastern
   unidentified:
     name: Beautiful Wakizashi
+    price:
+      base: 0
+      unit: gp
   weaponGroups:
     - bladesLight
   weaponSubtype: light

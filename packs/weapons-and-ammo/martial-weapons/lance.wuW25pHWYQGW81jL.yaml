@@ -1,7 +1,7 @@
 _id: wuW25pHWYQGW81jL
 _key: '!items!wuW25pHWYQGW81jL'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ojvASzhaCGmnx8xQ
 img: systems/pf1/icons/items/weapons/lance.PNG
 name: Lance
@@ -47,9 +47,11 @@ system:
   material:
     base:
       value: steel
-  price: 10
+  price:
+    base: 10
+    unit: gp
   properties:
-    rch: true
+    - rch
   sources:
     - id: PZO1110
       pages: 143, 147

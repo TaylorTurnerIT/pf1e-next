@@ -1,7 +1,7 @@
 _id: VM6EF0t88wdSMQDd
 _key: '!items!VM6EF0t88wdSMQDd'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/gnome-hooked-hammer.png
 name: Gnome Hooked Hammer
@@ -52,10 +52,12 @@ system:
   material:
     base:
       value: steel
-  price: 20
+  price:
+    base: 20
+    unit: gp
   properties:
-    dbl: true
-    trp: true
+    - dbl
+    - trp
   sources:
     - id: PZO1110
       pages: 143, 146

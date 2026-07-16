@@ -1,7 +1,7 @@
 _id: O2LhGbHS4g2RRBw1
 _key: '!items!O2LhGbHS4g2RRBw1'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/boarding-gaff.png
 name: Boarding Gaff
@@ -50,11 +50,13 @@ system:
   material:
     base:
       value: steel
-  price: 8
+  price:
+    base: 8
+    unit: gp
   properties:
-    dbl: true
-    rch: true
-    trp: true
+    - dbl
+    - rch
+    - trp
   sources:
     - id: PZO9481
       pages: '8'

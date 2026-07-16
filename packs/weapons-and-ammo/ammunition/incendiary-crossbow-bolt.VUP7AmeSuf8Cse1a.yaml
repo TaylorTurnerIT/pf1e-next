@@ -1,7 +1,7 @@
 _id: VUP7AmeSuf8Cse1a
 _key: '!items!VUP7AmeSuf8Cse1a'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 0gW0aJOeBes695zU
 img: systems/pf1/icons/items/weapons/bolt.PNG
 name: Incendiary Crossbow Bolt
@@ -20,14 +20,18 @@ system:
   hardness: 5
   hp:
     base: 1
-  price: 2
+  price:
+    base: 2
+    unit: gp
   quantity: 20
   sources:
     - id: PZO9452
       pages: '19'
   subType: bolt
   unidentified:
-    price: 2
+    price:
+      base: 2
+      unit: gp
   weight:
     value: 0.15
 type: ammo

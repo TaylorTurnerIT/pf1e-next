@@ -1,7 +1,7 @@
 _id: sdyuRAu52gcfvS7Z
 _key: '!items!sdyuRAu52gcfvS7Z'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: kcvTVAG7Ax7g3UcQ
 img: icons/weapons/artillery/trebuchet-simple.webp
 name: Light Trebuchet
@@ -91,7 +91,9 @@ system:
   material:
     base:
       value: steel
-  price: 800
+  price:
+    base: 800
+    unit: gp
   size: lg
   sources:
     - id: PZO1118

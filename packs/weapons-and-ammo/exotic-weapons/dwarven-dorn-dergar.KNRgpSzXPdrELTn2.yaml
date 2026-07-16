@@ -1,7 +1,7 @@
 _id: KNRgpSzXPdrELTn2
 _key: '!items!KNRgpSzXPdrELTn2'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: icons/weapons/thrown/bolas-steel.webp
 name: Dwarven Dorn-Dergar
@@ -49,10 +49,12 @@ system:
   material:
     base:
       value: steel
-  price: 50
+  price:
+    base: 50
+    unit: gp
   properties:
-    rch: true
-    spc: true
+    - rch
+    - spc
   sources:
     - id: PZO9481
       pages: '8'

@@ -1,7 +1,7 @@
 _id: hBgclgYrnhecN3pX
 _key: '!items!hBgclgYrnhecN3pX'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ojvASzhaCGmnx8xQ
 img: systems/pf1/icons/items/weapons/guisarme.PNG
 name: Guisarme
@@ -47,10 +47,12 @@ system:
   material:
     base:
       value: steel
-  price: 9
+  price:
+    base: 9
+    unit: gp
   properties:
-    rch: true
-    trp: true
+    - rch
+    - trp
   sources:
     - id: PZO1110
       pages: 143, 146

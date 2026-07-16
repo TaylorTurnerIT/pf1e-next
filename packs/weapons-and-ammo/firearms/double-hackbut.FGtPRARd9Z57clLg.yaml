@@ -1,7 +1,7 @@
 _id: FGtPRARd9Z57clLg
 _key: '!items!FGtPRARd9Z57clLg'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 4xIvyTbh6GAnTnPa
 img: icons/weapons/guns/gun-wood.webp
 name: Double Hackbut
@@ -21,9 +21,11 @@ system:
       ammo:
         type: gunBullet
       conditionals:
-        - _id: zFPZc6OOv8Lbbyri
+        zFPZc6OOv8Lbbyri:
+          _id: zFPZc6OOv8Lbbyri
           modifiers:
-            - _id: djiciLcAFuSoA7ih
+            djiciLcAFuSoA7ih:
+              _id: djiciLcAFuSoA7ih
               formula: '-4'
               subTarget: allAttack
               target: attack
@@ -74,7 +76,9 @@ system:
   material:
     base:
       value: steel
-  price: 4000
+  price:
+    base: 4000
+    unit: gp
   sources:
     - id: PZO1123
       pages: '43'

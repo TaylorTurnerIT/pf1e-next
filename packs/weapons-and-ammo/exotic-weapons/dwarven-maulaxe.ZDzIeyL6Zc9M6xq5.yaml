@@ -1,7 +1,7 @@
 _id: ZDzIeyL6Zc9M6xq5
 _key: '!items!ZDzIeyL6Zc9M6xq5'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/maulaxe-dwarven.png
 name: Dwarven Maulaxe
@@ -46,9 +46,11 @@ system:
   material:
     base:
       value: steel
-  price: 25
+  price:
+    base: 25
+    unit: gp
   properties:
-    fin: true
+    - fin
   sources:
     - id: PZO9410
       pages: '3'

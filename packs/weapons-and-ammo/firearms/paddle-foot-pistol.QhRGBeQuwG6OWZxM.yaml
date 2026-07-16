@@ -1,7 +1,7 @@
 _id: QhRGBeQuwG6OWZxM
 _key: '!items!QhRGBeQuwG6OWZxM'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 4xIvyTbh6GAnTnPa
 img: icons/weapons/guns/gun-pistol-wood.webp
 name: Paddle-Foot Pistol
@@ -58,9 +58,11 @@ system:
   material:
     base:
       value: steel
-  price: 2500
+  price:
+    base: 2500
+    unit: gp
   properties:
-    sct: true
+    - sct
   sources:
     - id: PZO9486
       pages: '15'

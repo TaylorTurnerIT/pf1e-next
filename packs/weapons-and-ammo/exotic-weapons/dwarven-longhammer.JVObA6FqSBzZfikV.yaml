@@ -1,7 +1,7 @@
 _id: JVObA6FqSBzZfikV
 _key: '!items!JVObA6FqSBzZfikV'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/dwarven-long-hammer.PNG
 name: Dwarven Longhammer
@@ -48,9 +48,11 @@ system:
   material:
     base:
       value: steel
-  price: 70
+  price:
+    base: 70
+    unit: gp
   properties:
-    rch: true
+    - rch
   sources:
     - id: PZO1121
       pages: '17'

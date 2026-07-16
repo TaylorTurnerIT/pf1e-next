@@ -1,7 +1,7 @@
 _id: Uw42p33QKEUhlSMi
 _key: '!items!Uw42p33QKEUhlSMi'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ojvASzhaCGmnx8xQ
 img: systems/pf1/icons/items/weapons/kukri.PNG
 name: Kukri
@@ -43,9 +43,11 @@ system:
   material:
     base:
       value: steel
-  price: 8
+  price:
+    base: 8
+    unit: gp
   properties:
-    fin: true
+    - fin
   sources:
     - id: PZO1110
       pages: 142, 146

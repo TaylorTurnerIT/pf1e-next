@@ -1,7 +1,7 @@
 _id: 7NyNPlXtkHaqlbMb
 _key: '!items!7NyNPlXtkHaqlbMb'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 0gW0aJOeBes695zU
 img: systems/pf1/icons/items/weapons/bullet.png
 name: Groaning Sling Bullet
@@ -15,13 +15,17 @@ system:
   hardness: 10
   hp:
     base: 1
-  price: 0.2
+  price:
+    base: 0.2
+    unit: gp
   sources:
     - id: PZO9410
       pages: '3'
   subType: slingBullet
   unidentified:
-    price: 0.2
+    price:
+      base: 0.2
+      unit: gp
   weight:
     value: 0.5
 type: ammo

@@ -1,7 +1,7 @@
 _id: nWMmwUHdtdPPVbfP
 _key: '!items!nWMmwUHdtdPPVbfP'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 6XZWJB1Fu5AQ6KhP
 img: icons/weapons/polearms/glaive-simple.webp
 name: The Thundering Blade of the House of Sugimatu
@@ -123,9 +123,11 @@ system:
   material:
     base:
       value: steel
-  price: 28415
+  price:
+    base: 28415
+    unit: gp
   properties:
-    rch: true
+    - rch
   size: fine
   sources:
     - id: PZO9052
@@ -135,7 +137,9 @@ system:
     - Eastern
   unidentified:
     name: Naginata
-    price: 35
+    price:
+      base: 35
+      unit: gp
   weaponGroups:
     - polearms
   weaponSubtype: 2h

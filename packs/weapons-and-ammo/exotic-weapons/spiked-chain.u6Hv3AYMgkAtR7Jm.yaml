@@ -1,7 +1,7 @@
 _id: u6Hv3AYMgkAtR7Jm
 _key: '!items!u6Hv3AYMgkAtR7Jm'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/spiked-chain.png
 name: Spiked Chain
@@ -50,11 +50,13 @@ system:
   material:
     base:
       value: steel
-  price: 25
+  price:
+    base: 25
+    unit: gp
   properties:
-    dis: true
-    fin: true
-    trp: true
+    - dis
+    - fin
+    - trp
   sources:
     - id: PZO1110
       pages: 143, 145

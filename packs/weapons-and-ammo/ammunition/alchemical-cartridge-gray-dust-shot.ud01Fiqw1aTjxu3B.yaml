@@ -1,7 +1,7 @@
 _id: ud01Fiqw1aTjxu3B
 _key: '!items!ud01Fiqw1aTjxu3B'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 0gW0aJOeBes695zU
 img: icons/tools/laboratory/powder-red.webp
 name: Alchemical Cartridge (Gray Dust Shot)
@@ -29,7 +29,9 @@ system:
   hardness: 5
   hp:
     base: 1
-  price: 50
+  price:
+    base: 50
+    unit: gp
   recoverChance: 0
   sources:
     - id: PZO9495

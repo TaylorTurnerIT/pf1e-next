@@ -1,7 +1,7 @@
 _id: pYuWJveZVUQcdUfF
 _key: '!items!pYuWJveZVUQcdUfF'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/butterfly-knife.PNG
 name: Butterfly Knife
@@ -50,9 +50,11 @@ system:
   material:
     base:
       value: steel
-  price: 5
+  price:
+    base: 5
+    unit: gp
   properties:
-    fin: true
+    - fin
   sources:
     - id: PZO9410
       pages: '3'

@@ -1,7 +1,7 @@
 _id: ULs1jzXVbMt9magg
 _key: '!items!ULs1jzXVbMt9magg'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ojvASzhaCGmnx8xQ
 img: systems/pf1/icons/items/weapons/glaive-guisarme.png
 name: Glaive-Guisarme
@@ -48,11 +48,13 @@ system:
   material:
     base:
       value: steel
-  price: 12
+  price:
+    base: 12
+    unit: gp
   properties:
-    brc: true
-    rch: true
-    spc: true
+    - brc
+    - rch
+    - spc
   sources:
     - id: PZO1123
       pages: '18'

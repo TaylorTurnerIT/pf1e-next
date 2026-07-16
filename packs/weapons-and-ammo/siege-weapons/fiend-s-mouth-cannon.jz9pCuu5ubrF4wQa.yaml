@@ -1,7 +1,7 @@
 _id: jz9pCuu5ubrF4wQa
 _key: '!items!jz9pCuu5ubrF4wQa'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: kcvTVAG7Ax7g3UcQ
 img: icons/weapons/artillery/cannon-simple.webp
 name: Fiend's Mouth Cannon
@@ -55,7 +55,9 @@ system:
   material:
     base:
       value: steel
-  price: 9000
+  price:
+    base: 9000
+    unit: gp
   size: huge
   sources:
     - id: PZO1118

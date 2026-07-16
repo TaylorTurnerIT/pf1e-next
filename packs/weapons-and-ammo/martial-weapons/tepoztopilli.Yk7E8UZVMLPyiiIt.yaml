@@ -1,7 +1,7 @@
 _id: Yk7E8UZVMLPyiiIt
 _key: '!items!Yk7E8UZVMLPyiiIt'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ojvASzhaCGmnx8xQ
 img: icons/weapons/polearms/spear-simple-hooked-grey.webp
 name: Tepoztopilli
@@ -49,10 +49,12 @@ system:
   material:
     base:
       value: steel
-  price: 8
+  price:
+    base: 8
+    unit: gp
   properties:
-    frg: true
-    rch: true
+    - frg
+    - rch
   sources:
     - id: PZO1123
       pages: '19'

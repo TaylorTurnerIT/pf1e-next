@@ -1,7 +1,7 @@
 _id: Ey9KrEfCDEqBAXuO
 _key: '!items!Ey9KrEfCDEqBAXuO'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 4xIvyTbh6GAnTnPa
 img: icons/weapons/guns/gun-double-barrel.webp
 name: Double-Barreled Shotgun
@@ -21,9 +21,11 @@ system:
       ammo:
         type: gunBullet
       conditionals:
-        - _id: Hh7gvXbvZAoO7tL0
+        Hh7gvXbvZAoO7tL0:
+          _id: Hh7gvXbvZAoO7tL0
           modifiers:
-            - _id: VkLWp1hmqPmMjPqK
+            VkLWp1hmqPmMjPqK:
+              _id: VkLWp1hmqPmMjPqK
               formula: '-4'
               subTarget: allAttack
               target: attack
@@ -68,9 +70,11 @@ system:
   material:
     base:
       value: steel
-  price: 7000
+  price:
+    base: 7000
+    unit: gp
   properties:
-    sct: true
+    - sct
   sources:
     - id: PZO1123
       pages: '43'

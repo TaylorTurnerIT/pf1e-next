@@ -1,7 +1,7 @@
 _id: PMH2RqF2x1X4Baoj
 _key: '!items!PMH2RqF2x1X4Baoj'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/sling.png
 name: Halfling Stitched Sling
@@ -54,9 +54,12 @@ system:
   material:
     base:
       value: leather
+  price:
+    base: 0
+    unit: gp
   properties:
-    dis: true
-    trp: true
+    - dis
+    - trp
   sources:
     - id: PZO9415
       pages: '22'

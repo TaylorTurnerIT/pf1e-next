@@ -1,7 +1,7 @@
 _id: XTSl6uylr5zbtApx
 _key: '!items!XTSl6uylr5zbtApx'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: kcvTVAG7Ax7g3UcQ
 img: icons/weapons/artillery/ballista-wood-green.webp
 name: Arrow Springal
@@ -68,7 +68,9 @@ system:
   material:
     base:
       value: steel
-  price: 1000
+  price:
+    base: 1000
+    unit: gp
   size: huge
   sources:
     - id: PZO1118

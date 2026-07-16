@@ -1,7 +1,7 @@
 _id: CadEsVvAN7kdruSH
 _key: '!items!CadEsVvAN7kdruSH'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 4xIvyTbh6GAnTnPa
 img: icons/weapons/guns/gun-topbarrel.webp
 name: Thark Rifle
@@ -75,9 +75,11 @@ system:
   material:
     base:
       value: steel
-  price: 6500
+  price:
+    base: 6500
+    unit: gp
   properties:
-    spc: true
+    - spc
   sources:
     - id: DYN0032-E
       pages: '27'

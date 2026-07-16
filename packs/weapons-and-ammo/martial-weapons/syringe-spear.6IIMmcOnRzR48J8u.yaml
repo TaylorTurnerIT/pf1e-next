@@ -1,7 +1,7 @@
 _id: 6IIMmcOnRzR48J8u
 _key: '!items!6IIMmcOnRzR48J8u'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ojvASzhaCGmnx8xQ
 img: systems/pf1/icons/items/weapons/spear.png
 name: Syringe Spear
@@ -77,10 +77,12 @@ system:
   material:
     base:
       value: steel
-  price: 100
+  price:
+    base: 100
+    unit: gp
   properties:
-    brc: true
-    spc: true
+    - brc
+    - spc
   sources:
     - id: PZO9410
       pages: '5'

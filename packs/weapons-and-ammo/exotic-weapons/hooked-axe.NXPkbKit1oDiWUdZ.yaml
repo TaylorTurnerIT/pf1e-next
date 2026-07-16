@@ -1,7 +1,7 @@
 _id: NXPkbKit1oDiWUdZ
 _key: '!items!NXPkbKit1oDiWUdZ'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/axe-hooked.PNG
 name: Hooked Axe
@@ -46,11 +46,13 @@ system:
   material:
     base:
       value: steel
-  price: 20
+  price:
+    base: 20
+    unit: gp
   properties:
-    dis: true
-    prf: true
-    trp: true
+    - dis
+    - prf
+    - trp
   sources:
     - id: PZO1123
       pages: '20'

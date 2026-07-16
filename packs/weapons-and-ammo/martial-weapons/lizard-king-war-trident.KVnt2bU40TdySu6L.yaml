@@ -1,7 +1,7 @@
 _id: KVnt2bU40TdySu6L
 _key: '!items!KVnt2bU40TdySu6L'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ojvASzhaCGmnx8xQ
 img: icons/weapons/polearms/trident-silver-blue.webp
 name: Lizard King War Trident
@@ -82,9 +82,11 @@ system:
   material:
     base:
       value: steel
-  price: 20
+  price:
+    base: 20
+    unit: gp
   properties:
-    brc: true
+    - brc
   sources:
     - id: PZO1107
       pages: '38'

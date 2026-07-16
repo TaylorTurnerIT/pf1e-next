@@ -1,7 +1,7 @@
 _id: v5oMOHGuej5FrYqe
 _key: '!items!v5oMOHGuej5FrYqe'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 3BIbUnQy7dC6EWdX
 img: systems/pf1/icons/items/weapons/boarding-pike.png
 name: Boarding Pike
@@ -52,10 +52,12 @@ system:
   material:
     base:
       value: steel
-  price: 8
+  price:
+    base: 8
+    unit: gp
   properties:
-    brc: true
-    rch: true
+    - brc
+    - rch
   sources:
     - id: PZO9422
       pages: '19'

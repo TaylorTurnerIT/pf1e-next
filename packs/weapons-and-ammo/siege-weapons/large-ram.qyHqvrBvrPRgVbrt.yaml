@@ -1,7 +1,7 @@
 _id: qyHqvrBvrPRgVbrt
 _key: '!items!qyHqvrBvrPRgVbrt'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: kcvTVAG7Ax7g3UcQ
 img: systems/pf1/icons/items/weapons/dwarven-sphinx-hammer.PNG
 name: Large Ram
@@ -76,7 +76,9 @@ system:
   material:
     base:
       value: steel
-  price: 500
+  price:
+    base: 500
+    unit: gp
   size: lg
   sources:
     - id: PZO1118

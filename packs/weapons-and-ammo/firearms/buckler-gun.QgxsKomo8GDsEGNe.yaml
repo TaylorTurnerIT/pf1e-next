@@ -1,7 +1,7 @@
 _id: QgxsKomo8GDsEGNe
 _key: '!items!QgxsKomo8GDsEGNe'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 4xIvyTbh6GAnTnPa
 img: icons/weapons/guns/gun-pistol-wood.webp
 name: Buckler Gun
@@ -58,7 +58,9 @@ system:
   material:
     base:
       value: steel
-  price: 750
+  price:
+    base: 750
+    unit: gp
   sources:
     - id: PZO1123
       pages: '43'

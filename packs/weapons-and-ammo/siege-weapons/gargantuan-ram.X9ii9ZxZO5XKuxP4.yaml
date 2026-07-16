@@ -1,7 +1,7 @@
 _id: X9ii9ZxZO5XKuxP4
 _key: '!items!X9ii9ZxZO5XKuxP4'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: kcvTVAG7Ax7g3UcQ
 img: systems/pf1/icons/items/weapons/dwarven-sphinx-hammer.PNG
 name: Gargantuan Ram
@@ -76,7 +76,9 @@ system:
   material:
     base:
       value: steel
-  price: 2000
+  price:
+    base: 2000
+    unit: gp
   size: grg
   sources:
     - id: PZO1118

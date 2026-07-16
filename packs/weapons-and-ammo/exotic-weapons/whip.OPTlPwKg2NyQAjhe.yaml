@@ -1,7 +1,7 @@
 _id: OPTlPwKg2NyQAjhe
 _key: '!items!OPTlPwKg2NyQAjhe'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/whip.png
 name: Whip
@@ -54,13 +54,15 @@ system:
   material:
     base:
       value: leather
-  price: 1
+  price:
+    base: 1
+    unit: gp
   properties:
-    dis: true
-    fin: true
-    nnl: true
-    rch: true
-    trp: true
+    - dis
+    - fin
+    - nnl
+    - rch
+    - trp
   sources:
     - id: PZO1110
       pages: 143, 149

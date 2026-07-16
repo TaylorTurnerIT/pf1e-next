@@ -1,7 +1,7 @@
 _id: IuMbrWJqt6pLLmbz
 _key: '!items!IuMbrWJqt6pLLmbz'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ojvASzhaCGmnx8xQ
 img: icons/weapons/thrown/dart-feathered.webp
 name: Atlatl
@@ -53,7 +53,9 @@ system:
   material:
     base:
       value: steel
-  price: 2
+  price:
+    base: 2
+    unit: gp
   sources:
     - id: PZO9452
       pages: '0'

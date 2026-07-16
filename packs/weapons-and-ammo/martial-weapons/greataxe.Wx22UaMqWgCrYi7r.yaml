@@ -1,7 +1,7 @@
 _id: Wx22UaMqWgCrYi7r
 _key: '!items!Wx22UaMqWgCrYi7r'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ojvASzhaCGmnx8xQ
 img: systems/pf1/icons/items/weapons/greataxe.png
 name: Greataxe
@@ -49,7 +49,9 @@ system:
   material:
     base:
       value: steel
-  price: 20
+  price:
+    base: 20
+    unit: gp
   sources:
     - id: PZO1110
       pages: '143'

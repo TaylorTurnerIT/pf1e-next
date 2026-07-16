@@ -1,7 +1,7 @@
 _id: Du2nBZfVUxVgU644
 _key: '!items!Du2nBZfVUxVgU644'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ojvASzhaCGmnx8xQ
 img: systems/pf1/icons/items/weapons/knife-switchblade.png
 name: Switchblade Knife
@@ -47,9 +47,11 @@ system:
   material:
     base:
       value: steel
-  price: 5
+  price:
+    base: 5
+    unit: gp
   properties:
-    fin: true
+    - fin
   sources:
     - id: PZO9410
       pages: '5'

@@ -1,7 +1,7 @@
 _id: LWPBZON5AHSjxqXi
 _key: '!items!LWPBZON5AHSjxqXi'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ojvASzhaCGmnx8xQ
 img: systems/pf1/icons/items/weapons/throwing-arrow-cord.PNG
 name: Throwing Arrow Cord
@@ -52,6 +52,9 @@ system:
   material:
     base:
       value: steel
+  price:
+    base: 0
+    unit: gp
   sources:
     - id: PZO9452
       pages: '19'

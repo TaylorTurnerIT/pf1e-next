@@ -1,7 +1,7 @@
 _id: hHwOUIg2oTyV6vME
 _key: '!items!hHwOUIg2oTyV6vME'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 4xIvyTbh6GAnTnPa
 img: icons/weapons/guns/rifle-brown.webp
 name: Lawrence 1917 Flamethrower
@@ -84,7 +84,9 @@ system:
   material:
     base:
       value: steel
-  price: 800
+  price:
+    base: 800
+    unit: gp
   sources:
     - id: PZO9071
       pages: '64'

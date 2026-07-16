@@ -1,7 +1,7 @@
 _id: RSvRoQyG8GpS8vhH
 _key: '!items!RSvRoQyG8GpS8vhH'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 3BIbUnQy7dC6EWdX
 img: systems/pf1/icons/items/weapons/spiked-gauntlet.png
 name: Spiked Gauntlet
@@ -48,9 +48,11 @@ system:
   material:
     base:
       value: steel
-  price: 5
+  price:
+    base: 5
+    unit: gp
   properties:
-    fin: true
+    - fin
   sources:
     - id: PZO1110
       pages: 142, 146

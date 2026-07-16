@@ -1,7 +1,7 @@
 _id: 2mw29eyL5mzZgKqR
 _key: '!items!2mw29eyL5mzZgKqR'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ojvASzhaCGmnx8xQ
 img: systems/pf1/icons/items/weapons/trident.PNG
 name: Trident
@@ -72,9 +72,11 @@ system:
   material:
     base:
       value: steel
-  price: 15
+  price:
+    base: 15
+    unit: gp
   properties:
-    brc: true
+    - brc
   sources:
     - id: PZO1110
       pages: 142, 149

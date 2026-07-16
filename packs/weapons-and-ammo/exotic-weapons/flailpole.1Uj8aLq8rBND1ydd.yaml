@@ -1,7 +1,7 @@
 _id: 1Uj8aLq8rBND1ydd
 _key: '!items!1Uj8aLq8rBND1ydd'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/flail-pole.PNG
 name: Flailpole
@@ -47,11 +47,13 @@ system:
   material:
     base:
       value: steel
-  price: 15
+  price:
+    base: 15
+    unit: gp
   properties:
-    dis: true
-    rch: true
-    trp: true
+    - dis
+    - rch
+    - trp
   sources:
     - id: PZO9411
       pages: '22'

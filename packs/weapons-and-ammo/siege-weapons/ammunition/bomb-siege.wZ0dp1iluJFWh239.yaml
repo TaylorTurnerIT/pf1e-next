@@ -1,7 +1,7 @@
 _id: wZ0dp1iluJFWh239
 _key: '!items!wZ0dp1iluJFWh239'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: qfsb9ZX9dovZTP5T
 img: systems/pf1/icons/items/potions/magic-yellow.jpg
 name: Bomb (Siege)
@@ -23,7 +23,9 @@ system:
   hardness: 5
   hp:
     base: 1
-  price: 600
+  price:
+    base: 600
+    unit: gp
   sources:
     - id: PZO1118
       pages: '164'

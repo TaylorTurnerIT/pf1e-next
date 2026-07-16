@@ -1,7 +1,7 @@
 _id: 2vXORcAOiFLpgGNP
 _key: '!items!2vXORcAOiFLpgGNP'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/sanpkhang.png
 name: Sanpkhang
@@ -49,11 +49,13 @@ system:
   material:
     base:
       value: steel
-  price: 60
+  price:
+    base: 60
+    unit: gp
   properties:
-    fin: true
-    mnk: true
-    spc: true
+    - fin
+    - mnk
+    - spc
   sources:
     - id: PZO9481
       pages: '9'

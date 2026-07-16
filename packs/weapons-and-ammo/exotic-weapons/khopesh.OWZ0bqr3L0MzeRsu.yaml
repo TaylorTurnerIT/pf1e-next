@@ -1,7 +1,7 @@
 _id: OWZ0bqr3L0MzeRsu
 _key: '!items!OWZ0bqr3L0MzeRsu'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/khopesh.png
 name: Khopesh
@@ -48,9 +48,11 @@ system:
   material:
     base:
       value: steel
-  price: 20
+  price:
+    base: 20
+    unit: gp
   properties:
-    trp: true
+    - trp
   sources:
     - id: PZO1123
       pages: '20'

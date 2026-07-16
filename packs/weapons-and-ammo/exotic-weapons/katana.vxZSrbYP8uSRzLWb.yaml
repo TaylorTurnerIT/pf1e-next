@@ -1,7 +1,7 @@
 _id: vxZSrbYP8uSRzLWb
 _key: '!items!vxZSrbYP8uSRzLWb'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: icons/weapons/swords/sword-katana.webp
 name: Katana
@@ -50,9 +50,11 @@ system:
   material:
     base:
       value: steel
-  price: 50
+  price:
+    base: 50
+    unit: gp
   properties:
-    dea: true
+    - dea
   sources:
     - id: PZO1123
       pages: '20'

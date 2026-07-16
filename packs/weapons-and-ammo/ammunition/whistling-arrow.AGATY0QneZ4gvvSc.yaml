@@ -1,7 +1,7 @@
 _id: AGATY0QneZ4gvvSc
 _key: '!items!AGATY0QneZ4gvvSc'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 0gW0aJOeBes695zU
 img: systems/pf1/icons/items/weapons/arrow.PNG
 name: Whistling Arrow
@@ -17,7 +17,9 @@ system:
   hardness: 5
   hp:
     base: 1
-  price: 0.1
+  price:
+    base: 0.1
+    unit: gp
   quantity: 20
   sources:
     - id: PZO1123
@@ -30,7 +32,9 @@ system:
   tags:
     - Eastern
   unidentified:
-    price: 0.1
+    price:
+      base: 0.1
+      unit: gp
   weight:
     value: 0.15
 type: ammo

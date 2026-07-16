@@ -1,7 +1,7 @@
 _id: 6jcpvbj0JtD3PMc1
 _key: '!items!6jcpvbj0JtD3PMc1'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/crossbow-repeating.PNG
 name: Repeating Hand Crossbow
@@ -51,7 +51,9 @@ system:
   material:
     base:
       value: wood
-  price: 800
+  price:
+    base: 800
+    unit: gp
   sources:
     - id: PZO9452
       pages: '33'

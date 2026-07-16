@@ -1,7 +1,7 @@
 _id: 2NbFpmi1wz20yJxm
 _key: '!items!2NbFpmi1wz20yJxm'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 0gW0aJOeBes695zU
 img: icons/weapons/ammunition/arrows-bodkin-yellow-red.webp
 name: Kestros Dart
@@ -18,7 +18,9 @@ system:
   hardness: 5
   hp:
     base: 1
-  price: 0.5
+  price:
+    base: 0.5
+    unit: gp
   quantity: 10
   sources:
     - id: PZO1123

@@ -1,7 +1,7 @@
 _id: QC7quoAk2ng9DLJq
 _key: '!items!QC7quoAk2ng9DLJq'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: kcvTVAG7Ax7g3UcQ
 img: icons/weapons/artillery/cannon-simple.webp
 name: Cannon
@@ -55,7 +55,9 @@ system:
   material:
     base:
       value: steel
-  price: 6000
+  price:
+    base: 6000
+    unit: gp
   size: lg
   sources:
     - id: PZO1118

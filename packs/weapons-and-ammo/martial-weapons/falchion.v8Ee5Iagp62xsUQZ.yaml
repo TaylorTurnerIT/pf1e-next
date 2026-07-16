@@ -1,7 +1,7 @@
 _id: v8Ee5Iagp62xsUQZ
 _key: '!items!v8Ee5Iagp62xsUQZ'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ojvASzhaCGmnx8xQ
 img: systems/pf1/icons/items/weapons/falchion.PNG
 name: Falchion
@@ -48,7 +48,9 @@ system:
   material:
     base:
       value: steel
-  price: 75
+  price:
+    base: 75
+    unit: gp
   sources:
     - id: PZO1110
       pages: '143'

@@ -1,7 +1,7 @@
 _id: hvWgMofsY3heVbFo
 _key: '!items!hvWgMofsY3heVbFo'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/split-blade-sword.png
 name: Split-Blade Sword
@@ -50,11 +50,13 @@ system:
   material:
     base:
       value: steel
-  price: 200
+  price:
+    base: 200
+    unit: gp
   properties:
-    dis: true
-    spc: true
-    trp: true
+    - dis
+    - spc
+    - trp
   sources:
     - id: PZO9493
       pages: '30'

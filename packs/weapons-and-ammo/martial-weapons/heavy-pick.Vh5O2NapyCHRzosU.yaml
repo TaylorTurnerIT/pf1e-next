@@ -1,7 +1,7 @@
 _id: Vh5O2NapyCHRzosU
 _key: '!items!Vh5O2NapyCHRzosU'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ojvASzhaCGmnx8xQ
 img: systems/pf1/icons/items/weapons/pick-heavy.png
 name: Heavy Pick
@@ -46,7 +46,9 @@ system:
   material:
     base:
       value: steel
-  price: 8
+  price:
+    base: 8
+    unit: gp
   sources:
     - id: PZO1110
       pages: '142'

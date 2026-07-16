@@ -1,7 +1,7 @@
 _id: jv1jhEk1gPk6iPLv
 _key: '!items!jv1jhEk1gPk6iPLv'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: icons/weapons/swords/scimitar-guard.webp
 name: Bich'hwa
@@ -49,10 +49,12 @@ system:
   material:
     base:
       value: steel
-  price: 5
+  price:
+    base: 5
+    unit: gp
   properties:
-    fin: true
-    mnk: true
+    - fin
+    - mnk
   sources:
     - id: PZO1111
       pages: '209'

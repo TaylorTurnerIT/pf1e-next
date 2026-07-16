@@ -1,7 +1,7 @@
 _id: fzP5dhevEliYzAv4
 _key: '!items!fzP5dhevEliYzAv4'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 4xIvyTbh6GAnTnPa
 img: icons/weapons/guns/rifle-brown.webp
 name: Mosin-Nagant M1891 Rifle
@@ -60,7 +60,9 @@ system:
   material:
     base:
       value: steel
-  price: 500
+  price:
+    base: 500
+    unit: gp
   sources:
     - id: PZO9071
       pages: '64'

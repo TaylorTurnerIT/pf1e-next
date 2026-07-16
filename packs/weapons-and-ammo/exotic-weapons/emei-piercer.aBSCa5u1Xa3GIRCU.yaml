@@ -1,7 +1,7 @@
 _id: aBSCa5u1Xa3GIRCU
 _key: '!items!aBSCa5u1Xa3GIRCU'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: icons/weapons/fist/fist-knuckles-spiked-blue.webp
 name: Emei Piercer
@@ -48,10 +48,12 @@ system:
   material:
     base:
       value: steel
-  price: 3
+  price:
+    base: 3
+    unit: gp
   properties:
-    fin: true
-    spc: true
+    - fin
+    - spc
   sources:
     - id: PZO1123
       pages: '20'

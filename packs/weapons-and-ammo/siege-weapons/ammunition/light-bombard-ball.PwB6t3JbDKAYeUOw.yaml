@@ -1,7 +1,7 @@
 _id: PwB6t3JbDKAYeUOw
 _key: '!items!PwB6t3JbDKAYeUOw'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: qfsb9ZX9dovZTP5T
 img: icons/weapons/ammunition/shot-round-blue.webp
 name: Light Bombard Ball
@@ -15,7 +15,9 @@ system:
   hardness: 10
   hp:
     base: 10
-  price: 30
+  price:
+    base: 30
+    unit: gp
   sources:
     - id: PZO1118
       pages: '161'

@@ -1,7 +1,7 @@
 _id: WyvjmZSsYr9b8tY8
 _key: '!items!WyvjmZSsYr9b8tY8'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: qfsb9ZX9dovZTP5T
 img: icons/magic/earth/projectile-spiked-stone-boulder-brown.webp
 name: Heavy Catapult Stone
@@ -14,7 +14,9 @@ system:
   hardness: 5
   hp:
     base: 1
-  price: 25
+  price:
+    base: 25
+    unit: gp
   sources:
     - id: PZO1118
       pages: '160'

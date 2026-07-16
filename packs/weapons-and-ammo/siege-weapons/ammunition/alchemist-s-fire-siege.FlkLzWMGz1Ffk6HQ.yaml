@@ -1,7 +1,7 @@
 _id: FlkLzWMGz1Ffk6HQ
 _key: '!items!FlkLzWMGz1Ffk6HQ'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: qfsb9ZX9dovZTP5T
 img: systems/pf1/icons/items/potions/magic-red.jpg
 name: Alchemist's Fire (Siege)
@@ -25,7 +25,9 @@ system:
   hardness: 5
   hp:
     base: 1
-  price: 200
+  price:
+    base: 200
+    unit: gp
   sources:
     - id: PZO1118
       pages: '164'

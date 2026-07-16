@@ -1,7 +1,7 @@
 _id: 1PjjR6GnqwL3WzXT
 _key: '!items!1PjjR6GnqwL3WzXT'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 6XZWJB1Fu5AQ6KhP
 img: systems/pf1/icons/items/weapons/nunchaku.png
 name: Ikarikurusai, the Raging Cyclone
@@ -49,10 +49,12 @@ system:
         unchained:
           type: attack
       conditionals:
-        - _id: lzfXZggSBTUxerBq
+        lzfXZggSBTUxerBq:
+          _id: lzfXZggSBTUxerBq
           default: true
           modifiers:
-            - _id: ozJ44cjaVQwMvAbo
+            ozJ44cjaVQwMvAbo:
+              _id: ozJ44cjaVQwMvAbo
               critical: nonCrit
               damageType:
                 - electric
@@ -125,11 +127,13 @@ system:
   material:
     base:
       value: wood
-  price: 90308
+  price:
+    base: 90308
+    unit: gp
   properties:
-    blc: true
-    dis: true
-    mnk: true
+    - blc
+    - dis
+    - mnk
   resizing: true
   sources:
     - id: PZO9054
@@ -139,6 +143,9 @@ system:
     - Eastern
   unidentified:
     name: Sansetsukon
+    price:
+      base: 0
+      unit: gp
   weaponGroups:
     - flails
     - monk

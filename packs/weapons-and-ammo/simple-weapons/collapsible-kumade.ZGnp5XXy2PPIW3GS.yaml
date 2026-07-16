@@ -1,7 +1,7 @@
 _id: ZGnp5XXy2PPIW3GS
 _key: '!items!ZGnp5XXy2PPIW3GS'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 3BIbUnQy7dC6EWdX
 img: systems/pf1/icons/items/weapons/kumade.png
 name: Collapsible Kumade
@@ -51,9 +51,11 @@ system:
   material:
     base:
       value: steel
-  price: 10
+  price:
+    base: 10
+    unit: gp
   properties:
-    grp: true
+    - grp
   sources:
     - id: PZO9455
       pages: '19'

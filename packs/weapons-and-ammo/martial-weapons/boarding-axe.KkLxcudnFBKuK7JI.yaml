@@ -1,7 +1,7 @@
 _id: KkLxcudnFBKuK7JI
 _key: '!items!KkLxcudnFBKuK7JI'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ojvASzhaCGmnx8xQ
 img: systems/pf1/icons/items/weapons/boarding-axe.PNG
 name: Boarding Axe
@@ -48,9 +48,11 @@ system:
   material:
     base:
       value: steel
-  price: 6
+  price:
+    base: 6
+    unit: gp
   properties:
-    fin: true
+    - fin
   sources:
     - id: PZO9481
       pages: '8'

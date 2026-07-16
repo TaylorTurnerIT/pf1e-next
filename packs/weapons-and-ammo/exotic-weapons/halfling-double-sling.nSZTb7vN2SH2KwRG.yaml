@@ -1,7 +1,7 @@
 _id: nSZTb7vN2SH2KwRG
 _key: '!items!nSZTb7vN2SH2KwRG'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/sling-double.png
 name: Halfling Double Sling
@@ -63,7 +63,9 @@ system:
   material:
     base:
       value: leather
-  price: 10
+  price:
+    base: 10
+    unit: gp
   sources:
     - id: PZO9415
       pages: '22'

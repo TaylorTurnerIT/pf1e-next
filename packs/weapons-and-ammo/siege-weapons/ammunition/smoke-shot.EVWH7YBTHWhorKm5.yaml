@@ -1,7 +1,7 @@
 _id: EVWH7YBTHWhorKm5
 _key: '!items!EVWH7YBTHWhorKm5'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: qfsb9ZX9dovZTP5T
 img: systems/pf1/icons/items/potions/magic-yellow.jpg
 name: Smoke Shot
@@ -22,7 +22,9 @@ system:
   hardness: 5
   hp:
     base: 1
-  price: 250
+  price:
+    base: 250
+    unit: gp
   sources:
     - id: PZO1118
       pages: '164'

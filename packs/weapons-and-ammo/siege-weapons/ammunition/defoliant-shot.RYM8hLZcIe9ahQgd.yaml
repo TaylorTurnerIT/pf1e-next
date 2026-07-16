@@ -1,7 +1,7 @@
 _id: RYM8hLZcIe9ahQgd
 _key: '!items!RYM8hLZcIe9ahQgd'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: qfsb9ZX9dovZTP5T
 img: systems/pf1/icons/items/potions/magic-yellow.jpg
 name: Defoliant Shot
@@ -27,7 +27,9 @@ system:
   hardness: 5
   hp:
     base: 1
-  price: 300
+  price:
+    base: 300
+    unit: gp
   sources:
     - id: PZO9276
       pages: '39'

@@ -1,7 +1,7 @@
 _id: bR7EZEJNOVa2E9i6
 _key: '!items!bR7EZEJNOVa2E9i6'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 0gW0aJOeBes695zU
 img: icons/containers/ammunition/bullets-belt.webp
 name: Dragoon Cartridge
@@ -24,7 +24,9 @@ system:
   hardness: 5
   hp:
     base: 1
-  price: 30
+  price:
+    base: 30
+    unit: gp
   recoverChance: 0
   sources:
     - id: PZO1136

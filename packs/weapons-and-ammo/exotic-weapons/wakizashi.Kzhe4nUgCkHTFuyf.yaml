@@ -1,7 +1,7 @@
 _id: Kzhe4nUgCkHTFuyf
 _key: '!items!Kzhe4nUgCkHTFuyf'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: icons/weapons/swords/sword-katana.webp
 name: Wakizashi
@@ -49,10 +49,12 @@ system:
   material:
     base:
       value: steel
-  price: 35
+  price:
+    base: 35
+    unit: gp
   properties:
-    dea: true
-    fin: true
+    - dea
+    - fin
   sources:
     - id: PZO1123
       pages: '20'

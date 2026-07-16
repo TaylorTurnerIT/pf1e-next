@@ -1,7 +1,7 @@
 _id: pRzR6YPVwzDi0JwP
 _key: '!items!pRzR6YPVwzDi0JwP'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/battle-poi.png
 name: Battle Poi
@@ -50,9 +50,11 @@ system:
   material:
     base:
       value: steel
-  price: 5
+  price:
+    base: 5
+    unit: gp
   properties:
-    fin: true
+    - fin
   sources:
     - id: PZO9410
       pages: '2'

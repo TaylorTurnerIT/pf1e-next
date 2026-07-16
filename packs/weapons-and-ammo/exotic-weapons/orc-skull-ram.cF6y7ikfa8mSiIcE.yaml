@@ -1,7 +1,7 @@
 _id: cF6y7ikfa8mSiIcE
 _key: '!items!cF6y7ikfa8mSiIcE'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/orc-skull-ram.png
 name: Orc Skull Ram
@@ -50,9 +50,11 @@ system:
   material:
     base:
       value: steel
-  price: 15
+  price:
+    base: 15
+    unit: gp
   properties:
-    rch: true
+    - rch
   sources:
     - id: PZO9455
       pages: '19'

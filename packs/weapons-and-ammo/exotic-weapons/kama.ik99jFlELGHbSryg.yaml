@@ -1,7 +1,7 @@
 _id: ik99jFlELGHbSryg
 _key: '!items!ik99jFlELGHbSryg'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/kama.png
 name: Kama
@@ -47,11 +47,13 @@ system:
   material:
     base:
       value: steel
-  price: 2
+  price:
+    base: 2
+    unit: gp
   properties:
-    fin: true
-    mnk: true
-    trp: true
+    - fin
+    - mnk
+    - trp
   sources:
     - id: PZO1110
       pages: 143, 146

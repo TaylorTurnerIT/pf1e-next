@@ -1,7 +1,7 @@
 _id: Fkt9Z6CdwJpgRqsY
 _key: '!items!Fkt9Z6CdwJpgRqsY'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: kcvTVAG7Ax7g3UcQ
 img: icons/weapons/artillery/ballista-wood-green.webp
 name: Rocket Springal
@@ -69,7 +69,9 @@ system:
   material:
     base:
       value: steel
-  price: 6000
+  price:
+    base: 6000
+    unit: gp
   size: huge
   sources:
     - id: PZO1118

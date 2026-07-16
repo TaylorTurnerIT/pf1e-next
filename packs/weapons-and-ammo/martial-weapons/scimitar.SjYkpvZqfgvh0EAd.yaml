@@ -1,7 +1,7 @@
 _id: SjYkpvZqfgvh0EAd
 _key: '!items!SjYkpvZqfgvh0EAd'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ojvASzhaCGmnx8xQ
 img: systems/pf1/icons/items/weapons/scimitar.PNG
 name: Scimitar
@@ -46,7 +46,9 @@ system:
   material:
     base:
       value: steel
-  price: 15
+  price:
+    base: 15
+    unit: gp
   sources:
     - id: PZO1110
       pages: '142'

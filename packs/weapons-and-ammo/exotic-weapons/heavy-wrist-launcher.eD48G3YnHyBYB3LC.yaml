@@ -1,7 +1,7 @@
 _id: eD48G3YnHyBYB3LC
 _key: '!items!eD48G3YnHyBYB3LC'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/wrist-launcher.PNG
 name: Heavy Wrist Launcher
@@ -48,7 +48,9 @@ system:
   material:
     base:
       value: steel
-  price: 250
+  price:
+    base: 250
+    unit: gp
   sources:
     - id: PZO1134
       pages: '232'

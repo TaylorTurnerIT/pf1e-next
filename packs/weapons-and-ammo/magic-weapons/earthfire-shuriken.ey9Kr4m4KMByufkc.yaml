@@ -1,7 +1,7 @@
 _id: ey9Kr4m4KMByufkc
 _key: '!items!ey9Kr4m4KMByufkc'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 6XZWJB1Fu5AQ6KhP
 img: icons/skills/ranged/shuriken-thrown-orange.webp
 name: Earthfire Shuriken
@@ -21,10 +21,12 @@ system:
         unchained:
           type: attack
       conditionals:
-        - _id: Q5lr2CzqG1Nd6vIp
+        Q5lr2CzqG1Nd6vIp:
+          _id: Q5lr2CzqG1Nd6vIp
           default: true
           modifiers:
-            - _id: 2Ibrtx6Bw8r56fh2
+            2Ibrtx6Bw8r56fh2:
+              _id: 2Ibrtx6Bw8r56fh2
               critical: nonCrit
               damageType:
                 - fire
@@ -88,9 +90,11 @@ system:
   material:
     base:
       value: steel
-  price: 400
+  price:
+    base: 400
+    unit: gp
   properties:
-    mnk: true
+    - mnk
   sources:
     - id: PZO9050
       pages: '60'
@@ -99,7 +103,9 @@ system:
     - Eastern
   unidentified:
     name: Shuriken with Vulcano Image
-    price: 1
+    price:
+      base: 1
+      unit: gp
   weaponGroups:
     - monk
     - thrown

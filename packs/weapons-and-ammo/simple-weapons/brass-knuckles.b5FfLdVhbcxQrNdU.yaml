@@ -1,7 +1,7 @@
 _id: b5FfLdVhbcxQrNdU
 _key: '!items!b5FfLdVhbcxQrNdU'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 3BIbUnQy7dC6EWdX
 img: systems/pf1/icons/items/weapons/brass-knuckles.PNG
 name: Brass Knuckles
@@ -50,11 +50,13 @@ system:
   material:
     base:
       value: steel
-  price: 1
+  price:
+    base: 1
+    unit: gp
   properties:
-    fin: true
-    mnk: true
-    spc: true
+    - fin
+    - mnk
+    - spc
   sources:
     - id: PZO1123
       pages: '17'

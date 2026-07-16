@@ -1,7 +1,7 @@
 _id: 6S3DVUP2kyWPREt0
 _key: '!items!6S3DVUP2kyWPREt0'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: qfsb9ZX9dovZTP5T
 img: systems/pf1/icons/items/potions/magic-green.jpg
 name: Plague Bundle (Siege)
@@ -20,7 +20,9 @@ system:
   hardness: 5
   hp:
     base: 1
-  price: 80
+  price:
+    base: 80
+    unit: gp
   sources:
     - id: PZO1118
       pages: '164'

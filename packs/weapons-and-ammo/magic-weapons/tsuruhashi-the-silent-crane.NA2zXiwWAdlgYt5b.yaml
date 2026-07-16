@@ -1,7 +1,7 @@
 _id: NA2zXiwWAdlgYt5b
 _key: '!items!NA2zXiwWAdlgYt5b'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 6XZWJB1Fu5AQ6KhP
 img: systems/pf1/icons/items/weapons/sai.png
 name: Tsuruhashi, the Silent Crane
@@ -103,11 +103,13 @@ system:
       value: steel
     normal:
       value: adamantine
-  price: 16101
+  price:
+    base: 16101
+    unit: gp
   properties:
-    dis: true
-    fin: true
-    mnk: true
+    - dis
+    - fin
+    - mnk
   sources:
     - id: PZO9054
       pages: '61'
@@ -116,6 +118,9 @@ system:
     - Eastern
   unidentified:
     name: Adorned Sai with Grinning Skulls
+    price:
+      base: 0
+      unit: gp
   weaponGroups:
     - monk
   weaponSubtype: light

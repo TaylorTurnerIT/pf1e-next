@@ -1,7 +1,7 @@
 _id: 5xOwEtugqeDjUkAG
 _key: '!items!5xOwEtugqeDjUkAG'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/thorn-bracer.png
 name: Thorn Bracer
@@ -49,9 +49,11 @@ system:
   material:
     base:
       value: leather
-  price: 30
+  price:
+    base: 30
+    unit: gp
   properties:
-    fin: true
+    - fin
   sources:
     - id: PZO1111
       pages: '209'

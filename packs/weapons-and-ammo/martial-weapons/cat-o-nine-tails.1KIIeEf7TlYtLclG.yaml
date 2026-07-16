@@ -1,7 +1,7 @@
 _id: 1KIIeEf7TlYtLclG
 _key: '!items!1KIIeEf7TlYtLclG'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ojvASzhaCGmnx8xQ
 img: systems/pf1/icons/items/weapons/cat-o-nine-tails.png
 name: Cat-o'-Nine-Tails
@@ -46,11 +46,13 @@ system:
   material:
     base:
       value: steel
-  price: 1
+  price:
+    base: 1
+    unit: gp
   properties:
-    dis: true
-    fin: true
-    nnl: true
+    - dis
+    - fin
+    - nnl
   sources:
     - id: PZO9481
       pages: '8'

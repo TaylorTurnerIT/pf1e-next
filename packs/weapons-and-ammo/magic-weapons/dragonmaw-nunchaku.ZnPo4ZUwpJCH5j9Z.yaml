@@ -1,7 +1,7 @@
 _id: ZnPo4ZUwpJCH5j9Z
 _key: '!items!ZnPo4ZUwpJCH5j9Z'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 6XZWJB1Fu5AQ6KhP
 img: systems/pf1/icons/items/weapons/nunchaku.png
 name: Dragonmaw Nunchaku
@@ -145,11 +145,13 @@ system:
   material:
     base:
       value: steel
-  price: 29902
+  price:
+    base: 29902
+    unit: gp
   properties:
-    dis: true
-    fin: true
-    mnk: true
+    - dis
+    - fin
+    - mnk
   sources:
     - id: PZO9053
       pages: '60'
@@ -158,7 +160,9 @@ system:
     - Eastern
   unidentified:
     name: Decorated Nunchaku with Dragon Motif
-    price: 2
+    price:
+      base: 2
+      unit: gp
   weaponGroups:
     - flails
     - monk

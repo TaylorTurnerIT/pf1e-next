@@ -1,7 +1,7 @@
 _id: cLA0y1lyV3YDAmLf
 _key: '!items!cLA0y1lyV3YDAmLf'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ojvASzhaCGmnx8xQ
 img: systems/pf1/icons/items/weapons/javelin.PNG
 name: Phaleros
@@ -51,7 +51,9 @@ system:
   material:
     base:
       value: steel
-  price: 5
+  price:
+    base: 5
+    unit: gp
   sources:
     - id: PZO9285
       pages: '12'

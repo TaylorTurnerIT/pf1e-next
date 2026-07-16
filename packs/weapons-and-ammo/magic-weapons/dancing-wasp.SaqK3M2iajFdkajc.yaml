@@ -1,7 +1,7 @@
 _id: SaqK3M2iajFdkajc
 _key: '!items!SaqK3M2iajFdkajc'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 6XZWJB1Fu5AQ6KhP
 img: systems/pf1/icons/items/weapons/scythe.PNG
 name: Dancing Wasp
@@ -127,20 +127,24 @@ system:
   material:
     base:
       value: steel
-  price: 12392
+  price:
+    base: 12392
+    unit: gp
   properties:
-    dbl: true
-    grp: true
-    mnk: true
-    rch: true
-    trp: true
+    - dbl
+    - grp
+    - mnk
+    - rch
+    - trp
   sources:
     - id: PZO9049
       pages: '60'
   subType: exotic
   unidentified:
     name: Kusarigama
-    price: 12
+    price:
+      base: 12
+      unit: gp
   weaponGroups:
     - double
     - flails

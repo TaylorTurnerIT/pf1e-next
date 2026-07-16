@@ -1,7 +1,7 @@
 _id: DGp5B70pcMEfcnqx
 _key: '!items!DGp5B70pcMEfcnqx'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/blowgun.PNG
 name: Dan Bong
@@ -48,12 +48,14 @@ system:
   material:
     base:
       value: steel
-  price: 0.1
+  price:
+    base: 0.1
+    unit: gp
   properties:
-    blc: true
-    fin: true
-    mnk: true
-    spc: true
+    - blc
+    - fin
+    - mnk
+    - spc
   sources:
     - id: PZO1123
       pages: '20'

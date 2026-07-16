@@ -1,7 +1,7 @@
 _id: Ata6ajiY9wuAnBLB
 _key: '!items!Ata6ajiY9wuAnBLB'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ojvASzhaCGmnx8xQ
 img: systems/pf1/icons/items/weapons/shortbow.PNG
 name: Shortbow
@@ -54,7 +54,9 @@ system:
   material:
     base:
       value: wood
-  price: 30
+  price:
+    base: 30
+    unit: gp
   sources:
     - id: PZO1110
       pages: 143, 148

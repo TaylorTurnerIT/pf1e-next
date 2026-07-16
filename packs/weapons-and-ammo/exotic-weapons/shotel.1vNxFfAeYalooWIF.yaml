@@ -1,7 +1,7 @@
 _id: 1vNxFfAeYalooWIF
 _key: '!items!1vNxFfAeYalooWIF'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/shotel.png
 name: Shotel
@@ -51,9 +51,11 @@ system:
   material:
     base:
       value: steel
-  price: 30
+  price:
+    base: 30
+    unit: gp
   properties:
-    prf: true
+    - prf
   sources:
     - id: PZO1123
       pages: '20'

@@ -1,7 +1,7 @@
 _id: oAb9EXEzaLRGfYxL
 _key: '!items!oAb9EXEzaLRGfYxL'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 3BIbUnQy7dC6EWdX
 img: systems/pf1/icons/items/weapons/sickle.png
 name: Sickle
@@ -48,10 +48,12 @@ system:
   material:
     base:
       value: steel
-  price: 6
+  price:
+    base: 6
+    unit: gp
   properties:
-    fin: true
-    trp: true
+    - fin
+    - trp
   sources:
     - id: PZO1110
       pages: '142'

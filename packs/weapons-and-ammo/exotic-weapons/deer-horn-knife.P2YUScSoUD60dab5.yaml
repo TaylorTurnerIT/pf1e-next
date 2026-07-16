@@ -1,7 +1,7 @@
 _id: P2YUScSoUD60dab5
 _key: '!items!P2YUScSoUD60dab5'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/knife-deer-horn.png
 name: Deer Horn Knife
@@ -75,11 +75,13 @@ system:
   material:
     base:
       value: steel
-  price: 10
+  price:
+    base: 10
+    unit: gp
   properties:
-    blc: true
-    fin: true
-    mnk: true
+    - blc
+    - fin
+    - mnk
   sources:
     - id: PZO9455
       pages: '19'

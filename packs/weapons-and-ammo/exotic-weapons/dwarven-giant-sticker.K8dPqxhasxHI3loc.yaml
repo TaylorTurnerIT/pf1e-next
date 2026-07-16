@@ -1,7 +1,7 @@
 _id: K8dPqxhasxHI3loc
 _key: '!items!K8dPqxhasxHI3loc'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/dwarven-giant-sticker.PNG
 name: Dwarven Giant-Sticker
@@ -49,10 +49,12 @@ system:
   material:
     base:
       value: steel
-  price: 25
+  price:
+    base: 25
+    unit: gp
   properties:
-    brc: true
-    rch: true
+    - brc
+    - rch
   sources:
     - id: PZO9491
       pages: '8'

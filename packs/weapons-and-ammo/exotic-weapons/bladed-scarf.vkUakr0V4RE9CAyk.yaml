@@ -1,7 +1,7 @@
 _id: vkUakr0V4RE9CAyk
 _key: '!items!vkUakr0V4RE9CAyk'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/bladed-scarf.PNG
 name: Bladed Scarf
@@ -54,11 +54,13 @@ system:
   material:
     base:
       value: steel
-  price: 12
+  price:
+    base: 12
+    unit: gp
   properties:
-    dis: true
-    fin: true
-    trp: true
+    - dis
+    - fin
+    - trp
   sources:
     - id: PZO9425
       pages: '14'

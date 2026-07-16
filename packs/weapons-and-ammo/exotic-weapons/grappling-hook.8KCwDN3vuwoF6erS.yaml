@@ -1,7 +1,7 @@
 _id: 8KCwDN3vuwoF6erS
 _key: '!items!8KCwDN3vuwoF6erS'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/grappling-hook.png
 name: Grappling Hook
@@ -62,9 +62,11 @@ system:
   material:
     base:
       value: steel
-  price: 6
+  price:
+    base: 6
+    unit: gp
   properties:
-    grp: true
+    - grp
   sources:
     - id: PZO9422
       pages: '19'

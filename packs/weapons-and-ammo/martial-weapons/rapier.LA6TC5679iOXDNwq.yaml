@@ -1,7 +1,7 @@
 _id: LA6TC5679iOXDNwq
 _key: '!items!LA6TC5679iOXDNwq'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ojvASzhaCGmnx8xQ
 img: systems/pf1/icons/items/weapons/rapier.PNG
 name: Rapier
@@ -48,9 +48,11 @@ system:
   material:
     base:
       value: steel
-  price: 20
+  price:
+    base: 20
+    unit: gp
   properties:
-    fin: true
+    - fin
   sources:
     - id: PZO1110
       pages: 142, 148

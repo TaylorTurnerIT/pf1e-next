@@ -1,7 +1,7 @@
 _id: J0zfGICU57qryKxj
 _key: '!items!J0zfGICU57qryKxj'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 6XZWJB1Fu5AQ6KhP
 img: icons/weapons/sickles/scythe-bone-green-fire.webp
 name: Reaver's Scythe
@@ -33,9 +33,11 @@ system:
         unchained:
           type: attack
       conditionals:
-        - _id: loCUXuli0ihmYAhA
+        loCUXuli0ihmYAhA:
+          _id: loCUXuli0ihmYAhA
           modifiers:
-            - _id: t60aERrzOv60B5pI
+            t60aERrzOv60B5pI:
+              _id: t60aERrzOv60B5pI
               critical: nonCrit
               damageType:
                 - untyped
@@ -99,15 +101,20 @@ system:
   material:
     base:
       value: steel
-  price: 80318
+  price:
+    base: 80318
+    unit: gp
   properties:
-    trp: true
+    - trp
   sources:
     - id: PZO1115
       pages: '325'
   subType: martial
   unidentified:
     name: Black-bladed Scythe
+    price:
+      base: 0
+      unit: gp
   weaponGroups:
     - bladesHeavy
   weaponSubtype: 2h

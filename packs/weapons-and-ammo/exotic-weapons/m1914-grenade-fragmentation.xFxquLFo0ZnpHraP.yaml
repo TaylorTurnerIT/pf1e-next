@@ -1,7 +1,7 @@
 _id: xFxquLFo0ZnpHraP
 _key: '!items!xFxquLFo0ZnpHraP'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: icons/weapons/thrown/bomb-fuse-black.webp
 name: M1914 Grenade (Fragmentation)
@@ -54,9 +54,11 @@ system:
   material:
     base:
       value: steel
-  price: 75
+  price:
+    base: 75
+    unit: gp
   properties:
-    spc: true
+    - spc
   sources:
     - id: PZO9071
       pages: '64'

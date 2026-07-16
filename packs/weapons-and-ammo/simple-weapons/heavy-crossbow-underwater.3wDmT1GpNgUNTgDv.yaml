@@ -1,7 +1,7 @@
 _id: 3wDmT1GpNgUNTgDv
 _key: '!items!3wDmT1GpNgUNTgDv'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 3BIbUnQy7dC6EWdX
 img: systems/pf1/icons/items/weapons/crossbow-heavy.PNG
 name: Heavy Crossbow (Underwater)
@@ -80,7 +80,9 @@ system:
   material:
     base:
       value: wood
-  price: 100
+  price:
+    base: 100
+    unit: gp
   sources:
     - id: PZO9452
       pages: '0'

@@ -1,7 +1,7 @@
 _id: ru3xxm4XDuUI4rE1
 _key: '!items!ru3xxm4XDuUI4rE1'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 0gW0aJOeBes695zU
 img: icons/tools/laboratory/powder-red.webp
 name: Alchemical Cartridge (Flare)
@@ -32,7 +32,9 @@ system:
   hardness: 5
   hp:
     base: 1
-  price: 10
+  price:
+    base: 10
+    unit: gp
   recoverChance: 0
   sources:
     - id: PZO1123

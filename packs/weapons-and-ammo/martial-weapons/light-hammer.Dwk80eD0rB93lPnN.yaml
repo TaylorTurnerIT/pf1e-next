@@ -1,7 +1,7 @@
 _id: Dwk80eD0rB93lPnN
 _key: '!items!Dwk80eD0rB93lPnN'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ojvASzhaCGmnx8xQ
 img: systems/pf1/icons/items/weapons/hammer-light.PNG
 name: Light Hammer
@@ -72,9 +72,11 @@ system:
   material:
     base:
       value: steel
-  price: 1
+  price:
+    base: 1
+    unit: gp
   properties:
-    fin: true
+    - fin
   sources:
     - id: PZO1110
       pages: '142'

@@ -1,7 +1,7 @@
 _id: XCLQKtU665jMBcJj
 _key: '!items!XCLQKtU665jMBcJj'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/javelin.PNG
 name: Stormshaft Javelin
@@ -49,9 +49,11 @@ system:
   material:
     base:
       value: steel
-  price: 35
+  price:
+    base: 35
+    unit: gp
   properties:
-    spc: true
+    - spc
   sources:
     - id: PZO9481
       pages: '9'

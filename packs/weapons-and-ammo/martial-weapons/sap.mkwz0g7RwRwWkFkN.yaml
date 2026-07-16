@@ -1,7 +1,7 @@
 _id: mkwz0g7RwRwWkFkN
 _key: '!items!mkwz0g7RwRwWkFkN'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ojvASzhaCGmnx8xQ
 img: systems/pf1/icons/items/weapons/sap.png
 name: Sap
@@ -47,10 +47,12 @@ system:
   material:
     base:
       value: steel
-  price: 1
+  price:
+    base: 1
+    unit: gp
   properties:
-    fin: true
-    nnl: true
+    - fin
+    - nnl
   sources:
     - id: PZO1110
       pages: '142'

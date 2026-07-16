@@ -1,7 +1,7 @@
 _id: xhPucgZMigwv8AwE
 _key: '!items!xhPucgZMigwv8AwE'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: kcvTVAG7Ax7g3UcQ
 img: icons/sundries/misc/ladder-improvised.webp
 name: Escalade Ladder, Colossal
@@ -31,7 +31,9 @@ system:
   material:
     base:
       value: steel
-  price: 250
+  price:
+    base: 250
+    unit: gp
   size: col
   sources:
     - id: PZO1118

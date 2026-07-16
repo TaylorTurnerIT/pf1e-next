@@ -1,7 +1,7 @@
 _id: s0LFk8Jk5CsgOj7V
 _key: '!items!s0LFk8Jk5CsgOj7V'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 3BIbUnQy7dC6EWdX
 img: systems/pf1/icons/items/weapons/spear.png
 name: Spear
@@ -72,9 +72,11 @@ system:
   material:
     base:
       value: steel
-  price: 2
+  price:
+    base: 2
+    unit: gp
   properties:
-    brc: true
+    - brc
   sources:
     - id: PZO1110
       pages: 142, 148

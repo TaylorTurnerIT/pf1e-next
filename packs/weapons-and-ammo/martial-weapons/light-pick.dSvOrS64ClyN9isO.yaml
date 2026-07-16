@@ -1,7 +1,7 @@
 _id: dSvOrS64ClyN9isO
 _key: '!items!dSvOrS64ClyN9isO'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ojvASzhaCGmnx8xQ
 img: systems/pf1/icons/items/weapons/pick-light.PNG
 name: Light Pick
@@ -45,9 +45,11 @@ system:
   material:
     base:
       value: steel
-  price: 4
+  price:
+    base: 4
+    unit: gp
   properties:
-    fin: true
+    - fin
   sources:
     - id: PZO1110
       pages: '142'

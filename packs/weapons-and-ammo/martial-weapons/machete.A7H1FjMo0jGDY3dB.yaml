@@ -1,7 +1,7 @@
 _id: A7H1FjMo0jGDY3dB
 _key: '!items!A7H1FjMo0jGDY3dB'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ojvASzhaCGmnx8xQ
 img: systems/pf1/icons/items/weapons/machete.PNG
 name: Machete
@@ -47,9 +47,11 @@ system:
   material:
     base:
       value: steel
-  price: 10
+  price:
+    base: 10
+    unit: gp
   properties:
-    fin: true
+    - fin
   sources:
     - id: PZO9455
       pages: '19'

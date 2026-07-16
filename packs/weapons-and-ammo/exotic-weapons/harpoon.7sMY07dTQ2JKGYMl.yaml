@@ -1,7 +1,7 @@
 _id: 7sMY07dTQ2JKGYMl
 _key: '!items!7sMY07dTQ2JKGYMl'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/harpoon.PNG
 name: Harpoon
@@ -79,10 +79,12 @@ system:
   material:
     base:
       value: steel
-  price: 5
+  price:
+    base: 5
+    unit: gp
   properties:
-    grp: true
-    spc: true
+    - grp
+    - spc
   sources:
     - id: PZO1123
       pages: '20'
