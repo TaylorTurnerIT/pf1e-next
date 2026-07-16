@@ -1,7 +1,7 @@
 _id: p4nCf0Vtyf8Pcz4r
 _key: '!tables!p4nCf0Vtyf8Pcz4r'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 displayRoll: true
 formula: 1d100
 img: icons/svg/d20-black.svg
@@ -13,7 +13,7 @@ results:
     _stats:
       coreVersion: '13.346'
     img: icons/svg/d20-black.svg
-    name: '-2 Cursed Sword'
+    name: -2 Cursed Sword
     range:
       - 1
       - 2
