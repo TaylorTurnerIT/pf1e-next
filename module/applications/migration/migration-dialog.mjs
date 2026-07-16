@@ -12,30 +12,19 @@ export class MigrationDialog extends HandlebarsApplicationMixin(ApplicationV2) {
    *
    * @type {MigrationState}
    */
-  migrationState;
+  migrationState = this.options.stateTracker;
   /**
    * Autoclose migration dialog once done
    *
    * @type {boolean}
    */
-  autoClose;
+  autoClose = this.options.autoClose ?? false;
   /**
    * Ignore documents with appropriate migration marker.
    *
    * @type {boolean}
    */
-  fastMigration;
-
-  constructor(options) {
-    super(options);
-
-    this.migrationState = options.stateTracker;
-
-    this.autoClose = options.autoClose ?? false;
-    this.fastMigration = options.fast ?? true;
-
-    this.migrationState.callbacks[this.appId] = this._onMigration.bind(this);
-  }
+  fastMigration = this.options.fast ?? true;
 
   /**
    * @override
@@ -49,7 +38,6 @@ export class MigrationDialog extends HandlebarsApplicationMixin(ApplicationV2) {
 
   /** @hidden */
   static DEFAULT_OPTIONS = {
-    tag: "form",
     classes: ["pf1", "migration"],
     window: {
       icon: "fa-solid fa-file-circle-check",
@@ -82,9 +70,13 @@ export class MigrationDialog extends HandlebarsApplicationMixin(ApplicationV2) {
    * @param {object} options
    */
   async _prepareContext(options) {
-    await super._prepareContext(options);
-
     return this.migrationState;
+  }
+
+  async _onFirstRender(context, options) {
+    super._onFirstRender(context, options);
+
+    this.migrationState.callbacks[this.appId] ??= this._onMigration.bind(this);
   }
 
   /**
