@@ -1,7 +1,7 @@
 _id: Qw1reTTMiymJbFt6
 _key: '!items!Qw1reTTMiymJbFt6'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Devilbound (Accuser)
 system:
@@ -65,20 +65,19 @@ system:
       once per day with a 100% chance of success. The devil remains for 1 hour.
       The creature's caster level or Hit Dice, whichever is higher, determines
       the most powerful kind of devil it can summon and the effective spell
-      level of this ability, according to the following table.<br /><br
-      /></p><table><tbody><tr><td><p><strong>Caster
+      level of this ability, according to the following
+      table.<br><br></p><table><tbody><tr><td><p><strong>Caster
       Level</strong></p></td><td><p><strong>Devil</strong></p></td><td><p><strong>Spell
       Level</strong></p></td></tr><tr><td><p>3rd</p></td><td><p>Lemure</p></td><td><p>2nd</p></td></tr><tr><td><p>9th</p></td><td><p>Bearded
       devil</p></td><td><p>5th</p></td></tr><tr><td><p>11th</p></td><td><p>Erinyes</p></td><td><p>6th</p></td></tr><tr><td><p>13th</p></td><td><p>Bone
       devil</p></td><td><p>7th</p></td></tr><tr><td><p>15th</p></td><td><p>Barbed
       devil</p></td><td><p>8th</p></td></tr><tr><td><p>17th</p></td><td><p>Ice
-      devil</p></td><td><p>9th</p></td></tr></tbody></table><p><br
-      /><strong>Spell-Like Abilities:</strong> The creature gains the following
-      spell-like abilities, depending on the kind of devil it is bound to. The
-      creature uses its Hit Dice or caster level, whichever is higher, as the
-      caster level for its spell-like abilities. Save DCs are based on the
-      creature's Intelligence, Wisdom, or Charisma, whichever is
-      highest.</p><p><em>Accuser</em>:
+      devil</p></td><td><p>9th</p></td></tr></tbody></table><p><br><strong>Spell-Like
+      Abilities:</strong> The creature gains the following spell-like abilities,
+      depending on the kind of devil it is bound to. The creature uses its Hit
+      Dice or caster level, whichever is higher, as the caster level for its
+      spell-like abilities. Save DCs are based on the creature's Intelligence,
+      Wisdom, or Charisma, whichever is highest.</p><p><em>Accuser</em>:
       3/day—@UUID[Compendium.pf1.spells.Item.6kmkxepwgsbta6ui],
       @UUID[Compendium.pf1.spells.Item.oylikodnyku2zewu] (self only),
       @UUID[Compendium.pf1.spells.Item.vxi9c3xwa83xthka]</p><p><strong>Abilities:</strong>

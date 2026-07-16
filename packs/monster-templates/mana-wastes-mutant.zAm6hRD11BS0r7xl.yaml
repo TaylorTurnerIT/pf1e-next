@@ -1,7 +1,7 @@
 _id: zAm6hRD11BS0r7xl
 _key: '!items!zAm6hRD11BS0r7xl'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Mana Wastes Mutant
 system:
@@ -29,19 +29,19 @@ system:
   crOffset: '1'
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br /><b>Simple Template</b>
-      No<br /><b>Usable with Summons</b> No</p><p>The magic-warping effects of
-      the Mana Wastes often extend to the very life force of creatures who
-      wander the trackless deserts. The dangerous radiations of magic gone afoul
-      infuse the bodies and essences of these wanderers. Those who spend too
-      much time in the Spellscar Desert or the wasteland's other treacherous
-      environs occasionally fall prey to the deadly energies that persist in
-      these regions, and their bodies gradually decay more and more until they
-      are so far removed from their original forms that they can be described
-      only as mutants. These twisted and degenerate creatures roam in packs
-      throughout the Mana Wastes.</p><p>Because those who succumb to the Mana
-      Wastes' mutagenic effects often hail from the Grand Duchy of Alkenstar or
-      one of its smaller holdings in the region, numerous humanoid mutants are
+      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
+      No<br><b>Usable with Summons</b> No</p><p>The magic-warping effects of the
+      Mana Wastes often extend to the very life force of creatures who wander
+      the trackless deserts. The dangerous radiations of magic gone afoul infuse
+      the bodies and essences of these wanderers. Those who spend too much time
+      in the Spellscar Desert or the wasteland's other treacherous environs
+      occasionally fall prey to the deadly energies that persist in these
+      regions, and their bodies gradually decay more and more until they are so
+      far removed from their original forms that they can be described only as
+      mutants. These twisted and degenerate creatures roam in packs throughout
+      the Mana Wastes.</p><p>Because those who succumb to the Mana Wastes'
+      mutagenic effects often hail from the Grand Duchy of Alkenstar or one of
+      its smaller holdings in the region, numerous humanoid mutants are
       proficient in the use of firearms, having learned to wield the weapons in
       place of the unpredictable forces of magic. Those who manage to actually
       secure a powerful weapon from one of the dwarven arms factories in the
@@ -117,7 +117,7 @@ system:
       feet.</p><p><b>Deformities:</b> In addition to its special abilities
       listed above, a Mana Wastes mutant gains one of the following deformities
       from its transformation (roll a 1d4 to randomly determine the
-      deformity).<br /><br /></p>
+      deformity).<br><br></p>
 
       <table>
 
@@ -173,7 +173,7 @@ system:
 
       </table>
 
-      <p><br /><b>Abilities:</b> Increase from the base creature as follows: Str
+      <p><br><b>Abilities:</b> Increase from the base creature as follows: Str
       +2, Con +2, Cha –2.</p><p><b>Skills:</b> A Mana Wastes mutant gains Climb,
       Intimidate, Stealth, and Survival as class skills.</p>
   subType: template

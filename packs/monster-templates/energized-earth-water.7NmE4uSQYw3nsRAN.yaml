@@ -1,7 +1,7 @@
 _id: 7NmE4uSQYw3nsRAN
 _key: '!items!7NmE4uSQYw3nsRAN'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Energized (Earth, Water)
 system:
@@ -24,51 +24,51 @@ system:
   crOffset: '2'
   description:
     value: >-
-      <p><strong>Acquired/Inherited Template</strong> Acquired<br
-      /><strong>Simple Template</strong> No<br /><strong>Usable with
-      Summons</strong> No</p><p>Most golems are animated by an elemental spirit
-      bound within a constructed body, but some creators build their golems with
-      a greater purpose in mind. An energized golem is infused with the raw
-      elemental energy of the elemental spirit used to animate it, granting it
-      increased strength and agility and a host of supernatural
-      powers.</p><p>"Energized" is an acquired template that can be added to any
-      golem (referred to hereafter as the base creature). An energized golem
-      uses all the base creature’s statistics and special abilities except as
-      noted here. Save DCs are equal to 10 + half the energized golem’s Hit Dice
-      + the energized golem’s Constitution modifier.</p><p><strong>Challenge
-      Rating:</strong> Base creature’s CR + 2.</p><p><em>Aura (Su): </em>An
-      energized golem radiates one of the elemental energy auras described
-      below. All creatures within 5 feet of the energized golem take 1d6 points
-      of energy damage at the beginning of the golem’s turn. Each type of
-      elemental aura generates an additional effect within this range, as is
-      described below. For every 10 Hit Dice the energized golem has, the range
-      of the aura extends by 5 feet and it deals an additional 1d6 points of
-      energy damage. The type of energy damage and any additional effects of the
-      aura are determined by the elemental overcharge special
-      quality.</p><p><em>Blizzard:</em> The frigid temperatures surrounding the
-      energized golem deal an additional amount of nonlethal damage equal to the
-      damage dice of its elemental aura to all creatures within range each
-      round. A creature can attempt a Fortitude save to negate this additional
-      nonlethal damage. Creatures that take any amount of nonlethal damage from
-      this effect are fatigued. If a target is already fatigued, it is instead
-      exhausted. The fatigued or exhaustion condition persists until the
-      creature recovers from the nonlethal damage.</p><p><em>Caustic Mist:</em>
-      A poisonous miasma emanates from the energized golem, afflicting those
-      within range each round with a deadly toxin that rapidly destroys flesh,
-      muscle, and organs alike. Poison (Ex): Aura—inhaled; save Fort; frequency
-      1/round for 6 rounds; effect 1 Str, 1 Dex, and 1 Con damage; cure 2
-      saves.</p><p><em>Immolation:</em> The extreme heat surrounding the
-      energized golem causes each creature and unattended object within range to
-      catch fire unless it succeeds at a Reflex save. Each affected creature or
-      item takes an additional amount of fire damage equal to the number of
-      damage dice for the energized golem’s elemental aura immediately and each
-      round thereafter as long as it remains within the aura. A creature or
-      object that has caught on fire but moves outside of the aura instead takes
-      1d6 points of fire damage each round and can attempt another Reflex save
-      each round to extinguish the flames.</p><p><em>Swirling Winds:</em>
-      Powerful winds surround the energized golem, buffeting creatures within
-      range and dealing an additional amount of bludgeoning damage equal to the
-      damage dice of its elemental aura. These winds otherwise function as a
+      <p><strong>Acquired/Inherited Template</strong> Acquired<br><strong>Simple
+      Template</strong> No<br><strong>Usable with Summons</strong> No</p><p>Most
+      golems are animated by an elemental spirit bound within a constructed
+      body, but some creators build their golems with a greater purpose in mind.
+      An energized golem is infused with the raw elemental energy of the
+      elemental spirit used to animate it, granting it increased strength and
+      agility and a host of supernatural powers.</p><p>"Energized" is an
+      acquired template that can be added to any golem (referred to hereafter as
+      the base creature). An energized golem uses all the base creature’s
+      statistics and special abilities except as noted here. Save DCs are equal
+      to 10 + half the energized golem’s Hit Dice + the energized golem’s
+      Constitution modifier.</p><p><strong>Challenge Rating:</strong> Base
+      creature’s CR + 2.</p><p><em>Aura (Su): </em>An energized golem radiates
+      one of the elemental energy auras described below. All creatures within 5
+      feet of the energized golem take 1d6 points of energy damage at the
+      beginning of the golem’s turn. Each type of elemental aura generates an
+      additional effect within this range, as is described below. For every 10
+      Hit Dice the energized golem has, the range of the aura extends by 5 feet
+      and it deals an additional 1d6 points of energy damage. The type of energy
+      damage and any additional effects of the aura are determined by the
+      elemental overcharge special quality.</p><p><em>Blizzard:</em> The frigid
+      temperatures surrounding the energized golem deal an additional amount of
+      nonlethal damage equal to the damage dice of its elemental aura to all
+      creatures within range each round. A creature can attempt a Fortitude save
+      to negate this additional nonlethal damage. Creatures that take any amount
+      of nonlethal damage from this effect are fatigued. If a target is already
+      fatigued, it is instead exhausted. The fatigued or exhaustion condition
+      persists until the creature recovers from the nonlethal
+      damage.</p><p><em>Caustic Mist:</em> A poisonous miasma emanates from the
+      energized golem, afflicting those within range each round with a deadly
+      toxin that rapidly destroys flesh, muscle, and organs alike. Poison (Ex):
+      Aura—inhaled; save Fort; frequency 1/round for 6 rounds; effect 1 Str, 1
+      Dex, and 1 Con damage; cure 2 saves.</p><p><em>Immolation:</em> The
+      extreme heat surrounding the energized golem causes each creature and
+      unattended object within range to catch fire unless it succeeds at a
+      Reflex save. Each affected creature or item takes an additional amount of
+      fire damage equal to the number of damage dice for the energized golem’s
+      elemental aura immediately and each round thereafter as long as it remains
+      within the aura. A creature or object that has caught on fire but moves
+      outside of the aura instead takes 1d6 points of fire damage each round and
+      can attempt another Reflex save each round to extinguish the
+      flames.</p><p><em>Swirling Winds:</em> Powerful winds surround the
+      energized golem, buffeting creatures within range and dealing an
+      additional amount of bludgeoning damage equal to the damage dice of its
+      elemental aura. These winds otherwise function as a
       @UUID[Compendium.pf1.spells.Item.cnuin981hdq7ryit]{gust of wind} spell. An
       affected creature can attempt a Reflex save to negate this additional
       damage, but a successful Fortitude save is required to negate the <em>gust
@@ -105,8 +105,8 @@ system:
       creation. Its natural attacks deal 1d6 points of energy damage for every 6
       Hit Dice the golem has. The type of damage dealt, the golem’s immunity,
       and its aura are based on the elemental spirit bound to the golem during
-      its creation, as listed on the table below.<br /><br
-      /></p><table><tbody><tr><td><p><strong>Elemental</strong></p></td><td><p><strong>Energy</strong></p></td><td><p><strong>Aura</strong></p></td><td><p><strong>Discharge
+      its creation, as listed on the table
+      below.<br><br></p><table><tbody><tr><td><p><strong>Elemental</strong></p></td><td><p><strong>Energy</strong></p></td><td><p><strong>Aura</strong></p></td><td><p><strong>Discharge
       Effect (Saving Throw
       Type)</strong></p></td></tr><tr><td><p>Air</p></td><td><p>Electricity</p></td><td><p>Swirling
       winds</p></td><td><p>Stunned for 1 round

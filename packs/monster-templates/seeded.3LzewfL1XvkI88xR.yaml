@@ -1,7 +1,7 @@
 _id: 3LzewfL1XvkI88xR
 _key: '!items!3LzewfL1XvkI88xR'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Seeded
 system:
@@ -29,15 +29,15 @@ system:
   crOffset: '1'
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Inherited<br /><b>Simple
-      Template</b> No<br /><b>Usable with Summons</b> No</p><p>Though the Great
-      Old One Xhamen-Dor lies halfdormant where its bloated body crashed
-      millennia ago, virtually nothing can prevent it from seeking new hosts to
-      infect. The most common means by which one might contract this infestation
-      is through nightmares that brush against Xhamen-Dor’s influence in the
-      Dimension of Dreams, after which the Inmost Blot can track victims and
-      infest their thoughts, slowly and painfully driving them mad. Less common
-      is direct exposure to one of the Great Old One’s vine-choked thralls: the
+      <p><b>Acquired/Inherited Template</b> Inherited<br><b>Simple Template</b>
+      No<br><b>Usable with Summons</b> No</p><p>Though the Great Old One
+      Xhamen-Dor lies halfdormant where its bloated body crashed millennia ago,
+      virtually nothing can prevent it from seeking new hosts to infect. The
+      most common means by which one might contract this infestation is through
+      nightmares that brush against Xhamen-Dor’s influence in the Dimension of
+      Dreams, after which the Inmost Blot can track victims and infest their
+      thoughts, slowly and painfully driving them mad. Less common is direct
+      exposure to one of the Great Old One’s vine-choked thralls: the
       seeded.</p><p>Xhamen-Dor feeds upon a victim’s force of personality, and
       as a result, only a select few who meet its inscrutable criteria are even
       able to contract the seedborne consumption disease that turns one into a

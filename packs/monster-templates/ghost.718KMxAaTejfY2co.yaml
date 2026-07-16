@@ -1,7 +1,7 @@
 _id: 718KMxAaTejfY2co
 _key: '!items!718KMxAaTejfY2co'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Ghost
 system:
@@ -39,7 +39,7 @@ system:
       type: untyped
     njfnkfir:
       _id: njfnkfir
-      formula: '-max(0, @ac.natural.total)'
+      formula: -max(0, @ac.natural.total)
       target: nac
       type: untyped
     pt7io8qj:

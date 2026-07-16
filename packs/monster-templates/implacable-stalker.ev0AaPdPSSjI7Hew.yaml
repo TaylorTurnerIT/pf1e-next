@@ -1,7 +1,7 @@
 _id: ev0AaPdPSSjI7Hew
 _key: '!items!ev0AaPdPSSjI7Hew'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Implacable Stalker
 system:
@@ -38,8 +38,8 @@ system:
   crOffset: '2'
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br /><b>Simple Template</b>
-      No<br /><b>Usable with Summons</b> No</p><p>Implacable stalkers embody
+      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
+      No<br><b>Usable with Summons</b> No</p><p>Implacable stalkers embody
       murderous predation. They not only revel in hunting down and killing their
       victims in gory, brutal fashion, but they draw supernatural strength and
       power from their victims’ fear and terror. They look similar to other

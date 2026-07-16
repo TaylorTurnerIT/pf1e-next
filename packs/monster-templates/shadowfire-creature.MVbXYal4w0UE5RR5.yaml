@@ -1,7 +1,7 @@
 _id: MVbXYal4w0UE5RR5
 _key: '!items!MVbXYal4w0UE5RR5'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Shadowfire Creature
 system:
@@ -24,33 +24,32 @@ system:
   crOffset: '1'
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Inherited<br /><b>Simple
-      Template</b> No<br /><b>Usable with Summons</b> No</p><p>Created through
-      rituals that suffused elemental fire with the dark corruption of shadow,
-      shadowfire creatures were spawned from the evil cult led by Yarrix (see
-      page 103). Cruelly transformed from their true forms by their ancient
-      creators, they flicker between existence and nothingness, reality and
-      oblivion, feeding on pain and flame and the screams of those who dare
-      stand against them.</p><p>"Shadowfire creature" is an inherited template
-      that can be applied to any creature that has the shadow creature template
-      (Pathfinder RPG Bestiary 4 238) and 5 or more Hit Dice, referred to
-      hereafter as the base creature. It retains all the special abilities of
-      the base creature, except as noted here.</p><p><b>CR:</b> Same as the base
-      creature + 1.</p><p><b>Type:</b> The shadowfire creature gains the
-      elemental and fire subtypes if it does not already have them. Do not
-      recalculate the creature’s base attack bonus, saves, or skill
-      ranks.</p><p><b>Defensive Abilities:</b> A shadowfire creature gains
-      immunity to fire and cold, and loses any vulnerability it has to fire or
-      cold. In addition, a shadowfire creature gains the following defensive
-      abilities.</p><p><em>Fire Absorption (Su): </em>A shadowfire creature
-      regains 1 hit point for each point of fire damage it would take from
-      normal fire, a flaming weapon, or magical fire were it not immune. Any hit
-      points gained above the shadowfire creature’s full normal hit point total
-      are temporary hit points that disappear after 5
-      minutes.</p><p><em>Incorporeal Step (Su):</em> When a shadowfire creature
-      moves, it gains the incorporeal subtype and special ability, including a
-      deflection bonus to AC equal to its Charisma bonus. It loses the
-      incorporeal subtype and special ability when it stops
+      <p><b>Acquired/Inherited Template</b> Inherited<br><b>Simple Template</b>
+      No<br><b>Usable with Summons</b> No</p><p>Created through rituals that
+      suffused elemental fire with the dark corruption of shadow, shadowfire
+      creatures were spawned from the evil cult led by Yarrix (see page 103).
+      Cruelly transformed from their true forms by their ancient creators, they
+      flicker between existence and nothingness, reality and oblivion, feeding
+      on pain and flame and the screams of those who dare stand against
+      them.</p><p>"Shadowfire creature" is an inherited template that can be
+      applied to any creature that has the shadow creature template (Pathfinder
+      RPG Bestiary 4 238) and 5 or more Hit Dice, referred to hereafter as the
+      base creature. It retains all the special abilities of the base creature,
+      except as noted here.</p><p><b>CR:</b> Same as the base creature +
+      1.</p><p><b>Type:</b> The shadowfire creature gains the elemental and fire
+      subtypes if it does not already have them. Do not recalculate the
+      creature’s base attack bonus, saves, or skill ranks.</p><p><b>Defensive
+      Abilities:</b> A shadowfire creature gains immunity to fire and cold, and
+      loses any vulnerability it has to fire or cold. In addition, a shadowfire
+      creature gains the following defensive abilities.</p><p><em>Fire
+      Absorption (Su): </em>A shadowfire creature regains 1 hit point for each
+      point of fire damage it would take from normal fire, a flaming weapon, or
+      magical fire were it not immune. Any hit points gained above the
+      shadowfire creature’s full normal hit point total are temporary hit points
+      that disappear after 5 minutes.</p><p><em>Incorporeal Step (Su):</em> When
+      a shadowfire creature moves, it gains the incorporeal subtype and special
+      ability, including a deflection bonus to AC equal to its Charisma bonus.
+      It loses the incorporeal subtype and special ability when it stops
       moving.</p><p><b>Special Attacks:</b> A shadowfire creature gains the
       following special attack.</p><p><em>Shadow Touch (Su): </em>A shadowfire
       creature’s touch chills the target and saps away its life energy. All of a

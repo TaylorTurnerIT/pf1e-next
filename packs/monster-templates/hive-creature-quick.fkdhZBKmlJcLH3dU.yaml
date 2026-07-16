@@ -1,7 +1,7 @@
 _id: fkdhZBKmlJcLH3dU
 _key: '!items!fkdhZBKmlJcLH3dU'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Hive Creature (Quick)
 system:
@@ -74,9 +74,9 @@ system:
   crOffset: '1'
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br /><b>Simple Template</b>
-      Yes<br /><b>Usable with Summons</b> No</p><p>While a creature infested by
-      a hive corruption usually becomes a warrior, mutations can create hive
+      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
+      Yes<br><b>Usable with Summons</b> No</p><p>While a creature infested by a
+      hive corruption usually becomes a warrior, mutations can create hive
       creatures that retain the capabilities of the original
       creatures.</p><p><b>Quick Rules:</b> +3 to AC; +1 on rolls based on Str,
       Dex, and Con; –3 on rolls based on Cha; +1 hp/ HD; two claw attacks that

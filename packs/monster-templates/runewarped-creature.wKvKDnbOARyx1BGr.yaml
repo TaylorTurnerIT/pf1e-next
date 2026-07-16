@@ -1,7 +1,7 @@
 _id: wKvKDnbOARyx1BGr
 _key: '!items!wKvKDnbOARyx1BGr'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Runewarped Creature
 system:
@@ -34,8 +34,8 @@ system:
   crOffset: '1'
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br /><b>Simple Template</b>
-      No<br /><b>Usable with Summons</b> No</p><p>Before Alaznist created the
+      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
+      No<br><b>Usable with Summons</b> No</p><p>Before Alaznist created the
       first <a
       href="https://aonprd.com/MonsterDisplay.aspx?ItemName=Sinspawn">sinspawn</a>
       through the use of her runewell, she experimented with several techniques

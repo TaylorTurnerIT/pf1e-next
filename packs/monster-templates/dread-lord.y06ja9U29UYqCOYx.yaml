@@ -1,7 +1,7 @@
 _id: y06ja9U29UYqCOYx
 _key: '!items!y06ja9U29UYqCOYx'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Dread Lord
 system:
@@ -24,8 +24,8 @@ system:
   crOffset: '1'
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Both<br /><b>Simple Template</b>
-      No<br /><b>Usable with Summons</b> No</p><p>Dread lords are intrinsically
+      <p><b>Acquired/Inherited Template</b> Both<br><b>Simple Template</b>
+      No<br><b>Usable with Summons</b> No</p><p>Dread lords are intrinsically
       tied to the territories they inhabit, either through ancestry or by
       claiming them in costly battle. Ambitious and cunning in their pursuit of
       land and glory, once dread lords attain their goals of conquest, they

@@ -1,7 +1,7 @@
 _id: Au8SQCFtLfSv3u9Y
 _key: '!items!Au8SQCFtLfSv3u9Y'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Haunted Construct
 system:
@@ -24,41 +24,41 @@ system:
   crOffset: '1'
   description:
     value: >-
-      <p><strong>Acquired/Inherited Template</strong> Acquired<br
-      /><strong>Simple Template</strong> No<br /><strong>Usable with
-      Summons</strong> No</p><p>On the border between Xa Hoi and Nagajor, near
-      the caldera of Mount Kumijinja, a cave system leads deep into the
-      Darklands. The locals call it the Clicking Caverns, for scouts report
-      seeing strange clockwork warriors creeping out of the caves at night in
-      search of living creatures. Deep beneath those caves is the clockwork
-      necropolis of Pan Majang, a constantly transforming edifice that houses
-      the sadistic, flesh-eating spirits of a forgotten race. These spirits now
-      possess and haunt the constructs they once used as slaves.</p><p>A haunted
-      construct is formed when a soul does not continue to Pharasma’s Spire and
-      is instead drawn to an existing construct in a desperate attempt to
-      continue living. Often malevolent and cruel, these souls seek to inflict
-      harm on the living and invite them to join in their tortured
-      existence.</p><p>"Haunted construct" is an acquired template that can be
-      added to any construct (referred to hereafter as the base creature). A
-      haunted construct retains all the base creature’s statistics and special
-      abilities except as noted here.</p><p><strong>Challenge Rating:</strong>
-      Base creature’s CR + 1.</p><p><strong>Alignment:</strong> Any evil, most
-      commonly neutral evil.</p><p><strong>Armor Class:</strong> A haunted
-      construct gains a +1 deflection bonus to AC.</p><p><strong>Defensive
-      Abilities:</strong> Haunted constructs gain channel resistance
-      +4.</p><p><strong>Special Qualities:</strong> A haunted construct gains
-      the following special qualities.</p><p><em>Infused Soul (Su):</em> A
-      haunted construct is infused with the soul of a creature who died nearby.
-      The soul provides the haunted construct a semblance of unlife as a ghostly
-      apparition surrounds its body and controls its actions. This allows the
-      haunted construct to apply its Charisma modifier as a bonus on Fortitude
-      saves, and it gains a number of bonus hit points per Hit Die equal to its
-      Charisma bonus. A haunted construct is healed by negative energy and
-      harmed by positive energy as if it were an undead creature. It reacts to
-      magical and supernatural effects, such as <em>detect undead</em> and
-      <em>searing light</em>, as if it were an undead creature.</p><p><em>Unholy
-      Beacon (Su): </em>Haunted constructs act as a focal point for negative
-      energy, exuding a constant 20-foot aura that functions as the spell
+      <p><strong>Acquired/Inherited Template</strong> Acquired<br><strong>Simple
+      Template</strong> No<br><strong>Usable with Summons</strong> No</p><p>On
+      the border between Xa Hoi and Nagajor, near the caldera of Mount
+      Kumijinja, a cave system leads deep into the Darklands. The locals call it
+      the Clicking Caverns, for scouts report seeing strange clockwork warriors
+      creeping out of the caves at night in search of living creatures. Deep
+      beneath those caves is the clockwork necropolis of Pan Majang, a
+      constantly transforming edifice that houses the sadistic, flesh-eating
+      spirits of a forgotten race. These spirits now possess and haunt the
+      constructs they once used as slaves.</p><p>A haunted construct is formed
+      when a soul does not continue to Pharasma’s Spire and is instead drawn to
+      an existing construct in a desperate attempt to continue living. Often
+      malevolent and cruel, these souls seek to inflict harm on the living and
+      invite them to join in their tortured existence.</p><p>"Haunted construct"
+      is an acquired template that can be added to any construct (referred to
+      hereafter as the base creature). A haunted construct retains all the base
+      creature’s statistics and special abilities except as noted
+      here.</p><p><strong>Challenge Rating:</strong> Base creature’s CR +
+      1.</p><p><strong>Alignment:</strong> Any evil, most commonly neutral
+      evil.</p><p><strong>Armor Class:</strong> A haunted construct gains a +1
+      deflection bonus to AC.</p><p><strong>Defensive Abilities:</strong>
+      Haunted constructs gain channel resistance +4.</p><p><strong>Special
+      Qualities:</strong> A haunted construct gains the following special
+      qualities.</p><p><em>Infused Soul (Su):</em> A haunted construct is
+      infused with the soul of a creature who died nearby. The soul provides the
+      haunted construct a semblance of unlife as a ghostly apparition surrounds
+      its body and controls its actions. This allows the haunted construct to
+      apply its Charisma modifier as a bonus on Fortitude saves, and it gains a
+      number of bonus hit points per Hit Die equal to its Charisma bonus. A
+      haunted construct is healed by negative energy and harmed by positive
+      energy as if it were an undead creature. It reacts to magical and
+      supernatural effects, such as <em>detect undead</em> and <em>searing
+      light</em>, as if it were an undead creature.</p><p><em>Unholy Beacon
+      (Su): </em>Haunted constructs act as a focal point for negative energy,
+      exuding a constant 20-foot aura that functions as the spell
       @UUID[Compendium.pf1.spells.Item.ffsr22oaciurke4e]{desecrate}.
       Additionally, undead creatures within the aura gain the benefits of the
       haunted construct’s damage resistance or hardness, if

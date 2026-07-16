@@ -1,7 +1,7 @@
 _id: IAocAOv9UKqcxa7u
 _key: '!items!IAocAOv9UKqcxa7u'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Graveknight
 system:
@@ -102,7 +102,7 @@ system:
       channel resistance +4; DR 10/magic; and immunity to cold, electricity, and
       any additional energy type noted by its ruinous revivification special
       quality. A graveknight also gains spell resistance equal to its augmented
-      CR + 11.<br />The graveknight also gains the following
+      CR + 11.<br>The graveknight also gains the following
       ability.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.YBursVLw25ljmNkQ
       inline=true]</p></li></ul><p><strong>Attacks:</strong> A graveknight gains
       a slam attack if the base creature didn't have one. Damage for the slam

@@ -1,29 +1,28 @@
 _id: DrNBs1L4eGk3PGBD
 _key: '!items!DrNBs1L4eGk3PGBD'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Waxwork
 system:
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Inherited<br /><b>Simple
-      Template</b> No<br /><b>Usable with Summons</b> No</p><p>The practice of
-      making sculptures from wax dates back to the earliest humanoid
-      civilizations. Only the medium of wax can so closely duplicate the
-      transparency of skin. Often, creators use powerful magic to house an
-      animating spirit within the wax model. A created waxwork creature obeys
-      the commands of its creator. Rarely, a wax sculpture animates of it own
-      accord—the result of nearby magic suffusing the wax or a lost spirit in
-      search of a corporeal form. Such waxwork creatures are
-      uncontrolled.</p><p>A waxwork creature is the same size as the creature it
-      duplicates, but weighs only half as much.</p><p>"Waxwork" is an inherited
-      template that can be added to any Tiny or larger corporeal creature (other
-      than a construct or ooze), referred to hereafter as the base
-      creature.</p><p><b>Challenge Rating:</b> Depends on Hit Dice, as
-      follows.</p>
+      <p><b>Acquired/Inherited Template</b> Inherited<br><b>Simple Template</b>
+      No<br><b>Usable with Summons</b> No</p><p>The practice of making
+      sculptures from wax dates back to the earliest humanoid civilizations.
+      Only the medium of wax can so closely duplicate the transparency of skin.
+      Often, creators use powerful magic to house an animating spirit within the
+      wax model. A created waxwork creature obeys the commands of its creator.
+      Rarely, a wax sculpture animates of it own accord—the result of nearby
+      magic suffusing the wax or a lost spirit in search of a corporeal form.
+      Such waxwork creatures are uncontrolled.</p><p>A waxwork creature is the
+      same size as the creature it duplicates, but weighs only half as
+      much.</p><p>"Waxwork" is an inherited template that can be added to any
+      Tiny or larger corporeal creature (other than a construct or ooze),
+      referred to hereafter as the base creature.</p><p><b>Challenge Rating:</b>
+      Depends on Hit Dice, as follows.</p>
 
-      <hr />
+      <hr>
 
       <table>
 
@@ -116,7 +115,7 @@ system:
       <p>If the creature is larger or smaller than Medium, adjust the CR
       according to the table below.</p>
 
-      <hr />
+      <hr>
 
       <table>
 

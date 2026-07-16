@@ -1,7 +1,7 @@
 _id: gMtxmfemM0rZFyZO
 _key: '!items!gMtxmfemM0rZFyZO'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Primordial
 system:
@@ -42,7 +42,7 @@ system:
       (including all the spell-like abilities of lower-Hit Die primordial
       creatures), each available 1/day. The DCs of any saves against these
       abilities are equal to 10 + the primordial creature’s Charisma bonus +
-      spell level.</p><hr /><table><tbody><tr><td><p><strong>Hit
+      spell level.</p><hr><table><tbody><tr><td><p><strong>Hit
       Dice</strong></p></td><td><p><strong>DR</strong></p></td><td><p><strong>Spell-Like
       Abilities</strong></p></td></tr><tr><td><p>1-4</p></td><td><p>-</p></td><td><p>@UUID[Compendium.pf1.spells.Item.zymaptg3vmnvfvxl]</p></td></tr><tr><td><p>5-10</p></td><td><p>5/cold
       iron</p></td><td><p>@UUID[Compendium.pf1.spells.Item.bl71og1gklwncmt7]</p></td></tr><tr><td><p>11+</p></td><td><p>10/cold

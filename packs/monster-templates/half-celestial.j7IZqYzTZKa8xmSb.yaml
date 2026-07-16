@@ -1,7 +1,7 @@
 _id: j7IZqYzTZKa8xmSb
 _key: '!items!j7IZqYzTZKa8xmSb'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Half-Celestial
 system:
@@ -96,8 +96,8 @@ system:
       number of spell-like abilities depending on its Hit Dice. Unless otherwise
       noted, an ability is usable once per day. Caster level equals the
       creature's HD (or the caster evel of the base creature's spell-like
-      abilities, whichever is higher).</p><hr
-      /><table><tbody><tr><td><p><strong>HD</strong></p></td><td><p><strong>Abilities</strong></p></td></tr><tr><td><p>1–2</p></td><td><p>@UUID[Compendium.pf1.spells.Item.skgjjub1hng29nwo]<em>
+      abilities, whichever is
+      higher).</p><hr><table><tbody><tr><td><p><strong>HD</strong></p></td><td><p><strong>Abilities</strong></p></td></tr><tr><td><p>1–2</p></td><td><p>@UUID[Compendium.pf1.spells.Item.skgjjub1hng29nwo]<em>
       </em>3/day,
       @UUID[Compendium.pf1.spells.Item.wa0zb2pncesmm9lz]</p></td></tr><tr><td><p>3–4</p></td><td><p>@UUID[Compendium.pf1.spells.Item.ibk7jrc5rwubpia6],
       @UUID[Compendium.pf1.spells.Item.tr7m97npkbgm4wp7]</p></td></tr><tr><td><p>5–6</p></td><td><p>@UUID[Compendium.pf1.spells.Item.norn02g8zdsspf2j],
@@ -106,13 +106,13 @@ system:
       </em>3/day,
       @UUID[Compendium.pf1.spells.Item.vxmp5prgw5fj4h6f]</p></td></tr><tr><td><p>15–16</p></td><td><p>@UUID[Compendium.pf1.spells.Item.q2r6jrgsbwjgssdg]</p></td></tr><tr><td><p>17–18</p></td><td><p>@UUID[Compendium.pf1.spells.Item.mi52crelhwuy6bmp]<em>
       </em>(celestials
-      only)</p></td></tr><tr><td><p>19–20</p></td><td><p>@UUID[Compendium.pf1.spells.Item.thh46ghi51lrl3cl]</p></td></tr></tbody></table><hr
-      /><p><br /><strong>Abilities:</strong> A half-celestial gains a +4 bonus
-      on three ability scores of its choice and a +2 bonus on the other
-      three.</p><p><strong>Skills:</strong> A half-celestial with racial Hit
-      Dice has skill points per racial Hit Die equal to 6 + its Intelligence
-      modifier. Racial class skills are unchanged from the base creature's.
-      Skill ranks from class levels are unaffected.</p>
+      only)</p></td></tr><tr><td><p>19–20</p></td><td><p>@UUID[Compendium.pf1.spells.Item.thh46ghi51lrl3cl]</p></td></tr></tbody></table><hr><p><br><strong>Abilities:</strong>
+      A half-celestial gains a +4 bonus on three ability scores of its choice
+      and a +2 bonus on the other three.</p><p><strong>Skills:</strong> A
+      half-celestial with racial Hit Dice has skill points per racial Hit Die
+      equal to 6 + its Intelligence modifier. Racial class skills are unchanged
+      from the base creature's. Skill ranks from class levels are
+      unaffected.</p>
   dr:
     - formula: ifelse(gte(@attributes.hd.total, 12), 10, 5)
       types:

@@ -1,15 +1,15 @@
 _id: XRIfX0iS6TRzs5Ov
 _key: '!items!XRIfX0iS6TRzs5Ov'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Terror Creature
 system:
   crOffset: '0'
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br /><b>Simple Template</b>
-      Yes<br /><b>Usable with Summons</b> Yes</p><p>Creatures with the terror
+      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
+      Yes<br><b>Usable with Summons</b> Yes</p><p>Creatures with the terror
       template are warped by prolonged contact with the Negative Energy Plane.
       They are terrifying to behold and have developed special resistances and
       attacks. A terror creature’s quick and rebuild rules are the

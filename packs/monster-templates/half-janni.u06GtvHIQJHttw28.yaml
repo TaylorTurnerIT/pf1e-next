@@ -1,7 +1,7 @@
 _id: u06GtvHIQJHttw28
 _key: '!items!u06GtvHIQJHttw28'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Half-Janni
 system:
@@ -40,8 +40,8 @@ system:
   crOffset: '2'
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br /><b>Simple Template</b>
-      No<br /><b>Usable with Summons</b> Yes</p><p>Jann are the kind of genie
+      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
+      No<br><b>Usable with Summons</b> Yes</p><p>Jann are the kind of genie
       closest to humans in interests and temperament, and are drawn to mingle
       with mortals. Sometimes these associations result in the birth of
       halfjanni children. Beautiful and exotic, the elemental power that resides
@@ -73,7 +73,7 @@ system:
       below. The abilities are cumulative.</p><p>Caster level equals the
       creature’s level, and the save DC is Charisma-based.</p>
 
-      <hr />
+      <hr>
 
       <table>
 
@@ -132,7 +132,7 @@ system:
 
       </table>
 
-      <hr />
+      <hr>
 
       <p><b>Special Qualities:</b> A half-janni has all the special qualities of
       the base creature, plus the following special qualities.</p>

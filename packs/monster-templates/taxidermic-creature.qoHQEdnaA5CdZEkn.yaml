@@ -1,7 +1,7 @@
 _id: qoHQEdnaA5CdZEkn
 _key: '!items!qoHQEdnaA5CdZEkn'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Taxidermic Creature
 system:
@@ -101,27 +101,25 @@ system:
       creature.</p><p><strong>Challenge Rating:</strong> This depends on the
       creature's original number of Hit Dice, as noted on the following table,
       and is further adjusted based on its size, as noted in the Hit Dice entry
-      below.</p><hr /><table><tbody><tr><td><p><strong>Hit
-      Dice</strong></p></td><td><p><strong>CR</strong></p></td></tr><tr><td><p>1</p></td><td><p>1/4</p></td></tr><tr><td><p>2</p></td><td><p>1/2</p></td></tr><tr><td><p>3-4</p></td><td><p>1</p></td></tr><tr><td><p>5-6</p></td><td><p>2</p></td></tr><tr><td><p>7-8</p></td><td><p>3</p></td></tr><tr><td><p>9-10</p></td><td><p>4</p></td></tr><tr><td><p>11-12</p></td><td><p>5</p></td></tr><tr><td><p>13-16</p></td><td><p>6</p></td></tr><tr><td><p>17-20</p></td><td><p>7</p></td></tr><tr><td><p>21-24</p></td><td><p>8</p></td></tr><tr><td><p>25-28</p></td><td><p>9</p></td></tr></tbody></table><p><br
-      /><strong>Alignment:</strong> Always neutral.</p><p><strong>Type:</strong>
-      The creature's type changes to construct. It retains all subtypes except
-      for alignment subtypes (such as good) and subtypes that indicate kind. It
-      does not gain the augmented subtype. It uses all the base creature's
-      statistics and special abilities except as noted
-      here.</p><p><strong>Senses:</strong> The creature gains darkvision 60 feet
-      and lowlight vision if it does not already possess
+      below.</p><hr><table><tbody><tr><td><p><strong>Hit
+      Dice</strong></p></td><td><p><strong>CR</strong></p></td></tr><tr><td><p>1</p></td><td><p>1/4</p></td></tr><tr><td><p>2</p></td><td><p>1/2</p></td></tr><tr><td><p>3-4</p></td><td><p>1</p></td></tr><tr><td><p>5-6</p></td><td><p>2</p></td></tr><tr><td><p>7-8</p></td><td><p>3</p></td></tr><tr><td><p>9-10</p></td><td><p>4</p></td></tr><tr><td><p>11-12</p></td><td><p>5</p></td></tr><tr><td><p>13-16</p></td><td><p>6</p></td></tr><tr><td><p>17-20</p></td><td><p>7</p></td></tr><tr><td><p>21-24</p></td><td><p>8</p></td></tr><tr><td><p>25-28</p></td><td><p>9</p></td></tr></tbody></table><p><br><strong>Alignment:</strong>
+      Always neutral.</p><p><strong>Type:</strong> The creature's type changes
+      to construct. It retains all subtypes except for alignment subtypes (such
+      as good) and subtypes that indicate kind. It does not gain the augmented
+      subtype. It uses all the base creature's statistics and special abilities
+      except as noted here.</p><p><strong>Senses:</strong> The creature gains
+      darkvision 60 feet and lowlight vision if it does not already possess
       them.</p><p><strong>Armor Class:</strong> The taxidermic creature's
-      natural armor bonus is based on its size.</p><hr
-      /><table><tbody><tr><td><p><strong>Size</strong></p></td><td><p><strong>Natural
+      natural armor bonus is based on its
+      size.</p><hr><table><tbody><tr><td><p><strong>Size</strong></p></td><td><p><strong>Natural
       Armor Bonus</strong></p></td></tr><tr><td><p>Tiny or
-      smaller</p></td><td><p>+0</p></td></tr><tr><td><p>Small</p></td><td><p>+1</p></td></tr><tr><td><p>Medium</p></td><td><p>+2</p></td></tr><tr><td><p>Large</p></td><td><p>+3</p></td></tr><tr><td><p>Huge</p></td><td><p>+4</p></td></tr><tr><td><p>Gargantuan</p></td><td><p>+7</p></td></tr><tr><td><p>Colossal</p></td><td><p>+11</p></td></tr></tbody></table><p><br
-      /><strong>Hit Dice:</strong> Remove Hit Dice gained from class levels
-      (minimum of 1) and change all racial Hit Dice to d10s. As constructs,
-      taxidermic creatures gain a number of bonus hit points based on their
-      size. This information is repeated in the table below. Taxidermic
-      creatures also gain bonus Hit Dice based on their size, as noted on the
-      following table.</p><hr
-      /><table><tbody><tr><td><p><strong>Size</strong></p></td><td><p><strong>Bonus
+      smaller</p></td><td><p>+0</p></td></tr><tr><td><p>Small</p></td><td><p>+1</p></td></tr><tr><td><p>Medium</p></td><td><p>+2</p></td></tr><tr><td><p>Large</p></td><td><p>+3</p></td></tr><tr><td><p>Huge</p></td><td><p>+4</p></td></tr><tr><td><p>Gargantuan</p></td><td><p>+7</p></td></tr><tr><td><p>Colossal</p></td><td><p>+11</p></td></tr></tbody></table><p><br><strong>Hit
+      Dice:</strong> Remove Hit Dice gained from class levels (minimum of 1) and
+      change all racial Hit Dice to d10s. As constructs, taxidermic creatures
+      gain a number of bonus hit points based on their size. This information is
+      repeated in the table below. Taxidermic creatures also gain bonus Hit Dice
+      based on their size, as noted on the following
+      table.</p><hr><table><tbody><tr><td><p><strong>Size</strong></p></td><td><p><strong>Bonus
       Hit Dice</strong></p></td><td><p><strong>Bonus Construct
       hp</strong></p></td><td><p><strong>CR
       Increase</strong></p></td></tr><tr><td><p>Tiny or
@@ -129,15 +127,15 @@ system:
       HD</p></td><td><p>+30</p></td><td><p>+1</p></td></tr><tr><td><p>Huge</p></td><td><p>+2
       HD</p></td><td><p>+40</p></td><td><p>+1</p></td></tr><tr><td><p>Gargantuan</p></td><td><p>+3
       HD</p></td><td><p>+60</p></td><td><p>+1</p></td></tr><tr><td><p>Colossal</p></td><td><p>+4
-      HD</p></td><td><p>+80</p></td><td><p>+2</p></td></tr></tbody></table><p><br
-      /><strong>Saves:</strong> The creature's base save bonuses are Fortitude
-      +1/3 Hit Dice, Reflex +1/3 Hit Dice, and Will +1/3 Hit
-      Dice.</p><p><strong>Defensive Abilities:</strong> Taxidermic creatures
-      lose their defensive abilities and gain all the qualities and immunities
-      granted by the construct type.</p><p><strong>Weaknesses:</strong> A
-      taxidermic creature gains the following
+      HD</p></td><td><p>+80</p></td><td><p>+2</p></td></tr></tbody></table><p><br><strong>Saves:</strong>
+      The creature's base save bonuses are Fortitude +1/3 Hit Dice, Reflex +1/3
+      Hit Dice, and Will +1/3 Hit Dice.</p><p><strong>Defensive
+      Abilities:</strong> Taxidermic creatures lose their defensive abilities
+      and gain all the qualities and immunities granted by the construct
+      type.</p><p><strong>Weaknesses:</strong> A taxidermic creature gains the
+      following
       weakness.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.EK6ehTRvcfkAyYUC
-      inline=true]</p></li></ul><p><br /><strong>Speed:</strong> Reduce the base
+      inline=true]</p></li></ul><p><br><strong>Speed:</strong> Reduce the base
       speed of a taxidermic creature by 10 feet, to a minimum of 20 feet. Winged
       taxidermic creatures can fly, but their maneuverability drops to clumsy.
       If the base creature flew magically, the taxidermic creature loses this

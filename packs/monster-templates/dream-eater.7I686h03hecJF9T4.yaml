@@ -1,7 +1,7 @@
 _id: 7I686h03hecJF9T4
 _key: '!items!7I686h03hecJF9T4'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Dream Eater
 system:
@@ -59,8 +59,8 @@ system:
   crOffset: '2'
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br /><b>Simple Template</b>
-      No<br /><b>Usable with Summons</b> Yes</p><p>An endless variety of beings
+      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
+      No<br><b>Usable with Summons</b> Yes</p><p>An endless variety of beings
       exist within and below the Pyramid of Kamaria. Among the most unique
       denizens of the pyramid, however, are the dream eaters. Created by the Gem
       of Dreams (see page 43), these onetime humans have been warped by

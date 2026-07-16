@@ -1,7 +1,7 @@
 _id: JBPqanXaxNsVfPJ4
 _key: '!items!JBPqanXaxNsVfPJ4'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Worm that Walks
 system:
@@ -23,7 +23,7 @@ system:
       type: racial
     5xvtt9hz:
       _id: 5xvtt9hz
-      formula: '-(@ac.natural.total)'
+      formula: -(@ac.natural.total)
       priority: -10
       target: nac
       type: untyped

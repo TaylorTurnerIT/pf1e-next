@@ -1,7 +1,7 @@
 _id: NP6VVchHAFS75Eh5
 _key: '!items!NP6VVchHAFS75Eh5'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Demonic Vermin
 system:
@@ -24,8 +24,8 @@ system:
   crOffset: '1'
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Both<br /><b>Simple Template</b>
-      No<br /><b>Usable with Summons</b> No</p><p>Deskari’s influence upon the
+      <p><b>Acquired/Inherited Template</b> Both<br><b>Simple Template</b>
+      No<br><b>Usable with Summons</b> No</p><p>Deskari’s influence upon the
       Worldwound’s verminous life cannot be ignored for long by visitors to this
       tainted land. While some giant vermin have resisted Deskari’s influence,
       most have succumbed to it. Such creatures are almost always encountered
@@ -114,7 +114,7 @@ system:
       spell-like abilities, depending on its Hit Dice. Each ability is usable
       once per day. Caster level equals the creature’s CR.</p>
 
-      <hr />
+      <hr>
 
       <table>
 
@@ -172,11 +172,11 @@ system:
 
       </table>
 
-      <hr />
+      <hr>
 
-      <p><br /><b>Abilities:</b> Str +4, Con +2. A demonic vermin’s Intelligence
+      <p><br><b>Abilities:</b> Str +4, Con +2. A demonic vermin’s Intelligence
       becomes 10 and its Charisma becomes 15 (unless the base creature has
-      higher values, in which case they remain unchanged).<br />Feats: A demonic
+      higher values, in which case they remain unchanged).<br>Feats: A demonic
       vermin gains feats as appropriate for its Hit Dice, and gains Toughness as
       a bonus feat.</p>
 

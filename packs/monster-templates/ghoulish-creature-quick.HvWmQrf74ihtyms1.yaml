@@ -1,7 +1,7 @@
 _id: HvWmQrf74ihtyms1
 _key: '!items!HvWmQrf74ihtyms1'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Ghoulish Creature (Quick)
 system:
@@ -44,8 +44,8 @@ system:
   crOffset: '1'
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br /><b>Simple Template</b>
-      Yes<br /><b>Usable with Summons</b> No</p><p>Ghoulish creatures have
+      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
+      Yes<br><b>Usable with Summons</b> No</p><p>Ghoulish creatures have
       succumbed to ghoul fever and transformed into cannibalistic undead
       versions of their previous selves.</p><p><b>Quick Rules:</b> Counts as
       undead; darkvision 60 ft.; undead immunities; +1 to AC; +1 on rolls based

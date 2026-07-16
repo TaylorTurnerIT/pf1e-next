@@ -1,7 +1,7 @@
 _id: 7PhXmtFADZBHiiRG
 _key: '!items!7PhXmtFADZBHiiRG'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Granule Construct Host
 system:
@@ -24,9 +24,9 @@ system:
   crOffset: '0'
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br /><b>Simple Template</b>
-      No<br /><b>Usable with Summons</b> No</p><p>Granule construct swarms are
-      the product of powerful artificers pushing the boundaries of their craft.
+      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
+      No<br><b>Usable with Summons</b> No</p><p>Granule construct swarms are the
+      product of powerful artificers pushing the boundaries of their craft.
       Alone, each individual is a barely sentient construct so tiny as to be
       practically invisible, a speck of dust that moves under its own power.
       Brought together by the thousands into a swarm, however, the complex
@@ -75,7 +75,7 @@ system:
       retain their old damage values or use the appropriate value from the table
       below, whichever is better.</p>
 
-      <hr />
+      <hr>
 
       <table>
 
@@ -165,7 +165,7 @@ system:
 
       </table>
 
-      <hr />
+      <hr>
 
       <p><b>Special Attack:</b> A granule construct host retains all the special
       attacks of the base creature and gains infest.</p><p><em>Infest (Ex):</em>

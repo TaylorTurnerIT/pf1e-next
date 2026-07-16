@@ -1,15 +1,15 @@
 _id: rhqQSn51sbKynq7Z
 _key: '!items!rhqQSn51sbKynq7Z'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Recycled Construct
 system:
   crOffset: '-1'
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br /><b>Simple Template</b>
-      No<br /><b>Usable with Summons</b> No</p><p>A skilled artificer can
+      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
+      No<br><b>Usable with Summons</b> No</p><p>A skilled artificer can
       revitalize a ruined construct by jury-rigging the pieces left intact. The
       patchwork nature of a recycled construct renders it fragile and leaves key
       circuitry exposed. reducing its bonus hit points by 5.</p><p>"Recycled
@@ -33,7 +33,7 @@ system:
       base creature’s HD). On a success, the attacking creature can roll twice
       and choose the malfunction result.</p>
 
-      <hr />
+      <hr>
 
       <table>
 
@@ -151,9 +151,9 @@ system:
 
       </table>
 
-      <hr />
+      <hr>
 
-      <p><br /><b>Attacks:</b> If the base creature has more than one natural
+      <p><br><b>Attacks:</b> If the base creature has more than one natural
       attack, remove one natural attack. The creator can replace the lost attack
       with a light, one-handed, or ranged weapon of at least masterwork quality
       and a size appropriate for the base creature.</p>

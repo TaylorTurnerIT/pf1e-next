@@ -1,7 +1,7 @@
 _id: U7WoBCEG5FBftSnI
 _key: '!items!U7WoBCEG5FBftSnI'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Enlightened Construct
 system:
@@ -10,36 +10,35 @@ system:
     1)
   description:
     value: >-
-      <p><strong>Acquired/Inherited Template</strong> Acquired<br
-      /><strong>Simple Template</strong> No<br /><strong>Usable with
-      Summons</strong> No</p><p>Infused with powerful psychic energy,
-      enlightened constructs have access to strange and deadly mental powers.
-      Highly intelligent and secretive, these constructs typically serve as
-      henchmen to powerful psychics or sorcerous cabals.</p><p>"Enlightened
-      construct" is an acquired template that can be added to any construct,
-      referred to hereafter as the base creature. An enlightened construct
-      retains all the base creature’s statistics and special abilities except as
-      noted here.</p><p><strong>Challenge Rating:</strong> If the base creature
-      had 4 or fewer HD, base creature’s CR + 1; HD 5–10, base creature’s CR +
-      2; HD 11 or more, base creature’s CR +
-      3.</p><p><strong>Alignment:</strong> An enlightened construct’s alignment
-      is no more than one step away from that of its
-      creator.</p><p><strong>Type:</strong> An enlightened construct gains the
-      augmented subtype.</p><p><strong>Senses:</strong> An enlightened construct
-      gains lifesense out to 60 feet.</p><p><strong>Weaknesses:</strong> An
-      enlightened construct gains the following weakness.</p><p><em>Susceptible
-      to Mind-Affecting Effects (Ex):</em> An enlightened construct is
-      susceptible to mind-affecting effects, even though it is a construct.
-      Although they can be magically charmed or compelled, enlightened
-      constructs are particularly resistant to enchantments and receive a +4
-      bonus on Will saves to resist these effects.</p><p><strong>Special
-      Attacks:</strong> An enlightened construct gains the following special
-      abilities.</p><p><em>Mind Thrust (Sp):</em> An enlightened construct can
-      use <em>mind thrust</em> as a spell-like ability a number of times per day
-      equal to 2 + the enlightened construct’s Intelligence modifier. The
-      version of <em>mind thrust</em> available to an enlightened construct is
-      determined by its Hit Dice: HD Spell</p><hr
-      /><table><tbody><tr><td><p><strong>HD</strong></p></td><td><p><strong>Spell</strong></p></td></tr><tr><td><p>1-2</p></td><td><p>@UUID[Compendium.pf1.spells.Item.rvf2gxyy1d4strae]{Mind
+      <p><strong>Acquired/Inherited Template</strong> Acquired<br><strong>Simple
+      Template</strong> No<br><strong>Usable with Summons</strong>
+      No</p><p>Infused with powerful psychic energy, enlightened constructs have
+      access to strange and deadly mental powers. Highly intelligent and
+      secretive, these constructs typically serve as henchmen to powerful
+      psychics or sorcerous cabals.</p><p>"Enlightened construct" is an acquired
+      template that can be added to any construct, referred to hereafter as the
+      base creature. An enlightened construct retains all the base creature’s
+      statistics and special abilities except as noted
+      here.</p><p><strong>Challenge Rating:</strong> If the base creature had 4
+      or fewer HD, base creature’s CR + 1; HD 5–10, base creature’s CR + 2; HD
+      11 or more, base creature’s CR + 3.</p><p><strong>Alignment:</strong> An
+      enlightened construct’s alignment is no more than one step away from that
+      of its creator.</p><p><strong>Type:</strong> An enlightened construct
+      gains the augmented subtype.</p><p><strong>Senses:</strong> An enlightened
+      construct gains lifesense out to 60
+      feet.</p><p><strong>Weaknesses:</strong> An enlightened construct gains
+      the following weakness.</p><p><em>Susceptible to Mind-Affecting Effects
+      (Ex):</em> An enlightened construct is susceptible to mind-affecting
+      effects, even though it is a construct. Although they can be magically
+      charmed or compelled, enlightened constructs are particularly resistant to
+      enchantments and receive a +4 bonus on Will saves to resist these
+      effects.</p><p><strong>Special Attacks:</strong> An enlightened construct
+      gains the following special abilities.</p><p><em>Mind Thrust (Sp):</em> An
+      enlightened construct can use <em>mind thrust</em> as a spell-like ability
+      a number of times per day equal to 2 + the enlightened construct’s
+      Intelligence modifier. The version of <em>mind thrust</em> available to an
+      enlightened construct is determined by its Hit Dice: HD
+      Spell</p><hr><table><tbody><tr><td><p><strong>HD</strong></p></td><td><p><strong>Spell</strong></p></td></tr><tr><td><p>1-2</p></td><td><p>@UUID[Compendium.pf1.spells.Item.rvf2gxyy1d4strae]{Mind
       thrust
       I}</p></td></tr><tr><td><p>3-4</p></td><td><p>@UUID[Compendium.pf1.spells.Item.it1fbobapvnp5swg]{Mind
       thrust
@@ -50,7 +49,7 @@ system:
       IV}</p></td></tr><tr><td><p>11-15</p></td><td><p>@UUID[Compendium.pf1.spells.Item.g2k2pg3l7ru29p0j]{Mind
       thrust
       V}</p></td></tr><tr><td><p>16-20</p></td><td><p>@UUID[Compendium.pf1.spells.Item.qkzhfe8f0wshad53]{Mind
-      thrust VI}</p></td></tr></tbody></table><hr /><p><br /><strong>Spell-Like
+      thrust VI}</p></td></tr></tbody></table><hr><p><br><strong>Spell-Like
       Abilities (Sp):</strong> An enlightened construct gains a number of
       spell-like abilities set by its Hit Dice. It gains the spell-like
       abilities listed in the entry for its Hit Dice on the table below, as well
@@ -60,8 +59,8 @@ system:
       the base construct’s spell-like abilities, whichever is higher). The DC
       for a saving throw against the enlightened construct’s spell-like ability
       is equal to 10 + the spell’s level + the enlightened construct’s
-      Intelligence modifier.</p><hr
-      /><table><tbody><tr><td><p><strong>HD</strong></p></td><td><p><strong>Spell-Like
+      Intelligence
+      modifier.</p><hr><table><tbody><tr><td><p><strong>HD</strong></p></td><td><p><strong>Spell-Like
       Abilities</strong></p></td></tr><tr><td><p>1-2</p></td><td><p>@UUID[Compendium.pf1.spells.Item.ojtxej8ir6nycrtr]{Mindlink}
       3/day</p></td></tr><tr><td><p>3-4</p></td><td><p>@UUID[Compendium.pf1.spells.Item.sh36xp1aey9ipk65]{Mental
       block}</p></td></tr><tr><td><p>5-6</p></td><td><p>@UUID[Compendium.pf1.spells.Item.vrzgrnmiz8kmz6di]{Mind
@@ -75,7 +74,7 @@ system:
       synesthesia}</p></td></tr><tr><td><p>15-16</p></td><td><p>@UUID[Compendium.pf1.spells.Item.niqxt53lhxrjfaty]{Antimagic
       field}</p></td></tr><tr><td><p>17-18</p></td><td><p>@UUID[Compendium.pf1.spells.Item.egbw0mba2cpe3xe5]{Telekinetic
       storm}</p></td></tr><tr><td><p>19-20</p></td><td><p>@UUID[Compendium.pf1.spells.Item.51ob5y7phwlhcuzz]{Power
-      word kill}</p></td></tr></tbody></table><hr /><p><br /><strong>Ability
+      word kill}</p></td></tr></tbody></table><hr><p><br><strong>Ability
       Scores:</strong> If the base creature had an Intelligence score of 9 or
       less, roll 2d6+4 to determine the enlightened construct’s new Intelligence
       score. If the base creature had an Intelligence score of 10 or greater,

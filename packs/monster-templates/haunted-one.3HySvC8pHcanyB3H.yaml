@@ -1,7 +1,7 @@
 _id: 3HySvC8pHcanyB3H
 _key: '!items!3HySvC8pHcanyB3H'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Haunted One
 system:
@@ -29,24 +29,24 @@ system:
   crOffset: '1'
   description:
     value: >-
-      <p><strong>Acquired/Inherited Template</strong> Acquired<br
-      /><strong>Simple Template</strong> No<br /><strong>Usable with
-      Summons</strong> No</p><p>Haunted ones are mortals who share their bodies
-      with strange intelligences of supernatural origin. While technically
-      undead, these disembodied intellects exist only as thought—they cannot
-      directly interact with the world until they find a host willing to share
-      both body and mind.</p><p>In essence, a haunted one is two creatures—a
-      living host (almost always a humanoid with at least a modicum of
-      intelligence) and its rider (the unbodied entity). The term "haunted one"
-      specifically refers to the host as influenced by its rider.</p><p>While
-      all riders possess their own intelligence and have unique goals and
-      motivations, they are similar enough to present them as related entities.
-      Riders attempt to influence their hosts by disseminating cryptic ideas and
-      motivations among the host’s own thoughts and memories. A rider’s methods
-      of influencing its host are subtle yet effective, though ultimately it has
-      no ability to override the host creature. It cannot take control of the
-      host’s body, and throughout the "possession" the host retains its free
-      will. Instead, the rider can strong-arm its host, much like when casting
+      <p><strong>Acquired/Inherited Template</strong> Acquired<br><strong>Simple
+      Template</strong> No<br><strong>Usable with Summons</strong>
+      No</p><p>Haunted ones are mortals who share their bodies with strange
+      intelligences of supernatural origin. While technically undead, these
+      disembodied intellects exist only as thought—they cannot directly interact
+      with the world until they find a host willing to share both body and
+      mind.</p><p>In essence, a haunted one is two creatures—a living host
+      (almost always a humanoid with at least a modicum of intelligence) and its
+      rider (the unbodied entity). The term "haunted one" specifically refers to
+      the host as influenced by its rider.</p><p>While all riders possess their
+      own intelligence and have unique goals and motivations, they are similar
+      enough to present them as related entities. Riders attempt to influence
+      their hosts by disseminating cryptic ideas and motivations among the
+      host’s own thoughts and memories. A rider’s methods of influencing its
+      host are subtle yet effective, though ultimately it has no ability to
+      override the host creature. It cannot take control of the host’s body, and
+      throughout the "possession" the host retains its free will. Instead, the
+      rider can strong-arm its host, much like when casting
       @UUID[Compendium.pf1.spells.Item.pfv5zv744x9dwg38]{geas/quest}—a host who
       fails to act upon the rider’s "requests" suffers increasingly adverse
       physical and mental ailments. These effects can, at their most potent,

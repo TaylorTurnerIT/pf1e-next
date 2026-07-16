@@ -1,7 +1,7 @@
 _id: cNOJIofo8ZPzwpCs
 _key: '!items!cNOJIofo8ZPzwpCs'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Psychic Lich
 system:
@@ -44,8 +44,8 @@ system:
   crOffset: '2'
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br /><b>Simple Template</b>
-      No<br /><b>Usable with Summons</b> No</p><p>While some liches prefer to
+      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
+      No<br><b>Usable with Summons</b> No</p><p>While some liches prefer to
       spend undeath’s eternity in seclusion, a psychic lich sustains its life
       force by embracing its personal accomplishments to create a powerful
       astral echo of itself. Even more megalomaniacal than most liches, psychic

@@ -1,15 +1,15 @@
 _id: xVZlhotkGUaKriMi
 _key: '!items!xVZlhotkGUaKriMi'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Guardian Spirit
 system:
   crOffset: '0'
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br /><b>Simple Template</b>
-      No<br /><b>Usable with Summons</b> No</p><p>A guardian spirit is bound to
+      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
+      No<br><b>Usable with Summons</b> No</p><p>A guardian spirit is bound to
       the fate of a mortal being (called its "ward"). This bond may be formed by
       any number of beings or events carrying the weight of destiny, such as
       deities, the Eldest, norns, and mythic creatures and magic. A spirit can
@@ -24,7 +24,7 @@ system:
       has a rune on its forehead similar to that on an eidolon (though its ward
       does not gain a matching rune).</p>
 
-      <hr />
+      <hr>
 
       <table>
 
@@ -162,15 +162,15 @@ system:
 
       </table>
 
-      <hr />
+      <hr>
 
-      <p><br /><b>CR:</b> The guardian spirit’s CR increases based on the level
-      of spell used to summon it, as noted on the Conjured Guardian table on
-      page 27.</p><p><b>Armor Class:</b> The guardian spirit’s natural armor
-      bonus increases based on the level of spell used to summon it, as noted on
-      the Conjured Guardian table.</p><p><b>Hit Dice:</b> The guardian spirit’s
-      Hit Dice increase based on the level of spell used to summon it, as noted
-      on the Conjured Guardian table. It gains appropriate skill points, feats,
+      <p><br><b>CR:</b> The guardian spirit’s CR increases based on the level of
+      spell used to summon it, as noted on the Conjured Guardian table on page
+      27.</p><p><b>Armor Class:</b> The guardian spirit’s natural armor bonus
+      increases based on the level of spell used to summon it, as noted on the
+      Conjured Guardian table.</p><p><b>Hit Dice:</b> The guardian spirit’s Hit
+      Dice increase based on the level of spell used to summon it, as noted on
+      the Conjured Guardian table. It gains appropriate skill points, feats,
       ability score increases, base attack bonus, and base saving throw
       advancements for its increased Hit Dice.</p><p><b>Defensive Abilities:</b>
       The guardian spirit has an amount of spell resistance equal to 11 + its CR
@@ -202,18 +202,18 @@ system:
       gains access to one additional spell-like ability of the ward’s choice
       from the following list:</p><p><em>Spell Level 3: </em>Chill touch, ill
       omenAPG, protection from chaos/evil/good/law (choose one; its alignment
-      descriptor must oppose the guardian spirit’s alignment).<br /><em>Spell
-      Level 4:</em> Call lightning, detect thoughts, invisibility.<br
-      /><em>Spell Level 5:</em> Cure serious wounds, dispel magic, shout.<br
-      /><em>Spell Level 6:</em> Call lightning storm, death ward, freedom of
-      movement.<br /><em>Spell Level 7:</em> Break enchantment, breath of life,
-      contagious flameAPG.<br /><em>Spell Level 8: </em>Cloak of dreamsAPG,
-      greater heroism, sunbeam.<br /><em>Spell Level 9:</em> Greater shout,
-      power word blind, regenerate.</p><p>Each chosen spell-like ability is
-      available once per day.</p><p><em>Fated Guardian (Su): </em>When conjured
-      by a 4th-level or higher spell, a guardian spirit can protect the destiny
-      of another creature within 30 feet as a standard action once per day. For
-      1 round, any time the creature makes an attack or attempts a saving throw,
+      descriptor must oppose the guardian spirit’s alignment).<br><em>Spell
+      Level 4:</em> Call lightning, detect thoughts, invisibility.<br><em>Spell
+      Level 5:</em> Cure serious wounds, dispel magic, shout.<br><em>Spell Level
+      6:</em> Call lightning storm, death ward, freedom of
+      movement.<br><em>Spell Level 7:</em> Break enchantment, breath of life,
+      contagious flameAPG.<br><em>Spell Level 8: </em>Cloak of dreamsAPG,
+      greater heroism, sunbeam.<br><em>Spell Level 9:</em> Greater shout, power
+      word blind, regenerate.</p><p>Each chosen spell-like ability is available
+      once per day.</p><p><em>Fated Guardian (Su): </em>When conjured by a
+      4th-level or higher spell, a guardian spirit can protect the destiny of
+      another creature within 30 feet as a standard action once per day. For 1
+      round, any time the creature makes an attack or attempts a saving throw,
       it rolls twice and takes the better result.</p><p><em>Co-Walker (Sp):</em>
       When conjured by an 8th-level or higher spell, a guardian spirit can
       assume the shape of its ward as if with alter self, except it can appear

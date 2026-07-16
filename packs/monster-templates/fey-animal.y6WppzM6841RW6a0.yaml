@@ -1,7 +1,7 @@
 _id: y6WppzM6841RW6a0
 _key: '!items!y6WppzM6841RW6a0'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Fey Animal
 system:
@@ -39,9 +39,9 @@ system:
   crOffset: '1'
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Both<br /><b>Simple Template</b>
-      No<br /><b>Usable with Summons</b> Yes</p><p>"Fey animal" is an inherited
-      or acquired template that can be added to a living, corporeal animal
+      <p><b>Acquired/Inherited Template</b> Both<br><b>Simple Template</b>
+      No<br><b>Usable with Summons</b> Yes</p><p>"Fey animal" is an inherited or
+      acquired template that can be added to a living, corporeal animal
       (referred to hereafter as the base creature). A fey animal uses all the
       base creature’s statistics and special abilities except as noted
       here.</p><p><b>CR:</b> Same as the base creature +1.</p><p><b>Type:</b>
@@ -66,16 +66,16 @@ system:
       creature as an angry red halo around the victim’s
       head.</p><p><b>Spell-Like Abilities:</b> A fey animal has a cumulative
       number of spell-like abilities set by its HD. Unless otherwise noted, an
-      ability is usable 1/day. The CL equals the fey animal’s CR.</p><p><br
-      /><b>Abilities:</b> Dex +4, Int +10 (to a maximum score of 12), Wis +2,
-      Cha +4.</p><p><b>Skills:</b> A fey animal gains a +4 racial bonus on Bluff
-      and Stealth checks, and has skill points per racial Hit Die equal to 6 +
-      its Intelligence modifier. Its racial class skills are Acrobatics, Bluff,
-      Climb, Diplomacy, Fly, Knowledge (nature), Perception, Sense Motive,
-      Stealth, and Swim.</p><p><b>Languages:</b> Fey animals speak Sylvan plus
-      one other language common to the region.</p>
+      ability is usable 1/day. The CL equals the fey animal’s
+      CR.</p><p><br><b>Abilities:</b> Dex +4, Int +10 (to a maximum score of
+      12), Wis +2, Cha +4.</p><p><b>Skills:</b> A fey animal gains a +4 racial
+      bonus on Bluff and Stealth checks, and has skill points per racial Hit Die
+      equal to 6 + its Intelligence modifier. Its racial class skills are
+      Acrobatics, Bluff, Climb, Diplomacy, Fly, Knowledge (nature), Perception,
+      Sense Motive, Stealth, and Swim.</p><p><b>Languages:</b> Fey animals speak
+      Sylvan plus one other language common to the region.</p>
 
-      <hr />
+      <hr>
 
       <table>
 

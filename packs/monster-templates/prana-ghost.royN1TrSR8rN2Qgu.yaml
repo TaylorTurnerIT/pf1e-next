@@ -1,7 +1,7 @@
 _id: royN1TrSR8rN2Qgu
 _key: '!items!royN1TrSR8rN2Qgu'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Prana Ghost
 system:
@@ -49,8 +49,8 @@ system:
   crOffset: '1'
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br /><b>Simple Template</b>
-      No<br /><b>Usable with Summons</b> No</p><p>The typical ghost is a
+      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
+      No<br><b>Usable with Summons</b> No</p><p>The typical ghost is a
       nightmarish creature of dark emotion, with an undying thirst for justice
       or vengeance. These ghosts are often warped by deep emotional turmoil,
       madness, or contact with the dark radiations of the Negative Energy

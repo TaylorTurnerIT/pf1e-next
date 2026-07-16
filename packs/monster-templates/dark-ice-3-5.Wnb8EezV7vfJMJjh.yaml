@@ -1,7 +1,7 @@
 _id: Wnb8EezV7vfJMJjh
 _key: '!items!Wnb8EezV7vfJMJjh'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Dark Ice (3.5)
 system:
@@ -24,9 +24,9 @@ system:
   crOffset: '1'
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br /><b>Simple Template</b>
-      No<br /><b>Usable with Summons</b> No</p><p>Under the influence of the
-      cold rider, the frigid clutch of winter’s malice entered the hearts of
+      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
+      No<br><b>Usable with Summons</b> No</p><p>Under the influence of the cold
+      rider, the frigid clutch of winter’s malice entered the hearts of
       Syntira’s fey and transformed them to ice. Now, empowered by the cold hate
       of the Witch Queen, her former companions are ready to exact a brutal
       vengeance against the people of Falcon’s Hollow.</p><p>"Dark ice creature"
@@ -51,7 +51,7 @@ system:
       them.</p><p><b>Damage:</b> Use the damage below or the base creature’s
       claw damage, whichever is better.</p>
 
-      <hr />
+      <hr>
 
       <table>
 
@@ -141,7 +141,7 @@ system:
 
       </table>
 
-      <hr />
+      <hr>
 
       <p><b>Special Attacks:</b> A dark ice creature retains the base creature’s
       special attacks and gains the ones listed below:</p><p><em>Frigid Touch

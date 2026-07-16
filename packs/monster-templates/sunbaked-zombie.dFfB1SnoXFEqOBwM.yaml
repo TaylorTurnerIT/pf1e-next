@@ -1,7 +1,7 @@
 _id: dFfB1SnoXFEqOBwM
 _key: '!items!dFfB1SnoXFEqOBwM'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Sunbaked Zombie
 system:
@@ -13,8 +13,8 @@ system:
       type: untyped
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br /><b>Simple Template</b>
-      No<br /><b>Usable with Summons</b> No</p><p>Sun-baked zombies most often
+      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
+      No<br><b>Usable with Summons</b> No</p><p>Sun-baked zombies most often
       rise near pyramids and other burial sites in hot deserts, where latent
       necromantic energy lingers from countless arcane rituals and restless
       spirits. As such, sunbaked zombies are primarily found among the dunes of
@@ -35,7 +35,7 @@ system:
       undead), referred to hereafter as the base creature.</p><p><b>CR:</b> This
       depends on the creature’s new total number of Hit Dice, as follows.</p>
 
-      <hr />
+      <hr>
 
       <table>
 
@@ -165,13 +165,13 @@ system:
 
       </table>
 
-      <p><br /><b>Alignment:</b> Always neutral evil.</p><p><b>Type:</b> The
+      <p><br><b>Alignment:</b> Always neutral evil.</p><p><b>Type:</b> The
       creature’s type changes to undead. It retains any subtypes except for
       alignment subtypes (such as good) and subtypes that indicate kind (such as
       giant). It does not gain the augmented subtype.</p><p><b>Armor Class</b>:
       The natural armor bonus is based on the creature’s size.</p>
 
-      <hr />
+      <hr>
 
       <table>
 
@@ -245,13 +245,13 @@ system:
 
       </table>
 
-      <p><br /><b>Hit Dice:</b> Drop Hit Dice gained from class levels (to a
+      <p><br><b>Hit Dice:</b> Drop Hit Dice gained from class levels (to a
       minimum of 1) and change racial HD to d8s. Sunbaked zombies gain
       additional HD as noted on the following table. Sunbaked zombies use their
       Charisma modifiers to determine bonus hit points (instead of
       Constitution).</p>
 
-      <hr />
+      <hr>
 
       <table>
 
@@ -317,7 +317,7 @@ system:
 
       </table>
 
-      <p><br /><b>Saves:</b> A sunbaked zombie’s base save bonuses are Fort +1/3
+      <p><br><b>Saves:</b> A sunbaked zombie’s base save bonuses are Fort +1/3
       HD, Ref +1/3 HD, and Will +1/2 HD + 2.</p><p><b>Defensive Abilities:</b> A
       sunbaked zombie loses the base creature’s defensive abilities and gains DR
       5/slashing and resist fire 10 (or immunity to fire if it has 11 HD or

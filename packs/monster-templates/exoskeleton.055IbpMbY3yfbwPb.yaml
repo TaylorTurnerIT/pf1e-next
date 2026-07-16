@@ -1,7 +1,7 @@
 _id: 055IbpMbY3yfbwPb
 _key: '!items!055IbpMbY3yfbwPb'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Exoskeleton
 system:
@@ -63,35 +63,34 @@ system:
       <p>"Exoskeleton" is an acquired template that can be added to any
       corporeal vermin that has an exoskeleton (referred to hereafter as the
       base creature).</p><p><strong>Challenge Rating:</strong> Depends on Hit
-      Dice, as follows.</p><hr /><table><tbody><tr><td><p><strong>Hit
-      Dice</strong></p></td><td><p><strong>CR</strong></p></td><td><p><strong>XP</strong></p></td></tr><tr><td><p>1</p></td><td><p>1/4</p></td><td><p>100</p></td></tr><tr><td><p>2</p></td><td><p>1/2</p></td><td><p>200</p></td></tr><tr><td><p>3-4</p></td><td><p>1</p></td><td><p>400</p></td></tr><tr><td><p>5-6</p></td><td><p>2</p></td><td><p>600</p></td></tr><tr><td><p>7-8</p></td><td><p>3</p></td><td><p>800</p></td></tr><tr><td><p>9-10</p></td><td><p>4</p></td><td><p>1,200</p></td></tr><tr><td><p>11-12</p></td><td><p>5</p></td><td><p>1,600</p></td></tr><tr><td><p>13-15</p></td><td><p>6</p></td><td><p>2,400</p></td></tr><tr><td><p>16-17</p></td><td><p>7</p></td><td><p>3,200</p></td></tr><tr><td><p>18-20</p></td><td><p>8</p></td><td><p>4,800</p></td></tr><tr><td><p>21-24</p></td><td><p>9</p></td><td><p>6,400</p></td></tr><tr><td><p>25-28</p></td><td><p>10</p></td><td><p>9,600</p></td></tr></tbody></table><hr
-      /><p><br /><strong>Alignment:</strong> Always neutral
-      evil.</p><p><strong>Type:</strong> The creature's type changes to undead.
-      It retains any subtype except for alignment subtypes and subtypes that
-      indicate kind. It does not gain the augmented subtype. It uses the base
-      creature's abilities except as noted below.</p><p><strong>Armor
-      Class:</strong> The base creature's natural armor changes as
-      follows.</p><hr /><table><tbody><tr><td><p><strong>Exoskeleton
+      Dice, as follows.</p><hr><table><tbody><tr><td><p><strong>Hit
+      Dice</strong></p></td><td><p><strong>CR</strong></p></td><td><p><strong>XP</strong></p></td></tr><tr><td><p>1</p></td><td><p>1/4</p></td><td><p>100</p></td></tr><tr><td><p>2</p></td><td><p>1/2</p></td><td><p>200</p></td></tr><tr><td><p>3-4</p></td><td><p>1</p></td><td><p>400</p></td></tr><tr><td><p>5-6</p></td><td><p>2</p></td><td><p>600</p></td></tr><tr><td><p>7-8</p></td><td><p>3</p></td><td><p>800</p></td></tr><tr><td><p>9-10</p></td><td><p>4</p></td><td><p>1,200</p></td></tr><tr><td><p>11-12</p></td><td><p>5</p></td><td><p>1,600</p></td></tr><tr><td><p>13-15</p></td><td><p>6</p></td><td><p>2,400</p></td></tr><tr><td><p>16-17</p></td><td><p>7</p></td><td><p>3,200</p></td></tr><tr><td><p>18-20</p></td><td><p>8</p></td><td><p>4,800</p></td></tr><tr><td><p>21-24</p></td><td><p>9</p></td><td><p>6,400</p></td></tr><tr><td><p>25-28</p></td><td><p>10</p></td><td><p>9,600</p></td></tr></tbody></table><hr><p><br><strong>Alignment:</strong>
+      Always neutral evil.</p><p><strong>Type:</strong> The creature's type
+      changes to undead. It retains any subtype except for alignment subtypes
+      and subtypes that indicate kind. It does not gain the augmented subtype.
+      It uses the base creature's abilities except as noted
+      below.</p><p><strong>Armor Class:</strong> The base creature's natural
+      armor changes as
+      follows.</p><hr><table><tbody><tr><td><p><strong>Exoskeleton
       Size</strong></p></td><td><p><strong>Natural Armor
       Bonus</strong></p></td></tr><tr><td><p>Tiny or
-      smaller</p></td><td><p>+0</p></td></tr><tr><td><p>Small</p></td><td><p>+1</p></td></tr><tr><td><p>Medium</p></td><td><p>+2</p></td></tr><tr><td><p>Large</p></td><td><p>+3</p></td></tr><tr><td><p>Huge</p></td><td><p>+4</p></td></tr><tr><td><p>Gargantuan</p></td><td><p>+7</p></td></tr><tr><td><p>Colossal</p></td><td><p>+11</p></td></tr></tbody></table><hr
-      /><p><br /><strong>Hit Dice:</strong> An exoskeleton retains the number of
-      Hit Dice the base creature had, and gains a number of additional Hit Dice
-      as noted on the following table. If the base creature has more than 20 Hit
-      Dice, it can't be made into an exoskeleton by the
+      smaller</p></td><td><p>+0</p></td></tr><tr><td><p>Small</p></td><td><p>+1</p></td></tr><tr><td><p>Medium</p></td><td><p>+2</p></td></tr><tr><td><p>Large</p></td><td><p>+3</p></td></tr><tr><td><p>Huge</p></td><td><p>+4</p></td></tr><tr><td><p>Gargantuan</p></td><td><p>+7</p></td></tr><tr><td><p>Colossal</p></td><td><p>+11</p></td></tr></tbody></table><hr><p><br><strong>Hit
+      Dice:</strong> An exoskeleton retains the number of Hit Dice the base
+      creature had, and gains a number of additional Hit Dice as noted on the
+      following table. If the base creature has more than 20 Hit Dice, it can't
+      be made into an exoskeleton by the
       @UUID[Compendium.pf1.spells.Item.8uwmrygxgih1fb57] spell. An exoskeleton
       uses its Charisma modifier (instead of its Constitution modifier) to
-      determine bonus hit points.</p><hr
-      /><table><tbody><tr><td><p><strong>Exoskelton
+      determine bonus hit
+      points.</p><hr><table><tbody><tr><td><p><strong>Exoskelton
       Size</strong></p></td><td><p><strong>Bonus Hit
       Dice</strong></p></td></tr><tr><td><p>Tiny or
       smaller</p></td><td><p>—</p></td></tr><tr><td><p>Small or
-      Medium</p></td><td><p>+1</p></td></tr><tr><td><p>Large</p></td><td><p>+2</p></td></tr><tr><td><p>Huge</p></td><td><p>+4</p></td></tr><tr><td><p>Gargantuan</p></td><td><p>+6</p></td></tr><tr><td><p>Colossal</p></td><td><p>+10</p></td></tr></tbody></table><hr
-      /><p><br /><strong>Saves:</strong> Base save bonuses are Fort +1/3 Hit
-      Dice, Ref +1/3 Hit Dice, and Will +1/2 Hit Dice +
-      2.</p><p><strong>Defensive Abilities:</strong> Exoskeletons lose their
-      defensive abilities and gain all of the qualities and immunities granted
-      by the undead type. In addition, exoskeletons gain DR
+      Medium</p></td><td><p>+1</p></td></tr><tr><td><p>Large</p></td><td><p>+2</p></td></tr><tr><td><p>Huge</p></td><td><p>+4</p></td></tr><tr><td><p>Gargantuan</p></td><td><p>+6</p></td></tr><tr><td><p>Colossal</p></td><td><p>+10</p></td></tr></tbody></table><hr><p><br><strong>Saves:</strong>
+      Base save bonuses are Fort +1/3 Hit Dice, Ref +1/3 Hit Dice, and Will +1/2
+      Hit Dice + 2.</p><p><strong>Defensive Abilities:</strong> Exoskeletons
+      lose their defensive abilities and gain all of the qualities and
+      immunities granted by the undead type. In addition, exoskeletons gain DR
       5/bludgeoning.</p><p><strong>Speed:</strong> Exoskeletons retain all
       movement speeds. They can still fly but their maneuverability drops to
       clumsy.</p><p><strong>Attacks:</strong> An exoskeleton retains all of its

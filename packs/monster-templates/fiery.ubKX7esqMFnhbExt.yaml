@@ -1,7 +1,7 @@
 _id: ubKX7esqMFnhbExt
 _key: '!items!ubKX7esqMFnhbExt'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Fiery
 system:
@@ -27,7 +27,7 @@ system:
       gains darkvision 60 ft.; <strong>Defensive Abilities</strong> gains DR as
       noted on the table below; <strong>Attacks</strong> gains bonus fire damage
       as noted on the table below on attacks with natural weapons and metal
-      weapons.</p><hr /><table><tbody><tr><td><p><strong>Hit
+      weapons.</p><hr><table><tbody><tr><td><p><strong>Hit
       Dice</strong></p></td><td><p><strong>DR</strong></p></td><td><p><strong>Fire
       Damage</strong></p></td></tr><tr><td><p>1-4</p></td><td><p>-</p></td><td><p>1
       point</p></td></tr><tr><td><p>5-10</p></td><td><p>3/-</p></td><td><p>1d6</p></td></tr><tr><td><p>11+</p></td><td><p>5/-</p></td><td><p>2d6</p></td></tr></tbody></table>

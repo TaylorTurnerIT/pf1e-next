@@ -1,7 +1,7 @@
 _id: 2FTfKnrHp20G4j8l
 _key: '!items!2FTfKnrHp20G4j8l'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Siabrae
 system:
@@ -44,8 +44,8 @@ system:
   crOffset: '2'
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br /><b>Simple Template</b>
-      No<br /><b>Usable with Summons</b> No</p><p>When druids are faced with
+      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
+      No<br><b>Usable with Summons</b> No</p><p>When druids are faced with
       threats to the natural world, they are steadfast and, at times, relentless
       in their defense of the land. Even in the face of overwhelming odds—an
       incursion of demons from the Abyss, a creeping plague of necromantic

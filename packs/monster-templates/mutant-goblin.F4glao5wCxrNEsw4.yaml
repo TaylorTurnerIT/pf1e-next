@@ -1,7 +1,7 @@
 _id: F4glao5wCxrNEsw4
 _key: '!items!F4glao5wCxrNEsw4'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Mutant Goblin
 system:
@@ -24,8 +24,8 @@ system:
   crOffset: '1'
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br /><b>Simple Template</b>
-      No<br /><b>Usable with Summons</b> No</p><p>No description
+      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
+      No<br><b>Usable with Summons</b> No</p><p>No description
       provided.</p><p>"Mutant goblin" is an acquired template that can be added
       to a goblin (referred to hereafter as the base creature). A mutant goblin
       uses the base creature's statistics and special abilities except as noted

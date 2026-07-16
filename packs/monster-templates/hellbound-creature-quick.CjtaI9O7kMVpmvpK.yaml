@@ -1,7 +1,7 @@
 _id: CjtaI9O7kMVpmvpK
 _key: '!items!CjtaI9O7kMVpmvpK'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Hellbound Creature (Quick)
 system:
@@ -44,8 +44,8 @@ system:
   crOffset: '1'
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br /><b>Simple Template</b>
-      Yes<br /><b>Usable with Summons</b> No</p><p>Hellbound creatures have
+      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
+      Yes<br><b>Usable with Summons</b> No</p><p>Hellbound creatures have
       consigned their souls to Hell in exchange for infernal power. A hellbound
       creature’s Hit Dice determine what type of devil it can summon with its
       summon spell-like ability and the summon ability’s spell level. It can
@@ -61,7 +61,7 @@ system:
 
       <p><b>Hellbound Summon</b></p>
 
-      <hr />
+      <hr>
 
       <table>
 

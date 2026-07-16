@@ -1,7 +1,7 @@
 _id: 8wcgAdUOucEtYJcD
 _key: '!items!8wcgAdUOucEtYJcD'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Dark
 system:
@@ -26,8 +26,8 @@ system:
       <strong>Senses</strong> gain darkvision 60 ft. and low-light vision;
       <strong>Defensive Abilities</strong> gains DR and resistance to cold and
       electricity based on its Hit Dice, as noted on the table below;
-      <strong>SR</strong> gains SR equal to its new CR + 5.</p><hr
-      /><table><tbody><tr><td><p><strong>Hit
+      <strong>SR</strong> gains SR equal to its new CR +
+      5.</p><hr><table><tbody><tr><td><p><strong>Hit
       Dice</strong></p></td><td><p><strong>DR</strong></p></td><td><p><strong>Resist
       Cold and
       Electricity</strong></p></td></tr><tr><td><p>1-4</p></td><td><p>-</p></td><td><p>5</p></td></tr><tr><td><p>5-10</p></td><td><p>5/Magic</p></td><td><p>10</p></td></tr><tr><td><p>11+</p></td><td><p>10/magic</p></td><td><p>15</p></td></tr></tbody></table><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.n9WbBGBZn808WtfE

@@ -1,42 +1,41 @@
 _id: YE9x2cUVGiNibXuu
 _key: '!items!YE9x2cUVGiNibXuu'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Hell Engine
 system:
   crOffset: '1'
   description:
     value: >-
-      <p><strong>Acquired/Inherited Template</strong> Acquired<br
-      /><strong>Simple Template</strong> No<br /><strong>Usable with
-      Summons</strong> No</p><p>A hell engine is a construct fueled by an
-      infernal contract, bypassing the complex magic and craftsmanship needed to
-      animate a golem or similar engine of destruction. Artificers who lack the
-      skill or magical aptitude to craft constructs on their own may be tempted
-      to use the power of Hell to make up for their shortcomings, surrendering
-      their souls for the chance to see their masterpieces brought to horrifying
-      life.</p><p>Although a hell engine lacks the creativity and cunning of a
-      true devil, contracting an infernal construct grants certain advantages
-      over a bound outsider. A hell engine’s mindless neutrality renders it
-      resistant to anarchic or holy attacks that would cripple a devil, making
-      it a valuable tool against celestial and chaotic forces. Combined with the
-      construct’s ability to banish hostile outsiders and replace them with
-      additional devils, these war machines earn a distinguished place as shock
-      troops in infernal armies and guardians of Hell’s most secure
-      vaults.</p><p>"Hell engine" is an acquired template that can be added to
-      any nonchaotic, nongood construct with no Intelligence score. A hell
-      engine uses all the base creature’s statistics and special abilities
-      except as noted here.</p><p><strong>Challenge Rating:</strong> Base
-      creature’s CR + 1.</p><p><strong>Alignment:</strong> Always neutral.
-      However, a hell engine radiates a moderate aura of law and evil as if it
-      were a lawful evil outsider.</p><p><strong>Senses:</strong> A hell engine
-      gains the see in darkness ability. In addition, the hell engine can see
-      through the hellfire cloud created by its breath weapon without penalty,
-      ignoring any cover or concealment bonuses it
-      provides.</p><p><strong>Defensive Abilities:</strong> A hell engine gains
-      fire resistance 30. If the base creature has immunity to magic, it gains
-      the following
+      <p><strong>Acquired/Inherited Template</strong> Acquired<br><strong>Simple
+      Template</strong> No<br><strong>Usable with Summons</strong> No</p><p>A
+      hell engine is a construct fueled by an infernal contract, bypassing the
+      complex magic and craftsmanship needed to animate a golem or similar
+      engine of destruction. Artificers who lack the skill or magical aptitude
+      to craft constructs on their own may be tempted to use the power of Hell
+      to make up for their shortcomings, surrendering their souls for the chance
+      to see their masterpieces brought to horrifying life.</p><p>Although a
+      hell engine lacks the creativity and cunning of a true devil, contracting
+      an infernal construct grants certain advantages over a bound outsider. A
+      hell engine’s mindless neutrality renders it resistant to anarchic or holy
+      attacks that would cripple a devil, making it a valuable tool against
+      celestial and chaotic forces. Combined with the construct’s ability to
+      banish hostile outsiders and replace them with additional devils, these
+      war machines earn a distinguished place as shock troops in infernal armies
+      and guardians of Hell’s most secure vaults.</p><p>"Hell engine" is an
+      acquired template that can be added to any nonchaotic, nongood construct
+      with no Intelligence score. A hell engine uses all the base creature’s
+      statistics and special abilities except as noted
+      here.</p><p><strong>Challenge Rating:</strong> Base creature’s CR +
+      1.</p><p><strong>Alignment:</strong> Always neutral. However, a hell
+      engine radiates a moderate aura of law and evil as if it were a lawful
+      evil outsider.</p><p><strong>Senses:</strong> A hell engine gains the see
+      in darkness ability. In addition, the hell engine can see through the
+      hellfire cloud created by its breath weapon without penalty, ignoring any
+      cover or concealment bonuses it provides.</p><p><strong>Defensive
+      Abilities:</strong> A hell engine gains fire resistance 30. If the base
+      creature has immunity to magic, it gains the following
       change:</p><ul><li>@UUID[Compendium.pf1.spells.Item.sg3eq6xpsum65fgm]{Dispel
       evil} or @UUID[Compendium.pf1.spells.Item.fhuoxhjgf9otqvzh]{dispel law}
       drives the hell engine back 30 feet and deals 2d12 points of damage to it
@@ -79,8 +78,7 @@ system:
       engine can have only one summoned devil at a time. The hell engine’s Hit
       Dice determines the most powerful kind of devil it can summon and the
       effective spell level of this ability, according to the following
-      table.<br /><br
-      /></p><table><tbody><tr><td><p><strong>HD</strong></p></td><td><p><strong>Devil</strong></p></td><td><p><strong>Spell
+      table.<br><br></p><table><tbody><tr><td><p><strong>HD</strong></p></td><td><p><strong>Devil</strong></p></td><td><p><strong>Spell
       Level</strong></p></td></tr><tr><td><p>5</p></td><td><p><a
       href="https://aonprd.com/MonsterDisplay.aspx?ItemName=Lemure">Lemure</a></p></td><td><p>2nd</p></td></tr><tr><td><p>10</p></td><td><p><a
       href="https://aonprd.com/MonsterDisplay.aspx?ItemName=Bearded%20Devil%20(Barbazu)">Bearded

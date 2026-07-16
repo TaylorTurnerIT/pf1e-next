@@ -1,7 +1,7 @@
 _id: QzzviyFKJkv2v1kK
 _key: '!items!QzzviyFKJkv2v1kK'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Lycanthropic Creature (Quick)
 system:
@@ -69,9 +69,9 @@ system:
   crOffset: '1'
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br /><b>Simple Template</b>
-      Yes<br /><b>Usable with Summons</b> No</p><p>Lycanthropic creatures can
-      act as simpler variants of any sort of lycanthrope in hybrid form, but the
+      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
+      Yes<br><b>Usable with Summons</b> No</p><p>Lycanthropic creatures can act
+      as simpler variants of any sort of lycanthrope in hybrid form, but the
       default is for a werewolf-like creature, so if the base lycanthrope has
       different features, adjust the creature accordingly (for instance, a
       wereshark can swim). This simple template reflects the creature's hybrid

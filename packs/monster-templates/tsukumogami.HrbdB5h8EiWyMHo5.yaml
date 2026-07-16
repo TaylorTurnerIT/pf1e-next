@@ -1,7 +1,7 @@
 _id: HrbdB5h8EiWyMHo5
 _key: '!items!HrbdB5h8EiWyMHo5'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Tsukumogami
 system:
@@ -84,8 +84,8 @@ system:
       outsiders, tsukumogami gain bonus hit points from high Constitution
       scores.</p><p><strong>Spell-Like Abilities:</strong> Tsukumogami gain
       spell-like abilities based on their size, usable at will. The caster level
-      is equal to the tsukumogami's Hit Dice.</p><hr
-      /><table><tbody><tr><td><p><strong>Size</strong></p></td><td><p><strong>Abilities</strong></p></td></tr><tr><td><p>Tiny+</p></td><td><p>@UUID[Compendium.pf1.spells.Item.7u45op4znvtkvgv3]
+      is equal to the tsukumogami's Hit
+      Dice.</p><hr><table><tbody><tr><td><p><strong>Size</strong></p></td><td><p><strong>Abilities</strong></p></td></tr><tr><td><p>Tiny+</p></td><td><p>@UUID[Compendium.pf1.spells.Item.7u45op4znvtkvgv3]
       (self only), @UUID[Compendium.pf1.spells.Item.mtxqp85izkb20djq],
       @UUID[Compendium.pf1.spells.Item.24zg8a05hqum3e6j],
       @UUID[Compendium.pf1.spells.Item.pumqlg17ixbjp6s3] (self
@@ -99,24 +99,23 @@ system:
       limit)</p></td></tr><tr><td><p>Gargantuan+</p></td><td><p>@UUID[Compendium.pf1.spells.Item.k9iu3d82hlo7coct]
       (each casting ends any previous
       castings)</p></td></tr><tr><td><p>Colossal</p></td><td><p>@UUID[Compendium.pf1.spells.Item.7wcosqq4v4x0bvep]
-      (self only)</p></td></tr></tbody></table><p><br /><strong>Special
-      Qualities and Defensive Abilities:</strong> Because it grows additional
-      features such as a tongue, arms, or legs, a tsukumogami gains the
-      additional attack animated object quality without spending Construction
-      Points, and all its attacks increase their damage dice by one step. A
-      tsukumogami can gain 10 bonus hit points as an additional option costing 1
-      CP. It gains the freeze special quality. As kami, tsukumogami gain
-      immunity to petrification and polymorph effects; resist acid 10,
-      electricity 10, and fire 10; telepathy 100 feet; fast healing 5; merge
-      with ward; and ward. Though a tsukumogami loses its construct type, it
-      keeps its hardness, low-light vision, and all its construct immunities. It
-      can still be affected by spells that affect objects or constructs. A
-      tsukumogami is always merged with its ward, and unlike most kami, it forms
-      an amalgam with its ward, so it can move and communicate while
-      merged.</p><p><strong>Ability Scores:</strong> A tsukumogami has a 15
-      Intelligence, 17 Wisdom, and 14 Charisma. A Medium tsukumogami receives a
-      +4 bonus to Strength, a +4 bonus to Dexterity, and a Constitution score of
-      19. These ability scores are adjusted for
+      (self only)</p></td></tr></tbody></table><p><br><strong>Special Qualities
+      and Defensive Abilities:</strong> Because it grows additional features
+      such as a tongue, arms, or legs, a tsukumogami gains the additional attack
+      animated object quality without spending Construction Points, and all its
+      attacks increase their damage dice by one step. A tsukumogami can gain 10
+      bonus hit points as an additional option costing 1 CP. It gains the freeze
+      special quality. As kami, tsukumogami gain immunity to petrification and
+      polymorph effects; resist acid 10, electricity 10, and fire 10; telepathy
+      100 feet; fast healing 5; merge with ward; and ward. Though a tsukumogami
+      loses its construct type, it keeps its hardness, low-light vision, and all
+      its construct immunities. It can still be affected by spells that affect
+      objects or constructs. A tsukumogami is always merged with its ward, and
+      unlike most kami, it forms an amalgam with its ward, so it can move and
+      communicate while merged.</p><p><strong>Ability Scores:</strong> A
+      tsukumogami has a 15 Intelligence, 17 Wisdom, and 14 Charisma. A Medium
+      tsukumogami receives a +4 bonus to Strength, a +4 bonus to Dexterity, and
+      a Constitution score of 19. These ability scores are adjusted for
       size.</p><p><strong>Skills:</strong> A tsukumogami has a number of skill
       points per racial Hit Die equal to 6 + its Intelligence modifier. Its
       racial class skills are the base outsider class skills plus Disguise,

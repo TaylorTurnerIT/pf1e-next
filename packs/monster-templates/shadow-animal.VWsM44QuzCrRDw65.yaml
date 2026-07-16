@@ -1,7 +1,7 @@
 _id: VWsM44QuzCrRDw65
 _key: '!items!VWsM44QuzCrRDw65'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Shadow Animal
 system:
@@ -49,16 +49,16 @@ system:
   crOffset: 1 + if(gte(@attributes.hd.total, 10), 1)
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Both<br /><b>Simple Template</b>
-      No<br /><b>Usable with Summons</b> No</p><p>Dread energies from the Plane
-      of Shadow have leaked into the countryside of Nidal for thousands of
-      years, pooling in shadowed groves and along darkened hillsides. Although
-      normal animals shun these shadow-haunted regions, hunger or adversity
-      sometimes compels a creature to enter them. Some animals who do so are
-      wholly transformed by these energies, becoming shadow
-      animals.</p><p>Shadow animals are more than mere animals, becoming hunters
-      bleached of bright colors and commanding unusual predatory powers. Even
-      herbivores that undergo this transformation become short tempered and
+      <p><b>Acquired/Inherited Template</b> Both<br><b>Simple Template</b>
+      No<br><b>Usable with Summons</b> No</p><p>Dread energies from the Plane of
+      Shadow have leaked into the countryside of Nidal for thousands of years,
+      pooling in shadowed groves and along darkened hillsides. Although normal
+      animals shun these shadow-haunted regions, hunger or adversity sometimes
+      compels a creature to enter them. Some animals who do so are wholly
+      transformed by these energies, becoming shadow animals.</p><p>Shadow
+      animals are more than mere animals, becoming hunters bleached of bright
+      colors and commanding unusual predatory powers. Even herbivores that
+      undergo this transformation become short tempered and
       dangerous.</p><p>Shadow animals have the brute cunning to understand
       spoken language, but they generally cannot speak.</p><p>The shadow animal
       template is inherited or acquired and can be added to any living,

@@ -1,7 +1,7 @@
 _id: VBHPKsaj8qPHd6Rs
 _key: '!items!VBHPKsaj8qPHd6Rs'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Fey-Touched Creature
 system:
@@ -14,8 +14,8 @@ system:
   crOffset: if(gte(@attributes.hd.total, 5), 1)
   description:
     value: >-
-      <p><strong>Acquired/Inherited Template</strong> Inherited<br
-      /><strong>Simple Template</strong> No<br /><strong>Usable with
+      <p><strong>Acquired/Inherited Template</strong>
+      Inherited<br><strong>Simple Template</strong> No<br><strong>Usable with
       Summons</strong> Yes - Spellcasters with ties to the fey (such as
       sorcerers with the fey bloodline) can summon fey-touched creatures with
       summon monster spells</p><p>Fey-touched creatures are descended from
@@ -43,7 +43,7 @@ system:
       form, @UUID[Compendium.pf1.spells.Item.kouqz0pm1xl8xilm]{alter self}),
       @UUID[Compendium.pf1.class-abilities.Item.5iXq1igb1Cq0qobT]{woodland
       stride} (as the druid ability).</p><p><strong>Fey-touched Creature
-      Defenses</strong></p><hr /><table><tbody><tr><td><p><strong>Hit
+      Defenses</strong></p><hr><table><tbody><tr><td><p><strong>Hit
       Dice</strong></p></td><td><p><strong>DR</strong></p></td></tr><tr><td><p>1-4</p></td><td><p>—</p></td></tr><tr><td><p>5-10</p></td><td><p>5/cold
       iron</p></td></tr><tr><td><p>11+</p></td><td><p>10/cold
       iron</p></td></tr></tbody></table>

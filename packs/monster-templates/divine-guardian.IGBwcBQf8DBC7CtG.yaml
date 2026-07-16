@@ -1,7 +1,7 @@
 _id: IGBwcBQf8DBC7CtG
 _key: '!items!IGBwcBQf8DBC7CtG'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Divine Guardian
 system:
@@ -102,15 +102,15 @@ system:
       A divine guardian has a cumulative number of spell-like abilities
       depending on its Hit Dice. Unless otherwise noted, these abilities are
       usable 1/day. CL is equal to the divine guardian's HD or the CL of the
-      base creature's spell-like abilities, whichever is higher.</p><hr
-      /><table><tbody><tr><td><p><strong>HD</strong></p></td><td><p><strong>Abilities</strong></p></td></tr><tr><td><p>1–2</p></td><td><p>@UUID[Compendium.pf1.spells.Item.nee6cxpoekp3aklq]
+      base creature's spell-like abilities, whichever is
+      higher.</p><hr><table><tbody><tr><td><p><strong>HD</strong></p></td><td><p><strong>Abilities</strong></p></td></tr><tr><td><p>1–2</p></td><td><p>@UUID[Compendium.pf1.spells.Item.nee6cxpoekp3aklq]
       3/day, @UUID[Compendium.pf1.spells.Item.ojwg1ki98tq8xyh9]<em> </em>at will
       (within sacred site only),
       @UUID[Compendium.pf1.spells.Item.2ubwr3811rn9jvop]</p></td></tr><tr><td><p>3–4</p></td><td><p>@UUID[Compendium.pf1.spells.Item.cqhabnit3b7l5ezm],
       @UUID[Compendium.pf1.spells.Item.2o9tacbz7tbrlhvv]<em>
       </em>3/day</p></td></tr><tr><td><p>5–6</p></td><td><p>@UUID[Compendium.pf1.spells.Item.d1wxnax51cecplm4],
-      @UUID[Compendium.pf1.spells.Item.6kmkxepwgsbta6ui]</p></td></tr><tr><td><p>7–8</p></td><td><p>@UUID[Compendium.pf1.spells.Item.k3zn13pbr5tr9zac]</p></td></tr><tr><td><p>9–10</p></td><td><p>@UUID[Compendium.pf1.spells.Item.p2kosvizylhy8vfa]</p></td></tr><tr><td><p>11–12</p></td><td><p>@UUID[Compendium.pf1.spells.Item.8z4tlk1fojr9t9yb]</p></td></tr><tr><td><p>13–14</p></td><td><p>@UUID[Compendium.pf1.spells.Item.odel1qsctfkp8rdm]</p></td></tr><tr><td><p>15–16</p></td><td><p>@UUID[Compendium.pf1.spells.Item.trl849bibbe760xo]</p></td></tr><tr><td><p>17–18</p></td><td><p>@UUID[Compendium.pf1.spells.Item.5w1zrztwbvd6xkgj]</p></td></tr><tr><td><p>19–20</p></td><td><p>@UUID[Compendium.pf1.spells.Item.dsondqy4ngf1yzf3]</p></td></tr><tr><td><p>21+</p></td><td><p>@UUID[Compendium.pf1.spells.Item.1mi4y3g4n8adtfl3]</p></td></tr></tbody></table><hr
-      /><p><br /><strong>Special Qualities:</strong> A divine guardian gains the
+      @UUID[Compendium.pf1.spells.Item.6kmkxepwgsbta6ui]</p></td></tr><tr><td><p>7–8</p></td><td><p>@UUID[Compendium.pf1.spells.Item.k3zn13pbr5tr9zac]</p></td></tr><tr><td><p>9–10</p></td><td><p>@UUID[Compendium.pf1.spells.Item.p2kosvizylhy8vfa]</p></td></tr><tr><td><p>11–12</p></td><td><p>@UUID[Compendium.pf1.spells.Item.8z4tlk1fojr9t9yb]</p></td></tr><tr><td><p>13–14</p></td><td><p>@UUID[Compendium.pf1.spells.Item.odel1qsctfkp8rdm]</p></td></tr><tr><td><p>15–16</p></td><td><p>@UUID[Compendium.pf1.spells.Item.trl849bibbe760xo]</p></td></tr><tr><td><p>17–18</p></td><td><p>@UUID[Compendium.pf1.spells.Item.5w1zrztwbvd6xkgj]</p></td></tr><tr><td><p>19–20</p></td><td><p>@UUID[Compendium.pf1.spells.Item.dsondqy4ngf1yzf3]</p></td></tr><tr><td><p>21+</p></td><td><p>@UUID[Compendium.pf1.spells.Item.1mi4y3g4n8adtfl3]</p></td></tr></tbody></table><hr><p><br><strong>Special
+      Qualities:</strong> A divine guardian gains the
       following.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.sl3K8MzsL9cJ7xH7
       inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.1GhDRENe7E1UQFzP
       inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.nDEDfbhO6fIX0h3O

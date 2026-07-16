@@ -1,7 +1,7 @@
 _id: 9HhBrM5RbDURSxeM
 _key: '!items!9HhBrM5RbDURSxeM'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Winter Fey
 system:
@@ -24,12 +24,12 @@ system:
   crOffset: '1'
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Inherited<br /><b>Simple
-      Template</b> No<br /><b>Usable with Summons</b> Yes</p><p>"Winter fey" is
-      an inherited template that can be added to any fey creature without the
-      fire subtype, referred to hereafter as the base creature. A winter fey
-      uses all the base creature’s statistics and special abilities except as
-      noted here.</p><p><b>CR:</b> As base creature +1.</p>
+      <p><b>Acquired/Inherited Template</b> Inherited<br><b>Simple Template</b>
+      No<br><b>Usable with Summons</b> Yes</p><p>"Winter fey" is an inherited
+      template that can be added to any fey creature without the fire subtype,
+      referred to hereafter as the base creature. A winter fey uses all the base
+      creature’s statistics and special abilities except as noted
+      here.</p><p><b>CR:</b> As base creature +1.</p>
 
       <p><b>Alignment:</b> Any evil.</p>
 

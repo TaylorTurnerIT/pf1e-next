@@ -1,7 +1,7 @@
 _id: bBZEesM8WLIGPhKw
 _key: '!items!bBZEesM8WLIGPhKw'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Giant (Quick)
 system:
@@ -75,8 +75,8 @@ system:
   crOffset: '1'
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br /><b>Simple Template</b>
-      Yes<br /><b>Usable with Summons</b> No</p><p>Creatures with the giant
+      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
+      Yes<br><b>Usable with Summons</b> No</p><p>Creatures with the giant
       template are larger and stronger than their normal-sized kin. This
       template cannot be applied to creatures that are Colossal.</p><p><b>Quick
       Rules:</b> +2 to all rolls based on Str or Con, +2 hp/ HD, –1 penalty on

@@ -1,7 +1,7 @@
 _id: 31gYYBIdKKvV51Vr
 _key: '!items!31gYYBIdKKvV51Vr'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Nightmare Creature
 system:
@@ -74,7 +74,7 @@ system:
       +1.</p><p><strong>Alignment:</strong> Any
       evil.</p><p><strong>Type:</strong> If the base creature is an outsider, it
       gains the evil subtype.</p><p><strong>Senses:</strong> A nightmare
-      creature gains darkvision 120 feet.<br />Defensive Abilities: A nightmare
+      creature gains darkvision 120 feet.<br>Defensive Abilities: A nightmare
       creature gains DR 5/good or silver and the following defensive
       abilities.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.SWiSBL5OiQbWcl60
       inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.cM2KKcMpvyJxK49U

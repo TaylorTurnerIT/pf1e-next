@@ -1,7 +1,7 @@
 _id: kmhlTruhYgDtSDDz
 _key: '!items!kmhlTruhYgDtSDDz'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Calcified
 system:
@@ -24,8 +24,8 @@ system:
   crOffset: '1'
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br /><b>Simple Template</b>
-      No<br /><b>Usable with Summons</b> No</p><p>A creature with the calcified
+      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
+      No<br><b>Usable with Summons</b> No</p><p>A creature with the calcified
       template is preserved by the toxic fluids pumped into its body by an
       incutilis lord. Though the creature’s identity is lost and its life soon
       fades, the incutilis lord retains use of the creature’s feats, physical

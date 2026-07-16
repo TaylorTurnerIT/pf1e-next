@@ -1,7 +1,7 @@
 _id: OSt0Qkjh4F8O4ymC
 _key: '!items!OSt0Qkjh4F8O4ymC'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Young (Rebuild)
 system:
@@ -14,7 +14,7 @@ system:
       type: untyped
     jnhu8bwm:
       _id: jnhu8bwm
-      formula: '-min(2, @ac.natural.total)'
+      formula: -min(2, @ac.natural.total)
       priority: -10
       target: nac
       type: untyped

@@ -1,7 +1,7 @@
 _id: dOa4aQoSdHOtplkp
 _key: '!items!dOa4aQoSdHOtplkp'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Lich Creature (Quick)
 system:
@@ -44,8 +44,8 @@ system:
   crOffset: '1'
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br /><b>Simple Template</b>
-      Yes<br /><b>Usable with Summons</b> No</p><p>While it might not have
+      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
+      Yes<br><b>Usable with Summons</b> No</p><p>While it might not have
       followed the traditional path to lichdom, which requires a strong aptitude
       for magic, a lich creature’s connection to an object allows it to survive
       as an undead indefinitely, returning each time its foes destroy it unless

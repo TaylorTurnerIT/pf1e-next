@@ -1,7 +1,7 @@
 _id: kiplszYa0tEMMei1
 _key: '!items!kiplszYa0tEMMei1'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Elemental-Infused Creature
 system:
@@ -34,8 +34,8 @@ system:
   crOffset: 1 + if(gte(@attributes.hd.total, 10), 1)
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Both<br /><b>Simple Template</b>
-      No<br /><b>Usable with Summons</b> No</p><p>Sometimes unpredictable
+      <p><b>Acquired/Inherited Template</b> Both<br><b>Simple Template</b>
+      No<br><b>Usable with Summons</b> No</p><p>Sometimes unpredictable
       elemental events cause planar energies to infuse mundane creatures with
       otherworldly power, transforming them into element-infused
       creatures.</p><p>"Element-infused" is an inherited or acquired template
@@ -60,7 +60,7 @@ system:
       any of these three categories. A creature infused with only one element
       gains one additional bonus ability.</p>
 
-      <hr />
+      <hr>
 
       <table>
 
@@ -182,7 +182,7 @@ system:
 
       </table>
 
-      <hr />
+      <hr>
 
       <p><b>CR:</b> If 9 HD or fewer, base creature’s CR + 1; if 10 HD or more,
       base creature’s + 2.</p><p><b>Type:</b> The creature’s type chances to

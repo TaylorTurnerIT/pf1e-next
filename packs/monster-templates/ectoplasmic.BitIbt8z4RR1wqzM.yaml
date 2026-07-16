@@ -1,7 +1,7 @@
 _id: BitIbt8z4RR1wqzM
 _key: '!items!BitIbt8z4RR1wqzM'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Ectoplasmic
 system:
@@ -110,15 +110,15 @@ system:
       augmented subtype. It uses all the base creature's statistics and special
       abilities except as noted in the following sections.</p><p><strong>Armor
       Class:</strong> The creature's natural armor bonus changes as
-      follows:</p><hr /><table><tbody><tr><td><p><strong>Ectoplasm
+      follows:</p><hr><table><tbody><tr><td><p><strong>Ectoplasm
       Size</strong></p></td><td><p><strong>Natural Armor
       Bonus</strong></p></td></tr><tr><td><p>Tiny or
-      smaller</p></td><td><p>+0</p></td></tr><tr><td><p>Small</p></td><td><p>+1</p></td></tr><tr><td><p>Medium</p></td><td><p>+2</p></td></tr><tr><td><p>Large</p></td><td><p>+3</p></td></tr><tr><td><p>Huge</p></td><td><p>+4</p></td></tr><tr><td><p>Gargantuan</p></td><td><p>+6</p></td></tr><tr><td><p>Colossal</p></td><td><p>+8</p></td></tr></tbody></table><hr
-      /><p><br /><strong>Hit Dice:</strong> Drop HD gained from class levels (to
-      a minimum of 1 HD) and change racial Hit Dice to d8s. Ectoplasmic
-      creatures use their Charisma modifiers to determine bonus hit points
-      (instead of Constitution).</p><p><strong>Saves:</strong> Base save bonuses
-      for racial Hit Dice are Fort +1/3 HD, Ref +1/3 HD, and Will +1/2 HD +
+      smaller</p></td><td><p>+0</p></td></tr><tr><td><p>Small</p></td><td><p>+1</p></td></tr><tr><td><p>Medium</p></td><td><p>+2</p></td></tr><tr><td><p>Large</p></td><td><p>+3</p></td></tr><tr><td><p>Huge</p></td><td><p>+4</p></td></tr><tr><td><p>Gargantuan</p></td><td><p>+6</p></td></tr><tr><td><p>Colossal</p></td><td><p>+8</p></td></tr></tbody></table><hr><p><br><strong>Hit
+      Dice:</strong> Drop HD gained from class levels (to a minimum of 1 HD) and
+      change racial Hit Dice to d8s. Ectoplasmic creatures use their Charisma
+      modifiers to determine bonus hit points (instead of
+      Constitution).</p><p><strong>Saves:</strong> Base save bonuses for racial
+      Hit Dice are Fort +1/3 HD, Ref +1/3 HD, and Will +1/2 HD +
       2.</p><p><strong>Defensive Abilities:</strong> An ectoplasmic creature
       loses the base creature's defensive abilities, and gains DR 5/ slashing as
       well as all of the standard immunities and traits possessed by undead

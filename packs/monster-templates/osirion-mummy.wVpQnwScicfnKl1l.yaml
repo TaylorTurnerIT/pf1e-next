@@ -1,7 +1,7 @@
 _id: wVpQnwScicfnKl1l
 _key: '!items!wVpQnwScicfnKl1l'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Osirion Mummy
 system:
@@ -29,8 +29,8 @@ system:
   crOffset: '1'
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br /><b>Simple Template</b>
-      No<br /><b>Usable with Summons</b> No</p><p>The mummification process of
+      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
+      No<br><b>Usable with Summons</b> No</p><p>The mummification process of
       ancient Osirion results in a variant mummy. Although the Osirion mummy
       appears very similar to normal mummies-a desiccated husklike creature,
       draped in embalming wrap adorned with hieroglyphics-the Osirion mummy
@@ -56,7 +56,7 @@ system:
       single energy type, from which it takes half again as much damage (+50%)
       as normal. Choose or determine randomly from the following list:</p>
 
-      <hr />
+      <hr>
 
       <table>
 
@@ -133,7 +133,7 @@ system:
       attack. The creature's slam attack deals damage according to its size as
       listed below.</p>
 
-      <hr />
+      <hr>
 
       <table>
 

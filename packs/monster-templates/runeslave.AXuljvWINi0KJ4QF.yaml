@@ -1,7 +1,7 @@
 _id: AXuljvWINi0KJ4QF
 _key: '!items!AXuljvWINi0KJ4QF'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Runeslave
 system:
@@ -39,8 +39,8 @@ system:
   crOffset: '1'
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br /><b>Simple Template</b>
-      No<br /><b>Usable with Summons</b> No</p><p>The ageless monuments and
+      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
+      No<br><b>Usable with Summons</b> No</p><p>The ageless monuments and
       awesome cities of Thassilon rose upon the backs of countless slaves, but
       none bore the sin-poisoned civilization’s burden more than the giants.
       Able to perform the work of dozens of human slaves, Thassilon’s titanic
@@ -76,8 +76,8 @@ system:
       <p><em>Resist Pain (Ex): </em>Runeslaves can continue to function even
       after taking great punishment. They are immune to nonlethal damage.
       Against effects that inflict pain (such as a symbol of pain spell), a
-      runeslave gains a +4 bonus on all saving throws.<br />Weaknesses:
-      Runeslaves gain the following weakness.</p>
+      runeslave gains a +4 bonus on all saving throws.<br>Weaknesses: Runeslaves
+      gain the following weakness.</p>
 
       <p><em>Arcane Decay (Su): </em>The symbols etched upon a runeslave’s body
       put great stress on its physical form, choking its mind and ultimately

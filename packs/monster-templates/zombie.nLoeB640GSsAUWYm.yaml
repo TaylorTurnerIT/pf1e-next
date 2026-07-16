@@ -1,7 +1,7 @@
 _id: nLoeB640GSsAUWYm
 _key: '!items!nLoeB640GSsAUWYm'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Zombie
 system:
@@ -86,22 +86,21 @@ system:
       plague zombies.</p><p>"Zombie" is an acquired template that can be added
       to any corporeal creature (other than an undead), referred to hereafter as
       the base creature.</p><p><strong>Challenge Rating:</strong> This depends
-      on the creature's new total number of Hit Dice, as follows:</p><hr
-      /><table><tbody><tr><td><p><strong>HD</strong></p></td><td><p><strong>CR</strong></p></td><td><p><strong>XP</strong></p></td></tr><tr><td><p>1/2</p></td><td><p>1/8</p></td><td><p>50</p></td></tr><tr><td><p>1</p></td><td><p>1/4</p></td><td><p>100</p></td></tr><tr><td><p>2</p></td><td><p>1/2</p></td><td><p>200</p></td></tr><tr><td><p>3–4</p></td><td><p>1</p></td><td><p>400</p></td></tr><tr><td><p>5–6</p></td><td><p>2</p></td><td><p>600</p></td></tr><tr><td><p>7–8</p></td><td><p>3</p></td><td><p>800</p></td></tr><tr><td><p>9–10</p></td><td><p>4</p></td><td><p>1,200</p></td></tr><tr><td><p>11–12</p></td><td><p>5</p></td><td><p>1,600</p></td></tr><tr><td><p>13–16</p></td><td><p>6</p></td><td><p>2,400</p></td></tr><tr><td><p>17–20</p></td><td><p>7</p></td><td><p>3,200</p></td></tr><tr><td><p>21–24</p></td><td><p>8</p></td><td><p>4,800</p></td></tr><tr><td><p>25–28</p></td><td><p>9</p></td><td><p>6,400</p></td></tr></tbody></table><p><br
-      /><strong>Alignment:</strong> Always neutral
-      evil.</p><p><strong>Type:</strong> The creature's type changes to undead.
-      It retains any subtype except for alignment subtypes (such as good) and
-      subtypes that indicate kind. It does not gain the augmented subtype. It
-      uses all the base creature's statistics and special abilities except as
-      noted here.</p><p><strong>Armor Class:</strong> Natural armor is based on
-      the zombie's size:</p><hr /><table><tbody><tr><td><p><strong>Zombie
+      on the creature's new total number of Hit Dice, as
+      follows:</p><hr><table><tbody><tr><td><p><strong>HD</strong></p></td><td><p><strong>CR</strong></p></td><td><p><strong>XP</strong></p></td></tr><tr><td><p>1/2</p></td><td><p>1/8</p></td><td><p>50</p></td></tr><tr><td><p>1</p></td><td><p>1/4</p></td><td><p>100</p></td></tr><tr><td><p>2</p></td><td><p>1/2</p></td><td><p>200</p></td></tr><tr><td><p>3–4</p></td><td><p>1</p></td><td><p>400</p></td></tr><tr><td><p>5–6</p></td><td><p>2</p></td><td><p>600</p></td></tr><tr><td><p>7–8</p></td><td><p>3</p></td><td><p>800</p></td></tr><tr><td><p>9–10</p></td><td><p>4</p></td><td><p>1,200</p></td></tr><tr><td><p>11–12</p></td><td><p>5</p></td><td><p>1,600</p></td></tr><tr><td><p>13–16</p></td><td><p>6</p></td><td><p>2,400</p></td></tr><tr><td><p>17–20</p></td><td><p>7</p></td><td><p>3,200</p></td></tr><tr><td><p>21–24</p></td><td><p>8</p></td><td><p>4,800</p></td></tr><tr><td><p>25–28</p></td><td><p>9</p></td><td><p>6,400</p></td></tr></tbody></table><p><br><strong>Alignment:</strong>
+      Always neutral evil.</p><p><strong>Type:</strong> The creature's type
+      changes to undead. It retains any subtype except for alignment subtypes
+      (such as good) and subtypes that indicate kind. It does not gain the
+      augmented subtype. It uses all the base creature's statistics and special
+      abilities except as noted here.</p><p><strong>Armor Class:</strong>
+      Natural armor is based on the zombie's
+      size:</p><hr><table><tbody><tr><td><p><strong>Zombie
       Size</strong></p></td><td><p><strong>Natural Armor
       Bonus</strong></p></td></tr><tr><td><p>Tiny or
-      smaller</p></td><td><p>+0</p></td></tr><tr><td><p>Small</p></td><td><p>+1</p></td></tr><tr><td><p>Medium</p></td><td><p>+2</p></td></tr><tr><td><p>Large</p></td><td><p>+3</p></td></tr><tr><td><p>Huge</p></td><td><p>+4</p></td></tr><tr><td><p>Gargantuan</p></td><td><p>+7</p></td></tr><tr><td><p>Colossal</p></td><td><p>+11</p></td></tr></tbody></table><p><br
-      /><strong>Hit Dice:</strong> Drop HD gained from class levels (minimum of
-      1) and change racial HD to d8s. Zombies gain a number of additional HD as
-      noted on the following table.</p><hr
-      /><table><tbody><tr><td><p><strong>Zombie
+      smaller</p></td><td><p>+0</p></td></tr><tr><td><p>Small</p></td><td><p>+1</p></td></tr><tr><td><p>Medium</p></td><td><p>+2</p></td></tr><tr><td><p>Large</p></td><td><p>+3</p></td></tr><tr><td><p>Huge</p></td><td><p>+4</p></td></tr><tr><td><p>Gargantuan</p></td><td><p>+7</p></td></tr><tr><td><p>Colossal</p></td><td><p>+11</p></td></tr></tbody></table><p><br><strong>Hit
+      Dice:</strong> Drop HD gained from class levels (minimum of 1) and change
+      racial HD to d8s. Zombies gain a number of additional HD as noted on the
+      following table.</p><hr><table><tbody><tr><td><p><strong>Zombie
       Size</strong></p></td><td><p><strong>Bonus Hit
       Dice</strong></p></td></tr><tr><td><p>Tiny or
       smaller</p></td><td><p>—</p></td></tr><tr><td><p>Small or
@@ -110,7 +109,7 @@ system:
       HD</p></td></tr><tr><td><p>Huge</p></td><td><p>+4
       HD</p></td></tr><tr><td><p>Gargantuan</p></td><td><p>+6
       HD</p></td></tr><tr><td><p>Colossal</p></td><td><p>+10
-      HD</p></td></tr></tbody></table><p><br />Zombies use their Charisma
+      HD</p></td></tr></tbody></table><p><br>Zombies use their Charisma
       modifiers to determine bonus hit points (instead of
       Constitution).</p><p><strong>Saves:</strong> Base save bonuses are Fort
       +1/3 HD, Ref +1/3 HD, and Will +1/2 HD + 2.</p><p><strong>Defensive

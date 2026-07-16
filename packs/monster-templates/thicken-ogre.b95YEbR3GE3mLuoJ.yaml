@@ -1,7 +1,7 @@
 _id: b95YEbR3GE3mLuoJ
 _key: '!items!b95YEbR3GE3mLuoJ'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Thicken Ogre
 system:
@@ -23,14 +23,14 @@ system:
   crOffset: '0'
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Inherited<br /><b>Simple
-      Template</b> Yes<br /><b>Usable with Summons</b> No</p><p>These tall,
-      bone-thin ogres have thick, bark-like skin and spiked growths all over
-      their bodies, and their hands end in sharp, thorn-like
-      claws.</p><p><b>Quick Rules:</b> +2 on AC, –1 hp/HD, and –1 on Fortitude
-      saves and Constitution checks; gains 2 claw attacks (1d6); +4 racial bonus
-      on Stealth checks in forests.</p><p><b>Rebuild Rules:</b> Ability Scores
-      –2 Constitution, +2 natural armor bonus; Attacks gains 2 claw attacks
-      (1d6); Special +4 racial bonus on Stealth checks in forests.</p>
+      <p><b>Acquired/Inherited Template</b> Inherited<br><b>Simple Template</b>
+      Yes<br><b>Usable with Summons</b> No</p><p>These tall, bone-thin ogres
+      have thick, bark-like skin and spiked growths all over their bodies, and
+      their hands end in sharp, thorn-like claws.</p><p><b>Quick Rules:</b> +2
+      on AC, –1 hp/HD, and –1 on Fortitude saves and Constitution checks; gains
+      2 claw attacks (1d6); +4 racial bonus on Stealth checks in
+      forests.</p><p><b>Rebuild Rules:</b> Ability Scores –2 Constitution, +2
+      natural armor bonus; Attacks gains 2 claw attacks (1d6); Special +4 racial
+      bonus on Stealth checks in forests.</p>
   subType: template
 type: feat

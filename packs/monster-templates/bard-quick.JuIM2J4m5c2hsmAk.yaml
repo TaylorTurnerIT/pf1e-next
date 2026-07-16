@@ -1,7 +1,7 @@
 _id: JuIM2J4m5c2hsmAk
 _key: '!items!JuIM2J4m5c2hsmAk'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/tools/instruments/lute-gold-brown.webp
 name: Bard (Quick)
 system:
@@ -45,8 +45,8 @@ system:
       @UUID[Compendium.pf1.class-abilities.Item.S4VHXq1asXBwaRwo] (see the Bard
       Spells Known table below) using its HD as its CL and gaining two spell
       slots of each level for every level of spells known; <strong>Ability
-      Scores</strong> +4 Charisma.</p><h2>Bard Spells Known</h2><hr
-      /><table><thead><tr><th><p><strong>HD</strong></p></th><th><p><strong>0</strong></p></th><th><p><strong>1</strong></p></th><th><p><strong>2</strong></p></th><th><p><strong>3</strong></p></th><th><p><strong>4</strong></p></th><th><p><strong>5</strong></p></th><th><p><strong>6</strong></p></th></tr></thead><tbody><tr><td><p>1-4</p></td><td><p>2</p></td><td><p>1</p></td><td><p>—</p></td><td><p>—</p></td><td><p>—</p></td><td><p>—</p></td><td><p>—</p></td></tr><tr><td><p>5-8</p></td><td><p>2</p></td><td><p>2</p></td><td><p>1</p></td><td><p>—</p></td><td><p>—</p></td><td><p>—</p></td><td><p>—</p></td></tr><tr><td><p>9-12</p></td><td><p>‡</p></td><td><p>2</p></td><td><p>2</p></td><td><p>1</p></td><td><p>—</p></td><td><p>—</p></td><td><p>—</p></td></tr><tr><td><p>13-16</p></td><td><p>‡</p></td><td><p>‡</p></td><td><p>2</p></td><td><p>2</p></td><td><p>1</p></td><td><p>—</p></td><td><p>—</p></td></tr><tr><td><p>17-20</p></td><td><p>‡</p></td><td><p>‡</p></td><td><p>‡</p></td><td><p>2</p></td><td><p>2</p></td><td><p>1</p></td><td><p>—</p></td></tr><tr><td><p>21+</p></td><td><p>‡</p></td><td><p>‡</p></td><td><p>‡</p></td><td><p>‡</p></td><td><p>2</p></td><td><p>2</p></td><td><p>1</p></td></tr></tbody></table>
+      Scores</strong> +4 Charisma.</p><h2>Bard Spells
+      Known</h2><hr><table><thead><tr><th><p><strong>HD</strong></p></th><th><p><strong>0</strong></p></th><th><p><strong>1</strong></p></th><th><p><strong>2</strong></p></th><th><p><strong>3</strong></p></th><th><p><strong>4</strong></p></th><th><p><strong>5</strong></p></th><th><p><strong>6</strong></p></th></tr></thead><tbody><tr><td><p>1-4</p></td><td><p>2</p></td><td><p>1</p></td><td><p>—</p></td><td><p>—</p></td><td><p>—</p></td><td><p>—</p></td><td><p>—</p></td></tr><tr><td><p>5-8</p></td><td><p>2</p></td><td><p>2</p></td><td><p>1</p></td><td><p>—</p></td><td><p>—</p></td><td><p>—</p></td><td><p>—</p></td></tr><tr><td><p>9-12</p></td><td><p>‡</p></td><td><p>2</p></td><td><p>2</p></td><td><p>1</p></td><td><p>—</p></td><td><p>—</p></td><td><p>—</p></td></tr><tr><td><p>13-16</p></td><td><p>‡</p></td><td><p>‡</p></td><td><p>2</p></td><td><p>2</p></td><td><p>1</p></td><td><p>—</p></td><td><p>—</p></td></tr><tr><td><p>17-20</p></td><td><p>‡</p></td><td><p>‡</p></td><td><p>‡</p></td><td><p>2</p></td><td><p>2</p></td><td><p>1</p></td><td><p>—</p></td></tr><tr><td><p>21+</p></td><td><p>‡</p></td><td><p>‡</p></td><td><p>‡</p></td><td><p>‡</p></td><td><p>2</p></td><td><p>2</p></td><td><p>1</p></td></tr></tbody></table>
   links:
     supplements:
       - uuid: Compendium.pf1.class-abilities.Item.ZfCUTi1MiLgR4T7I

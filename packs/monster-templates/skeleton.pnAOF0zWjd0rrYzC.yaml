@@ -1,7 +1,7 @@
 _id: pnAOF0zWjd0rrYzC
 _key: '!items!pnAOF0zWjd0rrYzC'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/magic/death/undead-skeleton-fire-green.webp
 name: Skeleton
 system:
@@ -70,28 +70,27 @@ system:
       is an acquired template that can be added to any corporeal creature (other
       than an undead) that has a skeletal system (referred to hereafter as the
       base creature).</p><p><strong>Challenge Rating:</strong> Depends on Hit
-      Dice, as follows:</p><hr
-      /><table><tbody><tr><td><p><strong>HD</strong></p></td><td><p><strong>CR</strong></p></td><td><p><strong>XP</strong></p></td></tr><tr><td><p>1/2</p></td><td><p>1/6</p></td><td><p>65</p></td></tr><tr><td><p>1</p></td><td><p>1/3</p></td><td><p>135</p></td></tr><tr><td><p>2–3</p></td><td><p>1</p></td><td><p>400</p></td></tr><tr><td><p>4–5</p></td><td><p>2</p></td><td><p>600</p></td></tr><tr><td><p>6–7</p></td><td><p>3</p></td><td><p>800</p></td></tr><tr><td><p>8–9</p></td><td><p>4</p></td><td><p>1,200</p></td></tr><tr><td><p>10–11</p></td><td><p>5</p></td><td><p>1,600</p></td></tr><tr><td><p>12–14</p></td><td><p>6</p></td><td><p>2,400</p></td></tr><tr><td><p>15–17</p></td><td><p>7</p></td><td><p>3,200</p></td></tr><tr><td><p>18–20</p></td><td><p>8</p></td><td><p>4,800</p></td></tr></tbody></table><p><br
-      /><strong>Alignment:</strong> Always neutral
-      evil.</p><p><strong>Type:</strong> The creature's type changes to undead.
-      It retains any subtype except for alignment subtypes (such as good) and
-      subtypes that indicate kind (such as giant). It does not gain the
-      augmented subtype. It uses all the base creature's statistics and special
-      abilities except as noted here.</p><p><strong>Armor Class:</strong>
-      Natural armor bonus changes as follows:</p><hr
-      /><table><tbody><tr><td><p><strong>Skeleton
+      Dice, as
+      follows:</p><hr><table><tbody><tr><td><p><strong>HD</strong></p></td><td><p><strong>CR</strong></p></td><td><p><strong>XP</strong></p></td></tr><tr><td><p>1/2</p></td><td><p>1/6</p></td><td><p>65</p></td></tr><tr><td><p>1</p></td><td><p>1/3</p></td><td><p>135</p></td></tr><tr><td><p>2–3</p></td><td><p>1</p></td><td><p>400</p></td></tr><tr><td><p>4–5</p></td><td><p>2</p></td><td><p>600</p></td></tr><tr><td><p>6–7</p></td><td><p>3</p></td><td><p>800</p></td></tr><tr><td><p>8–9</p></td><td><p>4</p></td><td><p>1,200</p></td></tr><tr><td><p>10–11</p></td><td><p>5</p></td><td><p>1,600</p></td></tr><tr><td><p>12–14</p></td><td><p>6</p></td><td><p>2,400</p></td></tr><tr><td><p>15–17</p></td><td><p>7</p></td><td><p>3,200</p></td></tr><tr><td><p>18–20</p></td><td><p>8</p></td><td><p>4,800</p></td></tr></tbody></table><p><br><strong>Alignment:</strong>
+      Always neutral evil.</p><p><strong>Type:</strong> The creature's type
+      changes to undead. It retains any subtype except for alignment subtypes
+      (such as good) and subtypes that indicate kind (such as giant). It does
+      not gain the augmented subtype. It uses all the base creature's statistics
+      and special abilities except as noted here.</p><p><strong>Armor
+      Class:</strong> Natural armor bonus changes as
+      follows:</p><hr><table><tbody><tr><td><p><strong>Skeleton
       Size</strong></p></td><td><p><strong>Natural Armor
       Bonus</strong></p></td></tr><tr><td><p>Tiny or
       smaller</p></td><td><p>+0</p></td></tr><tr><td><p>Small</p></td><td><p>+1</p></td></tr><tr><td><p>Medium
       or
-      Large</p></td><td><p>+2</p></td></tr><tr><td><p>Huge</p></td><td><p>+3</p></td></tr><tr><td><p>Gargantuan</p></td><td><p>+6</p></td></tr><tr><td><p>Colossal</p></td><td><p>+10</p></td></tr></tbody></table><p><br
-      /><strong>Hit Dice:</strong> A skeleton drops any HD gained from class
-      levels and changes racial HD to d8s. Creatures without racial HD are
-      treated as if they have 1 racial HD. If the creature has more than 20 Hit
-      Dice, it can't be made into a skeleton by the animate dead spell. A
-      skeleton uses its Cha modifier (instead of its Con modifier) to determine
-      bonus hit points.</p><p><strong>Saves:</strong> Base save bonuses are Fort
-      +1/3 HD, Ref +1/3 HD, and Will +1/2 HD + 2.</p><p><strong>Defensive
+      Large</p></td><td><p>+2</p></td></tr><tr><td><p>Huge</p></td><td><p>+3</p></td></tr><tr><td><p>Gargantuan</p></td><td><p>+6</p></td></tr><tr><td><p>Colossal</p></td><td><p>+10</p></td></tr></tbody></table><p><br><strong>Hit
+      Dice:</strong> A skeleton drops any HD gained from class levels and
+      changes racial HD to d8s. Creatures without racial HD are treated as if
+      they have 1 racial HD. If the creature has more than 20 Hit Dice, it can't
+      be made into a skeleton by the animate dead spell. A skeleton uses its Cha
+      modifier (instead of its Con modifier) to determine bonus hit
+      points.</p><p><strong>Saves:</strong> Base save bonuses are Fort +1/3 HD,
+      Ref +1/3 HD, and Will +1/2 HD + 2.</p><p><strong>Defensive
       Abilities:</strong> A skeleton loses the base creature's defensive
       abilities and gains DR 5/bludgeoning and immunity to cold. It also gains
       all of the standard immunities and traits possessed by undead

@@ -1,7 +1,7 @@
 _id: bia5VqeoI7mffgSK
 _key: '!items!bia5VqeoI7mffgSK'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Vetala
 system:
@@ -59,8 +59,8 @@ system:
   crOffset: '2'
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br /><b>Simple Template</b>
-      No<br /><b>Usable with Summons</b> No</p><p>While most of the Inner Sea’s
+      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
+      No<br><b>Usable with Summons</b> No</p><p>While most of the Inner Sea’s
       vampires lust for living blood, the mysterious vetalas hunger for a more
       intangible force: the energy that infuses mortal minds. Referred to as
       consciousness or psyche by some, the academics of Vudra— from where most

@@ -1,7 +1,7 @@
 _id: 7A0hhL9d0DhoJJX7
 _key: '!items!7A0hhL9d0DhoJJX7'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Eruphyte
 system:
@@ -14,28 +14,28 @@ system:
   crOffset: '1'
   description:
     value: >-
-      <p><strong>Acquired/Inherited Template</strong> Acquired<br
-      /><strong>Simple Template</strong> No<br /><strong>Usable with
-      Summons</strong> No</p><p>The Astral Plane, the realm of thought and
-      higher consciousness, hosts two vulnerable sources of information: astral
-      bodies connected to spellcasters’ physical forms by invisible silver
-      cords, and souls bound for the Boneyard. When either vessel is disrupted
-      or destroyed, there is a small chance that the victim’s fragmented
-      intellect will pass along a fraying silver cord or through a weakened
-      planar barrier. Mixed with the Astral Plane’s raw cognitive force, this
-      tumultuous information vents into the Material Plane. For esoteric reasons
-      not fully understood by scholars, sentient plants make ideal vessels for
-      these proto-intellects, where they either instill a rudimentary mind in a
-      formerly thoughtless plant or bolster existing mental capabilities. These
-      eruphyte creatures become conduits for raw thought and vast stores of
-      knowledge.</p><p>"Eruphyte" is an acquired template that can be added to
-      any plant creature, referred to hereafter as the base creature. An
-      eruphyte creature uses the base creature’s statistics and abilities except
-      as noted here.</p><p><strong>Challenge Rating:</strong> The base
-      creature’s CR + 1.</p><p><strong>Senses:</strong> An eruphyte creature
-      gains the following sense.</p><p><em>Thoughtsense (Su): </em>An eruphyte
-      creature notices and locates living, conscious creatures within 60 feet as
-      if it possessed the blindsight ability. Spells such as
+      <p><strong>Acquired/Inherited Template</strong> Acquired<br><strong>Simple
+      Template</strong> No<br><strong>Usable with Summons</strong> No</p><p>The
+      Astral Plane, the realm of thought and higher consciousness, hosts two
+      vulnerable sources of information: astral bodies connected to
+      spellcasters’ physical forms by invisible silver cords, and souls bound
+      for the Boneyard. When either vessel is disrupted or destroyed, there is a
+      small chance that the victim’s fragmented intellect will pass along a
+      fraying silver cord or through a weakened planar barrier. Mixed with the
+      Astral Plane’s raw cognitive force, this tumultuous information vents into
+      the Material Plane. For esoteric reasons not fully understood by scholars,
+      sentient plants make ideal vessels for these proto-intellects, where they
+      either instill a rudimentary mind in a formerly thoughtless plant or
+      bolster existing mental capabilities. These eruphyte creatures become
+      conduits for raw thought and vast stores of knowledge.</p><p>"Eruphyte" is
+      an acquired template that can be added to any plant creature, referred to
+      hereafter as the base creature. An eruphyte creature uses the base
+      creature’s statistics and abilities except as noted
+      here.</p><p><strong>Challenge Rating:</strong> The base creature’s CR +
+      1.</p><p><strong>Senses:</strong> An eruphyte creature gains the following
+      sense.</p><p><em>Thoughtsense (Su): </em>An eruphyte creature notices and
+      locates living, conscious creatures within 60 feet as if it possessed the
+      blindsight ability. Spells such as
       @UUID[Compendium.pf1.spells.Item.awia42zci8nufpfl]{nondetection} or
       @UUID[Compendium.pf1.spells.Item.blvetbc929cfx4m8]{mind blank} make a
       creature undetectable by this sense.</p><p><strong>Special

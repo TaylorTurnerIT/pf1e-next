@@ -1,7 +1,7 @@
 _id: STjPrfTnTtkpYRI1
 _key: '!items!STjPrfTnTtkpYRI1'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Alter Ego
 system:
@@ -16,7 +16,7 @@ system:
       type: untyped
     hdxtgupi:
       _id: hdxtgupi
-      formula: '-min(@ac.natural.total, 2)'
+      formula: -min(@ac.natural.total, 2)
       target: nac
       type: untyped
     isqPe61P:

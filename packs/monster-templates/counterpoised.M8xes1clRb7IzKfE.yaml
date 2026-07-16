@@ -1,15 +1,15 @@
 _id: M8xes1clRb7IzKfE
 _key: '!items!M8xes1clRb7IzKfE'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Counterpoised
 system:
   crOffset: if(gte(@attributes.hd.total, 5), 1)
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br /><b>Simple Template</b>
-      Yes<br /><b>Usable with Summons</b> Yes - Requires the feat Summon Neutral
+      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
+      Yes<br><b>Usable with Summons</b> Yes - Requires the feat Summon Neutral
       Monster</p><p>Counterpoised creatures dwell in the Outer Planes where
       balance between elements or ideologies is paramount, but they can be
       summoned using spells such as summon monster and planar ally. A
@@ -23,7 +23,7 @@ system:
       good; smite persists until the target is dead or the counterpoised
       creature rests).</p>
 
-      <hr />
+      <hr>
 
       <table>
 

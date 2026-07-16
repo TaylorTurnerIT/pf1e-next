@@ -1,7 +1,7 @@
 _id: PVYC3drphaVss858
 _key: '!items!PVYC3drphaVss858'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Pod-Spawned
 system:
@@ -25,7 +25,7 @@ system:
     value: >-
       <p>A creature with the pod-spawned template is a duplicate created by the
       bodythief. It resembles the original and has all its memories, but can't
-      exhibit sincere emotion.<br />Pod-spawned creatures can't reproduce and
+      exhibit sincere emotion.<br>Pod-spawned creatures can't reproduce and
       remain the same apparent age as their original at the time of
       replacement.</p><p>"Pod-spawned" is an acquired template that can be added
       to any living creature (referred to hereafter as the base

@@ -1,15 +1,15 @@
 _id: EHLA9tNCRxoR8moQ
 _key: '!items!EHLA9tNCRxoR8moQ'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Runeplated Construct
 system:
   crOffset: '1'
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Both<br /><b>Simple Template</b>
-      No<br /><b>Usable with Summons</b> No</p><p>Wizards in ancient Thassilon
+      <p><b>Acquired/Inherited Template</b> Both<br><b>Simple Template</b>
+      No<br><b>Usable with Summons</b> No</p><p>Wizards in ancient Thassilon
       each specialized in one of seven schools of magic, a practice that carried
       over to their production of magical constructs.</p><p>"Runeplated
       construct" is an acquired or inherited template that can be added to any

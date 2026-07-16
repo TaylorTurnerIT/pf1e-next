@@ -1,7 +1,7 @@
 _id: aTUEmCxUcbdAqgRO
 _key: '!items!aTUEmCxUcbdAqgRO'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Fey Creature
 system:
@@ -131,20 +131,19 @@ system:
       cumulative number of spell-like abilities depending on its Hit Dice.
       Unless otherwise noted, an ability is usable once per day. Caster level
       equals the creature's HD (or the caster level of the base creature's
-      spell-like abilities, whichever is higher).</p><hr
-      /><table><tbody><tr><td><p>1–2</p></td><td><p>@UUID[Compendium.pf1.spells.Item.zymaptg3vmnvfvxl]<em>
+      spell-like abilities, whichever is
+      higher).</p><hr><table><tbody><tr><td><p>1–2</p></td><td><p>@UUID[Compendium.pf1.spells.Item.zymaptg3vmnvfvxl]<em>
       </em>3/day,
       @UUID[Compendium.pf1.spells.Item.bl71og1gklwncmt7]</p></td></tr><tr><td><p>3–4</p></td><td><p>@UUID[Compendium.pf1.spells.Item.2nn2tshkn4p7k25l],
-      @UUID[Compendium.pf1.spells.Item.ec2zmvdzi4m3puh4]</p></td></tr><tr><td><p>5–6</p></td><td><p>@UUID[Compendium.pf1.spells.Item.qgmlu83z2l84kjde]</p></td></tr><tr><td><p>7–8</p></td><td><p>@UUID[Compendium.pf1.spells.Item.7rx66m98dwo18fy8]</p></td></tr><tr><td><p>9–10</p></td><td><p>@UUID[Compendium.pf1.spells.Item.n0bsyxchnigkkuqo]</p></td></tr><tr><td><p>11–12</p></td><td><p>@UUID[Compendium.pf1.spells.Item.66vvhyiy5q8yzbq2]</p></td></tr><tr><td><p>13–14</p></td><td><p>@UUID[Compendium.pf1.spells.Item.446vcsetq4ny904e]</p></td></tr><tr><td><p>15–16</p></td><td><p>@UUID[Compendium.pf1.spells.Item.0w3hvcp3gb2bhtv5]</p></td></tr><tr><td><p>17–18</p></td><td><p>@UUID[Compendium.pf1.spells.Item.oq3mqv5vovjkoa2p]</p></td></tr><tr><td><p>19–20</p></td><td><p>@UUID[Compendium.pf1.spells.Item.34jyuvdflia4goib]</p></td></tr></tbody></table><hr
-      /><p><br /><strong>Abilities:</strong> A fey creature gains a +4 bonus to
-      Dexterity and a +2 bonus to Intelligence and Charisma. A fey creature
-      receives a –2 penalty to Strength. Fey creatures derived from creatures
-      without an Intelligence score gain an Intelligence of
-      3.</p><p><strong>Skills:</strong> A fey creature with racial Hit Dice has
-      skill points per racial Hit Die equal to 6 + its Intelligence modifier. It
-      gains Acrobatics, Bluff, Fly, and Stealth as class
-      skills.</p><p><strong>Languages:</strong> Fey creatures speak Sylvan as
-      well as any languages spoken by the base creature.</p>
+      @UUID[Compendium.pf1.spells.Item.ec2zmvdzi4m3puh4]</p></td></tr><tr><td><p>5–6</p></td><td><p>@UUID[Compendium.pf1.spells.Item.qgmlu83z2l84kjde]</p></td></tr><tr><td><p>7–8</p></td><td><p>@UUID[Compendium.pf1.spells.Item.7rx66m98dwo18fy8]</p></td></tr><tr><td><p>9–10</p></td><td><p>@UUID[Compendium.pf1.spells.Item.n0bsyxchnigkkuqo]</p></td></tr><tr><td><p>11–12</p></td><td><p>@UUID[Compendium.pf1.spells.Item.66vvhyiy5q8yzbq2]</p></td></tr><tr><td><p>13–14</p></td><td><p>@UUID[Compendium.pf1.spells.Item.446vcsetq4ny904e]</p></td></tr><tr><td><p>15–16</p></td><td><p>@UUID[Compendium.pf1.spells.Item.0w3hvcp3gb2bhtv5]</p></td></tr><tr><td><p>17–18</p></td><td><p>@UUID[Compendium.pf1.spells.Item.oq3mqv5vovjkoa2p]</p></td></tr><tr><td><p>19–20</p></td><td><p>@UUID[Compendium.pf1.spells.Item.34jyuvdflia4goib]</p></td></tr></tbody></table><hr><p><br><strong>Abilities:</strong>
+      A fey creature gains a +4 bonus to Dexterity and a +2 bonus to
+      Intelligence and Charisma. A fey creature receives a –2 penalty to
+      Strength. Fey creatures derived from creatures without an Intelligence
+      score gain an Intelligence of 3.</p><p><strong>Skills:</strong> A fey
+      creature with racial Hit Dice has skill points per racial Hit Die equal to
+      6 + its Intelligence modifier. It gains Acrobatics, Bluff, Fly, and
+      Stealth as class skills.</p><p><strong>Languages:</strong> Fey creatures
+      speak Sylvan as well as any languages spoken by the base creature.</p>
   dr:
     - formula: ifelse(gte(@attributes.hd.total, 12), 10, 5)
       types:

@@ -1,7 +1,7 @@
 _id: cF55FLZJSJV9PvU4
 _key: '!items!cF55FLZJSJV9PvU4'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Soulbound Construct
 system:
@@ -14,8 +14,8 @@ system:
   crOffset: 1 + if(gte(@attributes.hd.total, 11), 1)
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br /><b>Simple Template</b>
-      No<br /><b>Usable with Summons</b> No</p><p>A soulbound construct is a
+      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
+      No<br><b>Usable with Summons</b> No</p><p>A soulbound construct is a
       once-living creature that has had its soul bound to a construct host that
       serves as its new body.</p><p>"Soulbound construct" is an acquired
       template that can be applied to a construct (referred to hereafter as the
@@ -50,7 +50,7 @@ system:
       save DC for these abilities is based on the base creature’s Intelligence,
       Wisdom, or Charisma, whichever is highest.</p>
 
-      <hr />
+      <hr>
 
       <table>
 
@@ -220,7 +220,7 @@ system:
 
       </table>
 
-      <p><br /><b>Ability Scores:</b> The host construct replaces its
+      <p><br><b>Ability Scores:</b> The host construct replaces its
       Intelligence, Wisdom, and Charisma scores with those of the base
       creature.</p><p><b>Skills:</b> A soulbound construct gains the
       Intelligence-, Wisdom-, and Charisma-based skills of the soul held in the

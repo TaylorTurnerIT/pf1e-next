@@ -1,7 +1,7 @@
 _id: kDaBd3zlTauG2f9n
 _key: '!items!kDaBd3zlTauG2f9n'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Fiendish
 system:
@@ -27,8 +27,8 @@ system:
       @UUID[Compendium.pf1.template-abilities.Item.3XEQ0B8GADTxGKKD] 1/day as a
       swift action (adds Cha bonus to attack rolls and damage bonus equal to HD
       against good foes; smite persists until target is dead or the fiendish
-      creature rests).</p><p><strong>Fiendish Creature Defenses</strong></p><hr
-      /><table><tbody><tr><td><p><strong>Hit
+      creature rests).</p><p><strong>Fiendish Creature
+      Defenses</strong></p><hr><table><tbody><tr><td><p><strong>Hit
       Dice</strong></p></td><td><p><strong>Resist Cold and
       Fire</strong></p></td><td><p><strong>DR</strong></p></td></tr><tr><td><p>1-4</p></td><td><p>5</p></td><td><p>—</p></td></tr><tr><td><p>5-10</p></td><td><p>10</p></td><td><p>5/good</p></td></tr><tr><td><p>11+</p></td><td><p>15</p></td><td><p>10/good</p></td></tr></tbody></table>
   dr:

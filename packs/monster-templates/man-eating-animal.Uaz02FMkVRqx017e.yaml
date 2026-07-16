@@ -1,7 +1,7 @@
 _id: Uaz02FMkVRqx017e
 _key: '!items!Uaz02FMkVRqx017e'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Man-Eating Animal
 system:
@@ -41,8 +41,8 @@ system:
     1)
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Both<br /><b>Simple Template</b>
-      No<br /><b>Usable with Summons</b> No</p><p>Scholars will explain that
+      <p><b>Acquired/Inherited Template</b> Both<br><b>Simple Template</b>
+      No<br><b>Usable with Summons</b> No</p><p>Scholars will explain that
       though many animals fight to defend their territory and their young, only
       a few apex predators hunt humanoids for food. Yet any villager across the
       Inner Sea region can recount tales about maneating beasts that once lurked

@@ -1,7 +1,7 @@
 _id: 1kpZeLHXJWe988Oh
 _key: '!items!1kpZeLHXJWe988Oh'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Spore Zombie
 system:
@@ -19,8 +19,8 @@ system:
   crOffset: '1'
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br /><b>Simple Template</b>
-      No<br /><b>Usable with Summons</b> No</p><p>There are certain evil fungal
+      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
+      No<br><b>Usable with Summons</b> No</p><p>There are certain evil fungal
       creatures (such as <a
       href="https://aonprd.com/MonsterDisplay.aspx?ItemName=Fungus%20Queen">fungus
       queens</a>, but also rare fungal growths or extraplanar blights upon the

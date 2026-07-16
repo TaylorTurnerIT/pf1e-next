@@ -1,7 +1,7 @@
 _id: PyRquowxdB6eSxmI
 _key: '!items!PyRquowxdB6eSxmI'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Psychic Vampire
 system:
@@ -59,8 +59,8 @@ system:
   crOffset: '2'
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br /><b>Simple Template</b>
-      No<br /><b>Usable with Summons</b> No</p><p>Much like their more bestial
+      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
+      No<br><b>Usable with Summons</b> No</p><p>Much like their more bestial
       cousins, psychic vampires are undead abominations driven by a terrible
       hunger. However, unlike vampires and nosferatu, who feed on blood, psychic
       vampires hunger for the occult energy that fuels the spells of psychic
@@ -169,7 +169,7 @@ system:
       CL equal to the psychic vampire’s HD. The psychic vampire’s PE pool is
       equal to its HD.</p>
 
-      <hr />
+      <hr>
 
       <table>
 
@@ -225,9 +225,9 @@ system:
 
       </table>
 
-      <hr />
+      <hr>
 
-      <p><br /><b>Ability Scores:</b> Str +2, Dex +2, Int +4, Wis +4, Cha +6. As
+      <p><br><b>Ability Scores:</b> Str +2, Dex +2, Int +4, Wis +4, Cha +6. As
       an undead creature, a psychic vampire has no Constitution
       score.</p><p><b>Feats:</b> Psychic vampires gain Alertness, Combat
       Expertise, Dodge, Improved Initiative, and Iron Will as bonus

@@ -1,7 +1,7 @@
 _id: aZeRFZvgLbgW3vO0
 _key: '!items!aZeRFZvgLbgW3vO0'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Vampiric Creature
 system:
@@ -29,8 +29,8 @@ system:
   crOffset: '1'
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br /><b>Simple Template</b>
-      Yes<br /><b>Usable with Summons</b> No</p><p>Vampiric creatures have been
+      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
+      Yes<br><b>Usable with Summons</b> No</p><p>Vampiric creatures have been
       transformed into vampires, and they don’t have to be humanoids. At your
       discretion, a vampiric creature might have the create spawn ability and
       could create spawn of its own creature type in addition to humanoid spawn.

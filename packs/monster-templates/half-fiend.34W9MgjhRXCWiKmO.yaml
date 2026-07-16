@@ -1,7 +1,7 @@
 _id: 34W9MgjhRXCWiKmO
 _key: '!items!34W9MgjhRXCWiKmO'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Half-Fiend
 system:
@@ -93,18 +93,18 @@ system:
       half-fiend with an Int or Wis score of 8 or higher has a cumulative number
       of spell-like abilities set by its HD. Unless otherwise noted, an ability
       is usable 1/day. CL equals the creature's HD (or the CL of the base
-      creature's spell-like abilities, whichever is higher).</p><hr
-      /><table><tbody><tr><td><p><strong>HD</strong></p></td><td><p><strong>Abilities</strong></p></td></tr><tr><td><p>1–2</p></td><td><p>@UUID[Compendium.pf1.spells.Item.tsndfcfijmgxs37p]
+      creature's spell-like abilities, whichever is
+      higher).</p><hr><table><tbody><tr><td><p><strong>HD</strong></p></td><td><p><strong>Abilities</strong></p></td></tr><tr><td><p>1–2</p></td><td><p>@UUID[Compendium.pf1.spells.Item.tsndfcfijmgxs37p]
       3/day</p></td></tr><tr><td><p>3–4</p></td><td><p>@UUID[Compendium.pf1.spells.Item.ffsr22oaciurke4e]</p></td></tr><tr><td><p>5–6</p></td><td><p>@UUID[Compendium.pf1.spells.Item.okui7mft5bquqfrg]</p></td></tr><tr><td><p>7–8</p></td><td><p>@UUID[Compendium.pf1.spells.Item.vdh0yuzpjwhky6kr]3/day</p></td></tr><tr><td><p>9–10</p></td><td><p>@UUID[Compendium.pf1.spells.Item.ppeb97nxg1rmdpme]</p></td></tr><tr><td><p>11–12</p></td><td><p>@UUID[Compendium.pf1.spells.Item.baocube6vvey9zlc]</p></td></tr><tr><td><p>13–14</p></td><td><p>@UUID[Compendium.pf1.spells.Item.flrn1xmm2wfrxbkf]<em>
       </em>3/day,
       @UUID[Compendium.pf1.spells.Item.u01yelxlhrd85181]</p></td></tr><tr><td><p>15–16</p></td><td><p>@UUID[Compendium.pf1.spells.Item.e8zen5nzixnt7bde]</p></td></tr><tr><td><p>17–18</p></td><td><p>@UUID[Compendium.pf1.spells.Item.mi52crelhwuy6bmp]<em>
       </em>(fiends
-      only)</p></td></tr><tr><td><p>19–20</p></td><td><p>@UUID[Compendium.pf1.spells.Item.rlfd7f64wgjfvg6e]</p></td></tr></tbody></table><hr
-      /><p><br /><strong>Abilities:</strong> A half-fiend gains a +4 bonus on
-      three ability scores of its choice and a +2 bonus on the other
-      three.</p><p><strong>Skills:</strong> A half-fiend with racial HD has
-      skill points per racial HD equal to 6 + Int mod. Racial class skills are
-      unchanged, and class level skill ranks are unaffected.</p>
+      only)</p></td></tr><tr><td><p>19–20</p></td><td><p>@UUID[Compendium.pf1.spells.Item.rlfd7f64wgjfvg6e]</p></td></tr></tbody></table><hr><p><br><strong>Abilities:</strong>
+      A half-fiend gains a +4 bonus on three ability scores of its choice and a
+      +2 bonus on the other three.</p><p><strong>Skills:</strong> A half-fiend
+      with racial HD has skill points per racial HD equal to 6 + Int mod. Racial
+      class skills are unchanged, and class level skill ranks are
+      unaffected.</p>
   dr:
     - formula: ifelse(gte(@attributes.hd.total, 12), 10, 5)
       types:

@@ -1,15 +1,15 @@
 _id: Y9xguBsk7keAdj7T
 _key: '!items!Y9xguBsk7keAdj7T'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Mummified Animal
 system:
   crOffset: '1'
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br /><b>Simple Template</b>
-      No<br /><b>Usable with Summons</b> No</p><p>When explorers find tombs
+      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
+      No<br><b>Usable with Summons</b> No</p><p>When explorers find tombs
       housing the mummified remains of important and powerful beings, they often
       find those mummies accompanied by animals—ones that the interred found
       significant or that represented their ideals in life. Some of these

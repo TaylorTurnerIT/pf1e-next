@@ -1,7 +1,7 @@
 _id: pftwaky9o6qa4Q1q
 _key: '!items!pftwaky9o6qa4Q1q'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Petitioner
 system:
@@ -40,8 +40,8 @@ system:
       the creature.</p><p>Adjust the <strong>traits</strong> based on the home
       plane.</p>
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br /><b>Simple Template</b>
-      No<br /><b>Usable with Summons</b> No</p><p>Petitioners are the souls of
+      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
+      No<br><b>Usable with Summons</b> No</p><p>Petitioners are the souls of
       mortals brought to the Outer Planes after death in order to experience
       their ultimate punishment, reward, or fate. A petitioner retains fragments
       of its memories from life, and its appearance depends not only upon the

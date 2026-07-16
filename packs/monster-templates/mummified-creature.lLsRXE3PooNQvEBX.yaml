@@ -1,7 +1,7 @@
 _id: lLsRXE3PooNQvEBX
 _key: '!items!lLsRXE3PooNQvEBX'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Mummified Creature
 system:
@@ -35,27 +35,27 @@ system:
       type: untyped
     Irr2lXfz:
       _id: Irr2lXfz
-      formula: '-(10 - max(0, 5 - (@attributes.speed.fly.base - 10)))'
+      formula: -(10 - max(0, 5 - (@attributes.speed.fly.base - 10)))
       target: flySpeed
       type: untyped
     Our3VK1J:
       _id: Our3VK1J
-      formula: '-(10 - max(0, 5 - (@attributes.speed.swim.base - 10)))'
+      formula: -(10 - max(0, 5 - (@attributes.speed.swim.base - 10)))
       target: swimSpeed
       type: untyped
     QGPGQLEh:
       _id: QGPGQLEh
-      formula: '-(10 - max(0, 5 - (@attributes.speed.climb.base - 10)))'
+      formula: -(10 - max(0, 5 - (@attributes.speed.climb.base - 10)))
       target: climbSpeed
       type: untyped
     b6tqna3F:
       _id: b6tqna3F
-      formula: '-(10 - max(0, 5 - (@attributes.speed.land.base - 10)))'
+      formula: -(10 - max(0, 5 - (@attributes.speed.land.base - 10)))
       target: landSpeed
       type: untyped
     lq0BkSrA:
       _id: lq0BkSrA
-      formula: '-(10 - max(0, 5 - (@attributes.speed.burrow.base - 10)))'
+      formula: -(10 - max(0, 5 - (@attributes.speed.burrow.base - 10)))
       target: burrowSpeed
       type: untyped
     us2vzwj3:
@@ -144,24 +144,24 @@ system:
       creature gains DR 5/— and the defensive abilities granted by the undead
       type.</p><p><strong>Weaknesses:</strong> The mummification process leaves
       a mummified creature vulnerable to a single energy type. Choose or
-      determine randomly from the following list.</p><hr
-      /><table><tbody><tr><td><p><strong>[[/r
-      d10]]</strong></p></td><td><p><strong>Energy</strong></p></td></tr><tr><td><p>1</p></td><td><p>Electricity</p></td></tr><tr><td><p>2–3</p></td><td><p>Acid</p></td></tr><tr><td><p>4–7</p></td><td><p>Fire</p></td></tr><tr><td><p>8–9</p></td><td><p>Cold</p></td></tr><tr><td><p>10</p></td><td><p>Sonic</p></td></tr></tbody></table><hr
-      /><p><br />As a fail-safe in case of rebellion, a mummified creature is
-      subtly marked during the ritual process with a hieroglyph someplace
-      inconspicuous on its body or wrappings that identifies the particular
-      energy type to which it is vulnerable. A successful @Skill[per;dc=20]
-      check is needed to find the mark, but a successful @Skill[lin;dc=25] check
-      is still required to decipher the hieroglyph's
-      meaning.</p><p><strong>Speed:</strong> Decrease all speeds by 10 feet (to
-      a minimum of 5 feet). If the base creature has a flight speed, its
-      maneuverability changes to clumsy.</p><p><strong>Attacks:</strong> The
-      mummification process hardens the mummified creature's bones to a
-      stone-like density, granting the mummified creature a powerful slam attack
-      if the base creature has no other natural attacks. This slam attack deals
-      damage based on the mummified creature's size (Bestiary 302), treating the
-      creature as if it were one size category larger.</p><p><strong>Special
-      Attacks:</strong> A mummified creature gains the following special
+      determine randomly from the following
+      list.</p><hr><table><tbody><tr><td><p><strong>[[/r
+      d10]]</strong></p></td><td><p><strong>Energy</strong></p></td></tr><tr><td><p>1</p></td><td><p>Electricity</p></td></tr><tr><td><p>2–3</p></td><td><p>Acid</p></td></tr><tr><td><p>4–7</p></td><td><p>Fire</p></td></tr><tr><td><p>8–9</p></td><td><p>Cold</p></td></tr><tr><td><p>10</p></td><td><p>Sonic</p></td></tr></tbody></table><hr><p><br>As
+      a fail-safe in case of rebellion, a mummified creature is subtly marked
+      during the ritual process with a hieroglyph someplace inconspicuous on its
+      body or wrappings that identifies the particular energy type to which it
+      is vulnerable. A successful @Skill[per;dc=20] check is needed to find the
+      mark, but a successful @Skill[lin;dc=25] check is still required to
+      decipher the hieroglyph's meaning.</p><p><strong>Speed:</strong> Decrease
+      all speeds by 10 feet (to a minimum of 5 feet). If the base creature has a
+      flight speed, its maneuverability changes to
+      clumsy.</p><p><strong>Attacks:</strong> The mummification process hardens
+      the mummified creature's bones to a stone-like density, granting the
+      mummified creature a powerful slam attack if the base creature has no
+      other natural attacks. This slam attack deals damage based on the
+      mummified creature's size (Bestiary 302), treating the creature as if it
+      were one size category larger.</p><p><strong>Special Attacks:</strong> A
+      mummified creature gains the following special
       attacks.</p><ul><li><p>@Embed[Compendium.pf1.template-abilities.Item.CEsXikv4dxo03vFK
       inline=true]</p></li><li><p>@Embed[Compendium.pf1.template-abilities.Item.ZnmqBjh69PUHd8Uf
       inline=true]</p></li></ul><p><strong>Abilities:</strong> Str +4, Int –2

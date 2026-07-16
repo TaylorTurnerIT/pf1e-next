@@ -1,7 +1,7 @@
 _id: JQfhDh7WlfOq9cbo
 _key: '!items!JQfhDh7WlfOq9cbo'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Psychoplasmic
 system:
@@ -24,8 +24,8 @@ system:
   crOffset: '1'
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Acquired<br /><b>Simple Template</b>
-      No<br /><b>Usable with Summons</b> No</p><p>While nearly all spirits
+      <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
+      No<br><b>Usable with Summons</b> No</p><p>While nearly all spirits
       experience the Astral Plane at some point in their cosmic journeys, it is
       still one of the least understood planes in the multiverse. Some say it is
       merely a dream of the gods, while others contend it is the realm of
@@ -155,7 +155,7 @@ system:
 
       </table>
 
-      <p><br /><b>Speed:</b> Psychoplasmic creatures gain a fly speed of 60 feet
+      <p><br><b>Speed:</b> Psychoplasmic creatures gain a fly speed of 60 feet
       (perfect) while on the Astral Plane.</p><p><b>Attacks:</b> A psychoplasmic
       creature retains all natural weapons of the base creature. It gains a slam
       attack that deals damage based on the ectoplasmic creature’s

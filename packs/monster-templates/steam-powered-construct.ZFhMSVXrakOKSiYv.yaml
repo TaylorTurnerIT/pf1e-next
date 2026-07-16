@@ -1,7 +1,7 @@
 _id: ZFhMSVXrakOKSiYv
 _key: '!items!ZFhMSVXrakOKSiYv'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Steam-Powered Construct
 system:
@@ -19,19 +19,18 @@ system:
   crOffset: '2'
   description:
     value: >-
-      <p><b>Acquired/Inherited Template</b> Inherited<br /><b>Simple
-      Template</b> No<br /><b>Usable with Summons</b> No</p><p>Though some
-      scholars may argue about who exactly created the first steam-powered
-      clockwork, the secret of their manufacture is now out. Savvy engineers
-      have started to create faster and more powerful clockwork contraptions in
-      the form of marvels blending arcane heat sources with large boilers to
-      create pressured steam that powers the complex
-      constructs.</p><p>"Steam-powered clockwork" is an inherited template that
-      can be added to any construct (referred to hereafter as the base
-      creature). A steam-powered clockwork retains all the base creature’s
-      statistics and special abilities except as noted here. Creating a
-      steam-powered clockwork increases the skill check DC to craft the
-      construct by 5.</p><p><b>Challenge Rating:</b> Base creature’s CR +
+      <p><b>Acquired/Inherited Template</b> Inherited<br><b>Simple Template</b>
+      No<br><b>Usable with Summons</b> No</p><p>Though some scholars may argue
+      about who exactly created the first steam-powered clockwork, the secret of
+      their manufacture is now out. Savvy engineers have started to create
+      faster and more powerful clockwork contraptions in the form of marvels
+      blending arcane heat sources with large boilers to create pressured steam
+      that powers the complex constructs.</p><p>"Steam-powered clockwork" is an
+      inherited template that can be added to any construct (referred to
+      hereafter as the base creature). A steam-powered clockwork retains all the
+      base creature’s statistics and special abilities except as noted here.
+      Creating a steam-powered clockwork increases the skill check DC to craft
+      the construct by 5.</p><p><b>Challenge Rating:</b> Base creature’s CR +
       2.</p><p><b>Type:</b> The base creature gains the augmented and clockwork
       subtypes. If the base creature did not have the clockwork subtype, add the
       vulnerable to electricity, swift reactions, and difficult to create
@@ -42,7 +41,7 @@ system:
       that powers it. As such, steam-powered clockworks gain fortification and
       fire resistance based on their Hit Dice.</p>
 
-      <hr />
+      <hr>
 
       <table>
 
@@ -122,7 +121,7 @@ system:
 
       </table>
 
-      <p><br /><b>Attacks:</b> A steam-powered construct diverts excess heat to
+      <p><br><b>Attacks:</b> A steam-powered construct diverts excess heat to
       its melee weapon systems, dealing 1d6 points of additional fire damage
       with natural attacks and with any metal weapons it
       wields.</p><p><b>Special Attacks:</b> Engineers utilize a steam-powered
