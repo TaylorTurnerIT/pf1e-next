@@ -65,6 +65,7 @@ Hooks.on("updateItem", (item, changes, context, userId) => {
 
   const pack = game.packs.get(item.pack);
   if (pack?.metadata.packageType !== "system") return;
+  if (context.pf1?.action === "migration") return;
 
   pruneDocument(item);
 });
