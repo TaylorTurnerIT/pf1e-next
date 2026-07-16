@@ -1,7 +1,7 @@
 _id: ogIJ8XWiWFlJIF6S
 _key: '!items!ogIJ8XWiWFlJIF6S'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: xPJd6syoxDiunnzG
 img: systems/pf1/icons/skills/weapon_07.jpg
 name: Tail Slap
@@ -37,7 +37,7 @@ system:
   description:
     value: >-
       <p>A secondary natural attack with your tail.</p><p>It deals bludgeoning
-      damage.</p><hr /><p>For general rules on natural attacks, see:
+      damage.</p><hr><p>For general rules on natural attacks, see:
       @UUID[Compendium.pf1.pf1e-rules.nBnUY0koBzXqoEft.JournalEntryPage.8zivKFrhTVkbtjm3]{Natural
       Attacks} (UMR).</p>
   proficient: true

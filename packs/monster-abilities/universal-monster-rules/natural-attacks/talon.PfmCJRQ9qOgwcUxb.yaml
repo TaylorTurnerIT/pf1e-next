@@ -1,7 +1,7 @@
 _id: PfmCJRQ9qOgwcUxb
 _key: '!items!PfmCJRQ9qOgwcUxb'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: xPJd6syoxDiunnzG
 img: icons/commodities/claws/claw-bird-yellow.webp
 name: Talon
@@ -35,7 +35,7 @@ system:
   description:
     value: >-
       <p>A primary natural attack with talons on your feet.</p><p>It deals
-      slashing damage.</p><hr /><p>For general rules on natural attacks, see:
+      slashing damage.</p><hr><p>For general rules on natural attacks, see:
       @UUID[Compendium.pf1.pf1e-rules.nBnUY0koBzXqoEft.JournalEntryPage.8zivKFrhTVkbtjm3]{Natural
       Attacks} (UMR).</p>
   proficient: true

@@ -1,7 +1,7 @@
 _id: h9ogVoyFP7qMBJhg
 _key: '!items!h9ogVoyFP7qMBJhg'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: xPJd6syoxDiunnzG
 img: icons/commodities/biological/wing-lizard-brown.webp
 name: Wing
@@ -37,7 +37,7 @@ system:
   description:
     value: >-
       <p>A secondary natural attack with your wing, slapping or buffeting with
-      it.</p><p>It deals bludgeoning damage.</p><hr /><p>For general rules on
+      it.</p><p>It deals bludgeoning damage.</p><hr><p>For general rules on
       natural attacks, see:
       @UUID[Compendium.pf1.pf1e-rules.nBnUY0koBzXqoEft.JournalEntryPage.8zivKFrhTVkbtjm3]{Natural
       Attacks} (UMR).</p>

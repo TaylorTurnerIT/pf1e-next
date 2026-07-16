@@ -1,7 +1,7 @@
 _id: gliqmaokX6kcR9eU
 _key: '!items!gliqmaokX6kcR9eU'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ks1gs7KC2CO3U9hN
 img: icons/magic/unholy/strike-hand-glow-pink.webp
 name: Grab
@@ -21,9 +21,11 @@ system:
           type: free
       attackBonus: '4'
       conditionals:
-        - _id: xpkYOhRPl29UbNEw
+        xpkYOhRPl29UbNEw:
+          _id: xpkYOhRPl29UbNEw
           modifiers:
-            - _id: xh5Rza6h0vlSazk8
+            xh5Rza6h0vlSazk8:
+              _id: xh5Rza6h0vlSazk8
               formula: '-20'
               subTarget: allAttack
               target: attack
@@ -45,9 +47,11 @@ system:
           type: action
       attackBonus: 4[UMR] + 5[Maintain]
       conditionals:
-        - _id: xpkYOhRPl29UbNEw
+        xpkYOhRPl29UbNEw:
+          _id: xpkYOhRPl29UbNEw
           modifiers:
-            - _id: xh5Rza6h0vlSazk8
+            xh5Rza6h0vlSazk8:
+              _id: xh5Rza6h0vlSazk8
               formula: '-20'
               subTarget: allAttack
               target: attack

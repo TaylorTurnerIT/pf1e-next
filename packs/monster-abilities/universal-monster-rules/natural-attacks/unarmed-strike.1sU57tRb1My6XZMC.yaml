@@ -1,7 +1,7 @@
 _id: 1sU57tRb1My6XZMC
 _key: '!items!1sU57tRb1My6XZMC'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: xPJd6syoxDiunnzG
 img: icons/skills/melee/unarmed-punch-fist.webp
 name: Unarmed Strike
@@ -42,8 +42,6 @@ system:
       Strength modifier to attack rolls with an unarmed strike.</p><p>Unarmed
       strikes do not count as natural weapons (see Combat in core rulebook).</p>
   proficient: true
-  properties:
-    nnl: true
   sources:
     - id: PZO1110
       pages: 142, 149

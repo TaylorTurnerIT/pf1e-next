@@ -1,7 +1,7 @@
 _id: iMix2jm1eh8V6cCN
 _key: '!items!iMix2jm1eh8V6cCN'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: xPJd6syoxDiunnzG
 img: icons/commodities/claws/claw-pincer-grey.webp
 name: Pincer
@@ -38,7 +38,7 @@ system:
     value: >-
       <p>A secondary natural attack where you crush with a pincer.</p><p>It
       deals bludgeoning damage.</p><p>This is a <em>typical</em> pincer attack,
-      your particular one may vary from this.</p><hr /><p>For general rules on
+      your particular one may vary from this.</p><hr><p>For general rules on
       natural attacks, see:
       @UUID[Compendium.pf1.pf1e-rules.nBnUY0koBzXqoEft.JournalEntryPage.8zivKFrhTVkbtjm3]{Natural
       Attacks} (UMR).</p>

@@ -1,7 +1,7 @@
 _id: szjeStouwI3F3WdP
 _key: '!items!szjeStouwI3F3WdP'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: xPJd6syoxDiunnzG
 img: systems/pf1/icons/skills/red_29.jpg
 name: Bite
@@ -39,7 +39,7 @@ system:
     value: >-
       <p>A primary natural weapon that crushes, punctures and tears with teeth
       and jaws.</p><p>It deals bludgeoning, slashing or piercing damage,
-      whichever is most beneficial one.</p><hr /><p>For general rules on natural
+      whichever is most beneficial one.</p><hr><p>For general rules on natural
       attacks, see:
       @UUID[Compendium.pf1.pf1e-rules.nBnUY0koBzXqoEft.JournalEntryPage.8zivKFrhTVkbtjm3]{Natural
       Attacks} (UMR).</p>

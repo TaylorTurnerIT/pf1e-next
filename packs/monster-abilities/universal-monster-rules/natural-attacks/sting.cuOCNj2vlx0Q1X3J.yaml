@@ -1,7 +1,7 @@
 _id: cuOCNj2vlx0Q1X3J
 _key: '!items!cuOCNj2vlx0Q1X3J'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: xPJd6syoxDiunnzG
 img: icons/commodities/biological/stinger-insect-grey.webp
 name: Sting
@@ -35,8 +35,8 @@ system:
   description:
     value: >-
       <p>A primary natural weapon attack with a sharp stinger attached to some
-      body part.</p><p>It deals piercing damage.</p><hr /><p>For general rules
-      on natural attacks, see:
+      body part.</p><p>It deals piercing damage.</p><hr><p>For general rules on
+      natural attacks, see:
       @UUID[Compendium.pf1.pf1e-rules.nBnUY0koBzXqoEft.JournalEntryPage.8zivKFrhTVkbtjm3]{Natural
       Attacks} (UMR).</p>
   proficient: true
