@@ -1,7 +1,7 @@
 _id: WIuK3TrL71Oc5wD0
 _key: '!items!WIuK3TrL71Oc5wD0'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: dYnS0tLwJ5Bk46MY
 img: systems/pf1/icons/spells/runes-blue-1.jpg
 name: Kinetic Dissolution
@@ -22,10 +22,10 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> universal; <strong>Type</strong> utility (Su);
-      <strong>Level</strong> 1; <strong>Burn</strong> 0<br
-      /><strong>Prerequisite</strong>
+      <strong>Level</strong> 1; <strong>Burn</strong>
+      0<br><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.races.Item.Vaf5bV3wpk24pVt2]{wayang}, chosen racial
-      trait</p><hr /><p>Choose either the dissolution’s child alternate racial
+      trait</p><hr><p>Choose either the dissolution’s child alternate racial
       trait or the light and dark racial trait. You can use the chosen racial
       trait by accepting 1 point of burn, even if you have no daily uses of that
       racial trait remaining.</p>

@@ -1,7 +1,7 @@
 _id: 9lWbk2uFVzHyTKko
 _key: '!items!9lWbk2uFVzHyTKko'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 3NP4tRu91aeCNCFk
 img: systems/pf1/icons/spells/rock-sky-3.jpg
 name: Impale Infusion
@@ -13,8 +13,8 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> earth, water, wood; <strong>Type</strong> form
-      infusion; <strong>Level</strong> 3; <strong>Burn</strong> 2<br
-      /><strong>Associated Blasts</strong>
+      infusion; <strong>Level</strong> 3; <strong>Burn</strong>
+      2<br><strong>Associated Blasts</strong>
       @UUID[Compendium.pf1.class-abilities.Item.nI1EC4e6FSmllJzj]{autumn},
       @UUID[Compendium.pf1.class-abilities.Item.0Y83DsaZGk2BnOD4]{earth},
       @UUID[Compendium.pf1.class-abilities.Item.RgvLW5oLts22HjSv]{ice},
@@ -23,16 +23,16 @@ system:
       @UUID[Compendium.pf1.class-abilities.Item.FBNw1GmX4x4L0KLs]{summer},
       @UUID[Compendium.pf1.class-abilities.Item.NmJtPUtpCehLUcQh]{verdant},
       @UUID[Compendium.pf1.class-abilities.Item.RPpRx5PCFJqHJgr2]{winter},
-      @UUID[Compendium.pf1.class-abilities.Item.EhVGGmeNtPvYXGbh]{wood}<br
-      /><strong>Saving Throw</strong> none</p><hr /><p>You extend a long, sharp
-      spike of elemental matter along a line, impaling multiple foes. Make a
-      single attack roll against each creature or object in a 30-foot line,
-      starting with the closest target. If the result is a critical threat, roll
-      to confirm against only the first target you hit. Calculate damage against
-      each target you hit, starting from the closest. If your attack hits a
-      target but fails to deal physical damage to that target, the spike fails
-      to penetrate and the infused blast doesn’t continue.</p><p>A blast with
-      the impale infusion can penetrate solid barriers, but it must deal enough
+      @UUID[Compendium.pf1.class-abilities.Item.EhVGGmeNtPvYXGbh]{wood}<br><strong>Saving
+      Throw</strong> none</p><hr><p>You extend a long, sharp spike of elemental
+      matter along a line, impaling multiple foes. Make a single attack roll
+      against each creature or object in a 30-foot line, starting with the
+      closest target. If the result is a critical threat, roll to confirm
+      against only the first target you hit. Calculate damage against each
+      target you hit, starting from the closest. If your attack hits a target
+      but fails to deal physical damage to that target, the spike fails to
+      penetrate and the infused blast doesn’t continue.</p><p>A blast with the
+      impale infusion can penetrate solid barriers, but it must deal enough
       damage to destroy the barrier in order to continue through. Infused earth
       and metal blasts always deal piercing damage.</p>
   sources:

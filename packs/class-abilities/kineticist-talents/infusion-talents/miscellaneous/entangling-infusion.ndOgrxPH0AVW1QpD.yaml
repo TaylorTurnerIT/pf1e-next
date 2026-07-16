@@ -1,7 +1,7 @@
 _id: ndOgrxPH0AVW1QpD
 _key: '!items!ndOgrxPH0AVW1QpD'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 3NP4tRu91aeCNCFk
 img: systems/pf1/icons/spells/vines-eerie-3.jpg
 name: Entangling Infusion
@@ -45,7 +45,7 @@ system:
       @UUID[Compendium.pf1.class-abilities.Item.NmJtPUtpCehLUcQh]{verdant},
       @UUID[Compendium.pf1.class-abilities.Item.RPpRx5PCFJqHJgr2]{winter},
       @UUID[Compendium.pf1.class-abilities.Item.EhVGGmeNtPvYXGbh]{wood}</p>
-      <p><strong>Saving Throw</strong> Reflex negates</p><hr /><p>Your kinetic
+      <p><strong>Saving Throw</strong> Reflex negates</p><hr><p>Your kinetic
       blast surrounds your foes in elemental matter. Whenever a blast with this
       infusion deals damage to a foe, that foe becomes entangled for 1 minute.
       The foe can remove this condition as a standard action with a successful

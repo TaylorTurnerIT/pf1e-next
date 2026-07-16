@@ -1,7 +1,7 @@
 _id: o2FEeU5XJlukKeTh
 _key: '!items!o2FEeU5XJlukKeTh'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: XDGoJzoT5wdiOJWC
 img: systems/pf1/icons/spells/wind-sky-3.jpg
 name: Hurricane Queen
@@ -13,7 +13,7 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> air; <strong>Type</strong> utility (Su);
-      <strong>Level</strong> 9; <strong>Burn</strong> —</p><hr /><p>You are one
+      <strong>Level</strong> 9; <strong>Burn</strong> —</p><hr><p>You are one
       with the hurricane. Your
       @UUID[Compendium.pf1.class-abilities.Item.HL5hKsGtgPVuU9UL]{enveloping
       winds} defense wild talent has an additional 25% chance of deflecting

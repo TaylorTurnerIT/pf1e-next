@@ -1,7 +1,7 @@
 _id: xSQbhV3lijAAMmbA
 _key: '!items!xSQbhV3lijAAMmbA'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: F2iyhQhMsfhauVjr
 img: systems/pf1/icons/spells/fireball-red-3.jpg
 name: From the Ashes
@@ -44,7 +44,7 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> fire; <strong>Type</strong> utility (Sp);
-      <strong>Level</strong> 9; <strong>Burn</strong> 2</p><hr /><p>When you are
+      <strong>Level</strong> 9; <strong>Burn</strong> 2</p><hr><p>When you are
       about to fall unconscious or die from hit point damage, as an immediate
       action you can burst into flames that leave behind only ash, which cannot
       be appreciably affected by most attacks or effects, though a

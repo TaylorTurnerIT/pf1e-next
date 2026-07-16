@@ -1,7 +1,7 @@
 _id: n6l3NLmO8RU6MuN5
 _key: '!items!n6l3NLmO8RU6MuN5'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: dYnS0tLwJ5Bk46MY
 img: systems/pf1/icons/spells/runes-blue-1.jpg
 name: Elemental Exile
@@ -39,8 +39,8 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> universal; <strong>Type</strong> utility (Sp);
-      <strong>Level</strong> 8; <strong>Burn</strong> 1<br /><strong>Saving
-      Throw</strong> Will negates; <strong>SR</strong> yes</p><hr /><p>You
+      <strong>Level</strong> 8; <strong>Burn</strong> 1<br><strong>Saving
+      Throw</strong> Will negates; <strong>SR</strong> yes</p><hr><p>You
       transport a single creature you touch to the plane associated with your
       element. Precise accuracy regarding a particular arrival location on the
       intended plane is almost impossible. The creature appears 5 to 500 miles

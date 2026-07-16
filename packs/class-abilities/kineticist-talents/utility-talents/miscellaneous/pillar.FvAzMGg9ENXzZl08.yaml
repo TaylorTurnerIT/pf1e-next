@@ -1,7 +1,7 @@
 _id: FvAzMGg9ENXzZl08
 _key: '!items!FvAzMGg9ENXzZl08'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 2qJb4ZHbY9Zmp2kA
 img: systems/pf1/icons/spells/rock-sky-3.jpg
 name: Pillar
@@ -25,12 +25,12 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> earth, water, wood; <strong>Type</strong>
-      utility (Sp); <strong>Level</strong> 3; <strong>Burn</strong> 0<br
-      /><strong>Prerequisite</strong>
+      utility (Sp); <strong>Level</strong> 3; <strong>Burn</strong>
+      0<br><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.qYlXSZtYJxPtvR3Z]{kinetic
-      cover}</p><hr /><p>You create a 5-foot-by-5-foot pillar of ice, packed
-      dirt, or tangled roots with a height of up to 15 feet. This takes 1 full
-      round, during which time the ground within the affected area rumbles
+      cover}</p><hr><p>You create a 5-foot-by-5-foot pillar of ice, packed dirt,
+      or tangled roots with a height of up to 15 feet. This takes 1 full round,
+      during which time the ground within the affected area rumbles
       conspicuously, but it rises only at the end of the round. You can’t create
       a pillar in an area occupied by or adjacent to any creatures unless all
       such creatures are willing, and if an unwilling creature moves into the

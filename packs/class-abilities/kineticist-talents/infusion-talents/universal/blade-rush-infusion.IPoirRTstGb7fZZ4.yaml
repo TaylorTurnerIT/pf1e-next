@@ -1,7 +1,7 @@
 _id: IPoirRTstGb7fZZ4
 _key: '!items!IPoirRTstGb7fZZ4'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: Qg45hLvbihKar9LE
 img: systems/pf1/icons/spells/runes-magenta-1.jpg
 name: Blade Rush Infusion
@@ -34,11 +34,11 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> universal; <strong>Type</strong> form
-      infusion; <strong>Level</strong> 2; <strong>Burn</strong> 2<br
-      /><strong>Prerequisite</strong>
+      infusion; <strong>Level</strong> 2; <strong>Burn</strong>
+      2<br><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.nt1WGEuycyBpCuYk]{kinetic
-      blade}<br /><strong>Associated Blasts</strong> any<br /><strong>Saving
-      Throw</strong> none</p><hr /><p>You use your element’s power to instantly
+      blade}<br><strong>Associated Blasts</strong> any<br><strong>Saving
+      Throw</strong> none</p><hr><p>You use your element’s power to instantly
       move 30 feet in any direction (even straight up), manifest a kinetic
       blade, and attack once. You gain a +2 bonus on the attack roll and take a
       –2 penalty to your AC until the start of your next turn. The movement

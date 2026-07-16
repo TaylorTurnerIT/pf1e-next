@@ -1,7 +1,7 @@
 _id: fwyRYIFKjyBaTEcY
 _key: '!items!fwyRYIFKjyBaTEcY'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: VrJE14NZcHLSukm5
 img: systems/pf1/icons/spells/ice-blue-2.jpg
 name: Watersense (KIN)
@@ -13,7 +13,7 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> water; <strong>Type</strong> utility (Su);
-      <strong>Level</strong> 4; <strong>Burn</strong> -</p><hr /><p>You gain
+      <strong>Level</strong> 4; <strong>Burn</strong> -</p><hr><p>You gain
       tremorsense with a range of 30 feet to detect anything in contact with the
       same body of water as you. While you are benefiting from this tremorsense,
       your water blasts and composite blasts that include water don't suffer a

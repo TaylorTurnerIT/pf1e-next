@@ -1,7 +1,7 @@
 _id: RPiBBcYgbYXH9H58
 _key: '!items!RPiBBcYgbYXH9H58'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: XDGoJzoT5wdiOJWC
 img: systems/pf1/icons/spells/wind-sky-3.jpg
 name: Aerial Adaptation
@@ -13,9 +13,9 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> air; <strong>Type</strong> utility (Sp);
-      <strong>Level</strong> 1; <strong>Burn</strong> 0</p><hr /><p>You are
-      immune to altitude sickness, and gain an amount of electricity resistance
-      equal to twice your current amount of burn.</p>
+      <strong>Level</strong> 1; <strong>Burn</strong> 0</p><hr><p>You are immune
+      to altitude sickness, and gain an amount of electricity resistance equal
+      to twice your current amount of burn.</p>
   sources:
     - id: PZO1132
       pages: '22'

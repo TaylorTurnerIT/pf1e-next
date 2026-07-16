@@ -1,7 +1,7 @@
 _id: Sp3O5Mn9lpnXxX8N
 _key: '!items!Sp3O5Mn9lpnXxX8N'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 2qJb4ZHbY9Zmp2kA
 img: systems/pf1/icons/spells/link-blue-2.jpg
 name: Suffocate
@@ -81,8 +81,8 @@ system:
     value: >-
       <p><strong>Element</strong> aether, air, void, water;
       <strong>Type</strong> utility (Sp); <strong>Level</strong> 6;
-      <strong>Burn</strong> 0<br /><strong>Saving Throw</strong> Fortitude
-      partial; <strong>SR</strong> yes</p><hr /><p>You use aether to choke a
+      <strong>Burn</strong> 0<br><strong>Saving Throw</strong> Fortitude
+      partial; <strong>SR</strong> yes</p><hr><p>You use aether to choke a
       creature within 120 feet, air to create an area of unbreathable air around
       it, or water to fill its throat with water. If your target needs to
       breathe, it must hold its breath for as long as you concentrate. On each

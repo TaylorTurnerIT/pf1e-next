@@ -1,7 +1,7 @@
 _id: 8FyDZRO9tQPmvnkL
 _key: '!items!8FyDZRO9tQPmvnkL'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: Qg45hLvbihKar9LE
 img: systems/pf1/icons/spells/runes-blue-1.jpg
 name: Venom Admixture Infusion
@@ -12,10 +12,10 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> universal; <strong>Type</strong> substance
-      infusion; <strong>Level</strong> 2; <strong>Burn</strong> 2<br
-      /><strong>Prerequisite</strong>
+      infusion; <strong>Level</strong> 2; <strong>Burn</strong>
+      2<br><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.Es9ZSosCXfOKwfWa]{venom
-      speaker}<br /><strong>Saving Throw</strong> see text</p><hr /><p>You can
+      speaker}<br><strong>Saving Throw</strong> see text</p><hr><p>You can
       infuse your kinetic blast with poison. To use this infusion, you must be
       holding a dose of poison or have at least one use of a feat or racial
       trait that produces poison (such as the

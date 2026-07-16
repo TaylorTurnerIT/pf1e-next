@@ -1,7 +1,7 @@
 _id: EaBBzPs6i0tze1Ap
 _key: '!items!EaBBzPs6i0tze1Ap'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 2qJb4ZHbY9Zmp2kA
 img: systems/pf1/icons/spells/link-blue-2.jpg
 name: Kinetic Revivification
@@ -13,11 +13,11 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> aether, water; <strong>Type</strong> utility
-      (Su); <strong>Level</strong> 6; <strong>Burn</strong> —<br
-      /><strong>Prerequisite</strong>
+      (Su); <strong>Level</strong> 6; <strong>Burn</strong>
+      —<br><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.Qb03Rk761ECnCrpJ]{kinetic
-      healer}</p><hr /><p>You can bring an ally who died within 1 round back
-      from the dead with your kinetic healer wild talent similarly to the
+      healer}</p><hr><p>You can bring an ally who died within 1 round back from
+      the dead with your kinetic healer wild talent similarly to the
       @UUID[Compendium.pf1.spells.Item.qiiis9ekgy3syu7j]{breath of life} spell,
       except the ally regains the normal number of hit points from the kinetic
       healer utility wild talent instead of the amount healed by breath of life.

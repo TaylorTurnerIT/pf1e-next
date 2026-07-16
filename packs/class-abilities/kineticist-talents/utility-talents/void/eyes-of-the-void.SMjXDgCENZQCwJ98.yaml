@@ -1,7 +1,7 @@
 _id: SMjXDgCENZQCwJ98
 _key: '!items!SMjXDgCENZQCwJ98'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: aQOYLsTRFhE9ZAnx
 img: systems/pf1/icons/spells/rip-sky-1.jpg
 name: Eyes of the Void
@@ -13,7 +13,7 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> void; <strong>Type</strong> utility (Su);
-      <strong>Level</strong> 2; <strong>Burn</strong> —</p><hr /><p>You gain
+      <strong>Level</strong> 2; <strong>Burn</strong> —</p><hr><p>You gain
       darkvision with a range of 60 feet (if you already have darkvision, your
       darkvision’s range increases by 30 feet).</p>
   sources:

@@ -1,7 +1,7 @@
 _id: 4lNgChxjExmqUpwP
 _key: '!items!4lNgChxjExmqUpwP'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: Qg45hLvbihKar9LE
 img: systems/pf1/icons/spells/runes-blue-1.jpg
 name: Extreme Range Infusion
@@ -13,11 +13,11 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> universal; <strong>Type</strong> form
-      infusion; <strong>Level</strong> 3; <strong>Burn</strong> 2<br
-      /><strong>Prerequisite</strong>
+      infusion; <strong>Level</strong> 3; <strong>Burn</strong>
+      2<br><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.fhte9PquTF3A9srJ]{extended
-      range}<br /><strong>Associated Blasts</strong> any<br /><strong>Saving
-      Throw</strong> none</p><hr /><p>Your kinetic blast can strike any target
+      range}<br><strong>Associated Blasts</strong> any<br><strong>Saving
+      Throw</strong> none</p><hr><p>Your kinetic blast can strike any target
       within 480 feet.</p>
   sources:
     - id: PZO1132

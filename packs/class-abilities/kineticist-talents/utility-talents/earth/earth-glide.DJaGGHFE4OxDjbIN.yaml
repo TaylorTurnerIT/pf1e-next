@@ -1,7 +1,7 @@
 _id: DJaGGHFE4OxDjbIN
 _key: '!items!DJaGGHFE4OxDjbIN'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 3KP2CoEjkygNR3Po
 img: systems/pf1/icons/spells/rock-sky-3.jpg
 name: Earth Glide
@@ -16,7 +16,7 @@ system:
       <strong>Level</strong> 5; <strong>Burn</strong>
       0</p><p><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.52a1zms2sSPXQsf9]{earth
-      climb}</p><hr /><p>You can glide through earth, as an earth elemental's
+      climb}</p><hr><p>You can glide through earth, as an earth elemental's
       earth glide ability, with a burrow speed equal to your base land
       speed.</p>
   sources:

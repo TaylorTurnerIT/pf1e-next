@@ -1,7 +1,7 @@
 _id: lTXQGIFZtG0eAGWQ
 _key: '!items!lTXQGIFZtG0eAGWQ'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 4o4RYkPWaQ2Ut2s3
 img: systems/pf1/icons/spells/vines-jade-3.jpg
 name: Tree Step
@@ -44,12 +44,12 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> wood; <strong>Type</strong> utility (Sp);
-      <strong>Level</strong> 7; <strong>Burn</strong> 1<br
-      /><strong>Prerequisite</strong>
+      <strong>Level</strong> 7; <strong>Burn</strong>
+      1<br><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.G4BKKuMT5Y8Vn13y]{greater
       woodland step},
       @UUID[Compendium.pf1.class-abilities.Item.VBr9mK6Cl1X0EyaY]{woodland
-      step}</p><hr /><p>You can enter a tree and magically transport to a
+      step}</p><hr><p>You can enter a tree and magically transport to a
       different tree of the same type within range, as per
       @UUID[Compendium.pf1.spells.6x6epf4g5wgzl1gh]{Tree Stride}. Each time you
       activate this ability, it lasts until you have taken a number of tree

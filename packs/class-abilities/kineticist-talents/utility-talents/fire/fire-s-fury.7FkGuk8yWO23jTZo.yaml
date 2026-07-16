@@ -1,7 +1,7 @@
 _id: 7FkGuk8yWO23jTZo
 _key: '!items!7FkGuk8yWO23jTZo'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: F2iyhQhMsfhauVjr
 img: systems/pf1/icons/spells/fireball-red-3.jpg
 name: Fire's Fury
@@ -13,7 +13,7 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> fire; <strong>Type</strong> utility (Su);
-      <strong>Level</strong> 1; <strong>Burn</strong> —</p><hr /><p>When using
+      <strong>Level</strong> 1; <strong>Burn</strong> —</p><hr><p>When using
       fire blasts or composite blasts that include fire, add your elemental
       overflow bonus to the damage dealt. If the kinetic blast normally adds
       double your elemental overflow bonus to damage, these effects stack.</p>

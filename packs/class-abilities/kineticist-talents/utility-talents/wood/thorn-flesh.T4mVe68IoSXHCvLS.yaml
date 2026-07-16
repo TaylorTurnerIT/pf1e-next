@@ -1,7 +1,7 @@
 _id: T4mVe68IoSXHCvLS
 _key: '!items!T4mVe68IoSXHCvLS'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 4o4RYkPWaQ2Ut2s3
 img: systems/pf1/icons/spells/vines-jade-3.jpg
 name: Thorn Flesh
@@ -47,11 +47,11 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> wood; <strong>Type</strong> utility (Sp);
-      <strong>Level</strong> 3; <strong>Burn</strong> 1<br
-      /><strong>Prerequisite</strong>
+      <strong>Level</strong> 3; <strong>Burn</strong>
+      1<br><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.L8QClna6UjXK82DS]{flesh of
-      wood}</p><hr /><p>You cover your body in barbed thorns that injure foes
-      who strike you. This functions as the
+      wood}</p><hr><p>You cover your body in barbed thorns that injure foes who
+      strike you. This functions as the
       @UUID[Compendium.pf1.class-abilities.Item.lLt8B9vVLlItSaa1]{jagged flesh}
       wild talent.</p>
   sources:

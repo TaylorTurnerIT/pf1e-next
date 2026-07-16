@@ -1,7 +1,7 @@
 _id: CQodaSz6k3JZzgyf
 _key: '!items!CQodaSz6k3JZzgyf'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: dYnS0tLwJ5Bk46MY
 img: systems/pf1/icons/spells/runes-blue-1.jpg
 name: Infernal Bargain
@@ -31,12 +31,12 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> universal; <strong>Type</strong> utility (Sp);
-      <strong>Level</strong> 1; <strong>Burn</strong> 0<br
-      /><strong>Prerequisite</strong>
+      <strong>Level</strong> 1; <strong>Burn</strong>
+      0<br><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.races.Item.nVjKDLZSRONzYm8f]{tiefling} or Planar
-      Infusion (Hell)<br /><strong>Saving Throw</strong> none;
-      <strong>SR</strong> yes</p><hr /><p>As a swift action before using a
-      utility talent on a willing target, you can add the effects of
+      Infusion (Hell)<br><strong>Saving Throw</strong> none; <strong>SR</strong>
+      yes</p><hr><p>As a swift action before using a utility talent on a willing
+      target, you can add the effects of
       @UUID[Compendium.pf1.spells.3bdl22oblfph0n33]{Conditional Favor}, except
       that it applies to any beneficial utility talent instead of to spells of
       certain schools.</p>

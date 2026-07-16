@@ -1,7 +1,7 @@
 _id: GUc0pvmrCvmYIRRM
 _key: '!items!GUc0pvmrCvmYIRRM'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: Qg45hLvbihKar9LE
 img: systems/pf1/icons/spells/runes-blue-1.jpg
 name: Stylish Infusion
@@ -13,15 +13,15 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> universal; <strong>Type</strong> substance
-      infusion; <strong>Level</strong> 3; <strong>Burn</strong> 2<br
-      /><strong>Prerequisite</strong>
+      infusion; <strong>Level</strong> 3; <strong>Burn</strong>
+      2<br><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.UwcsrKHgN6mEo8Bd]{brawler's
       flurry} or
       @UUID[Compendium.pf1.class-abilities.Item.TaBxJdJQp5SFDPyn]{flurry of
       blows class feature},
       @UUID[Compendium.pf1.class-abilities.Item.46k194zXN7eLBQ19]{kinetic
-      fist}<strong>Associated Blasts</strong> any<br /><strong>Saving
-      Throw</strong> none</p><hr /><p>When you learn this infusion, select an
+      fist}<strong>Associated Blasts</strong> any<br><strong>Saving
+      Throw</strong> none</p><hr><p>When you learn this infusion, select an
       unchained monk
       @UUID[Compendium.pf1.class-abilities.Item.0eJ9MA8iVuOG8VJi]{style strike}.
       You can use that style strike during a flurry of blows with your infused

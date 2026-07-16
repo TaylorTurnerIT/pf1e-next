@@ -1,7 +1,7 @@
 _id: IaEAWjlOy4Um9idH
 _key: '!items!IaEAWjlOy4Um9idH'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: t9ghn3BGOevuTPKH
 img: systems/pf1/icons/spells/rip-magenta-3.jpg
 name: Gravitic Boost
@@ -86,7 +86,7 @@ system:
       2</p><p><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.N5UmVtEo0EuKmWSp]{gravity
       blast}, any other physical simple blast</p><p><strong>Blast Type</strong>
-      special; <strong>Damage</strong> see text</p><hr /><p>You infuse a simple
+      special; <strong>Damage</strong> see text</p><hr><p>You infuse a simple
       physical blast with added gravity, increasing its damage dice from d6s to
       d8s; it otherwise deals damage as per the simple blast. At 15th level, you
       can also infuse a composite blast with gravity, though to do so you must

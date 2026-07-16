@@ -1,7 +1,7 @@
 _id: albKb3GTBSu9LzNg
 _key: '!items!albKb3GTBSu9LzNg'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 3KP2CoEjkygNR3Po
 img: systems/pf1/icons/spells/rock-sky-3.jpg
 name: Shift Earth
@@ -35,11 +35,11 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> earth; <strong>Type</strong> utility (Sp);
-      <strong>Level</strong> 4; <strong>Burn</strong> 0<br
-      /><strong>Prerequisite</strong>
+      <strong>Level</strong> 4; <strong>Burn</strong>
+      0<br><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.qYlXSZtYJxPtvR3Z]{kinetic
-      cover}<br /><strong>Saving Throw</strong> see text; <strong>SR</strong>
-      no</p><hr /><p>As a standard action, you can push or pull a 5-foot cube of
+      cover}<br><strong>Saving Throw</strong> see text; <strong>SR</strong>
+      no</p><hr><p>As a standard action, you can push or pull a 5-foot cube of
       earth or unworked stone within 30 feet, moving the cube 5 feet in any
       direction. You can create raised platforms, stairs up a cliff, holes, or
       other useful features. This doesn’t cause the earth to float in the air,

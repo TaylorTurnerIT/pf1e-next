@@ -1,7 +1,7 @@
 _id: LLcfbms3WUT56Ke1
 _key: '!items!LLcfbms3WUT56Ke1'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 2qJb4ZHbY9Zmp2kA
 img: systems/pf1/icons/spells/fireball-red-3.jpg
 name: Foxfire
@@ -28,15 +28,15 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> fire, wood; <strong>Type</strong> utility
-      (Sp); <strong>Level</strong> 2; <strong>Burn</strong> 0<br
-      /><strong>Prerequisite</strong>
+      (Sp); <strong>Level</strong> 2; <strong>Burn</strong>
+      0<br><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.EE6S0y5Cv5hahL4V]{fire blast} or
       @UUID[Compendium.pf1.class-abilities.Item.slnExrWBqj4EAvWg]{positive
-      blast}<br /><strong>Saving Throw</strong> none; <strong>SR</strong>
-      yes</p><hr /><p>You surround a creature with glowing flames that outline
-      it, as per @UUID[Compendium.pf1.spells.bl71og1gklwncmt7]{Faerie Fire}. If
-      you use foxfire with positive energy, the flames don’t give off heat. If
-      you use it with fire, the flames still aren’t hot enough to deal damage
+      blast}<br><strong>Saving Throw</strong> none; <strong>SR</strong>
+      yes</p><hr><p>You surround a creature with glowing flames that outline it,
+      as per @UUID[Compendium.pf1.spells.bl71og1gklwncmt7]{Faerie Fire}. If you
+      use foxfire with positive energy, the flames don’t give off heat. If you
+      use it with fire, the flames still aren’t hot enough to deal damage
       immediately, but the illuminated creature counts as being under the
       effects of severe heat and must succeed at a Fortitude save against
       nonlethal damage after 10 minutes.</p><p>A creature can extinguish the

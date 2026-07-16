@@ -1,7 +1,7 @@
 _id: NmJtPUtpCehLUcQh
 _key: '!items!NmJtPUtpCehLUcQh'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: t9ghn3BGOevuTPKH
 img: systems/pf1/icons/spells/vines-plain-3.jpg
 name: Verdant Blast
@@ -92,7 +92,7 @@ system:
       @UUID[Compendium.pf1.class-abilities.Item.Fjsv2wNC223ofCE8]{expanded
       element} (wood)</p><p><strong>Blast Type</strong> physical;
       <strong>Damage</strong> bludgeoning, piercing, slashing, and optionally
-      positive energy</p><hr /><p>You blast your foes with fanciful wild growth
+      positive energy</p><hr><p>You blast your foes with fanciful wild growth
       overflowing with positive energy from the First World. Verdant blast's
       damage counts as positive energy damage only when it would be beneficial
       for you.</p>

@@ -1,7 +1,7 @@
 _id: P2XyBCDEUGOFwRAF
 _key: '!items!P2XyBCDEUGOFwRAF'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/feats/animal-affinity.jpg
 name: Mount
 system:
@@ -28,8 +28,8 @@ system:
       Giant</a>, <a
       href="https://aonprd.com/DruidCompanions.aspx?ItemName=Tortoise,%20Giant">Tortoise,
       Giant</a>, <a
-      href="https://aonprd.com/DruidCompanions.aspx?ItemName=Zebra">Zebra</a><br
-      /><strong>Small Cavaliers:</strong> <a
+      href="https://aonprd.com/DruidCompanions.aspx?ItemName=Zebra">Zebra</a><br><strong>Small
+      Cavaliers:</strong> <a
       href="https://aonprd.com/DruidCompanions.aspx?ItemName=Antelope">Antelope</a>,
       <a href="https://aonprd.com/DruidCompanions.aspx?ItemName=Boar">Boar</a>
       (requires 4th level), <a

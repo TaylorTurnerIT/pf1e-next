@@ -1,7 +1,7 @@
 _id: GcwWx6auhYuIdb6y
 _key: '!items!GcwWx6auhYuIdb6y'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 3KP2CoEjkygNR3Po
 img: systems/pf1/icons/spells/rock-sky-3.jpg
 name: Basic Geokinesis
@@ -25,7 +25,7 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> earth; <strong>Type</strong> utility (Sp);
-      <strong>Level</strong> 1; <strong>Burn</strong> 0</p><hr /><p>You can move
+      <strong>Level</strong> 1; <strong>Burn</strong> 0</p><hr><p>You can move
       up to 5 pounds per kineticist level of rocks, loose earth, sand, clay, and
       other similar materials up to 15 feet as a move action. You can search
       earthen and stone areas from a distance as if using the

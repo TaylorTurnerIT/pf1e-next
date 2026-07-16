@@ -1,7 +1,7 @@
 _id: qus0I2oMjXJJll6G
 _key: '!items!qus0I2oMjXJJll6G'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: Qg45hLvbihKar9LE
 img: systems/pf1/icons/spells/runes-blue-1.jpg
 name: Spindle Infusion
@@ -32,9 +32,9 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> universal; <strong>Type</strong> form
-      infusion; <strong>Level</strong> 2; <strong>Burn</strong> 2<br
-      /><strong>Associated Blasts</strong> any<br /><strong>Saving
-      Throw</strong> Reflex negates (see text)</p><hr /><p>You throw a long,
+      infusion; <strong>Level</strong> 2; <strong>Burn</strong>
+      2<br><strong>Associated Blasts</strong> any<br><strong>Saving
+      Throw</strong> Reflex negates (see text)</p><hr><p>You throw a long,
       roughly 5-foot-by-10-foot spindle of elemental matter or energy (or nearby
       unattended objects in the case of telekineticists) up to 30 feet away,
       damaging all creatures and objects within any two adjacent 5-foot squares

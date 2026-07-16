@@ -1,7 +1,7 @@
 _id: H3ceKB8ybasY78t9
 _key: '!items!H3ceKB8ybasY78t9'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: XDGoJzoT5wdiOJWC
 img: systems/pf1/icons/spells/wind-sky-3.jpg
 name: Weather Master
@@ -28,7 +28,7 @@ system:
       <p><strong>Element</strong>
       @UUID[Compendium.pf1.class-abilities.Item.0hZcMVeCISThwZPp]{air};
       <strong>Type</strong> utility (Sp); <strong>Level</strong> 8;
-      <strong>Burn</strong> 0</p><hr /><p>By focusing on your connection to air
+      <strong>Burn</strong> 0</p><hr><p>By focusing on your connection to air
       and seeding the air around you for 10 minutes, you can create powerful
       weather effects, as @UUID[Compendium.pf1.spells.578t0lra5ll3aifs]{Control
       Weather}. You can create tornadoes or hurricane-force winds, as

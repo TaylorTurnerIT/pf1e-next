@@ -1,7 +1,7 @@
 _id: jjZ88dksesppnofT
 _key: '!items!jjZ88dksesppnofT'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: VrJE14NZcHLSukm5
 img: systems/pf1/icons/spells/ice-blue-2.jpg
 name: Water Manipulator
@@ -63,9 +63,9 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> water; <strong>Type</strong> utility (Sp);
-      <strong>Level</strong> 3; <strong>Burn</strong> 0<br
-      /><strong>Prerequisite</strong> kinetic cover<br /><strong>Saving
-      Throw</strong> none; see text; <strong>SR</strong> no</p><hr /><p>You can
+      <strong>Level</strong> 3; <strong>Burn</strong>
+      0<br><strong>Prerequisite</strong> kinetic cover<br><strong>Saving
+      Throw</strong> none; see text; <strong>SR</strong> no</p><hr><p>You can
       manipulate massive quantities of water. As a standard action, you can
       raise or lower the level of water as if using
       @UUID[Compendium.pf1.spells.7yf67b7y4byj96w7]{Control Water}, or move an

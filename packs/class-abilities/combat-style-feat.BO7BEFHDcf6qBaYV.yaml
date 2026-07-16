@@ -1,7 +1,7 @@
 _id: BO7BEFHDcf6qBaYV
 _key: '!items!BO7BEFHDcf6qBaYV'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/feats/double-slice.jpg
 name: Combat Style Feat
 system:
@@ -24,7 +24,7 @@ system:
       prerequisites.</p><p>The benefits of the ranger’s chosen style feats apply
       only when he wears light, medium, or no armor. He loses all benefits of
       his combat style feats when wearing heavy armor. Once a ranger selects a
-      combat style, it cannot be changed.</p><hr /><table><thead><tr><th>Ranger
+      combat style, it cannot be changed.</p><hr><table><thead><tr><th>Ranger
       Combat
       Styles</th></tr></thead><tbody><tr><td>@UUID[Compendium.pf1.class-abilities.Item.KKGYpoGUDT4wkglu]{Archery}</td></tr><tr><td>@UUID[Compendium.pf1.class-abilities.Item.QQctIGRdc3WWFNzO]{Crossbow}</td></tr><tr><td>@UUID[Compendium.pf1.class-abilities.Item.1c9VhZMYbVPI3ZL0]{Deceptive}</td></tr><tr><td>@UUID[Compendium.pf1.class-abilities.Item.oqhuuEVURDTmnSKT]{Elemental}</td></tr><tr><td>@UUID[Compendium.pf1.class-abilities.Item.3opJwTnrQqWhZei2]{Faithful
       (Achaekek)}</td></tr><tr><td>@UUID[Compendium.pf1.class-abilities.Item.8KUK4IBrWEB5qKxZ]{Faithful

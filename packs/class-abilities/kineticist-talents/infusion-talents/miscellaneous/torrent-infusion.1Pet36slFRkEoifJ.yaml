@@ -1,7 +1,7 @@
 _id: 1Pet36slFRkEoifJ
 _key: '!items!1Pet36slFRkEoifJ'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 3NP4tRu91aeCNCFk
 img: systems/pf1/icons/spells/ice-blue-2.jpg
 name: Torrent Infusion
@@ -31,7 +31,7 @@ system:
       <p><strong>Element</strong>
       @UUID[Compendium.pf1.class-abilities.Item.0hZcMVeCISThwZPp]{air}, fire,
       water; <strong>Type</strong> form infusion; <strong>Level</strong> 3;
-      <strong>Burn</strong> 2<br /><strong>Associated Blasts</strong>
+      <strong>Burn</strong> 2<br><strong>Associated Blasts</strong>
       @UUID[Compendium.pf1.class-abilities.Item.2kdrfJXVvz499xKu]{air},
       @UUID[Compendium.pf1.class-abilities.Item.oUfXiYRD49xjMyS4]{blizzard},
       @UUID[Compendium.pf1.class-abilities.Item.EigExN26IFgDVJgS]{blue flame},
@@ -43,11 +43,11 @@ system:
       @UUID[Compendium.pf1.class-abilities.Item.PEJdja2ThXXArdbd]{sandstorm},
       @UUID[Compendium.pf1.class-abilities.Item.nz33vWWSRZIWiDKb]{steam},
       @UUID[Compendium.pf1.class-abilities.Item.uw3gyMEiEhG3rWqQ]{thunderstorm},
-      @UUID[Compendium.pf1.class-abilities.Item.7JvSTlAQ7n78tpiS]{water}<br
-      /><strong>Saving Throw</strong> Reflex half</p><hr /><p>A torrent of
-      energy buffets or burns all foes in a 30-foot line, dealing half your
-      normal amount of blast damage (or full damage for energy blasts). The
-      saving throw DC is Dexterity-based.</p>
+      @UUID[Compendium.pf1.class-abilities.Item.7JvSTlAQ7n78tpiS]{water}<br><strong>Saving
+      Throw</strong> Reflex half</p><hr><p>A torrent of energy buffets or burns
+      all foes in a 30-foot line, dealing half your normal amount of blast
+      damage (or full damage for energy blasts). The saving throw DC is
+      Dexterity-based.</p>
   sources:
     - id: PZO1132
       pages: '22'

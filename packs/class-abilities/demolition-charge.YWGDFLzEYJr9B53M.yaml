@@ -1,7 +1,7 @@
 _id: YWGDFLzEYJr9B53M
 _key: '!items!YWGDFLzEYJr9B53M'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/environment/settlement/building-rubble.webp
 name: Demolition Charge
 system:
@@ -21,10 +21,12 @@ system:
           cost: 2
           type: action
       conditionals:
-        - _id: XeYWulIMBsroJfb2
+        XeYWulIMBsroJfb2:
+          _id: XeYWulIMBsroJfb2
           default: true
           modifiers:
-            - _id: J2oFicmOJWzmKf6F
+            J2oFicmOJWzmKf6F:
+              _id: J2oFicmOJWzmKf6F
               damageType:
                 - fire
               formula: 2d6

@@ -1,7 +1,7 @@
 _id: PEJdja2ThXXArdbd
 _key: '!items!PEJdja2ThXXArdbd'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: t9ghn3BGOevuTPKH
 img: systems/pf1/icons/spells/fog-orange-3.jpg
 name: Sandstorm Blast
@@ -54,8 +54,8 @@ system:
       @UUID[Compendium.pf1.class-abilities.Item.2kdrfJXVvz499xKu]{air blast},
       @UUID[Compendium.pf1.class-abilities.Item.0Y83DsaZGk2BnOD4]{earth
       blast}</p><p><strong>Blast Type</strong> physical; <strong>Damage</strong>
-      piercing and slashing</p><hr /><p>You use your air to churn up sand,
-      firing a flensing gust at a foe.</p>
+      piercing and slashing</p><hr><p>You use your air to churn up sand, firing
+      a flensing gust at a foe.</p>
   sources:
     - id: PZO1132
       pages: '16'

@@ -1,7 +1,7 @@
 _id: WVwFa368qlKbrn5O
 _key: '!items!WVwFa368qlKbrn5O'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 4o4RYkPWaQ2Ut2s3
 img: systems/pf1/icons/spells/vines-jade-3.jpg
 name: Forest Siege
@@ -40,7 +40,7 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> wood; <strong>Type</strong> utility (Sp);
-      <strong>Level</strong> 9; <strong>Burn</strong> 0</p><hr /><p>You can
+      <strong>Level</strong> 9; <strong>Burn</strong> 0</p><hr><p>You can
       transform available plant life into a besieging army. This functions as
       @UUID[Compendium.pf1.spells.u0dx0en9u171f7t0]{Siege of Trees, Greater},
       except you need to concentrate or the effect ends, and you can change

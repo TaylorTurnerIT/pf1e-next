@@ -1,7 +1,7 @@
 _id: ewjMYgahwB8hGIlN
 _key: '!items!ewjMYgahwB8hGIlN'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: VrJE14NZcHLSukm5
 img: systems/pf1/icons/spells/ice-blue-2.jpg
 name: Ice Sculptor
@@ -13,8 +13,8 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> water; <strong>Type</strong> utility (Sp);
-      <strong>Level</strong> 4; <strong>Burn</strong> 0</p><hr /><p>You can
-      sculpt ice and snow into new shapes, as the spell
+      <strong>Level</strong> 4; <strong>Burn</strong> 0</p><hr><p>You can sculpt
+      ice and snow into new shapes, as the spell
       @UUID[Compendium.pf1.spells.g1evszmk8wfgnsv5]{Stone Shape} but affecting
       ice and snow instead of stone.</p>
   sources:

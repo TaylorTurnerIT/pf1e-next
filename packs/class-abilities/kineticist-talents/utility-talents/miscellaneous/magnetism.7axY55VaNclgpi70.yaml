@@ -1,7 +1,7 @@
 _id: 7axY55VaNclgpi70
 _key: '!items!7axY55VaNclgpi70'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 2qJb4ZHbY9Zmp2kA
 img: systems/pf1/icons/spells/wind-sky-3.jpg
 name: Magnetism
@@ -35,11 +35,11 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> air, earth; <strong>Type</strong> utility
-      (Sp); <strong>Level</strong> 3; <strong>Burn</strong> 0<br
-      /><strong>Prerequisite</strong>
+      (Sp); <strong>Level</strong> 3; <strong>Burn</strong>
+      0<br><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.rkPr5FpXT9L0XC5I]{magnetic
-      infusion}<br /><strong>Saving Throw</strong> none; <strong>SR</strong>
-      yes</p><hr /><p>You can push and pull metal objects using magnetism. This
+      infusion}<br><strong>Saving Throw</strong> none; <strong>SR</strong>
+      yes</p><hr><p>You can push and pull metal objects using magnetism. This
       functions as
       @UUID[Compendium.pf1.class-abilities.Item.MX9xw4IH1KTVmYcM]{telekinetic
       maneuvers} but you can make only bull rush and drag combat maneuvers, and

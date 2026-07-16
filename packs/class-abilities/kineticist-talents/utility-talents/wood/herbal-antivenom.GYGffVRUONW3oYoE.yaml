@@ -1,7 +1,7 @@
 _id: GYGffVRUONW3oYoE
 _key: '!items!GYGffVRUONW3oYoE'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 4o4RYkPWaQ2Ut2s3
 img: systems/pf1/icons/spells/vines-jade-3.jpg
 name: Herbal Antivenom
@@ -42,10 +42,10 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> wood; <strong>Type</strong> utility (Sp);
-      <strong>Level</strong> 4; <strong>Burn</strong> 0</p><hr /><p>Your body
-      can produce the herbal remedies necessary to counter almost any poison.
-      You gain a +5 alchemical bonus on saving throws against poison, as if you
-      were always under the effect of
+      <strong>Level</strong> 4; <strong>Burn</strong> 0</p><hr><p>Your body can
+      produce the herbal remedies necessary to counter almost any poison. You
+      gain a +5 alchemical bonus on saving throws against poison, as if you were
+      always under the effect of
       @UUID[Compendium.pf1.items.Item.ltqyzaiqjpdpjhdh]{antitoxin}. You can use
       the treat poison action from the Heal skill as a standard action with a
       mere touch, without a healer’s kit, and even on yourself; if you succeed,

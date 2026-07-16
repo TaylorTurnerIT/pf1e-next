@@ -1,7 +1,7 @@
 _id: o2hwMb0nD2FA3d9C
 _key: '!items!o2hwMb0nD2FA3d9C'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: XDGoJzoT5wdiOJWC
 img: systems/pf1/icons/spells/wind-sky-3.jpg
 name: Voice of the Wind
@@ -58,10 +58,10 @@ system:
       <p><strong>Element</strong>
       @UUID[Compendium.pf1.class-abilities.Item.0hZcMVeCISThwZPp]{air};
       <strong>Type</strong> utility (Sp); <strong>Level</strong> 1;
-      <strong>Burn</strong> 0<br /><strong>Saving Throw</strong> none;
-      <strong>SR</strong> yes</p><hr /><p>When you whisper, you can have the
-      wind carry your voice to the ears of anyone you can see within 120 feet,
-      as if they were one of the targets of a
+      <strong>Burn</strong> 0<br><strong>Saving Throw</strong> none;
+      <strong>SR</strong> yes</p><hr><p>When you whisper, you can have the wind
+      carry your voice to the ears of anyone you can see within 120 feet, as if
+      they were one of the targets of a
       @UUID[Compendium.pf1.spells.msaqovkgfxi6q8s8]{Message} spell you
       cast.</p><p>Alternatively, you can send your voice to a distant location
       as if casting @UUID[Compendium.pf1.spells.v8czhud6wpmc9esu]{Whispering

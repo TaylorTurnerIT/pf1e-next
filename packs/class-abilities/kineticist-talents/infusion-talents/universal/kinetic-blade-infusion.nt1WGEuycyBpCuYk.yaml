@@ -1,7 +1,7 @@
 _id: nt1WGEuycyBpCuYk
 _key: '!items!nt1WGEuycyBpCuYk'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: Qg45hLvbihKar9LE
 img: systems/pf1/icons/spells/runes-blue-1.jpg
 name: Kinetic Blade Infusion
@@ -164,9 +164,9 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> universal; <strong>Type</strong> form
-      infusion; <strong>Level</strong> 1; <strong>Burn</strong> 1<br
-      /><strong>Associated Blasts</strong> any<br /><strong>Saving
-      Throw</strong> none</p><hr /><p>You form a weapon using your kinetic
+      infusion; <strong>Level</strong> 1; <strong>Burn</strong>
+      1<br><strong>Associated Blasts</strong> any<br><strong>Saving
+      Throw</strong> none</p><hr><p>You form a weapon using your kinetic
       abilities. You create a non-reach, light or one-handed weapon in your hand
       formed of pure energy or elemental matter. (If you’re a telekineticist,
       you instead transfer the power of your kinetic blast to any object held in

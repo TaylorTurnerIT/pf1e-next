@@ -1,7 +1,7 @@
 _id: DXrLofakB68e8Y4Z
 _key: '!items!DXrLofakB68e8Y4Z'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 4o4RYkPWaQ2Ut2s3
 img: systems/pf1/icons/spells/vines-jade-3.jpg
 name: Wood Healer
@@ -72,11 +72,11 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> wood; <strong>Type</strong> utility (Sp);
-      <strong>Level</strong> 1; <strong>Burn</strong> 1<br
-      /><strong>Prerequisite</strong>
+      <strong>Level</strong> 1; <strong>Burn</strong>
+      1<br><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.slnExrWBqj4EAvWg]{positive
-      blast}<br /><strong>Saving Throw</strong> none; <strong>SR</strong>
-      yes</p><hr /><p>This functions as
+      blast}<br><strong>Saving Throw</strong> none; <strong>SR</strong>
+      yes</p><hr><p>This functions as
       @UUID[Compendium.pf1.class-abilities.Item.Qb03Rk761ECnCrpJ]{kinetic
       healer}, but you must base the amount of healing on your positive blast,
       not wood blast.</p><p>A phytokineticist with positive blast as her first

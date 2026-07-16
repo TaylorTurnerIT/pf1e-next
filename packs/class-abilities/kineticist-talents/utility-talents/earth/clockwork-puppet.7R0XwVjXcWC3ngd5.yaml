@@ -1,7 +1,7 @@
 _id: 7R0XwVjXcWC3ngd5
 _key: '!items!7R0XwVjXcWC3ngd5'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 3KP2CoEjkygNR3Po
 img: systems/pf1/icons/spells/rock-sky-3.jpg
 name: Clockwork Puppet
@@ -32,10 +32,10 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> earth; <strong>Type</strong> utility (Su);
-      <strong>Level</strong> 5; <strong>Burn</strong> 0<br
-      /><strong>Prerequisite</strong>
+      <strong>Level</strong> 5; <strong>Burn</strong>
+      0<br><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.DzHcp9OvZsDzI0mo]{metal
-      blast}</p><hr /><p>You can weave metal into clockwork parts, creating
+      blast}</p><hr><p>You can weave metal into clockwork parts, creating
       clockwork constructs to attack your foes. This functions as the
       @UUID[Compendium.pf1.class-abilities.Item.YQvk4IUZqIiKcTrs]{aether puppet}
       wild talent, except the object animated gains the clockwork subtype and

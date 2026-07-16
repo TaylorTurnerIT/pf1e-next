@@ -1,7 +1,7 @@
 _id: 6Dbps70vJNcDruqQ
 _key: '!items!6Dbps70vJNcDruqQ'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: dYnS0tLwJ5Bk46MY
 img: systems/pf1/icons/spells/runes-blue-1.jpg
 name: Kinetic Restoration
@@ -29,7 +29,7 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> universal; <strong>Type</strong> utility (Su);
-      <strong>Level</strong> 3; <strong>Burn</strong> 1</p><hr /><p>You recover
+      <strong>Level</strong> 3; <strong>Burn</strong> 1</p><hr><p>You recover
       from 1d4 points of ability score damage to one of your physical ability
       scores (Strength, Dexterity, or Constitution). This also eliminates any
       fatigue that you suffer, and improves an exhaustion condition to

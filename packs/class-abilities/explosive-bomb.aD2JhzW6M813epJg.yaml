@@ -1,7 +1,7 @@
 _id: aD2JhzW6M813epJg
 _key: '!items!aD2JhzW6M813epJg'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/magic/fire/explosion-mushroom-nuke-orange.webp
 name: Explosive Bomb
 system:
@@ -75,7 +75,7 @@ system:
       extinguished. Extinguishing the flames is a full-round action that
       requires a Reflex save. Rolling on the ground provides the target with a
       +2 to the save. Dousing the target with at least 2 gallons of water
-      automatically extinguishes the flames.</p><hr /><p><strong>Usage</strong>:
+      automatically extinguishes the flames.</p><hr><p><strong>Usage</strong>:
       link charges to <em>bomb</em> class feature</p>
   sources:
     - id: PZO1115

@@ -1,7 +1,7 @@
 _id: fEVzHRaCODAUYrii
 _key: '!items!fEVzHRaCODAUYrii'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: t9ETuRr2NXp13PbW
 img: systems/pf1/icons/spells/fireball-red-3.jpg
 name: Searing Flesh
@@ -13,7 +13,7 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> fire; <strong>Type</strong> defense (Su);
-      <strong>Level</strong> —; <strong>Burn</strong> 0</p><hr /><p>Your body
+      <strong>Level</strong> —; <strong>Burn</strong> 0</p><hr><p>Your body
       becomes painfully hot. Whenever a creature hits you with a natural attack
       or an unarmed strike, that creature takes 1 point of fire damage per 4
       kineticist levels you possess (minimum 1 point of fire damage). A creature

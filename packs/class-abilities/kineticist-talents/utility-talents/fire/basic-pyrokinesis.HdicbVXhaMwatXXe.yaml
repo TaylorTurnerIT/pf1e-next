@@ -1,7 +1,7 @@
 _id: HdicbVXhaMwatXXe
 _key: '!items!HdicbVXhaMwatXXe'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: F2iyhQhMsfhauVjr
 img: systems/pf1/icons/spells/fireball-red-3.jpg
 name: Basic Pyrokinesis
@@ -87,7 +87,7 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> fire; <strong>Type</strong> utility (Sp);
-      <strong>Level</strong> 1; <strong>Burn</strong> 0</p><hr /><p>You can use
+      <strong>Level</strong> 1; <strong>Burn</strong> 0</p><hr><p>You can use
       your inner flame to reproduce the effects of a
       @UUID[Compendium.pf1.spells.eg67vvykmv9c6j7h]{Flare},
       @UUID[Compendium.pf1.spells.ip9onjfp6nf1vlv9]{Light}, or

@@ -1,7 +1,7 @@
 _id: 0zuagyf9TpR2OlyB
 _key: '!items!0zuagyf9TpR2OlyB'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: DJknkoURh4GPWRg4
 img: systems/pf1/icons/spells/vines-jade-3.jpg
 name: Toxic Infusion
@@ -29,17 +29,17 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> wood; <strong>Type</strong> substance
-      infusion; <strong>Level</strong> 4; <strong>Burn</strong> 3<br
-      /><strong>Associated Blasts</strong>
+      infusion; <strong>Level</strong> 4; <strong>Burn</strong>
+      3<br><strong>Associated Blasts</strong>
       @UUID[Compendium.pf1.class-abilities.Item.nI1EC4e6FSmllJzj]{autumn},
       @UUID[Compendium.pf1.class-abilities.Item.EPhQUeumcajhM96w]{spring},
       @UUID[Compendium.pf1.class-abilities.Item.FBNw1GmX4x4L0KLs]{summer},
       @UUID[Compendium.pf1.class-abilities.Item.NmJtPUtpCehLUcQh]{verdant},
       @UUID[Compendium.pf1.class-abilities.Item.RPpRx5PCFJqHJgr2]{winter},
-      @UUID[Compendium.pf1.class-abilities.Item.EhVGGmeNtPvYXGbh]{wood}<br
-      /><strong>Saving Throw</strong> Fortitude negates</p><hr /><p>The plants
-      in your blast are mildly toxic. All creatures that take piercing or
-      slashing damage from your blast are sickened for 1 round.</p>
+      @UUID[Compendium.pf1.class-abilities.Item.EhVGGmeNtPvYXGbh]{wood}<br><strong>Saving
+      Throw</strong> Fortitude negates</p><hr><p>The plants in your blast are
+      mildly toxic. All creatures that take piercing or slashing damage from
+      your blast are sickened for 1 round.</p>
   sources:
     - id: PZO1140
       pages: '61'

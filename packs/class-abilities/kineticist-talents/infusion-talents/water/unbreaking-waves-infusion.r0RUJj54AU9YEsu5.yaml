@@ -1,7 +1,7 @@
 _id: r0RUJj54AU9YEsu5
 _key: '!items!r0RUJj54AU9YEsu5'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: kHv7NTNPqrfHVGpw
 img: systems/pf1/icons/spells/ice-blue-2.jpg
 name: Unbreaking Waves Infusion
@@ -54,19 +54,19 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> water; <strong>Type</strong> substance
-      infusion; <strong>Level</strong> 5; <strong>Burn</strong> 3<br
-      /><strong>Prerequisite</strong>
+      infusion; <strong>Level</strong> 5; <strong>Burn</strong>
+      3<br><strong>Prerequisite</strong>
       @UUID[Actor.y2NYzKPqJpnB38qc.Item.5Qqkgw2gV3kWV2Iq]{kinetic fist}, member
       of the Monastery of Unbreaking Waves (Pathfinder Society Scenario #9–24:
-      Beneath Unbroken Waves)<br /><strong>Associated Blasts</strong>
+      Beneath Unbroken Waves)<br><strong>Associated Blasts</strong>
       @UUID[Compendium.pf1.class-abilities.Item.RgvLW5oLts22HjSv]{ice},
-      @UUID[Compendium.pf1.class-abilities.Item.7JvSTlAQ7n78tpiS]{water}<br
-      /><strong>Saving Throw</strong> none</p><hr /><p>Your infused blast
-      buffets and redirects enemies with waves. Attempt a reposition or trip
-      combat maneuver check against each target damaged by your infused blast,
-      using your Constitution modifier instead of your Strength modifier to
-      determine your combat maneuver bonus.</p><p>You can use this infusion only
-      while also using the kinetic fist form infusion.</p>
+      @UUID[Compendium.pf1.class-abilities.Item.7JvSTlAQ7n78tpiS]{water}<br><strong>Saving
+      Throw</strong> none</p><hr><p>Your infused blast buffets and redirects
+      enemies with waves. Attempt a reposition or trip combat maneuver check
+      against each target damaged by your infused blast, using your Constitution
+      modifier instead of your Strength modifier to determine your combat
+      maneuver bonus.</p><p>You can use this infusion only while also using the
+      kinetic fist form infusion.</p>
   sources:
     - id: PZO9493
       pages: '30'

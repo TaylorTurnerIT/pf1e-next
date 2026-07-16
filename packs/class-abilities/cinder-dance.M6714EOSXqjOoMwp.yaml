@@ -1,7 +1,7 @@
 _id: M6714EOSXqjOoMwp
 _key: '!items!M6714EOSXqjOoMwp'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/spells/light-royal-1.jpg
 name: Cinder Dance
 system:
@@ -28,7 +28,7 @@ system:
       feat.</p><p>At 10th level, you receive
       @UUID[Compendium.pf1.feats.B6wEQOUMv2ifm2Nj]{Acrobatic Steps} as a bonus
       feat. You do not need to meet the prerequisites to receive these
-      feats.</p><hr /><p><strong>Oracles only</strong>: Oracles with the
+      feats.</p><hr><p><strong>Oracles only</strong>: Oracles with the
       @UUID[Compendium.pf1.class-abilities.Item.u9KUlA4J4xUm8Wj8]{lame} oracle
       curse cannot select this revelation.</p>
   links:

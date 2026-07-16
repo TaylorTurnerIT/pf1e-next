@@ -1,7 +1,7 @@
 _id: DzHcp9OvZsDzI0mo
 _key: '!items!DzHcp9OvZsDzI0mo'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: t9ghn3BGOevuTPKH
 img: systems/pf1/icons/spells/enchant-sky-3.jpg
 name: Metal Blast
@@ -120,7 +120,7 @@ system:
       2</p><p><strong>Prerequisite</strong> primary element (earth),
       @UUID[Compendium.pf1.class-abilities.Item.Fjsv2wNC223ofCE8]{expanded
       element} (earth)</p><p><strong>Blast Type</strong> physical;
-      <strong>Damage</strong> bludgeoning, piercing, or slashing</p><hr /><p>You
+      <strong>Damage</strong> bludgeoning, piercing, or slashing</p><hr><p>You
       shape metal into clumps, shards, or blades and send them flying.</p>
   sources:
     - id: PZO1132

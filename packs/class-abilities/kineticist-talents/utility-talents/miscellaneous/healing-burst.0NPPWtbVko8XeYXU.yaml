@@ -1,7 +1,7 @@
 _id: 0NPPWtbVko8XeYXU
 _key: '!items!0NPPWtbVko8XeYXU'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 2qJb4ZHbY9Zmp2kA
 img: systems/pf1/icons/spells/link-blue-2.jpg
 name: Healing Burst
@@ -120,12 +120,12 @@ system:
     value: >-
       <p><strong>Element</strong> aether, void, water, wood;
       <strong>Type</strong> utility (Sp); <strong>Level</strong> 4;
-      <strong>Burn</strong> 1<br /><strong>Prerequisite</strong>
+      <strong>Burn</strong> 1<br><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.Qb03Rk761ECnCrpJ]{kinetic
       healer} or
       @UUID[Compendium.pf1.class-abilities.Item.qMb5X1mUV9qqv7Lp]{void
-      healer}<br /><strong>Saving Throw</strong> none; <strong>SR</strong>
-      yes</p><hr /><p>You use kinetic healer or void healer (whichever you have,
+      healer}<br><strong>Saving Throw</strong> none; <strong>SR</strong>
+      yes</p><hr><p>You use kinetic healer or void healer (whichever you have,
       or either if you have both) to heal all creatures in a 30-foot radius
       around you. Healing burst heals half as much damage as normal, unless your
       healing amount is based on positive blast, in which case it heals the full

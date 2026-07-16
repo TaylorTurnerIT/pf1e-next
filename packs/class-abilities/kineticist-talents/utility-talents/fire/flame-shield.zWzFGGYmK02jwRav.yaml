@@ -1,7 +1,7 @@
 _id: zWzFGGYmK02jwRav
 _key: '!items!zWzFGGYmK02jwRav'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: F2iyhQhMsfhauVjr
 img: systems/pf1/icons/spells/fireball-red-3.jpg
 name: Flame Shield
@@ -42,10 +42,10 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> fire; <strong>Type</strong> utility (Sp);
-      <strong>Level</strong> 5; <strong>Burn</strong> 1<br
-      /><strong>Prerequisite</strong>
+      <strong>Level</strong> 5; <strong>Burn</strong>
+      1<br><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.fEVzHRaCODAUYrii]{searing
-      flesh}</p><hr /><p>Flickering flames surround you until the next time your
+      flesh}</p><hr><p>Flickering flames surround you until the next time your
       burn is removed. While your searing flesh infusion is active, any creature
       that strikes you with a melee attack takes an amount of fire damage equal
       to 1/2 your kineticist level unless it is using a reach weapon. If the

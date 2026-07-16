@@ -1,7 +1,7 @@
 _id: FBNw1GmX4x4L0KLs
 _key: '!items!FBNw1GmX4x4L0KLs'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: t9ghn3BGOevuTPKH
 img: systems/pf1/icons/spells/leaf-acid-3.jpg
 name: Summer Blast
@@ -139,8 +139,8 @@ system:
       @UUID[Compendium.pf1.class-abilities.Item.EE6S0y5Cv5hahL4V]{fire blast},
       @UUID[Compendium.pf1.class-abilities.Item.EhVGGmeNtPvYXGbh]{wood
       blast}</p><p><strong>Blast Type</strong> physical; <strong>Damage</strong>
-      half fire and half bludgeoning, piercing, or slashing</p><hr /><p>A
-      burning blast of heat and sun-dried foliage tears at your foe.</p>
+      half fire and half bludgeoning, piercing, or slashing</p><hr><p>A burning
+      blast of heat and sun-dried foliage tears at your foe.</p>
   sources:
     - id: PZO1140
       pages: '60'

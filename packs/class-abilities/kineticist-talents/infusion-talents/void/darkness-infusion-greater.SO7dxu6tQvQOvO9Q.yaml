@@ -1,7 +1,7 @@
 _id: SO7dxu6tQvQOvO9Q
 _key: '!items!SO7dxu6tQvQOvO9Q'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: TXL7NOj1ty3XjYyH
 img: systems/pf1/icons/spells/rip-sky-1.jpg
 name: Darkness Infusion, Greater
@@ -13,15 +13,15 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> void; <strong>Type</strong> substance
-      infusion; <strong>Level</strong> 6; <strong>Burn</strong> 4<br
-      /><strong>Prerequisite</strong>
+      infusion; <strong>Level</strong> 6; <strong>Burn</strong>
+      4<br><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.9ZSTMl1lNjv4mZlD]{darkness
-      infusion}<br /><strong>Associated Blasts</strong>
+      infusion}<br><strong>Associated Blasts</strong>
       @UUID[Compendium.pf1.class-abilities.Item.N5UmVtEo0EuKmWSp]{gravity},
       @UUID[Compendium.pf1.class-abilities.Item.5nsEctu8uFhluFt9]{negative},
-      @UUID[Compendium.pf1.class-abilities.Item.4rTbkpI9ZRgKrNrP]{void}<br
-      /><strong>Saving Throw</strong> none</p><hr /><p>Your blast creates
-      supernatural darkness, as per the darkness infusion, except it acts as
+      @UUID[Compendium.pf1.class-abilities.Item.4rTbkpI9ZRgKrNrP]{void}<br><strong>Saving
+      Throw</strong> none</p><hr><p>Your blast creates supernatural darkness, as
+      per the darkness infusion, except it acts as
       @UUID[Compendium.pf1.spells.Item.jdsvncnna6oy189a]{deeper darkness} and
       counts as a 6th-level
       @UUID[Compendium.pf1.spells.Item.tsndfcfijmgxs37p]{darkness} spell.</p>

@@ -1,7 +1,7 @@
 _id: 2sO8Ha0dDTmsJWCH
 _key: '!items!2sO8Ha0dDTmsJWCH'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: S4YLi8CtxgKUoihV
 img: systems/pf1/icons/skills/yellow_08.jpg
 name: Break
@@ -65,7 +65,6 @@ system:
       _id: jRe87J2A
       category: postUse
       hidden: false
-      img: null
       name: Roll Escape Artist
       value: if (action.tag === "escapeArtist"){actor.rollSkill('esc')};
   sources:

@@ -1,7 +1,7 @@
 _id: au4nrzixAm91TYoI
 _key: '!items!au4nrzixAm91TYoI'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: dYnS0tLwJ5Bk46MY
 img: systems/pf1/icons/spells/runes-blue-1.jpg
 name: Reverse Shift
@@ -29,7 +29,7 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> universal; <strong>Type</strong> utility (Sp);
-      <strong>Level</strong> 8; <strong>Burn</strong> 0</p><hr /><p>You reverse
+      <strong>Level</strong> 8; <strong>Burn</strong> 0</p><hr><p>You reverse
       the flow of your connection to the planes, sending your body into the
       Ethereal Plane as @UUID[Compendium.pf1.spells.btccs4sjo2nog1a0]{Ethereal
       Jaunt}. As long as you concentrate on reverse shift, you remain on the

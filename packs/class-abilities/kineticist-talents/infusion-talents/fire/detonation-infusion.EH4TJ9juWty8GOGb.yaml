@@ -1,7 +1,7 @@
 _id: EH4TJ9juWty8GOGb
 _key: '!items!EH4TJ9juWty8GOGb'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: fYBFX60zXTHlg9r4
 img: systems/pf1/icons/spells/fireball-red-3.jpg
 name: Detonation Infusion
@@ -106,13 +106,13 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> fire; <strong>Type</strong> form infusion;
-      <strong>Level</strong> 4; <strong>Burn</strong> 3<br /><strong>Associated
+      <strong>Level</strong> 4; <strong>Burn</strong> 3<br><strong>Associated
       Blasts</strong>
       @UUID[Compendium.pf1.class-abilities.Item.EigExN26IFgDVJgS]{blue flame},
-      @UUID[Compendium.pf1.class-abilities.Item.EE6S0y5Cv5hahL4V]{fire}<br
-      /><strong>Saving Throw</strong> Reflex half</p><hr /><p>Flames explode
-      outward from your body, dealing your blast damage to all creatures and
-      objects within a 20-foot radius.</p>
+      @UUID[Compendium.pf1.class-abilities.Item.EE6S0y5Cv5hahL4V]{fire}<br><strong>Saving
+      Throw</strong> Reflex half</p><hr><p>Flames explode outward from your
+      body, dealing your blast damage to all creatures and objects within a
+      20-foot radius.</p>
   sources:
     - id: PZO9477
       pages: '20'

@@ -1,7 +1,7 @@
 _id: 46k194zXN7eLBQ19
 _key: '!items!46k194zXN7eLBQ19'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: Qg45hLvbihKar9LE
 img: systems/pf1/icons/spells/runes-blue-1.jpg
 name: Kinetic Fist Infusion
@@ -81,9 +81,9 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> universal; <strong>Type</strong> form
-      infusion; <strong>Level</strong> 1; <strong>Burn</strong> 1<br
-      /><strong>Associated Blasts</strong> any<br /><strong>Saving
-      Throw</strong> none</p><hr /><p>You surround your body with energy or
+      infusion; <strong>Level</strong> 1; <strong>Burn</strong>
+      1<br><strong>Associated Blasts</strong> any<br><strong>Saving
+      Throw</strong> none</p><hr><p>You surround your body with energy or
       elemental matter from your kinetic abilities. You can use this form
       infusion as part of an attack action, a charge action, or a full-attack
       action to add damage to each of your natural attacks and unarmed strikes

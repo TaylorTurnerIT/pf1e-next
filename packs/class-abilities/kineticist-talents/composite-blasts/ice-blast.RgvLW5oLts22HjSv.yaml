@@ -1,7 +1,7 @@
 _id: RgvLW5oLts22HjSv
 _key: '!items!RgvLW5oLts22HjSv'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: t9ghn3BGOevuTPKH
 img: systems/pf1/icons/spells/ice-blue-3.jpg
 name: Ice Blast
@@ -58,7 +58,7 @@ system:
       2</p><p><strong>Prerequisite</strong> primary element (water),
       @UUID[Compendium.pf1.class-abilities.Item.Fjsv2wNC223ofCE8]{expanded
       element} (water)</p><p><strong>Blast Type</strong> physical;
-      <strong>Damage</strong> half piercing, half cold</p><hr /><p>You shoot a
+      <strong>Damage</strong> half piercing, half cold</p><hr><p>You shoot a
       chilling icicle to stab a single foe.</p>
   sources:
     - id: PZO1132

@@ -1,7 +1,7 @@
 _id: VBr9mK6Cl1X0EyaY
 _key: '!items!VBr9mK6Cl1X0EyaY'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 4o4RYkPWaQ2Ut2s3
 img: systems/pf1/icons/spells/vines-jade-3.jpg
 name: Woodland Step
@@ -13,7 +13,7 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> wood; <strong>Type</strong> utility (Su);
-      <strong>Level</strong> 1; <strong>Burn</strong> 0</p><hr /><p>You gain
+      <strong>Level</strong> 1; <strong>Burn</strong> 0</p><hr><p>You gain
       @UUID[Compendium.pf1.class-abilities.5iXq1igb1Cq0qobT]{Woodland Stride},
       as per the druid ability. Due to your ability to manipulate plants, you
       can attempt a caster level check (DC = 11 + the spell’s caster level) as a

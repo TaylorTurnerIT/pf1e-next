@@ -1,7 +1,7 @@
 _id: j1oKOU8JwXF5IhEb
 _key: '!items!j1oKOU8JwXF5IhEb'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: XDGoJzoT5wdiOJWC
 img: systems/pf1/icons/spells/wind-sky-3.jpg
 name: Celerity
@@ -66,7 +66,7 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> air; <strong>Type</strong> utility (Sp);
-      <strong>Level</strong> 3; <strong>Burn</strong> 0</p><hr /><p>You can
+      <strong>Level</strong> 3; <strong>Burn</strong> 0</p><hr><p>You can
       galvanize the flow of electricity within your allies to enhance their
       speed. This acts as @UUID[Compendium.pf1.spells.s9amdo5398alb5p0]{Haste}
       except it lasts for 1 round.</p><p>You can accept 1 point of burn to

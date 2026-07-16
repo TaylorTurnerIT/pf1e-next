@@ -1,7 +1,7 @@
 _id: Sk24aCanAyUlnPlF
 _key: '!items!Sk24aCanAyUlnPlF'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 3KP2CoEjkygNR3Po
 img: systems/pf1/icons/spells/rock-sky-3.jpg
 name: Clockwork Heart
@@ -24,10 +24,10 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> earth; <strong>Type</strong> utility (Su);
-      <strong>Level</strong> 3; <strong>Burn</strong> 0<br
-      /><strong>Prerequisite</strong>
+      <strong>Level</strong> 3; <strong>Burn</strong>
+      0<br><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.DzHcp9OvZsDzI0mo]{metal
-      blast}</p><hr /><p>You have used your power over metal to add clockwork
+      blast}</p><hr><p>You have used your power over metal to add clockwork
       components to your own body. So long as these clockwork components are
       kept wound (per the winding ability of the clockwork subtype), you gain
       the benefits of both the

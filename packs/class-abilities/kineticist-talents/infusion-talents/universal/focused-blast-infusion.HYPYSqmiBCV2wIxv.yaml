@@ -1,7 +1,7 @@
 _id: HYPYSqmiBCV2wIxv
 _key: '!items!HYPYSqmiBCV2wIxv'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: Qg45hLvbihKar9LE
 img: systems/pf1/icons/spells/runes-blue-1.jpg
 name: Focused Blast Infusion
@@ -13,9 +13,9 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> universal; <strong>Type</strong> form
-      infusion; <strong>Level</strong> 2; <strong>Burn</strong> 2<br
-      /><strong>Associated Blasts</strong> any<br /><strong>Saving
-      Throw</strong> none</p><hr /><p>You focus your blast in a concentrated
+      infusion; <strong>Level</strong> 2; <strong>Burn</strong>
+      2<br><strong>Associated Blasts</strong> any<br><strong>Saving
+      Throw</strong> none</p><hr><p>You focus your blast in a concentrated
       attack. You gain a +1 enhancement bonus on your attack roll with the blast
       and your caster level check to overcome spell resistance. You can increase
       the burn cost of this infusion by 2 to increase the enhancement bonus by

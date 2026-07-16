@@ -1,7 +1,7 @@
 _id: adqVxiuM29Q4WkML
 _key: '!items!adqVxiuM29Q4WkML'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: XDGoJzoT5wdiOJWC
 img: systems/pf1/icons/spells/wind-sky-3.jpg
 name: Living Capacitor
@@ -13,7 +13,7 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> air; <strong>Type</strong> utility (Sp);
-      <strong>Level</strong> 2; <strong>Burn</strong> 0</p><hr /><p>You store
+      <strong>Level</strong> 2; <strong>Burn</strong> 0</p><hr><p>You store
       electricity damage you take within your body, as if you constantly had
       @UUID[Compendium.pf1.spells.0g0pgsbjns61ovln]{Body Capacitance} active.
       Once you discharge this electricity damage via a touch attack, you must

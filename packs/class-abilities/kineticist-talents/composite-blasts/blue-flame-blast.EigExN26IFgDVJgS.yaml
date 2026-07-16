@@ -1,7 +1,7 @@
 _id: EigExN26IFgDVJgS
 _key: '!items!EigExN26IFgDVJgS'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: t9ghn3BGOevuTPKH
 img: systems/pf1/icons/spells/fireball-eerie-3.jpg
 name: Blue Flame Blast
@@ -57,8 +57,8 @@ system:
       2</p><p><strong>Prerequisite</strong> primary element (fire),
       @UUID[Compendium.pf1.class-abilities.Item.Fjsv2wNC223ofCE8]{expanded
       element} (fire)</p><p><strong>Blast Type</strong> energy;
-      <strong>Damage</strong> fire</p><hr /><p>You unleash a concentrated blast
-      of intense blue flame.</p>
+      <strong>Damage</strong> fire</p><hr><p>You unleash a concentrated blast of
+      intense blue flame.</p>
   sources:
     - id: PZO1132
       pages: '16'

@@ -1,7 +1,7 @@
 _id: ONWPeKlLrmUaQZ5D
 _key: '!items!ONWPeKlLrmUaQZ5D'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: F2iyhQhMsfhauVjr
 img: systems/pf1/icons/spells/fireball-red-3.jpg
 name: Heat Wave
@@ -22,12 +22,12 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> fire; <strong>Type</strong> utility (Sp);
-      <strong>Level</strong> 3; <strong>Burn</strong> 1<br
-      /><strong>Prerequisite</strong>
+      <strong>Level</strong> 3; <strong>Burn</strong>
+      1<br><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.NSS96ru73dkoRC9a]{heat
       adaptation},
       @UUID[Compendium.pf1.class-abilities.Item.fEVzHRaCODAUYrii]{searing
-      flesh}</p><hr /><p>You create an aura of shimmering heat that distorts the
+      flesh}</p><hr><p>You create an aura of shimmering heat that distorts the
       area around you. Until the next time your burn is removed, you can begin
       or end the heat aura as a swift action. The temperature in the area 30
       feet around you rises by 5° F per kineticist level you possess, to a

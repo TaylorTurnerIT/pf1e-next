@@ -1,7 +1,7 @@
 _id: yMZszNywATptsEFW
 _key: '!items!yMZszNywATptsEFW'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: XDGoJzoT5wdiOJWC
 img: systems/pf1/icons/spells/wind-sky-3.jpg
 name: Wind Manipulator
@@ -42,10 +42,10 @@ system:
       <p><strong>Element</strong>
       @UUID[Compendium.pf1.class-abilities.Item.0hZcMVeCISThwZPp]{air};
       <strong>Type</strong> utility (Sp); <strong>Level</strong> 6;
-      <strong>Burn</strong> 0<br /><strong>Prerequisite</strong>
+      <strong>Burn</strong> 0<br><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.58QFzTT3dtmAyor2]{engulfing
-      winds}</p><hr /><p>You can call forth mighty winds in an enormous area. As
-      a standard action, you can alter the wind around you as if using
+      winds}</p><hr><p>You can call forth mighty winds in an enormous area. As a
+      standard action, you can alter the wind around you as if using
       @UUID[Compendium.pf1.spells.g9koefk7x9szoheo]{Control Winds}, but the
       change remains only for as long as you continue to take a standard action
       to concentrate on this effect.</p><p>If you accept 1 point of burn, you

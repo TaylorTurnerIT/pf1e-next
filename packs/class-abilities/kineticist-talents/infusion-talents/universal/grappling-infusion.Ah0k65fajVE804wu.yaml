@@ -1,7 +1,7 @@
 _id: Ah0k65fajVE804wu
 _key: '!items!Ah0k65fajVE804wu'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: Qg45hLvbihKar9LE
 img: systems/pf1/icons/spells/runes-blue-1.jpg
 name: Grappling Infusion
@@ -22,9 +22,11 @@ system:
       attackBonus: (-@sizeBonus + 2)[Size Offset to Huge]
       bab: '@class.level'
       conditionals:
-        - _id: wnjXZI4LotZezMsz
+        wnjXZI4LotZezMsz:
+          _id: wnjXZI4LotZezMsz
           modifiers:
-            - _id: omdXZpFRg4FepvYo
+            omdXZpFRg4FepvYo:
+              _id: omdXZpFRg4FepvYo
               formula: '5'
               subTarget: allAttack
               target: attack
@@ -38,9 +40,9 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> universal; <strong>Type</strong> substance
-      infusion; <strong>Level</strong> 5; <strong>Burn</strong> 3<br
-      /><strong>Associated Blasts</strong> any<br /><strong>Saving
-      Throw</strong> none</p><hr /><p>Your
+      infusion; <strong>Level</strong> 5; <strong>Burn</strong>
+      3<br><strong>Associated Blasts</strong> any<br><strong>Saving
+      Throw</strong> none</p><hr><p>Your
       @UUID[Compendium.pf1.class-abilities.Item.8NiRshjuex4BcHjO]{cloud},
       @UUID[Compendium.pf1.class-abilities.Item.xPUMFfx5o8hCa1M0]{deadly earth},
       or @UUID[Compendium.pf1.class-abilities.Item.GUWkXys0fsFEx33D]{wall} blast

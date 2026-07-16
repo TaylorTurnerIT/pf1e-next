@@ -1,7 +1,7 @@
 _id: siiazW2SF2w7i8v0
 _key: '!items!siiazW2SF2w7i8v0'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: XDGoJzoT5wdiOJWC
 img: systems/pf1/icons/spells/wind-sky-3.jpg
 name: Body of Air
@@ -31,8 +31,8 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> air; <strong>Type</strong> utility (Sp);
-      <strong>Level</strong> 4; <strong>Burn</strong> 0</p><hr /><p>You
-      transform yourself into gas, as per
+      <strong>Level</strong> 4; <strong>Burn</strong> 0</p><hr><p>You transform
+      yourself into gas, as per
       @UUID[Compendium.pf1.spells.mqdoexj35atgqafn]{Gaseous Form}. You can’t use
       kinetic blasts while in this form.</p>
   sources:

@@ -1,7 +1,7 @@
 _id: qs6igzxCTQjadGF5
 _key: '!items!qs6igzxCTQjadGF5'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: dYnS0tLwJ5Bk46MY
 img: systems/pf1/icons/spells/runes-blue-1.jpg
 name: Kinetic Awe
@@ -13,7 +13,7 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> universal; <strong>Type</strong> utility (Su);
-      <strong>Level</strong> 1; <strong>Burn</strong> 0</p><hr /><p>You create a
+      <strong>Level</strong> 1; <strong>Burn</strong> 0</p><hr><p>You create a
       terrifying display of elemental power. This ability functions as
       @UUID[Compendium.pf1.feats.3cq9YbgcMrAXC76j]{Dazzling Display}, except you
       can use this ability as a standard action and you add half your kineticist

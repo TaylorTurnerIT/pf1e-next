@@ -1,7 +1,7 @@
 _id: FfAx2KioyFeYVI0w
 _key: '!items!FfAx2KioyFeYVI0w'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: Qg45hLvbihKar9LE
 img: systems/pf1/icons/spells/runes-blue-1.jpg
 name: Kundalini Infusion
@@ -117,11 +117,11 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> universal; <strong>Type</strong> substance
-      infusion; <strong>Level</strong> 2; <strong>Burn</strong> 0<br
-      /><strong>Prerequisite</strong> ki pool,
+      infusion; <strong>Level</strong> 2; <strong>Burn</strong>
+      0<br><strong>Prerequisite</strong> ki pool,
       @UUID[Compendium.pf1.class-abilities.Item.46k194zXN7eLBQ19]{kinetic
-      fist}<br /><strong>Associated Blasts</strong> any<br /><strong>Saving
-      Throw</strong> Fortitude partial</p><hr /><p>You infuse your elemental
+      fist}<br><strong>Associated Blasts</strong> any<br><strong>Saving
+      Throw</strong> Fortitude partial</p><hr><p>You infuse your elemental
       energy with kundalini serpent fire. Choose a chakra you can currently
       open; you must accept an amount of burn equal to the chakra’s number (1
       for root, 2 for sacral, and so on). Your unarmed strikes with the infused

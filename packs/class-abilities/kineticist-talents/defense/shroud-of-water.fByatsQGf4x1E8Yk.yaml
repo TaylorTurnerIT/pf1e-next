@@ -1,7 +1,7 @@
 _id: fByatsQGf4x1E8Yk
 _key: '!items!fByatsQGf4x1E8Yk'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: t9ETuRr2NXp13PbW
 img: systems/pf1/icons/spells/ice-blue-2.jpg
 name: Shroud of Water
@@ -13,7 +13,7 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> water; <strong>Type</strong> defense (Su);
-      <strong>Level</strong> —; <strong>Burn</strong> 0</p><hr /><p>You surround
+      <strong>Level</strong> —; <strong>Burn</strong> 0</p><hr><p>You surround
       yourself with a shroud of water, ice, or both that protects you from harm.
       The shroud can either cover your body, functioning as armor, or float
       around you and block attacks, functioning as a shield. It grants either a

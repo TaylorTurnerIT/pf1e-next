@@ -1,7 +1,7 @@
 _id: PqGYXj1wsBYl0fv2
 _key: '!items!PqGYXj1wsBYl0fv2'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/magic/control/fear-fright-monster-green.webp
 name: Anguish Bomb
 system:
@@ -21,9 +21,11 @@ system:
           cost: 2
           type: action
       conditionals:
-        - _id: AXD43qRho0VLiIhP
+        AXD43qRho0VLiIhP:
+          _id: AXD43qRho0VLiIhP
           modifiers:
-            - _id: 8dPOnJ0PXQ4dFyaj
+            8dPOnJ0PXQ4dFyaj:
+              _id: 8dPOnJ0PXQ4dFyaj
               damageType:
                 - nonlethal
               formula: floor(@class.unlevel / 2)

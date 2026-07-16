@@ -1,7 +1,7 @@
 _id: e4F2gMzv9CwjBZqv
 _key: '!items!e4F2gMzv9CwjBZqv'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: Qg45hLvbihKar9LE
 img: systems/pf1/icons/spells/runes-magenta-1.jpg
 name: Draining Infusion
@@ -51,9 +51,9 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> universal; <strong>Type</strong> substance
-      infusion; <strong>Level</strong> 1; <strong>Burn</strong> 1<br
-      /><strong>Associated Blasts</strong> any simple<br /><strong>Saving
-      Throw</strong> Fortitude partial; see text</p><hr /><p>You can drain
+      infusion; <strong>Level</strong> 1; <strong>Burn</strong>
+      1<br><strong>Associated Blasts</strong> any simple<br><strong>Saving
+      Throw</strong> Fortitude partial; see text</p><hr><p>You can drain
       elemental energy and matter from your foes to strengthen your next attack.
       When you use this infusion, your kinetic blast affects only creatures with
       a subtype matching your kinetic blast’s element (for instance, a fire

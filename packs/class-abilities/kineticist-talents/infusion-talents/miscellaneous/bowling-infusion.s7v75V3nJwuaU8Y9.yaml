@@ -1,7 +1,7 @@
 _id: s7v75V3nJwuaU8Y9
 _key: '!items!s7v75V3nJwuaU8Y9'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 3NP4tRu91aeCNCFk
 img: systems/pf1/icons/spells/rock-sky-3.jpg
 name: Bowling Infusion
@@ -44,18 +44,18 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> aether, earth; <strong>Type</strong> substance
-      infusion;<strong> Level</strong> 2; <strong>Burn</strong> 2<br
-      /><strong>Associated Blasts</strong>
+      infusion;<strong> Level</strong> 2; <strong>Burn</strong>
+      2<br><strong>Associated Blasts</strong>
       @UUID[Compendium.pf1.class-abilities.Item.0Y83DsaZGk2BnOD4]{earth},
       @UUID[Compendium.pf1.class-abilities.Item.TQBMkaBkTRDqHes1]{magma},
       @UUID[Compendium.pf1.class-abilities.Item.DzHcp9OvZsDzI0mo]{metal},
       @UUID[Compendium.pf1.class-abilities.Item.qY2YhMfQmRjbhuma]{mud},
-      @UUID[Compendium.pf1.class-abilities.Item.TdoM8rKDS3FtmY81]{telekinetic}<br
-      /><strong>Saving Throw</strong> none</p><hr /><p>You bowl your foes over
-      with the sheer mass of your kinetic blast. Attempt a trip combat maneuver
-      check against each target damaged by your infused blast, using your
-      Constitution modifier instead of your Strength modifier to determine your
-      Combat Maneuver Bonus.</p>
+      @UUID[Compendium.pf1.class-abilities.Item.TdoM8rKDS3FtmY81]{telekinetic}<br><strong>Saving
+      Throw</strong> none</p><hr><p>You bowl your foes over with the sheer mass
+      of your kinetic blast. Attempt a trip combat maneuver check against each
+      target damaged by your infused blast, using your Constitution modifier
+      instead of your Strength modifier to determine your Combat Maneuver
+      Bonus.</p>
   sources:
     - id: PZO1132
       pages: '17'

@@ -1,7 +1,7 @@
 _id: 452b5pjgN6dXj7c9
 _key: '!items!452b5pjgN6dXj7c9'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: t9ghn3BGOevuTPKH
 img: systems/pf1/icons/spells/link-blue-3.jpg
 name: Aetheric Boost
@@ -161,7 +161,7 @@ system:
       blast},
       @UUID[Compendium.pf1.class-abilities.Item.Fjsv2wNC223ofCE8]{expanded
       element} (any)</p><p><strong>Blast Type</strong> special;
-      <strong>Damage</strong> see text</p><hr /><p>You infuse a simple blast you
+      <strong>Damage</strong> see text</p><hr><p>You infuse a simple blast you
       know with aether, causing it to deal 1 additional point of damage of the
       same type for each of its damage dice; it otherwise acts as the simple
       blast. At 15th level, you can also infuse a composite blast with aether.

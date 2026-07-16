@@ -1,7 +1,7 @@
 _id: U2YBSx1s8cT8iDq1
 _key: '!items!U2YBSx1s8cT8iDq1'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/green_18.jpg
 name: Favored Terrain
 system:
@@ -29,7 +29,7 @@ system:
       terrain</em>, the ranger’s bonuses do not stack; he simply uses whichever
       bonus is higher.</p>
 
-      <hr />
+      <hr>
 
       <table><caption>Table: Ranger Favored Terrains</caption>
 

@@ -1,7 +1,7 @@
 _id: 6Cb9VX1z3dcEXzxD
 _key: '!items!6Cb9VX1z3dcEXzxD'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: dYnS0tLwJ5Bk46MY
 img: systems/pf1/icons/spells/runes-blue-1.jpg
 name: Nine-Tailed Kineticist
@@ -13,9 +13,9 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> universal; <strong>Type</strong> utility (Su);
-      <strong>Level</strong> 1; <strong>Burn</strong> 0<br
-      /><strong>Prerequisite</strong>
-      @UUID[Compendium.pf1.races.Item.GAoJIy6ycj3OovQT]{kitsune}</p><hr /><p>You
+      <strong>Level</strong> 1; <strong>Burn</strong>
+      0<br><strong>Prerequisite</strong>
+      @UUID[Compendium.pf1.races.Item.GAoJIy6ycj3OovQT]{kitsune}</p><hr><p>You
       can cast a spell-like ability granted to you by any
       @UUID[Compendium.pf1.feats.Item.fnAVlh0TXLt5XbNJ]{Magical Tail} feat you
       have by accepting 1 point of burn, even if you have no daily uses of that

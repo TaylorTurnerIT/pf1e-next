@@ -1,7 +1,7 @@
 _id: qYlXSZtYJxPtvR3Z
 _key: '!items!qYlXSZtYJxPtvR3Z'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 2qJb4ZHbY9Zmp2kA
 img: systems/pf1/icons/spells/link-blue-2.jpg
 name: Kinetic Cover
@@ -26,7 +26,7 @@ system:
     value: >-
       <p><strong>Element</strong> aether, earth, water, wood;
       <strong>Type</strong> utility (Sp); <strong>Level</strong> 1;
-      <strong>Burn</strong> 0</p><hr /><p>You call up elemental matter to defend
+      <strong>Burn</strong> 0</p><hr><p>You call up elemental matter to defend
       yourself and your allies from attacks. As a standard action, you can
       select one face of a square within 30 feet of you and move elemental
       matter to block that face, providing total cover from that direction. The

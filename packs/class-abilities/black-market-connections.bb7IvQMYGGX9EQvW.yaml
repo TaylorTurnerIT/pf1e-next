@@ -1,7 +1,7 @@
 _id: bb7IvQMYGGX9EQvW
 _key: '!items!bb7IvQMYGGX9EQvW'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/items/weapons/dagger.PNG
 name: Black Market Connections
 system:
@@ -32,7 +32,7 @@ system:
       authorities to the character’s presence in an act of reprisal for spooking
       the market or to divert attention away from their illicit activities. The
       DCs of the checks are by settlement size and are given in the table
-      below.<br /><br /></p><table><tbody><tr><td><p><strong>Community
+      below.<br><br></p><table><tbody><tr><td><p><strong>Community
       Size</strong></p></td><td><p><strong>DC</strong></p></td></tr><tr><td><p>Thorp</p></td><td><p>10</p></td></tr><tr><td><p>Hamlet</p></td><td><p>12</p></td></tr><tr><td><p>Village</p></td><td><p>15</p></td></tr><tr><td><p>Small
       town</p></td><td><p>18</p></td></tr><tr><td><p>Large
       town</p></td><td><p>20</p></td></tr><tr><td><p>Small

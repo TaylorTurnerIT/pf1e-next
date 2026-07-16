@@ -1,7 +1,7 @@
 _id: x8BCB4tZdOdZzzdh
 _key: '!items!x8BCB4tZdOdZzzdh'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: DJknkoURh4GPWRg4
 img: systems/pf1/icons/spells/vines-jade-3.jpg
 name: Toxic Infusion, Greater
@@ -34,23 +34,22 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> wood; <strong>Type</strong> substance
-      infusion; <strong>Level</strong> 7; <strong>Burn</strong> 4<br
-      /><strong>Prerequisite</strong>
+      infusion; <strong>Level</strong> 7; <strong>Burn</strong>
+      4<br><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.0zuagyf9TpR2OlyB]{toxic
-      infusion}<br /><strong>Associated Blasts</strong>
+      infusion}<br><strong>Associated Blasts</strong>
       @UUID[Compendium.pf1.class-abilities.Item.nI1EC4e6FSmllJzj]{autumn},
       @UUID[Compendium.pf1.class-abilities.Item.EPhQUeumcajhM96w]{spring},
       @UUID[Compendium.pf1.class-abilities.Item.FBNw1GmX4x4L0KLs]{summer},
       @UUID[Compendium.pf1.class-abilities.Item.NmJtPUtpCehLUcQh]{verdant},
       @UUID[Compendium.pf1.class-abilities.Item.RPpRx5PCFJqHJgr2]{winter},
-      @UUID[Compendium.pf1.class-abilities.Item.EhVGGmeNtPvYXGbh]{wood}<br
-      /><strong>Saving Throw</strong> Fortitude negates</p><hr /><p>Your plant
-      toxin is more virulent. Each time you use this infusion, choose a physical
-      ability score. Creatures that take piercing or slashing damage from your
-      blast are exposed to your poison.</p><p><strong>Blast</strong>—injury;
-      <em>save </em>Fort; <em>frequency </em>1/round for 6 rounds; <em>effect
-      </em>1d2 damage to the chosen ability score; <em>cure </em>2 consecutive
-      saves.</p>
+      @UUID[Compendium.pf1.class-abilities.Item.EhVGGmeNtPvYXGbh]{wood}<br><strong>Saving
+      Throw</strong> Fortitude negates</p><hr><p>Your plant toxin is more
+      virulent. Each time you use this infusion, choose a physical ability
+      score. Creatures that take piercing or slashing damage from your blast are
+      exposed to your poison.</p><p><strong>Blast</strong>—injury; <em>save
+      </em>Fort; <em>frequency </em>1/round for 6 rounds; <em>effect </em>1d2
+      damage to the chosen ability score; <em>cure </em>2 consecutive saves.</p>
   sources:
     - id: PZO1140
       pages: '61'

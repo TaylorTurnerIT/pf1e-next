@@ -1,7 +1,7 @@
 _id: wuRY1k1gAFmQweFa
 _key: '!items!wuRY1k1gAFmQweFa'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 2d6BU1ebPZTB2fOU
 img: systems/pf1/icons/spells/link-blue-2.jpg
 name: Telekinetic Finesse
@@ -13,7 +13,7 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> aether; <strong>Type</strong> utility (Sp);
-      <strong>Level</strong> 1; <strong>Burn</strong> 0</p><hr /><p>You can
+      <strong>Level</strong> 1; <strong>Burn</strong> 0</p><hr><p>You can
       perform any sort of fine manipulation you choose within close range,
       including attempting Sleight of Hand and Disable Device checks.</p>
   sources:

@@ -1,7 +1,7 @@
 _id: TW62Qgb1eg3Wa7KB
 _key: '!items!TW62Qgb1eg3Wa7KB'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 4o4RYkPWaQ2Ut2s3
 img: systems/pf1/icons/spells/vines-jade-3.jpg
 name: Greensight
@@ -13,7 +13,7 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> wood; <strong>Type</strong> utility (Su);
-      <strong>Level</strong> 4; <strong>Burn</strong> 0</p><hr /><p>You can see
+      <strong>Level</strong> 4; <strong>Burn</strong> 0</p><hr><p>You can see
       through plant material as if you had greensight as per the universal
       monster rule with a range of 60 feet.</p>
   sources:

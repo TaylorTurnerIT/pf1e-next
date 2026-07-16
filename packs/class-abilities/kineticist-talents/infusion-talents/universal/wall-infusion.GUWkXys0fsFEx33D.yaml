@@ -1,7 +1,7 @@
 _id: GUWkXys0fsFEx33D
 _key: '!items!GUWkXys0fsFEx33D'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: Qg45hLvbihKar9LE
 img: systems/pf1/icons/spells/runes-blue-1.jpg
 name: Wall Infusion
@@ -13,9 +13,9 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> universal; <strong>Type</strong> form
-      infusion; <strong>Level</strong> 5; <strong>Burn</strong> 3<br
-      /><strong>Associated Blasts</strong> any<br /><strong>Saving
-      Throw</strong> none</p><hr /><p>You create a wall of churning elements,
+      infusion; <strong>Level</strong> 5; <strong>Burn</strong>
+      3<br><strong>Associated Blasts</strong> any<br><strong>Saving
+      Throw</strong> none</p><hr><p>You create a wall of churning elements,
       flensing debris, or roiling energy. The wall appears within 30 feet and
       can be either up to 10 feet high and up to 120 feet long or up to 20 feet
       high and up to 60 feet long. All creatures and objects in one of the

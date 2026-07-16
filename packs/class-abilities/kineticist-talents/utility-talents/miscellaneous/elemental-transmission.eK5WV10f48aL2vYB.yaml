@@ -1,7 +1,7 @@
 _id: eK5WV10f48aL2vYB
 _key: '!items!eK5WV10f48aL2vYB'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 2qJb4ZHbY9Zmp2kA
 img: systems/pf1/icons/spells/rock-sky-3.jpg
 name: Elemental Transmission
@@ -39,9 +39,9 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> earth, fire, water; <strong>Type</strong>
-      utility (Sp); <strong>Level</strong> 5; <strong>Burn</strong> 0<br
-      /><strong>Saving Throw</strong> Will negates; <strong>SR</strong>
-      yes</p><hr /><p>You reach out to a creature with which you are familiar by
+      utility (Sp); <strong>Level</strong> 5; <strong>Burn</strong>
+      0<br><strong>Saving Throw</strong> Will negates; <strong>SR</strong>
+      yes</p><hr><p>You reach out to a creature with which you are familiar by
       using a conduit through an elemental plane. By concentrating for 10
       minutes, you create one end of the conduit in a manifestation of your
       chosen element, such as a fire, pool of water, or section of earth, which

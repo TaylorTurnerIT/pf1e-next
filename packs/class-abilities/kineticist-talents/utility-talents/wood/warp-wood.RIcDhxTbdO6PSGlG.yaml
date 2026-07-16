@@ -1,7 +1,7 @@
 _id: RIcDhxTbdO6PSGlG
 _key: '!items!RIcDhxTbdO6PSGlG'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 4o4RYkPWaQ2Ut2s3
 img: systems/pf1/icons/spells/vines-jade-3.jpg
 name: Warp Wood
@@ -13,7 +13,7 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> wood; <strong>Type</strong> utility (Sp);
-      <strong>Level</strong> 3; <strong>Burn</strong> 0</p><hr /><p>You can bend
+      <strong>Level</strong> 3; <strong>Burn</strong> 0</p><hr><p>You can bend
       and twist plants and wooden objects. This functions as
       @UUID[Compendium.pf1.spells.mt3gozaeg6qqy180]{Warp Wood}.</p>
   sources:

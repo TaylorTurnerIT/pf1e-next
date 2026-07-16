@@ -1,7 +1,7 @@
 _id: XMd0WJcHTPI1ftbk
 _key: '!items!XMd0WJcHTPI1ftbk'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 2d6BU1ebPZTB2fOU
 img: systems/pf1/icons/spells/link-blue-2.jpg
 name: Spell Destruction
@@ -45,7 +45,7 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> aether; <strong>Type</strong> utility (Sp);
-      <strong>Level</strong> 7; <strong>Burn</strong> 0</p><hr /><p>You weave
+      <strong>Level</strong> 7; <strong>Burn</strong> 0</p><hr><p>You weave
       strands of aether around yourself in order to deflect targeted magic back
       at the caster. Until the beginning of your next turn, every time you are
       targeted by a spell that could be affected by

@@ -1,7 +1,7 @@
 _id: uw3gyMEiEhG3rWqQ
 _key: '!items!uw3gyMEiEhG3rWqQ'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: t9ghn3BGOevuTPKH
 img: systems/pf1/icons/spells/lightning-blue-3.jpg
 name: Thunderstorm Blast
@@ -58,7 +58,7 @@ system:
       2</p><p><strong>Prerequisite</strong> primary element (air),
       @UUID[Compendium.pf1.class-abilities.Item.Fjsv2wNC223ofCE8]{expanded
       element} (air)</p><p><strong>Blast Type</strong> physical;
-      <strong>Damage</strong> half bludgeoning, half electricity</p><hr /><p>You
+      <strong>Damage</strong> half bludgeoning, half electricity</p><hr><p>You
       batter a single foe with a gust of air crackling with electricity.</p>
   sources:
     - id: PZO1132

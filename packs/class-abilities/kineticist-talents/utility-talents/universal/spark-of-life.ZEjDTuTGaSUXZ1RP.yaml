@@ -1,7 +1,7 @@
 _id: ZEjDTuTGaSUXZ1RP
 _key: '!items!ZEjDTuTGaSUXZ1RP'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: dYnS0tLwJ5Bk46MY
 img: systems/pf1/icons/spells/runes-blue-1.jpg
 name: Spark of Life
@@ -37,9 +37,9 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> universal; <strong>Type</strong> utility (Sp);
-      <strong>Level</strong> 5; <strong>Burn</strong> 0</p><hr /><p>You breathe
-      a semblance of life into elemental matter, which takes the form of a
-      Medium elemental of any of your elements as if summoned by
+      <strong>Level</strong> 5; <strong>Burn</strong> 0</p><hr><p>You breathe a
+      semblance of life into elemental matter, which takes the form of a Medium
+      elemental of any of your elements as if summoned by
       @UUID[Compendium.pf1.spells.aqri3zf6mzgd4di6]{Summon Monster IV} with a
       caster level equal to your kineticist level, except the elemental gains
       the mindless trait. Each round on your turn, you must take a move action

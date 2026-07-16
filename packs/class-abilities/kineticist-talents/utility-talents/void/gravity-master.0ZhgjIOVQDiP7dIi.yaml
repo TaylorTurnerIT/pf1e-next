@@ -1,7 +1,7 @@
 _id: 0ZhgjIOVQDiP7dIi
 _key: '!items!0ZhgjIOVQDiP7dIi'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: aQOYLsTRFhE9ZAnx
 img: systems/pf1/icons/spells/rip-sky-1.jpg
 name: Gravity Master
@@ -35,12 +35,12 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> void; <strong>Type</strong> utility (Sp);
-      <strong>Level</strong> 9; <strong>Burn</strong> 0<br
-      /><strong>Prerequisite</strong>
+      <strong>Level</strong> 9; <strong>Burn</strong>
+      0<br><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.5kEoK34AwLBxcN7Q]{gravity
       control},
       @UUID[Compendium.pf1.class-abilities.Item.UvoxAYADKiFxx15g]{greater
-      gravity control}</p><hr /><p>You can create areas of altered gravity. This
+      gravity control}</p><hr><p>You can create areas of altered gravity. This
       functions as @UUID[Compendium.pf1.spells.3bdfw5f15hwcxlth]{Reverse
       Gravity}, but you can choose for the gravity in the area to pull toward
       any direction (not just up).</p><p>If you use this wild talent, any

@@ -1,7 +1,7 @@
 _id: ZXxBJhYruQfKa2Q2
 _key: '!items!ZXxBJhYruQfKa2Q2'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: t9ETuRr2NXp13PbW
 img: systems/pf1/icons/spells/rock-sky-3.jpg
 name: Flesh of Stone
@@ -13,7 +13,7 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> earth; <strong>Type</strong> defense (Su);
-      <strong>Level</strong> —; <strong>Burn</strong> 0</p><hr /><p>Your skin
+      <strong>Level</strong> —; <strong>Burn</strong> 0</p><hr><p>Your skin
       hardens like stone, dampening the impact of most attacks. You gain DR
       1/adamantine. This DR increases by 1 for every 2 kineticist levels you
       possess beyond 2nd. By accepting 1 point of burn, you can increase the DR

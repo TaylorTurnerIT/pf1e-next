@@ -1,7 +1,7 @@
 _id: XmALhWqXdN9yOmtd
 _key: '!items!XmALhWqXdN9yOmtd'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/blood_13.jpg
 name: Favored Enemy
 system:
@@ -28,7 +28,7 @@ system:
       out specifically on the table below are merely the most common.) If a
       specific creature falls into more than one category of <em>favored
       enemy</em>, the ranger’s bonuses do not stack; he simply uses whichever
-      bonus is higher.</p><hr /><table><thead><tr><th>Type
+      bonus is higher.</p><hr><table><thead><tr><th>Type
       (Subtype)</th></tr></thead><tbody><tr><td>Aberration</td></tr><tr><td>Animal</td></tr><tr><td>Construct</td></tr><tr><td>Dragon</td></tr><tr><td>Fey</td></tr><tr><td>Humanoid
       (aquatic)</td></tr><tr><td>Humanoid (dwarf)</td></tr><tr><td>Humanoid
       (elf)</td></tr><tr><td>Humanoid (giant)</td></tr><tr><td>Humanoid

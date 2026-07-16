@@ -1,7 +1,7 @@
 _id: 7w1iptKBZoqiqxkf
 _key: '!items!7w1iptKBZoqiqxkf'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/red_13.jpg
 name: Draconic Bloodrager Bloodline
 system:
@@ -52,7 +52,7 @@ system:
       powers deal damage and grant resistances based on your dragon type, as
       noted below.</p>
 
-      <hr />
+      <hr>
 
       <table>
 

@@ -1,7 +1,7 @@
 _id: MTAA0R6INzvdLQs4
 _key: '!items!MTAA0R6INzvdLQs4'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: Qg45hLvbihKar9LE
 img: systems/pf1/icons/spells/runes-blue-1.jpg
 name: Mobile Blast Infusion
@@ -31,12 +31,12 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> universal; <strong>Type</strong> form
-      infusion; <strong>Level</strong> 3; <strong>Burn</strong> 2<br
-      /><strong>Associated Blasts</strong> any<br /><strong>Saving
-      Throw</strong> Reflex negates</p><hr /><p>You send an elemental mass,
-      energy ball, or object into a particular square within 30 feet, dealing
-      1/4 the normal amount of damage (or half the normal amount of damage, for
-      an energy blast) to all creatures in that square. The mobile blast lasts
+      infusion; <strong>Level</strong> 3; <strong>Burn</strong>
+      2<br><strong>Associated Blasts</strong> any<br><strong>Saving
+      Throw</strong> Reflex negates</p><hr><p>You send an elemental mass, energy
+      ball, or object into a particular square within 30 feet, dealing 1/4 the
+      normal amount of damage (or half the normal amount of damage, for an
+      energy blast) to all creatures in that square. The mobile blast lasts
       until you dismiss it as a free action, lose consciousness, or move farther
       than 30 feet from it. Each round on your turn as a move action, you can
       move the mobile blast to another square within range; either way, it

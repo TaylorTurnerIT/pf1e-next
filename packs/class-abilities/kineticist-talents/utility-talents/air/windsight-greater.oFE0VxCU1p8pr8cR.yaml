@@ -1,7 +1,7 @@
 _id: oFE0VxCU1p8pr8cR
 _key: '!items!oFE0VxCU1p8pr8cR'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: XDGoJzoT5wdiOJWC
 img: systems/pf1/icons/spells/wind-sky-3.jpg
 name: Windsight, Greater
@@ -15,21 +15,21 @@ system:
       <p><strong>Element</strong>
       @UUID[Compendium.pf1.class-abilities.Item.0hZcMVeCISThwZPp]{air};
       <strong>Type</strong> utility (Su); <strong>Level</strong> 5;
-      <strong>Burn</strong> 0<br /><strong>Prerequisite</strong>
-      @UUID[Compendium.pf1.class-abilities.Item.VoQct12izr8Pclyp]{windsight}</p><hr
-      /><p>You can send a slight breeze in a path up to 480 feet long and then
-      back to where you wait. This allows you to use your windsight wild talent
-      to catch a quick glimpse and hear a tiny snippet from any location that
-      could be reached by the wind traveling that distance (the wind’s path
-      can’t pass through openings smaller than 1 inch in diameter). The breeze
-      travels 100 feet per round, so what you see and hear is delayed by 1 round
-      for every 50 feet of the path. If you spend at least 10 minutes to set up
-      a steady flow of wind, you can concentrate for up to 1 minute per level to
-      gain continuous visual and auditory information for as long as you
-      concentrate, delayed by 1 round for every 100 feet the wind travels (since
-      the steady flow of wind has to travel only one way).</p><p>While there is
-      no invisible sensor to detect with this ability, creatures along the path
-      of the breeze may notice a light wind, though it may not seem out of the
+      <strong>Burn</strong> 0<br><strong>Prerequisite</strong>
+      @UUID[Compendium.pf1.class-abilities.Item.VoQct12izr8Pclyp]{windsight}</p><hr><p>You
+      can send a slight breeze in a path up to 480 feet long and then back to
+      where you wait. This allows you to use your windsight wild talent to catch
+      a quick glimpse and hear a tiny snippet from any location that could be
+      reached by the wind traveling that distance (the wind’s path can’t pass
+      through openings smaller than 1 inch in diameter). The breeze travels 100
+      feet per round, so what you see and hear is delayed by 1 round for every
+      50 feet of the path. If you spend at least 10 minutes to set up a steady
+      flow of wind, you can concentrate for up to 1 minute per level to gain
+      continuous visual and auditory information for as long as you concentrate,
+      delayed by 1 round for every 100 feet the wind travels (since the steady
+      flow of wind has to travel only one way).</p><p>While there is no
+      invisible sensor to detect with this ability, creatures along the path of
+      the breeze may notice a light wind, though it may not seem out of the
       ordinary.</p>
   sources:
     - id: PZO1132

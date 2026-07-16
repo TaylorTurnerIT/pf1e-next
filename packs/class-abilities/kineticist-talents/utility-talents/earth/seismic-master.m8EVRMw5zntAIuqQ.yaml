@@ -1,7 +1,7 @@
 _id: m8EVRMw5zntAIuqQ
 _key: '!items!m8EVRMw5zntAIuqQ'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 3KP2CoEjkygNR3Po
 img: systems/pf1/icons/spells/rock-sky-3.jpg
 name: Seismic Master
@@ -37,8 +37,8 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> earth; <strong>Type</strong> utility (Sp);
-      <strong>Level</strong> 9; <strong>Burn</strong> 0</p><hr /><p>You can
-      focus on your connection to earth and create a localized tremor, as the
+      <strong>Level</strong> 9; <strong>Burn</strong> 0</p><hr><p>You can focus
+      on your connection to earth and create a localized tremor, as the
       @UUID[Compendium.pf1.spells.a5gcbpwfhu4hh5ic]{Earthquake} spell.</p>
   sources:
     - id: PZO1132

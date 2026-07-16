@@ -1,7 +1,7 @@
 _id: OgeTXsq1zZfBg6kZ
 _key: '!items!OgeTXsq1zZfBg6kZ'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 3KP2CoEjkygNR3Po
 img: systems/pf1/icons/spells/rock-sky-3.jpg
 name: Stone Sculptor
@@ -13,8 +13,8 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> earth; <strong>Type</strong> utility (Sp);
-      <strong>Level</strong> 5; <strong>Burn</strong> 0</p><hr /><p>You can
-      sculpt earth into any shape, as the spell
+      <strong>Level</strong> 5; <strong>Burn</strong> 0</p><hr><p>You can sculpt
+      earth into any shape, as the spell
       @UUID[Compendium.pf1.spells.g1evszmk8wfgnsv5]{Stone Shape}.</p>
   sources:
     - id: PZO1132

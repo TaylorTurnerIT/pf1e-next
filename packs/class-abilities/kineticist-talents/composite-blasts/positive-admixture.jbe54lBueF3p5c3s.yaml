@@ -1,7 +1,7 @@
 _id: jbe54lBueF3p5c3s
 _key: '!items!jbe54lBueF3p5c3s'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: t9ghn3BGOevuTPKH
 img: systems/pf1/icons/spells/rip-jade-3.jpg
 name: Positive Admixture
@@ -61,7 +61,7 @@ system:
       2</p><p><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.slnExrWBqj4EAvWg]{positive
       blast}, any other energy simple blast</p><p><strong>Blast Type</strong>
-      energy; <strong>Damage</strong> see text</p><hr /><p>Choose another energy
+      energy; <strong>Damage</strong> see text</p><hr><p>Choose another energy
       simple blast you know. Positive admixture's damage is half positive energy
       and half the chosen blast's type.</p>
   sources:

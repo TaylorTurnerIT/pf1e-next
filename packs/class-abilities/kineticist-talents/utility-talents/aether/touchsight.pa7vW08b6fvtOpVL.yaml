@@ -1,7 +1,7 @@
 _id: pa7vW08b6fvtOpVL
 _key: '!items!pa7vW08b6fvtOpVL'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 2d6BU1ebPZTB2fOU
 img: systems/pf1/icons/spells/link-blue-2.jpg
 name: Touchsight
@@ -38,7 +38,7 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> aether; <strong>Type</strong> utility (Su);
-      <strong>Level</strong> 3; <strong>Burn</strong> 0</p><hr /><p>You attach
+      <strong>Level</strong> 3; <strong>Burn</strong> 0</p><hr><p>You attach
       strands of aether to everything your telekinesis touches. Any time you
       damage a creature using your
       @UUID[Compendium.pf1.class-abilities.Item.TdoM8rKDS3FtmY81]{telekinetic

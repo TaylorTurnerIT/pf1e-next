@@ -1,7 +1,7 @@
 _id: 4rTbkpI9ZRgKrNrP
 _key: '!items!4rTbkpI9ZRgKrNrP'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: t9ghn3BGOevuTPKH
 img: systems/pf1/icons/spells/rip-sky-3.jpg
 name: Void Blast
@@ -58,8 +58,9 @@ system:
       2</p><p><strong>Prerequisite</strong> primary element (void),
       @UUID[Compendium.pf1.class-abilities.Item.Fjsv2wNC223ofCE8]{expanded
       element} (void)</p><p><strong>Blast Type</strong> physical;
-      <strong>Damage</strong> half bludgeoning, half negative energy</p><hr
-      /><p>You call forth the power of the void to annihilate your foe.</p>
+      <strong>Damage</strong> half bludgeoning, half negative
+      energy</p><hr><p>You call forth the power of the void to annihilate your
+      foe.</p>
   sources:
     - id: PZO9461
       pages: '7'

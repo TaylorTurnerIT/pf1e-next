@@ -1,7 +1,7 @@
 _id: 06d7gc96GM5Idb2o
 _key: '!items!06d7gc96GM5Idb2o'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 2d6BU1ebPZTB2fOU
 img: systems/pf1/icons/spells/link-blue-2.jpg
 name: Telekinetic Deflection
@@ -48,7 +48,7 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> aether; <strong>Type</strong> utility (Sp);
-      <strong>Level</strong> 8; <strong>Burn</strong> 0</p><hr /><p>You can
+      <strong>Level</strong> 8; <strong>Burn</strong> 0</p><hr><p>You can
       deflect your foes’ attacks, as the spell
       @UUID[Compendium.pf1.spells.Item.oldkskjzzxe6383i]{deflection} with a
       duration of 1 round. You can accept 1 point of burn to increase the

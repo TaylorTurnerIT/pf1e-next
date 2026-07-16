@@ -1,7 +1,7 @@
 _id: lzX9gHnP0UDKDzPU
 _key: '!items!lzX9gHnP0UDKDzPU'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/items/weapons/dagger.PNG
 name: Quick Disguise
 system:
@@ -21,7 +21,7 @@ system:
       appearance in this manner is based on the complexity of the disguise, as
       noted on the following table. The times are cumulative, so if a female
       character wants to disguise herself as a male of a different race, that
-      takes 2 minutes.<br /><br /></p>
+      takes 2 minutes.<br><br></p>
 
       <table>
 

@@ -1,7 +1,7 @@
 _id: vVco2bFiKdKeGzmD
 _key: '!items!vVco2bFiKdKeGzmD'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/feats/deafening-critical.jpg
 name: Savage Dirty Trick
 system:
@@ -20,15 +20,15 @@ system:
       succeed at a Fortitude save (DC 10 + 1/2 the barbarian’s level + the
       barbarian’s Strength modifier) or take an additional penalty from the
       dirty trick based on the type of dirty trick performed and the following
-      table.<br /><br /></p><table><tbody><tr><td><p><strong>Initial
+      table.<br><br></p><table><tbody><tr><td><p><strong>Initial
       Penalty</strong></p></td><td><p><strong>Additional
       Penalty</strong></p></td></tr><tr><td><p>Blinded</p></td><td><p>Staggered</p></td></tr><tr><td><p>Dazzled</p></td><td><p>Dazed</p></td></tr><tr><td><p>Deafened</p></td><td><p>Staggered</p></td></tr><tr><td><p>Entangled</p></td><td><p>Anchored
       in place and unable to move from that
-      square</p></td></tr><tr><td><p>Sickened</p></td><td><p>Nauseated</p></td></tr></tbody></table><p><br
-      />On a failed Fortitude save, the opponent takes this additional penalty
-      on top of the dirty trick’s original effect. The additional penalty lasts
-      for 1 round (though the initial penalty lasts as long as normal), and can
-      be removed with a move action. The initial effect cannot be removed via
+      square</p></td></tr><tr><td><p>Sickened</p></td><td><p>Nauseated</p></td></tr></tbody></table><p><br>On
+      a failed Fortitude save, the opponent takes this additional penalty on top
+      of the dirty trick’s original effect. The additional penalty lasts for 1
+      round (though the initial penalty lasts as long as normal), and can be
+      removed with a move action. The initial effect cannot be removed via
       mundane means until the additional penalty is removed (though magical
       effects like @UUID[Compendium.pf1.spells.Item.kundr7ekztiqml5t]{remove
       blindness/deafness} work). Removing the initial effect also removes the

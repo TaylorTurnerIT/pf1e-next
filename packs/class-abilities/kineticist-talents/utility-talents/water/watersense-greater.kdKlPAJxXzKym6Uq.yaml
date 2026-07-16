@@ -1,7 +1,7 @@
 _id: kdKlPAJxXzKym6Uq
 _key: '!items!kdKlPAJxXzKym6Uq'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: VrJE14NZcHLSukm5
 img: systems/pf1/icons/spells/ice-blue-2.jpg
 name: Watersense, Greater
@@ -46,17 +46,17 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> water; <strong>Type</strong> utility (Su);
-      <strong>Level</strong> 5; <strong>Burn</strong> 0<br
-      /><strong>Prerequisite</strong>
-      @UUID[Compendium.pf1.class-abilities.Item.fwyRYIFKjyBaTEcY]{watersense}</p><hr
-      /><p>You project your watersense outward through the tides and water
-      around you, allowing you to spy on others at a distance. You can take 10
-      minutes to project your senses, choosing a location within 480 feet that
-      is connected to your current location via the same continuous body of
-      water, or you can take 1 hour to attempt to spy on a specific creature
-      within 1 mile per kineticist level that is visible from a location
-      connected to your current location via the same continuous body of water.
-      In the latter case, the creature receives a Will save as per
+      <strong>Level</strong> 5; <strong>Burn</strong>
+      0<br><strong>Prerequisite</strong>
+      @UUID[Compendium.pf1.class-abilities.Item.fwyRYIFKjyBaTEcY]{watersense}</p><hr><p>You
+      project your watersense outward through the tides and water around you,
+      allowing you to spy on others at a distance. You can take 10 minutes to
+      project your senses, choosing a location within 480 feet that is connected
+      to your current location via the same continuous body of water, or you can
+      take 1 hour to attempt to spy on a specific creature within 1 mile per
+      kineticist level that is visible from a location connected to your current
+      location via the same continuous body of water. In the latter case, the
+      creature receives a Will save as per
       @UUID[Compendium.pf1.spells.Item.g66w32kdup1f43bp]{scrying} (including
       bonuses and penalties based on connection and knowledge); a target that
       saves is immune to your greater watersense for 24 hours. In either case,

@@ -1,7 +1,7 @@
 _id: 5kEoK34AwLBxcN7Q
 _key: '!items!5kEoK34AwLBxcN7Q'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: aQOYLsTRFhE9ZAnx
 img: systems/pf1/icons/spells/rip-sky-1.jpg
 name: Gravity Control
@@ -32,7 +32,7 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> void; <strong>Type</strong> utility (Sp);
-      <strong>Level</strong> 3; <strong>Burn</strong> 0</p><hr /><p>You use your
+      <strong>Level</strong> 3; <strong>Burn</strong> 0</p><hr><p>You use your
       gravitic abilities to move yourself, as per
       @UUID[Compendium.pf1.class-abilities.Item.ZrQ2cDu4cKeiPRVe]{flame
       jet}.</p>

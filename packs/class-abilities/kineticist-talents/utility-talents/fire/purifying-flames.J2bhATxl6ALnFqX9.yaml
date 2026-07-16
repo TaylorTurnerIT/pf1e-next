@@ -1,7 +1,7 @@
 _id: J2bhATxl6ALnFqX9
 _key: '!items!J2bhATxl6ALnFqX9'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: F2iyhQhMsfhauVjr
 img: systems/pf1/icons/spells/fireball-red-3.jpg
 name: Purifying Flames
@@ -49,7 +49,7 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> fire; <strong>Type</strong> utility (Sp);
-      <strong>Level</strong> 4; <strong>Burn</strong> 1</p><hr /><p>You use fire
+      <strong>Level</strong> 4; <strong>Burn</strong> 1</p><hr><p>You use fire
       to burn poison from within a creature’s veins. You must attempt a caster
       level check (1d20 + your kineticist level) against the DC of each poison
       affecting the target. Success means that the poison is neutralized, as

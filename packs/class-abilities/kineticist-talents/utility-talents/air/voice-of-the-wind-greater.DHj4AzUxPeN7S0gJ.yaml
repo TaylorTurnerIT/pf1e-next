@@ -1,7 +1,7 @@
 _id: DHj4AzUxPeN7S0gJ
 _key: '!items!DHj4AzUxPeN7S0gJ'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: XDGoJzoT5wdiOJWC
 img: systems/pf1/icons/spells/wind-sky-3.jpg
 name: Voice of the Wind, Greater
@@ -15,9 +15,9 @@ system:
       <p><strong>Element</strong>
       @UUID[Compendium.pf1.class-abilities.Item.0hZcMVeCISThwZPp]{air};
       <strong>Type</strong> utility (Sp); <strong>Level</strong> 2;
-      <strong>Burn</strong> 0<br /><strong>Prerequisite</strong>
+      <strong>Burn</strong> 0<br><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.o2hwMb0nD2FA3d9C]{voice of the
-      wind}</p><hr /><p>Your voice of the wind ability gains both power and
+      wind}</p><hr><p>Your voice of the wind ability gains both power and
       finesse.</p><p>You can use voice of the wind to create unusual sounds, as
       @UUID[Compendium.pf1.spells.Item.mtxqp85izkb20djq]{ghost sound}, to throw
       your voice, as

@@ -1,7 +1,7 @@
 _id: oK4nOsSreHhGJgev
 _key: '!items!oK4nOsSreHhGJgev'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 4o4RYkPWaQ2Ut2s3
 img: systems/pf1/icons/spells/vines-jade-3.jpg
 name: Plant Puppet
@@ -32,7 +32,7 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> wood; <strong>Type</strong> utility (Sp);
-      <strong>Level</strong> 5; <strong>Burn</strong> 0</p><hr /><p>You can
+      <strong>Level</strong> 5; <strong>Burn</strong> 0</p><hr><p>You can
       control plants, causing them to attack your foes. This functions as the
       @UUID[Compendium.pf1.class-abilities.Item.YQvk4IUZqIiKcTrs]{aether puppet}
       wild talent, except it controls plants instead of objects.</p><p>At 12th

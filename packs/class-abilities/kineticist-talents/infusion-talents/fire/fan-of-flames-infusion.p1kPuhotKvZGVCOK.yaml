@@ -1,7 +1,7 @@
 _id: p1kPuhotKvZGVCOK
 _key: '!items!p1kPuhotKvZGVCOK'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: fYBFX60zXTHlg9r4
 img: systems/pf1/icons/spells/fireball-red-3.jpg
 name: Fan of Flames Infusion
@@ -32,13 +32,13 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> fire; <strong>Type</strong> form infusion;
-      <strong>Level</strong> 1; <strong>Burn</strong> 1<br /><strong>Associated
+      <strong>Level</strong> 1; <strong>Burn</strong> 1<br><strong>Associated
       Blasts</strong>
       @UUID[Compendium.pf1.class-abilities.Item.EigExN26IFgDVJgS]{blue flame},
-      @UUID[Compendium.pf1.class-abilities.Item.EE6S0y5Cv5hahL4V]{fire}<br
-      /><strong>Saving Throw</strong> Reflex half</p><hr /><p>Your kinetic blast
-      extends in a fan of flames, damaging all creatures and objects in a
-      15-foot cone. The saving throw DC is Dexterity-based.</p>
+      @UUID[Compendium.pf1.class-abilities.Item.EE6S0y5Cv5hahL4V]{fire}<br><strong>Saving
+      Throw</strong> Reflex half</p><hr><p>Your kinetic blast extends in a fan
+      of flames, damaging all creatures and objects in a 15-foot cone. The
+      saving throw DC is Dexterity-based.</p>
   sources:
     - id: PZO1132
       pages: '19'

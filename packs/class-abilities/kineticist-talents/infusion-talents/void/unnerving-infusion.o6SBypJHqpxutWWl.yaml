@@ -1,7 +1,7 @@
 _id: o6SBypJHqpxutWWl
 _key: '!items!o6SBypJHqpxutWWl'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: TXL7NOj1ty3XjYyH
 img: systems/pf1/icons/spells/rip-sky-1.jpg
 name: Unnerving Infusion
@@ -29,14 +29,14 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> void; <strong>Type</strong> substance
-      infusion; <strong>Level</strong> 3; <strong>Burn</strong> 2<br
-      /><strong>Associated Blasts</strong>
+      infusion; <strong>Level</strong> 3; <strong>Burn</strong>
+      2<br><strong>Associated Blasts</strong>
       @UUID[Compendium.pf1.class-abilities.Item.5nsEctu8uFhluFt9]{negative},
-      @UUID[Compendium.pf1.class-abilities.Item.4rTbkpI9ZRgKrNrP]{void}<br
-      /><strong>Saving Throw</strong> Will negates</p><hr /><p>Your kinetic
-      blast sends the fear of oblivion into your foes. Whenever an infused blast
-      deals negative energy damage to a living foe, it is shaken for 1
-      round.</p><p>This shaken condition doesn’t stack with itself.</p>
+      @UUID[Compendium.pf1.class-abilities.Item.4rTbkpI9ZRgKrNrP]{void}<br><strong>Saving
+      Throw</strong> Will negates</p><hr><p>Your kinetic blast sends the fear of
+      oblivion into your foes. Whenever an infused blast deals negative energy
+      damage to a living foe, it is shaken for 1 round.</p><p>This shaken
+      condition doesn’t stack with itself.</p>
   sources:
     - id: PZO9483
       pages: '22'

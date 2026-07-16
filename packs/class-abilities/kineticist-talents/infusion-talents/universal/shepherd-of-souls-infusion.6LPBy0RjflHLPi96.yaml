@@ -1,7 +1,7 @@
 _id: 6LPBy0RjflHLPi96
 _key: '!items!6LPBy0RjflHLPi96'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: Qg45hLvbihKar9LE
 img: systems/pf1/icons/spells/runes-blue-1.jpg
 name: Shepherd of Souls Infusion
@@ -29,9 +29,9 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> universal; <strong>Type</strong> substance
-      infusion; <strong>Level</strong> 7; <strong>Burn</strong> 4<br
-      /><strong>Associated Blasts</strong> any simple<br /><strong>Saving
-      Throw</strong> Will negates</p><hr /><p>When your blast kills a living
+      infusion; <strong>Level</strong> 7; <strong>Burn</strong>
+      4<br><strong>Associated Blasts</strong> any simple<br><strong>Saving
+      Throw</strong> Will negates</p><hr><p>When your blast kills a living
       creature, it helps shepherd the creature’s soul to the Boneyard, warding
       against effects of spells that would attempt to restore the creature to
       life.</p><p>Spellcasters attempting to bring the creature back from the

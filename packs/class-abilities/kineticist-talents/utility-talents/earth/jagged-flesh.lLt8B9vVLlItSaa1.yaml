@@ -1,7 +1,7 @@
 _id: lLt8B9vVLlItSaa1
 _key: '!items!lLt8B9vVLlItSaa1'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 3KP2CoEjkygNR3Po
 img: systems/pf1/icons/spells/rock-sky-3.jpg
 name: Jagged Flesh
@@ -47,15 +47,15 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> earth; <strong>Type</strong> utility (Sp);
-      <strong>Level</strong> 3; <strong>Burn</strong> 1<br
-      /><strong>Prerequisite</strong>
+      <strong>Level</strong> 3; <strong>Burn</strong>
+      1<br><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.ZXxBJhYruQfKa2Q2]{flesh of
-      stone}</p><hr /><p>You painfully push forth jagged chunks of rock from
-      your flesh. Until the next time your burn is removed, while your flesh of
-      stone is active, any creature that strikes you with an unarmed strike or
-      natural weapon or that grapples you takes 1d6 points of piercing damage.
-      Weapons that strike you also take this damage, though the damage is
-      unlikely to penetrate the weapon’s hardness.</p>
+      stone}</p><hr><p>You painfully push forth jagged chunks of rock from your
+      flesh. Until the next time your burn is removed, while your flesh of stone
+      is active, any creature that strikes you with an unarmed strike or natural
+      weapon or that grapples you takes 1d6 points of piercing damage. Weapons
+      that strike you also take this damage, though the damage is unlikely to
+      penetrate the weapon’s hardness.</p>
   sources:
     - id: PZO1132
       pages: '25'

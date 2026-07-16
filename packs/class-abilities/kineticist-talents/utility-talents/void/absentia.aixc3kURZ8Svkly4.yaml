@@ -1,7 +1,7 @@
 _id: aixc3kURZ8Svkly4
 _key: '!items!aixc3kURZ8Svkly4'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: aQOYLsTRFhE9ZAnx
 img: systems/pf1/icons/spells/rip-sky-1.jpg
 name: Absentia
@@ -48,10 +48,10 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> void; <strong>Type</strong> utility (Sp);
-      <strong>Level</strong> 4; <strong>Burn</strong> 0<br
-      /><strong>Prerequisite</strong>
-      @UUID[Compendium.pf1.class-abilities.Item.q9w2TOlL7WMbjSir]{emptiness}</p><hr
-      /><p>You are always under the effect of
+      <strong>Level</strong> 4; <strong>Burn</strong>
+      0<br><strong>Prerequisite</strong>
+      @UUID[Compendium.pf1.class-abilities.Item.q9w2TOlL7WMbjSir]{emptiness}</p><hr><p>You
+      are always under the effect of
       @UUID[Compendium.pf1.spells.awia42zci8nufpfl]{Nondetection} as if you had
       cast it on yourself. If the effect is dispelled, you can call if forth
       again as a standard action. You can accept 1 point of burn to grant a

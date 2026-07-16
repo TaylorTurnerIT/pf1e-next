@@ -1,7 +1,7 @@
 _id: InHnS0mpxpLWwJMz
 _key: '!items!InHnS0mpxpLWwJMz'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: VrJE14NZcHLSukm5
 img: systems/pf1/icons/spells/ice-blue-2.jpg
 name: Cold Snap
@@ -22,12 +22,12 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> water; <strong>Type</strong> utility (Sp);
-      <strong>Level</strong> 3; <strong>Burn</strong> 1<br
-      /><strong>Prerequisite</strong>
+      <strong>Level</strong> 3; <strong>Burn</strong>
+      1<br><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.LkD0Mc82KFrosngb]{cold
       adaptation},
       @UUID[Compendium.pf1.class-abilities.Item.fByatsQGf4x1E8Yk]{shroud of
-      water}</p><hr /><p>You chill your shroud of water and send the cold around
+      water}</p><hr><p>You chill your shroud of water and send the cold around
       you, creating an aura of numbing cold around yourself. Until the next time
       your burn is removed, you can begin or end the cold aura at will as a
       swift action. The temperature in the area 30 feet around you lowers by 5°

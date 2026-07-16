@@ -1,7 +1,7 @@
 _id: ujn8NUxrlNaasoyy
 _key: '!items!ujn8NUxrlNaasoyy'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/items/weapons/lantern-staff.png
 name: Radiance
 system:
@@ -40,7 +40,7 @@ system:
       for 1d4 rounds.</p><p>While illuminated in this way, the target can’t
       benefit from concealment or invisibility, nor can it attempt Stealth
       checks to avoid being seen. All attack rolls made against an illuminated
-      foe receive a +2 circumstance bonus.</p><hr /><p><strong>Usage</strong>:
+      foe receive a +2 circumstance bonus.</p><hr><p><strong>Usage</strong>:
       link charges to <em>mental focus</em> class feature</p>
   sources:
     - id: PZO1132

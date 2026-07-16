@@ -1,7 +1,7 @@
 _id: AHWkQTHrIg0BZ2HV
 _key: '!items!AHWkQTHrIg0BZ2HV'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 3KP2CoEjkygNR3Po
 img: systems/pf1/icons/spells/rock-sky-3.jpg
 name: Shift Earth, Greater
@@ -13,11 +13,11 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> earth; <strong>Type</strong> utility (Sp);
-      <strong>Level</strong> 7; <strong>Burn</strong> 0<br
-      /><strong>Prerequisite</strong>
+      <strong>Level</strong> 7; <strong>Burn</strong>
+      0<br><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.qYlXSZtYJxPtvR3Z]{kinetic
       cover}, @UUID[Compendium.pf1.class-abilities.Item.albKb3GTBSu9LzNg]{shift
-      earth}</p><hr /><p>You can move greater quantities of earth, as the spell
+      earth}</p><hr><p>You can move greater quantities of earth, as the spell
       @UUID[Compendium.pf1.spells.ukuyfbufbglbzfco]{Move Earth}.</p>
   sources:
     - id: PZO1132

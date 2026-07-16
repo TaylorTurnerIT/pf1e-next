@@ -1,7 +1,7 @@
 _id: PGdQcYNCTPcSozba
 _key: '!items!PGdQcYNCTPcSozba'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: VrJE14NZcHLSukm5
 img: systems/pf1/icons/spells/ice-blue-2.jpg
 name: Icewalker (KIN)
@@ -12,7 +12,7 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> water; <strong>Type</strong> utility (Su);
-      <strong>Level</strong> 1; <strong>Burn</strong> -</p><hr /><p>You can move
+      <strong>Level</strong> 1; <strong>Burn</strong> -</p><hr><p>You can move
       across wet and icy surfaces without needing to attempt Acrobatics checks
       due to slipperiness, including across areas under the effects of the slick
       wild talent. Additionally, you are immune to seasickness.</p>

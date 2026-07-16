@@ -1,7 +1,7 @@
 _id: 2Y8M2DdwZkBmqkxN
 _key: '!items!2Y8M2DdwZkBmqkxN'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: kHv7NTNPqrfHVGpw
 img: systems/pf1/icons/spells/ice-blue-2.jpg
 name: Maelstrom Infusion
@@ -35,27 +35,27 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> water; <strong>Type</strong> substance
-      infusion; <strong>Level</strong> 8; <strong>Burn</strong> 4<br
-      /><strong>Prerequisite</strong>
+      infusion; <strong>Level</strong> 8; <strong>Burn</strong>
+      4<br><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.fhte9PquTF3A9srJ]{extended
-      range}<br /><strong>Associated Blasts</strong>
+      range}<br><strong>Associated Blasts</strong>
       @UUID[Compendium.pf1.class-abilities.Item.9k4kcdwciP2fuw0A]{charged
       water},
-      @UUID[Compendium.pf1.class-abilities.Item.7JvSTlAQ7n78tpiS]{water}<br
-      /><strong>Saving Throw</strong> Reflex partial</p><hr /><p>You create a
-      20-foot-radius whirling maelstrom in a body of water within 120 feet (the
-      area of the maelstrom does not include any squares in the radius that
-      aren’t in the water). Any creature in the maelstrom immediately takes
-      one-quarter your blast’s normal damage regardless of whether it succeeds
-      at its save. A creature that succeeds at its Reflex save can choose to
-      exit the area at the closest space.</p><p>A creature in the maelstrom must
-      succeed at a DC 35 Swim check in order to swim, and any creature that
-      enters the maelstrom or ends its turn in the maelstrom takes half your
-      blast’s normal damage. As a free action at the beginning of your turn, you
-      can position each creature in the maelstrom anywhere you choose within the
-      affected area.</p><p>This effect lasts for a number of rounds equal to
-      your Constitution modifier or until you use this infusion again. You can
-      use grappling infusion with this infusion.</p>
+      @UUID[Compendium.pf1.class-abilities.Item.7JvSTlAQ7n78tpiS]{water}<br><strong>Saving
+      Throw</strong> Reflex partial</p><hr><p>You create a 20-foot-radius
+      whirling maelstrom in a body of water within 120 feet (the area of the
+      maelstrom does not include any squares in the radius that aren’t in the
+      water). Any creature in the maelstrom immediately takes one-quarter your
+      blast’s normal damage regardless of whether it succeeds at its save. A
+      creature that succeeds at its Reflex save can choose to exit the area at
+      the closest space.</p><p>A creature in the maelstrom must succeed at a DC
+      35 Swim check in order to swim, and any creature that enters the maelstrom
+      or ends its turn in the maelstrom takes half your blast’s normal damage.
+      As a free action at the beginning of your turn, you can position each
+      creature in the maelstrom anywhere you choose within the affected
+      area.</p><p>This effect lasts for a number of rounds equal to your
+      Constitution modifier or until you use this infusion again. You can use
+      grappling infusion with this infusion.</p>
   sources:
     - id: PZO9477
       pages: '20'

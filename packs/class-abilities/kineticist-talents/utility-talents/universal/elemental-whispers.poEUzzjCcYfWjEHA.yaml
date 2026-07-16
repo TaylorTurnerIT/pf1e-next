@@ -1,7 +1,7 @@
 _id: poEUzzjCcYfWjEHA
 _key: '!items!poEUzzjCcYfWjEHA'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: dYnS0tLwJ5Bk46MY
 img: systems/pf1/icons/spells/runes-blue-1.jpg
 name: Elemental Whispers
@@ -19,7 +19,7 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> universal; <strong>Type</strong> utility (Su);
-      <strong>Level</strong> 1; <strong>Burn</strong> 0</p><hr /><p>You form a
+      <strong>Level</strong> 1; <strong>Burn</strong> 0</p><hr><p>You form a
       friendship with a fragment of your element. The element speaks back to you
       empathically, like a familiar. Pick a type of creature usually allowed as
       a familiar when you gain this wild talent. You gain the

@@ -1,7 +1,7 @@
 _id: zJmfMLrARxxUrxcK
 _key: '!items!zJmfMLrARxxUrxcK'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: Qg45hLvbihKar9LE
 img: systems/pf1/icons/spells/runes-blue-1.jpg
 name: Venom Infusion, Greater
@@ -34,14 +34,14 @@ system:
   description:
     value: >-
       <p><strong>Element</strong> universal; <strong>Type</strong> substance
-      infusion; <strong>Level</strong> 7; <strong>Burn</strong> 4<br
-      /><strong>Prerequisite</strong>
+      infusion; <strong>Level</strong> 7; <strong>Burn</strong>
+      4<br><strong>Prerequisite</strong>
       @UUID[Compendium.pf1.class-abilities.Item.Es9ZSosCXfOKwfWa]{venom
       speaker},
       @UUID[Compendium.pf1.class-abilities.Item.Gqo2HXbYMeF43B6l]{venom
-      infusion}<br /><strong>Associated Blasts</strong> any simple or
-      composite<br /><strong>Saving Throw</strong> Fortitude negates</p><hr
-      /><p>This talent functions as the
+      infusion}<br><strong>Associated Blasts</strong> any simple or
+      composite<br><strong>Saving Throw</strong> Fortitude
+      negates</p><hr><p>This talent functions as the
       @UUID[Compendium.pf1.class-abilities.Item.x8BCB4tZdOdZzzdh]{greater toxic
       infusion} wild talent, except it affects any creature that takes any type
       of damage from the blast.</p>
