@@ -1,7 +1,8 @@
 _id: 8VcUUx7d4TX4WTkt
 _key: '!macros!8VcUUx7d4TX4WTkt'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
+author: null
 command: >-
   /**
    * Award XP to selected actors, or to preconfigured actors.

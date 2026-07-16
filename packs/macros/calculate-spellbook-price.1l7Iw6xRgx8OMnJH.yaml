@@ -1,7 +1,8 @@
 _id: 1l7Iw6xRgx8OMnJH
 _key: '!macros!1l7Iw6xRgx8OMnJH'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
+author: null
 command: >-
   /**
    * Calculate Spellbook Total Value
