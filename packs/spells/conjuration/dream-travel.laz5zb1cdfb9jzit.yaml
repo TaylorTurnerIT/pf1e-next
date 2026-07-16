@@ -1,7 +1,7 @@
 _id: laz5zb1cdfb9jzit
 _key: '!items!laz5zb1cdfb9jzit'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: Ix6Dc5gXEobiIHKD
 img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Dream Travel
@@ -57,7 +57,7 @@ system:
       well
       known</td><td>1-76</td><td>77-88</td><td>89-96</td><td>97-100</td></tr><tr><td>False
       identity</td><td>-</td><td>-</td><td>81-92</td><td>93-100</td></tr></tbody></table>
-      <br /><b>Familiarity</b>: "Very familiar" means that you have had contact
+      <br><b>Familiarity</b>: "Very familiar" means that you have had contact
       using <i>dream</i>, <i>dream council</i>, <i>dream scan</i>, or a similar
       spell within the past 24 hours with the creature whose dreamscape you are
       trying to locate. "Somewhat familiar" means that you have had contact with
@@ -70,40 +70,39 @@ system:
       false identity. When trying to locate the dreamscape of a creature known
       to you through a false identity, roll 1d20 + 80 on the table to obtain
       your results (instead of rolling d%), since there is no way for you to
-      pinpoint the correct dreamscape. <br /><b>On Target</b>: You travel to the
-      correct creature's current dreamscape. <br /><b>Off Target</b>: You travel
-      to an area near the target dreamscape on the Ethereal Plane. <br
-      /><b>Other Dreamscape</b>: You travel to a similar creature's dreamscape
-      on the Dimension of Dreams. <br /><b>Mishap</b>: You and anyone else
-      traveling with you experience a mishap during travel; each character takes
-      1d10 points of damage and must reroll on the table to see where it ends
-      up. For these rerolls, roll 1d20 + 80. Each time "Mishap" comes up, the
-      travelers take more damage and must reroll to see where they end up.
-      Regardless of the accuracy of your <i>dream travel</i>, you and your
-      companions all arrive at the same location (except in the case of a
-      mishap). Mindless creatures can't use <i>dream travel</i>, nor can
-      creatures that can't dream.  You might be able to exit the dream near the
-      creature on its home plane. If you and the other creatures are still in a
-      dream when the dreamer wakes up, the dreamer can decide to bring you out
-      onto its plane within 1d10 miles of itself. If it chooses not to, you and
-      the other travelers are pushed into another dreamscape or onto the
-      Ethereal Plane. The spell ends when the creature wakes up, so you no
-      longer have the option to dismiss the spell and return home. However, you
-      do get enough warning that a spell is about to end that you can dismiss it
-      before the dreamer awakens and decides whether to allow you to arrive at
-      its location.  You can use <i>dream travel</i> to travel to the dream of a
-      creature on another plane, but this requires trekking through the dreams
-      of outsiders. It takes 1d4+1 hours of uninterrupted travel to reach the
-      destination dream, and each traveler must succeed at a Will save each hour
-      spent traveling in this fashion. The DC of this save is 10 for the first
-      hour, and increases by 5 for each hour thereafter. If a creature fails
-      this saving throw, it becomes shaken for the remainder of the <i>dream
-      travel</i> and for a number of hours thereafter equal to the amount of
-      time spent using <i>dream travel</i> to reach the destination plane. After
-      the first time a creature fails the saving throw, one of the following
-      effects occurs (determined randomly by the GM). These effects are
-      considered emotion effects, in addition to any other descriptors that
-      apply. <table
+      pinpoint the correct dreamscape. <br><b>On Target</b>: You travel to the
+      correct creature's current dreamscape. <br><b>Off Target</b>: You travel
+      to an area near the target dreamscape on the Ethereal Plane. <br><b>Other
+      Dreamscape</b>: You travel to a similar creature's dreamscape on the
+      Dimension of Dreams. <br><b>Mishap</b>: You and anyone else traveling with
+      you experience a mishap during travel; each character takes 1d10 points of
+      damage and must reroll on the table to see where it ends up. For these
+      rerolls, roll 1d20 + 80. Each time "Mishap" comes up, the travelers take
+      more damage and must reroll to see where they end up. Regardless of the
+      accuracy of your <i>dream travel</i>, you and your companions all arrive
+      at the same location (except in the case of a mishap). Mindless creatures
+      can't use <i>dream travel</i>, nor can creatures that can't dream.  You
+      might be able to exit the dream near the creature on its home plane. If
+      you and the other creatures are still in a dream when the dreamer wakes
+      up, the dreamer can decide to bring you out onto its plane within 1d10
+      miles of itself. If it chooses not to, you and the other travelers are
+      pushed into another dreamscape or onto the Ethereal Plane. The spell ends
+      when the creature wakes up, so you no longer have the option to dismiss
+      the spell and return home. However, you do get enough warning that a spell
+      is about to end that you can dismiss it before the dreamer awakens and
+      decides whether to allow you to arrive at its location.  You can use
+      <i>dream travel</i> to travel to the dream of a creature on another plane,
+      but this requires trekking through the dreams of outsiders. It takes 1d4+1
+      hours of uninterrupted travel to reach the destination dream, and each
+      traveler must succeed at a Will save each hour spent traveling in this
+      fashion. The DC of this save is 10 for the first hour, and increases by 5
+      for each hour thereafter. If a creature fails this saving throw, it
+      becomes shaken for the remainder of the <i>dream travel</i> and for a
+      number of hours thereafter equal to the amount of time spent using
+      <i>dream travel</i> to reach the destination plane. After the first time a
+      creature fails the saving throw, one of the following effects occurs
+      (determined randomly by the GM). These effects are considered emotion
+      effects, in addition to any other descriptors that apply. <table
       border="1"><tbody><tr><th>d6</th><th>Result</th></tr><tr><td>1</td><td>Creature
       contracts cackle fever or mindfire (equal chance of either; see page 557
       of the Pathfinder RPG Core Rulebook).</td></tr><tr><td>2</td><td>Creature

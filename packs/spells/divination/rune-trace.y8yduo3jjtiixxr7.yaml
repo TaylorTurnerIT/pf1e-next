@@ -1,7 +1,7 @@
 _id: y8yduo3jjtiixxr7
 _key: '!items!y8yduo3jjtiixxr7'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: eZeI98zuA6EzppaG
 img: icons/magic/perception/eye-ringed-green.webp
 name: Rune Trace
@@ -38,17 +38,17 @@ system:
       if you do so- but note that this spell does not require you to view and
       read the rune that you're targeting. When the spell's casting time ends,
       you instantly receive flashes of insight regarding the rune's nature,
-      history, and purpose, including the following information. <br
-      /><b>Age</b>: You learn if the rune was placed within the last 24 hours,
-      within the last month, within the last year, within the last decade,
-      within the last century, or prior to the last century. <br
-      /><b>Insight</b>: If you have cast <i>rune trace</i> on a magical rune,
-      you gain a +5 bonus on all skill rolls and checks to dispel, disable, or
-      otherwise tamper with the rune. <br /><b>Language</b>: You learn what
-      language the character of the rune is taken from, or in the case of a rune
-      that has no language, you learn that it is a unique image. <b>Purpose</b>:
-      You learn the general purpose of the rune (such as whether it's a
-      decoration, information, a magical defense, or a warning).</p>
+      history, and purpose, including the following information. <br><b>Age</b>:
+      You learn if the rune was placed within the last 24 hours, within the last
+      month, within the last year, within the last decade, within the last
+      century, or prior to the last century. <br><b>Insight</b>: If you have
+      cast <i>rune trace</i> on a magical rune, you gain a +5 bonus on all skill
+      rolls and checks to dispel, disable, or otherwise tamper with the rune.
+      <br><b>Language</b>: You learn what language the character of the rune is
+      taken from, or in the case of a rune that has no language, you learn that
+      it is a unique image. <b>Purpose</b>: You learn the general purpose of the
+      rune (such as whether it's a decoration, information, a magical defense,
+      or a warning).</p>
   learnedAt:
     class:
       arcanist: 1

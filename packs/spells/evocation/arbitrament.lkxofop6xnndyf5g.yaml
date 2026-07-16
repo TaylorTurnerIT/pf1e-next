@@ -1,7 +1,7 @@
 _id: lkxofop6xnndyf5g
 _key: '!items!lkxofop6xnndyf5g'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NE0tEwSvcr71GnPC
 img: icons/magic/light/beam-rays-blue.webp
 name: Arbitrament
@@ -43,11 +43,11 @@ system:
       staggered</td></tr></tbody></table><p>The effects are concurrent. A
       creature can attempt a Will save to reduce or negate the effects. If
       subject to multiple effects, the creature rolls once and applies the
-      result to each effect. <br /><b>Sickened</b>: The creature is sickened for
-      1d4 rounds (Will negates). <br /><b>Staggered</b>: The creature is
-      staggered for 2d4 rounds, or for 1d4 rounds on a successful Will save. <br
-      /><b>Nauseated</b>: The creature is nauseated for 1d10 minutes, or for 1d4
-      rounds on a successful Will save. <br /><b>Killed</b>: Living creatures
+      result to each effect. <br><b>Sickened</b>: The creature is sickened for
+      1d4 rounds (Will negates). <br><b>Staggered</b>: The creature is staggered
+      for 2d4 rounds, or for 1d4 rounds on a successful Will save.
+      <br><b>Nauseated</b>: The creature is nauseated for 1d10 minutes, or for
+      1d4 rounds on a successful Will save. <br><b>Killed</b>: Living creatures
       die, and undead creatures are destroyed. On a successful Will save, the
       creature instead takes 3d6 points of damage + 1 point per caster level
       (maximum +25).  Furthermore, if you are on your home plane when you cast

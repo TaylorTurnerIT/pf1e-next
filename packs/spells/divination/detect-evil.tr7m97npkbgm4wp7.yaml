@@ -1,7 +1,7 @@
 _id: tr7m97npkbgm4wp7
 _key: '!items!tr7m97npkbgm4wp7'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: eZeI98zuA6EzppaG
 img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
 name: Detect Evil
@@ -73,12 +73,12 @@ system:
       <tr><th>None</th><th>Faint</th><th>Moderate</th><th>Strong</th><th>Overwhelming</th></tr>
       <tr><td>Aligned creature<sup>1</sup> (HD)</td><td>5 or
       lower</td><td>5-10</td><td>11-25</td><td>26-50</td><td>51 or
-      higher</td></tr> <tr><td>Aligned Undead (HD)</td><td>--<br /></td><td>2 or
+      higher</td></tr> <tr><td>Aligned Undead (HD)</td><td>--<br></td><td>2 or
       lower</td><td>3-8</td><td>9-20</td><td>21 or higher</td></tr>
-      <tr><td>Aligned outsider (HD)</td><td>--<br /></td><td>1 or
+      <tr><td>Aligned outsider (HD)</td><td>--<br></td><td>1 or
       lower</td><td>2-4</td><td>5-10</td><td>11 or higher</td></tr>
       <tr><td>Cleric or paladin of an aligned deity<sup>2</sup> (class
-      levels)</td><td>--<br /></td><td>1</td><td>2-4</td><td>5-10</td><td>11 or
+      levels)</td><td>--<br></td><td>1</td><td>2-4</td><td>5-10</td><td>11 or
       higher</td></tr> <tr><td>Aligned magic item or spell (caster
       level)</td><td>5th or
       lower</td><td>6th-10th</td><td>11th-15th</td><td>16th-20th</td><td>21st or
