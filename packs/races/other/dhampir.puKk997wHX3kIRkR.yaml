@@ -1,7 +1,7 @@
 _id: puKk997wHX3kIRkR
 _key: '!items!puKk997wHX3kIRkR'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: CWHsfTdEmZohUkw1
 img: icons/magic/death/mouth-bite-fangs-vampire.webp
 name: Dhampir
@@ -40,23 +40,21 @@ system:
     value: >-
       <h2>Starting
       Age</h2><table><thead><tr><th>Adulthood</th><th>Intuitive<sup>1</sup></th><th>Self-Taught<sup>2</sup></th><th>Trained<sup>3</sup></th></tr></thead><tbody><tr><td>20
-      years</td><td><p>+4d6 years<br />(24 – 44 years)</p></td><td><p>+6d6
-      years<br />(26 – 56 years)</p></td><td><p>+10d6 years<br />(30 – 80
+      years</td><td><p>+4d6 years<br>(24 – 44 years)</p></td><td><p>+6d6
+      years<br>(26 – 56 years)</p></td><td><p>+10d6 years<br>(30 – 80
       years)</p></td></tr></tbody></table><p><sup>1</sup> This category includes
-      barbarians, oracles, rogues, and sorcerers.<br /><sup>2</sup> This
-      category includes bards, cavaliers, fighters, gunslingers, paladins,
-      rangers, summoners, and witches.<br /><sup>3</sup> This category includes
-      alchemists, clerics, druids, inquisitors, magi, monks, and
-      wizards.</p><h2>Height and
+      barbarians, oracles, rogues, and sorcerers.<br><sup>2</sup> This category
+      includes bards, cavaliers, fighters, gunslingers, paladins, rangers,
+      summoners, and witches.<br><sup>3</sup> This category includes alchemists,
+      clerics, druids, inquisitors, magi, monks, and wizards.</p><h2>Height and
       Weight</h2><table><thead><tr><th>Gender</th><th>Base Height</th><th>Height
       Modifier</th><th>Base Weight</th><th>Weight
       Modifier</th></tr></thead><tbody><tr><td>Male</td><td>4 ft. 10
-      in.</td><td><p>+2d10 in.<br />(5 ft. – 6 ft. 6 in.)</p></td><td>120
-      lbs.</td><td><p>+(2d10×5 lbs.)<br />(130 – 220
+      in.</td><td><p>+2d10 in.<br>(5 ft. – 6 ft. 6 in.)</p></td><td>120
+      lbs.</td><td><p>+(2d10×5 lbs.)<br>(130 – 220
       lbs.)</p></td></tr><tr><td>Female</td><td>4 ft. 5 in.</td><td><p>+2d10
-      in.<br />(4 ft. 7 in. – 6 ft. 1 in.)</p></td><td>85
-      lbs.</td><td><p>+(2d10×5 lbs.)<br />(95 – 185
-      lbs.)</p></td></tr></tbody></table><h2>Standard Racial
+      in.<br>(4 ft. 7 in. – 6 ft. 1 in.)</p></td><td>85 lbs.</td><td><p>+(2d10×5
+      lbs.)<br>(95 – 185 lbs.)</p></td></tr></tbody></table><h2>Standard Racial
       Traits</h2><ul><li><strong>Ability Score Modifiers</strong>: Dhampirs are
       fast and seductive, but their racial bond to the <em>undead</em> impedes
       their mortal vigor. They gain +2 <em>Dexterity</em>, +2 <em>Charisma</em>,

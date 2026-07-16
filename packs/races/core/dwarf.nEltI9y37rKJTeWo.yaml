@@ -1,7 +1,7 @@
 _id: nEltI9y37rKJTeWo
 _key: '!items!nEltI9y37rKJTeWo'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: RWSoA7Fj9yqo0y9U
 img: systems/pf1/icons/races/dwarf.png
 name: Dwarf
@@ -54,23 +54,21 @@ system:
     value: >-
       <h2>Starting
       Age</h2><table><thead><tr><th>Adulthood</th><th>Intuitive<sup>1</sup></th><th>Self-Taught<sup>2</sup></th><th>Trained<sup>3</sup></th></tr></thead><tbody><tr><td>40
-      years</td><td><p>+3d6 years<br />(43 – 58 years)</p></td><td><p>+5d6
-      years<br />(45 – 70 years)</p></td><td><p>+7d6 years<br />(47 – 82
+      years</td><td><p>+3d6 years<br>(43 – 58 years)</p></td><td><p>+5d6
+      years<br>(45 – 70 years)</p></td><td><p>+7d6 years<br>(47 – 82
       years)</p></td></tr></tbody></table><p><sup>1</sup> This category includes
-      barbarians, oracles, rogues, and sorcerers.<br /><sup>2</sup> This
-      category includes bards, cavaliers, fighters, gunslingers, paladins,
-      rangers, summoners, and witches.<br /><sup>3</sup> This category includes
-      alchemists, clerics, druids, inquisitors, magi, monks, and
-      wizards.</p><h2>Height and
+      barbarians, oracles, rogues, and sorcerers.<br><sup>2</sup> This category
+      includes bards, cavaliers, fighters, gunslingers, paladins, rangers,
+      summoners, and witches.<br><sup>3</sup> This category includes alchemists,
+      clerics, druids, inquisitors, magi, monks, and wizards.</p><h2>Height and
       Weight</h2><table><thead><tr><th>Gender</th><th>Base Height</th><th>Height
       Modifier</th><th>Base Weight</th><th>Weight
       Modifier</th></tr></thead><tbody><tr><td>Male</td><td>3 ft. 9
-      in.</td><td><p>+2d4 in.<br />(3 ft. 11 in. – 4 ft. 5 in.)</p></td><td>150
-      lbs.</td><td><p>+(2d4×7 lbs.)<br />(164 – 206
+      in.</td><td><p>+2d4 in.<br>(3 ft. 11 in. – 4 ft. 5 in.)</p></td><td>150
+      lbs.</td><td><p>+(2d4×7 lbs.)<br>(164 – 206
       lbs.)</p></td></tr><tr><td>Female</td><td>3 ft. 7 in.</td><td><p>+2d4
-      in.<br />(3 ft. 9 in. – 4 ft. 3 in.)</p></td><td>120
-      lbs.</td><td><p>+(2d4×7 lbs.)<br />(134 – 176
-      lbs.)</p></td></tr></tbody></table><h2>Standard Racial
+      in.<br>(3 ft. 9 in. – 4 ft. 3 in.)</p></td><td>120 lbs.</td><td><p>+(2d4×7
+      lbs.)<br>(134 – 176 lbs.)</p></td></tr></tbody></table><h2>Standard Racial
       Traits</h2><ul><li><strong>Ability Score Modifiers</strong>: Dwarves are
       both tough and wise, but also a bit gruff. They gain +2
       <em>Constitution</em>, +2 <em>Wisdom</em>, and –2

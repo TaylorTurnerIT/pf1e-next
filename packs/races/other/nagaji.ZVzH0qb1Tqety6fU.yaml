@@ -1,7 +1,7 @@
 _id: ZVzH0qb1Tqety6fU
 _key: '!items!ZVzH0qb1Tqety6fU'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: CWHsfTdEmZohUkw1
 img: icons/creatures/reptiles/serpent-horned-green.webp
 name: Nagaji
@@ -47,22 +47,21 @@ system:
     value: >-
       <h2>Starting
       Age</h2><table><thead><tr><th>Adulthood</th><th>Intuitive<sup>1</sup></th><th>Self-Taught<sup>2</sup></th><th>Trained<sup>3</sup></th></tr></thead><tbody><tr><td>20
-      years</td><td><p>+1d6 years<br />(21 – 26 years)</p></td><td><p>+2d6
-      years<br />(22 – 32 years)</p></td><td><p>+3d6 years<br />(23 – 38
+      years</td><td><p>+1d6 years<br>(21 – 26 years)</p></td><td><p>+2d6
+      years<br>(22 – 32 years)</p></td><td><p>+3d6 years<br>(23 – 38
       years)</p></td></tr></tbody></table><p><sup>1</sup> This category includes
-      barbarians, oracles, rogues, and sorcerers.<br /><sup>2</sup> This
-      category includes bards, cavaliers, fighters, gunslingers, paladins,
-      rangers, summoners, and witches.<br /><sup>3</sup> This category includes
-      alchemists, clerics, druids, inquisitors, magi, monks, and
-      wizards.</p><h2>Height and
+      barbarians, oracles, rogues, and sorcerers.<br><sup>2</sup> This category
+      includes bards, cavaliers, fighters, gunslingers, paladins, rangers,
+      summoners, and witches.<br><sup>3</sup> This category includes alchemists,
+      clerics, druids, inquisitors, magi, monks, and wizards.</p><h2>Height and
       Weight</h2><table><thead><tr><th>Gender</th><th>Base Height</th><th>Height
       Modifier</th><th>Base Weight</th><th>Weight
       Modifier</th></tr></thead><tbody><tr><td>Male</td><td>5 ft. 9
-      in.</td><td><p>+2d10 in.<br />(5 ft. 0 in. – 6 ft. 2 in.)</p></td><td>180
-      lbs.</td><td><p>+(2d10×7 lbs.)<br />(194 – 320
+      in.</td><td><p>+2d10 in.<br>(5 ft. 0 in. – 6 ft. 2 in.)</p></td><td>180
+      lbs.</td><td><p>+(2d10×7 lbs.)<br>(194 – 320
       lbs.)</p></td></tr><tr><td>Female</td><td>5 ft. 6 in.</td><td><p>+2d10
-      in.<br />(4 ft. 7 in. – 5 ft. 9 in.)</p></td><td>160
-      lbs.</td><td><p>+(2d10×7 lbs.)<br />(174 – 300
+      in.<br>(4 ft. 7 in. – 5 ft. 9 in.)</p></td><td>160
+      lbs.</td><td><p>+(2d10×7 lbs.)<br>(174 – 300
       lbs.)</p></td></tr></tbody></table><h2>Standard Racial
       Traits</h2><ul><li><strong>Ability Score Modifiers</strong>: Nagaji are
       strong and have forceful personalities, but tend to ignore logic and mock

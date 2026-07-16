@@ -1,7 +1,7 @@
 _id: JxLvkHxDYY98HcAH
 _key: '!items!JxLvkHxDYY98HcAH'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: CWHsfTdEmZohUkw1
 img: icons/creatures/magical/spirit-undead-horned-blue.webp
 name: Astomoi
@@ -25,7 +25,7 @@ system:
   contextNotes:
     plFbT7XVQARTojNm:
       target: allSavingThrows
-      text: '-[[2]] vs Disease and Inhaled Poisons'
+      text: -[[2]] vs Disease and Inhaled Poisons
   creatureSubtypes:
     - astomoi
   creatureTypes:

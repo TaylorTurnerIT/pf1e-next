@@ -1,7 +1,7 @@
 _id: iqJvhd7NbmybUl0y
 _key: '!items!iqJvhd7NbmybUl0y'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: CWHsfTdEmZohUkw1
 img: icons/creatures/eyes/humanoid-single-blue.webp
 name: Undine
@@ -32,23 +32,21 @@ system:
     value: >-
       <h2>Starting
       Age</h2><table><thead><tr><th>Adulthood</th><th>Intuitive<sup>1</sup></th><th>Self-Taught<sup>2</sup></th><th>Trained<sup>3</sup></th></tr></thead><tbody><tr><td>60
-      years</td><td><p>+4d6 years<br />(64 – 84 years)</p></td><td><p>+6d6
-      years<br />(66 – 96 years)</p></td><td><p>+8d6 years<br />(68 – 108
+      years</td><td><p>+4d6 years<br>(64 – 84 years)</p></td><td><p>+6d6
+      years<br>(66 – 96 years)</p></td><td><p>+8d6 years<br>(68 – 108
       years)</p></td></tr></tbody></table><p><sup>1</sup> This category includes
-      barbarians, oracles, rogues, and sorcerers.<br /><sup>2</sup> This
-      category includes bards, cavaliers, fighters, gunslingers, paladins,
-      rangers, summoners, and witches.<br /><sup>3</sup> This category includes
-      alchemists, clerics, druids, inquisitors, magi, monks, and
-      wizards.</p><h2>Height and
+      barbarians, oracles, rogues, and sorcerers.<br><sup>2</sup> This category
+      includes bards, cavaliers, fighters, gunslingers, paladins, rangers,
+      summoners, and witches.<br><sup>3</sup> This category includes alchemists,
+      clerics, druids, inquisitors, magi, monks, and wizards.</p><h2>Height and
       Weight</h2><table><thead><tr><th>Gender</th><th>Base Height</th><th>Height
       Modifier</th><th>Base Weight</th><th>Weight
       Modifier</th></tr></thead><tbody><tr><td>Male</td><td>4 ft. 10
-      in.</td><td><p>+2d10 in.<br />(5 ft. – 6 ft. 6 in.)</p></td><td>120
-      lbs.</td><td><p>+(2d10×5 lbs.)<br />(130 – 220
+      in.</td><td><p>+2d10 in.<br>(5 ft. – 6 ft. 6 in.)</p></td><td>120
+      lbs.</td><td><p>+(2d10×5 lbs.)<br>(130 – 220
       lbs.)</p></td></tr><tr><td>Female</td><td>4 ft. 5 in.</td><td><p>+2d10
-      in.<br />(4 ft. 7 in. – 6 ft. 1 in.)</p></td><td>85
-      lbs.</td><td><p>+(2d10×5 lbs.)<br />(95 – 185
-      lbs.)</p></td></tr></tbody></table><h2>Standard Racial
+      in.<br>(4 ft. 7 in. – 6 ft. 1 in.)</p></td><td>85 lbs.</td><td><p>+(2d10×5
+      lbs.)<br>(95 – 185 lbs.)</p></td></tr></tbody></table><h2>Standard Racial
       Traits</h2><ul><li><strong>Ability Score Modifiers</strong>: Undines are
       both perceptive and agile, but tend to adapt rather than match force with
       force. They gain +2 <em>Dexterity</em>, +2 <em>Wisdom</em>, and –2

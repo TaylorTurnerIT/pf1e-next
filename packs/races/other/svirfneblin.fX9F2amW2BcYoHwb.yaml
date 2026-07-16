@@ -1,7 +1,7 @@
 _id: fX9F2amW2BcYoHwb
 _key: '!items!fX9F2amW2BcYoHwb'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: CWHsfTdEmZohUkw1
 img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Svirfneblin
@@ -64,22 +64,21 @@ system:
     value: >-
       <h2>Starting
       Age</h2><table><thead><tr><th>Adulthood</th><th>Intuitive<sup>1</sup></th><th>Self-Taught<sup>2</sup></th><th>Trained<sup>3</sup></th></tr></thead><tbody><tr><td>40
-      years</td><td><p>+4d6 years<br />(44 – 64 years)</p></td><td><p>+6d6
-      years<br />(46 – 76 years)</p></td><td><p>+9d6 years<br />(49 – 94
+      years</td><td><p>+4d6 years<br>(44 – 64 years)</p></td><td><p>+6d6
+      years<br>(46 – 76 years)</p></td><td><p>+9d6 years<br>(49 – 94
       years)</p></td></tr></tbody></table><p><sup>1</sup> This category includes
-      barbarians, oracles, rogues, and sorcerers.<br /><sup>2</sup> This
-      category includes bards, cavaliers, fighters, gunslingers, paladins,
-      rangers, summoners, and witches.<br /><sup>3</sup> This category includes
-      alchemists, clerics, druids, inquisitors, magi, monks, and
-      wizards.</p><h2>Height and
+      barbarians, oracles, rogues, and sorcerers.<br><sup>2</sup> This category
+      includes bards, cavaliers, fighters, gunslingers, paladins, rangers,
+      summoners, and witches.<br><sup>3</sup> This category includes alchemists,
+      clerics, druids, inquisitors, magi, monks, and wizards.</p><h2>Height and
       Weight</h2><table><thead><tr><th>Gender</th><th>Base Height</th><th>Height
       Modifier</th><th>Base Weight</th><th>Weight
       Modifier</th></tr></thead><tbody><tr><td>Male</td><td>3
-      ft.</td><td><p>+2d4 in.<br />(3 ft. 2 in. – 3 ft. 8 in.)</p></td><td>35
-      lbs.</td><td><p>+(2d4 lbs.)<br />(37 – 43
+      ft.</td><td><p>+2d4 in.<br>(3 ft. 2 in. – 3 ft. 8 in.)</p></td><td>35
+      lbs.</td><td><p>+(2d4 lbs.)<br>(37 – 43
       lbs.)</p></td></tr><tr><td>Female</td><td>2 ft. 10 in.</td><td><p>+2d4
-      in.<br />(3 ft. – 3 ft. 6 in.)</p></td><td>30 lbs.</td><td><p>+(2d4
-      lbs.)<br />(32 – 38 lbs.)</p></td></tr></tbody></table><h2>Standard Racial
+      in.<br>(3 ft. – 3 ft. 6 in.)</p></td><td>30 lbs.</td><td><p>+(2d4
+      lbs.)<br>(32 – 38 lbs.)</p></td></tr></tbody></table><h2>Standard Racial
       Traits</h2><ul><li><strong>Ability Score Modifiers</strong>: Svirfneblin
       are fast and observant but relatively weak and emotionally distant. They
       gain –2 <em>Strength</em>, +2 <em>Dexterity</em>, +2 <em>Wisdom</em>, and

@@ -1,7 +1,7 @@
 _id: MSLlV9YnompTd6xp
 _key: '!items!MSLlV9YnompTd6xp'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: CWHsfTdEmZohUkw1
 img: icons/commodities/biological/foot-amphibian-green.webp
 name: Grippli
@@ -34,22 +34,21 @@ system:
     value: >-
       <h2>Starting
       Age</h2><table><thead><tr><th>Adulthood</th><th>Intuitive<sup>1</sup></th><th>Self-Taught<sup>2</sup></th><th>Trained<sup>3</sup></th></tr></thead><tbody><tr><td>12
-      years</td><td><p>+1d4 years<br />(13 – 16 years)</p></td><td><p>+1d6
-      years<br />(13 – 18 years)</p></td><td><p>+2d6 years<br />(14 – 24
+      years</td><td><p>+1d4 years<br>(13 – 16 years)</p></td><td><p>+1d6
+      years<br>(13 – 18 years)</p></td><td><p>+2d6 years<br>(14 – 24
       years)</p></td></tr></tbody></table><p><sup>1</sup> This category includes
-      barbarians, oracles, rogues, and sorcerers.<br /><sup>2</sup> This
-      category includes bards, cavaliers, fighters, gunslingers, paladins,
-      rangers, summoners, and witches.<br /><sup>3</sup> This category includes
-      alchemists, clerics, druids, inquisitors, magi, monks, and
-      wizards.</p><h2>Height and
+      barbarians, oracles, rogues, and sorcerers.<br><sup>2</sup> This category
+      includes bards, cavaliers, fighters, gunslingers, paladins, rangers,
+      summoners, and witches.<br><sup>3</sup> This category includes alchemists,
+      clerics, druids, inquisitors, magi, monks, and wizards.</p><h2>Height and
       Weight</h2><table><thead><tr><th>Gender</th><th>Base Height</th><th>Height
       Modifier</th><th>Base Weight</th><th>Weight
       Modifier</th></tr></thead><tbody><tr><td>Male</td><td>1 ft. 7
-      in.</td><td><p>+2d4 in.<br />(1 ft 9 in. – 2 ft. 3 in.)</p></td><td>25
-      lbs.</td><td><p>+(2d4 lbs.)<br />(27 – 33
+      in.</td><td><p>+2d4 in.<br>(1 ft 9 in. – 2 ft. 3 in.)</p></td><td>25
+      lbs.</td><td><p>+(2d4 lbs.)<br>(27 – 33
       lbs.)</p></td></tr><tr><td>Female</td><td>1 ft. 5 in.</td><td><p>+2d4
-      in.<br />(1 ft. 7 in. – 2 ft. 1 in.)</p></td><td>20 lbs.</td><td><p>+(2d4
-      lbs.)<br />(22 – 28 lbs.)</p></td></tr></tbody></table><h2>Standard Racial
+      in.<br>(1 ft. 7 in. – 2 ft. 1 in.)</p></td><td>20 lbs.</td><td><p>+(2d4
+      lbs.)<br>(22 – 28 lbs.)</p></td></tr></tbody></table><h2>Standard Racial
       Traits</h2><ul><li><strong>Ability Score Modifier</strong>: Gripplis are
       nimble and alert, but spindly. They gain +2 <em>Dexterity</em>, +2
       <em>Wisdom</em>, and –2 <em>Strength</em>.</li><li><strong>Type</strong>:
