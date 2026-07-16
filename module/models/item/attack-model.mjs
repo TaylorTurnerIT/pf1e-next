@@ -75,7 +75,7 @@ export class AttackModel extends ActionItemModel {
 
     if (source.properties && !Array.isArray(source.properties)) {
       source.properties = Object.entries(source.properties)
-        .filter((_, enabled) => enabled)
+        .filter(([_, enabled]) => enabled)
         .map(([key]) => key);
     }
 
