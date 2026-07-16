@@ -1773,7 +1773,7 @@ export class ItemPF extends foundry.documents.Item {
     }
 
     // Append identified description if it can be shown
-    if (this.system.isPhysical && this.system.showIdentified) {
+    if (this.system.isPhysical && this.system.showIdentified && this.system.description.identified) {
       const blockQuote = document.createElement("blockquote");
       blockQuote.className = "identified-properties";
       const identifiedDescription = await this.getDescription({

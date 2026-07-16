@@ -895,7 +895,7 @@ function refreshContainers() {
 Hooks.on(
   "renderChatMessageHTML",
   /**
-   * @param {ChatMessage} cm - Chat message instance
+   * @param {pf1.documents.ChatMessagePF} cm - Chat message instance
    * @param {HTMLElement} html - HTML element
    * @param {object} options - Render options
    */
@@ -908,7 +908,8 @@ Hooks.on(
 
     // Display placeholder if no description is present.
     const desc = html.querySelector(".card-content .item-description");
-    if (desc && !desc.textContent.trim()) {
+    const hasDesc = Boolean(desc?.textContent.trim().length);
+    if (desc && !hasDesc) {
       desc.append(game.i18n.localize("PF1.NoDescription"));
     }
 
@@ -923,7 +924,7 @@ Hooks.on(
 
     // Automatically collapse the content if user has enabled it
     const autoCollapse = game.settings.get("pf1", "autoCollapseItemCards");
-    if (autoCollapse) {
+    if (autoCollapse && hasDesc) {
       const keepHeader = game.settings.get("pf1", "keepCardHeader");
       const desc = html.querySelector(".card-content .description-body");
       if (keepHeader && desc) desc?.classList.add("hidden");
