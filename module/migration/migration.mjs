@@ -546,6 +546,7 @@ export async function migrateCompendium(
   pack,
   { unlock = false, fast = true, server = false, prune = false, marker = true, noHooks = false, _tracker } = {},
 ) {
+  const t0 = performance.now();
   if (typeof pack === "string") {
     pack = game.packs.get(pack);
     if (!pack) throw new Error(`Compendium "${pack}" not found.`);
@@ -723,7 +724,9 @@ export async function migrateCompendium(
 
   if (!noHooks) Hooks.callAll("pf1MigrationFinished", { scope: "pack", collection: pack });
 
-  console.log(`PF1 | Migration | Pack: ${pack.collection} | Complete!`);
+  const t1 = performance.now();
+  const t = Math.round((t1 - t0) / 100) / 10;
+  console.log(`PF1 | Migration | Pack: ${pack.collection} | Complete! (in ${t} s)`);
 }
 
 /**
