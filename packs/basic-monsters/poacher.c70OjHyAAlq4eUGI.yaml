@@ -1600,7 +1600,7 @@ system:
     swm: {}
     umd: {}
   spells:
-    primary:
+    ranger:
       ability: wis
       abilityScoreBonusSlots: true
       asf: false

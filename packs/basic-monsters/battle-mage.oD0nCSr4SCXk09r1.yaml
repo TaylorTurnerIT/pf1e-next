@@ -1738,7 +1738,7 @@ items:
       sources:
         - id: PZO1110
           pages: '314'
-      spellbook: primary
+      spellbook: wizard
       sr: false
       subschool:
         - figment
@@ -1818,7 +1818,7 @@ items:
       sources:
         - id: PZO1110
           pages: '337'
-      spellbook: primary
+      spellbook: wizard
     type: spell
   - _id: snNUEeTUFybc0a80
     _key: '!actors.items!oD0nCSr4SCXk09r1.snNUEeTUFybc0a80'
@@ -1898,7 +1898,7 @@ items:
       sources:
         - id: PZO1110
           pages: '309'
-      spellbook: primary
+      spellbook: wizard
     type: spell
   - _id: urVFoxDdeq4w2ZUB
     _key: '!actors.items!oD0nCSr4SCXk09r1.urVFoxDdeq4w2ZUB'
@@ -1963,7 +1963,7 @@ items:
       sources:
         - id: PZO1110
           pages: '342'
-      spellbook: primary
+      spellbook: wizard
       sr: false
     type: spell
   - _id: CoaI7PGuJFeX27pu
@@ -2033,7 +2033,7 @@ items:
       sources:
         - id: PZO1110
           pages: '343'
-      spellbook: primary
+      spellbook: wizard
     type: spell
   - _id: 44Dh2PqfE9g3Mh3J
     _key: '!actors.items!oD0nCSr4SCXk09r1.44Dh2PqfE9g3Mh3J'
@@ -2105,7 +2105,7 @@ items:
       sources:
         - id: PZO1110
           pages: '264'
-      spellbook: primary
+      spellbook: wizard
       subschool:
         - compulsion
       uses:
@@ -2218,7 +2218,7 @@ items:
       sources:
         - id: PZO1110
           pages: '267'
-      spellbook: primary
+      spellbook: wizard
       sr: false
       uses:
         cost: '0'
@@ -2302,7 +2302,7 @@ items:
       sources:
         - id: PZO1110
           pages: '304'
-      spellbook: primary
+      spellbook: wizard
       sr: false
       uses:
         cost: '0'
@@ -2380,7 +2380,7 @@ items:
       sources:
         - id: PZO1110
           pages: '334'
-      spellbook: primary
+      spellbook: wizard
       uses:
         cost: '0'
     type: spell
@@ -2581,7 +2581,7 @@ system:
     swm: {}
     umd: {}
   spells:
-    primary:
+    wizard:
       ability: int
       abilityScoreBonusSlots: true
       asf: true

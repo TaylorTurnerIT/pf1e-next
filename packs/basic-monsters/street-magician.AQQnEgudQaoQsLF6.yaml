@@ -1675,7 +1675,7 @@ items:
       sources:
         - id: PZO1110
           pages: '254'
-      spellbook: primary
+      spellbook: wizard
       subschool:
         - charm
     type: spell
@@ -1749,7 +1749,7 @@ items:
       sources:
         - id: PZO1110
           pages: '256'
-      spellbook: primary
+      spellbook: wizard
       subschool:
         - pattern
     type: spell
@@ -1833,7 +1833,7 @@ items:
       sources:
         - id: PZO1110
           pages: '291'
-      spellbook: primary
+      spellbook: wizard
       sr: false
       subschool:
         - creation
@@ -1914,7 +1914,7 @@ items:
       sources:
         - id: PZO1110
           pages: '344'
-      spellbook: primary
+      spellbook: wizard
       subschool:
         - compulsion
     type: spell
@@ -1985,7 +1985,7 @@ items:
       sources:
         - id: PZO1110
           pages: '263'
-      spellbook: primary
+      spellbook: wizard
       sr: false
       uses:
         cost: '0'
@@ -2063,7 +2063,7 @@ items:
       sources:
         - id: PZO1110
           pages: '289'
-      spellbook: primary
+      spellbook: wizard
       sr: false
       subschool:
         - figment
@@ -2128,7 +2128,7 @@ items:
       sources:
         - id: PZO1110
           pages: '306'
-      spellbook: primary
+      spellbook: wizard
       sr: false
       uses:
         cost: '0'
@@ -2184,7 +2184,7 @@ items:
       sources:
         - id: PZO1110
           pages: '346'
-      spellbook: spelllike
+      spellbook: sl
       sr: false
     type: spell
   - _id: wrs2T5woLqRrFqeq
@@ -2254,7 +2254,7 @@ items:
       sources:
         - id: PZO1110
           pages: '263'
-      spellbook: spelllike
+      spellbook: sl
       sr: false
     type: spell
   - _id: 1ounRIkcVkRe54w4
@@ -2330,7 +2330,7 @@ items:
       sources:
         - id: PZO1110
           pages: '289'
-      spellbook: spelllike
+      spellbook: sl
       sr: false
       subschool:
         - figment
@@ -2403,7 +2403,7 @@ items:
       sources:
         - id: PZO1110
           pages: '325'
-      spellbook: spelllike
+      spellbook: sl
       sr: false
     type: spell
   - _id: rRt3SxkzaVCVepWJ
@@ -2698,7 +2698,27 @@ system:
     swm: {}
     umd: {}
   spells:
-    primary:
+    sl:
+      ability: int
+      abilityScoreBonusSlots: false
+      asf: true
+      autoSlots: false
+      casterType: low
+      class: _hd
+      domainSlotValue: 0
+      hasCantrips: true
+      kind: arcane
+      levels:
+        '0':
+          base: 3
+        '1':
+          base: 1
+      mode: prepared
+      name: Spell-like
+      spellPoints:
+        useSystem: false
+        value: 0
+    wizard:
       ability: int
       abilityScoreBonusSlots: true
       asf: true
@@ -2708,22 +2728,6 @@ system:
       domainSlotValue: 0
       hasCantrips: true
       kind: arcane
-      mode: prepared
-    spelllike:
-      ability: int
-      abilityScoreBonusSlots: true
-      asf: true
-      autoSlots: false
-      casterType: low
-      class: ''
-      domainSlotValue: null
-      hasCantrips: true
-      kind: arcane
-      levels:
-        '0':
-          base: 3
-        '1':
-          base: 1
       mode: prepared
   traits:
     ageCategory: adult

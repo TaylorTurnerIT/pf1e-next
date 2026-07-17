@@ -1043,7 +1043,7 @@ items:
       sources:
         - id: PZO1110
           pages: '263'
-      spellbook: primary
+      spellbook: alchemist
       subschool:
         - healing
     type: spell
@@ -1136,7 +1136,7 @@ items:
       sources:
         - id: PZO1110
           pages: 277, 278
-      spellbook: primary
+      spellbook: alchemist
     type: spell
   - _id: W0CBAITIAw2FX3hO
     _key: '!actors.items!VTkTFJcOG7KjXxIH.W0CBAITIAw2FX3hO'
@@ -1617,7 +1617,7 @@ items:
       sources:
         - id: PZO1110
           pages: '363'
-      spellbook: primary
+      spellbook: alchemist
       sr: false
     type: spell
   - _id: rbNIeXj0yoOOyvVd
@@ -1682,7 +1682,7 @@ items:
           pages: '234'
         - id: PZO9062
           pages: '75'
-      spellbook: primary
+      spellbook: alchemist
     type: spell
   - _id: zjfPSQ8Gc7TbJwiG
     _key: '!actors.items!VTkTFJcOG7KjXxIH.zjfPSQ8Gc7TbJwiG'
@@ -1934,7 +1934,7 @@ system:
     swm: {}
     umd: {}
   spells:
-    primary:
+    alchemist:
       ability: int
       abilityScoreBonusSlots: true
       asf: false

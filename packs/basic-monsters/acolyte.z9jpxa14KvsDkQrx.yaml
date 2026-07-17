@@ -1397,7 +1397,7 @@ items:
       sources:
         - id: PZO1110
           pages: '249'
-      spellbook: primary
+      spellbook: cleric
       subschool:
         - compulsion
     type: spell
@@ -1479,7 +1479,7 @@ items:
       sources:
         - id: PZO1110
           pages: '256'
-      spellbook: primary
+      spellbook: cleric
       subschool:
         - compulsion
     type: spell
@@ -1590,7 +1590,7 @@ items:
       sources:
         - id: PZO1110
           pages: '263'
-      spellbook: primary
+      spellbook: cleric
       subschool:
         - healing
     type: spell
@@ -1657,7 +1657,7 @@ items:
       sources:
         - id: PZO1110
           pages: '292'
-      spellbook: primary
+      spellbook: cleric
       uses:
         cost: '0'
     type: spell
@@ -1734,7 +1734,7 @@ items:
       sources:
         - id: PZO1110
           pages: '334'
-      spellbook: primary
+      spellbook: cleric
       uses:
         cost: '0'
     type: spell
@@ -1792,7 +1792,7 @@ items:
       sources:
         - id: PZO1110
           pages: '365'
-      spellbook: primary
+      spellbook: cleric
       uses:
         cost: '0'
     type: spell
@@ -1915,7 +1915,7 @@ system:
     swm: {}
     umd: {}
   spells:
-    primary:
+    cleric:
       ability: wis
       abilityScoreBonusSlots: true
       asf: false
