@@ -172,7 +172,6 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
             { id: "background", label: "PF1.SkillTypeBackground" },
           ];
         }
-
         break;
       }
     }

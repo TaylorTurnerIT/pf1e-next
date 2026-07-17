@@ -50,6 +50,7 @@ export default [
       "@stylistic/keyword-spacing": ["error", { before: true }],
       "@stylistic/object-curly-spacing": ["error", "always", { emptyObjects: "never" }],
       "@stylistic/space-before-blocks": "error",
+      "@stylistic/padding-line-between-statements": ["error", { blankLine: "never", prev: "block-like", next: "break" }],
     },
   },
   js.configs.recommended,

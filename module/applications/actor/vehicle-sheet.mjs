@@ -349,7 +349,6 @@ export class VehicleSheetPF extends ActorSheetPF {
         const isMetricDist = pf1.settings.distance.metric;
         const tU = isMetricDist ? pf1.config.measureUnitsShort.m : pf1.config.measureUnitsShort.ft;
         paths.push({ path: "@details.acceleration", value: tD, unit: tU });
-
         break;
       }
       case "currentSpeed": {
@@ -368,7 +367,6 @@ export class VehicleSheetPF extends ActorSheetPF {
         const [oD] = pf1.utils.convertDistance(speedOverland.speed);
         const oU = isMetricDist ? pf1.config.measureUnitsShort.km : pf1.config.measureUnitsShort.mi;
         paths.push({ path: "@details.currentSpeedOverland", value: oD, unit: oU });
-
         break;
       }
       case "maxSpeed": {
@@ -387,7 +385,6 @@ export class VehicleSheetPF extends ActorSheetPF {
         const [oD] = pf1.utils.convertDistance(speedOverland.speed);
         const oU = isMetricDist ? pf1.config.measureUnitsShort.km : pf1.config.measureUnitsShort.mi;
         paths.push({ path: "@details.maxSpeedOverland", value: oD, unit: oU });
-
         break;
       }
       default:

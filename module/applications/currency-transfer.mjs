@@ -183,7 +183,6 @@ export class CurrencyTransfer extends api.HandlebarsApplicationMixin(api.Applica
         context.labels = {
           baseline: `PF1.Currency.Inline.${standard}`,
         };
-
         break;
       }
       case "footer":

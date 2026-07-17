@@ -407,7 +407,6 @@ export class ItemPF extends foundry.documents.Item {
               promises.push(p);
             }
           }
-
           break;
         }
         case "buff": {
@@ -544,7 +543,6 @@ export class ItemPF extends foundry.documents.Item {
             const p = item.system._onLevelChange?.(prevLevel, 0, { event: "delete" });
             promises.push(p);
           }
-
           break;
         }
       }

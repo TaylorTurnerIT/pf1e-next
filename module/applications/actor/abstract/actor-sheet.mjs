@@ -2236,7 +2236,6 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
               { path: `@spells.${bookId}.spellPoints.value`, value: spellbook.spellPoints.value },
               { path: `@spells.${bookId}.spellPoints.max`, value: spellbook.spellPoints.max },
             );
-
             break;
           case "slots": {
             hint = game.i18n.localize("PF1.SpellsTotalEachDay");
@@ -2282,7 +2281,6 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
               untyped: true,
               sources: slotSources,
             });
-
             break;
           }
         }
@@ -2378,7 +2376,6 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
             );
 
             notes = [...(await getNotes("attack")), ...(await getNotes(subTarget))];
-
             break;
           }
         }
