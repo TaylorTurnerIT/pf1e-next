@@ -128,8 +128,18 @@ if (process.argv[1] === __filename) {
     .command({
       command: "compile [packs...]",
       describe: "Compile yaml files from source into Foundry database.",
+      builder: (yargs) =>
+        yargs
+          // Limit compiling to certain packs
+          .positional("packs", { describe: "Limit compilation to the defined packs", type: "string" })
+          // Option to overwrite the default `reset` option
+          .option("live", {
+            alias: "l",
+            type: "boolean",
+            description: "Copy to dist (live packs) also.",
+          }),
       handler: async (argv) => {
-        await compilePacks(argv.packs);
+        await compilePacks(argv.packs, { live: argv.live });
       },
     })
     .help()
@@ -819,9 +829,11 @@ function enforceTemplate(object, template, options = {}) {
  * Compiles all directories in {@link PACK_SRC} into dbs in {@link PACK_PUBLIC}
  *
  * @param {string[]} packs
+ * @param {object} [options]
+ * @param {boolean} [options.live]
  * @returns {Promise<void>}
  */
-async function compilePacks(packs = null) {
+async function compilePacks(packs = null, { live = false } = {}) {
   logger.info("Compiling packs...");
   const t0 = performance.now();
   const DEST = resolvePublic();
@@ -848,7 +860,7 @@ async function compilePacks(packs = null) {
     packs = knownPacks;
   }
 
-  await Promise.all(packs.map((d) => compilePack(d)));
+  await Promise.all(packs.map((d) => compilePack(d, { live })));
   const t1 = performance.now();
   const t = Math.floor((t1 - t0) * 10) / 10;
   logger.info("Pack compilation complete" + pc.dim(` (${t} ms)`));
@@ -859,13 +871,20 @@ async function compilePacks(packs = null) {
  * with the directory's name in {@link PACK_DEST}
  *
  * @param {string} name - Name of the db
+ * @param {object} [options]
+ * @param {boolean} [options.live]
  * @returns {Promise<void>}
  */
-async function compilePack(name) {
+async function compilePack(name, { live = false } = {}) {
   const dn = PACK_DEST.replace("dist/", "");
   logger.info(`Compiling ${pc.dim(dn + "/")}${pc.bold(name)}`);
 
   const target = resolvePublic(name);
   if (fs.existsSync(target)) await fsp.rm(target, { recursive: true });
   await fvtt.compilePack(resolveSource(name), target, { recursive: true, yaml: true });
+
+  if (live) {
+    logger.info(pc.dim(`CC to ${PACK_LIVE}`));
+    fsp.cp(target, resolveDist(name), { recursive: true });
+  }
 }
