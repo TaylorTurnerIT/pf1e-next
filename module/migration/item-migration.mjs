@@ -169,8 +169,9 @@ async function _migrateData(item, { marker = true, prune = false, mutate = false
   const effectUpdates = _migrateActiveEffects(itemData, { mutate });
 
   // Ensure type shift works
-  if (origType !== updateData.type && !mustReplace) {
+  if (updateData.type && origType !== updateData.type && !mustReplace) {
     updateData.system = foundry.utils.mergeObject(itemData.system, systemUpdate, { applyOperators: true });
+    systemUpdate = updateData.system;
     mustReplace = true;
   }
 
