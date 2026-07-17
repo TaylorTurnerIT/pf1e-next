@@ -1,14 +1,14 @@
 _id: 1bVX2NlPu6sxQxpg
 _key: '!actors!1bVX2NlPu6sxQxpg'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/items/weapons/club.PNG
 items:
   - _id: 5tYN4ah1BBghlXJs
     _key: '!actors.items!1bVX2NlPu6sxQxpg.5tYN4ah1BBghlXJs'
     _stats:
       compendiumSource: Compendium.pf1.races.Item.e6IaBxKgMxy1yKlr
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/races/human.jpg
     name: Human
     system:
@@ -36,22 +36,22 @@ items:
         value: >-
           <h2>Starting
           Age</h2><table><thead><tr><th>Adulthood</th><th>Intuitive<sup>1</sup></th><th>Self-Taught<sup>2</sup></th><th>Trained<sup>3</sup></th></tr></thead><tbody><tr><td>15
-          years</td><td><p>+1d4 years<br />(16 – 19 years)</p></td><td><p>+1d6
-          years<br />(16 – 21 years)</p></td><td><p>+2d6 years<br />(17 – 27
+          years</td><td><p>+1d4 years<br>(16 – 19 years)</p></td><td><p>+1d6
+          years<br>(16 – 21 years)</p></td><td><p>+2d6 years<br>(17 – 27
           years)</p></td></tr></tbody></table><p><sup>1</sup> This category
-          includes barbarians, oracles, rogues, and sorcerers.<br /><sup>2</sup>
+          includes barbarians, oracles, rogues, and sorcerers.<br><sup>2</sup>
           This category includes bards, cavaliers, fighters, gunslingers,
-          paladins, rangers, summoners, and witches.<br /><sup>3</sup> This
+          paladins, rangers, summoners, and witches.<br><sup>3</sup> This
           category includes alchemists, clerics, druids, inquisitors, magi,
           monks, and wizards.</p><h2>Height and
           Weight</h2><table><thead><tr><th>Gender</th><th>Base
           Height</th><th>Height Modifier</th><th>Base Weight</th><th>Weight
           Modifier</th></tr></thead><tbody><tr><td>Male</td><td>4 ft. 10
-          in.</td><td><p>+2d10 in.<br />(5 ft – 6 ft. 6 in.)</p></td><td>120
-          lbs.</td><td><p>+(2d10×5 lbs.)<br />(130 – 220
+          in.</td><td><p>+2d10 in.<br>(5 ft – 6 ft. 6 in.)</p></td><td>120
+          lbs.</td><td><p>+(2d10×5 lbs.)<br>(130 – 220
           lbs.)</p></td></tr><tr><td>Female</td><td>4 ft. 5 in.</td><td><p>+2d10
-          in.<br />(4 ft. 7 in. – 6 ft. 1 in.)</p></td><td>85
-          lbs.</td><td><p>+(2d10×5 lbs.)<br />(95 – 185
+          in.<br>(4 ft. 7 in. – 6 ft. 1 in.)</p></td><td>85
+          lbs.</td><td><p>+(2d10×5 lbs.)<br>(95 – 185
           lbs.)</p></td></tr></tbody></table><h2>Standard Racial
           Traits</h2><ul><li><strong>Ability Score Modifiers</strong>: Human
           characters gain a +2 <em>racial bonus</em> to one ability score of
@@ -88,7 +88,7 @@ items:
     _key: '!actors.items!1bVX2NlPu6sxQxpg.FqNrXqpzNsMghiqZ'
     _stats:
       compendiumSource: Compendium.pf1.classes.Item.KfcnHrgAMpBhScKB
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/weapons/club.PNG
     name: Warrior
     system:
@@ -142,7 +142,7 @@ items:
     _key: '!actors.items!1bVX2NlPu6sxQxpg.dTfZms34p8323Ys6'
     _stats:
       compendiumSource: Compendium.pf1.feats.Item.JreaiTHdyWFNj3Tb
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/feats/dodge.jpg
     name: Dodge
     system:
@@ -171,7 +171,7 @@ items:
     _key: '!actors.items!1bVX2NlPu6sxQxpg.tgtlRgVV2bkVr6Pq'
     _stats:
       compendiumSource: Compendium.pf1.feats.Item.8rsFtye3PwM6CKli
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/feats/point-blank-shot.jpg
     name: Point-Blank Shot
     system:
@@ -186,9 +186,9 @@ items:
           <p><em>You are especially accurate when making ranged attacks against
           close targets.</em></p><p><strong>Benefits</strong>: You get a +1
           bonus on attack and damage rolls with ranged weapons at ranges of up
-          to 30 feet.</p><p><b>Combat Trick</b><br />You can spend up to 6
-          stamina points to increase this feat's range by 5 feet for each
-          stamina point you spent.</p>
+          to 30 feet.</p><p><b>Combat Trick</b><br>You can spend up to 6 stamina
+          points to increase this feat's range by 5 feet for each stamina point
+          you spent.</p>
       sources:
         - id: PZO1110
           pages: 116, 131
@@ -200,7 +200,7 @@ items:
     _key: '!actors.items!1bVX2NlPu6sxQxpg.0HgWxq0YtliMuJ8M'
     _stats:
       compendiumSource: Compendium.pf1.armors-and-shields.Item.xeuREriTfdZR1yCD
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/armor/studded-leather.PNG
     name: Studded Leather Armor
     system:
@@ -226,7 +226,9 @@ items:
       hardness: 2
       hp:
         base: 15
-      price: 25
+      price:
+        base: 25
+        unit: gp
       slot: armor
       sources:
         - id: PZO1110
@@ -240,7 +242,7 @@ items:
     _key: '!actors.items!1bVX2NlPu6sxQxpg.WqLcMDB5mZmROBpc'
     _stats:
       compendiumSource: Compendium.pf1.armors-and-shields.Item.gsE0PAOmCwivue5A
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/armor/buckler.PNG
     name: Buckler
     system:
@@ -267,7 +269,9 @@ items:
       hardness: 10
       hp:
         base: 5
-      price: 5
+      price:
+        base: 5
+        unit: gp
       slot: shield
       sources:
         - id: PZO1110
@@ -281,7 +285,7 @@ items:
     _key: '!actors.items!1bVX2NlPu6sxQxpg.336nhRjQZSskjZWJ'
     _stats:
       compendiumSource: Compendium.pf1.weapons-and-ammo.Item.23HXFjpPnuLFOylm
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/weapons/arrow.PNG
     name: Arrow
     system:
@@ -296,7 +300,9 @@ items:
       hardness: 5
       hp:
         base: 1
-      price: 0.05
+      price:
+        base: 0.05
+        unit: gp
       quantity: 20
       sources:
         - id: PZO1110
@@ -305,14 +311,16 @@ items:
           pages: '22'
       subType: arrow
       unidentified:
-        price: 0.05
+        price:
+          base: 0.05
+          unit: gp
       weight:
         value: 0.15
     type: ammo
   - _id: XzIywZCzmIa2p2Mk
     _key: '!actors.items!1bVX2NlPu6sxQxpg.XzIywZCzmIa2p2Mk'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/skills/light_07.jpg
     name: Boon
     system:
@@ -332,7 +340,7 @@ items:
     _key: '!actors.items!1bVX2NlPu6sxQxpg.lZIs74ZipXZQeEJT'
     _stats:
       compendiumSource: Compendium.pf1.weapons-and-ammo.Item.LA6TC5679iOXDNwq
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/weapons/rapier.PNG
     name: Rapier
     system:
@@ -381,9 +389,11 @@ items:
       material:
         base:
           value: steel
-      price: 20
+      price:
+        base: 20
+        unit: gp
       properties:
-        fin: true
+        - fin
       sources:
         - id: PZO1110
           pages: 142, 148
@@ -400,7 +410,7 @@ items:
     _key: '!actors.items!1bVX2NlPu6sxQxpg.TFaG9YC4Vi260iWX'
     _stats:
       compendiumSource: Compendium.pf1.weapons-and-ammo.Item.mkwz0g7RwRwWkFkN
-      coreVersion: '13.351'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/weapons/sap.png
     name: Sap
     system:
@@ -448,10 +458,12 @@ items:
       material:
         base:
           value: steel
-      price: 1
+      price:
+        base: 1
+        unit: gp
       properties:
-        fin: true
-        nnl: true
+        - fin
+        - nnl
       sources:
         - id: PZO1110
           pages: '142'
@@ -468,7 +480,7 @@ items:
     _key: '!actors.items!1bVX2NlPu6sxQxpg.u0Fc1HrtfWVLxGxH'
     _stats:
       compendiumSource: Compendium.pf1.weapons-and-ammo.Item.msTiRxZVnecbPCA8
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/weapons/longbow.PNG
     name: Composite Longbow (+1 Str)
     system:
@@ -537,7 +549,9 @@ items:
       material:
         base:
           value: wood
-      price: 100
+      price:
+        base: 100
+        unit: gp
       sources:
         - id: PZO1110
           pages: 143, 147
@@ -555,7 +569,7 @@ items:
   - _id: dTXjvGjF8Z7jSbQd
     _key: '!actors.items!1bVX2NlPu6sxQxpg.dTXjvGjF8Z7jSbQd'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/weapons/rapier.PNG
     name: Rapier
     system:
@@ -596,7 +610,7 @@ items:
   - _id: 0GX0zPSk3BC97U8z
     _key: '!actors.items!1bVX2NlPu6sxQxpg.0GX0zPSk3BC97U8z'
     _stats:
-      coreVersion: '13.351'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/weapons/sap.png
     name: Sap
     system:
@@ -639,7 +653,7 @@ items:
   - _id: RB2Fd6DGkB9J4jb1
     _key: '!actors.items!1bVX2NlPu6sxQxpg.RB2Fd6DGkB9J4jb1'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/weapons/longbow.PNG
     name: Composite Longbow
     system:
@@ -692,7 +706,7 @@ items:
     _key: '!actors.items!1bVX2NlPu6sxQxpg.6a6IgswLzVIOCaAJ'
     _stats:
       compendiumSource: Compendium.pf1.items.Item.4W6kOYg7pgIHhnrg
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: icons/environment/creatures/horse-brown.webp
     name: Horse, light (combat trained)
     system:
@@ -709,7 +723,9 @@ items:
       equipped: false
       hp:
         base: 15
-      price: 110
+      price:
+        base: 110
+        unit: gp
       sources:
         - id: PZO1123
           pages: '81'

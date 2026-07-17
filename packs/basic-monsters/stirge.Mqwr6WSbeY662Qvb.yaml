@@ -1,14 +1,14 @@
 _id: Mqwr6WSbeY662Qvb
 _key: '!actors!Mqwr6WSbeY662Qvb'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/red_19.jpg
 items:
   - _id: OZQZFUH5KJpfRkye
     _key: '!actors.items!Mqwr6WSbeY662Qvb.OZQZFUH5KJpfRkye'
     _stats:
       compendiumSource: Compendium.pf1.racial-hd.Item.AjUleVwKSsSaDI4N
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/skills/green_13.jpg
     name: Magical Beast
     system:
@@ -83,7 +83,7 @@ items:
     _key: '!actors.items!Mqwr6WSbeY662Qvb.NBzvKVdAYFUQsZNF'
     _stats:
       compendiumSource: Compendium.pf1.feats.Item.vWiTqHC4Y3Xn1Pme
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/feats/weapon-finesse.jpg
     name: Weapon Finesse
     system:
@@ -107,7 +107,7 @@ items:
   - _id: fFyyUAIuU5ISR4Px
     _key: '!actors.items!Mqwr6WSbeY662Qvb.fFyyUAIuU5ISR4Px'
     _stats:
-      coreVersion: '13.351'
+      coreVersion: '14.365'
     img: systems/pf1/icons/skills/blood_05.jpg
     name: Touch
     system:
@@ -134,7 +134,7 @@ items:
   - _id: UwmDYgwda6BGsH7B
     _key: '!actors.items!Mqwr6WSbeY662Qvb.UwmDYgwda6BGsH7B'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/skills/blood_07.jpg
     name: Attach
     system:
@@ -162,7 +162,7 @@ items:
   - _id: Cw10hlnmvejJz6mQ
     _key: '!actors.items!Mqwr6WSbeY662Qvb.Cw10hlnmvejJz6mQ'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/skills/blood_09.jpg
     name: Blood Drain
     system:
@@ -199,7 +199,7 @@ items:
   - _id: ssjENYwvDD4kZ14H
     _key: '!actors.items!Mqwr6WSbeY662Qvb.ssjENYwvDD4kZ14H'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/skills/affliction_01.jpg
     name: Diseased
     system:
@@ -223,7 +223,7 @@ items:
     _key: '!actors.items!Mqwr6WSbeY662Qvb.y5pemrdnq7YuNwAE'
     _stats:
       compendiumSource: Compendium.pf1.monster-abilities.Item.ePCw9eVAidI9uc5I
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: icons/creatures/eyes/lizard-single-slit-pink.webp
     name: Scent
     system:

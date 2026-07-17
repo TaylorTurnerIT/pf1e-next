@@ -1,14 +1,14 @@
 _id: VTkTFJcOG7KjXxIH
 _key: '!actors!VTkTFJcOG7KjXxIH'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/items/potions/unique-3.jpg
 items:
   - _id: B9x5DowlQy8ZoBEN
     _key: '!actors.items!VTkTFJcOG7KjXxIH.B9x5DowlQy8ZoBEN'
     _stats:
       compendiumSource: Compendium.pf1.races.Item.bOv30pyHB1gFbSTj
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/races/goblin.png
     name: Goblin
     system:
@@ -46,22 +46,22 @@ items:
         value: >-
           <h2>Starting
           Age</h2><table><thead><tr><th>Adulthood</th><th>Intuitive<sup>1</sup></th><th>Self-Taught<sup>2</sup></th><th>Trained<sup>3</sup></th></tr></thead><tbody><tr><td>12
-          years</td><td><p>+1d4 years<br />(13 – 16 years)</p></td><td><p>+1d6
-          years<br />(13 – 18 years)</p></td><td><p>+2d6 years<br />(14 – 24
+          years</td><td><p>+1d4 years<br>(13 – 16 years)</p></td><td><p>+1d6
+          years<br>(13 – 18 years)</p></td><td><p>+2d6 years<br>(14 – 24
           years)</p></td></tr></tbody></table><p><sup>1</sup> This category
-          includes barbarians, oracles, rogues, and sorcerers.<br /><sup>2</sup>
+          includes barbarians, oracles, rogues, and sorcerers.<br><sup>2</sup>
           This category includes bards, cavaliers, fighters, gunslingers,
-          paladins, rangers, summoners, and witches.<br /><sup>3</sup> This
+          paladins, rangers, summoners, and witches.<br><sup>3</sup> This
           category includes alchemists, clerics, druids, inquisitors, magi,
           monks, and wizards.</p><h2>Height and
           Weight</h2><table><thead><tr><th>Gender</th><th>Base
           Height</th><th>Height Modifier</th><th>Base Weight</th><th>Weight
           Modifier</th></tr></thead><tbody><tr><td>Male</td><td>2 ft. 8
-          in.</td><td><p>+2d4 in.<br />(2 ft 10 in. – 3 ft. 4
-          in.)</p></td><td>30 lbs.</td><td><p>+(2d4 lbs.)<br />(32 – 38
+          in.</td><td><p>+2d4 in.<br>(2 ft 10 in. – 3 ft. 4 in.)</p></td><td>30
+          lbs.</td><td><p>+(2d4 lbs.)<br>(32 – 38
           lbs.)</p></td></tr><tr><td>Female</td><td>2 ft. 6 in.</td><td><p>+2d4
-          in.<br />(2 ft. 8 in. – 3 ft. 2 in.)</p></td><td>25
-          lbs.</td><td><p>+(2d4 lbs.)<br />(27 – 33
+          in.<br>(2 ft. 8 in. – 3 ft. 2 in.)</p></td><td>25
+          lbs.</td><td><p>+(2d4 lbs.)<br>(27 – 33
           lbs.)</p></td></tr></tbody></table><h2>Standard Racial
           Traits</h2><ul><li><strong>Ability Score Modifiers</strong>: Goblins
           are fast, but weak and unpleasant to be around. They gain +4
@@ -104,7 +104,7 @@ items:
     _key: '!actors.items!VTkTFJcOG7KjXxIH.w0tDBiKYoUHpN5CT'
     _stats:
       compendiumSource: Compendium.pf1.classes.Item.JcaqlAawhf14q1lq
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     flags:
       pf1:
         links:
@@ -236,7 +236,7 @@ items:
     _key: '!actors.items!VTkTFJcOG7KjXxIH.c08rIriOtpcBOWqN'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.7GNdI4zKfTcxNCk4
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/potions/magic-yellow.jpg
     name: Alchemy
     system:
@@ -334,7 +334,7 @@ items:
     _key: '!actors.items!VTkTFJcOG7KjXxIH.Oh68x3o9hNMkck2r'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.7gHiZBNHjwefbBLI
-      coreVersion: '13.351'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/inventory/bomb.jpg
     name: Bomb
     system:
@@ -445,7 +445,7 @@ items:
     _key: '!actors.items!VTkTFJcOG7KjXxIH.47nELQjXdArfntMv'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.afQ1oDc64797Cyq8
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/potions/minor-red.jpg
     name: Brew Potion
     system:
@@ -482,7 +482,7 @@ items:
     _key: '!actors.items!VTkTFJcOG7KjXxIH.jw8cRNQMe4TmqMyw'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.zrTVb83VhkFnEv6G
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/potions/unique-7.jpg
     name: Mutagen
     system:
@@ -562,7 +562,7 @@ items:
     _key: '!actors.items!VTkTFJcOG7KjXxIH.UgpXrAY5exwKjmKa'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.jlvZK3xsfsDC358a
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/weapons/wrist-launcher.PNG
     name: Throw Anything
     system:
@@ -599,7 +599,7 @@ items:
     _key: '!actors.items!VTkTFJcOG7KjXxIH.buNzSazZg1U6chVD'
     _stats:
       compendiumSource: Compendium.pf1.items.Item.3cF2AyPBjbB8ckon
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     flags:
       pf1:
         source: Compendium.pf1.class-abilities.Item.7GNdI4zKfTcxNCk4
@@ -618,7 +618,9 @@ items:
       equipped: false
       hp:
         base: 10
-      price: 15
+      price:
+        base: 15
+        unit: gp
       sources:
         - id: PZO1123
           pages: '77'
@@ -630,7 +632,7 @@ items:
     _key: '!actors.items!VTkTFJcOG7KjXxIH.uDtRTU2Rg321Gpu9'
     _stats:
       compendiumSource: Compendium.pf1.feats.Item.nNVFVFRBCT4O2ab9
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     flags:
       pf1:
         source: Compendium.pf1.class-abilities.Item.afQ1oDc64797Cyq8
@@ -664,7 +666,7 @@ items:
     _key: '!actors.items!VTkTFJcOG7KjXxIH.l3TQx9hTBfs36aRJ'
     _stats:
       compendiumSource: Compendium.pf1.feats.Item.gGfXQq0IZrxdcZDx
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     flags:
       pf1:
         source: Compendium.pf1.class-abilities.Item.jlvZK3xsfsDC358a
@@ -692,7 +694,7 @@ items:
     _key: '!actors.items!VTkTFJcOG7KjXxIH.UW88HMw3Vp2byndU'
     _stats:
       compendiumSource: Compendium.pf1.feats.Item.8snLqsJN4LLL00Nq
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/feats/toughness.jpg
     name: Toughness
     system:
@@ -721,7 +723,7 @@ items:
     _key: '!actors.items!VTkTFJcOG7KjXxIH.uUW4botYEYibG50e'
     _stats:
       compendiumSource: Compendium.pf1.weapons-and-ammo.Item.RWbjRwSPsuPAUDhw
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/weapons/crossbow-light.PNG
     name: Light Crossbow
     system:
@@ -779,7 +781,9 @@ items:
       material:
         base:
           value: wood
-      price: 35
+      price:
+        base: 35
+        unit: gp
       size: sm
       sources:
         - id: PZO1110
@@ -797,7 +801,7 @@ items:
     _key: '!actors.items!VTkTFJcOG7KjXxIH.LAbTx5lWIMrCu0WU'
     _stats:
       compendiumSource: Compendium.pf1.weapons-and-ammo.Item.v04yeRzoqrhYx0G7
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/weapons/bolt.PNG
     name: Crossbow Bolt
     system:
@@ -813,7 +817,9 @@ items:
       hardness: 5
       hp:
         base: 1
-      price: 0.1
+      price:
+        base: 0.1
+        unit: gp
       quantity: 10
       size: sm
       sources:
@@ -823,7 +829,9 @@ items:
           pages: '22'
       subType: bolt
       unidentified:
-        price: 0.1
+        price:
+          base: 0.1
+          unit: gp
       weight:
         value: 0.1
     type: ammo
@@ -831,7 +839,7 @@ items:
     _key: '!actors.items!VTkTFJcOG7KjXxIH.kbwAV1MYHSS5cmv4'
     _stats:
       compendiumSource: Compendium.pf1.weapons-and-ammo.Item.fOSuWwRSZLTrROch
-      coreVersion: '13.351'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/weapons/dagger.PNG
     name: Dagger
     system:
@@ -909,9 +917,11 @@ items:
       material:
         base:
           value: steel
-      price: 2
+      price:
+        base: 2
+        unit: gp
       properties:
-        fin: true
+        - fin
       quantity: 2
       size: sm
       sources:
@@ -934,7 +944,7 @@ items:
     _key: '!actors.items!VTkTFJcOG7KjXxIH.GKzjxDkFohsLvJbP'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.xoc3vhg3btmfjauq
-      coreVersion: '13.351'
+      coreVersion: '14.365'
     img: systems/pf1/icons/spells/heal-sky-1.jpg
     name: Cure Light Wounds
     system:
@@ -1041,7 +1051,7 @@ items:
     _key: '!actors.items!VTkTFJcOG7KjXxIH.kT585sSkNswkXM3D'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.jnlr9cuepka1l26e
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: icons/magic/control/silhouette-grow-shrink-tan.webp
     name: Enlarge Person
     system:
@@ -1132,7 +1142,7 @@ items:
     _key: '!actors.items!VTkTFJcOG7KjXxIH.W0CBAITIAw2FX3hO'
     _stats:
       compendiumSource: Compendium.pf1.armors-and-shields.Item.6YCQkebsf4vR508H
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/armor/leather.PNG
     name: Leather Armor
     system:
@@ -1155,7 +1165,9 @@ items:
       hardness: 2
       hp:
         base: 10
-      price: 10
+      price:
+        base: 10
+        unit: gp
       size: sm
       slot: armor
       sources:
@@ -1169,7 +1181,7 @@ items:
   - _id: v4YPyQh4aQBoWvfj
     _key: '!actors.items!VTkTFJcOG7KjXxIH.v4YPyQh4aQBoWvfj'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/potions/minor-blue.jpg
     name: Potion of Cure Light Wounds
     system:
@@ -1210,15 +1222,15 @@ items:
             <strong>School</strong>&nbsp;Conjuration&nbsp;(healing); <strong>Level</strong>&nbsp;adept 1, alchemist 1, bard 1, cleric 1, druid 1, hunter 1, inquisitor 1, investigator 1, occultist 1, oracle 1, paladin 1, ranger 2, shaman 1, skald 1, spiritualist 1, warpriest 1, witch 1; <strong>Domain</strong>&nbsp;Healing 1
               </p>
             <p>
-            <strong>Casting Time</strong>&nbsp;1 Standard<br />
-            <strong>Components</strong>&nbsp;V, S<br />
+            <strong>Casting Time</strong>&nbsp;1 Standard<br>
+            <strong>Components</strong>&nbsp;V, S<br>
             </p>
             <p>
-            <strong>Range</strong>&nbsp;Personal<br />
+            <strong>Range</strong>&nbsp;Personal<br>
 
-            <strong>Targets</strong>&nbsp;creature touched<br />
+            <strong>Targets</strong>&nbsp;creature touched<br>
 
-            <strong>Duration</strong>&nbsp;<span>Instantaneous</span><br />
+            <strong>Duration</strong>&nbsp;<span>Instantaneous</span><br>
             </p>
           </div>
 
@@ -1232,10 +1244,15 @@ items:
       hp:
         base: 1
       identified: false
-      price: 50
+      price:
+        base: 50
+        unit: gp
       subType: potion
       unidentified:
         name: Potion
+        price:
+          base: 0
+          unit: gp
       uses:
         per: single
     type: consumable
@@ -1243,7 +1260,7 @@ items:
     _key: '!actors.items!VTkTFJcOG7KjXxIH.RtzGQsa7RgX5g216'
     _stats:
       compendiumSource: Compendium.pf1.items.Item.qozwdcnkxulxsepe
-      coreVersion: '13.351'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/potions/major-green.jpg
     name: Acid
     system:
@@ -1287,8 +1304,8 @@ items:
           hits takes 1 point of acid damage from the
           splash.</p><h3>Construction</h3><p><strong>Craft (alchemy)</strong> DC
           15</p><h3>Alchemical Recipe</h3><p><strong>Recipe</strong> (10
-          Brimstone + 8 Salt+ 1 Saltpeter)/distilation; <br
-          /><strong>Craft</strong> DC 15; <strong>Time</strong> 1 day;
+          Brimstone + 8 Salt+ 1 Saltpeter)/distilation;
+          <br><strong>Craft</strong> DC 15; <strong>Time</strong> 1 day;
           <strong>Tools</strong> retort; <strong>Type</strong> alchemical
           weapon</p><h3>Alchemical Power Component</h3><p>A common flask of acid
           has many uses as an alchemical power component, particularly with
@@ -1316,14 +1333,16 @@ items:
           designate one 10-foot square of ice wall that, if <em>broken</em>
           through, deals 1d6 acid damage in addition to the normal cold
           damage.</li></ul><p><sup>(M): the alchemical item is expend as a
-          material component.;<br />(F): the item is used as a focus and is not
+          material component.;<br>(F): the item is used as a focus and is not
           expend.</sup></p>
       hp:
         base: 10
       material:
         base:
           value: steel
-      price: 10
+      price:
+        base: 10
+        unit: gp
       proficient: true
       showInCombat: true
       size: sm
@@ -1349,7 +1368,7 @@ items:
     _key: '!actors.items!VTkTFJcOG7KjXxIH.MBYfM21S8IyfXHbg'
     _stats:
       compendiumSource: Compendium.pf1.items.Item.sUw8RMVNvDOCBl4u
-      coreVersion: '13.351'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/potions/unique-6.jpg
     name: Alchemist's Fire
     system:
@@ -1400,11 +1419,11 @@ items:
           the flames automatically smothers the
           fire.</p><h3>Construction</h3><p><strong>Craft (alchemy)</strong> DC
           20</p><h3>Alchemical Recipe</h3><p><strong>Recipe</strong> (12
-          magnesium + 22 spirit of wine)/congelation; <br
-          /><strong>Craft</strong> DC 30; <strong>Time</strong> 10 minutes;
-          <strong>Tools</strong> alchemist's lab; <strong>Type</strong>
-          alchemical weapon</p><h3>Alchemical Power Component</h3><p>This
-          dwarven favorite can make fire spells last
+          magnesium + 22 spirit of wine)/congelation; <br><strong>Craft</strong>
+          DC 30; <strong>Time</strong> 10 minutes; <strong>Tools</strong>
+          alchemist's lab; <strong>Type</strong> alchemical
+          weapon</p><h3>Alchemical Power Component</h3><p>This dwarven favorite
+          can make fire spells last
           longer.</p><ul><li>@UUID[Compendium.pf1.spells.Item.lndeaqm2j2nvgm6p]{Burning
           Hands} (M): One target that fails its <em>Reflex</em> saving throw
           (your choice) catches on fire as if it has been struck by
@@ -1433,14 +1452,16 @@ items:
           Ray} (M): Any target damaged by a <em>scorching ray</em> catches on
           fire as if it has been struck by <em>alchemist's</em>
           fire.</li></ul><p><sup>(M): the alchemical item is expend as a
-          material component.;<br />(F): the item is used as a focus and is not
+          material component.;<br>(F): the item is used as a focus and is not
           expend.</sup></p>
       hp:
         base: 10
       material:
         base:
           value: steel
-      price: 20
+      price:
+        base: 20
+        unit: gp
       proficient: true
       quantity: 2
       showInCombat: true
@@ -1467,7 +1488,7 @@ items:
     _key: '!actors.items!VTkTFJcOG7KjXxIH.wEw0O78Xsz9Kdsjo'
     _stats:
       compendiumSource: Compendium.pf1.items.Item.lzupxmcxhslzyiyj
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: icons/consumables/plants/dried-bundle-tied-stems-sticks-brown.webp
     name: Smokestick
     system:
@@ -1496,8 +1517,8 @@ items:
           stronger wind dissipates the smoke in 1 round). The stick is consumed
           after 1 round, and the smoke dissipates naturally after 1
           minute.</p><h3>Alchemical Recipe</h3><p><strong>Recipe</strong> (4
-          darkwood + 5 saltpeter)/calcination; <br /><strong>Craft</strong> DC
-          20; <strong>Time</strong> 1 hour; <strong>Tools </strong>crucible;
+          darkwood + 5 saltpeter)/calcination; <br><strong>Craft</strong> DC 20;
+          <strong>Time</strong> 1 hour; <strong>Tools </strong>crucible;
           <strong>Type</strong> alchemical tool</p><h3>Alchemical Power
           Component</h3><p>Smokesticks work best with spells that create clouds
           or
@@ -1511,7 +1532,9 @@ items:
           rounds.</li></ul>
       hp:
         base: 10
-      price: 20
+      price:
+        base: 20
+        unit: gp
       quantity: 2
       size: sm
       sources:
@@ -1535,7 +1558,7 @@ items:
     _key: '!actors.items!VTkTFJcOG7KjXxIH.TaiDTdOPgarLGgaR'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.xco22162bwgxn7pj
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: icons/skills/targeting/target-strike-gray.webp
     name: True Strike
     system:
@@ -1601,7 +1624,7 @@ items:
     _key: '!actors.items!VTkTFJcOG7KjXxIH.rbNIeXj0yoOOyvVd'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.21afuykelojyguty
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/misc/magic-swirl.png
     name: Firebelly
     system:
@@ -1665,7 +1688,7 @@ items:
     _key: '!actors.items!VTkTFJcOG7KjXxIH.zjfPSQ8Gc7TbJwiG'
     _stats:
       compendiumSource: Compendium.pf1.monster-abilities.Item.abPQPu23CmkfWudq
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: icons/creatures/eyes/humanoid-single-blind.webp
     name: Darkvision
     system:
@@ -1697,7 +1720,7 @@ items:
   - _id: qhpEkipKw5ktio2n
     _key: '!actors.items!VTkTFJcOG7KjXxIH.qhpEkipKw5ktio2n'
     _stats:
-      coreVersion: '13.351'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/weapons/dagger.PNG
     name: Dagger
     system:
@@ -1769,7 +1792,7 @@ items:
   - _id: UtbDIEnXCHkZjdYb
     _key: '!actors.items!VTkTFJcOG7KjXxIH.UtbDIEnXCHkZjdYb'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/weapons/crossbow-light.PNG
     name: Light Crossbow
     system:
@@ -1913,14 +1936,13 @@ system:
   spells:
     primary:
       ability: int
-      arcaneSpellFailure: false
-      autoSlots: true
       abilityScoreBonusSlots: true
+      asf: false
+      autoSlots: true
       casterType: med
       class: alchemist
       domainSlotValue: 0
       hasCantrips: false
-      inUse: true
       kind: alchemy
       mode: prepared
   traits:

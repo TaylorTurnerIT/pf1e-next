@@ -1,14 +1,14 @@
 _id: qFh0gRGK3cjczkiR
 _key: '!actors!qFh0gRGK3cjczkiR'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/skills/red_28.jpg
 items:
   - _id: wPinYpTszEQlBdwQ
     _key: '!actors.items!qFh0gRGK3cjczkiR.wPinYpTszEQlBdwQ'
     _stats:
       compendiumSource: Compendium.pf1.racial-hd.Item.mp1Zmbx0OAzSW4oW
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/skills/affliction_07.jpg
     name: Undead
     system:
@@ -123,7 +123,7 @@ items:
     _key: '!actors.items!qFh0gRGK3cjczkiR.vHS3gH5Ipq5h8Lcj'
     _stats:
       compendiumSource: Compendium.pf1.weapons-and-ammo.Item.SjYkpvZqfgvh0EAd
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/weapons/scimitar.PNG
     name: Scimitar
     system:
@@ -171,7 +171,9 @@ items:
       material:
         base:
           value: steel
-      price: 15
+      price:
+        base: 15
+        unit: gp
       sources:
         - id: PZO1110
           pages: '142'
@@ -188,7 +190,7 @@ items:
     _key: '!actors.items!qFh0gRGK3cjczkiR.q12QC6j8YhHQKkSV'
     _stats:
       compendiumSource: Compendium.pf1.monster-abilities.Item.MZnbCVzqpvPsMvfT
-      coreVersion: '13.351'
+      coreVersion: '14.365'
     img: icons/commodities/claws/claw-bear-brown-grey.webp
     name: Claw
     system:
@@ -252,8 +254,7 @@ items:
         value: >-
           <p>A primary natural weapon using your claws on your forelimbs or
           arms.</p><p>It deals bludgeoning and slashing damage, whichever is
-          most beneficial.</p><hr /><p>For general rules on natural attacks,
-          see:
+          most beneficial.</p><hr><p>For general rules on natural attacks, see:
           @UUID[Compendium.pf1.pf1e-rules.nBnUY0koBzXqoEft.JournalEntryPage.8zivKFrhTVkbtjm3]{Natural
           Attacks} (UMR).</p>
       proficient: true
@@ -265,7 +266,7 @@ items:
     _key: '!actors.items!qFh0gRGK3cjczkiR.aUtIMBgznvl8uwKw'
     _stats:
       compendiumSource: Compendium.pf1.feats.Item.Uuiu3p982omhMEPj
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/feats/improved-initiative.jpg
     name: Improved Initiative
     system:
@@ -291,7 +292,7 @@ items:
     _key: '!actors.items!qFh0gRGK3cjczkiR.NYpLpWjRjYghVENZ'
     _stats:
       compendiumSource: Compendium.pf1.armors-and-shields.Item.iGu21zy6QtroUZ4O
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/armor/chain-shirt.png
     name: Chain Shirt
     system:
@@ -313,7 +314,9 @@ items:
       hardness: 10
       hp:
         base: 20
-      price: 100
+      price:
+        base: 100
+        unit: gp
       slot: armor
       sources:
         - id: PZO1110
@@ -327,7 +330,7 @@ items:
     _key: '!actors.items!qFh0gRGK3cjczkiR.8LTAFnADocXMBigg'
     _stats:
       compendiumSource: Compendium.pf1.monster-abilities.Item.abPQPu23CmkfWudq
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: icons/creatures/eyes/humanoid-single-blind.webp
     name: Darkvision
     system:
@@ -360,7 +363,7 @@ items:
     _key: '!actors.items!qFh0gRGK3cjczkiR.RRqu0IdXbSr8Vp7t'
     _stats:
       compendiumSource: Compendium.pf1.monster-abilities.Item.kcCRPAHsrWouTbij
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: icons/magic/death/hand-undead-skeleton-fire-green.webp
     name: Undead Traits
     system:
@@ -395,7 +398,7 @@ items:
   - _id: 9HY0xVDApcd9aIAt
     _key: '!actors.items!qFh0gRGK3cjczkiR.9HY0xVDApcd9aIAt'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/weapons/scimitar.PNG
     name: Scimitar
     system:

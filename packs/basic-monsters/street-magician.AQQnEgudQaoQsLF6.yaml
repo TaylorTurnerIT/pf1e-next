@@ -1,14 +1,14 @@
 _id: AQQnEgudQaoQsLF6
 _key: '!actors!AQQnEgudQaoQsLF6'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/spells/wind-grasp-eerie-1.jpg
 items:
   - _id: xWp4XwrxIygzAicz
     _key: '!actors.items!AQQnEgudQaoQsLF6.xWp4XwrxIygzAicz'
     _stats:
       compendiumSource: Compendium.pf1.races.Item.efwHEwjvL9Z94MJI
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/races/gnome.png
     name: Gnome
     system:
@@ -51,22 +51,22 @@ items:
         value: >-
           <h2>Starting
           Age</h2><table><thead><tr><th>Adulthood</th><th>Intuitive<sup>1</sup></th><th>Self-Taught<sup>2</sup></th><th>Trained<sup>3</sup></th></tr></thead><tbody><tr><td>40
-          years</td><td><p>+4d6 years<br />(44 – 64 years)</p></td><td><p>+6d6
-          years<br />(46 – 76 years)</p></td><td><p>+9d6 years<br />(49 – 94
+          years</td><td><p>+4d6 years<br>(44 – 64 years)</p></td><td><p>+6d6
+          years<br>(46 – 76 years)</p></td><td><p>+9d6 years<br>(49 – 94
           years)</p></td></tr></tbody></table><p><sup>1</sup> This category
-          includes barbarians, oracles, rogues, and sorcerers.<br /><sup>2</sup>
+          includes barbarians, oracles, rogues, and sorcerers.<br><sup>2</sup>
           This category includes bards, cavaliers, fighters, gunslingers,
-          paladins, rangers, summoners, and witches.<br /><sup>3</sup> This
+          paladins, rangers, summoners, and witches.<br><sup>3</sup> This
           category includes alchemists, clerics, druids, inquisitors, magi,
           monks, and wizards.</p><h2>Height and
           Weight</h2><table><thead><tr><th>Gender</th><th>Base
           Height</th><th>Height Modifier</th><th>Base Weight</th><th>Weight
           Modifier</th></tr></thead><tbody><tr><td>Male</td><td>3 ft. 0
-          in.</td><td><p>+2d4 in.<br />(3 ft. 2 in. – 3 ft. 8
-          in.)</p></td><td>35 lbs.</td><td><p>+(2d4 lbs.)<br />(37 – 43
+          in.</td><td><p>+2d4 in.<br>(3 ft. 2 in. – 3 ft. 8 in.)</p></td><td>35
+          lbs.</td><td><p>+(2d4 lbs.)<br>(37 – 43
           lbs.)</p></td></tr><tr><td>Female</td><td>2 ft. 10 in.</td><td><p>+2d4
-          in.<br />(3 ft. 0 in. – 3 ft. 6 in.)</p></td><td>30
-          lbs.</td><td><p>+(2d4 lbs.)<br />(32 – 38
+          in.<br>(3 ft. 0 in. – 3 ft. 6 in.)</p></td><td>30
+          lbs.</td><td><p>+(2d4 lbs.)<br>(32 – 38
           lbs.)</p></td></tr></tbody></table><h2>Standard Racial
           Traits</h2><ul><li><strong>Ability Score Modifiers</strong>: Gnomes
           are physically weak but surprisingly hardy, and their attitude makes
@@ -135,7 +135,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.frfPW5cJdWdHHhXF'
     _stats:
       compendiumSource: Compendium.pf1.classes.Item.0c4lYDywj6bQ0i8r
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     flags:
       pf1:
         links:
@@ -246,7 +246,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.lo6jrqwYWA1Dd0he'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.pW1PNlDcdGl7KuEa
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/inventory/ore-green.jpg
     name: Arcane Bond (Amulet)
     system:
@@ -319,7 +319,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.JezeC2NnrhasIH0v'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.20JWTam2dn7jjZFV
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/inventory/book-folder.jpg
     name: Arcane School
     system:
@@ -365,7 +365,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.TfUKEI8SVQFqKPYu'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.BS9WDbCy2Up3QHw9
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/inventory/note-scroll.jpg
     name: Scribe Scroll
     system:
@@ -399,7 +399,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.V4M96Hx82E0I6olp'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.IPy4aqFYbOppaqKC
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: icons/magic/symbols/rune-sigil-rough-white-teal.webp
     name: Cantrips
     system:
@@ -438,7 +438,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.pfB0ooUyR6hDYRTu'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.4wdsdOkgv4uEkS9K
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: icons/sundries/books/book-stack.webp
     name: Spellbooks (WIZ)
     system:
@@ -477,7 +477,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.vx2GaC8TgVOmPCwF'
     _stats:
       compendiumSource: Compendium.pf1.feats.Item.tlRu8SYjzA7WCHN7
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     flags:
       pf1:
         source: Compendium.pf1.class-abilities.Item.BS9WDbCy2Up3QHw9
@@ -505,7 +505,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.joEbesPWsADOG2wV'
     _stats:
       compendiumSource: Compendium.pf1.items.Item.onurpjwtdogsedsg
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     flags:
       pf1:
         source: Compendium.pf1.class-abilities.Item.4wdsdOkgv4uEkS9K
@@ -520,7 +520,9 @@ items:
           with a spellbook containing the spells he knows.</p>
       hp:
         base: 10
-      price: 15
+      price:
+        base: 15
+        unit: gp
       sources:
         - id: PZO1123
           pages: '77'
@@ -533,7 +535,7 @@ items:
   - _id: KEdfzBfGn4jOjJgj
     _key: '!actors.items!AQQnEgudQaoQsLF6.KEdfzBfGn4jOjJgj'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/potions/minor-blue.jpg
     name: Potion of Cure Light Wounds
     system:
@@ -574,15 +576,15 @@ items:
             <strong>School</strong>&nbsp;Conjuration&nbsp;(healing); <strong>Level</strong>&nbsp;adept 1, alchemist 1, bard 1, cleric 1, druid 1, hunter 1, inquisitor 1, investigator 1, occultist 1, oracle 1, paladin 1, ranger 2, shaman 1, skald 1, spiritualist 1, warpriest 1, witch 1; <strong>Domain</strong>&nbsp;Healing 1
               </p>
             <p>
-            <strong>Casting Time</strong>&nbsp;1 Standard<br />
-            <strong>Components</strong>&nbsp;V, S<br />
+            <strong>Casting Time</strong>&nbsp;1 Standard<br>
+            <strong>Components</strong>&nbsp;V, S<br>
             </p>
             <p>
-            <strong>Range</strong>&nbsp;Personal<br />
+            <strong>Range</strong>&nbsp;Personal<br>
 
-            <strong>Targets</strong>&nbsp;creature touched<br />
+            <strong>Targets</strong>&nbsp;creature touched<br>
 
-            <strong>Duration</strong>&nbsp;<span>Instantaneous</span><br />
+            <strong>Duration</strong>&nbsp;<span>Instantaneous</span><br>
             </p>
           </div>
 
@@ -596,18 +598,23 @@ items:
       hp:
         base: 1
       identified: false
-      price: 50
+      price:
+        base: 50
+        unit: gp
       quantity: 2
       subType: potion
       unidentified:
         name: Potion
+        price:
+          base: 0
+          unit: gp
       uses:
         per: single
     type: consumable
   - _id: QDld5OMO1r7IsbYh
     _key: '!actors.items!AQQnEgudQaoQsLF6.QDld5OMO1r7IsbYh'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/inventory/scroll-magic.jpg
     name: Scroll of Disguise Self
     system:
@@ -638,15 +645,15 @@ items:
             <strong>School</strong>&nbsp;Illusion&nbsp;(glamer); <strong>Level</strong>&nbsp;alchemist 1, antipaladin 1, arcanist 1, bard 1, inquisitor 1, investigator 1, medium 1, mesmerist 1, occultist 1, psychic 1, skald 1, sorcerer 1, wizard 1; <strong>Domain</strong>&nbsp;Trickery 1; <strong>Bloodline</strong>&nbsp;Div 1, Nanite 1
               </p>
             <p>
-            <strong>Casting Time</strong>&nbsp;1 Standard<br />
-            <strong>Components</strong>&nbsp;V, S<br />
+            <strong>Casting Time</strong>&nbsp;1 Standard<br>
+            <strong>Components</strong>&nbsp;V, S<br>
             </p>
             <p>
-            <strong>Range</strong>&nbsp;Personal<br />
+            <strong>Range</strong>&nbsp;Personal<br>
 
-            <strong>Targets</strong>&nbsp;you<br />
+            <strong>Targets</strong>&nbsp;you<br>
 
-            <strong>Duration</strong>&nbsp;<span>10 min./level</span><br />
+            <strong>Duration</strong>&nbsp;<span>10 min./level</span><br>
             </p>
           </div>
 
@@ -664,18 +671,23 @@ items:
       hp:
         base: 1
       identified: false
-      price: 25
+      price:
+        base: 25
+        unit: gp
       quantity: 2
       subType: scroll
       unidentified:
         name: Scroll
+        price:
+          base: 0
+          unit: gp
       uses:
         per: single
     type: consumable
   - _id: f9HTVJ9bJrVOQflb
     _key: '!actors.items!AQQnEgudQaoQsLF6.f9HTVJ9bJrVOQflb'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/inventory/scroll-magic.jpg
     name: Scroll of Expeditious Retreat
     system:
@@ -707,15 +719,15 @@ items:
             <strong>School</strong>&nbsp;Transmutation; <strong>Level</strong>&nbsp;alchemist 1, arcanist 1, bard 1, bloodrager 1, inquisitor 1, investigator 1, magus 1, medium 1, mesmerist 1, occultist 1, psychic 1, skald 1, sorcerer 1, spiritualist 1, summoner 1, summonerUnchained 1, wizard 1; <strong>Subdomain</strong>&nbsp;Azata 1, Exploration 1
               </p>
             <p>
-            <strong>Casting Time</strong>&nbsp;1 Standard<br />
-            <strong>Components</strong>&nbsp;V, S<br />
+            <strong>Casting Time</strong>&nbsp;1 Standard<br>
+            <strong>Components</strong>&nbsp;V, S<br>
             </p>
             <p>
-            <strong>Range</strong>&nbsp;Personal<br />
+            <strong>Range</strong>&nbsp;Personal<br>
 
-            <strong>Targets</strong>&nbsp;you<br />
+            <strong>Targets</strong>&nbsp;you<br>
 
-            <strong>Duration</strong>&nbsp;<span>1 min./level</span><br />
+            <strong>Duration</strong>&nbsp;<span>1 min./level</span><br>
             </p>
           </div>
 
@@ -727,18 +739,23 @@ items:
       hp:
         base: 1
       identified: false
-      price: 25
+      price:
+        base: 25
+        unit: gp
       quantity: 2
       subType: scroll
       unidentified:
         name: Scroll
+        price:
+          base: 0
+          unit: gp
       uses:
         per: single
     type: consumable
   - _id: IQeNeiUkGVGl0ikw
     _key: '!actors.items!AQQnEgudQaoQsLF6.IQeNeiUkGVGl0ikw'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/inventory/scroll-magic.jpg
     name: Scroll of Invisibility
     system:
@@ -776,15 +793,15 @@ items:
             <strong>School</strong>&nbsp;Illusion&nbsp;(glamer); <strong>Level</strong>&nbsp;adept 2, alchemist 2, antipaladin 2, arcanist 2, bard 2, inquisitor 2, investigator 2, magus 2, medium 2, mesmerist 2, occultist 2, psychic 2, skald 2, sorcerer 2, spiritualist 2, summoner 2, summonerUnchained 2, wizard 2; <strong>Domain</strong>&nbsp;Trickery 2; <strong>Bloodline</strong>&nbsp;Arcane 2, Djinni 2, Oni 2, Rakshasa 2
               </p>
             <p>
-            <strong>Casting Time</strong>&nbsp;1 Standard<br />
-            <strong>Components</strong>&nbsp;V, S, M/DF (an eyelash encased in gum arabic)<br />
+            <strong>Casting Time</strong>&nbsp;1 Standard<br>
+            <strong>Components</strong>&nbsp;V, S, M/DF (an eyelash encased in gum arabic)<br>
             </p>
             <p>
-            <strong>Range</strong>&nbsp;Personal<br />
+            <strong>Range</strong>&nbsp;Personal<br>
 
-            <strong>Targets</strong>&nbsp;you or a creature or object weighing no more than 100 lbs./level<br />
+            <strong>Targets</strong>&nbsp;you or a creature or object weighing no more than 100 lbs./level<br>
 
-            <strong>Duration</strong>&nbsp;<span>1 min./level</span><br />
+            <strong>Duration</strong>&nbsp;<span>1 min./level</span><br>
             </p>
           </div>
 
@@ -820,17 +837,22 @@ items:
       hp:
         base: 1
       identified: false
-      price: 150
+      price:
+        base: 150
+        unit: gp
       subType: scroll
       unidentified:
         name: Scroll
+        price:
+          base: 0
+          unit: gp
       uses:
         per: single
     type: consumable
   - _id: 3zJrB8O1zF4ldACN
     _key: '!actors.items!AQQnEgudQaoQsLF6.3zJrB8O1zF4ldACN'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/inventory/scroll-magic.jpg
     name: Scroll of Obscuring Mist
     system:
@@ -861,18 +883,18 @@ items:
             <strong>School</strong>&nbsp;Conjuration&nbsp;(creation); <strong>Level</strong>&nbsp;adept 1, arcanist 1, cleric 1, druid 1, hunter 1, magus 1, mesmerist 1, oracle 1, shaman 1, sorcerer 1, spiritualist 1, summonerUnchained 1, warpriest 1, witch 1, wizard 1; <strong>Domain</strong>&nbsp;Air 1, Darkness 1, Water 1, Weather 1; <strong>Bloodline</strong>&nbsp;Ectoplasm 1, Marid 1
               </p>
             <p>
-            <strong>Casting Time</strong>&nbsp;1 Standard<br />
-            <strong>Components</strong>&nbsp;V, S<br />
+            <strong>Casting Time</strong>&nbsp;1 Standard<br>
+            <strong>Components</strong>&nbsp;V, S<br>
             </p>
             <p>
-            <strong>Range</strong>&nbsp;20 ft<br />
+            <strong>Range</strong>&nbsp;20 ft<br>
 
 
-            <strong>Effect</strong>&nbsp;cloud spreads in 20-ft. radius from you, 20 ft. high<br />
-            <strong>Duration</strong>&nbsp;<span>1 min./level</span><br />
+            <strong>Effect</strong>&nbsp;cloud spreads in 20-ft. radius from you, 20 ft. high<br>
+            <strong>Duration</strong>&nbsp;<span>1 min./level</span><br>
               <strong>Saving Throw</strong>&nbsp;None;
               <strong>Spell Resistance</strong>&nbsp;no
-              <br />
+              <br>
             </p>
           </div>
 
@@ -890,11 +912,16 @@ items:
       hp:
         base: 1
       identified: false
-      price: 25
+      price:
+        base: 25
+        unit: gp
       quantity: 2
       subType: scroll
       unidentified:
         name: Scroll
+        price:
+          base: 0
+          unit: gp
       uses:
         per: single
     type: consumable
@@ -902,7 +929,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.iPQTcs8SVr80IHKR'
     _stats:
       compendiumSource: Compendium.pf1.items.Item.sUw8RMVNvDOCBl4u
-      coreVersion: '13.351'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/potions/unique-6.jpg
     name: Alchemist's Fire
     system:
@@ -953,11 +980,11 @@ items:
           the flames automatically smothers the
           fire.</p><h3>Construction</h3><p><strong>Craft (alchemy)</strong> DC
           20</p><h3>Alchemical Recipe</h3><p><strong>Recipe</strong> (12
-          magnesium + 22 spirit of wine)/congelation; <br
-          /><strong>Craft</strong> DC 30; <strong>Time</strong> 10 minutes;
-          <strong>Tools</strong> alchemist's lab; <strong>Type</strong>
-          alchemical weapon</p><h3>Alchemical Power Component</h3><p>This
-          dwarven favorite can make fire spells last
+          magnesium + 22 spirit of wine)/congelation; <br><strong>Craft</strong>
+          DC 30; <strong>Time</strong> 10 minutes; <strong>Tools</strong>
+          alchemist's lab; <strong>Type</strong> alchemical
+          weapon</p><h3>Alchemical Power Component</h3><p>This dwarven favorite
+          can make fire spells last
           longer.</p><ul><li>@UUID[Compendium.pf1.spells.Item.lndeaqm2j2nvgm6p]{Burning
           Hands} (M): One target that fails its <em>Reflex</em> saving throw
           (your choice) catches on fire as if it has been struck by
@@ -986,14 +1013,16 @@ items:
           Ray} (M): Any target damaged by a <em>scorching ray</em> catches on
           fire as if it has been struck by <em>alchemist's</em>
           fire.</li></ul><p><sup>(M): the alchemical item is expend as a
-          material component.;<br />(F): the item is used as a focus and is not
+          material component.;<br>(F): the item is used as a focus and is not
           expend.</sup></p>
       hp:
         base: 10
       material:
         base:
           value: steel
-      price: 20
+      price:
+        base: 20
+        unit: gp
       proficient: true
       quantity: 2
       size: sm
@@ -1019,7 +1048,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.VcurhT0ChuJAIMDq'
     _stats:
       compendiumSource: Compendium.pf1.items.Item.akgicrcsuznrhvkk
-      coreVersion: '13.351'
+      coreVersion: '14.365'
     img: icons/commodities/stone/stone-chunk-teal.webp
     name: Thunderstone
     system:
@@ -1070,7 +1099,7 @@ items:
           square as AC 5.</p><h3>Construction</h3><p><strong>Craft
           (alchemy)</strong> DC 25</p><h3>Alchemical
           Recipe</h3><p><strong>Recipe</strong> (7 saltpeter + 15
-          silver)/digestion; <br /><strong>Craft</strong> DC 25;
+          silver)/digestion; <br><strong>Craft</strong> DC 25;
           <strong>Time</strong> 1 day; <strong>Tools</strong> heat source;
           <strong>Type</strong> alchemical weapon</p><h3>Alchemical Power
           Component</h3><p>While they are effective enough on their own, these
@@ -1088,7 +1117,9 @@ items:
       material:
         base:
           value: steel
-      price: 30
+      price:
+        base: 30
+        unit: gp
       proficient: true
       quantity: 2
       size: sm
@@ -1114,7 +1145,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.yqnmKEYj3zjFVAKO'
     _stats:
       compendiumSource: Compendium.pf1.weapons-and-ammo.Item.fOSuWwRSZLTrROch
-      coreVersion: '13.351'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/weapons/dagger.PNG
     name: Dagger
     system:
@@ -1192,9 +1223,11 @@ items:
       material:
         base:
           value: steel
-      price: 2
+      price:
+        base: 2
+        unit: gp
       properties:
-        fin: true
+        - fin
       size: sm
       sources:
         - id: PZO1110
@@ -1216,7 +1249,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.UHTUcn8zcyLvfzKq'
     _stats:
       compendiumSource: Compendium.pf1.weapons-and-ammo.Item.RWbjRwSPsuPAUDhw
-      coreVersion: '13.351'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/weapons/crossbow-light.PNG
     name: Light Crossbow
     system:
@@ -1274,7 +1307,9 @@ items:
       material:
         base:
           value: wood
-      price: 35
+      price:
+        base: 35
+        unit: gp
       size: sm
       sources:
         - id: PZO1110
@@ -1292,7 +1327,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.ubUUwGCkAmuoyjOH'
     _stats:
       compendiumSource: Compendium.pf1.weapons-and-ammo.Item.v04yeRzoqrhYx0G7
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/weapons/bolt.PNG
     name: Masterwork Crossbow Bolt
     system:
@@ -1308,7 +1343,9 @@ items:
       hardness: 5
       hp:
         base: 1
-      price: 6.1
+      price:
+        base: 6.1
+        unit: gp
       quantity: 10
       size: sm
       sources:
@@ -1318,7 +1355,9 @@ items:
           pages: '22'
       subType: bolt
       unidentified:
-        price: 0.1
+        price:
+          base: 0.1
+          unit: gp
       weight:
         value: 0.1
     type: ammo
@@ -1326,7 +1365,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.rApnpZzjsAv83wj5'
     _stats:
       compendiumSource: Compendium.pf1.items.Item.lzupxmcxhslzyiyj
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: icons/consumables/plants/dried-bundle-tied-stems-sticks-brown.webp
     name: Smokestick
     system:
@@ -1355,8 +1394,8 @@ items:
           stronger wind dissipates the smoke in 1 round). The stick is consumed
           after 1 round, and the smoke dissipates naturally after 1
           minute.</p><h3>Alchemical Recipe</h3><p><strong>Recipe</strong> (4
-          darkwood + 5 saltpeter)/calcination; <br /><strong>Craft</strong> DC
-          20; <strong>Time</strong> 1 hour; <strong>Tools </strong>crucible;
+          darkwood + 5 saltpeter)/calcination; <br><strong>Craft</strong> DC 20;
+          <strong>Time</strong> 1 hour; <strong>Tools </strong>crucible;
           <strong>Type</strong> alchemical tool</p><h3>Alchemical Power
           Component</h3><p>Smokesticks work best with spells that create clouds
           or
@@ -1370,7 +1409,9 @@ items:
           rounds.</li></ul>
       hp:
         base: 10
-      price: 20
+      price:
+        base: 20
+        unit: gp
       quantity: 2
       size: sm
       sources:
@@ -1394,7 +1435,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.J8aLiEIrvj9MJS8N'
     _stats:
       compendiumSource: Compendium.pf1.feats.Item.JreaiTHdyWFNj3Tb
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/feats/dodge.jpg
     name: Dodge
     system:
@@ -1423,7 +1464,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.W0AJP3cQ1NXV0WD6'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.DtpcqOC89tTG3QkO
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/spells/light-blue-1.jpg
     name: Enchantment School
     system:
@@ -1464,7 +1505,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.Br13CCr3US2vUB9K'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.wnb7IxOCmhk4SXzR
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/skills/light_07.jpg
     name: Enchanting Smile
     system:
@@ -1511,7 +1552,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.XfTVGJX7y5YfmYFx'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.rO2rMMlGeDdyIxJv
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/skills/ice_16.jpg
     name: Dazing Touch (WIZ)
     system:
@@ -1561,7 +1602,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.s08FVYEyNAxNoFiV'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.tjog6bufg5b08lvq
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: icons/skills/social/diplomacy-handshake.webp
     name: Charm Person
     system:
@@ -1642,7 +1683,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.GDwx8anm6R7uZUFv'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.qcjskol4ac3eemhy
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/misc/magic-swirl.png
     name: Color Spray
     system:
@@ -1716,7 +1757,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.mvTH8dfKt1v7nlQt'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.ik9u3eel5vfwrtb5
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: icons/magic/control/silhouette-fall-slip-prone.webp
     name: Grease
     system:
@@ -1801,7 +1842,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.u6Jin6LoLCKUo2Ne'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.3plb67e51webutdz
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: icons/magic/control/sleep-bubble-purple.webp
     name: Sleep
     system:
@@ -1881,7 +1922,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.eqrvxWhHw2szaoLm'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.zymaptg3vmnvfvxl
-      coreVersion: '13.347'
+      coreVersion: '14.365'
     img: icons/magic/light/orbs-firefly-hand-yellow.webp
     name: Dancing Lights
     system:
@@ -1953,7 +1994,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.olKGN6UwKscAYBbt'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.mtxqp85izkb20djq
-      coreVersion: '13.347'
+      coreVersion: '14.365'
     img: icons/magic/defensive/illusion-evasion-echo-purple.webp
     name: Ghost Sound
     system:
@@ -2033,7 +2074,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.u8lOmOgKhhZjrDSU'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.p8lm7khq3ynyif21
-      coreVersion: '13.347'
+      coreVersion: '14.365'
     img: icons/magic/unholy/strike-hand-glow-pink.webp
     name: Mage Hand
     system:
@@ -2096,7 +2137,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.pkIQxJG5UvQXnTvZ'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.ct9fhh8uawn8e4md
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: icons/creatures/birds/corvid-call-sound-blue.webp
     name: Speak with Animals
     system:
@@ -2150,7 +2191,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.wrs2T5woLqRrFqeq'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.zymaptg3vmnvfvxl
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: icons/magic/light/orbs-firefly-hand-yellow.webp
     name: Dancing Lights
     system:
@@ -2220,7 +2261,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.1ounRIkcVkRe54w4'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.mtxqp85izkb20djq
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/misc/magic-swirl.png
     name: Ghost Sound
     system:
@@ -2298,7 +2339,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.g2gWfBXAb0VLDkIZ'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.a6isom7wx0nmhwfp
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/misc/magic-swirl.png
     name: Prestidigitation
     system:
@@ -2368,7 +2409,7 @@ items:
   - _id: rRt3SxkzaVCVepWJ
     _key: '!actors.items!AQQnEgudQaoQsLF6.rRt3SxkzaVCVepWJ'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: icons/equipment/neck/amulet-geometric-gold-green.webp
     name: Brooch of Shielding
     system:
@@ -2398,7 +2439,9 @@ items:
       hp:
         base: 10
       identified: false
-      price: 1500
+      price:
+        base: 1500
+        unit: gp
       scriptCalls:
         9bHmy4m4LYxJsvLN:
           _id: cB7CaCPoP42XFzOj
@@ -2429,6 +2472,9 @@ items:
       subType: wondrous
       unidentified:
         name: Brooch
+        price:
+          base: 0
+          unit: gp
       uses:
         cost: '0'
         maxFormula: '101'
@@ -2438,7 +2484,7 @@ items:
   - _id: FEorOf1vJlPNjpZs
     _key: '!actors.items!AQQnEgudQaoQsLF6.FEorOf1vJlPNjpZs'
     _stats:
-      coreVersion: '13.351'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/weapons/dagger.PNG
     name: Dagger
     system:
@@ -2509,7 +2555,7 @@ items:
   - _id: uJzs8AYyFGT5jja0
     _key: '!actors.items!AQQnEgudQaoQsLF6.uJzs8AYyFGT5jja0'
     _stats:
-      coreVersion: '13.351'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/weapons/crossbow-light.PNG
     name: Light Crossbow
     system:
@@ -2654,26 +2700,24 @@ system:
   spells:
     primary:
       ability: int
-      arcaneSpellFailure: true
-      autoSlots: true
       abilityScoreBonusSlots: true
+      asf: true
+      autoSlots: true
       casterType: high
       class: wizard
       domainSlotValue: 0
       hasCantrips: true
-      inUse: true
       kind: arcane
       mode: prepared
     spelllike:
       ability: int
-      arcaneSpellFailure: true
-      autoSlots: false
       abilityScoreBonusSlots: true
+      asf: true
+      autoSlots: false
       casterType: low
       class: ''
       domainSlotValue: null
       hasCantrips: true
-      inUse: true
       kind: arcane
       levels:
         '0':

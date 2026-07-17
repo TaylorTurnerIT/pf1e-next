@@ -1,14 +1,14 @@
 _id: oD0nCSr4SCXk09r1
 _key: '!actors!oD0nCSr4SCXk09r1'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/spells/beam-magenta-3.jpg
 items:
   - _id: KMccq7Tgkzi5LKrp
     _key: '!actors.items!oD0nCSr4SCXk09r1.KMccq7Tgkzi5LKrp'
     _stats:
       compendiumSource: Compendium.pf1.classes.Item.0c4lYDywj6bQ0i8r
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     flags:
       pf1:
         links:
@@ -117,7 +117,7 @@ items:
     _key: '!actors.items!oD0nCSr4SCXk09r1.JwMY2Px5iLwb6SJW'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.pW1PNlDcdGl7KuEa
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/inventory/ore-green.jpg
     name: Arcane Bond (Rapier)
     system:
@@ -190,7 +190,7 @@ items:
     _key: '!actors.items!oD0nCSr4SCXk09r1.ikfrGotWohQZPkXh'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.20JWTam2dn7jjZFV
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/inventory/book-folder.jpg
     name: Arcane School
     system:
@@ -236,7 +236,7 @@ items:
     _key: '!actors.items!oD0nCSr4SCXk09r1.Ty9mGPe2wj94KgWv'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.BS9WDbCy2Up3QHw9
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/inventory/note-scroll.jpg
     name: Scribe Scroll
     system:
@@ -270,7 +270,7 @@ items:
     _key: '!actors.items!oD0nCSr4SCXk09r1.D649yhg0Ia5cGgjL'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.IPy4aqFYbOppaqKC
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: icons/magic/symbols/rune-sigil-rough-white-teal.webp
     name: Cantrips
     system:
@@ -309,7 +309,7 @@ items:
     _key: '!actors.items!oD0nCSr4SCXk09r1.dYgit8ulZBJ1oqf4'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.4wdsdOkgv4uEkS9K
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: icons/sundries/books/book-stack.webp
     name: Spellbooks (WIZ)
     system:
@@ -348,7 +348,7 @@ items:
     _key: '!actors.items!oD0nCSr4SCXk09r1.JIXruf38X7RHwFZN'
     _stats:
       compendiumSource: Compendium.pf1.feats.Item.tlRu8SYjzA7WCHN7
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     flags:
       pf1:
         source: Compendium.pf1.class-abilities.Item.BS9WDbCy2Up3QHw9
@@ -376,7 +376,7 @@ items:
     _key: '!actors.items!oD0nCSr4SCXk09r1.xskfGFMmyimJTFyh'
     _stats:
       compendiumSource: Compendium.pf1.items.Item.onurpjwtdogsedsg
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     flags:
       pf1:
         source: Compendium.pf1.class-abilities.Item.4wdsdOkgv4uEkS9K
@@ -392,7 +392,9 @@ items:
       equipped: false
       hp:
         base: 10
-      price: 15
+      price:
+        base: 15
+        unit: gp
       sources:
         - id: PZO1123
           pages: '77'
@@ -406,7 +408,7 @@ items:
     _key: '!actors.items!oD0nCSr4SCXk09r1.g8nRVMr5kGrfn1Lk'
     _stats:
       compendiumSource: Compendium.pf1.races.Item.NgIhxRI0axrf3fcO
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/races/elf.png
     name: Elf
     system:
@@ -451,22 +453,22 @@ items:
         value: >-
           <h2>Starting
           Age</h2><table><thead><tr><th>Adulthood</th><th>Intuitive<sup>1</sup></th><th>Self-Taught<sup>2</sup></th><th>Trained<sup>3</sup></th></tr></thead><tbody><tr><td>110
-          years</td><td><p>+4d6 years<br />(114 – 134 years)</p></td><td><p>+6d6
-          years<br />(116 – 146 years)</p></td><td><p>+10d6 years<br />(120 –
-          170 years)</p></td></tr></tbody></table><p><sup>1</sup> This category
-          includes barbarians, oracles, rogues, and sorcerers.<br /><sup>2</sup>
+          years</td><td><p>+4d6 years<br>(114 – 134 years)</p></td><td><p>+6d6
+          years<br>(116 – 146 years)</p></td><td><p>+10d6 years<br>(120 – 170
+          years)</p></td></tr></tbody></table><p><sup>1</sup> This category
+          includes barbarians, oracles, rogues, and sorcerers.<br><sup>2</sup>
           This category includes bards, cavaliers, fighters, gunslingers,
-          paladins, rangers, summoners, and witches.<br /><sup>3</sup> This
+          paladins, rangers, summoners, and witches.<br><sup>3</sup> This
           category includes alchemists, clerics, druids, inquisitors, magi,
           monks, and wizards.</p><h2>Height and
           Weight</h2><table><thead><tr><th>Gender</th><th>Base
           Height</th><th>Height Modifier</th><th>Base Weight</th><th>Weight
           Modifier</th></tr></thead><tbody><tr><td>Male</td><td>5 ft. 4
-          in.</td><td><p>+2d8 in.<br />(5 ft. 6 in. – 6 ft. 8
-          in.)</p></td><td>110 lbs.</td><td><p>+(2d8×3 lbs.)<br />(116 – 158
+          in.</td><td><p>+2d8 in.<br>(5 ft. 6 in. – 6 ft. 8 in.)</p></td><td>110
+          lbs.</td><td><p>+(2d8×3 lbs.)<br>(116 – 158
           lbs.)</p></td></tr><tr><td>Female</td><td>5 ft. 4 in.</td><td><p>+2d6
-          in.<br />(5 ft. 6 in. – 6 ft. 4 in.)</p></td><td>90
-          lbs.</td><td><p>+(2d6×3 lbs.)<br />(96 – 126
+          in.<br>(5 ft. 6 in. – 6 ft. 4 in.)</p></td><td>90
+          lbs.</td><td><p>+(2d6×3 lbs.)<br>(96 – 126
           lbs.)</p></td></tr></tbody></table><h2>Standard Racial
           Traits</h2><ul><li><strong>Ability Score Modifiers</strong>: Elves are
           nimble, both in body and mind, but their form is frail. They gain +2
@@ -530,7 +532,7 @@ items:
     _key: '!actors.items!oD0nCSr4SCXk09r1.qB20OaZs08r3bEtZ'
     _stats:
       compendiumSource: Compendium.pf1.feats.Item.u7rGDZUL296QIuA0
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/feats/combat-casting.jpg
     name: Combat Casting
     system:
@@ -553,7 +555,7 @@ items:
     _key: '!actors.items!oD0nCSr4SCXk09r1.ci1TpjoyefH1spj6'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.tSmRmVuqYPDTyVZY
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/inventory/pearl.jpg
     name: Universalist School
     system:
@@ -598,7 +600,7 @@ items:
     _key: '!actors.items!oD0nCSr4SCXk09r1.qlaKj2pkgkuJ6ZoM'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.n11lJHH3cBKXdRdj
-      coreVersion: '13.351'
+      coreVersion: '14.365'
     img: systems/pf1/icons/skills/arrow_02.jpg
     name: Hand of the Apprentice
     system:
@@ -663,7 +665,7 @@ items:
     _key: '!actors.items!oD0nCSr4SCXk09r1.NSwHflwYeBhDvrec'
     _stats:
       compendiumSource: Compendium.pf1.weapons-and-ammo.Item.LA6TC5679iOXDNwq
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/weapons/rapier.PNG
     name: Masterwork Rapier
     system:
@@ -713,9 +715,11 @@ items:
       material:
         base:
           value: steel
-      price: 320
+      price:
+        base: 320
+        unit: gp
       properties:
-        fin: true
+        - fin
       sources:
         - id: PZO1110
           pages: 142, 148
@@ -732,7 +736,7 @@ items:
     _key: '!actors.items!oD0nCSr4SCXk09r1.F1n9oVgkGQcbqWk6'
     _stats:
       compendiumSource: Compendium.pf1.weapons-and-ammo.Item.PqJih70EG2A1XNGf
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/weapons/longbow.PNG
     name: Masterwork Longbow
     system:
@@ -793,7 +797,9 @@ items:
       material:
         base:
           value: wood
-      price: 375
+      price:
+        base: 375
+        unit: gp
       sources:
         - id: PZO1110
           pages: 143, 147
@@ -810,7 +816,7 @@ items:
     _key: '!actors.items!oD0nCSr4SCXk09r1.AHAaku2YaTFSZXWq'
     _stats:
       compendiumSource: Compendium.pf1.feats.Item.8rsFtye3PwM6CKli
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/feats/point-blank-shot.jpg
     name: Point-Blank Shot
     system:
@@ -825,9 +831,9 @@ items:
           <p><em>You are especially accurate when making ranged attacks against
           close targets.</em></p><p><strong>Benefits</strong>: You get a +1
           bonus on attack and damage rolls with ranged weapons at ranges of up
-          to 30 feet.</p><p><b>Combat Trick</b><br />You can spend up to 6
-          stamina points to increase this feat's range by 5 feet for each
-          stamina point you spent.</p>
+          to 30 feet.</p><p><b>Combat Trick</b><br>You can spend up to 6 stamina
+          points to increase this feat's range by 5 feet for each stamina point
+          you spent.</p>
       sources:
         - id: PZO1110
           pages: 116, 131
@@ -838,7 +844,7 @@ items:
   - _id: gTmBKQUy4Dm1G03J
     _key: '!actors.items!oD0nCSr4SCXk09r1.gTmBKQUy4Dm1G03J'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/potions/minor-blue.jpg
     name: Potion of Cure Moderate Wounds
     system:
@@ -879,15 +885,15 @@ items:
             <strong>School</strong>&nbsp;Conjuration&nbsp;(healing); <strong>Level</strong>&nbsp;adept 2, alchemist 2, bard 2, cleric 2, druid 3, hunter 3, inquisitor 2, investigator 2, occultist 2, oracle 2, paladin 3, ranger 3, shaman 2, skald 2, spiritualist 2, warpriest 2, witch 2; <strong>Domain</strong>&nbsp;Healing 2
               </p>
             <p>
-            <strong>Casting Time</strong>&nbsp;1 Standard<br />
-            <strong>Components</strong>&nbsp;V, S<br />
+            <strong>Casting Time</strong>&nbsp;1 Standard<br>
+            <strong>Components</strong>&nbsp;V, S<br>
             </p>
             <p>
-            <strong>Range</strong>&nbsp;Personal<br />
+            <strong>Range</strong>&nbsp;Personal<br>
 
-            <strong>Targets</strong>&nbsp;creature touched<br />
+            <strong>Targets</strong>&nbsp;creature touched<br>
 
-            <strong>Duration</strong>&nbsp;<span>Instantaneous</span><br />
+            <strong>Duration</strong>&nbsp;<span>Instantaneous</span><br>
             </p>
           </div>
 
@@ -899,17 +905,22 @@ items:
       hp:
         base: 1
       identified: false
-      price: 300
+      price:
+        base: 300
+        unit: gp
       subType: potion
       unidentified:
         name: Potion
+        price:
+          base: 0
+          unit: gp
       uses:
         per: single
     type: consumable
   - _id: lSxKtZDXTnjJhHy0
     _key: '!actors.items!oD0nCSr4SCXk09r1.lSxKtZDXTnjJhHy0'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/inventory/scroll-magic.jpg
     name: Scroll of Glitterdust
     system:
@@ -948,18 +959,18 @@ items:
             <strong>School</strong>&nbsp;Conjuration&nbsp;(creation); <strong>Level</strong>&nbsp;arcanist 2, bard 2, bloodrager 2, magus 2, mesmerist 2, occultist 2, skald 2, sorcerer 2, summoner 2, summonerUnchained 2, witch 2, wizard 2; <strong>Bloodline</strong>&nbsp;Shaitan 2, Starsoul 2
               </p>
             <p>
-            <strong>Casting Time</strong>&nbsp;1 Standard<br />
-            <strong>Components</strong>&nbsp;V, S, M (ground mica)<br />
+            <strong>Casting Time</strong>&nbsp;1 Standard<br>
+            <strong>Components</strong>&nbsp;V, S, M (ground mica)<br>
             </p>
             <p>
-            <strong>Range</strong>&nbsp;130 ft<br />
-            <strong>Area</strong>&nbsp;creatures and objects within 10-ft.-radius spread<br />
+            <strong>Range</strong>&nbsp;130 ft<br>
+            <strong>Area</strong>&nbsp;creatures and objects within 10-ft.-radius spread<br>
 
 
-            <strong>Duration</strong>&nbsp;<span>1 round/level</span><br />
+            <strong>Duration</strong>&nbsp;<span>1 round/level</span><br>
               <strong>Saving Throw</strong>&nbsp;Will negates (blinding only);
               <strong>Spell Resistance</strong>&nbsp;no
-              <br />
+              <br>
             </p>
           </div>
 
@@ -974,17 +985,22 @@ items:
       hp:
         base: 1
       identified: false
-      price: 150
+      price:
+        base: 150
+        unit: gp
       subType: scroll
       unidentified:
         name: Scroll
+        price:
+          base: 0
+          unit: gp
       uses:
         per: single
     type: consumable
   - _id: 19Jl6hWjpXR5SWJj
     _key: '!actors.items!oD0nCSr4SCXk09r1.19Jl6hWjpXR5SWJj'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/inventory/scroll-magic.jpg
     name: Scroll of Invisibility
     system:
@@ -1022,15 +1038,15 @@ items:
             <strong>School</strong>&nbsp;Illusion&nbsp;(glamer); <strong>Level</strong>&nbsp;adept 2, alchemist 2, antipaladin 2, arcanist 2, bard 2, inquisitor 2, investigator 2, magus 2, medium 2, mesmerist 2, occultist 2, psychic 2, skald 2, sorcerer 2, spiritualist 2, summoner 2, summonerUnchained 2, wizard 2; <strong>Domain</strong>&nbsp;Trickery 2; <strong>Bloodline</strong>&nbsp;Arcane 2, Djinni 2, Oni 2, Rakshasa 2
               </p>
             <p>
-            <strong>Casting Time</strong>&nbsp;1 Standard<br />
-            <strong>Components</strong>&nbsp;V, S, M/DF (an eyelash encased in gum arabic)<br />
+            <strong>Casting Time</strong>&nbsp;1 Standard<br>
+            <strong>Components</strong>&nbsp;V, S, M/DF (an eyelash encased in gum arabic)<br>
             </p>
             <p>
-            <strong>Range</strong>&nbsp;Personal<br />
+            <strong>Range</strong>&nbsp;Personal<br>
 
-            <strong>Targets</strong>&nbsp;you or a creature or object weighing no more than 100 lbs./level<br />
+            <strong>Targets</strong>&nbsp;you or a creature or object weighing no more than 100 lbs./level<br>
 
-            <strong>Duration</strong>&nbsp;<span>1 min./level</span><br />
+            <strong>Duration</strong>&nbsp;<span>1 min./level</span><br>
             </p>
           </div>
 
@@ -1066,17 +1082,22 @@ items:
       hp:
         base: 1
       identified: false
-      price: 150
+      price:
+        base: 150
+        unit: gp
       subType: scroll
       unidentified:
         name: Scroll
+        price:
+          base: 0
+          unit: gp
       uses:
         per: single
     type: consumable
   - _id: kbYfGBs1juhwdfLG
     _key: '!actors.items!oD0nCSr4SCXk09r1.kbYfGBs1juhwdfLG'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/inventory/scroll-magic.jpg
     name: Scroll of Magic Weapon
     system:
@@ -1113,18 +1134,18 @@ items:
             <strong>School</strong>&nbsp;Transmutation; <strong>Level</strong>&nbsp;antipaladin 1, arcanist 1, bloodrager 1, cleric 1, inquisitor 1, magus 1, occultist 1, oracle 1, paladin 1, shaman 1, sorcerer 1, warpriest 1, wizard 1; <strong>Domain</strong>&nbsp;War 1
               </p>
             <p>
-            <strong>Casting Time</strong>&nbsp;1 Standard<br />
-            <strong>Components</strong>&nbsp;V, S, DF<br />
+            <strong>Casting Time</strong>&nbsp;1 Standard<br>
+            <strong>Components</strong>&nbsp;V, S, DF<br>
             </p>
             <p>
-            <strong>Range</strong>&nbsp;Touch<br />
+            <strong>Range</strong>&nbsp;Touch<br>
 
-            <strong>Targets</strong>&nbsp;weapon touched<br />
+            <strong>Targets</strong>&nbsp;weapon touched<br>
 
-            <strong>Duration</strong>&nbsp;<span>1 min./level</span><br />
+            <strong>Duration</strong>&nbsp;<span>1 min./level</span><br>
               <strong>Saving Throw</strong>&nbsp;Will negates (object);
               <strong>Spell Resistance</strong>&nbsp;yes; <strong>Harmless</strong>&nbsp;yes
-              <br />
+              <br>
             </p>
           </div>
 
@@ -1137,17 +1158,22 @@ items:
       hp:
         base: 1
       identified: false
-      price: 25
+      price:
+        base: 25
+        unit: gp
       subType: scroll
       unidentified:
         name: Scroll
+        price:
+          base: 0
+          unit: gp
       uses:
         per: single
     type: consumable
   - _id: WPfjmeNhI4Er5JGL
     _key: '!actors.items!oD0nCSr4SCXk09r1.WPfjmeNhI4Er5JGL'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/inventory/scroll-magic.jpg
     name: Scroll of Mirror Image
     system:
@@ -1181,15 +1207,15 @@ items:
             <strong>School</strong>&nbsp;Illusion&nbsp;(figment); <strong>Level</strong>&nbsp;adept 2, arcanist 2, bard 2, bloodrager 2, magus 2, medium 2, mesmerist 2, occultist 2, psychic 2, skald 2, sorcerer 2, wizard 2; <strong>Subdomain</strong>&nbsp;Deception 2
               </p>
             <p>
-            <strong>Casting Time</strong>&nbsp;1 Standard<br />
-            <strong>Components</strong>&nbsp;V, S<br />
+            <strong>Casting Time</strong>&nbsp;1 Standard<br>
+            <strong>Components</strong>&nbsp;V, S<br>
             </p>
             <p>
-            <strong>Range</strong>&nbsp;Personal<br />
+            <strong>Range</strong>&nbsp;Personal<br>
 
-            <strong>Targets</strong>&nbsp;you<br />
+            <strong>Targets</strong>&nbsp;you<br>
 
-            <strong>Duration</strong>&nbsp;<span>1 min./level</span><br />
+            <strong>Duration</strong>&nbsp;<span>1 min./level</span><br>
             </p>
           </div>
 
@@ -1215,18 +1241,23 @@ items:
       hp:
         base: 1
       identified: false
-      price: 150
+      price:
+        base: 150
+        unit: gp
       quantity: 2
       subType: scroll
       unidentified:
         name: Scroll
+        price:
+          base: 0
+          unit: gp
       uses:
         per: single
     type: consumable
   - _id: iQNLu7145WG9iQrC
     _key: '!actors.items!oD0nCSr4SCXk09r1.iQNLu7145WG9iQrC'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/inventory/scroll-magic.jpg
     name: Scroll of Obscuring Mist
     system:
@@ -1257,18 +1288,18 @@ items:
             <strong>School</strong>&nbsp;Conjuration&nbsp;(creation); <strong>Level</strong>&nbsp;adept 1, arcanist 1, cleric 1, druid 1, hunter 1, magus 1, mesmerist 1, oracle 1, shaman 1, sorcerer 1, spiritualist 1, summonerUnchained 1, warpriest 1, witch 1, wizard 1; <strong>Domain</strong>&nbsp;Air 1, Darkness 1, Water 1, Weather 1; <strong>Bloodline</strong>&nbsp;Ectoplasm 1, Marid 1
               </p>
             <p>
-            <strong>Casting Time</strong>&nbsp;1 Standard<br />
-            <strong>Components</strong>&nbsp;V, S<br />
+            <strong>Casting Time</strong>&nbsp;1 Standard<br>
+            <strong>Components</strong>&nbsp;V, S<br>
             </p>
             <p>
-            <strong>Range</strong>&nbsp;20 ft<br />
+            <strong>Range</strong>&nbsp;20 ft<br>
 
 
-            <strong>Effect</strong>&nbsp;cloud spreads in 20-ft. radius from you, 20 ft. high<br />
-            <strong>Duration</strong>&nbsp;<span>1 min./level</span><br />
+            <strong>Effect</strong>&nbsp;cloud spreads in 20-ft. radius from you, 20 ft. high<br>
+            <strong>Duration</strong>&nbsp;<span>1 min./level</span><br>
               <strong>Saving Throw</strong>&nbsp;None;
               <strong>Spell Resistance</strong>&nbsp;no
-              <br />
+              <br>
             </p>
           </div>
 
@@ -1286,17 +1317,22 @@ items:
       hp:
         base: 1
       identified: false
-      price: 25
+      price:
+        base: 25
+        unit: gp
       subType: scroll
       unidentified:
         name: Scroll
+        price:
+          base: 0
+          unit: gp
       uses:
         per: single
     type: consumable
   - _id: RLU2UOkfgCKslVSo
     _key: '!actors.items!oD0nCSr4SCXk09r1.RLU2UOkfgCKslVSo'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/inventory/scroll-magic.jpg
     name: Scroll of Protection from Evil
     system:
@@ -1334,18 +1370,18 @@ items:
             <strong>School</strong>&nbsp;Abjuration&nbsp;[good]; <strong>Level</strong>&nbsp;adept 1, arcanist 1, bloodrager 1, cleric 1, inquisitor 1, medium 1, oracle 1, paladin 1, shaman 1, sorcerer 1, spiritualist 1, summoner 1, summonerUnchained 1, warpriest 1, wizard 1; <strong>Domain</strong>&nbsp;Good 1; <strong>Subdomain</strong>&nbsp;Purity 1
               </p>
             <p>
-            <strong>Casting Time</strong>&nbsp;1 Standard<br />
-            <strong>Components</strong>&nbsp;V, S<br />
+            <strong>Casting Time</strong>&nbsp;1 Standard<br>
+            <strong>Components</strong>&nbsp;V, S<br>
             </p>
             <p>
-            <strong>Range</strong>&nbsp;Touch<br />
+            <strong>Range</strong>&nbsp;Touch<br>
 
-            <strong>Targets</strong>&nbsp;creature touched<br />
+            <strong>Targets</strong>&nbsp;creature touched<br>
 
-            <strong>Duration</strong>&nbsp;<span>1 min./level</span><br />
+            <strong>Duration</strong>&nbsp;<span>1 min./level</span><br>
               <strong>Saving Throw</strong>&nbsp;Will negates;
               <strong>Spell Resistance</strong>&nbsp;no; <strong>Harmless</strong>&nbsp;yes
-              <br />
+              <br>
             </p>
           </div>
 
@@ -1382,17 +1418,22 @@ items:
       hp:
         base: 1
       identified: false
-      price: 25
+      price:
+        base: 25
+        unit: gp
       subType: scroll
       unidentified:
         name: Scroll
+        price:
+          base: 0
+          unit: gp
       uses:
         per: single
     type: consumable
   - _id: vOZixy0HFU8tg0cI
     _key: '!actors.items!oD0nCSr4SCXk09r1.vOZixy0HFU8tg0cI'
     _stats:
-      coreVersion: '13.351'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/inventory/scroll-magic.jpg
     name: Scroll of Scorching Ray
     system:
@@ -1439,18 +1480,18 @@ items:
             <strong>School</strong>&nbsp;Evocation&nbsp;[fire]; <strong>Level</strong>&nbsp;adept 2, arcanist 2, bloodrager 2, magus 2, sorcerer 2, wizard 2; <strong>Bloodline</strong>&nbsp;Efreeti 2, Elemental 2, Infernal 2
               </p>
             <p>
-            <strong>Casting Time</strong>&nbsp;1 Standard<br />
-            <strong>Components</strong>&nbsp;V, S<br />
+            <strong>Casting Time</strong>&nbsp;1 Standard<br>
+            <strong>Components</strong>&nbsp;V, S<br>
             </p>
             <p>
-            <strong>Range</strong>&nbsp;30 ft<br />
+            <strong>Range</strong>&nbsp;30 ft<br>
 
 
-            <strong>Effect</strong>&nbsp;one or more rays<br />
-            <strong>Duration</strong>&nbsp;<span>Instantaneous</span><br />
+            <strong>Effect</strong>&nbsp;one or more rays<br>
+            <strong>Duration</strong>&nbsp;<span>Instantaneous</span><br>
               <strong>Saving Throw</strong>&nbsp;None;
               <strong>Spell Resistance</strong>&nbsp;yes
-              <br />
+              <br>
             </p>
           </div>
 
@@ -1463,17 +1504,22 @@ items:
       hp:
         base: 1
       identified: false
-      price: 150
+      price:
+        base: 150
+        unit: gp
       subType: scroll
       unidentified:
         name: Scroll
+        price:
+          base: 0
+          unit: gp
       uses:
         per: single
     type: consumable
   - _id: aeCl7JPUtwKXEOOX
     _key: '!actors.items!oD0nCSr4SCXk09r1.aeCl7JPUtwKXEOOX'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/inventory/wand-star.jpg
     name: Wand of Mage Armor
     system:
@@ -1511,18 +1557,18 @@ items:
             <strong>School</strong>&nbsp;Conjuration&nbsp;(creation)&nbsp;[force]; <strong>Level</strong>&nbsp;arcanist 1, bloodrager 1, occultist 1, psychic 1, sorcerer 1, spiritualist 1, summoner 1, summonerUnchained 1, witch 1, wizard 1; <strong>Bloodline</strong>&nbsp;Draconic 1
               </p>
             <p>
-            <strong>Casting Time</strong>&nbsp;1 Standard<br />
-            <strong>Components</strong>&nbsp;V, S, F (a piece of cured leather)<br />
+            <strong>Casting Time</strong>&nbsp;1 Standard<br>
+            <strong>Components</strong>&nbsp;V, S, F (a piece of cured leather)<br>
             </p>
             <p>
-            <strong>Range</strong>&nbsp;Touch<br />
+            <strong>Range</strong>&nbsp;Touch<br>
 
-            <strong>Targets</strong>&nbsp;creature touched<br />
+            <strong>Targets</strong>&nbsp;creature touched<br>
 
-            <strong>Duration</strong>&nbsp;<span>1 hour/level</span><br />
+            <strong>Duration</strong>&nbsp;<span>1 hour/level</span><br>
               <strong>Saving Throw</strong>&nbsp;Will negates;
               <strong>Spell Resistance</strong>&nbsp;no; <strong>Harmless</strong>&nbsp;yes
-              <br />
+              <br>
             </p>
           </div>
 
@@ -1536,9 +1582,15 @@ items:
       hp:
         base: 5
       identified: false
+      price:
+        base: 0
+        unit: gp
       subType: wand
       unidentified:
         name: Wand
+        price:
+          base: 0
+          unit: gp
       uses:
         maxFormula: '50'
         per: charges
@@ -1549,7 +1601,7 @@ items:
     _key: '!actors.items!oD0nCSr4SCXk09r1.YG7bfFTVW7zdJUxD'
     _stats:
       compendiumSource: Compendium.pf1.weapons-and-ammo.Item.23HXFjpPnuLFOylm
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/weapons/arrow.PNG
     name: Arrow
     system:
@@ -1564,7 +1616,9 @@ items:
       hardness: 5
       hp:
         base: 1
-      price: 0.05
+      price:
+        base: 0.05
+        unit: gp
       quantity: 20
       sources:
         - id: PZO1110
@@ -1573,7 +1627,9 @@ items:
           pages: '22'
       subType: arrow
       unidentified:
-        price: 0.05
+        price:
+          base: 0.05
+          unit: gp
       weight:
         value: 0.15
     type: ammo
@@ -1581,7 +1637,7 @@ items:
     _key: '!actors.items!oD0nCSr4SCXk09r1.kAc2wpu4zN6EvwPN'
     _stats:
       compendiumSource: Compendium.pf1.buffs.Item.IlO0CNpAIKZtNYu8
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: icons/magic/defensive/shield-barrier-flaming-diamond-blue.webp
     name: Mage Armor
     system:
@@ -1609,7 +1665,7 @@ items:
     _key: '!actors.items!oD0nCSr4SCXk09r1.kpaIX9K9nFBkz0ab'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.4jsss37x0pplib8f
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: icons/magic/defensive/illusion-evasion-echo-purple.webp
     name: Mirror Image
     system:
@@ -1691,7 +1747,7 @@ items:
     _key: '!actors.items!oD0nCSr4SCXk09r1.QyOFvHeeQIIi0G5z'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.q4ixxjb4v281g2xv
-      coreVersion: '13.351'
+      coreVersion: '14.365'
     img: systems/pf1/icons/spells/beam-red-2.jpg
     name: Scorching Ray
     system:
@@ -1768,7 +1824,7 @@ items:
     _key: '!actors.items!oD0nCSr4SCXk09r1.snNUEeTUFybc0a80'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.49yc9dpr4kvgki2s
-      coreVersion: '13.351'
+      coreVersion: '14.365'
     img: systems/pf1/icons/spells/fire-arrows-sky-1.jpg
     name: Magic Missile
     system:
@@ -1848,7 +1904,7 @@ items:
     _key: '!actors.items!oD0nCSr4SCXk09r1.urVFoxDdeq4w2ZUB'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.sz7j540uypmqqvti
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: icons/magic/defensive/shield-barrier-deflect-teal.webp
     name: Shield
     system:
@@ -1914,7 +1970,7 @@ items:
     _key: '!actors.items!oD0nCSr4SCXk09r1.CoaI7PGuJFeX27pu'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.33pe0bge7b7aq3io
-      coreVersion: '13.351'
+      coreVersion: '14.365'
     img: icons/magic/lightning/claws-unarmed-strike-teal.webp
     name: Shocking Grasp
     system:
@@ -1983,7 +2039,7 @@ items:
     _key: '!actors.items!oD0nCSr4SCXk09r1.44Dh2PqfE9g3Mh3J'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.hk3xhc08blqzniv0
-      coreVersion: '13.347'
+      coreVersion: '14.365'
     img: icons/magic/control/hypnosis-mesmerism-eye.webp
     name: Daze
     system:
@@ -2059,7 +2115,7 @@ items:
     _key: '!actors.items!oD0nCSr4SCXk09r1.6sZaSAGhsH8Aidkg'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.uqh87jz757r2cb7r
-      coreVersion: '13.347'
+      coreVersion: '14.365'
     img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
     name: Detect Magic
     system:
@@ -2171,7 +2227,7 @@ items:
     _key: '!actors.items!oD0nCSr4SCXk09r1.e3XjMnLJmnyXnfwD'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.ip9onjfp6nf1vlv9
-      coreVersion: '13.347'
+      coreVersion: '14.365'
     img: icons/magic/light/beam-explosion-orange.webp
     name: Light
     system:
@@ -2255,7 +2311,7 @@ items:
     _key: '!actors.items!oD0nCSr4SCXk09r1.aRBzL92ko3JRBF7v'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.g8j278xcu2s1zlwy
-      coreVersion: '13.347'
+      coreVersion: '14.365'
     img: icons/magic/defensive/shield-barrier-glowing-triangle-teal.webp
     name: Resistance
     system:
@@ -2331,7 +2387,7 @@ items:
   - _id: zbCahkewQNR1mSBW
     _key: '!actors.items!oD0nCSr4SCXk09r1.zbCahkewQNR1mSBW'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/weapons/rapier.PNG
     name: Rapier
     system:
@@ -2372,7 +2428,7 @@ items:
   - _id: 1io95ZlESrjWjJcB
     _key: '!actors.items!oD0nCSr4SCXk09r1.1io95ZlESrjWjJcB'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/weapons/longbow.PNG
     name: Longbow
     system:
@@ -2527,14 +2583,13 @@ system:
   spells:
     primary:
       ability: int
-      arcaneSpellFailure: true
-      autoSlots: true
       abilityScoreBonusSlots: true
+      asf: true
+      autoSlots: true
       casterType: high
       class: wizard
       domainSlotValue: null
       hasCantrips: true
-      inUse: true
       kind: arcane
       mode: prepared
   traits:

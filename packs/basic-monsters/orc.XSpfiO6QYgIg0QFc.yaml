@@ -1,14 +1,14 @@
 _id: XSpfiO6QYgIg0QFc
 _key: '!actors!XSpfiO6QYgIg0QFc'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/feats/stand-still.jpg
 items:
   - _id: VxOPHIdEHJ8CsmAa
     _key: '!actors.items!XSpfiO6QYgIg0QFc.VxOPHIdEHJ8CsmAa'
     _stats:
       compendiumSource: Compendium.pf1.classes.Item.KfcnHrgAMpBhScKB
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/weapons/club.PNG
     name: Warrior
     system:
@@ -59,7 +59,7 @@ items:
     _key: '!actors.items!XSpfiO6QYgIg0QFc.172BYnX9A4vfTs4q'
     _stats:
       compendiumSource: Compendium.pf1.races.Item.JOuAdPAOTat7d5v6
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: icons/skills/melee/hand-grip-staff-yellow-brown.webp
     name: Orc
     system:
@@ -92,22 +92,22 @@ items:
         value: >-
           <h2>Starting
           Age</h2><table><thead><tr><th>Adulthood</th><th>Intuitive<sup>1</sup></th><th>Self-Taught<sup>2</sup></th><th>Trained<sup>3</sup></th></tr></thead><tbody><tr><td>12
-          years</td><td><p>+1d4 years<br />(13 – 16 years)</p></td><td><p>+1d6
-          years<br />(13 – 18 years)</p></td><td><p>+2d6 years<br />(14 – 24
+          years</td><td><p>+1d4 years<br>(13 – 16 years)</p></td><td><p>+1d6
+          years<br>(13 – 18 years)</p></td><td><p>+2d6 years<br>(14 – 24
           years)</p></td></tr></tbody></table><p><sup>1</sup> This category
-          includes barbarians, oracles, rogues, and sorcerers.<br /><sup>2</sup>
+          includes barbarians, oracles, rogues, and sorcerers.<br><sup>2</sup>
           This category includes bards, cavaliers, fighters, gunslingers,
-          paladins, rangers, summoners, and witches.<br /><sup>3</sup> This
+          paladins, rangers, summoners, and witches.<br><sup>3</sup> This
           category includes alchemists, clerics, druids, inquisitors, magi,
           monks, and wizards.</p><h2>Height and
           Weight</h2><table><thead><tr><th>Gender</th><th>Base
           Height</th><th>Height Modifier</th><th>Base Weight</th><th>Weight
           Modifier</th></tr></thead><tbody><tr><td>Male</td><td>5 ft. 1
-          in.</td><td><p>+2d12 in.<br />(5 ft. 3 in. – 7 ft. 1
-          in.)</p></td><td>160 lbs.</td><td><p>+(2d12×7 lbs.)<br />(174 – 328
+          in.</td><td><p>+2d12 in.<br>(5 ft. 3 in. – 7 ft. 1
+          in.)</p></td><td>160 lbs.</td><td><p>+(2d12×7 lbs.)<br>(174 – 328
           lbs.)</p></td></tr><tr><td>Female</td><td>4 ft. 9 in.</td><td><p>+2d12
-          in.<br />(4 ft. 11 in. – 6 ft. 9 in.)</p></td><td>120
-          lbs.</td><td><p>+(2d12x7 lbs.)<br />(134 – 288
+          in.<br>(4 ft. 11 in. – 6 ft. 9 in.)</p></td><td>120
+          lbs.</td><td><p>+(2d12x7 lbs.)<br>(134 – 288
           lbs.)</p></td></tr></tbody></table><h2>Standard Racial
           Traits</h2><ul><li><strong>Ability Score Modifiers</strong>: Orcs are
           brutal and savage. They gain +4 <em>Strength</em>, -2
@@ -160,7 +160,7 @@ items:
     _key: '!actors.items!XSpfiO6QYgIg0QFc.dzFArUek0ZJPJFUl'
     _stats:
       compendiumSource: Compendium.pf1.feats.Item.n250dFlbykAIAg5Z
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/feats/weapon-focus.jpg
     name: Weapon Focus (Falchion)
     system:
@@ -188,7 +188,7 @@ items:
     _key: '!actors.items!XSpfiO6QYgIg0QFc.AIcK5B5iyl4WpkPN'
     _stats:
       compendiumSource: Compendium.pf1.weapons-and-ammo.Item.v8Ee5Iagp62xsUQZ
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/weapons/falchion.PNG
     name: Falchion
     system:
@@ -238,7 +238,9 @@ items:
       material:
         base:
           value: steel
-      price: 75
+      price:
+        base: 75
+        unit: gp
       sources:
         - id: PZO1110
           pages: '143'
@@ -255,7 +257,7 @@ items:
     _key: '!actors.items!XSpfiO6QYgIg0QFc.ezP3AJHOnQZZVOnw'
     _stats:
       compendiumSource: Compendium.pf1.weapons-and-ammo.Item.KmbhZ4Z674Yk9yIh
-      coreVersion: '13.351'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/weapons/javelin.PNG
     name: Javelin
     system:
@@ -334,7 +336,9 @@ items:
       material:
         base:
           value: steel
-      price: 1
+      price:
+        base: 1
+        unit: gp
       quantity: 4
       sources:
         - id: PZO1110
@@ -355,7 +359,7 @@ items:
     _key: '!actors.items!XSpfiO6QYgIg0QFc.M9edxmKh52YhU8Zr'
     _stats:
       compendiumSource: Compendium.pf1.armors-and-shields.Item.xeuREriTfdZR1yCD
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/armor/studded-leather.PNG
     name: Studded Leather Armor
     system:
@@ -381,7 +385,9 @@ items:
       hardness: 2
       hp:
         base: 15
-      price: 25
+      price:
+        base: 25
+        unit: gp
       slot: armor
       sources:
         - id: PZO1110
@@ -394,7 +400,7 @@ items:
   - _id: nfl1cXxArAcYZmeQ
     _key: '!actors.items!XSpfiO6QYgIg0QFc.nfl1cXxArAcYZmeQ'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: icons/creatures/abilities/mouth-teeth-human.webp
     name: Ferocity
     system:
@@ -414,7 +420,7 @@ items:
   - _id: ZcF4PLxyHrvw55EU
     _key: '!actors.items!XSpfiO6QYgIg0QFc.ZcF4PLxyHrvw55EU'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: icons/magic/fire/orb-lightning-sun.webp
     name: Light Sensitivity
     system:
@@ -433,7 +439,7 @@ items:
   - _id: KPMHeBkRUKJvTzii
     _key: '!actors.items!XSpfiO6QYgIg0QFc.KPMHeBkRUKJvTzii'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/races/orc.png
     name: Weapon Familiarity
     system:
@@ -451,7 +457,7 @@ items:
   - _id: 7ajsA8lQ44Djx5H9
     _key: '!actors.items!XSpfiO6QYgIg0QFc.7ajsA8lQ44Djx5H9'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/weapons/falchion.PNG
     name: Falchion
     system:
@@ -492,7 +498,7 @@ items:
   - _id: 5OKigWb4jEE3tpol
     _key: '!actors.items!XSpfiO6QYgIg0QFc.5OKigWb4jEE3tpol'
     _stats:
-      coreVersion: '13.351'
+      coreVersion: '14.365'
     img: systems/pf1/icons/items/weapons/javelin.PNG
     name: Javelin
     system:

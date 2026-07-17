@@ -1,18 +1,25 @@
 _id: 7X9KWumsW8j6mN9s
 _key: '!actors!7X9KWumsW8j6mN9s'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 effects:
   - _id: 7AODaqBgSrqmNPlI
     _key: '!actors.effects!7X9KWumsW8j6mN9s.7AODaqBgSrqmNPlI'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.365'
+    duration:
+      expired: false
+      expiry: null
+      units: seconds
+      value: null
     flags:
       pf1:
         autoDelete: true
     img: systems/pf1/icons/conditions/staggered.png
     name: Staggered
+    showIcon: 2
     sort: 0
+    start: null
     statuses:
       - staggered
     tint: '#ffffff'
@@ -24,7 +31,7 @@ items:
     _key: '!actors.items!7X9KWumsW8j6mN9s.FpyMLt1LPY18Ji76'
     _stats:
       compendiumSource: Compendium.pf1.racial-hd.Item.mp1Zmbx0OAzSW4oW
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/skills/affliction_07.jpg
     name: Undead
     system:
@@ -139,7 +146,7 @@ items:
     _key: '!actors.items!7X9KWumsW8j6mN9s.LroIG0PaCzAjEKZC'
     _stats:
       compendiumSource: Compendium.pf1.feats.Item.8snLqsJN4LLL00Nq
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/feats/toughness.jpg
     name: Toughness
     system:
@@ -168,7 +175,7 @@ items:
     _key: '!actors.items!7X9KWumsW8j6mN9s.09RM7uRLwLYVnFBf'
     _stats:
       compendiumSource: Compendium.pf1.monster-abilities.Item.GrbQIXcmp5VXxYA7
-      coreVersion: '13.351'
+      coreVersion: '14.365'
     img: systems/pf1/icons/skills/fire_07.jpg
     name: Slam
     system:
@@ -201,7 +208,7 @@ items:
       description:
         value: >-
           <p>A primary natural weapon attack where you slam with a part of your
-          body.</p><p>It deals bludgeoning damage.</p><hr /><p>For general rules
+          body.</p><p>It deals bludgeoning damage.</p><hr><p>For general rules
           on natural attacks, see:
           @UUID[Compendium.pf1.pf1e-rules.nBnUY0koBzXqoEft.JournalEntryPage.8zivKFrhTVkbtjm3]{Natural
           Attacks} (UMR).</p>
@@ -213,7 +220,7 @@ items:
   - _id: bIhpg8iU4lDQRwuY
     _key: '!actors.items!7X9KWumsW8j6mN9s.bIhpg8iU4lDQRwuY'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: systems/pf1/icons/conditions/staggered.png
     name: Staggered
     system:
@@ -234,7 +241,7 @@ items:
     _key: '!actors.items!7X9KWumsW8j6mN9s.VkgOh6incarpQUYz'
     _stats:
       compendiumSource: Compendium.pf1.monster-abilities.Item.abPQPu23CmkfWudq
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: icons/creatures/eyes/humanoid-single-blind.webp
     name: Darkvision
     system:
@@ -267,7 +274,7 @@ items:
     _key: '!actors.items!7X9KWumsW8j6mN9s.g9E5KdA4XNmxMfvh'
     _stats:
       compendiumSource: Compendium.pf1.monster-abilities.Item.kcCRPAHsrWouTbij
-      coreVersion: '13.346'
+      coreVersion: '14.365'
     img: icons/magic/death/hand-undead-skeleton-fire-green.webp
     name: Undead Traits
     system:
