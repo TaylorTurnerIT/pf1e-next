@@ -122,7 +122,7 @@ async function _migrateData(item, { marker = true, prune = false, mutate = false
   let systemUpdate = updateData.system;
 
   const isFragile = !foundry.utils.isEmpty(item.system?._pending);
-  let mustReplace = prune || isFragile;
+  let mustReplace = prune || mutate || isFragile;
 
   const itemData = item.toObject();
 
