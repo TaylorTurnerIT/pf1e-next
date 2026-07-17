@@ -372,6 +372,7 @@ export class ItemPF extends foundry.documents.Item {
     await super._onUpdateOperation(documents, operation, user);
 
     if (!user.isSelf) return;
+    if (operation.pf1?.action === "migration") return;
 
     // Operation parent can be ActorDelta, so we try to get the synthetic actor if it exists.
     /** @type {pf1.documents.ActorPF} */
