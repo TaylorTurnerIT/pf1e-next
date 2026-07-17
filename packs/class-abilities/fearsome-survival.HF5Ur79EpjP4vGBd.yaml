@@ -9,10 +9,20 @@ system:
   associations:
     classes:
       - Sorcerer
+  changes:
+    L2Te9ItR:
+      _id: L2Te9ItR
+      formula: 6 + @class.unlevel
+      target: spellResist
+      type: untyped
   description:
     value: >-
       <p>At 20th level, your hag-blood gives you considerable resilience. You
       gain <em>DR</em> 10/cold iron, and gain SR equal to 6 + your sorcerer
       level.</p>
+  dr:
+    - formula: '10'
+      types:
+        - coldIron
   subType: classFeat
 type: feat

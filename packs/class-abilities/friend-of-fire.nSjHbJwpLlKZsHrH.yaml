@@ -16,5 +16,9 @@ system:
       weapon, lantern, or torch), add 1 per die to any healing effect of which
       you are the target. At 9th level, your <em>fire resistance</em> increases
       to 20. At 20th level, you gain <em>immunity</em> to fire.</p>
+  eres:
+    - formula: 10 * (gte(@class.unlevel, 3) + gte(@class.unlevel, 9))
+      types:
+        - fire
   subType: classFeat
 type: feat

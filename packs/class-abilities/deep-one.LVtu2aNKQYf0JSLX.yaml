@@ -9,6 +9,12 @@ system:
   associations:
     classes:
       - Sorcerer
+  changes:
+    ELt1ZM6f:
+      _id: ELt1ZM6f
+      formula: '60'
+      target: sensebse
+      type: untyped
   description:
     value: >-
       <p>At 20th level, you gain <em>blindsense</em> 60 feet and your body is
@@ -17,5 +23,13 @@ system:
       @UUID[Compendium.pf1.spells.lvzq2mwkqmozolpl]{Freedom of Movement}.
       Underwater, you gain evasion and <em>blindsight</em> 120 feet, and you are
       immune to pressure damage from deep water.</p>
+  dr:
+    - formula: '10'
+      types:
+        - piercing
+  eres:
+    - formula: '20'
+      types:
+        - cold
   subType: classFeat
 type: feat

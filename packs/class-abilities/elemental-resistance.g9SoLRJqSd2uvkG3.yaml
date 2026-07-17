@@ -10,9 +10,12 @@ system:
     classes:
       - Sorcerer
   description:
+    instructions: <p>Add associated energy resistance type in changes formula</p>
     value: >-
       <p>At 3rd level, you gain energy resistance 10 against your energy type.
       At 9th level, your energy resistance increases to 20.</p>
+  eres:
+    - formula: 10 * (gte(@class.unlevel, 3) + gte(@class.unlevel, 9))
   sources:
     - id: PZO1110
       pages: '76'

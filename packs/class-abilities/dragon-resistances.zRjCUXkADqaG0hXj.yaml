@@ -16,11 +16,14 @@ system:
       target: nac
       type: untyped
   description:
+    instructions: <p>Add associated energy resistance type in changes formula</p>
     value: >-
       <p>At 3rd level, you gain resist 5 against your energy type and a +1
       natural armor bonus. At 9th level, your energy resistance increases to 10
       and natural armor bonus increases to +2. At 15th level, your natural armor
       bonus increases to +4.</p>
+  eres:
+    - formula: 5 * (gte(@class.unlevel, 3) + gte(@class.unlevel, 9))
   subType: classFeat
   tags:
     - Bloodline Power

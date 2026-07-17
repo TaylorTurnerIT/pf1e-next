@@ -14,6 +14,10 @@ system:
       <p>At 20th level, you are more ectoplasm than flesh. You become immune to
       <em>sneak attacks</em> and critical hits and gain <em>DR</em>
       5/slashing.</p>
+  dr:
+    - formula: '5'
+      types:
+        - slashing
   sources:
     - id: PZO1132
       pages: '124'

@@ -14,6 +14,10 @@ system:
       <p>At 3rd level, you gain resist cold 5 and <em>DR</em> 5/— against
       nonlethal damage. At 9th level, your resistance to cold increases to 10
       and your <em>DR</em> increases to 10/— against nonlethal damage.</p>
+  eres:
+    - formula: 5 * (gte(@class.unlevel, 3) + gte(@class.unlevel, 9))
+      types:
+        - cold
   sources:
     - id: PZO1110
       pages: '77'

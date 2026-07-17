@@ -9,11 +9,30 @@ system:
   associations:
     classes:
       - Sorcerer
+  changeFlags:
+    - seeInDarkness
+  changes:
+    PWUSG4lZ:
+      _id: PWUSG4lZ
+      formula: '60'
+      target: sensedv
+      type: untyped
+  ci:
+    - poison
   description:
     value: >-
       <p>At 20th level, you are filled with Ahriman’s wickedness. You gain
       <em>immunity</em> to fire and <em>poison</em>. You also gain <em>acid
       resistance</em> 10 and <em>electricity resistance</em> 10, and the ability
       to see perfectly in darkness of any kind to a range of 60 feet.</p>
+  di:
+    - fire
+  eres:
+    - formula: '10'
+      types:
+        - acid
+    - formula: '10'
+      types:
+        - electric
   subType: classFeat
 type: feat

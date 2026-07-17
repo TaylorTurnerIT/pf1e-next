@@ -18,6 +18,7 @@ system:
     vk3jemkk:
       _id: vk3jemkk
       formula: 30 + if(gte(@class.unlevel, 15), 30)
+      operator: set
       target: swimSpeed
       type: base
   description:
@@ -28,5 +29,13 @@ system:
       immersed in water, you gain <em>blindsense</em> 30 feet. At 15th level,
       you gain a swim <em>speed</em> of 60 feet and <em>blindsense</em> of 60
       feet in water.</p>
+  eres:
+    - formula: if(gte(@class.unlevel, 9), 5)
+      types:
+        - cold
+  links:
+    supplements:
+      - level: 9
+        uuid: Compendium.pf1.monster-abilities.Item.3K2fqdRb27rEsoFF
   subType: classFeat
 type: feat

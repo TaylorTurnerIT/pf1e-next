@@ -9,6 +9,12 @@ system:
   associations:
     classes:
       - Sorcerer
+  changes:
+    AE7Rt779:
+      _id: AE7Rt779
+      formula: '60'
+      target: sensebs
+      type: untyped
   description:
     value: >-
       <p>At 20th level, your vital organs shift position, and as a rule they are
@@ -19,5 +25,7 @@ system:
       blindness or deafness after 1 round by growing new sensory organs to
       replace the compromised ones; you cannot otherwise regenerate lost body
       parts.</p>
+  dr:
+    - formula: '5'
   subType: classFeat
 type: feat
