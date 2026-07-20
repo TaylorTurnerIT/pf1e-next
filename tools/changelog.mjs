@@ -231,7 +231,7 @@ async function addEntry() {
     message: formatMessage(message),
   };
 
-  fs.writeFileSync(path.join(SOURCE_DIR, fileName + ".json"), JSON.stringify(logEntry, null, 2));
+  fs.writeFileSync(path.join(SOURCE_DIR, fileName + ".json"), JSON.stringify(logEntry, null, 2) + "\n");
   console.log(`💾 Wrote ${fileName}.json`);
 }
 
