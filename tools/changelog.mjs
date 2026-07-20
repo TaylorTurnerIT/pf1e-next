@@ -167,6 +167,7 @@ async function addEntry() {
       if (!(value?.length > 6)) return "Name too short!";
       if (!/^[a-z0-9_-]+$/i.test(value)) return "Invalid characters!";
       if (checkEntryExists(value)) return "Already exists!";
+      if (/^master_\d+$/.test(value)) return "No non-descriptive master branch names!";
       return true;
     },
   });
