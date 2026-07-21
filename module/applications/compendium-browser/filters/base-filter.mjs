@@ -50,6 +50,11 @@ export class BaseFilter {
   static indexField = "";
 
   /**
+   * Is this filter kept when all filters would normally be deactivated?
+   */
+  static persistent = false;
+
+  /**
    * A convenience property to define a single `type` this filter applies to.
    *
    * @see {@link types}

@@ -425,25 +425,30 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
    * @param {object & {filters:Record<string, string>}} options - Render options with filters
    */
   _applyFilterOptions(options) {
+    // Apply configured source filters only on first render, ignore for re-renders
+    if (options.isFirstRender && !options.filters?.source) {
+      const sourceFilters = [...game.settings.get("pf1", "sources").sources];
+      if (sourceFilters.length) {
+        options.filters ??= {};
+        options.filters.source = sourceFilters;
+      }
+    }
+
     if (!this.#ready) return;
 
     const { filters } = options;
     if (!filters) return;
 
-    // Apply configured source filters only on first render, ignore for re-renders
-    if (options.isFirstRender) {
-      filters.source ??= [...game.settings.get("pf1", "sources").sources];
-    }
-
     // Disable existing filters
     for (const filter of this.filters) {
+      if (filter.constructor.persistent) continue;
       for (const choice of filter.choices) choice.active = false;
     }
 
     for (let [filterId, choices] of Object.entries(filters)) {
       if (!Array.isArray(choices)) choices = [choices];
 
-      const filter = this.filters.find((f) => f.constructor.id === filterId);
+      const filter = this.filters.get(filterId);
       if (!filter) {
         console.warn(`Filter "${filterId}" not found.`);
         continue;

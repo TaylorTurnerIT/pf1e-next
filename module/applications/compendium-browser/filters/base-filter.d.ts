@@ -18,3 +18,9 @@ export type FilterChoice = {
    */
   active?: boolean;
 };
+
+declare module "./base-filter.mjs" {
+  interface BaseFilter {
+    constructor: typeof BaseFilter;
+  }
+}

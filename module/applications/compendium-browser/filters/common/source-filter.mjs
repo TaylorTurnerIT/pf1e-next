@@ -45,6 +45,9 @@ export class SourceFilter extends CheckboxFilter {
   static booleanOperator = false;
 
   /** @override */
+  static persistent = true;
+
+  /** @override */
   prepareChoices() {
     /** @type {SourceEntry[]} */
     const registrySources = pf1.registry.sources.map((source) => new SourceEntry(source.id, source.name));
