@@ -4500,6 +4500,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       (app) => app instanceof pf1.applications.DamageResistanceSelector && app.options.name === options.name,
     );
     app ??= new pf1.applications.DamageResistanceSelector({ document: this.actor, ...options });
+
     app.render({ force: true, focus: true });
   }
 

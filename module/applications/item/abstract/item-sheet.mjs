@@ -2115,15 +2115,9 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
 
     const app = Object.values(this.item.apps).find(
       (app) => app instanceof pf1.applications.DamageResistanceSelector && app.options.name === options.name,
-    );
+    ) ?? new pf1.applications.DamageResistanceSelector({ document: this.item, ...options });
 
-    if (app) {
-      app.render(true);
-      app.bringToFront();
-    }
-    else {
-      new pf1.applications.DamageResistanceSelector({ document: this.item, ...options }).render(true);
-    }
+    app.render({ force: true, focus: true });
   }
 
   /**

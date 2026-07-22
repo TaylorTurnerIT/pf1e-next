@@ -409,6 +409,11 @@ declare module "./actor.mjs" {
     system: Model;
 
     /**
+     * @hidden
+     */
+    apps: Record<string, foundry.applications.api.ApplicationV2>;
+
+    /**
      * All changes from carried items and virtual ones.
      */
     changes: foundry.utils.Collection<string, Change>;
