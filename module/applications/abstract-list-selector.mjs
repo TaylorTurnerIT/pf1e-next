@@ -5,7 +5,7 @@ const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api
 /**
  * Offers a dynamic list selector that allows the user to add new entries and delete existing entries
  *
- * @deprecated - No replacement.
+ * @deprecated - No replacement. To be removed with PF1 vNEXT+1.
  * @abstract
  * @category Deprecated
  */

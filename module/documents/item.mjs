@@ -2605,7 +2605,7 @@ export class ItemPF extends foundry.documents.Item {
    * @type {number}
    */
   get hitDice() {
-    foundry.utils.logCompatibilityWarning("ItemClassPF#hitDice is deprecated in favor of ClassMode#hitDice", {
+    foundry.utils.logCompatibilityWarning("ItemClassPF#hitDice is deprecated in favor of ClassModel#hitDice", {
       since: "PF1 vNEXT",
       until: "PF1 vNEXT+1",
     });
