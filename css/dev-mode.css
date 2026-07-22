@@ -13,7 +13,7 @@
     animation: var(--invalid-html-anim);
   }
 
-  a:is([data-action="editResistances"], [data-action="editTraits"], [data-action="selectItem"]) {
+  a:is([data-action="editTraits"], [data-action="selectItem"]) {
     &:not([data-title]) {
       outline: 3px dashed red;
       background-color: rgba(255, 0, 0, 0.1);

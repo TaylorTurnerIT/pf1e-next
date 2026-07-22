@@ -2110,8 +2110,6 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
 
     const options = {
       name: target.dataset.for,
-      title: game.i18n.localize(target.dataset.title),
-      width: target.dataset.options === "dr" ? 575 : 450,
       isDR: target.dataset.options === "dr",
     };
 
