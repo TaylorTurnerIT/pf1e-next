@@ -63,14 +63,9 @@ async function rebuildCSS(devMode = true) {
     await Promise.all([
       writeFile(DIST_OUT, css),
       writeFile(`${DIST_OUT}.map`, map),
+      writeFile(PUBLIC_OUT, css),
+      writeFile(`${PUBLIC_OUT}.map`, map),
     ]);
-    // Write also to public
-    if (!devMode) {
-      await Promise.all([
-        writeFile(PUBLIC_OUT, css),
-        writeFile(`${PUBLIC_OUT}.map`, map),
-      ]);
-    }
 
     const t1 = performance.now();
 
