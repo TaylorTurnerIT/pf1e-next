@@ -733,7 +733,7 @@ export async function openJournal(uuid, options = {}) {
 /**
  * A simple binary search to be used on sorted arrays
  *
- * @deprecated - With no replacement.
+ * @deprecated - With no replacement. To be removed with PF1 vNEXT+1 alongside {@link findInCompendia}.
  * @internal
  * @category Deprecated
  * @template T
