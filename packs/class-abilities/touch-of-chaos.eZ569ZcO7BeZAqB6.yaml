@@ -47,6 +47,7 @@ system:
   tags:
     - Domain Power
     - Chaos Domain
+    - Protean Subdomain
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

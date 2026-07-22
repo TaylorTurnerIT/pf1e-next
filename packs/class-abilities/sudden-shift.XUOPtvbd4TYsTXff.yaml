@@ -31,10 +31,14 @@ system:
       feet to a space that you can see. This space must be inside the reach of
       the creature that attacked you. You can use this power a number of times
       each day equal to 3 + your Wisdom modifier.</p>
-
-      <p>This power replaces the Copycat power of the Trickery Domain.</p>
+  sources:
+    - id: PZO1115
+      pages: '89'
   subType: classFeat
   tag: suddenShift
+  tags:
+    - Domain Power
+    - Deception Subdomain
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

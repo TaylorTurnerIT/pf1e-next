@@ -32,10 +32,14 @@ system:
       has made within the past minute, gaining a insight bonus on the check
       equal to your Wisdom modifier. You can use this ability a number times per
       day equal to 3 + your Wisdom modifier.</p>
-
-      <p>This power replaces the Lore Keeper power of the Knowledge Domain.</p>
+  sources:
+    - id: PZO1115
+      pages: '93'
   subType: classFeat
   tag: recall
+  tags:
+    - Domain Power
+    - Memory Subdomain
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

@@ -31,15 +31,10 @@ system:
       - Inquisitor
   description:
     value: >-
-      <p>At 8th level, when you make a Diplomacy or Intimidate check, you can
-      roll twice and take the higher result. Using this ability is a free
-      action. You can use this ability once per day at 8th level, plus one
-      additional time per day for every 2 levels beyond 8th.</p><p>This power
-      replaces the
-      @UUID[Compendium.pf1.class-abilities.Item.F6D6MV5q8BOjiCTU]{Freedom's
-      Call} power of the
-      @UUID[Compendium.pf1.class-abilities.Item.NjMyfBFJ42xbUpwC]{Liberation
-      Domain}.</p>
+      <p>At 8th level, when you make a @Skill[dip;info] or @Skill[int;info]
+      check, you can roll twice and take the higher result. Using this ability
+      is a free action. You can use this ability once per day at 8th level, plus
+      one additional time per day for every 2 levels beyond 8th.</p>
   scriptCalls:
     jGvofq5GLkKlY1Eh:
       _id: eN7i73KtmvDHb6Y8

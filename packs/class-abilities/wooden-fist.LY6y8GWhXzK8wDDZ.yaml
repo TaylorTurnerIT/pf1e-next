@@ -43,6 +43,7 @@ system:
   tags:
     - Domain Power
     - Plant Domain
+    - Decay Subdomain
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

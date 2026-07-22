@@ -30,13 +30,20 @@ system:
       <p>As a standard action, you can cause a mighty wave to appear that pushes
       or pulls a single creature. Make a combat maneuver check against the
       target, using your cleric level + your Wisdom modifier as your CMB. If
-      successful, you may pull or push the creature as if using the bull rush or
-      drag combat maneuver. You can use this ability a number of times per day
-      equal to 3 + your Wisdom modifier.</p>
-
-      <p>This power replaces the Icicle power of the Water Domain.</p>
+      successful, you may pull or push the creature as if using the
+      @UUID[Compendium.pf1.rules.JournalEntry.pq1DpUWzXjWih8g2.JournalEntryPage.92oFHAyXxVZgb4V1]
+      or
+      @UUID[Compendium.pf1.rules.JournalEntry.pq1DpUWzXjWih8g2.JournalEntryPage.IcIMO9K23ZLw8YZJ]
+      combat maneuver. You can use this ability a number of times per day equal
+      to 3 + your Wisdom modifier.</p>
+  sources:
+    - id: PZO1115
+      pages: '94'
   subType: classFeat
   tag: surge
+  tags:
+    - Domain Power
+    - Oceans Subdomain
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

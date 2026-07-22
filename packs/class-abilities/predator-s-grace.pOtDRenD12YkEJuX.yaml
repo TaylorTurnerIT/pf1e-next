@@ -33,8 +33,14 @@ system:
       you already possess low-light vision, the range of your sight becomes
       three times that of a human in dim light for 1 round. You can use this
       ability a number of times per day equal to 3 + your Wisdom modifier.</p>
+  sources:
+    - id: PZO1115
+      pages: '91'
   subType: classFeat
   tag: predatorsGrace
+  tags:
+    - Domain Power
+    - Fur Subdomain
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

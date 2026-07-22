@@ -12,18 +12,26 @@ system:
       - Inquisitor
   description:
     value: >-
-      <p><b>Replacement Domain Spells:</b></p>
-
-      <ul>
-
-      <li>1st—@UUID[Compendium.pf1.spells.n0bsyxchnigkkuqo]{Confusion}
-      (lesser)</li>
-
-      <li>3rd—@UUID[Compendium.pf1.spells.r190q9zxmei82lmv]{Displacement}</li>
-
-      <li>6th—@UUID[Compendium.pf1.spells.qf4bqjgeff1q4hjt]{Planar Binding}
-      (proteans only)</li>
-
-      </ul>
+      <p><em>Proteans are a race of chaotic neutral outsiders (see
+      @Source[PZO1116]).</em></p><p><strong>Associated Domain</strong>:
+      @UUID[Compendium.pf1.class-abilities.Mh85MGrAFDPWHI3m]{Chaos}.</p><h3>Replacement
+      Power</h3><p>The following granted power replaces the
+      @UUID[Compendium.pf1.class-abilities.Vf0LVJue8NkXSupp] power of the
+      @UUID[Compendium.pf1.class-abilities.Mh85MGrAFDPWHI3m].</p><p>@Embed[Compendium.pf1.class-abilities.7rSXC0YKhLa17VcD
+      inline=true]</p><h3>Replacement Domain
+      Spells</h3><ul><li><p>1st—@UUID[Compendium.pf1.spells.n0bsyxchnigkkuqo]
+      (lesser)</p></li><li><p>3rd—@UUID[Compendium.pf1.spells.r190q9zxmei82lmv]</p></li><li><p>6th—@UUID[Compendium.pf1.spells.qf4bqjgeff1q4hjt]
+      (proteans only)</p></li></ul>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.eZ569ZcO7BeZAqB6
+      - level: 8
+        uuid: Compendium.pf1.class-abilities.Item.7rSXC0YKhLa17VcD
+  sources:
+    - id: PZO1115
+      pages: '94'
   subType: classFeat
+  tags:
+    - Subdomain
+    - Protean Subdomain
 type: feat

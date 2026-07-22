@@ -39,10 +39,14 @@ system:
       This ability does not allow a target to prepare spells an additional time
       per day. You can use this ability once per day at 8th level, plus one
       additional time per day for every 2 levels beyond 8th.</p>
-
-      <p>This power replaces the Nimbus of Light power of the Sun Domain.</p>
+  sources:
+    - id: PZO1115
+      pages: '88'
   subType: classFeat
   tag: daysResurgence
+  tags:
+    - Domain Power
+    - Day Subdomain
   uses:
     maxFormula: floor((@class.unlevel - 6) / 2)
     per: day

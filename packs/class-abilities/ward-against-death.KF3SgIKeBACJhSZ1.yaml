@@ -45,6 +45,7 @@ system:
   tags:
     - Domain Power
     - Repose Domain
+    - Souls Subdomain
   uses:
     maxFormula: '@class.unlevel'
     per: day

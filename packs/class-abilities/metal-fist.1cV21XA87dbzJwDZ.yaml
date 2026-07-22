@@ -34,10 +34,14 @@ system:
       fighting rules as normal. In addition, these unarmed strikes ignore the
       hardness of items with a hardness of 10 or less. You can use this ability
       a number of times per day equal to 3 + your Wisdom modifier.</p>
-
-      <p>This power replaces the Acid Dart power of the Earth Domain.</p>
+  sources:
+    - id: PZO1115
+      pages: '94'
   subType: classFeat
   tag: metalFist
+  tags:
+    - Domain Power
+    - Metal Subdomain
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

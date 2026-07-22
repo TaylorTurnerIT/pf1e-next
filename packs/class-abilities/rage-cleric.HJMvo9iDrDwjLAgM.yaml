@@ -33,11 +33,14 @@ system:
       that possesses a level requirement, but otherwise your barbarian level is
       equal to 1/2 your cleric level. These rounds of rage stack with any rounds
       of rage you might have from levels of barbarian.</p>
-
-      <p>This power replaces the Destructive Aura power of the Destruction
-      Domain.</p>
+  sources:
+    - id: PZO1115
+      pages: '95'
   subType: classFeat
   tag: rageCleric
+  tags:
+    - Domain Power
+    - Rage Subdomain
   uses:
     maxFormula: '@class.unlevel'
     per: day

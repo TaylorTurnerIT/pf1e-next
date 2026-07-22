@@ -51,6 +51,7 @@ system:
   tags:
     - Domain Power
     - Knowledge Domain
+    - Memory Subdomain
   uses:
     maxFormula: '@class.unlevel'
     per: day

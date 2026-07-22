@@ -38,11 +38,14 @@ system:
       must do so again, even they can only drink from an empty bottle. Actions
       that cannot be repeated are wasted. These rounds do not need to be
       consecutive.</p>
-
-      <p>This power replaces the Dancing Weapon power of the Artifice
-      Domain.</p>
+  sources:
+    - id: PZO1115
+      pages: '97'
   subType: classFeat
   tag: auraOfRepitition
+  tags:
+    - Domain Power
+    - Toil Subdomain
   uses:
     maxFormula: '@class.unlevel'
     per: day

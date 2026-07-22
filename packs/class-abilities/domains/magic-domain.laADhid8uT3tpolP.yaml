@@ -22,17 +22,10 @@ system:
       Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.01m5lHnOP2E2FS5B
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.hslkjPA3AVl3hDWu
       inline=true]</p><h3>Domain
-      Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.llxrra87kbofmyhl]{Identify}</li><li>2nd—@UUID[Compendium.pf1.spells.7vamkma4y88ek4q6]{Magic
-      Mouth}</li><li>3rd—@UUID[Compendium.pf1.spells.gmgwyjfpeuuc4t4o]{Dispel
-      Magic}</li><li>4th—@UUID[Compendium.pf1.spells.0axqb92kzlesc24q]{Imbue
-      with Spell
-      Ability}</li><li>5th—@UUID[Compendium.pf1.spells.4k9bh8ny1il2oner]{Spell
-      Resistance}</li><li>6th—@UUID[Compendium.pf1.spells.niqxt53lhxrjfaty]{Antimagic
-      Field}</li><li>7th—@UUID[Compendium.pf1.spells.uyn64zazmaydnk7o]{Spell
-      Turning}</li><li>8th—@UUID[Compendium.pf1.spells.0kppkhsencd6tzvh]{Protection
+      Spells</h3><ul><li><p>1st—@UUID[Compendium.pf1.spells.llxrra87kbofmyhl]</p></li><li><p>2nd—@UUID[Compendium.pf1.spells.7vamkma4y88ek4q6]</p></li><li><p>3rd—@UUID[Compendium.pf1.spells.gmgwyjfpeuuc4t4o]</p></li><li><p>4th—@UUID[Compendium.pf1.spells.0axqb92kzlesc24q]</p></li><li><p>5th—@UUID[Compendium.pf1.spells.4k9bh8ny1il2oner]</p></li><li><p>6th—@UUID[Compendium.pf1.spells.niqxt53lhxrjfaty]</p></li><li><p>7th—@UUID[Compendium.pf1.spells.uyn64zazmaydnk7o]</p></li><li><p>8th—@UUID[Compendium.pf1.spells.0kppkhsencd6tzvh]{Protection
       from
-      Spells}</li><li>9th—@UUID[Compendium.pf1.spells.19p4nr8rsvt42lmn]{Mage's
-      Disjunction}</li></ul>
+      Spells}</p></li><li><p>9th—@UUID[Compendium.pf1.spells.19p4nr8rsvt42lmn]{Mage's
+      Disjunction}</p></li></ul>
   links:
     supplements:
       - uuid: Compendium.pf1.class-abilities.Item.01m5lHnOP2E2FS5B

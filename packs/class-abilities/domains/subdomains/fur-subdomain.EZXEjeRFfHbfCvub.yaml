@@ -12,15 +12,24 @@ system:
       - Inquisitor
   description:
     value: >-
-      <p><b>Replacement Domain Spells</b>:</p>
-
-      <ul>
-
-      <li>1st—@UUID[Compendium.pf1.spells.cfzk3vkv1c7ncaug]{Magic Fang}</li>
-
-      <li>3rd—@UUID[Compendium.pf1.spells.tjdfluulncmqacc3]{Beast Shape I}
-      (animals only)</li>
-
-      </ul>
+      <p><strong>Associated Domain</strong>:
+      @UUID[Compendium.pf1.class-abilities.Io7oIAjPo9rRbvDS]{Animal}.</p><h3>Replacement
+      Power</h3><p>The following granted power replaces the
+      @UUID[Compendium.pf1.class-abilities.YeNdVzgR4OZMezrx] power of the
+      @UUID[Compendium.pf1.class-abilities.Io7oIAjPo9rRbvDS].</p><p>@Embed[Compendium.pf1.class-abilities.pOtDRenD12YkEJuX
+      inline=true]</p><h3>Replacement Domain
+      Spells</h3><ul><li><p>1st—@UUID[Compendium.pf1.spells.cfzk3vkv1c7ncaug]</p></li><li><p>3rd—@UUID[Compendium.pf1.spells.tjdfluulncmqacc3]
+      (animals only)</p></li></ul>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.pOtDRenD12YkEJuX
+      - level: 4
+        uuid: Compendium.pf1.class-abilities.Item.1jMb1iCiNjS5yfwe
+  sources:
+    - id: PZO1115
+      pages: '91'
   subType: classFeat
+  tags:
+    - Subdomain
+    - Fur Subdomain
 type: feat

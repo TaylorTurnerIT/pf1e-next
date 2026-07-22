@@ -11,11 +11,24 @@ system:
       - Cleric
       - Inquisitor
   description:
-    value: |-
-      <p><b>Replacement Domain Spells:</b></p>
-      <ul>
-      <li>1st—@UUID[Compendium.pf1.spells.3plb67e51webutdz]{Sleep}</li>
-      <li>6th—@UUID[Compendium.pf1.spells.siv3ub7hbmcklf8c]{Nightmare}</li>
-      </ul>
+    value: >-
+      <p><strong>Associated Domain</strong>:
+      @UUID[Compendium.pf1.class-abilities.LbTp3TdtQ2S7wtvG]{Darkness}.</p><h3>Replacement
+      Power</h3><p>The following granted power replaces the
+      @UUID[Compendium.pf1.class-abilities.Le6qmKF8wkhVCPCz] power of the
+      @UUID[Compendium.pf1.class-abilities.LbTp3TdtQ2S7wtvG].</p><p>@Embed[Compendium.pf1.class-abilities.sOXc6XpR4j7lA2rr
+      inline=true]</p><h3>Replacement Domain
+      Spells</h3><ul><li><p>1st—@UUID[Compendium.pf1.spells.3plb67e51webutdz]</p></li><li><p>6th—@UUID[Compendium.pf1.spells.siv3ub7hbmcklf8c]</p></li></ul>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.sOXc6XpR4j7lA2rr
+      - level: 8
+        uuid: Compendium.pf1.class-abilities.Item.M8IQnVMYyqh1Mrl7
+  sources:
+    - id: PZO1115
+      pages: '94'
   subType: classFeat
+  tags:
+    - Subdomain
+    - Night Subdomain
 type: feat

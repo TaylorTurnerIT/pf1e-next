@@ -35,10 +35,14 @@ system:
       take twice the normal amount of damage from fire. You can take on the form
       of ice for a number of rounds per day equal to your cleric level. The
       rounds need not be consecutive.</p>
-
-      <p>This power replaces the Cold Resistance power of the Water Domain.</p>
+  sources:
+    - id: PZO1115
+      pages: '92'
   subType: classFeat
   tag: bodyOfIce
+  tags:
+    - Domain Power
+    - Ice Subdomain
   uses:
     maxFormula: '@class.unlevel'
     per: day

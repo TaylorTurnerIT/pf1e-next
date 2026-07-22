@@ -36,10 +36,14 @@ system:
       any other direction. You can use this ability for a number of rounds per
       day equal to your cleric level. The rounds do not need to be
       consecutive.</p>
-
-      <p>This power replaces the Lightning Lord pwoer of the Weather Domain.</p>
+  sources:
+    - id: PZO1115
+      pages: '96'
   subType: classFeat
   tag: galeAura
+  tags:
+    - Domain Power
+    - Storms Subdomain
   uses:
     maxFormula: '@class.unlevel'
     per: day

@@ -11,12 +11,24 @@ system:
       - Cleric
       - Inquisitor
   description:
-    value: |-
-      <p><b>Replacement Domain Spells:</b></p>
-      <ul>
-      <li>2nd—@UUID[Compendium.pf1.spells.8w67l6dzzsi6oz5f]{Create Pit}</li>
-      <li>3rd—@UUID[Compendium.pf1.spells.55yke7az6gco0tyn]{Spiked Pit}</li>
-      <li>6th—@UUID[Compendium.pf1.spells.4osvw3l6mq9unkec]{Hungry Pit}</li>
-      </ul>
+    value: >-
+      <p><strong>Associated Domain</strong>:
+      @UUID[Compendium.pf1.class-abilities.IXqYkTnaEgHG2ui3]{Earth}.</p><h3>Replacement
+      Power</h3><p>The following granted power replaces the
+      @UUID[Compendium.pf1.class-abilities.An77ZbKHexO7P0UC] power of the
+      @UUID[Compendium.pf1.class-abilities.IXqYkTnaEgHG2ui3].</p><p>@Embed[Compendium.pf1.class-abilities.6sMuqfF59UWKJzkd
+      inline=true]</p><h3>Replacement Domain
+      Spells</h3><ul><li><p>2nd—@UUID[Compendium.pf1.spells.8w67l6dzzsi6oz5f]</p></li><li><p>3rd—@UUID[Compendium.pf1.spells.55yke7az6gco0tyn]</p></li><li><p>6th—@UUID[Compendium.pf1.spells.4osvw3l6mq9unkec]</p></li></ul>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.L5jrgNDA43dMH1wm
+      - level: 8
+        uuid: Compendium.pf1.class-abilities.Item.6sMuqfF59UWKJzkd
+  sources:
+    - id: PZO1115
+      pages: 87-88
   subType: classFeat
+  tags:
+    - Subdomain
+    - Caves Subdomain
 type: feat

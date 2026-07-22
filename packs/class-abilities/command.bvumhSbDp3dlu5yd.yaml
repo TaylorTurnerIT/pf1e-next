@@ -34,10 +34,14 @@ system:
       negates this effect. You cannot target a creature more than once per day
       with this ability. You can use this ability a number of times per day
       equal to 3 + your Wisdom modifier.</p>
-
-      <p>This power replaces the Touch of Law power of the Law Domain.</p>
+  sources:
+    - id: PZO1115
+      pages: '92'
   subType: classFeat
   tag: command
+  tags:
+    - Domain Power
+    - Inevitable Subdomain
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

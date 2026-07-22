@@ -28,23 +28,18 @@ system:
       Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.AwMFhb8HETerKlVk
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.J4QibEdTUK559sGO
       inline=true]</p><h3>Domain
-      Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.md6ltvqh9paadsm4]{Protection
-      From
-      Chaos}</li><li>2nd—@UUID[Compendium.pf1.spells.zujht80bgjdk9cyb]{Align
-      Weapon} (law
-      only)</li><li>3rd—@UUID[Compendium.pf1.spells.6ne7ot8lcaiva3f9]{Magic
-      Circle against
-      Chaos}</li><li>4th—@UUID[Compendium.pf1.spells.8zeulunjetwrdgwj]{Order's
-      Wrath}</li><li>5th—@UUID[Compendium.pf1.spells.3lgy3s4h4087ojht]{Dispel
-      Chaos}</li><li>6th—@UUID[Compendium.pf1.spells.d8hypv6zdyan3rzr]{Hold
-      Monster}</li><li>7th—@UUID[Compendium.pf1.spells.7e22urxux6i2mua5]{Dictum}</li><li>8th—@UUID[Compendium.pf1.spells.lzj5umxjvogvpg6b]{Shield
-      of Law}</li><li>9th—@UUID[Compendium.pf1.spells.mi52crelhwuy6bmp]{Summon
-      Monster IX} (law spell only)</li></ul>
+      Spells</h3><ul><li><p>1st—@UUID[Compendium.pf1.spells.md6ltvqh9paadsm4]</p></li><li><p>2nd—@UUID[Compendium.pf1.spells.zujht80bgjdk9cyb]
+      (law
+      only)</p></li><li><p>3rd—@UUID[Compendium.pf1.spells.6ne7ot8lcaiva3f9]</p></li><li><p>4th—@UUID[Compendium.pf1.spells.8zeulunjetwrdgwj]</p></li><li><p>5th—@UUID[Compendium.pf1.spells.3lgy3s4h4087ojht]</p></li><li><p>6th—@UUID[Compendium.pf1.spells.d8hypv6zdyan3rzr]</p></li><li><p>7th—@UUID[Compendium.pf1.spells.7e22urxux6i2mua5]</p></li><li><p>8th—@UUID[Compendium.pf1.spells.lzj5umxjvogvpg6b]</p></li><li><p>9th—@UUID[Compendium.pf1.spells.mi52crelhwuy6bmp]
+      (law spell only)</p></li></ul>
   links:
     supplements:
       - uuid: Compendium.pf1.class-abilities.Item.AwMFhb8HETerKlVk
       - level: 8
         uuid: Compendium.pf1.class-abilities.Item.J4QibEdTUK559sGO
+  sources:
+    - id: PZO1110
+      pages: '45'
   subType: classFeat
   tags:
     - Domain

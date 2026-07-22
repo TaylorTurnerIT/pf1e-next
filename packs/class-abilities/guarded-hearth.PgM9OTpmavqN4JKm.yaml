@@ -39,10 +39,14 @@ system:
       saving throws and attack rolls while inside the warded area. This ward
       immediately ends if you leave the area. The ward lasts for 1 hour per
       cleric level. You can use this ability once per day.</p>
-
-      <p>This power replaces the Unity power of the Community Subdomain.</p>
+  sources:
+    - id: PZO1115
+      pages: '92'
   subType: classFeat
   tag: guardedHearth
+  tags:
+    - Domain Power
+    - Home Subdomain
   uses:
     maxFormula: '1'
     per: day

@@ -11,12 +11,24 @@ system:
       - Cleric
       - Inquisitor
   description:
-    value: |-
-      <p><b>Replacement Domain Spells:</b></p>
-      <ul>
-      <li>5th—@UUID[Compendium.pf1.spells.bc3nc0ri47egssht]{Enervation}</li>
-      <li>6th—@UUID[Compendium.pf1.spells.5ll7q13p0skbgonc]{Modify Memory}</li>
-      <li>9th—@UUID[Compendium.pf1.spells.khfprkujokr9uigq]{Energy Drain}</li>
-      </ul>
+    value: >-
+      <p><strong>Associated Domain</strong>:
+      @UUID[Compendium.pf1.class-abilities.LbTp3TdtQ2S7wtvG]{Darkness}.</p><h3>Replacement
+      Power</h3><p>The following granted power replaces the
+      @UUID[Compendium.pf1.class-abilities.M8IQnVMYyqh1Mrl7] power of the
+      @UUID[Compendium.pf1.class-abilities.LbTp3TdtQ2S7wtvG].</p><p>@Embed[Compendium.pf1.class-abilities.7EC0mC6pUPikLYkg
+      inline=true]</p><h3>Replacement Domain
+      Spells</h3><ul><li><p>5th—@UUID[Compendium.pf1.spells.bc3nc0ri47egssht]</p></li><li><p>6th—@UUID[Compendium.pf1.spells.5ll7q13p0skbgonc]</p></li><li><p>9th—@UUID[Compendium.pf1.spells.khfprkujokr9uigq]</p></li></ul>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.Le6qmKF8wkhVCPCz
+      - level: 8
+        uuid: Compendium.pf1.class-abilities.Item.7EC0mC6pUPikLYkg
+  sources:
+    - id: PZO1115
+      pages: '93'
   subType: classFeat
+  tags:
+    - Subdomain
+    - Loss Subdomain
 type: feat

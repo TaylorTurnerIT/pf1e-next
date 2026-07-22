@@ -12,17 +12,23 @@ system:
       - Inquisitor
   description:
     value: >-
-      <p><b>Replacement Domain Spells:</b> </p>
-
-      <ul>
-
-      <li>1st—@UUID[Compendium.pf1.spells.gdyto5az5aveibsb]{Floating Disk}</li>
-
-      <li>5th—@UUID[Compendium.pf1.spells.wqvy12w1xgk6l9b0]{Overland
-      Flight}</li>
-
-      <li>9th—@UUID[Compendium.pf1.spells.ursm11405zobemi3]{Gate}</li>
-
-      </ul>
+      <p><strong>Associated Domain</strong>:
+      @UUID[Compendium.pf1.class-abilities.7a930CN37xb968mP]{Travel}.</p><h3>Replacement
+      Power</h3><p>The following granted power replaces the
+      @UUID[Compendium.pf1.class-abilities.Rjh7zvCZr2BEgioo] power of the
+      @UUID[Compendium.pf1.class-abilities.7a930CN37xb968mP].</p><p>@Embed[Compendium.pf1.class-abilities.YZnFYJppNYe6KtBF
+      inline=true]</p><h3>Replacement Domain
+      Spells</h3><ul><li><p>1st—@UUID[Compendium.pf1.spells.gdyto5az5aveibsb]</p></li><li><p>5th—@UUID[Compendium.pf1.spells.wqvy12w1xgk6l9b0]</p></li><li><p>9th—@UUID[Compendium.pf1.spells.ursm11405zobemi3]</p></li></ul>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.YZnFYJppNYe6KtBF
+      - level: 8
+        uuid: Compendium.pf1.class-abilities.Item.fkjS3pJidUdLWsFF
+  sources:
+    - id: PZO1115
+      pages: '97'
   subType: classFeat
+  tags:
+    - Subdomain
+    - Trade Subdomain
 type: feat

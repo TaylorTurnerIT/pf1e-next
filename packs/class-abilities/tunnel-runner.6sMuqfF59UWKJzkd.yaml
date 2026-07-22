@@ -30,18 +30,23 @@ system:
     value: >-
       <p>At 8th level, you can move through tunnels and caves with ease.
       Activating this ability is a standard action. You can move across any
-      stone surface as if under the effects of spider climb. You can also see
-      very well in darkness, gaining darkvision out to a range of 60 feet. If
-      you already possess darkvision, extend the range by 60 feet. While
+      stone surface as if under the effects of
+      @UUID[Compendium.pf1.spells.Item.3mfmhx8avu7h3iom]. You can also see very
+      well in darkness, gaining darkvision out to a range of 60 feet. If you
+      already possess darkvision, extend the range by 60 feet. While
       underground, you also gain an insight bonus equal to your cleric level on
-      Stealth skill checks and an insight bonus equal to your Wisdom modifier on
-      initiative checks. You can use this ability for 1 minute per day per
-      cleric level you possess. These minutes do not need to be consecutive, but
-      they must be spent in 1-minute increments.</p>
-
-      <p>This power replaces the Acid Resistance power of the Earth Domain.</p>
+      @Skill[ste;info] skill checks and an insight bonus equal to your Wisdom
+      modifier on initiative checks. You can use this ability for 1 minute per
+      day per cleric level you possess. These minutes do not need to be
+      consecutive, but they must be spent in 1-minute increments.</p>
+  sources:
+    - id: PZO1115
+      pages: '88'
   subType: classFeat
   tag: tunnelRunner
+  tags:
+    - Domain Power
+    - Caves Subdomain
   uses:
     maxFormula: '@class.unlevel'
     per: day

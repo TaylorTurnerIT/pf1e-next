@@ -32,11 +32,14 @@ system:
       grants a +2 bonus on the next attack roll, skill check, or ability check
       made before the end of their next turn. You can use this ability a number
       of times per day equal to 3 + your Wisdom modifier.</p>
-
-      <p>This power replaces the Hand of the Acolyte power of the Arcane
-      Domain.</p>
+  sources:
+    - id: PZO1115
+      pages: '90'
   subType: classFeat
   tag: divineVessel
+  tags:
+    - Domain Power
+    - Divine Subdomain
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

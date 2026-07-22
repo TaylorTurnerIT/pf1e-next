@@ -71,10 +71,9 @@ system:
   description:
     value: >-
       <p>At 8th level, you can use a targeted
-      @UUID[Compendium.pf1.spells.Item.gmgwyjfpeuuc4t4o]{dispel magic} effect as
-      a melee touch attack. You can use this ability once per day at 8th level
-      and one additional time per day for every four cleric levels beyond
-      8th.</p>
+      @UUID[Compendium.pf1.spells.Item.gmgwyjfpeuuc4t4o] effect as a melee touch
+      attack. You can use this ability once per day at 8th level and one
+      additional time per day for every four cleric levels beyond 8th.</p>
   sources:
     - id: PZO1110
       pages: '46'
@@ -83,6 +82,8 @@ system:
   tags:
     - Domain Power
     - Magic Domain
+    - Arcane Subdomain
+    - Divine Subdomain
   uses:
     maxFormula: floor((@class.unlevel - 4) / 4)
     per: day

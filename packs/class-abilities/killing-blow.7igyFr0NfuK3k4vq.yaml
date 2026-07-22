@@ -16,10 +16,14 @@ system:
       attack deals an additional amount of bleed damage equal to half your
       cleric level. You can use this ability once per day at 8th level, plus one
       additional time per day for every four levels beyond 8th.</p>
-
-      <p>This power replaces the Death's Embrace power of the Death Domain.</p>
+  sources:
+    - id: PZO1115
+      pages: '94'
   subType: classFeat
   tag: killingBlow
+  tags:
+    - Domain Power
+    - Murder Subdomain
   uses:
     maxFormula: floor((@class.unlevel - 4) / 4)
     per: day

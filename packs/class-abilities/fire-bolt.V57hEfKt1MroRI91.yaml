@@ -55,6 +55,7 @@ system:
   tags:
     - Domain Power
     - Fire Domain
+    - Ash Subdomain
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

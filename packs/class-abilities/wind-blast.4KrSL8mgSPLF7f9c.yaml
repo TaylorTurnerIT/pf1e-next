@@ -44,11 +44,7 @@ system:
       caster level as your base attack bonus and your Wisdom modifier in place
       of your Strength modifier. Treat the results as a bull rush attempt. You
       can use this ability a number of times per day equal to 3 + your Wisdom
-      modifier.</p><p>This power replaces the
-      @UUID[Compendium.pf1.class-abilities.Item.o8rxNsQ7P7Yjlvvu]{Lightning Arc}
-      power of the
-      @UUID[Compendium.pf1.class-abilities.Item.flMrvQOBVwXagqow]{Air
-      domain}.</p>
+      modifier.</p>
   sources:
     - id: PZO1115
       pages: '97'

@@ -45,6 +45,7 @@ system:
   tags:
     - Domain Power
     - Community Domain
+    - Family Subdomain
   uses:
     maxFormula: floor((@class.unlevel - 4) / 4)
     per: day

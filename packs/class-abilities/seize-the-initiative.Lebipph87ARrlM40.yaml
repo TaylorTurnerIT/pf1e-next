@@ -31,10 +31,14 @@ system:
       ally within 30 feet the ability to roll twice and take either result. This
       decision is made before results are revealed. You can use this ability a
       number of times per day equal to 3 + your Wisdom modifier.</p>
-
-      <p>This power replaces the Battle Rage power of the War Domain.</p>
+  sources:
+    - id: PZO1115
+      pages: '96'
   subType: classFeat
   tag: seizeTheInitiative
+  tags:
+    - Domain Power
+    - Tactics Subdomain
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

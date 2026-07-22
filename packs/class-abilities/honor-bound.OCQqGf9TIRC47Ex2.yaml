@@ -37,10 +37,14 @@ system:
       creature) has made one additional save per effect, this ability has no
       further effect on that particular enchantment effect. You can use this
       ability a number of times per day equal to 3 + your Wisdom modifier.</p>
-
-      <p>This power replaces the Touch of Glory power of the Glory Domain.</p>
+  sources:
+    - id: PZO1115
+      pages: '92'
   subType: classFeat
   tag: honorBound
+  tags:
+    - Domain Power
+    - Honor Subdomain
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

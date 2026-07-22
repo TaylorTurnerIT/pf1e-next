@@ -23,15 +23,7 @@ system:
       Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.Iu8gyBT93dRpGtgH
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.WMtJbAlvzaLnzYVy
       inline=true]</p><h3>Domain
-      Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.jnlr9cuepka1l26e]{Enlarge
-      Person}</li><li>2nd—@UUID[Compendium.pf1.spells.05i5rxwim12hwktu]{Bull's
-      Strength}</li><li>3rd—@UUID[Compendium.pf1.spells.73han2zqxg59u18g]{Magic
-      Vestment}</li><li>4th—@UUID[Compendium.pf1.spells.ui70binwqvjsgaam]{Spell
-      Immunity}</li><li>5th—@UUID[Compendium.pf1.spells.6ax0ythzw8n4bta8]{Righteous
-      Might}</li><li>6th—@UUID[Compendium.pf1.spells.knyako6zopc1chrv]{Stoneskin}</li><li>7th—@UUID[Compendium.pf1.spells.h2r6m68142borl8k]{Grasping
-      Hand}</li><li>8th—@UUID[Compendium.pf1.spells.0amu53wegzdp0axj]{Clenched
-      Fist}</li><li>9th—@UUID[Compendium.pf1.spells.1zyixa5b6aw7npub]{Crushing
-      Hand}</li></ul>
+      Spells</h3><ul><li><p>1st—@UUID[Compendium.pf1.spells.jnlr9cuepka1l26e]</p></li><li><p>2nd—@UUID[Compendium.pf1.spells.05i5rxwim12hwktu]</p></li><li><p>3rd—@UUID[Compendium.pf1.spells.73han2zqxg59u18g]</p></li><li><p>4th—@UUID[Compendium.pf1.spells.ui70binwqvjsgaam]</p></li><li><p>5th—@UUID[Compendium.pf1.spells.6ax0ythzw8n4bta8]</p></li><li><p>6th—@UUID[Compendium.pf1.spells.knyako6zopc1chrv]</p></li><li><p>7th—@UUID[Compendium.pf1.spells.h2r6m68142borl8k]</p></li><li><p>8th—@UUID[Compendium.pf1.spells.0amu53wegzdp0axj]</p></li><li><p>9th—@UUID[Compendium.pf1.spells.1zyixa5b6aw7npub]</p></li></ul>
   links:
     supplements:
       - uuid: Compendium.pf1.class-abilities.Item.Iu8gyBT93dRpGtgH

@@ -22,15 +22,7 @@ system:
       Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.Kgcm3ye8CYGipsg3
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.FZdWscHJvJpGPoDz
       inline=true]</p><h3>Domain
-      Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.tuh5vc2bojaws3ig]{Obscuring
-      Mist}</li><li>2nd—@UUID[Compendium.pf1.spells.g33euis7yi9pwddy]{Fog
-      Cloud}</li><li>3rd—@UUID[Compendium.pf1.spells.rrheoc0h80mbss7z]{Call
-      Lightning}</li><li>4th—@UUID[Compendium.pf1.spells.qnp4eosajai8s3sf]{Sleet
-      Storm}</li><li>5th—@UUID[Compendium.pf1.spells.t1uhggjfimtabp4v]{Ice
-      Storm}</li><li>6th—@UUID[Compendium.pf1.spells.g9koefk7x9szoheo]{Control
-      Winds}</li><li>7th—@UUID[Compendium.pf1.spells.578t0lra5ll3aifs]{Control
-      Weather}</li><li>8th—@UUID[Compendium.pf1.spells.i9greyz3c0ap32vi]{Whirlwind}</li><li>9th—@UUID[Compendium.pf1.spells.n4e35m6qu9nmkhgm]{Storm
-      Of Vengeance}</li></ul>
+      Spells</h3><ul><li><p>1st—@UUID[Compendium.pf1.spells.tuh5vc2bojaws3ig]</p></li><li><p>2nd—@UUID[Compendium.pf1.spells.g33euis7yi9pwddy]</p></li><li><p>3rd—@UUID[Compendium.pf1.spells.rrheoc0h80mbss7z]</p></li><li><p>4th—@UUID[Compendium.pf1.spells.qnp4eosajai8s3sf]</p></li><li><p>5th—@UUID[Compendium.pf1.spells.t1uhggjfimtabp4v]</p></li><li><p>6th—@UUID[Compendium.pf1.spells.g9koefk7x9szoheo]</p></li><li><p>7th—@UUID[Compendium.pf1.spells.578t0lra5ll3aifs]</p></li><li><p>8th—@UUID[Compendium.pf1.spells.i9greyz3c0ap32vi]</p></li><li><p>9th—@UUID[Compendium.pf1.spells.n4e35m6qu9nmkhgm]</p></li></ul>
   links:
     supplements:
       - uuid: Compendium.pf1.class-abilities.Item.Kgcm3ye8CYGipsg3

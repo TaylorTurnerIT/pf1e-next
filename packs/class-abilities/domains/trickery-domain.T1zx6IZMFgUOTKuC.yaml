@@ -28,11 +28,7 @@ system:
       Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.hVrmBvlqeeLbwVxn
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.Jsa2hTi4YCwLzFdf
       inline=true]</p><h3>Domain
-      Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.oj36nfak6jc2s5ky]{Disguise
-      Self}</li><li>2nd—@UUID[Compendium.pf1.spells.oylikodnyku2zewu]{Invisibility}</li><li>3rd—@UUID[Compendium.pf1.spells.awia42zci8nufpfl]{Nondetection}</li><li>4th—@UUID[Compendium.pf1.spells.n0bsyxchnigkkuqo]{Confusion}</li><li>5th—@UUID[Compendium.pf1.spells.gk8fqfvj99d46p2h]{False
-      Vision}</li><li>6th—@UUID[Compendium.pf1.spells.446vcsetq4ny904e]{Mislead}</li><li>7th—@UUID[Compendium.pf1.spells.dsondqy4ngf1yzf3]{Screen}</li><li>8th—@UUID[Compendium.pf1.spells.j2y1uga5fwg8deqq]{Invisibility,
-      Mass}</li><li>9th—@UUID[Compendium.pf1.spells.7mstq5c76h3e6zzx]{Time
-      Stop}</li></ul>
+      Spells</h3><ul><li><p>1st—@UUID[Compendium.pf1.spells.oj36nfak6jc2s5ky]</p></li><li><p>2nd—@UUID[Compendium.pf1.spells.oylikodnyku2zewu]</p></li><li><p>3rd—@UUID[Compendium.pf1.spells.awia42zci8nufpfl]</p></li><li><p>4th—@UUID[Compendium.pf1.spells.n0bsyxchnigkkuqo]</p></li><li><p>5th—@UUID[Compendium.pf1.spells.gk8fqfvj99d46p2h]</p></li><li><p>6th—@UUID[Compendium.pf1.spells.446vcsetq4ny904e]</p></li><li><p>7th—@UUID[Compendium.pf1.spells.dsondqy4ngf1yzf3]</p></li><li><p>8th—@UUID[Compendium.pf1.spells.j2y1uga5fwg8deqq]</p></li><li><p>9th—@UUID[Compendium.pf1.spells.7mstq5c76h3e6zzx]</p></li></ul>
   links:
     supplements:
       - uuid: Compendium.pf1.class-abilities.Item.hVrmBvlqeeLbwVxn

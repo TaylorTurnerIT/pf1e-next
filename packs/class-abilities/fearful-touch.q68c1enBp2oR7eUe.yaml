@@ -37,11 +37,14 @@ system:
       effects equal to 1/2 your cleric level (minimum –1). This power is a
       mind-affecting effect. You can use this ability for a number of times per
       day equal to 3 + your Wisdom modifier.</p>
-
-      <p>This power replaces the Vision of Madness power of the Madness
-      Domain.</p>
+  sources:
+    - id: PZO1115
+      pages: '94'
   subType: classFeat
   tag: fearfulTouch
+  tags:
+    - Domain Power
+    - Nightmare Subdomain
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

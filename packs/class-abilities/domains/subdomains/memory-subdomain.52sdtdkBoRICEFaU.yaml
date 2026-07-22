@@ -12,18 +12,25 @@ system:
       - Inquisitor
   description:
     value: >-
-      <p><b>Replacement Domain Spells:</b></p>
-
-      <ul>
-
-      <li>2nd — @UUID[Compendium.pf1.spells.5eg2f7nek9cjmv0n]{Memory Lapse}</li>
-
-      <li>6th — @UUID[Compendium.pf1.spells.5ll7q13p0skbgonc]{Modify
-      Memory}</li>
-
-      <li>8th — @UUID[Compendium.pf1.spells.2vb5orfcy57lrfmc]{Moment of
-      Prescience}</li>
-
-      </ul>
+      <p><strong>Associated Domain</strong>:
+      @UUID[Compendium.pf1.class-abilities.IfsUqkdorBKIdTII]{Knowledge}.</p><h3>Replacement
+      Power</h3><p>The following granted power replaces the
+      @UUID[Compendium.pf1.class-abilities.iv3eNHISB84mHLox] power of the
+      @UUID[Compendium.pf1.class-abilities.IfsUqkdorBKIdTII].</p><p>@Embed[Compendium.pf1.class-abilities.4IOTGQ6trl6VRCyb
+      inline=true]</p><h3>Replacement Domain Spells</h3><ul><li><p>2nd —
+      @UUID[Compendium.pf1.spells.5eg2f7nek9cjmv0n]</p></li><li><p>6th —
+      @UUID[Compendium.pf1.spells.5ll7q13p0skbgonc]</p></li><li><p>8th —
+      @UUID[Compendium.pf1.spells.2vb5orfcy57lrfmc]</p></li></ul>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.4IOTGQ6trl6VRCyb
+      - level: 6
+        uuid: Compendium.pf1.class-abilities.Item.yUdt1JIkSsQabXTF
+  sources:
+    - id: PZO1115
+      pages: '93'
   subType: classFeat
+  tags:
+    - Subdomain
+    - Memory Subdomain
 type: feat

@@ -36,10 +36,14 @@ system:
       save. Creatures that fail the Will save must take an action other than
       their declared action. If they succeed, they must take the declared
       action. Creatures cannot select actions that they cannot perform.</p>
-
-      <p>This power replaces the Chaos Blade power of the Chaos Domain.</p>
+  sources:
+    - id: PZO1115
+      pages: '94'
   subType: classFeat
   tag: auraOfChaos
+  tags:
+    - Domain Power
+    - Protean Subdomain
   uses:
     maxFormula: '@class.unlevel'
     per: day

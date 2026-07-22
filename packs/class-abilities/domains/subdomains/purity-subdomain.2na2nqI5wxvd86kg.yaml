@@ -18,18 +18,16 @@ system:
       type: resist
   description:
     value: >-
-      <p><strong>Granted Powers</strong>: Your faith is your greatest source of
-      protection, and you can use that faith to defend others. In addition, you
-      receive a +1 resistance bonus on saving throws. This bonus increases by 1
-      for every 5 levels you possess.</p><p><strong>Associated Domain</strong>:
-      @UUID[Compendium.pf1.class-abilities.Item.nO0zMK4hEqV4QHwz]{Protection}</p><h3>Domain
-      Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.Bw3GiobZvSJb8dGI
-      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.xjMP6IXHO1JbmaXN
-      inline=true]</p><h3>Domain
-      Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.md6ltvqh9paadsm4] /
+      <p><strong>Associated Domain</strong>:
+      @UUID[Compendium.pf1.class-abilities.Item.nO0zMK4hEqV4QHwz]{Protection}.</p><h3>Replacement
+      Power</h3><p>The following granted power replaces the
+      @UUID[Compendium.pf1.class-abilities.kHXw5V06TkymXxF3] power of the
+      @UUID[Compendium.pf1.class-abilities.Item.nO0zMK4hEqV4QHwz].</p><p>@Embed[Compendium.pf1.class-abilities.Item.xjMP6IXHO1JbmaXN
+      inline=true]</p><h3>Replacement Domain
+      Spells</h3><ul><li><p>1st—@UUID[Compendium.pf1.spells.md6ltvqh9paadsm4] /
       @UUID[Compendium.pf1.spells.Item.skgjjub1hng29nwo]{Evil} /
       @UUID[Compendium.pf1.spells.Item.71g6nmvy8qnodwyz]{Good} /
-      @UUID[Compendium.pf1.spells.Item.ekhygw5fzfe52n35]{Law}</li><li>2nd—@UUID[Compendium.pf1.spells.menqakfoa1ftvi3f]</li><li>3rd—@UUID[Compendium.pf1.spells.kundr7ekztiqml5t]</li><li>4th—@UUID[Compendium.pf1.spells.ui70binwqvjsgaam]</li><li>5th—@UUID[Compendium.pf1.spells.qr6qcx8zqum6jhc4]</li><li>6th—@UUID[Compendium.pf1.spells.niqxt53lhxrjfaty]</li><li>7th—@UUID[Compendium.pf1.spells.5w1zrztwbvd6xkgj]</li><li>8th—@UUID[Compendium.pf1.spells.blvetbc929cfx4m8]</li><li>9th—@UUID[Compendium.pf1.spells.lxxliyxfw9uvbxmt]</li></ul>
+      @UUID[Compendium.pf1.spells.Item.ekhygw5fzfe52n35]{Law}</p></li><li><p>3rd—@UUID[Compendium.pf1.spells.kundr7ekztiqml5t]</p></li><li><p>5th—@UUID[Compendium.pf1.spells.qr6qcx8zqum6jhc4]</p></li></ul>
   links:
     supplements:
       - uuid: Compendium.pf1.class-abilities.Item.Bw3GiobZvSJb8dGI

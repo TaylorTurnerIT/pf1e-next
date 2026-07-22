@@ -35,10 +35,14 @@ system:
       long as you continue the litany. You can use this power a number of rounds
       per day equal to your cleric level, but these rounds do not need to be
       consecutive. This is a mind-affecting effect.</p>
-
-      <p>This power replaces the Scythe of Evil power of the Evil Domain.</p>
+  sources:
+    - id: PZO1115
+      pages: '88'
   subType: classFeat
   tag: whisperingEvil
+  tags:
+    - Domain Power
+    - Daemon Subdomain
   uses:
     maxFormula: '@class.unlevel'
     per: day

@@ -12,17 +12,23 @@ system:
       - Inquisitor
   description:
     value: >-
-      <p><b>Replacement Domain Spells:</b></p>
-
-      <ul>
-
-      <li>3rd—@UUID[Compendium.pf1.spells.3efy1ico48ccrzni]{Vampiric Touch}</li>
-
-      <li>5th—@UUID[Compendium.pf1.spells.nqfoy30smshc3c6w]{Wall Of Thorns}</li>
-
-      <li>7th—@UUID[Compendium.pf1.spells.szrnkq08163rjmup]{Inflict Serious
-      Wounds, Mass}</li>
-
-      </ul>
+      <p><strong>Associated Domain</strong>:
+      @UUID[Compendium.pf1.class-abilities.j4VAabAOxzPbyUUY]{War}.</p><h3>Replacement
+      Power</h3><p>The following granted power replaces the
+      @UUID[Compendium.pf1.class-abilities.NDysrxC1AH0gLcqd] power of the
+      @UUID[Compendium.pf1.class-abilities.j4VAabAOxzPbyUUY].</p><p>@Embed[Compendium.pf1.class-abilities.1qA0W7xIIRGxOEdA
+      inline=true]</p><h3>Replacement Domain
+      Spells</h3><ul><li><p>3rd—@UUID[Compendium.pf1.spells.3efy1ico48ccrzni]</p></li><li><p>5th—@UUID[Compendium.pf1.spells.nqfoy30smshc3c6w]</p></li><li><p>7th—@UUID[Compendium.pf1.spells.szrnkq08163rjmup]</p></li></ul>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.PXdTxpse6nHDdQyR
+      - level: 8
+        uuid: Compendium.pf1.class-abilities.Item.1qA0W7xIIRGxOEdA
+  sources:
+    - id: PZO1115
+      pages: '87'
   subType: classFeat
+  tags:
+    - Subdomain
+    - Blood Subdomain
 type: feat

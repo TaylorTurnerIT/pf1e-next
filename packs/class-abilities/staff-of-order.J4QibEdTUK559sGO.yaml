@@ -39,10 +39,11 @@ system:
       - Inquisitor
   description:
     value: >-
-      <p>At 8th level, you can give a weapon touched the axiomatic special
-      weapon quality for a number of rounds equal to 1/2 your cleric level. You
-      can use this ability once per day at 8th level, and an additional time per
-      day for every four levels beyond 8th.</p>
+      <p>At 8th level, you can give a weapon touched the
+      @UUID[Compendium.pf1.rules.JournalEntry.q479ojN4dcCzbWrc.JournalEntryPage.AGbvNtBxDnqPcFfa]
+      special weapon quality for a number of rounds equal to 1/2 your cleric
+      level. You can use this ability once per day at 8th level, and an
+      additional time per day for every four levels beyond 8th.</p>
   sources:
     - id: PZO1110
       pages: '45'
@@ -51,6 +52,8 @@ system:
   tags:
     - Domain Power
     - Law Domain
+    - Devil Subdomain
+    - Inevitable Subdomain
   uses:
     maxFormula: floor((@class.unlevel - 4) / 4)
     per: day

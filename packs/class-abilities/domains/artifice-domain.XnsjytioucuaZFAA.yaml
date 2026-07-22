@@ -23,15 +23,7 @@ system:
       Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.zeLaBkwTp9wlzZJv
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.9ezUAbso44HrKLyr
       inline=true]</p><h3>Domain
-      Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.7k5ypftnzy9r7mzz]{Animate
-      Rope}</li><li>2nd—@UUID[Compendium.pf1.spells.10e3iwsr5jkq4q73]{Wood
-      Shape}</li><li>3rd—@UUID[Compendium.pf1.spells.g1evszmk8wfgnsv5]{Stone
-      Shape}</li><li>4th—@UUID[Compendium.pf1.spells.jsvjsax2eabrlx8g]{Minor
-      Creation}</li><li>5th—@UUID[Compendium.pf1.spells.rxk9rk8gvqau3f3l]{Fabricate}</li><li>6th—@UUID[Compendium.pf1.spells.b8lt1275mz4ez4d8]{Major
-      Creation}</li><li>7th—@UUID[Compendium.pf1.spells.fnxgq54y02f6ri82]{Wall
-      of Iron}</li><li>8th—@UUID[Compendium.pf1.spells.o6vh3lrmi1hsdzmm]{Instant
-      Summons}</li><li>9th—@UUID[Compendium.pf1.spells.lxxliyxfw9uvbxmt]{Prismatic
-      Sphere}</li></ul>
+      Spells</h3><ul><li><p>1st—@UUID[Compendium.pf1.spells.7k5ypftnzy9r7mzz]</p></li><li><p>2nd—@UUID[Compendium.pf1.spells.10e3iwsr5jkq4q73]</p></li><li><p>3rd—@UUID[Compendium.pf1.spells.g1evszmk8wfgnsv5]</p></li><li><p>4th—@UUID[Compendium.pf1.spells.jsvjsax2eabrlx8g]</p></li><li><p>5th—@UUID[Compendium.pf1.spells.rxk9rk8gvqau3f3l]</p></li><li><p>6th—@UUID[Compendium.pf1.spells.b8lt1275mz4ez4d8]</p></li><li><p>7th—@UUID[Compendium.pf1.spells.fnxgq54y02f6ri82]</p></li><li><p>8th—@UUID[Compendium.pf1.spells.o6vh3lrmi1hsdzmm]</p></li><li><p>9th—@UUID[Compendium.pf1.spells.lxxliyxfw9uvbxmt]</p></li></ul>
   links:
     supplements:
       - uuid: Compendium.pf1.class-abilities.Item.zeLaBkwTp9wlzZJv

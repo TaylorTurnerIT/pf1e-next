@@ -33,10 +33,14 @@ system:
       damage if it is a magic weapon. This benefit lasts for a number of rounds
       equal to your cleric level. You can use this ability a number of times per
       day equal to 3 + your Wisdom modifier.</p>
-
-      <p>This power replaces the Gentle Rest power of the Repose Domain.</p>
+  sources:
+    - id: PZO1115
+      pages: '96'
   subType: classFeat
   tag: touchTheSpiritWorld
+  tags:
+    - Domain Power
+    - Souls Subdomain
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

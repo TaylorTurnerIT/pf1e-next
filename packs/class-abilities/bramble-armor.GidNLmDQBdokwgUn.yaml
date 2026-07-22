@@ -64,6 +64,7 @@ system:
   tags:
     - Domain Power
     - Plant Domain
+    - Growth Subdomain
   uses:
     maxFormula: '@class.unlevel'
     per: day

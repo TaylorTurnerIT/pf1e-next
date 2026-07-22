@@ -46,6 +46,7 @@ system:
   tags:
     - Domain Power
     - Knowledge Domain
+    - Thought Subdomain
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

@@ -29,13 +29,19 @@ system:
     value: >-
       <p>You can touch a creature, letting the healing power of your deity flow
       through you to relieve the creature of a minor condition. Your touch can
-      remove the dazed, fatigued, shaken, sickened, or staggered condition. You
-      choose which condition is removed. You can use this ability a number of
-      times per day equal to 3 + your Wisdom modifier.</p>
-
-      <p>This power replaces the Rebuke Death power of the Healing Domain.</p>
+      remove the @Condition[dazed;info], @Condition[fatigued;info],
+      @Condition[shaken;info], @Condition[sickened;info], or
+      @Condition[staggered;info] condition. You choose which condition is
+      removed. You can use this ability a number of times per day equal to 3 +
+      your Wisdom modifier.</p>
+  sources:
+    - id: PZO1115
+      pages: '95'
   subType: classFeat
   tag: restorativeTouch
+  tags:
+    - Domain Power
+    - Restoration Subdomain
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

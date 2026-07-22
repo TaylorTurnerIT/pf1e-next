@@ -12,17 +12,24 @@ system:
       - Inquisitor
   description:
     value: >-
-      <p><b>Replacement Domain Spells:</b></p>
-
-      <ul>
-
-      <li>1st—@UUID[Compendium.pf1.spells.l01ajd0m4xgwq3fd]{Magic Aura}</li>
-
-      <li>4th—@UUID[Compendium.pf1.spells.fmuea6pmgrylbux7]{Arcane Eye}</li>
-
-      <li>6th—@UUID[Compendium.pf1.spells.f2awecndqcmhavq7]{Analyze
-      Dweomer}</li>
-
-      </ul>
+      <p><strong>Associated Domain</strong>:
+      @UUID[Compendium.pf1.class-abilities.laADhid8uT3tpolP]{Magic}</p><h3>Replacement
+      Power</h3><p>The following granted power replaces the
+      @UUID[Compendium.pf1.class-abilities.01m5lHnOP2E2FS5B]{Hand of the
+      Acolyte} power of the
+      @UUID[Compendium.pf1.class-abilities.laADhid8uT3tpolP].</p><p>@Embed[Compendium.pf1.class-abilities.18tugfzC8pP2m06b
+      inline=true]</p><h3>Replacement Domain
+      Spells</h3><ul><li><p>1st—@UUID[Compendium.pf1.spells.l01ajd0m4xgwq3fd]</p></li><li><p>4th—@UUID[Compendium.pf1.spells.fmuea6pmgrylbux7]</p></li><li><p>6th—@UUID[Compendium.pf1.spells.f2awecndqcmhavq7]</p></li></ul>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.18tugfzC8pP2m06b
+      - level: 8
+        uuid: Compendium.pf1.class-abilities.Item.hslkjPA3AVl3hDWu
+  sources:
+    - id: PZO1115
+      pages: '86'
   subType: classFeat
+  tags:
+    - Subdomain
+    - Arcane Subdomain
 type: feat

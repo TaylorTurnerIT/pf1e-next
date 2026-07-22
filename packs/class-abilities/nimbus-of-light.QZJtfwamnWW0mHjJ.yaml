@@ -51,6 +51,7 @@ system:
   tags:
     - Domain Power
     - Sun Domain
+    - Light Subdomain
   uses:
     maxFormula: '@class.unlevel'
     per: day

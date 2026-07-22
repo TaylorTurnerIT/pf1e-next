@@ -35,11 +35,14 @@ system:
       it loses its immunity to confusion and is immediately confused for one
       round. You can use this ability a number of times per day equal to 3 +
       your Wisdom modifier.</p>
-
-      <p>This power replaces the Visions of Madness power of the Madness
-      Domain.</p>
+  sources:
+    - id: PZO1115
+      pages: '92'
   subType: classFeat
   tag: insaneFocus
+  tags:
+    - Domain Power
+    - Insanity Subdomain
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

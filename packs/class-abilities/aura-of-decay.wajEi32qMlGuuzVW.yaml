@@ -44,10 +44,14 @@ system:
       of damage per round. You can use this ability for a number of rounds per
       day equal to your cleric level. These rounds do not need to be
       consecutive.</p>
-
-      <p>This power replaces the Bramble Armor power of the Plant Domain.</p>
+  sources:
+    - id: PZO1115
+      pages: 88-89
   subType: classFeat
   tag: auraOfDecay
+  tags:
+    - Domain Power
+    - Decay Subdomain
   uses:
     maxFormula: '@class.unlevel'
     per: day

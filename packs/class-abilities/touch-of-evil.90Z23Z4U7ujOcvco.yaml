@@ -47,6 +47,7 @@ system:
   tags:
     - Domain Power
     - Evil Domain
+    - Daemon Subdomain
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

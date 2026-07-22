@@ -11,11 +11,24 @@ system:
       - Cleric
       - Inquisitor
   description:
-    value: |-
-      <p><b>Replacement Domain Spells:</b></p>
-      <ul>
-      <li>2nd—@UUID[Compendium.pf1.spells.4jsss37x0pplib8f]{Mirror Image}</li>
-      <li>7th—@UUID[Compendium.pf1.spells.0w3hvcp3gb2bhtv5]{Project Image}</li>
-      </ul>
+    value: >-
+      <p><strong>Associated Domain</strong>:
+      @UUID[Compendium.pf1.class-abilities.T1zx6IZMFgUOTKuC]{Trickery}.</p><h3>Replacement
+      Power</h3><p>The following granted power replaces the
+      @UUID[Compendium.pf1.class-abilities.hVrmBvlqeeLbwVxn] power of the
+      @UUID[Compendium.pf1.class-abilities.T1zx6IZMFgUOTKuC].</p><p>@Embed[Compendium.pf1.class-abilities.XUOPtvbd4TYsTXff
+      inline=true]</p><h3>Replacement Domain
+      Spells</h3><ul><li><p>2nd—@UUID[Compendium.pf1.spells.4jsss37x0pplib8f]</p></li><li><p>7th—@UUID[Compendium.pf1.spells.0w3hvcp3gb2bhtv5]</p></li></ul>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.XUOPtvbd4TYsTXff
+      - level: 8
+        uuid: Compendium.pf1.class-abilities.Item.Jsa2hTi4YCwLzFdf
+  sources:
+    - id: PZO1115
+      pages: '89'
   subType: classFeat
+  tags:
+    - Subdomain
+    - Deception Subdomain
 type: feat

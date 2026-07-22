@@ -40,11 +40,14 @@ system:
       saving throw reroll only applies when the creature is touched. You can use
       this ability for a number of rounds per day equal to 3 + your Wisdom
       modifier.</p>
-
-      <p>This power replaces the Touch of Chaos power granted by the Chaos
-      Domain.</p>
+  sources:
+    - id: PZO1115
+      pages: '87'
   subType: classFeat
   tag: elysiumsCall
+  tags:
+    - Domain Power
+    - Azata Subdomain
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

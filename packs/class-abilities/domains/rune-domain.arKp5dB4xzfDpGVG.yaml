@@ -28,18 +28,7 @@ system:
       Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.Wj2W2g5Ive3PlIlg
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.ZJORj88OzUMjc1dB
       inline=true]</p><h3>Domain
-      Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.qvpzcjm5lmtn389j]{Erase}</li><li>2nd—@UUID[Compendium.pf1.spells.6klw6f8yrhu9z9mn]{Secret
-      Page}</li><li>3rd—@UUID[Compendium.pf1.spells.53dyu81yaw4y0nz4]{Glyph Of
-      Warding}</li><li>4th—@UUID[Compendium.pf1.spells.o4ywdvsm1oty8blq]{Explosive
-      Runes}</li><li>5th—@UUID[Compendium.pf1.spells.y4b1zmhmsa0gvf06]{Planar
-      Binding,
-      Lesser}</li><li>6th—@UUID[Compendium.pf1.spells.pmf5luoblkdc4zfk]{Glyph of
-      Warding,
-      Greater}</li><li>7th—@UUID[Compendium.pf1.spells.o6vh3lrmi1hsdzmm]{Instant
-      Summons}</li><li>8th—@UUID[Compendium.pf1.spells.g0x2fnktg1553wv1]{Symbol
-      of
-      Death}</li><li>9th—@UUID[Compendium.pf1.spells.if867t28tu6zxaei]{Teleportation
-      Circle}</li></ul>
+      Spells</h3><ul><li><p>1st—@UUID[Compendium.pf1.spells.qvpzcjm5lmtn389j]</p></li><li><p>2nd—@UUID[Compendium.pf1.spells.6klw6f8yrhu9z9mn]</p></li><li><p>3rd—@UUID[Compendium.pf1.spells.53dyu81yaw4y0nz4]</p></li><li><p>4th—@UUID[Compendium.pf1.spells.o4ywdvsm1oty8blq]</p></li><li><p>5th—@UUID[Compendium.pf1.spells.y4b1zmhmsa0gvf06]</p></li><li><p>6th—@UUID[Compendium.pf1.spells.pmf5luoblkdc4zfk]</p></li><li><p>7th—@UUID[Compendium.pf1.spells.o6vh3lrmi1hsdzmm]</p></li><li><p>8th—@UUID[Compendium.pf1.spells.g0x2fnktg1553wv1]</p></li><li><p>9th—@UUID[Compendium.pf1.spells.if867t28tu6zxaei]</p></li></ul>
   links:
     supplements:
       - uuid: Compendium.pf1.class-abilities.Item.Wj2W2g5Ive3PlIlg

@@ -26,14 +26,18 @@ system:
       - Cleric
   description:
     value: >-
-      <p>Whenever you make a Bluff, Diplomacy, or Sense Motive check, you can,
-      as a free action, grant yourself a bonus on the roll equal to 1/2 your
-      cleric level (minimum +1). You can use this ability a number of times per
-      day equal to 3 + your Wisdom modifier.</p>
-
-      <p>This pwoer replaces the Agile Feet power of the Travel Domain.</p>
+      <p>Whenever you make a @Skill[blf;info], @Skill[dip;info], or
+      @Skill[sen;info] check, you can, as a free action, grant yourself a bonus
+      on the roll equal to 1/2 your cleric level (minimum +1). You can use this
+      ability a number of times per day equal to 3 + your Wisdom modifier.</p>
+  sources:
+    - id: PZO1115
+      pages: '97'
   subType: classFeat
   tag: silvertonguedHaggler
+  tags:
+    - Domain Power
+    - Trade Subdomain
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

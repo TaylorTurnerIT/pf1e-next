@@ -12,17 +12,23 @@ system:
       - Inquisitor
   description:
     value: >-
-      <p><b>Replacement Domain Spells:</b></p>
-
-      <ul>
-
-      <li>2nd—@UUID[Compendium.pf1.spells.cnuin981hdq7ryit]{Gust Of Wind}</li>
-
-      <li>3rd—@UUID[Compendium.pf1.spells.rrheoc0h80mbss7z]{Call Lightning}</li>
-
-      <li>7th—@UUID[Compendium.pf1.spells.578t0lra5ll3aifs]{Control
-      Weather}</li>
-
-      </ul>
+      <p><strong>Associated Domain</strong>:
+      @UUID[Compendium.pf1.class-abilities.CmsDojp7mFWiTB4n]{Destruction}.</p><h3>Replacement
+      Power</h3><p>The following granted power replaces the
+      @UUID[Compendium.pf1.class-abilities.qyqbVqtFmw5QBRbg] power of the
+      @UUID[Compendium.pf1.class-abilities.CmsDojp7mFWiTB4n].</p><p>@Embed[Compendium.pf1.class-abilities.2JvXhtCQ6wCGp0YQ
+      inline=true]</p><h3>Replacement Domain
+      Spells</h3><ul><li><p>2nd—@UUID[Compendium.pf1.spells.cnuin981hdq7ryit]</p></li><li><p>3rd—@UUID[Compendium.pf1.spells.rrheoc0h80mbss7z]</p></li><li><p>7th—@UUID[Compendium.pf1.spells.578t0lra5ll3aifs]</p></li></ul>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.T4q7Ib0ED01PNDyT
+      - level: 8
+        uuid: Compendium.pf1.class-abilities.Item.2JvXhtCQ6wCGp0YQ
+  sources:
+    - id: PZO1115
+      pages: '87'
   subType: classFeat
+  tags:
+    - Subdomain
+    - Catastrophe Subdomain
 type: feat

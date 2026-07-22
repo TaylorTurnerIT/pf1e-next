@@ -22,14 +22,7 @@ system:
       Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.Dre4YCOxboyBbIjg
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.QZJtfwamnWW0mHjJ
       inline=true]</p><h3>Domain
-      Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.pau0ejk30fs1eebl]{Endure
-      Elements}</li><li>2nd—@UUID[Compendium.pf1.spells.3b1x69kfhnsa2d54]{Heat
-      Metal}</li><li>3rd—@UUID[Compendium.pf1.spells.dnet1tyxbsnwailm]{Searing
-      Light}</li><li>4th—@UUID[Compendium.pf1.spells.nfm6i9z9r3n2fku7]{Fire
-      Shield}</li><li>5th—@UUID[Compendium.pf1.spells.gmugktarbieojt59]{Flame
-      Strike}</li><li>6th—@UUID[Compendium.pf1.spells.0hknfnoaljc75fj3]{Fire
-      Seeds}</li><li>7th—@UUID[Compendium.pf1.spells.vax8ojz8g3oovwzu]{Sunbeam}</li><li>8th—@UUID[Compendium.pf1.spells.j2mwv9wfxhqch10g]{Sunburst}</li><li>9th—@UUID[Compendium.pf1.spells.lxxliyxfw9uvbxmt]{Prismatic
-      Sphere}</li></ul>
+      Spells</h3><ul><li><p>1st—@UUID[Compendium.pf1.spells.pau0ejk30fs1eebl]</p></li><li><p>2nd—@UUID[Compendium.pf1.spells.3b1x69kfhnsa2d54]</p></li><li><p>3rd—@UUID[Compendium.pf1.spells.dnet1tyxbsnwailm]</p></li><li><p>4th—@UUID[Compendium.pf1.spells.nfm6i9z9r3n2fku7]</p></li><li><p>5th—@UUID[Compendium.pf1.spells.gmugktarbieojt59]</p></li><li><p>6th—@UUID[Compendium.pf1.spells.0hknfnoaljc75fj3]</p></li><li><p>7th—@UUID[Compendium.pf1.spells.vax8ojz8g3oovwzu]</p></li><li><p>8th—@UUID[Compendium.pf1.spells.j2mwv9wfxhqch10g]</p></li><li><p>9th—@UUID[Compendium.pf1.spells.lxxliyxfw9uvbxmt]</p></li></ul>
   links:
     supplements:
       - uuid: Compendium.pf1.class-abilities.Item.Dre4YCOxboyBbIjg

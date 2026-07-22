@@ -24,7 +24,11 @@ system:
       your blast runes. The rune must be within 30 feet. You can place the blast
       rune in any square adjacent to you, including one occupied by another
       creature.</p>
-
-      <p>This power replaces the Spell Rune power of the Rune Domain.</p>
+  sources:
+    - id: PZO1115
+      pages: '92'
   subType: classFeat
+  tags:
+    - Domain Power
+    - Language Subdomain
 type: feat

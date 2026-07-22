@@ -15,20 +15,17 @@ system:
     value: >-
       <p><strong>Granted Powers:</strong> You can call forth fire, command
       creatures of the inferno, and your flesh does not
-      burn.</p><p><strong>Subdomains:</strong> Arson, Ash, Smoke</p><h3>Domain
+      burn.</p><p><strong>Subdomains:</strong>
+      @UUID[Compendium.pf1.class-abilities.QKE50owA3SkjjESt]{Arson},
+      @UUID[Compendium.pf1.class-abilities.dSieXFuoMusIuMN8]{Ash},
+      @UUID[Compendium.pf1.class-abilities.QzNDIUZajHu8pdxg]{Smoke}</p><h3>Domain
       Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.V57hEfKt1MroRI91
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.VFejQ7mOCxSp26xk
       inline=true]</p><h3>Domain
-      Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.lndeaqm2j2nvgm6p]{Burning
-      Hands}</li><li>2nd—@UUID[Compendium.pf1.spells.1b6irvf27vdt5c1l]{Produce
-      Flame}</li><li>3rd—@UUID[Compendium.pf1.spells.6oq1wcryviik9ice]{Fireball}</li><li>4th—@UUID[Compendium.pf1.spells.92hth51cs9oi0nfe]{Wall
-      Of Fire}</li><li>5th—@UUID[Compendium.pf1.spells.nfm6i9z9r3n2fku7]{Fire
-      Shield}</li><li>6th—@UUID[Compendium.pf1.spells.0hknfnoaljc75fj3]{Fire
-      Seeds}</li><li>7th—@UUID[Compendium.pf1.spells.v42t5kpxc8mvd615]{Elemental
-      Body IV} (fire
-      only)</li><li>8th—@UUID[Compendium.pf1.spells.iq0as5470o8q9y39]{Incendiary
-      Cloud}</li><li>9th—@UUID[Compendium.pf1.spells.pfy97qyneoa391ek]{Elemental
-      Swarm} (fire spell only)</li></ul>
+      Spells</h3><ul><li><p>1st—@UUID[Compendium.pf1.spells.lndeaqm2j2nvgm6p]</p></li><li><p>2nd—@UUID[Compendium.pf1.spells.1b6irvf27vdt5c1l]</p></li><li><p>3rd—@UUID[Compendium.pf1.spells.6oq1wcryviik9ice]</p></li><li><p>4th—@UUID[Compendium.pf1.spells.92hth51cs9oi0nfe]</p></li><li><p>5th—@UUID[Compendium.pf1.spells.nfm6i9z9r3n2fku7]</p></li><li><p>6th—@UUID[Compendium.pf1.spells.0hknfnoaljc75fj3]</p></li><li><p>7th—@UUID[Compendium.pf1.spells.v42t5kpxc8mvd615]
+      (fire
+      only)</p></li><li><p>8th—@UUID[Compendium.pf1.spells.iq0as5470o8q9y39]</p></li><li><p>9th—@UUID[Compendium.pf1.spells.pfy97qyneoa391ek]
+      (fire spell only)</p></li></ul>
   links:
     supplements:
       - uuid: Compendium.pf1.class-abilities.Item.V57hEfKt1MroRI91

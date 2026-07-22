@@ -54,6 +54,7 @@ system:
   tags:
     - Domain Power
     - Earth Domain
+    - Caves Subdomain
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

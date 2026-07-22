@@ -37,11 +37,11 @@ system:
     value: >-
       <p>At 8th level, you can emit a 30-foot aura of madness for a number of
       rounds per day equal to your cleric level. Enemies within this aura are
-      affected by confusion unless they make a Will save with a DC equal to 10 +
-      1/2 your cleric level + your Wisdom modifier. The confusion effect ends
-      immediately when the creature leaves the area or the aura expires.
-      Creatures that succeed on their saving throw are immune to this aura for
-      24 hours. These rounds do not need to be consecutive.</p>
+      affected by @Condition[confused;info]{confusion} unless they make a Will
+      save with a DC equal to 10 + 1/2 your cleric level + your Wisdom modifier.
+      The confusion effect ends immediately when the creature leaves the area or
+      the aura expires. Creatures that succeed on their saving throw are immune
+      to this aura for 24 hours. These rounds do not need to be consecutive.</p>
   sources:
     - id: PZO1110
       pages: '45'
@@ -50,6 +50,8 @@ system:
   tags:
     - Domain Power
     - Madness Domain
+    - Insanity Subdomain
+    - Nightmare Subdomain
   uses:
     maxFormula: '@class.unlevel'
     per: day

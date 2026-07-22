@@ -44,6 +44,7 @@ system:
   tags:
     - Domain Power
     - Trickery Domain
+    - Thievery Subdomain
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

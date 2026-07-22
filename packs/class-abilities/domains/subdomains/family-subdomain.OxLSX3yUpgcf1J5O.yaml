@@ -12,15 +12,23 @@ system:
       - Inquisitor
   description:
     value: >-
-      <p><b>Replacement Domain Spells:</b></p>
-
-      <ul>
-
-      <li>2nd—@UUID[Compendium.pf1.spells.6orhthk4g27rncuu]{Calm Emotions}</li>
-
-      <li>3rd—@UUID[Compendium.pf1.spells.qn947hen3wrelxhz]{Create Food and
-      Water}</li>
-
-      </ul>
+      <p><strong>Associated Domain</strong>:
+      @UUID[Compendium.pf1.class-abilities.UwsvNVAJJGYtuRiN]{Community}.</p><h3>Replacement
+      Power</h3><p>The following power replaces the
+      @UUID[Compendium.pf1.class-abilities.4diLPqggIUsWxR0N] power of the
+      @UUID[Compendium.pf1.class-abilities.UwsvNVAJJGYtuRiN].</p><p>@Embed[Compendium.pf1.class-abilities.H1jBsPMYx5GH8U4g
+      inline=true]</p><h3>Replacement Domain
+      Spells</h3><ul><li><p>2nd—@UUID[Compendium.pf1.spells.6orhthk4g27rncuu]</p></li><li><p>3rd—@UUID[Compendium.pf1.spells.qn947hen3wrelxhz]</p></li></ul>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.H1jBsPMYx5GH8U4g
+      - level: 8
+        uuid: Compendium.pf1.class-abilities.Item.eEuj2X72Q5jP6xAj
+  sources:
+    - id: PZO1115
+      pages: '90'
   subType: classFeat
+  tags:
+    - Subdomain
+    - Family Subdomain
 type: feat

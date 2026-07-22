@@ -52,6 +52,8 @@ system:
   tags:
     - Domain Power
     - Rune Domain
+    - Language Subdomain
+    - Wards Subdomain
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

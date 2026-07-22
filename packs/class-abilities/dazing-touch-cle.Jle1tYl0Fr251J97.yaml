@@ -41,6 +41,7 @@ system:
   tags:
     - Domain Power
     - Charm Domain
+    - Lust Subdomain
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

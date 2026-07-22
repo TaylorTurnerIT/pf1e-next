@@ -12,22 +12,13 @@ system:
       - Inquisitor
   description:
     value: >-
-      <p><strong>Granted Powers:</strong> You are a spirit of freedom and a
-      staunch foe against all who would enslave and
-      oppress.</p><p><strong>Associated Domain:</strong>
-      @UUID[Compendium.pf1.class-abilities.Item.NjMyfBFJ42xbUpwC]{Liberation}</p><h3>Domain
-      Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.9QBWuc6VMnX9nUgC
-      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.F6D6MV5q8BOjiCTU
-      inline=true]</p><h3>Domain
-      Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.Item.yk5bgi6j9kbtigof]{Sanctuary}</li><li>2nd—@UUID[Compendium.pf1.spells.7xdn59ffjaqchhrz]{Remove
-      Paralysis}</li><li>3rd—@UUID[Compendium.pf1.spells.o87h8gjxevcbztgd]{Remove
-      Curse}</li><li>4th—@UUID[Compendium.pf1.spells.lvzq2mwkqmozolpl]{Freedom
-      of
-      Movement}</li><li>5th—@UUID[Compendium.pf1.spells.Item.q3st18udsalnyz5v]{Plane
-      Shift}</li><li>6th—@UUID[Compendium.pf1.spells.e5kw4dwf9qwty6tl]{Dispel
-      Magic,
-      Greater}</li><li>7th—@UUID[Compendium.pf1.spells.080el1lfozrhf6c2]{Refuge}</li><li>8th—@UUID[Compendium.pf1.spells.blvetbc929cfx4m8]{Mind
-      Blank}</li><li>9th—@UUID[Compendium.pf1.spells.kdzx88z16gs8l392]{Freedom}</li></ul>
+      <p><strong>Associated Domain:</strong>
+      @UUID[Compendium.pf1.class-abilities.Item.NjMyfBFJ42xbUpwC]{Liberation}.</p><h3>Replacement
+      Power</h3><p>The following granted power replaces the
+      @UUID[Compendium.pf1.class-abilities.2mnWAoFKqKKxWCt4] of the
+      @UUID[Compendium.pf1.class-abilities.Item.NjMyfBFJ42xbUpwC].</p><p>@Embed[Compendium.pf1.class-abilities.Item.9QBWuc6VMnX9nUgC
+      inline=true]</p><h3>Replacement Domain
+      Spells</h3><ul><li><p>1st—@UUID[Compendium.pf1.spells.Item.yk5bgi6j9kbtigof]</p></li><li><p>5th—@UUID[Compendium.pf1.spells.Item.q3st18udsalnyz5v]</p></li></ul>
   links:
     supplements:
       - uuid: Compendium.pf1.class-abilities.Item.9QBWuc6VMnX9nUgC

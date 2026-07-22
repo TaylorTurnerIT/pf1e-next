@@ -38,11 +38,7 @@ system:
       the original saving throw DC of the effect. Each successful saving throw
       ends the related effect. The creature can choose not to make a save
       against an effect. You can use this ability once per day at 8th level,
-      plus one additional time per day at 14th and 20th level.</p><p>This power
-      replaces the
-      @UUID[Compendium.pf1.class-abilities.Item.kHXw5V06TkymXxF3]{Aura of
-      Protection} power of the
-      @UUID[Compendium.pf1.class-abilities.Item.nO0zMK4hEqV4QHwz].</p>
+      plus one additional time per day at 14th and 20th level.</p>
   sources:
     - id: PZO1115
       pages: 94-95

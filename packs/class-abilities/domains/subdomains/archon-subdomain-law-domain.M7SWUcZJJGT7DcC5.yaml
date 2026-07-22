@@ -1,0 +1,37 @@
+_id: M7SWUcZJJGT7DcC5
+_key: '!items!M7SWUcZJJGT7DcC5'
+_stats:
+  coreVersion: '14.365'
+folder: izi6vlLBjrBJTTlH
+img: systems/pf1/icons/skills/mech_13.jpg
+name: Archon Subdomain (Law Domain)
+system:
+  associations:
+    classes:
+      - Cleric
+      - Inquisitor
+  description:
+    value: >-
+      <p><em>Archons are a race of lawful good outsiders
+      (@Source[PZO1112;pages=18]).</em></p><p><strong>Associated
+      Domain</strong>:
+      @UUID[Compendium.pf1.class-abilities.MjHk9UdpaiosqVMq]{Law}.</p><h3>Replacement
+      Power</h3><p>The following granted power replaces the
+      @UUID[Compendium.pf1.class-abilities.J4QibEdTUK559sGO] power of the
+      @UUID[Compendium.pf1.class-abilities.MjHk9UdpaiosqVMq].</p><p>@Embed[Compendium.pf1.class-abilities.j8Z4O8Z7otvM8yXE
+      inline=true]</p><h2>Replacement Domain
+      Spells</h2><ul><li><p>1st—@UUID[Compendium.pf1.spells.21bxbzdaawjrnvyo]</p></li><li><p>3rd—@UUID[Compendium.pf1.spells.hu8179fdqfkl0bqj]</p></li><li><p>6th—@UUID[Compendium.pf1.spells.gfvnfa5k1tnpvg8v]
+      (archon only)</p></li></ul>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.AwMFhb8HETerKlVk
+      - level: 8
+        uuid: Compendium.pf1.class-abilities.Item.j8Z4O8Z7otvM8yXE
+  sources:
+    - id: PZO1115
+      pages: '86'
+  subType: classFeat
+  tags:
+    - Subdomain
+    - Archon Subdomain
+type: feat

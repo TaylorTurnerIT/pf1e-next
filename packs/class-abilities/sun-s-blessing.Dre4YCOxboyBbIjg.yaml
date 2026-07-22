@@ -22,4 +22,5 @@ system:
   tags:
     - Domain Power
     - Sun Domain
+    - Day Subdomain
 type: feat

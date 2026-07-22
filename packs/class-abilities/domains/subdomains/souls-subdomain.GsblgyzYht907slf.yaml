@@ -11,12 +11,24 @@ system:
       - Cleric
       - Inquisitor
   description:
-    value: |-
-      <p><b>Replacement Domain Spells:</b></p>
-      <ul>
-      <li>3rd—@UUID[Compendium.pf1.spells.8uwmrygxgih1fb57]{Animate Dead}</li>
-      <li>6th—@UUID[Compendium.pf1.spells.76t09cafayrw13ux]{Antilife Shell}</li>
-      <li>9th—@UUID[Compendium.pf1.spells.xmkvpl56appk20cl]{Trap the Soul}</li>
-      </ul>
+    value: >-
+      <p><strong>Associated Domain</strong>:
+      @UUID[Compendium.pf1.class-abilities.eROVW8PzBztdcMd6]{Repose}.</p><h3>Replacement
+      Power</h3><p>The following granted power replaces the
+      @UUID[Compendium.pf1.class-abilities.mS7LSsQQkjVvKx9z] power of the
+      @UUID[Compendium.pf1.class-abilities.eROVW8PzBztdcMd6].</p><p>@Embed[Compendium.pf1.class-abilities.BkYvIUfGyQGkxCWn
+      inline=true]</p><h3>Replacement Domain
+      Spells</h3><ul><li><p>3rd—@UUID[Compendium.pf1.spells.8uwmrygxgih1fb57]</p></li><li><p>6th—@UUID[Compendium.pf1.spells.76t09cafayrw13ux]</p></li><li><p>9th—@UUID[Compendium.pf1.spells.xmkvpl56appk20cl]</p></li></ul>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.BkYvIUfGyQGkxCWn
+      - level: 8
+        uuid: Compendium.pf1.class-abilities.Item.KF3SgIKeBACJhSZ1
+  sources:
+    - id: PZO1115
+      pages: '96'
   subType: classFeat
+  tags:
+    - Subdomain
+    - Souls Subdomain
 type: feat

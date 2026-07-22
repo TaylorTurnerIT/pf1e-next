@@ -11,16 +11,29 @@ system:
       - Cleric
       - Inquisitor
   description:
+    instructions: >-
+      <p>Add context note to
+      @UUID[Compendium.pf1.class-abilities.Item.kXXz1lO4i7CibHJ9] class feature
+      with the following content: <code>+2 to save DC against undead to half the
+      damage</code>.</p>
     value: >-
-      <p><b>Replacement Domain Spells:</b> </p>
-
-      <ul>
-
-      <li>3rd—@UUID[Compendium.pf1.spells.vqfrp8t0c1lw1jna]{Heroism}</li>
-
-      <li>6th—@UUID[Compendium.pf1.spells.z0duc2v2n3ioynta]{Heroism,
-      Greater}</li>
-
-      </ul>
+      <p><strong>Associated Domain</strong>:
+      @UUID[Compendium.pf1.class-abilities.RL0hOHIz4MnsVgv9]{Glory}.</p><h3>Replacement
+      Power</h3><p>The following granted power replaces the
+      @UUID[Compendium.pf1.class-abilities.KXN1Y4DDcWd8ZraE] power of the
+      @UUID[Compendium.pf1.class-abilities.RL0hOHIz4MnsVgv9].</p><p>@Embed[Compendium.pf1.class-abilities.Lzhedjmay1oc4ktw
+      inline=true]</p><h3>Replacement Domain
+      Spells</h3><ul><li><p>3rd—@UUID[Compendium.pf1.spells.vqfrp8t0c1lw1jna]</p></li><li><p>6th—@UUID[Compendium.pf1.spells.z0duc2v2n3ioynta]</p></li></ul>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.0BFuaPpChxXneJwF
+      - level: 8
+        uuid: Compendium.pf1.class-abilities.Item.Lzhedjmay1oc4ktw
+  sources:
+    - id: PZO1115
+      pages: 91-92
   subType: classFeat
+  tags:
+    - Subdomain
+    - Heroism Subdomain
 type: feat

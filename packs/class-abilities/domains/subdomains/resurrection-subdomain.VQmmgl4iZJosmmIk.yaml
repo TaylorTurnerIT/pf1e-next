@@ -12,17 +12,23 @@ system:
       - Inquisitor
   description:
     value: >-
-      <p><b>Replacement Domain Spells:</b></p>
-
-      <ul>
-
-      <li>5th—@UUID[Compendium.pf1.spells.c5anior2ysy6s2xy]{Raise Dead}</li>
-
-      <li>7th—@UUID[Compendium.pf1.spells.thh46ghi51lrl3cl]{Resurrection}</li>
-
-      <li>9th—@UUID[Compendium.pf1.spells.mxqi375ya2rka7cp]{True
-      Resurrection}</li>
-
-      </ul>
+      <p><strong>Associated Domain</strong>:
+      @UUID[Compendium.pf1.class-abilities.lqCm6Fy7JVezprqU]{Healing}.</p><h3>Replacement
+      Power</h3><p>The following granted power replaces the
+      @UUID[Compendium.pf1.class-abilities.a7yviTyteK4X7A0c] power of the
+      @UUID[Compendium.pf1.class-abilities.lqCm6Fy7JVezprqU].</p><p>@Embed[Compendium.pf1.class-abilities.32fPRb3zIgNVv6Av
+      inline=true]</p><h3>Replacement Domain
+      Spells</h3><ul><li><p>5th—@UUID[Compendium.pf1.spells.c5anior2ysy6s2xy]</p></li><li><p>7th—@UUID[Compendium.pf1.spells.thh46ghi51lrl3cl]</p></li><li><p>9th—@UUID[Compendium.pf1.spells.mxqi375ya2rka7cp]</p></li></ul>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.8iWGEKKdoKTHsDy5
+      - level: 8
+        uuid: Compendium.pf1.class-abilities.Item.32fPRb3zIgNVv6Av
+  sources:
+    - id: PZO1115
+      pages: '96'
   subType: classFeat
+  tags:
+    - Subdomain
+    - Resurrection Subdomain
 type: feat

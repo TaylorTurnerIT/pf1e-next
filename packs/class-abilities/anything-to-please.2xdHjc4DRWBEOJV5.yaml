@@ -36,10 +36,14 @@ system:
       and grovels for 1d4 rounds (GM’s choice). You can use this ability once
       per day at 8th level and one additional time per day for every four levels
       beyond 8th. This is a mind-affecting effect.</p>
-
-      <p>This power replaces the Charming Smile power of the Charm Domain.</p>
+  sources:
+    - id: PZO1115
+      pages: '93'
   subType: classFeat
   tag: anythingToPlease
+  tags:
+    - Domain Power
+    - Lust Subdomain
   uses:
     maxFormula: floor((@class.unlevel - 4) / 4)
     per: day

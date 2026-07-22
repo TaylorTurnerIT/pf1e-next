@@ -72,6 +72,7 @@ system:
   tags:
     - Domain Power
     - Charm Domain
+    - Love Subdomain
   uses:
     maxFormula: '@class.unlevel'
     per: day

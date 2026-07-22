@@ -12,15 +12,23 @@ system:
       - Inquisitor
   description:
     value: >-
-      <p><b>Replacement Domain Spells:</b></p>
-
-      <ul>
-
-      <li>2nd—@UUID[Compendium.pf1.spells.menqakfoa1ftvi3f]{Shield Other}</li>
-
-      <li>6th—@UUID[Compendium.pf1.spells.z1i7h2b69qfztxf9]{Sacrificial
-      Oath}</li>
-
-      </ul>
+      <p><strong>Associated Domain</strong>:
+      @UUID[Compendium.pf1.class-abilities.zd4J4rCdY6cAZdJK]{Nobility}.</p><h3>Replacement
+      Power</h3><p>The following granted power replaces the
+      @UUID[Compendium.pf1.class-abilities.hd6MiVc69RyEuDpU] power of the
+      @UUID[Compendium.pf1.class-abilities.zd4J4rCdY6cAZdJK].</p><p>@Embed[Compendium.pf1.class-abilities.DBP5hzLF2hnXeSYF
+      inline=true]</p><h3>Replacement Domain
+      Spells</h3><ul><li><p>2nd—@UUID[Compendium.pf1.spells.menqakfoa1ftvi3f]</p></li><li><p>6th—@UUID[Compendium.pf1.spells.z1i7h2b69qfztxf9]</p></li></ul>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.8hVa9HwekAWpgHid
+      - level: 8
+        uuid: Compendium.pf1.class-abilities.Item.DBP5hzLF2hnXeSYF
+  sources:
+    - id: PZO1115
+      pages: '93'
   subType: classFeat
+  tags:
+    - Subdomain
+    - Martyr Subdomain
 type: feat

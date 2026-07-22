@@ -34,10 +34,14 @@ system:
       against your spells. The effect lasts for 1 minute or until the target
       hits you with an attack. You can use this ability for a number of times
       per day equal to 3 + your Wisdom modifier.</p>
-
-      <p>This power replaces the Bit of Luck power of the Luck Domain.</p>
+  sources:
+    - id: PZO1115
+      pages: '88'
   subType: classFeat
   tag: malignEye
+  tags:
+    - Domain Power
+    - Curse Subdomain
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

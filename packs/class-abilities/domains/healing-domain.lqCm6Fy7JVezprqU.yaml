@@ -19,20 +19,7 @@ system:
       Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.8iWGEKKdoKTHsDy5
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.a7yviTyteK4X7A0c
       inline=true]</p><h3>Domain
-      Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.xoc3vhg3btmfjauq]{Cure
-      Light
-      Wounds},</li><li>2nd—@UUID[Compendium.pf1.spells.e67esdjp4nojtbr7]{Cure
-      Moderate
-      Wounds},</li><li>3rd—@UUID[Compendium.pf1.spells.norn02g8zdsspf2j]{Cure
-      Serious
-      Wounds},</li><li>4th—@UUID[Compendium.pf1.spells.sa076xymi52eq3to]{Cure
-      Critical
-      Wounds},</li><li>5th—@UUID[Compendium.pf1.spells.qiiis9ekgy3syu7j]{Breath
-      Of
-      Life},</li><li>6th—@UUID[Compendium.pf1.spells.4re1j2w8wkvsvnsi]{Heal},</li><li>7th—@UUID[Compendium.pf1.spells.3fbrrckyfagfzyop]{Regenerate},</li><li>8th—@UUID[Compendium.pf1.spells.6346rs0f4sra9gt4]{Cure
-      Critical Wounds,
-      Mass},</li><li>9th—@UUID[Compendium.pf1.spells.klcvk9ct1l7mhjwp]{Heal,
-      Mass}.</li></ul>
+      Spells</h3><ul><li><p>1st—@UUID[Compendium.pf1.spells.xoc3vhg3btmfjauq]</p></li><li><p>2nd—@UUID[Compendium.pf1.spells.e67esdjp4nojtbr7]</p></li><li><p>3rd—@UUID[Compendium.pf1.spells.norn02g8zdsspf2j]</p></li><li><p>4th—@UUID[Compendium.pf1.spells.sa076xymi52eq3to]</p></li><li><p>5th—@UUID[Compendium.pf1.spells.qiiis9ekgy3syu7j]</p></li><li><p>6th—@UUID[Compendium.pf1.spells.4re1j2w8wkvsvnsi]</p></li><li><p>7th—@UUID[Compendium.pf1.spells.3fbrrckyfagfzyop]</p></li><li><p>8th—@UUID[Compendium.pf1.spells.6346rs0f4sra9gt4]</p></li><li><p>9th—@UUID[Compendium.pf1.spells.klcvk9ct1l7mhjwp]</p></li></ul>
   links:
     supplements:
       - uuid: Compendium.pf1.class-abilities.Item.8iWGEKKdoKTHsDy5

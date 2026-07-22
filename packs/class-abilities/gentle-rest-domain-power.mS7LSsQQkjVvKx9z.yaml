@@ -92,6 +92,7 @@ system:
   tags:
     - Domain Power
     - Repose Domain
+    - Ancestors Subdomain
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

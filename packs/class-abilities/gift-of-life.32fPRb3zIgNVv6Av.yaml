@@ -38,11 +38,14 @@ system:
       during this time. You are granted no control over it. You can use this
       power once per day at 8th level, plus one additional time per day for
       every four levels beyond 8th.</p>
-
-      <p>This power replaces the Healer's Blessing power of the Healing
-      Domain.</p>
+  sources:
+    - id: PZO1115
+      pages: '96'
   subType: classFeat
   tag: giftOfLife
+  tags:
+    - Domain Power
+    - Resurrection Subdomain
   uses:
     maxFormula: floor((@class.unlevel - 4) / 4)
     per: day

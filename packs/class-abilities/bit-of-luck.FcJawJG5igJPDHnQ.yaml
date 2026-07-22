@@ -42,6 +42,7 @@ system:
   tags:
     - Domain Power
     - Luck Domain
+    - Fate Subdomain
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

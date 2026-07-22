@@ -35,8 +35,11 @@ system:
       of you. Affected allies gain a +2 insight bonus on attack rolls, AC,
       combat maneuver defense, and skill checks for 1 round. This is a
       language-dependant mind-affecting effect.</p>
-
-      <p>This power replaces the Inspiring Word power of the Nobility
-      Domain.</p>
+  sources:
+    - id: PZO1115
+      pages: '93'
   subType: classFeat
+  tags:
+    - Domain Power
+    - Leadership Subdomain
 type: feat

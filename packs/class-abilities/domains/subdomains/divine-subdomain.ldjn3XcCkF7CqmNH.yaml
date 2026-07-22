@@ -11,13 +11,25 @@ system:
       - Cleric
       - Inquisitor
   description:
-    value: |-
-      <p><b>Replacement Domain Spells:</b></p>
-      <ul>
-      <li>2nd—@UUID[Compendium.pf1.spells.cyzbticmitktat5v]{Bless Water}</li>
-      <li>5th—@UUID[Compendium.pf1.spells.sbhij6pdo24wkm48]{Cleanse}</li>
-      <li>7th—@UUID[Compendium.pf1.spells.thh46ghi51lrl3cl]{Resurrection}</li>
-      <li>9th—@UUID[Compendium.pf1.spells.suel7sgnztenv551]{Miracle}</li>
-      </ul>
+    value: >-
+      <p><strong>Associated Domain</strong>:
+      @UUID[Compendium.pf1.class-abilities.laADhid8uT3tpolP]{Magic}.</p><h3>Replacement
+      Power</h3><p>The following granted power replaces the
+      @UUID[Compendium.pf1.class-abilities.01m5lHnOP2E2FS5B]{Hand of the
+      Acolyte} power of the
+      @UUID[Compendium.pf1.class-abilities.laADhid8uT3tpolP].</p><p>@Embed[Compendium.pf1.class-abilities.uJckc0CpWQJ2Lify
+      inline=true]</p><h3>Replacement Domain
+      Spells</h3><ul><li><p>2nd—@UUID[Compendium.pf1.spells.cyzbticmitktat5v]</p></li><li><p>5th—@UUID[Compendium.pf1.spells.sbhij6pdo24wkm48]</p></li><li><p>7th—@UUID[Compendium.pf1.spells.thh46ghi51lrl3cl]</p></li><li><p>9th—@UUID[Compendium.pf1.spells.suel7sgnztenv551]</p></li></ul>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.uJckc0CpWQJ2Lify
+      - level: 8
+        uuid: Compendium.pf1.class-abilities.Item.hslkjPA3AVl3hDWu
+  sources:
+    - id: PZO1115
+      pages: '90'
   subType: classFeat
+  tags:
+    - Subdomain
+    - Divine Subdomain
 type: feat

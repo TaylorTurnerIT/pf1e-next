@@ -22,14 +22,7 @@ system:
       Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.4diLPqggIUsWxR0N
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.eEuj2X72Q5jP6xAj
       inline=true]</p><h3>Domain Spells</h3><p><strong>Domain
-      Spells:</strong></p><ul><li>1st—@UUID[Compendium.pf1.spells.wa0zb2pncesmm9lz]{Bless}</li><li>2nd—@UUID[Compendium.pf1.spells.menqakfoa1ftvi3f]{Shield
-      Other}</li><li>3rd—@UUID[Compendium.pf1.spells.hu8179fdqfkl0bqj]{Prayer}</li><li>4th—@UUID[Compendium.pf1.spells.0axqb92kzlesc24q]{Imbue
-      with Spell
-      Ability}</li><li>5th—@UUID[Compendium.pf1.spells.zuqlok69lapqc6lg]{Telepathic
-      Bond}</li><li>6th—@UUID[Compendium.pf1.spells.op40qjf9oohlx5nu]{Heroes'
-      Feast}</li><li>7th—@UUID[Compendium.pf1.spells.080el1lfozrhf6c2]{Refuge}</li><li>8th—@UUID[Compendium.pf1.spells.6346rs0f4sra9gt4]{Cure
-      Critical Wounds,
-      Mass}</li><li>9th—@UUID[Compendium.pf1.spells.suel7sgnztenv551]{Miracle}</li></ul>
+      Spells:</strong></p><ul><li><p>1st—@UUID[Compendium.pf1.spells.wa0zb2pncesmm9lz]</p></li><li><p>2nd—@UUID[Compendium.pf1.spells.menqakfoa1ftvi3f]</p></li><li><p>3rd—@UUID[Compendium.pf1.spells.hu8179fdqfkl0bqj]</p></li><li><p>4th—@UUID[Compendium.pf1.spells.0axqb92kzlesc24q]</p></li><li><p>5th—@UUID[Compendium.pf1.spells.zuqlok69lapqc6lg]</p></li><li><p>6th—@UUID[Compendium.pf1.spells.op40qjf9oohlx5nu]</p></li><li><p>7th—@UUID[Compendium.pf1.spells.080el1lfozrhf6c2]</p></li><li><p>8th—@UUID[Compendium.pf1.spells.6346rs0f4sra9gt4]</p></li><li><p>9th—@UUID[Compendium.pf1.spells.suel7sgnztenv551]</p></li></ul>
   links:
     supplements:
       - uuid: Compendium.pf1.class-abilities.Item.4diLPqggIUsWxR0N

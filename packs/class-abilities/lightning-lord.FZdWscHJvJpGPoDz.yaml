@@ -47,6 +47,7 @@ system:
   tags:
     - Domain Power
     - Weather Domain
+    - Seasons Subdomain
   uses:
     maxFormula: '@class.unlevel'
     per: day

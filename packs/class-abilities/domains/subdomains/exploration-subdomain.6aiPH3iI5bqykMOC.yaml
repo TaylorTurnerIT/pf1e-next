@@ -12,18 +12,23 @@ system:
       - Inquisitor
   description:
     value: >-
-      <p><b>Replacement Domain Spells:</b> </p>
-
-      <ul>
-
-      <li>1st—@UUID[Compendium.pf1.spells.pysrx5kxfjvsjjsi]{Expeditious
-      Retreat}</li>
-
-      <li>4th—@UUID[Compendium.pf1.spells.vl2mznu91c3efcam]{Locate
-      Creature}</li>
-
-      <li>9th—@UUID[Compendium.pf1.spells.refg1teqkrdtxllg]{World Wave}</li>
-
-      </ul>
+      <p><strong>Associated Domain</strong>:
+      @UUID[Compendium.pf1.class-abilities.7a930CN37xb968mP]{Travel}.</p><h3>Replacement
+      Power</h3><p>The following granted power replaces the
+      @UUID[Compendium.pf1.class-abilities.Rjh7zvCZr2BEgioo] power of the
+      @UUID[Compendium.pf1.class-abilities.7a930CN37xb968mP].</p><p>@Embed[Compendium.pf1.class-abilities.IAuoySnVKaJqT7b6
+      inline=true]</p><h3>Replacement Domain
+      Spells</h3><ul><li><p>1st—@UUID[Compendium.pf1.spells.pysrx5kxfjvsjjsi]</p></li><li><p>4th—@UUID[Compendium.pf1.spells.vl2mznu91c3efcam]</p></li><li><p>9th—@UUID[Compendium.pf1.spells.refg1teqkrdtxllg]</p></li></ul>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.IAuoySnVKaJqT7b6
+      - level: 8
+        uuid: Compendium.pf1.class-abilities.Item.fkjS3pJidUdLWsFF
+  sources:
+    - id: PZO1115
+      pages: '90'
   subType: classFeat
+  tags:
+    - Subdomain
+    - Exploration Subdomain
 type: feat

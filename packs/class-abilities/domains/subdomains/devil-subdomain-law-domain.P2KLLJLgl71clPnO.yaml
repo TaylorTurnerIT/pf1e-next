@@ -1,0 +1,36 @@
+_id: P2KLLJLgl71clPnO
+_key: '!items!P2KLLJLgl71clPnO'
+_stats:
+  coreVersion: '14.365'
+folder: izi6vlLBjrBJTTlH
+img: systems/pf1/icons/skills/red_02.jpg
+name: Devil Subdomain (Law Domain)
+system:
+  associations:
+    classes:
+      - Cleric
+      - Inquisitor
+  description:
+    value: >-
+      <p><em>Devils are a race of lawful evil outsiders (see
+      @Source[PZO1112;pages=71]).</em></p><p><strong>Associated Domain</strong>:
+      @UUID[Compendium.pf1.class-abilities.MjHk9UdpaiosqVMq]{Law}.</p><h3>Replacement
+      Power</h3><p>The following granted power replaces the
+      @UUID[Compendium.pf1.class-abilities.AwMFhb8HETerKlVk] power of the
+      @UUID[Compendium.pf1.class-abilities.MjHk9UdpaiosqVMq].</p><p>@Embed[Compendium.pf1.class-abilities.QDXZaSHgaJPulkpi
+      inline=true]</p><h3>Replacement Domain
+      Spells</h3><ul><li><p>1st—@UUID[Compendium.pf1.spells.2p6fzj5t03oivndd]</p></li><li><p>3rd—@UUID[Compendium.pf1.spells.zqj5qzyl46af27v0]</p></li><li><p>6th—@UUID[Compendium.pf1.spells.qf4bqjgeff1q4hjt]
+      (devils only)</p></li></ul>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.QDXZaSHgaJPulkpi
+      - level: 8
+        uuid: Compendium.pf1.class-abilities.Item.J4QibEdTUK559sGO
+  sources:
+    - id: PZO1115
+      pages: '90'
+  subType: classFeat
+  tags:
+    - Subdomain
+    - Devil Subdomain
+type: feat

@@ -34,11 +34,14 @@ system:
       remain for 1 minute. You can use this ability once per day at 8th level,
       plus one additional time per day for every 4 levels you possess beyond
       8th.</p>
-
-      <p>This power replaces the Might of the Gods power of the Strength
-      Domain.</p>
+  sources:
+    - id: PZO1115
+      pages: '95'
   subType: classFeat
   tag: bestowResolve
+  tags:
+    - Domain Power
+    - Resolve Subdomain
   uses:
     maxFormula: floor((@class.unlevel - 4) / 4)
     per: day

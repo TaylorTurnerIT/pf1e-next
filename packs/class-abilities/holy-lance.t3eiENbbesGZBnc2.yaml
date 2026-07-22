@@ -51,6 +51,7 @@ system:
   tags:
     - Domain Power
     - Good Domain
+    - Azata Subdomain
   uses:
     maxFormula: floor((@class.unlevel - 4) / 4)
     per: day

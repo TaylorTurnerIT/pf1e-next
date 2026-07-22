@@ -29,7 +29,7 @@ system:
       Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.Bw3GiobZvSJb8dGI
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.kHXw5V06TkymXxF3
       inline=true]{Aura of Protection (Su)}</p><h3>Domain
-      Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.yk5bgi6j9kbtigof]</li><li>2nd—@UUID[Compendium.pf1.spells.menqakfoa1ftvi3f]</li><li>3rd—@UUID[Compendium.pf1.spells.1vh2ewwvzvxunoxk]</li><li>4th—@UUID[Compendium.pf1.spells.ui70binwqvjsgaam]</li><li>5th—@UUID[Compendium.pf1.spells.4k9bh8ny1il2oner]</li><li>6th—@UUID[Compendium.pf1.spells.niqxt53lhxrjfaty]</li><li>7th—@UUID[Compendium.pf1.spells.5w1zrztwbvd6xkgj]</li><li>8th—@UUID[Compendium.pf1.spells.blvetbc929cfx4m8]</li><li>9th—@UUID[Compendium.pf1.spells.lxxliyxfw9uvbxmt]</li></ul>
+      Spells</h3><ul><li><p>1st—@UUID[Compendium.pf1.spells.yk5bgi6j9kbtigof]</p></li><li><p>2nd—@UUID[Compendium.pf1.spells.menqakfoa1ftvi3f]</p></li><li><p>3rd—@UUID[Compendium.pf1.spells.1vh2ewwvzvxunoxk]</p></li><li><p>4th—@UUID[Compendium.pf1.spells.ui70binwqvjsgaam]</p></li><li><p>5th—@UUID[Compendium.pf1.spells.4k9bh8ny1il2oner]</p></li><li><p>6th—@UUID[Compendium.pf1.spells.niqxt53lhxrjfaty]</p></li><li><p>7th—@UUID[Compendium.pf1.spells.5w1zrztwbvd6xkgj]</p></li><li><p>8th—@UUID[Compendium.pf1.spells.blvetbc929cfx4m8]</p></li><li><p>9th—@UUID[Compendium.pf1.spells.lxxliyxfw9uvbxmt]</p></li></ul>
   links:
     supplements:
       - uuid: Compendium.pf1.class-abilities.Item.Bw3GiobZvSJb8dGI

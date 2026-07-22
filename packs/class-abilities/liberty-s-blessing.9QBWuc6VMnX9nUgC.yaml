@@ -42,11 +42,7 @@ system:
       effect. If the saving throw is successful, the effect ends. This boon
       lasts for 1 minute or until successfully used to remove a spell or effect,
       whichever duration is shorter. You can use this ability for a number of
-      times equal to 3 + your Wisdom modifier.</p><p>This power replaces the
-      @UUID[Compendium.pf1.class-abilities.Item.2mnWAoFKqKKxWCt4]{Liberation}
-      power of the
-      @UUID[Compendium.pf1.class-abilities.Item.NjMyfBFJ42xbUpwC]{Liberation
-      Domain}.</p>
+      times equal to 3 + your Wisdom modifier.</p>
   sources:
     - id: PZO1115
       pages: '91'

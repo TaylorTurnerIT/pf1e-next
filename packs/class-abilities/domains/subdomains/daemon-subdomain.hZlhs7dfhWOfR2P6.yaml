@@ -12,17 +12,25 @@ system:
       - Inquisitor
   description:
     value: >-
-      <p><b>Replacement Domain Spells:</b></p>
-
-      <ul>
-
-      <li>1st—@UUID[Compendium.pf1.spells.9tww9fc9049h6iqc]{Cause Fear}</li>
-
-      <li>3rd—@UUID[Compendium.pf1.spells.3efy1ico48ccrzni]{Vampiric Touch}</li>
-
-      <li>6th—@UUID[Compendium.pf1.spells.qf4bqjgeff1q4hjt]{Planar Binding}
-      (daemons only)</li>
-
-      </ul>
+      <p><em>Daemons are a race of neutral evil outsiders (see
+      @Source[PZO1116]).</em></p><p><strong>Associated Domain</strong>:
+      @UUID[Compendium.pf1.class-abilities.8ZykO6OBolskftgi]{Evil}.</p><h3>Replacement
+      Power</h3><p>The following granted power replaces the
+      @UUID[Compendium.pf1.class-abilities.wK9bxQqe49GfT9xh] power of the
+      @UUID[Compendium.pf1.class-abilities.8ZykO6OBolskftgi].</p><p>@Embed[Compendium.pf1.class-abilities.ADUgheC6QFoV34Cu
+      inline=true]</p><h3>Replacement Domain
+      Spells</h3><ul><li><p>1st—@UUID[Compendium.pf1.spells.9tww9fc9049h6iqc]</p></li><li><p>3rd—@UUID[Compendium.pf1.spells.3efy1ico48ccrzni]</p></li><li><p>6th—@UUID[Compendium.pf1.spells.qf4bqjgeff1q4hjt]
+      (daemons only)</p></li></ul>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.90Z23Z4U7ujOcvco
+      - level: 8
+        uuid: Compendium.pf1.class-abilities.Item.ADUgheC6QFoV34Cu
+  sources:
+    - id: PZO1115
+      pages: '88'
   subType: classFeat
+  tags:
+    - Subdomain
+    - Daemon Subdomain
 type: feat

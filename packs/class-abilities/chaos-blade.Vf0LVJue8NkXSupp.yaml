@@ -52,6 +52,8 @@ system:
   tags:
     - Domain Power
     - Chaos Domain
+    - Azata Subdomain
+    - Demon Subdomain
   uses:
     maxFormula: floor((@class.unlevel - 4) / 4)
     per: day

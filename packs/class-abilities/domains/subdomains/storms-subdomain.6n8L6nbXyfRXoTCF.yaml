@@ -12,15 +12,23 @@ system:
       - Inquisitor
   description:
     value: >-
-      <p><b>Replacement Domain Spells:</b></p>
-
-      <ul>
-
-      <li>5th—@UUID[Compendium.pf1.spells.dwb03nzhbwb1b5nr]{Call Lightning
-      Storm}</li>
-
-      <li>6th—@UUID[Compendium.pf1.spells.nk37t5em8q4v1djs]{Sirocco}</li>
-
-      </ul>
+      <p><strong>Associated Domain</strong>:
+      @UUID[Compendium.pf1.class-abilities.qCSvyJt8O7tNF5QC]{Weather}.</p><h3>Replacement
+      Power</h3><p>The following granted power replaces the
+      @UUID[Compendium.pf1.class-abilities.FZdWscHJvJpGPoDz] power of the
+      @UUID[Compendium.pf1.class-abilities.qCSvyJt8O7tNF5QC].</p><p>@Embed[Compendium.pf1.class-abilities.9kzk4UPBCJXDFElH
+      inline=true]</p><h3>Replacement Domain
+      Spells</h3><ul><li><p>5th—@UUID[Compendium.pf1.spells.dwb03nzhbwb1b5nr]</p></li><li><p>6th—@UUID[Compendium.pf1.spells.nk37t5em8q4v1djs]</p></li></ul>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.Kgcm3ye8CYGipsg3
+      - level: 6
+        uuid: Compendium.pf1.class-abilities.Item.9kzk4UPBCJXDFElH
+  sources:
+    - id: PZO1115
+      pages: '96'
   subType: classFeat
+  tags:
+    - Subdomain
+    - Storms Subdomain
 type: feat

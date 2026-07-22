@@ -22,17 +22,11 @@ system:
       Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.o8rxNsQ7P7Yjlvvu
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.tap9LNVtXblKh0sv
       inline=true]</p><h3>Domain
-      Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.tuh5vc2bojaws3ig]{Obscuring
-      Mist}</li><li>2nd—@UUID[Compendium.pf1.spells.xhd6734dulevnwef]{Wind
-      Wall}</li><li>3rd—@UUID[Compendium.pf1.spells.mqdoexj35atgqafn]{Gaseous
-      Form}</li><li>4th—@UUID[Compendium.pf1.spells.e4v1uv8hexeu9sxj]{Air
-      Walk}</li><li>5th—@UUID[Compendium.pf1.spells.g9koefk7x9szoheo]{Control
-      Winds}</li><li>6th—@UUID[Compendium.pf1.spells.6vfauefzzmwl4az7]{Chain
-      Lightning}</li><li>7th—@UUID[Compendium.pf1.spells.v42t5kpxc8mvd615]{Elemental
-      Body IV} (air only)</li><li>8th—
-      @UUID[Compendium.pf1.spells.i9greyz3c0ap32vi]{Whirlwind}</li><li>9th—
-      @UUID[Compendium.pf1.spells.pfy97qyneoa391ek]{Elemental Swarm} (air spell
-      only)</li></ul>
+      Spells</h3><ul><li><p>1st—@UUID[Compendium.pf1.spells.tuh5vc2bojaws3ig]</p></li><li><p>2nd—@UUID[Compendium.pf1.spells.xhd6734dulevnwef]</p></li><li><p>3rd—@UUID[Compendium.pf1.spells.mqdoexj35atgqafn]</p></li><li><p>4th—@UUID[Compendium.pf1.spells.e4v1uv8hexeu9sxj]</p></li><li><p>5th—@UUID[Compendium.pf1.spells.g9koefk7x9szoheo]</p></li><li><p>6th—@UUID[Compendium.pf1.spells.6vfauefzzmwl4az7]</p></li><li><p>7th—@UUID[Compendium.pf1.spells.v42t5kpxc8mvd615]
+      (air only)</p></li><li><p>8th—
+      @UUID[Compendium.pf1.spells.i9greyz3c0ap32vi]</p></li><li><p>9th—
+      @UUID[Compendium.pf1.spells.pfy97qyneoa391ek] (air spell
+      only)</p></li></ul>
   links:
     supplements:
       - uuid: Compendium.pf1.class-abilities.Item.o8rxNsQ7P7Yjlvvu

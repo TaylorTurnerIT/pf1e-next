@@ -31,10 +31,14 @@ system:
       revealed. The result of the reroll must be taken, even if it is worse than
       the original roll. You can use this ability once per day at 8th level, and
       one additional time per day for every 6 levels beyond 8th.</p>
-
-      <p>This pwoer replaces the Good Fortune power of the Luck Domain.</p>
+  sources:
+    - id: PZO1115
+      pages: '90'
   subType: classFeat
   tag: tuggingStrands
+  tags:
+    - Domain Power
+    - Fate Subdomain
   uses:
     maxFormula: floor((@class.unlevel - 2) / 6)
     per: day

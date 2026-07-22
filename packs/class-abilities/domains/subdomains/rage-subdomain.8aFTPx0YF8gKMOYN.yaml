@@ -12,15 +12,23 @@ system:
       - Inquisitor
   description:
     value: >-
-      <p><b>Replacement Domain Spells:</b></p>
-
-      <ul>
-
-      <li>2nd—@UUID[Compendium.pf1.spells.05i5rxwim12hwktu]{Bull's
-      Strength}</li>
-
-      <li>6th—@UUID[Compendium.pf1.spells.2mh7g81k30bv7b5m]{Moonstruck}</li>
-
-      </ul>
+      <p><strong>Associated Domain</strong>:
+      @UUID[Compendium.pf1.class-abilities.CmsDojp7mFWiTB4n]{Destruction}.</p><h3>Replacement
+      Power</h3><p>The following granted power replaces the
+      @UUID[Compendium.pf1.class-abilities.qyqbVqtFmw5QBRbg] power of the
+      @UUID[Compendium.pf1.class-abilities.CmsDojp7mFWiTB4n].</p><p>@Embed[Compendium.pf1.class-abilities.Item.HJMvo9iDrDwjLAgM
+      inline=true]</p><h3>Replacement Domain
+      Spells</h3><ul><li><p>2nd—@UUID[Compendium.pf1.spells.05i5rxwim12hwktu]</p></li><li><p>6th—@UUID[Compendium.pf1.spells.2mh7g81k30bv7b5m]</p></li></ul>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.T4q7Ib0ED01PNDyT
+      - level: 8
+        uuid: Compendium.pf1.class-abilities.Item.HJMvo9iDrDwjLAgM
+  sources:
+    - id: PZO1115
+      pages: '95'
   subType: classFeat
+  tags:
+    - Subdomain
+    - Rage Subdomain
 type: feat

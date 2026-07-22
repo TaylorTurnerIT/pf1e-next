@@ -23,16 +23,10 @@ system:
       Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.L5jrgNDA43dMH1wm
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.An77ZbKHexO7P0UC
       inline=true]</p><h3>Domain
-      Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.fv9mgob508qv99zz]{Magic
-      Stone}</li><li>2nd—@UUID[Compendium.pf1.spells.i8yzlekyl29dm3zz]{Soften
-      Earth and
-      Stone}</li><li>3rd—@UUID[Compendium.pf1.spells.g1evszmk8wfgnsv5]{Stone
-      Shape}</li><li>4th—@UUID[Compendium.pf1.spells.hfyycpn0wdimx1n9]{Spike
-      Stones}</li><li>5th—@UUID[Compendium.pf1.spells.l83djt5019ujasjh]{Wall Of
-      Stone}</li><li>6th—@UUID[Compendium.pf1.spells.knyako6zopc1chrv]{Stoneskin}</li><li>7th—@UUID[Compendium.pf1.spells.v42t5kpxc8mvd615]{Elemental
-      Body IV} (earth
-      only)</li><li>8th—@UUID[Compendium.pf1.spells.a5gcbpwfhu4hh5ic]{Earthquake}</li><li>9th—@UUID[Compendium.pf1.spells.pfy97qyneoa391ek]{Elemental
-      Swarm} (earth spell only)</li></ul>
+      Spells</h3><ul><li><p>1st—@UUID[Compendium.pf1.spells.fv9mgob508qv99zz]</p></li><li><p>2nd—@UUID[Compendium.pf1.spells.i8yzlekyl29dm3zz]</p></li><li><p>3rd—@UUID[Compendium.pf1.spells.g1evszmk8wfgnsv5]</p></li><li><p>4th—@UUID[Compendium.pf1.spells.hfyycpn0wdimx1n9]</p></li><li><p>5th—@UUID[Compendium.pf1.spells.l83djt5019ujasjh]</p></li><li><p>6th—@UUID[Compendium.pf1.spells.knyako6zopc1chrv]</p></li><li><p>7th—@UUID[Compendium.pf1.spells.v42t5kpxc8mvd615]
+      (earth
+      only)</p></li><li><p>8th—@UUID[Compendium.pf1.spells.a5gcbpwfhu4hh5ic]</p></li><li><p>9th—@UUID[Compendium.pf1.spells.pfy97qyneoa391ek]
+      (earth spell only)</p></li></ul>
   links:
     supplements:
       - uuid: Compendium.pf1.class-abilities.Item.L5jrgNDA43dMH1wm

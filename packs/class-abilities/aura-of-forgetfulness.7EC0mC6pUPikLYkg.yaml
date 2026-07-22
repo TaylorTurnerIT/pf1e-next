@@ -35,11 +35,14 @@ system:
       spells and going up through higher-level spells. Spellcasters are allowed
       a save each round to negate this loss (this save is separate from the
       memory loss save). These rounds do not need to be consecutive.</p>
-
-      <p>This power replaces the Eyes of Darkness power of the Darkness
-      Domain.</p>
+  sources:
+    - id: PZO1115
+      pages: '93'
   subType: classFeat
   tag: auraOfForgetfulness
+  tags:
+    - Domain Power
+    - Loss Subdomain
   uses:
     maxFormula: '@class.unlevel'
     per: day

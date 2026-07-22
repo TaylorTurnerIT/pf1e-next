@@ -12,15 +12,23 @@ system:
       - Inquisitor
   description:
     value: >-
-      <p><b>Replacement Domain Spells:</b></p>
-
-      <ul>
-
-      <li>2nd—@UUID[Compendium.pf1.spells.b8vp8fgt1o6pq1qc]{Continual
-      Flame}</li>
-
-      <li>3rd—@UUID[Compendium.pf1.spells.7x2z0i8rcx7s81fk]{Daylight}</li>
-
-      </ul>
+      <p><strong>Associated Domain</strong>:
+      @UUID[Compendium.pf1.class-abilities.6SPes1mowA2wUkMP]{Sun}.</p><h3>Replacement
+      Power</h3><p>The following granted power replaces the
+      @UUID[Compendium.pf1.class-abilities.QZJtfwamnWW0mHjJ] power of the
+      @UUID[Compendium.pf1.class-abilities.6SPes1mowA2wUkMP].</p><p>@Embed[Compendium.pf1.class-abilities.sK6JLiWAo3CR0YGU
+      inline=true]</p><h3>Replacement Domain
+      Spells</h3><ul><li><p>2nd—@UUID[Compendium.pf1.spells.b8vp8fgt1o6pq1qc]</p></li><li><p>3rd—@UUID[Compendium.pf1.spells.7x2z0i8rcx7s81fk]</p></li></ul>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.Dre4YCOxboyBbIjg
+      - level: 8
+        uuid: Compendium.pf1.class-abilities.Item.sK6JLiWAo3CR0YGU
+  sources:
+    - id: PZO1115
+      pages: '88'
   subType: classFeat
+  tags:
+    - Subdomain
+    - Day Subdomain
 type: feat

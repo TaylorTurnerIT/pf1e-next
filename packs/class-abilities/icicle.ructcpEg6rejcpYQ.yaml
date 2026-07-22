@@ -54,6 +54,7 @@ system:
   tags:
     - Domain Power
     - Water Domain
+    - Ice Subdomain
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

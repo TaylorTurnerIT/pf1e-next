@@ -1,0 +1,37 @@
+_id: Fxw5pyc0y52FY55G
+_key: '!items!Fxw5pyc0y52FY55G'
+_stats:
+  coreVersion: '14.365'
+folder: izi6vlLBjrBJTTlH
+img: systems/pf1/icons/spells/haste-royal-2.jpg
+name: Azata Subdomain (Good Domain)
+system:
+  associations:
+    classes:
+      - Cleric
+      - Inquisitor
+  description:
+    value: >-
+      <p><em>Azatas are a race of lawful good outsiders
+      (@Source[PZO1112;pages=23]).</em></p><p><strong>Associated
+      Domain</strong>:
+      @UUID[Compendium.pf1.class-abilities.cokp2kdswCQm9TZw]{Good}.</p><h3>Replacement
+      Power</h3><p>The following granted power replaces the
+      @UUID[Compendium.pf1.class-abilities.7td8qAPvj9YEasha] power of the
+      @UUID[Compendium.pf1.class-abilities.cokp2kdswCQm9TZw].</p><p>@Embed[Compendium.pf1.class-abilities.ibbnnyASQkqZ28yl
+      inline=true]</p><h3>Replacement Domain
+      Spells</h3><ul><li><p>1st—@UUID[Compendium.pf1.spells.pysrx5kxfjvsjjsi]</p></li><li><p>3rd—@UUID[Compendium.pf1.spells.7d6sv5ecvi7kho3m]</p></li><li><p>6th—@UUID[Compendium.pf1.spells.gfvnfa5k1tnpvg8v]
+      (azata only)</p></li></ul>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.ibbnnyASQkqZ28yl
+      - level: 8
+        uuid: Compendium.pf1.class-abilities.Item.t3eiENbbesGZBnc2
+  sources:
+    - id: PZO1115
+      pages: '87'
+  subType: classFeat
+  tags:
+    - Subdomain
+    - Azata Subdomain
+type: feat

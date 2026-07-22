@@ -33,10 +33,14 @@ system:
       done to you cannot be reduced in any way. You can use this ability once
       per day at 8th level, plus on additional time per day at 14th level and
       20th level.</p>
-
-      <p>This power replaces the Leadership power of the Nobility Domain.</p>
+  sources:
+    - id: PZO1115
+      pages: '93'
   subType: classFeat
   tag: sacrificialBond
+  tags:
+    - Domain Power
+    - Martyr Subdomain
   uses:
     maxFormula: floor((@class.unlevel - 2) / 6)
     per: day

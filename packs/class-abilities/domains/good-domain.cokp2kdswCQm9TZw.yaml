@@ -22,18 +22,10 @@ system:
       Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.7td8qAPvj9YEasha
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.t3eiENbbesGZBnc2
       inline=true]</p><h3>Domain
-      Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.skgjjub1hng29nwo]{Protection
-      From Evil}</li><li>2nd—@UUID[Compendium.pf1.spells.zujht80bgjdk9cyb]{Align
-      Weapon} (good
-      only)</li><li>3rd—@UUID[Compendium.pf1.spells.1i8b1v3dngkxj6jp]{Magic
-      Circle against
-      Evil}</li><li>4th—@UUID[Compendium.pf1.spells.erndkoe44rgj0lob]{Holy
-      Smite}</li><li>5th—@UUID[Compendium.pf1.spells.sg3eq6xpsum65fgm]{Dispel
-      Evil}</li><li>6th—@UUID[Compendium.pf1.spells.z1j8oc2291czpinh]{Blade
-      Barrier}</li><li>7th—@UUID[Compendium.pf1.spells.odcyzsuexods8ek9]{Holy
-      Word}</li><li>8th—@UUID[Compendium.pf1.spells.n0vm6or4nwaylpfa]{Holy
-      Aura}</li><li>9th—@UUID[Compendium.pf1.spells.mi52crelhwuy6bmp]{Summon
-      Monster IX} (good spell only)</li></ul>
+      Spells</h3><ul><li><p>1st—@UUID[Compendium.pf1.spells.skgjjub1hng29nwo]</p></li><li><p>2nd—@UUID[Compendium.pf1.spells.zujht80bgjdk9cyb]
+      (good
+      only)</p></li><li><p>3rd—@UUID[Compendium.pf1.spells.1i8b1v3dngkxj6jp]</p></li><li><p>4th—@UUID[Compendium.pf1.spells.erndkoe44rgj0lob]</p></li><li><p>5th—@UUID[Compendium.pf1.spells.sg3eq6xpsum65fgm]</p></li><li><p>6th—@UUID[Compendium.pf1.spells.z1j8oc2291czpinh]</p></li><li><p>7th—@UUID[Compendium.pf1.spells.odcyzsuexods8ek9]</p></li><li><p>8th—@UUID[Compendium.pf1.spells.n0vm6or4nwaylpfa]</p></li><li><p>9th—@UUID[Compendium.pf1.spells.mi52crelhwuy6bmp]
+      (good spell only)</p></li></ul>
   links:
     supplements:
       - uuid: Compendium.pf1.class-abilities.Item.7td8qAPvj9YEasha

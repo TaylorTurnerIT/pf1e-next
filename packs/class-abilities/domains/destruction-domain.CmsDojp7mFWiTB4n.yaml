@@ -20,19 +20,14 @@ system:
       @UUID[Compendium.pf1.class-abilities.Item.8aFTPx0YF8gKMOYN]{Rage},
       @UUID[Compendium.pf1.class-abilities.Item.AW8RWHDiMKhwglcQ]{Torture}</p><h3>Domain
       Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.T4q7Ib0ED01PNDyT
-      inline=true]</p><p>Destructive Aura (Su): At 8th level, you can emit a
-      30-foot aura of destruction for a number of rounds per day equal to your
-      cleric level. All attacks made against targets in this aura (including
-      you) gain a morale bonus on damage equal to 1/2 your cleric level and all
-      critical threats are automatically confirmed. These rounds do not need to
-      be consecutive.</p><h3>Domain
-      Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.xco22162bwgxn7pj]{True
-      Strike}</li><li>2nd—@UUID[Compendium.pf1.spells.q63jn0kbrrb6t3ea]{Shatter}</li><li>3rd—@UUID[Compendium.pf1.spells.8u1xa5javcxc6szk]{Rage}</li><li>4th—@UUID[Compendium.pf1.spells.647bhflomshdufmf]{Inflict
-      Critical
-      Wounds}</li><li>5th—@UUID[Compendium.pf1.spells.bacuzpculp9tld48]{Shout}</li><li>6th—@UUID[Compendium.pf1.spells.dvwyzofd0yifs1ac]{Harm}</li><li>7th—@UUID[Compendium.pf1.spells.sxyiwj0z95piv96i]{Disintegrate}</li><li>8th—@UUID[Compendium.pf1.spells.a5gcbpwfhu4hh5ic]{Earthquake}</li><li>9th—@UUID[Compendium.pf1.spells.8aba4z8vx3rn5l28]{Implosion}</li></ul>
+      inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.qyqbVqtFmw5QBRbg
+      inline=true]</p><h3>Domain
+      Spells</h3><ul><li><p>1st—@UUID[Compendium.pf1.spells.xco22162bwgxn7pj]</p></li><li><p>2nd—@UUID[Compendium.pf1.spells.q63jn0kbrrb6t3ea]</p></li><li><p>3rd—@UUID[Compendium.pf1.spells.8u1xa5javcxc6szk]</p></li><li><p>4th—@UUID[Compendium.pf1.spells.647bhflomshdufmf]</p></li><li><p>5th—@UUID[Compendium.pf1.spells.bacuzpculp9tld48]</p></li><li><p>6th—@UUID[Compendium.pf1.spells.dvwyzofd0yifs1ac]</p></li><li><p>7th—@UUID[Compendium.pf1.spells.sxyiwj0z95piv96i]</p></li><li><p>8th—@UUID[Compendium.pf1.spells.a5gcbpwfhu4hh5ic]</p></li><li><p>9th—@UUID[Compendium.pf1.spells.8aba4z8vx3rn5l28]</p></li></ul>
   links:
     supplements:
       - uuid: Compendium.pf1.class-abilities.Item.T4q7Ib0ED01PNDyT
+      - level: 8
+        uuid: Compendium.pf1.class-abilities.Item.qyqbVqtFmw5QBRbg
   sources:
     - id: PZO1110
       pages: '43'

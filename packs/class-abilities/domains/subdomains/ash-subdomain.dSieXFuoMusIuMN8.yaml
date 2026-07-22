@@ -11,11 +11,24 @@ system:
       - Cleric
       - Inquisitor
   description:
-    value: |-
-      <p><b>Replacement Domain Spells:</b></p>
-      <ul>
-      <li>7th—@UUID[Compendium.pf1.spells.sxyiwj0z95piv96i]{Disintegrate}</li>
-      <li>9th—@UUID[Compendium.pf1.spells.qk3oeq4awbc1smjw]{Fiery Body}</li>
-      </ul>
+    value: >-
+      <p><strong>Associated Domain</strong>:
+      @UUID[Compendium.pf1.class-abilities.KbcnBk7n4tctvnI9]{Fire}.</p><h3>Replacement
+      Power</h3><p>The following granted power replaces the
+      @UUID[Compendium.pf1.class-abilities.VFejQ7mOCxSp26xk] power of the
+      @UUID[Compendium.pf1.class-abilities.KbcnBk7n4tctvnI9].</p><p>@Embed[Compendium.pf1.class-abilities.tJ92ZMBb08mpbf5G
+      inline=true]</p><h3>Replacement Domain
+      Spells</h3><ul><li><p>7th—@UUID[Compendium.pf1.spells.sxyiwj0z95piv96i]</p></li><li><p>9th—@UUID[Compendium.pf1.spells.qk3oeq4awbc1smjw]</p></li></ul>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.V57hEfKt1MroRI91
+      - level: 8
+        uuid: Compendium.pf1.class-abilities.Item.tJ92ZMBb08mpbf5G
+  sources:
+    - id: PZO1115
+      pages: 86-87
   subType: classFeat
+  tags:
+    - Subdomain
+    - Ash Subdomain
 type: feat

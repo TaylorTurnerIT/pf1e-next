@@ -28,14 +28,19 @@ system:
       - Cleric
   description:
     value: >-
-      <p>At 8th level, you can give a weapon that you touch the wounding special
-      weapon quality for a number of rounds equal to 1/2 your cleric level. You
-      can use this ability once per day at 8th level, and an additional time per
-      day for every four levels beyond 8th.</p>
-
-      <p>This power replaces the Weapon Master power of the War Domain.</p>
+      <p>At 8th level, you can give a weapon that you touch the
+      @UUID[Compendium.pf1.rules.JournalEntry.q479ojN4dcCzbWrc.JournalEntryPage.pzyexDFu4XjutjdA]
+      special weapon quality for a number of rounds equal to 1/2 your cleric
+      level. You can use this ability once per day at 8th level, and an
+      additional time per day for every four levels beyond 8th.</p>
+  sources:
+    - id: PZO1115
+      pages: '87'
   subType: classFeat
   tag: woundingBlade
+  tags:
+    - Domain Power
+    - Blood Subdomain
   uses:
     maxFormula: floor((@class.unlevel - 4) / 4)
     per: day

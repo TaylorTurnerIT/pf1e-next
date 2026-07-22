@@ -34,11 +34,14 @@ system:
       saves as long as they remain inside the aura. You can use this ability for
       a number of rounds per day equal to your cleric level. These rounds do not
       need to be consecutive.</p>
-
-      <p>This power replaces the Holy Lance power of the Good Domain or the
-      Staff of Order power of the Law Domain.</p>
+  sources:
+    - id: PZO1115
+      pages: '86'
   subType: classFeat
   tag: auraOfMenace
+  tags:
+    - Domain Power
+    - Archon Subdomain
   uses:
     maxFormula: '@class.unlevel'
     per: day

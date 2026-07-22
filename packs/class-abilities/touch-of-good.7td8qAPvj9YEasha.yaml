@@ -42,6 +42,8 @@ system:
   tags:
     - Domain Power
     - Good Domain
+    - Agathion Subdomain
+    - Archon Subdomain
   uses:
     maxFormula: 3 + @abilities.wis.mod
     per: day

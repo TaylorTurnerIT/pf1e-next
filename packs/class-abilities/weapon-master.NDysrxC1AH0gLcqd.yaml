@@ -41,6 +41,7 @@ system:
   tags:
     - Domain Power
     - War Domain
+    - Tactics Subdomain
   uses:
     maxFormula: '@class.unlevel'
     per: day

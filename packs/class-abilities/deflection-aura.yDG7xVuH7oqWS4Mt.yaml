@@ -37,9 +37,7 @@ system:
     value: >-
       <p>Once each day, you can emit a 20-foot aura for a number of rounds equal
       to your cleric level. Allies within the aura gain a +2 deflection bonus to
-      AC and combat maneuver defense.</p><p>This power replaces the
-      @UUID[Compendium.pf1.class-abilities.Item.Bw3GiobZvSJb8dGI] power of the
-      @UUID[Compendium.pf1.class-abilities.Item.nO0zMK4hEqV4QHwz].</p>
+      AC and combat maneuver defense.</p>
   links:
     supplements:
       - uuid: Compendium.pf1.buffs.Item.GS2jJQtdIw0TlCaD
@@ -53,5 +51,4 @@ system:
   uses:
     maxFormula: '1'
     per: day
-    value: 0
 type: feat

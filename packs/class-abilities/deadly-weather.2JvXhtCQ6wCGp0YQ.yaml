@@ -30,18 +30,21 @@ system:
       forth an ever-changing storm of destruction for a number of rounds per day
       equal to your cleric level. This storm has a radius of 5 feet per cleric
       level. Each round, the storm has one of the following effects: driving
-      rain (–4 on all Perception checks and ranged attack rolls), howling winds
-      (–8 on Fly skill checks and ranged attack rolls), heavy snow (all terrain
-      is considered difficult), or lightning bolt (as call lightning). Other
-      effects depending on the weather might also apply (at the GM’s
-      discretion). You choose which effect takes place each round, but no effect
-      may be repeated on the following round. These rounds do not need to be
-      consecutive.</p>
-
-      <p>This power replaces the Destructive Aura power of the Destruction
-      Domain.</p>
+      rain (–4 on all @Skill[per;info] checks and ranged attack rolls), howling
+      winds (–8 on @Skill[fly;info] skill checks and ranged attack rolls), heavy
+      snow (all terrain is considered difficult), or lightning bolt (as
+      @UUID[Compendium.pf1.spells.rrheoc0h80mbss7z]). Other effects depending on
+      the weather might also apply (at the GM’s discretion). You choose which
+      effect takes place each round, but no effect may be repeated on the
+      following round. These rounds do not need to be consecutive.</p>
+  sources:
+    - id: PZO1115
+      pages: '87'
   subType: classFeat
   tag: deadlyWeather
+  tags:
+    - Domain Power
+    - Catastrophe Subdomain
   uses:
     maxFormula: '@class.unlevel'
     per: day

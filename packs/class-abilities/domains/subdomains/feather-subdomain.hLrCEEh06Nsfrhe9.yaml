@@ -12,20 +12,26 @@ system:
       - Inquisitor
   description:
     value: >-
-      <p><b>Replacement Power:</b> Add Fly to your list of class skills. In
-      addition, whenever you cast a spell that grants you a fly speed, your
-      maneuverability increases by one step (up to perfect).</p>
-
-      <p><b>Replacement Domain Spells:</b></p>
-
-      <ul>
-
-      <li>2nd—@UUID[Compendium.pf1.spells.68m9du7zw2di7ew6]{Feather Fall}</li>
-
-      <li>3rd—@UUID[Compendium.pf1.spells.7d6sv5ecvi7kho3m]{Fly}</li>
-
-      <li>6th—@UUID[Compendium.pf1.spells.m6nj8x0gd1cugw6g]{Fly, Mass}</li>
-
-      </ul>
+      <p><strong>Associated Domain</strong>:
+      @UUID[Compendium.pf1.class-abilities.Io7oIAjPo9rRbvDS]{Animal}.</p><p>Add
+      @Skill[fly;info] to your list of class skills. In addition, whenever you
+      cast a spell that grants you a fly speed, your maneuverability increases
+      by one step (up to perfect).</p><h3>Replacement Power</h3><p>The following
+      granted power replaces the
+      @UUID[Compendium.pf1.class-abilities.YeNdVzgR4OZMezrx] power of the
+      @UUID[Compendium.pf1.class-abilities.Io7oIAjPo9rRbvDS].</p><p>@Embed[Compendium.pf1.class-abilities.CVyecjW52RuSAD1p
+      inline=true]</p><h3>Replacement Domain
+      Spells</h3><ul><li><p>2nd—@UUID[Compendium.pf1.spells.68m9du7zw2di7ew6]</p></li><li><p>3rd—@UUID[Compendium.pf1.spells.7d6sv5ecvi7kho3m]</p></li><li><p>6th—@UUID[Compendium.pf1.spells.m6nj8x0gd1cugw6g]</p></li></ul>
+  links:
+    supplements:
+      - uuid: Compendium.pf1.class-abilities.Item.CVyecjW52RuSAD1p
+      - level: 4
+        uuid: Compendium.pf1.class-abilities.Item.1jMb1iCiNjS5yfwe
+  sources:
+    - id: PZO1115
+      pages: '90'
   subType: classFeat
+  tags:
+    - Subdomain
+    - Feather Subdomain
 type: feat

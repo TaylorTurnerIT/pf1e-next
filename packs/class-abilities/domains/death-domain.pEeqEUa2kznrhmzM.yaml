@@ -24,25 +24,18 @@ system:
       Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.u5LefrXZxQgLqmyJ
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.IJo18Mq51RssxEqr
       inline=true]</p><h3>Domain
-      Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.9tww9fc9049h6iqc]{Cause
-      Fear}</li><li>2nd—@UUID[Compendium.pf1.spells.k0k8gvqyy3rd5gke]{Death
-      Knell}</li><li>3rd—@UUID[Compendium.pf1.spells.8uwmrygxgih1fb57]{Animate
-      Dead}</li><li>4th—@UUID[Compendium.pf1.spells.e0rlki4hwu76l5ya]{Death
-      Ward}</li><li>5th—@UUID[Compendium.pf1.spells.dg3mrasygkm83c3e]{Slay
-      Living}</li><li>6th—@UUID[Compendium.pf1.spells.c1e7f0ct04k270wy]{Create
-      Undead}</li><li>7th—@UUID[Compendium.pf1.spells.rlfd7f64wgjfvg6e]{Destruction}</li><li>8th—@UUID[Compendium.pf1.spells.j209j280fyqccq61]{Create
-      Greater
-      Undead}</li><li>9th—@UUID[Compendium.pf1.spells.wplgawb6aznjx7se]{Wail of
-      the Banshee}</li></ul><h3>Pharasma-Friendly Death Domain</h3><p>Source: <a
+      Spells</h3><ul><li><p>1st—@UUID[Compendium.pf1.spells.9tww9fc9049h6iqc]</p></li><li><p>2nd—@UUID[Compendium.pf1.spells.k0k8gvqyy3rd5gke]</p></li><li><p>3rd—@UUID[Compendium.pf1.spells.8uwmrygxgih1fb57]</p></li><li><p>4th—@UUID[Compendium.pf1.spells.e0rlki4hwu76l5ya]</p></li><li><p>5th—@UUID[Compendium.pf1.spells.dg3mrasygkm83c3e]</p></li><li><p>6th—@UUID[Compendium.pf1.spells.c1e7f0ct04k270wy]</p></li><li><p>7th—@UUID[Compendium.pf1.spells.rlfd7f64wgjfvg6e]</p></li><li><p>8th—@UUID[Compendium.pf1.spells.j209j280fyqccq61]</p></li><li><p>9th—@UUID[Compendium.pf1.spells.wplgawb6aznjx7se]</p></li></ul><h3>Pharasma-Friendly
+      Death Domain</h3><p>Source: <a
       href="http://paizo.com/paizo/blog/v5748dyo5lbvp">Paizo
-      Blog</a></p><table><thead><tr><th>Domain Spell Level</th><th>Domain
-      Spell</th><th>Replacement</th></tr></thead><tbody><tr><td>3rd</td><td>Animate
-      Dead</td><td>@UUID[Compendium.pf1.spells.byn5q46du0ck592a]{Speak with
-      Dead}</td></tr><tr><td>6th</td><td>Create
-      Undead</td><td>@UUID[Compendium.pf1.spells.76t09cafayrw13ux]{Antilife
-      Shell}</td></tr><tr><td>8th</td><td>Create Greater
-      Undead</td><td>@UUID[Compendium.pf1.spells.g0x2fnktg1553wv1]{Symbol of
-      Death}</td></tr></tbody></table>
+      Blog</a></p><table><thead><tr><th><p>Domain Spell
+      Level</p></th><th><p>Domain
+      Spell</p></th><th><p>Replacement</p></th></tr></thead><tbody><tr><td><p>3rd</p></td><td><p>Animate
+      Dead</p></td><td><p>@UUID[Compendium.pf1.spells.byn5q46du0ck592a]{Speak
+      with Dead}</p></td></tr><tr><td><p>6th</p></td><td><p>Create
+      Undead</p></td><td><p>@UUID[Compendium.pf1.spells.76t09cafayrw13ux]{Antilife
+      Shell}</p></td></tr><tr><td><p>8th</p></td><td><p>Create Greater
+      Undead</p></td><td><p>@UUID[Compendium.pf1.spells.g0x2fnktg1553wv1]{Symbol
+      of Death}</p></td></tr></tbody></table>
   links:
     supplements:
       - uuid: Compendium.pf1.class-abilities.Item.u5LefrXZxQgLqmyJ
