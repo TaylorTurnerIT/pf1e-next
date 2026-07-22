@@ -473,9 +473,9 @@ export class ActorPF extends foundry.documents.Actor {
     for (const item of this.items) {
       if (!item.isActive) continue;
 
-      if (item.alignmentChange) {
+      if (item.system.alignmentChange) {
         this.alignmentChanges.push({
-          ...item.alignmentChange,
+          ...item.system.alignmentChange,
           item,
         });
       }

@@ -114,6 +114,10 @@ export class FeatModel extends ActionItemModel {
 
     this.associations ??= {};
     this.associations.classes ??= new Set();
+
+    if (this.alignmentChange) {
+      this.alignmentChange.priority = 100;
+    }
   }
 
   /** @inheritDoc */
@@ -203,11 +207,6 @@ export class FeatModel extends ActionItemModel {
     else if (newLevel < curLevel) {
       await pf1.models.item.utils.level.removeItems(this, actor, newLevel, { event });
     }
-  }
-
-  /** @inheritDoc */
-  get alignmentChangePriority() {
-    return 100;
   }
 
   /* ----- Description ----- */

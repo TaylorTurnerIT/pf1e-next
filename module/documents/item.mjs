@@ -1115,24 +1115,6 @@ export class ItemPF extends foundry.documents.Item {
   }
 
   /**
-   * @type {number}
-   */
-  get alignmentChangePriority() {
-    return this.system.alignmentChangePriority ?? 1_000;
-  }
-
-  /**
-   * @type {object | null}
-   */
-  get alignmentChange() {
-    return this.system.alignmentChange
-      ? Object.assign(pf1.utils.deepClone(this.system.alignmentChange), {
-          priority: this.alignmentChangePriority || 0,
-        })
-      : null;
-  }
-
-  /**
    * Determines the starting data for an ActiveEffect based off this item.
    *
    * @param {object} options - Additional options

@@ -221,6 +221,20 @@ export class BuffModel extends ActionItemModel {
 
     this.duration ??= {};
     this.duration.end ??= "turnEnd";
+
+    if (this.alignmentChange) {
+      switch (this.subType) {
+        case "perm":
+          this.alignmentChange.priority = 2_100;
+          break;
+        default:
+          this.alignmentChange.priority = 2_200;
+          break;
+        case "temporary":
+          this.alignmentChange.priority = 2_300;
+          break;
+      }
+    }
   }
 
   /** @inheritDoc */
@@ -321,18 +335,6 @@ export class BuffModel extends ActionItemModel {
    */
   get effect() {
     return this.parent.effects.find((ae) => ae.type === "buff" && ae.getFlag("pf1", "tracker") === true);
-  }
-
-  /** @inheritDoc */
-  get alignmentChangePriority() {
-    switch (this.subType) {
-      case "perm":
-        return 2_100;
-      default:
-        return 2_200;
-      case "temporary":
-        return 2_300;
-    }
   }
 
   /** @inheritDoc */
