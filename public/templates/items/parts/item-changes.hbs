@@ -174,7 +174,11 @@
     <li class="trait alignment-change">
       <label>{{localize "PF1.Alignment"}}</label>
       <div class="trait-fields">
-        <ul class="trait-list tag-list"><li class="tag">{{@root.alignmentChange}}</li></ul>
+        <ul class="trait-list tag-list">
+          {{#if @root.alignmentChange}}
+          <li class="tag">{{@root.alignmentChange}}</li>
+          {{/if}}
+        </ul>
       </div>
       <div class="controls">
         <a class="alignment-change-editor" data-action="editAlignmentChange" data-title="PF1.Alignment">

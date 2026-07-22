@@ -662,8 +662,9 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     context.eres = pf1.utils.internal.parseResistances(this.item.system.eres, "eres");
 
     // Prepare alignment change
-    if (this.item.alignmentChange) {
-      context.alignmentChange = pf1.utils.internal.formatAlignmentChange(this.item.alignmentChange);
+    const alignmentChange = this.item.alignmentChange;
+    if (alignmentChange) {
+      context.alignmentChange = pf1.utils.internal.formatAlignmentChange(alignmentChange);
     }
 
     // Add skill list to items that support them
