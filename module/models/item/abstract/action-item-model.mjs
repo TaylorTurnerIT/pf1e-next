@@ -179,7 +179,7 @@ export class ActionItemModel extends BaseItemModel {
   }
 
   /**
-   * @deprecated
+   * @deprecated Use {@link notes} instead. To be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @returns {Array<NoteEntry>}
    */
@@ -197,7 +197,7 @@ export class ActionItemModel extends BaseItemModel {
   }
 
   /**
-   * @deprecated
+   * @deprecated - Use {@link notes} instead. To be removed with PF1 vNEXT+1.
    * @category Deprecated - use ActionItemModel#notes instead
    * @returns {Array<NoteEntry>}
    */

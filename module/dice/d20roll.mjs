@@ -368,7 +368,7 @@ export class D20RollPF extends RollPF {
   }
 
   /**
-   * @deprecated Use {@link pf1.dice.dialog.prompt} instead.
+   * @deprecated Use {@link pf1.dice.dialog.prompt} instead. To be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @param {pf1.dice.dialog.PromptOptions} [options]
    * @returns {Promise<pf1.dice.dialog.PromptFormData | null>}

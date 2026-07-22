@@ -191,7 +191,7 @@ interface TargetedApplyDamageOptions {
    */
   reduction?: number;
   /**
-   * @deprecated - Use reduction instead.
+   * @deprecated - Use reduction instead. To be removed with PF1 vNEXT+2 at latest.
    */
   reductionDefault?: number;
   /**

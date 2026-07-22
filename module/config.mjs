@@ -2697,7 +2697,7 @@ export const spellDescriptors = /** @type {const} */ ({
 });
 
 /**
- * @deprecated May be removed in the future without warning.
+ * @deprecated - May be removed in the future without warning.
  * @category Deprecated
  */
 export const magicAuraByLevel = /** @type {const} */ ({

@@ -1451,7 +1451,7 @@ export class ItemPF extends foundry.documents.Item {
   /**
    * Get default charge cost for all actions.
    *
-   * @deprecated
+   * @deprecated - Use `item.system.getDefaultChargeCost()` instead.
    * @category Deprecated
    * @param {object} [options] Additional options
    * @param {object} [options.rollData] Roll data instance
@@ -1464,7 +1464,7 @@ export class ItemPF extends foundry.documents.Item {
   /**
    * Default charge formula.
    *
-   * @deprecated
+   * @deprecated - Use `item.system.getDefaultChargeFormula()` instead.
    * @category Deprecated
    * @returns {string} Charge formula
    */
@@ -1478,7 +1478,7 @@ export class ItemPF extends foundry.documents.Item {
    * @remarks
    * - Can return zero. Usually signifying something has reduced the potential uses below usability.
    * - Can return infinity, signifying lack of limits.
-   * @deprecated
+   * @deprecated - Use `item.system.maxCharges` instead.
    * @category Deprecated
    * @type {number}
    */
@@ -1489,7 +1489,7 @@ export class ItemPF extends foundry.documents.Item {
   /**
    * Recharges item's uses, if any.
    *
-   * @deprecated
+   * @deprecated - Use `item.system.recharge()` instead.
    * @category Deprecated
    * @param {object} options - Options
    * @param {"round" | "minute" | "hour" | "day" | "week" | "combat" | "any"} [options.period="day"] Recharge period. Use "any" to ignore item's configuration.
@@ -1506,7 +1506,7 @@ export class ItemPF extends foundry.documents.Item {
   }
 
   /**
-   * @deprecated
+   * @deprecated - Use `item.system.getProficiency()` instead. To be removed with PF1 vNEXT+1.
    * @abstract
    * @category Deprecated
    * @param {boolean} [weapon=true] - Get proficiency as a weapon. Armor otherwise.
@@ -1534,7 +1534,7 @@ export class ItemPF extends foundry.documents.Item {
   /**
    * Is the owning actor proficiency at using this as weapon.
    *
-   * @deprecated
+   * @deprecated - Use `item.system.isProficient` instead. Will be removed with PF1 vNEXT+1.
    * @abstract
    * @category Deprecated
    * @type {boolean}
@@ -2438,7 +2438,7 @@ export class ItemPF extends foundry.documents.Item {
   /**
    * Determines the starting data for an ActiveEffect based off this item.
    *
-   * @deprecated
+   * @deprecated - Use {@link getEffectData()} instead. Will be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @param options
    * @returns {ReturnType<typeof this.getEffectData>}
@@ -2457,7 +2457,7 @@ export class ItemPF extends foundry.documents.Item {
   /**
    * Duration of the buff in seconds.
    *
-   * @deprecated
+   * @deprecated - Use `item.system.getDuration()` instead. Will be removed with PF1 vNEXT+1.
    * @internal
    * @category Deprecated
    * @param {object} [options] - Additional options
@@ -2480,7 +2480,7 @@ export class ItemPF extends foundry.documents.Item {
   /**
    * Whether the item is tangible physical object in reality.
    *
-   * @deprecated
+   * @deprecated - With no replacement. Nonfunctional. To be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @type {boolean}
    */
@@ -2490,7 +2490,7 @@ export class ItemPF extends foundry.documents.Item {
       until: "PF1 vNEXT+1",
     });
 
-    return this.system.isPhysical;
+    throw new Error("ItemPF.isPhysical document can not determine physicalness.");
   }
 
   /**
@@ -2498,6 +2498,7 @@ export class ItemPF extends foundry.documents.Item {
    *
    * This queries `system.isPhysical` for actual truth.
    *
+   * @deprecated - Query the system datamodel instead.
    * @returns {boolean}
    */
   get isPhysical() {
@@ -2507,7 +2508,7 @@ export class ItemPF extends foundry.documents.Item {
   /* ----- DEPRECATED ----- */
 
   /**
-   * @deprecated
+   * @deprecated - With no replacement. Nonfunctional. To be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @type {boolean}
    */
@@ -2516,11 +2517,12 @@ export class ItemPF extends foundry.documents.Item {
       since: "PF1 vNEXT",
       until: "PF1 vNEXT+1",
     });
-    return this.system.hasChanges;
+
+    throw new Error("ItemPF.hasChanges can not determine if model has changes.");
   }
 
   /**
-   * @deprecated
+   * @deprecated - With no replacement. To be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @type {boolean}
    */
@@ -2529,11 +2531,12 @@ export class ItemPF extends foundry.documents.Item {
       since: "PF1 vNEXT",
       until: "PF1 vNEXT+1",
     });
-    return this.constructor.hasChanges;
+
+    return "changes" in this.system.schema.fields;
   }
 
   /**
-   * @deprecated
+   * @deprecated - With no replacement. Nonfunctional. To be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @returns
    */
@@ -2543,13 +2546,13 @@ export class ItemPF extends foundry.documents.Item {
       until: "PF1 vNEXT+1",
     });
 
-    throw new Error("Can not statically determine if this model has actions.");
+    throw new Error("ItemPF.hasActions can not statically determine if this model has actions.");
   }
 
   /**
    * {@inheritDoc ItemPF.hasActions:getter}
    *
-   * @deprecated
+   * @deprecated - With no replacement. To be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @returns {boolean}
    */
@@ -2565,7 +2568,7 @@ export class ItemPF extends foundry.documents.Item {
   /**
    * Should the item show unidentified data
    *
-   * @deprecated Use {@link pf1.models.item.abstract.PhysicalItemModel.showIdentified} instead.
+   * @deprecated - Use {@link pf1.models.item.abstract.PhysicalItemModel.showIdentified} instead. To be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @type {boolean}
    */
@@ -2581,7 +2584,7 @@ export class ItemPF extends foundry.documents.Item {
   }
 
   /**
-   * @deprecated Use {@link pf1.models.item.SpellModel#slotCost} instead.
+   * @deprecated - Use {@link pf1.models.item.SpellModel#slotCost} instead. To be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @type {number}
    */
@@ -2590,13 +2593,14 @@ export class ItemPF extends foundry.documents.Item {
       since: "PF1 vNEXT",
       until: "PF1 vNEXT+1",
     });
-    return this.system.slotCost;
+
+    return this.system.slotCost ?? NaN;
   }
 
   /**
    * Hit Dice
    *
-   * @deprecated
+   * @deprecated - Use `item.system.hitDice` instead. To be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @type {number}
    */
@@ -2611,22 +2615,23 @@ export class ItemPF extends foundry.documents.Item {
   /**
    * Mythic Tier
    *
-   * @deprecated
+   * @deprecated - Use `item.system.mythicTier` instead. To be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @type {number}
    */
   get mythicTier() {
-    foundry.utils.logCompatibilityWarning("ItemClassPF#mythicTier is deprecated in favor of ClassMode#mythicTier", {
+    foundry.utils.logCompatibilityWarning("ItemClassPF#mythicTier is deprecated in favor of ClassModel#mythicTier", {
       since: "PF1 vNEXT",
       until: "PF1 vNEXT+1",
     });
+
     return this.system.mythicTier;
   }
 
   /**
    * Does the equipment subtype use slots.
    *
-   * @deprecated
+   * @deprecated - Use `item.system.hasSlots` instead. To be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @type {boolean}
    */
@@ -2647,7 +2652,7 @@ export class ItemPF extends foundry.documents.Item {
    * @remarks
    * - Null if no relevant proficiency found. Possibly an error.
    *
-   * @deprecated
+   * @deprecated - Use {@link pf1.models.item.EquipmentModel.baseArmorProficiency} instead. To be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @throws {Error} - If used on item that is not an armor or a shield.
    * @type {keyof typeof pf1.config.armorProficiencies | null}
@@ -2668,7 +2673,7 @@ export class ItemPF extends foundry.documents.Item {
    * Creates attack from provided item.
    *
    * @remarks - Only supports weapon item type.
-   * @deprecated
+   * @deprecated - Use {@link pf1.models.items.AttackModel.fromItem()} instead. To be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @param {pf1.documents.ItemPF} item - Source item
    * @throws {Error} - On unsupported type
@@ -2685,7 +2690,7 @@ export class ItemPF extends foundry.documents.Item {
   }
 
   /**
-   * @deprecated
+   * @deprecated - With no replacement. To be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @returns {string}
    */
@@ -2699,7 +2704,7 @@ export class ItemPF extends foundry.documents.Item {
   }
 
   /**
-   * @deprecated Use {@link pf1.models.item.SpellModel#effectiveLevel} instead.
+   * @deprecated - Use {@link pf1.models.item.SpellModel#effectiveLevel} instead. To be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @returns {ReturnType<pf1.models.item.SpellModel["effectiveLevel"]>}
    */
@@ -2715,7 +2720,7 @@ export class ItemPF extends foundry.documents.Item {
   }
 
   /**
-   * @deprecated Use {@link pf1.models.item.SpellModel#casterLevel} instead.
+   * @deprecated - Use {@link pf1.models.item.SpellModel#casterLevel} instead. To be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @returns {ReturnType<pf1.models.item.SpellModel["casterLevel"]>}
    */
@@ -2724,13 +2729,14 @@ export class ItemPF extends foundry.documents.Item {
       since: "PF1 vNEXT",
       until: "PF1 vNEXT+1",
     });
+
     return this.system.casterLevel;
   }
 
   /**
    * Linked spellbook
    *
-   * @deprecated Use {@link pf1.models.item.SpellModel#spellbook} instead.
+   * @deprecated - Use {@link pf1.models.item.SpellModel#spellbook} instead. To be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @type {object | void}
    */
@@ -2744,7 +2750,7 @@ export class ItemPF extends foundry.documents.Item {
   }
 
   /**
-   * @deprecated Use {@link pf1.models.item.SpellModel#getUses} instead.
+   * @deprecated - Use {@link pf1.models.item.SpellModel#getUses} instead. To be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @param {...any} args
    * @returns {ReturnType<pf1.models.item.SpellModel["getUses"]>}
@@ -2758,7 +2764,7 @@ export class ItemPF extends foundry.documents.Item {
   }
 
   /**
-   * @deprecated Use {@link pf1.models.item.SpellModel#usesSpellPoints} instead.
+   * @deprecated - Use {@link pf1.models.item.SpellModel#usesSpellPoints} instead. To be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @returns {ReturnType<pf1.models.item.SpellModel["usesSpellPoints"]>}
    */
@@ -2786,7 +2792,7 @@ export class ItemPF extends foundry.documents.Item {
    * spell.getSpellComponents({compact:true}); // => ["V","S", "DF"]
    * ```
    *
-   * @deprecated
+   * @deprecated - Use {@link pf1.models.item.SpellModel#getSpellComponents()} instead. To be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @param {object} options - Additional options
    * @param {boolean} [options.compact] - Remove redundant components (e.g. M/DF becomes DF for divine caster)
@@ -2804,7 +2810,7 @@ export class ItemPF extends foundry.documents.Item {
   }
 
   /**
-   * @deprecated
+   * @deprecated - Use {@link pf1.models.item.SpellModel.getMinCLFromData()} instead. To be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @param {object} itemData - A spell item's data.
    * @returns {[number,number]} - A tuple containing the spell level and caster level in order.
@@ -2823,7 +2829,7 @@ export class ItemPF extends foundry.documents.Item {
   /**
    * Get the price of a consumable given the spell level and caster level.
    *
-   * @deprecated Use {@link pf1.models.item.SpellModel.getConsumablePrice} instead.
+   * @deprecated - Use {@link pf1.models.item.SpellModel.getConsumablePrice} instead. To be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @param {...typeof pf1.models.item.SpellModel.getConsumablePrice} args
    * @returns {ReturnType<pf1.models.item.SpellModel.getConsumablePrice>}
@@ -2842,7 +2848,7 @@ export class ItemPF extends foundry.documents.Item {
   /**
    * Convert spell into a consumable item.
    *
-   * @deprecated Use {@link pf1.models.item.SpellModel.toConsumable} instead.
+   * @deprecated - Use {@link pf1.models.item.SpellModel.toConsumable} instead. To be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @param {...typeof pf1.models.item.SpellModel.toConsumable} args
    * @returns {ReturnType<pf1.models.item.SpellModel.toConsumable>}
@@ -2861,7 +2867,7 @@ export class ItemPF extends foundry.documents.Item {
   /**
    * Open Consumable conversion dialog.
    *
-   * @deprecated Use {@link pf1.models.item.SpellModel.toConsumablePrompt} instead.
+   * @deprecated - Use {@link pf1.models.item.SpellModel.toConsumablePrompt} instead. To be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @param {...typeof pf1.models.item.SpellModel.toConsumablePrompt} args
    * @returns {ReturnType<pf1.models.item.SpellModel.toConsumablePrompt>}
@@ -2880,7 +2886,7 @@ export class ItemPF extends foundry.documents.Item {
   /**
    * Determine if this spell is domain/school spell.
    *
-   * @deprecated Use {@link pf1.models.item.SpellModel#domain} instead.
+   * @deprecated - Use {@link pf1.models.item.SpellModel#domain} instead. To be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @type {boolean}
    */
@@ -2893,7 +2899,7 @@ export class ItemPF extends foundry.documents.Item {
   }
 
   /**
-   * @deprecated Use {@link pf1.models.item.SpellModel#getConcentrationDC} instead.
+   * @deprecated - Use {@link pf1.models.item.SpellModel#getConcentrationDC} instead. To be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @param {...any} args
    */
@@ -2911,7 +2917,7 @@ export class ItemPF extends foundry.documents.Item {
   /**
    * Returns the displayed value of an item according to multiple options
    *
-   * @deprecated Use {@link pf1.models.item.abstract.PhysicalItemModel.getValue} instead.
+   * @deprecated - Use {@link pf1.models.item.abstract.PhysicalItemModel.getValue} instead. To be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @param {object} [options] - Various optional parameters affecting value calculations
    * @param {boolean} [options.recursive=true] - Whether the value of contained items should be included
@@ -2944,7 +2950,7 @@ export class ItemPF extends foundry.documents.Item {
   /**
    * Can equip currently?
    *
-   * @deprecated
+   * @deprecated - Use `item.system.canEquip` instead. To be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @type {boolean}
    */
@@ -2960,7 +2966,7 @@ export class ItemPF extends foundry.documents.Item {
   }
 
   /**
-   * @deprecated
+   * @deprecated - Use `item.system.isBroken` instead. To be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @type {boolean}
    */
@@ -2976,7 +2982,7 @@ export class ItemPF extends foundry.documents.Item {
   }
 
   /**
-   * @deprecated
+   * @deprecated - Use `item.system.getWeightMultiplier()` instead.
    * @category Deprecated
    * @returns {ReturnType<pf1.models.item.abstract.PhysicalItemModel["getWeightMultiplier"]>}
    */
@@ -2985,7 +2991,7 @@ export class ItemPF extends foundry.documents.Item {
   }
 
   /**
-   * @deprecated
+   * @deprecated - Use `item.system.getSizeCostMultiplier()` instead.
    * @category Deprecated
    * @returns {ReturnType<pf1.models.item.abstract.PhysicalItemModel["getSizeCostMultiplier"]>}
    */
@@ -2994,7 +3000,7 @@ export class ItemPF extends foundry.documents.Item {
   }
 
   /**
-   * @deprecated Use {@link pf1.models.item.ContainerModel.getTotalCurrency} instead.
+   * @deprecated - Use {@link pf1.models.item.ContainerModel.getTotalCurrency} instead. To be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @param {object} [options] - Additional options affecting how the value is returned
    * @param {boolean} [options.inLowestDenomination=false] - Whether to return the value in copper, or in gold (default)
@@ -3014,7 +3020,7 @@ export class ItemPF extends foundry.documents.Item {
   /**
    * Converts currencies to the given currency type
    *
-   * @deprecated
+   * @deprecated - With no replaceent. To be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @param {CoinType} type - Converts as much currency as possible to this type.
    * @param {object} [options] - Additional options
@@ -3035,7 +3041,7 @@ export class ItemPF extends foundry.documents.Item {
   }
 
   /**
-   * @deprecated Use {@link pf1.models.item.ContainerModel.getCoinWeight()} instead.
+   * @deprecated - Use {@link pf1.models.item.ContainerModel.getCoinWeight()} instead. To be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @returns {ReturnType<pf1.models.item.ContainerModel["getCoinWeight"]>}
    */
@@ -3054,7 +3060,8 @@ export class ItemPF extends foundry.documents.Item {
   /**
    * Attack sources for a specific action.
    *
-   * @deprecated
+   * @todo - Move to pf1.models.item.abstract.ActionItemModel
+   * @deprecated - Should be moved to {@link pf1.models.item.abstract.ActionItemModel}
    * @category Deprecated
    * @param {string} actionId Action ID
    * @param {object} [options={}] - Additional options
@@ -3181,7 +3188,8 @@ export class ItemPF extends foundry.documents.Item {
   /**
    * Return attack sources for default action.
    *
-   * @deprecated
+   * @todo - Move to pf1.models.item.abstract.ActionItemModel
+   * @deprecated - Should be moved to {@link pf1.models.item.abstract.ActionItemModel}
    * @category Deprecated
    * @returns {object[]|undefined} Array of value and label pairs for attack bonus sources on the main attack.
    */
@@ -3190,19 +3198,26 @@ export class ItemPF extends foundry.documents.Item {
   }
 
   /**
-   * @deprecated
+   * @deprecated - In favor of {@link pf1.models.components.Action.allDamageSources}. To be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @param {string} actionId
    * @returns {ReturnType<pf1.models.components.Action["allDamageSources"]>}
    */
   getAllDamageSources(actionId) {
+    foundry.utils.logCompatibilityWarning(
+      "ItemPF#getAllDamageSources() is deprecated in favor of Action#allDamageSources",
+      {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      },
+    );
     return this.actions.get(actionId)?.allDamageSources;
   }
 
   /**
    * Generic damage source retrieval for default action, includes default conditionals and other item specific modifiers.
    *
-   * @deprecated
+   * @deprecated - See {@link getAllDamageSources}. To be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @returns {pf1.models.components.Change[] | undefined} All relevant changes, or undefined if action was not found.
    */

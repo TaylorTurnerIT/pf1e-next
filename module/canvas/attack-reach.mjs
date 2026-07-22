@@ -733,7 +733,7 @@ export async function render(token, action, options = {}) {
  * Show Attack Reach
  * ... for action on token
  *
- * @deprecated
+ * @deprecated - In favor of {@link pf1.canvas.attackReach.render()}. To be removed with PF1 VNEXT+1.
  * @category Deprecated
  * @param token
  * @param action
@@ -783,7 +783,7 @@ export function clear() {
 /**
  * Clear attack reach highlight
  *
- * @deprecated
+ * @deprecated - In favor of {@link pf1.canvas.attackReach.clear()}. To be removed with PF1 vNEXT+1.
  * @category Deprecated
  * @returns {void}
  */

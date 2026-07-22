@@ -20,7 +20,7 @@ interface D20RollConstructorOptions extends RollTerm.EvaluationOptions, Pick<D20
   /**
    * An additional bonus to be added to the roll.
    *
-   * @deprecated - Include the bonus in the formula instead.
+   * @deprecated - Include the bonus in the formula instead. To be removed with PF1 vNEXT+2 at latest.
    */
   bonus?: string | number;
   /**

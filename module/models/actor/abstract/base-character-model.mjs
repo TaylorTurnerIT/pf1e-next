@@ -1585,7 +1585,7 @@ export class BaseCharacterModel extends BaseActorModel {
   /**
    * Calculate current carry capacity limits.
    *
-   * @deprecated - Only for backwards compatibiltiy with ActorPF#getCarryCapacity()
+   * @deprecated - Only for backwards compatibiltiy with ActorPF#getCarryCapacity(). To be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @returns {{light:number,medium:number,heavy:number}} - Capacity info
    */

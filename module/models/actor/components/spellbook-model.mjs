@@ -213,7 +213,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
   }
 
   /**
-   * @deprecated
+   * @deprecated - Use {@link autoSlots} instead. To be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @type {boolean}
    */
@@ -230,7 +230,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
   }
 
   /**
-   * @deprecated
+   * @deprecated - Use {@link abilityScoreBonusSlots} instead. To be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @type {number}
    */
@@ -247,7 +247,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
   }
 
   /**
-   * @deprecated
+   * @deprecated - Use {@link levels} instead. To be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @type {object}
    */
@@ -266,7 +266,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
   }
 
   /**
-   * @deprecated
+   * @deprecated - Use {@link mode} instead. To be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @type {keyof typeof pf1.config.caster.type}
    */
@@ -280,7 +280,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
   }
 
   /**
-   * @deprecated
+   * @deprecated - Use {@link kind} instead. To be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @type {boolean}
    */

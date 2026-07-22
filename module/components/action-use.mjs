@@ -2153,7 +2153,7 @@ export class ActionUse {
   /* ----- DEPRECATED ----- */
 
   /**
-   * @deprecated
+   * @deprecated - In favor of {@link ActionData#formData}. To be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @returns {typeof this.shared.formData}
    */

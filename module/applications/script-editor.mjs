@@ -329,7 +329,7 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   /* -------------------------------------------- */
 
   /**
-   * @deprecated
+   * @deprecated - In favor of {@link ScriptEditor#promise}. To be removed with PF1 vNEXT.
    * @category Deprecated
    * @returns {Promise<unknown>}
    */

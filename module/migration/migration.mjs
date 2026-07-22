@@ -916,7 +916,7 @@ export async function migrateScene(scene, { fast = true, marker = true, _state, 
 /**
  * Migrate tokens in a single scene.
  *
- * @deprecated
+ * @deprecated - Use {@link pf1.migrations.migrateScene()} instead. To be removed with PF1 vNEXT+1.
  * @category Deprecated
  * @param {Scene} scene - The Scene to Update
  * @param {object} [options] - Additional options
@@ -951,7 +951,7 @@ export async function migrateSceneTokens(scene, { fast = true, _state = null, _t
 /**
  * Migrate unlinked actors on a single scene.
  *
- * @deprecated
+ * @deprecated - Use {@link pf1.migrations.migrateScene()} instead. To be removed with PF1 vNEXT+1.
  * @category Deprecated
  * @param {Scene} scene - Scene to migrate actors in.
  * @param {object} [options] - Additional options

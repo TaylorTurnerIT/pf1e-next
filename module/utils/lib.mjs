@@ -446,7 +446,7 @@ export function simplifyRange(range, type = "ft") {
 /**
  * Converts what the world is using as a measurement unit to feet.
  *
- * @deprecated
+ * @deprecated - Use {@link pf1.utils.getStandardDistance()} instead. To be removed with PF1 vNEXT+1.
  * @category Deprecated
  * @param {number} value - The value (in the world's measurement unit) to convert back.
  * @param {"ft" | "mi" | "in"} type - The target type to convert back to. Either 'ft' (feet, default),
@@ -733,7 +733,7 @@ export async function openJournal(uuid, options = {}) {
 /**
  * A simple binary search to be used on sorted arrays
  *
- * @deprecated
+ * @deprecated - With no replacement.
  * @internal
  * @category Deprecated
  * @template T
@@ -799,7 +799,7 @@ function uniquePermutations(perm) {
  * Searches through compendia quickly using the system generated index caches.
  * Exact matches excluding punctuation and case are prioritized before searching word order permutations.
  *
- * @deprecated
+ * @deprecated - With no replacement. To be removed with PF1 vNEXT+1.
  * @category Deprecated
  * @param {string} searchTerm - The name of the Document being searched for
  * @param {object} [options] - Provides a filter to limit search to specific packs or Document types
@@ -876,7 +876,7 @@ export const findInCompendia = (searchTerm, { packs = [], type, docType, disable
  * Variant of enrichHTML()
  *
  * @see {@link pf1.ux.TextEditorPF1}
- * @deprecated
+ * @deprecated - Use TextEditor with evaluate:false option instead. To be removed with PF1 vNEXT+1.
  * @category Deprecated
  * @param {string} content
  * @param {object} options
@@ -1161,7 +1161,7 @@ export function* getActors({
  *
  * Each alignment is either 0 or 1, except for neutral which can reach 2 for true neutral.
  *
- * @deprecated
+ * @deprecated - Use {@link pf1.utils.Alignment.parse} instead. To be removed with PF1 vNEXT+1.
  * @category Deprecated
  * @param {string} align - Alignment string.
  * @returns {{lawful:number, evil:number, chaotic:number, good:number, neutral:number}}

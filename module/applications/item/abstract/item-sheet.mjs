@@ -99,7 +99,6 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
 
       // Traits
       editTraits: this._onTraitSelector,
-      editEntries: this._onEntrySelector,
       editSet: this._onEditSet,
       editMap: this._onEditMap,
       editResistances: this._onResistanceSelector,
@@ -2310,35 +2309,6 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       },
       { once: true, passive: true, signal: this.#controller?.signal },
     );
-  }
-
-  /**
-   * Open Entry Selector
-   *
-   * @private
-   * @this {ItemSheetPF}
-   * @param {PointerEvent} event
-   * @param {HTMLElement} target
-   */
-  static _onEntrySelector(event, target) {
-    event.preventDefault();
-
-    const options = {
-      name: target.dataset.for,
-      title: target.dataset.title,
-      flag: target.dataset.flag === "true",
-      boolean: target.dataset.boolean === "true",
-      flat: target.dataset.flat === "true",
-      fields: target.dataset.fields,
-      dtypes: target.dataset.dtypes,
-      choicesIdentifier: target.dataset.choices,
-    };
-
-    let app = Object.values(foundry.applications.instances).find(
-      (o) => o instanceof pf1.applications.EntrySelector && o.name === options.name && o.document.id === this.id,
-    );
-    app ??= new pf1.applications.EntrySelector({ ...options, document: this.item });
-    app.render({ force: true, focus: true });
   }
 
   /**

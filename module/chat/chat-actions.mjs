@@ -20,7 +20,7 @@ export class Actions {
     showDefenses: this.onDisplayDefenses,
     toggleDescription: this.onToggleDescription,
     journal: this.onOpenJournal,
-    "open-compendium-entry": this.onOpenJournal, // @deprecated
+    "open-compendium-entry": this.onOpenJournal, // @deprecated - Remove with PF1 vNEXT+2 at latest.
   };
 
   /**

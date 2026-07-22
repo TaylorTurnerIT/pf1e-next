@@ -3,7 +3,7 @@ import { AbstractListSelector } from "@app/abstract-list-selector.mjs";
 /**
  * An application that allows the user to configure change flags on an item
  *
- * @deprecated
+ * @deprecated - in favor of {@link pf1.applications.SetEditor} and {@link pf1.applications.MapEditor}. To be removed with PF1 vNEXT+1.
  * @category Deprecated
  */
 export class EntrySelector extends AbstractListSelector {

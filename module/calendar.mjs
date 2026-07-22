@@ -94,7 +94,7 @@ export class GolarianCalendarData extends foundry.data.CalendarData {
   }
 
   /**
-   * @deprecated
+   * @deprecated - In favor of {@link setCanonical()}. To be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @param {typeof this.setCanonical} options
    * @returns {ReturnType<typeof this.setCanonical>}

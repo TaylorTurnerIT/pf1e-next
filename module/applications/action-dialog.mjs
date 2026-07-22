@@ -1048,7 +1048,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   }
 
   /**
-   * @deprecated
+   * @deprecated - In favor of {@link promise}, {@link wait()} and stanadard AppV2 features. To be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @returns {Promise<AttackDialogResult | null>} - Attack configuration object or null if rejected
    */

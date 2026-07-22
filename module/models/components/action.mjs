@@ -1462,7 +1462,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    *
    * @see {@link ItemPF#getChatData}
    *
-   * @deprecated
+   * @deprecated - With no replacement. To be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @param {object} [options] - Options passed to {@link ItemPF#getChatData} affecting the chat data
    * @returns {Promise<ChatData>} Chat data for this action's parent and this action

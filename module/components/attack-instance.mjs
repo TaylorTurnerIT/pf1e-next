@@ -120,7 +120,7 @@ export class AttackInstance {
   }
 
   /**
-   * @deprecated
+   * @deprecated - In favor of {@link bonuses} and {@link activeBonuses}. To be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @type {string}
    */

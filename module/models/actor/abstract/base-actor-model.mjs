@@ -244,7 +244,7 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
 
   /**
    * @todo REMOVE BEFORE RELEASE
-   * @deprecated
+   * @deprecated - REMOVE BEFORE RELEASE
    * @returns {this}
    */
   get system() {

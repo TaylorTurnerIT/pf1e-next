@@ -3,7 +3,7 @@ import { TraitSelector } from "@app/trait-selector.mjs";
 /**
  * A trait selector variant that reads and stores information into an object with boolean values.
  *
- * @deprecated
+ * @deprecated - No replacement. To be removed with PF1 vNEXT+1.
  * @category Deprecated
  */
 export class FlagSelector extends TraitSelector {

@@ -1474,7 +1474,7 @@ export class ActorPF extends foundry.documents.Actor {
    *
    * @todo Move to base character model
    *
-   * @deprecated
+   * @deprecated - Will be moved to actor model.
    * @abstract
    * @protected
    * @category Deprecated
@@ -1644,11 +1644,19 @@ export class ActorPF extends foundry.documents.Actor {
   }
 
   /**
-   * @deprecated
+   * @deprecated - In favor for {@link items}. Will be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @returns {pf1.documents.ItemPF[]} All items on this actor, including those in containers.
    */
   get allItems() {
+    foundry.utils.logCompatibilityWarning(
+      "Actor#allItems is deprecated in favor of Actor#items",
+      {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      },
+    );
+
     return [...this.items];
   }
 
@@ -1668,7 +1676,7 @@ export class ActorPF extends foundry.documents.Actor {
    * Get challenge rating.
    * Applies CR offset modifications from templates.
    *
-   * @deprecated
+   * @deprecated - In favor of `actor.system.getCR()`.
    * @internal
    * @category Deprecated
    * @param {object} [options] - Additional options
@@ -1751,7 +1759,7 @@ export class ActorPF extends foundry.documents.Actor {
    *
    * @todo Move to base character datamodel
    *
-   * @deprecated
+   * @deprecated - In favor of `actor.system.asf`
    * @category Deprecated
    * @type {number}
    */
@@ -2073,7 +2081,7 @@ export class ActorPF extends foundry.documents.Actor {
    * actor.hasCondition("grappled");
    * ```
    *
-   * @deprecated This is identical to `actor.statuses.has("conditionId")`
+   * @deprecated In favor of `actor.statuses.has("conditionId")`. To be removed with PF1 v13.
    * @category Deprecated
    * @param {string} conditionId - A direct condition key, as per pf1.registry.conditions, such as `shaken` or `dazed`.
    * @returns {boolean} Condition state
@@ -2484,7 +2492,7 @@ export class ActorPF extends foundry.documents.Actor {
    *
    * @todo Move to utility functions
    *
-   * @deprecated
+   * @deprecated - Should be moved elsewhere.
    * @category Deprecated
    * @param {ActorSize | number} size - Actor size as size key or number
    * @param {ActorStature} stature - Actor stature
@@ -2529,7 +2537,7 @@ export class ActorPF extends foundry.documents.Actor {
    *
    * @todo Move to utility function
    *
-   * @deprecated
+   * @deprecated - Should be moved elsewhere.
    * @category Deprecated
    * @param {number} value - The non-reduced movement speed.
    * @returns {number} The reduced movement speed.
@@ -2701,7 +2709,7 @@ export class ActorPF extends foundry.documents.Actor {
   /**
    * Total coinage in both weighted and weightless.
    *
-   * @deprecated - Since PF1 vNEXT
+   * @deprecated - In favor of `actor.system.getTotalCurrency()` Since PF1 vNEXT
    * @category Deprecated
    * @param {object} [options] - Additional options
    * @param {boolean} [options.inLowestDenomination=true] - Use copper for calculations, otherwise {@link pf1.config.currency.standard standard denomination} is used.
@@ -2716,7 +2724,7 @@ export class ActorPF extends foundry.documents.Actor {
    *
    * @see {@link pf1.utils.currency.convert}
    *
-   * @deprecated - Since PF1 vNEXT
+   * @deprecated - With no replacement. Will be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @param {"currency" | "altCurrency"} [category="currency"] - Currency category, altCurrency is for weightless
    * @param {CoinType} [type="pp"] - Target currency.
@@ -3790,7 +3798,7 @@ export class ActorPF extends foundry.documents.Actor {
    * await actor.rollSavingThrow("ref", { skipDialog: true, dice: "2d20kh", bonus: "4" });
    * ```
    *
-   * @deprecated
+   * @deprecated - In favor of `actor.system.rollSave()`.
    * @category Deprecated
    * @param {SaveId} saveId Identifier for saving throw type.
    * @param {ActorRollOptions} [options={}] Roll options.
@@ -4135,19 +4143,27 @@ export class ActorPF extends foundry.documents.Actor {
   /**
    * All items this actor is holding in containers.
    *
-   * @deprecated - Does not provide anything notable anymore
+   * @deprecated - In favor of `items.filter(i => i.inContainer)`.
    * @internal
    * @category Deprecated
    * @type {pf1.documents.ItemPF<pf1.models.item.ContainerModel>[]}
    */
   get containerItems() {
+    foundry.utils.logCompatibilityWarning(
+      "Actor#containerItems is deprecated in favor of actor.items.filter(i => i.inContainer)",
+      {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      },
+    );
+
     return this.items.filter((i) => i.inContainer);
   }
 
   /**
    * Helper function for actor energy resistance and damage reduction feedback.
    *
-   * @deprecated Use {@link pf1.utils.internal.parseResistances} instead.
+   * @deprecated - Use {@link pf1.utils.internal.parseResistances} instead. Will be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @param {"dr" | "eres"} resistanceType Value to check resistances for.
    * @returns {Record<string,string>} Entry to label mapping of resistances or reductions.
@@ -4178,7 +4194,7 @@ export class ActorPF extends foundry.documents.Actor {
    *
    * Primarily called from {@link parseResistances}
    *
-   * @deprecated
+   * @deprecated - In favor of {@link pf1.utils.internal.parseResistances()}. Will be removed with PF1 vNEXT+1.
    * @internal
    * @category Deprecated
    * @param {object | string} entry
@@ -4199,7 +4215,7 @@ export class ActorPF extends foundry.documents.Actor {
   }
 
   /**
-   * @deprecated - Use TrapModel#getPerceptionModifier() instead.
+   * @deprecated - Use {@link pf1.models.actor.TrapModel#getPerceptionModifier()} instead. Will be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @returns {ReturnType<pf1.models.actor.TrapModel["getPerceptionModifier"]>}
    */
@@ -4215,7 +4231,7 @@ export class ActorPF extends foundry.documents.Actor {
   }
 
   /**
-   * @deprecated - Use TrapModel#rollPerception() instead.
+   * @deprecated - Use {@link pf1.models.actor.TrapModel#rollPerception()} instead. Will be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @param options
    * @returns {ReturnType<pf1.models.actor.TrapModel["rollPerception"]>}
@@ -4232,7 +4248,7 @@ export class ActorPF extends foundry.documents.Actor {
   }
 
   /**
-   * @deprecated - Use HauntModel#auraStrength instead.
+   * @deprecated - Use {@link pf1.models.actor.HauntModel#auraStrength} instead. Will be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @returns {ReturnType<pf1.models.actor.HauntModel["auraStrength"]>}
    */
@@ -4255,7 +4271,7 @@ export class ActorPF extends foundry.documents.Actor {
    * getLevelExp(1); // -> 3000, the XP needed for level 2
    * ```
    *
-   * @deprecated - Use .system.getLevelExp() instead
+   * @deprecated - Use `actor.system.getLevelExp()`  instead. Will be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @param {number} level - Desired level to level-up.
    * @param {object} [options] - Additional options
@@ -4277,7 +4293,7 @@ export class ActorPF extends foundry.documents.Actor {
   /**
    * Calculate current carry capacity limits.
    *
-   * @deprecated
+   * @deprecated - Use `actor.system.getCarryCapacity()` instead.
    * @category Deprecated
    * @returns {{light:number,medium:number,heavy:number}} - Capacity info
    */
@@ -4290,7 +4306,7 @@ export class ActorPF extends foundry.documents.Actor {
    *
    * @todo Move to base character model
    *
-   * @deprecated
+   * @deprecated - Should be moved to actor model.
    * @internal
    * @category Deprecated
    * @type {Array<string>}
@@ -4314,7 +4330,7 @@ export class ActorPF extends foundry.documents.Actor {
    * pf1.documents.ActorPF.getSpellSlotIncrease(6, 7); // => 0
    * ```
    *
-   * @deprecated
+   * @deprecated - Use {@link pf1.models.actor.components.SpellbookModel.getAbilitySlotMod()} instead. Will be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @param {number} mod - The associated ability modifier.
    * @param {number} level - Spell level.
@@ -4322,7 +4338,7 @@ export class ActorPF extends foundry.documents.Actor {
    */
   static getSpellSlotIncrease(mod, level) {
     foundry.utils.logCompatibilityWarning(
-      "ActorPF.getSpellSlotIncrease() is deprecated in favor of pf1.models.actor.components.SpellbookModel.getAbilitySlotIncrease()",
+      "ActorPF.getSpellSlotIncrease() is deprecated in favor of pf1.models.actor.components.SpellbookModel.getAbilitySlotMod()",
       {
         since: "PF1 vNEXT",
         until: "PF1 vNEXT+1",
@@ -4371,7 +4387,7 @@ export class ActorPF extends foundry.documents.Actor {
    *
    * @todo Move to base character model
    *
-   * @deprecated
+   * @deprecated - Will be moved to actor model.
    * @category Deprecated
    * @param {object} [casting] - Book casting configuration
    * @param {"prepared" | "spontaneous" | "hybrid"} [casting.type="prepared"] - Spellbook type
@@ -4518,7 +4534,7 @@ export class ActorPF extends foundry.documents.Actor {
   /**
    * Restore spellbook used slots and spellpoints.
    *
-   * @deprecated
+   * @deprecated - Will be moved to character model.
    * @category Deprecated
    * @param {object} [options] Additional options
    * @param {boolean} [options.commit=true] If false, return update data object instead of directly updating the actor.
@@ -4568,7 +4584,7 @@ export class ActorPF extends foundry.documents.Actor {
   /**
    * @todo Move most functionality to data models
    *
-   * @deprecated
+   * @deprecated - Will be moved to actor model.
    * @protected
    * @category Deprecated
    * @param {object} [options] Additional options

@@ -79,7 +79,7 @@ export class ActionData {
    */
   messageData = {};
   /**
-   * @deprecated
+   * @deprecated - In favor of {@link messageData}. To be removed with PF1 vNEXT+2.
    * @category Deprecated
    * @returns {typeof this.messageData}
    */
