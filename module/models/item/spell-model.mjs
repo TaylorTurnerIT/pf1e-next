@@ -403,6 +403,8 @@ export class SpellModel extends ActionItemModel {
     this.components.material ??= false;
     this.components.focus ??= false;
     this.components.divineFocus ??= 0;
+
+    this.materials ??= {};
   }
 
   prepareDerivedData() {
@@ -619,24 +621,26 @@ export class SpellModel extends ActionItemModel {
   /**
    * Spell components
    *
+   * A wrapper around {@link components} and {@link materials} to produce standardized component letters.
+   *
    * @example
    * Example with Discern Lies on Cleric
    * ```js
-   * spell.system.getSpellComponents(); // => ["V", "S", "M/DF"]
+   * spell.system.getComponents(); // => ["V", "S", "M/DF"]
    * ```
    * Same with compacted components
    * ```js
-   * spell.system.getSpellComponents({compact:true}); // => ["V","S", "DF"]
+   * spell.system.getComponents({compact:true}); // => ["V","S", "DF"]
    * ```
    *
    * @param {object} options - Additional options
    * @param {boolean} [options.compact] - Remove redundant components (e.g. M/DF becomes DF for divine caster)
    * @returns {string[]} - Component keys
    */
-  getSpellComponents({ compact = false } = {}) {
+  getComponents({ compact = false } = {}) {
     const reSplit = pf1.const.re.traitSeparator,
-      srcComponents = this.components ?? {},
-      srcMaterials = this.materials ?? {};
+      srcComponents = this.components,
+      srcMaterials = this.materials;
 
     const kind = this.spellbook?.kind,
       // isArcane = kind === "arcane",
@@ -1322,7 +1326,7 @@ export class SpellModel extends ActionItemModel {
     labels.level = pf1.config.spellLevels[this.level];
     labels.school = pf1.config.spellSchools[this.school];
     labels.subschool = pf1.utils.i18n.join([...(this.subschool.names ?? [])]);
-    labels.components = this.getSpellComponents({ compact: true }).join(" ");
+    labels.components = this.getComponents({ compact: true }).join(" ");
     labels.descriptors = pf1.utils.i18n.join([...(this.descriptors.names ?? [])], "conjunction", false);
 
     labels.sr = (this.sr === true ? game.i18n.localize("PF1.Yes") : game.i18n.localize("PF1.No")).toLocaleLowerCase();

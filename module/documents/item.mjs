@@ -2774,7 +2774,7 @@ export class ItemPF extends foundry.documents.Item {
    * spell.getSpellComponents({compact:true}); // => ["V","S", "DF"]
    * ```
    *
-   * @deprecated - Use {@link pf1.models.item.SpellModel#getSpellComponents()} instead. To be removed with PF1 vNEXT+1.
+   * @deprecated - Use {@link pf1.models.item.SpellModel#getComponents()} instead. To be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @param {object} options - Additional options
    * @param {boolean} [options.compact] - Remove redundant components (e.g. M/DF becomes DF for divine caster)
@@ -2782,13 +2782,18 @@ export class ItemPF extends foundry.documents.Item {
    */
   getSpellComponents(options) {
     foundry.utils.logCompatibilityWarning(
-      "ItemSpellPF#getSpellComponents() is deprecated in favor of SpellModel#getSpellComponents()",
+      "ItemSpellPF#getSpellComponents() is deprecated in favor of SpellModel#getComponents()",
       {
         since: "PF1 vNEXT",
         until: "PF1 vNEXT+1",
       },
     );
-    return this.system.getSpellComponents(options);
+
+    if (this.system instanceof pf1.models.item.SpellModel) {
+      return this.system.getComponents(options);
+    }
+
+    throw new Error("Invalid item type");
   }
 
   /**
