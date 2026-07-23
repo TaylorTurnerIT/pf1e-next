@@ -17,7 +17,6 @@ import "@root/compendium-directory.mjs";
 // Import Modules
 import { moduleToObject } from "@root/utils/internal.mjs";
 import { initializeSocket } from "@root/socket.mjs";
-import * as chatUtils from "@root/utils/chat.mjs";
 import { initializeModuleIntegration } from "@root/modules.mjs";
 import * as tours from "@root/tours.mjs";
 
@@ -329,6 +328,13 @@ Hooks.once("init", function pf1Init() {
   pf1.utils.Size._init();
 });
 
+/**
+ * Prepare pack related data.
+ */
+function preparePacks() {
+  pf1.utils.packs.generateClassIdMap();
+}
+
 function markDeprecations() {
   Object.defineProperties(pf1.applications, {
     helpBrowser: {
@@ -595,21 +601,10 @@ function markDeprecations() {
   });
 }
 
-/**
- * Prepare pack related data.
- */
-function preparePacks() {
-  pf1.utils.packs.generateClassIdMap();
-}
-
 // Load Quench test in development environment
 if (import.meta.env.DEV) {
   await import("@root/test/unit-tests.mjs");
 }
-
-/* -------------------------------------------- */
-/*  Foundry VTT Setup                           */
-/* -------------------------------------------- */
 
 // Pre-translation passes
 Hooks.once("i18nInit", function pf1i18nInit() {
@@ -870,7 +865,7 @@ Hooks.once("ready", async () => {
 });
 
 /**
- * HACK: Ensure containers are in valid state at world launch
+ * HACK: Ensure items directory containers are in valid state at world launch
  *
  * This corrects issues caused by initialization order
  */
@@ -891,57 +886,6 @@ function refreshContainers() {
 /* -------------------------------------------- */
 /*  Other Hooks                                 */
 /* -------------------------------------------- */
-
-Hooks.on(
-  "renderChatMessageHTML",
-  /**
-   * @param {pf1.documents.ChatMessagePF} cm - Chat message instance
-   * @param {HTMLElement} html - HTML element
-   * @param {object} options - Render options
-   */
-  (cm, html, options) => {
-    // Hide roll info
-    chatUtils.hideRollInfo(cm, html, options);
-
-    // Hide GM sensitive info
-    chatUtils.hideGMSensitiveInfo(cm, html, options);
-
-    // Display placeholder if no description is present.
-    const desc = html.querySelector(".card-content .item-description");
-    const hasDesc = Boolean(desc?.textContent.trim().length);
-    if (desc && !hasDesc) {
-      desc.append(game.i18n.localize("PF1.NoDescription"));
-    }
-
-    // Hide non-visible targets for players
-    if (!game.user.isGM) chatUtils.hideInvisibleTargets(cm, html);
-
-    // Create target callbacks
-    chatUtils.addTargetCallbacks(cm, html);
-
-    // Alter target defense options
-    chatUtils.alterTargetDefense(cm, html);
-
-    // Automatically collapse the content if user has enabled it
-    const autoCollapse = game.settings.get("pf1", "autoCollapseItemCards");
-    if (autoCollapse && hasDesc) {
-      const keepHeader = game.settings.get("pf1", "keepCardHeader");
-      const desc = html.querySelector(".card-content .description-body");
-      if (keepHeader && desc) desc?.classList.add("hidden");
-      else html.querySelector(".card-content")?.classList.add("hidden");
-    }
-
-    // Optionally hide chat buttons
-    if (game.settings.get("pf1", "hideChatButtons")) {
-      for (const button of html.querySelectorAll(".card-buttons")) button.remove();
-    }
-
-    // Alter ammo recovery options
-    chatUtils.alterAmmoRecovery(cm, html);
-  },
-);
-
-Hooks.on("renderChatMessageHTML", (cm, html) => pf1.utils.chat.addListeners(cm, html));
 
 /**
  * Add system configuration to Token Config sheet
@@ -1108,7 +1052,7 @@ Hooks.on("canvasReady", async (canvas) => {
   for (const token of tokens) {
     const actor = token.actor;
 
-    actor._updateTokenSize?.().catch((err) => {
+    actor._updateTokenSize().catch((err) => {
       console.error("PF1 | Failed to adjust token size for", token.name, "\n", actor, "\n", err);
     });
   }

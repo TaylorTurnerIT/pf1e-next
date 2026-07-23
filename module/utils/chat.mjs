@@ -25,29 +25,20 @@ export function hideRollInfo(cm, html) {
 }
 
 /**
- * @deprecated
- * @category Deprecated
- * @typedef {object} ChatMessagePFIdentifiedInfo
- * @property {boolean} identified - True if item was identified when rolled.
- * @property {string} name - Name of the identified item.
- * @property {string} description - Description of the identified item.
- * @property {string} [actionName] - Name of the action that was used
- * @property {string} [actionDescription] - Description of the action that was used
- */
-
-/**
  * Generates an info block containing an item's identified info for GMs
  *
  * @remarks This HTML has to be generated in a synchronous way, as adding to a rendered chat message's content
  *          will cause erratic scrolling behaviour.
- * @param {ChatMessagePFIdentifiedInfo} info - An object containing the item's identified info
+ * @param {object} info - An object containing the item's identified info
+ * @param {pf1.documents.ItemPF} info.item
+ * @param {pf1.models.components.Action} info.action
  * @returns {string} HTML string containing the info block
  */
-function getIdentifiedBlock(info) {
-  const hasUniqueActionName = info.action?.name && info.item.name !== info.action?.name;
-  return foundry.applications.handlebars.renderTemplate("systems/pf1/templates/chat/parts/gm-description.hbs", {
-    ...info,
-    hasUniqueActionName,
+function getIdentifiedBlock({ item, action } = {}) {
+  return pf1.utils.handlebars.renderCachedTemplate("systems/pf1/templates/chat/parts/gm-description.hbs", {
+    action,
+    item,
+    hasUniqueActionName: action?.name && item.name !== action?.name,
   });
 }
 
@@ -372,5 +363,139 @@ export function parseActivationLabel(activation) {
       ["minute", "hour", "action"].includes(activationType) && activation.cost ? activation.cost.toString() : "",
       activationTypes[activationType],
     ].filterJoin(" ");
+  }
+}
+
+Hooks.on("renderChatMessageHTML", messageRenderHookHandler);
+
+/**
+ * @param {pf1.documents.ChatMessagePF} msg
+ * @param {HTMLElement} html
+ */
+function messageRenderHookHandler(msg, html) {
+  try {
+    messageHookPriorityHack(msg, html);
+    pf1.utils.chat.addListeners(msg, html);
+    messageContentVisibility(msg, html);
+  }
+  catch (err) {
+    console.error(err);
+  }
+}
+
+/**
+ * Manage message content visibility
+ *
+ * @param {pf1.documents.ChatMessagePF} cm - Chat message instance
+ * @param {HTMLElement} html - HTML element
+ */
+function messageContentVisibility(cm, html) {
+  // Hide roll info
+  pf1.utils.chat.hideRollInfo(cm, html);
+
+  // Hide GM sensitive info
+  pf1.utils.chat.hideGMSensitiveInfo(cm, html);
+
+  // Display placeholder if no description is present.
+  const desc = html.querySelector(".card-content .description-body");
+  const hasDesc = Boolean(desc?.textContent.trim().length);
+  if (desc && !hasDesc) {
+    desc.append(game.i18n.localize("PF1.NoDescription"));
+  }
+
+  // Hide non-visible targets for players
+  if (!game.user.isGM) pf1.utils.chat.hideInvisibleTargets(cm, html);
+
+  // Create target callbacks
+  pf1.utils.chat.addTargetCallbacks(cm, html);
+
+  // Alter target defense options
+  pf1.utils.chat.alterTargetDefense(cm, html);
+
+  // Automatically collapse the content if user has enabled it
+  const autoCollapse = game.settings.get("pf1", "autoCollapseItemCards");
+
+  if (autoCollapse && hasDesc) {
+    const content = html.querySelector(".card-content");
+    const keepHeader = game.settings.get("pf1", "keepCardHeader");
+    const desc = content.querySelector(".description-body");
+
+    if (keepHeader && desc) desc.classList.add("hidden");
+    else content.classList.add("hidden");
+  }
+
+  // Optionally hide chat buttons
+  if (game.settings.get("pf1", "hideChatButtons")) {
+    for (const button of html.querySelectorAll(".card-buttons")) button.remove();
+  }
+
+  // Alter ammo recovery options
+  pf1.utils.chat.alterAmmoRecovery(cm, html);
+}
+
+/**
+ * Hack for {@link ChatMessagePF#renderHTML} and {@link ChatMessage.getHTML} happening too soon or too late for modules getting the render hook.
+ *
+ * Replace this with proper functionality once Foundry supports it.
+ * Ref: https://github.com/foundryvtt/foundryvtt/issues/12602
+ *
+ * @todo - Move handling to ChatMessage.systme.renderHTML()
+ *
+ * @param {pf1.documents.ChatMessagePF} msg
+ * @param {HTMLElement} html
+ */
+function messageHookPriorityHack(msg, html) {
+  switch (msg.type) {
+    case "check":
+      html.classList.add("basic-check", "pf1");
+
+      if (msg.isContentVisible && !foundry.utils.isEmpty(msg.system.notes)) {
+        const noteGroups = [];
+
+        for (const [key, notes] of Object.entries(msg.system.notes)) {
+          if (notes.length === 0) continue;
+
+          const noteConfig = pf1.config.chatNotes[key];
+
+          noteGroups.push({
+            id: key,
+            header: noteConfig?.label || key,
+            sort: noteConfig?.sort || 10_000,
+            notes,
+          });
+        }
+
+        noteGroups.sort((a, b) => a.sort - b.sort);
+
+        const template = document.createElement("template");
+        template.innerHTML = pf1.utils.handlebars.renderCachedTemplate(
+          "systems/pf1/templates/chat/parts/message-footer.hbs",
+          {
+            message: msg,
+            noteGroups,
+          },
+        );
+
+        html.querySelector(".message-content").append(template.content);
+      }
+      break;
+    case "damage":
+      html.classList.add("damage-card", "pf1");
+      break;
+    case "item":
+      html.classList.add("item-card", "pf1");
+      break;
+    case "action":
+      html.classList.add("action-card", "pf1");
+      if (!msg.actionSource?.actor?.isOwner) {
+        const recoverAmmoButtons = html.querySelectorAll("[data-action*=recoverAmmo i]");
+        for (const button of recoverAmmoButtons) {
+          button.remove();
+        }
+      }
+      break;
+    default:
+      if (msg.isRoll) html.classList.add("basic-roll", "pf1");
+      break;
   }
 }

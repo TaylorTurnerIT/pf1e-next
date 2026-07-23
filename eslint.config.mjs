@@ -271,7 +271,7 @@ export default [
       "unicorn/prefer-await": "warn",
       "unicorn/prefer-boolean-return": "warn",
       "unicorn/prefer-string-raw": "warn",
-      "unicorn/no-top-level-side-effects": "warn",
+      "unicorn/no-top-level-side-effects": "off",
       "unicorn/no-negated-array-predicate": "warn",
       "unicorn/no-abusive-eslint-disable": "off",
       // Broken rules

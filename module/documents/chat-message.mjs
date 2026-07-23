@@ -11,7 +11,10 @@ export class ChatMessagePF extends foundry.documents.ChatMessage {
    *
    * @internal
    */
-  static TEMPLATES = ["systems/pf1/templates/chat/parts/message-footer.hbs"];
+  static TEMPLATES = [
+    "systems/pf1/templates/chat/parts/message-footer.hbs",
+    "systems/pf1/templates/chat/parts/gm-description.hbs",
+  ];
 
   /**
    * Replaces all roll data object in a given object with {@link Roll} instances
@@ -174,7 +177,7 @@ export class ChatMessagePF extends foundry.documents.ChatMessage {
    * Synced with v13.339
    */
   async renderHTML(options) {
-    // Load additional templates needed inside super call.
+    // Load additional templates needed for rendering
     await foundry.applications.handlebars.loadTemplates(this.constructor.TEMPLATES);
 
     const html = await super.renderHTML(options);
@@ -295,65 +298,3 @@ export class ChatMessagePF extends foundry.documents.ChatMessage {
     return rollData;
   }
 }
-
-/**
- * Hack for {@link ChatMessagePF#renderHTML} and {@link ChatMessage.getHTML} happening too soon or too late for modules getting the render hook.
- *
- * Replace this with proper functionality once Foundry supports it.
- * Ref: https://github.com/foundryvtt/foundryvtt/issues/12602
- */
-Hooks.on("renderChatMessageHTML", function messageHookPriorityHack(/** @type {ChatMessagePF} */ msg, html) {
-  switch (msg.type) {
-    case "check":
-      html.classList.add("basic-check", "pf1");
-
-      if (msg.isContentVisible && !foundry.utils.isEmpty(msg.system.notes)) {
-        const noteGroups = [];
-
-        for (const [key, notes] of Object.entries(msg.system.notes)) {
-          if (notes.length === 0) continue;
-
-          const noteConfig = pf1.config.chatNotes[key];
-
-          noteGroups.push({
-            id: key,
-            header: noteConfig?.label || key,
-            sort: noteConfig?.sort || 10_000,
-            notes,
-          });
-        }
-
-        noteGroups.sort((a, b) => a.sort - b.sort);
-
-        const template = document.createElement("template");
-        template.innerHTML = pf1.utils.handlebars.renderCachedTemplate(
-          "systems/pf1/templates/chat/parts/message-footer.hbs",
-          {
-            message: msg,
-            noteGroups,
-          },
-        );
-
-        html.querySelector(".message-content").append(template.content);
-      }
-      break;
-    case "damage":
-      html.classList.add("damage-card", "pf1");
-      break;
-    case "item":
-      html.classList.add("item-card", "pf1");
-      break;
-    case "action":
-      html.classList.add("action-card", "pf1");
-      if (!msg.actionSource?.actor?.isOwner) {
-        const recoverAmmoButtons = html.querySelectorAll("[data-action*=recoverAmmo i]");
-        for (const button of recoverAmmoButtons) {
-          button.remove();
-        }
-      }
-      break;
-    default:
-      if (msg.isRoll) html.classList.add("basic-roll", "pf1");
-      break;
-  }
-});
