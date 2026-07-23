@@ -297,12 +297,12 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       edit: this.isEdit,
       play: this.isPlay,
       actor: actor,
-      token: this.token,
-      system: system,
-      source: actor._source.system,
-      schema: system.schema,
       document: actor,
-      rollData: actor.getRollData(),
+      system,
+      source: actor.system._source,
+      schema: system.schema,
+      fields: actor.system.schema.fields,
+      rollData: actor.getRollData(), // TODO: Remove
       effects: actor.effects,
       options: this.options,
       owner: isOwner,
@@ -310,7 +310,6 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       limited: actor.limited,
       editable: this.isEditable,
       cssClass: isOwner ? "editable" : "locked",
-      isCharacter: actor.type === "character",
       hasHD: true,
       config: pf1.config,
       isGM: game.user.isGM,
@@ -2796,7 +2795,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
     const item = this.actor.items.get(itemId);
 
-    return item.displayCard(undefined, { token: this.token });
+    return item.displayCard(undefined, { token: this.activeToken });
   }
 
   /**
@@ -3017,7 +3016,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
     const skipDialog = pf1.utils.internal.getSkipDialog("skipRollDialogs", event.shiftKey);
 
-    this.actor.rollConcentration(bookId, { token: this.token, skipDialog });
+    this.actor.rollConcentration(bookId, { token: this.activeToken, skipDialog });
   }
 
   /**
@@ -3033,7 +3032,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
     const skipDialog = pf1.utils.internal.getSkipDialog("skipRollDialogs", event.shiftKey);
 
-    this.actor.rollCL(bookId, { token: this.token, skipDialog });
+    this.actor.rollCL(bookId, { token: this.activeToken, skipDialog });
   }
 
   /**
@@ -3051,7 +3050,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
     const item = this.actor.items.get(itemId);
 
-    pf1.applications.LevelUpForm.increaseLevel(this.actor, item, { token: this.token });
+    pf1.applications.LevelUpForm.increaseLevel(this.actor, item, { token: this.activeToken });
   }
 
   /* -------------------------------------------- */
@@ -3393,7 +3392,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * @param {HTMLElement} target
    */
   static _onDefensesCard(event, target) {
-    this.actor.system.displayDefenseCard({ token: this.token, event });
+    this.actor.system.displayDefenseCard({ token: this.activeToken, event });
   }
 
   /**
@@ -3413,7 +3412,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     /** @type {pf1.documents.ItemPF<pf1.models.item.abstract.ActionItemModel>} */
     const item = this.actor.items.get(itemId);
 
-    item.use({ event, token: this.token });
+    item.use({ event, token: this.activeToken });
   }
 
   /**
@@ -3955,7 +3954,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
     /** @type {AbilityId} */
     const ability = target.closest(".ability[data-ability]").dataset.ability;
-    this.actor.rollAbilityTest(ability, { token: this.token, skipDialog });
+    this.actor.rollAbilityTest(ability, { token: this.activeToken, skipDialog });
   }
 
   /**
@@ -3971,7 +3970,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
     const skipDialog = pf1.utils.internal.getSkipDialog("skipRollDialogs", event.shiftKey);
 
-    this.actor.rollBAB({ token: this.token, event, skipDialog });
+    this.actor.rollBAB({ token: this.activeToken, event, skipDialog });
   }
 
   /**
@@ -3992,7 +3991,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
     const skipDialog = pf1.utils.internal.getSkipDialog("skipRollDialogs", event.shiftKey);
 
-    this.actor.rollAttack({ maneuver, ranged, token: this.token, skipDialog });
+    this.actor.rollAttack({ maneuver, ranged, token: this.activeToken, skipDialog });
   }
 
   /**
@@ -4011,7 +4010,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     this.actor.rollInitiative({
       createCombatants: true,
       rerollInitiative: game.user.isGM,
-      token: this.token,
+      token: this.activeToken,
       event,
       skipDialog,
     });
@@ -4033,7 +4032,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
     const skipDialog = pf1.utils.internal.getSkipDialog("skipRollDialogs", event.shiftKey);
 
-    this.actor.rollSavingThrow(saveId, { token: this.token, skipDialog });
+    this.actor.rollSavingThrow(saveId, { token: this.activeToken, skipDialog });
   }
 
   /* -------------------------------------------- */
@@ -4372,7 +4371,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
     const skipDialog = pf1.utils.internal.getSkipDialog("skipRollDialogs", event.shiftKey);
 
-    this.actor.rollSkill(skillId, { token: this.token, event, skipDialog });
+    this.actor.rollSkill(skillId, { token: this.activeToken, event, skipDialog });
   }
 
   /* -------------------------------------------- */
@@ -4952,7 +4951,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
           newItem.updateSource({ system: { level: 1 } });
 
           const cls = await pf1.applications.LevelUpForm.addClass(this.actor, newItem.toObject(), {
-            token: this.token,
+            token: this.activeToken,
           });
           if (cls && itemDatas.length === 1) this._focusTabByItem(cls);
           continue;
@@ -5205,5 +5204,9 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     this.#ELEMENTS.edit = editToggle;
 
     this.window.controls.before(editToggle);
+  }
+
+  get activeToken() {
+    return this.actor.token ?? this.actor.getActiveTokens(true, true)[0];
   }
 }

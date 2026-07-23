@@ -79,31 +79,11 @@ export class HauntSheetPF extends ActorSheetPF {
    * @hidden
    */
   async _prepareContext(options) {
-    const isOwner = this.document.isOwner;
-
-    const actor = this.actor,
-      system = actor.system;
-
     const context = await super._prepareContext(options);
 
-    Object.assign(context, {
-      owner: isOwner,
-      limited: this.document.limited,
-      editable: this.isEditable,
-      cssClass: isOwner ? "editable" : "locked",
-      config: pf1.config,
-      isGM: game.user.isGM,
-      actor,
-      system,
-      token: this.token,
-      measureTemplateTypes: pf1.utils.internal.getTemplateTypes(),
-      hasHD: false,
-      fields: this.actor.system.schema.fields,
-      units: pf1.settings.distance.metric ? pf1.config.measureUnitsShort.m : pf1.config.measureUnitsShort.ft,
-      rollData: this.actor.getRollData(),
-      labels: {},
-      userValues: {},
-    });
+    context.hasHD = false;
+    context.userValues = {};
+    context.choices.templateTypes = pf1.utils.internal.getTemplateTypes();
 
     return context;
   }

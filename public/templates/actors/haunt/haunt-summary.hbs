@@ -60,7 +60,7 @@
       <div class="info-box-joined">
         {{!-- Area Size --}}
         <div class="info-box size">
-          <h5>{{localize "PF1.Size"}} <span class="units">({{units}})</span></h5>
+          <h5>{{localize "PF1.Size"}} <span class="units">({{units.distance.tactical}})</span></h5>
           <span class="value speed {{#if @root.edit}}text-box direct{{/if}}" name="system.details.area.size" data-dtype="Number" placeholder="{{localize "PF1.NonApplicable"}}">
             {{convertDistance system.details.area.size}}
           </span>
@@ -71,7 +71,7 @@
           <h5>{{localize "PF1.Haunt.Shape"}}</h5>
           <span class="value">
             <select name="system.details.area.type" class="area-type live" {{disabled @root.play}}>
-              {{selectOptions measureTemplateTypes selected=system.details.area.type blank=""}}
+              {{selectOptions choices.templateTypes selected=system.details.area.type blank=""}}
             </select>
           </span>
         </div>

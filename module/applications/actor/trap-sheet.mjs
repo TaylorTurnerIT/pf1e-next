@@ -81,16 +81,8 @@ export class TrapSheetPF extends ActorSheetPF {
    * @hidden
    */
   async _prepareContext(options) {
-    const isOwner = this.document.isOwner;
-
-    const system = this.actor.system;
-
     const context = await super._prepareContext(options);
     context.hasHD = false;
-
-    // The Actor and its Items
-    context.actor = this.actor;
-    context.token = this.token;
 
     return context;
   }
@@ -238,7 +230,7 @@ export class TrapSheetPF extends ActorSheetPF {
    * @param {HTMLElement} target
    */
   static _onRollPerception(event, target) {
-    this.actor.system.rollPerception({ token: this.token });
+    this.actor.system.rollPerception({ token: this.activeToken });
   }
 
   /**

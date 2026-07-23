@@ -56,6 +56,8 @@ export class CharacterSheetPF extends BaseCharacterSheetPF {
    */
   async _prepareContext(options) {
     const context = await super._prepareContext(options);
+    context.isCharacter = true;
+
     const xpSettings = game.settings.get("pf1", "experienceConfig");
 
     // Experience Tracking

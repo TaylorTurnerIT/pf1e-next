@@ -447,6 +447,12 @@ declare module "./actor.mjs" {
     itemTypes: ItemTypesMap;
 
     collection: foundry.documents.abstract.DocumentCollection;
+
+    /**
+     * @hidden
+     * @category Foundry API
+     */
+    readonly limited: boolean;
   }
 
   type ItemData<SystemData = object> = Partial<{

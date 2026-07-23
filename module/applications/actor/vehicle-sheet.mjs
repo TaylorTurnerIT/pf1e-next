@@ -102,40 +102,6 @@ export class VehicleSheetPF extends ActorSheetPF {
     return parts;
   }
 
-  /**
-   * @override
-   * @hidden
-   */
-  async _prepareContext(options) {
-    const isOwner = this.document.isOwner;
-
-    const actor = this.actor,
-      system = actor.system;
-
-    const context = await super._prepareContext(options);
-
-    Object.assign(context, {
-      owner: isOwner,
-      appId: this.appId,
-      actor,
-      system,
-      token: this.token ?? actor.token,
-      limited: this.document.limited,
-      editable: this.isEditable,
-      rollData: actor.getRollData(),
-      cssClass: isOwner ? "editable" : "locked",
-      config: pf1.config,
-      isGM: game.user.isGM,
-      fields: actor.system.schema.fields,
-      settings: {
-        metric: pf1.settings.distance.metric,
-      },
-      choices: {},
-    });
-
-    return context;
-  }
-
   /** @inheritDoc */
   async _preparePartContext(partId, context, options) {
     context = await super._preparePartContext(partId, context, options);
@@ -484,7 +450,7 @@ export class VehicleSheetPF extends ActorSheetPF {
 
       if (!saveId) return;
 
-      this.actor.rollSavingThrow(saveId, { token: this.token });
+      this.actor.rollSavingThrow(saveId, { token: this.activeToken });
     }
     finally {
       target.disabled = true;
@@ -513,10 +479,10 @@ export class VehicleSheetPF extends ActorSheetPF {
     const skill = this.actor.system.driver.skill;
 
     if (skill) {
-      return driver.rollSkill(skill, { token: this.token, event });
+      return driver.rollSkill(skill, { token: this.activeToken, event });
     }
     else {
-      return driver.rollAbilityTest("wis", { token: this.token, event });
+      return driver.rollAbilityTest("wis", { token: this.activeToken, event });
     }
   }
 
