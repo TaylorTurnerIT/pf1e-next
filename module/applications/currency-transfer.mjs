@@ -27,7 +27,7 @@ export class CurrencyTransfer extends api.HandlebarsApplicationMixin(api.Applica
       source.alt = false;
 
       if (typeof source.container === "string") {
-        source.container = source.actor.allItems.find((i) => i.id === source.container);
+        source.container = source.actor.items.find((i) => i.id === source.container);
       }
 
       source.amount = foundry.utils.mergeObject(source.container.system.currency, source.amount ?? {}, {
@@ -46,7 +46,7 @@ export class CurrencyTransfer extends api.HandlebarsApplicationMixin(api.Applica
       dest.alt = false;
 
       if (typeof dest.container === "string") {
-        dest.container = dest.actor.allItems.find((i) => i.id === dest.container);
+        dest.container = dest.actor.items.find((i) => i.id === dest.container);
       }
     }
 
@@ -331,7 +331,7 @@ export class CurrencyTransfer extends api.HandlebarsApplicationMixin(api.Applica
 
     for (const c of this.order) amount[c] ??= 0;
 
-    if (!Object.values(amount).some((a) => a > 0))
+    if (Object.values(amount).every((a) => a <= 0))
       return void this._onFail("PF1.Application.CurrencyTransfer.Insufficient");
 
     let sourceCurrency = foundry.utils.deepClone(
@@ -418,7 +418,7 @@ export class CurrencyTransfer extends api.HandlebarsApplicationMixin(api.Applica
     const amount = {};
 
     totalAmount
-      // eslint-disable-next-line unicorn/no-array-reduce
+
       = this.order.reduce((acc, cur, idx) => {
         const minRequired = Math.min(limit[cur], Math.floor((acc % 10_000) / 10 ** (3 - idx))), // Start from left to allow clumping
           inCopper = minRequired * 10 ** (3 - idx);

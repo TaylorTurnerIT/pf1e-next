@@ -533,12 +533,10 @@ export class ActorPF extends foundry.documents.Actor {
    * @category Internal
    */
   _prepareItemFlags() {
-    const items = this.allItems;
-
     const bFlags = this.itemFlags.boolean;
     const dFlags = this.itemFlags.dictionary;
 
-    for (const item of items) {
+    for (const item of this.items) {
       if (!item.system.flags) continue;
 
       const isActive = item.isActive;
