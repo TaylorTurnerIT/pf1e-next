@@ -170,24 +170,31 @@ export class ActionUse {
   _configure() {
     const config = this.shared.config;
 
-    // Disable power attack and its ilk when inappropriate
-    if (this.action.isRanged) {
+    const isRanged = this.action.isRanged;
+
+    // Disable inappropriate features
+
+    if (isRanged) {
       config.piranhaStrike = false;
       config.powerAttack = false;
     }
+    // is Melee
     else {
       config.deadlyAim = false;
+      config.pointBlankShot = false;
+      config.rapidShot = false;
+      config.manyshot = false;
     }
 
     if (!this.action.hasDamage) {
       config.piranhaStrike = false;
       config.powerAttack = false;
       config.deadlyAim = false;
+      config.manyShot = false;
     }
 
-    if (!this.action.isRanged) {
-      config.pointBlankShot = false;
-    }
+    // @experimental
+    Hooks.callAll("pf1.action.configure", this);
   }
 
   /**
