@@ -309,7 +309,7 @@ export class ActionUse {
    */
   applyConfig() {
     const { rollData, config } = this.shared;
-    console.log(config);
+
     // TODO: No Penalty Increments
     config.rangePenalty ??= (config.rangeIncrement - 1) * config.rangeIncrementPenalty;
 

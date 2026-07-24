@@ -488,9 +488,10 @@ export class VehicleModel extends BaseActorModel {
       return void ui.notifications.warn("PF1.Error.NoActorPermissionAlt", { format: { name: actor.name } });
     }
 
+    const token = options.token ?? actor.token;
     // Add contextual notes
     const rollData = actor.getRollData();
-    const notes = await actor.getContextNotesParsed(`savingThrow.${savingThrowId}`, { rollData });
+    const genericNotes = await actor.getContextNotesParsed(`savingThrow.${savingThrowId}`, { rollData });
 
     const parts = [];
 
@@ -515,31 +516,25 @@ export class VehicleModel extends BaseActorModel {
       parts.push(`${c.value}[${label}]`);
     }
 
-    // Roll saving throw
-    const properties = [
-      {
-        header: game.i18n.localize("PF1.ConRes"),
-        value: [
-          { text: pf1.registry.conditions.get("bleed").name.toLowerCase() },
-          { text: game.i18n.localize("PF1.AbilityScore.Damage").toLowerCase() },
-          { text: game.i18n.localize("PF1.AbilityScore.Drain").toLowerCase() },
-        ],
-      },
-    ];
+    const notes = {
+      genric: genericNotes,
+      // Condition resistances
+      conditions: [
+        { text: pf1.registry.conditions.get("bleed").name },
+        { text: game.i18n.localize("PF1.AbilityScore.Damage") },
+        { text: game.i18n.localize("PF1.AbilityScore.Drain") },
+      ],
+    };
 
-    if (notes.length > 0) properties.push({ id: "generic", header: game.i18n.localize("PF1.Notes"), value: notes });
-    const label = pf1.config.savingThrows[savingThrowId]?.label;
-
-    const token = options.token ?? actor.token;
+    const saveLabel = pf1.config.savingThrows[savingThrowId]?.label;
 
     const rollOptions = {
       ...options,
       parts,
       rollData,
-      flavor: game.i18n.format("PF1.SavingThrow.RollLabel", { save: label }),
+      flavor: game.i18n.format("PF1.SavingThrow.RollLabel", { save: saveLabel }),
       subject: { save: savingThrowId },
-      chatTemplateData: { properties },
-      properties,
+      notes,
       speaker: ChatMessage.implementation.getSpeaker({ actor: this, token }),
     };
 

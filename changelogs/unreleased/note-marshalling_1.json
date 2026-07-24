@@ -1,0 +1,5 @@
+{
+  "issue": "",
+  "type": "API",
+  "message": "⚠️ `d20Roll()` and `D20RollPF.toMessage()` option `properties` deprecated in favor of `notes`."
+}

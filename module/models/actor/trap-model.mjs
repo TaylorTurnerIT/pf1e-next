@@ -286,6 +286,8 @@ export class TrapModel extends BaseActorModel {
     const rollData = actor.getRollData();
     const token = options.token ?? actor.token;
 
+    // FIXME: Missing notes
+
     // Add metadata about the skill
     const metadata = { rank: 0 };
 
@@ -294,7 +296,6 @@ export class TrapModel extends BaseActorModel {
       parts: [`(${this.getPerceptionModifier()})[${game.i18n.localize("PF1.Skills.per")}]`],
       rollData,
       flavor: game.i18n.format("PF1.Check", { type: pf1.config.skills.per.label }),
-      // chatTemplateData: { properties: props },
       compendium: { entry: pf1.config.skills.per.journal, type: "JournalEntry" },
       subject: { skill: "per" },
       speaker: ChatMessage.implementation.getSpeaker({ actor, token }),

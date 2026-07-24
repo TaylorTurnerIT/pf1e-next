@@ -521,31 +521,15 @@ export class D20RollPF extends RollPF {
    *
    * @param {object} messageData - The data object to use when creating the message
    * @param {pf1.dice.D20RollChatOptions} options - Additional options which configure how the message is created
-   * @returns {Promise<ChatMessage | object>} The created ChatMessage document, or the object of data that would be used to create one
+   * @returns {Promise<pf1.documents.ChatMessagePF | object>} The created ChatMessage document, or the object of data that would be used to create one
    */
   async toMessage(messageData = {}, options = {}) {
     if (!this._evaluated) await this.evaluate();
 
-    const rollMode = options.rollMode || game.settings.get("core", "rollMode");
+    const { notes = {} } = options;
 
-    messageData = foundry.utils.mergeObject(
-      {
-        type: "check",
-        style: CONST.CHAT_MESSAGE_STYLES.OTHER,
-        sound: options.noSound ? undefined : CONFIG.sounds.dice,
-        system: {
-          dc: this.dc,
-          reference: options.reference,
-          subject: options.subject,
-          journal: options.compendium?.entry, // Unused due to Foundry limitations
-        },
-      },
-      messageData,
-    );
-
-    // Notes
+    // @deprecated
     // Transform old property format to something appropriate for chat message data
-    const notes = options.notes ?? {};
     if (options.properties) {
       foundry.utils.logCompatibilityWarning(
         "D20RollChatOptions.properties is deprecated in favor of notes",
@@ -580,12 +564,34 @@ export class D20RollPF extends RollPF {
       }
     }
 
+    const rollMode = options.rollMode || game.settings.get("core", "rollMode");
+
+    messageData = foundry.utils.mergeObject(
+      {
+        type: "check",
+        style: CONST.CHAT_MESSAGE_STYLES.OTHER,
+        sound: options.noSound ? undefined : CONFIG.sounds.dice,
+        system: {
+          dc: this.dc,
+          reference: options.reference,
+          subject: options.subject,
+          journal: options.compendium?.entry, // Unused due to Foundry limitations
+        },
+      },
+      messageData,
+    );
+
     // Add activation cost to notes
-    // TODO (#4435): This is not very usable for module developers, it should be somewhere else (rollData perhaps?)
+    // TODO (#4435): This is not very usable for module developers, it should be somewhere else
     if (this.action?.activation) {
       // TODO (#4435): Activation cost should be added on the `rollSkill` method instead but it relies on #4615
       notes.generic ??= [];
       notes.generic.push({ text: pf1.utils.chat.parseActivationLabel(this.action.activation) });
+    }
+
+    // Remove note groups with no notes
+    for (const [key, value] of Object.entries(notes)) {
+      if (!(value?.length > 0)) delete notes[key];
     }
 
     if (!foundry.utils.isEmpty(notes)) messageData.system.notes = notes;
@@ -667,13 +673,12 @@ export class D20RollPF extends RollPF {
  *   rollMode: "gmroll", // Make roll only visible to user and GM
  * });
  * ```
- * @param {Partial<D20ActorRollOptions>} [options] - Options
+ * @param {Partial<D20RollOptions>} [options] - Options
  * @returns {Promise<D20RollResult | null>} Object defining resolved roll and the message, or null if cancelled
  */
 export async function d20Roll(options = {}) {
   const {
     staticRoll = null,
-    chatTemplateData = {},
     chatMessage = true,
     compendium,
     noSound = false,
@@ -686,6 +691,7 @@ export async function d20Roll(options = {}) {
     messageData,
     dc,
     reference,
+    notes,
     properties,
   } = options;
 
@@ -718,7 +724,7 @@ export async function d20Roll(options = {}) {
       ...messageData,
       speaker,
     },
-    { create: chatMessage, noSound, chatTemplateData, properties, compendium, subject, dc, reference, rollMode },
+    { create: chatMessage, noSound, notes, properties, compendium, subject, dc, reference, rollMode },
   );
 
   return {

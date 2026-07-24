@@ -182,7 +182,6 @@ export function registerD20RollTests() {
               {
                 rollMode: "selfroll",
                 subject: { test: true },
-                chatTemplateData: { properties: [{ header: "Tprops", value: [{ text: "proptest" }] }] },
                 noSound: true,
               },
             );

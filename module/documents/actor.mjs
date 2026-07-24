@@ -3088,13 +3088,13 @@ export class ActorPF extends foundry.documents.Actor {
 
     // Add context notes
     const rollData = this.getRollData();
-    const notes = await this.getContextNotesParsed(`skill.${skillId}`, { rollData });
+    const genericNotes = await this.getContextNotesParsed(`skill.${skillId}`, { rollData });
     if (haveParentSkill)
-      notes.push(...(await this.getContextNotesParsed(`skill.${mainSkillId}`, { rollData, all: false })));
+      genericNotes.push(...(await this.getContextNotesParsed(`skill.${mainSkillId}`, { rollData, all: false })));
 
     // Add untrained note
     if (skl.rt && !skl.rank) {
-      notes.push({ text: game.i18n.localize("PF1.Untrained") });
+      genericNotes.push({ text: game.i18n.localize("PF1.Untrained") });
     }
 
     // Add parts
@@ -3107,23 +3107,24 @@ export class ActorPF extends foundry.documents.Actor {
     for (const { value, name } of details) {
       // TODO: Ability modifier should be restored so these can be set to correctly modify the roll
       // parts.push(`${value}[${name}]`);
-      notes.push({ text: `${value} ${name}` });
+      genericNotes.push({ text: `${value} ${name}` });
     }
 
     // Add Wound Thresholds info
     if (rollData.attributes.woundThresholds?.penalty > 0) {
       const label = pf1.config.woundThresholdConditions[rollData.attributes.woundThresholds.level];
-      notes.push({ text: label });
+      genericNotes.push({ text: label });
       parts.push(`- @attributes.woundThresholds.penalty[${label}]`);
     }
 
     // Get relevant conditions if any
     const conds = this._getContextConditions(`skill.${skillId}`);
-    for (const cond of conds) notes.push({ text: cond.name });
+    for (const cond of conds) genericNotes.push({ text: cond.name });
 
-    /** @type {pf1.dice.D20RollChatOptions["properties"]} */
-    const properties = [];
-    properties.push({ id: "generic", value: notes });
+    /** @type {pf1.dice.D20RollChatOptions["notes"]} */
+    const notes = {
+      generic: genericNotes,
+    };
 
     const token = options.token ?? this.token;
 
@@ -3141,8 +3142,7 @@ export class ActorPF extends foundry.documents.Actor {
       parts,
       rollData,
       flavor: game.i18n.format("PF1.Check", { type: skl.fullName }),
-      chatTemplateData: { properties },
-      properties,
+      notes,
       compendium: { entry: pf1.config.skills[skillId]?.journal ?? skl.journal, type: "JournalEntry" },
       subject: { skill: skillId },
       actions: skl.actions,
@@ -3174,7 +3174,7 @@ export class ActorPF extends foundry.documents.Actor {
     if (actionId) {
       const action = pf1.registry.actions.skill.get(`${skillId}.${actionId}`);
       if (action) {
-        properties.push({
+        notes.push({
           id: "action",
           value: await this.getContextNotesParsed(`skillAction.${skillId}.${actionId}`, { rollData }),
         });
@@ -3427,14 +3427,15 @@ export class ActorPF extends foundry.documents.Actor {
     }
 
     // Add contextual caster level string
-    const notes = await this.getContextNotesParsed(`spell.cl.${bookId}`, { rollData });
+    const genericNotes = await this.getContextNotesParsed(`spell.cl.${bookId}`, { rollData });
 
     // Wound Threshold penalty
     const wT = this.getWoundThresholdData();
-    if (wT.valid) notes.push({ text: pf1.config.woundThresholdConditions[wT.level] });
+    if (wT.valid) genericNotes.push({ text: pf1.config.woundThresholdConditions[wT.level] });
 
-    const properties = [];
-    if (notes.length) properties.push({ id: "generic", value: notes });
+    const notes = {
+      generic: genericNotes,
+    };
 
     const token = options.token ?? this.token;
 
@@ -3444,8 +3445,7 @@ export class ActorPF extends foundry.documents.Actor {
       rollData,
       subject: { core: "cl", spellbook: bookId },
       flavor: game.i18n.localize("PF1.CasterLevel.Check"),
-      chatTemplateData: { properties },
-      properties,
+      notes,
       speaker: ChatMessage.implementation.getSpeaker({ actor: this, token }),
     };
 
@@ -3504,15 +3504,16 @@ export class ActorPF extends foundry.documents.Actor {
     srcDetails(this.getSourceDetails(`system.spells.${bookId}.concentration.total`));
 
     // Add contextual concentration string
-    const notes = await this.getContextNotesParsed(`spell.concentration.${bookId}`, { rollData });
+    const genericNotes = await this.getContextNotesParsed(`spell.concentration.${bookId}`, { rollData });
 
     // Wound Threshold penalty
     const wT = this.getWoundThresholdData();
-    if (wT.valid) notes.push({ text: game.i18n.localize(pf1.config.woundThresholdConditions[wT.level]) });
+    if (wT.valid) genericNotes.push({ text: game.i18n.localize(pf1.config.woundThresholdConditions[wT.level]) });
     // TODO: Make the penalty show separate of the CL.total.
 
-    const properties = [];
-    properties.push({ id: "generic", value: notes });
+    const notes = {
+      generic: genericNotes,
+    };
 
     const token = options.token ?? this.token;
 
@@ -3522,8 +3523,7 @@ export class ActorPF extends foundry.documents.Actor {
       rollData,
       subject: { core: "concentration", spellbook: bookId },
       flavor: game.i18n.localize("PF1.Concentration.Check.Label"),
-      chatTemplateData: { properties },
-      properties,
+      notes,
       actions: pf1.registry.actions.concentration.contents,
       speaker: ChatMessage.implementation.getSpeaker({ actor: this, token }),
     };
@@ -3545,7 +3545,7 @@ export class ActorPF extends foundry.documents.Actor {
         srcDetails(this.getSourceDetails(`system.magic.concentration.${formData.action}`));
 
         // Action Context Notes
-        properties.push({
+        notes.push({
           id: "action",
           value: await this.getContextNotesParsed(`concentration.action.${formData.action}`, {
             rollData,
@@ -3667,23 +3667,20 @@ export class ActorPF extends foundry.documents.Actor {
       options.dice = "10";
     }
 
-    const rollData = this.getRollData();
-    const properties = [];
+    const genericNotes = await this.getContextNotesParsed("init");
 
-    const notes = await this.getContextNotesParsed("init");
-    if (notes.length > 0) {
-      properties.push({ id: "generic", value: notes });
-    }
+    const notes = {
+      generic: genericNotes,
+    };
 
     const rollOptions = {
       d20: options.dice,
       ...options,
       parts,
-      rollData,
+      rollData: this.getRollData(),
       subject: { core: "init" },
       flavor: game.i18n.localize("PF1.Initiative.Label"),
-      chatTemplateData: { properties },
-      properties,
+      notes,
       speaker: ChatMessage.implementation.getSpeaker({
         actor: this,
         token,
@@ -3827,7 +3824,7 @@ export class ActorPF extends foundry.documents.Actor {
 
     // Add contextual notes
     const rollData = options.rollData || this.getRollData();
-    const notes = await this.getContextNotesParsed(`abilityChecks.${abilityId}`, { rollData });
+    const genericNotes = await this.getContextNotesParsed(`abilityChecks.${abilityId}`, { rollData });
 
     const label = pf1.config.abilities[abilityId] ?? abilityId;
 
@@ -3839,7 +3836,7 @@ export class ActorPF extends foundry.documents.Actor {
     for (const { value, name } of details) {
       // TODO: Ability modifier should be restored so these can be set to correctly modify the roll
       // parts.push(`${value}[${name}]`);
-      notes.push({ text: `${value} ${name}` });
+      genericNotes.push({ text: `${value} ${name}` });
     }
 
     // Add negative levels
@@ -3851,13 +3848,14 @@ export class ActorPF extends foundry.documents.Actor {
     // Wound Threshold penalty
     if (rollData.attributes.woundThresholds.penalty > 0) {
       const label = pf1.config.woundThresholdConditions[rollData.attributes.woundThresholds.level];
-      notes.push({ text: label });
+      genericNotes.push({ text: label });
       parts.push(`-@attributes.woundThresholds.penalty[${label}]`);
     }
 
-    /** @type {pf1.dice.D20RollChatOptions["properties"]} */
-    const properties = [];
-    properties.push({ id: "generic", value: notes });
+    /** @type {pf1.dice.D20RollChatOptions["notes"]} */
+    const notes = {
+      generic: genericNotes,
+    };
 
     const token = options.token ?? this.token;
 
@@ -3867,8 +3865,7 @@ export class ActorPF extends foundry.documents.Actor {
       rollData,
       flavor: game.i18n.format("PF1.Check", { type: label }),
       subject: { ability: abilityId },
-      chatTemplateData: { properties },
-      properties,
+      notes,
       speaker: ChatMessage.implementation.getSpeaker({ actor: this, token }),
       actions: Object.values(pf1.registry.actions.ability.getAbility(abilityId)),
       action: options.action,
@@ -3891,7 +3888,7 @@ export class ActorPF extends foundry.documents.Actor {
     const actionId = rollOptions.skipDialog ? options.action : rollOptions.formData?.action;
 
     // Gather Skill Actions Context notes
-    properties.push({
+    notes.push({
       id: "action",
       value: await this.getContextNotesParsed(`abilityAction.${abilityId}.${actionId}`, { rollData }),
     });

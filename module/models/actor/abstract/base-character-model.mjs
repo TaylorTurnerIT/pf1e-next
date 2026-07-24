@@ -2730,7 +2730,7 @@ export class BaseCharacterModel extends BaseActorModel {
 
     // Add contextual notes
     const rollData = actor.getRollData();
-    const notes = await actor.getContextNotesParsed(`savingThrow.${saveId}`, { rollData });
+    const genericNotes = await actor.getContextNotesParsed(`savingThrow.${saveId}`, { rollData });
 
     const parts = [];
 
@@ -2757,16 +2757,24 @@ export class BaseCharacterModel extends BaseActorModel {
     // Wound Threshold penalty
     if (rollData.attributes.woundThresholds.penalty > 0) {
       const label = pf1.config.woundThresholdConditions[rollData.attributes.woundThresholds.level];
-      notes.push({ text: label });
+      genericNotes.push({ text: label });
       parts.push(`- @attributes.woundThresholds.penalty[${label}]`);
     }
 
     // Get relevant conditions if any
     const conditions = actor._getContextConditions(`savingThrow.${saveId}`);
-    for (const cond of conditions) notes.push({ text: cond.name });
+    for (const cond of conditions) genericNotes.push({ text: cond.name });
 
-    const properties = actor.getDefenseHeaders({ damageResistances: false, damageVulnerabilities: false });
-    if (notes.length > 0) properties.push({ id: "generic", header: game.i18n.localize("PF1.Notes"), value: notes });
+    const notes = {
+      generic: genericNotes,
+    };
+
+    // TODO: Convert getDefenseHeaders() to produce proper notes
+    const defenseNotes = actor.getDefenseHeaders({ damageResistances: false, damageVulnerabilities: false });
+    for (const prop of defenseNotes) {
+      notes[prop.id] = prop.value;
+    }
+
     const label = pf1.config.savingThrows[saveId]?.label;
 
     const token = options.token ?? actor.token;
@@ -2777,8 +2785,7 @@ export class BaseCharacterModel extends BaseActorModel {
       rollData,
       flavor: game.i18n.format("PF1.SavingThrow.RollLabel", { save: label }),
       subject: { save: saveId },
-      chatTemplateData: { properties },
-      properties,
+      notes,
       speaker: ChatMessage.implementation.getSpeaker({ actor, token }),
     };
 

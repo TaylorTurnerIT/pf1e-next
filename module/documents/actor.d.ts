@@ -642,8 +642,8 @@ declare module "./actor.mjs" {
 
 export interface ActorRollOptions
   extends Omit<
-    pf1.dice.D20ActorRollOptions,
-    "rollData" | "parts" | "subject" | "flavor" | "chatTemplateData" | "compendium" | "speaker"
+    pf1.dice.D20RollOptions,
+    "rollData" | "parts" | "subject" | "flavor" | "compendium" | "speaker"
   > {
   /**
    * Whether this is a maneuver and its id.
