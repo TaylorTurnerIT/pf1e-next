@@ -48,9 +48,8 @@
 
     /* Align with <input> fields */
     .traits-list,
-    .trait-fields .placeholder,
     .trait-fields label.checkbox {
-      margin-right: 0.3rem;
+      margin-right: 0.5rem;
     }
 
     input[type="checkbox"] {

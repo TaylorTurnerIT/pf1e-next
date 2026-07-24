@@ -43,7 +43,7 @@
         {{#each labels.senses}}
         <li class="tag tag-id-{{cssId}}">{{label}}</li>
         {{else}}
-        <span class="placeholder">{{localize "PF1.NonApplicable"}}</span>
+          <span class="placeholder">{{localize "PF1.None"}}</span>
         {{/each}}
       </ul>
     </div>
@@ -77,6 +77,8 @@
       <ul class="traits-list tooltip tag-list">
       {{#each traits.eres}}
         <li class="tag tag-id-{{@key}}">{{this}}</li>
+      {{else}}
+        <span class="placeholder">{{localize "PF1.None"}}</span>
       {{/each}}
       </ul>
     </div>
@@ -89,6 +91,8 @@
       <ul class="traits-list tooltip tag-list">
         {{#each traits.dr}}
           <li class="tag tag-id-{{@key}}">{{this}}</li>
+        {{else}}
+          <span class="placeholder">{{localize "PF1.None"}}</span>
         {{/each}}
       </ul>
     </div>
@@ -101,6 +105,8 @@
       <ul class="traits-list tag-list">
       {{#each traits.di.selected}}
         <li class="tag tag-id-{{cssId}}">{{label}}</li>
+      {{else}}
+        <span class="placeholder">{{localize "PF1.None"}}</span>
       {{/each}}
       </ul>
     </div>
@@ -120,6 +126,8 @@
       <ul class="traits-list tag-list">
       {{#each traits.dv.selected}}
         <li class="tag tag-id-{{cssId}}">{{label}}</li>
+      {{else}}
+        <span class="placeholder">{{localize "PF1.None"}}</span>
       {{/each}}
       </ul>
     </div>
@@ -139,6 +147,8 @@
       <ul class="traits-list tag-list">
       {{#each traits.ci.selected}}
         <li class="tag tag-id-{{cssId}}">{{label}}</li>
+      {{else}}
+        <span class="placeholder">{{localize "PF1.None"}}</span>
       {{/each}}
       </ul>
     </div>
@@ -151,6 +161,8 @@
       <ul class="traits-list tag-list">
       {{#each traits.languages.selected}}
         <li class="tag tag-id-{{cssId}}">{{label}}</li>
+      {{else}}
+        <span class="placeholder">{{localize "PF1.None"}}</span>
       {{/each}}
       </ul>
     </div>
@@ -164,6 +176,8 @@
         <ul class="traits-list tag-list">
         {{#each traits.weaponProf.selected}}
           <li class="tag tag-id-{{cssId}}">{{label}}</li>
+        {{else}}
+          <span class="placeholder">{{localize "PF1.None"}}</span>
         {{/each}}
         </ul>
       </div>
@@ -176,6 +190,8 @@
         <ul class="traits-list tag-list">
         {{#each traits.armorProf.selected}}
           <li class="tag tag-id-{{cssId}}">{{label}}</li>
+        {{else}}
+          <span class="placeholder">{{localize "PF1.None"}}</span>
         {{/each}}
         </ul>
       </div>
