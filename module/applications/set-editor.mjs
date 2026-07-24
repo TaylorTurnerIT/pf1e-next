@@ -100,7 +100,7 @@ export class SetEditor extends HandlebarsApplicationMixin(Application) {
     /**
      * List of packs based on the Document type
      *
-     * @type {CompendiumCollection[]}
+     * @type {foundry.documents.collections.CompendiumCollection<pf1.documents.ItemPF>[]}
      */
     const packs = game.packs.filter((p) => p.metadata.type === this.document.documentName);
 
@@ -109,7 +109,7 @@ export class SetEditor extends HandlebarsApplicationMixin(Application) {
     // TODO: Add progress bar for slow fetches
     for (const pack of packs) {
       const packDocuments = await pack.getIndex({ fields: ["system.subType", this.options.path] });
-      const documentName = pack.metadata.documentName;
+      const documentName = pack.documentName;
 
       /**
        * Some item types such as {@link pf1.models.item.FeatModel Feats} rely on the item.type to set the subType
