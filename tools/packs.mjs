@@ -583,8 +583,17 @@ function sanitizeActiveEffect(ae) {
   delete ae.duration?.startTime;
 
   delete ae.description;
+}
 
-  return ae;
+/**
+ * Clean Macro document entry
+ *
+ * @param {object} macro - Macro data
+ */
+function sanitizeMacro(macro) {
+  delete macro.author; // Meaningless for end users
+  delete macro.scope; // No purpose
+  delete macro.sort; // Content is not manually sorted
 }
 
 /**
@@ -708,6 +717,9 @@ function sanitizePackEntry(entry, documentType = "", { childDocument = false, pa
       if (!entry.documentUuid) delete entry.documentUuid;
       if (!entry.description) delete entry.description;
       utils.cullEmpty(entry);
+      break;
+    case "Macro":
+      sanitizeMacro(entry);
       break;
   }
 
