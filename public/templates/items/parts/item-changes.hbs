@@ -197,6 +197,8 @@
     {{~> "systems/pf1/templates/items/parts/item-proficiencies.hbs"}}
 
     {{!-- Creature Type --}}
+    {{#unless hideCreatureType}}
     {{~> "systems/pf1/templates/items/parts/item-creature-type.hbs"}}
+    {{/unless}}
   </div>
 </section>

@@ -84,6 +84,24 @@ export class RaceSheetPF extends ItemSheetPF {
   }
 
   /**
+   * @hidden
+   * @param {keyof typeof this.constructor.PARTS} partId
+   * @param {Awaited<ReturnType<typeof this._prepareContext>} context
+   * @param {object} options
+   */
+  async _preparePartContext(partId, context, options) {
+    context = await super._preparePartContext(partId, context, options);
+
+    switch (partId) {
+      case "changes":
+        context.hideCreatureType = true; // Displayed on details tab
+        break;
+    }
+
+    return context;
+  }
+
+  /**
    * Edit Movement Speeds
    *
    * @private

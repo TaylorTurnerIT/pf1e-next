@@ -1,6 +1,28 @@
 <section class="tab details {{tabs.primary.details.cssClass}}" data-group="primary" data-tab="details">
   {{!-- Creature Type --}}
-  {{~> "systems/pf1/templates/items/parts/item-creature-type.hbs"}}
+  <div class="form-group creature-type">
+    <label>{{localize "PF1.CreatureType.many"}}</label>
+    <div class="form-fields">
+      <ul class="traits-list tag-list">
+        {{#each @root.traits.creatureTypes.selected}}
+          <li class="tag type-id-{{cssId}}">{{label}}</li>
+        {{/each}}
+      </ul>
+      <a class="trait-selector" data-action="editTraits" data-title="PF1.CreatureType.many" data-options="creatureTypes" data-for="system.creatureTypes"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+    </div>
+  </div>
+
+  <div class="form-group creature-sub-type">
+    <label>{{localize "PF1.CreatureSubtype.many"}}</label>
+    <div class="form-fields">
+      <ul class="traits-list tag-list">
+        {{#each @root.traits.creatureSubtypes.selected}}
+          <li class="tag type-id-{{cssId}}">{{label}}</li>
+        {{/each}}
+      </ul>
+      <a class="trait-selector" data-action="editTraits" data-title="PF1.CreatureSubtype.many" data-options="creatureSubtypes" data-for="system.creatureSubtypes"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+    </div>
+  </div>
 
   {{!-- Race Size --}}
   {{> "systems/pf1/templates/items/parts/item-size.hbs" allowAutoResizing=false}}
