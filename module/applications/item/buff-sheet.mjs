@@ -67,10 +67,4 @@ export class BuffSheetPF extends ActionItemSheetPF {
 
     return context;
   }
-
-  async _preparePartContext(partId, context, options) {
-    context = await super._preparePartContext(partId, context, options);
-
-    return context;
-  }
 }

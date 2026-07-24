@@ -94,6 +94,10 @@
     .item-list {
       overflow: visible;
     }
+
+    .item-controls {
+      flex: 0 80px;
+    }
   }
 
   select {

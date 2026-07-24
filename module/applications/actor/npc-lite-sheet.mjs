@@ -87,7 +87,25 @@ export class NPCLiteSheetPF extends NPCSheetPF {
     return context;
   }
 
-  _prepareItems(context) {
+  /**
+   * @hidden
+   * @param {keyof typeof this.constructor.PARTS} partId
+   * @param {Awaited<ReturnType<typeof this._prepareContext>} context
+   * @param {object} options
+   */
+  async _preparePartContext(partId, context, options) {
+    context = await super._preparePartContext(partId, context, options);
+
+    switch (partId) {
+      case "summary":
+        this._prepareItems(context, options);
+        break;
+    }
+
+    return context;
+  }
+
+  _prepareItems(context, options) {
     super._prepareItems(context);
 
     const attackSections = Object.values(pf1.config.sheetSections.combatlite)
