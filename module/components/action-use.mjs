@@ -59,6 +59,7 @@ export class ActionUse {
 
     this._initialize();
     this._configure();
+    this._validate();
 
     this._addDeprecations();
   }
@@ -193,8 +194,23 @@ export class ActionUse {
       config.manyShot = false;
     }
 
+    if (this.item.system.capabilities?.canFinesse !== true) config.piranhaStrike = false;
+    if (config.powerAttack && config.piranhaStrike) config.piranhaStrike = false;
+
     // @experimental
     Hooks.callAll("pf1.action.configure", this);
+  }
+
+  /**
+   * Validate configuration
+   */
+  _validate() {
+    const { config } = this.shared;
+
+    const { powerAttack, piranhaStrike, deadlyAim } = config;
+    if ([powerAttack, piranhaStrike, deadlyAim].filter(Boolean).length > 1) {
+      console.error("Multiple Power Attack-like features enabled:", { powerAttack, piranhaStrike, deadlyAim });
+    }
   }
 
   /**

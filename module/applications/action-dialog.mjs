@@ -268,6 +268,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     const hasAttack = action.hasAttack;
     const hasDamage = action.hasDamage;
 
+    /** @type {Record<string, {value:boolean,enabled:boolean,disabled:boolean}>} */
     const features = Object.create(null);
     for (const f of pf1.config.attackFlags) {
       features[f] = {
@@ -348,6 +349,11 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
           label: "PF1.Misc.Label",
           entries: [],
           empty: true,
+        },
+        feats: {
+          label: "PF1.Subtypes.Item.feat.feat.many",
+          entries: [],
+          empty: false,
         },
       },
     };
@@ -453,15 +459,16 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   }
 
   /**
-   * @param {Awaited<ReturnType<ThisParameterType_prepareContext>>} context
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
    * @param options
    */
   _prepareFlags(context, options) {
-    const entries = context.flags.misc.entries;
+    const misc = context.flags.misc.entries;
+    const feats = context.flags.feats.entries;
     const { features } = context;
 
     if (context.isMelee && context.hasAttack) {
-      entries.push({
+      misc.push({
         label: "PF1.Flanking",
         name: "flanking",
         value: features.flanking.value,
@@ -479,7 +486,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     }
 
     if (context.hasAttack && features.haste.enabled) {
-      entries.push({
+      misc.push({
         label: "PF1.ChangeFlags.haste",
         name: "haste",
         value: features.haste.value,
@@ -487,7 +494,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     }
 
     if (context.hasAttack && context.touchToggle) {
-      entries.push({
+      misc.push({
         label: "PF1.TouchAttackShort",
         name: "touch",
         value: context.draft.touch,
@@ -496,45 +503,45 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
 
     if (context.isMeleeWeaponAttackAction) {
       if (features.powerAttack.enabled) {
-        features.push({
-          label: "PF1.PowerAttack",
+        feats.push({
+          label: "PF1.ChangeFlags.powerAttack",
           name: "powerAttack",
-          vaue: features.powerAttack.value,
+          value: features.powerAttack.value,
         });
       }
       else if (features.piranhaStrike.enabled) {
-        features.push({
+        feats.push({
           label: "PF1.ChangeFlags.piranhaStrike",
           name: "piranhaStrike",
-          vaue: features.piranhaStrike.value,
+          value: features.piranhaStrike.value,
         });
       }
     }
 
     if (context.isRangedWeaponAttackAction) {
       if (features.deadlyAim.enabled) {
-        entries.push({
+        feats.push({
           label: "PF1.ChangeFlags.deadlyAim",
           name: "deadlyAim",
           value: features.deadlyAim.value,
         });
       }
       if (features.manyshot.enabled) {
-        entries.push({
+        feats.push({
           label: "PF1.ChangeFlags.manyshot",
           name: "manyshot",
           value: features.manyshot.value,
         });
       }
       if (features.rapidShot.enabled) {
-        entries.push({
+        feats.push({
           label: "PF1.ChangeFlags.rapidShot",
           name: "rapidShot",
           value: features.rapidShot.value,
         });
       }
       if (features.pointBlankShot.enabled) {
-        entries.push({
+        feats.push({
           label: "PF1.ChangeFlags.pointBlankShot",
           name: "pointBlankShot",
           value: features.pointBlankShot.value,
@@ -544,7 +551,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     }
 
     if (context.isNaturalAttack) {
-      entries.push({
+      misc.push({
         label: "PF1.NaturalAttack.Primary",
         name: "primaryAttack",
         value: context.draft.primaryAttack,
@@ -676,6 +683,8 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
 
     this._refreshAttackBonuses();
 
+    this.actionUse._validate();
+
     this.render({ parts: ["main"] });
   }
 
@@ -716,9 +725,8 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
    *
    * @param {PointerEvent} event
    * @param {HTMLElement} target
-   * @param {boolean} render - Re-render after
    */
-  _onToggleFlag(event, target, render = false) {
+  _onToggleFlag(event, target) {
     event.preventDefault();
 
     const name = target.name;
@@ -743,8 +751,6 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
         this.shared.config.damageAbilityMultiplier = this.damageMult;
         break;
     }
-
-    if (render) this.render({ parts: ["main"] });
   }
 
   LABELS = {
@@ -789,8 +795,6 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     event.preventDefault();
 
     this.conditionals[target.name].enabled = target.checked === true;
-
-    this.render({ parts: ["main"] });
   }
 
   // TODO: Use only one tracker
@@ -994,8 +998,6 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
         foundry.utils.setProperty(this.rollData, "action.held", target.value);
         break;
     }
-
-    this.render({ parts: ["main"] });
   }
 
   initAttacks() {

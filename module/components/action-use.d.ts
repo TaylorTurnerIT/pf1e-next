@@ -10,7 +10,7 @@ declare global {
     /**
      * d20 roll override
      */
-    d20?: string;
+    dice?: string;
     /**
      * Full attack
      */
@@ -30,19 +30,29 @@ declare global {
     primaryAttack: boolean;
     damageAbilityMultiplier: number | null;
     skipAttacks: number;
+
     powerAttack: boolean;
+    piranhaStrike: boolean;
+    deadlyAim: boolean;
+
     haste: boolean;
+
     manyshot: boolean;
     rapidShot: boolean;
     pointBlankShot: boolean;
+
     rangeIncrement: number;
     rangeIncrementPenalty: number;
     rangePenalty: number;
+
     touch: boolean;
+
     flanking: boolean;
     highGround: boolean;
     charge: boolean;
+
     clCheck: boolean;
+
     measureTemplate: boolean;
   };
 }
