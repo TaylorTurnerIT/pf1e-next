@@ -2,7 +2,6 @@ _id: mL9k7wUzzFbj1NmY
 _key: '!macros!mL9k7wUzzFbj1NmY'
 _stats:
   coreVersion: '14.365'
-author: T9i9xVjdkHeFZC72
 command: >-
   /**
    * Prompt for Skill to roll.
@@ -81,6 +80,4 @@ command: >-
   });
 img: systems/pf1/icons/feats/skill-focus.jpg
 name: Roll Skill
-scope: global
-sort: 0
 type: script

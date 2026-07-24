@@ -2,7 +2,6 @@ _id: 8VcUUx7d4TX4WTkt
 _key: '!macros!8VcUUx7d4TX4WTkt'
 _stats:
   coreVersion: '14.365'
-author: null
 command: >-
   /**
    * Award XP to selected actors, or to preconfigured actors.
@@ -28,6 +27,4 @@ command: >-
   new pf1.applications.ExperienceDistributor({ actors }).render(true);
 img: icons/svg/book.svg
 name: Award XP
-scope: global
-sort: 0
 type: script

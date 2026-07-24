@@ -2,7 +2,6 @@ _id: 1l7Iw6xRgx8OMnJH
 _key: '!macros!1l7Iw6xRgx8OMnJH'
 _stats:
   coreVersion: '14.365'
-author: null
 command: >-
   /**
    * Calculate Spellbook Total Value
@@ -163,6 +162,4 @@ command: >-
   });
 img: icons/sundries/books/book-embossed-jewel-gold-purple.webp
 name: Calculate Spellbook Price
-scope: global
-sort: 0
 type: script

@@ -2,7 +2,6 @@ _id: ON7b8yS1lcBxkMuo
 _key: '!macros!ON7b8yS1lcBxkMuo'
 _stats:
   coreVersion: '14.365'
-author: T9i9xVjdkHeFZC72
 command: >-
   /**
    * Prompt for Saving Throw to roll.
@@ -55,6 +54,4 @@ command: >-
   if (save) rollSaves(save);
 img: systems/pf1/icons/feats/diehard.jpg
 name: Roll Saving Throw
-scope: global
-sort: 0
 type: script

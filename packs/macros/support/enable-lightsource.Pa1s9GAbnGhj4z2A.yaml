@@ -2,7 +2,6 @@ _id: Pa1s9GAbnGhj4z2A
 _key: '!macros!Pa1s9GAbnGhj4z2A'
 _stats:
   coreVersion: '14.365'
-author: 7g2zIRNTxJZd63Ne
 command: >-
   /**
    * Light source
@@ -48,6 +47,4 @@ command: >-
 folder: I3Xz8WUKpr0lUWpF
 img: icons/sundries/lights/lantern-iron-lit-yellow.webp
 name: Enable Lightsource
-scope: global
-sort: 0
 type: script
