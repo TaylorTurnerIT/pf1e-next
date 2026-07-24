@@ -76,13 +76,6 @@ export class LootModel extends PhysicalItemModel {
 
   // DATA PREPARATION
 
-  /** @override */
-  prepareBaseData() {
-    super.prepareBaseData();
-
-    this.subType ||= "misc";
-  }
-
   // SYSTEM GETTER OVERRIDES
 
   /** @inheritDoc */

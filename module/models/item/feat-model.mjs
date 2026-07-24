@@ -103,7 +103,6 @@ export class FeatModel extends ActionItemModel {
   prepareBaseData() {
     super.prepareBaseData();
 
-    this.subType ||= "feat";
     this.abilityType ||= "na";
 
     this.inherited ??= false;

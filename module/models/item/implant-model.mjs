@@ -105,8 +105,6 @@ export class ImplantModel extends PhysicalItemModel {
   prepareBaseData() {
     super.prepareBaseData();
 
-    this.subType ||= "cybertech";
-
     this.implanted ??= false;
     this.slot ??= "none";
     this.nonlethal ??= false;

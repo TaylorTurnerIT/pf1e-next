@@ -137,7 +137,6 @@ export class WeaponModel extends PhysicalItemModel {
   prepareBaseData() {
     super.prepareBaseData();
 
-    this.subType ||= "simple";
     this.weaponSubtype ??= "light";
 
     this.hands ??= 1;

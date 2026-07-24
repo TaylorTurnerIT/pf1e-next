@@ -46,7 +46,6 @@ export class AmmoModel extends PhysicalItemModel {
   prepareBaseData() {
     super.prepareBaseData();
 
-    this.subType ||= "arrow";
     this.abundant ??= false;
     this.masterwork ??= false;
     this.recoverChance ??= null;

@@ -147,8 +147,6 @@ export class AttackModel extends ActionItemModel {
   prepareBaseData() {
     super.prepareBaseData();
 
-    this.subType ||= "misc";
-
     this.proficient ??= false;
     this.broken ??= false;
     this.held ??= "1h";

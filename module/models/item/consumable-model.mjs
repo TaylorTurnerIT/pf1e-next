@@ -47,13 +47,6 @@ export class ConsumableModel extends PhysicalItemModel {
     return null;
   }
 
-  /** @override */
-  prepareBaseData() {
-    super.prepareBaseData();
-
-    this.subType ||= "potion";
-  }
-
   /** @inheritDoc */
   static pruneData(source) {
     if (source.uses) {

@@ -1197,21 +1197,30 @@ export function limitPrecision(number, decimals = 2, method = "floor") {
 /**
  * Tests if two items are in same sub-group.
  *
- * This does not test main grouping (that is, item type itself).
+ * Generally categorizes items by subtype though spells are categorized by same spellbook (if on actor) and level.
  *
- * @param {pf1.documents.ItemPF} item0 - First item to test
- * @param {pf1.documents.ItemPF} item1 - Second item to test
+ * @param {pf1.documents.ItemPF | object} item0 - First item to test
+ * @param {pf1.documents.ItemPF | object} item1 - Second item to test
  * @returns {boolean} - Equivalency
  */
 export function isItemSameSubGroup(item0, item1) {
+  if (item0.type !== item1.type) return false;
+
   if (item0.type === "spell") {
-    // Spells sort by spell level instead of subtype
-    return item0.system.spellbook === item1.system.spellbook && item0.system.level === item1.system.level;
+    // Compare spellbooks only for documents with actor
+    if (item0.actor && item0.system.spellbook !== item1.system.spellbook) return false;
+
+    // Otherwise check level
+    return item0.system.level === item1.system.level;
   }
 
-  if (item0.subType) return item0.subType === item1.subType;
+  const i0subtype = item0.system.subType || CONFIG.Item.dataModels[item0.type].schema.getInitialValue().subType;
 
-  // Assume everything else is only categorized by main type
+  if (i0subtype) {
+    const i1subtype = item1.system.subType || CONFIG.Item.dataModels[item1.type].schema.getInitialValue().subType;
+    return i0subtype === i1subtype;
+  }
+
   return true;
 }
 
