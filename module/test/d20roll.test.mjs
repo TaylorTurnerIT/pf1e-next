@@ -2,7 +2,7 @@
  * Create and evaluate D20RollPF instance
  *
  * @param {string} formula - Formula
- * @param {Partial<RollTerm.EvaluationOptions> & D20RollConstructorOptions & {rollData?: object}} [options] - Roll options
+ * @param {Partial<RollTerm.EvaluationOptions> & pf1.dice.D20RollConstructorOptions & {rollData?: object}} [options] - Roll options
  * @returns {Promise<D20RollPF>} - Resulting roll
  */
 async function rollD20(formula, options = {}) {

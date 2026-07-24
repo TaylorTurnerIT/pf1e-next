@@ -1,6 +1,23 @@
 export {};
 
-interface D20RollConstructorOptions extends RollTerm.EvaluationOptions, Pick<D20RollChatOptions, "subject"> {
+declare module "./d20roll.mjs" {
+  interface D20RollPF {
+    /**
+     * @hidden
+     */
+    constructor: typeof D20RollPF;
+
+    /**
+     * Temporary context info.
+     */
+    context: {
+      speaker: object;
+    };
+  }
+
+  interface D20RollOptions extends D20RollConstructorOptions, Pick<pf1.dice.D20RollChatOptions, "rollMode"> {}
+
+  export interface D20RollConstructorOptions extends RollTerm.EvaluationOptions, Pick<pf1.dice.D20RollChatOptions, "subject"> {
   /**
    * The number on the d20 that is considered a critical success.
    *
@@ -50,16 +67,26 @@ interface D20RollConstructorOptions extends RollTerm.EvaluationOptions, Pick<D20
   action?: string;
 }
 
-interface D20RollOptions extends D20RollConstructorOptions, Pick<D20RollChatOptions, "rollMode"> {}
+  type D20RollResult = {
+    /**
+     * Resolved roll
+     */
+    roll: pf1.dice.D20RollPF;
+    /**
+     * Chat message instance or data for creating it.
+     */
+    message: pf1.documents.ChatMessagePF | object;
+  };
 
-interface D20RollContext {
-  /**
-   * Speaker data
-   */
-  speaker?: foundry.data.ChatMessageData["_source"]["speaker"];
-}
+  type D20RollContext = {
+    /**
+     * Speaker data
+     */
+    speaker?: foundry.documents.ChatMessageData["_source"]["speaker"];
+  }
 
-interface D20RollChatOptions {
+
+  export interface D20RollChatOptions {
   /**
    * The template used to render the chat message.
    *
@@ -118,9 +145,9 @@ interface D20RollChatOptions {
   properties?: Array<{ id: string; header: string; value?: Array<{ text: string; source?: string }> }>;
 }
 
-interface D20ActorRollOptions
+export interface D20ActorRollOptions
   extends Pick<D20RollConstructorOptions, "flavor" | "bonus" | "staticRoll" | "action">,
-    Pick<D20RollChatOptions, "noSound" | "compendium" | "rollMode" | "chatTemplateData" | "subject" | "speaker"> {
+    Pick<pf1.dice.D20RollChatOptions, "noSound" | "compendium" | "rollMode" | "chatTemplateData" | "subject" | "speaker"> {
   /**
    * Data object the roll is evaluated against.
    *
@@ -180,38 +207,4 @@ interface D20ActorRollOptions
   formData?: pf1.dice.dialog.PromptFormData;
 }
 
-interface ActorRollOptions
-  extends Omit<
-    D20ActorRollOptions,
-    "rollData" | "parts" | "subject" | "flavor" | "chatTemplateData" | "compendium" | "speaker"
-  > {
-  /**
-   * Whether this is a maneuver and its id.
-   */
-  maneuver?: string | boolean | null;
-
-  /**
-   * Spell level
-   */
-  sl?: number;
-}
-
-declare module "./d20roll.mjs" {
-  interface D20RollPF {
-    /**
-     * @hidden
-     */
-    constructor: typeof D20RollPF;
-  }
-
-  type D20RollResult = {
-    /**
-     * Resolved roll
-     */
-    roll: pf1.dice.D20RollPF;
-    /**
-     * Chat message instance or data for creating it.
-     */
-    message: pf1.documents.ChatMessagePF | object;
-  };
 }

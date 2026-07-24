@@ -2719,7 +2719,7 @@ export class BaseCharacterModel extends BaseActorModel {
    * ```
    *
    * @param {SaveId} saveId - Identifier for saving throw type.
-   * @param {ActorRollOptions} [options={}] - Roll options.
+   * @param {pf1.documents.ActorRollOptions} [options={}] - Roll options.
    * @returns {Promise<pf1.documents.ChatMessagePF | object | void>} - The chat message if one was created, or its data if not. `void` if the roll was cancelled.
    */
   async rollSave(saveId, options = {}) {

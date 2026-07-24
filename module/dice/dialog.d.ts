@@ -2,13 +2,13 @@ export {};
 
 declare module "./dialog.mjs" {
   type PromptOptions = Pick<
-    D20ActorRollOptions,
+    pf1.dice.D20ActorRollOptions,
     "bonus" | "dc" | "action" | "actions" | "subject" | "staticRoll" | "flavor" | "speaker"
   > & {
     /**
      * The title of the dialog window.
      *
-     * @defaultValue {@link D20RollConstructorOptions.flavor}
+     * Defaults to D20Roll flavor
      */
     title?: string;
 

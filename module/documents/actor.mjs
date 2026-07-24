@@ -3069,7 +3069,7 @@ export class ActorPF extends foundry.documents.Actor {
    * @todo Move most functionality to datamodels
    *
    * @param {string} skillId - The skill id (e.g. "per", "prf.prf1", or "crf.alchemy")
-   * @param {ActorRollOptions} [options={}] - Options which configure how the skill check is rolled
+   * @param {pf1.documents.ActorRollOptions} [options={}] - Options which configure how the skill check is rolled
    * @returns {ReturnType<typeof pf1.dice.d20Roll>} Object with roll and message properties, or null if cancelled.
    */
   async rollSkill(skillId, options = {}) {
@@ -3121,7 +3121,7 @@ export class ActorPF extends foundry.documents.Actor {
     const conds = this._getContextConditions(`skill.${skillId}`);
     for (const cond of conds) notes.push({ text: cond.name });
 
-    /** @type {D20RollChatOptions["properties"]} */
+    /** @type {pf1.dice.D20RollChatOptions["properties"]} */
     const properties = [];
     properties.push({ id: "generic", value: notes });
 
@@ -3221,7 +3221,7 @@ export class ActorPF extends foundry.documents.Actor {
    * @todo Move most functionality to datamodels
    *
    * @category User
-   * @param {ActorRollOptions} [options] - Additional options
+   * @param {pf1.documents.ActorRollOptions} [options] - Additional options
    * @returns {ReturnType<typeof pf1.dice.d20Roll>} Object with roll and message properties, or null if cancelled.
    */
   async rollBAB(options = {}) {
@@ -3286,7 +3286,7 @@ export class ActorPF extends foundry.documents.Actor {
    * ```
    *
    * @category User
-   * @param {ActorRollOptions} [options={}] - Roll options
+   * @param {pf1.documents.ActorRollOptions} [options={}] - Roll options
    * @param {boolean | string} [options.maneuver=false] - Whether this is weapon or maneuver check.
    * @param {boolean} [options.ranged=false] - Melee or ranged.
    * @param {boolean} [options.ability] - Attack ability. If not defined, appropriate one is chosen based on the ranged option. Set to null to disable.
@@ -3402,7 +3402,7 @@ export class ActorPF extends foundry.documents.Actor {
    *
    * @category User
    * @param {string} bookId Spellbook identifier
-   * @param {ActorRollOptions} [options={}] Roll options
+   * @param {pf1.documents.ActorRollOptions} [options={}] Roll options
    * @returns {ReturnType<typeof pf1.dice.d20Roll>} Object with roll and message properties, or null if cancelled.
    */
   async rollCL(bookId, options = {}) {
@@ -3477,7 +3477,7 @@ export class ActorPF extends foundry.documents.Actor {
    *
    * @category User
    * @param {string} bookId Spellbook identifier
-   * @param {ActorRollOptions} [options={}] Roll options
+   * @param {pf1.documents.ActorRollOptions} [options={}] Roll options
    * @returns {ReturnType<typeof pf1.dice.d20Roll>} Object with roll and message properties, or null if cancelled.
    */
   async rollConcentration(bookId, options = {}) {
@@ -3799,7 +3799,7 @@ export class ActorPF extends foundry.documents.Actor {
    * @deprecated - In favor of `actor.system.rollSave()`.
    * @category Deprecated
    * @param {SaveId} saveId Identifier for saving throw type.
-   * @param {ActorRollOptions} [options={}] Roll options.
+   * @param {pf1.documents.ActorRollOptions} [options={}] Roll options.
    * @returns {ReturnType<typeof pf1.dice.d20Roll>} Object with roll and message properties, or null if cancelled.
    */
   async rollSavingThrow(saveId, options = {}) {
@@ -3817,7 +3817,7 @@ export class ActorPF extends foundry.documents.Actor {
    *
    * @category User
    * @param {AbilityId} abilityId - The ability ID (e.g. "str")
-   * @param {ActorRollOptions} [options={}] - Additional options
+   * @param {pf1.documents.ActorRollOptions} [options={}] - Additional options
    * @returns {ReturnType<typeof pf1.dice.d20Roll>} Object with roll and message properties, or null if cancelled.
    */
   async rollAbilityTest(abilityId, options = {}) {
@@ -3855,7 +3855,7 @@ export class ActorPF extends foundry.documents.Actor {
       parts.push(`-@attributes.woundThresholds.penalty[${label}]`);
     }
 
-    /** @type {D20RollChatOptions["properties"]} */
+    /** @type {pf1.dice.D20RollChatOptions["properties"]} */
     const properties = [];
     properties.push({ id: "generic", value: notes });
 

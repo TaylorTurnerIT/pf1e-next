@@ -17,8 +17,8 @@ export class D20RollPF extends RollPF {
   /**
    * @param {string} formula - The roll formula to parse
    * @param {object} [data] - The data object against which to parse attributes within the formula
-   * @param {Partial<D20RollConstructorOptions>} [options] - Options
-   * @param {D20RollContext} [context] - Context
+   * @param {Partial<pf1.dice.D20RollConstructorOptions>} [options] - Options
+   * @param {D20RollPF["context"]} [context] - Context
    */
   constructor(formula, data, options = {}, context = {}) {
     super(formula, data, options);
@@ -520,7 +520,7 @@ export class D20RollPF extends RollPF {
    * This function can either create a ChatMessage (by default) or return the data object that would be used to create one.
    *
    * @param {object} messageData - The data object to use when creating the message
-   * @param {D20RollChatOptions} options - Additional options which configure how the message is created
+   * @param {pf1.dice.D20RollChatOptions} options - Additional options which configure how the message is created
    * @returns {Promise<ChatMessage | object>} The created ChatMessage document, or the object of data that would be used to create one
    */
   async toMessage(messageData = {}, options = {}) {
@@ -546,25 +546,37 @@ export class D20RollPF extends RollPF {
     // Notes
     // Transform old property format to something appropriate for chat message data
     const notes = options.notes ?? {};
-    const props = options.properties?.filter((prop) => !!prop.value?.length) ?? [];
-    for (const prop of props) {
-      if (!prop.id) continue;
-      if (prop.value?.length > 0) {
-        const categoryId = prop.id || "misc";
+    if (options.properties) {
+      foundry.utils.logCompatibilityWarning(
+        "D20RollChatOptions.properties is deprecated in favor of notes",
+        {
+          since: "PF1 vNEXT",
+          until: "PF1 vNEXT+1",
+        },
+      );
+      const props = options.properties?.filter((prop) => !!prop.value?.length) ?? [];
+      for (const prop of props) {
         if (!prop.id) {
-          console.warn("PF1 | Chat Message | Shunting undefined note group to misc:", prop);
+          console.warn("PF1 | Chat Message | Received old property with no ID:\n", prop);
+          continue;
         }
-        if (!pf1.config.chatNotes[categoryId]) {
-          console.warn("PF1 | Chat Message | Unrecognized note group ID:", categoryId);
+        if (prop.value?.length > 0) {
+          const categoryId = prop.id || "misc";
+          if (!prop.id) {
+            console.warn("PF1 | Chat Message | Shunting undefined note group to misc:", prop);
+          }
+          if (!pf1.config.chatNotes[categoryId]) {
+            console.warn("PF1 | Chat Message | Unrecognized note group ID:", categoryId);
+          }
+          notes[categoryId] ??= [];
+          notes[categoryId].push(
+            ...prop.value.map((n) => {
+              const note = { ...n };
+              if (!note.source) delete note.source;
+              return note;
+            }),
+          );
         }
-        notes[categoryId] ??= [];
-        notes[categoryId].push(
-          ...prop.value.map((n) => {
-            const note = { ...n };
-            if (!note.source) delete note.source;
-            return note;
-          }),
-        );
       }
     }
 

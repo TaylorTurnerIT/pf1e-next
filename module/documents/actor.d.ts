@@ -638,4 +638,21 @@ declare module "./actor.mjs" {
      */
     message: pf1.documents.ChatMessagePF | object;
   };
+
+
+export interface ActorRollOptions
+  extends Omit<
+    pf1.dice.D20ActorRollOptions,
+    "rollData" | "parts" | "subject" | "flavor" | "chatTemplateData" | "compendium" | "speaker"
+  > {
+  /**
+   * Whether this is a maneuver and its id.
+   */
+  maneuver?: string | boolean | null;
+
+  /**
+   * Spell level
+   */
+  sl?: number;
+}
 }

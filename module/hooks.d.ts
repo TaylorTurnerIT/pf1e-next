@@ -242,7 +242,7 @@ declare global {
        * @param skill - The ID of the skill being rolled
        * @returns Explicitly return `false` to prevent the actor from rolling the skill.
        */
-      pf1PreActorRollSkill: (actor: ActorPF, options: D20ActorRollOptions, skill: string) => boolean;
+      pf1PreActorRollSkill: (actor: ActorPF, options: pf1.dice.D20ActorRollOptions, skill: string) => boolean;
 
       /**
        * A hook event fired by the system after an {@link ActorPF} rolled a skill.
@@ -264,7 +264,7 @@ declare global {
        * @param options - Additional options for the roll
        * @returns Explicitly return `false` to prevent the actor from rolling their BAB.
        */
-      pf1PreActorRollBab: (actor: ActorPF, options: D20ActorRollOptions) => boolean;
+      pf1PreActorRollBab: (actor: ActorPF, options: pf1.dice.D20ActorRollOptions) => boolean;
 
       /**
        * A hook event fired by the system after an {@link ActorPF} rolled their BAB.
@@ -286,7 +286,7 @@ declare global {
        * @param spellbook - The key of the spellbook whose caster level is rolled
        * @returns Explicitly return `false` to prevent the actor from rolling the caster level check.
        */
-      pf1PreActorRollCl: (actor: ActorPF, options: D20ActorRollOptions, spellbook: string) => boolean;
+      pf1PreActorRollCl: (actor: ActorPF, options: pf1.dice.D20ActorRollOptions, spellbook: string) => boolean;
 
       /**
        * A hook event fired by the system after an {@link ActorPF} rolled a caster level check.
@@ -309,7 +309,7 @@ declare global {
        * @param spellbook - The key of the spellbook whose concentration is rolled
        * @returns Explicitly return `false` to prevent the actor from rolling the concentration check.
        */
-      pf1PreActorRollConcentration: (actor: ActorPF, options: D20ActorRollOptions, spellbook: string) => boolean;
+      pf1PreActorRollConcentration: (actor: ActorPF, options: pf1.dice.D20ActorRollOptions, spellbook: string) => boolean;
 
       /**
        * A hook event fired by the system after an {@link ActorPF} rolled a concentration check.
@@ -336,7 +336,7 @@ declare global {
        * @param save - The key of the save being rolled
        * @returns Explicitly return `false` to prevent the actor from rolling the save.
        */
-      pf1PreActorRollSave: (actor: ActorPF, options: D20ActorRollOptions, save: "fort" | "ref" | "will") => boolean;
+      pf1PreActorRollSave: (actor: ActorPF, options: pf1.dice.D20ActorRollOptions, save: "fort" | "ref" | "will") => boolean;
 
       /**
        * A hook event fired by the system after an {@link ActorPF} rolled a save.
@@ -363,7 +363,7 @@ declare global {
        * @param ability - The key of the ability being rolled
        * @returns Explicitly return `false` to prevent the actor from rolling the ability check.
        */
-      pf1PreActorRollAbility: (actor: ActorPF, options: D20ActorRollOptions, ability: string) => boolean;
+      pf1PreActorRollAbility: (actor: ActorPF, options: pf1.dice.D20ActorRollOptions, ability: string) => boolean;
 
       /**
        * A hook event fired by the system after an {@link ActorPF} rolled an ability check.
@@ -725,7 +725,7 @@ declare global {
        * @param options - Options used to create the roll
        * @returns Explicitly return `false` to prevent the roll.
        */
-      pf1PreD20Roll: (roll: D20RollPF, options: Partial<D20ActorRollOptions>) => boolean;
+      pf1PreD20Roll: (roll: D20RollPF, options: Partial<pf1.dice.D20ActorRollOptions>) => boolean;
 
       // ------------------------- //
       //          Party            //
