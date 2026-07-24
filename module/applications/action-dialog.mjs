@@ -409,6 +409,8 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   _prepareMainContext(context, options) {
     context.attackChoices = Object.fromEntries(this.attacks.map((atk, idx) => [idx, atk.label]));
 
+    context.touchToggle = this.action.touch === true || this.item.subType === "firearm" || this.item.system.weaponGroups?.standard?.has("firearms");
+
     this._prepareFlags(context, options);
   }
 
