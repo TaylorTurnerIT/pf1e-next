@@ -57,17 +57,13 @@ Hooks.on("renderApplicationV2", (app, html) => {
  */
 Hooks.on("updateItem", (item, changes, context, userId) => {
   if (game.user.id !== userId) return;
-  if (context.diff === false || context.recursive === false) return;
   if (!changes.system) return;
+
   // Avoid update loops
+  if (context.diff === false || context.recursive === false) return;
   if (changes.system instanceof foundry.data.operators.ForcedReplacement) return;
-  if (context.pf1?.action) return; // Any distinct system actions should not trigger pruning
 
-  const pack = game.packs.get(item.pack);
-  if (pack?.metadata.packageType !== "system") return;
-  if (context.pf1?.action === "migration") return;
-
-  pruneDocument(item);
+  pruneDocument(item, context);
 });
 
 /**
@@ -77,14 +73,16 @@ Hooks.on("updateItem", (item, changes, context, userId) => {
 Hooks.on("createItem", (item, context, userId) => {
   if (game.user.id !== userId) return;
 
-  const pack = game.packs.get(item.pack);
-  if (pack?.metadata.packageType !== "system") return;
-
-  pruneDocument(item);
+  pruneDocument(item, context);
 });
 
-function pruneDocument(doc) {
+async function pruneDocument(doc, context) {
+  if (context.pf1?.action) return; // Any distinct system actions should not trigger pruning
+
   if (!(doc.type in game.system.documentTypes.Item)) return;
+
+  const pack = game.packs.get(doc.pack);
+  if (pack?.metadata.packageType !== "system") return;
 
   console.debug("PF1 | Pruning %s", doc.name);
 
@@ -92,7 +90,7 @@ function pruneDocument(doc) {
   const replacementData = doc.system.toObject();
   model.pruneData(replacementData);
 
-  doc.update({ system: _replace(replacementData) }, { pf1: { action: "prune" } }).then(() => {
-    console.debug("PF1 | Done pruning %s", doc.name);
-  });
+  await doc.update({ system: _replace(replacementData) }, { pf1: { action: "prune" } });
+
+  console.debug("PF1 | Done pruning %s", doc.name);
 }
