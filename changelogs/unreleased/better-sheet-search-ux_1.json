@@ -1,0 +1,5 @@
+{
+  "issue": "",
+  "type": "Changelog",
+  "message": "Actor and container sheet search filter now hides categories with no matched results."
+}
