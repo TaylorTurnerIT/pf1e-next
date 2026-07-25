@@ -54,6 +54,8 @@ declare module "./item-sheet.mjs" {
   };
 
   interface ItemSheetPF<Model = pf1.models.item.abstract.BaseItemModel> {
+    constructor: typeof ItemSheetPF;
+
     item: pf1.documents.ItemPF<Model>;
     actor: pf1.documents.ActorPF | null;
   }
