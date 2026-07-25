@@ -1,7 +1,7 @@
 _id: OSP9h557TWWbgwEh
 _key: '!items!OSP9h557TWWbgwEh'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: Xsrr4hrzufdySmSQ
 img: icons/commodities/treasure/doll-voodoo.webp
 name: Ganji Doll
@@ -90,7 +90,9 @@ system:
   equipmentSubtype: lightArmor
   hp:
     base: 10
-  price: 16000
+  price:
+    base: 16000
+    unit: gp
   slot: slotless
   sources:
     - id: PZO1132

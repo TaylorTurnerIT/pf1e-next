@@ -1,0 +1,23 @@
+_id: fWSSmwcom9NJhEEM
+_key: '!items!fWSSmwcom9NJhEEM'
+_stats:
+  coreVersion: '14.365'
+flags:
+  pf1:
+    container: Ueae6c2qqJJGpncA
+img: icons/consumables/meat/plate-hock-bone-pink.webp
+name: Plate
+system:
+  equipped: false
+  hp:
+    base: 10
+  price:
+    base: 0
+    unit: gp
+  subType: tradeGoods
+  tags:
+    - Mundane
+    - Cooking
+  weight:
+    value: 0.4
+type: loot

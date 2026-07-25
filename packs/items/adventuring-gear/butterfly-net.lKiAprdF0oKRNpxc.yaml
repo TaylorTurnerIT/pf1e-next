@@ -1,7 +1,7 @@
 _id: lKiAprdF0oKRNpxc
 _key: '!items!lKiAprdF0oKRNpxc'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: BzkdxtDgGZ96mdwR
 img: icons/tools/fishing/net-hand-white.webp
 name: Butterfly net
@@ -50,7 +50,9 @@ system:
       weapon.</p>
   hp:
     base: 10
-  price: 5
+  price:
+    base: 5
+    unit: gp
   sources:
     - id: PZO1123
       pages: '56'

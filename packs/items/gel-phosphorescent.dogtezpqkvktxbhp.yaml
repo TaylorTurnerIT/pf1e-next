@@ -1,7 +1,7 @@
 _id: dogtezpqkvktxbhp
 _key: '!items!dogtezpqkvktxbhp'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Gel, Phosphorescent
 system:
@@ -23,7 +23,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 45
+  price:
+    base: 45
+    unit: gp
   sources:
     - id: PZO9430
   subType: gear

@@ -1,7 +1,7 @@
 _id: odkdxsxfhzpdrweb
 _key: '!items!odkdxsxfhzpdrweb'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: BzkdxtDgGZ96mdwR
 img: systems/pf1/icons/items/inventory/barrel.jpg
 name: Barrel
@@ -13,7 +13,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 2
+  price:
+    base: 2
+    unit: gp
   sources:
     - id: PZO1123
       pages: '56'

@@ -1,7 +1,7 @@
 _id: cnigclhyuuhkrted
 _key: '!items!cnigclhyuuhkrted'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Trap, Decoy Tripwire
 system:
@@ -18,6 +18,8 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 25
+  price:
+    base: 25
+    unit: gp
   subType: gear
 type: loot

@@ -1,7 +1,7 @@
 _id: fyymygovwcvqnuxl
 _key: '!items!fyymygovwcvqnuxl'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: BzkdxtDgGZ96mdwR
 img: icons/commodities/wood/furniture-stool-brown.webp
 name: Folding Chair
@@ -15,7 +15,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 2
+  price:
+    base: 2
+    unit: gp
   sources:
     - id: PZO1123
       pages: '56'

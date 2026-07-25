@@ -1,7 +1,7 @@
 _id: qtVn6uvpmPlc30AX
 _key: '!items!qtVn6uvpmPlc30AX'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: BzkdxtDgGZ96mdwR
 img: icons/tools/scribal/lens-grey-brown.webp
 name: Mirror, Miniature
@@ -11,6 +11,9 @@ system:
   equipped: false
   hp:
     base: 10
+  price:
+    base: 0
+    unit: gp
   sources:
     - id: PZO1110
   subType: adventuring

@@ -1,7 +1,7 @@
 _id: JLcnDf0jxX30mBxn
 _key: '!items!JLcnDf0jxX30mBxn'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: gm8oRtGnrytDCA3z
 img: icons/weapons/staves/staff-skull-brown.webp
 name: Spiritbane spike
@@ -19,7 +19,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 300
+  price:
+    base: 300
+    unit: gp
   sources:
     - id: PZO9444
       pages: '13'

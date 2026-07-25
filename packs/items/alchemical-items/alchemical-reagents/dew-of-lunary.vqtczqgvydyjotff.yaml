@@ -1,7 +1,7 @@
 _id: vqtczqgvydyjotff
 _key: '!items!vqtczqgvydyjotff'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: sXr3Mi0JygaDjcGT
 img: icons/consumables/plants/leaf-broad-blue.webp
 name: Dew of lunary
@@ -16,7 +16,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 4
+  price:
+    base: 4
+    unit: gp
   sources:
     - id: PZO9445
       pages: '0'

@@ -1,7 +1,7 @@
 _id: Ev0VyASpZkBO9or3
 _key: '!items!Ev0VyASpZkBO9or3'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: Xsrr4hrzufdySmSQ
 img: icons/sundries/flags/banner-purple.webp
 name: Sashimono of Comfort
@@ -43,7 +43,9 @@ system:
   links:
     supplements:
       - uuid: Compendium.pf1.buffs.Item.N9I7rqVRxAi96UBn
-  price: 2400
+  price:
+    base: 2400
+    unit: gp
   slot: slotless
   sources:
     - id: PZO9051
@@ -51,6 +53,9 @@ system:
   subType: wondrous
   unidentified:
     name: Purple Sashimono
+    price:
+      base: 0
+      unit: gp
   weight:
     value: 3
 type: equipment

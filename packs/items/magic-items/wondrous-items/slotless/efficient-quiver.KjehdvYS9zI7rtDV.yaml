@@ -1,7 +1,7 @@
 _id: KjehdvYS9zI7rtDV
 _key: '!items!KjehdvYS9zI7rtDV'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: Xsrr4hrzufdySmSQ
 img: icons/containers/ammunition/arrows-quiver-black.webp
 name: Efficient Quiver
@@ -32,7 +32,9 @@ system:
       inside it.</p>
   hp:
     base: 10
-  price: 1800
+  price:
+    base: 1800
+    unit: gp
   sources:
     - id: PZO1123
       pages: '294'

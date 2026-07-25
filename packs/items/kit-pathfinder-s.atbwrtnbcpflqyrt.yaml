@@ -1,7 +1,7 @@
 _id: atbwrtnbcpflqyrt
 _key: '!items!atbwrtnbcpflqyrt'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/containers/chest/chest-reinforced-stone.webp
 name: Kit, Pathfinder's
 system:
@@ -20,7 +20,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 12
+  price:
+    base: 12
+    unit: gp
   subType: gear
   weight:
     value: 22

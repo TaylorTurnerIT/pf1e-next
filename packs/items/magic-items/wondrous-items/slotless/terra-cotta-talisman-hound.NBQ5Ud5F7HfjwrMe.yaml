@@ -1,7 +1,7 @@
 _id: NBQ5Ud5F7HfjwrMe
 _key: '!items!NBQ5Ud5F7HfjwrMe'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: Xsrr4hrzufdySmSQ
 img: icons/equipment/neck/amulet-engraved-wood-red.webp
 name: Terra-Cotta Talisman, Hound
@@ -65,7 +65,9 @@ system:
       hound}.</p>
   equipmentSubtype: lightArmor
   hands: null
-  price: 22000
+  price:
+    base: 22000
+    unit: gp
   slot: slotless
   sources:
     - id: PZO9051

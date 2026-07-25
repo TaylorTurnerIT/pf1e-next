@@ -1,7 +1,7 @@
 _id: zEuh0Bu3WDOvgTlO
 _key: '!items!zEuh0Bu3WDOvgTlO'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: QZAhyNv4eE7EHL5v
 img: icons/tools/laboratory/vials-blue-pink.webp
 name: Precious Oils
@@ -13,6 +13,8 @@ system:
       certain spells and as trade goods.</p>
   hp:
     base: 10
-  price: 1000
+  price:
+    base: 1000
+    unit: gp
   subType: tradeGoods
 type: loot

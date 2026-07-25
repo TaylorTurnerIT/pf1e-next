@@ -1,7 +1,7 @@
 _id: gvZCNwBTcBtShuRZ
 _key: '!items!gvZCNwBTcBtShuRZ'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: HgoXgv3wPvnAB4ZR
 img: systems/pf1/icons/items/inventory/liquid-purple.jpg
 name: Chocolate (Bar)
@@ -14,7 +14,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 5
+  price:
+    base: 5
+    unit: gp
   sources:
     - id: PZO1123
       pages: '95'

@@ -1,7 +1,7 @@
 _id: dD58zdKYqk0aMQiL
 _key: '!items!dD58zdKYqk0aMQiL'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: BzkdxtDgGZ96mdwR
 img: icons/sundries/misc/lock-bronze-reinforced.webp
 name: Lock, superior
@@ -14,7 +14,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 150
+  price:
+    base: 150
+    unit: gp
   sources:
     - id: PZO1123
       pages: 57, 67

@@ -1,7 +1,7 @@
 _id: gEoAP62h3nRtBBYH
 _key: '!items!gEoAP62h3nRtBBYH'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/head/goggles-leather-blue.webp
 name: Snow goggles
@@ -23,7 +23,9 @@ system:
       @UUID[Compendium.pf1.items.Item.dxoaodiakqybbbyc]{smoked goggles}. In
       addition, they provide immunity to polar mirages.</p>
   equipmentSubtype: lightArmor
-  price: 12
+  price:
+    base: 12
+    unit: gp
   slot: eyes
   sources:
     - id: PZO9051

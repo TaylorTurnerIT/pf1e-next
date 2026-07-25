@@ -1,7 +1,7 @@
 _id: 2tU3jnLYbaSKqPpT
 _key: '!items!2tU3jnLYbaSKqPpT'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/commodities/gems/pearl-brown.webp
 name: Ball (2 in)
 system:
@@ -12,7 +12,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 0.08
+  price:
+    base: 0.08
+    unit: gp
   sources:
     - id: PZO1123
       pages: '92'

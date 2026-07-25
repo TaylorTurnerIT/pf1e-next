@@ -1,0 +1,25 @@
+_id: S7NWX1S8aAQQSgSn
+_key: '!items!S7NWX1S8aAQQSgSn'
+_stats:
+  coreVersion: '14.365'
+flags:
+  pf1:
+    container: 9IQU7ZRO4KhglOV0
+folder: 1uDzTmqE6tgpIano
+img: icons/containers/chest/chest-simple-box-red.webp
+name: Mess Kit
+system:
+  description:
+    value: >-
+      <p>This kit includes a plate, bowl, cup, fork, knife, and spoon, made of
+      wood, horn, or tin. Each item has a handle or small hole, and can be tied
+      together using the included leather cord.</p>
+  hp:
+    base: 10
+  price:
+    base: 0.2
+    unit: gp
+  sources:
+    - id: PZO1123
+      pages: '57'
+type: container

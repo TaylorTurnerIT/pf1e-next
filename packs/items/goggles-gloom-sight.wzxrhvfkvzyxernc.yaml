@@ -1,7 +1,7 @@
 _id: wzxrhvfkvzyxernc
 _key: '!items!wzxrhvfkvzyxernc'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/equipment/head/goggles-leather-blue.webp
 name: Goggles, Gloom Sight
 system:
@@ -21,7 +21,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 200
+  price:
+    base: 200
+    unit: gp
   sources:
     - id: PZO1121
   subType: gear

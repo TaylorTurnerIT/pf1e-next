@@ -1,13 +1,13 @@
 _id: odYSsefhV1v1TXdQ
 _key: '!items!odYSsefhV1v1TXdQ'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/tools/hand/needle-grey.webp
 name: Sewing needle
 system:
   description:
     value: >-
-      <p>Price 5 sp; Weight —<br />Category Adventuring Gear</p>
+      <p>Price 5 sp; Weight —<br>Category Adventuring Gear</p>
 
       <h3>Description</h3>
 
@@ -16,7 +16,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 0.5
+  price:
+    base: 0.5
+    unit: gp
   sources:
     - id: PZO1123
       pages: '57'

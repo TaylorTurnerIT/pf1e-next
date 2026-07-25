@@ -1,7 +1,7 @@
 _id: W3oEheaZ5wJLNK7H
 _key: '!items!W3oEheaZ5wJLNK7H'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: Xsrr4hrzufdySmSQ
 img: icons/tools/laboratory/mortar-empty-grey.webp
 name: Thaumaturgic Powder
@@ -44,7 +44,9 @@ system:
   equipmentSubtype: lightArmor
   hp:
     base: 10
-  price: 4000
+  price:
+    base: 4000
+    unit: gp
   slot: slotless
   sources:
     - id: PZO1132

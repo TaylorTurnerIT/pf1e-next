@@ -1,7 +1,7 @@
 _id: VNxtTmFma9otOsqS
 _key: '!items!VNxtTmFma9otOsqS'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: mRrefz7QXYD1PQgn
 img: icons/equipment/hand/gauntlet-clawed-steel-blue.webp
 name: Claws of the Ice Bear
@@ -88,7 +88,9 @@ system:
       weapon, claws of the ice bear function as spiked gauntlets.</p>
   equipmentSubtype: lightArmor
   hands: 2
-  price: 1300
+  price:
+    base: 1300
+    unit: gp
   slot: hands
   sources:
     - id: PZO1123
@@ -98,6 +100,9 @@ system:
   subType: wondrous
   unidentified:
     name: Climbing Claws
+    price:
+      base: 0
+      unit: gp
   weight:
     value: 1
 type: equipment

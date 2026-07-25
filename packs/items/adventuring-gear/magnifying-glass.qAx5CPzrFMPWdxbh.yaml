@@ -1,7 +1,7 @@
 _id: qAx5CPzrFMPWdxbh
 _key: '!items!qAx5CPzrFMPWdxbh'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: BzkdxtDgGZ96mdwR
 img: icons/tools/scribal/magnifying-glass.webp
 name: Magnifying glass
@@ -22,7 +22,9 @@ system:
       that is small or highly detailed. </p>
   hp:
     base: 10
-  price: 100
+  price:
+    base: 100
+    unit: gp
   sources:
     - id: PZO1110
       pages: 158, 161

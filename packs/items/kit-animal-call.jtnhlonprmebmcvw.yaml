@@ -1,7 +1,7 @@
 _id: jtnhlonprmebmcvw
 _key: '!items!jtnhlonprmebmcvw'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Kit, Animal Call
 system:
@@ -16,7 +16,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 0.1
+  price:
+    base: 0.1
+    unit: gp
   sources:
     - id: PZO1129
       pages: '202'

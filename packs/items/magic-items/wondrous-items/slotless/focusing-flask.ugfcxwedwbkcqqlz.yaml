@@ -1,7 +1,7 @@
 _id: ugfcxwedwbkcqqlz
 _key: '!items!ugfcxwedwbkcqqlz'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: Xsrr4hrzufdySmSQ
 img: icons/consumables/potions/flask-corked-blue-glow.webp
 name: Focusing Flask
@@ -56,7 +56,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 700
+  price:
+    base: 700
+    unit: gp
   slot: slotless
   sources:
     - id: PZO9445

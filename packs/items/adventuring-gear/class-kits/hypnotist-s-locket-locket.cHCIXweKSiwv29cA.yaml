@@ -1,0 +1,33 @@
+_id: cHCIXweKSiwv29cA
+_key: '!items!cHCIXweKSiwv29cA'
+_stats:
+  coreVersion: '14.365'
+flags:
+  pf1:
+    container: MpOdZs55Qg4Vg64a
+folder: 1uDzTmqE6tgpIano
+img: icons/magic/control/hypnosis-mesmerism-pendulum.webp
+name: Hypnotist’s locket (locket)
+system:
+  contextNotes:
+    mw80UC9GG3GpBXuq:
+      target: skill.dip
+      text: +2 circumstance bonus for the hypnotism occult skill unlock.
+  description:
+    value: >-
+      <p>A small, elliptical metal case containing a small portrait or keepsake,
+      a hypnotist’s locket can be attached to a belt or worn as a pendant. When
+      hanging from a metal chain, a hypnotist’s locket grants a +2 circumstance
+      bonus on Diplomacy checks for the hypnotism occult skill unlock.</p>
+  hp:
+    base: 10
+  price:
+    base: 15
+    unit: gp
+  sources:
+    - id: PZO1132
+      pages: '249'
+  subType: adventuring
+  weight:
+    value: 1
+type: loot

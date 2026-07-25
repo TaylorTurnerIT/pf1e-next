@@ -1,7 +1,7 @@
 _id: obQU6HC6yKHF7X2l
 _key: '!items!obQU6HC6yKHF7X2l'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: mFjBM3W4qNBiqoaz
 img: icons/commodities/biological/foot-black-grey.webp
 name: Elephant
@@ -17,7 +17,9 @@ system:
   equipped: false
   hp:
     base: 93
-  price: 1000
+  price:
+    base: 1000
+    unit: gp
   size: huge
   sources:
     - id: PZO1123

@@ -1,7 +1,7 @@
 _id: Ex7CexjHoS3hrgnV
 _key: '!items!Ex7CexjHoS3hrgnV'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/feet/wrappings-simple-grey.webp
 name: Softpaw boots
@@ -28,7 +28,9 @@ system:
   equipmentSubtype: ''
   hp:
     base: 10
-  price: 50
+  price:
+    base: 50
+    unit: gp
   slot: feet
   sources:
     - id: PZO1121

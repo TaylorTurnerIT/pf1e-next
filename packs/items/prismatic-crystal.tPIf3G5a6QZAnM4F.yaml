@@ -1,7 +1,7 @@
 _id: tPIf3G5a6QZAnM4F
 _key: '!items!tPIf3G5a6QZAnM4F'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/commodities/gems/gem-rough-pendeloque-blue.webp
 name: Prismatic Crystal
 system:
@@ -16,7 +16,9 @@ system:
       prismatic crystal can’t increase the light level above normal light.</p>
   hp:
     base: 10
-  price: 30
+  price:
+    base: 30
+    unit: gp
   sources:
     - id: PZO1132
       pages: '250'

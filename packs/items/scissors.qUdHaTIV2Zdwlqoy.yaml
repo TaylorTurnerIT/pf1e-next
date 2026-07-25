@@ -1,0 +1,22 @@
+_id: qUdHaTIV2Zdwlqoy
+_key: '!items!qUdHaTIV2Zdwlqoy'
+_stats:
+  coreVersion: '14.365'
+flags:
+  pf1:
+    container: 6yfwD4QhSsmXaCUX
+img: systems/pf1/icons/items/inventory/dice.jpg
+name: Scissors
+system:
+  equipped: false
+  hp:
+    base: 10
+  price:
+    base: 0
+    unit: gp
+  subType: gear
+  tags:
+    - Mundane
+    - Grooming
+    - Crafting
+type: loot

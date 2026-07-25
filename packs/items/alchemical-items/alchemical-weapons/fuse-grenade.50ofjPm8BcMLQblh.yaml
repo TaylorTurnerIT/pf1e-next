@@ -1,7 +1,7 @@
 _id: 50ofjPm8BcMLQblh
 _key: '!items!50ofjPm8BcMLQblh'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: kB3UEM2uyAcNWHIc
 img: systems/pf1/icons/items/potions/magic-yellow.jpg
 name: Fuse grenade
@@ -18,7 +18,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 100
+  price:
+    base: 100
+    unit: gp
   sources:
     - id: PZO1123
       pages: '107'

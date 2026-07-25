@@ -1,7 +1,7 @@
 _id: O7SF8wOMF6t4KXao
 _key: '!items!O7SF8wOMF6t4KXao'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: VOvPhMVX9rdVJGdy
 img: icons/equipment/neck/pendant-rough-gold-purple.webp
 name: Talisman of Good Fortune, Greater
@@ -30,13 +30,15 @@ system:
     value: >-
       <p>A greater talisman functions as a lesser talisman of the same type, but
       has much greater longevity. It can provide its benefits once per
-      day.</p><hr /><p>The first time that the wearer rolls a natural 1 on a d20
+      day.</p><hr><p>The first time that the wearer rolls a natural 1 on a d20
       roll (such as on an ability check, attack roll, saving throw, or skill
       check), he can immediately roll again and take the new result instead.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10
-  price: 16800
+  price:
+    base: 16800
+    unit: gp
   slot: neck
   sources:
     - id: PZO1132

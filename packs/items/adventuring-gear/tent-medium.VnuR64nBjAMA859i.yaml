@@ -1,7 +1,7 @@
 _id: VnuR64nBjAMA859i
 _key: '!items!VnuR64nBjAMA859i'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: BzkdxtDgGZ96mdwR
 img: icons/environment/settlement/tent.webp
 name: Tent, medium
@@ -9,13 +9,15 @@ system:
   description:
     value: >-
       <p>A medium tent holds two creatures and takes 30 minutes to
-      assemble.</p><hr /><p>Two Small creatures count as a Medium creature, and
+      assemble.</p><hr><p>Two Small creatures count as a Medium creature, and
       one Large creature counts as two Medium creatures. Packing up a tent takes
       half as long as assembling it.</p>
   equipped: false
   hp:
     base: 10
-  price: 15
+  price:
+    base: 15
+    unit: gp
   sources:
     - id: PZO1123
       pages: '58'

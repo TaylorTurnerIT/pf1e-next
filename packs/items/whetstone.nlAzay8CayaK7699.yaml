@@ -1,13 +1,13 @@
 _id: nlAzay8CayaK7699
 _key: '!items!nlAzay8CayaK7699'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/commodities/metal/ingot-worn-iron.webp
 name: Whetstone
 system:
   description:
     value: >-
-      <p>Price 2 cp; Weight 1 lb.<br />Category Adventuring Gear</p>
+      <p>Price 2 cp; Weight 1 lb.<br>Category Adventuring Gear</p>
 
       <h3>Description</h3>
 
@@ -18,7 +18,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 0.02
+  price:
+    base: 0.02
+    unit: gp
   sources:
     - id: PZO1123
       pages: '58'

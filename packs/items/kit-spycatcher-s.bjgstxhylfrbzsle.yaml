@@ -1,7 +1,7 @@
 _id: bjgstxhylfrbzsle
 _key: '!items!bjgstxhylfrbzsle'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/containers/chest/chest-reinforced-stone.webp
 name: Kit, Spycatcher's
 system:
@@ -14,7 +14,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 260
+  price:
+    base: 260
+    unit: gp
   subType: gear
   weight:
     value: 7

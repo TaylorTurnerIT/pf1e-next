@@ -1,7 +1,7 @@
 _id: mvozoocayhqrmwwg
 _key: '!items!mvozoocayhqrmwwg'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ZIrQIpjQl1RX8wqH
 img: icons/commodities/cloth/cloth-patterned-pink.webp
 name: Tear-Away Clothing
@@ -31,7 +31,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 5
+  price:
+    base: 5
+    unit: gp
   slot: clothing
   sources:
     - id: PZO9410

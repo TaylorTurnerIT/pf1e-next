@@ -1,7 +1,7 @@
 _id: Mok9ccK8bgFg8dmS
 _key: '!items!Mok9ccK8bgFg8dmS'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: vieW6Xp2GK6wTevp
 img: icons/weapons/staves/staff-ornate-eye.webp
 name: Traumatic Metamagic Rod, Greater
@@ -28,7 +28,9 @@ system:
   equipmentSubtype: lightArmor
   hp:
     base: 10
-  price: 73000
+  price:
+    base: 73000
+    unit: gp
   slot: slotless
   sources:
     - id: PZO1132

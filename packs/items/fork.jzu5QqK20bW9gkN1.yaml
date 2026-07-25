@@ -1,13 +1,16 @@
 _id: jzu5QqK20bW9gkN1
 _key: '!items!jzu5QqK20bW9gkN1'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/tools/cooking/fork-steel-tan.webp
 name: Fork
 system:
   equipped: false
   hp:
     base: 10
+  price:
+    base: 0
+    unit: gp
   subType: gear
   tags:
     - Mundane

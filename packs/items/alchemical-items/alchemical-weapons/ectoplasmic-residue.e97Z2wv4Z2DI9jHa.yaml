@@ -1,7 +1,7 @@
 _id: e97Z2wv4Z2DI9jHa
 _key: '!items!e97Z2wv4Z2DI9jHa'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: kB3UEM2uyAcNWHIc
 img: icons/consumables/potions/flask-ornate-skull-green.webp
 name: Ectoplasmic Residue
@@ -54,7 +54,9 @@ system:
   material:
     base:
       value: steel
-  price: 20
+  price:
+    base: 20
+    unit: gp
   proficient: true
   sources:
     - id: PZO1132

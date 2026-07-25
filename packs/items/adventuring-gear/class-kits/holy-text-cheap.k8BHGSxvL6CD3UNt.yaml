@@ -1,0 +1,30 @@
+_id: k8BHGSxvL6CD3UNt
+_key: '!items!k8BHGSxvL6CD3UNt'
+_stats:
+  coreVersion: '14.365'
+flags:
+  pf1:
+    container: 9NkBjZfztOP8qgsY
+folder: 1uDzTmqE6tgpIano
+img: icons/sundries/books/book-red-cross.webp
+name: Holy text, cheap
+system:
+  description:
+    value: >-
+      <p>This is the religious text of a particular religion, with a title,
+      text, and detailed rites specific to that faith. The cheap variety is a
+      small, light book with no illustrations, printed or written on thin paper,
+      and with a cover made of <em>canvas</em> or thin leather.</p>
+  equipped: false
+  hp:
+    base: 10
+  price:
+    base: 1
+    unit: gp
+  sources:
+    - id: PZO1123
+      pages: '57'
+  subType: adventuring
+  weight:
+    value: 1
+type: loot

@@ -1,7 +1,7 @@
 _id: yfglkgvvgqtgjfvz
 _key: '!items!yfglkgvvgqtgjfvz'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/containers/kitchenware/mug-simple-wooden-brown.webp
 name: Cup, False-Bottomed
 system:
@@ -16,7 +16,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 1
+  price:
+    base: 1
+    unit: gp
   sources:
     - id: PZO9410
       pages: '19'

@@ -1,13 +1,16 @@
 _id: GZtAdQ7gJlCe9z64
 _key: '!items!GZtAdQ7gJlCe9z64'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/tools/cooking/knife-chef-steel-brown.webp
 name: Knife
 system:
   equipped: false
   hp:
     base: 10
+  price:
+    base: 0
+    unit: gp
   subType: gear
   tags:
     - Mundane

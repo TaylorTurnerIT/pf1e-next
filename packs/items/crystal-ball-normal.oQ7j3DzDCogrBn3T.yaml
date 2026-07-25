@@ -1,7 +1,7 @@
 _id: oQ7j3DzDCogrBn3T
 _key: '!items!oQ7j3DzDCogrBn3T'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/commodities/gems/pearl-glass-purple.webp
 name: Crystal Ball (Normal)
 system:
@@ -43,10 +43,15 @@ system:
       ball on the target viewed.</p>
   hp:
     base: 10
-  price: 42000
+  price:
+    base: 42000
+    unit: gp
   subType: misc
   unidentified:
     name: Crystal Ball
+    price:
+      base: 0
+      unit: gp
   weight:
     value: 7
 type: consumable

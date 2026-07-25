@@ -1,7 +1,7 @@
 _id: zn5a55rPoW9DSJOc
 _key: '!items!zn5a55rPoW9DSJOc'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: qhnlPkeZecr9UJfi
 img: icons/equipment/waist/belt-buckle-crescent.webp
 name: Belt of Incredible Dexterity +6
@@ -38,7 +38,9 @@ system:
   equipmentSubtype: lightArmor
   hp:
     base: 10
-  price: 36000
+  price:
+    base: 36000
+    unit: gp
   resizing: true
   slot: belt
   sources:
@@ -49,6 +51,9 @@ system:
   subType: wondrous
   unidentified:
     name: Belt
+    price:
+      base: 0
+      unit: gp
   weight:
     value: 1
 type: equipment

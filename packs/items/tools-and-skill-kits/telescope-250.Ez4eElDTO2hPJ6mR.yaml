@@ -1,7 +1,7 @@
 _id: Ez4eElDTO2hPJ6mR
 _key: '!items!Ez4eElDTO2hPJ6mR'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: hN7XSgK640IpD3iM
 img: icons/tools/navigation/spyglass-telescope-brass.webp
 name: Telescope (×250)
@@ -39,7 +39,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 8000
+  price:
+    base: 8000
+    unit: gp
   sources:
     - id: PZO9449
       pages: '27'

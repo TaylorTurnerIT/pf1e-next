@@ -1,7 +1,7 @@
 _id: YbsATtdbVxmO4hik
 _key: '!items!YbsATtdbVxmO4hik'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/commodities/tech/cable-end.webp
 name: Weapon cord
 system:
@@ -18,7 +18,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 0.1
+  price:
+    base: 0.1
+    unit: gp
   sources:
     - id: PZO1123
       pages: '58'

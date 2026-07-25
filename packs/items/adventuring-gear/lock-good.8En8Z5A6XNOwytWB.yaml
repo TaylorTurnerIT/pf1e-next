@@ -1,7 +1,7 @@
 _id: 8En8Z5A6XNOwytWB
 _key: '!items!8En8Z5A6XNOwytWB'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: BzkdxtDgGZ96mdwR
 img: icons/sundries/misc/lock-bronze-reinforced.webp
 name: Lock, good
@@ -14,7 +14,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 80
+  price:
+    base: 80
+    unit: gp
   sources:
     - id: PZO1123
       pages: 57, 67

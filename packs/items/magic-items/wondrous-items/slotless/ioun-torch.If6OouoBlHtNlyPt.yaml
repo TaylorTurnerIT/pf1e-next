@@ -1,7 +1,7 @@
 _id: If6OouoBlHtNlyPt
 _key: '!items!If6OouoBlHtNlyPt'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: Xsrr4hrzufdySmSQ
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Ioun Torch
@@ -25,7 +25,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 75
+  price:
+    base: 75
+    unit: gp
   sources:
     - id: PZO1123
       pages: '305'

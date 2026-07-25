@@ -1,7 +1,7 @@
 _id: uhamijqbmksevsxs
 _key: '!items!uhamijqbmksevsxs'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/containers/chest/chest-reinforced-stone.webp
 name: Kit, Skeleton Slayer's
 system:
@@ -16,7 +16,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 120
+  price:
+    base: 120
+    unit: gp
   sources:
     - id: PZO9444
       pages: '15'

@@ -1,7 +1,7 @@
 _id: gzbzrwxjddrwjihu
 _key: '!items!gzbzrwxjddrwjihu'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/commodities/flowers/dandelion-pod-blue.webp
 name: Winterbite
 system:
@@ -32,7 +32,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 1
+  price:
+    base: 1
+    unit: gp
   sources:
     - id: PZO1140
   subType: gear

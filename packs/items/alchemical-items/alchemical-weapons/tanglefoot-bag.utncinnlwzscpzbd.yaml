@@ -1,7 +1,7 @@
 _id: utncinnlwzscpzbd
 _key: '!items!utncinnlwzscpzbd'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: kB3UEM2uyAcNWHIc
 img: icons/containers/bags/sack-simple-leahter-green.webp
 name: Tanglefoot Bag
@@ -79,7 +79,9 @@ system:
   material:
     base:
       value: steel
-  price: 20
+  price:
+    base: 20
+    unit: gp
   proficient: true
   sources:
     - id: PZO9445

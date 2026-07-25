@@ -1,7 +1,7 @@
 _id: HsjVabimwjnKMwzp
 _key: '!items!HsjVabimwjnKMwzp'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: BzkdxtDgGZ96mdwR
 img: icons/sundries/documents/document-symbol-eye.webp
 name: Talking Board
@@ -32,7 +32,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 15
+  price:
+    base: 15
+    unit: gp
   sources:
     - id: PZO1132
       pages: '251'

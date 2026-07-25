@@ -1,7 +1,7 @@
 _id: 4Zzna9K2NoqPhHIK
 _key: '!items!4Zzna9K2NoqPhHIK'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/equipment/chest/robe-layered-purple.webp
 name: Spiritual leader's vestments
 system:
@@ -13,7 +13,9 @@ system:
       as a number of extravagant accessories, such as fine jewelry, long sashes,
       tall hats, and other appropriate attire.</p>
   equipmentSubtype: lightArmor
-  price: 100
+  price:
+    base: 100
+    unit: gp
   slot: clothing
   sources:
     - id: PZO9488

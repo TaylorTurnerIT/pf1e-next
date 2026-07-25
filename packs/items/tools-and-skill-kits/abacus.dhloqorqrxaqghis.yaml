@@ -1,7 +1,7 @@
 _id: dhloqorqrxaqghis
 _key: '!items!dhloqorqrxaqghis'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: hN7XSgK640IpD3iM
 img: icons/tools/hand/ruler-steel-grey.webp
 name: Abacus
@@ -11,7 +11,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 2
+  price:
+    base: 2
+    unit: gp
   sources:
     - id: PZO1123
       pages: '77'

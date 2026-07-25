@@ -1,7 +1,7 @@
 _id: U374uPT5XifXuK9V
 _key: '!items!U374uPT5XifXuK9V'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/chest/coat-leather-blue.webp
 name: Wet suit
@@ -12,7 +12,9 @@ system:
       exploring the deeps, with waterproof pockets to help keep important items
       dry.</p>
   equipmentSubtype: lightArmor
-  price: 8
+  price:
+    base: 8
+    unit: gp
   slot: slotless
   sources:
     - id: PZO92102

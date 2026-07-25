@@ -1,7 +1,7 @@
 _id: HGF43OZjDpRz9gn1
 _key: '!items!HGF43OZjDpRz9gn1'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: BzkdxtDgGZ96mdwR
 img: icons/equipment/head/helm-goggles-leather.webp
 name: Miner's lantern
@@ -41,7 +41,9 @@ system:
       also be carried in one hand.</p>
   hp:
     base: 10
-  price: 15
+  price:
+    base: 15
+    unit: gp
   scriptCalls:
     65iwMS0ylnpShVrI:
       _id: NE8eCx54Y5Ts0gBC

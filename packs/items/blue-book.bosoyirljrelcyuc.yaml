@@ -1,7 +1,7 @@
 _id: bosoyirljrelcyuc
 _key: '!items!bosoyirljrelcyuc'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/sundries/books/book-embossed-blue.webp
 name: Blue Book
 system:
@@ -17,7 +17,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 5
+  price:
+    base: 5
+    unit: gp
   sources:
     - id: PZO1123
       pages: '56'

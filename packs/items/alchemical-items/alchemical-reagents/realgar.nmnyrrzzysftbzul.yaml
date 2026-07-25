@@ -1,7 +1,7 @@
 _id: nmnyrrzzysftbzul
 _key: '!items!nmnyrrzzysftbzul'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: sXr3Mi0JygaDjcGT
 img: icons/commodities/gems/gem-cluster-red.webp
 name: Realgar
@@ -18,7 +18,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 3
+  price:
+    base: 3
+    unit: gp
   sources:
     - id: PZO9445
       pages: '33'

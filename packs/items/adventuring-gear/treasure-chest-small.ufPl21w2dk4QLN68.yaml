@@ -1,7 +1,7 @@
 _id: ufPl21w2dk4QLN68
 _key: '!items!ufPl21w2dk4QLN68'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: BzkdxtDgGZ96mdwR
 img: icons/containers/chest/chest-reinforced-steel-tan.webp
 name: Treasure chest, small
@@ -19,7 +19,9 @@ system:
       chests</p>
   hp:
     base: 1
-  price: 3
+  price:
+    base: 3
+    unit: gp
   sources:
     - id: PZO9481
       pages: '12'

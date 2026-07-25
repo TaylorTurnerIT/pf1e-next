@@ -1,7 +1,7 @@
 _id: jdabbapyvsjyakhd
 _key: '!items!jdabbapyvsjyakhd'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ZIrQIpjQl1RX8wqH
 img: icons/commodities/cloth/cloth-green-folded.webp
 name: Inside pocket
@@ -23,7 +23,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 4
+  price:
+    base: 4
+    unit: gp
   slot: clothing
   sources:
     - id: PZO1140

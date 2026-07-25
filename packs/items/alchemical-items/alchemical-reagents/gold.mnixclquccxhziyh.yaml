@@ -1,7 +1,7 @@
 _id: mnixclquccxhziyh
 _key: '!items!mnixclquccxhziyh'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: sXr3Mi0JygaDjcGT
 img: icons/commodities/stone/ore-chunk-yellow-gold.webp
 name: Gold
@@ -17,7 +17,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 5
+  price:
+    base: 5
+    unit: gp
   sources:
     - id: PZO9445
       pages: '0'

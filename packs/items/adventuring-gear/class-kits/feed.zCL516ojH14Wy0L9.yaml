@@ -1,0 +1,34 @@
+_id: zCL516ojH14Wy0L9
+_key: '!items!zCL516ojH14Wy0L9'
+_stats:
+  coreVersion: '14.365'
+flags:
+  pf1:
+    container: ThmwfGsUmtXOL36b
+folder: 1uDzTmqE6tgpIano
+img: icons/consumables/plants/dried-bundle-tied-stems-sticks-brown.webp
+name: Feed
+system:
+  description:
+    value: >-
+      <p>Horses, donkeys, mules, and ponies can graze in some regions to sustain
+      themselves, but feed provides more reliable nourishment. Riding dogs and
+      other carnivores can be fed meat for the same cost. Except for horses,
+      other Large creatures need to eat twice the feed of other animals each
+      day. Huge creatures need four times the feed.</p>
+  equipped: false
+  hp:
+    base: 10
+  price:
+    base: 0.05
+    unit: gp
+  quantity: 5
+  sources:
+    - id: PZO1123
+      pages: '81'
+    - id: PZO1110
+      pages: '159'
+  subType: animalGear
+  weight:
+    value: 10
+type: loot

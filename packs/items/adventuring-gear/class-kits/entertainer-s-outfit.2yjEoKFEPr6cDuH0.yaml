@@ -1,0 +1,36 @@
+_id: 2yjEoKFEPr6cDuH0
+_key: '!items!2yjEoKFEPr6cDuH0'
+_stats:
+  coreVersion: '14.365'
+flags:
+  pf1:
+    container: MpOdZs55Qg4Vg64a
+folder: 1uDzTmqE6tgpIano
+img: systems/pf1/icons/items/equipment/belt-cloth.jpg
+name: Entertainer's outfit
+system:
+  armor:
+    material:
+      base:
+        value: leather
+      normal:
+        value: leather
+  description:
+    value: >-
+      <p>This set of flashy-perhaps even gaudy-clothes is for entertaining.
+      While the outfit looks whimsical, its practical design lets you tumble,
+      dance, walk a tightrope, or just run (if the audience turns ugly).</p>
+  equipmentSubtype: lightArmor
+  hp:
+    base: 10
+  price:
+    base: 3
+    unit: gp
+  slot: clothing
+  sources:
+    - id: PZO1110
+      pages: 159, 161
+  subType: clothing
+  weight:
+    value: 4
+type: equipment

@@ -1,7 +1,7 @@
 _id: dwoqnykwwllrwcxm
 _key: '!items!dwoqnykwwllrwcxm'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: sXr3Mi0JygaDjcGT
 img: icons/commodities/stone/masonry-block-cube-grey-teal.webp
 name: Magnesium
@@ -17,7 +17,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 1
+  price:
+    base: 1
+    unit: gp
   sources:
     - id: PZO9445
       pages: '0'

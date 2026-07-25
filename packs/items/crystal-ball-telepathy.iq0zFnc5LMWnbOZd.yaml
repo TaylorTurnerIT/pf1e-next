@@ -1,7 +1,7 @@
 _id: iq0zFnc5LMWnbOZd
 _key: '!items!iq0zFnc5LMWnbOZd'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/commodities/gems/pearl-glass-purple.webp
 name: Crystal Ball (Telepathy)
 system:
@@ -49,10 +49,15 @@ system:
       on the subject.</p>
   hp:
     base: 10
-  price: 70000
+  price:
+    base: 70000
+    unit: gp
   subType: misc
   unidentified:
     name: Crystal Ball
+    price:
+      base: 0
+      unit: gp
   weight:
     value: 7
 type: consumable

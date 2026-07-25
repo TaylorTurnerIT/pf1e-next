@@ -1,7 +1,7 @@
 _id: rOTfc8RWj3k9JwT7
 _key: '!items!rOTfc8RWj3k9JwT7'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: BzkdxtDgGZ96mdwR
 img: icons/equipment/neck/amulet-carved-stone-cross.webp
 name: Holy symbol (Silver)
@@ -19,7 +19,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 25
+  price:
+    base: 25
+    unit: gp
   sources:
     - id: PZO1123
       pages: '57'

@@ -1,0 +1,33 @@
+_id: jBrE68ueBJ79zjO1
+_key: '!items!jBrE68ueBJ79zjO1'
+_stats:
+  coreVersion: '14.365'
+flags:
+  pf1:
+    container: E13qnAa0Fdu7mvcZ
+folder: 1uDzTmqE6tgpIano
+img: icons/tools/cooking/cauldron-empty.webp
+name: Pot, common
+system:
+  description:
+    value: >-
+      <p>This 8-inch-diameter iron pot is sturdy and has feet, a lid, and a
+      rounded handle. It can hold enough stew to feed one hungry human for one
+      meal.</p>
+  equipped: false
+  hp:
+    base: 10
+  price:
+    base: 0.8
+    unit: gp
+  sources:
+    - id: PZO1123
+      pages: '57'
+    - id: PZO1110
+      pages: '158'
+  subType: adventuring
+  tags:
+    - Cooking
+  weight:
+    value: 4
+type: loot

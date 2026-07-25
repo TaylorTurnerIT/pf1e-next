@@ -1,7 +1,7 @@
 _id: OYYJXfgOuvZwusi3
 _key: '!items!OYYJXfgOuvZwusi3'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: QZAhyNv4eE7EHL5v
 img: icons/commodities/materials/powder-teal.webp
 name: Diamond Dust
@@ -12,6 +12,8 @@ system:
       various spells and trade good.</p>
   hp:
     base: 10
-  price: 100
+  price:
+    base: 100
+    unit: gp
   subType: tradeGoods
 type: loot

@@ -1,7 +1,7 @@
 _id: z1Wf1DqtJQoVzbI9
 _key: '!items!z1Wf1DqtJQoVzbI9'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: Xsrr4hrzufdySmSQ
 img: icons/consumables/potions/potion-bottle-stopped-labeled-red.webp
 name: Seishinru, Spirit Elixir
@@ -52,7 +52,9 @@ system:
   links:
     supplements:
       - uuid: Compendium.pf1.buffs.Item.FzUOIQgvjpzeNnnt
-  price: 5500
+  price:
+    base: 5500
+    unit: gp
   slot: slotless
   sources:
     - id: PZO9054
@@ -60,6 +62,9 @@ system:
   subType: wondrous
   unidentified:
     name: Pomegranate Elixir
+    price:
+      base: 0
+      unit: gp
   uses:
     per: single
 type: equipment

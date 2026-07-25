@@ -1,7 +1,7 @@
 _id: TaDalYLv1dO5SB7m
 _key: '!items!TaDalYLv1dO5SB7m'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: gm8oRtGnrytDCA3z
 img: icons/sundries/lights/lantern-steel.webp
 name: Darklight lantern
@@ -39,7 +39,9 @@ system:
       shadowcloy fuels a darklight lantern for 1 minute.</p>
   hp:
     base: 10
-  price: 20
+  price:
+    base: 20
+    unit: gp
   sources:
     - id: PZO1121
       pages: '111'

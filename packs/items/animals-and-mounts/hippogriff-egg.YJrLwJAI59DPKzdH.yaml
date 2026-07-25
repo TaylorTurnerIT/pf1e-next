@@ -1,7 +1,7 @@
 _id: YJrLwJAI59DPKzdH
 _key: '!items!YJrLwJAI59DPKzdH'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: mFjBM3W4qNBiqoaz
 img: icons/commodities/biological/eye-lizard-orange-red.webp
 name: Hippogriff Egg
@@ -13,7 +13,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 200
+  price:
+    base: 200
+    unit: gp
   sources:
     - id: PZO1123
       pages: '81'

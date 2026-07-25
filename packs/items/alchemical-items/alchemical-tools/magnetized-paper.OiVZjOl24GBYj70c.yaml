@@ -1,7 +1,7 @@
 _id: OiVZjOl24GBYj70c
 _key: '!items!OiVZjOl24GBYj70c'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: gm8oRtGnrytDCA3z
 img: icons/sundries/documents/document-symbol-triangle-pink.webp
 name: Magnetized Paper
@@ -18,7 +18,9 @@ system:
       only one sheet can be used per attempt.</p>
   hp:
     base: 10
-  price: 11
+  price:
+    base: 11
+    unit: gp
   sources:
     - id: PZO1132
       pages: '252'

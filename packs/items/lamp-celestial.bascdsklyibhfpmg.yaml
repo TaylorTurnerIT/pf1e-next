@@ -1,7 +1,7 @@
 _id: bascdsklyibhfpmg
 _key: '!items!bascdsklyibhfpmg'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Lamp, Celestial
 system:
@@ -16,6 +16,9 @@ system:
   equipped: false
   hp:
     base: 10
+  price:
+    base: 0
+    unit: gp
   sources:
     - id: PZO1121
   subType: gear

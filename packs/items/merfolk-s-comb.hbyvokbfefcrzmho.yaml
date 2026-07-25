@@ -1,7 +1,7 @@
 _id: hbyvokbfefcrzmho
 _key: '!items!hbyvokbfefcrzmho'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/commodities/flowers/bouquet-pink.webp
 name: Merfolk's Comb
 system:
@@ -29,7 +29,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 750
+  price:
+    base: 750
+    unit: gp
   sources:
     - id: PZO1140
   subType: gear

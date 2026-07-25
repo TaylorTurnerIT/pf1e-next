@@ -1,7 +1,7 @@
 _id: Qq43T3lvVznI2IU0
 _key: '!items!Qq43T3lvVznI2IU0'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: VOvPhMVX9rdVJGdy
 img: icons/equipment/neck/pendant-rough-gold-purple.webp
 name: Talisman of Healing Power, Greater
@@ -30,13 +30,15 @@ system:
     value: >-
       <p>A greater talisman functions as a lesser talisman of the same type, but
       has much greater longevity. It can provide its benefits once per
-      day.</p><hr /><p>The first time that the wearer is reduced to fewer than
-      1/2 his maximum hit points, he automatically heals @Heal[4d8+7;dual;card]
-      hit points.</p>
+      day.</p><hr><p>The first time that the wearer is reduced to fewer than 1/2
+      his maximum hit points, he automatically heals @Heal[4d8+7;dual;card] hit
+      points.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10
-  price: 24000
+  price:
+    base: 24000
+    unit: gp
   slot: neck
   sources:
     - id: PZO1132

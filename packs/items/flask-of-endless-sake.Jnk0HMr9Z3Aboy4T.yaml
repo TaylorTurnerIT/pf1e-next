@@ -1,7 +1,7 @@
 _id: Jnk0HMr9Z3Aboy4T
 _key: '!items!Jnk0HMr9Z3Aboy4T'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/containers/kitchenware/jug-clay-brown-sealed.webp
 name: Flask of Endless Sake
 system:
@@ -39,7 +39,9 @@ system:
       later use; it must be drunk, and the potion's effects take place
       immediately.</p>
   equipmentSubtype: lightArmor
-  price: 4000
+  price:
+    base: 4000
+    unit: gp
   slot: slotless
   sources:
     - id: PZO9052
@@ -47,6 +49,9 @@ system:
   subType: wondrous
   unidentified:
     name: Simple Ceramic Flask
+    price:
+      base: 0
+      unit: gp
   uses:
     maxFormula: '1'
     per: day

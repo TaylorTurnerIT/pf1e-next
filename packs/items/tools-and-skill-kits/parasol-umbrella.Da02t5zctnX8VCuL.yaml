@@ -1,7 +1,7 @@
 _id: Da02t5zctnX8VCuL
 _key: '!items!Da02t5zctnX8VCuL'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: hN7XSgK640IpD3iM
 img: icons/commodities/cloth/cloth-green-stripe.webp
 name: Parasol, umbrella
@@ -19,7 +19,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 2
+  price:
+    base: 2
+    unit: gp
   sources:
     - id: PZO1123
       pages: '77'

@@ -1,7 +1,7 @@
 _id: vEpIe5ajdSh0V7a2
 _key: '!items!vEpIe5ajdSh0V7a2'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/head/hat-tricorn-pirate-black.webp
 name: Pirate clothes
@@ -17,7 +17,9 @@ system:
       plumed hats. Sailors in warmer climates may instead go shirtless and wear
       nothing but loose pantaloons.</p>
   equipmentSubtype: lightArmor
-  price: 0.1
+  price:
+    base: 0.1
+    unit: gp
   slot: slotless
   sources:
     - id: PZO9422

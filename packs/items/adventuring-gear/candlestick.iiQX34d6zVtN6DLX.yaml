@@ -1,7 +1,7 @@
 _id: iiQX34d6zVtN6DLX
 _key: '!items!iiQX34d6zVtN6DLX'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: BzkdxtDgGZ96mdwR
 img: icons/sundries/lights/candle-lit-yellow.webp
 name: Candlestick
@@ -17,7 +17,9 @@ system:
       but elaborate and expensive ones exist.</p>
   hp:
     base: 10
-  price: 0.01
+  price:
+    base: 0.01
+    unit: gp
   sources:
     - id: PZO1123
       pages: '56'

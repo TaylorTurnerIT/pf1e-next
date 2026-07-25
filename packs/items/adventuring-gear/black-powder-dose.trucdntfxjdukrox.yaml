@@ -1,7 +1,7 @@
 _id: trucdntfxjdukrox
 _key: '!items!trucdntfxjdukrox'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: BzkdxtDgGZ96mdwR
 img: icons/commodities/materials/powder-black.webp
 name: Black powder (dose)
@@ -19,7 +19,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 10
+  price:
+    base: 10
+    unit: gp
   sources:
     - id: PZO1123
       pages: '43'

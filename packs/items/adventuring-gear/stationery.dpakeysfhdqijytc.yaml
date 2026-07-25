@@ -1,7 +1,7 @@
 _id: dpakeysfhdqijytc
 _key: '!items!dpakeysfhdqijytc'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: BzkdxtDgGZ96mdwR
 img: icons/sundries/documents/document-letter-formal-tan.webp
 name: Stationery
@@ -14,7 +14,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 1
+  price:
+    base: 1
+    unit: gp
   sources:
     - id: PZO1123
       pages: '58'

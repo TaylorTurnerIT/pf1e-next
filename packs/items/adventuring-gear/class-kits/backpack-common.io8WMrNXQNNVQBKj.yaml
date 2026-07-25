@@ -1,0 +1,27 @@
+_id: io8WMrNXQNNVQBKj
+_key: '!items!io8WMrNXQNNVQBKj'
+_stats:
+  coreVersion: '14.365'
+flags:
+  pf1:
+    container: Vs4WiNGamVNMEEZI
+folder: 1uDzTmqE6tgpIano
+img: systems/pf1/icons/items/inventory/backpack.jpg
+name: Backpack, common
+system:
+  description:
+    value: >-
+      <p>This leather knapsack has one large pocket that closes with a buckled
+      strap and holds about 2 cubic feet of material. Some may have one or more
+      smaller pockets on the sides.</p>
+  hp:
+    base: 10
+  price:
+    base: 2
+    unit: gp
+  sources:
+    - id: PZO1123
+      pages: '58'
+  weight:
+    value: 2
+type: container

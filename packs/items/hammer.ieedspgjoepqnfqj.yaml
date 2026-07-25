@@ -1,7 +1,7 @@
 _id: ieedspgjoepqnfqj
 _key: '!items!ieedspgjoepqnfqj'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/tools/smithing/hammer-maul-steel-grey.webp
 name: Hammer
 system:
@@ -38,7 +38,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 0.5
+  price:
+    base: 0.5
+    unit: gp
   sources:
     - id: PZO1110
       pages: 156, 158

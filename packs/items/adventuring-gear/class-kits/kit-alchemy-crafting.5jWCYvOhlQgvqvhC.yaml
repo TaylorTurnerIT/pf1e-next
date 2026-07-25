@@ -1,0 +1,35 @@
+_id: 5jWCYvOhlQgvqvhC
+_key: '!items!5jWCYvOhlQgvqvhC'
+_stats:
+  coreVersion: '14.365'
+flags:
+  pf1:
+    container: WCOgvNJk5nn7gZwd
+folder: 1uDzTmqE6tgpIano
+img: systems/pf1/icons/items/inventory/chest-stone.jpg
+name: Kit, Alchemy Crafting
+system:
+  description:
+    value: >-
+      <p>An @UUID[Compendium.pf1.classes.JcaqlAawhf14q1lq]{Alchemist} with an
+      alchemy crafting kit is assumed to have all the material
+      <em>components</em> needed for his extracts, mutagens, and bombs, except
+      for those <em>components</em> that have a specific cost. An alchemy
+      crafting kit provides no bonuses on
+      @UUID[Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.3E8pxbjI8MD3JbfQ]{Craft
+      (alchemy)} checks. (This item was previously called an "alchemist's kit",
+      and was renamed to avoid confusion with the set of adventuring gear called
+      an "alchemist's kit.")</p>
+  equipped: false
+  hp:
+    base: 10
+  price:
+    base: 25
+    unit: gp
+  sources:
+    - id: PZO1123
+      pages: '77'
+  subType: tool
+  weight:
+    value: 5
+type: loot

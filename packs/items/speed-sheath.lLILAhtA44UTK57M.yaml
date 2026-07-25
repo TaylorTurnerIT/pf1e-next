@@ -1,7 +1,7 @@
 _id: lLILAhtA44UTK57M
 _key: '!items!lLILAhtA44UTK57M'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/equipment/wrist/bracer-shadow.webp
 name: Speed sheath
 system:
@@ -16,7 +16,9 @@ system:
       action that provokes attacks of opportunity. You can wear only one wrist
       sheath per arm that you have.</p>
   equipmentSubtype: lightArmor
-  price: 10
+  price:
+    base: 10
+    unit: gp
   slot: clothing
   sources:
     - id: PZO1140

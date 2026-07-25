@@ -1,0 +1,25 @@
+_id: WFVNoQzlOwlqn5Lt
+_key: '!items!WFVNoQzlOwlqn5Lt'
+_stats:
+  coreVersion: '14.365'
+flags:
+  pf1:
+    container: Ueae6c2qqJJGpncA
+img: icons/tools/cooking/knife-chef-steel-brown.webp
+name: Knife
+system:
+  equipped: false
+  hp:
+    base: 10
+  price:
+    base: 0
+    unit: gp
+  subType: gear
+  tags:
+    - Mundane
+    - Cooking
+    - Crafting
+    - Survival
+  weight:
+    value: 0.1
+type: loot

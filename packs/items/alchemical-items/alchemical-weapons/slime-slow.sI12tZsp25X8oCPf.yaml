@@ -1,7 +1,7 @@
 _id: sI12tZsp25X8oCPf
 _key: '!items!sI12tZsp25X8oCPf'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: kB3UEM2uyAcNWHIc
 img: icons/consumables/potions/flask-corked-blue-glow.webp
 name: Slime Slow
@@ -57,7 +57,9 @@ system:
   material:
     base:
       value: steel
-  price: 15
+  price:
+    base: 15
+    unit: gp
   proficient: true
   sources:
     - id: PZO9437

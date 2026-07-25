@@ -1,7 +1,7 @@
 _id: RlKNX8iCyhM22brz
 _key: '!items!RlKNX8iCyhM22brz'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: Xsrr4hrzufdySmSQ
 img: icons/containers/bags/sack-leather-grey.webp
 name: Bag of Tricks, Gray
@@ -62,7 +62,9 @@ system:
     w2LF0zgrvoADbDbN:
       text: Maximum of two animals per day can be drawn from the bag.
       type: footer
-  price: 3400
+  price:
+    base: 3400
+    unit: gp
   proficient: true
   scriptCalls:
     i6e6qprIGM0jFmbC:

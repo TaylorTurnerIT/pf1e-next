@@ -1,7 +1,7 @@
 _id: 71VGp1a4z1BQFNXu
 _key: '!items!71VGp1a4z1BQFNXu'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: E1BfX7H0HjkPZD91
 img: icons/commodities/gems/gem-rough-rose-red.webp
 name: Dusty Rose Prism Ioun Stone
@@ -29,7 +29,9 @@ system:
   equipmentSubtype: lightArmor
   hp:
     base: 10
-  price: 5000
+  price:
+    base: 5000
+    unit: gp
   slot: slotless
   sources:
     - id: PZO1138

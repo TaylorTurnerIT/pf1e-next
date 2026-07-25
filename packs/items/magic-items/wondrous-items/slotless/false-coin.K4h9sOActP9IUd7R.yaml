@@ -1,7 +1,7 @@
 _id: K4h9sOActP9IUd7R
 _key: '!items!K4h9sOActP9IUd7R'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: Xsrr4hrzufdySmSQ
 img: icons/commodities/currency/coin-inset-swirl-gold.webp
 name: False Coin
@@ -34,7 +34,9 @@ system:
   equipmentSubtype: lightArmor
   hp:
     base: 10
-  price: 375
+  price:
+    base: 375
+    unit: gp
   slot: slotless
   sources:
     - id: PZO1132

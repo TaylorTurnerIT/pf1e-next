@@ -1,7 +1,7 @@
 _id: gxfmqxcfchdsqnpa
 _key: '!items!gxfmqxcfchdsqnpa'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/commodities/leather/leather-patch-grey.webp
 name: Eye Patch
 system:
@@ -15,7 +15,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 0.1
+  price:
+    base: 0.1
+    unit: gp
   sources:
     - id: PZO9422
   subType: gear

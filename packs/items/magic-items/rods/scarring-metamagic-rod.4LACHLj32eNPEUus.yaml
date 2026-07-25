@@ -1,7 +1,7 @@
 _id: 4LACHLj32eNPEUus
 _key: '!items!4LACHLj32eNPEUus'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: vieW6Xp2GK6wTevp
 img: icons/weapons/staves/staff-animal-skull-horn-brown.webp
 name: Scarring Metamagic Rod
@@ -28,7 +28,9 @@ system:
   equipmentSubtype: lightArmor
   hp:
     base: 10
-  price: 11000
+  price:
+    base: 11000
+    unit: gp
   slot: slotless
   sources:
     - id: PZO1132

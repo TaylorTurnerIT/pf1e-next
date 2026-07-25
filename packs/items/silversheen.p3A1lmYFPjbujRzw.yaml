@@ -1,0 +1,28 @@
+_id: p3A1lmYFPjbujRzw
+_key: '!items!p3A1lmYFPjbujRzw'
+_stats:
+  coreVersion: '14.365'
+flags:
+  pf1:
+    container: PI7uxv6NWE1RX7B8
+img: systems/pf1/icons/items/inventory/dice.jpg
+name: Silversheen
+system:
+  aura:
+    school: trs
+  cl: 5
+  description:
+    value: >-
+      <p>This shimmering paste-like substance can be applied to a weapon as a
+      <em>standard action</em>. It gives the weapon the properties of
+      <em>alchemical silver</em> for 1 hour, replacing the properties of any
+      other special material it might have. One vial coats a single melee weapon
+      or 20 units of ammunition.</p>
+  equipped: false
+  hp:
+    base: 10
+  price:
+    base: 250
+    unit: gp
+  subType: gear
+type: loot

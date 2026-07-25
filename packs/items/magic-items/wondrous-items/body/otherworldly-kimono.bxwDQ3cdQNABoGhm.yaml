@@ -1,7 +1,7 @@
 _id: bxwDQ3cdQNABoGhm
 _key: '!items!bxwDQ3cdQNABoGhm'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: G0R1QiiAlnZyCY7g
 img: icons/equipment/chest/robe-layered-teal.webp
 name: Otherworldly Kimono
@@ -70,7 +70,9 @@ system:
   links:
     supplements:
       - uuid: Compendium.pf1.buffs.Item.Cl3NcY8raqcmeP7x
-  price: 67000
+  price:
+    base: 67000
+    unit: gp
   slot: body
   sources:
     - id: PZO1123
@@ -80,6 +82,9 @@ system:
   subType: wondrous
   unidentified:
     name: Blue Silk Kimono
+    price:
+      base: 0
+      unit: gp
   weight:
     value: 1
 type: equipment

@@ -1,7 +1,7 @@
 _id: nliMlqfbQbgoDsfZ
 _key: '!items!nliMlqfbQbgoDsfZ'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: BzkdxtDgGZ96mdwR
 img: icons/equipment/neck/necklace-triquetra-silver.webp
 name: Holy symbol (Platinum)
@@ -19,7 +19,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 500
+  price:
+    base: 500
+    unit: gp
   sources:
     - id: PZO1123
       pages: '57'

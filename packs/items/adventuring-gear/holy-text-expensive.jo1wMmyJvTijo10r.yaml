@@ -1,7 +1,7 @@
 _id: jo1wMmyJvTijo10r
 _key: '!items!jo1wMmyJvTijo10r'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: BzkdxtDgGZ96mdwR
 img: icons/sundries/books/book-red-cross.webp
 name: Holy text, expensive
@@ -16,7 +16,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 100
+  price:
+    base: 100
+    unit: gp
   sources:
     - id: PZO1123
       pages: '57'

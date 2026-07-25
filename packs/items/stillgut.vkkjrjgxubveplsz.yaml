@@ -1,7 +1,7 @@
 _id: vkkjrjgxubveplsz
 _key: '!items!vkkjrjgxubveplsz'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Stillgut
 system:
@@ -16,7 +16,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 50
+  price:
+    base: 50
+    unit: gp
   sources:
     - id: PZO1121
   subType: gear

@@ -1,7 +1,7 @@
 _id: vwsnptdrtgzqprll
 _key: '!items!vwsnptdrtgzqprll'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: cAy9ZJ6s0itRwD7c
 img: icons/commodities/gems/gem-faceted-cushion-teal-black.webp
 name: Air Crystals
@@ -30,7 +30,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 50
+  price:
+    base: 50
+    unit: gp
   sources:
     - id: PZO9235
       pages: '48'

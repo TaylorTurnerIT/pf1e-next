@@ -1,7 +1,7 @@
 _id: NyRKpkbkTGy9F00T
 _key: '!items!NyRKpkbkTGy9F00T'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: BzkdxtDgGZ96mdwR
 img: icons/magic/time/clock-stopwatch-white-blue.webp
 name: Water Clock
@@ -15,7 +15,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 1000
+  price:
+    base: 1000
+    unit: gp
   sources:
     - id: PZO1110
       pages: 157-160, 158

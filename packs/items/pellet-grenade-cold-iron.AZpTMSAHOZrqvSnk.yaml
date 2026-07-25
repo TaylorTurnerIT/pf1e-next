@@ -1,7 +1,7 @@
 _id: AZpTMSAHOZrqvSnk
 _key: '!items!AZpTMSAHOZrqvSnk'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/items/potions/magic-red.jpg
 name: Pellet grenade (Cold iron)
 system:
@@ -19,7 +19,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 100
+  price:
+    base: 100
+    unit: gp
   sources:
     - id: PZO1123
       pages: '107'

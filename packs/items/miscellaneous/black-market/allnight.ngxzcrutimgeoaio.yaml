@@ -1,7 +1,7 @@
 _id: ngxzcrutimgeoaio
 _key: '!items!ngxzcrutimgeoaio'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: hCHieaLwQBMWDlYd
 img: icons/commodities/materials/bowl-powder-blue.webp
 name: Allnight
@@ -30,7 +30,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 75
+  price:
+    base: 75
+    unit: gp
   sources:
     - id: PZO9410
       pages: '19'

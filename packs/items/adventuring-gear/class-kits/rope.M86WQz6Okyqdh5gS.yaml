@@ -1,0 +1,30 @@
+_id: M86WQz6Okyqdh5gS
+_key: '!items!M86WQz6Okyqdh5gS'
+_stats:
+  coreVersion: '14.365'
+flags:
+  pf1:
+    container: gui1XLiivTOxvLSN
+folder: 1uDzTmqE6tgpIano
+img: icons/sundries/survival/rope-wrapped-grey.webp
+name: Rope
+system:
+  description:
+    value: >-
+      <p>This 50-foot length of hemp rope has 2 hit points and can be burst with
+      a DC 23 Strength check.</p>
+  equipped: false
+  hp:
+    base: 2
+  price:
+    base: 1
+    unit: gp
+  sources:
+    - id: PZO1123
+      pages: 58, 70
+    - id: PZO1110
+      pages: 157, 158
+  subType: adventuring
+  weight:
+    value: 10
+type: loot

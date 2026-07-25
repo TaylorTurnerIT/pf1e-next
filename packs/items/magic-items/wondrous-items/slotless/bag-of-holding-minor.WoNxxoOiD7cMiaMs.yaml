@@ -1,7 +1,7 @@
 _id: WoNxxoOiD7cMiaMs
 _key: '!items!WoNxxoOiD7cMiaMs'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: Xsrr4hrzufdySmSQ
 img: icons/containers/bags/sack-simple-green.webp
 name: Bag of Holding, Minor
@@ -24,7 +24,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 1000
+  price:
+    base: 1000
+    unit: gp
   sources:
     - id: PZO9220
       pages: '8'

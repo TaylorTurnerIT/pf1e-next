@@ -1,7 +1,7 @@
 _id: IztzOuUqOp2IjWoQ
 _key: '!items!IztzOuUqOp2IjWoQ'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: VOvPhMVX9rdVJGdy
 img: icons/equipment/neck/pendant-rough-gold-purple.webp
 name: Talisman of Life's Breath, Lesser
@@ -44,13 +44,15 @@ system:
       time. If another talisman would be triggered while its wearer is under the
       effect of another talisman, that talisman is not triggered and can still
       be used later. A lesser talisman carries only enough magical energy to
-      protect its wearer once, after which it crumbles to dust.</p><hr /><p>The
+      protect its wearer once, after which it crumbles to dust.</p><hr><p>The
       first time that the wearer dies, he is automatically affected by
       @UUID[Compendium.pf1.spells.Item.qiiis9ekgy3syu7j]{breath of life}.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10
-  price: 3500
+  price:
+    base: 3500
+    unit: gp
   slot: neck
   sources:
     - id: PZO1132

@@ -1,7 +1,7 @@
 _id: SrzYJxuK9paHpYkU
 _key: '!items!SrzYJxuK9paHpYkU'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/hand/glove-ring-leather-green.webp
 name: Gecko gloves
@@ -24,7 +24,9 @@ system:
       checks. They also enable you to climb with only one hand; doing so imposes
       a -5 penalty on your Climb checks.</p>
   equipmentSubtype: ''
-  price: 300
+  price:
+    base: 300
+    unit: gp
   slot: hands
   sources:
     - id: PZO9453

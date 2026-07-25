@@ -1,7 +1,7 @@
 _id: DXzVlPr1kUU1aDk1
 _key: '!items!DXzVlPr1kUU1aDk1'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: mFjBM3W4qNBiqoaz
 img: icons/environment/creatures/horse-brown.webp
 name: Pony (combat trained)
@@ -19,7 +19,9 @@ system:
   equipped: false
   hp:
     base: 13
-  price: 45
+  price:
+    base: 45
+    unit: gp
   sources:
     - id: PZO1123
       pages: '81'

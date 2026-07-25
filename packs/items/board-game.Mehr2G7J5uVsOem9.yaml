@@ -1,13 +1,13 @@
 _id: Mehr2G7J5uVsOem9
 _key: '!items!Mehr2G7J5uVsOem9'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/sundries/gaming/chess-knight-white.webp
 name: Board Game
 system:
   description:
     value: >-
-      <p>Price 1 sp–10 gp; Weight 2 lbs.<br />Category Entertainment</p>
+      <p>Price 1 sp–10 gp; Weight 2 lbs.<br>Category Entertainment</p>
 
       <h3>Description</h3>
 
@@ -18,7 +18,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 0.1
+  price:
+    base: 0.1
+    unit: gp
   sources:
     - id: PZO1123
       pages: '92'

@@ -1,7 +1,7 @@
 _id: fubyjhqaertcabjp
 _key: '!items!fubyjhqaertcabjp'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/commodities/materials/bowl-powder-blue.webp
 name: Mistletoe
 system:
@@ -13,6 +13,9 @@ system:
   equipped: false
   hp:
     base: 10
+  price:
+    base: 0
+    unit: gp
   sources:
     - id: PZO9410
   subType: gear

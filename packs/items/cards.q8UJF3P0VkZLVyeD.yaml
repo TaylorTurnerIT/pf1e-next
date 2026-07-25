@@ -1,20 +1,22 @@
 _id: q8UJF3P0VkZLVyeD
 _key: '!items!q8UJF3P0VkZLVyeD'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/sundries/gaming/playing-cards.webp
 name: Cards
 system:
   description:
     value: >-
-      <p><strong>Price</strong> 1 sp–100 gp<br /><strong>Category</strong>
+      <p><strong>Price</strong> 1 sp–100 gp<br><strong>Category</strong>
       Entertainment</p><h3>Description</h3><p>Playing cards range from
       block-printed symbols on thick paper to elaborate, hand-painted works of
       art on waxed vellum, ivory, wood, or even metal.</p>
   equipped: false
   hp:
     base: 10
-  price: 0.1
+  price:
+    base: 0.1
+    unit: gp
   sources:
     - id: PZO1123
       pages: '92'

@@ -1,7 +1,7 @@
 _id: yjmepzuljtnyhmak
 _key: '!items!yjmepzuljtnyhmak'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/items/inventory/bottle-empty.jpg
 name: Bottle
 system:
@@ -12,7 +12,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 2
+  price:
+    base: 2
+    unit: gp
   subType: gear
   weight:
     value: 1

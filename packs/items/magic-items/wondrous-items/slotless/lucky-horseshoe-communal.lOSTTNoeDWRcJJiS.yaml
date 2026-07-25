@@ -1,7 +1,7 @@
 _id: lOSTTNoeDWRcJJiS
 _key: '!items!lOSTTNoeDWRcJJiS'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: Xsrr4hrzufdySmSQ
 img: icons/tools/smithing/horseshoe-steel-grey.webp
 name: Lucky Horseshoe, Communal
@@ -47,7 +47,9 @@ system:
   equipmentSubtype: lightArmor
   hp:
     base: 10
-  price: 15000
+  price:
+    base: 15000
+    unit: gp
   slot: slotless
   sources:
     - id: PZO1132

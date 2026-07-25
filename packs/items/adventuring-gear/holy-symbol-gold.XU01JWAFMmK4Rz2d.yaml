@@ -1,7 +1,7 @@
 _id: XU01JWAFMmK4Rz2d
 _key: '!items!XU01JWAFMmK4Rz2d'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: BzkdxtDgGZ96mdwR
 img: icons/equipment/neck/necklace-astrology-sun-gold.webp
 name: Holy symbol (Gold)
@@ -19,7 +19,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 100
+  price:
+    base: 100
+    unit: gp
   sources:
     - id: PZO1123
       pages: '57'

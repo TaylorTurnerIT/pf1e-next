@@ -1,7 +1,7 @@
 _id: sUw8RMVNvDOCBl4u
 _key: '!items!sUw8RMVNvDOCBl4u'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: kB3UEM2uyAcNWHIc
 img: systems/pf1/icons/items/potions/unique-6.jpg
 name: Alchemist's Fire
@@ -85,7 +85,7 @@ system:
       Ray} (M): Any target damaged by a <em>scorching ray</em> catches on fire
       as if it has been struck by <em>alchemist's</em>
       fire.</li></ul><p><sup>(M): the alchemical item is expend as a material
-      component.;<br />(F): the item is used as a focus and is not
+      component.;<br>(F): the item is used as a focus and is not
       expend.</sup></p>
   equipped: false
   hp:
@@ -93,7 +93,9 @@ system:
   material:
     base:
       value: steel
-  price: 20
+  price:
+    base: 20
+    unit: gp
   proficient: true
   sources:
     - id: PZO9445

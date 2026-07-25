@@ -1,7 +1,7 @@
 _id: zhqfXBzTwXRYkCbP
 _key: '!items!zhqfXBzTwXRYkCbP'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: XCkbkkjqiREqRrM6
 img: systems/pf1/icons/items/inventory/cage.jpg
 name: Cage, huge
@@ -19,7 +19,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 60
+  price:
+    base: 60
+    unit: gp
   sources:
     - id: PZO1123
       pages: '81'

@@ -1,7 +1,7 @@
 _id: dm72XBYOw8W3VGdU
 _key: '!items!dm72XBYOw8W3VGdU'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: BzkdxtDgGZ96mdwR
 img: icons/containers/chest/chest-elm-steel-brown.webp
 name: Chest, medium
@@ -15,7 +15,9 @@ system:
       lock.</p>
   hp:
     base: 15
-  price: 5
+  price:
+    base: 5
+    unit: gp
   sources:
     - id: PZO1123
       pages: '56'

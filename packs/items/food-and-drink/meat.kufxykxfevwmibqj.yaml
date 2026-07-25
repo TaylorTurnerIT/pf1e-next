@@ -1,7 +1,7 @@
 _id: kufxykxfevwmibqj
 _key: '!items!kufxykxfevwmibqj'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: HgoXgv3wPvnAB4ZR
 img: systems/pf1/icons/items/inventory/meat.jpg
 name: Meat
@@ -13,6 +13,9 @@ system:
   equipped: false
   hp:
     base: 10
+  price:
+    base: 0
+    unit: gp
   sources:
     - id: PZO1110
   subType: food

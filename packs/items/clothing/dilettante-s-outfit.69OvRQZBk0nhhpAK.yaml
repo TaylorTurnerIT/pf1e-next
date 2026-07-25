@@ -1,7 +1,7 @@
 _id: 69OvRQZBk0nhhpAK
 _key: '!items!69OvRQZBk0nhhpAK'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ZIrQIpjQl1RX8wqH
 img: systems/pf1/icons/items/equipment/boots-leather.jpg
 name: Dilettante's Outfit
@@ -34,7 +34,9 @@ system:
   equipmentSubtype: lightArmor
   hp:
     base: 10
-  price: 20
+  price:
+    base: 20
+    unit: gp
   slot: clothing
   sources:
     - id: PZO1121

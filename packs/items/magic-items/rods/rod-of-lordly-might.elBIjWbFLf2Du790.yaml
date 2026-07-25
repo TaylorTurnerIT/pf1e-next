@@ -1,7 +1,7 @@
 _id: elBIjWbFLf2Du790
 _key: '!items!elBIjWbFLf2Du790'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: vieW6Xp2GK6wTevp
 img: icons/weapons/staves/staff-ornate-wood-red.webp
 name: Rod of Lordly Might
@@ -300,7 +300,9 @@ system:
       approximate depth beneath the surface or height above it.</li></ul>
   hp:
     base: 10
-  price: 70000
+  price:
+    base: 70000
+    unit: gp
   sources:
     - id: PZO1123
       pages: '185'
@@ -309,6 +311,9 @@ system:
   subType: rod
   unidentified:
     name: Thick metal Rod
+    price:
+      base: 0
+      unit: gp
   weight:
     value: 10
 type: consumable

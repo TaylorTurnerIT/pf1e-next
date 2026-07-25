@@ -1,7 +1,7 @@
 _id: ehjdmecxbgqptfed
 _key: '!items!ehjdmecxbgqptfed'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/commodities/flowers/lily-grey-orange.webp
 name: Black Amaranth
 system:
@@ -31,7 +31,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 100
+  price:
+    base: 100
+    unit: gp
   sources:
     - id: PZO1140
   subType: gear

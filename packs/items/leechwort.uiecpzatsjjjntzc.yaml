@@ -1,7 +1,7 @@
 _id: uiecpzatsjjjntzc
 _key: '!items!uiecpzatsjjjntzc'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/commodities/flowers/daisies-pink.webp
 name: Leechwort
 system:
@@ -32,7 +32,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 25
+  price:
+    base: 25
+    unit: gp
   sources:
     - id: PZO1140
   subType: gear

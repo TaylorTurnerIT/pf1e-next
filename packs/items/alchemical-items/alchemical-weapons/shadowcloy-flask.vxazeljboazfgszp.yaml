@@ -1,7 +1,7 @@
 _id: vxazeljboazfgszp
 _key: '!items!vxazeljboazfgszp'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: kB3UEM2uyAcNWHIc
 img: icons/tools/laboratory/bowl-liquid-black.webp
 name: Shadowcloy flask
@@ -42,7 +42,9 @@ system:
       it misses.</p>
   hp:
     base: 10
-  price: 25
+  price:
+    base: 25
+    unit: gp
   sources:
     - id: PZO1121
       pages: '111'

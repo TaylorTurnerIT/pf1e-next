@@ -1,0 +1,36 @@
+_id: zqH3i9SLbhRdXYie
+_key: '!items!zqH3i9SLbhRdXYie'
+_stats:
+  coreVersion: '14.365'
+flags:
+  pf1:
+    container: gUpHbLavbKf0niXy
+folder: 1uDzTmqE6tgpIano
+img: systems/pf1/icons/items/inventory/lute.jpg
+name: Musical instrument, common
+system:
+  description:
+    value: >-
+      <p>If you want to perform using a
+      @UUID[Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.emzBKDFNkNnC7N8u]{Perform}
+      skill associated with a musical instrument (keyboard, percussion, string,
+      or wind), you must have an appropriate musical instrument; otherwise you
+      can't use the skill. The listed cost and weight is for a typical small
+      instrument you could carry by hand, such as a drum, lyre, bell, harp, or
+      flute; larger instruments such as a cello or piano are of course larger
+      and more expensive.</p>
+  equipped: false
+  hp:
+    base: 10
+  price:
+    base: 5
+    unit: gp
+  sources:
+    - id: PZO1123
+      pages: '77'
+    - id: PZO1110
+      pages: 158, 161
+  subType: tool
+  weight:
+    value: 3
+type: loot

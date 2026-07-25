@@ -1,7 +1,7 @@
 _id: bxCY36GPxTLTv2r4
 _key: '!items!bxCY36GPxTLTv2r4'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: kB3UEM2uyAcNWHIc
 img: icons/consumables/potions/potion-flask-corked-labeled-pink.webp
 name: Consecrated Salts
@@ -57,7 +57,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 300
+  price:
+    base: 300
+    unit: gp
   proficient: true
   sources:
     - id: PZO90139

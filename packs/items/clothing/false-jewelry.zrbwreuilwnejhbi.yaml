@@ -1,7 +1,7 @@
 _id: zrbwreuilwnejhbi
 _key: '!items!zrbwreuilwnejhbi'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ZIrQIpjQl1RX8wqH
 img: icons/commodities/gems/gem-rough-cushion-orange-white.webp
 name: False Jewelry
@@ -22,7 +22,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 20
+  price:
+    base: 20
+    unit: gp
   slot: clothing
   sources:
     - id: PZO9000-S

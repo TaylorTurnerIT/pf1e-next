@@ -1,7 +1,7 @@
 _id: FWXND5fEGFxRMyCT
 _key: '!items!FWXND5fEGFxRMyCT'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: kB3UEM2uyAcNWHIc
 img: icons/consumables/potions/potion-bottle-skull-label-poison-teal.webp
 name: Bone Burn
@@ -91,7 +91,9 @@ system:
   material:
     base:
       value: steel
-  price: 25
+  price:
+    base: 25
+    unit: gp
   proficient: true
   sources:
     - id: PZO90139

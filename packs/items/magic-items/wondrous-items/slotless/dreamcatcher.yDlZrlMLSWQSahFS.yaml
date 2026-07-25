@@ -1,7 +1,7 @@
 _id: yDlZrlMLSWQSahFS
 _key: '!items!yDlZrlMLSWQSahFS'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: Xsrr4hrzufdySmSQ
 img: icons/commodities/treasure/dreamcatcher-blue.webp
 name: Dreamcatcher
@@ -32,7 +32,9 @@ system:
   equipmentSubtype: lightArmor
   hp:
     base: 10
-  price: 2800
+  price:
+    base: 2800
+    unit: gp
   slot: slotless
   sources:
     - id: PZO1132

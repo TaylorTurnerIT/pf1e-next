@@ -1,0 +1,21 @@
+_id: bmKPxdI0IMOJptpL
+_key: '!items!bmKPxdI0IMOJptpL'
+_stats:
+  coreVersion: '14.365'
+flags:
+  pf1:
+    container: 6yfwD4QhSsmXaCUX
+img: icons/commodities/materials/powder-grey.webp
+name: Tooth Powder
+system:
+  equipped: false
+  hp:
+    base: 10
+  price:
+    base: 0
+    unit: gp
+  subType: gear
+  tags:
+    - Mundane
+    - Grooming
+type: loot

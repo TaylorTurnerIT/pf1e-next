@@ -1,0 +1,37 @@
+_id: jHWRajZ4j152TUB8
+_key: '!items!jHWRajZ4j152TUB8'
+_stats:
+  coreVersion: '14.365'
+flags:
+  pf1:
+    container: ZscTIwRwTi7EW0oW
+folder: 1uDzTmqE6tgpIano
+img: systems/pf1/icons/items/equipment/cloak-plain.jpg
+name: Scholar's outfit
+system:
+  armor:
+    material:
+      base:
+        value: leather
+      normal:
+        value: leather
+  description:
+    value: >-
+      <p>Perfect for a scholar, this outfit includes a robe, a belt, a cap, soft
+      shoes, and possibly a cloak.</p>
+  equipmentSubtype: lightArmor
+  hp:
+    base: 10
+  price:
+    base: 5
+    unit: gp
+  slot: clothing
+  sources:
+    - id: PZO1123
+      pages: '89'
+    - id: PZO1110
+      pages: 159, 162
+  subType: clothing
+  weight:
+    value: 6
+type: equipment

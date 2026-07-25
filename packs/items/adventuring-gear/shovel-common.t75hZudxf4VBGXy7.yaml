@@ -1,7 +1,7 @@
 _id: t75hZudxf4VBGXy7
 _key: '!items!t75hZudxf4VBGXy7'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: BzkdxtDgGZ96mdwR
 img: icons/tools/hand/shovel-spade-steel-white.webp
 name: Shovel, common
@@ -37,7 +37,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 2
+  price:
+    base: 2
+    unit: gp
   sources:
     - id: PZO1123
       pages: 57, 71

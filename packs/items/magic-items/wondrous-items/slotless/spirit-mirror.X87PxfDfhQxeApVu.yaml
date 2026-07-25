@@ -1,7 +1,7 @@
 _id: X87PxfDfhQxeApVu
 _key: '!items!X87PxfDfhQxeApVu'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: Xsrr4hrzufdySmSQ
 img: icons/commodities/treasure/crystal-ball-blue-purple.webp
 name: Spirit Mirror
@@ -39,7 +39,9 @@ system:
   equipmentSubtype: lightArmor
   hp:
     base: 10
-  price: 18900
+  price:
+    base: 18900
+    unit: gp
   slot: slotless
   sources:
     - id: PZO1132

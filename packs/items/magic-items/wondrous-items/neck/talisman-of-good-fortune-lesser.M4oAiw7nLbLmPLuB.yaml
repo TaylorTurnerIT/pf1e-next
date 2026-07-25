@@ -1,7 +1,7 @@
 _id: M4oAiw7nLbLmPLuB
 _key: '!items!M4oAiw7nLbLmPLuB'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: VOvPhMVX9rdVJGdy
 img: icons/equipment/neck/pendant-rough-gold-purple.webp
 name: Talisman of Good Fortune, Lesser
@@ -37,14 +37,16 @@ system:
       time. If another talisman would be triggered while its wearer is under the
       effect of another talisman, that talisman is not triggered and can still
       be used later. A lesser talisman carries only enough magical energy to
-      protect its wearer once, after which it crumbles to dust.</p><hr /><p>The
+      protect its wearer once, after which it crumbles to dust.</p><hr><p>The
       first time that the wearer rolls a natural 1 on a d20 roll (such as on an
       ability check, attack roll, saving throw, or skill check), he can
       immediately roll again and take the new result instead.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10
-  price: 1680
+  price:
+    base: 1680
+    unit: gp
   slot: neck
   sources:
     - id: PZO1132

@@ -1,7 +1,7 @@
 _id: xgpkubiejthpawmf
 _key: '!items!xgpkubiejthpawmf'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: String or Twine
 system:
@@ -18,7 +18,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 0.01
+  price:
+    base: 0.01
+    unit: gp
   subType: gear
   weight:
     value: 0.5

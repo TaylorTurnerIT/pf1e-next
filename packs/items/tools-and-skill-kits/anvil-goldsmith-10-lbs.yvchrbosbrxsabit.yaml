@@ -1,7 +1,7 @@
 _id: yvchrbosbrxsabit
 _key: '!items!yvchrbosbrxsabit'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: hN7XSgK640IpD3iM
 img: icons/tools/smithing/anvil.webp
 name: Anvil, goldsmith (10 lbs)
@@ -17,7 +17,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 5
+  price:
+    base: 5
+    unit: gp
   sources:
     - id: PZO1123
       pages: '77'

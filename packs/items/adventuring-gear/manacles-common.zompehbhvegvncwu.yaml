@@ -1,7 +1,7 @@
 _id: zompehbhvegvncwu
 _key: '!items!zompehbhvegvncwu'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: BzkdxtDgGZ96mdwR
 img: icons/sundries/survival/cuffs-shackles-steel.webp
 name: Manacles, common
@@ -53,7 +53,9 @@ system:
   hardness: 10
   hp:
     base: 10
-  price: 15
+  price:
+    base: 15
+    unit: gp
   sources:
     - id: PZO9293
       pages: '15'

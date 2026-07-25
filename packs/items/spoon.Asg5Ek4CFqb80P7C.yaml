@@ -1,13 +1,16 @@
 _id: Asg5Ek4CFqb80P7C
 _key: '!items!Asg5Ek4CFqb80P7C'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/tools/cooking/soup-ladle.webp
 name: Spoon
 system:
   equipped: false
   hp:
     base: 10
+  price:
+    base: 0
+    unit: gp
   subType: gear
   tags:
     - Mundane

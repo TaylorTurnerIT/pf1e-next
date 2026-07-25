@@ -1,7 +1,7 @@
 _id: EHHbtbyeYbgNaezp
 _key: '!items!EHHbtbyeYbgNaezp'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/feet/shoes-simple-leaf-green.webp
 name: Track-obscuring soles
@@ -25,7 +25,9 @@ system:
       footprints. The DC to track you increases by 2, but you also take a -2
       penalty on Acrobatics and Stealth checks.</p>
   equipmentSubtype: lightArmor
-  price: 8
+  price:
+    base: 8
+    unit: gp
   slot: slotless
   sources:
     - id: PZO9456

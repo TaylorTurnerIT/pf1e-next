@@ -1,7 +1,7 @@
 _id: YZqIqmYdVuXykLJs
 _key: '!items!YZqIqmYdVuXykLJs'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Trephine
 system:
@@ -23,7 +23,9 @@ system:
       and Charisma scores.</p>
   hp:
     base: 10
-  price: 20
+  price:
+    base: 20
+    unit: gp
   sources:
     - id: PZO1135
       pages: '212'

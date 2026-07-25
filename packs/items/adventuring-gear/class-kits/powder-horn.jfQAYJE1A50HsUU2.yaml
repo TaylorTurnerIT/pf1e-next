@@ -1,0 +1,51 @@
+_id: jfQAYJE1A50HsUU2
+_key: '!items!jfQAYJE1A50HsUU2'
+_stats:
+  coreVersion: '14.365'
+flags:
+  pf1:
+    container: 9IQU7ZRO4KhglOV0
+folder: 1uDzTmqE6tgpIano
+img: icons/containers/ammunition/powder-horn-leather.webp
+name: Powder horn
+system:
+  actions:
+    LTFIcpPw1pKiN4yt:
+      _id: LTFIcpPw1pKiN4yt
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      img: systems/pf1/icons/items/inventory/horn-drinking.jpg
+      name: Use
+      sort: 0
+  description:
+    value: >-
+      <p>Typically crafted from hollowed-out animal horn, but increasingly
+      crafted from metal in a wide variety of shapes, a powder horn can hold up
+      to 10 doses of @UUID[Compendium.pf1.items.Item.trucdntfxjdukrox]{black
+      powder}. A powder horn protects black powder stored within in it from
+      exposure to fire, electricity, firearm misfires, and water, and the narrow
+      end of the horn is useful in funneling the expensive powder carefully into
+      the barrel of a firearm.</p>
+  equipped: false
+  hp:
+    base: 10
+  price:
+    base: 3
+    unit: gp
+  sources:
+    - id: PZO1123
+      pages: '57'
+    - id: PZO1118
+      pages: '141'
+    - id: PZO9226
+      pages: '293'
+  subType: adventuring
+  uses:
+    maxFormula: '10'
+    per: charges
+    value: 10
+  weight:
+    value: 1
+type: loot

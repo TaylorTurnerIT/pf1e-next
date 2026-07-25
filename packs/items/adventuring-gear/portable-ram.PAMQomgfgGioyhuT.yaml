@@ -1,7 +1,7 @@
 _id: PAMQomgfgGioyhuT
 _key: '!items!PAMQomgfgGioyhuT'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: BzkdxtDgGZ96mdwR
 img: icons/weapons/maces/mace-skull-ram.webp
 name: Portable Ram
@@ -20,7 +20,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 10
+  price:
+    base: 10
+    unit: gp
   sources:
     - id: PZO1123
       pages: 57, 70

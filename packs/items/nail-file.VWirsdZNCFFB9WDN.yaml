@@ -1,13 +1,16 @@
 _id: VWirsdZNCFFB9WDN
 _key: '!items!VWirsdZNCFFB9WDN'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Nail File
 system:
   equipped: false
   hp:
     base: 10
+  price:
+    base: 0
+    unit: gp
   subType: gear
   tags:
     - Mundane

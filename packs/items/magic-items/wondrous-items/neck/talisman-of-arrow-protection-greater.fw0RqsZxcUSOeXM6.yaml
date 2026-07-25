@@ -1,7 +1,7 @@
 _id: fw0RqsZxcUSOeXM6
 _key: '!items!fw0RqsZxcUSOeXM6'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: VOvPhMVX9rdVJGdy
 img: icons/equipment/neck/pendant-rough-gold-purple.webp
 name: Talisman of Arrow Protection, Greater
@@ -31,13 +31,15 @@ system:
     value: >-
       <p>A greater talisman functions as a lesser talisman of the same type, but
       has much greater longevity. It can provide its benefits once per
-      day.</p><hr /><p>The first time that the wearer is hit by two or more
-      ranged attacks in a single round, he is immediately affected by
+      day.</p><hr><p>The first time that the wearer is hit by two or more ranged
+      attacks in a single round, he is immediately affected by
       @UUID[Compendium.pf1.spells.Item.00wyen2uho8firph].</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10
-  price: 6000
+  price:
+    base: 6000
+    unit: gp
   slot: neck
   sources:
     - id: PZO1132

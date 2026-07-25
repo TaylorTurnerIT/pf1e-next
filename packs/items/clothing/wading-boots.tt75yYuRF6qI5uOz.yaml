@@ -1,7 +1,7 @@
 _id: tt75yYuRF6qI5uOz
 _key: '!items!tt75yYuRF6qI5uOz'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/feet/boots-folded-leather-brown.webp
 name: Wading boots
@@ -21,7 +21,9 @@ system:
   equipmentSubtype: ''
   hp:
     base: 10
-  price: 50
+  price:
+    base: 50
+    unit: gp
   slot: feet
   sources:
     - id: PZO1140

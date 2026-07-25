@@ -1,13 +1,13 @@
 _id: UVTxDWJGurLK899W
 _key: '!items!UVTxDWJGurLK899W'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/commodities/metal/ingot-steel.webp
 name: Magnet
 system:
   description:
     value: >-
-      <p>Price 5 sp; Weight 1/2 lb.<br />Category Adventuring Gear</p>
+      <p>Price 5 sp; Weight 1/2 lb.<br>Category Adventuring Gear</p>
 
       <h3>Description</h3>
 
@@ -19,7 +19,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 0.5
+  price:
+    base: 0.5
+    unit: gp
   sources:
     - id: PZO1123
       pages: '57'

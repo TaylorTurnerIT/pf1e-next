@@ -1,7 +1,7 @@
 _id: fTTDytVT1DpHgmme
 _key: '!items!fTTDytVT1DpHgmme'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: BzkdxtDgGZ96mdwR
 img: icons/containers/chest/chest-elm-steel-brown.webp
 name: Chest, small
@@ -15,7 +15,9 @@ system:
       lock.</p>
   hp:
     base: 1
-  price: 2
+  price:
+    base: 2
+    unit: gp
   sources:
     - id: PZO1123
       pages: '56'

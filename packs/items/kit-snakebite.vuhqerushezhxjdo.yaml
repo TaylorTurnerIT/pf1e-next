@@ -1,7 +1,7 @@
 _id: vuhqerushezhxjdo
 _key: '!items!vuhqerushezhxjdo'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Kit, Snakebite
 system:
@@ -20,7 +20,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 20
+  price:
+    base: 20
+    unit: gp
   subType: gear
   weight:
     value: 0.5

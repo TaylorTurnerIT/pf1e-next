@@ -1,7 +1,7 @@
 _id: 8PWtgJdFdNMT1HOl
 _key: '!items!8PWtgJdFdNMT1HOl'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Holy flask (Compartment)
 system:
@@ -14,7 +14,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 5
+  price:
+    base: 5
+    unit: gp
   sources:
     - id: PZO1123
       pages: '57'

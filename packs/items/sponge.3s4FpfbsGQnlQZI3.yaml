@@ -1,0 +1,21 @@
+_id: 3s4FpfbsGQnlQZI3
+_key: '!items!3s4FpfbsGQnlQZI3'
+_stats:
+  coreVersion: '14.365'
+flags:
+  pf1:
+    container: 6yfwD4QhSsmXaCUX
+img: systems/pf1/icons/items/inventory/dice.jpg
+name: Sponge
+system:
+  equipped: false
+  hp:
+    base: 10
+  price:
+    base: 0
+    unit: gp
+  subType: gear
+  tags:
+    - Mundane
+    - Grooming
+type: loot

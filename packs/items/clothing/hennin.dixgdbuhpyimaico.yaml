@@ -1,7 +1,7 @@
 _id: dixgdbuhpyimaico
 _key: '!items!dixgdbuhpyimaico'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/head/hood-green.webp
 name: Hennin
@@ -18,7 +18,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 10
+  price:
+    base: 10
+    unit: gp
   slot: clothing
   sources:
     - id: PZO1123

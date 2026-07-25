@@ -1,7 +1,7 @@
 _id: cqtwroqmkbwubpyn
 _key: '!items!cqtwroqmkbwubpyn'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: BzkdxtDgGZ96mdwR
 img: icons/tools/cooking/cauldron-empty.webp
 name: Cauldron, common
@@ -14,7 +14,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 1
+  price:
+    base: 1
+    unit: gp
   sources:
     - id: PZO1123
       pages: '56'

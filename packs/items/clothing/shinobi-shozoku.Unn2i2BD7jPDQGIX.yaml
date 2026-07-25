@@ -1,7 +1,7 @@
 _id: Unn2i2BD7jPDQGIX
 _key: '!items!Unn2i2BD7jPDQGIX'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/chest/robe-layered-blue.webp
 name: Shinobi shozoku
@@ -14,7 +14,9 @@ system:
       bonus, as does additional heavy clothing or equipment worn under the
       shinobi shozoku (at the GM's discretion).</p>
   equipmentSubtype: lightArmor
-  price: 50
+  price:
+    base: 50
+    unit: gp
   slot: slotless
   sources:
     - id: PZO9481

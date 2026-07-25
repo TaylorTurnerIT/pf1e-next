@@ -1,7 +1,7 @@
 _id: AOuUAs1ll081PZVW
 _key: '!items!AOuUAs1ll081PZVW'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: BzkdxtDgGZ96mdwR
 img: icons/containers/chest/chest-elm-steel-brown.webp
 name: Chest, huge
@@ -15,7 +15,9 @@ system:
       lock.</p>
   hp:
     base: 50
-  price: 25
+  price:
+    base: 25
+    unit: gp
   sources:
     - id: PZO1123
       pages: '56'

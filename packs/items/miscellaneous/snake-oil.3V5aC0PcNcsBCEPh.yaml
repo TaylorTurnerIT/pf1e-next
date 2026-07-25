@@ -1,7 +1,7 @@
 _id: 3V5aC0PcNcsBCEPh
 _key: '!items!3V5aC0PcNcsBCEPh'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 00xL1sUGn7WuKuyH
 img: systems/pf1/icons/items/potions/minor-green.jpg
 name: Snake Oil
@@ -14,14 +14,16 @@ system:
       the tincture is actually poisonous, an imbiber who avoids becoming
       poisoned recovers from minor injuries.</p><h2>Snake
       Oil</h2><p><strong>Type</strong> poison (contact); <strong>Save</strong>
-      Fortitude DC 12<br /><strong>Onset</strong> 1 round;
-      <strong>Frequency</strong> 1/minute for 5 minutes<br
-      /><strong>Effect</strong> On a failed save, snake oil deals 1 point of
-      nonlethal damage. However, on a successful save, the toxin heals 1d6
-      points of nonlethal damage; <strong>Cure</strong> 1 save</p>
+      Fortitude DC 12<br><strong>Onset</strong> 1 round;
+      <strong>Frequency</strong> 1/minute for 5
+      minutes<br><strong>Effect</strong> On a failed save, snake oil deals 1
+      point of nonlethal damage. However, on a successful save, the toxin heals
+      1d6 points of nonlethal damage; <strong>Cure</strong> 1 save</p>
   hp:
     base: 10
-  price: 20
+  price:
+    base: 20
+    unit: gp
   sources:
     - id: PZO1132
       pages: '252'

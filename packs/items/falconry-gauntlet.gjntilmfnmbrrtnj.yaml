@@ -1,7 +1,7 @@
 _id: gjntilmfnmbrrtnj
 _key: '!items!gjntilmfnmbrrtnj'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/items/equipment/bracers-leather.jpg
 name: Falconry Gauntlet
 system:
@@ -14,7 +14,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 10
+  price:
+    base: 10
+    unit: gp
   sources:
     - id: PZO1123
       pages: '81'

@@ -1,0 +1,108 @@
+_id: 02GJkJaOpV9l6dEg
+_key: '!items!02GJkJaOpV9l6dEg'
+_stats:
+  coreVersion: '14.365'
+flags:
+  pf1:
+    container: pfhsNOG9sb4ViJ4A
+folder: 1uDzTmqE6tgpIano
+img: systems/pf1/icons/items/inventory/torch.jpg
+name: Torch
+system:
+  actions:
+    7IkvstJGhp2Kfl21:
+      _id: 7IkvstJGhp2Kfl21
+      activation:
+        type: full
+        unchained:
+          cost: 3
+          type: action
+      name: Enlight (using flint and steal)
+      sort: 0
+      tag: ignite
+    KNOoanyFVJlRjrdg:
+      _id: KNOoanyFVJlRjrdg
+      ability:
+        attack: str
+        damage: str
+        damageMult: 1
+      actionType: mwak
+      activation:
+        type: attack
+        unchained:
+          type: attack
+      attackBonus: -2[Improvised Weapon]
+      damage:
+        parts:
+          - formula: sizeRoll(1, 3, @size)
+            types:
+              - bludgeoning
+          - formula: '1'
+            types:
+              - fire
+      extraAttacks:
+        type: standard
+      name: Attack
+      sort: 100000
+      uses:
+        cost: '0'
+    shc8HOmsOaDPbFKX:
+      _id: shc8HOmsOaDPbFKX
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      name: Extinguish
+      sort: 200000
+      tag: extinguish
+  description:
+    value: >-
+      <p>A torch burns for 1 hour, shedding normal light in a 20-foot radius and
+      increasing the light level by one step for an additional 20 feet beyond
+      that area (darkness becomes dim light and dim light becomes normal light).
+      A torch does not increase the light level in normal light or bright light.
+      If a torch is used in combat, treat it as a one-handed improvised weapon
+      that deals bludgeoning damage equal to that of a gauntlet of its size,
+      plus 1 point of fire damage.</p>
+  equipped: false
+  hp:
+    base: 10
+  price:
+    base: 0.01
+    unit: gp
+  quantity: 10
+  scriptCalls:
+    IBBw8cjxssUJYQSH:
+      _id: X6fUtOgays06HuzF
+      category: use
+      hidden: false
+      img: icons/svg/dice-target.svg
+      name: Turn on light
+      value: |-
+        if (!token) return;
+        if (action.tag !== "ignite") return;
+
+        fromUuid("Compendium.pf1.macros.Macro.Pa1s9GAbnGhj4z2A")
+          .then(lm => lm.execute({ token, range: 40 }));
+    wpCeKBhVByciytNn:
+      _id: B7q2csNBZkQnLMYQ
+      category: use
+      hidden: false
+      img: icons/svg/dice-target.svg
+      name: Turn off light
+      value: |-
+        if (!token) return;
+        if (action.tag !== "extinguish") return;
+
+        // Lights off as it comes from Foundry default
+        const light = new foundry.data.LightData().toObject();
+        token.document.update({ light });
+  sources:
+    - id: PZO1123
+      pages: 58, 74
+    - id: PZO1110
+      pages: 157, 158
+  subType: adventuring
+  weight:
+    value: 1
+type: loot

@@ -1,7 +1,7 @@
 _id: xJJjwMm5Y5A8wFOP
 _key: '!items!xJJjwMm5Y5A8wFOP'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/head/hood-ringed-leather-red.webp
 name: Veil
@@ -27,7 +27,9 @@ system:
       creatures as having concealment. The wearer has a 50% chance to avoid gaze
       attacks, as if averting his eyes.</p>
   equipmentSubtype: lightArmor
-  price: 40
+  price:
+    base: 40
+    unit: gp
   slot: slotless
   sources:
     - id: PZO9476

@@ -1,7 +1,7 @@
 _id: vlzmimW5X2XPT6Gu
 _key: '!items!vlzmimW5X2XPT6Gu'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/equipment/wrist/bracer-shadow.webp
 name: Wrist sheath (Spring loaded)
 system:
@@ -16,7 +16,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 5
+  price:
+    base: 5
+    unit: gp
   sources:
     - id: PZO9410
       pages: '19'

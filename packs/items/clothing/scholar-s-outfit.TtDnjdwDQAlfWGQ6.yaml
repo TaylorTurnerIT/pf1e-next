@@ -1,7 +1,7 @@
 _id: TtDnjdwDQAlfWGQ6
 _key: '!items!TtDnjdwDQAlfWGQ6'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ZIrQIpjQl1RX8wqH
 img: systems/pf1/icons/items/equipment/cloak-plain.jpg
 name: Scholar's outfit
@@ -19,7 +19,9 @@ system:
   equipmentSubtype: lightArmor
   hp:
     base: 10
-  price: 5
+  price:
+    base: 5
+    unit: gp
   slot: clothing
   sources:
     - id: PZO1123

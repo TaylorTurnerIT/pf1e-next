@@ -1,7 +1,7 @@
 _id: wKplDpQyKjOanXDM
 _key: '!items!wKplDpQyKjOanXDM'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: BzkdxtDgGZ96mdwR
 img: systems/pf1/icons/items/inventory/backpack.jpg
 name: Backpack, hydration
@@ -21,7 +21,9 @@ system:
       damage during a forced march.</p>
   hp:
     base: 10
-  price: 40
+  price:
+    base: 40
+    unit: gp
   sources:
     - id: PZO1140
       pages: '242'

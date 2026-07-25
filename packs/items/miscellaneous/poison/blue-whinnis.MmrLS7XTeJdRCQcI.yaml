@@ -1,7 +1,7 @@
 _id: MmrLS7XTeJdRCQcI
 _key: '!items!MmrLS7XTeJdRCQcI'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: WbHNkzw38hLyhCZd
 img: icons/consumables/potions/flask-corked-blue.webp
 name: Blue Whinnis
@@ -38,7 +38,9 @@ system:
       save</p>
   hp:
     base: 10
-  price: 120
+  price:
+    base: 120
+    unit: gp
   sources:
     - id: PZO1110
       pages: '558'

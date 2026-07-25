@@ -1,7 +1,7 @@
 _id: mMk3Wax76QJPwEVf
 _key: '!items!mMk3Wax76QJPwEVf'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: Xsrr4hrzufdySmSQ
 img: icons/equipment/neck/amulet-engraved-wood-red.webp
 name: Terra-Cotta Talisman, Horse
@@ -64,7 +64,9 @@ system:
       @UUID[Compendium.pf1.spells.Item.zpwd0f19q1lm04p3]{phantom steed}.</p>
   equipmentSubtype: lightArmor
   hands: null
-  price: 13000
+  price:
+    base: 13000
+    unit: gp
   slot: slotless
   sources:
     - id: PZO9051
@@ -72,6 +74,9 @@ system:
   subType: wondrous
   unidentified:
     name: Terra-Cotta Talisman
+    price:
+      base: 0
+      unit: gp
   weight:
     value: 1
 type: equipment

@@ -1,7 +1,7 @@
 _id: vlzuiLKdvOy2UgC6
 _key: '!items!vlzuiLKdvOy2UgC6'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: Xsrr4hrzufdySmSQ
 img: icons/sundries/books/book-reye-reptile-brown.webp
 name: Tome of Origami Animals
@@ -77,7 +77,9 @@ system:
   equipmentSubtype: lightArmor
   hp:
     base: 10
-  price: 13500
+  price:
+    base: 13500
+    unit: gp
   slot: slotless
   sources:
     - id: PZO1132

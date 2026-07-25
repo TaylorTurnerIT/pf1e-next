@@ -1,7 +1,7 @@
 _id: KKjzpkMjCqFpkhIW
 _key: '!items!KKjzpkMjCqFpkhIW'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: 4S71d2zlP8LTI0yb
 img: icons/equipment/head/hood-cloth-blue-white.webp
 name: Mask of the Mesmerist
@@ -40,7 +40,9 @@ system:
   equipmentSubtype: lightArmor
   hp:
     base: 10
-  price: 25000
+  price:
+    base: 25000
+    unit: gp
   slot: head
   sources:
     - id: PZO1132

@@ -1,7 +1,7 @@
 _id: 1xX9RpN7lE1Kmb90
 _key: '!items!1xX9RpN7lE1Kmb90'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: VOvPhMVX9rdVJGdy
 img: icons/equipment/neck/pendant-rough-gold-purple.webp
 name: Talisman of Warrior's Courage, Greater
@@ -30,13 +30,15 @@ system:
     value: >-
       <p>A greater talisman functions as a lesser talisman of the same type, but
       has much greater longevity. It can provide its benefits once per
-      day.</p><hr /><p>The first time that the wearer would gain the frightened
-      or panicked condition, he gains the @Condition[shaken;as=auto] condition
+      day.</p><hr><p>The first time that the wearer would gain the frightened or
+      panicked condition, he gains the @Condition[shaken;as=auto] condition
       instead.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10
-  price: 4500
+  price:
+    base: 4500
+    unit: gp
   slot: neck
   sources:
     - id: PZO1132

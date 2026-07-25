@@ -1,7 +1,7 @@
 _id: KPNvysfviHeHJ3PY
 _key: '!items!KPNvysfviHeHJ3PY'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/weapons/thrown/bomb-fuse-cloth-pink.webp
 name: Pull-cord grenade
 system:
@@ -18,13 +18,15 @@ system:
       Grenade</h3><p><strong>Type</strong> mechanical;
       <strong>Perception</strong> DC 15; <strong>Disable Device</strong> DC
       15</p><h3>Effects</h3><p><strong>Trigger</strong> touch;
-      <strong>Reset</strong> none<br /><strong>Effect</strong> explosion (2d6
+      <strong>Reset</strong> none<br><strong>Effect</strong> explosion (2d6
       bludgeoning damage and 1d6 fire damage); Reflex DC 15 half; multiple
       targets (all targets within 10 feet)</p>
   equipped: false
   hp:
     base: 10
-  price: 150
+  price:
+    base: 150
+    unit: gp
   sources:
     - id: PZO9462
       pages: '21'

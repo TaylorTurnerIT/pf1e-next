@@ -1,7 +1,7 @@
 _id: xkunfssqoyoupryi
 _key: '!items!xkunfssqoyoupryi'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/items/inventory/chest-stone.jpg
 name: Kit, Alchemy Crafting
 system:
@@ -19,7 +19,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 25
+  price:
+    base: 25
+    unit: gp
   sources:
     - id: PZO1123
       pages: '77'

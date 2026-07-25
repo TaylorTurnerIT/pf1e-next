@@ -1,7 +1,7 @@
 _id: gW1bPqOvVfpmqEqd
 _key: '!items!gW1bPqOvVfpmqEqd'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: XCkbkkjqiREqRrM6
 img: icons/containers/bags/pack-leather-black-brown.webp
 name: Saddlebags
@@ -15,7 +15,9 @@ system:
       equipment.</p>
   hp:
     base: 10
-  price: 4
+  price:
+    base: 4
+    unit: gp
   sources:
     - id: PZO1123
       pages: '81'

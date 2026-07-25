@@ -1,7 +1,7 @@
 _id: klgarsgufbovztjz
 _key: '!items!klgarsgufbovztjz'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/containers/chest/chest-simple-box-red.webp
 name: Kit, Riding
 system:
@@ -55,5 +55,8 @@ system:
   equipped: false
   hp:
     base: 10
+  price:
+    base: 0
+    unit: gp
   subType: gear
 type: loot

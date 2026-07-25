@@ -1,7 +1,7 @@
 _id: pByaFdX4Ih1Yty0t
 _key: '!items!pByaFdX4Ih1Yty0t'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/head/mask-carved-wood-white.webp
 name: Litchina
@@ -29,7 +29,9 @@ system:
       headband, or eyes slot (determined at the time of item creation). A
       standard litchina costs 100 gp and weighs 2 pounds.</p>
   equipmentSubtype: lightArmor
-  price: 100
+  price:
+    base: 100
+    unit: gp
   slot: clothing
   sources:
     - id: PZO9285

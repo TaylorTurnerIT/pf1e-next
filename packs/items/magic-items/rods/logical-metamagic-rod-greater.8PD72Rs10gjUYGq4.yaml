@@ -1,7 +1,7 @@
 _id: 8PD72Rs10gjUYGq4
 _key: '!items!8PD72Rs10gjUYGq4'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: vieW6Xp2GK6wTevp
 img: icons/weapons/staves/staff-ornate-jeweled-blue.webp
 name: Logical Metamagic Rod, Greater
@@ -28,7 +28,9 @@ system:
   equipmentSubtype: lightArmor
   hp:
     base: 10
-  price: 24500
+  price:
+    base: 24500
+    unit: gp
   slot: slotless
   sources:
     - id: PZO1132

@@ -1,7 +1,7 @@
 _id: WzqXYt6E8wKLhoyb
 _key: '!items!WzqXYt6E8wKLhoyb'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: BzkdxtDgGZ96mdwR
 img: systems/pf1/icons/items/weapons/pickaxe.png
 name: Miner's Pick
@@ -41,7 +41,9 @@ system:
       of its size.</p>
   hp:
     base: 10
-  price: 3
+  price:
+    base: 3
+    unit: gp
   sources:
     - id: PZO1110
       pages: 157, 158

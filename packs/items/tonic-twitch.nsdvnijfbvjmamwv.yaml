@@ -1,7 +1,7 @@
 _id: nsdvnijfbvjmamwv
 _key: '!items!nsdvnijfbvjmamwv'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Tonic, Twitch
 system:
@@ -22,6 +22,8 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 45
+  price:
+    base: 45
+    unit: gp
   subType: gear
 type: loot

@@ -1,7 +1,7 @@
 _id: 5WTK5HUkSZVClehk
 _key: '!items!5WTK5HUkSZVClehk'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: hN7XSgK640IpD3iM
 img: icons/tools/hand/hammer-and-nail.webp
 name: Artisan's Tools, masterwork
@@ -21,7 +21,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 55
+  price:
+    base: 55
+    unit: gp
   sources:
     - id: PZO1110
       pages: 158, 161

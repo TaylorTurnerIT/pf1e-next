@@ -1,7 +1,7 @@
 _id: oIIF8YbicaY18yuQ
 _key: '!items!oIIF8YbicaY18yuQ'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: LhglMTF2yolyMayX
 img: icons/equipment/finger/ring-eye-gold-red.webp
 name: Headband of Mental Prowess +4 (Wis & Cha)
@@ -52,7 +52,9 @@ system:
   equipmentSubtype: lightArmor
   hp:
     base: 10
-  price: 40000
+  price:
+    base: 40000
+    unit: gp
   resizing: true
   slot: headband
   sources:
@@ -63,6 +65,9 @@ system:
   subType: wondrous
   unidentified:
     name: Headband
+    price:
+      base: 0
+      unit: gp
   weight:
     value: 1
 type: equipment

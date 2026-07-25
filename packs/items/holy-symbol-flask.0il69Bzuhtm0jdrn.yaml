@@ -1,7 +1,7 @@
 _id: 0il69Bzuhtm0jdrn
 _key: '!items!0il69Bzuhtm0jdrn'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/equipment/neck/amulet-carved-stone-bottle.webp
 name: Holy symbol (Flask)
 system:
@@ -19,7 +19,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 10
+  price:
+    base: 10
+    unit: gp
   sources:
     - id: PZO1123
       pages: '57'

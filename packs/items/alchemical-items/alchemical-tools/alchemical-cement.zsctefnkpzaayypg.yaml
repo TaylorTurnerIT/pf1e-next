@@ -1,7 +1,7 @@
 _id: zsctefnkpzaayypg
 _key: '!items!zsctefnkpzaayypg'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: gm8oRtGnrytDCA3z
 img: icons/commodities/materials/bowl-powder-yellow.webp
 name: Alchemical Cement
@@ -31,7 +31,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 5
+  price:
+    base: 5
+    unit: gp
   sources:
     - id: PZO1123
       pages: '103'

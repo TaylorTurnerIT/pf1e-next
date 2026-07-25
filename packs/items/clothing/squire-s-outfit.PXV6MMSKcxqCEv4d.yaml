@@ -1,7 +1,7 @@
 _id: PXV6MMSKcxqCEv4d
 _key: '!items!PXV6MMSKcxqCEv4d'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ZIrQIpjQl1RX8wqH
 img: systems/pf1/icons/items/equipment/belt-buckle.jpg
 name: Squire's Outfit
@@ -22,7 +22,9 @@ system:
   equipmentSubtype: lightArmor
   hp:
     base: 10
-  price: 5
+  price:
+    base: 5
+    unit: gp
   slot: clothing
   sources:
     - id: PZO9481

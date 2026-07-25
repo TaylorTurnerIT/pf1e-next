@@ -1,0 +1,23 @@
+_id: B75ZRpYnEv6SSpm8
+_key: '!items!B75ZRpYnEv6SSpm8'
+_stats:
+  coreVersion: '14.365'
+flags:
+  pf1:
+    container: t36evq0c5UR7ZSjn
+folder: 1uDzTmqE6tgpIano
+img: icons/containers/kitchenware/vase-wood-wrapped-brown.webp
+name: Cup
+system:
+  hp:
+    base: 10
+  price:
+    base: 0
+    unit: gp
+  subType: tradeGoods
+  tags:
+    - Mundane
+    - Cooking
+  weight:
+    value: 0.1
+type: loot

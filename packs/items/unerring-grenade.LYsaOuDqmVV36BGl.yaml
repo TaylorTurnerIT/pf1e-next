@@ -1,7 +1,7 @@
 _id: LYsaOuDqmVV36BGl
 _key: '!items!LYsaOuDqmVV36BGl'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Unerring grenade
 system:
@@ -26,7 +26,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 266
+  price:
+    base: 266
+    unit: gp
   sources:
     - id: PZO9091
       pages: '46'

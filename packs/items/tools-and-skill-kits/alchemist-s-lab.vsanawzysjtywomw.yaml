@@ -1,7 +1,7 @@
 _id: vsanawzysjtywomw
 _key: '!items!vsanawzysjtywomw'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: hN7XSgK640IpD3iM
 img: icons/tools/laboratory/vials-blue-pink.webp
 name: Alchemist's Lab
@@ -25,7 +25,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 200
+  price:
+    base: 200
+    unit: gp
   sources:
     - id: PZO1123
       pages: '77'

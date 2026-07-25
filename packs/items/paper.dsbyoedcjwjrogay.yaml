@@ -1,7 +1,7 @@
 _id: dsbyoedcjwjrogay
 _key: '!items!dsbyoedcjwjrogay'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Paper
 system:
@@ -15,6 +15,8 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 1
+  price:
+    base: 1
+    unit: gp
   subType: gear
 type: loot

@@ -1,7 +1,7 @@
 _id: dkrmavjzueiofktv
 _key: '!items!dkrmavjzueiofktv'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/tools/laboratory/vials-blue-pink.webp
 name: Kit, Trailscent
 system:
@@ -28,6 +28,9 @@ system:
   equipped: false
   hp:
     base: 10
+  price:
+    base: 0
+    unit: gp
   sources:
     - id: PZO1121
   subType: gear

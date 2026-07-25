@@ -1,7 +1,7 @@
 _id: jewqhqesccxrvivd
 _key: '!items!jewqhqesccxrvivd'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: BzkdxtDgGZ96mdwR
 img: systems/pf1/icons/items/inventory/candle.jpg
 name: Candle
@@ -39,7 +39,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 0.01
+  price:
+    base: 0.01
+    unit: gp
   scriptCalls:
     1nQDFkg7wx42qQ98:
       _id: 2Ru4FFdAZ4vzHqM2

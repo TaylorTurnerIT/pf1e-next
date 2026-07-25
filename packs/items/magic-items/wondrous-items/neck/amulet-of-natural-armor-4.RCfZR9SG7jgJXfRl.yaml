@@ -1,7 +1,7 @@
 _id: RCfZR9SG7jgJXfRl
 _key: '!items!RCfZR9SG7jgJXfRl'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: VOvPhMVX9rdVJGdy
 img: systems/pf1/icons/items/jewelry/pendant-green.jpg
 name: Amulet of Natural Armor +4
@@ -39,7 +39,9 @@ system:
   equipmentSubtype: lightArmor
   hp:
     base: 10
-  price: 32000
+  price:
+    base: 32000
+    unit: gp
   resizing: true
   slot: neck
   sources:
@@ -50,4 +52,7 @@ system:
   subType: wondrous
   unidentified:
     name: Amulet
+    price:
+      base: 0
+      unit: gp
 type: equipment

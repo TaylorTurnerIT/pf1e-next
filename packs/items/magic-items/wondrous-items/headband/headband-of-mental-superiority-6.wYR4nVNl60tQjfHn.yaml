@@ -1,7 +1,7 @@
 _id: wYR4nVNl60tQjfHn
 _key: '!items!wYR4nVNl60tQjfHn'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: LhglMTF2yolyMayX
 img: icons/equipment/finger/ring-band-studded-silver.webp
 name: Headband of Mental Superiority +6
@@ -55,7 +55,9 @@ system:
   equipmentSubtype: lightArmor
   hp:
     base: 10
-  price: 144000
+  price:
+    base: 144000
+    unit: gp
   resizing: true
   slot: headband
   sources:
@@ -66,6 +68,9 @@ system:
   subType: wondrous
   unidentified:
     name: Headband
+    price:
+      base: 0
+      unit: gp
   weight:
     value: 1
 type: equipment

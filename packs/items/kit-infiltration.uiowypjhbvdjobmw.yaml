@@ -1,7 +1,7 @@
 _id: uiowypjhbvdjobmw
 _key: '!items!uiowypjhbvdjobmw'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/containers/chest/chest-reinforced-stone.webp
 name: Kit, Infiltration
 system:
@@ -17,7 +17,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 140
+  price:
+    base: 140
+    unit: gp
   subType: gear
   weight:
     value: 15

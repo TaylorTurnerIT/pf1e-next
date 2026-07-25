@@ -1,7 +1,7 @@
 _id: ekzrmmeyjscnshzh
 _key: '!items!ekzrmmeyjscnshzh'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/commodities/flowers/cornflower-blue.webp
 name: Fairy Cap
 system:
@@ -37,7 +37,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 250
+  price:
+    base: 250
+    unit: gp
   sources:
     - id: PZO1140
   subType: gear

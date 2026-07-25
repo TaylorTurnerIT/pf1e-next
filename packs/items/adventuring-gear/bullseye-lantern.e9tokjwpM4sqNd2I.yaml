@@ -1,7 +1,7 @@
 _id: e9tokjwpM4sqNd2I
 _key: '!items!e9tokjwpM4sqNd2I'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: BzkdxtDgGZ96mdwR
 img: icons/sundries/lights/lantern-bullseye-signal-copper.webp
 name: Bullseye lantern
@@ -38,7 +38,9 @@ system:
       can carry a lantern in one hand. </p>
   hp:
     base: 10
-  price: 12
+  price:
+    base: 12
+    unit: gp
   scriptCalls:
     Vxj3AiL1B9yE2N1q:
       _id: ouQuauCUPl7MGcDX

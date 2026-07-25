@@ -1,7 +1,7 @@
 _id: tTVn2S29PKvr5S3c
 _key: '!items!tTVn2S29PKvr5S3c'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: BzkdxtDgGZ96mdwR
 img: icons/sundries/survival/rope-wrapped-brown.webp
 name: Silk Rope
@@ -13,7 +13,9 @@ system:
   equipped: false
   hp:
     base: 4
-  price: 10
+  price:
+    base: 10
+    unit: gp
   sources:
     - id: PZO1123
       pages: 57, 70

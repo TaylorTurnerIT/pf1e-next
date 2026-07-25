@@ -1,13 +1,16 @@
 _id: TlhTyr56K905zx6Q
 _key: '!items!TlhTyr56K905zx6Q'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/commodities/materials/powder-grey.webp
 name: Tooth Powder
 system:
   equipped: false
   hp:
     base: 10
+  price:
+    base: 0
+    unit: gp
   subType: gear
   tags:
     - Mundane

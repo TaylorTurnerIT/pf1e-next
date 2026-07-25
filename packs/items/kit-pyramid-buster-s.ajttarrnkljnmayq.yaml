@@ -1,7 +1,7 @@
 _id: ajttarrnkljnmayq
 _key: '!items!ajttarrnkljnmayq'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/containers/chest/chest-simple-box-red.webp
 name: Kit, Pyramid Buster's
 system:
@@ -15,7 +15,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 310
+  price:
+    base: 310
+    unit: gp
   sources:
     - id: PZO9444
   subType: gear

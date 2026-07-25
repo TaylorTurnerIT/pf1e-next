@@ -1,7 +1,7 @@
 _id: lzupxmcxhslzyiyj
 _key: '!items!lzupxmcxhslzyiyj'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/consumables/plants/dried-bundle-tied-stems-sticks-brown.webp
 name: Smokestick
 system:
@@ -30,7 +30,7 @@ system:
       dissipates the smoke in 1 round). The stick is consumed after 1 round, and
       the smoke dissipates naturally after 1 minute.</p><h3>Alchemical
       Recipe</h3><p><strong>Recipe</strong> (4 darkwood + 5
-      saltpeter)/calcination; <br /><strong>Craft</strong> DC 20;
+      saltpeter)/calcination; <br><strong>Craft</strong> DC 20;
       <strong>Time</strong> 1 hour; <strong>Tools </strong>crucible;
       <strong>Type</strong> alchemical tool</p><h3>Alchemical Power
       Component</h3><p>Smokesticks work best with spells that create clouds or
@@ -45,7 +45,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 20
+  price:
+    base: 20
+    unit: gp
   sources:
     - id: PZO9445
       pages: '30'

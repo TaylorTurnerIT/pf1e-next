@@ -1,7 +1,7 @@
 _id: 4wl3M4JRW3XUlC9l
 _key: '!items!4wl3M4JRW3XUlC9l'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: kB3UEM2uyAcNWHIc
 img: systems/pf1/icons/items/potions/grand-violet.jpg
 name: Unholy water
@@ -57,7 +57,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 25
+  price:
+    base: 25
+    unit: gp
   proficient: true
   sources:
     - id: PZO1123

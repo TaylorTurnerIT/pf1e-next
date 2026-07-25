@@ -1,7 +1,7 @@
 _id: zbatwdzffpwkuimf
 _key: '!items!zbatwdzffpwkuimf'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: HgoXgv3wPvnAB4ZR
 img: icons/consumables/drinks/wine-amphora-clay-gray.webp
 name: Wine, Sangwine
@@ -25,7 +25,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 200
+  price:
+    base: 200
+    unit: gp
   sources:
     - id: PZO9440
   subType: food

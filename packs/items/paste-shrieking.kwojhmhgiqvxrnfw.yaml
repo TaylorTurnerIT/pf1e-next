@@ -1,7 +1,7 @@
 _id: kwojhmhgiqvxrnfw
 _key: '!items!kwojhmhgiqvxrnfw'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Paste, Shrieking
 system:
@@ -23,7 +23,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 35
+  price:
+    base: 35
+    unit: gp
   sources:
     - id: PZO9430
   subType: gear

@@ -1,7 +1,7 @@
 _id: BuvHkpAGmJsyuySn
 _key: '!items!BuvHkpAGmJsyuySn'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: Xsrr4hrzufdySmSQ
 img: icons/consumables/potions/bottle-pear-corked-labeled-green.webp
 name: Chon Chon Elixir
@@ -57,7 +57,9 @@ system:
       body through the use of remove curse. The drinker's body is considered
       helpless while the head is unattached.</p>
   equipmentSubtype: lightArmor
-  price: 2750
+  price:
+    base: 2750
+    unit: gp
   slot: slotless
   sources:
     - id: PZO9053
@@ -65,6 +67,9 @@ system:
   subType: wondrous
   unidentified:
     name: Green Elixir
+    price:
+      base: 0
+      unit: gp
   uses:
     per: single
 type: equipment

@@ -1,0 +1,29 @@
+_id: sitIOP5Yl449GrO6
+_key: '!items!sitIOP5Yl449GrO6'
+_stats:
+  coreVersion: '14.365'
+flags:
+  pf1:
+    container: PI7uxv6NWE1RX7B8
+img: icons/consumables/vegetable/garlic-white.webp
+name: Garlic
+system:
+  description:
+    value: >-
+      <p>These pungent white cloves serve as food and medicine and play a role
+      in many traditional cleansing rituals. It is well established that
+      <em>vampires</em> cannot abide the presence of garlic (<em>vampires</em>
+      cannot tolerate the strong odor of garlic and will not enter an area laced
+      with it.)</p>
+  equipped: false
+  hp:
+    base: 10
+  price:
+    base: 0.1
+    unit: gp
+  sources:
+    - id: PZO9410
+  subType: food
+  weight:
+    value: 1
+type: loot

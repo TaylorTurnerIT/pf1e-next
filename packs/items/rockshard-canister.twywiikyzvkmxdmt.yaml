@@ -1,7 +1,7 @@
 _id: twywiikyzvkmxdmt
 _key: '!items!twywiikyzvkmxdmt'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/containers/kitchenware/pot-meal.webp
 name: Rockshard Canister
 system:
@@ -33,6 +33,9 @@ system:
   equipped: false
   hp:
     base: 10
+  price:
+    base: 0
+    unit: gp
   sources:
     - id: PZO9468
   subType: gear

@@ -1,7 +1,7 @@
 _id: baWYQvT8BrTgVNyN
 _key: '!items!baWYQvT8BrTgVNyN'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: mFjBM3W4qNBiqoaz
 img: icons/commodities/materials/feather-orange.webp
 name: Griffon (combat trained)
@@ -18,7 +18,9 @@ system:
   equipped: false
   hp:
     base: 42
-  price: 8000
+  price:
+    base: 8000
+    unit: gp
   size: lg
   sources:
     - id: PZO1123

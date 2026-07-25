@@ -1,7 +1,7 @@
 _id: vdmttqpwhvyukpyh
 _key: '!items!vdmttqpwhvyukpyh'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/tools/laboratory/burner-steel-grey.webp
 name: Thurible
 system:
@@ -14,7 +14,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 50
+  price:
+    base: 50
+    unit: gp
   subType: gear
   weight:
     value: 3

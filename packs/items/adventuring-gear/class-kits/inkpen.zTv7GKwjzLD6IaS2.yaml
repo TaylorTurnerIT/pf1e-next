@@ -1,0 +1,28 @@
+_id: zTv7GKwjzLD6IaS2
+_key: '!items!zTv7GKwjzLD6IaS2'
+_stats:
+  coreVersion: '14.365'
+flags:
+  pf1:
+    container: CDQCyfYfW9aneX9e
+folder: 1uDzTmqE6tgpIano
+img: icons/tools/scribal/ink-quill-red.webp
+name: Inkpen
+system:
+  description:
+    value: >-
+      <p>This is a wooden stylus with a metal tip that retains a small amount of
+      ink after you dip it in a vial of ink.</p>
+  equipped: false
+  hp:
+    base: 10
+  price:
+    base: 0.1
+    unit: gp
+  sources:
+    - id: PZO1123
+      pages: '57'
+    - id: PZO1110
+      pages: '158'
+  subType: adventuring
+type: loot

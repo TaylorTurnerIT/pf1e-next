@@ -1,7 +1,7 @@
 _id: mschzkuductvbzkt
 _key: '!items!mschzkuductvbzkt'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/hand/glove-reticulated-steel.webp
 name: Metal Glove
@@ -28,7 +28,9 @@ system:
   hardness: 10
   hp:
     base: 15
-  price: 120
+  price:
+    base: 120
+    unit: gp
   slot: hands
   sources:
     - id: PZO9430

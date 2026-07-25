@@ -1,7 +1,7 @@
 _id: jkbfhstxwydccotf
 _key: '!items!jkbfhstxwydccotf'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/containers/kitchenware/jug-terracotta-orange.webp
 name: Jug, clay
 system:
@@ -14,6 +14,9 @@ system:
   equipped: false
   hp:
     base: 10
+  price:
+    base: 0
+    unit: gp
   sources:
     - id: PZO1110
       pages: 156, 158

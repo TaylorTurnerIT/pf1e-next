@@ -1,7 +1,7 @@
 _id: mXFGtrvrQTfHOvDE
 _key: '!items!mXFGtrvrQTfHOvDE'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: BzkdxtDgGZ96mdwR
 img: icons/magic/control/hypnosis-mesmerism-watch.webp
 name: Hypnotist’s locket (pocket watch)
@@ -22,7 +22,9 @@ system:
       timepiece.</p>
   hp:
     base: 10
-  price: 250
+  price:
+    base: 250
+    unit: gp
   sources:
     - id: PZO1132
       pages: '249'

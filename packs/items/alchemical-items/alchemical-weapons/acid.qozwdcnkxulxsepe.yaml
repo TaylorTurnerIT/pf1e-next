@@ -1,7 +1,7 @@
 _id: qozwdcnkxulxsepe
 _key: '!items!qozwdcnkxulxsepe'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: kB3UEM2uyAcNWHIc
 img: systems/pf1/icons/items/potions/major-green.jpg
 name: Acid
@@ -74,7 +74,7 @@ system:
       designate one 10-foot square of ice wall that, if <em>broken</em> through,
       deals 1d6 acid damage in addition to the normal cold
       damage.</li></ul><p><sup>(M): the alchemical item is expend as a material
-      component.;<br />(F): the item is used as a focus and is not
+      component.;<br>(F): the item is used as a focus and is not
       expend.</sup></p>
   equipped: false
   hp:
@@ -82,7 +82,9 @@ system:
   material:
     base:
       value: steel
-  price: 10
+  price:
+    base: 10
+    unit: gp
   proficient: true
   sources:
     - id: PZO9445

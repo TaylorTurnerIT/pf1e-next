@@ -1,7 +1,7 @@
 _id: Sczwq9UNx7sPbnJx
 _key: '!items!Sczwq9UNx7sPbnJx'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: BzkdxtDgGZ96mdwR
 img: icons/tools/cooking/pot-camping-iron-black.webp
 name: Skillet, mithral
@@ -15,7 +15,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 2001
+  price:
+    base: 2001
+    unit: gp
   sources:
     - id: PZO1123
       pages: '57'

@@ -1,0 +1,24 @@
+_id: avBbhxNtcdvsMr8B
+_key: '!items!avBbhxNtcdvsMr8B'
+_stats:
+  coreVersion: '14.365'
+flags:
+  pf1:
+    container: Af1EK4fgdPfrFUVQ
+folder: 1uDzTmqE6tgpIano
+img: icons/containers/kitchenware/bowl-clay-brown.webp
+name: Bowl
+system:
+  equipped: false
+  hp:
+    base: 10
+  price:
+    base: 0
+    unit: gp
+  subType: gear
+  tags:
+    - Mundane
+    - Cooking
+  weight:
+    value: 0.2
+type: loot

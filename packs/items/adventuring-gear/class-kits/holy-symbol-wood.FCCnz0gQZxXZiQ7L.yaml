@@ -1,0 +1,34 @@
+_id: FCCnz0gQZxXZiQ7L
+_key: '!items!FCCnz0gQZxXZiQ7L'
+_stats:
+  coreVersion: '14.365'
+flags:
+  pf1:
+    container: E13qnAa0Fdu7mvcZ
+folder: 1uDzTmqE6tgpIano
+img: icons/equipment/neck/amulet-engraved-wood.webp
+name: Holy symbol (Wood)
+system:
+  description:
+    value: >-
+      <p>A holy symbol focuses positive energy and is used by good clerics and
+      paladins (or by neutral clerics who want to cast good spells or channel
+      positive energy). Each religion has its own holy symbol. The material used
+      to make the holy symbol has no effect on its powers, though a religion may
+      place special significance on a particular material.</p><p>Unholy Symbols:
+      An unholy symbol is like a holy symbol except that it focuses negative
+      energy and is used by evil clerics (or by neutral clerics who want to cast
+      evil spells or channel negative energy).</p>
+  equipped: false
+  hp:
+    base: 10
+  price:
+    base: 1
+    unit: gp
+  sources:
+    - id: PZO1123
+      pages: '57'
+    - id: PZO1110
+      pages: 158, 161
+  subType: adventuring
+type: loot

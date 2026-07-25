@@ -1,0 +1,24 @@
+_id: p2tSkNyW52KaCOo2
+_key: '!items!p2tSkNyW52KaCOo2'
+_stats:
+  coreVersion: '14.365'
+flags:
+  pf1:
+    container: Af1EK4fgdPfrFUVQ
+folder: 1uDzTmqE6tgpIano
+img: icons/tools/cooking/fork-steel-tan.webp
+name: Fork
+system:
+  equipped: false
+  hp:
+    base: 10
+  price:
+    base: 0
+    unit: gp
+  subType: gear
+  tags:
+    - Mundane
+    - Cooking
+  weight:
+    value: 0.1
+type: loot

@@ -1,7 +1,7 @@
 _id: yvciawsufviwltoq
 _key: '!items!yvciawsufviwltoq'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/neck/amulet-round-gold-blue.webp
 name: Jewelry
@@ -18,6 +18,9 @@ system:
   equipped: false
   hp:
     base: 10
+  price:
+    base: 0
+    unit: gp
   slot: clothing
   sources:
     - id: PZO9410

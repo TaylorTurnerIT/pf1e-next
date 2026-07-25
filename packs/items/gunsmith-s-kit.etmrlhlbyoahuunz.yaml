@@ -1,7 +1,7 @@
 _id: etmrlhlbyoahuunz
 _key: '!items!etmrlhlbyoahuunz'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/containers/ammunition/bullets-belt.webp
 name: Gunsmith's Kit
 system:
@@ -13,7 +13,9 @@ system:
   equipped: false
   hp:
     base: 1
-  price: 15
+  price:
+    base: 15
+    unit: gp
   sources:
     - id: PZO1118
       pages: '141'

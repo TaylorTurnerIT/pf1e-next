@@ -1,7 +1,7 @@
 _id: we3lPWdXLo0VFKe6
 _key: '!items!we3lPWdXLo0VFKe6'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/equipment/feet/boots-plate-pointed.webp
 name: Stiletto boots
 system:
@@ -17,7 +17,9 @@ system:
       dagger}.</p>
   hp:
     base: 10
-  price: 10
+  price:
+    base: 10
+    unit: gp
   sources:
     - id: PZO9481
       pages: '20'

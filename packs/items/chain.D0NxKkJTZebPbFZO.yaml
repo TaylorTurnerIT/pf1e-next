@@ -1,13 +1,13 @@
 _id: D0NxKkJTZebPbFZO
 _key: '!items!D0NxKkJTZebPbFZO'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/commodities/metal/chain-steel.webp
 name: Chain
 system:
   description:
     value: >-
-      <p>Price 30 gp; Weight 2 lbs.<br />Category Adventuring Gear</p>
+      <p>Price 30 gp; Weight 2 lbs.<br>Category Adventuring Gear</p>
 
       <h3>Description</h3>
 
@@ -17,7 +17,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 30
+  price:
+    base: 30
+    unit: gp
   sources:
     - id: PZO1123
       pages: 56, 61

@@ -1,0 +1,45 @@
+_id: z1wXAmWaJk0H4dd1
+_key: '!items!z1wXAmWaJk0H4dd1'
+_stats:
+  coreVersion: '14.365'
+flags:
+  pf1:
+    container: nGuE4jwuo379IcNX
+folder: 1uDzTmqE6tgpIano
+img: icons/equipment/neck/necklace-simple-hook-stone.webp
+name: Grappling hook, common
+system:
+  actions:
+    Vl2OjpyOzAneEcmO:
+      _id: Vl2OjpyOzAneEcmO
+      actionType: twak
+      activation:
+        type: attack
+        unchained:
+          type: attack
+      name: Throw
+      range:
+        maxIncrements: 5
+        units: ft
+        value: '10'
+      sort: 0
+  description:
+    value: >-
+      <p>Throwing a grappling hook requires a ranged attack roll, treating the
+      hook as a thrown weapon with a range increment of 10 feet. Objects with
+      ample places to catch the hook have an AC of 5.</p>
+  equipped: false
+  hp:
+    base: 10
+  price:
+    base: 1
+    unit: gp
+  sources:
+    - id: PZO1123
+      pages: 57, 65
+    - id: PZO1110
+      pages: 155, 158
+  subType: adventuring
+  weight:
+    value: 4
+type: loot

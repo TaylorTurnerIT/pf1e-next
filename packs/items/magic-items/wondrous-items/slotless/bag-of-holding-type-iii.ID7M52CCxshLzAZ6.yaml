@@ -1,7 +1,7 @@
 _id: ID7M52CCxshLzAZ6
 _key: '!items!ID7M52CCxshLzAZ6'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: Xsrr4hrzufdySmSQ
 img: icons/containers/bags/sack-simple-leather-tan.webp
 name: Bag of Holding (Type III)
@@ -51,7 +51,9 @@ system:
       <em>portable hole</em> and <em>bag of holding</em> in the process.</p>
   hp:
     base: 10
-  price: 7400
+  price:
+    base: 7400
+    unit: gp
   sources:
     - id: PZO1123
       pages: '281'

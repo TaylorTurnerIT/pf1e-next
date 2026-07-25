@@ -1,7 +1,7 @@
 _id: ijvthxdltvptzbsn
 _key: '!items!ijvthxdltvptzbsn'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Mellowroot
 system:
@@ -19,7 +19,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 25
+  price:
+    base: 25
+    unit: gp
   sources:
     - id: PZO1121
   subType: gear

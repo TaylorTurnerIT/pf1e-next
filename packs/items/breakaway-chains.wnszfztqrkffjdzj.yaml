@@ -1,7 +1,7 @@
 _id: wnszfztqrkffjdzj
 _key: '!items!wnszfztqrkffjdzj'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/commodities/metal/chain-steel.webp
 name: Breakaway chains
 system:
@@ -13,7 +13,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 65
+  price:
+    base: 65
+    unit: gp
   sources:
     - id: PZO9410
       pages: '19'

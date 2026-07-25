@@ -1,7 +1,7 @@
 _id: 6DhqaqxvKCOCRY4h
 _key: '!items!6DhqaqxvKCOCRY4h'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: vieW6Xp2GK6wTevp
 img: icons/weapons/staves/staff-ornate-wood.webp
 name: Rod of Wonder
@@ -80,7 +80,9 @@ system:
       DC 18 negates).</td></tr></tbody></table>
   hp:
     base: 10
-  price: 12000
+  price:
+    base: 12000
+    unit: gp
   sources:
     - id: PZO1123
       pages: '185'
@@ -89,6 +91,9 @@ system:
   subType: rod
   unidentified:
     name: Strange Rod
+    price:
+      base: 0
+      unit: gp
   weight:
     value: 5
 type: consumable

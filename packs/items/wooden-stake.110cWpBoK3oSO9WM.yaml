@@ -1,0 +1,62 @@
+_id: 110cWpBoK3oSO9WM
+_key: '!items!110cWpBoK3oSO9WM'
+_stats:
+  coreVersion: '14.365'
+flags:
+  pf1:
+    container: PI7uxv6NWE1RX7B8
+img: systems/pf1/icons/items/weapons/wooden-stake.png
+name: Wooden Stake
+system:
+  actions:
+    zye4zhg9qsamhdqz:
+      _id: zye4zhg9qsamhdqz
+      ability:
+        attack: _default
+        damage: str
+      actionType: mwak
+      activation:
+        type: attack
+        unchained:
+          type: attack
+      damage:
+        parts:
+          - formula: sizeRoll(1, 4, @size)
+            types:
+              - piercing
+      duration:
+        units: inst
+      extraAttacks:
+        type: standard
+      name: Attack
+      range:
+        units: melee
+        value: '10'
+      sort: 0
+  baseTypes:
+    - Wooden Stake
+  description:
+    value: >-
+      <p>This close combat weapon is just a sharpened piece of wood. Iron spikes
+      that are used as weapons deal damage as wooden stakes.</p>
+  hardness: 10
+  hp:
+    base: 2
+  material:
+    base:
+      value: wood
+  price:
+    base: 0
+    unit: gp
+  properties:
+    - fin
+  sources:
+    - id: PZO1123
+      pages: '17'
+  subType: simple
+  weaponGroups:
+    - close
+  weaponSubtype: light
+  weight:
+    value: 1
+type: weapon

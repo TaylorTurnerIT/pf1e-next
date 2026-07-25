@@ -1,7 +1,7 @@
 _id: 9cvfaUTnmDiidfj6
 _key: '!items!9cvfaUTnmDiidfj6'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/sundries/gaming/playing-cards-black.webp
 name: Fortune-teller's deck
 system:
@@ -26,7 +26,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 1
+  price:
+    base: 1
+    unit: gp
   sources:
     - id: PZO1123
       pages: '77'

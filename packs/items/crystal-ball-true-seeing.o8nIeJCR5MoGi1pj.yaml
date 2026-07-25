@@ -1,7 +1,7 @@
 _id: o8nIeJCR5MoGi1pj
 _key: '!items!o8nIeJCR5MoGi1pj'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/commodities/gems/pearl-glass-purple.webp
 name: Crystal Ball (True Seeing)
 system:
@@ -46,10 +46,15 @@ system:
       by @UUID[Compendium.pf1.spells.jbqo4o2b2tmdz7wv]{True Seeing}.</p>
   hp:
     base: 10
-  price: 80000
+  price:
+    base: 80000
+    unit: gp
   subType: misc
   unidentified:
     name: Crystal Ball
+    price:
+      base: 0
+      unit: gp
   weight:
     value: 7
 type: consumable

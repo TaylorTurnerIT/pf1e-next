@@ -1,7 +1,7 @@
 _id: 8ZO6zyOGAkf82o6l
 _key: '!items!8ZO6zyOGAkf82o6l'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: BzkdxtDgGZ96mdwR
 img: icons/containers/chest/chest-reinforced-steel-tan.webp
 name: Treasure chest, large
@@ -19,7 +19,9 @@ system:
       chests</p>
   hp:
     base: 37
-  price: 15
+  price:
+    base: 15
+    unit: gp
   sources:
     - id: PZO9481
       pages: '12'

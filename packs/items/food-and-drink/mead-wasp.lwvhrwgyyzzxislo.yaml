@@ -1,7 +1,7 @@
 _id: lwvhrwgyyzzxislo
 _key: '!items!lwvhrwgyyzzxislo'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: HgoXgv3wPvnAB4ZR
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Mead, Wasp
@@ -18,7 +18,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 400
+  price:
+    base: 400
+    unit: gp
   sources:
     - id: PZO9440
   subType: food

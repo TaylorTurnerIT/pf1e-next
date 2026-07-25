@@ -1,0 +1,32 @@
+_id: 3yFpwBoyniD4HS8C
+_key: '!items!3yFpwBoyniD4HS8C'
+_stats:
+  coreVersion: '14.365'
+flags:
+  pf1:
+    container: 0A67B0qcuGhlLnPK
+folder: 1uDzTmqE6tgpIano
+img: icons/commodities/gems/gem-rough-pendeloque-blue.webp
+name: Prismatic Crystal
+system:
+  description:
+    value: >-
+      <p>This chunk of crystal shines with the colors of the rainbow. A
+      prismatic crystal can be used as a focus for the read aura occult skill
+      unlock to reduce the time needed to read an aura from 10 minutes to 5
+      minutes. When held by psychic creatures, these crystals also emit light in
+      a small area, increasing the light level in a 10-foot radius by one step
+      (darkness becomes dim light, and dim light becomes normal light). A
+      prismatic crystal can’t increase the light level above normal light.</p>
+  hp:
+    base: 10
+  price:
+    base: 30
+    unit: gp
+  sources:
+    - id: PZO1132
+      pages: '250'
+  subType: adventuring
+  weight:
+    value: 0.5
+type: loot

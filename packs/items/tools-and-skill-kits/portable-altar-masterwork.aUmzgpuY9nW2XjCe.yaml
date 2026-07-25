@@ -1,7 +1,7 @@
 _id: aUmzgpuY9nW2XjCe
 _key: '!items!aUmzgpuY9nW2XjCe'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: hN7XSgK640IpD3iM
 img: icons/tools/laboratory/alembic-glass-ball-blue.webp
 name: Portable Altar, masterwork
@@ -75,7 +75,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 400
+  price:
+    base: 400
+    unit: gp
   sources:
     - id: PZO9437
       pages: '18'

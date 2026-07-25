@@ -1,7 +1,7 @@
 _id: akgicrcsuznrhvkk
 _key: '!items!akgicrcsuznrhvkk'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: kB3UEM2uyAcNWHIc
 img: icons/commodities/stone/stone-chunk-teal.webp
 name: Thunderstone
@@ -72,7 +72,9 @@ system:
   material:
     base:
       value: steel
-  price: 30
+  price:
+    base: 30
+    unit: gp
   proficient: true
   sources:
     - id: PZO9445

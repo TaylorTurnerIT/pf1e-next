@@ -1,13 +1,16 @@
 _id: JFt3CfOysONkqB6X
 _key: '!items!JFt3CfOysONkqB6X'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/commodities/wood/kindling-sticks-brown.webp
 name: Chewing Stick
 system:
   equipped: false
   hp:
     base: 10
+  price:
+    base: 0
+    unit: gp
   subType: gear
   tags:
     - Mundane

@@ -1,7 +1,7 @@
 _id: xAhUeDVKHgmKi6AM
 _key: '!items!xAhUeDVKHgmKi6AM'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: VOvPhMVX9rdVJGdy
 img: icons/equipment/neck/pendant-rough-gold-purple.webp
 name: Talisman of Protection From Flames, Greater
@@ -30,7 +30,7 @@ system:
     value: >-
       <p>A greater talisman functions as a lesser talisman of the same type, but
       has much greater longevity. It can provide its benefits once per
-      day.</p><hr /><p>The first time that the wearer takes 5 or more points of
+      day.</p><hr><p>The first time that the wearer takes 5 or more points of
       fire damage in a single round, he is automatically affected by
       @UUID[Compendium.pf1.spells.Item.1vh2ewwvzvxunoxk], which protects him
       from subsequent fire damage. Talismans that protect against other energy
@@ -38,7 +38,9 @@ system:
   equipmentSubtype: lightArmor
   hp:
     base: 10
-  price: 12500
+  price:
+    base: 12500
+    unit: gp
   slot: neck
   sources:
     - id: PZO1132

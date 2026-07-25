@@ -1,7 +1,7 @@
 _id: K1PJo4dWwVcYbTp7
 _key: '!items!K1PJo4dWwVcYbTp7'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: Xsrr4hrzufdySmSQ
 img: icons/containers/bags/sack-leather-red.webp
 name: Bag of Holding (Type I)
@@ -51,7 +51,9 @@ system:
       <em>portable hole</em> and <em>bag of holding</em> in the process.</p>
   hp:
     base: 10
-  price: 2500
+  price:
+    base: 2500
+    unit: gp
   sources:
     - id: PZO1123
       pages: '281'

@@ -1,7 +1,7 @@
 _id: rxjodhzwmcykadls
 _key: '!items!rxjodhzwmcykadls'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/containers/chest/chest-simple-box-red.webp
 name: Kit, Gear Maintenance
 system:
@@ -15,7 +15,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 5
+  price:
+    base: 5
+    unit: gp
   subType: gear
   weight:
     value: 2

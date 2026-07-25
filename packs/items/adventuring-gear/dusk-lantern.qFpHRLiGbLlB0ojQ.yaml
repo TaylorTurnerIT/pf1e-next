@@ -1,7 +1,7 @@
 _id: qFpHRLiGbLlB0ojQ
 _key: '!items!qFpHRLiGbLlB0ojQ'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: BzkdxtDgGZ96mdwR
 img: icons/sundries/lights/lantern-bullseye-signal-copper.webp
 name: Dusk lantern
@@ -41,7 +41,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 35
+  price:
+    base: 35
+    unit: gp
   scriptCalls:
     QKWlpdRHQ0zNafpb:
       _id: vvG5WJlOtFM77t1K

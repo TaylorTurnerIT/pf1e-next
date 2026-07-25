@@ -1,7 +1,7 @@
 _id: PtMcbl9zBVnwn0mA
 _key: '!items!PtMcbl9zBVnwn0mA'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: BzkdxtDgGZ96mdwR
 img: icons/containers/ammunition/powder-horn-leather.webp
 name: Powder horn
@@ -28,7 +28,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 3
+  price:
+    base: 3
+    unit: gp
   sources:
     - id: PZO1123
       pages: '57'

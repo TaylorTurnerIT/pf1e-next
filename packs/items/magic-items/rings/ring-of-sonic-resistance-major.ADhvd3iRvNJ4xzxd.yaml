@@ -1,7 +1,7 @@
 _id: ADhvd3iRvNJ4xzxd
 _key: '!items!ADhvd3iRvNJ4xzxd'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: U5q4LhZ06bCIZWVh
 img: systems/pf1/icons/items/jewelry/ring-red.jpg
 name: Ring of Sonic Resistance, Major
@@ -29,7 +29,9 @@ system:
     - formula: '20'
       types:
         - sonic
-  price: 28000
+  price:
+    base: 28000
+    unit: gp
   slot: ring
   sources:
     - id: PZO1123

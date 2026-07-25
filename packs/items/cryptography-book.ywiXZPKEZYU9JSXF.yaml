@@ -1,7 +1,7 @@
 _id: ywiXZPKEZYU9JSXF
 _key: '!items!ywiXZPKEZYU9JSXF'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/items/inventory/book-folder.jpg
 name: Cryptography book
 system:
@@ -21,7 +21,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 100
+  price:
+    base: 100
+    unit: gp
   sources:
     - id: PZO9460
       pages: '12'

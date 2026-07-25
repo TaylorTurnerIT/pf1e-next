@@ -1,7 +1,7 @@
 _id: gWk5ED2rKbYgtAil
 _key: '!items!gWk5ED2rKbYgtAil'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: vieW6Xp2GK6wTevp
 img: icons/weapons/staves/staff-ornate-orb-steel-red.webp
 name: Caduceus Rod
@@ -150,7 +150,9 @@ system:
   equipmentSubtype: lightArmor
   hp:
     base: 10
-  price: 142000
+  price:
+    base: 142000
+    unit: gp
   slot: slotless
   sources:
     - id: PZO1132

@@ -1,7 +1,7 @@
 _id: egbdzkdcdlbhlicd
 _key: '!items!egbdzkdcdlbhlicd'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/containers/chest/chest-simple-box-red.webp
 name: Kit, Cooking
 system:
@@ -18,7 +18,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 3
+  price:
+    base: 3
+    unit: gp
   subType: gear
   weight:
     value: 16

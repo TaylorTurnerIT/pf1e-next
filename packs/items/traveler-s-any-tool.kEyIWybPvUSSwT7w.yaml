@@ -1,7 +1,7 @@
 _id: kEyIWybPvUSSwT7w
 _key: '!items!kEyIWybPvUSSwT7w'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Traveler's any-tool
 system:
@@ -30,7 +30,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 250
+  price:
+    base: 250
+    unit: gp
   sources:
     - id: PZO1123
       pages: '323'

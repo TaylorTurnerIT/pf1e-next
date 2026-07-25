@@ -1,7 +1,7 @@
 _id: CpdzRs10h7wTjG4A
 _key: '!items!CpdzRs10h7wTjG4A'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: BzkdxtDgGZ96mdwR
 img: icons/commodities/wood/bamboo-brown.webp
 name: Snorkel, common
@@ -20,7 +20,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 0.5
+  price:
+    base: 0.5
+    unit: gp
   sources:
     - id: PZO1123
       pages: '57'

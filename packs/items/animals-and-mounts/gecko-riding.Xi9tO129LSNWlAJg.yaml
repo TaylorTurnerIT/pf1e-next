@@ -1,7 +1,7 @@
 _id: Xi9tO129LSNWlAJg
 _key: '!items!Xi9tO129LSNWlAJg'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: mFjBM3W4qNBiqoaz
 img: icons/commodities/biological/foot-amphibian-green.webp
 name: Gecko, riding
@@ -17,7 +17,9 @@ system:
   equipped: false
   hp:
     base: 11
-  price: 300
+  price:
+    base: 300
+    unit: gp
   size: lg
   sources:
     - id: PZO1123

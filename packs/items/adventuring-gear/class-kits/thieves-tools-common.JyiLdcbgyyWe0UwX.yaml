@@ -1,0 +1,32 @@
+_id: JyiLdcbgyyWe0UwX
+_key: '!items!JyiLdcbgyyWe0UwX'
+_stats:
+  coreVersion: '14.365'
+flags:
+  pf1:
+    container: nGuE4jwuo379IcNX
+folder: 1uDzTmqE6tgpIano
+img: systems/pf1/icons/items/inventory/lockpick.jpg
+name: Thieves' Tools, common
+system:
+  description:
+    value: >-
+      <p>This kit contains lockpicks and other tools you need to use the
+      @UUID[Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.cSdUATLHBFfw3v4s]{Disable
+      Device} skill. Without these tools, you must use improvised tools, and you
+      take a -2 circumstance penalty on Disable Device checks.</p>
+  equipped: false
+  hp:
+    base: 10
+  price:
+    base: 30
+    unit: gp
+  sources:
+    - id: PZO1123
+      pages: '77'
+    - id: PZO1110
+      pages: 158, 161
+  subType: tool
+  weight:
+    value: 1
+type: loot

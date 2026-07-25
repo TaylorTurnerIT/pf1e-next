@@ -1,7 +1,7 @@
 _id: Z4OJprJNC300wexB
 _key: '!items!Z4OJprJNC300wexB'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: Xsrr4hrzufdySmSQ
 img: icons/sundries/documents/document-worn-symbol-brown.webp
 name: Spirit planchette (Cold Iron)
@@ -85,7 +85,9 @@ system:
   hp:
     base: 10
   nonlethal: false
-  price: 10000
+  price:
+    base: 10000
+    unit: gp
   slot: slotless
   sources:
     - id: PZO9043

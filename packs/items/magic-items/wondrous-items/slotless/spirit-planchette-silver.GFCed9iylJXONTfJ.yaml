@@ -1,7 +1,7 @@
 _id: GFCed9iylJXONTfJ
 _key: '!items!GFCed9iylJXONTfJ'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: Xsrr4hrzufdySmSQ
 img: icons/sundries/documents/document-worn-symbol-brown.webp
 name: Spirit planchette (Silver)
@@ -85,7 +85,9 @@ system:
   hp:
     base: 10
   nonlethal: false
-  price: 18000
+  price:
+    base: 18000
+    unit: gp
   slot: slotless
   sources:
     - id: PZO9043

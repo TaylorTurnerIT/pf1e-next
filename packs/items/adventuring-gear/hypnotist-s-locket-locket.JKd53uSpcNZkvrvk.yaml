@@ -1,7 +1,7 @@
 _id: JKd53uSpcNZkvrvk
 _key: '!items!JKd53uSpcNZkvrvk'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: BzkdxtDgGZ96mdwR
 img: icons/magic/control/hypnosis-mesmerism-pendulum.webp
 name: Hypnotist’s locket (locket)
@@ -18,7 +18,9 @@ system:
       bonus on Diplomacy checks for the hypnotism occult skill unlock.</p>
   hp:
     base: 10
-  price: 15
+  price:
+    base: 15
+    unit: gp
   sources:
     - id: PZO1132
       pages: '249'

@@ -1,7 +1,7 @@
 _id: yInHYmg39ZFFBVZE
 _key: '!items!yInHYmg39ZFFBVZE'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: HgoXgv3wPvnAB4ZR
 img: icons/consumables/drinks/alcohol-spirits-bottle-green.webp
 name: Absinthe (glass)
@@ -14,7 +14,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 3
+  price:
+    base: 3
+    unit: gp
   sources:
     - id: PZO1123
       pages: '95'

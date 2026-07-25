@@ -1,7 +1,7 @@
 _id: QBpJ0OlvJhdYUzJj
 _key: '!items!QBpJ0OlvJhdYUzJj'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/commodities/gems/pearl-brown.webp
 name: Ball (5 in)
 system:
@@ -12,7 +12,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 0.2
+  price:
+    base: 0.2
+    unit: gp
   sources:
     - id: PZO1123
       pages: '92'

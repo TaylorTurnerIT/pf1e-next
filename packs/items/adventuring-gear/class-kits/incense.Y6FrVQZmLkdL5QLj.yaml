@@ -1,0 +1,44 @@
+_id: Y6FrVQZmLkdL5QLj
+_key: '!items!Y6FrVQZmLkdL5QLj'
+_stats:
+  coreVersion: '14.365'
+flags:
+  pf1:
+    container: ZscTIwRwTi7EW0oW
+folder: 1uDzTmqE6tgpIano
+img: icons/tools/laboratory/bowl-liquid-orange.webp
+name: Incense
+system:
+  actions:
+    dBk6KYoxtNpw314R:
+      _id: dBk6KYoxtNpw314R
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      duration:
+        units: hour
+        value: '1'
+      name: Use
+      sort: 0
+  description:
+    value: >-
+      <p>This aromatic resin is imbued with fragrant oils and formed into
+      sticks, cones, or balls. It’s often burned in religious ceremonies or
+      during meditation. A piece of incense burns for 1 hour.</p>
+  equipped: false
+  hp:
+    base: 10
+  price:
+    base: 0.7
+    unit: gp
+  quantity: 10
+  sources:
+    - id: PZO1132
+      pages: '249'
+    - id: PZO1121
+      pages: '87'
+  subType: adventuring
+  uses:
+    per: single
+type: loot

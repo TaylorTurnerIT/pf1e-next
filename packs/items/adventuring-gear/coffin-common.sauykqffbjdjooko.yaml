@@ -1,7 +1,7 @@
 _id: sauykqffbjdjooko
 _key: '!items!sauykqffbjdjooko'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: BzkdxtDgGZ96mdwR
 img: icons/containers/misc/coffin-wood-brown.webp
 name: Coffin, common
@@ -13,7 +13,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 10
+  price:
+    base: 10
+    unit: gp
   sources:
     - id: PZO1123
       pages: '56'

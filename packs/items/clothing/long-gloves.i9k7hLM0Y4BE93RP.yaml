@@ -1,7 +1,7 @@
 _id: i9k7hLM0Y4BE93RP
 _key: '!items!i9k7hLM0Y4BE93RP'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/hand/glove-belted-leather-blue.webp
 name: Long gloves
@@ -17,7 +17,9 @@ system:
       circumstance bonus on saving throws against contact poisons on objects he
       touches.</p>
   equipmentSubtype: ''
-  price: 15
+  price:
+    base: 15
+    unit: gp
   slot: hands
   sources:
     - id: PZO9476

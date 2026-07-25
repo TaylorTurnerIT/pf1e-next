@@ -1,7 +1,7 @@
 _id: lonrofrnrdndwfjh
 _key: '!items!lonrofrnrdndwfjh'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/items/potions/minor-blue.jpg
 name: Soul Stimulant
 system:
@@ -19,6 +19,8 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 300
+  price:
+    base: 300
+    unit: gp
   subType: gear
 type: loot

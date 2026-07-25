@@ -1,0 +1,45 @@
+_id: 8xTkWqmQtrvs0nGv
+_key: '!items!8xTkWqmQtrvs0nGv'
+_stats:
+  coreVersion: '14.365'
+flags:
+  pf1:
+    container: J5sXKSqZLcTwqGJi
+folder: 1uDzTmqE6tgpIano
+img: systems/pf1/icons/items/inventory/soap.jpg
+name: Soap
+system:
+  actions:
+    ootoocddr3l2eoat:
+      _id: ootoocddr3l2eoat
+      activation:
+        type: special
+        unchained:
+          type: special
+      name: Use
+      sort: 0
+  description:
+    value: >-
+      <p>You can use this thick block of soap to scrub clothes, pots, linens, or
+      anything else that might be dirty. A bar of soap has approximately 50
+      uses.</p>
+  hp:
+    base: 10
+  price:
+    base: 0.01
+    unit: gp
+  sources:
+    - id: PZO1123
+      pages: '57'
+    - id: PZO9410
+      pages: '19'
+    - id: PZO1110
+      pages: '158'
+  subType: adventuring
+  uses:
+    maxFormula: '50'
+    per: charges
+    value: 50
+  weight:
+    value: 0.5
+type: loot

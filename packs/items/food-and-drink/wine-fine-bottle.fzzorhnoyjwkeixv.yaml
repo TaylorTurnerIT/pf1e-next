@@ -1,7 +1,7 @@
 _id: fzzorhnoyjwkeixv
 _key: '!items!fzzorhnoyjwkeixv'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: HgoXgv3wPvnAB4ZR
 img: icons/consumables/drinks/wine-amphora-clay-gray.webp
 name: Wine, Fine (Bottle)
@@ -17,7 +17,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 10
+  price:
+    base: 10
+    unit: gp
   sources:
     - id: PZO1123
       pages: '95'

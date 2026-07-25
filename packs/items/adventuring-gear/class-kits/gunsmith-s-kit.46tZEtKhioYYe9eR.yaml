@@ -1,0 +1,31 @@
+_id: 46tZEtKhioYYe9eR
+_key: '!items!46tZEtKhioYYe9eR'
+_stats:
+  coreVersion: '14.365'
+flags:
+  pf1:
+    container: 9IQU7ZRO4KhglOV0
+folder: 1uDzTmqE6tgpIano
+img: icons/containers/ammunition/bullets-belt.webp
+name: Gunsmith's Kit
+system:
+  description:
+    value: >-
+      <p>This small kit has all the tools a person needs to create, repair, and
+      restore firearms, except for the necessary raw materials. Without such a
+      kit, you cannot properly construct or provide upkeep for firearms.</p>
+  equipped: false
+  hp:
+    base: 1
+  price:
+    base: 15
+    unit: gp
+  sources:
+    - id: PZO1118
+      pages: '141'
+  subType: gear
+  tags:
+    - Crafting
+  weight:
+    value: 2
+type: loot

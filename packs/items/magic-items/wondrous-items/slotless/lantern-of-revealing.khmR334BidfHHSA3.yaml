@@ -1,7 +1,7 @@
 _id: khmR334BidfHHSA3
 _key: '!items!khmR334BidfHHSA3'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: Xsrr4hrzufdySmSQ
 img: icons/sundries/lights/lantern-iron-lit-yellow.webp
 name: Lantern of Revealing
@@ -47,7 +47,9 @@ system:
   equipmentSubtype: lightArmor
   hp:
     base: 10
-  price: 30000
+  price:
+    base: 30000
+    unit: gp
   scriptCalls:
     7BI7iKE3MlDjlxXk:
       _id: kSy8RBgNWvtE79hq

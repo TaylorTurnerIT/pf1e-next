@@ -1,7 +1,7 @@
 _id: pkqnjlqjlxlhyfjk
 _key: '!items!pkqnjlqjlxlhyfjk'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/tools/hand/hammer-backing-steel.webp
 name: Tool, masterwork
 system:
@@ -36,7 +36,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 50
+  price:
+    base: 50
+    unit: gp
   sources:
     - id: PZO1110
       pages: 158, 161

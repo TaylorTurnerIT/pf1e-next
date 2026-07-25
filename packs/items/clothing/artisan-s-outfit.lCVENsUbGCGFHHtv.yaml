@@ -1,7 +1,7 @@
 _id: lCVENsUbGCGFHHtv
 _key: '!items!lCVENsUbGCGFHHtv'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ZIrQIpjQl1RX8wqH
 img: systems/pf1/icons/items/equipment/boots-plain.jpg
 name: Artisan's outfit
@@ -20,7 +20,9 @@ system:
   equipmentSubtype: lightArmor
   hp:
     base: 10
-  price: 1
+  price:
+    base: 1
+    unit: gp
   slot: clothing
   sources:
     - id: PZO1110

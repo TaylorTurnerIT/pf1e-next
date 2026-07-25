@@ -1,7 +1,7 @@
 _id: XtmYhaZmWOzQkAXd
 _key: '!items!XtmYhaZmWOzQkAXd'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/hand/glove-tooled-leather-brown.webp
 name: Wrangler's gloves
@@ -36,7 +36,9 @@ system:
       precision-based skill checks that involve your hands (such as using
       Disable Device to pick a lock)</p>
   equipmentSubtype: lightArmor
-  price: 20
+  price:
+    base: 20
+    unit: gp
   slot: hands
   sources:
     - id: PZO9478

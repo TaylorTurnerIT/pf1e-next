@@ -1,7 +1,7 @@
 _id: tOgQ6z0xqVCRv1eB
 _key: '!items!tOgQ6z0xqVCRv1eB'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: BzkdxtDgGZ96mdwR
 img: icons/tools/hand/saw-steel-grey.webp
 name: Wire saw, common
@@ -17,7 +17,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 30
+  price:
+    base: 30
+    unit: gp
   sources:
     - id: PZO1123
       pages: '58'

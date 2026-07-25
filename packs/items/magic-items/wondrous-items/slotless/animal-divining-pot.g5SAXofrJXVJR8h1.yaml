@@ -1,7 +1,7 @@
 _id: g5SAXofrJXVJR8h1
 _key: '!items!g5SAXofrJXVJR8h1'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: Xsrr4hrzufdySmSQ
 img: icons/containers/kitchenware/vase-clay-cracked-grey.webp
 name: Animal Divining Pot
@@ -25,7 +25,9 @@ system:
   equipmentSubtype: lightArmor
   hp:
     base: 10
-  price: 1400
+  price:
+    base: 1400
+    unit: gp
   slot: slotless
   sources:
     - id: PZO1132

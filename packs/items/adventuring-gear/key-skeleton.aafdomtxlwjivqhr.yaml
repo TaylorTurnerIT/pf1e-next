@@ -1,7 +1,7 @@
 _id: aafdomtxlwjivqhr
 _key: '!items!aafdomtxlwjivqhr'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: BzkdxtDgGZ96mdwR
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Key, Skeleton
@@ -18,7 +18,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 85
+  price:
+    base: 85
+    unit: gp
   sources:
     - id: PZO9410
       pages: '19'

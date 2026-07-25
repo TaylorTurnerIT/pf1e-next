@@ -1,7 +1,7 @@
 _id: 10sYHJgoPNRINvIs
 _key: '!items!10sYHJgoPNRINvIs'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: VOvPhMVX9rdVJGdy
 img: icons/equipment/neck/pendant-rough-gold-purple.webp
 name: Talisman of Life's Breath, Greater
@@ -37,13 +37,15 @@ system:
     value: >-
       <p>A greater talisman functions as a lesser talisman of the same type, but
       has much greater longevity. It can provide its benefits once per
-      day.</p><hr /><p>The first time that the wearer dies, he is automatically
+      day.</p><hr><p>The first time that the wearer dies, he is automatically
       affected by @UUID[Compendium.pf1.spells.Item.qiiis9ekgy3syu7j]{breath of
       life}.</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10
-  price: 35000
+  price:
+    base: 35000
+    unit: gp
   slot: neck
   sources:
     - id: PZO1132

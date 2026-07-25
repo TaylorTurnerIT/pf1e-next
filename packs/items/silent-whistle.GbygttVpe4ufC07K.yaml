@@ -1,7 +1,7 @@
 _id: GbygttVpe4ufC07K
 _key: '!items!GbygttVpe4ufC07K'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/tools/instruments/pipe-flute-yellow.webp
 name: Silent Whistle
 system:
@@ -18,7 +18,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 0.9
+  price:
+    base: 0.9
+    unit: gp
   sources:
     - id: PZO1123
       pages: '57'

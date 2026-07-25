@@ -1,7 +1,7 @@
 _id: hdK27WBFJFUNODbx
 _key: '!items!hdK27WBFJFUNODbx'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: BzkdxtDgGZ96mdwR
 img: systems/pf1/icons/items/inventory/book.jpg
 name: Journal, blank
@@ -13,7 +13,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 10
+  price:
+    base: 10
+    unit: gp
   sources:
     - id: PZO1123
       pages: '57'

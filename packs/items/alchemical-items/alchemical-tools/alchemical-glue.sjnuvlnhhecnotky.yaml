@@ -1,7 +1,7 @@
 _id: sjnuvlnhhecnotky
 _key: '!items!sjnuvlnhhecnotky'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: gm8oRtGnrytDCA3z
 img: icons/commodities/materials/slime-white.webp
 name: Alchemical Glue
@@ -51,7 +51,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 20
+  price:
+    base: 20
+    unit: gp
   sources:
     - id: PZO1123
       pages: '103'

@@ -1,7 +1,7 @@
 _id: Tr7sLJK5gZu6Dl7K
 _key: '!items!Tr7sLJK5gZu6Dl7K'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/head/mask-carved-scream-tan.webp
 name: Iron Mask, masterwork
@@ -54,7 +54,9 @@ system:
   hardness: 10
   hp:
     base: 30
-  price: 150
+  price:
+    base: 150
+    unit: gp
   slot: clothing
   sources:
     - id: PZO9293

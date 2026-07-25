@@ -1,7 +1,7 @@
 _id: 9OAxJICb7xkxnclB
 _key: '!items!9OAxJICb7xkxnclB'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: BzkdxtDgGZ96mdwR
 img: systems/pf1/icons/items/inventory/lockpick.jpg
 name: Thieves' Tools, concealable
@@ -31,7 +31,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 190
+  price:
+    base: 190
+    unit: gp
   sources:
     - id: PZO1134
       pages: '233'

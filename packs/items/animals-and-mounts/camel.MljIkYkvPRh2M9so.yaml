@@ -1,7 +1,7 @@
 _id: MljIkYkvPRh2M9so
 _key: '!items!MljIkYkvPRh2M9so'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: mFjBM3W4qNBiqoaz
 img: icons/commodities/bones/hooves-cloven-brown.webp
 name: Camel
@@ -16,7 +16,9 @@ system:
   equipped: false
   hp:
     base: 13
-  price: 150
+  price:
+    base: 150
+    unit: gp
   size: lg
   sources:
     - id: PZO1123

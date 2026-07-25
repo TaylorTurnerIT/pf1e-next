@@ -1,7 +1,7 @@
 _id: n9BRseMMlldI4TIF
 _key: '!items!n9BRseMMlldI4TIF'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: U5q4LhZ06bCIZWVh
 img: systems/pf1/icons/items/jewelry/ring-red.jpg
 name: Ring of Electricity Resistance, Minor
@@ -29,7 +29,9 @@ system:
     - formula: '10'
       types:
         - electric
-  price: 12000
+  price:
+    base: 12000
+    unit: gp
   slot: ring
   sources:
     - id: PZO1123

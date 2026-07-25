@@ -1,7 +1,7 @@
 _id: bjvonuanouplatzg
 _key: '!items!bjvonuanouplatzg'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: hN7XSgK640IpD3iM
 img: icons/commodities/cloth/cloth-green-stripe.webp
 name: Parasol, common
@@ -27,7 +27,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 1
+  price:
+    base: 1
+    unit: gp
   sources:
     - id: PZO1123
       pages: '77'

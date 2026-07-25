@@ -1,7 +1,7 @@
 _id: tucunelukgvzsqgx
 _key: '!items!tucunelukgvzsqgx'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/tools/fishing/hook-barbed-steel-brown.webp
 name: Fishhook
 system:
@@ -12,7 +12,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 0.1
+  price:
+    base: 0.1
+    unit: gp
   sources:
     - id: PZO1110
   subType: gear

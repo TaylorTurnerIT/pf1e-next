@@ -1,7 +1,7 @@
 _id: b9tOqqeiV976KizJ
 _key: '!items!b9tOqqeiV976KizJ'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: VOvPhMVX9rdVJGdy
 img: icons/equipment/neck/pendant-rough-gold-purple.webp
 name: Talisman of Protection From Flames, Lesser
@@ -37,7 +37,7 @@ system:
       time. If another talisman would be triggered while its wearer is under the
       effect of another talisman, that talisman is not triggered and can still
       be used later. A lesser talisman carries only enough magical energy to
-      protect its wearer once, after which it crumbles to dust.</p><hr /><p>The
+      protect its wearer once, after which it crumbles to dust.</p><hr><p>The
       first time that the wearer takes 5 or more points of fire damage in a
       single round, he is automatically affected by
       @UUID[Compendium.pf1.spells.Item.1vh2ewwvzvxunoxk], which protects him
@@ -46,7 +46,9 @@ system:
   equipmentSubtype: lightArmor
   hp:
     base: 10
-  price: 1250
+  price:
+    base: 1250
+    unit: gp
   slot: neck
   sources:
     - id: PZO1132

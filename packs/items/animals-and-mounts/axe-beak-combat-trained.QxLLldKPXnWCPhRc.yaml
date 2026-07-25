@@ -1,7 +1,7 @@
 _id: QxLLldKPXnWCPhRc
 _key: '!items!QxLLldKPXnWCPhRc'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: mFjBM3W4qNBiqoaz
 img: icons/commodities/bones/beak-hooked-red.webp
 name: Axe Beak (combat trained)
@@ -15,7 +15,9 @@ system:
   equipped: false
   hp:
     base: 22
-  price: 1500
+  price:
+    base: 1500
+    unit: gp
   size: lg
   sources:
     - id: PZO1123

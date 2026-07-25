@@ -1,0 +1,21 @@
+_id: Ii28g5mfXa4RxzjW
+_key: '!items!Ii28g5mfXa4RxzjW'
+_stats:
+  coreVersion: '14.365'
+flags:
+  pf1:
+    container: 6yfwD4QhSsmXaCUX
+img: icons/commodities/wood/kindling-sticks-brown.webp
+name: Chewing Stick
+system:
+  equipped: false
+  hp:
+    base: 10
+  price:
+    base: 0
+    unit: gp
+  subType: gear
+  tags:
+    - Mundane
+    - Grooming
+type: loot

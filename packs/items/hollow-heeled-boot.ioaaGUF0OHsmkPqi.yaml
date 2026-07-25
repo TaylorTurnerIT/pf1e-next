@@ -1,7 +1,7 @@
 _id: ioaaGUF0OHsmkPqi
 _key: '!items!ioaaGUF0OHsmkPqi'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/equipment/feet/shoes-rounded-brown.webp
 name: Hollow-heeled boot
 system:
@@ -14,7 +14,9 @@ system:
       is in hand. Adding an item to or removing one from the boot while it is
       worn is a full-round action.</p>
   equipmentSubtype: lightArmor
-  price: 10
+  price:
+    base: 10
+    unit: gp
   slot: clothing
   sources:
     - id: PZO9460

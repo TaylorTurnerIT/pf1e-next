@@ -1,7 +1,7 @@
 _id: ZHp88UbKe2XWZ1SA
 _key: '!items!ZHp88UbKe2XWZ1SA'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: Xsrr4hrzufdySmSQ
 img: icons/sundries/documents/document-worn-symbol-brown.webp
 name: Spirit planchette (Brass)
@@ -85,7 +85,9 @@ system:
   hp:
     base: 10
   nonlethal: false
-  price: 4000
+  price:
+    base: 4000
+    unit: gp
   slot: slotless
   sources:
     - id: PZO9043

@@ -1,7 +1,7 @@
 _id: jsyyeljcfsxkrazj
 _key: '!items!jsyyeljcfsxkrazj'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/tools/fasteners/nail-steel.webp
 name: Iron Maiden
 system:
@@ -16,7 +16,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 500
+  price:
+    base: 500
+    unit: gp
   sources:
     - id: PZO1135
       pages: '212'

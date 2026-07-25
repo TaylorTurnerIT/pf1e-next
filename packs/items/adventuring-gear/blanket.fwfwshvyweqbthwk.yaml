@@ -1,7 +1,7 @@
 _id: fwfwshvyweqbthwk
 _key: '!items!fwfwshvyweqbthwk'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: BzkdxtDgGZ96mdwR
 img: systems/pf1/icons/items/inventory/cloth-green.jpg
 name: Blanket
@@ -14,7 +14,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 0.5
+  price:
+    base: 0.5
+    unit: gp
   sources:
     - id: PZO1123
       pages: '56'

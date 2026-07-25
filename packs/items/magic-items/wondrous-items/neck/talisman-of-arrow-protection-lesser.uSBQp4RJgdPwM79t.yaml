@@ -1,7 +1,7 @@
 _id: uSBQp4RJgdPwM79t
 _key: '!items!uSBQp4RJgdPwM79t'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: VOvPhMVX9rdVJGdy
 img: icons/equipment/neck/pendant-rough-gold-purple.webp
 name: Talisman of Arrow Protection, Lesser
@@ -38,14 +38,16 @@ system:
       time. If another talisman would be triggered while its wearer is under the
       effect of another talisman, that talisman is not triggered and can still
       be used later. A lesser talisman carries only enough magical energy to
-      protect its wearer once, after which it crumbles to dust.</p><hr /><p>The
+      protect its wearer once, after which it crumbles to dust.</p><hr><p>The
       first time that the wearer is hit by two or more ranged attacks in a
       single round, he is immediately affected by
       @UUID[Compendium.pf1.spells.Item.00wyen2uho8firph].</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10
-  price: 600
+  price:
+    base: 600
+    unit: gp
   slot: neck
   sources:
     - id: PZO1132

@@ -1,7 +1,7 @@
 _id: XHi93LVbmtq86xCc
 _key: '!items!XHi93LVbmtq86xCc'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: BzkdxtDgGZ96mdwR
 img: icons/consumables/grains/waffle-golden-yellow.webp
 name: Waffle iron, mithral
@@ -17,7 +17,9 @@ system:
       cookware, food rarely sticks to a mithral waffle iron.</p>
   hp:
     base: 10
-  price: 2501
+  price:
+    base: 2501
+    unit: gp
   sources:
     - id: PZO1123
       pages: '58'

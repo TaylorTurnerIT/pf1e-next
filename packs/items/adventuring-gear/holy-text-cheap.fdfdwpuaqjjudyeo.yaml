@@ -1,7 +1,7 @@
 _id: fdfdwpuaqjjudyeo
 _key: '!items!fdfdwpuaqjjudyeo'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: BzkdxtDgGZ96mdwR
 img: icons/sundries/books/book-red-cross.webp
 name: Holy text, cheap
@@ -15,7 +15,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 1
+  price:
+    base: 1
+    unit: gp
   sources:
     - id: PZO1123
       pages: '57'

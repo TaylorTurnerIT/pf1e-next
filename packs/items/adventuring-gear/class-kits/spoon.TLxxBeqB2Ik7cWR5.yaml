@@ -1,0 +1,24 @@
+_id: TLxxBeqB2Ik7cWR5
+_key: '!items!TLxxBeqB2Ik7cWR5'
+_stats:
+  coreVersion: '14.365'
+flags:
+  pf1:
+    container: 1hQAalqOXrAc1jKs
+folder: 1uDzTmqE6tgpIano
+img: icons/tools/cooking/soup-ladle.webp
+name: Spoon
+system:
+  equipped: false
+  hp:
+    base: 10
+  price:
+    base: 0
+    unit: gp
+  subType: gear
+  tags:
+    - Mundane
+    - Cooking
+  weight:
+    value: 0.1
+type: loot

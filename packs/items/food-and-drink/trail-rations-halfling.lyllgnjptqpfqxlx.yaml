@@ -1,7 +1,7 @@
 _id: lyllgnjptqpfqxlx
 _key: '!items!lyllgnjptqpfqxlx'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: HgoXgv3wPvnAB4ZR
 img: systems/pf1/icons/items/inventory/meat.jpg
 name: Trail Rations, Halfling
@@ -28,7 +28,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 0.1
+  price:
+    base: 0.1
+    unit: gp
   sources:
     - id: PZO1123
       pages: '96'

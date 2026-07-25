@@ -1,7 +1,7 @@
 _id: wjvxmolafiegvesl
 _key: '!items!wjvxmolafiegvesl'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: BzkdxtDgGZ96mdwR
 img: icons/containers/bags/coinpouch-simple-leather-tan.webp
 name: Belt Pouch
@@ -13,7 +13,9 @@ system:
       100–200 coins or two apples.</p>
   hp:
     base: 10
-  price: 1
+  price:
+    base: 1
+    unit: gp
   sources:
     - id: PZO1123
       pages: '56'

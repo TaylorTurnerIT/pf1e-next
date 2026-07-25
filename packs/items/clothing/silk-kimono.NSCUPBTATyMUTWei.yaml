@@ -1,7 +1,7 @@
 _id: NSCUPBTATyMUTWei
 _key: '!items!NSCUPBTATyMUTWei'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/chest/robe-layered-teal.webp
 name: Silk kimono
@@ -29,7 +29,9 @@ system:
       to appear as a geisha, noble, or other high standing member of Minkai
       society.</p>
   equipmentSubtype: lightArmor
-  price: 200
+  price:
+    base: 200
+    unit: gp
   slot: slotless
   sources:
     - id: PZO9481

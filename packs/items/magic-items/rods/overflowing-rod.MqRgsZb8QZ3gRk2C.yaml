@@ -1,7 +1,7 @@
 _id: MqRgsZb8QZ3gRk2C
 _key: '!items!MqRgsZb8QZ3gRk2C'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: vieW6Xp2GK6wTevp
 img: icons/weapons/staves/staff-ornate-green.webp
 name: Overflowing Rod
@@ -27,7 +27,9 @@ system:
   equipmentSubtype: lightArmor
   hp:
     base: 10
-  price: 25000
+  price:
+    base: 25000
+    unit: gp
   slot: slotless
   sources:
     - id: PZO1132

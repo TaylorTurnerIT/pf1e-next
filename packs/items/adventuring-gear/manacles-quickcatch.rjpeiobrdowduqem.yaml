@@ -1,7 +1,7 @@
 _id: rjpeiobrdowduqem
 _key: '!items!rjpeiobrdowduqem'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: BzkdxtDgGZ96mdwR
 img: icons/sundries/survival/cuffs-shackles-steel.webp
 name: Manacles, quickcatch
@@ -32,7 +32,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 180
+  price:
+    base: 180
+    unit: gp
   sources:
     - id: PZO9455
       pages: '20'

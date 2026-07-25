@@ -1,0 +1,28 @@
+_id: AHaIxGLjVRqKIEXO
+_key: '!items!AHaIxGLjVRqKIEXO'
+_stats:
+  coreVersion: '14.365'
+flags:
+  pf1:
+    container: pfhsNOG9sb4ViJ4A
+folder: 1uDzTmqE6tgpIano
+img: icons/tools/scribal/ink-quill-red.webp
+name: Ink
+system:
+  description:
+    value: >-
+      <p>This vial contains 1 ounce of ink. Ink in colors other than black costs
+      twice as much.</p>
+  equipped: false
+  hp:
+    base: 10
+  price:
+    base: 8
+    unit: gp
+  sources:
+    - id: PZO1123
+      pages: 57, 67
+    - id: PZO1110
+      pages: 156, 158
+  subType: adventuring
+type: loot

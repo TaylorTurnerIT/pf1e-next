@@ -1,7 +1,7 @@
 _id: 75BtLXILwFjnYiej
 _key: '!items!75BtLXILwFjnYiej'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: VjHMI7ReTbGrx4sB
 img: icons/weapons/staves/staff-ornate-cross.webp
 name: Staff of Healing
@@ -138,7 +138,9 @@ system:
       disease} (3 charges)</li></ul>
   hp:
     base: 10
-  price: 29600
+  price:
+    base: 29600
+    unit: gp
   sources:
     - id: PZO1123
       pages: '197'
@@ -147,6 +149,9 @@ system:
   subType: staff
   unidentified:
     name: Ashen staff
+    price:
+      base: 0
+      unit: gp
   uses:
     maxFormula: '10'
     per: charges

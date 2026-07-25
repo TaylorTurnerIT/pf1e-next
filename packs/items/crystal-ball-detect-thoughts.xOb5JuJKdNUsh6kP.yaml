@@ -1,7 +1,7 @@
 _id: xOb5JuJKdNUsh6kP
 _key: '!items!xOb5JuJKdNUsh6kP'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/commodities/gems/pearl-glass-purple.webp
 name: Crystal Ball (Detect Thoughts)
 system:
@@ -47,10 +47,15 @@ system:
       [[10[Base] + 1[SL] + 2[CAM]]] negates) on the subject.</p>
   hp:
     base: 10
-  price: 51000
+  price:
+    base: 51000
+    unit: gp
   subType: misc
   unidentified:
     name: Crystal Ball
+    price:
+      base: 0
+      unit: gp
   weight:
     value: 7
 type: consumable

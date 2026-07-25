@@ -1,7 +1,7 @@
 _id: lQrG8StzgHP2bdGD
 _key: '!items!lQrG8StzgHP2bdGD'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/feet/shoes-rounded-pink.webp
 name: Skates
@@ -42,7 +42,9 @@ system:
       checks to bull rush, drag, or trip, and to CMD against these maneuvers.
       Donning or removing skates takes 1 minute.</p>
   equipmentSubtype: lightArmor
-  price: 10
+  price:
+    base: 10
+    unit: gp
   slot: feet
   sources:
     - id: PZO9051

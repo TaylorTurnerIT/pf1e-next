@@ -1,7 +1,7 @@
 _id: I9IPRFE4DBooAKoy
 _key: '!items!I9IPRFE4DBooAKoy'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/sundries/documents/document-symbol-person-brown.webp
 name: Kikuya's Sensu
 system:
@@ -155,13 +155,18 @@ system:
   equipmentSubtype: lightArmor
   hp:
     base: 2
-  price: 30840
+  price:
+    base: 30840
+    unit: gp
   slot: slotless
   sources:
     - id: PZO9052
   subType: wondrous
   unidentified:
     name: Folding Fan
+    price:
+      base: 0
+      unit: gp
   weight:
     value: 1
 type: equipment

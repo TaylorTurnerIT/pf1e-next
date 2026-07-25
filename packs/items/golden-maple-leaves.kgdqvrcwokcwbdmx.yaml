@@ -1,7 +1,7 @@
 _id: kgdqvrcwokcwbdmx
 _key: '!items!kgdqvrcwokcwbdmx'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/commodities/materials/plant-pot.webp
 name: Golden Maple Leaves
 system:
@@ -26,7 +26,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 50
+  price:
+    base: 50
+    unit: gp
   sources:
     - id: PZO1121
       pages: '46'

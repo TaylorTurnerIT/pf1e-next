@@ -1,7 +1,7 @@
 _id: qgmjiqhapfhrdtvq
 _key: '!items!qgmjiqhapfhrdtvq'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Ooze, Petrified
 system:
@@ -27,7 +27,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 80
+  price:
+    base: 80
+    unit: gp
   sources:
     - id: PZO9430
   subType: gear

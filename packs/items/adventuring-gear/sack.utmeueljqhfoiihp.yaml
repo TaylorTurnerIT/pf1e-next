@@ -1,7 +1,7 @@
 _id: utmeueljqhfoiihp
 _key: '!items!utmeueljqhfoiihp'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: BzkdxtDgGZ96mdwR
 img: icons/containers/bags/sack-cloth-heavy-brown.webp
 name: Sack
@@ -13,7 +13,9 @@ system:
       at the bag’s end allows it to be tied shut easily.</p>
   hp:
     base: 10
-  price: 0.1
+  price:
+    base: 0.1
+    unit: gp
   sources:
     - id: PZO1123
       pages: '57'

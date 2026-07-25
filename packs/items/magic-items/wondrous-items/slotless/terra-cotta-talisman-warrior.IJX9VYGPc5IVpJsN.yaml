@@ -1,7 +1,7 @@
 _id: IJX9VYGPc5IVpJsN
 _key: '!items!IJX9VYGPc5IVpJsN'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: Xsrr4hrzufdySmSQ
 img: icons/equipment/neck/amulet-engraved-wood-red.webp
 name: Terra-Cotta Talisman, Warrior
@@ -64,7 +64,9 @@ system:
       @UUID[Compendium.pf1.spells.Item.0lrux8tmaml5fkw6]{spiritual ally}.</p>
   equipmentSubtype: lightArmor
   hands: null
-  price: 16000
+  price:
+    base: 16000
+    unit: gp
   slot: slotless
   sources:
     - id: PZO9051
@@ -72,6 +74,9 @@ system:
   subType: wondrous
   unidentified:
     name: Terra-Cotta Talisman
+    price:
+      base: 0
+      unit: gp
   weight:
     value: 1
 type: equipment

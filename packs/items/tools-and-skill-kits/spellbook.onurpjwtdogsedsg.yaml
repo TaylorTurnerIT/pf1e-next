@@ -1,7 +1,7 @@
 _id: onurpjwtdogsedsg
 _key: '!items!onurpjwtdogsedsg'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: hN7XSgK640IpD3iM
 img: systems/pf1/icons/items/inventory/book-purple.jpg
 name: Spellbook
@@ -15,7 +15,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 15
+  price:
+    base: 15
+    unit: gp
   sources:
     - id: PZO1123
       pages: '77'

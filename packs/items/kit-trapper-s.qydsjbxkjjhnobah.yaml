@@ -1,7 +1,7 @@
 _id: qydsjbxkjjhnobah
 _key: '!items!qydsjbxkjjhnobah'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/containers/chest/chest-simple-box-red.webp
 name: Kit, Trapper's
 system:
@@ -17,7 +17,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 263
+  price:
+    base: 263
+    unit: gp
   sources:
     - id: PZO9430
   subType: gear

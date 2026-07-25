@@ -1,7 +1,7 @@
 _id: jplmkdpgjrlouwzu
 _key: '!items!jplmkdpgjrlouwzu'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: kB3UEM2uyAcNWHIc
 img: systems/pf1/icons/items/potions/major-blue.jpg
 name: Alkali Flask
@@ -19,10 +19,12 @@ system:
         unchained:
           type: attack
       conditionals:
-        - _id: bf88P2m7akLub3Ft
+        bf88P2m7akLub3Ft:
+          _id: bf88P2m7akLub3Ft
           default: true
           modifiers:
-            - _id: 7PnfxjHozuehwaEo
+            7PnfxjHozuehwaEo:
+              _id: 7PnfxjHozuehwaEo
               damageType:
                 - acid
               formula: 1d6
@@ -64,7 +66,9 @@ system:
   material:
     base:
       value: steel
-  price: 15
+  price:
+    base: 15
+    unit: gp
   proficient: true
   sources:
     - id: PZO1123

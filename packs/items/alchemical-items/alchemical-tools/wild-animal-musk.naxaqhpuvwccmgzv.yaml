@@ -1,7 +1,7 @@
 _id: naxaqhpuvwccmgzv
 _key: '!items!naxaqhpuvwccmgzv'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: gm8oRtGnrytDCA3z
 img: icons/creatures/mammals/rodent-rat-diseaed-gray.webp
 name: Wild Animal Musk
@@ -24,6 +24,9 @@ system:
   equipped: false
   hp:
     base: 10
+  price:
+    base: 0
+    unit: gp
   sources:
     - id: PZO9410
   subType: gear

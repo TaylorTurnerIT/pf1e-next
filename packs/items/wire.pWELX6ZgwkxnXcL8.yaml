@@ -1,7 +1,7 @@
 _id: pWELX6ZgwkxnXcL8
 _key: '!items!pWELX6ZgwkxnXcL8'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/commodities/tech/wire-red.webp
 name: Wire
 system:
@@ -11,12 +11,14 @@ system:
       it to two pitons or iron spikes across an area, you can create a simple
       tripwire trap.</p><h3>Tripwire Trap - CR 1/3</h3><p>Type mechanical;
       Perception DC 15; Disable Device DC 10</p><h3>Effects</h3><p>Trigger
-      location; Reset automatic<br />Effect trip combat maneuver +5 (+10 if the
+      location; Reset automatic<br>Effect trip combat maneuver +5 (+10 if the
       target is running)</p>
   equipped: false
   hp:
     base: 10
-  price: 5
+  price:
+    base: 5
+    unit: gp
   sources:
     - id: PZO1123
       pages: '58'

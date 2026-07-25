@@ -1,7 +1,7 @@
 _id: lADAvMeof1rvkG74
 _key: '!items!lADAvMeof1rvkG74'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/chest/shirt-simple-white.webp
 name: Straitjacket, masterwork
@@ -28,7 +28,9 @@ system:
   equipmentSubtype: lightArmor
   hp:
     base: 10
-  price: 50
+  price:
+    base: 50
+    unit: gp
   slot: slotless
   sources:
     - id: PZO1132

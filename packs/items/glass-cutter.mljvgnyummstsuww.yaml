@@ -1,7 +1,7 @@
 _id: mljvgnyummstsuww
 _key: '!items!mljvgnyummstsuww'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/tools/scribal/pen-steel-grey-brown.webp
 name: Glass Cutter
 system:
@@ -16,7 +16,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 5
+  price:
+    base: 5
+    unit: gp
   sources:
     - id: PZO1123
       pages: '56'

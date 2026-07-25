@@ -1,7 +1,7 @@
 _id: 48AOiWMRYX2nabgX
 _key: '!items!48AOiWMRYX2nabgX'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: LhglMTF2yolyMayX
 img: icons/equipment/finger/ring-crown-teal-gold.webp
 name: Kineticist's Diadem
@@ -38,7 +38,9 @@ system:
   equipmentSubtype: lightArmor
   hp:
     base: 10
-  price: 50000
+  price:
+    base: 50000
+    unit: gp
   slot: headband
   sources:
     - id: PZO1132

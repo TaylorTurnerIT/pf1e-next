@@ -1,7 +1,7 @@
 _id: bZQ8FPTZGRPV3HIt
 _key: '!items!bZQ8FPTZGRPV3HIt'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: BzkdxtDgGZ96mdwR
 img: icons/magic/nature/stealth-hide-beast-eyes-green.webp
 name: Camouflage netting
@@ -78,7 +78,9 @@ system:
       automatically recognizes it as an object covered in camouflage.</p>
   hp:
     base: 10
-  price: 20
+  price:
+    base: 20
+    unit: gp
   sources:
     - id: PZO1123
       pages: '56'

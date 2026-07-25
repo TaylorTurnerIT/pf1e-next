@@ -1,7 +1,7 @@
 _id: eoonmdkcxktaqlma
 _key: '!items!eoonmdkcxktaqlma'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 img: icons/containers/chest/chest-reinforced-stone.webp
 name: Kit, Breaker's
 system:
@@ -18,7 +18,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 353
+  price:
+    base: 353
+    unit: gp
   sources:
     - id: PZO9430
   subType: gear

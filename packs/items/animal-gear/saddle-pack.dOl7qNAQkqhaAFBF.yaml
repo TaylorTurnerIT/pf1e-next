@@ -1,7 +1,7 @@
 _id: dOl7qNAQkqhaAFBF
 _key: '!items!dOl7qNAQkqhaAFBF'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: XCkbkkjqiREqRrM6
 img: icons/equipment/waist/belt-buckle-ring-leather-tan.webp
 name: Saddle (pack)
@@ -15,7 +15,9 @@ system:
   equipped: false
   hp:
     base: 10
-  price: 5
+  price:
+    base: 5
+    unit: gp
   sources:
     - id: PZO1123
       pages: '81'

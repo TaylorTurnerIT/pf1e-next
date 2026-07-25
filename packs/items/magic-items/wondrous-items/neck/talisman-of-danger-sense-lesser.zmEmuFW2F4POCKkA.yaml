@@ -1,7 +1,7 @@
 _id: zmEmuFW2F4POCKkA
 _key: '!items!zmEmuFW2F4POCKkA'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: VOvPhMVX9rdVJGdy
 img: icons/equipment/neck/pendant-rough-gold-purple.webp
 name: Talisman of Danger Sense, Lesser
@@ -35,13 +35,15 @@ system:
       time. If another talisman would be triggered while its wearer is under the
       effect of another talisman, that talisman is not triggered and can still
       be used later. A lesser talisman carries only enough magical energy to
-      protect its wearer once, after which it crumbles to dust.</p><hr /><p>The
+      protect its wearer once, after which it crumbles to dust.</p><hr><p>The
       first time the wearer rolls initiative, she is immediately affected by
       @UUID[Compendium.pf1.spells.Item.ja1p1uuf8fp6fiox].</p>
   equipmentSubtype: lightArmor
   hp:
     base: 10
-  price: 750
+  price:
+    base: 750
+    unit: gp
   slot: neck
   sources:
     - id: PZO1132
