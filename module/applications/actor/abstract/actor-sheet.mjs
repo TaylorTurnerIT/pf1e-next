@@ -4420,15 +4420,30 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * @param {HTMLElement} content
    */
   #onSearchFilter(event, query, rgx, content) {
-    for (const el of content.querySelectorAll(".item-list .item")) {
-      if (query.length === 0) {
-        el.classList.remove("hidden");
+    const clear = query.length === 0;
+
+    for (const list of content.querySelectorAll(".item-list")) {
+      const els = list.querySelectorAll(".item[data-item-id]");
+
+      let visible = els.length;
+
+      for (const el of els) {
+        if (clear) {
+          el.classList.remove("hidden");
+          continue;
+        }
+
+        const item = this.actor.items.get(el.dataset.itemId);
+        if (!item) continue;
+
+        const match = rgx.test(item.name);
+        if (!match) visible -= 1;
+
+        el.classList.toggle("hidden", !match);
       }
 
-      const item = this.actor.items.get(el.dataset.itemId);
-      if (!item) continue;
-
-      el.classList.toggle("hidden", !rgx.test(item.name));
+      // Hide entire category if there's no matches
+      list.classList.toggle("hidden", visible === 0 && !clear);
     }
   }
 

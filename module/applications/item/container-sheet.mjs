@@ -383,8 +383,9 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
 
   /** @inheritDoc */
   async _onChange(event, target) {
-    const updateTarget = target.dataset.for;
-    const [scope, id, subject] = updateTarget.split(".");
+    if (target.type === "search") return;
+
+    const [scope, id, subject] = target.dataset.for?.split(".") ?? [];
 
     if (scope === "item") {
       const item = await this.item.system.getItem(id);
@@ -1067,14 +1068,31 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
    * @param {HTMLElement} content
    */
   #onSearchFilter(event, query, rgx, content) {
-    for (const el of content.querySelectorAll(".item-list .item")) {
-      if (query.length === 0) el.classList.remove("hidden");
+    const clear = query.length === 0;
 
-      // BUG: Does not support unidentified items in compendiums
-      const item = this.item.system.items.get(el.dataset.itemId);
-      if (!item) continue;
+    for (const list of content.querySelectorAll(".item-list")) {
+      const els = list.querySelectorAll(".item[data-item-id]");
 
-      el.classList.toggle("hidden", !rgx.test(item.name));
+      let visible = els.length;
+
+      for (const el of els) {
+        if (clear) {
+          el.classList.remove("hidden");
+          continue;
+        }
+
+        // BUG: Does not support unidentified items in compendiums
+        const item = this.item.system.items.get(el.dataset.itemId);
+        if (!item) continue;
+
+        const match = rgx.test(item.name);
+        if (!match) visible -= 1;
+
+        el.classList.toggle("hidden", !match);
+      }
+
+      // Hide entire category if there's no matches
+      list.classList.toggle("hidden", visible === 0 && !clear);
     }
   }
 }
