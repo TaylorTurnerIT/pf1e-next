@@ -38,7 +38,7 @@ export async function migrate(item, { commit = true, prune = false, marker = tru
       // Force system update on current item to clear container data
       // TODO: Make force replacement of system data more consistent
       if (!(itemUpdate.system instanceof foundry.data.operators.ForcedReplacement)) {
-        const systemUpdate = foundry.utils.mergeObject(item.toObject(), itemUpdate.system, { applyOperators: true });
+        const systemUpdate = foundry.utils.mergeObject(item.toObject().system, itemUpdate.system, { applyOperators: true });
         itemUpdate.system = _replace(systemUpdate);
       }
 
@@ -232,42 +232,44 @@ export async function _migrateContainer(container, { actor, pack, reservedIds = 
     collection = collection.index;
   }
 
-  let embeddedItems = _getOldContainerContents(container);
-  if (embeddedItems === null) return null;
+  const allOldEmbedded = _getOldContainerContents(container);
+  if (allOldEmbedded === null) return null;
 
   console.debug('PF1 | Migration | Unfolding container "%s" [%s]', container.name, container.uuid);
 
   // Only items directly added by this container and not its children to avoid iterating too much
-  const rootItems = [...embeddedItems];
+  const rootItems = [...allOldEmbedded];
   for (const item of rootItems) {
-    _extractEmbeddedContainerContents(container, item, embeddedItems, ids, collection);
+    _extractEmbeddedContainerContents(container, item, allOldEmbedded, ids, collection);
   }
 
   // Migrate the contents directly here to avoid needing it later.
-  embeddedItems = embeddedItems.map((embeddedItemData) => {
-    // Clear pending migration for items in newly created items
-    delete embeddedItemData.system._pending?.items;
-
+  const newItems = [];
+  for (const oldItemData of allOldEmbedded) {
     const context = { parent: container.parent, pack: container.pack };
+    const embedded = new Item.implementation(oldItemData, context);
 
-    const eItem = new Item.implementation(embeddedItemData, context);
+    await _migrateData(embedded, { prune: true, mutate: true });
+    const newItemData = embedded.toObject();
 
-    _migrateData(eItem, { prune: true, mutate: true });
+    // Clear pending migration for items in newly created items
+    delete newItemData.system._pending?.items;
 
-    return eItem.toObject();
-  });
+    if (!foundry.utils.isEmpty(newItemData.system._pending))
+      delete newItemData.system._pending;
 
-  const updates = {
+    newItems.push(newItemData);
+  }
+
+  return {
     action: "create",
     documentName: "Item",
     keepId: true,
-    data: embeddedItems,
+    data: newItems,
     parent: container.parent,
     pack: container.pack,
     ...contextMarker(),
   };
-
-  return updates;
 }
 
 /**

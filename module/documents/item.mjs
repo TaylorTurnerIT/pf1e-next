@@ -296,7 +296,7 @@ export class ItemPF extends foundry.documents.Item {
 
     if (!foundry.utils.isEmpty(this.system._pending)) {
       // TODO: Finalize soft migration
-      console.log("PF1 | Pending migration for %s [%s]", this.name, this.uuid, this.system._pending);
+      console.warn("PF1 | Pending migration for %s [%s]", this.name, this.uuid, this.system._pending);
     }
 
     // Call 'toggle' script calls

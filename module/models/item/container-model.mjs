@@ -400,7 +400,7 @@ export class ContainerModel extends PhysicalItemModel {
    * @returns {Promise<pf1.documents.ItemPF<pf1.models.item.abstract.PhysicalItemModel>[]>}
    */
   async getItems() {
-    if (this.items.every((i) => i instanceof Item)) return [...this.items.values()];
+    if (this.items.every((i) => i instanceof Item)) return [...this.items];
 
     /** @type {pf1.documents.ItemPF[]} */
     const items = await Promise.all(this.items.map((i) => fromUuid(i.uuid)));

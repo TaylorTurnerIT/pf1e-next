@@ -157,6 +157,15 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
       units: pf1.settings.weight.metric ? pf1.config.weightUnitsShort.kg : pf1.config.weightUnitsShort.lbs,
     };
 
+    // In compendium where content has not been fully fetched
+    context.hasPartialContentData = this.item.system.items.some((i) => !(i instanceof Item));
+    if (context.hasPartialContentData) {
+      context.notifications.push({
+        text: _loc("PF1.Warning.PartialContainedItemData"),
+        css: "warning",
+      });
+    }
+
     return context;
   }
 
@@ -236,6 +245,10 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
 
     // Organize Inventory
     for (const itemData of context.items) {
+      if (!(itemData.document instanceof Item)) {
+        itemData.subType = itemData.document.system?.subType;
+      }
+
       const section = inventory.find((section) => this._applySectionFilter(itemData, section));
       if (section) {
         this._prepareItemForSection(itemData, section);
@@ -329,7 +342,7 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
     super._onRender(context, options);
 
     // HACK: Re-render if this was done with partial data
-    if (options.isFirstRender) {
+    if (context.hasPartialContentData) {
       this.#refreshPartialData();
     }
 

@@ -338,17 +338,16 @@ export class PhysicalItemModel extends ActionItemModel {
     }
 
     // price -> price.base
+    // Can not do unit conversion in case custom currencies are used.
     // @since PF1 vNEXT
     if (typeof source.price === "number") {
       source.price = { base: source.price };
-      source._pending ??= {};
-      source._pending.price = true;
+      foundry.utils.setProperty(source, "_pending.price.id", source.price.base);
     }
     // unidentified.price -> unidentified.price.base
     if (typeof source.unidentified?.price === "number") {
       source.unidentified.price = { base: source.unidentified.price };
-      source._pending ??= {};
-      source._pending.price = true;
+      foundry.utils.setProperty(source, "_pending.price.unid", source.unidentified.price);
     }
 
     return source;
