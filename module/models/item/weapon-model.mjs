@@ -293,11 +293,13 @@ export class WeaponModel extends PhysicalItemModel {
   }
 
   /** @inheritDoc */
-  getRollData(result, options) {
-    super.getRollData(result, options);
+  getRollData(options) {
+    const result = super.getRollData(options);
 
     result.item.properties = {};
     for (const key of this.properties) result.item.properties[key] = true;
+
+    return result;
   }
 
   /* ----- Description ----- */

@@ -282,19 +282,17 @@ export class ChatMessagePF extends foundry.documents.ChatMessage {
   getRollData() {
     const rollData = this.actionSource?.getRollData() ?? this.itemSource?.getRollData() ?? super.getRollData();
 
-    if (rollData) {
-      // Apply cached values
-      const cfg = this.system?.config;
-      if (cfg) {
-        if (cfg.cl !== undefined) rollData.cl = cfg.cl;
-        if (cfg.sl !== undefined) rollData.sl = cfg.sl;
-        if (cfg.critMult !== undefined) rollData.critMult = cfg.critMult;
-      }
+    // Apply cached values
+    const cfg = this.system?.config;
+    if (cfg) {
+      if (cfg.cl !== undefined) rollData.cl = cfg.cl;
+      if (cfg.sl !== undefined) rollData.sl = cfg.sl;
+      if (cfg.critMult !== undefined) rollData.critMult = cfg.critMult;
+    }
 
-      const hookId = "pf1GetMessageRollData";
-      if (hookId in Hooks.events) {
-        Hooks.callAll(hookId, this, rollData);
-      }
+    const hookId = "pf1GetMessageRollData";
+    if (hookId in Hooks.events) {
+      Hooks.callAll(hookId, this, rollData);
     }
 
     return rollData;

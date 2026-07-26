@@ -467,22 +467,24 @@ export class ActorPF extends foundry.documents.Actor {
       configurable: true,
     });
 
-    this.alignmentChanges = [];
-    this.alignment = pf1.utils.Alignment.parse(this.system.details.alignment);
+    // Alignment
+    this.alignment = pf1.utils.Alignment.parse(this.system.alignment);
+    if (this.alignment !== null) {
+      this.alignmentChanges = [];
+      for (const item of this.items) {
+        if (!item.isActive) continue;
 
-    for (const item of this.items) {
-      if (!item.isActive) continue;
-
-      if (item.system.alignmentChange) {
-        this.alignmentChanges.push({
-          ...item.system.alignmentChange,
-          item,
-        });
+        if (item.system.alignmentChange) {
+          this.alignmentChanges.push({
+            ...item.system.alignmentChange,
+            item,
+          });
+        }
       }
-    }
-    this.alignmentChanges.sort((a, b) => a.priority - b.priority);
-    for (const alignmentChange of this.alignmentChanges) {
-      this.alignment.change(alignmentChange);
+      this.alignmentChanges.sort((a, b) => a.priority - b.priority);
+      for (const alignmentChange of this.alignmentChanges) {
+        this.alignment.change(alignmentChange);
+      }
     }
   }
 
@@ -1598,26 +1600,14 @@ export class ActorPF extends foundry.documents.Actor {
     options.cache ??= true;
     options.refresh ??= false;
 
-    const result = this.system.getRollData?.(options) ?? { ...this.system };
-
-    // @since PF1 v10
-    result.alignment = this.alignment;
-
-    // Add class info
-    result.classes = foundry.utils.deepClone(this.classes);
-    const negLevels = result.attributes?.energyDrain ?? 0;
-    if (negLevels > 0) {
-      for (const cls of Object.values(result.classes)) {
-        if (cls.isMythic) continue;
-        cls.level = Math.max(0, cls.unlevel - negLevels);
-      }
+    let result;
+    if (options.refresh === false) {
+      result = this._rollData?.deref();
+      if (result) options.cache = false; // Do not re-cache
+      else options.refresh = true; // Mush refresh
     }
 
-    // Add item dictionary/boolean flags
-    result.dFlags = this.itemFlags.dictionary ?? {};
-    result.bFlags = Object.fromEntries(
-      Object.entries(this.itemFlags.boolean ?? {}).map(([key, { sources }]) => [key, sources.length > 0 ? 1 : 0]),
-    );
+    result ??= this.system.getRollData?.(options) ?? this.system;
 
     // Call hook
     if (Hooks.events.pf1GetRollData?.length > 0) Hooks.callAll("pf1GetRollData", this, result);

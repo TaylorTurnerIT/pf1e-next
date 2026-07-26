@@ -955,11 +955,17 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
    * DataModel specific roll data
    *
    * @abstract
-   * @param {object} result - Base roll data to add to
    * @param {object} options - Options
    */
-  getRollData(result, options) {
-    result.item = pf1.utils.deepClone(this);
+  getRollData(options) {
+    const result = this.parent.actor?.getRollData(options) ?? {};
+
+    if (options.refresh)
+      result.item = pf1.utils.deepClone(this);
+    else {
+      result.item ??= pf1.utils.deepClone(this);
+      return result;
+    }
 
     // Add @class
     if ("class" in this.schema.fields) {
@@ -974,6 +980,8 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
         result.item.bFlags[bFlag] = true;
       }
     }
+
+    return result;
   }
 
   // LIMITED USES

@@ -3203,47 +3203,19 @@ export class BaseCharacterModel extends BaseActorModel {
     return spellTargets;
   }
 
+  /** @inheritDoc */
+  get alignment() {
+    return this.details.alignment;
+  }
+
   /* ----- Roll Data ----- */
 
   /** @inheritDoc */
   getRollData(options) {
-    const cache = this.parent._rollData?.deref();
-    const actor = this.parent;
+    const result = super.getRollData(options);
 
     // Return cached data, if applicable
-    const skipRefresh = !options.refresh && cache && options.cache;
-
-    const result = { ...(skipRefresh ? cache : pf1.utils.deepClone(this)) };
-
-    pf1.utils.rollData.addStatic(result);
-
-    // Clear certain fields if not refreshing
-    if (skipRefresh) {
-      for (const key of pf1.config.temporaryRollDataFields.actor) {
-        // Cleanup has no deep paths, so we can directly delete them
-        // TODO: Move this cleanup to whatever adds the data
-        delete result[key];
-      }
-    }
-
-    // Add combat round, if in combat
-    if (game.combats?.viewed) {
-      result.combat = {
-        round: game.combat.round || 0,
-      };
-    }
-
-    // Initialize conditions
-    result.conditions = Object.create(null);
-    for (const condId of actor.statuses) {
-      result.conditions[condId] = true;
-    }
-
-    // Add denied Dex to AC as condition
-    result.conditions.loseDexToAC = actor.changeFlags.has("loseDexToAC");
-
-    // Return cached data, if applicable
-    if (skipRefresh) return result;
+    if (options.refresh === false) return result;
 
     // Sync health values
     for (const hpKey of ["hp", "wounds", "vigor"]) {
@@ -3295,6 +3267,16 @@ export class BaseCharacterModel extends BaseActorModel {
         return hpAbility;
       },
     });
+
+    // Add class info
+    result.classes = foundry.utils.deepClone(this.parent.classes);
+    const negLevels = result.attributes?.energyDrain ?? 0;
+    if (negLevels > 0) {
+      for (const cls of Object.values(result.classes)) {
+        if (cls.isMythic) continue;
+        cls.level = Math.max(0, cls.unlevel - negLevels);
+      }
+    }
 
     return result;
   }

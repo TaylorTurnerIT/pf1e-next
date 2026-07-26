@@ -1070,8 +1070,8 @@ export class SpellModel extends ActionItemModel {
   // SYSTEM FUNCTION OVERRIDES
 
   /** @inheritDoc */
-  getRollData(result, options) {
-    super.getRollData(result, options);
+  getRollData(options) {
+    const result = super.getRollData(options);
 
     result.sl = this.effectiveLevel || 0;
 
@@ -1103,6 +1103,8 @@ export class SpellModel extends ActionItemModel {
       result.cl = cl;
       result.ablMod = Math.floor(sl / 2);
     }
+
+    return result;
   }
 
   // LIMITED USES

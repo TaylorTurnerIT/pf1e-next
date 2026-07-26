@@ -219,21 +219,9 @@ export class TrapModel extends BaseActorModel {
 
   /** @inheritDoc */
   getRollData(options) {
-    const cache = this._rollData?.deref();
-
-    // Return cached data, if applicable
-    const skipRefresh = !options.refresh && cache && options.cache;
-
-    const result = { ...(skipRefresh ? cache : pf1.utils.deepClone(this)) };
+    const result = pf1.utils.deepClone(this);
 
     pf1.utils.rollData.addStatic(result);
-
-    // Clear certain fields if not refreshing
-    if (skipRefresh) {
-      for (const key of pf1.config.temporaryRollDataFields.actor) {
-        delete result[key];
-      }
-    }
 
     // Add combat round, if in combat
     if (game.combats?.viewed) {

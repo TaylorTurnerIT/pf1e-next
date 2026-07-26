@@ -611,8 +611,8 @@ export class PhysicalItemModel extends ActionItemModel {
   }
 
   /** @inheritDoc */
-  getRollData(result, options) {
-    super.getRollData(result, options);
+  getRollData(options) {
+    const result = super.getRollData(options);
 
     // Convert size string to number
     result.item.size = pf1.utils.Size.getIndex(this.size);
@@ -632,6 +632,8 @@ export class PhysicalItemModel extends ActionItemModel {
     // Add caster level
     // TODO: Replace with associated class level if higher?
     result.cl = this.cl;
+
+    return result;
   }
 
   // MODEL SPECIFIC FUNCTIONS

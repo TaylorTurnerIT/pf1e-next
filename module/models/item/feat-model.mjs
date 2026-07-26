@@ -159,11 +159,13 @@ export class FeatModel extends ActionItemModel {
   // SYSTEM FUNCTION OVERRIDES
 
   /** @inheritDoc */
-  getRollData(result, options) {
-    super.getRollData(result, options);
+  getRollData(options) {
+    const result = super.getRollData(options);
 
     // Add fake CL based on associated class level or HD
     result.cl = result.class?.level || result.attributes?.hd?.total;
+
+    return result;
   }
 
   // ACTIVE STATE HANDlING

@@ -654,31 +654,7 @@ export class VehicleModel extends BaseActorModel {
 
   /** @inheritDoc */
   getRollData(options) {
-    const cache = this._rollData?.deref();
-
-    // Return cached data, if applicable
-    const skipRefresh = !options.refresh && cache && options.cache;
-
-    const result = { ...(skipRefresh ? cache : pf1.utils.deepClone(this)) };
-
-    pf1.utils.rollData.addStatic(result);
-
-    // Clear certain fields if not refreshing
-    if (skipRefresh) {
-      for (const key of pf1.config.temporaryRollDataFields.actor) {
-        delete result[key];
-      }
-    }
-
-    // Add combat round, if in combat
-    if (game.combats?.viewed) {
-      result.combat = {
-        round: game.combat.round || 0,
-      };
-    }
-
-    // Return cached data, if applicable
-    if (skipRefresh) return result;
+    const result = super.getRollData(options);
 
     // Set size index
     result.size = Math.clamp(result.traits.size.value, 0, pf1.utils.Size.max);

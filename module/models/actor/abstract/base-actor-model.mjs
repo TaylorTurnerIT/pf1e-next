@@ -172,6 +172,15 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
    */
   getInitiativeOptions() {}
 
+  /**
+   * Alignment
+   *
+   * @returns {Alignment | null}
+   */
+  get alignment() {
+    return null;
+  }
+
   /* ----- Roll Data ----- */
 
   /**
@@ -185,12 +194,56 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
    * @override
    * @hidden
    * @category Extension API
-   * @param {object} [options] - Additional options
-   * @param {boolean} [options.refresh] - Refresh cache
-   * @param {boolean} [options.cache] - Use cache. If set to false, new fresh copy is returned without caching it.
+   * @param {object} options - Additional options
+   * @param {boolean} options.refresh - Refresh cache
+   * @param {boolean} options.cache - Use cache. If set to false, new fresh copy is returned without caching it.
    * @returns {object} - Roll data object
    */
-  getRollData(options) {}
+  getRollData(options) {
+    const cache = this.parent._rollData?.deref();
+
+    // Return cached data, if applicable
+    const skipRefresh = options.refresh === false && cache && options.cache;
+
+    const result = skipRefresh ? cache : pf1.utils.deepClone(this);
+
+    pf1.utils.rollData.addStatic(result);
+
+    // Clear certain fields if not refreshing
+    if (skipRefresh === false) {
+      for (const key of pf1.config.temporaryRollDataFields.actor) {
+        // Cleanup has no deep paths, so we can directly delete them
+        // TODO: Move this cleanup to whatever adds the data
+        delete result[key];
+      }
+    }
+
+    // Add combat round, if in combat
+    if (game.combats?.viewed) {
+      result.combat = {
+        round: game.combat.round || 0,
+      };
+    }
+
+    // Initialize conditions
+    result.conditions = Object.create(null);
+    for (const condId of this.parent.statuses) {
+      result.conditions[condId] = true;
+    }
+
+    // Add denied Dex to AC as condition
+    result.conditions.loseDexToAC = this.parent.changeFlags.has("loseDexToAC");
+
+    return result;
+  }
+
+  augmentRollData(result) {
+    // Add item dictionary/boolean flags
+    result.dFlags ??= this.itemFlags.dictionary ?? {};
+    result.bFlags ??= Object.fromEntries(
+      Object.entries(this.itemFlags.boolean ?? {}).map(([key, { sources }]) => [key, sources.length > 0 ? 1 : 0]),
+    );
+  }
 
   /* ----- Resources ----- */
 
