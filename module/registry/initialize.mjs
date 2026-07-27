@@ -1,7 +1,7 @@
 /**
  * Initializes all registries.
  */
-export function initializeRegistries() {
+export function initialize() {
   const registries = /** @type {const} */ ([
     ["damageTypes", pf1.registry.DamageTypes],
     ["materials", pf1.registry.Materials],

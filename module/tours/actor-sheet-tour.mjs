@@ -1,4 +1,4 @@
-import { PF1Tour } from "./base-tours.mjs";
+import { PF1Tour } from "./abstract/base-tour.mjs";
 
 export class PF1ActorSheetTour extends PF1Tour {
   /**

@@ -146,3 +146,13 @@ export const debouncedLightSourceReInit = foundry.utils.debounce(reinitLightSour
 Hooks.on("renderAmbientLightConfig", (app, html) =>
   pf1.canvas.lowLightVision.addLowLightVisionToLightConfig(app, html),
 );
+
+// Refresh lighting to (un)apply low-light vision parameters to them
+Hooks.on("controlToken", () => {
+  canvas.perception.update(
+    {
+      initializeLighting: true,
+    },
+    true,
+  );
+});

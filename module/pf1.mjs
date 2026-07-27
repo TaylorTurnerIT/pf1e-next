@@ -6,46 +6,47 @@
 
 // Imports for dev env side effects
 if (import.meta.env.DEV) {
-  import("../css/dev-mode.css");
-  import("@root/dev-mode.mjs");
+  console.debug(
+    "%cPF1 - Development Mode%c",
+    "color:orangered",
+    "color:unset",
+  );
 
-  await import("@root/test/unit-tests.mjs");
+  await import("./test/unit-tests.mjs");
 }
-
-import "@root/hmr.mjs";
-import "@root/patch-core.mjs";
-import "@root/compendium-directory.mjs";
+import "./dev/hot-reload.mjs";
+import "./dev/html-validation.mjs";
+import "./dev/data-pruning.mjs";
 
 // Import Modules
-import { moduleToObject } from "@root/utils/internal.mjs";
-import { initializeSocket } from "@root/socket.mjs";
-import { initializeModuleIntegration } from "@root/modules.mjs";
-import * as tours from "@root/tours.mjs";
+import { moduleToObject } from "./utils/internal.mjs";
+import "./socket.mjs";
+import * as tours from "./tours/_module.mjs";
 
 // New API
-import * as PF1 from "@root/config.mjs";
-import * as PF1CONST from "@root/const.mjs";
-import * as applications from "@root/applications/_module.mjs";
-import * as documents from "@root/documents/_module.mjs";
+import * as PF1 from "./config.mjs";
+import * as PF1CONST from "./const.mjs";
+import * as applications from "./applications/_module.mjs";
+import * as documents from "./documents/_module.mjs";
 import * as models from "@models/_module.mjs";
-import * as chat from "@root/chat/_module.mjs";
-import * as _canvas from "@root/canvas/_module.mjs";
+import * as chat from "./chat/_module.mjs";
+import * as _canvas from "./canvas/_module.mjs";
 import * as dice from "@dice/_module.mjs";
-import * as calendar from "@root/calendar.mjs";
-import * as components from "@root/components/_module.mjs";
-import * as ux from "@root/ux/_module.mjs";
-import * as utils from "@root/utils/_module.mjs";
-import * as registry from "@root/registry/_module.mjs";
-import * as migrations from "@root/migration/_module.mjs";
+import * as components from "./components/_module.mjs";
+import * as ux from "./ux/_module.mjs";
+import * as utils from "./utils/_module.mjs";
+import * as registry from "./registry/_module.mjs";
+import * as migrations from "./migration/_module.mjs";
 
 import { registerRedirects } from "./migration/migration-utils.mjs";
 
 import "./init/_module.mjs";
+import * as time from "./time/_module.mjs";
 
 // Other
 import "@root/hotbar.mjs";
-import { initializeRegistries } from "@root/registries.mjs";
 import { settings, registerSystemSettings } from "@root/settings.mjs";
+import { initialize as initializeRegistries } from "./registry/initialize.mjs";
 
 // ESM exports, to be kept in sync with globalThis.pf1
 export {
@@ -270,12 +271,6 @@ Hooks.once("init", function pf1Init() {
   // Register vision modes
   CONFIG.Canvas.visionModes.darkvision = pf1.canvas.visionModes.darkvision;
 
-  // Initialize socket listener
-  initializeSocket();
-
-  // Initialize module integrations
-  initializeModuleIntegration();
-
   // Initialize registries with initial/built-in data
   initializeRegistries();
 
@@ -312,7 +307,7 @@ Hooks.once("init", function pf1Init() {
   };
   CONFIG.Token.movement.actions.blink.getCostFunction = () => (_cost) => 0;
 
-  calendar.register();
+  time.calendar.register();
 
   // Add game.packs.system collection
   Object.defineProperty(game.packs.constructor.prototype, "system", {
@@ -607,7 +602,7 @@ function markDeprecations() {
  * This function runs after game data has been requested and loaded from the servers, so documents exist
  */
 Hooks.once("setup", function pf1Setup() {
-  calendar.finalize();
+  time.calendar.finalize();
 
   // Replace default compendium class
   for (const pack of game.packs) {
@@ -673,163 +668,6 @@ function refreshContainers() {
   const t1 = performance.now();
   console.debug("PF1 | Container reset completed in", Math.floor(t1 - t0) / 1_000, "s");
 }
-
-/* -------------------------------------------- */
-/*  Other Hooks                                 */
-/* -------------------------------------------- */
-
-/**
- * Add system configuration to Token Config sheet
- *
- * @param {TokenConfig} app - Config application
- * @param {HTMLElement} html - HTML element
- */
-async function addTokenConfigSettings(app, html) {
-  if (!app.actor) return; // Default Token Config
-
-  const token = app.token;
-
-  const flags = token.flags?.pf1 ?? {};
-
-  // Add static size checkbox
-  const sizingTemplateData = { flags, appId: app.id };
-  const sizeContent = await foundry.applications.handlebars.renderTemplate(
-    "systems/pf1/templates/foundry/token/token-sizing.hbs",
-    sizingTemplateData,
-  );
-
-  const systemVision = pf1.settings.vision;
-
-  html
-    .querySelector('.tab[data-tab="appearance"] input[name="width"]')
-    .closest(".form-group")
-    .insertAdjacentHTML("afterEnd", sizeContent);
-
-  const visionTab = html.querySelector('.tab[data-tab="vision"]');
-
-  // Disable vision elements if custom vision is disabled
-  const enableCustomVision = flags.customVisionRules === true || !systemVision;
-
-  const toggleCustomVision = (enabled) => {
-    // Disable vision mode selection
-    visionTab.querySelector("select[name='sight.visionMode']").disabled = !enabled;
-
-    // Disable detection mode fieldset
-    const elem = visionTab.querySelector(".detection-mode").parentElement;
-    elem.disabled = !enabled;
-    elem.inert = !enabled;
-    elem.classList.toggle("disabled", !enabled);
-  };
-
-  if (!enableCustomVision) toggleCustomVision(enableCustomVision);
-
-  const visionContent = await foundry.applications.handlebars.renderTemplate(
-    "systems/pf1/templates/foundry/token/custom-vision.hbs",
-    {
-      enabled: enableCustomVision || !systemVision,
-      noSystemVision: !systemVision,
-      appId: app.id,
-    },
-  );
-
-  visionTab.insertAdjacentHTML("beforeEnd", visionContent);
-
-  const ac = new AbortController();
-  app.addEventListener("close", () => ac.abort(), { once: true, signal: ac.signal });
-
-  // Add listener for custom vision rules checkbox
-  // Soft toggle to work nicer with Foundry's preview behaviour
-  visionTab.querySelector('input[name="flags.pf1.customVisionRules"]').addEventListener(
-    "change",
-    async (event) => {
-      toggleCustomVision(event.target.checked);
-    },
-    { signal: ac.signal },
-  );
-
-  // Resize windows
-  app.setPosition();
-}
-
-// Token config settings
-Hooks.on("renderTokenConfig", addTokenConfigSettings);
-Hooks.on("renderPrototypeTokenConfig", addTokenConfigSettings);
-
-Hooks.on("renderSettings", (app, html) => {
-  if (!(app instanceof CONFIG.ui.settings)) return;
-
-  const template = document.createElement("template");
-  template.innerHTML = `<section class="flexcol" id="pf1-details">
-    <h4 class="divider">${game.i18n.localize("PF1.Title")}</h4>
-    <button type="button" data-action="pf1-changelog">
-      <i class="fa-solid fa-receipt" inert></i>
-      ${game.i18n.localize("PF1.Application.Changelog.Title")}
-    </button>
-    <button type="button" data-action="pf1-documentation">
-      <i class="fa-solid fa-book" inert></i>
-      ${game.i18n.localize("PF1.Help.Label")}
-    </button>
-    <button type="button" data-action="pf1-troubleshooter">
-      <i class="fa-solid fa-screwdriver-wrench" inert></i>
-      ${game.i18n.localize("PF1.Troubleshooter.Button")}
-    </button>
-  </section>`;
-
-  Object.assign(app.options.actions, {
-    "pf1-changelog": () => pf1.applications.ChangeLog.open(),
-    "pf1-documentation": () => ui.pf1Help.openUrl("Home"),
-    "pf1-troubleshooter": () => pf1.applications.Troubleshooter.open(),
-  });
-
-  const details = html.querySelector("section.info");
-  details.after(template.content);
-});
-
-Hooks.on("controlToken", () => {
-  // Refresh lighting to (un)apply low-light vision parameters to them
-  canvas.perception.update(
-    {
-      initializeLighting: true,
-    },
-    true,
-  );
-});
-
-/* ------------------------------- */
-/* Expire active effects
-/* ------------------------------- */
-
-/**
- * Expire Active Effects from Tokens
- *
- * Triggers duration end handling of active effects on currently viewed scene.
- *
- * Called with `updateWorldTime` and `canvasReady` events.
- */
-function expireFromTokens() {
-  if (!game.user.isActiveGM) return;
-
-  for (const t of canvas.tokens.placeables) {
-    if (!t.actor) continue;
-
-    // Skip tokens in combat to avoid too early expiration
-    // TODO: Expire effects if the duration has explicitly run out.
-    if (t.combatant?.combat?.started) continue;
-
-    try {
-      t.actor.expireActiveEffects({ event: "time" });
-    }
-    catch (err) {
-      console.error(`PF1 | Failed to expire active effects from token: ${t.name} [${t.document?.uuid}]\n`, err);
-    }
-  }
-}
-
-// On game time change
-Hooks.on("updateWorldTime", () => expireFromTokens());
-
-// On canvas render
-Hooks.on("canvasReady", () => expireFromTokens());
 
 // Ensure correct token sizing
 Hooks.on("canvasReady", async (canvas) => {

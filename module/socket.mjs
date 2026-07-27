@@ -1,6 +1,6 @@
-export function initializeSocket() {
+Hooks.once("init", function initializeSocket() {
   game.socket.on("system.pf1", runSocketFunction);
-}
+});
 
 /**
  * Handle socket message

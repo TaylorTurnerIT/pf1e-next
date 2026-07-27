@@ -1,4 +1,8 @@
 /**
+ * Compendiums sidebar tab augmentations
+ */
+
+/**
  * Compendium Browser button action handler
  *
  * @param {PointerEvent} event - Triggering event

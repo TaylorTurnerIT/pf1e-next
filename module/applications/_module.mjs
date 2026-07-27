@@ -15,6 +15,7 @@ export * as journal from "./journal/_module.mjs";
 export * as mixin from "./mixins/_module.mjs";
 export * as html from "./html/_module.mjs";
 export * as sidebar from "./sidebar/_module.mjs";
+import "./token/_module.mjs";
 
 export { ActionSelector } from "./action-selector.mjs";
 export { TokenSelector } from "./token-selector.mjs";
