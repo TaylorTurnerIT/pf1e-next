@@ -2769,11 +2769,8 @@ export class BaseCharacterModel extends BaseActorModel {
       generic: genericNotes,
     };
 
-    // TODO: Convert getDefenseHeaders() to produce proper notes
-    const defenseNotes = actor.getDefenseHeaders({ damageResistances: false, damageVulnerabilities: false });
-    for (const prop of defenseNotes) {
-      notes[prop.id] = prop.value;
-    }
+    const defenseNotes = this._getDefenseNotes({ damageResistances: false });
+    foundry.utils.mergeObject(notes, defenseNotes);
 
     const label = pf1.config.savingThrows[saveId]?.label;
 
@@ -2807,6 +2804,65 @@ export class BaseCharacterModel extends BaseActorModel {
     if (result) Hooks.callAll("pf1ActorRollSave", this.parent, result.message, saveId);
 
     return result;
+  }
+
+  /**
+   * @protected
+   * @param {object} [options] Additional options
+   * @param {boolean} [options.damageResistances=true] If false, damage resistances (DR, ER) are omitted.
+   * @param {boolean} [options.damageVulnerabilities=true] If false, damage vulnerabilities are omitted.
+   * @returns {Array<*>} - Header data
+   */
+  _getDefenseNotes({ damageResistances = true, damageVulnerabilities = true } = {}) {
+    const notes = {
+      misc: [],
+      dr: [],
+      eres: [],
+      dv: [],
+      cr: [],
+      immunities: [],
+    };
+
+    if (damageResistances) {
+      // Damage reduction
+      if (this.traits.dr.length) {
+        notes.dr = pf1.utils.internal
+          .parseResistances(this.actor.system.traits?.dr, "dr")
+          .map((text) => ({ text }));
+      }
+
+      // Energy resistance
+      if (this.traits.eres.length) {
+        notes.eres = pf1.utils.internal
+          .parseResistances(this.actor.system.traits?.eres, "eres")
+          .map((text) => ({ text }));
+      }
+    }
+
+    // Damage vulnerabilities
+    if (damageVulnerabilities) {
+      if (this.traits.dv.total.size) {
+        notes.dv = this.traits.dv.names.map((text) => ({ text }));
+      }
+    }
+
+    // Condition resistance
+    if (this.traits.cres?.length) {
+      const reSplit = pf1.const.re.traitSeparator;
+      notes.conditions = this.traits.cres.split(reSplit).map((text) => ({ text }));
+    }
+
+    // Immunities
+    if (this.traits.di.total.size || this.traits.ci.total.size) {
+      notes.immunities = [...this.traits.di.names, ...this.traits.ci.names].map((text) => ({ text }));
+    }
+
+    // Spell Resistance
+    if (this.attributes.sr.total > 0) {
+      notes.misc.push({ text: game.i18n.format("PF1.SpellResistance.Note", { value: this.attributes.sr.total }) });
+    }
+
+    return notes;
   }
 
   /**

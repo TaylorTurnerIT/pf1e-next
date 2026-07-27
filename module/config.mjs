@@ -4688,9 +4688,13 @@ export const crSteps = /** @type {const} */ ([0, 0.125, 0.1625, 0.25, 0.3375, 0.
 export const chatNotes = /** @type {const} */ ({
   generic: { label: "PF1.Notes", sort: 1_000 },
   action: { label: "PF1.Action.one", sort: 2_000 },
-  conditions: { label: "PF1.ConRes", sort: 3_000 },
+  conditions: { label: "PF1.ConditionPlural", sort: 3_000 },
+  cr: { label: "PF1.ConRes", sort: 3_200 },
   immunities: { label: "PF1.ImmunityPlural", sort: 4_000 },
-  misc: { label: "PF1.Misc.Short", sort: 5_000 },
+  dr: { label: "PF1.DamRed", sort: 5_000 },
+  eres: { label: "PF1.EnRes", sort: 5_200 },
+  dv: { label: "PF1.DamVuln", sort: 6_000 },
+  misc: { label: "PF1.Misc.Short", sort: 15_000 },
 });
 
 // Prepare sheet sections with data available later
