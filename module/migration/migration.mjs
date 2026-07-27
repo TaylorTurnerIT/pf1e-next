@@ -5,7 +5,6 @@
 import { MigrationDialog } from "@app/migration/migration-dialog.mjs";
 import { MigrationState } from "./migration-state.mjs";
 
-import * as mitigation from "./mitigation.mjs";
 import * as _chat from "./chat-migration.mjs";
 import * as _actors from "./actor-migration.mjs";
 import * as _items from "./item-migration.mjs";
@@ -1015,75 +1014,6 @@ export async function consolidate(doc) {
 
   // TODO: Modify batch for actor updates
   return doc.update(updateData);
-}
-
-/**
- * Commit fragile datamodel migrations to prevent data corruption.
- *
- * @param {object} [options] - Options
- * @param {boolean} [options.force] - Force mitigation pass
- */
-export async function mitigateDataCorruption({ force = false } = {}) {
-  if (import.meta.env.DEV) {
-    if (force !== true) {
-      console.debug("PF1 | Data corruption mitigation must be forced for development builds; ignored.");
-      return;
-    }
-  }
-
-  if (force !== true) {
-    const { need, from } = check();
-    if (!need) {
-      console.debug("PF1 | World already migrated to version %s", game.system.version);
-      return;
-    }
-
-    // Block player interactions if active GM is present
-    const { activeGM } = game.users;
-    if (activeGM && !activeGM?.isSelf) {
-      console.debug("PF1 | Migration needed with GM present. Waiting for GM to finish migrating...");
-      const app = pf1.migrations.mitigation.UserInteractionBlocker.init({
-        text: game.i18n.localize("PF1.Migration.InProgressGM"),
-      });
-
-      // Check version again just in case before blocking
-      if (game.settings.get("pf1", "systemMigrationVersion") !== game.system.version) {
-        // Unblocking is handled by the setting onChange
-        app.block();
-        await app.promise;
-      }
-      return;
-    }
-  }
-
-  pf1.migrations.isMigrating = true;
-
-  const previousVersion = game.settings.get("pf1", "systemMigrationVersion");
-
-  // Collect types that must be forcibly re-committed
-  const types = {};
-  if (force !== true) {
-    for (const [v, docs] of Object.entries(MUST_COMMIT)) {
-      if (import.meta.env.DEV) {
-        // DEV: Ignore future versions
-        if (foundry.utils.isNewerVersion(v, game.system.version)) continue;
-      }
-      if (foundry.utils.isNewerVersion(v, previousVersion)) {
-        for (const [docName, types] of Object.entries(docs)) {
-          types[docName] ??= [];
-          types[docName].push(...types);
-        }
-      }
-    }
-  }
-
-  console.debug("PF1 | Mitigating fragile Foundry migrations.");
-
-  await pf1.migrations.mitigation.consolidateAll({ force, types });
-
-  pf1.migrations.isMigrating = false;
-
-  console.debug("PF1 | Done preventing potential data corruption.");
 }
 
 /**

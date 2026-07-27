@@ -2734,9 +2734,6 @@
       "Unsupported": "Migration from PF1 {version} is NOT supported!",
       "End": "PF1 System Migration to version {version} completed!",
       "Verb": "Migrate",
-      "Mitigation": {
-        "InProgress": "Please wait. Consolidating data to avoid data corruption..."
-      },
       "Scene": {
         "Tokens": "Migrating scene: <b>{scene}</b> [{count} tokens]"
       },

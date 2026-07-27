@@ -834,8 +834,6 @@ Hooks.once("ready", async () => {
   // Populate `pf1.applications.compendiums`
   pf1.applications.compendiumBrowser.CompendiumBrowser.initializeBrowsers();
 
-  await pf1.migrations.mitigateDataCorruption();
-
   const { need: needMigration } = pf1.migrations.check();
   if (needMigration) await pf1.migrations.autoMigrate();
 
