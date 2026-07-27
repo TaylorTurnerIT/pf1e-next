@@ -145,10 +145,7 @@ export function register() {
   console.debug("PF1 | Golarian calendar registered");
 }
 
-/**
- * `i18nInit` hook handler to localize calendar strings
- */
-export function localize() {
+Hooks.once("i18nInit", function localizeCalendar() {
   if (!CONFIG.time.golarianCalendarConfig) return; // In case registering failed or was disabled for some reason
 
   const calendar = CONFIG.time.golarianCalendarConfig;
@@ -167,7 +164,7 @@ export function localize() {
     if (day.abbreviation) day.abbreviation = game.i18n.localize(day.abbreviation);
   }
   */
-}
+});
 
 /**
  * `setup` hook handler, when `game.time` has been initialized.
