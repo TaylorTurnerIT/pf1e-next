@@ -219,9 +219,10 @@ export class TrapModel extends BaseActorModel {
 
   /** @inheritDoc */
   getRollData(options) {
-    const result = pf1.utils.deepClone(this);
+    const result = super.getRollData(options);
 
-    pf1.utils.rollData.addStatic(result);
+    // Alignment
+    result.alignment = pf1.utils.Alignment.parse(this.parent.alignment);
 
     // Add combat round, if in combat
     if (game.combats?.viewed) {

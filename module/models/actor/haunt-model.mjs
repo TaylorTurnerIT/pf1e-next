@@ -305,7 +305,7 @@ export class HauntModel extends BaseActorModel {
     const result = super.getRollData(options);
 
     // Alignment
-    result.alignment = pf1.utils.Alignment.parse(this.alignment);
+    result.alignment = pf1.utils.Alignment.parse(this.parent.alignment);
 
     // Caster Level
     result.cl = result.details.cl;

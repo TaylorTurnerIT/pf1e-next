@@ -3273,6 +3273,9 @@ export class BaseCharacterModel extends BaseActorModel {
     // Return cached data, if applicable
     if (options.refresh === false) return result;
 
+    // Alignment
+    result.alignment = pf1.utils.Alignment.parse(this.parent.alignment);
+
     // Sync health values
     for (const hpKey of ["hp", "wounds", "vigor"]) {
       const hp = result.attributes[hpKey];
