@@ -3,7 +3,7 @@
   <label>{{localize "PF1.Area.TemplateType"}}</label>
     <div class="form-fields">
     <select name="measureTemplate.type">
-      {{selectOptions @root.choices.measureTemplateTypes selected=source.measureTemplate.type blank=(localize "PF1.NonApplicable")}}
+      {{selectOptions @root.choices.measureTemplateTypes selected=source.measureTemplate.type blank="PF1.NonApplicable" localize=true}}
     </select>
   </div>
 </div>

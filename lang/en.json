@@ -2589,6 +2589,12 @@
       "Custom": {
         "Color": "Custom Color",
         "Texture": "Custom Texture"
+      },
+      "Types": {
+        "circle": "Circle",
+        "cone": "Cone",
+        "rectangle": "Rectangle",
+        "ray": "Ray"
       }
     },
     "LearnedAt": "Learned At",

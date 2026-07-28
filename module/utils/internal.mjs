@@ -371,13 +371,19 @@ export function uniformUuid(uuid, parent) {
 /**
  * Return map of template ID to label.
  *
+ * @deprecated - Temporary support for Foundry's template shim.
  * @internal
  * @returns {Record<string,string>}
  */
 export function getTemplateTypes() {
-  return Object.fromEntries(
-    Object.values(CONST.MEASURED_TEMPLATE_TYPES).map((id) => [id, game.i18n.localize(`TEMPLATE.TYPES.${id}`)]),
-  );
+  // Keys match template shim's types
+  // TODO: Region shape types (rect -> rectangle)
+  return {
+    circle: "PF1.Area.Types.circle",
+    cone: "PF1.Area.Types.cone",
+    rect: "PF1.Area.Types.rectangle",
+    ray: "PF1.Area.Types.ray",
+  };
 }
 
 // Get type or label
