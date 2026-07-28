@@ -134,8 +134,6 @@ Hooks.once("init", function pf1Init() {
 
   // Measured Template
   CONFIG.MeasuredTemplate.objectClass = pf1.canvas.MeasuredTemplatePF;
-  CONFIG.MeasuredTemplate.defaults.originalAngle = CONFIG.MeasuredTemplate.defaults.angle;
-  CONFIG.MeasuredTemplate.defaults.angle = 90; // PF1 uses 90 degree angles
 
   // Token
   CONFIG.Token.objectClass = pf1.canvas.TokenPF;
@@ -685,4 +683,9 @@ Hooks.on("canvasReady", async (canvas) => {
       console.error("PF1 | Failed to adjust token size for", token.name, "\n", actor, "\n", err);
     });
   }
+});
+
+Hooks.on("getSceneControlButtons", function adjustDefaultConeAngle(buttons) {
+  // Foundry defaults to 60 degrees
+  buttons.regions.tools.cone.shapeData.angle = 90;
 });

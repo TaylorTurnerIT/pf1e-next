@@ -201,20 +201,6 @@ export function registerSystemSettings() {
   // MEASURING
 
   /**
-   * Option to change measure style
-   */
-  game.settings.register("pf1", "measureStyle", {
-    name: "PF1.SETTINGS.Canvas.MeasureStyle",
-    hint: "PF1.SETTINGS.Canvas.MeasureStyleHint",
-    scope: "world",
-    type: new fields.BooleanField({ initial: true }),
-    config: true,
-    onChange: (value) => {
-      pf1.settings.measure = value;
-    },
-  });
-
-  /**
    * System of Units
    */
   game.settings.register("pf1", "units", {
@@ -822,8 +808,6 @@ export function registerSystemSettings() {
       vision: game.settings.get("pf1", "systemVision"),
       // Performance settings
       performance: game.settings.get("pf1", "performance"),
-      // Measure style, true for system
-      measure: game.settings.get("pf1", "measureStyle"),
       // Weight system of units
       weight: new SystemOfUnits(pf1.utils.getWeightSystem(), false),
       // Distance system of units

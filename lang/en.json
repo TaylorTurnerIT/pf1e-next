@@ -3599,10 +3599,6 @@
         "NPCDisposition": "Non-player character disposition",
         "NPCDispositionHint": "Override to default token disposition for non-player characters"
       },
-      "Canvas": {
-        "MeasureStyle": "Use Pathfinder measure style",
-        "MeasureStyleHint": "Whether to use Pathfinder's measurement style instead of FoundryVTT's default style"
-      },
       "Cybertech": "Cybertech",
       "CybertechHint": "Enable cybertech features even without cybertech installed, such as displaying implantation capacity.",
       "CriticalConfirm": "Critical Confirmation Rolls",

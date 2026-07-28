@@ -56,11 +56,9 @@ export class AbilityTemplate extends MeasuredTemplatePF {
     // Additional type-specific data
     switch (type) {
       case CONST.MEASURED_TEMPLATE_TYPES.CONE:
-        templateData.angle = pf1.settings.measure
-          ? (game.canvas.grid.isHexagonal
-              ? 60
-              : CONFIG.MeasuredTemplate.defaults.angle)
-          : CONFIG.MeasuredTemplate.defaults.originalAngle;
+        templateData.angle = game.canvas.grid.isHexagonal
+          ? 60
+          : 90;
         break;
       case CONST.MEASURED_TEMPLATE_TYPES.RECTANGLE:
         templateData.distance = distance * Math.SQRT2;
@@ -234,7 +232,7 @@ export class AbilityTemplate extends MeasuredTemplatePF {
     else {
       let snap;
       const isHex = this.#isHexagonal;
-      if (pf1.settings.measure && this.#isCone) {
+      if (this.#isCone) {
         snap = event.shiftKey ? (isHex ? 60 : 90) : (isHex ? 30 : 45);
       }
       else {
