@@ -250,7 +250,7 @@ export class ChangeLog extends Singleton(HandlebarsApplicationMixin(ApplicationV
    * @type {string}
    */
   get title() {
-    return `${game.i18n.localize("PF1.Title")} ~ ${game.i18n.localize("PF1.Application.Changelog.Title")}`;
+    return `${_loc("PF1.Title")} ~ ${_loc("PF1.Application.Changelog.Title")}`;
   }
 
   /**

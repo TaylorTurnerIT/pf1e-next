@@ -98,7 +98,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     const optionalString = { ...optional, blank: true };
 
     return {
-      ...super.defineSchema({ name: () => game.i18n.localize("PF1.Action.one") }),
+      ...super.defineSchema({ name: () => _loc("PF1.Action.one") }),
       img: new fields.FilePathField({ categories: ["IMAGE"], ...optional }),
       sort: new fields.NumberField({ integer: true }),
       description: new fields.HTMLField({ ...optional }),
@@ -1318,7 +1318,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     const enh = this.enhancementBonus;
     if (enh) {
       allChanges.push({
-        flavor: game.i18n.localize("PF1.Enhancement.Bonus"),
+        flavor: _loc("PF1.Enhancement.Bonus"),
         value: enh,
         type: "enh",
         formula: enh.toString(),
@@ -1330,7 +1330,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     // Broken
     if (this.item.system.isBroken) {
       allChanges.push({
-        flavor: game.i18n.localize("PF1.Broken"),
+        flavor: _loc("PF1.Broken"),
         value: -2,
         type: "untyped",
         formula: "-2",
@@ -1516,7 +1516,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
         break;
       case "turn": {
         const unit = pf1.config.timePeriods[duration.units];
-        labels.duration = game.i18n.format("PF1.Time.Format", { value: 1, unit });
+        labels.duration = _loc("PF1.Time.Format", { value: 1, unit });
         break;
       }
       case "round":
@@ -1561,7 +1561,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
               }
             }
 
-            labels.duration = game.i18n.format("PF1.Time.Format", { value, unit });
+            labels.duration = _loc("PF1.Time.Format", { value, unit });
           }
           catch (err) {
             console.error(
@@ -1578,14 +1578,14 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     // Dismissable, but only if special duration isn't used
     // TODO: Better i18n support
     if (labels.duration && duration.units !== "spec") {
-      if (duration.dismiss) labels.duration += " " + game.i18n.localize("PF1.DismissableMark");
+      if (duration.dismiss) labels.duration += " " + _loc("PF1.DismissableMark");
       if (duration.concentration)
-        labels.duration = game.i18n.format("PF1.ConcentationDuration", { duration: labels.duration });
+        labels.duration = _loc("PF1.ConcentationDuration", { duration: labels.duration });
     }
 
     // Harmless
     const harmless = this.save?.harmless ?? false;
-    if (harmless) labels.harmless = game.i18n.localize("PF1.Yes").toLowerCase();
+    if (harmless) labels.harmless = _loc("PF1.Yes").toLowerCase();
 
     // Set DC and SR
     if (this.range?.units !== "personal") labels.useDCandSR = true;
@@ -1594,12 +1594,12 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     if (this.hasSave) {
       /** @type {number} */
       const totalDC = rollData.dc + (rollData.dcBonus ?? 0);
-      labels.save = game.i18n.format("PF1.DC.Threshold", { threshold: totalDC });
+      labels.save = _loc("PF1.DC.Threshold", { threshold: totalDC });
       labels.saveDC = totalDC;
       labels.saveType = this.save.description || pf1.config.savingThrows[this.save.type]?.label;
     }
     else {
-      labels.saveType = game.i18n.localize("PF1.No").toLocaleLowerCase();
+      labels.saveType = _loc("PF1.No").toLocaleLowerCase();
     }
 
     // Range
@@ -1633,7 +1633,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
           const isMetric = pf1.settings.distance.metric;
           // getRange() gives only feet or meters
           const [d, u] = pf1.utils.simplifyRange(range, isMetric ? "m" : "ft");
-          labels.range = game.i18n.format("PF1.Range.Format", {
+          labels.range = _loc("PF1.Range.Format", {
             distance: new Intl.NumberFormat(undefined).format(d),
             units: pf1.config.measureUnitsShort[u],
           });
@@ -1651,17 +1651,17 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
         const isMetric = pf1.settings.distance.metric;
         switch (rangeUnit) {
           case "close":
-            labels.range = `${rangeLabel} (${game.i18n.localize(
+            labels.range = `${rangeLabel} (${_loc(
               isMetric ? "PF1.SpellRange.Metric.short" : "PF1.SpellRange.short",
             )})`;
             break;
           case "medium":
-            labels.range = `${rangeLabel} (${game.i18n.localize(
+            labels.range = `${rangeLabel} (${_loc(
               isMetric ? "PF1.SpellRange.Metric.medium" : "PF1.SpellRange.medium",
             )})`;
             break;
           case "long":
-            labels.range = `${rangeLabel} (${game.i18n.localize(
+            labels.range = `${rangeLabel} (${_loc(
               isMetric ? "PF1.SpellRange.Metric.long" : "PF1.SpellRange.long",
             )})`;
             break;
@@ -1754,7 +1754,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     const parts = [];
 
     // Add size bonus
-    if (rollData.sizeBonus !== 0) parts.push(`@sizeBonus[${game.i18n.localize("PF1.Size")}]`);
+    if (rollData.sizeBonus !== 0) parts.push(`@sizeBonus[${_loc("PF1.Size")}]`);
 
     /** @type {object} - Ability "data" */
     const ability = rollData.abilities?.[abl];
@@ -1776,7 +1776,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
           target: "attack",
           type: "enh",
           value: 1,
-          flavor: game.i18n.localize("PF1.Masterwork"),
+          flavor: _loc("PF1.Masterwork"),
         }),
       );
     }
@@ -1796,7 +1796,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
           target: "attack",
           type: "enh",
           value: enh,
-          flavor: game.i18n.localize("PF1.Enhancement.Bonus"),
+          flavor: _loc("PF1.Enhancement.Bonus"),
         }),
       );
     }
@@ -1869,16 +1869,16 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     if (config.secondaryPenalty != 0) {
       const terms = RollPF.parse(config.secondaryPenalty);
       if (terms.length > 1) config.secondaryPenalty = `(${config.secondaryPenalty})`;
-      parts.push(`${config.secondaryPenalty}[${game.i18n.localize("PF1.NaturalAttack.Secondary")}]`);
+      parts.push(`${config.secondaryPenalty}[${_loc("PF1.NaturalAttack.Secondary")}]`);
     }
 
     // intentionally matching "0" and ""
     if (rollData.bonus != 0) {
-      parts.push(`@bonus[${game.i18n.localize("PF1.SituationalBonus")}]`);
+      parts.push(`@bonus[${_loc("PF1.SituationalBonus")}]`);
     }
 
     if (!config.proficient) {
-      parts.push(`@item.proficiencyPenalty[${game.i18n.localize("PF1.Proficiency.Penalty")}]`);
+      parts.push(`@item.proficiencyPenalty[${_loc("PF1.Proficiency.Penalty")}]`);
     }
 
     const roll = new pf1.dice.D20RollPF(
@@ -1996,14 +1996,14 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
             target: "damage",
             type: "enh",
             value: enh,
-            flavor: game.i18n.localize("PF1.Enhancement.Bonus"),
+            flavor: _loc("PF1.Enhancement.Bonus"),
           }),
         );
       }
 
       // Add broken penalty
       if (this.item.system.isBroken) {
-        const label = game.i18n.localize("PF1.Broken");
+        const label = _loc("PF1.Broken");
         parts[0].extra.push(`-2[${label}]`);
       }
     }
@@ -2126,7 +2126,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
         simple: true,
       },
       { id: "size", sort: 5_000, label: pf1.config.conditionalTargets.size._label, disabled: !hasDamage, simple: true },
-      { id: "dc", sort: 6_000, label: game.i18n.localize("PF1.DC.Abbr"), disabled: !hasSave, simple: true },
+      { id: "dc", sort: 6_000, label: _loc("PF1.DC.Abbr"), disabled: !hasSave, simple: true },
       {
         id: "effect",
         sort: 7_000,
@@ -2150,7 +2150,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       {
         id: "charges",
         sort: 9_000,
-        label: game.i18n.localize("PF1.Charge.Cost"),
+        label: _loc("PF1.Charge.Cost"),
         disabled: !this.isCharged,
         simple: true,
       },
@@ -2203,7 +2203,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       case "damage":
         // Add specific attacks
         if (this.hasAttack) {
-          entry.choices.attack_0 = `${game.i18n.localize("PF1.Attack.one")} 1`;
+          entry.choices.attack_0 = `${_loc("PF1.Attack.one")} 1`;
 
           const exAtk = this.extraAttacks;
           if (exAtk?.manual?.length) {
@@ -2302,10 +2302,10 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       while (unnamedAttackNames.has(label) || !label) {
         unnamedAttack += 1;
         if (template) {
-          if (game.i18n.has(template)) label = game.i18n.format(template, { 0: unnamedAttack });
+          if (game.i18n.has(template)) label = _loc(template, { 0: unnamedAttack });
           else label = template.replace("{0}", unnamedAttack);
         }
-        else label = game.i18n.format("PF1.ExtraAttacks.Formula.LabelDefault", { 0: unnamedAttack });
+        else label = _loc("PF1.ExtraAttacks.Formula.LabelDefault", { 0: unnamedAttack });
       }
       unnamedAttackNames.add(label);
       return label;
@@ -2345,12 +2345,12 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       }
 
       if (part.length && part !== "0") {
-        if (game.i18n.has(flavor)) flavor = game.i18n.localize(flavor);
+        if (game.i18n.has(flavor)) flavor = _loc(flavor);
         parts.push({ formula: part, flavor });
       }
     };
 
-    const flavor = exAtkCfg.flavor ? game.i18n.localize(exAtkCfg.flavor) : "";
+    const flavor = exAtkCfg.flavor ? _loc(exAtkCfg.flavor) : "";
 
     // Initial attack
     const firstAttackBonuses = [];
@@ -2405,7 +2405,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
 
             // Attack label
             /** @type {string} */
-            const alabel = game.i18n.has(label) ? game.i18n.format(label, { 0: i + 1 }) : label?.replace("{0}", i + 1);
+            const alabel = game.i18n.has(label) ? _loc(label, { 0: i + 1 }) : label?.replace("{0}", i + 1);
 
             attacks.push(
               new pf1.components.AttackInstance(getUniqueName(alabel, label), {
@@ -2429,7 +2429,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
           pf1.config.iterativeExtraAttacks,
           pf1.config.iterativeAttackModifier,
           null,
-          game.i18n.localize("PF1.Iterative"),
+          _loc("PF1.Iterative"),
           { type: "iterative" },
         );
       }

@@ -399,7 +399,7 @@ export class AttackModel extends ActionItemModel {
     if (body) {
       bodyContent = this.description.value;
       if (!bodyContent?.length && placeholder) {
-        const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoDescription") + "</p>";
+        const noDesc = "<p class='placeholder'>" + _loc("PF1.NoDescription") + "</p>";
         bodyContent = noDesc;
       }
 

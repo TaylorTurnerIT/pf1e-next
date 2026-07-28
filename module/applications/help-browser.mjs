@@ -271,7 +271,7 @@ export class HelpBrowserPF extends Singleton(HandlebarsApplicationMixin(Applicat
         type: "output",
         regex: /<img.*?src="(.+?)".*?>/g,
         replace: (match, src, _offset, _string) => {
-          const foundrySrc = game.i18n.localize(`PF1.${src.startsWith("/") ? src.slice(1) : src}`);
+          const foundrySrc = _loc(`PF1.${src.startsWith("/") ? src.slice(1) : src}`);
           return match.replace(src, foundry.utils.getRoute(`systems/pf1/${foundrySrc}`));
         },
       },

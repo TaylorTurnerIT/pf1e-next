@@ -165,7 +165,7 @@ export class CheckboxFilter extends BaseFilter {
     const localize = (key) => {
       if (autoLocalize) {
         const path = `${i18nPrefix}${key}`;
-        if (game.i18n.has(path)) return game.i18n.localize(path);
+        if (game.i18n.has(path)) return _loc(path);
       }
       return key;
     };

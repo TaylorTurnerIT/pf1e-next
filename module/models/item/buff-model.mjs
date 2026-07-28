@@ -390,7 +390,7 @@ export class BuffModel extends ActionItemModel {
       const { duration } = this;
       const unit = pf1.config.effectDurations[duration.units];
       if (duration.units === "turn") {
-        labels.duration = game.i18n.format("PF1.Time.Format", { value: 1, unit });
+        labels.duration = _loc("PF1.Time.Format", { value: 1, unit });
       }
       else if (duration.units === "combat") {
         labels.duration = pf1.config.effectDurations.combat;
@@ -413,7 +413,7 @@ export class BuffModel extends ActionItemModel {
           else {
             value = pf1.utils.formula.simplify(duration.value, rollData);
           }
-          labels.duration = game.i18n.format("PF1.Time.Format", { value, unit });
+          labels.duration = _loc("PF1.Time.Format", { value, unit });
         }
         catch (e) {
           console.warn(`Error with buff duration formula "${duration.value}"`, this, e);

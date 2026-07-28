@@ -93,7 +93,7 @@ export class WeaponSheetPF extends PhysicalItemSheetPF {
    * @param {HTMLElement} target
    */
   static async _onCreateLinkedAttack(event, target) {
-    if (!this.actor) throw new Error(game.i18n.localize("PF1.Error.ItemNoOwner"));
+    if (!this.actor) throw new Error(_loc("PF1.Error.ItemNoOwner"));
 
     const item = this.item;
 

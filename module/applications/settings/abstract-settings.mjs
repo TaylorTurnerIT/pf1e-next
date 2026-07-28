@@ -42,7 +42,7 @@ export class AbstractSettingsApplication extends HandlebarsApplicationMixin(NoAu
    * @hidden
    */
   get title() {
-    return game.i18n.localize(this.options.phraseKey + ".Title");
+    return _loc(this.options.phraseKey + ".Title");
   }
 
   /**
@@ -139,7 +139,7 @@ export class AbstractSettingsApplication extends HandlebarsApplicationMixin(NoAu
 
     ui.notifications.info("PF1.Application.Settings.ResetConfirm", {
       format: {
-        title: game.i18n.localize(this.options.phraseKey + ".Title"),
+        title: _loc(this.options.phraseKey + ".Title"),
       },
     });
 

@@ -36,7 +36,7 @@ export class SpellbookManager extends HandlebarsApplicationMixin(DocumentSheetV2
    * @hidden
    */
   get title() {
-    return game.i18n.localize("PF1.Application.SpellbookManager.Title") + ": " + this.document.name;
+    return _loc("PF1.Application.SpellbookManager.Title") + ": " + this.document.name;
   }
 
   /**
@@ -75,7 +75,7 @@ export class SpellbookManager extends HandlebarsApplicationMixin(DocumentSheetV2
       const book = books[bookId];
       /*
       let cls = book.class;
-      if (cls === "_hd") cls = game.i18n.localize("PF1.HitDie.Abbr.one");
+      if (cls === "_hd") cls = _loc("PF1.HitDie.Abbr.one");
       else if (cls in this.document.classes) cls = this.document.classes[cls].name;
       else cls = "???";
       */
@@ -159,7 +159,7 @@ export class SpellbookManager extends HandlebarsApplicationMixin(DocumentSheetV2
       bookId: this._getAvailableBookId(),
       choices: {
         classes: {
-          _hd: game.i18n.localize("PF1.HitDie.Abbr.one"),
+          _hd: _loc("PF1.HitDie.Abbr.one"),
           ...Object.fromEntries(Object.entries(this.document.classes).map(([id, cls]) => [id, cls.name])),
         },
       },
@@ -175,7 +175,7 @@ export class SpellbookManager extends HandlebarsApplicationMixin(DocumentSheetV2
       id: "create-spellbook",
       classes: ["pf1", "create-spellbook"],
       window: {
-        title: game.i18n.localize("PF1.Create.Spellbook.Verb") + ": " + this.document.name,
+        title: _loc("PF1.Create.Spellbook.Verb") + ": " + this.document.name,
         icon: "fa-solid fa-book",
       },
       content,
@@ -191,10 +191,10 @@ export class SpellbookManager extends HandlebarsApplicationMixin(DocumentSheetV2
           }
           else {
             if (input.value in this.document.system.spells) {
-              input.setCustomValidity(game.i18n.format("PF1.Error.SpellbookExists", { book: input.value }));
+              input.setCustomValidity(_loc("PF1.Error.SpellbookExists", { book: input.value }));
             }
             else {
-              input.setCustomValidity(game.i18n.format("PF1.Error.InvalidIdentifier", { id: input.value }));
+              input.setCustomValidity(_loc("PF1.Error.InvalidIdentifier", { id: input.value }));
             }
           }
           input.reportValidity();
@@ -293,7 +293,7 @@ export class SpellbookManager extends HandlebarsApplicationMixin(DocumentSheetV2
     const result = await foundry.applications.api.DialogV2.input({
       id: "rename-spellbook",
       window: {
-        title: game.i18n.format("PF1.RenameWhat", { name: originalId }) + ": " + this.document.name,
+        title: _loc("PF1.RenameWhat", { name: originalId }) + ": " + this.document.name,
         icon: "fa-solid fa-signature",
       },
       classes: ["pf1", "rename-spellbook"],
@@ -303,7 +303,7 @@ export class SpellbookManager extends HandlebarsApplicationMixin(DocumentSheetV2
           const input = event.target;
           input.value = this.#getUniformBookId(input.value);
           if (input.value in this.document.system.spells) {
-            input.setCustomValidity(game.i18n.format("PF1.Error.SpellbookExists", { book: input.value }));
+            input.setCustomValidity(_loc("PF1.Error.SpellbookExists", { book: input.value }));
           }
           else {
             input.setCustomValidity("");
@@ -347,11 +347,11 @@ export class SpellbookManager extends HandlebarsApplicationMixin(DocumentSheetV2
     const { bookId } = target.dataset;
     const book = this.document.system.spells[bookId];
 
-    const content = ["<div>", `<p>${game.i18n.localize("PF1.Application.SpellbookManager.DeleteConfirm")}</p>`];
+    const content = ["<div>", `<p>${_loc("PF1.Application.SpellbookManager.DeleteConfirm")}</p>`];
     const associatedSpells = this.document.itemTypes.spell.filter((s) => s.system._source.spellbook === bookId);
     if (associatedSpells.length) {
       content.push(
-        `<p>${game.i18n.format("PF1.Application.SpellbookManager.DeleteSideEffects", { count: associatedSpells.length })}</p>`,
+        `<p>${_loc("PF1.Application.SpellbookManager.DeleteSideEffects", { count: associatedSpells.length })}</p>`,
       );
     }
     content.push("</div>");
@@ -359,7 +359,7 @@ export class SpellbookManager extends HandlebarsApplicationMixin(DocumentSheetV2
     const confirm = await foundry.applications.api.DialogV2.confirm({
       id: "delete-spellbook",
       window: {
-        title: game.i18n.format("PF1.Application.SpellbookManager.DeleteBook", { name: book.label }),
+        title: _loc("PF1.Application.SpellbookManager.DeleteBook", { name: book.label }),
         icon: "fa-solid fa-trash",
       },
       classes: ["pf1", "delete-prompt", "delete-spellbook"],

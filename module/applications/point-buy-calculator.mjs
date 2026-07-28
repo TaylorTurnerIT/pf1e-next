@@ -136,7 +136,7 @@ export class PointBuyCalculator extends HandlebarsApplicationMixin(DocumentSheet
    * @type {string}
    */
   get title() {
-    return `${game.i18n.localize("PF1.Application.PointBuy.Title")}: ${this.actor.name}`;
+    return `${_loc("PF1.Application.PointBuy.Title")}: ${this.actor.name}`;
   }
 
   /* -------------------------------------------- */

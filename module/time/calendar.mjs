@@ -150,18 +150,18 @@ Hooks.once("i18nInit", function localizeCalendar() {
 
   const calendar = CONFIG.time.golarianCalendarConfig;
 
-  calendar.name = game.i18n.localize(calendar.name);
-  calendar.description = game.i18n.localize(calendar.description);
+  calendar.name = _loc(calendar.name);
+  calendar.description = _loc(calendar.description);
 
   /*
   // Core calendar does not actually have the following localized
   for (const month of calendar.months.values) {
-    month.name = game.i18n.localize(month.name);
-    if (month.abbreviation) month.abbreviation = game.i18n.localize(month.abbreviation);
+    month.name = _loc(month.name);
+    if (month.abbreviation) month.abbreviation = _loc(month.abbreviation);
   }
   for (const day of calendar.days.values) {
-    day.name = game.i18n.localize(day.name);
-    if (day.abbreviation) day.abbreviation = game.i18n.localize(day.abbreviation);
+    day.name = _loc(day.name);
+    if (day.abbreviation) day.abbreviation = _loc(day.abbreviation);
   }
   */
 });

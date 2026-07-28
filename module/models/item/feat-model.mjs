@@ -242,15 +242,15 @@ export class FeatModel extends ActionItemModel {
 
     // Subtype specific data
     if (subType === "template") {
-      labels.acquired = this.acquired ? game.i18n.localize("PF1.Yes") : game.i18n.localize("PF1.No");
-      labels.inherited = this.inherited ? game.i18n.localize("PF1.Yes") : game.i18n.localize("PF1.No");
-      labels.simpleTemplate = this.simple ? game.i18n.localize("PF1.Yes") : game.i18n.localize("PF1.No");
-      labels.usableWithSummons = this.summons ? game.i18n.localize("PF1.Yes") : game.i18n.localize("PF1.No");
+      labels.acquired = this.acquired ? _loc("PF1.Yes") : _loc("PF1.No");
+      labels.inherited = this.inherited ? _loc("PF1.Yes") : _loc("PF1.No");
+      labels.simpleTemplate = this.simple ? _loc("PF1.Yes") : _loc("PF1.No");
+      labels.usableWithSummons = this.summons ? _loc("PF1.Yes") : _loc("PF1.No");
     }
 
     if (this.abilityType === "sp") {
       // TODO: Need actual ability to specify this
-      labels.sr = game.i18n.localize("PF1.Yes");
+      labels.sr = _loc("PF1.Yes");
     }
   }
 
@@ -288,7 +288,7 @@ export class FeatModel extends ActionItemModel {
     if (body) {
       bodyContent = this.description.value;
       if (!bodyContent?.length && placeholder) {
-        const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoDescription") + "</p>";
+        const noDesc = "<p class='placeholder'>" + _loc("PF1.NoDescription") + "</p>";
         bodyContent = noDesc;
       }
 
@@ -298,7 +298,7 @@ export class FeatModel extends ActionItemModel {
         elem.innerHTML = bodyContent;
 
         if (header) {
-          const separator = `<h3 class="description-header">${game.i18n.localize("PF1.Description")}</h3>`;
+          const separator = `<h3 class="description-header">${_loc("PF1.Description")}</h3>`;
           elem.insertAdjacentHTML("afterbegin", separator);
         }
 

@@ -61,7 +61,7 @@ export class SplitStack extends foundry.applications.api.DialogV2 {
       buttons: [
         {
           icon: "fa-solid fa-people-arrows",
-          label: game.i18n.localize("PF1.Split"),
+          label: _loc("PF1.Split"),
           action: "split",
           default: true,
           callback: (event, target) => {

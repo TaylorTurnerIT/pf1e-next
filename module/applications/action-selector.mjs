@@ -40,7 +40,7 @@ export class ActionSelector extends HandlebarsApplicationMixin(DocumentSheetV2) 
    * @hidden
    */
   get title() {
-    return game.i18n.format("PF1.Application.ActionSelector.Title", {
+    return _loc("PF1.Application.ActionSelector.Title", {
       actor: this.item.actor.name,
       item: this.item.name,
     });

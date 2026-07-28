@@ -43,7 +43,7 @@ export class EntrySelector extends AbstractListSelector {
       },
     );
 
-    if (options.title) this.subtitle = game.i18n.localize(options.title);
+    if (options.title) this.subtitle = _loc(options.title);
 
     // Prepare data and convert it into format compatible with the editor
     this.isFlag = this.options.flag === true;
@@ -166,14 +166,14 @@ export class EntrySelector extends AbstractListSelector {
     const title = this.subtitle;
     if (item) {
       if (actor) {
-        return game.i18n.format("PF1.Application.EntrySelector.TitleOwned", {
+        return _loc("PF1.Application.EntrySelector.TitleOwned", {
           item: item.name,
           actor: actor.name,
           title,
         });
       }
       else {
-        return game.i18n.format("PF1.Application.EntrySelector.TitleIsolated", { item: item.name, title });
+        return _loc("PF1.Application.EntrySelector.TitleIsolated", { item: item.name, title });
       }
     }
     else {

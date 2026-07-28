@@ -76,7 +76,7 @@ export class AlignmentChangeEditor extends HandlebarsApplicationMixin(DocumentSh
    * @type {string}
    */
   get title() {
-    let title = game.i18n.localize("PF1.Application.AlignmentChangeEditor.Title");
+    let title = _loc("PF1.Application.AlignmentChangeEditor.Title");
     title += ": " + this.item.name;
     if (this.actor) title += " – " + this.actor.name;
     return title;

@@ -37,7 +37,7 @@ export class MigrationIssuesDialog extends HandlebarsApplicationMixin(Applicatio
    * @hidden
    */
   get title() {
-    return game.i18n.localize("PF1.Migration.Dialog.Issues") + " – " + this.category.label;
+    return _loc("PF1.Migration.Dialog.Issues") + " – " + this.category.label;
   }
 
   /**

@@ -30,8 +30,8 @@ export class TextFilter extends baseFilter.BaseFilter {
         input.key,
         {
           ...input,
-          label: input.label ? game.i18n.localize(input.label) : undefined,
-          placeholder: input.placeholder ? game.i18n.localize(input.placeholder) : undefined,
+          label: input.label ? _loc(input.label) : undefined,
+          placeholder: input.placeholder ? _loc(input.placeholder) : undefined,
           type: input.type ?? "text",
         },
       ]),

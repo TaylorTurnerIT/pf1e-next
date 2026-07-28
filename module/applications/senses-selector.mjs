@@ -144,7 +144,7 @@ export class SensesSelector extends HandlebarsApplicationMixin(DocumentSheetV2) 
    * @type {string}
    */
   get title() {
-    return `${game.i18n.localize("PF1.Senses")}: ${this.document.name}`;
+    return `${_loc("PF1.Senses")}: ${this.document.name}`;
   }
 
   /* -------------------------------------------- */

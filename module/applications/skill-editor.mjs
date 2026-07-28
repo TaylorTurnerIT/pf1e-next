@@ -35,7 +35,7 @@ export class SkillEditor extends DocumentSheet {
    * @hidden
    */
   get title() {
-    return `${game.i18n.localize("PF1.Edit.Skill")}: ${this.skillName} – ${this.actor.name}`;
+    return `${_loc("PF1.Edit.Skill")}: ${this.skillName} – ${this.actor.name}`;
   }
 
   /** @type {ActorPF} */
@@ -147,7 +147,7 @@ export class SkillEditor extends DocumentSheet {
 
     // Basic sanity check
     if (!this.isStaticSkill && !tag) {
-      return void ui.notifications.error(game.i18n.localize("PF1.Error.EmptySkillTag"));
+      return void ui.notifications.error(_loc("PF1.Error.EmptySkillTag"));
     }
 
     const subSkillId = this.isSubSkill ? tag : undefined;

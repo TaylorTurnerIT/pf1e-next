@@ -11,7 +11,7 @@ export class ActorTypeFilter extends CheckboxFilter {
     const choices = Object.entries(CONFIG.Actor.typeLabels)
       .filter(([key]) => key !== "base")
       .map(([key, label]) => {
-        return [key, { key, label: game.i18n.localize(label) }];
+        return [key, { key, label: _loc(label) }];
       });
     this.choices = new foundry.utils.Collection(choices);
   }

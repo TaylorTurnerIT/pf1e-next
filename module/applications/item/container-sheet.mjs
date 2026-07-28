@@ -632,11 +632,11 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
 
       const confirm = await foundry.applications.api.DialogV2.confirm({
         window: {
-          title: game.i18n.format("PF1.Delete.Item.Title", { name: item.name }),
+          title: _loc("PF1.Delete.Item.Title", { name: item.name }),
           icon: "fa-solid fa-trash",
         },
         classes: ["pf1", "delete-prompt", "delete-item"],
-        content: `<p>${game.i18n.localize("PF1.Delete.Item.Confirm")}</p>`,
+        content: `<p>${_loc("PF1.Delete.Item.Confirm")}</p>`,
         modal: true, // Require dialog to be resolved
       });
 
@@ -785,7 +785,7 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
       // TODO: This should be prevented elsewhere, too.
       if (sameSource) {
         if (pf1.utils.container.isDeepContained(droppedItem, this.item)) {
-          ui.notifications.error(game.i18n.localize("PF1.Error.NoSelfContainment"), { console: false });
+          ui.notifications.error(_loc("PF1.Error.NoSelfContainment"), { console: false });
           throw new Error("Can not place item inside itself");
         }
       }
@@ -869,7 +869,7 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
     event.preventDefault();
 
     if (!game.user.isGM) {
-      return void ui.notifications.error(game.i18n.localize("PF1.Error.CantIdentify"));
+      return void ui.notifications.error(_loc("PF1.Error.CantIdentify"));
     }
 
     const itemId = target.closest(".item[data-item-id]").dataset.itemId;
@@ -909,9 +909,9 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
     itemData._stats.duplicateSource ||= item.uuid;
 
     delete itemData._id;
-    itemData.name = `${itemData.name} (${game.i18n.localize("PF1.Copy")})`;
+    itemData.name = `${itemData.name} (${_loc("PF1.Copy")})`;
     if (!item.system.identified) {
-      itemData.system.unidentified.name = `${item.system.unidentified.name} (${game.i18n.localize("PF1.Copy")})`;
+      itemData.system.unidentified.name = `${item.system.unidentified.name} (${_loc("PF1.Copy")})`;
     }
 
     return this._onCreateContainedItem(itemData);

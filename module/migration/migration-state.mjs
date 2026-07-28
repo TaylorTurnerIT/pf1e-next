@@ -31,7 +31,7 @@ export class MigrationState {
   unlock = false;
 
   constructor(label) {
-    if (label) label = game.i18n.localize(label);
+    if (label) label = _loc(label);
     this.label = label;
   }
 

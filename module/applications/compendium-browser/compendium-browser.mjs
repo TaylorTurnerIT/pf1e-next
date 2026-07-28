@@ -337,7 +337,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
     result.__pack = pack.collection;
     result.__packLabel = pack.metadata.label;
     result.__packType = pack.metadata.packageType;
-    result.__packTypeLabel = game.i18n.format(`PF1.CompendiumBrowser.PackType.${result.__packType}`, {
+    result.__packTypeLabel = _loc(`PF1.CompendiumBrowser.PackType.${result.__packType}`, {
       moduleName: result.__packType === "module" ? game.modules.get(pack.metadata.packageName)?.title : null,
     });
     result.__packTypeIcon = foundry.packages.PACKAGE_TYPES[result.__packType]?.icon || "";
@@ -366,7 +366,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
    * @hidden
    */
   get title() {
-    return game.i18n.format("PF1.CompendiumBrowser.Title", { type: game.i18n.localize(this.constructor.typeName) });
+    return _loc("PF1.CompendiumBrowser.Title", { type: _loc(this.constructor.typeName) });
   }
 
   /**
@@ -926,7 +926,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
    * Purge internal cache, allowing it to be GCd.
    */
   #purgeCache() {
-    console.debug(`PF1 | Purging compendium browser cache for ${game.i18n.localize(this.constructor.typeName)}`);
+    console.debug(`PF1 | Purging compendium browser cache for ${_loc(this.constructor.typeName)}`);
 
     this.entries.clear();
     this._entries = null;
@@ -1074,7 +1074,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
         callback: (li) => {
           const uuid = li.dataset.uuid;
           game.clipboard.copyPlainText(uuid);
-          const label = game.i18n.localize(getDocumentClass(this.constructor.documentName).metadata.label);
+          const label = _loc(getDocumentClass(this.constructor.documentName).metadata.label);
           ui.notifications.info("DOCUMENT.IdCopiedClipboard", { format: { label, type: "uuid", id: uuid } });
         },
       },

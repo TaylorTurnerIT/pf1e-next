@@ -175,14 +175,14 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(NoAutoc
         include: this.options.empty && !this.#multiple,
         document: {
           id: "",
-          name: game.i18n.localize("PF1.Application.DocumentSelector.None"),
+          name: _loc("PF1.Application.DocumentSelector.None"),
           img: "icons/svg/cancel.svg",
         },
       },
       buttons: [{ type: "submit", label: "PF1.Select" }],
       ...(this.#multiple
         && this.#maximum && {
-        selectionInfo: game.i18n.format("PF1.Application.DocumentSelector.SelectedCount", {
+        selectionInfo: _loc("PF1.Application.DocumentSelector.SelectedCount", {
           count: this.selectedCount,
           max: this.#maximum,
         }),

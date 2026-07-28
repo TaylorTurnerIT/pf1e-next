@@ -51,7 +51,7 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
    * @hidden
    */
   get title() {
-    const label = game.i18n.format("PF1.ContentSource.Title", { name: this.document.name });
+    const label = _loc("PF1.ContentSource.Title", { name: this.document.name });
     const actor = this.document.actor;
     if (actor) return label + ` – ${actor.name}`;
     return label;
@@ -166,11 +166,11 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
     if (!src) return void this.render(); // Not found; do nothing but refresh the dialog
 
     const name
-      = src.title || pf1.registry.sources.get(src.id)?.name || game.i18n.localize("PF1.ContentSource.NewEntry");
+      = src.title || pf1.registry.sources.get(src.id)?.name || _loc("PF1.ContentSource.NewEntry");
 
     const confirm = await foundry.applications.api.DialogV2.confirm({
-      window: { title: game.i18n.format("PF1.ContentSource.DelTitle", { entry: name }) },
-      content: game.i18n.format("PF1.ContentSource.DelEntryDesc", { entry: name }),
+      window: { title: _loc("PF1.ContentSource.DelTitle", { entry: name }) },
+      content: _loc("PF1.ContentSource.DelEntryDesc", { entry: name }),
       rejectClose: false,
       modal: true, // Wait for user confirm
     });
@@ -323,7 +323,7 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
         validator.classList.add(...css.split(" "));
         if (message) {
           validator.dataset.tooltip = message;
-          inputEl.setCustomValidity(game.i18n.localize(message));
+          inputEl.setCustomValidity(_loc(message));
         }
       }
     }

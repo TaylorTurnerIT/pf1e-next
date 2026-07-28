@@ -804,9 +804,9 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
 
     if (!isDeterministic) {
       uses.max = null;
-      const msg = game.i18n.format("PF1.Warning.NoDiceAllowedInFormula", {
+      const msg = _loc("PF1.Warning.NoDiceAllowedInFormula", {
         formula: maxFormula,
-        context: game.i18n.localize("PF1.Charge.many"),
+        context: _loc("PF1.Charge.many"),
       });
       ui.notifications.warn(msg, { console: false });
       console.warn(msg, item);
@@ -935,7 +935,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     if (body) {
       bodyContent = this.description.value;
       if (!bodyContent?.length) {
-        const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoDescription") + "</p>";
+        const noDesc = "<p class='placeholder'>" + _loc("PF1.NoDescription") + "</p>";
         bodyContent = noDesc;
       }
 
@@ -1454,7 +1454,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
         if (range) {
           const distance = `<span class="value">${range}</span>`;
           const units = `<span class="unit">${context.action.unit}</span>`;
-          context.action.range = game.i18n.format("PF1.Range.Format", { distance, units });
+          context.action.range = _loc("PF1.Range.Format", { distance, units });
         }
       }
 
@@ -1463,7 +1463,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
         if (minRange > 0) {
           const distance = `<span class="value">${minRange}</span>`;
           const units = `<span class="unit">${context.action.unit}</span>`;
-          context.action.rangeMin = game.i18n.format("PF1.Range.MinFormat", { distance, units });
+          context.action.rangeMin = _loc("PF1.Range.MinFormat", { distance, units });
         }
       }
     }
@@ -1525,7 +1525,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
       properties: [
         {
           id: "common",
-          header: game.i18n.localize("PF1.InfoShort"),
+          header: _loc("PF1.InfoShort"),
           value: generalProps,
           css: "common-notes",
         },
@@ -1612,7 +1612,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
         if (range > 0) {
           const distanceValues = pf1.utils.convertDistance(range, units);
           // TODO: Display range increment and max range instead of just the latter when max increment is higher than 1
-          const rangeLabel = game.i18n.format("PF1.MaxRangeNote", { distance: range, units: distanceValues[1] });
+          const rangeLabel = _loc("PF1.MaxRangeNote", { distance: range, units: distanceValues[1] });
           generalProps.push({ text: rangeLabel });
         }
       }
@@ -1643,7 +1643,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
       // Enhancement Bonus
       const enhBonus = actionData.enh?.value ?? rollData.item.enh ?? 0;
       if (enhBonus > 0) {
-        generalProps.push({ text: game.i18n.format("PF1.Enhancement.Inline", { bonus: enhBonus }) });
+        generalProps.push({ text: _loc("PF1.Enhancement.Inline", { bonus: enhBonus }) });
       }
     }
 
@@ -1653,7 +1653,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
 
       // No charges for single-use physical items, but quantity instead
       if (isSingleUse && this.isPhysical) {
-        generalProps.push({ text: `${game.i18n.localize("PF1.Quantity")}: ${this.quantity}` });
+        generalProps.push({ text: `${_loc("PF1.Quantity")}: ${this.quantity}` });
       }
       else if (this.isCharged) {
         const charges = this.charges;
@@ -1661,20 +1661,20 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
           const max = this.maxCharges;
           // Finite max charges
           if (Number.isFinite(max) && !isSingleUse) {
-            generalProps.push({ text: `${game.i18n.localize("PF1.Charge.many")}: ${charges}/${max}` });
+            generalProps.push({ text: `${_loc("PF1.Charge.many")}: ${charges}/${max}` });
           }
           // Infinite max charges
           else {
-            generalProps.push({ text: `${game.i18n.localize("PF1.Charge.many")}: ${charges}` });
+            generalProps.push({ text: `${_loc("PF1.Charge.many")}: ${charges}` });
           }
         }
       }
     }
 
     const harmless = actionData.save?.harmless;
-    if (harmless) generalProps.push({ text: game.i18n.localize("PF1.Harmless") });
+    if (harmless) generalProps.push({ text: _loc("PF1.Harmless") });
 
-    if (this.isBroken) generalProps.push({ text: game.i18n.localize("PF1.Broken") });
+    if (this.isBroken) generalProps.push({ text: _loc("PF1.Broken") });
 
     return context;
   }

@@ -197,7 +197,7 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
     // Copy from DocumentSheet._renderFrame
     // Add document ID copy
     if (this.document.id) {
-      const copyLabel = game.i18n.localize("SHEETS.CopyUuid");
+      const copyLabel = _loc("SHEETS.CopyUuid");
       const copyId = `
         <button type="button" class="header-control fa-solid fa-passport icon" data-action="copyUuid"
                 data-tooltip="${copyLabel}" aria-label="${copyLabel}"></button>
@@ -314,7 +314,7 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
     // Activation types that don't benefit from activation cost field being shown
     context.costlessActivation = !context.activation.type || pf1.config.costlessActivation.has(context.activation.type);
 
-    const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoDescription") + "</p>";
+    const noDesc = "<p class='placeholder'>" + _loc("PF1.NoDescription") + "</p>";
 
     // Add description
     const description = action.description;
@@ -346,9 +346,9 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
 
     if (context.canUseAmmo) {
       context.choices.ammoTypes = {
-        none: game.i18n.localize("PF1.None"),
-        "": game.i18n.format("PF1.InheritAs", {
-          inherited: pf1.config.ammoTypes[context.inheritedAmmoType] || game.i18n.localize("PF1.None"),
+        none: _loc("PF1.None"),
+        "": _loc("PF1.InheritAs", {
+          inherited: pf1.config.ammoTypes[context.inheritedAmmoType] || _loc("PF1.None"),
         }),
         ...pf1.config.ammoTypes,
       };
@@ -413,28 +413,28 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
     const keyAbilityLabel = pf1.config.abilities[keyAbility];
 
     context.choices.ability = {
-      _key: game.i18n.format(keyAbility ? "PF1.AbilityScore.KeyRef" : "PF1.AbilityScore.Key", {
+      _key: _loc(keyAbility ? "PF1.AbilityScore.KeyRef" : "PF1.AbilityScore.Key", {
         ability: keyAbilityLabel,
       }),
       ...pf1.config.abilities,
     };
 
     context.choices.attackAbility = {
-      _key: game.i18n.format(keyAbility ? "PF1.AbilityScore.KeyRef" : "PF1.AbilityScore.Key", {
+      _key: _loc(keyAbility ? "PF1.AbilityScore.KeyRef" : "PF1.AbilityScore.Key", {
         ability: keyAbilityLabel,
       }),
-      _default: game.i18n.format("PF1.DefaultRef", {
-        value: pf1.config.abilities[action._defaultAttackAbility] || game.i18n.localize("PF1.None"),
+      _default: _loc("PF1.DefaultRef", {
+        value: pf1.config.abilities[action._defaultAttackAbility] || _loc("PF1.None"),
       }),
       ...pf1.config.abilities,
     };
 
     context.choices.damageAbility = {
-      _key: game.i18n.format(keyAbility ? "PF1.AbilityScore.KeyRef" : "PF1.AbilityScore.Key", {
+      _key: _loc(keyAbility ? "PF1.AbilityScore.KeyRef" : "PF1.AbilityScore.Key", {
         ability: keyAbilityLabel,
       }),
-      _default: game.i18n.format("PF1.DefaultRef", {
-        value: pf1.config.abilities[action._defaultDamageAbility] || game.i18n.localize("PF1.None"),
+      _default: _loc("PF1.DefaultRef", {
+        value: pf1.config.abilities[action._defaultDamageAbility] || _loc("PF1.None"),
       }),
       ...pf1.config.abilities,
     };
@@ -697,11 +697,11 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
       ? true
       : await foundry.applications.api.DialogV2.confirm({
           window: {
-            title: game.i18n.format("PF1.CardNotes.Delete.Title"),
+            title: _loc("PF1.CardNotes.Delete.Title"),
             icon: "fa-solid fa-trash",
           },
           classes: ["pf1", "delete-prompt", "delete-card-note"],
-          content: `<p>${game.i18n.format("PF1.CardNotes.Delete.Confirm", { item: this.action.name })}</p><blockquote>${toDeleteNote}</blockquote>`,
+          content: `<p>${_loc("PF1.CardNotes.Delete.Confirm", { item: this.action.name })}</p><blockquote>${toDeleteNote}</blockquote>`,
           modal: true, // Require dialog to be resolved
         });
 
@@ -747,13 +747,13 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
       ? true
       : await foundry.applications.api.DialogV2.confirm({
           window: {
-            title: game.i18n.format("PF1.Conditionals.Delete.Title", {
-              conditional: conditional.name ?? game.i18n.localize("PF1.Unknown"),
+            title: _loc("PF1.Conditionals.Delete.Title", {
+              conditional: conditional.name ?? _loc("PF1.Unknown"),
             }),
             icon: "fa-solid fa-trash",
           },
           classes: ["pf1", "delete-prompt", "delete-change"],
-          content: `<p>${game.i18n.format("PF1.Conditionals.Delete.Confirm", { item: this.item.name })}</p>`,
+          content: `<p>${_loc("PF1.Conditionals.Delete.Confirm", { item: this.item.name })}</p>`,
           modal: true, // Require dialog to be resolved
         });
 
@@ -804,13 +804,13 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
       ? true
       : await foundry.applications.api.DialogV2.confirm({
           window: {
-            title: game.i18n.format("PF1.Conditionals.Modifiers.Delete.Title", {
-              conditional: conditional.name ?? game.i18n.localize("PF1.Unknown"),
+            title: _loc("PF1.Conditionals.Modifiers.Delete.Title", {
+              conditional: conditional.name ?? _loc("PF1.Unknown"),
             }),
             icon: "fa-solid fa-trash",
           },
           classes: ["pf1", "delete-prompt", "delete-change"],
-          content: `<p>${game.i18n.format("PF1.Conditionals.Modifiers.Delete.Confirm", { item: this.item.name })}</p>`,
+          content: `<p>${_loc("PF1.Conditionals.Modifiers.Delete.Confirm", { item: this.item.name })}</p>`,
           modal: true, // Require dialog to be resolved
         });
 
@@ -1014,7 +1014,7 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
     if (event.detail > 1) return; // Ignore repeated clicks
     const id = event.button === 2 ? this.document.id : this.document.uuid;
     const type = event.button === 2 ? "id" : "uuid";
-    const label = game.i18n.localize(this.document.constructor.metadata.label);
+    const label = _loc(this.document.constructor.metadata.label);
     game.clipboard.copyPlainText(id);
     ui.notifications.info("DOCUMENT.IdCopiedClipboard", { format: { label, type, id } });
   }

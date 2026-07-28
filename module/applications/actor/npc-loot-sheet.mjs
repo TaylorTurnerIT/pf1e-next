@@ -147,7 +147,7 @@ export class LootSheetPF extends ActorSheetPF {
       context.notesHTML = await CONFIG.ux.TextEditor.enrichHTML(notes, enrichOptions);
     }
     else {
-      const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoNotes") + "</p>";
+      const noDesc = "<p class='placeholder'>" + _loc("PF1.NoNotes") + "</p>";
       context.notesHTML = noDesc;
     }
   }
@@ -169,8 +169,8 @@ export class LootSheetPF extends ActorSheetPF {
     context.encumbrance = {
       value: encumbrance.carriedWeight,
       carryLabel: pf1.settings.weight.metric
-        ? game.i18n.format("PF1.CarryLabelKg", { kg: carriedWeight })
-        : game.i18n.format("PF1.Carry.Label", { lbs: carriedWeight }),
+        ? _loc("PF1.CarryLabelKg", { kg: carriedWeight })
+        : _loc("PF1.Carry.Label", { lbs: carriedWeight }),
     };
   }
 }

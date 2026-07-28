@@ -211,7 +211,7 @@ export class NPCModel extends BaseCharacterModel {
           operator: "add",
           target: "bab",
           type: "base",
-          flavor: game.i18n.localize("PF1.ModifierType.base"),
+          flavor: _loc("PF1.ModifierType.base"),
         }),
       );
     }
@@ -223,7 +223,7 @@ export class NPCModel extends BaseCharacterModel {
           operator: "add",
           target: "init",
           type: "base",
-          flavor: game.i18n.localize("PF1.ModifierType.base"),
+          flavor: _loc("PF1.ModifierType.base"),
         }),
       );
     }

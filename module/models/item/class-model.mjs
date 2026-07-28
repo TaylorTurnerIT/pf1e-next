@@ -456,7 +456,7 @@ export class ClassModel extends BaseItemModel {
       will: pf1.config.classSavingThrows[this.savingThrows.will.value],
     };
 
-    if (this.subType !== "mythic") labels.hitDie = game.i18n.format("PF1.DieSize", { size: this.hd });
+    if (this.subType !== "mythic") labels.hitDie = _loc("PF1.DieSize", { size: this.hd });
 
     labels.hasFCB = this.fc.hp > 0 || this.fc.skill > 0 || this.fc.alt > 0;
 
@@ -482,7 +482,7 @@ export class ClassModel extends BaseItemModel {
     if (body) {
       bodyContent = this.description.value;
       if (!bodyContent?.length && placeholder) {
-        const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoDescription") + "</p>";
+        const noDesc = "<p class='placeholder'>" + _loc("PF1.NoDescription") + "</p>";
         bodyContent = noDesc;
       }
 
@@ -513,7 +513,7 @@ export class ClassModel extends BaseItemModel {
     // Hit Die / Health
     context.isMythic = this.subType === "mythic";
     if (context.isMythic) context.health = this.hd;
-    else context.hitDie = game.i18n.format("PF1.DieSize", { size: this.hd });
+    else context.hitDie = _loc("PF1.DieSize", { size: this.hd });
 
     const collator = pf1.utils.i18n.sortCollator;
 

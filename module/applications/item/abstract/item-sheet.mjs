@@ -277,7 +277,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       source: item.system._source, // Raw saved system data
       name: item.name,
       system,
-      itemType: game.i18n.localize(CONFIG.Item.typeLabels[item.type]),
+      itemType: _loc(CONFIG.Item.typeLabels[item.type]),
       rollData,
       config: pf1.config,
       owned: !!actor,
@@ -323,7 +323,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     context.disabled = !context.editable;
 
     // Currency
-    context.labels.standardCurrency = game.i18n.localize(`PF1.Currency.Abbr.${pf1.config.currency.standard}`);
+    context.labels.standardCurrency = _loc(`PF1.Currency.Abbr.${pf1.config.currency.standard}`);
 
     if (context.canClassLink) {
       context.hasClassLink = !!item.system.class;
@@ -367,10 +367,10 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
         strength: auraStrength,
         strengthLabel: pf1.config.auraStrengths[auraStrength],
         school,
-        schoolLabel: pf1.config.spellSchools[school] || school || game.i18n.localize("PF1.Unknown"),
+        schoolLabel: pf1.config.spellSchools[school] || school || _loc("PF1.Unknown"),
         default: defaultSchool
-          ? game.i18n.format("PF1.DefaultRef", { value: pf1.config.spellSchools[defaultSchool] })
-          : game.i18n.localize("PF1.None"),
+          ? _loc("PF1.DefaultRef", { value: pf1.config.spellSchools[defaultSchool] })
+          : _loc("PF1.None"),
       };
 
       context.identify.dc = 15 + context.aura.cl;
@@ -379,7 +379,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     else {
       context.aura = {
         cl: 0,
-        default: game.i18n.localize("PF1.None"), // BUG: Might be not none with CL increased, but none is correct until then
+        default: _loc("PF1.None"), // BUG: Might be not none with CL increased, but none is correct until then
       };
     }
 
@@ -554,7 +554,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
 
     // Trailing async awaits to ensure they're all awaited in one go instead of sequentially
 
-    const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoDescription") + "</p>";
+    const noDesc = "<p class='placeholder'>" + _loc("PF1.NoDescription") + "</p>";
 
     context.descriptionHTML = {
       identified: noDesc,
@@ -756,8 +756,8 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     if (pf1.const.chargeSharingItems.has(this.item.type)) {
       context.links.list.push({
         id: "charges",
-        label: game.i18n.localize("PF1.Links.charges.Label"),
-        help: game.i18n.localize("PF1.Links.charges.Help"),
+        label: _loc("PF1.Links.charges.Label"),
+        help: _loc("PF1.Links.charges.Help"),
         items: [],
         canDeleteLink: false,
       });
@@ -768,21 +768,21 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     context.links.list.push(
       {
         id: "children",
-        label: game.i18n.localize("PF1.Links.children.Label"),
-        help: game.i18n.localize("PF1.Links.children.Help"),
+        label: _loc("PF1.Links.children.Label"),
+        help: _loc("PF1.Links.children.Help"),
         items: [],
         canDeleteLink: true,
       },
       {
         id: "supplements",
-        label: game.i18n.localize("PF1.Links.supplements.Label"),
-        help: game.i18n.localize("PF1.Links.supplements.Help"),
+        label: _loc("PF1.Links.supplements.Label"),
+        help: _loc("PF1.Links.supplements.Help"),
         fields: {
           // TODO: Add child link creation toggle
           /*
           asChild: {
             type: "Boolean",
-            label: game.i18n.localize("PF1.AsChild"),
+            label: _loc("PF1.AsChild"),
           },
           */
           ...(item.system.constructor.metadata?.supplementLevel && {
@@ -792,8 +792,8 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
                 min: 0,
                 step: 1,
               },
-              label: game.i18n.localize("PF1.Level"),
-              tooltip: game.i18n.localize("PF1.Links.supplements.LevelHint"),
+              label: _loc("PF1.Level"),
+              tooltip: _loc("PF1.Links.supplements.LevelHint"),
             },
           }),
         },
@@ -894,7 +894,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     const sources = this.item.system.sources ?? [];
     return sources.map((source) => {
       const info = source.getFullInfo();
-      info.title ||= source.id || game.i18n.localize("PF1.Unknown"); // Attempt to amend invalid/bad entries
+      info.title ||= source.id || _loc("PF1.Unknown"); // Attempt to amend invalid/bad entries
       return info;
     });
   }
@@ -931,7 +931,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     const invalidSCs = scriptCalls.filter((sc) => !catIds.has(sc.category));
     if (invalidSCs.length) {
       context.scriptCalls._invalid = {
-        name: game.i18n.localize("PF1.ScriptCall.Errors.InvalidCategory"),
+        name: _loc("PF1.ScriptCall.Errors.InvalidCategory"),
         items: invalidSCs,
       };
     }
@@ -981,7 +981,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       if (!roll.isDeterministic || formula.includes("@")) {
         el.dataset.tooltip = "PF1.Warning.FormulaMustBeSimple";
         el.classList.add("invalid");
-        el.setCustomValidity(game.i18n.localize("PF1.Warning.FormulaMustBeSimple"));
+        el.setCustomValidity(_loc("PF1.Warning.FormulaMustBeSimple"));
       }
     }
     // TODO: Make this selection better
@@ -989,7 +989,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       if (!roll.isDeterministic) {
         el.dataset.tooltip = "PF1.Warning.FormulaMustBeDeterministic";
         el.classList.add("invalid");
-        el.setCustomValidity(game.i18n.localize("PF1.Warning.FormulaMustBeDeterministic"));
+        el.setCustomValidity(_loc("PF1.Warning.FormulaMustBeDeterministic"));
       }
     }
   }
@@ -1543,7 +1543,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
 
     // Find semi-unique name
     let i = 1;
-    const baseName = game.i18n.localize("PF1.ScriptCall.NewName");
+    const baseName = _loc("PF1.ScriptCall.NewName");
     let name = baseName;
     const names = new Set(this.item.scriptCalls?.map((s) => s.name));
     while (names.has(name)) {
@@ -1582,11 +1582,11 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       ? true
       : await foundry.applications.api.DialogV2.confirm({
           window: {
-            title: game.i18n.format("PF1.ScriptCall.Delete.Title", { script: script.name }),
+            title: _loc("PF1.ScriptCall.Delete.Title", { script: script.name }),
             icon: "fa-solid fa-trash",
           },
           classes: ["pf1", "delete-prompt", "delete-script-call"],
-          content: `<p>${game.i18n.format("PF1.ScriptCall.Delete.Confirm", { item: this.item.name })}</p>`,
+          content: `<p>${_loc("PF1.ScriptCall.Delete.Confirm", { item: this.item.name })}</p>`,
           modal: true, // Require dialog to be resolved
         });
 
@@ -1907,7 +1907,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
         const preSelectCategory = event.target.closest(".script-calls [data-category]")?.dataset.category;
 
         const result = await foundry.applications.api.DialogV2.wait({
-          window: { title: game.i18n.format("PF1.ScriptCall.SelectCategory") },
+          window: { title: _loc("PF1.ScriptCall.SelectCategory") },
           classes: ["pf1", "script-category-select", "standard-form"],
           content: await foundry.applications.handlebars.renderTemplate(
             "systems/pf1/templates/apps/script-category-select.hbs",
@@ -2042,7 +2042,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
 
     const options = {
       name: target.dataset.for,
-      title: game.i18n.localize(target.dataset.title),
+      title: _loc(target.dataset.title),
       subject: target.dataset.options,
       hasCustom: target.dataset.hasCustom !== "false",
     };
@@ -2173,7 +2173,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     const value = await pf1.applications.HTMLEditor.wait({
       document: this.item,
       path,
-      window: { title: `${game.i18n.localize(title)} – ${this.item.name}` },
+      window: { title: `${_loc(title)} – ${this.item.name}` },
     });
 
     if (value === null) return;
@@ -2235,11 +2235,11 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       ? true
       : await foundry.applications.api.DialogV2.confirm({
           window: {
-            title: game.i18n.localize("PF1.Links.Delete.Title"),
+            title: _loc("PF1.Links.Delete.Title"),
             icon: "fa-solid fa-trash",
           },
           classes: ["pf1", "delete-prompt", "delete-change"],
-          content: `<p>${game.i18n.format("PF1.Links.Delete.Confirm", { item: this.item.name })}</p>`,
+          content: `<p>${_loc("PF1.Links.Delete.Confirm", { item: this.item.name })}</p>`,
           modal: true, // Require dialog to be resolved
         });
 
@@ -2420,7 +2420,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
 
     const options = {
       window: {
-        title: game.i18n.format("PF1.SelectSpecific", { specifier: game.i18n.localize(title) }),
+        title: _loc("PF1.SelectSpecific", { specifier: _loc(title) }),
       },
       id: `${this.item.uuid}-item-selector`,
       actor: this.actor,
@@ -2610,11 +2610,11 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       ? true
       : await foundry.applications.api.DialogV2.confirm({
           window: {
-            title: game.i18n.localize("PF1.Changes.Delete.Title"),
+            title: _loc("PF1.Changes.Delete.Title"),
             icon: "fa-solid fa-trash",
           },
           classes: ["pf1", "delete-prompt", "delete-change"],
-          content: `<p>${game.i18n.format("PF1.Changes.Delete.Confirm", { item: this.item.name })}</p>`,
+          content: `<p>${_loc("PF1.Changes.Delete.Confirm", { item: this.item.name })}</p>`,
           modal: true, // Require dialog to be resolved
         });
 
@@ -2712,11 +2712,11 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       ? true
       : await foundry.applications.api.DialogV2.confirm({
           window: {
-            title: game.i18n.localize("PF1.ContextNotes.Delete.Title"),
+            title: _loc("PF1.ContextNotes.Delete.Title"),
             icon: "fa-solid fa-trash",
           },
           classes: ["pf1", "delete-prompt", "delete-change"],
-          content: `<p>${game.i18n.format("PF1.ContextNotes.Delete.Confirm", { item: this.item.name })}</p><blockquote>${note?.text}</blockquote>`,
+          content: `<p>${_loc("PF1.ContextNotes.Delete.Confirm", { item: this.item.name })}</p><blockquote>${note?.text}</blockquote>`,
           modal: true, // Require dialog to be resolved
         });
 
@@ -2804,11 +2804,11 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       ? true
       : await foundry.applications.api.DialogV2.confirm({
           window: {
-            title: game.i18n.localize("PF1.Modification.Delete.Title"),
+            title: _loc("PF1.Modification.Delete.Title"),
             icon: "fa-solid fa-trash",
           },
           classes: ["pf1", "delete-prompt", "delete-modification"],
-          content: `<p>${game.i18n.format("PF1.Modification.Delete.Confirm", { name: mod.name })}</p>`,
+          content: `<p>${_loc("PF1.Modification.Delete.Confirm", { name: mod.name })}</p>`,
           modal: true, // Require dialog to be resolved
         });
 
@@ -2928,11 +2928,11 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       ? true
       : await foundry.applications.api.DialogV2.confirm({
           window: {
-            title: game.i18n.format("PF1.CardNotes.Delete.Title"),
+            title: _loc("PF1.CardNotes.Delete.Title"),
             icon: "fa-solid fa-trash",
           },
           classes: ["pf1", "delete-prompt", "delete-card-note"],
-          content: `<p>${game.i18n.format("PF1.CardNotes.Delete.Confirm", { item: this.item.name })}</p><blockquote>${toDeleteNote.text}</blockquote>`,
+          content: `<p>${_loc("PF1.CardNotes.Delete.Confirm", { item: this.item.name })}</p><blockquote>${toDeleteNote.text}</blockquote>`,
           modal: true, // Require dialog to be resolved
         });
 

@@ -55,7 +55,7 @@ function toggleCompendiumVisibility(html, entries) {
   // Add option to enable & disable pack
   entries.unshift(
     {
-      name: game.i18n.localize("PF1.CompendiumBrowser.HidePack"),
+      name: _loc("PF1.CompendiumBrowser.HidePack"),
       icon: '<i class="fa-solid fa-low-vision"></i>',
       condition: (li) => {
         const { pack: packId } = li.dataset;
@@ -70,7 +70,7 @@ function toggleCompendiumVisibility(html, entries) {
       },
     },
     {
-      name: game.i18n.localize("PF1.CompendiumBrowser.ShowPack"),
+      name: _loc("PF1.CompendiumBrowser.ShowPack"),
       icon: '<i class="fa-solid fa-eye"></i>',
       condition: (li) => {
         const { pack: packId } = li.dataset;
@@ -104,7 +104,7 @@ function displayCompendiumVisibility(app, html) {
     const hiddenIcon = document.createElement("i");
     hiddenIcon.classList.add("fa-solid", "fa-filter-circle-xmark");
     hiddenIcon.dataset.tooltip = "PF1.Hidden"; // TODO: Add better tooltip
-    hiddenIcon.ariaLabel = game.i18n.localize("PF1.Hidden");
+    hiddenIcon.ariaLabel = _loc("PF1.Hidden");
     el.prepend(hiddenIcon);
   }
 }

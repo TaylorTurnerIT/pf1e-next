@@ -351,30 +351,30 @@ export class ActionUse {
 
     // Range Penalty, if any
     if (config.rangePenalty && this.action.isRanged) {
-      this.shared.attackBonus.push(`${-config.rangePenalty}[${game.i18n.localize("PF1.Range.Penalty")}]`);
+      this.shared.attackBonus.push(`${-config.rangePenalty}[${_loc("PF1.Range.Penalty")}]`);
     }
 
     // TODO: Make these numbers configurable
     // Point-Blank Shot
     if (config.pointBlankShot) {
-      const label = game.i18n.localize("PF1.ChangeFlags.pointBlankShot");
+      const label = _loc("PF1.ChangeFlags.pointBlankShot");
       this.shared.attackBonus.push(`1[${label}]`);
       this.shared.damageBonus.push(`1[${label}]`);
       this.shared.pointBlankShot = true;
     }
 
     if (config.flanking) {
-      this.shared.attackBonus.push(`2[${game.i18n.localize("PF1.Flanking")}]`);
+      this.shared.attackBonus.push(`2[${_loc("PF1.Flanking")}]`);
       this.shared.flanking = true;
     }
 
     if (config.highGround) {
-      this.shared.attackBonus.push(`1[${game.i18n.localize("PF1.HighGround")}]`);
+      this.shared.attackBonus.push(`1[${_loc("PF1.HighGround")}]`);
       this.shared.highGround = true;
     }
 
     if (config.charge) {
-      this.shared.attackBonus.push(`2[${game.i18n.localize("PF1.Charge.one")}]`);
+      this.shared.attackBonus.push(`2[${_loc("PF1.Charge.one")}]`);
       this.shared.charge = true;
     }
 
@@ -388,7 +388,7 @@ export class ActionUse {
 
     // Rapid Shot
     if (this.shared.fullAttack && config.rapidShot) {
-      this.shared.attackBonus.push(`-2[${game.i18n.localize("PF1.ChangeFlags.rapidShot")}]`);
+      this.shared.attackBonus.push(`-2[${_loc("PF1.ChangeFlags.rapidShot")}]`);
       this.shared.rapidShot = true;
     }
 
@@ -420,13 +420,13 @@ export class ActionUse {
 
       let paLabel;
       if (config.powerAttack) {
-        paLabel = game.i18n.localize("PF1.ChangeFlags.powerAttack");
+        paLabel = _loc("PF1.ChangeFlags.powerAttack");
       }
       else if (config.piranhaStrike) {
-        paLabel = game.i18n.localize("PF1.ChangeFlags.piranhaStrike");
+        paLabel = _loc("PF1.ChangeFlags.piranhaStrike");
       }
       else if (config.deadlyAim) {
-        paLabel = game.i18n.localize("PF1.ChangeFlags.deadlyAim");
+        paLabel = _loc("PF1.ChangeFlags.deadlyAim");
       }
 
       // Add bonuses
@@ -463,7 +463,7 @@ export class ActionUse {
       let damageMult = rollData.action.naturalAttack?.secondary?.damageMult ?? 0.5;
       // Allow dialog override to work
       if (abilityDamageMultOverride) damageMult = abilityDamageMultOverride;
-      this.shared.attackBonus.push(`(${attackBonus})[${game.i18n.localize("PF1.NaturalAttack.Secondary")}]`);
+      this.shared.attackBonus.push(`(${attackBonus})[${_loc("PF1.NaturalAttack.Secondary")}]`);
       rollData.action.ability.damageMult = damageMult;
     }
 
@@ -736,7 +736,7 @@ export class ActionUse {
         });
         if (conditionalRoll.err) {
           ui.notifications.warn(
-            game.i18n.format("PF1.Warning.ConditionalRoll", { number: modKey + 1, name: conditional.name }),
+            _loc("PF1.Warning.ConditionalRoll", { number: modKey + 1, name: conditional.name }),
           );
           // Skip modifier to avoid multiple errors from one non-evaluating entry
           continue;
@@ -973,9 +973,9 @@ export class ActionUse {
         if (rollData.powerAttackBonus > 0) {
           // Get label
           let paLabel;
-          if (this.shared.config.powerAttack) paLabel = game.i18n.localize("PF1.ChangeFlags.powerAttack");
-          else if (this.shared.config.piranhaStrike) paLabel = game.i18n.localize("PF1.ChangeFlags.piranhaStrike");
-          else if (this.shared.config.deadlyAim) paLabel = game.i18n.localize("PF1.ChangeFlags.deadlyAim");
+          if (this.shared.config.powerAttack) paLabel = _loc("PF1.ChangeFlags.powerAttack");
+          else if (this.shared.config.piranhaStrike) paLabel = _loc("PF1.ChangeFlags.piranhaStrike");
+          else if (this.shared.config.deadlyAim) paLabel = _loc("PF1.ChangeFlags.deadlyAim");
 
           const powerAttackBonus = rollData.powerAttackBonus;
           const powerAttackCritBonus = powerAttackBonus * (rollData.action?.powerAttack?.critMultiplier ?? 1);
@@ -985,7 +985,7 @@ export class ActionUse {
 
         // Add damage
         let flavor = null;
-        if (atk.type === "manyshot") flavor = game.i18n.localize("PF1.ChangeFlags.manyshot");
+        if (atk.type === "manyshot") flavor = _loc("PF1.ChangeFlags.manyshot");
         await attack.addDamage({
           flavor,
           extraParts: [...extraParts, ...nonCritParts],
@@ -1413,7 +1413,7 @@ export class ActionUse {
 
       if (combatProps.length > 0) {
         properties.push({
-          header: game.i18n.localize("PF1.Card.Combat.Header"),
+          header: _loc("PF1.Card.Combat.Header"),
           value: formatTextNotes(combatProps),
           css: "combat-properties",
         });
@@ -1426,7 +1426,7 @@ export class ActionUse {
 
       if (clNotes.length) {
         properties.push({
-          header: game.i18n.localize("PF1.CLNotes"),
+          header: _loc("PF1.CLNotes"),
           css: "cl-notes",
           value: clNotes,
         });
@@ -1438,7 +1438,7 @@ export class ActionUse {
         const dcSchoolNotes = await actor.getContextNotesParsed(`dc.school.${school}`, { rollData });
         if (dcSchoolNotes.length) {
           properties.push({
-            header: game.i18n.format("PF1.DCSchoolNotes", { school: pf1.config.spellSchools[school] }),
+            header: _loc("PF1.DCSchoolNotes", { school: pf1.config.spellSchools[school] }),
             css: "dc-notes",
             value: dcSchoolNotes,
           });
@@ -1447,7 +1447,7 @@ export class ActionUse {
         const clSchoolNotes = await actor.getContextNotesParsed(`cl.school.${school}`, { rollData });
         if (clSchoolNotes.length) {
           properties.push({
-            header: game.i18n.format("PF1.CLSchoolNotes", { school: pf1.config.spellSchools[school] }),
+            header: _loc("PF1.CLSchoolNotes", { school: pf1.config.spellSchools[school] }),
             css: "cl-notes",
             value: clSchoolNotes,
           });
@@ -1480,11 +1480,11 @@ export class ActionUse {
       save: {
         dc: this.shared.saveDC,
         type: this.shared.save,
-        label: game.i18n.format("PF1.Chat.Buttons.Save", {
+        label: _loc("PF1.Chat.Buttons.Save", {
           type: pf1.config.savingThrows[this.shared.save]?.label,
           dc: this.shared.saveDC.toString(),
         }),
-        gmSensitiveLabel: game.i18n.format("PF1.Chat.Buttons.SaveMasked", {
+        gmSensitiveLabel: _loc("PF1.Chat.Buttons.SaveMasked", {
           save: pf1.config.savingThrows[this.shared.save]?.label,
         }),
       },
@@ -1510,14 +1510,14 @@ export class ActionUse {
       const rangeUnits = this.action.range.units;
       if (["melee", "touch", "reach", "close", "medium", "long"].includes(rangeUnits)) {
         templateData.rangeLabel = pf1.config.distanceUnits[rangeUnits];
-        templateData.rangeLabel += ` (${game.i18n.format("PF1.Range.Format", { distance: maxRange, units })})`;
-        templateData.rangeLabel = game.i18n.format("PF1.RangeNote", {
+        templateData.rangeLabel += ` (${_loc("PF1.Range.Format", { distance: maxRange, units })})`;
+        templateData.rangeLabel = _loc("PF1.RangeNote", {
           distance: templateData.rangeLabel,
           units: "", // HACK
         });
       }
       else {
-        templateData.rangeLabel = game.i18n.format("PF1.RangeNote", { distance: maxRange, units });
+        templateData.rangeLabel = _loc("PF1.RangeNote", { distance: maxRange, units });
       }
     }
 
@@ -1586,7 +1586,7 @@ export class ActionUse {
       {
         notes,
         css,
-        header: game.i18n.localize(title),
+        header: _loc(title),
       },
     );
 
@@ -1618,10 +1618,10 @@ export class ActionUse {
     const cost = this.shared.totalChargeCost;
     if (cost && !this.item.system.atWill) {
       if (this.item.type === "spell" && this.item.system.usesSpellPoints) {
-        properties.push(`${game.i18n.localize("PF1.SpellPoints.Cost")}: ${cost}`);
+        properties.push(`${_loc("PF1.SpellPoints.Cost")}: ${cost}`);
       }
       else {
-        properties.push(`${game.i18n.localize("PF1.Charge.Cost")}: ${cost}`);
+        properties.push(`${_loc("PF1.Charge.Cost")}: ${cost}`);
       }
     }
 
@@ -1641,12 +1641,12 @@ export class ActionUse {
     if (conditions.length) properties.push(...conditions);
 
     // Nonlethal
-    if (this.action.nonlethal) properties.push(game.i18n.localize("PF1.Nonlethal"));
+    if (this.action.nonlethal) properties.push(_loc("PF1.Nonlethal"));
 
     // Splash
-    if (this.action.splash) properties.push(game.i18n.localize("PF1.Splash"));
+    if (this.action.splash) properties.push(_loc("PF1.Splash"));
 
-    if (this.shared.touch) properties.push(game.i18n.localize("PF1.TouchAttackShort"));
+    if (this.shared.touch) properties.push(_loc("PF1.TouchAttackShort"));
 
     // Add info for material
     const materialId = this.action.normalMaterial;
@@ -1670,36 +1670,36 @@ export class ActionUse {
     const itemAlignments = this.item.system.alignments ?? {};
     for (const alignment of alignments) {
       if (actionAlignments[alignment] ?? itemAlignments[alignment]) {
-        properties.push(game.i18n.localize(`PF1.Alignments.${alignment[0]}`));
+        properties.push(_loc(`PF1.Alignments.${alignment[0]}`));
       }
     }
 
     // Add info for Power Attack to melee, Deadly Aim to ranged attacks
     if (this.shared.powerAttack) {
-      if (this.shared.config.powerAttack) properties.push(game.i18n.localize("PF1.ChangeFlags.powerAttack"));
-      else if (this.shared.config.piranhaStrike) properties.push(game.i18n.localize("PF1.ChangeFlags.piranhaStrike"));
-      else if (this.shared.config.deadlyAim) properties.push(game.i18n.localize("PF1.ChangeFlags.deadlyAim"));
+      if (this.shared.config.powerAttack) properties.push(_loc("PF1.ChangeFlags.powerAttack"));
+      else if (this.shared.config.piranhaStrike) properties.push(_loc("PF1.ChangeFlags.piranhaStrike"));
+      else if (this.shared.config.deadlyAim) properties.push(_loc("PF1.ChangeFlags.deadlyAim"));
     }
 
     // Add info for Point-Blank shot
     if (this.shared.pointBlankShot) {
-      properties.push(game.i18n.localize("PF1.ChangeFlags.pointBlankShot"));
+      properties.push(_loc("PF1.ChangeFlags.pointBlankShot"));
     }
 
     // Add info for Rapid Shot
-    if (this.shared.rapidShot) properties.push(game.i18n.localize("PF1.ChangeFlags.rapidShot"));
+    if (this.shared.rapidShot) properties.push(_loc("PF1.ChangeFlags.rapidShot"));
 
     // Add info for Manyshot
-    if (this.shared.manyshot) properties.push(game.i18n.localize("PF1.ChangeFlags.manyshot"));
+    if (this.shared.manyshot) properties.push(_loc("PF1.ChangeFlags.manyshot"));
 
     // Add Armor Check Penalty's application to attack rolls info
     if (this.item.hasAttack && this.shared.rollData.attributes?.acp?.attackPenalty > 0)
-      properties.push(game.i18n.localize("PF1.ACP.Label"));
+      properties.push(_loc("PF1.ACP.Label"));
 
     // Add conditional names to tags
     for (const condId of this.shared.conditionals) {
       const cond = this.action.conditionals.get(condId);
-      properties.push(cond.name || game.i18n.localize("PF1.Undefined"));
+      properties.push(cond.name || _loc("PF1.Undefined"));
     }
 
     // Add Wound Thresholds info
@@ -1720,7 +1720,7 @@ export class ActionUse {
     const properties = [];
 
     // Add round info
-    properties.push(game.i18n.format("PF1.Card.Combat.Round", { round: game.combat.round }));
+    properties.push(_loc("PF1.Card.Combat.Round", { round: game.combat.round }));
 
     return properties;
   }
@@ -1974,12 +1974,12 @@ export class ActionUse {
 
     // Determine check
     const check = attack.d20.total;
-    parts.push(`${check}[${game.i18n.localize("PF1.Roll.Check.Label")}]`);
+    parts.push(`${check}[${_loc("PF1.Roll.Check.Label")}]`);
 
     // Locate used BAB (accounts for overrides)
-    const babIdent = game.i18n.localize("PF1.BAB.Label");
+    const babIdent = _loc("PF1.BAB.Label");
     const bab = attack.terms.find((t) => t.flavor === babIdent)?.number ?? 0;
-    parts.push(`${Math.floor(bab / 2)}[${game.i18n.localize("PF1.BAB.Half")}]`);
+    parts.push(`${Math.floor(bab / 2)}[${_loc("PF1.BAB.Half")}]`);
 
     return parts;
   }
@@ -2058,7 +2058,7 @@ export class ActionUse {
     if (action.ammo.type && action.ammo?.cost > 0) {
       shared.attacks = shared.attacks.filter((o) => o.hasAmmo || this.action.alwaysUsable);
       if (shared.attacks.length === 0) {
-        ui.notifications.error(game.i18n.localize("PF1.AmmoUsage.Depleted"));
+        ui.notifications.error(_loc("PF1.AmmoUsage.Depleted"));
         return {
           error: pf1.const.ACTION_ERRORS.INSUFFICIENT_AMMO,
           get code() {
@@ -2101,7 +2101,7 @@ export class ActionUse {
 
       shared.attacks = shared.attacks.filter((o) => o.chargeCost !== null || this.action.alwaysUsable);
       if (shared.attacks.length === 0) {
-        ui.notifications.error(game.i18n.localize("PF1.Charge.Depleted"));
+        ui.notifications.error(_loc("PF1.Charge.Depleted"));
         return {
           error: pf1.const.ACTION_ERRORS.INSUFFICIENT_CHARGES,
           get code() {

@@ -31,7 +31,7 @@ export class MigrationDialog extends HandlebarsApplicationMixin(ApplicationV2) {
    * @hidden
    */
   get title() {
-    const label = game.i18n.localize("PF1.Migration.Dialog.Title");
+    const label = _loc("PF1.Migration.Dialog.Title");
     if (this.migrationState.label) return `${label}: ${this.migrationState.label}`;
     return label;
   }

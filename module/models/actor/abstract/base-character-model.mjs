@@ -1681,7 +1681,7 @@ export class BaseCharacterModel extends BaseActorModel {
           formula: `-@abilities.${a}.drain`,
           target: `~${a}Drain`,
           type: "untyped",
-          flavor: game.i18n.localize("PF1.AbilityScore.Drain"),
+          flavor: _loc("PF1.AbilityScore.Drain"),
           priority: -750,
         }),
       );
@@ -1722,7 +1722,7 @@ export class BaseCharacterModel extends BaseActorModel {
             formula: Math.floor(totalSave),
             target: saveId,
             type: "untypedPerm",
-            flavor: game.i18n.localize("PF1.ModifierType.base"),
+            flavor: _loc("PF1.ModifierType.base"),
             builtIn: true,
           }),
         );
@@ -1737,7 +1737,7 @@ export class BaseCharacterModel extends BaseActorModel {
             formula: total,
             target: saveId,
             type: "untypedPerm",
-            flavor: game.i18n.localize("PF1.SavingThrow.GoodBonus"),
+            flavor: _loc("PF1.SavingThrow.GoodBonus"),
             builtIn: true,
           }),
         );
@@ -1786,7 +1786,7 @@ export class BaseCharacterModel extends BaseActorModel {
             operator: "add",
             target: "wounds",
             type: "untyped",
-            flavor: game.i18n.localize("PF1.AbilityScore.Damage"),
+            flavor: _loc("PF1.AbilityScore.Damage"),
             builtIn: true,
           }),
           // > When a creature takes a penalty to its Constitution score or its Constitution is drained,
@@ -1796,7 +1796,7 @@ export class BaseCharacterModel extends BaseActorModel {
             operator: "add",
             target: "wounds",
             type: "untyped",
-            flavor: game.i18n.localize(`PF1.AbilityScores.${hpAbility}.Penalty`),
+            flavor: _loc(`PF1.AbilityScores.${hpAbility}.Penalty`),
             builtIn: true,
           }),
           new pf1.models.components.MetaChange({
@@ -1804,7 +1804,7 @@ export class BaseCharacterModel extends BaseActorModel {
             operator: "add",
             target: "wounds",
             type: "untyped",
-            flavor: game.i18n.localize("PF1.AbilityScore.Drain"),
+            flavor: _loc("PF1.AbilityScore.Drain"),
             builtIn: true,
           }),
         );
@@ -1825,7 +1825,7 @@ export class BaseCharacterModel extends BaseActorModel {
             target: `skill.~${target}`,
             type: "base",
             operator: "add",
-            flavor: game.i18n.localize("PF1.Skill.Rank.many"),
+            flavor: _loc("PF1.Skill.Rank.many"),
           }),
         );
         if (skill.cs) {
@@ -1836,7 +1836,7 @@ export class BaseCharacterModel extends BaseActorModel {
               target: `skill.~${target}`,
               type: "untyped",
               operator: "add",
-              flavor: game.i18n.localize("PF1.CSTooltip"),
+              flavor: _loc("PF1.CSTooltip"),
             }),
           );
         }
@@ -1865,7 +1865,7 @@ export class BaseCharacterModel extends BaseActorModel {
             target: `skill.~${target}`,
             type: "untyped",
             operator: "add",
-            flavor: game.i18n.localize("PF1.ACP.Label"),
+            flavor: _loc("PF1.ACP.Label"),
           }),
         );
       }
@@ -1889,7 +1889,7 @@ export class BaseCharacterModel extends BaseActorModel {
           type: "base",
           operator: "set",
           priority: 1_001,
-          flavor: game.i18n.localize("PF1.ModifierType.base"),
+          flavor: _loc("PF1.ModifierType.base"),
           builtIn: true,
         }),
       );
@@ -1904,7 +1904,7 @@ export class BaseCharacterModel extends BaseActorModel {
         operator: "add",
         target: "~attackCore",
         type: "untypedPerm",
-        flavor: game.i18n.localize("PF1.BAB.Label"),
+        flavor: _loc("PF1.BAB.Label"),
         builtIn: true,
       }),
       // Negative levels to attack
@@ -1913,7 +1913,7 @@ export class BaseCharacterModel extends BaseActorModel {
         operator: "add",
         target: "~attackCore",
         type: "untypedPerm",
-        flavor: game.i18n.localize("PF1.NegativeLevels"),
+        flavor: _loc("PF1.NegativeLevels"),
         builtIn: true,
       }),
       // ACP to attack
@@ -1922,7 +1922,7 @@ export class BaseCharacterModel extends BaseActorModel {
         operator: "add",
         target: "~attackCore",
         type: "untyped",
-        flavor: game.i18n.localize("PF1.ACP.Label"),
+        flavor: _loc("PF1.ACP.Label"),
         builtIn: true,
       }),
       // Add variables to CMD
@@ -1932,7 +1932,7 @@ export class BaseCharacterModel extends BaseActorModel {
         operator: "add",
         target: "cmd",
         type: "untypedPerm",
-        flavor: game.i18n.localize("PF1.BAB.Label"),
+        flavor: _loc("PF1.BAB.Label"),
         builtIn: true,
       }),
     );
@@ -1956,7 +1956,7 @@ export class BaseCharacterModel extends BaseActorModel {
         operator: "add",
         target: "cmd",
         type: "untypedPerm",
-        flavor: game.i18n.localize("PF1.NegativeLevels"),
+        flavor: _loc("PF1.NegativeLevels"),
         builtIn: true,
       }),
     );
@@ -1986,7 +1986,7 @@ export class BaseCharacterModel extends BaseActorModel {
           target: "init",
           type: "untyped",
           priority: -100,
-          flavor: game.i18n.localize("PF1.ACP.Label"),
+          flavor: _loc("PF1.ACP.Label"),
           builtIn: true,
         }),
       );
@@ -2043,7 +2043,7 @@ export class BaseCharacterModel extends BaseActorModel {
         operator: "add",
         target: "allSavingThrows",
         type: "untyped",
-        flavor: game.i18n.localize("PF1.NegativeLevels"),
+        flavor: _loc("PF1.NegativeLevels"),
         builtIn: true,
       }),
       // Spell Resistance
@@ -2052,7 +2052,7 @@ export class BaseCharacterModel extends BaseActorModel {
         target: "spellResist",
         type: "untyped",
         priority: 1_000,
-        flavor: game.i18n.localize("PF1.CustomBonus"),
+        flavor: _loc("PF1.CustomBonus"),
         builtIn: true,
       }),
       // Carry capacity strength bonus
@@ -2061,7 +2061,7 @@ export class BaseCharacterModel extends BaseActorModel {
         target: "carryStr",
         type: "base",
         priority: 0,
-        flavor: game.i18n.localize("PF1.ModifierType.base"),
+        flavor: _loc("PF1.ModifierType.base"),
         builtIn: true,
       }),
       new pf1.models.components.MetaChange({
@@ -2069,7 +2069,7 @@ export class BaseCharacterModel extends BaseActorModel {
         target: "carryStr",
         type: "untyped",
         priority: 1_000,
-        flavor: game.i18n.localize("PF1.Custom"),
+        flavor: _loc("PF1.Custom"),
         builtIn: true,
       }),
       // Carry capacity multiplier
@@ -2078,7 +2078,7 @@ export class BaseCharacterModel extends BaseActorModel {
         target: "carryMult",
         type: "base",
         priority: 1_000,
-        flavor: game.i18n.localize("PF1.ModifierType.base"),
+        flavor: _loc("PF1.ModifierType.base"),
         builtIn: true,
       }),
       new pf1.models.components.MetaChange({
@@ -2086,7 +2086,7 @@ export class BaseCharacterModel extends BaseActorModel {
         target: "carryMult",
         type: "untyped",
         priority: 1_000,
-        flavor: game.i18n.localize("PF1.Custom"),
+        flavor: _loc("PF1.Custom"),
         builtIn: true,
       }),
     );
@@ -2098,7 +2098,7 @@ export class BaseCharacterModel extends BaseActorModel {
         formula: ac,
         target: "nac",
         type: "untyped",
-        flavor: game.i18n.format("PF1.CustomBonusType", { type: game.i18n.localize("PF1.NaturalArmor") }),
+        flavor: _loc("PF1.CustomBonusType", { type: _loc("PF1.NaturalArmor") }),
         builtIn: true,
       }),
     );
@@ -2165,7 +2165,7 @@ export class BaseCharacterModel extends BaseActorModel {
           formula: flyValue,
           target: "skill.fly",
           type: "racial",
-          flavor: game.i18n.localize("PF1.Movement.FlyManeuverability.Label"),
+          flavor: _loc("PF1.Movement.FlyManeuverability.Label"),
         }),
       );
     }
@@ -2178,7 +2178,7 @@ export class BaseCharacterModel extends BaseActorModel {
         target: "skill.clm",
         type: "racial",
         priority: -1,
-        flavor: game.i18n.localize("PF1.Movement.Mode.climb"),
+        flavor: _loc("PF1.Movement.Mode.climb"),
       }),
       new pf1.models.components.MetaChange({
         formula: "(min(1, @attributes.speed.swim.total) * 8)",
@@ -2186,7 +2186,7 @@ export class BaseCharacterModel extends BaseActorModel {
         target: "skill.swm",
         type: "racial",
         priority: -1,
-        flavor: game.i18n.localize("PF1.Movement.Mode.swim"),
+        flavor: _loc("PF1.Movement.Mode.swim"),
       }),
       // Negative level to skills
       new pf1.models.components.MetaChange({
@@ -2194,7 +2194,7 @@ export class BaseCharacterModel extends BaseActorModel {
         operator: "add",
         target: "skills",
         type: "untypedPerm",
-        flavor: game.i18n.localize("PF1.NegativeLevels"),
+        flavor: _loc("PF1.NegativeLevels"),
         builtIn: true,
       }),
       // Wound Threshold to all skills
@@ -2204,7 +2204,7 @@ export class BaseCharacterModel extends BaseActorModel {
         operator: "add",
         target: "skills",
         type: "untyped",
-        flavor: game.i18n.localize("PF1.WoundThreshold"),
+        flavor: _loc("PF1.WoundThreshold"),
         builtIn: true,
       }),
       // Add size bonuses to various attributes
@@ -2213,7 +2213,7 @@ export class BaseCharacterModel extends BaseActorModel {
         formula: "lookup(@size + 1, 0, " + Object.values(pf1.config.sizeMods).join(", ") + ")",
         target: "ac",
         type: "size",
-        flavor: game.i18n.localize("PF1.ModifierType.size"),
+        flavor: _loc("PF1.ModifierType.size"),
         builtIn: true,
         priority: -1_000,
       }),
@@ -2222,7 +2222,7 @@ export class BaseCharacterModel extends BaseActorModel {
         formula: "lookup(@size + 1, 0, " + Object.values(pf1.config.sizeStealthMods).join(", ") + ")",
         target: "skill.ste",
         type: "size",
-        flavor: game.i18n.localize("PF1.ModifierType.size"),
+        flavor: _loc("PF1.ModifierType.size"),
         builtIn: true,
         priority: -1_000,
       }),
@@ -2231,7 +2231,7 @@ export class BaseCharacterModel extends BaseActorModel {
         formula: "lookup(@size + 1, 0, " + Object.values(pf1.config.sizeFlyMods).join(", ") + ")",
         target: "skill.fly",
         type: "size",
-        flavor: game.i18n.localize("PF1.ModifierType.size"),
+        flavor: _loc("PF1.ModifierType.size"),
         builtIn: true,
         priority: -1_000,
       }),
@@ -2240,7 +2240,7 @@ export class BaseCharacterModel extends BaseActorModel {
         formula: "lookup(@size + 1, 0, " + Object.values(pf1.config.sizeSpecialMods).join(", ") + ")",
         target: "cmd",
         type: "size",
-        flavor: game.i18n.localize("PF1.ModifierType.size"),
+        flavor: _loc("PF1.ModifierType.size"),
         builtIn: true,
         priority: -1_000,
       }),
@@ -2259,7 +2259,7 @@ export class BaseCharacterModel extends BaseActorModel {
           formula: `ifelse(gt(@abilities.${key}.base + ${lookupStatement}, 0), ${lookupStatement}, -@abilities.${key}.base + 1)`,
           target: key,
           type: "untyped",
-          flavor: game.i18n.localize("PF1.Age"),
+          flavor: _loc("PF1.Age"),
           priority: 0,
         }),
       );
@@ -2272,7 +2272,7 @@ export class BaseCharacterModel extends BaseActorModel {
           formula: this.details.bonusSkillRankFormula,
           target: "bonusSkillRanks",
           type: "untyped",
-          flavor: game.i18n.localize("PF1.Skill.Rank.BonusFormula"),
+          flavor: _loc("PF1.Skill.Rank.BonusFormula"),
         }),
       );
     }
@@ -2286,7 +2286,7 @@ export class BaseCharacterModel extends BaseActorModel {
           target: "mhp",
           type: "untyped",
           priority: -750,
-          flavor: game.i18n.localize("PF1.NegativeLevels"),
+          flavor: _loc("PF1.NegativeLevels"),
           builtIn: true,
         }),
         new pf1.models.components.MetaChange({
@@ -2295,7 +2295,7 @@ export class BaseCharacterModel extends BaseActorModel {
           target: "vigor",
           type: "untyped",
           priority: -750,
-          flavor: game.i18n.localize("PF1.NegativeLevels"),
+          flavor: _loc("PF1.NegativeLevels"),
           builtIn: true,
         }),
       );
@@ -2366,14 +2366,14 @@ export class BaseCharacterModel extends BaseActorModel {
             formula: fcb,
             target: "mhp",
             type: "untypedPerm",
-            flavor: game.i18n.format("PF1.SourceInfoSkillRank_ClassFC", { className: source.name }),
+            flavor: _loc("PF1.SourceInfoSkillRank_ClassFC", { className: source.name }),
             builtIn: true,
           }),
           new pf1.models.components.MetaChange({
             formula: fcb,
             target: "vigor",
             type: "untypedPerm",
-            flavor: game.i18n.format("PF1.SourceInfoSkillRank_ClassFC", { className: source.name }),
+            flavor: _loc("PF1.SourceInfoSkillRank_ClassFC", { className: source.name }),
             builtIn: true,
           }),
         );
@@ -2547,7 +2547,7 @@ export class BaseCharacterModel extends BaseActorModel {
     // Reduce final speed under certain circumstances
     {
       let reducedSpeed = false;
-      const sInfo = { name: "", value: game.i18n.localize("PF1.ReducedMovementSpeed") };
+      const sInfo = { name: "", value: _loc("PF1.ReducedMovementSpeed") };
 
       // from encumbrance
       const encLevel = this.attributes.encumbrance.level;
@@ -2556,13 +2556,13 @@ export class BaseCharacterModel extends BaseActorModel {
         if (encLevel >= encLevels.heavy) {
           if (!chFlags.has("noHeavyEncumbrance")) {
             reducedSpeed = true;
-            sInfo.name = game.i18n.localize("PF1.Encumbrance.Heavy");
+            sInfo.name = _loc("PF1.Encumbrance.Heavy");
           }
         }
         else if (encLevel >= encLevels.medium) {
           if (!chFlags.has("noMediumEncumbrance")) {
             reducedSpeed = true;
-            sInfo.name = game.i18n.localize("PF1.Encumbrance.Medium");
+            sInfo.name = _loc("PF1.Encumbrance.Medium");
           }
         }
       }
@@ -2572,12 +2572,12 @@ export class BaseCharacterModel extends BaseActorModel {
       // Wearing heavy armor
       if (armor.type === pf1.config.armorTypes.heavy && !chFlags.has("heavyArmorFullSpeed")) {
         reducedSpeed = true;
-        sInfo.name = game.i18n.localize("PF1.Subtypes.Item.equipment.armor.Types.heavy");
+        sInfo.name = _loc("PF1.Subtypes.Item.equipment.armor.Types.heavy");
       }
       // Wearing medium armor
       else if (armor.type === pf1.config.armorTypes.medium && !chFlags.has("mediumArmorFullSpeed")) {
         reducedSpeed = true;
-        sInfo.name = game.i18n.localize("PF1.Subtypes.Item.equipment.armor.Types.medium");
+        sInfo.name = _loc("PF1.Subtypes.Item.equipment.armor.Types.medium");
       }
 
       const movement = this.attributes.speed;
@@ -2736,7 +2736,7 @@ export class BaseCharacterModel extends BaseActorModel {
 
     // Get base
     const base = this.attributes.savingThrows[saveId]?.base;
-    if (base) parts.push(`${base}[${game.i18n.localize("PF1.ModifierType.base")}]`);
+    if (base) parts.push(`${base}[${_loc("PF1.ModifierType.base")}]`);
 
     // Add changes
     const changes = actor.changes.filter((c) => ["allSavingThrows", saveId].includes(c.target));
@@ -2780,7 +2780,7 @@ export class BaseCharacterModel extends BaseActorModel {
       ...options,
       parts,
       rollData,
-      flavor: game.i18n.format("PF1.SavingThrow.RollLabel", { save: label }),
+      flavor: _loc("PF1.SavingThrow.RollLabel", { save: label }),
       subject: { save: saveId },
       notes,
       speaker: ChatMessage.implementation.getSpeaker({ actor, token }),
@@ -2859,7 +2859,7 @@ export class BaseCharacterModel extends BaseActorModel {
 
     // Spell Resistance
     if (this.attributes.sr.total > 0) {
-      notes.misc.push({ text: game.i18n.format("PF1.SpellResistance.Note", { value: this.attributes.sr.total }) });
+      notes.misc.push({ text: _loc("PF1.SpellResistance.Note", { value: this.attributes.sr.total }) });
     }
 
     return notes;
@@ -2913,12 +2913,12 @@ export class BaseCharacterModel extends BaseActorModel {
     // BUG: All incorrectly clumped with ER
     if (this.traits.di.total.size) {
       const values = [...this.traits.di.names];
-      erNotes.push(...values.map((o) => ({ text: game.i18n.format("PF1.ImmuneTo", { immunity: o }) })));
+      erNotes.push(...values.map((o) => ({ text: _loc("PF1.ImmuneTo", { immunity: o }) })));
     }
     // Damage Vulnerability
     if (this.traits.dv.total.size) {
       const values = [...this.traits.dv.names];
-      erNotes.push(...values.map((o) => ({ text: game.i18n.format("PF1.VulnerableTo", { vulnerability: o }) })));
+      erNotes.push(...values.map((o) => ({ text: _loc("PF1.VulnerableTo", { vulnerability: o }) })));
     }
 
     // Conditions
@@ -3152,7 +3152,7 @@ export class BaseCharacterModel extends BaseActorModel {
               const positive = value > 0;
               const color = positive ? conf.color.positive : conf.color.negative;
               labels.push({
-                label: game.i18n.format(conf.label, { value: formatter(value) }),
+                label: _loc(conf.label, { value: formatter(value) }),
                 positive,
                 color,
                 value,
@@ -3168,7 +3168,7 @@ export class BaseCharacterModel extends BaseActorModel {
           const positive = diff < 0;
           const color = positive ? conf.color.positive : conf.color.negative;
           labels.push({
-            label: game.i18n.format(conf.label, { value: formatter(diff) }),
+            label: _loc(conf.label, { value: formatter(diff) }),
             positive,
             color,
             value: diff,
@@ -3185,7 +3185,7 @@ export class BaseCharacterModel extends BaseActorModel {
                 const positive = diff < 0;
                 const color = positive ? conf.color.positive : conf.color.negative;
                 labels.push({
-                  label: game.i18n.format(conf.label, { value: formatter(diff), ability: ablName }),
+                  label: _loc(conf.label, { value: formatter(diff), ability: ablName }),
                   positive,
                   color,
                   value: diff,
@@ -3389,7 +3389,7 @@ export class BaseCharacterModel extends BaseActorModel {
   getSourceDetails(path) {
     const sources = super.getSourceDetails(path);
 
-    const baseLabel = game.i18n.localize("PF1.ModifierType.base");
+    const baseLabel = _loc("PF1.ModifierType.base");
 
     // Add base values to certain bonuses
     if (this.constructor.BASE_10_VALUES.has(path)) {
@@ -3413,13 +3413,13 @@ export class BaseCharacterModel extends BaseActorModel {
         case "mod":
           if (abl.damage > 0) {
             sources.push({
-              name: game.i18n.localize("PF1.AbilityScore.Damage"),
+              name: _loc("PF1.AbilityScore.Damage"),
               value: -Math.floor(Math.abs(abl.damage) / 2),
             });
           }
           if (abl.userPenalty > 0) {
             sources.push({
-              name: game.i18n.localize("PF1.AbilityScore.Penalty"),
+              name: _loc("PF1.AbilityScore.Penalty"),
               value: -Math.floor(Math.abs(abl.userPenalty) / 2),
             });
           }

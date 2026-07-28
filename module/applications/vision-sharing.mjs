@@ -66,8 +66,8 @@ export class VisionSharingSheet extends HandlebarsApplicationMixin(DocumentSheet
    * @hidden
    */
   get title() {
-    let title = game.i18n.localize("PF1.Application.VisionSharing.Label") + `: ${this.actor.name}`;
-    if (this.actor.token) title += "[" + game.i18n.localize("DOCUMENT.Token") + "]";
+    let title = _loc("PF1.Application.VisionSharing.Label") + `: ${this.actor.name}`;
+    if (this.actor.token) title += "[" + _loc("DOCUMENT.Token") + "]";
     return title;
   }
 

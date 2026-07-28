@@ -240,7 +240,7 @@ export class BaseFilter {
     return {
       id: this.id,
       template: this.constructor.TEMPLATE,
-      label: this.constructor.localizeLabel ? game.i18n.localize(this.constructor.label) : this.constructor.label,
+      label: this.constructor.localizeLabel ? _loc(this.constructor.label) : this.constructor.label,
       active: this.active,
       activeCount: this.activeChoiceCount,
       choices: this.choices?.contents ?? [],

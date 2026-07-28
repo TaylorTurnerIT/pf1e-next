@@ -754,9 +754,9 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   }
 
   LABELS = {
-    haste: game.i18n.localize("PF1.ChangeFlags.haste"),
-    rapidShot: game.i18n.localize("PF1.ChangeFlags.rapidShot"),
-    manyshot: game.i18n.localize("PF1.ChangeFlags.manyshot"),
+    haste: _loc("PF1.ChangeFlags.haste"),
+    rapidShot: _loc("PF1.ChangeFlags.rapidShot"),
+    manyshot: _loc("PF1.ChangeFlags.manyshot"),
   };
 
   _toggleExtraAttack(type, enabled = true) {
@@ -960,7 +960,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     /** @type {pf1.documents.ItemPF<pf1.models.item.AmmoModel>} */
     const ammo = this.actor.items.get(ammoId);
     ui.notifications.success("PF1.Application.ActionUse.SetAllAmmo", {
-      format: { ammo: ammo?.name || game.i18n.localize("PF1.Application.ActionUse.NoAmmo") },
+      format: { ammo: ammo?.name || _loc("PF1.Application.ActionUse.NoAmmo") },
     });
 
     this.render({ parts: ["main"] });

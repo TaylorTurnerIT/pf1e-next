@@ -177,7 +177,7 @@ export function getBuffTargets(type, { actor, item } = {}) {
     else subLabel = books[subKey]?.label || subKey;
 
     const fullKey = category ? `${key}.${category}` : key;
-    const mainLabel = game.i18n.localize(
+    const mainLabel = _loc(
       {
         "dc.school": "PF1.DC.Abbr",
         "concentration.book": "PF1.Concentration.Label",
@@ -199,7 +199,7 @@ export function getBuffTargets(type, { actor, item } = {}) {
   // Concentration Actions Targets
   for (const [key, label] of Object.entries(pf1.registry.actions.concentration.getLabels())) {
     buffTargets[`concentration.action.${key}`] = {
-      label: `${game.i18n.localize("PF1.Concentration.Label")} — ${label}`,
+      label: `${_loc("PF1.Concentration.Label")} — ${label}`,
       category: "spell",
       valid: allowSpells,
     };
@@ -497,13 +497,13 @@ export function cullEmpty(obj, _path = "") {
 export function formatAlignmentChange(alignmentChange) {
   switch (alignmentChange.type) {
     case "absolute":
-      return game.i18n.format("PF1.SetTo", {
+      return _loc("PF1.SetTo", {
         value: pf1.config.alignments[alignmentChange.value] || alignmentChange.value,
       });
 
     case "relative":
-      return game.i18n.format(`PF1.Application.AlignmentChangeEditor.ShiftedBy.${alignmentChange.step}`, {
-        value: game.i18n.localize(`PF1.Alignments.${alignmentChange.value}`),
+      return _loc(`PF1.Application.AlignmentChangeEditor.ShiftedBy.${alignmentChange.step}`, {
+        value: _loc(`PF1.Alignments.${alignmentChange.value}`),
       });
   }
 }
@@ -556,6 +556,6 @@ export function getUniqueId(collection, id = foundry.utils.randomID(), ids = new
 }
 
 export function toInfinity(n) {
-  if (!Number.isNaN(n) && !Number.isFinite(n)) return game.i18n.localize("PF1.Infinite");
+  if (!Number.isNaN(n) && !Number.isFinite(n)) return _loc("PF1.Infinite");
   return n;
 }

@@ -307,7 +307,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
       context.biographyHTML = await CONFIG.ux.TextEditor.enrichHTML(bio, enrichOptions);
     }
     else {
-      const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoDescription") + "</p>";
+      const noDesc = "<p class='placeholder'>" + _loc("PF1.NoDescription") + "</p>";
       context.biographyHTML = noDesc;
     }
   }
@@ -331,7 +331,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
       context.notesHTML = await CONFIG.ux.TextEditor.enrichHTML(notes, enrichOptions);
     }
     else {
-      const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoNotes") + "</p>";
+      const noDesc = "<p class='placeholder'>" + _loc("PF1.NoNotes") + "</p>";
       context.notesHTML = noDesc;
     }
 
@@ -442,9 +442,9 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
 
     if (context.editable) {
       const restrictions = [];
-      const labelSchool = game.i18n.localize("PF1.School");
-      const labelSubschool = game.i18n.localize("PF1.Subschool");
-      const labelDescriptor = game.i18n.localize("PF1.Descriptor");
+      const labelSchool = _loc("PF1.School");
+      const labelSubschool = _loc("PF1.Subschool");
+      const labelDescriptor = _loc("PF1.Descriptor");
       for (const [key, label] of Object.entries(pf1.config.spellSchools)) {
         restrictions.push({ value: key, label, group: labelSchool });
       }
@@ -517,7 +517,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
       const allClasses = this.actor.itemTypes.class
         .map((cls) => [cls.system.tag, cls.name])
         .sort(([_0, a], [_1, b]) => collator.compare(a, b));
-      allClasses.unshift(["_hd", game.i18n.localize("PF1.HitDie.one")]);
+      allClasses.unshift(["_hd", _loc("PF1.HitDie.one")]);
       context.classList = Object.fromEntries(allClasses);
     }
 
@@ -579,7 +579,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
         default:
           if (value.total > 0) {
             const [distance, units] = pf1.utils.convertDistance(value.total);
-            const range = game.i18n.format("PF1.Range.Format", {
+            const range = _loc("PF1.Range.Format", {
               distance,
               units: pf1.config.measureUnitsShort[units],
             });
@@ -709,7 +709,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
     const invalidLevelData = {
       id: "level-invalid",
       level: 99,
-      label: game.i18n.localize("PF1.Unknown"),
+      label: _loc("PF1.Unknown"),
       valid: false,
       items: [],
     };
@@ -913,8 +913,8 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
       dragPush: pf1.utils.i18n.numberFormat(heavy * 5),
       value: encumbrance.carriedWeight,
       carryLabel: pf1.settings.weight.metric
-        ? game.i18n.format("PF1.CarryLabelKg", { kg: pf1.utils.i18n.numberFormat(carriedWeight) })
-        : game.i18n.format("PF1.Carry.Label", { lbs: pf1.utils.i18n.numberFormat(carriedWeight) }),
+        ? _loc("PF1.CarryLabelKg", { kg: pf1.utils.i18n.numberFormat(carriedWeight) })
+        : _loc("PF1.Carry.Label", { lbs: pf1.utils.i18n.numberFormat(carriedWeight) }),
     };
   }
 

@@ -159,7 +159,7 @@ export class ChatAttack {
       {
         notes: this.effectNotes,
         css: "effect-notes",
-        header: game.i18n.localize("PF1.CardNotes.effect.many"),
+        header: _loc("PF1.CardNotes.effect.many"),
       },
     );
 
@@ -194,9 +194,9 @@ export class ChatAttack {
         const critConfirm = this.action.critConfirmBonus;
         const parsedConfirmResult = RollPF.parse(critConfirm);
         if (parsedConfirmResult.length > 1)
-          extraParts.push(`(${critConfirm})[${game.i18n.localize("PF1.Critical.Confirm")}]`);
+          extraParts.push(`(${critConfirm})[${_loc("PF1.Critical.Confirm")}]`);
         else if (parsedConfirmResult[0].flavor) extraParts.push(critConfirm);
-        else extraParts.push(`${critConfirm}[${game.i18n.localize("PF1.Critical.Confirm")}]`);
+        else extraParts.push(`${critConfirm}[${_loc("PF1.Critical.Confirm")}]`);
       }
 
       extraChanges.push(...actor.changes.filter((c) => c.target === "critConfirm"));
@@ -212,7 +212,7 @@ export class ChatAttack {
     // Add broken penalty
     const broken = this.rollData.item.broken;
     if (broken && !critical) {
-      const label = game.i18n.localize("PF1.Broken");
+      const label = _loc("PF1.Broken");
       extraParts.push(`-2[${label}]`);
     }
 
@@ -222,7 +222,7 @@ export class ChatAttack {
         // Defense DC
         this.critConfirm = this.actionUse?.getDefenseDC(this.attack) ?? RollPF.safeRollSync("0");
         this.critConfirm.armorAsDR = true;
-        this.critConfirm.options.flavor = game.i18n.localize("PF1.Critical.Label");
+        this.critConfirm.options.flavor = _loc("PF1.Critical.Label");
         noAttack = true;
       }
     }
@@ -271,7 +271,7 @@ export class ChatAttack {
       }
 
       // Add tooltip
-      roll.options.flavor = critical ? game.i18n.localize("PF1.Critical.Confirm") : this.label;
+      roll.options.flavor = critical ? _loc("PF1.Critical.Confirm") : this.label;
     }
   }
 
@@ -303,10 +303,10 @@ export class ChatAttack {
     // Add normal data
     if (!flavor) {
       if (critical) {
-        flavor = game.i18n.localize("PF1.Damage.Critical");
+        flavor = _loc("PF1.Damage.Critical");
       }
       else {
-        flavor = this.isHealing ? game.i18n.localize("PF1.Heal.Label") : game.i18n.localize("PF1.Damage.Label");
+        flavor = this.isHealing ? _loc("PF1.Heal.Label") : _loc("PF1.Damage.Label");
       }
     }
 
@@ -323,14 +323,14 @@ export class ChatAttack {
     // Handle minimum damage rule
     if (!this.isHealing && totalDamage < 1) {
       totalDamage = 1;
-      flavor = game.i18n.localize("PF1.Nonlethal");
+      flavor = _loc("PF1.Nonlethal");
       this.nonlethal = true;
     }
 
     // Handle nonlethal attacks
     if (this.rollData.action.nonlethal || this.action.item.system.properties?.has("nnl")) {
       this.nonlethal = true;
-      flavor = game.i18n.localize("PF1.Nonlethal");
+      flavor = _loc("PF1.Nonlethal");
     }
 
     // Finalize data
@@ -369,7 +369,7 @@ export class ChatAttack {
 
     // Misfire
     if (this.ammo?.misfire) {
-      let label = game.i18n.localize("PF1.Misfire");
+      let label = _loc("PF1.Misfire");
       const explosionRadius = this.action.item?.system.ammo?.explode ?? 0;
       if (explosionRadius) {
         const radius = pf1.utils.convertDistance(explosionRadius, "ft")[0];

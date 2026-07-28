@@ -92,7 +92,7 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
    * @type {string}
    */
   get title() {
-    let title = game.i18n.localize("PF1.Application.ChangeEditor.Label");
+    let title = _loc("PF1.Application.ChangeEditor.Label");
     title += ": " + this.item.name;
     if (this.actor) title += " – " + this.actor.name;
     return title;
@@ -270,14 +270,14 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
     if (el.classList.contains("simple")) {
       if (!roll.isDeterministic || formula.includes("@")) {
         el.dataset.tooltip = "PF1.Warning.FormulaMustBeSimple";
-        el.setCustomValidity(game.i18n.localize("PF1.Warning.FormulaMustBeSimple"));
+        el.setCustomValidity(_loc("PF1.Warning.FormulaMustBeSimple"));
       }
     }
     // Deterministic formulas must be deterministic
     else if (el.classList.contains("deterministic")) {
       if (!roll.isDeterministic) {
         el.dataset.tooltip = "PF1.Warning.FormulaMustBeDeterministic";
-        el.setCustomValidity(game.i18n.localize("PF1.Warning.FormulaMustBeDeterministic"));
+        el.setCustomValidity(_loc("PF1.Warning.FormulaMustBeDeterministic"));
       }
     }
   }
@@ -372,7 +372,7 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
     if (event.detail > 1) return; // Ignore repeated clicks
     const id = event.button === 2 ? this.change.id : this.change.uuid;
     const type = event.button === 2 ? "id" : "uuid";
-    const label = game.i18n.localize("PF1.Changes.one");
+    const label = _loc("PF1.Changes.one");
     game.clipboard.copyPlainText(id);
     ui.notifications.info("DOCUMENT.IdCopiedClipboard", { format: { label, type, id } });
   }

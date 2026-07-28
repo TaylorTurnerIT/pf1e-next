@@ -215,13 +215,13 @@ function parseDuration(duration) {
     switch (unit?.[0]?.toLowerCase()) {
       default:
       case "r":
-        return game.i18n.localize("PF1.Time.Period.round.Label");
+        return _loc("PF1.Time.Period.round.Label");
       case "s":
-        return game.i18n.localize("PF1.Time.Period.second.Label");
+        return _loc("PF1.Time.Period.second.Label");
       case "h":
-        return game.i18n.localize("PF1.Time.Period.hour.Label");
+        return _loc("PF1.Time.Period.hour.Label");
       case "m":
-        return game.i18n.localize("PF1.Time.Period.minute.Label");
+        return _loc("PF1.Time.Period.minute.Label");
     }
   })();
 
@@ -368,7 +368,7 @@ export function getRelevantActors(button, required = true) {
   }
 
   if (required && actors.length === 0) {
-    ui.notifications.error(game.i18n.localize("PF1.EnrichedText.Errors.NoActors"), { console: false });
+    ui.notifications.error(_loc("PF1.EnrichedText.Errors.NoActors"), { console: false });
     throw new Error("No valid actors found.");
   }
 
@@ -390,20 +390,20 @@ export function generateTooltip(el, { prefix, ...allowed } = {}) {
 
   if (name) tooltip.push(name);
   if (roll) {
-    if (/d\d+/.test(roll)) tooltip.push(game.i18n.localize("PF1.Roll.Label") + `: ${roll}`);
-    else tooltip.push(game.i18n.format("PF1.TakeX", { number: roll }));
+    if (/d\d+/.test(roll)) tooltip.push(_loc("PF1.Roll.Label") + `: ${roll}`);
+    else tooltip.push(_loc("PF1.TakeX", { number: roll }));
   }
   else if (formula) {
     const fel = document.createElement("code");
     fel.textContent = formula;
     tooltip.push(fel.outerHTML);
   }
-  if (level) tooltip.push(game.i18n.localize("PF1.Level") + `: ${level}`);
-  if (bonus) tooltip.push(game.i18n.localize("PF1.Bonus") + `: ${bonus}`);
-  if (speaker || as === "speaker") tooltip.push(game.i18n.localize("PF1.EnrichedText.AsSpeaker"));
+  if (level) tooltip.push(_loc("PF1.Level") + `: ${level}`);
+  if (bonus) tooltip.push(_loc("PF1.Bonus") + `: ${bonus}`);
+  if (speaker || as === "speaker") tooltip.push(_loc("PF1.EnrichedText.AsSpeaker"));
   if (allowed.card) {
-    if (card) tooltip.push(game.i18n.localize("PF1.EnrichedText.AsCard"));
-    else tooltip.push(game.i18n.localize("PF1.EnrichedText.Direct"));
+    if (card) tooltip.push(_loc("PF1.EnrichedText.AsCard"));
+    else tooltip.push(_loc("PF1.EnrichedText.Direct"));
   }
 
   if (tooltip.length) el.dataset.tooltip = tooltip.join("<br>");
@@ -554,7 +554,7 @@ export function onUse(event, target) {
     });
 
     if (!item) {
-      const msg = game.i18n.format("PF1.Warning.NoItemOnActor", { actor: actor.name, item: itemName });
+      const msg = _loc("PF1.Warning.NoItemOnActor", { actor: actor.name, item: itemName });
       ui.notifications.warn(msg, { console: false });
       console.warn("PF1 | @Use |", msg, actor);
       continue;
@@ -572,7 +572,7 @@ export function onUse(event, target) {
       });
 
       if (!itemAction) {
-        const msg = game.i18n.format("PF1.Warning.NoActionInItem", { item: item.name, action: actionIdent });
+        const msg = _loc("PF1.Warning.NoActionInItem", { item: item.name, action: actionIdent });
         ui.notifications.warn(msg, { console: false });
         console.warn("PF1 | @Use |", msg, actor);
         continue;
@@ -619,7 +619,7 @@ export function onUseContextMenu(event, target) {
     }
 
     if (!item) {
-      const msg = game.i18n.format("PF1.Warning.NoItemOnActor", { actor: actor.name, item: itemIdentifier });
+      const msg = _loc("PF1.Warning.NoItemOnActor", { actor: actor.name, item: itemIdentifier });
       ui.notifications.warn(msg, { console: false });
       console.warn("PF1 | @Use |", msg, actor);
       return;
@@ -683,7 +683,7 @@ export function onAction(event, target) {
   const item = msg.itemSource;
 
   if (!item) {
-    const warn = game.i18n.format("PF1.EnrichedText.Errors.NoItemInMessage");
+    const warn = _loc("PF1.EnrichedText.Errors.NoItemInMessage");
     ui.notifications.warn(warn, { console: false });
     return void console.warn("PF1 | @Action |", warn, msg);
   }
@@ -692,7 +692,7 @@ export function onAction(event, target) {
   const actor = item.actor;
 
   if (!action) {
-    const msg = game.i18n.format("PF1.Warning.NoActionInItem", { item: item.name, actor: actor.name });
+    const msg = _loc("PF1.Warning.NoActionInItem", { item: item.name, actor: actor.name });
     ui.notifications.warn(msg, { console: false });
     return void console.warn("PF1 | @Action |", msg, actor);
   }
@@ -715,7 +715,7 @@ export function onActionContextMenu(event, target) {
   const item = msg.itemSource;
 
   if (!item) {
-    const warn = game.i18n.format("PF1.EnrichedText.Errors.NoItemInMessage");
+    const warn = _loc("PF1.EnrichedText.Errors.NoItemInMessage");
     ui.notifications.warn(warn, { console: false });
     return void console.warn("PF1 | @Action |", warn, msg);
   }
@@ -724,7 +724,7 @@ export function onActionContextMenu(event, target) {
   const actor = item.actor;
 
   if (!action) {
-    const msg = game.i18n.format("PF1.Warning.NoActionInItem", { item: item.name, actor: actor.name });
+    const msg = _loc("PF1.Warning.NoActionInItem", { item: item.name, actor: actor.name });
     ui.notifications.warn(msg, { console: false });
     return void console.warn("PF1 | @Action |", msg, actor);
   }
@@ -772,7 +772,7 @@ export async function onHealth(event, target) {
       for (const actor of actors) {
         // Roll card
         const tname = actor.token?.name ?? actor.name;
-        pf1.chat.command(command, formula, game.i18n.format("PF1.EnrichedText.Subject", { name: tname }), {
+        pf1.chat.command(command, formula, _loc("PF1.EnrichedText.Subject", { name: tname }), {
           rollData: targetRollData ? actor.getRollData() : rollData,
           speaker: speakerData,
         });
@@ -917,7 +917,7 @@ export async function onApply(event, target) {
 
   const item = await fromUuid(uuid);
   if (!item) {
-    const warn = game.i18n.localize("PF1.EnrichedText.Errors.ItemNotFound");
+    const warn = _loc("PF1.EnrichedText.Errors.ItemNotFound");
     ui.notifications.warn(warn, { console: false });
     return void console.error("PF1 | @Apply |", warn, uuid);
   }
@@ -925,7 +925,7 @@ export async function onApply(event, target) {
   // TODO: Support more types (race, class, and few others should never be here)
   if (item.type !== "buff") {
     return void ui.notifications.error(
-      game.i18n.format("PF1.EnrichedText.Errors.UnsupportedItemType", { type: item.type }),
+      _loc("PF1.EnrichedText.Errors.UnsupportedItemType", { type: item.type }),
     );
   }
 
@@ -1071,7 +1071,7 @@ export const enrichers = [
       if (label) a.append(label);
 
       if (item) {
-        a.dataset.name = `${game.i18n.localize("DOCUMENT.Item")}: ${item.name}`;
+        a.dataset.name = `${_loc("DOCUMENT.Item")}: ${item.name}`;
         a.dataset.uuid = item.uuid;
         if (!label) a.append(item.name);
 
@@ -1138,14 +1138,14 @@ export const enrichers = [
         a.append(label);
       }
       else {
-        const title = dc?.length ? game.i18n.format("PF1.Chat.Buttons.Save", { type: name, dc }) : name;
+        const title = dc?.length ? _loc("PF1.Chat.Buttons.Save", { type: name, dc }) : name;
         a.append(title);
       }
 
       a.dataset.type = save;
       if (dc?.length) a.dataset.sensitiveLabel = name;
 
-      generateTooltip(a, { prefix: game.i18n.format("PF1.SavingThrow.RollLabel", { save: name }) });
+      generateTooltip(a, { prefix: _loc("PF1.SavingThrow.RollLabel", { save: name }) });
       setIcon(a, "fa-solid fa-shield-halved");
 
       return a;
@@ -1185,7 +1185,7 @@ export const enrichers = [
       }
       else {
         if (act) name = act.name;
-        const title = dc?.length ? game.i18n.format("PF1.Chat.Buttons.Save", { type: name, dc }) : name;
+        const title = dc?.length ? _loc("PF1.Chat.Buttons.Save", { type: name, dc }) : name;
         a.append(title);
       }
       if (dc?.length) a.dataset.sensitiveLabel = name;
@@ -1236,7 +1236,7 @@ export const enrichers = [
       }
       else {
         if (act) name = act.name;
-        const title = dc?.length ? game.i18n.format("PF1.Chat.Buttons.Save", { type: name, dc }) : name;
+        const title = dc?.length ? _loc("PF1.Chat.Buttons.Save", { type: name, dc }) : name;
         a.append(title);
       }
       if (dc?.length) a.dataset.sensitiveLabel = name;
@@ -1352,12 +1352,12 @@ export const enrichers = [
       if (label) a.append(label);
       else {
         a.append(
-          game.i18n.format("PF1.EnrichedText.Health.Format", {
+          _loc("PF1.EnrichedText.Health.Format", {
             value: formula,
             mod: a.dataset.nonlethal
-              ? game.i18n.localize("PF1.EnrichedText.Health.NL")
+              ? _loc("PF1.EnrichedText.Health.NL")
               : (a.dataset.wounds
-                  ? game.i18n.localize("PF1.EnrichedText.Health.Wounds")
+                  ? _loc("PF1.EnrichedText.Health.Wounds")
                   : ""),
           }),
         );
@@ -1365,7 +1365,7 @@ export const enrichers = [
 
       generateTooltip(a, {
         card: true,
-        prefix: game.i18n.localize(command === "Heal" ? "PF1.Heal.Label" : "PF1.Damage.Label"),
+        prefix: _loc(command === "Heal" ? "PF1.Heal.Label" : "PF1.Damage.Label"),
       });
 
       const card = a.dataset.card === "true";
@@ -1402,8 +1402,8 @@ export const enrichers = [
 
       setIcon(a, "fa-solid fa-book");
 
-      const typeLabel = game.i18n.localize(browser.typeName);
-      const title = game.i18n.format("PF1.EnrichedText.Browse", { value: typeLabel });
+      const typeLabel = _loc(browser.typeName);
+      const title = _loc("PF1.EnrichedText.Browse", { value: typeLabel });
 
       if (label) a.append(label);
       else a.append(title);
@@ -1574,15 +1574,15 @@ export const enrichers = [
       }
       else if (a.dataset.remove) {
         setIcon(a, "fa-solid fa-minus");
-        a.dataset.tooltip = game.i18n.format("PF1.EnrichedText.Remove", { value: text });
+        a.dataset.tooltip = _loc("PF1.EnrichedText.Remove", { value: text });
       }
       else if (a.dataset.toggle) {
         setIcon(a, "fa-solid fa-plus-minus");
-        a.dataset.tooltip = game.i18n.format("PF1.EnrichedText.Toggle", { value: text });
+        a.dataset.tooltip = _loc("PF1.EnrichedText.Toggle", { value: text });
       }
       else {
         setIcon(a, "fa-solid fa-plus");
-        a.dataset.tooltip = game.i18n.format("PF1.EnrichedText.Add", { value: text });
+        a.dataset.tooltip = _loc("PF1.EnrichedText.Add", { value: text });
       }
 
       if (a.dataset.duration) {
@@ -1590,12 +1590,12 @@ export const enrichers = [
         if (!period) {
           // On parse failing, treat it as complex formula
           period = a.dataset.duration;
-          unit = game.i18n.localize("PF1.Time.Period.round.Label");
+          unit = _loc("PF1.Time.Period.round.Label");
         }
-        a.dataset.tooltip += "<br>" + game.i18n.format("PF1.EnrichedText.Condition.Duration", { unit, period });
-        text = game.i18n.format("PF1.ForDuration", {
+        a.dataset.tooltip += "<br>" + _loc("PF1.EnrichedText.Condition.Duration", { unit, period });
+        text = _loc("PF1.ForDuration", {
           subject: text,
-          duration: game.i18n.format("PF1.Time.Format", { value: period, unit }),
+          duration: _loc("PF1.Time.Format", { value: period, unit }),
         });
       }
 
@@ -1631,7 +1631,7 @@ export const enrichers = [
       const a = createElement({ click: true, handler: "draw", broken });
 
       if (table) {
-        a.dataset.name = `${game.i18n.localize("DOCUMENT.RollTable")}: ${table.name}`;
+        a.dataset.name = `${_loc("DOCUMENT.RollTable")}: ${table.name}`;
         a.dataset.ident = table.uuid;
 
         a.append(label || table.name);
@@ -1661,12 +1661,12 @@ export const enrichers = [
     if (source) {
       a.append(source.name);
       const pages = a.dataset.pages;
-      if (pages) a.append(" ", game.i18n.format("PF1.ContentSource.Pages", { pages }));
+      if (pages) a.append(" ", _loc("PF1.ContentSource.Pages", { pages }));
 
       // Tooltip
-      const tips = [game.i18n.localize("PF1.ContentSource.Info.ID") + ": " + source.id];
-      if (source.date) tips.push(game.i18n.localize("PF1.ContentSource.Info.Release") + ": " + source.date);
-      if (source.publisher) tips.push(game.i18n.localize("PF1.ContentSource.Info.Publisher") + ": " + source.publisher);
+      const tips = [_loc("PF1.ContentSource.Info.ID") + ": " + source.id];
+      if (source.date) tips.push(_loc("PF1.ContentSource.Info.Release") + ": " + source.date);
+      if (source.publisher) tips.push(_loc("PF1.ContentSource.Info.Publisher") + ": " + source.publisher);
       a.dataset.tooltip = tips.join("<br>");
     }
 

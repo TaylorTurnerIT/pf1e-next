@@ -142,7 +142,7 @@ export class ItemPF extends foundry.documents.Item {
       typeNameKey ||= CONFIG.Item.typeLabels?.[type];
       if (typeNameKey && game.i18n.has(typeNameKey)) baseNameKey = typeNameKey;
     }
-    const baseName = game.i18n.localize(baseNameKey);
+    const baseName = _loc(baseNameKey);
     let name = baseName;
     let index = 1;
     while (takenNames.has(name)) name = `${baseName} (${++index})`;
@@ -743,7 +743,7 @@ export class ItemPF extends foundry.documents.Item {
 
     if (!action) {
       ui.notifications.error("PF1.Warning.NoActionInItem", {
-        format: { item: this.name, action: actionId ?? game.i18n.localize("PF1.NonApplicable") },
+        format: { item: this.name, action: actionId ?? _loc("PF1.NonApplicable") },
       });
       throw new Error(`Could not find action by ID of "${actionId}"`);
     }
@@ -1168,7 +1168,7 @@ export class ItemPF extends foundry.documents.Item {
     );
 
     const typeLabelId = `PF1.Subtypes.Item.${this.type}.${this.subType}.one`;
-    labels.type = game.i18n.has(typeLabelId) ? game.i18n.localize(typeLabelId) : undefined;
+    labels.type = game.i18n.has(typeLabelId) ? _loc(typeLabelId) : undefined;
 
     // Get labels from model
     this.system.getLabels?.(labels, { actionId, rollData, isolated });
@@ -1263,10 +1263,10 @@ export class ItemPF extends foundry.documents.Item {
 
       const combatProps = [];
       // Add round info
-      combatProps.push({ text: game.i18n.format("PF1.Card.Combat.Round", { round: game.combat.round }) });
+      combatProps.push({ text: _loc("PF1.Card.Combat.Round", { round: game.combat.round }) });
 
       templateData.properties.push({
-        header: game.i18n.localize("PF1.Card.Combat.Header"),
+        header: _loc("PF1.Card.Combat.Header"),
         value: combatProps,
         css: "combat-properties",
       });
@@ -2176,10 +2176,10 @@ export class ItemPF extends foundry.documents.Item {
               {
                 name: ti.name,
                 uuid: ti.uuid,
-                type: game.i18n.localize(CONFIG.Item.typeLabels[ti.type]),
+                type: _loc(CONFIG.Item.typeLabels[ti.type]),
               },
             ],
-            header: game.i18n.localize("PF1.Dialog.DuplicateLink.Confirm"),
+            header: _loc("PF1.Dialog.DuplicateLink.Confirm"),
           };
 
           const msg = await foundry.applications.handlebars.renderTemplate(
@@ -3076,7 +3076,7 @@ export class ItemPF extends foundry.documents.Item {
     const sizeBonus = Object.values(isManeuver ? pf1.config.sizeSpecialMods : pf1.config.sizeMods)[rollData.size] || 0;
 
     // Add size bonus
-    if (sizeBonus !== 0) describePart(sizeBonus, game.i18n.localize("PF1.Size"), "size", -20);
+    if (sizeBonus !== 0) describePart(sizeBonus, _loc("PF1.Size"), "size", -20);
 
     const changeSources = action.attackSources;
 
@@ -3101,7 +3101,7 @@ export class ItemPF extends foundry.documents.Item {
       minimize: true,
     });
     if (bonusRoll.total !== 0)
-      describePart(bonusRoll.total, bonusRoll.flavor ?? game.i18n.localize("PF1.AttackRollBonus"), "untyped", -100);
+      describePart(bonusRoll.total, bonusRoll.flavor ?? _loc("PF1.AttackRollBonus"), "untyped", -100);
 
     const system = this.system;
 
@@ -3110,17 +3110,17 @@ export class ItemPF extends foundry.documents.Item {
     const virtualEnh = action.enhancementBonus ?? (system.masterwork ? 1 : 0);
     if (effectiveChanges.every((i) => !(i.type === "enh" && i.value > virtualEnh))) {
       if (Number.isFinite(action.enhancementBonus) && action.enhancementBonus !== 0) {
-        describePart(action.enhancementBonus, game.i18n.localize("PF1.Enhancement.Bonus"), "enh", -300, "enhancement");
+        describePart(action.enhancementBonus, _loc("PF1.Enhancement.Bonus"), "enh", -300, "enhancement");
       }
       else if (system.masterwork) {
-        describePart(1, game.i18n.localize("PF1.Masterwork"), "enh", -300, "masterwork");
+        describePart(1, _loc("PF1.Masterwork"), "enh", -300, "masterwork");
       }
     }
 
     // Add proficiency penalty
     try {
       if (!this.system.getProficiency(true)) {
-        describePart(-4, game.i18n.localize("PF1.Proficiency.Penalty"), "untyped", -500, undefined, true);
+        describePart(-4, _loc("PF1.Proficiency.Penalty"), "untyped", -500, undefined, true);
       }
     }
     catch {
@@ -3129,7 +3129,7 @@ export class ItemPF extends foundry.documents.Item {
 
     // Broken condition
     if (this.system.isBroken) {
-      describePart(-2, game.i18n.localize("PF1.Broken"), "untyped", -500, undefined, true);
+      describePart(-2, _loc("PF1.Broken"), "untyped", -500, undefined, true);
     }
 
     // Add secondary natural attack penalty
@@ -3138,7 +3138,7 @@ export class ItemPF extends foundry.documents.Item {
       const secondaryModifier = RollPF.safeRollSync(String(attackBonus), rollData).total ?? 0;
       describePart(
         secondaryModifier,
-        game.i18n.localize("PF1.NaturalAttack.Secondary"),
+        _loc("PF1.NaturalAttack.Secondary"),
         "untyped",
         -400,
         this.unsetFlag,

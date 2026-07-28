@@ -26,7 +26,7 @@ export class ClassSavingThrowFilter extends CheckboxFilter {
   /** @inheritDoc */
   prepareChoices() {
     this.choices = this.constructor.getChoicesFromConfig(pf1.config.classSavingThrows);
-    this.choices.set("none", { label: game.i18n.localize("PF1.None"), key: "none" });
+    this.choices.set("none", { label: _loc("PF1.None"), key: "none" });
   }
 
   /** @inheritDoc */

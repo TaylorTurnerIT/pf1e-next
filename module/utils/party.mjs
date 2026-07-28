@@ -315,7 +315,7 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
     }
     else {
       ui.notifications.info(
-        game.i18n.format("PF1.Application.PartyRest.Rested", {
+        _loc("PF1.Application.PartyRest.Rested", {
           people: config.actors.length,
           hours: pf1.utils.limitPrecision(config.hours, 1),
         }),

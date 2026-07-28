@@ -115,7 +115,7 @@ export class HauntSheetPF extends ActorSheetPF {
           context.notesHTML = await CONFIG.ux.TextEditor.enrichHTML(notes, enrichHTMLOptions);
         }
         else {
-          const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoNotes") + "</p>";
+          const noDesc = "<p class='placeholder'>" + _loc("PF1.NoNotes") + "</p>";
           context.notesHTML = noDesc;
         }
         break;
@@ -168,7 +168,7 @@ export class HauntSheetPF extends ActorSheetPF {
       evaluate: false,
     };
 
-    const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoDescription") + "</p>";
+    const noDesc = "<p class='placeholder'>" + _loc("PF1.NoDescription") + "</p>";
 
     const destruction = context.system.details?.destruction;
     const pDestruction = destruction

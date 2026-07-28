@@ -68,10 +68,10 @@ export async function getItem(options = {}) {
 
   // Provide nice basic title
   if (!options.window.title && !options.filterFunc && options.type) {
-    options.window.title = game.i18n.format("PF1.SelectSpecific", {
+    options.window.title = _loc("PF1.SelectSpecific", {
       specifier: options.subType
         ? pf1.config[`${options.type}Types`]?.[options.subType]
-        : game.i18n.localize(CONFIG.Item.typeLabels[options.type]),
+        : _loc(CONFIG.Item.typeLabels[options.type]),
     });
   }
 
@@ -124,7 +124,7 @@ export async function getNumber({
   );
 
   const options = {
-    window: { title: title || game.i18n.localize("PF1.Application.GetNumber.Title") },
+    window: { title: title || _loc("PF1.Application.GetNumber.Title") },
     classes: ["pf1", "get-number", ...classes],
     content,
     position: {

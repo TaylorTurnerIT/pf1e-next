@@ -113,7 +113,7 @@ export async function migrateWorld({
   // otherwise assume it's an error and allow migration to start anew.
   // Don't check for the setting to avoid migration state getting stuck, only trust the in-memory state
   if (needMigration && activeGM && !isActiveGM) {
-    return void ui.notifications.error(game.i18n.localize("PF1.Migration.InProgress"));
+    return void ui.notifications.error(_loc("PF1.Migration.InProgress"));
   }
 
   pf1.migrations.isMigrating = true;
@@ -436,7 +436,7 @@ export async function migrateCompendiums(
     }
     catch (err) {
       console.error(`PF1 | Migration | Pack: ${pack.collection}\nError:\n`, err);
-      _tracker?.recordError({ name: game.i18n.localize(pack.metadata.label), uuid: pack.metadata.id }, err);
+      _tracker?.recordError({ name: _loc(pack.metadata.label), uuid: pack.metadata.id }, err);
     }
 
     _tracker?.finishEntry(pack);
@@ -656,7 +656,7 @@ export async function migrateCompendium(
     }
     catch (err) {
       console.error(`PF1 | Migration | Pack: ${pack.collection}\nError:\n`, err);
-      _tracker?.recordError({ name: game.i18n.localize(pack.metadata.label), uuid: pack.metadata.id }, err);
+      _tracker?.recordError({ name: _loc(pack.metadata.label), uuid: pack.metadata.id }, err);
     }
 
     await updateProgressBar(updates.length);

@@ -55,7 +55,7 @@ export class ScriptCall extends CompactingMixin(ReplaceableSourceMixin(DocumentL
         readonly: true,
         initial: () => foundry.utils.randomID(8),
       }),
-      name: new fields.StringField({ required: true, initial: () => game.i18n.localize("PF1.ScriptCall.NewName") }),
+      name: new fields.StringField({ required: true, initial: () => _loc("PF1.ScriptCall.NewName") }),
       img: new fields.FilePathField({ ...optional, blank: false, categories: ["IMAGE"] }),
       type: new fields.StringField({ ...optional, blank: false, nullable: false, choices: ["script", "macro"] }),
       value: new fields.StringField({ required: true, nullable: false, blank: true }),
@@ -93,7 +93,7 @@ export class ScriptCall extends CompactingMixin(ReplaceableSourceMixin(DocumentL
 
     if (this.type === "macro") {
       const macro = fromUuidSync(this.value);
-      this.name = macro?.name || `${game.i18n.localize("PF1.Unknown")} (${game.i18n.localize("DOCUMENT.Macro")})`;
+      this.name = macro?.name || `${_loc("PF1.Unknown")} (${_loc("DOCUMENT.Macro")})`;
       this.img = macro?.img || "icons/svg/hazard.svg";
     }
   }

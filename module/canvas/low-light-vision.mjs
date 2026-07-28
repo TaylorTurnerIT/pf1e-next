@@ -14,8 +14,8 @@ export function addLowLightVisionToLightConfig(app, html) {
   /** @type {HTMLElement} */
   const el = bf.toFormGroup(
     {
-      label: game.i18n.localize("PF1.SETTINGS.DisableLLV.Label"),
-      hint: game.i18n.localize("PF1.SETTINGS.DisableLLV.Hint"),
+      label: _loc("PF1.SETTINGS.DisableLLV.Label"),
+      hint: _loc("PF1.SETTINGS.DisableLLV.Hint"),
     },
     {
       name: "flags.pf1.disableLowLight",
@@ -26,7 +26,7 @@ export function addLowLightVisionToLightConfig(app, html) {
   // Create containing fieldset
   const field = document.createElement("fieldset");
   const legend = document.createElement("legend");
-  legend.textContent = game.i18n.localize("PF1.Title");
+  legend.textContent = _loc("PF1.Title");
   field.append(legend, el);
 
   // Insert new checkbox

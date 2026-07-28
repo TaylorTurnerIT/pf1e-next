@@ -554,7 +554,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
           new pf1.models.components.MetaChange({
             target: clTarget,
             formula: "@attributes.hd.total",
-            flavor: game.i18n.localize("PF1.HitDie.one"),
+            flavor: _loc("PF1.HitDie.one"),
           }),
         );
       }
@@ -575,7 +575,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
       const ch = new pf1.models.components.MetaChange({
         target: clTarget,
         formula: this.cl.formula,
-        flavor: game.i18n.localize("PF1.CasterLevel.Bonus"),
+        flavor: _loc("PF1.CasterLevel.Bonus"),
       });
       ch.setAliases(aliases);
       changes.push(ch);
@@ -585,7 +585,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
       new pf1.models.components.MetaChange({
         formula: "-@attributes.energyDrain",
         target: clTarget,
-        flavor: game.i18n.localize("PF1.NegativeLevels"),
+        flavor: _loc("PF1.NegativeLevels"),
         builtIn: true,
       }),
     );
@@ -595,7 +595,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
       const ch = new pf1.models.components.MetaChange({
         formula: this.cl.offsetFormula,
         target: clTarget,
-        flavor: game.i18n.localize("PF1.AutoSpellClassLevelOffset.Formula"),
+        flavor: _loc("PF1.AutoSpellClassLevelOffset.Formula"),
         builtIn: true,
       });
       ch.setAliases(aliases);
@@ -612,7 +612,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
       new pf1.models.components.MetaChange({
         target: concentrationTarget,
         formula: `@spells.${this.id}.cl.total`,
-        flavor: game.i18n.localize("PF1.CasterLevel.Label"),
+        flavor: _loc("PF1.CasterLevel.Label"),
         builtIn: true,
       }),
     );
@@ -622,7 +622,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
         new pf1.models.components.MetaChange({
           target: concentrationTarget,
           formula: `@abilities.${this.ability}.mod`,
-          flavor: game.i18n.localize("PF1.SpellCasting.Ability"),
+          flavor: _loc("PF1.SpellCasting.Ability"),
           builtIn: true,
         }),
       );
@@ -632,7 +632,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
       const ch = new pf1.models.components.MetaChange({
         target: concentrationTarget,
         formula: this.concentrationFormula,
-        flavor: game.i18n.localize("PF1.ByBonus"),
+        flavor: _loc("PF1.ByBonus"),
         builtIn: true,
       });
       ch.setAliases(aliases);
@@ -1023,7 +1023,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
 
     // Get name from class if selected
     if (this.class) {
-      if (this.class === "_hd") return game.i18n.localize("PF1.Spellbooks.spelllike");
+      if (this.class === "_hd") return _loc("PF1.Spellbooks.spelllike");
 
       /** @type {ActorPF} */
       const actor = this.parent.parent; // traverse to type model and to actor
@@ -1035,8 +1035,8 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
 
     // Fallback
     const i18nKey = `PF1.Spellbooks.${this.id}`;
-    if (game.i18n.has(i18nKey)) return game.i18n.localize(i18nKey);
-    else return game.i18n.localize("PF1.Undefined");
+    if (game.i18n.has(i18nKey)) return _loc(i18nKey);
+    else return _loc("PF1.Undefined");
   }
 
   /**

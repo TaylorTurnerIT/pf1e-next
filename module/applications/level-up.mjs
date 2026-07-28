@@ -404,8 +404,8 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
    */
   get title() {
     if (this.isLevelUp)
-      return game.i18n.format("PF1.LevelUp.Increase", { class: this.item.name }) + ` – ${this.actor.name}`;
-    else return game.i18n.format("PF1.LevelUp.Add", { class: this.item.name }) + ` – ${this.actor.name}`;
+      return _loc("PF1.LevelUp.Increase", { class: this.item.name }) + ` – ${this.actor.name}`;
+    else return _loc("PF1.LevelUp.Add", { class: this.item.name }) + ` – ${this.actor.name}`;
   }
 
   get isLevelUp() {

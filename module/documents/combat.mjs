@@ -8,11 +8,11 @@
 async function duplicateCombatantInitiativeDialog(combatantId) {
   /** @type {CombatantPF} */
   const combatant = game.combat.combatants.get(combatantId);
-  if (!combatant) return void ui.notifications.warn(game.i18n.localize("PF1.Warning.NoCombatantFound"));
+  if (!combatant) return void ui.notifications.warn(_loc("PF1.Warning.NoCombatantFound"));
 
   const offset = await pf1.utils.dialog.getNumber({
-    title: `${game.i18n.localize("PF1.Duplicate.Initiative")}: ${combatant.name}`,
-    label: game.i18n.localize("PF1.Initiative.Offset"),
+    title: `${_loc("PF1.Duplicate.Initiative")}: ${combatant.name}`,
+    label: _loc("PF1.Initiative.Offset"),
     initial: 0,
     classes: ["duplicate-initiative"],
   });

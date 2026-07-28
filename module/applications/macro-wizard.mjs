@@ -247,7 +247,7 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
     context.choices = { scriptTypes: {} };
     for (const key of Object.keys(macroTypes)) {
       if (macroTypeOptions[key] === false) continue;
-      context.choices.scriptTypes[key] = game.i18n.localize(`PF1.Application.MacroWizard.Type.${key}`);
+      context.choices.scriptTypes[key] = _loc(`PF1.Application.MacroWizard.Type.${key}`);
     }
 
     context.hasTypeChoices = !foundry.utils.isEmpty(context.choices.scriptTypes);
@@ -582,41 +582,41 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
       switch (this.options.type) {
         case "abilityScore": {
           const { ability } = this.options.dropData;
-          return game.i18n.format("PF1.Application.MacroWizard.Name.ability", {
+          return _loc("PF1.Application.MacroWizard.Name.ability", {
             ability: pf1.config.abilities[ability],
           });
         }
         case "save": {
           const { save: saveId } = this.options.dropData;
-          const saveName = game.i18n.localize("PF1.SavingThrow.one" + saveId.capitalize());
-          return game.i18n.format("PF1.Application.MacroWizard.Name.save", { type: saveName });
+          const saveName = _loc("PF1.SavingThrow.one" + saveId.capitalize());
+          return _loc("PF1.Application.MacroWizard.Name.save", { type: saveName });
         }
         case "skill": {
           const { skill: skillId } = this.options.dropData;
           const skillInfo = doc.getSkillInfo(skillId);
-          let name = game.i18n.format("PF1.Application.MacroWizard.Name.skill", {
-            skill: skillInfo?.fullName || game.i18n.localize("PF1.Unknown"),
+          let name = _loc("PF1.Application.MacroWizard.Name.skill", {
+            skill: skillInfo?.fullName || _loc("PF1.Unknown"),
           });
           if (!this.#config.generic) name += ` (${doc.name})`;
           return name;
         }
         case "cl": {
           const { bookId } = this.options.dropData;
-          return game.i18n.format("PF1.Application.MacroWizard.Name.cl", { book: getBookLabel(bookId) });
+          return _loc("PF1.Application.MacroWizard.Name.cl", { book: getBookLabel(bookId) });
         }
         case "concentration": {
           const { bookId } = this.options.dropData;
-          return game.i18n.format("PF1.Application.MacroWizard.Name.concentration", { book: getBookLabel(bookId) });
+          return _loc("PF1.Application.MacroWizard.Name.concentration", { book: getBookLabel(bookId) });
         }
         case "bab":
-          return game.i18n.localize("PF1.Application.MacroWizard.Name.bab");
+          return _loc("PF1.Application.MacroWizard.Name.bab");
         case "initiative":
-          return game.i18n.localize("PF1.Application.MacroWizard.Name.initiative");
+          return _loc("PF1.Application.MacroWizard.Name.initiative");
         case "attack":
         case "cmb": {
           const { attack, range } = this.options.dropData;
           const isMelee = range ? range === "melee" : true;
-          return game.i18n.localize(
+          return _loc(
             attack === "cmb"
               ? "PF1.Application.MacroWizard.Name.cmb"
               : (isMelee
@@ -625,7 +625,7 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
           );
         }
         case "defenses":
-          return game.i18n.format("PF1.Application.MacroWizard.Name.defenses");
+          return _loc("PF1.Application.MacroWizard.Name.defenses");
         default:
           throw new Error(`Failed to generate a name for "${this.options.type}" macro.`);
       }
@@ -633,10 +633,10 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
     else {
       let name = doc.name;
       if (doc.documentName === "Action") {
-        name = game.i18n.format("PF1.Application.MacroWizard.ActionName", { item: doc.item.name, action: name });
+        name = _loc("PF1.Application.MacroWizard.ActionName", { item: doc.item.name, action: name });
       }
 
-      return game.i18n.format(`PF1.Application.MacroWizard.Name.${this.#config.type}`, { name });
+      return _loc(`PF1.Application.MacroWizard.Name.${this.#config.type}`, { name });
     }
   }
 

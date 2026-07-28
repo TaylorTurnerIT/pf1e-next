@@ -30,7 +30,7 @@ export class MigrationCategory {
   constructor(id, label, isNumber, state) {
     this.state = state;
     this.id = id;
-    this.label = game.i18n.localize(label);
+    this.label = _loc(label);
     this.isNumber = isNumber;
     if (isNumber) {
       // this.total = 0;
@@ -156,7 +156,7 @@ export class MigrationCategory {
     if (current instanceof ChatMessage) return `${current.timestamp} [${current.id}]`;
     if (current instanceof foundry.abstract.Document) return current.name;
     if (current instanceof foundry.documents.collections.CompendiumCollection) {
-      if (game.i18n.has(current.metadata.label)) return game.i18n.localize(current.metadata.label);
+      if (game.i18n.has(current.metadata.label)) return _loc(current.metadata.label);
       return current.metadata.label;
     }
     return null;

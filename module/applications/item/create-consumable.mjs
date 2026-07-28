@@ -90,7 +90,7 @@ export class CreateConsumablePrompt extends HandlebarsApplicationMixin(Applicati
    */
   get title() {
     const name = this.#itemData.name;
-    return game.i18n.format("PF1.Create.Item.Label", { name });
+    return _loc("PF1.Create.Item.Label", { name });
   }
 
   /** @hidden */
@@ -158,7 +158,7 @@ export class CreateConsumablePrompt extends HandlebarsApplicationMixin(Applicati
           initial: itemData.system.materials?.gpValue ?? 0,
         }),
         material: new fields.StringField({
-          initial: itemData.system.materials?.value || game.i18n.localize("PF1.NonApplicable"),
+          initial: itemData.system.materials?.value || _loc("PF1.NonApplicable"),
         }),
       },
     });

@@ -78,7 +78,7 @@ export class CharacterSheetPF extends BaseCharacterSheetPF {
       context.notifications.push({
         id: "missing-classes",
         css: "charactermancer warning",
-        text: game.i18n.localize("PF1.Charactermancer.FirstClass.Missing"),
+        text: _loc("PF1.Charactermancer.FirstClass.Missing"),
         // TODO: Click behaviour for launching some mini tutorial and focus summary tab?
       });
     }
@@ -104,8 +104,8 @@ export class CharacterSheetPF extends BaseCharacterSheetPF {
     // Prepare (interactive) labels
     if (this.actor.itemTypes.class.length === 0) {
       const dataFilters = `classType=base${this.actor.type === "npc" ? ",npc,racial" : ""}`;
-      context.labels.firstClass = game.i18n.format("PF1.Charactermancer.FirstClass.Label", {
-        browser: `<a data-action="browse" data-category="classes" data-filters="${dataFilters}" data-tooltip="PF1.CompendiumBrowser.Browse"><i class="fa-solid fa-folder-plus"></i> ${game.i18n.localize(
+      context.labels.firstClass = _loc("PF1.Charactermancer.FirstClass.Label", {
+        browser: `<a data-action="browse" data-category="classes" data-filters="${dataFilters}" data-tooltip="PF1.CompendiumBrowser.Browse"><i class="fa-solid fa-folder-plus"></i> ${_loc(
           "PF1.Charactermancer.FirstClass.Compendium",
         )}</a>`,
         create: '<i class="fa-solid fa-plus"></i>',

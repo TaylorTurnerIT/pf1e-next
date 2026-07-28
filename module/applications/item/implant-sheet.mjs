@@ -78,7 +78,7 @@ export class ImplantSheetPF extends PhysicalItemSheetPF {
     // Implants have different toggle
     const implantedToggle = context.sidebarFields.find((a) => a.name === "system.equipped");
     implantedToggle.name = "system.implanted";
-    implantedToggle.label = game.i18n.localize("PF1.Implanted");
+    implantedToggle.label = _loc("PF1.Implanted");
     implantedToggle.value = this.item.system.implanted;
     implantedToggle.disabled = inContainer;
   }

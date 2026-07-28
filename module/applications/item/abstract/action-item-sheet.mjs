@@ -109,8 +109,8 @@ export class ActionItemSheetPF extends ItemSheetPF {
     }
 
     context.choices.notes = {
-      footer: game.i18n.localize("PF1.CardNotes.footer.one"),
-      effect: game.i18n.localize("PF1.CardNotes.effect.one"),
+      footer: _loc("PF1.CardNotes.footer.one"),
+      effect: _loc("PF1.CardNotes.effect.one"),
     };
 
     return context;
@@ -132,7 +132,7 @@ export class ActionItemSheetPF extends ItemSheetPF {
           sort: 12_000,
           isBoolean: true,
           name: "system.broken",
-          label: game.i18n.localize("PF1.Broken"),
+          label: _loc("PF1.Broken"),
           value: system.broken,
           disabled: context.isNaturalAttack,
         });
@@ -144,7 +144,7 @@ export class ActionItemSheetPF extends ItemSheetPF {
           sort: 15_000,
           isBoolean: true,
           name: "system.masterwork",
-          label: game.i18n.localize("PF1.Masterwork"),
+          label: _loc("PF1.Masterwork"),
           value: system.masterwork,
           disabled: context.canMasterwork === false || context.isEnhanced,
         });
@@ -221,8 +221,8 @@ export class ActionItemSheetPF extends ItemSheetPF {
     event.preventDefault();
 
     const baseName = ["weapon", "attack"].includes(this.item.type)
-      ? game.i18n.localize("PF1.Attack.one")
-      : game.i18n.localize("PF1.Use.Verb");
+      ? _loc("PF1.Attack.one")
+      : _loc("PF1.Use.Verb");
 
     const newActionData = {
       name: this._getUniqueActionName(baseName),
@@ -286,11 +286,11 @@ export class ActionItemSheetPF extends ItemSheetPF {
       ? true
       : await foundry.applications.api.DialogV2.confirm({
           window: {
-            title: game.i18n.format("PF1.Delete.Action.Title", { name: action.name }),
+            title: _loc("PF1.Delete.Action.Title", { name: action.name }),
             icon: "fa-solid fa-trash",
           },
           classes: ["pf1", "delete-prompt", "delete-action"],
-          content: `<p>${game.i18n.format("PF1.Delete.Action.Confirm", { name: this.item.name })}</p>`,
+          content: `<p>${_loc("PF1.Delete.Action.Confirm", { name: this.item.name })}</p>`,
           modal: true, // Require dialog to be resolved
         });
 

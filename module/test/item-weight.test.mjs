@@ -174,6 +174,6 @@ const getCarriedPresentationForWeight = (weight) => {
   let usystem = game.settings.get("pf1", "weightUnits"); // override
   if (usystem === "default") usystem = game.settings.get("pf1", "units");
   const displayWeight = pf1.utils.limitPrecision(pf1.utils.convertWeight(weight), 1, "round");
-  if (usystem === "metric") return game.i18n.format("PF1.CarryLabelKg", { kg: displayWeight });
-  else return game.i18n.format("PF1.Carry.Label", { lbs: displayWeight });
+  if (usystem === "metric") return _loc("PF1.CarryLabelKg", { kg: displayWeight });
+  else return _loc("PF1.Carry.Label", { lbs: displayWeight });
 };

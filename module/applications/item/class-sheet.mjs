@@ -105,12 +105,12 @@ export class ClassSheetPF extends ItemSheetPF {
     // Add hit die size options for classes
     context.hitDieSizes = {};
     for (const size of context.config.hitDieSizes) {
-      context.hitDieSizes[size] = game.i18n.format("PF1.DieSize", { size });
+      context.hitDieSizes[size] = _loc("PF1.DieSize", { size });
     }
 
     context.choices.hdProgressionTypes = {
       ...Object.fromEntries(Object.entries(pf1.config.hitDieProgression).map(([key, { label }]) => [key, label])),
-      custom: game.i18n.localize("PF1.HDProgression.Types.custom"),
+      custom: _loc("PF1.HDProgression.Types.custom"),
     };
 
     context.isMythic = item.subType === "mythic";
@@ -165,7 +165,7 @@ export class ClassSheetPF extends ItemSheetPF {
     // No need to re-enable as the sheet should refresh on successful update.
     target.disabled = true;
 
-    if (!this.actor) throw new Error(game.i18n.localize("PF1.Error.ItemNoOwner"));
+    if (!this.actor) throw new Error(_loc("PF1.Error.ItemNoOwner"));
 
     const item = this.item,
       system = item.system;

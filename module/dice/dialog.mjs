@@ -13,7 +13,7 @@ export async function prompt(options = {}, context = {}) {
 
   let title = options.title || speaker?.alias ? `${speaker.alias}: ${flavor}` : flavor;
   // Display DC, if allowed
-  if (hasDC && visibleDC) title += ` (${game.i18n.format("PF1.DC.Threshold", { threshold: options.dc })})`;
+  if (hasDC && visibleDC) title += ` (${_loc("PF1.DC.Threshold", { threshold: options.dc })})`;
 
   options.classes ??= [];
 
@@ -60,19 +60,19 @@ export async function prompt(options = {}, context = {}) {
       {
         action: "normal",
         icon: "fa-solid fa-dice-d20",
-        label: game.i18n.localize("PF1.Normal"),
+        label: _loc("PF1.Normal"),
         callback: (event, button) => _getFormData(button.form),
         type: "submit",
       },
       {
         action: "take10",
-        label: game.i18n.format("PF1.TakeX", { number: pf1.dice.D20RollPF.STATIC_ROLL.TEN }),
+        label: _loc("PF1.TakeX", { number: pf1.dice.D20RollPF.STATIC_ROLL.TEN }),
         callback: (event, button) => _getFormData(button.form, pf1.dice.D20RollPF.STATIC_ROLL.TEN),
         type: "button",
       },
       {
         action: "take20",
-        label: game.i18n.format("PF1.TakeX", { number: pf1.dice.D20RollPF.STATIC_ROLL.TWENTY }),
+        label: _loc("PF1.TakeX", { number: pf1.dice.D20RollPF.STATIC_ROLL.TWENTY }),
         callback: (event, button) => _getFormData(button.form, pf1.dice.D20RollPF.STATIC_ROLL.TWENTY),
         type: "button",
       },
@@ -150,7 +150,7 @@ function _onOpenJournal(event, target) {
 const _changeActionPlaceholder = (actionElement, dcElement, actions, rollData) => {
   const action = actions?.find((action) => action.selectId === actionElement.value);
   const dcEval = action?.evaluateDC(rollData);
-  dcElement.placeholder = dcEval?.total ?? game.i18n.localize("PF1.NonApplicable");
+  dcElement.placeholder = dcEval?.total ?? _loc("PF1.NonApplicable");
   dcElement.dataset.tooltip = action?.baseDC ?? "";
 };
 

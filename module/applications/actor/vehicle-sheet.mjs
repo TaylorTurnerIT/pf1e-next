@@ -148,7 +148,7 @@ export class VehicleSheetPF extends ActorSheetPF {
 
         this._addItemsValue(context, baseCurrency);
 
-        context.labels.currency = game.i18n.localize(`PF1.Currency.Abbr.${this.itemValueDenomination}`);
+        context.labels.currency = _loc(`PF1.Currency.Abbr.${this.itemValueDenomination}`);
         break;
       }
       case "description": {
@@ -157,7 +157,7 @@ export class VehicleSheetPF extends ActorSheetPF {
           context.descriptionHTML = await CONFIG.ux.TextEditor.enrichHTML(desc, enrichHTMLOptions);
         }
         else {
-          const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoDescription") + "</p>";
+          const noDesc = "<p class='placeholder'>" + _loc("PF1.NoDescription") + "</p>";
           context.descriptionHTML = noDesc;
         }
         break;
@@ -168,7 +168,7 @@ export class VehicleSheetPF extends ActorSheetPF {
           context.notesHTML = await CONFIG.ux.TextEditor.enrichHTML(notes, enrichHTMLOptions);
         }
         else {
-          const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoNotes") + "</p>";
+          const noDesc = "<p class='placeholder'>" + _loc("PF1.NoNotes") + "</p>";
           context.notesHTML = noDesc;
         }
         break;
@@ -256,7 +256,7 @@ export class VehicleSheetPF extends ActorSheetPF {
           {
             sources: [
               {
-                name: game.i18n.localize("PF1.Size"),
+                name: _loc("PF1.Size"),
                 value: Object.values(pf1.config.sizeSpecialMods)[system.traits.size.value],
               },
             ],
@@ -434,15 +434,15 @@ export class VehicleSheetPF extends ActorSheetPF {
     try {
       /** @type {SaveId} */
       const saveId = await foundry.applications.api.DialogV2.wait({
-        window: { title: game.i18n.localize("PF1.Dialog.VehicleSave.Title") },
-        content: `<p>${game.i18n.localize("PF1.Dialog.VehicleSave.Message")}</p>`,
+        window: { title: _loc("PF1.Dialog.VehicleSave.Title") },
+        content: `<p>${_loc("PF1.Dialog.VehicleSave.Message")}</p>`,
         buttons: [
           {
-            label: game.i18n.localize("PF1.SavingThrow.fort"),
+            label: _loc("PF1.SavingThrow.fort"),
             action: "fort",
           },
           {
-            label: game.i18n.localize("PF1.SavingThrow.ref"),
+            label: _loc("PF1.SavingThrow.ref"),
             action: "ref",
           },
         ],
@@ -563,8 +563,8 @@ export class VehicleSheetPF extends ActorSheetPF {
     context.encumbrance = {
       value: carriedWeight,
       carryLabel: pf1.settings.weight.metric
-        ? game.i18n.format("PF1.CarryLabelKg", { kg: weightLabel })
-        : game.i18n.format("PF1.Carry.Label", { lbs: weightLabel }),
+        ? _loc("PF1.CarryLabelKg", { kg: weightLabel })
+        : _loc("PF1.Carry.Label", { lbs: weightLabel }),
     };
   }
 

@@ -180,7 +180,7 @@ export class TrapModel extends BaseActorModel {
         operator: "add",
         target: "~attackCore",
         type: "untypedPerm",
-        flavor: game.i18n.localize("PF1.BAB.Label"),
+        flavor: _loc("PF1.BAB.Label"),
         builtIn: true,
       }),
     );
@@ -282,9 +282,9 @@ export class TrapModel extends BaseActorModel {
 
     const rollOptions = {
       ...options,
-      parts: [`(${this.getPerceptionModifier()})[${game.i18n.localize("PF1.Skills.per")}]`],
+      parts: [`(${this.getPerceptionModifier()})[${_loc("PF1.Skills.per")}]`],
       rollData,
-      flavor: game.i18n.format("PF1.Check", { type: pf1.config.skills.per.label }),
+      flavor: _loc("PF1.Check", { type: pf1.config.skills.per.label }),
       compendium: { entry: pf1.config.skills.per.journal, type: "JournalEntry" },
       subject: { skill: "per" },
       speaker: ChatMessage.implementation.getSpeaker({ actor, token }),

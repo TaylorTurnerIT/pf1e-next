@@ -64,7 +64,7 @@ export class ActorRestDialog extends HandlebarsApplicationMixin(DocumentSheetV2)
    * @type {string}
    */
   get title() {
-    return `${game.i18n.localize("PF1.Rest.Verb")}: ${this.actor.name}`;
+    return `${_loc("PF1.Rest.Verb")}: ${this.actor.name}`;
   }
 
   /**

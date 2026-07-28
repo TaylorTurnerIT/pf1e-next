@@ -220,7 +220,7 @@ export class RegistryEntry extends PreparedModel {
   localize() {
     for (const [name, field] of Object.entries(this.constructor.schema.fields)) {
       if (field instanceof fields.StringField && field.options.localize === true)
-        this[name] = game.i18n.localize(this[name]);
+        this[name] = _loc(this[name]);
     }
   }
 }

@@ -120,7 +120,7 @@ export const createSkillMacro = async (skillId, uuid, slot) => {
 
   const skillInfo = actor.getSkillInfo(skillId);
   const command = `fromUuidSync("${actor.uuid}")\n\t.rollSkill("${skillId}");`;
-  const name = game.i18n.format("PF1.RollSkillMacroName", { actor: actor.name, skill: skillInfo.fullName });
+  const name = _loc("PF1.RollSkillMacroName", { actor: actor.name, skill: skillInfo.fullName });
   let macro = findOldMacro(name, command);
   if (!macro) {
     macro = await Macro.create(
@@ -157,10 +157,10 @@ export const createSaveMacro = async (saveId, uuid, slot) => {
   const actor = fromUuidSync(uuid);
   if (!actor) return;
 
-  const saveName = game.i18n.localize("PF1.SavingThrow.one" + saveId.capitalize());
+  const saveName = _loc("PF1.SavingThrow.one" + saveId.capitalize());
 
   const command = `fromUuidSync("${actor.uuid}")\n\t.rollSavingThrow("${saveId}");`;
-  const name = game.i18n.format("PF1.RollSaveMacroName", { actor: actor.name, type: saveName });
+  const name = _loc("PF1.RollSaveMacroName", { actor: actor.name, type: saveName });
   let macro = findOldMacro(name, command);
   if (!macro) {
     macro = await Macro.create(
@@ -206,50 +206,50 @@ export const createMiscActorMacro = async (type, uuid, slot, data) => {
   switch (type) {
     case "defenses":
       command += ".displayDefenseCard();";
-      name = game.i18n.format("PF1.DisplayDefensesMacroName", { actor: actor.name });
+      name = _loc("PF1.DisplayDefensesMacroName", { actor: actor.name });
       img = "systems/pf1/icons/items/armor/shield-light-metal.png";
       break;
     case "cmb":
       command += ".rollAttack({maneuver:true});";
-      name = game.i18n.format("PF1.RollCMBMacroName", { actor: actor.name });
+      name = _loc("PF1.RollCMBMacroName", { actor: actor.name });
       img = "systems/pf1/icons/feats/improved-grapple.jpg";
       break;
     case "cl": {
       const { bookId } = data;
       command += `.rollCL("${bookId}");`;
-      name = game.i18n.format("PF1.RollCLMacroName", { actor: actor.name, book: getBookLabel(bookId) });
+      name = _loc("PF1.RollCLMacroName", { actor: actor.name, book: getBookLabel(bookId) });
       img = "systems/pf1/icons/spells/wind-grasp-eerie-3.jpg";
       break;
     }
     case "concentration": {
       const { bookId } = data;
       command += `.rollConcentration("${bookId}");`;
-      name = game.i18n.format("PF1.RollConcentrationMacroName", { actor: actor.name, book: getBookLabel(bookId) });
+      name = _loc("PF1.RollConcentrationMacroName", { actor: actor.name, book: getBookLabel(bookId) });
       img = "systems/pf1/icons/skills/light_01.jpg";
       break;
     }
     case "bab":
       command += ".rollBAB();";
-      name = game.i18n.format("PF1.RollBABMacroName", { actor: actor.name });
+      name = _loc("PF1.RollBABMacroName", { actor: actor.name });
       img = "systems/pf1/icons/skills/yellow_08.jpg";
       break;
     case "initiative":
       command += ".rollInitiative({ createCombatants: true });";
-      name = game.i18n.format("PF1.RollInitiativeMacroName", { actor: actor.name });
+      name = _loc("PF1.RollInitiativeMacroName", { actor: actor.name });
       img = "systems/pf1/icons/skills/weapon_41.jpg";
       break;
     case "attack": {
       const { attack } = data;
       const isMelee = attack === "melee";
       command += `.rollAttack({ ranged: ${isMelee ? "false" : "true"}});`;
-      name = game.i18n.format(isMelee ? "PF1.RollMeleeMacroName" : "PF1.RollRangedMacroName", { actor: actor.name });
+      name = _loc(isMelee ? "PF1.RollMeleeMacroName" : "PF1.RollRangedMacroName", { actor: actor.name });
       img = isMelee ? "systems/pf1/icons/skills/weapon_23.jpg" : "systems/pf1/icons/skills/arrow_07.jpg";
       break;
     }
     case "abilityScore": {
       const { ability } = data;
       command += `.rollAbilityTest("${ability}");`;
-      name = game.i18n.format("PF1.RollAbilityMacroName", {
+      name = _loc("PF1.RollAbilityMacroName", {
         actor: actor.name,
         ability: pf1.config.abilities[ability],
       });

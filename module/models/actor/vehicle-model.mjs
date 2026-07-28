@@ -343,7 +343,7 @@ export class VehicleModel extends BaseActorModel {
         operator: "add",
         target: "~attackCore",
         type: "untypedPerm",
-        flavor: game.i18n.localize("PF1.BAB.Label"),
+        flavor: _loc("PF1.BAB.Label"),
         builtIn: true,
       }),
     );
@@ -355,7 +355,7 @@ export class VehicleModel extends BaseActorModel {
           operator: "add",
           target: "cmb",
           type: "untyped",
-          flavor: game.i18n.localize("PF1.Vehicles.DriverSkill"),
+          flavor: _loc("PF1.Vehicles.DriverSkill"),
           builtIn: true,
         }),
         new pf1.models.components.MetaChange({
@@ -363,7 +363,7 @@ export class VehicleModel extends BaseActorModel {
           operator: "add",
           target: "ac",
           type: "untyped",
-          flavor: game.i18n.localize("PF1.Vehicles.DriverSkill"),
+          flavor: _loc("PF1.Vehicles.DriverSkill"),
           builtIn: true,
         }),
         new pf1.models.components.MetaChange({
@@ -371,7 +371,7 @@ export class VehicleModel extends BaseActorModel {
           operator: "add",
           target: "cmd",
           type: "untyped",
-          flavor: game.i18n.localize("PF1.Vehicles.DriverSkill"),
+          flavor: _loc("PF1.Vehicles.DriverSkill"),
           builtIn: true,
         }),
         new pf1.models.components.MetaChange({
@@ -379,7 +379,7 @@ export class VehicleModel extends BaseActorModel {
           operator: "add",
           target: "vehicleSave",
           type: "untyped",
-          flavor: game.i18n.localize("PF1.Vehicles.DriverSkill"),
+          flavor: _loc("PF1.Vehicles.DriverSkill"),
           builtIn: true,
         }),
       );
@@ -392,12 +392,12 @@ export class VehicleModel extends BaseActorModel {
       case "system.attributes.hp.max": {
         const hp = this.attributes.hp;
         sources.push(
-          new pf1.components.SourceInfo(hp.base, null, { name: game.i18n.localize("PF1.Materials.Normal") }),
-          new pf1.components.SourceInfo(hp.bonus, null, { name: game.i18n.localize("PF1.Modifications") }),
+          new pf1.components.SourceInfo(hp.base, null, { name: _loc("PF1.Materials.Normal") }),
+          new pf1.components.SourceInfo(hp.bonus, null, { name: _loc("PF1.Modifications") }),
         );
         if (this.squares > 0 && this.material.magicallyHardened) {
           sources.push(
-            new pf1.components.SourceInfo("×2", null, { name: game.i18n.localize("PF1.Vehicles.MagicallyHardened") }),
+            new pf1.components.SourceInfo("×2", null, { name: _loc("PF1.Vehicles.MagicallyHardened") }),
           );
         }
         break;
@@ -412,15 +412,15 @@ export class VehicleModel extends BaseActorModel {
         const value = foundry.utils.getProperty(this, parts.join("."));
 
         sources.push(
-          new pf1.components.SourceInfo(10, null, { name: game.i18n.localize("PF1.ModifierType.base") }),
-          new pf1.components.SourceInfo(sizeMod, null, { name: game.i18n.localize("PF1.Size"), type: "size" }),
-          new pf1.components.SourceInfo(value.bonus, null, { name: game.i18n.localize("PF1.Modifications") }),
+          new pf1.components.SourceInfo(10, null, { name: _loc("PF1.ModifierType.base") }),
+          new pf1.components.SourceInfo(sizeMod, null, { name: _loc("PF1.Size"), type: "size" }),
+          new pf1.components.SourceInfo(value.bonus, null, { name: _loc("PF1.Modifications") }),
         );
 
         if (key === "stopped") {
           sources.push(
-            new pf1.components.SourceInfo(-5, null, { name: game.i18n.localize("PF1.AbilityScores.dex.Label") }),
-            new pf1.components.SourceInfo(-2, null, { name: game.i18n.localize("PF1.Vehicles.ACStoppedMotion") }),
+            new pf1.components.SourceInfo(-5, null, { name: _loc("PF1.AbilityScores.dex.Label") }),
+            new pf1.components.SourceInfo(-2, null, { name: _loc("PF1.Vehicles.ACStoppedMotion") }),
           );
         }
         break;
@@ -430,7 +430,7 @@ export class VehicleModel extends BaseActorModel {
         const sizeModSpecial = Object.values(pf1.config.sizeSpecialMods)[this.traits.size.value] ?? 0;
 
         sources.push(
-          new pf1.components.SourceInfo(sizeModSpecial, null, { name: game.i18n.localize("PF1.Size"), type: "size" }),
+          new pf1.components.SourceInfo(sizeModSpecial, null, { name: _loc("PF1.Size"), type: "size" }),
         );
         break;
       }
@@ -438,9 +438,9 @@ export class VehicleModel extends BaseActorModel {
         const sizeModSpecial = Object.values(pf1.config.sizeSpecialMods)[this.traits.size.value] ?? 0;
 
         sources.push(
-          new pf1.components.SourceInfo(sizeModSpecial, null, { name: game.i18n.localize("PF1.Size"), type: "size" }),
-          new pf1.components.SourceInfo(-5, null, { name: game.i18n.localize("PF1.AbilityScores.dex.Label") }),
-          new pf1.components.SourceInfo(-2, null, { name: game.i18n.localize("PF1.Vehicles.ACStoppedMotion") }),
+          new pf1.components.SourceInfo(sizeModSpecial, null, { name: _loc("PF1.Size"), type: "size" }),
+          new pf1.components.SourceInfo(-5, null, { name: _loc("PF1.AbilityScores.dex.Label") }),
+          new pf1.components.SourceInfo(-2, null, { name: _loc("PF1.Vehicles.ACStoppedMotion") }),
         );
         break;
       }
@@ -448,7 +448,7 @@ export class VehicleModel extends BaseActorModel {
         const base = this.attributes.savingThrows.save.base;
         sources.push(
           new pf1.components.SourceInfo(base, null, {
-            name: game.i18n.localize("PF1.ModifierType.base"),
+            name: _loc("PF1.ModifierType.base"),
             builtIn: true,
           }),
         );
@@ -457,12 +457,12 @@ export class VehicleModel extends BaseActorModel {
       case "system.attributes.hardness.total": {
         const hardness = this.attributes.hardness;
         sources.push(
-          new pf1.components.SourceInfo(hardness.base, null, { name: game.i18n.localize("PF1.Materials.Normal") }),
-          new pf1.components.SourceInfo(hardness.bonus, null, { name: game.i18n.localize("PF1.Modifications") }),
+          new pf1.components.SourceInfo(hardness.base, null, { name: _loc("PF1.Materials.Normal") }),
+          new pf1.components.SourceInfo(hardness.bonus, null, { name: _loc("PF1.Modifications") }),
         );
         if (this.material.magicallyHardened) {
           sources.push(
-            new pf1.components.SourceInfo("×2", null, { name: game.i18n.localize("PF1.Vehicles.MagicallyHardened") }),
+            new pf1.components.SourceInfo("×2", null, { name: _loc("PF1.Vehicles.MagicallyHardened") }),
           );
         }
         break;
@@ -497,7 +497,7 @@ export class VehicleModel extends BaseActorModel {
 
     // Get base
     const base = this.attributes.savingThrows.save.base;
-    if (base) parts.push(`${base}[${game.i18n.localize("PF1.ModifierType.base")}]`);
+    if (base) parts.push(`${base}[${_loc("PF1.ModifierType.base")}]`);
 
     // Add changes
     const changes = actor.changes.filter((c) => ["vehicle", savingThrowId].includes(c.target));
@@ -521,8 +521,8 @@ export class VehicleModel extends BaseActorModel {
       // Condition resistances
       conditions: [
         { text: pf1.registry.conditions.get("bleed").name },
-        { text: game.i18n.localize("PF1.AbilityScore.Damage") },
-        { text: game.i18n.localize("PF1.AbilityScore.Drain") },
+        { text: _loc("PF1.AbilityScore.Damage") },
+        { text: _loc("PF1.AbilityScore.Drain") },
       ],
     };
 
@@ -532,7 +532,7 @@ export class VehicleModel extends BaseActorModel {
       ...options,
       parts,
       rollData,
-      flavor: game.i18n.format("PF1.SavingThrow.RollLabel", { save: saveLabel }),
+      flavor: _loc("PF1.SavingThrow.RollLabel", { save: saveLabel }),
       subject: { save: savingThrowId },
       notes,
       speaker: ChatMessage.implementation.getSpeaker({ actor: this, token }),
@@ -581,8 +581,8 @@ export class VehicleModel extends BaseActorModel {
     // Conditions
     const conditions = {
       bleed: pf1.registry.conditions.get("bleed").name,
-      abilityDamage: game.i18n.localize("PF1.AbilityScore.Damage"),
-      abilityDrain: game.i18n.localize("PF1.AbilityScore.Drain"),
+      abilityDamage: _loc("PF1.AbilityScore.Damage"),
+      abilityDrain: _loc("PF1.AbilityScore.Drain"),
     };
 
     // Get actor's token

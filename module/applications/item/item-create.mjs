@@ -51,7 +51,7 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
    * @hidden
    */
   get title() {
-    return game.i18n.format("DOCUMENT.Create", { type: game.i18n.localize("DOCUMENT.Item") });
+    return _loc("DOCUMENT.Create", { type: _loc("DOCUMENT.Item") });
   }
 
   getDefaultName() {
@@ -218,7 +218,7 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
     const collator = pf1.utils.i18n.sortCollator;
     const types = Object.fromEntries(
       Object.entries(CONFIG.Item.typeLabels)
-        .map(([key, label]) => [key, game.i18n.localize(label)])
+        .map(([key, label]) => [key, _loc(label)])
         .sort(([_key0, label0], [_key1, label1]) => collator.compare(label0, label1)),
     );
     delete types.base; // base is Foundry's unusable default
@@ -261,7 +261,7 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
           {
             type: "submit",
             icon: "fa-solid fa-check",
-            label: game.i18n.format("DOCUMENT.Create", { type: game.i18n.localize("DOCUMENT.Item") }),
+            label: _loc("DOCUMENT.Create", { type: _loc("DOCUMENT.Item") }),
           },
         ];
         break;

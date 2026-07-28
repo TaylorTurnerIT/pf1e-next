@@ -46,12 +46,12 @@ export class SpellBrowser extends CompendiumBrowser {
     const result = super._mapEntry(entry, pack);
 
     // BUG: This works extremely poorly if the compendium content is not translated fully.
-    const and = game.i18n.localize("PF1.JoinAnd");
-    const or = game.i18n.localize("PF1.JoinOr");
-    const seeText = game.i18n.localize("PF1.SeeText").toLocaleLowerCase();
-    const seeTextRe = new RegExp(`\\b${seeText}\\b`, "i");
+    const and = _loc("PF1.JoinAnd");
+    const or = _loc("PF1.JoinOr");
+    const seeText = _loc("PF1.SeeText").toLocaleLowerCase();
+    const seeTextRe = new RegExp(String.raw`\b${seeText}\b`, "i");
 
-    const splitExp = new RegExp(`,|\\b${or}\\b|\\b${and}\\b`, "i");
+    const splitExp = new RegExp(String.raw`,|\b${or}\b|\b${and}\b`, "i");
 
     const propMap = {};
 

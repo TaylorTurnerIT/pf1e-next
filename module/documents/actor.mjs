@@ -563,7 +563,7 @@ export class ActorPF extends foundry.documents.Actor {
 
         for (const [key, value] of dEntries) {
           if (dFlags[tag][key] !== undefined && this.isOwner) {
-            const msg = game.i18n.format("PF1.Warning.DuplicateDFlag", {
+            const msg = _loc("PF1.Warning.DuplicateDFlag", {
               actor: this.uuid,
               item: item.name,
               key,
@@ -712,7 +712,7 @@ export class ActorPF extends foundry.documents.Actor {
         if (src.operator === "set") {
           let displayValue = srcValue;
           if (src.change?.isDistance) displayValue = pf1.utils.convertDistance(displayValue)[0];
-          srcValue = game.i18n.format("PF1.SetTo", { value: displayValue });
+          srcValue = _loc("PF1.SetTo", { value: displayValue });
         }
 
         if (src.operator === "add") {
@@ -800,9 +800,9 @@ export class ActorPF extends foundry.documents.Actor {
       }
 
       if (encMaxDex !== null) {
-        const encLabel = game.i18n.localize("PF1.Encumbrance.Label");
+        const encLabel = _loc("PF1.Encumbrance.Label");
         let maxDexLabel = new Intl.NumberFormat(undefined, { signDisplay: "always" }).format(encMaxDex);
-        maxDexLabel = `${game.i18n.localize("PF1.MaxDex.Short")} ${maxDexLabel}`;
+        maxDexLabel = `${_loc("PF1.MaxDex.Short")} ${maxDexLabel}`;
         sources.push(
           new pf1.components.SourceInfo(maxDexLabel, null, {
             name: encLabel,
@@ -825,7 +825,7 @@ export class ActorPF extends foundry.documents.Actor {
           encACPPenalty = 6;
           break;
       }
-      const encLabel = game.i18n.localize("PF1.Encumbrance.Label");
+      const encLabel = _loc("PF1.Encumbrance.Label");
       if (encACPPenalty !== null) {
         sources.push(new pf1.components.SourceInfo(encACPPenalty, null, { name: encLabel, negative: true }));
       }
@@ -850,7 +850,7 @@ export class ActorPF extends foundry.documents.Actor {
             if (!i.system.changeFlags.has(flagId)) continue;
 
             sources.push(
-              new pf1.components.SourceInfo(game.i18n.localize("PF1.ChangeFlags.loseDexToAC"), null, {
+              new pf1.components.SourceInfo(_loc("PF1.ChangeFlags.loseDexToAC"), null, {
                 name: i.name,
                 negative: true,
                 itemId: i.id,
@@ -937,7 +937,7 @@ export class ActorPF extends foundry.documents.Actor {
 
         if (value) {
           let label = item.name;
-          if (broken) label += ` (${game.i18n.localize("PF1.Broken")})`;
+          if (broken) label += ` (${_loc("PF1.Broken")})`;
 
           sources.push(
             new pf1.components.SourceInfo(value, null, {
@@ -956,7 +956,7 @@ export class ActorPF extends foundry.documents.Actor {
 
         if (value) {
           let label = item.name;
-          if (broken) label += ` (${game.i18n.localize("PF1.Broken")})`;
+          if (broken) label += ` (${_loc("PF1.Broken")})`;
 
           sources.push(
             new pf1.components.SourceInfo(value, null, {
@@ -976,7 +976,7 @@ export class ActorPF extends foundry.documents.Actor {
         for (const entry of [armor, shield]) {
           if (Number.isFinite(entry.value)) {
             let maxDexLabel = new Intl.NumberFormat(undefined, { signDisplay: "always" }).format(entry.value);
-            maxDexLabel = `${game.i18n.localize("PF1.MaxDex.Short")} ${maxDexLabel}`;
+            maxDexLabel = `${_loc("PF1.MaxDex.Short")} ${maxDexLabel}`;
             sources.push(
               new pf1.components.SourceInfo(maxDexLabel, null, {
                 raw: entry.value,
@@ -999,11 +999,11 @@ export class ActorPF extends foundry.documents.Actor {
         let cause;
         // Wearing heavy armor
         if (armor.type === pf1.config.armorTypes.heavy && !this.changeFlags.has("heavyArmorFullSpeed")) {
-          cause = game.i18n.localize("PF1.Subtypes.Item.equipment.armor.Types.heavy");
+          cause = _loc("PF1.Subtypes.Item.equipment.armor.Types.heavy");
         }
         // Wearing medium armor
         else if (armor.type === pf1.config.armorTypes.medium && !this.changeFlags.has("mediumArmorFullSpeed")) {
-          cause = game.i18n.localize("PF1.Subtypes.Item.equipment.armor.Types.medium");
+          cause = _loc("PF1.Subtypes.Item.equipment.armor.Types.medium");
         }
 
         if (cause) {
@@ -3084,7 +3084,7 @@ export class ActorPF extends foundry.documents.Actor {
 
     // Add untrained note
     if (skl.rt && !skl.rank) {
-      genericNotes.push({ text: game.i18n.localize("PF1.Untrained") });
+      genericNotes.push({ text: _loc("PF1.Untrained") });
     }
 
     // Add parts
@@ -3131,7 +3131,7 @@ export class ActorPF extends foundry.documents.Actor {
       ...options,
       parts,
       rollData,
-      flavor: game.i18n.format("PF1.Check", { type: skl.fullName }),
+      flavor: _loc("PF1.Check", { type: skl.fullName }),
       notes,
       compendium: { entry: pf1.config.skills[skillId]?.journal ?? skl.journal, type: "JournalEntry" },
       subject: { skill: skillId },
@@ -3232,14 +3232,14 @@ export class ActorPF extends foundry.documents.Actor {
     }
     */
     // HACK: To deal with above
-    const parts = [`${this.system.attributes.bab.total}[${game.i18n.localize("PF1.BAB.Abbr")}]`];
+    const parts = [`${this.system.attributes.bab.total}[${_loc("PF1.BAB.Abbr")}]`];
 
     const token = options.token ?? this.token;
     const rollOptions = {
       ...options,
       parts,
       subject: { core: "bab" },
-      flavor: game.i18n.format("PF1.Check", { type: game.i18n.localize("PF1.BAB.Abbr") }),
+      flavor: _loc("PF1.Check", { type: _loc("PF1.BAB.Abbr") }),
       speaker: ChatMessage.implementation.getSpeaker({ actor: this, token }),
     };
 
@@ -3298,7 +3298,7 @@ export class ActorPF extends foundry.documents.Actor {
     }
 
     const atkData = {
-      name: ranged ? game.i18n.localize("PF1.Ranged") : game.i18n.localize("PF1.Melee"),
+      name: ranged ? _loc("PF1.Ranged") : _loc("PF1.Melee"),
       actionType,
     };
 
@@ -3339,7 +3339,7 @@ export class ActorPF extends foundry.documents.Actor {
       actions = [
         new pf1.models.components.Action({
           ...foundry.utils.deepClone(atkData),
-          name: game.i18n.localize("PF1.Undefined"),
+          name: _loc("PF1.Undefined"),
         }),
         ...parsedCombatManeuvers,
       ];
@@ -3368,7 +3368,7 @@ export class ActorPF extends foundry.documents.Actor {
     const atk = new Item.implementation(
       {
         type: "attack",
-        name: maneuver ? game.i18n.localize("PF1.CMB.Abbr") : game.i18n.localize("TYPES.Item.weapon"),
+        name: maneuver ? _loc("PF1.CMB.Abbr") : _loc("TYPES.Item.weapon"),
         system: {
           actions: actions.map((a) => a.toObject()),
         },
@@ -3434,7 +3434,7 @@ export class ActorPF extends foundry.documents.Actor {
       parts,
       rollData,
       subject: { core: "cl", spellbook: bookId },
-      flavor: game.i18n.localize("PF1.CasterLevel.Check"),
+      flavor: _loc("PF1.CasterLevel.Check"),
       notes,
       speaker: ChatMessage.implementation.getSpeaker({ actor: this, token }),
     };
@@ -3498,7 +3498,7 @@ export class ActorPF extends foundry.documents.Actor {
 
     // Wound Threshold penalty
     const wT = this.getWoundThresholdData();
-    if (wT.valid) genericNotes.push({ text: game.i18n.localize(pf1.config.woundThresholdConditions[wT.level]) });
+    if (wT.valid) genericNotes.push({ text: _loc(pf1.config.woundThresholdConditions[wT.level]) });
     // TODO: Make the penalty show separate of the CL.total.
 
     const notes = {
@@ -3512,7 +3512,7 @@ export class ActorPF extends foundry.documents.Actor {
       parts,
       rollData,
       subject: { core: "concentration", spellbook: bookId },
-      flavor: game.i18n.localize("PF1.Concentration.Check.Label"),
+      flavor: _loc("PF1.Concentration.Check.Label"),
       notes,
       actions: pf1.registry.actions.concentration.contents,
       speaker: ChatMessage.implementation.getSpeaker({ actor: this, token }),
@@ -3669,7 +3669,7 @@ export class ActorPF extends foundry.documents.Actor {
       parts,
       rollData: this.getRollData(),
       subject: { core: "init" },
-      flavor: game.i18n.localize("PF1.Initiative.Label"),
+      flavor: _loc("PF1.Initiative.Label"),
       notes,
       speaker: ChatMessage.implementation.getSpeaker({
         actor: this,
@@ -3711,7 +3711,7 @@ export class ActorPF extends foundry.documents.Actor {
         icon: "fa-solid fa-dice-d20",
         title:
           (name ? name + " – " : "") +
-          game.i18n.format("PF1.Check", { type: game.i18n.localize("PF1.Initiative.Label") }),
+          _loc("PF1.Check", { type: _loc("PF1.Initiative.Label") }),
       },
       position: { width: 420 },
       content: await foundry.applications.handlebars.renderTemplate(template, dialogData),
@@ -3720,7 +3720,7 @@ export class ActorPF extends foundry.documents.Actor {
           action: "roll",
           default: true,
           icon: "fa-solid fa-dice-d20",
-          label: game.i18n.localize("PF1.Roll.Label"),
+          label: _loc("PF1.Roll.Label"),
           callback: (event, button) => new foundry.applications.ux.FormDataExtended(button.form).object,
         },
       ],
@@ -3748,7 +3748,7 @@ export class ActorPF extends foundry.documents.Actor {
 
     if (options.tiebreaker) {
       // BUG: The tiebreaker is not reflective of additional modifiers. Not a true problem.
-      parts.push(`(@attributes.init.total / 100)[${game.i18n.localize("PF1.Tiebreaker")}]`);
+      parts.push(`(@attributes.init.total / 100)[${_loc("PF1.Tiebreaker")}]`);
     }
 
     // TODO: Issue#4972 - d20roll return value
@@ -3831,7 +3831,7 @@ export class ActorPF extends foundry.documents.Actor {
 
     // Add negative levels
     if (this.system.attributes.energyDrain) {
-      const label = game.i18n.localize("PF1.NegativeLevels");
+      const label = _loc("PF1.NegativeLevels");
       parts.push(`-@attributes.energyDrain[${label}]`);
     }
 
@@ -3853,7 +3853,7 @@ export class ActorPF extends foundry.documents.Actor {
       ...options,
       parts,
       rollData,
-      flavor: game.i18n.format("PF1.Check", { type: label }),
+      flavor: _loc("PF1.Check", { type: label }),
       subject: { ability: abilityId },
       notes,
       speaker: ChatMessage.implementation.getSpeaker({ actor: this, token }),

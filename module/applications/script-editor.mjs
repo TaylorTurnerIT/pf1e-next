@@ -106,7 +106,7 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   get title() {
     const parts = [this.scriptCall.name];
     if (this.item) parts.push(this.item.name);
-    parts.push(game.i18n.localize("PF1.ScriptCall.one"));
+    parts.push(_loc("PF1.ScriptCall.one"));
     return parts.join(" – ");
   }
 
@@ -202,7 +202,7 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
         "\n",
         invalid,
       );
-      const msg = game.i18n.localize("PF1.ScriptCall.Errors.InvalidJS");
+      const msg = _loc("PF1.ScriptCall.Errors.InvalidJS");
       throw new Error(msg); // Prevent app close; Foundry causes this to be a notification
       // This will prevent the save close even if user has no permission to update the linked macro.
       // This is however FINE, as the error must be solved by someone and this dialog doesn't need to be that smart.
@@ -357,7 +357,7 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
 
     if (target.name === "category") {
       const category = this.validCategories.find((o) => o.id === target.value);
-      this.element.querySelector(".hint > .hint-text").innerHTML = game.i18n.localize(category.info);
+      this.element.querySelector(".hint > .hint-text").innerHTML = _loc(category.info);
     }
   }
 
@@ -399,7 +399,7 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     if (event.detail > 1) return;
     const id = event.button === 2 ? this.scriptCall.id : this.scriptCall.uuid;
     const type = event.button === 2 ? "id" : "uuid";
-    const label = game.i18n.localize(this.scriptCall.constructor.metadata.label);
+    const label = _loc(this.scriptCall.constructor.metadata.label);
     game.clipboard.copyPlainText(id);
     ui.notifications.info("DOCUMENT.IdCopiedClipboard", { format: { label, type, id } });
   }
@@ -437,7 +437,7 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     const frame = await super._renderFrame(options);
 
     // Add document ID copy
-    const copyLabel = game.i18n.localize("SHEETS.CopyUuid");
+    const copyLabel = _loc("SHEETS.CopyUuid");
     const copyId = `
       <button type="button" class="header-control fa-solid fa-passport icon" data-action="copyUuid"
         data-tooltip="${copyLabel}" aria-label="${copyLabel}"></button>

@@ -199,7 +199,7 @@ export function registerD20RollTests() {
             expect(element.querySelector(".flavor-text").textContent).to.include("Test");
             expect(element.querySelector(".flavor-text i.abnormal.take-x")).to.exist;
             expect(element.querySelector(".flavor-text i.abnormal.take-x").dataset.tooltip).to.equal(
-              game.i18n.format("PF1.TakeX", { number: 12 }),
+              _loc("PF1.TakeX", { number: 12 }),
             );
             expect(element.querySelector(".tag-list .tag").textContent).to.include("proptest");
           });
@@ -270,7 +270,7 @@ export function registerD20RollTests() {
           expect(messageElement.querySelector(".flavor-text").textContent).to.include("Test");
           expect(messageElement.querySelector(".flavor-text i.abnormal.take-x")).to.exist;
           expect(messageElement.querySelector(".flavor-text i.abnormal.take-x").dataset.tooltip).to.equal(
-            game.i18n.format("PF1.TakeX", { number: 13 }),
+            _loc("PF1.TakeX", { number: 13 }),
           );
         });
       });

@@ -47,7 +47,7 @@ export class ItemCreationEditor extends foundry.applications.api.HandlebarsAppli
    * @hidden
    */
   get title() {
-    const label = `${game.i18n.localize("PF1.ItemCreation.Title")} – ${this.item.name}`;
+    const label = `${_loc("PF1.ItemCreation.Title")} – ${this.item.name}`;
     const actor = this.actor;
     if (actor) return `${label} – ${actor.name}`;
     return label;
@@ -88,7 +88,7 @@ export class ItemCreationEditor extends foundry.applications.api.HandlebarsAppli
     context.source = system.toObject().creation;
 
     context.placeholders = {
-      dc: context.creation.dc ?? game.i18n.localize("PF1.NonApplicable"),
+      dc: context.creation.dc ?? _loc("PF1.NonApplicable"),
     };
 
     context.choices = {

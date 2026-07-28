@@ -73,7 +73,7 @@ export class CurrencyTransfer extends api.HandlebarsApplicationMixin(api.Applica
     }
     title += "➤ ";
     if (this.source.actor === this.dest.actor && (this.source.alt || this.dest.alt))
-      title += this.dest.alt ? game.i18n.localize("PF1.Currency.Weightless") : game.i18n.localize("PF1.Currency.Label");
+      title += this.dest.alt ? _loc("PF1.Currency.Weightless") : _loc("PF1.Currency.Label");
     else {
       if (this.dest.actor) {
         title += this.dest.actor.name;
@@ -167,7 +167,7 @@ export class CurrencyTransfer extends api.HandlebarsApplicationMixin(api.Applica
         const currency = {};
         for (const c of this.constructor.order) {
           currency[c] = {
-            label: game.i18n.localize(`PF1.Currency.Full.${c}`),
+            label: _loc(`PF1.Currency.Full.${c}`),
             source: this.source.amount[c] ?? 0,
             dest: this.dest.amount[c] ?? 0,
           };
@@ -277,7 +277,7 @@ export class CurrencyTransfer extends api.HandlebarsApplicationMixin(api.Applica
    */
   static _onFail(i18nKey) {
     return void ui.notifications.error(
-      game.i18n.localize("PF1.Application.CurrencyTransfer.Failed") + game.i18n.localize(i18nKey),
+      _loc("PF1.Application.CurrencyTransfer.Failed") + _loc(i18nKey),
     );
   }
 

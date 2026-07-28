@@ -107,7 +107,7 @@ export class TrapSheetPF extends ActorSheetPF {
           context.notesHTML = await CONFIG.ux.TextEditor.enrichHTML(notes, enrichHTMLOptions);
         }
         else {
-          const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoNotes") + "</p>";
+          const noDesc = "<p class='placeholder'>" + _loc("PF1.NoNotes") + "</p>";
           context.notesHTML = noDesc;
         }
         break;
@@ -160,7 +160,7 @@ export class TrapSheetPF extends ActorSheetPF {
       context.effectHTML = await CONFIG.ux.TextEditor.enrichHTML(effect, enrichHTMLOptions);
     }
     else {
-      const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoDescription") + "</p>";
+      const noDesc = "<p class='placeholder'>" + _loc("PF1.NoDescription") + "</p>";
       context.effectHTML = noDesc;
     }
   }

@@ -380,12 +380,12 @@ export class ContainerModel extends PhysicalItemModel {
       // Contents value
       {
         text:
-          game.i18n.localize("PF1.Containers.Contents.Value")
+          _loc("PF1.Containers.Contents.Value")
           + ": "
           + pf1.utils.currency.format({ [baseUnit]: cpValue }),
       },
       // Currency
-      { text: game.i18n.localize("PF1.Currency.Label") + ": " + pf1.utils.currency.format(currency) },
+      { text: _loc("PF1.Currency.Label") + ": " + pf1.utils.currency.format(currency) },
     );
 
     return result;

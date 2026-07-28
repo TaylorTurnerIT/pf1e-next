@@ -150,6 +150,6 @@ export class SourceInfo {
       typeLabel = `PF1.Subtypes.Item.${item.type}.${subtype}.one`;
     if (!game.i18n.has(typeLabel)) typeLabel = CONFIG.Item.typeLabels[item.type];
 
-    return game.i18n.localize(typeLabel);
+    return _loc(typeLabel);
   }
 }

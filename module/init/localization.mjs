@@ -6,9 +6,9 @@
 function localizeDataModel(model) {
   function localizeField(_v, _options) {
     // Localize field
-    if (this.label) this.label = game.i18n.localize(this.label);
-    if (this.hint) this.hint = game.i18n.localize(this.hint);
-    if (this.placeholder) this.placeholder = game.i18n.localize(this.placeholder);
+    if (this.label) this.label = _loc(this.label);
+    if (this.hint) this.hint = _loc(this.hint);
+    if (this.placeholder) this.placeholder = _loc(this.placeholder);
 
     // Special handling for options.choices since boolean doesn't support it but still records them in options.
     const choices = this.choices ?? this.options.choices;
@@ -16,14 +16,14 @@ function localizeDataModel(model) {
       if (Array.isArray(choices)) {
         if (typeof choices[0] !== "string") {
           for (const entry of choices) {
-            entry.label = game.i18n.localize(entry.label);
+            entry.label = _loc(entry.label);
             // TODO: Group?
           }
         }
       }
       else if (typeof choices === "object") {
         for (const [key, value] of Object.entries(choices)) {
-          choices[key] = game.i18n.localize(value);
+          choices[key] = _loc(value);
         }
       }
       // Can't do anything about functions
@@ -166,7 +166,7 @@ Hooks.once("i18nInit", function pf1i18nInit() {
         if (import.meta.env.DEV) {
           if (!game.i18n.has(value)) console.warn(`${cat} : "${value}" is not valid i18n key`);
         }
-        return [key, game.i18n.localize(value)];
+        return [key, _loc(value)];
       }
       else if (typeof value === "object") return [key, doLocalize(value, `${cat}.${key}`)];
       return [key, value];
@@ -194,7 +194,7 @@ Hooks.once("i18nInit", function pf1i18nInit() {
     for (const path of paths) {
       const value = foundry.utils.getProperty(obj, path);
       if (value) {
-        foundry.utils.setProperty(obj, path, game.i18n.localize(value));
+        foundry.utils.setProperty(obj, path, _loc(value));
       }
     }
   };
@@ -207,7 +207,7 @@ Hooks.once("i18nInit", function pf1i18nInit() {
 
       const value = foundry.utils.getProperty(obj, path);
       if (value) {
-        foundry.utils.setProperty(obj, path, game.i18n.localize(value));
+        foundry.utils.setProperty(obj, path, _loc(value));
       }
     }
   };
@@ -232,7 +232,7 @@ Hooks.once("i18nInit", function pf1i18nInit() {
   ];
   for (const l of localizeLabels) {
     for (const [k, v] of Object.entries(pf1.config[l])) {
-      pf1.config[l][k].label = game.i18n.localize(v.label);
+      pf1.config[l][k].label = _loc(v.label);
     }
   }
 

@@ -176,13 +176,13 @@ export function format(currency, { pad = true, html = false } = {}) {
   const parts = Object.entries(totalValue).map(([key, value]) => {
     let f = pf1.utils.i18n.numberFormat(value);
     if (html) f = `<span class="value">${f}</span>`;
-    return game.i18n.format(`PF1.Currency.Inline.${key}`, { value: f });
+    return _loc(`PF1.Currency.Inline.${key}`, { value: f });
   });
 
   if (pad && parts.length === 0) {
     let f = 0;
     if (html) f = `<span class="value">${f}</span>`;
-    parts.push(game.i18n.format(`PF1.Currency.Inline.${pf1.config.currency.standard}`, { value: f }));
+    parts.push(_loc(`PF1.Currency.Inline.${pf1.config.currency.standard}`, { value: f }));
   }
 
   if (parts.length) {

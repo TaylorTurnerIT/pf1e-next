@@ -121,7 +121,7 @@ export class CampaignSetup extends api.HandlebarsApplicationMixin(api.Applicatio
         max: "PF1.Application.Settings.Campaign.Health.max",
       },
       experience: {
-        disabled: game.i18n.localize("PF1.Disabled"),
+        disabled: _loc("PF1.Disabled"),
         ...pf1.applications.settings.ExperienceConfigModel.schema.fields.track.choices,
       },
       systemOfUnits: {

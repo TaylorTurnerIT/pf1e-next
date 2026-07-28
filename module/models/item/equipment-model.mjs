@@ -544,7 +544,7 @@ export class EquipmentModel extends PhysicalItemModel {
     if (showIdentified) ac += this.armor?.enh || 0;
 
     if (ac > 0) {
-      labels.armor = `${ac} ${game.i18n.localize("PF1.AC.Abbr")}`;
+      labels.armor = `${ac} ${_loc("PF1.AC.Abbr")}`;
       labels.armorValue = ac;
       if (labels.broken) {
         labels.armorValueEffective = Math.floor(ac / 2);
@@ -599,7 +599,7 @@ export class EquipmentModel extends PhysicalItemModel {
     if (body) {
       bodyContent = identified ? this.description.value : this.description.unidentified;
       if (!bodyContent?.length && placeholder) {
-        const noDesc = "<p class='placeholder'>" + game.i18n.localize("PF1.NoDescription") + "</p>";
+        const noDesc = "<p class='placeholder'>" + _loc("PF1.NoDescription") + "</p>";
         bodyContent = noDesc;
       }
 
@@ -609,7 +609,7 @@ export class EquipmentModel extends PhysicalItemModel {
         elem.innerHTML = bodyContent;
 
         if (header) {
-          const separator = `<h3 class="description-header">${game.i18n.localize("PF1.Description")}</h3>`;
+          const separator = `<h3 class="description-header">${_loc("PF1.Description")}</h3>`;
           elem.insertAdjacentHTML("afterbegin", separator);
         }
 

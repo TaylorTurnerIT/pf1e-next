@@ -271,7 +271,7 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
     if (!tag) console.error("Attempting create resource on tagless item", item);
 
     if (warnOnDuplicate && this.resources[tag] && this.parent.isOwner) {
-      const msg = game.i18n.format("PF1.Warning.DuplicateTag", {
+      const msg = _loc("PF1.Warning.DuplicateTag", {
         actor: this.parent.uuid,
         item: item.name,
         tag,

@@ -7,18 +7,18 @@ Hooks.on("renderSettings", function addSystemSection(app, html) {
 
   const template = document.createElement("template");
   template.innerHTML = `<section class="flexcol" id="pf1-details">
-    <h4 class="divider">${game.i18n.localize("PF1.Title")}</h4>
+    <h4 class="divider">${_loc("PF1.Title")}</h4>
     <button type="button" data-action="pf1-changelog">
       <i class="fa-solid fa-receipt" inert></i>
-      ${game.i18n.localize("PF1.Application.Changelog.Title")}
+      ${_loc("PF1.Application.Changelog.Title")}
     </button>
     <button type="button" data-action="pf1-documentation">
       <i class="fa-solid fa-book" inert></i>
-      ${game.i18n.localize("PF1.Help.Label")}
+      ${_loc("PF1.Help.Label")}
     </button>
     <button type="button" data-action="pf1-troubleshooter">
       <i class="fa-solid fa-screwdriver-wrench" inert></i>
-      ${game.i18n.localize("PF1.Troubleshooter.Button")}
+      ${_loc("PF1.Troubleshooter.Button")}
     </button>
   </section>`;
 

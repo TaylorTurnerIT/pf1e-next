@@ -239,7 +239,7 @@ export class DamageResistanceSelector extends DragDrop(AbstractListSelector) {
    * @type {string}
    */
   get title() {
-    return `${game.i18n.localize("PF1.Application.DamageResistanceSelector." + (this.isDR ? "DR" : "ER") + "Title")}: ${
+    return `${_loc("PF1.Application.DamageResistanceSelector." + (this.isDR ? "DR" : "ER") + "Title")}: ${
       this.actor.name
     }`;
   }

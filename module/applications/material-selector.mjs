@@ -235,7 +235,7 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
    * @type {string}
    */
   get title() {
-    return game.i18n.format(
+    return _loc(
       `PF1.Application.MaterialSelector.Title${this.document instanceof pf1.models.components.Action ? "Override" : ""}`,
       {
         item: this.document instanceof pf1.models.components.Action ? this.document.item.name : this.document.name,

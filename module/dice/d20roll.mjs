@@ -504,8 +504,8 @@ export class D20RollPF extends RollPF {
       isNonRoll: this.isNonRoll,
       isAbnormal: this.isAbnormal,
       get abnormalTooltip() {
-        if (this.isStatic) return game.i18n.format("PF1.TakeX", { number: this.d20 });
-        else if (this.isAbnormal) return game.i18n.localize("PF1.CustomRollDesc");
+        if (this.isStatic) return _loc("PF1.TakeX", { number: this.d20 });
+        else if (this.isAbnormal) return _loc("PF1.CustomRollDesc");
         else return "";
       },
       journal: this.options.journal, // TODO: If Foundry ever gives access to message itself, use the journal in that instead
@@ -651,7 +651,7 @@ export class D20RollPF extends RollPF {
     if (d20?.constructor.name === "Die") {
       // Add in flavor for base check if missing
       d20.options ??= {};
-      d20.options.flavor ||= game.i18n.localize("PF1.Roll.Check.Label");
+      d20.options.flavor ||= _loc("PF1.Roll.Check.Label");
     }
 
     return super.getTooltip();

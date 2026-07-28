@@ -4706,7 +4706,7 @@ Hooks.once("setup", () => {
       section.id = sectKey;
       section.path = `${catKey}.${sectKey}`;
 
-      section.label = game.i18n.localize(section.label);
+      section.label = _loc(section.label);
 
       const iface = section.interface;
       if (typeof iface?.equip === "function") {

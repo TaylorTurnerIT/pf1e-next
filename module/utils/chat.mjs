@@ -400,7 +400,7 @@ function messageContentVisibility(cm, html) {
   const desc = html.querySelector(".card-content .description-body");
   const hasDesc = Boolean(desc?.textContent.trim().length);
   if (desc && !hasDesc) {
-    desc.append(game.i18n.localize("PF1.NoDescription"));
+    desc.append(_loc("PF1.NoDescription"));
   }
 
   // Hide non-visible targets for players

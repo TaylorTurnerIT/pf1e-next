@@ -14,7 +14,7 @@ export class PackFilter extends CheckboxFilter {
       ?.filter((pack) => entries.some((entry) => entry.__pack === pack.collection))
       .map((pack) => {
         const label = pack.metadata.label;
-        return { key: pack.collection, label: game.i18n.has(label) ? game.i18n.localize(label) : label };
+        return { key: pack.collection, label: game.i18n.has(label) ? _loc(label) : label };
       });
 
     const collator = pf1.utils.i18n.sortCollator;

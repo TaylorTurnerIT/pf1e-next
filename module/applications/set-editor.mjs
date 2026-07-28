@@ -152,7 +152,7 @@ export class SetEditor extends HandlebarsApplicationMixin(Application) {
     if (item) titleParts.push(item.name);
     if (actor) titleParts.push(actor.name);
 
-    const title = game.i18n.localize(this.options.title);
+    const title = _loc(this.options.title);
 
     titleParts.unshift(title);
 

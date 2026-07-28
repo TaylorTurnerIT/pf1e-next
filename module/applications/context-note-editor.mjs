@@ -112,7 +112,7 @@ export class ContextNoteEditor extends HandlebarsApplicationMixin(DocumentSheetV
    * @type {string}
    */
   get title() {
-    let title = game.i18n.localize("PF1.Application.ContextNoteEditor.Label");
+    let title = _loc("PF1.Application.ContextNoteEditor.Label");
     title += ": " + this.item.name;
     if (this.actor) title += " – " + this.actor.name;
     return title;

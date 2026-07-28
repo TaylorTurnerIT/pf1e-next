@@ -451,7 +451,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     const racial = {};
     if (this.actor.statuses.has("incorporeal")) {
       if (this.actor.system.traits.creatureSubtypes.standard.has("incorporeal"))
-        racial.incorporeal = game.i18n.localize("PF1.Race");
+        racial.incorporeal = _loc("PF1.Race");
     }
 
     context.conditions = pf1.registry.conditions
@@ -650,7 +650,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       else if (stack >= 2_000) precision = 0;
       stack = pf1.utils.limitPrecision(stack, precision);
 
-      const label = game.i18n.format(template, { value: pf1.utils.i18n.numberFormat(stack) });
+      const label = _loc(template, { value: pf1.utils.i18n.numberFormat(stack) });
 
       item.price = {
         label,
@@ -1385,19 +1385,19 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
         if (armor.length > 0) {
           sources.push({
-            label: game.i18n.localize("PF1.AC.Armor.Short"),
+            label: _loc("PF1.AC.Armor.Short"),
             sources: armor,
           });
         }
         if (shield.length > 0) {
           sources.push({
-            label: game.i18n.localize("PF1.AC.Shield.Short"),
+            label: _loc("PF1.AC.Shield.Short"),
             sources: shield,
           });
         }
         if (natural.length > 0) {
           sources.push({
-            label: game.i18n.localize("PF1.AC.Natural.Short"),
+            label: _loc("PF1.AC.Natural.Short"),
             sources: natural,
           });
         }
@@ -1478,7 +1478,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
         sources.push({
           sources: [
             {
-              name: game.i18n.localize("PF1.Size"),
+              name: _loc("PF1.Size"),
               value: Object.values(pf1.config.sizeSpecialMods)[system.traits.size.value],
               builtIn: true,
             },
@@ -1549,11 +1549,11 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
             { sources: actor.getSourceDetails(`system.abilities.${abl}.total`) },
             { sources: actor.getSourceDetails(`system.abilities.${abl}.penalty`) },
             {
-              label: game.i18n.localize("PF1.ModifierOnly"),
+              label: _loc("PF1.ModifierOnly"),
               sources: actor.getSourceDetails(`system.abilities.${abl}.mod`),
             },
             {
-              label: game.i18n.localize("PF1.CheckOnly"),
+              label: _loc("PF1.CheckOnly"),
               sources: actor.getSourceDetails(`system.abilities.${abl}.checkMod`),
             },
           );
@@ -1588,12 +1588,12 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
             untyped: true,
           },
           {
-            label: game.i18n.localize("PF1.EquipSlots.armor"),
+            label: _loc("PF1.EquipSlots.armor"),
             sources: actor.getSourceDetails("system.attributes.acp.armorBonus"),
             untyped: true,
           },
           {
-            label: game.i18n.localize("PF1.EquipSlots.shield"),
+            label: _loc("PF1.EquipSlots.shield"),
             sources: actor.getSourceDetails("system.attributes.acp.shieldBonus"),
             untyped: true,
           },
@@ -1612,12 +1612,12 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
             untyped: true,
           },
           {
-            label: game.i18n.localize("PF1.EquipSlots.armor"),
+            label: _loc("PF1.EquipSlots.armor"),
             sources: actor.getSourceDetails("system.attributes.mDex.armorBonus"),
             untyped: true,
           },
           {
-            label: game.i18n.localize("PF1.EquipSlots.shield"),
+            label: _loc("PF1.EquipSlots.shield"),
             sources: actor.getSourceDetails("system.attributes.mDex.shieldBonus"),
             untyped: true,
           },
@@ -1673,7 +1673,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
               {
                 value: lazy.rollData.traits.reach.base.melee,
                 type: "base",
-                label: game.i18n.localize("PF1.Changes.Target.Reach"),
+                label: _loc("PF1.Changes.Target.Reach"),
               },
             ],
           },
@@ -1827,7 +1827,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
             const dmgSources = [];
 
-            subHeader = game.i18n.localize("PF1.Details");
+            subHeader = _loc("PF1.Details");
 
             const damage = action.damage;
             for (const dmg of damage.parts ?? []) {
@@ -1914,7 +1914,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
             if (maxIncr <= 1) return;
 
             details.push({
-              key: game.i18n.localize("PF1.Range.MaxIncrements"),
+              key: _loc("PF1.Range.MaxIncrements"),
               value: action.range.maxIncrements,
               left: true,
             });
@@ -1930,7 +1930,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
             const mu = pf1.utils.convertDistance(0, range.units)[1];
 
             details.push({
-              key: game.i18n.localize("PF1.Range.Label"),
+              key: _loc("PF1.Range.Label"),
               value: `${range.min} ${u} – ${range.max} ${mu}`,
               left: true,
             });
@@ -1960,7 +1960,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
             : pf1.config.encumbranceMultipliers.normal;
           const smult = mults[size];
           bonusMults.push({
-            name: game.i18n.localize("PF1.Size") + (isQuadruped ? ` (${game.i18n.localize("PF1.Quadruped")})` : ""),
+            name: _loc("PF1.Size") + (isQuadruped ? ` (${_loc("PF1.Quadruped")})` : ""),
             value: `×${smult}`,
             builtIn: true,
           });
@@ -1968,12 +1968,12 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
         sources.push(
           {
-            label: game.i18n.localize("PF1.Carry.Strength"),
+            label: _loc("PF1.Carry.Strength"),
             sources: actor.getSourceDetails("system.details.carryCapacity.bonus.total"),
             builtIn: true,
           },
           {
-            label: game.i18n.localize("PF1.Carry.Multiplier"),
+            label: _loc("PF1.Carry.Multiplier"),
             sources: [...actor.getSourceDetails("system.details.carryCapacity.multiplier.total"), ...bonusMults],
             decimals: 1,
             builtIn: true,
@@ -1986,13 +1986,13 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
         if (feats.levels > 0) {
           sources.push({
-            sources: [{ name: game.i18n.localize("PF1.Sources.Levels"), value: feats.levels }],
+            sources: [{ name: _loc("PF1.Sources.Levels"), value: feats.levels }],
             untyped: true,
           });
         }
         if (feats.mythic > 0) {
           sources.push({
-            sources: [{ name: game.i18n.localize("PF1.Sources.Mythic"), value: feats.mythic }],
+            sources: [{ name: _loc("PF1.Sources.Mythic"), value: feats.mythic }],
             untyped: true,
           });
         }
@@ -2010,7 +2010,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
         if (feats.formula !== 0) {
           featSources.push({
-            name: game.i18n.localize("PF1.BonusFeatFormula"),
+            name: _loc("PF1.BonusFeatFormula"),
             value: feats.formula,
           });
         }
@@ -2034,7 +2034,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
             const fcSkills = cls.system.fc?.skill?.value || 0;
             if (fcSkills > 0 && !isBG) {
               skillSources.push({
-                name: game.i18n.format("PF1.SourceInfo.Class.FCB", { class: cls.name }),
+                name: _loc("PF1.SourceInfo.Class.FCB", { class: cls.name }),
                 value: fcSkills,
                 builtIn: true,
               });
@@ -2053,7 +2053,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
             bgAllowed += bgranks;
             if (bgranks > 0 && isBG) {
               skillSources.push({
-                name: game.i18n.format("PF1.SourceInfo.Class.Base", { class: cls.name }),
+                name: _loc("PF1.SourceInfo.Class.Base", { class: cls.name }),
                 value: bgranks,
                 builtIn: true,
               });
@@ -2063,7 +2063,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
           if (!isBG) {
             const perLevel = cls.system.skillsPerLevel || 0;
             skillSources.push({
-              name: game.i18n.format("PF1.SourceInfo.Class.Base", { class: cls.name }),
+              name: _loc("PF1.SourceInfo.Class.Base", { class: cls.name }),
               value: perLevel * hd,
               builtIn: true,
             });
@@ -2075,7 +2075,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
           const intMod = system.abilities?.int?.mod;
           if (intMod !== 0) {
             skillSources.push({
-              name: game.i18n.localize("PF1.AbilityScores.int.Label"),
+              name: _loc("PF1.AbilityScores.int.Label"),
               value: intMod * system.attributes?.hd?.total,
             });
           }
@@ -2103,7 +2103,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
           const sentToBG = bgUsed - bgAllowed;
           if (sentToBG > 0) {
             skillSources.push({
-              name: game.i18n.localize("PF1.Skill.Transferred"),
+              name: _loc("PF1.Skill.Transferred"),
               value: isBG ? sentToBG : -sentToBG,
             });
           }
@@ -2237,41 +2237,41 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
             );
             break;
           case "slots": {
-            hint = game.i18n.localize("PF1.SpellsTotalEachDay");
+            hint = _loc("PF1.SpellsTotalEachDay");
 
             const levelData = spellbook.levels[subTarget];
 
             details.push(
               {
-                key: game.i18n.localize("PF1.Normal"),
+                key: _loc("PF1.Normal"),
                 value: pf1.utils.internal.toInfinity(levelData.slots.max),
               },
               {
-                key: spellbook.isSchool ? game.i18n.localize("PF1.School") : game.i18n.localize("PF1.Domain"),
+                key: spellbook.isSchool ? _loc("PF1.School") : _loc("PF1.Domain"),
                 value: levelData.domain.max,
               },
             );
 
             const slotSources = [
               {
-                name: game.i18n.localize("PF1.Base"),
+                name: _loc("PF1.Base"),
                 value: pf1.utils.internal.toInfinity(spellbook.isSpontaneous ? levelData.casts.base : levelData.preparation.base),
               },
               {
-                name: game.i18n.localize("PF1.AbilityScore.Bonus"),
+                name: _loc("PF1.AbilityScore.Bonus"),
                 value: levelData.slots.ability,
               },
             ];
 
             if (levelData.offset) {
               slotSources.push({
-                name: game.i18n.localize("PF1.CustomBonus"),
+                name: _loc("PF1.CustomBonus"),
                 value: levelData.offset,
               });
             }
             if (spellbook.castPerDayAllOffset) {
               slotSources.push({
-                name: game.i18n.localize("PF1.Spellbook.Config.CustomAllLevels"),
+                name: _loc("PF1.Spellbook.Config.CustomAllLevels"),
                 value: spellbook.castPerDayAllOffset,
               });
             }
@@ -2293,13 +2293,13 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
             const materials = item.system.materials ?? {};
             if (materials.focus) {
               details.push({
-                key: game.i18n.localize("PF1.SpellComponents.Type.focus.Label"),
+                key: _loc("PF1.SpellComponents.Type.focus.Label"),
                 value: materials.focus,
               });
             }
             if (materials.value) {
               details.push({
-                key: game.i18n.localize("PF1.SpellComponents.Type.material.Label"),
+                key: _loc("PF1.SpellComponents.Type.material.Label"),
                 value: materials.value,
               });
             }
@@ -2308,14 +2308,14 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
           case "school": {
             if (item.system.subschool) {
               details.push({
-                key: game.i18n.localize("PF1.Subschool"),
+                key: _loc("PF1.Subschool"),
                 value: pf1.utils.i18n.join([...(item.system.subschool.names ?? [])]),
               });
             }
 
             if (item.system.descriptors?.total?.size) {
               details.push({
-                key: game.i18n.localize("PF1.DescriptorPlural"),
+                key: _loc("PF1.DescriptorPlural"),
                 value: pf1.utils.i18n.join([...(item.system.descriptors.names ?? [])], "conjunction", false),
               });
             }
@@ -2327,7 +2327,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
               if (types.length > 0) {
                 details.push({
-                  key: game.i18n.localize("PF1.Damage.Label"),
+                  key: _loc("PF1.Damage.Label"),
                   value: pf1.utils.i18n.join(types),
                 });
               }
@@ -2364,7 +2364,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
               {
                 sources: [
                   {
-                    name: game.i18n.localize("PF1.Size"),
+                    name: _loc("PF1.Size"),
                     value: Object.values(pf1.config.sizeMods)[system.traits.size.value],
                     builtIn: true,
                   },
@@ -2848,7 +2848,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
     if (immunities.has(conditionId) && !this.actor.statuses.has(conditionId)) {
       return void ui.notifications.warn(
-        game.i18n.format("PF1.Warning.ImmuneToCondition", {
+        _loc("PF1.Warning.ImmuneToCondition", {
           name: this.actor.name,
           condition: pf1.registry.conditions.get(conditionId)?.name || conditionId,
         }),
@@ -2909,9 +2909,9 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     const { bottom, left } = target.getBoundingClientRect();
 
     const rounds = await pf1.utils.dialog.getNumber({
-      title: condition.name + " – " + game.i18n.localize("PF1.Duration"),
+      title: condition.name + " – " + _loc("PF1.Duration"),
       initial: Math.floor((ae?.duration?.seconds ?? 0) / CONFIG.time.roundTime),
-      hint: game.i18n.localize("PF1.Time.Period.round.Label"),
+      hint: _loc("PF1.Time.Period.round.Label"),
       min: 0,
       step: 1,
       dialog: {
@@ -3163,7 +3163,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     const isBackground = target.closest(".skills-list").dataset.background === "true";
 
     const skillData = {
-      name: game.i18n.format("DOCUMENT.New", { type: game.i18n.localize("PF1.Skill.one") }),
+      name: _loc("DOCUMENT.New", { type: _loc("PF1.Skill.one") }),
       ability: "int",
       rank: 0,
       mod: 0,
@@ -3206,7 +3206,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     const mainSkillData = this.actor.system.skills[skillId];
 
     const skillData = {
-      name: game.i18n.format("DOCUMENT.New", { type: game.i18n.localize("PF1.Skill.one") }),
+      name: _loc("DOCUMENT.New", { type: _loc("PF1.Skill.one") }),
       ability: mainSkillData.ability,
       rank: 0,
       rt: mainSkillData.rt,
@@ -3297,10 +3297,10 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     if (!effectiveSkipDialog) {
       confirm = await foundry.applications.api.DialogV2.confirm({
         window: {
-          title: game.i18n.format("PF1.Delete.Skill.Title", { name: info.fullName }),
+          title: _loc("PF1.Delete.Skill.Title", { name: info.fullName }),
           icon: "fa-solid fa-trash",
         },
-        content: `<p>${game.i18n.localize("PF1.Delete.Skill.Confirm")}</p>`,
+        content: `<p>${_loc("PF1.Delete.Skill.Confirm")}</p>`,
         modal: true, // Prevent other interactions until this dialog is resolved,
       });
     }
@@ -3372,7 +3372,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       id,
       target,
       columns: 3,
-      title: game.i18n.localize("PF1.Alignment"),
+      title: _loc("PF1.Alignment"),
       selected: this.actor.system.details?.alignment || "tn",
       choices,
     };
@@ -3808,8 +3808,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       const entries = this._getItemRemovalConsequences(item);
       const templateData = {
         entries,
-        header: game.i18n.localize("PF1.Delete.Item.Confirm"),
-        notice: game.i18n.localize("PF1.DeleteChildLinks"),
+        header: _loc("PF1.Delete.Item.Confirm"),
+        notice: _loc("PF1.DeleteChildLinks"),
       };
 
       const msg = await foundry.applications.handlebars.renderTemplate(
@@ -3819,7 +3819,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
       const confirm = await foundry.applications.api.DialogV2.confirm({
         window: {
-          title: game.i18n.format("PF1.Delete.Item.Title", { name: item.name }),
+          title: _loc("PF1.Delete.Item.Title", { name: item.name }),
           icon: "fa-solid fa-trash",
         },
         classes: ["pf1", "delete-prompt", "delete-item"],
@@ -3910,7 +3910,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
     const options = {
       total: quantity,
-      title: game.i18n.format("PF1.Dialog.SplitItem.Title", { name: item.name }),
+      title: _loc("PF1.Dialog.SplitItem.Title", { name: item.name }),
     };
 
     // Position the dialog near click location
@@ -4074,7 +4074,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     const entries = [...linked].map((i) => ({
       name: i.name,
       uuid: i.uuid,
-      type: game.i18n.localize(CONFIG.Item.typeLabels[i.type]),
+      type: _loc(CONFIG.Item.typeLabels[i.type]),
     }));
 
     return entries;
@@ -4239,7 +4239,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     // Add inventory value
     const cpValue = this.calculateTotalItemValue({ inLowestDenomination: true, recursive: true });
     const baseUnit = pf1.config.currency.base;
-    context.labels.totalValue = game.i18n.format("PF1.TotalItemValue", {
+    context.labels.totalValue = _loc("PF1.TotalItemValue", {
       currencies: pf1.utils.currency.format({ [baseUnit]: cpValue }),
     });
 
@@ -4480,7 +4480,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
     const options = {
       name: path,
-      title: game.i18n.localize(target.dataset.title),
+      title: _loc(target.dataset.title),
       subject: target.dataset.options,
       hasCustom: target.dataset.hasCustom !== "false",
       choices,
@@ -4641,7 +4641,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     /** @type {"replace" | "cancel" | "copy" | null} */
     let dialogResult = existingItem ? "copy" : "replace";
     if (existingItem) {
-      let content = `<p>${game.i18n.format("PF1.Dialog.ReplaceItem.Content", { name: existingItem.name })}</p>`;
+      let content = `<p>${_loc("PF1.Dialog.ReplaceItem.Content", { name: existingItem.name })}</p>`;
       const buttons = [
         {
           action: "replace",
@@ -4667,11 +4667,11 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
         const entries = this._getItemRemovalConsequences(existingItem);
         const templateData = {
           entries,
-          header: game.i18n.format("PF1.Dialog.ReplaceItem.ContentWithNames", {
+          header: _loc("PF1.Dialog.ReplaceItem.ContentWithNames", {
             old: existingItem.name,
             new: sourceItem.name,
           }),
-          notice: game.i18n.localize("PF1.DeleteChildLinks"),
+          notice: _loc("PF1.DeleteChildLinks"),
         };
 
         content = await foundry.applications.handlebars.renderTemplate(
@@ -4905,8 +4905,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
         else {
           const options = {
             window: {
-              title: `${game.i18n.format("PF1.SelectSpecific", {
-                specifier: game.i18n.localize("TYPES.Item.class"),
+              title: `${_loc("PF1.SelectSpecific", {
+                specifier: _loc("TYPES.Item.class"),
               })} - ${itemData.name} - ${this.actor.name}`,
             },
             actor: this.actor,
@@ -5096,10 +5096,10 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
     // Set labels
     context.labels ??= {};
-    context.labels.totalValue = game.i18n.format("PF1.Containers.TotalValue", {
+    context.labels.totalValue = _loc("PF1.Containers.TotalValue", {
       currencies: pf1.utils.currency.format({ [baseUnit]: cpValue }),
     });
-    context.labels.sellValue = game.i18n.format("PF1.Containers.SellValue", {
+    context.labels.sellValue = _loc("PF1.Containers.SellValue", {
       currencies: pf1.utils.currency.format({ [baseUnit]: cpSellValue }),
     });
   }
@@ -5200,19 +5200,19 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     editToggle.innerHTML = `
       <span data-mode="play" data-action="toggleMode" class="sheet-mode play-mode" data-tooltip="PF1.SheetModes.PlayHint">
         <i class="fa-solid fa-dice-d20" inert></i>
-        ${game.i18n.localize("PF1.SheetModes.Play")}
+        ${_loc("PF1.SheetModes.Play")}
       </span>
       <span data-mode="edit" data-action="toggleMode" class="sheet-mode edit-mode" data-tooltip="PF1.SheetModes.EditHint">
         <i class="fa-solid fa-pen-to-square" inert></i>
-        ${game.i18n.localize("PF1.SheetModes.Edit")}
+        ${_loc("PF1.SheetModes.Edit")}
       </span>
       <span data-mode="locked" class="sheet-mode locked-mode" data-tooltip="PF1.SheetModes.LockHint">
         <i class="fa-solid fa-lock" inert></i>
-        ${game.i18n.localize("PF1.SheetModes.Lock")}
+        ${_loc("PF1.SheetModes.Lock")}
       </span>
       <span data-mode="view" class="sheet-mode view-mode" data-tooltip="PF1.SheetModes.ViewHint">
         <i class="fa-solid fa-eye" inert></i>
-        ${game.i18n.localize("PF1.SheetModes.View")}
+        ${_loc("PF1.SheetModes.View")}
       </span>
     `;
 

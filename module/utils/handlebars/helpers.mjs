@@ -54,7 +54,7 @@ export function actionRange(action, rollData) {
 
   [rng, unit] = pf1.utils.simplifyRange(rng, unit);
 
-  return game.i18n.format("PF1.Range.Format", { distance: rng, units: pf1.config.measureUnitsShort[unit] || unit });
+  return _loc("PF1.Range.Format", { distance: rng, units: pf1.config.measureUnitsShort[unit] || unit });
 }
 
 /**

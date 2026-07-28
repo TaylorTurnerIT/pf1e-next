@@ -56,12 +56,12 @@ export class Troubleshooter extends Singleton(HandlebarsApplicationMixin(Applica
       reprocess: this.reprocess,
       migrating: this.migrating,
       links: {
-        help: `<a data-action='help'>${game.i18n.localize("PF1.Troubleshooter.Steps.HelpLink")}</a>`,
-        report: `<a href="https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues">${game.i18n.localize(
+        help: `<a data-action='help'>${_loc("PF1.Troubleshooter.Steps.HelpLink")}</a>`,
+        report: `<a href="https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues">${_loc(
           "PF1.Troubleshooter.Steps.ReportLinkText",
         )}</a>`,
         foundry: {
-          kb: `<a href="https://foundryvtt.com/kb/">${game.i18n.localize("PF1.Troubleshooter.Steps.FoundryLink")}</a>`,
+          kb: `<a href="https://foundryvtt.com/kb/">${_loc("PF1.Troubleshooter.Steps.FoundryLink")}</a>`,
           discord: '<a href="https://discord.gg/foundryvtt">Foundry VTT</a>',
           channel: "#pf1",
         },
