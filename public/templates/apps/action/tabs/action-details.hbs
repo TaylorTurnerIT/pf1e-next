@@ -1,0 +1,411 @@
+<section class="tab details {{tabs.details.cssClass}}" data-group="primary" data-tab="details">
+  <h3 class="form-header">{{localize "PF1.Properties"}}</h3>
+  {{!-- Flags --}}
+  <div class="form-group stacked">
+    <div class="form-fields">
+      {{!-- Nonlethal --}}
+      <label class="checkbox">
+        <input type="checkbox" name="nonlethal" {{checked action.nonlethal}}>
+        {{localize "PF1.Nonlethal"}}
+      </label>
+
+      {{!-- Primary Attack --}}
+      {{#if isNaturalAttack}}
+      <label class="checkbox">
+        <input type="checkbox" name="naturalAttack.primary" {{checked action.naturalAttack.primary}}> {{localize "PF1.NaturalAttack.Primary"}}
+      </label>
+      {{/if}}
+
+      {{!-- Splash --}}
+      <label class="checkbox">
+        <input type="checkbox" name="splash" {{checked action.splash}}> {{localize "PF1.Splash"}}
+      </label>
+
+      {{!-- Touch --}}
+      <label class="checkbox">
+        <input type="checkbox" name="touch" {{checked action.touch}}> {{localize "PF1.TouchAttackShort"}}
+      </label>
+
+      {{!-- Always Usable --}}
+      <label class="checkbox">
+        <input type="checkbox" name="alwaysUsable" {{checked action.alwaysUsable}}> {{localize "PF1.AlwaysUsable"}}
+      </label>
+    </div>
+  </div>
+
+  {{#if (or (eq item.type "attack") (eq item.type "weapon"))}}
+  <div class="form-group">
+    <label>{{localize "PF1.Enhancement.Override"}}</label>
+    <div class="form-fields">
+      <input type="number" min="0" step="1" name="enh.value" value="{{source.enh.value}}" placeholder="{{inherit.enh}}">
+    </div>
+  </div>
+  {{/if}}
+
+  {{!-- Action Type --}}
+  <div class="form-group select">
+    <label>{{localize "PF1.ActionType"}}</label>
+    <div class="form-fields">
+      <select name="actionType">
+        {{selectOptions config.itemActionTypes selected=action.actionType}}
+      </select>
+    </div>
+  </div>
+
+  {{#if isCombatManeuver }}
+  {{!-- Combat Maneuver Type --}}
+  {{formGroup fields.maneuverType choices=maneuverTypes value=action.maneuverType localize=true}}
+  {{/if}}
+
+  {{!-- Held Override --}}
+  {{#if canHold}}
+  <div class="form-group select">
+    <label>{{localize "PF1.Held.Label"}}</label>
+    <div class="form-fields">
+      <select name="held">
+        {{#if inheritedHeld}}
+        <option value="">{{localize "PF1.InheritAs" inherited=@root.inheritedHeld}}</option>
+        {{/if}}
+        {{selectOptions @root.config.weaponHoldTypes selected=source.held}}
+      </select>
+    </div>
+  </div>
+  {{else}}
+  <input type="hidden" name="held" value="">
+  {{/if}}
+
+  {{#if hasAttack}}
+  {{!-- Attack Name --}}
+  <h3 class="form-header">{{localize "PF1.Attack.one"}}</h3>
+  <div class="form-group">
+    <label>{{localize "PF1.Attack.Name"}}</label>
+    <div class="form-fields">
+      <input type="text" name="attackName" value="{{source.attackName}}" placeholder="{{localize "PF1.Attack.one"}}">
+    </div>
+  </div>
+
+  {{!-- Attack Roll Bonus --}}
+  <div class="form-group">
+    <label>{{localize "PF1.AttackRollBonus"}}</label>
+    <div class="form-fields">
+      <input class="formula" type="text" name="attackBonus" value="{{source.attackBonus}}" placeholder="{{localize "PF1.Formula"}}">
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label>{{localize "PF1.BAB.Override"}}</label>
+    <div class="form-fields">
+      <input class="formula" type="text" name="bab" value="{{source.bab}}" placeholder="@attributes.bab.total">
+    </div>
+  </div>
+
+  {{#if isNaturalAttack}}
+  <div class="form-group">
+    <label>{{localize "PF1.SecondaryAttackModifier"}}</label>
+    <div class="form-fields">
+      <input type="text" class="formula" name="naturalAttack.secondary.attackBonus" value="{{source.naturalAttack.secondary.attackBonus}}" placeholder="{{@root.config.naturalAttacks.secondary.penalty}}">
+    </div>
+  </div>
+  {{else}}
+  <input type="hidden" name="naturalAttack.secondary.attackBonus" value="">
+  {{/if}}
+
+  {{#unless isCombatManeuver}}
+  <div class="form-group">
+    <label>{{localize "PF1.Critical.Range"}}</label>
+    <div class="form-fields">
+      <input type="number" name="ability.critRange" value="{{source.ability.critRange}}" min="0" step="1" max="20"
+        placeholder="{{localize "PF1.NonApplicable"}}">
+    </div>
+  </div>
+
+  {{#if action.ability.critRange}}
+  <div class="form-group">
+    <label>{{localize "PF1.Critical.Multiplier"}}</label>
+    <div class="form-fields">
+      <input type="number" name="ability.critMult" value="{{source.ability.critMult}}"
+        min="2" step="1" placeholder="2">
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label>{{localize "PF1.Critical.ConfirmBonus"}}</label>
+    <div class="form-fields">
+      <input class="formula" type="text" name="critConfirmBonus" value="{{source.critConfirmBonus}}"
+        placeholder="{{localize "PF1.Formula"}}" {{disabled (not canCrit)}}>
+    </div>
+  </div>
+  {{/if}}
+  {{/unless}}
+
+  {{!-- Attack Ability --}}
+  <div class="form-group select">
+    <label>{{localize "PF1.Attack.Ability"}}</label>
+    <div class="form-fields">
+      <select name="ability.attack">
+        {{selectOptions choices.attackAbility selected=source.ability.attack blank=(localize "PF1.NonApplicable")}}
+      </select>
+    </div>
+  </div>
+  {{/if}}
+
+  {{#if hasAttack}}
+  <div class="form-group multi-attack-type">
+    <label>{{localize "PF1.ExtraAttacks.Label"}}</label>
+    <div class="form-fields">
+      <select name="extraAttacks.type">
+        {{selectOptions extraAttacksTypes selected=action.extraAttacks.type blank=(localize "PF1.None")}}
+      </select>
+    </div>
+  </div>
+
+  {{#if extraAttacksConfig.allowCustom}}
+  <h3 class="form-header">{{localize "PF1.ExtraAttacks.Label"}}</h3>
+
+  {{#if extraAttacksConfig.manual}}
+  <ol class="attack-parts">
+    {{#each action.extraAttacks.manual}}
+    <li class="attack-part flexrow" data-attack-part="{{@key}}">
+      <input class="formula" type="text" name="extraAttacks.manual.{{@key}}.formula" placeholder="{{localize "PF1.ExtraAttacks.ModifierFormula"}}" value="{{formula}}">
+      <input type="text" name="extraAttacks.manual.{{@key}}.name" placeholder="{{localize "PF1.Name"}}" value="{{name}}">
+      <a class="attack-control delete-attack" data-action="removeAttack"><i class="fa-solid fa-trash" inert></i></a>
+    </li>
+    {{/each}}
+
+    {{! Controls }}
+    <li class="attack-part">
+      <a class="attack-control add-attack" data-action="addAttack">
+        <i class="fa-solid fa-plus" inert></i>
+        {{localize "PF1.ExtraAttacks.Add"}}
+      </a>
+    </li>
+  </ol>
+  {{/if}}
+  <hr>
+
+  {{#if extraAttacksConfig.formula}}
+  {{!-- Formula-based Extra Attacks --}}
+  <h4 class="attack-header">{{localize 'PF1.ExtraAttacks.Formula.Label'}}</h4>
+  <div class="formulaic-attacks-box">
+    <div class="form-group">
+      <label>{{localize 'PF1.ExtraAttacks.Formula.Count'}}</label>
+      <div class="form-fields">
+        <input type="text" class="formulaic-attacks formula" name="extraAttacks.formula.count" value="{{source.extraAttacks.formula.count}}" placeholder="{{localize "PF1.Formula"}}">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>{{localize 'PF1.ExtraAttacks.ModifierFormula'}}</label>
+      <div class="form-fields">
+        <input type="text" class="formula" name="extraAttacks.formula.bonus" value="{{source.extraAttacks.formula.bonus}}" data-tooltip="PF1.ExtraAttacks.ModifierTooltip" placeholder="{{localize "PF1.Formula"}}">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>{{localize 'PF1.Attack.Name'}}</label>
+      <div class="form-fields">
+        <input type="text" name="extraAttacks.formula.label" value="{{source.extraAttacks.formula.label}}" data-tooltip="PF1.ExtraAttacks.Formula.LabelTooltip" placeholder="{{localize 'PF1.ExtraAttacks.Formula.LabelDefault'}}">
+      </div>
+    </div>
+  </div>
+  {{/if}}
+  {{/if}}
+  {{/if}}
+
+  {{!-- Damage Ability --}}
+  <h3 class="form-header">{{#if isHealing}}{{localize "PF1.Heal.Label"}}{{else}}{{localize "PF1.Damage.Label"}}{{/if}}</h3>
+  <div class="form-group select">
+    <label>{{localize "PF1.AbilityScore.Bonus"}}</label>
+    <div class="form-fields">
+      <select name="ability.damage">
+        {{selectOptions choices.damageAbility selected=source.ability.damage blank=(localize "PF1.NonApplicable")}}
+      </select>
+      <select name="ability.damageMult" data-dtype="Number" {{disabled (not source.ability.damage)}}>
+        {{#if canHold}}
+        <option value="">{{localize "PF1.Held.Multiplier" mult=heldAbilityMultiplier}}</option>
+        {{/if}}
+        {{selectOptions config.abilityDamageMultipliers selected=source.ability.damageMult valueAttr="value" labelAttr="label"}}
+      </select>
+      <label>{{localize "PF1.Max.Short"}}</label>
+      <input type="number" class="max-ability" name="ability.max" value="{{source.ability.max}}"
+        placeholder="∞" data-tooltip="PF1.MaxAbilityHint" step="1" {{disabled (not source.ability.damage)}}>
+    </div>
+  </div>
+
+  {{#if isNaturalAttack}}
+  <div class="form-group slim">
+    <label>{{localize "PF1.SecondaryAttackAbilityMultiplier"}}</label>
+    <div class="form-fields">
+      <select name="naturalAttack.secondary.damageMult" data-dtype="Number" class="slim" {{disabled (not source.ability.damage)}}>
+        {{selectOptions config.abilityDamageMultipliers selected=action.naturalAttack.secondary.damageMult valueAttr="value" labelAttr="label"}}
+      </select>
+    </div>
+  </div>
+  {{/if}}
+
+  {{!-- Damage Formula --}}
+  <div class="damage" data-key="damage.parts">
+    <h4 class="damage-header">
+      {{localize "PF1.BaseFormula"}}
+    </h4>
+    <ol class="damage-parts">
+      {{#each action.damage.parts}}
+      <li class="damage-part flexrow" data-index="{{@index}}">
+        <input class="damage-formula formula" type="text" name="damage.parts.{{@index}}.formula" placeholder="{{localize "PF1.Damage.Hint"}}" value="{{formula}}">
+        <button type="button" class="damage-edit-button" data-name="{{concat "damage.parts." @key ".types"}}" data-action="selectDamageType">
+          {{> "systems/pf1/templates/internal/damage-type-visual.hbs" damage=this edit=true}}
+        </button>
+        <a class="damage-control delete-damage" data-action="removeDamagePart"><i class="fa-solid fa-trash" inert></i></a>
+      </li>
+      {{/each}}
+      <li class="damage-part flexrow">
+        <a class="damage-control add-damage" data-action="addDamagePart">
+          <i class="fa-solid fa-plus" inert></i>
+          {{localize "PF1.AddBaseInstance"}}
+        </a>
+      </li>
+    </ol>
+  </div>
+
+  {{#unless isCombatManeuver}}
+  {{!-- Critical Damage Bonus Formula --}}
+  {{#if hasCritDamage}}
+  <hr>
+  <div class="damage" data-key="damage.critParts">
+    <h4 class="damage-header">
+      {{localize "PF1.OnCritBonusFormula"}}
+    </h4>
+    <ol class="damage-parts">
+      {{#each action.damage.critParts}}
+      <li class="damage-part flexrow" data-index="{{@index}}">
+        <input class="damage-formula formula" type="text" name="damage.critParts.{{@index}}.formula" placeholder="{{localize "PF1.Damage.Hint"}}" value="{{formula}}">
+        {{> "systems/pf1/templates/internal/damage-type-visual.hbs" damage=this name=(concat "damage.critParts." @key ".types") edit=true}}
+        <a class="damage-control delete-damage" data-action="removeDamagePart"><i class="fa-solid fa-trash" inert></i></a>
+      </li>
+      {{/each}}
+      <li class="damage-part flexrow">
+        <a class="damage-control add-damage" data-action="addDamagePart">
+          <i class="fa-solid fa-plus" inert></i>
+          {{localize "PF1.AddOnCritInstance"}}
+        </a>
+      </li>
+    </ol>
+  </div>
+  {{/if}}
+
+  {{!-- Non-critical Damage Bonus Formula --}}
+  {{#if hasNonCritDamage}}
+  <hr>
+  <div class="damage" data-key="damage.nonCritParts">
+    <h4 class="damage-header">
+      {{localize "PF1.NonMultBonusFormula"}}
+    </h4>
+    <ol class="damage-parts">
+      {{#each action.damage.nonCritParts}}
+      <li class="damage-part flexrow" data-index="{{@index}}">
+        <input class="damage-formula formula" type="text" name="damage.nonCritParts.{{@index}}.formula" placeholder="{{localize "PF1.Damage.Hint"}}" value="{{formula}}">
+        {{> "systems/pf1/templates/internal/damage-type-visual.hbs" damage=this name=(concat "damage.nonCritParts." @key ".types") edit=true}}
+        <a class="damage-control delete-damage" data-action="removeDamagePart"><i class="fa-solid fa-trash" inert></i></a>
+      </li>
+      {{/each}}
+      <li class="damage-part flexrow">
+        <a class="damage-control add-damage" data-action="addDamagePart">
+          <i class="fa-solid fa-plus" inert></i>
+          {{localize "PF1.AddNonMultInstance"}}
+        </a>
+      </li>
+    </ol>
+  </div>
+  {{/if}}
+
+  {{!-- Power Attack/Deadly Aim properties --}}
+  {{#if hasAttack}}
+  <h3 class="form-header">
+    {{#if isRanged}}
+      {{localize "PF1.ChangeFlags.deadlyAim"}}
+    {{else}}
+      {{localize "PF1.ChangeFlags.powerAttack"}} / {{localize "PF1.ChangeFlags.piranhaStrike"}}
+    {{/if}}
+  </h3>
+  <div class="form-group">
+    <label>{{localize "PF1.Multiplier"}}</label>
+    <div class="form-fields">
+      <input type="number" name="powerAttack.multiplier"
+        {{#if isNaturalAttack}}
+        placeholder="{{localize "PF1.DefaultRef" value=(concat "×" paMultiplier)}}"
+        {{else}}
+        placeholder="{{localize "PF1.Held.Multiplier" mult=paMultiplier}}"
+        {{/if}}
+        value="{{source.powerAttack.multiplier}}" min="0">
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label>{{localize "PF1.Damage.Bonus"}}</label>
+    <div class="form-fields">
+      <input type="number" name="powerAttack.damageBonus" value="{{source.powerAttack.damageBonus}}" min="0" step="1" placeholder="2">
+    </div>
+  </div>
+
+  {{#if canCrit}}
+  <div class="form-group">
+    <label>{{localize "PF1.Critical.Multiplier"}}</label>
+    <div class="form-fields">
+      <input type="number" name="powerAttack.critMultiplier" value="{{source.powerAttack.critMultiplier}}" min="0" step="1" placeholder="1">
+    </div>
+  </div>
+  {{/if}}
+  {{/if}}
+  {{/unless}}
+
+  {{#if (and hasDamage (not isHealing))}}
+  {{! Materials & Other Damage Modifiers }}
+  <h3 class="form-header">{{localize "PF1.Damage.Modifiers"}}</h3>
+
+  {{!-- Material Info and Selector --}}
+  {{> "systems/pf1/templates/items/parts/item-materials.hbs" reference="material" material=action.material hasBase=false}}
+
+  {{!-- Alignment Types --}}
+  {{> "systems/pf1/templates/items/parts/item-alignments.hbs" reference="alignments" value=action.alignments isAction=true}}
+  {{/if}}
+
+  {{!-- Saving Throw --}}
+  <h3 class="form-header">{{localize "PF1.SavingThrow.one"}}</h3>
+  <div class="form-group input-select">
+    {{#if action.save.type}}
+    <label>{{#unless isSpell}}{{localize "PF1.DC.Formula"}}{{else}}{{localize "PF1.DCOffsetFormula"}}{{/unless}}</label>
+    <div class="form-fields">
+      <input class="formula" type="text" name="save.dc" value="{{source.save.dc}}" placeholder="0">
+      <select name="save.type">
+        {{selectOptions config.savingThrows selected=action.save.type blank=(localize "PF1.None")}}
+      </select>
+    </div>
+    {{else}}
+    <label>{{localize "PF1.Type"}}</label>
+    <div class="form-fields">
+      <select name="save.type">
+        {{selectOptions config.savingThrows selected=action.save.type blank=(localize "PF1.None")}}
+      </select>
+    </div>
+    {{/if}}
+  </div>
+
+  {{#if action.save.type}}
+  <div class="form-group input-select">
+    <label>{{localize "PF1.SavingThrowEffect"}}</label>
+    <div class="form-fields">
+      <input type="text" name="save.description" value="{{source.save.description}}" placeholder="{{localize "PF1.DC.DescriptionExample"}}">
+    </div>
+  </div>
+  {{/if}}
+
+  <div class="form-group stacked">
+    <div class="form-fields">
+      <label class="checkbox">
+        <input type="checkbox" name="save.harmless"
+          {{#if isHarmless}}{{checked action.save.harmless}}{{/if}}
+          {{disabled isHarmful}}>
+        {{#if isHarmful}}<input type="hidden" name="save.harmless" data-dtype="Boolean" value="false">{{/if}}
+        {{localize "PF1.Harmless"}}
+      </label>
+    </div>
+  </div>
+</section>

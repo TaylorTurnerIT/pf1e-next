@@ -103,18 +103,38 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
   };
 
   static PARTS = {
-    form: {
-      template: "systems/pf1/templates/apps/action-sheet.hbs",
-      scrollable: [".tab.activation", ".tab.action", ".tab.misc", ".tab.conditionals", ".tab.description"],
-      templates: [
-        "systems/pf1/templates/apps/action/activation.hbs",
-        "systems/pf1/templates/apps/action/action.hbs",
-        "systems/pf1/templates/apps/action/template.hbs",
-        "systems/pf1/templates/apps/action/targets.hbs",
-        "systems/pf1/templates/apps/action/conditionals.hbs",
-        "systems/pf1/templates/apps/action/notes.hbs",
-        "systems/pf1/templates/internal/damage-type-visual.hbs",
-      ],
+    root: {
+      root: true,
+      template: "systems/pf1/templates/apps/action/action-sheet.hbs",
+    },
+    header: {
+      template: "systems/pf1/templates/apps/action/tabs/action-header.hbs",
+    },
+    nav: {
+      template: "templates/generic/tab-navigation.hbs",
+    },
+    description: {
+      template: "systems/pf1/templates/apps/action/tabs/action-description.hbs",
+      scrollable: [""],
+    },
+    usage: {
+      template: "systems/pf1/templates/apps/action/tabs/action-usage.hbs",
+      templates: ["systems/pf1/templates/apps/action/parts/notes.hbs"],
+      scrollable: [""],
+    },
+    details: {
+      template: "systems/pf1/templates/apps/action/tabs/action-details.hbs",
+      scrollable: [""],
+    },
+    misc: {
+      template: "systems/pf1/templates/apps/action/tabs/action-misc.hbs",
+      templates: ["systems/pf1/templates/apps/action/parts/targets.hbs"],
+      scrollable: [""],
+    },
+    conditionals: {
+      template: "systems/pf1/templates/apps/action/tabs/action-conditionals.hbs",
+      templates: ["systems/pf1/templates/internal/damage-type-visual.hbs"],
+      scrollable: [""],
     },
   };
 
@@ -127,12 +147,12 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
           label: "PF1.Description",
         },
         {
-          id: "activation",
+          id: "usage",
           label: "PF1.Usage.Label",
         },
         {
-          id: "action",
-          label: "PF1.Action.one",
+          id: "details",
+          label: "PF1.Details",
         },
         {
           id: "misc",
@@ -233,63 +253,131 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
 
     const context = {
       ...(await super._prepareContext(options)),
+      owner: item.isOwner,
+      isGM: game.user.isGM,
       config: pf1.config,
       editable,
       cssClass: editable ? "editable" : "locked",
-      user: game.user,
-      action, // Derived data
+      action,
       source,
       fields: action.schema.fields,
       item,
       actor,
       img: action.img,
-      damageTypes: pf1.registry.damageTypes.toObject(),
+      // Action details
+      actionType: action.actionType,
+      hasAttack: action.hasAttack,
+      // Item details
+      inherit: {},
+      isSpell: item.type === "spell",
+      // Other
       rollData: action.getRollData(),
       choices: {
+        // damageTypes: pf1.registry.damageTypes.toObject(),
         measureTemplateTypes: pf1.utils.internal.getTemplateTypes(),
         areaExpansion: pf1.config.areaExpansion,
         targetDisposition: pf1.config.targetDisposition,
+        distanceUnits: foundry.utils.deepClone(pf1.config.distanceUnits),
       },
+      settings: {},
     };
 
+    // Remove redundant choice
+    delete context.choices.distanceUnits.none;
+
+    return context;
+  }
+
+  /**
+   * @param {keyof typeof this.constructor.PARTS} partId
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
+   * @param {object} options
+   * @returns {object}
+   */
+  async _preparePartContext(partId, context, options) {
+    context = await super._preparePartContext(partId, context, options);
+
+    const action = this.action;
+    const item = this.item;
+
+    switch (partId) {
+      case "description": {
+        const noDesc = "<p class='placeholder'>" + _loc("PF1.NoDescription") + "</p>";
+
+        const description = action.description;
+        context.descriptionHTML = description
+          ? await CONFIG.ux.TextEditor.enrichHTML(description, {
+              secrets: context.owner,
+              rollData: context.rollData,
+              relativeTo: this.actor,
+              evaluate: false,
+            })
+          : noDesc;
+        break;
+      }
+      case "usage":
+        this._prepareUsageTab(context, options);
+        break;
+      case "details":
+        this._prepareDetailsTab(context, options);
+        break;
+      case "misc":
+        context.user = game.user;
+        break;
+      case "conditionals":
+        this._prepareConditionalsTab(context, options);
+        break;
+    }
+
+    return context;
+  }
+
+  /**
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
+   * @param {object} options
+   */
+  _prepareUsageTab(context, options) {
+    const action = this.action;
+    const item = this.item;
+
+    context.settings.revisedActions = game.settings.get("pf1", "unchainedActionEconomy");
+
+    context.choices.limitedUsePeriods = { ...pf1.config.limitedUsePeriods };
+    if (!item.isPhysical) delete context.choices.limitedUsePeriods.single;
+
+    context.choices.abilityActivationTypes = context.unchainedActionEconomy
+      ? pf1.config.abilityActivationTypes_unchained
+      : pf1.config.abilityActivationTypes;
+
+    const chargedUsePeriods = new Set([...Object.keys(pf1.config.limitedUsePeriods), "charges"]);
+    chargedUsePeriods.delete("single"); // Single is special
+    context.showMaxChargeFormula = chargedUsePeriods.has(action.uses.self.per);
+    context.defaultChargeFormula = item.system.getDefaultChargeFormula();
+
+    context.isSelfCharged = action.isSelfCharged;
+
+    context.canInputDuration = !["", "turn", "inst", "perm", "seeText"].includes(action.duration?.units || "");
+
+    context.activation = action.activation;
+    context.costlessActivation = !context.activation.type || pf1.config.costlessActivation.has(context.activation.type);
+
     // HACK: Fix ammo type pre-selection when undefined: selectOptions does not like undefined
+    // Contamination of source doesn't matter too much for this
+    const { source } = context;
     if (source.ammo?.type === undefined) {
       source.ammo ??= {};
       source.ammo.type = "";
     }
 
-    // Action Details
-    context.hasAttack = action.hasAttack;
-    context.actionType = action.actionType;
-    context.isHealing = context.actionType === "heal";
-    context.hasDamage = action.hasDamage;
-    context.isHarmful = context.hasDamage && action.actionType !== "heal";
-    context.isHarmless = !context.isHarmful;
-    context.isCombatManeuver = action.isCombatManeuver;
-    context.canCrit = action.hasAttack && action.ability?.critRange > 0 && action.ability?.critMult > 1;
-    // Can have crit and non-crit damage, or simply show them if they've been defined.
-    context.hasCritDamage = context.canCrit || action.damage?.critParts?.length > 0;
-    context.hasNonCritDamage = context.canCrit || action.damage?.nonCritParts?.length > 0;
-
-    context.isCharged = action.isCharged;
-    context.isSelfCharged = action.isSelfCharged;
-    const chargedUsePeriods = new Set([...Object.keys(pf1.config.limitedUsePeriods), "charges"]);
-    chargedUsePeriods.delete("single"); // Single is special
-    context.choices.limitedUsePeriods = { ...pf1.config.limitedUsePeriods };
-    if (!item.isPhysical) delete context.choices.limitedUsePeriods.single;
-    context.showMaxChargeFormula = chargedUsePeriods.has(action.uses.self.per);
     if (action.hasRange) {
       context.canInputRange = ["ft", "mi", "spec"].includes(action.range.units);
       context.canInputMinRange = ["ft", "mi", "spec"].includes(action.range.minUnits);
       context.isRangeFormula = ["ft", "mi"].includes(action.range.units);
+      context.showMaxRangeIncrements = action.range.units === "ft";
+      context.minRangeAvailable = ["reach", "ft", "mi", "seeText"].includes(action.range.units);
     }
 
-    context.canInputDuration = !["", "turn", "inst", "perm", "seeText"].includes(action.duration?.units || "");
-
     // Action Details
-    context.itemName = item.name;
-    context.itemEnh = item.system.enh || 0;
-    context.isSpell = item.type === "spell";
     if (context.isSpell) {
       context.usesSpellPoints = item.system.usesSpellPoints;
       context.standardSlots = !context.usesSpellPoints;
@@ -299,36 +387,46 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
         context.standardSlots = true;
       }
     }
-    context.defaultChargeFormula = item.system.getDefaultChargeFormula();
-    context.owned = actor != null;
-    context.parentOwned = actor != null;
-    context.owner = item.isOwner;
-    context.isGM = game.user.isGM;
-    context.unchainedActionEconomy = game.settings.get("pf1", "unchainedActionEconomy");
-    context.activation = action.activation;
-    context.hasActivationType = context.activation.type;
-    context.choices.abilityActivationTypes = context.unchainedActionEconomy
-      ? pf1.config.abilityActivationTypes_unchained
-      : pf1.config.abilityActivationTypes;
 
-    // Activation types that don't benefit from activation cost field being shown
-    context.costlessActivation = !context.activation.type || pf1.config.costlessActivation.has(context.activation.type);
+    context.canUseAmmo = context.isNaturalAttack !== true && context.hasAttack;
+    if (context.canUseAmmo) {
+      context.usesAmmo = !!action.ammo.type;
+      if (context.usesAmmo) {
+        context.inherit.misfire = item?.system.ammo?.misfire ?? null;
+      }
 
-    const noDesc = "<p class='placeholder'>" + _loc("PF1.NoDescription") + "</p>";
+      context.inherit.ammo = item?.system.ammo?.type;
+      context.choices.ammoTypes = {
+        none: _loc("PF1.None"),
+        "": _loc("PF1.InheritAs", {
+          inherited: pf1.config.ammoTypes[context.inherit.ammo] || _loc("PF1.None"),
+        }),
+        ...pf1.config.ammoTypes,
+      };
+    }
+  }
 
-    // Add description
-    const description = action.description;
-    context.descriptionHTML = description
-      ? await CONFIG.ux.TextEditor.enrichHTML(description, {
-          secrets: context.owner,
-          rollData: context.rollData,
-          relativeTo: this.actor,
-          evaluate: false,
-        })
-      : noDesc;
+  /**
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
+   * @param {object} options
+   */
+  _prepareDetailsTab(context, options) {
+    const action = this.action;
+    const item = this.item;
 
-    // Show additional ranged properties
-    context.showMaxRangeIncrements = action.range.units === "ft";
+    context.hasDamage = action.hasDamage;
+    context.isHealing = context.actionType === "heal";
+    context.isHarmful = context.hasDamage && action.actionType !== "heal";
+    context.isHarmless = !context.isHarmful;
+
+    context.isCombatManeuver = action.isCombatManeuver;
+
+    context.inherit.enh = item.system.enh || 0;
+
+    // Can have crit and non-crit damage, or simply show them if they've been defined.
+    context.canCrit = action.hasAttack && action.ability?.critRange > 0 && action.ability?.critMult > 1;
+    context.hasCritDamage = context.canCrit || action.damage?.critParts?.length > 0;
+    context.hasNonCritDamage = context.canCrit || action.damage?.nonCritParts?.length > 0;
 
     // Prepare attack specific stuff
     if (item.type === "attack") {
@@ -336,59 +434,9 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
       context.isNaturalAttack = item.system.subType === "natural";
     }
 
-    context.canUseAmmo = context.isNaturalAttack !== true && action.hasAttack;
-    context.usesAmmo = !!action.ammo.type;
-    context.inheritedAmmoType = item?.system.ammo?.type;
-
-    if (context.usesAmmo) {
-      context.inheritedMisfire = item?.system.ammo?.misfire ?? null;
-    }
-
-    if (context.canUseAmmo) {
-      context.choices.ammoTypes = {
-        none: _loc("PF1.None"),
-        "": _loc("PF1.InheritAs", {
-          inherited: pf1.config.ammoTypes[context.inheritedAmmoType] || _loc("PF1.None"),
-        }),
-        ...pf1.config.ammoTypes,
-      };
-    }
-
-    // Add distance units
-    context.choices.distanceUnits = foundry.utils.deepClone(pf1.config.distanceUnits);
-    delete context.choices.distanceUnits.none; // same as empty selection
-    // Set whether to show minimum range input
-    context.minRangeAvailable = ["reach", "ft", "mi", "seeText"].includes(action.range.units);
-
-    // Prepare stuff for actions with conditionals
-    if (context.action.conditionals?.size) {
-      const targets = action.getConditionalTargets();
-      context.choices.conditionalTargets = targets;
-      context.hasConditionalTargets = !foundry.utils.isEmpty(targets);
-      context.conditionals = [...action.conditionals].map((c) => ({ ...c, _id: c.id }));
-      for (const cond of context.conditionals) {
-        cond._path = `conditionals.${cond._id}`;
-        cond.modifiers = [...cond.modifiers].map((m) => ({ ...m, _id: m.id }));
-        for (const mod of cond.modifiers) {
-          mod._path = `${cond._path}.modifiers.${mod._id}`;
-          mod.targetEntry = targets[mod.target];
-          mod.subTargets = mod.targetEntry?.choices;
-          mod.choices = {
-            modifierTypes: action.getConditionalModifierTypes(mod.target),
-            critical: action.getConditionalCritical(mod.target),
-          };
-
-          // Damage type supporting data
-          mod.damage = new pf1.models.action.DamagePartModel({ types: mod.damageType });
-        }
-      }
-    }
-
-    context.isRanged = action.isRanged;
-    context.isPureRanged = context.isRanged && action.actionType !== "twak";
-
     // Can hold (attacks & weapons only and only if they have attack rolls that aren't natural attacks or pure ranged attacks)
-    context.canHold = action.hasAttack && context.isNaturalAttack !== true && !context.isPureRanged;
+    const isPureRanged = action.isRanged && action.actionType !== "twak";
+    context.canHold = action.hasAttack && context.isNaturalAttack !== true && !isPureRanged;
 
     if (context.canHold) {
       // Inherited held option's name if any
@@ -407,7 +455,6 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
 
     // Key and Default ability score
     // TODO: Should be allowed for most things eventually that can be class linked and once class key ability can be configured.
-    context.choices ??= {};
     context.hasKeyAbility = this.item?.type === "spell";
     const keyAbility = this.item?.system.spellbook?.ability;
     const keyAbilityLabel = pf1.config.abilities[keyAbility];
@@ -458,8 +505,37 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
 
     // Pre-localize choices and feed Field
     context.maneuverTypes = pf1.registry.actions.maneuver.getLabels({ sort: true });
+  }
 
-    return context;
+  /**
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
+   * @param {object} options
+   */ _prepareConditionalsTab(context, options) {
+    // Prepare stuff for actions with conditionals
+    if (!context.action.conditionals?.size) return;
+
+    const action = this.action;
+
+    const targets = action.getConditionalTargets();
+    context.choices.conditionalTargets = targets;
+    context.hasConditionalTargets = !foundry.utils.isEmpty(targets);
+    context.conditionals = [...action.conditionals].map((c) => ({ ...c, _id: c.id }));
+    for (const cond of context.conditionals) {
+      cond._path = `conditionals.${cond._id}`;
+      cond.modifiers = [...cond.modifiers].map((m) => ({ ...m, _id: m.id }));
+      for (const mod of cond.modifiers) {
+        mod._path = `${cond._path}.modifiers.${mod._id}`;
+        mod.targetEntry = targets[mod.target];
+        mod.subTargets = mod.targetEntry?.choices;
+        mod.choices = {
+          modifierTypes: action.getConditionalModifierTypes(mod.target),
+          critical: action.getConditionalCritical(mod.target),
+        };
+
+        // Damage type supporting data
+        mod.damage = new pf1.models.action.DamagePartModel({ types: mod.damageType });
+      }
+    }
   }
 
   _prepareAlignments() {

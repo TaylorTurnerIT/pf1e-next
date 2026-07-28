@@ -3,30 +3,31 @@
   min-height: 520px;
 
   :where(.window-content) {
-    .primary-body {
-      display: flex;
-      flex-flow: column nowrap;
-      flex: 1;
-      overflow: hidden;
+    display: grid;
+    grid-template-areas:
+      "header"
+      "nav"
+      "content";
+    grid-template-rows: var(--pf1-header-height) min-content 1fr;
+
+    [data-application-part] {
+      grid-area: content;
     }
 
-    .main-content {
-      gap: 0.3rem;
+    [data-application-part="header"] {
+      grid-area: header;
+      align-items: baseline;
+    }
 
+    [data-application-part="nav"] {
+      grid-area: nav;
+    }
+
+    prose-mirror {
       flex: 1;
-      overflow: hidden;
+    }
 
-      display: flex;
-      flex-flow: column nowrap;
-
-      > header {
-        gap: 0.3rem;
-      }
-
-      prose-mirror {
-        flex: 1;
-      }
-
+    .tab {
       input.max-ability {
         flex: 0 3em;
       }
