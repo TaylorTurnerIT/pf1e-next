@@ -22,7 +22,9 @@ export function bundleCSS() {
     analyzeDependencies: false,
     // Without targets LCSS produces outdated CSS
     targets: {
-      chrome: 132, // Equivalent of Electron (v34.4) for v13.351
+      // Equivalent of Electron (v41.3) for v14.364
+      chrome: 146,
+      firefox: 150,
     },
   });
 

@@ -79,9 +79,5 @@
   "dependencies": {
     "fuzzysort": "^3.1.0"
   },
-  "browserslist": [
-    "last 1 year and Chrome",
-    "last 1 year and Firefox",
-    "Electron >= 34.4"
-  ]
+  "browserslist": ["chrome 146", "firefox 150", "electron 41.3"]
 }
