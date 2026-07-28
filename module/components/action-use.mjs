@@ -121,7 +121,7 @@ export class ActionUse {
       clOffset: "0",
       slOffset: "0",
       // Misc
-      measureTemplate: useOptions.measureTemplate,
+      measureTemplate: useOptions.measureTemplate ?? this.action.hasTemplate,
       rollMode: this.shared.rollMode || game.settings.get("core", "rollMode"),
     };
 
@@ -2033,7 +2033,7 @@ export class ActionUse {
     this.getRollData();
     const rollData = this.rollData;
 
-    shared.templateCount = RollPF.safeRollSync(action.measureTemplate.count || "1", this.rollData).total;
+    shared.config.templateCount = RollPF.safeRollSync(action.measureTemplate.count || "1", this.rollData).total;
 
     // let modules modify the ActionUse before attacks are rolled
     Hooks.callAll("pf1CreateActionUse", this);
