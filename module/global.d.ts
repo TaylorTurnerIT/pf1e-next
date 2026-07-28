@@ -7,6 +7,7 @@ declare global {
 
   const Item = foundry.documents.Item;
   const Actor = foundry.documents.Actor;
+  const Hooks: typeof foundry.helpers.Hooks;
 
   // Foundry globals
   const game: foundry.Game; // fixes vscode preferring Game/Gamepad over Foundry game global

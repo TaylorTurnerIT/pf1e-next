@@ -86,7 +86,7 @@ export class ChatAttack {
     return CONFIG.Dice.fulfillment.methods[this.attack.d20?.method];
   }
 
-  /** @type {Actor} */
+  /** @type {pf1.documents.ActorPF} */
   get actor() {
     return this.action?.actor;
   }

@@ -815,7 +815,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    *
    * Returns false if any known criteria for use limitation fails. Calls owning item's canUse functionality also.
    *
-   * @see {@link pf1.documents.ItemBasePF.canUse}
+   * @see {@link pf1.documents.ItemPF.canUse}
    *
    * @type {boolean}
    */
@@ -1418,7 +1418,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    * Delete this action
    *
    * @category Document
-   * @returns {Promise<Item>} - Updated parent item document.
+   * @returns {Promise<pf1.documents.ItemPF>} - Updated parent item document.
    */
   async delete() {
     // Preemptively close applications

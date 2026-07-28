@@ -262,7 +262,7 @@ declare module "./action.mjs" {
       evil: boolean;
     };
 
-    parent?: ItemPF;
+    parent?: pf1.documents.ItemPF;
 
     /**
      * Arbitrary flags

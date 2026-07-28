@@ -17,7 +17,7 @@ export class Resource {
 
   /**
    * @param {number} value Value to add to the charges.
-   * @returns {Promise<Item>} Update promise
+   * @returns {ReturnType<pf1.documents.ItemPF["update"]>} Update promise
    */
   async add(value) {
     return this.item.addCharges(value);

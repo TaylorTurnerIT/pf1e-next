@@ -236,7 +236,7 @@ export function getBuffTargets(type, { actor, item } = {}) {
  * @internal
  * @param {"buffs" | "contextNotes"} type - Type of targets to retrieve
  * @param {object} context - Additional context
- * @param {Actor} [context.actor] - Actor for which to specifically get buff targets.
+ * @param {pf1.documents.ActorPF} [context.actor] - Actor for which to specifically get buff targets.
  * @param {pf1.documents.ItemPF} [context.item] - Item on which this change is on.
  * @returns {CategorizedItemCategory[]}
  */
@@ -341,8 +341,8 @@ export function setDefaultSceneScaling(system) {
  *
  * @internal
  * @param {string} uuid - UUID
- * @param {Actor} [parent] - Parent actor
- * @returns {object | pf1.documents.ItemPF}
+ * @param {pf1.documents.ActorPF} [parent] - Parent actor
+ * @returns {pf1.documents.ItemPF | object}
  */
 export function fromUuid(uuid, parent) {
   if (!parent?.pack) return fromUuidSync(uuid, { relative: parent });

@@ -2,7 +2,7 @@ export {};
 
 declare module "./trait-selector.mjs" {
   interface TraitSelector {
-    document: ItemPF | ActorPF;
+    document: pf1.documents.ItemPF | pf1.documents.ActorPF;
 
     _trait: TraitData;
   }

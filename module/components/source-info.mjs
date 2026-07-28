@@ -16,7 +16,7 @@ export class SourceInfo {
   }
 
   #item;
-  /** @type {Item | void} */
+  /** @type {pf1.documents.ItemPF | void} */
   get item() {
     return this.#item?.deref();
   }

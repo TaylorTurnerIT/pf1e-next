@@ -203,7 +203,7 @@ interface TargetedApplyDamageOptions {
    *
    * Has only meaning on the static function.
    */
-  targets: Array<Token | Actor>;
+  targets: Array<pf1.canvas.TokenPF | pf1.documents.ActorPF>;
   /**
    * Critical multiplier as needed for Wounds & Vigor variant health rule.
    *
@@ -237,7 +237,7 @@ interface TargetedApplyDamageOptions {
    *
    * This is to help modules overriding this function, the system does not use it.
    */
-  message?: ChatMessage;
+  message?: pf1.documents.ChatMessagePF;
   /**
    * General reference to what triggered this.
    *
@@ -399,17 +399,26 @@ declare module "./actor.mjs" {
       ItemTypesExtensions;
   };
 
-  interface ActorPF<Model = pf1.models.actor.abstract.BaseActorModel> {
+  interface ActorPF<Model extends pf1.models.actor.abstract.BaseActorModel> {
     constructor: typeof ActorPF;
 
+    /**
+     * @hidden
+     * @category Foundry API
+     */
     type: ActorTypes;
 
     classes: Record<string, ClassInfo>;
 
+    /**
+     * @hidden
+     * @category Foundry API
+     */
     system: Model;
 
     /**
      * @hidden
+     * @category Foundry API
      */
     apps: Record<string, foundry.applications.api.ApplicationV2>;
 
@@ -432,7 +441,7 @@ declare module "./actor.mjs" {
      * Item dictionary and boolean flags
      */
     itemFlags: {
-      boolean: Record<string, { sources: Array<ItemPF> }>;
+      boolean: Record<string, { sources: Array<pf1.documents.ItemPF> }>;
       dictionary: Record<string, Record<any>>;
     };
 
@@ -444,8 +453,16 @@ declare module "./actor.mjs" {
      */
     items: foundry.abstract.EmbeddedCollection<pf1.documents.ItemPF>;
 
+    /**
+     * @hidden
+     * @category Foundry API
+     */
     itemTypes: ItemTypesMap;
 
+    /**
+     * @hidden
+     * @category Foundry API
+     */
     collection: foundry.documents.abstract.DocumentCollection;
 
     /**
@@ -594,7 +611,7 @@ declare module "./actor.mjs" {
     /**
      * Item from which the notes are from
      */
-    item: Item;
+    item: pf1.documents.ItemPF;
     /**
      * Note strings
      */
@@ -620,8 +637,8 @@ declare module "./actor.mjs" {
    * @internal
    */
   type AllNotesEntry = {
-    notes: Array<pf1.components.ContextNote>;
-    item: ItemPF;
+    notes: Array<pf1.models.components.ContextNote>;
+    item: pf1.documents.ItemPF;
   };
 
   type InitiativeResult = {

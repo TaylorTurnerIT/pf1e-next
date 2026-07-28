@@ -57,7 +57,7 @@ export class ExperienceDistributor extends DragDrop(HandlebarsApplicationMixin(N
 
   /**
    * @param {object} options - App options
-   * @param {Actor[]} [options.actors] - Actors in combat
+   * @param {pf1.documents.ActorPF[]} [options.actors] - Actors in combat
    */
   constructor({ actors = [], ...options } = {}) {
     super(options);
@@ -297,7 +297,7 @@ export class ExperienceDistributor extends DragDrop(HandlebarsApplicationMixin(N
 
   /**
    * @protected
-   * @param {Actor} actor
+   * @param {pf1.documents.ActorPF} actor
    * @returns {ExperienceDistributorActor}
    */
   static getActorData(actor) {
@@ -320,7 +320,7 @@ export class ExperienceDistributor extends DragDrop(HandlebarsApplicationMixin(N
   /**
    * Should the actor be selected by default.
    *
-   * @param {Actor} actor
+   * @param {pf1.documents.ActorPF} actor
    * @returns {boolean}
    */
   static _shouldActorBeSelected(actor) {

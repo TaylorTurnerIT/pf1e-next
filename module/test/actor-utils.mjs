@@ -2,7 +2,7 @@ import { fetchPackEntryData } from "./utils.mjs";
 
 /**
  * @param {object} data - Additional data merged into the actor to be created
- * @returns {Promise<ActorPF>} The created actor
+ * @returns {Promise<pf1.documents.ActorPF>} The created actor
  */
 export const createTestActor = async (data = {}) => {
   const createData = foundry.utils.mergeObject(

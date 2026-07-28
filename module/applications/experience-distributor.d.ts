@@ -7,7 +7,7 @@ export type ExperienceDistributorActor = {
   /**
    * Actor instance
    */
-  actor: ActorPF;
+  actor: pf1.documents.ActorPF;
 
   /**
    * IS this an NPC

@@ -142,8 +142,8 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   /**
    * @internal
    * @param {object} options
-   * @param {Actor} options.actor
-   * @param {Token} options.token
+   * @param {pf1.documents.ActorPF} options.actor
+   * @param {pf1.documents.TokenDocumentPF} options.token
    * @param {pf1.documents.ItemPF} options.item
    */
   constructor(options) {
@@ -420,7 +420,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
    * Increase level of a class
    *
    * @public
-   * @param {Actor} actor - Owning actor
+   * @param {pf1.documents.ActorPF} actor - Owning actor
    * @param {pf1.documents.ItemPF} item - Class item
    * @param {object} [options={}] - Additional options
    * @param {pf1.documents.TokenDocumentPF} [options.token] - Associated token

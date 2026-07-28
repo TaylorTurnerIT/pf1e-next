@@ -78,7 +78,7 @@ declare module "./action-use.mjs" {
     /**
      * Ammo document
      */
-    document: ItemPF;
+    document: pf1.documents.ItemPF;
     /**
      * Is this default for the item?
      */

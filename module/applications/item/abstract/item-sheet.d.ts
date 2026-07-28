@@ -53,7 +53,7 @@ declare module "./item-sheet.mjs" {
     inputValue?: string;
   };
 
-  interface ItemSheetPF<Model = pf1.models.item.abstract.BaseItemModel> {
+  interface ItemSheetPF<Model extends pf1.models.item.abstract.BaseItemModel> {
     constructor: typeof ItemSheetPF;
 
     item: pf1.documents.ItemPF<Model>;

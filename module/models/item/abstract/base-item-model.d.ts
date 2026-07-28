@@ -84,6 +84,6 @@ declare module "./base-item-model.mjs" {
     /**
      * @hidden
      */
-    parent: ItemPF;
+    parent: pf1.documents.ItemPF;
   }
 }

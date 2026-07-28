@@ -5,7 +5,7 @@ const convertDistance = (d) => pf1.utils.convertDistance(d)[0];
  *
  * @hideconstructor
  */
-export class TokenDocumentPF extends TokenDocument {
+export class TokenDocumentPF extends foundry.documents.TokenDocument {
   /**
    * @override
    * @hidden

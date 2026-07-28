@@ -164,7 +164,7 @@ export class ScriptCall extends CompactingMixin(ReplaceableSourceMixin(DocumentL
    * @param {object} updateData - Changed data
    * @param {object} context
    * @throws {Error} - With no parent
-   * @returns {Item | void} - Updated document if update was done, undefined if nothing was updated
+   * @returns {pf1.documents.ItemPF | void} - Updated document if update was done, undefined if nothing was updated
    */
   async update(updateData, context = {}) {
     const parent = this.document;
@@ -185,7 +185,7 @@ export class ScriptCall extends CompactingMixin(ReplaceableSourceMixin(DocumentL
    * @category Document
    * @param {object} context - Context options to pass to the update call
    * @throws {Error} - With no parent
-   * @returns {Item | void} - Updated item or undefined if no update was done.
+   * @returns {pf1.documents.ItemPF | void} - Updated item or undefined if no update was done.
    */
   async delete(context = {}) {
     if (!this.document) throw new Error("Can not delete script calls that don't have a parent document");

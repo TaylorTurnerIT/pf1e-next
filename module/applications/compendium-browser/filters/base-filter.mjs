@@ -65,8 +65,8 @@ export class BaseFilter {
   /**
    * The `type`s of document this filter applies to.
    *
-   * @see {Actor#type}
-   * @see {Item#type}
+   * @see {pf1.documents.ActorPF.type}
+   * @see {pf1.documents.ItemPF.type}
    * @see {@link handledTypes}
    * @type {string[]}
    */

@@ -6,7 +6,7 @@ import { SHEET_RENAMES } from "./migration-data.mjs";
 /**
  * Migrate singular actor document.
  *
- * @param {Actor} actor - Actor to migrate.
+ * @param {pf1.documents.ActorPF} actor - Actor to migrate.
  * @param {object} [options] - Additional options
  * @param {boolean} [options.commit=true] - Commit changes to database
  * @param {boolean} [options.prune] - Prune data

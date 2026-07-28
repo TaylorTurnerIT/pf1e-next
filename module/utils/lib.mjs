@@ -1103,7 +1103,7 @@ export function limit(callback, ms = 100) {
  * @param {Array<string | foundry.documents.User>} [options.users=[game.user]] - Test specific users permission, either User instances or user IDs. Defaults to current user.
  * @param {string | number} [options.ownership=CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER] - What permission level (`CONST.DOCUMENT_OWNERSHIP_LEVELS`) to test user for, if user is defined.
  *
- * @yields {Actor} - Relevant actors
+ * @yields {pf1.documents.ActorPF} - Relevant actors
  */
 export function* getActors({
   base = true,

@@ -30,7 +30,7 @@ export class ActorSelector extends AbstractDocumentSelector {
     return options;
   }
 
-  /** @type {Actor[]} */
+  /** @type {pf1.documents.ActorPF[]} */
   get documents() {
     return this.options.actors;
   }

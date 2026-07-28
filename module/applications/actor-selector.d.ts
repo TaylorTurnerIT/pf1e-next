@@ -2,11 +2,11 @@ export type ActorSelectorOptions = {
   /**
    * Actor list to choose from
    */
-  actors: Actor[];
+  actors: pf1.documents.ActorPF[];
   /**
    * Filtering callback function
    */
-  filterFunc: Function<Actor>;
+  filterFunc: Function<pf1.documents.ActorPF>;
   /**
    * Pre-selected actor ID.
    */

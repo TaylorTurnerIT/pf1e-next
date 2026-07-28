@@ -5,7 +5,7 @@ declare module "./source-info.mjs" {
     name: string;
     positive: boolean;
     type: string;
-    item: ItemPF;
+    item: pf1.documents.ItemPF;
     itemId: string;
     raw: number;
     ignoreNull: boolean;

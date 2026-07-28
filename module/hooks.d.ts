@@ -73,7 +73,7 @@ declare global {
        * @param state - The new state of the condition.
        */
       pf1ToggleActorCondition: (
-        actor: ActorPF,
+        actor: pf1.documents.ActorPF,
         condition: keyof typeof pf1.config.conditionTypes | (string & {}), // string & {} prevents the enum strings from disappearing into string
         state: boolean
       ) => void;
@@ -90,7 +90,7 @@ declare global {
        * @param item - The buff whose active state has changed.
        * @param state - The new state of the buff.
        */
-      pf1ToggleActorBuff: (actor: ActorPF, item: ItemPF<pf1.models.item.BuffModel>, state: boolean) => void;
+      pf1ToggleActorBuff: (actor: pf1.documents.ActorPF, item: pf1.documents.ItemPF<pf1.models.item.BuffModel>, state: boolean) => void;
 
       /**
        * Extended tooltip render hook just before tooltip is activated.
@@ -102,7 +102,7 @@ declare global {
        * @param template - HTML document fragment providing live DOM to the tooltip.
        * @since PF1 v10
        */
-      renderPF1ExtendedTooltip: (sheet: ActorSheet, id: string, template: DocumentFragment) => void;
+      renderPF1ExtendedTooltip: (sheet: pf1.applications.actor.abstract.ActorSheetPF, id: string, template: DocumentFragment) => void;
 
       /**
        * Token HUD quick action render.
@@ -127,10 +127,10 @@ declare global {
        * @param textOptions - Options as passed to `createScrollingText(..., ..., options)`
        * @since PF1 v11
        */
-      pf1HealthDeltaRender: (actor: ActorPF, options: object, textOptions: object) => void;
+      pf1HealthDeltaRender: (actor: pf1.documents.ActorPF, options: object, textOptions: object) => void;
 
       /**
-       * A hook event fired by the system when an {@link ActorPF} gains XP.
+       * A hook event fired by the system when an {@link pf1.documents.ActorPF} gains XP.
        *
        * @group Actor
        * @remarks Called by {@link Hooks.callAll}
@@ -138,10 +138,10 @@ declare global {
        * @param xp - An object containing a number that can be adjusted in callbacks.
        * @param xp.value - The amount of XP gained.
        */
-      pf1GainXp: (actor: ActorPF, xp: { value: number }) => void;
+      pf1GainXp: (actor: pf1.documents.ActorPF, xp: { value: number }) => void;
 
       /**
-       * A hook event fired by the system when an {@link ActorPF}'s base data is prepared.
+       * A hook event fired by the system when an {@link pf1.documents.ActorPF}'s base data is prepared.
        * This happens whenever an actor is updated, and the preparation process is expected to be synchronous.
        * Data added or mutated asynchronously might not be factored in at all.
        *
@@ -149,10 +149,10 @@ declare global {
        * @remarks Called by {@link Hooks.callAll}
        * @param actor - The actor whose data is prepared.
        */
-      pf1PrepareBaseActorData: (actor: ActorPF) => void;
+      pf1PrepareBaseActorData: (actor: pf1.documents.ActorPF) => void;
 
       /**
-       * A hook event fired by the system when an {@link ActorPF}'s derived data is prepared.
+       * A hook event fired by the system when an {@link pf1.documents.ActorPF}'s derived data is prepared.
        * This happens whenever an actor is updated, and the preparation process is expected to be synchronous.
        * Data added or mutated asynchronously might not be factored in at all.
        *
@@ -160,10 +160,10 @@ declare global {
        * @remarks Called by {@link Hooks.callAll}
        * @param actor - The actor whose data is prepared.
        */
-      pf1PrepareDerivedActorData: (actor: ActorPF) => void;
+      pf1PrepareDerivedActorData: (actor: pf1.documents.ActorPF) => void;
 
       /**
-       * A hook event fired by the system when an actor's {@link ActorPF.performRest} is called.
+       * A hook event fired by the system when an actor's {@link pf1.documents.ActorPF.performRest} is called.
        *
        * @group Actor
        * @remarks Called by {@link Hooks.call}
@@ -179,8 +179,8 @@ declare global {
        * @returns Explicitly return `false` to prevent the actor from resting.
        */
       pf1PreActorRest: (
-        actor: ActorPF,
-        restOptions: ActorRestOptions,
+        actor: pf1.documents.ActorPF,
+        restOptions: pf1.documents.ActorRestOptions,
         updateData: Record<string, unknown>,
         itemUpdates: Record<string, unknown>[]
       ) => boolean;
@@ -199,8 +199,8 @@ declare global {
        * @param itemUpdates - An array of item updates applied to the resting actor.
        */
       pf1ActorRest: (
-        actor: ActorPF,
-        restOptions: ActorRestOptions,
+        actor: pf1.documents.ActorPF,
+        restOptions: pf1.documents.ActorRestOptions,
         updateData: Record<string, unknown>,
         itemUpdates: Record<string, unknown>[]
       ) => void;
@@ -213,10 +213,10 @@ declare global {
        * @remarks
        * - The damage value is passed as part of the options (which preferably remains unmodified by handlers)
        */
-      pf1ApplyDamage: (actor: ActorPF, options: ApplyDamageOptions) => void;
+      pf1ApplyDamage: (actor: pf1.documents.ActorPF, options: ApplyDamageOptions) => void;
 
       /**
-       * Per-target options from apply damage dialog to be passed to {@link ActorPF#applyDamage} fucntion.
+       * Per-target options from apply damage dialog to be passed to {@link pf1.documents.ActorPF#applyDamage} fucntion.
        *
        * Called just before the apply damage dialog passes
        *
@@ -242,10 +242,10 @@ declare global {
        * @param skill - The ID of the skill being rolled
        * @returns Explicitly return `false` to prevent the actor from rolling the skill.
        */
-      pf1PreActorRollSkill: (actor: ActorPF, options: pf1.dice.D20RollOptions, skill: string) => boolean;
+      pf1PreActorRollSkill: (actor: pf1.documents.ActorPF, options: pf1.dice.D20RollOptions, skill: string) => boolean;
 
       /**
-       * A hook event fired by the system after an {@link ActorPF} rolled a skill.
+       * A hook event fired by the system after an {@link pf1.documents.ActorPF} rolled a skill.
        *
        * @group Actor Rolls
        * @remarks Called by {@link Hooks.callAll}
@@ -253,10 +253,10 @@ declare global {
        * @param result - Result from {@link pf1.dice.d20Roll()}.
        * @param skill - The ID of the skill that was rolled
        */
-      pf1ActorRollSkill: (actor: ActorPF, result: Awaited<ReturnType<typeof pf1.dice.d20Roll>>, skill: string) => void;
+      pf1ActorRollSkill: (actor: pf1.documents.ActorPF, result: Awaited<ReturnType<typeof pf1.dice.d20Roll>>, skill: string) => void;
 
       /**
-       * A hook event fired by the system when an {@link ActorPF} rolls their BAB.
+       * A hook event fired by the system when an {@link pf1.documents.ActorPF} rolls their BAB.
        *
        * @group Actor Rolls
        * @remarks Called by {@link Hooks.call}
@@ -264,7 +264,7 @@ declare global {
        * @param options - Additional options for the roll
        * @returns Explicitly return `false` to prevent the actor from rolling their BAB.
        */
-      pf1PreActorRollBab: (actor: ActorPF, options: pf1.dice.D20RollOptions) => boolean;
+      pf1PreActorRollBab: (actor: pf1.documents.ActorPF, options: pf1.dice.D20RollOptions) => boolean;
 
       /**
        * A hook event fired by the system after an {@link ActorPF} rolled their BAB.
@@ -274,7 +274,7 @@ declare global {
        * @param actor - The actor who rolled their BAB
        * @param result - Result from {@link pf1.dice.d20Roll()}.
        */
-      pf1ActorRollBab: (actor: ActorPF, result: Awaited<ReturnType<typeof pf1.dice.d20Roll>>) => void;
+      pf1ActorRollBab: (actor: pf1.documents.ActorPF, result: Awaited<ReturnType<typeof pf1.dice.d20Roll>>) => void;
 
       /**
        * A hook event fired by the system when an {@link ActorPF} rolls a caster level check.
@@ -286,7 +286,7 @@ declare global {
        * @param spellbook - The key of the spellbook whose caster level is rolled
        * @returns Explicitly return `false` to prevent the actor from rolling the caster level check.
        */
-      pf1PreActorRollCl: (actor: ActorPF, options: pf1.dice.D20RollOptions, spellbook: string) => boolean;
+      pf1PreActorRollCl: (actor: pf1.documents.ActorPF, options: pf1.dice.D20RollOptions, spellbook: string) => boolean;
 
       /**
        * A hook event fired by the system after an {@link ActorPF} rolled a caster level check.
@@ -297,10 +297,10 @@ declare global {
        * @param result - Result from {@link pf1.dice.d20Roll()}.
        * @param spellbook - The key of the spellbook whose caster level was rolled
        */
-      pf1ActorRollCl: (actor: ActorPF, result: Awaited<ReturnType<typeof pf1.dice.d20Roll>>, spellbook: string) => void;
+      pf1ActorRollCl: (actor: pf1.documents.ActorPF, result: Awaited<ReturnType<typeof pf1.dice.d20Roll>>, spellbook: string) => void;
 
       /**
-       * A hook event fired by the system when an {@link ActorPF} rolls a concentration check.
+       * A hook event fired by the system when an {@link pf1.documents.ActorPF} rolls a concentration check.
        *
        * @group Actor Rolls
        * @remarks Called by {@link Hooks.call}
@@ -309,7 +309,7 @@ declare global {
        * @param spellbook - The key of the spellbook whose concentration is rolled
        * @returns Explicitly return `false` to prevent the actor from rolling the concentration check.
        */
-      pf1PreActorRollConcentration: (actor: ActorPF, options: pf1.dice.D20RollOptions, spellbook: string) => boolean;
+      pf1PreActorRollConcentration: (actor: pf1.documents.ActorPF, options: pf1.dice.D20RollOptions, spellbook: string) => boolean;
 
       /**
        * A hook event fired by the system after an {@link ActorPF} rolled a concentration check.
@@ -321,7 +321,7 @@ declare global {
        * @param spellbook - The key of the spellbook whose concentration was rolled
        */
       pf1ActorRollConcentration: (
-        actor: ActorPF,
+        actor: pf1.documents.ActorPF,
         result: Awaited<ReturnType<typeof pf1.dice.d20Roll>>,
         spellbook: string
       ) => void;
@@ -336,7 +336,7 @@ declare global {
        * @param save - The key of the save being rolled
        * @returns Explicitly return `false` to prevent the actor from rolling the save.
        */
-      pf1PreActorRollSave: (actor: ActorPF, options: pf1.dice.D20RollOptions, save: "fort" | "ref" | "will") => boolean;
+      pf1PreActorRollSave: (actor: pf1.documents.ActorPF, options: pf1.dice.D20RollOptions, save: "fort" | "ref" | "will") => boolean;
 
       /**
        * A hook event fired by the system after an {@link ActorPF} rolled a save.
@@ -348,7 +348,7 @@ declare global {
        * @param save - The key of the save that was rolled
        */
       pf1ActorRollSave: (
-        actor: ActorPF,
+        actor: pf1.documents.ActorPF,
         result: Awaited<ReturnType<typeof pf1.dice.d20Roll>>,
         save: "fort" | "ref" | "will"
       ) => void;
@@ -363,7 +363,7 @@ declare global {
        * @param ability - The key of the ability being rolled
        * @returns Explicitly return `false` to prevent the actor from rolling the ability check.
        */
-      pf1PreActorRollAbility: (actor: ActorPF, options: pf1.dice.D20RollOptions, ability: string) => boolean;
+      pf1PreActorRollAbility: (actor: pf1.documents.ActorPF, options: pf1.dice.D20RollOptions, ability: string) => boolean;
 
       /**
        * A hook event fired by the system after an {@link ActorPF} rolled an ability check.
@@ -375,7 +375,7 @@ declare global {
        * @param ability - The key of the ability that was rolled
        */
       pf1ActorRollAbility: (
-        actor: ActorPF,
+        actor: pf1.documents.ActorPF,
         result: Awaited<ReturnType<typeof pf1.dice.d20Roll>>,
         ability: string
       ) => void;
@@ -394,8 +394,8 @@ declare global {
        * @param newLevel - The new level of the class item.
        */
       pf1ClassLevelChange: (
-        actor: ActorPF,
-        classItem: ItemPF<pf1.models.item.ClassModel>,
+        actor: pf1.documents.ActorPF,
+        classItem: pf1.documents.ItemPF<pf1.models.item.ClassModel>,
         currentLevel: number,
         newLevel: number
       ) => void;
@@ -411,7 +411,7 @@ declare global {
        * @returns Explicitly return `false` to prevent the item's chat card from being displayed.
        */
       pf1DisplayCard: (
-        item: ItemPF,
+        item: pf1.documents.ItemPF,
         data: {
           /** The path of the template used to render the chat card */
           template: string;
@@ -460,7 +460,7 @@ declare global {
        * @param actionUse - The {@link ActionUse} instance containing all data relevant to the action use.
        * @returns Explicitly return `false` to prevent the action's usage chat card being displayed.
        */
-      pf1PreDisplayActionUse: (actionUse: ActionUse) => boolean;
+      pf1PreDisplayActionUse: (actionUse: pf1.components.ActionUse) => boolean;
 
       /**
        * A hook event fired by the system when an action has been successfully used.
@@ -468,10 +468,10 @@ declare global {
        *
        * @group Actions
        * @remarks Called by {@link Hooks.callAll}
-       * @param actionUse - The {@link ActionUse} instance containing all data relevant to the action use.
-       * @param chatMessage - The {@link ChatMessage | null} created by using the action, or null if no message was created.
+       * @param actionUse - The {@link pf1.components.ActionUse} instance containing all data relevant to the action use.
+       * @param chatMessage - The {@link pf1.documents.ChatMessagePF | null} created by using the action, or null if no message was created.
        */
-      pf1PostActionUse: (actionUse: ActionUse, chatMessage: ChatMessage | null) => void;
+      pf1PostActionUse: (actionUse: pf1.components.ActionUse, chatMessage: pf1.documents.ChatMessagePF | null) => void;
 
       /**
        * Pre-attack roll hook fired before rolling an attack.
@@ -551,7 +551,7 @@ declare global {
         target: BuffTarget | (string & {}),
         modifierType: ModifierType | (string & {}) | undefined,
         value: number | undefined,
-        actor: ActorPF
+        actor: pf1.documents.ActorPF
       ) => void;
 
       /**
@@ -573,7 +573,7 @@ declare global {
        * @param actor - The actor whose data is being prepared.
        * @param changes - An array of default changes to be applied to the actor.
        */
-      pf1AddDefaultChanges: (actor: ActorPF, changes: Change[]) => void;
+      pf1AddDefaultChanges: (actor: pf1.documents.ActorPF, changes: pf1.models.components.Change[]) => void;
 
       // ------------------------- //
       //         Migration         //
@@ -607,7 +607,7 @@ declare global {
        * @returns Explicitly return `false` to prevent the drop event from being handled.
        */
       pf1DropContainerSheetData: (
-        item: ItemPF<pf1.models.item.ContainerModel>,
+        item: pf1.documents.ItemPF<pf1.models.item.ContainerModel>,
         sheet: ContainerSheetPF,
         data: Record<string, unknown>
       ) => boolean;
@@ -625,7 +625,7 @@ declare global {
        * @param kind - The kind of link being created.
        */
       pf1CreateItemLink: (
-        item: ItemPF,
+        item: pf1.documents.ItemPF,
         link: ItemLink,
         kind: "children" | "charges" | "classAssociations" | "ammunition"
       ) => void;
@@ -639,7 +639,7 @@ declare global {
        * @param kind - The type of the link that was deleted.
        */
       pf1DeleteItemLink: (
-        item: ItemPF,
+        item: pf1.documents.ItemPF,
         link: ItemLink,
         kind: "children" | "charges" | "classAssociations" | "ammunition"
       ) => void;
@@ -699,7 +699,7 @@ declare global {
        * @param document - The document or component whose roll data is to be created.
        * @param data - The created roll data that can be modified.
        */
-      pf1GetRollData: (document: ActorPF | ItemPF | Action, data: Record<string, unknown>) => void;
+      pf1GetRollData: (document: pf1.documents.ActorPF | pf1.documents.ItemPF | pf1.models.components.Action, data: Record<string, unknown>) => void;
 
       /**
        * A hook event fired by the system when message roll data is created.

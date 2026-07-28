@@ -103,7 +103,7 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
   /**
    * Prepare actor data
    *
-   * @param {Actor} actor
+   * @param {pf1.documents.ActorPF} actor
    * @param {object} config
    * @returns {object | void}
    */
@@ -131,7 +131,7 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
   /**
    * Check if actor is conscious.
    *
-   * @param {Actor} actor
+   * @param {pf1.documents.ActorPF} actor
    * @returns {boolean}
    */
   static _isConscious(actor) {
@@ -248,7 +248,7 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
    * Add Actor
    *
    * @internal
-   * @param {Actor} actor
+   * @param {pf1.documents.ActorPF} actor
    * @throws {Error} - If either unsupported actor or duplicate actor is given.
    */
   async _addActor(actor) {
@@ -435,7 +435,7 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
  * Time is passed if used by the GM.
  *
  * @param {options} options - Additional options
- * @param {Actor[]} options.actors - Actors to rest
+ * @param {pf1.documents.ActorPF[]} options.actors - Actors to rest
  * @param {boolean} [options.watches=true] - People keep watch shifts.
  * @param {number} [options.hours=null] - How many hours to rest.
  * @param {boolean} [options.restoreHealth] - Restore health

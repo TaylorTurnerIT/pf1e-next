@@ -1,10 +1,4 @@
 .chat-message.pf1 {
-  header.message-header {
-    h4.message-sender {
-      border: unset; /* Undo system generic styling */
-    }
-  }
-
   blockquote.identified-properties {
     /* Same styling as item-summary */
     padding: 0.2rem 0.5rem;

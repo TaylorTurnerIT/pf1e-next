@@ -44,7 +44,7 @@ export class DocumentLikeModel extends PreparedModel {
   /**
    * Retrieve UUID
    *
-   * Relies on {@link pf1.documents.ItemBasePF.getEmbeddedDocument | Item#getEmbeddedDocument()} override to function with fromUuid() and similar functions.
+   * Relies on {@link pf1.documents.ItemPF.getEmbeddedDocument | Item#getEmbeddedDocument()} override to function with fromUuid() and similar functions.
    *
    * @category Document
    * @type {string}

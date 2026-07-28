@@ -30,7 +30,7 @@ export type DamageInstance = {
 
 export type ApplyDamageTarget = {
   uuid: string;
-  actor: ActorPF;
+  actor: pf1.documents.ActorPF;
   name: string;
   instances: Array<DamageInstance>;
   value: number;

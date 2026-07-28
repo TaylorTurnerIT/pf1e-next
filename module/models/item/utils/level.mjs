@@ -3,9 +3,9 @@
  *
  * Called from ItemBasePF._onXOperation functions.
  *
- * @see pf1.documents.ItemBasePF._onCreateOperation
- * @see pf1.documents.ItemBasePF._onUpdateOperation
- * @see pf1.documents.ItemBasePF._onDeleteOperation
+ * @see pf1.documents.ItemPF._onCreateOperation
+ * @see pf1.documents.ItemPF._onUpdateOperation
+ * @see pf1.documents.ItemPF._onDeleteOperation
  *
  * @param {pf1.models.item.abstract.BaseItemModel} model - Item system data from where to get the supplements.
  * @param {pf1.documents.ActorPF} actor - Actor document to which add the items.
@@ -79,9 +79,9 @@ export async function addItems(model, actor, curLevel = 0, newLevel = 0, { assoc
  *
  * Called from ItemBasePF._onXOperation functions.
  *
- * @see pf1.documents.ItemBasePF._onCreateOperation
- * @see pf1.documents.ItemBasePF._onUpdateOperation
- * @see pf1.documents.ItemBasePF._onDeleteOperation
+ * @see pf1.documents.ItemPF._onCreateOperation
+ * @see pf1.documents.ItemPF._onUpdateOperation
+ * @see pf1.documents.ItemPF._onDeleteOperation
  *
  * @param {pf1.models.item.abstract.BaseItemModel} model - Item system data from where to get the supplements.
  * @param {pf1.documents.ActorPF} actor - Actor document to which add the items.

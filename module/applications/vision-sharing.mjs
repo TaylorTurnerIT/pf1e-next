@@ -120,7 +120,7 @@ export class VisionSharingSheet extends HandlebarsApplicationMixin(DocumentSheet
     return context;
   }
 
-  /** @type {Actor} */
+  /** @type {pf1.documents.ActorPF} */
   get actor() {
     return this.document;
   }

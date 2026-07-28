@@ -64,7 +64,7 @@ declare module "./change.mjs" {
     /**
      * @category Document
      */
-    parent?: ItemPF | ActorPF;
+    parent?: pf1.documents.ItemPF | pf1.documents.ActorPF;
   }
 
   /**

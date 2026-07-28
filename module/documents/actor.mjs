@@ -7,7 +7,7 @@ import { getChangeFlat, getHighestChanges } from "@root/utils/apply-changes.mjs"
  * Provides baseline support for system datamodels and module added subtypes.
  *
  * @template Model
- * @extends foundry.documents.Actor
+ * @extends foundry.documents.Actor<Model>
  * @hideconstructor
  */
 

@@ -40,44 +40,63 @@ declare module "./item.mjs" {
     | keyof typeof pf1.config.implantTypes
     | keyof typeof pf1.config.buffTypes;
 
-  interface ItemPF<Model = pf1.models.item.abstract.BaseItemModel> extends foundry.documents.Item {
+  interface ItemPF<Model extends pf1.models.item.abstract.BaseItemModel> extends foundry.documents.Item {
     constructor: typeof ItemPF;
 
     /**
      * @hidden
+     * @category Foundry API
+     */
+    type: ItemTypes;
+
+    /**
+     * @hidden
+     * @category Foundry API
      */
     name: string;
     /**
      * @hidden
+     * @category Foundry API
      */
     readonly id: string;
     /**
      * @hidden
+     * @category Foundry API
      */
     sort: number;
 
     /**
      * @hidden
+     * @category Foundry API
      */
     actor: pf1.documents.ActorPF | null;
+    /**
+     * @hidden
+     * @category Foundry API
+     */
     system: Model;
     /**
      * @hidden
+     * @category Foundry API
      */
     apps: Record<string, foundry.applications.api.ApplicationV2>;
     /**
      * @hidden
+     * @category Foundry API
      */
     effects: foundry.utils.Collection<string, pf1.documents.ActiveEffectPF>;
 
-    type: ItemTypes;
     actions: foundry.utils.Collection<string, pf1.models.components.Action>;
     changes: foundry.utils.Collection<string, pf1.models.components.Change>;
     scriptCalls: foundry.utils.Collection<string, pf1.models.components.ScriptCall>;
     links: {
-      charges: ItemPF | null;
+      charges: pf1.documents.ItemPF | null;
     };
 
+    /**
+     * @hidden
+     * @category Foundry API
+     */
     collection: foundry.documents.abstract.DocumentCollection;
   }
 

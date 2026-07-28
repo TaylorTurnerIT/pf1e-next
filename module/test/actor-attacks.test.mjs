@@ -42,7 +42,7 @@ export const registerActorItemAttackTests = () => {
         const items = {};
         before(async () => {
           items.wLongsword = await addCompendiumItemToActor(actor, "pf1.weapons-and-ammo", "Longsword");
-          items.aLongsword = await Item.implementation.create(pf1.documents.ItemAttackPF.fromItem(items.wLongsword), {
+          items.aLongsword = await Item.implementation.create(pf1.documents.ItemPF.fromItem(items.wLongsword), {
             parent: actor,
           });
         });

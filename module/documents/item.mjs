@@ -7,7 +7,7 @@ import { ActionUse } from "@components/action-use.mjs";
  * Provides baseline support for system data models and module added subtypes.
  *
  * @template Model
- * @extends Item<Model>
+ * @extends foundry.documents.Item<Model>
  * @hideconstructor
  */
 export class ItemPF extends foundry.documents.Item {
@@ -186,7 +186,7 @@ export class ItemPF extends foundry.documents.Item {
     if (!user.isSelf) return;
 
     // Operation parent can be ActorDelta, so we try to get the synthetic actor if it exists.
-    /** @type {Actor} */
+    /** @type {pf1.documents.ActorPF} */
     const actor = operation.parent?.syntheticActor ?? operation.parent;
     if (!(actor instanceof Actor)) return;
 
@@ -485,7 +485,7 @@ export class ItemPF extends foundry.documents.Item {
     if (!user.isSelf) return;
 
     // Operation parent can be ActorDelta, so we try to get the synthetic actor if it exists.
-    /** @type {Actor} */
+    /** @type {pf1.documents.ActorPF} */
     const actor = operation.parent?.syntheticActor ?? operation.parent;
     if (!(actor instanceof Actor)) return;
 
@@ -1196,7 +1196,7 @@ export class ItemPF extends foundry.documents.Item {
    * @param {object} [messageData={}] - Optional data that will be merged into the message data.
    * @param {object} [options=[]] Additional options.
    * @param {pf1.documents.TokenDocumentPF} [options.token] Relevant token if any.
-   * @returns {Promise<ChatMessage | void>} Chat message instance if one was created.
+   * @returns {Promise<pf1.documents.ChatMessagePF | void>} Chat message instance if one was created.
    */
   async displayCard(messageData = {}, { token } = {}) {
     const actor = this.actor;

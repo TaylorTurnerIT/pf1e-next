@@ -12,6 +12,6 @@ declare module "./base-actor-model.mjs" {
     /**
      * @hidden
      */
-    parent: ActorPF;
+    parent: pf1.documents.ActorPF;
   }
 }

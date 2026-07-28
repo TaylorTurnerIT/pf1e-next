@@ -237,7 +237,7 @@ export class AttackModel extends ActionItemModel {
   /**
    * Is pretend broken?
    *
-   * @see {@link pf1.documents.ItemPhysicalPF.isBroken}
+   * @see {@link pf1.models.item.abstract.PhysicalItemModel.isBroken}
    * @type {boolean}
    */
   get isBroken() {

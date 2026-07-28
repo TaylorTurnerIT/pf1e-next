@@ -11,7 +11,7 @@ export class PF1ActorSheetTour extends PF1Tour {
    *
    * @param {object} [options={}] - Options to pass to the render function.
    *
-   * @returns {Promise<ActorSheet>} The opened sheet.
+   * @returns {Promise<pf1.applications.actor.abstract.ActorSheetPF>} The opened sheet.
    */
   async openSheet(options = {}) {
     const comp = game.packs.get(this.config.compendiumId, { strict: true });

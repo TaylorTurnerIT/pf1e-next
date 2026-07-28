@@ -99,7 +99,7 @@ const getSortChangePriority = (actor) => {
 /**
  * Get data paths a change target affects
  *
- * @param {Actor} actor - Actor to get data from
+ * @param {pf1.documents.ActorPF} actor - Actor to get data from
  * @param {BuffTarget} target Target (e.g. "ac" or "skills")
  * @param {ModifierType} modifierType Type (e.g. "profane", "untyped", or "dodge"). If undefined, all valid targets will be returned.
  * @param {number} [value]  Value, if known

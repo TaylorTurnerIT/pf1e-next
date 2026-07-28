@@ -50,7 +50,7 @@ declare module "./internal.mjs" {
     /**
      * Function to filter actors if neither `exclude` nor `include` given.
      */
-    fn?: (data: T, { actor, item }: { actor: ActorPF; item: ItemPF }) => boolean;
+    fn?: (data: T, { actor, item }: { actor: pf1.documents.ActorPF; item: pf1.documents.ItemPF }) => boolean;
   };
 
   /**
@@ -81,8 +81,8 @@ declare module "./internal.mjs" {
    * @see {@link pf1.utils.internal.isValidChangeTarget}.
    */
   type IsValidChangeOptions = {
-    actor?: ActorPF;
-    item?: ItemPF;
+    actor?: pf1.documents.ActorPF;
+    item?: pf1.documents.ItemPF;
   };
 
   /**
