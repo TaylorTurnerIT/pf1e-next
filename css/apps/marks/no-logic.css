@@ -1,8 +1,14 @@
 .pf1 {
+  /* Form fields that have no system logic, for example template expansion behaviour */
   .no-logic {
-    /* Form fields that have no system logic, for example template expansion behaviour */
     > label::after {
       content: " *";
+      color: var(--color-text-subtle);
+    }
+  }
+  .no-core-logic {
+    > label::after {
+      content: " **";
       color: var(--color-text-subtle);
     }
   }

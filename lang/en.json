@@ -3258,7 +3258,8 @@
       }
     },
     "Info": {
-      "NotFunctioning": "The system (currently) doesn't use this feature"
+      "NotFunctioning": "The system (currently) doesn't use this feature",
+      "NonfunctionalTemplateTexture": "Foundry no longer supports textured templates."
     },
     "Troubleshooter": {
       "Button": "Troubleshooter",

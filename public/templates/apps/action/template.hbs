@@ -64,7 +64,7 @@
   </div>
 </div>
 
-<div class="form-group">
+<div class="form-group no-core-logic">
   <label>{{localize "PF1.Area.Custom.Texture"}}</label>
   <div class="form-fields">
     {{formInput fields.measureTemplate.fields.texture value=source.measureTemplate.texture placeholder="path/to/image.png"}}
@@ -72,5 +72,6 @@
 </div>
 <div>
   <p class="hint">* {{localize "PF1.Info.NotFunctioning"}}</p>
+  <p class="hint">** {{localize "PF1.Info.NonfunctionalTemplateTexture"}}</p>
 </div>
 {{/if}}
