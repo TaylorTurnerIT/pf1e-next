@@ -154,6 +154,27 @@ export class ItemPF extends foundry.documents.Item {
   /**
    * @override
    * @hidden
+   * @category Foundry API
+   */
+  async _preCreate(data, options, user) {
+    await super._preCreate(data, options, user);
+
+    // Add cache
+    if (this.pack) {
+      const packCache = this.system._getCompendiumCache?.();
+      if (packCache) {
+        this.updateSource({ flags: { pf1: { packCache } } });
+      }
+    }
+    // Remove compendium cache when not in compendium
+    else if (this.flags?.pf1?.packCache) {
+      this.updateSource({ flags: { pf1: { packCache: _del } } });
+    }
+  }
+
+  /**
+   * @override
+   * @hidden
    * @category CRUD
    */
   _onCreate(data, options, userId) {
@@ -166,6 +187,78 @@ export class ItemPF extends foundry.documents.Item {
     if (this.actor && this.adjustsSize) {
       this.actor._updateTokenSize();
     }
+  }
+
+  /**
+   * @override
+   * @hidden
+   * @category CRUD
+   */
+  _onUpdate(changed, context, userId) {
+    super._onUpdate(changed, context, userId);
+
+    // Reset container
+    // HACK: only for owner, allow going slightly out of sync for others?
+    if (this.isOwner) {
+      this.container?._refresh?.();
+
+      if (context.pf1?.action === "takeItem") {
+        fromUuid(context.pf1.container).then((container) => container?._refresh());
+      }
+    }
+
+    if (userId !== game.user.id) return;
+
+    if (changed.folder && this.type === "container") {
+      pf1.utils.container.syncFolder(this);
+    }
+
+    if (!foundry.utils.isEmpty(this.system._pending)) {
+      // TODO: Finalize soft migration
+      console.warn("PF1 | Pending migration for %s [%s]", this.name, this.uuid, this.system._pending);
+    }
+
+    // Call 'toggle' script calls
+    let state = null;
+    if (this.type === "buff") state = changed.system?.active;
+    else if (this.type === "feat" && changed.system?.disabled !== undefined) state = changed.system.disabled !== true;
+    if (state != null) {
+      const startTime = this.effect?.duration.startTime ?? game.time.worldTime;
+      this._executeScriptCalls("toggle", { state, startTime });
+    }
+
+    if (this.actor) {
+      // Handle Size Change
+      // TODO: Move this to actor to handle it only once
+      const activeChanged = this.system._activeStateChange?.(changed);
+      const adjustsSize = this.adjustsSize;
+      if (
+        // Item contains a size change and active state was toggled
+        (activeChanged !== undefined && adjustsSize)
+        // Item contains a new or updated size change
+        || this.constructor._hasSizeUpdate(changed)
+        // Item contained a size change that was removed
+        || (context.adjustedSize && !adjustsSize)
+      ) {
+        this.actor._updateTokenSize();
+      }
+
+      // Vision updates
+      if (
+        // Item contains a vision change and active state was toggled
+        (changed?.system?.active !== undefined && this.adjustsVision)
+        // Item contains a new or updated vision change
+        || this.constructor._hasVisionUpdate(changed)
+        // Item contained a vision change that was removed
+        || (context.adjustedVision && !this.adjustsVision)
+      ) {
+        const initializeVision = true;
+        const refreshLighting = this.system.changeFlags.has("lowLightVision");
+        this.actor._updateVision(initializeVision, refreshLighting);
+      }
+    }
+
+    pf1.utils.packs.regenerateCache(this);
   }
 
   /**
@@ -268,76 +361,6 @@ export class ItemPF extends foundry.documents.Item {
     }
 
     await Promise.all(promises);
-  }
-
-  /**
-   * @override
-   * @hidden
-   * @category CRUD
-   */
-  _onUpdate(changed, context, userId) {
-    super._onUpdate(changed, context, userId);
-
-    // Reset container
-    // HACK: only for owner, allow going slightly out of sync for others?
-    if (this.isOwner) {
-      this.container?._refresh?.();
-
-      if (context.pf1?.action === "takeItem") {
-        fromUuid(context.pf1.container).then((container) => container?._refresh());
-      }
-    }
-
-    if (userId !== game.user.id) return;
-
-    if (changed.folder && this.type === "container") {
-      pf1.utils.container.syncFolder(this);
-    }
-
-    if (!foundry.utils.isEmpty(this.system._pending)) {
-      // TODO: Finalize soft migration
-      console.warn("PF1 | Pending migration for %s [%s]", this.name, this.uuid, this.system._pending);
-    }
-
-    // Call 'toggle' script calls
-    let state = null;
-    if (this.type === "buff") state = changed.system?.active;
-    else if (this.type === "feat" && changed.system?.disabled !== undefined) state = changed.system.disabled !== true;
-    if (state != null) {
-      const startTime = this.effect?.duration.startTime ?? game.time.worldTime;
-      this._executeScriptCalls("toggle", { state, startTime });
-    }
-
-    if (this.actor) {
-      // Handle Size Change
-      // TODO: Move this to actor to handle it only once
-      const activeChanged = this.system._activeStateChange?.(changed);
-      const adjustsSize = this.adjustsSize;
-      if (
-        // Item contains a size change and active state was toggled
-        (activeChanged !== undefined && adjustsSize)
-        // Item contains a new or updated size change
-        || this.constructor._hasSizeUpdate(changed)
-        // Item contained a size change that was removed
-        || (context.adjustedSize && !adjustsSize)
-      ) {
-        this.actor._updateTokenSize();
-      }
-
-      // Vision updates
-      if (
-        // Item contains a vision change and active state was toggled
-        (changed?.system?.active !== undefined && this.adjustsVision)
-        // Item contains a new or updated vision change
-        || this.constructor._hasVisionUpdate(changed)
-        // Item contained a vision change that was removed
-        || (context.adjustedVision && !this.adjustsVision)
-      ) {
-        const initializeVision = true;
-        const refreshLighting = this.system.changeFlags.has("lowLightVision");
-        this.actor._updateVision(initializeVision, refreshLighting);
-      }
-    }
   }
 
   /**

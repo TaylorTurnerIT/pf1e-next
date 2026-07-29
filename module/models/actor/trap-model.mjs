@@ -159,10 +159,12 @@ export class TrapModel extends BaseActorModel {
   /**
    * Get challenge rating.
    *
+   * @param {boolean} [step] - Get step instead of actual value
    * @returns {number} - CR
    */
-  getCR() {
-    return this.cr?.total ?? 0;
+  getCR({ step = false } = {}) {
+    if (step) return pf1.utils.CR.getStep(this.cr.total);
+    return this.cr.total;
   }
 
   /** @inheritDoc */
@@ -313,5 +315,19 @@ export class TrapModel extends BaseActorModel {
     if (result) Hooks.call("pf1PostActorRollPerception", actor, rollOptions, result.message);
 
     return result;
+  }
+
+  /**
+   * Generate cacheable data for compendium browser
+   *
+   * @returns {object}
+   */
+  _getCompendiumCache() {
+    const cr = pf1.utils.CR.getStep(this.cr.total);
+    if (!(cr > 0)) return null;
+
+    return {
+      cr,
+    };
   }
 }

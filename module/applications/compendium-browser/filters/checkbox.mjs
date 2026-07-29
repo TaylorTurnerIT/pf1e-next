@@ -128,7 +128,7 @@ export class CheckboxFilter extends BaseFilter {
     const entries = this.compendiumBrowser?.entries.contents;
 
     // Find the first entry that has data in the field and use its data
-    const fieldData = entries.find((entry) => foundry.utils.getProperty(entry, this.constructor.indexField));
+    const fieldData = entries.find((entry) => this._getValue(entry));
 
     if (["Array", "Object"].includes(foundry.utils.getType(fieldData)))
       this.booleanOperator = this.constructor.defaultBooleanOperator;
@@ -139,23 +139,23 @@ export class CheckboxFilter extends BaseFilter {
     const entries = this.compendiumBrowser?.entries.contents;
     const observedValues = new Set(
       entries.flatMap((entry) => {
-        const data = foundry.utils.getProperty(entry, this.constructor.indexField);
-        if (Array.isArray(data)) {
-          if (data.length === 0) return [];
-          return data;
+        const value = this._getValue(entry);
+        if (Array.isArray(value)) {
+          if (value.length === 0) return [];
+          return value;
         }
-        if (data instanceof Set) {
-          if (data.size === 0) return [];
-          return [...data];
+        if (value instanceof Set) {
+          if (value.size === 0) return [];
+          return [...value];
         }
-        if (typeof data === "object" && data !== null) {
-          const keys = Object.keys(data);
+        if (typeof value === "object" && value !== null) {
+          const keys = Object.keys(value);
           if (keys.length === 0) return [];
           return keys;
         }
-        if (data == null) return [];
-        if (typeof data === "string" && data.trim() === "") return [];
-        return [data];
+        if (value == null) return [];
+        if (typeof value === "string" && value.trim() === "") return [];
+        return [value];
       }),
     );
 
@@ -216,21 +216,21 @@ export class CheckboxFilter extends BaseFilter {
     const types = this.constructor.handledTypes;
     if (types.size && !types.has(entry.type)) return false;
 
-    /** @type {string | string[] | Record<string, boolean>} */
-    const data = foundry.utils.getProperty(entry, this.constructor.indexField);
+    /** @type {number | string | string[] | Record<string, boolean>} */
+    const value = this._getValue(entry);
 
     const testMethod = this.booleanOperator === BOOLEAN_OPERATOR.OR ? "some" : "every";
-    if (Array.isArray(data)) {
-      return activeChoices[testMethod]((choice) => data.includes(choice.key));
+    if (Array.isArray(value)) {
+      return activeChoices[testMethod]((choice) => value.includes(choice.key));
     }
-    else if (data instanceof Set) {
-      return activeChoices[testMethod]((choice) => data.has(choice.key));
+    else if (value instanceof Set) {
+      return activeChoices[testMethod]((choice) => value.has(choice.key));
     }
-    else if (typeof data === "object" && data !== null) {
-      return activeChoices[testMethod]((choice) => choice.key in data && data[choice.key] !== false);
+    else if (typeof value === "object" && value !== null) {
+      return activeChoices[testMethod]((choice) => choice.key in value && value[choice.key] !== false);
     }
     else {
-      return activeChoices.some((choice) => data === choice.key);
+      return activeChoices.some((choice) => value === choice.key);
     }
   }
 

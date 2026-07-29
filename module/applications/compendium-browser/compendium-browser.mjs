@@ -194,12 +194,22 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
     window: {
       icon: "fa-solid fa-atlas",
       resizable: true,
+      controls: [{
+        label: "PF1.CompendiumBrowser.Cache.Regenerate",
+        icon: "fa-solid fa-hammer",
+        action: "regenerateCache",
+        visible: () => game.user.isGM,
+      }],
     },
     actions: {
       reloadPacks: this._onReloadPacks,
+      regenerateCache: this._onRegenerateCache,
+
       resetFilters: this._onClearAllFilters,
       clearFilter: this._onClearFilter,
+
       changeSortDirection: this._onChangeSortDirection,
+
       changeDisplayModeGrid: this._onChangeDisplayModeGrid,
       changeDisplayModeList: this._onChangeDisplayModeList,
     },
@@ -377,6 +387,12 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
    */
   initialize() {
     this._initFilters();
+
+    const indexfields = CONFIG[this.constructor.documentName].compendiumIndexFields;
+    if (!indexfields.includes("flags.pf1.packCache")) {
+      indexfields.push("flags.pf1.packCache");
+    }
+
     this._initPacks();
   }
 
@@ -632,6 +648,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
 
       try {
         const result = this.constructor._mapEntry(entry, pack);
+        result.document = new WeakRef(entry);
         if (isItem) {
           this._obfuscateItem(result, entry);
         }
@@ -1157,13 +1174,17 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
     this.#ready = false;
     try {
       target.disabled = true;
-      this._initPacks();
-      await this.setup();
-      this.render();
+      await this.#reloadPacks();
     }
     finally {
       target.disabled = false;
     }
+  }
+
+  async #reloadPacks() {
+    this._initPacks();
+    await this.setup();
+    this.render();
   }
 
   /**
@@ -1250,5 +1271,123 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
         { root: html.querySelector(".directory-list"), rootMargin: "300px" },
       ).observe(listEnd);
     }
+  }
+
+  /**
+   * @protected
+   * @category Pack Cache
+   * @this {CompendiumBrowser}
+   * @param {PointerEvent} _event
+   * @param {HTMLElement} _target
+   */
+  static async _onRegenerateCache(_event, _target) {
+    let unlock = false;
+
+    const someLocked = this.packs.some((p) => p.locked);
+
+    if (someLocked) {
+      unlock = await foundry.applications.api.DialogV2.confirm({
+        window: { title: "PF1.CompendiumBrowser.Cache.LockedTitle" },
+        content: _loc("PF1.CompendiumBrowser.Cache.LockedPrompt"),
+        modal: true,
+      });
+
+      if (unlock === null) return;
+    }
+
+    return this.#regenerateCache({ unlock });
+  }
+
+  /**
+   * Generate Cache for all documents that are missing it.
+   *
+   * @internal
+   * @category Pack Cache
+   * @param {object} [options]
+   * @param {boolean} [options.unlock] - Unlock compendiums as necessary
+   */
+  async #regenerateCache({ unlock = false } = {}) {
+    const operations = [];
+
+    const packCount = this.packs.length;
+
+    const pm = ui.notifications.info("PF1.CompendiumBrowser.Cache.Collecting", { format: { count: packCount }, progress: true, pct: 0 });
+
+    for (const [i, pack] of this.packs.entries()) {
+      if (pack.collection === "world") continue;
+      if (pack.locked && unlock === false) continue;
+
+      /** @type {pf1.documents.ItemPF[] | pf1.documents.ActorPF[]} */
+      const docs = await pack.getDocuments();
+
+      const updates = [];
+
+      for (const doc of docs) {
+        const packCache = doc.pack ? doc.system._getCompendiumCache?.() : null;
+        if (packCache) {
+          // Skip if identical to existing data
+          if (foundry.utils.isEmpty(foundry.utils.diffObject(doc.flags?.pf1?.packCache ?? {}, packCache)))
+            continue;
+
+          updates.push({ _id: doc.id, flags: { pf1: { packCache } } });
+        }
+        // Remove cache
+        else if (doc.flags?.pf1?.packCache) {
+          updates.push({ _id: doc.id, flags: { pf1: { packCache: _del } } });
+        }
+      }
+
+      if (updates.length) {
+        operations.push({
+          action: "update",
+          documentName: pack.documentName,
+          updates,
+          pack: pack.metadata.id,
+          render: false,
+        });
+      }
+
+      pm.update({
+        pct: (i + 1) / packCount,
+      });
+    }
+
+    if (operations.length === 0) {
+      ui.notifications.info("PF1.CompendiumBrowser.Cache.NoCache", { localize: true });
+      return;
+    }
+
+    this.#commitCache(operations);
+  }
+
+  /**
+   * @category Pack Cache
+   * @param operations
+   */
+  async #commitCache(operations) {
+    const locked = operations
+      .map((op) => game.packs.get(op.pack))
+      .filter((pack) => pack.locked);
+
+    const msg = ui.notifications.info("PF1.CompendiumBrowser.Cache.Recording", { localize: true });
+    try {
+      for (const pack of locked) {
+        await pack.configure({ locked: false });
+      }
+
+      // TODO: Chunk the update operations
+      await foundry.documents.modifyBatch(operations);
+    }
+    finally {
+      // Re-apply locks
+      for (const pack of locked) {
+        await pack.configure({ locked: true });
+      }
+    }
+
+    msg.remove();
+    ui.notifications.success("PF1.CompendiumBrowser.Cache.Complete", { format: { compendium: _loc(this.constructor.typeName) } });
+
+    this.#reloadPacks();
   }
 }

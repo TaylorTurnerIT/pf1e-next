@@ -60,20 +60,25 @@ export class ItemBrowser extends CompendiumBrowser {
 
     if (result.isPhysical) {
       // Price display
-      // BUG: This is invalid since it will ignore details getPrice() would catch
-      // BUG: Potentially invalid currency formatting
-
       const unit = game.i18n
         .localize(`PF1.Currency.Inline.${pf1.config.currency.standard}`)
         .replace(/\s*\{value}\s*/, "");
 
-      result.details.push({
-        id: "price",
-        icon: "fa-solid fa-coins",
-        label: "PF1.Price.Label",
-        value: pf1.utils.i18n.numberFormat(result.system.price ?? 0),
-        unit,
-      });
+      let price;
+      if (entry instanceof Item)
+        price = entry.system.getValue?.() ?? NaN;
+      else
+        price = entry.flags?.pf1?.packCache?.price ?? NaN;
+
+      if (Number.isFinite(price)) {
+        result.details.push({
+          id: "price",
+          icon: "fa-solid fa-coins",
+          label: "PF1.Price.Label",
+          value: pf1.utils.i18n.numberFormat(pf1.utils.limitPrecision(price / pf1.config.currency.standardRate, 2)),
+          unit,
+        });
+      }
     }
 
     return result;

@@ -32,11 +32,10 @@ export class NumberRangeFilter extends TextFilter {
 
   /** @inheritDoc */
   applyFilter(entry) {
-    const value = foundry.utils.getProperty(entry, this.constructor.indexField) ?? 0;
+    const value = this._getValue(entry) ?? 0;
     const min = this.choices.get("min").value ?? 0;
     const max = this.choices.get("max").value ?? Infinity;
-    if (value < min || value > max) return false;
-    return true;
+    return value >= min && value <= max;
   }
 
   /** @inheritdoc */

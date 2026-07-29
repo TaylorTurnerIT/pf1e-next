@@ -10,6 +10,7 @@ declare module "./trap-model.mjs" {
     bypass: keyof typeof pf1.config.traps.bypass;
     cr: {
       offset: number;
+      total: number;
     };
     disarm: number;
     duration: {

@@ -168,9 +168,11 @@ export class HauntModel extends BaseActorModel {
   /**
    * Get challenge rating.
    *
+   * @param {boolean} step
    * @returns {number} - CR
    */
-  getCR() {
+  getCR({ step = false } = {}) {
+    if (step) return pf1.utils.CR.getStep(this.details.cr.total);
     return this.details.cr.total;
   }
 
@@ -352,5 +354,19 @@ export class HauntModel extends BaseActorModel {
       return 3;
     }
     return 4;
+  }
+
+  /**
+   * Generate cacheable data for compendium browser
+   *
+   * @returns {object}
+   */
+  _getCompendiumCache() {
+    const cr = pf1.utils.CR.getStep(this.details.cr.total);
+    if (!(cr > 0)) return null;
+
+    return {
+      cr,
+    };
   }
 }

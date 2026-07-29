@@ -26,6 +26,7 @@ declare module "./npc-model.mjs" {
       cr: {
         base: number;
         offset: number;
+        total: number;
       };
     };
   }

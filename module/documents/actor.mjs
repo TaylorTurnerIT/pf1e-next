@@ -191,6 +191,38 @@ export class ActorPF extends foundry.documents.Actor {
    * @override
    * @hidden
    * @category Foundry API
+   */
+  async _preCreate(data, options, user) {
+    await super._preCreate(data, options, user);
+
+    // Add cache
+    if (this.pack) {
+      const packCache = this.system._getCompendiumCache?.();
+      if (packCache) {
+        this.updateSource({ flags: { pf1: { packCache } } });
+      }
+    }
+    // Remove compendium cache when not in compendium
+    else if (this.flags?.pf1?.packCache) {
+      this.updateSource({ flags: { pf1: { packCache: _del } } });
+    }
+  }
+
+  /**
+   * @override
+   * @hidden
+   * @category Foundry API
+   */
+  _onUpdate(changed, context, userId) {
+    super._onUpdate(changed, context, userId);
+
+    pf1.utils.packs.regenerateCache(this);
+  }
+
+  /**
+   * @override
+   * @hidden
+   * @category Foundry API
    * @param {pf1.documents.ItemPF | pf1.documents.ActorPF} parent - Parent document
    * @param {"items" | "effects"} collection - Collection name
    * @param {pf1.documents.ItemPF[] | pf1.documents.ActiveEffectPF[]} documents - Created documents
@@ -1667,7 +1699,7 @@ export class ActorPF extends foundry.documents.Actor {
    * @deprecated - In favor of `actor.system.getCR()`.
    * @internal
    * @category Deprecated
-   * @param {object} [options] - Additional options
+   * @param {object} [options]
    * @returns {number} - CR
    */
   getCR(options) {

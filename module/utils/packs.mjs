@@ -117,3 +117,18 @@ export async function generateClassIdMap() {
 
   return classes;
 }
+
+export async function regenerateCache(doc) {
+  let packCache;
+  if (this.pack) {
+    packCache = this.system._getCompendiumCache?.();
+    if (packCache) {
+      return this.update({ flags: { pf1: { packCache } } }, { render: false });
+    }
+  }
+
+  // Remove compendium cache when not in compendium or if pack cache would be empty
+  if (this.flags?.pf1?.packCache) {
+    return this.update({ flags: { pf1: { packCache: _del } } }, { render: false });
+  }
+}

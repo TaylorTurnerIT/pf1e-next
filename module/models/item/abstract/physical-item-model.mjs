@@ -1300,4 +1300,31 @@ export class PhysicalItemModel extends ActionItemModel {
 
     return bodyContent;
   }
+
+  /**
+   * Generate cacheable data for compendium browser
+   *
+   * @returns {object}
+   */
+  _getCompendiumCache() {
+    const price = this.getValue();
+
+    // Remove price cache if it's equal to base
+    const stdUnit = pf1.config.currency.standard;
+    const unit = this.price.unit || stdUnit;
+
+    if (this.price.base === price && unit === stdUnit) {
+      return null;
+    }
+
+    if (Number.isNaN(price)) {
+      console.error("Failed to retrieve item price for caching:\nName: %s\nUUID: %s\n", this.parent.name, this.parent.uuid, this.parent);
+      return null;
+    }
+
+    return {
+      price,
+      // weight: this.getWeight().one,
+    };
+  }
 }

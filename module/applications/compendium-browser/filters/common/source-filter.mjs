@@ -83,9 +83,7 @@ export class SourceFilter extends CheckboxFilter {
 
   /** @override */
   applyFilter(entry) {
-    const entries = new Set(
-      (foundry.utils.getProperty(entry, this.constructor.indexField) ?? []).map((source) => source.id),
-    );
+    const entries = new Set(this._getValue(entry)?.map((source) => source.id));
     const testMethod = this.booleanOperator === BOOLEAN_OPERATOR.OR ? "some" : "every";
     return this.choices
       .filter((choice) => choice.active)

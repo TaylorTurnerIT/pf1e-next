@@ -44,7 +44,10 @@ declare module "./physical-item-model.mjs" {
     hardness: number;
     quantity: number;
     weight: WeightInfo;
-    price?: number;
+    price: {
+      base: number;
+      unit: CoinType;
+    };
     size: keyof typeof pf1.config.actorSizes;
     resizing: boolean;
     nonhumanoid: boolean;

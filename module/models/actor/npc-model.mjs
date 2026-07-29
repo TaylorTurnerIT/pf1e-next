@@ -233,10 +233,12 @@ export class NPCModel extends BaseCharacterModel {
    * Get challenge rating.
    * Applies CR offset modifications from templates.
    *
+   * @param [options]
+   * @param {boolean} [options.step]
    * @returns {number} - CR
    */
-  getCR() {
-    const base = this.details.cr.offset ?? 0;
+  getCR({ step = false } = {}) {
+    const base = this.details.cr.offset;
 
     // Gather CR from templates
     const templates = this.parent.itemTypes.feat.filter((item) => item.subType === "template" && item.isActive);
@@ -253,6 +255,8 @@ export class NPCModel extends BaseCharacterModel {
         console.error("Invalid CR offset formula: %s\nIn item:", crOffset, item, "\n", err);
       }
     }
+
+    if (step) return base + crChange;
 
     // Get the final CR
     return pf1.utils.CR.fromStep(base + crChange);
@@ -285,5 +289,19 @@ export class NPCModel extends BaseCharacterModel {
     }
 
     return super.pruneData(source);
+  }
+
+  /**
+   * Generate cacheable data for compendium browser
+   *
+   * @returns {object}
+   */
+  _getCompendiumCache() {
+    const cr = pf1.utils.CR.getStep(this.details.cr.total);
+    if (!(cr > 0)) return null;
+
+    return {
+      cr,
+    };
   }
 }

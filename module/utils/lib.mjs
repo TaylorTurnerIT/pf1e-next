@@ -57,35 +57,53 @@ export function createTag(
 /**
  * Turn some fractional numbers into pretty strings.
  *
+ * @example
+ * ```js
+ * fractionalToString(1.75);  // => "1 3/4"
+ * fractionalToString(7.125); // => "7 1/8"
+ * fractionalToString(2);     // => "2"
+ * fractionalToString(0.333); // => "1/3"
+ * ```
+ *
  * @remarks
- * - Only supports the following fractions: 1/4, 1/3, 1/2, 2/3, 3/4
+ * - Only supports the following fractions: 1/8, 1/6, 1/4, 1/3, 1/2, 2/3, 3/4
  *
  * @param {number} n - Number to transform
  * @returns {string} - Representation of the fraction
  */
-export const fractionalToString = (n) => {
+export function fractionalToString(n) {
   const base = Math.floor(n);
   const f = pf1.utils.limitPrecision(n - base, 3, "round");
   if (f === 0) return String(base);
   const rv = [];
   if (base !== 0) rv.push(base);
   switch (f) {
-    case 0.25:
+    case 0.125: // 1/8 & 10/80
+      rv.push("1/8");
+      break;
+    case 0.1666: // ~1/6
+    case 0.1625: // 13/80
+      rv.push("1/6");
+      break;
+    case 0.25: // 1/4 & 20/80
       rv.push("1/4");
       break;
-    case 0.333:
+    case 0.333: // ~1/3
+    case 0.3375: // 23/80
       rv.push("1/3");
       break;
-    case 0.5:
+    case 0.5: // 1/2
       rv.push("1/2");
       break;
-    case 0.667:
+    case 0.666: // ~2/3
+    case 0.667: // ~2/3
+    case 0.6625: // 63/80
       rv.push("2/3");
       break;
-    case 0.75:
+    case 0.75: // 3/4 & 60/80
       rv.push("3/4");
-      // No default
       break;
+    // No default
   }
   return rv.join(" ");
 };
@@ -130,13 +148,7 @@ export class CR {
    * @returns {string} - String representation
    */
   static fromNumber(value = 0) {
-    if (value === 0.125) return "1/8";
-    if (value === 0.1625) return "1/6";
-    if (value === 0.25) return "1/4";
-    if (value === 0.3375) return "1/3";
-    if (value === 0.5) return "1/2";
-    if (!Number.isNumeric(value)) return "0";
-    return value?.toString() ?? "";
+    return fractionalToString(value) || "0";
   }
 
   /**

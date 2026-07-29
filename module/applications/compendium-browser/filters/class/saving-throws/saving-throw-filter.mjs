@@ -32,7 +32,7 @@ export class ClassSavingThrowFilter extends CheckboxFilter {
   /** @inheritDoc */
   applyFilter(entry) {
     const result = super.applyFilter(entry);
-    const value = foundry.utils.getProperty(entry, this.constructor.indexField);
+    const value = this._getValue(entry);
     const noneFilterResult = this.choices.get("none").active && value === "";
     return result || noneFilterResult;
   }

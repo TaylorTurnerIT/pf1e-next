@@ -50,6 +50,11 @@ export class BaseFilter {
   static indexField = "";
 
   /**
+   * Field in cache that stores relevant info.
+   */
+  static cacheField = "";
+
+  /**
    * Is this filter kept when all filters would normally be deactivated?
    */
   static persistent = false;
@@ -171,6 +176,41 @@ export class BaseFilter {
     ) {
       compendiumIndexFields.push(this.constructor.indexField);
     }
+  }
+
+  /**
+   * Get value
+   *
+   * @internal
+   * @param entry
+   */
+  _getValue(entry) {
+    // Retrieve cached value if it exists, otherwise trust the index
+    return this._getCached(entry) ?? foundry.utils.getProperty(entry, this.constructor.indexField);
+  }
+
+  /**
+   * Get cached value
+   *
+   * @internal
+   * @param entry
+   */
+  _getCached(entry) {
+    const field = this.constructor.cacheField;
+    if (!field) return;
+
+    const cache = entry.flags?.pf1?.packCache;
+    if (!cache) return;
+
+    return this._transformCached(foundry.utils.getProperty(cache, this.constructor.cacheField));
+  }
+
+  /**
+   * @abstract
+   * @param value
+   */
+  _transformCached(value) {
+    return value;
   }
 
   /**

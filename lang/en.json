@@ -1275,6 +1275,15 @@
       "Results": "{count} Filtered Entries",
       "NoResults": "No results found.",
       "Browse": "Browse",
+      "Cache": {
+        "LockedTitle": "Locked Compendiums",
+        "LockedPrompt": "Some packs are locked; automatically unlock them?",
+        "Regenerate": "Regenerate Cache",
+        "Collecting": "Collecting cache data from {count} pack(s)...",
+        "Recording": "Recording compendium cache...",
+        "NoCache": "Cache generation aborted, nothing to record.",
+        "Complete": "Cache generation for {compendium} browser complete!"
+      },
       "PackType": {
         "world": "World Content",
         "system": "System Content",
