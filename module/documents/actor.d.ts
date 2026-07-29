@@ -156,7 +156,7 @@ interface SourceInfo {
   /**
    * Parent change
    */
-  change: Change;
+  change: pf1.models.components.Change;
 }
 
 interface ParsedResistanceEntry {
@@ -425,7 +425,7 @@ declare module "./actor.mjs" {
     /**
      * All changes from carried items and virtual ones.
      */
-    changes: foundry.utils.Collection<string, Change>;
+    changes: foundry.utils.Collection<string, pf1.models.components.Change>;
 
     /**
      * Change flags

@@ -2,8 +2,6 @@ const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api
 
 /**
  * An application that renders a form to configure the resting behavior of an Actor
- *
- * @param {ActorPF} actor     The Actor instance for which to configure resting
  */
 export class ActorRestDialog extends HandlebarsApplicationMixin(DocumentSheetV2) {
   /** @hidden */
@@ -50,7 +48,7 @@ export class ActorRestDialog extends HandlebarsApplicationMixin(DocumentSheetV2)
    * Alias the document property to actor
    *
    * @hidden
-   * @type {ActorPF}
+   * @type {pf1.documents.ActorPF}
    */
   get actor() {
     return this.document;

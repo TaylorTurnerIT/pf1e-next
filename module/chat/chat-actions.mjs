@@ -141,7 +141,7 @@ export class Actions {
     // Roll relevant actors
     const as = target.dataset.as;
 
-    /** @type {ActorPF[]} */
+    /** @type {pf1.documents.ActorPF[]} */
     let actors;
     // Defense cards want only speaker
     if (as === "speaker") actors = [ChatMessage.getSpeakerActor(cm.speaker)];

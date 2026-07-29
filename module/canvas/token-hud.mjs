@@ -4,6 +4,7 @@
  * Extends `CONFIG.Token.hudClass`
  *
  * @since PF1 v11
+ * @hideconstructor
  */
 export class TokenHUDPF extends CONFIG.Token.hudClass {
   /** @type {AbortController} */
@@ -150,7 +151,6 @@ export class TokenHUDPF extends CONFIG.Token.hudClass {
     if (!showReach) return;
 
     const token = this.object;
-    /** @type {ActorPF} */
     const actor = this.actor;
     if (!actor) return;
 
@@ -183,7 +183,6 @@ export class TokenHUDPF extends CONFIG.Token.hudClass {
    * @returns {void}
    */
   static _onUseItem(event, target) {
-    /** @type {ActorPF} */
     const actor = this.actor;
     if (!actor) return;
 

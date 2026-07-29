@@ -566,7 +566,6 @@ export class VehicleModel extends BaseActorModel {
    * @returns {Promise<pf1.documents.ChatMessagePF | void>} - Created message
    */
   async displayDefenseCard({ rollMode = null, token } = {}) {
-    /** @type {ActorPF} */
     const actor = this.parent;
     if (!actor.isOwner) throw new Error("Not owner");
 

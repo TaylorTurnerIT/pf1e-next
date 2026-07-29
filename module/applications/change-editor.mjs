@@ -69,7 +69,7 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
   /* -------------------------------------------- */
 
   /**
-   * @type {ActorPF}
+   * @type {pf1.documents.ActorPF}
    */
   get actor() {
     return this.item.actor;

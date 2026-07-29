@@ -5,50 +5,18 @@ export {};
 declare global {
   export import pf1 = _pf1; // Foundry globals
 
+  // Foundry globals
   const Item = foundry.documents.Item;
   const Actor = foundry.documents.Actor;
   const Hooks: typeof foundry.helpers.Hooks;
-
-  // Foundry globals
   const game: foundry.Game; // fixes vscode preferring Game/Gamepad over Foundry game global
   const _replace: foundry.data.operators.ForcedReplacement;
   const _del: foundry.data.operators.ForcedDeletion;
   const _loc: game.i18n.localize;
 
+  // CONFIG.ui side effects
   namespace ui {
     const pf1Help: pf1.applications.HelpBrowserPF;
-  }
-
-  // Document classes
-  export import ActorPF = pf1.documents.ActorPF;
-  export import ItemPF = pf1.documents.ItemPF;
-  export import ChatMessagePF = pf1.documents.ChatMessagePF;
-  export import TokenDocumentPF = pf1.documents.TokenDocumentPF;
-  export import ActiveEffectPF = pf1.documents.ActiveEffectPF;
-  export import CombatPF = pf1.documents.CombatPF;
-  export import CombatantPF = pf1.documents.CombatantPF;
-
-  // Component classes
-  export import Change = pf1.models.components.Change;
-  export import Action = pf1.models.components.Action;
-
-  // Canvas classes
-  export import TokenPF = pf1.canvas.TokenPF;
-  export import MeasuredTemplatePF = pf1.canvas.MeasuredTemplatePF;
-
-  interface DocumentClassConfig {
-    // Documents
-    // Actor and Item types are not technically correct, as they are not the base classes.
-    // They are however the base class for system-specific classes, and provide easier access to system-specific autocomplete.
-    Actor: typeof pf1.documents.ActorPF;
-    Item: typeof pf1.documents.ItemPF;
-    ChatMessage: typeof pf1.documents.ChatMessagePF;
-    TokenDocument: typeof pf1.documents.TokenDocumentPF;
-  }
-
-  interface LenientGlobalVariableTypes {
-    game: unknown; // the type doesn't matter
-    quench: unknown;
   }
 
   /**

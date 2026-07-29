@@ -3,10 +3,10 @@
  *
  * @internal
  * @param {string} combatantId - Combatant ID
- * @returns {Promise<Combatant>} - Result of {@link CombatantPF.duplicateWithData}
+ * @returns {Promise<Combatant>} - Result of {@link pf1.documents.CombatantPF.duplicateWithData}
  */
 async function duplicateCombatantInitiativeDialog(combatantId) {
-  /** @type {CombatantPF} */
+  /** @type {pf1.documents.CombatantPF} */
   const combatant = game.combat.combatants.get(combatantId);
   if (!combatant) return void ui.notifications.warn(_loc("PF1.Warning.NoCombatantFound"));
 

@@ -724,7 +724,7 @@ export class ItemPF extends foundry.documents.Item {
       throw new Error("Can not use items with no actions!");
     }
 
-    /** @type {Action | undefined} */
+    /** @type {pf1.models.components.Action | undefined} */
     let action;
     if (actionId) {
       action = this.actions.get(actionId);
@@ -1367,7 +1367,7 @@ export class ItemPF extends foundry.documents.Item {
   }
 
   /**
-   * Returns `true` if any of this item's actions have an attack, see {@link Action#hasAttack}.
+   * Returns `true` if any of this item's actions have an attack, see {@link pf1.models.components.Action#hasAttack}.
    *
    * @type {boolean}
    */
@@ -1376,7 +1376,7 @@ export class ItemPF extends foundry.documents.Item {
   }
 
   /**
-   * Returns `true` if any of this item's actions have a damage roll, see {@link Action#hasDamage}.
+   * Returns `true` if any of this item's actions have a damage roll, see {@link pf1.models.components.Action#hasDamage}.
    *
    * @type {boolean}
    */

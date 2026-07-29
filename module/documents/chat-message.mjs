@@ -54,7 +54,7 @@ export class ChatMessagePF extends foundry.documents.ChatMessage {
    * - Null is returned if no action is linked.
    * - Undefined is returned if the linked action is not found.
    *
-   * @type {Action | null | void}
+   * @type {pf1.models.components.Action | null | void}
    */
   get actionSource() {
     const actionId = this.system.action?.id;
@@ -83,7 +83,7 @@ export class ChatMessagePF extends foundry.documents.ChatMessage {
   /**
    * Associated measured template
    *
-   * @type {MeasuredTemplatePF | null}
+   * @type {pf1.canvas.MeasuredTemplatePF | null}
    */
   get measureTemplate() {
     const templateId = this.system.template;
@@ -95,7 +95,7 @@ export class ChatMessagePF extends foundry.documents.ChatMessage {
   /**
    * Targeted tokens.
    *
-   * @type {Array<TokenPF>}
+   * @type {Array<pf1.canvas.TokenPF>}
    */
   get targets() {
     const targetIds = this.system.targets ?? [];

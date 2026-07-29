@@ -761,7 +761,7 @@ declare global {
        * @param skipped - Set of combatants whose turn was passed over.
        * @param context - Combat update context object.
        */
-      pf1CombatTurnSkip: (combat: CombatPF, skipped: Set<CombatantPF>, context: Record<string, unknown>) => void;
+      pf1CombatTurnSkip: (combat: pf1.documents.CombatPF, skipped: Set<pf1.documents.CombatantPF>, context: Record<string, unknown>) => void;
     }
 
     /**

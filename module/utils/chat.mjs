@@ -61,7 +61,7 @@ export async function addExtraGMInfo(cm, html) {
 /**
  * Add GM-sensitive info for GMs and hide GM-sensitive info for players
  *
- * @param {ChatMessagePF} cm - Chat message
+ * @param {pf1.documents.ChatMessagePF} cm - Chat message
  * @param {HTMLElement} html - Chat message content
  * @returns {void}
  */
@@ -259,7 +259,7 @@ export function hideInvisibleTargets(cm, html, recursive = false) {
 
   let hasVisible = false;
   for (const t of targets) {
-    /** @type {TokenDocumentPF} */
+    /** @type {pf1.documents.TokenDocumentPF} */
     const token = fromUuidSync(t.uuid);
     if (!token) continue;
     t.token = token.object;
@@ -324,7 +324,7 @@ export function addTargetCallbacks(cm, html) {
  * Add listeners
  *
  * @internal
- * @param {ChatMessagePF} cm
+ * @param {pf1.documents.ChatMessagePF} cm
  * @param {HTMLElement} html
  */
 export function addListeners(cm, html) {
@@ -434,7 +434,7 @@ function messageContentVisibility(cm, html) {
 }
 
 /**
- * Hack for {@link ChatMessagePF#renderHTML} and {@link ChatMessage.getHTML} happening too soon or too late for modules getting the render hook.
+ * Hack for {@link pf1.documents.ChatMessagePF.renderHTML} and {@link pf1.documents.ChatMessagePF.getHTML} happening too soon or too late for modules getting the render hook.
  *
  * Replace this with proper functionality once Foundry supports it.
  * Ref: https://github.com/foundryvtt/foundryvtt/issues/12602

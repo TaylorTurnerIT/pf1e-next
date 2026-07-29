@@ -915,7 +915,6 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
     const levelData = this.levels[level];
     if (!levelData) return;
 
-    /** @type {ActorPF} */
     const actor = this.parent.parent; // traverse to type model and to actor
 
     const ability = actor?.system.abilities[this.ability] ?? { total: 10, mod: 0 };
@@ -1025,7 +1024,6 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
     if (this.class) {
       if (this.class === "_hd") return _loc("PF1.Spellbooks.spelllike");
 
-      /** @type {ActorPF} */
       const actor = this.parent.parent; // traverse to type model and to actor
 
       // Get class name

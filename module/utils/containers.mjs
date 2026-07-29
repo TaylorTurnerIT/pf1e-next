@@ -227,8 +227,8 @@ export function refreshTree(item, _visited = new Set()) {
 /**
  * Check if provided item is in specific container
  *
- * @param {ItemPF} child
- * @param {ItemPF | string} container
+ * @param {pf1.documents.ItemPF} child
+ * @param {pf1.documents.ItemPF | string} container
  * @returns {boolean}
  */
 function inContainer(child, container) {
@@ -247,10 +247,10 @@ function inContainer(child, container) {
  * ```js
  * pf1.utils.container.swap(item, null);
  * ```
- * @param {ItemPF} item - Item to move
- * @param {ItemPF} [target] - Target container.
+ * @param {pf1.documents.ItemPF} item - Item to move
+ * @param {pf1.documents.ItemPF} [target] - Target container.
  * @param {object} [additionalData] - Optional extra update data
- * @returns {ReturnType<foundry.documents.Item["update"]>} - Result of item.update()
+ * @returns {ReturnType<pf1.documents.ItemPF["update"]>} - Result of item.update()
  */
 export async function swap(item, target, additionalData) {
   const context = { pf1: { action: "swapContainer" } };

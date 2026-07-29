@@ -157,7 +157,7 @@ export function registerD20RollTests() {
             await ChatMessage.deleteDocuments(messages.map((m) => m.id));
           });
 
-          /** @type {ChatMessagePF} */
+          /** @type {pf1.documents.ChatMessagePF} */
           let msg;
           it("should create a chat message", async () => {
             const roll = new pf1.dice.D20RollPF("1d20");

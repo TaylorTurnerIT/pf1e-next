@@ -14,7 +14,7 @@ export const registerActorItemClassTests = () => {
        * Handles a shared context to pass between functions
        */
       const shared = {};
-      /** @type {ActorPF} */
+      /** @type {pf1.documents.ActorPF} */
       let actor;
       before(async () => {
         actor = await createTestActor({});

@@ -890,7 +890,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
   }
 
   /**
-   * Called by {@link ItemPF#getLabels()}
+   * Called by {@link pf1.documents.ItemPF.getLabels()}
    *
    * @abstract
    * @protected
@@ -1493,8 +1493,8 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
    * @param {object} [options] - Options affecting how descriptions are enriched.
    * @param {boolean} [options.chatcard=false] - Is this actually for chat card.
    * @param {boolean} [options.extended=false] - Include extended information that may not be useful in all circumstances.
-   * @param {string} [options.actionId] - The ID of an action on this item to generate chat data for, defaults to {@link ItemPF.defaultAction}
-   * @param {object} [options.rollData] - Defaults to {@link Action#getRollData}/{@link ItemPF#getRollData}.
+   * @param {string} [options.actionId] - The ID of an action on this item to generate chat data for, defaults to {@link pf1.documents.ItemPF.defaultAction}
+   * @param {object} [options.rollData] - Defaults to {@link pf1.models.components.Action#getRollData}/{@link pf1.documents.ItemPF.getRollData}.
    * @param {boolean} [options.interactive=false] - Was this from user interaction (allowing farther interactions)
    * @param {boolean} [options.body] - Include main description
    * @param {boolean} [options.header] - Include header if it exists

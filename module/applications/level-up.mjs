@@ -21,7 +21,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
 
   /**
    * @internal
-   * @type {ActorPF}
+   * @type {pf1.documents.ActorPF}
    */
   #actor;
   get actor() {
@@ -56,7 +56,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
    * Temporary clone of the actor for seeing the results of various modifications with.
    *
    * @internal
-   * @type {ActorPF}
+   * @type {pf1.documents.ActorPF}
    */
   _simulacra;
 

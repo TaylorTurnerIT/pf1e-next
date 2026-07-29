@@ -77,7 +77,7 @@ export function isValidChangeTarget(data, { actor, item } = {}) {
  * @internal
  * @param {"buffs" | "contextNotes"} type - Type of targets to fetch
  * @param {object} context - Additional context
- * @param {ActorPF} [context.actor] - Actor for which to specifically get buff targets.
+ * @param {pf1.documents.ActorPF} [context.actor] - Actor for which to specifically get buff targets.
  * @param {pf1.documents.ItemPF} [context.item] - Item on which this change is on.
  * @returns {Record<keyof typeof pf1.config.buffTargets, BuffTargetItem>} The resulting array of buff targets.
  */

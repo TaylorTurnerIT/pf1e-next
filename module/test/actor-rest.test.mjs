@@ -9,7 +9,7 @@ export const registerActorRestTests = () => {
     async (context) => {
       const { describe, it, expect, before, after } = context;
 
-      /** @type {ActorPF} */
+      /** @type {pf1.documents.ActorPF} */
       let actor;
 
       const hd = 10;

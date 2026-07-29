@@ -189,7 +189,7 @@ export class ConditionalModifier extends ReplaceableSourceMixin(CompactingMixin(
    * Delete this individual modifier.
    *
    * @category Document
-   * @returns {Promise<Action>} - Updated action
+   * @returns {ReturnType<pf1.models.components.Conditional["update"]>} - Updated action
    */
   async delete() {
     console.debug("PF1 | Deleting", this.uuid);
@@ -200,7 +200,7 @@ export class ConditionalModifier extends ReplaceableSourceMixin(CompactingMixin(
   /**
    * Gets deeply tested diff
    *
-   * Used by {@link Action#update()} indirectly to determine if update is actually necessary.
+   * Used by {@link pf1.models.components.Action#update()} indirectly to determine if update is actually necessary.
    *
    * @hidden
    * @internal

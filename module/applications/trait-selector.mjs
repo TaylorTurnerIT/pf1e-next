@@ -262,7 +262,6 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
     const trait = foundry.utils.getProperty(this.document, this.path);
 
     // Find choices present on actor if this is item sheet
-    /** @type {ActorPF} */
     let actor = this.document.actor;
     if (!actor && this.document instanceof Actor) actor = this.document;
 

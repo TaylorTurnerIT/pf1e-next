@@ -1460,11 +1460,11 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    * Generates {@link ChatData} for this action's parent item, but with this action's data,
    * regardless of whether it is the first action or not.
    *
-   * @see {@link ItemPF#getChatData}
+   * @see {@link pf1.documents.ItemPF.getChatData}
    *
    * @deprecated - With no replacement. To be removed with PF1 vNEXT+1.
    * @category Deprecated
-   * @param {object} [options] - Options passed to {@link ItemPF#getChatData} affecting the chat data
+   * @param {object} [options] - Options passed to {@link pf1.documents.ItemPF.getChatData} affecting the chat data
    * @returns {Promise<ChatData>} Chat data for this action's parent and this action
    */
   async getChatData(options = {}) {
@@ -1686,7 +1686,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
   /**
    * Get all appropriate context changes for attack rolls.
    *
-   * @see {@link ItemPF.getContextChanges}
+   * @see {@link pf1.documents.ItemPF.getContextChanges}
    * @returns {ReturnType<pf1.documents.ItemPF["getContextChanges"]>}
    */
   get attackSources() {

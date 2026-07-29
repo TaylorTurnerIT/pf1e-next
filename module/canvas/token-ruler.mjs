@@ -34,9 +34,8 @@ export class TokenRulerPF extends CONFIG.Token.rulerClass {
    * @returns {MovementInfo | void}
    */
   getMovement(type) {
-    /** @type {TokenDocumentPF} */
+    /** @type {pf1.documents.TokenDocumentPF} */
     const tokenDoc = this.token.document;
-    /** @type {ActorPF} */
     const actor = tokenDoc?.actor;
 
     const move = actor.getMovement(type);

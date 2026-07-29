@@ -38,7 +38,7 @@ export class SkillEditor extends DocumentSheet {
     return `${_loc("PF1.Edit.Skill")}: ${this.skillName} – ${this.actor.name}`;
   }
 
-  /** @type {ActorPF} */
+  /** @type {pf1.documents.ActorPF} */
   get actor() {
     return this.document;
   }

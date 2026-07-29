@@ -627,7 +627,6 @@ export class EquipmentModel extends PhysicalItemModel {
     const masterwork = this.masterwork;
     const armor = this.armor;
 
-    /** @type {ActorPF} */
     let actor = this.parent.actor;
 
     // Change flags from actor or item

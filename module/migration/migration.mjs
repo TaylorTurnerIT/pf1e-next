@@ -624,7 +624,7 @@ export async function migrateCompendium(
     format: { pack: pack.collection, count: pack.index.size },
   });
 
-  /** @type {ActorPF[]|JournalEntry[]|ItemPF[]} */
+  /** @type {pf1.documents.ActorPF[] | foundry.documents.JournalEntry[] | pf1.documents.ItemPF[]} */
   const documents = await pack.getDocuments();
 
   progressBar.update({

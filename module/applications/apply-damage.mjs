@@ -8,9 +8,9 @@ const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
  *
  * Handles damage application UX when adjustment is desired.
  *
- * Calls {@link ActorPF#applyDamage} when finally committing changes.
+ * Calls {@link pf1.documents.ActorPF#applyDamage} when finally committing changes.
  *
- * Called primarily from {@link ActorPF.applyDamage}
+ * Called primarily from {@link pf1.documents.ActorPF.applyDamage}
  *
  * @example
  * ```
@@ -493,7 +493,6 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     const action = this.options.action;
     if (!action) return;
 
-    /** @type {ActorPF} */
     const actor = action.actor; // Attacker
     const item = action.item;
 
@@ -1241,7 +1240,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   }
 
   /**
-   * Get per-target options to pass to {@link ActorPF.prototype.applyDamage ActorPF#applyDamage()}
+   * Get per-target options to pass to {@link pf1.documents.ActorPF.prototype.applyDamage ActorPF#applyDamage()}
    *
    * @param {ApplyDamageTarget} target - Target
    * @returns {object} - Options

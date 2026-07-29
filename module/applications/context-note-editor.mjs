@@ -93,7 +93,7 @@ export class ContextNoteEditor extends HandlebarsApplicationMixin(DocumentSheetV
   }
 
   /**
-   * @type {ActorPF}
+   * @type {pf1.documents.ActorPF}
    */
   get actor() {
     return this.item.actor;

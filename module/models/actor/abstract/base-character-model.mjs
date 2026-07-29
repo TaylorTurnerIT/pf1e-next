@@ -2481,7 +2481,7 @@ export class BaseCharacterModel extends BaseActorModel {
 
   /** @inheritDoc */
   _preparePostChanges() {
-    /** @type {ActorPF["changeFlags"]} */
+    /** @type {pf1.documents.ActorPF["changeFlags"]} */
     const chFlags = this.parent.changeFlags;
 
     // Combine AC types
@@ -2633,7 +2633,7 @@ export class BaseCharacterModel extends BaseActorModel {
   }
 
   /**
-   * Called at end of {@link ActorPF.prepareDerivedData()}
+   * Called at end of {@link pf1.documents.ActorPF.prepareDerivedData()}
    */
   _finalizeData() {
     this._prepareOverlandSpeeds();

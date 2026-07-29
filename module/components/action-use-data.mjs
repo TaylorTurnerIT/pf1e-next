@@ -10,7 +10,7 @@ export class ActionUseData {
   #EVENT = null;
   /** @type {WeakRef<pf1.models.components.Action>} */
   #ACTION;
-  /** @type {WeakRef<TokenDocumentPF> | null} */
+  /** @type {WeakRef<pf1.documents.TokenDocumentPF> | null} */
   #TOKEN;
 
   /**
@@ -50,7 +50,7 @@ export class ActionUseData {
   }
 
   /**
-   * @type {ActorPF | null}
+   * @type {ReturnType<pf1.models.components.Action["actor"]>}
    */
   get actor() {
     return this.action.actor;
@@ -71,7 +71,7 @@ export class ActionUseData {
    *
    * Only available in post-use.
    *
-   * @type {ChatMessagePF | null}
+   * @type {pf1.documents.ChatMessagePF | null}
    */
   message = null;
   /**

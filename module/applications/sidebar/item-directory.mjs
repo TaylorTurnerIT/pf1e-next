@@ -56,7 +56,7 @@ export class ItemDirectoryPF extends foundry.applications.sidebar.tabs.ItemDirec
   /**
    * @override
    * @hidden
-   * @param {ItemPF} entry
+   * @param {pf1.documents.ItemPF} entry
    * @param {object} updates
    */
   _createDroppedEntry(entry, updates = {}) {

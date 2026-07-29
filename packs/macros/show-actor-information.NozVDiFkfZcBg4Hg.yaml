@@ -25,10 +25,7 @@ command: >-
 
   // END CONFIGURATION
 
-
   const tokens = canvas.tokens.controlled;
-
-  /** @type {ActorPF[]} */
 
   let actors = tokens.map(o => o.actor);
 

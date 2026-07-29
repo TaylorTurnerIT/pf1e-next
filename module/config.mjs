@@ -1602,7 +1602,7 @@ export const itemEnhancement = /** @type {const} */ ({
 /**
  * Resultant armor types for an actor's worn armor as per their roll data
  *
- * @see {@link ActorPF.getRollData ActorRollData.armor.type}
+ * @see {@link pf1.documents.ActorPF.getRollData ActorRollData.armor.type}
  * @readonly
  * @enum {number}
  */
@@ -1616,7 +1616,7 @@ export const armorTypes = /** @type {const} */ ({
 /**
  * Resultant shield types for an actor's worn shield
  *
- * @see {@link ActorPF.getRollData ActorRollData.shield.type}
+ * @see {@link pf1.documents.ActorPF.getRollData ActorRollData.shield.type}
  * @readonly
  * @enum {number}
  */

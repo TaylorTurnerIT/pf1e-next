@@ -1165,7 +1165,6 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * @throws {Error} - If provided ID is invalid.
    */
   async _getTooltipContext(fullId, context) {
-    /** @type {ActorPF} */
     const actor = this.actor,
       system = actor.system;
 
@@ -4113,7 +4112,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    *
    * @protected
    * @param {SectionConfig} section
-   * @returns {SectionConfig & {items:ItemPF[]}}
+   * @returns {SectionConfig & {items:pf1.documents.ItemPF[]}}
    */
   _cloneSection(section) {
     section = foundry.utils.deepClone(section);

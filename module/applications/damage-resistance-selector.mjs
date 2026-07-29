@@ -223,7 +223,7 @@ export class DamageResistanceSelector extends DragDrop(AbstractListSelector) {
   /**
    * Alias the document property to actor
    *
-   * @type {ActorPF}
+   * @type {pf1.documents.ActorPF}
    */
   get actor() {
     return this.document;

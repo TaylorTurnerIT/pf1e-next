@@ -441,7 +441,7 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
  * @param {boolean} [options.restoreHealth] - Restore health
  * @param {boolean} [options.restoreUses] - Restore daily uses
  * @param {boolean} [options.longTermCare] - Apply long term care
- * @param {object} [options.restOptions] - Additional options to pass to {@link ActorPF.performRest}
+ * @param {object} [options.restOptions] - Additional options to pass to {@link pf1.documents.ActorPF.performRest}
  * @returns {object | null} - Object with configuration resting was performed with, null if cancelled.
  */
 export async function rest({

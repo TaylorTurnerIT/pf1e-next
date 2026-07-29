@@ -34,7 +34,7 @@ export const createTestActor = async (data = {}) => {
 /**
  * Adds an item from a compendium to an actor
  *
- * @param {ActorPF} actor - The actor to which the item will be added
+ * @param {pf1.documents.ActorPF} actor - The actor to which the item will be added
  * @param {string} packName - The compendium's name in which the item can be found
  * @param {string} itemName - The name of the item to be added
  * @param {object} [extraData={}] - Additional data to be merged into the item's data

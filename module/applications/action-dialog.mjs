@@ -120,7 +120,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     return this.actionUse.item;
   }
 
-  /** @type {ActorPF} */
+  /** @type {pf1.documents.ActorPF} */
   get actor() {
     return this.actionUse.actor;
   }

@@ -763,7 +763,7 @@ export function getChangeFlat(actor, target, modifierType, value) {
 /**
  * Filter out changes from a set that would be disabled as per stacking rules
  *
- * @param {pf1.models.components.Change[]} changes - An array containing all changes to check. Must be called after they received a value (by {@link Change.applyChange()})
+ * @param {pf1.models.components.Change[]} changes - An array containing all changes to check. Must be called after they received a value (by {@link pf1.models.components.Change.applyChange()})
  * @returns {pf1.models.components.Change[]} - A list of processed changes, excluding the lower-valued ones inserted (if they don't stack)
  */
 export function getHighestChanges(changes) {
@@ -800,8 +800,7 @@ export function getHighestChanges(changes) {
 
     changes = changes.filter((c) => {
       if (h.highestID === c._id) return true;
-      if (!isStacking && h.ids.has(c._id)) return false;
-      return true;
+      return !(!isStacking && h.ids.has(c._id));
     });
   }
 

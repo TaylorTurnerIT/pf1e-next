@@ -120,7 +120,7 @@ export class PointBuyCalculator extends HandlebarsApplicationMixin(DocumentSheet
   /**
    * Alias the document property to actor
    *
-   * @type {ActorPF}
+   * @type {pf1.documents.ActorPF}
    */
   get actor() {
     return this.document;

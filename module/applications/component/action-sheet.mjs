@@ -189,7 +189,7 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
     return this.action.item;
   }
 
-  /** @type {ActorPF} */
+  /** @type {pf1.documents.ActorPF} */
   get actor() {
     return this.item.actor;
   }

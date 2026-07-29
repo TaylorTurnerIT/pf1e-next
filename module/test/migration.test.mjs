@@ -52,7 +52,7 @@ export function registerMigrationTests() {
         });
 
         describe("Action chat message", () => {
-          /** @type {ChatMessagePF} */
+          /** @type {pf1.documents.ChatMessagePF} */
           let msg;
           const msgData = {
             type: "base",

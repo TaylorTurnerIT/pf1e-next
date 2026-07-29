@@ -1,7 +1,7 @@
 // Ambient/global types related to config.mjs
 
 /**
- * Valid types for {@link Change#target}.
+ * Valid types for {@link pf1.models.components.Change#target}.
  *
  * At runtime, the system's defaults can be expanded by adding to {@link pf1.config.buffTargets}.
  */

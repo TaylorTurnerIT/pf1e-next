@@ -41,7 +41,7 @@ export class ActorPF extends foundry.documents.Actor {
    * @category Foundry API
    * @param {object} [data={}]            Additional data, such as x, y, rotation, etc. for the created token data
    * @param {object} [options={}]         The options passed to the TokenDocument constructor
-   * @returns {Promise<TokenDocumentPF>}  The created TokenDocument instance
+   * @returns {Promise<pf1.documents.TokenDocumentPF>}  The created TokenDocument instance
    */
   async getTokenDocument(data = {}, options = {}) {
     // Apply actor size
@@ -3576,7 +3576,7 @@ export class ActorPF extends foundry.documents.Actor {
    * @param {boolean} [options.updateCombat] - Update combat and/or combatant automatically. Setting this false disables also createCombatants.
    * @param {boolean} [options.createCombatants=true] - Create Combatant entries for tokens associated with this actor if none exist.
    * @param {boolean} [options.rerollInitiative=false] - Reroll initiative for existing Combatants
-   * @param {TokenDocumentPF} [options.token=this.token] - For which token this initiative roll is for
+   * @param {pf1.documents.TokenDocumentPF} [options.token=this.token] - For which token this initiative roll is for
    * @param {Event} [options.event] - Triggering event
    * @returns {Promise<InitiativeResult | null>} - Null if rolling was cancelled.
    */
@@ -4056,7 +4056,7 @@ export class ActorPF extends foundry.documents.Actor {
     const scene = game.scenes.viewed;
     if (!scene) return;
 
-    /** @type {TokenDocumentPF[]} */
+    /** @type {pf1.documents.TokenDocumentPF[]} */
     let tokens = this.getDependentTokens({ scenes: [scene] }).filter((t) => t.sight.enabled);
     const needSelection = game.settings.get("pf1", "lowLightVisionMode");
     if (needSelection) tokens = tokens.filter((t) => t.object?.controlled ?? false);

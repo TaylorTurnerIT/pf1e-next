@@ -469,7 +469,7 @@ export class VehicleSheetPF extends ActorSheetPF {
   static async _onRollDriverSkill(event, _target) {
     event.preventDefault();
 
-    /** @type {ActorPF<pf1.models.actor.abstract.BaseCharacterModel>} */
+    /** @type {pf1.documents.ActorPF<pf1.models.actor.abstract.BaseCharacterModel>} */
     const driver = fromUuidSync(this.actor.system.driver.uuid);
 
     if (!driver) {
@@ -595,7 +595,7 @@ export class VehicleSheetPF extends ActorSheetPF {
   _computeDriverData(driverId, skillId) {
     if (!driverId || this.actor.pack) return {};
 
-    /** @type {ActorPF} */
+    /** @type {pf1.documents.ActorPF} */
     const driver = fromUuidSync(driverId);
     if (!driver) return {};
 

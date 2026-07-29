@@ -60,7 +60,15 @@ declare module "./actor-sheet.mjs" {
 
   interface ActorSheetPF {
     constructor: typeof ActorSheetPF;
+    /**
+     * @hidden
+     * @category Foundry API
+     */
     actor: pf1.documents.ActorPF;
+    /**
+     * @hidden
+     * @category Foundry API
+     */
     document: pf1.documents.ActorPF;
   }
 }

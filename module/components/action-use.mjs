@@ -13,7 +13,7 @@ export class ActionUse {
   /**
    * The actor this action use is based on.
    *
-   * @type {ActorPF}
+   * @type {pf1.documents.ActorPF}
    */
 
   actor;
@@ -1905,8 +1905,8 @@ export class ActionUse {
    * Filter targets based on its combatant state and on the action targets properties.
    * Used by {@link getTargets}.
    *
-   * @param {Set<TokenPF>} targets - List of targets to filter.
-   * @returns {Set<TokenPF>} Filtered targets.
+   * @param {Set<pf1.canvas.TokenPF>} targets - List of targets to filter.
+   * @returns {Set<pf1.canvas.TokenPF>} Filtered targets.
    */
   async _filterTargets(targets) {
     // Ignore defeated and secret tokens

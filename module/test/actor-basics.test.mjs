@@ -14,7 +14,7 @@ export const registerActorBasicTests = () => {
        * @type {object}
        */
       const shared = {};
-      /** @type {ActorPF} */
+      /** @type {pf1.documents.ActorPF} */
       let actor;
       const messages = [];
       before(async () => {

@@ -338,7 +338,7 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    *
    * @see {@link Change#applyChange}
    * @internal
-   * @param {ActorPF} actor - The actor to apply the change's data to.
+   * @param {pf1.documents.ActorPF} actor - The actor to apply the change's data to.
    * @param {string[]} [targets] - Property paths to target on the actor's data.
    * @param {object} [options] - Optional options to change the behavior of this function.
    */
@@ -448,7 +448,7 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
   /**
    * Applies this change to an actor.
    *
-   * @param {ActorPF} actor - The actor to apply the change's data to.
+   * @param {pf1.documents.ActorPF} actor - The actor to apply the change's data to.
    * @param {Array<string>} [targets] - Property paths to target on the actor's data.
    * @param {object} [options] - Optional options to change the behavior of this function.
    * @param {object} [options.rollData] - Roll data
@@ -566,7 +566,7 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
 
   /**
    * @see {@link getChangeFlat}
-   * @param {ActorPF} actor - Actor instance
+   * @param {pf1.documents.ActorPF} actor - Actor instance
    * @returns {Array<string>} - Valid targets for this change on specified actor
    */
   getTargets(actor) {

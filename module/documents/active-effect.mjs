@@ -127,7 +127,7 @@ export class ActiveEffectPF extends foundry.documents.ActiveEffect {
    *
    * @param {keyof typeof pf1.config.durationEndEvents} event
    * @param {object} options
-   * @param {CombatPF} [options.combat]
+   * @param {pf1.documents.CombatPF} [options.combat]
    * @param {number | null} [options.initiative]
    * @param {number} options.worldTime
    * @returns

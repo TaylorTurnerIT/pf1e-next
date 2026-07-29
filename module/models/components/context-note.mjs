@@ -58,7 +58,7 @@ export class ContextNote extends foundry.abstract.DataModel {
    * Parent document
    *
    * @category Document
-   * @type {ItemPF | void}
+   * @type {pf1.documents.ItemPF | void}
    */
   get document() {
     const parent = this.parent;

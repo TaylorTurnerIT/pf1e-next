@@ -55,7 +55,7 @@ export class AlignmentChangeEditor extends HandlebarsApplicationMixin(DocumentSh
   }
 
   /**
-   * @type {ActorPF}
+   * @type {pf1.documents.ActorPF}
    */
   get actor() {
     return this.item.actor;

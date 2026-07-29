@@ -205,7 +205,7 @@ export class Conditional extends ReplaceableSourceMixin(CompactingMixin(Prepared
    * @category Document
    * @param {object} updateData
    * @param {object} options
-   * @returns {Promise<Conditional | object | undefined>} - Updated conditional or nothing if no update was performed.
+   * @returns {Promise<Conditional | object | void>} - Updated conditional or nothing if no update was performed.
    */
   async update(updateData, options = {}) {
     const diff = this.updateSource(updateData, { dryRun: true });
