@@ -8,6 +8,13 @@ export class D20RollPF extends RollPF {
   options;
 
   /**
+   * Temporary context info.
+   *
+   * @type {D20RollContext}
+   */
+  context;
+
+  /**
    * Standard roll used by the system (1d20).
    *
    * @readonly
@@ -18,7 +25,7 @@ export class D20RollPF extends RollPF {
    * @param {string} formula - The roll formula to parse
    * @param {object} [data] - The data object against which to parse attributes within the formula
    * @param {Partial<pf1.dice.D20RollConstructorOptions>} [options] - Options
-   * @param {D20RollPF["context"]} [context] - Context
+   * @param {D20RollContext} [context] - Context
    */
   constructor(formula, data, options = {}, context = {}) {
     super(formula, data, options);

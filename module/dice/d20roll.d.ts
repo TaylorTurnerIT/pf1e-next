@@ -7,12 +7,10 @@ declare module "./d20roll.mjs" {
      */
     constructor: typeof D20RollPF;
 
-    /**
-     * Temporary context info.
-     */
-    context: {
-      speaker: object;
-    };
+  }
+
+  type D20RollContext = {
+    speaker: object
   }
 
   interface D20RollOptions extends D20RollConstructorOptions, Pick<pf1.dice.D20RollChatOptions, "rollMode"> {}
