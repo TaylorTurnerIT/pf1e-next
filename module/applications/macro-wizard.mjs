@@ -303,7 +303,7 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
     context.buttons = [
       {
         action: "create",
-        label: "Create",
+        label: "SIDEBAR.ACTIONS.CREATE.Macro",
         icon: "fa-solid fa-save",
       },
     ];

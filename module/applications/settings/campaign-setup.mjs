@@ -83,7 +83,7 @@ export class CampaignSetup extends api.HandlebarsApplicationMixin(api.Applicatio
           {
             default: true,
             type: "submit",
-            label: "Save",
+            label: "SETTINGS.Save",
             icon: "fa-solid fa-floppy-disk",
           },
           {

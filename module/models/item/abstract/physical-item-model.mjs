@@ -913,7 +913,7 @@ export class PhysicalItemModel extends ActionItemModel {
       if (depleted) {
         parts.push({
           id: "timeworn.depleted",
-          label: "Timeworn/Depleted",
+          label: "PF1.TimewornDepleted",
           type: "mult",
           value: pf1.config.costMultipliers.depleted,
         });
@@ -921,7 +921,7 @@ export class PhysicalItemModel extends ActionItemModel {
       else {
         parts.push({
           id: "timeworn",
-          label: "PF1.TimewornDepleted",
+          label: "PF1.Timeworn",
           type: "mult",
           value: pf1.config.costMultipliers.timeworn,
         });
