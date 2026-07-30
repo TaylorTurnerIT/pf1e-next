@@ -693,24 +693,26 @@ let _activeHighlight;
  * Calculates and renders the {@link AttackReachHighlight} for a token's attack.
  * If a highlight already exists, it will be removed.
  *
- * @param {foundry.canvas.placeables.Token | pf1.documents.TokenDocumentPF} token - The token to calculate the attack reach for
+ * @param {pf1.canvas.TokenPF} token - The token to calculate the attack reach for
  * @param {pf1.models.components.Action} action - The action to calculate the reach for
  * @param {object} [options] - Additional options
  * @throws {Error} - In case the parameters are invalid
  * @returns {Promise<void>}
  */
 export async function render(token, action, options = {}) {
-  if (token instanceof TokenDocument) {
+  if (token instanceof pf1.documents.TokenDocumentPF) {
     token = token.object;
   }
 
-  if (!(token instanceof foundry.canvas.placeables.Token)) throw new Error("token must be an instanceof Token");
+  if (!(token instanceof pf1.canvas.TokenPF)) throw new Error("token must be an instanceof token placeable");
 
   // Check scene
   const tokenDoc = token?.document;
   if (tokenDoc?.parent !== canvas.scene) {
     return void console.debug("PF1 | Reach Highlight | Unassociated scene viewed.");
   }
+
+  if (!(token instanceof pf1.canvas.TokenPF)) throw new Error("token must be an instanceof token placeable");
 
   // Clear previous highlight
   pf1.canvas.attackReach.clear();
@@ -822,18 +824,30 @@ export function addMessageListeners(html) {
 const _onPointerEnter = (event) => {
   if (pf1.settings.performance.reachLimit < 10) return;
 
+  /** @type {HTMLElement} */
   const elem = event.target;
 
-  const msgId = event.target.closest(".chat-message[data-message-id]").dataset.messageId;
+  const msgId = elem.closest(".chat-message[data-message-id]").dataset.messageId;
+  /** @type {pf1.documents.ChatMessagePF} */
   const msg = game.messages.get(msgId);
 
   const action = msg.actionSource;
 
   const { scene: sceneId, token: tokenId } = msg.speaker;
-  const actor = ChatMessage.implementation.getSpeakerActor(msg.speaker);
-  const token = actor?.token ?? game.scenes.get(sceneId)?.tokens.get(tokenId);
 
-  if (!token) return void console.debug("PF1 | Origin token not found for range highlight.");
+  /** @type {pf1.documents.ActorPF} */
+  const actor = ChatMessage.implementation.getSpeakerActor(msg.speaker);
+
+  /** @type {pf1.canvas.TokenPF | pf1.documents.TokenDocumentPF} */
+  let token = actor?.token ?? game.scenes.get(sceneId)?.tokens.get(tokenId) ?? actor?.getActiveTokens()[0];
+  if (token instanceof pf1.documents.TokenDocumentPF) {
+    if (token.scene.id !== canvas.scene.id) {
+      return void console.debug("PF1 | Reach Highlight | Unassociated scene viewed.");
+    }
+    token = token.object;
+  }
+
+  if (!token) return void console.debug("PF1 | Origin token not found for range highlight in current scene & level.");
 
   // Extract explicit range information
   let { rangeMin: min, rangeMax: max, rangeBase: base, units, increments } = elem.dataset;
