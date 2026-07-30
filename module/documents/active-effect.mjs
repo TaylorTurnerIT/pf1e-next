@@ -48,47 +48,6 @@ export class ActiveEffectPF extends foundry.documents.ActiveEffect {
   }
 
   /**
-   * @remarks BUG: Foundry v11 and older controls visibility through this.
-   * @override
-   * @hidden
-   * @category Foundry API
-   * @type {boolean}
-   */
-  get isTemporary() {
-    // Allow overlays to always show, no matter what else
-    if (this.statuses.size && this.getFlag("core", "overlay")) return true;
-
-    // Hide everything told to hide
-    if (this.getFlag("pf1", "show") === false) return false;
-
-    // Hide buffs if buff hiding option is enabled
-    const isTracker = this.isTracker;
-    if (isTracker) {
-      // Hide based on parent item hide toggle
-      if (this.parent?.system?.hideFromToken) return false;
-      // Hide based on global setting
-      if (game.settings.get("pf1", "hideTokenConditions")) return false;
-    }
-
-    return isTracker || super.isTemporary;
-  }
-
-  /**
-   * Temporary solution until Foundry supports better solution to controlling visibility than isTemporary.
-   *
-   * @todo Foundry v14: `showIcon`: https://github.com/foundryvtt/foundryvtt/issues/5695
-   *
-   * @hidden
-   * @internal
-   * @returns {boolean} - Has duration
-   */
-  get _hasDuration() {
-    const duration = this.duration.seconds ?? (this.duration.rounds || this.duration.turns);
-    // Allow zero for single-turn duration effects to register correctly.
-    return Number.isFinite(duration) && duration >= 0;
-  }
-
-  /**
    * Initiative counter
    *
    * Present only if the AE was started during combat

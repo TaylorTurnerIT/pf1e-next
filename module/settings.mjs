@@ -641,10 +641,7 @@ export function registerSystemSettings() {
     scope: "world",
     type: new fields.BooleanField({ initial: false }),
     config: true,
-    onChange: () => {
-      if (!canvas.tokens?.placeables) return;
-      for (const t of canvas.tokens.placeables) t._applyRenderFlags({ redrawEffects: true });
-    },
+    requiresReload: true,
   });
 
   // TRANSPARENCY
@@ -820,6 +817,8 @@ export function registerSystemSettings() {
       npcProficiencies: game.settings.get("pf1", "npcProficiencies"),
       // Overland variant
       overlandVariant: game.settings.get("pf1", "overlandMetricVariant"),
+      // Hide conditions
+      hideConditions: game.settings.get("pf1", "hideTokenConditions"),
     },
     enumerable: false,
     writable: false,

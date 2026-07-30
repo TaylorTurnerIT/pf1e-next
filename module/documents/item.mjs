@@ -1144,11 +1144,10 @@ export class ItemPF extends foundry.documents.Item {
     const result = {
       name: this.name,
       img: this.img,
-      origin: this.getRelativeUUID(this.actor),
-      duration: {
-        startTime: game.time.worldTime,
-      },
-      disabled: !this.system.isActive,
+      transfer: true,
+      duration: {},
+      start: {},
+      disabled: this.system.isActive === false,
     };
 
     await this.system._augmentEffectData?.(result, options);

@@ -160,26 +160,25 @@ export class BuffModel extends ActionItemModel {
    */
   async _updateTrackingEffect(changed) {
     // Toggle icon if active state has changed
-    const isActive = changed.system?.active;
-    if (isActive === undefined) return;
+    const isActive = changed.system?.active ?? this.active;
 
-    const oldEffect = this.effect;
+    /** @type {pf1.documents.ItemPF<BuffModel>} */
+    const parent = this.parent;
 
-    // Remove old AE
+    const oldTracker = this.effect;
+
+    // Add new AE or update old AE
     if (isActive) {
-      const aeData = await this.parent.getEffectData();
-      aeData.active = isActive;
-      aeData.transfer = true;
-      foundry.utils.setProperty(aeData, "flags.pf1.tracker", true);
+      const aeData = await parent.getEffectData({ update: !!oldTracker });
+      aeData.disabled = false;
 
-      // Update old
-      if (oldEffect) oldEffect.update(aeData);
       // Create new
+      if (oldTracker) oldTracker.update(aeData);
       else ActiveEffect.implementation.create(aeData, { parent: this.parent });
     }
-    // Add new AE or update old AE
+    // Remove old AE
     else {
-      oldEffect?.delete({ render: false });
+      oldTracker?.delete({ render: false });
     }
   }
 
@@ -340,12 +339,14 @@ export class BuffModel extends ActionItemModel {
   }
 
   /** @inheritDoc */
-  async _augmentEffectData(createData, options) {
-    await super._augmentEffectData(createData, options);
+  async _augmentEffectData(createData, { rollData, update = true, ...options } = {}) {
+    await super._augmentEffectData(createData, { rollData, update, ...options });
 
     createData.type = "buff";
 
     if (this.conditions?.size) createData.statuses = [...this.conditions];
+
+    foundry.utils.setProperty(createData, "flags.pf1.tracker", true);
 
     // Add buff durations
     const duration = this.duration;
@@ -363,17 +364,28 @@ export class BuffModel extends ActionItemModel {
       endTiming = "combat";
     }
     else if (duration.value) {
-      seconds = await this.getDuration({ rollData: options.rollData });
+      seconds = await this.getDuration({ rollData });
     }
 
     if (Number.isFinite(seconds)) {
       createData.duration.seconds = seconds;
     }
 
+    createData.showIcon = this.hideFromToken ? CONST.ACTIVE_EFFECT_SHOW_ICON.NEVER : CONST.ACTIVE_EFFECT_SHOW_ICON.ALWAYS;
+
     // Record timing
     createData.system ??= {};
     createData.system.end = endTiming;
     createData.system.initiative = game.combat?.initiative;
+
+    // Add info for new effects
+    if (update !== true) {
+      createData.start.time = game.time.worldTime;
+      const combat = this.actor?.getCombatants()[0]?.combat;
+      if (combat) {
+        createData.start.initiative = combat.initiative;
+      }
+    }
   }
 
   /* ----- Description ----- */

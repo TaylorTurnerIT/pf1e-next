@@ -65,4 +65,12 @@ export class AEBuffModel extends AEBaseModel {
     // This being false is an error of some kind.
     return !!this.item;
   }
+
+  prepareBaseData() {
+    super.prepareBaseData();
+
+    if (pf1.settings.hideConditions) {
+      this.showIcon = CONST.ACTIVE_EFFECT_SHOW_ICON.NEVER;
+    }
+  }
 }

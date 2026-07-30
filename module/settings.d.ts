@@ -47,5 +47,9 @@ declare module "./settings.mjs" {
      * `rounded` for default, `exact` for Spanish/French style
      */
     overlandVariant: "rounded" | "exact";
+    /**
+     * Hide conditions
+     */
+    hideConditions: boolean;
   };
 }
