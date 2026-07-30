@@ -3,7 +3,7 @@
  *
  * Active Effect type: `base` (the default when unspecified)
  */
-export class AEBaseModel extends foundry.abstract.TypeDataModel {
+export class AEBaseModel extends foundry.data.ActiveEffectTypeDataModel {
   /**
    * @override
    * @hidden
@@ -12,6 +12,7 @@ export class AEBaseModel extends foundry.abstract.TypeDataModel {
     const fields = foundry.data.fields;
 
     const schema = {
+      ...super.defineSchema(),
       // End timing
       end: new fields.StringField({
         required: false,
@@ -35,11 +36,6 @@ export class AEBaseModel extends foundry.abstract.TypeDataModel {
         label: "PF1.Level",
       }),
     };
-
-    // Foundry v14 requires AE changes are in system data
-    if (game.release.generation >= 14) {
-      schema.changes = foundry.data.ActiveEffectTypeDataModel.defineSchema().changes;
-    }
 
     return schema;
   }

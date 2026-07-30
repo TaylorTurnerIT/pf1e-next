@@ -26,37 +26,29 @@ export class TokenHUDPF extends CONFIG.Token.hudClass {
    * Synced with Foundry v13.342
    */
   _getStatusEffectChoices() {
-    const core = super._getStatusEffectChoices();
+    const statuses = super._getStatusEffectChoices();
 
-    if (!this.actor) return core;
+    if (!this.actor) return statuses;
 
-    const items = this.actor.itemTypes.buff ?? [];
+    const buffs = this.actor.itemTypes.buff.map((item) => ({
+      id: `buff-${item.id}`,
+      title: item.name,
+      src: item.img,
+      cssClass: item.isActive ? "active" : "",
+    }));
 
-    const buffs = [];
-    for (const buff of items) {
-      const id = `buff-${buff.id}`;
-      buffs.push({
-        id,
-        title: buff.name,
-        src: buff.img,
-        isActive: buff.isActive,
-        isOverlay: false,
-        cssClass: buff.isActive ? "active" : "",
-      });
-    }
-
-    const statuses = this.actor.statuses;
+    const currentStatuses = this.actor.statuses;
     // Collect auxiliary conditions
     const auxConditions = new Set();
-    for (const statusId of statuses) {
+    for (const statusId of currentStatuses) {
       const condition = pf1.registry.conditions.get(statusId);
       if (!condition) continue; // Unrecognized
       for (const auxStatusId of condition.statuses) auxConditions.add(auxStatusId);
     }
 
     // Mark auxiliary conditions
-    for (const statusId of statuses) {
-      const effect = core[statusId];
+    for (const statusId of currentStatuses) {
+      const effect = statuses[statusId];
       if (!effect) continue;
       if (effect.isActive) continue;
 
@@ -70,20 +62,20 @@ export class TokenHUDPF extends CONFIG.Token.hudClass {
     }
 
     // Sort content, keeping dead as the first choice
-    const conditions = {};
-    if (core.dead) {
-      conditions.dead = core.dead;
-      delete core.dead;
+    const result = {};
+    if (statuses.dead) {
+      result.dead = statuses.dead;
+      delete statuses.dead;
     }
 
     const collator = pf1.utils.i18n.sortCollator;
-    const sorted = Object.entries(core).sort((a, b) => collator.compare(a[1].title, b[1].title));
-    for (const [id, status] of sorted) conditions[id] = status;
+    const sorted = Object.entries(statuses).sort((a, b) => collator.compare(a[1].title, b[1].title));
+    for (const [id, status] of sorted) result[id] = status;
 
     buffs.sort((a, b) => collator.compare(a.title, b.title));
-    for (const b of buffs) conditions[b.id] = b;
+    for (const b of buffs) result[b.id] = b;
 
-    return conditions;
+    return result;
   }
 
   /**

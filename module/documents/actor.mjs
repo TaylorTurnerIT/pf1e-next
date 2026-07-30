@@ -1296,8 +1296,7 @@ export class ActorPF extends foundry.documents.Actor {
    * Synced with Foundry v13.342
    */
   async toggleStatusEffect(statusId, { active, overlay = false, interaction } = {}) {
-    // Copy of Foundry identification of static ID
-    const status = CONFIG.statusEffects.find((e) => e.id === statusId);
+    const status = CONFIG.statusEffects[statusId];
     if (status?._id) return super.toggleStatusEffect(statusId, { active, overlay });
 
     // Support toggling buffs via token HUD
@@ -2002,13 +2001,13 @@ export class ActorPF extends foundry.documents.Actor {
     for (const [conditionId, value] of Object.entries(conditions)) {
       const condition = pf1.registry.conditions.get(conditionId);
       if (!condition) {
-        console.error("Unrecognized condition:", conditionId);
+        console.error("PF1 | Unrecognized condition:", conditionId);
         delete conditions[conditionId];
         continue;
       }
 
       if (value === true && immunities.has(conditionId)) {
-        console.warn(`Actor "${this.name}" is immune to condition: ${condition.name}`);
+        console.warn(`PF1 | Actor "${this.name}" is immune to condition: ${condition.name}`);
         if (isInteractive) {
           ui.notifications.warn("PF1.Warning.ImmuneToCondition", {
             format: {
@@ -2031,32 +2030,22 @@ export class ActorPF extends foundry.documents.Actor {
           delete conditions[conditionId];
         }
         else {
-          const aeData = {
-            flags: {
-              pf1: {
-                autoDelete: true,
-              },
-            },
-            statuses: [conditionId],
-            name: condition.name,
-            img: condition.texture,
-          };
+          const options = { overlay: value.overlay };
+          const ae = await pf1.documents.ActiveEffectPF.fromStatusEffect(conditionId, options);
+
+          ae.updateSource({ "flags.pf1.autoDelete": true });
 
           if (condition.statuses?.size) {
-            aeData.statuses.push(...condition.statuses);
+            const statuses = [...new Set([...ae.statuses, ...condition.statuses])];
+            ae.updateSource({ statuses });
           }
 
-          // Special boolean for easy overlay
-          if (value?.overlay) {
-            delete value.overlay;
-            foundry.utils.setProperty(aeData.flags, "core.overlay", true);
+          // Special object creation data
+          if (typeof value === "object") {
+            ae.updateSource(value);
           }
 
-          if (typeof value !== "boolean") {
-            foundry.utils.mergeObject(aeData, value);
-          }
-
-          toCreate.push(aeData);
+          toCreate.push(ae.toObject());
         }
       }
       // Delete

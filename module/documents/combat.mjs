@@ -70,14 +70,8 @@ export class CombatPF extends foundry.documents.Combat {
 
     skipDialog ??= pf1.utils.internal.getSkipDialog("skipRollDialogs", event?.shiftKey);
 
-    if (game.release.generation >= 14) {
-      messageOptions.messageMode = rollMode || game.settings.get("core", "messageMode");
-      messageOptions.messageMode = Roll._mapLegacyRollMode(messageOptions.messageMode);
-      messageOptions.rollMode = messageOptions.messageMode;
-    }
-    else {
-      messageOptions.rollMode = rollMode || game.settings.get("core", "rollMode");
-    }
+    messageOptions.messageMode = rollMode || game.settings.get("core", "messageMode");
+    messageOptions.messageMode = Roll._mapLegacyRollMode(messageOptions.messageMode);
 
     const updates = [];
     const messages = [];
@@ -129,12 +123,6 @@ export class CombatPF extends foundry.documents.Combat {
     const updateOptions = { turnEvents: false };
     if (!updateTurn) updateOptions.combatTurn = this.turn;
     await this.updateEmbeddedDocuments("Combatant", updates, updateOptions);
-
-    // Ensure the turn order remains with the same combatant
-    const currentId = this.combatant?.id;
-    if (updateTurn && currentId && game.release.generation <= 13) {
-      await this.update({ turn: this.turns.findIndex((t) => t.id === currentId) });
-    }
 
     await ChatMessage.implementation.create(messages);
 
