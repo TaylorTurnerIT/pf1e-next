@@ -710,7 +710,9 @@ export class ItemPF extends foundry.documents.Item {
         update._id = parent.id;
         updates.set(parent.id, update);
       }
-      update.system.links.children.push({ uuid: item.getRelativeUUID(actor) });
+      update.system.links.children.push({
+        uuid: foundry.utils.buildRelativeUuid(item, actor),
+      });
     }
 
     await actor.updateEmbeddedDocuments("Item", [...updates]);
@@ -2290,7 +2292,7 @@ export class ItemPF extends foundry.documents.Item {
 
     const links = this.toObject().system.links?.[type] ?? [];
 
-    const uuid = this.actor ? item.getRelativeUUID(this.actor) : item.uuid;
+    const uuid = this.actor ? foundry.utils.buildRelativeUuid(item, this.ator) : item.uuid;
 
     const linkData = this._generateLinkData(type, item, uuid);
     if (extraData) foundry.utils.mergeObject(linkData, extraData);

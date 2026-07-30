@@ -359,7 +359,7 @@ async function _migrateLinks(itemData, systemUpdate, { actor }) {
         if (linked?.actor) {
           // Attempt to adjust owned item
           if (linked.actor !== actor) linked = actor.items.get(linked.id);
-          const newLink = linked?.getRelativeUUID(actor);
+          const newLink = linked ? foundry.utils.buildRelativeUuid(linked, actor) : null;
           // Successful recovery?
           if (linked && newLink !== link.uuid) {
             link.uuid = newLink;

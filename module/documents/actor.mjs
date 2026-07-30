@@ -4054,7 +4054,7 @@ export class ActorPF extends foundry.documents.Actor {
     const updates = [];
     // Clean up references to this item
     for (const deleted of items) {
-      const uuid = deleted.getRelativeUUID(this);
+      const uuid = foundry.utils.buildRelativeUuid(deleted, this);
       for (const item of this.items) {
         const updateData = await item.removeItemLink(uuid, { commit: false });
         if (updateData) {

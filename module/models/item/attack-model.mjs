@@ -289,7 +289,7 @@ export class AttackModel extends ActionItemModel {
           type: srcData.weaponSubtype,
         },
         description: {
-          value: `<p>@Embed[${item.getRelativeUUID(item.actor)} cite=false caption=false]</p>`,
+          value: `<p>@Embed[${foundry.utils.buildRelativeUuid(item, item.actor)} cite=false caption=false]</p>`,
         },
         held: srcData.held,
         masterwork: srcData.masterwork,
