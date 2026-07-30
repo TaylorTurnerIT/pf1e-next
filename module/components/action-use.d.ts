@@ -53,7 +53,7 @@ declare global {
 
     clCheck: boolean;
 
-    measureTemplate: boolean;
+    areaTemplate: boolean;
   };
 }
 
@@ -104,21 +104,6 @@ declare module "./action-use.mjs" {
     ammo: string | null;
   };
 
-  export type MeasureTemplateResult = {
-    /**
-     * Whether an area was selected.
-     */
-    result: boolean;
-    /**
-     * Function to place the template, if an area was selected.
-     */
-    place: Function;
-    /**
-     * Function to delete the template, if it has been placed.
-     */
-    delete: Function;
-  };
-
   // TODO (jsdoc): right now keys are gibberish for an outsider. It should be properly documented.
   type ConditionalParts = {
     ["attack.normal"]?: string[];
@@ -127,4 +112,21 @@ declare module "./action-use.mjs" {
     ["damage.crit"]?: string[];
     ["damage.nonCrit"]?: string[];
   };
+
+  interface ActionUse {
+    constructor: typeof ActionUse;
+  }
+
+  /**
+   * Area placement Context
+   *
+   * Data provided by Foundry for region placement callbacks. Only subset is defined here.
+   *
+   * @hidden
+   */
+  type AreaPlacementContext = {
+    event: PointerEvent;
+    shape: foundry.data.ShapeData;
+    precise: boolean;
+  }
 }

@@ -1,0 +1,5 @@
+{
+  "issue": "",
+  "type": "API",
+  "message": "⚠️ `Action#use()` option `measureTemplate` is now `areaTemplate`"
+}

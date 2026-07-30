@@ -556,7 +556,6 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
 
     this.range ??= {};
     this.range.maxIncrements ||= 1;
-    this.measureTemplate ??= {};
     this.damage ??= {};
     this.damage.parts ??= [];
     this.damage.critParts ??= [];
@@ -2578,6 +2577,17 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       const deprecated = useOptions.options;
       delete useOptions.options;
       foundry.utils.mergeObject(useOptions, deprecated);
+    }
+
+    if (useOptions.measureTemplate !== undefined) {
+      foundry.utils.logCompatibilityWarning(
+        "`measureTemplate` parameter of Action#use() is deprecated in favor of `areaTemplate`.",
+        {
+          since: "PF1 vNEXT",
+          until: "PF1 vNEXT+1",
+        },
+      );
+      useOptions.areaTemplate ??= useOptions.measureTemplate;
     }
 
     if (ev) {

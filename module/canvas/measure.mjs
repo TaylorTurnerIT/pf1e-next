@@ -223,6 +223,7 @@ export class MeasuredTemplatePF extends foundry.canvas.placeables.MeasuredTempla
   /**
    * Determine tokens residing within the template bounds, based on either grid highlight logic or token center.
    *
+   * @deprecated - Measure templates are going away.
    * @public
    * @returns {Token[]} Tokens sufficiently within the template.
    */

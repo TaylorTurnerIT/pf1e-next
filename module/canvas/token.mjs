@@ -61,7 +61,7 @@ export class TokenPF extends foundry.canvas.placeables.Token {
     const guarantee = game.settings.get("pf1", "guaranteedVision");
     const canObserve = this.actor?.testUserPermission(game.user, guarantee) ?? false;
     if (!canObserve) return false;
-    return !this.layer.controlled.some((t) => !t.document.hidden && t.hasSight);
+    return this.layer.controlled.every((t) => !(!t.document.hidden && t.hasSight));
   }
 
   /**

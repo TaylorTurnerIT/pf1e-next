@@ -1,0 +1,5 @@
+{
+  "issue": "",
+  "type": "API",
+  "message": "⚠️ `ActionUseData#useMeasuredTemplate` deprecated in favor of `ActionUseData#config.areaTemplate`"
+}

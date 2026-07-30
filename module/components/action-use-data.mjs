@@ -144,7 +144,7 @@ export class ActionUseData {
   /**
    * Targeted tokens
    *
-   * @type {Set<Token>}
+   * @type {Set<pf1.canvas.TokenPF>}
    */
   targets = new Set();
   /**
@@ -167,15 +167,33 @@ export class ActionUseData {
   concentrationCheck = false; // TODO= Move to use-options
 
   /**
-   * Whether to use a measure template
+   * @deprecated
    */
-  useMeasureTemplate = false;
+  get useMeasureTemplate() {
+    foundry.utils.logCompatibilityWarning("ActionUseData#useMeasuredTemplate is deprecated in favor of ActionUseData#config.areaTemplate", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+    return this.config.areaTemplate;
+  }
+
   /**
-   * Template documents after being placed.
-   *
-   * @type {foundry.documents.MeasuredTemplateDocument[]}
+   * @deprecated
    */
-  templates = [];
+  set useMeasureTemplate(v) {
+    foundry.utils.logCompatibilityWarning("ActionUseData#useMeasuredTemplate is deprecated in favor of ActionUseData#config.areaTemplate", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+    this.config.areaTemplate = v;
+  }
+
+  /**
+   * Region document after being placed representing the action's area templates.
+   *
+   * @type {foundry.documents.RegionDocument}
+   */
+  template = null;
   /**
    * The number of templates to be used.
    *
@@ -238,8 +256,6 @@ export class ActionUseData {
     this.#TOKEN = token ? new WeakRef(token) : null;
 
     this.useOptions = useOptions;
-
-    this.useMeasureTemplate = action.hasTemplate;
     this.useTargets = action.hasTargets;
 
     this.rollMode = rollMode;
@@ -249,11 +265,6 @@ export class ActionUseData {
 
     this.cost = useOptions.cost ?? null;
     this.fullAttack = useOptions.fullAttack ?? true;
-
-    // Adjust measure template usage if skipping
-    if (this.useMeasureTemplate) {
-      if (useOptions.skipDialog) this.useMeasureTemplate = game.settings.get("pf1", "placeMeasureTemplateOnQuickRolls");
-    }
 
     // Adjust held option
     if (useOptions.held) {

@@ -186,6 +186,9 @@ Hooks.once("init", function pf1Init() {
   // Chat
   CONFIG.ChatMessage.documentClass = pf1.documents.ChatMessagePF;
 
+  // Canvas
+  CONFIG.Region.documentClass = pf1.documents.RegionDocumentPF;
+
   Object.assign(CONFIG.ChatMessage.dataModels, {
     base: pf1.models.chat.BaseMessageModel,
     item: pf1.models.chat.ItemMessageModel,

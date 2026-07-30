@@ -67,6 +67,8 @@ export class ActionUse {
   /**
    * Initial setup
    *
+   * @todo Move as much as possibly to {@link pf1.components.ActionUseData}
+   *
    * @hidden
    * @internal
    */
@@ -83,6 +85,7 @@ export class ActionUse {
       rangePenalty: useOptions.rangePenalty,
       rangeIncrement: useOptions.rangeIncrement,
       rangeIncrementPenalty: useOptions.rangeIncrementPenalty,
+      areaTemplate: useOptions.areaTemplate,
     };
 
     const chFlags = this.actor?.changeFlags ?? new Set();
@@ -121,9 +124,18 @@ export class ActionUse {
       clOffset: "0",
       slOffset: "0",
       // Misc
-      measureTemplate: useOptions.measureTemplate ?? this.action.hasTemplate,
+      areaTemplate: this.action.hasTemplate,
       rollMode: this.shared.rollMode || game.settings.get("core", "rollMode"),
     };
+
+    // Adjust area template usage if skipping
+    if (config.areaTemplate && useOptions.skipDialog) {
+      config.areaTemplate = game.settings.get("pf1", "placeMeasureTemplateOnQuickRolls");
+    }
+    // User override
+    if (this.action.hasTemplate && typeof overrides.areaTemplate === "boolean") {
+      config.areaTemplate = overrides.areaTemplate;
+    }
 
     // Get either actual token or prototype token for origin disposition
     const sourceDisp = this.token?.disposition ?? this.actor?.prototypeToken.disposition;
@@ -223,7 +235,7 @@ export class ActionUse {
       "damage-ability-multiplier": "damageAbilityMultiplier",
       "power-attack": "powerAttack",
       "primary-attack": "primaryAttack",
-      "measure-template": "measureTemplate",
+      "measure-template": "areaTemplate",
       "haste-attack": "haste",
       "rapid-shot": "rapidShot",
       "point-blank-shot": "pointBlankShot",
@@ -395,9 +407,6 @@ export class ActionUse {
     // Primary attack
     if (config.primaryAttack != null)
       foundry.utils.setProperty(rollData, "action.naturalAttack.primary", config.primaryAttack);
-
-    // Use measure template
-    if (config.measureTemplate !== undefined) this.shared.useMeasureTemplate = config.measureTemplate;
 
     // Set held type
     const held = config.held || this.action.held || this.item.held || "1h";
@@ -1127,42 +1136,15 @@ export class ActionUse {
   }
 
   /**
-   * Prompts the user for areas, based on the attack's measure templates.
+   * Prompts the user to place area templates
    *
    * @returns {Promise<boolean>} True if the placement process was skipped or successful, false if cancelled.
    */
-  async promptMeasureTemplates() {
-    // Create templates
-    this.shared.templates = [];
-    Object.defineProperty(this.shared, "template", {
-      get() {
-        foundry.utils.logCompatibilityWarning(
-          "shared.template has been deprecated and will be removed in a future version. Use shared.templates instead.",
-          {
-            since: "PF1 vNEXT",
-            until: "PF1 vNEXT+1",
-          },
-        );
+  async promptAreaPlacement() {
+    if (!this.shared.config.areaTemplate || !canvas.scene) return true;
 
-        return this.templates[0] || null;
-      },
-      set(value) {
-        foundry.utils.logCompatibilityWarning(
-          "shared.template has been deprecated and will be removed in a future version. Use shared.templates instead.",
-          {
-            since: "PF1 vNEXT",
-            until: "PF1 vNEXT+1",
-          },
-        );
-
-        this.templates[0] = value;
-      },
-    });
-
-    if (!this.shared.useMeasureTemplate || !canvas.scene) return true;
-
-    const templatesToPlace = this.shared.config.templateCount;
-    if (templatesToPlace <= 0) {
+    const { templateCount } = this.shared.config;
+    if (templateCount <= 0) {
       ui.notifications.warn("PF1.Application.ActionUse.TemplatePlacementCountIsZeroOrNegative", { localize: true });
       return false;
     }
@@ -1175,108 +1157,264 @@ export class ActionUse {
     for (const app of openAppsV2) app.minimize();
 
     let progressMessage;
-    if (templatesToPlace > 1) {
+    if (templateCount > 1) {
       // Display progress message if we're placing more than one template
       progressMessage = ui.notifications.info("", { progress: true, console: false });
     }
 
-    let shiftHeld = false;
-    const shiftClickTracker = (event) => {
-      shiftHeld = event.shiftKey;
-    };
-    canvas.stage.on("click", shiftClickTracker);
     const endProcess = () => {
       // Clean up after template placement has been completed or cancelled
-      canvas.stage.off("click", shiftClickTracker);
       if (progressMessage) progressMessage.remove();
       for (const app of openAppsV1) app.maximize();
       for (const app of openAppsV2) app.maximize();
     };
 
     let isSuccess = true;
+    try {
+      let template = this.shared.template;
+      while (!template || template.shapes.length < templateCount) {
+        const placedTemplates = template?.shapes.length ?? 0;
+        progressMessage?.update({
+          message: "PF1.Application.ActionUse.PlacingTemplateXOfY",
+          format: {
+            current: placedTemplates + 1,
+            total: templateCount,
+          },
+          pct: placedTemplates / templateCount,
+        });
 
-    while (this.shared.templates.length < templatesToPlace) {
-      progressMessage?.update({
-        message: "PF1.Application.ActionUse.PlacingTemplateXOfY",
-        format: {
-          current: this.shared.templates.length + 1,
-          total: templatesToPlace,
-        },
-        pct: this.shared.templates.length / templatesToPlace,
-      });
+        const result = await this.placeArea();
+        console.log({ result });
+        if (result === null) {
+          // Measure has been cancelled with right click. Undo last placed template,
+          // and cancel action if no templates are left, otherwise prompt again.
+          if (template) {
+            if (template.shapes.length === 0) {
+              await template.delete();
+              isSuccess = false;
+              break;
+            }
+            else {
+              await template.update({
+                shapes: template.toObject().shapes.slice(0, -1),
+              });
+            }
+            continue;
+          }
+          else {
+            ui.notifications.warn("PF1.Application.ActionUse.TemplatePlacementAborted", { localize: true });
+            isSuccess = false;
+            break;
+          }
+        }
 
-      const measureResult = await this.promptMeasureTemplate();
-
-      if (!measureResult) {
-        // Measure has been cancelled with right click. Undo last placed template,
-        // and cancel action if no templates are left, otherwise prompt again.
-        const prevTemplate = this.shared.templates.pop();
-        if (!prevTemplate) {
-          ui.notifications.warn("PF1.Application.ActionUse.TemplatePlacementAborted", { localize: true });
-          isSuccess = false;
+        // Template has been placed with Shift+Click or it can not be created, end placement.
+        if (result === false) {
+          console.debug("PF1 | Action-Use | Template placement ended prematurely, resuming action resolution.");
           break;
         }
 
-        prevTemplate.delete();
-        continue;
+        // Add shape to existing
+        if (template) {
+          await template.update({
+            shapes: [...template.toObject().shapes, result.toObject().shapes[0]],
+          });
+        }
+        // Create region template
+        else {
+          const scene = result.parent;
+          this.shared.template = await CONFIG.Region.documentClass.create(result.toObject(), { parent: scene });
+          template = this.shared.template;
+        }
       }
-
-      if (shiftHeld) {
-        // Template has been placed with Shift+Click, end placement.
-        break;
-      }
-
-      // Template has been placed without Shift+Click, add it to the list.
-      this.shared.templates.push(await measureResult.place());
+    }
+    finally {
+      endProcess();
     }
 
-    endProcess();
     return isSuccess;
   }
 
   /**
-   * Prompts the user for an area, based on the attack's measure template.
+   * Get shape data
    *
-   * @returns {Promise<MeasureTemplateResult | false | null>} Whether an area was selected, false if template placement is skipped, null if cancelled.
+   * @internal
+   * @param {string} type
+   * @returns {Partial<foundry.data.ShapeData>}
    */
-  async promptMeasureTemplate() {
+  #getShapeData(type) {
+    switch (type) {
+      case "rectangle":
+      case "rect":
+        return {
+          type: "rectangle",
+          x: 0,
+          y: 0,
+        };
+      case "ray":
+      case "line":
+        return {
+          type: "line",
+          width: canvas.grid.distance * canvas.dimensions.distancePixels,
+          x: 0,
+          y: 0,
+        };
+      case "cone":
+        return {
+          type: "cone",
+          angle: 90,
+          x: 0,
+          y: 0,
+        };
+      case "circle":
+        return {
+          type: "circle",
+          x: 0,
+          y: 0,
+        };
+    }
+    throw new Error(`Invalid shape type "${type}"`);
+  }
+
+  /**
+   * Prompts the user to place an area.
+   *
+   * @returns {Promise<foundry.documents.RegionDocument | false | null>} Region for placed area, false if cancelled, and null if placement was rejected.
+   */
+  async placeArea() {
     const mt = this.action.measureTemplate;
 
-    // Determine size
-    let dist = RollPF.safeRollSync(mt.size, this.rollData).total;
-    // Apply system of units conversion
-    dist = pf1.utils.convertDistance(dist)[0];
+    // Determine size (in feet)
+    let distance = RollPF.safeRollSync(mt.size, this.rollData).total;
+    // Apply system of units conversion and convert to pixels
+    distance = pf1.utils.convertDistance(distance)[0] * canvas.dimensions.distancePixels;
 
     // Abort template placement when it exceeds scene size
-    const { distancePixels, width, height } = canvas.scene.dimensions;
-    const maxDist = Math.max(width / distancePixels, height / distancePixels);
-    if (dist > maxDist) {
+    const { width, height } = canvas.scene.dimensions;
+    const maxDist = Math.max(width, height);
+    if (distance > maxDist) {
       // TODO: Print notification about template placement skipping due to excessive size
-      console.debug("PF1 | Action-Use | Template size exceeds maximum size", { distance: dist, maximum: maxDist });
+      console.debug("PF1 | Action-Use | Area size exceeds maximum size", { distance: distance, maximum: maxDist });
       return false;
     }
 
-    // Create data object
+    const shapeData = this.#getShapeData(mt.type);
+    // canvas.dimensions.distancePixels
+    console.log(shapeData.type);
+    switch (shapeData.type) {
+      case "circle":
+      case "cone":
+        shapeData.radius = distance;
+        break;
+      case "rectangle":
+        shapeData.height = distance;
+        shapeData.width = distance;
+        break;
+      case "line":
+        shapeData.length = distance;
+        shapeData.width = canvas.grid.distance * canvas.dimensions.distancePixels;
+        break;
+    }
+
+    // Region data
+    // TODO: Allow script calls access to this pre-placement
     const templateData = {
-      type: mt.type,
-      color: mt.color,
-      texture: mt.texture,
-      distance: dist,
+      name: `${this.item.name} (${this.action.name})`,
+      color: mt.color ?? game.user.color,
+      // texture: mt.texture, // Not supported by core anymore
+      shapes: [shapeData],
+      highlightMode: "coverage",
+      displayMeasurements: true,
+      visibility: CONST.REGION_VISIBILITY.ALWAYS,
+      restriction: { enabled: true, type: "move", priority: 0 },
+      // attachment: { token:null },
+      // elevation: { bottom: 0, top: null },
+      levels: [canvas.level.id], // TODO: Support templates ignoring levels?
+      ownership: { [game.user.id]: CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER },
       flags: {
         pf1: {
+          combat: undefined,
+          round: undefined,
           origin: {
             uuid: this.action.uuid,
           },
-          targeting: {
-            enabled: this.shared.useTargets,
-            disposition: this.shared.targetDisposition,
-          },
+          targeting: undefined,
         },
       },
     };
 
-    const template = pf1.canvas.AbilityTemplate.fromData(templateData, { action: this.action });
-    return await template.drawPreview(this.shared.event).catch(() => null);
+    // Add targeting info
+    if (this.shared.useTargets) {
+      templateData.flags.pf1.targeting = {
+        enabled: true,
+        disposition: this.shared.targetDisposition,
+      };
+    }
+
+    // Set associated combat details
+    const combatants = this.actor?.getCombatants() ?? [];
+    if (combatants?.length) {
+      /** @type {pf1.documents.CombatPF} */
+      const combat = combatants[0].combat;
+      templateData.flags.pf1.combat = combat.id;
+      templateData.flags.pf1.round = combat.round;
+      templateData.flags.pf1.initiative = combat.initiative;
+      // _stats includes creation time which covers seconds, tho it might be good idea to have reduncancy
+    }
+
+    let endEarly = false;
+
+    const placementOptions = {
+      create: false,
+      allowEmpty: true,
+      onRotate: this.constructor._onTemplateRotate,
+      preConfirm: function ({ event } = {}) {
+        endEarly = event.shiftKey;
+      },
+    };
+
+    const hookId = "pf1.action.template.configure";
+    if (Hooks.events[hookId]?.length) {
+      Hooks.callAll(hookId, this, templateData, placementOptions);
+    }
+
+    // Process actual placement
+    const result = await canvas.regions.placeRegion(templateData, placementOptions);
+
+    // Shift held, signal premature end for placement.
+    if (endEarly) return false;
+
+    // Normal workflow cancellation
+    if (result.shapes.length === 0) return null;
+
+    return result;
+  }
+
+  /**
+   * Rotation handler for area template placement
+   *
+   * @protected
+   * @category Area Templates
+   * @param {AreaPlacementContext} options
+   * @returns {false} - Always overrides Foundry handling
+   */
+  static _onTemplateRotate(options) {
+    const { event, shape, precise } = options;
+    const isHex = canvas.grid.isHexagonal;
+
+    let interval;
+    switch (shape.type) {
+      case "line":
+        interval = precise ? 15 : (isHex ? 30 : 45);
+        break;
+      default:
+        interval = precise ? (isHex ? 30 : 45) : (isHex ? 60 : 90);
+        break;
+    }
+
+    const delta = interval * Math.sign(event.delta);
+    shape.rotate((shape.rotation + delta).toNearest(interval) - shape.rotation);
+    return false;
   }
 
   /**
@@ -1736,7 +1874,7 @@ export class ActionUse {
       item: { id: this.item.id },
       action: { id: this.action.id },
       combat: undefined,
-      templates: this.shared.templates.map((t) => t.uuid),
+      template: this.shared.template?.uuid,
       rolls: {
         attacks: [],
       },
@@ -1879,15 +2017,14 @@ export class ActionUse {
   async getTargets() {
     // Get targets from template, and if no template is present, from explicitly targeted tokens list
 
-    /** @type {Set<Token>} */
+    /** @type {Set<pf1.canvas.TokenPF>} */
     let targets = new Set();
 
-    if (this.shared.templates.length) {
-      for (const template of this.shared.templates) {
-        const tokens = template.object.getTokensWithin();
-        for (const token of tokens) {
-          targets.add(token);
-        }
+    const template = this.shared.template;
+    if (template) {
+      const tokens = template.getTokensWithin();
+      for (const token of tokens) {
+        targets.add(token);
       }
     }
     // If no targets were found, use the current user targets
@@ -2122,7 +2259,7 @@ export class ActionUse {
       };
 
     // Prompt measure template
-    const measureResult = await this.promptMeasureTemplates();
+    const measureResult = await this.promptAreaPlacement();
     if (!measureResult) {
       console.debug('PF1 | Action "%s (%s)" cancelled during template placement.', this.item.name, this.action.name);
       return; // Action was cancelled

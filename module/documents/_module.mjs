@@ -3,6 +3,7 @@ export * from "./chat-message.mjs";
 export * from "./combat.mjs";
 export * from "./combatant.mjs";
 export * from "./token.mjs";
+export * from "./region.mjs";
 
 export * from "./actor.mjs";
 export * from "./item.mjs";

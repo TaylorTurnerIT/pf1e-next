@@ -400,4 +400,13 @@ export class TokenDocumentPF extends foundry.documents.TokenDocument {
 
     return super._inferMovementAction();
   }
+
+  /**
+   * Is this a large token?
+   *
+   * @type {boolean}
+   */
+  get isLarge() {
+    return this.width > 1 || this.height > 1;
+  }
 }
