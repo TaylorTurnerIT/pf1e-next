@@ -427,23 +427,19 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   }
 
   /**
-   * Partial copy of DocumentSheetV2#_renderFrame contents
-   *
    * @override
    * @hidden
-   * Synced with Foundry v13.348
+   * @category Foundry API
    */
-  async _renderFrame(options) {
-    const frame = await super._renderFrame(options);
+  _getFrameButtons(options) {
+    const buttons = super._getFrameButtons(options);
 
-    // Add document ID copy
-    const copyLabel = _loc("SHEETS.CopyUuid");
-    const copyId = `
-      <button type="button" class="header-control fa-solid fa-passport icon" data-action="copyUuid"
-        data-tooltip="${copyLabel}" aria-label="${copyLabel}"></button>
-      `;
-    this.window.close.insertAdjacentHTML("beforebegin", copyId);
+    buttons.unshift({
+      icon: "fa-solid fa-passport",
+      label: "APPLICATION.ACTIONS.CopyUuid",
+      action: "copyUuid",
+    });
 
-    return frame;
+    return buttons;
   }
 }

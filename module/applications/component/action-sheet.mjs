@@ -9,7 +9,6 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
   /** @type {Record<string, AbortController>} */
   #controllers = {
     content: null,
-    frame: null,
   };
 
   /**
@@ -207,25 +206,18 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
   /**
    * @override
    * @hidden
+   * @category Foundry API
    */
-  async _renderFrame(options) {
-    this.#controllers.frame?.abort();
-    this.#controllers.frame = new AbortController();
+  _getFrameButtons(options) {
+    const buttons = super._getFrameButtons(options);
 
-    const frame = await super._renderFrame(options);
+    buttons.push({
+      icon: "fa-solid fa-passport",
+      label: "APPLICATION.ACTIONS.CopyUuid",
+      action: "copyUuid",
+    });
 
-    // Copy from DocumentSheet._renderFrame
-    // Add document ID copy
-    if (this.document.id) {
-      const copyLabel = _loc("SHEETS.CopyUuid");
-      const copyId = `
-        <button type="button" class="header-control fa-solid fa-passport icon" data-action="copyUuid"
-                data-tooltip="${copyLabel}" aria-label="${copyLabel}"></button>
-      `;
-      this.window.close.insertAdjacentHTML("beforebegin", copyId);
-    }
-
-    return frame;
+    return buttons;
   }
 
   /**
@@ -1153,8 +1145,6 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
 
     this.#controllers.content?.abort();
     this.#controllers.content = null;
-    this.#controllers.frame?.abort();
-    this.#controllers.frame = null;
 
     // TODO: Add timer to free the sheet from the action?
     // WeakRef usage already in place in action datamodel may be sufficient

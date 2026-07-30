@@ -380,15 +380,11 @@ export class SpellbookManager extends HandlebarsApplicationMixin(DocumentSheetV2
   /**
    * @override
    * @hidden
+   * @category Foundry API
    */
-  async _renderFrame(options) {
-    const frame = await super._renderFrame(options);
+  _getFrameButtons(options) {
+    const buttons = super._getFrameButtons(options);
 
-    // Remove unwanted header elements (all but close button)
-    for (const el of frame.querySelectorAll("[data-action]")) {
-      if (el !== this.window.close) el.remove();
-    }
-
-    return frame;
+    return buttons.filter((button) => !["importDocument", "copyUuid"].includes(button.action));
   }
 }

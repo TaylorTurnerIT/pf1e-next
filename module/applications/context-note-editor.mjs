@@ -81,15 +81,12 @@ export class ContextNoteEditor extends HandlebarsApplicationMixin(DocumentSheetV
   /**
    * @override
    * @hidden
+   * @category Foundry API
    */
-  async _renderFrame(options) {
-    const frame = await super._renderFrame(options);
+  _getFrameButtons(options) {
+    const buttons = super._getFrameButtons(options);
 
-    // Remove import document and copy UUID buttons
-    this.window.header.querySelector("[data-action='importDocument']")?.remove();
-    this.window.header.querySelector("[data-action='copyUuid']")?.remove();
-
-    return frame;
+    return buttons.filter((button) => !["importDocument", "copyUuid"].includes(button.action));
   }
 
   /**

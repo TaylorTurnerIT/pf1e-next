@@ -60,14 +60,12 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
   /**
    * @override
    * @hidden
+   * @category Foundry API
    */
-  async _renderFrame(options) {
-    const frame = await super._renderFrame(options);
+  _getFrameButtons(options) {
+    const buttons = super._getFrameButtons(options);
 
-    // Remove import document button
-    this.window.header.querySelector("[data-action='importDocument']")?.remove();
-
-    return frame;
+    return buttons.filter((button) => !["importDocument"].includes(button.action));
   }
 
   /**
