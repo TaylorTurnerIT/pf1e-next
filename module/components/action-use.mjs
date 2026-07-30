@@ -98,7 +98,7 @@ export class ActionUse {
       primaryAttack: useOptions.primaryAttack,
       damageAbilityMultiplier: useOptions.abilityMult ?? this.action._source.ability?.damageMult,
       skipAttacks: useOptions.skipAttacks ?? 0,
-      held: useOptions.held ?? this.action.held,
+      held: useOptions.held ?? this.action._source.held,
       // Attack
       attackBonus: "",
       damageBonus: "",

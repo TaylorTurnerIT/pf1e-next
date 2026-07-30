@@ -365,7 +365,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
 
     context.isPureRanged = context.isRanged && !context.isThrown;
     const canHold = !context.isPureRanged && (context.isAttack || context.isWeapon) && !context.isNaturalAttack;
-    const held = rollData.action?.held || rollData.item?.held || "1h";
+    const held = this.action.held;
     const heldMult = this.shared.config.held || held;
     context.held = {
       inheritable: canHold,
