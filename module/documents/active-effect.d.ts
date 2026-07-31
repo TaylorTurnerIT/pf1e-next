@@ -9,6 +9,12 @@ declare module "./active-effect.mjs" {
      * @category Foundry API
      */
     system: pf1.models.ae.AEBaseModel;
+
+    /**
+     * @hidden
+     * @category Foundry API
+     */
+    parent: pf1.documents.ItemPF | pf1.documents.ActorPF | null;
   }
 
   type EffectData<SystemData = object> = Partial<{

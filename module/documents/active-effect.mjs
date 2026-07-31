@@ -5,32 +5,6 @@
  */
 export class ActiveEffectPF extends foundry.documents.ActiveEffect {
   /**
-   * @override
-   * @hidden
-   * @category Foundry API
-   * @param {object} data - Creation data
-   * @param {object} context - Creation context
-   * @param {User} user - Triggering user
-   */
-  async _preCreate(data, context, user) {
-    await super._preCreate(data, context, user);
-
-    const actor = this.actor;
-    if (!actor) return;
-
-    // Record current initiative
-    // But only if the current actor is in combat
-    const combat = actor.getCombatants()[0]?.combat;
-    if (combat) {
-      // Set flag only if it doesn't exist in the data already
-      const init = this.system.initiative ?? data.system?.initiative;
-      if (init === undefined) {
-        this.updateSource({ "system.initiative": combat.initiative });
-      }
-    }
-  }
-
-  /**
    * Parent actor
    *
    * @remarks
@@ -67,16 +41,6 @@ export class ActiveEffectPF extends foundry.documents.ActiveEffect {
    */
   get isTracker() {
     return this.system.isTracker ?? false;
-  }
-
-  /**
-   * @override
-   * @hidden
-   * @category Foundry API
-   */
-  get isSuppressed() {
-    if (this.parent instanceof Item) return this.parent.isActive === false;
-    return false;
   }
 
   /**

@@ -16,5 +16,11 @@ declare module "./ae-base.mjs" {
      * Unused
      */
     level?: number;
+
+    /**
+     * @hidden
+     * @category Foundry API
+     */
+    parent: pf1.documents.ActiveEffectPF;
   }
 }
