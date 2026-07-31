@@ -7,8 +7,6 @@ const fields = foundry.data.fields;
  *
  * @abstract
  * @group Base Classes
- * @template Model
- * @extends {foundry.utils.Collection<string, Model>}
  */
 export class Registry extends foundry.utils.Collection {
   /**

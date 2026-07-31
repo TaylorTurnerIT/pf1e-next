@@ -12,7 +12,6 @@ import { FormulaField } from "@datafields/formula-field.mjs";
  * Change datamodel
  *
  * @hideconstructor
- * @extends foundry.abstract.DataModel<ChangeData>
  */
 export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeModel)) {
   /**

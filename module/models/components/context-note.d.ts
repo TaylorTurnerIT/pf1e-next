@@ -1,7 +1,7 @@
 export {};
 
 declare module "./context-note.mjs" {
-  interface ContextNote {
+  interface ContextNote extends foundry.abstract.DataModel<ContextNoteData> {
     /**
      * @hidden
      */

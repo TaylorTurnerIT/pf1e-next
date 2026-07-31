@@ -1,8 +1,6 @@
 /**
  * Active Effect extension for system properties.
  *
- * @template Model
- * @extends foundry.documents.ActiveEffect<Model>
  * @hideconstructor
  */
 export class ActiveEffectPF extends foundry.documents.ActiveEffect {

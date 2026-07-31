@@ -1,7 +1,7 @@
 export {};
 
 declare module "./script-call.mjs" {
-  interface ScriptCall {
+  interface ScriptCall extends foundry.abstract.DataModel<ScriptData> {
     /**
      * @hidden
      */

@@ -108,7 +108,6 @@ export class Source extends RegistryEntry {
  * @see {@link Registry}
  * @see {@link Source}
  * @group Sources
- * @extends {Registry<Source>}
  */
 export class Sources extends Registry {
   /** @inheritDoc */

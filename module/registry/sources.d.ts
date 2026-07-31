@@ -28,4 +28,6 @@ declare module "./sources.mjs" {
     legacy?: boolean;
     type?: typeof Source.TYPES;
   }
+
+  interface Sources extends Registry<Source> {}
 }

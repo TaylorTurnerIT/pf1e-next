@@ -3,8 +3,6 @@
  *
  * Extends `CONFIG.ChatMessage.documentClass`
  *
- * @template Model
- * @extends foundry.documents.ChatMessage<Model>
  * @hideconstructor
  */
 export class ChatMessagePF extends foundry.documents.ChatMessage {

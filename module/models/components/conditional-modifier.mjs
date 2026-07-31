@@ -6,7 +6,6 @@ import { PreparedModel } from "../abstract/prepared-model.mjs";
  * Individual modifier in a conditional bundle.
  *
  * @hideconstructor
- * @extends foundry.abstract.DataModel<ConditionalModifierData>
  */
 export class ConditionalModifier extends ReplaceableSourceMixin(CompactingMixin(PreparedModel)) {
   /**

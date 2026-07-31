@@ -21,7 +21,6 @@ import { FormulaField } from "@datafields/formula-field.mjs";
  * Action pseudo-document for item activation
  *
  * @hideconstructor
- * @extends foundry.abstract.DataModel<ActionData>
  */
 export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeModel)) {
   /**

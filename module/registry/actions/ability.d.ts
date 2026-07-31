@@ -11,4 +11,6 @@ declare module "./ability.mjs" {
      */
     actionId: string;
   }
+
+  interface AbilityChecks extends Registry<SubAction> {}
 }

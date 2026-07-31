@@ -1,7 +1,7 @@
 export {};
 
 declare module "./conditional.mjs" {
-  interface Conditional {
+  interface Conditional extends foundry.abstract.DataModel<ConditionalData> {
     /**
      * @hidden
      */

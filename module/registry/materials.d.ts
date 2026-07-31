@@ -125,6 +125,8 @@ declare module "./materials.mjs" {
     };
   }
 
+  interface Materials extends Registry<Material> {}
+
   type MaterialTarget =
     | "ammunition"
     | "lightWeapon"

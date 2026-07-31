@@ -64,7 +64,6 @@ export class ExperienceConfigModel extends foundry.abstract.DataModel {
  * An application that lets the user configure experience related settings.
  *
  * @hideconstructor
- * @extends {AbstractSettingsApplication<ExperienceConfigModel>}
  */
 export class ExperienceConfig extends AbstractSettingsApplication {
   static PRELOAD = false;

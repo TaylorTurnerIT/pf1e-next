@@ -2,7 +2,6 @@
  * Context Note
  *
  * @hideconstructor
- * @extends foundry.abstract.DataModel<ContextNoteData>
  */
 export class ContextNote extends foundry.abstract.DataModel {
   /**

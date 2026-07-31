@@ -6,7 +6,6 @@ import { ReplaceableSourceMixin } from "@models/mixins/replaceable-source.mjs";
  * Script Call
  *
  * @hideconstructor
- * @extends foundry.abstract.DataModel<ScriptData>
  */
 export class ScriptCall extends CompactingMixin(ReplaceableSourceMixin(DocumentLikeModel)) {
   /**

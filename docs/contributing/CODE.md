@@ -76,3 +76,10 @@ There's variety of options that have generally better options available.
   - There's likely something else simpler you can use.
     - `{ ...other, foo: true }` for example
     - Simple assignments
+
+## Other Recommendations
+
+- Do not use JSdoc `@extends`, it corrupts type inheritance.
+
+  Handle any details you would use it for in `.d.ts` file instead.
+- Use `interface` in TS only for augmenting classes.

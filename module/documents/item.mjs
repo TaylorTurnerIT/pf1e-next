@@ -6,8 +6,6 @@ import { ActionUse } from "@components/action-use.mjs";
  *
  * Provides baseline support for system data models and module added subtypes.
  *
- * @template Model
- * @extends foundry.documents.Item<Model>
  * @hideconstructor
  */
 export class ItemPF extends foundry.documents.Item {

@@ -33,7 +33,6 @@ export class ConcentrationAction extends SubAction {
  * @see {@link Registry}
  * @see {@link SubAction}
  * @type {Registry<SubAction>}
- * @extends {Registry<SubAction>}
  */
 export class Concentration extends Registry {
   /** @inheritDoc */

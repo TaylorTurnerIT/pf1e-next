@@ -30,4 +30,6 @@ declare module "./conditions.mjs" {
       exclude: Set<string>;
     };
   }
+
+  interface Conditions extends Registry<Condition> {}
 }

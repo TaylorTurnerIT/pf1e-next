@@ -72,7 +72,6 @@ export class AbilityAction extends SubAction {
  * @see {@link Registry}
  * @see {@link SubAction}
  * @type {Registry<SubAction>}
- * @extends {Registry<SubAction>}
  */
 export class AbilityChecks extends Registry {
   /** @inheritDoc */

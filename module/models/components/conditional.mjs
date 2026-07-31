@@ -4,13 +4,10 @@ import { IDField } from "@datafields/id-field.mjs";
 
 import { ReplaceableSourceMixin } from "@models/mixins/replaceable-source.mjs";
 
-import { FormulaField } from "@datafields/formula-field.mjs";
-
 /**
  * Conditional modifier bundle.
  *
  * @hideconstructor
- * @extends foundry.abstract.DataModel<ConditionalData>
  */
 export class Conditional extends ReplaceableSourceMixin(CompactingMixin(PreparedModel)) {
   /**

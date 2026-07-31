@@ -35,4 +35,6 @@ declare module "./damage-types.mjs" {
      */
     color: string;
   }
+
+  interface DamageTypes extends Registry<DamageType> {}
 }
