@@ -289,7 +289,7 @@ export class TrapModel extends BaseActorModel {
       flavor: _loc("PF1.Check", { type: pf1.config.skills.per.label }),
       compendium: { entry: pf1.config.skills.per.journal, type: "JournalEntry" },
       subject: { skill: "per" },
-      speaker: ChatMessage.implementation.getSpeaker({ actor, token }),
+      speaker: ChatMessage.getSpeaker({ actor, token }),
       messageData: {
         system: {
           subject: { skill: "per" },

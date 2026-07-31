@@ -195,3 +195,23 @@ export const COMBAT_ERRORS = Object.freeze({
   NO_COMBAT: 1,
   NO_COMBATANT: 2,
 });
+
+/**
+ * Message Modes
+ *
+ * Foundry does not provide an enum anymore for core message modes.
+ *
+ * Actually this is `keyof typeof CONFIG.ChatMessage.modes` but that refuses to work.
+ *
+ * @hidden
+ * @internal
+ * @type {Record<MessageModeID, string>}
+ * @enum
+ */
+export const messageMode = Object.freeze({
+  public: "public",
+  gm: "gm",
+  blind: "blind",
+  self: "self",
+  ic: "ic",
+});

@@ -38,7 +38,7 @@ export const registerContainerItemTests = () => {
         await actor.delete();
 
         // Clean messages
-        await ChatMessage.implementation.deleteDocuments(messages.map((o) => o.id));
+        await ChatMessage.deleteDocuments(messages.map((o) => o.id));
 
         // Reset settings
         await game.settings.set("pf1", "units", settingUnits);
@@ -47,7 +47,7 @@ export const registerContainerItemTests = () => {
 
       describe("basic container item", () => {
         before(async () => {
-          items.container = await Item.implementation.create(
+          items.container = await Item.create(
             {
               name: "Some Container",
               type: "container",

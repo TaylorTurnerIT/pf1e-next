@@ -13,8 +13,8 @@ export async function command(command, message, comment, options) {
 
   let { speaker, rollData } = options;
 
-  speaker = speaker ?? ChatMessage.implementation.getSpeaker();
-  const actor = ChatMessage.implementation.getSpeakerActor(speaker);
+  speaker = speaker ?? ChatMessage.getSpeaker();
+  const actor = ChatMessage.getSpeakerActor(speaker);
   const token = actor?.token;
 
   try {
@@ -35,13 +35,13 @@ export async function command(command, message, comment, options) {
           flavor: comment,
           sound: CONFIG.sounds.dice,
           speaker,
-          rollMode: game.settings.get("core", "rollMode"),
           system: {
             healing: isHealing,
           },
         };
 
-        ChatMessage.implementation.create(messageData);
+        ChatMessage.applyMode(messageData, game.settings.get("core", "messageMode"));
+        ChatMessage.create(messageData);
       }
     }
   }

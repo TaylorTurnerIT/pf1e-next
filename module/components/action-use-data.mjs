@@ -75,7 +75,7 @@ export class ActionUseData {
    */
   message = null;
   /**
-   * Data to be passed to {@link ChatMessage.create}, excluding `content` rendered using {@link templateData} and {@link template}.
+   * Data to be passed to `ChatMessage.create`, excluding `content` rendered using {@link templateData} and {@link template}.
    */
   messageData = {};
   /**
@@ -131,12 +131,6 @@ export class ActionUseData {
    * @type {pf1.components.ChatAttack[]}
    */
   chatAttacks = [];
-  /**
-   * The roll mode to be used for the creation of the chat message.
-   *
-   * @defaultValue Value of `core.rollMode` setting.
-   */
-  rollMode;
   /**
    * Declares whether the action targets tokens.
    */
@@ -219,7 +213,7 @@ export class ActionUseData {
   /**
    * Active Configuration
    *
-   * @type {ActionFormData}
+   * @type {pf1.components.ActionUseConfiguration}
    */
   config = {};
   /**
@@ -247,7 +241,7 @@ export class ActionUseData {
   }
 
   constructor(action, useOptions, context) {
-    const { token, event, rollMode, chatMessage } = context;
+    const { token, event, messageMode, chatMessage } = context;
 
     useOptions.actionId = action.id;
 
@@ -258,7 +252,7 @@ export class ActionUseData {
     this.useOptions = useOptions;
     this.useTargets = action.hasTargets;
 
-    this.rollMode = rollMode;
+    this.messageMode = messageMode;
     this.chatMessage = chatMessage;
 
     this.dice = useOptions.dice || pf1.dice.D20RollPF.standardRoll;
@@ -326,5 +320,21 @@ export class ActionUseData {
       since: "PF1 vNEXT",
       until: "PF1 vNEXT+2",
     });
+  }
+
+  get rollMode() {
+    foundry.utils.logCompatibilityWarning("rollMode parameter is deprecated in favor of config.messageMode", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+    return this.config.messageMode;
+  }
+
+  set rollMode(v) {
+    foundry.utils.logCompatibilityWarning("rollMode parameter is deprecated in favor of config.messageMode", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+    this.config.messageMode = Roll._mapLegacyRollMode(v);
   }
 }

@@ -1231,6 +1231,17 @@ export class ItemPF extends foundry.documents.Item {
     // Basic template rendering data
     token ??= actor?.token;
 
+    // @deprecated
+    if (messageData.rollMode) {
+      foundry.utils.logCompatibilityWarning("rollMode parameter is deprecated in favor of messageMode", {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      });
+      messageData.messageMode ||= Roll._mapLegacyRollMode(messageData.rollMode);
+    }
+
+    messageData.messageMode ||= game.settings.get("core", "messageMode");
+
     const action = this.defaultAction;
     const rollData = action?.getRollData() ?? this.getRollData();
 
@@ -1302,7 +1313,7 @@ export class ItemPF extends foundry.documents.Item {
         type: "item",
         system,
         style: CONST.CHAT_MESSAGE_STYLES.OTHER,
-        speaker: ChatMessage.implementation.getSpeaker({ actor, token }),
+        speaker: ChatMessage.getSpeaker({ actor, token }),
         flags: {
           core: {
             canPopout: true,
@@ -1339,11 +1350,9 @@ export class ItemPF extends foundry.documents.Item {
     const content = await foundry.applications.handlebars.renderTemplate(hookData.template, templateData);
     messageData.content = await CONFIG.ux.TextEditor.enrichHTML(content, enrichOptions);
 
-    // Apply roll mode
-    messageData.rollMode ??= game.settings.get("core", "rollMode");
-    ChatMessage.implementation.applyRollMode(messageData, messageData.rollMode);
+    ChatMessage.applyMode(messageData, messageData.messageMode);
 
-    return ChatMessage.implementation.create(messageData);
+    return ChatMessage.create(messageData);
   }
 
   /* ----- GENERICS ----- */

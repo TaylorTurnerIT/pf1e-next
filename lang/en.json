@@ -3486,12 +3486,6 @@
     },
     "Chat": {
       "FocusReference": "Scroll to Referenced Message",
-      "Visibility": {
-        "Public": "Public",
-        "Private": "Private",
-        "Self": "Self",
-        "Blind": "Blind"
-      },
       "SummaryReplacement": "Display only summary in chat",
       "SummaryReplacementHint": "Display only summary in chat when action is used instead of the entire description.",
       "Buttons": {
@@ -4446,7 +4440,7 @@
         "BonusHint": "e.g. 1d6[Inspiration] + 2[Aid] + 1"
       },
       "Label": "Roll",
-      "Mode": "Roll Mode"
+      "Mode": "Message Mode"
     },
     "Heal": {
       "Label": "Healing",

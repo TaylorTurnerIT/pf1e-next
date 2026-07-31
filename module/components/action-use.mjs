@@ -57,11 +57,27 @@ export class ActionUse {
       token: { value: shared.token },
     });
 
+    this.#handleOptionDeprecations();
     this._initialize();
     this._configure();
     this._validate();
 
     this._addDeprecations();
+  }
+
+  /**
+   * Handle deprecations
+   */
+  #handleOptionDeprecations() {
+    const { useOptions } = this.shared;
+    if (useOptions.rollMode) {
+      // @deprecated
+      foundry.utils.logCompatibilityWarning("rollMode parameter is deprecated in favor of messageMode", {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      });
+      useOptions.messageMode = Roll._mapLegacyRollMode(useOptions.rollMode);
+    }
   }
 
   /**
@@ -125,7 +141,7 @@ export class ActionUse {
       slOffset: "0",
       // Misc
       areaTemplate: this.action.hasTemplate,
-      rollMode: this.shared.rollMode || game.settings.get("core", "rollMode"),
+      messageMode: useOptions.messageMode || game.settings.get("core", "messageMode"),
     };
 
     // Adjust area template usage if skipping
@@ -333,7 +349,7 @@ export class ActionUse {
   /**
    * Creates and renders an attack roll dialog, and returns a result.
    *
-   * @returns {Promise<ActionFormData | null>} - Attack dialog result or null if cancelled.
+   * @returns {Promise<boolean>} - False if cancelled, true otherwise
    */
   async promptUse() {
     return pf1.applications.ActionDialog.wait(this);
@@ -357,9 +373,6 @@ export class ActionUse {
     if (config.damageBonus) {
       this.shared.damageBonus.push(config.damageBonus);
     }
-
-    if (config.rollMode) this.shared.rollMode = config.rollMode;
-    if (config.skipAttacks) this.shared.skipAttacks = config.skipAttacks;
 
     // Range Penalty, if any
     if (config.rangePenalty && this.action.isRanged) {
@@ -948,13 +961,13 @@ export class ActionUse {
   async addAttacks() {
     const rollData = this.rollData;
 
-    const attackCountOffset = this.shared.skipAttacks ?? 0;
+    const atkSkips = this.shared.config.skipAttacks;
 
     for (const [index, atk] of this.shared.attacks.entries()) {
       // Combine conditional modifiers for attack and damage
       const conditionalParts = this._getConditionalParts(atk, { index });
 
-      rollData.attackCount = index + attackCountOffset;
+      rollData.attackCount = index + atkSkips;
 
       // Create attack object
       const attack = new pf1.components.ChatAttack(this.action, {
@@ -1429,7 +1442,7 @@ export class ActionUse {
 
     // Define fake chat message for DSN common visibility options for whole attack
     const messageData = {};
-    ChatMessage.implementation.applyRollMode(messageData, this.shared.rollMode);
+    ChatMessage.applyMode(messageData, this.shared.messageMode);
 
     // Generate dice groups for DSN
     /** @type {PoolTerm[]} */
@@ -1491,7 +1504,7 @@ export class ActionUse {
         image: this.action.img || this.item.img,
       },
       style: CONST.CHAT_MESSAGE_STYLES.OTHER,
-      rollMode: this.shared.rollMode,
+      messageMode: this.shared.messageMode,
     });
 
     templateData.attacks = this.shared.chatAttacks.map((o) => o.finalize());
@@ -1502,8 +1515,7 @@ export class ActionUse {
     // Set chat data
     foundry.utils.mergeObject(this.shared.messageData, {
       type: "action",
-      speaker: ChatMessage.implementation.getSpeaker({ actor, token }),
-      rollMode: this.shared.rollMode,
+      speaker: ChatMessage.getSpeaker({ actor, token }),
       system: {},
     });
 
@@ -2001,12 +2013,11 @@ export class ActionUse {
       metadata.action.description = await CONFIG.ux.TextEditor.enrichHTML(metadata.action.description, enrichOptions);
     }
 
-    // Apply roll mode
-    messageData.rollMode ??= game.settings.get("core", "rollMode");
-    ChatMessage.implementation.applyRollMode(messageData, messageData.rollMode);
+    this.shared.messageMode ||= game.settings.get("core", "messageMode");
+    ChatMessage.applyMode(messageData, this.shared.messageMode);
 
     /** @type {pf1.documents.ChatMessagePF<pf1.models.chat.ActionMessageModel>} */
-    const result = await ChatMessage.implementation.create(messageData);
+    const result = await ChatMessage.create(messageData);
 
     this.shared.message = result;
   }
@@ -2181,8 +2192,7 @@ export class ActionUse {
     // Show attack dialog, if appropriate
     if (!skipDialog) {
       const result = await this.promptUse();
-      // Stop if result is not an object (i.e. when closed is clicked on the dialog)
-      if (!result) {
+      if (result === false) {
         console.debug('PF1 | Action "%s (%s)" use cancelled in attack prompt.', this.item.name, this.action.name);
         return;
       }
@@ -2205,14 +2215,13 @@ export class ActionUse {
       }
     }
 
-    shared.skipAttacks ||= 0; // TODO: Move this to shared object initialization
-
     // Limit attacks to 1 if not full rounding
+    const atkSkips = shared.config.skipAttacks;
     if (!shared.fullAttack) {
-      shared.attacks = shared.attacks.slice(shared.skipAttacks, shared.skipAttacks + 1);
+      shared.attacks = shared.attacks.slice(atkSkips, atkSkips + 1);
     }
-    else if (shared.skipAttacks > 0) {
-      shared.attacks = shared.attacks.slice(shared.skipAttacks);
+    else if (atkSkips > 0) {
+      shared.attacks = shared.attacks.slice(atkSkips);
 
       // Remove the manyshot label if we've skipped the first attack
       if (shared.manyshot && shared.attacks.every((atk) => atk.type !== "manyshot")) {

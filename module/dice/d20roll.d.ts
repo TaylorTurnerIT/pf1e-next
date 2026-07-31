@@ -13,7 +13,7 @@ declare module "./d20roll.mjs" {
     speaker: object
   }
 
-  interface D20RollOptions extends D20RollConstructorOptions, Pick<pf1.dice.D20RollChatOptions, "rollMode"> {}
+  interface D20RollOptions extends D20RollConstructorOptions, Pick<pf1.dice.D20RollChatOptions, "messageMode"> {}
 
   export interface D20RollConstructorOptions extends RollTerm.EvaluationOptions, Pick<pf1.dice.D20RollChatOptions, "subject"> {
     /**
@@ -96,11 +96,11 @@ declare module "./d20roll.mjs" {
      */
     noSound?: boolean;
     /**
-     * The rollMode with which the chat message is created.
+     * The message mode with which the chat message is created.
      *
-     * @defaultValue `game.settings.get("core", "rollMode")`
+     * @defaultValue `game.settings.get("core", "messageMode")`
      */
-    rollMode?: string;
+    messageMode?: string;
     /**
      * Whether a chat message should be created.
      *
@@ -133,7 +133,7 @@ declare module "./d20roll.mjs" {
 
   export interface D20RollOptions
     extends Pick<D20RollConstructorOptions, "flavor" | "bonus" | "staticRoll" | "action">,
-      Pick<pf1.dice.D20RollChatOptions, "noSound" | "compendium" | "rollMode" | "subject" | "speaker"> {
+      Pick<pf1.dice.D20RollChatOptions, "noSound" | "compendium" | "messageMode" | "subject" | "speaker"> {
     /**
      * Data object the roll is evaluated against.
      *

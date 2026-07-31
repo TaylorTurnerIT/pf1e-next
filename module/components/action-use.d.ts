@@ -1,12 +1,12 @@
 export {};
 
-declare global {
-  /**
+declare module "./action-use.mjs" {
+    /**
    * Used by ActionUse#applyConfig() and ActionDialog
    *
-   * Commonly accessed via `shared.formData`
+   * Commonly accessed via `shared.config`
    */
-  type ActionFormData = {
+  type ActionUseConfiguration = {
     /**
      * d20 roll override
      */
@@ -55,9 +55,8 @@ declare global {
 
     areaTemplate: boolean;
   };
-}
 
-declare module "./action-use.mjs" {
+
   export type AttackAmmo = {
     /**
      * Ammo item ID

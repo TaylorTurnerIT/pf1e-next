@@ -2541,17 +2541,16 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    *
    * @category User
    * @param {object} options - Options
-   * @param {Event} [options.ev] - @deprecated
+   * @param {Event} [options.ev] - Deprecated in favor of `event`
    * @param {Event} [options.event] - Triggering event
    * @param {string} [options.actionId] - The ID of the action to use, defaults to the first action
    * @param {number} [options.cost=null] - Cost override. Replaces charge cost or slot cost as appropriate.
-   * @param {PointerEvent | null} [options.ev=null] - The event that triggered the use, if any
    * @param {boolean} [options.skipDialog=game.settings.get("pf1", "skipActionDialogs")] - Whether to skip the dialog for this action
    * @param {boolean} [options.chatMessage=true] - Whether to send a chat message for this action
    * @param {string} [options.dice=pf1.dice.D20RollPF.standardRoll] - The base dice to roll for this action
-   * @param {string} [options.rollMode] - The roll mode to use for the chat message
+   * @param {string} [options.messageMode] - The mode to use for the chat message
    * @param {pf1.documents.TokenDocumentPF} [options.token] - Token this action is for, if any.
-   * @param {UseOptions} [options] - Additional use options.
+   * @param {UseOptions} [options.useOptions] - Additional use options.
    * @throws {Error} - On some invalid inputs.
    * @throws {TypeError} - On values being wrong type
    * @returns {Promise<pf1.components.ActionUse | pf1.components.ActionUseData | void>} - Action use, shared data, or nothing.
@@ -2561,7 +2560,6 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     event = null,
     skipDialog = game.settings.get("pf1", "skipActionDialogs"),
     chatMessage = true,
-    rollMode = game.settings.get("core", "rollMode"),
     token = this.actor?.token,
     ...useOptions
   } = {}) {
@@ -2599,11 +2597,10 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
 
     if (event?.shiftKey) skipDialog = !skipDialog;
 
-    const scene = game.scenes.viewed;
-    if (scene) token ??= this.actor?.getDependentTokens({ scenes: [scene] })[0];
+    token ??= this.actor?.getActiveTokens(true, true)[0];
 
     // Prepare variables
-    const shared = new pf1.components.ActionUseData(this, useOptions, { event, token, rollMode, chatMessage });
+    const shared = new pf1.components.ActionUseData(this, useOptions, { event, token, chatMessage });
     await shared._prepare();
 
     return new pf1.components.ActionUse(shared).process({ skipDialog });

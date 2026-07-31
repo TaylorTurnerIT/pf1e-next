@@ -30,7 +30,7 @@ export const registerActorBasicTests = () => {
         const msgIds = messages.filter((msg) => msg instanceof pf1.documents.ChatMessagePF).map((msg) => msg.id);
 
         // Clean messages
-        ChatMessage.implementation.deleteDocuments(msgIds);
+        ChatMessage.deleteDocuments(msgIds);
       });
 
       describe("ActorPF basic rolls", () => {

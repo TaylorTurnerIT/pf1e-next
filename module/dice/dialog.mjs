@@ -17,7 +17,7 @@ export async function prompt(options = {}, context = {}) {
 
   options.classes ??= [];
 
-  const rollMode = options.rollMode || game.settings.get("core", "rollMode");
+  const messageMode = options.messageMode || game.settings.get("core", "messageMode");
   const template = options.template || "systems/pf1/templates/chat/roll-dialog.hbs";
 
   options.staticRoll ??= null;
@@ -27,8 +27,8 @@ export async function prompt(options = {}, context = {}) {
 
   const templateData = {
     check: true,
-    rollMode,
-    rollModes: CONFIG.Dice.rollModes,
+    messageMode,
+    messageModes: CONFIG.ChatMessage.modes,
     // TODO: Move this standard roll obfuscation to dialog handling
     d20: d20 === pf1.dice.D20RollPF.standardRoll ? "" : d20, // Do not show standard roll in the input field
     bonus: options.bonus,
@@ -109,8 +109,7 @@ export async function prompt(options = {}, context = {}) {
     foundry.utils.mergeObject(dialogData, options.dialogOptions);
   }
 
-  const result = await foundry.applications.api.DialogV2.wait(dialogData);
-  return result;
+  return foundry.applications.api.DialogV2.wait(dialogData);
 }
 
 /**

@@ -1789,9 +1789,10 @@ export class ActorPF extends foundry.documents.Actor {
   /**
    * Show defenses in chat
    *
+   * @deprecated - In favor of system functions
    * @category User
    * @param {object} [options={}] Additional options
-   * @param {string | null} [options.rollMode=null]   The roll mode to use for the roll; defaults to the user's current preference when `null`.
+   * @param {string | null} [options.messageMode]   The mode to use for the chat message; defaults to the user's current preference.
    * @param {pf1.documents.TokenDocumentPF} [options.token] Relevant token if any.
    * @throws {Error}
    * @returns {Promise<pf1.documents.ChatMessagePF | void>} - Created message
@@ -3157,7 +3158,7 @@ export class ActorPF extends foundry.documents.Actor {
       compendium: { entry: pf1.config.skills[skillId]?.journal ?? skl.journal, type: "JournalEntry" },
       subject: { skill: skillId },
       actions: skl.actions,
-      speaker: ChatMessage.implementation.getSpeaker({ actor: this, token }),
+      speaker: ChatMessage.getSpeaker({ actor: this, token }),
       messageData: {
         system: {
           subject: { skill: skillId },
@@ -3261,7 +3262,7 @@ export class ActorPF extends foundry.documents.Actor {
       parts,
       subject: { core: "bab" },
       flavor: _loc("PF1.Check", { type: _loc("PF1.BAB.Abbr") }),
-      speaker: ChatMessage.implementation.getSpeaker({ actor: this, token }),
+      speaker: ChatMessage.getSpeaker({ actor: this, token }),
     };
 
     if (Hooks.call("pf1PreActorRollBab", this, rollOptions) === false) return;
@@ -3457,7 +3458,7 @@ export class ActorPF extends foundry.documents.Actor {
       subject: { core: "cl", spellbook: bookId },
       flavor: _loc("PF1.CasterLevel.Check"),
       notes,
-      speaker: ChatMessage.implementation.getSpeaker({ actor: this, token }),
+      speaker: ChatMessage.getSpeaker({ actor: this, token }),
     };
 
     if (Hooks.call("pf1PreActorRollCl", this, rollOptions, bookId) === false) return;
@@ -3536,7 +3537,7 @@ export class ActorPF extends foundry.documents.Actor {
       flavor: _loc("PF1.Concentration.Check.Label"),
       notes,
       actions: pf1.registry.actions.concentration.contents,
-      speaker: ChatMessage.implementation.getSpeaker({ actor: this, token }),
+      speaker: ChatMessage.getSpeaker({ actor: this, token }),
     };
 
     if (Hooks.call("pf1PreActorRollConcentration", this, rollOptions, bookId) === false) return;
@@ -3593,7 +3594,7 @@ export class ActorPF extends foundry.documents.Actor {
    * @param {string | null} [options.bonus=null] - Formula for bonus to initiative
    * @param {pf1.documents.CombatantPF} [options.combatant=null] - Roll initiative for specific combatant.
    * @param {boolean} [options.skipDialog] - Skip roll dialog
-   * @param {string} [options.rollMode] - Roll mode override
+   * @param {string} [options.messageMode] - Message mode override
    * @param {boolean} [options.updateCombat] - Update combat and/or combatant automatically. Setting this false disables also createCombatants.
    * @param {boolean} [options.createCombatants=true] - Create Combatant entries for tokens associated with this actor if none exist.
    * @param {boolean} [options.rerollInitiative=false] - Reroll initiative for existing Combatants
@@ -3692,7 +3693,7 @@ export class ActorPF extends foundry.documents.Actor {
       subject: { core: "init" },
       flavor: _loc("PF1.Initiative.Label"),
       notes,
-      speaker: ChatMessage.implementation.getSpeaker({
+      speaker: ChatMessage.getSpeaker({
         actor: this,
         token,
         alias: combatant?.name, // Combatant name can differ from token name, so alias is needed here
@@ -3720,36 +3721,6 @@ export class ActorPF extends foundry.documents.Actor {
       if (formData === null) return;
       rollOptions.formData = formData;
     }
-
-    /*
-    const template = "systems/pf1/templates/chat/roll-dialog.hbs";
-    const dialogData = { d20, check, bonus, rollMode, rollModes: CONFIG.Dice.rollModes };
-
-    // Show dialog
-    // TODO: Use D20RollPF's prompt instead
-    return foundry.applications.api.DialogV2.wait({
-      window: {
-        icon: "fa-solid fa-dice-d20",
-        title:
-          (name ? name + " – " : "") +
-          _loc("PF1.Check", { type: _loc("PF1.Initiative.Label") }),
-      },
-      position: { width: 420 },
-      content: await foundry.applications.handlebars.renderTemplate(template, dialogData),
-      buttons: [
-        {
-          action: "roll",
-          default: true,
-          icon: "fa-solid fa-dice-d20",
-          label: _loc("PF1.Roll.Label"),
-          callback: (event, button) => new foundry.applications.ux.FormDataExtended(button.form).object,
-        },
-      ],
-      close: () => null,
-      classes: ["pf1", "roll-prompt", "roll-initiative"],
-      subject: { core: "init" },
-    });
-    */
 
     const validChanges = this.changes.filter((c) => c.isActive && c.target === "init");
     const changes = getHighestChanges(validChanges);
@@ -3877,7 +3848,7 @@ export class ActorPF extends foundry.documents.Actor {
       flavor: _loc("PF1.Check", { type: label }),
       subject: { ability: abilityId },
       notes,
-      speaker: ChatMessage.implementation.getSpeaker({ actor: this, token }),
+      speaker: ChatMessage.getSpeaker({ actor: this, token }),
       actions: Object.values(pf1.registry.actions.ability.getAbility(abilityId)),
       action: options.action,
     };

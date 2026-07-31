@@ -836,7 +836,7 @@ const _onPointerEnter = (event) => {
   const { scene: sceneId, token: tokenId } = msg.speaker;
 
   /** @type {pf1.documents.ActorPF} */
-  const actor = ChatMessage.implementation.getSpeakerActor(msg.speaker);
+  const actor = ChatMessage.getSpeakerActor(msg.speaker);
 
   /** @type {pf1.canvas.TokenPF | pf1.documents.TokenDocumentPF} */
   let token = actor?.token ?? game.scenes.get(sceneId)?.tokens.get(tokenId) ?? actor?.getActiveTokens()[0];

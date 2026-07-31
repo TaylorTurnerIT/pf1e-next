@@ -110,7 +110,7 @@ export class Actions {
     const actor = Actions._getActor(uuid);
 
     try {
-      await actor.displayDefenseCard({ rollMode: "selfroll" });
+      await actor.displayDefenseCard({ messageMode: pf1.const.messageMode.self });
     }
     catch (err) {
       ui.notifications.error("PF1.Error.NoDefenseCard", { localize: true, console: false });

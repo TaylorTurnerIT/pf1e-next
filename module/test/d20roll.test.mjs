@@ -180,7 +180,7 @@ export function registerD20RollTests() {
             const message = await roll.toMessage(
               {},
               {
-                rollMode: "selfroll",
+                messageMode: "self",
                 subject: { test: true },
                 noSound: true,
               },

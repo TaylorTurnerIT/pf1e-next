@@ -535,7 +535,7 @@ export class VehicleModel extends BaseActorModel {
       flavor: _loc("PF1.SavingThrow.RollLabel", { save: saveLabel }),
       subject: { save: savingThrowId },
       notes,
-      speaker: ChatMessage.implementation.getSpeaker({ actor: this, token }),
+      speaker: ChatMessage.getSpeaker({ actor: this, token }),
     };
 
     if (Hooks.call("pf1PreActorRollSave", this.parent, rollOptions, savingThrowId) === false) return;
@@ -561,13 +561,25 @@ export class VehicleModel extends BaseActorModel {
    * Show defenses in chat
    *
    * @param {object} [options={}] Additional options
-   * @param {string | null} [options.rollMode=null]   The roll mode to use for the roll; defaults to the user's current preference when `null`.
+   * @param {string | null} [options.messageMode]   The roll mode to use for the roll; defaults to the user's current preference.
    * @param {pf1.documents.TokenDocumentPF} [options.token] Relevant token if any.
    * @returns {Promise<pf1.documents.ChatMessagePF | void>} - Created message
    */
-  async displayDefenseCard({ rollMode = null, token } = {}) {
+  async displayDefenseCard({ messageMode = null, token, ...deprecatedOptions } = {}) {
     const actor = this.parent;
     if (!actor.isOwner) throw new Error("Not owner");
+
+    token ??= actor.token;
+
+    // @deprecated
+    if (deprecatedOptions.rollMode) {
+      foundry.utils.logCompatibilityWarning("rollMode parameter is deprecated in favor of messageMode", {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      });
+      messageMode ||= Roll._mapLegacyRollMode(deprecatedOptions.rollMode);
+    }
+    messageMode ||= game.settings.get("core", "messageMode");
 
     const rollData = actor.getRollData();
 
@@ -583,9 +595,6 @@ export class VehicleModel extends BaseActorModel {
       abilityDamage: _loc("PF1.AbilityScore.Damage"),
       abilityDrain: _loc("PF1.AbilityScore.Drain"),
     };
-
-    // Get actor's token
-    token ??= actor.token;
 
     // Create message
     const templateData = {
@@ -614,15 +623,13 @@ export class VehicleModel extends BaseActorModel {
       },
     };
 
-    rollMode ||= game.settings.get("core", "rollMode");
-
     const messageData = {
       content: await foundry.applications.handlebars.renderTemplate(
         "systems/pf1/templates/chat/defense-card-vehicle.hbs",
         templateData,
       ),
-      speaker: ChatMessage.implementation.getSpeaker({ actor, token }),
-      rollMode,
+      speaker: ChatMessage.getSpeaker({ actor, token }),
+      messageMode,
       system: {
         subject: { info: "defenses" },
       },
@@ -633,10 +640,9 @@ export class VehicleModel extends BaseActorModel {
       },
     };
 
-    // Apply roll mode
-    ChatMessage.implementation.applyRollMode(messageData, rollMode);
+    ChatMessage.applyMode(messageData, messageMode);
 
-    return ChatMessage.implementation.create(messageData);
+    return ChatMessage.create(messageData);
   }
 
   /**

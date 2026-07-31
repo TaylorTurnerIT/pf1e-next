@@ -205,7 +205,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
 
     // By default hide NPCs for GMs
     if (!this.actor.hasPlayerOwner) {
-      this.levelUp.visibility = CONST.DICE_ROLL_MODES.PRIVATE;
+      this.levelUp.visibility = pf1.const.messageMode.gm;
     }
 
     this._initSimulacra();
@@ -557,13 +557,13 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
       case "footer":
         // Hopefully eventually obsoleted: https://github.com/foundryvtt/foundryvtt/issues/8856
         context.visibilityOptions = {
-          publicroll: "PF1.Chat.Visibility.Public",
-          gmroll: "PF1.Chat.Visibility.Private",
-          blindroll: "PF1.Chat.Visibility.Blind",
-          selfroll: "PF1.Chat.Visibility.Self",
+          [pf1.const.messageMode.public]: "CHAT.MODES.public",
+          [pf1.const.messageMode.gm]: "CHAT.MODES.gm",
+          [pf1.const.messageMode.blind]: "CHAT.MODES.blind",
+          [pf1.const.messageMode.self]: "CHAT.MODES.self",
         };
         // Disallow self roll for non-GMs.
-        if (!game.user.isGM) delete context.visibilityOptions.selfroll;
+        if (!game.user.isGM) delete context.visibilityOptions[pf1.const.messageMode.self];
         break;
       case "summary":
         context.useBackgroundSkills = this.#useBackgroundSkills;
@@ -1457,19 +1457,18 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
         templateData,
       ),
       style: CONST.CHAT_MESSAGE_STYLES.OTHER,
-      speaker: ChatMessage.implementation.getSpeaker({ actor: this.actor, token: this.#token }),
+      speaker: ChatMessage.getSpeaker({ actor: this.actor, token: this.#token }),
       rolls,
       system: {
         subject: { class: "levelUp" },
       },
     };
 
-    let rollMode = this.levelUp.visibility || game.settings.get("core", "rollMode");
+    let msgMode = this.levelUp.visibility || game.settings.get("core", "messageMode");
     // Prevent self message from non-GMs.
-    if (!game.user.isGM && rollMode === CONST.DICE_ROLL_MODES.SELF) rollMode = CONST.DICE_ROLL_MODES.PRIVATE;
+    if (!game.user.isGM && msgMode === pf1.const.messageMode.self) msgMode = pf1.const.messageMode.gm;
 
-    ChatMessage.implementation.applyRollMode(messageData, rollMode);
-
-    return ChatMessage.implementation.create(messageData);
+    ChatMessage.applyMode(messageData, msgMode);
+    return ChatMessage.create(messageData);
   }
 }

@@ -27,11 +27,11 @@ declare module "./dialog.mjs" {
     dialogOptions?: object;
 
     /**
-     * The rollMode that is preselected in the dialog
+     * The mode that is preselected in the dialog
      *
-     * @defaultValue `game.settings.get("core", "rollMode")`
+     * @defaultValue `game.settings.get("core", "messageMode")`
      */
-    rollMode?: string;
+    messageMode?: string;
 
     /**
      * The roll formula to use for the roll.
@@ -68,7 +68,7 @@ declare module "./dialog.mjs" {
     };
   };
 
-  type PromptFormData = Pick<PromptOptions, "bonus" | "action" | "rollMode"> & {
+  type PromptFormData = Pick<PromptOptions, "bonus" | "action" | "messageMode"> & {
     /**
      * Check override of the d20 roll.
      */

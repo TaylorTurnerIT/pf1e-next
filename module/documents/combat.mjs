@@ -53,8 +53,7 @@ export class CombatPF extends foundry.documents.Combat {
    * @param {string[]} ids Combatant IDs to roll initiative for.
    * @param {object} [options] - Additional options
    * @param {boolean} [options.reroll=false] - Is this a reroll?
-   * @param {string} [options.rollMode] - Roll mode override (deprecated).
-   * @param {string} [options.messageMode] - Roll mode override.
+   * @param {string} [options.messageMode] - Message mode override.
    * @param {boolean} [options.updateTurn] - Adjust current turn if the new init would shift it
    * @param {object} [options.messageOptions={}] - Additional data for created chat message
    * @param {boolean} [options.skipDialog=null] - Skip roll dialog
@@ -64,14 +63,21 @@ export class CombatPF extends foundry.documents.Combat {
    */
   async rollInitiative(
     ids,
-    { event, skipDialog = null, updateTurn = true, rollMode = null, messageOptions = {}, reroll = false } = {},
+    { event, skipDialog = null, updateTurn = true, messageMode = null, messageOptions = {}, reroll = false, ...deprecatedOptions } = {},
   ) {
     ids = Array.isArray(ids) ? ids : [ids];
 
     skipDialog ??= pf1.utils.internal.getSkipDialog("skipRollDialogs", event?.shiftKey);
 
-    messageOptions.messageMode = rollMode || game.settings.get("core", "messageMode");
-    messageOptions.messageMode = Roll._mapLegacyRollMode(messageOptions.messageMode);
+    if (deprecatedOptions.rollMode) {
+      foundry.utils.logCompatibilityWarning("rollMode parameter is deprecated in favor of messageMode", {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      });
+      messageMode ??= Roll._mapLegacyRollMode(deprecatedOptions.rollMode);
+    }
+
+    messageOptions.messageMode = messageMode || game.settings.get("core", "messageMode");
 
     const updates = [];
     const messages = [];
@@ -94,13 +100,13 @@ export class CombatPF extends foundry.documents.Combat {
         token: combatant.token,
         combatant,
         chatMessage: false,
-        rollMode: messageOptions.rollMode,
+        messageMode: messageOptions.messageMode,
       };
 
       // Hide initiative rolls for hidden combatants, unless explicit roll mode was requested
       const isHidden = combatant.token?.hidden || combatant.hidden;
-      if (isHidden && !rollMode && ["roll", CONST.DICE_ROLL_MODES.PUBLIC, "public"].includes(rollOptions.rollMode)) {
-        rollOptions.rollMode = CONST.DICE_ROLL_MODES.PRIVATE;
+      if (isHidden && !messageMode && [pf1.const.messageMode.public].includes(rollOptions.messageMode)) {
+        rollOptions.messageMode = pf1.const.messageMode.gm;
       }
 
       const result = await combatant.actor.rollInitiative(rollOptions);
@@ -124,7 +130,7 @@ export class CombatPF extends foundry.documents.Combat {
     if (!updateTurn) updateOptions.combatTurn = this.turn;
     await this.updateEmbeddedDocuments("Combatant", updates, updateOptions);
 
-    await ChatMessage.implementation.create(messages);
+    await ChatMessage.create(messages);
 
     return this;
   }

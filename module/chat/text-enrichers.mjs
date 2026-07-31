@@ -275,7 +275,7 @@ export function createElement({ icon, click = false, drag = false, handler, opti
 function getSpeaker(target, message) {
   const speaker = getSpeakerData(target, message);
   if (!speaker) return;
-  return ChatMessage.implementation.getSpeakerActor(speaker);
+  return ChatMessage.getSpeakerActor(speaker);
 }
 
 /**

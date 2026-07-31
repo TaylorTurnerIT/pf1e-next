@@ -5220,6 +5220,10 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     this.window.controls.before(editToggle);
   }
 
+  /**
+   * @experimental
+   * @type {pf1.documents.TokenDocumentPF | undefined}
+   */
   get activeToken() {
     return this.actor.token ?? this.actor.getActiveTokens(true, true)[0];
   }

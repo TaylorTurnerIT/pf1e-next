@@ -35,7 +35,7 @@ export const registerActorItemAttackTests = () => {
         // Ensure deletion happens for valid targets no matter if the tests return something else
         const msgIds = messages.filter((msg) => msg instanceof ChatMessage).map((msg) => msg.id);
 
-        await ChatMessage.implementation.deleteDocuments(msgIds);
+        await ChatMessage.deleteDocuments(msgIds);
       });
 
       describe("longsword", () => {

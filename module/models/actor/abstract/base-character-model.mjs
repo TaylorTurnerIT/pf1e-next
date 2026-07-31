@@ -2783,7 +2783,7 @@ export class BaseCharacterModel extends BaseActorModel {
       flavor: _loc("PF1.SavingThrow.RollLabel", { save: label }),
       subject: { save: saveId },
       notes,
-      speaker: ChatMessage.implementation.getSpeaker({ actor, token }),
+      speaker: ChatMessage.getSpeaker({ actor, token }),
     };
 
     // Roll saving throw
@@ -2869,16 +2869,27 @@ export class BaseCharacterModel extends BaseActorModel {
    * Show defenses in chat
    *
    * @param {object} [options={}] Additional options
-   * @param {string | null} [options.rollMode=null]   The roll mode to use for the roll; defaults to the user's current preference when `null`.
+   * @param {string | null} [options.messageMode] - The chat message mode; defaults to the user's current preference.
    * @param {pf1.documents.TokenDocumentPF} [options.token] Relevant token if any.
    * @returns {Promise<pf1.documents.ChatMessagePF | void>} - Created message
    */
-  async displayDefenseCard({ rollMode = null, token } = {}) {
+  async displayDefenseCard({ messageMode = null, token, ...deprecatedOptions } = {}) {
     const actor = this.parent;
 
     if (!actor.isOwner) {
       return void ui.notifications.warn("PF1.Error.NoActorPermissionAlt", { format: { name: actor.name } });
     }
+
+    if (deprecatedOptions.rollMode) {
+      foundry.utils.logCompatibilityWarning("rollMode parameter is deprecated in favor of messageMode", {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      });
+      messageMode ||= Roll._mapLegacyRollMode(deprecatedOptions.rollMode);
+    }
+
+    messageMode ||= game.settings.get("core", "messageMode");
+
     const rollData = actor.getRollData();
 
     const formatTextNotes = (notes) => notes?.split(/[\n\r]+/).map((text) => ({ text })) ?? [];
@@ -2983,15 +2994,13 @@ export class BaseCharacterModel extends BaseActorModel {
       };
     }
 
-    rollMode ||= game.settings.get("core", "rollMode");
-
     const messageData = {
       content: await foundry.applications.handlebars.renderTemplate(
         "systems/pf1/templates/chat/defense-card.hbs",
         templateData,
       ),
-      speaker: ChatMessage.implementation.getSpeaker({ actor, token }),
-      rollMode,
+      speaker: ChatMessage.getSpeaker({ actor, token }),
+      messageMode,
       system: {
         subject: { info: "defenses" },
       },
@@ -3002,10 +3011,9 @@ export class BaseCharacterModel extends BaseActorModel {
       },
     };
 
-    // Apply roll mode
-    ChatMessage.implementation.applyRollMode(messageData, rollMode);
+    ChatMessage.applyMode(messageData, messageMode);
 
-    return ChatMessage.implementation.create(messageData);
+    return ChatMessage.create(messageData);
   }
 
   /**

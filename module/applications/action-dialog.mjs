@@ -310,8 +310,6 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
       item,
       action,
       config: pf1.config,
-      rollMode: game.settings.get("core", "rollMode"),
-      rollModes: CONFIG.Dice.rollModes,
       hasAttack,
       hasDamage,
       hasDamageAbility: hasDamage && !!action.ability?.damage,
@@ -355,6 +353,9 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
           entries: [],
           empty: false,
         },
+      },
+      choices: {
+        messageModes: CONFIG.ChatMessage.modes,
       },
     };
 
@@ -1197,7 +1198,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
 
     this.#controller?.abort();
 
-    this.#resolvers.resolve(null);
+    this.#resolvers.resolve(false);
   }
 
   /**

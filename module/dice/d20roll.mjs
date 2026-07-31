@@ -523,8 +523,8 @@ export class D20RollPF extends RollPF {
   }
 
   /**
-   * Transform this roll into a {@link ChatMessage} displaying the result.
-   * This function can either create a ChatMessage (by default) or return the data object that would be used to create one.
+   * Transform this roll into a `ChatMessage` displaying the result.
+   * This function can either create a `ChatMessage` (by default) or return the data object that would be used to create one.
    *
    * @param {object} messageData - The data object to use when creating the message
    * @param {pf1.dice.D20RollChatOptions} options - Additional options which configure how the message is created
@@ -571,7 +571,16 @@ export class D20RollPF extends RollPF {
       }
     }
 
-    const rollMode = options.rollMode || game.settings.get("core", "rollMode");
+    // @deprecated
+    if (options.rollMode) {
+      foundry.utils.logCompatibilityWarning("rollMode parameter is deprecated in favor of messageMode", {
+        since: "PF1 vNEXT",
+        until: "PF1 vNEXT+1",
+      });
+      options.messageMode ??= Roll._mapLegacyRollMode(options.rollMode);
+    }
+
+    const messageMode = options.messageMode || game.settings.get("core", "messageMode");
 
     messageData = foundry.utils.mergeObject(
       {
@@ -616,12 +625,10 @@ export class D20RollPF extends RollPF {
       foundry.utils.setProperty(messageData, "system.combat", game.combat.id);
     }
 
-    const message = new ChatMessage.implementation(messageData);
-    if (rollMode) message.applyRollMode(rollMode);
-    messageData = message.toObject();
+    ChatMessage.applyMode(messageData, messageMode);
 
     if (options.create ?? true) {
-      return ChatMessage.implementation.create(messageData);
+      return ChatMessage.create(messageData);
     }
     else {
       return messageData;
@@ -677,7 +684,7 @@ export class D20RollPF extends RollPF {
  *   parts: [`${actor.system.attributes.bab.total}[BAB]`], // Use the actor's BAB
  *   dice: "2d20kh", // Roll 2 d20s and keep the highest
  *   bonus: "2[Good Behavior]", // Add a static bonus of 2
- *   rollMode: "gmroll", // Make roll only visible to user and GM
+ *   messageMode: "gm", // Make roll only visible to user and GM
  * });
  * ```
  * @param {Partial<D20RollOptions>} [options] - Options
@@ -702,7 +709,7 @@ export async function d20Roll(options = {}) {
     properties,
   } = options;
 
-  let { action, bonus = "", rollMode, formData } = options;
+  let { action, bonus = "", messageMode, formData } = options;
 
   const formula = [dice, ...parts].join(" + ");
 
@@ -716,7 +723,7 @@ export async function d20Roll(options = {}) {
   if (formData) {
     roll._processDialogResult(formData);
 
-    rollMode = formData.rollMode;
+    messageMode = formData.messageMode;
     bonus = formData.bonus;
   }
 
@@ -731,7 +738,7 @@ export async function d20Roll(options = {}) {
       ...messageData,
       speaker,
     },
-    { create: chatMessage, noSound, notes, properties, compendium, subject, dc, reference, rollMode },
+    { create: chatMessage, noSound, notes, properties, compendium, subject, dc, reference, messageMode },
   );
 
   return {
