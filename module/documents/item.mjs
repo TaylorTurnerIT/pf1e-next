@@ -1348,6 +1348,10 @@ export class ItemPF extends foundry.documents.Item {
     const content = await foundry.applications.handlebars.renderTemplate(hookData.template, templateData);
     messageData.content = await CONFIG.ux.TextEditor.enrichHTML(content, enrichOptions);
 
+    // Prevent IC message mode
+    if (messageData.messageMode === pf1.const.messageMode.ic)
+      messageData.messageMode = pf1.const.messageMode.public;
+
     ChatMessage.applyMode(messageData, messageData.messageMode);
 
     return ChatMessage.create(messageData);

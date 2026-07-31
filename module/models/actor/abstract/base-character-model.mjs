@@ -3011,6 +3011,10 @@ export class BaseCharacterModel extends BaseActorModel {
       },
     };
 
+    // Prevent IC message mode
+    if (messageMode === pf1.const.messageMode.ic)
+      messageMode = pf1.const.messageMode.public;
+
     ChatMessage.applyMode(messageData, messageMode);
 
     return ChatMessage.create(messageData);

@@ -241,7 +241,7 @@ export class ActionUseData {
   }
 
   constructor(action, useOptions, context) {
-    const { token, event, messageMode, chatMessage } = context;
+    const { token, event, chatMessage } = context;
 
     useOptions.actionId = action.id;
 
@@ -252,7 +252,6 @@ export class ActionUseData {
     this.useOptions = useOptions;
     this.useTargets = action.hasTargets;
 
-    this.messageMode = messageMode;
     this.chatMessage = chatMessage;
 
     this.dice = useOptions.dice || pf1.dice.D20RollPF.standardRoll;

@@ -1468,6 +1468,10 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     // Prevent self message from non-GMs.
     if (!game.user.isGM && msgMode === pf1.const.messageMode.self) msgMode = pf1.const.messageMode.gm;
 
+    // Prevent IC message mode
+    if (msgMode === pf1.const.messageMode.ic)
+      msgMode = pf1.const.messageMode.public;
+
     ChatMessage.applyMode(messageData, msgMode);
     return ChatMessage.create(messageData);
   }

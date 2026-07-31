@@ -40,7 +40,13 @@ export async function command(command, message, comment, options) {
           },
         };
 
-        ChatMessage.applyMode(messageData, game.settings.get("core", "messageMode"));
+        let msgMode = game.settings.get("core", "messageMode");
+
+        // Prevent IC message mode
+        if (msgMode === pf1.const.messageMode.ic)
+          msgMode = pf1.const.messageMode.public;
+
+        ChatMessage.applyMode(messageData, msgMode);
         ChatMessage.create(messageData);
       }
     }

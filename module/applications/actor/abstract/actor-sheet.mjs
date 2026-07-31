@@ -2792,6 +2792,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
     const itemId = target.closest(".item[data-item-id]").dataset.itemId;
 
+    /** @type {pf1.documents.ItemPF} */
     const item = this.actor.items.get(itemId);
 
     return item.displayCard(undefined, { token: this.activeToken });

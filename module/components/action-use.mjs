@@ -1441,8 +1441,10 @@ export class ActionUse {
     if (!game.dice3d?.isEnabled()) return;
 
     // Define fake chat message for DSN common visibility options for whole attack
-    const messageData = {};
-    ChatMessage.applyMode(messageData, this.shared.messageMode);
+    const messageData = {
+      speaker: ChatMessage.getSpeaker({ actor: this.actor, token: this.token ?? this.actor?.token }),
+    };
+    ChatMessage.applyMode(messageData, this.shared.config.messageMode);
 
     // Generate dice groups for DSN
     /** @type {PoolTerm[]} */
@@ -1503,8 +1505,6 @@ export class ActionUse {
       header: {
         image: this.action.img || this.item.img,
       },
-      style: CONST.CHAT_MESSAGE_STYLES.OTHER,
-      messageMode: this.shared.messageMode,
     });
 
     templateData.attacks = this.shared.chatAttacks.map((o) => o.finalize());
@@ -1515,6 +1515,7 @@ export class ActionUse {
     // Set chat data
     foundry.utils.mergeObject(this.shared.messageData, {
       type: "action",
+      style: CONST.CHAT_MESSAGE_STYLES.OTHER,
       speaker: ChatMessage.getSpeaker({ actor, token }),
       system: {},
     });
@@ -1709,9 +1710,9 @@ export class ActionUse {
     if (!identified) {
       metadata.item.identified = identified;
       metadata.item.name = this.item._source.name || this.item.name;
-      metadata.item.description = itemChatData.identifiedDescription;
+      // metadata.item.description = itemChatData.identifiedDescription;
       metadata.action.name = this.action.name;
-      metadata.action.description = itemChatData.actionDescription;
+      // metadata.action.description = itemChatData.actionDescription;
     }
 
     messageData.system = metadata;
@@ -2007,15 +2008,17 @@ export class ActionUse {
     // TODO: @Embed descriptions instead of copying
     const metadata = messageData.system;
     if (metadata.item?.description) {
-      metadata.item.description = await CONFIG.ux.TextEditor.enrichHTML(metadata.item.description, enrichOptions);
+      // metadata.item.description = await CONFIG.ux.TextEditor.enrichHTML(metadata.item.description, enrichOptions);
     }
     if (metadata.action?.description) {
-      metadata.action.description = await CONFIG.ux.TextEditor.enrichHTML(metadata.action.description, enrichOptions);
+      // metadata.action.description = await CONFIG.ux.TextEditor.enrichHTML(metadata.action.description, enrichOptions);
     }
 
-    this.shared.messageMode ||= game.settings.get("core", "messageMode");
-    ChatMessage.applyMode(messageData, this.shared.messageMode);
+    // Prevent IC message mode
+    if (this.shared.config.messageMode === pf1.const.messageMode.ic)
+      this.shared.config.messageMode = pf1.const.messageMode.public;
 
+    ChatMessage.applyMode(messageData, this.shared.config.messageMode);
     /** @type {pf1.documents.ChatMessagePF<pf1.models.chat.ActionMessageModel>} */
     const result = await ChatMessage.create(messageData);
 

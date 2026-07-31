@@ -580,8 +580,6 @@ export class D20RollPF extends RollPF {
       options.messageMode ??= Roll._mapLegacyRollMode(options.rollMode);
     }
 
-    const messageMode = options.messageMode || game.settings.get("core", "messageMode");
-
     messageData = foundry.utils.mergeObject(
       {
         type: "check",
@@ -624,6 +622,11 @@ export class D20RollPF extends RollPF {
     if (actor && game.combat?.combatants.some((c) => c.actor === actor)) {
       foundry.utils.setProperty(messageData, "system.combat", game.combat.id);
     }
+
+    let messageMode = options.messageMode || game.settings.get("core", "messageMode");
+    // Prevent IC message mode
+    if (messageMode === pf1.const.messageMode.ic)
+      messageMode = pf1.const.messageMode.public;
 
     ChatMessage.applyMode(messageData, messageMode);
 
