@@ -306,8 +306,8 @@ export class ActionUseData {
   /**
    * @deprecated
    */
-  set hideChat(v) {
-    this.chatMessage = !v;
+  set hideChat(hide) {
+    this.chatMessage = hide === false;
   }
 
   /**
@@ -319,6 +319,7 @@ export class ActionUseData {
       since: "PF1 vNEXT",
       until: "PF1 vNEXT+2",
     });
+    return this.chatMessage === false;
   }
 
   get rollMode() {

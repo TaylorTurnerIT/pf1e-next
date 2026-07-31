@@ -1291,7 +1291,10 @@ export class PhysicalItemModel extends ActionItemModel {
 
       if (container) {
         const elem = document.createElement("section");
-        elem.classList.add("description-body");
+        elem.classList.add(
+          "description-body",
+          identified ? "identified-info" : "public-info",
+        );
         elem.innerHTML = bodyContent;
 
         bodyContent = elem.outerHTML;
@@ -1299,6 +1302,18 @@ export class PhysicalItemModel extends ActionItemModel {
     }
 
     return bodyContent;
+  }
+
+  /** @inheritDoc */
+  async getChatData(options) {
+    const result = await super.getChatData(options);
+
+    if (this.isBroken) {
+      const commonTags = result.properties.find((p) => p.id === "common");
+      commonTags.push({ text: _loc("PF1.Broken") });
+    }
+
+    return result;
   }
 
   /**

@@ -1214,6 +1214,8 @@ export class ItemPF extends foundry.documents.Item {
    *
    * @todo Move functionality to data models
    *
+   * @todo - Move to datamodels
+   * @deprecated
    * @category User
    * @param {object} [messageData={}] - Optional data that will be merged into the message data.
    * @param {object} [options=[]] Additional options.
@@ -1772,6 +1774,15 @@ export class ItemPF extends foundry.documents.Item {
       }
     }
 
+    const enrichOptions = {
+      ...options,
+      custom: false,
+      rolls: false,
+      links: false,
+      documents: false,
+      secrets: false,
+    };
+
     const content = await this.getDescription({
       header: false,
       identified: false,
@@ -1780,12 +1791,12 @@ export class ItemPF extends foundry.documents.Item {
     });
     if (content) {
       const tempBody = document.createElement("div");
-      tempBody.innerHTML = await foundry.applications.ux.TextEditor.implementation.enrichHTML(content, options);
+      tempBody.innerHTML = await foundry.applications.ux.TextEditor.implementation.enrichHTML(content, enrichOptions);
       template.content.append(...tempBody.childNodes);
     }
 
     // Append identified description if it can be shown
-    if (this.system.isPhysical && this.system.showIdentified && this.system.description.identified) {
+    if (this.system.isPhysical && this.system.showIdentified && this.system.description.value) {
       const blockQuote = document.createElement("blockquote");
       blockQuote.className = "identified-properties";
       const identifiedDescription = await this.getDescription({
@@ -1799,10 +1810,23 @@ export class ItemPF extends foundry.documents.Item {
       if (identifiedDescription.length) {
         blockQuote.innerHTML = await foundry.applications.ux.TextEditor.implementation.enrichHTML(
           identifiedDescription,
-          options,
+          enrichOptions,
         );
 
-        template.content.lastElementChild.append(blockQuote);
+        // Add header
+        const header = document.createElement("header");
+        header.classList.add("description-header");
+        const h3 = document.createElement("h3");
+        h3.textContent = _loc("PF1.Identified.Description");
+        header.prepend(h3);
+        header.insertAdjacentHTML(
+          "beforeend",
+          `<div class="description-metadata"><i class="fa-solid fa-user-secret" inert></i></div>`,
+        );
+        blockQuote.prepend(header);
+
+        template.content.lastElementChild
+          .append(blockQuote);
       }
     }
 

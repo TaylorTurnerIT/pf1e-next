@@ -1607,15 +1607,18 @@ export class ActionUse {
     }
 
     // Parse template data
-    const identified = Boolean(this.shared.rollData.item?.identified ?? true);
+    const identified = this.item.system.identified !== false;
     const name = identified ? `${this.item.name} (${this.action.name})` : this.item.getName(true);
     Object.assign(templateData, {
+      name,
       tokenUuid: token?.uuid,
       actionId: this.action?.id,
       extraText,
       identified,
-      name,
-      description: identified ? itemChatData.identifiedDescription : itemChatData.unidentifiedDescription,
+      description: {
+        normal: itemChatData.unidentifiedDescription,
+        identified: itemChatData.identifiedDescription,
+      },
       summaryOnly: itemChatData.summaryOnly,
       summary: itemChatData.summary,
       actionDescription: itemChatData.actionDescription,
@@ -1707,12 +1710,14 @@ export class ActionUse {
     }
 
     // TODO: Do not store these things in the message itself.
-    if (!identified) {
+    if (identified === false) {
       metadata.item.identified = identified;
       metadata.item.name = this.item._source.name || this.item.name;
-      // metadata.item.description = itemChatData.identifiedDescription;
       metadata.action.name = this.action.name;
-      // metadata.action.description = itemChatData.actionDescription;
+      if (itemChatData.identifiedDescription)
+        metadata.item.description = itemChatData.identifiedDescription;
+      if (itemChatData.actionDescription)
+        metadata.action.description = itemChatData.actionDescription;
     }
 
     messageData.system = metadata;
@@ -1986,13 +1991,22 @@ export class ActionUse {
     if (Hooks.call("pf1PreDisplayActionUse", this) === false) return;
 
     // Return early if no chat message is to be provided
-    if (!this.shared.chatMessage || this.shared.hideChat) return;
+    if (this.shared.chatMessage === false) return;
 
     // Show chat message
     const enrichOptions = {
       rollData: this.shared.rollData,
-      secrets: this.isOwner,
+      secrets: false,
       relativeTo: this.actor,
+
+      // Can be left for chat message enrichment
+      links: false,
+      embeds: false,
+      documents: false,
+
+      // Following are enabled due to roll data differences
+      rolls: true,
+      custom: true,
     };
 
     const content = await foundry.applications.handlebars.renderTemplate(
@@ -2002,16 +2016,15 @@ export class ActionUse {
 
     const { messageData } = this.shared;
 
+    // Enrich descriptions
     messageData.content = await CONFIG.ux.TextEditor.enrichHTML(content, enrichOptions);
 
-    // TODO: Enrich only on render
-    // TODO: @Embed descriptions instead of copying
     const metadata = messageData.system;
     if (metadata.item?.description) {
-      // metadata.item.description = await CONFIG.ux.TextEditor.enrichHTML(metadata.item.description, enrichOptions);
+      metadata.item.description = await CONFIG.ux.TextEditor.enrichHTML(metadata.item.description, enrichOptions);
     }
     if (metadata.action?.description) {
-      // metadata.action.description = await CONFIG.ux.TextEditor.enrichHTML(metadata.action.description, enrichOptions);
+      metadata.action.description = await CONFIG.ux.TextEditor.enrichHTML(metadata.action.description, enrichOptions);
     }
 
     // Prevent IC message mode

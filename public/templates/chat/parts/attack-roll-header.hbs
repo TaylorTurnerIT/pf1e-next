@@ -9,11 +9,26 @@
 
 <div class="card-content">
   {{#unless summaryOnly}}
-  {{#if headerDescription}}
-  {{{headerDescription}}}
-  {{/if}}
+    {{#if headerDescription}}
+    {{{headerDescription}}}
+    {{/if}}
 
-  <section class="item-description">{{{description}}}</section>
+    <section class="description-body">
+      <section class="item-description">
+        {{{description.normal}}}
+      </section>
+
+      {{~#if identified}}
+      <blockquote class="item-description identified-info">
+        {{~#if description.normal~}}
+        <header class="description-header">
+          <h3>{{localize "PF1.Identified.Description"}}</h3>
+        </header>
+        {{~/if~}}
+
+        {{{description.identified}}}
+      {{~/if~}}
+    </blockquote>
   {{/unless}}
 
   {{#if (and identified actionDescription)}}

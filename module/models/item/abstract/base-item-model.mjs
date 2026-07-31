@@ -1674,8 +1674,6 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     const harmless = actionData.save?.harmless;
     if (harmless) generalProps.push({ text: _loc("PF1.Harmless") });
 
-    if (this.isBroken) generalProps.push({ text: _loc("PF1.Broken") });
-
     return context;
   }
 

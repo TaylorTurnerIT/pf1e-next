@@ -69,7 +69,6 @@
     .item-name,
     .action-name {
       font: var(--modesto);
-
       align-self: center;
       margin: 0;
       font-weight: bold;

@@ -52,9 +52,9 @@ export async function addExtraGMInfo(cm, html) {
   const { identified, id: itemId } = metadata.item;
 
   if (identified === false && itemId) {
-    const cardContent = html.querySelector(".card-content");
-    if (!cardContent) return;
-    cardContent.insertAdjacentHTML("beforeEnd", await getIdentifiedBlock(metadata));
+    const desc = html.querySelector(".card-content > .description-body");
+    if (!desc) return;
+    desc.insertAdjacentHTML("beforeEnd", await getIdentifiedBlock(metadata));
   }
 }
 
