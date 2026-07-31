@@ -2344,8 +2344,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       }
 
       if (part.length && part !== "0") {
-        if (game.i18n.has(flavor)) flavor = _loc(flavor);
-        parts.push({ formula: part, flavor });
+        parts.push({ formula: part, flavor: _loc(flavor) });
       }
     };
 

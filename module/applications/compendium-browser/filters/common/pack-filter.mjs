@@ -13,8 +13,8 @@ export class PackFilter extends CheckboxFilter {
     const usedPacks = this.compendiumBrowser?.packs
       ?.filter((pack) => entries.some((entry) => entry.__pack === pack.collection))
       .map((pack) => {
-        const label = pack.metadata.label;
-        return { key: pack.collection, label: game.i18n.has(label) ? _loc(label) : label };
+        const label = _loc(pack.metadata.label);
+        return { key: pack.collection, label };
       });
 
     const collator = pf1.utils.i18n.sortCollator;
