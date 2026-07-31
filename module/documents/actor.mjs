@@ -6,8 +6,6 @@ import { getChangeFlat, getHighestChanges } from "@root/utils/apply-changes.mjs"
  *
  * Provides baseline support for system datamodels and module added subtypes.
  *
- * @template Model
- * @extends foundry.documents.Actor<Model>
  * @hideconstructor
  */
 
@@ -1216,9 +1214,9 @@ export class ActorPF extends foundry.documents.Actor {
       if (ae.isExpired(event, { combat, initiative, worldTime })) expiredEffects.push(ae);
     }
 
-    const disableActiveEffects = [],
-      deleteActiveEffects = [],
-      disableBuffs = [];
+    const updateAEs = [],
+      deleteAEs = [],
+      updateBuffs = [];
 
     // Determine
     for (const ae of expiredEffects) {
@@ -1230,7 +1228,7 @@ export class ActorPF extends foundry.documents.Actor {
 
       if (item) {
         if (item.type === "buff") {
-          disableBuffs.push({ _id: item.id, "system.active": false });
+          updateBuffs.push({ _id: item.id, "system.active": false });
         }
         else {
           // Ignore
@@ -1240,40 +1238,51 @@ export class ActorPF extends foundry.documents.Actor {
       }
       else {
         if (ae.getFlag("pf1", "autoDelete")) {
-          deleteActiveEffects.push(ae.id);
+          deleteAEs.push(ae.id);
         }
         else {
-          disableActiveEffects.push({ _id: ae.id, disabled: true });
+          // TODO: Leave for Foundry's expiry handling
+          updateAEs.push({ _id: ae.id, disabled: true });
         }
       }
     }
 
     // Add context info for why this update happens to allow modules to understand the cause.
-    context.pf1 ??= {};
-    context.pf1.reason = "duration";
+    foundry.utils.setProperty(context, "pf1.reason", "duration");
 
-    const promises = [];
-    if (deleteActiveEffects.length) {
-      const deleteAEContext = foundry.utils.mergeObject(
-        { render: !disableBuffs.length && !disableActiveEffects.length },
-        context,
-      );
-      const p = this.deleteEmbeddedDocuments("ActiveEffect", deleteActiveEffects, deleteAEContext);
-      promises.push(p);
+    const operations = [];
+
+    if (deleteAEs.length) {
+      operations.push({
+        ...foundry.utils.deepClone(context),
+        action: "delete",
+        documentName: "ActiveEffect",
+        ids: deleteAEs,
+        parent: this,
+      });
     }
 
-    if (disableActiveEffects.length) {
-      const disableAEContext = foundry.utils.mergeObject({ render: !disableBuffs.length }, context);
-      const p = this.updateEmbeddedDocuments("ActiveEffect", disableActiveEffects, disableAEContext);
-      promises.push(p);
+    if (updateAEs.length) {
+      operations.push({
+        ...foundry.utils.deepClone(context),
+        action: "update",
+        documentName: "ActiveEffect",
+        updates: updateAEs,
+        parent: this,
+      });
     }
 
-    if (disableBuffs.length) {
-      const p = this.updateEmbeddedDocuments("Item", disableBuffs, context);
-      promises.push(p);
+    if (updateBuffs.length) {
+      operations.push({
+        ...foundry.utils.deepClone(context),
+        action: "update",
+        documentName: "Item",
+        updates: updateBuffs,
+        parent: this,
+      });
     }
 
-    await Promise.all(promises);
+    await foundry.documents.modifyBatch(operations);
   }
 
   /**
