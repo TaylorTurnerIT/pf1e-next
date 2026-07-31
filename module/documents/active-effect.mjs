@@ -96,13 +96,13 @@ export class ActiveEffectPF extends foundry.documents.ActiveEffect {
 
     if (event === "combat" && this.system.end === "combat") return true;
 
-    const { seconds, startTime } = this.duration;
+    const { seconds } = this.duration;
 
     // Ignore if no sensible duration exists.
     if (!Number.isFinite(seconds) || seconds < 0) return false;
 
     // Calculate remaining duration.
-    const elapsed = worldTime - (startTime ?? 0);
+    const elapsed = worldTime - this.start.time;
     const remaining = seconds - elapsed;
 
     // Time still remaining
