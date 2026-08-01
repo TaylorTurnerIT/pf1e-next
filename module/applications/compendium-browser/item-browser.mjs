@@ -68,7 +68,7 @@ export class ItemBrowser extends CompendiumBrowser {
       if (entry instanceof Item)
         price = entry.system.getValue?.() ?? NaN;
       else
-        price = entry.flags?.pf1?.packCache?.price ?? NaN;
+        price = entry.flags?.pf1?.packCache?.price ?? entry.system?.price?.base ?? NaN;
 
       if (!Number.isNaN(price)) {
         let value;
