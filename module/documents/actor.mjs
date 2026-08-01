@@ -374,7 +374,7 @@ export class ActorPF extends foundry.documents.Actor {
     });
 
     // Prepare item weight data
-    for (const item of this.items) {
+    for (const item of /** @type {PhysicalItem[]} */ (this.items)) {
       if (item.isPhysical) {
         item.system.getWeight();
       }
@@ -813,7 +813,7 @@ export class ActorPF extends foundry.documents.Actor {
    * @param {Array<SourceInfo>} sources
    */
   _getItemSourceDetails(path, sources) {
-    const validItems = this.items.filter((i) => i.isactive);
+    const validItems = this.items.filter((i) => i.isActive);
 
     const addMaxDex = () => {
       // TODO: Move this to base character model
@@ -1311,6 +1311,7 @@ export class ActorPF extends foundry.documents.Actor {
     // Support toggling buffs via token HUD
     const [, buffId] = statusId?.split("buff-") ?? [];
     if (buffId) {
+      /** @type {pf1.documents.ItemPF<pf1.models.item.BuffModel>} */
       const buff = this.items.get(buffId);
       if (!buff) throw new Error(`Buff not found to toggle: ${buffId}`);
       const isActive = buff.activeState;
@@ -2678,7 +2679,7 @@ export class ActorPF extends foundry.documents.Actor {
   getCarriedWeight() {
     let weight = this.system.getCoinWeight?.() ?? 0;
 
-    for (const item of this.items) {
+    for (const item of /** @type {pf1.documents.ItemPF<pf1.models.item.abstract.PhysicalItemModel>[]} */ (this.items)) {
       if (item.isPhysical !== true) continue;
       if (item.system.carried === false) continue;
       // The item's container handles weight for this

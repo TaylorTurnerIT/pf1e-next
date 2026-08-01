@@ -1117,8 +1117,9 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
    * @returns {ReturnType<pf1.documents.ItemPF["update"]> | Promise<object | void>} - Promise for the update, update data object, or undefined (no update needed).
    */
   async recharge({ value, period = "day", exact = false, maximize = false, commit = true, rollData, context } = {}) {
-    const updateData = (await this._rechargeUses({ value, period, exact, maximize, rollData })) ?? {};
-    updateData.actions = this._rechargeActions({ period, exact, rollData })?.actions;
+    const updateData = {};
+
+    await this._recharge(updateData, { value, period, exact, maximize, rollData, context });
 
     // Cancel empty update
     if (foundry.utils.isEmpty(updateData)) return;
@@ -1128,11 +1129,22 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
   }
 
   /**
+   * @abstract
+   * @protected
+   * @param updateData
+   * @param options
+   */
+  async _recharge(updateData, options) {
+    await this._rechargeUses(updateData, options);
+  }
+
+  /**
    * Recharge item uses
    *
    * {@inheritDoc recharge}
    *
    * @protected
+   * @param {object} updateData
    * @param {object} options - Options
    * @param {number} [options.value] - Set charges to specific value
    * @param {string} [options.period] - Recharge only if it matches this time period
@@ -1141,7 +1153,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
    * @param {object} [options.rollData] - Roll data instance
    * @returns {Promise<object | undefined>} - Update data or undefined if no update is necessary.
    */
-  async _rechargeUses({ value, period, exact, maximize, rollData } = {}) {
+  async _rechargeUses(updateData, { value, period, exact, maximize, rollData } = {}) {
     if (!("uses" in this.schema.fields)) return; // Not in schema
     if (!this.uses.per) return; // Unlimited uses, recharging meaningless
 
@@ -1192,57 +1204,8 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     value = Math.clamp(value, 0, this.uses.max);
 
     if (value !== this.uses.value) {
-      return { uses: { value } };
+      foundry.utils.setProperty(updateData, "uses.value", value);
     }
-  }
-
-  /**
-   * Update action limited uses
-   *
-   * {@inheritDoc ItemPF.recharge}
-   *
-   * TODO: Move this to the action itself.
-   *
-   * @protected
-   * @param {object} options - Options
-   * @param {string} [options.period] - Recharge only if matching this time period
-   * @param {boolean} options.exact - Exact time period only
-   * @param {object} [options.rollData] - Roll data
-   * @returns {object | void} - Update data or undefined if no update is needed.
-   */
-  _rechargeActions({ period, exact, rollData } = {}) {
-    if (!("actions" in this.schema.fields)) return;
-    if (foundry.utils.isEmpty(this.actions)) return;
-
-    const updateData = { actions: {} };
-
-    for (const [id, action] of Object.entries(this.actions)) {
-      // TODO: Move this handling to the action itself.
-      const max = action.uses?.self?.max ?? 0;
-      if (!(max > 0)) continue;
-
-      const uses = action.uses?.self;
-      const per = uses?.per;
-      if (!per) continue;
-
-      if (["charges"].includes(uses.per)) {
-        continue;
-      }
-      else if (pf1.config.limitedUsePeriodOrder.includes(period) && !exact) {
-        // Recharge lesser time periods when using inexact matching
-        const idx = pf1.config.limitedUsePeriodOrder.indexOf(period);
-        const validPeriods = pf1.config.limitedUsePeriodOrder.slice(0, idx + 1);
-        if (!validPeriods.includes(per)) continue;
-      }
-
-      if (uses.value < max) {
-        updateData.actions[id] = { uses: { self: { value: max } } };
-      }
-    }
-
-    if (foundry.utils.isEmpty(updateData.actions)) return;
-
-    return updateData;
   }
 
   // GETTERS

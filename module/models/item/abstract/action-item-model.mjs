@@ -127,7 +127,67 @@ export class ActionItemModel extends BaseItemModel {
     }
   }
 
+  // MODEL OVERRIDES
+
+  /** @inheritDoc */
+  async _recharge(updateData, options) {
+    await super._recharge(updateData, options);
+
+    if ("actions" in this.schema.fields) {
+      this._rechargeActions(updateData, options);
+    }
+  }
+
   // MODEL SPECIFIC FUNCTIONS
+
+  /**
+   * Update action limited uses
+   *
+   * {@inheritDoc ItemPF.recharge}
+   *
+   * TODO: Move this to the action itself.
+   *
+   * @protected
+   * @param {object} updateData
+   * @param {object} options - Options
+   * @param {string} [options.period] - Recharge only if matching this time period
+   * @param {boolean} options.exact - Exact time period only
+   * @param {object} [options.rollData] - Roll data
+   */
+  _rechargeActions(updateData, { period, exact, rollData } = {}) {
+    if (!("actions" in this.schema.fields)) return;
+    if (foundry.utils.isEmpty(this.actions)) return;
+
+    const actionUpdate = {};
+
+    for (const [id, action] of Object.entries(this.actions)) {
+      // TODO: Move this handling to the action itself.
+      const max = action.uses?.self?.max ?? 0;
+      if (!(max > 0)) continue;
+
+      const uses = action.uses?.self;
+      const per = uses?.per;
+      if (!per) continue;
+
+      if (["charges"].includes(uses.per)) {
+        continue;
+      }
+      else if (pf1.config.limitedUsePeriodOrder.includes(period) && !exact) {
+        // Recharge lesser time periods when using inexact matching
+        const idx = pf1.config.limitedUsePeriodOrder.indexOf(period);
+        const validPeriods = pf1.config.limitedUsePeriodOrder.slice(0, idx + 1);
+        if (!validPeriods.includes(per)) continue;
+      }
+
+      if (uses.value < max) {
+        actionUpdate[id] = { uses: { self: { value: max } } };
+      }
+    }
+
+    if (foundry.utils.isEmpty(actionUpdate)) return;
+
+    updateData.actions = actionUpdate;
+  }
 
   /**
    * @abstract

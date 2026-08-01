@@ -290,6 +290,8 @@ export type MovementInfo = {
 };
 
 declare module "./actor.mjs" {
+  type PhysicalItem = pf1.documents.ItemPF<pf1.models.item.abstract.PhysicalItemModel>
+
   type MovementType = "walk" | "fly" | "prone" | "burrow" | "crawl";
 
   type Defenses = {
@@ -399,7 +401,7 @@ declare module "./actor.mjs" {
       ItemTypesExtensions;
   };
 
-  interface ActorPF<Model extends pf1.models.actor.abstract.BaseActorModel> {
+  interface ActorPF<Model extends pf1.models.actor.abstract.BaseActorModel = pf1.models.actor.abstract.BaseActorModel> {
     constructor: typeof ActorPF;
 
     /**

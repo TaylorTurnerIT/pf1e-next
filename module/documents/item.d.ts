@@ -40,7 +40,7 @@ declare module "./item.mjs" {
     | keyof typeof pf1.config.implantTypes
     | keyof typeof pf1.config.buffTypes;
 
-  interface ItemPF<Model extends pf1.models.item.abstract.BaseItemModel> extends foundry.documents.Item {
+  interface ItemPF<Model extends pf1.models.item.abstract.BaseItemModel = pf1.models.item.abstract.BaseItemModel> extends foundry.documents.Item {
     constructor: typeof ItemPF;
 
     /**
