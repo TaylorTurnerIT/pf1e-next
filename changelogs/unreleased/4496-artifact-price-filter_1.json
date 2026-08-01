@@ -1,0 +1,5 @@
+{
+  "issue": "4496",
+  "type": "Bug Fixes",
+  "message": "Artifacts with no cost defined no longer match zero in compendium browser price filter."
+}

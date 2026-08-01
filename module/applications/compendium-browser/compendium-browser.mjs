@@ -388,12 +388,29 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
   initialize() {
     this._initFilters();
 
+    const fields = [];
+    this._getAdditionalIndexFields(fields);
     const indexfields = CONFIG[this.constructor.documentName].compendiumIndexFields;
-    if (!indexfields.includes("flags.pf1.packCache")) {
-      indexfields.push("flags.pf1.packCache");
+    for (const field of fields) {
+      if (!indexfields.includes(field)) {
+        indexfields.push(field);
+      }
     }
 
     this._initPacks();
+  }
+
+  /**
+   * @protected
+   * @param {Array<string>} fields
+   */
+  _getAdditionalIndexFields(fields) {
+    fields.push("flags.pf1.packCache");
+
+    for (const filter of this.filters) {
+      const af = filter.constructor.auxFields ?? [];
+      fields.push(...af);
+    }
   }
 
   /**

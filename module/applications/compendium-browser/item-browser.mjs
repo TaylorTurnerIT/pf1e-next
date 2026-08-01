@@ -70,17 +70,31 @@ export class ItemBrowser extends CompendiumBrowser {
       else
         price = entry.flags?.pf1?.packCache?.price ?? NaN;
 
-      if (Number.isFinite(price)) {
+      if (!Number.isNaN(price)) {
+        let value;
+        if (Number.isFinite(price)) {
+          if (price === 0 && entry.system.artifact)
+            value = "–";
+          else
+            value = pf1.utils.i18n.numberFormat(pf1.utils.limitPrecision(price / pf1.config.currency.standardRate, 2));
+        }
+
         result.details.push({
           id: "price",
           icon: "fa-solid fa-coins",
           label: "PF1.Price.Label",
-          value: pf1.utils.i18n.numberFormat(pf1.utils.limitPrecision(price / pf1.config.currency.standardRate, 2)),
+          value,
           unit,
         });
       }
     }
 
     return result;
+  }
+
+  _getAdditionalIndexFields(fields) {
+    super._getAdditionalIndexFields(fields);
+
+    fields.push("system.artifact");
   }
 }

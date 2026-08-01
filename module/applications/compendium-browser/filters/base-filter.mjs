@@ -55,6 +55,13 @@ export class BaseFilter {
   static cacheField = "";
 
   /**
+   * Additional fields to index
+   *
+   * @type {Array<string> | null}
+   */
+  static auxFields = null;
+
+  /**
    * Is this filter kept when all filters would normally be deactivated?
    */
   static persistent = false;
