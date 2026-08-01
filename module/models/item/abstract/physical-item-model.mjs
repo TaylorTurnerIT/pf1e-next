@@ -855,12 +855,14 @@ export class PhysicalItemModel extends ActionItemModel {
           });
         }
         else if (mprice.perPound) {
+          const wt = this.getWeight();
+
           parts.push({
             id: "material.perPound",
             label: material.name,
             detail: "PF1.PerPound", // TODO: i18n
             type: "flat",
-            value: this.weight.total * (mprice.perPound * sRate),
+            value: wt.total * (mprice.perPound * sRate),
           });
         }
         if (mprice.enhancement && enh.total > 0) {
