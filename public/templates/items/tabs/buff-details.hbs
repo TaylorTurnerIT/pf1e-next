@@ -19,7 +19,7 @@
       <input class="formula roll" type="text" name="system.duration.value" value="{{system.duration.value}}" placeholder="{{localize "PF1.Formula"}}">
       {{/unless}}
       <select name="system.duration.units">
-        {{selectOptions config.effectDurations selected=system.duration.units blank=(localize "PF1.Infinite")}}
+        {{selectOptions choices.effectDurations selected=system.duration.units blank="PF1.Infinite" localize=true}}
       </select>
     </div>
   </div>

@@ -67,4 +67,14 @@ export class BuffSheetPF extends ActionItemSheetPF {
 
     return context;
   }
+
+  _prepareDetails(context, options) {
+    context.choices.effectDurations = {
+      ...pf1.config.effectDurations,
+    };
+
+    for (const key of Object.keys(context.choices.effectDurations)) {
+      context.choices.effectDurations[key] = `PF1.Time.Period.${key}.Label`;
+    }
+  }
 }
