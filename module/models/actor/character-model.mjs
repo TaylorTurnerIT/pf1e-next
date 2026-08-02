@@ -122,6 +122,22 @@ export class CharacterModel extends BaseCharacterModel {
     return totalXP;
   }
 
+  /** @inheritDoc */
+  _prepareChangeFlags() {
+    super._prepareChangeFlags();
+
+    // PCs get EitR always if enabled to any degree
+    if (pf1.settings.eitr !== "none") {
+      for (const flag of pf1.config.elephantInTheRoom)
+        this.parent.changeFlags.add(flag);
+    }
+  }
+
+  /**
+   * @override
+   * @hidden
+   * @category Foundry API
+   */
   prepareDerivedData() {
     super.prepareDerivedData();
 

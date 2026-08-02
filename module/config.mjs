@@ -3682,7 +3682,7 @@ export const changeFlags = /** @type {const} */ ({
  *
  * Character must own something that grants this flag to be allowed to use it.
  */
-export const attackFlags = new Set([
+export const attackFlags = new Set(/** @type {const} */ ([
   "powerAttack",
   "piranhaStrike",
   "deadlyAim",
@@ -3692,18 +3692,25 @@ export const attackFlags = new Set([
   "rapidShot",
   "manyshot",
   "pointBlankShot",
-]);
+]));
+
+/**
+ * Elephant in the Room freebies
+ *
+ * Combat Expertise not included.
+ */
+export const elephantInTheRoom = new Set(/** @type {const} */ (["powerAttack", "deadlyAim", "piranhaStrike", "weaponFinesse"]));
 
 /**
  * Circumstantial Attack Flags
  *
  * Similar to {@link attackFlags} but character does not need to own anything.
  */
-export const circumstantialAttackFlags = new Set([
+export const circumstantialAttackFlags = new Set(/** @type {const} */ ([
   "flanking",
   "charge",
   "highGround",
-]);
+]));
 
 /**
  * A list of Golarion's languages

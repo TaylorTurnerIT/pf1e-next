@@ -130,7 +130,7 @@ export class ConfigWrapper extends api.HandlebarsApplicationMixin(api.Applicatio
       const oldValue = game.settings.get("pf1", key, value);
       if (oldValue !== value) {
         const setting = game.settings.settings.get(`pf1.${key}`);
-        if (setting.requiresReaload)
+        if (setting.requiresReload)
           requiresReload = true;
       }
       game.settings.set("pf1", key, value);

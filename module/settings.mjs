@@ -726,6 +726,30 @@ export function registerSystemSettings() {
   /**
    * Alternative reach corner rule
    */
+  game.settings.register("pf1", "eitr", {
+    name: "PF1.SETTINGS.Houserules.EitR",
+    hint: "PF1.SETTINGS.Houserules.EitRHint",
+    scope: "world",
+    type: new fields.StringField({
+      initial: "none",
+      choices: {
+        none: "PF1.Disabled",
+        pc: "PF1.Application.ActorSelector.PlayerActors",
+        all: "PF1.All",
+      },
+      required: true,
+      blank: false,
+    }),
+    config: false, // in rules config
+    onChange: (value) => {
+      pf1.settings.eitr = value;
+    },
+    requiresReload: true,
+  });
+
+  /**
+   * Alternative reach corner rule
+   */
   game.settings.register("pf1", "alternativeReachCornerRule", {
     name: "PF1.SETTINGS.Houserules.AltReach",
     hint: "PF1.SETTINGS.Houserules.AltReachHint",
@@ -858,6 +882,8 @@ export function registerSystemSettings() {
       overlandVariant: game.settings.get("pf1", "overlandMetricVariant"),
       // Hide conditions
       hideConditions: game.settings.get("pf1", "hideTokenConditions"),
+      // Elephant in the Room
+      eitr: game.settings.get("pf1", "eitr"),
     },
     enumerable: false,
     writable: false,

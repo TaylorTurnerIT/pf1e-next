@@ -27,6 +27,7 @@ export class RulesConfig extends ConfigWrapper {
         "spellPointCost",
         "coinWeight",
         "alternativeReachCornerRule",
+        "eitr",
       ],
     },
   ];

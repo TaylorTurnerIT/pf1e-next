@@ -167,6 +167,17 @@ export class NPCModel extends BaseCharacterModel {
     }
   }
 
+  /** @inheritDoc */
+  _prepareChangeFlags() {
+    super._prepareChangeFlags();
+
+    // NPCs get EitR only if the setting is set to all
+    if (pf1.settings.eitr === "all") {
+      for (const flag of pf1.config.elephantInTheRoom)
+        this.parent.changeFlags.add(flag);
+    }
+  }
+
   /**
    * @override
    * @hidden
