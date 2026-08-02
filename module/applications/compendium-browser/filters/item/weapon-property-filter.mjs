@@ -5,6 +5,7 @@ export class WeaponPropertyFilter extends CheckboxFilter {
   static label = "PF1.WeaponProperties";
   static indexField = "system.properties";
   static type = "weapon";
+  static booleanOperator = this.BOOLEAN_OPERATOR.OR;
 
   /** @inheritDoc */
   prepareChoices() {

@@ -5,6 +5,7 @@ export class WeaponGroupFilter extends CheckboxFilter {
   static label = "PF1.WeaponGroups";
   static indexField = "system.weaponGroups";
   static type = "weapon";
+  static booleanOperator = this.BOOLEAN_OPERATOR.OR;
 
   /** @inheritDoc */
   prepareChoices() {

@@ -1,11 +1,11 @@
-import { BOOLEAN_OPERATOR, CheckboxFilter } from "../checkbox.mjs";
+import { CheckboxFilter } from "../checkbox.mjs";
 
 export class SpellSubschoolFilter extends CheckboxFilter {
   static id = "subschool";
   static label = "PF1.Subschool";
   static indexField = "system.subschool";
   static type = "spell";
-  static defaultBooleanOperator = BOOLEAN_OPERATOR.OR;
+  static booleanOperator = this.BOOLEAN_OPERATOR.OR;
 
   /** @inheritDoc */
   prepareChoices() {

@@ -1,4 +1,4 @@
-import { BOOLEAN_OPERATOR, CheckboxFilter } from "../checkbox.mjs";
+import { CheckboxFilter } from "../checkbox.mjs";
 
 /**
  * Simplification of {@link pf1.registry.Source} entry for {@link SourceFilter} with added data.
@@ -37,12 +37,6 @@ export class SourceFilter extends CheckboxFilter {
    * to support sources without an `id` (e.g. homebrew sources, or others providing only a title).
    */
   static indexField = "system.sources";
-
-  /** @override */
-  static defaultBooleanOperator = BOOLEAN_OPERATOR.OR;
-
-  /** @override */
-  static booleanOperator = false;
 
   /** @override */
   static persistent = true;
@@ -84,7 +78,7 @@ export class SourceFilter extends CheckboxFilter {
   /** @override */
   applyFilter(entry) {
     const entries = new Set(this._getValue(entry)?.map((source) => source.id));
-    const testMethod = this.booleanOperator === BOOLEAN_OPERATOR.OR ? "some" : "every";
+    const testMethod = this.booleanOperator === this.constructor.BOOLEAN_OPERATOR.OR ? "some" : "every";
     return this.choices
       .filter((choice) => choice.active)
       .map((choice) => choice.key)

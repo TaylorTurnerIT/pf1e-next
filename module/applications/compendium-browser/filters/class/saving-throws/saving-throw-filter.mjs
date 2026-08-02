@@ -10,9 +10,7 @@ export class ClassSavingThrowFilter extends CheckboxFilter {
 
   /** @type {SaveId} */
   static savingThrow = "";
-
   static localizeLabel = false;
-
   static autoSort = false; // Causes illogical order (e.g. Custom, Good, Poor, None)
 
   static get label() {

@@ -1,11 +1,10 @@
-import { CheckboxFilter, BOOLEAN_OPERATOR } from "../checkbox.mjs";
+import { CheckboxFilter } from "../checkbox.mjs";
 
 export class CreatureSizeFilter extends CheckboxFilter {
   static id = "creatureSize";
   static label = "PF1.Size";
   static type = "race";
   static indexField = "system.size";
-  static defaultBooleanOperator = BOOLEAN_OPERATOR.OR;
 
   /** @inheritDoc */
   prepareChoices() {

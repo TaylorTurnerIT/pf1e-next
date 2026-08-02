@@ -342,6 +342,7 @@
           font-size: var(--font-size-28);
           position: sticky;
           align-items: center;
+          justify-content: center;
           top: calc(50% - 64px);
         }
 

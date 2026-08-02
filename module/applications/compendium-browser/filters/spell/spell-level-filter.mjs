@@ -1,4 +1,4 @@
-import { BOOLEAN_OPERATOR, CheckboxFilter } from "../checkbox.mjs";
+import { CheckboxFilter } from "../checkbox.mjs";
 
 export class SpellLevelFilter extends CheckboxFilter {
   static id = "level";
@@ -6,9 +6,6 @@ export class SpellLevelFilter extends CheckboxFilter {
   static indexField = "system.level";
   static type = "spell";
   static autoSort = false; // Cantrip can appear last if true
-
-  static defaultBooleanOperator = BOOLEAN_OPERATOR.OR;
-  static booleanOperator = false;
 
   /** @override */
   prepareChoices() {
@@ -29,7 +26,7 @@ export class SpellLevelFilter extends CheckboxFilter {
     if (activeLearnedAtFilters.length === 0) return super.applyFilter(entry);
 
     // Otherwise, check whether active filters match the spell's learnedAt
-    const testMethod = this.booleanOperator === BOOLEAN_OPERATOR.OR ? "some" : "every";
+    const testMethod = this.booleanOperator === this.constructor.BOOLEAN_OPERATOR.OR ? "some" : "every";
     const activeLevelChoices = this.choices.filter((choice) => choice.active);
 
     // Require either any of the active filters to match if OR, or all filters to return a match if AND

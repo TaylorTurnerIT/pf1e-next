@@ -1,19 +1,17 @@
 import { BaseFilter } from "./base-filter.mjs";
 import fuzzysort from "fuzzysort";
 
-/** @typedef {keyof typeof BOOLEAN_OPERATOR} BooleanOperator */
-
-/**
- * States for the boolean operator of a filter.
- */
-export const BOOLEAN_OPERATOR = /** @type {const} */ ({
-  AND: "AND",
-  OR: "OR",
-  NONE: false,
-});
-
 export class CheckboxFilter extends BaseFilter {
   static TEMPLATE = "systems/pf1/templates/apps/compendium-browser/checkbox-filter.hbs";
+
+  /**
+   * States for the boolean operator of a filter.
+   */
+  static BOOLEAN_OPERATOR = /** @type {const} */ (Object.freeze({
+    AND: "AND",
+    OR: "OR",
+    NONE: false,
+  }));
 
   /**
    * Should the choices be automatically sorted?
@@ -37,21 +35,19 @@ export class CheckboxFilter extends BaseFilter {
    * If "OR", an entry will be included if at least one active choice matches.
    * If "AND", an entry will only be included if all active choices match.
    *
-   * @type {BooleanOperator}
+   * @type {keyof typeof this.constructor.BOOLEAN_OPERATOR}
    */
-  booleanOperator = BOOLEAN_OPERATOR.NONE;
+  booleanOperator = this.constructor.booleanOperator;
 
   /**
+   * Default boolean operator. If not NONE, user can toggle this.
+   *
    * Default {@link booleanOperator}
    *
-   * Must be "AND" or "OR".
+   * @protected
+   * @type {keyof typeof this.BOOLEAN_OPERATOR}
    */
-  static defaultBooleanOperator = BOOLEAN_OPERATOR.AND;
-
-  /**
-   * Is this filter viable for boolean operator?
-   */
-  static booleanOperator = true;
+  static booleanOperator = this.BOOLEAN_OPERATOR.NONE;
 
   /**
    * A string used to determine which choices are shown.
@@ -107,31 +103,12 @@ export class CheckboxFilter extends BaseFilter {
    * @type {boolean}
    */
   get hasControls() {
-    return this.booleanOperator !== BOOLEAN_OPERATOR.NONE || this.choices.size >= this.constructor.MIN_SEARCH_CHOICES;
+    return this.booleanOperator !== this.constructor.BOOLEAN_OPERATOR.NONE || this.choices.size >= this.constructor.MIN_SEARCH_CHOICES;
   }
 
   get hasSearch() {
     if (this.choices.size >= this.constructor.MIN_SEARCH_CHOICES) return true;
     return this.constructor.MIN_SEARCH_CHOICES ?? false;
-  }
-
-  /** @inheritDoc */
-  async setup() {
-    await super.setup();
-    this.prepareBooleanOperator();
-  }
-
-  /**
-   * Prepare the boolean operator for this filter.
-   */
-  prepareBooleanOperator() {
-    const entries = this.compendiumBrowser?.entries.contents;
-
-    // Find the first entry that has data in the field and use its data
-    const fieldData = entries.find((entry) => this._getValue(entry));
-
-    if (["Array", "Object"].includes(foundry.utils.getType(fieldData)))
-      this.booleanOperator = this.constructor.defaultBooleanOperator;
   }
 
   /** @inheritDoc */
@@ -199,7 +176,7 @@ export class CheckboxFilter extends BaseFilter {
   /** @inheritDoc */
   reset() {
     super.reset();
-    this.prepareBooleanOperator();
+
     this._choiceQuery = "";
     if (this.choices) {
       for (const choice of this.choices) choice.active = false;
@@ -219,7 +196,7 @@ export class CheckboxFilter extends BaseFilter {
     /** @type {number | string | string[] | Record<string, boolean>} */
     const value = this._getValue(entry);
 
-    const testMethod = this.booleanOperator === BOOLEAN_OPERATOR.OR ? "some" : "every";
+    const testMethod = this.booleanOperator === this.constructor.BOOLEAN_OPERATOR.OR ? "some" : "every";
     if (Array.isArray(value)) {
       return activeChoices[testMethod]((choice) => value.includes(choice.key));
     }
@@ -239,7 +216,7 @@ export class CheckboxFilter extends BaseFilter {
     return {
       ...super.getData(),
       hasControls: this.hasControls,
-      boolean: this.constructor.booleanOperator ? this.booleanOperator : false,
+      boolean: this.booleanOperator,
       hasSearch: this.choices.size > this.constructor.MIN_SEARCH_CHOICES,
       choiceQuery: this._choiceQuery,
     };
@@ -253,8 +230,12 @@ export class CheckboxFilter extends BaseFilter {
 
     html.querySelector("button.boolean")?.addEventListener("click", (event) => {
       event.preventDefault();
-      if (this.booleanOperator === BOOLEAN_OPERATOR.OR) this.booleanOperator = BOOLEAN_OPERATOR.AND;
-      else this.booleanOperator = BOOLEAN_OPERATOR.OR;
+
+      if (this.booleanOperator === this.constructor.BOOLEAN_OPERATOR.OR)
+        this.booleanOperator = this.constructor.BOOLEAN_OPERATOR.AND;
+      else
+        this.booleanOperator = this.constructor.BOOLEAN_OPERATOR.OR;
+
       this.compendiumBrowser.render();
     });
 

@@ -4,6 +4,7 @@ export class SpellDescriptorFilter extends CheckboxFilter {
   static id = "descriptor";
   static label = "PF1.Descriptor";
   static indexField = "system.descriptors";
+  static booleanOperator = this.BOOLEAN_OPERATOR.OR;
   static type = "spell";
 
   /** @inheritDoc */
