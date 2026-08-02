@@ -1,5 +1,5 @@
 {
-  "issue": "4012",
+  "issue": "4012,4372",
   "type": "Changelog",
   "message": "Large number of settings were moved to dedicated UX and Rules menus."
 }
