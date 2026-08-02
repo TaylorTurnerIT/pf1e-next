@@ -63,7 +63,7 @@ export function split(cp, { omit = [], standard = true, highest, pad = true } = 
 }
 
 /**
- * Merges provided currencies into specified type.
+ * Merges provided currencies into specified type (defaults to lowest denominator [copper]).
  *
  * @example
  * ```js

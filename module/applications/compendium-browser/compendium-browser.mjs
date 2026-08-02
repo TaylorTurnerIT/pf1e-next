@@ -665,7 +665,16 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
 
       try {
         const result = this.constructor._mapEntry(entry, pack);
-        result.document = new WeakRef(entry);
+        Object.defineProperties(result, {
+          _document: {
+            value: new WeakRef(entry),
+          },
+          document: {
+            get() {
+              return this._document?.deref();
+            },
+          },
+        });
         if (isItem) {
           this._obfuscateItem(result, entry);
         }

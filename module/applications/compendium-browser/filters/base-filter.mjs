@@ -193,13 +193,23 @@ export class BaseFilter {
    */
   _getValue(entry) {
     // Retrieve cached value if it exists, otherwise trust the index
-    return this._getCached(entry) ?? foundry.utils.getProperty(entry, this.constructor.indexField);
+    return this._getCached(entry) ?? this._getIndexValue(entry);
+  }
+
+  /**
+   * Get value from index
+   *
+   * @protected
+   * @param entry
+   */
+  _getIndexValue(entry) {
+    return foundry.utils.getProperty(entry, this.constructor.indexField);
   }
 
   /**
    * Get cached value
    *
-   * @internal
+   * @protected
    * @param entry
    */
   _getCached(entry) {
@@ -209,15 +219,7 @@ export class BaseFilter {
     const cache = entry.flags?.pf1?.packCache;
     if (!cache) return;
 
-    return this._transformCached(foundry.utils.getProperty(cache, this.constructor.cacheField));
-  }
-
-  /**
-   * @abstract
-   * @param value
-   */
-  _transformCached(value) {
-    return value;
+    return foundry.utils.getProperty(cache, this.constructor.cacheField);
   }
 
   /**
