@@ -7,7 +7,7 @@ import path from "node:path/posix";
 import fsp from "node:fs/promises";
 import { ViteLoggerPF } from "../vite-logger.mjs";
 
-import { readdir, copyFile } from "../lib.mjs";
+import { readdir, copyFile, serializeError } from "../lib.mjs";
 
 /**
  * A plugin that watches the `publicDir` for changes to `.hbs` files, triggering a hot reload within Foundry
@@ -62,8 +62,13 @@ export default function langCopy() {
       const content = await fsp.readFile(ctx.file, { encoding: "utf8" });
 
       logger.info(`Hot-reloading i18n: ${file}`);
-      hotReload(path.basename(file, ".json"), file, JSON.parse(content));
-      await copyFile(ctx.file, file, { logger, outDir: OUT_DIR, cc: PUBLIC_DIR, verbose: false });
+      try {
+        hotReload(path.basename(file, ".json"), file, JSON.parse(content));
+        await copyFile(ctx.file, file, { logger, outDir: OUT_DIR, cc: PUBLIC_DIR, verbose: false });
+      }
+      catch (err) {
+        server.ws.send({ type: "custom", event: "hotReload:error", data: { category: "i18n", error: serializeError(err), file } });
+      }
     },
 
     async buildStart() {

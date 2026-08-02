@@ -314,3 +314,18 @@ export class Watcher {
     for (const n of Object.values(this.#timers)) clearTimeout(n);
   }
 }
+
+/**
+ * Attempt to serialize an error
+ *
+ * @param {Error} err
+ */
+export function serializeError(err) {
+  return {
+    name: err.name,
+    message: err.message,
+    stack: err.stack,
+    code: err.code ?? null,
+    details: err.details ?? null,
+  };
+}

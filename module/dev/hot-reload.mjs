@@ -16,6 +16,12 @@ if (import.meta.hot) {
     pf1.utils.renderApplications({ systemOnly: true });
   });
 
+  import.meta.hot.on("hotReload:error", async ({ category, error, file }) => {
+    const { code, details, message, name, stack } = error;
+    ui.notifications.error(`Hot Reload Error (${category}): ${message}`, { console: false });
+    console.error("Hot Reload Error!\n", message, "\n", { category, file }, "\n", { code, details }, "\n", stack);
+  });
+
   /**
    * Apply a given translation to Foundry's i18n cache (or fallback)
    *

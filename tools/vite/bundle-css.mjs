@@ -2,7 +2,7 @@ import fsp from "node:fs/promises";
 import path from "node:path";
 import pc from "picocolors";
 import { ViteLoggerPF } from "../vite-logger.mjs";
-import { debounceAsync, makeRetryFsFn } from "../lib.mjs";
+import { debounceAsync, makeRetryFsFn, serializeError } from "../lib.mjs";
 import { bundleCSS } from "../build-css.mjs";
 
 const FILE = "pf1.css";
@@ -77,7 +77,8 @@ async function rebuildCSS(devMode = true) {
     }
   }
   catch (err) {
-    logger.error(err.message);
+    logger.error(err);
+    server?.ws.send({ type: "custom", event: "hotReload:error", data: { category: "css", error: serializeError(err) } });
   }
 }
 
