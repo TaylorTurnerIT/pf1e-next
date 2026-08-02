@@ -6,13 +6,9 @@
       --checkbox-size: var(--font-size-14);
     }
 
-    flex: 1;
-
     display: flex;
     flex-flow: row nowrap;
     gap: 0.5rem;
-
-    max-height: 100%;
 
     :is(h3, h4) {
       font-family: var(--font-primary);
