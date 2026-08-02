@@ -73,7 +73,7 @@ export function createTag(
  */
 export function fractionalToString(n) {
   const base = Math.floor(n);
-  const f = pf1.utils.limitPrecision(n - base, 3, "round");
+  const f = pf1.utils.limitPrecision(n - base, 4, "round");
   if (f === 0) return String(base);
   const rv = [];
   if (base !== 0) rv.push(base);
@@ -89,12 +89,14 @@ export function fractionalToString(n) {
       rv.push("1/4");
       break;
     case 0.333: // ~1/3
+    case 0.3333:
     case 0.3375: // 23/80
       rv.push("1/3");
       break;
     case 0.5: // 1/2
       rv.push("1/2");
       break;
+    case 0.6666:
     case 0.666: // ~2/3
     case 0.667: // ~2/3
     case 0.6625: // 63/80
