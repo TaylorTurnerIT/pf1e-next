@@ -113,8 +113,8 @@ export class VisionSharingSheet extends HandlebarsApplicationMixin(DocumentSheet
 
     // Footer buttons
     context.buttons = [
-      { type: "reset", label: "PF1.Reset", icon: "fa-solid fa-arrow-rotate-left", action: "reset" },
-      { type: "submit", label: "PF1.Save", icon: "fa-solid fa-floppy-disk" },
+      { type: "reset", label: "SETTINGS.Reset", icon: "fa-solid fa-arrow-rotate-left", action: "reset" },
+      { type: "submit", label: "SETTINGS.Save", icon: "fa-solid fa-floppy-disk" },
     ];
 
     return context;

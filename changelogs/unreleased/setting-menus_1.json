@@ -1,0 +1,5 @@
+{
+  "issue": "4012",
+  "type": "Changelog",
+  "message": "Large number of settings were moved to dedicated UX and Rules menus."
+}

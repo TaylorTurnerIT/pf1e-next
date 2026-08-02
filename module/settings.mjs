@@ -9,6 +9,8 @@ import {
   PerformanceConfigModel,
   SourcesConfig,
   SourcesConfigModel,
+  UserExperienceConfig,
+  RulesConfig,
 } from "@app/settings/_module.mjs";
 
 /**
@@ -109,6 +111,16 @@ export function registerSystemSettings() {
     config: false,
   });
 
+  // Rules configuration
+  game.settings.registerMenu("pf1", "rules", {
+    name: "PF1.Application.Settings.Rules.Title",
+    label: "PF1.Application.Settings.Rules.Button",
+    hint: "PF1.Application.Settings.Rules.Hint",
+    icon: "fa-solid fa-graduation-cap",
+    type: RulesConfig,
+    restricted: false, // Visible to normal users, not editable
+  });
+
   // Health configuration
   game.settings.registerMenu("pf1", "healthConfig", {
     name: "PF1.Application.Settings.Health.Title",
@@ -144,22 +156,191 @@ export function registerSystemSettings() {
     onChange: () => pf1.utils.refreshActors({ renderOnly: true }),
   });
 
-  game.settings.register("pf1", "integration", {
-    type: IntegrationConfigModel,
-    default: new IntegrationConfigModel(),
-    scope: "world",
-    config: false,
-    requiresReload: true,
+  game.settings.registerMenu("pf1", "ux", {
+    name: "PF1.Application.Settings.UX.Title",
+    label: "PF1.Application.Settings.UX.Button",
+    hint: "PF1.Application.Settings.UX.Hint",
+    icon: "fa-solid fa-hands-asl-interpreting",
+    type: UserExperienceConfig,
+    restricted: false,
   });
 
-  game.settings.registerMenu("pf1", "integration", {
-    name: "PF1.Application.Settings.Integration.Title",
-    label: "PF1.Application.Settings.Integration.Label",
-    hint: "PF1.Application.Settings.Integration.Hint",
-    restricted: true,
-    icon: "fa-solid fa-check-to-slot",
-    type: IntegrationConfig,
+  // Default source filters
+  game.settings.register("pf1", "sources", {
+    scope: "world",
+    default: new SourcesConfigModel(),
+    type: SourcesConfigModel,
+    config: false,
+    requiresReload: false,
   });
+
+  game.settings.registerMenu("pf1", "sources", {
+    name: "PF1.Application.Settings.Sources.Title",
+    label: "PF1.Application.Settings.Sources.Button",
+    hint: "PF1.Application.Settings.Sources.Hint",
+    restricted: true,
+    icon: "fa-solid fa-filter",
+    type: SourcesConfig,
+  });
+
+  // Additional menus
+
+  /*
+  game.settings.registerMenu("pf1", "transparency", {
+    name: "Transparency",
+    hint: "Control what information is public.",
+    icon: "fa-solid fa-eye",
+    type: TransparencyConfig,
+  });
+  */
+
+  // USER EXPERIENCE
+
+  /**
+   * Option to automatically collapse Item Card descriptions
+   */
+  game.settings.register("pf1", "autoCollapseItemCards", {
+    name: "PF1.SETTINGS.Chat.AutoCollapse",
+    hint: "PF1.SETTINGS.Chat.AutoCollapseHint",
+    scope: "client",
+    type: new fields.BooleanField({ initial: true }),
+    config: false, // in ux menu
+    onChange: () => ui.chat.render(), // BUG: This doesn't work
+  });
+
+  game.settings.register("pf1", "keepCardHeader", {
+    name: "PF1.SETTINGS.Chat.KeepHeader",
+    hint: "PF1.SETTINGS.Chat.KeepHeaderHint",
+    scope: "client",
+    type: new fields.BooleanField({ initial: true }),
+    config: false, // in ux menu
+    onChange: () => ui.chat.render(), // BUG: This doesn't work
+  });
+
+  /**
+   * Option to hide chat buttons
+   */
+  game.settings.register("pf1", "hideChatButtons", {
+    name: "PF1.SETTINGS.Chat.HideButtons",
+    hint: "PF1.SETTINGS.Chat.HideButtonsHint",
+    scope: "client",
+    type: new fields.BooleanField({ initial: false }),
+    config: false, // in ux menu
+    onChange: () => ui.chat.render(),
+  });
+
+  /**
+   * Use Dual Heal by default
+   */
+  game.settings.register("pf1", "dualHeal", {
+    name: "PF1.SETTINGS.DualHealDefault",
+    hint: "PF1.SETTINGS.DualHealDefaultHint",
+    scope: "client",
+    type: new fields.BooleanField({ initial: false }),
+    config: false, // in ux menu
+  });
+
+  /**
+   * Skip action dialog
+   */
+  game.settings.register("pf1", "skipActionDialogs", {
+    name: "PF1.SETTINGS.SkipDialogs.Action",
+    hint: "PF1.SETTINGS.SkipDialogs.ActionHint",
+    scope: "client",
+    type: new fields.BooleanField({ initial: false }),
+    config: false, // in ux menu
+  });
+
+  /**
+   * Skip roll confirmation dialogs.
+   */
+  game.settings.register("pf1", "skipRollDialogs", {
+    name: "PF1.SETTINGS.SkipDialogs.Roll",
+    hint: "PF1.SETTINGS.SkipDialogs.RollHint",
+    scope: "client",
+    type: new fields.BooleanField({ initial: false }),
+    config: false, // in ux menu
+  });
+
+  /**
+   * Skip destructive action confirmation dialogs.
+   */
+  game.settings.register("pf1", "skipDestructivePrompts", {
+    name: "PF1.SETTINGS.SkipDialogs.Destructive",
+    hint: "PF1.SETTINGS.SkipDialogs.DestructiveHint",
+    scope: "client",
+    type: new fields.BooleanField({ initial: false }),
+    config: false, // in ux menu
+  });
+
+  /**
+   * Skip apply damage dialog.
+   */
+  game.settings.register("pf1", "skipApplyDamageDialogs", {
+    name: "PF1.SETTINGS.SkipDialogs.ApplyDamage",
+    hint: "PF1.SETTINGS.SkipDialogs.ApplyDamageHint",
+    scope: "client",
+    type: new fields.BooleanField({ initial: false }),
+    config: false, // in ux menu
+  });
+
+  /*
+   * When skipping an action dialog prompt still place the template if one is configured
+   */
+  game.settings.register("pf1", "placeMeasureTemplateOnQuickRolls", {
+    name: "PF1.SETTINGS.MeasureOnQuickUse",
+    hint: "PF1.SETTINGS.MeasureOnQuickUseHint",
+    scope: "client",
+    type: new fields.BooleanField({ initial: true }),
+    config: false, // in ux menu
+  });
+
+  /**
+   * Invert filter Shift-clicking
+   */
+  game.settings.register("pf1", "invertSectionFilterShiftBehaviour", {
+    name: "PF1.SETTINGS.Sheet.InvertFilters",
+    hint: "PF1.SETTINGS.Sheet.InvertFiltersHint",
+    scope: "client",
+    type: new fields.BooleanField({ initial: false }),
+    config: false, // in ux menu
+  });
+
+  /**
+   * Clear targets after attack
+   */
+  game.settings.register("pf1", "clearTargetsAfterAttack", {
+    name: "PF1.SETTINGS.Chat.ClearTargets",
+    hint: "PF1.SETTINGS.Chat.ClearTargetsHint",
+    scope: "client",
+    type: new fields.BooleanField({ initial: false }),
+    config: false, // in ux menu
+  });
+
+  game.settings.register("pf1", "compendiumViewMode", {
+    name: "PF1.CompendiumBrowser.Settings.ViewMode",
+    hint: "PF1.CompendiumBrowser.Settings.ViewModeHint",
+    scope: "client",
+    type: new fields.StringField({
+      initial: "grid",
+      required: true,
+      blank: false,
+      choices: {
+        grid: "PF1.CompendiumBrowser.ViewMode.grid",
+        list: "PF1.CompendiumBrowser.ViewMode.list",
+      },
+    }),
+    config: false, // in ux menu
+  });
+
+  /*
+  game.settings.registerMenu("pf1", "accessibility", {
+    name: "Accessibility",
+    hint: "Accessibility options",
+    icon: "fa-solid fa-eye",
+    type: AccessibilityConfig,
+  });
+  */
 
   game.settings.register("pf1", "performance", {
     scope: "client",
@@ -180,22 +361,21 @@ export function registerSystemSettings() {
     type: PerformanceConfig,
   });
 
-  // Default source filters
-  game.settings.register("pf1", "sources", {
+  game.settings.register("pf1", "integration", {
+    type: IntegrationConfigModel,
+    default: new IntegrationConfigModel(),
     scope: "world",
-    default: new SourcesConfigModel(),
-    type: SourcesConfigModel,
     config: false,
-    requiresReload: false,
+    requiresReload: true,
   });
 
-  game.settings.registerMenu("pf1", "sources", {
-    name: "PF1.Application.Settings.Sources.Title",
-    label: "PF1.Application.Settings.Sources.Button",
-    hint: "PF1.Application.Settings.Sources.Hint",
+  game.settings.registerMenu("pf1", "integration", {
+    name: "PF1.Application.Settings.Integration.Title",
+    label: "PF1.Application.Settings.Integration.Label",
+    hint: "PF1.Application.Settings.Integration.Hint",
     restricted: true,
-    icon: "fa-solid fa-filter",
-    type: SourcesConfig,
+    icon: "fa-solid fa-check-to-slot",
+    type: IntegrationConfig,
   });
 
   // MEASURING
@@ -304,7 +484,7 @@ export function registerSystemSettings() {
     hint: "PF1.SETTINGS.VariantRules.BackgroundSkillsHint",
     scope: "world",
     type: new fields.BooleanField({ initial: false }),
-    config: true,
+    config: false, // in rules config
     onChange: () => pf1.utils.refreshActors({ renderOnly: true }),
   });
 
@@ -316,7 +496,7 @@ export function registerSystemSettings() {
     hint: "PF1.SETTINGS.VariantRules.FractionalBaseBonusesHint",
     scope: "world",
     type: new fields.BooleanField({ initial: false }),
-    config: true,
+    config: false, // in rules config
     requiresReload: true,
     onChange: (value) => {
       pf1.settings.fractional = value;
@@ -333,7 +513,7 @@ export function registerSystemSettings() {
     hint: "PF1.SETTINGS.RulesAsInterpreted.ArmorMultiplierToWeaponsHint",
     scope: "world",
     type: new fields.BooleanField({ initial: true }),
-    config: true,
+    config: false, // in rules config
     onChange: () => pf1.utils.refreshActors(),
   });
 
@@ -345,7 +525,7 @@ export function registerSystemSettings() {
     hint: "PF1.SETTINGS.RevisedActionEconomy.Hint",
     scope: "world",
     type: new fields.BooleanField({ initial: false }),
-    config: true,
+    config: false, // in rules config
     onChange: () => pf1.utils.refreshActors({ renderOnly: true }),
   });
 
@@ -357,7 +537,7 @@ export function registerSystemSettings() {
     hint: "PF1.SETTINGS.CybertechHint",
     scope: "world",
     type: new fields.BooleanField({ initial: false }),
-    config: true,
+    config: false, // in rules config
     onChange: () => pf1.utils.refreshActors({ renderOnly: true }),
   });
 
@@ -371,7 +551,7 @@ export function registerSystemSettings() {
     hint: "PF1.SETTINGS.CriticalConfirmHint",
     scope: "world",
     type: new fields.BooleanField({ initial: true }),
-    config: true,
+    config: false, // in config rules
   });
 
   /**
@@ -517,41 +697,6 @@ export function registerSystemSettings() {
     },
   });
 
-  // CHAT CARDS
-
-  /**
-   * Option to automatically collapse Item Card descriptions
-   */
-  game.settings.register("pf1", "autoCollapseItemCards", {
-    name: "PF1.SETTINGS.Chat.AutoCollapse",
-    hint: "PF1.SETTINGS.Chat.AutoCollapseHint",
-    scope: "client",
-    type: new fields.BooleanField({ initial: true }),
-    config: true,
-    onChange: () => ui.chat.render(), // BUG: This doesn't work
-  });
-
-  game.settings.register("pf1", "keepCardHeader", {
-    name: "PF1.SETTINGS.Chat.KeepHeader",
-    hint: "PF1.SETTINGS.Chat.KeepHeaderHint",
-    scope: "client",
-    type: new fields.BooleanField({ initial: true }),
-    config: true,
-    onChange: () => ui.chat.render(), // BUG: This doesn't work
-  });
-
-  /**
-   * Option to hide chat buttons
-   */
-  game.settings.register("pf1", "hideChatButtons", {
-    name: "PF1.SETTINGS.Chat.HideButtons",
-    hint: "PF1.SETTINGS.Chat.HideButtonsHint",
-    scope: "client",
-    type: new fields.BooleanField({ initial: false }),
-    config: true,
-    onChange: () => ui.chat.render(),
-  });
-
   // HOMEBREW
 
   /**
@@ -562,7 +707,7 @@ export function registerSystemSettings() {
     hint: "PF1.SETTINGS.Houserules.CoinDivisorHint",
     scope: "world",
     type: new fields.NumberField({ initial: 50, integer: true, min: 0 }),
-    config: true,
+    config: false, // in rules config
     requiresReload: true,
   });
 
@@ -574,19 +719,8 @@ export function registerSystemSettings() {
     hint: "PF1.SETTINGS.Houserules.SpellPointCostHint",
     scope: "world",
     type: new pf1.models.fields.FormulaField({ initial: "1 + @sl" }),
-    config: true,
+    config: false, // in rules config
     onChange: () => pf1.utils.refreshSheets({ reset: false }),
-  });
-
-  /**
-   * Use Dual Heal by default
-   */
-  game.settings.register("pf1", "dualHeal", {
-    name: "PF1.SETTINGS.DualHealDefault",
-    hint: "PF1.SETTINGS.DualHealDefaultHint",
-    scope: "client",
-    type: new fields.BooleanField({ initial: false }),
-    config: true,
   });
 
   /**
@@ -597,7 +731,7 @@ export function registerSystemSettings() {
     hint: "PF1.SETTINGS.Houserules.AltReachHint",
     scope: "world",
     type: new fields.BooleanField({ initial: false }),
-    config: true,
+    config: false, // in rules config
     onChange: (value) => {
       pf1.settings.altReach = value;
     },
@@ -611,7 +745,7 @@ export function registerSystemSettings() {
     hint: "PF1.SETTINGS.Houserules.NPCProficienciesHint",
     scope: "world",
     type: new fields.BooleanField({ initial: false }),
-    config: true,
+    config: false, // in rules config
     onChange: (value) => {
       pf1.settings.npcProficiencies = value;
       pf1.utils.refreshSheets({ reset: false });
@@ -681,74 +815,6 @@ export function registerSystemSettings() {
     requiresReload: true,
   });
 
-  // USER INTERFACE
-
-  /**
-   * Skip action dialog
-   */
-  game.settings.register("pf1", "skipActionDialogs", {
-    name: "PF1.SETTINGS.SkipDialogs.Action",
-    hint: "PF1.SETTINGS.SkipDialogs.ActionHint",
-    scope: "client",
-    type: new fields.BooleanField({ initial: false }),
-    config: true,
-  });
-
-  /**
-   * Skip roll confirmation dialogs.
-   */
-  game.settings.register("pf1", "skipRollDialogs", {
-    name: "PF1.SETTINGS.SkipDialogs.Roll",
-    hint: "PF1.SETTINGS.SkipDialogs.RollHint",
-    scope: "client",
-    type: new fields.BooleanField({ initial: false }),
-    config: true,
-  });
-
-  /**
-   * Skip destructive action confirmation dialogs.
-   */
-  game.settings.register("pf1", "skipDestructivePrompts", {
-    name: "PF1.SETTINGS.SkipDialogs.Destructive",
-    hint: "PF1.SETTINGS.SkipDialogs.DestructiveHint",
-    scope: "client",
-    type: new fields.BooleanField({ initial: false }),
-    config: true,
-  });
-
-  /**
-   * Skip apply damage dialog.
-   */
-  game.settings.register("pf1", "skipApplyDamageDialogs", {
-    name: "PF1.SETTINGS.SkipDialogs.ApplyDamage",
-    hint: "PF1.SETTINGS.SkipDialogs.ApplyDamageHint",
-    scope: "client",
-    type: new fields.BooleanField({ initial: false }),
-    config: true,
-  });
-
-  /*
-   * When skipping an action dialog prompt still place the template if one is configured
-   */
-  game.settings.register("pf1", "placeMeasureTemplateOnQuickRolls", {
-    name: "PF1.SETTINGS.MeasureOnQuickUse",
-    hint: "PF1.SETTINGS.MeasureOnQuickUseHint",
-    scope: "client",
-    type: new fields.BooleanField({ initial: true }),
-    config: true,
-  });
-
-  /**
-   * Invert filter Shift-clicking
-   */
-  game.settings.register("pf1", "invertSectionFilterShiftBehaviour", {
-    name: "PF1.SETTINGS.Sheet.InvertFilters",
-    hint: "PF1.SETTINGS.Sheet.InvertFiltersHint",
-    scope: "client",
-    type: new fields.BooleanField({ initial: false }),
-    config: true,
-  });
-
   // TARGETING
 
   /**
@@ -759,33 +825,6 @@ export function registerSystemSettings() {
     hint: "PF1.SETTINGS.Chat.NoTargetsHint",
     scope: "world",
     type: new fields.BooleanField({ initial: false }),
-    config: true,
-  });
-
-  /**
-   * Clear targets after attack
-   */
-  game.settings.register("pf1", "clearTargetsAfterAttack", {
-    name: "PF1.SETTINGS.Chat.ClearTargets",
-    hint: "PF1.SETTINGS.Chat.ClearTargetsHint",
-    scope: "client",
-    type: new fields.BooleanField({ initial: false }),
-    config: true,
-  });
-
-  game.settings.register("pf1", "compendiumViewMode", {
-    name: "PF1.CompendiumBrowser.Settings.ViewMode",
-    hint: "PF1.CompendiumBrowser.Settings.ViewModeHint",
-    scope: "client",
-    type: new fields.StringField({
-      initial: "grid",
-      required: true,
-      blank: false,
-      choices: {
-        grid: "PF1.CompendiumBrowser.ViewMode.grid",
-        list: "PF1.CompendiumBrowser.ViewMode.list",
-      },
-    }),
     config: true,
   });
 

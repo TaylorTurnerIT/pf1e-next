@@ -1,4 +1,4 @@
-import { AbstractSettingsApplication } from "./abstract-settings.mjs";
+import { AbstractSettingsApplication } from "./abstract/abstract-settings.mjs";
 
 export {};
 

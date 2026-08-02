@@ -3063,7 +3063,7 @@
         "Label": "Context Note Editor"
       },
       "Settings": {
-        "ResetConfirm": "Reset {title} to default values, save to confirm.",
+        "ResetConfirm": "Save changes to confirm reset.",
         "Integration": {
           "Title": "Module Integration",
           "Label": "Configure Integration",
@@ -3088,6 +3088,27 @@
               "Label": "Reach highlight limit",
               "Hint": "Maximum range in squares reach highlight is drawn. Default is 60 (300 ft). First increment is displayed fully regardless of this setting. Values below 10 disable reach highlight entirely."
             }
+          }
+        },
+        "UX": {
+          "Title": "User Experience",
+          "Button": "User Experience",
+          "Hint": "Adjust user experience settings.",
+          "Groups": {
+            "actions": "Actions",
+            "prompts": "Prompts",
+            "chat": "Chat",
+            "misc": "Miscellaneous"
+          }
+        },
+        "Rules": {
+          "Title": "Rules",
+          "Button": "Rules",
+          "Hint": "Adjust applied rules.",
+          "Groups": {
+            "optional": "Actions",
+            "interpretations": "Interpretations",
+            "homebrew": "Homebrew"
           }
         },
         "Health": {
@@ -3160,7 +3181,6 @@
           "Title": "Sources Configuration",
           "Button": "Configure Sources",
           "Hint": "Configure default source filtering for the compendium browser.",
-          "Reset": "Save changes to confirm reset.",
           "NoMatches": "Search found no matches.",
           "ToggleAll": "Toggle All",
           "DefaultHint": "With no filters defined, all sources are permitted."

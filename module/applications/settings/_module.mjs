@@ -1,6 +1,8 @@
-export { ExperienceConfig, ExperienceConfigModel } from "./experience.mjs";
-export { HealthConfig, HealthConfigModel } from "./health.mjs";
-export { IntegrationConfig, IntegrationConfigModel } from "./integration.mjs";
-export { PerformanceConfig, PerformanceConfigModel } from "./performance.mjs";
-export { SourcesConfig, SourcesConfigModel } from "./sources.mjs";
+export * from "./experience.mjs";
+export * from "./health.mjs";
+export * from "./integration.mjs";
+export * from "./performance.mjs";
+export * from "./sources.mjs";
+export * from "./user-experience.mjs";
 export * from "./campaign-setup.mjs";
+export * from "./rules.mjs";

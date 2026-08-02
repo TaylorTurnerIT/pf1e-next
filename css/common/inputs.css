@@ -202,7 +202,7 @@
     &.application .window-content {
       input[type="checkbox"] {
         &:disabled {
-          --checkbox-background-color: #ddd;
+          --checkbox-background-color: rgba(0, 0, 0, 0.05);
         }
       }
     }

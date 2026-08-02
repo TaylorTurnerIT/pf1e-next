@@ -1,4 +1,4 @@
-import { AbstractSettingsApplication } from "@app/settings/abstract-settings.mjs";
+import { AbstractSettingsApplication } from "@root/applications/settings/abstract/abstract-settings.mjs";
 
 /**
  * Data model for integration settings

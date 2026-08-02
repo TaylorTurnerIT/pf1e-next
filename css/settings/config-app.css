@@ -1,0 +1,42 @@
+.pf1.application.pf1-config {
+  :where(.window-content) {
+    margin: 0.3rem;
+
+    display: grid;
+    grid-template-rows: 1fr min-content;
+    gap: 1rem;
+
+    [data-application-part="form"] {
+      display: flex;
+      flex-flow: column nowrap;
+      gap: 0.7rem;
+
+      overflow: hidden scroll;
+      /*padding-right: 0.5rem;*/
+
+      .setting-group {
+        display: flex;
+        flex-flow: column nowrap;
+        gap: 0.3rem;
+      }
+    }
+
+    legend {
+      font-family: var(--font-serif);
+      font-variant: small-caps;
+      font-size: var(--font-size-20);
+    }
+
+    input:disabled {
+      &[type="checkbox"] {
+        background: transparent; /* fix for firefox */
+        --checkbox-checked-color: var(--color-warm-2);
+        --checkbox-background-color: green;
+      }
+      &[type="number"],
+      &[type="text"] {
+        color: var(--color-text-primary);
+      }
+    }
+  }
+}

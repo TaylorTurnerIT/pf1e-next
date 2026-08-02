@@ -1,6 +1,6 @@
 import fuzzysort from "fuzzysort";
 
-import { AbstractSettingsApplication } from "@app/settings/abstract-settings.mjs";
+import { AbstractSettingsApplication } from "@root/applications/settings/abstract/abstract-settings.mjs";
 
 /**
  * Sources settings data model
