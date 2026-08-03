@@ -261,12 +261,12 @@ export class EquipmentModel extends PhysicalItemModel {
       }
     }
 
-    // Component modifications
-    if (this.components) {
-      for (const component of Object.values(this.components)) {
-        if (component.ac) this.armor.value += component.ac;
-        if (component.acp) this.armor.acp += component.acp;
-        if (component.maxDex && this.armor.dex !== null) this.armor.dex += component.maxDex;
+    // Modifications
+    if (this.mods) {
+      for (const mod of Object.values(this.mods)) {
+        if (mod.ac) this.armor.value += mod.ac;
+        if (mod.acp) this.armor.acp += mod.acp;
+        if (mod.maxDex && this.armor.dex !== null) this.armor.dex += mod.maxDex;
       }
     }
 

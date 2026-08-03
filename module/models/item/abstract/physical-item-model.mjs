@@ -772,17 +772,18 @@ export class PhysicalItemModel extends ActionItemModel {
       },
     ];
 
-    // Components
-    if (this.components) {
-      for (const [cId, component] of Object.entries(this.components)) {
-        if (component.constructor.metadata.identify && identified === false) continue;
+    // Modifications
+    // TODO: Move magical qualities to end of the part list
+    if (this.mods) {
+      for (const [modId, mod] of Object.entries(this.mods)) {
+        if (mod.constructor.metadata.identify && identified === false) continue;
 
-        if (component.price?.value) {
+        if (mod.price?.value) {
           parts.push({
-            id: `component-${cId}`,
-            label: component.name,
+            id: `mod-${modId}`,
+            label: mod.name,
             type: "flat",
-            value: pf1.utils.currency.merge({ [component.price.unit]: component.price.value }),
+            value: pf1.utils.currency.merge({ [mod.price.unit]: mod.price.value }),
           });
         }
       }
@@ -959,17 +960,17 @@ export class PhysicalItemModel extends ActionItemModel {
    * @returns {number}
    */
   _getComponentEnhancementMod() {
-    let mod = 0;
+    let enhMod = 0;
 
-    if (this.components) {
-      for (const component of Object.values(this.components)) {
-        if (component.price?.enh) {
-          mod += component.price.enh;
+    if (this.mods) {
+      for (const mod of Object.values(this.mods)) {
+        if (mod.price?.enh) {
+          enhMod += mod.price.enh;
         }
       }
     }
 
-    return mod;
+    return enhMod;
   }
 
   /**
@@ -1131,14 +1132,14 @@ export class PhysicalItemModel extends ActionItemModel {
     const parts = [];
 
     // Components
-    if (this.components) {
-      for (const [cId, component] of Object.entries(this.components)) {
-        if (component.weight) {
+    if (this.mods) {
+      for (const [modId, mod] of Object.entries(this.mods)) {
+        if (mod.weight) {
           parts.push({
-            id: `component-${cId}`,
-            label: component.name,
+            id: `component-${modId}`,
+            label: mod.name,
             type: "flat",
-            value: component.weight,
+            value: mod.weight,
           });
         }
       }

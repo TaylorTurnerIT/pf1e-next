@@ -199,17 +199,17 @@ export class AttackModel extends ActionItemModel {
    * @returns {number}
    */
   _getComponentEnhancementMod() {
-    let mod = 0;
+    let enhMod = 0;
 
-    if (this.components) {
-      for (const component of Object.values(this.components)) {
-        if (component.price?.enh) {
-          mod += component.price.enh;
+    if (this.mods) {
+      for (const mod of Object.values(this.mods)) {
+        if (mod.price?.enh) {
+          enhMod += mod.price.enh;
         }
       }
     }
 
-    return mod;
+    return enhMod;
   }
 
   /**
