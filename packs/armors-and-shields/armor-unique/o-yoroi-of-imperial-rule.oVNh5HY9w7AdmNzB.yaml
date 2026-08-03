@@ -96,8 +96,21 @@ system:
   hp:
     base: 13
   masterwork: true
+  mods:
+    ZRMmfXsOfFkKLHIr:
+      description: >-
+        <p>Upon command, a suit of glamered armor changes shape and appearance
+        to assume the form of a normal set of clothing. The armor retains all
+        its properties (including weight) when it is so disguised. Only a true
+        seeing spell or similar magic reveals the true nature of the armor when
+        it is disguised.</p>
+      name: Glamered
+      price:
+        unit: gp
+        value: 2700
+      type: magic
   price:
-    base: 68400
+    base: 34550
     unit: gp
   slot: armor
   sources:

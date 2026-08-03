@@ -104,7 +104,7 @@ system:
     normal:
       value: adamantine
   price:
-    base: 16101
+    base: 7801
     unit: gp
   properties:
     - dis
@@ -119,7 +119,7 @@ system:
   unidentified:
     name: Adorned Sai with Grinning Skulls
     price:
-      base: 0
+      base: 1
       unit: gp
   weaponGroups:
     - monk

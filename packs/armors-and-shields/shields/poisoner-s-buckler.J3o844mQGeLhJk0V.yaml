@@ -31,13 +31,17 @@ system:
     base: 5
   masterwork: true
   price:
-    base: 1505
+    base: 5
     unit: gp
   slot: shield
   sources:
     - id: PZO9491
       pages: '23'
   subType: shield
+  unidentified:
+    price:
+      base: 5
+      unit: gp
   weight:
-    value: 3
+    value: 6
 type: equipment
