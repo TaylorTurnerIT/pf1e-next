@@ -226,7 +226,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     }
 
     for (const conditional of action.conditionals) {
-      this.conditionals[`conditionals.${conditional.id}`] = {
+      this.conditionals[conditional.id] = {
         enabled: conditional.default === true,
         conditional,
       };
@@ -329,7 +329,6 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
       attacks: this.attacks,
       draft: this.shared.config,
       features,
-      conditionals: this.conditionals,
       usesAmmo: this.actionUse.usesAmmo,
       ammo: this.ammoUsage,
       maxIncrement: this.action.range.maxIncrements || 1,
@@ -350,6 +349,11 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
         },
         feats: {
           label: "PF1.Subtypes.Item.feat.feat.many",
+          entries: [],
+          empty: false,
+        },
+        conditionals: {
+          label: "PF1.Conditionals.many",
           entries: [],
           empty: false,
         },
@@ -460,61 +464,91 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   }
 
   /**
+   * Misc, feat, and conditional flags
+   *
    * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
    * @param options
    */
   _prepareFlags(context, options) {
-    const misc = context.flags.misc.entries;
-    const feats = context.flags.feats.entries;
     const { features } = context;
+
+    // Miscellaneous
+    const misc = context.flags.misc.entries;
 
     if (context.isMelee && context.hasAttack) {
       misc.push({
+        id: "flanking",
         label: "PF1.Flanking",
-        name: "flanking",
+        name: "flags.flanking",
         value: features.flanking.value,
+        css: "flag",
       },
       {
+        id: "charge",
         label: "PF1.Charge.one",
-        name: "charge",
+        name: "flags.charge",
         value: features.charge.value,
+        css: "flag",
       },
       {
+        id: "highGround",
         label: "PF1.HighGround",
-        name: "highGround",
+        name: "flags.highGround",
         value: features.highGround.value,
+        css: "flag",
       });
     }
 
     if (context.hasAttack && features.haste.enabled) {
       misc.push({
+        id: "haste",
         label: "PF1.ChangeFlags.haste",
-        name: "haste",
+        name: "flags.haste",
         value: features.haste.value,
+        css: "flag",
       });
     }
 
     if (context.hasAttack && context.touchToggle) {
       misc.push({
+        id: "touch",
         label: "PF1.TouchAttackShort",
-        name: "touch",
+        name: "flags.touch",
         value: context.draft.touch,
+        css: "flag",
       });
     }
+
+    if (context.isNaturalAttack) {
+      misc.push({
+        id: "primaryAttack",
+        label: "PF1.NaturalAttack.Primary",
+        name: "flags.primaryAttack",
+        value: context.draft.primaryAttack,
+        css: "flag",
+      });
+    }
+
+    // Feats
+    const feats = context.flags.feats.entries;
 
     if (context.isMeleeWeaponAttackAction) {
       if (features.powerAttack.enabled) {
         feats.push({
+          id: "powerAttack",
           label: "PF1.ChangeFlags.powerAttack",
-          name: "powerAttack",
+          name: "flags.powerAttack",
           value: features.powerAttack.value,
+          css: "flag",
         });
       }
       else if (features.piranhaStrike.enabled) {
         feats.push({
+          id: "piranhaStrike",
           label: "PF1.ChangeFlags.piranhaStrike",
-          name: "piranhaStrike",
+          name: "flags.piranhaStrike",
           value: features.piranhaStrike.value,
+          css: "flag",
         });
       }
     }
@@ -522,40 +556,54 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     if (context.isRangedWeaponAttackAction) {
       if (features.deadlyAim.enabled) {
         feats.push({
+          id: "deadlyAim",
           label: "PF1.ChangeFlags.deadlyAim",
-          name: "deadlyAim",
+          name: "flags.deadlyAim",
           value: features.deadlyAim.value,
+          css: "flag",
         });
       }
       if (features.manyshot.enabled) {
         feats.push({
+          id: "manyshot",
           label: "PF1.ChangeFlags.manyshot",
-          name: "manyshot",
+          name: "flags.manyshot",
           value: features.manyshot.value,
+          css: "flag",
         });
       }
       if (features.rapidShot.enabled) {
         feats.push({
+          id: "rapidShot",
           label: "PF1.ChangeFlags.rapidShot",
-          name: "rapidShot",
+          name: "flags.rapidShot",
           value: features.rapidShot.value,
+          css: "flag",
         });
       }
       if (features.pointBlankShot.enabled) {
         feats.push({
+          id: "pointBlankShot",
           label: "PF1.ChangeFlags.pointBlankShot",
-          name: "pointBlankShot",
+          name: "flags.pointBlankShot",
           value: features.pointBlankShot.value,
           disabled: features.pointBlankShot.disabled,
+          css: "flag",
         });
       }
     }
 
-    if (context.isNaturalAttack) {
-      misc.push({
-        label: "PF1.NaturalAttack.Primary",
-        name: "primaryAttack",
-        value: context.draft.primaryAttack,
+    // Conditionals
+    const conds = context.flags.conditionals.entries;
+
+    for (const [id, { enabled, conditional }] of Object.entries(this.conditionals)) {
+      conds.push({
+        id,
+        label: conditional.name || id,
+        name: `conditionals.${id}`,
+        value: enabled,
+        disabled: false,
+        css: "conditional",
       });
     }
   }
@@ -730,22 +778,22 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   _onToggleFlag(event, target) {
     event.preventDefault();
 
-    const name = target.name;
+    const flagId = target.dataset.id;
 
     // Disallow toggling flags for unowned features
-    if (pf1.config.attackFlags.has(name) && !this.features.has(name)) {
-      console.warn(name, "is attack flag but you don't have it");
+    if (pf1.config.attackFlags.has(flagId) && !this.features.has(flagId)) {
+      console.warn(flagId, "is attack flag but you don't have it");
       return;
     }
 
-    this.shared.config[name] = target.checked === true;
+    this.shared.config[flagId] = target.checked === true;
 
     // Add or remove haste, rapid-shot or manyshot attack
-    switch (name) {
+    switch (flagId) {
       case "haste":
       case "rapidShot":
       case "manyshot":
-        this._toggleExtraAttack(name, target.checked);
+        this._toggleExtraAttack(flagId, target.checked);
         break;
       case "primaryAttack":
         // Update damage mult to match primary/secondary default
@@ -795,7 +843,10 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   _onToggleConditional(event, target) {
     event.preventDefault();
 
-    this.conditionals[target.name].enabled = target.checked === true;
+    this.conditionals[target.dataset.id].enabled = target.checked === true;
+
+    // TODO: Apply conditionals to attack bonuses
+    // this.render();
   }
 
   // TODO: Use only one tracker

@@ -65,7 +65,7 @@
         <div class="form-group stacked flags">
           {{#each entries}}
             <label class="checkbox">
-              <input type="checkbox" class="flag" name="{{name}}" {{checked value}} {{disabled disabled}}>
+              <input type="checkbox" class="{{css}}" name="{{name}}" data-id="{{id}}" {{checked value}} {{disabled disabled}}>
               {{localize label}}
             </label>
           {{/each}}
@@ -74,18 +74,6 @@
       {{/if~}}
     {{/each~}}
   </div>
-
-  {{!-- Conditionals --}}
-  {{#if action.conditionals.size}}
-  <h5>{{localize "PF1.Conditionals.many"}}</h5>
-  <div class="form-group stacked conditionals">
-    {{#each conditionals}}
-    <label class="checkbox">
-      <input type="checkbox" name="conditionals.{{conditional.id}}" class="conditional" {{checked enabled}}> {{conditional.name}}
-    </label>
-    {{/each}}
-  </div>
-  {{/if}}
 
   {{#if hasDamageAbility}}
   <div class="form-group select">
