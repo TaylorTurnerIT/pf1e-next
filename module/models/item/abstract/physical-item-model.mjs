@@ -818,8 +818,8 @@ export class PhysicalItemModel extends ActionItemModel {
 
     // Mastework cost
     if (this.masterwork) {
-      // Included with material
-      if (material?.price.masterwork) {
+      // Included with material (only if identified)
+      if (identified && material?.price.masterwork) {
         parts.push({
           id: "masterwork",
           label: "PF1.Masterwork", // TODO: i18n
