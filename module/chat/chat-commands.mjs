@@ -1,79 +1,50 @@
 /**
- * Handle custom chat commands
+ * /damage & /heal command handler
  *
- * @param {string} command - Command
- * @param {string} message - Message
- * @param {string} comment - Comment
- * @param {object} options - Additional options
+ * @param {"damage"} cmdId
+ * @param {RegExpMatchArray} match - Command regexp match
+ * @param {object} msgData - Chat message data
+ * @param {object} createOptions - Chat message create options
  */
-export async function command(command, message, comment, options) {
-  command = command.normalize("NFD").toLowerCase();
+async function handleDamage(cmdId, match, msgData, createOptions) {
+  const actor = ChatMessage.getSpeakerActor(msgData.speaker) || game.user.character;
+  const rollData = actor?.getRollData();
 
-  console.debug("PF1 | Chat Command:", { command, formula: message, comment });
+  const { command, formula, comment } = match.groups;
 
-  let { speaker, rollData } = options;
+  const roll = await new pf1.dice.DamageRoll(formula, rollData).evaluate();
 
-  speaker = speaker ?? ChatMessage.getSpeaker();
-  const actor = ChatMessage.getSpeakerActor(speaker);
-  const token = actor?.token;
+  const isHealing = command.startsWith("h");
+  roll.options.healing = isHealing;
 
-  try {
-    switch (command) {
-      case "d":
-      case "damage":
-      case "h":
-      case "heal": {
-        rollData ??= actor?.getRollData() ?? {};
-        const roll = await new pf1.dice.DamageRoll(message, rollData).evaluate();
+  Object.assign(msgData, {
+    type: "damage",
+    rolls: [roll],
+    flavor: comment,
+    sound: CONFIG.sounds.dice,
+    system: {
+      healing: isHealing,
+    },
+  });
 
-        const isHealing = command.startsWith("h");
-        roll.options.healing = isHealing;
+  // Add message mode, and make sure it's not "ic"
+  let messageMode = game.settings.get("core", "messageMode");
+  if (messageMode === pf1.const.messageMode.ic)
+    messageMode = pf1.const.messageMode.public;
 
-        const messageData = {
-          type: "damage",
-          rolls: [roll],
-          flavor: comment,
-          sound: CONFIG.sounds.dice,
-          speaker,
-          system: {
-            healing: isHealing,
-          },
-        };
-
-        let msgMode = game.settings.get("core", "messageMode");
-
-        // Prevent IC message mode
-        if (msgMode === pf1.const.messageMode.ic)
-          msgMode = pf1.const.messageMode.public;
-
-        ChatMessage.applyMode(messageData, msgMode);
-        ChatMessage.create(messageData);
-      }
-    }
-  }
-  catch (err) {
-    ui.notifications.error("PF1.Error.CommandParse", { localize: true, console: false });
-    console.error("Error handling chat command:", { command, formula: message, comment }, "\n", err);
-  }
+  createOptions.messageMode = messageMode;
 }
 
-/**
- * `chatMessage` hook event handler.
- *
- * @param {ChatLog} app - Chat log
- * @param {string} msg - Chat message
- * @param {object} options - Options
- * @returns {boolean | void} - False if processing is to stop. Nothing otherwise.
- */
-function handleChatInput(app, msg, options) {
-  const re = /^\/(?<command>h|heal|d|damage)\s+(?<formula>.*?)(\s*#\s*(?<comment>.*))?$/i.exec(msg);
-  if (!re) return;
+/** @type {Record<string, ChatCommand>} */
+const CHAT_COMMANDS = {
+  damage: {
+    rgx: /^\/(?<command>h|heal|d|damage)\s+(?<formula>.*?)(\s*#\s*(?<comment>.*))?$/i,
+    fn: handleDamage,
+    isRoll: true,
+  },
+};
 
-  const { command, formula, comment } = re.groups;
-
-  pf1.chat.command(command, formula, comment, options);
-
-  return false;
-}
-
-Hooks.on("chatMessage", handleChatInput);
+Hooks.once("init", function registerChatCommands() {
+  // FIXME: Do this instead in the ChatLog extension?
+  Object.assign(CONFIG.ui.chat.CHAT_COMMANDS, CHAT_COMMANDS);
+});
