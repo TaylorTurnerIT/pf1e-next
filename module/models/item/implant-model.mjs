@@ -119,6 +119,8 @@ export class ImplantModel extends PhysicalItemModel {
     if (source.implanted === false) delete source.implanted;
     if (!source.slot) delete source.slot;
 
+    if (source.nonlethal === false) delete source.nonlethal;
+
     if (source.uses) {
       if (source.uses.per) {
         // Nothing

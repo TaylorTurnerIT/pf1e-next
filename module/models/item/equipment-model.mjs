@@ -175,6 +175,8 @@ export class EquipmentModel extends PhysicalItemModel {
 
     if (source.masterwork === false) delete source.masterwork;
     if (source.proficient === false) delete source.proficient;
+    if (source.nonhumanoid === false) delete source.nonhumanoid;
+    if (source.nonlethal === false) delete source.nonlethal;
 
     if (!source.spellFailure) delete source.spellFailure;
 

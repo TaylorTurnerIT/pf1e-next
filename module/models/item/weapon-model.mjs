@@ -98,6 +98,7 @@ export class WeaponModel extends PhysicalItemModel {
   /** @inheritDoc */
   static pruneData(source) {
     if (source.proficient === false) delete source.proficient;
+    if (source.nonhumanoid === false) delete source.nonhumanoid;
 
     if (source.showInQuickbar === false) delete source.showInQuickbar;
     if (source.showInCombat === false) delete source.showInCombat;

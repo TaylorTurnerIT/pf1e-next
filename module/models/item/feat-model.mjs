@@ -132,7 +132,7 @@ export class FeatModel extends ActionItemModel {
       if (!source.associations.classes?.length) delete source.associations.classes;
       if (foundry.utils.isEmpty(source.associations)) delete source.associations;
     }
-    if (!source.crOffset) delete source.crOffset;
+    if (!source.crOffset || source.crOffset === "0") delete source.crOffset;
     if (source.inherited === false) delete source.inherited;
     if (source.acquired === false) delete source.acquired;
     if (source.simple === false) delete source.simple;
