@@ -106,6 +106,8 @@ declare module "./physical-item-model.mjs" {
       };
     };
 
+    mods: Record<string, pf1.models.item.modifications.abstract.BaseModification>;
+
     parent: pf1.documents.ItemPF<PhysicalItemModel>;
   }
 

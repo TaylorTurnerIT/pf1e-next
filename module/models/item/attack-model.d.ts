@@ -30,6 +30,8 @@ declare module "./attack-model.mjs" {
     material: Omit<MaterialInfo, "countAs">;
     ammo: AmmoData;
     uses: ResourceData;
+
+    mods: Record<string, pf1.models.item.modifications.MagicQuality | pf1.models.item.modifications.WeaponModification>;
   }
 
   type AttackData = {

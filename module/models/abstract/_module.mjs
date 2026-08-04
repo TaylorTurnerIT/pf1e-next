@@ -1,2 +1,2 @@
-export { DocumentLikeModel } from "./document-like-model.mjs";
-export { PreparedModel } from "./prepared-model.mjs";
+export * from "./document-like-model.mjs";
+export * from "./prepared-model.mjs";

@@ -25,6 +25,7 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
     return this.document;
   }
 
+  /** @type {pf1.models.components.Action} */
   get document() {
     return this.options.document;
   }
