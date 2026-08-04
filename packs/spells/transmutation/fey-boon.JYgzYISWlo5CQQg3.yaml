@@ -1,7 +1,7 @@
 _id: JYgzYISWlo5CQQg3
 _key: '!items!JYgzYISWlo5CQQg3'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: EmIafjKl7hvbinLh
 img: icons/magic/nature/plant-sprout-hands-vines.webp
 name: Fey Boon
@@ -49,7 +49,7 @@ system:
 
       <p>Atomies liberally use their bane in order to gain an edge in their
       duels or to hinder attackers. Fortunately for their targets, the curse is
-      as short-lived as the atomie's attention span.<br /></p>
+      as short-lived as the atomie's attention span.<br></p>
 
       <p><b>Boon</b>: You treat any weapon you wield as though it were
       masterwork, gaining a +1 enhancement bonus on attack rolls. If you wield a
@@ -187,7 +187,7 @@ system:
       whim, delighting in stupefied fools obeying everything they hear. In cases
       where an nereid's shawl has fallen into enemy hands, she may attempt to
       surreptitiously curse whoever has it, hoping to force him to return the
-      precious item.<br /></p>
+      precious item.<br></p>
 
       <p><b>Boon</b>: You grow gills, allowing you to breathe water as well as
       air. This boon is permanent.</p>

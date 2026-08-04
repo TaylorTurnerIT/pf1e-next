@@ -1,7 +1,7 @@
 _id: x2djoiwxmgh23slx
 _key: '!items!x2djoiwxmgh23slx'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: EmIafjKl7hvbinLh
 img: icons/magic/defensive/armor-stone-skin.webp
 name: Energy Siege Shot
@@ -47,22 +47,22 @@ system:
       effects of the ammunition. Unlike other forms of energy damage, this
       energy damage does full damage to objects. Based on the type of energy the
       caster chose while casting, the ammunition also gains one of the following
-      effects. <br /><i>Acid</i>: The ammunition deals half its damage in a
-      splash to all creatures and unattended objects within 15 feet of the
-      target hit by the siege engine. Creatures can halve the splash damage with
-      a Reflex saving throw. The DC of the splash is the same as the DC of the
-      spell. <br /> <i>Cold</i>: The ammunition creates an ice sheen within a
+      effects. <br><i>Acid</i>: The ammunition deals half its damage in a splash
+      to all creatures and unattended objects within 15 feet of the target hit
+      by the siege engine. Creatures can halve the splash damage with a Reflex
+      saving throw. The DC of the splash is the same as the DC of the spell.
+      <br> <i>Cold</i>: The ammunition creates an ice sheen within a
       20-foot-radius burst around the target of the siege engine's attack. That
       sheen lasts 1d6 rounds. Creatures within the ice sheen are entangled. Any
       creature within the area of the ice sheen at the start of its turn takes
-      2d6 cold damage. <br /><i>Electricity</i>: Creatures hit by the siege
-      engine attack or within 15 feet of the attack are staggered for 1 round.
-      <br /><i>Fire</i>: Creatures and wood objects within 15 feet of the attack
+      2d6 cold damage. <br><i>Electricity</i>: Creatures hit by the siege engine
+      attack or within 15 feet of the attack are staggered for 1 round.
+      <br><i>Fire</i>: Creatures and wood objects within 15 feet of the attack
       may catch on fire (<i>Core Rulebook</i> 444 and page 164 of this book).
-      <br /><i>Sonic</i>: Creatures hit by the attack or within 20 feet of the
+      <br><i>Sonic</i>: Creatures hit by the attack or within 20 feet of the
       attack must succeed at a Fortitude saving throw or be deafened for one
-      hour. The DC of this effect is the same as the spell DC. <br
-      /><i>Force</i>: No extra effect.</p>
+      hour. The DC of this effect is the same as the spell DC. <br><i>Force</i>:
+      No extra effect.</p>
   descriptors:
     - variable
   learnedAt:

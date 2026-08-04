@@ -1,7 +1,7 @@
 _id: m0q7u2z421ja82oz
 _key: '!items!m0q7u2z421ja82oz'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: EmIafjKl7hvbinLh
 img: icons/magic/defensive/armor-stone-skin.webp
 name: Monstrous Physique I
@@ -38,12 +38,12 @@ system:
       any of the following abilities, you gain the listed ability: climb 30
       feet, fly 30 feet (average maneuverability), swim 30 feet, darkvision 60
       feet, low-light vision, and scent. If the form you assume has the aquatic
-      subtype, you gain the aquatic and amphibious subtypes. <br /><i>Small
+      subtype, you gain the aquatic and amphibious subtypes. <br><i>Small
       monstrous humanoid</i>: If the form you take is that of a <i>Small
       monstrous humanoid</i>, you gain a +2 size bonus to your Dexterity and a
-      +1 natural armor bonus. <br /><i>Medium monstrous humanoid</i>: If the
-      form you take is that of a <i>Medium monstrous humanoid</i>, you gain a +2
-      size bonus to your Strength and a +2 natural armor bonus.</p>
+      +1 natural armor bonus. <br><i>Medium monstrous humanoid</i>: If the form
+      you take is that of a <i>Medium monstrous humanoid</i>, you gain a +2 size
+      bonus to your Strength and a +2 natural armor bonus.</p>
   learnedAt:
     class:
       alchemist: 3

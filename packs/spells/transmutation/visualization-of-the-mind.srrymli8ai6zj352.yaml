@@ -1,7 +1,7 @@
 _id: srrymli8ai6zj352
 _key: '!items!srrymli8ai6zj352'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: EmIafjKl7hvbinLh
 img: icons/magic/defensive/armor-stone-skin.webp
 name: Visualization of the Mind
@@ -37,14 +37,14 @@ system:
       expend the spell's remaining duration as an immediate action in order to
       gain a one-time mental enhancement associated with the ability score you
       chose to visualize, as detailed below. After you do so, the spell ends.
-      <br /><b>Charisma</b>: You are immediately infused with a wave of
+      <br><b>Charisma</b>: You are immediately infused with a wave of
       supernatural luck, and gain a +2 luck bonus on all d20 rolls for 1 minute.
-      <br /><b>Intelligence</b>: You immediately gain a flash of insight, and
-      gain a number of ranks equal to your Hit Dice in any skill in which you
-      have no ranks. These ranks last for 1 minute, during which time you can
-      also treat that skill as a class skill. <br /><b>Wisdom</b>: When you fail
-      a Will save, you can immediately attempt that saving throw again, gaining
-      a +4 bonus on the new saving throw to resist the effect.</p>
+      <br><b>Intelligence</b>: You immediately gain a flash of insight, and gain
+      a number of ranks equal to your Hit Dice in any skill in which you have no
+      ranks. These ranks last for 1 minute, during which time you can also treat
+      that skill as a class skill. <br><b>Wisdom</b>: When you fail a Will save,
+      you can immediately attempt that saving throw again, gaining a +4 bonus on
+      the new saving throw to resist the effect.</p>
   descriptors:
     - meditative
   learnedAt:

@@ -1,7 +1,7 @@
 _id: ev9q7axlr6molalk
 _key: '!items!ev9q7axlr6molalk'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: EmIafjKl7hvbinLh
 img: icons/magic/defensive/armor-stone-skin.webp
 name: Visualization of the Body
@@ -39,11 +39,11 @@ system:
       the spell's duration, you can expend the spell's remaining duration as an
       immediate action in order to gain a one-time physical enhancement
       associated with the  ability score you chose to visualize, as detailed
-      below. After you do so, the spell ends. <br /><b>Constitution</b>: You
+      below. After you do so, the spell ends. <br><b>Constitution</b>: You
       immediately regain a number of hit points equal to 1d8 + your total
-      character level. <br /><b>Dexterity</b>: You gain a +4 dodge bonus to your
-      Armor Class for 3 rounds. <br /><b>Strength</b>: You gain a +6 bonus on
-      all Strength checks to break objects and on checks to escape or establish
+      character level. <br><b>Dexterity</b>: You gain a +4 dodge bonus to your
+      Armor Class for 3 rounds. <br><b>Strength</b>: You gain a +6 bonus on all
+      Strength checks to break objects and on checks to escape or establish
       grapples for 1 minute.</p>
   descriptors:
     - meditative

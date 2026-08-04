@@ -1,7 +1,7 @@
 _id: ohy0ty2dawfaaqwd
 _key: '!items!ohy0ty2dawfaaqwd'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NE0tEwSvcr71GnPC
 img: icons/magic/water/barrier-ice-wall-snow.webp
 name: Hydraulic Push
@@ -41,7 +41,7 @@ system:
       whichever is highest. This bull rush does not provoke an attack of
       opportunity. <em>Hydraulic push</em> extinguishes any normal fires on a
       creature, object, or in a single 5-foot square which it is targeted
-      against. Magical fires are unaffected.</p><hr /><p><strong>Usage</strong>:
+      against. Magical fires are unaffected.</p><hr><p><strong>Usage</strong>:
       Select highest mental ability score as Attack Ability in use action.</p>
   descriptors:
     - water

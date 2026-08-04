@@ -1,7 +1,7 @@
 _id: xpwa181h8eghfew2
 _key: '!items!xpwa181h8eghfew2'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: EmIafjKl7hvbinLh
 img: icons/magic/defensive/armor-stone-skin.webp
 name: Monstrous Physique II
@@ -42,9 +42,9 @@ system:
       vision, scent, freeze, grab, leap attack, mimicry, pounce, sound mimicry,
       speak with sharks, and trip. If the creature has the undersized weapons
       special quality, you gain that quality. <em>Tiny monstrous humanoid</em>:
-      If the form you take is that of a <br /><em>Tiny monstrous humanoid</em>,
+      If the form you take is that of a <br><em>Tiny monstrous humanoid</em>,
       you gain a +4 size bonus to your Dexterity, a -2 penalty to your Strength,
-      and a +1 natural armor bonus. <br /><em>Large monstrous humanoid</em>: If
+      and a +1 natural armor bonus. <br><em>Large monstrous humanoid</em>: If
       the form you take is that of a <em>Large monstrous humanoid</em>, you gain
       a +4 size bonus to your Strength, a -2 penalty to your Dexterity, and a +4
       natural armor bonus.</p>

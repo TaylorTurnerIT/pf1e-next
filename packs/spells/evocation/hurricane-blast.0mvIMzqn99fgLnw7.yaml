@@ -1,7 +1,7 @@
 _id: 0mvIMzqn99fgLnw7
 _key: '!items!0mvIMzqn99fgLnw7'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: NE0tEwSvcr71GnPC
 img: icons/magic/air/air-burst-spiral-large-blue.webp
 name: Hurricane Blast
@@ -53,7 +53,7 @@ system:
       wind, or if flying are blown back 1d6×5 feet.</p>
 
       <p>Large or larger creatures may move normally within a hurricane blast
-      effect.<br /></p>
+      effect.<br></p>
 
       <p><em>Hurricane blast</em> can't move a creature beyond the limit of its
       range. Any creature, regardless of size, takes a -4 penalty on ranged

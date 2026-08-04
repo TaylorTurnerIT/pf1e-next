@@ -1,7 +1,7 @@
 _id: H6qZ8QjVBWGyucTK
 _key: '!items!H6qZ8QjVBWGyucTK'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: EmIafjKl7hvbinLh
 img: icons/magic/nature/thorns-hand-glow-green.webp
 name: Fey Blight
@@ -54,7 +54,7 @@ system:
 
       <p>Atomies liberally use their bane in order to gain an edge in their
       duels or to hinder attackers. Fortunately for their targets, the curse is
-      as short-lived as the atomie's attention span.<br /></p>
+      as short-lived as the atomie's attention span.<br></p>
 
       <p><b>Bane</b>: You treat any weapon you wield as though it were sized for
       a wielder one size category smaller than you. This reduces the weapon's
@@ -189,7 +189,7 @@ system:
       whim, delighting in stupefied fools obeying everything they hear. In cases
       where an nereid's shawl has fallen into enemy hands, she may attempt to
       surreptitiously curse whoever has it, hoping to force him to return the
-      precious item.<br /></p>
+      precious item.<br></p>
 
       <p><b>Bane</b>: Whenever someone speaks to you, you must succeed at a Will
       save (with a DC equal to the DC of the <em>fey blight</em> spell-like

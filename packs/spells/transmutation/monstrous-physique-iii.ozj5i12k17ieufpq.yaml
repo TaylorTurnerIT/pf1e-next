@@ -1,7 +1,7 @@
 _id: ozj5i12k17ieufpq
 _key: '!items!ozj5i12k17ieufpq'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.365'
 folder: EmIafjKl7hvbinLh
 img: icons/magic/defensive/armor-stone-skin.webp
 name: Monstrous Physique III
@@ -44,10 +44,10 @@ system:
       grab, horrific appearance, jet, leap attack, mimicry, natural cunning,
       overwhelming, poison, pounce, rake, sound mimicry, speak with sharks,
       trample, trip, and web. If the creature has the undersized weapons special
-      quality, you gain that quality. <br /><em>Diminutive monstrous
+      quality, you gain that quality. <br><em>Diminutive monstrous
       humanoid</em>: If the form you take is that of a <em>Diminutive monstrous
       humanoid</em>, you gain a +6 size bonus to your Dexterity, a -4 penalty to
-      your Strength, and a +1 natural armor bonus. <br /><em>Huge monstrous
+      your Strength, and a +1 natural armor bonus. <br><em>Huge monstrous
       humanoid</em>: If the form you take is that of a <em>Huge monstrous
       humanoid</em>, you gain a +6 size bonus to your Strength, a -4 penalty to
       your Dexterity, and a +6 natural armor bonus.</p>
