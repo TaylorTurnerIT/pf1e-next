@@ -21,7 +21,6 @@ system:
       formula: '2'
       target: nac
       type: untyped
-  crOffset: '0'
   description:
     value: >-
       <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>

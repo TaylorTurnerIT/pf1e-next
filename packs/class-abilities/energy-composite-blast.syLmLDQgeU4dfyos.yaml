@@ -37,7 +37,6 @@ system:
   associations:
     classes:
       - Kineticist
-  crOffset: '0'
   description:
     value: >-
       <p>Composite blasts combine elements to form a new blast. When a

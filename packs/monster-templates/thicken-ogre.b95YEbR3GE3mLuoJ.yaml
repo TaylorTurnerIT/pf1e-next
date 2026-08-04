@@ -20,7 +20,6 @@ system:
     XdkU1Or1mJehfDhU:
       target: skill.ste
       text: +[[4]] in Forests
-  crOffset: '0'
   description:
     value: >-
       <p><b>Acquired/Inherited Template</b> Inherited<br><b>Simple Template</b>

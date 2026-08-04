@@ -20,7 +20,6 @@ system:
   associations:
     classes:
       - Kineticist
-  crOffset: '0'
   description:
     value: >-
       <p>At 1st level, a kineticist can overexert herself to channel more power

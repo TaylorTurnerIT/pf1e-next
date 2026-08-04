@@ -12,7 +12,6 @@ system:
       text: >-
         +[[1]] to attack rolls and damage on creatures that do not exude the
         colors of a colour out of space.
-  crOffset: '0'
   description:
     instructions: >-
       <p>If the <strong>Feed</strong> attack drained Charisma to 0, raise it up

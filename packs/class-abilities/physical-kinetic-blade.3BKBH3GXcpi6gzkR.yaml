@@ -30,7 +30,6 @@ system:
   associations:
     classes:
       - Kineticist
-  crOffset: '0'
   description:
     value: >-
       <p><b>Element(s)</b> universal; <b>Type</b> form infusion; <b>Level</b> 1;

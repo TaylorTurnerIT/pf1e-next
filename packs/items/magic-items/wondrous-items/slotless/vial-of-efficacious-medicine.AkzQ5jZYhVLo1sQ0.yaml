@@ -56,7 +56,6 @@ system:
   hands: null
   hp:
     base: 10
-  nonlethal: false
   price:
     base: 700
     unit: gp

@@ -29,7 +29,6 @@ system:
     - kpl
     - kre
     - spl
-  crOffset: '0'
   description:
     instructions: >-
       <p>Adjust <strong>CR Offset</strong> depending of the creature's

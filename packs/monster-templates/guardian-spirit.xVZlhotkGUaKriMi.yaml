@@ -5,7 +5,6 @@ _stats:
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Guardian Spirit
 system:
-  crOffset: '0'
   description:
     value: >-
       <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>

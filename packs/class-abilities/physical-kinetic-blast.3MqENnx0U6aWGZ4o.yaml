@@ -37,7 +37,6 @@ system:
   associations:
     classes:
       - Kineticist
-  crOffset: '0'
   description:
     value: >-
       <p>At 1st level, a kineticist gains a kinetic blast wild talent of her

@@ -52,7 +52,6 @@ system:
   associations:
     classes:
       - Alchemist
-  crOffset: '0'
   description:
     value: >-
       <p>In addition to magical extracts, alchemists are adept at swiftly mixing

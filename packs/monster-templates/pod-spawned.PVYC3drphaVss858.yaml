@@ -15,7 +15,6 @@ system:
       formula: '-4'
       target: cha
       type: untyped
-  crOffset: '0'
   creatureTypes:
     - plant
   description:
