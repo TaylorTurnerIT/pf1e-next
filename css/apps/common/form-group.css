@@ -8,6 +8,8 @@
         margin-right: 3px;
       }
     }
+
+    margin-right: var(--pf1-field-padding);
   }
 
   &.stacked {

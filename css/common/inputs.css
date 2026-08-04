@@ -29,6 +29,7 @@
     }
   }
 
+  file-picker input,
   input,
   select,
   textarea {
@@ -65,6 +66,7 @@
   }
 
   :is(
+    file-picker input,
     input[type="text"],
     input[type="number"],
     input[type="password"],
@@ -100,6 +102,11 @@
         color: var(--color-text-subtle);
       }
     }
+  }
+
+  file-picker input {
+    /* fix foundry styling */
+    border: 1px solid var(--input-border-color);
   }
 
   /* Prevent read-only input reacting as if it was editable */
@@ -157,6 +164,11 @@
       }
     }
   }
+
+  file-picker {
+    /* fix foundry styling */
+    background: unset;
+  }
 }
 
 @scope (.theme-dark) to (.themed) {
@@ -167,6 +179,11 @@
         option {
           background: #333;
         }
+      }
+
+      file-picker {
+        /* fix foundry styling */
+        --input-border-color: var(--pf1-border-color);
       }
 
       :is(
@@ -180,6 +197,8 @@
         select,
         textarea
       ) {
+        --input-border-color: var(--color-dark-3);
+
         &:is(:active, :focus) {
           --input-border-color: var(--color-warm-1);
         }
@@ -200,6 +219,10 @@
   .pf1,
   :scope.pf1 {
     &.application .window-content {
+      file-picker {
+        /* fix foundry styling */
+        --input-border-color: var(--pf1-border-color);
+      }
       input[type="checkbox"] {
         &:disabled {
           --checkbox-background-color: rgba(0, 0, 0, 0.05);

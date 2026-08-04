@@ -60,6 +60,11 @@
         }
       }
     }
+
+    section.tab {
+      /* fixes hover glow on bottom input clipping */
+      padding-bottom: var(--pf1-field-padding);
+    }
   }
 }
 

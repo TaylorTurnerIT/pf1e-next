@@ -12,6 +12,9 @@
   --pf1-table-border: rgb(136, 136, 136);
 
   --transition-delay: 500ms;
+
+  /* padding to ensure glows and such don't clip */
+  --pf1-field-padding: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
