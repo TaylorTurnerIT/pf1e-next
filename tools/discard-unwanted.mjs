@@ -7,6 +7,7 @@
  * Transparency: This was written with AI help, to understand listr & simple-git APIs.
  */
 
+import pc from "picocolors";
 import { simpleGit } from "simple-git";
 import fs from "node:fs/promises";
 import * as yaml from "js-yaml";
@@ -28,7 +29,7 @@ const MAX_DISCARD = 50;
 // This likely is dependant on hardware characteristics.
 const CONCURRENCY = 8;
 
-const pct = (n) => `${Math.floor(n * 100)}%`;
+const pct = (n) => `${(Math.floor(n * 1_000) / 10).toFixed(1)}%`;
 
 const git = simpleGit();
 
@@ -177,7 +178,7 @@ new Listr(
           }
 
           // BUG: due to parallel reading, this info can jitter
-          task.title = `Checking file ${current} of ${total} (${pct(processed / total)}): ${path}`;
+          task.title = `Checking file ${pc.magenta(current)} of ${pc.magenta(total)} ` + pc.dim(`(${pct(processed / total)})`) + `: ${pc.cyan(path)}`;
           const p = readFile(path);
 
           concurrent.set(path, p);
@@ -191,7 +192,7 @@ new Listr(
         await Promise.all(concurrent.values());
         discardQueue.push(undefined); // Signal end of data
 
-        task.title = `Checked ${processed} file(s)`;
+        task.title = `Checked ${pc.magenta(processed)} file(s)`;
       },
     },
     // Discard files
@@ -208,13 +209,14 @@ new Listr(
           }
 
           discarded += discards.length;
-          task.title = `Discarded ${discarded} of ${discardTotal} (${pct(discarded / processed)})`;
+          const kept = processed - discarded;
+          task.title = `Discarded ${pc.yellow(discarded)} of ${pc.magenta(discardTotal)} ` + pc.dim(`(${pct(discarded / processed)})`) + `; Kept ${pc.bold(pc.green(kept))} ` + pc.dim(`(${pct(kept / processed)})`);
 
           if (!paths.at(-1)) break; // So stupid
         }
 
         const kept = processed - discarded;
-        task.title = `Discarded ${discarded} file(s) (${pct(discarded / processed)}); Kept ${kept} (${pct(kept / processed)})`;
+        task.title = `Discarded ${pc.yellow(discarded)} file(s) ` + pc.dim(`(${pct(discarded / processed)})`) + `; Kept ${pc.bold(pc.green(kept))} ` + pc.dim(`(${pct(kept / processed)})`);
       },
     },
   ],

@@ -211,11 +211,17 @@ async function extractPacks(packNames = [], options = {}) {
     packs.map((packDir) => {
       return {
         task: async (_, task) => {
-          task.title = `Extracting ${packDir.name}`;
+          let entries = 0;
+          task.title = `Extracting ${pc.cyan(packDir.name)} ` + pc.dim("(Initializing...)");
+
+          const processFile = (fn, _isFile) => {
+            entries += 1;
+            task.title = `Extracting ${pc.cyan(packDir.name)} ` + pc.dim(`(${pc.greenBright(entries)} entries): ${pc.cyan(fn)}`);
+          };
 
           let packResult;
           try {
-            packResult = await extractPack(packDir.name, options);
+            packResult = await extractPack(packDir.name, options, processFile);
           }
           catch (err) {
             // Pack is already opened by another process (e.g. Foundry)
@@ -258,15 +264,15 @@ async function extractPacks(packNames = [], options = {}) {
           }
 
           if (options.format) {
-            task.title = `Formatting ${packDir.name}`;
+            task.title = `Formatting ${pc.cyan(packDir.name)} ` + pc.dim(`(${pc.greenBright(entries)} entries)`);
             await formatPack(packDir.name);
           }
 
           if (notifications.length > 0) {
-            task.title = `Extracted ${packDir.name} with notifications:\n${notifications.join("\n")}`;
+            task.title = `Extracted ${pc.cyan(packDir.name)} ` + pc.dim(`(${pc.greenBright(entries)} entries)`) + ` with notifications:\n${notifications.join("\n")}`;
           }
           else {
-            task.title = `Extracted ${packDir.name}`;
+            task.title = `Extracted ${pc.cyan(packDir.name)} ` + pc.dim(`(${pc.greenBright(entries)} entries)`);
           }
         },
       };
@@ -292,9 +298,10 @@ async function extractPacks(packNames = [], options = {}) {
  * @param {string} packName - The directory name from {@link PACK_DEST}
  * @param {object} [options={}] - Additional options to augment the behavior.
  * @param {boolean} [options.reset] - Whether to remove files not present in the db
+ * @param {function} processFile
  * @returns {Promise<PackResult>} The result of the extraction
  */
-async function extractPack(packName, options = {}) {
+async function extractPack(packName, options = {}, processFile) {
   // This db directory in PACK_SRC
   const baseName = packName;
   const sourcePath = resolveSource(baseName);
@@ -317,6 +324,8 @@ async function extractPack(packName, options = {}) {
     else return p.name === packName;
   });
   if (!packData) logger.warn(`No data found for package ${pc.bold(packName)} within the system manifest.`);
+
+  const entries = 0;
 
   // Init filters
   await fvtt.extractPack(distPath, sourcePath, {
@@ -344,8 +353,9 @@ async function extractPack(packName, options = {}) {
       if (docIds.has(entry._id)) docIds.get(entry._id).originals.add(file);
       else docIds.set(entry._id, { originals: new Set([file]), files: new Set([file]) });
 
-      if (folder) return normalizePath(path.join(folder, filename));
-      return filename;
+      const pathname = folder ? normalizePath(path.join(folder, filename)) : filename;
+      processFile(pathname, true);
+      return pathname;
     },
     transformFolderName: (entry) => {
       return utils.sluggify(entry.name);
