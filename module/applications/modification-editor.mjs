@@ -215,9 +215,12 @@ export class ModificationEditor extends HandlebarsApplicationMixin(ApplicationV2
    * @this {ModificationEditor}
    * @param {SubmitEvent} event
    * @param {HTMLFormElement} target
-   * @param {foundry.applications.ux.FormDataExtended} _formData
+   * @param {foundry.applications.ux.FormDataExtended} formData
    */
-  static _onSave(event, target, _formData) {
+  static _onSave(event, target, formData) {
+    formData = foundry.utils.expandObject(formData.object);
+    foundry.utils.mergeObject(this.#PENDING, formData);
+
     this.#resolvers.resolve(this.#PENDING);
 
     this.close();
