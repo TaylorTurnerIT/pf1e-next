@@ -1328,10 +1328,6 @@ export class ActionUse {
         break;
     }
 
-    // Mark ownership only for non-GMs
-    let ownership;
-    if (!game.user.isGM) ownership = { [game.user.id]: CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER };
-
     // Region data
     // TODO: Allow script calls access to this pre-placement
     const templateData = {
@@ -1346,7 +1342,6 @@ export class ActionUse {
       // attachment: { token:null },
       // elevation: { bottom: 0, top: null },
       levels: [canvas.level.id], // TODO: Support templates ignoring levels?
-      ownership,
       flags: {
         pf1: {
           combat: undefined,
