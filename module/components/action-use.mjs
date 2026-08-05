@@ -1331,11 +1331,19 @@ export class ActionUse {
     // Handle self-originated areas, but only if there's just one along with few other constraints.
     // These behave like Foundry's emanation shape regardless what the PF1's name for them is.
     let attachment;
-    if (shapeData.type === "circle" && ["burst", "emanation"].includes(this.action.measureTemplate.area) && this.shared.config.templateCount === 1 && this.token && this.action.measureTemplate.origin.self) {
-      attachment = { token: this.token.id };
-      shapeData.type = "emanation";
-      const { x, y, width, height, shape } = this.token._source;
-      shapeData.base = { type: "token", x, y, width, height, shape };
+    const selfOrigin = this.shared.config.templateCount === 1 && this.token && this.action.measureTemplate.origin.self;
+    const autoPlace = selfOrigin && shapeData.type === "circle";
+    if (selfOrigin) {
+      // Attach only with emanations from self
+      if (this.action.measureTemplate.area === "emanation") {
+        attachment = { token: this.token.id };
+      }
+      // Convert circles to emanations only if autoplacing circles
+      if (autoPlace && ["burst", "emanation"].includes(this.action.measureTemplate.area)) {
+        shapeData.type = "emanation";
+        const { x, y, width, height, shape } = this.token._source;
+        shapeData.base = { type: "token", x, y, width, height, shape };
+      }
     }
 
     // Region data
@@ -1401,10 +1409,10 @@ export class ActionUse {
 
     // Process actual placement
     let result;
-    if (templateData.attachment) {
+    if (autoPlace) {
       result = new pf1.documents.RegionDocumentPF(templateData, { parent: canvas.scene });
       // Adjust shape position
-      result.shapes[0].move(this.token.getMovementOrigin(this.token._source));
+      if (selfOrigin) result.shapes[0].move(this.token.getMovementOrigin(this.token._source));
     }
     else
       result = await canvas.regions.placeRegion(templateData, placementOptions);
