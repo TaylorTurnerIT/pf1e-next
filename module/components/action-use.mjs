@@ -1197,7 +1197,7 @@ export class ActionUse {
         });
 
         const result = await this.placeArea();
-        console.log({ result });
+
         if (result === null) {
           // Measure has been cancelled with right click. Undo last placed template,
           // and cancel action if no templates are left, otherwise prompt again.
@@ -1312,8 +1312,7 @@ export class ActionUse {
     }
 
     const shapeData = this.#getShapeData(mt.type);
-    // canvas.dimensions.distancePixels
-    console.log(shapeData.type);
+
     switch (shapeData.type) {
       case "circle":
       case "cone":
@@ -1329,6 +1328,10 @@ export class ActionUse {
         break;
     }
 
+    // Mark ownership only for non-GMs
+    let ownership;
+    if (!game.user.isGM) ownership = { [game.user.id]: CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER };
+
     // Region data
     // TODO: Allow script calls access to this pre-placement
     const templateData = {
@@ -1343,7 +1346,7 @@ export class ActionUse {
       // attachment: { token:null },
       // elevation: { bottom: 0, top: null },
       levels: [canvas.level.id], // TODO: Support templates ignoring levels?
-      ownership: { [game.user.id]: CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER },
+      ownership,
       flags: {
         pf1: {
           combat: undefined,
