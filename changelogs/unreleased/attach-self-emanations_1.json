@@ -1,0 +1,5 @@
+{
+  "issue": "",
+  "type": "Changelog",
+  "message": "Emanations with self as origin are now automatically attached to the caster's token."
+}

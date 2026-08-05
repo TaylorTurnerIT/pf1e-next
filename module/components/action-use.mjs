@@ -1328,6 +1328,15 @@ export class ActionUse {
         break;
     }
 
+    // Handle emanations, but only if there's just one along with few other constraints.
+    let attachment;
+    if (this.action.measureTemplate.area === "emanation" && this.shared.config.templateCount === 1 && this.token && this.action.measureTemplate.origin.self) {
+      attachment = { token: this.token.id };
+      shapeData.type = "emanation";
+      const { x, y, width, height, shape } = this.token._source;
+      shapeData.base = { type: "token", x, y, width, height, shape };
+    }
+
     // Region data
     // TODO: Allow script calls access to this pre-placement
     const templateData = {
@@ -1339,7 +1348,7 @@ export class ActionUse {
       displayMeasurements: false,
       visibility: CONST.REGION_VISIBILITY.ALWAYS,
       restriction: { enabled: true, type: "move", priority: 0 },
-      // attachment: { token:null },
+      attachment,
       // elevation: { bottom: 0, top: null },
       levels: [canvas.level.id], // TODO: Support templates ignoring levels?
       flags: {
@@ -1390,7 +1399,14 @@ export class ActionUse {
     }
 
     // Process actual placement
-    const result = await canvas.regions.placeRegion(templateData, placementOptions);
+    let result;
+    if (templateData.attachment) {
+      result = new pf1.documents.RegionDocumentPF(templateData, { parent: canvas.scene });
+      // Adjust shape position
+      result.shapes[0].move(this.token.getMovementOrigin(this.token._source));
+    }
+    else
+      result = await canvas.regions.placeRegion(templateData, placementOptions);
 
     // Shift held, signal premature end for placement.
     if (endEarly) return false;
