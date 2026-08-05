@@ -1337,7 +1337,7 @@ export class ActionUse {
       // texture: mt.texture, // Not supported by core anymore
       shapes: [shapeData],
       highlightMode: "coverage",
-      displayMeasurements: true,
+      displayMeasurements: false,
       visibility: CONST.REGION_VISIBILITY.ALWAYS,
       restriction: { enabled: true, type: "move", priority: 0 },
       // attachment: { token:null },
