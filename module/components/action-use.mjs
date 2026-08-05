@@ -1328,9 +1328,10 @@ export class ActionUse {
         break;
     }
 
-    // Handle emanations, but only if there's just one along with few other constraints.
+    // Handle self-originated areas, but only if there's just one along with few other constraints.
+    // These behave like Foundry's emanation shape regardless what the PF1's name for them is.
     let attachment;
-    if (this.action.measureTemplate.area === "emanation" && this.shared.config.templateCount === 1 && this.token && this.action.measureTemplate.origin.self) {
+    if (shapeData.type === "circle" && ["burst", "emanation"].includes(this.action.measureTemplate.area) && this.shared.config.templateCount === 1 && this.token && this.action.measureTemplate.origin.self) {
       attachment = { token: this.token.id };
       shapeData.type = "emanation";
       const { x, y, width, height, shape } = this.token._source;
