@@ -5,7 +5,6 @@ import path from "node:path";
 import { ViteLoggerPF } from "./vite-logger.mjs";
 import { tmpdir } from "node:os";
 import { normalizePath } from "vite";
-import simpleGit from "simple-git"; // TODO: create actual table of fonts instead of relying on inclusion order
 
 const CSS_FILE = "css/icon-font.css";
 const FONT_DIR = "fonts";
@@ -27,45 +26,17 @@ const options = {
 };
 
 /**
- * Assemble all SVG icons in a directory sorted by the date they were added to the repository.
- * This ensures that icons are always read in in the same order.
- *
- * @param {string} inDirectory - The directory to fetch the icons from
- * @param {string} outDirectory - The temporary directory we're assembling them from later
- */
-async function assembleIcons(inDirectory, outDirectory) {
-  const files = await fsp.readdir(inDirectory);
-
-  const git = simpleGit();
-
-  await Promise.allSettled(
-    files.map(async (file) => {
-      const fullPath = path.posix.join(inDirectory, file);
-      const log = await git.log(["--follow", "--diff-filter=A", "--format=%at", "--", fullPath]);
-
-      const created = log?.latest?.hash || Math.floor(Date.now() / 1_000);
-      await fsp.cp(fullPath, path.posix.join(outDirectory, `${created}-${file}`));
-    }),
-  );
-}
-
-/**
  * Generate CSS content for the icon font.
+ *
+ * Similar to what svgtofont would generate but a bit more sane for our use.
  *
  * @param {SvgToFontOptions} options - Configuration options for font generation
  * @param {Awaited<ReturnType<svgtofont>>} infoData - The Unicode object mapping icon names to their Unicode values
  * @returns {string} - The CSS content as a string
  */
-async function generateStylesheet(options, infoData) {
-  const iconClasses = Object.entries(infoData)
-    .map(([name, info]) => {
-      // Trim Timestamp off name
-      const nameparts = info.className.split("-");
-      nameparts.splice(1, 1); // Remove arbitrary number
-      name = nameparts.join("-");
-      return `.${name}:before { content: "${info.encodedCode}"; }`;
-    })
-    .join("\n");
+async function generateStylesheet(infoData) {
+  const iconClasses = Object.values(infoData)
+    .map((info) => `.${info.className}:before { content: "${info.encodedCode}"; }`);
 
   const fileContent = `@font-face {
   font-family: "Pathfinder 1e Icons";
@@ -85,7 +56,7 @@ async function generateStylesheet(options, infoData) {
   -moz-osx-font-smoothing: grayscale;
 }
 
-${iconClasses}
+${iconClasses.join("\n")}
 `;
 
   await fsp.writeFile(CSS_FILE, fileContent);
@@ -99,7 +70,7 @@ ${iconClasses}
  *
  * @param {SvgToFontOptions} options - Configuration options for font generation
  */
-async function generateFont(options) {
+async function generateFont() {
   logger.info("Generating icon font...");
 
   const tempDirectory = normalizePath(path.join(tmpdir(), `pf-icons-${Date.now().toString()}`));
@@ -107,7 +78,10 @@ async function generateFont(options) {
   options.dist = path.posix.join(tempDirectory, "fonts");
 
   // Copy temporary files to generate font from
-  await assembleIcons(ICON_ASSETS, options.src);
+  // Order doesn't matter since we access them only via named CSS classes.
+  // Causes jitter in the encoded glyphs compared to class names,
+  // ... but unless someone mixes the CSS and woff2 of different releases, it has no impact.
+  await fsp.cp(ICON_ASSETS, options.src, { recursive: true });
 
   // Ensure output directory exist
   await fsp.mkdir(DEST_DIR, { recursive: true });
@@ -115,17 +89,23 @@ async function generateFont(options) {
   // Generate font
   const fontInfo = await svgtofont(options);
 
+  const iconCount = Object.keys(fontInfo).length;
+  logger.info(`Assembled ${pc.cyan(iconCount)} glyphs`);
+
   // Copy temporary files to dist
   const outFilePath = path.posix.join(DEST_DIR, FONT_FILE_NAME);
   await fsp.copyFile(path.posix.join(options.dist, `${options.fontName}.${FONT_FORMAT}`), outFilePath);
 
   // Generate CSS & remove temporary files
-  await Promise.all([generateStylesheet(options, fontInfo), fsp.rm(tempDirectory, { recursive: true })]);
+  await Promise.all([
+    generateStylesheet(fontInfo),
+    fsp.rm(tempDirectory, { recursive: true }),
+  ]);
 }
 
 try {
   const t0 = performance.now();
-  await generateFont(options);
+  await generateFont();
   const t1 = performance.now();
   const t = Math.floor((t1 - t0) * 10) / 10;
   logger.info(`Generated ${pc.dim(FONT_DIR + "/")}${pc.bold(path.basename(FONT_FILE_NAME))}` + pc.dim(` (${t} ms)`));
