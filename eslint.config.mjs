@@ -140,7 +140,7 @@ export default [
         _replace: "readonly",
         _loc: "readonly",
       },
-      ecmaVersion: 2025, // eslint-disable-line unicorn/numeric-separators-style
+      ecmaVersion: 2026, // eslint-disable-line unicorn/numeric-separators-style
       sourceType: "module",
     },
     settings: {
