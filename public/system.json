@@ -25,7 +25,7 @@
       "url": "https://gitlab.com/mkahvi"
     }
   ],
-  "esmodules": ["pf1.js"],
+  "esmodules": ["pf1.mjs"],
   "styles": [
     {
       "src": "pf1.css",

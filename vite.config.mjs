@@ -59,6 +59,11 @@ const config = defineConfig(({ command, mode }) => {
       sourcemap: true,
       rolldownOptions: {
         external: /^(..\/..\/)?(fonts|ui|icons)\//, // No longer needed?
+        output: {
+          entryFileNames: "[name].mjs",
+          chunkFileNames: "[name].mjs",
+          assetFileNames: "[name].[ext]",
+        },
       },
       cssCodeSplit: true, // Ensures dev-mode CSS doesn't look something meant for release
       reportCompressedSize: true,
@@ -66,7 +71,6 @@ const config = defineConfig(({ command, mode }) => {
         name: "pf1",
         entry: "module/pf1.mjs",
         formats: ["es"],
-        fileName: () => "pf1.js",
       },
     },
     resolve: {

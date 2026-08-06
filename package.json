@@ -1,6 +1,7 @@
 {
   "name": "pf1",
   "private": true,
+  "type": "module",
   "author": {
     "name": "Tijmen Bok"
   },
