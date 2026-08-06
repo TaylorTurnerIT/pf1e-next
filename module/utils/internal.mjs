@@ -559,3 +559,84 @@ export function toInfinity(n) {
   if (!Number.isNaN(n) && !Number.isFinite(n)) return _loc("PF1.Infinite");
   return n;
 }
+
+/**
+ * Minimize Apps Utility
+ *
+ * Closes apps when initialized and restores them when disposed.
+ *
+ * @example
+ * ```js
+ * function yourFunc() {
+ *   using _ = new pf1.utils.internal.MinimizeApps();
+ *   // Your stufff
+ * }
+ * ```
+ * @internal
+ */
+export class MinimizeApps {
+  /** @type {WeakRef<foundry.applications.api.ApplicationV2>[]} */
+  #AppV2;
+  /** @type {WeakRef<foundry.appv1.api.Application>[]} */
+  #AppV1;
+  #animations = [];
+  #disposed = false;
+
+  constructor() {
+    this.#AppV1 = Object.values(ui.windows).filter((app) => app.popOut && !app._minimized).map((app) => new WeakRef(app));
+    this.#AppV2 = [...foundry.applications.instances.values()].filter(
+      (app) => app.hasFrame && app.rendered && !app.minimized,
+    ).map((app) => new WeakRef(app));
+
+    for (const app of this.#AppV1) this.#animations.push(app.deref()?.minimize());
+    for (const app of this.#AppV2) this.#animations.push(app.deref()?.minimize());
+
+    this.waitClose();
+  }
+
+  /**
+   * Wait for closing animations to end.
+   */
+  async waitClose() {
+    await Promise.all(this.#animations);
+    this.#animations.length = 0;
+  }
+
+  /**
+   * Helper to call dispose.
+   */
+  dispose() {
+    this[Symbol.dispose]();
+  }
+
+  /**
+   * Clear internal lists to prevent restoration
+   */
+  cancel() {
+    this.#AppV1.length = 0;
+    this.#AppV1 = null;
+    this.#AppV2.length = 0;
+    this.#AppV2 = null;
+  }
+
+  /**
+   * Automatic dispose of the contents
+   */
+  [Symbol.dispose]() {
+    this.#animations.length = 0;
+
+    for (const app of this.#AppV1) app.deref()?.maximize();
+    for (const app of this.#AppV2) app.deref()?.maximize();
+
+    this.#AppV1.length = 0;
+    this.#AppV1 = null;
+    this.#AppV2.length = 0;
+    this.#AppV2 = null;
+
+    this.#disposed = true;
+  }
+
+  get isDisposed() {
+    return this.#disposed;
+  }
+}

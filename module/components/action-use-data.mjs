@@ -188,6 +188,7 @@ export class ActionUseData {
    * @type {foundry.documents.RegionDocument}
    */
   template = null;
+
   /**
    * The number of templates to be used.
    *

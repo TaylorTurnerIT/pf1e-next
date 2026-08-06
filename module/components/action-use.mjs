@@ -1162,12 +1162,12 @@ export class ActionUse {
       return false;
     }
 
-    const openAppsV1 = Object.values(ui.windows).filter((app) => app.popOut && !app._minimized);
-    const openAppsV2 = [...foundry.applications.instances.values()].filter(
-      (app) => app.hasFrame && app.rendered && !app.minimized,
-    );
-    for (const app of openAppsV1) app.minimize();
-    for (const app of openAppsV2) app.minimize();
+    const selfOrigin = this.shared.config.templateCount === 1 && this.token && this.action.measureTemplate.origin.self;
+    const shapeType = this.#getShapeData(this.action.measureTemplate.type).type;
+    const autoPlace = selfOrigin && shapeType === "circle";
+
+    // eslint-disable-next-line no-unused-vars
+    using _mad = autoPlace ? null : new pf1.utils.internal.MinimizeApps();
 
     let progressMessage;
     if (templateCount > 1) {
@@ -1178,8 +1178,6 @@ export class ActionUse {
     const endProcess = () => {
       // Clean up after template placement has been completed or cancelled
       if (progressMessage) progressMessage.remove();
-      for (const app of openAppsV1) app.maximize();
-      for (const app of openAppsV2) app.maximize();
     };
 
     let isSuccess = true;
@@ -1196,7 +1194,7 @@ export class ActionUse {
           pct: placedTemplates / templateCount,
         });
 
-        const result = await this.placeArea();
+        const result = await this.placeArea({ autoPlace, selfOrigin });
 
         if (result === null) {
           // Measure has been cancelled with right click. Undo last placed template,
@@ -1292,9 +1290,12 @@ export class ActionUse {
   /**
    * Prompts the user to place an area.
    *
+   * @param root0
+   * @param root0.autoPlace
+   * @param root0.selfOrigin
    * @returns {Promise<foundry.documents.RegionDocument | false | null>} Region for placed area, false if cancelled, and null if placement was rejected.
    */
-  async placeArea() {
+  async placeArea({ autoPlace = false, selfOrigin = false } = {}) {
     const mt = this.action.measureTemplate;
 
     // Determine size (in feet)
@@ -1331,8 +1332,6 @@ export class ActionUse {
     // Handle self-originated areas, but only if there's just one along with few other constraints.
     // These behave like Foundry's emanation shape regardless what the PF1's name for them is.
     let attachment;
-    const selfOrigin = this.shared.config.templateCount === 1 && this.token && this.action.measureTemplate.origin.self;
-    const autoPlace = selfOrigin && shapeData.type === "circle";
     if (selfOrigin) {
       // Attach only with emanations from self
       if (this.action.measureTemplate.area === "emanation") {
@@ -1414,8 +1413,9 @@ export class ActionUse {
       // Adjust shape position
       if (selfOrigin) result.shapes[0].move(this.token.getMovementOrigin(this.token._source));
     }
-    else
+    else {
       result = await canvas.regions.placeRegion(templateData, placementOptions);
+    }
 
     // Shift held, signal premature end for placement.
     if (endEarly) return false;
