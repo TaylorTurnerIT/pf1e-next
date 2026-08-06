@@ -277,13 +277,11 @@ Hooks.once("init", function pf1Init() {
   // Initialize conditions for world
   // Clear core effects, except for "dead" if core effects are unwanted
   if (!game.settings.get("pf1", "coreEffects")) {
-    const deadEffect = CONFIG.statusEffects.dead;
     CONFIG.statusEffects = {};
-    CONFIG.statusEffects.dead = deadEffect;
   }
+
   // Add system conditions
   for (const cond of pf1.registry.conditions) {
-    if (cond.id === "dead") continue;
     CONFIG.statusEffects[cond.id] = cond.toStatusEffect();
   }
 

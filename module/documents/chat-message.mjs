@@ -170,11 +170,12 @@ export class ChatMessagePF extends foundry.documents.ChatMessage {
    *
    * BUG: Happens too late for hooks
    *
+   * Synced with Foundry v14.365
+   *
    * @override
    * @hidden
    * @param {object} options - Render options
    * @returns {HTMLElement}
-   * Synced with v13.339
    */
   async renderHTML(options) {
     // Load additional templates needed for rendering

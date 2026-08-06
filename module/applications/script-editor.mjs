@@ -386,19 +386,19 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
    *
    * Copy of DocumentSheetV2#onCopyUuid
    *
+   * Synced with Foundry v14.365
+   *
    * @internal
    * @this {ScriptEditor}
    * @param {PointerEvent} event
-   * @param {HTMLElement} target
-   *
-   * Synced with Foundry v13.348
+   * @param {HTMLElement} _target
    */
-  static #onCopyUuid(event, target) {
+  static #onCopyUuid(event, _target) {
     event.preventDefault();
     event.stopPropagation();
     if (event.detail > 1) return;
     const id = event.button === 2 ? this.scriptCall.id : this.scriptCall.uuid;
-    const type = event.button === 2 ? "id" : "uuid";
+    const type = event.button === 2 ? "ID" : "UUID"; // no core i18n?
     const label = _loc(this.scriptCall.constructor.metadata.label);
     game.clipboard.copyPlainText(id);
     ui.notifications.info("DOCUMENT.IdCopiedClipboard", { format: { label, type, id } });

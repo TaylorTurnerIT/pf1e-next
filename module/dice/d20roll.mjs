@@ -464,25 +464,17 @@ export class D20RollPF extends RollPF {
   }
 
   /**
-   * Render a Roll instance to HTML
+   * Template context for Roll#render()
    *
    * @override
    * @hidden
    * @category Foundry API
-   * @param {object} [options={}] - Options which affect how the Roll is rendered
-   * @param {string} [options.flavor] - Flavor text to include
-   * @param {string} [options.template] - A custom HTML template path
-   * @param {boolean} [options.isPrivate=false] - Is the Roll displayed privately?
-   * @returns {Promise<string>} - The rendered HTML template as a string
-   * Synced with Foundry v12.331
    */
-  async render({ flavor, template = this.constructor.CHAT_TEMPLATE, isPrivate = false } = {}) {
-    if (!this._evaluated) await this.evaluate({ allowInteractive: !isPrivate });
-
+  async _prepareChatRenderContext({ flavor, isPrivate, ...options }) {
     const d20 = this.d20.total,
       bonus = this.bonus;
 
-    const templateData = {
+    return {
       // onDemand: true,
       isPrivate,
       formula: isPrivate ? "???" : this.formula,
@@ -518,8 +510,6 @@ export class D20RollPF extends RollPF {
       journal: this.options.journal, // TODO: If Foundry ever gives access to message itself, use the journal in that instead
       action: this.action,
     };
-
-    return foundry.applications.handlebars.renderTemplate(template, templateData);
   }
 
   /**

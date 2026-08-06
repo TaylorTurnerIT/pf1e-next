@@ -91,12 +91,15 @@ export class Condition extends RegistryEntry {
       showInAction: new fields.BooleanField({ required: false, initial: true }),
       showInBuffsTab: new fields.BooleanField({ required: false, initial: true }),
       hud: new fields.EmbeddedDataField(StatusHudModel),
+      order: new fields.NumberField({ initial: 0, integer: true }),
       statuses: new fields.SetField(new fields.StringField({ required: true })), // Secondary statuses
     };
   }
 
   /**
    * Convert condition to format expected by `CONFIG.statusEffects`.
+   *
+   * Notably used by {@link pf1.canvas.TokenHUDPF#_getStatusEffectChoices}
    *
    * @returns {object} - Base object
    */
@@ -106,6 +109,7 @@ export class Condition extends RegistryEntry {
       name: this.name,
       img: this.texture,
       hud: this.hud.show ? this.hud : false,
+      order: this.order ?? 0,
     };
   }
 }
@@ -254,6 +258,7 @@ export class Conditions extends Registry {
       journal: "Compendium.pf1.rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.YvycF7bsU1hPm4pX",
       track: "dying",
       showInBuffsTab: false,
+      order: -1_000, // Place first
     },
     deaf: {
       aliases: ["deafen", "deafened", "deafening"],

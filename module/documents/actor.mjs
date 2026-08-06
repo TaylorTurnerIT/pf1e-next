@@ -1290,6 +1290,8 @@ export class ActorPF extends foundry.documents.Actor {
    *
    * Called by {@link pf1.canvas.TokenHUDPF TokenHUD}
    *
+   * Synced with Foundry v14.365
+   *
    * @todo Add separate listener for buffs
    *
    * @override
@@ -1301,8 +1303,6 @@ export class ActorPF extends foundry.documents.Actor {
    * @param {boolean} [options.overlay=false] - Overlay effect
    * @param {boolean} [options.interaction=true] - Nonstandard. Is this triggered by user interaction?
    * @returns {Promise<pf1.documents.ActiveEffectPF | boolean | void>}
-   *
-   * Synced with Foundry v13.342
    */
   async toggleStatusEffect(statusId, { active, overlay = false, interaction } = {}) {
     const status = CONFIG.statusEffects[statusId];

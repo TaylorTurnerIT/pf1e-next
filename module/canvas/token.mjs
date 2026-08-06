@@ -35,7 +35,7 @@ export class TokenPF extends foundry.canvas.placeables.Token {
   /**
    * Override to support vision sharing and setting for minimum needed permission level.
    *
-   * Synced with Foundry v13.340
+   * Synced with Foundry v14.365
    *
    * @override
    * @hidden
@@ -43,6 +43,9 @@ export class TokenPF extends foundry.canvas.placeables.Token {
    */
   _isVisionSource() {
     if (!canvas.visibility.tokenVision || !this.hasSight) return false;
+
+    // Only tokens in the viewed level can see
+    if (this.document.level !== canvas.level.id) return false;
 
     // Only display hidden tokens for the GM
     const isGM = game.user.isGM;

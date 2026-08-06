@@ -20,22 +20,29 @@ export class TokenHUDPF extends CONFIG.Token.hudClass {
   };
 
   /**
+   * Synced with Foundry v14.365
+   *
    * @override
    * @hidden
    * @returns {Record<string, object>}
-   * Synced with Foundry v13.342
    */
   _getStatusEffectChoices() {
     const statuses = super._getStatusEffectChoices();
 
     if (!this.actor) return statuses;
 
-    const buffs = this.actor.itemTypes.buff.map((item) => ({
-      id: `buff-${item.id}`,
-      title: item.name,
-      src: item.img,
-      cssClass: item.isActive ? "active" : "",
-    }));
+    const buffs = this.actor.itemTypes.buff.map((item) => {
+      const isActive = item.isActive;
+      return {
+        id: `buff-${item.id}`,
+        title: item.name,
+        src: item.img,
+        order: 10_000,
+        cssClass: isActive ? "active" : "",
+        isActive,
+        isOverlay: false,
+      };
+    });
 
     const currentStatuses = this.actor.statuses;
     // Collect auxiliary conditions
@@ -63,16 +70,12 @@ export class TokenHUDPF extends CONFIG.Token.hudClass {
 
     // Sort content, keeping dead as the first choice
     const result = {};
-    if (statuses.dead) {
-      result.dead = statuses.dead;
-      delete statuses.dead;
-    }
 
     const collator = pf1.utils.i18n.sortCollator;
-    const sorted = Object.entries(statuses).sort((a, b) => collator.compare(a[1].title, b[1].title));
+    const sorted = Object.entries(statuses).sort((a, b) => (a[1].order - b[1].order) || collator.compare(a[1].title, b[1].title));
     for (const [id, status] of sorted) result[id] = status;
 
-    buffs.sort((a, b) => collator.compare(a.title, b.title));
+    buffs.sort((a, b) => (a.order - b.order) || collator.compare(a.title, b.title));
     for (const b of buffs) result[b.id] = b;
 
     return result;

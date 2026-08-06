@@ -1,7 +1,7 @@
 /**
  * Search Filter subclass that does not debounce on bind.
  *
- * Synced with Foundry v13.351
+ * Synced with Foundry v14.365
  *
  * @internal
  * @hideconstructor

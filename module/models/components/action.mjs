@@ -445,7 +445,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
   /**
    * For supporting conditionals in fromUuid()
    *
-   * Synced with Foundry v12.331
+   * Synced with Foundry v14.365
    *
    * @override
    * @hidden

@@ -122,15 +122,14 @@ export class RollPF extends Roll {
   }
 
   /**
+   * Template context for Roll#render()
+   *
    * @override
    * @hidden
-   *
-   * Synced with Foundry v12.331
+   * @category Foundry API
    */
-  async render({ flavor, template = this.constructor.CHAT_TEMPLATE, isPrivate = false } = {}) {
-    if (!this._evaluated) await this.evaluate({ allowInteractive: !isPrivate });
-
-    const templateData = {
+  async _prepareChatRenderContext({ flavor, isPrivate = false, ...options }) {
+    return {
       formula: isPrivate ? "???" : this.formula,
       flavor: isPrivate ? null : (flavor ?? this.options.flavor),
       user: game.user.id,
@@ -141,7 +140,5 @@ export class RollPF extends Roll {
       total: isPrivate ? "?" : pf1.utils.limitPrecision(this.total, 2),
       hasDetails: isPrivate ? false : true,
     };
-
-    return foundry.applications.handlebars.renderTemplate(template, templateData);
   }
 }

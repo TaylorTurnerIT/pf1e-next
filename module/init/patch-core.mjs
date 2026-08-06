@@ -15,25 +15,21 @@ Hooks.once("init", function patchCore() {
   /**
    * Patch ImagePopout image share handling function to respect identified status of items
    *
-   * Synchronized with Foundry VTT v12.331
-   *
    * HACK: This breaks Foundry API by turning it into async function, but since this is a socket handler, that should not matter.
    *
    * @see https://github.com/foundryvtt/foundryvtt/issues/8953
+   *
+   * Synced with Foundry VTT v14.365
    */
   const original_handleShareImage = foundry.applications.apps.ImagePopout._handleShareImage;
-  foundry.applications.apps.ImagePopout._handleShareImage = async function ({
-    image,
-    title,
-    caption,
-    uuid,
-    showTitle,
-  } = {}) {
-    const doc = await fromUuid(uuid);
-    if (doc instanceof Item) {
-      title = doc.name;
+  foundry.applications.apps.ImagePopout._handleShareImage = async function _handleShareImagePF1NameLeakProtector(options = {}) {
+    if (options.uuid) {
+      const doc = await fromUuid(options.uuid);
+      if (doc instanceof Item) {
+        options.title = doc.name;
+      }
     }
 
-    return original_handleShareImage.call(this, { image, title, caption, uuid, showTitle });
+    return original_handleShareImage.call(this, options);
   };
 });

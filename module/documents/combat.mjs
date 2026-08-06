@@ -48,22 +48,25 @@ Hooks.on("getCombatTrackerContextOptions", addCombatTrackerContextOptions);
  */
 export class CombatPF extends foundry.documents.Combat {
   /**
+   * Combat tracker roll initiative function
+   *
+   * Intentionally does not support all same features as they interefere with system functionality
+   *
+   * Synced with Foundry v14.365
+   *
    * @override
    * @hidden
    * @param {string[]} ids Combatant IDs to roll initiative for.
    * @param {object} [options] - Additional options
-   * @param {boolean} [options.reroll=false] - Is this a reroll?
    * @param {string} [options.messageMode] - Message mode override.
    * @param {boolean} [options.updateTurn] - Adjust current turn if the new init would shift it
    * @param {object} [options.messageOptions={}] - Additional data for created chat message
    * @param {boolean} [options.skipDialog=null] - Skip roll dialog
    * @param {PointerEvent} [options.event] - Triggering event
-   *
-   * Synced with Foundry v14.361
    */
   async rollInitiative(
     ids,
-    { event, skipDialog = null, updateTurn = true, messageMode = null, messageOptions = {}, reroll = false, ...deprecatedOptions } = {},
+    { event, skipDialog = null, updateTurn = true, messageMode = null, messageOptions = {}, ...deprecatedOptions } = {},
   ) {
     ids = Array.isArray(ids) ? ids : [ids];
 
@@ -125,13 +128,12 @@ export class CombatPF extends foundry.documents.Combat {
 
     if (updates.length === 0) return this;
 
-    // Update combatants
+    // Update combatants and combat turn
     const updateOptions = { turnEvents: false };
     if (!updateTurn) updateOptions.combatTurn = this.turn;
     await this.updateEmbeddedDocuments("Combatant", updates, updateOptions);
 
     await ChatMessage.create(messages);
-
     return this;
   }
 

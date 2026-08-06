@@ -73,7 +73,7 @@ export class Conditional extends ReplaceableSourceMixin(CompactingMixin(Prepared
   /**
    * For supporting modifiers in fromUuid()
    *
-   * Synced with Foundry v12.331
+   * Synced with Foundry v14.365
    *
    * @override
    * @hidden

@@ -42,52 +42,46 @@ export class ItemPF extends foundry.documents.Item {
   /**
    * Item create dialog.
    *
+   * Synced with Foundry VTT v14.365
+   *
+   * @remarks
+   * - `renderOptions` is removed as we use the normal render from creation
+   *
    * @override
    * @hidden
    * @category Foundry API
    * @param {object} data - Initial item data
    * @param {object} createOptions - Initial item data
-   * @param {object} [context] - Additional options.
-   * @param {pf1.documents.ActorPF | null} [context.parent=null] - Parent parameter passed to Item.create() options
-   * @param {string | null} [context.pack=null] - Pack ID parameter passed to Item.create() options
-   * @param {Array<string>} [context.types] - Item types to limit creation choices to.
-   * @param {object} [context.options] - Dialog context options.
+   * @param {object} [options] - Dialog options.
+   * @param {pf1.documents.ActorPF | null} [options.parent=null] - Parent parameter passed to Item.create() options
+   * @param {string | null} [options.pack=null] - Pack ID parameter passed to Item.create() options
+   * @param {Array<string>} [options.types] - Item types to limit creation choices to.
+   * @param {object} [options.context] - Dialog context options.
+   * @param {object} [_renderOptions] - Unused. Only passed to core createDialog() when reverting to it
    * @returns {Promise<pf1.documents.ItemPF | null>}
-   *
-   * Synchronized with Foundry VTT v13.347
    */
   static async createDialog(
     data = {},
     createOptions = {},
     { folders, types, template, context, ...dialogOptions } = {},
+    _renderOptions,
   ) {
-    // We don't support template option, so anyone using it will return to Foundry default handling
-    if (template) {
-      return super.createDialog(data, createOptions, { folders, types, template, context, ...dialogOptions });
+    // We don't support template nor renderOptions, so anyone using them will return to Foundry default handling
+    if (template || _renderOptions) {
+      return super.createDialog(data, createOptions, { folders, types, template, context, ...dialogOptions }, _renderOptions);
     }
 
     // Copy of Foundry's deprecation code
     const applicationOptions = {
-      top: "position",
-      left: "position",
-      width: "position",
-      height: "position",
-      scale: "position",
-      zIndex: "position",
-      title: "window",
-      id: "",
-      classes: "",
-      jQuery: "",
+      top: "position", left: "position", width: "position", height: "position", scale: "position", zIndex: "position",
+      title: "window", id: "", classes: "", jQuery: "",
     };
 
     for (const [k, v] of Object.entries(createOptions)) {
       if (k in applicationOptions) {
-        foundry.utils.logCompatibilityWarning(
-          "The ClientDocument.createDialog signature has changed. "
+        foundry.utils.logCompatibilityWarning("The ClientDocument.createDialog signature has changed. "
           + "It now accepts database operation options in its second parameter, "
-          + "and options for DialogV2.prompt in its third parameter.",
-          { since: 13, until: 15, once: true },
-        );
+          + "and options for DialogV2.prompt in its third parameter.", { since: 13, until: 15, once: true });
         const dialogOption = applicationOptions[k];
         if (dialogOption) foundry.utils.setProperty(dialogOptions, `${dialogOption}.${k}`, v);
         else dialogOptions[k] = v;
@@ -109,6 +103,8 @@ export class ItemPF extends foundry.documents.Item {
   /**
    * Override to provide naming by subType potential.
    *
+   * Synced with Foundry v14.365
+   *
    * @override
    * @hidden
    * @param {object} context - Context where the name would be used
@@ -117,8 +113,6 @@ export class ItemPF extends foundry.documents.Item {
    * @param {foundry.abstract.Document | null} [context.parent] - Parent document
    * @param {string | null} [context.pack] - Pack this would be within
    * @returns {string}
-   *
-   * Synced with Foundry v13.351 & v14 (except for _loc)
    */
   static defaultName({ type, subType, parent, pack } = {}) {
     const documentName = this.metadata.name;
@@ -129,17 +123,21 @@ export class ItemPF extends foundry.documents.Item {
     const takenNames = new Set();
     for (const document of collection) takenNames.add(document.name);
     let baseNameKey = this.metadata.label;
-    if (type) {
+
+    // Customized portion
+    if (type && this.hasTypeData) {
       let typeNameKey;
       // Let datamodel determine default name for itself
       /** @type {pf1.models.item.abstract.BaseItemModel} */
       const model = CONFIG.Item.dataModels[type];
       const name = model.defaultName({ type, subType });
       if (name?.length && game.i18n.has(name)) typeNameKey = name;
-      // Fall back to basic type names
+
+      // Fall back to basic type names from core
       typeNameKey ||= CONFIG.Item.typeLabels?.[type];
       if (typeNameKey && game.i18n.has(typeNameKey)) baseNameKey = typeNameKey;
     }
+
     const baseName = _loc(baseNameKey);
     let name = baseName;
     let index = 1;
@@ -1641,10 +1639,10 @@ export class ItemPF extends foundry.documents.Item {
   /**
    * For supporting actions and changes in fromUuid()
    *
+   * Synced with Foundry v14.365
+   *
    * @override
    * @hidden
-   *
-   * Synced with Foundry v12.331
    */
   getEmbeddedDocument(embeddedName, id, options) {
     switch (embeddedName) {

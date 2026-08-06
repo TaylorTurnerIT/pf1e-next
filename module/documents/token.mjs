@@ -62,22 +62,17 @@ export class TokenDocumentPF extends foundry.documents.TokenDocument {
   /**
    * Hijack Token health bar rendering to include temporary and temp-max health in the bar display
    *
+   * Synced with Foundry v14.365
+   *
    * @override
    * @hidden
    * @param {string} barName - Bar name
    * @param {object} [options] - Additional options
    * @param {string} [options.alternative] - Alt bar path to use
    * @returns {object | null} - Attribute to be displayed if any
-   * Synced with Foundry v13.348
    */
   getBarAttribute(barName, { alternative } = {}) {
-    let data;
-    try {
-      data = super.getBarAttribute(barName, { alternative });
-    }
-    catch {
-      return null; // Foundry API uses null, though they don't test against it
-    }
+    const data = super.getBarAttribute(barName, { alternative });
 
     // Make resources editable
     if (data?.attribute.startsWith("resources.")) data.editable = true;
