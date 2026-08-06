@@ -21,6 +21,8 @@ const iteratives = [
   [20, 15, 10, 5],
 ];
 
+const flurrySingle = 0;
+
 const flurryProg = [
   [-1, -1], // TWF
   [0, 0],
@@ -43,6 +45,8 @@ const flurryProg = [
   [17, 17, 12, 12, 7, 7, 2],
   [18, 18, 13, 13, 8, 8, 3],
 ];
+
+const unflurrySingle = 1;
 
 const unflurryProg = [
   [1, 1], // Flurry
@@ -119,7 +123,8 @@ export const registerAttackIterativesTests = () => {
           cls.updateSource({ system: { level: 1, bab: "med" } });
 
           const atkData = unarmed.toObject();
-          const act = atkData.system.actions[0];
+          const atkId = Object.keys(atkData.system.actions)[0];
+          const act = atkData.system.actions[atkId];
           act.bab = "@class.level";
           act.extraAttacks ??= {};
           act.extraAttacks.type = "flurry";
@@ -128,59 +133,83 @@ export const registerAttackIterativesTests = () => {
           actor.reset();
         });
 
-        for (let i = 0; i < 20; i++) {
-          const level = i + 1;
-          const expectedProg = flurryProg[i];
-          it(`Level ${level} – ${prettyArray(expectedProg)}`, () => {
-            cls.updateSource({ system: { level } });
-            actor.reset();
+        describe("full attack", () => {
+          for (let i = 0; i < 20; i++) {
+            const level = i + 1;
+            const expectedProg = flurryProg[i];
+            it(`Level ${level} – ${prettyArray(expectedProg)}`, () => {
+              cls.updateSource({ system: { level } });
+              actor.reset();
 
-            /** @type {number[]} */
-            const attacks = unarmed.defaultAction
-              .getAttacks({ full: true, resolve: true, bonuses: true })
-              .map((i) => i.bonus);
+              /** @type {number[]} */
+              const attacks = unarmed.defaultAction
+                .getAttacks({ full: true, resolve: true, bonuses: true })
+                .map((i) => i.bonus);
 
-            attacks.sort((a, b) => b - a);
-            expectedProg.sort((a, b) => b - a);
+              attacks.sort((a, b) => b - a);
+              expectedProg.sort((a, b) => b - a);
 
-            expect(attacks).to.deep.equal(expectedProg);
-          });
-        }
+              expect(attacks).to.deep.equal(expectedProg);
+            });
+          }
+        });
+
+        it("single attack", () => {
+          /** @type {number[]} */
+          const attacks = unarmed.defaultAction
+            .getAttacks({ full: false, resolve: true, bonuses: true })
+            .map((i) => i.bonus);
+
+          expect(attacks, "single attack").to.be.an("array").with.lengthOf(1);
+          expect(attacks[0], "attack bonus").to.equal(flurrySingle);
+        });
       });
 
       describe("flurry (unchained)", () => {
         before(() => {
           cls.updateSource({ system: { level: 1, bab: "high" } });
 
-          const data = unarmed.toObject();
-          const act = data.system.actions[0];
+          const atkData = unarmed.toObject();
+          const atkId = Object.keys(atkData.system.actions)[0];
+          const act = atkData.system.actions[atkId];
           delete act.bab;
           act.extraAttacks ??= {};
           act.extraAttacks.type = "unflurry";
-          unarmed.updateSource({ system: { actions: data.system.actions } });
+          unarmed.updateSource({ system: { actions: atkData.system.actions } });
 
           actor.reset();
         });
 
-        //
-        for (let i = 0; i < 20; i++) {
-          const level = i + 1;
-          const expectedProg = unflurryProg[i];
-          it(`Level ${level} – ${prettyArray(expectedProg)}`, () => {
-            cls.updateSource({ system: { level } });
-            actor.reset();
+        describe("full attack", () => {
+          for (let i = 0; i < 20; i++) {
+            const level = i + 1;
+            const expectedProg = unflurryProg[i];
+            it(`Level ${level} – ${prettyArray(expectedProg)}`, () => {
+              cls.updateSource({ system: { level } });
+              actor.reset();
 
-            /** @type {number[]} */
-            const attacks = unarmed.defaultAction
-              .getAttacks({ full: true, resolve: true, bonuses: true })
-              .map((i) => i.bonus);
+              /** @type {number[]} */
+              const attacks = unarmed.defaultAction
+                .getAttacks({ full: true, resolve: true, bonuses: true })
+                .map((i) => i.bonus);
 
-            attacks.sort((a, b) => b - a);
-            expectedProg.sort((a, b) => b - a);
+              attacks.sort((a, b) => b - a);
+              expectedProg.sort((a, b) => b - a);
 
-            expect(attacks).to.deep.equal(expectedProg);
-          });
-        }
+              expect(attacks).to.deep.equal(expectedProg);
+            });
+          }
+        });
+
+        it("single attack", () => {
+          /** @type {number[]} */
+          const attacks = unarmed.defaultAction
+            .getAttacks({ full: false, resolve: true, bonuses: true })
+            .map((i) => i.bonus);
+
+          expect(attacks, "single attack").to.be.an("array").with.lengthOf(1);
+          expect(attacks[0], "attack bonus").to.equal(unflurrySingle);
+        });
       });
     },
     { displayName: "PF1: Item – Attack Iteratives" },
