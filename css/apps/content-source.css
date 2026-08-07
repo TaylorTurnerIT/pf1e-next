@@ -135,6 +135,16 @@
       min-width: fit-content;
     }
 
+    .page-range {
+      color: var(--color-text-subtle);
+      &::before {
+        content: "(";
+      }
+      &::after {
+        content: ")";
+      }
+    }
+
     .tab {
       gap: 3px; /* Undo standard form's massive gap */
     }

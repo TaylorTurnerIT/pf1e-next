@@ -105,6 +105,7 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
         registry,
         active,
         cssClass: active ? "active" : "",
+        pageRange: registry?.pages,
       };
     });
 
@@ -230,6 +231,8 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
       const source = sources[sourceIdx];
       if (!source) continue;
 
+      const registry = pf1.registry.sources.get(source.id);
+
       for (const inputEl of sourceEl.querySelectorAll("input[data-validate]")) {
         if (inputEl.disabled) continue;
 
@@ -248,12 +251,20 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
               const parts = value.replaceAll(/\s+/g, "").split(",");
               valid = parts.every((p) => /^\d+(-\d+)?$/.test(p));
               if (valid) {
-                const numbers = parts.map((n) => parseInt(n));
+                const pages = parts.map((n) => parseInt(n));
+                // Test if pages are in range
+                const lastPage = registry.pages ?? 0;
+                if (lastPage) {
+                  valid = pages.every((p) => p >= 0 && p <= lastPage);
+                  console.warn(`Page numbers are not in valid range 0–${lastPage}`);
+                  message ||= "PF1.ContentSource.Warnings.OutOfRangePages";
+                }
+
                 // Test if it's all incremental
-                indeterminate = numbers.some((v, i, a) => !(i === 0 || v > a[i - 1]));
+                indeterminate = pages.some((v, i, a) => !(i === 0 || v > a[i - 1]));
                 if (indeterminate) {
                   console.warn("Source pages are not in order!", parts);
-                  message = "PF1.ContentSource.Warnings.UnorderedPages";
+                  message ||= "PF1.ContentSource.Warnings.UnorderedPages";
                 }
               }
               else {

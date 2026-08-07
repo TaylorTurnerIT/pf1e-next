@@ -2821,6 +2821,7 @@
         "DuplicateID": "Source entry with same ID already exists."
       },
       "Warnings": {
+        "OutOfRangePages": "Pages are out of valid range.",
         "UnorderedPages": "Pages are out of order."
       },
       "Info": {
