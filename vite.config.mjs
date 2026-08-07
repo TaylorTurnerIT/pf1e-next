@@ -52,7 +52,11 @@ const config = defineConfig(({ command, mode }) => {
         keep_classnames: true,
         keep_fnames: true,
         module: true,
-        compress: { unsafe: true },
+        ecma: 2026, // eslint-disable-line unicorn/numeric-separators-style
+        compress: {
+          unsafe: true,
+          evaluate: false, // build errors if enabled
+        },
       },
       target: "es2024",
       outDir: "dist",
