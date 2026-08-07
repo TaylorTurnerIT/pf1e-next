@@ -38,7 +38,10 @@ export class CombatManeuvers extends Registry {
   /** @inheritDoc */
   static model = CombatManeuver;
 
-  /** @inheritDoc */
+  /**
+   * @inheritDoc
+   * @hidden
+   */
   static _defaultData = /** @type {const} */ ({
     bullRush: {
       img: "systems/pf1/icons/combat-maneuvers/bull-rush.svg",

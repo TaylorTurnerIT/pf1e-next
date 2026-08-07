@@ -4,6 +4,21 @@
  * The singleton registries are accessible as `pf1.registry.<registryName>` at runtime.
  * Their exports in this module however are empty – they only exist for documentation purposes.
  *
+ * @see {@link Hooks.pf1RegisterRegistry}
+ *
+ * @example Registering new entry
+ * ```js
+ * Hooks.on("pf1RegisterMaterials", (registry, model) => {
+ *   // Bronze, as replacement for steel
+ *   registry.register("my-module", "bronze", {
+ *     name: "Bronze",
+ *     baseMaterial: ["steel"],
+ *     hardness: 12,
+ *     healthPerInch: 40,
+ *   });
+ * });
+ * ```
+ *
  * @module
  */
 export * from "./base-registry.mjs";

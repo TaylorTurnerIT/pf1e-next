@@ -34,7 +34,10 @@ export class ScriptCalls extends Registry {
   /** @inheritdoc */
   static model = ScriptCallCategory;
 
-  /** @inheritdoc */
+  /**
+   * @inheritDoc
+   * @hidden
+   */
   static _defaultData = /** @type {const} */ ({
     // Use
     use: {

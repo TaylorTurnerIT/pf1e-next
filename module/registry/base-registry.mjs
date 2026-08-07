@@ -19,6 +19,7 @@ export class Registry extends foundry.utils.Collection {
   /**
    * An array of data used to initialize this registry.
    *
+   * @hidden
    * @protected
    * @type {Record<string,object>}
    */

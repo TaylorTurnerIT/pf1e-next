@@ -149,7 +149,10 @@ export class Conditions extends Registry {
     exclude: ["haunt", "trap", "vehicle"],
   });
 
-  /** @inheritdoc */
+  /**
+   * @inheritDoc
+   * @hidden
+   */
   static _defaultData = /** @type {const} */ ({
     bleed: {
       aliases: ["bleeding"],

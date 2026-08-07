@@ -138,7 +138,10 @@ export class Skill extends Registry {
     return actions;
   }
 
-  /** @inheritDoc */
+  /**
+   * @inheritDoc
+   * @hidden
+   */
   static _defaultData = /** @type {const} */ ({
     "acr.roughTerrain": {},
     "acr.catchFall": {},

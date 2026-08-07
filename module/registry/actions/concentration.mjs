@@ -38,6 +38,10 @@ export class Concentration extends Registry {
   /** @inheritDoc */
   static model = ConcentrationAction;
 
+  /**
+   * @inheritDoc
+   * @hidden
+   */
   static _defaultData = /** @type {const} */ ({
     damage: {
       baseDC: "15[Base] + @sl[Spell Level] + @damage[Damage]",

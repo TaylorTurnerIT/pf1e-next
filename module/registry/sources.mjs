@@ -122,7 +122,10 @@ export class Sources extends Registry {
     companion: "PPC", // Pathfinder Player Companion
   });
 
-  /** @inheritDoc */
+  /**
+   * @inheritDoc
+   * @hidden
+   */
   static _defaultData = /** @type {const} */ ({
     PZO1110: {
       name: "Core Rulebook",

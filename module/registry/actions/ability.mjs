@@ -89,7 +89,10 @@ export class AbilityChecks extends Registry {
     return Object.fromEntries(ablActions.map((action) => [action.actionId, action]));
   }
 
-  /** @inheritDoc */
+  /**
+   * @inheritDoc
+   * @hidden
+   */
   static _defaultData = /** @type {const} */ ({
     "str.breakDoor": {},
     "con.drowning": {

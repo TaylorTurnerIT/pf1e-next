@@ -12,6 +12,7 @@
   "defaultCategory": "Advanced",
   "categoryOrder": ["User", "Advanced", "General", "Internal", "Document", "Foundry API"],
   "internalModule": "<types>",
+  "readme": "docs/API.md",
   "entryPoints": ["module/hooks.d.ts", "module/pf1.mjs"],
   "plugin": ["typedoc-plugin-missing-exports", "./tools/typedoc/translations.mjs", "./tools/typedoc/next-version.mjs"],
   "compilerOptions": {

@@ -271,15 +271,19 @@ export class Material extends RegistryEntry {
  *
  * At runtime this registry is accessible as `pf1.registry.materials`.
  *
- * @see {@link Registry}
  * @see {@link Material}
+ * @see {@link Registry}
+ *
  * @group Materials
  */
 export class Materials extends Registry {
   /** @inheritdoc */
   static model = Material;
 
-  /** @inheritDoc */
+  /**
+   * @inheritDoc
+   * @hidden
+   */
   static _defaultData = /** @type {const} */ ({
     cloth: {
       hardness: 0,

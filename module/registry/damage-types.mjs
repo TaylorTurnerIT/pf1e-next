@@ -72,7 +72,10 @@ export class DamageTypes extends Registry {
    */
   static CATEGORIES = /** @type {const} */ (["physical", "energy", "misc"]);
 
-  /** @inheritDoc */
+  /**
+   * @inheritDoc
+   * @hidden
+   */
   static _defaultData = /** @type {const} */ ({
     untyped: {
       name: "PF1.DamageTypes.untyped.Label",
