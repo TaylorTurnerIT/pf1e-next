@@ -52,7 +52,7 @@ export class SourceFilter extends CheckboxFilter {
       "__unknown_" + pf1.utils.createTag(s, { allowUpperCase: true, allowInitialNumbers: true });
 
     for (const entry of this.compendiumBrowser.entries) {
-      entry.__source ??= entry.system?.sources ?? [];
+      entry.__source ??= this._getValue(entry) ?? [];
       const sources = entry.__source
         .filter((source) => source.id || source.title)
         .map((source) => ({
@@ -78,6 +78,8 @@ export class SourceFilter extends CheckboxFilter {
   /** @override */
   applyFilter(entry) {
     const entries = new Set(this._getValue(entry)?.map((source) => source.id));
+    if (entries.size === 0) return true; // Show entries with no sources always
+
     const testMethod = this.booleanOperator === this.constructor.BOOLEAN_OPERATOR.OR ? "some" : "every";
     return this.choices
       .filter((choice) => choice.active)
