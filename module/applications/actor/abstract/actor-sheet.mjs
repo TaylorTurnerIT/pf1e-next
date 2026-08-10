@@ -1181,6 +1181,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       return notes.map((n) => n.text);
     };
 
+    // eslint-disable-next-line no-unassigned-vars
     let header, subHeader, hint;
     /** @type {Array<SourceDetail>} */
     const details = [];
@@ -2236,14 +2237,15 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
             );
             break;
           case "slots": {
-            hint = _loc("PF1.SpellsTotalEachDay");
+            // hint = _loc("PF1.SpellsTotalEachDay");
+            header = _loc("PF1.SpellsTotalEachDay");
 
             const levelData = spellbook.levels[subTarget];
 
             details.push(
               {
                 key: _loc("PF1.Normal"),
-                value: pf1.utils.internal.toInfinity(levelData.slots.max),
+                value: pf1.utils.internal.toInfinity(levelData.slots.base),
               },
               {
                 key: spellbook.isSchool ? _loc("PF1.School") : _loc("PF1.Domain"),
@@ -2256,11 +2258,14 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
                 name: _loc("PF1.Base"),
                 value: pf1.utils.internal.toInfinity(spellbook.isSpontaneous ? levelData.casts.base : levelData.preparation.base),
               },
-              {
+            ];
+
+            if (spellbook.abilityScoreBonusSlots) {
+              slotSources.push({
                 name: _loc("PF1.AbilityScore.Bonus"),
                 value: levelData.slots.ability,
-              },
-            ];
+              });
+            }
 
             if (levelData.offset) {
               slotSources.push({

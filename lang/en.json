@@ -1253,7 +1253,6 @@
       "Usage": "Spellbook Usage",
       "Config": {
         "AbilitySlots": "Ability Score Bonus Slots",
-        "AutoSlotsRequired": "Requires auto spell slots to be enabled.",
         "AutoSlotsConflict": "Requires auto spell slots to be disabled.",
         "Cantrips": "Has Cantrips/Orisons",
         "Auto": "Auto Calculate Spell Slots",

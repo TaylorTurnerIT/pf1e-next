@@ -180,11 +180,11 @@
           <input type="checkbox" name="system.spells.{{bookId}}.asf"
             {{checked spellbook.asf.enabled}}> {{localize "PF1.ASF.Label"}}
         </label>
-        <div class="flexrow stacked autoslots">
-          <label class="checkbox">
+        <div class="flexrow stacked slots">
+          <label class="checkbox auto-slots">
             <input type="checkbox" name="system.spells.{{bookId}}.autoSlots" {{checked spellbook.autoSlots}}> {{localize "PF1.Spellbook.Config.Auto"}}
           </label>
-          <label class="checkbox" {{#if (not spellbook.autoSlots)}}data-tooltip="PF1.Spellbook.Config.AutoSlotsRequired"{{/if}}>
+          <label class="checkbox ability-bonus-slots">
             <input type="checkbox" name="system.spells.{{bookId}}.abilityScoreBonusSlots"
               {{checked spellbook.abilityScoreBonusSlots}}> {{localize "PF1.Spellbook.Config.AbilitySlots"}}
           </label>
@@ -294,7 +294,7 @@
         {{else if usesSlots}}
         {{#unless unlimitedCasts}}
         <div class="spell-slots{{#if ../spellbook.spontaneous}} spontaneous{{/if}}"
-          data-tooltip="{{#unless ../spellbook.spontaneous}}PF1.LeftToPrepare{{else}}PF1.CastsLeft{{/unless}}">
+          data-tooltip="{{#unless ../spellbook.spontaneous}}PF1.SpellPrepPrepared{{else}}PF1.CastsLeft{{/unless}}">
           <span class="{{#unless ../spellbook.spontaneous}}spell-input-readonly{{else}}text-box{{/unless}}" data-dtype="Number" {{#if ../spellbook.spontaneous}}name="system.spells.{{../bookId}}.levels.{{level}}.value"{{/if}}>
             {{uses}}
           </span>
@@ -302,7 +302,8 @@
         <span class="sep"> / </span>
         {{/unless}}
         <div class="spell-max" data-tooltip-extended="spellbook.{{../bookId}}.slots.{{level}}">
-          <span class="base-slots {{#if ../spellbook.autoSlots}}spell-input-readonly{{else}}text-box{{/if}}" data-dtype="Number" name="system.spells.{{../bookId}}.levels.{{level}}.base">
+          <span class="base-slots {{#if ../spellbook.autoSlots}}spell-input-readonly{{else}}text-box{{/if}}"
+            data-dtype="Number" name="system.spells.{{../bookId}}.levels.{{level}}.base">
             {{numberFormatAlt slots.max}}
           </span>
           {{#if (gt preparation.domain 0)}}

@@ -425,13 +425,15 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
         },
       };
 
+      const domainSlots = this.domainSlotValue;
+
       // Base slots
       levelData.slots = {
         used: 0,
         max: NaN,
         excess: 0,
         get remaining() {
-          return this.max - this.used;
+          return this.max - this.used - domainSlots;
         },
         get infinite() {
           return !Number.isFinite(this.max) && !Number.isNaN(this.max);
@@ -444,7 +446,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
         get remaining() {
           return this.max - this.used;
         },
-        max: this.domainSlotValue,
+        max: domainSlots,
         excess: 0,
       };
     }
@@ -492,8 +494,6 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
 
     // Turn off spell points with auto slots
     if (this.autoSlots) this.spellPoints.useSystem = false;
-    // Turn off bonus slots from ability score without auto slots
-    else this.abilityScoreBonusSlots = false; // TODO: Allow anyway?
 
     // Reset range cache
     this.#RANGES = null;
@@ -652,8 +652,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
   finalizeData(rollData) {
     const actor = this.parent.parent; // traverse to type model and to actor
 
-    const { isSpontaneous, isPrepared, isHybrid, domainSlotValue: domainSlots } = this;
-    const useAuto = this.autoSlots;
+    const { isSpontaneous, isPrepared } = this;
 
     rollData ??= actor.getRollData({ refresh: true });
 
@@ -690,150 +689,12 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
 
     this.cl.total = clTotal;
 
-    const classLevel = this.cl.class;
-
-    // Casts per day for each spell level
-    /** @type {number[]} */
-    const castsForLevels = pf1.config.casterProgression.castsPerDay[this.mode]?.[this.casterType]?.[classLevel - 1];
-    if (!castsForLevels) {
-      this.invalid = true; // TODO: Surface this to user
-      return;
-    }
-
-    // Prepared per day table (also known spells overall)
-    // Prepared spells and known spells for each spell level
-    /** @type {number[]} */
-    const preparedForLevels
-      = pf1.config.casterProgression.spellsPreparedPerDay[this.mode]?.[this.casterType]?.[classLevel - 1];
-    if (!preparedForLevels) {
-      this.invalid = true; // TODO: Surface this to user
-      return;
-    }
-
-    // Determine per spell level slot capacity
-    if (useAuto) {
-      const castsModAllLevels = this.castPerDayAllOffsetFormula?.length
-        ? RollPF.safeRollSync(this.castPerDayAllOffsetFormula, rollData).total
-        : 0;
-      this.castPerDayAllOffset = castsModAllLevels;
-
-      const prepModAllLevels = this.preparedAllOffsetFormula?.length
-        ? RollPF.safeRollSync(this.preparedAllOffsetFormula, rollData).total
-        : 0;
-      this.preparedAllOffset = prepModAllLevels;
-
-      for (const [levelKey, levelData] of Object.entries(this.levels)) {
-        if (levelData.invalid) continue;
-
-        const level = parseInt(levelKey);
-        rollData.sl = level;
-
-        const abilityBonusSlots = this.constructor.getAbilitySlotMod(spellSlotAbilityMod, level);
-        levelData.slots.ability = abilityBonusSlots;
-
-        // Casts
-        let castsPerDay = castsForLevels[level] ?? NaN;
-        if (level === 0 && !this.hasCantrips) castsPerDay = NaN;
-        levelData.base = castsPerDay;
-        levelData.casts.base = castsPerDay;
-        levelData.casts.max = castsPerDay;
-
-        // Infinite casts, not much else to it
-        if (castsPerDay === Infinity) {
-          // Nothing to do here
-        }
-        // Casts
-        else if (Number.isFinite(castsPerDay)) {
-          const castsOffset = levelData.castPerDayOffsetFormula?.length
-            ? RollPF.safeRollSync(levelData.castPerDayOffsetFormula, rollData).total
-            : 0;
-
-          levelData.offset = castsOffset;
-
-          levelData.casts.max += abilityBonusSlots + castsModAllLevels + castsOffset;
-          if (isPrepared) levelData.casts.max += domainSlots; // Prepared and Hybrid get domains as extra casts
-        }
-        // All other cases
-        else {
-          levelData.casts.max = NaN;
-        }
-
-        // Preparation
-        const preparedForLevel = preparedForLevels[level];
-        levelData.preparation.base = preparedForLevel;
-        levelData.preparation.max = preparedForLevel;
-
-        if (Number.isFinite(preparedForLevel)) {
-          const prepOffset = levelData.preparedOffsetFormula?.length
-            ? RollPF.safeRollSync(levelData.preparedOffsetFormula, rollData).total
-            : 0;
-
-          levelData.preparation.max += prepOffset + prepModAllLevels;
-
-          // Add domain slot prep
-          levelData.preparation.domain = level > 0 ? domainSlots : 0;
-
-          // Add bonus slot from ability score, only pure prepared get this
-          if (!isSpontaneous) {
-            levelData.preparation.max += abilityBonusSlots;
-            if (level > 0) levelData.max += domainSlots;
-          }
-
-          levelData.known.max = isPrepared ? Infinity : levelData.preparation.max;
-          if (isSpontaneous && level > 0) {
-            levelData.known.domain = domainSlots;
-          }
-          else {
-            levelData.known.domain = 0;
-          }
-        }
-
-        if (isPrepared) {
-          levelData.max = levelData.preparation.max;
-        }
-        else {
-          levelData.max = levelData.casts.max;
-        }
-        levelData.slots.max = levelData.max;
-
-        // Reset spells remaining to match max if it's not a number
-        if (!Number.isFinite(levelData.value)) levelData.value = levelData.max;
-
-        // NaN everything if level is invalid
-        if (Number.isNaN(levelData.max)) {
-          levelData.preparation.max = NaN;
-          levelData.domain.max = NaN;
-          levelData.known.max = NaN;
-        }
-      }
+    if (this.autoSlots) {
+      this._finalizeAutoSlots(spellSlotAbilityMod, rollData);
     }
     // Manual slots
     else {
-      for (let level = this.hasCantrips ? 0 : 1; level < 10; level++) {
-        /** @type {SpellLevelInfo} */
-        const levelData = this.levels[level];
-        if (!levelData?.valid) continue;
-
-        let maxSlots = levelData.base ?? null;
-        if (maxSlots === null) {
-          levelData.base = null;
-          levelData.max = 0;
-        }
-        else if (this.abilityScoreBonusSlots && maxSlots >= 0) {
-          maxSlots += this.constructor.getAbilitySlotMod(spellSlotAbilityMod, level);
-          levelData.max = maxSlots;
-        }
-        else {
-          levelData.max = maxSlots || 0;
-        }
-
-        // TODO: Add option for automatic ability boosting
-
-        // Reset value to max if it's not specific number
-        if (!Number.isFinite(levelData.value)) {
-          levelData.value = levelData.max;
-        }
-      }
+      this._finalizeManualSlots(spellSlotAbilityMod, rollData);
     }
 
     // Calculate used and available slots
@@ -848,15 +709,9 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
       // Skip on the rest if this spell level is invalid
       if (Number.isNaN(levelData.max)) continue;
 
-      // Base max
-      const max = useAuto ? (isSpontaneous ? levelData.casts.max : levelData.preparation.max) : levelData.max || 0;
+      if (spellLevel === 0) levelData.domain.max = 0;
 
-      const { slots, domain } = levelData;
-
-      slots.max = max;
-      if (spellLevel === 0) domain.max = 0;
-
-      // Slot usage
+      // Count used slots
       /** @type {pf1.documents.ItemPF<pf1.models.item.SpellModel>[]} */
       const levelSpells = spells.filter((spell) => spell.system.level === spellLevel);
 
@@ -866,33 +721,187 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
 
         levelData.known.used += 1;
 
-        if (spell.system.domain) {
-          domain.used += used;
-        }
-        else {
-          slots.used += used;
-        }
+        if (spell.system.domain)
+          levelData.domain.used += used;
+        else
+          levelData.slots.used += used;
       }
 
       // True prepared reduce casts by prepared slots, arcanist and sorcerer for example do not
-      if (!isSpontaneous) levelData.value = slots.used + domain.used;
+      if (!isSpontaneous) levelData.value = levelData.slots.used + levelData.domain.used;
 
-      // Add slot statistics
-      slots.max = levelData.max;
-      if (useAuto && isHybrid) slots.max -= domain.max; // Why?
-
-      if (isPrepared) levelData.preparation.used = slots.used;
+      if (isPrepared) levelData.preparation.used = levelData.slots.used;
     }
 
     // Spell points
-    if (this.spellPoints.useSystem) {
-      const formula = this.spellPoints.maxFormula || "0";
-
-      const roll = RollPF.safeRollSync(formula, rollData);
-      this.spellPoints.max = roll.total;
+    if (this.spellPoints.useSystem && this.spellPoints.maxFormula?.length) {
+      this.spellPoints.max = RollPF.safeRollSync(this.spellPoints.maxFormula, rollData).total;
     }
     else {
       this.spellPoints.max = 0;
+    }
+  }
+
+  _finalizeAutoSlots(spellSlotAbilityMod, rollData) {
+    const classLevel = this.cl.class;
+
+    // Prepared per day table (also known spells overall)
+    // Prepared spells and known spells for each spell level
+    /** @type {number[]} */
+    const preparedForLevels
+      = pf1.config.casterProgression.spellsPreparedPerDay[this.mode]?.[this.casterType]?.[classLevel - 1];
+    if (!preparedForLevels) {
+      this.invalid = true; // TODO: Surface this to user
+      return;
+    }
+
+    // Casts per day for each spell level
+    /** @type {number[]} */
+    const castsForLevels = pf1.config.casterProgression.castsPerDay[this.mode]?.[this.casterType]?.[classLevel - 1];
+    if (!castsForLevels) {
+      this.invalid = true; // TODO: Surface this to user
+      return;
+    }
+
+    const { isSpontaneous, isPrepared, domainSlotValue: domainSlots } = this;
+
+    const castsModAllLevels = this.castPerDayAllOffsetFormula?.length
+      ? RollPF.safeRollSync(this.castPerDayAllOffsetFormula, rollData).total
+      : 0;
+    this.castPerDayAllOffset = castsModAllLevels;
+
+    const prepModAllLevels = this.preparedAllOffsetFormula?.length
+      ? RollPF.safeRollSync(this.preparedAllOffsetFormula, rollData).total
+      : 0;
+    this.preparedAllOffset = prepModAllLevels;
+
+    for (const [levelKey, levelData] of Object.entries(this.levels)) {
+      if (levelData.invalid) continue;
+
+      const level = parseInt(levelKey);
+      rollData.sl = level;
+
+      if (this.abilityScoreBonusSlots)
+        levelData.slots.ability = this.constructor.getAbilitySlotMod(spellSlotAbilityMod, level);
+      else
+        levelData.slots.ability = null;
+
+      // Casts
+      let castsPerDay = castsForLevels[level] ?? NaN;
+      if (level === 0 && !this.hasCantrips) castsPerDay = NaN;
+      levelData.slots.base = castsPerDay + (levelData.slots.ability || 0);
+      levelData.casts.base = castsPerDay;
+      levelData.casts.max = castsPerDay;
+
+      // Infinite casts, not much else to it
+      if (castsPerDay === Infinity) {
+        // Nothing to do here
+      }
+      // Casts
+      else if (Number.isFinite(castsPerDay)) {
+        const castsOffset = levelData.castPerDayOffsetFormula?.length
+          ? RollPF.safeRollSync(levelData.castPerDayOffsetFormula, rollData).total
+          : 0;
+
+        levelData.offset = castsOffset;
+
+        levelData.casts.max += (levelData.slots.ability || 0) + castsModAllLevels + castsOffset;
+        if (isPrepared) levelData.casts.max += domainSlots; // Prepared and Hybrid get domains as extra casts
+      }
+      // All other cases
+      else {
+        levelData.casts.max = NaN;
+      }
+
+      // Preparation
+      const preparedForLevel = preparedForLevels[level];
+      levelData.preparation.base = preparedForLevel;
+      levelData.preparation.max = preparedForLevel;
+
+      if (Number.isFinite(preparedForLevel)) {
+        const prepOffset = levelData.preparedOffsetFormula?.length
+          ? RollPF.safeRollSync(levelData.preparedOffsetFormula, rollData).total
+          : 0;
+
+        levelData.preparation.max += prepOffset + prepModAllLevels;
+
+        // Add domain slot prep
+        levelData.preparation.domain = level > 0 ? domainSlots : 0;
+
+        // Add bonus slot from ability score, only pure prepared get this
+        if (!isSpontaneous) {
+          levelData.preparation.max += levelData.slots.ability || 0;
+          if (level > 0) levelData.max += domainSlots;
+        }
+
+        levelData.known.max = isPrepared ? Infinity : levelData.preparation.max;
+
+        if (isSpontaneous && level > 0)
+          levelData.known.domain = domainSlots;
+        else
+          levelData.known.domain = 0;
+      }
+
+      if (isPrepared)
+        levelData.max = levelData.preparation.max;
+      else
+        levelData.max = levelData.casts.max;
+
+      levelData.slots.max = levelData.max;
+
+      // NaN everything if level is invalid
+      if (Number.isNaN(levelData.max)) {
+        levelData.preparation.max = NaN;
+        levelData.domain.max = NaN;
+        levelData.known.max = NaN;
+        levelData.slots.max = NaN;
+      }
+    }
+  }
+
+  _finalizeManualSlots(spellSlotAbilityMod, rollData) {
+    const { isSpontaneous, domainSlotValue: domainSlots } = this;
+
+    for (let level = this.hasCantrips ? 0 : 1; level < 10; level++) {
+      /** @type {SpellLevelInfo} */
+      const levelData = this.levels[level];
+      if (!levelData?.valid) continue;
+
+      const maxSlots = levelData.base ?? null;
+      levelData.slots.base = maxSlots;
+      levelData.max = maxSlots;
+
+      levelData.preparation.domain = levelData.domain.max;
+      levelData.max += levelData.domain.max;
+
+      if (isSpontaneous)
+        levelData.casts.base = maxSlots;
+      else
+        levelData.preparation.base = maxSlots;
+
+      if (this.abilityScoreBonusSlots && Number.isFinite(maxSlots)) {
+        levelData.slots.ability = this.constructor.getAbilitySlotMod(spellSlotAbilityMod, level);
+        levelData.max += levelData.slots.ability;
+        levelData.slots.base += levelData.slots.ability;
+      }
+      else {
+        levelData.slots.ability = null;
+      }
+
+      // Max prep
+      // TODO: Deny access to higher levels by some logic
+      levelData.preparation.max = levelData.max;
+
+      // Reset value to max if it's not specific number
+      if (!Number.isFinite(levelData.value)) {
+        levelData.value = levelData.max;
+      }
+
+      levelData.slots.max = levelData.max;
+      levelData.casts.max = levelData.max;
+
+      // Update unused
+      levelData.casts.unused = levelData.value;
     }
   }
 
@@ -921,7 +930,6 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
     const maxLevelByAblScore = ability.total - 10;
 
     const { slots, domain, known } = levelData;
-    const totalRemaining = slots.remaining + domain.remaining;
     const knownUnused = known.max - known.used;
 
     const result = {
@@ -944,9 +952,9 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
         },
       },
       slots: {
-        missing: Math.max(0, totalRemaining),
-        excess: Math.max(0, -totalRemaining),
-        mismatch: totalRemaining,
+        missing: Math.max(0, slots.remaining),
+        excess: Math.max(0, -slots.remaining),
+        mismatch: slots.remaining,
         get invalid() {
           return this.missing !== 0 || this.excess !== 0;
         },
