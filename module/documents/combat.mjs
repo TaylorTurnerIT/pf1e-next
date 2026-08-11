@@ -30,12 +30,12 @@ async function duplicateCombatantInitiativeDialog(combatantId) {
  */
 function addCombatTrackerContextOptions(html, entries) {
   entries.push({
-    name: "PF1.Duplicate.Initiative",
+    label: "PF1.Duplicate.Initiative",
     icon: '<i class="fa-solid fa-dice-d20"></i>',
+    visible: (/** @type {HTMLLIElement} */ li) => game.combat.combatants.get(li.dataset.combatantId)?.isOwner,
     callback: (/** @type {HTMLLIElement} */ li) => {
       duplicateCombatantInitiativeDialog(li.dataset.combatantId);
     },
-    condition: (/** @type {HTMLLIElement} */ li) => game.combat.combatants.get(li.dataset.combatantId)?.isOwner,
   });
 }
 

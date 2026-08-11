@@ -55,9 +55,9 @@ function toggleCompendiumVisibility(html, entries) {
   // Add option to enable & disable pack
   entries.unshift(
     {
-      name: _loc("PF1.CompendiumBrowser.HidePack"),
+      label: "PF1.CompendiumBrowser.HidePack",
       icon: '<i class="fa-solid fa-low-vision"></i>',
-      condition: (li) => {
+      visible: (li) => {
         const { pack: packId } = li.dataset;
         const hidden = new Set(game.settings.get("pf1", "hiddenCompendiums"));
         return !hidden.has(packId);
@@ -70,9 +70,9 @@ function toggleCompendiumVisibility(html, entries) {
       },
     },
     {
-      name: _loc("PF1.CompendiumBrowser.ShowPack"),
+      label: "PF1.CompendiumBrowser.ShowPack",
       icon: '<i class="fa-solid fa-eye"></i>',
-      condition: (li) => {
+      visible: (li) => {
         const { pack: packId } = li.dataset;
         const hidden = new Set(game.settings.get("pf1", "hiddenCompendiums"));
         return hidden.has(packId);

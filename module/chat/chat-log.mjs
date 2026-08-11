@@ -32,10 +32,10 @@ export class ChatLogPF1 extends CONFIG.ui.chat {
 
     entries.unshift(
       {
-        name: "PF1.Chat.FocusReference",
+        label: "PF1.Chat.FocusReference",
         id: "pf1-focus-reference", // made up ID field so modules can recognize this
         icon: '<i class="fa-solid fa-magnifying-glass context-icon pf1 focus-reference"></i>',
-        condition: (html) => fromUuidSync(getMessage(html)?.system.reference) instanceof ChatMessage,
+        visible: (html) => fromUuidSync(getMessage(html)?.system.reference) instanceof ChatMessage,
         callback: (html) => {
           /** @type {ChatMessage} */
           const msg = fromUuidSync(getMessage(html).system.reference);
@@ -46,10 +46,10 @@ export class ChatLogPF1 extends CONFIG.ui.chat {
         },
       },
       {
-        name: "PF1.Concentration.Check.Label",
+        label: "PF1.Concentration.Check.Label",
         id: "pf1-roll-concentration",
         icon: '<i class="fa-solid fa-brain context-icon pf1 concentration"></i>',
-        condition: (html) => isOwnedSpellCard(getMessage(html)),
+        visible: (html) => isOwnedSpellCard(getMessage(html)),
         callback: (html) => {
           const msg = getMessage(html);
           const item = msg.itemSource;
@@ -58,10 +58,10 @@ export class ChatLogPF1 extends CONFIG.ui.chat {
         },
       },
       {
-        name: "PF1.CasterLevel.Check",
+        label: "PF1.CasterLevel.Check",
         id: "pf1-roll-caster-level",
         icon: '<i class="fa-solid fa-wand-magic-sparkles context-icon pf1 caster-level"></i>',
-        condition: (html) => isOwnedSpellCard(getMessage(html)),
+        visible: (html) => isOwnedSpellCard(getMessage(html)),
         callback: (html) => {
           const msg = getMessage(html);
           const item = msg.itemSource;

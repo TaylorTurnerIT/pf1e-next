@@ -1100,9 +1100,9 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
   _getEntryContextOptions() {
     return [
       {
-        name: "COMPENDIUM.ImportEntry",
+        label: "COMPENDIUM.ImportEntry",
         icon: '<i class="fa-solid fa-download"></i>',
-        condition: () => getDocumentClass(this.constructor.documentName).canUserCreate(game.user),
+        visible: () => getDocumentClass(this.constructor.documentName).canUserCreate(game.user),
         callback: async (li) => {
           const collection = game.collections.get(this.constructor.documentName);
           const uuid = li.dataset.uuid;
@@ -1112,7 +1112,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
         },
       },
       {
-        name: "PF1.CopyUuidToClipboard",
+        label: "PF1.CopyUuidToClipboard",
         icon: '<i class="fa-solid fa-id-badge"></i>',
         callback: (li) => {
           const uuid = li.dataset.uuid;

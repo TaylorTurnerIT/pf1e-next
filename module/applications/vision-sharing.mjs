@@ -3,9 +3,9 @@ const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api
 // Add Vision Sharing sheet to ActorDirectory context options
 function addVisionSharingContextMenu(html, entries) {
   entries.push({
-    name: "PF1.Application.VisionSharing.Label",
+    label: "PF1.Application.VisionSharing.Label",
     icon: '<i class="fa-solid fa-eye"></i>',
-    condition: () => game.user.isGM,
+    visible: () => game.user.isGM,
     callback: (li) => {
       const actorId = li.dataset.entryId;
       game.actors.get(actorId).visionSharingSheet.render(true, {
