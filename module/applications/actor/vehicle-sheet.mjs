@@ -226,26 +226,6 @@ export class VehicleSheetPF extends ActorSheetPF {
 
         sources.push({ sources: actor.getSourceDetails("system.attributes.hp.max"), untyped: true });
         break;
-
-      case "ac":
-        if (!system.attributes.ac[detail]) return;
-
-        paths.push(
-          { path: "@attributes.ac.normal.total", value: lazy.rollData.attributes.ac.normal.total },
-          { path: "@attributes.ac.touch.total", value: lazy.rollData.attributes.ac.touch.total },
-        );
-        if (lazy.rollData.traits.type === "sea") {
-          paths.push({ path: "@attributes.ac.stopped.total", value: lazy.rollData.attributes.ac.stopped.total });
-        }
-
-        sources.push({
-          sources: actor.getSourceDetails(`system.attributes.ac.${detail}.total`),
-          untyped: true,
-        });
-
-        notes = await getNotes("ac");
-        break;
-
       case "cmb":
         paths.push({
           path: "@attributes.cmb.total",
@@ -268,21 +248,6 @@ export class VehicleSheetPF extends ActorSheetPF {
 
         notes = [...(await getNotes("attack")), ...(await getNotes("melee")), ...(await getNotes("cmb"))];
         break;
-
-      case "material":
-        paths.push({ path: "@material.base", value: system.material.base });
-        break;
-
-      case "hardness":
-        paths.push(
-          { path: "@attributes.hardness.total", value: lazy.rollData.attributes.hardness.total },
-          { path: "@attributes.hardness.base", value: system.attributes.hardness.base },
-          { path: "@attributes.hardness.bonus", value: lazy.rollData.attributes.hardness.bonus },
-        );
-
-        sources.push({ sources: actor.getSourceDetails("system.attributes.hardness.total"), untyped: true });
-        break;
-
       case "save":
         if (!system.attributes.savingThrows.save) return;
 
@@ -304,7 +269,48 @@ export class VehicleSheetPF extends ActorSheetPF {
 
         notes = await getNotes("savingThrows");
         break;
+      case "cmd":
+        paths.push({
+          path: `@attributes.cmd.${detail}`,
+          value: system.attributes.cmd[detail],
+        });
 
+        sources.push({
+          sources: actor.getSourceDetails(`system.attributes.cmd.${detail}`),
+        });
+
+        notes = await getNotes("cmd");
+        break;
+      case "ac":
+        if (!system.attributes.ac[detail]) return;
+
+        paths.push(
+          { path: "@attributes.ac.normal.total", value: lazy.rollData.attributes.ac.normal.total },
+          { path: "@attributes.ac.touch.total", value: lazy.rollData.attributes.ac.touch.total },
+        );
+        if (lazy.rollData.traits.type === "sea") {
+          paths.push({ path: "@attributes.ac.stopped.total", value: lazy.rollData.attributes.ac.stopped.total });
+        }
+
+        sources.push({
+          sources: actor.getSourceDetails(`system.attributes.ac.${detail}.total`),
+          untyped: true,
+        });
+
+        notes = await getNotes("ac");
+        break;
+      case "material":
+        paths.push({ path: "@material.base", value: system.material.base });
+        break;
+      case "hardness":
+        paths.push(
+          { path: "@attributes.hardness.total", value: lazy.rollData.attributes.hardness.total },
+          { path: "@attributes.hardness.base", value: system.attributes.hardness.base },
+          { path: "@attributes.hardness.bonus", value: lazy.rollData.attributes.hardness.bonus },
+        );
+
+        sources.push({ sources: actor.getSourceDetails("system.attributes.hardness.total"), untyped: true });
+        break;
       case "acceleration": {
         sources.push({ sources: actor.getSourceDetails("system.details.acceleration") });
 

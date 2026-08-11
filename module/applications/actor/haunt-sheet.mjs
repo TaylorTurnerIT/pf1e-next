@@ -209,7 +209,8 @@ export class HauntSheetPF extends ActorSheetPF {
    * @returns {Promise<void>}
    */
   async _getTooltipContext(fullId, context) {
-    const actor = this.actor;
+    const actor = this.actor,
+      system = actor.system;
 
     // Lazy roll data
     const lazy = {
@@ -219,6 +220,13 @@ export class HauntSheetPF extends ActorSheetPF {
       },
     };
 
+    let rollData;
+    const getNotes = async (context, all = true) => {
+      const notes = await actor.getContextNotesParsed(context, { all, rollData, roll: false });
+      return notes.map((n) => n.text);
+    };
+
+    let notes;
     const details = [];
     const paths = [];
     const sources = [];
@@ -228,20 +236,37 @@ export class HauntSheetPF extends ActorSheetPF {
 
     switch (id) {
       case "cl":
-        paths.push({ path: "@details.cl", value: lazy.rollData.details.cl }, { path: "@cl", value: lazy.rollData.cl });
+        paths.push({ path: "@details.cl", value: system.details.cl }, { path: "@cl", value: lazy.rollData.cl });
         break;
       case "health":
         paths.push(
-          { path: "@attributes.hp.value", value: lazy.rollData.attributes.hp.value },
-          { path: "@attributes.hp.max", value: lazy.rollData.attributes.hp.max },
+          { path: "@attributes.hp.value", value: system.attributes.hp.value },
+          { path: "@attributes.hp.max", value: system.attributes.hp.max },
         );
         break;
+      case "init": {
+        const init = system.attributes.init;
+        paths.push({ path: "@attributes.init.total", value: init.total });
+        if (init.value) {
+          // npc lite sheet forced value
+          paths.push({ path: "@attributes.init.value", value: init.value });
+        }
+
+        sources.push({
+          sources: actor.getSourceDetails("system.attributes.init.total"),
+        });
+
+        rollData = actor.getRollData();
+        notes = await getNotes("init");
+        break;
+      }
       default:
         return super._getTooltipContext(fullId, context);
     }
 
     context.details = details;
     context.paths = paths;
+    context.notes = notes;
     context.sources = sources;
   }
 
