@@ -11,6 +11,7 @@ import { Singleton } from "./mixins/singleton.mjs";
  */
 class MDFetch {
   #first = Promise.withResolvers();
+  /** @type {VersionInfo} */
   get first() {
     return this.#first.promise;
   }
@@ -39,7 +40,7 @@ class MDFetch {
 
   async fetch() {
     const response = await fetch(this.#source, { signal: this.signal });
-    const iterator = this._readChunks(response);
+    const iterator = this.#readChunks(response);
 
     let first = true;
     for await (const versionInfo of iterator) {
@@ -64,7 +65,7 @@ class MDFetch {
    * @param {Response} response - Fetch response
    * @yields {object}
    */
-  async* _readChunks(response) {
+  async* #readChunks(response) {
     const reader = response.body.getReader();
 
     const decoder = new TextDecoder("utf8");
@@ -72,57 +73,7 @@ class MDFetch {
     const total = parseInt(response.headers.get("Content-Length"));
     this.#report(received, total);
 
-    let version;
     let lastPart = "";
-
-    const handlePart = (part) => {
-      const lines = part.split("\n");
-
-      if (lines.length === 1 && /^##\s/.test(lines[0])) {
-        const line = lines.shift();
-
-        const verRe = line.match(/^##\s+(?<version>[0-9]+\.[0-9]+(\.[0-9]+)?)/);
-        if (!verRe) return;
-
-        const sv = verRe.groups.version;
-        const [major, minor, patch] = sv.split(".").map((n) => parseInt(n));
-        version = sv;
-
-        let date;
-        const dateRe = line.match(/(?<year>\d{4})-(?<month>\d{1,2})-(?<day>\d{1,2})/);
-        if (dateRe) {
-          const { year, month, day } = dateRe.groups;
-          date = new Date(parseInt(year), parseInt(month) - 1, parseInt(day));
-        }
-
-        this.#version = {
-          version: {
-            raw: sv,
-            major,
-            minor,
-            patch,
-            label: version,
-          },
-          date: {
-            raw: date,
-            label: date?.toLocaleDateString(undefined, {
-              day: "numeric",
-              month: "long",
-              year: "numeric",
-            }),
-            short: undefined,
-          },
-          lines: [],
-        };
-      }
-      // Content
-      else {
-        const chunk = this.#version;
-        if (!chunk) return; // Ignore, this is likely preface of the changelog file
-        chunk.lines.push(...lines);
-        return chunk;
-      }
-    };
 
     let result = { done: false };
     while (!result.done) {
@@ -143,11 +94,11 @@ class MDFetch {
       const text = lastPart + value;
       lastPart = "";
 
-      const parts = text.split(/\n(##\s+[^\n]+)\n/);
-      if (!result.done) lastPart = parts.pop() || ""; // Delay last possibly partial chunk
+      const chunks = text.split(/\n(##\s+[^\n]+)\n/);
+      if (!result.done) lastPart = chunks.pop() || ""; // Delay last possibly partial chunk
 
-      for (const part of parts) {
-        const version = handlePart(part);
+      for (const chunk of chunks) {
+        const version = this.#parseVersionChunk(chunk);
         if (version) yield version;
       }
     }
@@ -155,7 +106,56 @@ class MDFetch {
     this.#resolver.resolve(true);
   }
 
-  dispose() {
+  #parseVersionChunk(part) {
+    const lines = part.split("\n");
+
+    if (lines.length === 1 && /^##\s/.test(lines[0])) {
+      const line = lines.shift();
+
+      const re = line.match(/^##\s+(?<version>[0-9]+\.[0-9]+(\.[0-9]+)?)/);
+      if (!re) return;
+
+      const version = re.groups.version;
+      const [major, minor, patch] = version.split(".").map((n) => parseInt(n));
+
+      let date;
+      const dateRe = line.match(/(?<year>\d{4})-(?<month>\d{1,2})-(?<day>\d{1,2})/);
+      if (dateRe) {
+        const { year, month, day } = dateRe.groups;
+        date = new Date(parseInt(year), parseInt(month) - 1, parseInt(day));
+      }
+
+      /** @type {VersionInfo} */
+      this.#version = {
+        version: {
+          raw: version,
+          major,
+          minor,
+          patch,
+          label: version,
+        },
+        date: {
+          raw: date,
+          label: date?.toLocaleDateString(undefined, {
+            day: "numeric",
+            month: "long",
+            year: "numeric",
+          }),
+          short: undefined,
+        },
+        lines: [],
+      };
+    }
+    // Content
+    else {
+      const chunk = this.#version;
+      if (!chunk) return; // Ignore, this is likely preface of the changelog file
+      chunk.lines.push(...lines);
+      return chunk;
+    }
+  };
+
+  [Symbol.dispose]() {
     this.versions = undefined;
     this.#source = undefined;
     this.#report = undefined;
@@ -313,7 +313,7 @@ export class ChangeLog extends Singleton(HandlebarsApplicationMixin(ApplicationV
       });
     };
 
-    const reader = new MDFetch(this.constructor.SOURCE, callback, reporter);
+    using reader = new MDFetch(this.constructor.SOURCE, callback, reporter);
     reader.fetch();
 
     // Control rendering
@@ -335,7 +335,6 @@ export class ChangeLog extends Singleton(HandlebarsApplicationMixin(ApplicationV
 
     // Cleanup
     msg.update({ pct: 1 });
-    reader.dispose();
   }
 
   /* -------------------------------------------- */
