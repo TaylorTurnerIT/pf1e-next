@@ -433,7 +433,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
         max: NaN,
         excess: 0,
         get remaining() {
-          return this.max - this.used - domainSlots;
+          return this.max - this.used;
         },
         get infinite() {
           return !Number.isFinite(this.max) && !Number.isNaN(this.max);
@@ -848,6 +848,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
         levelData.max = levelData.casts.max;
 
       levelData.slots.max = levelData.max;
+      levelData.slots.total = levelData.max;
 
       // NaN everything if level is invalid
       if (Number.isNaN(levelData.max)) {
@@ -855,6 +856,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
         levelData.domain.max = NaN;
         levelData.known.max = NaN;
         levelData.slots.max = NaN;
+        levelData.slots.total = NaN;
       }
     }
   }
@@ -872,7 +874,6 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
       levelData.max = maxSlots;
 
       levelData.preparation.domain = levelData.domain.max;
-      levelData.max += levelData.domain.max;
 
       if (isSpontaneous)
         levelData.casts.base = maxSlots;
@@ -898,6 +899,9 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
       }
 
       levelData.slots.max = levelData.max;
+      levelData.slots.total = levelData.max;
+      if (level > 0) levelData.slots.total += domainSlots;
+
       levelData.casts.max = levelData.max;
 
       // Update unused
@@ -930,7 +934,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
     const maxLevelByAblScore = ability.total - 10;
 
     const { slots, domain, known } = levelData;
-    const knownUnused = known.max - known.used;
+    const knownUnused = Number.isFinite(known.max) ? (known.max - known.used) : 0;
 
     const result = {
       any: false,
@@ -967,7 +971,11 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
           return this.missing !== 0 || this.excess !== 0;
         },
       },
+      displaySlots: true,
     };
+
+    // Disable slot info if too low level or insufficient ability score to cast
+    if (result.lowLevel || result.ability.insufficient) result.displaySlots = false;
 
     result.any
       = result.lowLevel

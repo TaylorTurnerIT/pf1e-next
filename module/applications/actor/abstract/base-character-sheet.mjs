@@ -675,12 +675,14 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
       if (!levelData) continue; // Not valid spell level for this character
 
       const { valid } = levelData;
+      const inValidRange = level <= max && level >= min; // TODO: Move to spellbook validation?
 
       levels[level] = {
         ...pf1.config.sheetSections.spells.spell,
         id: `level-${level}`,
         level,
-        valid,
+        valid: valid && inValidRange,
+        inValidRange,
         usesSlots: true,
         spontaneous: book.spontaneous,
         prepared: book.prepared,
@@ -729,8 +731,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
     return levels.filter((levelData) => {
       if (!levelData) return false;
       if (levelData.items.length > 0) return true;
-      const { level } = levelData;
-      return level <= max && level >= min;
+      return levelData.inValidRange;
     });
   }
 

@@ -1,11 +1,11 @@
 .pf1 {
   :where(.striped-rows, .item-list, .skills-list):not(.no-stripes) {
     > * {
-      &:nth-child(odd) {
+      &li:nth-child(odd) {
         background-color: var(--pf1-item-list-bg);
       }
 
-      &:not(.info, .item-list-header):hover {
+      &li:not(.info, .item-list-header):hover {
         background-color: var(--pf1-item-list-hover-bg);
         color: var(--pf1-item-list-hover-text);
       }

@@ -11,13 +11,40 @@ declare module "./spellbook-model.mjs" {
     invalid: boolean;
     valid: boolean;
 
+    /**
+     * Remaining casts or unprepared slots
+     */
     value: number;
+    /**
+     * Base slots
+     */
     base: number | null;
+    /**
+     * Maximum any slots
+     */
+    max: number;
+
     casts: { unused: number; max: number };
     known: { unused: number; max: number };
     preparation: { unused: number; max: number; domain: number };
     domain: { unused: number; max: number; used: number; excess: number };
-    slots: { used: number; max: number; ability: number; remaining: number; excess: number };
+    slots: {
+      /**
+       * Normal slots used
+       */
+       used: number;
+       /**
+        * Normal slots
+        */
+       max: number;
+       /**
+        * Normal & Domain slots
+        */
+       total:number;
+       ability: number;
+       remaining: number;
+       excess: number
+    };
   };
 
   interface SpellbookModel {

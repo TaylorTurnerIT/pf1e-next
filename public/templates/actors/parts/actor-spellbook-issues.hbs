@@ -14,40 +14,42 @@
     </div>
   {{/if}}
 
-  {{#if ../spontaneous}}
-    {{#if known.mismatch}}
-    <div class="notification-box{{#if known.excess}} warning{{/if}}">
-      <h5>{{localize "PF1.Spellbook.Known"}}</h5>
-      <span class="value">{{numberFormat known.mismatch sign=true}}</span>
-    </div>
+  {{#if displaySlots}}
+    {{#if ../spontaneous}}
+      {{#if known.mismatch}}
+      <div class="notification-box{{#if known.excess}} warning{{/if}}">
+        <h5>{{localize "PF1.Spellbook.Known"}}</h5>
+        <span class="value">{{numberFormat known.mismatch sign=true}}</span>
+      </div>
+      {{/if}}
     {{/if}}
-  {{/if}}
 
-  {{#if ../prepared}}
-    {{! Slot Issues }}
-    {{#if slots.mismatch}}
-      <div class="notification-box{{#if slots.excess}} warning{{/if}}">
-        <h5>{{localize "PF1.Spellbook.OpenSlots"}}</h5>
-        <span class="value">
-          {{numberFormat slots.mismatch sign=true}}
+    {{#if ../prepared}}
+      {{! Slot Issues }}
+      {{#if slots.mismatch}}
+        <div class="notification-box{{#if slots.excess}} warning{{/if}}">
+          <h5>{{localize "PF1.Spellbook.OpenSlots"}}</h5>
+          <span class="value">
+            {{numberFormat slots.mismatch sign=true}}
+          </span>
+        </div>
+      {{/if}}
+    {{/if}}
+
+    {{! Available Domain slots }}
+    {{#if domain.missing}}
+      <div class="notification-box">
+        <h5>{{#unless ../prepared}}{{localize "PF1.Spellbook.Known"}}{{else}}{{localize "PF1.Spellbook.OpenSlots"}}{{/unless}}</h5>
+        <span class="value">{{numberFormat domain.missing sign=true}}</span>
+        <span class="label">
+          {{#if ../isSchool}}
+          {{localize 'PF1.School'}}
+          {{else}}
+          {{localize 'PF1.Domain'}}
+          {{/if}}
         </span>
       </div>
     {{/if}}
-  {{/if}}
-
-  {{! Available Domain slots }}
-  {{#if domain.missing}}
-    <div class="notification-box">
-      <h5>{{#unless ../prepared}}{{localize "PF1.Spellbook.Known"}}{{else}}{{localize "PF1.Spellbook.OpenSlots"}}{{/unless}}</h5>
-      <span class="value">{{numberFormat domain.missing sign=true}}</span>
-      <span class="label">
-        {{#if ../isSchool}}
-        {{localize 'PF1.School'}}
-        {{else}}
-        {{localize 'PF1.Domain'}}
-        {{/if}}
-      </span>
-    </div>
   {{/if}}
 </section>
 {{/with}}

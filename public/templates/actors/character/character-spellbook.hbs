@@ -304,9 +304,9 @@
         <div class="spell-max" data-tooltip-extended="spellbook.{{../bookId}}.slots.{{level}}">
           <span class="base-slots {{#if ../spellbook.autoSlots}}spell-input-readonly{{else}}text-box{{/if}}"
             data-dtype="Number" name="system.spells.{{../bookId}}.levels.{{level}}.base">
-            {{numberFormatAlt slots.max}}
+            {{numberFormatAlt slots.total}}
           </span>
-          {{#if (gt preparation.domain 0)}}
+          {{#if (and (not spontaneous) (gt preparation.domain 0))}}
           <span class="domain-bonus-slots">{{numberFormat preparation.domain sign=true}}</span>
           {{/if}}
         </div>
