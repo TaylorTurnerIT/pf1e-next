@@ -80,11 +80,9 @@ export class SourceFilter extends CheckboxFilter {
     const entries = new Set(this._getValue(entry)?.map((source) => source.id));
     if (entries.size === 0) return true; // Show entries with no sources always
 
-    const testMethod = this.booleanOperator === this.constructor.BOOLEAN_OPERATOR.OR ? "some" : "every";
     return this.choices
       .filter((choice) => choice.active)
       .map((choice) => choice.key)
-      // eslint-disable-next-line no-unexpected-multiline
-      [testMethod]((key) => entries.has(key));
+      .some((key) => entries.has(key));
   }
 }
