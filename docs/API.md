@@ -41,11 +41,17 @@ Module developers may want to setup type inheritance. Easiest way to do that is 
    "references": [ { "path": "./pf1/" } ]
    ```
 
+## Additional Help
+
+Our Discord server has channels for macro writing and module development where you can receive assistance with the system API.
+
+Problems with the API documentation, be it incorrect funtion signatures, missing info or bad examples, can be reported in our [issue tracker](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/work_items).
+
 ## Additional Reading
 
-- [Contribution Guidelines](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/blob/master/CONTRIBUTING.md)
+- [Contribution Guidelines](https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/blob/master/CONTRIBUTING.md) – may have helpful info for working with the system API.
 
 External:
 
 - [Foundry API](https://foundryvtt.com/api/)
-- [JS on MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+- [Javascript on MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
